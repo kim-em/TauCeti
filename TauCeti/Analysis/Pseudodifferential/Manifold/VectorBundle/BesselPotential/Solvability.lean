@@ -16,110 +16,118 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap.Lp
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Rellich
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Transpose
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.IntegralInner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solvability of elliptic equations on the `H^{s,p}` scale
+# Solvability of elliptic equations on the $`H^{s,p}` scale
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F` smooth complex vector bundles with finite-dimensional model fibres whose
-fibres carry real inner products forming smooth Riemannian metrics, preserved by multiplication
-by `i`. Let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`
-(`TauCeti.IsSectionClassicalElliptic`) with a formal adjoint `Q : Γ(F) → Γ(E)` for `μ` and these
-metrics (`LinearMap.IsFormalAdjoint`). For square chart partitions `A` of `F` and `B` of `E` and
-`1 < p < ∞`, the transpose `T ↦ T ∘ P` is a Fredholm operator from the Bessel-potential space
-`H^{s,p}(A)` to `H^{s - m,p}(B)`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`),
-and it extends `Q`: it sends the `L²` pairing with a smooth section `h` of `F` to the `L²` pairing
-with `Q h` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F` smooth complex vector bundles with finite-dimensional model
+fibres whose fibres carry real inner products forming smooth Riemannian metrics, preserved by
+multiplication by $`i`. Let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order $`m` ({name}`TauCeti.IsSectionClassicalElliptic`) with a formal
+adjoint $`Q : \Gamma(F) \to \Gamma(E)` for $`\mu` and these metrics
+({name}`LinearMap.IsFormalAdjoint`). For square chart partitions $`A` of $`F` and $`B` of $`E` and
+$`1 < p < \infty`, the transpose $`T \mapsto T \circ P` is a Fredholm operator from the
+Bessel-potential space $`H^{s,p}(A)` to $`H^{s - m,p}(B)`
+({name}`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`),
+and it extends $`Q`: it sends the $`L^2` pairing with a smooth section $`h` of $`F` to the $`L^2`
+pairing with $`Q(h)` ({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`).
 
-This file identifies its range. An element `S` of `H^{s - m,p}(B)` is `T ∘ P` for some
-`T ∈ H^{s,p}(A)` exactly when `S(v) = 0` for every smooth solution `v` of `P v = 0`
-(`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff` in the namespace
-`TauCeti.IsSectionClassicalElliptic`):
-the equation `T ∘ P = S` is solvable exactly when its right side satisfies the finitely many
-compatibility conditions given by the kernel of `P`, the formal adjoint of `Q`. The range is the
-common kernel of these conditions
-(`range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker` in the same namespace), so the
-cokernel has the real dimension of the kernel of `P`
-(`finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM`), and the index is
-`dim ker Q - dim ker P`
-(`index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank`). This is the `Lᵖ`
-form of
-`TauCeti.IsSectionClassicalElliptic.mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint`,
-which treats the extension of an elliptic operator to the `L²` Sobolev scale.
+This file identifies its range. An element $`S` of $`H^{s - m,p}(B)` is $`T \circ P` for some
+$`T \in H^{s,p}(A)` exactly when $`S(v) = 0` for every smooth solution $`v` of $`P(v) = 0`
+({forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff)}`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`): the equation $`T \circ P = S` is
+solvable exactly when its right side satisfies the finitely many compatibility conditions given by
+the kernel of $`P`, the formal adjoint of $`Q`. The range is the common kernel of these conditions
+({forward (full := TauCeti.IsSectionClassicalElliptic.range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker)}`range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker`
+in the same namespace), so the cokernel has the real dimension of the kernel of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM)}`finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM`),
+and the index is $`\dim \ker Q - \dim \ker P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank)}`index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank`).
+This is the $`L^p` form of
+{name}`TauCeti.IsSectionClassicalElliptic.mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint`,
+which treats the extension of an elliptic operator to the $`L^2` Sobolev scale.
 
-The same holds for the action of `P` itself on distributional sections, with no metric and no
-measure. For square chart partitions `A` and `B` of the dual-density bundles of `E` and `F`, an
-elliptic `P` acts as a Fredholm operator from `H^{s,p}(A)` to `H^{s - m,p}(B)`
-(`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialCLM`). An element `S` of
-`H^{s - m,p}(B)` is `P u` for some `u ∈ H^{s,p}(A)` exactly when the distributional section it
-represents vanishes at every dual-density test `φ` of `F` with `Pᵗ φ = 0`, for the density
-transpose `Pᵗ` of `P` (`mem_range_besselPotentialSectionPseudodifferentialCLM_iff` in the
-namespace `TauCeti.IsSectionClassicalElliptic`). These conditions are finitely many
-(`finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM` in the same namespace), the
-cokernel has the dimension of the kernel of `Pᵗ`
-(`finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM`), and the index is
-`dim ker P - dim ker Pᵗ`
-(`index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank`), so it is determined
-by smooth sections and tests alone.
+The same holds for the action of $`P` itself on distributional sections, with no metric and no
+measure. For square chart partitions $`A` and $`B` of the dual-density bundles of $`E` and $`F`, an
+elliptic $`P` acts as a Fredholm operator from $`H^{s,p}(A)` to $`H^{s - m,p}(B)`
+({name}`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialCLM`). An element $`S`
+of $`H^{s - m,p}(B)` is $`P(u)` for some $`u \in H^{s,p}(A)` exactly when the distributional section
+it represents vanishes at every dual-density test $`\varphi` of $`F` with $`P^t \varphi = 0`, for
+the density transpose $`P^t` of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialCLM_iff)}`mem_range_besselPotentialSectionPseudodifferentialCLM_iff`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). These conditions are finitely many
+({forward (full := TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM)}`finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM`
+in the same namespace), the cokernel has the dimension of the kernel of $`P^t`
+({forward (full := TauCeti.IsSectionClassicalElliptic.finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM)}`finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM`),
+and the index is $`\dim \ker P - \dim \ker P^t`
+({forward (full := TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank)}`index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank`),
+so it is determined by smooth sections and tests alone.
 
 ## The argument
 
-That the conditions are necessary is the definition of the transpose: `(T ∘ P)(v) = T(P v) = 0`.
-For the converse, apply the kernel projection to the transpose of `Q`, an elliptic operator of
-order `m` with formal adjoint `P`
-(`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM` in the namespace
-`TauCeti.IsSectionClassicalElliptic`):
-the elements of `H^{s - m,p}(B)` satisfying the conditions are a topological complement `N` of the
-`L²` pairings with the smooth solutions of `P v = 0`. The `L²` pairings with smooth sections are
-dense in `H^{s - m,p}(B)`
-(`TauCeti.SquareChartPartition.dense_setOf_besselPotentialToDistribution_eq_integralInnerL`), and
-the continuous projection onto `N` along those pairings keeps them `L²` pairings with smooth
-sections. Such a pairing with `g`, satisfying the conditions, is in the range: on smooth sections
-`Γ(E) = Q Γ(F) ⊕ ker P`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`), and the conditions
-make the component of `g` in `ker P` vanish, so `g = Q h`; the `L²` pairing with `h` lies in
-`H^{s,p}(A)` by elliptic regularity
-(`TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`), since its
-transpose by `P`, the pairing with `g`, lies in `H^{s - m,p}(B)`. So the projection maps a dense
-set into the range, which is closed, and it fixes every element of `N`.
+That the conditions are necessary is the definition of the transpose:
+$`(T \circ P)(v) = T(P v) = 0`. For the converse, apply the kernel projection to the transpose of
+$`Q`, an elliptic operator of order $`m` with formal adjoint $`P`
+({name (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM)}`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`): the elements of $`H^{s - m,p}(B)`
+satisfying the conditions are a topological complement $`N` of the $`L^2` pairings with the smooth
+solutions of $`P(v) = 0`. The $`L^2` pairings with smooth sections are dense in $`H^{s - m,p}(B)`
+({name}`TauCeti.SquareChartPartition.dense_setOf_besselPotentialToDistribution_eq_integralInnerL`),
+and the continuous projection onto $`N` along those pairings keeps them $`L^2` pairings with smooth
+sections. Such a pairing with $`g`, satisfying the conditions, is in the range: on smooth sections
+$`\Gamma(E) = Q \Gamma(F) \oplus \ker P`
+({name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`), and the
+conditions make the component of $`g` in $`\ker P` vanish, so $`g = Q(h)`; the $`L^2` pairing with
+$`h` lies in $`H^{s,p}(A)` by elliptic regularity
+({name}`TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`),
+since its transpose by $`P`, the pairing with $`g`, lies in $`H^{s - m,p}(B)`. So the projection
+maps a dense set into the range, which is closed, and it fixes every element of $`N`.
 
-For the action on distributional sections, choose smooth fibre metrics on `E` and `F` invariant
-under multiplication by `i` and a Riemannian metric on `M`, with Riemannian density `ρ` and volume
-`dV`, and let `Q` be the formal adjoint of `P` for these choices. Reading a distributional section
-`u` as the functional `t ↦ u (⟪t, ·⟫ ρ)` on tests (`TauCeti.dualDensityEquiv`,
-`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`) identifies the `H^{s,p}` spaces of
-distributional sections with those of functionals on tests, and turns the action of `P` into the
-transpose `T ↦ T ∘ Q`
-(`extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint` in the
-namespace `TauCeti.BundleTest`). Its range, cokernel and index are given above for `Q`, whose
-formal adjoint is `P`. Finally `w ↦ ⟪w, ·⟫ ρ` maps the smooth solutions of `Q w = 0` onto the
-dual-density tests killed by `Pᵗ`, because `Pᵗ (⟪w, ·⟫ ρ) = ⟪Q w, ·⟫ ρ`
-(`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`).
+For the action on distributional sections, choose smooth fibre metrics on $`E` and $`F` invariant
+under multiplication by $`i` and a Riemannian metric on $`M`, with Riemannian density $`\rho` and
+volume $`dV`, and let $`Q` be the formal adjoint of $`P` for these choices. Reading a distributional
+section $`u` as the functional $`t \mapsto u(\langle t, \cdot \rangle \rho)` on tests
+({name}`TauCeti.dualDensityEquiv`, {name}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`)
+identifies the $`H^{s,p}` spaces of distributional sections with those of functionals on tests, and
+turns the action of $`P` into the transpose $`T \mapsto T \circ Q`
+({name (full := TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint)}`extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`
+in the namespace {name}`TauCeti.BundleTest`). Its range, cokernel and index are given above for
+$`Q`, whose formal adjoint is $`P`. Finally $`w \mapsto \langle w, \cdot \rangle \rho` maps the
+smooth solutions of $`Q(w) = 0` onto the dual-density tests killed by $`P^t`, because
+$`P^t(\langle w, \cdot \rangle \rho) = \langle Q(w), \cdot \rangle \rho`
+({name}`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`).
 
 ## Main results
 
-* `mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: solvability of `T ∘ P = S` on the `H^{s,p}` scale.
-* `range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker`, in the same namespace: the
-  range is the common kernel of the pairings with the smooth kernel of `P`.
-* `finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM`,
-  `index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank`, in the same
-  namespace: the cokernel has the dimension of `ker P`, and the index is `dim ker Q - dim ker P`.
-* `mem_range_besselPotentialSectionPseudodifferentialCLM_iff`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: solvability of `P u = S` for distributional sections.
-* `finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM`,
-  `finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM`,
-  `index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank`, in the same
-  namespace: the kernel of `Pᵗ` is finite-dimensional, the cokernel has its dimension, and the
-  index is `dim ker P - dim ker Pᵗ`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff)}`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: solvability of $`T \circ P = S` on
+  the $`H^{s,p}` scale.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker)}`range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker`,
+  in the same namespace: the range is the common kernel of the pairings with the smooth kernel of
+  $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM)}`finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank)}`index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank`,
+  in the same namespace: the cokernel has the dimension of $`\ker P`, and the index is
+  $`\dim \ker Q - \dim \ker P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialCLM_iff)}`mem_range_besselPotentialSectionPseudodifferentialCLM_iff`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: solvability of $`P(u) = S` for
+  distributional sections.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM)}`finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM)}`finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank)}`index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank`,
+  in the same namespace: the kernel of $`P^t` is finite-dimensional, the cokernel has its dimension,
+  and the index is $`\dim \ker P - \dim \ker P^t`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the range of an elliptic operator on a compact manifold and the kernel of its adjoint).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, (3.1)–(3.8)
-  (the `H^{s,p}` estimates for elliptic operators).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, (3.1)–(3.8)
+  (the $`H^{s,p}` estimates for elliptic operators).
 -/
 
 public section
@@ -163,8 +171,9 @@ variable (A : SquareChartPartition ι 𝓘(ℝ, CoordinateSpace n) W F) {p : ℝ
   (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ)
 
 include hμ hE hF hPe hPQ in
-/-- An element of `H^{s - m,p}(B)` representing the `L²` pairing with a smooth section `g` and
-annihilating the smooth kernel of `P` is the transpose by `P` of an element of `H^{s,p}(A)`. -/
+/-- An element of $`H^{s - m,p}(B)` representing the $`L^2` pairing with a smooth section {lean}`g`
+and annihilating the smooth kernel of {lean}`P` is the transpose by {lean}`P` of an element of
+$`H^{s,p}(A)`. -/
 private theorem mem_range_of_eq_integralInnerL {u : B.besselPotentialSpace (s - m) p}
     {g : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hu : B.besselPotentialToDistribution (s - m) p u = BundleTest.integralInnerL μ g)
@@ -204,12 +213,13 @@ private theorem mem_range_of_eq_integralInnerL {u : B.besselPotentialSpace (s - 
   simp [BundleTest.sectionPseudodifferentialDualCLM_integralInnerL hP hPQ, hgv, hu]
 
 include hμ hE hF hPe hPQ in
-/-- **Solvability on the `H^{s,p}` scale.** On a compact manifold with a finite measure `μ` having a
-smooth positive density, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator
-of order `m` and `Q` a formal adjoint of `P` for `μ` and fibre inner products invariant under
-multiplication by `i`. For `1 < p < ∞` and real `s`, an element `S` of `H^{s - m,p}(B)` is `T ∘ P`
-for some `T ∈ H^{s,p}(A)` exactly when its pairing `S(v)` with every smooth solution `v` of
-`P v = 0` vanishes. -/
+/-- *Solvability on the $`H^{s,p}` scale.* On a compact manifold with a finite measure {lean}`μ`
+having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m` and {lean}`Q` a formal adjoint of {lean}`P` for
+{lean}`μ` and fibre inner products invariant under multiplication by $`i`. For $`1 < p < \infty` and
+real {lean}`s`, an element {lean}`S` of $`H^{s - m,p}(B)` is $`T \circ P` for some
+$`T \in H^{s,p}(A)` exactly when its pairing $`S(v)` with every smooth solution $`v` of $`P(v) = 0`
+vanishes. -/
 theorem mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff
     (S : B.besselPotentialSpace (s - m) p) :
     S ∈ LinearMap.range
@@ -253,10 +263,10 @@ theorem mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff
     (B.dense_setOf_besselPotentialToDistribution_eq_integralInnerL hμ (s - m) hp hp_top S) hD)
 
 include hμ hE hF hPe hPQ in
-/-- **The range of the transpose on the `H^{s,p}` scale.** In the setting of
-`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`,
-the range of the transpose `T ↦ T ∘ P` from `H^{s,p}(A)` to `H^{s - m,p}(B)` is the common kernel of
-the pairings with the smooth solutions of `P v = 0`. -/
+/-- *The range of the transpose on the $`H^{s,p}` scale.* In the setting of
+{name}`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`,
+the range of the transpose $`T \mapsto T \circ P` from $`H^{s,p}(A)` to $`H^{s - m,p}(B)` is the
+common kernel of the pairings with the smooth solutions of $`P(v) = 0`. -/
 theorem range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker :
     LinearMap.range
         (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top).toLinearMap =
@@ -267,11 +277,12 @@ theorem range_besselPotentialSectionPseudodifferentialDualCLM_eq_iInf_ker :
   exact ⟨fun h v ↦ h v v.property, fun h v hv ↦ h ⟨v, hv⟩⟩
 
 include hμ hE hF hPe hPQ in
-/-- **The cokernel of the transpose on the `H^{s,p}` scale is the kernel of `P`.** In the setting of
-`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`,
-the cokernel of the transpose `T ↦ T ∘ P` from `H^{s,p}(A)` to `H^{s - m,p}(B)` has the real
-dimension of the space of smooth solutions of `P v = 0`: the pairings with a basis of that space are
-independent compatibility conditions cutting out the range. -/
+/-- *The cokernel of the transpose on the $`H^{s,p}` scale is the kernel of {lean}`P`.* In the
+setting of
+{name}`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff`,
+the cokernel of the transpose $`T \mapsto T \circ P` from $`H^{s,p}(A)` to $`H^{s - m,p}(B)` has the
+real dimension of the space of smooth solutions of $`P(v) = 0`: the pairings with a basis of that
+space are independent compatibility conditions cutting out the range. -/
 theorem finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM :
     Module.finrank ℝ (B.besselPotentialSpace (s - m) p ⧸ LinearMap.range
         (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top).toLinearMap) =
@@ -290,10 +301,11 @@ theorem finrank_quotient_range_besselPotentialSectionPseudodifferentialDualCLM :
   exact ⟨fun h v _ ↦ h v v.property, fun h v hv ↦ h ⟨v, hv⟩ trivial⟩
 
 include hμ hE hF hPe hPQ in
-/-- **The index of the transpose on the `H^{s,p}` scale is `dim ker Q - dim ker P`.** In the setting
-of `mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff` in this namespace, the index over
-`ℝ` of the transpose `T ↦ T ∘ P` from `H^{s,p}(A)` to `H^{s - m,p}(B)` is the real dimension of the
-space of smooth solutions of `Q v = 0` minus that of the smooth solutions of `P v = 0`. -/
+/-- *The index of the transpose on the $`H^{s,p}` scale is $`\dim \ker Q - \dim \ker P`.* In the
+setting of {name}`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff` in this namespace,
+the index over $`\mathbb{R}` of the transpose $`T \mapsto T \circ P` from $`H^{s,p}(A)` to
+$`H^{s - m,p}(B)` is the real dimension of the space of smooth solutions of $`Q(v) = 0` minus that
+of the smooth solutions of $`P(v) = 0`. -/
 theorem index_besselPotentialSectionPseudodifferentialDualCLM_eq_finrank_sub_finrank :
     (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top).index =
       Module.finrank ℝ (LinearMap.ker Q) - Module.finrank ℝ (LinearMap.ker P) := by
@@ -308,7 +320,7 @@ end IsSectionClassicalElliptic
 
 end TauCeti
 
-/-! ### Solvability of `P u = f` for distributional sections -/
+/-! ### Solvability of $`P(u) = f` for distributional sections -/
 
 namespace TauCeti.IsSectionClassicalElliptic
 
@@ -357,9 +369,9 @@ local instance : IsContinuousRiemannianBundle (CoordinateSpace n)
 omit [NeZero n] [MeasurableSpace M] [BorelSpace M] [∀ x, Module ℂ (E x)]
   [∀ x, IsScalarTower ℝ ℂ (E x)] [VectorBundle ℂ V E]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E] in
-/-- Reading distributional sections of `E` as functionals on the tests of `E` through
-`v ↦ ⟪v, ·⟫ ρ`, for the fibre metric `gE` and the Riemannian density `ρ`, is an isomorphism of the
-`H^{s,p}` spaces. -/
+/-- Reading distributional sections of {lean}`E` as functionals on the tests of {lean}`E` through
+$`v \mapsto \langle v, \cdot \rangle \rho`, for the fibre metric {lean}`gE` and the Riemannian
+density $`\rho`, is an isomorphism of the $`H^{s,p}` spaces. -/
 private theorem exists_continuousLinearEquiv_forall_eq_besselPotentialMapDual (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :
     ∃ e : A.besselPotentialSpace s p ≃L[ℝ] A'.besselPotentialSpace s p,
@@ -377,8 +389,9 @@ private theorem exists_continuousLinearEquiv_forall_eq_besselPotentialMapDual (h
 omit [NeZero n] [MeasurableSpace M] [BorelSpace M] [∀ x, Module ℂ (F x)]
   [∀ x, IsScalarTower ℝ ℂ (F x)] [VectorBundle ℂ W F]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F] in
-/-- Read through the fibre metric `gF` and the Riemannian density `ρ`, a distributional section of
-`F` pairs with a smooth section `w` of `F` as it pairs with the dual-density test `⟪w, ·⟫ ρ`. -/
+/-- Read through the fibre metric {lean}`gF` and the Riemannian density $`\rho`, a distributional
+section of {lean}`F` pairs with a smooth section {lean}`w` of {lean}`F` as it pairs with the
+dual-density test $`\langle w, \cdot \rangle \rho`. -/
 private theorem besselPotentialPairing_besselPotentialMapDual (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {r : ℝ} (S : B.besselPotentialSpace r p)
     (w : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) :
@@ -393,10 +406,11 @@ private theorem besselPotentialPairing_besselPotentialMapDual (hp : 1 < p)
   simp only [BundleTest.mapCLM_apply, dualDensityCLE_apply, LinearEquiv.coe_toLinearMap,
     ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- Read distributional sections as functionals on tests through the isomorphisms `v ↦ ⟪v, ·⟫ ρ`
-of `E` and `F` with their dual-density bundles, for the fibre metrics `gE`, `gF` and the
-Riemannian density `ρ`: the action of `P` on distributional sections becomes the transpose by a
-formal adjoint `Q` of `P`. -/
+/-- Read distributional sections as functionals on tests through the isomorphisms
+$`v \mapsto \langle v, \cdot \rangle \rho` of {lean}`E` and {lean}`F` with their dual-density
+bundles, for the fibre metrics {lean}`gE`, {lean}`gF` and the Riemannian density $`\rho`: the action
+of {lean}`P` on distributional sections becomes the transpose by a formal adjoint {lean}`Q` of
+{lean}`P`. -/
 private theorem besselPotentialMapDual_besselPotentialSectionPseudodifferentialCLM
     (hgE : ∀ x (v w : E x), gE.inner x v w = ⟪v, w⟫)
     (hgF : ∀ x (v w : F x), gF.inner x v w = ⟪v, w⟫)
@@ -424,8 +438,9 @@ private theorem besselPotentialMapDual_besselPotentialSectionPseudodifferentialC
     (fun x v ↦ by simp) _
 
 omit [NeZero n] in
-/-- The density transpose of `P` kills the dual-density test `⟪w, ·⟫ ρ` of a smooth section `w` of
-`F` exactly when the formal adjoint `Q` of `P` kills `w`. -/
+/-- The density transpose of {lean}`P` kills the dual-density test $`\langle w, \cdot \rangle \rho`
+of a smooth section {lean}`w` of {lean}`F` exactly when the formal adjoint {lean}`Q` of {lean}`P`
+kills {lean}`w`. -/
 private theorem densityTranspose_dualDensityCLE_eq_zero_iff
     (hgE : ∀ x (v w : E x), gE.inner x v w = ⟪v, w⟫)
     (hgF : ∀ x (v w : F x), gF.inner x v w = ⟪v, w⟫)
@@ -440,10 +455,10 @@ private theorem densityTranspose_dualDensityCLE_eq_zero_iff
   rw [densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint gE gF hgE hgF hP hQ hPQ]
   simp
 
-/-- Read through the isomorphisms `v ↦ ⟪v, ·⟫ ρ`, the action of `P` on distributional sections is
-the transpose by its formal adjoint `Q`, conjugated by isomorphisms of `H^{s,p}` spaces under
-which a distributional section of `F` pairs with a smooth section `w` as with the test
-`⟪w, ·⟫ ρ`. -/
+/-- Read through the isomorphisms $`v \mapsto \langle v, \cdot \rangle \rho`, the action of
+{lean}`P` on distributional sections is the transpose by its formal adjoint {lean}`Q`, conjugated by
+isomorphisms of $`H^{s,p}` spaces under which a distributional section of {lean}`F` pairs with a
+smooth section $`w` as with the test $`\langle w, \cdot \rangle \rho`. -/
 private theorem exists_toLinearMap_eq_arrowCongr
     (hgE : ∀ x (v w : E x), gE.inner x v w = ⟪v, w⟫)
     (hgF : ∀ x (v w : F x), gF.inner x v w = ⟪v, w⟫)
@@ -474,8 +489,8 @@ private theorem exists_toLinearMap_eq_arrowCongr
     exact besselPotentialPairing_besselPotentialMapDual B B' gF hp hp_top S w
 
 omit [NeZero n] in
-/-- `w ↦ ⟪w, ·⟫ ρ` identifies the smooth solutions of `Q w = 0` with the dual-density tests killed
-by the density transpose of `P`. -/
+/-- $`w \mapsto \langle w, \cdot \rangle \rho` identifies the smooth solutions of $`Q(w) = 0` with
+the dual-density tests killed by the density transpose of {lean}`P`. -/
 private theorem nonempty_linearEquiv_ker_densityTranspose
     (hgE : ∀ x (v w : E x), gE.inner x v w = ⟪v, w⟫)
     (hgF : ∀ x (v w : F x), gF.inner x v w = ⟪v, w⟫)
@@ -493,13 +508,13 @@ private theorem nonempty_linearEquiv_ker_densityTranspose
   · obtain ⟨w, rfl⟩ := Λ.surjective φ
     exact ⟨w, (densityTranspose_dualDensityCLE_eq_zero_iff gE gF hgE hgF hP hQ hPQ w).1 hφ, rfl⟩
 
-/-- The solvability criterion, the cokernel and the index of `P` on distributional sections, for
-bundles with fibre metrics. Through the isomorphisms `v ↦ ⟪v, ·⟫ ρ` of `E` and `F` with their
-dual-density bundles, the action of `P` is the transpose by a formal adjoint `Q` of `P`, whose
-range, cokernel and index are known
-(`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff` in this namespace); and
-`w ↦ ⟪w, ·⟫ ρ` maps the smooth solutions of `Q w = 0` onto the dual-density tests killed by the
-density transpose of `P`. -/
+/-- The solvability criterion, the cokernel and the index of {lean}`P` on distributional sections,
+for bundles with fibre metrics. Through the isomorphisms $`v \mapsto \langle v, \cdot \rangle \rho`
+of {lean}`E` and {lean}`F` with their dual-density bundles, the action of {lean}`P` is the transpose
+by a formal adjoint $`Q` of {lean}`P`, whose range, cokernel and index are known
+({name}`mem_range_besselPotentialSectionPseudodifferentialDualCLM_iff` in this namespace); and
+$`w \mapsto \langle w, \cdot \rangle \rho` maps the smooth solutions of $`Q(w) = 0` onto the
+dual-density tests killed by the density transpose of {lean}`P`. -/
 private theorem mem_range_iff_and_index_of_metric
     (hgE : ∀ x (v w : E x), gE.inner x v w = ⟪v, w⟫)
     (hgF : ∀ x (v w : F x), gF.inner x v w = ⟪v, w⟫)
@@ -586,8 +601,8 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
     (fun x ↦ F x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The solvability criterion, the cokernel and the index of `P` on distributional sections: the
-form of `mem_range_iff_and_index_of_metric` without metrics, which the proof installs. -/
+/-- The solvability criterion, the cokernel and the index of {lean}`P` on distributional sections:
+the form of {name}`mem_range_iff_and_index_of_metric` without metrics, which the proof installs. -/
 private theorem mem_range_iff_and_index
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :
@@ -627,12 +642,13 @@ private theorem mem_range_iff_and_index
   exact mem_range_iff_and_index_of_metric A B gE gF (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) hgE hgF hP
     hPe hp hp_top s
 
-/-- **Solvability of elliptic equations on distributional sections.** On a compact manifold of
-positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m`, let `A` and `B` be square chart partitions of the dual-density bundles of `E` and `F`,
-and let `1 < p < ∞`. For real `s`, an element `S` of `H^{s - m,p}(B)` is `P u` for some `u` in
-`H^{s,p}(A)` exactly when the distributional section it represents vanishes at every dual-density
-test `φ` of `F` with `Pᵗ φ = 0`, for the density transpose `Pᵗ` of `P`. -/
+/-- *Solvability of elliptic equations on distributional sections.* On a compact manifold of
+positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m`, let {lean}`A` and {lean}`B` be square chart partitions of the
+dual-density bundles of {lean}`E` and {lean}`F`, and let $`1 < p < \infty`. For real {lean}`s`, an
+element {lean}`S` of $`H^{s - m,p}(B)` is $`P(u)` for some $`u` in $`H^{s,p}(A)` exactly when the
+distributional section it represents vanishes at every dual-density test $`\varphi` of {lean}`F`
+with $`P^t \varphi = 0`, for the density transpose $`P^t` of {lean}`P`. -/
 theorem mem_range_besselPotentialSectionPseudodifferentialCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) (S : B.besselPotentialSpace (s - m) p) :
@@ -643,9 +659,10 @@ theorem mem_range_besselPotentialSectionPseudodifferentialCLM_iff
           B.besselPotentialToDistribution (s - m) p S φ = 0 :=
   (mem_range_iff_and_index A B hP hPe hp hp_top s).1 S
 
-/-- **The compatibility conditions are finitely many.** On a compact manifold of positive
-dimension, the dual-density tests of `F` killed by the density transpose of an elliptic classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` form a finite-dimensional real vector space. -/
+/-- *The compatibility conditions are finitely many.* On a compact manifold of positive dimension,
+the dual-density tests of {lean}`F` killed by the density transpose of an elliptic classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` form a finite-dimensional real vector
+space. -/
 theorem finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -656,12 +673,13 @@ theorem finiteDimensional_ker_densityTranspose_sectionPseudodifferentialCLM
     (V := fun x ↦ F x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x)
   exact (mem_range_iff_and_index A B hP hPe (p := 2) (by norm_num) ENNReal.ofNat_ne_top 0).2.1
 
-/-- **The cokernel of an elliptic operator on distributional sections.** On a compact manifold of
-positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m`, let `A` and `B` be square chart partitions of the dual-density bundles of `E` and `F`,
-and let `1 < p < ∞`. For real `s`, the cokernel of `P : H^{s,p}(A) → H^{s - m,p}(B)` has the real
-dimension of the space of dual-density tests `φ` of `F` with `Pᵗ φ = 0`: by
-`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialCLM_iff`,
+/-- *The cokernel of an elliptic operator on distributional sections.* On a compact manifold of
+positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m`, let {lean}`A` and {lean}`B` be square chart partitions of the
+dual-density bundles of {lean}`E` and {lean}`F`, and let $`1 < p < \infty`. For real {lean}`s`, the
+cokernel of $`P : H^{s,p}(A) \to H^{s - m,p}(B)` has the real dimension of the space of dual-density
+tests $`\varphi` of {lean}`F` with $`P^t \varphi = 0`: by
+{name}`TauCeti.IsSectionClassicalElliptic.mem_range_besselPotentialSectionPseudodifferentialCLM_iff`,
 these are independent compatibility conditions cutting out the range. -/
 theorem finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
@@ -671,13 +689,14 @@ theorem finrank_quotient_range_besselPotentialSectionPseudodifferentialCLM
       Module.finrank ℝ (sectionPseudodifferentialCLM P hP).densityTranspose.ker :=
   (mem_range_iff_and_index A B hP hPe hp hp_top s).2.2.1
 
-/-- **The index of an elliptic operator on distributional sections is `dim ker P - dim ker Pᵗ`.**
-On a compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m`, let `A` and `B` be square chart partitions of the
-dual-density bundles of `E` and `F`, and let `1 < p < ∞`. For real `s`, the index over `ℝ` of
-`P : H^{s,p}(A) → H^{s - m,p}(B)` is the real dimension of the space of smooth solutions of
-`P u = 0` minus that of the space of dual-density tests `φ` of `F` with `Pᵗ φ = 0`, for the density
-transpose `Pᵗ` of `P`. -/
+/-- *The index of an elliptic operator on distributional sections is
+$`\dim \ker P - \dim \ker P^t`.* On a compact manifold of positive dimension, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, let {lean}`A` and {lean}`B` be square chart partitions of the dual-density bundles of
+{lean}`E` and {lean}`F`, and let $`1 < p < \infty`. For real {lean}`s`, the index over $`\mathbb{R}`
+of $`P : H^{s,p}(A) \to H^{s - m,p}(B)` is the real dimension of the space of smooth solutions of
+$`P(u) = 0` minus that of the space of dual-density tests $`\varphi` of {lean}`F` with
+$`P^t \varphi = 0`, for the density transpose $`P^t` of {lean}`P`. -/
 theorem index_besselPotentialSectionPseudodifferentialCLM_eq_finrank_sub_finrank
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :

@@ -8,55 +8,63 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalPower
 public import TauCeti.Analysis.Pseudodifferential.Composition.Division
 import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.DifferentialOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# From the negative power `A^{-σ}` to `A^{-(σ + 1)}` for an operator of Laplace type
+# From the negative power $`A^{-\sigma}` to $`A^{-(\sigma + 1)}` for an operator of Laplace type
 
-Let `D` be a real differential operator of order at most `2` on a compact manifold `M` modelled on
-`ℝⁿ` whose geometric principal symbol is negative definite (an operator of Laplace type such as
-`1 - Δ`), `P` its complexification, and `A` the realization of `P` in `L²(M, μ)`, assumed
-self-adjoint, strictly positive and with compact resolvent. Balakrishnan's formula describes the
-negative powers `A^{-σ}` for `0 < σ < 1` as chart quantizations of classical symbols
-(`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
-This file passes from `A^{-σ}` to `A^{-(σ + 1)} = A^{-1} A^{-σ}` without a new contour integral.
+Let $`D` be a real differential operator of order at most $`2` on a compact manifold $`M` modelled
+on $`\mathbb{R}^n` whose geometric principal symbol is negative definite (an operator of Laplace
+type such as $`1 - \Delta`), $`P` its complexification, and $`A` the realization of $`P` in
+$`L^2(M, \mu)`, assumed self-adjoint, strictly positive and with compact resolvent. Balakrishnan's
+formula describes the negative powers $`A^{-\sigma}` for $`0 < \sigma < 1` as chart quantizations of
+classical symbols
+({name}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
+This file passes from $`A^{-\sigma}` to $`A^{-(\sigma + 1)} = A^{-1} A^{-\sigma}` without a new
+contour integral.
 
-**The step.** This needs only that `P` is elliptic of order `2`. Suppose that
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S` for classical symbols `cᵢ` of order `a ≤ 0` vanishing at the
-positions outside closed sets `Kᵢ`, with `S : L²(M, μ) → H^{2 s}(M)` for every `s`. Let `p'ᵢ`
-be the symbols of `P` in the charts near the supports of cutoffs `ψᵢ` with `ψᵢ = 1` on `Kᵢ` and
-`θᵢ = 1` on the support of `ψᵢ`, with elliptic principal symbols. In each chart, dividing `cᵢ`
-by `p'ᵢ` (`TauCeti.ClassicalSymbol.exists_isSmoothing_sharp_sub`) gives classical symbols `c'ᵢ`
-of order `a - 2`, vanishing outside the support of `ψᵢ`, with principal symbol `σ(p'ᵢ)⁻¹ σ(cᵢ)`,
-such that `p'ᵢ # c'ᵢ - cᵢ` is smoothing. Since
-`P ∘ ∑ᵢ θᵢ Op(c'ᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # c'ᵢ) φᵢ`
-(`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization`), the
-operator `T = ∑ᵢ θᵢ Op(c'ᵢ) φᵢ` satisfies `A T = A^{-σ} + R` with `R` mapping `L²(M, μ)` into every
-`H^{2 s}(M)`. Applying the Green operator `A^{-1}`, which gains two orders, gives
-`A^{-(σ + 1)} = T - A^{-1} R`, again of the same form
-(`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`).
+*The step.* This needs only that $`P` is elliptic of order $`2`. Suppose that
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S` for classical symbols $`c_i`
+of order $`a \le 0` vanishing at the positions outside closed sets $`K_i`, with
+$`S : L^2(M, \mu) \to H^{2 s}(M)` for every $`s`. Let $`p'_i` be the symbols of $`P` in the charts
+near the supports of cutoffs $`\psi_i` with $`\psi_i = 1` on $`K_i` and $`\theta_i = 1` on the
+support of $`\psi_i`, with elliptic principal symbols. In each chart, dividing $`c_i` by $`p'_i`
+({name}`TauCeti.ClassicalSymbol.exists_isSmoothing_sharp_sub`) gives classical symbols $`c'_i` of
+order $`a - 2`, vanishing outside the support of $`\psi_i`, with principal symbol
+$`\sigma(p'_i)^{-1} \sigma(c_i)`, such that $`p'_i \# c'_i - c_i` is smoothing. Since
+$`P \circ \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c'_i) \varphi_i`
+({name}`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization`),
+the operator $`T = \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i` satisfies
+$`A T = A^{-\sigma} + R` with $`R` mapping $`L^2(M, \mu)` into every $`H^{2 s}(M)`. Applying the
+Green operator $`A^{-1}`, which gains two orders, gives $`A^{-(\sigma + 1)} = T - A^{-1} R`, again
+of the same form
+({forward}`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`).
 
-**The powers `1 < σ < 2`.** Starting from Balakrishnan's description of `A^{-(σ - 1)}`, the step
-shows that `A^{-σ}` is the chart quantization of classical symbols of order `-2 σ` with principal
-symbols `ψᵢ q ^ (-σ)`, `q` being the principal symbol of `D` read in the chart, modulo an operator
-mapping `L²(M, μ)` into every `H^{2 s}(M)`. The division enlarges the supports of the symbols, so
-this uses two cutoffs: the symbols of `A^{-(σ - 1)}` live in the support of `ψᵢ`, and those of
-`A^{-σ}` in the support of a cutoff `χᵢ` equal to `1` there.
+*The powers $`1 < \sigma < 2`.* Starting from Balakrishnan's description of $`A^{-(\sigma - 1)}`,
+the step shows that $`A^{-\sigma}` is the chart quantization of classical symbols of order
+$`-2 \sigma` with principal symbols $`\psi_i q^{-\sigma}`, $`q` being the principal symbol of $`D`
+read in the chart, modulo an operator mapping $`L^2(M, \mu)` into every $`H^{2 s}(M)`. The division
+enlarges the supports of the symbols, so this uses two cutoffs: the symbols of $`A^{-(\sigma - 1)}`
+live in the support of $`\psi_i`, and those of $`A^{-\sigma}` in the support of a cutoff $`\chi_i`
+equal to $`1` there.
 
 ## Main results
 
-* `TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`: if
-  `A^{-σ}` is a chart quantization of classical symbols modulo operators gaining every order, so is
-  `A^{-(σ + 1)}`, with the principal symbols divided by those of `P`.
-* `exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub_of_mem_Ioo`
-  (in the namespace `TauCeti`): for `1 < σ < 2`, the negative power `A^{-σ}` of an operator of
-  Laplace type is a chart quantization of classical symbols of order `-2 σ` with principal symbols
-  `ψᵢ q ^ (-σ)`.
+* {forward}`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`:
+  if $`A^{-\sigma}` is a chart quantization of classical symbols modulo operators gaining every
+  order, so is $`A^{-(\sigma + 1)}`, with the principal symbols divided by those of $`P`.
+* {forward (full := TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub_of_mem_Ioo)}`exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub_of_mem_Ioo`
+  (in the namespace TauCeti): for $`1 < \sigma < 2`, the negative power $`A^{-\sigma}` of an
+  operator of Laplace type is a chart quantization of classical symbols of order $`-2 \sigma` with
+  principal symbols $`\psi_i q^{-\sigma}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers and their symbols).
 -/
 
@@ -81,12 +89,14 @@ variable {D : differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M;
   {φ ψ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
   (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
 
-/-- **`P` after a chart quantization, read in `L²`.** Let `c'ᵢ` be symbols of order `a - 2`,
-vanishing outside the supports of the `ψᵢ`, whose compositions with the symbols `p'ᵢ` of `P` in the
-charts are `cᵢ + dᵢ`, for symbols `cᵢ` of order `a` and `dᵢ` of order `a - 2 s`. Then for
-`x ∈ H⁰(M)`, the image in `L²(M, μ)` of `∑ᵢ θᵢ Op(c'ᵢ) φᵢ x ∈ H^{2 - a}(M)` lies in the domain of
-the realization `A` of `P`, and `A` sends it to the image of
-`∑ᵢ θᵢ Op(cᵢ) φᵢ x + ∑ᵢ θᵢ Op(dᵢ) φᵢ x`. -/
+/-- *$`P` after a chart quantization, read in $`L^2`.* Let $`c'_i` be symbols of order $`a - 2`,
+vanishing outside the supports of the $`\psi_i`, whose compositions with the symbols $`p'_i` of $`P`
+in the charts are $`c_i + d_i`, for symbols $`c_i` of order {lean}`a` and $`d_i` of order
+$`a - 2 s`. Then for $`x \in H^0(M)`, the image in $`L^2(M, \mu)` of
+$`\sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i x \in H^{2 - a}(M)` lies in the domain of the
+realization $`A` of $`P`, and $`A` sends it to the image of
+$`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i x + \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i x`.
+-/
 private theorem chartSobolevRealization_chartSobolevQuantization_eq_add
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)
     {κ : Type*} {k' : ι → κ → ℕ} {s' : ι → Finset κ} {v' : ∀ i α, Fin (k' i α) → CoordinateSpace n}
@@ -146,25 +156,27 @@ private theorem chartSobolevRealization_chartSobolevQuantization_eq_add
   rw [← chartSobolevToLp_apply he φ hμ hφ, ← chartSobolevToLp_apply he φ hμ hφ,
     chartSobolevToLp_chartSobolevInclusion, chartSobolevToLp_chartSobolevInclusion]
 
-/-- **From `A^{-σ}` to `A^{-(σ + 1)}`.** Let `D` be a real differential operator of order at most
-`2` on `M` whose complexification `P` is elliptic of order `2` (Laplace type is not needed here),
-let the charts `eᵢ` and the cutoffs `φᵢ`, `θᵢ` be as in
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
-let the realization `A` of `P` in `L²(M, μ)` with domain `H²(M)` be self-adjoint, strictly positive
-and with compact resolvent, and let `p'ᵢ` be classical symbols of differential operators of order
-at most `2` on `ℝⁿ` with elliptic principal symbols, equal near the supports of cutoffs `ψᵢ` to the
-symbols of `D` read in the charts, where `θᵢ = 1`. Suppose that
+/-- *From $`A^{-\sigma}` to $`A^{-(\sigma + 1)}`.* Let {lean}`D` be a real differential operator of
+order at most $`2` on {lean}`M` whose complexification $`P` is elliptic of order $`2` (Laplace type
+is not needed here), let the charts $`e_i` and the cutoffs $`\varphi_i`, $`\theta_i` be as in
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
+let the realization $`A` of $`P` in $`L^2(M, \mu)` with domain $`H^2(M)` be self-adjoint, strictly
+positive and with compact resolvent, and let $`p'_i` be classical symbols of differential operators
+of order at most $`2` on $`\mathbb{R}^n` with elliptic principal symbols, equal near the supports of
+cutoffs $`\psi_i` to the symbols of {lean}`D` read in the charts, where $`\theta_i = 1`. Suppose
+that
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`
 
-for classical symbols `cᵢ` of order `a ≤ 0` vanishing at the positions outside closed sets `Kᵢ`
-on which `ψᵢ = 1`, with an operator `S : L²(M, μ) → H^{2 s}(M)` for each `s ≥ 0`. Then there are
-classical symbols `c'ᵢ` of order `a - 2`, vanishing outside the supports of the `ψᵢ`, with principal
-symbols `σ(p'ᵢ)⁻¹ ∘ σ(cᵢ)`, such that for each `s ≥ 0`
+for classical symbols $`c_i` of order $`a \le 0` vanishing at the positions outside closed sets
+$`K_i` on which $`\psi_i = 1`, with an operator $`S : L^2(M, \mu) \to H^{2 s}(M)` for each
+$`s \ge 0`. Then there are classical symbols $`c'_i` of order $`a - 2`, vanishing outside the
+supports of the $`\psi_i`, with principal symbols $`\sigma(p'_i)^{-1} \circ \sigma(c_i)`, such that
+for each $`s \ge 0`
 
-`A^{-(σ + 1)} = ∑ᵢ θᵢ Op(c'ᵢ) φᵢ - S'`
+$`A^{-(\sigma + 1)} = \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i - S'`
 
-with an operator `S' : L²(M, μ) → H^{2 s}(M)`. -/
+with an operator $`S' : L^2(M, \mu) \to H^{2 s}(M)`. -/
 theorem exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub
     (hPe : IsClassicalElliptic 2 (ContMDiffMap.complexifyLinearMap D.val))
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)
@@ -245,7 +257,7 @@ theorem exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantizatio
   rw [← hT, ← hσ, map_add, map_add, LinearPMap.negPow_one hpos]
   abel
 
-/-- Dividing the scalar symbol `ψ q ^ (-τ)` by `q > 0` gives `ψ q ^ (-(τ + 1))`. -/
+/-- Dividing the scalar symbol $`\psi q^{-\tau}` by $`q > 0` gives $`\psi q^{-(\tau + 1)}`. -/
 private theorem inverse_smul_id_comp_smul_id {q : ℝ} (hq : 0 < q) (ψ τ : ℝ) :
     ((q : ℂ) • ContinuousLinearMap.id ℂ ℂ).inverse ∘L
         ((ψ * q ^ (-τ)) • ContinuousLinearMap.id ℂ ℂ) =
@@ -260,7 +272,7 @@ private theorem inverse_smul_id_comp_smul_id {q : ℝ} (hq : 0 < q) (ψ τ : ℝ
   ring
 
 /-- Transporting classical symbols to an equal order does not change their chart quantization
-read in `L²`. -/
+read in $`L^2`. -/
 private theorem chartSobolevToLp_comp_chartSobolevQuantization_inclusion {a a' : ℝ}
     (ha' : a' ≤ 0) (hk : a = a' - ((0 : ℕ) : ℝ)) {c : ι → ClassicalSymbol n ℂ ℂ a}
     (hc : ∀ i, (c i).toSymbol.HasCompactSpatialSupport)
@@ -280,11 +292,11 @@ private theorem chartSobolevToLp_comp_chartSobolevQuantization_inclusion {a a' :
     ClassicalSymbol.toSymbol_inclusion] at key ⊢
   rw [← chartSobolevToLp_chartSobolevInclusion (h := sub_le_sub_left hle 0), key]
 
-/-- **The principal symbol in one chart.** Let `p'` be the classical symbol of a differential
-operator of order at most `2` whose summands of order `2` make up `q • id` with `q > 0` off the zero
-frequency, and `q₀` the corresponding function for a second such symbol that agrees with `p'` at
-the positions of the support of `ψ`. Then dividing `ψ q₀ ^ (-τ)` by the principal symbol of `p'`
-gives `ψ q ^ (-(τ + 1))`. -/
+/-- *The principal symbol in one chart.* Let $`p'` be the classical symbol of a differential
+operator of order at most $`2` whose summands of order $`2` make up $`q \cdot id` with $`q > 0` off
+the zero frequency, and {lean}`q₀` the corresponding function for a second such symbol that agrees
+with $`p'` at the positions of the support of {lean}`ψ`. Then dividing $`\psi q_0^{-\tau}` by the
+principal symbol of $`p'` gives $`\psi q^{-(\tau + 1)}`. -/
 private theorem coefficient_principal_inverse_comp_smul_id {κ κ' : Type*} {k : κ → ℕ}
     {s : Finset κ} {v : ∀ α, Fin (k α) → CoordinateSpace n}
     {b : κ → CoordinateSpace n → ℂ →L[ℂ] ℂ} (hb : ∀ α ∈ s, ContDiff ℝ ∞ (b α))
@@ -312,21 +324,24 @@ private theorem coefficient_principal_inverse_comp_smul_id {κ κ' : Type*} {k :
     ext
     simp [hψx]
 
-/-- **The negative powers `1 < σ < 2` of an operator of Laplace type are chart quantizations of
-classical symbols.** Let `D`, `P`, the charts `eᵢ` and the cutoffs `φᵢ`, `ψᵢ`, `θᵢ` be as in
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
-and let `χᵢ` be cutoffs with `χᵢ = 1` on the support of `ψᵢ` and `θᵢ = 1` on the support of `χᵢ`.
-Suppose that the realization `A` of `P` in `L²(M, μ)` with domain `H²(M)` is self-adjoint, strictly
-positive and has compact resolvent, and let `1 < σ < 2`. Then, with `q i` the principal symbol of
-`D` read in the chart `eᵢ`, there are classical symbols `cᵢ` of order `-2 σ`, vanishing at the
-positions outside the support of `χᵢ`, with principal symbol `ψᵢ(x) q i (x, ξ) ^ (-σ)` at
-frequencies `‖ξ‖ > 2`, such that for every `s ≥ 0` there is a bounded operator
-`S : L²(M, μ) → H^{2 s}(M)` with
+/-- *The negative powers $`1 < \sigma < 2` of an operator of Laplace type are chart quantizations of
+classical symbols.* Let {lean}`D`, $`P`, the charts $`e_i` and the cutoffs $`\varphi_i`, $`\psi_i`,
+$`\theta_i` be as in
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
+and let $`\chi_i` be cutoffs with $`\chi_i = 1` on the support of $`\psi_i` and $`\theta_i = 1` on
+the support of $`\chi_i`. Suppose that the realization $`A` of $`P` in $`L^2(M, \mu)` with domain
+$`H^2(M)` is self-adjoint, strictly positive and has compact resolvent, and let $`1 < \sigma < 2`.
+Then, with $`q(i)` the principal symbol of {lean}`D` read in the chart $`e_i`, there are classical
+symbols $`c_i` of order $`-2 \sigma`, vanishing at the positions outside the support of $`\chi_i`,
+with principal symbol $`\psi_i(x) q i (x, \xi)^{-\sigma}` at frequencies $`\|\xi\| > 2`, such that
+for every $`s \ge 0` there is a bounded operator $`S : L^2(M, \mu) \to H^{2 s}(M)` with
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`,
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`,
 
-the chart quantization `H⁰(M) → H^{2 σ}(M)` of the `cᵢ` read in `L²(M, μ)`. The symbols `cᵢ` do not
-depend on `s`, so `A^{-σ} - ∑ᵢ θᵢ Op(cᵢ) φᵢ` maps `L²(M, μ)` into every `H^{2 s}(M)`. -/
+the chart quantization $`H^0(M) \to H^{2 \sigma}(M)` of the $`c_i` read in $`L^2(M, \mu)`. The
+symbols $`c_i` do not depend on $`s`, so
+$`A^{-\sigma} - \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` maps $`L^2(M, \mu)` into every
+$`H^{2 s}(M)`. -/
 theorem
     exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub_of_mem_Ioo
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →

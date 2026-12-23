@@ -16,21 +16,22 @@ set_option doc.verso true
 /-!
 # The displacement kernel of a pseudodifferential operator
 
-Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in `V →L[ℂ] W`. Formally the
-Schwartz kernel of its Kohn–Nirenberg quantization is
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`. Formally the Schwartz kernel of its Kohn–Nirenberg
+quantization is
 
-`K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ = k_x(x - y)`,
+$`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) a(x, \xi) \, d\xi = k_x(x - y)`,
 
 where, at each position $`x`, the *displacement kernel* $`k_x` is the inverse Fourier transform of
-the angular-frequency slice `ζ ↦ a(x, 2πζ)`. That slice has temperate growth
+the angular-frequency slice $`\zeta \mapsto a(x, 2\pi\zeta)`. That slice has temperate growth
 ({name}`TauCeti.Symbol.hasTemperateGrowth_coefficient_frequency`), so $`k_x` is a tempered
-distribution with values in `V →L[ℂ] W` for every symbol, of every order
-({forward}`TauCeti.Symbol.displacementKernel`). This file proves that it is the kernel of
-$`\operatorname{Op}(a)` in the displacement variable $`z = x - y`, and that its Fourier transform is
-the symbol:
+distribution with values in the continuous $`\mathbb{C}`-linear maps from $`V` to $`W` for every
+symbol, of every order ({forward}`TauCeti.Symbol.displacementKernel`). This file proves that it is
+the kernel of $`\operatorname{Op}(a)` in the displacement variable $`z = x - y`, and that its
+Fourier transform is the symbol:
 
-* *Fourier transform.* The Fourier transform of $`k_x` is the function `ζ ↦ a(x, 2πζ)`, that is
-  $`a(x, \xi)` in the angular frequency `ξ = 2πζ`
+* *Fourier transform.* The Fourier transform of $`k_x` is the function
+  $`\zeta \mapsto a(x, 2\pi\zeta)`, that is $`a(x, \xi)` in the angular frequency $`\xi = 2\pi\zeta`
   ({forward}`TauCeti.Symbol.fourier_displacementKernel`), and this characterizes $`k_x`
   ({forward}`TauCeti.Symbol.eq_displacementKernel_iff`).
 * *The operator.* For a Schwartz function $`\psi` and $`v \in V`,
@@ -38,7 +39,8 @@ the symbol:
   ({forward}`TauCeti.Symbol.quantizeSchwartzValue_eq_displacementKernel_apply`), and these values
   determine $`k_x` ({forward}`TauCeti.Symbol.eq_displacementKernel_of_forall`).
 * *The Schwartz kernel.* For real test functions $`\varphi`, $`\psi` and $`v \in V`, the Schwartz
-  kernel pairs with $`\varphi \otimes \psi` as `K_a(φ ⊗ ψ) v = ∫ φ(x) k_x(z ↦ ψ(x - z)) v dx`
+  kernel pairs with $`\varphi \otimes \psi` as
+  $`K_a(\varphi \otimes \psi) v = \int \varphi(x) k_x(z \mapsto \psi(x - z)) v \, dx`
   ({forward}`TauCeti.Symbol.schwartzKernel_prodSMulCLM_apply_eq_integral_displacementKernel`): in
   the displacement variable, $`K_a(x, x - z)` is $`k_x(z)`.
 * *Vanishing.* Hence $`k_x = 0` exactly when $`a(x, \xi) = 0` for every $`\xi`
@@ -54,8 +56,10 @@ The displacement kernel is linear in the symbol ({forward}`TauCeti.Symbol.displa
 orders ({forward}`TauCeti.Symbol.displacementKernel_congr`).
 
 The identity for the operator is a computation with the Fourier transform: the inverse Fourier
-transform of $`z \mapsto \psi(x - z)` at $`\zeta` is `exp(2πi ⟪ζ, x⟫) 𝓕ψ(ζ)`, which is exactly the
-factor multiplying `a(x, 2πζ)` in `Op(a)(ψ v)(x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) 𝓕(ψ v)(ζ) dζ`.
+transform of $`z \mapsto \psi(x - z)` at $`\zeta` is
+$`\exp(2\pi i \langle \zeta, x \rangle) \mathcal{F}\psi(\zeta)`, which is exactly the factor
+multiplying $`a(x, 2\pi\zeta)` in
+$`\operatorname{Op}(a)(\psi v)(x) = \int \exp(2\pi i \langle \zeta, x \rangle) a(x, 2\pi\zeta) \mathcal{F}(\psi v)(\zeta) \, d\zeta`.
 
 ## References
 
@@ -81,9 +85,10 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
 /-- The *displacement kernel* $`k_x` of a symbol {lean}`a` at the position {lean}`x`: the inverse
-Fourier transform of the angular-frequency slice `ζ ↦ a(x, 2πζ)`, a tempered distribution with
-values in {lean}`V →L[ℂ] W`. In the displacement variable $`z = x - y`, it is the Schwartz kernel of
-$`\operatorname{Op}(a)`: $`\operatorname{Op}(a)(\psi v)(x) = k_x(z \mapsto \psi(x - z)) v`
+Fourier transform of the angular-frequency slice $`\zeta \mapsto a(x, 2\pi\zeta)`, a tempered
+distribution with values in {lean}`V →L[ℂ] W`. In the displacement variable $`z = x - y`, it is the
+Schwartz kernel of $`\operatorname{Op}(a)`:
+$`\operatorname{Op}(a)(\psi v)(x) = k_x(z \mapsto \psi(x - z)) v`
 ({forward}`TauCeti.Symbol.quantizeSchwartzValue_eq_displacementKernel_apply`). -/
 def displacementKernel (a : Symbol n V W m) (x : CoordinateSpace n) :
     𝓢'(CoordinateSpace n, V →L[ℂ] W) :=
@@ -98,15 +103,16 @@ theorem displacementKernel_apply (a : Symbol n V W m) (x : CoordinateSpace n)
   rw [displacementKernel, TemperedDistribution.fourierInv_apply]
   exact Function.HasTemperateGrowth.toTemperedDistribution_apply _ _ _
 
-/-- *The Fourier transform of the displacement kernel* is the function `ζ ↦ a(x, 2πζ)`, which is
-the symbol $`a(x, \xi)` in the angular frequency `ξ = 2πζ`. -/
+/-- *The Fourier transform of the displacement kernel* is the function
+$`\zeta \mapsto a(x, 2\pi\zeta)`, which is the symbol $`a(x, \xi)` in the angular frequency
+$`\xi = 2\pi\zeta`. -/
 theorem fourier_displacementKernel (a : Symbol n V W m) (x : CoordinateSpace n) :
     𝓕 (a.displacementKernel x) =
       (a.hasTemperateGrowth_coefficient_two_pi_smul x).toTemperedDistribution :=
   FourierTransform.fourier_fourierInv_eq _
 
 /-- The displacement kernel is the only tempered distribution whose Fourier transform is the
-angular-frequency slice `ζ ↦ a(x, 2πζ)`. -/
+angular-frequency slice $`\zeta \mapsto a(x, 2\pi\zeta)`. -/
 theorem eq_displacementKernel_iff {a : Symbol n V W m} {x : CoordinateSpace n}
     {T : 𝓢'(CoordinateSpace n, V →L[ℂ] W)} :
     T = a.displacementKernel x ↔
@@ -121,8 +127,8 @@ theorem displacementKernel_congr {m' : ℝ} {a : Symbol n V W m} {b : Symbol n V
   ext φ
   simp [h]
 
-/-- The integrand `ζ ↦ g(ζ) a(x, 2πζ)` pairing a Schwartz function with the angular-frequency
-slice is integrable. -/
+/-- The integrand $`\zeta \mapsto g(\zeta) a(x, 2\pi\zeta)` pairing a Schwartz function with the
+angular-frequency slice is integrable. -/
 private theorem integrable_smul_coefficient (a : Symbol n V W m) (x : CoordinateSpace n)
     (g : 𝓢(CoordinateSpace n, ℂ)) :
     Integrable fun ζ ↦ g ζ • a.coefficient (x, (2 * π) • ζ) := by
@@ -204,7 +210,8 @@ variable [CompleteSpace V]
 
 /-- *The displacement kernel is the kernel of $`\operatorname{Op}(a)` in the displacement variable.*
 For a Schwartz function {lean}`ψ`, a vector $`v \in V` and the Schwartz function $`u = \psi v`, the
-quantization `Op(a) u (x)` is $`k_x` tested on $`z \mapsto \psi(x - z)`, applied to {lean}`v`. -/
+quantization $`\operatorname{Op}(a) u (x)` is $`k_x` tested on $`z \mapsto \psi(x - z)`, applied to
+{lean}`v`. -/
 theorem quantizeSchwartzValue_eq_displacementKernel_apply (a : Symbol n V W m)
     (x : CoordinateSpace n) {ψ φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : ∀ z, φ z = ψ (x - z)) (v : V)
     {u : 𝓢(CoordinateSpace n, V)} (hu : ∀ y, u y = ψ y • v) :
@@ -247,8 +254,8 @@ variable [CompleteSpace W]
 
 /-- *The Schwartz kernel in the displacement variable.* For real test functions {lean}`φ`, {lean}`ψ`
 and $`v \in V`, the Schwartz kernel of $`\operatorname{Op}(a)` pairs with $`\varphi \otimes \psi` as
-`K_a(φ ⊗ ψ) v = ∫ φ(x) k_x(z ↦ ψ(x - z)) v dx`, where {lean}`ψ'` is {lean}`ψ` read as a complex
-Schwartz function. Formally, $`K_a(x, x - z) = k_x(z)`. -/
+$`K_a(\varphi \otimes \psi) v = \int \varphi(x) k_x(z \mapsto \psi(x - z)) v \, dx`, where
+{lean}`ψ'` is {lean}`ψ` read as a complex Schwartz function. Formally, $`K_a(x, x - z) = k_x(z)`. -/
 theorem schwartzKernel_prodSMulCLM_apply_eq_integral_displacementKernel (a : Symbol n V W m)
     (φ ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (v : V) {ψ' : 𝓢(CoordinateSpace n, ℂ)}
     (hψ : ∀ y, ψ' y = ψ y) :

@@ -14,71 +14,81 @@ import TauCeti.Analysis.Pseudodifferential.SchwartzMapping
 import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 import TauCeti.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators on test functions of a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`. Its complex test functions are the bundle tests
-`TauCeti.BundleTest` of the trivial bundle with fibre `ℂ`: on a compact manifold these are all the
-complex-valued smooth functions on `M` (`TauCeti.BundleTest.contMDiffMapEquiv`), now with the test
-topology. This file shows that a classical pseudodifferential operator `P` of order `m` on `M`
-(`TauCeti.classicalPseudodifferentialOperators`) acts **continuously** on the test functions
-(`TauCeti.BundleTest.pseudodifferentialCLM`). Hence the transpose map `T ↦ T ∘ P` acts
-continuously on the continuous linear maps from test functions to a topological module `G`,
-distribution densities on `M` among them (`TauCeti.BundleTest.pseudodifferentialDualCLM`). On
-distribution densities this map is the action of the transpose `ᵗP`. `Manifold/Transpose.lean`
-shows that, in positive dimension and for a measure with a smooth positive density, `ᵗP` is
-itself a classical pseudodifferential operator of order `m`
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`), and that the
-map `T ↦ T ∘ ᵗP` extends the scalar operator `P` from smooth functions to distributions
-(`TauCeti.BundleTest.pseudodifferentialDualCLM_apply_eq_integral_mul`). This file is
-the counterpart for pseudodifferential operators of the action of differential operators
-(`TauCeti.BundleTest.localOperatorCLM`, `TauCeti.BundleTest.localOperatorDualCLM`), which are
-local and hence continuous by Peetre's theorem.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`. Its complex test functions are the
+bundle tests {name}`TauCeti.BundleTest` of the trivial bundle with fibre $`\mathbb{C}`: on a compact
+manifold these are all the complex-valued smooth functions on $`M`
+({name}`TauCeti.BundleTest.contMDiffMapEquiv`), now with the test topology. This file shows that a
+classical pseudodifferential operator $`P` of order $`m` on $`M`
+({name}`TauCeti.classicalPseudodifferentialOperators`) acts *continuously* on the test functions
+({forward}`TauCeti.BundleTest.pseudodifferentialCLM`). Hence the transpose map
+$`T \mapsto T \circ P` acts continuously on the continuous linear maps from test functions to a
+topological module $`G`, distribution densities on $`M` among them
+({forward}`TauCeti.BundleTest.pseudodifferentialDualCLM`). On distribution densities this map is the
+action of the transpose $`{}^{t}P`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Transpose` shows that, in positive
+dimension and for a measure with a smooth positive density, $`{}^{t}P` is itself a classical
+pseudodifferential operator of order $`m`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Transpose")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`),
+and that the map $`T \mapsto T \circ {}^{t}P` extends the scalar operator $`P` from smooth functions
+to distributions
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Transpose")}`TauCeti.BundleTest.pseudodifferentialDualCLM_apply_eq_integral_mul`).
+This file is the counterpart for pseudodifferential operators of the action of differential
+operators
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.LocalOperator")}`TauCeti.BundleTest.localOperatorCLM`,
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.LocalOperator")}`TauCeti.BundleTest.localOperatorDualCLM`),
+which are local and hence continuous by Peetre's theorem.
 
 ## The argument
 
-On a compact manifold of positive dimension, `P` is a finite sum of chart quantizations
-(`TauCeti.exists_eq_sum_chartQuantization`), the operators
+On a compact manifold of positive dimension, $`P` is a finite sum of chart quantizations
+({name}`TauCeti.exists_eq_sum_chartQuantization`), the operators
 
-`u ↦ (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e`
+$`u \mapsto (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
 
-for a chart `e` of the maximal atlas, cutoffs `φ`, `ψ` in its target and a classical symbol `a`
-(`OpenPartialHomeomorph.chartQuantization`). Each of them is a composite of continuous linear maps
-(`OpenPartialHomeomorph.continuous_chartQuantization_bundleTest`):
+for a chart $`e` of the maximal atlas, cutoffs $`\varphi`, $`\psi` in its target and a classical
+symbol $`a` ({name}`OpenPartialHomeomorph.chartQuantization`). Each of them is a composite of
+continuous linear maps ({forward}`OpenPartialHomeomorph.continuous_chartQuantization_bundleTest`):
 
-* the chart localization `u ↦ ψ · (u ∘ e⁻¹)` of bundle tests
-  (`Bundle.Trivialization.chartLocalizationCLM`), read as a Schwartz function
-  (`ContDiffMapSupportedIn.toSchwartzMapCLM`);
-* the quantization `Op(χ a)` of the symbol `a` cut off by a test function `χ` equal to `1` near the
-  support of `φ`, whose estimates are uniform in the position, so that it is continuous on Schwartz
-  space (`TauCeti.Symbol.quantizeUniformCLM`); since `φ χ = φ`, it gives `φ · Op(a)` after the
-  cutoff by `φ`;
-* the cutoff `w ↦ φ · w` of Schwartz functions to test functions on the chart target
-  (`TestFunction.smulSchwartzMapCLM`), extended to the manifold through the chart
-  (`Bundle.Trivialization.chartTestCLM`).
+* the chart localization $`u \mapsto \psi \cdot (u \circ e^{-1})` of bundle tests
+  ({name}`Bundle.Trivialization.chartLocalizationCLM`), read as a Schwartz function
+  ({name}`ContDiffMapSupportedIn.toSchwartzMapCLM`);
+* the quantization $`\operatorname{Op}(\chi a)` of the symbol $`a` cut off by a test function
+  $`\chi` equal to $`1` near the support of $`\varphi`, whose estimates are uniform in the position,
+  so that it is continuous on Schwartz space ({name}`TauCeti.Symbol.quantizeUniformCLM`); since
+  $`\varphi \chi = \varphi`, it gives $`\varphi \cdot \operatorname{Op}(a)` after the cutoff by
+  $`\varphi`;
+* the cutoff $`w \mapsto \varphi \cdot w` of Schwartz functions to test functions on the chart
+  target ({name}`TestFunction.smulSchwartzMapCLM`), extended to the manifold through the chart
+  ({name}`Bundle.Trivialization.chartTestCLM`).
 
 In dimension zero a compact manifold is a finite set, so its test functions form a
 finite-dimensional space, on which every linear operator is continuous.
 
 ## Main declarations
 
-* `OpenPartialHomeomorph.continuous_chartQuantization_bundleTest`: a chart quantization is
+* {forward}`OpenPartialHomeomorph.continuous_chartQuantization_bundleTest`: a chart quantization is
   continuous on the test functions.
-* `TauCeti.BundleTest.pseudodifferentialCLM`: a classical pseudodifferential operator acting on
-  the test functions of a compact manifold, as a continuous linear map, with
-  `TauCeti.BundleTest.pseudodifferentialCLM_apply`. It sends the identity to the identity,
+* {forward}`TauCeti.BundleTest.pseudodifferentialCLM`: a classical pseudodifferential operator
+  acting on the test functions of a compact manifold, as a continuous linear map, with
+  {forward}`TauCeti.BundleTest.pseudodifferentialCLM_apply`. It sends the identity to the identity,
   composites to composites and sums to sums.
-* `TauCeti.BundleTest.pseudodifferentialDualCLM`: its transpose `T ↦ T ∘ P` on the continuous
-  linear functionals on test functions, as a continuous linear map, with the same algebraic API,
-  composites in the reverse order.
+* {forward}`TauCeti.BundleTest.pseudodifferentialDualCLM`: its transpose $`T \mapsto T \circ P` on
+  the continuous linear functionals on test functions, as a continuous linear map, with the same
+  algebraic API, composites in the reverse order.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators on manifolds act continuously on test functions and, by
   transposition, on distributions).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -98,7 +108,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) {m : ℝ}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] in
-/-- The cutoff `ψ` read on `M` is supported over the support of `ψ`. -/
+/-- The cutoff {lean}`ψ` read on {lean}`M` is supported over the support of {lean}`ψ`. -/
 private theorem mapsTo_tsupport_cutoffPullback (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     MapsTo e (tsupport (e.cutoffPullback he ψ 1))
       (⟨tsupport ψ, ψ.hasCompactSupport.isCompact⟩ : TopologicalSpace.Compacts _) := by
@@ -106,8 +116,8 @@ private theorem mapsTo_tsupport_cutoffPullback (ψ : 𝓓(⟨e.target, e.open_ta
   obtain ⟨y, hy, rfl⟩ := e.tsupport_cutoffPullback_subset he ψ 1 hx
   rwa [e.right_inv (ψ.tsupport_subset hy)]
 
-/-- The chart localization of a test function `u` by the cutoff `ψ`, read on `M` through the
-chart, is `ψ · (u ∘ e⁻¹)`. -/
+/-- The chart localization of a test function {lean}`u` by the cutoff {lean}`ψ`, read on {lean}`M`
+through the chart, is $`\psi \cdot (u \circ e^{-1})`. -/
 private theorem chartLocalizationCLM_cutoffPullback_apply
     [MemTrivializationAtlas (Bundle.Trivial.trivialization M ℂ)]
     (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
@@ -123,9 +133,9 @@ private theorem chartLocalizationCLM_cutoffPullback_apply
   · rw [(Bundle.Trivial.trivialization M ℂ).chartLocalization_apply_of_notMem (hy := hy),
       image_eq_zero_of_notMem_tsupport fun h ↦ hy (ψ.tsupport_subset h), zero_smul]
 
-/-- **Chart quantizations are continuous on test functions.** On a compact manifold, the chart
-quantization `u ↦ (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e` of a classical symbol `a` is continuous for
-the test topology. -/
+/-- *Chart quantizations are continuous on test functions.* On a compact manifold, the chart
+quantization $`u \mapsto (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
+of a classical symbol {lean}`a` is continuous for the test topology. -/
 theorem continuous_chartQuantization_bundleTest (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (a : ClassicalSymbol n ℂ ℂ m) :
     Continuous fun u : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ) ↦
@@ -198,10 +208,10 @@ private theorem continuous_of_dim_eq_zero (hn : n = 0)
     Module.Finite.of_injective ev fun u v huv ↦ BundleTest.ext (congrFun huv)
   exact L.continuous_of_finiteDimensional
 
-/-- **Pseudodifferential operators act continuously on test functions.** On a compact manifold
-`M` modelled on `ℝⁿ`, a classical pseudodifferential operator `P` of order `m` acting
-on the test functions of `M`, the bundle tests of the trivial bundle with fibre `ℂ`, as a
-continuous linear map for the test topology. -/
+/-- *Pseudodifferential operators act continuously on test functions.* On a compact manifold
+{lean}`M` modelled on $`\mathbb{R}^n`, a classical pseudodifferential operator {lean}`P` of order
+{lean}`m` acting on the test functions of {lean}`M`, the bundle tests of the trivial bundle with
+fibre $`\mathbb{C}`, as a continuous linear map for the test topology. -/
 def pseudodifferentialCLM (hP : P ∈ classicalPseudodifferentialOperators m) :
     BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ) →L[ℝ]
       BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ) where
@@ -216,7 +226,7 @@ def pseudodifferentialCLM (hP : P ∈ classicalPseudodifferentialOperators m) :
       (e i).continuous_chartQuantization_bundleTest (he i) (φ i) (ψ i) (a i)).congr fun u ↦ ?_
     simp
 
-/-- Read as a smooth function, `P` acting on a test function `u` is `P u`. -/
+/-- Read as a smooth function, {lean}`P` acting on a test function {lean}`u` is $`P(u)`. -/
 @[simp]
 theorem contMDiffMapEquiv_pseudodifferentialCLM (hP : P ∈ classicalPseudodifferentialOperators m)
     (u : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ)) :
@@ -271,10 +281,10 @@ section Dual
 variable {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousConstSMul ℝ G]
 
-/-- The **transpose of a pseudodifferential operator** on the functionals on test functions: a
-continuous linear functional `T` on the test functions of `M`, for instance a distribution density
-on `M`, is sent to `T ∘ P`, as a continuous linear map for the topologies of uniform convergence on
-compact sets of test functions. -/
+/-- The *transpose of a pseudodifferential operator* on the functionals on test functions: a
+continuous linear functional $`T` on the test functions of {lean}`M`, for instance a distribution
+density on {lean}`M`, is sent to $`T \circ P`, as a continuous linear map for the topologies of
+uniform convergence on compact sets of test functions. -/
 def pseudodifferentialDualCLM (hP : P ∈ classicalPseudodifferentialOperators m) :
     (BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ) →L_c[ℝ] G) →L[ℝ]
       BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Bundle.Trivial M ℂ) →L_c[ℝ] G :=

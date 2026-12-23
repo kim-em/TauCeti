@@ -10,32 +10,37 @@ import TauCeti.Analysis.Normed.Lp.SmoothApprox
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.Lp.Integral.BoundedSmul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kernel representation of `Lᵖ` extensions of quantizations
+# Kernel representation of $`L^p` extensions of quantizations
 
-Let `a` be a symbol of any order on `ℝⁿ`, with off-diagonal kernel `K`
-(`TauCeti.Symbol.offDiagonalKernel`), and let `T` be a bounded operator on `Lᵖ`, `1 ≤ p < ∞`,
-which agrees with the Kohn–Nirenberg quantization `Op(a)` on Schwartz functions. This file shows
-that `T` is still given by the kernel away from the support of its argument: if `f ∈ Lᵖ` vanishes
-off a compact set `s`, then `T f (x) = ∫ K(x, y) f(y) dy` for almost every `x ∉ s`. This is the
-form in which the Calderón–Zygmund theorem asks for a kernel representation.
+Let $`a` be a symbol of any order on $`\mathbb{R}^n`, with off-diagonal kernel $`K`
+({name}`TauCeti.Symbol.offDiagonalKernel`), and let $`T` be a bounded operator on $`L^p`,
+$`1 \le p < \infty`, which agrees with the Kohn–Nirenberg quantization $`\operatorname{Op}(a)` on
+Schwartz functions. This file shows that $`T` is still given by the kernel away from the support of
+its argument: if $`f \in L^p` vanishes off a compact set $`s`, then
+$`T f(x) = \int K(x, y) f(y)\, dy` for almost every $`x \notin s`. This is the form in which the
+Calderón–Zygmund theorem asks for a kernel representation.
 
 ## The argument
 
 The representation holds for Schwartz functions with compact support
-(`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`). A general `f ∈ Lᵖ`,
-vanishing off a compact set `s`, is the `Lᵖ` limit of smooth functions supported in the closed
-`δ / 2`-thickening `L` of `s` (`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`).
-Their images under `T` converge to `T f` almost everywhere along a subsequence. At a point `x`
-outside the closed `δ`-thickening of `s`, the kernel `y ↦ K(x, y)` is bounded on `L`, so by
-Hölder's inequality on `L` the integrals against it converge too.
+({name}`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`). A general
+$`f \in L^p`, vanishing off a compact set $`s`, is the $`L^p` limit of smooth functions supported in
+the closed $`\delta / 2`-thickening $`L` of $`s`
+({name}`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`). Their images under $`T`
+converge to $`T f` almost everywhere along a subsequence. At a point $`x` outside the closed
+$`\delta`-thickening of $`s`, the kernel $`y \mapsto K(x, y)` is bounded on $`L`, so by Hölder's
+inequality on $`L` the integrals against it converge too.
 
 ## Main results
 
-* `TauCeti.Symbol.ae_apply_eq_integral_offDiagonalKernel`: an `Lᵖ` extension `T` of `Op(a)`, for a
-  symbol of any order, satisfies `T f (x) = ∫ K(x, y) f(y) dy` for almost every `x` off a compact
-  set outside which `f` vanishes.
+* {forward}`TauCeti.Symbol.ae_apply_eq_integral_offDiagonalKernel`: an $`L^p` extension $`T` of
+  $`\operatorname{Op}(a)`, for a symbol of any order, satisfies $`T f(x) = \int K(x, y) f(y)\, dy`
+  for almost every $`x` off a compact set outside which $`f` vanishes.
 -/
 
 public section
@@ -56,8 +61,8 @@ section Representation
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {p : ℝ≥0∞}
 
-/-- The kernel representation of an `Lᵖ` extension of `Op(a)` at the points outside the closed
-`δ`-thickening of a compact set off which the argument vanishes. -/
+/-- The kernel representation of an $`L^p` extension of $`\operatorname{Op}(a)` at the points
+outside the closed {lean}`δ`-thickening of a compact set off which the argument vanishes. -/
 private theorem ae_notMem_cthickening_apply_eq_integral_offDiagonalKernel [Fact (1 ≤ p)]
     (a : Symbol n V W m) (hp : p ≠ ∞)
     {T : Lp V p (volume : Measure (CoordinateSpace n)) →L[ℂ] Lp W p volume}
@@ -119,10 +124,11 @@ private theorem ae_notMem_cthickening_apply_eq_integral_offDiagonalKernel [Fact 
       ((w k).continuous.aestronglyMeasurable.sub (Lp.aestronglyMeasurable f))
       ((hfL.and (hw0 k)).mono fun y hy hyL ↦ by simp [hy.1 hyL, hy.2 hyL])
 
-/-- **Kernel representation of `Lᵖ` extensions.** Let `T` be a bounded operator on `Lᵖ`,
-`1 ≤ p < ∞`, which agrees with `Op(a)` on Schwartz functions, for a symbol `a` of any order. If
-`f ∈ Lᵖ` vanishes off a compact set `s`, then `T f (x) = ∫ K(x, y) f(y) dy` for almost every
-`x ∉ s`, where `K` is the off-diagonal kernel of `a`. -/
+/-- *Kernel representation of $`L^p` extensions.* Let {lean}`T` be a bounded operator on $`L^p`,
+$`1 \le p < \infty`, which agrees with $`\operatorname{Op}(a)` on Schwartz functions, for a symbol
+{lean}`a` of any order. If $`f \in L^p` vanishes off a compact set {lean}`s`, then
+$`T f(x) = \int K(x, y) f(y)\, dy` for almost every $`x \notin s`, where $`K` is the off-diagonal
+kernel of {lean}`a`. -/
 theorem ae_apply_eq_integral_offDiagonalKernel [Fact (1 ≤ p)] (a : Symbol n V W m) (hp : p ≠ ∞)
     {T : Lp V p (volume : Measure (CoordinateSpace n)) →L[ℂ] Lp W p volume}
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),

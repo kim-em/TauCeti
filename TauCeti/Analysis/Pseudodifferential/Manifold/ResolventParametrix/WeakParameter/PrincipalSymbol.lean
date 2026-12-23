@@ -10,64 +10,71 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol.ChartQuantiz
 import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.HomogeneousAbove
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart.Frequency
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbols of the powers of a positive elliptic operator with chart expansions
 
-Let `P` be an elliptic classical pseudodifferential operator of order `d > 0` on a compact
-manifold `M` modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive density, and
-`A` the realization of `P` in `L²(M, μ)` with domain `H^d(M)`, assumed self-adjoint, strictly
-positive and with compact resolvent. Suppose that the chart symbols `aᵢ` of `P` have expansions
+Let $`P` be an elliptic classical pseudodifferential operator of order $`d > 0` on a compact
+manifold $`M` modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a smooth positive
+density, and $`A` the realization of $`P` in $`L^2(M, \mu)` with domain $`H^d(M)`, assumed
+self-adjoint, strictly positive and with compact resolvent. Suppose that the chart symbols $`a_i` of
+$`P` have expansions
 
-`aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ,K`
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i,K`
 
-for every `K ≥ 1` as in
-`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. Every real power `A^z`
-is a classical pseudodifferential operator of order `d z` on smooth functions
-(`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow` and
-`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`). This file
-computes its principal symbol: at every
-covector `ξ ∈ T*ₓM` where the principal symbol `σ_d(P)(x, ξ)` is a positive real number `r`,
+for every $`K \ge 1` as in
+{name}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. Every real power
+$`A^z` is a classical pseudodifferential operator of order $`d z` on smooth functions
+({name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow` and
+{name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`). This
+file computes its principal symbol: at every covector $`\xi \in T^*_x M` where the principal symbol
+$`\sigma_d(P)(x, \xi)` is a positive real number $`r`,
 
-`σ_{-d σ}(A^{-σ})(x, ξ) = r ^ (-σ)` and `σ_{d σ}(A^σ)(x, ξ) = r ^ σ` for every real `σ ≥ 0`.
+$`\sigma_{-d \sigma}(A^{-\sigma})(x, \xi) = r^{-\sigma}` and
+$`\sigma_{d \sigma}(A^{\sigma})(x, \xi) = r^{\sigma}` for every real $`\sigma \ge 0`.
 
-When moreover `0 ≤ ∫ ⟪P f, f⟫ dμ` for every smooth `f`, `σ_d(P)` is positive at every nonzero
-covector (`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`), so there the principal
-symbol of `A^z` is the real power `σ_d(P)(x, ξ) ^ z`.
+When moreover $`0 \le \int \langle P f, f \rangle \, d\mu` for every smooth $`f`, $`\sigma_d(P)` is
+positive at every nonzero covector
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Positivity")}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`),
+so there the principal symbol of $`A^z` is the real power $`\sigma_d(P)(x, \xi)^z`.
 
 The two ingredients are these.
 
-* **The leading parts read the principal symbol.** Over the support of `ψᵢ`, the leading part
-  `pᵢ` of the expansions agrees, at frequencies of norm at least the homogeneity radius, with the
-  principal symbol of `P` read in the chart `eᵢ`. Indeed, the expansion with `K = 1` writes the
-  chart symbol as `pᵢ` plus a symbol of order `d - 1`, so the classical symbol `pᵢ`
-  (`TauCeti.ClassicalSymbol.ofIsHomogeneousAbove`) and the classical chart symbol of `P` have the
-  same principal symbol there.
-* **The chart symbols of the powers.** For `0 < σ < 1`, `A^{-σ}` is, up to a remainder gaining
-  every order, the chart quantization `∑ᵢ θᵢ Op(cᵢ) φᵢ` of classical symbols `cᵢ` whose principal
-  symbol at large frequencies is `ψ₁ᵢ` times the Balakrishnan integral of the normalized resolvent
-  `(1 - r pᵢ)⁻¹`. At a point where `pᵢ` is the positive number `σ_d(P)(x, ξ)`, that integral is
-  its power `σ_d(P)(x, ξ) ^ (-σ)`
-  (`TauCeti.WeakParameterSymbol.coefficient_balakrishnanIntegral_normalizedResolvent`), and the
-  principal symbol of the sum is read off chart by chart
-  (`TauCeti.classicalPrincipalSymbol_sum_chartQuantization_of_forall_eq`).
+* *The leading parts read the principal symbol.* Over the support of $`\psi_i`, the leading part
+  $`p_i` of the expansions agrees, at frequencies of norm at least the homogeneity radius, with the
+  principal symbol of $`P` read in the chart $`e_i`. Indeed, the expansion with $`K = 1` writes the
+  chart symbol as $`p_i` plus a symbol of order $`d - 1`, so the classical symbol $`p_i`
+  ({name}`TauCeti.ClassicalSymbol.ofIsHomogeneousAbove`) and the classical chart symbol of $`P` have
+  the same principal symbol there.
+* *The chart symbols of the powers.* For $`0 < \sigma < 1`, $`A^{-\sigma}` is, up to a remainder
+  gaining every order, the chart quantization $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of
+  classical symbols $`c_i` whose principal symbol at large frequencies is $`\psi_{1i}` times the
+  Balakrishnan integral of the normalized resolvent $`(1 - r p_i)^{-1}`. At a point where $`p_i` is
+  the positive number $`\sigma_d(P)(x, \xi)`, that integral is its power
+  $`\sigma_d(P)(x, \xi)^{-\sigma}`
+  ({name}`TauCeti.WeakParameterSymbol.coefficient_balakrishnanIntegral_normalizedResolvent`), and
+  the principal symbol of the sum is read off chart by chart
+  ({name}`TauCeti.classicalPrincipalSymbol_sum_chartQuantization_of_forall_eq`).
 
 The fractional negative powers then determine the principal symbols of all real powers
-(`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`,
-`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`).
+({name}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`,
+{name}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`).
 
 ## Main results
 
-* `TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_expansion`: the
-  principal symbol of `A^{-σ}` is `σ_d(P) ^ (-σ)`.
-* `TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_of_posPow_of_expansion`: the
-  principal symbol of `A^σ` is `σ_d(P) ^ σ`.
+* {forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_expansion`:
+  the principal symbol of $`A^{-\sigma}` is $`\sigma_d(P)^{-\sigma}`.
+* {forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_of_posPow_of_expansion`:
+  the principal symbol of $`A^{\sigma}` is $`\sigma_d(P)^{\sigma}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
-  288–307 (the principal symbol of `A^z` is the `z`-th power of that of `A`).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
+  288–307 (the principal symbol of $`A^z` is the $`z`-th power of that of $`A`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -113,10 +120,12 @@ variable (hφψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)
 
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] [Fintype ι] in
 include ha hpd hpa in
-/-- **The leading part of an expansion reads the principal symbol.** Let `x` be a point of the
-source of the chart `eᵢ` with `eᵢ x` in the support of `ψᵢ`, where `θᵢ = 1`. At the frequency of a
-covector `ξ ∈ T*ₓM` of norm at least `ρᵢ` and nonzero, the leading part `pᵢ` of the expansions of
-the chart symbol of `P` is the principal symbol `σ_d(P)(x, ξ)`. -/
+/-- *The leading part of an expansion reads the principal symbol.* Let {lean}`x` be a point of the
+source of the chart $`e_i` with $`e_i x` in the support of $`\psi_i`, where $`\theta_i = 1`. At the
+frequency of a covector $`\xi \in T^*_x M` of norm at least $`\rho_i` and nonzero, the leading part
+$`p_i` of the expansions of the chart symbol of {lean}`P` is the principal symbol
+$`\sigma_d(P)(x, \xi)`.
+-/
 private theorem coefficient_apply_eq_classicalPrincipalSymbol
     (hP : P ∈ classicalPseudodifferentialOperators d) (i : ι) {x : M} (hx : x ∈ (e i).source)
     (hxψ : e i x ∈ tsupport (ψ i)) (hθx : θ i (e i x) = 1)
@@ -154,13 +163,14 @@ private theorem coefficient_apply_eq_classicalPrincipalSymbol
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] [Fintype ι] in
 open WeakParameterSymbol in
 include hφψ hψψ₁ hψ₁θ ha hpd hpa in
-/-- **The chart symbols of a fractional power at the principal level.** Let `cᵢ` be a classical
-symbol whose principal symbol at nonzero frequencies of norm at least `ρᵢ` is `ψ₁ᵢ` times the
-Balakrishnan integral of the normalized resolvent `(1 - r pᵢ)⁻¹`, as for the chart symbols of
-`A^{-σ}` in `TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. At a point `x`
-of the chart source where `φᵢ(eᵢ x) ≠ 0`, and at the frequency of a covector `ξ ∈ T*ₓM` at which
-`σ_d(P)(x, ξ)` is a positive real number `s`, the principal symbol of `cᵢ`, weighted by `θᵢ(eᵢ x)`,
-is `s ^ (-σ)`. -/
+/-- *The chart symbols of a fractional power at the principal level.* Let $`c_i` be a classical
+symbol whose principal symbol at nonzero frequencies of norm at least $`\rho_i` is $`\psi_{1i}`
+times the Balakrishnan integral of the normalized resolvent $`(1 - r p_i)^{-1}`, as for the chart
+symbols of $`A^{-\sigma}` in
+{name}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. At a point {lean}`x`
+of the chart source where $`\varphi_i(e_i x) \ne 0`, and at the frequency of a covector
+$`\xi \in T^*_x M` at which $`\sigma_d(P)(x, \xi)` is a positive real number {lean}`s`, the
+principal symbol of $`c_i`, weighted by $`\theta_i(e_i x)`, is $`s^{-\sigma}`. -/
 private theorem coefficient_principal_apply_eq_rpow_neg
     (hP : P ∈ classicalPseudodifferentialOperators d) {σ : ℝ≥0} (hσ : 0 < σ) (hσ1 : σ < 1)
     {k : ℝ} {c : ι → ClassicalSymbol n ℂ ℂ k}
@@ -196,9 +206,10 @@ private theorem coefficient_principal_apply_eq_rpow_neg
   simp
 
 include hφψ hψψ₁ hψ₁θ ha hRneg hp hpd hbd hpa in
-/-- The fractional negative powers `A^{-σ}`, `0 < σ < 1`, are classical pseudodifferential operators
-of order `-d σ` on smooth functions, with principal symbol `r ^ (-σ)` at every covector `ξ` where
-`σ_d(P)(x, ξ)` is the positive real number `r`. -/
+/-- The fractional negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, are classical
+pseudodifferential operators of order $`-d \sigma` on smooth functions, with principal symbol
+$`r^{-\sigma}` at every covector {lean}`ξ` where $`\sigma_d(P)(x, \xi)` is the positive real number
+{lean}`r`. -/
 private theorem IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_rpow_neg_of_lt_one
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))
@@ -264,15 +275,15 @@ private theorem IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_rpow_neg_
 /-! ### Every real power -/
 
 include hφψ hψψ₁ hψ₁θ ha hRneg hp hpd hbd hpa in
-/-- **The principal symbols of the negative powers of a positive elliptic operator with chart
-expansions.** Let `P` be an elliptic classical pseudodifferential operator of order `d > 0` on a
-compact manifold of positive dimension, whose realization `A` in `L²(M, μ)` with domain `H^d(M)` is
-self-adjoint, strictly positive and has compact resolvent, and whose chart symbols `aᵢ` have
-expansions `aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ,K` for every `K ≥ 1` as in
-`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. Let `ξ ∈ T*ₓM` be a
-covector at which `σ_d(P)(x, ξ)` is a positive real number `r`. Then for every real `σ ≥ 0`, an
-operator `T` on smooth functions which is `A^{-σ}` there has principal symbol `r ^ (-σ)` of order
-`-d σ` at `ξ`. -/
+/-- *The principal symbols of the negative powers of a positive elliptic operator with chart
+expansions.* Let {lean}`P` be an elliptic classical pseudodifferential operator of order $`d > 0` on
+a compact manifold of positive dimension, whose realization $`A` in $`L^2(M, \mu)` with domain
+$`H^d(M)` is self-adjoint, strictly positive and has compact resolvent, and whose chart symbols
+$`a_i` have expansions $`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i,K` for every $`K \ge 1` as in
+{name}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`. Let
+$`\xi \in T^*_x M` be a covector at which $`\sigma_d(P)(x, \xi)` is a positive real number
+{lean}`r`. Then for every real $`\sigma \ge 0`, an operator {lean}`T` on smooth functions which is
+$`A^{-\sigma}` there has principal symbol $`r^{-\sigma}` of order $`-d \sigma` at {lean}`ξ`. -/
 theorem IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_expansion
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))
@@ -296,13 +307,14 @@ theorem IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_ex
       hψ₁θ ha hRneg hp hpd hbd hpa hm hA h hpos hker hr hPr hτ hτ1) hT
 
 include hφψ hψψ₁ hψ₁θ ha hRneg hp hpd hbd hpa in
-/-- **The principal symbols of the positive powers of a positive elliptic operator with chart
-expansions.** Let `P` and `A` be as in
-`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_expansion`, and
-`ξ ∈ T*ₓM` a covector at which `σ_d(P)(x, ξ)` is a positive real number `r`. Then for every real
-`σ ≥ 0`, an operator `T` on smooth functions which is `A^σ` there, as in
-`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`,
-has principal symbol `r ^ σ` of order `d σ` at `ξ`. -/
+/-- *The principal symbols of the positive powers of a positive elliptic operator with chart
+expansions.* Let {lean}`P` and $`A` be as in
+{name}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_expansion`, and
+$`\xi \in T^*_x M` a covector at which $`\sigma_d(P)(x, \xi)` is a positive real number {lean}`r`.
+Then for every real $`\sigma \ge 0`, an operator {lean}`T` on smooth functions which is
+$`A^{\sigma}` there, as in
+{name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`, has
+principal symbol $`r^{\sigma}` of order $`d \sigma` at {lean}`ξ`. -/
 theorem IsClassicalElliptic.classicalPrincipalSymbol_eq_rpow_of_posPow_of_expansion
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))

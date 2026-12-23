@@ -17,90 +17,98 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Estimate
 import TauCeti.Analysis.Pseudodifferential.Manifold.Adjoint
 import TauCeti.Analysis.Pseudodifferential.Manifold.Fredholm
 import TauCeti.Analysis.Pseudodifferential.Manifold.Parametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudodifferential operators on a compact manifold as operators in `L²`
+# Pseudodifferential operators on a compact manifold as operators in $`L^2`
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `ψᵢ` cutoffs in charts `cᵢ` whose readings on
-`M` add up to `1`, with Sobolev spaces `H^s(M)` (`TauCeti.chartSobolevSpace`). For `s ≥ 0` these are
-subspaces of `L²(M, μ)` (`TauCeti.chartSobolevToLp`), with `H⁰(M) = L²(M, μ)`
-(`TauCeti.chartSobolevSpaceZeroEquivLp`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`\psi_i` cutoffs in charts
+$`c_i` whose readings on $`M` add up to $`1`, with Sobolev spaces $`H^s(M)`
+({name}`TauCeti.chartSobolevSpace`). For $`s \ge 0` these are subspaces of $`L^2(M, \mu)`
+({name}`TauCeti.chartSobolevToLp`), with $`H^0(M) = L^2(M, \mu)`
+({name}`TauCeti.chartSobolevSpaceZeroEquivLp`).
 
-A classical pseudodifferential operator `P` of order `m ≥ 0` extends to a bounded operator
-`H^m(M) → H⁰(M)` (`TauCeti.chartSobolevExtension`). Read in `L²(M, μ)`, this is an unbounded
-operator with domain `H^m(M)`, its **realization in `L²`**
-(`TauCeti.chartSobolevRealization`): a function `f ∈ L²` lies in its domain exactly when
-`f ∈ H^m(M)` (`TauCeti.mem_domain_chartSobolevRealization_iff`), and its value is then the
-extension of `P` applied to `f`. It is the partial operator `LinearMap.domainOperator` of the
-pair formed by the injection `H^m(M) → L²(M, μ)` and the extension of `P`; rewrite with
-`TauCeti.chartSobolevRealization_def` to use the graph and domain lemmas of `domainOperator`, and
-evaluate with `TauCeti.chartSobolevRealization_apply`. On smooth functions it is `P`
-(`TauCeti.chartSobolevRealization_toLp`), and its domain is dense
-(`TauCeti.dense_domain_chartSobolevRealization`).
+A classical pseudodifferential operator $`P` of order $`m \ge 0` extends to a bounded operator
+$`H^m(M) \to H^0(M)` ({name}`TauCeti.chartSobolevExtension`). Read in $`L^2(M, \mu)`, this is an
+unbounded operator with domain $`H^m(M)`, its *realization in $`L^2`*
+({forward}`TauCeti.chartSobolevRealization`): a function $`f \in L^2` lies in its domain exactly
+when $`f \in H^m(M)` ({forward}`TauCeti.mem_domain_chartSobolevRealization_iff`), and its value is
+then the extension of $`P` applied to $`f`. It is the partial operator
+{name}`LinearMap.domainOperator` of the pair formed by the injection $`H^m(M) \to L^2(M, \mu)` and
+the extension of $`P`; rewrite with {forward}`TauCeti.chartSobolevRealization_def` to use the graph
+and domain lemmas of {name (full := LinearMap.domainOperator)}`domainOperator`, and evaluate with
+{forward}`TauCeti.chartSobolevRealization_apply`. On smooth functions it is $`P`
+({forward}`TauCeti.chartSobolevRealization_toLp`), and its domain is dense
+({forward}`TauCeti.dense_domain_chartSobolevRealization`).
 
-* **Compositions.** If `P` and `Q` are classical pseudodifferential operators of orders
-  `m, m' ≥ 0`, every `f` in the domain `H^{m' + m}(M)` of the realization of `Q ∘ P` lies in the
-  domain of that of `P`, `P f` lies in the domain of that of `Q`, and `Q (P f) = (Q ∘ P) f`
-  (`TauCeti.chartSobolevRealization_comp_apply`). When `P` is elliptic, these two conditions
-  characterize the domain of the realization of `Q ∘ P`
-  (`TauCeti.IsClassicalElliptic.mem_domain_chartSobolevRealization_comp_iff`), by elliptic
-  regularity. The realization of the identity, with domain `H⁰(M)`, is the identity
-  (`TauCeti.chartSobolevRealization_one`).
-* **Formal adjoints.** If `Q` is a classical pseudodifferential operator of order `m` and a formal
-  adjoint of `P` for `μ`, `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for smooth `u` and `v`, then the
-  realizations of `P` and `Q` are formal adjoints of each other in `L²`
-  (`TauCeti.isFormalAdjoint_chartSobolevRealization`), so the realization of `Q` lies in the
-  adjoint of that of `P` (`TauCeti.chartSobolevRealization_le_adjoint`). In particular the
-  realization of a formally self-adjoint operator is **symmetric**.
-* **Closedness.** If `P` is elliptic, its realization is a **closed** operator
-  (`TauCeti.IsClassicalElliptic.isClosed_chartSobolevRealization`). This rests on the elliptic
-  estimate `‖x‖_{H^m} ≤ C (‖P x‖_{H⁰} + ‖x‖_{H⁰})` on all of `H^m(M)`
-  (`TauCeti.IsClassicalElliptic.exists_norm_le_mul_norm_chartSobolevExtension_add`), which bounds
-  the norm of the Hilbert space `H^m(M)` by the graph norm
-  (`ContinuousLinearMap.isClosed_domainOperator_of_norm_le`).
-* **Weak solutions.** If `n ≠ 0` and `P` is elliptic, every `f ∈ L²(M, μ)` with
-  `⟪f, P u⟫ = ⟪g, u⟫` for some `g ∈ L²(M, μ)` and all smooth `u`, that is, every weak solution of
-  `P* f = g` for the formal adjoint `P*` of `P`, lies in `H^m(M)`
-  (`TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`). Indeed, for a
-  parametrix `S` with `P ∘ S - 1` of order `-∞`, testing against `S u` gives `f = S* g - R* f`,
-  where the formal adjoints `S*` and `R*` of `S` and `R = P ∘ S - 1` have order `-m` and so map
-  `L²(M, μ)` into `H^m(M)`.
-* **Adjoints.** Consequently the adjoint of the realization of an elliptic `P` is the realization
-  of its formal adjoint, with the same domain `H^m(M)`
-  (`TauCeti.IsClassicalElliptic.adjoint_chartSobolevRealization`): the domain of the adjoint
-  consists exactly of the `f` above. In particular the realization of a formally
-  self-adjoint elliptic operator is **self-adjoint**
-  (`TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`).
+* *Compositions.* If $`P` and $`Q` are classical pseudodifferential operators of orders
+  $`m, m' \ge 0`, every $`f` in the domain $`H^{m' + m}(M)` of the realization of $`Q \circ P` lies
+  in the domain of that of $`P`, $`P(f)` lies in the domain of that of $`Q`, and
+  {forward_lean}`Q (P f) = (Q ∘ P) f` ({forward}`TauCeti.chartSobolevRealization_comp_apply`). When
+  $`P` is elliptic, these two conditions characterize the domain of the realization of $`Q \circ P`
+  ({forward}`TauCeti.IsClassicalElliptic.mem_domain_chartSobolevRealization_comp_iff`), by elliptic
+  regularity. The realization of the identity, with domain $`H^0(M)`, is the identity
+  ({forward}`TauCeti.chartSobolevRealization_one`).
+* *Formal adjoints.* If $`Q` is a classical pseudodifferential operator of order $`m` and a formal
+  adjoint of $`P` for $`\mu`,
+  $`\int \langle P(u), v \rangle \, d\mu = \int \langle u, Q(v) \rangle \, d\mu` for smooth $`u` and
+  $`v`, then the realizations of $`P` and $`Q` are formal adjoints of each other in $`L^2`
+  ({forward}`TauCeti.isFormalAdjoint_chartSobolevRealization`), so the realization of $`Q` lies in
+  the adjoint of that of $`P` ({forward}`TauCeti.chartSobolevRealization_le_adjoint`). In particular
+  the realization of a formally self-adjoint operator is *symmetric*.
+* *Closedness.* If $`P` is elliptic, its realization is a *closed* operator
+  ({forward}`TauCeti.IsClassicalElliptic.isClosed_chartSobolevRealization`). This rests on the
+  elliptic estimate $`\|x\|_{H^m} \le C (\|P x\|_{H^0} + \|x\|_{H^0})` on all of $`H^m(M)`
+  ({name}`TauCeti.IsClassicalElliptic.exists_norm_le_mul_norm_chartSobolevExtension_add`), which
+  bounds the norm of the Hilbert space $`H^m(M)` by the graph norm
+  ({name}`ContinuousLinearMap.isClosed_domainOperator_of_norm_le`).
+* *Weak solutions.* If $`n \ne 0` and $`P` is elliptic, every $`f \in L^2(M, \mu)` with
+  $`\langle f, P(u) \rangle = \langle g, u \rangle` for some $`g \in L^2(M, \mu)` and all smooth
+  $`u`, that is, every weak solution of $`P^*(f) = g` for the formal adjoint $`P^*` of $`P`, lies in
+  $`H^m(M)` ({forward}`TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`).
+  Indeed, for a parametrix $`S` with $`P \circ S - 1` of order $`-\infty`, testing against $`S(u)`
+  gives $`f = S^*(g) - R^*(f)`, where the formal adjoints $`S^*` and $`R^*` of $`S` and
+  $`R = P \circ S - 1` have order $`-m` and so map $`L^2(M, \mu)` into $`H^m(M)`.
+* *Adjoints.* Consequently the adjoint of the realization of an elliptic $`P` is the realization of
+  its formal adjoint, with the same domain $`H^m(M)`
+  ({forward}`TauCeti.IsClassicalElliptic.adjoint_chartSobolevRealization`): the domain of the
+  adjoint consists exactly of the $`f` above. In particular the realization of a formally
+  self-adjoint elliptic operator is *self-adjoint*
+  ({forward}`TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`).
 
 ## Main definitions
 
-* `TauCeti.chartSobolevRealization`: the realization of `P` in `L²(M, μ)` with domain `H^m(M)`.
+* {forward}`TauCeti.chartSobolevRealization`: the realization of $`P` in $`L^2(M, \mu)` with domain
+  $`H^m(M)`.
 
 ## Main results
 
-* `TauCeti.chartSobolevRealization_toLp`: on smooth functions the realization is `P`.
-* `TauCeti.dense_domain_chartSobolevRealization`: its domain is dense.
-* `TauCeti.chartSobolevRealization_comp_apply`,
-  `TauCeti.IsClassicalElliptic.mem_domain_chartSobolevRealization_comp_iff`: the realization of a
-  composition, and its domain when the first factor is elliptic.
-* `TauCeti.isFormalAdjoint_chartSobolevRealization`, `TauCeti.chartSobolevRealization_le_adjoint`:
-  formal adjoints give formally adjoint realizations.
-* `TauCeti.IsClassicalElliptic.isClosed_chartSobolevRealization`: the realization of an elliptic
-  operator is closed.
-* `TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`: weak `L²`
-  solutions of an elliptic equation lie in `H^m(M)`.
-* `TauCeti.IsClassicalElliptic.adjoint_chartSobolevRealization`: the adjoint of the realization of
-  an elliptic operator is the realization of its formal adjoint.
-* `TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`: a formally self-adjoint
-  elliptic operator has a self-adjoint realization.
+* {forward}`TauCeti.chartSobolevRealization_toLp`: on smooth functions the realization is $`P`.
+* {forward}`TauCeti.dense_domain_chartSobolevRealization`: its domain is dense.
+* {forward}`TauCeti.chartSobolevRealization_comp_apply`,
+  {forward}`TauCeti.IsClassicalElliptic.mem_domain_chartSobolevRealization_comp_iff`: the
+  realization of a composition, and its domain when the first factor is elliptic.
+* {forward}`TauCeti.isFormalAdjoint_chartSobolevRealization`,
+  {forward}`TauCeti.chartSobolevRealization_le_adjoint`: formal adjoints give formally adjoint
+  realizations.
+* {forward}`TauCeti.IsClassicalElliptic.isClosed_chartSobolevRealization`: the realization of an
+  elliptic operator is closed.
+* {forward}`TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`: weak $`L^2`
+  solutions of an elliptic equation lie in $`H^m(M)`.
+* {forward}`TauCeti.IsClassicalElliptic.adjoint_chartSobolevRealization`: the adjoint of the
+  realization of an elliptic operator is the realization of its formal adjoint.
+* {forward}`TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`: a formally
+  self-adjoint elliptic operator has a self-adjoint realization.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
-  Chapter I, §8 (operators on a compact manifold as closed operators in `L²`, their closedness
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
+  Chapter I, §8 (operators on a compact manifold as closed operators in $`L^2`, their closedness
   from the elliptic estimate and their adjoints).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds).
 -/
 
@@ -124,29 +132,30 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) {m : ℝ} (hm : 0 ≤ m)
 
-/-! ### The realization in `L²` -/
+/-! ### The realization in $`L^2` -/
 
-/-- The **realization in `L²(M, μ)`** of an operator `P` on the smooth functions of a compact
-manifold, with domain the Sobolev space `H^m(M)` of a chart partition, `m ≥ 0`: the partial
-operator `LinearMap.domainOperator` of the pair formed by the injection
-`TauCeti.chartSobolevToLp : H^m(M) → L²(M, μ)` and `Pₑ = chartSobolevExtension P m 0`, the
-extension `H^m(M) → H⁰(M)` of `P` (`TauCeti.chartSobolevExtension`) read in `L²` through
-`H⁰(M) = L²(M, μ)`. Its domain is the image of `H^m(M)`, and it sends the image of `x` to that of
-`Pₑ x`. The extension is meaningful when `P` satisfies the a priori estimate
-`‖P u‖_{H⁰} ≤ C ‖u‖_{H^m}` on smooth functions, for instance when `P` is a classical
-pseudodifferential operator of order `m`; it then agrees with `P` on smooth functions
-(`TauCeti.chartSobolevRealization_toLp`). Otherwise the extension, and with it the realization, is
-a junk value unrelated to `P`. -/
+/-- The *realization in $`L^2(M, \mu)`* of an operator {lean}`P` on the smooth functions of a
+compact manifold, with domain the Sobolev space $`H^m(M)` of a chart partition, $`m \ge 0`: the
+partial operator {name}`LinearMap.domainOperator` of the pair formed by the injection
+{name}`TauCeti.chartSobolevToLp`, $`H^m(M) \to L^2(M, \mu)`, and
+$`P_e = \operatorname{chartSobolevExtension}(P, m, 0)`, the extension $`H^m(M) \to H^0(M)` of
+{lean}`P` ({name}`TauCeti.chartSobolevExtension`) read in $`L^2` through $`H^0(M) = L^2(M, \mu)`.
+Its domain is the image of $`H^m(M)`, and it sends the image of $`x` to that of $`P_e x`. The
+extension is meaningful when {lean}`P` satisfies the a priori estimate
+$`\|P u\|_{H^0} \le C \|u\|_{H^m}` on smooth functions, for instance when {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m`; it then agrees with {lean}`P` on smooth functions
+({forward}`TauCeti.chartSobolevRealization_toLp`). Otherwise the extension, and with it the
+realization, is a junk value unrelated to {lean}`P`. -/
 def chartSobolevRealization : Lp ℂ 2 μ →ₗ.[ℂ] Lp ℂ 2 μ :=
   LinearMap.domainOperator (chartSobolevToLp μ hc ψ hμ hψ hm).toLinearMap
     ((chartSobolevSpaceZeroEquivLp μ hc ψ hμ hψ : chartSobolevSpace hc ψ 0 →L[ℂ] Lp ℂ 2 μ) ∘L
       chartSobolevExtension hc ψ hc ψ P m 0).toLinearMap
     (chartSobolevToLp_injective hc ψ hμ hψ hm)
 
-/-- The realization is the partial operator `LinearMap.domainOperator` of the injection
-`H^m(M) → L²(M, μ)` and the extension of `P` read in `L²`; rewrite with this lemma to apply the
-graph and domain lemmas of `domainOperator`, and evaluate with
-`TauCeti.chartSobolevRealization_apply`. -/
+/-- The realization is the partial operator {name}`LinearMap.domainOperator` of the injection
+$`H^m(M) \to L^2(M, \mu)` and the extension of {lean}`P` read in $`L^2`; rewrite with this lemma to
+apply the graph and domain lemmas of {name (full := LinearMap.domainOperator)}`domainOperator`, and
+evaluate with {forward}`TauCeti.chartSobolevRealization_apply`. -/
 theorem chartSobolevRealization_def :
     chartSobolevRealization hμ hc ψ hψ P hm =
       LinearMap.domainOperator (chartSobolevToLp μ hc ψ hμ hψ hm).toLinearMap
@@ -155,8 +164,8 @@ theorem chartSobolevRealization_def :
         (chartSobolevToLp_injective hc ψ hμ hψ hm) :=
   (rfl)
 
-/-- **Evaluation of the realization.** The realization sends the image in `L²(M, μ)` of
-`x ∈ H^m(M)` to the image of `chartSobolevExtension P m 0 x`. -/
+/-- *Evaluation of the realization.* The realization sends the image in $`L^2(M, \mu)` of
+$`x \in H^m(M)` to the image of $`\operatorname{chartSobolevExtension}(P, m, 0, x)`. -/
 theorem chartSobolevRealization_apply {y : (chartSobolevRealization hμ hc ψ hψ P hm).domain}
     {x : chartSobolevSpace hc ψ m} (hx : chartSobolevToLp μ hc ψ hμ hψ hm x = y) :
     chartSobolevRealization hμ hc ψ hψ P hm y =
@@ -165,15 +174,15 @@ theorem chartSobolevRealization_apply {y : (chartSobolevRealization hμ hc ψ h�
   -- rewritten here; `domainOperator_apply` applies through the definitional unfolding instead.
   LinearMap.domainOperator_apply _ _ _ hx
 
-/-- **The domain of the realization is `H^m(M)`.** An element of `L²(M, μ)` lies in the domain of
-the realization exactly when it is the image of an element of `H^m(M)`. -/
+/-- *The domain of the realization is $`H^m(M)`.* An element of $`L^2(M, \mu)` lies in the domain of
+the realization exactly when it is the image of an element of $`H^m(M)`. -/
 theorem mem_domain_chartSobolevRealization_iff {f : Lp ℂ 2 μ} :
     f ∈ (chartSobolevRealization hμ hc ψ hψ P hm).domain ↔
       ∃ x, chartSobolevToLp μ hc ψ hμ hψ hm x = f := by
   rw [chartSobolevRealization_def]
   exact LinearMap.mem_domain_domainOperator_iff _ _ _
 
-/-- The image in `L²(M, μ)` of an element of `H^m(M)` lies in the domain of the realization. -/
+/-- The image in $`L^2(M, \mu)` of an element of $`H^m(M)` lies in the domain of the realization. -/
 theorem chartSobolevToLp_mem_domain_chartSobolevRealization (x : chartSobolevSpace hc ψ m) :
     chartSobolevToLp μ hc ψ hμ hψ hm x ∈ (chartSobolevRealization hμ hc ψ hψ P hm).domain :=
   (mem_domain_chartSobolevRealization_iff hμ hc ψ hψ P hm).2 ⟨x, rfl⟩
@@ -186,9 +195,9 @@ theorem toLp_mem_domain_chartSobolevRealization
   rw [← chartSobolevToLp_toChartSobolevSpace hc ψ hμ hψ hm u]
   exact chartSobolevToLp_mem_domain_chartSobolevRealization hμ hc ψ hψ P hm _
 
-/-- **On smooth functions the realization is `P`.** For a classical pseudodifferential operator
-`P` of order `m`, the realization of `P` sends the class of a smooth function `u` in `L²` to the
-class of `P u`. -/
+/-- *On smooth functions the realization is {lean}`P`.* For a classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, the realization of {lean}`P` sends the class of a smooth function
+{lean}`u` in $`L^2` to the class of {lean}`P u`. -/
 theorem chartSobolevRealization_toLp (hP : P ∈ classicalPseudodifferentialOperators m)
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     chartSobolevRealization hμ hc ψ hψ P hm
@@ -200,9 +209,11 @@ theorem chartSobolevRealization_toLp (hP : P ∈ classicalPseudodifferentialOper
     chartSobolevExtension_toChartSobolevSpace_of_mem hP hψ (by linarith),
     chartSobolevSpaceZeroEquivLp_toChartSobolevSpace]
 
-/-- **Smooth eigenfunctions are eigenvectors of the realization.** For a classical
-pseudodifferential operator `P` of order `m`, if a smooth function `u` satisfies `P u = z u`, then
-the realization of `P` sends the class of `u` in `L²` to `z` times that class. -/
+/-- *Smooth eigenfunctions are eigenvectors of the realization.* For a classical pseudodifferential
+operator {lean}`P` of order {lean}`m`, if a smooth function {lean}`u` satisfies {lean}`P u = z • u`,
+then the realization of {lean}`P` sends the class of {lean}`u` in $`L^2` to {lean}`z` times that
+class.
+-/
 theorem chartSobolevRealization_toLp_of_eq_smul (hP : P ∈ classicalPseudodifferentialOperators m)
     {u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {z : ℂ} (hPu : P u = z • u) :
     chartSobolevRealization hμ hc ψ hψ P hm
@@ -212,7 +223,7 @@ theorem chartSobolevRealization_toLp_of_eq_smul (hP : P ∈ classicalPseudodiffe
   rw [chartSobolevRealization_toLp hμ hc ψ hψ P hm hP, hPu, ← ContMDiffMap.toL2_apply, map_smul,
     ContMDiffMap.toL2_apply]
 
-/-- The domain `H^m(M)` of the realization is dense in `L²(M, μ)`: it contains the smooth
+/-- The domain $`H^m(M)` of the realization is dense in $`L^2(M, \mu)`: it contains the smooth
 functions. -/
 theorem dense_domain_chartSobolevRealization :
     Dense ((chartSobolevRealization hμ hc ψ hψ P hm).domain : Set (Lp ℂ 2 μ)) :=
@@ -221,9 +232,10 @@ theorem dense_domain_chartSobolevRealization :
     rw [SetLike.mem_coe, ContMDiffMap.toL2_apply]
     exact toLp_mem_domain_chartSobolevRealization hμ hc ψ hψ P hm u
 
-/-- **Formal adjoints have formally adjoint realizations.** If `P` and `Q` are classical
-pseudodifferential operators of order `m ≥ 0` and `Q` is a formal adjoint of `P` for `μ`, then
-`⟪P f, g⟫ = ⟪f, Q g⟫` in `L²(M, μ)` for `f` and `g` in their common domain `H^m(M)`. -/
+/-- *Formal adjoints have formally adjoint realizations.* If {lean}`P` and {lean}`Q` are classical
+pseudodifferential operators of order $`m \ge 0` and {lean}`Q` is a formal adjoint of {lean}`P` for
+{lean}`μ`, then $`\langle P(f), g \rangle = \langle f, Q(g) \rangle` in $`L^2(M, \mu)` for $`f` and
+$`g` in their common domain $`H^m(M)`. -/
 theorem isFormalAdjoint_chartSobolevRealization (hP : P ∈ classicalPseudodifferentialOperators m)
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -240,10 +252,11 @@ theorem isFormalAdjoint_chartSobolevRealization (hP : P ∈ classicalPseudodiffe
     (chartSobolevExtension_toChartSobolevSpace_of_mem hQ hψ (by linarith)) x y
   simpa using h
 
-/-- **The realization of a formal adjoint lies in the adjoint.** If `P` and `Q` are classical
-pseudodifferential operators of order `m ≥ 0` and `Q` is a formal adjoint of `P` for `μ`, the
-adjoint of the realization of `P` extends the realization of `Q`. For a formally self-adjoint `P`
-this says that the realization of `P` is symmetric. -/
+/-- *The realization of a formal adjoint lies in the adjoint.* If {lean}`P` and {lean}`Q` are
+classical pseudodifferential operators of order $`m \ge 0` and {lean}`Q` is a formal adjoint of
+{lean}`P` for {lean}`μ`, the adjoint of the realization of {lean}`P` extends the realization of
+{lean}`Q`. For a formally self-adjoint {lean}`P` this says that the realization of {lean}`P` is
+symmetric. -/
 theorem chartSobolevRealization_le_adjoint (hP : P ∈ classicalPseudodifferentialOperators m)
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -254,10 +267,10 @@ theorem chartSobolevRealization_le_adjoint (hP : P ∈ classicalPseudodifferenti
   (isFormalAdjoint_chartSobolevRealization hμ hc ψ hψ P hm hP hQ hPQ).le_adjoint
     (dense_domain_chartSobolevRealization hμ hc ψ hψ P hm)
 
-/-- **The realization of an elliptic operator is closed.** If `P` is an elliptic classical
-pseudodifferential operator of order `m ≥ 0`, its realization in `L²(M, μ)` with domain `H^m(M)`
-is a closed operator: by the elliptic estimate, the norm of the Hilbert space `H^m(M)` is bounded
-by the graph norm. -/
+/-- *The realization of an elliptic operator is closed.* If {lean}`P` is an elliptic classical
+pseudodifferential operator of order $`m \ge 0`, its realization in $`L^2(M, \mu)` with domain
+$`H^m(M)` is a closed operator: by the elliptic estimate, the norm of the Hilbert space $`H^m(M)` is
+bounded by the graph norm. -/
 theorem IsClassicalElliptic.isClosed_chartSobolevRealization
     (hP : P ∈ classicalPseudodifferentialOperators m) (hPe : IsClassicalElliptic m P) :
     (chartSobolevRealization hμ hc ψ hψ P hm).IsClosed := by
@@ -284,8 +297,8 @@ theorem IsClassicalElliptic.isClosed_chartSobolevRealization
 
 /-! ### Compositions -/
 
-/-- **The realization of the identity.** With domain `H⁰(M) = L²(M, μ)`, the realization of the
-identity operator is the identity of `L²(M, μ)`. -/
+/-- *The realization of the identity.* With domain $`H^0(M) = L^2(M, \mu)`, the realization of the
+identity operator is the identity of $`L^2(M, \mu)`. -/
 @[simp]
 theorem chartSobolevRealization_one :
     chartSobolevRealization hμ hc ψ hψ 1 le_rfl =
@@ -305,10 +318,11 @@ section Comp
 variable {P} {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m' r : ℝ} (hm' : 0 ≤ m') (hr : 0 ≤ r)
 
-/-- **The realization of a composition.** Let `P` and `Q` be classical pseudodifferential operators
-of orders `m, m' ≥ 0`, and `r = m' + m`. Every `f` in the domain `H^r(M)` of the realization of
-`Q ∘ P` lies in the domain `H^m(M)` of the realization of `P`, its image `P f` lies in the domain
-`H^{m'}(M)` of the realization of `Q`, and `Q (P f) = (Q ∘ P) f`. -/
+/-- *The realization of a composition.* Let {lean}`P` and {lean}`Q` be classical pseudodifferential
+operators of orders $`m, m' \ge 0`, and $`r = m' + m`. Every {lean}`f` in the domain $`H^r(M)` of
+the realization of $`Q \circ P` lies in the domain $`H^m(M)` of the realization of {lean}`P`, its
+image $`P(f)` lies in the domain $`H^{m'}(M)` of the realization of {lean}`Q`, and
+{forward_lean}`Q (P f) = (Q ∘ P) f`. -/
 theorem chartSobolevRealization_comp_apply (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m') (hmr : m' + m = r)
     (f : (chartSobolevRealization hμ hc ψ hψ (Q ∘ₗ P) hr).domain) :
@@ -340,13 +354,13 @@ theorem chartSobolevRealization_comp_apply (hP : P ∈ classicalPseudodifferenti
     chartSobolevRealization_apply hμ hc ψ hψ _ hr (y := f) hx, ← ContinuousLinearMap.comp_apply,
     chartSobolevExtension_comp_of_mem hQ hP hψ hψ (by linarith) (by simp)]
 
-/-- **The domain of the realization of a composition with an elliptic operator.** Let `P` be an
-elliptic classical pseudodifferential operator of order `m ≥ 0`, `Q` a classical pseudodifferential
-operator of order `m' ≥ 0`, and `r = m' + m`. An element `f` of `L²(M, μ)` lies in the domain
-`H^r(M)` of the realization of `Q ∘ P` exactly when it lies in the domain `H^m(M)` of the
-realization of `P` and `P f` lies in the domain `H^{m'}(M)` of the realization of `Q`. The forward
-direction holds without ellipticity (`TauCeti.chartSobolevRealization_comp_apply`); the converse is
-elliptic regularity. -/
+/-- *The domain of the realization of a composition with an elliptic operator.* Let {lean}`P` be an
+elliptic classical pseudodifferential operator of order $`m \ge 0`, {lean}`Q` a classical
+pseudodifferential operator of order $`m' \ge 0`, and $`r = m' + m`. An element {lean}`f` of
+$`L^2(M, \mu)` lies in the domain $`H^r(M)` of the realization of $`Q \circ P` exactly when it lies
+in the domain $`H^m(M)` of the realization of {lean}`P` and $`P(f)` lies in the domain $`H^{m'}(M)`
+of the realization of {lean}`Q`. The forward direction holds without ellipticity
+({name}`TauCeti.chartSobolevRealization_comp_apply`); the converse is elliptic regularity. -/
 theorem IsClassicalElliptic.mem_domain_chartSobolevRealization_comp_iff
     (hPe : IsClassicalElliptic m P) (hQ : Q ∈ classicalPseudodifferentialOperators m')
     (hmr : m' + m = r) {f : Lp ℂ 2 μ} :
@@ -383,9 +397,11 @@ end Comp
 
 section SelfAdjoint
 
-/-- Let `T` be a classical pseudodifferential operator of order `-m ≤ 0` with a formal adjoint `T'`
-of order `-m`. Then the extension of `T'` to `H⁰(M) → H^m(M)`, read in `L²(M, μ)`, is adjoint to
-`T` against smooth functions: `⟪T' g, u⟫ = ⟪g, T u⟫` for `g ∈ L²(M, μ)` and smooth `u`. -/
+/-- Let {lean}`T` be a classical pseudodifferential operator of order $`-m \le 0` with a formal
+adjoint {lean}`T'` of order $`-m`. Then the extension of {lean}`T'` to $`H^0(M) \to H^m(M)`, read in
+$`L^2(M, \mu)`, is adjoint to {lean}`T` against smooth functions:
+$`\langle T'(g), u \rangle = \langle g, T(u) \rangle` for $`g \in L^2(M, \mu)` and smooth {lean}`u`.
+-/
 private theorem inner_chartSobolevToLp_chartSobolevExtension_eq
     {T T' : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -411,11 +427,12 @@ private theorem inner_chartSobolevToLp_chartSobolevExtension_eq
 
 variable [NeZero n] {P}
 
-/-- **Elliptic regularity for weak `L²` solutions.** Let `M` be a compact manifold modelled on `ℝⁿ`
-with `n ≠ 0`, `μ` a finite measure with a smooth positive density, and `P` an elliptic classical
-pseudodifferential operator of order `m ≥ 0`. If `f, g ∈ L²(M, μ)` satisfy `⟪f, P u⟫ = ⟪g, u⟫`
-for every smooth `u`, that is, the formal adjoint of `P` sends `f` to `g` weakly, then `f` lies in
-the Sobolev space `H^m(M)`.
+/-- *Elliptic regularity for weak $`L^2` solutions.* Let {lean}`M` be a compact manifold modelled on
+$`\mathbb{R}^n` with $`n \ne 0`, {lean}`μ` a finite measure with a smooth positive density, and
+{lean}`P` an elliptic classical pseudodifferential operator of order $`m \ge 0`. If
+$`f, g \in L^2(M, \mu)` satisfy $`\langle f, P(u) \rangle = \langle g, u \rangle` for every smooth
+$`u`, that is, the formal adjoint of {lean}`P` sends {lean}`f` to {lean}`g` weakly, then {lean}`f`
+lies in the Sobolev space $`H^m(M)`.
 -/
 theorem IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq
     (hPe : IsClassicalElliptic m P) {f g : Lp ℂ 2 μ}
@@ -452,12 +469,13 @@ theorem IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq
       hRR',
     hRu, inner_sub_right, hfg, sub_sub_cancel]
 
-/-- **The adjoint of the realization is the realization of the formal adjoint.** Let `M` be a
-compact manifold modelled on `ℝⁿ` with `n ≠ 0`, `μ` a finite measure with a smooth positive
-density, and `P` an elliptic classical pseudodifferential operator of order `m ≥ 0` with a formal
-adjoint `Q`: `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all smooth `u` and `v`. Then the adjoint of the
-realization of `P` in `L²(M, μ)` with domain `H^m(M)` is the realization of `Q`, with the same
-domain `H^m(M)`. -/
+/-- *The adjoint of the realization is the realization of the formal adjoint.* Let {lean}`M` be a
+compact manifold modelled on $`\mathbb{R}^n` with $`n \ne 0`, {lean}`μ` a finite measure with a
+smooth positive density, and {lean}`P` an elliptic classical pseudodifferential operator of order
+$`m \ge 0` with a formal adjoint {lean}`Q`:
+$`\int \langle P(u), v \rangle \, d\mu = \int \langle u, Q(v) \rangle \, d\mu` for all smooth $`u`
+and $`v`. Then the adjoint of the realization of {lean}`P` in $`L^2(M, \mu)` with domain $`H^m(M)`
+is the realization of {lean}`Q`, with the same domain $`H^m(M)`. -/
 theorem IsClassicalElliptic.adjoint_chartSobolevRealization (hPe : IsClassicalElliptic m P)
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -480,10 +498,10 @@ theorem IsClassicalElliptic.adjoint_chartSobolevRealization (hPe : IsClassicalEl
       exact h.symm
   exact chartSobolevToLp_mem_domain_chartSobolevRealization hμ hc ψ hψ Q hm x
 
-/-- **Formally self-adjoint elliptic operators have self-adjoint realizations.** On a compact
-manifold modelled on `ℝⁿ` with `n ≠ 0`, with a finite measure `μ` that has a smooth positive
-density, the realization in `L²(M, μ)` with domain `H^m(M)` of a formally self-adjoint elliptic
-classical pseudodifferential operator of order `m ≥ 0` is self-adjoint. -/
+/-- *Formally self-adjoint elliptic operators have self-adjoint realizations.* On a compact manifold
+modelled on $`\mathbb{R}^n` with $`n \ne 0`, with a finite measure {lean}`μ` that has a smooth
+positive density, the realization in $`L^2(M, \mu)` with domain $`H^m(M)` of a formally self-adjoint
+elliptic classical pseudodifferential operator of order $`m \ge 0` is self-adjoint. -/
 theorem IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization (hPe : IsClassicalElliptic m P)
     (hPP : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
       ∫ x, inner ℂ (P u x) (v x) ∂μ = ∫ x, inner ℂ (u x) (P v x) ∂μ) :

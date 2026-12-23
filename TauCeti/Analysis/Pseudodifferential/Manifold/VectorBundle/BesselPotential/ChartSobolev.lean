@@ -11,82 +11,90 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
 import TauCeti.Analysis.Sobolev.BesselPotential.MatrixMultiplier
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.BaseSetChart
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleDistribution.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chart Sobolev space of a bundle is its distributional Sobolev space
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E → M` a smooth complex vector bundle with
-finite-dimensional model fibre `V`. Two Sobolev scales of sections of `E` are in use:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E \to M` a smooth complex vector
+bundle with finite-dimensional model fibre $`V`. Two Sobolev scales of sections of $`E` are in use:
 
-* the **chart Sobolev space** `H^s(M; E)` of a chart partition `(eᵢ, ψᵢ, tᵢ, ρᵢ, b)`
-  (`TauCeti.sectionChartSobolevSpace`), the closure of the chart readings
-  `ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)` of the smooth sections `u` in `⨁ᵢₖ H^s(ℝⁿ)`, on which
-  pseudodifferential operators between bundles act through their a priori estimates
-  (`TauCeti.sectionChartSobolevExtension`);
-* the **distributional Sobolev space** `H^s(A)` of a square chart partition `A` of the dual-density
-  bundle `Hom(E, |Λ|)` (`TauCeti.SquareChartPartition.sobolevSpace`), the distributional sections
-  of `E` whose localizations `χᵢ Tᵢⱼ` in the charts of `A` lie in `H^s(ℝⁿ)`, on which
-  pseudodifferential operators act by transposition.
+* the *chart Sobolev space* $`H^s(M; E)` of a chart partition $`(e_i, \psi_i, t_i, \rho_i, b)`
+  ({name}`TauCeti.sectionChartSobolevSpace`), the closure of the chart readings
+  $`\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})` of the smooth sections $`u` in
+  $`\bigoplus_{i,k} H^s(\mathbb{R}^n)`, on which pseudodifferential operators between bundles act
+  through their a priori estimates ({name}`TauCeti.sectionChartSobolevExtension`);
+* the *distributional Sobolev space* $`H^s(A)` of a square chart partition $`A` of the dual-density
+  bundle $`\operatorname{Hom}(E, |\Lambda|)` ({name}`TauCeti.SquareChartPartition.sobolevSpace`),
+  the distributional sections of $`E` whose localizations $`\chi_i T_{ij}` in the charts of $`A` lie
+  in $`H^s(\mathbb{R}^n)`, on which pseudodifferential operators act by transposition.
 
-This file identifies the two, for every real order `s`, negative orders included: there is a
-continuous real-linear equivalence `H^s(M; E) ≃ H^s(A)`
-(`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv`) sending a smooth section to its
-distributional section
-(`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`). It is
-compatible with the identification `H^s(A) ≃ H^s(B)` of the spaces of two square chart partitions
-(`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr`). So, up to
-this isomorphism, `H^s(M; E)` is the space of distributional sections of `E` that are `H^s` with
-respect to `A`, and the two norms are equivalent on smooth sections.
+This file identifies the two, for every real order $`s`, negative orders included: there is a
+continuous real-linear equivalence $`H^s(M; E) \simeq H^s(A)`
+({forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv`) sending a smooth section to
+its distributional section
+({forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`).
+It is compatible with the identification $`H^s(A) \simeq H^s(B)` of the spaces of two square chart
+partitions
+({forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr`). So,
+up to this isomorphism, $`H^s(M; E)` is the space of distributional sections of $`E` that are $`H^s`
+with respect to $`A`, and the two norms are equivalent on smooth sections.
 
 ## The argument
 
-Both spaces contain the smooth sections as a dense subspace (`LinearMap.denseRange_toRangeClosure`,
-`TauCeti.SquareChartPartition.denseRange_ofContMDiffSection`), so it suffices to give continuous
-linear maps in both directions that are mutually inverse on smooth sections. They are built for one
-square chart partition `P` whose charts are restrictions of the preferred charts at points `αᵢ` and
-whose frames are the preferred frames of `Hom(E, |Λ|)` there
-(`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition`), and transported to every square chart
-partition by `TauCeti.SquareChartPartition.sobolevSpaceCongr`. In such a chart and frame the
-component of the distributional section of a smooth section `u` along a covector `bⱼ` of the model
-fibre `V →L[ℝ] ℝ` is the function `y ↦ bⱼ(t_{αᵢ} u(y))`
-(`TauCeti.chartComponent_ofSection`), for
-the Haar measure of the fixed basis of `ℝⁿ`. So, up to the ratio of that measure to the volume, the
-localization of `u` in the slot `(i, j)` is `y ↦ χᵢ(y) Re ℓⱼ(t_{αᵢ} u(y))`
-(`TauCeti.FiniteBundleAtlas.localization_ofSection`), where `ℓⱼ` is the complex-linear functional
-on `V` with real part `bⱼ` (`StrongDual.extendRCLike`).
+Both spaces contain the smooth sections as a dense subspace
+({name}`LinearMap.denseRange_toRangeClosure`,
+{name}`TauCeti.SquareChartPartition.denseRange_ofContMDiffSection`), so it suffices to give
+continuous linear maps in both directions that are mutually inverse on smooth sections. They are
+built for one square chart partition $`P` whose charts are restrictions of the preferred charts at
+points $`\alpha_i` and whose frames are the preferred frames of $`\operatorname{Hom}(E, |\Lambda|)`
+there ({name}`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition`), and transported to every
+square chart partition by {name}`TauCeti.SquareChartPartition.sobolevSpaceCongr`. In such a chart
+and frame the component of the distributional section of a smooth section $`u` along a covector
+$`b_j` of the model fibre of continuous $`\mathbb{R}`-linear maps from $`V` to $`\mathbb{R}` is the
+function $`y \mapsto b_j(t_{\alpha_i} u(y))` ({name}`TauCeti.chartComponent_ofSection`), for the
+Haar measure of the fixed basis of $`\mathbb{R}^n`. So, up to the ratio of that measure to the
+volume, the localization of $`u` in the slot $`(i, j)` is
+$`y \mapsto \chi_i(y) \operatorname{Re} \mathcal{l}_j(t_{\alpha_i} u(y))`
+({name}`TauCeti.FiniteBundleAtlas.localization_ofSection`), where $`\mathcal{l}_j` is the
+complex-linear functional on $`V` with real part $`b_j` ({name}`StrongDual.extendRCLike`).
 
-* **From `H^s(M; E)` to `H^s(P)`.** Reading an element of `H^s(M; E)` in a chart and a frame through
-  a cutoff `θ` and the functional `ℓⱼ` is a bounded map `H^s(M; E) → H^s(ℝⁿ)`
-  (`TauCeti.sectionChartSobolevReading`). Its real part (`BesselPotentialSpace.ofRealReCLM`),
-  multiplied by the cutoff `χᵢ`, gives the localizations. The image lies in the closed subspace
-  `H^s(P)` because the image of every smooth section does.
-* **From `H^s(P)` to `H^s(M; E)`.** The slot `(i, j)` is pulled back from the chart along the smooth
-  section `χᵢ t_{αᵢ}⁻¹ wⱼ` (`TauCeti.sectionChartSobolevPullback`), where the vectors `wⱼ` of `V`
-  are dual to the covectors `(bⱼ)` (`Module.Basis.predualVector`), so that `∑ⱼ bⱼ(v) wⱼ = v`
-  (`Module.Basis.sum_apply_smul_predualVector`). On the localizations of a smooth section `u` the
-  sum of these pullbacks is `∑ᵢ χᵢ² u = u`.
+* *From $`H^s(M; E)` to $`H^s(P)`.* Reading an element of $`H^s(M; E)` in a chart and a frame
+  through a cutoff $`\theta` and the functional $`\mathcal{l}_j` is a bounded map
+  $`H^s(M; E) \to H^s(\mathbb{R}^n)` ({name}`TauCeti.sectionChartSobolevReading`). Its real part
+  ({name}`BesselPotentialSpace.ofRealReCLM`), multiplied by the cutoff $`\chi_i`, gives the
+  localizations. The image lies in the closed subspace $`H^s(P)` because the image of every smooth
+  section does.
+* *From $`H^s(P)` to $`H^s(M; E)`.* The slot $`(i, j)` is pulled back from the chart along the
+  smooth section $`\chi_i t_{\alpha_i}^{-1} w_j` ({name}`TauCeti.sectionChartSobolevPullback`),
+  where the vectors $`w_j` of $`V` are dual to the covectors $`(b_j)`
+  ({name}`Module.Basis.predualVector`), so that $`\sum_j b_j(v) w_j = v`
+  ({name}`Module.Basis.sum_apply_smul_predualVector`). On the localizations of a smooth section $`u`
+  the sum of these pullbacks is $`\sum_i \chi_i^2 u = u`.
 
 ## Main definitions
 
-* `TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv`: the equivalence
-  `H^s(M; E) ≃ H^s(A)`.
+* {forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv`: the equivalence
+  $`H^s(M; E) \simeq H^s(A)`.
 
 ## Main results
 
-* `TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`,
-  `TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_symm_ofContMDiffSection`: the
+* {forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`,
+  {forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_symm_ofContMDiffSection`: the
   equivalence and its inverse on smooth sections.
-* `TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr`,
-  `TauCeti.SquareChartPartition.sobolevSpaceCongr_sectionChartSobolevSpaceEquiv_apply`,
-  `TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_symm_sobolevSpaceCongr_apply`:
+* {forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr`,
+  {forward}`TauCeti.SquareChartPartition.sobolevSpaceCongr_sectionChartSobolevSpaceEquiv_apply`,
+  {forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_symm_sobolevSpaceCongr_apply`:
   compatibility with the change of square chart partition.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds, defined through charts and
   a partition of unity).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (function spaces on manifolds,
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (function spaces on manifolds,
   defined through localization in charts, and their independence of the localization).
 -/
 
@@ -116,10 +124,11 @@ local notation "haarFactor" =>
 /-! ### A square chart partition in preferred charts -/
 
 variable (n M V E) in
-/-- A finite bundle atlas of `E` and a smooth partition of unity subordinate to its chart domains,
-giving the square chart partition `B.dualDensitySquareChartPartition pou hpou` of the dual-density
-bundle of `E` in the preferred charts and frames at the centres of `B`, with the auxiliary cutoffs
-through which `H^s(M; E)` is compared with it. -/
+/-- A finite bundle atlas of {lean}`E` and a smooth partition of unity subordinate to its chart
+domains, giving the square chart partition
+$`\operatorname{dualDensitySquareChartPartition}(B, pou, hpou)` of the dual-density bundle of
+{lean}`E` in the preferred charts and frames at the centres of $`B`, with the auxiliary cutoffs
+through which $`H^s(M; E)` is compared with it. -/
 private structure PreferredPartition where
   B : FiniteBundleAtlas (CoordinateSpace n) M V E
   pou : SmoothPartitionOfUnity (Fin B.n) 𝓘(ℝ, CoordinateSpace n) M univ
@@ -135,17 +144,17 @@ private structure PreferredPartition where
 
 namespace PreferredPartition
 
-/-- The number of charts of `P`. -/
+/-- The number of charts of {lean}`P`. -/
 private abbrev m (P : PreferredPartition n M V E) : ℕ :=
   P.B.n
 
-/-- The square chart partition of the dual-density bundle of `E` given by `P`. -/
+/-- The square chart partition of the dual-density bundle of {lean}`E` given by {lean}`P`. -/
 private abbrev A (P : PreferredPartition n M V E) :
     SquareChartPartition (Fin P.m) 𝓘(ℝ, CoordinateSpace n) (V →L[ℝ] ℝ)
       (fun x ↦ E x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x) :=
   P.B.dualDensitySquareChartPartition P.pou P.hpou
 
-/-- The centre of the `i`-th chart of `P`. -/
+/-- The centre of the {lean}`i`-th chart of {lean}`P`. -/
 private abbrev center (P : PreferredPartition n M V E) (i : Fin P.m) : M :=
   P.B.center i
 
@@ -205,14 +214,14 @@ private theorem nonempty_preferredPartition : Nonempty (PreferredPartition n M V
 
 /-! ### The localizations of a smooth section in the preferred partition -/
 
-/-- The complex-linear functional on `V` whose real part is the `j`-th basis vector of
-`V →L[ℝ] ℝ`. -/
+/-- The complex-linear functional on {lean}`V` whose real part is the {lean}`j`-th basis vector of
+{lean}`V →L[ℝ] ℝ`. -/
 private def coordFunctional (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ))) : V →L[ℂ] ℂ :=
   StrongDual.extendRCLike (𝕜 := ℂ) (Module.finBasis ℝ (V →L[ℝ] ℝ) j)
 
 namespace PreferredPartition
 
-/-- The `i`-th cutoff read in the `i`-th chart, as a Schwartz function. -/
+/-- The {lean}`i`-th cutoff read in the {lean}`i`-th chart, as a Schwartz function. -/
 private def chartCutoffSchwartz (P : PreferredPartition n M V E)
     (i : Fin P.m) : 𝓢(CoordinateSpace n, ℂ) :=
   (P.A.chartCutoff i).hasCompactSupport.toSchwartzMap (P.A.chartCutoff i).contDiff
@@ -230,9 +239,9 @@ private theorem tsupport_cutoff_subset_baseSet (P : PreferredPartition n M V E) 
     tsupport (P.A.cutoff i) ⊆ (trivializationAt V E (P.center i)).baseSet :=
   (P.A.tsupport_cutoff_subset i).trans (P.source_subset i)
 
-/-- The Schwartz function `y ↦ χᵢ(cᵢ⁻¹ y) bⱼ(tᵢ u(cᵢ⁻¹ y))`, the localization of the distributional
-section of a smooth section `u` in the slot `(i, j)` up to the Haar factor, written through the real
-part of a chart reading of a frame coefficient of `u`. -/
+/-- The Schwartz function $`y \mapsto \chi_i(c_i^{-1} y) b_j(t_i u(c_i^{-1} y))`, the localization
+of the distributional section of a smooth section {lean}`u` in the slot $`(i, j)` up to the Haar
+factor, written through the real part of a chart reading of a frame coefficient of {lean}`u`. -/
 private def localSchwartz (P : PreferredPartition n M V E)
     (i : Fin P.m) (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ)))
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) : 𝓢(CoordinateSpace n, ℂ) :=
@@ -244,8 +253,8 @@ private def localSchwartz (P : PreferredPartition n M V E)
 
 omit [FiniteDimensional ℂ V] [T2Space M] [CompactSpace M] [∀ x, Module ℂ (E x)] [VectorBundle ℂ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] in
-/-- Where the `i`-th cutoff read in the chart does not vanish, the point lies in the chart support,
-and its preimage in the support of the cutoff. -/
+/-- Where the {lean}`i`-th cutoff read in the chart does not vanish, the point lies in the chart
+support, and its preimage in the support of the cutoff. -/
 private theorem mem_of_chartCutoff_ne_zero (P : PreferredPartition n M V E)
     {i : Fin P.m} {y : CoordinateSpace n}
     (hy : P.A.chartCutoff i y ≠ 0) :
@@ -281,9 +290,9 @@ private theorem localSchwartz_apply (P : PreferredPartition n M V E)
     Complex.ofRealCLM_apply, coordFunctional, FirstJetBundle.localRep_apply]
   rw [← RCLike.re_to_complex, StrongDual.re_extendRCLike_apply, P.chart_symm_eq i]
 
-/-- **The localization of a smooth section in a preferred chart.** In the slot `(i, j)`, the
-distributional section of a smooth section `u` localizes to the Haar factor times
-`P.localSchwartz i j u`. -/
+/-- *The localization of a smooth section in a preferred chart.* In the slot $`(i, j)`, the
+distributional section of a smooth section {lean}`u` localizes to the Haar factor times
+{lean}`P.localSchwartz i j u`. -/
 private theorem localization_ofSection (P : PreferredPartition n M V E)
     (i : Fin P.m) (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ)))
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -311,9 +320,9 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 
 namespace PreferredPartition
 
-/-- The tuple of chart readings of `H^s(M; E)` that become the localizations in `P`: in the slot
-`(i, j)`, the Haar factor times `χᵢ` times the real part of the reading of the frame coefficient
-`ρ₀ᵢ (bⱼ ⊗ ℂ)(tᵢ ·)` through `θᵢ`. -/
+/-- The tuple of chart readings of $`H^s(M; E)` that become the localizations in {lean}`P`: in the
+slot $`(i, j)`, the Haar factor times $`\chi_i` times the real part of the reading of the frame
+coefficient $`\rho_{0i} (b_j \otimes \mathbb{C})(t_i \cdot)` through $`\theta_i`. -/
 private def toSobolev (P : PreferredPartition n M V E) (s : ℝ) :
     sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℝ]
       PiLp 2 fun _ : Fin P.m × Fin (Module.finrank ℝ (V →L[ℝ] ℝ)) ↦ H^{s}(CoordinateSpace n, ℂ) :=
@@ -369,8 +378,9 @@ private theorem toSobolev_mem_sobolevSpace (P : PreferredPartition n M V E)
     (P.toSobolev_mem_sobolevSpace_of_smooth hψ hρψ s)
 
 variable (he ψ t ρ hρ b) in
-/-- The comparison map `H^s(M; E) → H^s(P)`, extending `u ↦ ofSection u` on smooth sections
-(`PreferredPartition.toSobolevSpace_toSectionChartSobolevSpace`). -/
+/-- The comparison map $`H^s(M; E) \to H^s(P)`, extending $`u \mapsto \operatorname{ofSection}(u)`
+on smooth sections
+({forward}`TauCeti.PreferredPartition.toSobolevSpace_toSectionChartSobolevSpace`). -/
 private def toSobolevSpace (P : PreferredPartition n M V E)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (s : ℝ) :
@@ -394,8 +404,8 @@ private theorem toSobolevSpace_toSectionChartSobolevSpace (P : PreferredPartitio
     SchwartzMap.toDistr_toBesselPotentialSpaceCLM, P.localization_ofSection]
 
 omit [T2Space M] [CompactSpace M] in
-/-- At a point `x` of the support of the `i`-th cutoff, `P.localSchwartz i j u` read at the chart
-image of `x` is `χᵢ(x) bⱼ(tᵢ u(x))`. -/
+/-- At a point {lean}`x` of the support of the {lean}`i`-th cutoff, {lean}`P.localSchwartz i j u`
+read at the chart image of {lean}`x` is $`\chi_i(x) b_j(t_i u(x))`. -/
 private theorem localSchwartz_chart_apply (P : PreferredPartition n M V E)
     (i : Fin P.m) (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ)))
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) {x : M} (hx : x ∈ tsupport (P.A.cutoff i)) :
@@ -407,8 +417,8 @@ private theorem localSchwartz_chart_apply (P : PreferredPartition n M V E)
     (P.A.chartData i).chart.left_inv hxc, FirstJetBundle.localRep_apply, ← P.chart_symm_eq i,
     (P.A.chartData i).chart.left_inv hxc]
 
-/-- The cut-off frame section `x ↦ χᵢ(x) tᵢ⁻¹ wⱼ` of `E` along which the slot `(i, j)` of `H^s(P)`
-is pulled back into `H^s(M; E)`. -/
+/-- The cut-off frame section $`x \mapsto \chi_i(x) t_i^{-1} w_j` of {lean}`E` along which the slot
+$`(i, j)` of $`H^s(P)` is pulled back into $`H^s(M; E)`. -/
 private def frameSection (P : PreferredPartition n M V E)
     (i : Fin P.m) (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ))) :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ :=
@@ -416,8 +426,10 @@ private def frameSection (P : PreferredPartition n M V E)
     (P.tsupport_cutoff_subset_baseSet i) ((Module.finBasis ℝ (V →L[ℝ] ℝ)).predualVector j)
 
 variable (he ψ t ρ hρ b) in
-/-- The inverse comparison map `H^s(P) → H^s(M; E)`: the sum over the slots `(i, j)` of the
-pullbacks through `θᵢ` in the `i`-th chart along `frameSection i j`, divided by the Haar factor. -/
+/-- The inverse comparison map $`H^s(P) \to H^s(M; E)`: the sum over the slots $`(i, j)` of the
+pullbacks through $`\theta_i` in the $`i`-th chart along
+{name (full := TauCeti.PreferredPartition.frameSection)}`frameSection` at $`i` and $`j`, divided by
+the Haar factor. -/
 private def ofSobolev (P : PreferredPartition n M V E) (s : ℝ) :
     (PiLp 2 fun _ : Fin P.m × Fin (Module.finrank ℝ (V →L[ℝ] ℝ)) ↦
       H^{s}(CoordinateSpace n, ℂ)) →L[ℝ] sectionChartSobolevSpace he ψ t ρ hρ b s :=
@@ -428,8 +440,8 @@ private def ofSobolev (P : PreferredPartition n M V E) (s : ℝ) :
           H^{s}(CoordinateSpace n, ℂ)) k
 
 omit [CompactSpace M] in
-/-- In the slot `(i, j)`, the pullback of the localization of a smooth section `u` along the frame
-section is `χᵢ² tᵢ⁻¹ (bⱼ(tᵢ u) wⱼ)`. -/
+/-- In the slot $`(i, j)`, the pullback of the localization of a smooth section {lean}`u` along the
+frame section is $`\chi_i^2 t_i^{-1} (b_j(t_i u) w_j)`. -/
 private theorem pullback_smul_frameSection_apply (P : PreferredPartition n M V E)
     (i : Fin P.m) (j : Fin (Module.finrank ℝ (V →L[ℝ] ℝ)))
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (x : M) :
@@ -459,8 +471,9 @@ private theorem pullback_smul_frameSection_apply (P : PreferredPartition n M V E
   ring
 
 omit [CompactSpace M] in
-/-- **The pullbacks recover a smooth section from its localizations.** Summed over the slots, the
-pullbacks of the localizations of a smooth section `u` along the frame sections give back `u`. -/
+/-- *The pullbacks recover a smooth section from its localizations.* Summed over the slots, the
+pullbacks of the localizations of a smooth section {lean}`u` along the frame sections give back
+{lean}`u`. -/
 private theorem sum_pullback_smul_frameSection (P : PreferredPartition n M V E)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     ∑ k : Fin P.m × Fin (Module.finrank ℝ (V →L[ℝ] ℝ)),
@@ -542,7 +555,7 @@ private theorem toSobolevSpace_comp_ofSobolev (P : PreferredPartition n M V E)
     P.ofSobolev_toSobolevSpace_toSectionChartSobolevSpace hψ hρψ, ContinuousLinearMap.id_apply]
 
 variable (he ψ t ρ hρ b) in
-/-- The comparison of `H^s(M; E)` with `H^s(P)`, as a continuous linear equivalence. -/
+/-- The comparison of $`H^s(M; E)` with $`H^s(P)`, as a continuous linear equivalence. -/
 private def equiv (P : PreferredPartition n M V E)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (s : ℝ) :
@@ -567,13 +580,14 @@ variable {ι' κ' : Type*} [Fintype ι'] [Fintype κ']
   (A : SquareChartPartition ι' 𝓘(ℝ, CoordinateSpace n) (V →L[ℝ] ℝ)
     (fun x ↦ E x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
 
-/-- **The chart Sobolev space of a bundle is its distributional Sobolev space.** On a compact
-manifold, for a chart partition `(eᵢ, ψᵢ, tᵢ, ρᵢ, b)` defining the Sobolev space `H^s(M; E)` of
-chart readings (`TauCeti.sectionChartSobolevSpace`) and a square chart partition `A` of the
-dual-density bundle of `E`, the continuous linear equivalence `H^s(M; E) ≃ H^s(A)` with the space of
-distributional sections of `E` that are `H^s` with respect to `A`, which sends a smooth section to
-its distributional section
-(`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`). -/
+/-- *The chart Sobolev space of a bundle is its distributional Sobolev space.* On a compact
+manifold, for a chart partition $`(e_i, \psi_i, t_i, \rho_i, b)` defining the Sobolev space
+$`H^s(M; E)` of chart readings ({name}`TauCeti.sectionChartSobolevSpace`) and a square chart
+partition {lean}`A` of the dual-density bundle of {lean}`E`, the continuous linear equivalence
+$`H^s(M; E) \simeq H^s(A)` with the space of distributional sections of {lean}`E` that are $`H^s`
+with respect to {lean}`A`, which sends a smooth section to its distributional section
+({forward}`TauCeti.SquareChartPartition.sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace`).
+-/
 def sectionChartSobolevSpaceEquiv (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (s : ℝ) :
     sectionChartSobolevSpace he ψ t ρ hρ b s ≃L[ℝ] A.sobolevSpace s :=
@@ -582,7 +596,8 @@ def sectionChartSobolevSpaceEquiv (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he 
 
 variable {he ψ t ρ hρ b}
 
-/-- The equivalence `H^s(M; E) ≃ H^s(A)` sends a smooth section to its distributional section. -/
+/-- The equivalence $`H^s(M; E) \simeq H^s(A)` sends a smooth section to its distributional section.
+-/
 @[simp]
 theorem sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -595,7 +610,7 @@ theorem sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace
     PreferredPartition.equiv_toSectionChartSobolevSpace, toDistribution_sobolevSpaceCongr_apply,
     toDistribution_ofContMDiffSection, toDistribution_ofContMDiffSection]
 
-/-- The inverse of the equivalence `H^s(M; E) ≃ H^s(A)` sends the distributional section of a
+/-- The inverse of the equivalence $`H^s(M; E) \simeq H^s(A)` sends the distributional section of a
 smooth section to its chart readings. -/
 @[simp]
 theorem sectionChartSobolevSpaceEquiv_symm_ofContMDiffSection
@@ -607,8 +622,9 @@ theorem sectionChartSobolevSpaceEquiv_symm_ofContMDiffSection
   rw [ContinuousLinearEquiv.symm_apply_eq,
     sectionChartSobolevSpaceEquiv_toSectionChartSobolevSpace]
 
-/-- The equivalences `H^s(M; E) ≃ H^s(A)` for two square chart partitions `A` and `B` are related by
-the identification `H^s(A) ≃ H^s(B)` of `TauCeti.SquareChartPartition.sobolevSpaceCongr`. -/
+/-- The equivalences $`H^s(M; E) \simeq H^s(A)` for two square chart partitions {lean}`A` and
+{lean}`B` are related by the identification $`H^s(A) \simeq H^s(B)` of
+{name}`TauCeti.SquareChartPartition.sobolevSpaceCongr`. -/
 @[simp]
 theorem sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr
     (B : SquareChartPartition κ' 𝓘(ℝ, CoordinateSpace n) (V →L[ℝ] ℝ)
@@ -622,8 +638,9 @@ theorem sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr
       (isClosed_eq (by fun_prop) (by fun_prop)) fun u ↦ B.toDistribution_injective s ?_
   simp
 
-/-- The identification `H^s(A) ≃ H^s(B)` of `TauCeti.SquareChartPartition.sobolevSpaceCongr` sends
-the image of `w ∈ H^s(M; E)` in `H^s(A)` to its image in `H^s(B)`. -/
+/-- The identification $`H^s(A) \simeq H^s(B)` of
+{name}`TauCeti.SquareChartPartition.sobolevSpaceCongr` sends the image of $`w \in H^s(M; E)` in
+$`H^s(A)` to its image in $`H^s(B)`. -/
 @[simp]
 theorem sobolevSpaceCongr_sectionChartSobolevSpaceEquiv_apply
     (B : SquareChartPartition κ' 𝓘(ℝ, CoordinateSpace n) (V →L[ℝ] ℝ)
@@ -636,8 +653,9 @@ theorem sobolevSpaceCongr_sectionChartSobolevSpaceEquiv_apply
   rw [← ContinuousLinearEquiv.trans_apply,
     sectionChartSobolevSpaceEquiv_trans_sobolevSpaceCongr]
 
-/-- The inverses of the equivalences `H^s(M; E) ≃ H^s(A)` and `H^s(M; E) ≃ H^s(B)` agree through
-the identification `H^s(A) ≃ H^s(B)` of `TauCeti.SquareChartPartition.sobolevSpaceCongr`. -/
+/-- The inverses of the equivalences $`H^s(M; E) \simeq H^s(A)` and $`H^s(M; E) \simeq H^s(B)` agree
+through the identification $`H^s(A) \simeq H^s(B)` of
+{name}`TauCeti.SquareChartPartition.sobolevSpaceCongr`. -/
 @[simp]
 theorem sectionChartSobolevSpaceEquiv_symm_sobolevSpaceCongr_apply
     (B : SquareChartPartition κ' 𝓘(ℝ, CoordinateSpace n) (V →L[ℝ] ℝ)

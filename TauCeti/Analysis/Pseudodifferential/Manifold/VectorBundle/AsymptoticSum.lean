@@ -8,60 +8,66 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PatchedQuantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic summation of pseudodifferential operators between vector bundles
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, for instance a compact one, and let `E`, `F` be
-smooth complex vector bundles over `M` with finite-dimensional model fibres. If
-`Pₖ : Γ(E) → Γ(F)` are classical pseudodifferential operators of orders `m - k`
-(`TauCeti.sectionClassicalPseudodifferentialOperators`), they have an **asymptotic sum**: a
-classical pseudodifferential operator `Q` of order `m` such that for every `N` the remainder
-`Q - ∑_{k < N} Pₖ` has order `m - N`
-(`TauCeti.exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators`). It is unique
-modulo operators of order `-∞`, that is, of every order `m - N`
-(`TauCeti.forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff`).
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, for instance a compact one, and let
+$`E`, $`F` be smooth complex vector bundles over $`M` with finite-dimensional model fibres. If
+$`P_k : \Gamma(E) \to \Gamma(F)` are classical pseudodifferential operators of orders $`m - k`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`), they have an *asymptotic sum*: a
+classical pseudodifferential operator $`Q` of order $`m` such that for every $`N` the remainder
+$`Q - \sum_{k < N} P_k` has order $`m - N`
+({forward}`TauCeti.exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators`). It is
+unique modulo operators of order $`-\infty`, that is, of every order $`m - N`
+({forward}`TauCeti.forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff`).
 
-The main application is the **Neumann series** on a bundle: if `R : Γ(E) → Γ(E)` has order `-1`,
-then `1 - R` is invertible modulo operators of order `-∞` on both sides
-(`exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`),
-with the asymptotic sum of the powers `Rᵏ` as inverse. This turns a parametrix modulo order `-1`
-of an elliptic operator between bundles, obtained by quantizing the inverse of its principal
-symbol, into a parametrix modulo operators of order `-∞`.
+The main application is the *Neumann series* on a bundle: if $`R : \Gamma(E) \to \Gamma(E)` has
+order $`-1`, then $`1 - R` is invertible modulo operators of order $`-\infty` on both sides
+({forward (full := TauCeti.exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators)}`exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`),
+with the asymptotic sum of the powers $`R^k` as inverse. This turns a parametrix modulo order $`-1`
+of an elliptic operator between bundles, obtained by quantizing the inverse of its principal symbol,
+into a parametrix modulo operators of order $`-\infty`.
 
 ## The argument
 
-Fix once and for all a locally finite family of charts `eᵢ`, over which `E` and `F` are trivial,
-and cutoffs in them, such that every classical pseudodifferential operator `P : Γ(E) → Γ(F)` of
-every order is the patched quantization `∑ᵢ Op_{eᵢ}(aᵢ)` of classical symbols `aᵢ` of the same
-order (`TauCeti.sectionPatchedQuantization`), modulo an operator of order `-∞`
-(`TauCeti.exists_sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`).
-Read each `Pₖ` in this way, as `∑ᵢ Op_{eᵢ}(aₖᵢ)` modulo order `-∞`. In each chart the symbols
-`aₖᵢ` of orders `m - k` have a classical asymptotic sum `bᵢ`, whose remainder after `N` terms is a
-classical symbol of order `m - N` (`TauCeti.ClassicalSymbol.exists_asymptoticSum`), and
-`Q = ∑ᵢ Op_{eᵢ}(bᵢ)`. The patched quantization is additive in the full symbols
-(`TauCeti.sectionPatchedQuantization_eq_add`), so `Q - ∑_{k < N} Pₖ` is the patched quantization of
-the remainders, of order `m - N`, up to operators of order `-∞`. This is the bundle version of the
-scalar `TauCeti.exists_forall_sub_sum_mem_classicalPseudodifferentialOperators`, and the proof
-follows it.
+Fix once and for all a locally finite family of charts $`e_i`, over which $`E` and $`F` are trivial,
+and cutoffs in them, such that every classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of every order is the patched quantization
+$`\sum_i \operatorname{Op}_{e_i}(a_i)` of classical symbols $`a_i` of the same order
+({name}`TauCeti.sectionPatchedQuantization`), modulo an operator of order $`-\infty`
+({name}`TauCeti.exists_sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`).
+Read each $`P_k` in this way, as $`\sum_i \operatorname{Op}_{e_i}(a_{ki})` modulo order $`-\infty`.
+In each chart the symbols $`a_{ki}` of orders $`m - k` have a classical asymptotic sum $`b_i`, whose
+remainder after $`N` terms is a classical symbol of order $`m - N`
+({name}`TauCeti.ClassicalSymbol.exists_asymptoticSum`), and
+$`Q = \sum_i \operatorname{Op}_{e_i}(b_i)`. The patched quantization is additive in the full symbols
+({name}`TauCeti.sectionPatchedQuantization_eq_add`), so $`Q - \sum_{k < N} P_k` is the patched
+quantization of the remainders, of order $`m - N`, up to operators of order $`-\infty`. This is the
+bundle version of the scalar
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.AsymptoticSum")}`TauCeti.exists_forall_sub_sum_mem_classicalPseudodifferentialOperators`,
+and the proof follows it.
 
 ## Main results
 
-* `TauCeti.exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators`: on a σ-compact
-  manifold, classical pseudodifferential operators between bundles of orders `m - k` have an
-  asymptotic sum of order `m`.
-* `TauCeti.forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff`: asymptotic sums
-  are unique modulo operators of order `-∞`.
-* `exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`: on a
-  σ-compact manifold, `1 - R` is invertible modulo operators of order `-∞` for every operator `R`
-  of order `-1` on the sections of a bundle.
+* {forward}`TauCeti.exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators`: on a
+  σ-compact manifold, classical pseudodifferential operators between bundles of orders $`m - k` have
+  an asymptotic sum of order $`m`.
+* {forward}`TauCeti.forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff`: asymptotic
+  sums are unique modulo operators of order $`-\infty`.
+* {forward (full := TauCeti.exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators)}`exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`:
+  on a σ-compact manifold, $`1 - R` is invertible modulo operators of order $`-\infty` for every
+  operator $`R` of order $`-1` on the sections of a bundle.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Proposition 18.1.3
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Proposition 18.1.3
   (asymptotic summation) and §18.1 (operators between vector bundles on manifolds, built from local
   pieces by a locally finite partition of unity).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §§4 and 8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §§4 and 8.
 -/
 
 public section
@@ -93,9 +99,9 @@ variable [T2Space M] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)
 variable {P : ℕ → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   {Q Q' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
-/-- **Uniqueness of asymptotic sums.** If `Q - ∑_{k < N} Pₖ` has order `m - N` for every `N`, then
-the same holds for `Q'` exactly when `Q' - Q` has order `-∞`, that is, order `m - N` for every
-`N`. -/
+/-- *Uniqueness of asymptotic sums.* If $`Q - \sum_{k < N} P_k` has order $`m - N` for every $`N`,
+then the same holds for {lean}`Q'` exactly when $`Q' - Q` has order $`-\infty`, that is, order
+$`m - N` for every $`N`. -/
 theorem forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff
     (hQ : ∀ N : ℕ, Q - ∑ k ∈ range N, P k ∈ sectionClassicalPseudodifferentialOperators (m - N)) :
     (∀ N : ℕ, Q' - ∑ k ∈ range N, P k ∈ sectionClassicalPseudodifferentialOperators (m - N)) ↔
@@ -108,11 +114,11 @@ theorem forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators_iff
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
-/-- **Asymptotic summation between bundles** (Borel). On a σ-compact manifold, for instance a
-compact one, let `Pₖ : Γ(E) → Γ(F)` be classical pseudodifferential operators of orders `m - k`
-between bundles with finite-dimensional fibres. Then there is a classical pseudodifferential
-operator `Q` of order `m` such that for every `N` the remainder `Q - ∑_{k < N} Pₖ` is a classical
-pseudodifferential operator of order `m - N`. -/
+/-- *Asymptotic summation between bundles* (Borel). On a σ-compact manifold, for instance a compact
+one, let $`P_k : \Gamma(E) \to \Gamma(F)` be classical pseudodifferential operators of orders
+$`m - k` between bundles with finite-dimensional fibres. Then there is a classical
+pseudodifferential operator $`Q` of order {lean}`m` such that for every $`N` the remainder
+$`Q - \sum_{k < N} P_k` is a classical pseudodifferential operator of order $`m - N`. -/
 theorem exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators
     [SigmaCompactSpace M] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : ∀ k : ℕ, P k ∈ sectionClassicalPseudodifferentialOperators (m - k)) :
@@ -155,11 +161,11 @@ theorem exists_forall_sub_sum_mem_sectionClassicalPseudodifferentialOperators
       (m - N) (ha k))
   rwa [neg_sub] at hk
 
-/-- **The Neumann series modulo order `-∞` on a bundle.** On a σ-compact manifold, for instance a
-compact one, let `R : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order `-1` on the
-sections of a bundle with finite-dimensional fibre. Then `1 - R` is invertible modulo operators of
-order `-∞`: there is a classical pseudodifferential operator `S` of order `0` such that
-`(1 - R) S - 1` and `S (1 - R) - 1` have every order `-N`. -/
+/-- *The Neumann series modulo order $`-\infty` on a bundle.* On a σ-compact manifold, for instance
+a compact one, let $`R : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of
+order $`-1` on the sections of a bundle with finite-dimensional fibre. Then $`1 - R` is invertible
+modulo operators of order $`-\infty`: there is a classical pseudodifferential operator $`S` of order
+$`0` such that $`(1 - R) S - 1` and $`S(1 - R) - 1` have every order $`-N`. -/
 theorem exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators
     [SigmaCompactSpace M] [FiniteDimensional ℂ V]
     {R : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}

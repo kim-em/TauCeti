@@ -9,30 +9,34 @@ public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds
 import TauCeti.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform lower bounds for positive homogeneous symbols
 
-Let `a` be a homogeneous symbol of degree `m` on a finite-dimensional frequency space and `L` a
-real-linear functional on its values, such as the real part of a matrix entry. If `L (a (x, ξ))` is
-positive at every position `x` of a compact set `K` and every nonzero frequency `ξ`, then it is
-bounded below by `μ ‖ξ‖ ^ m` for some `μ > 0`, uniformly for `x` in a neighbourhood of `K`
-(`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`). By homogeneity it suffices to bound it
-on the unit sphere of frequencies, where it is continuous and positive over `K`, hence at least
-some `μ > 0` near `K` by compactness of the sphere (the tube lemma).
+Let $`a` be a homogeneous symbol of degree $`m` on a finite-dimensional frequency space and $`L` a
+real-linear functional on its values, such as the real part of a matrix entry. If $`L (a (x, \xi))`
+is positive at every position $`x` of a compact set $`K` and every nonzero frequency $`\xi`, then it
+is bounded below by $`\mu \|\xi\|^m` for some $`\mu > 0`, uniformly for $`x` in a neighbourhood of
+$`K` ({forward}`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`). By homogeneity it suffices
+to bound it on the unit sphere of frequencies, where it is continuous and positive over $`K`, hence
+at least some $`\mu > 0` near $`K` by compactness of the sphere (the tube lemma).
 
 This is how a principal symbol which is positive definite at the points of a compact set becomes
 uniformly elliptic on a neighbourhood of it, as the local parametrices of operators of Laplace type
 with a spectral parameter require.
 
-For a symbol with values in the operators on a finite-dimensional complex inner product space `V`,
-positivity may also be measured by a Hermitian weight `G x` depending continuously on the position,
-as the Gram operator of a bundle metric read in a frame does: if
-`re ⟪G x (a (x, ξ) v), v⟫ > 0` for `x ∈ K`, `ξ ≠ 0` and `v ≠ 0`, then
-`μ ‖ξ‖ ^ m ‖v‖ ^ 2 ≤ re ⟪G x (a (x, ξ) v), v⟫` near `K`
-(`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_re_inner_of_pos`). Here the compact set is
-`K × S × S'`, with `S'` the unit sphere of `V`, and the bound extends to every `v` because both
-sides are quadratic in `v`.
+For a symbol with values in the operators on a finite-dimensional complex inner product space $`V`,
+positivity may also be measured by a Hermitian weight $`G(x)` depending continuously on the
+position, as the Gram operator of a bundle metric read in a frame does: if
+$`\operatorname{re} \langle G(x)(a(x, \xi)(v)), v \rangle > 0` for $`x \in K`, $`\xi \ne 0` and
+$`v \ne 0`, then
+$`\mu \|\xi\|^m \|v\|^2 \le \operatorname{re} \langle G(x)(a(x, \xi)(v)), v \rangle` near $`K`
+({forward}`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_re_inner_of_pos`). Here the compact set is
+$`K \times S \times S'`, with $`S'` the unit sphere of $`V`, and the bound extends to every $`v`
+because both sides are quadratic in $`v`.
 -/
 
 public section
@@ -45,11 +49,12 @@ variable {X E V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAdd
   [NormedSpace ℝ E] [ProperSpace E] [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- **A uniform lower bound for a positive homogeneous symbol near a compact set.** Let `a` be a
-homogeneous symbol of degree `m` on a proper (for instance finite-dimensional) frequency space and
-`L` a real-linear functional on its values. If `L (a (x, ξ)) > 0` at every position `x` of a
-compact set `K` and every nonzero frequency `ξ`, there are an open set `U ⊇ K` and `μ > 0` such
-that `μ ‖ξ‖ ^ m ≤ L (a (x, ξ))` for every `x ∈ U` and every nonzero `ξ`. -/
+/-- *A uniform lower bound for a positive homogeneous symbol near a compact set.* Let {lean}`a` be a
+homogeneous symbol of degree {lean}`m` on a proper (for instance finite-dimensional) frequency space
+and {lean}`L` a real-linear functional on its values. If $`L (a (x, \xi)) > 0` at every position
+$`x` of a compact set {lean}`K` and every nonzero frequency $`\xi`, there are an open set
+$`U \supseteq K` and $`\mu > 0` such that $`\mu \|\xi\|^m \le L (a (x, \xi))` for every $`x \in U`
+and every nonzero $`\xi`. -/
 theorem exists_isOpen_mul_le_of_pos (a : HomogeneousSymbol X E V W m)
     (L : (V →L[ℂ] W) →L[ℝ] ℝ) {K : Set X} (hK : IsCompact K)
     (hpos : ∀ x ∈ K, ∀ ξ, ξ ≠ 0 → 0 < L (a.coefficient (x, ξ))) :
@@ -85,8 +90,8 @@ open scoped InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
 omit [ProperSpace E] in
-/-- Rescaling the frequency by `s > 0` and the vector by a real `r` rescales
-`re ⟪G (a (x, ξ) v), v⟫` by `s ^ m r ^ 2`. -/
+/-- Rescaling the frequency by $`s > 0` and the vector by a real {lean}`r` rescales
+$`\operatorname{re} \langle G(a(x, \xi)(v)), v \rangle` by $`s^m r^2`. -/
 private theorem re_inner_coefficient_smul_smul (a : HomogeneousSymbol X E V V m) (G : V →L[ℂ] V)
     (x : X) (ξ : E) (v : V) {s : ℝ} (hs : 0 < s) (r : ℝ) :
     RCLike.re ⟪G (a.coefficient (x, s • ξ) (r • v)), r • v⟫_ℂ =
@@ -99,8 +104,9 @@ private theorem re_inner_coefficient_smul_smul (a : HomogeneousSymbol X E V V m)
     ContinuousLinearMap.re_inner_apply_real_smul, ContinuousLinearMap.comp_apply]
 
 omit [ProperSpace E] in
-/-- The weighted quadratic form `(x, ξ, v) ↦ re ⟪G x (a (x, ξ) v), v⟫` is continuous where `G` is
-continuous and the frequency is nonzero. -/
+/-- The weighted quadratic form
+$`(x, \xi, v) \mapsto \operatorname{re} \langle G(x)(a(x, \xi)(v)), v \rangle` is continuous where
+{lean}`G` is continuous and the frequency is nonzero. -/
 private theorem continuousOn_re_inner_coefficient (a : HomogeneousSymbol X E V V m)
     {G : X → V →L[ℂ] V} {O : Set X} (hG : ContinuousOn G O) :
     ContinuousOn (fun p : X × E × V ↦ RCLike.re ⟪G p.1 (a.coefficient (p.1, p.2.1) p.2.2), p.2.2⟫_ℂ)
@@ -115,14 +121,15 @@ private theorem continuousOn_re_inner_coefficient (a : HomogeneousSymbol X E V V
     (ha.clm_apply (continuous_snd.comp continuous_snd).continuousOn)).inner
       (continuous_snd.comp continuous_snd).continuousOn)
 
-/-- **A uniform lower bound for a symbol positive for a varying weight.** Let `a` be a homogeneous
-symbol of degree `m` on a proper frequency space, with values in the operators on a
-finite-dimensional complex inner product space `V`, and `G x` operators on `V` depending
-continuously on the position `x` over an open set `O`. If `re ⟪G x (a (x, ξ) v), v⟫ > 0` at every
-position `x` of a compact set `K ⊆ O`, every nonzero frequency `ξ` and every nonzero `v`, there
-are an open set `U` with `K ⊆ U ⊆ O` and `μ > 0` such that
-`μ ‖ξ‖ ^ m ‖v‖ ^ 2 ≤ re ⟪G x (a (x, ξ) v), v⟫` for every `x ∈ U`, every nonzero `ξ` and every
-`v`. -/
+/-- *A uniform lower bound for a symbol positive for a varying weight.* Let {lean}`a` be a
+homogeneous symbol of degree {lean}`m` on a proper frequency space, with values in the operators on
+a finite-dimensional complex inner product space {lean}`V`, and $`G(x)` operators on {lean}`V`
+depending continuously on the position $`x` over an open set {lean}`O`. If
+$`\operatorname{re} \langle G(x)(a(x, \xi)(v)), v \rangle > 0` at every position $`x` of a compact
+set $`K \subseteq O`, every nonzero frequency $`\xi` and every nonzero $`v`, there are an open set
+$`U` with $`K \subseteq U \subseteq O` and $`\mu > 0` such that
+$`\mu \|\xi\|^m \|v\|^2 \le \operatorname{re} \langle G(x)(a(x, \xi)(v)), v \rangle` for every
+$`x \in U`, every nonzero $`\xi` and every $`v`. -/
 theorem exists_isOpen_mul_le_re_inner_of_pos [FiniteDimensional ℂ V]
     (a : HomogeneousSymbol X E V V m) {G : X → V →L[ℂ] V} {O K : Set X} (hO : IsOpen O)
     (hG : ContinuousOn G O) (hK : IsCompact K) (hKO : K ⊆ O)

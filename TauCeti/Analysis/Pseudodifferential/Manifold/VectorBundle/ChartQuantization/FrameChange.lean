@@ -8,59 +8,65 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Composition.FrameChange
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization
 public import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the frames of a chart quantization between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E` and `F` be smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`, and let `e` be a chart of the maximal atlas of
-`M`. A classical symbol `a` with values in `V →L[ℂ] W` is quantized in the chart `e` and frames
-`t₁` of `E` and `t₁'` of `F`, localized by cutoffs `φ` and `ψ`
-(`OpenPartialHomeomorph.sectionChartQuantization`), as the operator
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E` and $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres $`V` and $`W`, and let $`e` be a chart of the
+maximal atlas of $`M`. A classical symbol $`a` with values in a continuous $`\mathbb{C}`-linear map
+from $`V` to $`W` is quantized in the chart $`e` and frames $`t_1` of $`E` and $`t_1'` of $`F`,
+localized by cutoffs $`\varphi` and $`\psi`
+({name}`OpenPartialHomeomorph.sectionChartQuantization`), as the operator
 
-`s ↦ t₁'⁻¹ (φ · Op(a) (ψ · t₁(s ∘ e⁻¹)))`
+$`s \mapsto t_1'^{-1}(\varphi \cdot \operatorname{Op}(a)(\psi \cdot t_1(s \circ e^{-1})))`
 
-read through the chart. This file shows that reading the same operator in other frames `t₂` of `E`
-and `t₂'` of `F` replaces `a` by its frame change by the transition maps of the frames: with
-cutoffs `φ'` and `ψ'` equal to `1` on the supports of `φ` and `ψ`, the operator above is exactly
-the chart quantization in the frames `t₂` and `t₂'` of
+read through the chart. This file shows that reading the same operator in other frames $`t_2` of
+$`E` and $`t_2'` of $`F` replaces $`a` by its frame change by the transition maps of the frames:
+with cutoffs $`\varphi'` and $`\psi'` equal to $`1` on the supports of $`\varphi` and $`\psi`, the
+operator above is exactly the chart quantization in the frames $`t_2` and $`t_2'` of
 
-`Φ (a # Ψ)`, where `Φ(y) = φ(y) t₂' t₁'⁻¹` and `Ψ(y) = ψ(y) t₁ t₂⁻¹` at `e⁻¹ y`
+$`\Phi (a \# \Psi)`, where $`\Phi(y) = \varphi(y) t_2' t_1'^{-1}` and
+$`\Psi(y) = \psi(y) t_1 t_2^{-1}` at $`e^{-1} y`
 
-(`OpenPartialHomeomorph.sectionChartQuantization_eq_sectionChartQuantization_frameChange`). Here
-`Φ (a # Ψ)` is the classical symbol `TauCeti.ClassicalSymbol.frameChange`, whose quantization is
-`u ↦ Φ · Op(a) (Ψ u)`. The cut-off transition maps are
-`OpenPartialHomeomorph.cutoffCoordChange`; they are smooth and compactly supported on `ℝⁿ` when
-`e⁻¹(supp ψ)` lies in the base sets of both frames
-(`OpenPartialHomeomorph.contDiff_cutoffCoordChange`).
+({forward}`OpenPartialHomeomorph.sectionChartQuantization_eq_sectionChartQuantization_frameChange`).
+Here $`\Phi (a \# \Psi)` is the classical symbol {name}`TauCeti.ClassicalSymbol.frameChange`, whose
+quantization is $`u \mapsto \Phi \cdot \operatorname{Op}(a) (\Psi u)`. The cut-off transition maps
+are {forward}`OpenPartialHomeomorph.cutoffCoordChange`; they are smooth and compactly supported on
+$`\mathbb{R}^n` when $`e^{-1}(\operatorname{supp}(\psi))` lies in the base sets of both frames
+({forward}`OpenPartialHomeomorph.contDiff_cutoffCoordChange`).
 
 This is the frame transformation law of the full symbol of a pseudodifferential operator between
-vector bundles. Its principal symbol is `Φ(y) σ(a)(y, ξ) Ψ(y)`
-(`TauCeti.ClassicalSymbol.coefficient_principal_frameChange`), the transformation law of a function
-on the cotangent bundle with values in `Hom(E, F)`. The lower order terms of the expansion of
-`Φ (a # Ψ)` involve the derivatives of `Ψ`
-(`TauCeti.Symbol.exists_coefficient_frameChange_eq`), so the full symbol is not intrinsic: two
+vector bundles. Its principal symbol is $`\Phi(y) \sigma(a)(y, \xi) \Psi(y)`
+({name}`TauCeti.ClassicalSymbol.coefficient_principal_frameChange`), the transformation law of a
+function on the cotangent bundle with values in $`\operatorname{Hom}(E, F)`. The lower order terms
+of the expansion of $`\Phi (a \# \Psi)` involve the derivatives of $`\Psi`
+({name}`TauCeti.Symbol.exists_coefficient_frameChange_eq`), so the full symbol is not intrinsic: two
 local symbols of one operator in different frames are related by this transformation, not by
 equality.
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.cutoffCoordChange`: the transition `y ↦ ψ(y) t₂ t₁⁻¹` from the frame `t₁`
-  to the frame `t₂` at `e⁻¹ y`, cut off by `ψ`.
+* {forward}`OpenPartialHomeomorph.cutoffCoordChange`: the transition
+  $`y \mapsto \psi(y) t_2 t_1^{-1}` from the frame $`t_1` to the frame $`t_2` at $`e^{-1} y`, cut
+  off by $`\psi`.
 
 ## Main results
 
-* `OpenPartialHomeomorph.contDiff_cutoffCoordChange`,
-  `OpenPartialHomeomorph.hasCompactSupport_cutoffCoordChange`: the cut-off transition is smooth and
-  compactly supported.
-* `OpenPartialHomeomorph.sectionChartQuantization_eq_sectionChartQuantization_frameChange`: the
-  change of frames of a chart quantization.
+* {forward}`OpenPartialHomeomorph.contDiff_cutoffCoordChange`,
+  {forward}`OpenPartialHomeomorph.hasCompactSupport_cutoffCoordChange`: the cut-off transition is
+  smooth and compactly supported.
+* {forward}`OpenPartialHomeomorph.sectionChartQuantization_eq_sectionChartQuantization_frameChange`:
+  the change of frames of a chart quantization.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -95,11 +101,11 @@ variable (t₁ t₂ : Trivialization V (π V E)) [MemTrivializationAtlas t₁]
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] in
-/-- The **transition from the frame `t₁` to the frame `t₂`, read in the chart `e` and cut off by
-`ψ`**: the family `y ↦ ψ(y) t₂ t₁⁻¹` of complex-linear maps of the model fibre, given by the
-coordinate change `Bundle.Trivialization.coordChangeL` at `e⁻¹ y`. Where `ψ(y) ≠ 0` and `e⁻¹ y`
-lies in both base sets, it sends the coordinates of a vector in the frame `t₁` to its coordinates
-in the frame `t₂`. -/
+/-- The *transition from the frame {lean}`t₁` to the frame {lean}`t₂`, read in the chart {lean}`e`
+and cut off by {lean}`ψ`*: the family $`y \mapsto \psi(y) t_2 t_1^{-1}` of complex-linear maps of
+the model fibre, given by the coordinate change {name}`Bundle.Trivialization.coordChangeL` at
+$`e^{-1} y`. Where $`\psi(y) \ne 0` and $`e^{-1} y` lies in both base sets, it sends the coordinates
+of a vector in the frame {lean}`t₁` to its coordinates in the frame {lean}`t₂`. -/
 def cutoffCoordChange (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) : CoordinateSpace n → V →L[ℂ] V :=
   fun y ↦ ψ y • (t₁.coordChangeL ℂ t₂ (e.symm y) : V →L[ℂ] V)
 
@@ -115,16 +121,16 @@ theorem cutoffCoordChange_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) 
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] in
-/-- The cut-off transition is compactly supported, since `ψ` is. -/
+/-- The cut-off transition is compactly supported, since {lean}`ψ` is. -/
 theorem hasCompactSupport_cutoffCoordChange (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     HasCompactSupport (e.cutoffCoordChange t₁ t₂ ψ) :=
   ψ.hasCompactSupport.smul_right
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] in
-/-- The cut-off transition takes the reading `ψ' t₁ w` of a vector `w` of the fibre at `e⁻¹ y`
-in the frame `t₁`, for a cutoff `ψ'` equal to `1` on the support of `ψ`, to its reading
-`ψ t₂ w` in the frame `t₂`. -/
+/-- The cut-off transition takes the reading $`\psi' t_1 w` of a vector {lean}`w` of the fibre at
+$`e^{-1} y` in the frame {lean}`t₁`, for a cutoff {lean}`ψ'` equal to $`1` on the support of
+{lean}`ψ`, to its reading $`\psi t_2 w` in the frame {lean}`t₂`. -/
 theorem cutoffCoordChange_apply_smul_continuousLinearMapAt {ψ ψ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hψ₁ : e.symm '' tsupport ψ ⊆ t₁.baseSet) (hψ₂ : e.symm '' tsupport ψ ⊆ t₂.baseSet)
     (hψψ' : ∀ y ∈ tsupport ψ, ψ' y = 1) (y : CoordinateSpace n) (w : E (e.symm y)) :
@@ -141,9 +147,9 @@ theorem cutoffCoordChange_apply_smul_continuousLinearMapAt {ψ ψ' : 𝓓(⟨e.t
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] in
-/-- Over the base sets of both frames at `e⁻¹ y`, the inverse `t₂⁻¹` of the frame `t₂` after the
-cut-off transition is the inverse `t₁⁻¹` of the frame `t₁` after the cutoff:
-`t₂⁻¹ (ψ(y) t₂ t₁⁻¹ v) = t₁⁻¹ (ψ(y) v)`. -/
+/-- Over the base sets of both frames at $`e^{-1} y`, the inverse $`t_2^{-1}` of the frame
+{lean}`t₂` after the cut-off transition is the inverse $`t_1^{-1}` of the frame {lean}`t₁` after the
+cutoff: $`t_2^{-1} (\psi(y) t_2 t_1^{-1} v) = t_1^{-1} (\psi(y) v)`. -/
 theorem symmL_cutoffCoordChange_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {y : CoordinateSpace n}
     (hy₁ : e.symm y ∈ t₁.baseSet) (hy₂ : e.symm y ∈ t₂.baseSet) (v : V) :
     t₂.symmL ℂ (e.symm y) (e.cutoffCoordChange t₁ t₂ ψ y v) = t₁.symmL ℂ (e.symm y) (ψ y • v) := by
@@ -153,8 +159,8 @@ theorem symmL_cutoffCoordChange_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, 
 variable [FiniteDimensional ℂ V] (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
 include he
 
-/-- **The cut-off transition is smooth** when `e⁻¹(supp ψ)` lies in the base sets of both
-frames. -/
+/-- *The cut-off transition is smooth* when $`e^{-1}(\operatorname{supp}(\psi))` lies in the base
+sets of both frames. -/
 theorem contDiff_cutoffCoordChange {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hψ₁ : e.symm '' tsupport ψ ⊆ t₁.baseSet) (hψ₂ : e.symm '' tsupport ψ ⊆ t₂.baseSet) :
     ContDiff ℝ ∞ (e.cutoffCoordChange t₁ t₂ ψ) := by
@@ -200,14 +206,18 @@ variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] {e}
   {φ ψ φ' ψ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
 include he
 
-/-- **Changing the frames of a chart quantization.** Let `t₁`, `t₂` be frames of `E` and `t₁'`,
-`t₂'` frames of `F` in their atlases, with `e⁻¹(supp ψ)` in the base set of `t₁` and `e⁻¹(supp φ)`
-in that of `t₁'`, and let `φ'`, `ψ'` be cutoffs in the chart target equal to `1` on the supports of
-`φ` and `ψ`, with `e⁻¹(supp φ')` in the base set of `t₂'` and `e⁻¹(supp ψ')` in that of `t₂`.
-Then the chart quantization of a classical symbol `a` in the frames `t₁`, `t₁'` with the cutoffs
-`φ`, `ψ` is the chart quantization in the frames `t₂`, `t₂'` with the cutoffs `φ'`, `ψ'` of the
-frame change `Φ (a # Ψ)` of `a` by the cut-off transitions `Φ(y) = φ(y) t₂' t₁'⁻¹` and
-`Ψ(y) = ψ(y) t₁ t₂⁻¹` (`OpenPartialHomeomorph.cutoffCoordChange`). -/
+/-- *Changing the frames of a chart quantization.* Let {lean}`t₁`, {lean}`t₂` be frames of {lean}`E`
+and {lean}`t₁'`, {lean}`t₂'` frames of {lean}`F` in their atlases, with
+$`e^{-1}(\operatorname{supp}(\psi))` in the base set of {lean}`t₁` and
+$`e^{-1}(\operatorname{supp}(\varphi))` in that of {lean}`t₁'`, and let {lean}`φ'`, {lean}`ψ'` be
+cutoffs in the chart target equal to $`1` on the supports of {lean}`φ` and {lean}`ψ`, with
+$`e^{-1}(\operatorname{supp}(\varphi'))` in the base set of {lean}`t₂'` and
+$`e^{-1}(\operatorname{supp}(\psi'))` in that of {lean}`t₂`. Then the chart quantization of a
+classical symbol {lean}`a` in the frames {lean}`t₁`, {lean}`t₁'` with the cutoffs {lean}`φ`,
+{lean}`ψ` is the chart quantization in the frames {lean}`t₂`, {lean}`t₂'` with the cutoffs
+{lean}`φ'`, {lean}`ψ'` of the frame change $`\Phi (a \# \Psi)` of {lean}`a` by the cut-off
+transitions $`\Phi(y) = \varphi(y) t_2' t_1'^{-1}` and $`\Psi(y) = \psi(y) t_1 t_2^{-1}`
+({name}`OpenPartialHomeomorph.cutoffCoordChange`). -/
 theorem sectionChartQuantization_eq_sectionChartQuantization_frameChange
     (hφ₁ : e.symm '' tsupport φ ⊆ t₁'.baseSet) (hψ₁ : e.symm '' tsupport ψ ⊆ t₁.baseSet)
     (hφ' : e.symm '' tsupport φ' ⊆ t₂'.baseSet) (hψ' : e.symm '' tsupport ψ' ⊆ t₂.baseSet)

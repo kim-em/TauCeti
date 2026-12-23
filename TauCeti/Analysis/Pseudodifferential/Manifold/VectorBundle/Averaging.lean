@@ -11,56 +11,61 @@ public import TauCeti.Geometry.Diffeomorphism.PushforwardOperator
 public import TauCeti.RepresentationTheory.Invariants
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging pseudodifferential operators between bundles over a finite group
 
-Let a finite group `G` act on a manifold `M` modelled on `ℝⁿ` by diffeomorphisms `ρ g`, and on the
-sections of smooth complex vector bundles `E`, `F` of finite rank over `M` by representations
-`σ_E`, `σ_F` covering this action, for instance through smooth bundle maps `E → E` and `F → F`
-covering the action on `M`. Then `G` acts on the operators `Γ(E) → Γ(F)` by
-`g • P = σ_F(g) ∘ P ∘ σ_E(g)⁻¹` (`Representation.linHom`), and Mathlib's
-`Representation.averageMap` of this action is the average `|G|⁻¹ ∑_g σ_F(g) ∘ P ∘ σ_E(g)⁻¹`, an
-operator commuting with the actions of `G`. This is how an operator between bundles is made
-equivariant without changing its order or, when its principal symbol is already invariant, its
-principal symbol. The scalar forms are in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`.
+Let a finite group $`G` act on a manifold $`M` modelled on $`\mathbb{R}^n` by diffeomorphisms
+$`\rho g`, and on the sections of smooth complex vector bundles $`E`, $`F` of finite rank over $`M`
+by representations $`\sigma_E`, $`\sigma_F` covering this action, for instance through smooth bundle
+maps $`E \to E` and $`F \to F` covering the action on $`M`. Then $`G` acts on the operators
+$`\Gamma(E) \to \Gamma(F)` by $`g \cdot P = \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}`
+({name}`Representation.linHom`), and Mathlib's {name}`Representation.averageMap` of this action is
+the average $`|G|^{-1} \sum_g \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}`, an operator commuting
+with the actions of $`G`. This is how an operator between bundles is made equivariant without
+changing its order or, when its principal symbol is already invariant, its principal symbol. The
+scalar forms are in {module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`.
 
-* Each translate `g • P` of a classical pseudodifferential operator of order `m` is again one,
-  since `σ_F(g) ∘ P ∘ σ_E(g)⁻¹` is
-  (`TauCeti.linHom_apply_mem_sectionClassicalPseudodifferentialOperators_iff`, from
-  `TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`), and so is the
-  average (`TauCeti.averageMap_linHom_mem_sectionClassicalPseudodifferentialOperators`), whose
+* Each translate $`g \cdot P` of a classical pseudodifferential operator of order $`m` is again one,
+  since $`\sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` is
+  ({forward}`TauCeti.linHom_apply_mem_sectionClassicalPseudodifferentialOperators_iff`, from
+  {name}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`), and so is
+  the average
+  ({forward}`TauCeti.averageMap_linHom_mem_sectionClassicalPseudodifferentialOperators`), whose
   principal symbol is the average of those of the translates
-  (`TauCeti.sectionClassicalPrincipalSymbol_averageMap_linHom`).
+  ({forward}`TauCeti.sectionClassicalPrincipalSymbol_averageMap_linHom`).
 
-Now let the actions on sections be given by fibre maps `α_E(g)_x : E_x → E_{g x}` and
-`α_F(g)_x : F_x → F_{g x}`, that is `(σ_E(g) s)(g x) = α_E(g)_x (s x)`, and likewise for `F`.
+Now let the actions on sections be given by fibre maps $`\alpha_E(g)_x : E_x \to E_{g x}` and
+$`\alpha_F(g)_x : F_x \to F_{g x}`, that is $`(\sigma_E(g) s)(g x) = \alpha_E(g)_x (s x)`, and
+likewise for $`F`.
 
-* The principal symbol of a translate is the principal symbol of `P` transported by the action on
+* The principal symbol of a translate is the principal symbol of $`P` transported by the action on
   the cotangent bundle and on the fibres,
-  `σ_m(g • P)(g x, ξ) ∘ α_E(g)_x = α_F(g)_x ∘ σ_m(P)(x, ξ ∘ dg_x)`
-  (`TauCeti.sectionClassicalPrincipalSymbol_linHom_apply_comp`).
-* Call a `Hom(E, F)`-valued function `s` on the cotangent bundle **invariant** if
-  `s(g x, ξ) ∘ α_E(g)_x = α_F(g)_x ∘ s(x, ξ ∘ dg_x)` for all `g`, `x` and `ξ`. An equivariant
-  operator has an invariant principal symbol
-  (`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`). Averaging keeps an
+  $`\sigma_m(g \cdot P)(g x, \xi) \circ \alpha_E(g)_x = \alpha_F(g)_x \circ \sigma_m(P)(x, \xi \circ dg_x)`
+  ({forward}`TauCeti.sectionClassicalPrincipalSymbol_linHom_apply_comp`).
+* Call a $`\operatorname{Hom}(E, F)`-valued function $`s` on the cotangent bundle *invariant* if
+  $`s(g x, \xi) \circ \alpha_E(g)_x = \alpha_F(g)_x \circ s(x, \xi \circ dg_x)` for all $`g`, $`x`
+  and $`\xi`. An equivariant operator has an invariant principal symbol
+  ({name}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`). Averaging keeps an
   invariant principal symbol
-  (`TauCeti.sectionClassicalPrincipalSymbol_averageMap_linHom_of_forall_comp_eq`), so it changes
-  such an operator only by an operator of order `m - 1`
-  (`TauCeti.averageMap_linHom_sub_self_mem_sectionClassicalPseudodifferentialOperators`) and keeps
-  its ellipticity (`TauCeti.isSectionClassicalElliptic_averageMap_linHom_iff`).
+  ({forward}`TauCeti.sectionClassicalPrincipalSymbol_averageMap_linHom_of_forall_comp_eq`), so it
+  changes such an operator only by an operator of order $`m - 1`
+  ({forward}`TauCeti.averageMap_linHom_sub_self_mem_sectionClassicalPseudodifferentialOperators`)
+  and keeps its ellipticity ({forward}`TauCeti.isSectionClassicalElliptic_averageMap_linHom_iff`).
 * On a σ-compact manifold, the principal symbols of the equivariant classical pseudodifferential
-  operators of order `m` are exactly the invariant smooth homogeneous symbols of degree `m`
-  (`TauCeti.exists_isIntertwiningMap_sectionClassicalPrincipalSymbol_eq_iff`): average any operator
-  with the prescribed principal symbol
-  (`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`).
+  operators of order $`m` are exactly the invariant smooth homogeneous symbols of degree $`m`
+  ({forward}`TauCeti.exists_isIntertwiningMap_sectionClassicalPrincipalSymbol_eq_iff`): average any
+  operator with the prescribed principal symbol
+  ({name}`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 (invariance of the classical operators and their principal symbols under
   diffeomorphisms).
 -/
@@ -91,12 +96,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### The order of translates and averages -/
 
-/-- **Translates of classical operators.** Let a group `G` act on `M` by diffeomorphisms `ρ g`, and
-on the sections of `E` and of `F`, with finite-dimensional fibres, by representations `σ_E` and
-`σ_F` covering this action: `σ_E(g) (f s) = (f ∘ (ρ g)⁻¹) σ_E(g) s`, and likewise for `σ_F`, for
-instance through smooth bundle maps `E → E` and `F → F` covering `ρ g`. Then the translate
-`σ_F(g) ∘ P ∘ σ_E(g)⁻¹` of `P : Γ(E) → Γ(F)` is a classical pseudodifferential operator of order
-`m` exactly when `P` is. -/
+/-- *Translates of classical operators.* Let a group {lean}`G` act on {lean}`M` by diffeomorphisms
+{lean}`ρ g`, and on the sections of {lean}`E` and of {lean}`F`, with finite-dimensional fibres, by
+representations $`\sigma_E` and $`\sigma_F` covering this action:
+$`\sigma_E(g) (f s) = (f \circ (\rho g)^{-1}) \sigma_E(g) s`, and likewise for $`\sigma_F`, for
+instance through smooth bundle maps $`E \to E` and $`F \to F` covering {lean}`ρ g`. Then the
+translate $`\sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` of $`P : \Gamma(E) \to \Gamma(F)` is a
+classical pseudodifferential operator of order {lean}`m` exactly when {lean}`P` is. -/
 theorem linHom_apply_mem_sectionClassicalPseudodifferentialOperators_iff [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W]
     (hσE : ∀ g (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s,
@@ -116,14 +122,15 @@ theorem linHom_apply_mem_sectionClassicalPseudodifferentialOperators_iff [Finite
   refine ⟨fun h ↦ ?_, key g⟩
   simpa only [Representation.inv_self_apply] using key g⁻¹ h
 
-/-- **Averaging over a finite group preserves the order.** Let a finite group `G` act on `M` by
-diffeomorphisms `ρ g`, and on the sections of `E` and of `F`, with finite-dimensional fibres, by
-representations `σ_E` and `σ_F` covering this action:
-`σ_E(g) (f s) = (f ∘ (ρ g)⁻¹) σ_E(g) s`, and likewise for `σ_F`, for instance through smooth
-bundle maps `E → E` and `F → F` covering `ρ g`. If `P : Γ(E) → Γ(F)` is a classical
-pseudodifferential operator of order `m`, then so is its average
-`|G|⁻¹ ∑_g σ_F(g) ∘ P ∘ σ_E(g)⁻¹`, an operator commuting with the actions of `G`
-(`Representation.averageMap`, `Representation.linHom`). -/
+/-- *Averaging over a finite group preserves the order.* Let a finite group {lean}`G` act on
+{lean}`M` by diffeomorphisms $`\rho g`, and on the sections of {lean}`E` and of {lean}`F`, with
+finite-dimensional fibres, by representations $`\sigma_E` and $`\sigma_F` covering this action:
+$`\sigma_E(g) (f s) = (f \circ (\rho g)^{-1}) \sigma_E(g) s`, and likewise for $`\sigma_F`, for
+instance through smooth bundle maps $`E \to E` and $`F \to F` covering $`\rho g`. If
+$`P : \Gamma(E) \to \Gamma(F)` is a classical pseudodifferential operator of order {lean}`m`, then
+so is its average $`|G|^{-1} \sum_g \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}`, an operator
+commuting with the actions of {lean}`G` ({name}`Representation.averageMap`,
+{name}`Representation.linHom`). -/
 theorem averageMap_linHom_mem_sectionClassicalPseudodifferentialOperators [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W] [Fintype G]
     (hσE : ∀ g (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s,
@@ -137,11 +144,12 @@ theorem averageMap_linHom_mem_sectionClassicalPseudodifferentialOperators [Finit
   exact Submodule.smul_mem _ _ <| Submodule.sum_mem _ fun g _ ↦
     (linHom_apply_mem_sectionClassicalPseudodifferentialOperators_iff hσE hσF g).2 hP
 
-/-- **The principal symbol of the average.** The principal symbol of the average
-`|G|⁻¹ ∑_g g • P` of a classical pseudodifferential operator `P` of order `m` over a finite group
-`G` acting on the sections as above is the average of the principal symbols of the translates
-`g • P = σ_F(g) ∘ P ∘ σ_E(g)⁻¹`. For actions through fibre maps,
-`TauCeti.sectionClassicalPrincipalSymbol_linHom_apply_comp` computes these from that of `P`. -/
+/-- *The principal symbol of the average.* The principal symbol of the average
+$`|G|^{-1} \sum_g g \cdot P` of a classical pseudodifferential operator {lean}`P` of order {lean}`m`
+over a finite group {lean}`G` acting on the sections as above is the average of the principal
+symbols of the translates $`g \cdot P = \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}`. For actions
+through fibre maps, {forward}`TauCeti.sectionClassicalPrincipalSymbol_linHom_apply_comp` computes
+these from that of {lean}`P`. -/
 theorem sectionClassicalPrincipalSymbol_averageMap_linHom [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W] [Fintype G]
     (hσE : ∀ g (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s,
@@ -169,12 +177,14 @@ variable {αE : ∀ (g : G) (x : M), E x →ₗ[ℂ] E (ρ g x)}
 
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
-/-- **The principal symbol of a translate.** Let `G` act on `M` by diffeomorphisms `ρ g` and on the
-sections of `E` and `F` through fibre maps `α_E(g)_x : E_x → E_{g x}` and
-`α_F(g)_x : F_x → F_{g x}`, so that `(σ_E(g) s)(g x) = α_E(g)_x (s x)`, and likewise for `σ_F`.
-Then the principal symbol of the translate `g • P = σ_F(g) ∘ P ∘ σ_E(g)⁻¹` is that of `P`
-transported along `g`: for every covector `ξ ∈ T*_{g x} M`,
-`σ_m(g • P)(g x, ξ) ∘ α_E(g)_x = α_F(g)_x ∘ σ_m(P)(x, ξ ∘ dg_x)`. -/
+/-- *The principal symbol of a translate.* Let {lean}`G` act on {lean}`M` by diffeomorphisms
+{lean}`ρ g` and on the sections of {lean}`E` and {lean}`F` through fibre maps
+$`\alpha_E(g)_x : E_x \to E_{g x}` and $`\alpha_F(g)_x : F_x \to F_{g x}`, so that
+$`(\sigma_E(g) s)(g x) = \alpha_E(g)_x (s x)`, and likewise for $`\sigma_F`. Then the principal
+symbol of the translate $`g \cdot P = \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` is that of
+{lean}`P` transported along {lean}`g`: for every covector $`\xi \in T^*_{g x} M`,
+$`\sigma_m(g \cdot P)(g x, \xi) \circ \alpha_E(g)_x = \alpha_F(g)_x \circ \sigma_m(P)(x, \xi \circ dg_x)`.
+-/
 theorem sectionClassicalPrincipalSymbol_linHom_apply_comp
     (hαE : ∀ g s x, σE g s (ρ g x) = αE g x (s x))
     (hαF : ∀ g h x, σF g h (ρ g x) = αF g x (h x)) (g : G) (x : M)
@@ -196,11 +206,13 @@ theorem sectionClassicalPrincipalSymbol_linHom_apply_comp
 
 variable [Fintype G]
 
-/-- **Averaging fixes invariant principal symbols.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` is invariant under the actions of a finite group `G`
-through fibre maps `α_E(g)_x : E_x → E_{g x}` and `α_F(g)_x : F_x → F_{g x}`,
-`σ_m(P)(g x, ξ) ∘ α_E(g)_x = α_F(g)_x ∘ σ_m(P)(x, ξ ∘ dg_x)`, then the average
-`|G|⁻¹ ∑_g σ_F(g) ∘ P ∘ σ_E(g)⁻¹` has the same principal symbol as `P`. -/
+/-- *Averaging fixes invariant principal symbols.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` is invariant under the actions of a finite
+group {lean}`G` through fibre maps $`\alpha_E(g)_x : E_x \to E_{g x}` and
+$`\alpha_F(g)_x : F_x \to F_{g x}`,
+$`\sigma_m(P)(g x, \xi) \circ \alpha_E(g)_x = \alpha_F(g)_x \circ \sigma_m(P)(x, \xi \circ dg_x)`,
+then the average $`|G|^{-1} \sum_g \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` has the same
+principal symbol as {lean}`P`. -/
 theorem sectionClassicalPrincipalSymbol_averageMap_linHom_of_forall_comp_eq
     (hαE : ∀ g s x, σE g s (ρ g x) = αE g x (s x))
     (hαF : ∀ g h x, σF g h (ρ g x) = αF g x (h x))
@@ -227,10 +239,11 @@ theorem sectionClassicalPrincipalSymbol_averageMap_linHom_of_forall_comp_eq
     Finset.sum_congr rfl fun g _ ↦ h g]
   simp [← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
 
-/-- **Averaging changes an invariant principal symbol only in lower order.** If the principal
-symbol of a classical pseudodifferential operator `P` of order `m` is invariant under the actions
-of a finite group `G` through fibre maps, then its average `|G|⁻¹ ∑_g σ_F(g) ∘ P ∘ σ_E(g)⁻¹`
-differs from `P` by a classical pseudodifferential operator of order `m - 1`. -/
+/-- *Averaging changes an invariant principal symbol only in lower order.* If the principal symbol
+of a classical pseudodifferential operator {lean}`P` of order {lean}`m` is invariant under the
+actions of a finite group {lean}`G` through fibre maps, then its average
+$`|G|^{-1} \sum_g \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` differs from {lean}`P` by a classical
+pseudodifferential operator of order $`m - 1`. -/
 theorem averageMap_linHom_sub_self_mem_sectionClassicalPseudodifferentialOperators
     (hαE : ∀ g s x, σE g s (ρ g x) = αE g x (s x))
     (hαF : ∀ g h x, σF g h (ρ g x) = αF g x (h x))
@@ -247,10 +260,11 @@ theorem averageMap_linHom_sub_self_mem_sectionClassicalPseudodifferentialOperato
       (fun g ↦ map_smul_eq_symm_compRightComplexAlgEquiv_smul (hαF g)) hP) hP
     (sectionClassicalPrincipalSymbol_averageMap_linHom_of_forall_comp_eq hαE hαF hP hσ)
 
-/-- **Averaging keeps the ellipticity of an invariant principal symbol.** If the principal symbol
-of a classical pseudodifferential operator `P` of order `m` is invariant under the actions of a
-finite group `G` through fibre maps, then the average `|G|⁻¹ ∑_g σ_F(g) ∘ P ∘ σ_E(g)⁻¹` is
-elliptic exactly when `P` is. -/
+/-- *Averaging keeps the ellipticity of an invariant principal symbol.* If the principal symbol of a
+classical pseudodifferential operator {lean}`P` of order {lean}`m` is invariant under the actions of
+a finite group {lean}`G` through fibre maps, then the average
+$`|G|^{-1} \sum_g \sigma_F(g) \circ P \circ \sigma_E(g)^{-1}` is elliptic exactly when {lean}`P` is.
+-/
 theorem isSectionClassicalElliptic_averageMap_linHom_iff
     (hαE : ∀ g s x, σE g s (ρ g x) = αE g x (s x))
     (hαF : ∀ g h x, σF g h (ρ g x) = αF g x (h x))
@@ -266,13 +280,14 @@ theorem isSectionClassicalElliptic_averageMap_linHom_iff
     (averageMap_linHom_sub_self_mem_sectionClassicalPseudodifferentialOperators hαE hαF hP hσ)
 
 omit [Fintype G] in
-/-- **Principal symbols of equivariant operators.** Let a finite group `G` act on a σ-compact
-manifold `M` by diffeomorphisms and on the sections of `E` and `F` through fibre maps
-`α_E(g)_x : E_x → E_{g x}` and `α_F(g)_x : F_x → F_{g x}`. A `Hom(E, F)`-valued function `s` on
-the cotangent bundle is the principal symbol of a `G`-equivariant classical pseudodifferential
-operator of order `m` exactly when it is a smooth positively homogeneous symbol of degree `m`
-that is invariant, `s(g x, ξ) ∘ α_E(g)_x = α_F(g)_x ∘ s(x, ξ ∘ dg_x)`. For the converse, average
-any classical operator with principal symbol `s`. -/
+/-- *Principal symbols of equivariant operators.* Let a finite group {lean}`G` act on a σ-compact
+manifold {lean}`M` by diffeomorphisms and on the sections of {lean}`E` and {lean}`F` through fibre
+maps $`\alpha_E(g)_x : E_x \to E_{g x}` and $`\alpha_F(g)_x : F_x \to F_{g x}`. A
+$`\operatorname{Hom}(E, F)`-valued function {lean}`s` on the cotangent bundle is the principal
+symbol of a {lean}`G`-equivariant classical pseudodifferential operator of order {lean}`m` exactly
+when it is a smooth positively homogeneous symbol of degree {lean}`m` that is invariant,
+$`s(g x, \xi) \circ \alpha_E(g)_x = \alpha_F(g)_x \circ s(x, \xi \circ dg_x)`. For the converse,
+average any classical operator with principal symbol {lean}`s`. -/
 theorem exists_isIntertwiningMap_sectionClassicalPrincipalSymbol_eq_iff [Finite G]
     [SigmaCompactSpace M]
     (hαE : ∀ g s x, σE g s (ρ g x) = αE g x (s x))

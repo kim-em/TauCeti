@@ -15,92 +15,104 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Integrable.Complex
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel of a pseudodifferential operator on a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `μ` a finite measure on its Borel sets. A
-classical pseudodifferential operator `P` of order `m` on `M`
-(`TauCeti.classicalPseudodifferentialOperators`) acts continuously on the complex test functions
-(`TauCeti.BundleTest.pseudodifferentialCLM`), hence sends each real scalar test `ψ`, read as a
-complex function, to a continuous function. By the Schwartz kernel theorem on manifolds it has a
-distribution kernel relative to `μ`: the continuous real-linear map `K_P` on the scalar tests on
-`M × M`, with values in `ℂ` (`TauCeti.BundleTest.pseudodifferentialKernel`), such that
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`\mu` a finite measure on its Borel
+sets. A classical pseudodifferential operator $`P` of order $`m` on $`M`
+({name}`TauCeti.classicalPseudodifferentialOperators`) acts continuously on the complex test
+functions ({name}`TauCeti.BundleTest.pseudodifferentialCLM`), hence sends each real scalar test
+$`\psi`, read as a complex function, to a continuous function. By the Schwartz kernel theorem on
+manifolds it has a distribution kernel relative to $`\mu`: the continuous real-linear map $`K_P` on
+the scalar tests on $`M \times M`, with values in $`\mathbb{C}`
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel`), such that
 
-`K_P (φ ⊗ ψ) = ∫ x, φ x • P ψ x ∂μ`
+$`K_P(\varphi \otimes \psi) = \int \varphi(x) \cdot P(\psi)(x) \, d\mu(x)`
 
-for all real scalar tests `φ` and `ψ` on `M` (`TauCeti.BundleTest.pseudodifferentialKernel_tensor`),
-and these values determine `K_P` (`TauCeti.BundleTest.eq_pseudodifferentialKernel_iff`). Formally
-`P u x = ∫ K_P(x, y) u(y) dμ(y)`.
+for all real scalar tests $`\varphi` and $`\psi` on $`M`
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel_tensor`), and these values determine $`K_P`
+({forward}`TauCeti.BundleTest.eq_pseudodifferentialKernel_iff`). Formally
+$`P(u)(x) = \int K_P(x, y) \, u(y) \, d\mu(y)`.
 
-**Transposes and formal adjoints.** Transposing an operator swaps the two variables of its kernel.
-An operator `Q` is a transpose of `P` for `μ`, `∫ (P u) v dμ = ∫ u (Q v) dμ` for all complex smooth
-functions `u` and `v`, exactly when `K_Q Φ = K_P (Φ ∘ swap)`, where `swap (x, y) = (y, x)`
-(`TauCeti.BundleTest.pseudodifferentialKernel_eq_comp_swapCLM_iff`); formally
-`K_Q(x, y) = K_P(y, x)`. It is a formal adjoint of `P` for `μ`,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`, exactly when `K_Q Φ = conj (K_P (Φ ∘ swap))`
-(`TauCeti.BundleTest.pseudodifferentialKernel_eq_conj_comp_swapCLM_iff`); formally
-`K_Q(x, y) = conj (K_P(y, x))`. Both sides of each identity are determined by their values on
-tensor products of real tests (`TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`), and conversely
-both sides of the transpose identity are complex-linear in `u` and in `v`, so they are determined
-by their values on real functions (`ContMDiffMap.forall_integral_apply_mul_eq_iff_forall_ofReal`),
-where they are values of the kernels. Replacing `u` by `conj u`, `Q` is a formal adjoint of `P`
-exactly when it is a transpose of the conjugate `u ↦ conj (P (conj u))` of `P`
-(`ContMDiffMap.intrinsicConj`), whose kernel is the conjugate of `K_P`
-(`TauCeti.BundleTest.pseudodifferentialKernel_intrinsicConj`). When `n ≠ 0` and `μ` has a smooth
-positive density, such transposes and adjoints exist
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`,
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`).
+*Transposes and formal adjoints.* Transposing an operator swaps the two variables of its kernel. An
+operator $`Q` is a transpose of $`P` for $`\mu`, $`\int P(u) \, v \, d\mu = \int u \, Q(v) \, d\mu`
+for all complex smooth functions $`u` and $`v`, exactly when
+$`K_Q(\Phi) = K_P(\Phi \circ \operatorname{swap})`, where $`\operatorname{swap}(x, y) = (y, x)`
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel_eq_comp_swapCLM_iff`); formally
+$`K_Q(x, y) = K_P(y, x)`. It is a formal adjoint of $`P` for $`\mu`,
+$`\int \langle P(u), v \rangle \, d\mu = \int \langle u, Q(v) \rangle \, d\mu`, exactly when
+$`K_Q(\Phi) = \operatorname{conj}(K_P(\Phi \circ \operatorname{swap}))`
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel_eq_conj_comp_swapCLM_iff`); formally
+$`K_Q(x, y) = \operatorname{conj}(K_P(y, x))`. Both sides of each identity are determined by their
+values on tensor products of real tests ({name}`TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`), and
+conversely both sides of the transpose identity are complex-linear in $`u` and in $`v`, so they are
+determined by their values on real functions
+({name}`ContMDiffMap.forall_integral_apply_mul_eq_iff_forall_ofReal`), where they are values of the
+kernels. Replacing $`u` by $`\operatorname{conj}(u)`, $`Q` is a formal adjoint of $`P` exactly when
+it is a transpose of the conjugate $`u \mapsto \operatorname{conj}(P(\operatorname{conj}(u)))` of
+$`P` ({name}`ContMDiffMap.intrinsicConj`), whose kernel is the conjugate of $`K_P`
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel_intrinsicConj`). When $`n \ne 0` and $`\mu`
+has a smooth positive density, such transposes and adjoints exist
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Transpose")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Adjoint")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`).
 
-Suppose that `μ` has a smooth nonvanishing density in every chart, as the Riemannian volume does.
+Suppose that $`\mu` has a smooth nonvanishing density in every chart, as the Riemannian volume does.
 
-* **Order `-∞`.** An operator of order `-∞` has a smooth kernel: `K_P` is integration against a
-  smooth function `k` on `M × M` for the product measure,
-  `K_P Φ = ∫ p, Φ p • k p ∂(μ.prod μ)`
-  (`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral`). Indeed `P` is the
-  integral operator `P u x = ∫ y, k (x, y) * u y ∂μ` with a smooth kernel
-  (`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`),
+* *Order $`-\infty`.* An operator of order $`-\infty` has a smooth kernel: $`K_P` is integration
+  against a smooth function $`k` on $`M \times M` for the product measure,
+  $`K_P(\Phi) = \int \Phi(p) \cdot k(p) \, d(\mu \times \mu)(p)`
+  ({forward}`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral`). Indeed $`P`
+  is the integral operator $`P(u)(x) = \int k(x, y) \, u(y) \, d\mu(y)` with a smooth kernel
+  ({name}`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`),
   and the Schwartz kernel of such an operator is integration against that kernel
-  (`ContinuousLinearMap.schwartzKernelWith_eq_integral`).
-* **Off the diagonal.** The kernel of every classical operator is smooth off the diagonal: each
-  pair `(x, y)` with `x ≠ y` has a neighbourhood `U` and a smooth function `k` on `M × M` with
-  `K_P Φ = ∫ p, Φ p • k p ∂(μ.prod μ)` for every test `Φ` supported in `U`
-  (`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral_of_ne`). Choose
-  smooth cutoffs `f`, `g` equal to `1` near `x` and `y`, and `f₁`, `g₁` equal to `1` on their
-  supports, with `f₁` and `g₁` supported in disjoint sets
-  (`IsCompact.exists_nested_contMDiffMap_cutoffs`). The operator `Q = f₁ P g₁` has order
-  `-∞` by pseudolocality
-  (`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`), so its kernel is
-  a smooth function `k`, and `f P g = f Q g`. So `K_P` and `K_Q` agree on the tests
-  `(f ⊗ g) Φ`, by uniqueness of kernels on tensor products, and every test supported where
-  `f ⊗ g = 1` is of this form, since it equals `(f ⊗ g) Φ`.
+  ({name}`ContinuousLinearMap.schwartzKernelWith_eq_integral`).
+* *Off the diagonal.* The kernel of every classical operator is smooth off the diagonal: each pair
+  $`(x, y)` with $`x \ne y` has a neighbourhood $`U` and a smooth function $`k` on $`M \times M`
+  with $`K_P(\Phi) = \int \Phi(p) \cdot k(p) \, d(\mu \times \mu)(p)` for every test $`\Phi`
+  supported in $`U`
+  ({forward}`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral_of_ne`).
+  Choose smooth cutoffs $`f`, $`g` equal to $`1` near $`x` and $`y`, and $`f_1`, $`g_1` equal to
+  $`1` on their supports, with $`f_1` and $`g_1` supported in disjoint sets
+  ({name}`IsCompact.exists_nested_contMDiffMap_cutoffs`). The operator $`Q = f_1 P g_1` has order
+  $`-\infty` by pseudolocality
+  ({name}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`), so its
+  kernel is a smooth function $`k`, and $`f P g = f Q g`. So $`K_P` and $`K_Q` agree on the tests
+  $`(f \otimes g) \Phi`, by uniqueness of kernels on tensor products, and every test supported where
+  $`f \otimes g = 1` is of this form, since it equals $`(f \otimes g) \Phi`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.pseudodifferentialKernel`: the Schwartz kernel of `P` relative to `μ`.
-* `TauCeti.BundleTest.pseudodifferentialKernel_tensor`,
-  `TauCeti.BundleTest.eq_pseudodifferentialKernel_iff`: its values on tensor products, which
-  determine it; it is linear in `P` (`TauCeti.BundleTest.pseudodifferentialKernel_add`,
-  `TauCeti.BundleTest.pseudodifferentialKernel_zero`,
-  `TauCeti.BundleTest.pseudodifferentialKernel_smul`), and the kernel of the conjugate operator is
-  the conjugate kernel (`TauCeti.BundleTest.pseudodifferentialKernel_intrinsicConj`).
-* `TauCeti.BundleTest.pseudodifferentialKernel_eq_comp_swapCLM_iff`,
-  `TauCeti.BundleTest.pseudodifferentialKernel_eq_conj_comp_swapCLM_iff`: transposes and formal
-  adjoints are the operators with the swapped, and the conjugate swapped, kernels.
-* `TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral`: operators of order
-  `-∞` have smooth kernels.
-* `TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral_of_ne`: the kernel is
-  smooth off the diagonal.
+* {forward}`TauCeti.BundleTest.pseudodifferentialKernel`: the Schwartz kernel of $`P` relative to
+  $`\mu`.
+* {forward}`TauCeti.BundleTest.pseudodifferentialKernel_tensor`,
+  {forward}`TauCeti.BundleTest.eq_pseudodifferentialKernel_iff`: its values on tensor products,
+  which determine it; it is linear in $`P`
+  ({forward}`TauCeti.BundleTest.pseudodifferentialKernel_add`,
+  {forward}`TauCeti.BundleTest.pseudodifferentialKernel_zero`,
+  {forward}`TauCeti.BundleTest.pseudodifferentialKernel_smul`), and the kernel of the conjugate
+  operator is the conjugate kernel
+  ({forward}`TauCeti.BundleTest.pseudodifferentialKernel_intrinsicConj`).
+* {forward}`TauCeti.BundleTest.pseudodifferentialKernel_eq_comp_swapCLM_iff`,
+  {forward}`TauCeti.BundleTest.pseudodifferentialKernel_eq_conj_comp_swapCLM_iff`: transposes and
+  formal adjoints are the operators with the swapped, and the conjugate swapped, kernels.
+* {forward}`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral`: operators of
+  order $`-\infty` have smooth kernels.
+* {forward}`TauCeti.BundleTest.exists_contMDiff_pseudodifferentialKernel_eq_integral_of_ne`: the
+  kernel is smooth off the diagonal.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the kernel of the transpose of an operator is its kernel with the
   variables swapped).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (the kernel of a pseudodifferential operator is smooth off the diagonal; operators of order
-  `-∞` are those with smooth kernels).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+  $`-\infty` are those with smooth kernels).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public noncomputable section
@@ -117,11 +129,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m m' : ℝ}
 
 variable (μ) in
-/-- The **Schwartz kernel** of a classical pseudodifferential operator `P` on a compact manifold,
-relative to a finite measure `μ`: the continuous linear map on the real scalar tests on `M × M`
-taking the value `∫ x, φ x • P ψ x ∂μ` on `φ ⊗ ψ`, where `ψ` is read as a complex function
-(`TauCeti.BundleTest.pseudodifferentialKernel_tensor`). Formally
-`P u x = ∫ K_P(x, y) u(y) dμ(y)`. -/
+/-- The *Schwartz kernel* of a classical pseudodifferential operator {lean}`P` on a compact
+manifold, relative to a finite measure {lean}`μ`: the continuous linear map on the real scalar tests
+on $`M \times M` taking the value $`\int \varphi(x) \cdot P(\psi)(x) \, d\mu(x)` on
+$`\varphi \otimes \psi`, where $`\psi` is read as a complex function
+({forward}`TauCeti.BundleTest.pseudodifferentialKernel_tensor`). Formally
+$`P(u)(x) = \int K_P(x, y) \, u(y) \, d\mu(y)`. -/
 def pseudodifferentialKernel (hP : P ∈ classicalPseudodifferentialOperators m) :
     BundleTest (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) ℝ
       (Bundle.Trivial (M × M) ℝ) →L[ℝ] ℂ :=
@@ -137,8 +150,9 @@ private theorem contMDiffMapEquiv_postcompCLM_ofRealCLM
       ContMDiffMap.ofReal (contMDiffMapEquiv _ M ℝ ψ) :=
   ContMDiffMap.ext fun x ↦ by simp
 
-/-- The defining property of the Schwartz kernel of `P`: `K_P (φ ⊗ ψ) = ∫ x, φ x • P ψ x ∂μ`, with
-`ψ` read as a complex function. -/
+/-- The defining property of the Schwartz kernel of {lean}`P`:
+$`K_P(\varphi \otimes \psi) = \int \varphi(x) \cdot P(\psi)(x) \, d\mu(x)`, with {lean}`ψ` read as a
+complex function. -/
 @[simp]
 theorem pseudodifferentialKernel_tensor (hP : P ∈ classicalPseudodifferentialOperators m)
     (φ ψ : BundleTest 𝓘(ℝ, CoordinateSpace n) ℝ (Bundle.Trivial M ℝ)) :
@@ -146,8 +160,9 @@ theorem pseudodifferentialKernel_tensor (hP : P ∈ classicalPseudodifferentialO
       ∫ x, (φ x : ℝ) • P (ContMDiffMap.ofReal (contMDiffMapEquiv _ M ℝ ψ)) x ∂μ := by
   simp [pseudodifferentialKernel, contMDiffMapEquiv_postcompCLM_ofRealCLM]
 
-/-- A continuous linear map on the scalar tests on `M × M` is the Schwartz kernel of `P` exactly
-when it takes the value `∫ x, φ x • P ψ x ∂μ` on every `φ ⊗ ψ`. -/
+/-- A continuous linear map on the scalar tests on $`M \times M` is the Schwartz kernel of {lean}`P`
+exactly when it takes the value $`\int \varphi(x) \cdot P(\psi)(x) \, d\mu(x)` on every
+$`\varphi \otimes \psi`. -/
 theorem eq_pseudodifferentialKernel_iff (hP : P ∈ classicalPseudodifferentialOperators m)
     {K : BundleTest (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) ℝ
       (Bundle.Trivial (M × M) ℝ) →L[ℝ] ℂ} :
@@ -186,10 +201,11 @@ theorem pseudodifferentialKernel_smul (c : ℂ) (hP : P ∈ classicalPseudodiffe
 
 /-! ### Transposes and formal adjoints -/
 
-/-- **The kernel of the transpose swaps the two variables.** On a compact manifold with a finite
-measure `μ`, the operator `Q` is a transpose of `P` for `μ`, `∫ (P u) v dμ = ∫ u (Q v) dμ` for all
-complex smooth functions `u` and `v`, exactly when the Schwartz kernel of `Q` is that of `P`
-composed with the swap `(x, y) ↦ (y, x)`: `K_Q Φ = K_P (Φ ∘ swap)`. -/
+/-- *The kernel of the transpose swaps the two variables.* On a compact manifold with a finite
+measure {lean}`μ`, the operator {lean}`Q` is a transpose of {lean}`P` for {lean}`μ`,
+$`\int P(u) \, v \, d\mu = \int u \, Q(v) \, d\mu` for all complex smooth functions $`u` and $`v`,
+exactly when the Schwartz kernel of {lean}`Q` is that of {lean}`P` composed with the swap
+$`(x, y) \mapsto (y, x)`: $`K_Q(\Phi) = K_P(\Phi \circ \operatorname{swap})`. -/
 theorem pseudodifferentialKernel_eq_comp_swapCLM_iff
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m') :
@@ -208,9 +224,10 @@ theorem pseudodifferentialKernel_eq_comp_swapCLM_iff
   · simpa [pseudodifferentialKernel_tensor, Complex.real_smul, mul_comm (P _ _)] using
       (h (contMDiffMapEquiv _ M ℝ ψ) (contMDiffMapEquiv _ M ℝ φ)).symm
 
-/-- **The kernel of the conjugate operator is the conjugate kernel.** The Schwartz kernel of the
-conjugate `u ↦ conj (P (conj u))` of `P` (`ContMDiffMap.intrinsicConj`) is the complex conjugate
-of that of `P`: `K_{Pᶜ} Φ = conj (K_P Φ)`. -/
+/-- *The kernel of the conjugate operator is the conjugate kernel.* The Schwartz kernel of the
+conjugate $`u \mapsto \operatorname{conj}(P(\operatorname{conj}(u)))` of {lean}`P`
+({name}`ContMDiffMap.intrinsicConj`) is the complex conjugate of that of {lean}`P`:
+$`K_{P^c}(\Phi) = \operatorname{conj}(K_P(\Phi))`. -/
 theorem pseudodifferentialKernel_intrinsicConj (hP : P ∈ classicalPseudodifferentialOperators m)
     (hP' : ContMDiffMap.intrinsicConj P ∈ classicalPseudodifferentialOperators m :=
       intrinsicConj_mem_classicalPseudodifferentialOperators hP) :
@@ -222,11 +239,12 @@ theorem pseudodifferentialKernel_intrinsicConj (hP : P ∈ classicalPseudodiffer
     congr 1 with x
     simp [ContMDiffMap.intrinsicConj_apply, ContMDiffMap.conj_apply]).symm
 
-/-- **The kernel of the formal adjoint is the conjugate of the swapped kernel.** On a compact
-manifold with a finite measure `μ`, the operator `Q` is a formal adjoint of `P` for `μ`,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all complex smooth functions `u` and `v`, exactly when the
-Schwartz kernel of `Q` is the complex conjugate of that of `P` composed with the swap
-`(x, y) ↦ (y, x)`: `K_Q Φ = conj (K_P (Φ ∘ swap))`. -/
+/-- *The kernel of the formal adjoint is the conjugate of the swapped kernel.* On a compact manifold
+with a finite measure {lean}`μ`, the operator {lean}`Q` is a formal adjoint of {lean}`P` for
+{lean}`μ`, $`\int \langle P(u), v \rangle \, d\mu = \int \langle u, Q(v) \rangle \, d\mu` for all
+complex smooth functions $`u` and $`v`, exactly when the Schwartz kernel of {lean}`Q` is the complex
+conjugate of that of {lean}`P` composed with the swap $`(x, y) \mapsto (y, x)`:
+$`K_Q(\Phi) = \operatorname{conj}(K_P(\Phi \circ \operatorname{swap}))`. -/
 theorem pseudodifferentialKernel_eq_conj_comp_swapCLM_iff
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m') :
@@ -248,11 +266,11 @@ theorem pseudodifferentialKernel_eq_conj_comp_swapCLM_iff
 
 /-! ### Smooth kernels -/
 
-/-- **Operators of order `-∞` have smooth kernels.** Let `μ` be a finite measure on a compact
-manifold modelled on `ℝⁿ`, `n ≠ 0`, with a smooth nonvanishing density `ρ` in every chart `e` of
-the maximal atlas. For an operator `P` of order `-∞`, the Schwartz kernel of `P` is integration
-against a smooth function `k` on `M × M` for the product measure:
-`K_P Φ = ∫ p, Φ p • k p ∂(μ.prod μ)`. -/
+/-- *Operators of order $`-\infty` have smooth kernels.* Let {lean}`μ` be a finite measure on a
+compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth nonvanishing density $`\rho`
+in every chart $`e` of the maximal atlas. For an operator {lean}`P` of order $`-\infty`, the
+Schwartz kernel of {lean}`P` is integration against a smooth function $`k` on $`M \times M` for the
+product measure: $`K_P(\Phi) = \int \Phi(p) \cdot k(p) \, d(\mu \times \mu)(p)`. -/
 theorem exists_contMDiff_pseudodifferentialKernel_eq_integral [NeZero n]
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →
@@ -275,9 +293,9 @@ theorem exists_contMDiff_pseudodifferentialKernel_eq_integral [NeZero n]
   refine integral_congr_ae (.of_forall fun y ↦ ?_)
   simp [mul_comm]
 
-/-- **Localizing the kernel.** If `f₁ = 1` on the support of `f` and `g₁ = 1` on the support of
-`g`, then `f P g = f Q g` for `Q = f₁ P g₁`, so the kernels of `P` and `Q` agree on the tests
-`(f ⊗ g) Φ`. -/
+/-- *Localizing the kernel.* If $`f_1 = 1` on the support of {lean}`f` and $`g_1 = 1` on the support
+of {lean}`g`, then $`f P g = f Q g` for $`Q = f_1 P g_1`, so the kernels of {lean}`P` and $`Q` agree
+on the tests $`(f \otimes g) \Phi`. -/
 private theorem pseudodifferentialKernel_comp_smulLeftCLM_eq
     {f f₁ g g₁ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -310,11 +328,13 @@ private theorem pseudodifferentialKernel_comp_smulLeftCLM_eq
   · simp [hz]
   · simp [hg₁g, hff₁ z (subset_tsupport _ hz)]
 
-/-- **The kernel is smooth off the diagonal.** Let `μ` be a finite measure on a compact manifold
-modelled on `ℝⁿ`, `n ≠ 0`, with a smooth nonvanishing density `ρ` in every chart `e` of the
-maximal atlas, and `P` a classical pseudodifferential operator. Every pair `(x, y)` with `x ≠ y` has
-a neighbourhood `U` on which the Schwartz kernel of `P` is a smooth function: there is a smooth `k`
-on `M × M` with `K_P Φ = ∫ p, Φ p • k p ∂(μ.prod μ)` for every test `Φ` supported in `U`. -/
+/-- *The kernel is smooth off the diagonal.* Let {lean}`μ` be a finite measure on a compact manifold
+modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth nonvanishing density $`\rho` in every chart
+$`e` of the maximal atlas, and {lean}`P` a classical pseudodifferential operator. Every pair
+$`(x, y)` with $`x \ne y` has a neighbourhood $`U` on which the Schwartz kernel of {lean}`P` is a
+smooth function: there is a smooth $`k` on $`M \times M` with
+$`K_P(\Phi) = \int \Phi(p) \cdot k(p) \, d(\mu \times \mu)(p)` for every test $`\Phi` supported in
+$`U`. -/
 theorem exists_contMDiff_pseudodifferentialKernel_eq_integral_of_ne [NeZero n]
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →

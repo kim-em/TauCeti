@@ -8,62 +8,69 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Besov
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ChartPatching
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LocalizedChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder–Zygmund and Besov estimates for classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `P` a classical pseudodifferential operator of order `m`
-on `M` (`TauCeti.classicalPseudodifferentialOperators`). A complex-valued smooth function `u` on
-`M` is read in a chart `e` of the maximal atlas through a cutoff `φ` with compact support in the
-chart target as the Schwartz function `φ · (u ∘ e⁻¹)` on `ℝⁿ`
-(`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Following Triebel, Besov norms on a compact
-manifold are defined through charts as `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{B^s_{p,q}}` for finitely many
-charts `e'ᵢ` and cutoffs `ψᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, the Euclidean norms
-being those of the Littlewood–Paley partition of a fixed bump function `b`
-(`TauCeti.BesovSpace`); for `p = q = ∞` these are the Hölder–Zygmund norms `𝒞^s = B^s_{∞,∞}`.
-This file proves that `P` loses `m` orders on the scale `B^s_{p,∞}`: for every real `s` and
-`1 ≤ p ≤ ∞` there is a constant `C` such that
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`P` a classical pseudodifferential operator
+of order $`m` on $`M` ({name}`TauCeti.classicalPseudodifferentialOperators`). A complex-valued
+smooth function $`u` on $`M` is read in a chart $`e` of the maximal atlas through a cutoff
+$`\varphi` with compact support in the chart target as the Schwartz function
+$`\varphi \cdot (u \circ e^{-1})` on $`\mathbb{R}^n`
+({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Following Triebel, Besov norms on a
+compact manifold are defined through charts as
+$`\sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{B^s_{p,q}}` for finitely many charts $`e'_i` and
+cutoffs $`\psi_i` whose readings $`\psi_i \circ e'_i` on $`M` add up to $`1`, the Euclidean norms
+being those of the Littlewood–Paley partition of a fixed bump function $`b`
+({name}`TauCeti.BesovSpace`); for $`p = q = \infty` these are the Hölder–Zygmund norms
+$`\mathcal{C}^s = B^s_{\infty,\infty}`. This file proves that $`P` loses $`m` orders on the scale
+$`B^s_{p,\infty}`: for every real $`s` and $`1 \le p \le \infty` there is a constant $`C` such that
 
-`∑ⱼ ‖φⱼ · ((P u) ∘ eⱼ⁻¹)‖_{B^{s - m}_{p,∞}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`
+$`\sum_j \|\varphi_j \cdot ((P u) \circ e_j^{-1})\|_{B^{s - m}_{p,\infty}} \le C \sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{B^s_{p,\infty}}`
 
-for every smooth `u`, where `(eⱼ, φⱼ)` is any finite family of charts and cutoffs
-(`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`). For `p = ∞` this
-is the Zygmund estimate `‖P u‖_{𝒞^{s - m}} ≤ C ‖u‖_{𝒞^s}` on a compact manifold, for every real `s`
-and `m`, where operators of order `0` need not be bounded on `L^∞`.
+for every smooth $`u`, where $`(e_j, \varphi_j)` is any finite family of charts and cutoffs
+({forward}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`). For
+$`p = \infty` this is the Zygmund estimate
+$`\|P u\|_{\mathcal{C}^{s - m}} \le C \|u\|_{\mathcal{C}^s}` on a compact manifold, for every real
+$`s` and $`m`, where operators of order $`0` need not be bounded on $`L^{\infty}`.
 
 ## The argument
 
 This is the argument of the Sobolev estimate
-`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: both
-are the chart-patching estimates of
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`,
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_le_sum` and
-`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_apply_le_sum`, here for the source norm
-`B^s_{p,∞}` and the target norm `B^{s - m}_{p,∞}`. Their hypotheses hold because the inclusion of
-Schwartz functions in `B^s_{p,∞}` is injective (`SchwartzMap.toBesovSpaceCLM_injective`),
-localized changes of variables are bounded on `B^s_{p,∞}`
-(`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`), and `Op(a)` is bounded
-`B^s_{p,∞} → B^{s - m}_{p,∞}` for every symbol `a` of order `m` with compact spatial support
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic")}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`:
+both are the chart-patching estimates of
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`,
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_le_sum` and
+{name}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_apply_le_sum`, here for the source norm
+$`B^s_{p,\infty}` and the target norm $`B^{s - m}_{p,\infty}`. Their hypotheses hold because the
+inclusion of Schwartz functions in $`B^s_{p,\infty}` is injective
+({name}`SchwartzMap.toBesovSpaceCLM_injective`), localized changes of variables are bounded on
+$`B^s_{p,\infty}` ({name}`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`), and
+$`\operatorname{Op}(a)` is bounded $`B^s_{p,\infty} \to B^{s - m}_{p,\infty}` for every symbol $`a`
+of order $`m` with compact spatial support
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
 
 ## Main results
 
-* `TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le`: the estimate
-  between two charts.
-* `TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: the reading of
-  `P u` in one chart is bounded in `B^{s - m}_{p,∞}` by the `B^s_{p,∞}` norm of `u` for a
-  partition.
-* `TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: the Besov
-  estimate `‖P u‖_{B^{s - m}_{p,∞}} ≤ C ‖u‖_{B^s_{p,∞}}` in these norms, in particular the
-  Hölder–Zygmund estimate for `p = ∞`.
+* {forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le`: the
+  estimate between two charts.
+* {forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: the reading
+  of $`P u` in one chart is bounded in $`B^{s - m}_{p,\infty}` by the $`B^s_{p,\infty}` norm of $`u`
+  for a partition.
+* {forward}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: the
+  Besov estimate $`\|P u\|_{B^{s - m}_{p,\infty}} \le C \|u\|_{B^s_{p,\infty}}` in these norms, in
+  particular the Hölder–Zygmund estimate for $`p = \infty`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (3.32)–(3.34) (pseudodifferential operators on the Zygmund spaces) and §8.
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
   defined through charts and a partition of unity).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1, Definition 18.1.20.
 -/
 
@@ -84,13 +91,15 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ}
   {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
 
-/-- **The Besov estimate between two charts.** Let `P` be a classical pseudodifferential operator
-of order `m`, `φ` a cutoff in a chart `e` and `ψ` a cutoff in a chart `e'`, with `Ψ` the smooth
-function `ψ ∘ e'` on `M`, extended by `0`. For every real `s` and `1 ≤ p ≤ ∞` there is a constant
-`C` such that for every smooth `g` on `M`, the reading `φ · (P (Ψ g) ∘ e⁻¹)` of `P (Ψ g)` in `e`
-satisfies
+/-- *The Besov estimate between two charts.* Let {lean}`P` be a classical pseudodifferential
+operator of order {lean}`m`, {lean}`φ` a cutoff in a chart {lean}`e` and {lean}`ψ` a cutoff in a
+chart {lean}`e'`, with $`\Psi` the smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`.
+For every real {lean}`s` and $`1 \le p \le \infty` there is a constant $`C` such that for every
+smooth $`g` on {lean}`M`, the reading $`\varphi \cdot (P(\Psi g) \circ e^{-1})` of $`P(\Psi g)` in
+{lean}`e` satisfies
 
-`‖φ · (P (Ψ g) ∘ e⁻¹)‖_{B^{s - m}_{p,∞}} ≤ C ‖ψ · (g ∘ e'⁻¹)‖_{B^s_{p,∞}}`. -/
+$`\|\varphi \cdot (P(\Psi g) \circ e^{-1})\|_{B^{s - m}_{p,\infty}} \le C \|\psi \cdot (g \circ e'^{-1})\|_{B^s_{p,\infty}}`.
+-/
 theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ classicalPseudodifferentialOperators m)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -109,13 +118,15 @@ theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le
       fun _ hA w ↦ hA.2 w)
     he he' φ ψ
 
-/-- **The Besov estimate in one chart.** Let `P` be a classical pseudodifferential operator of
-order `m` and `ψᵢ` finitely many cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`,
-extended by `0`, add up to `1`; such cutoffs exist on every compact manifold
-(`IsCompact.exists_sum_cutoffPullback_eq_one`). For a cutoff `φ` in a chart `e`, every real `s` and
-`1 ≤ p ≤ ∞` there is a constant `C` such that every smooth `u` on `M` satisfies
+/-- *The Besov estimate in one chart.* Let {lean}`P` be a classical pseudodifferential operator of
+order {lean}`m` and $`\psi_i` finitely many cutoffs in charts $`e'_i` whose readings
+$`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended by $`0`, add up to $`1`; such cutoffs exist on
+every compact manifold ({name}`IsCompact.exists_sum_cutoffPullback_eq_one`). For a cutoff {lean}`φ`
+in a chart {lean}`e`, every real {lean}`s` and $`1 \le p \le \infty` there is a constant $`C` such
+that every smooth $`u` on {lean}`M` satisfies
 
-`‖φ · ((P u) ∘ e⁻¹)‖_{B^{s - m}_{p,∞}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`. -/
+$`\|\varphi \cdot ((P u) \circ e^{-1})\|_{B^{s - m}_{p,\infty}} \le C \sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{B^s_{p,\infty}}`.
+-/
 theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ classicalPseudodifferentialOperators m)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -137,16 +148,17 @@ theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum
       fun _ hA w ↦ hA.2 w)
     he φ (K := Set.univ) (fun _ _ hfg ↦ eqOn_apply_of_eqOn_univ hfg _) he' ψ fun x _ ↦ hψ x
 
-/-- **Besov and Hölder–Zygmund estimates for classical pseudodifferential operators on a
-manifold.** Let `P` be a classical pseudodifferential operator of order `m` and `ψᵢ` finitely many
-cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1`,
-which forces `M` to be compact. In the norm `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`, `P` loses `m`
-orders: for finitely many cutoffs `φⱼ` in charts `eⱼ`, every real `s` and `1 ≤ p ≤ ∞` there is a
-constant `C` such that every smooth `u` on `M` satisfies
+/-- *Besov and Hölder–Zygmund estimates for classical pseudodifferential operators on a manifold.*
+Let {lean}`P` be a classical pseudodifferential operator of order {lean}`m` and $`\psi_i` finitely
+many cutoffs in charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended
+by $`0`, add up to $`1`, which forces {lean}`M` to be compact. In the norm
+$`\sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{B^s_{p,\infty}}`, {lean}`P` loses {lean}`m` orders:
+for finitely many cutoffs $`\varphi_j` in charts $`e_j`, every real {lean}`s` and
+$`1 \le p \le \infty` there is a constant $`C` such that every smooth $`u` on {lean}`M` satisfies
 
-`∑ⱼ ‖φⱼ · ((P u) ∘ eⱼ⁻¹)‖_{B^{s - m}_{p,∞}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`.
+$`\sum_j \|\varphi_j \cdot ((P u) \circ e_j^{-1})\|_{B^{s - m}_{p,\infty}} \le C \sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{B^s_{p,\infty}}`.
 
-For `p = ∞` these are the Hölder–Zygmund norms `𝒞^s = B^s_{∞,∞}`. -/
+For $`p = \infty` these are the Hölder–Zygmund norms $`\mathcal{C}^s = B^s_{\infty,\infty}`. -/
 theorem exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ classicalPseudodifferentialOperators m)
     {κ : Type*} [Fintype κ]

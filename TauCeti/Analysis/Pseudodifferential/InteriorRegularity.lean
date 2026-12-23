@@ -11,140 +11,158 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Parametrix
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
 import TauCeti.Analysis.Pseudodifferential.Smoothing
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior elliptic regularity on Bessel-potential and Besov spaces
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with a *formal left parametrix*: a symbol `b` of order
-`-m` whose formal composition with `a` is the identity,
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with a _formal left parametrix_: a symbol $`b`
+of order $`-m` whose formal composition with $`a` is the identity,
 
-`1 ∼ ∑ₖ sharpTerm b a k`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`,
 
-meaning that `1 - ∑_{k < N} sharpTerm b a k` is a symbol of order `-N` for every `N`. This is a
-left parametrix of `Op(a)` on the level of symbols, and ellipticity of `a` is what makes it exist:
-every symbol elliptic above some radius has one
-(`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`). These symbol-level results
-are in `TauCeti.Analysis.Pseudodifferential.Composition.Parametrix`.
+meaning that $`1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` is a symbol of order $`-N` for
+every $`N`. This is a left parametrix of $`\operatorname{Op}(a)` on the level of symbols, and
+ellipticity of $`a` is what makes it exist: every symbol elliptic above some radius has one
+({name}`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`). These symbol-level
+results are in {module}`TauCeti.Analysis.Pseudodifferential.Composition.Parametrix`.
 
-To apply `Op(a)` to distributions of finite Sobolev order, localize: let `ψ` be a compactly
-supported Schwartz function and `p` a symbol of order `m` with compact spatial support which
-agrees with `a` at all positions near the support of `ψ`, for instance `φ(x) a(x, ξ)` for a
-cutoff `φ` equal to `1` near the support of `ψ`. This file proves the **interior regularity**
-of `Op(a)`:
+To apply $`\operatorname{Op}(a)` to distributions of finite Sobolev order, localize: let $`\psi` be
+a compactly supported Schwartz function and $`p` a symbol of order $`m` with compact spatial support
+which agrees with $`a` at all positions near the support of $`\psi`, for instance
+$`\varphi(x) a(x, \xi)` for a cutoff $`\varphi` equal to $`1` near the support of $`\psi`. This file
+proves the *interior regularity* of $`\operatorname{Op}(a)`:
 
-* `TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`: if `u ∈ H^r` and
-  `Op(p) u ∈ H^s`, then `ψ u ∈ H^{s + m}`. A distribution gains back near the support of `ψ` the
-  `m` derivatives that `Op(a)` takes away.
-* `TauCeti.Symbol.exists_norm_sobolev_le_of_toDistr_eq_smulLeftCLM`: the **interior estimate**
-  `‖ψ u‖_{H^{s + m}} ≤ C (‖Op(p) u‖_{H^s} + ‖u‖_{H^r})` for `u ∈ H^r` with `Op(p) u ∈ H^s`, for
-  all real `r` and `s`, with a constant `C` independent of `u`.
+* {forward}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`: if $`u \in H^r`
+  and $`\operatorname{Op}(p) u \in H^s`, then $`\psi u \in H^{s + m}`. A distribution gains back
+  near the support of $`\psi` the $`m` derivatives that $`\operatorname{Op}(a)` takes away.
+* {forward}`TauCeti.Symbol.exists_norm_sobolev_le_of_toDistr_eq_smulLeftCLM`: the *interior
+  estimate* $`\|\psi u\|_{H^{s + m}} \le C (\|\operatorname{Op}(p) u\|_{H^s} + \|u\|_{H^r})` for
+  $`u \in H^r` with $`\operatorname{Op}(p) u \in H^s`, for all real $`r` and $`s`, with a constant
+  $`C` independent of $`u`.
 
-The same holds on the `Lᵖ` Bessel-potential spaces `H^{s,p}`, `1 < p < ∞`, for finite-dimensional
-`V` and `W`, with the operators `TauCeti.Symbol.quantizeUniformBesselPotentialSpace` in place of
-`TauCeti.Symbol.quantizeSobolev`; there the localized symbol is called `c`, since `p` is the
+The same holds on the $`L^p` Bessel-potential spaces $`H^{s,p}`, $`1 < p < \infty`, for
+finite-dimensional $`V` and $`W`, with the operators
+{name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace` in place of
+{name}`TauCeti.Symbol.quantizeSobolev`; there the localized symbol is called $`c`, since $`p` is the
 exponent:
 
-* `TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`: if
-  `u ∈ H^{r,p}` and `Op(c) u ∈ H^{s,p}`, then `ψ u ∈ H^{s + m,p}`, and
-  `IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace` in
-  the namespace `TauCeti.Symbol` for a symbol `a` elliptic above some radius.
-* `TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`: the interior estimate
-  `‖ψ u‖_{H^{s + m,p}} ≤ C (‖Op(c) u‖_{H^{s,p}} + ‖u‖_{H^{r,p}})` for `u ∈ H^{r,p}` with
-  `Op(c) u ∈ H^{s,p}`, for all real `r` and `s`, and
-  `TauCeti.Symbol.IsEllipticAbove.exists_norm_le_of_toDistr_eq_smulLeftCLM` for a symbol `a`
-  elliptic above some radius. It bounds every element of `H^{s + m,p}` with the tempered
-  distribution `ψ u`.
+* {forward}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`:
+  if $`u \in H^{r,p}` and $`\operatorname{Op}(c) u \in H^{s,p}`, then $`\psi u \in H^{s + m,p}`, and
+  {forward (full := TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace)}`IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`
+  in the namespace {name}`TauCeti.Symbol` for a symbol $`a` elliptic above some radius.
+* {forward}`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`: the interior estimate
+  $`\|\psi u\|_{H^{s + m,p}} \le C (\|\operatorname{Op}(c) u\|_{H^{s,p}} + \|u\|_{H^{r,p}})` for
+  $`u \in H^{r,p}` with $`\operatorname{Op}(c) u \in H^{s,p}`, for all real $`r` and $`s`, and
+  {forward}`TauCeti.Symbol.IsEllipticAbove.exists_norm_le_of_toDistr_eq_smulLeftCLM` for a symbol
+  $`a` elliptic above some radius. It bounds every element of $`H^{s + m,p}` with the tempered
+  distribution $`\psi u`.
 
-For a scalar symbol `a`, the same argument runs once on all tempered distributions, with
-`TauCeti.Symbol.quantizeTempered`:
+For a scalar symbol $`a`, the same argument runs once on all tempered distributions, with
+{name}`TauCeti.Symbol.quantizeTempered`:
 
-* `TauCeti.Symbol.exists_smulLeftCLM_eq_quantizeTempered_sub_quantizeTempered`: the local
-  parametrix identity `ψ u = Op(ψ b) (Op(c) u) - Op(R) u` for every tempered distribution `u`,
-  with `R` of any prescribed order.
-* `TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`: interior regularity on the
-  Besov scale, for all `1 ≤ p, q ≤ ∞`: if `u ∈ B^r_{p,q}` and `Op(c) u ∈ B^s_{p,q}`, then
-  `ψ u ∈ B^{s + m}_{p,q}`, by the Besov mapping of symbols with uniform estimates
-  (`TemperedDistribution.MemBesov.quantizeTempered`). For an elliptic scalar symbol and a scalar
-  tempered distribution `u`, the hypothesis `u ∈ B^r_{p,q}` can be dropped
-  (`TauCeti.Symbol.IsEllipticAbove.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`).
-* `TauCeti.Symbol.memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeTempered`: interior
-  regularity on the little Besov spaces `b^s_{p,∞}`, the closures of the Schwartz functions in
-  `B^s_{p,∞}`: if `u ∈ b^r_{p,∞}` and `Op(c) u ∈ b^s_{p,∞}`, then `ψ u ∈ b^{s + m}_{p,∞}`, by the
-  little Besov mapping (`TemperedDistribution.MemLittleBesov.quantizeTempered`). The a priori
-  regularity of `u` is asked in a little space because the remainder `Op(R) u` gains orders but
-  stays in the closure of the Schwartz functions only if `u` does.
-* `TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_smulLeftCLM`: the interior estimate
-  `‖ψ u‖_{B^{s + m}_{p,q}} ≤ C (‖Op(c) u‖_{B^s_{p,q}} + ‖u‖_{B^r_{p,q}})` for `u ∈ B^r_{p,q}` with
-  `Op(c) u ∈ B^s_{p,q}`, for all real `r` and `s`, by the quantization on Besov spaces
-  (`TauCeti.Symbol.quantizeBesov`).
-* `TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeSobolev`: interior regularity of
-  systems on the Besov scale, for finite-dimensional complex inner product spaces `V` and `W` and
-  all `1 ≤ p, q ≤ ∞`: if `u ∈ H^r(ℝⁿ; V)` and `Op(c) u ∈ B^s_{p,q}`, then
-  `ψ u ∈ B^{s + m}_{p,q}`. It runs on the parametrix identity on `H^r`. The operator `Op(ψ b)` acts
-  on the Besov scale through its scalar entries
-  (`TauCeti.Symbol.memBesov_toDistr_quantizeSobolev`), and the remainder `R` is smoothing, so
-  `Op(R)` maps `H^r` into every Besov space
-  (`TauCeti.Symbol.IsSmoothing.memBesov_toDistr_quantizeSobolev`).
-* `TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_quantizeSobolev`: the interior estimate of
-  systems on the Besov scale,
-  `‖ψ w‖_{B^{s + m}_{p,q}} ≤ C (‖Op(c) w‖_{B^s_{p,q}} + ‖w‖_{B^r_{p,q}})` for `w ∈ H^t(ℝⁿ; V)` with
-  `w ∈ B^r_{p,q}` and `Op(c) w ∈ B^s_{p,q}`, with `C` independent of the order `t`. On the Besov
-  scale the operators `Op(ψ b)` and `Op(R)` act through the scalar quantizations of their entries
-  (`TauCeti.Symbol.quantizeBesov`), and `ψ w` is reassembled from its coordinates.
-* `TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeTempered`: interior regularity on
-  `H^{s,p}`, `1 < p < ∞`, for scalar tempered distributions: if `u ∈ H^{r,p}` and
-  `Op(c) u ∈ H^{s,p}`, then `ψ u ∈ H^{s + m,p}`. It rests on the `H^{s,p}` mapping of `Op(a)` on
-  tempered distributions (`TemperedDistribution.MemSobolev.quantizeTempered`), read off from the
-  operator `TauCeti.Symbol.quantizeUniformBesselPotentialSpace`, which is `Op(a)` on the tempered
-  distributions of the elements of `H^{s,p}`
-  (`TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace`).
-* `TauCeti.Symbol.postcomp_toDistr_quantizeUniformBesselPotentialSpace`: for a symbol `a` with
-  values in `V →L[ℂ] W` and compact spatial support, the component `ℓ ∘ Op(a) u` of its
-  quantization on `H^{s,p}`, `1 < p < ∞`, is the sum of the scalar quantizations of the entries
-  `ℓ ∘ a ∘ e_j` applied to the coordinates of `u`, the `H^{s,p}` form of
-  `TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`. It rests on
-  `TauCeti.Symbol.quantizeUniformBesselPotentialSpace_map`.
-* `TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev_of_one_lt` and
-  `TauCeti.Symbol.memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeSobolev`: interior
-  regularity of systems on `H^{s,p}`, `1 < p < ∞`, and on the little Besov spaces `b^s_{p,∞}`,
-  `1 ≤ p ≤ ∞`: if `u ∈ H^r(ℝⁿ; V)` and `Op(c) u` lies in `H^{s,p}` (respectively `b^s_{p,∞}`),
-  then so does `ψ u` at the order `s + m`. As on the Besov scale, `Op(ψ b)` acts through its scalar
-  entries (`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_of_one_lt`,
-  `TauCeti.Symbol.memLittleBesov_toDistr_quantizeSobolev`), and `Op(R) u` lies in every space of
-  either scale (`TauCeti.Symbol.IsSmoothing.memLittleBesov_toDistr_quantizeSobolev` for the
-  little Besov spaces). Since the a priori regularity is only `u ∈ H^r`, no little Besov
-  regularity of `u` is needed here.
+* {forward}`TauCeti.Symbol.exists_smulLeftCLM_eq_quantizeTempered_sub_quantizeTempered`: the local
+  parametrix identity
+  $`\psi u = \operatorname{Op}(\psi b) (\operatorname{Op}(c) u) - \operatorname{Op}(R) u` for every
+  tempered distribution $`u`, with $`R` of any prescribed order.
+* {forward}`TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`: interior regularity
+  on the Besov scale, for all $`1 \le p, q \le \infty`: if $`u \in B^r_{p,q}` and
+  $`\operatorname{Op}(c) u \in B^s_{p,q}`, then $`\psi u \in B^{s + m}_{p,q}`, by the Besov mapping
+  of symbols with uniform estimates ({name}`TemperedDistribution.MemBesov.quantizeTempered`). For an
+  elliptic scalar symbol and a scalar tempered distribution $`u`, the hypothesis $`u \in B^r_{p,q}`
+  can be dropped
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.EllipticRegularity.Besov")}`TauCeti.Symbol.IsEllipticAbove.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`).
+* {forward}`TauCeti.Symbol.memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeTempered`: interior
+  regularity on the little Besov spaces $`b^s_{p,\infty}`, the closures of the Schwartz functions in
+  $`B^s_{p,\infty}`: if $`u \in b^r_{p,\infty}` and $`\operatorname{Op}(c) u \in b^s_{p,\infty}`,
+  then $`\psi u \in b^{s + m}_{p,\infty}`, by the little Besov mapping
+  ({name}`TemperedDistribution.MemLittleBesov.quantizeTempered`). The a priori regularity of $`u` is
+  asked in a little space because the remainder $`\operatorname{Op}(R) u` gains orders but stays in
+  the closure of the Schwartz functions only if $`u` does.
+* {forward}`TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_smulLeftCLM`: the interior estimate
+  $`\|\psi u\|_{B^{s + m}_{p,q}} \le C (\|\operatorname{Op}(c) u\|_{B^s_{p,q}} + \|u\|_{B^r_{p,q}})`
+  for $`u \in B^r_{p,q}` with $`\operatorname{Op}(c) u \in B^s_{p,q}`, for all real $`r` and $`s`,
+  by the quantization on Besov spaces ({name}`TauCeti.Symbol.quantizeBesov`).
+* {forward}`TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeSobolev`: interior regularity of
+  systems on the Besov scale, for finite-dimensional complex inner product spaces $`V` and $`W` and
+  all $`1 \le p, q \le \infty`: if $`u \in H^r(\mathbb{R}^n; V)` and
+  $`\operatorname{Op}(c) u \in B^s_{p,q}`, then $`\psi u \in B^{s + m}_{p,q}`. It runs on the
+  parametrix identity on $`H^r`. The operator $`\operatorname{Op}(\psi b)` acts on the Besov scale
+  through its scalar entries ({name}`TauCeti.Symbol.memBesov_toDistr_quantizeSobolev`), and the
+  remainder $`R` is smoothing, so $`\operatorname{Op}(R)` maps $`H^r` into every Besov space
+  ({name}`TauCeti.Symbol.IsSmoothing.memBesov_toDistr_quantizeSobolev`).
+* {forward}`TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_quantizeSobolev`: the interior
+  estimate of systems on the Besov scale,
+  $`\|\psi w\|_{B^{s + m}_{p,q}} \le C (\|\operatorname{Op}(c) w\|_{B^s_{p,q}} + \|w\|_{B^r_{p,q}})`
+  for $`w \in H^t(\mathbb{R}^n; V)` with $`w \in B^r_{p,q}` and
+  $`\operatorname{Op}(c) w \in B^s_{p,q}`, with $`C` independent of the order $`t`. On the Besov
+  scale the operators $`\operatorname{Op}(\psi b)` and $`\operatorname{Op}(R)` act through the
+  scalar quantizations of their entries ({name}`TauCeti.Symbol.quantizeBesov`), and $`\psi w` is
+  reassembled from its coordinates.
+* {forward}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeTempered`: interior
+  regularity on $`H^{s,p}`, $`1 < p < \infty`, for scalar tempered distributions: if
+  $`u \in H^{r,p}` and $`\operatorname{Op}(c) u \in H^{s,p}`, then $`\psi u \in H^{s + m,p}`. It
+  rests on the $`H^{s,p}` mapping of $`\operatorname{Op}(a)` on tempered distributions
+  ({forward}`TemperedDistribution.MemSobolev.quantizeTempered`), read off from the operator
+  {name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`, which is $`\operatorname{Op}(a)` on
+  the tempered distributions of the elements of $`H^{s,p}`
+  ({forward}`TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace`).
+* {forward}`TauCeti.Symbol.postcomp_toDistr_quantizeUniformBesselPotentialSpace`: for a symbol $`a`
+  with values in continuous $`\mathbb{C}`-linear maps from $`V` to $`W` and compact spatial support,
+  the component $`\mathcal{l} \circ \operatorname{Op}(a) u` of its quantization on $`H^{s,p}`,
+  $`1 < p < \infty`, is the sum of the scalar quantizations of the entries
+  $`\mathcal{l} \circ a \circ e_j` applied to the coordinates of $`u`, the $`H^{s,p}` form of
+  {name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`. It rests on
+  {name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace_map`.
+* {forward}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev_of_one_lt` and
+  {forward}`TauCeti.Symbol.memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeSobolev`: interior
+  regularity of systems on $`H^{s,p}`, $`1 < p < \infty`, and on the little Besov spaces
+  $`b^s_{p,\infty}`, $`1 \le p \le \infty`: if $`u \in H^r(\mathbb{R}^n; V)` and
+  $`\operatorname{Op}(c) u` lies in $`H^{s,p}` (respectively $`b^s_{p,\infty}`), then so does
+  $`\psi u` at the order $`s + m`. As on the Besov scale, $`\operatorname{Op}(\psi b)` acts through
+  its scalar entries ({forward}`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_of_one_lt`,
+  {name}`TauCeti.Symbol.memLittleBesov_toDistr_quantizeSobolev`), and $`\operatorname{Op}(R) u` lies
+  in every space of either scale
+  ({name}`TauCeti.Symbol.IsSmoothing.memLittleBesov_toDistr_quantizeSobolev` for the little Besov
+  spaces). Since the a priori regularity is only $`u \in H^r`, no little Besov regularity of $`u` is
+  needed here.
 
 ## The local parametrix
 
-Let `q(x, ξ) = ψ(x) b(x, ξ)`. Each term of the formal composition `q # p` is `ψ` times the
-corresponding term of `b # a`
-(`TauCeti.Symbol.coefficient_sharpTerm_of_eq_smul_of_eventuallyEq`): the frequency derivatives of
-`q` carry the factor `ψ(x)`, and near the support of `ψ` the position derivatives of `p` are those
-of `a`. With the asymptotic expansion of the composition symbol, `q # p` therefore agrees with
-`ψ(x)` up to symbols of every order (`TauCeti.Symbol.isSmoothing_sharp_sub_ofSpatial`):
+Let $`q(x, \xi) = \psi(x) b(x, \xi)`. Each term of the formal composition $`q \# p` is $`\psi` times
+the corresponding term of $`b \# a`
+({name}`TauCeti.Symbol.coefficient_sharpTerm_of_eq_smul_of_eventuallyEq`): the frequency derivatives
+of $`q` carry the factor $`\psi(x)`, and near the support of $`\psi` the position derivatives of
+$`p` are those of $`a`. With the asymptotic expansion of the composition symbol, $`q \# p` therefore
+agrees with $`\psi(x)` up to symbols of every order
+({name}`TauCeti.Symbol.isSmoothing_sharp_sub_ofSpatial`):
 
-`q # p = ψ + R` with `R` smoothing.
+$`q \# p = \psi + R` with $`R` smoothing.
 
-On Bessel-potential spaces `Op(q # p) = Op(q) ∘ Op(p)` (`TauCeti.Symbol.quantizeSobolev_sharp`)
-and `Op(ψ)` is the multiplication by `ψ` (`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), so
+On Bessel-potential spaces
+$`\operatorname{Op}(q \# p) = \operatorname{Op}(q) \circ \operatorname{Op}(p)`
+({name}`TauCeti.Symbol.quantizeSobolev_sharp`) and $`\operatorname{Op}(\psi)` is the multiplication
+by $`\psi` ({name}`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`), so
 
-`ψ u = Op(q) (Op(p) u) - Op(R) u`.
+$`\psi u = \operatorname{Op}(q) (\operatorname{Op}(p) u) - \operatorname{Op}(R) u`.
 
-The operator `Op(q)` maps `H^s` to `H^{s + m}`, and `Op(R)` maps `H^r` to `H^{s + m}` since `R`
-has order `r - (s + m)`. Both statements follow, and the same identity on `H^{r,p}`
-(`TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_sharp`,
-`TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id`) gives the `Lᵖ`
-versions. On tempered distributions the identity follows from
-`TauCeti.Symbol.quantizeTempered_sharp` and `TauCeti.Symbol.quantizeTempered_ofSpatial_smul_id`.
+The operator $`\operatorname{Op}(q)` maps $`H^s` to $`H^{s + m}`, and $`\operatorname{Op}(R)` maps
+$`H^r` to $`H^{s + m}` since $`R` has order $`r - (s + m)`. Both statements follow, and the same
+identity on $`H^{r,p}` ({name}`TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_sharp`,
+{name}`TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id`) gives the
+$`L^p` versions. On tempered distributions the identity follows from
+{name}`TauCeti.Symbol.quantizeTempered_sharp` and
+{name}`TauCeti.Symbol.quantizeTempered_ofSpatial_smul_id`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
-  Lecture I, (4.6)–(4.11), and Lecture II, (3.1)–(3.8) (the `Lᵖ` estimates by the same parametrix
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
+  Lecture I, (4.6)–(4.11), and Lecture II, (3.1)–(3.8) (the $`L^p` estimates by the same parametrix
   argument); Lecture I, (3.32)–(3.34) (pseudodifferential operators on the Zygmund spaces, for the
   Besov version).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -167,8 +185,9 @@ section NormBound
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- The norm bound behind both interior estimates: `‖Q x - T y‖ ≤ max ‖Q‖ ‖T‖ (‖x‖ + ‖y‖)`, with
-`Q x` and `T y` moved to a common Bessel-potential space `H^{s,p}`. -/
+/-- The norm bound behind both interior estimates:
+$`\|Q x - T y\| \le \max \|Q\| \|T\| (\|x\| + \|y\|)`, with {lean}`Q x` and {lean}`T y` moved to a
+common Bessel-potential space $`H^{s,p}`. -/
 private theorem norm_copy_sub_copy_le [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E] [SeminormedAddCommGroup F]
     [NormedSpace ℂ F] {s t t' : ℝ} (Q : E →L[ℂ] H^{t, p}(CoordinateSpace n, V))
@@ -192,9 +211,9 @@ section Remainder
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- The remainder of the local parametrix behind every interior regularity statement: `ψ b # c - ψ`
-is smoothing, so for every order `μ` its coefficient is that of a smoothing symbol `R` of order
-`μ`, which has compact spatial support. -/
+/-- The remainder of the local parametrix behind every interior regularity statement:
+$`\psi b \# c - \psi` is smoothing, so for every order {lean}`μ` its coefficient is that of a
+smoothing symbol $`R` of order {lean}`μ`, which has compact spatial support. -/
 private theorem exists_coefficient_eq_sharp_sub_ofSpatial {a : Symbol n V W m}
     {b : Symbol n W V (-m)} {ψ : 𝓢(CoordinateSpace n, ℂ)} {c : Symbol n V W m}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -226,8 +245,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
 variable {a : Symbol n V W m} {b : Symbol n W V (-m)} {ψ : 𝓢(CoordinateSpace n, ℂ)}
   {p : Symbol n V W m}
 
-/-- The parametrix identity `ψ u = Op(ψ b) (Op(p) u) - Op(R) u` on `H^r`, with a smoothing symbol
-`R`, of which `Op(R)` is taken at the order `μ`. -/
+/-- The parametrix identity
+$`\psi u = \operatorname{Op}(\psi b) (\operatorname{Op}(p) u) - \operatorname{Op}(R) u` on $`H^r`,
+with a smoothing symbol $`R`, of which $`\operatorname{Op}(R)` is taken at the order {lean}`μ`. -/
 private theorem exists_toDistr_quantizeSobolev_localize
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -262,10 +282,11 @@ private theorem exists_toDistr_quantizeSobolev_localize
     ← hcomp]
   abel
 
-/-- **Interior elliptic regularity.** Let `b` be a formal left parametrix of the symbol `a` of
-order `m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and `p`
-a symbol with compact spatial support which agrees with `a` at all positions near the support of
-`ψ`. If `u ∈ H^r` and `Op(p) u ∈ H^s`, then `ψ u ∈ H^{s + m}`. -/
+/-- *Interior elliptic regularity.* Let {lean}`b` be a formal left parametrix of the symbol
+{lean}`a` of order {lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a
+compactly supported Schwartz function, and {lean}`p` a symbol with compact spatial support which
+agrees with {lean}`a` at all positions near the support of {lean}`ψ`. If $`u \in H^r` and
+$`\operatorname{Op}(p) u \in H^s`, then $`\psi u \in H^{s + m}`. -/
 theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -281,17 +302,18 @@ theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev
   exact (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring)).sub
     (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring))
 
-/-- **Interior elliptic estimate.** Let `b` be a formal left parametrix of the symbol `a` of order
-`m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and `p` a
-symbol with compact spatial support which agrees with `a` at all positions near the support of
-`ψ`. For all real `r` and `s` there is a constant `C` with
+/-- *Interior elliptic estimate.* Let {lean}`b` be a formal left parametrix of the symbol {lean}`a`
+of order {lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly
+supported Schwartz function, and {lean}`p` a symbol with compact spatial support which agrees with
+{lean}`a` at all positions near the support of {lean}`ψ`. For all real {lean}`r` and {lean}`s` there
+is a constant $`C` with
 
-`‖ψ u‖_{H^{s + m}} ≤ C (‖Op(p) u‖_{H^s} + ‖u‖_{H^r})`
+$`\|\psi u\|_{H^{s + m}} \le C (\|\operatorname{Op}(p) u\|_{H^s} + \|u\|_{H^r})`
 
-for every `u ∈ H^r` with `Op(p) u ∈ H^s`. Here `f` and `v` are elements of `H^s` and `H^{s + m}`
-with the tempered distributions `Op(p) u` and `ψ u`; the latter exists by
-`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`. The order `r` is
-arbitrary: `u` need not lie in `H^{s + m}`. -/
+for every $`u \in H^r` with $`\operatorname{Op}(p) u \in H^s`. Here $`f` and $`v` are elements of
+$`H^s` and $`H^{s + m}` with the tempered distributions $`\operatorname{Op}(p) u` and $`\psi u`; the
+latter exists by {name}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`. The
+order {lean}`r` is arbitrary: $`u` need not lie in $`H^{s + m}`. -/
 theorem exists_norm_sobolev_le_of_toDistr_eq_smulLeftCLM
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -328,13 +350,15 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   {ψ : 𝓢(CoordinateSpace n, ℂ)} {φ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞}
   [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Interior elliptic regularity of systems on Besov spaces.** Let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m` with values
-in `V →L[ℂ] W`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and
-`c` a symbol with compact spatial support which agrees with `a` at all positions near the support
-of `ψ`. If `u ∈ H^r(ℝⁿ; V)` and `Op(c) u ∈ B^s_{p,q}`, then `ψ u ∈ B^{s + m}_{p,q}`, for all
-`1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is regularity on the Hölder–Zygmund scale `𝒞^s`. The order
-`r` is arbitrary, and `u` is not assumed to lie in any Besov space. -/
+/-- *Interior elliptic regularity of systems on Besov spaces.* Let {lean}`V` and {lean}`W` be
+finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol {lean}`a` of order
+{lean}`m` with values in {lean}`V →L[ℂ] W`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let
+{lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol with compact spatial
+support which agrees with {lean}`a` at all positions near the support of {lean}`ψ`. If
+$`u \in H^r(\mathbb{R}^n; V)` and $`\operatorname{Op}(c) u \in B^s_{p,q}`, then
+$`\psi u \in B^{s + m}_{p,q}`, for all $`1 \le p, q \le \infty`. For $`p = q = \infty` this is
+regularity on the Hölder–Zygmund scale $`\mathcal{C}^s`. The order {lean}`r` is arbitrary, and
+{lean}`u` is not assumed to lie in any Besov space. -/
 theorem memBesov_smulLeftCLM_of_memBesov_quantizeSobolev
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -351,19 +375,22 @@ theorem memBesov_smulLeftCLM_of_memBesov_quantizeSobolev
   simpa only [sub_neg_eq_add] using
     memBesov_toDistr_quantizeSobolev (hasCompactSpatialSupport_smulLeft (ψ.smooth ⊤) hψ b) hu
 
-/-- **Interior elliptic estimate for systems on Besov spaces.** Let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m` with values
-in `V →L[ℂ] W`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and
-`c` a symbol with compact spatial support which agrees with `a` at all positions near the support
-of `ψ`. For all real `r` and `s` and all `1 ≤ p, q ≤ ∞` there is a constant `C` with
+/-- *Interior elliptic estimate for systems on Besov spaces.* Let {lean}`V` and {lean}`W` be
+finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol {lean}`a` of order
+{lean}`m` with values in {lean}`V →L[ℂ] W`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let
+{lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol with compact spatial
+support which agrees with {lean}`a` at all positions near the support of {lean}`ψ`. For all real
+{lean}`r` and {lean}`s` and all $`1 \le p, q \le \infty` there is a constant $`C` with
 
-`‖ψ w‖_{B^{s + m}_{p,q}} ≤ C (‖Op(c) w‖_{B^s_{p,q}} + ‖w‖_{B^r_{p,q}})`
+$`\|\psi w\|_{B^{s + m}_{p,q}} \le C (\|\operatorname{Op}(c) w\|_{B^s_{p,q}} + \|w\|_{B^r_{p,q}})`
 
-for every `w ∈ H^t(ℝⁿ; V)`, of any order `t`, with `w ∈ B^r_{p,q}` and `Op(c) w ∈ B^s_{p,q}`.
-Here `u`, `f` and `v` are the elements of `B^r_{p,q}`, `B^s_{p,q}` and `B^{s + m}_{p,q}` with the
-tempered distributions `w`, `Op(c) w` and `ψ w`; the last exists by
-`TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeSobolev`. The constant does not depend on
-`t`. For `p = q = ∞` this is the estimate on the Hölder–Zygmund scale `𝒞^s`. -/
+for every $`w \in H^t(\mathbb{R}^n; V)`, of any order $`t`, with $`w \in B^r_{p,q}` and
+$`\operatorname{Op}(c) w \in B^s_{p,q}`. Here $`u`, $`f` and $`v` are the elements of $`B^r_{p,q}`,
+$`B^s_{p,q}` and $`B^{s + m}_{p,q}` with the tempered distributions $`w`, $`\operatorname{Op}(c) w`
+and $`\psi w`; the last exists by
+{name}`TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeSobolev`. The constant does not
+depend on $`t`. For $`p = q = \infty` this is the estimate on the Hölder–Zygmund scale
+$`\mathcal{C}^s`. -/
 theorem exists_norm_besov_le_of_toDistr_eq_quantizeSobolev
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -416,7 +443,7 @@ theorem exists_norm_besov_le_of_toDistr_eq_quantizeSobolev
 
 end SystemBesov
 
-/-! ### Interior regularity on `H^{s,p}` -/
+/-! ### Interior regularity on $`H^{s,p}` -/
 
 section BesselPotentialSpace
 
@@ -425,8 +452,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensi
   [CompleteSpace W] {a : Symbol n V W m} {b : Symbol n W V (-m)} {ψ : 𝓢(CoordinateSpace n, ℂ)}
   {c : Symbol n V W m} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The parametrix identity `ψ u = Op(ψ b) (Op(c) u) - Op(R) u` on `H^{r,p}`, with a symbol `R`
-of every order, of which `Op(R)` is taken at the order `μ`. -/
+/-- The parametrix identity
+$`\psi u = \operatorname{Op}(\psi b) (\operatorname{Op}(c) u) - \operatorname{Op}(R) u` on
+$`H^{r,p}`, with a symbol $`R` of every order, of which $`\operatorname{Op}(R)` is taken at the
+order {lean}`μ`. -/
 private theorem exists_toDistr_quantizeUniformBesselPotentialSpace_localize
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -464,12 +493,14 @@ private theorem exists_toDistr_quantizeUniformBesselPotentialSpace_localize
       toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id ψ hψs r hp hp_top]
   rw [hRu, sub_sub_cancel]
 
-/-- **Interior elliptic regularity on `H^{s,p}`.** Let `1 < p < ∞`, let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m`,
-`1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and `c` a symbol with
-compact spatial support which agrees with `a` at all positions near the support of `ψ`. If
-`u ∈ H^{r,p}` and `Op(c) u ∈ H^{s,p}`, then `ψ u ∈ H^{s + m,p}`. Every symbol elliptic above some
-radius has such a parametrix (`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`). -/
+/-- *Interior elliptic regularity on $`H^{s,p}`.* Let $`1 < p < \infty`, let {lean}`V` and {lean}`W`
+be finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol {lean}`a` of order
+{lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly
+supported Schwartz function, and {lean}`c` a symbol with compact spatial support which agrees with
+{lean}`a` at all positions near the support of {lean}`ψ`. If $`u \in H^{r,p}` and
+$`\operatorname{Op}(c) u \in H^{s,p}`, then $`\psi u \in H^{s + m,p}`. Every symbol elliptic above
+some radius has such a parametrix
+({name}`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`). -/
 theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -486,11 +517,12 @@ theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace
   exact (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring)).sub
     (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring))
 
-/-- **Interior elliptic regularity on `H^{s,p}` for elliptic symbols.** Let `1 < p < ∞`, let `V`
-and `W` be finite-dimensional, let `a` be a symbol of order `m` elliptic above some radius, let `ψ`
-be a compactly supported Schwartz function, and `c` a symbol with compact spatial support which
-agrees with `a` at all positions near the support of `ψ`. If `u ∈ H^{r,p}` and
-`Op(c) u ∈ H^{s,p}`, then `ψ u ∈ H^{s + m,p}`. -/
+/-- *Interior elliptic regularity on $`H^{s,p}` for elliptic symbols.* Let $`1 < p < \infty`, let
+{lean}`V` and {lean}`W` be finite-dimensional, let {lean}`a` be a symbol of order {lean}`m` elliptic
+above some radius, let {lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol
+with compact spatial support which agrees with {lean}`a` at all positions near the support of
+{lean}`ψ`. If $`u \in H^{r,p}` and $`\operatorname{Op}(c) u \in H^{s,p}`, then
+$`\psi u \in H^{s + m,p}`. -/
 theorem IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace
     {R : ℝ} (ha : a.IsEllipticAbove R) (hψ : HasCompactSupport ψ)
     (hc : c.HasCompactSpatialSupport)
@@ -502,18 +534,20 @@ theorem IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBess
   Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace hab hψ hc hca hp
     hp_top u hu
 
-/-- **Interior elliptic estimate on `H^{s,p}`.** Let `1 < p < ∞`, let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m`,
-`1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and `c` a symbol with
-compact spatial support which agrees with `a` at all positions near the support of `ψ`. For all
-real `r` and `s` there is a constant `C` with
+/-- *Interior elliptic estimate on $`H^{s,p}`.* Let $`1 < p < \infty`, let {lean}`V` and {lean}`W`
+be finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol {lean}`a` of order
+{lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly
+supported Schwartz function, and {lean}`c` a symbol with compact spatial support which agrees with
+{lean}`a` at all positions near the support of {lean}`ψ`. For all real {lean}`r` and {lean}`s` there
+is a constant $`C` with
 
-`‖ψ u‖_{H^{s + m,p}} ≤ C (‖Op(c) u‖_{H^{s,p}} + ‖u‖_{H^{r,p}})`
+$`\|\psi u\|_{H^{s + m,p}} \le C (\|\operatorname{Op}(c) u\|_{H^{s,p}} + \|u\|_{H^{r,p}})`
 
-for every `u ∈ H^{r,p}` with `Op(c) u ∈ H^{s,p}`. Here `f` and `v` are elements of `H^{s,p}` and
-`H^{s + m,p}` with the tempered distributions `Op(c) u` and `ψ u`; the latter exists by
-`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`. The
-order `r` is arbitrary: `u` need not lie in `H^{s + m,p}`. -/
+for every $`u \in H^{r,p}` with $`\operatorname{Op}(c) u \in H^{s,p}`. Here $`f` and $`v` are
+elements of $`H^{s,p}` and $`H^{s + m,p}` with the tempered distributions $`\operatorname{Op}(c) u`
+and $`\psi u`; the latter exists by
+{name}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`. The
+order {lean}`r` is arbitrary: $`u` need not lie in $`H^{s + m,p}`. -/
 theorem exists_norm_le_of_toDistr_eq_smulLeftCLM
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -539,13 +573,14 @@ theorem exists_norm_le_of_toDistr_eq_smulLeftCLM
       hq.toDistr_quantizeUniformBesselPotentialSpace_congr hq rfl hp hp_top hf]
   exact hXY ▸ norm_copy_sub_copy_le Q T _ _ _ _
 
-/-- **Interior elliptic estimate on `H^{s,p}` for elliptic symbols.** Let `1 < p < ∞`, let `V` and
-`W` be finite-dimensional, let `a` be a symbol of order `m` elliptic above some radius, let `ψ` be a
-compactly supported Schwartz function, and `c` a symbol with compact spatial support which agrees
-with `a` at all positions near the support of `ψ`. For all real `r` and `s` there is a constant `C`
-with `‖ψ u‖_{H^{s + m,p}} ≤ C (‖Op(c) u‖_{H^{s,p}} + ‖u‖_{H^{r,p}})` for every `u ∈ H^{r,p}` with
-`Op(c) u ∈ H^{s,p}`, where `f` and `v` are as in
-`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`. -/
+/-- *Interior elliptic estimate on $`H^{s,p}` for elliptic symbols.* Let $`1 < p < \infty`, let
+{lean}`V` and {lean}`W` be finite-dimensional, let {lean}`a` be a symbol of order {lean}`m` elliptic
+above some radius, let {lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol
+with compact spatial support which agrees with {lean}`a` at all positions near the support of
+{lean}`ψ`. For all real {lean}`r` and {lean}`s` there is a constant $`C` with
+$`\|\psi u\|_{H^{s + m,p}} \le C (\|\operatorname{Op}(c) u\|_{H^{s,p}} + \|u\|_{H^{r,p}})` for every
+$`u \in H^{r,p}` with $`\operatorname{Op}(c) u \in H^{s,p}`, where $`f` and $`v` are as in
+{name}`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`. -/
 theorem IsEllipticAbove.exists_norm_le_of_toDistr_eq_smulLeftCLM
     {R : ℝ} (ha : a.IsEllipticAbove R) (hψ : HasCompactSupport ψ)
     (hc : c.HasCompactSpatialSupport)
@@ -568,15 +603,16 @@ section Tempered
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {a : Symbol n ℂ ℂ m}
   {b : Symbol n ℂ ℂ (-m)} {ψ : 𝓢(CoordinateSpace n, ℂ)} {c : Symbol n ℂ ℂ m}
 
-/-- **The local parametrix identity on tempered distributions.** Let `b` be a formal left
-parametrix of the scalar symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly
-supported Schwartz function, and `c` a symbol with compact spatial support which agrees with `a` at
-all positions near the support of `ψ`. For every order `μ` there is a symbol `R` of order `μ` with
-compact spatial support such that
+/-- *The local parametrix identity on tempered distributions.* Let {lean}`b` be a formal left
+parametrix of the scalar symbol {lean}`a` of order {lean}`m`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly supported Schwartz
+function, and {lean}`c` a symbol with compact spatial support which agrees with {lean}`a` at all
+positions near the support of {lean}`ψ`. For every order {lean}`μ` there is a symbol $`R` of order
+{lean}`μ` with compact spatial support such that
 
-`ψ u = Op(ψ b) (Op(c) u) - Op(R) u`
+$`\psi u = \operatorname{Op}(\psi b) (\operatorname{Op}(c) u) - \operatorname{Op}(R) u`
 
-for every tempered distribution `u`. -/
+for every tempered distribution $`u`. -/
 theorem exists_smulLeftCLM_eq_quantizeTempered_sub_quantizeTempered
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ ℂ))) (b.sharpTerm a))
@@ -611,13 +647,15 @@ theorem exists_smulLeftCLM_eq_quantizeTempered_sub_quantizeTempered
 
 variable {φ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Interior elliptic regularity on Besov spaces.** Let `b` be a formal left parametrix of the
-scalar symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz
-function, and `c` a symbol with compact spatial support which agrees with `a` at all positions near
-the support of `ψ`. If the tempered distribution `u` lies in `B^r_{p,q}` and `Op(c) u` lies in
-`B^s_{p,q}`, then `ψ u ∈ B^{s + m}_{p,q}`. For a scalar symbol `a` elliptic above some radius
-and a scalar tempered distribution `u`, the hypothesis `u ∈ B^r_{p,q}` can be dropped
-(`TauCeti.Symbol.IsEllipticAbove.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`). -/
+/-- *Interior elliptic regularity on Besov spaces.* Let {lean}`b` be a formal left parametrix of the
+scalar symbol {lean}`a` of order {lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let
+{lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol with compact spatial
+support which agrees with {lean}`a` at all positions near the support of {lean}`ψ`. If the tempered
+distribution {lean}`u` lies in $`B^r_{p,q}` and $`\operatorname{Op}(c) u` lies in $`B^s_{p,q}`, then
+$`\psi u \in B^{s + m}_{p,q}`. For a scalar symbol {lean}`a` elliptic above some radius and a scalar
+tempered distribution {lean}`u`, the hypothesis $`u \in B^r_{p,q}` can be dropped
+({name (scope := "TauCeti.Analysis.Pseudodifferential.EllipticRegularity.Besov")}`TauCeti.Symbol.IsEllipticAbove.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`).
+-/
 theorem memBesov_smulLeftCLM_of_memBesov_quantizeTempered [CompleteSpace F]
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ ℂ))) (b.sharpTerm a))
@@ -635,11 +673,13 @@ theorem memBesov_smulLeftCLM_of_memBesov_quantizeTempered [CompleteSpace F]
   rw [sub_sub_cancel] at h₂
   exact hψu u ▸ h₁.sub h₂
 
-/-- **Interior elliptic regularity on little Besov spaces.** Let `b` be a formal left parametrix
-of the scalar symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported
-Schwartz function, and `c` a symbol with compact spatial support which agrees with `a` at all
-positions near the support of `ψ`. If the tempered distribution `u` lies in `b^r_{p,∞}` and
-`Op(c) u` lies in `b^s_{p,∞}`, then `ψ u ∈ b^{s + m}_{p,∞}`. -/
+/-- *Interior elliptic regularity on little Besov spaces.* Let {lean}`b` be a formal left parametrix
+of the scalar symbol {lean}`a` of order {lean}`m`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly supported Schwartz
+function, and {lean}`c` a symbol with compact spatial support which agrees with {lean}`a` at all
+positions near the support of {lean}`ψ`. If the tempered distribution {lean}`u` lies in
+$`b^r_{p,\infty}` and $`\operatorname{Op}(c) u` lies in $`b^s_{p,\infty}`, then
+$`\psi u \in b^{s + m}_{p,\infty}`. -/
 theorem memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeTempered [CompleteSpace F]
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ ℂ))) (b.sharpTerm a))
@@ -657,18 +697,20 @@ theorem memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeTempered [CompleteS
   rw [sub_sub_cancel] at h₂
   exact hψu u ▸ h₁.sub h₂
 
-/-- **Interior elliptic estimate on Besov spaces.** Let `b` be a formal left parametrix of the
-scalar symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz
-function, and `c` a symbol with compact spatial support which agrees with `a` at all positions near
-the support of `ψ`. For all real `r` and `s` there is a constant `C` with
+/-- *Interior elliptic estimate on Besov spaces.* Let {lean}`b` be a formal left parametrix of the
+scalar symbol {lean}`a` of order {lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let
+{lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol with compact spatial
+support which agrees with {lean}`a` at all positions near the support of {lean}`ψ`. For all real
+{lean}`r` and {lean}`s` there is a constant $`C` with
 
-`‖ψ u‖_{B^{s + m}_{p,q}} ≤ C (‖Op(c) u‖_{B^s_{p,q}} + ‖u‖_{B^r_{p,q}})`
+$`\|\psi u\|_{B^{s + m}_{p,q}} \le C (\|\operatorname{Op}(c) u\|_{B^s_{p,q}} + \|u\|_{B^r_{p,q}})`
 
-for every `u ∈ B^r_{p,q}` with `Op(c) u ∈ B^s_{p,q}`. Here `f` and `v` are elements of
-`B^s_{p,q}` and `B^{s + m}_{p,q}` with the tempered distributions `Op(c) u` and `ψ u`; the latter
-exists by `TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`. The order `r` is
-arbitrary: `u` need not lie in `B^{s + m}_{p,q}`. This is the Besov counterpart of the estimate on
-`H^{s,p}`, `TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`. -/
+for every $`u \in B^r_{p,q}` with $`\operatorname{Op}(c) u \in B^s_{p,q}`. Here $`f` and $`v` are
+elements of $`B^s_{p,q}` and $`B^{s + m}_{p,q}` with the tempered distributions
+$`\operatorname{Op}(c) u` and $`\psi u`; the latter exists by
+{name}`TauCeti.Symbol.memBesov_smulLeftCLM_of_memBesov_quantizeTempered`. The order {lean}`r` is
+arbitrary: $`u` need not lie in $`B^{s + m}_{p,q}`. This is the Besov counterpart of the estimate on
+$`H^{s,p}`, {name}`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`. -/
 theorem exists_norm_besov_le_of_toDistr_eq_smulLeftCLM [CompleteSpace F]
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ ℂ))) (b.sharpTerm a))
@@ -696,11 +738,13 @@ theorem exists_norm_besov_le_of_toDistr_eq_smulLeftCLM [CompleteSpace F]
       gcongr
       exacts [le_max_left _ _, le_max_right _ _]
 
-/-- **`Op(a)` on `H^{s,p}` is `Op(a)` on tempered distributions.** Let `p < ∞`, and let the scalar
-symbol `a` have the extension property on `H^{·,p}`, for instance because it has compact spatial
-support and `1 < p` (`TauCeti.Symbol.HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`).
-Then the operator `Op(a) : H^{s,p} → H^{s - m,p}` sends every `u ∈ H^{s,p}` to `Op(a)` of its
-tempered distribution. For `p = 2` this is `TauCeti.Symbol.toDistr_eq_quantizeTempered`. -/
+/-- *$`\operatorname{Op}(a)` on $`H^{s,p}` is $`\operatorname{Op}(a)` on tempered distributions.*
+Let $`p < \infty`, and let the scalar symbol {lean}`a` have the extension property on
+$`H^{\cdot,p}`, for instance because it has compact spatial support and $`1 < p`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`). Then the
+operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` sends every $`u \in H^{s,p}` to
+$`\operatorname{Op}(a)` of its tempered distribution. For $`p = 2` this is
+{name}`TauCeti.Symbol.toDistr_eq_quantizeTempered`. -/
 theorem HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace
     {a : Symbol n ℂ ℂ m} {ha : a.IsUniform} (h : a.HasBesselPotentialSpaceExtension ha p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ} (u : H^{s, p}(CoordinateSpace n, ℂ)) :
@@ -711,10 +755,10 @@ theorem HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialS
       simp [BesselPotentialSpace.toDistrCLM_apply, SchwartzMap.toDistr_toBesselPotentialSpaceCLM]]
   simp [BesselPotentialSpace.toDistrCLM_apply]
 
-/-- **Pseudodifferential operators preserve `H^{s,p}` regularity up to their order.** Let
-`p < ∞`, and let the scalar symbol `a` of order `m` have the extension property on `H^{·,p}`, for
-instance because it has compact spatial support and `1 < p`. If the tempered distribution `u`
-lies in `H^{s,p}`, then `Op(a) u` lies in `H^{s - m,p}`. -/
+/-- *Pseudodifferential operators preserve $`H^{s,p}` regularity up to their order.* Let
+$`p < \infty`, and let the scalar symbol {lean}`a` of order {lean}`m` have the extension property on
+$`H^{\cdot,p}`, for instance because it has compact spatial support and $`1 < p`. If the tempered
+distribution {lean}`u` lies in $`H^{s,p}`, then $`\operatorname{Op}(a) u` lies in $`H^{s - m,p}`. -/
 theorem _root_.TemperedDistribution.MemSobolev.quantizeTempered {s : ℝ}
     {u : 𝓢'(CoordinateSpace n, ℂ)} (hu : u.MemSobolev s p) {a : Symbol n ℂ ℂ m}
     {ha : a.IsUniform} (h : a.HasBesselPotentialSpaceExtension ha p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -723,13 +767,14 @@ theorem _root_.TemperedDistribution.MemSobolev.quantizeTempered {s : ℝ}
     ← h.toDistr_quantizeUniformBesselPotentialSpace hp_top]
   exact BesselPotentialSpace.memSobolev_toDistr _
 
-/-- **Interior elliptic regularity on `H^{s,p}`, on tempered distributions.** Let `1 < p < ∞`, let
-`b` be a formal left parametrix of the scalar symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`,
-let `ψ` be a compactly supported Schwartz function, and `c` a symbol with compact spatial support
-which agrees with `a` at all positions near the support of `ψ`. If the tempered distribution `u`
-lies in `H^{r,p}` and `Op(c) u` lies in `H^{s,p}`, then `ψ u ∈ H^{s + m,p}`. This is the form of
-`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace` for the
-action of `Op(c)` on tempered distributions. -/
+/-- *Interior elliptic regularity on $`H^{s,p}`, on tempered distributions.* Let $`1 < p < \infty`,
+let {lean}`b` be a formal left parametrix of the scalar symbol {lean}`a` of order {lean}`m`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly supported Schwartz
+function, and {lean}`c` a symbol with compact spatial support which agrees with {lean}`a` at all
+positions near the support of {lean}`ψ`. If the tempered distribution {lean}`u` lies in $`H^{r,p}`
+and $`\operatorname{Op}(c) u` lies in $`H^{s,p}`, then $`\psi u \in H^{s + m,p}`. This is the form
+of {name}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`
+for the action of $`\operatorname{Op}(c)` on tempered distributions. -/
 theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeTempered
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ ℂ))) (b.sharpTerm a))
@@ -750,7 +795,7 @@ theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeTempered
 
 end Tempered
 
-/-! ### Matrix-valued symbols on `H^{s,p}` -/
+/-! ### Matrix-valued symbols on $`H^{s,p}` -/
 
 section MatrixBesselPotential
 
@@ -758,11 +803,12 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W] {a : Symbol n V W m} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Components of a matrix-valued quantization on `H^{s,p}`.** Let `1 < p < ∞`. For a functional
-`ℓ` on `W` and a basis `(e_j)` of `V` with dual basis `(c_j)`, the component `ℓ ∘ Op(a) u` of the
-quantization on `H^{s,p}` of a symbol `a` with compact spatial support is the sum over `j` of the
-scalar quantizations of the entries `ℓ ∘ a ∘ e_j`, applied to the coordinates `c_j u`. This is the
-`H^{s,p}` form of `TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`. -/
+/-- *Components of a matrix-valued quantization on $`H^{s,p}`.* Let $`1 < p < \infty`. For a
+functional {lean}`ℓ` on {lean}`W` and a basis $`(e_j)` of {lean}`V` with dual basis $`(c_j)`, the
+component $`\mathcal{l} \circ \operatorname{Op}(a) u` of the quantization on $`H^{s,p}` of a symbol
+{lean}`a` with compact spatial support is the sum over $`j` of the scalar quantizations of the
+entries $`\mathcal{l} \circ a \circ e_j`, applied to the coordinates $`c_j u`. This is the
+$`H^{s,p}` form of {name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`. -/
 theorem postcomp_toDistr_quantizeUniformBesselPotentialSpace (ha : a.HasCompactSpatialSupport)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ V)
     (ℓ : W →L[ℂ] ℂ) {s : ℝ}
@@ -793,7 +839,7 @@ theorem postcomp_toDistr_quantizeUniformBesselPotentialSpace (ha : a.HasCompactS
 
 end MatrixBesselPotential
 
-/-! ### Interior regularity of systems on `H^{s,p}` and little Besov spaces -/
+/-! ### Interior regularity of systems on $`H^{s,p}` and little Besov spaces -/
 
 section SystemTempered
 
@@ -802,12 +848,13 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   [FiniteDimensional ℂ W] {a c : Symbol n V W m} {b : Symbol n W V (-m)}
   {ψ : 𝓢(CoordinateSpace n, ℂ)} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Matrix-valued symbols on `H^{s,p}`.** Let `1 < p < ∞` and let `a` be a symbol of order `m`
-with values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, with
-compact spatial support. If `u ∈ H^t(ℝⁿ; V)` lies in `H^{s,p}`, then `Op(a) u ∈ H^{s - m,p}`,
-whatever the order `t` at which `Op(a)` is applied: each entry of the matrix of scalar operators
-(`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`) does so
-(`TemperedDistribution.MemSobolev.quantizeTempered`). -/
+/-- *Matrix-valued symbols on $`H^{s,p}`.* Let $`1 < p < \infty` and let {lean}`a` be a symbol of
+order {lean}`m` with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product
+spaces {lean}`V` and {lean}`W`, with compact spatial support. If $`u \in H^t(\mathbb{R}^n; V)` lies
+in $`H^{s,p}`, then $`\operatorname{Op}(a) u \in H^{s - m,p}`, whatever the order {lean}`t` at which
+$`\operatorname{Op}(a)` is applied: each entry of the matrix of scalar operators
+({name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`) does so
+({name}`TemperedDistribution.MemSobolev.quantizeTempered`). -/
 theorem memSobolev_toDistr_quantizeSobolev_of_one_lt (ha : a.HasCompactSpatialSupport) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {s t : ℝ} {u : H^{t}(CoordinateSpace n, V)}
     (hu : u.toDistr.MemSobolev s p) :
@@ -817,12 +864,14 @@ theorem memSobolev_toDistr_quantizeSobolev_of_one_lt (ha : a.HasCompactSpatialSu
   exact MemSobolev.sum fun j _ ↦ (hu.postcomp _).quantizeTempered
     ((ha.map _).hasBesselPotentialSpaceExtension hp hp_top) hp_top
 
-/-- **Interior elliptic regularity of systems on `H^{s,p}`.** Let `1 < p < ∞`, let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m` with values
-in `V →L[ℂ] W`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and
-`c` a symbol with compact spatial support which agrees with `a` at all positions near the support
-of `ψ`. If `u ∈ H^r(ℝⁿ; V)` and `Op(c) u ∈ H^{s,p}`, then `ψ u ∈ H^{s + m,p}`. The order `r` is
-arbitrary, and `u` is not assumed to lie in any `H^{σ,p}`. -/
+/-- *Interior elliptic regularity of systems on $`H^{s,p}`.* Let $`1 < p < \infty`, let {lean}`V`
+and {lean}`W` be finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol
+{lean}`a` of order {lean}`m` with values in {lean}`V →L[ℂ] W`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let {lean}`ψ` be a compactly supported Schwartz
+function, and {lean}`c` a symbol with compact spatial support which agrees with {lean}`a` at all
+positions near the support of {lean}`ψ`. If $`u \in H^r(\mathbb{R}^n; V)` and
+$`\operatorname{Op}(c) u \in H^{s,p}`, then $`\psi u \in H^{s + m,p}`. The order {lean}`r` is
+arbitrary, and {lean}`u` is not assumed to lie in any $`H^{\sigma,p}`. -/
 theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev_of_one_lt
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -839,13 +888,14 @@ theorem memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev_of_one_lt
   simpa only [sub_neg_eq_add] using memSobolev_toDistr_quantizeSobolev_of_one_lt
     (hasCompactSpatialSupport_smulLeft (ψ.smooth ⊤) hψ b) hp hp_top hu
 
-/-- **Interior elliptic regularity of systems on little Besov spaces.** Let `V` and `W` be
-finite-dimensional, let `b` be a formal left parametrix of the symbol `a` of order `m` with values
-in `V →L[ℂ] W`, `1 ∼ ∑ₖ sharpTerm b a k`, let `ψ` be a compactly supported Schwartz function, and
-`c` a symbol with compact spatial support which agrees with `a` at all positions near the support
-of `ψ`. If `u ∈ H^r(ℝⁿ; V)` and `Op(c) u ∈ b^s_{p,∞}`, then `ψ u ∈ b^{s + m}_{p,∞}`, for every
-`1 ≤ p ≤ ∞`. The order `r` is arbitrary, and `u` is not assumed to lie in any little Besov
-space. -/
+/-- *Interior elliptic regularity of systems on little Besov spaces.* Let {lean}`V` and {lean}`W` be
+finite-dimensional, let {lean}`b` be a formal left parametrix of the symbol {lean}`a` of order
+{lean}`m` with values in {lean}`V →L[ℂ] W`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, let
+{lean}`ψ` be a compactly supported Schwartz function, and {lean}`c` a symbol with compact spatial
+support which agrees with {lean}`a` at all positions near the support of {lean}`ψ`. If
+$`u \in H^r(\mathbb{R}^n; V)` and $`\operatorname{Op}(c) u \in b^s_{p,\infty}`, then
+$`\psi u \in b^{s + m}_{p,\infty}`, for every $`1 \le p \le \infty`. The order {lean}`r` is
+arbitrary, and {lean}`u` is not assumed to lie in any little Besov space. -/
 theorem memLittleBesov_smulLeftCLM_of_memLittleBesov_quantizeSobolev
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))

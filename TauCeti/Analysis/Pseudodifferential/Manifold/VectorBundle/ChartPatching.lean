@@ -7,77 +7,88 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ChartPatching
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching chart estimates for pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
-with model fibres `V` (finite-dimensional) and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
-A smooth section `u` of `E` is read in a chart `e'` of the maximal atlas, a trivialization `t` of
-`E` and a cutoff `ψ` in the chart target through its frame coefficients: for a basis `(b_k)` of
-`V` with coordinate functionals `b_k*`, these are the Schwartz functions
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector bundles
+over $`M` with model fibres $`V` (finite-dimensional) and $`W`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). A smooth section $`u` of $`E` is read
+in a chart $`e'` of the maximal atlas, a trivialization $`t` of $`E` and a cutoff $`\psi` in the
+chart target through its frame coefficients: for a basis $`(b_k)` of $`V` with coordinate
+functionals $`b_k^*`, these are the Schwartz functions
 
-`ψ · (ρ b_k*(t u) ∘ e'⁻¹)`
+$`\psi \cdot (\rho(b_k)\cdot(t(u)) \circ e'^{-1})`
 
-on `ℝⁿ`, where `ρ b_k*(t u)` is the cut-off frame coefficient
-(`Bundle.Trivialization.cutoffFrameCoeff`) for a smooth `ρ` supported in the base set of `t` and
-equal to `1` on `e'⁻¹(supp ψ)`.
+on $`\mathbb{R}^n`, where $`\rho(b_k)\cdot(t(u))` is the cut-off frame coefficient
+({name}`Bundle.Trivialization.cutoffFrameCoeff`) for a smooth $`\rho` supported in the base set of
+$`t` and equal to $`1` on $`e'^{-1}(\operatorname{supp}(\psi))`.
 
-This file patches Euclidean mapping estimates into estimates for `P` in these readings, for an
-abstract source norm `‖Ls ·‖` and target norm `‖Lt ·‖` on `𝓢(ℝⁿ, ℂ)`, under the hypotheses of the
-scalar patching theorem `TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`:
+This file patches Euclidean mapping estimates into estimates for $`P` in these readings, for an
+abstract source norm $`\|L_s(\cdot)\|` and target norm $`\|L_t(\cdot)\|` on
+$`\mathcal{S}(\mathbb{R}^n, \mathbb{C})`, under the hypotheses of the scalar patching theorem
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`:
 
-* `Ls` is injective;
-* every localized change of variables `u ↦ θ · (u ∘ κ)` is bounded in `‖Ls ·‖`;
-* for every symbol `a` of order `m` with compact spatial support, `‖Lt (Op(a) w)‖ ≤ A ‖Ls w‖`.
+* $`L_s` is injective;
+* every localized change of variables $`u \mapsto \theta \cdot (u \circ \kappa)` is bounded in
+  $`\|L_s(\cdot)\|`;
+* for every symbol $`a` of order $`m` with compact spatial support,
+  $`\|L_t(\operatorname{Op}(a)(w))\| \le A \|L_s(w)\|`.
 
-If finitely many cutoffs `ψᵢ` in charts `e'ᵢ`, with trivializations `tᵢ` of `E`, have readings
-`ψᵢ ∘ e'ᵢ` on `M` adding up to `1`, then for finitely many target readings
-`φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)` of `P u` there is a constant `C` with
+If finitely many cutoffs $`\psi_i` in charts $`e'_i`, with trivializations $`t_i` of $`E`, have
+readings $`\psi_i \circ e'_i` on $`M` adding up to $`1`, then for finitely many target readings
+$`\varphi_j \cdot (\chi_j \ell_l(t'_j(P(u))) \circ e_j^{-1})` of $`P(u)` there is a constant $`C`
+with
 
-`∑ⱼ ∑ₗ ‖Lt (φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹))‖ ≤ C ∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹))‖`
+$`\sum_j \sum_l \|L_t(\varphi_j \cdot (\chi_j \ell_l(t'_j(P(u))) \circ e_j^{-1}))\| \le C \sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ {e'_i}^{-1}))\|`
 
-for every smooth section `u` of `E`
-(`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`). For
-`Ls = B^s_{p,∞}` and `Lt = B^{s - m}_{p,∞}` this gives the Besov and Hölder–Zygmund estimates of
-`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`, and
-for `Ls = H^s` and `Lt = H^{s - m}` the Sobolev estimates of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev`.
+for every smooth section $`u` of $`E`
+({forward}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`). For
+$`L_s = B^s_{p,\infty}` and $`L_t = B^{s - m}_{p,\infty}` this gives the Besov and Hölder–Zygmund
+estimates of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Besov")}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`,
+and for $`L_s = H^s` and $`L_t = H^{s - m}` the Sobolev estimates of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev`.
 
 ## The argument
 
-The operator `P` is pseudodifferential when its matrix entries in cut-off frames
-`f ↦ χ · ℓ(t' (P (f · ρ t⁻¹ v)))` (`TauCeti.sectionEntry`) are scalar classical
-pseudodifferential operators of order `m`. If `Ψ = ψ ∘ e'` and `ρ = 1` on the support of `Ψ`,
-then
+The operator $`P` is pseudodifferential when its matrix entries in cut-off frames
+$`f \mapsto \chi \cdot \ell(t'(P(f \cdot \rho\, t^{-1} v)))` ({name}`TauCeti.sectionEntry`) are
+scalar classical pseudodifferential operators of order $`m`. If $`\Psi = \psi \circ e'` and
+$`\rho = 1` on the support of $`\Psi`, then
 
-`Ψ u = ∑ₖ (Ψ · ρ b_k*(t u)) · ρ t⁻¹ b_k`
+$`\Psi u = \sum_k (\Psi \cdot \rho\, b_k^*(t(u))) \cdot \rho\, t^{-1} b_k`
 
-(`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), so the frame
-coefficient `χ ℓ(t' (P (Ψ u)))` is the sum over `k` of the entries
-`f ↦ χ ℓ(t' (P (f · ρ t⁻¹ b_k)))` applied to `Ψ · ρ b_k*(t u)`. The scalar estimate between two
-charts bounds the reading of each term. The estimate for a partition then follows by writing
-`u = ∑ᵢ Ψᵢ u`. It only needs `∑ᵢ Ψᵢ = 1` on a set `K` such that `P` only sees its input on `K`
-near the support of the target cutoff; a properly supported `P` has a compact such `K`, so the
-estimate also holds near a compact set of a noncompact manifold.
+({name}`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), so the frame
+coefficient $`\chi \ell(t'(P(\Psi u)))` is the sum over $`k` of the entries
+$`f \mapsto \chi \ell(t'(P(f \cdot \rho\, t^{-1} b_k)))` applied to
+$`\Psi \cdot \rho(b_k)\cdot(t(u))`. The scalar estimate between two charts bounds the reading of
+each term. The estimate for a partition then follows by writing $`u = \sum_i \Psi_i u`. It only
+needs $`\sum_i \Psi_i = 1` on a set $`K` such that $`P` only sees its input on $`K` near the support
+of the target cutoff; a properly supported $`P` has a compact such $`K`, so the estimate also holds
+near a compact set of a noncompact manifold.
 
 ## Main results
 
-* `TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`: the estimate between
-  two charts.
-* `TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn`: one frame
-  coefficient of `P u`, read in one chart, is bounded in `‖Lt ·‖` by the `‖Ls ·‖` norms of the
-  readings of `u` for cutoffs adding up to `1` on a set `K` on which `P` sees its input.
-* `TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: the same for a
-  partition of `M`.
-* `TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: the same for
-  finitely many readings of `P u`.
+* {forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`: the estimate
+  between two charts.
+* {forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn`: one
+  frame coefficient of $`P(u)`, read in one chart, is bounded in $`\|L_t(\cdot)\|` by the
+  $`\|L_s(\cdot)\|` norms of the readings of $`u` for cutoffs adding up to $`1` on a set $`K` on
+  which $`P` sees its input.
+* {forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: the same for a
+  partition of $`M`.
+* {forward}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: the same for
+  finitely many readings of $`P(u)`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles).
 -/
 
@@ -108,16 +119,19 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [NormedSpace ℂ Y] [FunLike Gs 𝓢(CoordinateSpace n, ℂ) X] [FunLike Gt 𝓢(CoordinateSpace n, ℂ) Y]
   [LinearMapClass Gs ℂ 𝓢(CoordinateSpace n, ℂ) X] [LinearMapClass Gt ℂ 𝓢(CoordinateSpace n, ℂ) Y]
 
-/-- **Patching between two charts for operators between bundles.** Let `P` be a classical
-pseudodifferential operator of order `m` between bundles, and let `Ls`, `Lt` satisfy the
-hypotheses of the scalar estimate `TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`.
-Let `φ` be a cutoff in a chart `e`, `t'` a trivialization of `F` with a cutoff `χ` and `ℓ` a
-functional on `W`, and `ψ` a cutoff in a chart `e'`, with `Ψ` the smooth function `ψ ∘ e'` on
-`M`, extended by `0`. Let `t` be a trivialization of `E`, `ρ` a smooth function supported in its
-base set and equal to `1` on `e'⁻¹(supp ψ)`, and `(b_k)` a basis of `V`. There is a constant `C`
-such that for every smooth section `u` of `E`,
+/-- *Patching between two charts for operators between bundles.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`m` between bundles, and let {lean}`Ls`, {lean}`Lt`
+satisfy the hypotheses of the scalar estimate
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`. Let {lean}`φ` be a cutoff in
+a chart {lean}`e`, {lean}`t'` a trivialization of {lean}`F` with a cutoff {lean}`χ` and {lean}`ℓ` a
+functional on {lean}`W`, and {lean}`ψ` a cutoff in a chart {lean}`e'`, with $`\Psi` the smooth
+function $`\psi \circ e'` on {lean}`M`, extended by $`0`. Let {lean}`t` be a trivialization of
+{lean}`E`, {lean}`ρ` a smooth function supported in its base set and equal to $`1` on
+$`e'^{-1}(\operatorname{supp}(\psi))`, and $`(b_k)` a basis of {lean}`V`. There is a constant $`C`
+such that for every smooth section $`u` of {lean}`E`,
 
-`‖Lt (φ · (χ ℓ(t' (P (Ψ u))) ∘ e⁻¹))‖ ≤ C ∑ₖ ‖Ls (ψ · (ρ b_k*(t u) ∘ e'⁻¹))‖`. -/
+$`\|L_t(\varphi \cdot (\chi \ell(t'(P(\Psi u))) \circ e^{-1}))\| \le C \sum_k \|L_s(\psi \cdot (\rho\, b_k^*(t(u)) \circ {e'}^{-1}))\|`.
+-/
 theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {Ls : Gs} (hLs : Function.Injective Ls)
@@ -160,21 +174,25 @@ theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le
   refine (hC k _).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans ?_) (norm_nonneg _))
   exact Finset.single_le_sum (fun j _ ↦ abs_nonneg (C j)) (Finset.mem_univ k)
 
-/-- **Patching in one chart for operators between bundles, near a compact set.** Let `P`, `Ls`
-and `Lt` be as in `TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`, `φ` a
-cutoff in a chart `e`, and `K ⊆ M` a set such that `P u` and `P v` agree on `e⁻¹(supp φ)` whenever
-the sections `u` and `v` agree on `K`. Let `ψᵢ` be finitely many cutoffs in charts `e'ᵢ` whose
-readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1` on `K`, with trivializations `tᵢ` of
-`E` and smooth functions `ρᵢ` supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`.
-Let `(b_k)` be a basis of `V`. For a trivialization `t'` of `F` with a cutoff `χ` and a functional
-`ℓ` on `W`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *Patching in one chart for operators between bundles, near a compact set.* Let {lean}`P`,
+{lean}`Ls` and {lean}`Lt` be as in
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`, {lean}`φ` a cutoff
+in a chart {lean}`e`, and $`K \subseteq M` a set such that $`P(u)` and $`P(v)` agree on
+$`e^{-1}(\operatorname{supp}(\varphi))` whenever the sections $`u` and $`v` agree on {lean}`K`. Let
+$`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on
+{lean}`M`, extended by $`0`, add up to $`1` on {lean}`K`, with trivializations $`t_i` of {lean}`E`
+and smooth functions $`\rho_i` supported in their base sets and equal to $`1` on
+$`{e'_i}^{-1}(\operatorname{supp}(\psi_i))`. Let $`(b_k)` be a basis of {lean}`V`. For a
+trivialization {lean}`t'` of {lean}`F` with a cutoff {lean}`χ` and a functional {lean}`ℓ` on
+{lean}`W`, there is a constant $`C` such that every smooth section $`u` of {lean}`E` satisfies
 
-`‖Lt (φ · (χ ℓ(t' (P u)) ∘ e⁻¹))‖ ≤ C ∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹))‖`.
+$`\|L_t(\varphi \cdot (\chi \ell(t'(P(u))) \circ e^{-1}))\| \le C \sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ {e'_i}^{-1}))\|`.
 
-For `K = M` the agreement hypothesis is automatic
-(`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`). For a properly supported
-`P`, a compact such `K` exists (`TauCeti.IsSectionProperlySupported.exists_isCompact_forall_eqOn`),
-so `M` need not be compact. -/
+For $`K = M` the agreement hypothesis is automatic
+({forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`). For a properly
+supported {lean}`P`, a compact such {lean}`K` exists
+({name}`TauCeti.IsSectionProperlySupported.exists_isCompact_forall_eqOn`), so {lean}`M` need not be
+compact. -/
 theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {Ls : Gs} (hLs : Function.Injective Ls)
@@ -228,15 +246,18 @@ theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn
     (fun j _ ↦ abs_nonneg (C j)) (Finset.mem_univ i)))
     (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
 
-/-- **Patching in one chart for operators between bundles.** Let `P`, `Ls` and `Lt` be as in
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`, and let `ψᵢ` be finitely
-many cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to
-`1`, with trivializations `tᵢ` of `E` and smooth functions `ρᵢ` supported in their base sets and
-equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`. Let `(b_k)` be a basis of `V`. For a cutoff `φ` in a chart `e`,
-a trivialization `t'` of `F` with a cutoff `χ` and a functional `ℓ` on `W`, there is a constant
-`C` such that every smooth section `u` of `E` satisfies
+/-- *Patching in one chart for operators between bundles.* Let {lean}`P`, {lean}`Ls` and {lean}`Lt`
+be as in {name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`, and let
+$`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on
+{lean}`M`, extended by $`0`, add up to $`1`, with trivializations $`t_i` of {lean}`E` and smooth
+functions $`\rho_i` supported in their base sets and equal to $`1` on
+$`{e'_i}^{-1}(\operatorname{supp}(\psi_i))`. Let $`(b_k)` be a basis of {lean}`V`. For a cutoff
+{lean}`φ` in a chart {lean}`e`, a trivialization {lean}`t'` of {lean}`F` with a cutoff {lean}`χ` and
+a functional {lean}`ℓ` on {lean}`W`, there is a constant $`C` such that every smooth section $`u` of
+{lean}`E` satisfies
 
-`‖Lt (φ · (χ ℓ(t' (P u)) ∘ e⁻¹))‖ ≤ C ∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹))‖`. -/
+$`\|L_t(\varphi \cdot (\chi \ell(t'(P(u))) \circ e^{-1}))\| \le C \sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ {e'_i}^{-1}))\|`.
+-/
 theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {Ls : Gs} (hLs : Function.Injective Ls)
@@ -267,16 +288,18 @@ theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
     (K := univ) (fun u v huv _ _ ↦ by rw [ContMDiffSection.ext fun x ↦ huv x (mem_univ x)]) t' χ
     hχ ℓ he' ψ (fun x _ ↦ hψ x) t ρ hρ hρψ b
 
-/-- **Patching chart estimates for operators between bundles.** Let `P`, `Ls` and `Lt` be as in
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`, and let `ψᵢ` be finitely
-many cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to
-`1`, which forces `M` to be compact, with trivializations `tᵢ` of `E` and smooth functions `ρᵢ`
-supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`. Let `(b_k)` be a basis of `V`.
-For finitely many cutoffs `φⱼ` in charts `eⱼ`, trivializations `t'ⱼ` of `F` with cutoffs `χⱼ` and
-finitely many functionals `ℓₗ` on `W`, there is a constant `C` such that every smooth section `u`
-of `E` satisfies
+/-- *Patching chart estimates for operators between bundles.* Let {lean}`P`, {lean}`Ls` and
+{lean}`Lt` be as in {name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`,
+and let $`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings
+$`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended by $`0`, add up to $`1`, which forces {lean}`M`
+to be compact, with trivializations $`t_i` of {lean}`E` and smooth functions $`\rho_i` supported in
+their base sets and equal to $`1` on $`{e'_i}^{-1}(\operatorname{supp}(\psi_i))`. Let $`(b_k)` be a
+basis of {lean}`V`. For finitely many cutoffs $`\varphi_j` in charts $`e_j`, trivializations $`t'_j`
+of {lean}`F` with cutoffs $`\chi_j` and finitely many functionals $`\mathcal{l}_l` on {lean}`W`,
+there is a constant $`C` such that every smooth section $`u` of {lean}`E` satisfies
 
-`∑ⱼ ∑ₗ ‖Lt (φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹))‖ ≤ C ∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹))‖`. -/
+$`\sum_j \sum_l \|L_t(\varphi_j \cdot (\chi_j \ell_l(t'_j(P(u))) \circ e_j^{-1}))\| \le C \sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ {e'_i}^{-1}))\|`.
+-/
 theorem exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {Ls : Gs} (hLs : Function.Injective Ls)

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart quantizations of Balakrishnan integrals of weakly parameter-dependent symbols
 
-Let `M` be a manifold modelled on `ℝⁿ`, read through finitely many charts `eᵢ` of its maximal
-atlas and cutoffs `φᵢ`, with Sobolev spaces `H^s(M)` (`TauCeti.chartSobolevSpace`). For a strictly
-positive elliptic operator `A` of order `d` on `M`, Seeley's construction of the negative powers
-`A^{-σ}`, `0 < σ < 1`, integrates parametrices of the normalized resolvent `(1 - r A)⁻¹`,
-`r = 1 / λ`, along the negative real axis by Balakrishnan's formula
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) t (A + t)⁻¹ dt`. Built in the weakly parametric
-calculus of Grubb and Seeley, these parametrices are chart quantizations
-(`TauCeti.chartSobolevQuantization`) of weakly parameter-dependent symbols `Bᵢ(r)`
-(`TauCeti.WeakParameterSymbol`), evaluated at the reciprocal parameters `r = -t⁻¹`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, read through finitely many charts $`e_i` of its
+maximal atlas and cutoffs $`\varphi_i`, with Sobolev spaces $`H^s(M)`
+({name}`TauCeti.chartSobolevSpace`). For a strictly positive elliptic operator $`A` of order $`d` on
+$`M`, Seeley's construction of the negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, integrates
+parametrices of the normalized resolvent $`(1 - r A)^{-1}`, $`r = 1 / \lambda`, along the negative
+real axis by Balakrishnan's formula
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \, t (A + t)^{-1} \, dt`.
+Built in the weakly parametric calculus of Grubb and Seeley, these parametrices are chart
+quantizations ({name}`TauCeti.chartSobolevQuantization`) of weakly parameter-dependent symbols
+$`B_i(r)` ({name}`TauCeti.WeakParameterSymbol`), evaluated at the reciprocal parameters
+$`r = -t^{-1}`.
 
-This file moves Balakrishnan's integral through the chart quantization: if the `Bᵢ`, whose sets
-`Rᵢ` of reciprocal parameters may differ from chart to chart, decay in the parameter
-(`TauCeti.WeakParameterSymbol.HasParameterDecay`) and vanish at the positions outside compact
-sets, then the chart quantization of their Balakrishnan integrals `B_σ(Bᵢ)`
-(`TauCeti.WeakParameterSymbol.balakrishnanIntegral`), symbols of order `m - d σ`, is
+This file moves Balakrishnan's integral through the chart quantization: if the $`B_i`, whose sets
+$`R_i` of reciprocal parameters may differ from chart to chart, decay in the parameter
+({name}`TauCeti.WeakParameterSymbol.HasParameterDecay`) and vanish at the positions outside compact
+sets, then the chart quantization of their Balakrishnan integrals $`B_{\sigma}(B_i)`
+({name}`TauCeti.WeakParameterSymbol.balakrishnanIntegral`), symbols of order $`m - d \sigma`, is
 
-`P Op(B_σ(B)) Q = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) P Op(B(-t⁻¹)) Q dt`
+$`P \operatorname{Op}(B_{\sigma}(B)) Q = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \, P \operatorname{Op}(B(-t^{-1})) Q \, dt`
 
-for fixed bounded operators `P` and `Q`, as a Bochner integral of operators
-(`TauCeti.WeakParameterSymbol.comp_chartSobolevQuantization_balakrishnanIntegral_comp`). With `P`
-and `Q` identifying `H⁰(M)` with `L²(M, μ)`, the right side is Balakrishnan's integral of the
-chart parametrices, and the left side the chart quantization of the single symbols `B_σ(Bᵢ)`,
-whose classical expansions are studied in
-`TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.NegativePower`.
-In each chart this is `TauCeti.WeakParameterSymbol.quantizeSobolev_balakrishnanIntegral`, moved
+for fixed bounded operators $`P` and $`Q`, as a Bochner integral of operators
+({forward}`TauCeti.WeakParameterSymbol.comp_chartSobolevQuantization_balakrishnanIntegral_comp`).
+With $`P` and $`Q` identifying $`H^0(M)` with $`L^2(M, \mu)`, the right side is Balakrishnan's
+integral of the chart parametrices, and the left side the chart quantization of the single symbols
+$`B_{\sigma}(B_i)`, whose classical expansions are studied in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.NegativePower`. In each
+chart this is {name}`TauCeti.WeakParameterSymbol.quantizeSobolev_balakrishnanIntegral`, moved
 through the readings in and pullbacks from the charts
-(`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`). It is the counterpart for the
-weakly parametric calculus, suited to operators of any order `d`, of
-`TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp` for the strongly parametric
-calculus of second-order differential operators.
+({name}`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`). It is the counterpart for the
+weakly parametric calculus, suited to operators of any order $`d`, of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalPower")}`TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp`
+for the strongly parametric calculus of second-order differential operators.
 
 ## Main results
 
-* `TauCeti.WeakParameterSymbol.comp_chartSobolevQuantization_balakrishnanIntegral_comp`: the
-  chart quantization of a Balakrishnan integral is the Balakrishnan integral of the chart
+* {forward}`TauCeti.WeakParameterSymbol.comp_chartSobolevQuantization_balakrishnanIntegral_comp`:
+  the chart quantization of a Balakrishnan integral is the Balakrishnan integral of the chart
   quantizations.
 
 ## References
 
 * A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by
   them*, Pacific J. Math. 10 (1960), 419–437.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* G. Grubb and L. Hansen, *Complex powers of resolvents of pseudodifferential operators*,
+* G. Grubb and L. Hansen, _Complex powers of resolvents of pseudodifferential operators_,
   Comm. Partial Differential Equations 27 (2002), §4.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529.
@@ -77,17 +82,18 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (φ θ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) {R : ι → Opens ℂ} {d m σ : ℝ}
   (hR : ∀ i, ∀ t : ℝ, t < 0 → (t : ℂ) ∈ R i) (hσ0 : 0 < σ) (hσ1 : σ < 1)
 
-/-- **The chart quantization of a Balakrishnan integral, between fixed operators.** Let `Bᵢ` be
-weakly parameter-dependent symbols of frequency order `m` and anisotropy `d` whose sets `Rᵢ` of
-reciprocal parameters, which may differ from chart to chart, contain the open negative real axis,
-which decay in the parameter and vanish at the positions outside compact sets `Kᵢ`, and let
-`0 < σ < 1`, `m < m'` and `m - d ≤ m'`. For bounded operators `P : H^{s - m'}(M) → G` and
-`Q : G' → H^s(M)`, the chart quantization of the Balakrishnan integrals `B_σ(Bᵢ)`
-(`TauCeti.WeakParameterSymbol.balakrishnanIntegral`), of order `m - d σ ≤ m'`, satisfies
+/-- *The chart quantization of a Balakrishnan integral, between fixed operators.* Let $`B_i` be
+weakly parameter-dependent symbols of frequency order {lean}`m` and anisotropy {lean}`d` whose sets
+$`R_i` of reciprocal parameters, which may differ from chart to chart, contain the open negative
+real axis, which decay in the parameter and vanish at the positions outside compact sets $`K_i`, and
+let $`0 < \sigma < 1`, $`m < m'` and $`m - d \le m'`. For bounded operators
+$`P : H^{s - m'}(M) \to G` and $`Q : G' \to H^s(M)`, the chart quantization of the Balakrishnan
+integrals $`B_{\sigma}(B_i)` ({name}`TauCeti.WeakParameterSymbol.balakrishnanIntegral`), of order
+$`m - d \sigma \le m'`, satisfies
 
-`P Op(B_σ(B)) Q = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) P Op(B(-t⁻¹)) Q dt`,
+$`P \operatorname{Op}(B_{\sigma}(B)) Q = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \, P \operatorname{Op}(B(-t^{-1})) Q \, dt`,
 
-a Bochner integral of operators `G' → G`. -/
+a Bochner integral of operators $`G' \to G`. -/
 theorem comp_chartSobolevQuantization_balakrishnanIntegral_comp
     {G G' : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
     [NormedAddCommGroup G'] [NormedSpace ℂ G'] {B : ∀ i, WeakParameterSymbol n (R i) ℂ ℂ d m}

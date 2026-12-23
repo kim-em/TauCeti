@@ -8,67 +8,73 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Estimate
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.KernelProjection
 import TauCeti.Geometry.Manifold.Sobolev.BesselPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The elliptic estimate on `H^{s,p}` without lower-order term
+# The elliptic estimate on $`H^{s,p}` without lower-order term
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `P` an elliptic classical pseudodifferential
-operator of order `m` on `M`. Its kernel `ker P` is a finite-dimensional space of smooth functions
-(`TauCeti.IsClassicalElliptic.finiteDimensional_ker`). For `1 < p < ∞` read the `H^{s,p}` norm of a
-smooth function `u` through finitely many cutoffs `ψᵢ` in charts `e'ᵢ` whose readings on `M` add up
-to `1`, as `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`. The elliptic estimate in these norms
-(`TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_add`) carries a
-lower-order term `‖u‖_{H^{r,p}}`, which cannot be dropped on all smooth functions: on the circle the
-Laplacian kills the constant function `1`. This file shows that it can be dropped on the
-functions `L²(μ)`-orthogonal to the kernel: there is `C` with
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`P` an elliptic classical
+pseudodifferential operator of order $`m` on $`M`. Its kernel $`\ker P` is a finite-dimensional
+space of smooth functions
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Rellich")}`TauCeti.IsClassicalElliptic.finiteDimensional_ker`).
+For $`1 < p < \infty` read the $`H^{s,p}` norm of a smooth function $`u` through finitely many
+cutoffs $`\psi_i` in charts $`e'_i` whose readings on $`M` add up to $`1`, as
+$`\sum_i \|\psi_i \cdot (u \circ {e'_i}^{-1})\|_{H^{s,p}}`. The elliptic estimate in these norms
+({name}`TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_add`) carries a
+lower-order term $`\|u\|_{H^{r,p}}`, which cannot be dropped on all smooth functions: on the circle
+the Laplacian kills the constant function $`1`. This file shows that it can be dropped on the
+functions $`L^2(\mu)`-orthogonal to the kernel: there is $`C` with
 
-`‖u‖_{H^{s + m,p}} ≤ C ‖P u‖_{H^{s,p}}` if `∫ ⟪v, u⟫ dμ = 0` for every smooth `v` with `P v = 0`
+$`\|u\|_{H^{s + m,p}} \le C \|P u\|_{H^{s,p}}` if $`\int \langle v, u \rangle \, d\mu = 0` for every
+smooth $`v` with $`P v = 0`
 
-(`IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero`, in
-the namespace `TauCeti`).
-The `L²(μ)`-orthogonal projection of a smooth `u` onto `ker P` is the smooth `w ∈ ker P` with
-`u - w` orthogonal to the kernel, and it is bounded in every `H^{σ,p}` norm:
-`‖w‖_{H^{σ,p}} ≤ C ‖u‖_{H^{σ,p}}`
-(`TauCeti.IsClassicalElliptic.exists_projection_ker_sum_norm_toBesselPotentialSpaceCLM_le`). By
-density it would therefore extend to the `H^{σ,p}` completions, with the estimate above holding on
-its kernel; this file proves only the bounds on smooth functions. For `W^{k,p}`, `k` a natural
-number, these are the case `σ = k`.
+({forward (full := TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero)}`IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero`,
+in the namespace TauCeti). The $`L^2(\mu)`-orthogonal projection of a smooth $`u` onto $`\ker P` is
+the smooth $`w \in \ker P` with $`u - w` orthogonal to the kernel, and it is bounded in every
+$`H^{\sigma,p}` norm: $`\|w\|_{H^{\sigma,p}} \le C \|u\|_{H^{\sigma,p}}`
+({forward}`TauCeti.IsClassicalElliptic.exists_projection_ker_sum_norm_toBesselPotentialSpaceCLM_le`).
+By density it would therefore extend to the $`H^{\sigma,p}` completions, with the estimate above
+holding on its kernel; this file proves only the bounds on smooth functions. For $`W^{k,p}`, $`k` a
+natural number, these are the case $`\sigma = k`.
 
-The orthogonality is an `L²` condition, and the estimate without lower-order term is already known
-on the `L²` Sobolev scale, where `P` is Fredholm
-(`IsClassicalElliptic.exists_norm_toChartSobolevSpace_le_mul_norm_of_integral_inner_eq_zero`, in the
-namespace `TauCeti`).
-It is transferred to the `Lᵖ` scale with a loss of orders, which the lower-order term absorbs. The
-chart readings are supported in the fixed compact supports of the cutoffs, and for such functions
-the `H^{σ,p}` norm controls the `H^{τ,q}` norm whenever `τ ≤ σ` and `τ + n (1 / p - 1 / q) ≤ σ`
-(`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_of_support_subset`), which compares the
-`H^{σ,p}` norms of the readings with the `L²` Sobolev norms
-(`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toChartSobolevSpace`,
-`TauCeti.exists_norm_toChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`). Let `u` be
-orthogonal to the kernel and put `t = s + m - n`, `r = t - n`. Then
+The orthogonality is an $`L^2` condition, and the estimate without lower-order term is already known
+on the $`L^2` Sobolev scale, where $`P` is Fredholm
+({name (full := TauCeti.IsClassicalElliptic.exists_norm_toChartSobolevSpace_le_mul_norm_of_integral_inner_eq_zero)}`IsClassicalElliptic.exists_norm_toChartSobolevSpace_le_mul_norm_of_integral_inner_eq_zero`,
+in the namespace TauCeti). It is transferred to the $`L^p` scale with a loss of orders, which the
+lower-order term absorbs. The chart readings are supported in the fixed compact supports of the
+cutoffs, and for such functions the $`H^{\sigma,p}` norm controls the $`H^{\tau,q}` norm whenever
+$`\tau \le \sigma` and $`\tau + n (1 / p - 1 / q) \le \sigma`
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.CompactlySupported")}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_of_support_subset`),
+which compares the $`H^{\sigma,p}` norms of the readings with the $`L^2` Sobolev norms
+({name}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toChartSobolevSpace`,
+{name}`TauCeti.exists_norm_toChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`). Let $`u` be
+orthogonal to the kernel and put $`t = s + m - n`, $`r = t - n`. Then
 
-`‖u‖_{H^{r,p}} ≲ ‖u‖_{H^t} ≲ ‖P u‖_{H^{t - m}} = ‖P u‖_{H^{s - n}} ≲ ‖P u‖_{H^{s,p}}`,
+$`\|u\|_{H^{r,p}} \lesssim \|u\|_{H^t} \lesssim \|P u\|_{H^{t - m}} = \|P u\|_{H^{s - n}} \lesssim \|P u\|_{H^{s,p}}`,
 
-where `H^t` is the `L²` Sobolev space of the chart readings (`TauCeti.chartSobolevSpace`); inserted
-into the elliptic estimate with lower-order term of order `r`, this gives the estimate. The bound on
-the projection is proved in the same way: `w` lies in the kernel, so its `H^{σ,p}` norm is bounded
-by its `H^{σ - 2n,p}` norm, hence by its `L²` Sobolev norm of order `σ - n`, where the projection
-is bounded (`TauCeti.IsClassicalElliptic.isTopCompl_ker_chartSobolevExtension`).
+where $`H^t` is the $`L^2` Sobolev space of the chart readings ({name}`TauCeti.chartSobolevSpace`);
+inserted into the elliptic estimate with lower-order term of order $`r`, this gives the estimate.
+The bound on the projection is proved in the same way: $`w` lies in the kernel, so its
+$`H^{\sigma,p}` norm is bounded by its $`H^{\sigma - 2n,p}` norm, hence by its $`L^2` Sobolev norm
+of order $`\sigma - n`, where the projection is bounded
+({name}`TauCeti.IsClassicalElliptic.isTopCompl_ker_chartSobolevExtension`).
 
 ## Main results
 
-* `IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero`, in
-  the namespace `TauCeti`: the estimate `‖u‖_{H^{s + m,p}} ≤ C ‖P u‖_{H^{s,p}}` for smooth `u`
-  orthogonal to the kernel.
-* `TauCeti.IsClassicalElliptic.exists_projection_ker_sum_norm_toBesselPotentialSpaceCLM_le`: the
-  `L²(μ)`-orthogonal projection onto the kernel is bounded in every `H^{σ,p}` norm.
+* {forward (full := TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero)}`IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero`,
+  in the namespace TauCeti: the estimate $`\|u\|_{H^{s + m,p}} \le C \|P u\|_{H^{s,p}}` for smooth
+  $`u` orthogonal to the kernel.
+* {forward}`TauCeti.IsClassicalElliptic.exists_projection_ker_sum_norm_toBesselPotentialSpaceCLM_le`:
+  the $`L^2(\mu)`-orthogonal projection onto the kernel is bounded in every $`H^{\sigma,p}` norm.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, (3.1)–(3.8)
-  (the `H^{s,p}` elliptic estimates).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, (3.1)–(3.8)
+  (the $`H^{s,p}` elliptic estimates).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the elliptic estimate on the orthogonal complement of the kernel on a compact manifold).
 -/
 
@@ -94,14 +100,16 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (he : ∀ j, e j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (φ : ∀ j, 𝓓(⟨(e j).target, (e j).open_target⟩, ℝ))
 
-/-- **The elliptic estimate on `H^{s,p}` on the orthogonal complement of the kernel.** On a compact
-manifold with a finite measure `μ` having a smooth positive density, let `P` be an elliptic
-classical pseudodifferential operator of order `m`, and `ψᵢ` finitely many cutoffs in charts `e'ᵢ`
-whose readings on `M` add up to `1`. For finitely many cutoffs `φⱼ` in charts `eⱼ`, `1 < p < ∞` and
-real `s` there is a constant `C` such that every smooth `u` with `∫ ⟪v, u⟫ dμ = 0` for every smooth
-solution `v` of `P v = 0` satisfies
+/-- *The elliptic estimate on $`H^{s,p}` on the orthogonal complement of the kernel.* On a compact
+manifold with a finite measure {lean}`μ` having a smooth positive density, let {lean}`P` be an
+elliptic classical pseudodifferential operator of order {lean}`m`, and $`\psi_i` finitely many
+cutoffs in charts $`e'_i` whose readings on {lean}`M` add up to $`1`. For finitely many cutoffs
+$`\varphi_j` in charts $`e_j`, $`1 < p < \infty` and real {lean}`s` there is a constant $`C` such
+that every smooth $`u` with $`\int \langle v, u \rangle \, d\mu = 0` for every smooth solution $`v`
+of $`P v = 0` satisfies
 
-`∑ⱼ ‖φⱼ · (u ∘ eⱼ⁻¹)‖_{H^{s + m,p}} ≤ C ∑ᵢ ‖ψᵢ · ((P u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`. -/
+$`\sum_j \|\varphi_j \cdot (u \circ e_j^{-1})\|_{H^{s + m,p}} \le C \sum_i \|\psi_i \cdot ((P u) \circ {e'_i}^{-1})\|_{H^{s,p}}`.
+-/
 theorem IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_integral_inner_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (hPe : IsClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e' i).cutoffPullback (he' i) (ψ i) 1 x = 1)
@@ -147,16 +155,17 @@ theorem IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_of_inte
           (add_nonneg hX (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)) (abs_nonneg A)
     _ = |A| * (1 + |B| * D * |G|) * X := by ring
 
-/-- **The kernel projection is bounded on `H^{σ,p}`.** On a compact manifold with a finite measure
-`μ` having a smooth positive density, let `P` be an elliptic classical pseudodifferential operator,
-and `ψᵢ` finitely many cutoffs in charts `e'ᵢ` whose readings on `M` add up to `1`. For finitely
-many cutoffs `φⱼ` in charts `eⱼ`, `1 < p < ∞` and real `σ` there is a constant `C` such that the
-`L²(μ)`-orthogonal projection `w` of every smooth `u` onto the kernel of `P`, the smooth solution
-of `P w = 0` with `∫ ⟪v, u - w⟫ dμ = 0` for every smooth solution `v` of `P v = 0`, satisfies
+/-- *The kernel projection is bounded on $`H^{\sigma,p}`.* On a compact manifold with a finite
+measure {lean}`μ` having a smooth positive density, let {lean}`P` be an elliptic classical
+pseudodifferential operator, and $`\psi_i` finitely many cutoffs in charts $`e'_i` whose readings on
+{lean}`M` add up to $`1`. For finitely many cutoffs $`\varphi_j` in charts $`e_j`, $`1 < p < \infty`
+and real {lean}`σ` there is a constant $`C` such that the $`L^2(\mu)`-orthogonal projection $`w` of
+every smooth $`u` onto the kernel of {lean}`P`, the smooth solution of $`P w = 0` with
+$`\int \langle v, u - w \rangle \, d\mu = 0` for every smooth solution $`v` of $`P v = 0`, satisfies
 
-`∑ⱼ ‖φⱼ · (w ∘ eⱼ⁻¹)‖_{H^{σ,p}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{σ,p}}`.
+$`\sum_j \|\varphi_j \cdot (w \circ e_j^{-1})\|_{H^{\sigma,p}} \le C \sum_i \|\psi_i \cdot (u \circ {e'_i}^{-1})\|_{H^{\sigma,p}}`.
 
-The projection `w` is unique: the difference of two such is a solution of `P v = 0` orthogonal to
+The projection $`w` is unique: the difference of two such is a solution of $`P v = 0` orthogonal to
 itself. -/
 theorem IsClassicalElliptic.exists_projection_ker_sum_norm_toBesselPotentialSpaceCLM_le
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (hPe : IsClassicalElliptic m P)

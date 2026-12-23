@@ -11,50 +11,56 @@ public import TauCeti.Geometry.Manifold.Measure.SmoothDensity
 import TauCeti.Analysis.Pseudodifferential.Manifold.PatchedQuantization
 import TauCeti.Geometry.Manifold.Sobolev.L2
 import TauCeti.MeasureTheory.Function.LpSeminorm.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` boundedness of pseudodifferential operators of order at most `0` on a manifold
+# $`L^p` boundedness of pseudodifferential operators of order at most $`0` on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `μ` a measure on `M` that is finite on compact sets
-and has a smooth positive density (`TauCeti.HasSmoothPositiveDensity`): the measures for which
-formal adjoints and the `L²` realizations of pseudodifferential operators on `M` are taken. This
-file shows that on a compact manifold every classical pseudodifferential operator `P` of order
-`m ≤ 0` (`TauCeti.classicalPseudodifferentialOperators`) is bounded for the `Lᵖ(μ)` norm, for
-every `1 < p < ∞`: there is a constant `C` with
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\mu` a measure on $`M` that is finite on
+compact sets and has a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`): the
+measures for which formal adjoints and the $`L^2` realizations of pseudodifferential operators on
+$`M` are taken. This file shows that on a compact manifold every classical pseudodifferential
+operator $`P` of order $`m \le 0` ({name}`TauCeti.classicalPseudodifferentialOperators`) is bounded
+for the $`L^p(\mu)` norm, for every $`1 < p < \infty`: there is a constant $`C` with
 
-`‖P u‖_{Lᵖ(μ)} ≤ C ‖u‖_{Lᵖ(μ)}`
+$`\|P u\|_{L^p(\mu)} \le C \|u\|_{L^p(\mu)}`
 
-for every smooth function `u`
-(`TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`). This is the a priori
-estimate on smooth functions; it gives a bounded extension of `P` to `Lᵖ(M, μ)` once smooth
-functions are known to be dense there, which is not done here.
+for every smooth function $`u`
+({forward}`TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`). This is the a
+priori estimate on smooth functions; it gives a bounded extension of $`P` to $`L^p(M, \mu)` once
+smooth functions are known to be dense there, which is not done here.
 
-The local statement is that a chart quantization `u ↦ (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e`
-(`OpenPartialHomeomorph.chartQuantization`) of a classical symbol `a` of order `m ≤ 0` is bounded on
-`Lᵖ(μ)` (`OpenPartialHomeomorph.exists_eLpNorm_chartQuantization_le`). The symbol `φ(x) a(x, ξ)`
-has compact spatial support, so its estimates are uniform in `x` and `Op(φ a)` is bounded on
-`Lᵖ(ℝⁿ)` (`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`). Reading
-functions in the chart is bounded on `Lᵖ` in both directions
-(`TauCeti.exists_eLpNorm_cutoffPushforwardSchwartz_le`,
-`TauCeti.exists_eLpNorm_mulLeft_ofReal_cutoffPullback_le`), because over a compact subset of the
-chart target the measure `μ`, read in the chart `e`, is comparable to Lebesgue measure.
+The local statement is that a chart quantization
+$`u \mapsto (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
+({name}`OpenPartialHomeomorph.chartQuantization`) of a classical symbol $`a` of order $`m \le 0` is
+bounded on $`L^p(\mu)` ({forward}`OpenPartialHomeomorph.exists_eLpNorm_chartQuantization_le`). The
+symbol $`\varphi(x) a(x, \xi)` has compact spatial support, so its estimates are uniform in $`x` and
+$`\operatorname{Op}(\varphi a)` is bounded on $`L^p(\mathbb{R}^n)`
+({name}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`). Reading
+functions in the chart is bounded on $`L^p` in both directions
+({name}`TauCeti.exists_eLpNorm_cutoffPushforwardSchwartz_le`,
+{name}`TauCeti.exists_eLpNorm_mulLeft_ofReal_cutoffPullback_le`), because over a compact subset of
+the chart target the measure $`\mu`, read in the chart $`e`, is comparable to Lebesgue measure.
 
-For the global statement, `P` is a finite sum of chart quantizations of classical symbols of
-order `m` (`TauCeti.exists_eq_sum_chartQuantization`), so it is a finite sum of operators bounded
-on `Lᵖ(μ)`. This needs `n ≠ 0`; in dimension `0`, `M` is a finite discrete space whose points have
-positive measure, and every linear operator is bounded.
+For the global statement, $`P` is a finite sum of chart quantizations of classical symbols of order
+$`m` ({name}`TauCeti.exists_eq_sum_chartQuantization`), so it is a finite sum of operators bounded
+on $`L^p(\mu)`. This needs $`n \ne 0`; in dimension $`0`, $`M` is a finite discrete space whose
+points have positive measure, and every linear operator is bounded.
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_eLpNorm_chartQuantization_le`: a chart quantization of a classical
-  symbol of order at most `0` is bounded on `Lᵖ(μ)`, `1 < p < ∞`.
-* `TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`: on a compact manifold, a
-  classical pseudodifferential operator of order at most `0` is bounded on `Lᵖ(μ)`, `1 < p < ∞`.
+* {forward}`OpenPartialHomeomorph.exists_eLpNorm_chartQuantization_le`: a chart quantization of a
+  classical symbol of order at most $`0` is bounded on $`L^p(\mu)`, $`1 < p < \infty`.
+* {forward}`TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`: on a compact
+  manifold, a classical pseudodifferential operator of order at most $`0` is bounded on $`L^p(\mu)`,
+  $`1 < p < \infty`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3 and §8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3 and §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -73,13 +79,14 @@ namespace OpenPartialHomeomorph
 variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
 
-/-- **Chart quantizations of order at most `0` are bounded on `Lᵖ`.** Let `μ` be a measure on
-`M`, finite on compact sets, with a smooth positive density, `e` a chart of the maximal atlas, `φ`
-and `ψ` cutoffs with compact supports in the chart target and `a` a classical symbol of order
-`m ≤ 0`. For every
-`1 < p < ∞` there is a constant `C` with `‖Op_e(a) u‖_{Lᵖ(μ)} ≤ C ‖u‖_{Lᵖ(μ)}` for every smooth
-function `u` on `M`, where `Op_e(a) u = (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e` is the chart
-quantization. -/
+/-- *Chart quantizations of order at most $`0` are bounded on $`L^p`.* Let {lean}`μ` be a measure on
+{lean}`M`, finite on compact sets, with a smooth positive density, {lean}`e` a chart of the maximal
+atlas, {lean}`φ` and {lean}`ψ` cutoffs with compact supports in the chart target and {lean}`a` a
+classical symbol of order $`m \le 0`. For every $`1 < p < \infty` there is a constant $`C` with
+$`\|\operatorname{Op}_e(a) u\|_{L^p(\mu)} \le C \|u\|_{L^p(\mu)}` for every smooth function $`u` on
+{lean}`M`, where
+$`\operatorname{Op}_e(a) u = (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
+is the chart quantization. -/
 theorem exists_eLpNorm_chartQuantization_le [IsFiniteMeasureOnCompacts μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n ℂ ℂ m) (hm : m ≤ 0)
@@ -136,9 +143,9 @@ variable {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ �
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
 omit [T2Space M] in
-/-- **Dimension zero.** A compact manifold modelled on `ℝ⁰` is a finite discrete space, each point
-of which has positive measure, and every linear operator on its smooth functions is bounded on
-`Lᵖ(μ)`. -/
+/-- *Dimension zero.* A compact manifold modelled on $`\mathbb{R}^0` is a finite discrete space,
+each point of which has positive measure, and every linear operator on its smooth functions is
+bounded on $`L^p(\mu)`. -/
 private theorem exists_eLpNorm_le_of_dim_eq_zero [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     [CompactSpace M] [IsFiniteMeasureOnCompacts μ] (hn : n = 0)
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (hp : 1 ≤ p) (hp_top : p ≠ ⊤) :
@@ -192,11 +199,11 @@ private theorem exists_eLpNorm_le_of_dim_eq_zero [IsManifold 𝓘(ℝ, Coordinat
         rw [ENNReal.coe_toNNReal (ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 (hμy y)) (hfin y))]
         ring
 
-/-- **Pseudodifferential operators of order at most `0` are bounded on `Lᵖ`.** Let `M` be a
-compact manifold modelled on `ℝⁿ` and `μ` a measure on `M`, finite on compact sets, with a smooth
-positive density.
-For every classical pseudodifferential operator `P` of order `m ≤ 0` and every `1 < p < ∞` there is
-a constant `C` with `‖P u‖_{Lᵖ(μ)} ≤ C ‖u‖_{Lᵖ(μ)}` for every smooth function `u` on `M`. -/
+/-- *Pseudodifferential operators of order at most $`0` are bounded on $`L^p`.* Let {lean}`M` be a
+compact manifold modelled on $`\mathbb{R}^n` and {lean}`μ` a measure on {lean}`M`, finite on compact
+sets, with a smooth positive density. For every classical pseudodifferential operator {lean}`P` of
+order $`m \le 0` and every $`1 < p < \infty` there is a constant $`C` with
+$`\|P u\|_{L^p(\mu)} \le C \|u\|_{L^p(\mu)}` for every smooth function $`u` on {lean}`M`. -/
 theorem exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [IsFiniteMeasureOnCompacts μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)

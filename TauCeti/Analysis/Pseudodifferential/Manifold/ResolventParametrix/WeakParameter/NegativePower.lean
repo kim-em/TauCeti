@@ -10,118 +10,122 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.W
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic
 import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Continuity
 import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.NegativePower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers of a positive elliptic operator from the weakly parametric parametrix
 
-Let `P` be a classical pseudodifferential operator of order `d ≥ 0` on a compact manifold `M`
-modelled on `ℝⁿ` whose principal symbol is positive at every nonzero covector, and let `A` be its
-realization in `L²(M, μ)` with domain `H^d(M)` (`TauCeti.chartSobolevRealization`), assumed
-self-adjoint, strictly positive and with compact resolvent. Seeley's construction of the powers
-of `A` integrates parametrices of its resolvent. For operators of Laplace type these come from
-the strongly parametric calculus
-(`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`). For
-an operator of arbitrary order they come from the weakly parametric calculus of Grubb and Seeley:
-the patched right parametrix `G(r)` of `1 - r P`
-(`TauCeti.patchedRightNormalizedResolventParametrix`), built from the truncated parametrices
-`Bₙ,ᵢ(r)` of `1 - r pᵢ` in finitely many charts, inverts `1 - r P` up to a remainder gaining
-`N - d` orders, uniformly in the reciprocal spectral parameters `r = 1 / z` of a sector with
-`‖r‖ < r₀`
-(`exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le` in the
-namespace `TauCeti`).
-This file moves that parametrix to the Sobolev scale and feeds it into Balakrishnan's formula.
+Let $`P` be a classical pseudodifferential operator of order $`d \ge 0` on a compact manifold $`M`
+modelled on $`\mathbb{R}^n` whose principal symbol is positive at every nonzero covector, and let
+$`A` be its realization in $`L^2(M, \mu)` with domain $`H^d(M)`
+({name}`TauCeti.chartSobolevRealization`), assumed self-adjoint, strictly positive and with compact
+resolvent. Seeley's construction of the powers of $`A` integrates parametrices of its resolvent. For
+operators of Laplace type these come from the strongly parametric calculus
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`).
+For an operator of arbitrary order they come from the weakly parametric calculus of Grubb and
+Seeley: the patched right parametrix $`G(r)` of $`1 - r P`
+({name}`TauCeti.patchedRightNormalizedResolventParametrix`), built from the truncated parametrices
+$`B_{n,i}(r)` of $`1 - r p_i` in finitely many charts, inverts $`1 - r P` up to a remainder gaining
+$`N - d` orders, uniformly in the reciprocal spectral parameters $`r = 1 / z` of a sector with
+$`\|r\| < r_0`
+({name (full := TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le)}`exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`
+in the namespace TauCeti). This file moves that parametrix to the Sobolev scale and feeds it into
+Balakrishnan's formula.
 
-**The parametrix on the Sobolev scale.** Since `(P - z) (-r G(r)) = G(r) - r P G(r)` for
-`r = z⁻¹`, the operators `-z⁻¹ G(z⁻¹)` are right parametrices of `P - z`. The patched parametrix
-`G(r)` is that of the expansions `pᵢ + 0 + 0 + ⋯` without lower-order terms
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix_zero_right`), so `-z⁻¹ G(z⁻¹)`
-extends to the bounded operator `H⁰(M) → H^d(M)` given by the resolvent parametrix of these
-expansions on the Sobolev scale (`TauCeti.chartSobolevExpansionResolventParametrix` with
-`bᵢₗ = 0`, described below), which depends continuously on `z` into `H^ρ(M)`, `ρ < d`. On the
-Sobolev scale
+*The parametrix on the Sobolev scale.* Since $`(P - z)(-r G(r)) = G(r) - r P G(r)` for
+$`r = z^{-1}`, the operators $`-z^{-1} G(z^{-1})` are right parametrices of $`P - z`. The patched
+parametrix $`G(r)` is that of the expansions $`p_i + 0 + 0 + \cdots` without lower-order terms
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix_zero_right`), so
+$`-z^{-1} G(z^{-1})` extends to the bounded operator $`H^0(M) \to H^d(M)` given by the resolvent
+parametrix of these expansions on the Sobolev scale
+({forward}`TauCeti.chartSobolevExpansionResolventParametrix` with $`b_{il} = 0`, described below),
+which depends continuously on $`z` into $`H^{\rho}(M)`, $`\rho < d`. On the Sobolev scale
 
-`(P - z) G_z = 1 + V(z)`, `V(z) : H⁰(M) → H^{N - d}(M)` bounded uniformly in `z`
+$`(P - z) G_z = 1 + V(z)`, $`V(z) : H^0(M) \to H^{N - d}(M)` bounded uniformly in $`z`
 
-for the spectral parameters `z ≠ 0` with `z⁻¹` in every parameter set
-(`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`).
+for the spectral parameters $`z \ne 0` with $`z^{-1}` in every parameter set
+({forward}`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`).
 
-**Negative powers.** These spectral parameters contain the half-line `{-t | t > T}` for
-`T = ∑ᵢ r₀ᵢ⁻¹`. For `0 < σ < 1`, `s ≥ 0` and `(s + 1) d < N`, the abstract
-`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add` then
-describes `A^{-σ}` as Balakrishnan's integral of these parametrices over `t > T`, plus a
-combination of integer powers `A^{-(k + 1)}` replacing the missing part of the integral, modulo an
-operator `L²(M, μ) → H^{s d}(M)`
-(`TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`).
+*Negative powers.* These spectral parameters contain the half-line {forward_lean}`{-t | t > T}` for
+$`T = \sum_i r_{0i}^{-1}`. For $`0 < \sigma < 1`, $`s \ge 0` and $`(s + 1) d < N`, the abstract
+{name}`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`
+then describes $`A^{-\sigma}` as Balakrishnan's integral of these parametrices over $`t > T`, plus a
+combination of integer powers $`A^{-(k + 1)}` replacing the missing part of the integral, modulo an
+operator $`L^2(M, \mu) \to H^{s d}(M)`
+({forward}`TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`).
 
-**Expansions, on the whole half-line.** The parametrix `G(r)` above inverts the full chart symbol
-of `P`, which need not be parameter-elliptic at low frequencies, so it serves only for large
-spectral parameters. As in Seeley's construction, the patched parametrix of the expansions
-`1 - r (pᵢ + bᵢ₀ + bᵢ₁ + ⋯)` of the chart symbols around parameter-elliptic leading parts `pᵢ`
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) inverts `1 - r P` up to a remainder
-gaining `min N K` orders uniformly on the whole parameter sets `Rᵢ`
-(`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le` in
-the namespace `TauCeti`). Its truncated parametrices decay in the parameter too
-(`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventParametrix`), so
-`r Bₙ,ᵢ(r)` is a weakly parametric symbol of order `-d` and `-z⁻¹ G(z⁻¹)` extends to a bounded
-operator `H⁰(M) → H^d(M)`
-(`TauCeti.chartSobolevExpansionResolventParametrix`), which on smooth functions is `-z⁻¹ G(z⁻¹)`
-(`TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`), is `-z⁻¹` times the
-chart quantization of the symbols `ψ₁ᵢ Bₙ,ᵢ(z⁻¹)`
-(`TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`), and, followed by
-the inclusion into `H^ρ(M)`, `ρ < d`, depends continuously on `z`
-(`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`), by
-the continuity of weakly parametric symbols in the parameter
-(`TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`). It is a right parametrix of
-`P - z` with remainders `H⁰(M) → H^{min N K}(M)` bounded uniformly in all `z ≠ 0` with `z⁻¹` in
-every `Rᵢ`
-(`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add` in
-the namespace `TauCeti`). When the `Rᵢ` contain the open negative real axis, these spectral
-parameters contain the whole half-line `{-t | t > 0}`, and
-`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add` describes `A^{-σ}`
-as Balakrishnan's integral of the parametrices over all `t > 0`, with no integer powers of `A`,
-modulo an operator `L²(M, μ) → H^{s d}(M)` for `s d < min N K`
-(`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`). Its integrand
-is integrable in operator norm
-(`TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`).
+*Expansions, on the whole half-line.* The parametrix $`G(r)` above inverts the full chart symbol of
+$`P`, which need not be parameter-elliptic at low frequencies, so it serves only for large spectral
+parameters. As in Seeley's construction, the patched parametrix of the expansions
+$`1 - r (p_i + b_{i0} + b_{i1} + \cdots)` of the chart symbols around parameter-elliptic leading
+parts $`p_i` ({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) inverts $`1 - r P`
+up to a remainder gaining $`\min(N, K)` orders uniformly on the whole parameter sets $`R_i`
+({name (full := TauCeti.exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le)}`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le`
+in the namespace TauCeti). Its truncated parametrices decay in the parameter too
+({name}`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventParametrix`),
+so $`r B_{n,i}(r)` is a weakly parametric symbol of order $`-d` and $`-z^{-1} G(z^{-1})` extends to
+a bounded operator $`H^0(M) \to H^d(M)`
+({forward}`TauCeti.chartSobolevExpansionResolventParametrix`), which on smooth functions is
+$`-z^{-1} G(z^{-1})`
+({forward}`TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`), is $`-z^{-1}`
+times the chart quantization of the symbols $`\psi_{1i} B_{n,i}(z^{-1})`
+({forward}`TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`), and,
+followed by the inclusion into $`H^{\rho}(M)`, $`\rho < d`, depends continuously on $`z`
+({forward}`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`),
+by the continuity of weakly parametric symbols in the parameter
+({name}`TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`). It is a right parametrix of
+$`P - z` with remainders $`H^0(M) \to H^{\min N K}(M)` bounded uniformly in all $`z \ne 0` with
+$`z^{-1}` in every $`R_i`
+({forward (full := TauCeti.exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add)}`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`
+in the namespace TauCeti). When the $`R_i` contain the open negative real axis, these spectral
+parameters contain the whole half-line {lean}`{-t | t > 0}`, and
+{name}`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add` describes
+$`A^{-\sigma}` as Balakrishnan's integral of the parametrices over all $`t > 0`, with no integer
+powers of $`A`, modulo an operator $`L^2(M, \mu) \to H^{s d}(M)` for $`s d < \min(N, K)`
+({forward}`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`). Its
+integrand is integrable in operator norm
+({forward}`TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`).
 
 ## Main definitions
 
-* `TauCeti.chartSobolevExpansionResolventParametrix`: the resolvent parametrix of the expansions
-  on the Sobolev scale, `H⁰(M) → H^d(M)`.
+* {forward}`TauCeti.chartSobolevExpansionResolventParametrix`: the resolvent parametrix of the
+  expansions on the Sobolev scale, $`H^0(M) \to H^d(M)`.
 
 ## Main results
 
-* `TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`: on smooth functions it is
-  `-z⁻¹ G(z⁻¹)`.
-* `TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`: it is `-z⁻¹`
-  times the chart quantization of the symbols `ψ₁ᵢ Bₙ,ᵢ(z⁻¹)`.
-* `TauCeti.exists_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix_eq_neg`: it
-  is minus the chart quantization of weakly parametric symbols `cᵢ(z⁻¹)` of order `-d`.
-* `TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`: it
-  is continuous in `z` into `H^ρ(M)`, `ρ < d`.
-* `TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`:
+* {forward}`TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`: on smooth
+  functions it is $`-z^{-1} G(z^{-1})`.
+* {forward}`TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`: it is
+  $`-z^{-1}` times the chart quantization of the symbols $`\psi_{1i} B_{n,i}(z^{-1})`.
+* {forward}`TauCeti.exists_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix_eq_neg`:
+  it is minus the chart quantization of weakly parametric symbols $`c_i(z^{-1})` of order $`-d`.
+* {forward}`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`:
+  it is continuous in $`z` into $`H^{\rho}(M)`, $`\rho < d`.
+* {forward}`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`:
   for expansions without lower-order terms of the chart symbols of an operator with positive
-  principal symbol, it is a right parametrix of `P - z` on the Sobolev scale with remainders
-  bounded uniformly in the large spectral parameters `z`.
-* `TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`:
-  the negative powers `A^{-σ}`, `0 < σ < 1`, from these parametrices.
-* `exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add` in
-  the namespace `TauCeti`: for general expansions it is a right parametrix of `P - z` on the
-  Sobolev scale, with remainders bounded uniformly in all `z ≠ 0` whose reciprocals lie in the
+  principal symbol, it is a right parametrix of $`P - z` on the Sobolev scale with remainders
+  bounded uniformly in the large spectral parameters $`z`.
+* {forward}`TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`:
+  the negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, from these parametrices.
+* {forward (full := TauCeti.exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add)}`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`
+  in the namespace TauCeti: for general expansions it is a right parametrix of $`P - z` on the
+  Sobolev scale, with remainders bounded uniformly in all $`z \ne 0` whose reciprocals lie in the
   parameter sets.
-* `TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`: the negative
-  powers `A^{-σ}`, `0 < σ < 1`, as Balakrishnan's integral of these parametrices over the whole
-  half-line.
-* `TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`: the integrand of that
-  integral is integrable in operator norm.
+* {forward}`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`: the
+  negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, as Balakrishnan's integral of these
+  parametrices over the whole half-line.
+* {forward}`TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`: the integrand
+  of that integral is integrable in operator norm.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§9–11.
 * A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by
   them*, Pacific J. Math. 10 (1960), 419–437.
@@ -152,11 +156,12 @@ variable (φ ψ₁ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
 
 include hB
 
-/-- **Decaying parametrices gain `d` orders.** Let `Bᵢ` be weakly parametric symbols of frequency
-order `0` that decay in the parameter, such as truncated resolvent parametrices. Then `r ψ₁ᵢ Bᵢ(r)`
-is a weakly parametric symbol `bᵢ` of frequency order `-d`; it vanishes at the positions outside
-the support of `ψ₁ᵢ`. The chart quantizations of the symbols `bᵢ(z⁻¹)`, `H⁰(M) → H^d(M)`, are `z⁻¹`
-times the patched quantization of the `ψ₁ᵢ Bᵢ(z⁻¹)` on smooth functions. -/
+/-- *Decaying parametrices gain {lean}`d` orders.* Let $`B_i` be weakly parametric symbols of
+frequency order $`0` that decay in the parameter, such as truncated resolvent parametrices. Then
+$`r \psi_{1i} B_i(r)` is a weakly parametric symbol $`b_i` of frequency order $`-d`; it vanishes at
+the positions outside the support of $`\psi_{1i}`. The chart quantizations of the symbols
+$`b_i(z^{-1})`, $`H^0(M) \to H^d(M)`, are $`z^{-1}` times the patched quantization of the
+$`\psi_{1i} B_i(z^{-1})` on smooth functions. -/
 private theorem exists_chartSobolevQuantization_eq_smul_patchedSymbolQuantization
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) :
     ∃ b : ∀ i, WeakParameterSymbol n (R i) ℂ ℂ d (0 + 0 - d),
@@ -184,11 +189,11 @@ private theorem exists_chartSobolevQuantization_eq_smul_patchedSymbolQuantizatio
   rw [WeakParameterSymbol.eval_eq_toSymbol _ (hz i)]
   exact (hb i ⟨z⁻¹, hz i⟩ u).symm
 
-/-- **Decaying parametrices on smooth functions.** For a spectral parameter `z` whose reciprocal
-lies in every `Rᵢ`, the extension `H⁰(M) → H^d(M)` of `-z⁻¹ G`, `G` the patched quantization of
-the symbols `ψ₁ᵢ Bᵢ(z⁻¹)`, sends a smooth function `u` to `-z⁻¹ G u`: the operator `-z⁻¹ G`
-satisfies the a priori estimate of the chart quantization of the symbols `bᵢ(z⁻¹)` of order
-`-d`. -/
+/-- *Decaying parametrices on smooth functions.* For a spectral parameter {lean}`z` whose reciprocal
+lies in every $`R_i`, the extension $`H^0(M) \to H^d(M)` of $`-z^{-1} G`, $`G` the patched
+quantization of the symbols $`\psi_{1i} B_i(z^{-1})`, sends a smooth function {lean}`u` to
+$`-z^{-1} G u`: the operator $`-z^{-1} G` satisfies the a priori estimate of the chart quantization
+of the symbols $`b_i(z^{-1})` of order $`-d`. -/
 private theorem chartSobolevExtension_smul_patchedSymbolQuantization_toChartSobolevSpace
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {z : ℂ} (hz : ∀ i, z⁻¹ ∈ R i)
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -215,11 +220,12 @@ private theorem chartSobolevExtension_smul_patchedSymbolQuantization_toChartSobo
   rw [LinearMap.smul_apply, neg_smul, map_neg, norm_neg, ← hs (0 - (0 + 0 - d)) (by ring)]
   exact h
 
-/-- **Decaying parametrices are chart quantizations of symbols of order `-d`.** If `G_z` is the
-extension `H⁰(M) → H^d(M)` of `-z⁻¹` times the patched quantization of the symbols `ψ₁ᵢ Bᵢ(z⁻¹)`
-for every `z` whose reciprocal lies in every `Rᵢ`, then there are weakly parametric symbols `bᵢ`
-of frequency order `-d`, vanishing at the positions outside the support of `ψ₁ᵢ`, with `G_z` minus
-the chart quantization of the symbols `bᵢ(z⁻¹)` for those `z`. -/
+/-- *Decaying parametrices are chart quantizations of symbols of order $`-d`.* If $`G_z` is the
+extension $`H^0(M) \to H^d(M)` of $`-z^{-1}` times the patched quantization of the symbols
+$`\psi_{1i} B_i(z^{-1})` for every $`z` whose reciprocal lies in every $`R_i`, then there are weakly
+parametric symbols $`b_i` of frequency order $`-d`, vanishing at the positions outside the support
+of $`\psi_{1i}`, with $`G_z` minus the chart quantization of the symbols $`b_i(z^{-1})` for those
+$`z`. -/
 private theorem exists_chartSobolevInclusion_comp_eq_neg_chartSobolevQuantization
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
     {G : ℂ → chartSobolevSpace he φ 0 →L[ℂ] chartSobolevSpace he φ d}
@@ -240,10 +246,10 @@ private theorem exists_chartSobolevInclusion_comp_eq_neg_chartSobolevQuantizatio
     hb z hz hbc u]
   simp only [LinearMap.rangeClosureMap_toRangeClosure, neg_smul, map_neg]
 
-/-- **Continuity of decaying parametrices in the spectral parameter.** For `ρ < d`, operators
-`G_z` as in `exists_chartSobolevInclusion_comp_eq_neg_chartSobolevQuantization`, followed by the
-inclusion `H^d(M) ⊆ H^ρ(M)`, depend continuously in operator norm on the spectral parameters
-`z ≠ 0` whose reciprocals lie in every `Rᵢ`. -/
+/-- *Continuity of decaying parametrices in the spectral parameter.* For $`\rho < d`, operators
+$`G_z` as in {name}`exists_chartSobolevInclusion_comp_eq_neg_chartSobolevQuantization`, followed by
+the inclusion $`H^d(M) \subseteq H^{\rho}(M)`, depend continuously in operator norm on the spectral
+parameters $`z \ne 0` whose reciprocals lie in every $`R_i`. -/
 private theorem continuousOn_chartSobolevInclusion_comp_of_eq_chartSobolevExtension
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
     {G : ℂ → chartSobolevSpace he φ 0 →L[ℂ] chartSobolevSpace he φ d}
@@ -301,16 +307,17 @@ variable (φ ψ₁ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
   (b : ι → (l : ℕ) → Symbol n ℂ ℂ (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
 
 open scoped Classical in
-/-- **The weakly parametric resolvent parametrix of an expansion on the Sobolev scale.** For a
-spectral parameter `z` whose reciprocal `r = z⁻¹` lies in every parameter set `Rᵢ`, the continuous
-extension `H⁰(M) → H^d(M)` of the operator `-r G(r)` on smooth functions, where `G(r)` is the
-patched parametrix of the expansions `1 - r (pᵢ + bᵢ₀ + bᵢ₁ + ⋯)`
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`); and `0` for the other `z`. When the
-`pᵢ + bᵢ₀ + ⋯` are expansions of the chart symbols of `P`, it is a right parametrix of `P - z`
-uniformly in all spectral parameters whose reciprocals lie in the `Rᵢ`
-(`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add` in
-the namespace `TauCeti`). On smooth functions it is `-r G(r)`
-(`TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`). -/
+/-- *The weakly parametric resolvent parametrix of an expansion on the Sobolev scale.* For a
+spectral parameter {lean}`z` whose reciprocal $`r = z^{-1}` lies in every parameter set $`R_i`, the
+continuous extension $`H^0(M) \to H^d(M)` of the operator $`-r G(r)` on smooth functions, where
+$`G(r)` is the patched parametrix of the expansions $`1 - r (p_i + b_{i0} + b_{i1} + \cdots)`
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`); and $`0` for the other
+{lean}`z`. When the $`p_i + b_{i0} + \cdots` are expansions of the chart symbols of $`P`, it is a
+right parametrix of $`P - z` uniformly in all spectral parameters whose reciprocals lie in the
+$`R_i`
+({forward}`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`
+in the namespace TauCeti). On smooth functions it is $`-r G(r)`
+({forward}`TauCeti.chartSobolevExpansionResolventParametrix_toChartSobolevSpace`). -/
 def chartSobolevExpansionResolventParametrix (z : ℂ) :
     chartSobolevSpace he φ 0 →L[ℂ] chartSobolevSpace he φ d :=
   if hz : ∀ i, z⁻¹ ∈ R i then
@@ -318,16 +325,16 @@ def chartSobolevExpansionResolventParametrix (z : ℂ) :
       ((-z⁻¹) • patchedExpansionRightNormalizedResolventParametrix he φ ψ₁ θ hp b N z⁻¹ hz) 0 d
   else 0
 
-/-- For a spectral parameter `z` whose reciprocal lies outside one of the parameter sets, the
-resolvent parametrix of an expansion on the Sobolev scale is `0`. -/
+/-- For a spectral parameter {lean}`z` whose reciprocal lies outside one of the parameter sets, the
+resolvent parametrix of an expansion on the Sobolev scale is $`0`. -/
 theorem chartSobolevExpansionResolventParametrix_of_exists_notMem {z : ℂ}
     (hz : ∃ i, z⁻¹ ∉ R i) :
     chartSobolevExpansionResolventParametrix he φ ψ₁ θ hp b N z = 0 := by
   rw [chartSobolevExpansionResolventParametrix, dite_eq_right (not_forall.2 hz)]
 
-/-- The resolvent parametrix of an expansion on the Sobolev scale at `z`, for `z⁻¹` in every
-parameter set, as the patched quantization of the symbols `ψ₁ᵢ Bₙ,ᵢ(z⁻¹)` times `-z⁻¹`, extended
-to `H⁰(M) → H^d(M)`. -/
+/-- The resolvent parametrix of an expansion on the Sobolev scale at {lean}`z`, for $`z^{-1}` in
+every parameter set, as the patched quantization of the symbols $`\psi_{1i} B_{n,i}(z^{-1})` times
+$`-z^{-1}`, extended to $`H^0(M) \to H^d(M)`. -/
 private theorem chartSobolevExpansionResolventParametrix_eq_chartSobolevExtension {z : ℂ}
     (hz : ∀ i, z⁻¹ ∈ R i) :
     chartSobolevExpansionResolventParametrix he φ ψ₁ θ hp b N z = chartSobolevExtension he φ he φ
@@ -339,10 +346,10 @@ private theorem chartSobolevExpansionResolventParametrix_eq_chartSobolevExtensio
   rw [chartSobolevExpansionResolventParametrix, dite_eq_left hz,
     patchedExpansionRightNormalizedResolventParametrix_def]
 
-/-- **The resolvent parametrix of an expansion on smooth functions.** For a spectral parameter `z`
-whose reciprocal `r = z⁻¹` lies in every parameter set, the resolvent parametrix of an expansion on
-the Sobolev scale sends a smooth function `u` to `-r G(r) u`, where `G(r)` is the patched
-parametrix of the expansions. -/
+/-- *The resolvent parametrix of an expansion on smooth functions.* For a spectral parameter
+{lean}`z` whose reciprocal $`r = z^{-1}` lies in every parameter set, the resolvent parametrix of an
+expansion on the Sobolev scale sends a smooth function {lean}`u` to $`-r G(r) u`, where $`G(r)` is
+the patched parametrix of the expansions. -/
 @[simp]
 theorem chartSobolevExpansionResolventParametrix_toChartSobolevSpace
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {z : ℂ} (hz : ∀ i, z⁻¹ ∈ R i)
@@ -357,13 +364,14 @@ theorem chartSobolevExpansionResolventParametrix_toChartSobolevSpace
     (fun i ↦ WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventParametrix
       (hp := hp i) (a := b i) N) hφ hz u
 
-/-- **The resolvent parametrix of an expansion is a chart quantization.** For a spectral parameter
-`z` whose reciprocal lies in every parameter set, the resolvent parametrix of an expansion on the
-Sobolev scale, read in `H^{-m'}(M)` for `m' ≥ 0` with `-d ≤ m'`, is `-z⁻¹` times the chart
-quantization `H⁰(M) → H^{-m'}(M)` of the symbols `ψ₁ᵢ Bₙ,ᵢ(z⁻¹)` of the patched parametrix
-`G(z⁻¹)`, viewed as symbols of order `m'`. In this form the Balakrishnan integral of the
-parametrices is computed by
-`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`. -/
+/-- *The resolvent parametrix of an expansion is a chart quantization.* For a spectral parameter
+{lean}`z` whose reciprocal lies in every parameter set, the resolvent parametrix of an expansion on
+the Sobolev scale, read in $`H^{-m'}(M)` for $`m' \ge 0` with $`-d \le m'`, is $`-z^{-1}` times the
+chart quantization $`H^0(M) \to H^{-m'}(M)` of the symbols $`\psi_{1i} B_{n,i}(z^{-1})` of the
+patched parametrix $`G(z^{-1})`, viewed as symbols of order {lean}`m'`. In this form the
+Balakrishnan integral of the parametrices is computed by
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.WeakParameter.ClassicalPower")}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`.
+-/
 theorem chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {m' : ℝ} (hm' : 0 ≤ m')
     (hdm' : -d ≤ m') {z : ℂ} (hz : ∀ i, z⁻¹ ∈ R i) :
@@ -388,12 +396,12 @@ theorem chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix
   simp only [patchedSymbolQuantization_apply, Symbol.coefficient_inclusion,
     WeakParameterSymbol.eval_eq_toSymbol _ (hz _)]
 
-/-- **The resolvent parametrix of an expansion is a chart quantization of symbols of order
-`-d`.** There are weakly parametric symbols `cᵢ` of frequency order `-d`, vanishing at the
-positions outside the support of `ψ₁ᵢ`, such that for every spectral parameter `z` whose reciprocal
+/-- *The resolvent parametrix of an expansion is a chart quantization of symbols of order $`-d`.*
+There are weakly parametric symbols $`c_i` of frequency order $`-d`, vanishing at the positions
+outside the support of $`\psi_{1i}`, such that for every spectral parameter $`z` whose reciprocal
 lies in every parameter set, the resolvent parametrix of an expansion on the Sobolev scale is minus
-the chart quantization `H⁰(M) → H^d(M)` of the symbols `cᵢ(z⁻¹)`. The inclusion on the left only
-identifies the Sobolev orders `d` and `0 - (0 + 0 - d)`. -/
+the chart quantization $`H^0(M) \to H^d(M)` of the symbols $`c_i(z^{-1})`. The inclusion on the left
+only identifies the Sobolev orders {lean}`d` and $`0 - (0 + 0 - d)`. -/
 theorem exists_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix_eq_neg
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) :
     ∃ c : ∀ i, WeakParameterSymbol n (R i) ℂ ℂ d (0 + 0 - d),
@@ -407,10 +415,10 @@ theorem exists_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametr
       (hp := hp i) (a := b i) N) hφ
     fun _ hz ↦ chartSobolevExpansionResolventParametrix_eq_chartSobolevExtension he φ ψ₁ θ hp b N hz
 
-/-- **Continuity of the resolvent parametrix of an expansion in the spectral parameter.** For
-`ρ < d`, the resolvent parametrix of an expansion on the Sobolev scale, followed by the inclusion
-`H^d(M) ⊆ H^ρ(M)`, depends continuously in operator norm on the spectral parameters `z ≠ 0` whose
-reciprocals lie in every parameter set. -/
+/-- *Continuity of the resolvent parametrix of an expansion in the spectral parameter.* For
+$`\rho < d`, the resolvent parametrix of an expansion on the Sobolev scale, followed by the
+inclusion $`H^d(M) \subseteq H^{\rho}(M)`, depends continuously in operator norm on the spectral
+parameters $`z \ne 0` whose reciprocals lie in every parameter set. -/
 theorem continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {ρ : ℝ} (hρ : ρ < d) :
     ContinuousOn (fun z ↦ chartSobolevInclusion he φ hρ.le ∘L
@@ -431,13 +439,13 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   (φ ψ₁ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
   {ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
 
-/-- **Right parametrices of `P - z` on the Sobolev scale from right parametrices of `1 - r P`.**
-Let `G(r)`, for `r` in every `Rᵢ`, be operators on smooth functions with
-`‖G(r) u - r P G(r) u - u‖_{H^t(M)} ≤ C ‖u‖_{H⁰(M)}`, and `G_z : H⁰(M) → H^d(M)` extensions of
-`-z⁻¹ G(z⁻¹)` for the `z` whose reciprocals lie in every `Rᵢ`. Since
-`(P - z) (-z⁻¹ G(z⁻¹)) = G(z⁻¹) - z⁻¹ P G(z⁻¹)`, the `G_z` are right parametrices of `P - z`,
-`(P - z) G_z = 1 + V(z)` for `z ≠ 0`, with remainders `V(z) : H⁰(M) → H^t(M)` bounded uniformly in
-`z`. -/
+/-- *Right parametrices of $`P - z` on the Sobolev scale from right parametrices of $`1 - r P`.* Let
+$`G(r)`, for $`r` in every $`R_i`, be operators on smooth functions with
+$`\|G(r) u - r P G(r) u - u\|_{H^t(M)} \le C \|u\|_{H^0(M)}`, and $`G_z : H^0(M) \to H^d(M)`
+extensions of $`-z^{-1} G(z^{-1})` for the $`z` whose reciprocals lie in every $`R_i`. Since
+$`(P - z) (-z^{-1} G(z^{-1})) = G(z^{-1}) - z^{-1} P G(z^{-1})`, the $`G_z` are right parametrices
+of $`P - z`, $`(P - z) G_z = 1 + V(z)` for $`z \ne 0`, with remainders $`V(z) : H^0(M) \to H^t(M)`
+bounded uniformly in $`z`. -/
 private theorem exists_chartSobolevExtension_comp_sub_smul_eq_add_of_norm_le
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) (hd : 0 ≤ d) {t : ℝ} (ht : 0 ≤ t)
@@ -485,26 +493,28 @@ private theorem exists_chartSobolevExtension_comp_sub_smul_eq_add_of_norm_le
     refine ContinuousLinearMap.opNorm_le_bound _ (le_max_right _ _) fun x ↦ ?_
     exact LinearMap.norm_rangeClosureExtension_apply_le (hEest z⁻¹ hz) x
 
-/-- **The weakly parametric resolvent parametrix on the Sobolev scale of a compact manifold.** Let
-`P` be a classical pseudodifferential operator of order `d ≥ 0` whose principal symbol is positive
-at every nonzero covector, `φᵢ` cutoffs in charts `eᵢ` whose readings on `M` add up to `1`, and
-`ψᵢ`, `ψ₁ᵢ`, `θᵢ` cutoffs in the same charts with `ψᵢ = 1` near the support of `φᵢ`, `ψ₁ᵢ = 1`
-near that of `ψᵢ` and `θᵢ = 1` on that of `ψ₁ᵢ`. Let `R` be an open set of reciprocal parameters
-in a sector `Re r ≤ c ‖r‖` with `c < 1`, and `N ≥ d` with `N ≠ 0`.
+/-- *The weakly parametric resolvent parametrix on the Sobolev scale of a compact manifold.* Let
+{lean}`P` be a classical pseudodifferential operator of order $`d \ge 0` whose principal symbol is
+positive at every nonzero covector, $`\varphi_i` cutoffs in charts $`e_i` whose readings on
+{lean}`M` add up to $`1`, and $`\psi_i`, $`\psi_{1i}`, $`\theta_i` cutoffs in the same charts with
+$`\psi_i = 1` near the support of $`\varphi_i`, $`\psi_{1i} = 1` near that of $`\psi_i` and
+$`\theta_i = 1` on that of $`\psi_{1i}`. Let {lean}`R` be an open set of reciprocal parameters in a
+sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and $`N \ge d` with $`N \ne 0`.
 
-Then there are radii `r₀ᵢ > 0` and symbols `pᵢ` of order `d`, equal near the support of `ψᵢ` to the
-symbol of the chart compression of `P` by `θᵢ` and parameter-elliptic on the parameters `r ∈ R`
-with `‖r‖ < r₀ᵢ`, such that the resolvent parametrices `G_z : H⁰(M) → H^d(M)` of the expansions
-`pᵢ + 0 + 0 + ⋯` (`TauCeti.chartSobolevExpansionResolventParametrix` with `bᵢₗ = 0`), which on
-smooth functions are `-z⁻¹` times the patched parametrix
-(`TauCeti.patchedRightNormalizedResolventParametrix`) of the `1 - z⁻¹ pᵢ`
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix_zero_right`), are right parametrices
-of `P - z`:
+Then there are radii $`r_{0i} > 0` and symbols $`p_i` of order {lean}`d`, equal near the support of
+$`\psi_i` to the symbol of the chart compression of {lean}`P` by $`\theta_i` and parameter-elliptic
+on the parameters $`r \in R` with $`\|r\| < r_{0i}`, such that the resolvent parametrices
+$`G_z : H^0(M) \to H^d(M)` of the expansions $`p_i + 0 + 0 + \cdots`
+({name}`TauCeti.chartSobolevExpansionResolventParametrix` with $`b_{il} = 0`), which on smooth
+functions are $`-z^{-1}` times the patched parametrix
+({name}`TauCeti.patchedRightNormalizedResolventParametrix`) of the $`1 - z^{-1} p_i`
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix_zero_right`), are right
+parametrices of $`P - z`:
 
-`(P - z) G_z = 1 + V(z)`
+$`(P - z) G_z = 1 + V(z)`
 
-with remainders `V(z) : H⁰(M) → H^{N - d}(M)` bounded uniformly in the spectral parameters `z ≠ 0`
-with `z⁻¹ ∈ R` and `‖z⁻¹‖ < r₀ᵢ` for all `i`. -/
+with remainders $`V(z) : H^0(M) \to H^{N - d}(M)` bounded uniformly in the spectral parameters
+$`z \ne 0` with $`z^{-1} \in R` and $`\|z^{-1}\| < r_{0i}` for all $`i`. -/
 theorem exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hsymb : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
@@ -543,27 +553,28 @@ theorem exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_
       rw [← patchedExpansionRightNormalizedResolventParametrix_zero_right]
       exact chartSobolevExpansionResolventParametrix_toChartSobolevSpace he φ ψ₁ θ hp _ N hφ hz u⟩
 
-/-- **The resolvent parametrix of an expansion on the Sobolev scale of a compact manifold.** Let
-`P` be a classical pseudodifferential operator of order `d ≥ 0`, `φᵢ` cutoffs in charts `eᵢ` whose
-readings on `M` add up to `1`, and `ψᵢ`, `ψ₁ᵢ`, `θᵢ` cutoffs in the same charts with `ψᵢ = 1` near
-the support of `φᵢ`, `ψ₁ᵢ = 1` near that of `ψᵢ` and `θᵢ = 1` on that of `ψ₁ᵢ`. Let `aᵢ` be a
-symbol whose quantization is the chart compression of `P` by `θᵢ`, and suppose that over the
-support of `ψᵢ`
+/-- *The resolvent parametrix of an expansion on the Sobolev scale of a compact manifold.* Let
+{lean}`P` be a classical pseudodifferential operator of order $`d \ge 0`, $`\varphi_i` cutoffs in
+charts $`e_i` whose readings on {lean}`M` add up to $`1`, and $`\psi_i`, $`\psi_{1i}`, $`\theta_i`
+cutoffs in the same charts with $`\psi_i = 1` near the support of $`\varphi_i`, $`\psi_{1i} = 1`
+near that of $`\psi_i` and $`\theta_i = 1` on that of $`\psi_{1i}`. Let $`a_i` be a symbol whose
+quantization is the chart compression of {lean}`P` by $`\theta_i`, and suppose that over the support
+of $`\psi_i`
 
-`aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ`
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i`
 
-with `pᵢ` of order `d` parameter-elliptic on an open set `Rᵢ` of reciprocal parameters, `bᵢₗ` of
-order `d - (l + 1)` and `qᵢ` of order `d - min N K`, for some `N, K ≥ 1`. Then the resolvent
-parametrices of the expansions `G_z : H⁰(M) → H^d(M)`
-(`TauCeti.chartSobolevExpansionResolventParametrix`) are right parametrices of `P - z`:
+with $`p_i` of order {lean}`d` parameter-elliptic on an open set $`R_i` of reciprocal parameters,
+$`b_{il}` of order $`d - (l + 1)` and $`q_i` of order {lean}`d - min N K`, for some $`N, K \ge 1`.
+Then the resolvent parametrices of the expansions $`G_z : H^0(M) \to H^d(M)`
+({name}`TauCeti.chartSobolevExpansionResolventParametrix`) are right parametrices of $`P - z`:
 
-`(P - z) G_z = 1 + V(z)`
+$`(P - z) G_z = 1 + V(z)`
 
-with remainders `V(z) : H⁰(M) → H^{min N K}(M)` bounded uniformly in all spectral parameters
-`z ≠ 0` whose reciprocals lie in every `Rᵢ`. Unlike
-`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`, no
-bound on `z⁻¹` is required: when the `Rᵢ` contain the open negative real axis, this holds for all
-spectral parameters `z = -t`, `t > 0`. -/
+with remainders $`V(z) : H^0(M) \to H^{\min N K}(M)` bounded uniformly in all spectral parameters
+$`z \ne 0` whose reciprocals lie in every $`R_i`. Unlike
+{name}`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`,
+no bound on $`z^{-1}` is required: when the $`R_i` contain the open negative real axis, this holds
+for all spectral parameters $`z = -t`, $`t > 0`. -/
 theorem exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
@@ -608,24 +619,27 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [Measu
   {φ ψ ψ₁ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
   (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) (hd : 0 ≤ d)
 
-/-- **Negative powers of a positive elliptic operator from the weakly parametric parametrix.** Let
-`P` be a classical pseudodifferential operator of order `d ≥ 0` on a compact manifold whose
-principal symbol is positive at every nonzero covector, `μ` a finite measure with a smooth positive
-density, and suppose that the realization `A` of `P` in `L²(M, μ)` with domain `H^d(M)` is
-self-adjoint, strictly positive and has compact resolvent. Let the charts and cutoffs be as in
-`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`, and
-`R` an open set of reciprocal parameters in a sector `Re r ≤ c ‖r‖`, `c < 1`, containing the open
-negative real axis. Let `0 < σ < 1`, `s ≥ 0` real, `K ≥ s` natural and `N` with `(s + 1) d < N`.
+/-- *Negative powers of a positive elliptic operator from the weakly parametric parametrix.* Let
+{lean}`P` be a classical pseudodifferential operator of order $`d \ge 0` on a compact manifold whose
+principal symbol is positive at every nonzero covector, {lean}`μ` a finite measure with a smooth
+positive density, and suppose that the realization $`A` of {lean}`P` in $`L^2(M, \mu)` with domain
+$`H^d(M)` is self-adjoint, strictly positive and has compact resolvent. Let the charts and cutoffs
+be as in
+{name}`TauCeti.exists_isParameterElliptic_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`,
+and {lean}`R` an open set of reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|`,
+$`c < 1`, containing the open negative real axis. Let $`0 < \sigma < 1`, $`s \ge 0` real, $`K \ge s`
+natural and {lean}`N` with $`(s + 1) d < N`.
 
-Then there are radii `r₀ᵢ > 0`, symbols `pᵢ` of order `d` agreeing near the supports of the `ψᵢ`
-with the chart symbols of `P` and parameter-elliptic on `R` near `0`, a threshold `T ≥ 0` and a
-bounded operator `S : L²(M, μ) → H^{s d}(M)` such that, with `G_z` the resolvent parametrices on
-the Sobolev scale of the expansions `pᵢ + 0 + 0 + ⋯`
-(`TauCeti.chartSobolevExpansionResolventParametrix` with `bᵢₗ = 0`) read in `L²(M, μ)`,
+Then there are radii $`r_{0i} > 0`, symbols $`p_i` of order {lean}`d` agreeing near the supports of
+the $`\psi_i` with the chart symbols of {lean}`P` and parameter-elliptic on {lean}`R` near $`0`, a
+threshold $`T \ge 0` and a bounded operator $`S : L^2(M, \mu) \to H^{s d}(M)` such that, with $`G_z`
+the resolvent parametrices on the Sobolev scale of the expansions $`p_i + 0 + 0 + \cdots`
+({name}`TauCeti.chartSobolevExpansionResolventParametrix` with $`b_{il} = 0`) read in
+$`L^2(M, \mu)`,
 
-`A^{-σ} = (sin (π σ) / π) (∫_{t > T} t ^ (-σ) G_{-t} dt + ∑_{k < K} c_k A^{-(k + 1)}) - S`,
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \left(\int_{t > T} t^{-\sigma} G_{-t} \, dt + \sum_{k < K} c_k A^{-(k + 1)}\right) - S`,
 
-`c_k = (-1) ^ k T ^ (k + 1 - σ) / (k + 1 - σ)`. -/
+$`c_k = (-1)^k T^{k + 1 - \sigma} / (k + 1 - \sigma)`. -/
 theorem exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub
     (hsymb : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       0 < classicalPrincipalSymbol d P x ξ)
@@ -683,24 +697,26 @@ theorem exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_a
   exact ⟨T, hT, S, hS⟩
 
 
-/-- **Negative powers of a positive elliptic operator from the parametrix of an expansion.** Let
-`P` be an elliptic classical pseudodifferential operator of order `d ≥ 0` on a compact manifold,
-`μ` a finite measure with a smooth positive density, and suppose that the realization `A` of `P` in
-`L²(M, μ)` with domain `H^d(M)` is self-adjoint, strictly positive and has compact resolvent. Let
-the charts, cutoffs and expansions `aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ` of the chart symbols of `P` be
-as in `exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`
-in the namespace `TauCeti`, with each parameter set `Rᵢ` containing the open negative real axis.
-Let `0 < σ < 1` and `s ≥ 0` real with `s d < min N K`.
+/-- *Negative powers of a positive elliptic operator from the parametrix of an expansion.* Let
+{lean}`P` be an elliptic classical pseudodifferential operator of order $`d \ge 0` on a compact
+manifold, {lean}`μ` a finite measure with a smooth positive density, and suppose that the
+realization $`A` of {lean}`P` in $`L^2(M, \mu)` with domain $`H^d(M)` is self-adjoint, strictly
+positive and has compact resolvent. Let the charts, cutoffs and expansions
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i` of the chart symbols of {lean}`P` be as in
+{name}`exists_chartSobolevExtension_comp_chartSobolevExpansionResolventParametrix_sub_smul_eq_add`
+in the namespace TauCeti, with each parameter set $`R_i` containing the open negative real axis.
+Let $`0 < \sigma < 1` and $`s \ge 0` real with $`s d < \min(N, K)`.
 
-Then there is a bounded operator `S : L²(M, μ) → H^{s d}(M)` such that, with `G_z` the resolvent
-parametrices of the expansions on the Sobolev scale
-(`TauCeti.chartSobolevExpansionResolventParametrix`) read in `L²(M, μ)`,
+Then there is a bounded operator $`S : L^2(M, \mu) \to H^{s d}(M)` such that, with $`G_z` the
+resolvent parametrices of the expansions on the Sobolev scale
+({name}`TauCeti.chartSobolevExpansionResolventParametrix`) read in $`L^2(M, \mu)`,
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G_{-t} dt - S`.
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G_{-t} \, dt - S`.
 
-Unlike `TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`
-(for expansions without lower-order terms, parameter-elliptic only near `r = 0`), the integral runs
-over the whole half-line and no integer powers of `A` appear. -/
+Unlike
+{name}`TauCeti.exists_negPow_eq_integral_Ioi_chartSobolevExpansionResolventParametrix_add_sum_sub`
+(for expansions without lower-order terms, parameter-elliptic only near $`r = 0`), the integral runs
+over the whole half-line and no integer powers of $`A` appear. -/
 theorem exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub
     (hPe : IsClassicalElliptic d P)
     (hφψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)
@@ -740,12 +756,12 @@ theorem exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub
     (continuousOn_chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix he φ ψ₁ θ hp
       b N hφ (by linarith : d - 1 < d))
 
-/-- **The integrand of the negative powers is integrable.** Under the hypotheses of
-`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`, with `P` only
-assumed classical of order `d` rather than elliptic, for `0 < σ < 1` the integrand
-`t ↦ t ^ (-σ) G_{-t}` of Balakrishnan's integral there, with `G_z` the resolvent parametrices of
-the expansions on the Sobolev scale read in `L²(M, μ)`, is integrable on `(0, ∞)` in operator
-norm. So bounded operators may be moved through that integral. -/
+/-- *The integrand of the negative powers is integrable.* Under the hypotheses of
+{name}`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`, with
+{lean}`P` only assumed classical of order {lean}`d` rather than elliptic, for $`0 < \sigma < 1` the
+integrand $`t \mapsto t^{-\sigma} G_{-t}` of Balakrishnan's integral there, with $`G_z` the
+resolvent parametrices of the expansions on the Sobolev scale read in $`L^2(M, \mu)`, is integrable
+on $`(0, \infty)` in operator norm. So bounded operators may be moved through that integral. -/
 theorem integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hφψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)

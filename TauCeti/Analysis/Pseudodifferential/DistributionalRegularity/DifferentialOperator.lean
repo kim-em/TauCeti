@@ -19,93 +19,103 @@ import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic regularity of Grothendieck differential operators and square systems on distributions
 
-Let `D` be a differential operator of order at most `r` on `C^∞(ℝⁿ)` in Grothendieck's sense
-(`TauCeti.differentialOperators`), acting on distributions `S : 𝓓'(Ω, ℂ)` by transposition,
-`R : φ ↦ S (D φ)`. This file transfers the interior and microlocal elliptic regularity theorems of
-`TauCeti.Analysis.Pseudodifferential.DistributionalRegularity` to such transposes and extends them
-to square systems, which is the form in which differential operators between vector bundles enter
-through their chart compressions.
+Let $`D` be a differential operator of order at most $`r` on $`C^{\infty}(\mathbb{R}^n)` in
+Grothendieck's sense ({name}`TauCeti.differentialOperators`), acting on distributions
+$`S : \mathcal{D}'(\Omega, \mathbb{C})` by transposition, $`R : \varphi \mapsto S(D(\varphi))`. This
+file transfers the interior and microlocal elliptic regularity theorems of
+{module}`TauCeti.Analysis.Pseudodifferential.DistributionalRegularity` to such transposes and
+extends them to square systems, which is the form in which differential operators between vector
+bundles enter through their chart compressions.
 
 ## Scalar operators
 
-In coordinates the transpose `R` of `S` by `D` is an operator `∑ i, g i ∂^(v i) S` with smooth real
-coefficients and principal symbol `(-1) ^ r σ(D)`
-(`Distribution.exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOperators`),
-where `σ(D)(x, ⟪ξ, ·⟫)` is `TauCeti.smoothPrincipalSymbol`. If `D` is elliptic at `x`, meaning
-`σ(D)(x, ⟪ξ, ·⟫) ≠ 0` for all `ξ ≠ 0`, then interior elliptic regularity holds on the `Lᵖ`
-Bessel-potential scale `H^{s,p}` for `1 < p < ∞`, on `H^s`, on the Besov scale `B^s_{p,q}` for
-`1 < p ≤ ∞` and `1 ≤ q ≤ ∞`, and on the Hölder spaces `C^{j,α}` for `0 < α < 1`
-(`Distribution.IsLocallyMemSobolevAt.of_mem_differentialOperators` and its analogues). Microlocally,
-if `σ(D)(x, ⟪ξ, ·⟫) ≠ 0` and `R` is microlocally `H^s` at `(x, ξ)`, then `S` is microlocally
-`H^(s + r)` there (`Distribution.IsMicrolocallySobolevAt.of_mem_differentialOperators`), giving
-`WF_(s + r)(S) ⊆ WF_s(R) ∪ Char(D)`
-(`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators` in
-`Distribution`).
+In coordinates the transpose $`R` of $`S` by $`D` is an operator $`\sum_{i} g(i) \partial^{v(i)} S`
+with smooth real coefficients and principal symbol $`(-1)^r \sigma(D)`
+({name}`Distribution.exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOperators`),
+where $`\sigma(D)(x, \langle \xi, \cdot \rangle)` is {name}`TauCeti.smoothPrincipalSymbol`. If $`D`
+is elliptic at $`x`, meaning $`\sigma(D)(x, \langle \xi, \cdot \rangle) \ne 0` for all $`\xi \ne 0`,
+then interior elliptic regularity holds on the $`L^p` Bessel-potential scale $`H^{s,p}` for
+$`1 < p < \infty`, on $`H^s`, on the Besov scale $`B^s_{p,q}` for $`1 < p \le \infty` and
+$`1 \le q \le \infty`, and on the Hölder spaces $`C^{j,\alpha}` for $`0 < \alpha < 1`
+({forward}`Distribution.IsLocallyMemSobolevAt.of_mem_differentialOperators` and its analogues).
+Microlocally, if $`\sigma(D)(x, \langle \xi, \cdot \rangle) \ne 0` and $`R` is microlocally $`H^s`
+at $`(x, \xi)`, then $`S` is microlocally $`H^{s + r}` there
+({forward}`Distribution.IsMicrolocallySobolevAt.of_mem_differentialOperators`), giving
+$`\operatorname{WF}_{s + r}(S) \subseteq \operatorname{WF}_s(R) \cup \operatorname{Char}(D)`
+({forward (full := Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators)}`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators`
+in {name}`Distribution`).
 
 ## Square systems
 
-For bundles of higher rank, chart compressions give **square systems**: distributions `S i` and
-their transposes `R j : φ ↦ ∑ i, S i (D i j φ)` by differential operators `D i j` of order at most
-`r`. Ellipticity of a system is invertibility of the matrix of principal symbols
-`σ(D i j)(x, ⟪ξ, ·⟫)`, not nonvanishing of its entries, so the scalar statements do not apply entry
-by entry:
+For bundles of higher rank, chart compressions give *square systems*: distributions $`S(i)` and
+their transposes $`R(j) : \varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` by differential operators
+$`D(i, j)` of order at most $`r`. Ellipticity of a system is invertibility of the matrix of
+principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)`, not nonvanishing of its
+entries, so the scalar statements do not apply entry by entry:
 
-* On `H^s` and `H^{s,p}` (`1 < p < ∞`), the cut-off `S i` are assembled into one distribution `U`
-  with values in `EuclideanSpace ℂ ι`, and the coordinate expressions of the `D i j` into a
-  differential system with matrix coefficients acting on `U`, whose components agree near `x` with
-  the `R j`. On `H^s`, local elliptic regularity for differential systems
-  (`vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp` in the
-  namespace `Distribution`) applies to `U`. On `H^{s,p}`, the coefficients of the system are frozen
-  away from `x` and cut off near `x` with matrix values, and interior regularity on `H^{r,p}` for
-  matrix symbols elliptic above some radius applies to `U`, through the action of the cut-off system
-  on `H^{r,p}` (`toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol_smul` in the
-  namespace `TauCeti.ClassicalSymbol`).
-* Microlocally on `H^s`, and locally on the Besov scale `B^s_{p,q}` (`1 < p ≤ ∞`) and Hölder spaces
-  `C^{j,α}` (`0 < α < 1`), the cofactor reduction
-  (`Distribution.of_forall_mem_differentialOperators_of_scalar`) uses differential operators `C j k`
-  of order at most `(N - 1) m` whose principal symbols form the adjugate matrix
-  (`TauCeti.exists_smoothPrincipalSymbol_eq_adjugate`): `∑ j, D i j ∘ C j k` has principal symbol
-  `det σ(D)` for `i = k` and lower order otherwise, so repeated applications of the scalar theorem
-  raise the regularity of all the `S i` to `s + m` (using the Besov mapping property
-  `Distribution.exists_forall_apply_eq_and_isLocallyMemBesovAt_of_mem_differentialOperators` on
-  `B^s_{p,q}`).
+* On $`H^s` and $`H^{s,p}` ($`1 < p < \infty`), the cut-off $`S(i)` are assembled into one
+  distribution $`U` with values in {forward_lean}`EuclideanSpace ℂ ι`, and the coordinate
+  expressions of the $`D(i, j)` into a differential system with matrix coefficients acting on $`U`,
+  whose components agree near $`x` with the $`R(j)`. On $`H^s`, local elliptic regularity for
+  differential systems
+  ({name (full := Distribution.vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp)}`vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp`
+  in the namespace {name}`Distribution`) applies to $`U`. On $`H^{s,p}`, the coefficients of the
+  system are frozen away from $`x` and cut off near $`x` with matrix values, and interior regularity
+  on $`H^{r,p}` for matrix symbols elliptic above some radius applies to $`U`, through the action of
+  the cut-off system on $`H^{r,p}`
+  ({name (full := TauCeti.ClassicalSymbol.toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol_smul)}`toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol_smul`
+  in the namespace {name}`TauCeti.ClassicalSymbol`).
+* Microlocally on $`H^s`, and locally on the Besov scale $`B^s_{p,q}` ($`1 < p \le \infty`) and
+  Hölder spaces $`C^{j,\alpha}` ($`0 < \alpha < 1`), the cofactor reduction
+  ({name}`Distribution.of_forall_mem_differentialOperators_of_scalar`) uses differential operators
+  $`C(j, k)` of order at most $`(N - 1) m` whose principal symbols form the adjugate matrix
+  ({name}`TauCeti.exists_smoothPrincipalSymbol_eq_adjugate`): $`\sum_j D(i, j) \circ C(j, k)` has
+  principal symbol $`\det \sigma(D)` for $`i = k` and lower order otherwise, so repeated
+  applications of the scalar theorem raise the regularity of all the $`S(i)` to $`s + m` (using the
+  Besov mapping property
+  {forward}`Distribution.exists_forall_apply_eq_and_isLocallyMemBesovAt_of_mem_differentialOperators`
+  on $`B^s_{p,q}`).
 
 ## Main results
 
-* `Distribution.exists_forall_apply_eq_and_isLocallyMemBesovAt_of_mem_differentialOperators`:
-  transposes of differential operators of order at most `m` cost `m` orders of local Besov
+* {forward}`Distribution.exists_forall_apply_eq_and_isLocallyMemBesovAt_of_mem_differentialOperators`:
+  transposes of differential operators of order at most $`m` cost $`m` orders of local Besov
   regularity.
-* `Distribution.IsLocallyMemSobolevAt.of_mem_differentialOperators`,
-  `Distribution.IsLocallySobolevAt.of_mem_differentialOperators`,
-  `Distribution.IsLocallyMemBesovAt.of_mem_differentialOperators`,
-  `Distribution.IsLocallyCkHolderAt.of_mem_differentialOperators`: interior elliptic regularity on
-  `H^{s,p}`, `H^s`, `B^s_{p,q}`, and `C^{j,α}` for transposes of differential operators in
-  Grothendieck's sense.
-* `Distribution.IsMicrolocallySobolevAt.of_mem_differentialOperators` and
-  `sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators` in the
-  namespace `Distribution`: microlocal elliptic regularity on `H^s`,
-  `WF_(s + r)(S) ⊆ WF_s(R) ∪ Char(D)`.
-* `Distribution.IsMicrolocallySobolevAt.of_forall_mem_differentialOperators` and
-  `sobolevWaveFrontSet_subset_iUnion_sobolevWaveFrontSet_union_of_forall_mem_differentialOperators`
-  in the namespace `Distribution`: microlocal elliptic regularity on `H^s` for square systems,
-  `WF_(s + m)(S i) ⊆ (⋃ j, WF_s(R j)) ∪ Char(D)`.
-* `Distribution.IsLocallySobolevAt.of_forall_mem_differentialOperators`,
-  `Distribution.IsLocallyMemSobolevAt.of_forall_mem_differentialOperators`,
-  `Distribution.IsLocallyMemBesovAt.of_forall_mem_differentialOperators`,
-  `Distribution.IsLocallyCkHolderAt.of_forall_mem_differentialOperators`: interior elliptic
-  regularity on `H^s`, `H^{s,p}`, and `B^s_{p,q}`, and the local Schauder theorem on `C^{j,α}`, for
-  square systems of such transposes.
+* {forward}`Distribution.IsLocallyMemSobolevAt.of_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallySobolevAt.of_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallyMemBesovAt.of_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallyCkHolderAt.of_mem_differentialOperators`: interior elliptic
+  regularity on $`H^{s,p}`, $`H^s`, $`B^s_{p,q}`, and $`C^{j,\alpha}` for transposes of differential
+  operators in Grothendieck's sense.
+* {forward}`Distribution.IsMicrolocallySobolevAt.of_mem_differentialOperators` and
+  {forward (full := Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators)}`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators`
+  in the namespace {name}`Distribution`: microlocal elliptic regularity on $`H^s`,
+  $`\operatorname{WF}_{s + r}(S) \subseteq \operatorname{WF}_s(R) \cup \operatorname{Char}(D)`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.of_forall_mem_differentialOperators` and
+  {forward (full := Distribution.sobolevWaveFrontSet_subset_iUnion_sobolevWaveFrontSet_union_of_forall_mem_differentialOperators)}`sobolevWaveFrontSet_subset_iUnion_sobolevWaveFrontSet_union_of_forall_mem_differentialOperators`
+  in the namespace {name}`Distribution`: microlocal elliptic regularity on $`H^s` for square
+  systems,
+  $`\operatorname{WF}_{s + m}(S(i)) \subseteq \left(\bigcup_j \operatorname{WF}_s(R(j))\right) \cup \operatorname{Char}(D)`.
+* {forward}`Distribution.IsLocallySobolevAt.of_forall_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallyMemSobolevAt.of_forall_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallyMemBesovAt.of_forall_mem_differentialOperators`,
+  {forward}`Distribution.IsLocallyCkHolderAt.of_forall_mem_differentialOperators`: interior elliptic
+  regularity on $`H^s`, $`H^{s,p}`, and $`B^s_{p,q}`, and the local Schauder theorem on
+  $`C^{j,\alpha}`, for square systems of such transposes.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (3.32)–(3.34) and (4.6)–(4.11), and Lecture II, (3.1)–(3.8).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 8.3.1, and
-  *III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 8.3.1, and
+  _III_, §18.1.
 -/
 
 public section
@@ -127,10 +137,11 @@ section Transpose
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
-/-- **Differential operators shift Besov regularity by their order.** Let `D` be a differential
-operator of order at most `m` on `C^∞(E)`, in Grothendieck's sense. For every distribution `S` on
-an open set `Ω`, the functional `φ ↦ S (D φ)` on test functions on `Ω` is a distribution `R`, which
-is `B^{s - m}_{p,q}` near every point near which `S` is `B^s_{p,q}`. -/
+/-- *Differential operators shift Besov regularity by their order.* Let {lean}`D` be a differential
+operator of order at most {lean}`m` on $`C^{\infty}(E)`, in Grothendieck's sense. For every
+distribution {lean}`S` on an open set {lean}`Ω`, the functional $`\varphi \mapsto S(D(\varphi))` on
+test functions on {lean}`Ω` is a distribution $`R`, which is $`B^{s - m}_{p,q}` near every point
+near which {lean}`S` is $`B^s_{p,q}`. -/
 theorem exists_forall_apply_eq_and_isLocallyMemBesovAt_of_mem_differentialOperators
     (ρ : ContDiffBump (0 : E)) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
@@ -158,9 +169,10 @@ variable {n : ℕ} {Ω : Opens (CoordinateSpace n)}
   {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯ →ₗ[ℝ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯} {r : ℕ} {S R : 𝓓'(Ω, ℂ)}
 
-/-- The transpose `R : φ ↦ S (D φ)` of a distribution `S` by a differential operator `D` of order
-at most `r` that is elliptic at `x` is `∑ i ∈ t, g i ∂^(v i) S` for an operator with smooth real
-coefficients `g i` and orders at most `r`, which is elliptic at `x`. -/
+/-- The transpose $`R : \varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` by a differential
+operator {lean}`D` of order at most {lean}`r` that is elliptic at {lean}`x` is
+$`\sum_{i \in t} g(i) \partial^{v(i)} S` for an operator with smooth real coefficients $`g(i)` and
+orders at most {lean}`r`, which is elliptic at {lean}`x`. -/
 private theorem exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne_zero
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -182,11 +194,12 @@ private theorem exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne
   rw [h]
   exact Complex.ofReal_ne_zero.2 (mul_ne_zero (pow_ne_zero _ (by norm_num)) (hσ ξ hξ))
 
-/-- **Interior elliptic regularity on `H^{s,p}` for differential operators.** Let `1 < p < ∞` and
-let `D` be a differential operator of order at most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense,
-elliptic at `x`: its principal symbol `σ(D)(x, ⟪ξ, ·⟫)` vanishes at no `ξ ≠ 0`. If the transpose
-`R : φ ↦ S (D φ)` of a distribution `S` is `H^{s,p}` near `x`, then `S` is `H^{s + r,p}` near
-`x`. -/
+/-- *Interior elliptic regularity on $`H^{s,p}` for differential operators.* Let $`1 < p < \infty`
+and let {lean}`D` be a differential operator of order at most {lean}`r` on
+$`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's sense, elliptic at {lean}`x`: its principal symbol
+$`\sigma(D)(x, \langle \xi, \cdot \rangle)` vanishes at no $`\xi \ne 0`. If the transpose
+$`R : \varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` is $`H^{s,p}` near {lean}`x`, then
+{lean}`S` is $`H^{s + r,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.of_mem_differentialOperators {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -202,10 +215,10 @@ theorem IsLocallyMemSobolevAt.of_mem_differentialOperators {p : ℝ≥0∞} [Fac
     exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne_zero hD hR hσ
   exact .of_sum_smul_smulLeftCLM_iteratedLineDerivOp hp hp_top hg hk hσ' h
 
-/-- **Interior elliptic regularity on `H^s` for differential operators.** Let `D` be a differential
-operator of order at most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense, elliptic at `x`. If the
-transpose `R : φ ↦ S (D φ)` of a distribution `S` is `H^s` near `x`, then `S` is `H^(s + r)` near
-`x`. -/
+/-- *Interior elliptic regularity on $`H^s` for differential operators.* Let {lean}`D` be a
+differential operator of order at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's
+sense, elliptic at {lean}`x`. If the transpose $`R : \varphi \mapsto S(D(\varphi))` of a
+distribution {lean}`S` is $`H^s` near {lean}`x`, then {lean}`S` is $`H^{s + r}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.of_mem_differentialOperators
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -220,10 +233,11 @@ theorem IsLocallySobolevAt.of_mem_differentialOperators
     exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne_zero hD hR hσ
   exact .of_sum_smul_smulLeftCLM_iteratedLineDerivOp hg hk hσ' h
 
-/-- **Interior elliptic regularity on Besov spaces for differential operators.** Let `1 < p ≤ ∞`
-and `1 ≤ q ≤ ∞`, and let `D` be a differential operator of order at most `r` on `C^∞(ℝⁿ)`, in
-Grothendieck's sense, elliptic at `x`. If the transpose `R : φ ↦ S (D φ)` of a distribution `S` is
-`B^s_{p,q}` near `x`, then `S` is `B^{s + r}_{p,q}` near `x`. -/
+/-- *Interior elliptic regularity on Besov spaces for differential operators.* Let
+$`1 < p \le \infty` and $`1 \le q \le \infty`, and let {lean}`D` be a differential operator of order
+at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's sense, elliptic at {lean}`x`. If
+the transpose $`R : \varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` is $`B^s_{p,q}` near
+{lean}`x`, then {lean}`S` is $`B^{s + r}_{p,q}` near {lean}`x`. -/
 theorem IsLocallyMemBesovAt.of_mem_differentialOperators
     {ρ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hp : 1 < p)
@@ -240,10 +254,11 @@ theorem IsLocallyMemBesovAt.of_mem_differentialOperators
     exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne_zero hD hR hσ
   exact .of_sum_smul_smulLeftCLM_iteratedLineDerivOp hp hg hk hσ' h
 
-/-- **Local Schauder regularity for differential operators.** Let `0 < α < 1`, and let `D` be a
-differential operator of order at most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense, elliptic at `x`.
-If the transpose `R : φ ↦ S (D φ)` of a distribution `S` is a `C^{j,α}` function near `x`, then `S`
-is a `C^{j + r,α}` function near `x`. -/
+/-- *Local Schauder regularity for differential operators.* Let $`0 < \alpha < 1`, and let {lean}`D`
+be a differential operator of order at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in
+Grothendieck's sense, elliptic at {lean}`x`. If the transpose $`R : \varphi \mapsto S(D(\varphi))`
+of a distribution {lean}`S` is a $`C^{j,\alpha}` function near {lean}`x`, then {lean}`S` is a
+$`C^{j + r,\alpha}` function near {lean}`x`. -/
 theorem IsLocallyCkHolderAt.of_mem_differentialOperators
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -259,11 +274,12 @@ theorem IsLocallyCkHolderAt.of_mem_differentialOperators
     exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_and_forall_ne_zero hD hR hσ
   exact .of_sum_smul_smulLeftCLM_iteratedLineDerivOp hg hk hα0 hα1 hσ' h
 
-/-- **Microlocal Sobolev elliptic regularity for differential operators.** Let `D` be a
-differential operator of order at most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense, and let `ξ` be
-noncharacteristic for `D` at `x`: its principal symbol `σ(D)(x, ⟪ξ, ·⟫)` does not vanish. If the
-transpose `R : φ ↦ S (D φ)` of a distribution `S` is microlocally `H^s` at `(x, ξ)`, then `S` is
-microlocally `H^(s + r)` there. -/
+/-- *Microlocal Sobolev elliptic regularity for differential operators.* Let {lean}`D` be a
+differential operator of order at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's
+sense, and let {lean}`ξ` be noncharacteristic for {lean}`D` at {lean}`x`: its principal symbol
+$`\sigma(D)(x, \langle \xi, \cdot \rangle)` does not vanish. If the transpose
+$`R : \varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` is microlocally $`H^s` at
+$`(x, \xi)`, then {lean}`S` is microlocally $`H^{s + r}` there. -/
 theorem IsMicrolocallySobolevAt.of_mem_differentialOperators
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -281,10 +297,12 @@ theorem IsMicrolocallySobolevAt.of_mem_differentialOperators
   rw [hσD]
   exact Complex.ofReal_ne_zero.2 (mul_ne_zero (pow_ne_zero _ (by norm_num)) hξ)
 
-/-- **Microlocal Sobolev elliptic regularity for differential operators**: if `R` is the transpose
-`φ ↦ S (D φ)` of a distribution `S` on `Ω` by a differential operator `D` of order at most `r`,
-then `WF_(s + r)(S) ⊆ WF_s(R) ∪ Char(D)`, where `Char(D)` is the set of `(x, ξ)` at which the
-principal symbol `σ(D)(x, ⟪ξ, ·⟫)` vanishes. -/
+/-- *Microlocal Sobolev elliptic regularity for differential operators*: if {lean}`R` is the
+transpose $`\varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` on {lean}`Ω` by a
+differential operator {lean}`D` of order at most {lean}`r`, then
+$`\operatorname{WF}_{s + r}(S) \subseteq \operatorname{WF}_s(R) \cup \operatorname{Char}(D)`, where
+$`\operatorname{Char}(D)` is the set of $`(x, \xi)` at which the principal symbol
+$`\sigma(D)(x, \langle \xi, \cdot \rangle)` vanishes. -/
 theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differentialOperators
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -300,13 +318,14 @@ theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_union_of_mem_differential
   refine or_iff_not_imp_right.2 fun hσ ↦ mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, fun h ↦ hS ?_⟩
   exact IsMicrolocallySobolevAt.of_mem_differentialOperators hD hR hσ h
 
-/-- **Microlocal Sobolev elliptic regularity for systems of differential operators** (Hörmander I,
-Theorem 8.3.1, on the `H^s` scale). Let `D i j`, for `i j` in a finite type `ι`, be differential
-operators of order at most `m` on `C^∞(ℝⁿ)`, in Grothendieck's sense, and let `ξ` be
-noncharacteristic for the system at `x`: the matrix of the principal symbols
-`σ(D i j)(x, ⟪ξ, ·⟫)` is invertible. If `R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of
-distributions `S i` on `Ω`, and every `R j` is microlocally `H^s` at `(x, ξ)`, then every `S i` is
-microlocally `H^(s + m)` there. -/
+/-- *Microlocal Sobolev elliptic regularity for systems of differential operators* (Hörmander I,
+Theorem 8.3.1, on the $`H^s` scale). Let $`D(i, j)`, for $`i, j` in a finite type {lean}`ι`, be
+differential operators of order at most {lean}`m` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's
+sense, and let {lean}`ξ` be noncharacteristic for the system at {lean}`x`: the matrix of the
+principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible. If $`R(j)` is the
+transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of distributions {lean}`S i` on
+{lean}`Ω`, and every $`R(j)` is microlocally $`H^s` at $`(x, \xi)`, then every {lean}`S i` is
+microlocally $`H^{s + m}` there. -/
 theorem IsMicrolocallySobolevAt.of_forall_mem_differentialOperators {ι : Type*} [Fintype ι]
     [DecidableEq ι] {D : ι → ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯ →ₗ[ℝ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯} {m : ℕ}
@@ -341,11 +360,12 @@ theorem IsMicrolocallySobolevAt.of_forall_mem_differentialOperators {ι : Type*}
       (Set.singleton_subset_iff.2 hx)
     exact ⟨t, (ht x rfl).isMicrolocallySobolevAt ξ⟩
 
-/-- **Microlocal Sobolev elliptic regularity for systems of differential operators**: if `R j` is
-the transpose `φ ↦ ∑ i, S i (D i j φ)` of distributions `S i` on `Ω` by differential operators
-`D i j` of order at most `m`, then `WF_(s + m)(S i) ⊆ (⋃ j, WF_s(R j)) ∪ Char(D)` for every `i`,
-where `Char(D)` is the set of `(x, ξ)` at which the matrix of the principal symbols
-`σ(D i j)(x, ⟪ξ, ·⟫)` is not invertible. -/
+/-- *Microlocal Sobolev elliptic regularity for systems of differential operators*: if $`R(j)` is
+the transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of distributions {lean}`S i` on
+{lean}`Ω` by differential operators $`D(i, j)` of order at most {lean}`m`, then
+$`\operatorname{WF}_{s + m}(S(i)) \subseteq \left(\bigcup_j \operatorname{WF}_s(R(j))\right) \cup \operatorname{Char}(D)`
+for every {lean}`i`, where $`\operatorname{Char}(D)` is the set of $`(x, \xi)` at which the matrix
+of the principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is not invertible. -/
 theorem
     sobolevWaveFrontSet_subset_iUnion_sobolevWaveFrontSet_union_of_forall_mem_differentialOperators
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -383,8 +403,9 @@ variable {n : ℕ} {Ω : Opens (CoordinateSpace n)} {ι : Type*} [Fintype ι] [D
   {v : ∀ p a, Fin (k p a) → CoordinateSpace n} {g : ∀ p, τ p → CoordinateSpace n → ℝ}
 
 omit [DecidableEq ι] in
-/-- The `j`-th frame component of the system `∑ i j, bⱼ (∑ a ∈ t (i, j), g a ∂^(v a)) bᵢ*` applied
-to `T` is `∑ i, ∑ a ∈ t (i, j), g a ∂^(v a) (bᵢ* ∘ T)`. -/
+/-- The {lean}`j`-th frame component of the system
+$`\sum_{i, j} b_j \left(\sum_{a \in t(i, j)} g(a) \partial^{v(a)}\right) b_i^*` applied to {lean}`T`
+is $`\sum_i \sum_{a \in t(i, j)} g(a) \partial^{v(a)} (b_i^* \circ T)`. -/
 private theorem mapCLM_coord_sum_sigma (b : Module.Basis ι ℂ V) (T : 𝓓'(Ω, V)) (j : ι) :
     mapCLM ((b.coord j).toContinuousLinearMap.restrictScalars ℝ)
       (∑ a ∈ Finset.univ.sigma t, mapCLM
@@ -398,9 +419,9 @@ private theorem mapCLM_coord_sum_sigma (b : Module.Basis ι ℂ V) (T : 𝓓'(Ω
     Finsupp.single_apply]
 
 omit [DecidableEq ι] in
-/-- The frame components of the differential symbol of order `m` of the system
-`∑ i j, bⱼ (∑ a ∈ t (i, j), g a ∂^(v a)) bᵢ*` are `i ^ m` times the principal symbols of its scalar
-entries. -/
+/-- The frame components of the differential symbol of order {lean}`m` of the system
+$`\sum_{i, j} b_j \left(\sum_{a \in t(i, j)} g(a) \partial^{v(a)}\right) b_i^*` are $`i^m` times the
+principal symbols of its scalar entries. -/
 private theorem coord_differentialSymbol_sigma_apply (b : Module.Basis ι ℂ V) (m : ℕ)
     (x ξ : CoordinateSpace n) (w : V) (j : ι) :
     b.coord j (differentialSymbol {a ∈ Finset.univ.sigma t | k a.1 a.2 = m} (fun a ↦ v a.1 a.2)
@@ -423,9 +444,9 @@ private theorem coord_differentialSymbol_sigma_apply (b : Module.Basis ι ℂ V)
     ring
   · simp
 
-/-- If the matrix of the principal symbols of the scalar entries is invertible at `(x, ξ)`, then so
-is the differential symbol of the top-order part of the system
-`∑ i j, bⱼ (∑ a ∈ t (i, j), g a ∂^(v a)) bᵢ*`. -/
+/-- If the matrix of the principal symbols of the scalar entries is invertible at $`(x, \xi)`, then
+so is the differential symbol of the top-order part of the system
+$`\sum_{i, j} b_j \left(\sum_{a \in t(i, j)} g(a) \partial^{v(a)}\right) b_i^*`. -/
 private theorem isInvertible_differentialSymbol_sigma (b : Module.Basis ι ℂ V) {m : ℕ}
     {x ξ : CoordinateSpace n}
     (h : (Matrix.of fun i j ↦ principalSymbol (t (i, j)) (fun a y ↦ 1 * (g (i, j) a y : ℂ))
@@ -447,12 +468,13 @@ private theorem isInvertible_differentialSymbol_sigma (b : Module.Basis ι ℂ V
 variable {D : ι → ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯ →ₗ[ℝ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯} {r : ℕ} {x : CoordinateSpace n}
 
-/-- **Ellipticity of a system in coordinates is an open condition.** Let the scalar entries
-`∑ a ∈ t (i, j), g a ∂^(v a)` of orders at most `r` have the principal symbols `(-1) ^ r` times
-those of differential operators `D i j` on `C^∞(ℝⁿ)` whose matrix of principal symbols is invertible
-at `x` at every `ξ ≠ 0`. Then the top-order differential symbol of the system
-`∑ i j, bⱼ (∑ a ∈ t (i, j), g a ∂^(v a)) bᵢ*` is invertible at every point of an open neighbourhood
-of `x` and every `ξ ≠ 0`. -/
+/-- *Ellipticity of a system in coordinates is an open condition.* Let the scalar entries
+$`\sum_{a \in t(i, j)} g(a) \partial^{v(a)}` of orders at most {lean}`r` have the principal symbols
+$`(-1)^r` times those of differential operators $`D(i, j)` on $`C^{\infty}(\mathbb{R}^n)` whose
+matrix of principal symbols is invertible at {lean}`x` at every $`\xi \ne 0`. Then the top-order
+differential symbol of the system
+$`\sum_{i, j} b_j \left(\sum_{a \in t(i, j)} g(a) \partial^{v(a)}\right) b_i^*` is invertible at
+every point of an open neighbourhood of {lean}`x` and every $`\xi \ne 0`. -/
 private theorem exists_isOpen_forall_isInvertible_differentialSymbol_sigma
     (b : Module.Basis ι ℂ V) (hg : ∀ p a, ContDiff ℝ ∞ (g p a)) (hk : ∀ p, ∀ a ∈ t p, k p a ≤ r)
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
@@ -493,9 +515,11 @@ private theorem exists_isOpen_forall_isInvertible_differentialSymbol_sigma
     exact hO y hy ξ hξ⟩
 
 omit [DecidableEq ι] in
-/-- **Locality of a square system of transposes.** Let `R j : φ ↦ ∑ i, S i (D i j φ)` on `Ω`, and
-let `R' (i, j) : φ ↦ u i (D i j φ)` on `ℝⁿ` for distributions `u i` that agree with `S i` on an open
-set `B ≤ Ω`. Then `∑ i, R' (i, j)` agrees with `R j` on `B`. -/
+/-- *Locality of a square system of transposes.* Let
+$`R(j) : \varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` on {lean}`Ω`, and let
+$`R'(i, j) : \varphi \mapsto u(i)(D(i, j)(\varphi))` on $`\mathbb{R}^n` for distributions $`u(i)`
+that agree with $`S(i)` on an open set $`B \le \Omega`. Then {lean}`∑ i, R' (i, j)` agrees with
+{lean}`R j` on {lean}`B`. -/
 private theorem restrictCLM_sum_eq_restrictCLM_of_forall_mem_differentialOperators
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -527,12 +551,13 @@ private theorem restrictCLM_sum_eq_restrictCLM_of_forall_mem_differentialOperato
   rw [hR' (i, j) _ (TestFunction.monoCLM ℝ (ψ i)) f (by simp [f]) (by simp [hψ]),
     ← restrictCLM_apply, hu i, restrictCLM_apply]
 
-/-- **Interior elliptic regularity on `H^s` for square systems of differential operators.** Let
-`D i j`, for `i j` in a finite type `ι`, be differential operators of order at most `r` on
-`C^∞(ℝⁿ)`, in Grothendieck's sense, whose matrix of principal symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is
-invertible at every `ξ ≠ 0`. If `R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of distributions
-`S i` on `Ω`, and every `R j` is `H^s` near `x`, then every `S i` is `H^(s + r)` near `x`. In local
-frames, a differential operator between vector bundles is such a system. -/
+/-- *Interior elliptic regularity on $`H^s` for square systems of differential operators.* Let
+$`D(i, j)`, for $`i, j` in a finite type {lean}`ι`, be differential operators of order at most
+{lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's sense, whose matrix of principal symbols
+$`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at every $`\xi \ne 0`. If $`R(j)` is
+the transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of distributions {lean}`S i` on
+{lean}`Ω`, and every $`R(j)` is $`H^s` near {lean}`x`, then every {lean}`S i` is $`H^{s + r}` near
+{lean}`x`. In local frames, a differential operator between vector bundles is such a system. -/
 theorem IsLocallySobolevAt.of_forall_mem_differentialOperators
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -594,8 +619,10 @@ theorem IsLocallySobolevAt.of_forall_mem_differentialOperators
     isLocallySobolevAt_restrictCLM_iff hBΩ hxB] at hUi
 
 omit [DecidableEq ι] in
-/-- The `j`-th frame component of the system `∑ i j, bⱼ (∑ a ∈ t (i, j), β a ∂^(v a)) bᵢ*` applied
-to a tempered distribution `U` is `∑ i, ∑ a ∈ t (i, j), β a ∂^(v a) (bᵢ* ∘ U)`. -/
+/-- The {lean}`j`-th frame component of the system
+$`\sum_{i, j} b_j \left(\sum_{a \in t(i, j)} \beta(a) \partial^{v(a)}\right) b_i^*` applied to a
+tempered distribution {lean}`U` is
+$`\sum_i \sum_{a \in t(i, j)} \beta(a) \partial^{v(a)} (b_i^* \circ U)`. -/
 private theorem postcomp_coord_sum_sigma (b : Module.Basis ι ℂ V)
     (β : ∀ q, τ q → CoordinateSpace n → ℂ) (U : 𝓢'(CoordinateSpace n, V)) (j : ι) :
     PointwiseConvergenceCLM.postcomp _ (b.coord j).toContinuousLinearMap
@@ -613,8 +640,10 @@ private theorem postcomp_coord_sum_sigma (b : Module.Basis ι ℂ V)
   simp [Finset.sum_sigma, Fintype.sum_prod_type, Finsupp.single_apply]
 
 omit [DecidableEq ι] in
-/-- **A square system of transposes is the sum of its entries.** If `R j : φ ↦ ∑ i, S i (D i j φ)`
-on `Ω` and `R' (i, j)` is the transpose `φ ↦ S i (D i j φ)`, then `R j = ∑ i, R' (i, j)`. -/
+/-- *A square system of transposes is the sum of its entries.* If
+$`R(j) : \varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` on {lean}`Ω` and $`R'(i, j)` is the
+transpose $`\varphi \mapsto S(i)(D(i, j)(\varphi))`, then {lean}`R j = ∑ i, R' (i, j)`.
+-/
 private theorem eq_sum_of_forall_mem_differentialOperators
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯
@@ -639,8 +668,8 @@ private theorem eq_sum_of_forall_mem_differentialOperators
   exact Finset.sum_congr rfl fun i _ ↦ (hR' (i, j) φ (ψ i) f rfl (hψ i)).symm
 
 omit [DecidableEq ι] in
-/-- **Finite order of a cut-off family.** For `1 < p < ∞`, the tempered distribution
-`∑ i, bᵢ (χ Sᵢ)` lies in some `H^{r,p}`. -/
+/-- *Finite order of a cut-off family.* For $`1 < p < \infty`, the tempered distribution
+$`\sum_i b_i (\chi S_i)` lies in some $`H^{r,p}`. -/
 private theorem exists_memSobolev_sum_postcomp_cutoffTempered {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (b : Module.Basis ι ℂ V) (S : ι → 𝓓'(Ω, ℂ))
     (χ : 𝓓(Ω, ℂ)) :
@@ -652,11 +681,12 @@ private theorem exists_memSobolev_sum_postcomp_cutoffTempered {p : ℝ≥0∞} [
     ((hr₀ i).of_le (hr (Set.mem_range_self i))).postcomp _⟩
 
 omit [DecidableEq ι] in
-/-- The analytic core of elliptic regularity for square systems on `H^{s,p}`. Let
-`R j = ∑ i, ∑ a ∈ t (i, j), g a ∂^(v a) S i`, let `χ = 1` on the supports of `ψ` and `φ`, and let
-`β` be the coefficients of a system elliptic above some radius which agree with `g a • bⱼ bᵢ*` where
-`ψ = 1` near the support of `φ`. If every `ψ R j` is `H^{s,p}`, then every `φ S i` is
-`H^{s + r,p}`, for `1 < p < ∞`. -/
+/-- The analytic core of elliptic regularity for square systems on $`H^{s,p}`. Let
+$`R(j) = \sum_i \sum_{a \in t(i, j)} g(a) \partial^{v(a)} S(i)`, let $`\chi = 1` on the supports of
+{lean}`ψ` and {lean}`φ`, and let {lean}`β` be the coefficients of a system elliptic above some
+radius which agree with $`g a \cdot b_j b_i^*` where $`\psi = 1` near the support of {lean}`φ`. If
+every $`\psi R j` is $`H^{s,p}`, then every $`\varphi S i` is $`H^{s + r,p}`, for $`1 < p < \infty`.
+-/
 private theorem memSobolev_cutoffTempered_of_isEllipticAbove_sigma {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hg : ∀ q a, ContDiff ℝ ∞ (g q a)) {r : ℕ}
     (hk : ∀ a ∈ Finset.univ.sigma t, k a.1 a.2 ≤ r) {S R : ι → 𝓓'(Ω, ℂ)}
@@ -714,13 +744,14 @@ private theorem memSobolev_cutoffTempered_of_isEllipticAbove_sigma {p : ℝ≥0�
   have hi := hreg.postcomp (b.coord i).toContinuousLinearMap
   rwa [TemperedDistribution.postcomp_smulLeftCLM, hUc, smulLeftCLM_cutoffTempered (S i) hχφ] at hi
 
-/-- **Interior elliptic regularity on `H^{s,p}` for square systems of differential operators.** Let
-`1 < p < ∞`, and let `D i j`, for `i j` in a finite type `ι`, be differential operators of order at
-most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense, whose matrix of principal symbols
-`σ(D i j)(x, ⟪ξ, ·⟫)` is invertible at every `ξ ≠ 0`. If `R j` is the transpose
-`φ ↦ ∑ i, S i (D i j φ)` of distributions `S i` on `Ω`, and every `R j` is `H^{s,p}` near `x`, then
-every `S i` is `H^{s + r,p}` near `x`. In local frames, a differential operator between vector
-bundles is such a system. -/
+/-- *Interior elliptic regularity on $`H^{s,p}` for square systems of differential operators.* Let
+$`1 < p < \infty`, and let $`D(i, j)`, for $`i, j` in a finite type {lean}`ι`, be differential
+operators of order at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's sense, whose
+matrix of principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at every
+$`\xi \ne 0`. If $`R(j)` is the transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of
+distributions {lean}`S i` on {lean}`Ω`, and every $`R(j)` is $`H^{s,p}` near {lean}`x`, then every
+{lean}`S i` is $`H^{s + r,p}` near {lean}`x`. In local frames, a differential operator between
+vector bundles is such a system. -/
 theorem IsLocallyMemSobolevAt.of_forall_mem_differentialOperators {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
@@ -766,14 +797,16 @@ theorem IsLocallyMemSobolevAt.of_forall_mem_differentialOperators {p : ℝ≥0�
     memSobolev_cutoffTempered_of_isEllipticAbove_sigma hp hp_top hg hk' hRS hχψ (hφ φ hφs).1 hβ hR₀
       (hφ φ hφs).2 (fun j ↦ hRU j ψ (hψU.trans (iInter_subset _ j))) i⟩
 
-/-- **Interior elliptic regularity on Besov spaces for square systems of differential
-operators.** Let `1 < p ≤ ∞` and `1 ≤ q ≤ ∞`, and let `D i j`, for `i j` in a finite type `ι`, be
-differential operators of order at most `r` on `C^∞(ℝⁿ)`, in Grothendieck's sense, whose matrix of
-principal symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is invertible at every `ξ ≠ 0`. If `R j` is the transpose
-`φ ↦ ∑ i, S i (D i j φ)` of distributions `S i` on `Ω`, and every `R j` is `B^s_{p,q}` near `x`,
-then every `S i` is `B^{s + r}_{p,q}` near `x`. For `p = q = ∞` this is regularity on the
-Hölder–Zygmund scale `𝒞^s`. In local frames, a differential operator between vector bundles is
-such a system. -/
+/-- *Interior elliptic regularity on Besov spaces for square systems of differential operators.* Let
+$`1 < p \le \infty` and $`1 \le q \le \infty`, and let $`D(i, j)`, for $`i, j` in a finite type
+{lean}`ι`, be differential operators of order at most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in
+Grothendieck's sense, whose matrix of principal symbols
+$`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at every $`\xi \ne 0`. If $`R(j)` is
+the transpose $`\varphi \mapsto \sum_i S(i)(D(i, j)(\varphi))` of distributions {lean}`S i` on
+{lean}`Ω`, and every $`R(j)` is $`B^s_{p,q}` near {lean}`x`, then every {lean}`S i` is
+$`B^{s + r}_{p,q}` near {lean}`x`. For $`p = q = \infty` this is regularity on the Hölder–Zygmund
+scale $`\mathcal{C}^s`. In local frames, a differential operator between vector bundles is such a
+system. -/
 theorem IsLocallyMemBesovAt.of_forall_mem_differentialOperators
     {ρ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hp : 1 < p)
@@ -807,12 +840,13 @@ theorem IsLocallyMemBesovAt.of_forall_mem_differentialOperators
       (singleton_subset_iff.2 hx)
     exact ⟨t, ht x rfl⟩
 
-/-- **Local Schauder regularity for square systems of differential operators.** Let `0 < α < 1`,
-and let `D i j`, for `i j` in a finite type `ι`, be differential operators of order at most `r` on
-`C^∞(ℝⁿ)`, in Grothendieck's sense, whose matrix of principal symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is
-invertible at every `ξ ≠ 0`. If `R l` is the transpose `φ ↦ ∑ i, S i (D i l φ)` of distributions
-`S i` on `Ω`, and every `R l` is a `C^{j,α}` function near `x`, then every `S i` is a
-`C^{j + r,α}` function near `x`. -/
+/-- *Local Schauder regularity for square systems of differential operators.* Let $`0 < \alpha < 1`,
+and let $`D(i, j)`, for $`i, j` in a finite type {lean}`ι`, be differential operators of order at
+most {lean}`r` on $`C^{\infty}(\mathbb{R}^n)`, in Grothendieck's sense, whose matrix of principal
+symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible at every $`\xi \ne 0`. If
+$`R(l)` is the transpose $`\varphi \mapsto \sum_i S(i)(D(i, l)(\varphi))` of distributions
+{lean}`S i` on {lean}`Ω`, and every $`R(l)` is a $`C^{j,\alpha}` function near {lean}`x`, then every
+{lean}`S i` is a $`C^{j + r,\alpha}` function near {lean}`x`. -/
 theorem IsLocallyCkHolderAt.of_forall_mem_differentialOperators
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ
       C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯

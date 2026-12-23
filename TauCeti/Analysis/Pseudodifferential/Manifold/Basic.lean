@@ -16,122 +16,130 @@ import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. A complex-linear operator `P` on the complex-valued smooth
-functions on `M` is read in a chart `e` of the maximal smooth atlas through two cutoffs `φ` and `ψ`
-with compact supports in the chart target: its chart compression is the operator
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. A complex-linear operator $`P` on the
+complex-valued smooth functions on $`M` is read in a chart $`e` of the maximal smooth atlas through
+two cutoffs $`\varphi` and $`\psi` with compact supports in the chart target: its chart compression
+is the operator
 
-`u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹`
+$`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}`
 
-on functions on `ℝⁿ` (`OpenPartialHomeomorph.complexChartCompression`). Following Hörmander
-(III, Definition 18.1.20, for properly supported operators), `P` is a **classical
-pseudodifferential operator of order `m`** when it is properly supported and every such
-compression, for every chart and every pair of cutoffs, is the left quantization `Op(a)` of a
-classical symbol `a` of order `m` on Schwartz functions
-(`TauCeti.classicalPseudodifferentialOperators`). No smoothing remainder needs to be added
+on functions on $`\mathbb{R}^n` ({name}`OpenPartialHomeomorph.complexChartCompression`). Following
+Hörmander (III, Definition 18.1.20, for properly supported operators), $`P` is a *classical
+pseudodifferential operator of order $`m`* when it is properly supported and every such compression,
+for every chart and every pair of cutoffs, is the left quantization $`\operatorname{Op}(a)` of a
+classical symbol $`a` of order $`m` on Schwartz functions
+({forward}`TauCeti.classicalPseudodifferentialOperators`). No smoothing remainder needs to be added
 separately: a smoothing symbol is a classical symbol of every order
-(`TauCeti.ClassicalSymbol.ofIsSmoothing`), so the operators `Op(a) + Op(r)` with `r` smoothing are
-already of this form.
+({name}`TauCeti.ClassicalSymbol.ofIsSmoothing`), so the operators
+$`\operatorname{Op}(a) + \operatorname{Op}(r)` with $`r` smoothing are already of this form.
 
 The charts range over the whole maximal atlas, which also contains the charts whose domain is a
-disjoint union of two small coordinate balls mapped to disjoint balls of `ℝⁿ`; on such a chart,
-cutoffs with disjoint supports in the two balls see the part of `P` between two distant points.
-So the condition also controls `P` off the diagonal, which is why it is imposed in every chart
-and not only in the charts of a fixed atlas. Once the part of `P` off the diagonal is known to have
-order `-∞`, the charts of one covering atlas suffice
-(`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`).
+disjoint union of two small coordinate balls mapped to disjoint balls of $`\mathbb{R}^n`; on such a
+chart, cutoffs with disjoint supports in the two balls see the part of $`P` between two distant
+points. So the condition also controls $`P` off the diagonal, which is why it is imposed in every
+chart and not only in the charts of a fixed atlas. Once the part of $`P` off the diagonal is known
+to have order $`-\infty`, the charts of one covering atlas suffice
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Atlas")}`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`).
 
-The chart compressions only apply `P` to compactly supported functions. The operators here are
-defined on all smooth functions, so the class also asks `P` to be properly supported: for every
-compact set `K` there is a compact set `K'` such that `P` sends functions supported in `K` to
-functions supported in `K'`, and `P f` vanishes on `K` whenever `f` vanishes near `K'`. The second
-condition makes `P f` on `K` depend only on `f` near `K'`. On a smooth manifold, multiplying `f`
-by a compactly supported cutoff equal to `1` near `K'` then shows that `P` is determined by its
-values on compactly supported functions, and hence by its chart compressions.
+The chart compressions only apply $`P` to compactly supported functions. The operators here are
+defined on all smooth functions, so the class also asks $`P` to be properly supported: for every
+compact set $`K` there is a compact set $`K'` such that $`P` sends functions supported in $`K` to
+functions supported in $`K'`, and $`P(f)` vanishes on $`K` whenever $`f` vanishes near $`K'`. The
+second condition makes $`P(f)` on $`K` depend only on $`f` near $`K'`. On a smooth manifold,
+multiplying $`f` by a compactly supported cutoff equal to $`1` near $`K'` then shows that $`P` is
+determined by its values on compactly supported functions, and hence by its chart compressions.
 
 ## Main results
 
-* `TauCeti.IsProperlySupported P`: the operator `P` is properly supported. The identity, sums,
-  scalar multiples, compositions (`TauCeti.IsProperlySupported.comp`), products with smooth
-  functions on either side and local operators (`TauCeti.IsProperlySupported.of_local`) are
-  properly supported. A local operator takes the same value at `x` on functions that agree near
-  `x` (`TauCeti.apply_eq_of_eventuallyEq_of_local`) and does not enlarge supports
-  (`TauCeti.apply_eq_zero_of_notMem_tsupport_of_local`). On a compact set, a properly supported
-  operator only sees its input on another compact set
-  (`TauCeti.IsProperlySupported.exists_isCompact_forall_eqOn`), so that `f P θ = f P` for a
-  compactly supported `f` and a compactly supported `θ` equal to `1` there
-  (`TauCeti.IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_eq`).
-* `TauCeti.IsProperlySupported.locallyFinite_setOf_mem_union_and_mulLeft_comp_comp_mulLeft_ne_zero`:
-  for a properly supported `P` and compactly supported functions `gᵢ` with locally finite supports,
-  only finitely many pieces `gᵢ P gⱼ` are nonzero near every compact set
-  (`TauCeti.IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_left` and
-  `TauCeti.IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_right`).
-* `TauCeti.isProperlySupported_locallyFiniteSum`: the locally finite sum
-  `ContMDiffMap.locallyFiniteSum P hP` of operators `f ↦ ∑ᵢ Pᵢ f` is properly supported when the
-  outputs of `Pᵢ` lie in compact sets `Sᵢ` forming a locally finite family and each `Pᵢ` only sees
-  its input near `Sᵢ`.
-* `TauCeti.classicalPseudodifferentialOperators m`: the properly supported operators all of whose
-  chart compressions are quantizations of classical symbols of order `m`, a complex submodule of
-  the operators on `C^∞(M, ℂ)`.
-* `TauCeti.exists_hasNearDiagonalKernel_of_eq_complexChartCompression`: the symbol of a chart
-  compression has its kernel supported within a bounded distance of the diagonal.
-* `TauCeti.classicalPseudodifferentialOperators_le`: an operator of order `m - k`, `k ∈ ℕ`, has
-  order `m`.
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem`: the class is
-  local; a properly supported operator which near every compact set agrees with a classical
-  pseudodifferential operator of order `m` is one.
-* `TauCeti.mem_classicalPseudodifferentialOperators_iff_forall_isCompact`: membership is local on
-  inputs. A properly supported operator has order `m` exactly when, on the functions supported in
-  any given compact set, it agrees with some operator of order `m`.
-* `TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`: a locally finite sum
-  `ContMDiffMap.locallyFiniteSum P hP = ∑ᵢ Pᵢ` of classical pseudodifferential operators of
-  order `m` is one, provided each `Pᵢ` has outputs supported in a compact set `Sᵢ` and only sees its
-  input near `Sᵢ`, with `(Sᵢ)` locally finite. Near a compact set only finitely many `Pᵢ` matter.
-  Without the second condition, the sum is one as soon as it is properly supported
-  (`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlySupported`).
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_forall_isCompact`: a properly supported
-  operator which agrees on every compact set with a classical pseudodifferential operator of
-  order `m` is one.
-* `TauCeti.conj_mem_classicalPseudodifferentialOperators_iff`: invariance under diffeomorphisms.
-  For a diffeomorphism `Φ : N → M`, the transport `f ↦ (P (f ∘ Φ⁻¹)) ∘ Φ` of `P` to `N` is a
-  classical pseudodifferential operator of order `m` exactly when `P` is one; proper support is
-  transported by `TauCeti.IsProperlySupported.conj`. Since the class is defined through every
-  chart of the maximal atlas, the chart compressions of the transport are chart compressions of `P`
-  (`OpenPartialHomeomorph.complexChartCompression_conj`).
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`: on a manifold modelled on `ℝ⁰`,
-  every properly supported operator has every order.
-* `TauCeti.id_mem_classicalPseudodifferentialOperators` and
-  `TauCeti.mulLeft_mem_classicalPseudodifferentialOperators`: the identity and multiplication by a
-  smooth function have order `0`.
-* `TauCeti.mulLeft_comp_mem_classicalPseudodifferentialOperators` and
-  `TauCeti.comp_mulLeft_mem_classicalPseudodifferentialOperators`: multiplying an operator of order
-  `m` by a smooth function, on either side, gives an operator of order `m`.
-* `TauCeti.complexifyLinearMap_mem_classicalPseudodifferentialOperators`: the complexification of a
-  differential operator of order at most `m` on the real-valued smooth functions on `M`, in
-  Grothendieck's sense, is a classical pseudodifferential operator of order `m`. Its symbol in a
-  chart is the polynomial symbol of the compression, with no smoothing remainder
-  (`ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression`).
-  Applied to a function `(θ w) ∘ e` pulled back from a chart, when `θ = 1` on the support of `w`,
-  it is the pullback of the quantization of the symbol of its chart compression by `θ`
-  (`TauCeti.complexifyLinearMap_complexCutoffPullback_eq_quantizeSchwartzValue`).
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_mem_differentialOperators`: more generally,
-  a complex-linear differential operator of order at most `m` on the complex-valued smooth
-  functions, for commutators with complex-valued functions, is a classical pseudodifferential
-  operator of order `m`, being `A + i B` for complexifications `A` and `B` of real ones: the real
-  and imaginary parts `u ↦ Re (Q u)` and `u ↦ Im (Q u)` on real-valued functions are real
-  differential operators of order at most `m`
-  (`TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`,
-  `TauCeti.im_comp_restrictScalars_comp_ofReal_mem_differentialOperators`).
+* {forward}`TauCeti.IsProperlySupported` $`P`: the operator $`P` is properly supported. The
+  identity, sums, scalar multiples, compositions ({forward}`TauCeti.IsProperlySupported.comp`),
+  products with smooth functions on either side and local operators
+  ({forward}`TauCeti.IsProperlySupported.of_local`) are properly supported. A local operator takes
+  the same value at $`x` on functions that agree near $`x`
+  ({forward}`TauCeti.apply_eq_of_eventuallyEq_of_local`) and does not enlarge supports
+  ({forward}`TauCeti.apply_eq_zero_of_notMem_tsupport_of_local`). On a compact set, a properly
+  supported operator only sees its input on another compact set
+  ({forward}`TauCeti.IsProperlySupported.exists_isCompact_forall_eqOn`), so that $`f P \theta = f P`
+  for a compactly supported $`f` and a compactly supported $`\theta` equal to $`1` there
+  ({forward}`TauCeti.IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_eq`).
+* {forward}`TauCeti.IsProperlySupported.locallyFinite_setOf_mem_union_and_mulLeft_comp_comp_mulLeft_ne_zero`:
+  for a properly supported $`P` and compactly supported functions $`g_i` with locally finite
+  supports, only finitely many pieces $`g_i P g_j` are nonzero near every compact set
+  ({forward}`TauCeti.IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_left` and
+  {forward}`TauCeti.IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_right`).
+* {forward}`TauCeti.isProperlySupported_locallyFiniteSum`: the locally finite sum
+  {name}`ContMDiffMap.locallyFiniteSum` of operators $`f \mapsto \sum_i P_i(f)` is properly
+  supported when the outputs of $`P_i` lie in compact sets $`S_i` forming a locally finite family
+  and each $`P_i` only sees its input near $`S_i`.
+* {forward}`TauCeti.classicalPseudodifferentialOperators` $`m`: the properly supported operators all
+  of whose chart compressions are quantizations of classical symbols of order $`m`, a complex
+  submodule of the operators on $`C^{\infty}(M, \mathbb{C})`.
+* {forward}`TauCeti.exists_hasNearDiagonalKernel_of_eq_complexChartCompression`: the symbol of a
+  chart compression has its kernel supported within a bounded distance of the diagonal.
+* {forward}`TauCeti.classicalPseudodifferentialOperators_le`: an operator of order $`m - k`,
+  $`k \in \mathbb{N}`, has order $`m`.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem`: the class
+  is local; a properly supported operator which near every compact set agrees with a classical
+  pseudodifferential operator of order $`m` is one.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_forall_isCompact`: membership is
+  local on inputs. A properly supported operator has order $`m` exactly when, on the functions
+  supported in any given compact set, it agrees with some operator of order $`m`.
+* {forward}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`: a locally finite sum
+  $`\sum_i P_i` ({name}`ContMDiffMap.locallyFiniteSum`) of classical pseudodifferential operators
+  of order $`m` is one, provided each $`P_i` has outputs supported in a compact set $`S_i` and
+  only sees its input near $`S_i`, with $`(S_i)` locally finite. Near a compact set only finitely
+  many $`P_i` matter. Without the second condition, the sum is one as soon as it is
+  properly supported
+  ({forward}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlySupported`).
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_isCompact`: a properly
+  supported operator which agrees on every compact set with a classical pseudodifferential operator
+  of order $`m` is one.
+* {forward}`TauCeti.conj_mem_classicalPseudodifferentialOperators_iff`: invariance under
+  diffeomorphisms. For a diffeomorphism $`\Phi : N \to M`, the transport
+  $`f \mapsto (P (f \circ \Phi^{-1})) \circ \Phi` of $`P` to $`N` is a classical pseudodifferential
+  operator of order $`m` exactly when $`P` is one; proper support is transported by
+  {forward}`TauCeti.IsProperlySupported.conj`. Since the class is defined through every chart of the
+  maximal atlas, the chart compressions of the transport are chart compressions of $`P`
+  ({name}`OpenPartialHomeomorph.complexChartCompression_conj`).
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`: on a manifold modelled
+  on $`\mathbb{R}^0`, every properly supported operator has every order.
+* {forward}`TauCeti.id_mem_classicalPseudodifferentialOperators` and
+  {forward}`TauCeti.mulLeft_mem_classicalPseudodifferentialOperators`: the identity and
+  multiplication by a smooth function have order $`0`.
+* {forward}`TauCeti.mulLeft_comp_mem_classicalPseudodifferentialOperators` and
+  {forward}`TauCeti.comp_mulLeft_mem_classicalPseudodifferentialOperators`: multiplying an operator
+  of order $`m` by a smooth function, on either side, gives an operator of order $`m`.
+* {forward}`TauCeti.complexifyLinearMap_mem_classicalPseudodifferentialOperators`: the
+  complexification of a differential operator of order at most $`m` on the real-valued smooth
+  functions on $`M`, in Grothendieck's sense, is a classical pseudodifferential operator of order
+  $`m`. Its symbol in a chart is the polynomial symbol of the compression, with no smoothing
+  remainder
+  ({forward (full := TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression)}`ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression`).
+  Applied to a function $`(\theta w) \circ e` pulled back from a chart, when $`\theta = 1` on the
+  support of $`w`, it is the pullback of the quantization of the symbol of its chart compression by
+  $`\theta` ({forward}`TauCeti.complexifyLinearMap_complexCutoffPullback_eq_quantizeSchwartzValue`).
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_mem_differentialOperators`: more
+  generally, a complex-linear differential operator of order at most $`m` on the complex-valued
+  smooth functions, for commutators with complex-valued functions, is a classical pseudodifferential
+  operator of order $`m`, being $`A + i B` for complexifications $`A` and $`B` of real ones: the
+  real and imaginary parts $`u \mapsto \operatorname{Re}(Q(u))` and
+  $`u \mapsto \operatorname{Im}(Q(u))` on real-valued functions are real differential operators of
+  order at most $`m` ({name}`TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`,
+  {name}`TauCeti.im_comp_restrictScalars_comp_ofReal_mem_differentialOperators`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Definition
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Definition
   18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
 -/
 
 public section
@@ -149,10 +157,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 section ProperSupport
 
-/-- An operator `P` on the complex-valued smooth functions on `M` is **properly supported** when
-for every compact set `K` there is a compact set `K'` such that `P f` is supported in `K'`
-whenever `f` is supported in `K`, and `P f` vanishes on `K` whenever `f` vanishes on a
-neighbourhood of `K'`. -/
+/-- An operator {lean}`P` on the complex-valued smooth functions on {lean}`M` is *properly
+supported* when for every compact set $`K` there is a compact set $`K'` such that $`P(f)` is
+supported in $`K'` whenever $`f` is supported in $`K`, and $`P(f)` vanishes on $`K` whenever $`f`
+vanishes on a neighbourhood of $`K'`. -/
 def IsProperlySupported
     (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) : Prop :=
@@ -236,10 +244,10 @@ theorem IsProperlySupported.comp_mulLeft (hP : IsProperlySupported P)
     exact tsupport_mul_subset_right.trans hf
   · simp [hy]
 
-/-- **Localizing by compactly supported functions gives a properly supported operator.** For
-compactly supported smooth functions `f` and `g`, the operator `u ↦ f · P (g u)` is properly
-supported, for every operator `P`: its outputs are supported in the support of `f`, and it only
-depends on its input on the support of `g`. -/
+/-- *Localizing by compactly supported functions gives a properly supported operator.* For compactly
+supported smooth functions {lean}`f` and {lean}`g`, the operator {lean}`fun u ↦ f * P (g * u)` is
+properly supported, for every operator {lean}`P`: its outputs are supported in the support of
+{lean}`f`, and it only depends on its input on the support of {lean}`g`. -/
 theorem isProperlySupported_mulLeft_comp_comp_mulLeft
     {f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hf : HasCompactSupport f)
     (hg : HasCompactSupport g) :
@@ -255,9 +263,9 @@ theorem isProperlySupported_mulLeft_comp_comp_mulLeft
       · simp [image_eq_zero_of_notMem_tsupport hy]
     simp [hgu]⟩
 
-/-- **A properly supported operator only sees its input on a compact set.** For a properly
-supported operator `P` and a compact set `K`, there is a compact set `K'` such that `P f` and
-`P g` agree on `K` whenever `f` and `g` agree on `K'`. -/
+/-- *A properly supported operator only sees its input on a compact set.* For a properly supported
+operator {lean}`P` and a compact set {lean}`K`, there is a compact set $`K'` such that $`P(f)` and
+$`P(g)` agree on {lean}`K` whenever $`f` and $`g` agree on $`K'`. -/
 theorem IsProperlySupported.exists_isCompact_forall_eqOn (hP : IsProperlySupported P) {K : Set M}
     (hK : IsCompact K) :
     ∃ K' : Set M, IsCompact K' ∧ ∀ f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -271,10 +279,11 @@ theorem IsProperlySupported.exists_isCompact_forall_eqOn (hP : IsProperlySupport
     simp [hfg (interior_subset hy)]) x hx
   simpa [sub_eq_zero] using h
 
-/-- **A properly supported operator localized on the left sees a compactly supported part of its
-input.** If `P` is properly supported and `f` is a compactly supported smooth function, there is a
-compactly supported smooth function `θ` with `f P θ = f P`: on the support of `f`, the outputs of
-`P` only depend on the inputs on a compact set, and `θ` equals `1` near it. -/
+/-- *A properly supported operator localized on the left sees a compactly supported part of its
+input.* If {lean}`P` is properly supported and {lean}`f` is a compactly supported smooth function,
+there is a compactly supported smooth function $`\theta` with $`f P \theta = f P`: on the support of
+{lean}`f`, the outputs of {lean}`P` only depend on the inputs on a compact set, and $`\theta` equals
+$`1` near it. -/
 theorem IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_eq [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : IsProperlySupported P)
     {f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hf : HasCompactSupport f) :
@@ -290,7 +299,7 @@ theorem IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_e
     exact hPK' _ _ (fun y hy ↦ by simp [hθ.self_of_nhdsSet y hy]) hx
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul, zero_mul]
 
-/-- **Composition.** The composition of two properly supported operators is properly
+/-- *Composition.* The composition of two properly supported operators is properly
 supported. -/
 theorem IsProperlySupported.comp (hP : IsProperlySupported P) (hQ : IsProperlySupported Q) :
     IsProperlySupported (P ∘ₗ Q) := by
@@ -304,8 +313,8 @@ theorem IsProperlySupported.comp (hP : IsProperlySupported P) (hQ : IsProperlySu
   have hQf := hQ₂ f (hf.filter_mono (nhdsSet_mono subset_union_right))
   simpa using hPL (Q f) 0 (fun y hy ↦ by simpa using hQf y hy) hx
 
-/-- A local operator, one such that `P f` vanishes at every point near which `f` vanishes, takes
-the same value at `x` on two functions that agree near `x`. -/
+/-- A local operator, one such that {lean}`P f` vanishes at every point near which {lean}`f`
+vanishes, takes the same value at {lean}`x` on two functions that agree near {lean}`x`. -/
 theorem apply_eq_of_eventuallyEq_of_local
     (hP : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → P f x = 0)
     {f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {x : M} (hfg : (f : M → ℂ) =ᶠ[𝓝 x] g) :
@@ -313,16 +322,16 @@ theorem apply_eq_of_eventuallyEq_of_local
   rw [← sub_eq_zero, ← Pi.sub_apply, ← ContMDiffMap.coe_sub, ← map_sub]
   exact hP _ x (hfg.mono fun y hy ↦ by simp [hy])
 
-/-- A local operator, one such that `P f` vanishes at every point near which `f` vanishes, does
-not enlarge supports. -/
+/-- A local operator, one such that {lean}`P f` vanishes at every point near which {lean}`f`
+vanishes, does not enlarge supports. -/
 theorem apply_eq_zero_of_notMem_tsupport_of_local
     (hP : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → P f x = 0)
     {f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {x : M} (hx : x ∉ tsupport f) :
     P f x = 0 :=
   hP f x (notMem_tsupport_iff_eventuallyEq.1 hx)
 
-/-- A **local** operator, one such that `P f` vanishes at every point near which `f` vanishes, is
-properly supported, with `K' = K`. -/
+/-- A *local* operator, one such that $`P(f)` vanishes at every point near which $`f` vanishes, is
+properly supported, with $`K' = K`. -/
 theorem IsProperlySupported.of_local
     (hP : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → P f x = 0) : IsProperlySupported P := by
   refine fun K hK ↦ ⟨K, hK, fun f hf ↦ ?_,
@@ -331,9 +340,10 @@ theorem IsProperlySupported.of_local
   by_contra h
   exact hx (apply_eq_zero_of_notMem_tsupport_of_local hP h)
 
-/-- **Proper support under a diffeomorphism.** Transporting a properly supported operator `P` on
-`M` to `N` along a diffeomorphism `Φ : N → M`, by conjugation `f ↦ (P (f ∘ Φ⁻¹)) ∘ Φ` with the
-pullback, gives a properly supported operator. -/
+/-- *Proper support under a diffeomorphism.* Transporting a properly supported operator {lean}`P` on
+{lean}`M` to {lean}`N` along a diffeomorphism $`\Phi : N \to M`, by conjugation
+$`f \mapsto (P (f \circ \Phi^{-1})) \circ \Phi` with the pullback, gives a properly supported
+operator. -/
 theorem IsProperlySupported.conj (hP : IsProperlySupported P) {N : Type*} [TopologicalSpace N]
     [ChartedSpace (CoordinateSpace n) N]
     (Φ : N ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M) :
@@ -367,8 +377,8 @@ variable {ι : Type*}
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
   {hP : ∀ f, LocallyFinite fun i ↦ Function.support (P i f)} {S : ι → Set M}
 
-/-- A locally finite sum of operators `Pᵢ` with outputs supported in compact sets `Sᵢ`, each only
-seeing its input near `Sᵢ`, is properly supported. -/
+/-- A locally finite sum of operators $`P_i` with outputs supported in compact sets $`S_i`, each
+only seeing its input near $`S_i`, is properly supported. -/
 theorem isProperlySupported_locallyFiniteSum [T2Space M] (hS : LocallyFinite S)
     (hSc : ∀ i, IsCompact (S i)) (hsupp : ∀ i f, tsupport (P i f) ⊆ S i)
     (hloc : ∀ i f, (∀ᶠ y in 𝓝ˢ (S i), f y = 0) → P i f = 0) :
@@ -401,10 +411,11 @@ theorem isProperlySupported_locallyFiniteSum [T2Space M] (hS : LocallyFinite S)
 
 variable {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Only finitely many pieces `gᵢ P gⱼ` with `j` fixed are nonzero.** If `P` is properly
-supported and the supports of the functions `gᵢ` form a locally finite family, then for every `j`
-with `gⱼ` compactly supported, `gᵢ P gⱼ ≠ 0` for only finitely many `i`: the outputs of `P` on
-functions supported in `supp gⱼ` lie in a compact set, which meets only finitely many `supp gᵢ`. -/
+/-- *Only finitely many pieces $`g_i P g_j` with {lean}`j` fixed are nonzero.* If {lean}`P` is
+properly supported and the supports of the functions $`g_i` form a locally finite family, then for
+every {lean}`j` with $`g_j` compactly supported, $`g_i P g_j \ne 0` for only finitely many $`i`: the
+outputs of {lean}`P` on functions supported in $`\operatorname{supp}(g_j)` lie in a compact set,
+which meets only finitely many $`\operatorname{supp}(g_i)`. -/
 theorem IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_right
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -423,10 +434,11 @@ theorem IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_right
       hsupp _ (by rw [ContMDiffMap.coe_mul]; exact tsupport_mul_subset_left) h⟩, mul_zero]
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]
 
-/-- **Only finitely many pieces `gᵢ P gⱼ` with `i` fixed are nonzero.** If `P` is properly
-supported and the supports of the functions `gⱼ` form a locally finite family, then for every `i`
-with `gᵢ` compactly supported, `gᵢ P gⱼ ≠ 0` for only finitely many `j`: the values of `P` on
-`supp gᵢ` only depend on its input near a compact set, which meets only finitely many `supp gⱼ`. -/
+/-- *Only finitely many pieces $`g_i P g_j` with {lean}`i` fixed are nonzero.* If {lean}`P` is
+properly supported and the supports of the functions $`g_j` form a locally finite family, then for
+every {lean}`i` with $`g_i` compactly supported, $`g_i P g_j \ne 0` for only finitely many $`j`: the
+values of {lean}`P` on $`\operatorname{supp}(g_i)` only depend on its input near a compact set,
+which meets only finitely many $`\operatorname{supp}(g_j)`. -/
 theorem IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_left
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -448,9 +460,10 @@ theorem IsProperlySupported.finite_setOf_mulLeft_comp_comp_mulLeft_ne_zero_left
     simp [image_eq_zero_of_notMem_tsupport fun h ↦ hjL ⟨y, h, interior_subset hy⟩]
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]
 
-/-- **The nonzero pieces `gᵢ P gⱼ` are locally finite.** If `P` is properly supported and the
-compactly supported functions `gᵢ` have supports in sets `Bᵢ` forming a locally finite family, then
-the sets `Bᵢ ∪ Bⱼ`, over the pairs `(i, j)` with `gᵢ P gⱼ ≠ 0`, form a locally finite family. -/
+/-- *The nonzero pieces $`g_i P g_j` are locally finite.* If {lean}`P` is properly supported and the
+compactly supported functions $`g_i` have supports in sets $`B_i` forming a locally finite family,
+then the sets $`B_i \cup B_j`, over the pairs $`(i, j)` with $`g_i P g_j \ne 0`, form a locally
+finite family. -/
 theorem IsProperlySupported.locallyFinite_setOf_mem_union_and_mulLeft_comp_comp_mulLeft_ne_zero
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -468,15 +481,17 @@ variable [T2Space M]
 
 /-! ### Classical pseudodifferential operators -/
 
-/-- The **classical pseudodifferential operators of order `m`** on a manifold `M` modelled on
-`ℝⁿ`: the complex-linear operators `P` on the complex-valued smooth functions on `M` such that
+/-- The *classical pseudodifferential operators of order {lean}`m`* on a manifold {lean}`M` modelled
+on $`\mathbb{R}^n`: the complex-linear operators $`P` on the complex-valued smooth functions on
+{lean}`M` such that
 
-* `P` is properly supported (`TauCeti.IsProperlySupported`): for every compact set `K` there is a
-  compact set `K'` such that `P f` is supported in `K'` whenever `f` is supported in `K`, and
-  `P f` vanishes on `K` whenever `f` vanishes on a neighbourhood of `K'`;
-* for every chart `e` of the maximal smooth atlas and all cutoffs `φ`, `ψ` with compact supports
-  in the chart target, the chart compression `u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` agrees on Schwartz
-  functions with the quantization `Op(a)` of a classical symbol `a` of order `m`. -/
+* $`P` is properly supported ({name}`TauCeti.IsProperlySupported`): for every compact set $`K` there
+  is a compact set $`K'` such that $`P(f)` is supported in $`K'` whenever $`f` is supported in $`K`,
+  and $`P(f)` vanishes on $`K` whenever $`f` vanishes on a neighbourhood of $`K'`;
+* for every chart $`e` of the maximal smooth atlas and all cutoffs $`\varphi`, $`\psi` with compact
+  supports in the chart target, the chart compression
+  $`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` agrees on Schwartz functions with
+  the quantization $`\operatorname{Op}(a)` of a classical symbol $`a` of order {lean}`m`. -/
 def classicalPseudodifferentialOperators (m : ℝ) :
     Submodule ℂ (C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) where
@@ -513,8 +528,8 @@ theorem mem_classicalPseudodifferentialOperators_iff {m : ℝ}
               e.complexChartCompression he φ ψ P (ContMDiffMap.ofContDiff u (u.smooth ⊤)) x :=
   Iff.rfl
 
-/-- The symbol of a chart compression by `φ` and `ψ` has compact spatial support, since every
-output of the compression is supported in the compact support of `φ`. -/
+/-- The symbol of a chart compression by {lean}`φ` and {lean}`ψ` has compact spatial support, since
+every output of the compression is supported in the compact support of {lean}`φ`. -/
 theorem hasCompactSpatialSupport_of_eq_complexChartCompression {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -532,10 +547,10 @@ theorem hasCompactSpatialSupport_of_eq_complexChartCompression {m : ℝ}
     funext fun y ↦ by rw [hb, OpenPartialHomeomorph.complexChartCompression_apply]]
   exact tsupport_smul_subset_left _ _
 
-/-- **The symbol of a chart compression has kernel near the diagonal.** The chart compression of an
-operator on `M` by cutoffs `φ` and `ψ` only sees its input on the compact support of `ψ` and is
-supported in the compact support of `φ`, so the kernel of its symbol is supported within a bounded
-distance of the diagonal. -/
+/-- *The symbol of a chart compression has kernel near the diagonal.* The chart compression of an
+operator on {lean}`M` by cutoffs {lean}`φ` and {lean}`ψ` only sees its input on the compact support
+of {lean}`ψ` and is supported in the compact support of {lean}`φ`, so the kernel of its symbol is
+supported within a bounded distance of the diagonal. -/
 theorem exists_hasNearDiagonalKernel_of_eq_complexChartCompression {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -568,9 +583,10 @@ theorem exists_hasNearDiagonalKernel_of_eq_complexChartCompression {m : ℝ}
     rw [h0, map_zero, ContMDiffMap.coe_zero, Pi.zero_apply, smul_zero]
   · rw [image_eq_zero_of_notMem_tsupport hy, zero_smul]
 
-/-- **Inclusion of orders.** A classical pseudodifferential operator of order `m' = m - k`,
-`k ∈ ℕ`, has order `m`. As for classical symbols (`TauCeti.ClassicalSymbol.inclusion`), orders
-with a non-integer difference are not comparable. -/
+/-- *Inclusion of orders.* A classical pseudodifferential operator of order $`m' = m - k`,
+$`k \in \mathbb{N}`, has order {lean}`m`. As for classical symbols
+({name}`TauCeti.ClassicalSymbol.inclusion`), orders with a non-integer difference are not
+comparable. -/
 theorem classicalPseudodifferentialOperators_le {m m' : ℝ} (k : ℕ) (hk : m' = m - k) :
     classicalPseudodifferentialOperators (n := n) (M := M) m' ≤
       classicalPseudodifferentialOperators m :=
@@ -579,11 +595,12 @@ theorem classicalPseudodifferentialOperators_le {m m' : ℝ} (k : ℕ) (hk : m' 
     ⟨ClassicalSymbol.inclusion k hk a, fun u x ↦ by
       rw [ClassicalSymbol.toSymbol_inclusion, Symbol.coefficient_inclusion, ha]⟩⟩
 
-/-- **The class is local.** A properly supported operator `P` is a classical pseudodifferential
-operator of order `m` as soon as, near every compact set `K`, it agrees with one: for every compact
-`K` there is a smooth function `g` equal to `1` on `K` such that `u ↦ g · P u` is a classical
-pseudodifferential operator of order `m`. Indeed a chart compression of `P` by `φ` and `ψ` only
-sees `P u` on the compact set `e⁻¹(supp φ)`. -/
+/-- *The class is local.* A properly supported operator {lean}`P` is a classical pseudodifferential
+operator of order {lean}`m` as soon as, near every compact set $`K`, it agrees with one: for every
+compact $`K` there is a smooth function $`g` equal to $`1` on $`K` such that
+$`u \mapsto g \cdot P u` is a classical pseudodifferential operator of order {lean}`m`. Indeed a
+chart compression of {lean}`P` by $`\varphi` and $`\psi` only sees $`P(u)` on the compact set
+$`e^{-1}(\operatorname{supp}(\varphi))`. -/
 theorem mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hP : IsProperlySupported P)
@@ -601,9 +618,9 @@ theorem mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem {m :
   · rw [hg1 (mem_image_of_mem _ hx), Pi.one_apply, one_mul]
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_smul, zero_smul]
 
-/-- **Dimension zero.** On a manifold modelled on `ℝ⁰`, every properly supported operator is a
-classical pseudodifferential operator of every order: each chart compression is multiplication by
-a constant, and on `ℝ⁰` a constant symbol is classical of every order. -/
+/-- *Dimension zero.* On a manifold modelled on $`\mathbb{R}^0`, every properly supported operator
+is a classical pseudodifferential operator of every order: each chart compression is multiplication
+by a constant, and on $`\mathbb{R}^0` a constant symbol is classical of every order. -/
 theorem mem_classicalPseudodifferentialOperators_of_dim_eq_zero (hn : n = 0)
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -622,11 +639,12 @@ theorem mem_classicalPseudodifferentialOperators_of_dim_eq_zero (hn : n = 0)
     map_smul, ContMDiffMap.complex_smul_apply, Subsingleton.elim x 0]
   simp [mul_comm]
 
-/-- **Membership is decided on compactly supported inputs.** A complex-linear operator `P` is a
-classical pseudodifferential operator of order `m` exactly when it is properly supported and, for
-every compact set `K`, it agrees on the functions supported in `K` with some classical
-pseudodifferential operator `Q` of order `m`, which may depend on `K`. The chart compressions of
-`P` only evaluate it on functions supported in the compact sets `e⁻¹(supp ψ)`. -/
+/-- *Membership is decided on compactly supported inputs.* A complex-linear operator {lean}`P` is a
+classical pseudodifferential operator of order {lean}`m` exactly when it is properly supported and,
+for every compact set $`K`, it agrees on the functions supported in $`K` with some classical
+pseudodifferential operator $`Q` of order {lean}`m`, which may depend on $`K`. The chart
+compressions of {lean}`P` only evaluate it on functions supported in the compact sets
+$`e^{-1}(\operatorname{supp}(\psi))`. -/
 theorem mem_classicalPseudodifferentialOperators_iff_forall_isCompact {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} :
@@ -651,13 +669,14 @@ variable {m : ℝ} {ι : Type*}
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
   {hP : ∀ f, LocallyFinite fun i ↦ Function.support (P i f)} {S : ι → Set M}
 
-/-- **Properly supported locally finite sums of pseudodifferential operators.** Let `Pᵢ` be
-classical pseudodifferential operators of order `m` on `M` whose outputs are supported in sets `Sᵢ`
-forming a locally finite family. If the locally finite sum `f ↦ ∑ᵢ Pᵢ f` is properly supported,
-then it is a classical pseudodifferential operator of order `m`. Proper support of the sum is not
-automatic: the `Pᵢ` may see their inputs far from the `Sᵢ`. It holds when each `Pᵢ` only sees its
-input near a compact `Sᵢ` (`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`), and
-also, for instance, when the sum is the difference of two properly supported operators. -/
+/-- *Properly supported locally finite sums of pseudodifferential operators.* Let $`P_i` be
+classical pseudodifferential operators of order {lean}`m` on {lean}`M` whose outputs are supported
+in sets $`S_i` forming a locally finite family. If the locally finite sum $`f \mapsto \sum_i P_i(f)`
+is properly supported, then it is a classical pseudodifferential operator of order {lean}`m`. Proper
+support of the sum is not automatic: the $`P_i` may see their inputs far from the $`S_i`. It holds
+when each $`P_i` only sees its input near a compact $`S_i`
+({forward}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`), and also, for
+instance, when the sum is the difference of two properly supported operators. -/
 theorem locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlySupported
     (hS : LocallyFinite S) (hPm : ∀ i, P i ∈ classicalPseudodifferentialOperators m)
     (hsupp : ∀ i f, tsupport (P i f) ⊆ S i)
@@ -676,11 +695,11 @@ theorem locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlyS
   · simp [hx]
   rw [ContMDiffMap.locallyFiniteSum_apply_eq_sum hS hsupp hK _ ⟨x, subset_tsupport _ hx, rfl⟩]
 
-/-- **Locally finite sums of pseudodifferential operators.** Let `Pᵢ` be classical
-pseudodifferential operators of order `m` on `M`, and `Sᵢ` compact sets forming a locally finite
-family, such that the outputs of `Pᵢ` are supported in `Sᵢ` and `Pᵢ f = 0` whenever `f` vanishes
-near `Sᵢ`. Then the locally finite sum `f ↦ ∑ᵢ Pᵢ f` is a classical pseudodifferential operator of
-order `m`. -/
+/-- *Locally finite sums of pseudodifferential operators.* Let $`P_i` be classical
+pseudodifferential operators of order {lean}`m` on {lean}`M`, and $`S_i` compact sets forming a
+locally finite family, such that the outputs of $`P_i` are supported in $`S_i` and $`P_i f = 0`
+whenever $`f` vanishes near $`S_i`. Then the locally finite sum $`f \mapsto \sum_i P_i(f)` is a
+classical pseudodifferential operator of order {lean}`m`. -/
 theorem locallyFiniteSum_mem_classicalPseudodifferentialOperators (hS : LocallyFinite S)
     (hSc : ∀ i, IsCompact (S i)) (hPm : ∀ i, P i ∈ classicalPseudodifferentialOperators m)
     (hsupp : ∀ i f, tsupport (P i f) ⊆ S i)
@@ -691,10 +710,11 @@ theorem locallyFiniteSum_mem_classicalPseudodifferentialOperators (hS : LocallyF
 
 end LocallyFiniteSum
 
-/-- **The class is determined on compact sets.** A properly supported operator `P` is a classical
-pseudodifferential operator of order `m` as soon as it agrees on every compact set `K` with one:
-there is a classical pseudodifferential operator `Q` of order `m` with `P f = Q f` on `K` for
-every `f`. Indeed a chart compression of `P` only evaluates its outputs on a compact set. -/
+/-- *The class is determined on compact sets.* A properly supported operator {lean}`P` is a
+classical pseudodifferential operator of order {lean}`m` as soon as it agrees on every compact set
+$`K` with one: there is a classical pseudodifferential operator $`Q` of order {lean}`m` with
+$`P(f) = Q(f)` on $`K` for every $`f`. Indeed a chart compression of {lean}`P` only evaluates its
+outputs on a compact set. -/
 theorem mem_classicalPseudodifferentialOperators_of_forall_isCompact {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -718,11 +738,12 @@ section Diffeomorph
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace (CoordinateSpace n) N] [T2Space N]
 
-/-- **Invariance under diffeomorphisms.** Transporting a classical pseudodifferential operator `P`
-of order `m` on `M` to `N` along a diffeomorphism `Φ : N → M`, by conjugation
-`f ↦ (P (f ∘ Φ⁻¹)) ∘ Φ` with the pullback, gives a classical pseudodifferential operator of order
-`m` on `N`. Its chart compression in a chart `e` of `N` is the chart compression of `P` in the
-chart `e ∘ Φ⁻¹` of `M` (`OpenPartialHomeomorph.complexChartCompression_conj`). -/
+/-- *Invariance under diffeomorphisms.* Transporting a classical pseudodifferential operator
+{lean}`P` of order {lean}`m` on {lean}`M` to {lean}`N` along a diffeomorphism $`\Phi : N \to M`, by
+conjugation $`f \mapsto (P (f \circ \Phi^{-1})) \circ \Phi` with the pullback, gives a classical
+pseudodifferential operator of order {lean}`m` on {lean}`N`. Its chart compression in a chart $`e`
+of {lean}`N` is the chart compression of {lean}`P` in the chart $`e \circ \Phi^{-1}` of {lean}`M`
+({name}`OpenPartialHomeomorph.complexChartCompression_conj`). -/
 theorem conj_mem_classicalPseudodifferentialOperators [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (Φ : N ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M) {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -735,9 +756,9 @@ theorem conj_mem_classicalPseudodifferentialOperators [IsManifold 𝓘(ℝ, Coor
   exact ⟨a, fun u x ↦ (ha u x).trans
     (DFunLike.congr_fun (LinearMap.congr_fun (e.complexChartCompression_conj he Φ φ ψ P) _) x).symm⟩
 
-/-- **Invariance under diffeomorphisms.** For a diffeomorphism `Φ : N → M`, an operator `P` on `M`
-is a classical pseudodifferential operator of order `m` if and only if its transport
-`f ↦ (P (f ∘ Φ⁻¹)) ∘ Φ` to `N` is one. -/
+/-- *Invariance under diffeomorphisms.* For a diffeomorphism $`\Phi : N \to M`, an operator
+{lean}`P` on {lean}`M` is a classical pseudodifferential operator of order {lean}`m` if and only if
+its transport $`f \mapsto (P (f \circ \Phi^{-1})) \circ \Phi` to {lean}`N` is one. -/
 theorem conj_mem_classicalPseudodifferentialOperators_iff
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N]
     (Φ : N ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M) {m : ℝ}
@@ -756,10 +777,11 @@ end Diffeomorph
 
 section Multiplication
 
-/-- The cutoff `φ · L (g ∘ e⁻¹)` in a chart `e`, for a complex-valued smooth function `g` on `M`
-and a real-linear functional `L` on `ℂ`. For `L` the real and the imaginary part, these cutoffs
-split `φ · (g ∘ e⁻¹)` (`TauCeti.chartPartCutoff_re_add_im`), so that multiplying an operator by `g`
-splits its chart compressions (`TauCeti.complexChartCompression_mulLeft_comp`). -/
+/-- The cutoff $`\varphi \cdot L (g \circ e^{-1})` in a chart {lean}`e`, for a complex-valued smooth
+function {lean}`g` on {lean}`M` and a real-linear functional {lean}`L` on $`\mathbb{C}`. For
+{lean}`L` the real and the imaginary part, these cutoffs split $`\varphi \cdot (g \circ e^{-1})`
+({forward}`TauCeti.chartPartCutoff_re_add_im`), so that multiplying an operator by {lean}`g` splits
+its chart compressions ({forward}`TauCeti.complexChartCompression_mulLeft_comp`). -/
 def chartPartCutoff {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (L : ℂ →L[ℝ] ℝ)
@@ -768,7 +790,7 @@ def chartPartCutoff {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (g.contMDiff.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)))) φ
 
 omit [T2Space M] in
-/-- The cutoff `φ · L (g ∘ e⁻¹)` evaluated at a point of the chart. -/
+/-- The cutoff $`\varphi \cdot L (g \circ e^{-1})` evaluated at a point of the chart. -/
 @[simp]
 theorem chartPartCutoff_apply {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -778,7 +800,8 @@ theorem chartPartCutoff_apply {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   TestFunction.smulLeftCLMOfContDiffOn_apply _ φ y
 
 omit [T2Space M] in
-/-- The cutoffs by the real and imaginary parts of `g` in the chart add up to `φ · (g ∘ e⁻¹)`. -/
+/-- The cutoffs by the real and imaginary parts of {lean}`g` in the chart add up to
+$`\varphi \cdot (g \circ e^{-1})`. -/
 theorem chartPartCutoff_re_add_im {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
@@ -790,9 +813,10 @@ theorem chartPartCutoff_re_add_im {e : OpenPartialHomeomorph M (CoordinateSpace 
   push_cast
   ring
 
-/-- **Chart compressions of a product with a function.** In a chart `e`, the compression of `g P`
-by `φ` and `ψ` is the compression of `P` by `φ (Re g)` and `ψ` plus `i` times its compression by
-`φ (Im g)` and `ψ`, where `g` is read in the chart (`TauCeti.chartPartCutoff`). -/
+/-- *Chart compressions of a product with a function.* In a chart {lean}`e`, the compression of
+$`g P` by {lean}`φ` and {lean}`ψ` is the compression of {lean}`P` by $`\varphi(\operatorname{Re} g)`
+and {lean}`ψ` plus $`i` times its compression by $`\varphi(\operatorname{Im} g)` and {lean}`ψ`,
+where {lean}`g` is read in the chart ({name}`TauCeti.chartPartCutoff`). -/
 theorem complexChartCompression_mulLeft_comp {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
@@ -808,8 +832,9 @@ theorem complexChartCompression_mulLeft_comp {e : OpenPartialHomeomorph M (Coord
   linear_combination
     -P (e.complexCutoffPullback he ψ f) (e.symm y) * chartPartCutoff_re_add_im he g φ y
 
-/-- **The identity in a chart.** The compression of the identity by `φ` and `ψ` in a chart is
-multiplication by `φ ψ`, the quantization of the symbol `φ(x) ψ(x)` of order `0`. -/
+/-- *The identity in a chart.* The compression of the identity by {lean}`φ` and {lean}`ψ` in a chart
+is multiplication by $`\varphi \psi`, the quantization of the symbol $`\varphi(x) \psi(x)` of order
+$`0`. -/
 theorem ClassicalSymbol.quantizeSchwartzValue_ofSpatial_eq_complexChartCompression_id
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -829,19 +854,20 @@ theorem ClassicalSymbol.quantizeSchwartzValue_ofSpatial_eq_complexChartCompressi
       e.right_inv hx]
     simp [Complex.real_smul, mul_assoc]
 
-/-- **The identity is a classical pseudodifferential operator of order `0`.** In a chart, its
-compression by `φ` and `ψ` is multiplication by `φ ψ`, the quantization of the symbol `φ(x) ψ(x)`
-of order `0`
-(`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofSpatial_eq_complexChartCompression_id`). -/
+/-- *The identity is a classical pseudodifferential operator of order $`0`.* In a chart, its
+compression by $`\varphi` and $`\psi` is multiplication by $`\varphi \psi`, the quantization of the
+symbol $`\varphi(x) \psi(x)` of order $`0`
+({name}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofSpatial_eq_complexChartCompression_id`). -/
 theorem id_mem_classicalPseudodifferentialOperators :
     LinearMap.id ∈ classicalPseudodifferentialOperators (n := n) (M := M) 0 :=
   mem_classicalPseudodifferentialOperators_iff.2 ⟨isProperlySupported_id, fun _ he φ ψ ↦
     ⟨_, ClassicalSymbol.quantizeSchwartzValue_ofSpatial_eq_complexChartCompression_id he φ ψ⟩⟩
 
-/-- **Multiplication on the left.** If `P` is a classical pseudodifferential operator of order
-`m`, then so is `u ↦ g · P u` for every complex-valued smooth function `g`. In a chart, the
-compression of `g P` by `φ` and `ψ` is the sum of the compressions of `P` by `φ (Re g)` and `ψ`,
-and by `φ (Im g)` and `ψ` times `i`, where `g` is read in the chart. -/
+/-- *Multiplication on the left.* If {lean}`P` is a classical pseudodifferential operator of order
+{lean}`m`, then so is $`u \mapsto g \cdot P u` for every complex-valued smooth function {lean}`g`.
+In a chart, the compression of $`g P` by $`\varphi` and $`\psi` is the sum of the compressions of
+{lean}`P` by $`\varphi(\operatorname{Re} g)` and $`\psi`, and by $`\varphi(\operatorname{Im} g)` and
+$`\psi` times $`i`, where {lean}`g` is read in the chart. -/
 theorem mulLeft_comp_mem_classicalPseudodifferentialOperators {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -856,10 +882,11 @@ theorem mulLeft_comp_mem_classicalPseudodifferentialOperators {m : ℝ}
     ClassicalSymbol.quantizeSchwartzValue_toSymbol_smul, ha₁, ha₂, smul_eq_mul,
     complexChartCompression_mulLeft_comp]
 
-/-- **Multiplication on the right.** If `P` is a classical pseudodifferential operator of order
-`m`, then so is `u ↦ P (g u)` for every complex-valued smooth function `g`. In a chart, the
-compression of `P g` by `φ` and `ψ` is the sum of the compressions of `P` by `φ` and `ψ (Re g)`,
-and by `φ` and `ψ (Im g)` times `i`, where `g` is read in the chart. -/
+/-- *Multiplication on the right.* If {lean}`P` is a classical pseudodifferential operator of order
+{lean}`m`, then so is {lean}`fun u ↦ P (g * u)` for every complex-valued smooth function {lean}`g`.
+In a chart, the compression of {lean}`P g` by $`\varphi` and $`\psi` is the sum of the compressions
+of {lean}`P` by $`\varphi` and $`\psi(\operatorname{Re} g)`, and by $`\varphi` and
+$`\psi(\operatorname{Im} g)` times $`i`, where {lean}`g` is read in the chart. -/
 theorem comp_mulLeft_mem_classicalPseudodifferentialOperators {m : ℝ}
     {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -893,8 +920,8 @@ theorem comp_mulLeft_mem_classicalPseudodifferentialOperators {m : ℝ}
     ContMDiffMap.complex_smul_apply, smul_add, Complex.real_smul]
   ring
 
-/-- **Multiplication by a smooth function is a classical pseudodifferential operator of order
-`0`.** -/
+/-- *Multiplication by a smooth function is a classical pseudodifferential operator of order
+$`0`.* -/
 theorem mulLeft_mem_classicalPseudodifferentialOperators
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     LinearMap.mulLeft ℂ g ∈ classicalPseudodifferentialOperators (n := n) (M := M) 0 := by
@@ -905,11 +932,11 @@ end Multiplication
 
 /-! ### Differential operators -/
 
-/-- **Differential operators on manifolds are quantizations in charts.** For a differential
-operator `D` of order at most `m` on the real-valued smooth functions on `M`, in Grothendieck's
-sense, the chart compression of its complexification by `φ` and `ψ` agrees on Schwartz functions
-with the quantization of the polynomial symbol of the chart compression of `D`
-(`TauCeti.ClassicalSymbol.ofDifferentialOperator`). -/
+/-- *Differential operators on manifolds are quantizations in charts.* For a differential operator
+{lean}`D` of order at most {lean}`m` on the real-valued smooth functions on {lean}`M`, in
+Grothendieck's sense, the chart compression of its complexification by {lean}`φ` and {lean}`ψ`
+agrees on Schwartz functions with the quantization of the polynomial symbol of the chart compression
+of {lean}`D` ({name}`TauCeti.ClassicalSymbol.ofDifferentialOperator`). -/
 theorem ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -946,10 +973,10 @@ theorem ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexC
   push_cast
   ring
 
-/-- **The complexification of a differential operator is local.** If `D` is a differential
-operator on the real-valued smooth functions on `M`, in Grothendieck's sense, and the
-complex-valued smooth function `f` vanishes near `x`, then the complexification of `D` sends `f`
-to a function vanishing at `x`. -/
+/-- *The complexification of a differential operator is local.* If {lean}`D` is a differential
+operator on the real-valued smooth functions on {lean}`M`, in Grothendieck's sense, and the
+complex-valued smooth function {lean}`f` vanishes near {lean}`x`, then the complexification of
+{lean}`D` sends {lean}`f` to a function vanishing at {lean}`x`. -/
 theorem complexifyLinearMap_apply_eq_zero_of_mem_differentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
@@ -961,12 +988,13 @@ theorem complexifyLinearMap_apply_eq_zero_of_mem_differentialOperators
     simpa using differentialOperators_apply_eq_of_eventuallyEq hD (g := 0) hg) hf
 
 open OpenPartialHomeomorph in
-/-- **A differential operator on a function pulled back from a chart.** Let `w` be a Schwartz
-function on `ℝⁿ` and `θ` a cutoff in the target of a chart `e` with `θ = 1` on the support of `w`.
-The complexification of a differential operator `D` of order at most `m` sends the function
-`(θ w) ∘ e` on `M`, extended by `0`, to the pullback `(θ · Op(a) w) ∘ e` of the quantization of
-the symbol `a` of the chart compression of `D` by `θ`
-(`TauCeti.ClassicalSymbol.ofDifferentialOperator`). -/
+/-- *A differential operator on a function pulled back from a chart.* Let {lean}`w` be a Schwartz
+function on $`\mathbb{R}^n` and {lean}`θ` a cutoff in the target of a chart {lean}`e` with
+$`\theta = 1` on the support of {lean}`w`. The complexification of a differential operator {lean}`D`
+of order at most {lean}`m` sends the function $`(\theta w) \circ e` on {lean}`M`, extended by $`0`,
+to the pullback $`(\theta \cdot \operatorname{Op}(a) w) \circ e` of the quantization of the symbol
+$`a` of the chart compression of {lean}`D` by {lean}`θ`
+({name}`TauCeti.ClassicalSymbol.ofDifferentialOperator`). -/
 theorem complexifyLinearMap_complexCutoffPullback_eq_quantizeSchwartzValue
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) {m : ℕ}
@@ -1009,14 +1037,14 @@ theorem complexifyLinearMap_complexCutoffPullback_eq_quantizeSchwartzValue
   · rw [complexCutoffPullback_apply_of_notMem he _ _ hp]
     exact hzero p fun ⟨y, hy, hyp⟩ ↦ hp (hyp ▸ e.map_target (hwt hy))
 
-/-- **Differential operators are classical pseudodifferential operators.** The complexification of
-a differential operator `D` of order at most `m` on the real-valued smooth functions on `M`, in
-Grothendieck's sense of iterated commutators with multiplication operators, is a classical
-pseudodifferential operator of order `m`. In a chart, its compression is exactly the quantization
-of the polynomial symbol of the compression of `D`
-(`ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression`),
-whose principal symbol is read from the geometric principal symbol of `D`
-(`TauCeti.ClassicalSymbol.coefficient_principal_ofDifferentialOperator_chartCompression`). -/
+/-- *Differential operators are classical pseudodifferential operators.* The complexification of a
+differential operator {lean}`D` of order at most {lean}`m` on the real-valued smooth functions on
+{lean}`M`, in Grothendieck's sense of iterated commutators with multiplication operators, is a
+classical pseudodifferential operator of order {lean}`m`. In a chart, its compression is exactly the
+quantization of the polynomial symbol of the compression of {lean}`D`
+({name}`ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression`),
+whose principal symbol is read from the geometric principal symbol of {lean}`D`
+({name}`TauCeti.ClassicalSymbol.coefficient_principal_ofDifferentialOperator_chartCompression`). -/
 theorem complexifyLinearMap_mem_classicalPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
@@ -1032,11 +1060,11 @@ theorem complexifyLinearMap_mem_classicalPseudodifferentialOperators
       ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperator_eq_complexChartCompression he φ
         ψ ⟨D, hD⟩⟩⟩
 
-/-- **Complex differential operators are classical pseudodifferential operators.** A
-complex-linear operator `Q` on the complex-valued smooth functions on `M` which is a differential
-operator of order at most `m` in Grothendieck's sense, for commutators with multiplication by
-complex-valued smooth functions, is a classical pseudodifferential operator of order `m`. This
-extends `TauCeti.complexifyLinearMap_mem_classicalPseudodifferentialOperators` from
+/-- *Complex differential operators are classical pseudodifferential operators.* A complex-linear
+operator {lean}`Q` on the complex-valued smooth functions on {lean}`M` which is a differential
+operator of order at most {lean}`m` in Grothendieck's sense, for commutators with multiplication by
+complex-valued smooth functions, is a classical pseudodifferential operator of order {lean}`m`. This
+extends {name}`TauCeti.complexifyLinearMap_mem_classicalPseudodifferentialOperators` from
 complexifications of real differential operators to all complex ones. -/
 theorem mem_classicalPseudodifferentialOperators_of_mem_differentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℕ}

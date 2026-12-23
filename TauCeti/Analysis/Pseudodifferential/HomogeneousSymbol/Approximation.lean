@@ -8,26 +8,30 @@ module
 public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol
 import Mathlib.Analysis.Complex.Tietze
 import Mathlib.Geometry.Manifold.SmoothApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation by smooth homogeneous symbols
 
-A positively homogeneous function of degree `m` is determined by its values on the unit sphere of
-frequencies, and a homogeneous symbol (`TauCeti.HomogeneousSymbol`) is one that is smooth away from
-the zero frequency. This file shows that any continuous function on a closed set of positions times
-the unit sphere is uniformly approximated there by the coefficient of a homogeneous symbol of any
-prescribed degree (`TauCeti.HomogeneousSymbol.exists_forall_dist_coefficient_lt`). So continuous
-homogeneous functions, for instance principal symbols that are only continuous, are uniform limits
-of smooth ones on compact sets of nonzero frequencies, which is how index arguments replace a
-continuous elliptic symbol by a nearby smooth one.
+A positively homogeneous function of degree $`m` is determined by its values on the unit sphere of
+frequencies, and a homogeneous symbol ({name}`TauCeti.HomogeneousSymbol`) is one that is smooth away
+from the zero frequency. This file shows that any continuous function on a closed set of positions
+times the unit sphere is uniformly approximated there by the coefficient of a homogeneous symbol of
+any prescribed degree ({forward}`TauCeti.HomogeneousSymbol.exists_forall_dist_coefficient_lt`). So
+continuous homogeneous functions, for instance principal symbols that are only continuous, are
+uniform limits of smooth ones on compact sets of nonzero frequencies, which is how index arguments
+replace a continuous elliptic symbol by a nearby smooth one.
 
-The approximating symbol is the homogeneous extension `TauCeti.HomogeneousSymbol.ofSphere` of a
-smooth approximation, given by Mathlib's `Continuous.exists_contDiff_approx` (A. Dedecker and
-P. Massot), of a continuous extension to all of `X × E` given by the Tietze extension theorem.
+The approximating symbol is the homogeneous extension {name}`TauCeti.HomogeneousSymbol.ofSphere` of
+a smooth approximation, given by Mathlib's {name}`Continuous.exists_contDiff_approx` (A. Dedecker
+and P. Massot), of a continuous extension to all of $`X \times E` given by the Tietze extension
+theorem.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 6.21 (Whitney
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 6.21 (Whitney
   approximation for functions).
 -/
 
@@ -46,10 +50,10 @@ variable {X E V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDim
   [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
 
-/-- **Uniform approximation by homogeneous symbols.** Let `a` be continuous on `K × S`, where `K` is
-a closed set of positions and `S` the unit sphere of frequencies. For every degree `m` and every
-`ε > 0` there is a homogeneous symbol `h` of degree `m` whose coefficient is within `ε` of `a` on
-`K × S`. -/
+/-- *Uniform approximation by homogeneous symbols.* Let {lean}`a` be continuous on $`K \times S`,
+where {lean}`K` is a closed set of positions and $`S` the unit sphere of frequencies. For every
+degree {lean}`m` and every $`\varepsilon > 0` there is a homogeneous symbol $`h` of degree {lean}`m`
+whose coefficient is within {lean}`ε` of {lean}`a` on $`K \times S`. -/
 theorem exists_forall_dist_coefficient_lt (m : ℝ) {K : Set X} (hK : IsClosed K)
     {a : X × E → V →L[ℂ] W} (ha : ContinuousOn a (K ×ˢ sphere (0 : E) 1)) {ε : ℝ}
     (hε : 0 < ε) :

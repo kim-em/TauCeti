@@ -15,106 +15,114 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.PatchedQuantization
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `μ` a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`): in every chart `e` of the maximal smooth atlas, `μ` is
-`ρ(y) dy` for a function `ρ` smooth and positive on the chart target. An operator `Q` on the
-complex-valued smooth functions on `M` is a **formal adjoint** of `P` for `μ` when
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all compactly supported smooth `u` and `v`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\mu` a measure on $`M` with a smooth
+positive density ({name}`TauCeti.HasSmoothPositiveDensity`): in every chart $`e` of the maximal
+smooth atlas, $`\mu` is $`\rho(y) dy` for a function $`\rho` smooth and positive on the chart
+target. An operator $`Q` on the complex-valued smooth functions on $`M` is a *formal adjoint* of
+$`P` for $`\mu` when $`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
+for all compactly supported smooth $`u` and $`v`.
 
-This file shows that if `P` is a classical pseudodifferential operator of order `m`
-(`TauCeti.classicalPseudodifferentialOperators`) and `Q` is a properly supported formal adjoint of
-`P`, then `Q` is a classical pseudodifferential operator of order `m`
-(`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`), whose principal
-symbol is the complex conjugate of that of `P`:
+This file shows that if $`P` is a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.classicalPseudodifferentialOperators`) and $`Q` is a properly supported formal
+adjoint of $`P`, then $`Q` is a classical pseudodifferential operator of order $`m`
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`), whose
+principal symbol is the complex conjugate of that of $`P`:
 
-`σ_m(Q)(x, ξ) = conj σ_m(P)(x, ξ)`
+$`\sigma_m(Q)(x, \xi) = \overline{\sigma_m(P)(x, \xi)}`
 
-(`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`). In particular a
+({forward}`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`). In particular a
 formally self-adjoint classical pseudodifferential operator has a real principal symbol
-(`TauCeti.conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq`), and `Q` is elliptic
-exactly where `P` is (`TauCeti.isClassicalEllipticAt_iff_of_forall_integral_inner_eq`).
+({forward}`TauCeti.conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq`), and $`Q` is
+elliptic exactly where $`P` is
+({forward}`TauCeti.isClassicalEllipticAt_iff_of_forall_integral_inner_eq`).
 
-Proper support of `Q` is a hypothesis, not a consequence: the adjoint identity only involves the
-values of `Q` on compactly supported functions, while membership in
-`TauCeti.classicalPseudodifferentialOperators` constrains `Q` on all smooth functions.
+Proper support of $`Q` is a hypothesis, not a consequence: the adjoint identity only involves the
+values of $`Q` on compactly supported functions, while membership in
+{name}`TauCeti.classicalPseudodifferentialOperators` constrains $`Q` on all smooth functions.
 
-On a σ-compact manifold of positive dimension, compact or not, with `μ` finite on compact sets,
-every classical pseudodifferential operator `P` of order `m` has a formal adjoint, which is a
-classical pseudodifferential operator of order `m`, in particular properly supported, with
+On a σ-compact manifold of positive dimension, compact or not, with $`\mu` finite on compact sets,
+every classical pseudodifferential operator $`P` of order $`m` has a formal adjoint, which is a
+classical pseudodifferential operator of order $`m`, in particular properly supported, with
 conjugate principal symbol
-(`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`, in
-the namespace `TauCeti`).
-Take a locally finite partition of unity `gᵢ` in charts. Every piece `gᵢ P gⱼ` is a finite sum of
-chart quantizations (`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`), `μ`
-reads in each of their charts as a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`), and a finite sum of
-chart quantizations has a formal adjoint which is again one
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`).
-The formal adjoint of `P` is the locally finite sum of these adjoints, localized near the supports
-of `gⱼ` and `gᵢ`. On a noncompact manifold infinitely many pieces occur, but proper support of `P`
-leaves only finitely many nonzero pieces near every compact set
-(`TauCeti.IsProperlySupported.locallyFinite_setOf_mem_union_and_mulLeft_comp_comp_mulLeft_ne_zero`).
+({forward (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`,
+in the namespace TauCeti). Take a locally finite partition of unity $`g_i` in charts. Every piece
+$`g_i P g_j` is a finite sum of chart quantizations
+({name}`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`), $`\mu` reads in each of
+their charts as a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`), and a finite
+sum of chart quantizations has a formal adjoint which is again one
+({name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`).
+The formal adjoint of $`P` is the locally finite sum of these adjoints, localized near the supports
+of $`g_j` and $`g_i`. On a noncompact manifold infinitely many pieces occur, but proper support of
+$`P` leaves only finitely many nonzero pieces near every compact set
+({name}`TauCeti.IsProperlySupported.locallyFinite_setOf_mem_union_and_mulLeft_comp_comp_mulLeft_ne_zero`).
 
-On a compact manifold, with `μ` finite, the formal adjoint satisfies the adjoint identity for all
-smooth `u` and `v`
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`), and it is
-unique (`TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`), because
-`μ` is positive on nonempty open sets, so a smooth function orthogonal to itself vanishes. In
-particular the formal adjoint of an elliptic operator is elliptic
-(`TauCeti.IsClassicalElliptic.exists_isClassicalElliptic_forall_integral_inner_eq`). In the
+On a compact manifold, with $`\mu` finite, the formal adjoint satisfies the adjoint identity for all
+smooth $`u` and $`v`
+({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`), and
+it is unique ({forward}`TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`),
+because $`\mu` is positive on nonempty open sets, so a smooth function orthogonal to itself
+vanishes. In particular the formal adjoint of an elliptic operator is elliptic
+({forward}`TauCeti.IsClassicalElliptic.exists_isClassicalElliptic_forall_integral_inner_eq`). In the
 Fredholm theory of elliptic operators on compact manifolds, the kernel of the formal adjoint
-describes the cokernel of `P`.
+describes the cokernel of $`P`.
 
 ## The argument
 
-Fix a chart `e` and cutoffs `φ`, `ψ` in its target, and let `ρ` be the density of `μ` in `e`.
-For Schwartz functions `u` and `v` on `ℝⁿ`, change variables to `M`, use the adjoint identity and
-change variables back:
+Fix a chart $`e` and cutoffs $`\varphi`, $`\psi` in its target, and let $`\rho` be the density of
+$`\mu` in $`e`. For Schwartz functions $`u` and $`v` on $`\mathbb{R}^n`, change variables to $`M`,
+use the adjoint identity and change variables back:
 
-`∫ ⟪v, φ (Q ((ψ u) ∘ e)) ∘ e⁻¹⟫ dy = ∫ ⟪(ρ⁻¹ φ v) ∘ e, Q ((ψ u) ∘ e)⟫ dμ`
-`= ∫ ⟪P ((ρ⁻¹ φ v) ∘ e), (ψ u) ∘ e⟫ dμ = ∫ ⟪χ (P ((ρ⁻¹ φ v) ∘ e)) ∘ e⁻¹, ρ ψ u⟫ dy`,
+$`\int \langle v, \varphi (Q((\psi u) \circ e)) \circ e^{-1} \rangle \, dy = \int \langle (\rho^{-1} \varphi v) \circ e, Q((\psi u) \circ e) \rangle \, d\mu`
+$`= \int \langle P((\rho^{-1} \varphi v) \circ e), (\psi u) \circ e \rangle \, d\mu = \int \langle \chi (P((\rho^{-1} \varphi v) \circ e)) \circ e^{-1}, \rho \psi u \rangle \, dy`,
 
-for a cutoff `χ` equal to `1` on the support of `ψ`. The operator
-`v ↦ χ (P ((ρ⁻¹ φ v) ∘ e)) ∘ e⁻¹` is the chart compression of `P` by `χ` and `ρ⁻¹ φ`, so it is
-`Op(a)` for a classical symbol `a` of order `m` with compact spatial support. By the weighted
-adjoint identity (`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`), the last
-integral is `∫ ⟪v, Op(b) u⟫` for the weighted adjoint symbol `b` of `a` with weight `ρ ψ`, a
-classical symbol of order `m` (`TauCeti.ClassicalSymbol.weightedAdjoint`) with principal symbol
-`ρ ψ conj(a_m) = φ ψ conj σ_m(P)`. As `v` is arbitrary, the compression of `Q` by `φ` and `ψ` is
-`Op(b)`.
+for a cutoff $`\chi` equal to $`1` on the support of $`\psi`. The operator
+$`v \mapsto \chi (P ((\rho^{-1} \varphi v) \circ e)) \circ e^{-1}` is the chart compression of $`P`
+by $`\chi` and $`\rho^{-1} \varphi`, so it is $`\operatorname{Op}(a)` for a classical symbol $`a` of
+order $`m` with compact spatial support. By the weighted adjoint identity
+({name}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`), the last integral is
+$`\int \langle v, \operatorname{Op}(b) u \rangle` for the weighted adjoint symbol $`b` of $`a` with
+weight $`\rho \psi`, a classical symbol of order $`m`
+({name}`TauCeti.ClassicalSymbol.weightedAdjoint`) with principal symbol
+$`\rho \psi \overline{a_m} = \varphi \psi \overline{\sigma_m(P)}`. As $`v` is arbitrary, the
+compression of $`Q` by $`\varphi` and $`\psi` is $`\operatorname{Op}(b)`.
 
 ## Main results
 
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`: a properly
-  supported formal adjoint of a classical pseudodifferential operator of order `m` is a classical
-  pseudodifferential operator of order `m`.
-* `TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`: its principal symbol is
-  the complex conjugate of the principal symbol of the operator.
-* `TauCeti.conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq`: a formally self-adjoint
-  classical pseudodifferential operator has a real principal symbol.
-* `TauCeti.isClassicalEllipticAt_iff_of_forall_integral_inner_eq`,
-  `TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`: a properly supported formal
-  adjoint is elliptic exactly where the operator is.
-* `exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`:
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`: a
+  properly supported formal adjoint of a classical pseudodifferential operator of order $`m` is a
+  classical pseudodifferential operator of order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`: its principal
+  symbol is the complex conjugate of the principal symbol of the operator.
+* {forward}`TauCeti.conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq`: a formally
+  self-adjoint classical pseudodifferential operator has a real principal symbol.
+* {forward}`TauCeti.isClassicalEllipticAt_iff_of_forall_integral_inner_eq`,
+  {forward}`TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`: a properly supported
+  formal adjoint is elliptic exactly where the operator is.
+* {forward (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`:
   on a σ-compact manifold of positive dimension, every classical pseudodifferential operator has a
   formal adjoint of the same order with conjugate principal symbol.
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`: on a compact
-  manifold of positive dimension, the formal adjoint satisfies the adjoint identity for all smooth
-  functions.
-* `TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`: on a compact
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`: on a
+  compact manifold of positive dimension, the formal adjoint satisfies the adjoint identity for all
+  smooth functions.
+* {forward}`TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`: on a compact
   manifold, formal adjoints for a finite measure positive on open sets are unique.
-* `TauCeti.IsClassicalElliptic.exists_isClassicalElliptic_forall_integral_inner_eq`: on a compact
-  manifold of positive dimension, the formal adjoint of an elliptic operator is elliptic.
+* {forward}`TauCeti.IsClassicalElliptic.exists_isClassicalElliptic_forall_integral_inner_eq`: on a
+  compact manifold of positive dimension, the formal adjoint of an elliptic operator is elliptic.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7
-  (adjoints on `ℝⁿ`) and the discussion after Definition 18.1.20 (operators on manifolds).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3) and §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7
+  (adjoints on $`\mathbb{R}^n`) and the discussion after Definition 18.1.20 (operators on
+  manifolds).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3) and §8.
 -/
 
 public section
@@ -150,10 +158,11 @@ variable {m : ℝ}
   {P Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **The formal adjoint in a chart, as an operator.** Let `ρ` be the density of `μ` in the chart
-`e`, let `χ` be a cutoff equal to `1` where `ψ ≠ 0`, and `a` the symbol of the chart compression
-of `P` by `χ` and `ρ⁻¹ φ`. If `Q` is a formal adjoint of `P` for `μ`, the compression of `Q` by
-`φ` and `ψ` is the quantization of the weighted adjoint symbol of `a` for the weight `ρ ψ`. -/
+/-- *The formal adjoint in a chart, as an operator.* Let {lean}`ρ` be the density of {lean}`μ` in
+the chart {lean}`e`, let {lean}`χ` be a cutoff equal to $`1` where $`\psi \ne 0`, and {lean}`a` the
+symbol of the chart compression of {lean}`P` by {lean}`χ` and $`\rho^{-1} \varphi`. If {lean}`Q` is
+a formal adjoint of {lean}`P` for {lean}`μ`, the compression of {lean}`Q` by {lean}`φ` and {lean}`ψ`
+is the quantization of the weighted adjoint symbol of {lean}`a` for the weight $`\rho \psi`. -/
 private theorem quantizeSchwartzValue_weightedAdjoint_eq_complexChartCompression
     (hρpos : ∀ y ∈ e.target, 0 < ρ y)
     (hPQ : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport u →
@@ -222,11 +231,12 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℝ}
   {P Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **The formal adjoint in a chart.** Let `P` be a classical pseudodifferential operator of order
-`m`, and `Q` a formal adjoint of `P` for a measure `μ` with a smooth positive density. Then every
-chart compression of `Q`, by cutoffs `φ` and `ψ`, is the quantization of a classical symbol `b`
-of order `m`, whose principal symbol at `e x` is `φ(e x) ψ(e x)` times the complex conjugate of
-the principal symbol of `P` at `x`. -/
+/-- *The formal adjoint in a chart.* Let {lean}`P` be a classical pseudodifferential operator of
+order {lean}`m`, and {lean}`Q` a formal adjoint of {lean}`P` for a measure {lean}`μ` with a smooth
+positive density. Then every chart compression of {lean}`Q`, by cutoffs {lean}`φ` and {lean}`ψ`, is
+the quantization of a classical symbol $`b` of order {lean}`m`, whose principal symbol at $`e(x)` is
+$`\varphi(e x) \psi(e x)` times the complex conjugate of the principal symbol of {lean}`P` at $`x`.
+-/
 private theorem exists_eq_complexChartCompression_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -286,10 +296,12 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℝ}
   {P Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Formal adjoints of classical pseudodifferential operators.** Let `μ` be a measure on `M`
-with a smooth positive density, and `P` a classical pseudodifferential operator of order `m`. A
-properly supported operator `Q` with `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all compactly supported
-smooth functions `u` and `v` is a classical pseudodifferential operator of order `m`. -/
+/-- *Formal adjoints of classical pseudodifferential operators.* Let {lean}`μ` be a measure on
+{lean}`M` with a smooth positive density, and {lean}`P` a classical pseudodifferential operator of
+order {lean}`m`. A properly supported operator {lean}`Q` with
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu` for all compactly
+supported smooth functions $`u` and $`v` is a classical pseudodifferential operator of order
+{lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) (hQ : IsProperlySupported Q)
@@ -300,10 +312,10 @@ theorem mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq
     (exists_eq_complexChartCompression_of_forall_integral_inner_eq he hμ hP hPQ φ ψ).imp
       fun _ hb ↦ hb.1⟩
 
-/-- **The principal symbol of a formal adjoint** is the complex conjugate of the principal symbol:
+/-- *The principal symbol of a formal adjoint* is the complex conjugate of the principal symbol:
 under the hypotheses of
-`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
-`σ_m(Q)(x, ξ) = conj σ_m(P)(x, ξ)` for every covector `ξ ∈ T*ₓM`. -/
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
+$`\sigma_m(Q)(x, \xi) = \overline{\sigma_m(P)(x, \xi)}` for every covector $`\xi \in T^*_x M`. -/
 theorem classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) (hQ : IsProperlySupported Q)
@@ -325,10 +337,11 @@ theorem classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq
   rw [hbσ x (mem_chart_source _ x) ξ, hθ.self_of_nhds] at h
   simpa using h.symm
 
-/-- **Formally self-adjoint operators have real principal symbols.** If a classical
-pseudodifferential operator `P` of order `m` satisfies `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, P v⟫ dμ` for all
-compactly supported smooth functions `u` and `v`, for a measure `μ` with a smooth positive
-density, then its principal symbol is real: `conj σ_m(P)(x, ξ) = σ_m(P)(x, ξ)`. -/
+/-- *Formally self-adjoint operators have real principal symbols.* If a classical pseudodifferential
+operator {lean}`P` of order {lean}`m` satisfies
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, P v \rangle \, d\mu` for all compactly
+supported smooth functions $`u` and $`v`, for a measure {lean}`μ` with a smooth positive density,
+then its principal symbol is real: $`\overline{\sigma_m(P)(x, \xi)} = \sigma_m(P)(x, \xi)`. -/
 theorem conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -339,10 +352,10 @@ theorem conj_classicalPrincipalSymbol_eq_of_forall_integral_inner_eq
   (classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq hμ hP
     (mem_classicalPseudodifferentialOperators_iff.1 hP).1 hPP x ξ).symm
 
-/-- **The formal adjoint of an elliptic operator is elliptic.** Under the hypotheses of
-`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, the formal adjoint
-`Q` of `P` is elliptic at `x` exactly when `P` is, since its principal symbol is the complex
-conjugate of that of `P`. -/
+/-- *The formal adjoint of an elliptic operator is elliptic.* Under the hypotheses of
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, the formal
+adjoint {lean}`Q` of {lean}`P` is elliptic at {lean}`x` exactly when {lean}`P` is, since its
+principal symbol is the complex conjugate of that of {lean}`P`. -/
 theorem isClassicalEllipticAt_iff_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) (hQ : IsProperlySupported Q)
@@ -353,9 +366,9 @@ theorem isClassicalEllipticAt_iff_of_forall_integral_inner_eq
     classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq hμ hP hQ hPQ x, ne_eq,
     map_eq_zero]
 
-/-- **The formal adjoint of an elliptic operator is elliptic.** Under the hypotheses of
-`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, the formal adjoint
-`Q` of `P` is elliptic exactly when `P` is. -/
+/-- *The formal adjoint of an elliptic operator is elliptic.* Under the hypotheses of
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, the formal
+adjoint {lean}`Q` of {lean}`P` is elliptic exactly when {lean}`P` is. -/
 theorem isClassicalElliptic_iff_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) (hQ : IsProperlySupported Q)
@@ -371,11 +384,11 @@ section SigmaCompact
 
 variable [BorelSpace M] [IsFiniteMeasureOnCompacts μ]
 
-/-- **Formal adjoints of localized operators.** If `ρ` and `τ` are cutoffs in two charts and `P` is
-a classical pseudodifferential operator of order `m`, then `ρ P τ`, with the cutoffs read on `M`,
-has a formal adjoint for `μ` which is a classical pseudodifferential operator of order `m`. Indeed
-`ρ P τ` is a finite sum of chart quantizations
-(`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`). -/
+/-- *Formal adjoints of localized operators.* If {lean}`ρ` and {lean}`τ` are cutoffs in two charts
+and {lean}`P` is a classical pseudodifferential operator of order {lean}`m`, then $`\rho P \tau`,
+with the cutoffs read on {lean}`M`, has a formal adjoint for {lean}`μ` which is a classical
+pseudodifferential operator of order {lean}`m`. Indeed $`\rho P \tau` is a finite sum of chart
+quantizations ({name}`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`). -/
 private theorem exists_mem_forall_integral_inner_mulLeft_comp_comp_mulLeft_eq [NeZero n]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -397,9 +410,11 @@ private theorem exists_mem_forall_integral_inner_mulLeft_comp_comp_mulLeft_eq [N
   exact ⟨Q, hQ, fun u v ↦ by rw [h]; exact hadj u v⟩
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Splitting a pairing along a partition of unity.** If the functions `gᵢ` add up to `1` and `u`,
-`v` have compact supports, met only by the supports of the `gⱼ` with `j ∈ Fᵤ` and of the `gᵢ` with
-`i ∈ Fᵥ`, then `∫ ⟪P u, v⟫ dμ = ∑_{i ∈ Fᵥ} ∑_{j ∈ Fᵤ} ∫ ⟪gᵢ P (gⱼ u), v⟫ dμ`. -/
+/-- *Splitting a pairing along a partition of unity.* If the functions $`g_i` add up to $`1` and
+{lean}`u`, {lean}`v` have compact supports, met only by the supports of the $`g_j` with $`j \in F_u`
+and of the $`g_i` with $`i \in F_v`, then
+$`\int \langle P u, v \rangle \, d\mu = \sum_{i \in F_v} \sum_{j \in F_u} \int \langle g_i P (g_j u), v \rangle \, d\mu`.
+-/
 private theorem integral_inner_eq_sum_sum_mulLeft_comp_comp_mulLeft {ι : Type*}
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hg : ∀ x, ∑ᶠ i, g i x = 1)
     {u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hv : HasCompactSupport v)
@@ -441,9 +456,10 @@ private theorem integral_inner_eq_sum_sum_mulLeft_comp_comp_mulLeft {ι : Type*}
   simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Pairing with a locally finite sum.** If `u` has compact support and, at the points of its
-support, `Qₚ v` only fails to vanish for `p` in a finite set `F`, then
-`∫ ⟪u, (∑ₚ Qₚ) v⟫ dμ = ∑_{p ∈ F} ∫ ⟪u, Qₚ v⟫ dμ`. -/
+/-- *Pairing with a locally finite sum.* If {lean}`u` has compact support and, at the points of its
+support, $`Q_p v` only fails to vanish for $`p` in a finite set {lean}`F`, then
+$`\int \langle u, (\sum_p Q_p) v \rangle \, d\mu = \sum_{p \in F} \int \langle u, Q_p v \rangle \, d\mu`.
+-/
 private theorem integral_inner_locallyFiniteSum_eq_sum {κ : Type*}
     {Q : κ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -464,7 +480,7 @@ private theorem integral_inner_locallyFiniteSum_eq_sum {κ : Type*}
 
 omit [MeasurableSpace M] [BorelSpace M] [IsFiniteMeasureOnCompacts μ]
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Multiplication by a real cutoff read on `M` moves across the pairing. -/
+/-- Multiplication by a real cutoff read on {lean}`M` moves across the pairing. -/
 theorem inner_mul_complexCutoffPullback_apply
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -478,8 +494,9 @@ theorem inner_mul_complexCutoffPullback_apply
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [BorelSpace M]
   [IsFiniteMeasureOnCompacts μ] in
-/-- **Localizing a formal adjoint.** If `Q₀` is a formal adjoint of `g₁ P g₂`, and the real-valued
-functions `h₁`, `h₂` are `1` on the supports of `g₁`, `g₂`, then `h₂ Q₀ h₁` is one as well. -/
+/-- *Localizing a formal adjoint.* If $`Q_0` is a formal adjoint of $`g_1 P g_2`, and the
+real-valued functions {lean}`h₁`, {lean}`h₂` are $`1` on the supports of {lean}`g₁`, {lean}`g₂`,
+then $`h_2 Q_0 h_1` is one as well. -/
 private theorem integral_inner_mulLeft_comp_comp_mulLeft_eq_of_mul_eq
     {g₁ g₂ h₁ h₂ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hhg₁ : g₁ * h₁ = g₁)
     (hhg₂ : g₂ * h₂ = g₂)
@@ -505,10 +522,10 @@ private theorem integral_inner_mulLeft_comp_comp_mulLeft_eq_of_mul_eq
     _ = _ := integral_congr_ae (.of_forall fun x ↦ (hh₂ _ _ x).symm)
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Assembling formal adjoints of pieces.** Let `gᵢ` add up to `1`, with supports in sets `Bᵢ`
-forming a locally finite family, and let `Q'ᵢⱼ` be formal adjoints of the pieces `gᵢ P gⱼ` whose
-outputs lie in `Bⱼ` and which only see their inputs on `Bᵢ`. Then the locally finite sum of the
-`Q'ᵢⱼ` is a formal adjoint of `P` on compactly supported functions. -/
+/-- *Assembling formal adjoints of pieces.* Let $`g_i` add up to $`1`, with supports in sets $`B_i`
+forming a locally finite family, and let $`Q'_{ij}` be formal adjoints of the pieces $`g_i P g_j`
+whose outputs lie in $`B_j` and which only see their inputs on $`B_i`. Then the locally finite sum
+of the $`Q'_{ij}` is a formal adjoint of {lean}`P` on compactly supported functions. -/
 private theorem integral_inner_eq_integral_inner_locallyFiniteSum {ι : Type*}
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {B : ι → Set M} (hB : LocallyFinite B)
     (hgB : ∀ i, tsupport (g i) ⊆ B i) (hg1 : ∀ x, ∑ᶠ i, g i x = 1)
@@ -540,8 +557,9 @@ private theorem integral_inner_eq_integral_inner_locallyFiniteSum {ι : Type*}
 
 omit [MeasurableSpace M] [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [BorelSpace M]
   [IsFiniteMeasureOnCompacts μ] in
-/-- If `h₂ Q (h₁ f)` does not vanish at `x`, then `x` lies in the support of `h₂` and `f` does not
-vanish somewhere on the support of `h₁`. -/
+/-- If {lean}`(LinearMap.mulLeft ℂ h₂ ∘ₗ Q ∘ₗ LinearMap.mulLeft ℂ h₁) f` does not vanish at
+{lean}`x`, then {lean}`x` lies in the support of {lean}`h₂` and {lean}`f` does not vanish somewhere
+on the support of {lean}`h₁`. -/
 private theorem mem_tsupport_and_exists_of_mulLeft_comp_comp_mulLeft_apply_ne_zero
     {h₁ h₂ f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {x : M}
     (hx : (LinearMap.mulLeft ℂ h₂ ∘ₗ Q ∘ₗ LinearMap.mulLeft ℂ h₁) f x ≠ 0) :
@@ -557,12 +575,12 @@ private theorem mem_tsupport_and_exists_of_mulLeft_comp_comp_mulLeft_apply_ne_ze
     subset_tsupport _ (left_ne_zero_of_mul hy), right_ne_zero_of_mul hy⟩
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Formal adjoints from a partition of unity.** Let `gᵢ` add up to `1`, with supports in compact
-sets `Bᵢ` forming a locally finite family, and let `hᵢ` be real-valued functions supported in `Bᵢ`
-and equal to `1` on the support of `gᵢ`. If every piece `gᵢ P gⱼ` of a classical
-pseudodifferential operator `P` of order `m` has a formal adjoint of order `m`, then `P` has a
-formal adjoint of order `m` on compactly supported functions: the locally finite sum of the
-localized adjoints `hⱼ Q₀ᵢⱼ hᵢ` of the nonzero pieces. -/
+/-- *Formal adjoints from a partition of unity.* Let $`g_i` add up to $`1`, with supports in compact
+sets $`B_i` forming a locally finite family, and let $`h_i` be real-valued functions supported in
+$`B_i` and equal to $`1` on the support of $`g_i`. If every piece $`g_i P g_j` of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has a formal adjoint of order {lean}`m`,
+then {lean}`P` has a formal adjoint of order {lean}`m` on compactly supported functions: the locally
+finite sum of the localized adjoints $`h_j Q_{0ij} h_i` of the nonzero pieces. -/
 private theorem exists_mem_forall_hasCompactSupport_integral_inner_eq_of_partition {ι : Type*}
     {g h : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {B : ι → Set M}
     (hB : LocallyFinite B) (hBc : ∀ i, IsCompact (B i)) (hgB : ∀ i, tsupport (g i) ⊆ B i)
@@ -629,20 +647,20 @@ private theorem exists_mem_forall_hasCompactSupport_integral_inner_eq_of_partiti
   · exact (mem_tsupport_and_exists_of_mulLeft_comp_comp_mulLeft_apply_ne_zero hx).imp
       (fun hx ↦ hhB _ hx) fun ⟨y, hy, hfy⟩ ↦ ⟨y, hhB _ hy, hfy⟩
 
-/-- **Classical pseudodifferential operators on a σ-compact manifold have formal adjoints.** Let `M`
-be a σ-compact manifold modelled on `ℝⁿ` with `n ≠ 0`, compact or not, and `μ` a measure on `M`
-finite on compact sets with a smooth positive density. A classical pseudodifferential operator `P`
-of order `m` has a formal adjoint `Q` for `μ`,
+/-- *Classical pseudodifferential operators on a σ-compact manifold have formal adjoints.* Let
+{lean}`M` be a σ-compact manifold modelled on $`\mathbb{R}^n` with $`n \ne 0`, compact or not, and
+{lean}`μ` a measure on {lean}`M` finite on compact sets with a smooth positive density. A classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has a formal adjoint $`Q` for {lean}`μ`,
 
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
 
-for all compactly supported smooth `u` and `v`, which is a classical pseudodifferential operator of
-order `m`, in particular properly supported, with principal symbol
-`σ_m(Q)(x, ξ) = conj σ_m(P)(x, ξ)`.
+for all compactly supported smooth $`u` and $`v`, which is a classical pseudodifferential operator
+of order {lean}`m`, in particular properly supported, with principal symbol
+$`\sigma_m(Q)(x, \xi) = \overline{\sigma_m(P)(x, \xi)}`.
 
-With a locally finite partition of unity `gᵢ` in charts, `Q` is the locally finite sum of formal
-adjoints of the pieces `gᵢ P gⱼ`, each a finite sum of chart quantizations. Proper support of `P`
-leaves only finitely many nonzero pieces near every compact set. -/
+With a locally finite partition of unity $`g_i` in charts, $`Q` is the locally finite sum of formal
+adjoints of the pieces $`g_i P g_j`, each a finite sum of chart quantizations. Proper support of
+{lean}`P` leaves only finitely many nonzero pieces near every compact set. -/
 theorem exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq
     [SigmaCompactSpace M] [NeZero n] (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) :
@@ -686,11 +704,13 @@ section Compact
 variable [BorelSpace M] [CompactSpace M] [IsFiniteMeasure μ]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Formal adjoints are unique.** On a compact manifold with a finite measure `μ` that is positive
-on nonempty open sets, for instance a finite measure with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`), an operator `P` on the
+/-- *Formal adjoints are unique.* On a compact manifold with a finite measure {lean}`μ` that is
+positive on nonempty open sets, for instance a finite measure with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`), an operator {lean}`P` on the
 complex-valued smooth functions has at most one formal adjoint: if
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q₁ v⟫ dμ = ∫ ⟪u, Q₂ v⟫ dμ` for all smooth `u` and `v`, then `Q₁ = Q₂`. -/
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q_1 v \rangle \, d\mu = \int \langle u, Q_2 v \rangle \, d\mu`
+for all smooth $`u` and $`v`, then $`Q_1 = Q_2`.
+-/
 theorem eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq [μ.IsOpenPosMeasure]
     {Q₁ Q₂ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -715,16 +735,16 @@ theorem eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq [μ.IsOpenPos
   simpa [w, sub_eq_zero] using
     congr_fun (w.contMDiff.continuous.eq_zero_of_integral_inner_self_eq_zero hw) x
 
-/-- **Classical pseudodifferential operators on a compact manifold have formal adjoints.** Let `M`
-be a compact manifold modelled on `ℝⁿ` with `n ≠ 0`, and `μ` a finite measure on `M` with a smooth
-positive density. A classical pseudodifferential operator `P` of
-order `m` has a formal adjoint `Q` for `μ`,
+/-- *Classical pseudodifferential operators on a compact manifold have formal adjoints.* Let
+{lean}`M` be a compact manifold modelled on $`\mathbb{R}^n` with $`n \ne 0`, and {lean}`μ` a finite
+measure on {lean}`M` with a smooth positive density. A classical pseudodifferential operator
+{lean}`P` of order {lean}`m` has a formal adjoint $`Q` for {lean}`μ`,
 
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
 
-for all smooth `u` and `v`, which is a classical pseudodifferential operator of order `m` with
-principal symbol `σ_m(Q)(x, ξ) = conj σ_m(P)(x, ξ)`. It is unique
-(`TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`), since `μ` is
+for all smooth $`u` and $`v`, which is a classical pseudodifferential operator of order {lean}`m`
+with principal symbol $`\sigma_m(Q)(x, \xi) = \overline{\sigma_m(P)(x, \xi)}`. It is unique
+({name}`TauCeti.eq_of_forall_integral_inner_eq_of_forall_integral_inner_eq`), since {lean}`μ` is
 positive on nonempty open sets. -/
 theorem exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq [NeZero n]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
@@ -738,11 +758,11 @@ theorem exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq
     exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq hμ hP
   exact ⟨Q, hQ, fun u v ↦ hadj u v (.of_compactSpace _) (.of_compactSpace _), hσ⟩
 
-/-- **The formal adjoint of an elliptic operator is elliptic.** On a compact manifold modelled on
-`ℝⁿ` with `n ≠ 0`, with a finite measure `μ` that has a smooth positive density, the formal adjoint
-of an elliptic classical pseudodifferential operator `P` of order `m`
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`) is an elliptic
-classical pseudodifferential operator of order `m`. -/
+/-- *The formal adjoint of an elliptic operator is elliptic.* On a compact manifold modelled on
+$`\mathbb{R}^n` with $`n \ne 0`, with a finite measure {lean}`μ` that has a smooth positive density,
+the formal adjoint of an elliptic classical pseudodifferential operator {lean}`P` of order {lean}`m`
+({name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq`) is an
+elliptic classical pseudodifferential operator of order {lean}`m`. -/
 theorem IsClassicalElliptic.exists_isClassicalElliptic_forall_integral_inner_eq [NeZero n]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ classicalPseudodifferentialOperators m) (hPe : IsClassicalElliptic m P) :

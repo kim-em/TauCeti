@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Deriv
 import TauCeti.Analysis.Calculus.BumpFunction.Punctured.Basic
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet and mixed derivatives of homogeneous symbols
@@ -17,40 +20,44 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 At a nonzero frequency a homogeneous symbol is smooth, so its Fréchet derivatives in the position
 and the frequency behave like those of a smooth function there, and inherit the homogeneity of the
 symbol. This file develops smooth local representatives, higher Fréchet derivative homogeneity and
-bounds, mixed coordinate derivatives on `ℝⁿ × ℝⁿ`, and the pointwise jet comparison bounds.
+bounds, mixed coordinate derivatives on $`\mathbb{R}^n \times \mathbb{R}^n`, and the pointwise jet
+comparison bounds.
 
 ## Main results
 
-* `TauCeti.HomogeneousSymbol.exists_contDiff_eventuallyEq_coefficient`: near every nonzero
+* {forward}`TauCeti.HomogeneousSymbol.exists_contDiff_eventuallyEq_coefficient`: near every nonzero
   frequency, a homogeneous symbol agrees with a smooth function on the whole space.
-* `TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_smul_frequency` and
-  `TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_smul_frequency_append`: the derivative of
-  `a` in `j` position directions and `l` frequency directions is homogeneous of degree `m - l`.
-* `TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_le`: on a proper frequency space, the
-  derivative in `j` position directions and `l` frequency directions is bounded by
-  `C ‖ξ‖ ^ (m - l)` for positions in a compact set and nonzero frequencies.
-* `TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_sub`: at a nonzero frequency, the higher
-  derivatives of `a - b` are the differences of those of `a` and `b`.
-* `TauCeti.HomogeneousSymbol.exists_norm_mixedDeriv_le`,
-  `TauCeti.HomogeneousSymbol.mixedDeriv_coefficient_smul_frequency`,
-  `TauCeti.HomogeneousSymbol.mixedDeriv_coefficient_add`, and
-  `TauCeti.HomogeneousSymbol.mixedDeriv_spatialDeriv_frequencyDeriv`: growth, homogeneity,
-  additivity, and iteration of the mixed partial derivatives `∂_x^α ∂_ξ^β a` on `ℝⁿ × ℝⁿ`.
-* `TauCeti.HomogeneousSymbol.norm_mixedDeriv_coefficient_le`: at a nonzero frequency, the mixed
-  derivative `∂_x^α ∂_ξ^β a` is bounded by the Fréchet derivative of order `|α| + |β|`.
-* `TauCeti.HomogeneousSymbol.norm_iteratedFDeriv_coefficient_le_sum`: conversely, the Fréchet
-  derivative of order `k` is bounded by the sum of the mixed derivatives along the words of length
-  `k` in position and frequency letters.
+* {forward}`TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_smul_frequency` and
+  {forward}`TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_smul_frequency_append`: the
+  derivative of $`a` in $`j` position directions and $`l` frequency directions is homogeneous of
+  degree $`m - l`.
+* {forward}`TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_le`: on a proper frequency space,
+  the derivative in $`j` position directions and $`l` frequency directions is bounded by
+  $`C \|\xi\|^{m - l}` for positions in a compact set and nonzero frequencies.
+* {forward}`TauCeti.HomogeneousSymbol.iteratedFDeriv_coefficient_sub`: at a nonzero frequency, the
+  higher derivatives of $`a - b` are the differences of those of $`a` and $`b`.
+* {forward}`TauCeti.HomogeneousSymbol.exists_norm_mixedDeriv_le`,
+  {forward}`TauCeti.HomogeneousSymbol.mixedDeriv_coefficient_smul_frequency`,
+  {forward}`TauCeti.HomogeneousSymbol.mixedDeriv_coefficient_add`, and
+  {forward}`TauCeti.HomogeneousSymbol.mixedDeriv_spatialDeriv_frequencyDeriv`: growth, homogeneity,
+  additivity, and iteration of the mixed partial derivatives
+  $`\partial_x^\alpha \partial_\xi^\beta a` on $`\mathbb{R}^n \times \mathbb{R}^n`.
+* {forward}`TauCeti.HomogeneousSymbol.norm_mixedDeriv_coefficient_le`: at a nonzero frequency, the
+  mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a` is bounded by the Fréchet derivative of
+  order $`|\alpha| + |\beta|`.
+* {forward}`TauCeti.HomogeneousSymbol.norm_iteratedFDeriv_coefficient_le_sum`: conversely, the
+  Fréchet derivative of order $`k` is bounded by the sum of the mixed derivatives along the words of
+  length $`k` in position and frequency letters.
 
-Higher derivatives are full Fréchet derivatives on `X × E`; a derivative in `j` position
-directions `u` and `l` frequency directions `w` is the iterated derivative evaluated on
-`Fin.append (fun i ↦ (u i, 0)) (fun i ↦ (0, w i))`.
+Higher derivatives are full Fréchet derivatives on $`X \times E`; a derivative in $`j` position
+directions $`u` and $`l` frequency directions $`w` is the iterated derivative evaluated on
+{name}`Fin.append` of $`i \mapsto (u_i, 0)` and $`i \mapsto (0, w_i)`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.17).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2.
 -/
 
 public section
@@ -72,7 +79,7 @@ section IteratedDeriv
 
 variable (a : HomogeneousSymbol X E V W m)
 
-/-- **Smooth local representatives.** Near the points with a fixed nonzero frequency `ξ₀`, a
+/-- *Smooth local representatives.* Near the points with a fixed nonzero frequency {lean}`ξ₀`, a
 homogeneous symbol agrees with a smooth function on the whole space. -/
 theorem exists_contDiff_eventuallyEq_coefficient {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0) :
     ∃ f : X × E → V →L[ℂ] W, ContDiff ℝ ∞ f ∧ ∀ x, f =ᶠ[𝓝 (x, ξ₀)] a.coefficient := by
@@ -85,16 +92,16 @@ theorem exists_contDiff_eventuallyEq_coefficient {ξ₀ : E} (hξ₀ : ξ₀ ≠
   simp [hq]
 
 /-- The higher derivatives of a homogeneous symbol are homogeneous: rescaling the frequency by
-`t > 0`, together with the frequency components of the directions, multiplies the derivative by
-`t ^ m`. -/
+$`t > 0`, together with the frequency components of the directions, multiplies the derivative by
+$`t^m`. -/
 theorem iteratedFDeriv_coefficient_smul_frequency {x : X} {ξ : E} (hξ : ξ ≠ 0) {t : ℝ}
     (ht : 0 < t) (k : ℕ) (v : Fin k → X × E) :
     iteratedFDeriv ℝ k a.coefficient (x, t • ξ) (fun i ↦ ((v i).1, t • (v i).2)) =
       t ^ m • iteratedFDeriv ℝ k a.coefficient (x, ξ) v :=
   iteratedFDeriv_smul_snd_of_smul_snd_eq (fun x ξ _ t ht ↦ a.homogeneous x ξ t ht) hξ ht v
 
-/-- The derivative of a homogeneous symbol of degree `m` in `j` position directions and `l`
-frequency directions is homogeneous of degree `m - l` in the frequency. -/
+/-- The derivative of a homogeneous symbol of degree {lean}`m` in {lean}`j` position directions and
+{lean}`l` frequency directions is homogeneous of degree $`m - l` in the frequency. -/
 theorem iteratedFDeriv_coefficient_smul_frequency_append {x : X} {ξ : E} (hξ : ξ ≠ 0) {t : ℝ}
     (ht : 0 < t) {j l : ℕ} (u : Fin j → X) (w : Fin l → E) :
     iteratedFDeriv ℝ (j + l) a.coefficient (x, t • ξ)
@@ -104,9 +111,9 @@ theorem iteratedFDeriv_coefficient_smul_frequency_append {x : X} {ξ : E} (hξ :
           (Fin.append (fun i ↦ (u i, 0)) (fun i ↦ (0, w i))) :=
   iteratedFDeriv_append_smul_snd_of_smul_snd_eq (fun x ξ _ t ht ↦ a.homogeneous x ξ t ht) hξ ht u w
 
-/-- On a proper frequency space, the derivatives of a homogeneous symbol of degree `m` in `j`
-position directions and `l` frequency directions are bounded by `C ‖ξ‖ ^ (m - l)` for positions
-in a compact set and nonzero frequencies `ξ`. -/
+/-- On a proper frequency space, the derivatives of a homogeneous symbol of degree {lean}`m` in
+{lean}`j` position directions and {lean}`l` frequency directions are bounded by $`C \|\xi\|^{m - l}`
+for positions in a compact set and nonzero frequencies $`\xi`. -/
 theorem exists_norm_iteratedFDeriv_le [ProperSpace E] {K : Set X} (hK : IsCompact K)
     (j l : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ξ ≠ 0 → ∀ (u : Fin j → X) (w : Fin l → E),
@@ -134,14 +141,16 @@ section MixedDeriv
 
 variable {n : ℕ}
 
-/-- The iterated frequency derivative `∂_ξ^β a`, a homogeneous symbol of degree `m - |β|`. -/
+/-- The iterated frequency derivative $`\partial_\xi^\beta a`, a homogeneous symbol of degree
+$`m - |\beta|`. -/
 private noncomputable def iterFrequencyDeriv (a : HomogeneousSymbol X (CoordinateSpace n) V W m) :
     (β : List (Fin n)) → HomogeneousSymbol X (CoordinateSpace n) V W (m - β.length)
   | [] => a.castDegree (by simp)
   | j :: js => ((iterFrequencyDeriv a js).frequencyDeriv (EuclideanSpace.single j 1)).castDegree
       (by simp only [List.length_cons]; push_cast; ring)
 
-/-- The iterated spatial derivative `∂_x^α a`, a homogeneous symbol of the same degree. -/
+/-- The iterated spatial derivative $`\partial_x^\alpha a`, a homogeneous symbol of the same degree.
+-/
 private noncomputable def iterSpatialDeriv (a : HomogeneousSymbol (CoordinateSpace n) E V W m) :
     List (Fin n) → HomogeneousSymbol (CoordinateSpace n) E V W m
   | [] => a
@@ -171,8 +180,8 @@ private theorem coefficient_iterSpatialDeriv (a : HomogeneousSymbol (CoordinateS
   | cons j js ih =>
     rw [iterSpatialDeriv, coefficient_spatialDeriv _ _, coordinateDeriv_cons, funext ih]
 
-/-- At a nonzero frequency, the iterated derivatives `∂_x^α ∂_ξ^β a` as homogeneous symbols
-compute the mixed derivative of the coefficient. -/
+/-- At a nonzero frequency, the iterated derivatives $`\partial_x^\alpha \partial_\xi^\beta a` as
+homogeneous symbols compute the mixed derivative of the coefficient. -/
 private theorem coefficient_iterSpatialDeriv_iterFrequencyDeriv
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (α β : List (Fin n))
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
@@ -182,9 +191,10 @@ private theorem coefficient_iterSpatialDeriv_iterFrequencyDeriv
   exact congrArg (coordinateDeriv α · x)
     (funext fun y => coefficient_iterFrequencyDeriv a β y hξ)
 
-/-- **Growth of the mixed derivatives of a homogeneous symbol.** On a compact set of positions,
-the mixed derivatives of a homogeneous symbol of degree `m` satisfy
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ‖ξ‖ ^ (m - |β|)` at every nonzero frequency. -/
+/-- *Growth of the mixed derivatives of a homogeneous symbol.* On a compact set of positions, the
+mixed derivatives of a homogeneous symbol of degree {lean}`m` satisfy
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \|\xi\|^{m - |\beta|}` at every nonzero
+frequency. -/
 theorem exists_norm_mixedDeriv_le
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
@@ -194,9 +204,9 @@ theorem exists_norm_mixedDeriv_le
   refine ⟨C, hC, fun x hx ξ hξ => ?_⟩
   exact coefficient_iterSpatialDeriv_iterFrequencyDeriv a α β x hξ ▸ hCK x hx ξ
 
-/-- **Homogeneity of the mixed derivatives.** The mixed derivative `∂_x^α ∂_ξ^β a` of a
-homogeneous symbol of degree `m` is positively homogeneous of degree `m - |β|` in the frequency,
-away from the zero frequency. -/
+/-- *Homogeneity of the mixed derivatives.* The mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta a` of a homogeneous symbol of degree {lean}`m` is positively
+homogeneous of degree $`m - |\beta|` in the frequency, away from the zero frequency. -/
 theorem mixedDeriv_coefficient_smul_frequency
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (α β : List (Fin n))
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) {t : ℝ} (ht : 0 < t) :
@@ -217,8 +227,9 @@ theorem mixedDeriv_coefficient_add
   rw [← (hfa x).mixedDeriv_eq, ← (hgb x).mixedDeriv_eq, ← mixedDeriv_add hf hg, coefficient_add]
   exact ((hfa x).add (hgb x)).mixedDeriv_eq α β |>.symm
 
-/-- At a nonzero frequency, the mixed derivatives of `∂_{xᵢ} ∂_{ξⱼ} a` are the mixed derivatives
-of `a` with one more position derivative along `i` and one more frequency derivative along `j`. -/
+/-- At a nonzero frequency, the mixed derivatives of $`\partial_{x_i} \partial_{\xi_j} a` are the
+mixed derivatives of {lean}`a` with one more position derivative along {lean}`i` and one more
+frequency derivative along {lean}`j`. -/
 theorem mixedDeriv_spatialDeriv_frequencyDeriv
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (i j : Fin n)
     (α β : List (Fin n)) (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
@@ -254,8 +265,9 @@ theorem mixedDeriv_spatialDeriv_frequencyDeriv
     mixedDeriv_coordinateDeriv_snd]
   exact (Filter.EventuallyEq.mixedDeriv_eq (hnhds.mono fun q hq ↦ hGa q hq) _ _)
 
-/-- At a nonzero frequency, the mixed derivative `∂_x^α ∂_ξ^β a(x, ξ)` of a homogeneous symbol is
-bounded by the norm of its Fréchet derivative of order `|α| + |β|` in `(x, ξ)`. -/
+/-- At a nonzero frequency, the mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)`
+of a homogeneous symbol is bounded by the norm of its Fréchet derivative of order
+$`|\alpha| + |\beta|` in $`(x, \xi)`. -/
 theorem norm_mixedDeriv_coefficient_le
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (α β : List (Fin n))
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
@@ -266,9 +278,9 @@ theorem norm_mixedDeriv_coefficient_le
   rw [← (hfa x).mixedDeriv_eq, ← ((hfa x).iteratedFDeriv ℝ _).eq_of_nhds]
   exact norm_mixedDeriv_le α β (contDiff_infty.1 hf _) x ξ
 
-/-- At a nonzero frequency, the Fréchet derivative of order `k` of a homogeneous symbol in
-`(x, ξ)` is bounded by the sum of the norms of its mixed derivatives along the words of length `k`
-in position and frequency letters. -/
+/-- At a nonzero frequency, the Fréchet derivative of order {lean}`k` of a homogeneous symbol in
+$`(x, \xi)` is bounded by the sum of the norms of its mixed derivatives along the words of length
+{lean}`k` in position and frequency letters. -/
 theorem norm_iteratedFDeriv_coefficient_le_sum
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (k : ℕ)
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :

@@ -16,96 +16,102 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.Fredholm
 import TauCeti.Geometry.Manifold.ContMDiffMap.L2
 import TauCeti.Geometry.Manifold.Sobolev.Smooth
 import TauCeti.Topology.Algebra.Module.LinearPMap.CommonDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of an elliptic operator on a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `P` a classical pseudodifferential operator of
-order `m > 0`. Its realization in `L²(M, μ)` (`TauCeti.chartSobolevRealization`) is the unbounded
-operator with domain the Sobolev space `H^m(M)` acting by `P`. This file proves that, for a
-formally self-adjoint elliptic `P`, this realization has **compact resolvent**, and that
-`L²(M, μ)` has a Hilbert basis of **smooth eigenfunctions** of `P` with real eigenvalues, only
-finitely many of which lie in any bounded set. This is the eigenfunction expansion through which
-functions of such an operator, its powers among them, are defined by their action on the
-eigenvalues.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`P` a classical
+pseudodifferential operator of order $`m > 0`. Its realization in $`L^2(M, \mu)`
+({name}`TauCeti.chartSobolevRealization`) is the unbounded operator with domain the Sobolev space
+$`H^m(M)` acting by $`P`. This file proves that, for a formally self-adjoint elliptic $`P`, this
+realization has *compact resolvent*, and that $`L^2(M, \mu)` has a Hilbert basis of *smooth
+eigenfunctions* of $`P` with real eigenvalues, only finitely many of which lie in any bounded set.
+This is the eigenfunction expansion through which functions of such an operator, its powers among
+them, are defined by their action on the eigenvalues.
 
-* **Compact resolvent.** The domain `H^m(M)` embeds compactly in `L²(M, μ)` by Rellich's theorem
-  (`TauCeti.isCompactOperator_chartSobolevToLp`), so the resolvent `(λ - P)⁻¹`, which maps
-  `L²(M, μ)` boundedly onto `H^m(M)`, is compact at every point of the resolvent set. So the
-  realization has compact resolvent exactly when its resolvent set is nonempty
-  (`TauCeti.hasCompactResolvent_chartSobolevRealization_iff`), and its spectrum then meets every
-  bounded set of `ℂ` in finitely many points
-  (`TauCeti.finite_inter_spectrum_chartSobolevRealization`), and it consists of eigenvalues
-  (`TauCeti.mem_spectrum_chartSobolevRealization_iff`). The resolvent set need not be
-  nonempty for a general elliptic operator, but the realization of a formally self-adjoint
-  elliptic operator is self-adjoint
-  (`TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`), so `i` lies in its
+* *Compact resolvent.* The domain $`H^m(M)` embeds compactly in $`L^2(M, \mu)` by Rellich's theorem
+  ({name}`TauCeti.isCompactOperator_chartSobolevToLp`), so the resolvent $`(\lambda - P)^{-1}`,
+  which maps $`L^2(M, \mu)` boundedly onto $`H^m(M)`, is compact at every point of the resolvent
+  set. So the realization has compact resolvent exactly when its resolvent set is nonempty
+  ({forward}`TauCeti.hasCompactResolvent_chartSobolevRealization_iff`), and its spectrum then meets
+  every bounded set of $`\mathbb{C}` in finitely many points
+  ({forward}`TauCeti.finite_inter_spectrum_chartSobolevRealization`), and it consists of eigenvalues
+  ({forward}`TauCeti.mem_spectrum_chartSobolevRealization_iff`). The resolvent set need not be
+  nonempty for a general elliptic operator, but the realization of a formally self-adjoint elliptic
+  operator is self-adjoint
+  ({name}`TauCeti.IsClassicalElliptic.isSelfAdjoint_chartSobolevRealization`), so $`i` lies in its
   resolvent set and it has compact resolvent
-  (`TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`).
-* **Eigenfunctions are smooth.** If `P` is elliptic of order `m > 0` and `x ∈ H^s(M)` satisfies
-  `P x = z x` in `H^r(M)` for some `z ∈ ℂ`, in any Sobolev orders with `r + m ≤ s`, then `x` is a
-  smooth function
-  (`TauCeti.IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtension_eq_smul`).
+  ({forward}`TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`).
+* *Eigenfunctions are smooth.* If $`P` is elliptic of order $`m > 0` and $`x \in H^s(M)` satisfies
+  $`P x = z x` in $`H^r(M)` for some $`z \in \mathbb{C}`, in any Sobolev orders with $`r + m \le s`,
+  then $`x` is a smooth function
+  ({forward}`TauCeti.IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtension_eq_smul`).
   Elliptic regularity on the Sobolev scale
-  (`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`) turns `x ∈ H^t(M)` into
-  `P x = z x ∈ H^t(M)`, hence `x ∈ H^{t + m}(M)`; starting from `t = s` this puts `x` in every
-  `H^{s + k m}(M)`, and an element of every Sobolev space is smooth
-  (`TauCeti.mem_range_toChartSobolevSpace_iff`). Classical orders are compared only in integer
-  steps (`TauCeti.classicalPseudodifferentialOperators_le`), so for a non-integer `m` the operator
-  `P - z` is not a classical operator of order `m` in general, and the regularity of its kernel
-  (`TauCeti.IsClassicalElliptic.ker_chartSobolevExtension`) does not apply directly. In particular
-  the eigenvectors of the realization in `L²(M, μ)` are the classes of smooth eigenfunctions
-  (`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul`).
-* **Elliptic regularity in `L²`.** For an elliptic `P` of order `m ≥ 0`, an element `y` of the
-  domain of the realization `A` and `t ≥ 0`, `A y ∈ H^t(M)` exactly when `y ∈ H^{t + m}(M)`
-  (`TauCeti.IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff`). So the kernel of `A`
-  lies in every `H^t(M)`
-  (`TauCeti.IsClassicalElliptic.ker_chartSobolevRealization_subset_range_chartSobolevToLp`) and
-  consists of smooth functions
-  (`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization`).
-* **The eigenbasis.** A self-adjoint operator with compact resolvent has a Hilbert basis of
+  ({name}`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`) turns $`x \in H^t(M)` into
+  $`P x = z x \in H^t(M)`, hence $`x \in H^{t + m}(M)`; starting from $`t = s` this puts $`x` in
+  every $`H^{s + k m}(M)`, and an element of every Sobolev space is smooth
+  ({name}`TauCeti.mem_range_toChartSobolevSpace_iff`). Classical orders are compared only in integer
+  steps ({name}`TauCeti.classicalPseudodifferentialOperators_le`), so for a non-integer $`m` the
+  operator $`P - z` is not a classical operator of order $`m` in general, and the regularity of its
+  kernel ({name}`TauCeti.IsClassicalElliptic.ker_chartSobolevExtension`) does not apply directly. In
+  particular the eigenvectors of the realization in $`L^2(M, \mu)` are the classes of smooth
+  eigenfunctions
+  ({forward}`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul`).
+* *Elliptic regularity in $`L^2`.* For an elliptic $`P` of order $`m \ge 0`, an element $`y` of the
+  domain of the realization $`A` and $`t \ge 0`, $`A y \in H^t(M)` exactly when
+  $`y \in H^{t + m}(M)`
+  ({forward}`TauCeti.IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff`). So the
+  kernel of $`A` lies in every $`H^t(M)`
+  ({forward}`TauCeti.IsClassicalElliptic.ker_chartSobolevRealization_subset_range_chartSobolevToLp`)
+  and consists of smooth functions
+  ({forward}`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization`).
+* *The eigenbasis.* A self-adjoint operator with compact resolvent has a Hilbert basis of
   eigenvectors with real eigenvalues
-  (`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`). For a
-  formally self-adjoint elliptic `P` these eigenvectors are smooth eigenfunctions of `P`
-  (`TauCeti.IsClassicalElliptic.exists_hilbertBasis_toLp_eq`). For any orthonormal family of
-  eigenfunctions, the eigenvalues in a bounded set are finitely many
-  (`TauCeti.northcott_norm_of_orthonormal_toLp`), since the compact resolvent at a point `ζ`
-  multiplies the eigenfunction for `λ` by `(ζ - λ)⁻¹` and sends an orthonormal family to a
-  relatively compact set. So each eigenvalue has finite multiplicity, and the eigenvalues of `P`
-  form a discrete subset of `ℂ`
-  (`TauCeti.IsClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`).
+  ({name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`). For a
+  formally self-adjoint elliptic $`P` these eigenvectors are smooth eigenfunctions of $`P`
+  ({forward}`TauCeti.IsClassicalElliptic.exists_hilbertBasis_toLp_eq`). For any orthonormal family
+  of eigenfunctions, the eigenvalues in a bounded set are finitely many
+  ({forward}`TauCeti.northcott_norm_of_orthonormal_toLp`), since the compact resolvent at a point
+  $`\zeta` multiplies the eigenfunction for $`\lambda` by $`(\zeta - \lambda)^{-1}` and sends an
+  orthonormal family to a relatively compact set. So each eigenvalue has finite multiplicity, and
+  the eigenvalues of $`P` form a discrete subset of $`\mathbb{C}`
+  ({forward}`TauCeti.IsClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`).
 
 ## Main results
 
-* `TauCeti.hasCompactResolvent_chartSobolevRealization_iff`: for `m > 0`, the realization has
-  compact resolvent exactly when its resolvent set is nonempty.
-* `TauCeti.finite_inter_spectrum_chartSobolevRealization`: its spectrum is then discrete.
-* `TauCeti.mem_spectrum_chartSobolevRealization_iff`: and it consists of eigenvalues.
-* `TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`: the realization of a
-  formally self-adjoint elliptic operator of positive order has compact resolvent.
-* `TauCeti.IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtension_eq_smul`,
-  `TauCeti.IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul`: eigenfunctions
-  of an elliptic operator of positive order in any Sobolev space, and in `L²`, are smooth.
-* `TauCeti.IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff`: elliptic regularity
-  of the realization in `L²`.
-* `TauCeti.IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization`: the kernel of
-  the realization of an elliptic operator consists of smooth functions.
-* `TauCeti.IsClassicalElliptic.exists_hilbertBasis_toLp_eq`: `L²(M, μ)` has a Hilbert basis of
-  smooth eigenfunctions of a formally self-adjoint elliptic operator of positive order, with real
-  eigenvalues.
-* `TauCeti.northcott_norm_of_orthonormal_toLp`: the eigenvalues of an orthonormal family of
+* {forward}`TauCeti.hasCompactResolvent_chartSobolevRealization_iff`: for $`m > 0`, the realization
+  has compact resolvent exactly when its resolvent set is nonempty.
+* {forward}`TauCeti.finite_inter_spectrum_chartSobolevRealization`: its spectrum is then discrete.
+* {forward}`TauCeti.mem_spectrum_chartSobolevRealization_iff`: and it consists of eigenvalues.
+* {forward}`TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`: the
+  realization of a formally self-adjoint elliptic operator of positive order has compact resolvent.
+* {forward}`TauCeti.IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtension_eq_smul`,
+  {forward}`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul`:
+  eigenfunctions of an elliptic operator of positive order in any Sobolev space, and in $`L^2`, are
+  smooth.
+* {forward}`TauCeti.IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff`: elliptic
+  regularity of the realization in $`L^2`.
+* {forward}`TauCeti.IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization`: the
+  kernel of the realization of an elliptic operator consists of smooth functions.
+* {forward}`TauCeti.IsClassicalElliptic.exists_hilbertBasis_toLp_eq`: $`L^2(M, \mu)` has a Hilbert
+  basis of smooth eigenfunctions of a formally self-adjoint elliptic operator of positive order,
+  with real eigenvalues.
+* {forward}`TauCeti.northcott_norm_of_orthonormal_toLp`: the eigenvalues of an orthonormal family of
   smooth eigenfunctions lie in a bounded set only finitely often.
-* `TauCeti.IsClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`: a formally
+* {forward}`TauCeti.IsClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`: a formally
   self-adjoint elliptic operator of positive order has only finitely many eigenvalues in a bounded
   set.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §8 (the spectrum of an elliptic operator on a compact manifold, Theorem 8.3, and the
   eigenbasis of a self-adjoint elliptic operator, Theorem 8.4).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, Theorem 5.8 (the spectral decomposition of a self-adjoint elliptic operator).
 -/
 
@@ -131,9 +137,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Compact resolvent -/
 
-/-- **Compact resolvent of a realization of positive order.** For `m > 0`, the realization in
-`L²(M, μ)` of an operator `P` with domain `H^m(M)` has compact resolvent exactly when its
-resolvent set is nonempty: the domain embeds compactly in `L²(M, μ)`. -/
+/-- *Compact resolvent of a realization of positive order.* For $`m > 0`, the realization in
+$`L^2(M, \mu)` of an operator {lean}`P` with domain $`H^m(M)` has compact resolvent exactly when its
+resolvent set is nonempty: the domain embeds compactly in $`L^2(M, \mu)`. -/
 theorem hasCompactResolvent_chartSobolevRealization_iff (hm : 0 < m) :
     (chartSobolevRealization hμ hc ψ hψ P hm.le).HasCompactResolvent ↔
       (chartSobolevRealization hμ hc ψ hψ P hm.le).continuousResolventSet.Nonempty := by
@@ -143,9 +149,9 @@ theorem hasCompactResolvent_chartSobolevRealization_iff (hm : 0 < m) :
     (isCompactOperator_chartSobolevToLp hc ψ hμ hψ hm)
     (ContinuousLinearMap.mem_continuousResolventSet_domainOperator_iff.1 hz)
 
-/-- **The spectrum of a realization of positive order is discrete.** For `m > 0`, if the
-realization in `L²(M, μ)` of an operator `P` with domain `H^m(M)` has a resolvent point, then its
-spectrum meets every bounded set of `ℂ` in finitely many points. -/
+/-- *The spectrum of a realization of positive order is discrete.* For $`m > 0`, if the realization
+in $`L^2(M, \mu)` of an operator {lean}`P` with domain $`H^m(M)` has a resolvent point, then its
+spectrum meets every bounded set of $`\mathbb{C}` in finitely many points. -/
 theorem finite_inter_spectrum_chartSobolevRealization (hm : 0 < m)
     (h₀ : (chartSobolevRealization hμ hc ψ hψ P hm.le).continuousResolventSet.Nonempty) {s : Set ℂ}
     (hs : Bornology.IsBounded s) :
@@ -154,10 +160,10 @@ theorem finite_inter_spectrum_chartSobolevRealization (hm : 0 < m)
   exact ContinuousLinearMap.finite_inter_spectrum_domainOperator
     (isCompactOperator_chartSobolevToLp hc ψ hμ hψ hm) h₀ hs
 
-/-- **The spectrum of a realization of positive order consists of eigenvalues.** For `m > 0`, if
-the realization in `L²(M, μ)` of an operator `P` with domain `H^m(M)` has a resolvent point, then
-`z` lies in its spectrum exactly when it is an eigenvalue: the kernel of the shift by `z` is
-nonzero. -/
+/-- *The spectrum of a realization of positive order consists of eigenvalues.* For $`m > 0`, if the
+realization in $`L^2(M, \mu)` of an operator {lean}`P` with domain $`H^m(M)` has a resolvent point,
+then {lean}`z` lies in its spectrum exactly when it is an eigenvalue: the kernel of the shift by
+{lean}`z` is nonzero. -/
 theorem mem_spectrum_chartSobolevRealization_iff (hm : 0 < m)
     (h₀ : (chartSobolevRealization hμ hc ψ hψ P hm.le).continuousResolventSet.Nonempty) {z : ℂ} :
     z ∈ (chartSobolevRealization hμ hc ψ hψ P hm.le).spectrum ↔
@@ -166,10 +172,10 @@ theorem mem_spectrum_chartSobolevRealization_iff (hm : 0 < m)
   exact ContinuousLinearMap.mem_spectrum_domainOperator_iff
     (isCompactOperator_chartSobolevToLp hc ψ hμ hψ hm) h₀
 
-/-- **Formally self-adjoint elliptic operators have compact resolvent.** On a compact manifold
-modelled on `ℝⁿ` with `n ≠ 0`, with a finite measure `μ` that has a smooth positive density, the
-realization in `L²(M, μ)` with domain `H^m(M)` of a formally self-adjoint elliptic classical
-pseudodifferential operator of order `m > 0` has compact resolvent. -/
+/-- *Formally self-adjoint elliptic operators have compact resolvent.* On a compact manifold
+modelled on $`\mathbb{R}^n` with $`n \ne 0`, with a finite measure {lean}`μ` that has a smooth
+positive density, the realization in $`L^2(M, \mu)` with domain $`H^m(M)` of a formally self-adjoint
+elliptic classical pseudodifferential operator of order $`m > 0` has compact resolvent. -/
 theorem IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization [NeZero n] {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m)
     (hPP : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -183,10 +189,10 @@ theorem IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization [NeZero 
 
 omit [MeasurableSpace M] [BorelSpace M] in
 include hψ in
-/-- **Eigenfunctions of an elliptic operator are smooth.** On a compact manifold, let `P` be an
-elliptic classical pseudodifferential operator of order `m > 0`, and let `r + m ≤ s`. If
-`x ∈ H^s(M)` satisfies `P x = z x` in `H^r(M)` for some `z ∈ ℂ`, then `x` is a smooth function `u`
-with `P u = z u`. -/
+/-- *Eigenfunctions of an elliptic operator are smooth.* On a compact manifold, let {lean}`P` be an
+elliptic classical pseudodifferential operator of order $`m > 0`, and let $`r + m \le s`. If
+$`x \in H^s(M)` satisfies $`P x = z x` in $`H^r(M)` for some $`z \in \mathbb{C}`, then {lean}`x` is
+a smooth function $`u` with $`P u = z u`. -/
 theorem IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtension_eq_smul {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m) {r s : ℝ} (hrs : r + m ≤ s) {z : ℂ}
     {x : chartSobolevSpace hc ψ s}
@@ -231,10 +237,10 @@ theorem IsClassicalElliptic.exists_toChartSobolevSpace_eq_of_chartSobolevExtensi
   rw [← chartSobolevExtension_toChartSobolevSpace_of_mem hP hψ le_rfl, hx, map_smul]
   simp
 
-/-- **Eigenvectors of the realization are smooth eigenfunctions.** On a compact manifold, let `P`
-be an elliptic classical pseudodifferential operator of order `m > 0`. If an element `f` of the
-domain of its realization in `L²(M, μ)` satisfies `P f = z f`, then `f` is the class of a smooth
-function `u` with `P u = z u`. -/
+/-- *Eigenvectors of the realization are smooth eigenfunctions.* On a compact manifold, let
+{lean}`P` be an elliptic classical pseudodifferential operator of order $`m > 0`. If an element
+{lean}`f` of the domain of its realization in $`L^2(M, \mu)` satisfies $`P f = z f`, then {lean}`f`
+is the class of a smooth function $`u` with $`P u = z u`. -/
 theorem IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m) {z : ℂ}
     {f : (chartSobolevRealization hμ hc ψ hψ P hm.le).domain}
@@ -247,13 +253,13 @@ theorem IsClassicalElliptic.exists_toLp_eq_of_chartSobolevRealization_eq_smul {P
     hψ hm (zero_add m).le ((chartSobolevSpaceZeroEquivLp μ hc ψ hμ hψ).injective hf)
   exact ⟨u, hPu, by rw [← hx, chartSobolevToLp_toChartSobolevSpace]⟩
 
-/-! ### Elliptic regularity in `L²` -/
+/-! ### Elliptic regularity in $`L^2` -/
 
 omit [MeasurableSpace M] [BorelSpace M] in
 include hψ in
 /-- Elliptic regularity on the Sobolev scale
-(`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`), with the orders `s - m` and
-`T - m` written as `r` and `t`. -/
+({name}`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`), with the orders $`s - m` and
+$`T - m` written as {lean}`r` and {lean}`t`. -/
 private theorem IsClassicalElliptic.exists_chartSobolevInclusion_eq_of_add_eq {P}
     (hPe : IsClassicalElliptic m P) {r s t T : ℝ} (hrs : r + m = s) (htT : t + m = T)
     (hrt : r ≤ t) {x : chartSobolevSpace hc ψ s} {z : chartSobolevSpace hc ψ t}
@@ -264,10 +270,10 @@ private theorem IsClassicalElliptic.exists_chartSobolevInclusion_eq_of_add_eq {P
   exact hPe.exists_chartSobolevInclusion_eq
     (hPe.mem_of_isProperlySupported (isProperlySupported_of_compactSpace P)) hψ hψ _ hxz
 
-/-- **Elliptic regularity in `L²`.** On a compact manifold, let `P` be an elliptic classical
-pseudodifferential operator of order `m ≥ 0`, with realization `A` in `L²(M, μ)` of domain
-`H^m(M)`. For `y` in the domain of `A` and `t ≥ 0`, `A y ∈ H^t(M)` if and only if
-`y ∈ H^{t + m}(M)`. -/
+/-- *Elliptic regularity in $`L^2`.* On a compact manifold, let {lean}`P` be an elliptic classical
+pseudodifferential operator of order $`m \ge 0`, with realization $`A` in $`L^2(M, \mu)` of domain
+$`H^m(M)`. For {lean}`y` in the domain of $`A` and $`t \ge 0`, $`A y \in H^t(M)` if and only if
+$`y \in H^{t + m}(M)`. -/
 theorem IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 ≤ m) {t : ℝ} (ht : 0 ≤ t)
     (y : (chartSobolevRealization hμ hc ψ hψ P hm).domain) :
@@ -295,9 +301,9 @@ theorem IsClassicalElliptic.chartSobolevRealization_apply_mem_range_iff {P}
       (chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem hP hψ
         (le_add_of_nonneg_left ht) ht (by simp) (by simp)) x').symm
 
-/-- **The kernel of the realization is regular.** On a compact manifold, let `P` be an elliptic
-classical pseudodifferential operator of order `m ≥ 0`. The kernel of its realization in
-`L²(M, μ)` lies in `H^t(M)` for every `t ≥ 0`. -/
+/-- *The kernel of the realization is regular.* On a compact manifold, let {lean}`P` be an elliptic
+classical pseudodifferential operator of order $`m \ge 0`. The kernel of its realization in
+$`L^2(M, \mu)` lies in $`H^t(M)` for every $`t \ge 0`. -/
 theorem IsClassicalElliptic.ker_chartSobolevRealization_subset_range_chartSobolevToLp {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 ≤ m) {t : ℝ} (ht : 0 ≤ t) :
     ((chartSobolevRealization hμ hc ψ hψ P hm).ker : Set (Lp ℂ 2 μ)) ⊆
@@ -309,9 +315,9 @@ theorem IsClassicalElliptic.ker_chartSobolevRealization_subset_range_chartSobole
   exact (hPe.chartSobolevRealization_apply_mem_range_iff hμ hc ψ hψ hm ht y).1
     ⟨0, by rw [hy, map_zero]⟩
 
-/-- **The kernel of the realization consists of smooth functions.** On a compact manifold, let `P`
-be an elliptic classical pseudodifferential operator of order `m ≥ 0`. Every element of the kernel
-of its realization in `L²(M, μ)` is the class of a smooth function. -/
+/-- *The kernel of the realization consists of smooth functions.* On a compact manifold, let
+{lean}`P` be an elliptic classical pseudodifferential operator of order $`m \ge 0`. Every element of
+the kernel of its realization in $`L^2(M, \mu)` is the class of a smooth function. -/
 theorem IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 ≤ m) {f : Lp ℂ 2 μ}
     (hf : f ∈ (chartSobolevRealization hμ hc ψ hψ P hm).ker) :
@@ -322,12 +328,12 @@ theorem IsClassicalElliptic.exists_toLp_eq_of_mem_ker_chartSobolevRealization {P
 
 /-! ### The eigenbasis -/
 
-/-- **The eigenvalues of orthonormal eigenfunctions are discrete.** If the realization in
-`L²(M, μ)` of a classical pseudodifferential operator `P` of order `m ≥ 0` has compact resolvent,
-for instance if `P` is formally self-adjoint and elliptic of positive order
-(`TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`), then for any smooth
-functions `uₖ` orthonormal in `L²(M, μ)` with `P uₖ = λₖ uₖ`, only finitely many of the `λₖ` lie
-in any bounded set. -/
+/-- *The eigenvalues of orthonormal eigenfunctions are discrete.* If the realization in
+$`L^2(M, \mu)` of a classical pseudodifferential operator {lean}`P` of order $`m \ge 0` has compact
+resolvent, for instance if {lean}`P` is formally self-adjoint and elliptic of positive order
+({name}`TauCeti.IsClassicalElliptic.hasCompactResolvent_chartSobolevRealization`), then for any
+smooth functions $`u_k` orthonormal in $`L^2(M, \mu)` with $`P u_k = \lambda_k u_k`, only finitely
+many of the $`\lambda_k` lie in any bounded set. -/
 theorem northcott_norm_of_orthonormal_toLp (hm : 0 ≤ m)
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (h : (chartSobolevRealization hμ hc ψ hψ P hm).HasCompactResolvent) {κ : Type*}
@@ -341,7 +347,7 @@ theorem northcott_norm_of_orthonormal_toLp (hm : 0 ≤ m)
       chartSobolevRealization_toLp_of_eq_smul hμ hc ψ hψ P hm hP (hPu k)⟩
 
 include hμ in
-/-- A chart partition of `M` in which the realization of a formally self-adjoint elliptic
+/-- A chart partition of {lean}`M` in which the realization of a formally self-adjoint elliptic
 operator of positive order is self-adjoint with compact resolvent. -/
 private theorem IsClassicalElliptic.exists_chartSobolevRealization [NeZero n] {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m)
@@ -362,11 +368,12 @@ private theorem IsClassicalElliptic.exists_chartSobolevRealization [NeZero n] {P
     hPe.hasCompactResolvent_chartSobolevRealization hμ hx ρ hρ' hm hPP⟩
 
 include hμ in
-/-- **The eigenfunction basis of a self-adjoint elliptic operator.** On a compact manifold
-modelled on `ℝⁿ` with `n ≠ 0`, with a finite measure `μ` that has a smooth positive density, let
-`P` be a formally self-adjoint elliptic classical pseudodifferential operator of order `m > 0`.
-Then `L²(M, μ)` has a Hilbert basis consisting of the classes of smooth functions `uₖ` with
-`P uₖ = λₖ uₖ` for real numbers `λₖ`, and only finitely many of the `λₖ` lie in any bounded set. -/
+/-- *The eigenfunction basis of a self-adjoint elliptic operator.* On a compact manifold modelled on
+$`\mathbb{R}^n` with $`n \ne 0`, with a finite measure {lean}`μ` that has a smooth positive density,
+let {lean}`P` be a formally self-adjoint elliptic classical pseudodifferential operator of order
+$`m > 0`. Then $`L^2(M, \mu)` has a Hilbert basis consisting of the classes of smooth functions
+$`u_k` with $`P u_k = \lambda_k u_k` for real numbers $`\lambda_k`, and only finitely many of the
+$`\lambda_k` lie in any bounded set. -/
 theorem IsClassicalElliptic.exists_hilbertBasis_toLp_eq [NeZero n] {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m)
     (hPP : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -391,11 +398,11 @@ theorem IsClassicalElliptic.exists_hilbertBasis_toLp_eq [NeZero n] {P}
     northcott_norm_of_orthonormal_toLp hμ hc ψ hψ P hm.le hP hK (hub ▸ b.orthonormal) hPu
 
 include hμ in
-/-- **The eigenvalues of a self-adjoint elliptic operator are discrete.** On a compact manifold
-modelled on `ℝⁿ` with `n ≠ 0`, with a finite measure `μ` that has a smooth positive density, let
-`P` be a formally self-adjoint elliptic classical pseudodifferential operator of order `m > 0`.
-Then a bounded set `s ⊆ ℂ` contains only finitely many eigenvalues of `P`, the `z` with
-`P u = z u` for some nonzero smooth function `u`. -/
+/-- *The eigenvalues of a self-adjoint elliptic operator are discrete.* On a compact manifold
+modelled on $`\mathbb{R}^n` with $`n \ne 0`, with a finite measure {lean}`μ` that has a smooth
+positive density, let {lean}`P` be a formally self-adjoint elliptic classical pseudodifferential
+operator of order $`m > 0`. Then a bounded set $`s \subseteq \mathbb{C}` contains only finitely many
+eigenvalues of {lean}`P`, the $`z` with $`P u = z u` for some nonzero smooth function $`u`. -/
 theorem IsClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul [NeZero n] {P}
     (hPe : IsClassicalElliptic m P) (hm : 0 < m)
     (hPP : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,

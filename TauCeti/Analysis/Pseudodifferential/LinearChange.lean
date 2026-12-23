@@ -13,69 +13,79 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.LineSpatialDeriv
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear changes of coordinates
 
-Let `A` be a linear automorphism of `ℝⁿ` and write `y = A x`. A pseudodifferential operator
-`Op(a)` in the coordinates `x` becomes, in the coordinates `y`, the operator
-`u ↦ Op(a) (u ∘ A) ∘ A⁻¹`. For a linear change this is again a Kohn–Nirenberg quantization, with no
-lower-order corrections: it is `Op(b)` for
+Let $`A` be a linear automorphism of $`\mathbb{R}^n` and write $`y = A x`. A pseudodifferential
+operator $`\operatorname{Op}(a)` in the coordinates $`x` becomes, in the coordinates $`y`, the
+operator $`u \mapsto \operatorname{Op}(a) (u \circ A) \circ A^{-1}`. For a linear change this is
+again a Kohn–Nirenberg quantization, with no lower-order corrections: it is $`\operatorname{Op}(b)`
+for
 
-`b(y, η) = a(A⁻¹ y, Aᵀ η)`,
+$`b(y, \eta) = a(A^{-1} y, A^T \eta)`,
 
-where `Aᵀ` is the adjoint of `A`. Positions transform by `A` and frequencies, being covectors, by
-the inverse transpose `(Aᵀ)⁻¹`, so the symbol transforms as a function on the cotangent bundle.
-For nonlinear changes of coordinates the same holds only up to lower-order terms.
+where $`A^T` is the adjoint of $`A`. Positions transform by $`A` and frequencies, being covectors,
+by the inverse transpose $`(A^T)^{-1}`, so the symbol transforms as a function on the cotangent
+bundle. For nonlinear changes of coordinates the same holds only up to lower-order terms.
 
 This file proves the exact formula and that the symbol classes are invariant:
 
-* `TauCeti.quantizeSchwartzValue_compCLMOfContinuousLinearEquiv`: for every coefficient `a` on a
-  finite-dimensional inner product space, `Op(a) (u ∘ A) (x) = Op(b) u (A x)`. It follows from the
-  Fourier change of variables `ContinuousLinearEquiv.fourier_comp` and its inverse-transform
-  version.
-  For a linear isometry `e : E ≃ F` between two spaces, which is its own inverse transpose,
-  `Op(a ∘ (e × e)) (u ∘ e) (x) = Op(a) u (e x)`
-  (`TauCeti.quantizeSchwartzValue_comp_prodMap_linearIsometryEquiv`).
-* `TauCeti.Symbol.compProdMap`: for a linear map `P` of positions and a linear isomorphism `Q` of
-  frequencies, `(x, ξ) ↦ a(P x, Q ξ)` is a symbol of order `m` whenever `a` is. It preserves
-  uniform estimates, smoothing symbols and, for invertible `P`, compact spatial support.
-  `TauCeti.Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv` combines this with the
-  formula above: written in linear coordinates, the quantization of a symbol of order `m` is the
-  quantization of a symbol of order `m`, and
-  `TauCeti.Symbol.quantizeUniformCLM_compProdMap_symm_adjointEquiv` is the same identity for the
-  operator on Schwartz space. For invertible `P` the change of variables is injective and the
-  symbol classes are invariant in both directions (`TauCeti.Symbol.isUniform_compProdMap_iff` and
-  its analogues).
-* `TauCeti.Symbol.frequencyDeriv_compProdMap`, `TauCeti.Symbol.lineSpatialDeriv_compProdMap`: the
-  chain rules `∂_{ξ_j} (a ∘ (P × Q)) = ∑ₖ (Q eⱼ)ₖ (∂_{ξ_k} a) ∘ (P × Q)` and
-  `∂_{x, v} (a ∘ (P × Q)) = (∂_{x, P v} a) ∘ (P × Q)`, as identities of symbols. In coordinates
-  the latter reads `∂_{x_j} (a ∘ (P × Q)) = ∑ₖ (P eⱼ)ₖ (∂_{x_k} a) ∘ (P × Q)`
-  (`TauCeti.Symbol.spatialDeriv_compProdMap`).
-* `TauCeti.Symbol.exists_bound_mixedDeriv_comp_prodMap_of_norm_le_mul_norm`: the estimates for
-  `a ∘ (P × Q)` hold with one constant for all `P` and `Q` in a bounded set with `Q⁻¹` bounded
-  too, as needed for families of linear changes of variables such as compact group actions.
-* `TauCeti.Symbol.compProdMap_symm_adjointEquiv_eq_self_iff`: a pseudodifferential operator
-  commutes with the change of coordinates `u ↦ u ∘ A` exactly when its symbol is invariant under
-  `(x, ξ) ↦ (A⁻¹ x, Aᵀ ξ)`.
-* `TauCeti.ClassicalSymbol.compProdMap`: the same change of variables in a classical symbol, whose
-  homogeneous terms transform alike (`TauCeti.HomogeneousSymbol.compProdMap`). In particular the
-  principal symbol transforms by the same rule (`TauCeti.ClassicalSymbol.principal_compProdMap`),
-  and ellipticity is invariant (`TauCeti.ClassicalSymbol.isElliptic_compProdMap_iff`).
+* {forward}`TauCeti.quantizeSchwartzValue_compCLMOfContinuousLinearEquiv`: for every coefficient
+  $`a` on a finite-dimensional inner product space,
+  $`\operatorname{Op}(a) (u \circ A) (x) = \operatorname{Op}(b) u (A x)`. It follows from the
+  Fourier change of variables {name}`ContinuousLinearEquiv.fourier_comp` and its inverse-transform
+  version. For a linear isometry $`e : E \simeq F` between two spaces, which is its own inverse
+  transpose,
+  $`\operatorname{Op}(a \circ (e \times e)) (u \circ e) (x) = \operatorname{Op}(a) u (e x)`
+  ({forward}`TauCeti.quantizeSchwartzValue_comp_prodMap_linearIsometryEquiv`).
+* {forward}`TauCeti.Symbol.compProdMap`: for a linear map $`P` of positions and a linear isomorphism
+  $`Q` of frequencies, $`(x, \xi) \mapsto a(P x, Q \xi)` is a symbol of order $`m` whenever $`a` is.
+  It preserves uniform estimates, smoothing symbols and, for invertible $`P`, compact spatial
+  support. {forward}`TauCeti.Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv` combines
+  this with the formula above: written in linear coordinates, the quantization of a symbol of order
+  $`m` is the quantization of a symbol of order $`m`, and
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_compProdMap_symm_adjointEquiv` is the same identity
+  for the operator on Schwartz space. For invertible $`P` the change of variables is injective and
+  the symbol classes are invariant in both directions
+  ({forward}`TauCeti.Symbol.isUniform_compProdMap_iff` and its analogues).
+* {forward}`TauCeti.Symbol.frequencyDeriv_compProdMap`,
+  {forward}`TauCeti.Symbol.lineSpatialDeriv_compProdMap`: the chain rules
+  $`\partial_{\xi_j} (a \circ (P \times Q)) = \sum_k (Q e_j)_k (\partial_{\xi_k} a) \circ (P \times Q)`
+  and $`\partial_{x, v} (a \circ (P \times Q)) = (\partial_{x, P v} a) \circ (P \times Q)`, as
+  identities of symbols. In coordinates the latter reads
+  $`\partial_{x_j} (a \circ (P \times Q)) = \sum_k (P e_j)_k (\partial_{x_k} a) \circ (P \times Q)`
+  ({forward}`TauCeti.Symbol.spatialDeriv_compProdMap`).
+* {forward}`TauCeti.Symbol.exists_bound_mixedDeriv_comp_prodMap_of_norm_le_mul_norm`: the estimates
+  for $`a \circ (P \times Q)` hold with one constant for all $`P` and $`Q` in a bounded set with
+  $`Q^{-1}` bounded too, as needed for families of linear changes of variables such as compact group
+  actions.
+* {forward}`TauCeti.Symbol.compProdMap_symm_adjointEquiv_eq_self_iff`: a pseudodifferential operator
+  commutes with the change of coordinates $`u \mapsto u \circ A` exactly when its symbol is
+  invariant under $`(x, \xi) \mapsto (A^{-1} x, A^T \xi)`.
+* {forward}`TauCeti.ClassicalSymbol.compProdMap`: the same change of variables in a classical
+  symbol, whose homogeneous terms transform alike ({name}`TauCeti.HomogeneousSymbol.compProdMap`).
+  In particular the principal symbol transforms by the same rule
+  ({forward}`TauCeti.ClassicalSymbol.principal_compProdMap`), and ellipticity is invariant
+  ({forward}`TauCeti.ClassicalSymbol.isElliptic_compProdMap_iff`).
 
-The symbol estimates for `a ∘ (P × Q)` come from the chain rule: a mixed derivative of
-`a ∘ (P × Q)` is a derivative of `a` at `(P x, Q ξ)` along the directions `(P eⱼ, 0)` and
-`(0, Q eⱼ)` (`TauCeti.mixedDeriv_comp_prodMap`). Expanding these directions in the standard basis
-of each factor bounds it by mixed derivatives of `a` with the same numbers of position and
-frequency derivatives, with the weight `⟨Q ξ⟩` and one constant for all `P` and `Q` of bounded
-norm (`TauCeti.exists_bound_mixedDeriv_comp_prodMap`). The weights `⟨Q ξ⟩` and `⟨ξ⟩` are
-comparable since `Q` is invertible.
+The symbol estimates for $`a \circ (P \times Q)` come from the chain rule: a mixed derivative of
+$`a \circ (P \times Q)` is a derivative of $`a` at $`(P x, Q \xi)` along the directions
+$`(P e_j, 0)` and $`(0, Q e_j)` ({name}`TauCeti.mixedDeriv_comp_prodMap`). Expanding these
+directions in the standard basis of each factor bounds it by mixed derivatives of $`a` with the same
+numbers of position and frequency derivatives, with the weight $`\langle Q \xi\rangle` and one
+constant for all $`P` and $`Q` of bounded norm
+({name}`TauCeti.exists_bound_mixedDeriv_comp_prodMap`). The weights $`\langle Q \xi\rangle` and
+$`\langle\xi\rangle` are comparable since $`Q` is invertible.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.17,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.17,
   the change of variables formula, which has no lower-order terms for linear changes.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -93,12 +103,13 @@ namespace Symbol
 variable {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U] {m m' : ℝ}
 
-/-- **Uniform symbol estimates under linear changes of variables.** Let `1 ≤ c`. If a smooth
-coefficient `f` satisfies the estimates of order `m` with constants `C α' β'` at the position
-`P x`, then `f ∘ (P × Q)` satisfies the estimate of order `m` for `(α, β)` at the position `x`.
-The constant `B` depends only on `c`, the constants `C` and `(α, β)`, and serves every pair of
-linear maps `P`, `Q` with `‖P‖ ≤ c`, `‖Q‖ ≤ c` and `‖ξ‖ ≤ c ‖Q ξ‖`; the last condition makes
-`⟨Q ξ⟩` and `⟨ξ⟩` comparable. -/
+/-- *Uniform symbol estimates under linear changes of variables.* Let $`1 \le c`. If a smooth
+coefficient {lean}`f` satisfies the estimates of order {lean}`m` with constants $`C \alpha' \beta'`
+at the position $`P x`, then $`f \circ (P \times Q)` satisfies the estimate of order {lean}`m` for
+$`(\alpha, \beta)` at the position $`x`. The constant $`B` depends only on {lean}`c`, the constants
+{lean}`C` and $`(\alpha, \beta)`, and serves every pair of linear maps $`P`, $`Q` with
+$`\|P\| \le c`, $`\|Q\| \le c` and $`\|\xi\| \le c \|Q \xi\|`; the last condition makes
+$`\langle Q \xi\rangle` and $`\langle\xi\rangle` comparable. -/
 theorem exists_bound_mixedDeriv_comp_prodMap_of_norm_le_mul_norm
     {f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f) {c : ℝ}
     (hc : 1 ≤ c) (C : List (Fin n) → List (Fin n) → ℝ) (α β : List (Fin n)) :
@@ -114,9 +125,10 @@ theorem exists_bound_mixedDeriv_comp_prodMap_of_norm_le_mul_norm
   exact mul_le_mul_of_nonneg_left (one_add_norm_sq_rpow_le_of_norm_le_mul hc _
     ((Q.le_opNorm ξ).trans (by gcongr)) (hQ' ξ)) hB
 
-/-- The symbol estimates of a smooth coefficient `f` at the position `P x` give estimates of
-`f ∘ (P × Q)` at the position `x`, with a constant depending only on `P`, `Q` and the constants
-for `f`. The frequency map `Q` is invertible, so that `⟨Q ξ⟩` and `⟨ξ⟩` are comparable. -/
+/-- The symbol estimates of a smooth coefficient {lean}`f` at the position $`P x` give estimates of
+$`f \circ (P \times Q)` at the position $`x`, with a constant depending only on {lean}`P`, {lean}`Q`
+and the constants for {lean}`f`. The frequency map {lean}`Q` is invertible, so that
+$`\langle Q \xi\rangle` and $`\langle\xi\rangle` are comparable. -/
 private theorem exists_bound_comp_prodMap {f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞ f) (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (C : List (Fin n) → List (Fin n) → ℝ)
@@ -134,9 +146,9 @@ private theorem exists_bound_comp_prodMap {f : CoordinateSpace n × CoordinateSp
     fun ξ => (Q.antilipschitzWith.le_mul_norm (map_zero Q) ξ).trans (mul_le_mul_of_nonneg_right
       (le_max_of_le_right (le_max_of_le_right (le_max_right _ _))) (norm_nonneg _))⟩
 
-/-- **Linear change of variables in a symbol.** For a linear map `P` of positions and a linear
-isomorphism `Q` of frequencies, the symbol `(x, ξ) ↦ a(P x, Q ξ)` of order `m`, as a `ℂ`-linear map
-on `Symbol n V W m`. -/
+/-- *Linear change of variables in a symbol.* For a linear map {lean}`P` of positions and a linear
+isomorphism {lean}`Q` of frequencies, the symbol $`(x, \xi) \mapsto a(P x, Q \xi)` of order
+{lean}`m`, as a $`\mathbb{C}`-linear map on {lean}`Symbol n V W m`. -/
 def compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) : Symbol n V W m →ₗ[ℂ] Symbol n V W m where
   toFun a :=
@@ -162,7 +174,7 @@ theorem compProdMap_id (a : Symbol n V W m) :
     compProdMap (.id ℝ (CoordinateSpace n)) (.refl ℝ (CoordinateSpace n)) a = a :=
   Symbol.ext (funext fun _ => by simp)
 
-/-- Two successive linear changes of variables compose: first `(P, Q)`, then `(P', Q')`. -/
+/-- Two successive linear changes of variables compose: first $`(P, Q)`, then $`(P', Q')`. -/
 @[simp]
 theorem compProdMap_compProdMap (P P' : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q Q' : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (a : Symbol n V W m) :
@@ -184,8 +196,8 @@ theorem compProdMap_comp (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     compProdMap P Q (b.comp a) = (compProdMap P Q b).comp (compProdMap P Q a) :=
   Symbol.ext (funext fun _ => by simp)
 
-/-- **The chain rule in the frequency.** The frequency derivative `∂_{ξ_j}` of
-`(x, ξ) ↦ a(P x, Q ξ)` is `∑ₖ (Q eⱼ)ₖ (∂_{ξ_k} a)(P x, Q ξ)`. -/
+/-- *The chain rule in the frequency.* The frequency derivative $`\partial_{\xi_j}` of
+$`(x, \xi) \mapsto a(P x, Q \xi)` is $`\sum_k (Q e_j)_k (\partial_{\xi_k} a)(P x, Q \xi)`. -/
 theorem frequencyDeriv_compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (j : Fin n) (a : Symbol n V W m) :
     frequencyDeriv j (compProdMap P Q a) =
@@ -201,8 +213,8 @@ theorem frequencyDeriv_compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSp
     coefficient_compProdMap, fderiv_coefficient_slice_single, ContinuousLinearEquiv.coe_coe]
   simp only [Complex.coe_smul]
 
-/-- **The chain rule in the position.** The position derivative of `(x, ξ) ↦ a(P x, Q ξ)` in the
-direction `v` is `(∂_{x, P v} a)(P x, Q ξ)`. -/
+/-- *The chain rule in the position.* The position derivative of $`(x, \xi) \mapsto a(P x, Q \xi)`
+in the direction {lean}`v` is $`(\partial_{x, P v} a)(P x, Q \xi)`. -/
 theorem lineSpatialDeriv_compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (v : CoordinateSpace n) (a : Symbol n V W m) :
     lineSpatialDeriv v (compProdMap P Q a) = compProdMap P Q (lineSpatialDeriv (P v) a) := by
@@ -217,8 +229,8 @@ theorem lineSpatialDeriv_compProdMap (P : CoordinateSpace n →L[ℝ] Coordinate
   simp only [ContinuousLinearMap.comp_apply, coefficient_compProdMap,
     coefficient_lineSpatialDeriv]
 
-/-- **The chain rule in the position, in coordinates.** The position derivative `∂_{x_j}` of
-`(x, ξ) ↦ a(P x, Q ξ)` is `∑ₖ (P eⱼ)ₖ (∂_{x_k} a)(P x, Q ξ)`. -/
+/-- *The chain rule in the position, in coordinates.* The position derivative $`\partial_{x_j}` of
+$`(x, \xi) \mapsto a(P x, Q \xi)` is $`\sum_k (P e_j)_k (\partial_{x_k} a)(P x, Q \xi)`. -/
 theorem spatialDeriv_compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (j : Fin n) (a : Symbol n V W m) :
     spatialDeriv j (compProdMap P Q a) =
@@ -245,8 +257,8 @@ theorem IsSmoothing.compProdMap {a : Symbol n V W m} (ha : a.IsSmoothing)
   obtain ⟨b, hb⟩ := ha m''
   exact ⟨Symbol.compProdMap P Q b, funext fun p => by simp [hb]⟩
 
-/-- An invertible linear change of positions preserves compact spatial support: if `a` vanishes
-outside `K`, then `(x, ξ) ↦ a(P x, Q ξ)` vanishes outside `P⁻¹ K`. -/
+/-- An invertible linear change of positions preserves compact spatial support: if {lean}`a`
+vanishes outside $`K`, then $`(x, \xi) \mapsto a(P x, Q \xi)` vanishes outside $`P^{-1} K`. -/
 theorem HasCompactSpatialSupport.compProdMap {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (P Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) :
     (compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n) Q a).HasCompactSpatialSupport := by
@@ -260,7 +272,7 @@ section Invertible
 variable (P Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
 
 /-- An invertible linear change of variables is injective on symbols: it is undone by the change of
-variables along `(P⁻¹, Q⁻¹)`. -/
+variables along $`(P^{-1}, Q^{-1})`. -/
 theorem compProdMap_injective :
     Function.Injective
       (compProdMap (V := V) (W := W) (m := m) (P : CoordinateSpace n →L[ℝ] CoordinateSpace n) Q) :=
@@ -300,7 +312,7 @@ variable {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCo
   [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U] {m m' : ℝ}
 
 /-- Cutting off a transformed homogeneous term differs from transforming the cut-off term by a
-smoothing symbol: the two agree once both `‖ξ‖` and `‖Q ξ‖` are at least `2`. -/
+smoothing symbol: the two agree once both $`\|\xi\|` and $`\|Q \xi\|` are at least $`2`. -/
 private theorem isSmoothing_compProdMap_cutoffSymbol_sub
     (P : CoordinateSpace n →L[ℝ] CoordinateSpace n) (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (χ : FrequencyCutoff (CoordinateSpace n))
@@ -319,10 +331,10 @@ private theorem isSmoothing_compProdMap_cutoffSymbol_sub
   simp [χ.apply_eq_one_of_two_le_norm hQ,
     χ.apply_eq_one_of_two_le_norm (show 2 ≤ ‖ξ‖ by nlinarith)]
 
-/-- **Linear change of variables in a classical symbol.** For a linear map `P` of positions and a
-linear isomorphism `Q` of frequencies, the classical symbol `(x, ξ) ↦ a(P x, Q ξ)` of order `m`,
-whose homogeneous terms are those of `a` transformed in the same way, as a `ℂ`-linear map on
-`ClassicalSymbol n V W m`. -/
+/-- *Linear change of variables in a classical symbol.* For a linear map {lean}`P` of positions and
+a linear isomorphism {lean}`Q` of frequencies, the classical symbol
+$`(x, \xi) \mapsto a(P x, Q \xi)` of order {lean}`m`, whose homogeneous terms are those of $`a`
+transformed in the same way, as a $`\mathbb{C}`-linear map on {lean}`ClassicalSymbol n V W m`. -/
 def compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) :
     ClassicalSymbol n V W m →ₗ[ℂ] ClassicalSymbol n V W m where
@@ -360,7 +372,7 @@ theorem compProdMap_id (a : ClassicalSymbol n V W m) :
     compProdMap (.id ℝ (CoordinateSpace n)) (.refl ℝ (CoordinateSpace n)) a = a :=
   ext (by simp)
 
-/-- Two successive linear changes of variables compose: first `(P, Q)`, then `(P', Q')`. -/
+/-- Two successive linear changes of variables compose: first $`(P, Q)`, then $`(P', Q')`. -/
 @[simp]
 theorem compProdMap_compProdMap (P P' : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q Q' : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (a : ClassicalSymbol n V W m) :
@@ -384,9 +396,9 @@ theorem compProdMap_comp (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     compProdMap P Q (b.comp a) = (compProdMap P Q b).comp (compProdMap P Q a) :=
   ext (by simp)
 
-/-- **The principal symbol commutes with linear changes of variables.** Under the linear change of
-variables `(x, ξ) ↦ (P x, Q ξ)`, the principal symbol of the transformed classical symbol is the
-transformed principal symbol. -/
+/-- *The principal symbol commutes with linear changes of variables.* Under the linear change of
+variables $`(x, \xi) \mapsto (P x, Q \xi)`, the principal symbol of the transformed classical symbol
+is the transformed principal symbol. -/
 @[simp]
 theorem principal_compProdMap (P : CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (a : ClassicalSymbol n V W m) :
@@ -400,7 +412,7 @@ theorem IsElliptic.compProdMap {a : ClassicalSymbol n V W m} (ha : a.IsElliptic)
   rw [isElliptic_def, principal_compProdMap]
   exact (isElliptic_def.1 ha).compProdMap P Q
 
-/-- **Ellipticity is invariant under invertible linear changes of variables.** -/
+/-- *Ellipticity is invariant under invertible linear changes of variables.* -/
 @[simp]
 theorem isElliptic_compProdMap_iff (P Q : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     {a : ClassicalSymbol n V W m} :
@@ -421,11 +433,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
   {m : ℝ}
 
-/-- **Linear change of coordinates in the quantization.** For a linear automorphism `A`,
-`Op(a) (u ∘ A) (x) = Op(b) u (A x)` with `b(y, η) = a(A⁻¹ y, Aᵀ η)`, where `Aᵀ` is the adjoint
-of `A`. In the coordinates `y = A x` the operator `Op(a)` is the quantization of `b`: positions
-transform by `A` and frequencies, being covectors, by the inverse transpose. This holds exactly,
-for every coefficient. -/
+/-- *Linear change of coordinates in the quantization.* For a linear automorphism {lean}`A`,
+$`\operatorname{Op}(a) (u \circ A) (x) = \operatorname{Op}(b) u (A x)` with
+$`b(y, \eta) = a(A^{-1} y, A^T \eta)`, where $`A^T` is the adjoint of {lean}`A`. In the coordinates
+$`y = A x` the operator $`\operatorname{Op}(a)` is the quantization of $`b`: positions transform by
+{lean}`A` and frequencies, being covectors, by the inverse transpose. This holds exactly, for every
+coefficient. -/
 theorem quantizeSchwartzValue_compCLMOfContinuousLinearEquiv (a : E × E → V →L[ℂ] W)
     (A : E ≃L[ℝ] E) (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue a (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ A u) x =
@@ -457,12 +470,15 @@ theorem quantizeSchwartzValue_compCLMOfContinuousLinearEquiv (a : E × E → V �
   simp only [ContinuousLinearEquiv.symm_apply_apply, h, smul_smul, abs_inv, inv_inv]
   rw [inv_mul_cancel₀ (abs_ne_zero.2 hdet), one_smul, ContinuousLinearEquiv.coe_coe]
 
-/-- **Change of coordinates by a linear isometry.** For a linear isometry `e : E ≃ F` between
-inner product spaces, `Op(a ∘ (e × e)) (u ∘ e) (x) = Op(a) u (e x)`. An isometry is its own inverse
-transpose, so positions and frequencies are transformed by the same map, and the quantization on
-`F`, read through `e`, is the quantization on `E` of the coefficient read through `e`. This is the
-form of `TauCeti.quantizeSchwartzValue_compCLMOfContinuousLinearEquiv` for two different spaces,
-such as `ℝ^{n + n'}` and the `L²` product `WithLp 2 (ℝⁿ × ℝⁿ')`. -/
+/-- *Change of coordinates by a linear isometry.* For a linear isometry $`e : E \simeq F` between
+inner product spaces,
+$`\operatorname{Op}(a \circ (e \times e)) (u \circ e) (x) = \operatorname{Op}(a) u (e x)`. An
+isometry is its own inverse transpose, so positions and frequencies are transformed by the same map,
+and the quantization on {lean}`F`, read through {lean}`e`, is the quantization on {lean}`E` of the
+coefficient read through {lean}`e`. This is the form of
+{name}`TauCeti.quantizeSchwartzValue_compCLMOfContinuousLinearEquiv` for two different spaces, such
+as $`\mathbb{R}^{n + n'}` and the $`L^2` product
+$`\operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})`. -/
 theorem quantizeSchwartzValue_comp_prodMap_linearIsometryEquiv {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] (e : E ≃ₗᵢ[ℝ] F) (a : F × F → V →L[ℂ] W) (u : 𝓢(F, V)) (x : E) :
@@ -481,9 +497,11 @@ theorem quantizeSchwartzValue_comp_prodMap_linearIsometryEquiv {F : Type*}
       Function.comp_apply, Prod.map_apply, map_smul]
   rw [h, Real.fourierInv_comp_linearIsometry]
 
-/-- **Linear change of coordinates for a symbol.** For a symbol `a` of order `m` and a linear
-automorphism `A` of `ℝⁿ`, the operator `u ↦ Op(a) (u ∘ A) ∘ A⁻¹`, which is `Op(a)` written in the
-coordinates `y = A x`, is the quantization of the symbol `(y, η) ↦ a(A⁻¹ y, Aᵀ η)` of order `m`. -/
+/-- *Linear change of coordinates for a symbol.* For a symbol {lean}`a` of order {lean}`m` and a
+linear automorphism {lean}`A` of $`\mathbb{R}^n`, the operator
+$`u \mapsto \operatorname{Op}(a) (u \circ A) \circ A^{-1}`, which is $`\operatorname{Op}(a)` written
+in the coordinates $`y = A x`, is the quantization of the symbol
+$`(y, \eta) \mapsto a(A^{-1} y, A^T \eta)` of order {lean}`m`. -/
 theorem Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv {n : ℕ} (a : Symbol n V W m)
     (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
@@ -493,9 +511,9 @@ theorem Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv {n : ℕ} (a 
       quantizeSchwartzValue a.coefficient (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ A u) x :=
   (quantizeSchwartzValue_compCLMOfContinuousLinearEquiv a.coefficient A u x).symm
 
-/-- **Linear change of coordinates for the operator on Schwartz space.** For a symbol `a` with
-uniform estimates, `u ↦ Op(a) (u ∘ A) ∘ A⁻¹` is the quantization of the symbol
-`(y, η) ↦ a(A⁻¹ y, Aᵀ η)`. -/
+/-- *Linear change of coordinates for the operator on Schwartz space.* For a symbol {lean}`a` with
+uniform estimates, $`u \mapsto \operatorname{Op}(a) (u \circ A) \circ A^{-1}` is the quantization of
+the symbol $`(y, \eta) \mapsto a(A^{-1} y, A^T \eta)`. -/
 theorem Symbol.quantizeUniformCLM_compProdMap_symm_adjointEquiv {n : ℕ} {a : Symbol n V W m}
     (ha : a.IsUniform) (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) :
     quantizeUniformCLM
@@ -506,9 +524,9 @@ theorem Symbol.quantizeUniformCLM_compProdMap_symm_adjointEquiv {n : ℕ} {a : S
   ext u x
   simpa using quantizeSchwartzValue_compProdMap_symm_adjointEquiv a A u (A.symm x)
 
-/-- **Invariant operators have invariant symbols.** The quantization of `a` commutes with the
-change of coordinates `u ↦ u ∘ A` exactly when `a` is invariant under the change of variables
-`(y, η) ↦ (A⁻¹ y, Aᵀ η)`. -/
+/-- *Invariant operators have invariant symbols.* The quantization of {lean}`a` commutes with the
+change of coordinates $`u \mapsto u \circ A` exactly when {lean}`a` is invariant under the change of
+variables $`(y, \eta) \mapsto (A^{-1} y, A^T \eta)`. -/
 theorem Symbol.compProdMap_symm_adjointEquiv_eq_self_iff [CompleteSpace V] [CompleteSpace W]
     {n : ℕ} {a : Symbol n V W m} (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) :
     Symbol.compProdMap (A.symm : CoordinateSpace n →L[ℝ] CoordinateSpace n) A.adjointEquiv a = a ↔

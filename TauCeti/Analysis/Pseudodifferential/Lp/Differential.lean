@@ -11,54 +11,63 @@ public import TauCeti.Analysis.Pseudodifferential.Lp.GlobalEllipticRegularity
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
 import TauCeti.Analysis.Distribution.TemperedDistribution.Deriv
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differential operators with bounded coefficients on `H^{s,p}(ℝⁿ)`
+# Differential operators with bounded coefficients on $`H^{s,p}(\mathbb{R}^n)`
 
-Let `P u = ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` be a differential operator of order `m` on `ℝⁿ` whose
-coefficients `bᵢ : ℝⁿ → (V →L[ℂ] W)` are smooth with all their derivatives bounded, between
-finite-dimensional complex inner product spaces `V` and `W`. Its classical symbol
-`TauCeti.ClassicalSymbol.ofDifferentialSymbol` satisfies its estimates uniformly in the position
-(`TauCeti.ClassicalSymbol.isUniform_toSymbol_ofDifferentialSymbol`), so for `1 < p < ∞` its
-quantization is a bounded operator `H^{r,p}(ℝⁿ; V) → H^{r - m,p}(ℝⁿ; W)` between Bessel-potential
-spaces for every real `r` (`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`).
+Let $`P u = \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)` be a differential operator of order $`m` on
+$`\mathbb{R}^n` whose coefficients $`b_i`, maps from $`\mathbb{R}^n` to the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`, are smooth with all their derivatives bounded, between
+finite-dimensional complex inner product spaces $`V` and $`W`. Its classical symbol
+{name}`TauCeti.ClassicalSymbol.ofDifferentialSymbol` satisfies its estimates uniformly in the
+position ({name}`TauCeti.ClassicalSymbol.isUniform_toSymbol_ofDifferentialSymbol`), so for
+$`1 < p < \infty` its quantization is a bounded operator
+$`H^{r,p}(\mathbb{R}^n; V) \to H^{r - m,p}(\mathbb{R}^n; W)` between Bessel-potential spaces for
+every real $`r` ({name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`).
 
-This file identifies that operator with `P` acting on tempered distributions:
-for every `u ∈ H^{r,p}` the quantization of the symbol of `P` at `u` is the tempered distribution
-`∑ i ∈ s, bᵢ ∂^{vᵢ} u`, with the distributional derivatives of `u` and the products
-`TemperedDistribution.mulLeftCLM` by the matrix-valued coefficients
-(`TauCeti.ClassicalSymbol.toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol`).
-For compactly supported coefficients of the form `βᵢ Aᵢ`, with scalar `βᵢ` and constant `Aᵢ`, this
-is `TauCeti.ClassicalSymbol.toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol_smul`,
-which needs no inner product on `V` and `W`.
+This file identifies that operator with $`P` acting on tempered distributions: for every
+$`u \in H^{r,p}` the quantization of the symbol of $`P` at $`u` is the tempered distribution
+$`\sum_{i \in s} b_i \partial^{v_i} u`, with the distributional derivatives of $`u` and the products
+{name}`TemperedDistribution.mulLeftCLM` by the matrix-valued coefficients
+({forward}`TauCeti.ClassicalSymbol.toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol`).
+For compactly supported coefficients of the form $`\beta_i A_i`, with scalar $`\beta_i` and constant
+$`A_i`, this is
+{name}`TauCeti.ClassicalSymbol.toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol_smul`,
+which needs no inner product on $`V` and $`W`.
 
-So the uniform pseudodifferential calculus on `H^{s,p}(ℝⁿ)` applies to differential operators whose
-coefficients are bounded with all their derivatives, not only to those with compactly supported
-coefficients. In particular, **global elliptic regularity** holds for a uniformly elliptic `P`, one
-whose top-order part `σ(x, ξ) = ∑_{k i = m} (∏ⱼ i ⟪ξ, vᵢⱼ⟫) bᵢ(x)` is invertible at unit frequencies
-with `‖σ(x, ξ)⁻¹‖` bounded independently of the position: if `u ∈ H^{t,p}` and `P u ∈ H^{r - m,p}`,
-then `u ∈ H^{r,p}`, for all real `r` and `t`
-(`TauCeti.ClassicalSymbol.memSobolev_toDistr_of_memSobolev_sum_mulLeftCLM`).
+So the uniform pseudodifferential calculus on $`H^{s,p}(\mathbb{R}^n)` applies to differential
+operators whose coefficients are bounded with all their derivatives, not only to those with
+compactly supported coefficients. In particular, *global elliptic regularity* holds for a uniformly
+elliptic $`P`, one whose top-order part
+$`\sigma(x, \xi) = \sum_{k(i) = m} \left(\prod_j i \langle \xi, v_{ij} \rangle\right) b_i(x)` is
+invertible at unit frequencies with $`\|\sigma(x, \xi)^{-1}\|` bounded independently of the
+position: if $`u \in H^{t,p}` and $`P u \in H^{r - m,p}`, then $`u \in H^{r,p}`, for all real $`r`
+and $`t` ({forward}`TauCeti.ClassicalSymbol.memSobolev_toDistr_of_memSobolev_sum_mulLeftCLM`).
 
 ## The argument
 
-Both sides of the identification are continuous in `u ∈ H^{r,p}`. The quantization extends `Op(a)`
-from Schwartz functions (`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension`), and on a
-Schwartz function `w` the quantization of the symbol of `P` is `P w` itself
-(`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofDifferentialSymbol`), whose tempered distribution
-is `∑ i ∈ s, bᵢ ∂^{vᵢ} w` (`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). The
-Schwartz functions are dense in `H^{r,p}`.
+Both sides of the identification are continuous in $`u \in H^{r,p}`. The quantization extends
+$`\operatorname{Op}(a)` from Schwartz functions
+({name}`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension`), and on a Schwartz function $`w`
+the quantization of the symbol of $`P` is $`P w` itself
+({name}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofDifferentialSymbol`), whose tempered
+distribution is $`\sum_{i \in s} b_i \partial^{v_i} w`
+({name}`TemperedDistribution.mulLeftCLM_toTemperedDistributionCLM_eq`). The Schwartz functions are
+dense in $`H^{r,p}`.
 
-For regularity, the symbol of a uniformly elliptic `P` is uniformly elliptic above some radius
-(`TauCeti.ClassicalSymbol.exists_isUniformlyEllipticAbove_toSymbol_ofDifferentialSymbol`), so the
-global regularity of uniformly elliptic symbols on `H^{s,p}`
-(`memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace` in the namespace
-`TauCeti.Symbol.IsUniformlyEllipticAbove`) applies to its quantization, which the identification
-above turns into `P u`.
+For regularity, the symbol of a uniformly elliptic $`P` is uniformly elliptic above some radius
+({name}`TauCeti.ClassicalSymbol.exists_isUniformlyEllipticAbove_toSymbol_ofDifferentialSymbol`), so
+the global regularity of uniformly elliptic symbols on $`H^{s,p}`
+({name (full := TauCeti.Symbol.IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace)}`memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace`
+in the namespace {name}`TauCeti.Symbol.IsUniformlyEllipticAbove`) applies to its quantization, which
+the identification above turns into $`P u`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.1)–(1.4), and Lecture II, (3.1)–(3.8).
 -/
 
@@ -77,10 +86,11 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
   {ι : Type*} {k : ι → ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Differential operators with bounded coefficients on `H^{r,p}`.** Let `1 < p < ∞`. For a
-differential operator `u ↦ ∑ i ∈ s, bᵢ ∂^{vᵢ} u` of order `m` whose smooth coefficients
-`bᵢ : ℝⁿ → (V →L[ℂ] W)` have bounded coordinate derivatives of every order, the operator
-`H^{r,p} → H^{r - m,p}` given by the quantization of its classical symbol is the differential
+/-- *Differential operators with bounded coefficients on $`H^{r,p}`.* Let $`1 < p < \infty`. For a
+differential operator $`u \mapsto \sum_{i \in s} b_i \partial^{v_i} u` of order {lean}`m` whose
+smooth coefficients $`b_i`, maps from $`\mathbb{R}^n` to the continuous $`\mathbb{C}`-linear maps
+from $`V` to $`W`, have bounded coordinate derivatives of every order, the operator
+$`H^{r,p} \to H^{r - m,p}` given by the quantization of its classical symbol is the differential
 operator acting on tempered distributions. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol (m : ℕ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] W)
@@ -120,12 +130,14 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_ofDifferentialSymbol (m : �
     rw [SchwartzMap.bilinLeftCLM_apply] at h
     exact h
 
-/-- **Global elliptic regularity for differential operators with bounded coefficients.** Let
-`1 < p < ∞` and let `P u = ∑ i ∈ s, bᵢ ∂^{vᵢ} u` be a differential operator of order `m` whose
-coefficients have bounded coordinate derivatives of every order and which is uniformly elliptic:
-its top-order part `σ(x, ξ) = ∑_{k i = m} (∏ⱼ i ⟪ξ, vᵢⱼ⟫) bᵢ(x)` is invertible at every position and
-every unit frequency, with `‖σ(x, ξ)⁻¹‖ ≤ C₀` uniformly. If `u ∈ H^{t,p}(ℝⁿ; V)` and
-`P u ∈ H^{r - m,p}`, then `u ∈ H^{r,p}`, for all real `r` and `t`. -/
+/-- *Global elliptic regularity for differential operators with bounded coefficients.* Let
+$`1 < p < \infty` and let $`P u = \sum_{i \in s} b_i \partial^{v_i} u` be a differential operator of
+order {lean}`m` whose coefficients have bounded coordinate derivatives of every order and which is
+uniformly elliptic: its top-order part
+$`\sigma(x, \xi) = \sum_{k(i) = m} \left(\prod_j i \langle \xi, v_{ij} \rangle\right) b_i(x)` is
+invertible at every position and every unit frequency, with $`\|\sigma(x, \xi)^{-1}\| \le C_0`
+uniformly. If $`u \in H^{t,p}(\mathbb{R}^n; V)` and $`P u \in H^{r - m,p}`, then $`u \in H^{r,p}`,
+for all real {lean}`r` and {lean}`t`. -/
 theorem memSobolev_toDistr_of_memSobolev_sum_mulLeftCLM (m : ℕ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] W)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ m)

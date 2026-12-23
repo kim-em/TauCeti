@@ -13,127 +13,140 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Geometry.Manifold.IsManifold.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. This file shows that the classical pseudodifferential
-operators on `M` (`TauCeti.classicalPseudodifferentialOperators`) are closed under composition: if
-`P` has order `m'` and `Q` has order `m`, then `P ∘ Q` has order `m' + m`
-(`TauCeti.comp_mem_classicalPseudodifferentialOperators`). In particular the operators of order
-`0` are closed under composition. Composition is what parametrices on a manifold need: a
-parametrix `Q` of an elliptic `P` is checked through the compositions `P ∘ Q` and `Q ∘ P`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. This file shows that the classical
+pseudodifferential operators on $`M` ({name}`TauCeti.classicalPseudodifferentialOperators`) are
+closed under composition: if $`P` has order $`m'` and $`Q` has order $`m`, then $`P \circ Q` has
+order $`m' + m` ({forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators`). In particular
+the operators of order $`0` are closed under composition. Composition is what parametrices on a
+manifold need: a parametrix $`Q` of an elliptic $`P` is checked through the compositions
+$`P \circ Q` and $`Q \circ P`.
 
 The principal symbol is multiplicative:
 
-`σ_{m'+m}(P ∘ Q)(x, ξ) = σ_{m'}(P)(x, ξ) σ_m(Q)(x, ξ)`
+$`\sigma_{m'+m}(P \circ Q)(x, \xi) = \sigma_{m'}(P)(x, \xi) \sigma_m(Q)(x, \xi)`
 
-(`TauCeti.classicalPrincipalSymbol_comp`). As these principal symbols are scalar, the commutator
-`⁅P, Q⁆` has order `m' + m - 1` (`TauCeti.lie_mem_classicalPseudodifferentialOperators`); for
-instance the commutator of `P` with multiplication by a smooth function has order `m - 1`
-(`TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`).
+({forward}`TauCeti.classicalPrincipalSymbol_comp`). As these principal symbols are scalar, the
+commutator $`[P, Q]` has order $`m' + m - 1`
+({forward}`TauCeti.lie_mem_classicalPseudodifferentialOperators`); for instance the commutator of
+$`P` with multiplication by a smooth function has order $`m - 1`
+({forward}`TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`).
 
-An operator `L` on the complex-valued smooth functions on `M` is **local** when `L f` vanishes at
-every point near which `f` vanishes; differential operators are the main examples. When one factor
+An operator $`L` on the complex-valued smooth functions on $`M` is *local* when $`L f` vanishes at
+every point near which $`f` vanishes; differential operators are the main examples. When one factor
 is local, the composition is already seen in a single chart
-(`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_left` and
-`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_right`). In particular a classical
-pseudodifferential operator can be composed on either side with the complexification of a
-differential operator `D` of order `k`, and then the principal symbol of the composition is
-`i ^ k σ(D)(ξ) σ_m(P)(x, ξ)` at nonzero covectors, where `σ(D)` is the geometric principal symbol
-of `D` (`TauCeti.classicalPrincipalSymbol_complexifyLinearMap_comp`).
+({forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_left` and
+{forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_right`). In particular a
+classical pseudodifferential operator can be composed on either side with the complexification of a
+differential operator $`D` of order $`k`, and then the principal symbol of the composition is
+$`i^k \sigma(D)(\xi) \sigma_m(P)(x, \xi)` at nonzero covectors, where $`\sigma(D)` is the geometric
+principal symbol of $`D` ({forward}`TauCeti.classicalPrincipalSymbol_complexifyLinearMap_comp`).
 
 ## The general composition
 
-Fix a chart `e` and cutoffs `φ`, `ψ` in its target. The operator `Q` is properly supported, so it
-sends the functions supported in `e⁻¹(supp ψ)` to functions supported in a compact set `K'`, which
-need not lie in the source of `e`. A partition of unity `ρᵢ` on `K'` splits the compression of
-`P ∘ Q` into the compressions of `P ∘ (ρᵢ Q)`. Each `ρᵢ` is supported in the source of a chart `Eᵢ`
-that agrees with `e` over the supports of `φ` and `ψ`: either `e` itself, or, when the support of
-`ρᵢ` leaves the source of `e`, a chart made of a neighbourhood of `e⁻¹(supp φ ∪ supp ψ)` read
-through `e` and a neighbourhood of the support of `ρᵢ`, with disjoint images in `ℝⁿ`
-(`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Such a chart exists in
-positive dimension because the maximal atlas contains every chart, not only those of a fixed
-atlas.
+Fix a chart $`e` and cutoffs $`\varphi`, $`\psi` in its target. The operator $`Q` is properly
+supported, so it sends the functions supported in $`e^{-1}(\operatorname{supp}(\psi))` to functions
+supported in a compact set $`K'`, which need not lie in the source of $`e`. A partition of unity
+$`\rho_i` on $`K'` splits the compression of $`P \circ Q` into the compressions of
+$`P \circ (\rho_i Q)`. Each $`\rho_i` is supported in the source of a chart $`E_i` that agrees with
+$`e` over the supports of $`\varphi` and $`\psi`: either $`e` itself, or, when the support of
+$`\rho_i` leaves the source of $`e`, a chart made of a neighbourhood of
+$`e^{-1}(\operatorname{supp}(\varphi) \cup \operatorname{supp}(\psi))` read through $`e` and a
+neighbourhood of the support of $`\rho_i`, with disjoint images in $`\mathbb{R}^n`
+({name}`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Such a chart exists in
+positive dimension because the maximal atlas contains every chart, not only those of a fixed atlas.
 
-In the chart `Eᵢ`, with a cutoff `χᵢ` equal to `1` on the image of the support of `ρᵢ`, the
-compression of `P ∘ (ρᵢ Q)` is the compression of `P` by `φ` and `χᵢ` after that of `ρᵢ Q` by `χᵢ`
-and `ψ` (`OpenPartialHomeomorph.complexChartCompression_comp_apply`). These are `Op(aᵢ)` and
-`Op(bᵢ)` for classical symbols of orders `m'` and `m`, and `bᵢ` vanishes at positions outside the
-support of `χᵢ`. So their composition is `Op(aᵢ # bᵢ)`, with `aᵢ # bᵢ` classical of order `m' + m`
-(`TauCeti.ClassicalSymbol.sharp`), and the compression of `P ∘ Q` is the quantization of
-`∑ᵢ aᵢ # bᵢ`. No smoothing remainder has to be estimated separately: the parts of `P ∘ Q` between
-distant points are part of the compressions in the charts `Eᵢ`.
+In the chart $`E_i`, with a cutoff $`\chi_i` equal to $`1` on the image of the support of $`\rho_i`,
+the compression of $`P \circ (\rho_i Q)` is the compression of $`P` by $`\varphi` and $`\chi_i`
+after that of $`\rho_i Q` by $`\chi_i` and $`\psi`
+({name}`OpenPartialHomeomorph.complexChartCompression_comp_apply`). These are
+$`\operatorname{Op}(a_i)` and $`\operatorname{Op}(b_i)` for classical symbols of orders $`m'` and
+$`m`, and $`b_i` vanishes at positions outside the support of $`\chi_i`. So their composition is
+$`\operatorname{Op}(a_i \# b_i)`, with $`a_i \# b_i` classical of order $`m' + m`
+({name}`TauCeti.ClassicalSymbol.sharp`), and the compression of $`P \circ Q` is the quantization of
+$`\sum_i a_i \# b_i`. No smoothing remainder has to be estimated separately: the parts of
+$`P \circ Q` between distant points are part of the compressions in the charts $`E_i`.
 
-In dimension `0` every properly supported operator has every order
-(`TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`), so only proper support has to
-be checked (`TauCeti.IsProperlySupported.comp`).
+In dimension $`0` every properly supported operator has every order
+({name}`TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`), so only proper support
+has to be checked ({name}`TauCeti.IsProperlySupported.comp`).
 
 ## The principal symbol of a composition
 
-In the preferred chart `e` at `x`, let `X` be a cutoff equal to `1` near `x`, read on `M`, and split
-`P ∘ Q = P X Q + P (1 - X) Q`. The part `P X Q` is seen in the chart: its compression is
-`Op(a # b)` for chart symbols `a` of `P` and `b` of `Q`, since the factor `X` keeps the output of
-`Q` inside the chart, and the principal symbol of `a # b` is the product of those of `a` and `b`.
-The rest `P (1 - X) Q` has vanishing principal symbol at `x`: near `x` it agrees with
-`Θ P (1 - X) Q` for a cutoff `Θ` equal to `1` near `x` and supported where `X = 1`, and
-`Θ P (1 - X)` has order `-∞` by pseudolocality
-(`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`).
+In the preferred chart $`e` at $`x`, let $`X` be a cutoff equal to $`1` near $`x`, read on $`M`, and
+split $`P \circ Q = P X Q + P (1 - X) Q`. The part $`P X Q` is seen in the chart: its compression is
+$`\operatorname{Op}(a \# b)` for chart symbols $`a` of $`P` and $`b` of $`Q`, since the factor $`X`
+keeps the output of $`Q` inside the chart, and the principal symbol of $`a \# b` is the product of
+those of $`a` and $`b`. The rest $`P (1 - X) Q` has vanishing principal symbol at $`x`: near $`x` it
+agrees with $`\Theta P (1 - X) Q` for a cutoff $`\Theta` equal to $`1` near $`x` and supported where
+$`X = 1`, and $`\Theta P (1 - X)` has order $`-\infty` by pseudolocality
+({name}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`).
 
 ## Composition with a local operator
 
-Locality is what makes a composition visible in a single chart `e`. Let `φ`, `ψ` be cutoffs in the
-chart target, and `g = (ψ u) ∘ e` for a Schwartz function `u`. Choose cutoffs `χ` equal to `1` near
-the support of `φ`, and `χ₂` equal to `1` on the support of `χ`. Since `L` is local, `L (P g)`
-agrees near the support of `φ ∘ e` with `L ((χ ∘ e) P g)`, and `(χ ∘ e) P g` is the pullback by
-`χ₂` of the chart compression `v = χ · (P g) ∘ e⁻¹`. So the compression of `L ∘ P` by `φ` and `ψ` is
-the compression of `L` by `φ` and `χ₂` applied to `v`, that is `Op(a) (Op(b) u)` for the chart
-symbols `a` of `L` and `b` of `P`. The symbol `b` vanishes at positions outside the support of `χ`,
-so the composition theorem for symbols of compact spatial support
-(`TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`) gives
-`Op(a) ∘ Op(b) = Op(a # b)`, and `a # b` is a classical symbol of order `k + m`
-(`TauCeti.ClassicalSymbol.sharp`) whose principal symbol is the product of those of `a` and `b`
-(`TauCeti.ClassicalSymbol.principal_sharp`). For `P ∘ L` the roles are exchanged: `L g` is
-supported in the support of `g`, so it is the pullback by `χ₂` of the compression of `L` by `χ`
-and `ψ`, for `χ` equal to `1` on the support of `ψ`.
+Locality is what makes a composition visible in a single chart $`e`. Let $`\varphi`, $`\psi` be
+cutoffs in the chart target, and $`g = (\psi u) \circ e` for a Schwartz function $`u`. Choose
+cutoffs $`\chi` equal to $`1` near the support of $`\varphi`, and $`\chi_2` equal to $`1` on the
+support of $`\chi`. Since $`L` is local, $`L (P g)` agrees near the support of $`\varphi \circ e`
+with $`L ((\chi \circ e) P g)`, and $`(\chi \circ e) P g` is the pullback by $`\chi_2` of the chart
+compression $`v = \chi \cdot (P g) \circ e^{-1}`. So the compression of $`L \circ P` by $`\varphi`
+and $`\psi` is the compression of $`L` by $`\varphi` and $`\chi_2` applied to $`v`, that is
+$`\operatorname{Op}(a) (\operatorname{Op}(b) u)` for the chart symbols $`a` of $`L` and $`b` of
+$`P`. The symbol $`b` vanishes at positions outside the support of $`\chi`, so the composition
+theorem for symbols of compact spatial support
+({name}`TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`) gives
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b) = \operatorname{Op}(a \# b)`, and $`a \# b` is a
+classical symbol of order $`k + m` ({name}`TauCeti.ClassicalSymbol.sharp`) whose principal symbol is
+the product of those of $`a` and $`b` ({name}`TauCeti.ClassicalSymbol.principal_sharp`). For
+$`P \circ L` the roles are exchanged: $`L g` is supported in the support of $`g`, so it is the
+pullback by $`\chi_2` of the compression of $`L` by $`\chi` and $`\psi`, for $`\chi` equal to $`1`
+on the support of $`\psi`.
 
 ## Main results
 
-* `TauCeti.comp_mem_classicalPseudodifferentialOperators`: the composition of classical
-  pseudodifferential operators of orders `m'` and `m` is classical of order `m' + m`.
-* `TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
-  `TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`: the operators of order `-∞`
-  form a two-sided ideal in the classical pseudodifferential operators of all orders.
-* `TauCeti.mulLeft_comp_comp_mulLeft_sub_comp_mem_smoothingPseudodifferentialOperators`: for
-  cutoffs `χ = 1` near the support of `φ` and `χ₂ = 1` on the support of `χ`, the compressions
-  `φ P Q ψ` and `(φ P χ₂) (χ Q ψ)` differ by an operator of order `-∞`.
-* `TauCeti.pow_mem_classicalPseudodifferentialOperators`: the `k`-th power of a classical
-  pseudodifferential operator of order `m` is classical of order `k m`.
-* `TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_left` and
-  `TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_right`: the composition of a
-  classical pseudodifferential operator with a local one, on either side, is a classical
+* {forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators`: the composition of classical
+  pseudodifferential operators of orders $`m'` and $`m` is classical of order $`m' + m`.
+* {forward}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
+  {forward}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`: the operators of order
+  $`-\infty` form a two-sided ideal in the classical pseudodifferential operators of all orders.
+* {forward}`TauCeti.mulLeft_comp_comp_mulLeft_sub_comp_mem_smoothingPseudodifferentialOperators`:
+  for cutoffs $`\chi = 1` near the support of $`\varphi` and $`\chi_2 = 1` on the support of
+  $`\chi`, the compressions $`\varphi P Q \psi` and $`(\varphi P \chi_2) (\chi Q \psi)` differ by an
+  operator of order $`-\infty`.
+* {forward}`TauCeti.pow_mem_classicalPseudodifferentialOperators`: the $`k`-th power of a classical
+  pseudodifferential operator of order $`m` is classical of order $`k m`.
+* {forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_left` and
+  {forward}`TauCeti.comp_mem_classicalPseudodifferentialOperators_of_local_right`: the composition
+  of a classical pseudodifferential operator with a local one, on either side, is a classical
   pseudodifferential operator, and the orders add.
-* `TauCeti.classicalPrincipalSymbol_comp`, `TauCeti.classicalPrincipalSymbol_pow`: the principal
-  symbol of a composition is the product of the principal symbols, and that of a power is the
-  power of the principal symbol.
-* `TauCeti.lie_mem_classicalPseudodifferentialOperators` and
-  `TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`: commutators, for instance with
-  multiplication by smooth functions, lose one order.
-* `TauCeti.classicalPrincipalSymbol_comp_mulLeft`: multiplying an operator on the right by a smooth
-  function `g` multiplies its principal symbol at `x` by `g(x)`.
-* `TauCeti.complexifyLinearMap_comp_mem_classicalPseudodifferentialOperators`,
-  `TauCeti.comp_complexifyLinearMap_mem_classicalPseudodifferentialOperators`,
-  `TauCeti.classicalPrincipalSymbol_complexifyLinearMap_comp` and
-  `TauCeti.classicalPrincipalSymbol_comp_complexifyLinearMap`: the same for the complexification
-  of a differential operator, whose principal symbol is `i ^ k` times its geometric one.
+* {forward}`TauCeti.classicalPrincipalSymbol_comp`, {forward}`TauCeti.classicalPrincipalSymbol_pow`:
+  the principal symbol of a composition is the product of the principal symbols, and that of a power
+  is the power of the principal symbol.
+* {forward}`TauCeti.lie_mem_classicalPseudodifferentialOperators` and
+  {forward}`TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`: commutators, for instance
+  with multiplication by smooth functions, lose one order.
+* {forward}`TauCeti.classicalPrincipalSymbol_comp_mulLeft`: multiplying an operator on the right by
+  a smooth function $`g` multiplies its principal symbol at $`x` by $`g(x)`.
+* {forward}`TauCeti.complexifyLinearMap_comp_mem_classicalPseudodifferentialOperators`,
+  {forward}`TauCeti.comp_complexifyLinearMap_mem_classicalPseudodifferentialOperators`,
+  {forward}`TauCeti.classicalPrincipalSymbol_complexifyLinearMap_comp` and
+  {forward}`TauCeti.classicalPrincipalSymbol_comp_complexifyLinearMap`: the same for the
+  complexification of a differential operator, whose principal symbol is $`i^k` times its geometric
+  one.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.8
-  (composition of pseudodifferential operators on `ℝⁿ`) and the discussion after Definition
-  18.1.20 (operators on manifolds).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §§2 and 8.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.8
+  (composition of pseudodifferential operators on $`\mathbb{R}^n`) and the discussion after
+  Definition 18.1.20 (operators on manifolds).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §§2 and 8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
 -/
 
 public section
@@ -158,9 +171,10 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 include he
 
-/-- For the symbol `b` of the chart compression of `P` by `χ` and `ψ`, the Schwartz function
-`Op(b) u`, pulled back to `M` by a cutoff `χ₂` equal to `1` on the support of `χ`, is
-`(χ ∘ e) · P ((ψ u) ∘ e)` on the chart source. -/
+/-- For the symbol {lean}`b` of the chart compression of {lean}`P` by {lean}`χ` and {lean}`ψ`, the
+Schwartz function $`\operatorname{Op}(b) u`, pulled back to {lean}`M` by a cutoff {lean}`χ₂` equal
+to $`1` on the support of {lean}`χ`, is $`(\chi \circ e) \cdot P ((\psi u) \circ e)` on the chart
+source. -/
 private theorem complexCutoffPullback_apply_of_eq_complexChartCompression {m : ℝ}
     {χ χ₂ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ₂ : ∀ y ∈ tsupport χ, χ₂ y = 1)
     {b : ClassicalSymbol n ℂ ℂ m}
@@ -180,10 +194,11 @@ private theorem complexCutoffPullback_apply_of_eq_complexChartCompression {m : �
   · simp [hχ]
   · rw [hχ₂ _ (subset_tsupport _ hχ), one_smul]
 
-/-- **The chart symbol of `L ∘ P` for a local `L`.** If `χ` equals `1` near the support of `φ`
-and `χ₂` equals `1` on the support of `χ`, and `a`, `b` are the symbols of the compressions of `L`
-by `φ`, `χ₂` and of `P` by `χ`, `ψ`, then `a # b` is the symbol of the compression of `L ∘ P` by
-`φ` and `ψ`. -/
+/-- *The chart symbol of $`L \circ P` for a local {lean}`L`.* If {lean}`χ` equals $`1` near the
+support of {lean}`φ` and {lean}`χ₂` equals $`1` on the support of {lean}`χ`, and {lean}`a`,
+{lean}`b` are the symbols of the compressions of {lean}`L` by {lean}`φ`, {lean}`χ₂` and of {lean}`P`
+by {lean}`χ`, {lean}`ψ`, then $`a \# b` is the symbol of the compression of $`L \circ P` by
+{lean}`φ` and {lean}`ψ`. -/
 private theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_of_local_left
     (hL : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → L f x = 0) {k m : ℝ}
     {φ ψ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ᶠ y in 𝓝ˢ (tsupport φ), χ y = 1)
@@ -216,10 +231,11 @@ private theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_of_l
   filter_upwards [hχx, e.open_source.mem_nhds hq] with q hχq hq'
   rw [complexCutoffPullback_apply_of_eq_complexChartCompression he hχ₂ hb u hq', hχq, one_smul]
 
-/-- **The chart symbol of `P ∘ L` for a local `L`.** If `χ` equals `1` on the support of `ψ` and
-`χ₂` equals `1` on the support of `χ`, and `a`, `d` are the symbols of the compressions of `P` by
-`φ`, `χ₂` and of `L` by `χ`, `ψ`, then `a # d` is the symbol of the compression of `P ∘ L` by `φ`
-and `ψ`. -/
+/-- *The chart symbol of $`P \circ L` for a local {lean}`L`.* If {lean}`χ` equals $`1` on the
+support of {lean}`ψ` and {lean}`χ₂` equals $`1` on the support of {lean}`χ`, and {lean}`a`,
+{lean}`d` are the symbols of the compressions of {lean}`P` by {lean}`φ`, {lean}`χ₂` and of {lean}`L`
+by {lean}`χ`, {lean}`ψ`, then $`a \# d` is the symbol of the compression of $`P \circ L` by
+{lean}`φ` and {lean}`ψ`. -/
 private theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_of_local_right
     (hL : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → L f x = 0) {k m : ℝ}
     {φ ψ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ y ∈ tsupport ψ, χ y = 1)
@@ -257,7 +273,8 @@ private theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_of_l
 end Chart
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] in
-/-- A cutoff in the target of the chart `e`, equal to `1` near a compact subset of the target. -/
+/-- A cutoff in the target of the chart {lean}`e`, equal to $`1` near a compact subset of the
+target. -/
 private theorem exists_cutoff_eventually_eq_one {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (hKe : K ⊆ e.target) :
     ∃ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ), ∀ᶠ y in 𝓝ˢ K, χ y = 1 :=
@@ -265,8 +282,8 @@ private theorem exists_cutoff_eventually_eq_one {e : OpenPartialHomeomorph M (Co
     hKe).imp fun _ h ↦ h.1
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] in
-/-- Nested cutoffs in the target of the chart `e`: `χ` equal to `1` near a compact subset of the
-target, and `χ₂` equal to `1` on the support of `χ`. -/
+/-- Nested cutoffs in the target of the chart {lean}`e`: $`\chi` equal to $`1` near a compact subset
+of the target, and $`\chi_2` equal to $`1` on the support of $`\chi`. -/
 private theorem exists_nested_cutoffs {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (hKe : K ⊆ e.target) :
     ∃ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ),
@@ -278,10 +295,10 @@ private theorem exists_nested_cutoffs {e : OpenPartialHomeomorph M (CoordinateSp
 
 /-! ### Composition with a local operator -/
 
-/-- **Composition on the left with a local operator.** If `L` is a local classical
-pseudodifferential operator of order `k`, such as a differential operator, and `P` a classical
-pseudodifferential operator of order `m`, then `L ∘ P` is a classical pseudodifferential operator of
-order `k + m`. -/
+/-- *Composition on the left with a local operator.* If {lean}`L` is a local classical
+pseudodifferential operator of order {lean}`k`, such as a differential operator, and {lean}`P` a
+classical pseudodifferential operator of order {lean}`m`, then $`L \circ P` is a classical
+pseudodifferential operator of order $`k + m`. -/
 theorem comp_mem_classicalPseudodifferentialOperators_of_local_left {k m : ℝ}
     (hL : L ∈ classicalPseudodifferentialOperators k)
     (hLloc : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → L f x = 0)
@@ -296,10 +313,10 @@ theorem comp_mem_classicalPseudodifferentialOperators_of_local_left {k m : ℝ}
   exact ⟨_, quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_of_local_left he hLloc hχ
     hχ₂ ha hb⟩
 
-/-- **Composition on the right with a local operator.** If `L` is a local classical
-pseudodifferential operator of order `k`, such as a differential operator, and `P` a classical
-pseudodifferential operator of order `m`, then `P ∘ L` is a classical pseudodifferential operator of
-order `m + k`. -/
+/-- *Composition on the right with a local operator.* If {lean}`L` is a local classical
+pseudodifferential operator of order {lean}`k`, such as a differential operator, and {lean}`P` a
+classical pseudodifferential operator of order {lean}`m`, then $`P \circ L` is a classical
+pseudodifferential operator of order $`m + k`. -/
 theorem comp_mem_classicalPseudodifferentialOperators_of_local_right {k m : ℝ}
     (hL : L ∈ classicalPseudodifferentialOperators k)
     (hLloc : ∀ f x, (∀ᶠ y in 𝓝 x, f y = 0) → L f x = 0)
@@ -324,11 +341,12 @@ variable {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ �
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m m' : ℝ}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **One piece of the composition.** Let `ρ` be a smooth function with compact support in the
-source of a chart `E` that agrees with the chart `e` over the supports of the cutoffs `φ` and `ψ`.
-Then the compression of `P ∘ (ρ Q)` by `φ` and `ψ` in `e` is `Op(a # b)`, where `a` and `b` are the
-symbols of the compressions of `P` and of `ρ Q` in `E`, through a cutoff `χ` equal to `1` on the
-image of the support of `ρ`. -/
+/-- *One piece of the composition.* Let {lean}`ρ` be a smooth function with compact support in the
+source of a chart {lean}`E` that agrees with the chart {lean}`e` over the supports of the cutoffs
+{lean}`φ` and {lean}`ψ`. Then the compression of $`P \circ (\rho Q)` by {lean}`φ` and {lean}`ψ` in
+{lean}`e` is $`\operatorname{Op}(a \# b)`, where $`a` and $`b` are the symbols of the compressions
+of {lean}`P` and of $`\rho Q` in {lean}`E`, through a cutoff $`\chi` equal to $`1` on the image of
+the support of {lean}`ρ`. -/
 private theorem exists_quantizeSchwartzValue_eq_complexChartCompression_comp_mulLeft
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m)
@@ -381,9 +399,10 @@ private theorem exists_quantizeSchwartzValue_eq_complexChartCompression_comp_mul
     ha, hw, ← OpenPartialHomeomorph.complexChartCompression_comp_apply _ _ _ _ _ _ hfactor,
     ← OpenPartialHomeomorph.complexChartCompression_congr he hE rfl rfl hEe.symm]
 
-/-- **Composition of classical pseudodifferential operators.** If `P` is a classical
-pseudodifferential operator of order `m'` and `Q` one of order `m` on a manifold modelled on `ℝⁿ`,
-then `P ∘ Q` is a classical pseudodifferential operator of order `m' + m`. -/
+/-- *Composition of classical pseudodifferential operators.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m'` and {lean}`Q` one of order {lean}`m` on a manifold
+modelled on $`\mathbb{R}^n`, then $`P \circ Q` is a classical pseudodifferential operator of order
+$`m' + m`. -/
 theorem comp_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) :
@@ -418,8 +437,8 @@ theorem comp_mem_classicalPseudodifferentialOperators
   rw [← Finset.smul_sum]
   conv_rhs => rw [hsplit, map_sum, ContMDiffMap.coe_sum, Finset.sum_apply]
 
-/-- **Powers of classical pseudodifferential operators.** If `P` is a classical pseudodifferential
-operator of order `m`, then `P ^ k` is one of order `k m`. -/
+/-- *Powers of classical pseudodifferential operators.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m`, then $`P^k` is one of order $`k m`. -/
 theorem pow_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) (k : ℕ) :
     P ^ k ∈ classicalPseudodifferentialOperators (k * m) := by
@@ -431,8 +450,9 @@ theorem pow_mem_classicalPseudodifferentialOperators
     rw [pow_succ', Module.End.mul_eq_comp, Nat.cast_succ, add_one_mul, add_comm]
     exact comp_mem_classicalPseudodifferentialOperators hP ih
 
-/-- **Operators of order `-∞` absorb composition on the right.** If `P` has order `-∞` and `Q` is
-a classical pseudodifferential operator of some order `m`, then `P ∘ Q` has order `-∞`. -/
+/-- *Operators of order $`-\infty` absorb composition on the right.* If {lean}`P` has order
+$`-\infty` and {lean}`Q` is a classical pseudodifferential operator of some order {lean}`m`, then
+$`P \circ Q` has order $`-\infty`. -/
 theorem comp_mem_smoothingPseudodifferentialOperators_of_left
     (hP : P ∈ smoothingPseudodifferentialOperators)
     (hQ : Q ∈ classicalPseudodifferentialOperators m) :
@@ -441,9 +461,9 @@ theorem comp_mem_smoothingPseudodifferentialOperators_of_left
     comp_mem_classicalPseudodifferentialOperators
       (mem_smoothingPseudodifferentialOperators_iff.1 hP (m' - m)) hQ
 
-/-- **Operators of order `-∞` absorb composition on the left.** If `Q` is a classical
-pseudodifferential operator of some order `m` and `P` has order `-∞`, then `Q ∘ P` has order
-`-∞`. -/
+/-- *Operators of order $`-\infty` absorb composition on the left.* If {lean}`Q` is a classical
+pseudodifferential operator of some order {lean}`m` and {lean}`P` has order $`-\infty`, then
+$`Q \circ P` has order $`-\infty`. -/
 theorem comp_mem_smoothingPseudodifferentialOperators_of_right
     (hQ : Q ∈ classicalPseudodifferentialOperators m)
     (hP : P ∈ smoothingPseudodifferentialOperators) :
@@ -452,10 +472,11 @@ theorem comp_mem_smoothingPseudodifferentialOperators_of_right
     comp_mem_classicalPseudodifferentialOperators hQ
       (mem_smoothingPseudodifferentialOperators_iff.1 hP (m' - m))
 
-/-- **Localizing a composition.** Let `χ` be equal to `1` near the support of `φ` and `χ₂` equal to
-`1` on the support of `χ`, all read on `M` through the chart. Then `φ P Q ψ` and
-`(φ P χ₂) (χ Q ψ)` differ by an operator of order `-∞`: their difference is `φ P (1 - χ) Q ψ`, and
-`φ P (1 - χ)` has order `-∞` by pseudolocality. -/
+/-- *Localizing a composition.* Let {lean}`χ` be equal to $`1` near the support of {lean}`φ` and
+{lean}`χ₂` equal to $`1` on the support of {lean}`χ`, all read on {lean}`M` through the chart. Then
+$`\varphi P Q \psi` and $`(\varphi P \chi_2) (\chi Q \psi)` differ by an operator of order
+$`-\infty`: their difference is $`\varphi P (1 - \chi) Q \psi`, and $`\varphi P (1 - \chi)` has
+order $`-\infty` by pseudolocality. -/
 theorem mulLeft_comp_comp_mulLeft_sub_comp_mem_smoothingPseudodifferentialOperators
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
@@ -502,11 +523,13 @@ section Principal
 variable {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m m' : ℝ}
 
-/-- **The principal symbol of a composition, read off in a chart.** Let `x` be a point of `M`
-with chart `e`, `φ` a cutoff equal to `1` at `e x`, `χ` equal to `1` on the support of `φ`, and
-`χ₂` equal to `1` on the support of `χ`. If `a` and `b` are the symbols of the compressions of
-`B ∈ Ψ^k` by `φ`, `χ₂` and of `C ∈ Ψ^m` by `χ`, `φ`, and `a # b` is the symbol of the compression
-of `A ∈ Ψ^{k+m}` by `φ`, `φ`, then `σ_{k+m}(A)(x, ξ) = σ_k(B)(x, ξ) σ_m(C)(x, ξ)`. -/
+/-- *The principal symbol of a composition, read off in a chart.* Let {lean}`x` be a point of
+{lean}`M` with chart {lean}`e`, {lean}`φ` a cutoff equal to $`1` at {lean}`e x`, {lean}`χ` equal to
+$`1` on the support of {lean}`φ`, and {lean}`χ₂` equal to $`1` on the support of {lean}`χ`. If
+{lean}`a` and {lean}`b` are the symbols of the compressions of $`B \in \Psi^k` by {lean}`φ`,
+{lean}`χ₂` and of $`C \in \Psi^m` by {lean}`χ`, {lean}`φ`, and $`a \# b` is the symbol of the
+compression of $`A \in \Psi^{k+m}` by {lean}`φ`, {lean}`φ`, then
+$`\sigma_{k+m}(A)(x, \xi) = \sigma_k(B)(x, \xi) \sigma_m(C)(x, \xi)`. -/
 private theorem classicalPrincipalSymbol_eq_mul_of_eq_sharp
     {A B C : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {k m : ℝ}
@@ -544,11 +567,12 @@ private theorem classicalPrincipalSymbol_eq_mul_of_eq_sharp
   exact h.symm
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The chart symbol of `P ∘ X Q`.** Let `X` be a cutoff `χ` in the chart target read on `M`,
-`(χ ∘ e)` on the chart source and `0` off it, and let `χ₂` equal `1` on the support of `χ`. If `a`
-and `b` are the symbols of the compressions of `P` by `φ`, `χ₂` and of `Q` by `χ`, `ψ`, then `a # b`
-is the symbol of the compression of `P ∘ X Q` by `φ` and `ψ`: the factor `X` keeps the output of
-`Q` inside the chart, where it is read off by `Op(b)`. -/
+/-- *The chart symbol of $`P \circ X Q`.* Let $`X` be a cutoff {lean}`χ` in the chart target read on
+{lean}`M`, $`(\chi \circ e)` on the chart source and $`0` off it, and let {lean}`χ₂` equal $`1` on
+the support of {lean}`χ`. If {lean}`a` and {lean}`b` are the symbols of the compressions of
+{lean}`P` by {lean}`φ`, {lean}`χ₂` and of {lean}`Q` by {lean}`χ`, {lean}`ψ`, then $`a \# b` is the
+symbol of the compression of $`P \circ X Q` by {lean}`φ` and {lean}`ψ`: the factor $`X` keeps the
+output of {lean}`Q` inside the chart, where it is read off by $`\operatorname{Op}(b)`. -/
 theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_mulLeft_comp
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -579,11 +603,12 @@ theorem quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_mulLeft_comp
     simp [Complex.real_smul]
   · simp [OpenPartialHomeomorph.complexCutoffPullback_apply_of_notMem he _ _ hq]
 
-/-- **The part of a composition away from a point.** In a chart `e`, let `φ` be a cutoff equal to
-`1` at `e x`, `θ` equal to `1` on the support of `φ`, and `χ` equal to `1` near the support of `θ`,
-read on `M` as `X`. Then `P (1 - X) Q` has vanishing principal symbol of order `m' + m` at `x`:
-its compression by `φ` is that of `Θ P (1 - X) Q`, where `Θ` is `θ` read on `M`, and
-`Θ P (1 - X)` has order `-∞` by pseudolocality. -/
+/-- *The part of a composition away from a point.* In a chart {lean}`e`, let {lean}`φ` be a cutoff
+equal to $`1` at {lean}`e x`, {lean}`θ` equal to $`1` on the support of {lean}`φ`, and {lean}`χ`
+equal to $`1` near the support of {lean}`θ`, read on {lean}`M` as $`X`. Then $`P (1 - X) Q` has
+vanishing principal symbol of order $`m' + m` at {lean}`x`: its compression by {lean}`φ` is that of
+$`\Theta P (1 - X) Q`, where $`\Theta` is {lean}`θ` read on {lean}`M`, and $`\Theta P (1 - X)` has
+order $`-\infty` by pseudolocality. -/
 private theorem classicalPrincipalSymbol_comp_mulLeft_one_sub_comp_eq_zero
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m)
@@ -621,9 +646,9 @@ private theorem classicalPrincipalSymbol_comp_mulLeft_one_sub_comp_eq_zero
   rw [h₁, classicalPrincipalSymbol_eq_zero_of_mem_sub_one hS, hφx] at h₂
   simpa using h₂
 
-/-- **The principal symbol of a composition** is the product of the principal symbols:
-`σ_{m'+m}(P ∘ Q)(x, ξ) = σ_{m'}(P)(x, ξ) σ_m(Q)(x, ξ)` for classical pseudodifferential operators
-`P` of order `m'` and `Q` of order `m`. -/
+/-- *The principal symbol of a composition* is the product of the principal symbols:
+$`\sigma_{m'+m}(P \circ Q)(x, \xi) = \sigma_{m'}(P)(x, \xi) \sigma_m(Q)(x, \xi)` for classical
+pseudodifferential operators {lean}`P` of order {lean}`m'` and {lean}`Q` of order {lean}`m`. -/
 theorem classicalPrincipalSymbol_comp (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -659,9 +684,9 @@ theorem classicalPrincipalSymbol_comp (hP : P ∈ classicalPseudodifferentialOpe
     classicalPrincipalSymbol_comp_mulLeft_one_sub_comp_eq_zero hP hQ he hθφ hχ hx
       (hφ.self_of_nhdsSet _ rfl) ξ, add_zero]
 
-/-- **The principal symbol of a power** is the power of the principal symbol:
-`σ_{k m}(P ^ k)(x, ξ) = σ_m(P)(x, ξ) ^ k` at every nonzero covector `ξ`, for a classical
-pseudodifferential operator `P` of order `m`. -/
+/-- *The principal symbol of a power* is the power of the principal symbol:
+$`\sigma_{k m}(P^k)(x, \xi) = \sigma_m(P)(x, \xi)^k` at every nonzero covector {lean}`ξ`, for a
+classical pseudodifferential operator {lean}`P` of order {lean}`m`. -/
 theorem classicalPrincipalSymbol_pow (hP : P ∈ classicalPseudodifferentialOperators m) (k : ℕ)
     (x : M) {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     classicalPrincipalSymbol (k * m) (P ^ k) x ξ = classicalPrincipalSymbol m P x ξ ^ k := by
@@ -674,9 +699,10 @@ theorem classicalPrincipalSymbol_pow (hP : P ∈ classicalPseudodifferentialOper
       classicalPrincipalSymbol_comp hP (pow_mem_classicalPseudodifferentialOperators hP k), ih,
       pow_succ']
 
-/-- **Commutators lose one order.** If `P` and `Q` are classical pseudodifferential operators of
-orders `m'` and `m`, then `⁅P, Q⁆ = P ∘ Q - Q ∘ P` is a classical pseudodifferential operator of
-order `m' + m - 1`, since the scalar principal symbols of `P ∘ Q` and `Q ∘ P` agree. -/
+/-- *Commutators lose one order.* If {lean}`P` and {lean}`Q` are classical pseudodifferential
+operators of orders {lean}`m'` and {lean}`m`, then {lean}`⁅P, Q⁆ = P ∘ Q - Q ∘ P` is a classical
+pseudodifferential operator of order $`m' + m - 1`, since the scalar principal symbols of
+$`P \circ Q` and $`Q \circ P` agree. -/
 theorem lie_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) :
@@ -694,9 +720,10 @@ theorem lie_mem_classicalPseudodifferentialOperators
   rw [classicalPrincipalSymbol_sub h₁ h₂, classicalPrincipalSymbol_comp hP hQ, h₃, mul_comm,
     sub_self]
 
-/-- **Commutators with multiplication operators lose one order.** If `P` is a classical
-pseudodifferential operator of order `m` and `g` a complex-valued smooth function on `M`, then
-`⁅g, P⁆ = g P - P g` is a classical pseudodifferential operator of order `m - 1`. -/
+/-- *Commutators with multiplication operators lose one order.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` and {lean}`g` a complex-valued smooth function on
+{lean}`M`, then $`[g, P] = g P - P g` is a classical pseudodifferential operator of order $`m - 1`.
+-/
 theorem lie_mulLeft_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -704,9 +731,9 @@ theorem lie_mulLeft_mem_classicalPseudodifferentialOperators
   simpa using lie_mem_classicalPseudodifferentialOperators
     (mulLeft_mem_classicalPseudodifferentialOperators g) hP
 
-/-- **Multiplication on the right.** For a complex-valued smooth function `g`, the principal symbol
-of `u ↦ P (g u)` is `σ_m(P g)(x, ξ) = σ_m(P)(x, ξ) g(x)`: the commutator `⁅g, P⁆` has order
-`m - 1`, so `P g` has the principal symbol of `g P`. -/
+/-- *Multiplication on the right.* For a complex-valued smooth function {lean}`g`, the principal
+symbol of $`u \mapsto P (g u)` is $`\sigma_m(P g)(x, \xi) = \sigma_m(P)(x, \xi) g(x)`: the
+commutator $`[g, P]` has order $`m - 1`, so {lean}`P g` has the principal symbol of $`g P`. -/
 theorem classicalPrincipalSymbol_comp_mulLeft (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -734,29 +761,29 @@ variable {k : ℕ} {m : ℝ}
 
 include hD hP
 
-/-- **Composition on the left with a differential operator.** If `D` is a differential operator of
-order at most `k` on the real-valued smooth functions on `M`, in Grothendieck's sense, and `P` a
-classical pseudodifferential operator of order `m`, then `D ∘ P`, with `D` complexified, is a
-classical pseudodifferential operator of order `k + m`. -/
+/-- *Composition on the left with a differential operator.* If {lean}`D` is a differential operator
+of order at most {lean}`k` on the real-valued smooth functions on {lean}`M`, in Grothendieck's
+sense, and {lean}`P` a classical pseudodifferential operator of order {lean}`m`, then $`D \circ P`,
+with {lean}`D` complexified, is a classical pseudodifferential operator of order $`k + m`. -/
 theorem complexifyLinearMap_comp_mem_classicalPseudodifferentialOperators :
     ContMDiffMap.complexifyLinearMap D ∘ₗ P ∈ classicalPseudodifferentialOperators (k + m) :=
   comp_mem_classicalPseudodifferentialOperators_of_local_left
     (complexifyLinearMap_mem_classicalPseudodifferentialOperators hD)
     (fun _ _ ↦ complexifyLinearMap_apply_eq_zero_of_mem_differentialOperators hD) hP
 
-/-- **Composition on the right with a differential operator.** If `D` is a differential operator
-of order at most `k` on the real-valued smooth functions on `M`, in Grothendieck's sense, and `P` a
-classical pseudodifferential operator of order `m`, then `P ∘ D`, with `D` complexified, is a
-classical pseudodifferential operator of order `m + k`. -/
+/-- *Composition on the right with a differential operator.* If {lean}`D` is a differential operator
+of order at most {lean}`k` on the real-valued smooth functions on {lean}`M`, in Grothendieck's
+sense, and {lean}`P` a classical pseudodifferential operator of order {lean}`m`, then $`P \circ D`,
+with {lean}`D` complexified, is a classical pseudodifferential operator of order $`m + k`. -/
 theorem comp_complexifyLinearMap_mem_classicalPseudodifferentialOperators :
     P ∘ₗ ContMDiffMap.complexifyLinearMap D ∈ classicalPseudodifferentialOperators (m + k) :=
   comp_mem_classicalPseudodifferentialOperators_of_local_right
     (complexifyLinearMap_mem_classicalPseudodifferentialOperators hD)
     (fun _ _ ↦ complexifyLinearMap_apply_eq_zero_of_mem_differentialOperators hD) hP
 
-/-- **The principal symbol of `D ∘ P`** for a differential operator `D` of order at most `k` is
-`i ^ k σ(D)(ξ) σ_m(P)(x, ξ)` at every nonzero covector `ξ ∈ T*ₓM`, where `σ(D)` is the geometric
-principal symbol of `D`. -/
+/-- *The principal symbol of $`D \circ P`* for a differential operator {lean}`D` of order at most
+{lean}`k` is $`i^k \sigma(D)(\xi) \sigma_m(P)(x, \xi)` at every nonzero covector $`\xi \in T^*_x M`,
+where $`\sigma(D)` is the geometric principal symbol of {lean}`D`. -/
 theorem classicalPrincipalSymbol_complexifyLinearMap_comp (x : M)
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     classicalPrincipalSymbol (k + m) (ContMDiffMap.complexifyLinearMap D ∘ₗ P) x ξ =
@@ -766,9 +793,9 @@ theorem classicalPrincipalSymbol_complexifyLinearMap_comp (x : M)
     (complexifyLinearMap_mem_classicalPseudodifferentialOperators hD) hP,
     classicalPrincipalSymbol_complexifyLinearMap hD x hξ]
 
-/-- **The principal symbol of `P ∘ D`** for a differential operator `D` of order at most `k` is
-`σ_m(P)(x, ξ) i ^ k σ(D)(ξ)` at every nonzero covector `ξ ∈ T*ₓM`, where `σ(D)` is the geometric
-principal symbol of `D`. -/
+/-- *The principal symbol of $`P \circ D`* for a differential operator {lean}`D` of order at most
+{lean}`k` is $`\sigma_m(P)(x, \xi) i^k \sigma(D)(\xi)` at every nonzero covector $`\xi \in T^*_x M`,
+where $`\sigma(D)` is the geometric principal symbol of {lean}`D`. -/
 theorem classicalPrincipalSymbol_comp_complexifyLinearMap (x : M)
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     classicalPrincipalSymbol (m + k) (P ∘ₗ ContMDiffMap.complexifyLinearMap D) x ξ =

@@ -10,72 +10,80 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet
 import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Analysis.Pseudodifferential.ProperSupport.Transpose
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators on a compact manifold do not enlarge wave front sets
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `P` a classical pseudodifferential operator of
-order `m` on `M` (`TauCeti.classicalPseudodifferentialOperators`). It acts continuously on the test
-functions of `M` (`TauCeti.BundleTest.pseudodifferentialCLM`), and hence by transposition on the
-continuous linear functionals `T` on them, such as the distribution densities on `M`:
-`T ↦ T ∘ P` (`TauCeti.BundleTest.pseudodifferentialDualCLM`). This file proves that the transpose
-is **microlocal**: if `T` is microlocally smooth at a nonzero covector `ξ`, so is `T ∘ P`
-(`TauCeti.BundleTest.IsMicrolocallySmoothAt.pseudodifferentialDualCLM`), so that
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`P` a classical pseudodifferential
+operator of order $`m` on $`M` ({name}`TauCeti.classicalPseudodifferentialOperators`). It acts
+continuously on the test functions of $`M` ({name}`TauCeti.BundleTest.pseudodifferentialCLM`), and
+hence by transposition on the continuous linear functionals $`T` on them, such as the distribution
+densities on $`M`: $`T \mapsto T \circ P` ({name}`TauCeti.BundleTest.pseudodifferentialDualCLM`).
+This file proves that the transpose is *microlocal*: if $`T` is microlocally smooth at a nonzero
+covector $`\xi`, so is $`T \circ P`
+({forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.pseudodifferentialDualCLM`), so that
 
-`WF(T ∘ P) ⊆ WF(T)`
+$`\operatorname{WF}(T \circ P) \subseteq \operatorname{WF}(T)`
 
-(`TauCeti.BundleTest.waveFrontSet_pseudodifferentialDualCLM_subset`), and the singular support of
-`T ∘ P` lies in that of `T`
-(`TauCeti.BundleTest.singularSupport_pseudodifferentialDualCLM_subset`). Here the wave front set
-of a functional on test functions is that of `TauCeti.BundleTest.waveFrontSet`, read on its
-components in charts. For differential operators this is
-`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`.
+({forward}`TauCeti.BundleTest.waveFrontSet_pseudodifferentialDualCLM_subset`), and the singular
+support of $`T \circ P` lies in that of $`T`
+({forward}`TauCeti.BundleTest.singularSupport_pseudodifferentialDualCLM_subset`). Here the wave
+front set of a functional on test functions is that of {name}`TauCeti.BundleTest.waveFrontSet`, read
+on its components in charts. For differential operators this is
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.WaveFrontSet")}`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`.
 
 ## The argument
 
-On a compact manifold of positive dimension `P` is a finite sum of chart quantizations
-(`TauCeti.exists_eq_sum_chartQuantization`), the operators
+On a compact manifold of positive dimension $`P` is a finite sum of chart quantizations
+({name}`TauCeti.exists_eq_sum_chartQuantization`), the operators
 
-`Q u = (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e`
+$`Q u = (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
 
-for a chart `e` of the maximal atlas, cutoffs `φ`, `ψ` in its target and a classical symbol `a`.
-So it suffices to treat one of them. Outside the chart source, `T ∘ Q` does not see a
-neighbourhood of the point: it is unchanged by multiplication with a cutoff `f` equal to `1` near
-`e⁻¹(supp ψ)` and supported in the chart source, and such a multiple is microlocally smooth off
-the support of `f`.
+for a chart $`e` of the maximal atlas, cutoffs $`\varphi`, $`\psi` in its target and a classical
+symbol $`a`. So it suffices to treat one of them. Outside the chart source, $`T \circ Q` does not
+see a neighbourhood of the point: it is unchanged by multiplication with a cutoff $`f` equal to $`1`
+near $`e^{-1}(\operatorname{supp}(\psi))` and supported in the chart source, and such a multiple is
+microlocally smooth off the support of $`f`.
 
-At a point of the chart source, read everything in the chart `e`. A test function `g` on the chart
-target, extended to `M` through `e`, is sent by `Q` to the extension of `φ · Op(a) (ψ g)`. The
-functional `T` is real, and on the extension of a complex test function `f` it is the real part
-of `D (f)`, where `D = S₁ - i Sᵢ` is assembled from the components `S₁`, `Sᵢ` of `T` along `1`
-and `i` (`Bundle.Trivialization.complexChartComponent`,
-`Bundle.Trivialization.re_complexPairing_complexChartComponent`). Likewise the components `C₁`,
-`Cᵢ` of `T ∘ Q` assemble to `X = C₁ - i Cᵢ`, and these two facts say exactly that
+At a point of the chart source, read everything in the chart $`e`. A test function $`g` on the chart
+target, extended to $`M` through $`e`, is sent by $`Q` to the extension of
+$`\varphi \cdot \operatorname{Op}(a) (\psi g)`. The functional $`T` is real, and on the extension of
+a complex test function $`f` it is the real part of $`D(f)`, where $`D = S_1 - i S_i` is assembled
+from the components $`S_1`, $`S_i` of $`T` along $`1` and $`i`
+({name}`Bundle.Trivialization.complexChartComponent`,
+{name}`Bundle.Trivialization.re_complexPairing_complexChartComponent`). Likewise the components
+$`C_1`, $`C_i` of $`T \circ Q` assemble to $`X = C_1 - i C_i`, and these two facts say exactly that
 
-`X (χ) = D (φ · Op(a) (ψ χ))`
+$`X (\chi) = D (\varphi \cdot \operatorname{Op}(a) (\psi \chi))`
 
-for every test function `χ` on the chart target. The transpose of a compression does not enlarge
-the wave front set (`TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`),
-so `WF(X) ⊆ WF(D)`. Since the components of `T` are real, `D` is microlocally smooth at `(y, ±η)`
-when `T` is microlocally smooth at the covector read as `η` at `y`. Then so is `X`, and every
-component of `T ∘ Q`, being the real part `Re (v X) = (v X + conj (v X)) / 2` for some `v ∈ ℂ`, is
-microlocally smooth at `(y, η)`
-(`Bundle.Trivialization.forall_isMicrolocallySmoothAt_chartComponent_iff`).
+for every test function $`\chi` on the chart target. The transpose of a compression does not enlarge
+the wave front set
+({name}`TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`), so
+$`\operatorname{WF}(X) \subseteq \operatorname{WF}(D)`. Since the components of $`T` are real, $`D`
+is microlocally smooth at $`(y, \pm\eta)` when $`T` is microlocally smooth at the covector read as
+$`\eta` at $`y`. Then so is $`X`, and every component of $`T \circ Q`, being the real part
+$`\operatorname{Re}(v(X)) = (v(X) + \operatorname{conj}(v(X))) / 2` for some $`v \in \mathbb{C}`, is
+microlocally smooth at $`(y, \eta)`
+({name}`Bundle.Trivialization.forall_isMicrolocallySmoothAt_chartComponent_iff`).
 
 ## Main results
 
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt.pseudodifferentialDualCLM`: microlocal smoothness at
-  a nonzero covector is preserved by the transpose of a pseudodifferential operator.
-* `TauCeti.BundleTest.waveFrontSet_pseudodifferentialDualCLM_subset`: `WF(T ∘ P) ⊆ WF(T)`.
-* `TauCeti.BundleTest.singularSupport_pseudodifferentialDualCLM_subset`: the singular support of
-  `T ∘ P` lies in that of `T`.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.pseudodifferentialDualCLM`: microlocal
+  smoothness at a nonzero covector is preserved by the transpose of a pseudodifferential operator.
+* {forward}`TauCeti.BundleTest.waveFrontSet_pseudodifferentialDualCLM_subset`:
+  $`\operatorname{WF}(T \circ P) \subseteq \operatorname{WF}(T)`.
+* {forward}`TauCeti.BundleTest.singularSupport_pseudodifferentialDualCLM_subset`: the singular
+  support of $`T \circ P` lies in that of $`T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators on manifolds act on distributions and do not enlarge wave
   front sets).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008, Lecture I,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008, Lecture I,
   Proposition 7.3 and §8.
 -/
 
@@ -99,13 +107,14 @@ variable [MemTrivializationAtlas (Trivial.trivialization M ℂ)]
   {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
 
-/-- Test functions on the chart target, extended to test functions on `M` through the chart. -/
+/-- Test functions on the chart target, extended to test functions on {lean}`M` through the chart.
+-/
 private abbrev chartTest :
     𝓓(⟨e.target, e.open_target⟩, ℂ) →L[ℝ] BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) :=
   (Trivial.trivialization M ℂ).chartTestCLM e (contMDiffOn_of_mem_maximalAtlas he) (by simp)
 
-/-- A chart quantization sends the extension of a test function `g` on the chart target to the
-extension of `φ · Op(a) (ψ g)`. -/
+/-- A chart quantization sends the extension of a test function {lean}`g` on the chart target to the
+extension of $`\varphi \cdot \operatorname{Op}(a) (\psi g)`. -/
 private theorem pseudodifferentialCLM_chartTest (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (a : ClassicalSymbol n ℂ ℂ m) {g f : 𝓓(⟨e.target, e.open_target⟩, ℂ)}
     {w : 𝓢(CoordinateSpace n, ℂ)} (hw : ∀ y, w y = ψ y • g y)
@@ -126,9 +135,11 @@ private theorem pseudodifferentialCLM_chartTest (φ ψ : 𝓓(⟨e.target, e.ope
   · rw [e.chartQuantization_apply_of_notMem he φ ψ a _ hp,
       Trivialization.chartTestCLM_apply_of_notMem _ _ _ _ _ hp]
 
-/-- In the chart, the components of the transpose `T ∘ Q` of a chart quantization `Q` assemble to
-the transpose of the compression `φ · Op(a) (ψ ·)` applied to those of `T`:
-`(S₁ - i Sᵢ)(T ∘ Q) (χ) = (S₁ - i Sᵢ)(T) (φ · Op(a) (ψ χ))`. -/
+/-- In the chart, the components of the transpose $`T \circ Q` of a chart quantization $`Q` assemble
+to the transpose of the compression $`\varphi \cdot \operatorname{Op}(a) (\psi \cdot)` applied to
+those of {lean}`T`:
+$`(S_1 - i S_i)(T \circ Q) (\chi) = (S_1 - i S_i)(T) (\varphi \cdot \operatorname{Op}(a) (\psi \chi))`.
+-/
 private theorem complexComponent_pseudodifferentialDualCLM_apply
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n ℂ ℂ m)
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ)
@@ -157,9 +168,9 @@ private theorem complexComponent_pseudodifferentialDualCLM_apply
   rw [Trivialization.complexChartComponent_apply, hC, hC]
   apply Complex.ext <;> simp
 
-/-- **A chart quantization in its chart.** At a point `x` of the chart source and a nonzero
-covector `ξ` at which `T` is microlocally smooth, the transpose `T ∘ Q` of a chart quantization
-`Q` is microlocally smooth. -/
+/-- *A chart quantization in its chart.* At a point {lean}`x` of the chart source and a nonzero
+covector {lean}`ξ` at which {lean}`T` is microlocally smooth, the transpose $`T \circ Q` of a chart
+quantization $`Q` is microlocally smooth. -/
 private theorem isMicrolocallySmoothAt_pseudodifferentialDualCLM_chartQuantization_of_mem
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n ℂ ℂ m)
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ} {x : M}
@@ -184,8 +195,8 @@ private theorem isMicrolocallySmoothAt_pseudodifferentialDualCLM_chartQuantizati
     .of_waveFrontSet_subset hWF (e.map_source hx) (neg_ne_zero.2 hη) h.2⟩
 
 omit [MemTrivializationAtlas (Trivial.trivialization M ℂ)] in
-/-- **A chart quantization away from its chart.** At a point outside the chart source, the
-transpose `T ∘ Q` of a chart quantization `Q` is microlocally smooth at every covector. -/
+/-- *A chart quantization away from its chart.* At a point outside the chart source, the
+transpose $`T \circ Q` of a chart quantization $`Q` is microlocally smooth at every covector. -/
 private theorem isMicrolocallySmoothAt_pseudodifferentialDualCLM_chartQuantization_of_notMem
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n ℂ ℂ m)
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ) {x : M}
@@ -225,9 +236,9 @@ end Chart
 variable {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Pseudodifferential operators are microlocal.** On a compact manifold, if a functional `T` on
-the test functions is microlocally smooth at a nonzero covector `ξ`, then so is its transpose
-`T ∘ P` by a classical pseudodifferential operator `P`. -/
+/-- *Pseudodifferential operators are microlocal.* On a compact manifold, if a functional {lean}`T`
+on the test functions is microlocally smooth at a nonzero covector {lean}`ξ`, then so is its
+transpose $`T \circ P` by a classical pseudodifferential operator {lean}`P`. -/
 theorem IsMicrolocallySmoothAt.pseudodifferentialDualCLM
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ} {x : M}
@@ -265,9 +276,9 @@ theorem IsMicrolocallySmoothAt.pseudodifferentialDualCLM
           _ _ T hx ξ
   exact hQ
 
-/-- **Pseudodifferential operators do not enlarge wave front sets.** On a compact manifold, the
-wave front set of the transpose `T ∘ P` of a functional `T` on the test functions by a classical
-pseudodifferential operator `P` lies in the wave front set of `T`. -/
+/-- *Pseudodifferential operators do not enlarge wave front sets.* On a compact manifold, the wave
+front set of the transpose $`T \circ P` of a functional {lean}`T` on the test functions by a
+classical pseudodifferential operator {lean}`P` lies in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_pseudodifferentialDualCLM_subset
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ) :
@@ -277,9 +288,9 @@ theorem waveFrontSet_pseudodifferentialDualCLM_subset
     fun h ↦ (mem_waveFrontSet_iff.1 hp).2 (h.pseudodifferentialDualCLM hP
       (mem_waveFrontSet_iff.1 hp).1)⟩
 
-/-- **Pseudodifferential operators do not enlarge singular supports.** On a compact manifold, the
-singular support of the transpose `T ∘ P` of a functional `T` on the test functions by a classical
-pseudodifferential operator `P` lies in the singular support of `T`. -/
+/-- *Pseudodifferential operators do not enlarge singular supports.* On a compact manifold, the
+singular support of the transpose $`T \circ P` of a functional {lean}`T` on the test functions by a
+classical pseudodifferential operator {lean}`P` lies in the singular support of {lean}`T`. -/
 theorem singularSupport_pseudodifferentialDualCLM_subset
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) ℂ (Trivial M ℂ) →L_c[ℝ] ℝ) :

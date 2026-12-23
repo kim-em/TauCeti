@@ -14,116 +14,130 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Classical
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a classical pseudodifferential operator on a manifold
 
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold `M` modelled on
-`ℝⁿ` (`TauCeti.classicalPseudodifferentialOperators`). In every chart `e` and for all cutoffs
-`φ`, `ψ`, its chart compression is `Op(a)` for a classical symbol `a` of order `m`, which is unique
-because a symbol is determined by its quantization. This file shows that the principal symbols of
-all these chart symbols come from one function on the cotangent bundle of `M`, the **principal
-symbol** `σ_m(P)` (`TauCeti.classicalPrincipalSymbol`):
+Let $`P` be a classical pseudodifferential operator of order $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`). In every chart $`e` and for
+all cutoffs $`\varphi`, $`\psi`, its chart compression is $`\operatorname{Op}(a)` for a classical
+symbol $`a` of order $`m`, which is unique because a symbol is determined by its quantization. This
+file shows that the principal symbols of all these chart symbols come from one function on the
+cotangent bundle of $`M`, the *principal symbol* $`\sigma_m(P)`
+({forward}`TauCeti.classicalPrincipalSymbol`):
 
-`σ(a)(e x, η) = φ(e x) ψ(e x) σ_m(P)(x, ⟪η, ·⟫ ∘ de_x)`
+$`\sigma(a)(e x, \eta) = \varphi(e x) \psi(e x) \sigma_m(P)(x, \langle \eta, \cdot \rangle \circ de_x)`
 
-for every `x` in the source of `e` and every frequency `η`
-(`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`). Frequencies `η ∈ ℝⁿ` are read as
-covectors through the inner product, and pulled back to `T*ₓM` by the differential of the chart.
+for every $`x` in the source of $`e` and every frequency $`\eta`
+({forward}`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`). Frequencies
+$`\eta \in \mathbb{R}^n` are read as covectors through the inner product, and pulled back to
+$`T^*_x M` by the differential of the chart.
 
-The function `σ_m(P)(x, ·)` is read off in the preferred chart at `x` with a cutoff equal to `1`
-near `x`. That it does not depend on these choices is the change of coordinates theorem for
-classical symbols between open sets of `ℝⁿ`
-(`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`): under the transition map
-`κ` between two charts, the principal symbol transforms as `σ(a)(κ y, (Dκ(y)*)⁻¹ η)`, which is the
-transformation law of a function on the cotangent bundle. The comparison is made with cutoffs
-supported near the point, which is possible because the principal symbol of a chart compression
-depends on the cutoffs only through their values at the point.
+The function $`\sigma_m(P)(x, \cdot)` is read off in the preferred chart at $`x` with a cutoff equal
+to $`1` near $`x`. That it does not depend on these choices is the change of coordinates theorem for
+classical symbols between open sets of $`\mathbb{R}^n`
+({name}`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`): under the transition
+map $`\kappa` between two charts, the principal symbol transforms as
+$`\sigma(a)(\kappa y, (D\kappa(y)^*)^{-1} \eta)`, which is the transformation law of a function on
+the cotangent bundle. The comparison is made with cutoffs supported near the point, which is
+possible because the principal symbol of a chart compression depends on the cutoffs only through
+their values at the point.
 
 ## Main results
 
-* `TauCeti.classicalPrincipalSymbol m P x ξ`: the principal symbol of order `m` of `P` at a
-  covector `ξ ∈ T*ₓM`, a complex number.
-* `TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`: the principal symbol of the symbol
-  of every chart compression of `P` is read from `σ_m(P)`, at the covector `⟪η, ·⟫ ∘ de_x`.
-* `TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`: the same statement read at a
-  given covector `ξ`, whose chart frequency is the vector dual to `ξ ∘ (de_x)⁻¹`.
-* `TauCeti.classicalPrincipalSymbol_smul_covector` and
-  `TauCeti.classicalPrincipalSymbol_zero_covector`: `σ_m(P)(x, ·)` is positively homogeneous of
-  degree `m` and vanishes at the zero covector.
-* `TauCeti.classicalPrincipalSymbol_eq_zero_of_subsingleton`: in dimension zero every principal
-  symbol vanishes.
-* `TauCeti.classicalPrincipalSymbol_add`, `TauCeti.classicalPrincipalSymbol_smul`: the principal
-  symbol is linear in the operator.
-* `TauCeti.classicalPrincipalSymbol_neg`, `TauCeti.classicalPrincipalSymbol_sub`: the principal
-  symbol commutes with negation and subtraction of operators.
-* `TauCeti.classicalPrincipalSymbol_id`: the principal symbol of order `0` of the identity is `1`
-  at nonzero covectors.
-* `TauCeti.classicalPrincipalSymbol_eq_zero_of_mem_sub_one`: an operator of order `m - 1` has
-  principal symbol `0` in order `m`.
-* `TauCeti.classicalPrincipalSymbol_add_of_mem_sub_one`: adding an operator of order `m - 1`
-  does not change the principal symbol of order `m`.
-* `TauCeti.classicalPrincipalSymbol_smul_of_ne_zero`: multiplying by a nonzero constant `c`
-  multiplies the principal symbol by `c`, even when `P` is not of order `m`.
-* `TauCeti.classicalPrincipalSymbol_eq_zero_iff`: conversely, the principal symbol of an operator
-  of order `m` vanishes exactly when it has order `m - 1`; so two operators with the same principal
-  symbol differ by an operator of order `m - 1`
-  (`TauCeti.sub_mem_classicalPseudodifferentialOperators_of_classicalPrincipalSymbol_eq`).
-* `TauCeti.classicalPrincipalSymbol_mulLeft_comp`: multiplying an operator on the left by a smooth
-  function `g` multiplies its principal symbol at `x` by `g(x)`.
-* `TauCeti.classicalPrincipalSymbol_eq_of_eventually_apply_eq`: the principal symbol at `x` only
-  depends on the operator near `x`; so the principal symbol of a locally finite sum of operators is
-  the sum of their principal symbols (`TauCeti.classicalPrincipalSymbol_locallyFiniteSum`).
-* `TauCeti.chartClassicalPrincipalSymbol m P e`: the principal symbol read in a chart `e`, as a
-  function of a position and a frequency in `ℝⁿ`; near each point of the chart target it is the
-  principal symbol of the chart symbols of `P`
-  (`TauCeti.eventuallyEq_chartClassicalPrincipalSymbol`), and so are its derivatives
-  (`TauCeti.fderiv_chartClassicalPrincipalSymbol`); it is smooth away from the zero frequency
-  (`TauCeti.contDiffOn_chartClassicalPrincipalSymbol`).
-* `TauCeti.homogeneousCotangentSymbols m`: the smooth positively homogeneous functions of degree
-  `m` on the cotangent bundle, read in charts (`TauCeti.chartCotangentSymbol`). Every principal
-  symbol lies there (`TauCeti.classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`), and
-  `TauCeti.classicalPrincipalSymbolLinearMap` is the principal symbol as a linear map from the
-  operators of order `m` to it, with kernel the operators of order `m - 1`
-  (`TauCeti.ker_classicalPrincipalSymbolLinearMap`).
-* `TauCeti.apply_smul_of_mem_homogeneousCotangentSymbols`: the homogeneity law
-  `q(x, t ξ) = t ^ m q(x, ξ)` of a real-valued member `q` of
-  `TauCeti.homogeneousCotangentSymbols m`, for `t > 0`.
-* `TauCeti.mul_inv_mem_homogeneousCotangentSymbols`, `TauCeti.inv_mem_homogeneousCotangentSymbols`:
-  the inverse of a smooth homogeneous function of degree `m` on the cotangent bundle, where it
-  vanishes at no nonzero covector, is smooth and homogeneous of degree `-m`; outside that set it
-  may be cut off by a smooth function of the base point.
-* `TauCeti.cpow_mem_homogeneousCotangentSymbols`: the real power `s ^ r`, `r ≠ 0`, of a smooth
-  homogeneous function of degree `m` with values in the slit plane `ℂ \ (-∞, 0]` at nonzero
-  covectors is smooth and homogeneous of degree `m * r`.
-* `TauCeti.mul_mem_homogeneousCotangentSymbols`: the product of smooth homogeneous functions of
-  degrees `m` and `m'` is smooth and homogeneous of degree `m + m'`.
-* `TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`: the readings of a function on
-  the cotangent bundle in two charts differ by the change of variables `(z, η) ↦ (τ z, (dτ_z⁻¹)† η)`
-  for the transition `τ`, which is smooth for charts of the smooth maximal atlas
-  (`TauCeti.chartCotangentSymbol_eventuallyEq_chartCotangentSymbol_trans`,
-  `TauCeti.contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv`), so smoothness in one chart
-  of the maximal atlas around each point suffices for membership in
-  `TauCeti.homogeneousCotangentSymbols`
-  (`TauCeti.mem_homogeneousCotangentSymbols_of_forall_exists`).
-* `TauCeti.continuousOn_chartCotangentSymbol_of_pos`: a smooth homogeneous function of positive
-  degree is continuous in every chart up to the zero covector.
-* `TauCeti.classicalPrincipalSymbol_complexifyLinearMap`: the principal symbol of the
-  complexification of a differential operator `D` of order at most `m` is `i ^ m` times its
-  geometric principal symbol (`TauCeti.smoothPrincipalSymbol`) at nonzero covectors, the
-  angular-frequency convention `σ(∂ⱼ) = i ξⱼ`. More generally, for a complex differential operator
-  `Q` of order at most `m`, `σ_m(Q)(x, df_x) = (i ^ m / m!) ([⋯[Q, f], …, f] 1)(x)` at every
-  nonzero differential of a real-valued function `f`
-  (`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`).
-* `TauCeti.classicalPrincipalSymbol_conj`: naturality under diffeomorphisms. Transporting `P`
-  along a diffeomorphism `Φ : N → M` pulls its principal symbol back by the cotangent map,
-  `σ_m(Φ^* P)(y, η ∘ dΦ_y) = σ_m(P)(Φ y, η)`.
+* {forward_lean}`TauCeti.classicalPrincipalSymbol m P x ξ`: the principal symbol of order $`m`
+  of $`P` at a covector $`\xi \in T^*_x M`, a complex number.
+* {forward}`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`: the principal symbol of the
+  symbol of every chart compression of $`P` is read from $`\sigma_m(P)`, at the covector
+  $`\langle \eta, \cdot \rangle \circ de_x`.
+* {forward}`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`: the same statement
+  read at a given covector $`\xi`, whose chart frequency is the vector dual to
+  $`\xi \circ (de_x)^{-1}`.
+* {forward}`TauCeti.classicalPrincipalSymbol_smul_covector` and
+  {forward}`TauCeti.classicalPrincipalSymbol_zero_covector`: $`\sigma_m(P)(x, \cdot)` is positively
+  homogeneous of degree $`m` and vanishes at the zero covector.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_zero_of_subsingleton`: in dimension zero every
+  principal symbol vanishes.
+* {forward}`TauCeti.classicalPrincipalSymbol_add`, {forward}`TauCeti.classicalPrincipalSymbol_smul`:
+  the principal symbol is linear in the operator.
+* {forward}`TauCeti.classicalPrincipalSymbol_neg`, {forward}`TauCeti.classicalPrincipalSymbol_sub`:
+  the principal symbol commutes with negation and subtraction of operators.
+* {forward}`TauCeti.classicalPrincipalSymbol_id`: the principal symbol of order $`0` of the identity
+  is $`1` at nonzero covectors.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_zero_of_mem_sub_one`: an operator of order $`m - 1`
+  has principal symbol $`0` in order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_add_of_mem_sub_one`: adding an operator of order
+  $`m - 1` does not change the principal symbol of order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_smul_of_ne_zero`: multiplying by a nonzero constant
+  $`c` multiplies the principal symbol by $`c`, even when $`P` is not of order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_zero_iff`: conversely, the principal symbol of an
+  operator of order $`m` vanishes exactly when it has order $`m - 1`; so two operators with the same
+  principal symbol differ by an operator of order $`m - 1`
+  ({forward}`TauCeti.sub_mem_classicalPseudodifferentialOperators_of_classicalPrincipalSymbol_eq`).
+* {forward}`TauCeti.classicalPrincipalSymbol_mulLeft_comp`: multiplying an operator on the left by a
+  smooth function $`g` multiplies its principal symbol at $`x` by $`g(x)`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_of_eventually_apply_eq`: the principal symbol at
+  $`x` only depends on the operator near $`x`; so the principal symbol of a locally finite sum of
+  operators is the sum of their principal symbols
+  ({forward}`TauCeti.classicalPrincipalSymbol_locallyFiniteSum`).
+* {forward}`TauCeti.chartClassicalPrincipalSymbol` applied to $`m`, $`P` and $`e`: the principal
+  symbol read in a chart $`e`, as a function of a position and a frequency in $`\mathbb{R}^n`; near
+  each point of the chart target it is the principal symbol of the chart symbols of $`P`
+  ({forward}`TauCeti.eventuallyEq_chartClassicalPrincipalSymbol`), and so are its derivatives
+  ({forward}`TauCeti.fderiv_chartClassicalPrincipalSymbol`); it is smooth away from the zero
+  frequency ({forward}`TauCeti.contDiffOn_chartClassicalPrincipalSymbol`).
+* {forward_lean}`TauCeti.homogeneousCotangentSymbols m`: the smooth positively homogeneous functions
+  of degree $`m` on the cotangent bundle, read in charts ({forward}`TauCeti.chartCotangentSymbol`).
+  Every principal symbol lies there
+  ({forward}`TauCeti.classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`), and
+  {forward}`TauCeti.classicalPrincipalSymbolLinearMap` is the principal symbol as a linear map from
+  the operators of order $`m` to it, with kernel the operators of order $`m - 1`
+  ({forward}`TauCeti.ker_classicalPrincipalSymbolLinearMap`).
+* {forward}`TauCeti.apply_smul_of_mem_homogeneousCotangentSymbols`: the homogeneity law
+  $`q(x, t \xi) = t^m q(x, \xi)` of a real-valued member $`q` of
+  {forward_lean}`TauCeti.homogeneousCotangentSymbols m`, for $`t > 0`.
+* {forward}`TauCeti.mul_inv_mem_homogeneousCotangentSymbols`,
+  {forward}`TauCeti.inv_mem_homogeneousCotangentSymbols`: the inverse of a smooth homogeneous
+  function of degree $`m` on the cotangent bundle, where it vanishes at no nonzero covector, is
+  smooth and homogeneous of degree $`-m`; outside that set it may be cut off by a smooth function of
+  the base point.
+* {forward}`TauCeti.cpow_mem_homogeneousCotangentSymbols`: the real power $`s^r`, $`r \ne 0`, of a
+  smooth homogeneous function of degree $`m` with values in the slit plane
+  $`\mathbb{C} \setminus (-\infty, 0]` at nonzero covectors is smooth and homogeneous of degree
+  $`m \cdot r`.
+* {forward}`TauCeti.mul_mem_homogeneousCotangentSymbols`: the product of smooth homogeneous
+  functions of degrees $`m` and $`m'` is smooth and homogeneous of degree $`m + m'`.
+* {forward}`TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`: the readings of a function
+  on the cotangent bundle in two charts differ by the change of variables
+  $`(z, \eta) \mapsto (\tau z, (d\tau_z^{-1})^\dagger \eta)` for the transition $`\tau`, which is
+  smooth for charts of the smooth maximal atlas
+  ({forward}`TauCeti.chartCotangentSymbol_eventuallyEq_chartCotangentSymbol_trans`,
+  {forward}`TauCeti.contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv`), so smoothness in one
+  chart of the maximal atlas around each point suffices for membership in
+  {forward}`TauCeti.homogeneousCotangentSymbols`
+  ({forward}`TauCeti.mem_homogeneousCotangentSymbols_of_forall_exists`).
+* {forward}`TauCeti.continuousOn_chartCotangentSymbol_of_pos`: a smooth homogeneous function of
+  positive degree is continuous in every chart up to the zero covector.
+* {forward}`TauCeti.classicalPrincipalSymbol_complexifyLinearMap`: the principal symbol of the
+  complexification of a differential operator $`D` of order at most $`m` is $`i^m` times its
+  geometric principal symbol ({name}`TauCeti.smoothPrincipalSymbol`) at nonzero covectors, the
+  angular-frequency convention $`\sigma(\partial_j) = i \xi_j`. More generally, for a complex
+  differential operator $`Q` of order at most $`m`,
+  $`\sigma_m(Q)(x, df_x) = (i^m / m!) ([\cdots[Q, f], \ldots, f] 1)(x)` at every nonzero
+  differential of a real-valued function $`f`
+  ({forward}`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`).
+* {forward}`TauCeti.classicalPrincipalSymbol_conj`: naturality under diffeomorphisms. Transporting
+  $`P` along a diffeomorphism $`\Phi : N \to M` pulls its principal symbol back by the cotangent
+  map, $`\sigma_m(\Phi^* P)(y, \eta \circ d\Phi_y) = \sigma_m(P)(\Phi y, \eta)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.17
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.17
   and the discussion after Definition 18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -142,7 +156,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Chart symbols -/
 
-/-- `a` is the symbol of the chart compression of `P` by `φ` and `ψ` in the chart `e`. -/
+/-- {lean}`a` is the symbol of the chart compression of {lean}`P` by {lean}`φ` and {lean}`ψ` in the
+chart {lean}`e`. -/
 private def IsChartSymbol
     (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -153,7 +168,8 @@ private def IsChartSymbol
     quantizeSchwartzValue a.toSymbol.coefficient u x =
       e.complexChartCompression he φ ψ P (ContMDiffMap.ofContDiff u (u.smooth ⊤)) x
 
-/-- A choice of the symbol of the chart compression of `P` by `φ` and `ψ` in the chart `e`. -/
+/-- A choice of the symbol of the chart compression of {lean}`P` by {lean}`φ` and {lean}`ψ` in the
+chart {lean}`e`. -/
 private def chartSymbol (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -177,10 +193,11 @@ private theorem IsChartSymbol.eq {e : OpenPartialHomeomorph M (CoordinateSpace n
 
 /-! ### Changes of chart -/
 
-/-- Pulling back through two overlapping charts. Let `κ = e₂ ∘ e₁⁻¹` be the transition, `ψ₁` a
-cutoff supported in its source and `ψ₂` a cutoff equal to `1` on the image of the support of `ψ₁`.
-If `v = (ψ₁ u) ∘ κ⁻¹` on the target of `κ` and `0` off it, then pulling back `v` through `e₂` by
-`ψ₂` gives the same function on `M` as pulling back `u` through `e₁` by `ψ₁`. -/
+/-- Pulling back through two overlapping charts. Let $`\kappa = e_2 \circ e_1^{-1}` be the
+transition, {lean}`ψ₁` a cutoff supported in its source and {lean}`ψ₂` a cutoff equal to $`1` on the
+image of the support of {lean}`ψ₁`. If $`v = (\psi_1 u) \circ \kappa^{-1}` on the target of
+$`\kappa` and $`0` off it, then pulling back {lean}`v` through {lean}`e₂` by {lean}`ψ₂` gives the
+same function on {lean}`M` as pulling back {lean}`u` through {lean}`e₁` by {lean}`ψ₁`. -/
 private theorem complexCutoffPullback_eq_of_transition
     {e₁ e₂ : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -219,10 +236,11 @@ private theorem complexCutoffPullback_eq_of_transition
   · simp [OpenPartialHomeomorph.complexCutoffPullback_apply_of_notMem he₂ _ _ hp₂,
       OpenPartialHomeomorph.complexCutoffPullback_apply_of_notMem he₁ _ _ hp₁]
 
-/-- **Changes of chart for chart symbols.** Let `a₁` and `a₂` be the symbols of the chart
-compressions of `P` in the charts `e₁` and `e₂`. If the cutoffs `φ₁`, `ψ₁` are supported in the
-source of the transition `κ = e₂ ∘ e₁⁻¹`, and `φ₂`, `ψ₂` equal `1` on the images of their
-supports, then `σ(a₁)(y, η) = φ₁(y) ψ₁(y) σ(a₂)(κ y, (Dκ(y)*)⁻¹ η)`. -/
+/-- *Changes of chart for chart symbols.* Let {lean}`a₁` and {lean}`a₂` be the symbols of the chart
+compressions of {lean}`P` in the charts {lean}`e₁` and {lean}`e₂`. If the cutoffs {lean}`φ₁`,
+{lean}`ψ₁` are supported in the source of the transition $`\kappa = e_2 \circ e_1^{-1}`, and
+{lean}`φ₂`, {lean}`ψ₂` equal $`1` on the images of their supports, then
+$`\sigma(a_1)(y, \eta) = \varphi_1(y) \psi_1(y) \sigma(a_2)(\kappa y, (D\kappa(y)^*)^{-1} \eta)`. -/
 private theorem coefficient_principal_eq_of_isChartSymbol
     {e₁ e₂ : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -262,9 +280,10 @@ private theorem coefficient_principal_eq_of_isChartSymbol
   simp only [κ, OpenPartialHomeomorph.coe_trans, Function.comp_apply, e₂.left_inv hxs,
     hφ₂ x (subset_tsupport _ hx), one_smul]
 
-/-- **Changes of cutoffs for chart symbols.** In a fixed chart `e`, if the cutoffs `φ'`, `ψ'`
-equal `1` on the supports of `φ`, `ψ`, then the principal symbols of the symbols of the chart
-compressions are related by `σ(a)(y, η) = φ(y) ψ(y) σ(a')(y, η)`. -/
+/-- *Changes of cutoffs for chart symbols.* In a fixed chart {lean}`e`, if the cutoffs {lean}`φ'`,
+{lean}`ψ'` equal $`1` on the supports of {lean}`φ`, {lean}`ψ`, then the principal symbols of the
+symbols of the chart compressions are related by
+$`\sigma(a)(y, \eta) = \varphi(y) \psi(y) \sigma(a')(y, \eta)`. -/
 private theorem coefficient_principal_eq_smul_of_isChartSymbol
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -285,7 +304,7 @@ private theorem coefficient_principal_eq_smul_of_isChartSymbol
     adjoint_ringInverse_fderiv_comp_symm_eq_one hy, one_apply_eq_self] at h
 
 omit [T2Space M] in
-/-- A cutoff in the preferred chart at `x`, equal to `1` near the image of `x`. -/
+/-- A cutoff in the preferred chart at {lean}`x`, equal to $`1` near the image of {lean}`x`. -/
 private theorem exists_cutoff_chartAt (x : M) :
     ∃ χ : 𝓓(⟨(chartAt (CoordinateSpace n) x).target,
       (chartAt (CoordinateSpace n) x).open_target⟩, ℝ),
@@ -295,10 +314,10 @@ private theorem exists_cutoff_chartAt (x : M) :
 /-! ### Smooth homogeneous functions on the cotangent bundle -/
 
 omit [T2Space M] in
-/-- **A function on the cotangent bundle read in a chart.** A function `s(x, ξ)` of a point
-`x ∈ M` and a covector `ξ ∈ T*ₓM`, read in a chart `e` as a function of a position `y` and a
-frequency `η` in `ℝⁿ`: its value at `(y, η)` is `s` at the point `e⁻¹ y` and the covector
-`⟪η, ·⟫ ∘ de_{e⁻¹ y}`. -/
+/-- *A function on the cotangent bundle read in a chart.* A function $`s(x, \xi)` of a point
+$`x \in M` and a covector $`\xi \in T^*_x M`, read in a chart {lean}`e` as a function of a position
+$`y` and a frequency $`\eta` in $`\mathbb{R}^n`: its value at $`(y, \eta)` is {lean}`s` at the point
+$`e^{-1} y` and the covector $`\langle \eta, \cdot \rangle \circ de_{e^{-1} y}`. -/
 def chartCotangentSymbol (s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ)
     (e : OpenPartialHomeomorph M (CoordinateSpace n)) (z : CoordinateSpace n × CoordinateSpace n) :
     ℂ :=
@@ -314,12 +333,14 @@ theorem chartCotangentSymbol_apply
 
 omit [T2Space M] in
 variable (n M) in
-/-- The **smooth positively homogeneous functions of degree `m` on the cotangent bundle** of `M`,
-where the principal symbols of order `m` live: the functions `s(x, ξ)` of a point `x ∈ M` and a
-covector `ξ ∈ T*ₓM` that vanish at the zero covector, satisfy `s(x, t ξ) = t ^ m s(x, ξ)` for
-`t > 0`, and are smooth away from the zero section, in the sense that in every chart `e` of the
-maximal smooth atlas the function `(y, η) ↦ s(e⁻¹ y, ⟪η, ·⟫ ∘ de)`
-(`TauCeti.chartCotangentSymbol`) is smooth on the chart target times the nonzero frequencies. -/
+/-- The *smooth positively homogeneous functions of degree {lean}`m` on the cotangent bundle* of
+{lean}`M`, where the principal symbols of order {lean}`m` live: the functions $`s(x, \xi)` of a
+point $`x \in M` and a covector $`\xi \in T^*_x M` that vanish at the zero covector, satisfy
+$`s(x, t \xi) = t^m s(x, \xi)` for $`t > 0`, and are smooth away from the zero section, in the sense
+that in every chart $`e` of the maximal smooth atlas the function
+$`(y, \eta) \mapsto s(e^{-1} y, \langle \eta, \cdot \rangle \circ de)`
+({name}`TauCeti.chartCotangentSymbol`) is smooth on the chart target times the nonzero frequencies.
+-/
 def homogeneousCotangentSymbols (m : ℝ) :
     Submodule ℂ ((x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ) where
   carrier := {s | (∀ x, s x 0 = 0) ∧ (∀ x ξ (t : ℝ), 0 < t → s x (t • ξ) = (t ^ m : ℝ) * s x ξ) ∧
@@ -343,8 +364,9 @@ theorem mem_homogeneousCotangentSymbols_iff
   Iff.rfl
 
 omit [T2Space M] in
-/-- A real-valued homogeneous function `q` of degree `m`, as a member of
-`TauCeti.homogeneousCotangentSymbols`, satisfies `q(x, t ξ) = t ^ m q(x, ξ)` for `t > 0`. -/
+/-- A real-valued homogeneous function {lean}`q` of degree {lean}`m`, as a member of
+{name}`TauCeti.homogeneousCotangentSymbols`, satisfies $`q(x, t \xi) = t^m q(x, \xi)` for $`t > 0`.
+-/
 theorem apply_smul_of_mem_homogeneousCotangentSymbols
     {q : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℝ}
     (hq : (fun x ξ ↦ (q x ξ : ℂ)) ∈ homogeneousCotangentSymbols n M m) (x : M)
@@ -354,11 +376,12 @@ theorem apply_smul_of_mem_homogeneousCotangentSymbols
     (Complex.ofReal_mul _ _).symm)
 
 omit [T2Space M] in
-/-- **The cut-off inverse of a homogeneous symbol.** Let `s` be a smooth positively homogeneous
-function of degree `m` on the cotangent bundle and `σ` a smooth real function on `M` such that `s`
-vanishes at no nonzero covector over the support of `σ`. Then `(x, ξ) ↦ σ(x) s(x, ξ)⁻¹` is a smooth
-positively homogeneous function of degree `-m`. Off the support of `σ` the inverse of `s` need not
-be smooth, but there it is multiplied by `0`. -/
+/-- *The cut-off inverse of a homogeneous symbol.* Let {lean}`s` be a smooth positively homogeneous
+function of degree {lean}`m` on the cotangent bundle and {lean}`σ` a smooth real function on
+{lean}`M` such that {lean}`s` vanishes at no nonzero covector over the support of {lean}`σ`. Then
+$`(x, \xi) \mapsto \sigma(x) s(x, \xi)^{-1}` is a smooth positively homogeneous function of degree
+$`-m`. Off the support of {lean}`σ` the inverse of {lean}`s` need not be smooth, but there it is
+multiplied by $`0`. -/
 theorem mul_inv_mem_homogeneousCotangentSymbols
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) {σ : M → ℝ}
@@ -389,10 +412,10 @@ theorem mul_inv_mem_homogeneousCotangentSymbols
       (by simp [chartCotangentSymbol_apply, image_eq_zero_of_notMem_tsupport hpσ])
 
 omit [T2Space M] in
-/-- **The inverse of a nonvanishing homogeneous symbol.** If `s` is a smooth positively
-homogeneous function of degree `m` on the cotangent bundle that vanishes at no nonzero covector,
-then its pointwise inverse `(x, ξ) ↦ s(x, ξ)⁻¹`, which is `0` at the zero covector, is a smooth
-positively homogeneous function of degree `-m`. -/
+/-- *The inverse of a nonvanishing homogeneous symbol.* If {lean}`s` is a smooth positively
+homogeneous function of degree {lean}`m` on the cotangent bundle that vanishes at no nonzero
+covector, then its pointwise inverse $`(x, \xi) \mapsto s(x, \xi)^{-1}`, which is $`0` at the zero
+covector, is a smooth positively homogeneous function of degree $`-m`. -/
 theorem inv_mem_homogeneousCotangentSymbols
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) (hs0 : ∀ x ξ, ξ ≠ 0 → s x ξ ≠ 0) :
@@ -401,11 +424,11 @@ theorem inv_mem_homogeneousCotangentSymbols
     fun x _ ↦ hs0 x
 
 omit [T2Space M] in
-/-- **Real powers of a homogeneous symbol.** If `s` is a smooth positively homogeneous function of
-degree `m` on the cotangent bundle whose values at nonzero covectors lie in the slit plane
-`ℂ \ (-∞, 0]`, then for every real `r ≠ 0` its principal-branch power
-`(x, ξ) ↦ s(x, ξ) ^ r` is a smooth positively homogeneous function of degree `m * r`. For `r = 0`
-the power would be `1` at the zero covector, where these functions vanish. -/
+/-- *Real powers of a homogeneous symbol.* If {lean}`s` is a smooth positively homogeneous function
+of degree {lean}`m` on the cotangent bundle whose values at nonzero covectors lie in the slit plane
+$`\mathbb{C} \setminus (-\infty, 0]`, then for every real $`r \ne 0` its principal-branch power
+$`(x, \xi) \mapsto s(x, \xi)^r` is a smooth positively homogeneous function of degree $`m \cdot r`.
+For $`r = 0` the power would be $`1` at the zero covector, where these functions vanish. -/
 theorem cpow_mem_homogeneousCotangentSymbols
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m)
@@ -424,9 +447,9 @@ theorem cpow_mem_homogeneousCotangentSymbols
       ℝ).comp_contDiffWithinAt p (hsmooth e he p hp)
 
 omit [T2Space M] in
-/-- **Products of homogeneous symbols.** The pointwise product of smooth positively homogeneous
-functions of degrees `m` and `m'` on the cotangent bundle is a smooth positively homogeneous
-function of degree `m + m'`. -/
+/-- *Products of homogeneous symbols.* The pointwise product of smooth positively homogeneous
+functions of degrees {lean}`m` and {lean}`m'` on the cotangent bundle is a smooth positively
+homogeneous function of degree $`m + m'`. -/
 theorem mul_mem_homogeneousCotangentSymbols {m' : ℝ}
     {s s' : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) (hs' : s' ∈ homogeneousCotangentSymbols n M m') :
@@ -439,9 +462,10 @@ theorem mul_mem_homogeneousCotangentSymbols {m' : ℝ}
   ring
 
 omit [T2Space M] in
-/-- **Changing the chart in which a function on the cotangent bundle is read.** For charts `e`,
-`e'` of the `C¹` maximal atlas and `z` in the source of the transition `τ = e' ∘ e⁻¹`, the reading
-of `s` in `e` at `(z, η)` is its reading in `e'` at `(τ z, (dτ_z⁻¹)† η)`. -/
+/-- *Changing the chart in which a function on the cotangent bundle is read.* For charts {lean}`e`,
+{lean}`e'` of the $`C^1` maximal atlas and {lean}`z` in the source of the transition
+$`\tau = e' \circ e^{-1}`, the reading of {lean}`s` in {lean}`e` at $`(z, \eta)` is its reading in
+{lean}`e'` at $`(\tau z, (d\tau_z^{-1})^\dagger \eta)`. -/
 theorem chartCotangentSymbol_eq_chartCotangentSymbol_trans
     (s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ)
     {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -455,11 +479,12 @@ theorem chartCotangentSymbol_eq_chartCotangentSymbol_trans
     e'.left_inv hx, innerSL_adjoint_ringInverse_comp_mvfderiv he he' hz]
 
 omit [T2Space M] in
-/-- **Changing the chart near a point.** For charts `e`, `e'` of the `C¹` maximal atlas and `p`
-with `p.1` in the source of the transition `τ = e' ∘ e⁻¹`, near `p` the reading of `s` in `e` is
-its reading in `e'` after the change of variables `(z, η) ↦ (τ z, (dτ_z⁻¹)† η)`. For charts of
-the smooth maximal atlas this change of variables is smooth at `p`
-(`TauCeti.contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv`). -/
+/-- *Changing the chart near a point.* For charts {lean}`e`, {lean}`e'` of the $`C^1` maximal atlas
+and {lean}`p` with {lean}`p.1` in the source of the transition $`\tau = e' \circ e^{-1}`, near
+{lean}`p` the reading of {lean}`s` in {lean}`e` is its reading in {lean}`e'` after the change of
+variables $`(z, \eta) \mapsto (\tau z, (d\tau_z^{-1})^\dagger \eta)`. For charts of the smooth
+maximal atlas this change of variables is smooth at {lean}`p`
+({forward}`TauCeti.contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv`). -/
 theorem chartCotangentSymbol_eventuallyEq_chartCotangentSymbol_trans
     (s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ)
     {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -473,11 +498,12 @@ theorem chartCotangentSymbol_eventuallyEq_chartCotangentSymbol_trans
   exact chartCotangentSymbol_eq_chartCotangentSymbol_trans s he he' hq.1 q.2
 
 omit [T2Space M] in
-/-- **The change of variables between two chart readings is smooth.** For charts `e`, `e'` of the
-maximal atlas and `p` with `p.1` in the source of the transition `τ = e' ∘ e⁻¹`, the change of
-variables `(z, η) ↦ (τ z, (dτ_z⁻¹)† η)` relating the readings of a function on the cotangent bundle
-in `e` and `e'` (`TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`) is smooth at
-`p`. -/
+/-- *The change of variables between two chart readings is smooth.* For charts {lean}`e`, {lean}`e'`
+of the maximal atlas and {lean}`p` with {lean}`p.1` in the source of the transition
+$`\tau = e' \circ e^{-1}`, the change of variables
+$`(z, \eta) \mapsto (\tau z, (d\tau_z^{-1})^\dagger \eta)` relating the readings of a function on
+the cotangent bundle in {lean}`e` and {lean}`e'`
+({name}`TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`) is smooth at {lean}`p`. -/
 theorem contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv
     {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -490,10 +516,11 @@ theorem contDiffAt_symm_trans_prodMk_adjoint_ringInverse_fderiv
       contDiffAt_fst).clm_apply contDiffAt_snd)
 
 omit [T2Space M] in
-/-- **Smoothness in one chart around each point suffices.** A function `s` on the cotangent bundle
-which vanishes at the zero covectors and is positively homogeneous of degree `m` is a smooth
-positively homogeneous function of degree `m` as soon as every point lies in the source of a chart
-of the maximal atlas in which the reading of `s` is smooth at the nonzero frequencies. -/
+/-- *Smoothness in one chart around each point suffices.* A function {lean}`s` on the cotangent
+bundle which vanishes at the zero covectors and is positively homogeneous of degree {lean}`m` is a
+smooth positively homogeneous function of degree {lean}`m` as soon as every point lies in the source
+of a chart of the maximal atlas in which the reading of {lean}`s` is smooth at the nonzero
+frequencies. -/
 theorem mem_homogeneousCotangentSymbols_of_forall_exists
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (h0 : ∀ x, s x 0 = 0) (hhom : ∀ x ξ (t : ℝ), 0 < t → s x (t • ξ) = (t ^ m : ℝ) * s x ξ)
@@ -525,10 +552,10 @@ theorem mem_homogeneousCotangentSymbols_of_forall_exists
     hΦ).congr_of_eventuallyEq hev).contDiffWithinAt
 
 omit [T2Space M] in
-/-- **Continuity up to the zero covector.** A smooth positively homogeneous function `s` of
-positive degree on the cotangent bundle is continuous in every chart of the maximal atlas,
-including at the zero covectors: near a point of the zero section, `|s(z, η)| ≤ C ‖η‖ ^ k` for a
-bound `C` of `s` on the unit frequencies. -/
+/-- *Continuity up to the zero covector.* A smooth positively homogeneous function {lean}`s` of
+positive degree on the cotangent bundle is continuous in every chart of the maximal atlas, including
+at the zero covectors: near a point of the zero section, $`|s(z, \eta)| \le C \|\eta\|^k` for a
+bound $`C` of {lean}`s` on the unit frequencies. -/
 theorem continuousOn_chartCotangentSymbol_of_pos {k : ℝ} (hk : 0 < k)
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M k) {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -583,14 +610,16 @@ theorem continuousOn_chartCotangentSymbol_of_pos {k : ℝ} (hk : 0 < k)
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
-/-- The chart symbol of `P` that defines `σ_m(P)(x, ·)`: the symbol of the chart compression of
-`P` in the preferred chart at `x`, with the chosen cutoff equal to `1` near the image of `x`. -/
+/-- The chart symbol of {lean}`P` that defines $`\sigma_m(P)(x, \cdot)`: the symbol of the chart
+compression of {lean}`P` in the preferred chart at {lean}`x`, with the chosen cutoff equal to $`1`
+near the image of {lean}`x`. -/
 private def preferredChartSymbol (hP : P ∈ classicalPseudodifferentialOperators m) (x : M) :
     ClassicalSymbol n ℂ ℂ m :=
   chartSymbol hP (IsManifold.chart_mem_maximalAtlas x) (exists_cutoff_chartAt x).choose
     (exists_cutoff_chartAt x).choose
 
-/-- `preferredChartSymbol hP x` is the symbol of its chart compression. -/
+/-- {name}`preferredChartSymbol` applied to {lean}`hP` and {lean}`x` is the symbol of its chart
+compression. -/
 private theorem isChartSymbol_preferredChartSymbol
     (hP : P ∈ classicalPseudodifferentialOperators m) (x : M) :
     IsChartSymbol P (IsManifold.chart_mem_maximalAtlas x) (exists_cutoff_chartAt x).choose
@@ -598,11 +627,12 @@ private theorem isChartSymbol_preferredChartSymbol
   isChartSymbol_chartSymbol hP _ _ _
 
 variable (m P) in
-/-- **The principal symbol** of order `m` of a classical pseudodifferential operator `P` of order
-`m` on `M`, at a covector `ξ ∈ T*ₓM`. In every chart `e` the principal symbol of the symbol of
-the chart compression of `P` by cutoffs `φ`, `ψ` is `φ(e x) ψ(e x) σ_m(P)(x, ξ)` at the frequency
-dual to `ξ ∘ (de_x)⁻¹` (`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`). It
-is `0` when `P` is not a classical pseudodifferential operator of order `m`. -/
+/-- *The principal symbol* of order {lean}`m` of a classical pseudodifferential operator {lean}`P`
+of order {lean}`m` on {lean}`M`, at a covector $`\xi \in T^*_x M`. In every chart $`e` the principal
+symbol of the symbol of the chart compression of {lean}`P` by cutoffs $`\varphi`, $`\psi` is
+$`\varphi(e x) \psi(e x) \sigma_m(P)(x, \xi)` at the frequency dual to $`\xi \circ (de_x)^{-1}`
+({forward}`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`). It is $`0` when
+{lean}`P` is not a classical pseudodifferential operator of order {lean}`m`. -/
 def classicalPrincipalSymbol (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) : ℂ :=
   open Classical in
   if hP : P ∈ classicalPseudodifferentialOperators m then
@@ -612,17 +642,20 @@ def classicalPrincipalSymbol (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpac
             (chartAt (CoordinateSpace n) x) x).inverse)) 1
   else 0
 
-/-- The principal symbol of order `m` of an operator that is not a classical pseudodifferential
-operator of order `m` is `0`, by convention. -/
+/-- The principal symbol of order {lean}`m` of an operator that is not a classical
+pseudodifferential operator of order {lean}`m` is $`0`, by convention. -/
 theorem classicalPrincipalSymbol_of_notMem (hP : P ∉ classicalPseudodifferentialOperators m)
     (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m P x ξ = 0 := by
   simp [classicalPrincipalSymbol, hP]
 
-/-- **The principal symbol in a chart.** Let `P` be a classical pseudodifferential operator of
-order `m` on `M`, and `a` the symbol of its chart compression `u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` in a
-chart `e`. At every point `x` of the chart source and every frequency `η`, the principal symbol of
-`a` is `φ(e x) ψ(e x)` times the principal symbol of `P` at the covector `⟪η, ·⟫ ∘ de_x`. -/
+/-- *The principal symbol in a chart.* Let {lean}`P` be a classical pseudodifferential operator of
+order {lean}`m` on {lean}`M`, and {lean}`a` the symbol of its chart compression
+$`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` in a chart {lean}`e`. At every point
+{lean}`x` of the chart source and every frequency {lean}`η`, the principal symbol of {lean}`a` is
+$`\varphi(e x) \psi(e x)` times the principal symbol of {lean}`P` at the covector
+$`\langle \eta, \cdot \rangle \circ de_x`.
+-/
 theorem coefficient_principal_eq_classicalPrincipalSymbol
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -681,10 +714,10 @@ theorem coefficient_principal_eq_classicalPrincipalSymbol
   -- `e₂` and `χ` and once through the preferred chart and its chosen cutoff that they abbreviate.
   rfl
 
-/-- **The principal symbol in a chart, at a covector.** Let `a` be the symbol of the chart
-compression of `P` by `φ` and `ψ` in a chart `e`. At a point `x` of the chart source and a covector
-`ξ ∈ T*ₓM`, the principal symbol of `a` at the frequency dual to `ξ ∘ (de_x)⁻¹` is
-`φ(e x) ψ(e x) σ_m(P)(x, ξ)`. -/
+/-- *The principal symbol in a chart, at a covector.* Let {lean}`a` be the symbol of the chart
+compression of {lean}`P` by {lean}`φ` and {lean}`ψ` in a chart {lean}`e`. At a point {lean}`x` of
+the chart source and a covector $`\xi \in T^*_x M`, the principal symbol of {lean}`a` at the
+frequency dual to $`\xi \circ (de_x)^{-1}` is $`\varphi(e x) \psi(e x) \sigma_m(P)(x, \xi)`. -/
 theorem coefficient_principal_apply_eq_classicalPrincipalSymbol
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -721,8 +754,8 @@ theorem classicalPrincipalSymbol_eq_zero_of_subsingleton [Subsingleton (Coordina
   rw [show ξ = 0 from ContinuousLinearMap.ext fun v ↦ by simp [Subsingleton.elim v 0]]
   exact classicalPrincipalSymbol_zero_covector x
 
-/-- **Homogeneity.** The principal symbol of order `m` is positively homogeneous of degree `m` in
-the covector: `σ_m(P)(x, t ξ) = t ^ m σ_m(P)(x, ξ)` for `t > 0`. -/
+/-- *Homogeneity.* The principal symbol of order {lean}`m` is positively homogeneous of degree
+{lean}`m` in the covector: $`\sigma_m(P)(x, t \xi) = t^m \sigma_m(P)(x, \xi)` for $`t > 0`. -/
 theorem classicalPrincipalSymbol_smul_covector (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) {t : ℝ} (ht : 0 < t) :
     classicalPrincipalSymbol m P x (t • ξ) = (t ^ m : ℝ) * classicalPrincipalSymbol m P x ξ := by
@@ -735,8 +768,8 @@ theorem classicalPrincipalSymbol_smul_covector (x : M)
 
 /-! ### Linearity and order -/
 
-/-- In the preferred chart at `x`, with a cutoff equal to `1` near the image of `x`, the principal
-symbol of every chart symbol of `P` is `σ_m(P)` at `x`. -/
+/-- In the preferred chart at {lean}`x`, with a cutoff equal to $`1` near the image of {lean}`x`,
+the principal symbol of every chart symbol of {lean}`P` is $`\sigma_m(P)` at {lean}`x`. -/
 private theorem classicalPrincipalSymbol_eq_coefficient_principal
     (hP : P ∈ classicalPseudodifferentialOperators m) (x : M) {a : ClassicalSymbol n ℂ ℂ m}
     (ha : IsChartSymbol P (IsManifold.chart_mem_maximalAtlas x)
@@ -765,7 +798,7 @@ theorem classicalPrincipalSymbol_add (hP : P ∈ classicalPseudodifferentialOper
     classicalPrincipalSymbol_eq_coefficient_principal hQ x hb]
   simp [ClassicalSymbol.principal_add]
 
-/-- The principal symbol is homogeneous in the operator: `σ_m(c P) = c σ_m(P)`. -/
+/-- The principal symbol is homogeneous in the operator: $`\sigma_m(c P) = c \sigma_m(P)`. -/
 theorem classicalPrincipalSymbol_smul (hP : P ∈ classicalPseudodifferentialOperators m) (c : ℂ)
     (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m (c • P) x ξ = c * classicalPrincipalSymbol m P x ξ := by
@@ -776,7 +809,7 @@ theorem classicalPrincipalSymbol_smul (hP : P ∈ classicalPseudodifferentialOpe
     classicalPrincipalSymbol_eq_coefficient_principal hP x ha]
   simp [ClassicalSymbol.principal_smul]
 
-/-- The principal symbol of the zero operator is `0`. -/
+/-- The principal symbol of the zero operator is $`0`. -/
 @[simp]
 theorem classicalPrincipalSymbol_zero (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -784,9 +817,9 @@ theorem classicalPrincipalSymbol_zero (x : M)
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) x ξ = 0 := by
   simpa using classicalPrincipalSymbol_smul (m := m) (zero_mem _) 0 x ξ
 
-/-- **The principal symbol of the identity** is `1` at every nonzero covector. In the preferred
-chart at `x`, the compression of the identity by a cutoff `χ` is multiplication by `χ²`, whose
-principal symbol is `χ²` at nonzero frequencies. -/
+/-- *The principal symbol of the identity* is $`1` at every nonzero covector. In the preferred chart
+at {lean}`x`, the compression of the identity by a cutoff $`\chi` is multiplication by $`\chi^2`,
+whose principal symbol is $`\chi^2` at nonzero frequencies. -/
 @[simp]
 theorem classicalPrincipalSymbol_id (x : M) {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ}
     (hξ : ξ ≠ 0) :
@@ -805,9 +838,9 @@ theorem classicalPrincipalSymbol_id (x : M) {ξ : TangentSpace 𝓘(ℝ, Coordin
     (IsManifold.maximalAtlas_subset_of_le (by simp) he) hx hξ), hχ] at h
   simpa using h.symm
 
-/-- **Operators of lower order.** A classical pseudodifferential operator of order `m - 1` has
-principal symbol `0` in order `m`: its chart symbols, read in order `m`, have no term of order
-`m`. -/
+/-- *Operators of lower order.* A classical pseudodifferential operator of order $`m - 1` has
+principal symbol $`0` in order {lean}`m`: its chart symbols, read in order {lean}`m`, have no term
+of order {lean}`m`. -/
 theorem classicalPrincipalSymbol_eq_zero_of_mem_sub_one
     (hP : P ∈ classicalPseudodifferentialOperators (m - 1)) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -821,7 +854,7 @@ theorem classicalPrincipalSymbol_eq_zero_of_mem_sub_one
     ClassicalSymbol.principal_inclusion_succ]
   simp
 
-/-- The principal symbol of `-P` is minus that of `P`. -/
+/-- The principal symbol of $`-P` is minus that of {lean}`P`. -/
 theorem classicalPrincipalSymbol_neg (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m (-P) x ξ = -classicalPrincipalSymbol m P x ξ := by
   by_cases hP : P ∈ classicalPseudodifferentialOperators m
@@ -829,7 +862,7 @@ theorem classicalPrincipalSymbol_neg (x : M) (ξ : TangentSpace 𝓘(ℝ, Coordi
   · rw [classicalPrincipalSymbol_of_notMem hP,
       classicalPrincipalSymbol_of_notMem (by rwa [neg_mem_iff]), neg_zero]
 
-/-- The principal symbol of `P - Q` is the difference of those of `P` and `Q`. -/
+/-- The principal symbol of $`P - Q` is the difference of those of {lean}`P` and {lean}`Q`. -/
 theorem classicalPrincipalSymbol_sub (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -838,8 +871,8 @@ theorem classicalPrincipalSymbol_sub (hP : P ∈ classicalPseudodifferentialOper
   rw [sub_eq_add_neg, classicalPrincipalSymbol_add hP (neg_mem hQ), classicalPrincipalSymbol_neg,
     ← sub_eq_add_neg]
 
-/-- **Lower order perturbations.** Adding an operator of order `m - 1` does not change the
-principal symbol of order `m`, whether or not `P` has order `m`. -/
+/-- *Lower order perturbations.* Adding an operator of order $`m - 1` does not change the
+principal symbol of order {lean}`m`, whether or not {lean}`P` has order {lean}`m`. -/
 theorem classicalPrincipalSymbol_add_of_mem_sub_one
     (hQ : Q ∈ classicalPseudodifferentialOperators (m - 1)) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -854,8 +887,8 @@ theorem classicalPrincipalSymbol_add_of_mem_sub_one
       simpa using sub_mem h hQ'
     rw [classicalPrincipalSymbol_of_notMem hP, classicalPrincipalSymbol_of_notMem hPQ]
 
-/-- The principal symbol of `c • P` for a nonzero constant `c` is `c` times that of `P`, whether or
-not `P` has order `m`. -/
+/-- The principal symbol of $`c \cdot P` for a nonzero constant {lean}`c` is {lean}`c` times that of
+{lean}`P`, whether or not {lean}`P` has order {lean}`m`. -/
 theorem classicalPrincipalSymbol_smul_of_ne_zero {c : ℂ} (hc : c ≠ 0) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m (c • P) x ξ = c * classicalPrincipalSymbol m P x ξ := by
@@ -866,9 +899,9 @@ theorem classicalPrincipalSymbol_smul_of_ne_zero {c : ℂ} (hc : c ≠ 0) (x : M
       simpa [smul_smul, inv_mul_cancel₀ hc] using Submodule.smul_mem _ c⁻¹ h
     rw [classicalPrincipalSymbol_of_notMem hP, classicalPrincipalSymbol_of_notMem hcP, mul_zero]
 
-/-- **The kernel of the principal symbol.** A classical pseudodifferential operator of order `m`
+/-- *The kernel of the principal symbol.* A classical pseudodifferential operator of order {lean}`m`
 has vanishing principal symbol exactly when it is a classical pseudodifferential operator of order
-`m - 1`. -/
+$`m - 1`. -/
 theorem classicalPrincipalSymbol_eq_zero_iff (hP : P ∈ classicalPseudodifferentialOperators m) :
     (∀ x ξ, classicalPrincipalSymbol m P x ξ = 0) ↔
       P ∈ classicalPseudodifferentialOperators (m - 1) := by
@@ -894,8 +927,8 @@ theorem classicalPrincipalSymbol_eq_zero_iff (hP : P ∈ classicalPseudodifferen
   exact ⟨b, fun u x ↦ by
     rw [← ha, ClassicalSymbol.toSymbol_inclusion, Symbol.coefficient_inclusion]⟩
 
-/-- Two classical pseudodifferential operators of order `m` with the same principal symbol differ
-by an operator of order `m - 1`. -/
+/-- Two classical pseudodifferential operators of order {lean}`m` with the same principal symbol
+differ by an operator of order $`m - 1`. -/
 theorem sub_mem_classicalPseudodifferentialOperators_of_classicalPrincipalSymbol_eq
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m)
@@ -904,8 +937,8 @@ theorem sub_mem_classicalPseudodifferentialOperators_of_classicalPrincipalSymbol
   (classicalPrincipalSymbol_eq_zero_iff (sub_mem hP hQ)).1 fun x ξ ↦ by
     rw [classicalPrincipalSymbol_sub hP hQ, h, sub_self]
 
-/-- The principal symbol of a finite sum of operators of order `m` is the sum of their principal
-symbols. -/
+/-- The principal symbol of a finite sum of operators of order {lean}`m` is the sum of their
+principal symbols. -/
 theorem classicalPrincipalSymbol_sum {ι : Type*} (s : Finset ι)
     {P : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -922,8 +955,8 @@ theorem classicalPrincipalSymbol_sum {ι : Type*} (s : Finset ι)
         (Submodule.sum_mem _ fun j hj ↦ hP j (Finset.mem_insert_of_mem hj)),
       ih fun j hj ↦ hP j (Finset.mem_insert_of_mem hj)]
 
-/-- **Multiplication on the left.** For a complex-valued smooth function `g`, the principal symbol
-of `u ↦ g · P u` is `σ_m(g P)(x, ξ) = g(x) σ_m(P)(x, ξ)`. -/
+/-- *Multiplication on the left.* For a complex-valued smooth function {lean}`g`, the principal
+symbol of $`u \mapsto g \cdot P u` is $`\sigma_m(g P)(x, \xi) = g(x) \sigma_m(P)(x, \xi)`. -/
 theorem classicalPrincipalSymbol_mulLeft_comp (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -960,8 +993,9 @@ theorem classicalPrincipalSymbol_mulLeft_comp (hP : P ∈ classicalPseudodiffere
 
 /-! ### Locality -/
 
-/-- **Locality of the principal symbol.** Two classical pseudodifferential operators of order `m`
-whose outputs agree near `x`, for every input, have the same principal symbol at `x`. -/
+/-- *Locality of the principal symbol.* Two classical pseudodifferential operators of order
+{lean}`m` whose outputs agree near {lean}`x`, for every input, have the same principal symbol at
+{lean}`x`. -/
 theorem classicalPrincipalSymbol_eq_of_eventually_apply_eq
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hQ : Q ∈ classicalPseudodifferentialOperators m) {x : M}
@@ -1003,11 +1037,13 @@ variable {ι : Type*}
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
   {hP : ∀ f, LocallyFinite fun i ↦ Function.support (P i f)} {S : ι → Set M}
 
-/-- **The principal symbol of a locally finite sum.** Let `Pᵢ` be classical pseudodifferential
-operators of order `m` whose outputs are supported in the sets `Sᵢ` of a locally finite family. If
-their locally finite sum `f ↦ ∑ᵢ Pᵢ f` is a classical pseudodifferential operator of order `m`, as
-`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators` provides, its principal symbol
-is the (locally finite) sum of the principal symbols of the `Pᵢ`. -/
+/-- *The principal symbol of a locally finite sum.* Let $`P_i` be classical pseudodifferential
+operators of order {lean}`m` whose outputs are supported in the sets $`S_i` of a locally finite
+family. If their locally finite sum $`f \mapsto \sum_i P_i f` is a classical pseudodifferential
+operator of order {lean}`m`, as
+{name}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators` provides, its principal
+symbol is the (locally finite) sum of the principal symbols of the $`P_i`.
+-/
 theorem classicalPrincipalSymbol_locallyFiniteSum (hS : LocallyFinite S)
     (hsupp : ∀ i f, tsupport (P i f) ⊆ S i)
     (hPm : ∀ i, P i ∈ classicalPseudodifferentialOperators m)
@@ -1039,15 +1075,17 @@ end LocallyFiniteSum
 
 /-! ### The principal symbol in a chart -/
 
-/-- **The principal symbol read in a chart.** The principal symbol `σ_m(P)` read in a chart `e`
-(`TauCeti.chartCotangentSymbol`), as a function of a position `y` and a frequency `η` in `ℝⁿ`: its
-value at `(y, η)` is `σ_m(P)` at the point `e⁻¹ y` and the covector `⟪η, ·⟫ ∘ de_{e⁻¹ y}`. When
-`e` is in the maximal smooth atlas, it is smooth on the chart target away from the zero frequency
-(`TauCeti.contDiffOn_chartClassicalPrincipalSymbol`), and when moreover `P` has order `m`, near
-every point of the chart target it is the principal symbol of the chart symbols of `P`
-(`TauCeti.eventuallyEq_chartClassicalPrincipalSymbol`). Its derivatives in the position and in the
-frequency enter the Poisson bracket of principal symbols
-(`TauCeti.chartClassicalPrincipalSymbol_lie`). -/
+/-- *The principal symbol read in a chart.* The principal symbol $`\sigma_m(P)` read in a chart
+{lean}`e` ({name}`TauCeti.chartCotangentSymbol`), as a function of a position $`y` and a frequency
+$`\eta` in $`\mathbb{R}^n`: its value at $`(y, \eta)` is $`\sigma_m(P)` at the point $`e^{-1} y` and
+the covector $`\langle \eta, \cdot \rangle \circ de_{e^{-1} y}`. When {lean}`e` is in the maximal
+smooth atlas, it is smooth on the chart target away from the zero frequency
+({forward}`TauCeti.contDiffOn_chartClassicalPrincipalSymbol`), and when moreover {lean}`P` has order
+{lean}`m`, near every point of the chart target it is the principal symbol of the chart symbols of
+{lean}`P` ({forward}`TauCeti.eventuallyEq_chartClassicalPrincipalSymbol`). Its derivatives in the
+position and in the frequency enter the Poisson bracket of principal symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Commutator")}`TauCeti.chartClassicalPrincipalSymbol_lie`).
+-/
 def chartClassicalPrincipalSymbol (m : ℝ)
     (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -1065,9 +1103,9 @@ theorem chartClassicalPrincipalSymbol_apply (e : OpenPartialHomeomorph M (Coordi
       ((innerSL ℝ z.2).comp (mvfderiv 𝓘(ℝ, CoordinateSpace n) e (e.symm z.1))) :=
   chartCotangentSymbol_apply _ e z
 
-/-- At the chart image `e x` of a point `x` of the chart source and the frequency of a covector
-`ξ ∈ T*ₓM`, the vector dual to `ξ ∘ (de_x)⁻¹`, the principal symbol read in the chart is
-`σ_m(P)(x, ξ)`. -/
+/-- At the chart image {lean}`e x` of a point {lean}`x` of the chart source and the frequency of a
+covector $`\xi \in T^*_x M`, the vector dual to $`\xi \circ (de_x)^{-1}`, the principal symbol read
+in the chart is $`\sigma_m(P)(x, \xi)`. -/
 theorem chartClassicalPrincipalSymbol_apply_toDual_symm
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) {x : M} (hx : x ∈ e.source)
@@ -1079,10 +1117,10 @@ theorem chartClassicalPrincipalSymbol_apply_toDual_symm
     innerSL_toDual_symm_comp_inverse_mvfderiv (IsManifold.maximalAtlas_subset_of_le (by simp) he)
       hx]
 
-/-- **Chart symbols near a point.** Let `a` be the symbol of the chart compression of `P` by
-cutoffs `φ` and `ψ` in a chart `e`, both equal to `1` near a point `y` of the chart target. For
-every frequency `η`, near `(y, η)` the principal symbol of `a`, read at `1`, is the principal symbol
-of `P` read in the chart. -/
+/-- *Chart symbols near a point.* Let {lean}`a` be the symbol of the chart compression of {lean}`P`
+by cutoffs {lean}`φ` and {lean}`ψ` in a chart {lean}`e`, both equal to $`1` near a point {lean}`y`
+of the chart target. For every frequency {lean}`η`, near $`(y, \eta)` the principal symbol of
+{lean}`a`, read at $`1`, is the principal symbol of {lean}`P` read in the chart. -/
 theorem eventuallyEq_chartClassicalPrincipalSymbol (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -1101,10 +1139,10 @@ theorem eventuallyEq_chartClassicalPrincipalSymbol (hP : P ∈ classicalPseudodi
   rw [e.right_inv hp.2, hp.1.1, hp.1.2] at h
   simp [h, chartClassicalPrincipalSymbol_apply]
 
-/-- **Derivatives of the principal symbol in a chart.** Let `a` be the symbol of the chart
-compression of `P` by cutoffs `φ` and `ψ` equal to `1` near a point `y` of the chart target. At
-`(y, η)` with `η ≠ 0`, the derivatives of the principal symbol of `P` read in the chart are those of
-the principal symbol of `a`, read at `1`. -/
+/-- *Derivatives of the principal symbol in a chart.* Let {lean}`a` be the symbol of the chart
+compression of {lean}`P` by cutoffs {lean}`φ` and {lean}`ψ` equal to $`1` near a point {lean}`y` of
+the chart target. At $`(y, \eta)` with $`\eta \ne 0`, the derivatives of the principal symbol of
+{lean}`P` read in the chart are those of the principal symbol of {lean}`a`, read at $`1`. -/
 theorem fderiv_chartClassicalPrincipalSymbol (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -1128,8 +1166,8 @@ theorem fderiv_chartClassicalPrincipalSymbol (hP : P ∈ classicalPseudodifferen
 
 /-! ### The principal symbol map -/
 
-/-- **The principal symbol is smooth.** The principal symbol of order `m` of every operator is a
-smooth positively homogeneous function of degree `m` on the cotangent bundle. -/
+/-- *The principal symbol is smooth.* The principal symbol of order {lean}`m` of every operator is a
+smooth positively homogeneous function of degree {lean}`m` on the cotangent bundle. -/
 theorem classicalPrincipalSymbol_mem_homogeneousCotangentSymbols :
     classicalPrincipalSymbol m P ∈ homogeneousCotangentSymbols n M m := by
   refine ⟨classicalPrincipalSymbol_zero_covector, fun x ξ t ht ↦
@@ -1151,17 +1189,19 @@ theorem classicalPrincipalSymbol_mem_homogeneousCotangentSymbols :
   exact ((((ContinuousLinearMap.apply ℂ ℂ (1 : ℂ)).restrictScalars ℝ).contDiff.comp_contDiffAt _
     (a.principal.contDiffAt_coefficient hη)).congr_of_eventuallyEq hev.symm).contDiffWithinAt
 
-/-- **The principal symbol in a chart is smooth.** In a chart `e` of the maximal smooth atlas, the
-principal symbol read in the chart is smooth on the chart target away from the zero frequency. -/
+/-- *The principal symbol in a chart is smooth.* In a chart {lean}`e` of the maximal smooth atlas,
+the principal symbol read in the chart is smooth on the chart target away from the zero frequency.
+-/
 theorem contDiffOn_chartClassicalPrincipalSymbol {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) :
     ContDiffOn ℝ ∞ (chartClassicalPrincipalSymbol m P e) (e.target ×ˢ {η | η ≠ 0}) :=
   classicalPrincipalSymbol_mem_homogeneousCotangentSymbols.2.2 e he
 
 variable (n M m) in
-/-- **The principal symbol map** `σ_m` from the classical pseudodifferential operators of order
-`m` on `M` to the smooth positively homogeneous functions of degree `m` on the cotangent bundle.
-Its kernel is the operators of order `m - 1` (`TauCeti.ker_classicalPrincipalSymbolLinearMap`). -/
+/-- *The principal symbol map* $`\sigma_m` from the classical pseudodifferential operators of order
+{lean}`m` on {lean}`M` to the smooth positively homogeneous functions of degree {lean}`m` on the
+cotangent bundle. Its kernel is the operators of order $`m - 1`
+({forward}`TauCeti.ker_classicalPrincipalSymbolLinearMap`). -/
 def classicalPrincipalSymbolLinearMap :
     classicalPseudodifferentialOperators (n := n) (M := M) m →ₗ[ℂ]
       homogeneousCotangentSymbols n M m where
@@ -1181,8 +1221,8 @@ theorem coe_classicalPrincipalSymbolLinearMap_apply
   (rfl)
 
 variable (n M m) in
-/-- **The kernel of the principal symbol map** is the classical pseudodifferential operators of
-order `m - 1`. -/
+/-- *The kernel of the principal symbol map* is the classical pseudodifferential operators of
+order $`m - 1`. -/
 theorem ker_classicalPrincipalSymbolLinearMap :
     LinearMap.ker (classicalPrincipalSymbolLinearMap n M m) =
       (classicalPseudodifferentialOperators (m - 1)).comap
@@ -1195,11 +1235,12 @@ theorem ker_classicalPrincipalSymbolLinearMap :
 
 /-! ### Differential operators -/
 
-/-- **The principal symbol of a differential operator.** Let `D` be a differential operator of
-order at most `m` on the real-valued smooth functions on `M`, in Grothendieck's sense. At every
-nonzero covector `ξ ∈ T*ₓM`, the principal symbol of order `m` of its complexification is
-`i ^ m σ(D)(ξ)`, where `σ(D)` is the geometric principal symbol of `D`
-(`TauCeti.smoothPrincipalSymbol`): this is the angular-frequency convention `σ(∂ⱼ) = i ξⱼ`. -/
+/-- *The principal symbol of a differential operator.* Let {lean}`D` be a differential operator of
+order at most {lean}`m` on the real-valued smooth functions on {lean}`M`, in Grothendieck's sense.
+At every nonzero covector $`\xi \in T^*_x M`, the principal symbol of order {lean}`m` of its
+complexification is $`i^m \sigma(D)(\xi)`, where $`\sigma(D)` is the geometric principal symbol of
+{lean}`D` ({name}`TauCeti.smoothPrincipalSymbol`): this is the angular-frequency convention
+$`\sigma(\partial_j) = i \xi_j`. -/
 theorem classicalPrincipalSymbol_complexifyLinearMap {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
@@ -1240,16 +1281,17 @@ theorem classicalPrincipalSymbol_complexifyLinearMap {m : ℕ}
   have h := congrArg (fun L : ℂ →L[ℂ] ℂ ↦ L 1) h₂
   simpa [hχ] using h
 
-/-- **The principal symbol of a complex differential operator.** Let `Q` be a complex-linear
-differential operator of order at most `m` on the complex-valued smooth functions on `M`, in
-Grothendieck's sense for commutators with multiplication by complex-valued smooth functions. At
-the differential `df_x` of a real-valued smooth function `f`, if it is nonzero, the principal
-symbol of order `m` of `Q` is
+/-- *The principal symbol of a complex differential operator.* Let {lean}`Q` be a complex-linear
+differential operator of order at most {lean}`m` on the complex-valued smooth functions on
+{lean}`M`, in Grothendieck's sense for commutators with multiplication by complex-valued smooth
+functions. At the differential $`df_x` of a real-valued smooth function {lean}`f`, if it is nonzero,
+the principal symbol of order {lean}`m` of {lean}`Q` is
 
-`σ_m(Q)(x, df_x) = (i ^ m / m!) ([⋯[Q, f], …, f] 1)(x)`,
+$`\sigma_m(Q)(x, df_x) = (i^m / m!) ([\cdots[Q, f], \ldots, f] 1)(x)`,
 
-with `m` copies of `f`. This extends `TauCeti.classicalPrincipalSymbol_complexifyLinearMap` from
-complexifications of real differential operators to all complex ones. -/
+with {lean}`m` copies of {lean}`f`. This extends
+{name}`TauCeti.classicalPrincipalSymbol_complexifyLinearMap` from complexifications of real
+differential operators to all complex ones. -/
 theorem classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators {m : ℕ}
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -1281,16 +1323,17 @@ section Diffeomorph
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace (CoordinateSpace n) N] [T2Space N]
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N]
 
-/-- **Naturality of the principal symbol under diffeomorphisms.** Transport an operator `P` on `M`
-to `N` along a diffeomorphism `Φ : N → M`, by conjugation `f ↦ (P (f ∘ Φ⁻¹)) ∘ Φ` with the
-pullback. Its principal symbol of order `m` at `y` on the pullback `η ∘ dΦ_y` of a covector `η` at
-`Φ y` is the principal symbol of `P` at `Φ y` on `η`:
+/-- *Naturality of the principal symbol under diffeomorphisms.* Transport an operator {lean}`P` on
+{lean}`M` to {lean}`N` along a diffeomorphism $`\Phi : N \to M`, by conjugation
+$`f \mapsto (P (f \circ \Phi^{-1})) \circ \Phi` with the pullback. Its principal symbol of order
+{lean}`m` at {lean}`y` on the pullback $`\eta \circ d\Phi_y` of a covector {lean}`η` at {lean}`Φ y`
+is the principal symbol of {lean}`P` at {lean}`Φ y` on {lean}`η`:
 
-`σ_m(Φ^* P)(y, η ∘ dΦ_y) = σ_m(P)(Φ y, η)`.
+$`\sigma_m(\Phi^* P)(y, \eta \circ d\Phi_y) = \sigma_m(P)(\Phi y, \eta)`.
 
-So the principal symbol transforms as a function on the cotangent bundle. When `P` is not a
-classical pseudodifferential operator of order `m`, neither is its transport, and both sides
-are `0`. -/
+So the principal symbol transforms as a function on the cotangent bundle. When {lean}`P` is not a
+classical pseudodifferential operator of order {lean}`m`, neither is its transport, and both sides
+are $`0`. -/
 theorem classicalPrincipalSymbol_conj
     (Φ : N ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M)
     (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]

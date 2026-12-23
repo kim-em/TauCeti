@@ -15,39 +15,44 @@ import TauCeti.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice decompositions of uniform symbols
 
-A symbol `a` of order `m` on `ℝⁿ` whose estimates hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`) need not vanish outside any compact set, so the constructions of the
-calculus that use the Fourier transforms of the position slices of a symbol, such as the
-composition symbol `TauCeti.Symbol.sharp` or the left symbol `TauCeti.Symbol.ofRight` of a right
-quantization, do not apply to it directly. Cutting `a` by the integer translates of a bump
-function gives pieces `aⱼ(x, ξ) = χ(x - j) a(x, ξ)`, `j ∈ ℤⁿ`, which vanish outside the balls of a
-fixed radius about the lattice points and whose estimates do not depend on `j`
-(`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). This file develops the two ends of this
-argument: such families of pieces, and sums of series of symbols.
+A symbol $`a` of order $`m` on $`\mathbb{R}^n` whose estimates hold uniformly in the position
+({name}`TauCeti.Symbol.IsUniform`) need not vanish outside any compact set, so the constructions of
+the calculus that use the Fourier transforms of the position slices of a symbol, such as the
+composition symbol {name}`TauCeti.Symbol.sharp` or the left symbol
+{name (scope := "TauCeti.Analysis.Pseudodifferential.RightQuantization")}`TauCeti.Symbol.ofRight` of
+a right quantization, do not apply to it directly. Cutting $`a` by the integer translates of a bump
+function gives pieces $`a_j(x, \xi) = \chi(x - j) a(x, \xi)`, $`j \in \mathbb{Z}^n`, which vanish
+outside the balls of a fixed radius about the lattice points and whose estimates do not depend on
+$`j` ({forward}`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). This file develops the two ends
+of this argument: such families of pieces, and sums of series of symbols.
 
-* `TauCeti.Symbol.IsBallFamily`: families of symbols supported in balls of a fixed radius, with
-  estimates independent of the member. They are stable under position and frequency derivatives
+* {forward}`TauCeti.Symbol.IsBallFamily`: families of symbols supported in balls of a fixed radius,
+  with estimates independent of the member. They are stable under position and frequency derivatives
   and under multiplication by a coordinate of the displacement from the centre, and the Fourier
   transforms of their position slices decay faster than every power, uniformly in the family
-  (`TauCeti.Symbol.IsBallFamily.exists_norm_fourier_le_rpow`).
-* `TauCeti.Symbol.exists_isUniform_hasSum_coefficient`: a series of symbols whose derivatives are
-  bounded by summable weights in the position sums to a symbol with uniform estimates, and
-  `TauCeti.Symbol.hasSum_quantizeSchwartzValue_of_hasSum_coefficient`: its quantization is the sum
-  of the quantizations.
+  ({forward}`TauCeti.Symbol.IsBallFamily.exists_norm_fourier_le_rpow`).
+* {forward}`TauCeti.Symbol.exists_isUniform_hasSum_coefficient`: a series of symbols whose
+  derivatives are bounded by summable weights in the position sums to a symbol with uniform
+  estimates, and {forward}`TauCeti.Symbol.hasSum_quantizeSchwartzValue_of_hasSum_coefficient`: its
+  quantization is the sum of the quantizations.
 
-For the pieces `aⱼ`, a construction applied to each piece typically decays away from the lattice
-point `j` like `(1 + ‖x - j‖²) ^ (-n)`, whose sum over `j ∈ ℤⁿ` is bounded; the two ends then
-assemble the pieces into a symbol with uniform estimates. This gives the composition of uniform
-symbols (`TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Basic`) and the left symbol of
-the right quantization of a uniform symbol (`TauCeti.Analysis.Pseudodifferential.Adjoint.Uniform`).
+For the pieces $`a_j`, a construction applied to each piece typically decays away from the lattice
+point $`j` like $`(1 + \|x - j\|^2)^{-n}`, whose sum over $`j \in \mathbb{Z}^n` is bounded; the two
+ends then assemble the pieces into a symbol with uniform estimates. This gives the composition of
+uniform symbols ({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Basic`)
+and the left symbol of the right quantization of a uniform symbol
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Adjoint.Uniform`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -71,9 +76,10 @@ section Series
 variable [CompleteSpace W] {ι : Type*} {μ : ℝ}
 
 omit [CompleteSpace W] in
-/-- If the mixed derivatives of symbols `aᵢ` are bounded by `C_{α,β} wᵢ(x) ⟨ξ⟩ ^ (μ - |β|)` with
-weights `wᵢ` bounded on each unit ball by a summable family, then near each point the Fréchet
-derivatives of every order of the `aᵢ` have summable bounds. -/
+/-- If the mixed derivatives of symbols $`a_i` are bounded by
+$`C_{\alpha,\beta} w_i(x) \langle\xi\rangle^{\mu - |\beta|}` with weights $`w_i` bounded on each
+unit ball by a summable family, then near each point the Fréchet derivatives of every order of the
+$`a_i` have summable bounds. -/
 private theorem exists_locally_summable_iteratedFDeriv (a : ι → Symbol n V W μ)
     (w : ι → CoordinateSpace n → ℝ) (hw0 : ∀ i x, 0 ≤ w i x)
     (hloc : ∀ x, ∃ v : ι → ℝ, Summable v ∧ ∀ i, ∀ y ∈ ball x 1, w i y ≤ v i)
@@ -132,11 +138,12 @@ private theorem mixedDeriv_tsum_coefficient (a : ι → Symbol n V W μ)
   rw [ContinuousMultilinearMap.apply_apply, mixedDeriv_eq_iteratedFDeriv α β
     ((a i).contDiff_coefficient.of_le (by exact_mod_cast le_top))]
 
-/-- **A series of symbols with summable weights is a uniform symbol.** Let `a i` be symbols of
-order `μ` whose mixed derivatives are bounded by `C_{α,β} wᵢ(x) ⟨ξ⟩ ^ (μ - |β|)`, where the
-weights `wᵢ` are bounded on each unit ball by a summable family and have sums bounded by `S` at
-every position. Then `∑ᵢ aᵢ` converges at every point to the coefficient of a symbol of order `μ`
-with estimates uniform in the position. -/
+/-- *A series of symbols with summable weights is a uniform symbol.* Let $`a_i` be symbols of order
+{lean}`μ` whose mixed derivatives are bounded by
+$`C_{\alpha,\beta} w_i(x) \langle\xi\rangle^{\mu - |\beta|}`, where the weights $`w_i` are bounded
+on each unit ball by a summable family and have sums bounded by {lean}`S` at every position. Then
+$`\sum_i a_i` converges at every point to the coefficient of a symbol of order {lean}`μ` with
+estimates uniform in the position. -/
 theorem exists_isUniform_hasSum_coefficient (a : ι → Symbol n V W μ)
     (w : ι → CoordinateSpace n → ℝ) (hw0 : ∀ i x, 0 ≤ w i x)
     (hloc : ∀ x, ∃ v : ι → ℝ, Summable v ∧ ∀ i, ∀ y ∈ ball x 1, w i y ≤ v i) {S : ℝ}
@@ -174,9 +181,10 @@ theorem exists_isUniform_hasSum_coefficient (a : ι → Symbol n V W μ)
   simpa using hsum [] [] q.1 q.2
 
 omit [CompleteSpace W] in
-/-- **Quantizing a series of symbols.** If symbols `Fᵢ` sum to `b` pointwise, with
-`‖Fᵢ(x, ξ)‖ ≤ C wᵢ ⟨ξ⟩ ^ μ` at a position `x` for summable `wᵢ`, then
-`Op(b) u (x) = ∑ᵢ Op(Fᵢ) u (x)`, by dominated convergence in the frequency. -/
+/-- *Quantizing a series of symbols.* If symbols $`F_i` sum to {lean}`b` pointwise, with
+$`\|F_i(x, \xi)\| \le C w_i \langle\xi\rangle^{\mu}` at a position {lean}`x` for summable $`w_i`,
+then $`\operatorname{Op}(b) u(x) = \sum_i \operatorname{Op}(F_i) u(x)`, by dominated convergence in
+the frequency. -/
 theorem hasSum_quantizeSchwartzValue_of_hasSum_coefficient [Countable ι] {μ' : ℝ}
     {F : ι → Symbol n V W μ} {b : Symbol n V W μ'}
     (hFb : ∀ q, HasSum (fun i ↦ (F i).coefficient q) (b.coefficient q)) {w : ι → ℝ}
@@ -212,13 +220,13 @@ section BallFamily
 
 variable {ι : Type*}
 
-/-- A family of symbols `c i` of order `m`, each vanishing at the positions outside the closed
-ball of radius `r` about `z i`, whose symbol estimates hold with constants independent of the
-position and of `i`. Cutting a uniform symbol by the lattice translates of a bump function gives
-such a family (`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). -/
+/-- A family of symbols $`c_i` of order {lean}`m`, each vanishing at the positions outside the
+closed ball of radius {lean}`r` about $`z_i`, whose symbol estimates hold with constants independent
+of the position and of $`i`. Cutting a uniform symbol by the lattice translates of a bump function
+gives such a family ({forward}`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). -/
 structure IsBallFamily (z : ι → CoordinateSpace n) (r : ℝ) (c : ι → Symbol n V W m) :
     Prop where
-  /-- Each member vanishes at the positions at distance more than `r` from its centre. -/
+  /-- Each member vanishes at the positions at distance more than {lean}`r` from its centre. -/
   coefficient_eq_zero : ∀ i x ξ, r < dist x (z i) → (c i).coefficient (x, ξ) = 0
   /-- The symbol estimates hold with constants independent of the position and of the member. -/
   exists_norm_mixedDeriv_le : ∀ α β : List (Fin n), ∃ C, ∀ i x ξ,
@@ -226,7 +234,7 @@ structure IsBallFamily (z : ι → CoordinateSpace n) (r : ℝ) (c : ι → Symb
 
 variable {z : ι → CoordinateSpace n} {r : ℝ} {c : ι → Symbol n V W m}
 
-/-- A member of a ball family vanishes near every position at distance more than `r` from its
+/-- A member of a ball family vanishes near every position at distance more than {lean}`r` from its
 centre. -/
 theorem IsBallFamily.eventually_eq_zero (hc : IsBallFamily z r c) (i : ι)
     {x : CoordinateSpace n} (hx : r < dist x (z i)) :
@@ -276,8 +284,8 @@ private theorem hasFDerivAt_coordSub (z : CoordinateSpace n) (j : Fin n) (y : Co
   funext y'
   simp [sub_smul]
 
-/-- The coordinate derivatives of `y ↦ (y - z)ⱼ id` are bounded by `max r 1` on the closed ball
-of radius `r` about `z`. -/
+/-- The coordinate derivatives of $`y \mapsto (y - z)_j id` are bounded by {lean}`max r 1` on the
+closed ball of radius {lean}`r` about {lean}`z`. -/
 private theorem norm_coordinateDeriv_coordSub_le {z x : CoordinateSpace n} {r : ℝ}
     (hx : dist x z ≤ r) (j : Fin n) (s : List (Fin n)) :
     ‖coordinateDeriv s (fun y : CoordinateSpace n ↦ (y - z) j • ContinuousLinearMap.id ℂ W) x‖ ≤
@@ -306,8 +314,9 @@ private theorem norm_coordinateDeriv_coordSub_le {z x : CoordinateSpace n} {r : 
     · rw [coordinateDeriv_const _ hs, Pi.zero_apply, norm_zero]
       exact zero_le_one.trans (le_max_right _ _)
 
-/-- Multiplying a symbol `a` by a symbol `b(x, ξ) = f(x)` of the position whose coordinate
-derivatives at `x` are bounded by `B s` keeps the symbol estimates of `a` at `(x, ξ)`. -/
+/-- Multiplying a symbol {lean}`a` by a symbol $`b(x, \xi) = f(x)` of the position whose coordinate
+derivatives at {lean}`x` are bounded by $`B(s)` keeps the symbol estimates of {lean}`a` at
+$`(x, \xi)`. -/
 private theorem norm_mixedDeriv_comp_le_of_coefficient_eq {b : Symbol n W W 0}
     {f : CoordinateSpace n → W →L[ℂ] W} (hbf : ∀ p, b.coefficient p = f p.1) (a : Symbol n V W m)
     {x ξ : CoordinateSpace n} {B : List (Fin n) → ℝ} (hB0 : ∀ s, 0 ≤ B s)
@@ -331,7 +340,7 @@ private theorem norm_mixedDeriv_comp_le_of_coefficient_eq {b : Symbol n W W 0}
   gcongr
   exact le_max_left _ _
 
-/-- Multiplying the members of a ball family by the `j`-th coordinate of the displacement from
+/-- Multiplying the members of a ball family by the {lean}`j`-th coordinate of the displacement from
 their centres gives a ball family. -/
 theorem IsBallFamily.comp_coordSubSymbol (hc : IsBallFamily z r c) (j : Fin n) :
     IsBallFamily z r fun i ↦ (coordSubSymbol (z i) j).comp (c i) := by
@@ -349,9 +358,9 @@ theorem IsBallFamily.comp_coordSubSymbol (hc : IsBallFamily z r c) (j : Fin n) :
       (by filter_upwards [hc.eventually_eq_zero i hx] with y hy ξ'; simp [hy ξ']) α β ξ, norm_zero]
     positivity
 
-/-- Cutting a uniform symbol off by smooth functions `φᵢ`, vanishing outside the closed balls of
-radius `r` about the points `zᵢ` and with derivatives bounded independently of `i`, gives a ball
-family. -/
+/-- Cutting a uniform symbol off by smooth functions $`\varphi_i`, vanishing outside the closed
+balls of radius {lean}`r` about the points $`z_i` and with derivatives bounded independently of
+$`i`, gives a ball family. -/
 theorem isBallFamily_smulLeft (z : ι → CoordinateSpace n) (r : ℝ)
     (φ : ι → CoordinateSpace n → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i))
     (hφB : ∀ k : ℕ, ∃ B, ∀ i x, ‖iteratedFDeriv ℝ k (φ i) x‖ ≤ B)
@@ -395,8 +404,9 @@ section Decay
 
 variable {ι : Type*} {z : ι → CoordinateSpace n} {r : ℝ}
 
-/-- The Fourier transforms of the position slices of a ball family are bounded by `D ⟨ξ⟩ ^ m`,
-uniformly in the family: they are bounded by the `L¹` norms of the slices. -/
+/-- The Fourier transforms of the position slices of a ball family are bounded by
+$`D \langle\xi\rangle^m`, uniformly in the family: they are bounded by the $`L^1` norms of the
+slices. -/
 private theorem IsBallFamily.exists_norm_fourier_le {c : ι → Symbol n V W m}
     (hc : IsBallFamily z r c) :
     ∃ D, ∀ i η ξ, ‖𝓕 (fun y ↦ (c i).coefficient (y, ξ)) η‖ ≤ D * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -423,7 +433,7 @@ private theorem IsBallFamily.exists_norm_fourier_le {c : ι → Symbol n V W m}
   ring
 
 /-- Even powers of the frequency times the Fourier transforms of the position slices of a ball
-family are bounded by `D ⟨ξ⟩ ^ m`, uniformly in the family. -/
+family are bounded by $`D \langle\xi\rangle^m`, uniformly in the family. -/
 private theorem IsBallFamily.exists_norm_pow_mul_norm_fourier_le (N : ℕ) :
     ∀ {m : ℝ} {c : ι → Symbol n V W m}, IsBallFamily z r c →
       ∃ D, ∀ i η ξ, ‖η‖ ^ (2 * N) * ‖𝓕 (fun y ↦ (c i).coefficient (y, ξ)) η‖ ≤
@@ -462,9 +472,10 @@ private theorem IsBallFamily.exists_norm_pow_mul_norm_fourier_le (N : ℕ) :
             exact mul_le_mul_of_nonneg_left (hD j i η ξ) (by positivity)
       _ = _ := by rw [← Finset.mul_sum, ← Finset.sum_mul, mul_assoc]
 
-/-- **Rapid decay of the Fourier transforms of the slices, uniformly in the family.** For every
-`s`, the Fourier transforms of the position slices of a ball family satisfy
-`‖𝓕 cᵢ(η, ξ)‖ ≤ D ⟨ξ⟩ ^ m ⟨η⟩ ^ (-s)` with `D` independent of `i`. -/
+/-- *Rapid decay of the Fourier transforms of the slices, uniformly in the family.* For every
+{lean}`s`, the Fourier transforms of the position slices of a ball family satisfy
+$`\|\mathcal{F} c_i(\eta, \xi)\| \le D \langle\xi\rangle^m \langle\eta\rangle^{-s}` with $`D`
+independent of $`i`. -/
 theorem IsBallFamily.exists_norm_fourier_le_rpow {c : ι → Symbol n V W m}
     (hc : IsBallFamily z r c) (s : ℝ) :
     ∃ D, ∀ i η ξ, ‖𝓕 (fun y ↦ (c i).coefficient (y, ξ)) η‖ ≤
@@ -489,8 +500,8 @@ end Decay
 
 /-! ### The lattice decomposition of a uniform symbol -/
 
-/-- The cut-off pieces `χ(x - j) a(x, ξ)` of a uniform symbol `a` form a ball family centred at
-the lattice points, with radius `√n`. -/
+/-- The cut-off pieces $`\chi(x - j) a(x, \xi)` of a uniform symbol {lean}`a` form a ball family
+centred at the lattice points, with radius $`\sqrt{n}`. -/
 theorem isBallFamily_smulLeft_latticeBump {a : Symbol n V W m} (ha : a.IsUniform) :
     IsBallFamily (fun j : Fin n → ℤ ↦ latticePoint j) √n fun j ↦
       smulLeft (Complex.ofRealCLM.contDiff.comp (contDiff_latticeBump_sub j)) a :=

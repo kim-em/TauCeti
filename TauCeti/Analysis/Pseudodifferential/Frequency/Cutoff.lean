@@ -14,48 +14,61 @@ public import TauCeti.Analysis.Calculus.CoordinateDeriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequency cutoffs
 
-A *frequency cutoff* on a real normed space `E` is a smooth function `χ : E → ℝ` with values in
-`[0, 1]` that vanishes on the closed unit ball `‖ξ‖ ≤ 1` and equals `1` for `‖ξ‖ ≥ 2`.
+A _frequency cutoff_ on a real normed space $`E` is a smooth function $`\chi : E \to \mathbb{R}`
+with values in $`[0, 1]` that vanishes on the closed unit ball $`\|\xi\| \le 1` and equals $`1` for
+$`\|\xi\| \ge 2`.
 
-Classical symbols `a ∼ ∑ⱼ χ(ξ) aₘ₋ⱼ(x, ξ)` use such a cutoff to turn the homogeneous terms
-`aₘ₋ⱼ`, which are only smooth away from `ξ = 0`, into smooth functions on the whole frequency
-space. This file provides the carrier `TauCeti.FrequencyCutoff E` and the facts about it that
-the symbol calculus needs:
+Classical symbols $`a \sim \sum_j \chi(\xi) a_{m-j}(x, \xi)` use such a cutoff to turn the
+homogeneous terms $`a_{m-j}`, which are only smooth away from $`\xi = 0`, into smooth functions on
+the whole frequency space. This file provides the carrier {forward}`TauCeti.FrequencyCutoff` on $`E`
+and the facts about it that the symbol calculus needs:
 
-* `FrequencyCutoff.ofContDiffBump`: `1 - f` is a frequency cutoff for a smooth bump `f` with
-  `1 ≤ f.rIn` and `f.rOut ≤ 2`, so frequency cutoffs exist whenever `E` has smooth bump functions
-  (for instance in every inner product space and every finite-dimensional space);
-* `FrequencyCutoff.ofSmoothTransition`: on an inner product space, the explicit cutoff
-  `ξ ↦ smoothTransition (‖ξ‖ - 1)`, built from the flat function `t ↦ exp (-1 / t)`;
-* on a nontrivial space a cutoff takes every value in `[0, 1]`
-  (`FrequencyCutoff.range_eq_Icc`); in particular it cannot jump from `0` to `1`;
+* {forward (full := TauCeti.FrequencyCutoff.ofContDiffBump)}`FrequencyCutoff.ofContDiffBump`:
+  $`1 - f` is a frequency cutoff for a smooth bump $`f` with inner radius {name}`ContDiffBump.rIn`
+  of $`f` at least $`1` and outer radius {name}`ContDiffBump.rOut` of $`f` at most $`2`, so
+  frequency cutoffs exist whenever $`E` has smooth bump functions (for instance in every inner
+  product space and every finite-dimensional space);
+* {forward (full := TauCeti.FrequencyCutoff.ofSmoothTransition)}`FrequencyCutoff.ofSmoothTransition`:
+  on an inner product space, the explicit cutoff $`\xi \mapsto` {name}`Real.smoothTransition`
+  $`(\|\xi\| - 1)`, built from the flat function $`t \mapsto \exp (-1 / t)`;
+* on a nontrivial space a cutoff takes every value in $`[0, 1]`
+  ({forward (full := TauCeti.FrequencyCutoff.range_eq_Icc)}`FrequencyCutoff.range_eq_Icc`); in
+  particular it cannot jump from $`0` to $`1`;
 * every iterated derivative of a cutoff vanishes on the closed unit ball, and every iterated
-  derivative of positive order also vanishes for `‖ξ‖ ≥ 2`, so it is supported in the closed
-  annulus `1 ≤ ‖ξ‖ ≤ 2`;
+  derivative of positive order also vanishes for $`\|\xi\| \ge 2`, so it is supported in the closed
+  annulus $`1 \le \|\xi\| \le 2`;
 * on a proper space every iterated derivative of a cutoff is bounded, and the difference of two
-  cutoffs, as well as `1 - χ`, has compact support;
-* the dilated cutoffs `ξ ↦ χ (t⁻¹ • ξ)`, `t ≥ 1`, which vanish for `‖ξ‖ ≤ t` and equal `1` for
-  `‖ξ‖ ≥ 2 t`, satisfy the order-zero symbol estimates `‖D^k (χ (t⁻¹ • ·)) ξ‖ ≤ C ⟨ξ⟩^(-k)`
-  uniformly in `t` (`FrequencyCutoff.exists_norm_iteratedFDeriv_comp_inv_smul_le`); cutoffs at
-  growing radii are how asymptotic sums of symbols are built, and with radii `tⱼ ≥ j + 1` the
-  series `∑ⱼ χ(ξ / tⱼ) fⱼ` is a finite sum on each ball (`FrequencyCutoff.finsum_smul_eq_sum`);
+  cutoffs, as well as $`1 - \chi`, has compact support;
+* the dilated cutoffs $`\xi \mapsto \chi (t^{-1} \cdot \xi)`, $`t \ge 1`, which vanish for
+  $`\|\xi\| \le t` and equal $`1` for $`\|\xi\| \ge 2 t`, satisfy the order-zero symbol estimates
+  $`\|D^k (\chi (t^{-1} \cdot \cdot)) \xi\| \le C \langle\xi\rangle^{-k}` uniformly in $`t`
+  ({forward (full := TauCeti.FrequencyCutoff.exists_norm_iteratedFDeriv_comp_inv_smul_le)}`FrequencyCutoff.exists_norm_iteratedFDeriv_comp_inv_smul_le`);
+  cutoffs at growing radii are how asymptotic sums of symbols are built, and with radii
+  $`t_j \ge j + 1` the series $`\sum_j \chi(\xi / t_j) f_j` is a finite sum on each ball
+  ({forward (full := TauCeti.FrequencyCutoff.finsum_smul_eq_sum)}`FrequencyCutoff.finsum_smul_eq_sum`);
 * the pointwise product of two cutoffs is a cutoff, which is how the cut-off expansions of two
   classical symbols multiply;
-* the rescaled cutoff `(x, ξ) ↦ χ(ξ / R)` on a product `X × E` is smooth
-  (`FrequencyCutoff.contDiff_comp_inv_smul_snd`), multiplying by it gives a function vanishing
-  near `‖ξ / R‖ < 1` (`FrequencyCutoff.comp_inv_smul_snd_smul_eventuallyEq_zero`, and
-  `FrequencyCutoff.comp_snd_smul_eventuallyEq_zero` for `R = 1`), and on `ℝⁿ`
-  it satisfies the symbol estimates of order `0`
-  (`FrequencyCutoff.exists_bound_mixedDeriv_comp_inv_smul_snd`), for every radius `R`.
+* the rescaled cutoff $`(x, \xi) \mapsto \chi(\xi / R)` on a product $`X \times E` is smooth
+  ({forward (full := TauCeti.FrequencyCutoff.contDiff_comp_inv_smul_snd)}`FrequencyCutoff.contDiff_comp_inv_smul_snd`),
+  multiplying by it gives a function vanishing near $`\|\xi / R\| < 1`
+  ({forward (full := TauCeti.FrequencyCutoff.comp_inv_smul_snd_smul_eventuallyEq_zero)}`FrequencyCutoff.comp_inv_smul_snd_smul_eventuallyEq_zero`,
+  and
+  {forward (full := TauCeti.FrequencyCutoff.comp_snd_smul_eventuallyEq_zero)}`FrequencyCutoff.comp_snd_smul_eventuallyEq_zero`
+  for $`R = 1`), and on $`\mathbb{R}^n` it satisfies the symbol estimates of order $`0`
+  ({forward (full := TauCeti.FrequencyCutoff.exists_bound_mixedDeriv_comp_inv_smul_snd)}`FrequencyCutoff.exists_bound_mixedDeriv_comp_inv_smul_snd`),
+  for every radius $`R`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.17).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -65,8 +78,8 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- A frequency cutoff on `E`: a smooth function with values in `[0, 1]` that vanishes on the
-closed unit ball and equals `1` outside the open ball of radius `2`. -/
+/-- A frequency cutoff on {lean}`E`: a smooth function with values in $`[0, 1]` that vanishes on the
+closed unit ball and equals $`1` outside the open ball of radius $`2`. -/
 structure FrequencyCutoff (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   /-- The underlying function. Use the coercion to a function instead. -/
   toFun : E → ℝ
@@ -125,8 +138,8 @@ theorem norm_le_one (ξ : E) : ‖χ ξ‖ ≤ 1 := by
   rw [Real.norm_of_nonneg (χ.nonneg ξ)]
   exact χ.le_one ξ
 
-/-- On a nontrivial space a frequency cutoff takes every value in `[0, 1]`: along a ray it is
-continuous from the value `0` at radius `1` to the value `1` at radius `2`. -/
+/-- On a nontrivial space a frequency cutoff takes every value in $`[0, 1]`: along a ray it is
+continuous from the value $`0` at radius $`1` to the value $`1` at radius $`2`. -/
 theorem range_eq_Icc [Nontrivial E] : range χ = Icc 0 1 := by
   refine Subset.antisymm (range_subset_iff.2 fun ξ ↦ ⟨χ.nonneg ξ, χ.le_one ξ⟩) fun c hc ↦ ?_
   obtain ⟨v, hv⟩ := exists_norm_eq E zero_le_one
@@ -142,7 +155,7 @@ theorem eventuallyEq_zero_of_norm_lt_one {ξ : E} (hξ : ‖ξ‖ < 1) : (χ : E
   filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hξ)] with η hη
   exact χ.apply_eq_zero_of_norm_le_one (mem_ball_zero_iff.1 hη).le
 
-/-- A frequency cutoff equals `1` near every point outside the closed ball of radius `2`. -/
+/-- A frequency cutoff equals $`1` near every point outside the closed ball of radius $`2`. -/
 theorem eventuallyEq_one_of_two_lt_norm {ξ : E} (hξ : 2 < ‖ξ‖) : (χ : E → ℝ) =ᶠ[𝓝 ξ] 1 := by
   have : (closedBall (0 : E) 2)ᶜ ∈ 𝓝 ξ :=
     isClosed_closedBall.isOpen_compl.mem_nhds (by simpa using hξ)
@@ -161,7 +174,8 @@ theorem iteratedFDeriv_eq_zero_of_norm_le_one (k : ℕ) {ξ : E} (hξ : ‖ξ‖
   rw [closure_ball _ one_ne_zero] at hcl
   exact hcl (mem_closedBall_zero_iff.2 hξ)
 
-/-- Every iterated derivative of positive order of a frequency cutoff vanishes for `‖ξ‖ ≥ 2`. -/
+/-- Every iterated derivative of positive order of a frequency cutoff vanishes for $`\|\xi\| \ge 2`.
+-/
 theorem iteratedFDeriv_eq_zero_of_two_le_norm {k : ℕ} (hk : k ≠ 0) {ξ : E} (hξ : 2 ≤ ‖ξ‖) :
     iteratedFDeriv ℝ k χ ξ = 0 := by
   have hon : EqOn (iteratedFDeriv ℝ k χ) 0 (closedBall 0 2)ᶜ := fun η hη ↦ by
@@ -175,7 +189,7 @@ theorem iteratedFDeriv_eq_zero_of_two_le_norm {k : ℕ} (hk : k ≠ 0) {ξ : E} 
   exact hcl (by simpa using hξ)
 
 /-- The iterated derivatives of positive order of a frequency cutoff are supported in the closed
-annulus `1 ≤ ‖ξ‖ ≤ 2`. -/
+annulus $`1 \le \|\xi\| \le 2`. -/
 theorem support_iteratedFDeriv_subset {k : ℕ} (hk : k ≠ 0) :
     Function.support (iteratedFDeriv ℝ k χ) ⊆ {ξ | 1 ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ 2} := by
   intro ξ hξ
@@ -184,13 +198,13 @@ theorem support_iteratedFDeriv_subset {k : ℕ} (hk : k ≠ 0) :
   · exact hξ (χ.iteratedFDeriv_eq_zero_of_norm_le_one k (not_le.1 h).le)
   · exact hξ (χ.iteratedFDeriv_eq_zero_of_two_le_norm hk (not_le.1 h).le)
 
-/-- The function `1 - χ` is supported in the closed ball of radius `2`, hence compactly supported
-in a proper space. -/
+/-- The function $`1 - \chi` is supported in the closed ball of radius $`2`, hence compactly
+supported in a proper space. -/
 theorem hasCompactSupport_one_sub [ProperSpace E] : HasCompactSupport (1 - ⇑χ) :=
   HasCompactSupport.intro (isCompact_closedBall 0 2) fun ξ hξ ↦ by
     simp [χ.apply_eq_one_of_two_le_norm (by simpa using hξ : 2 < ‖ξ‖).le]
 
-/-- Two frequency cutoffs agree outside the open ball of radius `2`, so their difference is
+/-- Two frequency cutoffs agree outside the open ball of radius $`2`, so their difference is
 compactly supported in a proper space. -/
 theorem hasCompactSupport_sub [ProperSpace E] (χ' : FrequencyCutoff E) :
     HasCompactSupport (⇑χ - ⇑χ') :=
@@ -207,21 +221,23 @@ theorem exists_bound_iteratedFDeriv [ProperSpace E] (k : ℕ) :
     (HasCompactSupport.intro (isCompact_closedBall 0 2) fun ξ hξ ↦ ?_)
   exact χ.iteratedFDeriv_eq_zero_of_two_le_norm hk (by simpa using hξ : 2 < ‖ξ‖).le
 
-/-- The dilated cutoff `ξ ↦ χ (t⁻¹ • ξ)` vanishes on the closed ball of radius `t`. -/
+/-- The dilated cutoff $`\xi \mapsto \chi (t^{-1} \cdot \xi)` vanishes on the closed ball of radius
+{lean}`t`. -/
 theorem apply_inv_smul_eq_zero {t : ℝ} (ht : 0 < t) {ξ : E} (hξ : ‖ξ‖ ≤ t) : χ (t⁻¹ • ξ) = 0 :=
   χ.apply_eq_zero_of_norm_le_one <| by
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 ht.le)]
     exact inv_mul_le_one_of_le₀ hξ ht.le
 
-/-- The dilated cutoff `ξ ↦ χ (t⁻¹ • ξ)` equals `1` outside the open ball of radius `2 * t`. -/
+/-- The dilated cutoff $`\xi \mapsto \chi (t^{-1} \cdot \xi)` equals $`1` outside the open ball of
+radius $`2 \cdot t`. -/
 theorem apply_inv_smul_eq_one {t : ℝ} (ht : 0 < t) {ξ : E} (hξ : 2 * t ≤ ‖ξ‖) :
     χ (t⁻¹ • ξ) = 1 :=
   χ.apply_eq_one_of_two_le_norm <| by
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 ht.le), le_inv_mul_iff₀ ht]
     linarith
 
-/-- With radii `tⱼ ≥ j + 1`, only the terms with `j < J` of a cut-off series `∑ⱼ χ(ξ / tⱼ) fⱼ` can
-be nonzero at frequencies `‖ξ‖ < J`. -/
+/-- With radii $`t_j \ge j + 1`, only the terms with $`j < J` of a cut-off series
+$`\sum_j \chi(\xi / t_j) f_j` can be nonzero at frequencies $`\|\xi\| < J`. -/
 theorem finsum_smul_eq_sum {t : ℕ → ℝ} (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) {M : Type*}
     [AddCommMonoid M] [Module ℝ M] (f : ℕ → M) {J : ℕ} {ξ : E} (hξ : ‖ξ‖ < J) :
     ∑ᶠ j, χ ((t j)⁻¹ • ξ) • f j = ∑ j ∈ Finset.range J, χ ((t j)⁻¹ • ξ) • f j := by
@@ -232,8 +248,8 @@ theorem finsum_smul_eq_sum {t : ℕ → ℝ} (ht : ∀ j : ℕ, (j : ℝ) + 1 �
   have htj : 0 < t j := by linarith [ht j, (Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
   exact hj (by simp only [χ.apply_inv_smul_eq_zero htj (by linarith [ht j]), zero_smul])
 
-/-- Every iterated derivative of the dilated cutoff `ξ ↦ χ (t⁻¹ • ξ)` vanishes on the closed ball
-of radius `t`. -/
+/-- Every iterated derivative of the dilated cutoff $`\xi \mapsto \chi (t^{-1} \cdot \xi)` vanishes
+on the closed ball of radius {lean}`t`. -/
 theorem iteratedFDeriv_comp_inv_smul_eq_zero (k : ℕ) {t : ℝ} (ht : 0 < t) {ξ : E}
     (hξ : ‖ξ‖ ≤ t) : iteratedFDeriv ℝ k (fun η => χ (t⁻¹ • η)) ξ = 0 := by
   rw [iteratedFDeriv_comp_const_smul _ χ.contDiff]
@@ -242,8 +258,10 @@ theorem iteratedFDeriv_comp_inv_smul_eq_zero (k : ℕ) {t : ℝ} (ht : 0 < t) {�
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 ht.le)]
   exact inv_mul_le_one_of_le₀ hξ ht.le
 
-/-- If `k = 0` or `‖ξ / R‖ < 2`, then `|R⁻¹|^k ≤ |R⁻¹|^k ⟨2R⟩^k ⟨ξ⟩^(-k)`: below the radius
-`2 |R|` the weight `⟨ξ⟩^(-k)` is bounded below by `⟨2R⟩^(-k)`, and for `R = 0` both sides vanish. -/
+/-- If $`k = 0` or $`\|\xi / R\| < 2`, then
+$`|R^{-1}|^k \le |R^{-1}|^k \langle2R\rangle^k \langle\xi\rangle^{-k}`: below the radius $`2 |R|`
+the weight $`\langle\xi\rangle^{-k}` is bounded below by $`\langle2R\rangle^{-k}`, and for $`R = 0`
+both sides vanish. -/
 private theorem abs_inv_pow_le_mul_weight {R : ℝ} {k : ℕ} {ξ : E}
     (h : k = 0 ∨ ‖R⁻¹ • ξ‖ < 2) : |R⁻¹| ^ k ≤ |R⁻¹| ^ k *
       ((1 + 4 * R ^ 2) ^ ((k : ℝ) / 2) * (1 + ‖ξ‖ ^ 2) ^ (((0 : ℝ) - k) / 2)) := by
@@ -262,9 +280,10 @@ private theorem abs_inv_pow_le_mul_weight {R : ℝ} {k : ℕ} {ξ : E}
   norm_num only [zero_sub, abs_neg, Nat.abs_cast, mul_pow, sq_abs] at hw ⊢
   exact hw
 
-/-- The dilated cutoff `ξ ↦ χ (R⁻¹ • ξ)` at any radius `R` satisfies the order-zero symbol
-estimates: a bound `B` on `D^k χ` gives `‖D^k (χ (R⁻¹ • ·)) ξ‖ ≤ B |R⁻¹|^k ⟨2R⟩^k ⟨ξ⟩^(-k)`,
-since for `k ≠ 0` the derivative vanishes outside the ball of radius `2 |R|`. -/
+/-- The dilated cutoff $`\xi \mapsto \chi (R^{-1} \cdot \xi)` at any radius {lean}`R` satisfies the
+order-zero symbol estimates: a bound {lean}`B` on $`D^k \chi` gives
+$`\|D^k (\chi (R^{-1} \cdot \cdot)) \xi\| \le B |R^{-1}|^k \langle2R\rangle^k \langle\xi\rangle^{-k}`,
+since for $`k \ne 0` the derivative vanishes outside the ball of radius $`2 |R|`. -/
 private theorem norm_iteratedFDeriv_comp_inv_smul_le {k : ℕ} {B : ℝ}
     (hB : ∀ ξ, ‖iteratedFDeriv ℝ k χ ξ‖ ≤ B) (R : ℝ) (ξ : E) :
     ‖iteratedFDeriv ℝ k (fun η => χ (R⁻¹ • η)) ξ‖ ≤
@@ -284,9 +303,9 @@ private theorem norm_iteratedFDeriv_comp_inv_smul_le {k : ℕ} {B : ℝ}
           (1 + ‖ξ‖ ^ 2) ^ (((0 : ℝ) - k) / 2)) * B := mul_le_mul_of_nonneg_right key hB0
     _ = _ := by ring
 
-/-- The dilated cutoffs `ξ ↦ χ (t⁻¹ • ξ)`, `t ≥ 1`, satisfy the order-zero symbol estimates
-`‖D^k (χ (t⁻¹ • ·)) ξ‖ ≤ C ⟨ξ⟩^(-k)`, where `⟨ξ⟩ = (1 + ‖ξ‖²)^(1/2)`, with a constant `C`
-independent of `t`. -/
+/-- The dilated cutoffs $`\xi \mapsto \chi (t^{-1} \cdot \xi)`, $`t \ge 1`, satisfy the order-zero
+symbol estimates $`\|D^k (\chi (t^{-1} \cdot \cdot)) \xi\| \le C \langle\xi\rangle^{-k}`, where
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1/2}`, with a constant $`C` independent of $`t`. -/
 theorem exists_norm_iteratedFDeriv_comp_inv_smul_le [ProperSpace E] (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, 1 ≤ t → ∀ ξ : E,
       ‖iteratedFDeriv ℝ k (fun η => χ (t⁻¹ • η)) ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (-(k : ℝ) / 2) := by
@@ -310,8 +329,8 @@ theorem exists_norm_iteratedFDeriv_comp_inv_smul_le [ProperSpace E] (k : ℕ) :
       rw [zero_sub]
       gcongr
 
-/-- If `f` is a smooth bump function centred at `0` with `1 ≤ f.rIn` and `f.rOut ≤ 2`, then
-`1 - f` is a frequency cutoff. -/
+/-- If {lean}`f` is a smooth bump function centred at $`0` with {lean}`1 ≤ f.rIn` and
+{lean}`f.rOut ≤ 2`, then $`1 - f` is a frequency cutoff. -/
 noncomputable def ofContDiffBump [HasContDiffBump E] (f : ContDiffBump (0 : E))
     (h₁ : 1 ≤ f.rIn) (h₂ : f.rOut ≤ 2) : FrequencyCutoff E where
   toFun ξ := 1 - f ξ
@@ -336,9 +355,10 @@ section SmoothTransition
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- On an inner product space, `ξ ↦ smoothTransition (‖ξ‖ - 1)` is a frequency cutoff. With the
-flat function `h t = exp (-1 / t)` for `t > 0` and `h t = 0` for `t ≤ 0` (`expNegInvGlue`), it is
-`h (‖ξ‖ - 1) / (h (‖ξ‖ - 1) + h (2 - ‖ξ‖))`. -/
+/-- On an inner product space, $`\xi \mapsto` {name}`Real.smoothTransition` $`(\|\xi\| - 1)` is a
+frequency cutoff. With the flat function $`h(t) = \exp(-1 / t)` for $`t > 0` and $`h(t) = 0` for
+$`t \le 0` ({name}`expNegInvGlue`), it is $`h (\|\xi\| - 1) / (h (\|\xi\| - 1) + h (2 - \|\xi\|))`.
+-/
 noncomputable def ofSmoothTransition : FrequencyCutoff F where
   toFun ξ := Real.smoothTransition (‖ξ‖ - 1)
   contDiff' := by
@@ -383,13 +403,13 @@ theorem mul_apply (χ χ' : FrequencyCutoff E) (ξ : E) : (χ * χ') ξ = χ ξ 
 
 section Rescaled
 
-/-- The rescaled cutoff `(x, ξ) ↦ χ(ξ / R)` on phase space is smooth. -/
+/-- The rescaled cutoff $`(x, \xi) \mapsto \chi(\xi / R)` on phase space is smooth. -/
 theorem contDiff_comp_inv_smul_snd {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (R : ℝ) : ContDiff ℝ ∞ fun p : X × E => χ (R⁻¹ • p.2) :=
   χ.contDiff.comp (contDiff_snd.const_smul R⁻¹)
 
-/-- A function on phase space multiplied by the rescaled cutoff `χ(ξ / R)` vanishes near every
-point with `‖ξ / R‖ < 1`. -/
+/-- A function on phase space multiplied by the rescaled cutoff $`\chi(\xi / R)` vanishes near every
+point with $`\|\xi / R\| < 1`. -/
 theorem comp_inv_smul_snd_smul_eventuallyEq_zero {X : Type*} [TopologicalSpace X] (R : ℝ)
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] (f : X × E → A) {p : X × E}
     (hp : ‖R⁻¹ • p.2‖ < 1) :
@@ -400,8 +420,8 @@ theorem comp_inv_smul_snd_smul_eventuallyEq_zero {X : Type*} [TopologicalSpace X
   simp only [Function.comp_apply, Pi.zero_apply] at hq
   simp [hq]
 
-/-- A function on phase space multiplied by the cutoff `χ(ξ)` vanishes near every point with
-`‖ξ‖ < 1`. -/
+/-- A function on phase space multiplied by the cutoff $`\chi(\xi)` vanishes near every point with
+$`\|\xi\| < 1`. -/
 theorem comp_snd_smul_eventuallyEq_zero {X : Type*} [TopologicalSpace X] {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] (f : X × E → A) {p : X × E} (hp : ‖p.2‖ < 1) :
     (fun q => χ q.2 • f q) =ᶠ[𝓝 p] 0 := by
@@ -409,8 +429,9 @@ theorem comp_snd_smul_eventuallyEq_zero {X : Type*} [TopologicalSpace X] {A : Ty
 
 variable {n : ℕ} (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
 
-/-- The rescaled cutoff `(x, ξ) ↦ χ(ξ / R)` satisfies the symbol estimates of order `0`: every
-mixed derivative `∂_x^α ∂_ξ^β` is bounded by a multiple of `⟨ξ⟩^(-|β|)`. -/
+/-- The rescaled cutoff $`(x, \xi) \mapsto \chi(\xi / R)` satisfies the symbol estimates of order
+$`0`: every mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` is bounded by a multiple of
+$`\langle\xi\rangle^{-|\beta|}`. -/
 theorem exists_bound_mixedDeriv_comp_inv_smul_snd (α β : List (Fin n)) :
     ∃ C, ∀ x ξ : CoordinateSpace n,
       ‖mixedDeriv α β (fun p : CoordinateSpace n × CoordinateSpace n => χ (R⁻¹ • p.2)) x ξ‖ ≤

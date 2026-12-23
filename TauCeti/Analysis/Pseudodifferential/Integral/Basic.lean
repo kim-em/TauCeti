@@ -8,44 +8,49 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Quantization
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Integral
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter integration and quantization
 
 At each fixed position, Kohn–Nirenberg quantization on Schwartz inputs commutes with
-integration over a parameter. The Fourier normalization remains `a(x, 2πζ)`.
+integration over a parameter. The Fourier normalization remains $`a(x, 2\pi\zeta)`.
 
-`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound` proves this for coefficient
-maps `a y` over an s-finite measure, jointly measurable in the parameter and the frequency at
-that position and dominated there by `G(y) ⟨ξ⟩ ^ m` with `G` integrable; the quantized values
-are then integrable in the parameter
-(`TauCeti.integrable_quantizeSchwartzValue_of_integrable_bound`). Integrals over a noncompact
-parameter, such as the contour integrals of parameter-dependent symbols along a path to infinity,
-need such a decaying majorant. `TauCeti.quantizeSchwartzValue_integral_of_uniform_bound` is the
-case of a compact parameter space carrying a finite measure, with coefficients jointly continuous
-in the parameter and the frequency and a parameter-uniform growth bound, and
-`TauCeti.Symbol.quantizeSchwartzValue_integral` applies it to the native symbol integral using its
-jointly continuous jets and uniform symbol estimates. No common compact spatial support is needed
-for these pointwise identities.
+{forward}`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound` proves this for coefficient
+maps $`a(y)` over an s-finite measure, jointly measurable in the parameter and the frequency at that
+position and dominated there by $`G(y) \langle\xi\rangle^m` with $`G` integrable; the quantized
+values are then integrable in the parameter
+({forward}`TauCeti.integrable_quantizeSchwartzValue_of_integrable_bound`). Integrals over a
+noncompact parameter, such as the contour integrals of parameter-dependent symbols along a path to
+infinity, need such a decaying majorant.
+{forward}`TauCeti.quantizeSchwartzValue_integral_of_uniform_bound` is the case of a compact
+parameter space carrying a finite measure, with coefficients jointly continuous in the parameter and
+the frequency and a parameter-uniform growth bound, and
+{forward}`TauCeti.Symbol.quantizeSchwartzValue_integral` applies it to the native symbol integral
+using its jointly continuous jets and uniform symbol estimates. No common compact spatial support is
+needed for these pointwise identities.
 
-The proof follows `AtiyahSinger.quantize_integral_of_uniform_bound` in
-`AtiyahSinger/Analysis/CompactSymbolIntegral.lean`: Schwartz decay gives an integrable
-majorant on the product of parameter and frequency spaces, and Fubini exchanges the
-integrals. Tau Ceti's existing weighted Schwartz integrability lemma replaces the
-source's polynomial-majorant construction.
+The proof follows the source's uniform-bound lemma on quantizing parameter integrals in
+[AtiyahSinger/Analysis/CompactSymbolIntegral.lean](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/blob/main/AtiyahSinger/Analysis/CompactSymbolIntegral.lean):
+Schwartz decay gives an integrable majorant on the product of parameter and frequency spaces, and
+Fubini exchanges the integrals. Tau Ceti's existing weighted Schwartz integrability lemma replaces
+the source's polynomial-majorant construction.
 
 ## References
 
-* Lean-Atiyah-Singer, `AtiyahSinger/Analysis/CompactSymbolIntegral.lean`,
-  `quantize_integral_of_uniform_bound`: the source formalization.
-  <https://github.com/alpha-squared-labs/Lean-Atiyah-Singer>.
-* Mathlib, `MeasureTheory/Integral/Prod.lean`: the Bochner–Fubini theorem.
-  <https://github.com/leanprover-community/mathlib4>.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III,
+* Lean-Atiyah-Singer,
+  [AtiyahSinger/Analysis/CompactSymbolIntegral.lean](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/blob/main/AtiyahSinger/Analysis/CompactSymbolIntegral.lean),
+  its lemma on quantizing parameter integrals under a uniform bound: the source formalization.
+  {url}`https://github.com/alpha-squared-labs/Lean-Atiyah-Singer`.
+* Mathlib, {module}`Mathlib.MeasureTheory.Integral.Prod`: the Bochner–Fubini theorem.
+  {url}`https://github.com/leanprover-community/mathlib4`.
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III,
   proof of Theorem 9.7, p. 214: compact-group averaging of operator homotopies.
   The parameter/Fourier integral exchange is a supplementary analytic input in the
   source formalization.
-  <https://doi.org/10.1515/9781400883912>.
+  {url}`https://doi.org/10.1515/9781400883912`.
 -/
 
 public section
@@ -67,9 +72,11 @@ variable {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) [SFinite μ]
   (a : Y → E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) {m : ℝ} {G : Y → ℝ}
 
 omit [SFinite μ] in
-/-- The integrand `(y, ζ) ↦ exp(2πi ⟪ζ, x⟫) a y (x, 2πζ) (𝓕 u ζ)` of the quantizations of a family
-at `x` is integrable on the product when the coefficients at `x` are jointly a.e. strongly
-measurable and dominated by `G y ⟨ξ⟩ ^ m` with `G` integrable. -/
+/-- The integrand
+$`(y, \zeta) \mapsto \exp(2\pi i \langle\zeta, x\rangle)\, a(y)(x, 2\pi\zeta)(\mathcal{F} u(\zeta))`
+of the quantizations of a family at {lean}`x` is integrable on the product when the coefficients at
+{lean}`x` are jointly a.e. strongly measurable and dominated by $`G y \langle\xi\rangle^m` with
+{lean}`G` integrable. -/
 private theorem integrable_quantizeSchwartzValue_family_integrand
     (hmeas : AEStronglyMeasurable (fun p : Y × E ↦ a p.1 (x, p.2)) (μ.prod volume))
     (hG : Integrable G μ) (hbound : ∀ y ξ, ‖a y (x, ξ)‖ ≤ G y * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
@@ -91,10 +98,10 @@ private theorem integrable_quantizeSchwartzValue_family_integrand
   exact ((a p.1 (x, (2 * π) • p.2)).le_opNorm _).trans
     (mul_le_mul_of_nonneg_right (hbound p.1 _) (norm_nonneg _))
 
-/-- **Quantization commutes with a parameter integral.** Let the coefficients `a y` at the
-position `x` be jointly a.e. strongly measurable in the parameter and the frequency, and dominated
-by `G y ⟨ξ⟩ ^ m` with `G` integrable. Then the quantization at `x` of `∫ a y dμ(y)` is the integral
-of the quantizations at `x`. -/
+/-- *Quantization commutes with a parameter integral.* Let the coefficients $`a(y)` at the position
+{lean}`x` be jointly a.e. strongly measurable in the parameter and the frequency, and dominated by
+$`G y \langle\xi\rangle^m` with {lean}`G` integrable. Then the quantization at {lean}`x` of
+$`\int a(y)\, d\mu(y)` is the integral of the quantizations at {lean}`x`. -/
 theorem quantizeSchwartzValue_integral_of_integrable_bound
     (hmeas : AEStronglyMeasurable (fun p : Y × E ↦ a p.1 (x, p.2)) (μ.prod volume))
     (hG : Integrable G μ)
@@ -118,8 +125,8 @@ theorem quantizeSchwartzValue_integral_of_integrable_bound
     _ = _ := by simp only [H, quantizeSchwartzValue_def]
 
 omit [SFinite μ] in
-/-- Under the hypotheses of `TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`, the
-quantizations at `x` are integrable in the parameter. -/
+/-- Under the hypotheses of {name}`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`, the
+quantizations at {lean}`x` are integrable in the parameter. -/
 theorem integrable_quantizeSchwartzValue_of_integrable_bound
     (hmeas : AEStronglyMeasurable (fun p : Y × E ↦ a p.1 (x, p.2)) (μ.prod volume))
     (hG : Integrable G μ) (hbound : ∀ y ξ, ‖a y (x, ξ)‖ ≤ G y * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
@@ -141,7 +148,7 @@ variable {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
   (a : Y → E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) {m : ℝ}
 
 /-- Quantization commutes with a compact finite-measure parameter integral if, at the
-position `x`, the coefficients are jointly continuous in parameter and frequency and
+position {lean}`x`, the coefficients are jointly continuous in parameter and frequency and
 satisfy one polynomial growth bound for all parameters. -/
 theorem quantizeSchwartzValue_integral_of_uniform_bound
     (hc : Continuous (fun p : Y × E ↦ a p.1 (x, p.2)))
@@ -173,7 +180,7 @@ variable {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
 
 /-- Quantizing the integral of a compact symbol family on a Schwartz input gives the
 parameter integral of the quantized values. The hypotheses are exactly those of
-`Symbol.integral`. -/
+{name}`Symbol.integral`. -/
 @[simp]
 theorem quantizeSchwartzValue_integral (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (integral μ a hjets hbound).coefficient u x =

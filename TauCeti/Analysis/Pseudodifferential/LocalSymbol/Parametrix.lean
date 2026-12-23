@@ -9,44 +9,48 @@ public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.AsymptoticSum
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.FormalComposition
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal parametrix of an elliptic classical symbol on an open set
 
-Let `U ⊆ ℝⁿ` be open and let `a ∼ ∑ⱼ a_{m-j}` be a classical symbol of order `m` on `U`
-(`TauCeti.LocalClassicalSymbol`) whose principal symbol `a_m` is invertible at every position of
-`U` and every nonzero frequency. This file solves the equations "`q # a ∼ 1`" and "`a # q ∼ 1`" for
-the formal composition of expansions on `U` (`TauCeti.LocalClassicalSymbol.sharpTerms`): they have
-unique solutions `q ∼ ∑ₖ q_{-m-k}`, given by recursions starting from `q_{-m} = a_m⁻¹`, and by
-Borel summation on `U` they are the expansions of classical symbols of order `-m` on `U`. These are
-the symbols of the local left and right parametrices of an elliptic classical pseudodifferential
-operator read in a chart, whose terms need not extend to `ℝⁿ`; on `ℝⁿ` this is
-`TauCeti/Analysis/Pseudodifferential/Symbol/Parametrix.lean`.
+Let $`U \subseteq \mathbb{R}^n` be open and let $`a \sim \sum_j a_{m-j}` be a classical symbol of
+order $`m` on $`U` ({name}`TauCeti.LocalClassicalSymbol`) whose principal symbol $`a_m` is
+invertible at every position of $`U` and every nonzero frequency. This file solves the equations
+"$`q \# a \sim 1`" and "$`a \# q \sim 1`" for the formal composition of expansions on $`U`
+({name}`TauCeti.LocalClassicalSymbol.sharpTerms`): they have unique solutions
+$`q \sim \sum_k q_{-m-k}`, given by recursions starting from $`q_{-m} = a_m^{-1}`, and by Borel
+summation on $`U` they are the expansions of classical symbols of order $`-m` on $`U`. These are the
+symbols of the local left and right parametrices of an elliptic classical pseudodifferential
+operator read in a chart, whose terms need not extend to $`\mathbb{R}^n`; on $`\mathbb{R}^n` this is
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`.
 
-* `TauCeti.LocalClassicalSymbol.leftInverseTerms` and
-  `TauCeti.LocalClassicalSymbol.rightInverseTerms`: for an elliptic classical symbol `a` of order
-  `m` on `U`, the formal left and right inverses, sequences of homogeneous symbols of degrees
-  `-m - k` on `U` whose formal composition with the terms of `a` is the identity. They are the only
-  such sequences (`TauCeti.LocalClassicalSymbol.eq_leftInverseTerms_iff`,
-  `TauCeti.LocalClassicalSymbol.eq_rightInverseTerms_iff`).
-* `TauCeti.LocalClassicalSymbol.exists_sharpTerms_eq_left` and
-  `TauCeti.LocalClassicalSymbol.exists_sharpTerms_eq_right`: an elliptic classical symbol of order
-  `m` on `U` has classical formal left and right inverses of order `-m` on `U`, with principal
-  symbol `a_m⁻¹`, unique modulo smoothing symbols on `U`
-  (`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_of_sharpTerms_left`,
-  `TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_of_sharpTerms_right`).
-* `TauCeti.LocalClassicalSymbol.leftInverseTerms_restrict` and
-  `TauCeti.ClassicalSymbol.leftInverseTerms_restrict`, with their right-handed versions: the formal
-  inverses commute with restriction to smaller open sets, and on `U` the formal inverses of a
-  classical symbol on `ℝⁿ` are the restrictions of its formal inverses on `ℝⁿ`. So formal inverses
-  computed in two charts agree on their overlap.
+* {forward}`TauCeti.LocalClassicalSymbol.leftInverseTerms` and
+  {forward}`TauCeti.LocalClassicalSymbol.rightInverseTerms`: for an elliptic classical symbol $`a`
+  of order $`m` on $`U`, the formal left and right inverses, sequences of homogeneous symbols of
+  degrees $`-m - k` on $`U` whose formal composition with the terms of $`a` is the identity. They
+  are the only such sequences ({forward}`TauCeti.LocalClassicalSymbol.eq_leftInverseTerms_iff`,
+  {forward}`TauCeti.LocalClassicalSymbol.eq_rightInverseTerms_iff`).
+* {forward}`TauCeti.LocalClassicalSymbol.exists_sharpTerms_eq_left` and
+  {forward}`TauCeti.LocalClassicalSymbol.exists_sharpTerms_eq_right`: an elliptic classical symbol
+  of order $`m` on $`U` has classical formal left and right inverses of order $`-m` on $`U`, with
+  principal symbol $`a_m^{-1}`, unique modulo smoothing symbols on $`U`
+  ({forward}`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_of_sharpTerms_left`,
+  {forward}`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_of_sharpTerms_right`).
+* {forward}`TauCeti.LocalClassicalSymbol.leftInverseTerms_restrict` and
+  {forward}`TauCeti.ClassicalSymbol.leftInverseTerms_restrict`, with their right-handed versions:
+  the formal inverses commute with restriction to smaller open sets, and on $`U` the formal inverses
+  of a classical symbol on $`\mathbb{R}^n` are the restrictions of its formal inverses on
+  $`\mathbb{R}^n`. So formal inverses computed in two charts agree on their overlap.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (2.5)–(2.7) and §4.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter I, §5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter I, §5.
 -/
 
 public section
@@ -68,10 +72,11 @@ section Inverse
 
 variable [CompleteSpace V] (a : LocalClassicalSymbol U V W m) (ha : a.IsElliptic)
 
-/-- The homogeneous terms `q_{-m-k}` on `U` of a formal left inverse of an elliptic classical
-symbol `a` on `U`: `q_{-m} = a_m⁻¹` and, for `k ≥ 0`,
-`q_{-m-k-1} = -(∑' sharpTerm (qᵢ) (aⱼ)) ∘ a_m⁻¹`, where the sum runs over the terms of `c_{k+1}`
-in `sharpTerms q a.term` other than `q_{-m-k-1} ∘ a_m`. -/
+/-- The homogeneous terms $`q_{-m-k}` on {lean}`U` of a formal left inverse of an elliptic classical
+symbol {lean}`a` on {lean}`U`: $`q_{-m} = a_m^{-1}` and, for $`k \ge 0`,
+$`q_{-m-k-1} = -\left(\sum' \operatorname{sharpTerm}(q_i, a_j)\right) \circ a_m^{-1}`, where the sum
+runs over the terms of $`c_{k+1}` in {name}`sharpTerms` of $`q` and {lean}`a.term` other than
+$`q_{-m-k-1} \circ a_m`. -/
 def leftInverseTerms : (k : ℕ) → LocalHomogeneousSymbol U W V (-m - k)
   | 0 => (a.principal.inverse (isElliptic_def.1 ha)).castDegree (by simp)
   | k + 1 => -(((∑ i ∈ (range (k + 1)).attach, ∑ j ∈ range (k + 2),
@@ -104,7 +109,7 @@ theorem coefficient_leftInverseTerms_succ (k : ℕ) (z : CoordinateSpace n × Co
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   split_ifs <;> simp
 
-/-- **The formal left inverse.** The leading term of `sharpTerms (a.leftInverseTerms ha) a.term`
+/-- *The formal left inverse.* The leading term of {lean}`sharpTerms (a.leftInverseTerms ha) a.term`
 is the identity. -/
 @[simp]
 theorem sharpTerms_leftInverseTerms_zero :
@@ -114,7 +119,7 @@ theorem sharpTerms_leftInverseTerms_zero :
     rw [coefficient_principal] at hinv
     simp [coefficient_id hx hξ, coefficient_principal, hinv.inverse_comp_self]
 
-/-- **The formal left inverse.** All terms of `sharpTerms (a.leftInverseTerms ha) a.term` after
+/-- *The formal left inverse.* All terms of {lean}`sharpTerms (a.leftInverseTerms ha) a.term` after
 the leading one vanish. -/
 @[simp]
 theorem sharpTerms_leftInverseTerms_succ (k : ℕ) :
@@ -126,9 +131,9 @@ theorem sharpTerms_leftInverseTerms_succ (k : ℕ) :
       ContinuousLinearMap.neg_comp, ContinuousLinearMap.comp_assoc]
     simp [coefficient_principal, hinv.inverse_comp_self]
 
-/-- **Uniqueness of the formal left inverse.** A sequence of homogeneous terms `q` on `U` is the
-formal left inverse of `a` exactly when the formal composition `sharpTerms q a.term` is the
-identity. -/
+/-- *Uniqueness of the formal left inverse.* A sequence of homogeneous terms {lean}`q` on {lean}`U`
+is the formal left inverse of {lean}`a` exactly when the formal composition
+{lean}`sharpTerms q a.term` is the identity. -/
 theorem eq_leftInverseTerms_iff {q : (i : ℕ) → LocalHomogeneousSymbol U W V (-m - i)} :
     q = a.leftInverseTerms ha ↔
       sharpTerms q a.term 0 = (id U V).castDegree (by simp) ∧
@@ -157,10 +162,11 @@ theorem eq_leftInverseTerms_iff {q : (i : ℕ) → LocalHomogeneousSymbol U W V 
     refine Finset.sum_congr rfl fun i hi ↦ ?_
     rw [ih i (by simpa using Finset.mem_range.1 hi)]
 
-/-- The homogeneous terms `q_{-m-k}` on `U` of a formal right inverse of an elliptic classical
-symbol `a` on `U`: `q_{-m} = a_m⁻¹` and, for `k ≥ 0`,
-`q_{-m-k-1} = -a_m⁻¹ ∘ ∑' sharpTerm (aᵢ) (qⱼ)`, where the sum runs over the terms of `c_{k+1}`
-in `sharpTerms a.term q` other than `a_m ∘ q_{-m-k-1}`. -/
+/-- The homogeneous terms $`q_{-m-k}` on {lean}`U` of a formal right inverse of an elliptic
+classical symbol {lean}`a` on {lean}`U`: $`q_{-m} = a_m^{-1}` and, for $`k \ge 0`,
+$`q_{-m-k-1} = -a_m^{-1} \circ \sum' \operatorname{sharpTerm}(a_i, q_j)`, where the sum runs over
+the terms of $`c_{k+1}` in {name}`sharpTerms` of {lean}`a.term` and $`q` other than
+$`a_m \circ q_{-m-k-1}`. -/
 def rightInverseTerms : (k : ℕ) → LocalHomogeneousSymbol U W V (-m - k)
   | 0 => (a.principal.inverse (isElliptic_def.1 ha)).castDegree (by simp)
   | k + 1 => -((a.principal.inverse (isElliptic_def.1 ha)).comp
@@ -194,8 +200,8 @@ theorem coefficient_rightInverseTerms_succ (k : ℕ) (z : CoordinateSpace n × C
   refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
   split_ifs <;> simp
 
-/-- **The formal right inverse.** The leading term of `sharpTerms a.term (a.rightInverseTerms ha)`
-is the identity. -/
+/-- *The formal right inverse.* The leading term of
+{lean}`sharpTerms a.term (a.rightInverseTerms ha)` is the identity. -/
 @[simp]
 theorem sharpTerms_rightInverseTerms_zero :
     sharpTerms a.term (a.rightInverseTerms ha) 0 = (id U W).castDegree (by simp) :=
@@ -204,8 +210,8 @@ theorem sharpTerms_rightInverseTerms_zero :
     rw [coefficient_principal] at hinv
     simp [coefficient_id hx hξ, coefficient_principal, hinv.self_comp_inverse]
 
-/-- **The formal right inverse.** All terms of `sharpTerms a.term (a.rightInverseTerms ha)` after
-the leading one vanish. -/
+/-- *The formal right inverse.* All terms of {lean}`sharpTerms a.term (a.rightInverseTerms ha)`
+after the leading one vanish. -/
 @[simp]
 theorem sharpTerms_rightInverseTerms_succ (k : ℕ) :
     sharpTerms a.term (a.rightInverseTerms ha) (k + 1) = 0 :=
@@ -216,9 +222,9 @@ theorem sharpTerms_rightInverseTerms_succ (k : ℕ) :
       ContinuousLinearMap.comp_neg, ← ContinuousLinearMap.comp_assoc]
     simp [coefficient_principal, hinv.self_comp_inverse]
 
-/-- **Uniqueness of the formal right inverse.** A sequence of homogeneous terms `q` on `U` is the
-formal right inverse of `a` exactly when the formal composition `sharpTerms a.term q` is the
-identity. -/
+/-- *Uniqueness of the formal right inverse.* A sequence of homogeneous terms {lean}`q` on {lean}`U`
+is the formal right inverse of {lean}`a` exactly when the formal composition
+{lean}`sharpTerms a.term q` is the identity. -/
 theorem eq_rightInverseTerms_iff {q : (j : ℕ) → LocalHomogeneousSymbol U W V (-m - j)} :
     q = a.rightInverseTerms ha ↔
       sharpTerms a.term q 0 = (id U W).castDegree (by simp) ∧
@@ -247,12 +253,12 @@ theorem eq_rightInverseTerms_iff {q : (j : ℕ) → LocalHomogeneousSymbol U W V
     refine Finset.sum_congr rfl fun j hj ↦ ?_
     rw [ih j (by simpa using Finset.mem_range.1 hj)]
 
-/-! ### Classical symbols on `U` with the formal inverse as expansion -/
+/-! ### Classical symbols on $`U` with the formal inverse as expansion -/
 
-/-- **Formal left parametrix on an open set.** An elliptic classical symbol `a` of order `m` on
-`U` has a classical left inverse of order `-m` on `U` up to formal composition: a classical symbol
-`b` on `U` whose principal symbol is `a_m⁻¹` and whose expansion composes formally with that of
-`a` to the identity. -/
+/-- *Formal left parametrix on an open set.* An elliptic classical symbol {lean}`a` of order
+{lean}`m` on {lean}`U` has a classical left inverse of order $`-m` on {lean}`U` up to formal
+composition: a classical symbol $`b` on {lean}`U` whose principal symbol is $`a_m^{-1}` and whose
+expansion composes formally with that of {lean}`a` to the identity. -/
 theorem exists_sharpTerms_eq_left :
     ∃ b : LocalClassicalSymbol U W V (-m),
       b.principal = a.principal.inverse (isElliptic_def.1 ha) ∧
@@ -262,10 +268,10 @@ theorem exists_sharpTerms_eq_left :
   refine ⟨b, ext_of_mem fun x _ ξ _ ↦ ?_, (a.eq_leftInverseTerms_iff ha).1 hb⟩
   rw [coefficient_principal, hb, coefficient_leftInverseTerms_zero, coefficient_inverse]
 
-/-- **Formal right parametrix on an open set.** An elliptic classical symbol `a` of order `m` on
-`U` has a classical right inverse of order `-m` on `U` up to formal composition: a classical
-symbol `b` on `U` whose principal symbol is `a_m⁻¹` and whose expansion composes formally with
-that of `a` to the identity. -/
+/-- *Formal right parametrix on an open set.* An elliptic classical symbol {lean}`a` of order
+{lean}`m` on {lean}`U` has a classical right inverse of order $`-m` on {lean}`U` up to formal
+composition: a classical symbol $`b` on {lean}`U` whose principal symbol is $`a_m^{-1}` and whose
+expansion composes formally with that of {lean}`a` to the identity. -/
 theorem exists_sharpTerms_eq_right :
     ∃ b : LocalClassicalSymbol U W V (-m),
       b.principal = a.principal.inverse (isElliptic_def.1 ha) ∧
@@ -276,8 +282,8 @@ theorem exists_sharpTerms_eq_right :
   rw [coefficient_principal, hb, coefficient_rightInverseTerms_zero, coefficient_inverse]
 
 include ha in
-/-- Two classical symbols on `U` whose expansions are formal left inverses of the expansion of an
-elliptic classical symbol on `U` differ by a smoothing symbol on `U`. -/
+/-- Two classical symbols on {lean}`U` whose expansions are formal left inverses of the expansion of
+an elliptic classical symbol on {lean}`U` differ by a smoothing symbol on {lean}`U`. -/
 theorem isSmoothing_toLocalSymbol_sub_of_sharpTerms_left {b b' : LocalClassicalSymbol U W V (-m)}
     (hb₀ : sharpTerms b.term a.term 0 = (id U V).castDegree (by simp))
     (hb : ∀ k, sharpTerms b.term a.term (k + 1) = 0)
@@ -288,8 +294,8 @@ theorem isSmoothing_toLocalSymbol_sub_of_sharpTerms_left {b b' : LocalClassicalS
     (a.eq_leftInverseTerms_iff ha).2 ⟨hb'₀, hb'⟩]
 
 include ha in
-/-- Two classical symbols on `U` whose expansions are formal right inverses of the expansion of an
-elliptic classical symbol on `U` differ by a smoothing symbol on `U`. -/
+/-- Two classical symbols on {lean}`U` whose expansions are formal right inverses of the expansion
+of an elliptic classical symbol on {lean}`U` differ by a smoothing symbol on {lean}`U`. -/
 theorem isSmoothing_toLocalSymbol_sub_of_sharpTerms_right {b b' : LocalClassicalSymbol U W V (-m)}
     (hb₀ : sharpTerms a.term b.term 0 = (id U W).castDegree (by simp))
     (hb : ∀ k, sharpTerms a.term b.term (k + 1) = 0)
@@ -332,7 +338,7 @@ namespace ClassicalSymbol
 variable [CompleteSpace V] (a : ClassicalSymbol n V W m) (ha : a.IsElliptic)
 
 /-- On an open set, the formal left inverse of the restriction of an elliptic classical symbol on
-`ℝⁿ` is the restriction of its formal left inverse. -/
+$`\mathbb{R}^n` is the restriction of its formal left inverse. -/
 theorem leftInverseTerms_restrict :
     (restrict U a).leftInverseTerms ha.restrict =
       fun k ↦ HomogeneousSymbol.restrict U (a.leftInverseTerms (isElliptic_def.1 ha) k) := by
@@ -344,7 +350,7 @@ theorem leftInverseTerms_restrict :
   · rw [ht, ← restrict_sharpTerms, sharpTerms_leftInverseTerms_succ, map_zero]
 
 /-- On an open set, the formal right inverse of the restriction of an elliptic classical symbol on
-`ℝⁿ` is the restriction of its formal right inverse. -/
+$`\mathbb{R}^n` is the restriction of its formal right inverse. -/
 theorem rightInverseTerms_restrict :
     (restrict U a).rightInverseTerms ha.restrict =
       fun k ↦ HomogeneousSymbol.restrict U (a.rightInverseTerms (isElliptic_def.1 ha) k) := by

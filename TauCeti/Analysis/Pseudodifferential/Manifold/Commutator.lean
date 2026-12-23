@@ -14,97 +14,109 @@ import TauCeti.Analysis.Pseudodifferential.Composition.Compression
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of pseudodifferential operators on a manifold
 
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold `M` modelled on `ℝⁿ`
-(`TauCeti.classicalPseudodifferentialOperators`) and `f` a real smooth function on `M`. The
-commutator `⁅f, P⁆ = f P - P f` has order `m - 1`
-(`TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`), because the principal symbols of
-`f P` and `P f` agree. This file computes its principal symbol of order `m - 1`, the Poisson bracket
-formula (Hörmander III, Theorem 18.1.8; Taylor, Lecture I, (2.5)–(2.7)): at a nonzero covector
-`ξ ∈ T*ₓM`,
+Let $`P` be a classical pseudodifferential operator of order $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`) and $`f` a real smooth
+function on $`M`. The commutator $`[f, P] = f P - P f` has order $`m - 1`
+({name}`TauCeti.lie_mulLeft_mem_classicalPseudodifferentialOperators`), because the principal
+symbols of $`f P` and $`P f` agree. This file computes its principal symbol of order $`m - 1`, the
+Poisson bracket formula (Hörmander III, Theorem 18.1.8; Taylor, Lecture I, (2.5)–(2.7)): at a
+nonzero covector $`\xi \in T^*_x M`,
 
-`σ_{m-1}(⁅f, P⁆)(x, ξ) = i d/dt σ_m(P)(x, ξ + t df_x)|_{t = 0}`
+$`\sigma_{m-1}([f, P])(x, \xi) = i \frac{d}{dt} \sigma_m(P)(x, \xi + t\, df_x)|_{t = 0}`
 
-(`TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`), the derivative of `σ_m(P)(x, ·)` in the
-direction of the covector `df_x`. In coordinates this is `i ∑ₖ ∂ₖf ∂_{ξₖ} σ_m(P)`. Iterating, the
-`k`-fold commutator `[⋯[P, f], …, f]` (`TauCeti.smulCommutator`) has order `m - k`
-(`TauCeti.smulCommutator_pow_mem_classicalPseudodifferentialOperators`) and principal symbol
-`(-i) ^ k d^k/dt^k σ_m(P)(x, ξ + t df_x)|_{t = 0}`
-(`TauCeti.classicalPrincipalSymbol_smulCommutator_pow_ofReal`).
+({forward}`TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`), the derivative of
+$`\sigma_m(P)(x, \cdot)` in the direction of the covector $`df_x`. In coordinates this is
+$`i \sum_k \partial_k f \, \partial_{\xi_k} \sigma_m(P)`. Iterating, the $`k`-fold commutator
+$`[\cdots[P, f], \ldots, f]` ({name}`TauCeti.smulCommutator`) has order $`m - k`
+({forward}`TauCeti.smulCommutator_pow_mem_classicalPseudodifferentialOperators`) and principal
+symbol $`(-i)^k d^k/dt^k \sigma_m(P)(x, \xi + t df_x)|_{t = 0}`
+({forward}`TauCeti.classicalPrincipalSymbol_smulCommutator_pow_ofReal`).
 
-More generally, if `P` and `Q` are classical pseudodifferential operators of orders `m'` and `m`,
-the commutator `⁅P, Q⁆` has order `m' + m - 1`
-(`TauCeti.lie_mem_classicalPseudodifferentialOperators`), and its principal symbol is `-i` times the
-Poisson bracket of the principal symbols `p = σ_{m'}(P)` and `q = σ_m(Q)`. In a chart `e`, where
-the principal symbols are functions of a position `y` and a frequency `η`
-(`TauCeti.chartClassicalPrincipalSymbol`), this reads
+More generally, if $`P` and $`Q` are classical pseudodifferential operators of orders $`m'` and
+$`m`, the commutator $`[P, Q]` has order $`m' + m - 1`
+({name}`TauCeti.lie_mem_classicalPseudodifferentialOperators`), and its principal symbol is $`-i`
+times the Poisson bracket of the principal symbols $`p = \sigma_{m'}(P)` and $`q = \sigma_m(Q)`. In
+a chart $`e`, where the principal symbols are functions of a position $`y` and a frequency $`\eta`
+({name}`TauCeti.chartClassicalPrincipalSymbol`), this reads
 
-`σ_{m'+m-1}(⁅P, Q⁆)(y, η) = -i ∑ₖ (∂_{ηₖ} p ∂_{yₖ} q - ∂_{yₖ} p ∂_{ηₖ} q)`
+$`\sigma_{m'+m-1}([P, Q])(y, \eta) = -i \sum_k (\partial_{\eta_k} p \, \partial_{y_k} q - \partial_{y_k} p \, \partial_{\eta_k} q)`
 
-at nonzero frequencies (`TauCeti.chartClassicalPrincipalSymbol_lie`). The proof reads `⁅P, Q⁆` in
-the chart as `φ Op(a # b - b # a) φ` up to an operator of order `-∞`, for the chart symbols `a`, `b`
-of `P`, `Q` and a cutoff `φ` equal to `1` near `y`: the part of `⁅P, Q⁆` that leaves the chart is
-removed by pseudolocality. The Euclidean Poisson bracket formula
-(`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_scalar`) then applies to `a` and
-`b`, whose principal symbols near `y` are those of `P` and `Q` read in the chart.
+at nonzero frequencies ({forward}`TauCeti.chartClassicalPrincipalSymbol_lie`). The proof reads
+$`[P, Q]` in the chart as $`\varphi \operatorname{Op}(a \# b - b \# a) \varphi` up to an operator of
+order $`-\infty`, for the chart symbols $`a`, $`b` of $`P`, $`Q` and a cutoff $`\varphi` equal to
+$`1` near $`y`: the part of $`[P, Q]` that leaves the chart is removed by pseudolocality. The
+Euclidean Poisson bracket formula
+({name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator_of_scalar`) then applies to $`a`
+and $`b`, whose principal symbols near $`y` are those of $`P` and $`Q` read in the chart.
 
-It then treats **square partitions of unity**, smooth functions `gᵢ` with `∑ᵢ gᵢ² = 1`. The
-operator `∑ᵢ gᵢ P gᵢ` is `P` up to order `m - 2`, not only `m - 1`
-(`TauCeti.sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators`), since
+It then treats *square partitions of unity*, smooth functions $`g_i` with $`\sum_i g_i^2 = 1`. The
+operator $`\sum_i g_i P g_i` is $`P` up to order $`m - 2`, not only $`m - 1`
+({forward}`TauCeti.sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators`),
+since
 
-`∑ᵢ gᵢ P gᵢ - P = -½ ∑ᵢ ⁅gᵢ, ⁅gᵢ, P⁆⁆`.
+$`\sum_i g_i P g_i - P = -\frac{1}{2} \sum_i [g_i, [g_i, P]]`.
 
-For real `gᵢ` the first-order terms `i ∑ᵢ gᵢ ∂_ξ σ_m(P) (dgᵢ) = (i/2) ∂_ξ σ_m(P) (d ∑ᵢ gᵢ²)` cancel,
-as the formula above shows. Take cutoffs `ρᵢ` in charts `eᵢ` whose squares add up to `1`, and let
-`aᵢ` be the symbol of the chart compression of `P` by `ρᵢ` and `ρᵢ`, that is, the chart symbol of
-`ρᵢ P ρᵢ`. The symmetric patched quantization `∑ᵢ Op_{eᵢ}(aᵢ)`, localized by cutoffs `φᵢ` and `ψᵢ`
-equal to `1` on the support of `ρᵢ`, is `∑ᵢ ρᵢ P ρᵢ`, and therefore `P` up to order `m - 2`
-(`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators`). It differs by
-an operator of order `m - 2` from the ordinary patched quantization over a partition of unity,
-which is `P` up to order `-∞` (the theorem
-`sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`).
-In general the difference does not have lower order: on `ℝ`, with `D = -i ∂`, square partitions
-give `∑ᵢ χᵢ D² χᵢ = D² + ∑ᵢ (χᵢ')²`. This is the manifold form of the Euclidean comparison
-`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`.
+For real $`g_i` the first-order terms
+$`i \sum_i g_i \, \partial_\xi \sigma_m(P) (dg_i) = \frac{i}{2} \partial_\xi \sigma_m(P) (d \sum_i g_i^2)`
+cancel, as the formula above shows. Take cutoffs $`\rho_i` in charts $`e_i` whose squares add up to
+$`1`, and let $`a_i` be the symbol of the chart compression of $`P` by $`\rho_i` and $`\rho_i`, that
+is, the chart symbol of $`\rho_i P \rho_i`. The symmetric patched quantization
+$`\sum_i \operatorname{Op}_{e_i}(a_i)`, localized by cutoffs $`\varphi_i` and $`\psi_i` equal to
+$`1` on the support of $`\rho_i`, is $`\sum_i \rho_i P \rho_i`, and therefore $`P` up to order
+$`m - 2` ({forward}`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators`). It
+differs by an operator of order $`m - 2` from the ordinary patched quantization over a partition of
+unity, which is $`P` up to order $`-\infty` (the theorem
+{forward (full := TauCeti.sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators)}`sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`).
+In general the difference does not have lower order: on $`\mathbb{R}`, with $`D = -i \partial`,
+square partitions give $`\sum_i \chi_i D^2 \chi_i = D^2 + \sum_i (\chi_i')^2`. This is the manifold
+form of the Euclidean comparison
+{name}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`.
 
 ## The argument
 
-In the preferred chart `e` at `x`, take a cutoff `φ` equal to `1` near `e x` and a cutoff `χ` equal
-to `1` on the support of `φ`, and let `c` be the symbol of the chart compression of `P` by `χ` and
-`χ`. With `h = φ · (f ∘ e⁻¹)`, the chart compression of `⁅f, P⁆` by `φ` and `φ` is
-`u ↦ h Op(c) (φ u) - φ Op(c) (h u)`, the quantization of the difference `h (c # φ) - φ (c # h)` of
-two compressions (`TauCeti.Symbol.compress`). Their expansions to second order
-(`TauCeti.Symbol.exists_coefficient_compress_eq`) leave `i ∑ₖ ∂ₖh ∂_{ξₖ} c` at `e x`, up to a symbol
-of order `m - 2`, which does not change the principal symbol at `e x`
-(`TauCeti.ClassicalSymbol.coefficient_principal_eq_of_forall_coefficient_eq_add`). Reading the
-frequency derivative of `σ(c)(e x, ·)` on `T*ₓM` gives the formula.
+In the preferred chart $`e` at $`x`, take a cutoff $`\varphi` equal to $`1` near $`e(x)` and a
+cutoff $`\chi` equal to $`1` on the support of $`\varphi`, and let $`c` be the symbol of the chart
+compression of $`P` by $`\chi` and $`\chi`. With $`h = \varphi \cdot (f \circ e^{-1})`, the chart
+compression of $`[f, P]` by $`\varphi` and $`\varphi` is
+$`u \mapsto h \operatorname{Op}(c) (\varphi u) - \varphi \operatorname{Op}(c) (h u)`, the
+quantization of the difference $`h (c \# \varphi) - \varphi (c \# h)` of two compressions
+({name}`TauCeti.Symbol.compress`). Their expansions to second order
+({name}`TauCeti.Symbol.exists_coefficient_compress_eq`) leave
+$`i \sum_k \partial_k h \, \partial_{\xi_k} c` at $`e(x)`, up to a symbol of order $`m - 2`, which
+does not change the principal symbol at $`e(x)`
+({name}`TauCeti.ClassicalSymbol.coefficient_principal_eq_of_forall_coefficient_eq_add`). Reading the
+frequency derivative of $`\sigma(c)(e x, \cdot)` on $`T^*_x M` gives the formula.
 
 ## Main results
 
-* `TauCeti.smulCommutator_mem_classicalPseudodifferentialOperators`: the commutator
-  `u ↦ P (g u) - g P u` (`TauCeti.smulCommutator`) has order `m - 1`; this is
-  `-⁅g, P⁆`.
-* `TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`: the principal symbol of `⁅f, P⁆`.
-* `TauCeti.smulCommutator_pow_mem_classicalPseudodifferentialOperators`,
-  `TauCeti.classicalPrincipalSymbol_smulCommutator_pow_ofReal`: the order and the principal symbol
-  of the `k`-fold commutator `[⋯[P, f], …, f]`.
-* `TauCeti.chartClassicalPrincipalSymbol_lie`: the Poisson bracket formula for the principal symbol
-  of `⁅P, Q⁆`, in a chart.
-* `TauCeti.sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators`: square
-  partitions of unity reproduce `P` up to order `m - 2`.
-* `TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators` and
-  `sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`: the
-  symmetric patched quantization over a square partition of unity, compared with `P` and with the
-  ordinary patched quantization.
+* {forward}`TauCeti.smulCommutator_mem_classicalPseudodifferentialOperators`: the commutator
+  $`u \mapsto P(g u) - g P u` ({name}`TauCeti.smulCommutator`) has order $`m - 1`; this is
+  $`-[g, P]`.
+* {forward}`TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`: the principal symbol of $`[f, P]`.
+* {forward}`TauCeti.smulCommutator_pow_mem_classicalPseudodifferentialOperators`,
+  {forward}`TauCeti.classicalPrincipalSymbol_smulCommutator_pow_ofReal`: the order and the principal
+  symbol of the $`k`-fold commutator $`[\cdots[P, f], \ldots, f]`.
+* {forward}`TauCeti.chartClassicalPrincipalSymbol_lie`: the Poisson bracket formula for the
+  principal symbol of $`[P, Q]`, in a chart.
+* {forward}`TauCeti.sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators`:
+  square partitions of unity reproduce $`P` up to order $`m - 2`.
+* {forward}`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators` and
+  {forward (full := TauCeti.sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators)}`sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`:
+  the symmetric patched quantization over a square partition of unity, compared with $`P` and with
+  the ordinary patched quantization.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §§2 and 8.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §§2 and 8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
 -/
 
 public section
@@ -122,10 +134,12 @@ section Euclidean
 
 variable {n : ℕ} {m : ℝ}
 
-/-- Let `c` be a classical symbol of order `m`, and `φ`, `h` compactly supported smooth real
-functions with `φ = 1` near `y`. If the classical symbol `s` of order `m - 1` has the coefficient
-`h (c # φ) - φ (c # h)` of the operator `u ↦ h Op(c) (φ u) - φ Op(c) (h u)`, then its principal
-symbol at `y` is `i ∑ₖ ∂ₖh(y) ∂_{ξₖ} σ(c)(y, ·)`. -/
+/-- Let {lean}`c` be a classical symbol of order {lean}`m`, and {lean}`φ`, {lean}`h` compactly
+supported smooth real functions with $`\varphi = 1` near {lean}`y`. If the classical symbol
+{lean}`s` of order $`m - 1` has the coefficient $`h (c \# \varphi) - \varphi (c \# h)` of the
+operator $`u \mapsto h \operatorname{Op}(c) (\varphi u) - \varphi \operatorname{Op}(c) (h u)`, then
+its principal symbol at {lean}`y` is
+$`i \sum_k \partial_k h(y) \, \partial_{\xi_k} \sigma(c)(y, \cdot)`. -/
 private theorem coefficient_principal_eq_of_coefficient_eq_compress_sub
     (c : ClassicalSymbol n ℂ ℂ m) (s : ClassicalSymbol n ℂ ℂ (m - 1))
     {φ h : CoordinateSpace n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
@@ -172,9 +186,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 include he
 
-/-- **The commutator with a real function in a chart.** Let `c` be the symbol of the chart
-compression of `P` by a cutoff `χ` equal to `1` on the support of `φ`. Then the chart compression of
-`⁅f, P⁆` by `φ` and `φ` is `u ↦ h Op(c) (φ u) - φ Op(c) (h u)`, where `h = φ · (f ∘ e⁻¹)`. -/
+/-- *The commutator with a real function in a chart.* Let {lean}`c` be the symbol of the chart
+compression of {lean}`P` by a cutoff {lean}`χ` equal to $`1` on the support of {lean}`φ`. Then the
+chart compression of $`[f, P]` by {lean}`φ` and {lean}`φ` is
+$`u \mapsto h \operatorname{Op}(c) (\varphi u) - \varphi \operatorname{Op}(c) (h u)`, where
+$`h = \varphi \cdot (f \circ e^{-1})`. -/
 private theorem complexChartCompression_lie_mulLeft_ofReal_apply {m : ℝ}
     {φ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ y ∈ tsupport φ, χ y = 1)
     {c : ClassicalSymbol n ℂ ℂ m}
@@ -228,9 +244,10 @@ private theorem complexChartCompression_lie_mulLeft_ofReal_apply {m : ℝ}
   push_cast
   ring
 
-/-- **The chart symbol of the commutator with a real function.** In the setting of
-`complexChartCompression_lie_mulLeft_ofReal_apply`, the symbol `s` of the chart compression of
-`⁅f, P⁆` by `φ` and `φ` has the coefficient `h (c # φ) - φ (c # h)` of two compressions of `c`. -/
+/-- *The chart symbol of the commutator with a real function.* In the setting of
+{name}`complexChartCompression_lie_mulLeft_ofReal_apply`, the symbol {lean}`s` of the chart
+compression of $`[f, P]` by {lean}`φ` and {lean}`φ` has the coefficient
+$`h (c \# \varphi) - \varphi (c \# h)` of two compressions of {lean}`c`. -/
 private theorem coefficient_eq_compress_sub_of_lie_mulLeft_ofReal {m m' : ℝ}
     {φ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ y ∈ tsupport φ, χ y = 1)
     {c : ClassicalSymbol n ℂ ℂ m}
@@ -271,10 +288,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Fibre derivatives of the principal symbol in a chart.** Let `c` be the symbol of the chart
-compression of `P` by a cutoff `χ` with `χ (e x) = 1`, and `η` the frequency of the nonzero
-covector `ξ ∈ T*ₓM` in the chart. If `h` agrees with `f ∘ e⁻¹` near `e x`, the derivative of
-`σ_m(P)(x, ·)` at `ξ` in the direction `df_x` is `∑ₖ ∂ₖh(e x) ∂_{ξₖ} σ(c)(e x, η)`. -/
+/-- *Fibre derivatives of the principal symbol in a chart.* Let {lean}`c` be the symbol of the chart
+compression of {lean}`P` by a cutoff {lean}`χ` with {lean}`χ (e x) = 1`, and $`\eta` the frequency
+of the nonzero covector $`\xi \in T^*_x M` in the chart. If {lean}`h` agrees with $`f \circ e^{-1}`
+near {lean}`e x`, the derivative of $`\sigma_m(P)(x, \cdot)` at {lean}`ξ` in the direction $`df_x`
+is $`\sum_k \partial_k h(e(x)) \, \partial_{\xi_k} \sigma(c)(e(x), \eta)`. -/
 private theorem deriv_classicalPrincipalSymbol_eq_sum_coefficient_frequencyDeriv {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -343,16 +361,17 @@ private theorem deriv_classicalPrincipalSymbol_eq_sum_coefficient_frequencyDeriv
   simp only [ev, η, hL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_restrictScalars',
     ContinuousLinearMap.apply_apply]
 
-/-- **The principal symbol of a commutator with a multiplication operator.** Let `P` be a
-classical pseudodifferential operator of order `m` on `M` and `f` a real smooth function. The
-commutator `⁅f, P⁆ = f P - P f`, of order `m - 1`, has the principal symbol
+/-- *The principal symbol of a commutator with a multiplication operator.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` on {lean}`M` and {lean}`f` a real smooth
+function. The commutator $`[f, P] = f P - P f`, of order $`m - 1`, has the principal symbol
 
-`σ_{m-1}(⁅f, P⁆)(x, ξ) = i d/dt σ_m(P)(x, ξ + t df_x)|_{t = 0}`
+$`\sigma_{m-1}([f, P])(x, \xi) = i \frac{d}{dt} \sigma_m(P)(x, \xi + t\, df_x)|_{t = 0}`
 
-at every nonzero covector `ξ ∈ T*ₓM`: the derivative of `σ_m(P)(x, ·)` at `ξ` in the direction of
-the covector `df_x`. In coordinates this is `i ∑ₖ ∂ₖf ∂_{ξₖ} σ_m(P) = -i {f, σ_m(P)}`, the Poisson
-bracket formula. At `ξ = 0` the left side vanishes while the right side need not, for instance
-when `σ_m(P)(x, ·)` is linear. -/
+at every nonzero covector $`\xi \in T^*_x M`: the derivative of $`\sigma_m(P)(x, \cdot)` at
+{lean}`ξ` in the direction of the covector $`df_x`. In coordinates this is
+$`i \sum_k \partial_k f \, \partial_{\xi_k} \sigma_m(P) = -i \{f, \sigma_m(P)\}`, the Poisson
+bracket formula. At $`\xi = 0` the left side vanishes while the right side need not, for instance
+when $`\sigma_m(P)(x, \cdot)` is linear. -/
 theorem classicalPrincipalSymbol_lie_mulLeft_ofReal {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m) (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
     (x : M) {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
@@ -409,9 +428,10 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   {P Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **The commutator away from the diagonal.** With `X = χ` and `Θ = θ` read on `M` and `χ = 1`
-near the support of `θ`, the parts `Θ P (1 - X) Q` and `Θ Q (1 - X) P` of `Θ ⁅P, Q⁆` have order
-`-∞` by pseudolocality, so their difference has order `m' + m - 2`. -/
+/-- *The commutator away from the diagonal.* With $`X = \chi` and $`\Theta = \theta` read on
+{lean}`M` and $`\chi = 1` near the support of {lean}`θ`, the parts $`\Theta P (1 - X) Q` and
+$`\Theta Q (1 - X) P` of $`\Theta [P, Q]` have order $`-\infty` by pseudolocality, so their
+difference has order $`m' + m - 2`. -/
 private theorem mulLeft_comp_comp_mulLeft_one_sub_comp_sub_mem {m m' : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) {θ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -433,11 +453,13 @@ private theorem mulLeft_comp_comp_mulLeft_one_sub_comp_sub_mem {m m' : ℝ}
     rwa [show m - 2 + m' = m' + m - 1 - 1 by ring] at h
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The commutator in a chart.** Let `a` and `b` be the symbols of the chart compressions of `P`
-and `Q` by `χ` and `χ₂`, where `χ = 1` near the support of `θ`, `θ = 1` on the support of `φ`,
-and `χ₂ = 1` on the support of `χ`. Then the chart compression of `⁅P, Q⁆` by `φ` and `φ` is
-`u ↦ φ Op(a # b - b # a) (φ u) + Op(d) u`, where `d` is the chart symbol of the part of `⁅P, Q⁆`
-away from the diagonal (`mulLeft_comp_comp_mulLeft_one_sub_comp_sub_mem`). -/
+/-- *The commutator in a chart.* Let {lean}`a` and {lean}`b` be the symbols of the chart
+compressions of {lean}`P` and {lean}`Q` by {lean}`χ` and {lean}`χ₂`, where $`\chi = 1` near the
+support of {lean}`θ`, $`\theta = 1` on the support of {lean}`φ`, and $`\chi_2 = 1` on the support of
+{lean}`χ`. Then the chart compression of {lean}`⁅P, Q⁆` by {lean}`φ` and {lean}`φ` is
+$`u \mapsto \varphi \operatorname{Op}(a \# b - b \# a) (\varphi u) + \operatorname{Op}(d) u`, where
+$`d` is the chart symbol of the part of {lean}`⁅P, Q⁆` away from the diagonal
+({name}`mulLeft_comp_comp_mulLeft_one_sub_comp_sub_mem`). -/
 private theorem complexChartCompression_lie_apply {m m' : ℝ}
     {φ θ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθφ : ∀ z ∈ tsupport φ, θ z = 1)
     (hχφ : ∀ z ∈ tsupport φ, χ z = 1) (hχ₂χ : ∀ z ∈ tsupport χ, χ₂ z = 1)
@@ -479,10 +501,11 @@ private theorem complexChartCompression_lie_apply {m m' : ℝ}
     OpenPartialHomeomorph.complexChartCompression_mulLeft_comp_of_eq_one he hθφ]
   ring
 
-/-- **The commutator symbol in a chart.** Let `a` and `b` be the symbols of the chart compressions
-of `P` and `Q` by cutoffs `χ` and `χ₂` equal to `1` near `y`. The classical symbol `c₀` of order
-`m' + m - 1` of their commutator `a # b - b # a` has, at `(y, η)` with `η ≠ 0`, the principal
-symbol `-i {p, q}`, for the principal symbols `p` of `P` and `q` of `Q` read in the chart. -/
+/-- *The commutator symbol in a chart.* Let {lean}`a` and {lean}`b` be the symbols of the chart
+compressions of {lean}`P` and {lean}`Q` by cutoffs {lean}`χ` and {lean}`χ₂` equal to $`1` near
+{lean}`y`. The classical symbol $`c_0` of order $`m' + m - 1` of their commutator $`a \# b - b \# a`
+has, at $`(y, \eta)` with $`\eta \ne 0`, the principal symbol $`-i \{p, q\}`, for the principal
+symbols $`p` of {lean}`P` and $`q` of {lean}`Q` read in the chart. -/
 private theorem exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq {m m' : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) {χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -521,15 +544,17 @@ private theorem exists_inclusion_eq_sharpCommutator_and_coefficient_principal_eq
   rw [hlin (fderiv ℝ a.principal.coefficient (y, η) (0, EuclideanSpace.single k 1)),
     hlin (fderiv ℝ a.principal.coefficient (y, η) (EuclideanSpace.single k 1, 0))]
 
-/-- **The Poisson bracket formula.** Let `P` and `Q` be classical pseudodifferential operators of
-orders `m'` and `m` on `M`, so that their commutator `⁅P, Q⁆ = P ∘ Q - Q ∘ P` has order
-`m' + m - 1`. Read the principal symbols `p = σ_{m'}(P)` and `q = σ_m(Q)` in a chart `e` as
-functions of a position `y` and a frequency `η` (`TauCeti.chartClassicalPrincipalSymbol`). Then at
-every point of the chart target and every nonzero frequency,
+/-- *The Poisson bracket formula.* Let {lean}`P` and {lean}`Q` be classical pseudodifferential
+operators of orders {lean}`m'` and {lean}`m` on {lean}`M`, so that their commutator
+{lean}`⁅P, Q⁆ = P ∘ Q - Q ∘ P` has order $`m' + m - 1`. Read the principal symbols
+$`p = \sigma_{m'}(P)` and $`q = \sigma_m(Q)` in a chart {lean}`e` as functions of a position
+{lean}`y` and a frequency {lean}`η` ({name}`TauCeti.chartClassicalPrincipalSymbol`). Then at every
+point of the chart target and every nonzero frequency,
 
-`σ_{m'+m-1}(⁅P, Q⁆) = -i {p, q}`, `{p, q} = ∑ₖ (∂_{ηₖ} p ∂_{yₖ} q - ∂_{yₖ} p ∂_{ηₖ} q)`,
+$`\sigma_{m'+m-1}([P, Q]) = -i \{p, q\}`,
+$`\{p, q\} = \sum_k (\partial_{\eta_k} p \, \partial_{y_k} q - \partial_{y_k} p \, \partial_{\eta_k} q)`,
 
-`-i` times the Poisson bracket of the principal symbols. -/
+$`-i` times the Poisson bracket of the principal symbols. -/
 theorem chartClassicalPrincipalSymbol_lie {m m' : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) {y η : CoordinateSpace n}
@@ -590,10 +615,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ} {ι : Type*} {s : Finset ι}
 
-/-- **Commutators with multiplication operators lose one order.** If `P` is a classical
-pseudodifferential operator of order `m` and `g` a complex-valued smooth function on `M`, the
-commutator `u ↦ P (g u) - g P u` (`TauCeti.smulCommutator`) is a classical pseudodifferential
-operator of order `m - 1`. -/
+/-- *Commutators with multiplication operators lose one order.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` and {lean}`g` a complex-valued smooth function on
+{lean}`M`, the commutator $`u \mapsto P(g u) - g P u` ({name}`TauCeti.smulCommutator`) is a
+classical pseudodifferential operator of order $`m - 1`. -/
 theorem smulCommutator_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -601,10 +626,10 @@ theorem smulCommutator_mem_classicalPseudodifferentialOperators
   rw [smulCommutator_eq_neg_lie_mulLeft]
   exact neg_mem (lie_mulLeft_mem_classicalPseudodifferentialOperators hP g)
 
-/-- **Sums of double commutators with multiplication operators lose two orders.** If `P` is a
-classical pseudodifferential operator of order `m` and the `gᵢ` are complex-valued smooth functions
-on `M`, then `∑ᵢ [[P, gᵢ], gᵢ]` (`TauCeti.smulCommutator`) is a classical pseudodifferential
-operator of order `m - 2`. -/
+/-- *Sums of double commutators with multiplication operators lose two orders.* If {lean}`P` is a
+classical pseudodifferential operator of order {lean}`m` and the $`g_i` are complex-valued smooth
+functions on {lean}`M`, then $`\sum_i [[P, g_i], g_i]` ({name}`TauCeti.smulCommutator`) is a
+classical pseudodifferential operator of order $`m - 2`. -/
 theorem sum_smulCommutator_smulCommutator_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -615,10 +640,11 @@ theorem sum_smulCommutator_smulCommutator_mem_classicalPseudodifferentialOperato
       smulCommutator_mem_classicalPseudodifferentialOperators
         (smulCommutator_mem_classicalPseudodifferentialOperators hP (g i)) (g i)
 
-/-- **Square partitions reproduce an operator modulo order `m - 2`.** If `P` is a classical
-pseudodifferential operator of order `m` and the smooth functions `gᵢ` satisfy `∑ᵢ gᵢ² = 1`, then
-`∑ᵢ gᵢ P gᵢ - P` has order `m - 2`, not only `m - 1`: it is `-½ ∑ᵢ ⁅gᵢ, ⁅gᵢ, P⁆⁆`, and each
-commutator with a multiplication operator lowers the order by one. -/
+/-- *Square partitions reproduce an operator modulo order $`m - 2`.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` and the smooth functions $`g_i` satisfy
+$`\sum_i g_i^2 = 1`, then $`\sum_i g_i P g_i - P` has order $`m - 2`, not only $`m - 1`: it is
+$`-\frac{1}{2} \sum_i [g_i, [g_i, P]]`, and each commutator with a multiplication operator lowers
+the order by one. -/
 theorem sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hg : ∑ i ∈ s, g i ^ 2 = 1) :
@@ -637,12 +663,13 @@ variable {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
   {he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {ρ φ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)} {a : ι → ClassicalSymbol n ℂ ℂ m}
 
-/-- **Symmetric quantization over a square partition of unity.** Let `ρᵢ` be cutoffs in charts
-`eᵢ` whose squares, read on `M`, add up to `1`, and `aᵢ` the symbol of the chart compression of a
-classical pseudodifferential operator `P` of order `m` by `ρᵢ` and `ρᵢ`. If `φᵢ` and `ψᵢ` are
-cutoffs equal to `1` on the supports of the `ρᵢ`, the symmetric patched operator `∑ᵢ Op_{eᵢ}(aᵢ)`,
-localized by `φᵢ` on the left and `ψᵢ` on the right, is `∑ᵢ ρᵢ P ρᵢ`, and it differs from `P` by an
-operator of order `m - 2`. -/
+/-- *Symmetric quantization over a square partition of unity.* Let $`\rho_i` be cutoffs in charts
+$`e_i` whose squares, read on {lean}`M`, add up to $`1`, and $`a_i` the symbol of the chart
+compression of a classical pseudodifferential operator {lean}`P` of order {lean}`m` by $`\rho_i` and
+$`\rho_i`. If $`\varphi_i` and $`\psi_i` are cutoffs equal to $`1` on the supports of the $`\rho_i`,
+the symmetric patched operator $`\sum_i \operatorname{Op}_{e_i}(a_i)`, localized by $`\varphi_i` on
+the left and $`\psi_i` on the right, is $`\sum_i \rho_i P \rho_i`, and it differs from {lean}`P` by
+an operator of order $`m - 2`. -/
 theorem sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hρ : ∑ i ∈ s, (e i).complexCutoffPullback (he i) (ρ i) 1 ^ 2 = 1)
@@ -658,12 +685,12 @@ theorem sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators
     (ha i hi) (hφ i hi) (hψ i hi)]
   exact sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators hP hρ
 
-/-- **The symmetric and the ordinary patched quantizations differ by order `m - 2`.** The symmetric
-quantization of `P` over a square partition of unity
-(`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators`) and the ordinary
-quantization over a partition of unity
-(`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`) differ by an
-operator of order `m - 2`. -/
+/-- *The symmetric and the ordinary patched quantizations differ by order $`m - 2`.* The symmetric
+quantization of {lean}`P` over a square partition of unity
+({name}`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators`) and the
+ordinary quantization over a partition of unity
+({name}`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`) differ by an
+operator of order $`m - 2`. -/
 theorem sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hρ : ∑ i ∈ s, (e i).complexCutoffPullback (he i) (ρ i) 1 ^ 2 = 1)
@@ -704,9 +731,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ}
 
-/-- **Iterated commutators with a function lose one order each.** If `P` is a classical
-pseudodifferential operator of order `m` and `g` a complex-valued smooth function, the `k`-fold
-commutator `[⋯[P, g], …, g]` (`TauCeti.smulCommutator`) has order `m - k`. -/
+/-- *Iterated commutators with a function lose one order each.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` and {lean}`g` a complex-valued smooth function, the
+{lean}`k`-fold commutator $`[\cdots[P, g], \ldots, g]` ({name}`TauCeti.smulCommutator`) has order
+$`m - k`. -/
 theorem smulCommutator_pow_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (k : ℕ) :
@@ -717,16 +745,17 @@ theorem smulCommutator_pow_mem_classicalPseudodifferentialOperators
     rw [pow_succ', mul_apply_eq_comp, Nat.cast_succ, ← sub_sub]
     exact smulCommutator_mem_classicalPseudodifferentialOperators ih g
 
-/-- **The principal symbol of an iterated commutator with a real function.** For a classical
-pseudodifferential operator `P` of order `m` and a real smooth function `f`, the `k`-fold
-commutator `[⋯[P, f], …, f]` of order `m - k` has the principal symbol
+/-- *The principal symbol of an iterated commutator with a real function.* For a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` and a real smooth function {lean}`f`, the
+{lean}`k`-fold commutator $`[\cdots[P, f], \ldots, f]` of order $`m - k` has the principal symbol
 
-`σ_{m-k}([⋯[P, f], …, f])(x, ξ) = (-i) ^ k d^k/dt^k σ_m(P)(x, ξ + t df_x)|_{t = 0}`
+$`\sigma_{m-k}([\cdots[P, f], \ldots, f])(x, \xi) = (-i)^k d^k/dt^k \sigma_m(P)(x, \xi + t df_x)|_{t = 0}`
 
-at every nonzero covector `ξ ∈ T*ₓM`: up to the factor `(-i) ^ k`, the `k`-th derivative of
-`σ_m(P)(x, ·)` at `ξ` in the direction of `df_x`. For `k = 1` this is
-`TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`, since `[P, f] = -⁅f, P⁆`; for instance
-`[D, x] = -i` for `D = -i d/dx` on `ℝ`, whose principal symbol is `ξ`. -/
+at every nonzero covector $`\xi \in T^*_x M`: up to the factor $`(-i)^k`, the {lean}`k`-th
+derivative of $`\sigma_m(P)(x, \cdot)` at {lean}`ξ` in the direction of $`df_x`. For $`k = 1` this
+is {name}`TauCeti.classicalPrincipalSymbol_lie_mulLeft_ofReal`, since $`[P, f] = -[f, P]`; for
+instance $`[D, x] = -i` for $`D = -i \frac{d}{dx}` on $`\mathbb{R}`, whose principal symbol is
+{lean}`ξ`. -/
 theorem classicalPrincipalSymbol_smulCommutator_pow_ofReal
     (hP : P ∈ classicalPseudodifferentialOperators m) (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
     (k : ℕ) (x : M) {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :

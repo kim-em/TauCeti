@@ -17,78 +17,95 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Kohn–Nirenberg quantization
 
-The left quantization `Op(a) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) u(y) dy dξ` of a
-coefficient `a : E × E → (V →L[ℂ] W)` is formally the integral operator with kernel
+The left quantization
+$`\operatorname{Op}(a) u (x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) a(x, \xi) u(y) \, dy \, d\xi`
+of a coefficient $`a` on $`E \times E` with values in the continuous $`\mathbb{C}`-linear maps from
+$`V` to $`W` is formally the integral operator with kernel
 
-`K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ = ∫ exp(2πi ⟪ζ, x - y⟫) a(x, 2πζ) dζ`,
+$`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi\rangle) a(x, \xi) \, d\xi = \int \exp(2\pi i \langle \zeta, x - y\rangle) a(x, 2\pi\zeta) \, d\zeta`,
 
-the inverse Fourier transform of the rescaled frequency slice `ζ ↦ a(x, 2πζ)`, evaluated at the
-displacement `x - y`. For a general symbol of order `m` this integral does not converge and `K_a`
-is a distribution. When the frequency slice `ξ ↦ a(x, ξ)` is integrable, which holds for a symbol
-of order `m < -n` with `n = finrank ℝ E`, the integral converges absolutely and `K_a` is an honest
-function. This file defines `TauCeti.quantizationKernel a x y` by the absolutely convergent
-formula, and proves for such coefficients that it is the kernel of `TauCeti.quantizeSchwartzValue`.
-For a coefficient whose frequency slice is not integrable the Bochner integral has the junk value
-`0`; in particular the definition is not the kernel of the identity, which is the Dirac mass on
-the diagonal.
+the inverse Fourier transform of the rescaled frequency slice $`\zeta \mapsto a(x, 2\pi\zeta)`,
+evaluated at the displacement $`x - y`. For a general symbol of order $`m` this integral does not
+converge and $`K_a` is a distribution. When the frequency slice $`\xi \mapsto a(x, \xi)` is
+integrable, which holds for a symbol of order $`m < -n` with
+$`n = \operatorname{finrank}(\mathbb{R}, E)`, the integral converges absolutely and $`K_a` is an
+honest function. This file defines {forward}`TauCeti.quantizationKernel` applied to $`a`, $`x` and
+$`y` by the absolutely convergent formula, and proves for such coefficients that it is the kernel of
+{name}`TauCeti.quantizeSchwartzValue`. For a coefficient whose frequency slice is not integrable the
+Bochner integral has the junk value $`0`; in particular the definition is not the kernel of the
+identity, which is the Dirac mass on the diagonal.
 
 ## Main results
 
-* `TauCeti.quantizationKernel_eq_fourierInv` and `TauCeti.quantizationKernel_eq_smul_integral`:
-  the kernel is the inverse Fourier transform of the rescaled frequency slice, equivalently the
-  angular-frequency integral `(2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`.
-* `TauCeti.norm_quantizationKernel_le`: `‖K_a(x, y)‖ ≤ (2π)⁻ⁿ ∫ ‖a(x, ξ)‖ dξ`, uniformly in `y`.
-* `TauCeti.norm_quantizationKernel_sub_quantizationKernel_right_le` and
-  `TauCeti.norm_quantizationKernel_sub_quantizationKernel_left_le`: the increments of `K_a` in
-  each variable are bounded by the increment times the first frequency moment
-  `∫ ‖ξ‖ ‖a(x, ξ)‖ dξ`, plus, in the first variable, the increment of the coefficient.
-* `TauCeti.continuous_quantizationKernel_right` and `TauCeti.continuous_quantizationKernel`:
-  `y ↦ K_a(x, y)` is continuous when the frequency slice at `x` is integrable, and `K_a` is jointly
-  continuous for a continuous coefficient with growth bounds `‖a(x, ξ)‖ ≤ C_K ⟨ξ⟩ ^ m`, `m < -n`,
-  uniform for `x` in compact sets.
-* `TauCeti.quantizeSchwartzValue_eq_integral_quantizationKernel`: **kernel representation**,
-  `Op(a) u (x) = ∫ K_a(x, y) u(y) dy` for every Schwartz function `u`.
-* `TauCeti.eq_quantizationKernel_of_forall`: **uniqueness**, a continuous kernel representing
-  `u ↦ Op(a) u (x)` on Schwartz functions is `y ↦ K_a(x, y)`.
-* `TauCeti.inner_smul_quantizationKernel`: multiplying the kernel by `⟪x - y, v⟫` corresponds to
-  the frequency derivative `i ∂_{ξ, v}` of the coefficient, which lowers the order of a symbol by
-  one. This is the first-order case `⟪x - y, v⟫ K_a = K_{-D_{ξ, v} a}`; iterating it gives
-  `(x - y)^α K_a = K_{(-D_ξ)^α a}` when all the derivatives are integrable, the identity behind
-  the smoothness and decay of pseudodifferential kernels off the diagonal.
-* `TauCeti.Symbol.integrable_coefficient`, `TauCeti.Symbol.continuous_quantizationKernel` and
-  `TauCeti.Symbol.quantizationKernel_frequencyDeriv`: for a symbol `a ∈ S^m_{1,0}` with `m < -n`
-  the frequency slices are integrable, the kernel is continuous, and the kernel of `∂_{ξ_j} a` is
-  `-i (x - y)_j K_a(x, y)`.
-* `TauCeti.contDiff_quantizationKernel_of_bound` and `TauCeti.Symbol.contDiff_quantizationKernel`:
-  **smoothness**, the kernel of a coefficient of order `m` is `C^k` when `m + k < -n`; each
-  derivative of the integrand in `(x, y)` costs one power of the frequency.
-* `TauCeti.Symbol.IsSmoothing.contDiff_quantizationKernel`: the kernel of a smoothing symbol is
-  `C^∞`; `TauCeti.Symbol.IsSmoothing.integrable_coefficient`: its frequency slices are integrable.
-* `TauCeti.Symbol.quantizationKernel_frequencyLaplacian` and
-  `TauCeti.Symbol.quantizationKernel_frequencyLaplacianPow_add`: for `m < -n` the kernel of the
-  frequency Laplacian `Δ_ξ a` is `-‖x - y‖² K_a(x, y)`, and iterating, the kernel of
-  `Δ_ξ^(N + k) a` is `(-‖x - y‖²)^k K_{Δ_ξ^N a}(x, y)` once `m - 2N < -n`.
-* `TauCeti.Symbol.quantizationKernel_mixedDeriv_replicate` and
-  `TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`: iterating, the kernel of
-  `∂_{ξ_j}^k a` is `(-i (x - y)_j)^k K_a(x, y)`, so the kernel decays off the diagonal at a rate
-  controlled by the frequency integrals of the derivatives: if `∫ ‖a(x, ξ)‖ dξ ≤ A` and
-  `∫ ‖∂_{ξ_j}^N a(x, ξ)‖ dξ ≤ A R^N` for every `j`, then
-  `(1 + ‖x - y‖ / R)^N ‖K_a(x, y)‖ ≤ 2^N (1 + √n^N) (2π)⁻ⁿ A`.
-* `TauCeti.adjoint_quantizationKernel_eq_fourierInv` and
-  `TauCeti.integral_quantizationKernel_comp_adjoint`: for Hilbert-space coefficients, the adjoint
-  `K_b(z, y)†` is an inverse Fourier transform in `y`, and by Plancherel's theorem in the middle
-  variable the kernel of `Op(a) Op(b)†` is
-  `∫ K_a(x, y) K_b(z, y)† dy = ∫ exp(2πi ⟪ζ, x - z⟫) a(x, 2πζ) b(z, 2πζ)† dζ`.
+* {forward}`TauCeti.quantizationKernel_eq_fourierInv` and
+  {forward}`TauCeti.quantizationKernel_eq_smul_integral`: the kernel is the inverse Fourier
+  transform of the rescaled frequency slice, equivalently the angular-frequency integral
+  $`(2\pi)^{-n} \int \exp(i \langle x - y, \xi\rangle) a(x, \xi) \, d\xi`.
+* {forward}`TauCeti.norm_quantizationKernel_le`:
+  $`\|K_a(x, y)\| \le (2\pi)^{-n} \int \|a(x, \xi)\| \, d\xi`, uniformly in $`y`.
+* {forward}`TauCeti.norm_quantizationKernel_sub_quantizationKernel_right_le` and
+  {forward}`TauCeti.norm_quantizationKernel_sub_quantizationKernel_left_le`: the increments of
+  $`K_a` in each variable are bounded by the increment times the first frequency moment
+  $`\int \|\xi\| \|a(x, \xi)\| \, d\xi`, plus, in the first variable, the increment of the
+  coefficient.
+* {forward}`TauCeti.continuous_quantizationKernel_right` and
+  {forward}`TauCeti.continuous_quantizationKernel`: $`y \mapsto K_a(x, y)` is continuous when the
+  frequency slice at $`x` is integrable, and $`K_a` is jointly continuous for a continuous
+  coefficient with growth bounds $`\|a(x, \xi)\| \le C_K \langle\xi\rangle^m`, $`m < -n`, uniform
+  for $`x` in compact sets.
+* {forward}`TauCeti.quantizeSchwartzValue_eq_integral_quantizationKernel`: *kernel representation*,
+  $`\operatorname{Op}(a) u (x) = \int K_a(x, y) u(y) \, dy` for every Schwartz function $`u`.
+* {forward}`TauCeti.eq_quantizationKernel_of_forall`: *uniqueness*, a continuous kernel representing
+  $`u \mapsto \operatorname{Op}(a) u (x)` on Schwartz functions is $`y \mapsto K_a(x, y)`.
+* {forward}`TauCeti.inner_smul_quantizationKernel`: multiplying the kernel by
+  $`\langle x - y, v\rangle` corresponds to the frequency derivative $`i \partial_{\xi, v}` of the
+  coefficient, which lowers the order of a symbol by one. This is the first-order case
+  $`\langle x - y, v\rangle K_a = K_{-D_{\xi, v} a}`; iterating it gives
+  $`(x - y)^{\alpha} K_a = K_{(-D_{\xi})^{\alpha} a}` when all the derivatives are integrable, the
+  identity behind the smoothness and decay of pseudodifferential kernels off the diagonal.
+* {forward}`TauCeti.Symbol.integrable_coefficient`,
+  {forward}`TauCeti.Symbol.continuous_quantizationKernel` and
+  {forward}`TauCeti.Symbol.quantizationKernel_frequencyDeriv`: for a symbol $`a \in S^m_{1,0}` with
+  $`m < -n` the frequency slices are integrable, the kernel is continuous, and the kernel of
+  $`\partial_{\xi_j} a` is $`-i (x - y)_j K_a(x, y)`.
+* {forward}`TauCeti.contDiff_quantizationKernel_of_bound` and
+  {forward}`TauCeti.Symbol.contDiff_quantizationKernel`: *smoothness*, the kernel of a coefficient
+  of order $`m` is $`C^k` when $`m + k < -n`; each derivative of the integrand in $`(x, y)` costs
+  one power of the frequency.
+* {forward}`TauCeti.Symbol.IsSmoothing.contDiff_quantizationKernel`: the kernel of a smoothing
+  symbol is $`C^{\infty}`; {forward}`TauCeti.Symbol.IsSmoothing.integrable_coefficient`: its
+  frequency slices are integrable.
+* {forward}`TauCeti.Symbol.quantizationKernel_frequencyLaplacian` and
+  {forward}`TauCeti.Symbol.quantizationKernel_frequencyLaplacianPow_add`: for $`m < -n` the kernel
+  of the frequency Laplacian $`\Delta_{\xi} a` is $`-\|x - y\|^2 K_a(x, y)`, and iterating, the
+  kernel of $`\Delta_{\xi}^{N + k} a` is $`(-\|x - y\|^2)^k K_{\Delta_{\xi}^N a}(x, y)` once
+  $`m - 2N < -n`.
+* {forward}`TauCeti.Symbol.quantizationKernel_mixedDeriv_replicate` and
+  {forward}`TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`: iterating, the
+  kernel of $`\partial_{\xi_j}^k a` is $`(-i (x - y)_j)^k K_a(x, y)`, so the kernel decays off the
+  diagonal at a rate controlled by the frequency integrals of the derivatives: if
+  $`\int \|a(x, \xi)\| \, d\xi \le A` and $`\int \|\partial_{\xi_j}^N a(x, \xi)\| \, d\xi \le A R^N`
+  for every $`j`, then
+  $`(1 + \|x - y\| / R)^N \|K_a(x, y)\| \le 2^N (1 + \sqrt{n}^N) (2\pi)^{-n} A`.
+* {forward}`TauCeti.adjoint_quantizationKernel_eq_fourierInv` and
+  {forward}`TauCeti.integral_quantizationKernel_comp_adjoint`: for Hilbert-space coefficients, the
+  adjoint $`K_b(z, y)^{\dagger}` is an inverse Fourier transform in $`y`, and by Plancherel's
+  theorem in the middle variable the kernel of
+  $`\operatorname{Op}(a) \operatorname{Op}(b)^{\dagger}` is
+  $`\int K_a(x, y) K_b(z, y)^{\dagger} \, dy = \int \exp(2\pi i \langle \zeta, x - z\rangle) a(x, 2\pi\zeta) b(z, 2\pi\zeta)^{\dagger} \, d\zeta`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.1)–(1.4).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -104,13 +121,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The kernel of the left (Kohn–Nirenberg) quantization of a coefficient map `a(x, ξ)`:
+/-- The kernel of the left (Kohn–Nirenberg) quantization of a coefficient map $`a(x, \xi)`:
 
-`quantizationKernel a x y = ∫ exp(2πi ⟪ζ, x - y⟫) a(x, 2πζ) dζ`.
+$`\operatorname{quantizationKernel}(a, x, y) = \int \exp(2\pi i \langle \zeta, x - y\rangle) a(x, 2\pi\zeta) \, d\zeta`.
 
-It is the kernel of `quantizeSchwartzValue a` when `ξ ↦ a(x, ξ)` is integrable
-(`quantizeSchwartzValue_eq_integral_quantizationKernel`); otherwise the integral has the junk
-value `0`. See `quantizationKernel_eq_smul_integral` for the formula in the angular frequency. -/
+It is the kernel of {lean}`quantizeSchwartzValue a` when $`\xi \mapsto a(x, \xi)` is integrable
+({forward}`quantizeSchwartzValue_eq_integral_quantizationKernel`); otherwise the integral has the
+junk value $`0`. See {forward}`quantizationKernel_eq_smul_integral` for the formula in the angular
+frequency. -/
 def quantizationKernel (a : E × E → V →L[ℂ] W) (x y : E) : V →L[ℂ] W :=
   ∫ ζ, 𝐞 ⟪ζ, x - y⟫ • a (x, (2 * π) • ζ)
 
@@ -119,13 +137,14 @@ theorem quantizationKernel_def (a : E × E → V →L[ℂ] W) (x y : E) :
   (rfl)
 
 /-- The kernel is the inverse Fourier transform of the rescaled frequency slice, evaluated at the
-displacement `x - y`. -/
+displacement $`x - y`. -/
 theorem quantizationKernel_eq_fourierInv (a : E × E → V →L[ℂ] W) (x y : E) :
     quantizationKernel a x y = 𝓕⁻ (fun ζ ↦ a (x, (2 * π) • ζ)) (x - y) := by
   rw [quantizationKernel_def, Real.fourierInv_eq]
 
-/-- **Change of frequency.** With `n = finrank ℝ E`, the kernel is the angular-frequency integral
-`(2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`. -/
+/-- *Change of frequency.* With $`n = \operatorname{finrank}(\mathbb{R}, E)`, the kernel is the
+angular-frequency integral $`(2\pi)^{-n} \int \exp(i \langle x - y, \xi\rangle) a(x, \xi) \, d\xi`.
+-/
 theorem quantizationKernel_eq_smul_integral (a : E × E → V →L[ℂ] W) (x y : E) :
     quantizationKernel a x y = ((2 * π) ^ finrank ℝ E)⁻¹ •
       ∫ ξ, Complex.exp (⟪x - y, ξ⟫ * Complex.I) • a (x, ξ) := by
@@ -136,14 +155,15 @@ theorem quantizationKernel_eq_smul_integral (a : E × E → V →L[ℂ] W) (x y 
 
 variable {a : E × E → V →L[ℂ] W} {x : E}
 
-/-- The kernel integrand at `(x, y)` is integrable when the frequency slice `ξ ↦ a(x, ξ)` is. -/
+/-- The kernel integrand at $`(x, y)` is integrable when the frequency slice
+$`\xi \mapsto a(x, \xi)` is. -/
 theorem integrable_quantizationKernel_integrand (ha : Integrable (fun ξ ↦ a (x, ξ))) (y : E) :
     Integrable (fun ζ ↦ 𝐞 ⟪ζ, x - y⟫ • a (x, (2 * π) • ζ)) := by
   simpa only [inner_neg_right, neg_neg] using
     (Real.fourierIntegral_convergent_iff (-(x - y))).2 (ha.comp_smul two_pi_pos.ne')
 
-/-- The kernel `y ↦ K_a(x, y)` is the Fourier transform, with respect to the flipped pairing, of
-`ζ ↦ 𝐞 ⟪ζ, x⟫ • a(x, 2πζ)`. -/
+/-- The kernel $`y \mapsto K_a(x, y)` is the Fourier transform, with respect to the flipped pairing,
+of $`\zeta \mapsto \mathbf{e}(\langle \zeta, x\rangle) \cdot a(x, 2\pi\zeta)`. -/
 theorem fourierIntegral_flip_eq_quantizationKernel (a : E × E → V →L[ℂ] W) (x y : E) :
     VectorFourier.fourierIntegral 𝐞 volume (innerₗ E).flip
       (fun ζ ↦ 𝐞 ⟪ζ, x⟫ • a (x, (2 * π) • ζ)) y = quantizationKernel a x y := by
@@ -152,20 +172,23 @@ theorem fourierIntegral_flip_eq_quantizationKernel (a : E × E → V →L[ℂ] W
   rw [smul_smul, ← AddChar.map_add_eq_mul, LinearMap.flip_apply, innerₗ_apply_apply,
     real_inner_comm, inner_sub_right, neg_add_eq_sub]
 
-/-- The change of variables `ξ = 2πζ` in a real integral over `E`, with `n = finrank ℝ E`:
-`∫ g(2πζ) dζ = (2π)⁻ⁿ ∫ g(ξ) dξ`. -/
+/-- The change of variables $`\xi = 2\pi\zeta` in a real integral over {lean}`E`, with
+$`n = \operatorname{finrank}(\mathbb{R}, E)`:
+$`\int g(2\pi\zeta) \, d\zeta = (2\pi)^{-n} \int g(\xi) \, d\xi`. -/
 private theorem integral_comp_two_pi_smul (g : E → ℝ) :
     ∫ ζ, g ((2 * π) • ζ) = ((2 * π) ^ finrank ℝ E)⁻¹ * ∫ ξ, g ξ := by
   rw [Measure.integral_comp_smul, smul_eq_mul, abs_of_pos (by positivity)]
 
-/-- The integral of the norm of the kernel integrand at `(x, y)` is `(2π)⁻ⁿ ∫ ‖a(x, ξ)‖ dξ`. -/
+/-- The integral of the norm of the kernel integrand at $`(x, y)` is
+$`(2\pi)^{-n} \int \|a(x, \xi)\| \, d\xi`. -/
 theorem integral_norm_quantizationKernel_integrand {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℂ F] (a : E × E → F) (x y : E) :
     ∫ ζ, ‖𝐞 ⟪ζ, x - y⟫ • a (x, (2 * π) • ζ)‖ = ((2 * π) ^ finrank ℝ E)⁻¹ * ∫ ξ, ‖a (x, ξ)‖ := by
   simp_rw [Circle.norm_smul (E := F)]
   exact integral_comp_two_pi_smul fun ξ ↦ ‖a (x, ξ)‖
 
-/-- **Uniform bound.** `‖K_a(x, y)‖ ≤ (2π)⁻ⁿ ∫ ‖a(x, ξ)‖ dξ` for every `y`. -/
+/-- *Uniform bound.* $`\|K_a(x, y)\| \le (2\pi)^{-n} \int \|a(x, \xi)\| \, d\xi` for every
+{lean}`y`. -/
 theorem norm_quantizationKernel_le (a : E × E → V →L[ℂ] W) (x y : E) :
     ‖quantizationKernel a x y‖ ≤ ((2 * π) ^ finrank ℝ E)⁻¹ * ∫ ξ, ‖a (x, ξ)‖ := by
   rw [quantizationKernel_def]
@@ -196,17 +219,17 @@ theorem quantizationKernel_add {b : E × E → V →L[ℂ] W} (ha : Integrable (
   congr 1 with ζ
   simp only [Pi.add_apply, Circle.smul_def, smul_add]
 
-/-- **Continuity in the second variable.** If the frequency slice `ξ ↦ a(x, ξ)` is integrable, then
-`y ↦ K_a(x, y)` is continuous. -/
+/-- *Continuity in the second variable.* If the frequency slice $`\xi \mapsto a(x, \xi)` is
+integrable, then $`y \mapsto K_a(x, y)` is continuous. -/
 theorem continuous_quantizationKernel_right (ha : Integrable (fun ξ ↦ a (x, ξ))) :
     Continuous (quantizationKernel a x) := by
   rw [funext (quantizationKernel_eq_fourierInv a x)]
   exact (VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
     continuous_inner.neg (ha.comp_smul two_pi_pos.ne')).comp (continuous_const.sub continuous_id)
 
-/-- **Increments in the second variable.** If the frequency slice `ξ ↦ a(x, ξ)` and
-`ξ ↦ ‖ξ‖ ‖a(x, ξ)‖` are integrable, then
-`‖K_a(x, y) - K_a(x, y')‖ ≤ (2π)⁻ⁿ ‖y - y'‖ ∫ ‖ξ‖ ‖a(x, ξ)‖ dξ`. -/
+/-- *Increments in the second variable.* If the frequency slice $`\xi \mapsto a(x, \xi)` and
+$`\xi \mapsto \|\xi\| \|a(x, \xi)\|` are integrable, then
+$`\|K_a(x, y) - K_a(x, y')\| \le (2\pi)^{-n} \|y - y'\| \int \|\xi\| \|a(x, \xi)\| \, d\xi`. -/
 theorem norm_quantizationKernel_sub_quantizationKernel_right_le
     (ha : Integrable (fun ξ ↦ a (x, ξ))) (ha' : Integrable (fun ξ ↦ ‖ξ‖ * ‖a (x, ξ)‖))
     (y y' : E) :
@@ -224,9 +247,9 @@ theorem norm_quantizationKernel_sub_quantizationKernel_right_le
   · rw [integral_const_mul, integral_comp_two_pi_smul fun ξ ↦ ‖ξ‖ * ‖a (x, ξ)‖]
     ring
 
-/-- **Increments in the first variable.** If the frequency slices `ξ ↦ a(x, ξ)` and
-`ξ ↦ a(x', ξ)` and the function `ξ ↦ ‖ξ‖ ‖a(x, ξ)‖` are integrable, then
-`‖K_a(x, y) - K_a(x', y)‖ ≤ (2π)⁻ⁿ (‖x - x'‖ ∫ ‖ξ‖ ‖a(x, ξ)‖ dξ + ∫ ‖a(x, ξ) - a(x', ξ)‖ dξ)`:
+/-- *Increments in the first variable.* If the frequency slices $`\xi \mapsto a(x, \xi)` and
+$`\xi \mapsto a(x', \xi)` and the function $`\xi \mapsto \|\xi\| \|a(x, \xi)\|` are integrable, then
+$`\|K_a(x, y) - K_a(x', y)\| \le (2\pi)^{-n} \left(\|x - x'\| \int \|\xi\| \|a(x, \xi)\| \, d\xi + \int \|a(x, \xi) - a(x', \xi)\| \, d\xi\right)`:
 the first term comes from the phase, the second from the coefficient. -/
 theorem norm_quantizationKernel_sub_quantizationKernel_left_le {x' : E}
     (ha : Integrable (fun ξ ↦ a (x, ξ))) (ha' : Integrable (fun ξ ↦ ‖ξ‖ * ‖a (x, ξ)‖))
@@ -261,9 +284,9 @@ theorem norm_quantizationKernel_sub_quantizationKernel_left_le {x' : E}
       integral_comp_two_pi_smul fun ξ ↦ ‖a (x, ξ) - a (x', ξ)‖]
     ring
 
-/-- **Joint continuity.** For a continuous coefficient whose growth bound
-`‖a(x, ξ)‖ ≤ C_K ⟨ξ⟩ ^ m` with `m < -n` is uniform for `x` in each compact set `K`, the kernel
-`(x, y) ↦ K_a(x, y)` is continuous. -/
+/-- *Joint continuity.* For a continuous coefficient whose growth bound
+$`\|a(x, \xi)\| \le C_K \langle\xi\rangle^m` with $`m < -n` is uniform for $`x` in each compact set
+$`K`, the kernel $`(x, y) \mapsto K_a(x, y)` is continuous. -/
 theorem continuous_quantizationKernel (ha : Continuous a) {m : ℝ} (hm : m < -finrank ℝ E)
     (hC : ∀ K : Set E, IsCompact K →
       ∃ C, ∀ x ∈ K, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
@@ -290,8 +313,8 @@ theorem continuous_quantizationKernel (ha : Continuous a) {m : ℝ} (hm : m < -f
     (hweight.const_mul C)
     (ae_of_all _ fun ζ ↦ (hcont.comp (continuous_id.prodMk continuous_const)).continuousAt)
 
-/-- The phase `(x, y) ↦ 2πi ⟪ζ, x - y⟫` of the kernel integrand at the frequency `ζ`, a real-linear
-map to `ℂ` of norm at most `2 ‖2πζ‖`. -/
+/-- The phase $`(x, y) \mapsto 2\pi i \langle \zeta, x - y\rangle` of the kernel integrand at the
+frequency {lean}`ζ`, a real-linear map to $`\mathbb{C}` of norm at most $`2 \|2\pi\zeta\|`. -/
 private def kernelPhase (ζ : E) : E × E →L[ℝ] ℂ :=
   ((2 * π : ℂ) * Complex.I) • (Complex.ofRealCLM ∘L (innerSL ℝ ζ) ∘L
     (ContinuousLinearMap.fst ℝ E E - ContinuousLinearMap.snd ℝ E E))
@@ -321,9 +344,11 @@ private theorem norm_kernelPhase_le (ζ : E) : ‖kernelPhase ζ‖ ≤ 2 * ‖(
         ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Leibniz bound on the kernel integrand.** If the position derivatives of order at most `k` of
-`a` satisfy `‖D_x^i a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` for `x ∈ s`, then the `i`-th derivative in `p = (x, y)`
-of `exp(2πi ⟪ζ, x - y⟫) a(x, 2πζ)` is at most `C (1 + 2 ‖2πζ‖) ^ i ⟨2πζ⟩ ^ m` for `x ∈ s`. -/
+/-- *Leibniz bound on the kernel integrand.* If the position derivatives of order at most {lean}`k`
+of {lean}`a` satisfy $`\|D_x^i a(x, \xi)\| \le C \langle\xi\rangle^m` for $`x \in s`, then the
+{lean}`i`-th derivative in $`p = (x, y)` of
+$`\exp(2\pi i \langle \zeta, x - y\rangle) a(x, 2\pi\zeta)` is at most
+$`C (1 + 2 \|2\pi\zeta\|)^i \langle 2\pi\zeta\rangle^m` for $`x \in s`. -/
 private theorem norm_iteratedFDeriv_kernelIntegrand_le {a : E × E → V →L[ℂ] W} {k : ℕ}
     {m C : ℝ} (ha : ContDiff ℝ k a) {s : Set E}
     (hC : ∀ i ≤ k, ∀ x ∈ s, ∀ ξ,
@@ -369,10 +394,11 @@ private theorem norm_iteratedFDeriv_kernelIntegrand_le {a : E × E → V →L[�
         rw [Finset.sum_congr rfl fun j _ ↦ mul_comm ((i.choose j : ℝ)) ((2 * ‖ξ‖) ^ j)]
         ring
 
-/-- **Smoothness of the kernel.** Let `a` be a `C^k` coefficient whose position derivatives of
-order at most `k` satisfy `‖D_x^i a(x, ξ)‖ ≤ C_K ⟨ξ⟩ ^ m`, uniformly for `x` in each compact set
-`K`, with `m + k < -n`. Then the kernel `(x, y) ↦ K_a(x, y)` is `C^k`: each derivative of the
-integrand `exp(2πi ⟪ζ, x - y⟫) a(x, 2πζ)` in `(x, y)` costs at most one power of `⟨2πζ⟩`. -/
+/-- *Smoothness of the kernel.* Let {lean}`a` be a $`C^k` coefficient whose position derivatives of
+order at most {lean}`k` satisfy $`\|D_x^i a(x, \xi)\| \le C_K \langle\xi\rangle^m`, uniformly for
+$`x` in each compact set $`K`, with $`m + k < -n`. Then the kernel $`(x, y) \mapsto K_a(x, y)` is
+$`C^k`: each derivative of the integrand $`\exp(2\pi i \langle \zeta, x - y\rangle) a(x, 2\pi\zeta)`
+in $`(x, y)` costs at most one power of $`\langle 2\pi\zeta\rangle`. -/
 theorem contDiff_quantizationKernel_of_bound {a : E × E → V →L[ℂ] W} {k : ℕ} {m : ℝ}
     (ha : ContDiff ℝ k a) (hm : m + k < -finrank ℝ E)
     (hC : ∀ K : Set E, IsCompact K → ∃ C, ∀ i ≤ k, ∀ x ∈ K, ∀ ξ,
@@ -431,9 +457,9 @@ theorem contDiff_quantizationKernel_of_bound {a : E × E → V →L[ℂ] W} {k :
       ((integrable_one_add_mul_norm_pow_mul_rpow_neg_one_add_norm_sq (V := E) volume zero_le_two i
         (r := -m) (by linarith)).const_mul C).comp_smul two_pi_pos.ne'
 
-/-- **Kernel representation.** If the frequency slice `ξ ↦ a(x, ξ)` is integrable, the
-quantization of a Schwartz function is the integral operator with kernel `K_a`:
-`Op(a) u (x) = ∫ K_a(x, y) u(y) dy`. -/
+/-- *Kernel representation.* If the frequency slice $`\xi \mapsto a(x, \xi)` is integrable, the
+quantization of a Schwartz function is the integral operator with kernel $`K_a`:
+$`\operatorname{Op}(a) u (x) = \int K_a(x, y) u(y) \, dy`. -/
 theorem quantizeSchwartzValue_eq_integral_quantizationKernel [CompleteSpace V] [CompleteSpace W]
     (ha : Integrable (fun ξ ↦ a (x, ξ))) (u : 𝓢(E, V)) :
     quantizeSchwartzValue a u x = ∫ y, quantizationKernel a x y (u y) := by
@@ -452,9 +478,10 @@ theorem quantizeSchwartzValue_eq_integral_quantizationKernel [CompleteSpace V] [
   rw [quantizeSchwartzValue_def, SchwartzMap.fourier_coe, ← h]
   simp only [Circle.smul_def, smul_apply]
 
-/-- **Uniqueness of the kernel.** If the frequency slice `ξ ↦ a(x, ξ)` is integrable and a
-continuous `K` represents `u ↦ Op(a) u (x)` on Schwartz functions, `Op(a) u (x) = ∫ K(y) u(y) dy`,
-then `K` is the kernel `y ↦ K_a(x, y)`. -/
+/-- *Uniqueness of the kernel.* If the frequency slice $`\xi \mapsto a(x, \xi)` is integrable and a
+continuous {lean}`K` represents $`u \mapsto \operatorname{Op}(a) u (x)` on Schwartz functions,
+$`\operatorname{Op}(a) u (x) = \int K(y) u(y) \, dy`, then {lean}`K` is the kernel
+$`y \mapsto K_a(x, y)`. -/
 theorem eq_quantizationKernel_of_forall [CompleteSpace V] [CompleteSpace W] {K : E → V →L[ℂ] W}
     (hK : Continuous K) (ha : Integrable (fun ξ ↦ a (x, ξ)))
     (h : ∀ u : 𝓢(E, V), quantizeSchwartzValue a u x = ∫ y, K y (u y)) :
@@ -464,10 +491,11 @@ theorem eq_quantizationKernel_of_forall [CompleteSpace V] [CompleteSpace W] {K :
     (fun u _ _ ↦ by rw [← h, quantizeSchwartzValue_eq_integral_quantizationKernel ha])
     (Set.mem_univ y)
 
-/-- **Multiplication by the displacement.** If `ξ ↦ a(x, ξ)` has line derivative `a'(x, ξ)` in
-the direction `v` and both are integrable, then `⟪x - y, v⟫ K_a(x, y) = i K_{a'}(x, y)`. In terms
-of `D = -i ∂`, multiplying the kernel by `⟪x - y, v⟫` replaces the coefficient by
-`-D_{ξ, v} a = i ∂_{ξ, v} a`, a symbol of one order lower. -/
+/-- *Multiplication by the displacement.* If $`\xi \mapsto a(x, \xi)` has line derivative
+$`a'(x, \xi)` in the direction {lean}`v` and both are integrable, then
+$`\langle x - y, v\rangle K_a(x, y) = i K_{a'}(x, y)`. In terms of $`D = -i \partial`, multiplying
+the kernel by {lean}`⟪x - y, v⟫` replaces the coefficient by
+$`-D_{\xi, v} a = i \partial_{\xi, v} a`, a symbol of one order lower. -/
 theorem inner_smul_quantizationKernel {a' : E × E → V →L[ℂ] W} {v : E}
     (hda : ∀ ξ, HasLineDerivAt ℝ (fun ξ ↦ a (x, ξ)) (a' (x, ξ)) ξ v)
     (ha : Integrable (fun ξ ↦ a (x, ξ))) (ha' : Integrable (fun ξ ↦ a' (x, ξ))) (y : E) :
@@ -535,11 +563,11 @@ theorem inner_smul_quantizationKernel {a' : E × E → V →L[ℂ] W} {v : E}
 
 namespace Symbol
 
-/-! ### Kernels of symbols of order `m < -n` -/
+/-! ### Kernels of symbols of order $`m < -n` -/
 
 variable {n : ℕ} {m : ℝ}
 
-/-- The frequency slices of a symbol of order `m < -n` are integrable. -/
+/-- The frequency slices of a symbol of order $`m < -n` are integrable. -/
 theorem integrable_coefficient (a : Symbol n V W m) (hm : m < -n) (x : CoordinateSpace n) :
     Integrable (fun ξ ↦ a.coefficient (x, ξ)) := by
   obtain ⟨C, -, hC⟩ := a.exists_bound_coefficient_slice x
@@ -550,7 +578,7 @@ theorem integrable_coefficient (a : Symbol n V W m) (hm : m < -n) (x : Coordinat
       ).aestronglyMeasurable (ae_of_all _ fun ξ ↦ ?_)
   simpa only [neg_neg] using hC ξ
 
-/-- For symbols of order `m < -n`, the kernel is additive over finite sums. -/
+/-- For symbols of order $`m < -n`, the kernel is additive over finite sums. -/
 theorem quantizationKernel_sum {ι : Type*} (s : Finset ι) (b : ι → Symbol n V W m)
     (hm : m < -n) (x y : CoordinateSpace n) :
     quantizationKernel (∑ i ∈ s, b i).coefficient x y =
@@ -563,15 +591,16 @@ theorem quantizationKernel_sum {ι : Type*} (s : Finset ι) (b : ι → Symbol n
       quantizationKernel_add ((b i).integrable_coefficient hm x)
         ((∑ i ∈ s, b i).integrable_coefficient hm x), ih]
 
-/-- The kernel of a symbol of order `m < -n` is continuous. -/
+/-- The kernel of a symbol of order $`m < -n` is continuous. -/
 theorem continuous_quantizationKernel (a : Symbol n V W m) (hm : m < -n) :
     Continuous (Function.uncurry (quantizationKernel a.coefficient)) :=
   TauCeti.continuous_quantizationKernel a.contDiff_coefficient.continuous (by simpa using hm)
     fun K hK ↦ (a.exists_bound_coefficient K hK).imp fun _ h ↦ h.2
 
-/-- **Kernel of a frequency derivative.** For a symbol of order `m < -n`, the kernel of
-`∂_{ξ_j} a` is `-i (x - y)_j K_a(x, y)`; equivalently `(x - y)_j K_a = K_{-D_{ξ_j} a}`, where the
-coefficient `-D_{ξ_j} a = i ∂_{ξ_j} a` has order `m - 1`. -/
+/-- *Kernel of a frequency derivative.* For a symbol of order $`m < -n`, the kernel of
+$`\partial_{\xi_j} a` is $`-i (x - y)_j K_a(x, y)`; equivalently
+$`(x - y)_j K_a = K_{-D_{\xi_j} a}`, where the coefficient $`-D_{\xi_j} a = i \partial_{\xi_j} a`
+has order $`m - 1`. -/
 theorem quantizationKernel_frequencyDeriv (a : Symbol n V W m) (hm : m < -n) (j : Fin n)
     (x y : CoordinateSpace n) :
     quantizationKernel (frequencyDeriv j a).coefficient x y =
@@ -583,8 +612,8 @@ theorem quantizationKernel_frequencyDeriv (a : Symbol n V W m) (hm : m < -n) (j 
   rw [h, smul_smul]
   simp
 
-/-- **Smoothness of the kernel of a symbol.** The kernel of a symbol of order `m` is `C^k` as soon
-as `m + k < -n`. -/
+/-- *Smoothness of the kernel of a symbol.* The kernel of a symbol of order {lean}`m` is $`C^k` as
+soon as $`m + k < -n`. -/
 theorem contDiff_quantizationKernel (b : Symbol n V W m) (k : ℕ) (hk : m + k < -n) :
     ContDiff ℝ k (Function.uncurry (quantizationKernel b.coefficient)) := by
   refine contDiff_quantizationKernel_of_bound (b.contDiff_coefficient.of_le (mod_cast le_top))
@@ -606,8 +635,9 @@ theorem contDiff_quantizationKernel (b : Symbol n V W m) (k : ℕ) (hk : m + k <
         exact Finset.single_le_sum (f := fun i ↦ ∑ r : Fin i → Fin n, C (List.ofFn r))
           (fun i _ ↦ Finset.sum_nonneg fun r _ ↦ hC0 _) (Finset.mem_range.2 (Nat.lt_succ_of_le hi))
 
-/-- **The kernel of a smoothing symbol is smooth.** A smoothing symbol has a coefficient of every
-order, so its kernel is `C^k` for every `k` by `TauCeti.Symbol.contDiff_quantizationKernel`. -/
+/-- *The kernel of a smoothing symbol is smooth.* A smoothing symbol has a coefficient of every
+order, so its kernel is $`C^k` for every $`k` by {name}`TauCeti.Symbol.contDiff_quantizationKernel`.
+-/
 theorem IsSmoothing.contDiff_quantizationKernel {a : Symbol n V W m} (ha : a.IsSmoothing) :
     ContDiff ℝ ∞ (Function.uncurry (quantizationKernel a.coefficient)) :=
   contDiff_infty.2 fun k ↦ by
@@ -615,17 +645,17 @@ theorem IsSmoothing.contDiff_quantizationKernel {a : Symbol n V W m} (ha : a.IsS
     rw [← hb]
     exact b.contDiff_quantizationKernel k (by linarith)
 
-/-- The frequency slices `ξ ↦ a(x, ξ)` of a smoothing symbol are integrable. -/
+/-- The frequency slices $`\xi \mapsto a(x, \xi)` of a smoothing symbol are integrable. -/
 theorem IsSmoothing.integrable_coefficient {a : Symbol n V W m} (ha : a.IsSmoothing)
     (x : CoordinateSpace n) : Integrable fun ξ ↦ a.coefficient (x, ξ) := by
   obtain ⟨b, hb⟩ := isSmoothing_iff.1 ha (-n - 1)
   rw [← hb]
   exact b.integrable_coefficient (by linarith) x
 
-/-! ### The frequency Laplacian and multiplication by `‖x - y‖²` -/
+/-! ### The frequency Laplacian and multiplication by $`\|x - y\|^2` -/
 
-/-- **Kernel of the frequency Laplacian.** For a symbol of order `m < -n`,
-`K_{Δ_ξ a}(x, y) = -‖x - y‖² K_a(x, y)`. -/
+/-- *Kernel of the frequency Laplacian.* For a symbol of order $`m < -n`,
+$`K_{\Delta_{\xi} a}(x, y) = -\|x - y\|^2 K_a(x, y)`. -/
 theorem quantizationKernel_frequencyLaplacian (a : Symbol n V W m) (hm : m < -n)
     (x y : CoordinateSpace n) :
     quantizationKernel (frequencyLaplacian a).coefficient x y =
@@ -642,8 +672,8 @@ theorem quantizationKernel_frequencyLaplacian (a : Symbol n V W m) (hm : m < -n)
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   linear_combination (((x - y) j : ℂ)) ^ 2 * Complex.I_sq
 
-/-- Iterating `TauCeti.Symbol.quantizationKernel_frequencyLaplacian`: once `m - 2N < -n`,
-`K_{Δ_ξ^(N + k) a}(x, y) = (-‖x - y‖²)^k K_{Δ_ξ^N a}(x, y)`. -/
+/-- Iterating {name}`TauCeti.Symbol.quantizationKernel_frequencyLaplacian`: once $`m - 2N < -n`,
+$`K_{\Delta_{\xi}^{N + k} a}(x, y) = (-\|x - y\|^2)^k K_{\Delta_{\xi}^N a}(x, y)`. -/
 theorem quantizationKernel_frequencyLaplacianPow_add (a : Symbol n V W m) {N : ℕ}
     (hN : m - 2 * N < -n) (k : ℕ) (x y : CoordinateSpace n) :
     quantizationKernel (frequencyLaplacianPow (N + k) a).coefficient x y =
@@ -655,8 +685,8 @@ theorem quantizationKernel_frequencyLaplacianPow_add (a : Symbol n V W m) {N : �
       quantizationKernel_frequencyLaplacian _ (by push_cast; linarith), ih, smul_smul,
       pow_succ (-‖x - y‖ ^ 2) k, mul_comm]
 
-/-- **Kernel of an iterated frequency derivative.** For a symbol of order `m < -n`, the kernel of
-`∂_{ξ_j}^k a` is `(-i (x - y)_j)^k K_a(x, y)`. -/
+/-- *Kernel of an iterated frequency derivative.* For a symbol of order $`m < -n`, the kernel of
+$`\partial_{\xi_j}^k a` is $`(-i (x - y)_j)^k K_a(x, y)`. -/
 theorem quantizationKernel_mixedDeriv_replicate (a : Symbol n V W m) (hm : m < -n) (j : Fin n)
     (k : ℕ) (x y : CoordinateSpace n) :
     quantizationKernel (fun p ↦ mixedDeriv [] (List.replicate k j) a.coefficient p.1 p.2) x y =
@@ -672,8 +702,8 @@ theorem quantizationKernel_mixedDeriv_replicate (a : Symbol n V W m) (hm : m < -
     rw [h, ih (frequencyDeriv j a) (by linarith), quantizationKernel_frequencyDeriv a hm,
       smul_smul, smul_smul, pow_succ, mul_assoc]
 
-/-- For a symbol of order `m < -n`,
-`|(x - y)_j|^k ‖K_a(x, y)‖ ≤ (2π)⁻ⁿ ∫ ‖∂_{ξ_j}^k a(x, ξ)‖ dξ`. -/
+/-- For a symbol of order $`m < -n`,
+$`|(x - y)_j|^k \|K_a(x, y)\| \le (2\pi)^{-n} \int \|\partial_{\xi_j}^k a(x, \xi)\| \, d\xi`. -/
 theorem abs_pow_mul_norm_quantizationKernel_le (a : Symbol n V W m) (hm : m < -n) (j : Fin n)
     (k : ℕ) (x y : CoordinateSpace n) :
     |(x - y) j| ^ k * ‖quantizationKernel a.coefficient x y‖ ≤
@@ -684,15 +714,16 @@ theorem abs_pow_mul_norm_quantizationKernel_le (a : Symbol n V W m) (hm : m < -n
     Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
     finrank_euclideanSpace_fin] at h
 
-/-- **Decay of the kernel off the diagonal.** Let `a` be a symbol of order `m < -n` and `R > 0`. If
-at the position `x` the frequency slice has `∫ ‖a(x, ξ)‖ dξ ≤ A` and the `N`-th derivatives in
-each frequency coordinate have `∫ ‖∂_{ξ_j}^N a(x, ξ)‖ dξ ≤ A R^N`, then
-`(1 + ‖x - y‖ / R)^N ‖K_a(x, y)‖ ≤ 2^N (1 + √n^N) (2π)⁻ⁿ A` for every `y`.
+/-- *Decay of the kernel off the diagonal.* Let {lean}`a` be a symbol of order $`m < -n` and
+$`R > 0`. If at the position {lean}`x` the frequency slice has $`\int \|a(x, \xi)\| \, d\xi \le A`
+and the {lean}`N`-th derivatives in each frequency coordinate have
+$`\int \|\partial_{\xi_j}^N a(x, \xi)\| \, d\xi \le A R^N`, then
+$`(1 + \|x - y\| / R)^N \|K_a(x, y)\| \le 2^N (1 + \sqrt{n}^N) (2\pi)^{-n} A` for every {lean}`y`.
 
-The hypotheses are compatible with the frequency dilations `a(x, ξ) ↦ a(x, ξ / λ)`, `λ > 0`, which
-multiply `A` by `λⁿ` and `R` by `λ⁻¹`. For a uniform symbol of order `0` multiplied by smooth
-dyadic frequency cutoffs, this makes the estimate uniform over the dyadic pieces and over the
-position `x`. -/
+The hypotheses are compatible with the frequency dilations $`a(x, \xi) \mapsto a(x, \xi / \lambda)`,
+$`\lambda > 0`, which multiply {lean}`A` by $`\lambda^n` and {lean}`R` by $`\lambda^{-1}`. For a
+uniform symbol of order $`0` multiplied by smooth dyadic frequency cutoffs, this makes the estimate
+uniform over the dyadic pieces and over the position {lean}`x`. -/
 theorem one_add_norm_div_pow_mul_norm_quantizationKernel_le (a : Symbol n V W m) (hm : m < -n)
     {x : CoordinateSpace n} {A R : ℝ} (hR : 0 < R) (N : ℕ)
     (h₀ : ∫ ξ, ‖a.coefficient (x, ξ)‖ ≤ A)
@@ -749,7 +780,7 @@ end TauCeti
 
 namespace TauCeti
 
-/-! ### The kernel of `Op(a) Op(b)†` -/
+/-! ### The kernel of $`\operatorname{Op}(a) \operatorname{Op}(b)^{\dagger}` -/
 
 open ContinuousLinearMap
 
@@ -759,8 +790,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [NormedAddCommGroup U] [InnerProductSpace ℂ U] [CompleteSpace U]
 
-/-- The adjoint of the kernel `K_b(z, y)` is the inverse Fourier transform, evaluated at `y`, of
-`ζ ↦ 𝐞 (-⟪ζ, z⟫) • b(z, 2πζ)†`. -/
+/-- The adjoint of the kernel $`K_b(z, y)` is the inverse Fourier transform, evaluated at {lean}`y`,
+of $`\zeta \mapsto \mathbf{e}(-\langle \zeta, z\rangle) \cdot b(z, 2\pi\zeta)^{\dagger}`. -/
 theorem adjoint_quantizationKernel_eq_fourierInv {b : E × E → V →L[ℂ] U} {z : E}
     (hb : Integrable (fun ξ ↦ b (z, ξ))) (y : E) :
     adjoint (quantizationKernel b z y) =
@@ -775,12 +806,13 @@ theorem adjoint_quantizationKernel_eq_fourierInv {b : E × E → V →L[ℂ] U} 
   congr 3
   ring
 
-/-- **The kernel of `Op(a) Op(b)†`.** If the frequency slices `ξ ↦ a(x, ξ)` and `ξ ↦ b(z, ξ)` are
-integrable, the second one is continuous and `y ↦ K_b(z, y)` is integrable, then
+/-- *The kernel of $`\operatorname{Op}(a) \operatorname{Op}(b)^{\dagger}`.* If the frequency slices
+$`\xi \mapsto a(x, \xi)` and $`\xi \mapsto b(z, \xi)` are integrable, the second one is continuous
+and $`y \mapsto K_b(z, y)` is integrable, then
 
-`∫ K_a(x, y) K_b(z, y)† dy = ∫ exp(2πi ⟪ζ, x - z⟫) a(x, 2πζ) b(z, 2πζ)† dζ`,
+$`\int K_a(x, y) K_b(z, y)^{\dagger} \, dy = \int \exp(2\pi i \langle \zeta, x - z\rangle) a(x, 2\pi\zeta) b(z, 2\pi\zeta)^{\dagger} \, d\zeta`,
 
-the kernel at `(x, z)` of the coefficient `(x', ξ) ↦ a(x', ξ) b(z, ξ)†`. -/
+the kernel at $`(x, z)` of the coefficient $`(x', \xi) \mapsto a(x', \xi) b(z, \xi)^{\dagger}`. -/
 theorem integral_quantizationKernel_comp_adjoint {a : E × E → V →L[ℂ] W}
     {b : E × E → V →L[ℂ] U} {x z : E}
     (ha : Integrable (fun ξ ↦ a (x, ξ))) (hb : Integrable (fun ξ ↦ b (z, ξ)))

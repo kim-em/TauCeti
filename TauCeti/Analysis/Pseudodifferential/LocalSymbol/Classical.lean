@@ -8,54 +8,61 @@ module
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Homogeneous
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical symbols on an open set of positions
 
-For an open set `U ⊆ ℝⁿ`, a classical symbol of order `m` on `U` is a symbol `a` of order `m` on
-`U × ℝⁿ` (`TauCeti.LocalSymbol`) with an asymptotic expansion `a ∼ ∑ⱼ χ(ξ) a_{m-j}(x, ξ)` into
-homogeneous symbols `a_{m-j}` of degree `m - j` on `U` (`TauCeti.LocalHomogeneousSymbol`): for a
-frequency cutoff `χ` and every `N`, the remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` is a symbol of order
-`m - N` on `U`. These are the full symbols of classical pseudodifferential operators read in a chart
-of a manifold, whose domain is an open subset of `ℝⁿ`; their homogeneous terms need not extend
-smoothly to positions outside `U`.
+For an open set $`U \subseteq \mathbb{R}^n`, a classical symbol of order $`m` on $`U` is a symbol
+$`a` of order $`m` on $`U \times \mathbb{R}^n` ({name}`TauCeti.LocalSymbol`) with an asymptotic
+expansion $`a \sim \sum_j \chi(\xi) a_{m-j}(x, \xi)` into homogeneous symbols $`a_{m-j}` of degree
+$`m - j` on $`U` ({name}`TauCeti.LocalHomogeneousSymbol`): for a frequency cutoff $`\chi` and every
+$`N`, the remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` is a symbol of order $`m - N` on $`U`. These
+are the full symbols of classical pseudodifferential operators read in a chart of a manifold, whose
+domain is an open subset of $`\mathbb{R}^n`; their homogeneous terms need not extend smoothly to
+positions outside $`U`.
 
-This file defines the carrier `TauCeti.LocalClassicalSymbol U V W m` and relates it to the
-classical symbols `TauCeti.ClassicalSymbol n V W m` on `ℝⁿ`:
+This file defines the carrier {forward}`TauCeti.LocalClassicalSymbol` U V W m (for $`U`, $`V`, $`W`,
+$`m`) and relates it to the classical symbols {name}`TauCeti.ClassicalSymbol` n V W m (for $`n`,
+$`V`, $`W`, $`m`) on $`\mathbb{R}^n`:
 
-* `TauCeti.ClassicalSymbol.restrictTopEquiv`: the classical symbols on `⊤` are the classical
-  symbols on `ℝⁿ`;
-* `TauCeti.ClassicalSymbol.restrict`: a classical symbol on `ℝⁿ` restricts to a classical symbol
-  on `U`, with the restricted homogeneous terms;
-* `TauCeti.LocalClassicalSymbol.restrict`: a classical symbol on `U` restricts to every smaller open
-  set, and restrictions compose;
-* `TauCeti.LocalClassicalSymbol.extend`: after multiplication by a smooth cutoff `ψ(x)` whose
-  support is a closed subset of `ℝⁿ` contained in `U`, a classical symbol on `U` extends by zero
-  to a classical symbol on `ℝⁿ`, with the cut-off homogeneous terms; restricting it to an open set
-  on which `ψ = 1` recovers the restriction of the original symbol
-  (`TauCeti.LocalClassicalSymbol.restrict_extend_of_eqOn_one`).
+* {forward}`TauCeti.ClassicalSymbol.restrictTopEquiv`: the classical symbols on $`\top` are the
+  classical symbols on $`\mathbb{R}^n`;
+* {forward}`TauCeti.ClassicalSymbol.restrict`: a classical symbol on $`\mathbb{R}^n` restricts to a
+  classical symbol on $`U`, with the restricted homogeneous terms;
+* {forward}`TauCeti.LocalClassicalSymbol.restrict`: a classical symbol on $`U` restricts to every
+  smaller open set, and restrictions compose;
+* {forward}`TauCeti.LocalClassicalSymbol.extend`: after multiplication by a smooth cutoff $`\psi(x)`
+  whose support is a closed subset of $`\mathbb{R}^n` contained in $`U`, a classical symbol on $`U`
+  extends by zero to a classical symbol on $`\mathbb{R}^n`, with the cut-off homogeneous terms;
+  restricting it to an open set on which $`\psi = 1` recovers the restriction of the original symbol
+  ({forward}`TauCeti.LocalClassicalSymbol.restrict_extend_of_eqOn_one`).
 
-Through these extensions the facts about classical symbols on `ℝⁿ` localize:
+Through these extensions the facts about classical symbols on $`\mathbb{R}^n` localize:
 
-* `TauCeti.LocalClassicalSymbol.exists_remainder`: the expansion holds for every frequency cutoff,
-  with the remainder `TauCeti.LocalClassicalSymbol.remainder χ N` of order `m - N`;
-* `TauCeti.LocalClassicalSymbol.term_eq_of_toLocalSymbol_eq` and
-  `TauCeti.LocalClassicalSymbol.ext`: the homogeneous terms are determined by the symbol;
-* the classical symbols of order `m` on `U` form a complex vector space, termwise, and restriction
+* {forward}`TauCeti.LocalClassicalSymbol.exists_remainder`: the expansion holds for every frequency
+  cutoff, with the remainder {forward}`TauCeti.LocalClassicalSymbol.remainder` at χ and N of order
+  $`m - N`;
+* {forward}`TauCeti.LocalClassicalSymbol.term_eq_of_toLocalSymbol_eq` and
+  {forward}`TauCeti.LocalClassicalSymbol.ext`: the homogeneous terms are determined by the symbol;
+* the classical symbols of order $`m` on $`U` form a complex vector space, termwise, and restriction
   and extension are linear;
-* `TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_iff`: a classical symbol on `U` is
-  smoothing exactly when all of its homogeneous terms vanish, and
-  `TauCeti.LocalClassicalSymbol.ofIsSmoothing` makes every smoothing symbol on `U` classical; so the
-  kernel of the homogeneous terms `TauCeti.LocalClassicalSymbol.termsLinearMap` consists of the
-  smoothing classical symbols (`TauCeti.LocalClassicalSymbol.mem_ker_termsLinearMap`), and two
-  classical symbols differ by a smoothing symbol exactly when their homogeneous terms agree
-  (`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_iff`).
+* {forward}`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_iff`: a classical symbol on $`U`
+  is smoothing exactly when all of its homogeneous terms vanish, and
+  {forward}`TauCeti.LocalClassicalSymbol.ofIsSmoothing` makes every smoothing symbol on $`U`
+  classical; so the kernel of the homogeneous terms
+  {forward}`TauCeti.LocalClassicalSymbol.termsLinearMap` consists of the smoothing classical symbols
+  ({forward}`TauCeti.LocalClassicalSymbol.mem_ker_termsLinearMap`), and two classical symbols differ
+  by a smoothing symbol exactly when their homogeneous terms agree
+  ({forward}`TauCeti.LocalClassicalSymbol.isSmoothing_toLocalSymbol_sub_iff`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definitions 18.1.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definitions 18.1.1
   and 18.1.5.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15) and (1.17).
 -/
 
@@ -70,20 +77,22 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- A classical symbol of order `m` on `U × ℝⁿ`, for an open set `U ⊆ ℝⁿ` of positions: a symbol
-`a` of order `m` on `U` together with homogeneous terms `a_{m-j}` of degree `m - j` on `U` for
-`j = 0, 1, 2, …`, such that for some frequency cutoff `χ` and every `N`, the remainder
-`a - ∑_{j<N} χ(ξ) a_{m-j}` is a symbol of order `m - N` on `U`. The expansion then holds for every
-cutoff (`TauCeti.LocalClassicalSymbol.exists_remainder`), and the terms are determined by the
-symbol (`TauCeti.LocalClassicalSymbol.ext`). -/
+/-- A classical symbol of order {lean}`m` on $`U \times \mathbb{R}^n`, for an open set
+$`U \subseteq \mathbb{R}^n` of positions: a symbol $`a` of order {lean}`m` on {lean}`U` together
+with homogeneous terms $`a_{m-j}` of degree $`m - j` on {lean}`U` for $`j = 0, 1, 2, \ldots`, such
+that for some frequency cutoff $`\chi` and every $`N`, the remainder
+$`a - \sum_{j<N} \chi(\xi) a_{m-j}` is a symbol of order $`m - N` on {lean}`U`. The expansion then
+holds for every cutoff ({forward}`TauCeti.LocalClassicalSymbol.exists_remainder`), and the terms are
+determined by the symbol ({forward}`TauCeti.LocalClassicalSymbol.ext`). -/
 structure LocalClassicalSymbol (U : TopologicalSpace.Opens (CoordinateSpace n)) (V W : Type*)
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (m : ℝ) where
   /-- The full symbol. -/
   toLocalSymbol : LocalSymbol U V W m
-  /-- The homogeneous term `a_{m-j}` of degree `m - j`. -/
+  /-- The homogeneous term $`a_{m-j}` of degree $`m - j`. -/
   term : (j : ℕ) → LocalHomogeneousSymbol U V W (m - j)
-  /-- For some frequency cutoff `χ`, every remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` has order `m - N`
-  on `U`; use `TauCeti.LocalClassicalSymbol.exists_remainder` for an arbitrary cutoff. -/
+  /-- For some frequency cutoff $`\chi`, every remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` has
+  order $`m - N` on {lean}`U`; use {forward}`TauCeti.LocalClassicalSymbol.exists_remainder` for an
+  arbitrary cutoff. -/
   exists_remainder' : ∃ χ : FrequencyCutoff (CoordinateSpace n), ∀ N : ℕ,
     ∃ r : LocalSymbol U V W (m - N), ∀ p,
       r.coefficient p =
@@ -96,8 +105,9 @@ variable {U U' U'' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
 
 section Extend
 
-/-- The cut-off extension `ψ(x) a(x, ξ)` of a classical symbol on `U`, as a classical symbol on
-`ℝⁿ`; `TauCeti.LocalClassicalSymbol.extend` is this map as a linear map. -/
+/-- The cut-off extension $`\psi(x) a(x, \xi)` of a classical symbol on {lean}`U`, as a classical
+symbol on $`\mathbb{R}^n`; {forward}`TauCeti.LocalClassicalSymbol.extend` is this map as a linear
+map. -/
 private def extendAux (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U)
     (a : LocalClassicalSymbol U V W m) : ClassicalSymbol n V W m where
   toSymbol := LocalSymbol.extend ψ hψ hψU a.toLocalSymbol
@@ -126,8 +136,9 @@ section Remainder
 
 variable (a : LocalClassicalSymbol U V W m) (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- **Independence of the cutoff.** For every frequency cutoff `χ` and every `N`, the remainder
-`a - ∑_{j<N} χ(ξ) a_{m-j}` of a classical symbol on `U` is a symbol of order `m - N` on `U`. -/
+/-- *Independence of the cutoff.* For every frequency cutoff {lean}`χ` and every {lean}`N`, the
+remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` of a classical symbol on {lean}`U` is a symbol of
+order $`m - N` on {lean}`U`. -/
 theorem exists_remainder (N : ℕ) :
     ∃ r : LocalSymbol U V W (m - N), ∀ p, r.coefficient p =
       a.toLocalSymbol.coefficient p - ∑ j ∈ Finset.range N, χ p.2 • (a.term j).coefficient p := by
@@ -141,8 +152,8 @@ theorem exists_remainder (N : ℕ) :
     filter_upwards [hψ1 x rfl] with y hy η
     simp [toSymbol_extendAux, term_extendAux, hy]
 
-/-- The remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` of a classical symbol on `U` after `N` terms, a symbol
-of order `m - N` on `U`. -/
+/-- The remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` of a classical symbol on {lean}`U` after
+{lean}`N` terms, a symbol of order $`m - N` on {lean}`U`. -/
 def remainder (N : ℕ) : LocalSymbol U V W (m - N) :=
   (a.exists_remainder χ N).choose
 
@@ -152,8 +163,8 @@ theorem coefficient_remainder (N : ℕ) (p : CoordinateSpace n × CoordinateSpac
       a.toLocalSymbol.coefficient p - ∑ j ∈ Finset.range N, χ p.2 • (a.term j).coefficient p :=
   (a.exists_remainder χ N).choose_spec p
 
-/-- The remainder after `N` terms, included in the symbols of order `m` on `U`, is the full symbol
-minus the first `N` cut-off terms. -/
+/-- The remainder after {lean}`N` terms, included in the symbols of order {lean}`m` on {lean}`U`, is
+the full symbol minus the first {lean}`N` cut-off terms. -/
 theorem inclusion_remainder (N : ℕ) :
     LocalSymbol.inclusion (by simp) (a.remainder χ N) = a.toLocalSymbol -
       ∑ k ∈ Finset.range N, LocalSymbol.inclusion (by simp)
@@ -166,7 +177,7 @@ end Remainder
 
 section Uniqueness
 
-/-- **Uniqueness of the homogeneous terms.** Two classical symbols on `U` with the same full
+/-- *Uniqueness of the homogeneous terms.* Two classical symbols on {lean}`U` with the same full
 symbol have the same homogeneous terms. -/
 theorem term_eq_of_toLocalSymbol_eq {a b : LocalClassicalSymbol U V W m}
     (h : a.toLocalSymbol = b.toLocalSymbol) (j : ℕ) : a.term j = b.term j := by
@@ -175,7 +186,7 @@ theorem term_eq_of_toLocalSymbol_eq {a b : LocalClassicalSymbol U V W m}
     ClassicalSymbol.term_eq_of_toSymbol_eq (a := extendAux ψ hψ hψU a)
       (b := extendAux ψ hψ hψU b) (by rw [toSymbol_extendAux, toSymbol_extendAux, h]) j
 
-/-- A classical symbol on `U` is determined by its full symbol. -/
+/-- A classical symbol on {lean}`U` is determined by its full symbol. -/
 @[ext]
 theorem ext {a b : LocalClassicalSymbol U V W m} (h : a.toLocalSymbol = b.toLocalSymbol) :
     a = b := by
@@ -192,7 +203,7 @@ theorem toLocalSymbol_injective :
 
 end Uniqueness
 
-/-! ### The vector space of classical symbols of order `m` on `U` -/
+/-! ### The vector space of classical symbols of order $`m` on $`U` -/
 
 section Module
 
@@ -354,9 +365,10 @@ section Extend
 
 variable {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U)
 
-/-- The extension by zero of the cut-off classical symbol `ψ(x) a(x, ξ)`, for a smooth cutoff `ψ`
-whose support is a closed subset of `ℝⁿ` contained in `U`: a classical symbol on `ℝⁿ`, whose
-homogeneous terms are the cut-off terms `ψ(x) a_{m-j}(x, ξ)`. -/
+/-- The extension by zero of the cut-off classical symbol $`\psi(x) a(x, \xi)`, for a smooth cutoff
+{lean}`ψ` whose support is a closed subset of $`\mathbb{R}^n` contained in {lean}`U`: a classical
+symbol on $`\mathbb{R}^n`, whose homogeneous terms are the cut-off terms $`\psi(x) a_{m-j}(x, \xi)`.
+-/
 def extend (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U) :
     LocalClassicalSymbol U V W m →ₗ[ℂ] ClassicalSymbol n V W m where
   toFun := extendAux ψ hψ hψU
@@ -385,8 +397,8 @@ end Extend
 
 section Restrict
 
-/-- The restriction of a classical symbol on `U` to a smaller open set `U'`, with the restricted
-homogeneous terms. -/
+/-- The restriction of a classical symbol on {lean}`U` to a smaller open set {lean}`U'`, with the
+restricted homogeneous terms. -/
 def restrict (h : U' ≤ U) : LocalClassicalSymbol U V W m →ₗ[ℂ] LocalClassicalSymbol U' V W m where
   toFun a :=
     { toLocalSymbol := LocalSymbol.restrict h a.toLocalSymbol
@@ -431,9 +443,11 @@ namespace ClassicalSymbol
 variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- Over all of `ℝⁿ`, the classical symbols on an open set are exactly the classical symbols on
-`ℝⁿ × ℝⁿ`: a classical symbol on `ℝⁿ × ℝⁿ` is a classical symbol on `⊤` with the same full symbol
-and homogeneous terms, and this is a linear equivalence. -/
+/-- Over all of $`\mathbb{R}^n`, the classical symbols on an open set are exactly the classical
+symbols on $`\mathbb{R}^n \times \mathbb{R}^n`: a classical symbol on
+$`\mathbb{R}^n \times \mathbb{R}^n` is a classical symbol on
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` with the same full symbol and homogeneous
+terms, and this is a linear equivalence. -/
 def restrictTopEquiv : ClassicalSymbol n V W m ≃ₗ[ℂ]
     LocalClassicalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m where
   toFun a :=
@@ -471,16 +485,18 @@ theorem term_restrictTopEquiv_symm_apply
     (restrictTopEquiv.symm a : ClassicalSymbol n V W m).term j =
       HomogeneousSymbol.restrictTopEquiv.symm (a.term j) := (rfl)
 
-/-- The remainders of the classical symbol on `⊤` corresponding to a classical symbol on `ℝⁿ` are
-the local symbols corresponding to its remainders. -/
+/-- The remainders of the classical symbol on
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` corresponding to a classical symbol on
+$`\mathbb{R}^n` are the local symbols corresponding to its remainders. -/
 @[simp]
 theorem remainder_restrictTopEquiv_apply (a : ClassicalSymbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     (restrictTopEquiv a).remainder χ N = Symbol.restrictTopEquiv (a.remainder χ N) :=
   LocalSymbol.ext (funext fun p => by simp)
 
-/-- The remainders of the classical symbol on `ℝⁿ` corresponding to a classical symbol on `⊤` are
-the symbols corresponding to its remainders. -/
+/-- The remainders of the classical symbol on $`\mathbb{R}^n` corresponding to a classical symbol on
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` are the symbols corresponding to its
+remainders. -/
 @[simp]
 theorem remainder_restrictTopEquiv_symm_apply
     (a : LocalClassicalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m)
@@ -490,9 +506,10 @@ theorem remainder_restrictTopEquiv_symm_apply
   Symbol.ext (funext fun p => by simp)
 
 variable (U) in
-/-- The restriction of a classical symbol on `ℝⁿ` to the open set `U` of positions: the restriction
-from `⊤` to `U` of the corresponding classical symbol on `⊤`, with the restricted full symbol and
-homogeneous terms. -/
+/-- The restriction of a classical symbol on $`\mathbb{R}^n` to the open set {lean}`U` of positions:
+the restriction from {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` to {lean}`U` of the
+corresponding classical symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))`, with the
+restricted full symbol and homogeneous terms. -/
 def restrict : ClassicalSymbol n V W m →ₗ[ℂ] LocalClassicalSymbol U V W m :=
   LocalClassicalSymbol.restrict le_top ∘ₗ restrictTopEquiv.toLinearMap
 
@@ -517,14 +534,15 @@ theorem restrict_restrict (h : U' ≤ U) (a : ClassicalSymbol n V W m) :
     LocalClassicalSymbol.restrict h (restrict U a) = restrict U' a :=
   LocalClassicalSymbol.restrict_restrict le_top h (restrictTopEquiv a)
 
-/-- Restricting a classical symbol to all of `ℝⁿ` gives the corresponding classical symbol on
-`⊤`. -/
+/-- Restricting a classical symbol to all of $`\mathbb{R}^n` gives the corresponding classical
+symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))`. -/
 @[simp]
 theorem restrict_top (a : ClassicalSymbol n V W m) : restrict ⊤ a = restrictTopEquiv a :=
   LocalClassicalSymbol.restrict_self (restrictTopEquiv a)
 
-/-- Restricting the classical symbol on `⊤` corresponding to a classical symbol on `ℝⁿ` gives the
-restriction of that classical symbol. -/
+/-- Restricting the classical symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))`
+corresponding to a classical symbol on $`\mathbb{R}^n` gives the restriction of that classical
+symbol. -/
 @[simp]
 theorem restrict_restrictTopEquiv (h : U ≤ ⊤) (a : ClassicalSymbol n V W m) :
     LocalClassicalSymbol.restrict h (restrictTopEquiv a) = restrict U a :=
@@ -539,15 +557,15 @@ variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
 
 variable {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U)
 
-/-- On an open set `U' ⊆ U` on which the cutoff equals `1`, the cut-off extension restricts to the
-restriction of the original classical symbol. -/
+/-- On an open set $`U' \subseteq U` on which the cutoff equals $`1`, the cut-off extension
+restricts to the restriction of the original classical symbol. -/
 theorem restrict_extend_of_eqOn_one (h : U' ≤ U) (hψ1 : EqOn ψ 1 U')
     (a : LocalClassicalSymbol U V W m) :
     ClassicalSymbol.restrict U' (extend ψ hψ hψU a) = restrict h a :=
   ext (by simp [LocalSymbol.restrict_extend_of_eqOn_one hψ hψU h hψ1])
 
-/-- For a cutoff supported in a smaller open set `U' ⊆ U`, extending the restriction to `U'` is
-extending the original classical symbol. -/
+/-- For a cutoff supported in a smaller open set $`U' \subseteq U`, extending the restriction to
+{lean}`U'` is extending the original classical symbol. -/
 @[simp]
 theorem extend_restrict (h : U' ≤ U) (hψU' : tsupport ψ ⊆ U') (a : LocalClassicalSymbol U V W m) :
     extend ψ hψ hψU' (restrict h a) = extend ψ hψ (hψU'.trans h) a :=
@@ -562,8 +580,8 @@ variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
 
 /-! ### Smoothing classical symbols and the homogeneous terms -/
 
-/-- A smoothing symbol of order `m` on `U` is a classical symbol of order `m` on `U`, all of whose
-homogeneous terms vanish. -/
+/-- A smoothing symbol of order {lean}`m` on {lean}`U` is a classical symbol of order {lean}`m` on
+{lean}`U`, all of whose homogeneous terms vanish. -/
 def ofIsSmoothing (a : LocalSymbol U V W m) (ha : a.IsSmoothing) :
     LocalClassicalSymbol U V W m where
   toLocalSymbol := a
@@ -581,7 +599,8 @@ theorem term_ofIsSmoothing (a : LocalSymbol U V W m) (ha : a.IsSmoothing) (j : �
     (ofIsSmoothing a ha).term j = 0 :=
   (rfl)
 
-/-- A classical symbol on `U` is smoothing exactly when all of its homogeneous terms vanish. -/
+/-- A classical symbol on {lean}`U` is smoothing exactly when all of its homogeneous terms vanish.
+-/
 theorem isSmoothing_toLocalSymbol_iff (a : LocalClassicalSymbol U V W m) :
     a.toLocalSymbol.IsSmoothing ↔ ∀ j, a.term j = 0 := by
   refine ⟨fun ha j => ?_, fun ha => LocalSymbol.isSmoothing_iff_forall_nat.2 fun N => ?_⟩
@@ -591,8 +610,8 @@ theorem isSmoothing_toLocalSymbol_iff (a : LocalClassicalSymbol U V W m) :
     exact ⟨a.remainder default N, funext fun p => by simp [ha]⟩
 
 variable (U V W m) in
-/-- The homogeneous terms `(a_{m-j})ⱼ` of a classical symbol of order `m` on `U`, as a linear map to
-the sequences of homogeneous symbols of degrees `m - j` on `U`. -/
+/-- The homogeneous terms $`(a_{m-j})_j` of a classical symbol of order {lean}`m` on {lean}`U`, as a
+linear map to the sequences of homogeneous symbols of degrees $`m - j` on {lean}`U`. -/
 def termsLinearMap : LocalClassicalSymbol U V W m →ₗ[ℂ]
     ∀ j : ℕ, LocalHomogeneousSymbol U V W (m - j) where
   toFun a := a.term
@@ -604,14 +623,15 @@ theorem termsLinearMap_apply (a : LocalClassicalSymbol U V W m) :
     termsLinearMap U V W m a = a.term :=
   (rfl)
 
-/-- The classical symbols on `U` with vanishing homogeneous terms are exactly the smoothing ones. -/
+/-- The classical symbols on {lean}`U` with vanishing homogeneous terms are exactly the smoothing
+ones. -/
 theorem mem_ker_termsLinearMap {a : LocalClassicalSymbol U V W m} :
     a ∈ LinearMap.ker (termsLinearMap U V W m) ↔ a.toLocalSymbol.IsSmoothing := by
   simp only [LinearMap.mem_ker, termsLinearMap_apply, isSmoothing_toLocalSymbol_iff, funext_iff,
     Pi.zero_apply]
 
-/-- **Uniqueness modulo smoothing.** Two classical symbols of order `m` on `U` differ by a smoothing
-symbol exactly when they have the same homogeneous terms. -/
+/-- *Uniqueness modulo smoothing.* Two classical symbols of order {lean}`m` on {lean}`U` differ by a
+smoothing symbol exactly when they have the same homogeneous terms. -/
 theorem isSmoothing_toLocalSymbol_sub_iff {a b : LocalClassicalSymbol U V W m} :
     (a.toLocalSymbol - b.toLocalSymbol).IsSmoothing ↔ a.term = b.term := by
   rw [← toLocalSymbol_sub, isSmoothing_toLocalSymbol_iff, funext_iff]

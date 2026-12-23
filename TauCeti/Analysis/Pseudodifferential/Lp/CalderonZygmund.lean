@@ -15,65 +15,74 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Adjoint
 import TauCeti.MeasureTheory.Measure.LocallyNull
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` boundedness of uniform symbols of order zero
+# $`L^p` boundedness of uniform symbols of order zero
 
-Let `a` be a symbol of order `0` on `ℝⁿ`, with values in operators `V →L[ℂ] W` between complex
-Hilbert spaces, whose estimates `‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α,β} ⟨ξ⟩^(-|β|)` hold uniformly in the
-position (`TauCeti.Symbol.IsUniform`). This file proves that for every `1 < p < ∞` its
-Kohn–Nirenberg quantization `Op(a)` is bounded in the `Lᵖ` norm:
+Let $`a` be a symbol of order $`0` on $`\mathbb{R}^n`, with values in operators (continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`) between complex Hilbert spaces, whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha,\beta} \langle\xi\rangle^{-|\beta|}`
+hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`). This file proves that for every
+$`1 < p < \infty` its Kohn–Nirenberg quantization $`\operatorname{Op}(a)` is bounded in the $`L^p`
+norm:
 
-`‖Op(a) u‖_p ≤ C ‖u‖_p` for every Schwartz function `u`
+$`\|\operatorname{Op}(a) u\|_p \le C \|u\|_p` for every Schwartz function $`u`
 
-(`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`), so that it extends
-to a bounded operator `Lᵖ(ℝⁿ; V) → Lᵖ(ℝⁿ; W)`
-(`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp_of_one_lt`). These are the `Lᵖ` mapping
-properties of pseudodifferential operators of order zero from which the order shifts on the
-Bessel-potential spaces `H^{s,p}` follow.
+({forward}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`), so that it
+extends to a bounded operator $`L^p(\mathbb{R}^n; V) \to L^p(\mathbb{R}^n; W)`
+({forward}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp_of_one_lt`). These are the $`L^p`
+mapping properties of pseudodifferential operators of order zero from which the order shifts on the
+Bessel-potential spaces $`H^{s,p}` follow.
 
 ## The argument
 
-`Op(a)` is a Calderón–Zygmund operator, so the Calderón–Zygmund theorem
-(`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`) applies to the bounded extension
-`T` of `Op(a)` to `L²` given by the Calderón–Vaillancourt theorem
-(`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`). Its hypotheses are:
+$`\operatorname{Op}(a)` is a Calderón–Zygmund operator, so the Calderón–Zygmund theorem
+({name}`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`) applies to the bounded
+extension $`T` of $`\operatorname{Op}(a)` to $`L^2` given by the Calderón–Vaillancourt theorem
+({name}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`). Its hypotheses are:
 
-* the size and smoothness estimates of the off-diagonal kernel `K = offDiagonalKernel a` and of
-  the kernel `(x, y) ↦ K(y, x)†`, which are
-  `TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_le` and the two smoothness estimates of
-  `TauCeti.Analysis.Pseudodifferential.StandardKernel`;
-* the representation of `T` and of its adjoint `T†` by these kernels away from the support of
-  their argument.
+* the size and smoothness estimates of the off-diagonal kernel
+  $`K = \operatorname{offDiagonalKernel}(a)` and of the kernel $`(x, y) \mapsto K(y, x)^\dagger`,
+  which are {name}`TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_le` and the two smoothness
+  estimates of {module}`TauCeti.Analysis.Pseudodifferential.StandardKernel`;
+* the representation of $`T` and of its adjoint $`T^\dagger` by these kernels away from the support
+  of their argument.
 
-The representation of `T` (`TauCeti.Symbol.IsUniform.ae_eq_integral_offDiagonalKernel`) is the
-kernel representation of `Op(a)` on Schwartz functions,
-`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`, extended to `L²` functions `f`
-vanishing outside a compact set `s`. On a compact set `A` disjoint from `s`, the kernel cut off to
-`A × B`, for a closed thickening `B` of `s` at positive distance from `A`, is bounded and defines a
-bounded integral operator `R` on `L²`. The smooth approximations of `f` supported in `B`
-(`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`) satisfy `T = R` on `A`, and
-this passes to the limit.
+The representation of $`T` ({forward}`TauCeti.Symbol.IsUniform.ae_eq_integral_offDiagonalKernel`) is
+the kernel representation of $`\operatorname{Op}(a)` on Schwartz functions,
+{name}`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`, extended to $`L^2`
+functions $`f` vanishing outside a compact set $`s`. On a compact set $`A` disjoint from $`s`, the
+kernel cut off to $`A \times B`, for a closed thickening $`B` of $`s` at positive distance from
+$`A`, is bounded and defines a bounded integral operator $`R` on $`L^2`. The smooth approximations
+of $`f` supported in $`B`
+({name}`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`) satisfy $`T = R` on
+$`A`, and this passes to the limit.
 
-The representation of `T†` (`TauCeti.Symbol.IsUniform.adjoint_ae_eq_integral_offDiagonalKernel`)
-follows by duality: on `A`, `T† g` and `R† g` have the same pairing with every `φ ∈ L²` vanishing
-outside `A`, since `T φ = R φ` on `s` and `g` vanishes outside `s`; pairing with `1_A (T† g - R† g)`
-gives `T† g = R† g` on `A`. The adjoint `R†` is the integral operator with the adjoint kernel
-(`TauCeti.adjoint_integralOperatorLp`).
+The representation of $`T^\dagger`
+({forward}`TauCeti.Symbol.IsUniform.adjoint_ae_eq_integral_offDiagonalKernel`) follows by duality:
+on $`A`, $`T^\dagger g` and $`R^\dagger g` have the same pairing with every $`\varphi \in L^2`
+vanishing outside $`A`, since $`T \varphi = R \varphi` on $`s` and $`g` vanishes outside $`s`;
+pairing with $`1_A (T^\dagger g - R^\dagger g)` gives $`T^\dagger g = R^\dagger g` on $`A`. The
+adjoint $`R^\dagger` is the integral operator with the adjoint kernel
+({name}`TauCeti.adjoint_integralOperatorLp`).
 
 ## Main results
 
-* `TauCeti.Symbol.IsUniform.exists_eLpNorm_le_of_ae_eq_quantizeSchwartzValue`: the `L²` extension
-  of `Op(a)` satisfies `‖T f‖_p ≤ C ‖f‖_p`.
-* `TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`: the `Lᵖ` bound on
-  Schwartz functions.
-* `TauCeti.Symbol.exists_quantizeUniformOrderZeroLp_of_one_lt`: the bounded extension to `Lᵖ`.
+* {forward}`TauCeti.Symbol.IsUniform.exists_eLpNorm_le_of_ae_eq_quantizeSchwartzValue`: the $`L^2`
+  extension of $`\operatorname{Op}(a)` satisfies $`\|T f\|_p \le C \|f\|_p`.
+* {forward}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt`: the $`L^p`
+  bound on Schwartz functions.
+* {forward}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp_of_one_lt`: the bounded extension to
+  $`L^p`.
 
 ## References
 
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VI, §5
-  (pseudodifferential operators of order zero as singular integrals, and their `Lᵖ` bounds).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, §1.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VI, §5
+  (pseudodifferential operators of order zero as singular integrals, and their $`L^p` bounds).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, §1.
 -/
 
 public section
@@ -93,8 +102,8 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 /-! ### Bounds for the kernel away from the diagonal -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The size estimate `‖K(x, y)‖ ≤ C ‖x - y‖⁻ⁿ` of the kernel of a uniform symbol of order `0`, in
-every dimension: in dimension `0` there are no pairs of distinct points. -/
+/-- The size estimate $`\|K(x, y)\| \le C \|x - y\|^{-n}` of the kernel of a uniform symbol of order
+$`0`, in every dimension: in dimension $`0` there are no pairs of distinct points. -/
 private theorem IsUniform.exists_norm_offDiagonalKernel_le_rpow (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ x y : CoordinateSpace n, x ≠ y →
       ‖offDiagonalKernel a x y‖ ≤ C * dist x y ^ (-(n : ℝ)) := by
@@ -103,8 +112,8 @@ private theorem IsUniform.exists_norm_offDiagonalKernel_le_rpow (ha : a.IsUnifor
   · obtain ⟨C, hC0, hC⟩ := ha.exists_norm_offDiagonalKernel_le (by rw [zero_add]; exact_mod_cast hn)
     exact ⟨C, hC0, fun x y hxy ↦ by simpa [dist_eq_norm] using hC x y hxy⟩
 
-/-- The kernel of `a` cut off to `A × B`: it is `K(x, y)` for `x ∈ A` and `y ∈ B`, and `0`
-otherwise. -/
+/-- The kernel of {lean}`a` cut off to $`A \times B`: it is $`K(x, y)` for $`x \in A` and
+$`y \in B`, and $`0` otherwise. -/
 private def truncKernel (a : Symbol n V W 0) (A B : Set (CoordinateSpace n))
     (x y : CoordinateSpace n) : V →L[ℂ] W :=
   A.indicator (fun x ↦ B.indicator (offDiagonalKernel a x) y) x
@@ -115,8 +124,8 @@ private theorem truncKernel_of_mem {A B : Set (CoordinateSpace n)} {x y : Coordi
   simp [truncKernel, hx, hy]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- Against a function vanishing outside `B`, the cut-off kernel acts like the kernel at points
-of `A`. -/
+/-- Against a function vanishing outside {lean}`B`, the cut-off kernel acts like the kernel at
+points of {lean}`A`. -/
 private theorem truncKernel_apply_eq_of_mem {A B : Set (CoordinateSpace n)}
     {x y : CoordinateSpace n} (hx : x ∈ A) {v : V} (hv : y ∉ B → v = 0) :
     truncKernel a A B x y v = offDiagonalKernel a x y v := by
@@ -125,16 +134,17 @@ private theorem truncKernel_apply_eq_of_mem {A B : Set (CoordinateSpace n)}
   · rw [hv hy, map_zero, map_zero]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- Against a function vanishing outside `B`, integrating the cut-off kernel at a point of `A` is
-integrating the kernel. -/
+/-- Against a function vanishing outside {lean}`B`, integrating the cut-off kernel at a point of
+{lean}`A` is integrating the kernel. -/
 private theorem integral_truncKernel_apply_eq {A B : Set (CoordinateSpace n)}
     {x : CoordinateSpace n} (hx : x ∈ A) {g : CoordinateSpace n → V}
     (hg : ∀ᵐ y, y ∉ B → g y = 0) :
     ∫ y, truncKernel a A B x y (g y) = ∫ y, offDiagonalKernel a x y (g y) :=
   integral_congr_ae (hg.mono fun _ hy ↦ truncKernel_apply_eq_of_mem hx hy)
 
-/-- On bounded measurable sets `A` and `B` at distance at least `r > 0`, the cut-off kernel defines
-a bounded integral operator `R` on `L²`, with the cut-off adjoint kernel defining `R†`. -/
+/-- On bounded measurable sets {lean}`A` and {lean}`B` at distance at least $`r > 0`, the cut-off
+kernel defines a bounded integral operator $`R` on $`L^2`, with the cut-off adjoint kernel defining
+$`R^\dagger`. -/
 private theorem IsUniform.exists_integralOperator_truncKernel (ha : a.IsUniform)
     {A B : Set (CoordinateSpace n)} (hA : MeasurableSet A) (hA' : Bornology.IsBounded A)
     (hB : MeasurableSet B) (hB' : Bornology.IsBounded B) {r : ℝ} (hr : 0 < r)
@@ -176,13 +186,14 @@ private theorem IsUniform.exists_integralOperator_truncKernel (ha : a.IsUniform)
   rw [adjoint_integralOperatorLp]
   exact coeFn_integralOperatorLp g
 
-/-! ### Kernel representation of the `L²` extension and of its adjoint -/
+/-! ### Kernel representation of the $`L^2` extension and of its adjoint -/
 
 variable {T : Lp V 2 (volume : Measure (CoordinateSpace n)) →L[ℂ]
   Lp W 2 (volume : Measure (CoordinateSpace n))}
 
-/-- If `T` is the bounded extension of `Op(a)` to `L²` and `f ∈ L²` vanishes outside a compact set
-`s`, then on every compact set `A` disjoint from `s`, `T f` is given by the kernel of `Op(a)`. -/
+/-- If {lean}`T` is the bounded extension of $`\operatorname{Op}(a)` to $`L^2` and $`f \in L^2`
+vanishes outside a compact set {lean}`s`, then on every compact set {lean}`A` disjoint from
+{lean}`s`, {lean}`T f` is given by the kernel of $`\operatorname{Op}(a)`. -/
 private theorem IsUniform.ae_restrict_eq_integral_offDiagonalKernel (ha : a.IsUniform)
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),
       T (u.toLp 2) =ᵐ[volume] quantizeSchwartzValue a.coefficient u)
@@ -240,10 +251,10 @@ private theorem IsUniform.ae_restrict_eq_integral_offDiagonalKernel (ha : a.IsUn
   rw [sub_apply, hsub, Pi.sub_apply, Pi.zero_apply, sub_eq_zero] at hx
   rw [hx, hRx]
 
-/-- **Kernel representation of the `L²` extension.** If `T` is the bounded extension of `Op(a)`
-to `L²` and `f ∈ L²` vanishes outside a compact set `s`, then
-`T f (x) = ∫ K(x, y) f(y) dy` for almost every `x ∉ s`, where `K` is the off-diagonal kernel of
-`Op(a)`. -/
+/-- *Kernel representation of the $`L^2` extension.* If {lean}`T` is the bounded extension of
+$`\operatorname{Op}(a)` to $`L^2` and $`f \in L^2` vanishes outside a compact set {lean}`s`, then
+$`(T f)(x) = \int K(x, y) f(y) \, dy` for almost every $`x \notin s`, where $`K` is the off-diagonal
+kernel of $`\operatorname{Op}(a)`. -/
 theorem IsUniform.ae_eq_integral_offDiagonalKernel (ha : a.IsUniform)
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),
       T (u.toLp 2) =ᵐ[volume] quantizeSchwartzValue a.coefficient u)
@@ -253,8 +264,9 @@ theorem IsUniform.ae_eq_integral_offDiagonalKernel (ha : a.IsUniform)
   ae_notMem_imp_of_forall_isCompact hs.isClosed fun _ hA hAs ↦
     ha.ae_restrict_eq_integral_offDiagonalKernel hT hs hA hAs f hf
 
-/-- If `T` is the bounded extension of `Op(a)` to `L²` and `g ∈ L²` vanishes outside a compact set
-`s`, then on every compact set `A` disjoint from `s`, `T† g` is given by the adjoint kernel. -/
+/-- If {lean}`T` is the bounded extension of $`\operatorname{Op}(a)` to $`L^2` and $`g \in L^2`
+vanishes outside a compact set {lean}`s`, then on every compact set {lean}`A` disjoint from
+{lean}`s`, $`T^\dagger g` is given by the adjoint kernel. -/
 private theorem IsUniform.adjoint_ae_restrict_eq_integral_offDiagonalKernel (ha : a.IsUniform)
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),
       T (u.toLp 2) =ᵐ[volume] quantizeSchwartzValue a.coefficient u)
@@ -297,10 +309,10 @@ private theorem IsUniform.adjoint_ae_restrict_eq_integral_offDiagonalKernel (ha 
   · rw [truncKernel_of_mem hxs (self_subset_cthickening A hyA)]
   · rw [hx hxs, map_zero, map_zero]
 
-/-- **Kernel representation of the adjoint of the `L²` extension.** If `T` is the bounded
-extension of `Op(a)` to `L²` and `g ∈ L²` vanishes outside a compact set `s`, then
-`T† g (y) = ∫ K(x, y)† g(x) dx` for almost every `y ∉ s`, where `K` is the off-diagonal kernel of
-`Op(a)`. -/
+/-- *Kernel representation of the adjoint of the $`L^2` extension.* If {lean}`T` is the bounded
+extension of $`\operatorname{Op}(a)` to $`L^2` and $`g \in L^2` vanishes outside a compact set
+{lean}`s`, then $`(T^\dagger g)(y) = \int K(x, y)^\dagger g(x) \, dx` for almost every
+$`y \notin s`, where $`K` is the off-diagonal kernel of $`\operatorname{Op}(a)`. -/
 theorem IsUniform.adjoint_ae_eq_integral_offDiagonalKernel (ha : a.IsUniform)
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),
       T (u.toLp 2) =ᵐ[volume] quantizeSchwartzValue a.coefficient u)
@@ -310,12 +322,12 @@ theorem IsUniform.adjoint_ae_eq_integral_offDiagonalKernel (ha : a.IsUniform)
   ae_notMem_imp_of_forall_isCompact hs.isClosed fun _ hA hAs ↦
     ha.adjoint_ae_restrict_eq_integral_offDiagonalKernel hT hs hA hAs g hg
 
-/-! ### The `Lᵖ` bounds -/
+/-! ### The $`L^p` bounds -/
 
-/-- **`Lᵖ` bounds for the `L²` extension of `Op(a)`.** If `T` is the bounded extension to `L²` of
-the quantization of a uniform symbol `a` of order `0`, then for every `1 < p < ∞` there is a
-constant `C` with `‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`. This is the Calderón–Zygmund theorem
-for `T`, whose kernel is a standard kernel. -/
+/-- *$`L^p` bounds for the $`L^2` extension of $`\operatorname{Op}(a)`.* If {lean}`T` is the bounded
+extension to $`L^2` of the quantization of a uniform symbol {lean}`a` of order $`0`, then for every
+$`1 < p < \infty` there is a constant $`C` with $`\|T f\|_p \le C \|f\|_p` for every $`f \in L^2`.
+This is the Calderón–Zygmund theorem for {lean}`T`, whose kernel is a standard kernel. -/
 theorem IsUniform.exists_eLpNorm_le_of_ae_eq_quantizeSchwartzValue (ha : a.IsUniform)
     (hT : ∀ u : 𝓢(CoordinateSpace n, V),
       T (u.toLp 2) =ᵐ[volume] quantizeSchwartzValue a.coefficient u)
@@ -358,9 +370,10 @@ theorem IsUniform.exists_eLpNorm_le_of_ae_eq_quantizeSchwartzValue (ha : a.IsUni
     simpa [hdim, Real.coe_toNNReal _ hC'0, dist_eq_norm, norm_sub_rev x y', mul_assoc] using
       hC' y y' x (by simpa [dist_eq_norm, norm_sub_rev x y'] using h)
 
-/-- **`Lᵖ` boundedness of uniform symbols of order zero.** For a symbol `a` of order `0` between
-complex Hilbert spaces whose estimates are uniform in the position, and every `1 < p < ∞`, there is
-a constant `C` with `‖Op(a) u‖_p ≤ C ‖u‖_p` for every Schwartz function `u`. -/
+/-- *$`L^p` boundedness of uniform symbols of order zero.* For a symbol {lean}`a` of order $`0`
+between complex Hilbert spaces whose estimates are uniform in the position, and every
+$`1 < p < \infty`, there is a constant $`C` with $`\|\operatorname{Op}(a) u\|_p \le C \|u\|_p` for
+every Schwartz function $`u`. -/
 theorem IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt (ha : a.IsUniform)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(CoordinateSpace n, V),
@@ -371,10 +384,12 @@ theorem IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_one_lt (ha : a.IsUn
   have h := hC (u.toLp 2)
   rwa [eLpNorm_congr_ae (hT u), eLpNorm_congr_ae (u.coeFn_toLp two_ne_zero volume)] at h
 
-/-- **The bounded extension of `Op(a)` to `Lᵖ`.** For a symbol `a` of order `0` between complex
-Hilbert spaces whose estimates are uniform in the position, and every `1 < p < ∞`, the
-quantization extends from Schwartz functions to a bounded operator `T : Lᵖ(ℝⁿ; V) → Lᵖ(ℝⁿ; W)`
-with `T u = Op(a) u` almost everywhere for every Schwartz function `u`. -/
+/-- *The bounded extension of $`\operatorname{Op}(a)` to $`L^p`.* For a symbol {lean}`a` of order
+$`0` between complex Hilbert spaces whose estimates are uniform in the position, and every
+$`1 < p < \infty`, the quantization extends from Schwartz functions to a bounded operator
+$`T : L^p(\mathbb{R}^n; V) \to L^p(\mathbb{R}^n; W)` with $`T u = \operatorname{Op}(a) u` almost
+everywhere for every Schwartz function $`u`.
+-/
 theorem exists_quantizeUniformOrderZeroLp_of_one_lt (a : Symbol n V W 0) (ha : a.IsUniform)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ T : Lp V p (volume : Measure (CoordinateSpace n)) →L[ℂ] Lp W p volume,

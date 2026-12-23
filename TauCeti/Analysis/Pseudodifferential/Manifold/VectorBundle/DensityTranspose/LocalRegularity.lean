@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DensityTranspose
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalRegularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalRegularity.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local regularity of pseudodifferential operators on distributional sections
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E`, `F` be smooth complex vector
-bundles over `M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m`. It acts on the distributional sections of `E`
-(`TauCeti.BundleDistribution`) through its density transpose, `u ↦ u ∘ Pᵗ`
-(`ContinuousLinearMap.extendBundleDistributionCLM`), extending its action on smooth sections
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`).
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E`, $`F` be smooth
+complex vector bundles over $`M` with finite-dimensional model fibres, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`. It acts on
+the distributional sections of $`E` ({name}`TauCeti.BundleDistribution`) through its density
+transpose, $`u \mapsto u \circ P^t` ({name}`ContinuousLinearMap.extendBundleDistributionCLM`),
+extending its action on smooth sections
+({name}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`).
 
 This file reduces every invariant notion of local regularity of `P u`
-(`Distribution.IsInvariantLocalRegularity`, read on bundles through
-`TauCeti.BundleTest.IsLocallyAt`), such as being `H^{s,p}` or `B^s_{p,q}` near a point, to the same
-notion for a transpose `T ↦ T ∘ Q` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) by a
-classical pseudodifferential operator `Q : Γ(F) → Γ(E)` of the same order, elliptic when `P` is,
-applied to a functional on the tests of `E` with the regularity of `u`
-(`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`). Mapping and elliptic
-regularity theorems for the transpose action, such as
-`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`, thereby transfer to
-the action on distributional sections
-(`TauCeti.BundleTest.IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM` and
-`TauCeti.IsSectionClassicalElliptic.isLocallyAt_of_extendBundleDistributionCLM`).
+({name}`Distribution.IsInvariantLocalRegularity`, read on bundles through
+{name}`TauCeti.BundleTest.IsLocallyAt`), such as being $`H^{s,p}` or $`B^s_{p,q}` near a point, to
+the same notion for a transpose $`T \mapsto T \circ Q`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) by a classical pseudodifferential
+operator $`Q : \Gamma(F) \to \Gamma(E)` of the same order, elliptic when $`P` is, applied to a
+functional on the tests of $`E` with the regularity of $`u`
+({forward}`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`). Mapping and
+elliptic regularity theorems for the transpose action, such as
+`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`, thereby transfer to the
+action on distributional sections
+({forward}`TauCeti.BundleTest.IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
+and {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyAt_of_extendBundleDistributionCLM`).
 
 ## The argument
 
-The action of `P` on distributional sections is the transpose by a classical pseudodifferential
-operator `Q : Γ(F) → Γ(E)` of order `m`, whose principal symbol is bijective exactly where that of
-`P` is, read through smooth isomorphisms of `E` and `F` with their dual-density bundles
-(`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`; there `Q`
-is a formal adjoint of `P`). Smooth bundle isomorphisms change no invariant notion of local
-regularity (`TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`).
+The action of $`P` on distributional sections is the transpose by a classical pseudodifferential
+operator $`Q : \Gamma(F) \to \Gamma(E)` of order $`m`, whose principal symbol is bijective exactly
+where that of $`P` is, read through smooth isomorphisms of $`E` and $`F` with their dual-density
+bundles
+({name}`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`;
+there $`Q` is a formal adjoint of $`P`). Smooth bundle isomorphisms change no invariant notion of
+local regularity ({name}`TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles and their action on
   distributional sections).
 -/
@@ -74,16 +80,17 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **Local regularity of `P u` through a transpose.** For a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` there are a classical pseudodifferential operator
-`Q : Γ(F) → Γ(E)` of order `m`, elliptic when `P` is, and a continuous linear map `e` from the
-distributional sections of `E` to the functionals on the tests of `E` such that, for every
-invariant notion of local regularity `R` and every point `x`, `e u` satisfies `R` near `x` exactly
-when `u` does, and `P u` satisfies `R` near `x` exactly when the transpose `e u ∘ Q` does.
+/-- *Local regularity of `P u` through a transpose.* For a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` there are a classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m`, elliptic when {lean}`P` is, and a continuous
+linear map $`e` from the distributional sections of {lean}`E` to the functionals on the tests of
+{lean}`E` such that, for every invariant notion of local regularity $`R` and every point $`x`, `e u`
+satisfies $`R` near $`x` exactly when $`u` does, and `P u` satisfies $`R` near $`x` exactly when the
+transpose $`e u \circ Q` does.
 
 Mapping and regularity theorems for the transpose action
-`TauCeti.BundleTest.sectionPseudodifferentialDualCLM` therefore hold for the action of `P` on
-distributional sections. -/
+{name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM` therefore hold for the action of
+{lean}`P` on distributional sections. -/
 theorem exists_isLocallyAt_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     ∃ Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -108,10 +115,11 @@ theorem exists_isLocallyAt_extendBundleDistributionCLM_iff
   exact isLocallyAt_localOperatorDualCLM_mapLinearMap_iff (contMDiff_bundle_symm ψ hψ) hψ
     (fun x v ↦ (ψ x).symm_apply_apply v) hR
 
-/-- **Mapping theorems transfer to distributional sections.** Let `R` and `R'` be invariant notions
-of local regularity such that, near `x`, the transpose `T ↦ T ∘ Q` by every classical
-pseudodifferential operator `Q : Γ(F) → Γ(E)` of order `m` sends `R` to `R'`. If a distributional
-section `u` of `E` satisfies `R` near `x`, then `P u` satisfies `R'` near `x`. -/
+/-- *Mapping theorems transfer to distributional sections.* Let {lean}`R` and {lean}`R'` be
+invariant notions of local regularity such that, near {lean}`x`, the transpose
+$`T \mapsto T \circ Q` by every classical pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)`
+of order {lean}`m` sends {lean}`R` to {lean}`R'`. If a distributional section {lean}`u` of {lean}`E`
+satisfies {lean}`R` near {lean}`x`, then `P u` satisfies {lean}`R'` near {lean}`x`. -/
 theorem IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {R R' : (Ω : TopologicalSpace.Opens (CoordinateSpace n)) → 𝓓'(Ω, ℂ) → CoordinateSpace n → Prop}
@@ -147,11 +155,12 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **Elliptic regularity theorems transfer to distributional sections.** Let `P` be elliptic, and
-let `R` and `R'` be invariant notions of local regularity such that, near `x`, a functional `T`
-satisfies `R` whenever its transpose `T ∘ Q` by an elliptic classical pseudodifferential operator
-`Q : Γ(F) → Γ(E)` of order `m` satisfies `R'`. If `P u` satisfies `R'` near `x` for a
-distributional section `u` of `E`, then `u` satisfies `R` near `x`. -/
+/-- *Elliptic regularity theorems transfer to distributional sections.* Let {lean}`P` be elliptic,
+and let {lean}`R` and {lean}`R'` be invariant notions of local regularity such that, near {lean}`x`,
+a functional $`T` satisfies {lean}`R` whenever its transpose $`T \circ Q` by an elliptic classical
+pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m` satisfies {lean}`R'`.
+If `P u` satisfies {lean}`R'` near {lean}`x` for a distributional section {lean}`u` of {lean}`E`,
+then {lean}`u` satisfies {lean}`R` near {lean}`x`. -/
 theorem isLocallyAt_of_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {R R' : (Ω : TopologicalSpace.Opens (CoordinateSpace n)) → 𝓓'(Ω, ℂ) → CoordinateSpace n → Prop}

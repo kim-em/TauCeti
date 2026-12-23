@@ -9,73 +9,86 @@ public import Mathlib.Topology.Sets.Opens
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Smoothing
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbols on an open set of positions
 
-For an open set `U ⊆ ℝⁿ`, a symbol of order `m` on `U × ℝⁿ` is a map `a(x, ξ)`, smooth on
-`U × ℝⁿ`, such that on every compact set `K ⊆ U` of positions every mixed derivative satisfies
+For an open set $`U \subseteq \mathbb{R}^n`, a symbol of order $`m` on $`U \times \mathbb{R}^n` is a
+map $`a(x, \xi)`, smooth on $`U \times \mathbb{R}^n`, such that on every compact set
+$`K \subseteq U` of positions every mixed derivative satisfies
 
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{K,α,β} ⟨ξ⟩^(m - |β|)` for `x ∈ K` and all `ξ`.
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{K,\alpha,\beta} \langle \xi \rangle^{m - |\beta|}`
+for $`x \in K` and all $`\xi`.
 
-These are the symbols that arise in a chart of a manifold, whose domain is an open subset of `ℝⁿ`.
-We define their class `TauCeti.LocalSymbol U V W m` and show that it is a complex vector space. As
-for homogeneous symbols at `ξ = 0`, values outside the domain are fixed by a convention: the
-coefficient is `0` at every position outside `U`. So a local symbol is determined by its values on
-`U × ℝⁿ` (`TauCeti.LocalSymbol.ext_of_mem`), and its mixed derivatives at positions of `U` are the
-usual ones, since they only depend on the values nearby (`TauCeti.mixedDeriv_congr_of_eventually`).
+These are the symbols that arise in a chart of a manifold, whose domain is an open subset of
+$`\mathbb{R}^n`. We define their class {forward}`TauCeti.LocalSymbol` with parameters $`U`, $`V`,
+$`W`, $`m` and show that it is a complex vector space. As for homogeneous symbols at $`\xi = 0`,
+values outside the domain are fixed by a convention: the coefficient is $`0` at every position
+outside $`U`. So a local symbol is determined by its values on $`U \times \mathbb{R}^n`
+({forward}`TauCeti.LocalSymbol.ext_of_mem`), and its mixed derivatives at positions of $`U` are the
+usual ones, since they only depend on the values nearby
+({name}`TauCeti.mixedDeriv_congr_of_eventually`).
 
-The local classes are compared with the class `TauCeti.Symbol n V W m` of symbols on `ℝⁿ × ℝⁿ`:
+The local classes are compared with the class {name}`TauCeti.Symbol` with parameters $`n`, $`V`,
+$`W`, $`m` of symbols on $`\mathbb{R}^n \times \mathbb{R}^n`:
 
-* `TauCeti.Symbol.restrict`: a symbol on `ℝⁿ × ℝⁿ` restricts to a symbol on `U × ℝⁿ` with the same
-  estimates on the compact subsets of `U`;
-* `TauCeti.LocalSymbol.restrict`: a symbol on `U × ℝⁿ` restricts to every smaller open set, and
-  restrictions compose (`TauCeti.LocalSymbol.restrict_restrict`,
-  `TauCeti.Symbol.restrict_restrict`);
-* `TauCeti.Symbol.restrictTopEquiv`: for `U = ℝⁿ` restriction is a linear equivalence
-  (`TauCeti.Symbol.restrict_top`), so the local class over all of `ℝⁿ` is exactly
-  `TauCeti.Symbol`.
+* {forward}`TauCeti.Symbol.restrict`: a symbol on $`\mathbb{R}^n \times \mathbb{R}^n` restricts to a
+  symbol on $`U \times \mathbb{R}^n` with the same estimates on the compact subsets of $`U`;
+* {forward}`TauCeti.LocalSymbol.restrict`: a symbol on $`U \times \mathbb{R}^n` restricts to every
+  smaller open set, and restrictions compose ({forward}`TauCeti.LocalSymbol.restrict_restrict`,
+  {forward}`TauCeti.Symbol.restrict_restrict`);
+* {forward}`TauCeti.Symbol.restrictTopEquiv`: for $`U = \mathbb{R}^n` restriction is a linear
+  equivalence ({forward}`TauCeti.Symbol.restrict_top`), so the local class over all of
+  $`\mathbb{R}^n` is exactly {name}`TauCeti.Symbol`.
 
-A smooth coefficient on `U × ℝⁿ` need not extend smoothly to `ℝⁿ × ℝⁿ` (for instance `1 / x₁` on
-the half-space `x₁ > 0`), so for `U ≠ ℝⁿ` a local symbol is in general not the restriction of a
-global one. It does extend after multiplication by a cutoff:
+A smooth coefficient on $`U \times \mathbb{R}^n` need not extend smoothly to
+$`\mathbb{R}^n \times \mathbb{R}^n` (for instance $`1 / x_1` on the half-space $`x_1 > 0`), so for
+$`U \ne \mathbb{R}^n` a local symbol is in general not the restriction of a global one. It does
+extend after multiplication by a cutoff:
 
-* `TauCeti.LocalSymbol.extend`: after multiplication by a smooth cutoff `ψ(x)` whose support is a
-  closed subset of `ℝⁿ` contained in `U`, a symbol on `U` extends by zero to a symbol on `ℝⁿ`.
-  For a compactly supported cutoff the extension has compact spatial support
-  (`TauCeti.LocalSymbol.hasCompactSpatialSupport_extend`), so it satisfies its estimates uniformly
-  in the position (`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`). Restricting the extension
-  to an open set on which `ψ = 1` recovers the restriction of the original symbol
-  (`TauCeti.LocalSymbol.restrict_extend_of_eqOn_one`). The extension only depends on the cutoff
-  on `U` (`TauCeti.LocalSymbol.extend_congr`). The mixed derivatives of the extension obey
-  the Leibniz bound `TauCeti.LocalSymbol.norm_mixedDeriv_cutoff_smul_le` in terms of those of the
-  original symbol, vanish outside `tsupport ψ`
-  (`TauCeti.mixedDeriv_comp_fst_smul_eq_zero_of_notMem_tsupport`), and are those of the original
-  symbol near positions where `ψ = 1` (`TauCeti.LocalSymbol.mixedDeriv_extend_of_eventuallyEq_one`).
+* {forward}`TauCeti.LocalSymbol.extend`: after multiplication by a smooth cutoff $`\psi(x)` whose
+  support is a closed subset of $`\mathbb{R}^n` contained in $`U`, a symbol on $`U` extends by zero
+  to a symbol on $`\mathbb{R}^n`. For a compactly supported cutoff the extension has compact spatial
+  support ({forward}`TauCeti.LocalSymbol.hasCompactSpatialSupport_extend`), so it satisfies its
+  estimates uniformly in the position ({name}`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`).
+  Restricting the extension to an open set on which $`\psi = 1` recovers the restriction of the
+  original symbol ({forward}`TauCeti.LocalSymbol.restrict_extend_of_eqOn_one`). The extension only
+  depends on the cutoff on $`U` ({forward}`TauCeti.LocalSymbol.extend_congr`). The mixed derivatives
+  of the extension obey the Leibniz bound
+  {forward}`TauCeti.LocalSymbol.norm_mixedDeriv_cutoff_smul_le` in terms of those of the original
+  symbol, vanish outside $`\operatorname{tsupport}(\psi)`
+  ({name}`TauCeti.mixedDeriv_comp_fst_smul_eq_zero_of_notMem_tsupport`), and are those of the
+  original symbol near positions where $`\psi = 1`
+  ({forward}`TauCeti.LocalSymbol.mixedDeriv_extend_of_eventuallyEq_one`).
 
-The order inclusions `TauCeti.LocalSymbol.inclusion` commute with restriction and extension.
-The smoothing symbols on `U` (`TauCeti.LocalSymbol.IsSmoothing`), of every real order on `U`, are
-preserved by restriction and by the cut-off extension, and the restriction of a smoothing symbol
-on `ℝⁿ` is smoothing on `U`. Over `U = ℝⁿ` they are the smoothing symbols on `ℝⁿ`
-(`TauCeti.Symbol.isSmoothing_restrictTopEquiv_iff`).
+The order inclusions {forward}`TauCeti.LocalSymbol.inclusion` commute with restriction and
+extension. The smoothing symbols on $`U` ({forward}`TauCeti.LocalSymbol.IsSmoothing`), of every real
+order on $`U`, are preserved by restriction and by the cut-off extension, and the restriction of a
+smoothing symbol on $`\mathbb{R}^n` is smoothing on $`U`. Over $`U = \mathbb{R}^n` they are the
+smoothing symbols on $`\mathbb{R}^n` ({forward}`TauCeti.Symbol.isSmoothing_restrictTopEquiv_iff`).
 
-Conversely, `TauCeti.LocalSymbol.ofEventuallyEq` builds a local symbol from a function that agrees,
-near every position in `U`, with a symbol on `ℝⁿ`: the estimates of a local symbol only involve
-the coefficient near positions of `U`. Every local symbol is of this form: near each position of
-`U` it agrees with its extension by a cutoff equal to `1` near that position
-(`TauCeti.LocalSymbol.exists_symbol_eventually_eq`). Two local symbols agreeing near every
-position of `U` with a common symbol on `ℝⁿ` are equal
-(`TauCeti.LocalSymbol.ext_of_symbol_eventually_eq`), and such representatives are compatible with
-sums and scalar multiples (`TauCeti.LocalSymbol.eventually_coefficient_add_eq`,
-`TauCeti.LocalSymbol.eventually_coefficient_smul_eq`); this transfers identities between symbols
-on `ℝⁿ` to local symbols. Over all of `ℝⁿ`, `TauCeti.Symbol.ofEventuallyEq` glues a symbol on
-`ℝⁿ × ℝⁿ` in the same way.
+Conversely, {forward}`TauCeti.LocalSymbol.ofEventuallyEq` builds a local symbol from a function that
+agrees, near every position in $`U`, with a symbol on $`\mathbb{R}^n`: the estimates of a local
+symbol only involve the coefficient near positions of $`U`. Every local symbol is of this form: near
+each position of $`U` it agrees with its extension by a cutoff equal to $`1` near that position
+({forward}`TauCeti.LocalSymbol.exists_symbol_eventually_eq`). Two local symbols agreeing near every
+position of $`U` with a common symbol on $`\mathbb{R}^n` are equal
+({forward}`TauCeti.LocalSymbol.ext_of_symbol_eventually_eq`), and such representatives are
+compatible with sums and scalar multiples
+({forward}`TauCeti.LocalSymbol.eventually_coefficient_add_eq`,
+{forward}`TauCeti.LocalSymbol.eventually_coefficient_smul_eq`); this transfers identities between
+symbols on $`\mathbb{R}^n` to local symbols. Over all of $`\mathbb{R}^n`,
+{forward}`TauCeti.Symbol.ofEventuallyEq` glues a symbol on $`\mathbb{R}^n \times \mathbb{R}^n` in
+the same way.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -89,16 +102,18 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The class `S^m_{1,0}` of symbols of order `m` on `U × ℝⁿ`, for an open set `U ⊆ ℝⁿ` of
-positions, with values in `V →L[ℂ] W`: maps `a`, smooth on `U × ℝⁿ`, such that on every compact
-set `K ⊆ U` of positions and for all words `α`, `β` of coordinate indices,
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for some `C`, all `x ∈ K` and all frequencies `ξ`. By
-convention the coefficient vanishes at positions outside `U`. -/
+/-- The class $`S^m_{1,0}` of symbols of order {lean}`m` on $`U \times \mathbb{R}^n`, for an open
+set $`U \subseteq \mathbb{R}^n` of positions, with values in {lean}`V →L[ℂ] W`: maps $`a`, smooth on
+$`U \times \mathbb{R}^n`, such that on every compact set $`K \subseteq U` of positions and for all
+words $`\alpha`, $`\beta` of coordinate indices,
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle \xi \rangle^{m - |\beta|}` for
+some $`C`, all $`x \in K` and all frequencies $`\xi`. By convention the coefficient vanishes at
+positions outside {lean}`U`. -/
 @[ext]
 structure LocalSymbol (U : TopologicalSpace.Opens (CoordinateSpace n)) (V W : Type*)
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (m : ℝ) where
-  /-- The coefficient `a(x, ξ)` of the symbol at the position `x` and the frequency `ξ`, set to
-  `0` at positions outside `U`. -/
+  /-- The coefficient $`a(x, \xi)` of the symbol at the position $`x` and the frequency $`\xi`, set
+  to $`0` at positions outside {lean}`U`. -/
   coefficient : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W
   contDiffOn_coefficient : ContDiffOn ℝ ∞ coefficient ((U : Set (CoordinateSpace n)) ×ˢ univ)
   coefficient_of_notMem : ∀ x ∉ U, ∀ ξ, coefficient (x, ξ) = 0
@@ -124,8 +139,8 @@ theorem ext_of_mem {a b : LocalSymbol U V W m}
   · exact h x hx ξ
   · rw [a.coefficient_of_notMem x hx ξ, b.coefficient_of_notMem x hx ξ]
 
-/-- At a position `x ∈ U`, the coefficient of a local symbol agrees nearby with a smooth function on
-all of `ℝⁿ × ℝⁿ`. -/
+/-- At a position $`x \in U`, the coefficient of a local symbol agrees nearby with a smooth function
+on all of $`\mathbb{R}^n \times \mathbb{R}^n`. -/
 private theorem exists_contDiff_eventually_eq_coefficient (a : LocalSymbol U V W m)
     {x : CoordinateSpace n} (hx : x ∈ U) :
     ∃ g : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W, ContDiff ℝ ∞ g ∧
@@ -242,10 +257,10 @@ end Module
 
 section OfEventuallyEq
 
-/-- A function on `ℝⁿ × ℝⁿ` that vanishes at positions outside `U` is a symbol of order `m` on
-`U` as soon as, near every position in `U`, it agrees with a symbol of order `m` on `ℝⁿ`. This is
-how local symbols are built from global ones, for instance after multiplication by a cutoff that
-equals `1` near a position. -/
+/-- A function on $`\mathbb{R}^n \times \mathbb{R}^n` that vanishes at positions outside {lean}`U`
+is a symbol of order {lean}`m` on {lean}`U` as soon as, near every position in {lean}`U`, it agrees
+with a symbol of order {lean}`m` on $`\mathbb{R}^n`. This is how local symbols are built from global
+ones, for instance after multiplication by a cutoff that equals $`1` near a position. -/
 def ofEventuallyEq (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (hf : ∀ x ∉ U, ∀ ξ, f (x, ξ) = 0)
     (h : ∀ x ∈ U, ∃ s : Symbol n V W m, ∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = f (y, η)) :
@@ -281,8 +296,9 @@ end OfEventuallyEq
 
 section Restrict
 
-/-- The restriction of a local symbol on `U` to a smaller open set `U'`, extended by zero at
-positions outside `U'`. It satisfies the same estimates on the compact subsets of `U'`. -/
+/-- The restriction of a local symbol on {lean}`U` to a smaller open set {lean}`U'`, extended by
+zero at positions outside {lean}`U'`. It satisfies the same estimates on the compact subsets of
+{lean}`U'`. -/
 def restrict (h : U' ≤ U) : LocalSymbol U V W m →ₗ[ℂ] LocalSymbol U' V W m where
   toFun a :=
     { coefficient := ((U' : Set (CoordinateSpace n)) ×ˢ univ).indicator a.coefficient
@@ -335,7 +351,8 @@ section Inclusion
 
 variable {m' : ℝ}
 
-/-- A symbol of order `m` on `U` is a symbol of every order `m' ≥ m` on `U`, since `⟨ξ⟩ ≥ 1`. -/
+/-- A symbol of order {lean}`m` on {lean}`U` is a symbol of every order $`m' \ge m` on {lean}`U`,
+since $`\langle\xi\rangle \ge 1`. -/
 def inclusion (h : m ≤ m') : LocalSymbol U V W m →ₗ[ℂ] LocalSymbol U V W m' where
   toFun a :=
     { coefficient := a.coefficient
@@ -369,8 +386,10 @@ namespace Symbol
 variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- Over all of `ℝⁿ`, the local symbols are exactly the symbols on `ℝⁿ × ℝⁿ`: a symbol on
-`ℝⁿ × ℝⁿ` is a local symbol on `⊤` with the same coefficient, and this is a linear equivalence. -/
+/-- Over all of $`\mathbb{R}^n`, the local symbols are exactly the symbols on
+$`\mathbb{R}^n \times \mathbb{R}^n`: a symbol on $`\mathbb{R}^n \times \mathbb{R}^n` is a local
+symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` with the same coefficient, and
+this is a linear equivalence. -/
 def restrictTopEquiv :
     Symbol n V W m ≃ₗ[ℂ] LocalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m where
   toFun a :=
@@ -397,10 +416,10 @@ theorem coefficient_restrictTopEquiv_symm_apply
     (a : LocalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m) :
     (restrictTopEquiv.symm a : Symbol n V W m).coefficient = a.coefficient := (rfl)
 
-/-- A function on `ℝⁿ × ℝⁿ` is a symbol of order `m` as soon as, near every position, it agrees
-with a symbol of order `m`: the estimates on a compact set of positions only involve the
-coefficient near its points. This glues symbols from local data, the global counterpart of
-`TauCeti.LocalSymbol.ofEventuallyEq`. -/
+/-- A function on $`\mathbb{R}^n \times \mathbb{R}^n` is a symbol of order {lean}`m` as soon as,
+near every position, it agrees with a symbol of order {lean}`m`: the estimates on a compact set of
+positions only involve the coefficient near its points. This glues symbols from local data, the
+global counterpart of {name}`TauCeti.LocalSymbol.ofEventuallyEq`. -/
 def ofEventuallyEq (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (h : ∀ x, ∃ s : Symbol n V W m, ∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = f (y, η)) :
     Symbol n V W m :=
@@ -413,9 +432,11 @@ theorem coefficient_ofEventuallyEq (f : CoordinateSpace n × CoordinateSpace n �
     (ofEventuallyEq f h).coefficient = f :=
   (rfl)
 
-/-- The restriction of a symbol on `ℝⁿ × ℝⁿ` to the open set `U` of positions, extended by zero
-at positions outside `U`: the restriction from `⊤` to `U` of the corresponding local symbol. It
-satisfies the same estimates on the compact subsets of `U`. -/
+/-- The restriction of a symbol on $`\mathbb{R}^n \times \mathbb{R}^n` to the open set {lean}`U` of
+positions, extended by zero at positions outside {lean}`U`: the restriction from
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` to {lean}`U` of the corresponding local
+symbol. It satisfies the same estimates on the compact subsets of {lean}`U`.
+-/
 def restrict (U : TopologicalSpace.Opens (CoordinateSpace n)) :
     Symbol n V W m →ₗ[ℂ] LocalSymbol U V W m :=
   LocalSymbol.restrict le_top ∘ₗ restrictTopEquiv.toLinearMap
@@ -439,13 +460,14 @@ theorem restrict_restrict (h : U' ≤ U) (a : Symbol n V W m) :
     LocalSymbol.restrict h (a.restrict U) = a.restrict U' :=
   LocalSymbol.restrict_restrict le_top h (restrictTopEquiv a)
 
-/-- Restricting a symbol to all of `ℝⁿ` gives the corresponding local symbol on `⊤`. -/
+/-- Restricting a symbol to all of $`\mathbb{R}^n` gives the corresponding local symbol on
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))`. -/
 @[simp]
 theorem restrict_top (a : Symbol n V W m) : a.restrict ⊤ = restrictTopEquiv a :=
   LocalSymbol.restrict_self (restrictTopEquiv a)
 
-/-- Restricting the local symbol on `⊤` corresponding to a symbol on `ℝⁿ` gives the restriction of
-that symbol. -/
+/-- Restricting the local symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))`
+corresponding to a symbol on $`\mathbb{R}^n` gives the restriction of that symbol. -/
 @[simp]
 theorem restrict_restrictTopEquiv (h : U ≤ ⊤) (a : Symbol n V W m) :
     LocalSymbol.restrict h (restrictTopEquiv a) = a.restrict U :=
@@ -466,8 +488,9 @@ section Extend
 
 variable {ψ : CoordinateSpace n → ℝ}
 
-/-- The cut-off coefficient `ψ(x) a(x, ξ)`, for a smooth cutoff `ψ` whose support is a closed
-subset of `ℝⁿ` contained in `U`, is smooth on all of `ℝⁿ × ℝⁿ`. -/
+/-- The cut-off coefficient $`\psi(x) a(x, \xi)`, for a smooth cutoff {lean}`ψ` whose support is a
+closed subset of $`\mathbb{R}^n` contained in {lean}`U`, is smooth on all of
+$`\mathbb{R}^n \times \mathbb{R}^n`. -/
 private theorem contDiff_cutoff_smul (a : LocalSymbol U V W m) (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) : ContDiff ℝ ∞ fun p => ψ p.1 • a.coefficient p := by
   refine a.contDiffOn_coefficient.contDiff_smul_of_tsupport_subset (U.isOpen.prod isOpen_univ)
@@ -476,9 +499,10 @@ private theorem contDiff_cutoff_smul (a : LocalSymbol U V W m) (hψ : ContDiff �
   rw [← prod_univ]
   exact prod_mono hψU subset_rfl
 
-/-- **Leibniz bound for the cut-off coefficient.** At a position `x ∈ U`, the mixed derivative
-`∂_x^α ∂_ξ^β` of `ψ(x) a(x, ξ)` is at most
-`∑ᵢ (|α| choose i) ‖D^i ψ(x)‖ ∑_{|w| = |α| - i} ‖∂_x^w ∂_ξ^β a(x, ξ)‖`. -/
+/-- *Leibniz bound for the cut-off coefficient.* At a position $`x \in U`, the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta` of $`\psi(x) a(x, \xi)` is at most
+$`\sum_i \binom{|\alpha|}{i} \|D^i \psi(x)\| \sum_{|w| = |\alpha| - i} \|\partial_x^w \partial_\xi^\beta a(x, \xi)\|`.
+-/
 theorem norm_mixedDeriv_cutoff_smul_le (a : LocalSymbol U V W m) (hψ : ContDiff ℝ ∞ ψ)
     {x : CoordinateSpace n} (hx : x ∈ U) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     ‖mixedDeriv α β (fun p => ψ p.1 • a.coefficient p) x ξ‖ ≤
@@ -503,8 +527,8 @@ theorem norm_mixedDeriv_cutoff_smul_le (a : LocalSymbol U V W m) (hψ : ContDiff
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [← mixedDeriv_def, mixedDeriv_congr_of_eventually hab]
 
-/-- The cut-off coefficient `ψ(x) a(x, ξ)` satisfies the symbol estimates on every compact set of
-positions. -/
+/-- The cut-off coefficient $`\psi(x) a(x, \xi)` satisfies the symbol estimates on every compact set
+of positions. -/
 private theorem exists_bound_extend (a : LocalSymbol U V W m) (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (α β : List (Fin n)) :
@@ -538,8 +562,9 @@ private theorem exists_bound_extend (a : LocalSymbol U V W m) (hψ : ContDiff �
   · rw [mixedDeriv_comp_fst_smul_eq_zero_of_notMem_tsupport (a := a.coefficient) hxψ, norm_zero]
     exact mul_nonneg hC' (Real.rpow_pos_of_pos (by positivity) _).le
 
-/-- The extension by zero of the cut-off symbol `ψ(x) a(x, ξ)`, for a smooth cutoff `ψ` whose
-support is a closed subset of `ℝⁿ` contained in `U`: a symbol on `ℝⁿ`. -/
+/-- The extension by zero of the cut-off symbol $`\psi(x) a(x, \xi)`, for a smooth cutoff {lean}`ψ`
+whose support is a closed subset of $`\mathbb{R}^n` contained in {lean}`U`: a symbol on
+$`\mathbb{R}^n`. -/
 def extend (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U) :
     LocalSymbol U V W m →ₗ[ℂ] Symbol n V W m where
   toFun a :=
@@ -561,7 +586,7 @@ variable (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U)
 theorem coefficient_extend (a : LocalSymbol U V W m) (p : CoordinateSpace n × CoordinateSpace n) :
     (extend ψ hψ hψU a).coefficient p = ψ p.1 • a.coefficient p := (rfl)
 
-/-- The cut-off extension of the restriction of a symbol on `ℝⁿ` is its product with the
+/-- The cut-off extension of the restriction of a symbol on $`\mathbb{R}^n` is its product with the
 cutoff. -/
 theorem coefficient_extend_restrict (a : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -577,27 +602,27 @@ theorem inclusion_extend (h : m ≤ m') (a : LocalSymbol U V W m) :
 
 /-- For a compactly supported cutoff, the extension has compact spatial support. In particular it
 satisfies the symbol estimates uniformly in the position
-(`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`). -/
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`). -/
 theorem hasCompactSpatialSupport_extend (hψc : HasCompactSupport ψ) (a : LocalSymbol U V W m) :
     (extend ψ hψ hψU a).HasCompactSpatialSupport :=
   Symbol.hasCompactSpatialSupport_iff.2
     ⟨tsupport ψ, hψc, fun x hx ξ => by simp [image_eq_zero_of_notMem_tsupport hx]⟩
 
-/-- On an open set `U' ⊆ U` on which the cutoff equals `1`, the extension restricts to the
+/-- On an open set $`U' \subseteq U` on which the cutoff equals $`1`, the extension restricts to the
 restriction of the original symbol. -/
 theorem restrict_extend_of_eqOn_one (h : U' ≤ U) (hψ1 : EqOn ψ 1 U')
     (a : LocalSymbol U V W m) : (extend ψ hψ hψU a).restrict U' = restrict h a :=
   ext_of_mem fun x hx ξ => by simp [hx, (hψ1 hx).trans (Pi.one_apply x)]
 
-/-- At a position near which the cutoff `ψ` equals `1`, the cut-off extension of a local symbol has
-the mixed derivatives of the local symbol. -/
+/-- At a position near which the cutoff {lean}`ψ` equals $`1`, the cut-off extension of a local
+symbol has the mixed derivatives of the local symbol. -/
 theorem mixedDeriv_extend_of_eventuallyEq_one {x : CoordinateSpace n} (hx : ψ =ᶠ[𝓝 x] 1)
     (α β : List (Fin n)) (a : LocalSymbol U V W m) (ξ : CoordinateSpace n) :
     mixedDeriv α β (extend ψ hψ hψU a).coefficient x ξ = mixedDeriv α β a.coefficient x ξ :=
   mixedDeriv_congr_of_eventually (by filter_upwards [hx] with y hy η using by simp [hy]) α β ξ
 
-/-- For a cutoff supported in a smaller open set `U' ⊆ U`, extending the restriction to `U'` is
-extending the original symbol. -/
+/-- For a cutoff supported in a smaller open set $`U' \subseteq U`, extending the restriction to
+{lean}`U'` is extending the original symbol. -/
 @[simp]
 theorem extend_restrict (h : U' ≤ U) (hψU' : tsupport ψ ⊆ U') (a : LocalSymbol U V W m) :
     extend ψ hψ hψU' (restrict h a) = extend ψ hψ (hψU'.trans h) a :=
@@ -606,7 +631,7 @@ theorem extend_restrict (h : U' ≤ U) (hψU' : tsupport ψ ⊆ U') (a : LocalSy
     · simp [hx]
     · simp [hx, image_eq_zero_of_notMem_tsupport fun hy => hx (hψU' hy)])
 
-/-- The extension only depends on the values of the cutoff on `U`. -/
+/-- The extension only depends on the values of the cutoff on {lean}`U`. -/
 theorem extend_congr {ψ' : CoordinateSpace n → ℝ} (hψ' : ContDiff ℝ ∞ ψ')
     (hψ'U : tsupport ψ' ⊆ U) (hψψ' : EqOn ψ ψ' U) (a : LocalSymbol U V W m) :
     extend ψ hψ hψU a = extend ψ' hψ' hψ'U a :=
@@ -615,9 +640,9 @@ theorem extend_congr {ψ' : CoordinateSpace n → ℝ} (hψ' : ContDiff ℝ ∞ 
     · simp [hψψ' hx]
     · simp [a.coefficient_of_notMem x hx ξ])
 
-/-- Near every position of `U`, a local symbol agrees with a symbol on `ℝⁿ`: its extension by a
-cutoff equal to `1` near the position. This is the converse of
-`TauCeti.LocalSymbol.ofEventuallyEq`. -/
+/-- Near every position of {lean}`U`, a local symbol agrees with a symbol on $`\mathbb{R}^n`: its
+extension by a cutoff equal to $`1` near the position. This is the converse of
+{name}`TauCeti.LocalSymbol.ofEventuallyEq`. -/
 theorem exists_symbol_eventually_eq (a : LocalSymbol U V W m) {x : CoordinateSpace n}
     (hx : x ∈ U) :
     ∃ s : Symbol n V W m, ∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = a.coefficient (y, η) := by
@@ -631,8 +656,9 @@ end Extend
 
 section Representatives
 
-/-- Two local symbols are equal if near every position of `U` both agree with one symbol on `ℝⁿ`.
-This transfers identities between symbols on `ℝⁿ` to local symbols through representatives. -/
+/-- Two local symbols are equal if near every position of {lean}`U` both agree with one symbol on
+$`\mathbb{R}^n`. This transfers identities between symbols on $`\mathbb{R}^n` to local symbols
+through representatives. -/
 theorem ext_of_symbol_eventually_eq {a b : LocalSymbol U V W m}
     (h : ∀ x ∈ U, ∃ s : Symbol n V W m,
       (∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = a.coefficient (y, η)) ∧
@@ -642,8 +668,8 @@ theorem ext_of_symbol_eventually_eq {a b : LocalSymbol U V W m}
     obtain ⟨s, hsa, hsb⟩ := h x hx
     exact (hsa.self_of_nhds ξ).symm.trans (hsb.self_of_nhds ξ)
 
-/-- If symbols `s` and `t` on `ℝⁿ` agree near `x` with local symbols `a` and `b`, then `s + t`
-agrees near `x` with `a + b`. -/
+/-- If symbols {lean}`s` and {lean}`t` on $`\mathbb{R}^n` agree near {lean}`x` with local symbols
+{lean}`a` and {lean}`b`, then $`s + t` agrees near {lean}`x` with $`a + b`. -/
 theorem eventually_coefficient_add_eq {x : CoordinateSpace n} {a b : LocalSymbol U V W m}
     {s t : Symbol n V W m}
     (hs : ∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = a.coefficient (y, η))
@@ -652,8 +678,8 @@ theorem eventually_coefficient_add_eq {x : CoordinateSpace n} {a b : LocalSymbol
   filter_upwards [hs, ht] with y hys hyt η
   simp [hys η, hyt η]
 
-/-- If a symbol `s` on `ℝⁿ` agrees near `x` with a local symbol `a`, then `c • s` agrees near `x`
-with `c • a`. -/
+/-- If a symbol {lean}`s` on $`\mathbb{R}^n` agrees near {lean}`x` with a local symbol {lean}`a`,
+then $`c \cdot s` agrees near {lean}`x` with $`c \cdot a`. -/
 theorem eventually_coefficient_smul_eq (c : ℂ) {x : CoordinateSpace n} {a : LocalSymbol U V W m}
     {s : Symbol n V W m}
     (hs : ∀ᶠ y in 𝓝 x, ∀ η, s.coefficient (y, η) = a.coefficient (y, η)) :
@@ -665,9 +691,9 @@ end Representatives
 
 section Smoothing
 
-/-- A symbol on `U` is *smoothing*, or of order `-∞`, if its coefficient is a symbol on `U` of
-every real order: the smoothing symbols on `U` are the intersection of all the classes
-`S^m_{1,0}(U × ℝⁿ)`. -/
+/-- A symbol on {lean}`U` is _smoothing_, or of order $`-\infty`, if its coefficient is a symbol on
+{lean}`U` of every real order: the smoothing symbols on {lean}`U` are the intersection of all the
+classes $`S^m_{1,0}(U \times \mathbb{R}^n)`. -/
 def IsSmoothing (a : LocalSymbol U V W m) : Prop :=
   ∀ m' : ℝ, ∃ b : LocalSymbol U V W m', b.coefficient = a.coefficient
 
@@ -675,8 +701,8 @@ theorem isSmoothing_iff {a : LocalSymbol U V W m} :
     a.IsSmoothing ↔ ∀ m' : ℝ, ∃ b : LocalSymbol U V W m', b.coefficient = a.coefficient :=
   Iff.rfl
 
-/-- A symbol on `U` is smoothing iff for every `N` its coefficient is that of a symbol of order
-`m - N` on `U`. -/
+/-- A symbol on {lean}`U` is smoothing iff for every $`N` its coefficient is that of a symbol of
+order $`m - N` on {lean}`U`. -/
 theorem isSmoothing_iff_forall_nat {a : LocalSymbol U V W m} :
     a.IsSmoothing ↔ ∀ N : ℕ, ∃ b : LocalSymbol U V W (m - N), b.coefficient = a.coefficient := by
   refine ⟨fun h N => h _, fun h m' => (h ⌈m - m'⌉₊).elim fun b hb => ?_⟩
@@ -705,25 +731,26 @@ theorem IsSmoothing.sub {a b : LocalSymbol U V W m} (ha : a.IsSmoothing) (hb : b
     (a - b).IsSmoothing := by
   simpa only [sub_eq_add_neg] using ha.add hb.neg
 
-/-- A symbol on `U` is smoothing exactly when its negative is. -/
+/-- A symbol on {lean}`U` is smoothing exactly when its negative is. -/
 @[simp]
 theorem isSmoothing_neg_iff {a : LocalSymbol U V W m} : (-a).IsSmoothing ↔ a.IsSmoothing :=
   ⟨fun ha => neg_neg a ▸ ha.neg, IsSmoothing.neg⟩
 
-/-- Including a symbol on `U` into a higher order does not change whether it is smoothing. -/
+/-- Including a symbol on {lean}`U` into a higher order does not change whether it is smoothing. -/
 @[simp]
 theorem isSmoothing_inclusion_iff {a : LocalSymbol U V W m} {h : m ≤ m'} :
     (inclusion h a).IsSmoothing ↔ a.IsSmoothing :=
   ⟨fun ha m'' => (ha m'').imp fun _ hb => by rw [hb, coefficient_inclusion],
     fun ha m'' => (ha m'').imp fun _ hb => by rw [hb, coefficient_inclusion]⟩
 
-/-- The restriction of a smoothing symbol on `U` to a smaller open set is smoothing. -/
+/-- The restriction of a smoothing symbol on {lean}`U` to a smaller open set is smoothing. -/
 theorem IsSmoothing.restrict {a : LocalSymbol U V W m} (ha : a.IsSmoothing) (h : U' ≤ U) :
     (LocalSymbol.restrict h a).IsSmoothing := fun m' => by
   obtain ⟨b, hb⟩ := ha m'
   exact ⟨LocalSymbol.restrict h b, by rw [coefficient_restrict, coefficient_restrict, hb]⟩
 
-/-- The cut-off extension of a smoothing symbol on `U` is a smoothing symbol on `ℝⁿ`. -/
+/-- The cut-off extension of a smoothing symbol on {lean}`U` is a smoothing symbol on
+$`\mathbb{R}^n`. -/
 theorem IsSmoothing.extend {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) {a : LocalSymbol U V W m} (ha : a.IsSmoothing) :
     (LocalSymbol.extend ψ hψ hψU a).IsSmoothing := Symbol.isSmoothing_iff.2 fun m' => by
@@ -735,7 +762,8 @@ end Smoothing
 
 end LocalSymbol
 
-/-- Over `U = ℝⁿ`, smoothing symbols on an open set are smoothing symbols on `ℝⁿ`. -/
+/-- Over $`U = \mathbb{R}^n`, smoothing symbols on an open set are smoothing symbols on
+$`\mathbb{R}^n`. -/
 @[simp]
 theorem Symbol.isSmoothing_restrictTopEquiv_iff {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ} {a : Symbol n V W m} :
@@ -747,8 +775,8 @@ theorem Symbol.isSmoothing_restrictTopEquiv_iff {V W : Type*} [NormedAddCommGrou
       Symbol.coefficient_restrictTopEquiv_apply]
   · rw [Symbol.coefficient_restrictTopEquiv_apply, Symbol.coefficient_restrictTopEquiv_apply, hb]
 
-/-- The restriction of a smoothing symbol on `ℝⁿ` to an open set `U` of positions is a smoothing
-symbol on `U`. -/
+/-- The restriction of a smoothing symbol on $`\mathbb{R}^n` to an open set {lean}`U` of positions
+is a smoothing symbol on {lean}`U`. -/
 theorem Symbol.IsSmoothing.restrict {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
     {a : Symbol n V W m} (ha : a.IsSmoothing) : (a.restrict U).IsSmoothing := by

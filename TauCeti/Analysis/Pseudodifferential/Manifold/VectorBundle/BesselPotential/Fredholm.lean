@@ -11,84 +11,89 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.BesselPo
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LowerExponent
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.Lp
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic operators between bundles are Fredholm on the `H^{s,p}` scale
+# Elliptic operators between bundles are Fredholm on the $`H^{s,p}` scale
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over
-`M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m` (`TauCeti.IsSectionClassicalElliptic`). Read the
-Bessel-potential spaces `H^{s,p}` of functionals on bundle tests through square chart partitions
-`A` of `F` and `B` of `E` (`TauCeti.SquareChartPartition.besselPotentialSpace`), for
-`1 < p < ∞`. The transpose `T ↦ T ∘ P` of `P` is a bounded operator
-`H^{s,p}(A) → H^{s - m,p}(B)`
-(`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM`). This file proves
-that it is a **Fredholm operator** for every real `s`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`),
-whose kernel and range do not depend on `s` nor on `p`, and whose index does not depend on `s`,
-`p` or the partitions. This is the `Lᵖ` form of
-`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`, which treats `p = 2`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres, and let $`P : \Gamma(E) \to \Gamma(F)` be an
+elliptic classical pseudodifferential operator of order $`m`
+({name}`TauCeti.IsSectionClassicalElliptic`). Read the Bessel-potential spaces $`H^{s,p}` of
+functionals on bundle tests through square chart partitions $`A` of $`F` and $`B` of $`E`
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`), for $`1 < p < \infty`. The transpose
+$`T \mapsto T \circ P` of $`P` is a bounded operator $`H^{s,p}(A) \to H^{s - m,p}(B)`
+({name}`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM`). This file
+proves that it is a *Fredholm operator* for every real $`s`
+({forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`),
+whose kernel and range do not depend on $`s` nor on $`p`, and whose index does not depend on $`s`,
+$`p` or the partitions. This is the $`L^p` form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Fredholm")}`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`,
+which treats $`p = 2`.
 
-**Compactness.** The transpose of an operator `R` of negative order `r` maps `H^{s,p}` into
-`H^{s - r,p}`, and the inclusion `H^{s - r,p} ⊆ H^{s,p}` is compact by the Rellich theorem
-(`TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`). So an operator on
-`H^{s,p}` acting on the represented functionals as the transpose of `R` is compact
-(`TauCeti.SquareChartPartition.isCompactOperator_of_besselPotentialToDistribution_eq`).
+*Compactness.* The transpose of an operator $`R` of negative order $`r` maps $`H^{s,p}` into
+$`H^{s - r,p}`, and the inclusion $`H^{s - r,p} \subseteq H^{s,p}` is compact by the Rellich theorem
+({name}`TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`). So an operator on
+$`H^{s,p}` acting on the represented functionals as the transpose of $`R` is compact
+({forward}`TauCeti.SquareChartPartition.isCompactOperator_of_besselPotentialToDistribution_eq`).
 
-**Fredholm property.** An elliptic `P` has a parametrix: `Q : Γ(F) → Γ(E)` of order `-m` with
-`P ∘ Q - 1` and `Q ∘ P - 1` of every negative order
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
-Every functional is `T = (T ∘ P) ∘ Q - T ∘ (P ∘ Q - 1)`
-(`TauCeti.BundleTest.eq_sectionPseudodifferentialDualCLM_comp_sub`), so the transpose of `Q` inverts
-that of `P` on both sides up to the transposes of the remainders, which are compact. Atkinson's
-criterion (`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`) applies. The same
-identity, with a remainder of order `-N` for `N ≥ s - r`, gives the elliptic estimate
-`‖u‖_{H^{s,p}} ≤ C (‖u ∘ P‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})`
-(`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add`).
+*Fredholm property.* An elliptic $`P` has a parametrix: $`Q : \Gamma(F) \to \Gamma(E)` of order
+$`-m` with $`P \circ Q - 1` and $`Q \circ P - 1` of every negative order
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
+Every functional is $`T = (T \circ P) \circ Q - T \circ (P \circ Q - 1)`
+({name}`TauCeti.BundleTest.eq_sectionPseudodifferentialDualCLM_comp_sub`), so the transpose of $`Q`
+inverts that of $`P` on both sides up to the transposes of the remainders, which are compact.
+Atkinson's criterion ({name}`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`)
+applies. The same identity, with a remainder of order $`-N` for $`N \ge s - r`, gives the elliptic
+estimate $`\|u\|_{H^{s,p}} \le C (\|u \circ P\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add)}`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add`).
 
-**Independence of the order.** For `s ≤ u`, elliptic regularity on the `H^{s,p}` scale
-(`TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`) says that
-an element of `H^{s,p}(A)` whose transpose lies in `H^{u - m,p}(B)` lies in `H^{u,p}(A)`
-(`TauCeti.IsSectionClassicalElliptic.exists_besselPotentialInclusion_eq`). The inclusions
-`H^{u,p} ⊆ H^{s,p}` are injective, have dense range
-(`TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`) and intertwine the two
-transposes, so the abstract comparison `ContinuousLinearMap.IsFredholm.index_eq_of_regularity`
+*Independence of the order.* For $`s \le u`, elliptic regularity on the $`H^{s,p}` scale
+({name}`TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`) says
+that an element of $`H^{s,p}(A)` whose transpose lies in $`H^{u - m,p}(B)` lies in $`H^{u,p}(A)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_besselPotentialInclusion_eq`). The inclusions
+$`H^{u,p} \subseteq H^{s,p}` are injective, have dense range
+({name}`TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`) and intertwine the two
+transposes, so the abstract comparison {name}`ContinuousLinearMap.IsFredholm.index_eq_of_regularity`
 applies: the kernels correspond, so do the ranges, and the indices agree.
 
-**Independence of the exponent.** For `1 < q ≤ p < ∞` the same argument applies to the inclusions
-`H^{s,p} ⊆ H^{s,q}` (`TauCeti.SquareChartPartition.besselPotentialExponentInclusion`), which are
-injective with dense range
-(`TauCeti.SquareChartPartition.denseRange_besselPotentialExponentInclusion`): elliptic regularity at
-the exponent `p` says that an element of `H^{s,q}(A)` whose transpose lies in `H^{s - m,p}(B)` lies
-in `H^{s,p}(A)` (`TauCeti.IsSectionClassicalElliptic.exists_besselPotentialExponentInclusion_eq`).
+*Independence of the exponent.* For $`1 < q \le p < \infty` the same argument applies to the
+inclusions $`H^{s,p} \subseteq H^{s,q}`
+({name}`TauCeti.SquareChartPartition.besselPotentialExponentInclusion`), which are injective with
+dense range ({name}`TauCeti.SquareChartPartition.denseRange_besselPotentialExponentInclusion`):
+elliptic regularity at the exponent $`p` says that an element of $`H^{s,q}(A)` whose transpose lies
+in $`H^{s - m,p}(B)` lies in $`H^{s,p}(A)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_besselPotentialExponentInclusion_eq`).
 
-**Independence of the partitions.** The spaces `H^{s,p}` of two partitions are isomorphic through
-`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`, which intertwines the two transposes, so
-the index of the transpose of any classical pseudodifferential operator does not depend on the
-partitions.
+*Independence of the partitions.* The spaces $`H^{s,p}` of two partitions are isomorphic through
+{name}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`, which intertwines the two
+transposes, so the index of the transpose of any classical pseudodifferential operator does not
+depend on the partitions.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`:
-  the transpose of an elliptic operator is Fredholm from `H^{s,p}(A)` to `H^{s - m,p}(B)`.
-* `exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add`: the elliptic
-  estimate with a lower-order term.
-* `TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialDualCLM`,
-  `TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialDualCLM`:
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`:
+  the transpose of an elliptic operator is Fredholm from $`H^{s,p}(A)` to $`H^{s - m,p}(B)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add)}`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add`:
+  the elliptic estimate with a lower-order term.
+* {forward}`TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialDualCLM`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialDualCLM`:
   the kernel and the range do not depend on the order.
-* `IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialDualCLM_of_exponent`,
-  `comap_range_besselPotentialSectionPseudodifferentialDualCLM_of_exponent`: the kernel and the
-  range do not depend on the exponent.
-* `TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialDualCLM_eq`:
+* {forward (full := TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialDualCLM_of_exponent)}`IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialDualCLM_of_exponent`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialDualCLM_of_exponent)}`comap_range_besselPotentialSectionPseudodifferentialDualCLM_of_exponent`:
+  the kernel and the range do not depend on the exponent.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialDualCLM_eq`:
   the index does not depend on the order nor on the exponent.
-* `TauCeti.SquareChartPartition.index_besselPotentialSectionPseudodifferentialDualCLM_congr`: the
-  index does not depend on the partitions.
+* {forward}`TauCeti.SquareChartPartition.index_besselPotentialSectionPseudodifferentialDualCLM_congr`:
+  the index does not depend on the partitions.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
-  (3.1)–(3.8) (the `H^{s,p}` estimates for elliptic operators from the parametrix).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
+  (3.1)–(3.8) (the $`H^{s,p}` estimates for elliptic operators from the parametrix).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the Fredholm property from a two-sided parametrix, and the
   independence of the index from the Sobolev order).
 -/
@@ -129,10 +134,10 @@ section Mapping
 
 variable [SigmaCompactSpace M]
 
-/-- **Transposes of operators of negative order are compact.** Let `1 < p < ∞` and let
-`R : Γ(F) → Γ(F)` be a classical pseudodifferential operator of negative order. A bounded operator
-on `H^{s,p}(A)` which acts on the represented functionals as the transpose `T ↦ T ∘ R` is
-compact. -/
+/-- *Transposes of operators of negative order are compact.* Let $`1 < p < \infty` and let
+$`R : \Gamma(F) \to \Gamma(F)` be a classical pseudodifferential operator of negative order. A
+bounded operator on $`H^{s,p}(A)` which acts on the represented functionals as the transpose
+$`T \mapsto T \circ R` is compact. -/
 theorem isCompactOperator_of_besselPotentialToDistribution_eq
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {r : ℝ}
     (hR : R ∈ sectionClassicalPseudodifferentialOperators r) (hr : r < 0) (hp : 1 < p)
@@ -159,10 +164,11 @@ open SquareChartPartition
 variable [CompactSpace M] (A : SquareChartPartition ι 𝓘(ℝ, CoordinateSpace n) W F)
   (B : SquareChartPartition κ 𝓘(ℝ, CoordinateSpace n) V E)
 
-/-- **Elliptic operators between bundles are Fredholm on the `H^{s,p}` scale.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`,
-let `A` and `B` be square chart partitions of `F` and `E`, and let `1 < p < ∞`. For every real
-`s`, the transpose `T ↦ T ∘ P` is a Fredholm operator from `H^{s,p}(A)` to `H^{s - m,p}(B)`. -/
+/-- *Elliptic operators between bundles are Fredholm on the $`H^{s,p}` scale.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of
+order {lean}`m`, let {lean}`A` and {lean}`B` be square chart partitions of {lean}`F` and {lean}`E`,
+and let $`1 < p < \infty`. For every real {lean}`s`, the transpose $`T \mapsto T \circ P` is a
+Fredholm operator from $`H^{s,p}(A)` to $`H^{s - m,p}(B)`. -/
 theorem isFredholm_besselPotentialSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :
@@ -186,10 +192,12 @@ theorem isFredholm_besselPotentialSectionPseudodifferentialDualCLM
       B.besselPotentialToDistribution_besselPotentialSectionPseudodifferentialDualCLM_comp_sub A hQ
         hP (hN 1).2 hp hp_top (by linarith) u
 
-/-- **The elliptic estimate on the `H^{s,p}` scale.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, let `A` and
-`B` be square chart partitions of `F` and `E`, let `1 < p < ∞` and `r ≤ s`. There is a constant
-`C` with `‖u‖_{H^{s,p}} ≤ C (‖u ∘ P‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})` for every `u ∈ H^{s,p}(A)`. -/
+/-- *The elliptic estimate on the $`H^{s,p}` scale.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, let {lean}`A` and {lean}`B` be square chart partitions of {lean}`F` and {lean}`E`, let
+$`1 < p < \infty` and $`r \le s`. There is a constant $`C` with
+$`\|u\|_{H^{s,p}} \le C (\|u \circ P\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})` for every
+$`u \in H^{s,p}(A)`. -/
 theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {r s : ℝ} (hrs : r ≤ s) :
@@ -222,10 +230,11 @@ theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_
   · exact (S.le_opNorm _).trans (by gcongr; exact le_max_left _ _)
   · exact (K.le_opNorm _).trans (by gcongr; exact le_max_right _ _)
 
-/-- **Elliptic regularity on the `H^{s,p}` scale.** On a compact manifold, let `P : Γ(E) → Γ(F)`
-be an elliptic classical pseudodifferential operator of order `m`, let `1 < p < ∞` and `s ≤ u`. If
-the transpose of `x ∈ H^{s,p}(A)` lies in `H^{u - m,p}(B) ⊆ H^{s - m,p}(B)`, then `x` lies in
-`H^{u,p}(A) ⊆ H^{s,p}(A)`. -/
+/-- *Elliptic regularity on the $`H^{s,p}` scale.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, let $`1 < p < \infty` and $`s \le u`. If the transpose of $`x \in H^{s,p}(A)` lies in
+$`H^{u - m,p}(B) \subseteq H^{s - m,p}(B)`, then {lean}`x` lies in
+$`H^{u,p}(A) \subseteq H^{s,p}(A)`. -/
 theorem exists_besselPotentialInclusion_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u)
@@ -241,10 +250,11 @@ theorem exists_besselPotentialInclusion_eq
       (hy ▸ B.memBesselPotential_besselPotentialToDistribution y)
   exact ⟨A.ofMemBesselPotential hx, A.besselPotentialToDistribution_injective (by simp)⟩
 
-/-- **The kernel of an elliptic operator does not depend on the order.** On a compact manifold,
-let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, let
-`1 < p < ∞` and `s ≤ u`. The inclusion `H^{u,p}(A) ⊆ H^{s,p}(A)` maps the kernel of the transpose
-`H^{u,p}(A) → H^{u - m,p}(B)` onto the kernel of the transpose `H^{s,p}(A) → H^{s - m,p}(B)`. -/
+/-- *The kernel of an elliptic operator does not depend on the order.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, let $`1 < p < \infty` and $`s \le u`. The inclusion $`H^{u,p}(A) \subseteq H^{s,p}(A)`
+maps the kernel of the transpose $`H^{u,p}(A) \to H^{u - m,p}(B)` onto the kernel of the transpose
+$`H^{s,p}(A) \to H^{s - m,p}(B)`. -/
 theorem map_ker_besselPotentialSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u) :
@@ -257,10 +267,11 @@ theorem map_ker_besselPotentialSectionPseudodifferentialDualCLM
     (B.besselPotentialInclusion_injective _)
     fun _ _ h ↦ exists_besselPotentialInclusion_eq A B hP hPe hp hp_top hsu h
 
-/-- **Solvability does not depend on the order.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, let
-`1 < p < ∞` and `s ≤ u`. An element `y` of `H^{u - m,p}(B)` is the transpose of some
-`x ∈ H^{u,p}(A)` exactly when it is the transpose of some `x ∈ H^{s,p}(A)`. -/
+/-- *Solvability does not depend on the order.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, let $`1 < p < \infty` and $`s \le u`. An element $`y` of $`H^{u - m,p}(B)` is the
+transpose of some $`x \in H^{u,p}(A)` exactly when it is the transpose of some $`x \in H^{s,p}(A)`.
+-/
 theorem comap_range_besselPotentialSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u) :
@@ -287,10 +298,11 @@ private theorem index_besselPotentialSectionPseudodifferentialDualCLM_eq_of_le
     (B.denseRange_besselPotentialInclusion (u - m) hp hp_top _)
     fun _ _ h ↦ exists_besselPotentialInclusion_eq A B hP hPe hp hp_top hsu h
 
-/-- **Elliptic regularity across exponents.** On a compact manifold, let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m` and let `1 < q ≤ p < ∞`. If the
-transpose of `x ∈ H^{s,q}(A)` lies in `H^{s - m,p}(B) ⊆ H^{s - m,q}(B)`, then `x` lies in
-`H^{s,p}(A) ⊆ H^{s,q}(A)`. -/
+/-- *Elliptic regularity across exponents.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` and let $`1 < q \le p < \infty`. If the transpose of $`x \in H^{s,q}(A)` lies in
+$`H^{s - m,p}(B) \subseteq H^{s - m,q}(B)`, then {lean}`x` lies in
+$`H^{s,p}(A) \subseteq H^{s,q}(A)`. -/
 theorem exists_besselPotentialExponentInclusion_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) {s : ℝ}
@@ -307,10 +319,11 @@ theorem exists_besselPotentialExponentInclusion_eq
       hp_top).1 (hy ▸ B.memBesselPotential_besselPotentialToDistribution y)
   exact ⟨A.ofMemBesselPotential hx, A.besselPotentialToDistribution_injective (by simp)⟩
 
-/-- **The kernel of an elliptic operator does not depend on the exponent.** On a compact manifold,
-let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` and let
-`1 < q ≤ p < ∞`. The inclusion `H^{s,p}(A) ⊆ H^{s,q}(A)` maps the kernel of the transpose
-`H^{s,p}(A) → H^{s - m,p}(B)` onto the kernel of the transpose `H^{s,q}(A) → H^{s - m,q}(B)`. -/
+/-- *The kernel of an elliptic operator does not depend on the exponent.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` and let $`1 < q \le p < \infty`. The inclusion $`H^{s,p}(A) \subseteq H^{s,q}(A)` maps the
+kernel of the transpose $`H^{s,p}(A) \to H^{s - m,p}(B)` onto the kernel of the transpose
+$`H^{s,q}(A) \to H^{s - m,q}(B)`. -/
 theorem map_ker_besselPotentialSectionPseudodifferentialDualCLM_of_exponent
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) (s : ℝ) :
@@ -324,10 +337,10 @@ theorem map_ker_besselPotentialSectionPseudodifferentialDualCLM_of_exponent
     (B.besselPotentialExponentInclusion_injective hq hp_top hqp)
     fun _ _ h ↦ exists_besselPotentialExponentInclusion_eq A B hP hPe hq hp_top hqp h
 
-/-- **Solvability does not depend on the exponent.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` and let
-`1 < q ≤ p < ∞`. An element `y` of `H^{s - m,p}(B)` is the transpose of some `x ∈ H^{s,p}(A)`
-exactly when it is the transpose of some `x ∈ H^{s,q}(A)`. -/
+/-- *Solvability does not depend on the exponent.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` and let $`1 < q \le p < \infty`. An element $`y` of $`H^{s - m,p}(B)` is the transpose of
+some $`x \in H^{s,p}(A)` exactly when it is the transpose of some $`x \in H^{s,q}(A)`. -/
 theorem comap_range_besselPotentialSectionPseudodifferentialDualCLM_of_exponent
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) (s : ℝ) :
@@ -358,10 +371,11 @@ private theorem index_besselPotentialSectionPseudodifferentialDualCLM_eq_of_expo
     (B.denseRange_besselPotentialExponentInclusion hq hp_top hqp)
     fun _ _ h ↦ exists_besselPotentialExponentInclusion_eq A B hP hPe hq hp_top hqp h
 
-/-- **The index of an elliptic operator does not depend on the order nor on the exponent.** On a
-compact manifold, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m`. For all real `s`, `u` and all `1 < p, q < ∞`, the transposes
-`H^{s,p}(A) → H^{s - m,p}(B)` and `H^{u,q}(A) → H^{u - m,q}(B)` have the same index. -/
+/-- *The index of an elliptic operator does not depend on the order nor on the exponent.* On a
+compact manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m`. For all real {lean}`s`, {lean}`u` and all $`1 < p, q < \infty`, the
+transposes $`H^{s,p}(A) \to H^{s - m,p}(B)` and $`H^{u,q}(A) \to H^{u - m,q}(B)` have the same
+index. -/
 theorem index_besselPotentialSectionPseudodifferentialDualCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hq : 1 < q) (hq_top : q ≠ (∞ : ℝ≥0∞)) (s u : ℝ) :
@@ -393,10 +407,10 @@ variable [SigmaCompactSpace M] (A : SquareChartPartition ι 𝓘(ℝ, Coordinate
   (A' : SquareChartPartition ι' 𝓘(ℝ, CoordinateSpace n) W F)
   (B' : SquareChartPartition κ' 𝓘(ℝ, CoordinateSpace n) V E)
 
-/-- **The index does not depend on the partitions.** Let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` and `1 < p < ∞`. The transposes
-`H^{s,p}(A) → H^{s - m,p}(B)` and `H^{s,p}(A') → H^{s - m,p}(B')` of `P` for two pairs of square
-chart partitions of `F` and `E` have the same index. -/
+/-- *The index does not depend on the partitions.* Let $`P : \Gamma(E) \to \Gamma(F)` be a classical
+pseudodifferential operator of order {lean}`m` and $`1 < p < \infty`. The transposes
+$`H^{s,p}(A) \to H^{s - m,p}(B)` and $`H^{s,p}(A') \to H^{s - m,p}(B')` of {lean}`P` for two pairs
+of square chart partitions of {lean}`F` and {lean}`E` have the same index. -/
 theorem index_besselPotentialSectionPseudodifferentialDualCLM_congr
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :

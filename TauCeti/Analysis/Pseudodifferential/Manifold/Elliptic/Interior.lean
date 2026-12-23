@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Parametrix
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior elliptic estimates on a manifold
 
-Let `P` be a properly supported classical pseudodifferential operator of order `m` on a σ-compact
-manifold `M` modelled on `ℝⁿ`, which need not be compact, and suppose that `P` is elliptic
-(`TauCeti.IsClassicalElliptic`). Read smooth functions in charts through cutoffs: `u` is read in
-a chart `e` through a cutoff `φ` as the Schwartz function `φ · (u ∘ e⁻¹)` on `ℝⁿ`. This file proves
-the **interior elliptic estimate**: for a cutoff `φ` in a chart `e` there is a compact set
-`K ⊆ M` such that, for finitely many cutoffs `ψᵢ` in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on
-`M` add up to `1` on `K`, for all real `s` and `r` and `1 < p < ∞` there is a constant `C` with
+Let $`P` be a properly supported classical pseudodifferential operator of order $`m` on a σ-compact
+manifold $`M` modelled on $`\mathbb{R}^n`, which need not be compact, and suppose that $`P` is
+elliptic ({name}`TauCeti.IsClassicalElliptic`). Read smooth functions in charts through cutoffs:
+$`u` is read in a chart $`e` through a cutoff $`\varphi` as the Schwartz function
+$`\varphi \cdot (u \circ e^{-1})` on $`\mathbb{R}^n`. This file proves the *interior elliptic
+estimate*: for a cutoff $`\varphi` in a chart $`e` there is a compact set $`K \subseteq M` such
+that, for finitely many cutoffs $`\psi_i` in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on
+$`M` add up to $`1` on $`K`, for all real $`s` and $`r` and $`1 < p < \infty` there is a constant
+$`C` with
 
-`‖φ · (u ∘ e⁻¹)‖_{H^{s + m,p}} ≤
-  C (∑ᵢ ‖ψᵢ · ((P u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}} + ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{r,p}})`
+$`\|\varphi \cdot (u \circ e^{-1})\|_{H^{s + m,p}} \le C \left(\sum_i \|\psi_i \cdot (P(u) \circ e_i'^{-1})\|_{H^{s,p}} + \sum_i \|\psi_i \cdot (u \circ e_i'^{-1})\|_{H^{r,p}}\right)`
 
-for every smooth `u` on `M`
-(`TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`).
-The `H^{s + m,p}` norm of `u` near the support of `φ` is controlled by the `H^{s,p}` norm of `P u`
-and an arbitrarily weak norm of `u`, both on the compact set `K`, with no global hypothesis on `u`.
-The set `K` does not depend on `s`, `r` or `p`, and cutoffs `ψᵢ` adding up to `1` on it exist
-(`IsCompact.exists_sum_cutoffPullback_eq_one`). On a compact manifold every operator is properly
-supported, and cutoffs adding up to `1` everywhere serve for every `K`; summing the estimate over
-finitely many cutoffs `φⱼ` then gives the global elliptic estimate
-(`TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_add`).
+for every smooth $`u` on $`M`
+({forward}`TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`).
+The $`H^{s + m,p}` norm of $`u` near the support of $`\varphi` is controlled by the $`H^{s,p}` norm
+of $`P(u)` and an arbitrarily weak norm of $`u`, both on the compact set $`K`, with no global
+hypothesis on $`u`. The set $`K` does not depend on $`s`, $`r` or $`p`, and cutoffs $`\psi_i` adding
+up to $`1` on it exist ({name}`IsCompact.exists_sum_cutoffPullback_eq_one`). On a compact manifold
+every operator is properly supported, and cutoffs adding up to $`1` everywhere serve for every $`K`;
+summing the estimate over finitely many cutoffs $`\varphi_j` then gives the global elliptic estimate
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Estimate")}`TauCeti.IsClassicalElliptic.exists_sum_norm_toBesselPotentialSpaceCLM_le_add`).
 
-The proof is the parametrix argument of the compact case, localized by proper support. A
-parametrix `Q` of `P`, of order `-m`, has `R = Q P - 1` of order `-∞`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`), so
-`u = Q (P u) - R u`. Both `Q` and `R` are properly supported, so near the support of `φ` the
-readings of `Q (P u)` and `R u` only depend on `P u` and `u` on a compact set `K`, and they are
-bounded in `H^{s + m,p}` by the readings of `P u` in `H^{s,p}` and of `u` in `H^{r,p}`
-(`TauCeti.IsProperlySupported.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_sum`),
-since `R` has every order `-N`, in particular one with `s + m ≤ r + N`.
+The proof is the parametrix argument of the compact case, localized by proper support. A parametrix
+$`Q` of $`P`, of order $`-m`, has $`R = Q P - 1` of order $`-\infty`
+({name}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`),
+so $`u = Q(P(u)) - R(u)`. Both $`Q` and $`R` are properly supported, so near the support of
+$`\varphi` the readings of $`Q(P(u))` and $`R(u)` only depend on $`P(u)` and $`u` on a compact set
+$`K`, and they are bounded in $`H^{s + m,p}` by the readings of $`P(u)` in $`H^{s,p}` and of $`u` in
+$`H^{r,p}`
+({name}`TauCeti.IsProperlySupported.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_sum`),
+since $`R` has every order $`-N`, in particular one with $`s + m \le r + N`.
 
 ## Main results
 
-* `TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`: the
-  interior elliptic estimate in `H^{s,p}` norms, `1 < p < ∞`, on a σ-compact manifold.
+* {forward}`TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`:
+  the interior elliptic estimate in $`H^{s,p}` norms, $`1 < p < \infty`, on a σ-compact manifold.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (4.6)–(4.11)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (4.6)–(4.11)
   and Lecture II, (3.1)–(3.8).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (properly supported operators and parametrices on manifolds).
 -/
 
@@ -67,15 +72,16 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
   {e : OpenPartialHomeomorph M (CoordinateSpace n)}
 
-/-- **The interior elliptic estimate on a manifold.** Let `P` be a properly supported elliptic
-classical pseudodifferential operator of order `m` on a σ-compact manifold, and `φ` a cutoff in a
-chart `e`. There is a compact set `K ⊆ M` with the following property. Let `ψᵢ` be finitely many
-cutoffs in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1` on `K`.
-Such cutoffs exist (`IsCompact.exists_sum_cutoffPullback_eq_one`). Then for all real `s` and `r`
-and `1 < p < ∞` there is a constant `C` such that every smooth `u` on `M` satisfies
+/-- *The interior elliptic estimate on a manifold.* Let {lean}`P` be a properly supported elliptic
+classical pseudodifferential operator of order {lean}`m` on a σ-compact manifold, and {lean}`φ` a
+cutoff in a chart {lean}`e`. There is a compact set $`K \subseteq M` with the following property.
+Let $`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on
+{lean}`M`, extended by $`0`, add up to $`1` on $`K`. Such cutoffs exist
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one`). Then for all real $`s` and $`r` and
+$`1 < p < \infty` there is a constant $`C` such that every smooth $`u` on {lean}`M` satisfies
 
-`‖φ · (u ∘ e⁻¹)‖_{H^{s + m,p}} ≤
-  C (∑ᵢ ‖ψᵢ · ((P u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}} + ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{r,p}})`. -/
+$`\|\varphi \cdot (u \circ e^{-1})\|_{H^{s + m,p}} \le C \left(\sum_i \|\psi_i \cdot (P(u) \circ e_i'^{-1})\|_{H^{s,p}} + \sum_i \|\psi_i \cdot (u \circ e_i'^{-1})\|_{H^{r,p}}\right)`.
+-/
 theorem IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add
     [SigmaCompactSpace M] (hPe : IsClassicalElliptic m P) (hPs : IsProperlySupported P)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

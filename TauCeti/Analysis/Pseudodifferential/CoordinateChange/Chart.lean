@@ -694,10 +694,11 @@ $`\operatorname{Op}(b)` for a symbol $`b` of order {lean}`m` with
 
 $`b \sim \sum_k \varphi T_k(a)` ({name}`TauCeti.Symbol.IsAsymptoticSum`),
 
-where $`T_k(a)` is {lean}`TauCeti.kuranishiTerm κ ψ a.coefficient k`, the term of order $`m - k`
-computed from the Kuranishi amplitude of {lean}`a`, depends only on {lean}`a`, {lean}`κ` and {lean}`ψ`. Its
-leading term is $`T_0(a)(x, \xi) = \psi(x) a(\kappa(x), (D\kappa(x)^*)^{-1} \xi)` on the source of
-{lean}`κ` ({name}`TauCeti.kuranishiTerm_zero`). In particular $`b` is determined by {lean}`a`,
+where $`T_k(a)` is {lean}`TauCeti.kuranishiTerm κ ψ a.coefficient` at $`k`, the term of order
+$`m - k` computed from the Kuranishi amplitude of {lean}`a`, depends only on {lean}`a`, {lean}`κ`
+and {lean}`ψ`. Its leading term is
+$`T_0(a)(x, \xi) = \psi(x) a(\kappa(x), (D\kappa(x)^*)^{-1} \xi)` on the source of {lean}`κ`
+({name}`TauCeti.kuranishiTerm_zero`). In particular $`b` is determined by {lean}`a`,
 {lean}`κ`, {lean}`φ` and {lean}`ψ` modulo smoothing symbols
 ({name}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). This is the form of
 {name}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq` for

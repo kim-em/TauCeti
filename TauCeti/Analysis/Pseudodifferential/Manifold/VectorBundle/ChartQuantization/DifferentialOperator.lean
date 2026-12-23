@@ -8,25 +8,30 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.ChartCompression
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Section.Complexification
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A local identity in a chart, pulled back to `ℂ ⊗ V`
+# A local identity in a chart, pulled back to $`\mathbb{C} \otimes V`
 
-Let `V` be a real vector bundle over a manifold `M` modelled on `ℝⁿ`, `b` a basis of its model
-fibre, and `P : Γ(V) → Γ(V)` a real differential operator of order at most `m`, acting on the
-sections of the complexification `ℂ ⊗ V` by complexification. Let `e` be a chart, `t` a frame of
-`V` over its source, `ψ`, `θ` cutoffs in the chart with `θ = 1` on the support of `ψ`, and `p` the
-matrix symbol of the compressions of `P` by `θ` in the frame along `b`. A local identity
-`Op(p) w - z w = h` in the chart, for `w` supported in the support of `ψ`, pulls back through `θ`
-to `M`: the real and imaginary parts of `Op(p) w` are `θ` times the frame coefficients of `P`
-applied to the real and imaginary parts of the pullback of `w`, and `P` is local. Seeley's
-resolvent parametrix on `V` and the action of `P` on chart quantizations both use this.
+Let $`V` be a real vector bundle over a manifold $`M` modelled on $`\mathbb{R}^n`, $`b` a basis of
+its model fibre, and $`P : \Gamma(V) \to \Gamma(V)` a real differential operator of order at most
+$`m`, acting on the sections of the complexification $`\mathbb{C} \otimes V` by complexification.
+Let $`e` be a chart, $`t` a frame of $`V` over its source, $`\psi`, $`\theta` cutoffs in the chart
+with $`\theta = 1` on the support of $`\psi`, and $`p` the matrix symbol of the compressions of $`P`
+by $`\theta` in the frame along $`b`. A local identity $`\operatorname{Op}(p)\, w - z w = h` in the
+chart, for $`w` supported in the support of $`\psi`, pulls back through $`\theta` to $`M`: the real
+and imaginary parts of $`\operatorname{Op}(p)\, w` are $`\theta` times the frame coefficients of
+$`P` applied to the real and imaginary parts of the pullback of $`w`, and $`P` is local. Seeley's
+resolvent parametrix on $`V` and the action of $`P` on chart quantizations both use this.
 
 ## Main results
 
-* `TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`: a local identity
-  `Op(p) w - z w = h` in a chart, for the matrix symbol `p` of the compressions of `P` and `w`
-  supported where `θ = 1`, pulls back through `θ` to `P g - z g = (the pullback of h)` on `M`.
+* {forward}`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`: a local identity
+  $`\operatorname{Op}(p)\, w - z w = h` in a chart, for the matrix symbol $`p` of the compressions
+  of $`P` and $`w` supported where $`\theta = 1`, pulls back through $`\theta` to
+  $`P g - z g = (\text{the pullback of } h)` on $`M`.
 -/
 
 public section
@@ -63,9 +68,10 @@ local notation "𝒞ℂ" =>
   C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; 𝓘(ℝ, ι → ℂ), ι → ℂ⟯
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The chart identity read through `P`: the image under `ℓ` of the `i`-th component of
-`Op(p) w` at `y`, for the matrix symbol `p` of the compressions of `P` by `θ`, is `θ(y)` times the
-coefficient along `b i` of `P (sectionFrameCutoffPullback θ ℓ w)` at `e⁻¹ y`. -/
+/-- The chart identity read through {lean}`P`: the image under {lean}`ℓ` of the {lean}`i`-th
+component of $`\operatorname{Op}(p)\, w` at {lean}`y`, for the matrix symbol $`p` of the
+compressions of {lean}`P` by {lean}`θ`, is $`\theta(y)` times the coefficient along {lean}`b i` of
+$`P(\operatorname{sectionFrameCutoffPullback}(\theta, \mathcal{l}, w))` at $`e^{-1} y`. -/
 private theorem map_quantizeSchwartzValue_eq_sectionFrameCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ) (w : 𝓢(CoordinateSpace n, ι → ℂ))
     (y : CoordinateSpace n) (i : ι) :
@@ -90,8 +96,10 @@ private theorem map_quantizeSchwartzValue_eq_sectionFrameCutoffPullback
   exact congrFun (ContMDiffMap.coeFn_mk _ _) y
 
 omit [FiniteDimensional ℝ F] [DecidableEq ι] in
-/-- Off `e⁻¹(supp ψ)`, `sectionFrameCutoffPullback θ ℓ w` and its image under `P` vanish, if `w` is
-supported in the support of `ψ`, since differential operators are local. -/
+/-- Off $`e^{-1}(\operatorname{supp}(\psi))`,
+$`\operatorname{sectionFrameCutoffPullback}(\theta, \mathcal{l}, w)` and its image under {lean}`P`
+vanish, if {lean}`w` is supported in the support of {lean}`ψ`, since differential operators are
+local. -/
 private theorem apply_sectionFrameCutoffPullback_eq_zero {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ) {w : 𝓢(CoordinateSpace n, ι → ℂ)}
     (hwψ : tsupport w ⊆ tsupport ψ) {x : M} (hx : x ∉ e.symm '' tsupport ψ) :
@@ -105,8 +113,9 @@ private theorem apply_sectionFrameCutoffPullback_eq_zero {ψ : 𝓓(⟨e.target,
         image_eq_zero_of_notMem_tsupport fun h' ↦ hy (hwψ h')) hx
   exact ⟨differentialOperators_section_apply_eq_zero_of_eventuallyEq P.property h, h.self_of_nhds⟩
 
-/-- Off `e⁻¹(supp ψ)`, a local identity `Op(p) w - z w = h` in the chart, with `w` supported in
-the support of `ψ`, forces `h = 0`: there `w = 0`, and `Op(p) w = 0` since `P` is local. -/
+/-- Off $`e^{-1}(\operatorname{supp}(\psi))`, a local identity $`\operatorname{Op}(p)\, w - z w = h`
+in the chart, with {lean}`w` supported in the support of {lean}`ψ`, forces $`h = 0`: there $`w = 0`,
+and $`\operatorname{Op}(p)\, w = 0` since {lean}`P` is local. -/
 private theorem apply_eq_zero_of_quantizeSchwartzValue_sub_smul_eq
     {ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {w : 𝓢(CoordinateSpace n, ι → ℂ)}
     (hwψ : tsupport w ⊆ tsupport ψ) {z : ℂ} {h : 𝒞ℂ}
@@ -130,8 +139,10 @@ variable [∀ x, TopologicalSpace (ℂ ⊗[ℝ] V x)] [∀ x, IsComplexification
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℝ F] [DecidableEq ι] in
 open ContMDiffSection in
-/-- `P - z` on the pullback of `h`, through the real sections `sectionFrameCutoffPullback θ Re h`
-and `sectionFrameCutoffPullback θ Im h` of its real and imaginary parts. -/
+/-- $`P - z` on the pullback of {lean}`h`, through the real sections
+$`\operatorname{sectionFrameCutoffPullback}(\theta, \operatorname{Re}, h)` and
+$`\operatorname{sectionFrameCutoffPullback}(\theta, \operatorname{Im}, h)` of its real and imaginary
+parts. -/
 private theorem complexifyLinearMap_sub_smul_sectionComplexCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (z : ℂ) (h : 𝒞ℂ) :
     complexifyLinearMap P.val (e.sectionComplexCutoffPullback he t ht b θ h) -
@@ -150,11 +161,13 @@ private theorem complexifyLinearMap_sub_smul_sectionComplexCutoffPullback
   · rw [add_comm (z.re • _)]
     simp [e.sectionComplexCutoffPullback_apply, complexifyLinearMap_apply]
 
-/-- **A local identity in a chart, pulled back to `ℂ ⊗ V`.** Let `w` be a Schwartz function with
-values in `ℂ^ι` supported in the support of `ψ`, with `θ = 1` on the support of `ψ`, and suppose
-that in the chart `Op(p) w - z w = h` for the matrix symbol `p` of the compressions of `P` by `θ`.
-Then the pullbacks through `θ` satisfy `P g - z g = (the pullback of h)` on `M`, with `g` the
-pullback of `w` and `P` acting on `ℂ ⊗ V` by complexification. -/
+/-- *A local identity in a chart, pulled back to $`\mathbb{C} \otimes V`.* Let {lean}`w` be a
+Schwartz function with values in $`\mathbb{C}^{\iota}` supported in the support of {lean}`ψ`, with
+$`\theta = 1` on the support of {lean}`ψ`, and suppose that in the chart
+$`\operatorname{Op}(p)\, w - z w = h` for the matrix symbol $`p` of the compressions of {lean}`P` by
+{lean}`θ`. Then the pullbacks through {lean}`θ` satisfy $`P g - z g = (\text{the pullback of } h)`
+on {lean}`M`, with $`g` the pullback of {lean}`w` and {lean}`P` acting on $`\mathbb{C} \otimes V` by
+complexification. -/
 theorem complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq
     {ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθψ : ∀ x ∈ tsupport ψ, θ x = 1)
     {w : 𝓢(CoordinateSpace n, ι → ℂ)} (hwψ : tsupport w ⊆ tsupport ψ) {z : ℂ} {h : 𝒞ℂ}

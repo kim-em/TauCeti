@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ContinuousQuantization
 import TauCeti.Analysis.Pseudodifferential.Symbol.Topology.Spatial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by smooth families of functions on the Sobolev scale of a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`, with the Sobolev spaces `H^s(M)` of a chart partition
-(`TauCeti.chartSobolevSpace`): charts `cᵢ` with cutoffs `ψᵢ` whose readings `ψᵢ ∘ cᵢ` on `M` add up
-to `1`. Multiplication by a complex-valued smooth function `g` is a classical pseudodifferential
-operator of order `0` (`TauCeti.mulLeft_mem_classicalPseudodifferentialOperators`), so it extends to
-a bounded operator `H^s(M) → H^t(M)` for `t ≤ s` (`TauCeti.chartSobolevExtension`). This file shows
-that the extension depends continuously on `g` in the operator norm, along families `g p` that are
-jointly smooth in a parameter `p` of a real normed space and the point of `M`
-(`TauCeti.continuous_chartSobolevExtension_mulLeft`). Restricting `p` to a subset, for instance a
-compact set of coefficients, keeps the extensions continuous.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, with the Sobolev spaces $`H^s(M)` of a chart
+partition ({name}`TauCeti.chartSobolevSpace`): charts $`c_i` with cutoffs $`\psi_i` whose readings
+$`\psi_i \circ c_i` on $`M` add up to $`1`. Multiplication by a complex-valued smooth function $`g`
+is a classical pseudodifferential operator of order $`0`
+({name}`TauCeti.mulLeft_mem_classicalPseudodifferentialOperators`), so it extends to a bounded
+operator $`H^s(M) \to H^t(M)` for $`t \le s` ({name}`TauCeti.chartSobolevExtension`). This file
+shows that the extension depends continuously on $`g` in the operator norm, along families $`g(p)`
+that are jointly smooth in a parameter $`p` of a real normed space and the point of $`M`
+({forward}`TauCeti.continuous_chartSobolevExtension_mulLeft`). Restricting $`p` to a subset, for
+instance a compact set of coefficients, keeps the extensions continuous.
 
 ## The argument
 
-Choose cutoffs `θᵢ` in the chart targets equal to `1` near the supports of the `ψᵢ`. Multiplication
-by `g` is the sum of the chart quantizations `Op_{cᵢ}(aᵢ)`, localized by `θᵢ`, of the symbols
-`aᵢ(y, η) = ψᵢ(y) g(cᵢ⁻¹ y)` of order `0`, which do not depend on the frequency: on the source of
-`cᵢ`, `Op_{cᵢ}(aᵢ) u = (ψᵢ ∘ cᵢ) g u`, and `∑ᵢ ψᵢ ∘ cᵢ = 1`. For a jointly smooth family `g p`,
-the readings `(p, y) ↦ ψᵢ(y) g_p(cᵢ⁻¹ y)` are jointly smooth on the parameter space times `ℝⁿ`
-(`OpenPartialHomeomorph.contDiff_cutoffPushforwardSchwartz_of_contMDiff`), so
-the symbols `aᵢ` depend continuously on `p` (`TauCeti.Symbol.continuous_ofSpatial_of_contDiff`),
-all vanishing at positions outside the support of `ψᵢ`. The extension of a chart quantization is
+Choose cutoffs $`\theta_i` in the chart targets equal to $`1` near the supports of the $`\psi_i`.
+Multiplication by $`g` is the sum of the chart quantizations $`\operatorname{Op}_{c_i}(a_i)`,
+localized by $`\theta_i`, of the symbols $`a_i(y, \eta) = \psi_i(y) g(c_i^{-1} y)` of order $`0`,
+which do not depend on the frequency: on the source of $`c_i`,
+$`\operatorname{Op}_{c_i}(a_i) u = (\psi_i \circ c_i) g u`, and $`\sum_i \psi_i \circ c_i = 1`. For
+a jointly smooth family $`g(p)`, the readings $`(p, y) \mapsto \psi_i(y) g_p(c_i^{-1} y)` are
+jointly smooth on the parameter space times $`\mathbb{R}^n`
+({name}`OpenPartialHomeomorph.contDiff_cutoffPushforwardSchwartz_of_contMDiff`), so the symbols
+$`a_i` depend continuously on $`p` ({name}`TauCeti.Symbol.continuous_ofSpatial_of_contDiff`), all
+vanishing at positions outside the support of $`\psi_i`. The extension of a chart quantization is
 continuous in its symbol
-(`OpenPartialHomeomorph.continuous_chartSobolevExtension_chartQuantization`), which gives the
-continuity of the extension of multiplication by `g p`.
+({name}`OpenPartialHomeomorph.continuous_chartSobolevExtension_chartQuantization`), which gives the
+continuity of the extension of multiplication by $`g(p)`.
 
 ## Main results
 
-* `TauCeti.continuous_chartSobolevExtension_mulLeft`: for a family `g p` of complex-valued smooth
-  functions jointly smooth in `p` and the point of `M`, the extensions `H^s(M) → H^t(M)`, `t ≤ s`,
-  of multiplication by `g p` depend continuously on `p` in the operator norm.
+* {forward}`TauCeti.continuous_chartSobolevExtension_mulLeft`: for a family $`g(p)` of
+  complex-valued smooth functions jointly smooth in $`p` and the point of $`M`, the extensions
+  $`H^s(M) \to H^t(M)`, $`t \le s`, of multiplication by $`g(p)` depend continuously on $`p` in the
+  operator norm.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8
   (pseudodifferential operators on manifolds through chart quantizations).
 -/
 
@@ -67,16 +74,16 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
 
-/-- The symbol `y ↦ ψ(y) g(e⁻¹ y)` of order `0`, independent of the frequency, of multiplication by
-`g` read in the chart `e` through the cutoff `ψ`. -/
+/-- The symbol $`y \mapsto \psi(y) g(e^{-1} y)` of order $`0`, independent of the frequency, of
+multiplication by {lean}`g` read in the chart {lean}`e` through the cutoff {lean}`ψ`. -/
 private def chartMulSymbol (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ClassicalSymbol n ℂ ℂ 0 :=
   ClassicalSymbol.ofSpatial
     (fun y ↦ e.cutoffPushforwardSchwartz he ψ g y • ContinuousLinearMap.id ℂ ℂ)
     (((e.cutoffPushforwardSchwartz he ψ g).smooth ⊤).smul contDiff_const)
 
-/-- The chart quantization of `y ↦ ψ(y) g(e⁻¹ y)`, localized by a cutoff `θ` equal to `1` on the
-support of `ψ`, is multiplication by `(ψ ∘ e) g`. -/
+/-- The chart quantization of $`y \mapsto \psi(y) g(e^{-1} y)`, localized by a cutoff {lean}`θ`
+equal to $`1` on the support of {lean}`ψ`, is multiplication by $`(\psi \circ e) g`. -/
 private theorem chartQuantization_chartMulSymbol_apply {θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hθ : EqOn θ 1 (tsupport ψ)) (g u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (p : M) :
     e.chartQuantization he θ θ (chartMulSymbol he ψ g) u p =
@@ -109,9 +116,9 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   {φ : ∀ j, 𝓓(⟨(c' j).target, (c' j).open_target⟩, ℝ)}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Multiplication by `g` is the sum over the charts `cᵢ` of the chart quantizations, localized by
-cutoffs `θᵢ` equal to `1` on the supports of the `ψᵢ`, of the symbols `y ↦ ψᵢ(y) g(cᵢ⁻¹ y)`, when
-the `ψᵢ ∘ cᵢ` add up to `1`. -/
+/-- Multiplication by {lean}`g` is the sum over the charts $`c_i` of the chart quantizations,
+localized by cutoffs $`\theta_i` equal to $`1` on the supports of the $`\psi_i`, of the symbols
+$`y \mapsto \psi_i(y) g(c_i^{-1} y)`, when the $`\psi_i \circ c_i` add up to $`1`. -/
 private theorem mulLeft_eq_sum_chartQuantization
     (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1)
     {θ : ∀ i, 𝓓(⟨(c i).target, (c i).open_target⟩, ℝ)} (hθ : ∀ i, EqOn (θ i) 1 (tsupport (ψ i)))
@@ -124,11 +131,11 @@ private theorem mulLeft_eq_sum_chartQuantization
     ← Finset.sum_mul, ← Complex.ofReal_sum, hψ p, Complex.ofReal_one, one_mul,
     ContMDiffMap.coe_mul, Pi.mul_apply]
 
-/-- **Multiplication by a smooth family of functions is continuous on the Sobolev scale.** Let
-`g p` be complex-valued smooth functions on `M`, depending on a parameter `p` of a real normed
-space, jointly smooth in `p` and the point of `M`. For the Sobolev spaces of chart partitions, the
-extensions `H^s(M) → H^t(M)`, `t ≤ s`, of the multiplications by `g p` depend continuously on `p`
-in the operator norm. -/
+/-- *Multiplication by a smooth family of functions is continuous on the Sobolev scale.* Let $`g(p)`
+be complex-valued smooth functions on {lean}`M`, depending on a parameter $`p` of a real normed
+space, jointly smooth in $`p` and the point of {lean}`M`. For the Sobolev spaces of chart
+partitions, the extensions $`H^s(M) \to H^t(M)`, $`t \le s`, of the multiplications by $`g(p)`
+depend continuously on $`p` in the operator norm. -/
 theorem continuous_chartSobolevExtension_mulLeft {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {g : P → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
     (hg : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞

@@ -11,62 +11,70 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
 import TauCeti.Geometry.Manifold.Measure.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of chart quantizations
 
-Let `M` be a manifold modelled on `ℝⁿ` and `μ` a measure on `M` that reads in a chart `e` of the
-maximal atlas as `ρ(y) dy`, with `ρ` smooth and positive on the chart target, as a Riemannian
-volume does in every chart. An operator `Q` on the complex-valued smooth functions on `M` is a
-formal adjoint of `P` for `μ` when
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\mu` a measure on $`M` that reads in a
+chart $`e` of the maximal atlas as $`\rho(y) dy`, with $`\rho` smooth and positive on the chart
+target, as a Riemannian volume does in every chart. An operator $`Q` on the complex-valued smooth
+functions on $`M` is a formal adjoint of $`P` for $`\mu` when
 
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
 
-for all smooth `u` and `v`. This file shows that the chart quantization
-`Op_e(a) : u ↦ (φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e` of a classical symbol `a` of order `m`
-(`OpenPartialHomeomorph.chartQuantization`) has a formal adjoint which is again a chart
-quantization `Op_e(b)` of a classical symbol `b` of order `m`, localized by cutoffs `θ` and `χ`
-equal to `1` on the supports of `ψ` and `φ`
-(`OpenPartialHomeomorph.exists_integral_inner_chartQuantization_eq`). In the chart, the pairing
-of `Op_e(a) u` with `v` against `μ` is the pairing of `Op(c) (ψ · (u ∘ e⁻¹))` with
-`χ · (v ∘ e⁻¹)` against Lebesgue measure, for the symbol `c = φ ρ a` with compact spatial support,
-so the Euclidean adjoint symbol `c*` (`TauCeti.ClassicalSymbol.adjoint`) gives `b = (ψ / ρ) c*`.
-Its principal symbol is `φ ψ σ(a)†`.
+for all smooth $`u` and $`v`. This file shows that the chart quantization
+$`\operatorname{Op}_e(a) : u \mapsto (\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`
+of a classical symbol $`a` of order $`m` ({name}`OpenPartialHomeomorph.chartQuantization`) has a
+formal adjoint which is again a chart quantization $`\operatorname{Op}_e(b)` of a classical symbol
+$`b` of order $`m`, localized by cutoffs $`\theta` and $`\chi` equal to $`1` on the supports of
+$`\psi` and $`\varphi`
+({forward}`OpenPartialHomeomorph.exists_integral_inner_chartQuantization_eq`). In the chart, the
+pairing of $`\operatorname{Op}_e(a) u` with $`v` against $`\mu` is the pairing of
+$`\operatorname{Op}(c) (\psi \cdot (u \circ e^{-1}))` with $`\chi \cdot (v \circ e^{-1})` against
+Lebesgue measure, for the symbol $`c = \varphi \rho a` with compact spatial support, so the
+Euclidean adjoint symbol $`c^*` ({name}`TauCeti.ClassicalSymbol.adjoint`) gives
+$`b = (\psi / \rho) c^*`. Its principal symbol is $`\varphi \psi \sigma(a)^\dagger`.
 
-When the density extends to a smooth weight `g` on all of `ℝⁿ` with invertible values, the
-formal adjoint is explicit: for a symbol `a` with compact spatial support, the chart quantization
-of the weighted adjoint symbol `a^♯ = g⁻¹ (g† a)*` (`TauCeti.ClassicalSymbol.weightedAdjoint`),
-localized by `ψ` and `φ`, is a formal adjoint of `Op_e(a)` localized by `φ` and `ψ`
-(`OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`).
+When the density extends to a smooth weight $`g` on all of $`\mathbb{R}^n` with invertible values,
+the formal adjoint is explicit: for a symbol $`a` with compact spatial support, the chart
+quantization of the weighted adjoint symbol $`a^\sharp = g^{-1} (g^\dagger a)^*`
+({name}`TauCeti.ClassicalSymbol.weightedAdjoint`), localized by $`\psi` and $`\varphi`, is a formal
+adjoint of $`\operatorname{Op}_e(a)` localized by $`\varphi` and $`\psi`
+({forward}`OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`).
 
-So the formal adjoint of a chart quantization is a classical pseudodifferential operator of
-order `m` whose principal symbol is the complex conjugate of that of `Op_e(a)`
-(`exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq`, in the
-namespace `OpenPartialHomeomorph`), and the same holds for finite sums of chart quantizations in
-charts where `μ` has smooth positive densities
-(`exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`, in the
-namespace `TauCeti`).
+So the formal adjoint of a chart quantization is a classical pseudodifferential operator of order
+$`m` whose principal symbol is the complex conjugate of that of $`\operatorname{Op}_e(a)`
+({forward (full := OpenPartialHomeomorph.exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq)}`exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq`,
+in the namespace {name}`OpenPartialHomeomorph`), and the same holds for finite sums of chart
+quantizations in charts where $`\mu` has smooth positive densities
+({forward (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq)}`exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`,
+in the namespace TauCeti).
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_integral_inner_chartQuantization_eq`: the formal adjoint of a chart
-  quantization is a chart quantization, with principal symbol `φ ψ σ(a)†`.
-* `OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`: for a density extending
-  to a smooth weight on `ℝⁿ`, it is the chart quantization of the weighted adjoint symbol.
-* `OpenPartialHomeomorph.integrable_inner_chartQuantization_apply`,
-  `OpenPartialHomeomorph.integrable_inner_apply_chartQuantization`: the pairings of a chart
+* {forward}`OpenPartialHomeomorph.exists_integral_inner_chartQuantization_eq`: the formal adjoint of
+  a chart quantization is a chart quantization, with principal symbol
+  $`\varphi \psi \sigma(a)^\dagger`.
+* {forward}`OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`: for a density
+  extending to a smooth weight on $`\mathbb{R}^n`, it is the chart quantization of the weighted
+  adjoint symbol.
+* {forward}`OpenPartialHomeomorph.integrable_inner_chartQuantization_apply`,
+  {forward}`OpenPartialHomeomorph.integrable_inner_apply_chartQuantization`: the pairings of a chart
   quantization with smooth functions are integrable.
-* `exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq`:
-  the formal adjoint of a chart quantization is a classical pseudodifferential operator of the
-  same order with conjugate principal symbol.
-* `exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`:
+* {forward (full := OpenPartialHomeomorph.exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq)}`exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq`:
+  the formal adjoint of a chart quantization is a classical pseudodifferential operator of the same
+  order with conjugate principal symbol.
+* {forward (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq)}`exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq`:
   the same for finite sums of chart quantizations.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7 and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7 and
   §18.1 after Definition 18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3)
   and §8.
 -/
 
@@ -79,8 +87,9 @@ open scoped ContDiff Manifold Distributions SchwartzMap Topology ENNReal
 
 namespace TauCeti
 
-/-- A real function `ρ` which agrees on `s` with a continuous family `g` of complex scalar
-multiplications, `g y = ρ y • id`, is continuous on `s`: a density read off a continuous weight. -/
+/-- A real function {lean}`ρ` which agrees on {lean}`s` with a continuous family {lean}`g` of
+complex scalar multiplications, $`g y = \rho y \cdot id`, is continuous on {lean}`s`: a density read
+off a continuous weight. -/
 theorem continuousOn_of_eq_smul_id {X : Type*} [TopologicalSpace X] {g : X → ℂ →L[ℂ] ℂ}
     (hg : Continuous g) {ρ : X → ℝ} {s : Set X}
     (hgρ : ∀ y ∈ s, g y = (ρ y : ℂ) • ContinuousLinearMap.id ℂ ℂ) : ContinuousOn ρ s :=
@@ -101,8 +110,10 @@ include he
 
 variable [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} {ρ : CoordinateSpace n → ℝ}
 
-/-- In the chart, the pairing `∫ ⟪Op_e(a) u, v⟫ dμ` is `∫ ⟪Op(a) w₁, φ ρ w₂⟫ dy`, for the readings
-`w₁ = ψ · (u ∘ e⁻¹)` and `w₂ = χ · (v ∘ e⁻¹)` of `u` and `v`, with `χ = 1` on the support of `φ`. -/
+/-- In the chart, the pairing $`\int \langle \operatorname{Op}_e(a) u, v \rangle \, d\mu` is
+$`\int \langle \operatorname{Op}(a) w_1, \varphi \rho w_2 \rangle \, dy`, for the readings
+$`w_1 = \psi \cdot (u \circ e^{-1})` and $`w_2 = \chi \cdot (v \circ e^{-1})` of {lean}`u` and
+{lean}`v`, with $`\chi = 1` on the support of {lean}`φ`. -/
 private theorem integral_inner_chartQuantization_apply_eq
     (hρ : AEMeasurable ρ (volume.restrict e.target))
     (hρ0 : ∀ᵐ y ∂volume.restrict e.target, 0 ≤ ρ y)
@@ -134,8 +145,9 @@ private theorem integral_inner_chartQuantization_apply_eq
     Complex.ofReal_mul, Pi.one_apply, Complex.ofReal_one]
   ring
 
-/-- In the chart, the pairing `∫ ⟪u, Op_e(b) v⟫ dμ` is `∫_{e.target} ⟪u ∘ e⁻¹, ρ θ Op(b) w₂⟫ dy`,
-for the reading `w₂ = χ · (v ∘ e⁻¹)` of `v`. -/
+/-- In the chart, the pairing $`\int \langle u, \operatorname{Op}_e(b) v \rangle \, d\mu` is
+$`\int \langle u \circ e^{-1}, \rho \theta \operatorname{Op}(b) w_2 \rangle \, dy` over
+{lean}`e.target`, for the reading $`w_2 = \chi \cdot (v \circ e^{-1})` of {lean}`v`. -/
 private theorem integral_inner_apply_chartQuantization_eq
     (hρ : AEMeasurable ρ (volume.restrict e.target))
     (hρ0 : ∀ᵐ y ∂volume.restrict e.target, 0 ≤ ρ y)
@@ -159,15 +171,17 @@ private theorem integral_inner_apply_chartQuantization_eq
   simp only [Complex.real_smul, RCLike.inner_apply, Complex.ofReal_mul]
   ring
 
-/-- **The formal adjoint of a chart quantization.** Let `μ` be a measure on `M` that reads in the
-chart `e` as `ρ(y) dy`, with `ρ` smooth and positive on the chart target. For cutoffs `φ`, `ψ`
-and a classical symbol `a` of order `m`, there is a classical symbol `b` of order `m` such that
-`Op_e(b)`, localized by cutoffs `θ` and `χ` equal to `1` on the supports of `ψ` and `φ`, is the
-formal adjoint of `Op_e(a)` localized by `φ` and `ψ`:
+/-- *The formal adjoint of a chart quantization.* Let {lean}`μ` be a measure on {lean}`M` that reads
+in the chart {lean}`e` as $`\rho(y) dy`, with {lean}`ρ` smooth and positive on the chart target. For
+cutoffs {lean}`φ`, {lean}`ψ` and a classical symbol {lean}`a` of order {lean}`m`, there is a
+classical symbol $`b` of order {lean}`m` such that $`\operatorname{Op}_e(b)`, localized by cutoffs
+{lean}`θ` and {lean}`χ` equal to $`1` on the supports of {lean}`ψ` and {lean}`φ`, is the formal
+adjoint of $`\operatorname{Op}_e(a)` localized by {lean}`φ` and {lean}`ψ`:
 
-`∫ ⟪Op_e(a) u, v⟫ dμ = ∫ ⟪u, Op_e(b) v⟫ dμ`
+$`\int \langle \operatorname{Op}_e(a) u, v \rangle \, d\mu = \int \langle u, \operatorname{Op}_e(b) v \rangle \, d\mu`
 
-for all smooth `u` and `v`. The principal symbol of `b` is `φ(y) ψ(y) σ(a)(y, ξ)†`. -/
+for all smooth $`u` and $`v`. The principal symbol of $`b` is
+$`\varphi(y) \psi(y) \sigma(a)(y, \xi)^\dagger`. -/
 theorem exists_integral_inner_chartQuantization_eq (hρ : ContDiffOn ℝ ∞ ρ e.target)
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
     (hμ : (μ.restrict e.source).map e =
@@ -231,8 +245,8 @@ theorem exists_integral_inner_chartQuantization_eq (hρ : ContDiffOn ℝ ∞ ρ 
     · field_simp [(hρ0 y hy).ne']
     · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hy (φ.tsupport_subset h)]
 
-/-- The pairing `p ↦ ⟪Op_e(a) u (p), v (p)⟫` of a chart quantization with a smooth function is
-integrable, for a measure with a continuous chart density. -/
+/-- The pairing $`p \mapsto \langle \operatorname{Op}_e(a) u(p), v(p) \rangle` of a chart
+quantization with a smooth function is integrable, for a measure with a continuous chart density. -/
 theorem integrable_inner_chartQuantization_apply (hρ : ContinuousOn ρ e.target)
     (hμ : (μ.restrict e.source).map e =
       (volume.restrict e.target).withDensity fun y ↦ ENNReal.ofReal (ρ y))
@@ -245,8 +259,8 @@ theorem integrable_inner_chartQuantization_apply (hρ : ContinuousOn ρ e.target
     fun p hp ↦ tsupport_chartQuantization_subset he φ ψ a u
       (subset_tsupport _ fun h ↦ hp (by simp [h]))
 
-/-- The pairing `p ↦ ⟪u (p), Op_e(a) v (p)⟫` of a smooth function with a chart quantization is
-integrable, for a measure with a continuous chart density. -/
+/-- The pairing $`p \mapsto \langle u(p), \operatorname{Op}_e(a) v(p) \rangle` of a smooth function
+with a chart quantization is integrable, for a measure with a continuous chart density. -/
 theorem integrable_inner_apply_chartQuantization (hρ : ContinuousOn ρ e.target)
     (hμ : (μ.restrict e.source).map e =
       (volume.restrict e.target).withDensity fun y ↦ ENNReal.ofReal (ρ y))
@@ -260,17 +274,18 @@ theorem integrable_inner_apply_chartQuantization (hρ : ContinuousOn ρ e.target
     fun p hp ↦ tsupport_chartQuantization_subset he φ ψ a v
       (subset_tsupport _ fun h ↦ hp (by simp [h]))
 
-/-- **The formal adjoint of a chart quantization is the chart quantization of the weighted adjoint
-symbol.** Let `μ` read in the chart `e` as `ρ(y) dy`, with `ρ` positive on the chart target, and let
-`g` be a smooth weight on `ℝⁿ` with invertible values which is multiplication by `ρ` on the chart
-target. For a classical symbol `a` with compact spatial support, let
-`a^♯ = g⁻¹ (g† a)*` be its weighted adjoint symbol (`TauCeti.ClassicalSymbol.weightedAdjoint`).
-Then the chart quantization of `a^♯`, localized by the cutoffs `ψ` and `φ`, is the formal adjoint of
-the chart quantization of `a` localized by `φ` and `ψ`:
+/-- *The formal adjoint of a chart quantization is the chart quantization of the weighted adjoint
+symbol.* Let {lean}`μ` read in the chart {lean}`e` as $`\rho(y) dy`, with {lean}`ρ` positive on the
+chart target, and let {lean}`g` be a smooth weight on $`\mathbb{R}^n` with invertible values which
+is multiplication by {lean}`ρ` on the chart target. For a classical symbol {lean}`a` with compact
+spatial support, let $`a^\sharp = g^{-1} (g^\dagger a)^*` be its weighted adjoint symbol
+({name}`TauCeti.ClassicalSymbol.weightedAdjoint`). Then the chart quantization of $`a^\sharp`,
+localized by the cutoffs {lean}`ψ` and {lean}`φ`, is the formal adjoint of the chart quantization of
+{lean}`a` localized by {lean}`φ` and {lean}`ψ`:
 
-`∫ ⟪Op_e(a) u, v⟫ dμ = ∫ ⟪u, Op_e(a^♯) v⟫ dμ`
+$`\int \langle \operatorname{Op}_e(a) u, v \rangle \, d\mu = \int \langle u, \operatorname{Op}_e(a^\sharp) v \rangle \, d\mu`
 
-for all smooth `u` and `v`. -/
+for all smooth {lean}`u` and {lean}`v`. -/
 theorem integral_inner_chartQuantization_weightedAdjoint (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
     (hμ : (μ.restrict e.source).map e =
       (volume.restrict e.target).withDensity fun y ↦ ENNReal.ofReal (ρ y))
@@ -324,8 +339,9 @@ theorem integral_inner_chartQuantization_weightedAdjoint (hρ0 : ∀ y ∈ e.tar
           Complex.ofReal_mul]
         ring
 
-/-- The formal adjoint of `Op_e(a)` given by `exists_integral_inner_chartQuantization_eq`, with
-cutoffs equal to `1` on the supports of `ψ` and `φ`, has the conjugate principal symbol. -/
+/-- The formal adjoint of $`\operatorname{Op}_e(a)` given by
+{name}`exists_integral_inner_chartQuantization_eq`, with cutoffs equal to $`1` on the supports of
+{lean}`ψ` and {lean}`φ`, has the conjugate principal symbol. -/
 private theorem exists_chartQuantization_integral_inner_eq_and_classicalPrincipalSymbol_eq
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hρ : ContDiffOn ℝ ∞ ρ e.target)
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
@@ -360,12 +376,13 @@ private theorem exists_chartQuantization_integral_inner_eq_and_classicalPrincipa
   · rw [classicalPrincipalSymbol_chartQuantization_of_notMem he _ _ _ hx,
       classicalPrincipalSymbol_chartQuantization_of_notMem he _ _ _ hx, map_zero]
 
-/-- **The formal adjoint of a chart quantization is a classical pseudodifferential operator.** If
-`μ` reads in the chart `e` as `ρ(y) dy`, with `ρ` smooth and positive on the chart target, the chart
-quantization `Op_e(a)` of a classical symbol of order `m` has a formal adjoint `Q` for `μ`,
-`∫ ⟪Op_e(a) u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all smooth `u` and `v`, which is a classical
-pseudodifferential operator of order `m` whose principal symbol is the complex conjugate of that of
-`Op_e(a)`. -/
+/-- *The formal adjoint of a chart quantization is a classical pseudodifferential operator.* If
+{lean}`μ` reads in the chart {lean}`e` as $`\rho(y) dy`, with {lean}`ρ` smooth and positive on the
+chart target, the chart quantization $`\operatorname{Op}_e(a)` of a classical symbol of order
+{lean}`m` has a formal adjoint $`Q` for {lean}`μ`,
+$`\int \langle \operatorname{Op}_e(a) u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
+for all smooth $`u` and $`v`, which is a classical pseudodifferential operator of order {lean}`m`
+whose principal symbol is the complex conjugate of that of $`\operatorname{Op}_e(a)`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_integral_inner_chartQuantization_eq
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hρ : ContDiffOn ℝ ∞ ρ e.target)
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
@@ -391,12 +408,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [MeasurableSpace M] [OpensMeasurableSpace M]
   {μ : Measure M} {m : ℝ}
 
-/-- **Formal adjoints of patched quantizations.** Let `∑ᵢ Op_{eᵢ}(aᵢ)` be a finite sum of chart
-quantizations of classical symbols of order `m`, and let `μ` read in each chart `eᵢ` as
-`ρᵢ(y) dy`, with `ρᵢ` smooth and positive on the chart target. Then the sum has a formal adjoint
-`Q` for `μ`, `∫ ⟪(∑ᵢ Op_{eᵢ}(aᵢ)) u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all smooth `u` and `v`, which is a
-classical pseudodifferential operator of order `m` whose principal symbol is the complex conjugate
-of that of the sum. -/
+/-- *Formal adjoints of patched quantizations.* Let $`\sum_i \operatorname{Op}_{e_i}(a_i)` be a
+finite sum of chart quantizations of classical symbols of order {lean}`m`, and let {lean}`μ` read in
+each chart $`e_i` as $`\rho_i(y) dy`, with $`\rho_i` smooth and positive on the chart target. Then
+the sum has a formal adjoint $`Q` for {lean}`μ`,
+$`\int \langle (\sum_i \operatorname{Op}_{e_i}(a_i)) u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`
+for all smooth $`u` and $`v`, which is a classical pseudodifferential operator of order {lean}`m`
+whose principal symbol is the complex conjugate of that of the sum. -/
 theorem exists_mem_classicalPseudodifferentialOperators_integral_inner_sum_chartQuantization_eq
     {ι : Type*} (s : Finset ι) {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

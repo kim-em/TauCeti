@@ -10,65 +10,74 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Diffeomorph
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic set of a classical pseudodifferential operator on a manifold
 
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold `M` modelled on `ℝⁿ`
-(`TauCeti.classicalPseudodifferentialOperators`), with principal symbol `σ_m(P)` on the cotangent
-bundle (`TauCeti.classicalPrincipalSymbol`). Its **characteristic set**
-(`TauCeti.classicalCharacteristicSet`) is the set of nonzero covectors `ξ ∈ T*ₓM` at which
-`σ_m(P)(x, ξ) = 0`, a subset of the cotangent bundle `TauCeti.CotangentBundle`. It is empty
-exactly when `P` is elliptic (`TauCeti.classicalCharacteristicSet_eq_empty_iff`), and it is the set
-that microlocal elliptic regularity, `WF(u) ⊆ WF(P u) ∪ Char(P)`, adds to the wave front set of
-`P u`.
+Let $`P` be a classical pseudodifferential operator of order $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`), with principal symbol
+$`\sigma_m(P)` on the cotangent bundle ({name}`TauCeti.classicalPrincipalSymbol`). Its
+*characteristic set* ({forward}`TauCeti.classicalCharacteristicSet`) is the set of nonzero covectors
+$`\xi \in T^*_x M` at which $`\sigma_m(P)(x, \xi) = 0`, a subset of the cotangent bundle
+{name}`TauCeti.CotangentBundle`. It is empty exactly when $`P` is elliptic
+({forward}`TauCeti.classicalCharacteristicSet_eq_empty_iff`), and it is the set that microlocal
+elliptic regularity,
+$`\operatorname{WF}(u) \subseteq \operatorname{WF}(P u) \cup \operatorname{Char}(P)`, adds to the
+wave front set of $`P u`.
 
 The characteristic set is intrinsic and agrees in every chart with the characteristic set of the
-chart symbol, defined on `ℝⁿ` by ellipticity in conic neighbourhoods at large frequencies
-(`TauCeti.Symbol.characteristicSet`). For a classical symbol `a` that set consists of the points at
-which the principal symbol of `a` is not invertible
-(`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`). So if `a` is the symbol of the chart
-compression `u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` of `P` in a chart `e`, then at a point `x` where
-`φ ψ` does not vanish the covector `⟪η, ·⟫ ∘ de_x` is characteristic for `P` exactly when `(e x, η)`
-is characteristic for `a`
-(`TauCeti.mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet`). This comparison carries
-statements phrased with the Euclidean characteristic set, such as the microlocal elliptic regularity
-`TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`, to
-chart symbols of `P`.
+chart symbol, defined on $`\mathbb{R}^n` by ellipticity in conic neighbourhoods at large frequencies
+({name}`TauCeti.Symbol.characteristicSet`). For a classical symbol $`a` that set consists of the
+points at which the principal symbol of $`a` is not invertible
+({name}`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`). So if $`a` is the symbol of
+the chart compression $`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` of $`P` in a
+chart $`e`, then at a point $`x` where $`\varphi \psi` does not vanish the covector
+$`\langle \eta, \cdot \rangle \circ de_x` is characteristic for $`P` exactly when $`(e x, \eta)` is
+characteristic for $`a`
+({forward}`TauCeti.mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet`). This comparison
+carries statements phrased with the Euclidean characteristic set, such as the microlocal elliptic
+regularity
+{name}`TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`,
+to chart symbols of $`P`.
 
 ## Main definitions
 
-* `TauCeti.classicalCharacteristicSet m P`: the nonzero covectors at which `σ_m(P)` vanishes.
+* {forward}`TauCeti.classicalCharacteristicSet` $`m` $`P`: the nonzero covectors at which
+  $`\sigma_m(P)` vanishes.
 
 ## Main results
 
-* `TauCeti.mk_smul_mem_classicalCharacteristicSet_iff`: the characteristic set is conic.
-* `TauCeti.isClassicalEllipticAt_iff_forall_notMem_classicalCharacteristicSet`,
-  `TauCeti.classicalCharacteristicSet_eq_empty_iff`: `P` is elliptic at `x` exactly when no
-  covector at `x` is characteristic, and elliptic exactly when its characteristic set is empty.
-* `TauCeti.classicalCharacteristicSet_add_of_mem_sub_one`,
-  `TauCeti.classicalCharacteristicSet_smul`: adding an operator of order `m - 1` or multiplying by
-  a nonzero constant does not change the characteristic set, and
-  `TauCeti.classicalCharacteristicSet_of_mem_sub_one`: an operator of order `m - 1` is
-  characteristic in order `m` at every nonzero covector.
-* `TauCeti.mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet`,
-  `TauCeti.mem_classicalCharacteristicSet_iff_mem_characteristicSet`: the characteristic set
-  read in a chart is the characteristic set of the chart symbol.
-* `TauCeti.mk_mem_classicalCharacteristicSet_pushforwardOperator_iff`: under a diffeomorphism `Φ`
-  the characteristic set is carried by the cotangent map, `ξ ∈ Char(Φ_* P)` over `Φ x` exactly
-  when `ξ ∘ dΦ_x ∈ Char(P)`.
-* `TauCeti.mk_mem_classicalCharacteristicSet_complexifyLinearMap_iff`: for the complexification
-  of a differential operator `D` of order at most `m`, the characteristic set is the set of nonzero
-  covectors at which the geometric principal symbol of `D` vanishes;
-  `TauCeti.IsLaplaceType.classicalCharacteristicSet_complexifyLinearMap_eq_empty`: for an operator
-  of Laplace type it is empty.
+* {forward}`TauCeti.mk_smul_mem_classicalCharacteristicSet_iff`: the characteristic set is conic.
+* {forward}`TauCeti.isClassicalEllipticAt_iff_forall_notMem_classicalCharacteristicSet`,
+  {forward}`TauCeti.classicalCharacteristicSet_eq_empty_iff`: $`P` is elliptic at $`x` exactly when
+  no covector at $`x` is characteristic, and elliptic exactly when its characteristic set is empty.
+* {forward}`TauCeti.classicalCharacteristicSet_add_of_mem_sub_one`,
+  {forward}`TauCeti.classicalCharacteristicSet_smul`: adding an operator of order $`m - 1` or
+  multiplying by a nonzero constant does not change the characteristic set, and
+  {forward}`TauCeti.classicalCharacteristicSet_of_mem_sub_one`: an operator of order $`m - 1` is
+  characteristic in order $`m` at every nonzero covector.
+* {forward}`TauCeti.mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet`,
+  {forward}`TauCeti.mem_classicalCharacteristicSet_iff_mem_characteristicSet`: the characteristic
+  set read in a chart is the characteristic set of the chart symbol.
+* {forward}`TauCeti.mk_mem_classicalCharacteristicSet_pushforwardOperator_iff`: under a
+  diffeomorphism $`\Phi` the characteristic set is carried by the cotangent map,
+  $`\xi \in \operatorname{Char}(\Phi_* P)` over $`\Phi x` exactly when
+  $`\xi \circ d\Phi_x \in \operatorname{Char}(P)`.
+* {forward}`TauCeti.mk_mem_classicalCharacteristicSet_complexifyLinearMap_iff`: for the
+  complexification of a differential operator $`D` of order at most $`m`, the characteristic set is
+  the set of nonzero covectors at which the geometric principal symbol of $`D` vanishes;
+  {forward}`TauCeti.IsLaplaceType.classicalCharacteristicSet_complexifyLinearMap_eq_empty`: for an
+  operator of Laplace type it is empty.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (the characteristic set of a classical pseudodifferential operator, defined by its
   principal symbol, and microlocal elliptic regularity).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7.
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7.
 -/
 
 public section
@@ -88,10 +97,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 /-! ### The characteristic set -/
 
 variable (m P) in
-/-- The **characteristic set** of a classical pseudodifferential operator `P` of order `m` on `M`:
-the nonzero covectors `ξ ∈ T*ₓM` at which its principal symbol `σ_m(P)(x, ξ)`
-(`TauCeti.classicalPrincipalSymbol`) vanishes. If `P` is not of order `m`, its principal symbol is
-`0` by convention and every nonzero covector is characteristic. -/
+/-- The *characteristic set* of a classical pseudodifferential operator {lean}`P` of order {lean}`m`
+on {lean}`M`: the nonzero covectors $`\xi \in T^*_x M` at which its principal symbol
+$`\sigma_m(P)(x, \xi)` ({name}`TauCeti.classicalPrincipalSymbol`) vanishes. If {lean}`P` is not of
+order {lean}`m`, its principal symbol is $`0` by convention and every nonzero covector is
+characteristic. -/
 def classicalCharacteristicSet : Set (CotangentBundle 𝓘(ℝ, CoordinateSpace n) M) :=
   {p | p.snd ≠ 0 ∧ classicalPrincipalSymbol m P p.proj p.snd = 0}
 
@@ -108,14 +118,14 @@ theorem mk_smul_mem_classicalCharacteristicSet_iff {x : M}
       TotalSpace.mk x ξ ∈ classicalCharacteristicSet m P := by
   simp [classicalPrincipalSymbol_smul_covector x ξ ht, ht.ne', (Real.rpow_pos_of_pos ht m).ne']
 
-/-- **Ellipticity and the characteristic set.** `P` is elliptic at `x` exactly when no covector at
-`x` is characteristic. -/
+/-- *Ellipticity and the characteristic set.* {lean}`P` is elliptic at {lean}`x` exactly when no
+covector at {lean}`x` is characteristic. -/
 theorem isClassicalEllipticAt_iff_forall_notMem_classicalCharacteristicSet {x : M} :
     IsClassicalEllipticAt m P x ↔ ∀ ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ,
       TotalSpace.mk x ξ ∉ classicalCharacteristicSet m P := by
   simp [isClassicalEllipticAt_iff]
 
-/-- `P` is elliptic exactly when its characteristic set is empty. -/
+/-- {lean}`P` is elliptic exactly when its characteristic set is empty. -/
 @[simp]
 theorem classicalCharacteristicSet_eq_empty_iff :
     classicalCharacteristicSet m P = ∅ ↔ IsClassicalElliptic m P := by
@@ -123,7 +133,7 @@ theorem classicalCharacteristicSet_eq_empty_iff :
     isClassicalEllipticAt_iff_forall_notMem_classicalCharacteristicSet, eq_empty_iff_forall_notMem]
   exact ⟨fun h x ξ ↦ h _, fun h p ↦ h p.proj p.snd⟩
 
-/-- **The characteristic set ignores lower order terms.** Adding an operator of order `m - 1` does
+/-- *The characteristic set ignores lower order terms.* Adding an operator of order $`m - 1` does
 not change the characteristic set. -/
 theorem classicalCharacteristicSet_add_of_mem_sub_one
     (hQ : Q ∈ classicalPseudodifferentialOperators (m - 1)) :
@@ -138,7 +148,7 @@ theorem classicalCharacteristicSet_smul {c : ℂ} (hc : c ≠ 0) :
   ext p
   simp [classicalPrincipalSymbol_smul_of_ne_zero hc, hc]
 
-/-- An operator of order `m - 1` is characteristic in order `m` at every nonzero covector. -/
+/-- An operator of order $`m - 1` is characteristic in order {lean}`m` at every nonzero covector. -/
 theorem classicalCharacteristicSet_of_mem_sub_one
     (hP : P ∈ classicalPseudodifferentialOperators (m - 1)) :
     classicalCharacteristicSet m P = {p | p.snd ≠ 0} := by
@@ -153,12 +163,13 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {a : ClassicalSymbol n ℂ ℂ m}
 
-/-- **The characteristic set in a chart.** Let `a` be the symbol of the chart compression
-`u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` of a classical pseudodifferential operator `P` of order `m`. At a
-point `x` of the chart source where `φ ψ` does not vanish, the covector `⟪η, ·⟫ ∘ de_x` is
-characteristic for `P` exactly when `(e x, η)` lies in the characteristic set of `a`
-(`TauCeti.Symbol.characteristicSet`), defined by ellipticity of `a` in conic neighbourhoods at large
-frequencies. -/
+/-- *The characteristic set in a chart.* Let {lean}`a` be the symbol of the chart compression
+$`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` of a classical pseudodifferential
+operator {lean}`P` of order {lean}`m`. At a point {lean}`x` of the chart source where
+$`\varphi \psi` does not vanish, the covector $`\langle \eta, \cdot \rangle \circ de_x` is
+characteristic for {lean}`P` exactly when {lean}`(e x, η)` lies in the characteristic set of
+{lean}`a` ({name}`TauCeti.Symbol.characteristicSet`), defined by ellipticity of {lean}`a` in conic
+neighbourhoods at large frequencies. -/
 theorem mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -175,10 +186,11 @@ theorem mk_mem_classicalCharacteristicSet_iff_mem_characteristicSet
     ContinuousLinearMap.isInvertible_smul_id_iff, mul_ne_zero_iff, and_iff_right hc, not_not]
   exact and_congr_left' (innerSL_comp_mvfderiv_eq_zero_iff he₁ hx).not
 
-/-- **The characteristic set in a chart, at a given covector.** Let `a` be the symbol of the chart
-compression of `P` by `φ`, `ψ` in a chart `e`. At a point `x` of the chart source where `φ ψ` does
-not vanish, a covector `ξ ∈ T*ₓM` is characteristic for `P` exactly when `(e x, η)` lies in the
-characteristic set of `a`, for the chart frequency `η` dual to `ξ ∘ (de_x)⁻¹`. -/
+/-- *The characteristic set in a chart, at a given covector.* Let {lean}`a` be the symbol of the
+chart compression of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e`. At a point {lean}`x` of
+the chart source where $`\varphi \psi` does not vanish, a covector $`\xi \in T^*_x M` is
+characteristic for {lean}`P` exactly when $`(e x, \eta)` lies in the characteristic set of
+{lean}`a`, for the chart frequency $`\eta` dual to $`\xi \circ (de_x)^{-1}`. -/
 theorem mem_classicalCharacteristicSet_iff_mem_characteristicSet
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -198,9 +210,9 @@ end Chart
 
 /-! ### Diffeomorphisms -/
 
-/-- **The characteristic set under diffeomorphisms.** A covector `ξ` at `Φ x` is characteristic for
-the pushforward `u ↦ P (u ∘ Φ) ∘ Φ⁻¹` exactly when the pulled-back covector `ξ ∘ dΦ_x` is
-characteristic for `P`. -/
+/-- *The characteristic set under diffeomorphisms.* A covector {lean}`ξ` at {lean}`Φ x` is
+characteristic for the pushforward $`u \mapsto P (u \circ \Phi) \circ \Phi^{-1}` exactly when the
+pulled-back covector $`\xi \circ d\Phi_x` is characteristic for {lean}`P`. -/
 theorem mk_mem_classicalCharacteristicSet_pushforwardOperator_iff {N : Type*} [TopologicalSpace N]
     [ChartedSpace (CoordinateSpace n) N] [T2Space N] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N]
     (Φ : M ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ N) (x : M)
@@ -218,10 +230,10 @@ theorem mk_mem_classicalCharacteristicSet_pushforwardOperator_iff {N : Type*} [T
 
 /-! ### Differential operators -/
 
-/-- **The characteristic set of a differential operator.** For the complexification of a
-differential operator `D` of order at most `m` on the real-valued smooth functions on `M`, a
-nonzero covector is characteristic exactly when the geometric principal symbol of `D`
-(`TauCeti.smoothPrincipalSymbol`) vanishes there. -/
+/-- *The characteristic set of a differential operator.* For the complexification of a differential
+operator {lean}`D` of order at most {lean}`m` on the real-valued smooth functions on {lean}`M`, a
+nonzero covector is characteristic exactly when the geometric principal symbol of {lean}`D`
+({name}`TauCeti.smoothPrincipalSymbol`) vanishes there. -/
 theorem mk_mem_classicalCharacteristicSet_complexifyLinearMap_iff {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
@@ -235,8 +247,8 @@ theorem mk_mem_classicalCharacteristicSet_complexifyLinearMap_iff {m : ℕ}
   rw [classicalPrincipalSymbol_complexifyLinearMap hD x hξ, mul_eq_zero,
     or_iff_right (pow_ne_zero _ Complex.I_ne_zero), Complex.ofReal_eq_zero]
 
-/-- **Operators of Laplace type have no characteristic covectors.** The complexification of an
-operator of Laplace type, such as `-Δ`, has empty characteristic set in order `2`. -/
+/-- *Operators of Laplace type have no characteristic covectors.* The complexification of an
+operator of Laplace type, such as $`-\Delta`, has empty characteristic set in order $`2`. -/
 theorem IsLaplaceType.classicalCharacteristicSet_complexifyLinearMap_eq_empty
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
     {D : differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯

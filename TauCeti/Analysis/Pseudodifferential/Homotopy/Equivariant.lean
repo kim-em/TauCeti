@@ -12,57 +12,65 @@ public import TauCeti.RepresentationTheory.Continuous.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Topology.MetricSpace.ContinuousRadius
 import TauCeti.Topology.Semicontinuity.CompactInfimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth equivariant homotopies of elliptic homogeneous symbols
 
-Let a compact group `G` act by representations (`ContRepresentation`) that are continuous in the
-operator norm: linearly on positions by `ρ`, norm-preservingly on frequencies by `κ`, and
-linearly on the coefficient spaces `V` and `W` by `σV`, `σW`. A homogeneous symbol `a` is
-*equivariant* when `a(ρ g x, κ g ξ) ∘ σV g = σW g ∘ a(x, ξ)` for every `g`, equivalently
-`σW g ∘ a(ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹ = a(x, ξ)`. Equivariant index theory compares equivariant
-elliptic operators along homotopies of equivariant symbols, and quantizes these homotopies, which
-therefore have to be smooth.
+Let a compact group $`G` act by representations ({name}`ContRepresentation`) that are continuous in
+the operator norm: linearly on positions by $`\rho`, norm-preservingly on frequencies by $`\kappa`,
+and linearly on the coefficient spaces $`V` and $`W` by $`\sigma_V`, $`\sigma_W`. A homogeneous
+symbol $`a` is _equivariant_ when
+$`a(\rho(g)(x), \kappa(g)(\xi)) \circ \sigma_V(g) = \sigma_W(g) \circ a(x, \xi)` for every $`g`,
+equivalently
+$`\sigma_W(g) \circ a(\rho(g^{-1})(x), \kappa(g^{-1})(\xi)) \circ \sigma_V(g^{-1}) = a(x, \xi)`.
+Equivariant index theory compares equivariant elliptic operators along homotopies of equivariant
+symbols, and quantizes these homotopies, which therefore have to be smooth.
 
-This file refines `HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`, which smooths a
-continuous homotopy `a t` of invertible symbols between smooth endpoints, to the equivariant
-setting: if every `a t` is equivariant, the smooth elliptic homotopy can be chosen equivariant as
-well, still with the same endpoints, joint smoothness in `(t, x, ξ)` at nonzero frequencies and
-closeness to `a` after a time change
-(`HomogeneousSymbol.exists_contDiffOn_isElliptic_equivariant_homotopy`).
+This file refines
+{name (full := TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy)}`HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`,
+which smooths a continuous homotopy $`a(t)` of invertible symbols between smooth endpoints, to the
+equivariant setting: if every $`a(t)` is equivariant, the smooth elliptic homotopy can be chosen
+equivariant as well, still with the same endpoints, joint smoothness in $`(t, x, \xi)` at nonzero
+frequencies and closeness to $`a` after a time change
+({forward (full := TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_equivariant_homotopy)}`HomogeneousSymbol.exists_contDiffOn_isElliptic_equivariant_homotopy`).
 
 ## The argument
 
-Smooth first, then average. The smooth homotopy `b t` given by the non-equivariant theorem is
-averaged over the normalized Haar measure `μ` of `G`,
+Smooth first, then average. The smooth homotopy $`b(t)` given by the non-equivariant theorem is
+averaged over the normalized Haar measure $`\mu` of $`G`,
 
-`b' t (x, ξ) = ∫ σW g ∘ b t (ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹ dμ(g)`,
+$`b'(t)(x, \xi) = \int \sigma_W(g) \circ b(t)(\rho(g^{-1})(x), \kappa(g^{-1})(\xi)) \circ \sigma_V(g^{-1}) \, d\mu(g)`,
 
-which is equivariant since `μ` is left-invariant. Time is treated as one more position variable,
-so that `HomogeneousSymbol.integral` of the family of conjugates of `(t, x, ξ) ↦ b t (x, ξ)` gives
-joint smoothness in `(t, x, ξ)`. Its hypothesis, joint continuity of all jets of the conjugates in
-`g`, holds because the conjugate is a jointly smooth function of `(t, x, ξ)` and of the operators
-`ρ g⁻¹`, `κ g⁻¹`, `σW g`, `σV g⁻¹` (`ContDiffOn.continuousOn_iteratedFDeriv_partial`).
+which is equivariant since $`\mu` is left-invariant. Time is treated as one more position variable,
+so that {name (full := TauCeti.HomogeneousSymbol.integral)}`HomogeneousSymbol.integral` of the
+family of conjugates of $`(t, x, \xi) \mapsto b t (x, \xi)` gives joint smoothness in
+$`(t, x, \xi)`. Its hypothesis, joint continuity of all jets of the conjugates in $`g`, holds
+because the conjugate is a jointly smooth function of $`(t, x, \xi)` and of the operators
+$`\rho g^{-1}`, $`\kappa g^{-1}`, $`\sigma_W(g)`, $`\sigma_V(g^{-1})`
+({name}`ContDiffOn.continuousOn_iteratedFDeriv_partial`).
 
-Averaging fixes equivariant symbols, so the endpoints are kept. For invertibility and closeness
-the precision given to the smoothing step is `η / (2K)`, where `K ≥ 1` bounds
-`‖σW g‖ * ‖σV g⁻¹‖` over the compact group, and `η` is the least value over the orbit of the
-minimum of `δ` and of a margin of invertibility of the homotopy (the least margin of
-invertibility of `a s (x, u)` over `s ∈ [0, 1]` and unit frequencies `u`). Both minima depend
-continuously on the point by compactness, and `η` is invariant. Since `a s` is equivariant, the
-distance from `b' t` to `a (σ t)` at a unit frequency is at most `K` times the largest distance
-from `b t` to `a (σ t)` over the orbit, hence at most `η / 2`.
+Averaging fixes equivariant symbols, so the endpoints are kept. For invertibility and closeness the
+precision given to the smoothing step is $`\eta / (2K)`, where $`K \ge 1` bounds
+$`\|\sigma_W(g)\| \cdot \|\sigma_V(g^{-1})\|` over the compact group, and $`\eta` is the least value
+over the orbit of the minimum of $`\delta` and of a margin of invertibility of the homotopy (the
+least margin of invertibility of $`a(s)(x, u)` over $`s \in [0, 1]` and unit frequencies $`u`). Both
+minima depend continuously on the point by compactness, and $`\eta` is invariant. Since $`a(s)` is
+equivariant, the distance from $`b'(t)` to $`a(\sigma(t))` at a unit frequency is at most $`K` times
+the largest distance from $`b(t)` to $`a(\sigma(t))` over the orbit, hence at most $`\eta / 2`.
 
 ## Main declaration
 
-* `TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_equivariant_homotopy`: a continuous
-  homotopy through invertible equivariant maps between two smooth homogeneous symbols can be
-  approximated, after a time change fixing the ends, by a jointly smooth homotopy of equivariant
+* {forward}`TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_equivariant_homotopy`: a
+  continuous homotopy through invertible equivariant maps between two smooth homogeneous symbols can
+  be approximated, after a time change fixing the ends, by a jointly smooth homotopy of equivariant
   elliptic homogeneous symbols with the same endpoints.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §§5–6, for averaging over a compact group and equivariant symbol homotopies.
 -/
 
@@ -89,8 +97,8 @@ variable {ρ : ContRepresentation ℝ G X} {κ : ContRepresentation ℝ G E}
   {σV : ContRepresentation ℂ G V}
   {σW : ContRepresentation ℂ G W}
 
-/-- The conjugate `σW g ∘ A (ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹` of a map `A` that is equivariant at
-`(ρ g⁻¹ x, κ g⁻¹ ξ)` is `A (x, ξ)`. -/
+/-- The conjugate {lean}`σW g ∘ A (ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹` of a map {lean}`A` that is
+equivariant at {lean}`(ρ g⁻¹ x, κ g⁻¹ ξ)` is {lean}`A (x, ξ)`. -/
 private theorem comp_comp_inv_eq_of_equivariant {A : X × E → V →L[ℂ] W} {g : G} {x : X} {ξ : E}
     (h : A (ρ g (ρ g⁻¹ x), κ g (κ g⁻¹ ξ)) ∘L σV g = σW g ∘L A (ρ g⁻¹ x, κ g⁻¹ ξ)) :
     σW g ∘L A (ρ g⁻¹ x, κ g⁻¹ ξ) ∘L σV g⁻¹ = A (x, ξ) := by
@@ -121,16 +129,19 @@ section Conjugates
 variable [TopologicalSpace G] [IsTopologicalGroup G] {ρ : ContRepresentation ℝ G X}
   {κ : ContRepresentation ℝ G E} {σV : ContRepresentation ℂ G V} {σW : ContRepresentation ℂ G W}
 
-/-- The composition `(T, A, S) ↦ T ∘ A ∘ S` of complex-linear maps is smooth over `ℝ`. -/
+/-- The composition $`(T, A, S) \mapsto T \circ A \circ S` of complex-linear maps is smooth over
+$`\mathbb{R}`. -/
 private theorem contDiff_comp_comp :
     ContDiff ℝ ∞ fun p : (W →L[ℂ] W) × (V →L[ℂ] W) × (V →L[ℂ] V) ↦ p.1 ∘L p.2.1 ∘L p.2.2 :=
   (by fun_prop : ContDiff ℂ ∞ fun p : (W →L[ℂ] W) × (V →L[ℂ] W) × (V →L[ℂ] V) ↦
     p.1 ∘L p.2.1 ∘L p.2.2).restrict_scalars ℝ
 
-/-- The conjugates `σW g ∘ b t (ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹` of a family of homogeneous symbols
-that is jointly smooth in `(t, x, ξ)` at nonzero frequencies, as homogeneous symbols with positions
-`(t, x)`. Their jets are jointly continuous in `g` and the position-frequency variables at nonzero
-frequencies, and each of their values is continuous in `g`. -/
+/-- The conjugates
+$`\sigma_W(g) \circ b(t)(\rho(g^{-1})(x), \kappa(g^{-1})(\xi)) \circ \sigma_V(g^{-1})` of a family
+of homogeneous symbols that is jointly smooth in $`(t, x, \xi)` at nonzero frequencies, as
+homogeneous symbols with positions $`(t, x)`. Their jets are jointly continuous in $`g` and the
+position-frequency variables at nonzero frequencies, and each of their values is continuous in $`g`.
+-/
 private theorem exists_conjugates (hρ : Continuous ρ) (hκ : Continuous κ)
     (hκ_norm : ∀ g ξ, ‖κ g ξ‖ = ‖ξ‖) (hσV : Continuous σV) (hσW : Continuous σW)
     (b : ℝ → HomogeneousSymbol X E V W m)
@@ -197,9 +208,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [Measurabl
   {σW : ContRepresentation ℂ G W}
 
 /-- The average over the normalized Haar measure of a smooth family of homogeneous symbols. If
-`(t, x, ξ) ↦ b t (x, ξ)` is jointly smooth at nonzero frequencies, so is the family of averages
-`b' t (x, ξ) = ∫ σW g ∘ b t (ρ g⁻¹ x, κ g⁻¹ ξ) ∘ σV g⁻¹ dμ(g)`, the integrand is integrable, and
-every `b' t` is equivariant, by left invariance of `μ`. -/
+$`(t, x, \xi) \mapsto b t (x, \xi)` is jointly smooth at nonzero frequencies, so is the family of
+averages
+$`b'(t)(x, \xi) = \int \sigma_W(g) \circ b(t)(\rho(g^{-1})(x), \kappa(g^{-1})(\xi)) \circ \sigma_V(g^{-1}) \, d\mu(g)`,
+the integrand is integrable, and every $`b'(t)` is equivariant, by left invariance of $`\mu`. -/
 private theorem exists_average [CompleteSpace W] (hρ : Continuous ρ) (hκ : Continuous κ)
     (hκ_norm : ∀ g ξ, ‖κ g ξ‖ = ‖ξ‖) (hσV : Continuous σV) (hσW : Continuous σW)
     (b : ℝ → HomogeneousSymbol X E V W m)
@@ -250,9 +262,10 @@ private theorem eq_of_coefficient_eq_average [CompleteSpace W] {b' e : Homogeneo
     comp_comp_inv_eq_of_equivariant (he g _ _)
   simp [hb', hg]
 
-/-- At a point `(x, ξ)`, the average `b'` of `b` is within `K * C` of `A (x, ξ)` if `A` is
-equivariant along the orbit of `(x, ξ)`, `b` is within `C` of `A` on that orbit, and `K` bounds
-`‖σW g‖ * ‖σV g⁻¹‖`. -/
+/-- At a point $`(x, \xi)`, the average {lean}`b'` of {lean}`b` is within $`K \cdot C` of
+{lean}`A (x, ξ)` if {lean}`A` is equivariant along the orbit of $`(x, \xi)`, {lean}`b` is within
+{lean}`C` of {lean}`A` on that orbit, and {lean}`K` bounds
+$`\|\sigma_W(g)\| \cdot \|\sigma_V(g^{-1})\|`. -/
 private theorem dist_le_of_coefficient_eq_average [CompleteSpace W] {K : ℝ}
     (hK : ∀ g, ‖σW g‖ * ‖σV g⁻¹‖ ≤ K) {b b' : HomogeneousSymbol X E V W m}
     {A : X × E → V →L[ℂ] W} {x : X} {ξ : E} {C : ℝ}
@@ -282,9 +295,9 @@ end Average
 section Margin
 
 omit [NormedSpace ℝ X] in
-/-- A margin of invertibility of a continuous family `a s`, `s ∈ [0, 1]`, of invertible maps on
+/-- A margin of invertibility of a continuous family $`a(s)`, $`s \in [0, 1]`, of invertible maps on
 the unit sphere, depending continuously on the position and positive: the least margin of
-invertibility of `a s (x, u)` over `s` and unit frequencies `u`. -/
+invertibility of $`a(s)(x, u)` over $`s` and unit frequencies $`u`. -/
 private theorem exists_margin [FiniteDimensional ℝ E] [CompleteSpace V]
     {a : ℝ → X × E → V →L[ℂ] W}
     (ha : ContinuousOn (uncurry a) (Icc 0 1 ×ˢ {q : X × E | ‖q.2‖ = 1}))
@@ -321,8 +334,9 @@ section Orbit
 variable [TopologicalSpace G] [CompactSpace G] {ρ : ContRepresentation ℝ G X}
   {κ : ContRepresentation ℝ G E}
 
-/-- The least value over orbits of a continuous positive function `f`: a continuous positive
-function below `f` that is invariant under `(t, x, ξ) ↦ (t, ρ g x, κ g ξ)`. -/
+/-- The least value over orbits of a continuous positive function {lean}`f`: a continuous positive
+function below {lean}`f` that is invariant under $`(t, x, \xi) \mapsto (t, \rho g x, \kappa g \xi)`.
+-/
 private theorem exists_invariant_le (hρ : Continuous ρ) (hκ : Continuous κ)
     {f : ℝ × X × E → ℝ} (hf : Continuous f) (hf_pos : ∀ p, 0 < f p) :
     ∃ f' : ℝ × X × E → ℝ, Continuous f' ∧ (∀ p, 0 < f' p) ∧
@@ -350,19 +364,22 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   {ρ : ContRepresentation ℝ G X} {κ : ContRepresentation ℝ G E} {σV : ContRepresentation ℂ G V}
   {σW : ContRepresentation ℂ G W}
 
-/-- **Smoothing an equivariant homotopy of elliptic symbols.** Let a compact group `G` act, by
-representations continuous in the operator norm, through linear maps `ρ g` on positions,
-norm-preserving linear maps `κ g` on frequencies and linear maps `σV g`, `σW g` on the
-coefficient spaces. Let `a t`, `t ∈ [0, 1]`, be maps that depend continuously on `(t, x, ξ)`, are
-invertible and equivariant on the unit sphere of frequencies,
-`a t (ρ g x, κ g ξ) ∘ σV g = σW g ∘ a t (x, ξ)`, and join two homogeneous symbols `a₀` and `a₁` of
-degree `m` there. Let `δ` be a continuous positive precision. Then there are a continuous time
-change `σ : ℝ → [0, 1]`, equal to `0` for `t ≤ 0` and to `1` for `1 ≤ t`, and equivariant
-elliptic homogeneous symbols `b t` of degree `m` for all `t`, with `b t = a₀` for `t ≤ 0` and
-`b t = a₁` for `1 ≤ t`, whose coefficient is jointly smooth in `(t, x, ξ)` at nonzero frequencies
-and is within `δ (t, x, ξ)` of `a (σ t) (x, ξ)` on the unit sphere.
+/-- *Smoothing an equivariant homotopy of elliptic symbols.* Let a compact group {lean}`G` act, by
+representations continuous in the operator norm, through linear maps $`\rho g` on positions,
+norm-preserving linear maps $`\kappa g` on frequencies and linear maps $`\sigma_V(g)`,
+$`\sigma_W(g)` on the coefficient spaces. Let $`a(t)`, $`t \in [0, 1]`, be maps that depend
+continuously on $`(t, x, \xi)`, are invertible and equivariant on the unit sphere of frequencies,
+$`a(t)(\rho(g)(x), \kappa(g)(\xi)) \circ \sigma_V(g) = \sigma_W(g) \circ a(t)(x, \xi)`, and join two
+homogeneous symbols {lean}`a₀` and {lean}`a₁` of degree {lean}`m` there. Let {lean}`δ` be a
+continuous positive precision. Then there are a continuous time change
+$`\sigma : \mathbb{R} \to [0, 1]`, equal to $`0` for $`t \le 0` and to $`1` for $`1 \le t`, and
+equivariant elliptic homogeneous symbols $`b(t)` of degree {lean}`m` for all $`t`, with $`b t = a_0`
+for $`t \le 0` and $`b t = a_1` for $`1 \le t`, whose coefficient is jointly smooth in
+$`(t, x, \xi)` at nonzero frequencies and is within $`\delta (t, x, \xi)` of $`a(\sigma(t))(x, \xi)`
+on the unit sphere.
 
-The endpoints `a₀` and `a₁` are equivariant, since `a 0` and `a 1` are; this is not assumed. -/
+The endpoints {lean}`a₀` and {lean}`a₁` are equivariant, since {lean}`a 0` and {lean}`a 1` are; this
+is not assumed. -/
 theorem exists_contDiffOn_isElliptic_equivariant_homotopy [FiniteDimensional ℝ X]
     [FiniteDimensional ℝ E] [CompleteSpace V] [CompleteSpace W] (hρ : Continuous ρ)
     (hκ : Continuous κ) (hκ_norm : ∀ g ξ, ‖κ g ξ‖ = ‖ξ‖) (hσV : Continuous σV)

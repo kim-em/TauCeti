@@ -11,79 +11,91 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.BesselPo
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DensityTranspose.LocalRegularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.Lp
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudodifferential operators on the `H^{s,p}` scale of distributional sections
+# Pseudodifferential operators on the $`H^{s,p}` scale of distributional sections
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E`, `F` be smooth complex vector
-bundles over `M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m`. It acts on the distributional sections of `E`
-(`TauCeti.BundleDistribution`) through its density transpose,
-`T ↦ T ∘ Pᵗ` (`ContinuousLinearMap.extendBundleDistributionCLM`), extending its action on smooth
-sections (`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`).
-This file proves that this action loses `m` orders of local `H^{s,p}` regularity, and no more when
-`P` is elliptic, for every real `s` and `1 < p < ∞`:
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E`, $`F` be smooth
+complex vector bundles over $`M` with finite-dimensional model fibres, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`. It acts on
+the distributional sections of $`E` ({name}`TauCeti.BundleDistribution`) through its density
+transpose, $`T \mapsto T \circ P^t` ({name}`ContinuousLinearMap.extendBundleDistributionCLM`),
+extending its action on smooth sections
+({name}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`).
+This file proves that this action loses $`m` orders of local $`H^{s,p}` regularity, and no more when
+$`P` is elliptic, for every real $`s` and $`1 < p < \infty`:
 
-* `IsLocallyMemSobolevAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM` (in the
-  namespace `TauCeti.BundleTest`): if a distributional section `u` of `E` is `H^{s,p}` near `x`,
-  then `P u` is `H^{s - m,p}` near `x`;
-* `TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_of_extendBundleDistributionCLM`
-  (**local elliptic regularity**): if `P` is elliptic and `P u` is `H^{s - m,p}` near `x`, then `u`
-  is `H^{s,p}` near `x`;
-* `TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_extendBundleDistributionCLM_iff`: the
-  two together.
+* {forward (full := TauCeti.BundleTest.IsLocallyMemSobolevAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM)}`IsLocallyMemSobolevAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
+  (in the namespace {name}`TauCeti.BundleTest`): if a distributional section $`u` of $`E` is
+  $`H^{s,p}` near $`x`, then $`P(u)` is $`H^{s - m,p}` near $`x`;
+* {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_of_extendBundleDistributionCLM`
+  (*local elliptic regularity*): if $`P` is elliptic and $`P(u)` is $`H^{s - m,p}` near $`x`, then
+  $`u` is $`H^{s,p}` near $`x`;
+* {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_extendBundleDistributionCLM_iff`:
+  the two together.
 
-The corresponding statements for the transpose action `T ↦ T ∘ P` on functionals on the bundle
-tests of `F` are `TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM` and
-`TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_sectionPseudodifferentialDualCLM_iff`.
+The corresponding statements for the transpose action $`T \mapsto T \circ P` on functionals on the
+bundle tests of $`F` are
+{name}`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM` and
+{name}`TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_sectionPseudodifferentialDualCLM_iff`.
 They transfer to the action on distributional sections because, for any invariant notion of local
-regularity such as being `H^{s,p}` near a point, `P u` behaves like the transpose of a functional
-with the regularity of `u` by a classical pseudodifferential operator `Q : Γ(F) → Γ(E)` of order
-`m`, elliptic when `P` is (`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`,
-with `Q` a formal adjoint of `P`; packaged as
-`TauCeti.BundleTest.IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM` and
-`TauCeti.IsSectionClassicalElliptic.isLocallyAt_of_extendBundleDistributionCLM`). The Besov and
-Hölder–Zygmund counterparts are in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Besov.BundleDistribution`.
+regularity such as being $`H^{s,p}` near a point, $`P(u)` behaves like the transpose of a functional
+with the regularity of $`u` by a classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(E)` of order $`m`, elliptic when $`P` is
+({name}`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`, with $`Q` a formal
+adjoint of $`P`; packaged as
+{name}`TauCeti.BundleTest.IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM` and
+{name}`TauCeti.IsSectionClassicalElliptic.isLocallyAt_of_extendBundleDistributionCLM`). The Besov
+and Hölder–Zygmund counterparts are in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Besov.BundleDistribution`.
 
 ## Compact manifolds
 
-On a compact manifold, read the `H^{s,p}` distributional sections of `E` and `F` through square
-chart partitions `A` and `B` of their dual-density bundles
-(`TauCeti.SquareChartPartition.besselPotentialSpace`): being `H^{s,p}` with respect to a partition
-is being `H^{s,p}` near every point. So the local statements give their global forms,
-`MemBesselPotential.extendBundleDistributionCLM_sectionPseudodifferentialCLM` and
-`memBesselPotential_extendBundleDistributionCLM_iff` (in the namespace
-`TauCeti.SquareChartPartition`), and `P` is a bounded operator `H^{s,p}(A) → H^{s - m,p}(B)`
-(`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialCLM`), by the closed graph
-theorem. This is the action of `P` itself, where
-`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM` is that of its
-transpose on functionals on the bundle tests of `F`.
+On a compact manifold, read the $`H^{s,p}` distributional sections of $`E` and $`F` through square
+chart partitions $`A` and $`B` of their dual-density bundles
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`): being $`H^{s,p}` with respect to a
+partition is being $`H^{s,p}` near every point. So the local statements give their global forms,
+{forward (full := TauCeti.SquareChartPartition.MemBesselPotential.extendBundleDistributionCLM_sectionPseudodifferentialCLM)}`MemBesselPotential.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
+and
+{forward (full := TauCeti.SquareChartPartition.memBesselPotential_extendBundleDistributionCLM_iff)}`memBesselPotential_extendBundleDistributionCLM_iff`
+(in the namespace {name}`TauCeti.SquareChartPartition`), and $`P` is a bounded operator
+$`H^{s,p}(A) \to H^{s - m,p}(B)`
+({forward}`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialCLM`), by the closed
+graph theorem. This is the action of $`P` itself, where
+{name}`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM` is that of its
+transpose on functionals on the bundle tests of $`F`.
 
-If `P` is elliptic, this operator is **Fredholm** for every real `s`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialCLM`). A
-parametrix `Q` of `P` acts on distributional sections, and `Q (P u) - u = (Q ∘ P - 1) u`
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp_sub`), where
-`Q ∘ P - 1` has negative order and so acts compactly on `H^{s,p}(A)` by the Rellich theorem; the
-same holds for `P ∘ Q - 1`, and Atkinson's criterion applies. The same identity gives the elliptic
-estimate `‖u‖_{H^{s,p}} ≤ C (‖P u‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})`
-(`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialCLM_add`). By elliptic regularity
-the kernel and the range do not depend on `s` nor on `p`
-(`TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialCLM`,
-`TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialCLM` and
-their `_of_exponent` forms), and the index does not depend on `s`, on `p`
-(`TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialCLM_eq`) nor on
-the partitions
-(`TauCeti.SquareChartPartition.index_besselPotentialSectionPseudodifferentialCLM_congr`).
+If $`P` is elliptic, this operator is *Fredholm* for every real $`s`
+({forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialCLM`).
+A parametrix $`Q` of $`P` acts on distributional sections, and $`Q(P(u)) - u = (Q \circ P - 1)(u)`
+({name}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp_sub`),
+where $`Q \circ P - 1` has negative order and so acts compactly on $`H^{s,p}(A)` by the Rellich
+theorem; the same holds for $`P \circ Q - 1`, and Atkinson's criterion applies. The same identity
+gives the elliptic estimate $`\|u\|_{H^{s,p}} \le C (\|P(u)\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialCLM_add)}`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialCLM_add`).
+By elliptic regularity the kernel and the range do not depend on $`s` nor on $`p`
+({forward}`TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialCLM`,
+{forward}`TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialCLM`
+and their forms
+{forward}`TauCeti.IsSectionClassicalElliptic.map_ker_besselPotentialSectionPseudodifferentialCLM_of_exponent`
+and
+{forward}`TauCeti.IsSectionClassicalElliptic.comap_range_besselPotentialSectionPseudodifferentialCLM_of_exponent`),
+and the index does not depend on $`s`, on $`p`
+({forward}`TauCeti.IsSectionClassicalElliptic.index_besselPotentialSectionPseudodifferentialCLM_eq`)
+nor on the partitions
+({forward}`TauCeti.SquareChartPartition.index_besselPotentialSectionPseudodifferentialCLM_congr`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles and their action on
   distributional sections).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
-  (3.1)–(3.8) (the `H^{s,p}` estimates and elliptic regularity).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
+  (3.1)–(3.8) (the $`H^{s,p}` estimates and elliptic regularity).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the Fredholm property from a two-sided parametrix, and the
   independence of the index from the Sobolev order).
 -/
@@ -115,10 +127,10 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
   {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Pseudodifferential operators lose their order on distributional sections.** Let
-`1 < p < ∞`. If a distributional section `u` of `E` is `H^{s,p}` near `x`, then its image `P u`
-under a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `H^{s - m,p}` near
-`x`. -/
+/-- *Pseudodifferential operators lose their order on distributional sections.* Let
+$`1 < p < \infty`. If a distributional section {lean}`u` of {lean}`E` is $`H^{s,p}` near {lean}`x`,
+then its image $`P(u)` under a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+of order {lean}`m` is $`H^{s - m,p}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
@@ -156,10 +168,11 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
   {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Local elliptic regularity of distributional sections.** On a σ-compact manifold of positive
-dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`,
-and let `1 < p < ∞`. If the image `P u` of a distributional section `u` of `E` is `H^{s - m,p}`
-near a point `x`, then `u` is `H^{s,p}` near `x`. -/
+/-- *Local elliptic regularity of distributional sections.* On a σ-compact manifold of positive
+dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator
+of order {lean}`m`, and let $`1 < p < \infty`. If the image $`P(u)` of a distributional section
+{lean}`u` of {lean}`E` is $`H^{s - m,p}` near a point {lean}`x`, then {lean}`u` is $`H^{s,p}` near
+{lean}`x`. -/
 theorem isLocallyMemSobolevAt_of_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -175,10 +188,11 @@ theorem isLocallyMemSobolevAt_of_extendBundleDistributionCLM
         (isLocallyMemSobolevAt_def.2 hT))
     (isLocallyMemSobolevAt_def.1 h)
 
-/-- **Elliptic operators lose exactly their order on distributional sections.** On a σ-compact
-manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential
-operator of order `m`, and let `1 < p < ∞`. A distributional section `u` of `E` is `H^{s,p}` near
-`x` exactly when `P u` is `H^{s - m,p}` near `x`. -/
+/-- *Elliptic operators lose exactly their order on distributional sections.* On a σ-compact
+manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m`, and let $`1 < p < \infty`. A distributional section
+{lean}`u` of {lean}`E` is $`H^{s,p}` near {lean}`x` exactly when $`P(u)` is $`H^{s - m,p}` near
+{lean}`x`. -/
 theorem isLocallyMemSobolevAt_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -224,11 +238,11 @@ section Mapping
 variable [SigmaCompactSpace M]
 
 variable {A} in
-/-- **`H^{s,p}` mapping of pseudodifferential operators on distributional sections.** Let `A` and
-`B` be square chart partitions of the dual-density bundles of `E` and `F`, and let `1 < p < ∞`. If a
-distributional section `u` of `E` is `H^{s,p}` with respect to `A`, then its image `P u` under a
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `H^{s - m,p}` with respect
-to `B`. -/
+/-- *$`H^{s,p}` mapping of pseudodifferential operators on distributional sections.* Let {lean}`A`
+and {lean}`B` be square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`, and
+let $`1 < p < \infty`. If a distributional section {lean}`u` of {lean}`E` is $`H^{s,p}` with respect
+to {lean}`A`, then its image $`P(u)` under a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is $`H^{s - m,p}` with respect to {lean}`B`. -/
 theorem MemBesselPotential.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E}
@@ -239,11 +253,12 @@ theorem MemBesselPotential.extendBundleDistributionCLM_sectionPseudodifferential
     ((A.memBesselPotential_iff_forall_isLocallyMemSobolevAt hp hp_top).1 hu
       x).extendBundleDistributionCLM_sectionPseudodifferentialCLM hP hp hp_top
 
-/-- **`H^{s,p}` elliptic regularity of distributional sections.** Let `A` and `B` be square chart
-partitions of the dual-density bundles of `E` and `F`, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m`, and let `1 < p < ∞`. The image `P u` of a
-distributional section `u` of `E` is `H^{s - m,p}` with respect to `B` exactly when `u` is `H^{s,p}`
-with respect to `A`. -/
+/-- *$`H^{s,p}` elliptic regularity of distributional sections.* Let {lean}`A` and {lean}`B` be
+square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`1 < p < \infty`. The image $`P(u)` of a distributional section {lean}`u` of
+{lean}`E` is $`H^{s - m,p}` with respect to {lean}`B` exactly when {lean}`u` is $`H^{s,p}` with
+respect to {lean}`A`. -/
 theorem memBesselPotential_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -256,8 +271,8 @@ theorem memBesselPotential_extendBundleDistributionCLM_iff
 
 variable (s p)
 
-/-- The image under `P` of an element of the Bessel-potential space `H^{s,p}` of `A`, as an
-element of the Bessel-potential space `H^{s - m,p}` of `B`, as a linear map. -/
+/-- The image under {lean}`P` of an element of the Bessel-potential space $`H^{s,p}` of {lean}`A`,
+as an element of the Bessel-potential space $`H^{s - m,p}` of {lean}`B`, as a linear map. -/
 private def besselPotentialSectionPseudodifferentialLinearMap
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -278,12 +293,13 @@ private theorem besselPotentialToDistribution_besselPotentialSectionPseudodiffer
         (A.besselPotentialToDistribution s p u) := by
   simp [besselPotentialSectionPseudodifferentialLinearMap]
 
-/-- **A pseudodifferential operator between Bessel-potential spaces of distributional sections.**
-For square chart partitions `A` and `B` of the dual-density bundles of `E` and `F`, a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` and `1 < p < ∞`, the action of `P` on
-distributional sections is a bounded operator from the Bessel-potential space `H^{s,p}` of `A` to
-the Bessel-potential space `H^{s - m,p}` of `B`, for every real `s`: the element it assigns to `u`
-represents the image under `P` of the distributional section represented by `u`. -/
+/-- *A pseudodifferential operator between Bessel-potential spaces of distributional sections.* For
+square chart partitions {lean}`A` and {lean}`B` of the dual-density bundles of {lean}`E` and
+{lean}`F`, a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`
+and $`1 < p < \infty`, the action of {lean}`P` on distributional sections is a bounded operator from
+the Bessel-potential space $`H^{s,p}` of {lean}`A` to the Bessel-potential space $`H^{s - m,p}` of
+{lean}`B`, for every real {lean}`s`: the element it assigns to $`u` represents the image under
+{lean}`P` of the distributional section represented by $`u`. -/
 def besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -302,8 +318,8 @@ def besselPotentialSectionPseudodifferentialCLM
 
 variable {s p}
 
-/-- The element of `H^{s - m,p}` of `B` obtained from `u` represents the image under `P` of the
-distributional section represented by `u`. -/
+/-- The element of $`H^{s - m,p}` of {lean}`B` obtained from {lean}`u` represents the image under
+{lean}`P` of the distributional section represented by {lean}`u`. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -315,8 +331,8 @@ theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialCL
   besselPotentialToDistribution_besselPotentialSectionPseudodifferentialLinearMap A B s p hP hp
     hp_top u
 
-/-- The operator sends the tuple of localizations of `u` with respect to `A` to the tuple of
-localizations of `P u` with respect to `B`. -/
+/-- The operator sends the tuple of localizations of {lean}`u` with respect to {lean}`A` to the
+tuple of localizations of $`P(u)` with respect to {lean}`B`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialCLM_ofMemBesselPotential
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -328,7 +344,7 @@ theorem besselPotentialSectionPseudodifferentialCLM_ofMemBesselPotential
   B.besselPotentialToDistribution_injective (by simp)
 
 /-- The action of a pseudodifferential operator on distributional sections commutes with the
-inclusions `H^{s,p} ⊆ H^{r,p}`. -/
+inclusions $`H^{s,p} \subseteq H^{r,p}`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialInclusion
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -340,7 +356,7 @@ theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialInclusion
   B.besselPotentialToDistribution_injective (by simp)
 
 /-- The action of a pseudodifferential operator on distributional sections commutes with the
-inclusions `H^{s,p} ⊆ H^{s,q}`, for `1 < q ≤ p < ∞`. -/
+inclusions $`H^{s,p} \subseteq H^{s,q}`, for $`1 < q \le p < \infty`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialExponentInclusion
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hq : 1 < q)
@@ -351,11 +367,11 @@ theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialExponentInclu
         (A.besselPotentialSectionPseudodifferentialCLM B s p hP (hq.trans_le hqp) hp_top u) :=
   B.besselPotentialToDistribution_injective (by simp)
 
-/-- **The parametrix identity on the `H^{s,p}` scale of distributional sections.** Let
-`P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` be classical pseudodifferential operators of orders `m` and
-`m'`. For `u` in the Bessel-potential space `H^{s,p}` of `A`, the element `Q (P u) - u`, read in
-`H^{s,p}(A)`, represents the image under `Q ∘ P - 1` of the distributional section represented by
-`u`. -/
+/-- *The parametrix identity on the $`H^{s,p}` scale of distributional sections.* Let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential
+operators of orders {lean}`m` and {lean}`m'`. For {lean}`u` in the Bessel-potential space $`H^{s,p}`
+of {lean}`A`, the element $`Q(P(u)) - u`, read in $`H^{s,p}(A)`, represents the image under
+$`Q \circ P - 1` of the distributional section represented by {lean}`u`. -/
 theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialCLM_comp_sub
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     {m' r : ℝ} (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -370,10 +386,10 @@ theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialCL
   simpa using extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp_sub hP hQ hR
     (A.besselPotentialToDistribution s p u)
 
-/-- **Operators of negative order are compact on distributional sections.** Let `1 < p < ∞` and
-let `R : Γ(E) → Γ(E)` be a classical pseudodifferential operator of negative order. A bounded
-operator on `H^{s,p}(A)` which acts on the represented distributional sections as `R` is
-compact. -/
+/-- *Operators of negative order are compact on distributional sections.* Let $`1 < p < \infty` and
+let $`R : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of negative order. A
+bounded operator on $`H^{s,p}(A)` which acts on the represented distributional sections as {lean}`R`
+is compact. -/
 theorem isCompactOperator_of_besselPotentialToDistribution_eq_extendBundleDistributionCLM
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} {r : ℝ}
     (hR : R ∈ sectionClassicalPseudodifferentialOperators r) (hr : r < 0) (hp : 1 < p)
@@ -398,8 +414,8 @@ variable {ι' κ' : Type*} [Fintype ι'] [Fintype κ']
     (fun x ↦ F x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
 
 /-- The action of a pseudodifferential operator on distributional sections commutes with the
-identifications `TauCeti.SquareChartPartition.besselPotentialSpaceCongr` of the `H^{s,p}` spaces
-of two partitions. -/
+identifications {name}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr` of the $`H^{s,p}`
+spaces of two partitions. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialSpaceCongr
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -410,11 +426,11 @@ theorem besselPotentialSectionPseudodifferentialCLM_besselPotentialSpaceCongr
         (A.besselPotentialSectionPseudodifferentialCLM B s p hP hp hp_top u) :=
   B'.besselPotentialToDistribution_injective (by simp)
 
-/-- **The index does not depend on the partitions.** Let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` and `1 < p < ∞`. Its actions
-`H^{s,p}(A) → H^{s - m,p}(B)` and `H^{s,p}(A') → H^{s - m,p}(B')` on distributional sections, for
-two pairs of square chart partitions of the dual-density bundles of `E` and `F`, have the same
-index. -/
+/-- *The index does not depend on the partitions.* Let $`P : \Gamma(E) \to \Gamma(F)` be a classical
+pseudodifferential operator of order {lean}`m` and $`1 < p < \infty`. Its actions
+$`H^{s,p}(A) \to H^{s - m,p}(B)` and $`H^{s,p}(A') \to H^{s - m,p}(B')` on distributional sections,
+for two pairs of square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`,
+have the same index. -/
 theorem index_besselPotentialSectionPseudodifferentialCLM_congr
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :
@@ -434,7 +450,7 @@ end Mapping
 
 end TauCeti.SquareChartPartition
 
-/-! ### Elliptic operators on the `H^{s,p}` scale of distributional sections -/
+/-! ### Elliptic operators on the $`H^{s,p}` scale of distributional sections -/
 
 namespace TauCeti.IsSectionClassicalElliptic
 
@@ -463,11 +479,12 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
     (fun x ↦ F x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Elliptic operators are Fredholm on the `H^{s,p}` spaces of distributional sections.** On a
-compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m`, let `A` and `B` be square chart partitions of the
-dual-density bundles of `E` and `F`, and let `1 < p < ∞`. For every real `s`, the action of `P` on
-distributional sections is a Fredholm operator from `H^{s,p}(A)` to `H^{s - m,p}(B)`. -/
+/-- *Elliptic operators are Fredholm on the $`H^{s,p}` spaces of distributional sections.* On a
+compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m`, let {lean}`A` and {lean}`B` be square chart
+partitions of the dual-density bundles of {lean}`E` and {lean}`F`, and let $`1 < p < \infty`. For
+every real {lean}`s`, the action of {lean}`P` on distributional sections is a Fredholm operator from
+$`H^{s,p}(A)` to $`H^{s - m,p}(B)`. -/
 theorem isFredholm_besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ) :
@@ -493,11 +510,13 @@ theorem isFredholm_besselPotentialSectionPseudodifferentialCLM
       B.besselPotentialToDistribution_besselPotentialSectionPseudodifferentialCLM_comp_sub A hQ
         hP (hN 1).1 hp hp_top (by linarith) u
 
-/-- **The elliptic estimate on the `H^{s,p}` scale of distributional sections.** On a compact
-manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential
-operator of order `m`, let `A` and `B` be square chart partitions of the dual-density bundles of
-`E` and `F`, let `1 < p < ∞` and `r ≤ s`. There is a constant `C` with
-`‖u‖_{H^{s,p}} ≤ C (‖P u‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})` for every `u ∈ H^{s,p}(A)`. -/
+/-- *The elliptic estimate on the $`H^{s,p}` scale of distributional sections.* On a compact
+manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m`, let {lean}`A` and {lean}`B` be square chart
+partitions of the dual-density bundles of {lean}`E` and {lean}`F`, let $`1 < p < \infty` and
+$`r \le s`. There is a constant $`C` with
+$`\|u\|_{H^{s,p}} \le C (\|P(u)\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})` for every $`u \in H^{s,p}(A)`.
+-/
 theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialCLM_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {r s : ℝ} (hrs : r ≤ s) :
@@ -530,10 +549,11 @@ theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialCLM_add
   · exact (S.le_opNorm _).trans (by gcongr; exact le_max_left _ _)
   · exact (K.le_opNorm _).trans (by gcongr; exact le_max_right _ _)
 
-/-- **Elliptic regularity of distributional sections on the `H^{s,p}` scale.** On a compact
-manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential
-operator of order `m`, let `1 < p < ∞` and `s ≤ u`. If the image under `P` of `x ∈ H^{s,p}(A)` lies
-in `H^{u - m,p}(B) ⊆ H^{s - m,p}(B)`, then `x` lies in `H^{u,p}(A) ⊆ H^{s,p}(A)`. -/
+/-- *Elliptic regularity of distributional sections on the $`H^{s,p}` scale.* On a compact manifold
+of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m`, let $`1 < p < \infty` and $`s \le u`. If the image
+under {lean}`P` of $`x \in H^{s,p}(A)` lies in $`H^{u - m,p}(B) \subseteq H^{s - m,p}(B)`, then
+{lean}`x` lies in $`H^{u,p}(A) \subseteq H^{s,p}(A)`. -/
 theorem exists_besselPotentialInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u)
@@ -549,11 +569,11 @@ theorem exists_besselPotentialInclusion_eq_of_besselPotentialSectionPseudodiffer
       (hy ▸ B.memBesselPotential_besselPotentialToDistribution y)
   exact ⟨A.ofMemBesselPotential hx, A.besselPotentialToDistribution_injective (by simp)⟩
 
-/-- **The kernel of an elliptic operator on distributional sections does not depend on the order.**
-On a compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m`, let `1 < p < ∞` and `s ≤ u`. The inclusion
-`H^{u,p}(A) ⊆ H^{s,p}(A)` maps the kernel of `P : H^{u,p}(A) → H^{u - m,p}(B)` onto the kernel of
-`P : H^{s,p}(A) → H^{s - m,p}(B)`. -/
+/-- *The kernel of an elliptic operator on distributional sections does not depend on the order.* On
+a compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of order {lean}`m`, let $`1 < p < \infty` and $`s \le u`. The
+inclusion $`H^{u,p}(A) \subseteq H^{s,p}(A)` maps the kernel of $`P : H^{u,p}(A) \to H^{u - m,p}(B)`
+onto the kernel of $`P : H^{s,p}(A) \to H^{s - m,p}(B)`. -/
 theorem map_ker_besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u) :
@@ -567,10 +587,11 @@ theorem map_ker_besselPotentialSectionPseudodifferentialCLM
     fun _ _ h ↦ exists_besselPotentialInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq
       A B hP hPe hp hp_top hsu h
 
-/-- **Solvability on distributional sections does not depend on the order.** On a compact manifold
-of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator
-of order `m`, let `1 < p < ∞` and `s ≤ u`. An element `y` of `H^{u - m,p}(B)` is `P x` for some
-`x ∈ H^{u,p}(A)` exactly when it is `P x` for some `x ∈ H^{s,p}(A)`. -/
+/-- *Solvability on distributional sections does not depend on the order.* On a compact manifold of
+positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m`, let $`1 < p < \infty` and $`s \le u`. An element $`y` of
+$`H^{u - m,p}(B)` is $`P(x)` for some $`x \in H^{u,p}(A)` exactly when it is $`P(x)` for some
+$`x \in H^{s,p}(A)`. -/
 theorem comap_range_besselPotentialSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s u : ℝ} (hsu : s ≤ u) :
@@ -599,10 +620,11 @@ private theorem index_besselPotentialSectionPseudodifferentialCLM_eq_of_le
     fun _ _ h ↦ exists_besselPotentialInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq
       A B hP hPe hp hp_top hsu h
 
-/-- **Elliptic regularity of distributional sections across exponents.** On a compact manifold of
-positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m` and let `1 < q ≤ p < ∞`. If the image under `P` of `x ∈ H^{s,q}(A)` lies in
-`H^{s - m,p}(B) ⊆ H^{s - m,q}(B)`, then `x` lies in `H^{s,p}(A) ⊆ H^{s,q}(A)`. -/
+/-- *Elliptic regularity of distributional sections across exponents.* On a compact manifold of
+positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m` and let $`1 < q \le p < \infty`. If the image under {lean}`P` of
+$`x \in H^{s,q}(A)` lies in $`H^{s - m,p}(B) \subseteq H^{s - m,q}(B)`, then {lean}`x` lies in
+$`H^{s,p}(A) \subseteq H^{s,q}(A)`. -/
 theorem exists_besselPotentialExponentInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) {s : ℝ}
@@ -619,11 +641,11 @@ theorem exists_besselPotentialExponentInclusion_eq_of_besselPotentialSectionPseu
       hp_top).1 (hy ▸ B.memBesselPotential_besselPotentialToDistribution y)
   exact ⟨A.ofMemBesselPotential hx, A.besselPotentialToDistribution_injective (by simp)⟩
 
-/-- **The kernel of an elliptic operator on distributional sections does not depend on the
-exponent.** On a compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m` and let `1 < q ≤ p < ∞`. The inclusion
-`H^{s,p}(A) ⊆ H^{s,q}(A)` maps the kernel of `P : H^{s,p}(A) → H^{s - m,p}(B)` onto the kernel of
-`P : H^{s,q}(A) → H^{s - m,q}(B)`. -/
+/-- *The kernel of an elliptic operator on distributional sections does not depend on the exponent.*
+On a compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of order {lean}`m` and let $`1 < q \le p < \infty`. The
+inclusion $`H^{s,p}(A) \subseteq H^{s,q}(A)` maps the kernel of $`P : H^{s,p}(A) \to H^{s - m,p}(B)`
+onto the kernel of $`P : H^{s,q}(A) \to H^{s - m,q}(B)`. -/
 theorem map_ker_besselPotentialSectionPseudodifferentialCLM_of_exponent
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) (s : ℝ) :
@@ -639,10 +661,11 @@ theorem map_ker_besselPotentialSectionPseudodifferentialCLM_of_exponent
       exists_besselPotentialExponentInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq A
         B hP hPe hq hp_top hqp h
 
-/-- **Solvability on distributional sections does not depend on the exponent.** On a compact
-manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential
-operator of order `m` and let `1 < q ≤ p < ∞`. An element `y` of `H^{s - m,p}(B)` is `P x` for some
-`x ∈ H^{s,p}(A)` exactly when it is `P x` for some `x ∈ H^{s,q}(A)`. -/
+/-- *Solvability on distributional sections does not depend on the exponent.* On a compact manifold
+of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m` and let $`1 < q \le p < \infty`. An element $`y` of
+$`H^{s - m,p}(B)` is $`P(x)` for some $`x \in H^{s,p}(A)` exactly when it is $`P(x)` for some
+$`x \in H^{s,q}(A)`. -/
 theorem comap_range_besselPotentialSectionPseudodifferentialCLM_of_exponent
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) (s : ℝ) :
@@ -677,11 +700,11 @@ private theorem index_besselPotentialSectionPseudodifferentialCLM_eq_of_exponent
       exists_besselPotentialExponentInclusion_eq_of_besselPotentialSectionPseudodifferentialCLM_eq A
         B hP hPe hq hp_top hqp h
 
-/-- **The index of an elliptic operator on distributional sections does not depend on the order
-nor on the exponent.** On a compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m`. For all real `s`, `u` and all
-`1 < p, q < ∞`, its actions `H^{s,p}(A) → H^{s - m,p}(B)` and `H^{u,q}(A) → H^{u - m,q}(B)` on
-distributional sections have the same index. -/
+/-- *The index of an elliptic operator on distributional sections does not depend on the order nor
+on the exponent.* On a compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be
+an elliptic classical pseudodifferential operator of order {lean}`m`. For all real {lean}`s`,
+{lean}`u` and all $`1 < p, q < \infty`, its actions $`H^{s,p}(A) \to H^{s - m,p}(B)` and
+$`H^{u,q}(A) \to H^{u - m,q}(B)` on distributional sections have the same index. -/
 theorem index_besselPotentialSectionPseudodifferentialCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hq : 1 < q) (hq_top : q ≠ (∞ : ℝ≥0∞)) (s u : ℝ) :

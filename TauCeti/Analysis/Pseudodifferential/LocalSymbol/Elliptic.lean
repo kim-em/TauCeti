@@ -11,62 +11,75 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Elliptic
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic classical symbols on an open set
 
-For an open set `U ⊆ ℝⁿ` of positions, a homogeneous symbol `a` on `U`
-(`TauCeti.LocalHomogeneousSymbol`) is *elliptic* when its value `a (x, ξ)` is invertible at every
-position `x ∈ U` and every nonzero frequency `ξ`; a classical symbol on `U`
-(`TauCeti.LocalClassicalSymbol`) is elliptic when its principal symbol is. This is the ellipticity
-of a classical pseudodifferential operator read in a chart of a manifold, and the pointwise inverse
-of its principal symbol is the leading term of a local parametrix. Nothing is asked of positions
-outside `U`, so the restriction to `U` of a symbol on `ℝⁿ` can be elliptic on `U` without being
-elliptic on `ℝⁿ`.
+For an open set $`U \subseteq \mathbb{R}^n` of positions, a homogeneous symbol $`a` on $`U`
+({name}`TauCeti.LocalHomogeneousSymbol`) is _elliptic_ when its value $`a (x, \xi)` is invertible at
+every position $`x \in U` and every nonzero frequency $`\xi`; a classical symbol on $`U`
+({name}`TauCeti.LocalClassicalSymbol`) is elliptic when its principal symbol is. This is the
+ellipticity of a classical pseudodifferential operator read in a chart of a manifold, and the
+pointwise inverse of its principal symbol is the leading term of a local parametrix. Nothing is
+asked of positions outside $`U`, so the restriction to $`U` of a symbol on $`\mathbb{R}^n` can be
+elliptic on $`U` without being elliptic on $`\mathbb{R}^n`.
 
-* `TauCeti.LocalHomogeneousSymbol.IsElliptic` and `TauCeti.LocalClassicalSymbol.IsElliptic`:
-  ellipticity on `U`; it passes to smaller open sets (`IsElliptic.restrict`) and to pointwise
-  compositions (`IsElliptic.comp`), the restriction of a
-  classical symbol on `ℝⁿ` to `U` is elliptic exactly when its principal symbol is invertible over
-  `U` (`TauCeti.ClassicalSymbol.isElliptic_restrict_iff`), and over `U = ℝⁿ` it is the
-  ellipticity of `TauCeti.ClassicalSymbol`.
-* `TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient`: invertibility of a
-  homogeneous symbol on `ℝⁿ` at every nonzero frequency is an open condition on the position. For
-  a family of homogeneous symbols whose coefficients are jointly continuous in a parameter, it is
-  an open condition on the parameter and the position together
-  (`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn`).
-* `TauCeti.LocalClassicalSymbol.isElliptic_add_iff`: ellipticity does not see terms of order
-  `m - 1`.
-* `TauCeti.LocalHomogeneousSymbol.inverse`: for an elliptic `a` of degree `m` on `U` with a
-  complete source space, the homogeneous symbol `(x, ξ) ↦ a (x, ξ)⁻¹` of degree `-m` on `U`. It is
-  the unique left or right inverse of `a` over `U` (`eq_inverse_of_comp_eq_id_left`,
-  `eq_inverse_of_comp_eq_id_right`), and it commutes with restriction to smaller open sets and with
-  the restriction of homogeneous symbols on `ℝⁿ`.
-* `TauCeti.LocalClassicalSymbol.existsUnique_inversePrincipalSymbol`: the principal symbol of an
-  elliptic classical symbol on `U` has a unique two-sided inverse over `U` at nonzero frequencies
-  that is a homogeneous symbol of degree `-m` on `U`.
-* `TauCeti.LocalClassicalSymbol.IsElliptic.finrank_eq`: in positive dimension, ellipticity on a
-  nonempty open set forces the two fibres to have the same dimension.
-* `TauCeti.LocalClassicalSymbol.IsElliptic.exists_isInvertible_and_norm_inverse_le`: on every
-  compact set `K ⊆ U` the full symbol `a(x, ξ)` is invertible at large frequencies, with
-  `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`, so a symbol on `ℝⁿ` that agrees with `a` on `K` is elliptic there in
-  the sense of `TauCeti.Symbol.IsEllipticOn`
-  (`TauCeti.LocalClassicalSymbol.IsElliptic.exists_isEllipticOn`).
-* `TauCeti.LocalClassicalSymbol.IsElliptic.exists_eventually_comp_eq_id`: a symbol on `ℝⁿ` that
-  agrees with `a` near a position `x ∈ U` has an inverse symbol of order `-m` at large frequencies
-  near `x`. A cut-off extension of `a` is elliptic only where the cutoff is `1`, so this is the
-  form in which the elliptic regularity of an operator read in a chart is proved
-  (`TauCeti.LocalClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`).
-* `TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isElliptic_restrict`,
-  `TauCeti.ClassicalSymbol.exists_comp_eq_id_of_isElliptic_restrict`: if the restriction of a
-  classical symbol on `ℝⁿ` to `U` is elliptic, the symbol is elliptic at large frequencies over
-  each compact `K ⊆ U` and has an inverse symbol of order `-m` there near `K`.
+* {forward}`TauCeti.LocalHomogeneousSymbol.IsElliptic` and
+  {forward}`TauCeti.LocalClassicalSymbol.IsElliptic`: ellipticity on $`U`; it passes to smaller open
+  sets ({forward (full := TauCeti.LocalHomogeneousSymbol.IsElliptic.restrict)}`IsElliptic.restrict`,
+  {forward (full := TauCeti.LocalClassicalSymbol.IsElliptic.restrict)}`IsElliptic.restrict`) and to
+  pointwise compositions
+  ({forward (full := TauCeti.LocalHomogeneousSymbol.IsElliptic.comp)}`IsElliptic.comp`,
+  {forward (full := TauCeti.LocalClassicalSymbol.IsElliptic.comp)}`IsElliptic.comp`), the
+  restriction of a classical symbol on $`\mathbb{R}^n` to $`U` is elliptic exactly when its
+  principal symbol is invertible over $`U`
+  ({forward}`TauCeti.ClassicalSymbol.isElliptic_restrict_iff`), and over $`U = \mathbb{R}^n` it is
+  the ellipticity of {name}`TauCeti.ClassicalSymbol`.
+* {forward}`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient`: invertibility of
+  a homogeneous symbol on $`\mathbb{R}^n` at every nonzero frequency is an open condition on the
+  position. For a family of homogeneous symbols whose coefficients are jointly continuous in a
+  parameter, it is an open condition on the parameter and the position together
+  ({forward}`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn`).
+* {forward}`TauCeti.LocalClassicalSymbol.isElliptic_add_iff`: ellipticity does not see terms of
+  order $`m - 1`.
+* {forward}`TauCeti.LocalHomogeneousSymbol.inverse`: for an elliptic $`a` of degree $`m` on $`U`
+  with a complete source space, the homogeneous symbol $`(x, \xi) \mapsto a (x, \xi)^{-1}` of degree
+  $`-m` on $`U`. It is the unique left or right inverse of $`a` over $`U`
+  ({forward (full := TauCeti.LocalHomogeneousSymbol.eq_inverse_of_comp_eq_id_left)}`eq_inverse_of_comp_eq_id_left`,
+  {forward (full := TauCeti.LocalHomogeneousSymbol.eq_inverse_of_comp_eq_id_right)}`eq_inverse_of_comp_eq_id_right`),
+  and it commutes with restriction to smaller open sets and with the restriction of homogeneous
+  symbols on $`\mathbb{R}^n`.
+* {forward}`TauCeti.LocalClassicalSymbol.existsUnique_inversePrincipalSymbol`: the principal symbol
+  of an elliptic classical symbol on $`U` has a unique two-sided inverse over $`U` at nonzero
+  frequencies that is a homogeneous symbol of degree $`-m` on $`U`.
+* {forward}`TauCeti.LocalClassicalSymbol.IsElliptic.finrank_eq`: in positive dimension, ellipticity
+  on a nonempty open set forces the two fibres to have the same dimension.
+* {forward}`TauCeti.LocalClassicalSymbol.IsElliptic.exists_isInvertible_and_norm_inverse_le`: on
+  every compact set $`K \subseteq U` the full symbol $`a(x, \xi)` is invertible at large
+  frequencies, with $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`, so a symbol on
+  $`\mathbb{R}^n` that agrees with $`a` on $`K` is elliptic there in the sense of
+  {name}`TauCeti.Symbol.IsEllipticOn`
+  ({forward}`TauCeti.LocalClassicalSymbol.IsElliptic.exists_isEllipticOn`).
+* {forward}`TauCeti.LocalClassicalSymbol.IsElliptic.exists_eventually_comp_eq_id`: a symbol on
+  $`\mathbb{R}^n` that agrees with $`a` near a position $`x \in U` has an inverse symbol of order
+  $`-m` at large frequencies near $`x`. A cut-off extension of $`a` is elliptic only where the
+  cutoff is $`1`, so this is the form in which the elliptic regularity of an operator read in a
+  chart is proved
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.ProperSupport.EllipticRegularity")}`TauCeti.LocalClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`).
+* {forward}`TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isElliptic_restrict`,
+  {forward}`TauCeti.ClassicalSymbol.exists_comp_eq_id_of_isElliptic_restrict`: if the restriction of
+  a classical symbol on $`\mathbb{R}^n` to $`U` is elliptic, the symbol is elliptic at large
+  frequencies over each compact $`K \subseteq U` and has an inverse symbol of order $`-m` there near
+  $`K`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.6).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -85,12 +98,12 @@ namespace LocalHomogeneousSymbol
 variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-! ### Elliptic homogeneous symbols on `U` -/
+/-! ### Elliptic homogeneous symbols on $`U` -/
 
 section IsElliptic
 
-/-- A homogeneous symbol on `U` is *elliptic* if its value at every position of `U` and every
-nonzero frequency is an invertible continuous linear map. -/
+/-- A homogeneous symbol on {lean}`U` is _elliptic_ if its value at every position of {lean}`U` and
+every nonzero frequency is an invertible continuous linear map. -/
 def IsElliptic (a : LocalHomogeneousSymbol U V W m) : Prop :=
   ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → (a.coefficient (x, ξ)).IsInvertible
 
@@ -111,14 +124,14 @@ theorem isElliptic_smul_iff {c : ℂ} (hc : c ≠ 0) {a : LocalHomogeneousSymbol
   simp only [isElliptic_iff, coefficient_smul, Pi.smul_apply,
     ContinuousLinearMap.isInvertible_smul_iff hc]
 
-/-- An elliptic homogeneous symbol on `U` restricts to an elliptic homogeneous symbol on every
+/-- An elliptic homogeneous symbol on {lean}`U` restricts to an elliptic homogeneous symbol on every
 smaller open set. -/
 theorem IsElliptic.restrict {a : LocalHomogeneousSymbol U V W m} (ha : a.IsElliptic)
     (h : U' ≤ U) : (restrict h a).IsElliptic := fun x hx ξ hξ => by
   rw [coefficient_restrict_of_mem h a hx]
   exact ha x (h hx) ξ hξ
 
-/-- The pointwise composition of elliptic homogeneous symbols on `U` is elliptic. -/
+/-- The pointwise composition of elliptic homogeneous symbols on {lean}`U` is elliptic. -/
 theorem IsElliptic.comp {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] {m' : ℝ}
     {b : LocalHomogeneousSymbol U W Y m'} {a : LocalHomogeneousSymbol U V W m} (hb : b.IsElliptic)
     (ha : a.IsElliptic) : (b.comp a).IsElliptic := fun x hx ξ hξ => by
@@ -135,7 +148,7 @@ theorem IsElliptic.nonempty_continuousLinearEquiv [Nontrivial (CoordinateSpace n
   obtain ⟨e, -⟩ := ha x hx ξ hξ
   exact ⟨e⟩
 
-/-- **Ellipticity forces equal ranks.** Over a nontrivial frequency space, the fibres of a
+/-- *Ellipticity forces equal ranks.* Over a nontrivial frequency space, the fibres of a
 homogeneous symbol that is elliptic on a nonempty open set have the same dimension. Both
 hypotheses are needed: every symbol is elliptic on the empty set, and over the zero frequency
 space every symbol is elliptic. -/
@@ -147,14 +160,14 @@ theorem IsElliptic.finrank_eq [Nontrivial (CoordinateSpace n)]
 
 end IsElliptic
 
-/-! ### The inverse of an elliptic homogeneous symbol on `U` -/
+/-! ### The inverse of an elliptic homogeneous symbol on $`U` -/
 
 section Inverse
 
 variable [CompleteSpace V] (a : LocalHomogeneousSymbol U V W m) (ha : a.IsElliptic)
 
-/-- The inverse `(x, ξ) ↦ a (x, ξ)⁻¹` of an elliptic homogeneous symbol `a` of degree `m` on `U`,
-a homogeneous symbol of degree `-m` on `U`. -/
+/-- The inverse $`(x, \xi) \mapsto a (x, \xi)^{-1}` of an elliptic homogeneous symbol {lean}`a` of
+degree {lean}`m` on {lean}`U`, a homogeneous symbol of degree $`-m` on {lean}`U`. -/
 def inverse (a : LocalHomogeneousSymbol U V W m) (ha : a.IsElliptic) :
     LocalHomogeneousSymbol U W V (-m) where
   coefficient p := (a.coefficient p).inverse
@@ -170,32 +183,32 @@ theorem coefficient_inverse (p : CoordinateSpace n × CoordinateSpace n) :
     (a.inverse ha).coefficient p = (a.coefficient p).inverse :=
   (rfl)
 
-/-- At a position of `U` and a nonzero frequency, the inverse is a left inverse. -/
+/-- At a position of {lean}`U` and a nonzero frequency, the inverse is a left inverse. -/
 theorem coefficient_inverse_comp_coefficient {x : CoordinateSpace n} (hx : x ∈ U)
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     (a.inverse ha).coefficient (x, ξ) ∘L a.coefficient (x, ξ) = ContinuousLinearMap.id ℂ V :=
   (ha x hx ξ hξ).inverse_comp_self
 
-/-- At a position of `U` and a nonzero frequency, the inverse is a right inverse. -/
+/-- At a position of {lean}`U` and a nonzero frequency, the inverse is a right inverse. -/
 theorem coefficient_comp_coefficient_inverse {x : CoordinateSpace n} (hx : x ∈ U)
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     a.coefficient (x, ξ) ∘L (a.inverse ha).coefficient (x, ξ) = ContinuousLinearMap.id ℂ W :=
   (ha x hx ξ hξ).self_comp_inverse
 
-/-- The inverse of an elliptic homogeneous symbol on `U` is elliptic. -/
+/-- The inverse of an elliptic homogeneous symbol on {lean}`U` is elliptic. -/
 theorem isElliptic_inverse : (a.inverse ha).IsElliptic :=
   fun x hx ξ hξ => (ha x hx ξ hξ).inverse
 
-/-- A homogeneous symbol of degree `-m` on `U` that is a left inverse of `a` at every position of
-`U` and every nonzero frequency is the inverse of `a`. -/
+/-- A homogeneous symbol of degree $`-m` on {lean}`U` that is a left inverse of {lean}`a` at every
+position of {lean}`U` and every nonzero frequency is the inverse of {lean}`a`. -/
 theorem eq_inverse_of_comp_eq_id_left {b : LocalHomogeneousSymbol U W V (-m)}
     (h : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 →
       b.coefficient (x, ξ) ∘L a.coefficient (x, ξ) = ContinuousLinearMap.id ℂ V) :
     b = a.inverse ha :=
   ext_of_mem fun x hx ξ hξ => (ha x hx ξ hξ).eq_inverse_of_comp_eq_id_left (h x hx ξ hξ)
 
-/-- A homogeneous symbol of degree `-m` on `U` that is a right inverse of `a` at every position of
-`U` and every nonzero frequency is the inverse of `a`. -/
+/-- A homogeneous symbol of degree $`-m` on {lean}`U` that is a right inverse of {lean}`a` at every
+position of {lean}`U` and every nonzero frequency is the inverse of {lean}`a`. -/
 theorem eq_inverse_of_comp_eq_id_right {b : LocalHomogeneousSymbol U W V (-m)}
     (h : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 →
       a.coefficient (x, ξ) ∘L b.coefficient (x, ξ) = ContinuousLinearMap.id ℂ W) :
@@ -222,25 +235,26 @@ namespace HomogeneousSymbol
 variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- The restriction of a homogeneous symbol on `ℝⁿ` to `U` is elliptic exactly when the symbol is
-invertible at every position of `U` and every nonzero frequency. -/
+/-- The restriction of a homogeneous symbol on $`\mathbb{R}^n` to {lean}`U` is elliptic exactly when
+the symbol is invertible at every position of {lean}`U` and every nonzero frequency. -/
 theorem isElliptic_restrict_iff
     {a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m} :
     (restrict U a).IsElliptic ↔ ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → (a.coefficient (x, ξ)).IsInvertible := by
   refine forall₂_congr fun x hx => ?_
   simp only [coefficient_restrict_of_mem a hx]
 
-/-- The restriction of an elliptic homogeneous symbol on `ℝⁿ` to an open set is elliptic. -/
+/-- The restriction of an elliptic homogeneous symbol on $`\mathbb{R}^n` to an open set is elliptic.
+-/
 theorem IsElliptic.restrict {a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m}
     (ha : a.IsElliptic) : (restrict U a).IsElliptic :=
   isElliptic_restrict_iff.2 fun x _ ξ hξ => isElliptic_iff.1 ha x ξ hξ
 
-/-- **Invertibility is an open condition in the parameter and the position.** Let `y ↦ a y` be a
-family of homogeneous symbols on `ℝⁿ`, indexed by a topological space `Y`, whose coefficient
-`(y, x, ξ) ↦ (a y)(x, ξ)` is jointly continuous at nonzero frequencies. If `a y₀` is invertible at
-the position `x` at every nonzero frequency, then `a y` is invertible at the position `x'` at every
-nonzero frequency for all `(y, x')` near `(y₀, x)`: by homogeneity it suffices to look at the
-compact unit sphere of frequencies. -/
+/-- *Invertibility is an open condition in the parameter and the position.* Let $`y \mapsto a y` be
+a family of homogeneous symbols on $`\mathbb{R}^n`, indexed by a topological space {lean}`Y`, whose
+coefficient $`(y, x, \xi) \mapsto (a y)(x, \xi)` is jointly continuous at nonzero frequencies. If
+{lean}`a y₀` is invertible at the position {lean}`x` at every nonzero frequency, then $`a y` is
+invertible at the position $`x'` at every nonzero frequency for all $`(y, x')` near $`(y_0, x)`: by
+homogeneity it suffices to look at the compact unit sphere of frequencies. -/
 theorem eventually_forall_isInvertible_coefficient_of_continuousOn [CompleteSpace V]
     {Y : Type*} [TopologicalSpace Y]
     {a : Y → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m}
@@ -272,10 +286,11 @@ theorem eventually_forall_isInvertible_coefficient_of_continuousOn [CompleteSpac
     (Complex.ofReal_ne_zero.2 (Real.rpow_pos_of_pos hn m).ne')]
   exact hq _ (by simp [norm_smul, hn.ne'])
 
-/-- **Invertibility is an open condition in the position.** If a homogeneous symbol on `ℝⁿ` is
-invertible at a position `x` at every nonzero frequency, then so it is at every position near `x`.
-This is `TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn` for
-the constant family. -/
+/-- *Invertibility is an open condition in the position.* If a homogeneous symbol on $`\mathbb{R}^n`
+is invertible at a position {lean}`x` at every nonzero frequency, then so it is at every position
+near {lean}`x`. This is
+{name}`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn` for the
+constant family. -/
 theorem eventually_forall_isInvertible_coefficient [CompleteSpace V]
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) {x : CoordinateSpace n}
     (ha : ∀ ξ, ξ ≠ 0 → (a.coefficient (x, ξ)).IsInvertible) :
@@ -284,7 +299,8 @@ theorem eventually_forall_isInvertible_coefficient [CompleteSpace V]
     (eventually_forall_isInvertible_coefficient_of_continuousOn (a := fun _ : Unit ↦ a)
       (a.continuousOn_coefficient.comp continuousOn_snd fun _ hp ↦ hp.2) ha) :)
 
-/-- The inverse commutes with the restriction of homogeneous symbols on `ℝⁿ` to an open set. -/
+/-- The inverse commutes with the restriction of homogeneous symbols on $`\mathbb{R}^n` to an open
+set. -/
 theorem restrict_inverse [CompleteSpace V]
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (ha : a.IsElliptic) :
     restrict U (a.inverse ha) = (restrict U a).inverse ha.restrict :=
@@ -297,27 +313,27 @@ namespace LocalClassicalSymbol
 variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-! ### Elliptic classical symbols on `U` -/
+/-! ### Elliptic classical symbols on $`U` -/
 
-/-- A classical symbol on `U` is *elliptic* if its principal symbol is: its value at every position
-of `U` and every nonzero frequency is an invertible continuous linear map. -/
+/-- A classical symbol on {lean}`U` is _elliptic_ if its principal symbol is: its value at every
+position of {lean}`U` and every nonzero frequency is an invertible continuous linear map. -/
 def IsElliptic (a : LocalClassicalSymbol U V W m) : Prop :=
   a.principal.IsElliptic
 
-/-- Ellipticity of a classical symbol on `U` is ellipticity of its principal symbol, whose
-pointwise inverse is then `TauCeti.LocalHomogeneousSymbol.inverse`. -/
+/-- Ellipticity of a classical symbol on {lean}`U` is ellipticity of its principal symbol, whose
+pointwise inverse is then {name}`TauCeti.LocalHomogeneousSymbol.inverse`. -/
 theorem isElliptic_def {a : LocalClassicalSymbol U V W m} :
     a.IsElliptic ↔ a.principal.IsElliptic :=
   Iff.rfl
 
-/-- A classical symbol on `U` is elliptic when its principal symbol is invertible at every position
-of `U` and every nonzero frequency. -/
+/-- A classical symbol on {lean}`U` is elliptic when its principal symbol is invertible at every
+position of {lean}`U` and every nonzero frequency. -/
 theorem isElliptic_iff {a : LocalClassicalSymbol U V W m} :
     a.IsElliptic ↔ ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → (a.principal.coefficient (x, ξ)).IsInvertible :=
   Iff.rfl
 
-/-- The classical symbol `χ(ξ) a(x, ξ)` of a single homogeneous term on `U` is elliptic exactly
-when the term is. -/
+/-- The classical symbol $`\chi(\xi) a(x, \xi)` of a single homogeneous term on {lean}`U` is
+elliptic exactly when the term is. -/
 @[simp]
 theorem isElliptic_ofHomogeneous_iff (χ : FrequencyCutoff (CoordinateSpace n))
     {a : LocalHomogeneousSymbol U V W m} : (ofHomogeneous χ a).IsElliptic ↔ a.IsElliptic := by
@@ -330,37 +346,38 @@ theorem isElliptic_smul_iff {c : ℂ} (hc : c ≠ 0) {a : LocalClassicalSymbol U
   rw [isElliptic_def, principal_smul, LocalHomogeneousSymbol.isElliptic_smul_iff hc,
     isElliptic_def]
 
-/-- The pointwise composition of elliptic classical symbols on `U` is elliptic. -/
+/-- The pointwise composition of elliptic classical symbols on {lean}`U` is elliptic. -/
 theorem IsElliptic.comp {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] {m' : ℝ}
     {b : LocalClassicalSymbol U W Y m'} {a : LocalClassicalSymbol U V W m} (hb : b.IsElliptic)
     (ha : a.IsElliptic) : (b.comp a).IsElliptic := by
   rw [isElliptic_def, principal_comp]
   exact LocalHomogeneousSymbol.IsElliptic.comp hb ha
 
-/-- Adding a classical symbol with vanishing principal symbol, that is, of order `m - 1` on `U`
-(`TauCeti.LocalClassicalSymbol.principal_eq_zero_iff`), does not change ellipticity. -/
+/-- Adding a classical symbol with vanishing principal symbol, that is, of order $`m - 1` on
+{lean}`U` ({name}`TauCeti.LocalClassicalSymbol.principal_eq_zero_iff`), does not change ellipticity.
+-/
 theorem isElliptic_add_iff {a b : LocalClassicalSymbol U V W m} (hb : b.principal = 0) :
     (a + b).IsElliptic ↔ a.IsElliptic := by
   rw [isElliptic_def, principal_add, hb, add_zero, isElliptic_def]
 
-/-- An elliptic classical symbol on `U` restricts to an elliptic classical symbol on every smaller
-open set. -/
+/-- An elliptic classical symbol on {lean}`U` restricts to an elliptic classical symbol on every
+smaller open set. -/
 theorem IsElliptic.restrict {a : LocalClassicalSymbol U V W m} (ha : a.IsElliptic) (h : U' ≤ U) :
     (restrict h a).IsElliptic := by
   rw [isElliptic_def, principal_restrict]
   exact LocalHomogeneousSymbol.IsElliptic.restrict ha h
 
-/-- **Ellipticity forces equal ranks.** Over a nontrivial frequency space, the fibres of a
+/-- *Ellipticity forces equal ranks.* Over a nontrivial frequency space, the fibres of a
 classical symbol that is elliptic on a nonempty open set have the same dimension. -/
 theorem IsElliptic.finrank_eq [Nontrivial (CoordinateSpace n)] {a : LocalClassicalSymbol U V W m}
     (ha : a.IsElliptic) (hU : (U : Set (CoordinateSpace n)).Nonempty) :
     Module.finrank ℂ V = Module.finrank ℂ W :=
   LocalHomogeneousSymbol.IsElliptic.finrank_eq ha hU
 
-/-- **The inverse principal symbol.** The principal symbol `a_m` of an elliptic classical symbol of
-order `m` on `U` has a unique two-sided inverse at every position of `U` and every nonzero
-frequency that is a homogeneous symbol of degree `-m` on `U`, namely
-`TauCeti.LocalHomogeneousSymbol.inverse`. -/
+/-- *The inverse principal symbol.* The principal symbol $`a_m` of an elliptic classical symbol of
+order {lean}`m` on {lean}`U` has a unique two-sided inverse at every position of {lean}`U` and every
+nonzero frequency that is a homogeneous symbol of degree $`-m` on {lean}`U`, namely
+{name}`TauCeti.LocalHomogeneousSymbol.inverse`. -/
 theorem existsUnique_inversePrincipalSymbol [CompleteSpace V] {a : LocalClassicalSymbol U V W m}
     (ha : a.IsElliptic) :
     ∃! b : LocalHomogeneousSymbol U W V (-m), ∀ x ∈ U, ∀ ξ, ξ ≠ 0 →
@@ -372,9 +389,10 @@ theorem existsUnique_inversePrincipalSymbol [CompleteSpace V] {a : LocalClassica
     fun _ hb => LocalHomogeneousSymbol.eq_inverse_of_comp_eq_id_left _ ha fun x hx ξ hξ =>
       (hb x hx ξ hξ).1⟩
 
-/-- **Invertibility of an elliptic symbol at large frequencies.** On every compact set `K ⊆ U` of
-positions, the full symbol `a(x, ξ)` of an elliptic classical symbol of order `m` on `U` is
-invertible at all frequencies of norm at least some radius `R`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. -/
+/-- *Invertibility of an elliptic symbol at large frequencies.* On every compact set
+$`K \subseteq U` of positions, the full symbol $`a(x, \xi)` of an elliptic classical symbol of order
+{lean}`m` on {lean}`U` is invertible at all frequencies of norm at least some radius $`R`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. -/
 theorem IsElliptic.exists_isInvertible_and_norm_inverse_le [CompleteSpace V]
     {a : LocalClassicalSymbol U V W m} (ha : a.IsElliptic) {K : Set (CoordinateSpace n)}
     (hKU : K ⊆ U) (hK : IsCompact K) :
@@ -397,10 +415,11 @@ theorem IsElliptic.exists_isInvertible_and_norm_inverse_le [CompleteSpace V]
   refine ⟨R, C, fun x hx ξ hξ ↦ ?_⟩
   simpa [LocalSymbol.coefficient_extend, hψK x hx] using h x hx ξ (Set.mem_univ ξ) hξ
 
-/-- **Ellipticity on compact sets of positions.** If a symbol `p` on `ℝⁿ` agrees with an elliptic
-classical symbol `a` on `U` at the positions of a compact set `K ⊆ U`, for instance a cut-off
-extension of `a` by a cutoff equal to `1` on `K`, then `p` is elliptic on `K` at the frequencies of
-norm at least some radius `R`, in the sense of `TauCeti.Symbol.IsEllipticOn`. -/
+/-- *Ellipticity on compact sets of positions.* If a symbol {lean}`p` on $`\mathbb{R}^n` agrees with
+an elliptic classical symbol {lean}`a` on {lean}`U` at the positions of a compact set
+$`K \subseteq U`, for instance a cut-off extension of {lean}`a` by a cutoff equal to $`1` on
+{lean}`K`, then {lean}`p` is elliptic on {lean}`K` at the frequencies of norm at least some radius
+$`R`, in the sense of {name}`TauCeti.Symbol.IsEllipticOn`. -/
 theorem IsElliptic.exists_isEllipticOn [CompleteSpace V] {a : LocalClassicalSymbol U V W m}
     (ha : a.IsElliptic) {K : Set (CoordinateSpace n)} (hKU : K ⊆ U) (hK : IsCompact K)
     {p : Symbol n V W m}
@@ -411,11 +430,11 @@ theorem IsElliptic.exists_isEllipticOn [CompleteSpace V] {a : LocalClassicalSymb
   rw [hpa x hq.1 ξ]
   exact hC x hq.1 ξ hq.2
 
-/-- **Local inverse symbols.** If a symbol `p` on `ℝⁿ` agrees near a position `x ∈ U` with an
-elliptic classical symbol `a` on `U`, then a symbol of order `-m` on `ℝⁿ` inverts `p` on both
-sides at all large frequencies and all positions near `x`. This inverts an operator on a manifold,
-read in a chart through a cut-off extension of its symbol, near the points where the cutoff is
-`1`. -/
+/-- *Local inverse symbols.* If a symbol {lean}`p` on $`\mathbb{R}^n` agrees near a position
+$`x \in U` with an elliptic classical symbol {lean}`a` on {lean}`U`, then a symbol of order $`-m` on
+$`\mathbb{R}^n` inverts {lean}`p` on both sides at all large frequencies and all positions near
+{lean}`x`. This inverts an operator on a manifold, read in a chart through a cut-off extension of
+its symbol, near the points where the cutoff is $`1`. -/
 theorem IsElliptic.exists_eventually_comp_eq_id [CompleteSpace V]
     {a : LocalClassicalSymbol U V W m} (ha : a.IsElliptic) {p : Symbol n V W m}
     {x : CoordinateSpace n} (hx : x ∈ U)
@@ -442,39 +461,42 @@ namespace ClassicalSymbol
 variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- The restriction of a classical symbol on `ℝⁿ` to `U` is elliptic exactly when its principal
-symbol is invertible at every position of `U` and every nonzero frequency. -/
+/-- The restriction of a classical symbol on $`\mathbb{R}^n` to {lean}`U` is elliptic exactly when
+its principal symbol is invertible at every position of {lean}`U` and every nonzero frequency. -/
 theorem isElliptic_restrict_iff {a : ClassicalSymbol n V W m} :
     (restrict U a).IsElliptic ↔
       ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → (a.principal.coefficient (x, ξ)).IsInvertible := by
   rw [LocalClassicalSymbol.isElliptic_def, principal_restrict,
     HomogeneousSymbol.isElliptic_restrict_iff]
 
-/-- The restriction of an elliptic classical symbol on `ℝⁿ` to an open set is elliptic. -/
+/-- The restriction of an elliptic classical symbol on $`\mathbb{R}^n` to an open set is elliptic.
+-/
 theorem IsElliptic.restrict {a : ClassicalSymbol n V W m} (ha : a.IsElliptic) :
     (restrict U a).IsElliptic :=
   isElliptic_restrict_iff.2 fun x _ ξ hξ => isElliptic_iff.1 ha x ξ hξ
 
-/-- Over `U = ℝⁿ`, ellipticity of classical symbols on an open set is ellipticity of classical
-symbols on `ℝⁿ`. -/
+/-- Over $`U = \mathbb{R}^n`, ellipticity of classical symbols on an open set is ellipticity of
+classical symbols on $`\mathbb{R}^n`. -/
 @[simp]
 theorem isElliptic_restrictTopEquiv_iff {a : ClassicalSymbol n V W m} :
     (restrictTopEquiv a).IsElliptic ↔ a.IsElliptic := by
   rw [← restrict_top, isElliptic_restrict_iff, isElliptic_iff]
   simp
 
-/-- **Ellipticity on compact sets of positions.** If the restriction of a classical symbol `a` on
-`ℝⁿ` to `U` is elliptic, then `a` is elliptic on every compact set `K ⊆ U` of positions at the
-frequencies of norm at least some radius `R`, in the sense of `TauCeti.Symbol.IsEllipticOn`. -/
+/-- *Ellipticity on compact sets of positions.* If the restriction of a classical symbol {lean}`a`
+on $`\mathbb{R}^n` to {lean}`U` is elliptic, then {lean}`a` is elliptic on every compact set
+$`K \subseteq U` of positions at the frequencies of norm at least some radius $`R`, in the sense of
+{name}`TauCeti.Symbol.IsEllipticOn`. -/
 theorem exists_isEllipticOn_of_isElliptic_restrict [CompleteSpace V] {a : ClassicalSymbol n V W m}
     (ha : (restrict U a).IsElliptic) {K : Set (CoordinateSpace n)} (hKU : K ⊆ U)
     (hK : IsCompact K) : ∃ R, a.toSymbol.IsEllipticOn {p | p.1 ∈ K ∧ R ≤ ‖p.2‖} :=
   ha.exists_isEllipticOn hKU hK fun _ hx _ ↦ by
     rw [toLocalSymbol_restrict, Symbol.coefficient_restrict_of_mem _ (hKU hx)]
 
-/-- **Local inverse symbols.** If the restriction of a classical symbol `a` on `ℝⁿ` to `U` is
-elliptic and `K ⊆ U` is compact, then a symbol of order `-m` on `ℝⁿ` inverts `a` on both sides at
-all large frequencies and all positions near `K`. -/
+/-- *Local inverse symbols.* If the restriction of a classical symbol {lean}`a` on $`\mathbb{R}^n`
+to {lean}`U` is elliptic and $`K \subseteq U` is compact, then a symbol of order $`-m` on
+$`\mathbb{R}^n` inverts {lean}`a` on both sides at all large frequencies and all positions near
+{lean}`K`. -/
 theorem exists_comp_eq_id_of_isElliptic_restrict [CompleteSpace V] {a : ClassicalSymbol n V W m}
     (ha : (restrict U a).IsElliptic) {K : Set (CoordinateSpace n)} (hKU : K ⊆ U)
     (hK : IsCompact K) :

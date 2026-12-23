@@ -12,23 +12,31 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A differential operator after a chart quantization
 
-Let `D` be a real differential operator of order at most `m` on a manifold `M` modelled on `ℝⁿ`,
-and `P` its complexification. Near the support of a cutoff `ψ` in a chart `e`, suppose `P` reads in
-the chart as the differential operator on `ℝⁿ` with symbol `p'`. For a symbol `c` vanishing outside
-the support of `ψ`, the function `Op(c) f` is supported there, so applying `P` after the chart
-quantization of `c` is exactly the chart quantization of the composition symbol `p' # c`
-(`TauCeti.Symbol.sharp`), with no remainder, since `Op(p' # c) = Op(p') Op(c)`.
+Let $`D` be a real differential operator of order at most $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n`, and $`P` its complexification. Near the support of a cutoff $`\psi` in a chart
+$`e`, suppose $`P` reads in the chart as the differential operator on $`\mathbb{R}^n` with symbol
+$`p'`. For a symbol $`c` vanishing outside the support of $`\psi`, the function
+$`\operatorname{Op}(c) f` is supported there, so applying $`P` after the chart quantization of $`c`
+is exactly the chart quantization of the composition symbol $`p' \# c`
+({name}`TauCeti.Symbol.sharp`), with no remainder, since
+$`\operatorname{Op}(p' \# c) = \operatorname{Op}(p') \operatorname{Op}(c)`.
 
 ## Main results
 
-* `TauCeti.complexifyLinearMap_complexCutoffPullback_quantizeSchwartzValue_eq_sharp`: in one chart,
-  `P ((θ · Op(c) f) ∘ e) = (θ · Op(p' # c) f) ∘ e`.
-* `TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization`: on the
-  Sobolev scale, `P ∘ ∑ᵢ θᵢ Op(cᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # cᵢ) φᵢ`, up to inclusions of Sobolev spaces.
+* {forward}`TauCeti.complexifyLinearMap_complexCutoffPullback_quantizeSchwartzValue_eq_sharp`: in
+  one chart,
+  $`P((\theta \cdot \operatorname{Op}(c) f) \circ e) = (\theta \cdot \operatorname{Op}(p' \# c) f) \circ e`.
+* {forward}`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization`:
+  on the Sobolev scale,
+  $`P \circ \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c_i) \varphi_i`,
+  up to inclusions of Sobolev spaces.
 -/
 
 public section
@@ -48,13 +56,15 @@ variable {m : ℕ} {κ : Type*}
 variable {D : differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ m}
 
-/-- **A differential operator after a chart quantization, in one chart.** Let `D` be a real
-differential operator of order at most `m` on `M`, `P` its complexification, `e` a chart, `ψ`, `θ`
-cutoffs in its target with `θ = 1` on the support of `ψ`, and `p'` the classical symbol of a
-differential operator of order at most `m` on `ℝⁿ` whose full symbol equals, near the support of
-`ψ`, that of the chart compression of `D` by `θ`. For a symbol `c` vanishing at the positions
-outside the support of `ψ` and a Schwartz function `f`, the pullback `g` through `θ` of `Op(c) f`
-satisfies `P g = (θ · Op(p' # c) f) ∘ e`, with the composition symbol `p' # c` and no remainder. -/
+/-- *A differential operator after a chart quantization, in one chart.* Let {lean}`D` be a real
+differential operator of order at most {lean}`m` on {lean}`M`, $`P` its complexification, {lean}`e`
+a chart, {lean}`ψ`, {lean}`θ` cutoffs in its target with $`\theta = 1` on the support of {lean}`ψ`,
+and $`p'` the classical symbol of a differential operator of order at most {lean}`m` on
+$`\mathbb{R}^n` whose full symbol equals, near the support of {lean}`ψ`, that of the chart
+compression of {lean}`D` by {lean}`θ`. For a symbol {lean}`c` vanishing at the positions outside the
+support of {lean}`ψ` and a Schwartz function {lean}`f`, the pullback $`g` through {lean}`θ` of
+$`\operatorname{Op}(c) f` satisfies $`P g = (\theta \cdot \operatorname{Op}(p' \# c) f) \circ e`,
+with the composition symbol $`p' \# c` and no remainder. -/
 theorem complexifyLinearMap_complexCutoffPullback_quantizeSchwartzValue_eq_sharp
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -110,14 +120,17 @@ variable {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (Coordina
   {b' : ι → κ → CoordinateSpace n → ℂ →L[ℂ] ℂ} (hb' : ∀ i, ∀ α ∈ s' i, ContDiff ℝ ∞ (b' i α))
   (hk' : ∀ i, ∀ α ∈ s' i, k' i α ≤ m)
 
-/-- **A differential operator after a chart quantization, on the Sobolev scale.** Let `φᵢ` be
-cutoffs in charts `eᵢ` whose readings on `M` add up to `1`, and `ψᵢ`, `θᵢ`, `p'ᵢ` as in
-`TauCeti.complexifyLinearMap_complexCutoffPullback_quantizeSchwartzValue_eq_sharp` in each chart.
-For symbols `cᵢ` of order `a` vanishing outside the supports of the `ψᵢ`, the extension of `P` to
-`H^s(M) → H^t(M)`, composed with the chart quantization `H^r(M) → H^{r - a}(M)` of the `cᵢ`
-through the `φᵢ` and `θᵢ`, is the chart quantization `H^r(M) → H^{r - (m + a)}(M)` of the
-compositions `p'ᵢ # cᵢ`, up to the inclusions of Sobolev spaces:
-`P ∘ ∑ᵢ θᵢ Op(cᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # cᵢ) φᵢ`. -/
+/-- *A differential operator after a chart quantization, on the Sobolev scale.* Let $`\varphi_i` be
+cutoffs in charts $`e_i` whose readings on {lean}`M` add up to $`1`, and $`\psi_i`, $`\theta_i`,
+$`p'_i` as in
+{name}`TauCeti.complexifyLinearMap_complexCutoffPullback_quantizeSchwartzValue_eq_sharp` in each
+chart. For symbols $`c_i` of order {lean}`a` vanishing outside the supports of the $`\psi_i`, the
+extension of $`P` to $`H^s(M) \to H^t(M)`, composed with the chart quantization
+$`H^r(M) \to H^{r - a}(M)` of the $`c_i` through the $`\varphi_i` and $`\theta_i`, is the chart
+quantization $`H^r(M) \to H^{r - (m + a)}(M)` of the compositions $`p'_i \# c_i`, up to the
+inclusions of Sobolev spaces:
+$`P \circ \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c_i) \varphi_i`.
+-/
 theorem chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)

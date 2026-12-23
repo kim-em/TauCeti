@@ -12,57 +12,61 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
 import TauCeti.Analysis.Pseudodifferential.SmoothKernel
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators gaining every Sobolev order have order `-∞`
+# Operators gaining every Sobolev order have order $`-\infty`
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, and read the Sobolev spaces `H^s(M)` through
-finitely many charts `eᵢ` and cutoffs `ψᵢ` whose readings on `M` add up to `1`
-(`TauCeti.chartReading`, `TauCeti.chartSobolevSpace`). An operator `P` on the smooth functions on
-`M` that gains every Sobolev order, in the sense that for every real `s` there is a constant `C`
-with
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, and read the Sobolev spaces $`H^s(M)`
+through finitely many charts $`e_i` and cutoffs $`\psi_i` whose readings on $`M` add up to $`1`
+({name}`TauCeti.chartReading`, {name}`TauCeti.chartSobolevSpace`). An operator $`P` on the smooth
+functions on $`M` that gains every Sobolev order, in the sense that for every real $`s` there is a
+constant $`C` with
 
-`‖P u‖_{H^s(M)} ≤ C ‖u‖_{H^{-s}(M)}`
+$`\|P u\|_{H^s(M)} \le C \|u\|_{H^{-s}(M)}`
 
-for every smooth `u`, is an operator of order `-∞`
-(`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le`). Conversely,
-an operator of order `-∞` is a classical pseudodifferential operator of order `-2s`, so it maps
-`H^{-s}(M)` to `H^s(M)` (`TauCeti.exists_norm_chartReading_apply_le`): on a compact manifold the
-operators of order `-∞` are exactly the operators gaining every Sobolev order
-(`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_norm_chartReading_le`).
+for every smooth $`u`, is an operator of order $`-\infty`
+({forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le`).
+Conversely, an operator of order $`-\infty` is a classical pseudodifferential operator of order
+$`-2s`, so it maps $`H^{-s}(M)` to $`H^s(M)` ({name}`TauCeti.exists_norm_chartReading_apply_le`): on
+a compact manifold the operators of order $`-\infty` are exactly the operators gaining every Sobolev
+order ({forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_norm_chartReading_le`).
 
 This is how an operator known only through its mapping properties is recognised as smoothing: for
 instance the difference between a spectral power of an elliptic operator and the quantization of an
-asymptotic expansion of its symbol, which gains arbitrarily many orders, has order `-∞`.
+asymptotic expansion of its symbol, which gains arbitrarily many orders, has order $`-\infty`.
 
 ## The argument
 
 On a compact manifold every operator is properly supported, so it suffices to show that for every
-chart `c` and cutoffs `φ`, `χ` in it the chart compression `u ↦ φ · P ((χ u) ∘ c) ∘ c⁻¹` is the
-quantization of a smoothing symbol
-(`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). Read as an operator on the
-Schwartz functions on `ℝⁿ`, the compression gains every order on the Bessel-potential scale: the
-reading in a chart is bounded by the chart readings of `M`
-(`TauCeti.exists_norm_chartReading_le`), and so is the pullback from a chart
-(`TauCeti.exists_norm_chartReading_complexCutoffPullback_le`). By the Euclidean theorem
-(`LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`) it is the integral operator of a
-smooth kernel `K`. Cutting `K` off by functions equal to `1` near the supports of `φ` and `χ`
-changes neither the compression nor its values, and gives a smooth compactly supported kernel,
-whose integral operator is the quantization of a smoothing symbol (`TauCeti.Symbol.ofKernel`).
+chart $`c` and cutoffs $`\varphi`, $`\chi` in it the chart compression
+$`u \mapsto \varphi \cdot P ((\chi u) \circ c) \circ c^{-1}` is the quantization of a smoothing
+symbol ({name}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). Read as an
+operator on the Schwartz functions on $`\mathbb{R}^n`, the compression gains every order on the
+Bessel-potential scale: the reading in a chart is bounded by the chart readings of $`M`
+({name}`TauCeti.exists_norm_chartReading_le`), and so is the pullback from a chart
+({name}`TauCeti.exists_norm_chartReading_complexCutoffPullback_le`). By the Euclidean theorem
+({name}`LinearMap.exists_contDiff_apply_eq_integral_of_forall_norm_le`) it is the integral operator
+of a smooth kernel $`K`. Cutting $`K` off by functions equal to $`1` near the supports of $`\varphi`
+and $`\chi` changes neither the compression nor its values, and gives a smooth compactly supported
+kernel, whose integral operator is the quantization of a smoothing symbol
+({name}`TauCeti.Symbol.ofKernel`).
 
 ## Main results
 
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le`: an operator
-  gaining every Sobolev order on a compact manifold has order `-∞`.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_norm_chartReading_le`: on a compact
-  manifold, the operators of order `-∞` are the operators gaining every Sobolev order.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le`: an
+  operator gaining every Sobolev order on a compact manifold has order $`-\infty`.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_norm_chartReading_le`: on a
+  compact manifold, the operators of order $`-\infty` are the operators gaining every Sobolev order.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators*, Princeton University Press, 1981, Chapter II, §2
-  (operators of order `-∞`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, §18.1
-  (operators of order `-∞` on a manifold).
+* M. E. Taylor, _Pseudodifferential Operators_, Princeton University Press, 1981, Chapter II, §2
+  (operators of order $`-\infty`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, §18.1
+  (operators of order $`-\infty` on a manifold).
 -/
 
 public section
@@ -81,8 +85,8 @@ variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
   (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
 
-/-- The chart compression `u ↦ φ · P ((χ u) ∘ c) ∘ c⁻¹` of `P`, as an operator on the Schwartz
-functions on `ℝⁿ`. -/
+/-- The chart compression $`u \mapsto \varphi \cdot P ((\chi u) \circ c) \circ c^{-1}` of {lean}`P`,
+as an operator on the Schwartz functions on $`\mathbb{R}^n`. -/
 private noncomputable def schwartzCompression :
     𝓢(CoordinateSpace n, ℂ) →ₗ[ℂ] 𝓢(CoordinateSpace n, ℂ) :=
   c.cutoffPushforwardSchwartz hc φ ∘ₗ P ∘ₗ c.complexCutoffPullback hc χ ∘ₗ
@@ -93,8 +97,8 @@ private theorem schwartzCompression_apply (u : 𝓢(CoordinateSpace n, ℂ)) (x 
       c.complexChartCompression hc φ χ P (ContMDiffMap.ofContDiff u (u.smooth ⊤)) x := by
   simp [schwartzCompression]
 
-/-- If `P` gains every Sobolev order on `M`, its chart compressions gain every order on the
-Bessel-potential scale of `ℝⁿ`. -/
+/-- If {lean}`P` gains every Sobolev order on {lean}`M`, its chart compressions gain every order on
+the Bessel-potential scale of $`\mathbb{R}^n`. -/
 private theorem exists_norm_schwartzCompression_le {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     {he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
@@ -124,7 +128,7 @@ private theorem exists_norm_schwartzCompression_le {ι : Type*} [Fintype ι]
         exact (hC₃ u).trans (by gcongr; exact le_abs_self _)
     _ = _ := by ring
 
-/-- If a chart compression of `P` is the integral operator of a smooth kernel, it is the
+/-- If a chart compression of {lean}`P` is the integral operator of a smooth kernel, it is the
 quantization of a smoothing symbol: cutting the kernel off near the supports of the two cutoffs
 changes neither the compression nor its values, and makes the kernel compactly supported. -/
 private theorem exists_isSmoothing_of_schwartzCompression_eq_integral
@@ -169,11 +173,11 @@ private theorem exists_isSmoothing_of_schwartzCompression_eq_integral
     SchwartzMap.smulLeftCLM_apply_apply hθt, Complex.real_smul, Complex.ofReal_mul]
   ring
 
-/-- **Operators gaining every Sobolev order have order `-∞`.** Let `M` be a compact manifold
-modelled on `ℝⁿ`, with finitely many charts `eᵢ` and cutoffs `ψᵢ` whose readings on `M` add up to
-`1`. If an operator `P` on the smooth functions on `M` satisfies, for every real `s`,
-`‖P u‖_{H^s(M)} ≤ C ‖u‖_{H^{-s}(M)}` in the chart readings for some constant `C`, then `P` is an
-operator of order `-∞`. -/
+/-- *Operators gaining every Sobolev order have order $`-\infty`.* Let {lean}`M` be a compact
+manifold modelled on $`\mathbb{R}^n`, with finitely many charts $`e_i` and cutoffs $`\psi_i` whose
+readings on {lean}`M` add up to $`1`. If an operator {lean}`P` on the smooth functions on {lean}`M`
+satisfies, for every real $`s`, $`\|P u\|_{H^s(M)} \le C \|u\|_{H^{-s}(M)}` in the chart readings
+for some constant $`C`, then {lean}`P` is an operator of order $`-\infty`. -/
 theorem mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le [CompactSpace M]
     {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     {he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
@@ -191,10 +195,11 @@ theorem mem_smoothingPseudodifferentialOperators_of_forall_norm_chartReading_le 
       (exists_norm_schwartzCompression_le hc φ χ P hψ hP)
   exact exists_isSmoothing_of_schwartzCompression_eq_integral hc φ χ P hK hKT
 
-/-- **The operators of order `-∞` are the operators gaining every Sobolev order.** On a compact
-manifold modelled on `ℝⁿ`, with finitely many charts `eᵢ` and cutoffs `ψᵢ` whose readings on `M`
-add up to `1`, an operator `P` on the smooth functions has order `-∞` exactly when for every real
-`s` there is a constant `C` with `‖P u‖_{H^s(M)} ≤ C ‖u‖_{H^{-s}(M)}` in the chart readings. -/
+/-- *The operators of order $`-\infty` are the operators gaining every Sobolev order.* On a compact
+manifold modelled on $`\mathbb{R}^n`, with finitely many charts $`e_i` and cutoffs $`\psi_i` whose
+readings on {lean}`M` add up to $`1`, an operator {lean}`P` on the smooth functions has order
+$`-\infty` exactly when for every real $`s` there is a constant $`C` with
+$`\|P u\|_{H^s(M)} \le C \|u\|_{H^{-s}(M)}` in the chart readings. -/
 theorem mem_smoothingPseudodifferentialOperators_iff_forall_norm_chartReading_le [CompactSpace M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}

@@ -6,48 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a classical symbol on an open set
 
-For an open set `U ⊆ ℝⁿ` of positions, the principal symbol of a classical symbol `a` of order `m`
-on `U` (`TauCeti.LocalClassicalSymbol`) is its leading homogeneous term `a_m`, a homogeneous symbol
-of degree `m` on `U`. This file proves that it fits into the exact sequence
+For an open set $`U \subseteq \mathbb{R}^n` of positions, the principal symbol of a classical symbol
+$`a` of order $`m` on $`U` ({name}`TauCeti.LocalClassicalSymbol`) is its leading homogeneous term
+$`a_m`, a homogeneous symbol of degree $`m` on $`U`. This file proves that it fits into the exact
+sequence
 
-`0 → S^{m-1}_cl(U) → S^m_cl(U) → H^m(U) → 0`
+$`0 \to S^{m-1}_{\mathrm{cl}}(U) \to S^m_{\mathrm{cl}}(U) \to H^m(U) \to 0`
 
-of complex vector spaces, as on `ℝⁿ` (`TauCeti.ClassicalSymbol.principalEquiv`), and that every
-map in it commutes with restriction to smaller open sets, with the cut-off extension to `ℝⁿ` and
-with the restriction of classical symbols on `ℝⁿ`. In a chart of a manifold this is the local
-form of the principal symbol sequence of classical pseudodifferential operators; its compatibility
-with restrictions is what lets the chartwise quotients be compared on overlaps.
+of complex vector spaces, as on $`\mathbb{R}^n` ({name}`TauCeti.ClassicalSymbol.principalEquiv`),
+and that every map in it commutes with restriction to smaller open sets, with the cut-off extension
+to $`\mathbb{R}^n` and with the restriction of classical symbols on $`\mathbb{R}^n`. In a chart of a
+manifold this is the local form of the principal symbol sequence of classical pseudodifferential
+operators; its compatibility with restrictions is what lets the chartwise quotients be compared on
+overlaps.
 
-* `TauCeti.LocalClassicalSymbol.principal`: the principal symbol, with
-  `TauCeti.LocalClassicalSymbol.exists_sub_cutoffSymbol_principal`: the full symbol and its cut-off
-  principal symbol differ by a symbol of order `m - 1` on `U`.
-* `TauCeti.LocalClassicalSymbol.ofHomogeneous`: the classical symbol `χ(ξ) a(x, ξ)` of a single
-  homogeneous term, whose principal symbol is `a`
-  (`TauCeti.LocalClassicalSymbol.principal_surjective`).
-* `TauCeti.LocalClassicalSymbol.inclusion`: a classical symbol of order `m - k`, `k ∈ ℕ`, is
-  classical of order `m`, with `k` leading terms equal to zero.
-* `TauCeti.LocalClassicalSymbol.tail`: the remainder `a - χ(ξ) a_m` after the principal term, a
-  classical symbol of order `m - 1`.
-* `TauCeti.LocalClassicalSymbol.principal_eq_zero_iff_exists_inclusion` and
-  `TauCeti.LocalClassicalSymbol.ker_principalLinearMap`: the principal symbol vanishes exactly on
-  the classical symbols of order `m - 1`; `TauCeti.LocalClassicalSymbol.principal_eq_zero_iff`:
-  equivalently, exactly when the full symbol is a symbol of order `m - 1` on `U`.
-* `TauCeti.LocalClassicalSymbol.principalEquiv`: the principal symbol identifies the quotient by
-  the classical symbols of order `m - 1` with the homogeneous symbols of degree `m` on `U`.
-* `TauCeti.LocalClassicalSymbol.principal_restrict`,
-  `TauCeti.LocalClassicalSymbol.principal_extend` and
-  `TauCeti.ClassicalSymbol.principal_restrict`, with the corresponding statements for
-  `inclusion` and `ofHomogeneous`: the compatibility with restriction and cut-off extension.
+* {forward}`TauCeti.LocalClassicalSymbol.principal`: the principal symbol, with
+  {forward}`TauCeti.LocalClassicalSymbol.exists_sub_cutoffSymbol_principal`: the full symbol and its
+  cut-off principal symbol differ by a symbol of order $`m - 1` on $`U`.
+* {forward}`TauCeti.LocalClassicalSymbol.ofHomogeneous`: the classical symbol $`\chi(\xi) a(x, \xi)`
+  of a single homogeneous term, whose principal symbol is $`a`
+  ({forward}`TauCeti.LocalClassicalSymbol.principal_surjective`).
+* {forward}`TauCeti.LocalClassicalSymbol.inclusion`: a classical symbol of order $`m - k`,
+  $`k \in \mathbb{N}`, is classical of order $`m`, with $`k` leading terms equal to zero.
+* {forward}`TauCeti.LocalClassicalSymbol.tail`: the remainder $`a - \chi(\xi) a_m` after the
+  principal term, a classical symbol of order $`m - 1`.
+* {forward}`TauCeti.LocalClassicalSymbol.principal_eq_zero_iff_exists_inclusion` and
+  {forward}`TauCeti.LocalClassicalSymbol.ker_principalLinearMap`: the principal symbol vanishes
+  exactly on the classical symbols of order $`m - 1`;
+  {forward}`TauCeti.LocalClassicalSymbol.principal_eq_zero_iff`: equivalently, exactly when the full
+  symbol is a symbol of order $`m - 1` on $`U`.
+* {forward}`TauCeti.LocalClassicalSymbol.principalEquiv`: the principal symbol identifies the
+  quotient by the classical symbols of order $`m - 1` with the homogeneous symbols of degree $`m` on
+  $`U`.
+* {forward}`TauCeti.LocalClassicalSymbol.principal_restrict`,
+  {forward}`TauCeti.LocalClassicalSymbol.principal_extend` and
+  {forward}`TauCeti.ClassicalSymbol.principal_restrict`, with the corresponding statements for
+  {forward (full := TauCeti.LocalClassicalSymbol.inclusion)}`inclusion` and
+  {forward (full := TauCeti.LocalClassicalSymbol.ofHomogeneous)}`ofHomogeneous`: the compatibility
+  with restriction and cut-off extension.
 
 ## References
 
-* R. Melrose, *Pseudodifferential operators on Euclidean space*, MIT 18.199 (2008), Chapter 2,
+* R. Melrose, _Pseudodifferential operators on Euclidean space_, MIT 18.199 (2008), Chapter 2,
   §2.9, Lemma 2.5.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5.
 -/
 
 public section
@@ -72,8 +81,8 @@ section Principal
 
 variable (a b : LocalClassicalSymbol U V W m)
 
-/-- The principal symbol of a classical symbol of order `m` on `U`: its leading homogeneous term
-`a_m`, of degree `m`. -/
+/-- The principal symbol of a classical symbol of order {lean}`m` on {lean}`U`: its leading
+homogeneous term $`a_m`, of degree {lean}`m`. -/
 def principal : LocalHomogeneousSymbol U V W m :=
   (a.term 0).castDegree (by simp)
 
@@ -84,8 +93,8 @@ theorem principal_def : a.principal = (a.term 0).castDegree (by simp) :=
 theorem coefficient_principal : a.principal.coefficient = (a.term 0).coefficient :=
   LocalHomogeneousSymbol.coefficient_castDegree _ _
 
-/-- A classical symbol on `U` and its cut-off principal symbol differ by a symbol of order `m - 1`
-on `U`. -/
+/-- A classical symbol on {lean}`U` and its cut-off principal symbol differ by a symbol of order
+$`m - 1` on {lean}`U`. -/
 theorem exists_sub_cutoffSymbol_principal (χ : FrequencyCutoff (CoordinateSpace n)) :
     ∃ r : LocalSymbol U V W (m - 1), r.coefficient =
       (a.toLocalSymbol - LocalHomogeneousSymbol.cutoffSymbol χ a.principal).coefficient :=
@@ -117,8 +126,9 @@ end Principal
 
 section OfHomogeneous
 
-/-- The classical symbol `χ(ξ) a(x, ξ)` on `U` of a single homogeneous term `a` of degree `m` on
-`U`: its principal symbol is `a` and its other homogeneous terms vanish. -/
+/-- The classical symbol $`\chi(\xi) a(x, \xi)` on {lean}`U` of a single homogeneous term {lean}`a`
+of degree {lean}`m` on {lean}`U`: its principal symbol is {lean}`a` and its other homogeneous terms
+vanish. -/
 def ofHomogeneous (χ : FrequencyCutoff (CoordinateSpace n)) (a : LocalHomogeneousSymbol U V W m) :
     LocalClassicalSymbol U V W m where
   toLocalSymbol := LocalHomogeneousSymbol.cutoffSymbol χ a
@@ -150,8 +160,8 @@ theorem term_ofHomogeneous_succ (j : ℕ) : (ofHomogeneous χ a).term (j + 1) = 
 theorem ofHomogeneous_zero : ofHomogeneous χ (0 : LocalHomogeneousSymbol U V W m) = 0 :=
   ext (map_zero (LocalHomogeneousSymbol.cutoffSymbol χ))
 
-/-- Every homogeneous symbol of degree `m` on `U` is the principal symbol of a classical symbol of
-order `m` on `U`. -/
+/-- Every homogeneous symbol of degree {lean}`m` on {lean}`U` is the principal symbol of a classical
+symbol of order {lean}`m` on {lean}`U`. -/
 theorem principal_surjective :
     Function.Surjective (principal : LocalClassicalSymbol U V W m → _) :=
   fun a ↦ ⟨ofHomogeneous default a, principal_ofHomogeneous default a⟩
@@ -164,9 +174,9 @@ section Inclusion
 
 variable {m' : ℝ}
 
-/-- **Inclusion of orders.** A classical symbol of order `m' = m - k` on `U`, `k ∈ ℕ`, is a
-classical symbol of order `m` on `U` whose first `k` homogeneous terms vanish, followed by the
-terms of the original expansion. -/
+/-- *Inclusion of orders.* A classical symbol of order $`m' = m - k` on {lean}`U`,
+$`k \in \mathbb{N}`, is a classical symbol of order {lean}`m` on {lean}`U` whose first {lean}`k`
+homogeneous terms vanish, followed by the terms of the original expansion. -/
 def inclusion (k : ℕ) (hk : m' = m - k) :
     LocalClassicalSymbol U V W m' →ₗ[ℂ] LocalClassicalSymbol U V W m where
   toFun b :=
@@ -223,8 +233,8 @@ theorem term_inclusion_add (j : ℕ) :
     LocalHomogeneousSymbol.coefficient_castDegree]
   rw [LocalHomogeneousSymbol.coefficient_congr_index b.term (Nat.add_sub_cancel_left k j)]
 
-/-- Including a classical symbol on `U` into an equal order (a change of the order's expression)
-keeps its homogeneous terms. -/
+/-- Including a classical symbol on {lean}`U` into an equal order (a change of the order's
+expression) keeps its homogeneous terms. -/
 @[simp]
 theorem term_inclusion_zero (hk : m' = m - (0 : ℕ)) (j : ℕ) :
     (inclusion 0 hk b).term j = (b.term j).castDegree (by rw [hk]; simp) := by
@@ -233,7 +243,7 @@ theorem term_inclusion_zero (hk : m' = m - (0 : ℕ)) (j : ℕ) :
     LocalHomogeneousSymbol.coefficient_castDegree]
   rw [LocalHomogeneousSymbol.coefficient_congr_index b.term (Nat.sub_zero j)]
 
-/-- Including a classical symbol on `U` into a strictly larger order kills its principal
+/-- Including a classical symbol on {lean}`U` into a strictly larger order kills its principal
 symbol. -/
 @[simp]
 theorem principal_inclusion_succ (k : ℕ) (hk : m' = m - (k + 1 : ℕ)) :
@@ -253,9 +263,9 @@ section Tail
 
 variable (χ : FrequencyCutoff (CoordinateSpace n)) (a : LocalClassicalSymbol U V W m)
 
-/-- **Removing the leading term.** The remainder `a - χ(ξ) a_m` of a classical symbol of order `m`
-on `U` after its principal term, as a classical symbol of order `m - 1` on `U` with the
-homogeneous terms `a_{m-1}, a_{m-2}, …`. -/
+/-- *Removing the leading term.* The remainder $`a - \chi(\xi) a_m` of a classical symbol of order
+{lean}`m` on {lean}`U` after its principal term, as a classical symbol of order $`m - 1` on
+{lean}`U` with the homogeneous terms $`a_{m-1}, a_{m-2}, \ldots`. -/
 def tail : LocalClassicalSymbol U V W (m - 1) where
   toLocalSymbol := LocalSymbol.inclusion (le_of_eq (by simp)) (a.remainder χ 1)
   term j := (a.term (j + 1)).castDegree (by push_cast; ring)
@@ -278,8 +288,8 @@ theorem term_tail (j : ℕ) :
     (a.tail χ).term j = (a.term (j + 1)).castDegree (by push_cast; ring) :=
   (rfl)
 
-/-- A classical symbol on `U` is its cut-off principal term plus its tail, included back into
-order `m`. -/
+/-- A classical symbol on {lean}`U` is its cut-off principal term plus its tail, included back into
+order {lean}`m`. -/
 theorem inclusion_tail_add_ofHomogeneous :
     inclusion 1 (by simp) (a.tail χ) + ofHomogeneous χ a.principal = a :=
   ext <| LocalSymbol.ext <| funext fun p => by simp
@@ -288,9 +298,10 @@ end Tail
 
 /-! ### The principal symbol sequence
 
-The principal symbol fits into the exact sequence `0 → S^{m-1}_cl(U) → S^m_cl(U) → H^m(U) → 0`:
-it is surjective onto the homogeneous symbols of degree `m` on `U`, and its kernel is the image of
-the classical symbols of order `m - 1` on `U`. -/
+The principal symbol fits into the exact sequence
+$`0 \to S^{m-1}_{\mathrm{cl}}(U) \to S^m_{\mathrm{cl}}(U) \to H^m(U) \to 0`: it is surjective onto
+the homogeneous symbols of degree $`m` on $`U`, and its kernel is the image of the classical symbols
+of order $`m - 1` on $`U`. -/
 
 section PrincipalSequence
 
@@ -306,8 +317,8 @@ theorem principalLinearMap_apply (a : LocalClassicalSymbol U V W m) :
     principalLinearMap U V W m a = a.principal :=
   (rfl)
 
-/-- **The kernel of the principal symbol.** A classical symbol of order `m` on `U` has principal
-symbol zero exactly when it is a classical symbol of order `m - 1` on `U`. -/
+/-- *The kernel of the principal symbol.* A classical symbol of order {lean}`m` on {lean}`U` has
+principal symbol zero exactly when it is a classical symbol of order $`m - 1` on {lean}`U`. -/
 theorem principal_eq_zero_iff_exists_inclusion (a : LocalClassicalSymbol U V W m) :
     a.principal = 0 ↔ ∃ b : LocalClassicalSymbol U V W (m - 1), inclusion 1 (by simp) b = a := by
   refine ⟨fun h => ⟨a.tail default, ?_⟩, ?_⟩
@@ -317,8 +328,8 @@ theorem principal_eq_zero_iff_exists_inclusion (a : LocalClassicalSymbol U V W m
     exact principal_inclusion_succ b 0 (by simp)
 
 variable (U V W m) in
-/-- **The kernel of the principal symbol** is the image of the classical symbols of order `m - 1`
-on `U`. -/
+/-- *The kernel of the principal symbol* is the image of the classical symbols of order $`m - 1`
+on {lean}`U`. -/
 theorem ker_principalLinearMap :
     LinearMap.ker (principalLinearMap U V W m) =
       LinearMap.range (inclusion (U := U) (V := V) (W := W) (m' := m - 1) 1 (by simp)) := by
@@ -327,9 +338,10 @@ theorem ker_principalLinearMap :
     LinearMap.mem_range]
 
 variable (U V W m) in
-/-- The principal symbol identifies the quotient of the classical symbols of order `m` on `U` by
-the classical symbols of order `m - 1` (`TauCeti.LocalClassicalSymbol.ker_principalLinearMap`)
-with the homogeneous symbols of degree `m` on `U`. -/
+/-- The principal symbol identifies the quotient of the classical symbols of order {lean}`m` on
+{lean}`U` by the classical symbols of order $`m - 1`
+({name}`TauCeti.LocalClassicalSymbol.ker_principalLinearMap`) with the homogeneous symbols of degree
+{lean}`m` on {lean}`U`. -/
 def principalEquiv :
     (LocalClassicalSymbol U V W m ⧸
         LinearMap.range (inclusion (U := U) (V := V) (W := W) (m' := m - 1) 1 (by simp))) ≃ₗ[ℂ]
@@ -377,20 +389,20 @@ section Extend
 
 variable {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U) {m' : ℝ}
 
-/-- The principal symbol commutes with the cut-off extension to `ℝⁿ`. -/
+/-- The principal symbol commutes with the cut-off extension to $`\mathbb{R}^n`. -/
 @[simp]
 theorem principal_extend (a : LocalClassicalSymbol U V W m) :
     (extend ψ hψ hψU a).principal = LocalHomogeneousSymbol.extend ψ hψ hψU a.principal :=
   HomogeneousSymbol.ext (funext fun p => by simp)
 
-/-- Inclusion of orders commutes with the cut-off extension to `ℝⁿ`. -/
+/-- Inclusion of orders commutes with the cut-off extension to $`\mathbb{R}^n`. -/
 @[simp]
 theorem extend_inclusion (k : ℕ) (hk : m' = m - k) (b : LocalClassicalSymbol U V W m') :
     extend ψ hψ hψU (inclusion k hk b) = ClassicalSymbol.inclusion k hk (extend ψ hψ hψU b) :=
   ClassicalSymbol.ext (by simp [LocalSymbol.inclusion_extend])
 
 /-- The classical symbol of a single homogeneous term commutes with the cut-off extension to
-`ℝⁿ`. -/
+$`\mathbb{R}^n`. -/
 @[simp]
 theorem extend_ofHomogeneous (χ : FrequencyCutoff (CoordinateSpace n))
     (a : LocalHomogeneousSymbol U V W m) :
@@ -400,8 +412,9 @@ theorem extend_ofHomogeneous (χ : FrequencyCutoff (CoordinateSpace n))
 
 end Extend
 
-/-- **The kernel of the principal symbol, by the full symbol.** A classical symbol of order `m` on
-`U` has principal symbol zero exactly when its full symbol is a symbol of order `m - 1` on `U`. -/
+/-- *The kernel of the principal symbol, by the full symbol.* A classical symbol of order {lean}`m`
+on {lean}`U` has principal symbol zero exactly when its full symbol is a symbol of order $`m - 1` on
+{lean}`U`. -/
 theorem principal_eq_zero_iff {a : LocalClassicalSymbol U V W m} :
     a.principal = 0 ↔
       ∃ r : LocalSymbol U V W (m - 1), r.coefficient = a.toLocalSymbol.coefficient := by
@@ -422,23 +435,23 @@ namespace ClassicalSymbol
 variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m m' : ℝ}
 
-/-- The principal symbol of the restriction of a classical symbol on `ℝⁿ` to an open set is the
-restriction of its principal symbol. -/
+/-- The principal symbol of the restriction of a classical symbol on $`\mathbb{R}^n` to an open set
+is the restriction of its principal symbol. -/
 @[simp]
 theorem principal_restrict (a : ClassicalSymbol n V W m) :
     (restrict U a).principal = HomogeneousSymbol.restrict U a.principal := by
   rw [LocalClassicalSymbol.principal_def, term_restrict, principal_def,
     HomogeneousSymbol.restrict_castDegree]
 
-/-- Inclusion of orders commutes with the restriction of classical symbols on `ℝⁿ` to an open
-set. -/
+/-- Inclusion of orders commutes with the restriction of classical symbols on $`\mathbb{R}^n` to an
+open set. -/
 @[simp]
 theorem restrict_inclusion (k : ℕ) (hk : m' = m - k) (b : ClassicalSymbol n V W m') :
     restrict U (inclusion k hk b) = LocalClassicalSymbol.inclusion k hk (restrict U b) :=
   LocalClassicalSymbol.ext (by simp [Symbol.restrict_inclusion])
 
 /-- The classical symbol of a single homogeneous term commutes with the restriction of classical
-symbols on `ℝⁿ` to an open set. -/
+symbols on $`\mathbb{R}^n` to an open set. -/
 @[simp]
 theorem restrict_ofHomogeneous (χ : FrequencyCutoff (CoordinateSpace n))
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :

@@ -10,55 +10,63 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.CompactOperator
 import TauCeti.Geometry.Manifold.BumpFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact pseudodifferential operators between vector bundles on a compact manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres, with Sobolev spaces `H^s(M; E)` and `H^q(M; F)` defined through
-chart and frame data whose cutoffs add up to `1` (`TauCeti.sectionChartSobolevSpace`), which
-forces `M` to be compact. A classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`
-(`TauCeti.sectionClassicalPseudodifferentialOperators`) extends to a bounded operator
-`H^s(M; E) → H^{s - m}(M; F)` (`TauCeti.sectionChartSobolevExtension`). This file proves that this
-extension is **compact exactly when the principal symbol `σ_m(P)` vanishes**
-(`TauCeti.isCompactOperator_sectionChartSobolevExtension_iff`), for every real `s`. Equivalently,
-by `TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`, the operators of order `m` that are
-compact `H^s(M; E) → H^{s - m}(M; F)` are those of order `m - 1`. This is the bundle form of
-`TauCeti.isCompactOperator_chartSobolevExtension_iff` for functions.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres, with Sobolev spaces $`H^s(M; E)` and $`H^q(M; F)` defined
+through chart and frame data whose cutoffs add up to $`1`
+({name}`TauCeti.sectionChartSobolevSpace`), which forces $`M` to be compact. A classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) extends to a bounded operator
+$`H^s(M; E) \to H^{s - m}(M; F)` ({name}`TauCeti.sectionChartSobolevExtension`). This file proves
+that this extension is *compact exactly when the principal symbol $`\sigma_m(P)` vanishes*
+({forward}`TauCeti.isCompactOperator_sectionChartSobolevExtension_iff`), for every real $`s`.
+Equivalently, by {name}`TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`, the operators of order
+$`m` that are compact $`H^s(M; E) \to H^{s - m}(M; F)` are those of order $`m - 1`. This is the
+bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.CompactOperator")}`TauCeti.isCompactOperator_chartSobolevExtension_iff`
+for functions.
 
-* If `σ_m(P) = 0`, then `P` has order `m - 1`, and Rellich's theorem makes its extension compact
-  (`TauCeti.isCompactOperator_sectionChartSobolevExtension_of_mem`).
-* Conversely, suppose the extension `T` is compact, and let `x ∈ M`. The principal symbol at `x`
-  is read off from the matrix entries `A = χ ℓ(t' (P (· ψ t⁻¹ v)))` of `P` in the preferred frames
-  at `x`, for cutoffs `ψ`, `χ` equal to `1` at `x`
-  (`TauCeti.sectionClassicalPrincipalSymbol_eq_iff`).
-  In the preferred chart `c` at `x`, with a cutoff `θ` equal to `1` at `c x`, the chart compression
-  `u ↦ θ · (A ((θ u) ∘ c)) ∘ c⁻¹` of the scalar operator `A` is the quantization `Op(a)` of a
-  classical symbol `a` with compact spatial support. Its extension
-  `Op(a) : H^s(ℝⁿ) → H^{s - m}(ℝⁿ)` factors as the pullback `H^s(ℝⁿ) → H^s(M; E)`,
-  `u ↦ ((θ u) ∘ c) ψ t⁻¹ v` (`TauCeti.sectionChartSobolevPullback`), then `T`, then the reading
-  `H^{s - m}(M; F) → H^{s - m}(ℝⁿ)` of the frame coefficient `χ ℓ(t' ·)` through `θ`
-  (`TauCeti.sectionChartSobolevReading`). So `Op(a)` is compact, and its principal symbol vanishes
-  by the Euclidean theorem (`TauCeti.ClassicalSymbol.principal_eq_zero_of_isCompactOperator`). At
-  `c x` that principal symbol is `θ(c x)² σ_m(A)(x, ξ) = σ_m(A)(x, ξ)`
-  (`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`), so every matrix entry of
-  `σ_m(P)(x, ξ)` vanishes.
+* If $`\sigma_m(P) = 0`, then $`P` has order $`m - 1`, and Rellich's theorem makes its extension
+  compact ({name}`TauCeti.isCompactOperator_sectionChartSobolevExtension_of_mem`).
+* Conversely, suppose the extension $`T` is compact, and let $`x \in M`. The principal symbol at
+  $`x` is read off from the matrix entries $`A = \chi \ell(t'(P(\cdot\, \psi t^{-1} v)))` of $`P` in
+  the preferred frames at $`x`, for cutoffs $`\psi`, $`\chi` equal to $`1` at $`x`
+  ({name}`TauCeti.sectionClassicalPrincipalSymbol_eq_iff`). In the preferred chart $`c` at $`x`,
+  with a cutoff $`\theta` equal to $`1` at $`c(x)`, the chart compression
+  $`u \mapsto \theta \cdot (A ((\theta u) \circ c)) \circ c^{-1}` of the scalar operator $`A` is the
+  quantization $`\operatorname{Op}(a)` of a classical symbol $`a` with compact spatial support. Its
+  extension $`\operatorname{Op}(a) : H^s(\mathbb{R}^n) \to H^{s - m}(\mathbb{R}^n)` factors as the
+  pullback $`H^s(\mathbb{R}^n) \to H^s(M; E)`, $`u \mapsto ((\theta u) \circ c) \psi t^{-1} v`
+  ({name}`TauCeti.sectionChartSobolevPullback`), then $`T`, then the reading
+  $`H^{s - m}(M; F) \to H^{s - m}(\mathbb{R}^n)` of the frame coefficient
+  $`\chi \mathcal{l}(t' \cdot)` through $`\theta` ({name}`TauCeti.sectionChartSobolevReading`). So
+  $`\operatorname{Op}(a)` is compact, and its principal symbol vanishes by the Euclidean theorem
+  ({name}`TauCeti.ClassicalSymbol.principal_eq_zero_of_isCompactOperator`). At $`c(x)` that
+  principal symbol is $`\theta(c x)^2 \sigma_m(A)(x, \xi) = \sigma_m(A)(x, \xi)`
+  ({name}`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`), so every matrix entry
+  of $`\sigma_m(P)(x, \xi)` vanishes.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_eq_zero_of_isCompactOperator`: if the extension
-  `H^s(M; E) → H^{s - m}(M; F)` of `P` is compact, then `σ_m(P) = 0`.
-* `isCompactOperator_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq_zero`:
-  if `σ_m(P) = 0`, then the extension `H^s(M; E) → H^{s - m}(M; F)` is compact.
-* `TauCeti.isCompactOperator_sectionChartSobolevExtension_iff`: the extension is compact if and
-  only if `σ_m(P) = 0`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_zero_of_isCompactOperator`: if the extension
+  $`H^s(M; E) \to H^{s - m}(M; F)` of $`P` is compact, then $`\sigma_m(P) = 0`.
+* {forward (full := TauCeti.isCompactOperator_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq_zero)}`isCompactOperator_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq_zero`:
+  if $`\sigma_m(P) = 0`, then the extension $`H^s(M; E) \to H^{s - m}(M; F)` is compact.
+* {forward}`TauCeti.isCompactOperator_sectionChartSobolevExtension_iff`: the extension is compact if
+  and only if $`\sigma_m(P) = 0`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators I*, Ann. of Math. 87 (1968),
-  (5.2) (on a compact manifold, the operators of order `m` between bundles with vanishing
-  principal symbol are the compact ones `H^s → H^{s - m}`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators I_, Ann. of Math. 87 (1968),
+  (5.2) (on a compact manifold, the operators of order $`m` between bundles with vanishing
+  principal symbol are the compact ones $`H^s \to H^{s - m}`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between bundles through their matrix entries in local frames).
 -/
 
@@ -92,12 +100,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W}
 
-/-- **Compact operators have vanishing principal symbol.** Let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` between bundles, and let the chart and frame data
-defining `H^s(M; E)` and `H^{s - m}(M; F)` form partitions: their chart cutoffs read on `M` add up
-to `1`, and their frame cutoffs equal `1` over the chart cutoffs. If for some real `s` the
-extension of `P` to `H^s(M; E) → H^{s - m}(M; F)` is a compact operator, then the principal symbol
-`σ_m(P)` vanishes at every covector. -/
+/-- *Compact operators have vanishing principal symbol.* Let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order {lean}`m` between bundles, and let the chart and
+frame data defining $`H^s(M; E)` and $`H^{s - m}(M; F)` form partitions: their chart cutoffs read on
+{lean}`M` add up to $`1`, and their frame cutoffs equal $`1` over the chart cutoffs. If for some
+real {lean}`s` the extension of {lean}`P` to $`H^s(M; E) \to H^{s - m}(M; F)` is a compact operator,
+then the principal symbol $`\sigma_m(P)` vanishes at every covector. -/
 theorem sectionClassicalPrincipalSymbol_eq_zero_of_isCompactOperator
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -154,11 +162,12 @@ theorem sectionClassicalPrincipalSymbol_eq_zero_of_isCompactOperator
   rw [a.principal_eq_zero_of_isCompactOperator has hcomp, hθ] at h
   simpa using h.symm
 
-/-- **Operators with vanishing principal symbol are compact.** Let `P : Γ(E) → Γ(F)` be a
-classical pseudodifferential operator of order `m` between bundles whose principal symbol
-`σ_m(P)` vanishes, and let the chart and frame data defining `H^s(M; E)` form a partition. Then
-`P` has order `m - 1`, so for every real `s` its extension to `H^s(M; E) → H^{s - m}(M; F)` is a
-compact operator, for any finite chart and frame data on `F`. -/
+/-- *Operators with vanishing principal symbol are compact.* Let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order {lean}`m` between bundles whose principal symbol
+$`\sigma_m(P)` vanishes, and let the chart and frame data defining $`H^s(M; E)` form a partition.
+Then {lean}`P` has order $`m - 1`, so for every real {lean}`s` its extension to
+$`H^s(M; E) \to H^{s - m}(M; F)` is a compact operator, for any finite chart and frame data on
+{lean}`F`. -/
 theorem isCompactOperator_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq_zero
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -169,11 +178,11 @@ theorem isCompactOperator_sectionChartSobolevExtension_of_sectionClassicalPrinci
   isCompactOperator_sectionChartSobolevExtension_of_mem
     ((sectionClassicalPrincipalSymbol_eq_zero_iff hP).1 h) hψ hρψ (by linarith)
 
-/-- **Compactness and the principal symbol.** On a compact manifold, with the Sobolev spaces of
-chart and frame data on `E` and `F` forming partitions, the extension
-`H^s(M; E) → H^{s - m}(M; F)` of a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of
-order `m` is a compact operator if and only if the principal symbol `σ_m(P)` vanishes. In
-particular this does not depend on `s`. -/
+/-- *Compactness and the principal symbol.* On a compact manifold, with the Sobolev spaces of chart
+and frame data on {lean}`E` and {lean}`F` forming partitions, the extension
+$`H^s(M; E) \to H^{s - m}(M; F)` of a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is a compact operator if and only if the principal
+symbol $`\sigma_m(P)` vanishes. In particular this does not depend on {lean}`s`. -/
 theorem isCompactOperator_sectionChartSobolevExtension_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)

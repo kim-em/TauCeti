@@ -9,82 +9,91 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.PatchedQuantization
 import TauCeti.Algebra.GroupWithZero.Indicator
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of principal symbols on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. The principal symbol `σ_m(P)` of a classical
-pseudodifferential operator `P` of order `m` on `M` (`TauCeti.classicalPrincipalSymbol`) is a
-smooth positively homogeneous function of degree `m` on the cotangent bundle
-(`TauCeti.homogeneousCotangentSymbols`), and it vanishes exactly on the operators of order `m - 1`
-(`TauCeti.ker_classicalPrincipalSymbolLinearMap`). This file shows that every such function is a
-principal symbol when `M` is σ-compact, which completes the **principal symbol exact sequence**
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. The principal symbol $`\sigma_m(P)` of a
+classical pseudodifferential operator $`P` of order $`m` on $`M`
+({name}`TauCeti.classicalPrincipalSymbol`) is a smooth positively homogeneous function of degree
+$`m` on the cotangent bundle ({name}`TauCeti.homogeneousCotangentSymbols`), and it vanishes exactly
+on the operators of order $`m - 1` ({name}`TauCeti.ker_classicalPrincipalSymbolLinearMap`). This
+file shows that every such function is a principal symbol when $`M` is σ-compact, which completes
+the *principal symbol exact sequence*
 
-`0 → Ψ^{m-1}(M) → Ψ^m(M) → S^m_hom(T*M \ 0) → 0`
+$`0 \to \Psi^{m-1}(M) \to \Psi^m(M) \to S^m_{\mathrm{hom}}(T^*M \setminus 0) \to 0`
 
-(`TauCeti.classicalPrincipalSymbolLinearMap_surjective`). On any Hausdorff manifold, every such
-function which vanishes over the complement of a compact set is a principal symbol
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`).
+({forward}`TauCeti.classicalPrincipalSymbolLinearMap_surjective`). On any Hausdorff manifold, every
+such function which vanishes over the complement of a compact set is a principal symbol
+({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`).
 
-The operator with principal symbol `s` is assembled from chart quantizations
-(`OpenPartialHomeomorph.chartQuantization`). In one chart `e`, a smooth homogeneous function `s` on
-the cotangent bundle is read as the homogeneous symbol `(y, η) ↦ ρ(y) s(e⁻¹ y, ⟪η, ·⟫ ∘ de)` on
-`ℝⁿ`, localized by a cutoff `ρ` (`OpenPartialHomeomorph.chartHomogeneousSymbol`). Its cut-off
-term `χ(η) ρ(y) s(e⁻¹ y, ⟪η, ·⟫ ∘ de)` is a classical symbol, and the principal symbol of its chart
-quantization is `ρ(e x) s(x, ξ)` (`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization`
-computes the principal symbol of every chart quantization). Summing over finitely many chart
-cutoffs `ρᵢ`, with right cutoffs `θᵢ` equal to `1` on their supports, gives a quantization
-`Q(s) = ∑ᵢ Op_{cᵢ}(χ(η) θᵢ(y) s(cᵢ⁻¹ y, ⟪η, ·⟫ ∘ dcᵢ))` linear in `s`
-(`TauCeti.principalSymbolQuantization`) with principal symbol `(∑ᵢ ρᵢ ∘ cᵢ) s`; for cutoffs whose
-pullbacks sum to `1` on the compact set (`IsCompact.exists_sum_cutoffPullback_eq_one`) this is
-`s`. On a σ-compact manifold the operator is instead the symmetric patched quantization
-`∑ᵢ χᵢ Op(aᵢ) χᵢ` (`TauCeti.patchedQuantization`) over a locally finite family of chart cutoffs
-`χᵢ` whose squares sum to `1` (`TauCeti.exists_locallyFinite_finsum_sq_cutoffPullback_eq_one`);
-its principal symbol is `∑ᵢ χᵢ(x)² s(x, ξ) = s(x, ξ)`
-(`TauCeti.classicalPrincipalSymbol_patchedQuantization`).
+The operator with principal symbol $`s` is assembled from chart quantizations
+({name}`OpenPartialHomeomorph.chartQuantization`). In one chart $`e`, a smooth homogeneous function
+$`s` on the cotangent bundle is read as the homogeneous symbol
+$`(y, \eta) \mapsto \rho(y) s(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` on $`\mathbb{R}^n`,
+localized by a cutoff $`\rho` ({forward}`OpenPartialHomeomorph.chartHomogeneousSymbol`). Its cut-off
+term $`\chi(\eta) \rho(y) s(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` is a classical symbol,
+and the principal symbol of its chart quantization is $`\rho(e x) s(x, \xi)`
+({forward}`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization` computes the principal
+symbol of every chart quantization). Summing over finitely many chart cutoffs $`\rho_i`, with right
+cutoffs $`\theta_i` equal to $`1` on their supports, gives a quantization
+$`Q(s) = \sum_i \operatorname{Op}_{c_i}(\chi(\eta) \theta_i(y) s(c_i^{-1} y, \langle \eta, \cdot \rangle \circ dc_i))`
+linear in $`s` ({forward}`TauCeti.principalSymbolQuantization`) with principal symbol
+$`(\sum_i \rho_i \circ c_i) s`; for cutoffs whose pullbacks sum to $`1` on the compact set
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one`) this is $`s`. On a σ-compact manifold the
+operator is instead the symmetric patched quantization
+$`\sum_i \chi_i \operatorname{Op}(a_i) \chi_i` ({name}`TauCeti.patchedQuantization`) over a locally
+finite family of chart cutoffs $`\chi_i` whose squares sum to $`1`
+({name}`TauCeti.exists_locallyFinite_finsum_sq_cutoffPullback_eq_one`); its principal symbol is
+$`\sum_i \chi_i(x)^2 s(x, \xi) = s(x, \xi)`
+({name}`TauCeti.classicalPrincipalSymbol_patchedQuantization`).
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.chartHomogeneousSymbol`: a smooth homogeneous function on the cotangent
-  bundle read in a chart and localized by a cutoff, as a homogeneous symbol on `ℝⁿ`.
-* `TauCeti.principalSymbolQuantization`: the quantization of principal symbols for finitely many
-  chart cutoffs, a linear map from the smooth homogeneous functions on the cotangent bundle to the
-  classical pseudodifferential operators.
+* {forward}`OpenPartialHomeomorph.chartHomogeneousSymbol`: a smooth homogeneous function on the
+  cotangent bundle read in a chart and localized by a cutoff, as a homogeneous symbol on
+  $`\mathbb{R}^n`.
+* {forward}`TauCeti.principalSymbolQuantization`: the quantization of principal symbols for finitely
+  many chart cutoffs, a linear map from the smooth homogeneous functions on the cotangent bundle to
+  the classical pseudodifferential operators.
 
 ## Main results
 
-* `OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization`,
-  `OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization_of_notMem`: the principal
-  symbol of the chart quantization `Op_e(a)` localized by `φ` and `ψ` is
-  `φ(e x) ψ(e x) σ(a)(e x, η)` on the chart source, at the chart frequency `η` of the covector, and
-  `0` off it.
-* `OpenPartialHomeomorph.contDiffOn_mul_chartCotangentSymbol`: the localized chart reading
-  `ρ(y) s_p(e⁻¹ y, ⟪η, ·⟫ ∘ de)` of a family whose chart reading is jointly smooth in the parameter
-  is jointly smooth at all nonzero frequencies.
-* `OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization_ofHomogeneous`: for the
-  cut-off term `a` of a smooth homogeneous function `s` read in the chart and localized by `ρ`,
-  this is `φ ψ ρ s`, with the cutoffs read on `M`.
-* `TauCeti.classicalPrincipalSymbol_principalSymbolQuantization_apply`,
-  `TauCeti.classicalPrincipalSymbol_principalSymbolQuantization`: the principal symbol of `Q(s)` is
-  `(∑ᵢ ρᵢ ∘ cᵢ) s`, hence `s` when the cutoffs add up to `1`.
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`: every
-  smooth positively homogeneous function of degree `m` on the cotangent bundle that vanishes over
-  the complement of a compact set is the principal symbol of a classical pseudodifferential
-  operator of order `m`.
-* `TauCeti.classicalPrincipalSymbolLinearMap_surjective`: on a σ-compact manifold, the principal
-  symbol map onto the smooth positively homogeneous functions of degree `m` on the cotangent bundle
-  is surjective.
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_pos`: on a
-  σ-compact manifold there are operators of every real order with real positive principal symbol,
-  the symmetric patched quantizations of `‖η‖ ^ m`.
-* `TauCeti.classicalPrincipalSymbol_mulLeft_comp_comp_mulLeft`: localizing an operator by chart
-  cutoffs `φ` and `ψ` multiplies its principal symbol by `φ ψ`.
+* {forward}`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization`,
+  {forward}`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization_of_notMem`: the
+  principal symbol of the chart quantization $`\operatorname{Op}_e(a)` localized by $`\varphi` and
+  $`\psi` is $`\varphi(e x) \psi(e x) \sigma(a)(e x, \eta)` on the chart source, at the chart
+  frequency $`\eta` of the covector, and $`0` off it.
+* {forward}`OpenPartialHomeomorph.contDiffOn_mul_chartCotangentSymbol`: the localized chart reading
+  $`\rho(y) s_p(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` of a family whose chart reading is
+  jointly smooth in the parameter is jointly smooth at all nonzero frequencies.
+* {forward}`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization_ofHomogeneous`: for the
+  cut-off term $`a` of a smooth homogeneous function $`s` read in the chart and localized by
+  $`\rho`, this is $`\varphi \psi \rho s`, with the cutoffs read on $`M`.
+* {forward}`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization_apply`,
+  {forward}`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization`: the principal symbol of
+  $`Q(s)` is $`(\sum_i \rho_i \circ c_i) s`, hence $`s` when the cutoffs add up to $`1`.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`:
+  every smooth positively homogeneous function of degree $`m` on the cotangent bundle that vanishes
+  over the complement of a compact set is the principal symbol of a classical pseudodifferential
+  operator of order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbolLinearMap_surjective`: on a σ-compact manifold, the
+  principal symbol map onto the smooth positively homogeneous functions of degree $`m` on the
+  cotangent bundle is surjective.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_pos`:
+  on a σ-compact manifold there are operators of every real order with real positive principal
+  symbol, the symmetric patched quantizations of $`\|\eta\|^m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_mulLeft_comp_comp_mulLeft`: localizing an operator by
+  chart cutoffs $`\varphi` and $`\psi` multiplies its principal symbol by $`\varphi \psi`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.17
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.17
   and the discussion after Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.2.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.2.
 -/
 
 public section
@@ -105,9 +114,11 @@ include he
 
 /-! ### The principal symbol of a chart quantization -/
 
-/-- **The principal symbol of a chart quantization.** At a point `x` of the chart source and a
-covector `ξ ∈ T*ₓM`, the principal symbol of the chart quantization `Op_e(a)` localized by `φ` and
-`ψ` is `φ(e x) ψ(e x) σ(a)(e x, η)`, where `η` is the frequency dual to `ξ ∘ (de_x)⁻¹`. -/
+/-- *The principal symbol of a chart quantization.* At a point {lean}`x` of the chart source and a
+covector $`\xi \in T^*_x M`, the principal symbol of the chart quantization
+$`\operatorname{Op}_e(a)` localized by {lean}`φ` and {lean}`ψ` is
+$`\varphi(e x) \psi(e x) \sigma(a)(e x, \eta)`, where $`\eta` is the frequency dual to
+$`\xi \circ (de_x)^{-1}`. -/
 theorem classicalPrincipalSymbol_chartQuantization (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (a : ClassicalSymbol n ℂ ℂ m) {x : M} (hx : x ∈ e.source)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -153,13 +164,14 @@ theorem classicalPrincipalSymbol_chartQuantization_of_notMem
 /-! ### Smooth homogeneous functions read in a chart -/
 
 omit he [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Localized chart readings of smooth families.** Let `p ↦ s p` be a family of functions on the
-cotangent bundle, indexed by a real normed space, whose reading
-`(p, y, η) ↦ s_p(e⁻¹ y, ⟪η, ·⟫ ∘ de)` in the chart `e` (`TauCeti.chartCotangentSymbol`) is jointly
-smooth on the parameters times the chart target times the nonzero frequencies. For a cutoff `ρ`
-with compact support in the chart target, the localized reading
-`(p, y, η) ↦ ρ(y) s_p(e⁻¹ y, ⟪η, ·⟫ ∘ de)` is then jointly smooth at all nonzero frequencies, the
-cutoff extending it by `0` off the chart target. -/
+/-- *Localized chart readings of smooth families.* Let $`p \mapsto s p` be a family of functions on
+the cotangent bundle, indexed by a real normed space, whose reading
+$`(p, y, \eta) \mapsto s_p(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` in the chart {lean}`e`
+({name}`TauCeti.chartCotangentSymbol`) is jointly smooth on the parameters times the chart target
+times the nonzero frequencies. For a cutoff {lean}`ρ` with compact support in the chart target, the
+localized reading
+$`(p, y, \eta) \mapsto \rho(y) s_p(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` is then jointly
+smooth at all nonzero frequencies, the cutoff extending it by $`0` off the chart target. -/
 theorem contDiffOn_mul_chartCotangentSymbol (ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     {s : P → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
@@ -184,7 +196,8 @@ theorem contDiffOn_mul_chartCotangentSymbol (ρ : 𝓓(⟨e.target, e.open_targe
     simp [hq]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The function `(y, η) ↦ ρ(y) s(e⁻¹ y, ⟪η, ·⟫ ∘ de)` is smooth away from the zero frequency. -/
+/-- The function $`(y, \eta) \mapsto \rho(y) s(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` is
+smooth away from the zero frequency. -/
 private theorem contDiffOn_chartHomogeneousSymbol (ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) :
@@ -198,10 +211,11 @@ private theorem contDiffOn_chartHomogeneousSymbol (ρ : 𝓓(⟨e.target, e.open
     fun p hp ↦ hp).smul contDiffOn_const
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **A smooth homogeneous function on the cotangent bundle read in a chart.** For a smooth
-positively homogeneous function `s` of degree `m` on the cotangent bundle of `M` and a cutoff `ρ`
-with compact support in the target of the chart `e`, the homogeneous symbol
-`(y, η) ↦ ρ(y) s(e⁻¹ y, ⟪η, ·⟫ ∘ de)` of degree `m` on `ℝⁿ`. -/
+/-- *A smooth homogeneous function on the cotangent bundle read in a chart.* For a smooth positively
+homogeneous function {lean}`s` of degree {lean}`m` on the cotangent bundle of {lean}`M` and a cutoff
+{lean}`ρ` with compact support in the target of the chart {lean}`e`, the homogeneous symbol
+$`(y, \eta) \mapsto \rho(y) s(e^{-1} y, \langle \eta, \cdot \rangle \circ de)` of degree {lean}`m`
+on $`\mathbb{R}^n`. -/
 def chartHomogeneousSymbol (ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) :
@@ -229,10 +243,11 @@ theorem chartHomogeneousSymbol_coefficient (ρ : 𝓓(⟨e.target, e.open_target
       ((ρ y : ℂ) * chartCotangentSymbol s e (y, η)) • ContinuousLinearMap.id ℂ ℂ :=
   (rfl)
 
-/-- **The principal symbol of a quantized homogeneous function.** The chart quantization, localized
-by `φ` and `ψ`, of the cut-off term of a smooth homogeneous function `s` on the cotangent bundle
-read in the chart `e` and localized by `ρ` has principal symbol `φ(e x) ψ(e x) ρ(e x) s(x, ξ)`,
-with the cutoffs read on `M` through the chart and extended by `0`. -/
+/-- *The principal symbol of a quantized homogeneous function.* The chart quantization, localized by
+{lean}`φ` and {lean}`ψ`, of the cut-off term of a smooth homogeneous function {lean}`s` on the
+cotangent bundle read in the chart {lean}`e` and localized by {lean}`ρ` has principal symbol
+$`\varphi(e x) \psi(e x) \rho(e x) s(x, \xi)`, with the cutoffs read on {lean}`M` through the chart
+and extended by $`0`. -/
 theorem classicalPrincipalSymbol_chartQuantization_ofHomogeneous
     (φ ψ ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (χ : FrequencyCutoff (CoordinateSpace n))
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
@@ -268,16 +283,20 @@ variable {ι : Type*} [Fintype ι] {c : ι → OpenPartialHomeomorph M (Coordina
   (ρ θ : ∀ i, 𝓓(⟨(c i).target, (c i).open_target⟩, ℝ)) (χ : FrequencyCutoff (CoordinateSpace n))
 
 variable (m) in
-/-- **A linear quantization of principal symbols.** For finitely many charts `cᵢ`, cutoffs `ρᵢ`
-and `θᵢ` with compact supports in their targets and a frequency cutoff `χ`, the operator
+/-- *A linear quantization of principal symbols.* For finitely many charts $`c_i`, cutoffs $`\rho_i`
+and $`\theta_i` with compact supports in their targets and a frequency cutoff {lean}`χ`, the
+operator
 
-`Q(s) = ∑ᵢ Op_{cᵢ}(aᵢ)`, `aᵢ(y, η) = χ(η) θᵢ(y) s(cᵢ⁻¹ y, ⟪η, ·⟫ ∘ dcᵢ)`,
+$`Q(s) = \sum_i \operatorname{Op}_{c_i}(a_i)`,
+$`a_i(y, \eta) = \chi(\eta) \theta_i(y) s(c_i^{-1} y, \langle \eta, \cdot \rangle \circ dc_i)`,
 
-where the chart quantization `Op_{cᵢ}` is localized by `ρᵢ` on the left and `θᵢ` on the right,
-depends linearly on the smooth homogeneous function `s` of degree `m` on the cotangent bundle.
-When `θᵢ = 1` on the support of `ρᵢ`, the principal symbol of `Q(s)` is `(∑ᵢ ρᵢ ∘ cᵢ) s`
-(`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization_apply`), hence `s` when the
-`ρᵢ ∘ cᵢ` add up to `1` (`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization`). -/
+where the chart quantization $`\operatorname{Op}_{c_i}` is localized by $`\rho_i` on the left and
+$`\theta_i` on the right, depends linearly on the smooth homogeneous function $`s` of degree
+{lean}`m` on the cotangent bundle. When $`\theta_i = 1` on the support of $`\rho_i`, the principal
+symbol of $`Q(s)` is $`(\sum_i \rho_i \circ c_i) s`
+({forward}`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization_apply`), hence $`s` when the
+$`\rho_i \circ c_i` add up to $`1`
+({forward}`TauCeti.classicalPrincipalSymbol_principalSymbolQuantization`). -/
 def principalSymbolQuantization :
     homogeneousCotangentSymbols n M m →ₗ[ℂ]
       (C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -298,7 +317,7 @@ def principalSymbolQuantization :
     simp [chartCotangentSymbol_apply, mul_left_comm]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Unfolding `TauCeti.principalSymbolQuantization`. -/
+/-- Unfolding {name}`TauCeti.principalSymbolQuantization`. -/
 theorem principalSymbolQuantization_apply (s : homogeneousCotangentSymbols n M m) :
     principalSymbolQuantization m hc ρ θ χ s = ∑ i, (c i).chartQuantization (hc i) (ρ i) (θ i)
       (ClassicalSymbol.ofHomogeneous χ ((c i).chartHomogeneousSymbol (hc i) (θ i) s.property)) :=
@@ -306,16 +325,16 @@ theorem principalSymbolQuantization_apply (s : homogeneousCotangentSymbols n M m
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 /-- The quantization of a principal symbol is a classical pseudodifferential operator of order
-`m`. -/
+{lean}`m`. -/
 theorem principalSymbolQuantization_mem_classicalPseudodifferentialOperators
     (s : homogeneousCotangentSymbols n M m) :
     principalSymbolQuantization m hc ρ θ χ s ∈ classicalPseudodifferentialOperators m :=
   Submodule.sum_mem _ fun i _ ↦
     (c i).chartQuantization_mem_classicalPseudodifferentialOperators (hc i) _ _ _
 
-/-- **The principal symbol of the quantization.** If `θᵢ = 1` on the support of `ρᵢ`, then the
-principal symbol of `Q(s)` at `(x, ξ)` is `(∑ᵢ ρᵢ(cᵢ x)) s(x, ξ)`, with the cutoffs read on `M`
-through the charts and extended by `0`. -/
+/-- *The principal symbol of the quantization.* If $`\theta_i = 1` on the support of $`\rho_i`, then
+the principal symbol of $`Q(s)` at $`(x, \xi)` is $`(\sum_i \rho_i(c_i x)) s(x, \xi)`, with the
+cutoffs read on {lean}`M` through the charts and extended by $`0`. -/
 theorem classicalPrincipalSymbol_principalSymbolQuantization_apply
     (hθ : ∀ i, ∀ y ∈ tsupport (ρ i), θ i y = 1) (s : homogeneousCotangentSymbols n M m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -331,8 +350,9 @@ theorem classicalPrincipalSymbol_principalSymbolQuantization_apply
     (fun z hz ↦ hθ i z hz) x
   rw [OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization_ofHomogeneous, h, h]
 
-/-- **The quantization inverts the principal symbol map**: if `θᵢ = 1` on the support of `ρᵢ`
-and the cutoffs `ρᵢ`, read on `M`, add up to `1`, then `σ_m(Q(s)) = s`. -/
+/-- *The quantization inverts the principal symbol map*: if $`\theta_i = 1` on the support of
+$`\rho_i` and the cutoffs $`\rho_i`, read on {lean}`M`, add up to $`1`, then $`\sigma_m(Q(s)) = s`.
+-/
 theorem classicalPrincipalSymbol_principalSymbolQuantization
     (hθ : ∀ i, ∀ y ∈ tsupport (ρ i), θ i y = 1)
     (hρ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ρ i) 1 x = 1)
@@ -346,9 +366,9 @@ end Quantization
 
 /-! ### Quantization of principal symbols -/
 
-/-- **Quantization of principal symbols.** Every smooth positively homogeneous function `s` of
-degree `m` on the cotangent bundle of `M` that vanishes over the complement of a compact set is
-the principal symbol of a classical pseudodifferential operator of order `m`. -/
+/-- *Quantization of principal symbols.* Every smooth positively homogeneous function {lean}`s` of
+degree {lean}`m` on the cotangent bundle of {lean}`M` that vanishes over the complement of a compact
+set is the principal symbol of a classical pseudodifferential operator of order {lean}`m`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n M m) {K : Set M} (hK : IsCompact K)
@@ -375,8 +395,8 @@ theorem exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol
 /-! ### Square partitions in charts -/
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- If the chart cutoffs `χᵢ`, read on `M`, have locally finite supports and squares adding up to
-`1`, then `∑ᵢ χᵢ(x)² z = z`. -/
+/-- If the chart cutoffs $`\chi_i`, read on {lean}`M`, have locally finite supports and squares
+adding up to $`1`, then $`\sum_i \chi_i(x)^2 z = z`. -/
 private theorem finsum_cutoffPullback_sq_mul {ι : Type*}
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -393,12 +413,14 @@ private theorem finsum_cutoffPullback_sq_mul {ι : Type*}
   rw [finsum_eq_sum_of_support_subset _ fun i hi ↦ hr fun h ↦ hi (by simp [h]),
     ← Finset.sum_mul, ← Complex.ofReal_sum, hsq', Complex.ofReal_one, one_mul]
 
-/-- **The principal symbol map is surjective on a σ-compact manifold**: every smooth positively
-homogeneous function of degree `m` on the cotangent bundle is the principal symbol of a classical
-pseudodifferential operator of order `m`. With `TauCeti.ker_classicalPrincipalSymbolLinearMap`,
-this is the exactness of `0 → Ψ^{m-1}(M) → Ψ^m(M) → S^m_hom(T*M \ 0) → 0`. The operator is a
-symmetric patched quantization `∑ᵢ χᵢ Op(aᵢ) χᵢ` over chart cutoffs `χᵢ` whose squares sum to `1`,
-where `aᵢ` is the cut-off term of the function read in the `i`-th chart. -/
+/-- *The principal symbol map is surjective on a σ-compact manifold*: every smooth positively
+homogeneous function of degree {lean}`m` on the cotangent bundle is the principal symbol of a
+classical pseudodifferential operator of order {lean}`m`. With
+{name}`TauCeti.ker_classicalPrincipalSymbolLinearMap`, this is the exactness of
+$`0 \to \Psi^{m-1}(M) \to \Psi^m(M) \to S^m_{\mathrm{hom}}(T^*M \setminus 0) \to 0`. The operator is
+a symmetric patched quantization $`\sum_i \chi_i \operatorname{Op}(a_i) \chi_i` over chart cutoffs
+$`\chi_i` whose squares sum to $`1`, where $`a_i` is the cut-off term of the function read in the
+$`i`-th chart. -/
 theorem classicalPrincipalSymbolLinearMap_surjective [SigmaCompactSpace M] :
     Function.Surjective (classicalPrincipalSymbolLinearMap n M m) := by
   rintro ⟨s, hs⟩
@@ -434,11 +456,12 @@ theorem classicalPrincipalSymbolLinearMap_surjective [SigmaCompactSpace M] :
     finsum_cutoffPullback_sq_mul he hχ hsq]
 
 open scoped ComplexOrder in
-/-- **Operators of every order with positive principal symbol.** On a σ-compact manifold, for every
-real `m` there is a classical pseudodifferential operator of order `m` whose principal symbol is
-real and positive at every nonzero covector. It is the symmetric patched quantization
-`∑ᵢ χᵢ Op(‖η‖ ^ m) χᵢ` over chart cutoffs `χᵢ` whose squares sum to `1`, with principal symbol
-`∑ᵢ χᵢ(x)² ‖ηᵢ‖ ^ m`, where `ηᵢ` is the frequency of `ξ` in the `i`-th chart. -/
+/-- *Operators of every order with positive principal symbol.* On a σ-compact manifold, for every
+real {lean}`m` there is a classical pseudodifferential operator of order {lean}`m` whose principal
+symbol is real and positive at every nonzero covector. It is the symmetric patched quantization
+$`\sum_i \chi_i \operatorname{Op}(\|\eta\|^m) \chi_i` over chart cutoffs $`\chi_i` whose squares sum
+to $`1`, with principal symbol $`\sum_i \chi_i(x)^2 \|\eta_i\|^m`, where $`\eta_i` is the frequency
+of $`\xi` in the $`i`-th chart. -/
 theorem exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_pos
     [SigmaCompactSpace M] (m : ℝ) :
     ∃ P ∈ classicalPseudodifferentialOperators (n := n) (M := M) m,
@@ -488,9 +511,9 @@ theorem exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol
 
 /-! ### Symmetric localization -/
 
-/-- **The principal symbol of a localized operator.** For cutoffs `φ` and `ψ` in a chart `e`, read
-on `M` through the chart and extended by `0`, the principal symbol of `u ↦ φ · P (ψ u)` is
-`φ(x) ψ(x) σ_m(P)(x, ξ)`. -/
+/-- *The principal symbol of a localized operator.* For cutoffs {lean}`φ` and {lean}`ψ` in a chart
+{lean}`e`, read on {lean}`M` through the chart and extended by $`0`, the principal symbol of
+$`u \mapsto \varphi \cdot P(\psi u)` is $`\varphi(x) \psi(x) \sigma_m(P)(x, \xi)`. -/
 theorem classicalPrincipalSymbol_mulLeft_comp_comp_mulLeft
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

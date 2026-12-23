@@ -8,53 +8,58 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.IsManifold.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of full symbols in charts
 
-Let `M` be a manifold modelled on `ℝⁿ`. A full symbol of an operator `P` on the complex-valued
-smooth functions on `M` in a chart `e` (`TauCeti.HasChartFullSymbol`) is a single classical symbol
-`a` on `ℝⁿ` whose chart quantizations agree with the compressions `φ P ψ` modulo order `-∞` for
-**all** cutoffs `φ`, `ψ` with compact supports in the chart target. This file shows that every
-classical pseudodifferential operator has full symbols in every chart that is relatively compact
-in a larger chart, and deduces that the full symbols of an operator determine it modulo order
-`-∞`. The same results for operators between vector bundles are in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.Existence`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. A full symbol of an operator $`P` on the
+complex-valued smooth functions on $`M` in a chart $`e` ({name}`TauCeti.HasChartFullSymbol`) is a
+single classical symbol $`a` on $`\mathbb{R}^n` whose chart quantizations agree with the
+compressions $`\varphi P \psi` modulo order $`-\infty` for *all* cutoffs $`\varphi`, $`\psi` with
+compact supports in the chart target. This file shows that every classical pseudodifferential
+operator has full symbols in every chart that is relatively compact in a larger chart, and deduces
+that the full symbols of an operator determine it modulo order $`-\infty`. The same results for
+operators between vector bundles are in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.Existence`.
 
-Full symbols need not exist in an arbitrary chart, since a symbol on `ℝⁿ` is bounded with all its
-derivatives on compact sets of positions, while an operator may degenerate at the boundary of the
-chart target. On `M = (0, 1)` with the identity chart, multiplication by `1 / x` is a classical
-operator of order `0`, and its full symbol would have the principal part `1 / x` on `(0, 1)`. A
-homogeneous term on `ℝ` is continuous, hence bounded near `x = 0` on the unit sphere of
-frequencies, so no such symbol exists.
+Full symbols need not exist in an arbitrary chart, since a symbol on $`\mathbb{R}^n` is bounded with
+all its derivatives on compact sets of positions, while an operator may degenerate at the boundary
+of the chart target. On $`M = (0, 1)` with the identity chart, multiplication by $`1 / x` is a
+classical operator of order $`0`, and its full symbol would have the principal part $`1 / x` on
+$`(0, 1)`. A homogeneous term on $`\mathbb{R}` is continuous, hence bounded near $`x = 0` on the
+unit sphere of frequencies, so no such symbol exists.
 
-* `TauCeti.exists_hasChartFullSymbol`: let `e` be a chart with the same inverse as a chart `e₁` on
-  its target, which lies in a compact subset `K` of the target of `e₁`. Then every classical
-  pseudodifferential operator `P` of order `m` has a full symbol of order `m` in `e`. It is the
-  symbol `a` of the chart compression `ρ P ρ` in `e₁`, for a cutoff `ρ` equal to `1` near `K`. For
-  cutoffs `φ`, `ψ` in `e`, on whose supports `ρ` equals `1`, the chart quantization of `a`
-  localized by `φ` and `ψ` is exactly `φ P ψ`
-  (`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft_of_eq_one`), read in `e₁`
-  or in `e` alike (`OpenPartialHomeomorph.chartQuantization_eq_of_eqOn_symm`,
-  `OpenPartialHomeomorph.complexCutoffPullback_congr`).
-* `TauCeti.exists_forall_hasChartFullSymbol`: every point `x` of `M` lies in the source of a chart
-  `eₓ` of the maximal atlas in which every classical pseudodifferential operator has a full symbol
-  (`OpenPartialHomeomorph.exists_mem_maximalAtlas_target_subset_isCompact`).
-* `TauCeti.exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChartFullSymbol`:
-  on a σ-compact manifold, such charts carry cutoffs `φᵢ` whose pullbacks add up to `1` and cutoffs
-  `ψᵢ` equal to `1` near their supports, with locally finite chart preimages, as the patched
-  quantization `TauCeti.patchedQuantization` needs.
-* `TauCeti.sub_mem_smoothingPseudodifferentialOperators_iff_forall_hasChartFullSymbol`: two
-  classical pseudodifferential operators of order `m` differ by an operator of order `-∞` exactly
-  when every full symbol of the first, in every chart, is a full symbol of the second. Conversely,
-  `TauCeti.hasChartFullSymbol_patchedQuantization` builds an operator with prescribed full symbols
-  from a compatible family over a locally finite family of charts.
+* {forward}`TauCeti.exists_hasChartFullSymbol`: let $`e` be a chart with the same inverse as a chart
+  $`e_1` on its target, which lies in a compact subset $`K` of the target of $`e_1`. Then every
+  classical pseudodifferential operator $`P` of order $`m` has a full symbol of order $`m` in $`e`.
+  It is the symbol $`a` of the chart compression $`\rho P \rho` in $`e_1`, for a cutoff $`\rho`
+  equal to $`1` near $`K`. For cutoffs $`\varphi`, $`\psi` in $`e`, on whose supports $`\rho` equals
+  $`1`, the chart quantization of $`a` localized by $`\varphi` and $`\psi` is exactly
+  $`\varphi P \psi`
+  ({name}`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft_of_eq_one`), read in
+  $`e_1` or in $`e` alike ({name}`OpenPartialHomeomorph.chartQuantization_eq_of_eqOn_symm`,
+  {name}`OpenPartialHomeomorph.complexCutoffPullback_congr`).
+* {forward}`TauCeti.exists_forall_hasChartFullSymbol`: every point $`x` of $`M` lies in the source
+  of a chart $`e_x` of the maximal atlas in which every classical pseudodifferential operator has a
+  full symbol ({name}`OpenPartialHomeomorph.exists_mem_maximalAtlas_target_subset_isCompact`).
+* {forward}`TauCeti.exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChartFullSymbol`:
+  on a σ-compact manifold, such charts carry cutoffs $`\varphi_i` whose pullbacks add up to $`1` and
+  cutoffs $`\psi_i` equal to $`1` near their supports, with locally finite chart preimages, as the
+  patched quantization {name}`TauCeti.patchedQuantization` needs.
+* {forward}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_iff_forall_hasChartFullSymbol`: two
+  classical pseudodifferential operators of order $`m` differ by an operator of order $`-\infty`
+  exactly when every full symbol of the first, in every chart, is a full symbol of the second.
+  Conversely, {name}`TauCeti.hasChartFullSymbol_patchedQuantization` builds an operator with
+  prescribed full symbols from a compatible family over a locally finite family of charts.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Propositions 5.1 and 5.2.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Propositions 5.1 and 5.2.
 -/
 
 public section
@@ -73,11 +78,11 @@ variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (CoordinateSp
   {P P' : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Full symbols exist in relatively compact charts.** Let `e` be a chart of the maximal atlas
-with the same inverse as a chart `e₁` of the maximal atlas on its target, which lies in a compact
-subset `K` of the target of `e₁`. Then every classical pseudodifferential operator `P` of order
-`m` has a full symbol of order `m` in `e`: the symbol of the chart compression of `P` in `e₁` by a
-cutoff equal to `1` near `K`. -/
+/-- *Full symbols exist in relatively compact charts.* Let {lean}`e` be a chart of the maximal atlas
+with the same inverse as a chart {lean}`e₁` of the maximal atlas on its target, which lies in a
+compact subset {lean}`K` of the target of {lean}`e₁`. Then every classical pseudodifferential
+operator {lean}`P` of order {lean}`m` has a full symbol of order {lean}`m` in {lean}`e`: the symbol
+of the chart compression of {lean}`P` in {lean}`e₁` by a cutoff equal to $`1` near {lean}`K`. -/
 theorem exists_hasChartFullSymbol (hP : P ∈ classicalPseudodifferentialOperators m)
     {e₁ : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -110,9 +115,9 @@ theorem exists_hasChartFullSymbol (hP : P ∈ classicalPseudodifferentialOperato
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
-/-- **Charts in which every operator has a full symbol.** Every point `x` of `M` lies in the
-source of a chart `eₓ` of the maximal atlas such that every classical pseudodifferential operator
-of every order `m` has a full symbol of order `m` in `eₓ`. -/
+/-- *Charts in which every operator has a full symbol.* Every point $`x` of {lean}`M` lies in the
+source of a chart $`e_x` of the maximal atlas such that every classical pseudodifferential operator
+of every order $`m` has a full symbol of order $`m` in $`e_x`. -/
 theorem exists_forall_hasChartFullSymbol :
     ∃ (e : M → OpenPartialHomeomorph M (CoordinateSpace n))
       (he : ∀ x, e x ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M),
@@ -127,10 +132,10 @@ theorem exists_forall_hasChartFullSymbol :
   exact ⟨e, he, hx, fun m P hP x ↦
     exists_hasChartFullSymbol hP (he₁ x) (hK x) (hKe₁ x) (he x) (heK x) (hsymm x)⟩
 
-/-- **Charts with full symbols and cutoffs for patched quantizations.** On a σ-compact manifold
-there are charts `eᵢ` of the maximal atlas in which every classical pseudodifferential operator of
-every order `m` has a full symbol of order `m`, with cutoffs `φᵢ` whose pullbacks add up to `1`
-and cutoffs `ψᵢ` equal to `1` near their supports, whose chart preimages form a locally finite
+/-- *Charts with full symbols and cutoffs for patched quantizations.* On a σ-compact manifold there
+are charts $`e_i` of the maximal atlas in which every classical pseudodifferential operator of every
+order $`m` has a full symbol of order $`m`, with cutoffs $`\varphi_i` whose pullbacks add up to $`1`
+and cutoffs $`\psi_i` equal to $`1` near their supports, whose chart preimages form a locally finite
 family. -/
 theorem exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChartFullSymbol
     [SigmaCompactSpace M] :
@@ -150,9 +155,10 @@ theorem exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChart
   exact ⟨κ, fun i ↦ e (c i), fun i ↦ he (c i), φ, ψ, hS, hφ, hψ,
     fun m P hP i ↦ hfull m P hP (c i)⟩
 
-/-- **Operators are determined by their full symbols.** Two classical pseudodifferential operators
-`P` and `P'` of order `m` differ by an operator of order `-∞` exactly when every full symbol of
-`P`, in every chart of the maximal atlas, is a full symbol of `P'`. -/
+/-- *Operators are determined by their full symbols.* Two classical pseudodifferential operators
+{lean}`P` and {lean}`P'` of order {lean}`m` differ by an operator of order $`-\infty` exactly when
+every full symbol of {lean}`P`, in every chart of the maximal atlas, is a full symbol of {lean}`P'`.
+-/
 theorem sub_mem_smoothingPseudodifferentialOperators_iff_forall_hasChartFullSymbol
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hP' : P' ∈ classicalPseudodifferentialOperators m) :

@@ -10,57 +10,68 @@ public import TauCeti.Analysis.Pseudodifferential.Sobolev
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation
 public import TauCeti.Geometry.Manifold.Sobolev.Completion
 public import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart quantizations on the Sobolev spaces of a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`, read through finitely many charts `eᵢ` of its maximal
-atlas and cutoffs `φᵢ` whose readings on `M` add up to `1`, with Sobolev spaces `H^r(M)`
-(`TauCeti.chartSobolevSpace`). For symbols `Tᵢ` of order `m` with compact spatial support and
-cutoffs `ψᵢ`, `θᵢ` in the charts `eᵢ`, the operator
-`u ↦ ∑ᵢ (θᵢ · Op(Tᵢ) (ψᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ` extends to a continuous linear map
-`H^r(M) → H^{r - m}(M)` for every real `r` (`TauCeti.chartSobolevQuantization`), built from the
-readings in and pullbacks from the charts. Its norm is controlled by those of the operators
-`Op(Tᵢ) : H^r(ℝⁿ) → H^{r - m}(ℝⁿ)`, so it is bounded uniformly for symbols with uniformly bounded
-seminorms (`TauCeti.exists_forall_norm_chartSobolevQuantization_le`), and it depends continuously
-on parameter-dependent symbols, viewed as symbols of any larger order
-(`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbol`). An
-integral formula `Op(Tᵢ) = c ∫ g(t) Op(Tᵢ(t)) dμ(t)` holding in every chart holds for the chart
-quantizations, composed with fixed operators on both sides
-(`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`). On smooth functions, the same
-operator makes sense for symbols without compact spatial support
-(`TauCeti.patchedSymbolQuantization`), and it is linear in the symbols.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, read through finitely many charts $`e_i` of its
+maximal atlas and cutoffs $`\varphi_i` whose readings on $`M` add up to $`1`, with Sobolev spaces
+$`H^r(M)` ({name}`TauCeti.chartSobolevSpace`). For symbols $`T_i` of order $`m` with compact spatial
+support and cutoffs $`\psi_i`, $`\theta_i` in the charts $`e_i`, the operator
+$`u \mapsto \sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\psi_i \cdot (u \circ e_i^{-1}))) \circ e_i`
+extends to a continuous linear map $`H^r(M) \to H^{r - m}(M)` for every real $`r`
+({forward}`TauCeti.chartSobolevQuantization`), built from the readings in and pullbacks from the
+charts. Its norm is controlled by those of the operators
+$`\operatorname{Op}(T_i) : H^r(\mathbb{R}^n) \to H^{r - m}(\mathbb{R}^n)`, so it is bounded
+uniformly for symbols with uniformly bounded seminorms
+({forward}`TauCeti.exists_forall_norm_chartSobolevQuantization_le`), and it depends continuously on
+parameter-dependent symbols, viewed as symbols of any larger order
+({forward}`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbol`). An
+integral formula $`\operatorname{Op}(T_i) = c \int g(t) \operatorname{Op}(T_i(t)) \, d\mu(t)`
+holding in every chart holds for the chart quantizations, composed with fixed operators on both
+sides ({forward}`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`). On smooth functions,
+the same operator makes sense for symbols without compact spatial support
+({forward}`TauCeti.patchedSymbolQuantization`), and it is linear in the symbols.
 
 ## Main definitions
 
-* `TauCeti.chartSobolevQuantization`: the chart quantization `H^r(M) → H^{r - m}(M)` of symbols
-  localized in the charts of a chart partition.
-* `TauCeti.patchedSymbolQuantization`: the operator `u ↦ ∑ᵢ (θᵢ · Op(Tᵢ) (φᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ`
-  on smooth functions, for arbitrary symbols `Tᵢ`.
+* {forward}`TauCeti.chartSobolevQuantization`: the chart quantization $`H^r(M) \to H^{r - m}(M)` of
+  symbols localized in the charts of a chart partition.
+* {forward}`TauCeti.patchedSymbolQuantization`: the operator
+  $`u \mapsto \sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\varphi_i \cdot (u \circ e_i^{-1}))) \circ e_i`
+  on smooth functions, for arbitrary symbols $`T_i`.
 
 ## Main results
 
-* `TauCeti.chartSobolevQuantization_def`: it is `∑ᵢ (pullback through θᵢ) ∘ Op(Tᵢ) ∘ (reading
-  through ψᵢ)`.
-* `TauCeti.chartSobolevQuantization_toChartSobolevSpace`: on smooth functions it is the patched
-  quantization `u ↦ ∑ᵢ (θᵢ · Op(Tᵢ) (ψᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ`.
-* `TauCeti.chartSobolevQuantization_toChartSobolevSpace_eq_sum_chartQuantization`: for classical
-  symbols, this is the sum of the chart quantizations `OpenPartialHomeomorph.chartQuantization`.
-* `TauCeti.chartSobolevInclusion_comp_chartSobolevQuantization`: raising the order of the symbols
-  is following the quantization by an inclusion of Sobolev spaces.
-* `TauCeti.chartSobolevQuantization_comp_chartSobolevInclusion`: the chart quantization commutes
-  with the inclusions of Sobolev spaces.
-* `TauCeti.chartSobolevQuantization_eq_chartSobolevInclusion`: the chart quantization of the
-  symbols `χᵢ(x)`, with `χᵢ` and `θᵢ` equal to `1` on the support of `φᵢ`, is the inclusion
-  `H^r(M) ⊆ H^{r - m}(M)`.
-* `TauCeti.chartSobolevQuantization_sub`: the chart quantization is additive in the symbols.
-* `TauCeti.exists_forall_norm_chartSobolevQuantization_le`,
-  `TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbol`: uniform
-  bounds and continuity in the symbols.
-* `TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`: integral formulas in the charts
-  pass to the chart quantization.
-* `TauCeti.patchedSymbolQuantization_add`, `TauCeti.patchedSymbolQuantization_smul`,
-  `TauCeti.patchedSymbolQuantization_zero`: the patched quantization is linear in the symbols.
+* {forward}`TauCeti.chartSobolevQuantization_def`: it is
+  $`\sum_i (\text{pullback through } \theta_i) \circ \operatorname{Op}(T_i) \circ (\text{reading through } \psi_i)`.
+* {forward}`TauCeti.chartSobolevQuantization_toChartSobolevSpace`: on smooth functions it is the
+  patched quantization
+  $`u \mapsto \sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\psi_i \cdot (u \circ e_i^{-1}))) \circ e_i`.
+* {forward}`TauCeti.chartSobolevQuantization_toChartSobolevSpace_eq_sum_chartQuantization`: for
+  classical symbols, this is the sum of the chart quantizations
+  {name}`OpenPartialHomeomorph.chartQuantization`.
+* {forward}`TauCeti.chartSobolevInclusion_comp_chartSobolevQuantization`: raising the order of the
+  symbols is following the quantization by an inclusion of Sobolev spaces.
+* {forward}`TauCeti.chartSobolevQuantization_comp_chartSobolevInclusion`: the chart quantization
+  commutes with the inclusions of Sobolev spaces.
+* {forward}`TauCeti.chartSobolevQuantization_eq_chartSobolevInclusion`: the chart quantization of
+  the symbols $`\chi_i(x)`, with $`\chi_i` and $`\theta_i` equal to $`1` on the support of
+  $`\varphi_i`, is the inclusion $`H^r(M) \subseteq H^{r - m}(M)`.
+* {forward}`TauCeti.chartSobolevQuantization_sub`: the chart quantization is additive in the
+  symbols.
+* {forward}`TauCeti.exists_forall_norm_chartSobolevQuantization_le`,
+  {forward}`TauCeti.continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbol`:
+  uniform bounds and continuity in the symbols.
+* {forward}`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`: integral formulas in the
+  charts pass to the chart quantization.
+* {forward}`TauCeti.patchedSymbolQuantization_add`,
+  {forward}`TauCeti.patchedSymbolQuantization_smul`,
+  {forward}`TauCeti.patchedSymbolQuantization_zero`: the patched quantization is linear in the
+  symbols.
 -/
 
 public section
@@ -79,14 +90,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 section PatchedSymbolQuantization
 
-/-- **Patched quantization of symbols.** For finitely many charts `eᵢ` with cutoffs `φᵢ` and `θᵢ`
-in their targets and symbols `Tᵢ` of order `m`, the complex-linear operator on smooth functions
-sending `u` to the sum over `i` of the pullbacks through `θᵢ` of `Op(Tᵢ) (φᵢ · (u ∘ eᵢ⁻¹))`. On
-smooth functions it is the chart quantization `TauCeti.chartSobolevQuantization` of symbols with
-compact spatial support
-(`TauCeti.chartSobolevQuantization_toChartSobolevSpace`); it needs no
-support condition. The patched weakly parametric resolvent parametrices of elliptic operators are
-of this form. -/
+/-- *Patched quantization of symbols.* For finitely many charts $`e_i` with cutoffs $`\varphi_i` and
+$`\theta_i` in their targets and symbols $`T_i` of order {lean}`m`, the complex-linear operator on
+smooth functions sending $`u` to the sum over $`i` of the pullbacks through $`\theta_i` of
+$`\operatorname{Op}(T_i) (\varphi_i \cdot (u \circ e_i^{-1}))`. On smooth functions it is the chart
+quantization {forward}`TauCeti.chartSobolevQuantization` of symbols with compact spatial support
+({forward}`TauCeti.chartSobolevQuantization_toChartSobolevSpace`); it needs no support condition.
+The patched weakly parametric resolvent parametrices of elliptic operators are of this form. -/
 def patchedSymbolQuantization {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -116,8 +126,8 @@ def patchedSymbolQuantization {ι : Type*} [Fintype ι]
     rw [ContMDiffMap.complex_smul_apply, ContMDiffMap.coe_ofContDiff, ContMDiffMap.coe_ofContDiff,
       ← smul_eq_mul, ← quantizeSchwartzValue_smul_right, map_smul]
 
-/-- The patched quantization sends `u` to the sum over the charts of the pullbacks through `θᵢ` of
-`Op(Tᵢ) (φᵢ · (u ∘ eᵢ⁻¹))`. -/
+/-- The patched quantization sends {lean}`u` to the sum over the charts of the pullbacks through
+$`\theta_i` of $`\operatorname{Op}(T_i) (\varphi_i \cdot (u \circ e_i^{-1}))`. -/
 @[simp]
 theorem patchedSymbolQuantization_apply {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -181,14 +191,15 @@ variable {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (Coordina
   (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (φ θ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) {m : ℝ}
 
-/-- The **chart quantization on the Sobolev scale** of symbols `Tᵢ` of order `m` with compact
-spatial support, localized in the charts `eᵢ` of a chart partition `φ`: the continuous linear map
-`H^r(M) → H^{r - m}(M)` that reads in each chart `eᵢ` through the cutoff `ψᵢ`
-(`TauCeti.chartSobolevReading`), applies `Op(Tᵢ) : H^r(ℝⁿ) → H^{r - m}(ℝⁿ)`
-(`TauCeti.Symbol.quantizeSobolev`), pulls back through the cutoff `θᵢ`
-(`TauCeti.chartSobolevPullback`) and adds up. On smooth functions it is
-`u ↦ ∑ᵢ (θᵢ · Op(Tᵢ) (ψᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ`
-(`TauCeti.chartSobolevQuantization_toChartSobolevSpace`). -/
+/-- The *chart quantization on the Sobolev scale* of symbols $`T_i` of order {lean}`m` with compact
+spatial support, localized in the charts $`e_i` of a chart partition {lean}`φ`: the continuous
+linear map $`H^r(M) \to H^{r - m}(M)` that reads in each chart $`e_i` through the cutoff $`\psi_i`
+({name}`TauCeti.chartSobolevReading`), applies
+$`\operatorname{Op}(T_i) : H^r(\mathbb{R}^n) \to H^{r - m}(\mathbb{R}^n)`
+({name}`TauCeti.Symbol.quantizeSobolev`), pulls back through the cutoff $`\theta_i`
+({name}`TauCeti.chartSobolevPullback`) and adds up. On smooth functions it is
+$`u \mapsto \sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\psi_i \cdot (u \circ e_i^{-1}))) \circ e_i`
+({forward}`TauCeti.chartSobolevQuantization_toChartSobolevSpace`). -/
 def chartSobolevQuantization (T : ι → Symbol n ℂ ℂ m)
     (hT : ∀ i, (T i).HasCompactSpatialSupport) (r : ℝ) :
     chartSobolevSpace he φ r →L[ℂ] chartSobolevSpace he φ (r - m) :=
@@ -196,7 +207,8 @@ def chartSobolevQuantization (T : ι → Symbol n ℂ ℂ m)
     chartSobolevReading he φ (he i) (ψ i) r
 
 /-- The chart quantization on the Sobolev scale is the sum over the charts of the reading through
-`ψᵢ`, the operator `Op(Tᵢ) : H^r(ℝⁿ) → H^{r - m}(ℝⁿ)` and the pullback through `θᵢ`. -/
+$`\psi_i`, the operator $`\operatorname{Op}(T_i) : H^r(\mathbb{R}^n) \to H^{r - m}(\mathbb{R}^n)`
+and the pullback through $`\theta_i`. -/
 theorem chartSobolevQuantization_def (T : ι → Symbol n ℂ ℂ m)
     (hT : ∀ i, (T i).HasCompactSpatialSupport) (r : ℝ) :
     chartSobolevQuantization he φ θ ψ T hT r =
@@ -206,7 +218,8 @@ theorem chartSobolevQuantization_def (T : ι → Symbol n ℂ ℂ m)
 
 variable {φ} in
 /-- On smooth functions, the chart quantization on the Sobolev scale is the patched quantization
-`u ↦ ∑ᵢ (θᵢ · Op(Tᵢ) (ψᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ` (`TauCeti.patchedSymbolQuantization`). -/
+$`u \mapsto \sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\psi_i \cdot (u \circ e_i^{-1}))) \circ e_i`
+({name}`TauCeti.patchedSymbolQuantization`). -/
 @[simp]
 theorem chartSobolevQuantization_toChartSobolevSpace
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) (T : ι → Symbol n ℂ ℂ m)
@@ -224,11 +237,13 @@ theorem chartSobolevQuantization_toChartSobolevSpace
   simp only [ContMDiffMap.coe_ofContDiff, HasCompactSupport.toSchwartzMap_toFun]
 
 variable {φ} in
-/-- **Chart quantizations of classical symbols on smooth functions.** For classical symbols `cᵢ`,
+/-- *Chart quantizations of classical symbols on smooth functions.* For classical symbols $`c_i`,
 the chart quantization on the Sobolev scale is, on smooth functions, the sum over the charts of the
-chart quantizations `u ↦ (θᵢ · Op(cᵢ) (ψᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ` of the `cᵢ`
-(`OpenPartialHomeomorph.chartQuantization`), each a classical pseudodifferential operator of order
-`m` (`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`). -/
+chart quantizations
+$`u \mapsto (\theta_i \cdot \operatorname{Op}(c_i) (\psi_i \cdot (u \circ e_i^{-1}))) \circ e_i` of
+the $`c_i` ({name}`OpenPartialHomeomorph.chartQuantization`), each a classical pseudodifferential
+operator of order {lean}`m`
+({name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`). -/
 theorem chartSobolevQuantization_toChartSobolevSpace_eq_sum_chartQuantization
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) (c : ι → ClassicalSymbol n ℂ ℂ m)
     (hc : ∀ i, (c i).toSymbol.HasCompactSpatialSupport) (r : ℝ)
@@ -252,7 +267,8 @@ theorem chartSobolevQuantization_sub (T T' : ι → Symbol n ℂ ℂ m)
     ContinuousLinearMap.sub_comp]
 
 /-- The operator norm of the chart quantization on the Sobolev scale is at most the sum over the
-charts of the norms of the readings, of the operators `Op(Tᵢ)` and of the pullbacks. -/
+charts of the norms of the readings, of the operators $`\operatorname{Op}(T_i)` and of the
+pullbacks. -/
 theorem norm_chartSobolevQuantization_le (T : ι → Symbol n ℂ ℂ m)
     (hT : ∀ i, (T i).HasCompactSpatialSupport) (r : ℝ) :
     ‖chartSobolevQuantization he φ θ ψ T hT r‖ ≤
@@ -264,9 +280,9 @@ theorem norm_chartSobolevQuantization_le (T : ι → Symbol n ℂ ℂ m)
   exact ((ContinuousLinearMap.opNorm_comp_le _ _).trans
     (by gcongr; exact ContinuousLinearMap.opNorm_comp_le _ _)).trans_eq (mul_assoc _ _ _).symm
 
-/-- **Continuity in the symbols.** If the operators `Op(Tᵢ(a)) : H^r(ℝⁿ) → H^{r - m}(ℝⁿ)` depend
-continuously on a parameter `a ∈ s` in operator norm, so does the chart quantization on the
-Sobolev scale. -/
+/-- *Continuity in the symbols.* If the operators
+$`\operatorname{Op}(T_i(a)) : H^r(\mathbb{R}^n) \to H^{r - m}(\mathbb{R}^n)` depend continuously on
+a parameter $`a \in s` in operator norm, so does the chart quantization on the Sobolev scale. -/
 theorem continuousOn_chartSobolevQuantization {α : Type*} [TopologicalSpace α]
     {T : α → ι → Symbol n ℂ ℂ m} (hT : ∀ a i, (T a i).HasCompactSpatialSupport) {r : ℝ}
     {s : Set α} (hcont : ∀ i, ContinuousOn (fun a ↦ (T a i).quantizeSobolev (hT a i) r) s) :
@@ -276,9 +292,9 @@ theorem continuousOn_chartSobolevQuantization {α : Type*} [TopologicalSpace α]
     continuousOn_const.clm_comp ((hcont i).clm_comp continuousOn_const)
 
 variable {φ} in
-/-- **Raising the order of the symbols.** Viewing the symbols `Tᵢ` of order `m` as symbols of a
-larger order `m'` gives the chart quantization `H^r(M) → H^{r - m'}(M)`, which is the one of order
-`m` followed by the inclusion `H^{r - m}(M) ⊆ H^{r - m'}(M)`. -/
+/-- *Raising the order of the symbols.* Viewing the symbols $`T_i` of order {lean}`m` as symbols of
+a larger order {lean}`m'` gives the chart quantization $`H^r(M) \to H^{r - m'}(M)`, which is the one
+of order {lean}`m` followed by the inclusion $`H^{r - m}(M) \subseteq H^{r - m'}(M)`. -/
 theorem chartSobolevInclusion_comp_chartSobolevQuantization
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {m' : ℝ} (h : m ≤ m')
     (T : ι → Symbol n ℂ ℂ m) (hT : ∀ i, (T i).HasCompactSpatialSupport)
@@ -291,9 +307,9 @@ theorem chartSobolevInclusion_comp_chartSobolevQuantization
   simp [Symbol.coefficient_inclusion]
 
 variable {φ} in
-/-- **Changing the Sobolev order.** The chart quantization on the Sobolev scale commutes with the
-inclusions of Sobolev spaces: for `r ≤ r'`, quantizing the inclusion in `H^r(M)` of an element of
-`H^{r'}(M)` gives the inclusion in `H^{r - m}(M)` of its quantization in `H^{r' - m}(M)`. -/
+/-- *Changing the Sobolev order.* The chart quantization on the Sobolev scale commutes with the
+inclusions of Sobolev spaces: for $`r \le r'`, quantizing the inclusion in $`H^r(M)` of an element
+of $`H^{r'}(M)` gives the inclusion in $`H^{r - m}(M)` of its quantization in $`H^{r' - m}(M)`. -/
 theorem chartSobolevQuantization_comp_chartSobolevInclusion
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) (T : ι → Symbol n ℂ ℂ m)
     (hT : ∀ i, (T i).HasCompactSpatialSupport) {r r' : ℝ} (h : r ≤ r') :
@@ -304,10 +320,10 @@ theorem chartSobolevQuantization_comp_chartSobolevInclusion
   simp [chartSobolevQuantization_toChartSobolevSpace he θ ψ hφ]
 
 variable {φ} in
-/-- **The identity as a chart quantization, on smooth functions.** If the symbols `Tᵢ` are
-`χᵢ(x)`, and `χᵢ` and `θᵢ` are `1` on the support of `φᵢ`, then
-`∑ᵢ (θᵢ · Op(Tᵢ) (φᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ = u`: `Op(Tᵢ)` is multiplication by `χᵢ`, and the `φᵢ`
-add up to `1`. -/
+/-- *The identity as a chart quantization, on smooth functions.* If the symbols $`T_i` are
+$`\chi_i(x)`, and $`\chi_i` and $`\theta_i` are $`1` on the support of $`\varphi_i`, then
+$`\sum_i (\theta_i \cdot \operatorname{Op}(T_i)(\varphi_i \cdot (u \circ e_i^{-1}))) \circ e_i = u`:
+$`\operatorname{Op}(T_i)` is multiplication by $`\chi_i`, and the $`\varphi_i` add up to $`1`. -/
 theorem sum_complexCutoffPullback_quantizeSchwartzValue_eq_self
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {χ : ι → CoordinateSpace n → ℝ}
     (hφχ : ∀ i, ∀ x ∈ tsupport (φ i), χ i x = 1) (hφθ : ∀ i, ∀ x ∈ tsupport (φ i), θ i x = 1)
@@ -342,10 +358,10 @@ theorem sum_complexCutoffPullback_quantizeSchwartzValue_eq_self
   simp only [hsum, ← Finset.sum_mul, sum_complexCutoffPullback_one_eq_one he φ hφ, one_mul]
 
 variable {φ} in
-/-- **The identity as a chart quantization.** If the symbols `Tᵢ` of order `m ≥ 0` are `χᵢ(x)`, and
-`χᵢ` and `θᵢ` are `1` on the support of `φᵢ`, then the chart quantization
-`H^r(M) → H^{r - m}(M)` of the `Tᵢ`, reading through the `φᵢ` and pulling back through the `θᵢ`, is
-the inclusion `H^r(M) ⊆ H^{r - m}(M)`. -/
+/-- *The identity as a chart quantization.* If the symbols $`T_i` of order $`m \ge 0` are
+$`\chi_i(x)`, and $`\chi_i` and $`\theta_i` are $`1` on the support of $`\varphi_i`, then the chart
+quantization $`H^r(M) \to H^{r - m}(M)` of the $`T_i`, reading through the $`\varphi_i` and pulling
+back through the $`\theta_i`, is the inclusion $`H^r(M) \subseteq H^{r - m}(M)`. -/
 theorem chartSobolevQuantization_eq_chartSobolevInclusion
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {χ : ι → CoordinateSpace n → ℝ}
     (hφχ : ∀ i, ∀ x ∈ tsupport (φ i), χ i x = 1) (hφθ : ∀ i, ∀ x ∈ tsupport (φ i), θ i x = 1)
@@ -357,9 +373,9 @@ theorem chartSobolevQuantization_eq_chartSobolevInclusion
     sum_complexCutoffPullback_quantizeSchwartzValue_eq_self he θ hφ hφχ hφθ hTχ]
   simp
 
-/-- **Uniform bounds.** If symbols `Tᵢ(a)` all vanish at the positions outside a compact set `Kᵢ`
-and each of their seminorms on `Kᵢ` is bounded uniformly in `a ∈ s`, then their chart quantizations
-on the Sobolev scale are bounded uniformly in `a ∈ s`. -/
+/-- *Uniform bounds.* If symbols $`T_i(a)` all vanish at the positions outside a compact set $`K_i`
+and each of their seminorms on $`K_i` is bounded uniformly in $`a \in s`, then their chart
+quantizations on the Sobolev scale are bounded uniformly in $`a \in s`. -/
 theorem exists_forall_norm_chartSobolevQuantization_le {α : Type*}
     {T : α → ι → Symbol n ℂ ℂ m} (hT : ∀ a i, (T a i).HasCompactSpatialSupport) {s : Set α}
     (K : ι → Compacts (CoordinateSpace n))
@@ -379,11 +395,11 @@ theorem exists_forall_norm_chartSobolevQuantization_le {α : Type*}
   gcongr
   exact hC i a ha
 
-/-- **Continuity in the spectral parameter.** Let `Bᵢ` be parameter-dependent symbols of order `m`
-on the spectral parameters `Λ`, vanishing at the positions outside a compact set `Kᵢ`. For
-`m < m'`, the chart quantizations `H^r(M) → H^{r - m}(M)` on the Sobolev scale of their symbols
-`Bᵢ(z)`, followed by the inclusion `H^{r - m}(M) ⊆ H^{r - m'}(M)`, depend continuously on `z ∈ Λ`
-in operator norm. -/
+/-- *Continuity in the spectral parameter.* Let $`B_i` be parameter-dependent symbols of order
+{lean}`m` on the spectral parameters {lean}`Λ`, vanishing at the positions outside a compact set
+$`K_i`. For $`m < m'`, the chart quantizations $`H^r(M) \to H^{r - m}(M)` on the Sobolev scale of
+their symbols $`B_i(z)`, followed by the inclusion $`H^{r - m}(M) \subseteq H^{r - m'}(M)`, depend
+continuously on $`z \in \Lambda` in operator norm. -/
 theorem continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbol
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {Λ : Opens ℂ}
     (B : ι → ParameterSymbol n Λ ℂ ℂ m) {m' : ℝ} (h : m < m')
@@ -407,14 +423,15 @@ theorem continuousOn_chartSobolevInclusion_comp_chartSobolevQuantization_toSymbo
     (fun z ↦ hBK' i z) r
 
 open MeasureTheory in
-/-- **Integral formulas in the charts, between fixed operators.** Suppose that in every chart the
-operator `Op(Tᵢ) : H^r(ℝⁿ) → H^{r - m}(ℝⁿ)` is `c ∫ g(t) Op(Tᵢ(t)) dμ(t)`, a Bochner integral of
-an integrable family of operators. Then for bounded operators `P : H^{r - m}(M) → G` and
-`Q : G' → H^r(M)`, the chart quantizations satisfy
+/-- *Integral formulas in the charts, between fixed operators.* Suppose that in every chart the
+operator $`\operatorname{Op}(T_i) : H^r(\mathbb{R}^n) \to H^{r - m}(\mathbb{R}^n)` is
+$`c \int g(t) \operatorname{Op}(T_i(t)) \, d\mu(t)`, a Bochner integral of an integrable family of
+operators. Then for bounded operators $`P : H^{r - m}(M) \to G` and $`Q : G' \to H^r(M)`, the chart
+quantizations satisfy
 
-`P Op(T) Q = c ∫ g(t) P Op(T(t)) Q dμ(t)`,
+$`P \operatorname{Op}(T) Q = c \int g(t) P \operatorname{Op}(T(t)) Q \, d\mu(t)`,
 
-a Bochner integral of operators `G' → G`. -/
+a Bochner integral of operators $`G' \to G`. -/
 theorem comp_chartSobolevQuantization_comp_eq_smul_integral {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {G G' : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
     [NormedAddCommGroup G'] [NormedSpace ℂ G'] {T : ι → Symbol n ℂ ℂ m}

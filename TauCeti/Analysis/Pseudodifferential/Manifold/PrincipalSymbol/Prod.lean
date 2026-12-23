@@ -11,117 +11,128 @@ public import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 import TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol.Continuous
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous symbols lifted from a factor to a product, cut off near an axis
 
-Let `M₁` and `M₂` be manifolds modelled on `ℝⁿ¹` and `ℝⁿ²`, and chart `M₁ × M₂` on `ℝⁿ¹⁺ⁿ²` by
-products of charts (`TauCeti.prodEuclideanChartedSpace`), as the theory of pseudodifferential
-operators between bundles over a manifold modelled on a Euclidean space requires. A covector `ζ`
-at `(x, y)` has the components `ξ = ζ ∘ dι₁` on `T_xM₁` and `η = ζ ∘ dι₂` on `T_yM₂`, for the
-inclusions `ι₁ = (·, y)` and `ι₂ = (x, ·)` of the factors (`TauCeti.prodCotangentFst`,
-`TauCeti.prodCotangentSnd`), and `ζ = 0` exactly when `ξ = 0` and `η = 0`
-(`TauCeti.prodCotangentFst_eq_zero_and_prodCotangentSnd_eq_zero_iff`).
-The components are natural under products of diffeomorphisms
-(`Diffeomorph.prodCongrProdEuclidean`): pulling `ζ` back along `(h₁, h₂)` pulls back `ξ` along
-`h₁` and `η` along `h₂` (`TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`,
-`TauCeti.prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean`).
+Let $`M_1` and $`M_2` be manifolds modelled on $`\mathbb{R}^{n1}` and $`\mathbb{R}^{n2}`, and chart
+$`M_1 \times M_2` on $`\mathbb{R}^{n1+n2}` by products of charts
+({name}`TauCeti.prodEuclideanChartedSpace`), as the theory of pseudodifferential operators between
+bundles over a manifold modelled on a Euclidean space requires. A covector $`\zeta` at $`(x, y)` has
+the components $`\xi = \zeta \circ d\iota_1` on $`T_x M_1` and $`\eta = \zeta \circ d\iota_2` on
+$`T_y M_2`, for the inclusions $`\iota_1 = (\cdot, y)` and $`\iota_2 = (x, \cdot)` of the factors
+({forward}`TauCeti.prodCotangentFst`, {forward}`TauCeti.prodCotangentSnd`), and $`\zeta = 0` exactly
+when $`\xi = 0` and $`\eta = 0`
+({forward}`TauCeti.prodCotangentFst_eq_zero_and_prodCotangentSnd_eq_zero_iff`). The components are
+natural under products of diffeomorphisms ({name}`Diffeomorph.prodCongrProdEuclidean`): pulling
+$`\zeta` back along $`(h_1, h_2)` pulls back $`\xi` along $`h_1` and $`\eta` along $`h_2`
+({forward}`TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`,
+{forward}`TauCeti.prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean`).
 
-A smooth positively homogeneous function `s(x, ξ)` of degree `m` on the cotangent bundle of `M₁`
-(`TauCeti.homogeneousCotangentSymbols`), such as the principal symbol of an operator on `M₁`, lifts
-to `((x, y), ζ) ↦ s(x, ξ)` on the cotangent bundle of `M₁ × M₂`. The lift need not be smooth
-along the covectors with `ξ = 0` and `η ≠ 0`, where `s` is evaluated at its zero covector. The
-remedy, as for the external product of two homogeneous symbols on Euclidean spaces
-(`TauCeti.HomogeneousSymbol.externalProduct`), is a conic cutoff. Fix smooth positively
-homogeneous functions `q₁` on `T*M₁` and `q₂` on `T*M₂` of a common degree `k > 0`, positive at
-nonzero covectors, such as the squared norms `|ξ|²` and `|η|²` of Riemannian metrics, and a conic
-cutoff `χ` (`TauCeti.ConicCutoff`), vanishing on `t ≤ 1/4` and equal to `1` on `t ≥ 1/2`. The
-**cut-off lift**
+A smooth positively homogeneous function $`s(x, \xi)` of degree $`m` on the cotangent bundle of
+$`M_1` ({name}`TauCeti.homogeneousCotangentSymbols`), such as the principal symbol of an operator on
+$`M_1`, lifts to $`((x, y), \zeta) \mapsto s(x, \xi)` on the cotangent bundle of $`M_1 \times M_2`.
+The lift need not be smooth along the covectors with $`\xi = 0` and $`\eta \ne 0`, where $`s` is
+evaluated at its zero covector. The remedy, as for the external product of two homogeneous symbols
+on Euclidean spaces ({name}`TauCeti.HomogeneousSymbol.externalProduct`), is a conic cutoff. Fix
+smooth positively homogeneous functions $`q_1` on $`T\cdot M_1` and $`q_2` on $`T\cdot M_2` of a
+common degree $`k > 0`, positive at nonzero covectors, such as the squared norms $`|\xi|^2` and
+$`|\eta|^2` of Riemannian metrics, and a conic cutoff $`\chi` ({name}`TauCeti.ConicCutoff`),
+vanishing on $`t \le 1/4` and equal to $`1` on $`t \ge 1/2`. The *cut-off lift*
 
-`((x, y), ζ) ↦ χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ)`
+$`((x, y), \zeta) \mapsto \chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi)`
 
-(`TauCeti.conicCutoffFstCotangentSymbol`) is a smooth positively homogeneous function of degree
-`m` on the cotangent bundle of `M₁ × M₂`
-(`TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`): the cutoff is `0` near
-the nonzero covectors with `ξ = 0`, and smooth at the other nonzero covectors. It agrees with the
-lift of `s` on the cone `q₂(y, η) ≤ q₁(x, ξ)` minus the zero covector
-(`TauCeti.conicCutoffFstCotangentSymbol_of_le`). The same holds for a
-function on `T*M₂` lifted with the cutoff `χ(q₂ / (q₁ + q₂))`
-(`TauCeti.conicCutoffSndCotangentSymbol`,
-`TauCeti.conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols`,
-`TauCeti.conicCutoffSndCotangentSymbol_of_le`). Since `q₁ / (q₁ + q₂) + q₂ / (q₁ + q₂) = 1`, at
-every nonzero covector one of the two cutoffs is `1`. These are the manifold counterparts of the
-cutoffs `TauCeti.HomogeneousSymbol.conicCutoffFst` and `TauCeti.HomogeneousSymbol.conicCutoffSnd`
-of homogeneous symbols on Euclidean spaces, which use `q₁ = ‖ξ‖²` and `q₂ = ‖η‖²`.
+({forward}`TauCeti.conicCutoffFstCotangentSymbol`) is a smooth positively homogeneous function of
+degree $`m` on the cotangent bundle of $`M_1 \times M_2`
+({forward}`TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`): the cutoff is
+$`0` near the nonzero covectors with $`\xi = 0`, and smooth at the other nonzero covectors. It
+agrees with the lift of $`s` on the cone $`q_2(y, \eta) \le q_1(x, \xi)` minus the zero covector
+({forward}`TauCeti.conicCutoffFstCotangentSymbol_of_le`). The same holds for a function on
+$`T\cdot M_2` lifted with the cutoff $`\chi(q_2 / (q_1 + q_2))`
+({forward}`TauCeti.conicCutoffSndCotangentSymbol`,
+{forward}`TauCeti.conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols`,
+{forward}`TauCeti.conicCutoffSndCotangentSymbol_of_le`). Since
+$`q_1 / (q_1 + q_2) + q_2 / (q_1 + q_2) = 1`, at every nonzero covector one of the two cutoffs is
+$`1`. These are the manifold counterparts of the cutoffs
+{name}`TauCeti.HomogeneousSymbol.conicCutoffFst` and
+{name}`TauCeti.HomogeneousSymbol.conicCutoffSnd` of homogeneous symbols on Euclidean spaces, which
+use $`q_1 = \|\xi\|^2` and $`q_2 = \|\eta\|^2`.
 
 ## Smoothness in a covering family of charts
 
-Membership in `TauCeti.homogeneousCotangentSymbols` asks for smoothness of the reading
-`(z, η) ↦ s(e⁻¹ z, ⟪η, ·⟫ ∘ de)` in every chart `e` of the maximal atlas
-(`TauCeti.chartCotangentSymbol`). In two charts `e`, `e'` the readings differ by the change of
-variables `(z, η) ↦ (τ z, (dτ_z⁻¹)† η)` for the transition `τ = e' ∘ e⁻¹`
-(`TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`), which is smooth. So it suffices to
-check smoothness in one chart around each point
-(`TauCeti.mem_homogeneousCotangentSymbols_of_forall_exists`); for the cut-off lifts these are the
-product charts, in which `ξ` and `η` are read as the two blocks of the frequency
-(`TauCeti.prodCotangentFst_innerSL_comp_mvfderiv`,
-`TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv`).
-A homogeneous function of positive degree is moreover continuous up to the zero covector in every
-chart (`TauCeti.continuousOn_chartCotangentSymbol_of_pos`), which makes the cutoff vanish near the
-nonzero covectors with `ξ = 0`.
+Membership in {name}`TauCeti.homogeneousCotangentSymbols` asks for smoothness of the reading
+$`(z, \eta) \mapsto s(e^{-1}(z), \langle \eta, \cdot \rangle \circ de)` in every chart $`e` of the
+maximal atlas ({name}`TauCeti.chartCotangentSymbol`). In two charts $`e`, $`e'` the readings differ
+by the change of variables $`(z, \eta) \mapsto (\tau(z), (d\tau_z^{-1})^\dagger \eta)` for the
+transition $`\tau = e' \circ e^{-1}`
+({name}`TauCeti.chartCotangentSymbol_eq_chartCotangentSymbol_trans`), which is smooth. So it
+suffices to check smoothness in one chart around each point
+({name}`TauCeti.mem_homogeneousCotangentSymbols_of_forall_exists`); for the cut-off lifts these are
+the product charts, in which $`\xi` and $`\eta` are read as the two blocks of the frequency
+({forward}`TauCeti.prodCotangentFst_innerSL_comp_mvfderiv`,
+{forward}`TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv`). A homogeneous function of positive
+degree is moreover continuous up to the zero covector in every chart
+({name}`TauCeti.continuousOn_chartCotangentSymbol_of_pos`), which makes the cutoff vanish near the
+nonzero covectors with $`\xi = 0`.
 
 ## Continuity of the uncut lifts
 
-For `s` of positive degree the lift `((x, y), ζ) ↦ s(x, ξ)` itself
-(`TauCeti.liftFstCotangentSymbol`), extended by the value `s(x, 0) = 0` along the covectors with
-`ξ = 0`, is continuous on the whole cotangent bundle of `M₁ × M₂`
-(`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`), though it need not be smooth
-along the covectors with `ξ = 0`: in a product chart it reads as `s` on the first blocks of the
-point and the frequency, which is continuous up to the zero covector, and continuity in one chart
-around each point gives continuity in every chart
-(`TauCeti.continuousOn_chartCotangentSymbol_of_forall_exists`). The cut-off lift is the lift
-multiplied by its cutoff (`TauCeti.conicCutoffFstCotangentSymbol_eq_mul`). Straight lines
+For $`s` of positive degree the lift $`((x, y), \zeta) \mapsto s(x, \xi)` itself
+({forward}`TauCeti.liftFstCotangentSymbol`), extended by the value $`s(x, 0) = 0` along the
+covectors with $`\xi = 0`, is continuous on the whole cotangent bundle of $`M_1 \times M_2`
+({forward}`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`), though it need not be
+smooth along the covectors with $`\xi = 0`: in a product chart it reads as $`s` on the first blocks
+of the point and the frequency, which is continuous up to the zero covector, and continuity in one
+chart around each point gives continuity in every chart
+({name}`TauCeti.continuousOn_chartCotangentSymbol_of_forall_exists`). The cut-off lift is the lift
+multiplied by its cutoff ({forward}`TauCeti.conicCutoffFstCotangentSymbol_eq_mul`). Straight lines
 from the uncut lifts to the cut-off lifts are therefore continuous homotopies of homogeneous
-functions, which is the regularity under which the index of an elliptic operator is invariant
-along a homotopy of principal symbols
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`). The same holds for the
-second factor (`TauCeti.liftSndCotangentSymbol`,
-`TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`).
+functions, which is the regularity under which the index of an elliptic operator is invariant along
+a homotopy of principal symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ContinuousHomotopy")}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`).
+The same holds for the second factor ({forward}`TauCeti.liftSndCotangentSymbol`,
+{forward}`TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`).
 
 ## Main definitions
 
-* `TauCeti.prodCotangentFst`, `TauCeti.prodCotangentSnd`: the components of a covector of
-  `M₁ × M₂` on the two factors.
-* `TauCeti.liftFstCotangentSymbol s`, `TauCeti.liftSndCotangentSymbol s`: the lifts of a function
-  on the cotangent bundle of a factor.
-* `TauCeti.conicCutoffFstCotangentSymbol χ q₁ q₂ s`,
-  `TauCeti.conicCutoffSndCotangentSymbol χ q₁ q₂ s`:
+* {forward}`TauCeti.prodCotangentFst`, {forward}`TauCeti.prodCotangentSnd`: the components of a
+  covector of $`M_1 \times M_2` on the two factors.
+* {forward}`TauCeti.liftFstCotangentSymbol` applied to $`s`,
+  {forward}`TauCeti.liftSndCotangentSymbol` applied to $`s`: the lifts of a function on the
+  cotangent bundle of a factor.
+* {forward}`TauCeti.conicCutoffFstCotangentSymbol` applied to $`\chi`, $`q_1`, $`q_2` and $`s`,
+  {forward}`TauCeti.conicCutoffSndCotangentSymbol` applied to $`\chi`, $`q_1`, $`q_2` and $`s`:
   the cut-off lifts of a function on the cotangent bundle of a factor.
 
 ## Main results
 
-* `TauCeti.prodCotangentFst_innerSL_comp_mvfderiv_prodEuclidean`,
-  `TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv_prodEuclidean`: the components of a covector
-  read in a product chart are the blocks of its frequency, with the special cases
-  `TauCeti.prodCotangentFst_innerSL_comp_mvfderiv` and
-  `TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv` for the charts of `M₁ × M₂` at a point.
-* `TauCeti.finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean`: the frequency of a
-  covector in a product chart has the frequencies of its components as blocks.
-* `TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`,
-  `TauCeti.prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean`: the components of a covector
-  pulled back along a product of diffeomorphisms are the pullbacks of its components.
-* `TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`,
-  `TauCeti.conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols`: the cut-off lifts are
-  smooth positively homogeneous functions on the cotangent bundle of `M₁ × M₂`.
-* `TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`,
-  `TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`: the lifts of smooth
-  homogeneous functions of positive degree are continuous on the cotangent bundle of `M₁ × M₂`.
+* {forward}`TauCeti.prodCotangentFst_innerSL_comp_mvfderiv_prodEuclidean`,
+  {forward}`TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv_prodEuclidean`: the components of a
+  covector read in a product chart are the blocks of its frequency, with the special cases
+  {forward}`TauCeti.prodCotangentFst_innerSL_comp_mvfderiv` and
+  {forward}`TauCeti.prodCotangentSnd_innerSL_comp_mvfderiv` for the charts of $`M_1 \times M_2` at a
+  point.
+* {forward}`TauCeti.finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean`: the frequency
+  of a covector in a product chart has the frequencies of its components as blocks.
+* {forward}`TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`,
+  {forward}`TauCeti.prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean`: the components of a
+  covector pulled back along a product of diffeomorphisms are the pullbacks of its components.
+* {forward}`TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`,
+  {forward}`TauCeti.conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols`: the cut-off
+  lifts are smooth positively homogeneous functions on the cotangent bundle of $`M_1 \times M_2`.
+* {forward}`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`,
+  {forward}`TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`: the lifts of smooth
+  homogeneous functions of positive degree are continuous on the cotangent bundle of
+  $`M_1 \times M_2`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2 (the external product of symbols) and §9 (the external product of elliptic operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (principal
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (principal
   symbols as functions on the cotangent bundle).
 -/
 
@@ -140,8 +151,8 @@ section Chart
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace n) M]
 
-/-- The reading in a chart of a real-valued smooth positively homogeneous function `q` of positive
-degree, positive at the nonzero covectors: it is continuous on the chart target times all
+/-- The reading in a chart of a real-valued smooth positively homogeneous function {lean}`q` of
+positive degree, positive at the nonzero covectors: it is continuous on the chart target times all
 frequencies, smooth at the nonzero frequencies, nonnegative, and positive exactly at the nonzero
 frequencies. -/
 private theorem chartCotangentSymbol_re_facts {k : ℝ} (hk : 0 < k)
@@ -176,12 +187,13 @@ private theorem chartCotangentSymbol_re_facts {k : ℝ} (hk : 0 < k)
       Complex.ofReal_eq_zero.1 (h0 (e.symm r.1))] at h
     exact lt_irrefl _ h
 
-/-- **The cutoff `χ(Q / (Q + Q')) S` read in charts is smooth.** Let `Q`, `Q'` and `S` be the
-readings in charts `c`, `c'` of the maximal atlases of `M`, `M'` of real-valued homogeneous
-functions `q`, `q'` of degree `k > 0`, positive at nonzero covectors, and of a smooth homogeneous
-function `s` on the cotangent bundle of `M`. For smooth maps `π`, `π'` into the chart coordinates
-of `M` and `M'`, the function `v ↦ χ(Q(π v) / (Q(π v) + Q'(π' v))) S(π v)` is smooth at every `w`
-over the chart targets where one of the frequencies `(π w).2`, `(π' w).2` is nonzero. -/
+/-- *The cutoff $`\chi(Q / (Q + Q')) S` read in charts is smooth.* Let $`Q`, $`Q'` and $`S` be the
+readings in charts {lean}`c`, {lean}`c'` of the maximal atlases of {lean}`M`, {lean}`M'` of
+real-valued homogeneous functions {lean}`q`, {lean}`q'` of degree $`k > 0`, positive at nonzero
+covectors, and of a smooth homogeneous function {lean}`s` on the cotangent bundle of {lean}`M`. For
+smooth maps {lean}`π`, {lean}`π'` into the chart coordinates of {lean}`M` and {lean}`M'`, the
+function $`v \mapsto \chi(Q(\pi v) / (Q(\pi v) + Q'(\pi' v))) S(\pi v)` is smooth at every {lean}`w`
+over the chart targets where one of the frequencies {lean}`(π w).2`, {lean}`(π' w).2` is nonzero. -/
 private theorem contDiffAt_conicCutoff_mul_chartCotangentSymbol (χ : ConicCutoff) {k m : ℝ}
     (hk : 0 < k) {n' : ℕ} {M' : Type*} [TopologicalSpace M']
     [ChartedSpace (CoordinateSpace n') M']
@@ -229,15 +241,19 @@ variable {n₁ n₂ : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedS
 
 attribute [local instance] prodEuclideanChartedSpace
 
-/-- The **component on the first factor** of a covector `ζ` of `M₁ × M₂` at `p`: its restriction
-`ζ ∘ dι₁` to the tangent vectors of `M₁`, along the inclusion `ι₁ = (·, p.2)`. -/
+/-- The *component on the first factor* of a covector {lean}`ζ` of $`M_1 \times M_2` at {lean}`p`:
+its restriction $`\zeta \circ d\iota_1` to the tangent vectors of {lean}`M₁`, along the inclusion
+$`\iota_1 =` {lean}`((·, p.2) : M₁ → M₁ × M₂)`.
+-/
 def prodCotangentFst (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
     TangentSpace 𝓘(ℝ, CoordinateSpace n₁) p.1 →L[ℝ] ℝ :=
   ζ.comp (mfderiv 𝓘(ℝ, CoordinateSpace n₁) 𝓘(ℝ, CoordinateSpace (n₁ + n₂))
     (fun y : M₁ ↦ (y, p.2)) p.1)
 
-/-- The **component on the second factor** of a covector `ζ` of `M₁ × M₂` at `p`: its
-restriction `ζ ∘ dι₂` to the tangent vectors of `M₂`, along the inclusion `ι₂ = (p.1, ·)`. -/
+/-- The *component on the second factor* of a covector {lean}`ζ` of $`M_1 \times M_2` at {lean}`p`:
+its restriction $`\zeta \circ d\iota_2` to the tangent vectors of {lean}`M₂`, along the inclusion
+$`\iota_2 =` {lean}`((p.1, ·) : M₂ → M₁ × M₂)`.
+-/
 def prodCotangentSnd (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
     TangentSpace 𝓘(ℝ, CoordinateSpace n₂) p.2 →L[ℝ] ℝ :=
   ζ.comp (mfderiv 𝓘(ℝ, CoordinateSpace n₂) 𝓘(ℝ, CoordinateSpace (n₁ + n₂))
@@ -282,9 +298,9 @@ variable {M₁' M₂' : Type*} [TopologicalSpace M₁'] [ChartedSpace (Coordinat
   (h₁ : M₁ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₁), 𝓘(ℝ, CoordinateSpace n₁)⟯ M₁')
   (h₂ : M₂ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₂), 𝓘(ℝ, CoordinateSpace n₂)⟯ M₂')
 
-/-- **The first component of a pulled-back covector.** Pull a covector `ζ` at `(h₁ x, h₂ y)` back
-along the product `(h₁, h₂)` of diffeomorphisms. Its component on the first factor is the pullback
-`ξ ∘ dh₁` of the component `ξ` of `ζ` on the first factor. -/
+/-- *The first component of a pulled-back covector.* Pull a covector {lean}`ζ` at $`(h_1 x, h_2 y)`
+back along the product $`(h_1, h_2)` of diffeomorphisms. Its component on the first factor is the
+pullback $`\xi \circ dh_1` of the component $`\xi` of {lean}`ζ` on the first factor. -/
 theorem prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) (h₁.prodCongrProdEuclidean h₂ p) →L[ℝ] ℝ) :
     prodCotangentFst p (ζ.comp (mfderiv 𝓘(ℝ, CoordinateSpace (n₁ + n₂))
@@ -295,9 +311,9 @@ theorem prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean (p : M₁ × M₂)
   exact congrArg ζ.comp
     (Diffeomorph.mfderiv_prodCongrProdEuclidean_comp_mfderiv_prodMk_left h₁ h₂ (by simp) p)
 
-/-- **The second component of a pulled-back covector.** Pull a covector `ζ` at `(h₁ x, h₂ y)` back
-along the product `(h₁, h₂)` of diffeomorphisms. Its component on the second factor is the
-pullback `η ∘ dh₂` of the component `η` of `ζ` on the second factor. -/
+/-- *The second component of a pulled-back covector.* Pull a covector {lean}`ζ` at $`(h_1 x, h_2 y)`
+back along the product $`(h_1, h_2)` of diffeomorphisms. Its component on the second factor is the
+pullback $`\eta \circ dh_2` of the component $`\eta` of {lean}`ζ` on the second factor. -/
 theorem prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) (h₁.prodCongrProdEuclidean h₂ p) →L[ℝ] ℝ) :
     prodCotangentSnd p (ζ.comp (mfderiv 𝓘(ℝ, CoordinateSpace (n₁ + n₂))
@@ -310,9 +326,9 @@ theorem prodCotangentSnd_comp_mfderiv_prodCongrProdEuclidean (p : M₁ × M₂)
 
 end Diffeomorph
 
-/-- For positively homogeneous `q`, `q'` of a common degree `k` on the cotangent bundles of two
-manifolds, the ratio `q / (q + q')` is homogeneous of degree `0`: scaling both covectors by `c > 0`
-does not change `q(x, ξ) / (q(x, ξ) + q'(y, η))`. -/
+/-- For positively homogeneous {lean}`q`, {lean}`q'` of a common degree {lean}`k` on the cotangent
+bundles of two manifolds, the ratio $`q / (q + q')` is homogeneous of degree $`0`: scaling both
+covectors by $`c > 0` does not change $`q(x, \xi) / (q(x, \xi) + q'(y, \eta))`. -/
 theorem div_add_apply_smul_of_mem_homogeneousCotangentSymbols {n n' : ℕ} {N N' : Type*}
     [TopologicalSpace N] [ChartedSpace (CoordinateSpace n) N] [TopologicalSpace N']
     [ChartedSpace (CoordinateSpace n') N'] {k : ℝ}
@@ -329,21 +345,21 @@ theorem div_add_apply_smul_of_mem_homogeneousCotangentSymbols {n n' : ℕ} {N N'
 
 /-! ### The lifts -/
 
-/-- The **lift** of a function `s` on the cotangent bundle of the first factor `M₁` to the
-cotangent bundle of `M₁ × M₂`: at a covector `ζ` with component `ξ` on `M₁`, it is `s(x, ξ)`.
-For a smooth homogeneous `s` of positive degree it is continuous
-(`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`), but it need not be smooth
-along the nonzero covectors with `ξ = 0`. -/
+/-- The *lift* of a function {lean}`s` on the cotangent bundle of the first factor {lean}`M₁` to the
+cotangent bundle of $`M_1 \times M_2`: at a covector {lean}`ζ` with component $`\xi` on {lean}`M₁`,
+it is $`s(x, \xi)`. For a smooth homogeneous {lean}`s` of positive degree it is continuous
+({forward}`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`), but it need not be
+smooth along the nonzero covectors with $`\xi = 0`. -/
 def liftFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) : ℂ :=
   s p.1 (prodCotangentFst p ζ)
 
-/-- The **lift** of a function `s` on the cotangent bundle of the second factor `M₂` to the
-cotangent bundle of `M₁ × M₂`: at a covector `ζ` with component `η` on `M₂`, it is `s(y, η)`.
-For a smooth homogeneous `s` of positive degree it is continuous
-(`TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`), but it need not be smooth
-along the nonzero covectors with `η = 0`. -/
+/-- The *lift* of a function {lean}`s` on the cotangent bundle of the second factor {lean}`M₂` to
+the cotangent bundle of $`M_1 \times M_2`: at a covector {lean}`ζ` with component $`\eta` on
+{lean}`M₂`, it is $`s(y, \eta)`. For a smooth homogeneous {lean}`s` of positive degree it is
+continuous ({forward}`TauCeti.continuousOn_chartCotangentSymbol_liftSndCotangentSymbol`), but it
+need not be smooth along the nonzero covectors with $`\eta = 0`. -/
 def liftSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) : ℂ :=
@@ -368,12 +384,14 @@ theorem liftSndCotangentSymbol_apply
 variable (χ : ConicCutoff) (q₁ : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℝ)
   (q₂ : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℝ)
 
-/-- The **cut-off lift** of a function `s` on the cotangent bundle of the first factor `M₁` to the
-cotangent bundle of `M₁ × M₂`: at a covector `ζ` with components `ξ` on `M₁` and `η` on `M₂`, it is
-`χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ)`. For homogeneous `q₁`, `q₂` of a common positive
-degree, positive at nonzero covectors, the cutoff vanishes near the nonzero covectors with `ξ = 0`,
-where the lift `s(x, ξ)` of `s` need not be smooth, and it is `1` where `q₁(x, ξ) > 0` and
-`q₂(y, η) ≤ q₁(x, ξ)`. At the zero covector the ratio is `0 / 0 = 0`, so the cutoff is `0`. -/
+/-- The *cut-off lift* of a function {lean}`s` on the cotangent bundle of the first factor
+{lean}`M₁` to the cotangent bundle of $`M_1 \times M_2`: at a covector {lean}`ζ` with components
+$`\xi` on {lean}`M₁` and $`\eta` on {lean}`M₂`, it is
+$`\chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi)`. For homogeneous {lean}`q₁`,
+{lean}`q₂` of a common positive degree, positive at nonzero covectors, the cutoff vanishes near the
+nonzero covectors with $`\xi = 0`, where the lift $`s(x, \xi)` of {lean}`s` need not be smooth, and
+it is $`1` where $`q_1(x, \xi) > 0` and $`q_2(y, \eta) \le q_1(x, \xi)`. At the zero covector the
+ratio is $`0 / 0 = 0`, so the cutoff is $`0`. -/
 def conicCutoffFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) : ℂ :=
@@ -381,12 +399,14 @@ def conicCutoffFstCotangentSymbol
     (q₁ p.1 (prodCotangentFst p ζ) + q₂ p.2 (prodCotangentSnd p ζ))) : ℂ) *
     s p.1 (prodCotangentFst p ζ)
 
-/-- The **cut-off lift** of a function `s` on the cotangent bundle of the second factor `M₂` to
-the cotangent bundle of `M₁ × M₂`: at a covector `ζ` with components `ξ` on `M₁` and `η` on `M₂`,
-it is `χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η))) s(y, η)`. For homogeneous `q₁`, `q₂` of a common positive
-degree, positive at nonzero covectors, the cutoff vanishes near the nonzero covectors with `η = 0`,
-and it is `1` where `q₂(y, η) > 0` and `q₁(x, ξ) ≤ q₂(y, η)`. At the zero covector the ratio is
-`0 / 0 = 0`, so the cutoff is `0`. -/
+/-- The *cut-off lift* of a function {lean}`s` on the cotangent bundle of the second factor
+{lean}`M₂` to the cotangent bundle of $`M_1 \times M_2`: at a covector {lean}`ζ` with components
+$`\xi` on {lean}`M₁` and $`\eta` on {lean}`M₂`, it is
+$`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta))) s(y, \eta)`. For homogeneous {lean}`q₁`,
+{lean}`q₂` of a common positive degree, positive at nonzero covectors, the cutoff vanishes near the
+nonzero covectors with $`\eta = 0`, and it is $`1` where $`q_2(y, \eta) > 0` and
+$`q_1(x, \xi) \le q_2(y, \eta)`. At the zero covector the ratio is $`0 / 0 = 0`, so the cutoff is
+$`0`. -/
 def conicCutoffSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) : ℂ :=
@@ -413,7 +433,7 @@ theorem conicCutoffSndCotangentSymbol_apply
   (rfl)
 
 /-- The cut-off lift from the first factor is the lift multiplied by the cutoff
-`χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η)))`. -/
+$`\chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta)))`. -/
 theorem conicCutoffFstCotangentSymbol_eq_mul
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -424,7 +444,7 @@ theorem conicCutoffFstCotangentSymbol_eq_mul
   (rfl)
 
 /-- The cut-off lift from the second factor is the lift multiplied by the cutoff
-`χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η)))`. -/
+$`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta)))`. -/
 theorem conicCutoffSndCotangentSymbol_eq_mul
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -434,8 +454,8 @@ theorem conicCutoffSndCotangentSymbol_eq_mul
         liftSndCotangentSymbol s p ζ :=
   (rfl)
 
-/-- On the cone `0 ≤ q₂(y, η) ≤ q₁(x, ξ)` with `q₁(x, ξ) > 0`, the cut-off lift of `s` from the
-first factor is `s(x, ξ)`. -/
+/-- On the cone $`0 \le q_2(y, \eta) \le q_1(x, \xi)` with $`q_1(x, \xi) > 0`, the cut-off lift of
+{lean}`s` from the first factor is $`s(x, \xi)`. -/
 theorem conicCutoffFstCotangentSymbol_of_le
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) {p : M₁ × M₂}
     {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -447,8 +467,8 @@ theorem conicCutoffFstCotangentSymbol_of_le
   rw [le_div_iff₀ (by linarith)]
   linarith
 
-/-- On the cone `0 ≤ q₁(x, ξ) ≤ q₂(y, η)` with `q₂(y, η) > 0`, the cut-off lift of `s` from the
-second factor is `s(y, η)`. -/
+/-- On the cone $`0 \le q_1(x, \xi) \le q_2(y, \eta)` with $`q_2(y, \eta) > 0`, the cut-off lift of
+{lean}`s` from the second factor is $`s(y, \eta)`. -/
 theorem conicCutoffSndCotangentSymbol_of_le
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) {p : M₁ × M₂}
     {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -460,10 +480,11 @@ theorem conicCutoffSndCotangentSymbol_of_le
   rw [le_div_iff₀ (by linarith)]
   linarith
 
-/-- **The first component of a covector read in a product chart.** For charts `e₁` of `M₁` and
-`e₂` of `M₂` of the `C¹` maximal atlases, the covector `⟪ζ, ·⟫ ∘ dc` at a point `x` of the source of
-the product chart `c = e₁.prodEuclidean e₂` has the first component `⟪ζ₁, ·⟫ ∘ de₁`, where `ζ₁` is
-the first block of `ζ`. -/
+/-- *The first component of a covector read in a product chart.* For charts {lean}`e₁` of {lean}`M₁`
+and {lean}`e₂` of {lean}`M₂` of the $`C^1` maximal atlases, the covector
+$`\langle \zeta, \cdot \rangle \circ dc` at a point {lean}`x` of the source of the product chart
+$`c =` {lean}`e₁.prodEuclidean e₂` has the first component
+$`\langle \zeta_1, \cdot \rangle \circ de_1`, where $`\zeta_1` is the first block of {lean}`ζ`. -/
 theorem prodCotangentFst_innerSL_comp_mvfderiv_prodEuclidean
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     {e₁ : OpenPartialHomeomorph M₁ (CoordinateSpace n₁)}
@@ -492,10 +513,11 @@ theorem prodCotangentFst_innerSL_comp_mvfderiv_prodEuclidean
       one_ne_zero x₁) hG fun y _ ↦ by simp [F]]
   exact EuclideanSpace.inner_finAddEquivProd_symm_mk_zero ζ _
 
-/-- **The second component of a covector read in a product chart.** For charts `e₁` of `M₁` and
-`e₂` of `M₂` of the `C¹` maximal atlases, the covector `⟪ζ, ·⟫ ∘ dc` at a point `x` of the source of
-the product chart `c = e₁.prodEuclidean e₂` has the second component `⟪ζ₂, ·⟫ ∘ de₂`, where `ζ₂` is
-the second block of `ζ`. -/
+/-- *The second component of a covector read in a product chart.* For charts {lean}`e₁` of
+{lean}`M₁` and {lean}`e₂` of {lean}`M₂` of the $`C^1` maximal atlases, the covector
+$`\langle \zeta, \cdot \rangle \circ dc` at a point {lean}`x` of the source of the product chart
+$`c =` {lean}`e₁.prodEuclidean e₂` has the second component
+$`\langle \zeta_2, \cdot \rangle \circ de_2`, where $`\zeta_2` is the second block of {lean}`ζ`. -/
 theorem prodCotangentSnd_innerSL_comp_mvfderiv_prodEuclidean
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     {e₁ : OpenPartialHomeomorph M₁ (CoordinateSpace n₁)}
@@ -524,10 +546,11 @@ theorem prodCotangentSnd_innerSL_comp_mvfderiv_prodEuclidean
       one_ne_zero x₂) hG fun y _ ↦ by simp [F]]
   exact EuclideanSpace.inner_finAddEquivProd_symm_zero_mk ζ _
 
-/-- **The first component of a covector read in a product chart at `p`.** The covector
-`⟪ζ, ·⟫ ∘ de` at a point `x` of the source of the chart `e` of `M₁ × M₂` at `p` has the first
-component `⟪ζ₁, ·⟫ ∘ dc₁`, where `ζ₁` is the first block of `ζ` and `c₁` the chart of `M₁` at
-`p.1`. -/
+/-- *The first component of a covector read in a product chart at {lean}`p`.* The covector
+$`\langle \zeta, \cdot \rangle \circ de` at a point {lean}`x` of the source of the chart $`e` of
+$`M_1 \times M_2` at {lean}`p` has the first component $`\langle \zeta_1, \cdot \rangle \circ dc_1`,
+where $`\zeta_1` is the first block of {lean}`ζ` and $`c_1` the chart of {lean}`M₁` at {lean}`p.1`.
+-/
 theorem prodCotangentFst_innerSL_comp_mvfderiv [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂] {p x : M₁ × M₂}
     (hx : x ∈ (chartAt (CoordinateSpace (n₁ + n₂)) p).source) (ζ : CoordinateSpace (n₁ + n₂)) :
@@ -539,10 +562,11 @@ theorem prodCotangentFst_innerSL_comp_mvfderiv [IsManifold 𝓘(ℝ, CoordinateS
   exact prodCotangentFst_innerSL_comp_mvfderiv_prodEuclidean
     (IsManifold.chart_mem_maximalAtlas p.1) (IsManifold.chart_mem_maximalAtlas p.2) hx ζ
 
-/-- **The second component of a covector read in a product chart at `p`.** The covector
-`⟪ζ, ·⟫ ∘ de` at a point `x` of the source of the chart `e` of `M₁ × M₂` at `p` has the second
-component `⟪ζ₂, ·⟫ ∘ dc₂`, where `ζ₂` is the second block of `ζ` and `c₂` the chart of `M₂` at
-`p.2`. -/
+/-- *The second component of a covector read in a product chart at {lean}`p`.* The covector
+$`\langle \zeta, \cdot \rangle \circ de` at a point {lean}`x` of the source of the chart $`e` of
+$`M_1 \times M_2` at {lean}`p` has the second component
+$`\langle \zeta_2, \cdot \rangle \circ dc_2`, where $`\zeta_2` is the second block of {lean}`ζ` and
+$`c_2` the chart of {lean}`M₂` at {lean}`p.2`. -/
 theorem prodCotangentSnd_innerSL_comp_mvfderiv [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂] {p x : M₁ × M₂}
     (hx : x ∈ (chartAt (CoordinateSpace (n₁ + n₂)) p).source) (ζ : CoordinateSpace (n₁ + n₂)) :
@@ -554,11 +578,12 @@ theorem prodCotangentSnd_innerSL_comp_mvfderiv [IsManifold 𝓘(ℝ, CoordinateS
   exact prodCotangentSnd_innerSL_comp_mvfderiv_prodEuclidean
     (IsManifold.chart_mem_maximalAtlas p.1) (IsManifold.chart_mem_maximalAtlas p.2) hx ζ
 
-/-- **The frequency of a covector in a product chart.** For charts `e₁` of `M₁` and `e₂` of `M₂`
-of the `C¹` maximal atlases and a point `x` of the source of the product chart
-`c = e₁.prodEuclidean e₂`, the frequency dual to `ζ ∘ (dc_x)⁻¹` of a covector `ζ` of `M₁ × M₂` has
-as its two blocks the frequencies dual to `ξ ∘ (de₁)⁻¹` and `η ∘ (de₂)⁻¹` of the components `ξ`
-and `η` of `ζ` on the factors. -/
+/-- *The frequency of a covector in a product chart.* For charts {lean}`e₁` of {lean}`M₁` and
+{lean}`e₂` of {lean}`M₂` of the $`C^1` maximal atlases and a point {lean}`x` of the source of the
+product chart $`c =` {lean}`e₁.prodEuclidean e₂`, the frequency dual to $`\zeta \circ (dc_x)^{-1}`
+of a covector {lean}`ζ` of $`M_1 \times M_2` has as its two blocks the frequencies dual to
+$`\xi \circ (de_1)^{-1}` and $`\eta \circ (de_2)^{-1}` of the components $`\xi` and $`\eta` of
+{lean}`ζ` on the factors. -/
 theorem finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     {e₁ : OpenPartialHomeomorph M₁ (CoordinateSpace n₁)}
@@ -584,7 +609,8 @@ theorem finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean
     toDual_symm_innerSL_comp_mvfderiv_comp_inverse he₁ hx'.1,
     toDual_symm_innerSL_comp_mvfderiv_comp_inverse he₂ hx'.2]
 
-/-- A covector of `M₁ × M₂` vanishes exactly when both of its components on the factors vanish. -/
+/-- A covector of $`M_1 \times M_2` vanishes exactly when both of its components on the factors
+vanish. -/
 theorem prodCotangentFst_eq_zero_and_prodCotangentSnd_eq_zero_iff
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂] {p : M₁ × M₂}
@@ -613,10 +639,10 @@ theorem prodCotangentFst_eq_zero_and_prodCotangentSnd_eq_zero_iff
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂]
 
-/-- The cut-off lift of `s` from the first factor, read in the product chart at `p`: at `(z, ζ)`
-it is `χ(Q₁ / (Q₁ + Q₂)) S`, where `Q₁`, `S` are the readings of `q₁`, `s` in the chart of `M₁` at
-`p.1` at the first blocks of `z` and `ζ`, and `Q₂` that of `q₂` in the chart of `M₂` at `p.2` at the
-second blocks. -/
+/-- The cut-off lift of {lean}`s` from the first factor, read in the product chart at {lean}`p`: at
+$`(z, \zeta)` it is $`\chi(Q_1 / (Q_1 + Q_2)) S`, where $`Q_1`, $`S` are the readings of {lean}`q₁`,
+{lean}`s` in the chart of {lean}`M₁` at {lean}`p.1` at the first blocks of $`z` and $`\zeta`, and
+$`Q_2` that of {lean}`q₂` in the chart of {lean}`M₂` at {lean}`p.2` at the second blocks. -/
 private theorem chartCotangentSymbol_conicCutoffFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     {w : CoordinateSpace (n₁ + n₂) × CoordinateSpace (n₁ + n₂)}
@@ -641,13 +667,13 @@ private theorem chartCotangentSymbol_conicCutoffFstCotangentSymbol
     Complex.ofReal_re]
   rw [prodEuclideanChartedSpace_chartAt, OpenPartialHomeomorph.prodEuclidean_symm_apply]
 
-/-- **The cut-off lift from the first factor is a homogeneous symbol.** Let `q₁` and `q₂` be
-smooth positively homogeneous functions of a common degree `k > 0` on the cotangent bundles of
-`M₁` and `M₂`, positive at nonzero covectors, such as the squared norms of covectors for
-Riemannian metrics. If `s` is a smooth positively homogeneous function of degree `m` on the
-cotangent bundle of `M₁`, then its cut-off lift
-`((x, y), ζ) ↦ χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ)` is a smooth positively homogeneous
-function of degree `m` on the cotangent bundle of `M₁ × M₂`. -/
+/-- *The cut-off lift from the first factor is a homogeneous symbol.* Let {lean}`q₁` and {lean}`q₂`
+be smooth positively homogeneous functions of a common degree $`k > 0` on the cotangent bundles of
+{lean}`M₁` and {lean}`M₂`, positive at nonzero covectors, such as the squared norms of covectors for
+Riemannian metrics. If {lean}`s` is a smooth positively homogeneous function of degree {lean}`m` on
+the cotangent bundle of {lean}`M₁`, then its cut-off lift
+$`((x, y), \zeta) \mapsto \chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi)` is a smooth
+positively homogeneous function of degree {lean}`m` on the cotangent bundle of $`M_1 \times M_2`. -/
 theorem conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
     (hq₂ : (fun y η ↦ (q₂ y η : ℂ)) ∈ homogeneousCotangentSymbols n₂ M₂ k)
@@ -682,10 +708,10 @@ theorem conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols {k m : ℝ
   · filter_upwards [(e.open_target.prod isOpen_univ).mem_nhds ⟨hw.1, mem_univ w.2⟩] with v hv
     exact chartCotangentSymbol_conicCutoffFstCotangentSymbol χ q₁ q₂ s p hv.1
 
-/-- The cut-off lift of `s` from the second factor, read in the product chart at `p`: at `(z, ζ)`
-it is `χ(Q₂ / (Q₁ + Q₂)) S`, where `Q₂`, `S` are the readings of `q₂`, `s` in the chart of `M₂` at
-`p.2` at the second blocks of `z` and `ζ`, and `Q₁` that of `q₁` in the chart of `M₁` at `p.1` at
-the first blocks. -/
+/-- The cut-off lift of {lean}`s` from the second factor, read in the product chart at {lean}`p`: at
+$`(z, \zeta)` it is $`\chi(Q_2 / (Q_1 + Q_2)) S`, where $`Q_2`, $`S` are the readings of {lean}`q₂`,
+{lean}`s` in the chart of {lean}`M₂` at {lean}`p.2` at the second blocks of $`z` and $`\zeta`, and
+$`Q_1` that of {lean}`q₁` in the chart of {lean}`M₁` at {lean}`p.1` at the first blocks. -/
 private theorem chartCotangentSymbol_conicCutoffSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     {w : CoordinateSpace (n₁ + n₂) × CoordinateSpace (n₁ + n₂)}
@@ -711,12 +737,13 @@ private theorem chartCotangentSymbol_conicCutoffSndCotangentSymbol
   rw [prodEuclideanChartedSpace_chartAt, OpenPartialHomeomorph.prodEuclidean_symm_apply,
     add_comm (q₁ _ _)]
 
-/-- **The cut-off lift from the second factor is a homogeneous symbol.** Let `q₁` and `q₂` be
-smooth positively homogeneous functions of a common degree `k > 0` on the cotangent bundles of
-`M₁` and `M₂`, positive at nonzero covectors. If `s` is a smooth positively homogeneous function of
-degree `m` on the cotangent bundle of `M₂`, then its cut-off lift
-`((x, y), ζ) ↦ χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η))) s(y, η)` is a smooth positively homogeneous
-function of degree `m` on the cotangent bundle of `M₁ × M₂`. -/
+/-- *The cut-off lift from the second factor is a homogeneous symbol.* Let {lean}`q₁` and {lean}`q₂`
+be smooth positively homogeneous functions of a common degree $`k > 0` on the cotangent bundles of
+{lean}`M₁` and {lean}`M₂`, positive at nonzero covectors. If {lean}`s` is a smooth positively
+homogeneous function of degree {lean}`m` on the cotangent bundle of {lean}`M₂`, then its cut-off
+lift $`((x, y), \zeta) \mapsto \chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta))) s(y, \eta)` is a
+smooth positively homogeneous function of degree {lean}`m` on the cotangent bundle of
+$`M_1 \times M_2`. -/
 theorem conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
     (hq₂ : (fun y η ↦ (q₂ y η : ℂ)) ∈ homogeneousCotangentSymbols n₂ M₂ k)
@@ -753,8 +780,9 @@ theorem conicCutoffSndCotangentSymbol_mem_homogeneousCotangentSymbols {k m : ℝ
 
 /-! ### The lifts are continuous -/
 
-/-- The lift of `s` from the first factor, read in the product chart at `p`: at `(z, ζ)` it is the
-reading of `s` in the chart of `M₁` at `p.1` at the first blocks of `z` and `ζ`. -/
+/-- The lift of {lean}`s` from the first factor, read in the product chart at {lean}`p`: at
+$`(z, \zeta)` it is the reading of {lean}`s` in the chart of {lean}`M₁` at {lean}`p.1` at the first
+blocks of $`z` and $`\zeta`. -/
 private theorem chartCotangentSymbol_liftFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     {w : CoordinateSpace (n₁ + n₂) × CoordinateSpace (n₁ + n₂)}
@@ -768,8 +796,9 @@ private theorem chartCotangentSymbol_liftFstCotangentSymbol
     prodCotangentFst_innerSL_comp_mvfderiv hx]
   rw [prodEuclideanChartedSpace_chartAt, OpenPartialHomeomorph.prodEuclidean_symm_apply]
 
-/-- The lift of `s` from the second factor, read in the product chart at `p`: at `(z, ζ)` it is
-the reading of `s` in the chart of `M₂` at `p.2` at the second blocks of `z` and `ζ`. -/
+/-- The lift of {lean}`s` from the second factor, read in the product chart at {lean}`p`: at
+$`(z, \zeta)` it is the reading of {lean}`s` in the chart of {lean}`M₂` at {lean}`p.2` at the second
+blocks of $`z` and $`\zeta`. -/
 private theorem chartCotangentSymbol_liftSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ) (p : M₁ × M₂)
     {w : CoordinateSpace (n₁ + n₂) × CoordinateSpace (n₁ + n₂)}
@@ -783,12 +812,12 @@ private theorem chartCotangentSymbol_liftSndCotangentSymbol
     prodCotangentSnd_innerSL_comp_mvfderiv hx]
   rw [prodEuclideanChartedSpace_chartAt, OpenPartialHomeomorph.prodEuclidean_symm_apply]
 
-/-- **The lift from the first factor is continuous.** If `s` is a smooth positively homogeneous
-function of positive degree `k` on the cotangent bundle of `M₁`, its lift
-`((x, y), ζ) ↦ s(x, ξ)` to the cotangent bundle of `M₁ × M₂` is continuous: its reading in every
-chart of the maximal atlas is continuous on the chart target times all frequencies, including the
-covectors with `ξ = 0`, where `s` is continuous up to its zero covector
-(`TauCeti.continuousOn_chartCotangentSymbol_of_pos`). -/
+/-- *The lift from the first factor is continuous.* If {lean}`s` is a smooth positively homogeneous
+function of positive degree {lean}`k` on the cotangent bundle of {lean}`M₁`, its lift
+$`((x, y), \zeta) \mapsto s(x, \xi)` to the cotangent bundle of $`M_1 \times M_2` is continuous: its
+reading in every chart of the maximal atlas is continuous on the chart target times all frequencies,
+including the covectors with $`\xi = 0`, where {lean}`s` is continuous up to its zero covector
+({name}`TauCeti.continuousOn_chartCotangentSymbol_of_pos`). -/
 theorem continuousOn_chartCotangentSymbol_liftFstCotangentSymbol {k : ℝ} (hk : 0 < k)
     {s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -810,11 +839,11 @@ theorem continuousOn_chartCotangentSymbol_liftFstCotangentSymbol {k : ℝ} (hk :
     Set.mem_preimage, Set.mem_prod] at hwt
   exact hwt.1
 
-/-- **The lift from the second factor is continuous.** If `s` is a smooth positively homogeneous
-function of positive degree `k` on the cotangent bundle of `M₂`, its lift
-`((x, y), ζ) ↦ s(y, η)` to the cotangent bundle of `M₁ × M₂` is continuous: its reading in every
-chart of the maximal atlas is continuous on the chart target times all frequencies, including the
-covectors with `η = 0`. -/
+/-- *The lift from the second factor is continuous.* If {lean}`s` is a smooth positively homogeneous
+function of positive degree {lean}`k` on the cotangent bundle of {lean}`M₂`, its lift
+$`((x, y), \zeta) \mapsto s(y, \eta)` to the cotangent bundle of $`M_1 \times M_2` is continuous:
+its reading in every chart of the maximal atlas is continuous on the chart target times all
+frequencies, including the covectors with $`\eta = 0`. -/
 theorem continuousOn_chartCotangentSymbol_liftSndCotangentSymbol {k : ℝ} (hk : 0 < k)
     {s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℂ}
     (hs : s ∈ homogeneousCotangentSymbols n₂ M₂ k)

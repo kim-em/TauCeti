@@ -25053,3 +25053,151 @@ TauCeti/Analysis/Pseudodifferential/ExternalProduct/Equivariant.lean: {'math': 6
 TauCeti/Analysis/Pseudodifferential/Frequency/Compactness.lean: {'math': 24, 'name': 8, 'forward': 6, 'todo': 1, 'lean': 10} tables=0 remaining=0 todo=1 long=0
 TauCeti/Analysis/Pseudodifferential/FourierSchur.lean: {'math': 107, 'todo': 28, 'name': 6, 'forward': 12, 'lean': 31} tables=0 remaining=4 todo=28 long=0
 TauCeti/Analysis/Pseudodifferential/Frequency/BesselConjugation.lean: {'math': 29, 'todo': 11, 'name': 5, 'forward': 12, 'lean': 5} tables=0 remaining=2 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Frequency/Cutoff.lean: {'math': 84, 'todo': 14, 'forward': 9, 'lean': 8, 'name': 1} tables=0 remaining=7 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/GlobalEllipticRegularity.lean: {'math': 60, 'todo': 15, 'name': 6, 'forward': 3, 'lean': 11} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Frequency/Multiplier.lean: {'math': 87, 'todo': 37, 'name': 15, 'forward': 25, 'module': 1, 'lean': 15} tables=0 remaining=6 todo=37 long=0
+TauCeti/Analysis/Pseudodifferential/HodgeLaplacian.lean: {'math': 37, 'todo': 22, 'name': 1, 'forward': 5, 'lean': 6} tables=0 remaining=7 todo=22 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/Approximation.lean: {'math': 7, 'name': 3, 'forward': 1, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/Cutoff.lean: {'todo': 2, 'math': 20, 'forward': 4, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/Deriv.lean: {'todo': 1, 'math': 23, 'forward': 6, 'name': 5, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol.lean: {'math': 64, 'todo': 19, 'forward': 21, 'module-unchecked': 3, 'lean': 39, 'name': 3} tables=0 remaining=12 todo=19 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/IteratedFDeriv.lean: {'math': 30, 'forward': 11, 'todo': 10, 'lean': 14} tables=0 remaining=1 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/LowerBound.lean: {'math': 45, 'forward': 2, 'todo': 8, 'lean': 11} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/ExternalProduct.lean: {'math': 370, 'todo': 94, 'name': 30, 'forward': 81, 'lean': 73} tables=0 remaining=0 todo=94 long=0
+TauCeti/Analysis/Pseudodifferential/Homotopy/Basic.lean: {'math': 50, 'todo': 12, 'forward': 4, 'name': 5, 'module': 1, 'lean': 12} tables=0 remaining=10 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/HomogeneousSymbol/Topology.lean: {'math': 96, 'todo': 23, 'forward': 17, 'name': 7, 'lean': 30} tables=0 remaining=5 todo=23 long=0
+TauCeti/Analysis/Pseudodifferential/Integral/Basic.lean: {'todo': 9, 'forward': 4, 'math': 4, 'module': 1, 'lean': 9, 'name': 2} tables=0 remaining=6 todo=9 long=0
+TauCeti/Analysis/Pseudodifferential/Homotopy/Equivariant.lean: {'math': 58, 'name': 4, 'todo': 29, 'forward': 2, 'lean': 24} tables=0 remaining=25 todo=29 long=0
+TauCeti/Analysis/Pseudodifferential/InteriorEstimate.lean: {'math': 61, 'todo': 14, 'forward': 2, 'name': 4, 'lean': 15} tables=0 remaining=2 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Integral/Sobolev.lean: {'math': 73, 'todo': 11, 'name': 7, 'forward': 10, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=0 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Kernel.lean: {'todo': 59, 'math': 105, 'name': 3, 'forward': 25, 'lean': 22} tables=0 remaining=2 todo=59 long=0
+TauCeti/Analysis/Pseudodifferential/LatticeDecomposition.lean: {'math': 34, 'name': 2, 'todo': 8, 'forward': 6, 'module-unchecked': 2, 'lean': 19} tables=0 remaining=4 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/L2.lean: {'math': 98, 'todo': 9, 'name': 8, 'forward': 11, 'lean': 4} tables=0 remaining=6 todo=9 long=0
+TauCeti/Analysis/Pseudodifferential/LinearChange.lean: {'math': 95, 'todo': 18, 'forward': 14, 'name': 5, 'lean': 34} tables=0 remaining=5 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Basic.lean: {'math': 112, 'todo': 10, 'forward': 22, 'name': 7, 'lean': 52} tables=0 remaining=6 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/AsymptoticSum.lean: {'math': 155, 'name': 12, 'forward': 16, 'todo': 5, 'lean': 60} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/InteriorRegularity.lean: {'math': 282, 'todo': 52, 'name': 37, 'module': 1, 'forward': 19, 'lean': 169} tables=0 remaining=13 todo=52 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Calculus.lean: {'math': 69, 'name': 9, 'module': 2, 'forward': 22, 'todo': 13, 'lean': 48} tables=0 remaining=0 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Classical.lean: {'math': 73, 'name': 2, 'todo': 12, 'forward': 17, 'lean': 38} tables=0 remaining=11 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Comp.lean: {'math': 57, 'name': 3, 'forward': 12, 'lean': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/FormalComposition.lean: {'math': 32, 'name': 1, 'todo': 15, 'module': 1, 'forward': 6, 'lean': 11} tables=0 remaining=5 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Elliptic.lean: {'math': 95, 'name': 10, 'forward': 16, 'todo': 4, 'lean': 62} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Parametrix.lean: {'math': 46, 'todo': 8, 'name': 2, 'module': 1, 'forward': 10, 'lean': 36} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Principal.lean: {'math': 48, 'name': 3, 'todo': 2, 'forward': 15, 'lean': 36} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Homogeneous.lean: {'math': 77, 'todo': 14, 'module-unchecked': 1, 'name': 3, 'forward': 15, 'lean': 66} tables=0 remaining=10 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/Basic.lean: {'math': 42, 'todo': 16, 'name': 8, 'forward': 6, 'lean': 3} tables=0 remaining=1 todo=16 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/BesselPotentialSpace.lean: {'math': 69, 'todo': 13, 'name': 12, 'forward': 9, 'lean': 14} tables=0 remaining=3 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/LocalSymbol/Topology.lean: {'math': 96, 'todo': 21, 'name': 6, 'forward': 22, 'module': 1, 'lean': 32, 'forward_lean': 1} tables=0 remaining=7 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/Differential.lean: {'math': 39, 'todo': 13, 'name': 11, 'forward': 2, 'lean': 4} tables=0 remaining=3 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/CalderonZygmund.lean: {'math': 101, 'todo': 18, 'name': 7, 'forward': 7, 'module': 1, 'lean': 25} tables=0 remaining=1 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/OffDiagonalKernel.lean: {'math': 39, 'name': 3, 'todo': 4, 'forward': 1, 'lean': 5} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/GlobalEllipticRegularity.lean: {'math': 89, 'todo': 13, 'name': 9, 'forward': 4, 'module-unchecked': 1, 'module': 1, 'lean': 12} tables=0 remaining=3 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/Lp/Tempered.lean: {'math': 52, 'name': 7, 'forward': 4, 'lean': 10, 'todo': 6} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/AsymptoticSum.lean: {'math': 56, 'name': 5, 'todo': 4, 'forward': 6, 'lean': 3} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Averaging.lean: {'math': 8, 'todo': 11, 'name': 7, 'forward': 5, 'lean': 20} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Atlas.lean: {'math': 85, 'todo': 18, 'name': 8, 'forward': 9, 'lean': 41} tables=0 remaining=8 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Besov.lean: {'math': 70, 'name': 10, 'todo': 12, 'forward': 4, 'lean': 25} tables=0 remaining=3 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Adjoint.lean: {'math': 134, 'name': 16, 'todo': 21, 'forward': 17, 'lean': 90} tables=0 remaining=3 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/BundleTest.lean: {'math': 35, 'name': 10, 'forward': 7, 'todo': 8, 'module-unchecked': 1, 'lean': 15} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/CharacteristicSet.lean: {'math': 45, 'name': 9, 'forward': 14, 'todo': 11, 'lean': 33} tables=0 remaining=3 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ChartPatching.lean: {'math': 86, 'name': 9, 'todo': 37, 'forward': 5, 'lean': 44} tables=0 remaining=27 todo=37 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Basic.lean: {'math': 230, 'name': 15, 'forward': 32, 'todo': 26, 'lean': 135} tables=0 remaining=17 todo=26 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ChartQuantization.lean: {'math': 114, 'forward': 14, 'todo': 12, 'name': 6, 'lean': 113} tables=0 remaining=1 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/CompactOperator.lean: {'math': 61, 'name': 8, 'forward': 4, 'todo': 2, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Conjugation.lean: {'math': 19, 'name': 4, 'todo': 17, 'forward': 9, 'lean': 13} tables=0 remaining=2 todo=17 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Commutator.lean: {'math': 155, 'name': 20, 'todo': 56, 'forward': 15, 'lean': 87} tables=0 remaining=20 todo=56 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Diffeomorph.lean: {'math': 37, 'todo': 17, 'name': 2, 'forward': 10, 'lean': 30} tables=0 remaining=10 todo=17 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ContinuousQuantization.lean: {'math': 114, 'name': 11, 'todo': 7, 'forward': 9, 'lean': 33} tables=0 remaining=1 todo=7 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Elliptic/BesselPotential.lean: {'math': 78, 'name': 9, 'todo': 19, 'forward': 4, 'lean': 10} tables=0 remaining=8 todo=19 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Elliptic/Basic.lean: {'math': 76, 'name': 6, 'forward': 31, 'todo': 12, 'lean': 71} tables=0 remaining=5 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Composition.lean: {'math': 243, 'name': 10, 'forward': 23, 'todo': 29, 'lean': 155} tables=0 remaining=13 todo=29 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Elliptic/Estimate.lean: {'math': 105, 'name': 8, 'todo': 20, 'forward': 7, 'lean': 24} tables=0 remaining=9 todo=20 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Elliptic/Interior.lean: {'math': 71, 'name': 5, 'todo': 10, 'forward': 2, 'lean': 6} tables=0 remaining=7 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Elliptic/KernelProjection.lean: {'math': 77, 'name': 12, 'todo': 23, 'forward': 11, 'lean': 19} tables=0 remaining=12 todo=23 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FilteredAlgebra.lean: {'math': 59, 'name': 11, 'todo': 4, 'forward': 10, 'lean': 8} tables=0 remaining=3 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FormalAdjoint.lean: {'math': 73, 'todo': 19, 'name': 6, 'forward': 10, 'lean': 48} tables=0 remaining=1 todo=19 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Fredholm.lean: {'math': 128, 'name': 12, 'todo': 15, 'forward': 18, 'lean': 46} tables=0 remaining=9 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Adjoint.lean: {'math': 121, 'name': 10, 'todo': 23, 'forward': 7, 'lean': 49} tables=0 remaining=0 todo=23 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Composition.lean: {'math': 78, 'name': 6, 'todo': 21, 'forward': 7, 'lean': 39} tables=0 remaining=1 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Basic.lean: {'math': 138, 'forward': 10, 'todo': 15, 'name': 12, 'module-unchecked': 1, 'lean': 85} tables=0 remaining=2 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Existence.lean: {'math': 68, 'name': 7, 'module-unchecked': 1, 'forward': 4, 'lean': 17} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Inverse.lean: {'math': 100, 'name': 8, 'forward': 12, 'todo': 33, 'module-unchecked': 1, 'lean': 25} tables=0 remaining=18 todo=33 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Index.lean: {'math': 125, 'name': 12, 'todo': 9, 'forward': 27, 'lean': 71} tables=0 remaining=3 todo=9 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Quotient.lean: {'math': 135, 'forward': 14, 'name': 12, 'todo': 28, 'lean': 53} tables=0 remaining=8 todo=28 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Lp.lean: {'math': 58, 'name': 7, 'forward': 4, 'lean': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Kernel.lean: {'math': 112, 'todo': 21, 'name': 8, 'forward': 8, 'lean': 36} tables=0 remaining=3 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/L2.lean: {'math': 157, 'name': 12, 'forward': 28, 'todo': 16, 'forward_lean': 2, 'lean': 64} tables=0 remaining=9 todo=16 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Microlocality.lean: {'math': 71, 'name': 9, 'forward': 6, 'todo': 4, 'lean': 15} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/HaarAverage.lean: {'math': 202, 'todo': 72, 'name': 29, 'module-unchecked': 2, 'forward': 12, 'module': 1, 'lean': 198} tables=0 remaining=26 todo=72 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Parametrix.lean: {'math': 167, 'name': 16, 'forward': 24, 'todo': 5, 'lean': 58} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Positivity.lean: {'math': 60, 'name': 5, 'todo': 15, 'forward': 8, 'lean': 34} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PatchedQuantization.lean: {'math': 108, 'todo': 14, 'name': 9, 'forward': 15, 'lean': 29} tables=0 remaining=0 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Power/Classical.lean: {'math': 124, 'name': 6, 'forward': 8, 'todo': 7, 'lean': 16} tables=0 remaining=2 todo=7 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Power/Remainder.lean: {'math': 149, 'name': 8, 'forward': 6, 'todo': 15, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=7 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PrincipalSymbol/ChartQuantization.lean: {'math': 45, 'todo': 7, 'name': 4, 'forward': 4, 'lean': 13} tables=0 remaining=0 todo=7 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PrincipalSymbol/Continuous.lean: {'math': 7, 'todo': 4, 'name': 4, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PrincipalSymbol/CovectorNorm.lean: {'math': 45, 'todo': 14, 'forward': 8, 'name': 5, 'lean': 5} tables=0 remaining=3 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PrincipalSymbol.lean: {'math': 183, 'name': 10, 'forward': 46, 'todo': 32, 'forward_lean': 2, 'lean': 197} tables=0 remaining=4 todo=32 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Rellich.lean: {'math': 63, 'name': 10, 'todo': 11, 'forward': 8, 'lean': 15} tables=0 remaining=7 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Power/Basic.lean: {'math': 545, 'name': 22, 'todo': 40, 'forward': 53, 'module-unchecked': 1, 'lean': 52} tables=0 remaining=23 todo=40 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/PrincipalSymbol/Prod.lean: {'math': 175, 'name': 14, 'todo': 30, 'forward': 33, 'lean': 138} tables=0 remaining=15 todo=30 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/ClassicalPower.lean: {'math': 91, 'todo': 10, 'name': 10, 'forward': 4, 'lean': 6} tables=0 remaining=2 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/ClassicalOperator.lean: {'math': 153, 'name': 15, 'forward': 11, 'todo': 19, 'module': 1, 'lean': 23} tables=0 remaining=3 todo=19 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/HigherNegativePower.lean: {'math': 150, 'name': 5, 'todo': 13, 'forward': 3, 'lean': 8} tables=0 remaining=3 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/NegativePower.lean: {'math': 132, 'name': 14, 'todo': 19, 'forward': 8, 'lean': 11} tables=0 remaining=7 todo=19 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/Basic.lean: {'math': 303, 'todo': 26, 'name': 17, 'forward': 8, 'module-unchecked': 1, 'lean': 70} tables=0 remaining=4 todo=26 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/PositivePower.lean: {'math': 175, 'forward': 3, 'todo': 27, 'name': 9, 'lean': 13} tables=0 remaining=8 todo=27 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/WeakParameter/ClassicalPower.lean: {'math': 84, 'name': 8, 'todo': 11, 'forward': 2, 'lean': 3} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/WeakParameter/ClassicalOperator.lean: {'math': 170, 'todo': 11, 'name': 14, 'forward': 6, 'lean': 11} tables=0 remaining=3 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/WeakParameter/PrincipalSymbol.lean: {'math': 88, 'name': 13, 'todo': 8, 'forward': 2, 'lean': 14} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/SmoothKernel.lean: {'math': 47, 'todo': 12, 'name': 4, 'forward': 7, 'lean': 31} tables=0 remaining=2 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/SchwartzKernel.lean: {'math': 108, 'name': 10, 'forward': 20, 'todo': 25, 'lean': 28} tables=0 remaining=13 todo=25 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/WeakParameter/NegativePower.lean: {'math': 267, 'name': 23, 'todo': 29, 'forward': 22, 'forward_lean': 1, 'lean': 37} tables=0 remaining=14 todo=29 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/ChartQuantization/Balakrishnan.lean: {'math': 36, 'name': 8, 'todo': 5, 'forward': 2, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Smoothing.lean: {'math': 117, 'forward': 18, 'todo': 13, 'name': 6, 'lean': 43} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/Basic.lean: {'math': 146, 'name': 13, 'todo': 15, 'forward': 16, 'lean': 59} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/ChartQuantization/Basic.lean: {'math': 95, 'name': 8, 'todo': 10, 'forward': 23, 'lean': 10} tables=0 remaining=0 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/ChartQuantization/DifferentialOperator.lean: {'math': 34, 'todo': 10, 'name': 2, 'forward': 2, 'lean': 17} tables=0 remaining=4 todo=10 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/ResolventParametrix/WeakParameter/Basic.lean: {'math': 412, 'name': 27, 'todo': 78, 'forward': 21, 'lean': 164, 'forward_lean': 1} tables=0 remaining=40 todo=78 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/ChartQuantization/WeakParameter.lean: {'math': 39, 'todo': 2, 'name': 2, 'forward': 4, 'lean': 18} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/HaarAverage.lean: {'math': 27, 'name': 6, 'todo': 9, 'forward': 2, 'lean': 12} tables=0 remaining=2 todo=9 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/Multiplication.lean: {'math': 53, 'name': 6, 'todo': 8, 'forward': 2, 'lean': 8} tables=0 remaining=7 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/Smoothing.lean: {'math': 54, 'name': 8, 'todo': 3, 'forward': 4, 'lean': 11} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Sobolev/Remainder.lean: {'math': 86, 'name': 4, 'forward': 6, 'todo': 9, 'lean': 20} tables=0 remaining=8 todo=9 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Solvability.lean: {'math': 92, 'name': 14, 'todo': 24, 'forward': 10, 'lean': 31} tables=0 remaining=20 todo=24 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Spectrum.lean: {'math': 112, 'name': 11, 'todo': 14, 'forward': 23, 'lean': 25} tables=0 remaining=6 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/SquarePartition.lean: {'math': 112, 'todo': 26, 'name': 15, 'forward': 12, 'lean': 18} tables=0 remaining=1 todo=26 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/SymbolQuantization.lean: {'math': 90, 'name': 11, 'todo': 24, 'forward': 19, 'lean': 35} tables=0 remaining=0 todo=24 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/Transpose.lean: {'math': 69, 'name': 12, 'todo': 21, 'module': 1, 'forward': 8, 'lean': 53} tables=0 remaining=3 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/AsymptoticSum.lean: {'math': 66, 'name': 5, 'forward': 6, 'todo': 5, 'lean': 2} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Averaging.lean: {'math': 66, 'name': 7, 'todo': 7, 'module-unchecked': 1, 'forward': 9, 'lean': 46} tables=0 remaining=0 todo=7 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Atlas.lean: {'math': 118, 'todo': 21, 'name': 8, 'forward': 7, 'lean': 38} tables=0 remaining=6 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Adjoint.lean: {'math': 159, 'name': 43, 'todo': 69, 'forward': 23, 'lean': 93} tables=0 remaining=11 todo=69 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Basic.lean: {'math': 213, 'forward': 27, 'module': 1, 'name': 22, 'todo': 26, 'lean': 135} tables=0 remaining=14 todo=26 long=1
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/Basic.lean: {'math': 110, 'name': 9, 'forward': 5, 'todo': 1, 'lean': 65} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Besov.lean: {'math': 193, 'name': 12, 'module': 2, 'todo': 25, 'forward': 13, 'lean': 94} tables=0 remaining=9 todo=25 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Besov/BundleDistribution.lean: {'math': 179, 'name': 16, 'forward': 12, 'todo': 21, 'lean': 127} tables=0 remaining=19 todo=21 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/Fredholm.lean: {'math': 117, 'name': 13, 'forward': 13, 'todo': 3, 'lean': 26} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/ChartSobolev.lean: {'math': 65, 'todo': 35, 'name': 19, 'forward': 10, 'lean': 32} tables=0 remaining=9 todo=35 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/KernelProjection.lean: {'math': 111, 'name': 15, 'todo': 24, 'module-unchecked': 1, 'forward': 6, 'lean': 39} tables=0 remaining=16 todo=24 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/BundleDistribution.lean: {'math': 160, 'name': 14, 'forward': 12, 'todo': 18, 'module-unchecked': 1, 'lean': 89} tables=0 remaining=16 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/CharacteristicSet.lean: {'math': 69, 'name': 9, 'todo': 12, 'forward': 18, 'lean': 42} tables=0 remaining=2 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/Balakrishnan.lean: {'math': 39, 'todo': 14, 'name': 12, 'forward': 4, 'lean': 5} tables=0 remaining=1 todo=14 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartPatching.lean: {'math': 108, 'name': 10, 'todo': 32, 'forward': 6, 'module-unchecked': 1, 'lean': 62} tables=0 remaining=14 todo=32 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/BesselPotential/Solvability.lean: {'math': 155, 'name': 26, 'todo': 30, 'forward': 16, 'lean': 67} tables=0 remaining=21 todo=30 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization.lean: {'math': 160, 'todo': 5, 'forward': 20, 'name': 5, 'lean': 166} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/DifferentialOperator.lean: {'math': 51, 'todo': 11, 'forward': 1, 'lean': 23} tables=0 remaining=6 todo=11 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/Compression.lean: {'math': 131, 'todo': 12, 'name': 18, 'forward': 6, 'lean': 65} tables=0 remaining=2 todo=12 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/FrameChange.lean: {'math': 61, 'todo': 8, 'name': 6, 'forward': 7, 'lean': 38} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/Sobolev/Complexification.lean: {'math': 54, 'name': 5, 'todo': 5, 'forward': 3, 'lean': 4} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/Sobolev/DifferentialOperator.lean: {'math': 59, 'todo': 18, 'name': 3, 'forward': 2, 'lean': 22} tables=0 remaining=5 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/Sobolev.lean: {'math': 122, 'todo': 45, 'name': 10, 'forward': 18, 'lean': 26} tables=0 remaining=7 todo=45 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization/ProductChart.lean: {'math': 182, 'todo': 16, 'name': 18, 'forward': 5, 'module': 1, 'lean': 80} tables=0 remaining=3 todo=16 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/CompactOperator.lean: {'math': 56, 'todo': 18, 'name': 10, 'forward': 4, 'lean': 12} tables=0 remaining=2 todo=18 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Continuity.lean: {'math': 26, 'name': 8, 'forward': 4, 'todo': 6, 'lean': 5} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Commutator.lean: {'math': 139, 'name': 18, 'todo': 31, 'forward': 25, 'lean': 93} tables=0 remaining=6 todo=31 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ConnectionLaplacian.lean: {'math': 48, 'todo': 36, 'name': 10, 'forward': 9, 'lean': 2} tables=0 remaining=1 todo=36 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Composition.lean: {'math': 145, 'name': 6, 'forward': 16, 'todo': 16, 'lean': 56} tables=0 remaining=1 todo=16 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/DensityTranspose/LocalRegularity.lean: {'math': 41, 'name': 9, 'todo': 7, 'forward': 3, 'lean': 32} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ContinuousQuantization.lean: {'math': 90, 'todo': 17, 'name': 11, 'forward': 4, 'lean': 18} tables=0 remaining=3 todo=17 long=0
+TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Diffeomorph.lean: {'math': 83, 'todo': 15, 'name': 7, 'forward': 6, 'module-unchecked': 1, 'lean': 32} tables=0 remaining=10 todo=15 long=0

@@ -6,45 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators are continuous on smooth sections
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over
-`M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator (`TauCeti.sectionClassicalPseudodifferentialOperators`). This file
-proves that `P` is continuous for the `C^∞` topologies `ContMDiffSection.frameTopology` of the
-smooth sections of `E` and `F`, computed in any covering families of smooth frames
-(`TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres, and let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator ({name}`TauCeti.sectionClassicalPseudodifferentialOperators`).
+This file proves that $`P` is continuous for the $`C^{\infty}` topologies
+{name}`ContMDiffSection.frameTopology` of the smooth sections of $`E` and $`F`, computed in any
+covering families of smooth frames
+({forward}`TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`).
 
 On a compact manifold the smooth sections are the bundle tests, with the same topology
-(`TauCeti.BundleTest.ofCompactSpaceCLE`), and on bundle tests `P` acts as a continuous linear map
-(`TauCeti.BundleTest.sectionPseudodifferentialCLM`), so `P` is that continuous map read through
-these identifications (`TauCeti.BundleTest.sectionPseudodifferentialCLM_ofCompactSpace`).
+({name}`TauCeti.BundleTest.ofCompactSpaceCLE`), and on bundle tests $`P` acts as a continuous linear
+map ({name}`TauCeti.BundleTest.sectionPseudodifferentialCLM`), so $`P` is that continuous map read
+through these identifications
+({name}`TauCeti.BundleTest.sectionPseudodifferentialCLM_ofCompactSpace`).
 
-Continuity of a linear map between the Fréchet spaces of smooth sections is the statement that
-each `C^k` seminorm of `P u` is bounded by a multiple of some `C^l` seminorm of `u`: `P` loses at
+Continuity of a linear map between the Fréchet spaces of smooth sections is the statement that each
+$`C^k` seminorm of `P u` is bounded by a multiple of some $`C^l` seminorm of $`u`: $`P` loses at
 most finitely many derivatives. The sharper Hölder estimates, with the loss given by the order of
-`P`, are `TauCeti.exists_norm_holderSection_ofContMDiffSection_apply_le`.
+$`P`, are `TauCeti.exists_norm_holderSection_ofContMDiffSection_apply_le`.
 
-Composing with the joint continuity of evaluation (`ContMDiffSection.continuous_totalSpace_eval`),
-`P` maps families of smooth sections `u y`, jointly smooth in a parameter `y` of a manifold and the
-point, to families `P (u y)` that are jointly continuous in `y` and the point
-(`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`): a
-jointly smooth family is continuous for the `C^∞` topology
-(`ContMDiffSection.continuous_frameTopology_of_contMDiff`). For instance `y` can be an element of a
-Lie group moving a fixed section by a smooth action.
+Composing with the joint continuity of evaluation
+({name}`ContMDiffSection.continuous_totalSpace_eval`), $`P` maps families of smooth sections `u y`,
+jointly smooth in a parameter $`y` of a manifold and the point, to families `P (u y)` that are
+jointly continuous in $`y` and the point
+({forward}`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`):
+a jointly smooth family is continuous for the $`C^{\infty}` topology
+({name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`). For instance $`y` can be an
+element of a Lie group moving a fixed section by a smooth action.
 
 ## Main results
 
-* `TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`: classical
+* {forward}`TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`: classical
   pseudodifferential operators are continuous on smooth sections of a compact manifold.
-* `TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`: they
-  map jointly smooth families of sections to jointly continuous families.
+* {forward}`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`:
+  they map jointly smooth families of sections to jointly continuous families.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators*, Princeton University Press, 1981, Chapter II, §5
+* M. Taylor, _Pseudodifferential Operators_, Princeton University Press, 1981, Chapter II, §5
   (pseudodifferential operators on compact manifolds, acting on smooth sections).
 -/
 
@@ -70,9 +76,10 @@ variable {n : ℕ}
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **Pseudodifferential operators are continuous on smooth sections.** On a compact manifold, a
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` is continuous for the `C^∞` topologies
-`ContMDiffSection.frameTopology` of any covering families of smooth frames of `E` and of `F`. -/
+/-- *Pseudodifferential operators are continuous on smooth sections.* On a compact manifold, a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` is continuous for the
+$`C^{\infty}` topologies {name}`ContMDiffSection.frameTopology` of any covering families of smooth
+frames of {lean}`E` and of {lean}`F`. -/
 theorem continuous_of_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {ι : Type*} (e : ι → Trivialization V (π V E)) [∀ i, MemTrivializationAtlas (e i)]
@@ -92,11 +99,11 @@ theorem continuous_of_mem_sectionClassicalPseudodifferentialOperators
       (BundleTest.ofCompactSpaceCLE e U hU hcover).continuous)).congr fun s ↦ ?_
   exact ContMDiffSection.ext fun x ↦ by simp
 
-/-- **Pseudodifferential operators map smooth families to continuous families.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be a classical pseudodifferential operator and `u y` a family of
-smooth sections of `E`, indexed by a smooth manifold `Y`, such that `(y, x) ↦ u y x` is smooth as a
-map into the total space. Then `(y, x) ↦ P (u y) x` is continuous as a map into the total space
-of `F`. -/
+/-- *Pseudodifferential operators map smooth families to continuous families.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator and `u y` a
+family of smooth sections of {lean}`E`, indexed by a smooth manifold {lean}`Y`, such that
+$`(y, x) \mapsto u y x` is smooth as a map into the total space. Then `(y, x) ↦ P (u y) x` is
+continuous as a map into the total space of {lean}`F`. -/
 theorem continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {EY HY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]

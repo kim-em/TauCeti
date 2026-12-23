@@ -15,138 +15,149 @@ import TauCeti.Analysis.Pseudodifferential.Pseudolocality
 import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Classical
 import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Cutoff
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weakly parametric resolvent parametrix of a positive elliptic operator
 
-Let `P` be a classical pseudodifferential operator of order `d` on a manifold `M` modelled on
-`ℝⁿ` (`TauCeti.classicalPseudodifferentialOperators`) whose principal symbol `σ_d(P)` is positive
-at every nonzero covector, as for a strictly positive self-adjoint elliptic operator
-(`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`). Seeley's construction of the complex
-powers of `P` approximates the normalized resolvent `(1 - r P)⁻¹ = -λ (P - λ)⁻¹`, `r = 1 / λ`, by
-parametrices built in the weakly parametric calculus of Grubb and Seeley, whose remainders are
-controlled uniformly in the spectral parameter. This file reads that construction in one chart,
-and patches the local parametrices over a finite atlas of a compact manifold.
+Let $`P` be a classical pseudodifferential operator of order $`d` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`) whose principal symbol
+$`\sigma_d(P)` is positive at every nonzero covector, as for a strictly positive self-adjoint
+elliptic operator
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Positivity")}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`).
+Seeley's construction of the complex powers of $`P` approximates the normalized resolvent
+$`(1 - r P)^{-1} = -\lambda (P - \lambda)^{-1}`, $`r = 1 / \lambda`, by parametrices built in the
+weakly parametric calculus of Grubb and Seeley, whose remainders are controlled uniformly in the
+spectral parameter. This file reads that construction in one chart, and patches the local
+parametrices over a finite atlas of a compact manifold.
 
-Let `e` be a chart of the maximal atlas and `φ`, `ψ`, `ψ₁`, `θ` cutoffs in its target, with `ψ = 1`
-on the support of `φ`, `ψ₁ = 1` near that of `ψ` and `θ = 1` on that of `ψ₁`. Let `a` be the
-symbol of the chart compression `u ↦ θ · (P ((θ u) ∘ e)) ∘ e⁻¹`. Its principal symbol is
-`σ_d(P)` read in the chart (`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`), hence
-positive near the support of `ψ`. For a sector `R` of reciprocal parameters, `Re r ≤ c ‖r‖` with
-`c < 1`, there are then `r₀ > 0` and a symbol `p` of order `d`, equal to `a` near the support of
-`ψ`, which is parameter-elliptic on the parameters `r ∈ R` with `‖r‖ < r₀`
-(`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_pos`). With `Bₙ(r)` the
-truncated right parametrix of `1 - r p`
-(`TauCeti.WeakParameterSymbol.rightNormalizedResolventParametrix`) and `g` the pullback through
-`θ` of `ψ₁ · Op(Bₙ(r)) (φ · (u ∘ e⁻¹))`, for every smooth `u` on `M`
+Let $`e` be a chart of the maximal atlas and $`\varphi`, $`\psi`, $`\psi_1`, $`\theta` cutoffs in
+its target, with $`\psi = 1` on the support of $`\varphi`, $`\psi_1 = 1` near that of $`\psi` and
+$`\theta = 1` on that of $`\psi_1`. Let $`a` be the symbol of the chart compression
+$`u \mapsto \theta \cdot (P ((\theta u) \circ e)) \circ e^{-1}`. Its principal symbol is
+$`\sigma_d(P)` read in the chart
+({name}`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol`), hence positive near the support
+of $`\psi`. For a sector $`R` of reciprocal parameters, $`\operatorname{Re} r \le c \|r\|` with
+$`c < 1`, there are then $`r_0 > 0` and a symbol $`p` of order $`d`, equal to $`a` near the support
+of $`\psi`, which is parameter-elliptic on the parameters $`r \in R` with $`\|r\| < r_0`
+({name}`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_pos`). With $`B_n(r)`
+the truncated right parametrix of $`1 - r p`
+({name}`TauCeti.WeakParameterSymbol.rightNormalizedResolventParametrix`) and $`g` the pullback
+through $`\theta` of $`\psi_1 \cdot \operatorname{Op}(B_n(r)) (\varphi \cdot (u \circ e^{-1}))`, for
+every smooth $`u` on $`M`
 
-`ψ · ((g - r P g) ∘ e⁻¹) = φ · (u ∘ e⁻¹) + r Op(ψ τ(r)) (φ · (u ∘ e⁻¹))`
+$`\psi \cdot ((g - r P g) \circ e^{-1}) = \varphi \cdot (u \circ e^{-1}) + r \operatorname{Op}(\psi \tau(r)) (\varphi \cdot (u \circ e^{-1}))`
 
-on the chart target, where the symbols `τ(r)` of order `d - N` give operators
-`H^s → H^{s + N - d}` bounded uniformly in `r`
-(`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`). Since
-`r = 1 / λ`, the local parametrix thus inverts `1 - r P` near the support of `φ`, up to an error
-of size `O(‖λ‖⁻¹)` from `H^s` to `H^{s + N - d}`, for all large spectral parameters in the sector.
+on the chart target, where the symbols $`\tau(r)` of order $`d - N` give operators
+$`H^s \to H^{s + N - d}` bounded uniformly in $`r`
+({forward}`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`).
+Since $`r = 1 / \lambda`, the local parametrix thus inverts $`1 - r P` near the support of
+$`\varphi`, up to an error of size $`O(\|\lambda\|^{-1})` from $`H^s` to $`H^{s + N - d}`, for all
+large spectral parameters in the sector.
 
-Unlike a differential operator, `P` is not local, so the identity is stated after multiplication
-by `ψ`.
+Unlike a differential operator, $`P` is not local, so the identity is stated after multiplication
+by $`\psi`.
 
-**On a compact manifold.** For finitely many charts `eᵢ` with cutoffs `φᵢ` whose readings on `M`
-add up to `1`, the sum `G(r)` of the local parametrices `gᵢ`
-(`TauCeti.patchedRightNormalizedResolventParametrix`) is a right parametrix of `1 - r P`
-whose remainder gains `N - d` orders uniformly in the parameters `r ∈ R` with `‖r‖ < r₀ᵢ` for all
-`i`: for every real `s`,
+*On a compact manifold.* For finitely many charts $`e_i` with cutoffs $`\varphi_i` whose readings on
+$`M` add up to $`1`, the sum $`G(r)` of the local parametrices $`g_i`
+({forward}`TauCeti.patchedRightNormalizedResolventParametrix`) is a right parametrix of $`1 - r P`
+whose remainder gains $`N - d` orders uniformly in the parameters $`r \in R` with $`\|r\| < r_{0i}`
+for all $`i`: for every real $`s`,
 
-`‖G(r) u - r P (G(r) u) - u‖_{H^{s + N - d}(M)} ≤ C ‖u‖_{H^s(M)}`
+$`\|G(r) u - r P (G(r) u) - u\|_{H^{s + N - d}(M)} \le C \|u\|_{H^s(M)}`
 
-in the chart Sobolev norms (`TauCeti.chartReading`)
-(`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`).
-The part of `gᵢ - r P gᵢ` away from the support of `ψᵢ` is what the local identity leaves out. Take
-a cutoff `χ` with `χ = 1` near the support of `φ` and `ψ = 1` near that of `χ`, and split
-`g = χ g + (1 - χ) g`. Then `g - r P g - φ u` is
+in the chart Sobolev norms ({name}`TauCeti.chartReading`)
+({forward}`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`).
+The part of $`g_i - r P g_i` away from the support of $`\psi_i` is what the local identity leaves
+out. Take a cutoff $`\chi` with $`\chi = 1` near the support of $`\varphi` and $`\psi = 1` near that
+of $`\chi`, and split $`g = \chi g + (1 - \chi) g`. Then $`g - r P g - \varphi u` is
 
-`r Op(ψ τ(r)) φ u + (1 - ψ) (1 - χ) g - r (1 - ψ) P (χ g) - r (1 - ψ) P ((1 - χ) g)`.
+$`r \operatorname{Op}(\psi \tau(r)) \varphi u + (1 - \psi) (1 - \chi) g - r (1 - \psi) P (\chi g) - r (1 - \psi) P ((1 - \chi) g)`.
 
-In the chart, `(1 - χ) g` is `(1 - χ) θ Op(Bₙ(r)) φ`, an operator between cutoffs with disjoint
-supports, so it maps every `H^s` into every `H^t` uniformly in `r`: the weakly parametric symbols
-have seminorms bounded uniformly in `r`, and between separated cutoffs a quantization is that of a
-composition remainder of arbitrarily low order
-(`TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`,
-`TauCeti.Symbol.quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial`). The operator
-`(1 - ψ) P χ` has order `-∞` by pseudolocality
-(`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`), and `P` itself
-loses only `d` orders.
+In the chart, $`(1 - \chi) g` is $`(1 - \chi) \theta \operatorname{Op}(B_n(r)) \varphi`, an operator
+between cutoffs with disjoint supports, so it maps every $`H^s` into every $`H^t` uniformly in $`r`:
+the weakly parametric symbols have seminorms bounded uniformly in $`r`, and between separated
+cutoffs a quantization is that of a composition remainder of arbitrarily low order
+({name}`TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`,
+{name}`TauCeti.Symbol.quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial`). The operator
+$`(1 - \psi) P \chi` has order $`-\infty` by pseudolocality
+({name}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`), and $`P`
+itself loses only $`d` orders.
 
-**Expansions, uniformly on a sector.** The parametrices above invert `1 - r P` only for small `r`,
-that is for large spectral parameters `λ = 1 / r`, since the full chart symbol need not be
-parameter-elliptic at low frequencies, and their remainders carry a factor `r`. Balakrishnan's
-formula for the negative powers integrates over the whole negative real axis of spectral
-parameters. As in Seeley's construction, one therefore inverts only a parameter-elliptic leading
-part `p` of the chart symbol and treats the lower-order terms through the formal parametrix of the
-expansion `1 - r (p + b₀ + b₁ + ⋯)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`). If over the support
-of `ψᵢ` the chart symbol is `pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ`, with `pᵢ` parameter-elliptic on `Rᵢ` and
-`qᵢ` of order `d - min N K`, then the patched parametrix `G(r)` of these expansions
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) satisfies
+*Expansions, uniformly on a sector.* The parametrices above invert $`1 - r P` only for small $`r`,
+that is for large spectral parameters $`\lambda = 1 / r`, since the full chart symbol need not be
+parameter-elliptic at low frequencies, and their remainders carry a factor $`r`. Balakrishnan's
+formula for the negative powers integrates over the whole negative real axis of spectral parameters.
+As in Seeley's construction, one therefore inverts only a parameter-elliptic leading part $`p` of
+the chart symbol and treats the lower-order terms through the formal parametrix of the expansion
+$`1 - r (p + b_0 + b_1 + \cdots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`). If over the
+support of $`\psi_i` the chart symbol is $`p_i + b_{i0} + \cdots + b_i,K-2 + q_i`, with $`p_i`
+parameter-elliptic on $`R_i` and $`q_i` of order $`d - \min(N, K)`, then the patched parametrix
+$`G(r)` of these expansions ({forward}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`)
+satisfies
 
-`‖G(r) u - r P (G(r) u) - u‖_{H^{s + min N K}(M)} ≤ C ‖u‖_{H^s(M)}`
+$`\|G(r) u - r P (G(r) u) - u\|_{H^{s + \min(N, K)}(M)} \le C \|u\|_{H^s(M)}`
 
-for all `r` in every `Rᵢ`, with no bound on `r`
-(`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le` in
-the namespace `TauCeti`), and `r G(r)` maps `H^s(M)` to `H^{s + d}(M)` uniformly in `r`
-(`TauCeti.exists_norm_chartReading_smul_patchedExpansionRightNormalizedResolventParametrix_le`).
-The factor `r` disappears because the truncated parametrices decay in the parameter: `r Bₙ(r)` is
-a weakly parametric symbol of frequency order `-d`, which absorbs the factor `r` in front of `P`
-in the terms away from the support of `ψᵢ`.
+for all $`r` in every $`R_i`, with no bound on $`r`
+({forward (full := TauCeti.exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le)}`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le`
+in the namespace TauCeti), and $`r G(r)` maps $`H^s(M)` to $`H^{s + d}(M)` uniformly in $`r`
+({forward}`TauCeti.exists_norm_chartReading_smul_patchedExpansionRightNormalizedResolventParametrix_le`).
+The factor $`r` disappears because the truncated parametrices decay in the parameter: $`r B_n(r)` is
+a weakly parametric symbol of frequency order $`-d`, which absorbs the factor $`r` in front of $`P`
+in the terms away from the support of $`\psi_i`.
 
-When the principal symbol of `P` is positive, such expansions exist in every chart, to any order,
-on the whole sector: near the support of `ψ` the chart symbol is `p + b₀ + ⋯ + b_{k-2} + q` for
-every `k ≥ 1`, with `p` homogeneous of degree `d` above the radius `2`, parameter-elliptic on every
-sector `Re r ≤ c ‖r‖`, `c < 1`, and equal there to the principal symbol of `a` at large frequencies,
-the `bₗ` the lower homogeneous terms of `a` cut off at low frequencies, and `q` of order `d - k`
-(`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression` in the
-namespace `TauCeti`). So for every `K` the patched parametrix of the expansions truncated to `K`
-terms gains `K` orders uniformly on any open subset of such a sector, such as the open left
+When the principal symbol of $`P` is positive, such expansions exist in every chart, to any order,
+on the whole sector: near the support of $`\psi` the chart symbol is
+$`p + b_0 + \cdots + b_{k-2} + q` for every $`k \ge 1`, with $`p` homogeneous of degree $`d` above
+the radius $`2`, parameter-elliptic on every sector $`\operatorname{Re} r \le c \|r\|`, $`c < 1`,
+and equal there to the principal symbol of $`a` at large frequencies, the $`b_l` the lower
+homogeneous terms of $`a` cut off at low frequencies, and $`q` of order $`d - k`
+({forward (full := TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression)}`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`
+in the namespace TauCeti). So for every $`K` the patched parametrix of the expansions truncated to
+$`K` terms gains $`K` orders uniformly on any open subset of such a sector, such as the open left
 half-plane
-(`TauCeti.exists_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le_of_pos`).
+({forward}`TauCeti.exists_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le_of_pos`).
 
 ## Main results
 
-* `TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`:
+* {forward}`TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`:
   in a chart, the symbol of an operator with positive principal symbol is a positive model,
   parameter-elliptic on every sector, plus its lower homogeneous terms, up to any order.
-* `TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`: the
-  weakly parametric right parametrix of `1 - r P` in one chart, for large spectral parameters in a
-  sector.
-* `TauCeti.patchedRightNormalizedResolventParametrix`: the sum of these local parametrices over
-  finitely many charts.
-* `TauCeti.exists_norm_chartReading_patchedRightNormalizedResolventParametrix_le`: the patched
-  parametrix is bounded on every `H^s(M)`, uniformly in `r`.
-* `TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`:
-  over a finite atlas, the patched parametrix is a right parametrix of `1 - r P` on a compact
-  manifold, with remainder gaining `N - d` orders uniformly in `r`.
-* `exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression` in the
-  namespace `TauCeti`: in one chart, the symbol of an operator with positive principal symbol is a
-  positive model, parameter-elliptic on every sector, plus its lower homogeneous terms up to any
-  order.
-* `TauCeti.exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add`: the right
-  parametrix of an expansion of `1 - r P` in one chart, with a remainder free of the factor `r`.
-* `TauCeti.patchedExpansionRightNormalizedResolventParametrix`: the sum of these local
+* {forward}`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`:
+  the weakly parametric right parametrix of $`1 - r P` in one chart, for large spectral parameters
+  in a sector.
+* {forward}`TauCeti.patchedRightNormalizedResolventParametrix`: the sum of these local parametrices
+  over finitely many charts.
+* {forward}`TauCeti.exists_norm_chartReading_patchedRightNormalizedResolventParametrix_le`: the
+  patched parametrix is bounded on every $`H^s(M)`, uniformly in $`r`.
+* {forward}`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`:
+  over a finite atlas, the patched parametrix is a right parametrix of $`1 - r P` on a compact
+  manifold, with remainder gaining $`N - d` orders uniformly in $`r`.
+* {forward (full := TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression)}`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`
+  in the namespace TauCeti: in one chart, the symbol of an operator with positive principal symbol
+  is a positive model, parameter-elliptic on every sector, plus its lower homogeneous terms up to
+  any order.
+* {forward}`TauCeti.exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add`: the right
+  parametrix of an expansion of $`1 - r P` in one chart, with a remainder free of the factor $`r`.
+* {forward}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`: the sum of these local
   parametrices over finitely many charts.
-* `exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le` in
-  the namespace `TauCeti`: it is a right parametrix of `1 - r P` whose remainder gains `min N K`
-  orders uniformly on the whole parameter sets.
-* `TauCeti.exists_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le_of_pos`: for a
-  positive principal symbol, right parametrices of `1 - r P` gaining any number of orders uniformly
-  on a sector.
+* {forward (full := TauCeti.exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le)}`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le`
+  in the namespace TauCeti: it is a right parametrix of $`1 - r P` whose remainder gains
+  $`\min(N, K)` orders uniformly on the whole parameter sets.
+* {forward}`TauCeti.exists_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le_of_pos`:
+  for a positive principal symbol, right parametrices of $`1 - r P` gaining any number of orders
+  uniformly on a sector.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §11.
 -/
 
@@ -166,7 +177,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {e : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 /-- The symbol of a chart compression of an operator with positive principal symbol has a positive
-principal symbol where both cutoffs are `1`. -/
+principal symbol where both cutoffs are $`1`. -/
 private theorem coefficient_principal_pos_of_classicalPrincipalSymbol_pos
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -187,8 +198,9 @@ private theorem coefficient_principal_pos_of_classicalPrincipalSymbol_pos
     (innerSL_comp_mvfderiv_eq_zero_iff (IsManifold.maximalAtlas_subset_of_le (by simp) he) hx).1 h0
 
 /-- The symbol of the chart compression of an operator whose principal symbol is positive over the
-support of `ψ₁`, with `ψ₁ = 1` near the support of `ψ` and `θ = 1` on the support of `ψ₁`, has a
-positive principal symbol over an open set containing the support of `ψ`. -/
+support of {lean}`ψ₁`, with $`\psi_1 = 1` near the support of {lean}`ψ` and $`\theta = 1` on the
+support of {lean}`ψ₁`, has a positive principal symbol over an open set containing the support of
+{lean}`ψ`. -/
 private theorem exists_isOpen_tsupport_subset_and_coefficient_principal_pos
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -210,10 +222,11 @@ private theorem exists_isOpen_tsupport_subset_and_coefficient_principal_pos
     fun y hy η hη ↦ coefficient_principal_pos_of_classicalPrincipalSymbol_pos hP he ha
       (ψ₁.tsupport_subset (hUψ₁ y hy)) (hψ₁θ y (hUψ₁ y hy)) (hpos y (hUψ₁ y hy)) hη⟩
 
-/-- **A parameter-elliptic symbol agreeing with the chart symbol.** If the principal symbol of `P`
-is positive over the support of `ψ₁`, with `ψ₁ = 1` near the support of `ψ` and `θ = 1` on the
-support of `ψ₁`, then the symbol `a` of the chart compression of `P` by `θ` agrees near the support
-of `ψ` with a symbol which is parameter-elliptic for large spectral parameters in a sector. -/
+/-- *A parameter-elliptic symbol agreeing with the chart symbol.* If the principal symbol of
+{lean}`P` is positive over the support of {lean}`ψ₁`, with $`\psi_1 = 1` near the support of
+{lean}`ψ` and $`\theta = 1` on the support of {lean}`ψ₁`, then the symbol {lean}`a` of the chart
+compression of {lean}`P` by {lean}`θ` agrees near the support of {lean}`ψ` with a symbol which is
+parameter-elliptic for large spectral parameters in a sector. -/
 private theorem exists_isParameterElliptic_eq_chartSymbol
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -233,26 +246,28 @@ private theorem exists_isParameterElliptic_eq_chartSymbol
   exact a.exists_isParameterElliptic_inter_ball_eq_of_pos ψ.hasCompactSupport.isCompact hU hKU hUa
     hc hR
 
-/-- **The chart symbol of a positive operator as an expansion around a positive model.** Let `P`
-be a classical pseudodifferential operator of order `d` whose principal symbol is positive at the
-nonzero covectors over the support of `ψ₁`, with `ψ₁ = 1` near the support of `ψ` and `θ = 1` on
-the support of `ψ₁`, and let `a` be the symbol of the chart compression of `P` by `θ`. Then there
-are a symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`, parameter-elliptic on
-every set of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and equal near the
-support of `ψ` to the principal symbol of `a` at the frequencies of norm at least `2`, and symbols
-`bₗ` of orders `d - (l + 1)`, homogeneous of these degrees above the radius `2`, where they are the
-homogeneous terms `a_{d - (l + 1)}` of `a`, such that for every `k ≥ 1`
+/-- *The chart symbol of a positive operator as an expansion around a positive model.* Let {lean}`P`
+be a classical pseudodifferential operator of order {lean}`d` whose principal symbol is positive at
+the nonzero covectors over the support of {lean}`ψ₁`, with $`\psi_1 = 1` near the support of
+{lean}`ψ` and $`\theta = 1` on the support of {lean}`ψ₁`, and let {lean}`a` be the symbol of the
+chart compression of {lean}`P` by {lean}`θ`. Then there are a symbol $`p` of order {lean}`d`,
+homogeneous of degree {lean}`d` above the radius $`2`, parameter-elliptic on every set of reciprocal
+parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and equal near the support
+of {lean}`ψ` to the principal symbol of {lean}`a` at the frequencies of norm at least $`2`, and
+symbols $`b_l` of orders $`d - (l + 1)`, homogeneous of these degrees above the radius $`2`, where
+they are the homogeneous terms $`a_{d - (l + 1)}` of {lean}`a`, such that for every $`k \ge 1`
 
-`a = p + b₀ + ⋯ + b_{k-2} + q`
+$`a = p + b_0 + \cdots + b_{k-2} + q`
 
-near the support of `ψ`, for a symbol `q` of order `d - k` with compact spatial support.
+near the support of {lean}`ψ`, for a symbol $`q` of order $`d - k` with compact spatial support.
 
-These are the expansions whose parametrices invert `1 - r P` uniformly on the whole sector
-(`TauCeti.exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add`), and whose
+These are the expansions whose parametrices invert $`1 - r P` uniformly on the whole sector
+({forward}`TauCeti.exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add`), and whose
 Balakrishnan integrals are classical
-(`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`), with
-remainders gaining any prescribed number of orders as `k` grows. Unlike the full chart symbol `a`,
-which need not be parameter-elliptic at low frequencies, only the leading part `p` is inverted. -/
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.WeakParameter.ClassicalPower")}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`),
+with remainders gaining any prescribed number of orders as $`k` grows. Unlike the full chart symbol
+{lean}`a`, which need not be parameter-elliptic at low frequencies, only the leading part $`p` is
+inverted. -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -281,11 +296,13 @@ theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexC
     ψ.hasCompactSupport.isCompact hU hKU hUa
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **A local parametrix identity, read on `M`.** Let `p` agree with the chart symbol `a` of `P`
-over the support of `ψ`, where `θ = 1`, and let `B` be a symbol vanishing at the positions where
-`ψ₁ = 0`. If the quantization of the symbol `1 - r p` satisfies, at the point `y`,
-`ψ · Op(1 - r p) w = ψ · (φ · (u ∘ e⁻¹)) + T` for `w = Op(B) (φ · (u ∘ e⁻¹))`, then the
-pullback `g` of `w` through `θ` satisfies `ψ(y) (g - r P g)(e⁻¹ y) = φ(y) u(e⁻¹ y) + T`. -/
+/-- *A local parametrix identity, read on {lean}`M`.* Let {lean}`p` agree with the chart symbol
+{lean}`a` of {lean}`P` over the support of {lean}`ψ`, where $`\theta = 1`, and let {lean}`B` be a
+symbol vanishing at the positions where $`\psi_1 = 0`. If the quantization of the symbol $`1 - r p`
+satisfies, at the point {lean}`y`,
+$`\psi \cdot \operatorname{Op}(1 - r p) w = \psi \cdot (\varphi \cdot (u \circ e^{-1})) + T` for
+$`w = \operatorname{Op}(B) (\varphi \cdot (u \circ e^{-1}))`, then the pullback $`g` of $`w` through
+{lean}`θ` satisfies $`\psi(y) (g - r P g)(e^{-1} y) = \varphi(y) u(e^{-1} y) + T`. -/
 private theorem smul_sub_smul_complexCutoffPullback_apply_eq
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {φ ψ ψ₁ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφψ : ∀ y ∈ tsupport φ, ψ y = 1)
@@ -352,23 +369,25 @@ private theorem smul_sub_smul_complexCutoffPullback_apply_eq
   rw [hOpb, hψuφ] at this
   simpa [smul_eq_mul, mul_sub] using this
 
-/-- **The weakly parametric right parametrix of `1 - r P` in a chart.** Let `P` be a classical
-pseudodifferential operator of order `d` on `M`, `e` a chart of the maximal atlas and `φ`,
-`ψ`, `ψ₁`, `θ` cutoffs in its target with `ψ = 1` on the support of `φ`, `ψ₁ = 1` near the
-support of `ψ` and `θ = 1` on the support of `ψ₁`, and suppose that the principal symbol of `P`
-is positive at the nonzero covectors over the support of `ψ₁`. Let `R` be an open set of
-reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and `N ≥ 1`.
+/-- *The weakly parametric right parametrix of $`1 - r P` in a chart.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`d` on {lean}`M`, {lean}`e` a chart of the maximal atlas
+and {lean}`φ`, {lean}`ψ`, {lean}`ψ₁`, {lean}`θ` cutoffs in its target with $`\psi = 1` on the
+support of {lean}`φ`, $`\psi_1 = 1` near the support of {lean}`ψ` and $`\theta = 1` on the support
+of {lean}`ψ₁`, and suppose that the principal symbol of {lean}`P` is positive at the nonzero
+covectors over the support of {lean}`ψ₁`. Let {lean}`R` be an open set of reciprocal parameters in a
+sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and $`N \ge 1`.
 
-Then the chart compression of `P` by `θ` is the quantization of a classical symbol `a`, and there
-are `r₀ > 0`, a symbol `p` of order `d` equal to `a` near the support of `ψ` and parameter-elliptic
-on the parameters `r ∈ R` with `‖r‖ < r₀`, and symbols `τ(r)` of order `d - N` with
-`Op(ψ τ(r)) : H^s → H^{s + N - d}` bounded uniformly in `r`, such that for every smooth `u` on
-`M`, with `g` the pullback through `θ` of `ψ₁ · Op(Bₙ(r)) (φ · (u ∘ e⁻¹))`, `Bₙ(r)` the truncated
-right parametrix of `1 - r p`,
+Then the chart compression of {lean}`P` by {lean}`θ` is the quantization of a classical symbol $`a`,
+and there are $`r_0 > 0`, a symbol $`p` of order {lean}`d` equal to $`a` near the support of
+{lean}`ψ` and parameter-elliptic on the parameters $`r \in R` with $`\|r\| < r_0`, and symbols
+$`\tau(r)` of order $`d - N` with $`\operatorname{Op}(\psi \tau(r)) : H^s \to H^{s + N - d}` bounded
+uniformly in $`r`, such that for every smooth $`u` on {lean}`M`, with $`g` the pullback through
+{lean}`θ` of $`\psi_1 \cdot \operatorname{Op}(B_n(r)) (\varphi \cdot (u \circ e^{-1}))`, $`B_n(r)`
+the truncated right parametrix of $`1 - r p`,
 
-`ψ(y) (g - r P g)(e⁻¹ y) = φ(y) u(e⁻¹ y) + r Op(ψ τ(r)) (φ · (u ∘ e⁻¹)) (y)`
+$`\psi(y) (g - r P g)(e^{-1} y) = \varphi(y) u(e^{-1} y) + r \operatorname{Op}(\psi \tau(r)) (\varphi \cdot (u \circ e^{-1})) (y)`
 
-for every `y`. -/
+for every $`y`. -/
 theorem exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -451,7 +470,8 @@ private theorem exists_norm_chartReading_comp_le {X : Type*}
   exact (mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _)).trans
     (mul_le_mul_of_nonneg_left (hC' x u) (abs_nonneg _))
 
-/-- Uniform bounds survive the combination `r f₁ + f₂ - r f₃ - r f₄` for bounded scalars `r`. -/
+/-- Uniform bounds survive the combination $`r f_1 + f_2 - r f_3 - r f_4` for bounded scalars
+{lean}`r`. -/
 private theorem exists_norm_smul_add_sub_smul_sub_smul_le {X Y F : Type*}
     [SeminormedAddCommGroup F] [NormedSpace ℂ F] {ρ : ℝ} {r : X → ℂ} (hr : ∀ x, ‖r x‖ ≤ ρ)
     {ν : Y → ℝ} (hν : ∀ y, 0 ≤ ν y) {f₁ f₂ f₃ f₄ : X → Y → F}
@@ -476,9 +496,11 @@ private theorem exists_norm_smul_add_sub_smul_sub_smul_le {X Y F : Type*}
     _ ≤ _ := by linarith
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The error of a local parametrix, decomposed.** If on `M` the function `G` satisfies
-`ψ (G - r P G) = φ u + c T`, and `ψ = 1` on the support of `χ` (`χ ψ = χ`), then
-`G - r P G - φ u = c T + (1 - ψ) (1 - χ) G - r (1 - ψ) P (χ G) - r (1 - ψ) P ((1 - χ) G)`. -/
+/-- *The error of a local parametrix, decomposed.* If on {lean}`M` the function {lean}`G` satisfies
+$`\psi (G - r P G) = \varphi u + c T`, and $`\psi = 1` on the support of $`\chi`
+($`\chi \psi = \chi`), then
+$`G - r P G - \varphi u = c T + (1 - \psi) (1 - \chi) G - r (1 - \psi) P (\chi G) - r (1 - \psi) P ((1 - \chi) G)`.
+-/
 private theorem sub_smul_sub_eq
     {G T ψ' χ' φ' u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {r c : ℂ}
     (ha : ∀ x, ψ' x * (G - r • P G) x = φ' x * u x + c * T x) (hc : χ' * ψ' = χ') :
@@ -498,10 +520,11 @@ private theorem sub_smul_sub_eq
   linear_combination hax - r * (1 - ψ' x) * hdx - G x * hcx
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The local parametrix identity, read on all of `M`.** If in the chart
-`ψ (G - r P G) ∘ e⁻¹ = φ (u ∘ e⁻¹) + c Op(ψ T) (φ (u ∘ e⁻¹))`, and `θ = 1` on the support of `ψ`,
-then on `M`, with functions on the chart pulled back through `θ`,
-`ψ (G - r P G) = φ u + c Op(ψ T) (φ (u ∘ e⁻¹))`. -/
+/-- *The local parametrix identity, read on all of {lean}`M`.* If in the chart
+$`\psi (G - r P G) \circ e^{-1} = \varphi (u \circ e^{-1}) + c \operatorname{Op}(\psi T) (\varphi (u \circ e^{-1}))`,
+and $`\theta = 1` on the support of {lean}`ψ`, then on {lean}`M`, with functions on the chart pulled
+back through {lean}`θ`,
+$`\psi (G - r P G) = \varphi u + c \operatorname{Op}(\psi T) (\varphi (u \circ e^{-1}))`. -/
 private theorem complexCutoffPullback_one_mul_sub_smul_apply
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {φ ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθψ : ∀ y ∈ tsupport ψ, θ y = 1)
@@ -531,12 +554,14 @@ private theorem complexCutoffPullback_one_mul_sub_smul_apply
       exact_mod_cast h
   · simp [OpenPartialHomeomorph.complexCutoffPullback_apply_of_notMem he _ _ hx]
 
-/-- **The part of a local parametrix away from its input is uniformly smoothing.** Let `g(r) u`
-be the pullback through `θ` of `Op(A(r)) (φ · (u ∘ e⁻¹))` for a weakly parameter-dependent symbol
-`A` vanishing outside the support of `ψ₁`, where `θ = 1`, and let `χ = 1` near the support of
-`φ`. Then `(1 - χ) g(r)` maps every `H^s(M)` into every `H^t(M)`, uniformly in `r`: in the chart
-it is `(1 - χ) θ Op(A(r)) χ₂ φ` for a cutoff `χ₂ = 1` on the support of `φ`, between separated
-cutoffs (`TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`). -/
+/-- *The part of a local parametrix away from its input is uniformly smoothing.* Let $`g(r) u` be
+the pullback through {lean}`θ` of $`\operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))` for a
+weakly parameter-dependent symbol {lean}`A` vanishing outside the support of {lean}`ψ₁`, where
+$`\theta = 1`, and let $`\chi = 1` near the support of {lean}`φ`. Then $`(1 - \chi) g(r)` maps every
+$`H^s(M)` into every $`H^t(M)`, uniformly in $`r`: in the chart it is
+$`(1 - \chi) \theta \operatorname{Op}(A(r)) \chi_2 \varphi` for a cutoff $`\chi_2 = 1` on the
+support of {lean}`φ`, between separated cutoffs
+({name}`TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`). -/
 private theorem exists_norm_chartReading_one_sub_mul_le
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -602,9 +627,10 @@ private theorem exists_norm_chartReading_one_sub_mul_le
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hRb r) (norm_nonneg _)) hD0)⟩
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The local remainder, read on `M`.** If the quantizations of the symbols `ψ τ(r)` of order
-`m'` are bounded `H^s → H^{s - m'}` uniformly in `r`, so are the operators
-`u ↦ (θ · Op(ψ τ(r)) (φ · (u ∘ e⁻¹))) ∘ e` in the chart Sobolev norms of `M`. -/
+/-- *The local remainder, read on {lean}`M`.* If the quantizations of the symbols $`\psi \tau(r)` of
+order {lean}`m'` are bounded $`H^s \to H^{s - m'}` uniformly in $`r`, so are the operators
+$`u \mapsto (\theta \cdot \operatorname{Op}(\psi \tau(r)) (\varphi \cdot (u \circ e^{-1}))) \circ e`
+in the chart Sobolev norms of {lean}`M`. -/
 private theorem exists_norm_chartReading_complexCutoffPullback_ofSpatial_comp_le
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -631,19 +657,23 @@ private theorem exists_norm_chartReading_complexCutoffPullback_ofSpatial_comp_le
     (mul_le_mul_of_nonneg_left (hB r hψτ) hD0) (norm_nonneg _))
   rwa [← sub_sub, sub_zero] at h
 
-/-- **The error of one local parametrix on `M`, with a bounded coefficient.** Let `g(r) u` and
-`h(r) u` be the pullbacks through `θ` of `Op(A(r)) (φ · (u ∘ e⁻¹))` and `Op(B(r)) (φ · (u ∘ e⁻¹))`
-for weakly parameter-dependent symbols `A` and `B` of frequency orders `m` and `m₂` vanishing
-outside the support of `ψ₁`, where `θ = 1`, with `r g(r) = w(r) h(r)` for a bounded coefficient
-`w`. Suppose that near the support of `φ`, where `ψ = 1`, `g(r)` inverts `1 - r P` up to
-`w(r) Op(ψ τ(r))` with `τ(r)` of order `m'`. Then on all of `M`, for every `r ∈ R`,
+/-- *The error of one local parametrix on {lean}`M`, with a bounded coefficient.* Let $`g(r) u` and
+$`h(r) u` be the pullbacks through {lean}`θ` of
+$`\operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))` and
+$`\operatorname{Op}(B(r)) (\varphi \cdot (u \circ e^{-1}))` for weakly parameter-dependent symbols
+{lean}`A` and {lean}`B` of frequency orders {lean}`m` and {lean}`m₂` vanishing outside the support
+of {lean}`ψ₁`, where $`\theta = 1`, with $`r g(r) = w(r) h(r)` for a bounded coefficient {lean}`w`.
+Suppose that near the support of {lean}`φ`, where $`\psi = 1`, $`g(r)` inverts $`1 - r P` up to
+$`w(r) \operatorname{Op}(\psi \tau(r))` with $`\tau(r)` of order {lean}`m'`. Then on all of
+{lean}`M`, for every $`r \in R`,
 
-`g(r) u - r P (g(r) u) = (φ ∘ e) u + E(r) u`
+$`g(r) u - r P (g(r) u) = (\varphi \circ e) u + E(r) u`
 
-with `E(r)` gaining `-m'` orders uniformly in `r`. Away from the support of `ψ`, `g(r)` only
-contributes through its part away from the support of `φ`, which is uniformly smoothing, and
-through `(1 - ψ) P χ`, which has order `-∞` for a cutoff `χ` between `φ` and `ψ`; there the
-factor `r` is traded for `w(r)` by passing from `g` to `h`. -/
+with $`E(r)` gaining $`-m'` orders uniformly in $`r`. Away from the support of {lean}`ψ`, $`g(r)`
+only contributes through its part away from the support of {lean}`φ`, which is uniformly smoothing,
+and through $`(1 - \psi) P \chi`, which has order $`-\infty` for a cutoff $`\chi` between {lean}`φ`
+and {lean}`ψ`; there the factor $`r` is traded for $`w(r)` by passing from {lean}`g` to {lean}`h`.
+-/
 private theorem exists_norm_chartReading_sub_smul_sub_le_of_smul_eq
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
@@ -724,16 +754,18 @@ private theorem exists_norm_chartReading_sub_smul_sub_le_of_smul_eq
   simpa only [map_sub, map_add, map_smul, LinearMap.comp_apply, LinearMap.mulLeft_apply]
     using hC r u
 
-/-- **The error of one local parametrix on `M`.** Let `g(r) u` be the pullback through `θ` of
-`Op(A(r)) (φ · (u ∘ e⁻¹))` for a weakly parameter-dependent symbol `A` of frequency order `m`
-vanishing outside the support of `ψ₁`, where `θ = 1`, and suppose that near the support of `φ`,
-where `ψ = 1`, it inverts `1 - r P` up to `r Op(ψ τ(r))` with `τ(r)` of order `d - N`. Then on
-all of `M`, for `r` in a bounded set,
+/-- *The error of one local parametrix on {lean}`M`.* Let $`g(r) u` be the pullback through
+{lean}`θ` of $`\operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))` for a weakly
+parameter-dependent symbol {lean}`A` of frequency order {lean}`m` vanishing outside the support of
+{lean}`ψ₁`, where $`\theta = 1`, and suppose that near the support of {lean}`φ`, where $`\psi = 1`,
+it inverts $`1 - r P` up to $`r \operatorname{Op}(\psi \tau(r))` with $`\tau(r)` of order $`d - N`.
+Then on all of {lean}`M`, for $`r` in a bounded set,
 
-`g(r) u - r P (g(r) u) = (φ ∘ e) u + E(r) u`
+$`g(r) u - r P (g(r) u) = (\varphi \circ e) u + E(r) u`
 
-with `E(r)` gaining `N - d` orders uniformly in `r`. This is
-`exists_norm_chartReading_sub_smul_sub_le_of_smul_eq` with the coefficient `r` and `h = g`. -/
+with $`E(r)` gaining $`N - d` orders uniformly in $`r`. This is
+{name}`exists_norm_chartReading_sub_smul_sub_le_of_smul_eq` with the coefficient $`r` and $`h = g`.
+-/
 private theorem exists_norm_chartReading_sub_smul_sub_le
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
@@ -767,19 +799,20 @@ private theorem exists_norm_chartReading_sub_smul_sub_le
   exact exists_norm_chartReading_sub_smul_sub_le_of_smul_eq hP hΦ he hφψ hθψ hψ₁θ A A hA hA g g
     hg hg (w := fun r : R ↦ (r : ℂ)) (fun r ↦ hR r r.property) (fun _ _ ↦ rfl) τ hτ hid s
 
-/-- **The error of one local parametrix on `M`, uniformly on an unbounded parameter set.** Let
-`g(r) u` be the pullback through `θ` of `Op(A(r)) (φ · (u ∘ e⁻¹))` for a weakly
-parameter-dependent symbol `A` of frequency order `m` which vanishes outside the support of `ψ₁`,
-where `θ = 1`, and decays in the parameter. Suppose that near the support of `φ`, where `ψ = 1`, it
-inverts `1 - r P` up to `Op(ψ τ(r))`, with `τ(r)` of order `m'` and no factor `r`. Then on all of
-`M`, for every `r ∈ R`,
+/-- *The error of one local parametrix on {lean}`M`, uniformly on an unbounded parameter set.* Let
+$`g(r) u` be the pullback through {lean}`θ` of
+$`\operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))` for a weakly parameter-dependent symbol
+{lean}`A` of frequency order {lean}`m` which vanishes outside the support of {lean}`ψ₁`, where
+$`\theta = 1`, and decays in the parameter. Suppose that near the support of {lean}`φ`, where
+$`\psi = 1`, it inverts $`1 - r P` up to $`\operatorname{Op}(\psi \tau(r))`, with $`\tau(r)` of
+order {lean}`m'` and no factor $`r`. Then on all of {lean}`M`, for every $`r \in R`,
 
-`g(r) u - r P (g(r) u) = (φ ∘ e) u + E(r) u`
+$`g(r) u - r P (g(r) u) = (\varphi \circ e) u + E(r) u`
 
-with `E(r)` gaining `-m'` orders uniformly in `r`. This is
-`exists_norm_chartReading_sub_smul_sub_le` without a bound on `r`: the decay of `A` makes
-`r g(r)` the pullback of the quantization of a weakly parametric symbol of order `m - d`, which
-absorbs the factor `r` of the terms away from the support of `ψ`. -/
+with $`E(r)` gaining $`-m'` orders uniformly in $`r`. This is
+{name}`exists_norm_chartReading_sub_smul_sub_le` without a bound on $`r`: the decay of {lean}`A`
+makes $`r g(r)` the pullback of the quantization of a weakly parametric symbol of order $`m - d`,
+which absorbs the factor $`r` of the terms away from the support of {lean}`ψ`. -/
 private theorem exists_norm_chartReading_sub_smul_sub_le_of_hasParameterDecay
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
@@ -821,8 +854,10 @@ private theorem exists_norm_chartReading_sub_smul_sub_le_of_hasParameterDecay
 end Patching
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The error `∑ᵢ Gᵢ - r P (∑ᵢ Gᵢ) - u` of a sum of local parametrices is the sum of the local
-errors `Gᵢ - r P Gᵢ - (φᵢ ∘ eᵢ) u`, when the `φᵢ ∘ eᵢ` add up to `1`. -/
+/-- The error $`\sum_i G_i - r P (\sum_i G_i) - u` of a sum of local parametrices is the sum of the
+local errors $`G_i - r P G_i - (\varphi_i \circ e_i) u`, when the $`\varphi_i \circ e_i` add up to
+$`1`.
+-/
 private theorem norm_chartReading_sum_sub_smul_sum_sub_le {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -841,15 +876,17 @@ private theorem norm_chartReading_sum_sub_smul_sum_sub_le {ι : Type*} [Fintype 
   exact norm_sum_le _ _
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The patched weakly parametric resolvent parametrix.** Let `φᵢ`, `ψ₁ᵢ` and `θᵢ` be cutoffs
-in finitely many charts `eᵢ`, and `pᵢ` symbols of order `d` parameter-elliptic on open sets `Rᵢ` of
-reciprocal parameters. For `r` in every `Rᵢ`, the complex-linear operator `G(r)` sends a smooth
-function `u` on `M` to the sum over `i` of the pullbacks through `θᵢ` of
-`ψ₁ᵢ · Op(Bₙ,ᵢ(r)) (φᵢ · (u ∘ eᵢ⁻¹))`, where `Bₙ,ᵢ(r)` is the truncated right parametrix of
-`1 - r pᵢ` (`TauCeti.WeakParameterSymbol.rightNormalizedResolventParametrix`). For the cutoffs and
+/-- *The patched weakly parametric resolvent parametrix.* Let $`\varphi_i`, $`\psi_{1i}` and
+$`\theta_i` be cutoffs in finitely many charts $`e_i`, and $`p_i` symbols of order {lean}`d`
+parameter-elliptic on open sets $`R_i` of reciprocal parameters. For {lean}`r` in every $`R_i`, the
+complex-linear operator $`G(r)` sends a smooth function $`u` on {lean}`M` to the sum over $`i` of
+the pullbacks through $`\theta_i` of
+$`\psi_{1i} \cdot \operatorname{Op}(B_{n,i}(r)) (\varphi_i \cdot (u \circ e_i^{-1}))`, where
+$`B_{n,i}(r)` is the truncated right parametrix of $`1 - r p_i`
+({name}`TauCeti.WeakParameterSymbol.rightNormalizedResolventParametrix`). For the cutoffs and
 symbols of
-`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le` it
-is a right parametrix of `1 - r P`. -/
+{forward}`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`
+it is a right parametrix of $`1 - r P`. -/
 def patchedRightNormalizedResolventParametrix {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -863,7 +900,7 @@ def patchedRightNormalizedResolventParametrix {ι : Type*} [Fintype ι]
       (WeakParameterSymbol.rightNormalizedResolventParametrix (p i) (hp i) N)).toSymbol (hr i)
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The patched parametrix is the patched quantization of the symbols `ψ₁ᵢ Bₙ,ᵢ`. -/
+/-- The patched parametrix is the patched quantization of the symbols $`\psi_{1i} B_{n,i}`. -/
 theorem patchedRightNormalizedResolventParametrix_def {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -879,8 +916,8 @@ theorem patchedRightNormalizedResolventParametrix_def {ι : Type*} [Fintype ι]
   (rfl)
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The patched parametrix `G(r) u` is the sum over the charts of the pullbacks through `θᵢ` of
-`ψ₁ᵢ · Op(Bₙ,ᵢ(r)) (φᵢ · (u ∘ eᵢ⁻¹))`. -/
+/-- The patched parametrix $`G(r) u` is the sum over the charts of the pullbacks through $`\theta_i`
+of $`\psi_{1i} \cdot \operatorname{Op}(B_{n,i}(r)) (\varphi_i \cdot (u \circ e_i^{-1}))`. -/
 @[simp]
 theorem patchedRightNormalizedResolventParametrix_apply {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -898,10 +935,10 @@ theorem patchedRightNormalizedResolventParametrix_apply {ι : Type*} [Fintype ι
   rw [patchedRightNormalizedResolventParametrix_def, patchedSymbolQuantization_apply]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The patched parametrix is bounded uniformly in the parameter.** For every real `s` the
-operators `G(r)` of `TauCeti.patchedRightNormalizedResolventParametrix` are bounded on `H^s(M)`,
-in the chart Sobolev norms of any finite atlas, uniformly in the parameters `r` in every `Rᵢ`: the
-truncated parametrices `Bₙ,ᵢ(r)` are weakly parametric of frequency order `0`. -/
+/-- *The patched parametrix is bounded uniformly in the parameter.* For every real {lean}`s` the
+operators $`G(r)` of {name}`TauCeti.patchedRightNormalizedResolventParametrix` are bounded on
+$`H^s(M)`, in the chart Sobolev norms of any finite atlas, uniformly in the parameters $`r` in every
+$`R_i`: the truncated parametrices $`B_{n,i}(r)` are weakly parametric of frequency order $`0`. -/
 theorem exists_norm_chartReading_patchedRightNormalizedResolventParametrix_le
     {κ : Type*} [Fintype κ] {c : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ j, c j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -922,27 +959,31 @@ theorem exists_norm_chartReading_patchedRightNormalizedResolventParametrix_le
   have h := hC r hr u
   rwa [← sub_sub, sub_zero, sub_zero, ← patchedRightNormalizedResolventParametrix_def] at h
 
-/-- **The weakly parametric resolvent parametrix of a positive elliptic operator on a compact
-manifold.** Let `P` be a classical pseudodifferential operator of order `d` on `M` whose principal
-symbol is positive at every nonzero covector. Let `φᵢ` be finitely many cutoffs in charts `eᵢ`
-whose readings `φᵢ ∘ eᵢ` on `M` add up to `1`, which forces `M` to be compact, and `ψᵢ`, `ψ₁ᵢ`,
-`θᵢ` cutoffs in the same charts with `ψᵢ = 1` near the support of `φᵢ`, `ψ₁ᵢ = 1` near that of
-`ψᵢ` and `θᵢ = 1` on that of `ψ₁ᵢ`. Let `R` be an open set of reciprocal parameters in a sector
-`Re r ≤ c ‖r‖` with `c < 1`, and `N ≥ 1`.
+/-- *The weakly parametric resolvent parametrix of a positive elliptic operator on a compact
+manifold.* Let {lean}`P` be a classical pseudodifferential operator of order {lean}`d` on {lean}`M`
+whose principal symbol is positive at every nonzero covector. Let $`\varphi_i` be finitely many
+cutoffs in charts $`e_i` whose readings $`\varphi_i \circ e_i` on {lean}`M` add up to $`1`, which
+forces {lean}`M` to be compact, and $`\psi_i`, $`\psi_{1i}`, $`\theta_i` cutoffs in the same charts
+with $`\psi_i = 1` near the support of $`\varphi_i`, $`\psi_{1i} = 1` near that of $`\psi_i` and
+$`\theta_i = 1` on that of $`\psi_{1i}`. Let {lean}`R` be an open set of reciprocal parameters in a
+sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and $`N \ge 1`.
 
-Then there are radii `r₀ᵢ > 0` and symbols `pᵢ` of order `d`, equal near the support of `ψᵢ` to
-the symbol of the chart compression of `P` by `θᵢ` and parameter-elliptic on the parameters
-`r ∈ R` with `‖r‖ < r₀ᵢ`, such that the sum `G(r)` of the local parametrices of
-`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`, the
-pullbacks through `θᵢ` of `ψ₁ᵢ · Op(Bₙ,ᵢ(r)) (φᵢ · (u ∘ eᵢ⁻¹))`
-(`TauCeti.patchedRightNormalizedResolventParametrix`), is a right parametrix of `1 - r P`
-whose remainder gains `N - d` orders uniformly in `r`: for every real `s` there is `C` with
+Then there are radii $`r_{0i} > 0` and symbols $`p_i` of order {lean}`d`, equal near the support of
+$`\psi_i` to the symbol of the chart compression of {lean}`P` by $`\theta_i` and parameter-elliptic
+on the parameters $`r \in R` with $`\|r\| < r_{0i}`, such that the sum $`G(r)` of the local
+parametrices of
+{name}`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`, the
+pullbacks through $`\theta_i` of
+$`\psi_{1i} \cdot \operatorname{Op}(B_{n,i}(r)) (\varphi_i \cdot (u \circ e_i^{-1}))`
+({name}`TauCeti.patchedRightNormalizedResolventParametrix`), is a right parametrix of $`1 - r P`
+whose remainder gains $`N - d` orders uniformly in $`r`: for every real $`s` there is $`C` with
 
-`‖G(r) u - r P (G(r) u) - u‖_{H^{s + N - d}(M)} ≤ C ‖u‖_{H^s(M)}`
+$`\|G(r) u - r P (G(r) u) - u\|_{H^{s + N - d}(M)} \le C \|u\|_{H^s(M)}`
 
-for every smooth `u` and every `r ∈ R` with `‖r‖ < r₀ᵢ` for all `i`, in the chart Sobolev norms
-defined by the `φᵢ`. Since `r = 1 / λ`, this is the right parametrix of the resolvent
-`(P - λ)⁻¹ = -r (1 - r P)⁻¹` for all large spectral parameters `λ` in a sector. -/
+for every smooth $`u` and every $`r \in R` with $`\|r\| < r_{0i}` for all $`i`, in the chart Sobolev
+norms defined by the $`\varphi_i`. Since $`r = 1 / \lambda`, this is the right parametrix of the
+resolvent $`(P - \lambda)^{-1} = -r (1 - r P)^{-1}` for all large spectral parameters $`\lambda` in
+a sector. -/
 theorem exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hpos : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
@@ -1000,30 +1041,33 @@ theorem exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub
 section Expansion
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The right parametrix of an expansion of `1 - r P` in a chart, uniformly in the parameter.**
-Let `e` be a chart of the maximal atlas in which the compression of `P` by `θ` is the quantization
-of a symbol `a` of order `d`, and `φ`, `ψ`, `ψ₁` cutoffs in its target with `ψ = 1` on
-the support of `φ`, `ψ₁ = 1` near the support of `ψ` and `θ = 1` on the support of `ψ`. Let
-`N, K ≥ 1`, and suppose that over the support of `ψ`
+/-- *The right parametrix of an expansion of $`1 - r P` in a chart, uniformly in the parameter.* Let
+{lean}`e` be a chart of the maximal atlas in which the compression of {lean}`P` by {lean}`θ` is the
+quantization of a symbol {lean}`a` of order {lean}`d`, and {lean}`φ`, {lean}`ψ`, {lean}`ψ₁` cutoffs
+in its target with $`\psi = 1` on the support of {lean}`φ`, $`\psi_1 = 1` near the support of
+{lean}`ψ` and $`\theta = 1` on the support of {lean}`ψ`. Let $`N, K \ge 1`, and suppose that over
+the support of {lean}`ψ`
 
-`a = p + b₀ + ⋯ + b_{K-2} + q`
+$`a = p + b_0 + \cdots + b_{K-2} + q`
 
-with `p` of order `d` parameter-elliptic on an open set `R` of reciprocal parameters, `bₗ` of order
-`d - (l + 1)` and `q` of order `d - min N K`, as for the homogeneous terms of a classical symbol.
+with {lean}`p` of order {lean}`d` parameter-elliptic on an open set {lean}`R` of reciprocal
+parameters, $`b_l` of order $`d - (l + 1)` and {lean}`q` of order {lean}`d - min N K`, as for the
+homogeneous terms of a classical symbol.
 
-Then there are symbols `τ(r)` of order `-min N K` with `Op(ψ τ(r)) : H^s → H^{s + min N K}`
-bounded uniformly in `r ∈ R`, such that for every smooth `u` on `M`, with `g` the pullback through
-`θ` of `ψ₁ · Op(Bₙ(r)) (φ · (u ∘ e⁻¹))`, where `Bₙ(r)` is the truncated right parametrix of the
-expansion `1 - r (p + b₀ + b₁ + ⋯)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`),
+Then there are symbols $`\tau(r)` of order {forward_lean}`-min N K` with
+$`\operatorname{Op}(\psi \tau(r)) : H^s \to H^{s + \min N K}` bounded uniformly in $`r \in R`, such
+that for every smooth $`u` on {lean}`M`, with $`g` the pullback through {lean}`θ` of
+$`\psi_1 \cdot \operatorname{Op}(B_n(r)) (\varphi \cdot (u \circ e^{-1}))`, where $`B_n(r)` is the
+truncated right parametrix of the expansion $`1 - r (p + b_0 + b_1 + \cdots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`),
 
-`ψ(y) (g - r P g)(e⁻¹ y) = φ(y) u(e⁻¹ y) + Op(ψ τ(r)) (φ · (u ∘ e⁻¹)) (y)`
+$`\psi(y) (g - r P g)(e^{-1} y) = \varphi(y) u(e^{-1} y) + \operatorname{Op}(\psi \tau(r)) (\varphi \cdot (u \circ e^{-1})) (y)`
 
-for every `y`. Unlike
-`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`, the
-remainder carries no factor `r`, so the identity is uniform on all of `R`, which may contain
-arbitrarily large `r`, that is spectral parameters `λ = 1 / r` near `0`. Only `p` has to be
-parameter-elliptic on `R`. -/
+for every $`y`. Unlike
+{name}`TauCeti.exists_isParameterElliptic_rightNormalizedResolventParametrix_sub_smul_eq_add`, the
+remainder carries no factor $`r`, so the identity is uniform on all of {lean}`R`, which may contain
+arbitrarily large $`r`, that is spectral parameters $`\lambda = 1 / r` near $`0`. Only {lean}`p` has
+to be parameter-elliptic on {lean}`R`. -/
 theorem exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {φ ψ ψ₁ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφψ : ∀ y ∈ tsupport φ, ψ y = 1)
@@ -1078,17 +1122,19 @@ theorem exists_expansionRightNormalizedResolventParametrix_sub_smul_eq_add
     fun c hc w hw ↦ hτ r (hc.trans (funext fun z ↦ by rw [hX])) _ w hw y⟩
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The patched right parametrix of an expansion.** Let `φᵢ`, `ψ₁ᵢ` and `θᵢ` be cutoffs in
-finitely many charts `eᵢ`, `pᵢ` symbols of order `d` parameter-elliptic on open sets `Rᵢ` of
-reciprocal parameters, and `bᵢₗ` symbols of orders `d - (l + 1)`. For `r` in every `Rᵢ`, the
-complex-linear operator `G(r)` sends a smooth function `u` on `M` to the sum over `i` of the
-pullbacks through `θᵢ` of `ψ₁ᵢ · Op(Bₙ,ᵢ(r)) (φᵢ · (u ∘ eᵢ⁻¹))`, where `Bₙ,ᵢ(r)` is the truncated
-right parametrix of the expansion `1 - r (pᵢ + bᵢ₀ + bᵢ₁ + ⋯)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`). When the `pᵢ + bᵢ₀ + ⋯`
-are expansions of the chart symbols of `P`, it is a right parametrix of `1 - r P` uniformly on the
-`Rᵢ`
-(`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le`
-in the namespace `TauCeti`). -/
+/-- *The patched right parametrix of an expansion.* Let $`\varphi_i`, $`\psi_{1i}` and $`\theta_i`
+be cutoffs in finitely many charts $`e_i`, $`p_i` symbols of order {lean}`d` parameter-elliptic on
+open sets $`R_i` of reciprocal parameters, and $`b_{il}` symbols of orders $`d - (l + 1)`. For
+{lean}`r` in every $`R_i`, the complex-linear operator $`G(r)` sends a smooth function $`u` on
+{lean}`M` to the sum over $`i` of the pullbacks through $`\theta_i` of
+$`\psi_{1i} \cdot \operatorname{Op}(B_{n,i}(r)) (\varphi_i \cdot (u \circ e_i^{-1}))`, where
+$`B_{n,i}(r)` is the truncated right parametrix of the expansion
+$`1 - r (p_i + b_{i0} + b_{i1} + \cdots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`). When the
+$`p_i + b_{i0} + \cdots` are expansions of the chart symbols of $`P`, it is a right parametrix of
+$`1 - r P` uniformly on the $`R_i`
+({forward}`exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le`
+in the namespace TauCeti). -/
 def patchedExpansionRightNormalizedResolventParametrix {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -1105,7 +1151,7 @@ def patchedExpansionRightNormalizedResolventParametrix {ι : Type*} [Fintype ι]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 /-- The patched parametrix of an expansion is the patched quantization of the symbols
-`ψ₁ᵢ Bₙ,ᵢ`. -/
+$`\psi_{1i} B_{n,i}`. -/
 theorem patchedExpansionRightNormalizedResolventParametrix_def {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -1122,8 +1168,9 @@ theorem patchedExpansionRightNormalizedResolventParametrix_def {ι : Type*} [Fin
   (rfl)
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The patched parametrix of an expansion `G(r) u` is the sum over the charts of the pullbacks
-through `θᵢ` of `ψ₁ᵢ · Op(Bₙ,ᵢ(r)) (φᵢ · (u ∘ eᵢ⁻¹))`. -/
+/-- The patched parametrix of an expansion $`G(r) u` is the sum over the charts of the pullbacks
+through $`\theta_i` of
+$`\psi_{1i} \cdot \operatorname{Op}(B_{n,i}(r)) (\varphi_i \cdot (u \circ e_i^{-1}))`. -/
 @[simp]
 theorem patchedExpansionRightNormalizedResolventParametrix_apply {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -1142,9 +1189,9 @@ theorem patchedExpansionRightNormalizedResolventParametrix_apply {ι : Type*} [F
   rw [patchedExpansionRightNormalizedResolventParametrix_def, patchedSymbolQuantization_apply]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The patched parametrix of a one-term expansion.** Without lower-order terms, the patched
-parametrix of the expansions `1 - r (pᵢ + 0 + 0 + ⋯)` is the patched parametrix
-(`TauCeti.patchedRightNormalizedResolventParametrix`) of the `1 - r pᵢ`. -/
+/-- *The patched parametrix of a one-term expansion.* Without lower-order terms, the patched
+parametrix of the expansions $`1 - r (p_i + 0 + 0 + \cdots)` is the patched parametrix
+({name}`TauCeti.patchedRightNormalizedResolventParametrix`) of the $`1 - r p_i`. -/
 @[simp]
 theorem patchedExpansionRightNormalizedResolventParametrix_zero_right {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -1159,14 +1206,15 @@ theorem patchedExpansionRightNormalizedResolventParametrix_zero_right {ι : Type
     WeakParameterSymbol.expansionRightNormalizedResolventParametrix_zero_right]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The patched parametrix of an expansion gains `d` orders after multiplication by `r`.** For
-every real `s`, the operators `r G(r)`, `G(r)` the patched parametrix of an expansion
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`), map `H^s(M)` to `H^{s + d}(M)`, in
-the chart Sobolev norms of any finite atlas, with norm bounded uniformly in all parameters `r` in
-every `Rᵢ`. The truncated parametrices decay in the parameter
-(`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventParametrix`), so
-`r ψ₁ᵢ Bₙ,ᵢ(r)` is a weakly parametric symbol of frequency order `-d`. At `r = 1 / λ`, `-r G(r)` is
-the corresponding parametrix of the resolvent `(P - λ)⁻¹`. -/
+/-- *The patched parametrix of an expansion gains {lean}`d` orders after multiplication by $`r`.*
+For every real {lean}`s`, the operators $`r G(r)`, $`G(r)` the patched parametrix of an expansion
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`), map $`H^s(M)` to
+$`H^{s + d}(M)`, in the chart Sobolev norms of any finite atlas, with norm bounded uniformly in all
+parameters $`r` in every $`R_i`. The truncated parametrices decay in the parameter
+({name}`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventParametrix`),
+so $`r \psi_{1i} B_{n,i}(r)` is a weakly parametric symbol of frequency order $`-d`. At
+$`r = 1 / \lambda`, $`-r G(r)` is the corresponding parametrix of the resolvent
+$`(P - \lambda)^{-1}`. -/
 theorem exists_norm_chartReading_smul_patchedExpansionRightNormalizedResolventParametrix_le
     {κ : Type*} [Fintype κ] {c : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ j, c j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -1197,32 +1245,34 @@ theorem exists_norm_chartReading_smul_patchedExpansionRightNormalizedResolventPa
   have h := hC r hr u
   rwa [sub_sub_eq_add_sub, ← sub_sub, sub_zero, sub_zero, ← hG] at h
 
-/-- **The patched right parametrix of an expansion inverts `1 - r P` uniformly on a sector.** Let
-`P` be a classical pseudodifferential operator of order `d` on `M`. Let `φᵢ` be finitely many
-cutoffs in charts `eᵢ` whose readings `φᵢ ∘ eᵢ` on `M` add up to `1`, and `ψᵢ`, `ψ₁ᵢ`, `θᵢ` cutoffs
-in the same charts with `ψᵢ = 1` near the support of `φᵢ`, `ψ₁ᵢ = 1` near that of `ψᵢ` and
-`θᵢ = 1` on that of `ψ₁ᵢ`. Let `aᵢ` be a symbol whose quantization is the chart compression of
-`P` by `θᵢ`, and suppose that over the support of `ψᵢ`
+/-- *The patched right parametrix of an expansion inverts $`1 - r P` uniformly on a sector.* Let
+{lean}`P` be a classical pseudodifferential operator of order {lean}`d` on {lean}`M`. Let
+$`\varphi_i` be finitely many cutoffs in charts $`e_i` whose readings $`\varphi_i \circ e_i` on
+{lean}`M` add up to $`1`, and $`\psi_i`, $`\psi_{1i}`, $`\theta_i` cutoffs in the same charts with
+$`\psi_i = 1` near the support of $`\varphi_i`, $`\psi_{1i} = 1` near that of $`\psi_i` and
+$`\theta_i = 1` on that of $`\psi_{1i}`. Let $`a_i` be a symbol whose quantization is the chart
+compression of {lean}`P` by $`\theta_i`, and suppose that over the support of $`\psi_i`
 
-`aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ`
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i`
 
-with `pᵢ` of order `d` parameter-elliptic on an open set `Rᵢ` of reciprocal parameters, `bᵢₗ` of
-order `d - (l + 1)` and `qᵢ` of order `d - min N K`, for some `N, K ≥ 1`. Then the patched
-parametrix `G(r)` of the expansions
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) is a right parametrix of `1 - r P`
-whose remainder gains `min N K` orders uniformly in the parameters: for every real `s` there is
-`C` with
+with $`p_i` of order {lean}`d` parameter-elliptic on an open set $`R_i` of reciprocal parameters,
+$`b_{il}` of order $`d - (l + 1)` and $`q_i` of order {lean}`d - min N K`, for some $`N, K \ge 1`.
+Then the patched parametrix $`G(r)` of the expansions
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) is a right parametrix of
+$`1 - r P` whose remainder gains {lean}`min N K` orders uniformly in the parameters: for every real
+{lean}`s` there is $`C` with
 
-`‖G(r) u - r P (G(r) u) - u‖_{H^{s + min N K}(M)} ≤ C ‖u‖_{H^s(M)}`
+$`\|G(r) u - r P (G(r) u) - u\|_{H^{s + \min(N, K)}(M)} \le C \|u\|_{H^s(M)}`
 
-for every smooth `u` and every `r` in all the `Rᵢ`, in the chart Sobolev norms defined by the `φᵢ`.
-Unlike
-`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`, no
-bound on `r` is required: the `Rᵢ` may be any open sets in a sector `Re r ≤ c ‖r‖`, `c < 1`, on
-which a positive model of the principal symbol is parameter-elliptic
-(`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`), such as the open
-left half-plane, so that the spectral parameters `λ = 1 / r` range over the whole negative real
-axis, as Balakrishnan's formula for the negative powers requires. -/
+for every smooth $`u` and every $`r` in all the $`R_i`, in the chart Sobolev norms defined by the
+$`\varphi_i`. Unlike
+{name}`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`,
+no bound on $`r` is required: the $`R_i` may be any open sets in a sector
+$`\operatorname{Re} r \le c \|r\|`, $`c < 1`, on which a positive model of the principal symbol is
+parameter-elliptic
+({name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`), such as the
+open left half-plane, so that the spectral parameters $`\lambda = 1 / r` range over the whole
+negative real axis, as Balakrishnan's formula for the negative powers requires. -/
 theorem exists_norm_chartReading_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le
     (hP : P ∈ classicalPseudodifferentialOperators d)
     {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -1274,30 +1324,34 @@ theorem exists_norm_chartReading_patchedExpansionRightNormalizedResolventParamet
   have h := hC i ⟨r, hr i⟩ u
   rwa [sub_neg_eq_add] at h
 
-/-- **A resolvent parametrix of a positive elliptic operator, uniformly on a sector and to any
-order.** Let `P` be a classical pseudodifferential operator of order `d` on `M` whose principal
-symbol is positive at every nonzero covector. Let `φᵢ` be finitely many cutoffs in charts `eᵢ` whose
-readings `φᵢ ∘ eᵢ` on `M` add up to `1`, and `ψᵢ`, `ψ₁ᵢ`, `θᵢ` cutoffs in the same charts with
-`ψᵢ = 1` near the support of `φᵢ`, `ψ₁ᵢ = 1` near that of `ψᵢ` and `θᵢ = 1` on that of `ψ₁ᵢ`. Let
-`R` be an open set of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`.
+/-- *A resolvent parametrix of a positive elliptic operator, uniformly on a sector and to any
+order.* Let {lean}`P` be a classical pseudodifferential operator of order {lean}`d` on {lean}`M`
+whose principal symbol is positive at every nonzero covector. Let $`\varphi_i` be finitely many
+cutoffs in charts $`e_i` whose readings $`\varphi_i \circ e_i` on {lean}`M` add up to $`1`, and
+$`\psi_i`, $`\psi_{1i}`, $`\theta_i` cutoffs in the same charts with $`\psi_i = 1` near the support
+of $`\varphi_i`, $`\psi_{1i} = 1` near that of $`\psi_i` and $`\theta_i = 1` on that of
+$`\psi_{1i}`. Let {lean}`R` be an open set of reciprocal parameters in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`.
 
-Then there are symbols `pᵢ` of order `d`, homogeneous of degree `d` above the radius `2` and
-parameter-elliptic on `R`, and symbols `bᵢₗ` of orders `d - (l + 1)`, homogeneous of these degrees
-above the radius `2`, with the following properties. Near the support of `ψᵢ`, the symbol `aᵢ` of
-the chart compression of `P` by `θᵢ` is, for every `K ≥ 1`, the expansion
-`pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2` plus a symbol of order `d - K`, where `pᵢ` is the principal symbol of `aᵢ`
-and `bᵢₗ` its homogeneous term of degree `d - (l + 1)` at the frequencies of norm at least `2`. For
-every `K ≥ 1`, the patched parametrix `G_K(r)` of these expansions truncated to `K` terms
-(`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) is a right parametrix of `1 - r P`
-gaining `K` orders uniformly on all of `R`: for every real `s` there is `C` with
+Then there are symbols $`p_i` of order {lean}`d`, homogeneous of degree {lean}`d` above the radius
+$`2` and parameter-elliptic on {lean}`R`, and symbols $`b_{il}` of orders $`d - (l + 1)`,
+homogeneous of these degrees above the radius $`2`, with the following properties. Near the support
+of $`\psi_i`, the symbol $`a_i` of the chart compression of {lean}`P` by $`\theta_i` is, for every
+$`K \ge 1`, the expansion $`p_i + b_{i0} + \cdots + b_i,K-2` plus a symbol of order $`d - K`, where
+$`p_i` is the principal symbol of $`a_i` and $`b_{il}` its homogeneous term of degree $`d - (l + 1)`
+at the frequencies of norm at least $`2`. For every $`K \ge 1`, the patched parametrix $`G_K(r)` of
+these expansions truncated to $`K` terms
+({name}`TauCeti.patchedExpansionRightNormalizedResolventParametrix`) is a right parametrix of
+$`1 - r P` gaining $`K` orders uniformly on all of {lean}`R`: for every real $`s` there is $`C` with
 
-`‖G_K(r) u - r P (G_K(r) u) - u‖_{H^{s + K}(M)} ≤ C ‖u‖_{H^s(M)}`
+$`\|G_K(r) u - r P (G_K(r) u) - u\|_{H^{s + K}(M)} \le C \|u\|_{H^s(M)}`
 
-for every smooth `u` and every `r ∈ R`, in the chart Sobolev norms defined by the `φᵢ`. Unlike
-`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`, the
-set `R` need not be bounded, so the spectral parameters `λ = 1 / r` may approach `0`; for instance
-`R` may be the open left half-plane, whose reciprocals `λ = 1 / r` again form the open left
-half-plane, which contains the whole negative real axis. -/
+for every smooth $`u` and every $`r \in R`, in the chart Sobolev norms defined by the $`\varphi_i`.
+Unlike
+{name}`TauCeti.exists_isParameterElliptic_patchedRightNormalizedResolventParametrix_sub_smul_sub_le`,
+the set {lean}`R` need not be bounded, so the spectral parameters $`\lambda = 1 / r` may approach
+$`0`; for instance {lean}`R` may be the open left half-plane, whose reciprocals $`\lambda = 1 / r`
+again form the open left half-plane, which contains the whole negative real axis. -/
 theorem exists_patchedExpansionRightNormalizedResolventParametrix_sub_smul_sub_le_of_pos
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hpos : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →

@@ -8,47 +8,58 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Composition.Sobolev
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Elliptic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior estimates for elliptic pseudodifferential operators
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with compact spatial support, with values in operators
-`V →L[ℂ] W` between complex Hilbert spaces, and let `φ` be a compactly supported Schwartz
-function. Suppose that `a` is elliptic near the support of `φ`, in the sense that a symbol `e` of
-order `-m` is a left inverse of `a(x, ξ)` at all large frequencies `‖ξ‖ ≥ R` and all positions `x`
-near `tsupport φ`. Then for all real `r ≤ s` there is a constant `C` with
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with compact spatial support, with values in
+operators continuous $`\mathbb{C}`-linear maps from $`V` to $`W` between complex Hilbert spaces, and
+let $`\varphi` be a compactly supported Schwartz function. Suppose that $`a` is elliptic near the
+support of $`\varphi`, in the sense that a symbol $`e` of order $`-m` is a left inverse of
+$`a(x, \xi)` at all large frequencies $`\|\xi\| \ge R` and all positions $`x` near
+$`\operatorname{tsupport}(\varphi)`. Then for all real $`r \le s` there is a constant $`C` with
 
-`‖φ u‖_{H^s} ≤ C (‖Op(a) u‖_{H^{s - m}} + ‖u‖_{H^r})` for all `u ∈ H^s(ℝⁿ; V)`
+$`\|\varphi u\|_{H^s} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m}} + \|u\|_{H^r})` for all
+$`u \in H^s(\mathbb{R}^n; V)`
 
-(`TauCeti.Symbol.exists_norm_smulLeftCLM_le_of_eventually_comp_eq_id`). The norm of `φ u` in
-`H^s` is controlled by the norm of `Op(a) u` in `H^{s - m}`: near `tsupport φ`, the `m`
-derivatives that `Op(a)` loses are recovered, up to an arbitrarily weak norm of `u`. This is the
-estimate behind local elliptic regularity. The typical case is a symbol `a` agreeing near
-`tsupport φ` with a symbol `p` elliptic above some radius (`TauCeti.Symbol.IsEllipticAbove`),
-such as the localization `a = ψ p` by a function `ψ` equal to `1` near `tsupport φ`, so that
-`Op(a) u = ψ Op(p) u` (`TauCeti.Symbol.IsEllipticAbove.exists_norm_smulLeftCLM_le`). Only a left
-inverse of the symbol is needed: the estimate holds for injectively elliptic symbols, between
-fibres of different dimensions.
+({forward}`TauCeti.Symbol.exists_norm_smulLeftCLM_le_of_eventually_comp_eq_id`). The norm of
+$`\varphi u` in $`H^s` is controlled by the norm of $`\operatorname{Op}(a) u` in $`H^{s - m}`: near
+$`\operatorname{tsupport}(\varphi)`, the $`m` derivatives that $`\operatorname{Op}(a)` loses are
+recovered, up to an arbitrarily weak norm of $`u`. This is the estimate behind local elliptic
+regularity. The typical case is a symbol $`a` agreeing near $`\operatorname{tsupport}(\varphi)` with
+a symbol $`p` elliptic above some radius ({name}`TauCeti.Symbol.IsEllipticAbove`), such as the
+localization $`a = \psi p` by a function $`\psi` equal to $`1` near
+$`\operatorname{tsupport}(\varphi)`, so that $`\operatorname{Op}(a) u = \psi \operatorname{Op}(p) u`
+({forward}`TauCeti.Symbol.IsEllipticAbove.exists_norm_smulLeftCLM_le`). Only a left inverse of the
+symbol is needed: the estimate holds for injectively elliptic symbols, between fibres of different
+dimensions.
 
 ## Proof outline
 
-The symbol `q = φ e` of order `-m` is a parametrix of `a` near `tsupport φ`: by the composition
-expansion, `q # a = φ + (q ∘ a - φ) + (q # a - q ∘ a)`, where `q ∘ a - φ` vanishes at large
-frequencies, hence is smoothing, and `q # a - q ∘ a` has order `-1`
-(`TauCeti.Symbol.sharp_eq_comp_add_sharpRemainder_one`). Since `Op(q # a) = Op(q) ∘ Op(a)`
-(`TauCeti.Symbol.toDistr_quantizeSobolev_sharp`), this gives
-`‖φ u‖_{H^s} ≤ C (‖Op(a) u‖_{H^{s - m}} + ‖Op(q # a - q ∘ a) u‖_{H^s} + ‖u‖_{H^r})`. The symbol
-`q # a - q ∘ a` vanishes outside `tsupport φ`, so by locality modulo smoothing operators
-(`TauCeti.Symbol.exists_norm_quantizeSobolev_le_smulLeftCLM`) its term is bounded by `‖χ u‖` in
-`H^{s - 1}` for a cutoff `χ` equal to `1` near `tsupport φ`, plus `‖u‖_{H^r}`. The same estimate
-for `χ` in place of `φ`, at the order `s - 1`, closes an induction on the number of derivatives
-`s - r` to recover.
+The symbol $`q = \varphi e` of order $`-m` is a parametrix of $`a` near
+$`\operatorname{tsupport}(\varphi)`: by the composition expansion,
+$`q \# a = \varphi + (q \circ a - \varphi) + (q \# a - q \circ a)`, where $`q \circ a - \varphi`
+vanishes at large frequencies, hence is smoothing, and $`q \# a - q \circ a` has order $`-1`
+({name}`TauCeti.Symbol.sharp_eq_comp_add_sharpRemainder_one`). Since
+$`\operatorname{Op}(q \# a) = \operatorname{Op}(q) \circ \operatorname{Op}(a)`
+({name}`TauCeti.Symbol.toDistr_quantizeSobolev_sharp`), this gives
+$`\|\varphi u\|_{H^s} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m}} + \|\operatorname{Op}(q \# a - q \circ a) u\|_{H^s} + \|u\|_{H^r})`.
+The symbol $`q \# a - q \circ a` vanishes outside $`\operatorname{tsupport}(\varphi)`, so by
+locality modulo smoothing operators
+({name}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_smulLeftCLM`) its term is bounded by
+$`\|\chi u\|` in $`H^{s - 1}` for a cutoff $`\chi` equal to $`1` near
+$`\operatorname{tsupport}(\varphi)`, plus $`\|u\|_{H^r}`. The same estimate for $`\chi` in place of
+$`\varphi`, at the order $`s - 1`, closes an induction on the number of derivatives $`s - r` to
+recover.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (4.6)–(4.11).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -66,9 +77,9 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {m R : ℝ}
   {a : Symbol n V W m} {e : Symbol n W V (-m)}
 
-/-- One step of the interior estimate: the parametrix `q = φ e` of `a` gives
-`‖φ u‖_{H^s} ≤ C (‖Op(a) u‖_{H^{s - m}} + ‖χ u‖_{H^{s - 1}} + ‖u‖_{H^r})` for a cutoff `χ` equal
-to `1` near `tsupport φ`. -/
+/-- One step of the interior estimate: the parametrix $`q = \varphi e` of {lean}`a` gives
+$`\|\varphi u\|_{H^s} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m}} + \|\chi u\|_{H^{s - 1}} + \|u\|_{H^r})`
+for a cutoff {lean}`χ` equal to $`1` near {lean}`tsupport φ`. -/
 private theorem exists_norm_smulLeftCLM_le_step (ha : a.HasCompactSpatialSupport)
     {U : Set (CoordinateSpace n)}
     (he : ∀ x ∈ U, ∀ ξ, R ≤ ‖ξ‖ → e.coefficient (x, ξ) ∘L a.coefficient (x, ξ) = .id ℂ V)
@@ -115,7 +126,7 @@ private theorem exists_norm_smulLeftCLM_le_step (ha : a.HasCompactSpatialSupport
     norm_nonneg (a.quantizeSobolev ha s u), norm_nonneg (smulLeftCLM (s - 1) χ v),
     norm_nonneg (BesselPotentialSpace.inclusion hrs u)]
 
-/-- The interior estimate, by induction on the number `k ≥ s - r` of derivatives to recover. -/
+/-- The interior estimate, by induction on the number $`k \ge s - r` of derivatives to recover. -/
 private theorem exists_norm_smulLeftCLM_le_of_sub_le (ha : a.HasCompactSpatialSupport)
     {U : Set (CoordinateSpace n)} (hU : IsOpen U)
     (he : ∀ x ∈ U, ∀ ξ, R ≤ ‖ξ‖ → e.coefficient (x, ξ) ∘L a.coefficient (x, ξ) = .id ℂ V)
@@ -167,12 +178,13 @@ private theorem exists_norm_smulLeftCLM_le_of_sub_le (ha : a.HasCompactSpatialSu
       norm_nonneg
         (smulLeftCLM (s - 1) χ (BesselPotentialSpace.inclusion (sub_le_self s zero_le_one) u))]
 
-/-- **Interior elliptic estimate.** Let `a` be a symbol of order `m` with compact spatial support,
-and `φ` a compactly supported Schwartz function. If a symbol `e` of order `-m` is a left inverse of
-`a(x, ξ)` at all frequencies `‖ξ‖ ≥ R` and all positions `x` in a neighbourhood of `tsupport φ`,
-then for all real `r ≤ s` there is `C` with
+/-- *Interior elliptic estimate.* Let {lean}`a` be a symbol of order {lean}`m` with compact spatial
+support, and {lean}`φ` a compactly supported Schwartz function. If a symbol {lean}`e` of order $`-m`
+is a left inverse of $`a(x, \xi)` at all frequencies $`\|\xi\| \ge R` and all positions $`x` in a
+neighbourhood of {lean}`tsupport φ`, then for all real $`r \le s` there is $`C` with
 
-`‖φ u‖_{H^s} ≤ C (‖Op(a) u‖_{H^{s - m}} + ‖u‖_{H^r})` for every `u ∈ H^s(ℝⁿ; V)`. -/
+$`\|\varphi u\|_{H^s} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m}} + \|u\|_{H^r})` for every
+$`u \in H^s(\mathbb{R}^n; V)`. -/
 theorem exists_norm_smulLeftCLM_le_of_eventually_comp_eq_id (ha : a.HasCompactSpatialSupport)
     {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : HasCompactSupport φ)
     (he : ∀ᶠ x in 𝓝ˢ (tsupport φ), ∀ ξ, R ≤ ‖ξ‖ →
@@ -184,13 +196,15 @@ theorem exists_norm_smulLeftCLM_le_of_eventually_comp_eq_id (ha : a.HasCompactSp
   obtain ⟨U, hU, hφU, heU⟩ := eventually_nhdsSet_iff_exists.1 he
   exact exists_norm_smulLeftCLM_le_of_sub_le ha hU heU r ⌈s - r⌉₊ s hrs (Nat.le_ceil _) hφ hφU
 
-/-- **Interior estimate for elliptic operators.** Let `p` be a symbol of order `m` elliptic above
-some radius, `φ` a compactly supported Schwartz function, and `a` a symbol with compact spatial
-support that agrees with `p` on a neighbourhood of `tsupport φ`, for instance the localization
-`a = ψ p` by a function `ψ` equal to `1` near `tsupport φ`, so that `Op(a) = ψ Op(p)`. Then for all
-real `r ≤ s` there is `C` with
+/-- *Interior estimate for elliptic operators.* Let {lean}`p` be a symbol of order {lean}`m`
+elliptic above some radius, {lean}`φ` a compactly supported Schwartz function, and {lean}`a` a
+symbol with compact spatial support that agrees with {lean}`p` on a neighbourhood of
+{lean}`tsupport φ`, for instance the localization $`a = \psi p` by a function $`\psi` equal to $`1`
+near {lean}`tsupport φ`, so that $`\operatorname{Op}(a) = \psi \operatorname{Op}(p)`. Then for all
+real $`r \le s` there is $`C` with
 
-`‖φ u‖_{H^s} ≤ C (‖Op(a) u‖_{H^{s - m}} + ‖u‖_{H^r})` for every `u ∈ H^s(ℝⁿ; V)`. -/
+$`\|\varphi u\|_{H^s} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m}} + \|u\|_{H^r})` for every
+$`u \in H^s(\mathbb{R}^n; V)`. -/
 theorem IsEllipticAbove.exists_norm_smulLeftCLM_le {p : Symbol n V W m} (hp : p.IsEllipticAbove R)
     (ha : a.HasCompactSpatialSupport) {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : HasCompactSupport φ)
     (hap : ∀ᶠ x in 𝓝ˢ (tsupport φ), ∀ ξ, a.coefficient (x, ξ) = p.coefficient (x, ξ))

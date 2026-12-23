@@ -12,89 +12,97 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.W
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.Manifold.Positivity
 import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.WeakParameter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The powers of a positive elliptic operator are classical
 
-Let `P` be an elliptic classical pseudodifferential operator of order `d` on a compact manifold
-`M` modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive density, and `A` the
-realization of `P` in `L²(M, μ)` with domain `H^d(M)`, assumed self-adjoint, strictly positive and
-with compact resolvent. Seeley's construction of the powers of `A`, in the weakly parametric form
-of Grubb and Seeley, uses in finitely many charts `eᵢ` an expansion of the chart symbol `aᵢ` of
-`P` around a leading part `pᵢ`: over the support of a cutoff `ψᵢ`, for every `K ≥ 1`,
+Let $`P` be an elliptic classical pseudodifferential operator of order $`d` on a compact manifold
+$`M` modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a smooth positive density,
+and $`A` the realization of $`P` in $`L^2(M, \mu)` with domain $`H^d(M)`, assumed self-adjoint,
+strictly positive and with compact resolvent. Seeley's construction of the powers of $`A`, in the
+weakly parametric form of Grubb and Seeley, uses in finitely many charts $`e_i` an expansion of the
+chart symbol $`a_i` of $`P` around a leading part $`p_i`: over the support of a cutoff $`\psi_i`,
+for every $`K \ge 1`,
 
-`aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ,K`,
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i,K`,
 
-where `pᵢ` is parameter-elliptic on a set `Rᵢ` of reciprocal spectral parameters containing the
-open negative real axis and homogeneous of degree `d` above a radius `ρᵢ`, the `bᵢₗ` are homogeneous
-of degree `d - (l + 1)` above `ρᵢ`, and `qᵢ,K` has order `d - K`. The leading part and the
-homogeneous terms are the same for every `K`. This file shows that these expansions make every
-real power of `A` classical.
+where $`p_i` is parameter-elliptic on a set $`R_i` of reciprocal spectral parameters containing the
+open negative real axis and homogeneous of degree $`d` above a radius $`\rho_i`, the $`b_{il}` are
+homogeneous of degree $`d - (l + 1)` above $`\rho_i`, and $`q_i,K` has order $`d - K`. The leading
+part and the homogeneous terms are the same for every $`K`. This file shows that these expansions
+make every real power of $`A` classical.
 
-**The fractional negative powers.** For `0 < σ < 1`, two descriptions of `A^{-σ}` are combined.
-The patched parametrices `G_z` of the expansions truncated to `K` terms describe `A^{-σ}` as
-Balakrishnan's integral `(sin (π σ) / π) ∫₀^∞ t ^ (-σ) G_{-t} dt`, read in `L²(M, μ)`, modulo an
-operator `L²(M, μ) → H^{s d}(M)` for `s d < K`
-(`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`).
-Read in `H^{-1}(M)`, `G_{-t}` is `t⁻¹` times the chart quantization of the truncated weakly
-parametric parametrices `ψ₁ᵢ Bₙ,ᵢ(-t⁻¹)`
-(`TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`), and the
-Balakrishnan integral of these is the chart quantization `∑ᵢ θᵢ Op(cᵢ) φᵢ` of classical symbols
-`cᵢ` of order `-d σ`, independent of `N`, modulo symbols of order `-N - d σ`
-(`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`). The
-integrand is integrable in `L²(M, μ)`
-(`TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`), so the inclusion
-`L²(M, μ) ⊆ H^{-1}(M)` passes through the integral, and since it is injective,
+*The fractional negative powers.* For $`0 < \sigma < 1`, two descriptions of $`A^{-\sigma}` are
+combined. The patched parametrices $`G_z` of the expansions truncated to $`K` terms describe
+$`A^{-\sigma}` as Balakrishnan's integral
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G_{-t} \, dt`, read in $`L^2(M, \mu)`,
+modulo an operator $`L^2(M, \mu) \to H^{s d}(M)` for $`s d < K`
+({name}`TauCeti.exists_negPow_eq_integral_chartSobolevExpansionResolventParametrix_sub`). Read in
+$`H^{-1}(M)`, $`G_{-t}` is $`t^{-1}` times the chart quantization of the truncated weakly parametric
+parametrices $`\psi_{1,i} B_{n,i}(-t^{-1})`
+({name}`TauCeti.chartSobolevInclusion_comp_chartSobolevExpansionResolventParametrix`), and the
+Balakrishnan integral of these is the chart quantization
+$`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of classical symbols $`c_i` of order
+$`-d \sigma`, independent of $`N`, modulo symbols of order $`-N - d \sigma`
+({name}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`).
+The integrand is integrable in $`L^2(M, \mu)`
+({name}`TauCeti.integrableOn_rpow_smul_chartSobolevExpansionResolventParametrix`), so the inclusion
+$`L^2(M, \mu) \subseteq H^{-1}(M)` passes through the integral, and since it is injective,
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`
 
-with `S : L²(M, μ) → H^{s d}(M)` for every `s ≥ 0`
-(`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`). The symbols `cᵢ` vanish
-outside the support of `ψ₁ᵢ` and, at nonzero frequencies of norm at least `ρᵢ`, have principal
-symbol `ψ₁ᵢ(x)` times the Balakrishnan integral of `(1 - r pᵢ)⁻¹`, which is `ψ₁ᵢ(x) pᵢ(x, ξ) ^ (-σ)`
-where `pᵢ(x, ξ)` is positive.
+with $`S : L^2(M, \mu) \to H^{s d}(M)` for every $`s \ge 0`
+({forward}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`). The symbols
+$`c_i` vanish outside the support of $`\psi_{1i}` and, at nonzero frequencies of norm at least
+$`\rho_i`, have principal symbol $`\psi_{1i}(x)` times the Balakrishnan integral of
+$`(1 - r p_i)^{-1}`, which is $`\psi_{1i}(x) p_i(x, \xi)^{-\sigma}` where $`p_i(x, \xi)` is
+positive.
 
-**Every real power.** Since `S` gains every order from `L²(M, μ)`, `A^{-σ}` is a classical
-pseudodifferential operator of order `-d σ` on smooth functions
-(`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow_of_eq_sub`).
-Every negative and every positive real power of `A` is then classical, by composition
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one` and
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`): for every real
-`σ ≥ 0`, `A^{-σ}` is classical of order `-d σ` on smooth functions, every smooth function lies in
-the domain of `A^σ`, and `A^σ` is classical of order `d σ` on smooth functions.
+*Every real power.* Since $`S` gains every order from $`L^2(M, \mu)`, $`A^{-\sigma}` is a classical
+pseudodifferential operator of order $`-d \sigma` on smooth functions
+({name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow_of_eq_sub`).
+Every negative and every positive real power of $`A` is then classical, by composition
+({name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one` and
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`): for every
+real $`\sigma \ge 0`, $`A^{-\sigma}` is classical of order $`-d \sigma` on smooth functions, every
+smooth function lies in the domain of $`A^{\sigma}`, and $`A^{\sigma}` is classical of order
+$`d \sigma` on smooth functions.
 
-**Positive elliptic operators.** The expansions exist for every such `P`. Its principal symbol is
+*Positive elliptic operators.* The expansions exist for every such $`P`. Its principal symbol is
 positive off the zero section
-(`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`), so in
-every chart its symbol expands around a positive model, homogeneous above the radius `2` and
+({name}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`), so in
+every chart its symbol expands around a positive model, homogeneous above the radius $`2` and
 parameter-elliptic on the open left half-plane of reciprocal parameters
-(`TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`).
-Hence every real power of `A` is classical, with no hypothesis on the chart symbols:
+({name}`TauCeti.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_complexChartCompression`).
+Hence every real power of $`A` is classical, with no hypothesis on the chart symbols:
 
-* `TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow`,
-  `TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`.
+* {forward}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow`,
+  {forward}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`.
 
-This is the weakly parametric counterpart, for operators of any positive order, of the same
-results for operators of Laplace type
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`,
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`).
+This is the weakly parametric counterpart, for operators of any positive order, of the same results
+for operators of Laplace type
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`).
 
 ## Main results
 
-* `TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`: the fractional negative
-  powers are chart quantizations of classical symbols modulo operators gaining every order from
-  `L²(M, μ)`.
-* `TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow`,
-  `TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`: the real
-  powers of every positive elliptic operator of positive order are classical.
+* {forward}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`: the fractional
+  negative powers are chart quantizations of classical symbols modulo operators gaining every order
+  from $`L^2(M, \mu)`.
+* {forward}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow`,
+  {forward}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow`: the
+  real powers of every positive elliptic operator of positive order are classical.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -138,13 +146,14 @@ variable (hφψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)
     (p i).coefficient (y, ξ) + ∑ l ∈ Finset.range (K - 1), (b i l).coefficient (y, ξ) +
       (q i).coefficient (y, ξ) = (a i).coefficient (y, ξ))
 
-/-- **Comparison in `H^{-1}(M)`.** Let `T = r I - S` for operators `T`, `I` on `L²(M, μ)` and
-`S : L²(M, μ) → H^z(M)`, and suppose that `r I`, read in `H^{-1}(M)` through the inclusion
-`L²(M, μ) = H⁰(M) ⊆ H^{-1}(M)`, is `C - G` for operators `C : H⁰(M) → H^x(M)` and
-`G : H⁰(M) → H^y(M)`, with `x ≥ 0` and `y ≥ z ≥ 0`. Since the inclusion is injective,
-`T = C - (G + S)` on `L²(M, μ)`, with `G + S` taking values in `H^z(M)`. The identities on
-`L²(M, μ)` and on `H^{-1}(M)` match the forms of `ContinuousLinearMap.integral_comp_comp` and of
-`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`. -/
+/-- *Comparison in $`H^{-1}(M)`.* Let $`T = r I - S` for operators {lean}`T`, {lean}`I` on
+$`L^2(M, \mu)` and $`S : L^2(M, \mu) \to H^z(M)`, and suppose that $`r I`, read in $`H^{-1}(M)`
+through the inclusion $`L^2(M, \mu) = H^0(M) \subseteq H^{-1}(M)`, is $`C - G` for operators
+$`C : H^0(M) \to H^x(M)` and $`G : H^0(M) \to H^y(M)`, with $`x \ge 0` and $`y \ge z \ge 0`. Since
+the inclusion is injective, $`T = C - (G + S)` on $`L^2(M, \mu)`, with $`G + S` taking values in
+$`H^z(M)`. The identities on $`L^2(M, \mu)` and on $`H^{-1}(M)` match the forms of
+{name}`ContinuousLinearMap.integral_comp_comp` and of
+{name}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`. -/
 private theorem eq_chartSobolevToLp_comp_sub_of_chartSobolevInclusion_comp_eq {x y z r : ℝ}
     (hx : 0 ≤ x) (hz : 0 ≤ z) (hzy : z ≤ y) {T I : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ}
     {C : chartSobolevSpace he φ 0 →L[ℂ] chartSobolevSpace he φ x}
@@ -186,12 +195,13 @@ private theorem eq_chartSobolevToLp_comp_sub_of_chartSobolevInclusion_comp_eq {x
 
 open WeakParameterSymbol in
 include hRneg in
-/-- **The integrand read in `H^{-1}(M)`.** Read in `H^{-1}(M)` through the inclusion
-`L²(M, μ) = H⁰(M) ⊆ H^{-1}(M)`, the integrand `t ^ (-σ) G_{-t}` of Balakrishnan's integral of the
-resolvent parametrices of an expansion is `t ^ (-σ - 1)` times the chart quantization of the
-truncated parametrices `ψ₁ᵢ Bₖ,ᵢ(-t⁻¹)`. The identities on `L²(M, μ)` and on `H^{-1}(M)` match the
-forms of `ContinuousLinearMap.integral_comp_comp` and of
-`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`. -/
+/-- *The integrand read in $`H^{-1}(M)`.* Read in $`H^{-1}(M)` through the inclusion
+$`L^2(M, \mu) = H^0(M) \subseteq H^{-1}(M)`, the integrand $`t^{-\sigma} G_{-t}` of Balakrishnan's
+integral of the resolvent parametrices of an expansion is $`t^{-\sigma - 1}` times the chart
+quantization of the truncated parametrices $`\psi_{1,i} B_{k,i}(-t^{-1})`. The identities on
+$`L^2(M, \mu)` and on $`H^{-1}(M)` match the forms of {name}`ContinuousLinearMap.integral_comp_comp`
+and of
+{name}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`. -/
 private theorem chartSobolevInclusion_comp_rpow_smul_chartSobolevExpansionResolventParametrix
     (hd : 0 ≤ d) (K : ℕ) (σ : ℝ) {t : ℝ} (ht : 0 < t) :
     (chartSobolevInclusion he φ (by norm_num : (0 : ℝ) - 1 ≤ 0) ∘L
@@ -229,31 +239,34 @@ private theorem chartSobolevInclusion_comp_rpow_smul_chartSobolevExpansionResolv
 
 open WeakParameterSymbol in
 include hφψ hψψ₁ hψ₁θ ha hpd hbd hpa in
-/-- **The fractional negative powers of a positive elliptic operator with chart expansions are
-chart quantizations of classical symbols.** Let `P` be an elliptic classical pseudodifferential
-operator of order `d ≥ 0` on a compact manifold, `μ` a finite measure with a smooth positive
-density, and suppose that the realization `A` of `P` in `L²(M, μ)` with domain `H^d(M)` is
-self-adjoint, strictly positive and has compact resolvent. Let `φᵢ` be cutoffs in charts `eᵢ` whose
-readings on `M` add up to `1`, and `ψᵢ`, `ψ₁ᵢ`, `θᵢ` cutoffs in the same charts with `ψᵢ = 1` near
-the support of `φᵢ`, `ψ₁ᵢ = 1` near that of `ψᵢ` and `θᵢ = 1` on that of `ψ₁ᵢ`. Let `aᵢ` be a
-symbol whose quantization is the chart compression of `P` by `θᵢ`, and suppose that over the
-support of `ψᵢ`, for every `K ≥ 1`,
+/-- *The fractional negative powers of a positive elliptic operator with chart expansions are chart
+quantizations of classical symbols.* Let {lean}`P` be an elliptic classical pseudodifferential
+operator of order $`d \ge 0` on a compact manifold, {lean}`μ` a finite measure with a smooth
+positive density, and suppose that the realization $`A` of {lean}`P` in $`L^2(M, \mu)` with domain
+$`H^d(M)` is self-adjoint, strictly positive and has compact resolvent. Let $`\varphi_i` be cutoffs
+in charts $`e_i` whose readings on {lean}`M` add up to $`1`, and $`\psi_i`, $`\psi_{1i}`,
+$`\theta_i` cutoffs in the same charts with $`\psi_i = 1` near the support of $`\varphi_i`,
+$`\psi_{1i} = 1` near that of $`\psi_i` and $`\theta_i = 1` on that of $`\psi_{1i}`. Let $`a_i` be a
+symbol whose quantization is the chart compression of {lean}`P` by $`\theta_i`, and suppose that
+over the support of $`\psi_i`, for every $`K \ge 1`,
 
-`aᵢ = pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ,K`
+$`a_i = p_i + b_{i0} + \cdots + b_i,K-2 + q_i,K`
 
-with `qᵢ,K` of order `d - K`, where `pᵢ` is parameter-elliptic on a set `Rᵢ` of reciprocal
-parameters containing the open negative real axis and homogeneous of degree `d` above a radius
-`ρᵢ`, and `bᵢₗ` is homogeneous of degree `d - (l + 1)` above `ρᵢ`. Let `0 < σ < 1`.
+with $`q_i,K` of order $`d - K`, where $`p_i` is parameter-elliptic on a set $`R_i` of reciprocal
+parameters containing the open negative real axis and homogeneous of degree {lean}`d` above a radius
+$`\rho_i`, and $`b_{il}` is homogeneous of degree $`d - (l + 1)` above $`\rho_i`. Let
+$`0 < \sigma < 1`.
 
-Then there are classical symbols `cᵢ` of order `-d σ`, vanishing at the positions outside the
-support of `ψ₁ᵢ`, whose principal symbol at nonzero frequencies of norm at least `ρᵢ` is `ψ₁ᵢ(x)`
-times the Balakrishnan integral of the normalized resolvent `(1 - r pᵢ)⁻¹`, such that for every
-`s ≥ 0` there is a bounded operator `S : L²(M, μ) → H^{s d}(M)` with
+Then there are classical symbols $`c_i` of order $`-d \sigma`, vanishing at the positions outside
+the support of $`\psi_{1i}`, whose principal symbol at nonzero frequencies of norm at least
+$`\rho_i` is $`\psi_{1i}(x)` times the Balakrishnan integral of the normalized resolvent
+$`(1 - r p_i)^{-1}`, such that for every $`s \ge 0` there is a bounded operator
+$`S : L^2(M, \mu) \to H^{s d}(M)` with
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`,
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`,
 
-the chart quantization `H⁰(M) → H^{d σ}(M)` of the `cᵢ` read in `L²(M, μ)`. The symbols `cᵢ` do not
-depend on `s`. -/
+the chart quantization $`H^0(M) \to H^{d \sigma}(M)` of the $`c_i` read in $`L^2(M, \mu)`. The
+symbols $`c_i` do not depend on $`s`. -/
 theorem exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub (hd : 0 ≤ d)
     (hPe : IsClassicalElliptic d P) (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hd))
     (h : (chartSobolevRealization hμ he φ hφ P hd).HasCompactResolvent)
@@ -320,8 +333,9 @@ theorem exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub (hd : 0 �
 /-! ### Every real power -/
 
 include hφψ hψψ₁ hψ₁θ ha hRneg hp hpd hbd hpa in
-/-- The fractional negative powers `A^{-σ}`, `0 < σ < 1`, of a positive elliptic operator with
-chart expansions are classical pseudodifferential operators of order `-d σ` on smooth functions. -/
+/-- The fractional negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, of a positive elliptic
+operator with chart expansions are classical pseudodifferential operators of order $`-d \sigma` on
+smooth functions. -/
 private theorem IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow_of_lt_one
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))
@@ -347,13 +361,13 @@ private theorem IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperat
 /-! ### Positive elliptic operators -/
 
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] [Fintype ι] in
-/-- **Chart expansions of an operator with positive principal symbol.** If the principal symbol of
-`P` is positive at every nonzero covector, then in every chart `eᵢ` its chart symbol `aᵢ` (by
-`θᵢ`) is, over the support of `ψᵢ` and for every `K ≥ 1`, an expansion
-`pᵢ + bᵢ₀ + ⋯ + bᵢ,K-2 + qᵢ,K` as in
-`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`, with `pᵢ`
-parameter-elliptic on the open left half-plane `R` of reciprocal parameters, which contains the
-negative real axis, and `pᵢ`, `bᵢₗ` homogeneous above the radius `2`. -/
+/-- *Chart expansions of an operator with positive principal symbol.* If the principal symbol of
+{lean}`P` is positive at every nonzero covector, then in every chart $`e_i` its chart symbol $`a_i`
+(by $`\theta_i`) is, over the support of $`\psi_i` and for every $`K \ge 1`, an expansion
+$`p_i + b_{i0} + \cdots + b_i,K-2 + q_i,K` as in
+{name}`TauCeti.exists_negPow_eq_chartSobolevQuantization_classicalSymbol_sub`, with $`p_i`
+parameter-elliptic on the open left half-plane $`R` of reciprocal parameters, which contains the
+negative real axis, and $`p_i`, $`b_{il}` homogeneous above the radius $`2`. -/
 private theorem exists_expansion_of_classicalPrincipalSymbol_pos
     (hP : P ∈ classicalPseudodifferentialOperators d)
     (hσ : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
@@ -386,11 +400,12 @@ private theorem exists_expansion_of_classicalPrincipalSymbol_pos
   choose q _ hq using fun i ↦ hexp i K hK
   exact ⟨q, fun i y hy ξ ↦ ((hq i).self_of_nhdsSet y hy ξ).symm⟩
 
-/-- **The negative powers of a positive elliptic operator are classical.** Let `P` be an elliptic
-classical pseudodifferential operator of order `d > 0` on a compact manifold of positive dimension,
-whose realization `A` in `L²(M, μ)` with domain `H^d(M)` is self-adjoint, strictly positive and has
-compact resolvent. Then for every real `σ ≥ 0` there is a classical pseudodifferential operator `T`
-of order `-d σ` which is `A^{-σ}` on smooth functions: `A^{-σ} u = T u` for every smooth `u`. -/
+/-- *The negative powers of a positive elliptic operator are classical.* Let {lean}`P` be an
+elliptic classical pseudodifferential operator of order $`d > 0` on a compact manifold of positive
+dimension, whose realization $`A` in $`L^2(M, \mu)` with domain $`H^d(M)` is self-adjoint, strictly
+positive and has compact resolvent. Then for every real $`\sigma \ge 0` there is a classical
+pseudodifferential operator $`T` of order $`-d \sigma` which is $`A^{-\sigma}` on smooth functions:
+$`A^{-\sigma} u = T u` for every smooth $`u`. -/
 theorem IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))
@@ -417,12 +432,12 @@ theorem IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negP
       hφψ' hψψ₁' hψ₁θ' ha' (R := fun _ ↦ R') (fun _ ↦ hRneg') hp' (ρ := fun _ ↦ 2) hpd' hbd' hpa'
       hm hA h hpos hker hτ hτ1) σ
 
-/-- **The positive powers of a positive elliptic operator are classical.** Let `P` be an elliptic
-classical pseudodifferential operator of order `d > 0` on a compact manifold of positive dimension,
-whose realization `A` in `L²(M, μ)` with domain `H^d(M)` is self-adjoint, strictly positive and has
-compact resolvent. Then for every real `σ ≥ 0` there is a classical pseudodifferential operator `T`
-of order `d σ` which is `A^σ` on smooth functions: every smooth `u` lies in the domain of `A^σ`,
-and `A^σ u = T u`. -/
+/-- *The positive powers of a positive elliptic operator are classical.* Let {lean}`P` be an
+elliptic classical pseudodifferential operator of order $`d > 0` on a compact manifold of positive
+dimension, whose realization $`A` in $`L^2(M, \mu)` with domain $`H^d(M)` is self-adjoint, strictly
+positive and has compact resolvent. Then for every real $`\sigma \ge 0` there is a classical
+pseudodifferential operator $`T` of order $`d \sigma` which is $`A^{\sigma}` on smooth functions:
+every smooth $`u` lies in the domain of $`A^{\sigma}`, and $`A^{\sigma} u = T u`. -/
 theorem IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow
     [NeZero n] (hPe : IsClassicalElliptic d P) (hm : 0 < d)
     (hA : IsSelfAdjoint (chartSobolevRealization hμ he φ hφ P hm.le))

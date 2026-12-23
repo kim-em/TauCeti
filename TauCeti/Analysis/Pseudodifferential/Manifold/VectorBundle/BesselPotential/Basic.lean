@@ -10,65 +10,72 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Parametr
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LowerExponent
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.Basic
 import TauCeti.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudodifferential operators between vector bundles on the `H^{s,p}` scale
+# Pseudodifferential operators between vector bundles on the $`H^{s,p}` scale
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
-Its transpose `T ↦ T ∘ P` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acts on the real
-functionals `T` on the bundle tests of `F`, for instance on distributional sections of a bundle.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector bundles
+over $`M` with finite-dimensional model fibres $`V` and $`W`, and let $`P : \Gamma(E) \to \Gamma(F)`
+be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). Its transpose $`T \mapsto T \circ P`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acts on the real functionals $`T` on
+the bundle tests of $`F`, for instance on distributional sections of a bundle.
 
-On a compact manifold the `Lᵖ` Bessel-potential spaces `H^{s,p}` of such functionals are those of
-square chart partitions (`TauCeti.SquareChartPartition.besselPotentialSpace`): a functional is
-`H^{s,p}` with respect to a square chart partition when its localizations in the charts of the
-partition, along a basis of the model fibre, lie in the Euclidean spaces `H^{s,p}(ℝⁿ, ℂ)`. For
-`1 < p < ∞` this does not depend on the partition. This file proves that the transpose loses `m`
-orders on this scale, for every real `s` and `1 < p < ∞`:
+On a compact manifold the $`L^p` Bessel-potential spaces $`H^{s,p}` of such functionals are those of
+square chart partitions ({name}`TauCeti.SquareChartPartition.besselPotentialSpace`): a functional is
+$`H^{s,p}` with respect to a square chart partition when its localizations in the charts of the
+partition, along a basis of the model fibre, lie in the Euclidean spaces
+$`H^{s,p}(\mathbb{R}^n, \mathbb{C})`. For $`1 < p < \infty` this does not depend on the partition.
+This file proves that the transpose loses $`m` orders on this scale, for every real $`s` and
+$`1 < p < \infty`:
 
-* `TauCeti.SquareChartPartition.MemBesselPotential.sectionPseudodifferentialDualCLM`: if `T` is
-  `H^{s,p}` with respect to a square chart partition `A` of `F`, then `T ∘ P` is `H^{s - m,p}`
-  with respect to any square chart partition `B` of `E`;
-* `TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM`: the transpose as
-  a bounded operator `H^{s,p}(A) → H^{s - m,p}(B)` between the Bessel-potential spaces of the two
-  partitions;
-* `TauCeti.SquareChartPartition.MemSobolev.sectionPseudodifferentialDualCLM`: the case `p = 2`, on
-  the Sobolev scale `H^s` of square chart partitions.
+* {forward}`TauCeti.SquareChartPartition.MemBesselPotential.sectionPseudodifferentialDualCLM`: if
+  $`T` is $`H^{s,p}` with respect to a square chart partition $`A` of $`F`, then $`T \circ P` is
+  $`H^{s - m,p}` with respect to any square chart partition $`B` of $`E`;
+* {forward}`TauCeti.SquareChartPartition.besselPotentialSectionPseudodifferentialDualCLM`: the
+  transpose as a bounded operator $`H^{s,p}(A) \to H^{s - m,p}(B)` between the Bessel-potential
+  spaces of the two partitions;
+* {forward}`TauCeti.SquareChartPartition.MemSobolev.sectionPseudodifferentialDualCLM`: the case
+  $`p = 2`, on the Sobolev scale $`H^s` of square chart partitions.
 
-Membership in `H^{s,p}` with respect to a square chart partition is local `H^{s,p}` regularity at
-every point (`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`),
-and the transpose shifts local regularity point by point
-(`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`). The transpose is a
-bounded operator by the closed graph theorem, since the represented functional, tested on each
-bundle test, depends continuously on an element of either Bessel-potential space. For `1 ≤ p ≤ ∞`
-and the Besov scale `B^s_{p,q}` this is
-`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`.
+Membership in $`H^{s,p}` with respect to a square chart partition is local $`H^{s,p}` regularity at
+every point
+({name}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), and the
+transpose shifts local regularity point by point
+({name}`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`). The transpose
+is a bounded operator by the closed graph theorem, since the represented functional, tested on each
+bundle test, depends continuously on an element of either Bessel-potential space. For
+$`1 \le p \le \infty` and the Besov scale $`B^s_{p,q}` this is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Besov")}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`.
 
-If `P` is elliptic, the order shift is exact. On a σ-compact manifold, for instance a compact one,
-`P` has a parametrix `Q` of order `-m` with `P ∘ Q - 1` of every order `-N`
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
-so `T = (T ∘ P) ∘ Q - T ∘ (P ∘ Q - 1)`. Since every functional has some finite `H^{r,p}` order near
-each point (`TauCeti.BundleTest.exists_forall_isLocallyMemSobolevAt`), the second term is as
-regular as needed there, and:
+If $`P` is elliptic, the order shift is exact. On a σ-compact manifold, for instance a compact one,
+$`P` has a parametrix $`Q` of order $`-m` with $`P \circ Q - 1` of every order $`-N`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
+so $`T = (T \circ P) \circ Q - T \circ (P \circ Q - 1)`. Since every functional has some finite
+$`H^{r,p}` order near each point ({name}`TauCeti.BundleTest.exists_forall_isLocallyMemSobolevAt`),
+the second term is as regular as needed there, and:
 
-* `TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_of_sectionPseudodifferentialDualCLM`:
-  if `T ∘ P` is `H^{s - m,p}` near a point, then `T` is `H^{s,p}` near that point.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyMemSobolevAt_of_sectionPseudodifferentialDualCLM`:
+  if $`T \circ P` is $`H^{s - m,p}` near a point, then $`T` is $`H^{s,p}` near that point.
 
 On a compact manifold, where square chart partitions exist (a finite family of compactly supported
-cutoffs whose squares sum to `1` forces the manifold to be compact), this gives:
+cutoffs whose squares sum to $`1` forces the manifold to be compact), this gives:
 
-* `TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`: `T` is
-  `H^{s,p}` with respect to `A` exactly when `T ∘ P` is `H^{s - m,p}` with respect to `B`.
+* {forward}`TauCeti.SquareChartPartition.memBesselPotential_sectionPseudodifferentialDualCLM_iff`:
+  $`T` is $`H^{s,p}` with respect to $`A` exactly when $`T \circ P` is $`H^{s - m,p}` with respect
+  to $`B`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
-  (3.1)–(3.8) (the `H^{s,p}` estimates and elliptic regularity), and Lecture I, §8 (operators on
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
+  (3.1)–(3.8) (the $`H^{s,p}` estimates and elliptic regularity), and Lecture I, §8 (operators on
   manifolds).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (function spaces on
   manifolds, defined through charts and a partition of unity).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles).
 -/
 
@@ -103,10 +110,11 @@ namespace IsSectionClassicalElliptic
 
 variable [SigmaCompactSpace M] {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Local `H^{s,p}` elliptic regularity between bundles.** On a σ-compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, and let
-`1 < p < ∞`. If the transpose `T ∘ P` of a functional `T` on the bundle tests of `F` is
-`H^{s - m,p}` near a point `x`, then `T` is `H^{s,p}` near `x`. -/
+/-- *Local $`H^{s,p}` elliptic regularity between bundles.* On a σ-compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`1 < p < \infty`. If the transpose $`T \circ P` of a functional {lean}`T` on the
+bundle tests of {lean}`F` is $`H^{s - m,p}` near a point {lean}`x`, then {lean}`T` is $`H^{s,p}`
+near {lean}`x`. -/
 theorem isLocallyMemSobolevAt_of_sectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -127,10 +135,11 @@ theorem isLocallyMemSobolevAt_of_sectionPseudodifferentialDualCLM
     have := Nat.le_ceil (s - r)
     linarith
 
-/-- **Elliptic operators between bundles shift local `H^{s,p}` regularity exactly.** On a
-σ-compact manifold, for an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of
-order `m` and `1 < p < ∞`, the transpose `T ∘ P` of a functional `T` on the bundle tests of `F` is
-`H^{s - m,p}` near a point exactly when `T` is `H^{s,p}` there. -/
+/-- *Elliptic operators between bundles shift local $`H^{s,p}` regularity exactly.* On a σ-compact
+manifold, for an elliptic classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of
+order {lean}`m` and $`1 < p < \infty`, the transpose $`T \circ P` of a functional {lean}`T` on the
+bundle tests of {lean}`F` is $`H^{s - m,p}` near a point exactly when {lean}`T` is $`H^{s,p}` there.
+-/
 theorem isLocallyMemSobolevAt_sectionPseudodifferentialDualCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -152,11 +161,12 @@ section Mapping
 
 variable [SigmaCompactSpace M]
 
-/-- **`H^{s,p}` mapping of pseudodifferential operators between bundles.** Let `A` and `B` be
-square chart partitions of `F` and `E`, which exist on every compact manifold, and let
-`1 < p < ∞`. If a functional `T` on the bundle tests of `F` is `H^{s,p}` with respect to `A`, then
-its transpose `T ∘ P` by a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is
-`H^{s - m,p}` with respect to `B`. -/
+/-- *$`H^{s,p}` mapping of pseudodifferential operators between bundles.* Let {lean}`A` and
+{lean}`B` be square chart partitions of {lean}`F` and {lean}`E`, which exist on every compact
+manifold, and let $`1 < p < \infty`. If a functional {lean}`T` on the bundle tests of {lean}`F` is
+$`H^{s,p}` with respect to {lean}`A`, then its transpose $`T \circ P` by a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is $`H^{s - m,p}` with
+respect to {lean}`B`. -/
 theorem MemBesselPotential.sectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ}
@@ -166,10 +176,11 @@ theorem MemBesselPotential.sectionPseudodifferentialDualCLM
     ((A.memBesselPotential_iff_forall_isLocallyMemSobolevAt hp hp_top).1 hT x
       ).sectionPseudodifferentialDualCLM hP hp hp_top
 
-/-- **`H^s` mapping of pseudodifferential operators between bundles.** If a functional `T` on the
-bundle tests of `F` is `H^s` with respect to a square chart partition `A` of `F`, then its
-transpose `T ∘ P` by a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is
-`H^{s - m}` with respect to any square chart partition `B` of `E`. -/
+/-- *$`H^s` mapping of pseudodifferential operators between bundles.* If a functional {lean}`T` on
+the bundle tests of {lean}`F` is $`H^s` with respect to a square chart partition {lean}`A` of
+{lean}`F`, then its transpose $`T \circ P` by a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is $`H^{s - m}` with respect to any square chart
+partition {lean}`B` of {lean}`E`. -/
 theorem MemSobolev.sectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} (hT : A.MemSobolev s T) :
@@ -180,8 +191,8 @@ theorem MemSobolev.sectionPseudodifferentialDualCLM
 
 variable (s p)
 
-/-- The transpose by `P` of an element of the Bessel-potential space `H^{s,p}` of `A`, as an
-element of the Bessel-potential space `H^{s - m,p}` of `B`, as a linear map. -/
+/-- The transpose by {lean}`P` of an element of the Bessel-potential space $`H^{s,p}` of {lean}`A`,
+as an element of the Bessel-potential space $`H^{s - m,p}` of {lean}`B`, as a linear map. -/
 private def besselPotentialSectionPseudodifferentialDualLinearMap
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -201,12 +212,13 @@ private theorem besselPotentialToDistribution_besselPotentialSectionPseudodiffer
       sectionPseudodifferentialDualCLM P hP (A.besselPotentialToDistribution s p u) := by
   simp [besselPotentialSectionPseudodifferentialDualLinearMap]
 
-/-- **The transpose of a pseudodifferential operator between Bessel-potential spaces of
-distributional sections.** For square chart partitions `A` of `F` and `B` of `E`, a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` and `1 < p < ∞`, the transpose
-`T ↦ T ∘ P` is a bounded operator from the Bessel-potential space `H^{s,p}` of `A` to the
-Bessel-potential space `H^{s - m,p}` of `B`, for every real `s`: the element it assigns to `u`
-represents the transpose by `P` of the functional represented by `u`. -/
+/-- *The transpose of a pseudodifferential operator between Bessel-potential spaces of
+distributional sections.* For square chart partitions {lean}`A` of {lean}`F` and {lean}`B` of
+{lean}`E`, a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`
+and $`1 < p < \infty`, the transpose $`T \mapsto T \circ P` is a bounded operator from the
+Bessel-potential space $`H^{s,p}` of {lean}`A` to the Bessel-potential space $`H^{s - m,p}` of
+{lean}`B`, for every real {lean}`s`: the element it assigns to $`u` represents the transpose by
+{lean}`P` of the functional represented by $`u`. -/
 def besselPotentialSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -225,8 +237,8 @@ def besselPotentialSectionPseudodifferentialDualCLM
 
 variable {s p}
 
-/-- The element of `H^{s - m,p}` of `B` obtained from `u` represents the transpose by `P` of the
-functional represented by `u`. -/
+/-- The element of $`H^{s - m,p}` of {lean}`B` obtained from {lean}`u` represents the transpose by
+{lean}`P` of the functional represented by {lean}`u`. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -237,8 +249,8 @@ theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialDu
   besselPotentialToDistribution_besselPotentialSectionPseudodifferentialDualLinearMap A B s p hP
     hp hp_top u
 
-/-- The transpose sends the tuple of localizations of `T` with respect to `A` to the tuple of
-localizations of `T ∘ P` with respect to `B`. -/
+/-- The transpose sends the tuple of localizations of {lean}`T` with respect to {lean}`A` to the
+tuple of localizations of $`T \circ P` with respect to {lean}`B`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialDualCLM_ofMemBesselPotential
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -250,7 +262,7 @@ theorem besselPotentialSectionPseudodifferentialDualCLM_ofMemBesselPotential
   B.besselPotentialToDistribution_injective (by simp)
 
 /-- The transpose of a pseudodifferential operator between bundles commutes with the inclusions
-`H^{s,p} ⊆ H^{r,p}`. -/
+$`H^{s,p} \subseteq H^{r,p}`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialDualCLM_besselPotentialInclusion
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -262,7 +274,7 @@ theorem besselPotentialSectionPseudodifferentialDualCLM_besselPotentialInclusion
   B.besselPotentialToDistribution_injective (by simp)
 
 /-- The transpose of a pseudodifferential operator between bundles commutes with the inclusions
-`H^{s,p} ⊆ H^{s,q}`, for `1 < q ≤ p < ∞`. -/
+$`H^{s,p} \subseteq H^{s,q}`, for $`1 < q \le p < \infty`. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialDualCLM_besselPotentialExponentInclusion
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -274,10 +286,11 @@ theorem besselPotentialSectionPseudodifferentialDualCLM_besselPotentialExponentI
         (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP (hq.trans_le hqp) hp_top u) :=
   B.besselPotentialToDistribution_injective (by simp)
 
-/-- **The parametrix identity on the `H^{s,p}` scale.** Let `P : Γ(E) → Γ(F)` and
-`Q : Γ(F) → Γ(E)` be classical pseudodifferential operators of orders `m` and `m'`. For `u` in the
-Bessel-potential space `H^{s,p}` of `A`, the element `(u ∘ P) ∘ Q - u`, read in `H^{s,p}(A)`,
-represents the transpose of the functional represented by `u` by `P ∘ Q - 1`. -/
+/-- *The parametrix identity on the $`H^{s,p}` scale.* Let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential operators of orders {lean}`m` and
+{lean}`m'`. For {lean}`u` in the Bessel-potential space $`H^{s,p}` of {lean}`A`, the element
+$`(u \circ P) \circ Q - u`, read in $`H^{s,p}(A)`, represents the transpose of the functional
+represented by {lean}`u` by $`P \circ Q - 1`. -/
 theorem besselPotentialToDistribution_besselPotentialSectionPseudodifferentialDualCLM_comp_sub
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     {m' r : ℝ} (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -298,9 +311,9 @@ variable {ι' κ' : Type*} [Fintype ι'] [Fintype κ']
   (A' : SquareChartPartition ι' 𝓘(ℝ, CoordinateSpace n) W F)
   (B' : SquareChartPartition κ' 𝓘(ℝ, CoordinateSpace n) V E)
 
-/-- The transpose of a pseudodifferential operator between bundles commutes with the
-identifications `TauCeti.SquareChartPartition.besselPotentialSpaceCongr` of the `H^{s,p}` spaces
-of two partitions. -/
+/-- The transpose of a pseudodifferential operator between bundles commutes with the identifications
+{name}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr` of the $`H^{s,p}` spaces of two
+partitions. -/
 @[simp]
 theorem besselPotentialSectionPseudodifferentialDualCLM_besselPotentialSpaceCongr
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
@@ -315,8 +328,8 @@ end Congr
 
 end Mapping
 
-/-- On a compact manifold, the pairing of the transpose `T ∘ P` with a smooth section `v` of `E` is
-the pairing of `T` with `P v`: `(T ∘ P)(v) = T(P v)`. -/
+/-- On a compact manifold, the pairing of the transpose $`T \circ P` with a smooth section {lean}`v`
+of {lean}`E` is the pairing of {lean}`T` with {lean}`P v`: $`(T \circ P)(v) = T(P v)`. -/
 theorem besselPotentialPairing_besselPotentialSectionPseudodifferentialDualCLM [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -326,16 +339,16 @@ theorem besselPotentialPairing_besselPotentialSectionPseudodifferentialDualCLM [
       A.besselPotentialPairing s p (P v) T := by
   simp
 
-/-- **`H^{s,p}` elliptic regularity between bundles.** On a compact manifold, let `A` and `B` be
-square chart partitions of `F` and `E`, let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m`, and let `1 < p < ∞`. A functional `T` on the bundle tests
-of `F` is `H^{s,p}` with respect to `A` exactly when its transpose `T ∘ P` is `H^{s - m,p}` with
-respect to `B`.
+/-- *$`H^{s,p}` elliptic regularity between bundles.* On a compact manifold, let {lean}`A` and
+{lean}`B` be square chart partitions of {lean}`F` and {lean}`E`, let $`P : \Gamma(E) \to \Gamma(F)`
+be an elliptic classical pseudodifferential operator of order {lean}`m`, and let $`1 < p < \infty`.
+A functional {lean}`T` on the bundle tests of {lean}`F` is $`H^{s,p}` with respect to {lean}`A`
+exactly when its transpose $`T \circ P` is $`H^{s - m,p}` with respect to {lean}`B`.
 
-Only σ-compactness of `M` is assumed, as for the local statement
-(`IsSectionClassicalElliptic.isLocallyMemSobolevAt_sectionPseudodifferentialDualCLM_iff`), but a
-square chart partition has finitely many compactly supported cutoffs whose squares sum to `1`, so it
-exists only when `M` is compact. -/
+Only σ-compactness of {lean}`M` is assumed, as for the local statement
+({name}`IsSectionClassicalElliptic.isLocallyMemSobolevAt_sectionPseudodifferentialDualCLM_iff`), but
+a square chart partition has finitely many compactly supported cutoffs whose squares sum to $`1`, so
+it exists only when {lean}`M` is compact. -/
 theorem memBesselPotential_sectionPseudodifferentialDualCLM_iff [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))

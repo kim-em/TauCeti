@@ -9,66 +9,79 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.ChartQuantization
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.FrameChange
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Topology.Algebra.Support.EqOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A chart quantization between vector bundles read in another chart and other frames
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E` and `F` be smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`, and let `e`, `e'` be charts of the maximal atlas
-of `M` whose sources lie in the base sets of trivializations `t`, `t₂` of `E` and `t'`, `t₂'` of
-`F` respectively. A classical symbol `a` of order `m` with values in `V →L[ℂ] W` quantizes in the
-chart `e` and the frames `t`, `t'`, localized by cutoffs `φ` and `ψ`, to an operator
-`Op_e(a) : Γ(E) → Γ(F)` (`OpenPartialHomeomorph.sectionChartQuantization`). This file computes its
-compression to the chart `e'` and the frames `t₂`, `t₂'`, by cutoffs `ρ` and `τ`,
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E` and $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres $`V` and $`W`, and let $`e`, $`e'` be charts
+of the maximal atlas of $`M` whose sources lie in the base sets of trivializations $`t`, $`t_2` of
+$`E` and $`t'`, $`t_2'` of $`F` respectively. A classical symbol $`a` of order $`m` with values in
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W` quantizes in the chart $`e` and the frames
+$`t`, $`t'`, localized by cutoffs $`\varphi` and $`\psi`, to an operator
+$`\operatorname{Op}_e(a) : \Gamma(E) \to \Gamma(F)`
+({name}`OpenPartialHomeomorph.sectionChartQuantization`). This file computes its compression to the
+chart $`e'` and the frames $`t_2`, $`t_2'`, by cutoffs $`\rho` and $`\tau`,
 
-`u ↦ ρ · t₂' (Op_e(a) (t₂⁻¹ ((τ u) ∘ e'))) ∘ e'⁻¹`,
+$`u \mapsto \rho \cdot t_2' (\operatorname{Op}_e(a) (t_2^{-1} ((\tau u) \circ e'))) \circ e'^{-1}`,
 
 with its complete symbol expansion
-(`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
-It is `Op(b)` for a symbol `b` of order `m` with
+({forward}`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
+It is $`\operatorname{Op}(b)` for a symbol $`b` of order $`m` with
 
-`b ∼ ∑ₖ H ((Φ Tₖ(a)) # G)`,
+$`b \sim \sum_k H((\Phi T_k(a)) \# G)`,
 
-where `κ = e ∘ e'⁻¹` is the transition map of the charts, `Φ = ρ · (φ ∘ κ)` and `Ψ = τ · (ψ ∘ κ)`
-are the overlap cutoffs (`OpenPartialHomeomorph.overlapCutoff`),
-`Tₖ(a) = TauCeti.kuranishiTerm κ Ψ a k` is the term of order `m - k` of the change of coordinates,
-and `H(y) = χ(y) t₂' t'⁻¹`, `G(y) = χ'(y) t t₂⁻¹` at `e'⁻¹ y` are the transitions between the frames
-(`OpenPartialHomeomorph.cutoffCoordChange`), cut off by cutoffs `χ`, `χ'` in `e'` equal to `1` on
-the supports of `Φ` and `Ψ` and supported over the chart overlap. The term `H ((Φ Tₖ(a)) # G)` is
-the frame change `TauCeti.Symbol.frameChange` of `Φ Tₖ(a)`, itself an expansion in the derivatives
-of `G` (`TauCeti.Symbol.exists_coefficient_frameChange_eq_sum`). So the full symbol of `Op_e(a)` in
-the second chart and frames is given by the complete coordinate expansion followed by the complete
-frame expansion. This is the bundle version of
-`OpenPartialHomeomorph.exists_isAsymptoticSum_complexChartCompression_chartQuantization_eq`.
+where $`\kappa = e \circ e'^{-1}` is the transition map of the charts,
+$`\Phi = \rho \cdot (\varphi \circ \kappa)` and $`\Psi = \tau \cdot (\psi \circ \kappa)` are the
+overlap cutoffs ({name}`OpenPartialHomeomorph.overlapCutoff`),
+$`T_k(a) = \operatorname{kuranishiTerm}(\kappa, \Psi, a, k)` ({name}`TauCeti.kuranishiTerm`) is the
+term of order $`m - k` of the change of coordinates, and $`H(y) = \chi(y) t_2' t'^{-1}`,
+$`G(y) = \chi'(y) t t_2^{-1}` at $`e'^{-1} y` are the transitions between the frames
+({name}`OpenPartialHomeomorph.cutoffCoordChange`), cut off by cutoffs $`\chi`, $`\chi'` in $`e'`
+equal to $`1` on the supports of $`\Phi` and $`\Psi` and supported over the chart overlap. The term
+$`H((\Phi T_k(a)) \# G)` is the frame change {name}`TauCeti.Symbol.frameChange` of $`\Phi T_k(a)`,
+itself an expansion in the derivatives of $`G`
+({name}`TauCeti.Symbol.exists_coefficient_frameChange_eq_sum`). So the full symbol of
+$`\operatorname{Op}_e(a)` in the second chart and frames is given by the complete coordinate
+expansion followed by the complete frame expansion. This is the bundle version of
+{name}`OpenPartialHomeomorph.exists_isAsymptoticSum_complexChartCompression_chartQuantization_eq`.
 
-The proof reads the input `ψ · t(s ∘ e⁻¹)` of `Op(a)`, for `s = t₂⁻¹ ((τ u) ∘ e')`, through `κ` as
-`Ψ G u`, applies the change of coordinates of symbols between open sets
-(`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`) and
-then changes the frames of the output by `H`.
+The proof reads the input $`\psi \cdot t(s \circ e^{-1})` of $`\operatorname{Op}(a)`, for
+$`s = t_2^{-1} ((\tau u) \circ e')`, through $`\kappa` as $`\Psi G u`, applies the change of
+coordinates of symbols between open sets
+({name}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`)
+and then changes the frames of the output by $`H`.
 
-The same expansion holds when the frames `t`, `t'` are only defined over `e⁻¹(supp ψ)` and
-`e⁻¹(supp φ)`, rather than over the whole source of `e`
-(`OpenPartialHomeomorph.exists_isAsymptoticSum_sectionChartQuantization_chartCutoffSection_eq`).
-There `b ∼ ∑ₖ G' (Tₖ(a) # G)` with `Tₖ(a) = χ · TauCeti.kuranishiTerm κ χ a k`, for a single smooth
-function `χ` with compact support in the chart overlap equal to `1` on the supports of `Φ` and `Ψ`,
-and the transitions `G' = Φ t₂' t'⁻¹`, `G = Ψ t t₂⁻¹` are cut off by the overlap cutoffs themselves
-(`OpenPartialHomeomorph.cutoffCoordChange` of `OpenPartialHomeomorph.overlapTestFunction`), so that
-they are smooth (`OpenPartialHomeomorph.contDiff_cutoffCoordChange_overlapTestFunction_left`,
-`OpenPartialHomeomorph.contDiff_cutoffCoordChange_overlapTestFunction_right`).
+The same expansion holds when the frames $`t`, $`t'` are only defined over
+$`e^{-1}(\operatorname{supp}(\psi))` and $`e^{-1}(\operatorname{supp}(\varphi))`, rather than over
+the whole source of $`e`
+({forward}`OpenPartialHomeomorph.exists_isAsymptoticSum_sectionChartQuantization_chartCutoffSection_eq`).
+There $`b \sim \sum_k G'(T_k(a) \# G)` with
+$`T_k(a) = \chi \cdot \operatorname{kuranishiTerm}(\kappa, \chi, a, k)`
+({name}`TauCeti.kuranishiTerm`), for a single smooth function $`\chi` with compact support in the
+chart overlap equal to $`1` on the supports of $`\Phi` and $`\Psi`, and the transitions
+$`G' = \Phi t_2' t'^{-1}`, $`G = \Psi t t_2^{-1}` are cut off by the overlap cutoffs themselves
+({name}`OpenPartialHomeomorph.cutoffCoordChange` of
+{name}`OpenPartialHomeomorph.overlapTestFunction`), so that they are smooth
+({forward}`OpenPartialHomeomorph.contDiff_cutoffCoordChange_overlapTestFunction_left`,
+{forward}`OpenPartialHomeomorph.contDiff_cutoffCoordChange_overlapTestFunction_right`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`:
+* {forward}`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`:
   the compression of a chart quantization between bundles to another chart and other frames, with
   its complete expansion.
-* `OpenPartialHomeomorph.exists_isAsymptoticSum_sectionChartQuantization_chartCutoffSection_eq`:
-  the same, for frames `t`, `t'` defined only over the supports of the cutoffs read on `M`.
+* {forward}`OpenPartialHomeomorph.exists_isAsymptoticSum_sectionChartQuantization_chartCutoffSection_eq`:
+  the same, for frames $`t`, $`t'` defined only over the supports of the cutoffs read on $`M`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 (pseudodifferential operators between sections of vector bundles).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -100,9 +113,10 @@ variable {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 include he he'
 
-/-- On the chart overlap, reading in the chart `e` and the frame `t`, with the cutoff `ψ`, the
-section `t₂⁻¹ ((τ u) ∘ e')` of `E` gives `G u` read through the transition map `κ = e ∘ e'⁻¹`, for
-the transition `G = Ψ t t₂⁻¹` cut off by the overlap cutoff `Ψ = τ · (ψ ∘ κ)`. -/
+/-- On the chart overlap, reading in the chart {lean}`e` and the frame {lean}`t`, with the cutoff
+{lean}`ψ`, the section $`t_2^{-1} ((\tau u) \circ e')` of {lean}`E` gives $`G u` read through the
+transition map $`\kappa = e \circ e'^{-1}`, for the transition $`G = \Psi t t_2^{-1}` cut off by the
+overlap cutoff $`\Psi = \tau \cdot (\psi \circ \kappa)`. -/
 private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_apply
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hψ : e.symm '' tsupport ψ ⊆ t.baseSet)
     (hE₂ : e'.source ⊆ t₂.baseSet) (τ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
@@ -123,8 +137,8 @@ private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_apply
       (R := ℂ) hxt, ← Complex.coe_smul (τ y), t₂.symm_apply_smul (R := ℂ) (hE₂ hx), map_smul,
     Complex.coe_smul, smul_smul, mul_comm]
 
-/-- Off the target of the transition map `e ∘ e'⁻¹`, the reading in `e` and `t` of the section
-`t₂⁻¹ ((τ u) ∘ e')` vanishes: either `ψ` or the section does. -/
+/-- Off the target of the transition map $`e \circ e'^{-1}`, the reading in {lean}`e` and {lean}`t`
+of the section $`t_2^{-1} ((\tau u) \circ e')` vanishes: either {lean}`ψ` or the section does. -/
 private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_eq_zero_of_baseSet
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hψ : e.symm '' tsupport ψ ⊆ t.baseSet)
     (hE₂ : e'.source ⊆ t₂.baseSet) (τ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
@@ -136,10 +150,12 @@ private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_eq_zero_of_b
       smul_zero]
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hz' (ψ.tsupport_subset h), zero_smul]
 
-/-- The compression to the chart `e'` and frames `t₂`, `t₂'` of a chart quantization `Op_e(a)` in
-frames `t`, `t'` is `G' · (Op(a) v) ∘ κ`, where `κ = e ∘ e'⁻¹`, `G' = Φ t₂' t'⁻¹` is the transition
-cut off by the overlap cutoff `Φ = ρ · (φ ∘ κ)`, and `v` is the reading of the input section in `e`
-and `t`. -/
+/-- The compression to the chart {lean}`e'` and frames $`t_2`, {lean}`t₂'` of a chart quantization
+$`\operatorname{Op}_e(a)` in frames {lean}`t`, {lean}`t'` is
+$`G' \cdot (\operatorname{Op}(a) v) \circ \kappa`, where $`\kappa = e \circ e'^{-1}`,
+$`G' = \Phi t_2' t'^{-1}` is the transition cut off by the overlap cutoff
+$`\Phi = \rho \cdot (\varphi \circ \kappa)`, and $`v` is the reading of the input section in
+{lean}`e` and {lean}`t`. -/
 private theorem apply_sectionChartQuantization_eq_cutoffCoordChange
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t'.baseSet)
     (hψ : e.symm '' tsupport ψ ⊆ t.baseSet) (a : ClassicalSymbol n V W m)
@@ -170,8 +186,10 @@ private theorem apply_sectionChartQuantization_eq_cutoffCoordChange
       (R := ℂ) (hF₂ hx), ← t'.symmL_apply (R := ℂ) hxt, ← Complex.coe_smul (φ _), map_smul,
     map_smul, Complex.coe_smul, smul_smul]
 
-/-- The transition `Φ t₂ t⁻¹` from a frame `t` over `e⁻¹(supp φ)` to a frame `t₂` over the source
-of `e'`, read in `e'` and cut off by the overlap cutoff `Φ = ρ · (φ ∘ e ∘ e'⁻¹)`, is smooth. -/
+/-- The transition $`\Phi t_2 t^{-1}` from a frame {lean}`t` over
+$`e^{-1}(\operatorname{supp}(\varphi))` to a frame {lean}`t₂` over the source of {lean}`e'`, read in
+{lean}`e'` and cut off by the overlap cutoff $`\Phi = \rho \cdot (\varphi \circ e \circ e'^{-1})`,
+is smooth. -/
 theorem contDiff_cutoffCoordChange_overlapTestFunction_left
     {φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t.baseSet)
     (hE₂ : e'.source ⊆ t₂.baseSet) (ρ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
@@ -180,9 +198,9 @@ theorem contDiff_cutoffCoordChange_overlapTestFunction_left
     ((symm_image_tsupport_overlapTestFunction_subset he he' ρ φ).trans hφ)
     ((e'.symm_image_tsupport_subset_source _).trans hE₂)
 
-/-- The transition `Ψ t t₂⁻¹` from a frame `t₂` over the source of `e'` to a frame `t` over
-`e⁻¹(supp ψ)`, read in `e'` and cut off by the overlap cutoff `Ψ = τ · (ψ ∘ e ∘ e'⁻¹)`, is
-smooth. -/
+/-- The transition $`\Psi t t_2^{-1}` from a frame {lean}`t₂` over the source of {lean}`e'` to a
+frame {lean}`t` over $`e^{-1}(\operatorname{supp}(\psi))`, read in {lean}`e'` and cut off by the
+overlap cutoff $`\Psi = \tau \cdot (\psi \circ e \circ e'^{-1})`, is smooth. -/
 theorem contDiff_cutoffCoordChange_overlapTestFunction_right
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hψ : e.symm '' tsupport ψ ⊆ t.baseSet)
     (hE₂ : e'.source ⊆ t₂.baseSet) (τ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
@@ -190,22 +208,29 @@ theorem contDiff_cutoffCoordChange_overlapTestFunction_right
   e'.contDiff_cutoffCoordChange he' ((e'.symm_image_tsupport_subset_source _).trans hE₂)
     ((symm_image_tsupport_overlapTestFunction_subset he he' τ ψ).trans hψ)
 
-/-- **The complete expansion of a chart quantization between bundles in another chart and other
-frames.** Let `Op_e(a)` be the quantization of a classical symbol `a` of order `m` in the chart `e`
-and frames `t` of `E` and `t'` of `F`, localized by `φ` and `ψ`, and let `e'` be a chart whose
-source lies in the base sets of frames `t₂` of `E` and `t₂'` of `F`. For cutoffs `ρ`, `τ` in `e'`,
-the compression `u ↦ ρ · t₂' (Op_e(a) (t₂⁻¹ ((τ u) ∘ e'))) ∘ e'⁻¹` of `Op_e(a)` is `Op(b)` for a
-symbol `b` of order `m` with
+/-- *The complete expansion of a chart quantization between bundles in another chart and other
+frames.* Let $`\operatorname{Op}_e(a)` be the quantization of a classical symbol {lean}`a` of order
+{lean}`m` in the chart {lean}`e` and frames {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`,
+localized by {lean}`φ` and {lean}`ψ`, and let {lean}`e'` be a chart whose source lies in the base
+sets of frames {lean}`t₂` of {lean}`E` and {lean}`t₂'` of {lean}`F`. For cutoffs {lean}`ρ`,
+{lean}`τ` in {lean}`e'`, the compression
+$`u \mapsto \rho \cdot t_2' (\operatorname{Op}_e(a) (t_2^{-1} ((\tau u) \circ e'))) \circ e'^{-1}`
+of $`\operatorname{Op}_e(a)` is $`\operatorname{Op}(b)` for a symbol $`b` of order {lean}`m` with
 
-`b ∼ ∑ₖ G' (Tₖ(a) # G)` (`TauCeti.Symbol.IsAsymptoticSum`, `TauCeti.Symbol.frameChange`).
+$`b \sim \sum_k G'(T_k(a) \# G)` ({name}`TauCeti.Symbol.IsAsymptoticSum`,
+{name}`TauCeti.Symbol.frameChange`).
 
-Here `κ = e ∘ e'⁻¹` is the transition map, `χ` is any smooth function with compact support in the
-chart overlap equal to `1` on the supports of the overlap cutoffs `Φ = ρ · (φ ∘ κ)` and
-`Ψ = τ · (ψ ∘ κ)` (`OpenPartialHomeomorph.overlapCutoff`),
-`Tₖ(a) = χ · TauCeti.kuranishiTerm κ χ a k` is the term of order `m - k` of the change of
-coordinates of `a`, and `G' = Φ t₂' t'⁻¹` and `G = Ψ t t₂⁻¹` are the transitions between the
-frames, read in `e'` and cut off by `Φ` and `Ψ` (`OpenPartialHomeomorph.cutoffCoordChange` of
-`OpenPartialHomeomorph.overlapTestFunction`). This determines `b` modulo smoothing symbols. -/
+Here $`\kappa = e \circ e'^{-1}` is the transition map, {lean}`χ` is any smooth function with
+compact support in the chart overlap equal to $`1` on the supports of the overlap cutoffs
+$`\Phi = \rho \cdot (\varphi \circ \kappa)` and $`\Psi = \tau \cdot (\psi \circ \kappa)`
+({name}`OpenPartialHomeomorph.overlapCutoff`),
+$`T_k(a) = \chi \cdot \operatorname{kuranishiTerm}(\kappa, \chi, a, k)`
+({name}`TauCeti.kuranishiTerm`) is the term of order $`m - k` of the change of coordinates of
+{lean}`a`, and $`G' = \Phi t_2' t'^{-1}` and $`G = \Psi t t_2^{-1}` are the transitions between the
+frames, read in {lean}`e'` and cut off by $`\Phi` and $`\Psi`
+({name}`OpenPartialHomeomorph.cutoffCoordChange` of
+{name}`OpenPartialHomeomorph.overlapTestFunction`). This determines $`b` modulo smoothing symbols.
+-/
 theorem exists_isAsymptoticSum_sectionChartQuantization_chartCutoffSection_eq
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t'.baseSet)
     (hψ : e.symm '' tsupport ψ ⊆ t.baseSet) (a : ClassicalSymbol n V W m)
@@ -271,10 +296,12 @@ variable (hE : e.source ⊆ t.baseSet) (hF : e.source ⊆ t'.baseSet)
 
 include hE hE₂
 
-/-- The reading `ψ · t(s ∘ e⁻¹)` in the chart `e` and the frame `t` of the section
-`s = t₂⁻¹ ((τ u) ∘ e')` is, through the transition map `κ = e ∘ e'⁻¹`, the function `Ψ G u`, where
-`Ψ = τ · (ψ ∘ κ)` is the overlap cutoff and `G(y) = χ'(y) t t₂⁻¹` the cut-off transition between
-the frames, for a cutoff `χ'` equal to `1` on the support of `Ψ`. -/
+/-- The reading $`\psi \cdot t(s \circ e^{-1})` in the chart {lean}`e` and the frame {lean}`t` of
+the section $`s = t_2^{-1} ((\tau u) \circ e')` is, through the transition map
+$`\kappa = e \circ e'^{-1}`, the function $`\Psi G u`, where
+$`\Psi = \tau \cdot (\psi \circ \kappa)` is the overlap cutoff and $`G(y) = \chi'(y) t t_2^{-1}` the
+cut-off transition between the frames, for a cutoff {lean}`χ'` equal to $`1` on the support of
+$`\Psi`. -/
 private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_apply_trans
     (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {τ χ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
     (hχ'τ : ∀ y ∈ tsupport (overlapCutoff he he' τ ψ), χ' y = 1) (u : 𝓢(CoordinateSpace n, V))
@@ -299,9 +326,9 @@ private theorem sectionCutoffPushforwardSchwartz_chartCutoffSection_apply_trans
 
 omit hE₂ in
 include hF hF₂ in
-/-- The cut-off transition `H(y) = χ(y) t₂' t'⁻¹` changes the frame of the output of the chart
-quantization in `e`, read through `κ = e ∘ e'⁻¹` and cut off by the overlap cutoff
-`Φ = ρ · (φ ∘ κ)`, from `t'` to `t₂'`. -/
+/-- The cut-off transition $`H(y) = \chi(y) t_2' t'^{-1}` changes the frame of the output of the
+chart quantization in {lean}`e`, read through $`\kappa = e \circ e'^{-1}` and cut off by the overlap
+cutoff $`\Phi = \rho \cdot (\varphi \circ \kappa)`, from {lean}`t'` to {lean}`t₂'`. -/
 private theorem cutoffCoordChange_smul_quantizeSchwartzValue_eq
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n V W m)
     {ρ χ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
@@ -334,24 +361,29 @@ private theorem cutoffCoordChange_smul_quantizeSchwartzValue_eq
   rw [hχ, one_smul]
   simp only [mul_smul, ← Complex.coe_smul, map_smul]
 
-/-- **A chart quantization between bundles read in another chart and other frames.** Let
-`Op_e(a)` be the quantization of a classical symbol `a` of order `m` in the chart `e` and the
-frames `t`, `t'`, localized by `φ` and `ψ`. Its compression
+/-- *A chart quantization between bundles read in another chart and other frames.* Let
+$`\operatorname{Op}_e(a)` be the quantization of a classical symbol {lean}`a` of order {lean}`m` in
+the chart {lean}`e` and the frames {lean}`t`, {lean}`t'`, localized by {lean}`φ` and {lean}`ψ`. Its
+compression
 
-`u ↦ ρ · t₂' (Op_e(a) (t₂⁻¹ ((τ u) ∘ e'))) ∘ e'⁻¹`
+$`u \mapsto \rho \cdot t_2' (\operatorname{Op}_e(a) (t_2^{-1} ((\tau u) \circ e'))) \circ e'^{-1}`
 
-to the chart `e'` and the frames `t₂`, `t₂'`, by cutoffs `ρ` and `τ`, is `Op(b)` for a symbol `b`
-of order `m` with
+to the chart {lean}`e'` and the frames {lean}`t₂`, {lean}`t₂'`, by cutoffs {lean}`ρ` and {lean}`τ`,
+is $`\operatorname{Op}(b)` for a symbol $`b` of order {lean}`m` with
 
-`b ∼ ∑ₖ H ((Φ Tₖ(a)) # G)` (`TauCeti.Symbol.IsAsymptoticSum`),
+$`b \sim \sum_k H((\Phi T_k(a)) \# G)` ({name}`TauCeti.Symbol.IsAsymptoticSum`),
 
-where `κ = e ∘ e'⁻¹` is the transition map, `Φ = ρ · (φ ∘ κ)` and `Ψ = τ · (ψ ∘ κ)` are the overlap
-cutoffs (`OpenPartialHomeomorph.overlapCutoff`), `Tₖ(a) = TauCeti.kuranishiTerm κ Ψ a k` is the
-term of order `m - k` of the change of coordinates, and `H((Φ Tₖ(a)) # G)` is its frame change
-(`TauCeti.Symbol.frameChange`) by the cut-off transitions `H(y) = χ(y) t₂' t'⁻¹` and
-`G(y) = χ'(y) t t₂⁻¹` at `e'⁻¹ y` (`OpenPartialHomeomorph.cutoffCoordChange`). The cutoffs `χ`,
-`χ'` in `e'` are any with `e'⁻¹(supp χ)`, `e'⁻¹(supp χ')` in the source of `e` and equal to `1` on
-the supports of `Φ` and `Ψ`. This determines `b` modulo smoothing symbols. -/
+where $`\kappa = e \circ e'^{-1}` is the transition map, $`\Phi = \rho \cdot (\varphi \circ \kappa)`
+and $`\Psi = \tau \cdot (\psi \circ \kappa)` are the overlap cutoffs
+({name}`OpenPartialHomeomorph.overlapCutoff`),
+$`T_k(a) = \operatorname{kuranishiTerm}(\kappa, \Psi, a, k)` ({name}`TauCeti.kuranishiTerm`) is the
+term of order $`m - k` of the change of coordinates, and $`H((\Phi T_k(a)) \# G)` is its frame
+change ({name}`TauCeti.Symbol.frameChange`) by the cut-off transitions
+$`H(y) = \chi(y) t_2' t'^{-1}` and $`G(y) = \chi'(y) t t_2^{-1}` at $`e'^{-1} y`
+({name}`OpenPartialHomeomorph.cutoffCoordChange`). The cutoffs {lean}`χ`, {lean}`χ'` in {lean}`e'`
+are any with $`e'^{-1}(\operatorname{supp}(\chi))`, $`e'^{-1}(\operatorname{supp}(\chi'))` in the
+source of {lean}`e` and equal to $`1` on the supports of $`\Phi` and $`\Psi`. This determines $`b`
+modulo smoothing symbols. -/
 theorem exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (a : ClassicalSymbol n V W m)
     (ρ τ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) {χ χ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}

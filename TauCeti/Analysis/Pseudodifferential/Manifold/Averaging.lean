@@ -9,26 +9,31 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Basic
 public import TauCeti.Geometry.Diffeomorphism.PushforwardOperator
 public import TauCeti.RepresentationTheory.Invariants
 import TauCeti.Analysis.Pseudodifferential.Manifold.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging pseudodifferential operators over a finite group of diffeomorphisms
 
-The diffeomorphism group of a manifold `M` acts on the complex-linear operators on `C^n(M, ℂ)` by
-pushforward, `Φ_* P : u ↦ P (u ∘ Φ) ∘ Φ⁻¹` (`Diffeomorph.pushforwardOperatorRepresentation`). For a
-homomorphism `ρ : G →* (M ≃ₘ M)` from a finite group, Mathlib's `Representation.averageMap` of the
-composite representation is the **average**
+The diffeomorphism group of a manifold $`M` acts on the complex-linear operators on
+$`C^n(M, \mathbb{C})` by pushforward, $`\Phi_* P : u \mapsto P(u \circ \Phi) \circ \Phi^{-1}`
+({name}`Diffeomorph.pushforwardOperatorRepresentation`). For a monoid homomorphism $`\rho` from a
+finite group $`G` to the group of diffeomorphisms of $`M`, Mathlib's
+{name}`Representation.averageMap` of the composite representation is the *average*
 
-`avg(P) = |G|⁻¹ ∑_g (ρ g)_* P`
+$`\operatorname{avg}(P) = |G|^{-1} \sum_g (\rho(g))_* P`
 
-(`Representation.averageMap_apply`), invariant and equivariant under `G`
-(`Diffeomorph.pushforwardOperator_averageMap`, `Diffeomorph.averageMap_compRightComplexAlgEquiv`).
+({name}`Representation.averageMap_apply`), invariant and equivariant under $`G`
+({name}`Diffeomorph.pushforwardOperator_averageMap`,
+{name}`Diffeomorph.averageMap_compRightComplexAlgEquiv`).
 
-On a manifold modelled on `ℝⁿ` the average of a classical pseudodifferential operator of order `m`
-(`TauCeti.classicalPseudodifferentialOperators`) is again one, since each `(ρ g)_* P` is
-(`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`). Its principal symbol is
-the average of the principal symbol over the cotangent action of `G`,
+On a manifold modelled on $`\mathbb{R}^n` the average of a classical pseudodifferential operator of
+order $`m` ({name}`TauCeti.classicalPseudodifferentialOperators`) is again one, since each
+$`(\rho(g))_* P` is ({name}`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`).
+Its principal symbol is the average of the principal symbol over the cotangent action of $`G`,
 
-`σ_m(avg P)(x, ξ) = |G|⁻¹ ∑_g σ_m(P)(g⁻¹ x, ξ ∘ dg_{g⁻¹ x})`,
+$`\sigma_m(\operatorname{avg}(P))(x, \xi) = |G|^{-1} \sum_g \sigma_m(P)(g^{-1} x, \xi \circ dg_{g^{-1} x})`,
 
 so averaging keeps an invariant principal symbol, and keeps a principal symbol with positive real
 part at nonzero covectors. In the second case the average is elliptic: averaging turns an
@@ -36,19 +41,20 @@ operator with positive principal symbol into an equivariant elliptic operator of
 
 ## Main results
 
-* `TauCeti.averageMap_mem_classicalPseudodifferentialOperators`: averaging preserves the classical
-  pseudodifferential operators of order `m`.
-* `TauCeti.classicalPrincipalSymbol_averageMap`: the principal symbol of the average.
-* `TauCeti.classicalPrincipalSymbol_averageMap_of_forall_eq`: averaging fixes an invariant
+* {forward}`TauCeti.averageMap_mem_classicalPseudodifferentialOperators`: averaging preserves the
+  classical pseudodifferential operators of order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_averageMap`: the principal symbol of the average.
+* {forward}`TauCeti.classicalPrincipalSymbol_averageMap_of_forall_eq`: averaging fixes an invariant
   principal symbol.
-* `TauCeti.re_classicalPrincipalSymbol_averageMap_pos`, `TauCeti.isClassicalElliptic_averageMap`:
-  averaging preserves principal symbols with positive real part, and its result is then elliptic.
+* {forward}`TauCeti.re_classicalPrincipalSymbol_averageMap_pos`,
+  {forward}`TauCeti.isClassicalElliptic_averageMap`: averaging preserves principal symbols with
+  positive real part, and its result is then elliptic.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 (invariance of the classical operators and their principal symbols under
   diffeomorphisms).
 -/
@@ -70,9 +76,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Averaging preserves the order.** The average `|G|⁻¹ ∑_g (ρ g)_* P` of a classical
-pseudodifferential operator `P` of order `m` over a finite group `G` of diffeomorphisms of `M` is
-a classical pseudodifferential operator of order `m`. -/
+/-- *Averaging preserves the order.* The average $`|G|^{-1} \sum_g (\rho(g))_* P` of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` over a finite group {lean}`G` of
+diffeomorphisms of {lean}`M` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem averageMap_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) :
     Representation.averageMap
@@ -82,12 +88,13 @@ theorem averageMap_mem_classicalPseudodifferentialOperators
   exact Submodule.smul_mem _ _ <| Submodule.sum_mem _ fun g _ ↦ by
     simpa using pushforwardOperator_mem_classicalPseudodifferentialOperators (ρ g) hP
 
-/-- **The principal symbol of the average.** The principal symbol of the average
-`|G|⁻¹ ∑_g (ρ g)_* P` of a classical pseudodifferential operator `P` of order `m` over a finite
-group `G` of diffeomorphisms is the average of the principal symbol of `P` over the action of `G`
-on the cotangent bundle:
+/-- *The principal symbol of the average.* The principal symbol of the average
+$`|G|^{-1} \sum_g (\rho(g))_* P` of a classical pseudodifferential operator {lean}`P` of order
+{lean}`m` over a finite group {lean}`G` of diffeomorphisms is the average of the principal symbol of
+{lean}`P` over the action of {lean}`G` on the cotangent bundle:
 
-`σ_m(avg P)(x, ξ) = |G|⁻¹ ∑_g σ_m(P)(g⁻¹ x, ξ ∘ dg_{g⁻¹ x})`. -/
+$`\sigma_m(\operatorname{avg}(P))(x, \xi) = |G|^{-1} \sum_g \sigma_m(P)(g^{-1} x, \xi \circ dg_{g^{-1} x})`.
+-/
 theorem classicalPrincipalSymbol_averageMap (hP : P ∈ classicalPseudodifferentialOperators m)
     (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m
@@ -105,10 +112,11 @@ theorem classicalPrincipalSymbol_averageMap (hP : P ∈ classicalPseudodifferent
     classicalPrincipalSymbol_sum _ fun g _ ↦ hmem g]
   simp only [classicalPrincipalSymbol_pushforwardOperator_apply]
 
-/-- **Averaging fixes invariant principal symbols.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` is invariant under the cotangent action of a finite
-group `G` of diffeomorphisms, `σ_m(P)(g y, ξ) = σ_m(P)(y, ξ ∘ dg_y)`, then the average
-`|G|⁻¹ ∑_g (ρ g)_* P` has the same principal symbol as `P`. -/
+/-- *Averaging fixes invariant principal symbols.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` is invariant under the cotangent action of
+a finite group {lean}`G` of diffeomorphisms,
+$`\sigma_m(P)(g y, \xi) = \sigma_m(P)(y, \xi \circ dg_y)`, then the average
+$`|G|^{-1} \sum_g (\rho(g))_* P` has the same principal symbol as {lean}`P`. -/
 theorem classicalPrincipalSymbol_averageMap_of_forall_eq
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hσ : ∀ (g : G) (y : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) (ρ g y) →L[ℝ] ℝ),
@@ -130,10 +138,10 @@ theorem classicalPrincipalSymbol_averageMap_of_forall_eq
   rw [classicalPrincipalSymbol_averageMap ρ hP, Finset.sum_congr rfl fun g _ ↦ h g]
   simp
 
-/-- **Averaging preserves positive principal symbols.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` has positive real part at every nonzero covector, so
-does the principal symbol of its average `|G|⁻¹ ∑_g (ρ g)_* P` over a finite group `G` of
-diffeomorphisms. -/
+/-- *Averaging preserves positive principal symbols.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has positive real part at every nonzero
+covector, so does the principal symbol of its average $`|G|^{-1} \sum_g (\rho(g))_* P` over a finite
+group {lean}`G` of diffeomorphisms. -/
 theorem re_classicalPrincipalSymbol_averageMap_pos
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hpos : ∀ (y : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ξ ≠ 0 →
@@ -152,9 +160,10 @@ theorem re_classicalPrincipalSymbol_averageMap_pos
     Complex.div_natCast_re, Complex.re_sum]
   exact div_pos hsum (by positivity)
 
-/-- **Averaging preserves positive ellipticity.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` has positive real part at every nonzero covector,
-then the average `|G|⁻¹ ∑_g (ρ g)_* P` over a finite group `G` of diffeomorphisms is elliptic. -/
+/-- *Averaging preserves positive ellipticity.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has positive real part at every nonzero
+covector, then the average $`|G|^{-1} \sum_g (\rho(g))_* P` over a finite group {lean}`G` of
+diffeomorphisms is elliptic. -/
 theorem isClassicalElliptic_averageMap (hP : P ∈ classicalPseudodifferentialOperators m)
     (hpos : ∀ (y : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ξ ≠ 0 →
       0 < (classicalPrincipalSymbol m P y ξ).re) :

@@ -9,71 +9,80 @@ public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Calculus
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Topology
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the symbol classes on an open set of positions
 
-For an open set `U ⊆ ℝⁿ`, a compact set `K ⊆ U` of positions and words `α`, `β` of coordinate
-indices, the seminorm `TauCeti.LocalSymbol.seminorm K hK α β a` of a symbol `a` of order `m` on
-`U × ℝⁿ` (`TauCeti.LocalSymbol`) is the best constant `C` in the estimate
+For an open set $`U \subseteq \mathbb{R}^n`, a compact set $`K \subseteq U` of positions and words
+$`\alpha`, $`\beta` of coordinate indices, the seminorm
+$`\operatorname{seminorm}(K, hK, \alpha, \beta, a)` of a symbol $`a` of order $`m` on
+$`U \times \mathbb{R}^n` ({name}`TauCeti.LocalSymbol`) is the best constant $`C` in the estimate
 
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for `x ∈ K` and all `ξ`,
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` for
+$`x \in K` and all $`\xi`,
 
-which the definition of `TauCeti.LocalSymbol` asserts to be finite. Only compact sets inside `U`
-are allowed: near the boundary of `U` a local symbol need not be bounded, as `1 / x₁` on the
-half-space `x₁ > 0` shows. These seminorms make `TauCeti.LocalSymbol U V W m` a Hausdorff locally
-convex topological vector space over `ℂ`. Convergence in this topology is convergence of all
-mixed derivatives, uniformly for positions in compact subsets of `U` after division by the weight
-`⟨ξ⟩^(m - |β|)`. These are the symbol topologies of the full symbols of pseudodifferential
-operators read in a chart, in which continuity of a parameter family of local symbols is
-expressed.
+which the definition of {name}`TauCeti.LocalSymbol` asserts to be finite. Only compact sets inside
+$`U` are allowed: near the boundary of $`U` a local symbol need not be bounded, as $`1 / x_1` on the
+half-space $`x_1 > 0` shows. These seminorms make {name}`TauCeti.LocalSymbol` $`U` $`V` $`W` $`m` a
+Hausdorff locally convex topological vector space over $`\mathbb{C}`. Convergence in this topology
+is convergence of all mixed derivatives, uniformly for positions in compact subsets of $`U` after
+division by the weight $`\langle\xi\rangle^{m - |\beta|}`. These are the symbol topologies of the
+full symbols of pseudodifferential operators read in a chart, in which continuity of a parameter
+family of local symbols is expressed.
 
-The topology is compatible with the comparison maps of `TauCeti.LocalSymbol`:
+The topology is compatible with the comparison maps of {name}`TauCeti.LocalSymbol`:
 
-* `TauCeti.LocalSymbol.seminorm_restrict` and `TauCeti.Symbol.seminorm_restrict`: restriction to
-  a smaller open set, and restriction of a symbol on `ℝⁿ`, preserve the seminorms of the compact
-  sets inside the smaller domain, so these restrictions are continuous
-  (`TauCeti.LocalSymbol.restrictCLM`, `TauCeti.Symbol.restrictCLM`);
-* `TauCeti.Symbol.restrictTopCLE`: over all of `ℝⁿ` the local symbols are the symbols on
-  `ℝⁿ × ℝⁿ` with their topology (`TauCeti.Symbol.seminorm_restrictTopEquiv`);
-* `TauCeti.LocalSymbol.exists_seminorm_extend_le`: the seminorms of the cut-off extension
-  `ψ(x) a(x, ξ)` on a compact set `K` are controlled by seminorms of `a` on a compact subset of
-  `U` containing `K ∩ tsupport ψ`, so extension by a cutoff is continuous
-  (`TauCeti.LocalSymbol.extendCLM`); it does not change the seminorms on a compact set near which
-  `ψ = 1` (`TauCeti.LocalSymbol.seminorm_extend_of_eventuallyEq_one`);
-* `TauCeti.LocalSymbol.inclusionCLM`: the order inclusions are continuous.
+* {forward}`TauCeti.LocalSymbol.seminorm_restrict` and {forward}`TauCeti.Symbol.seminorm_restrict`:
+  restriction to a smaller open set, and restriction of a symbol on $`\mathbb{R}^n`, preserve the
+  seminorms of the compact sets inside the smaller domain, so these restrictions are continuous
+  ({forward}`TauCeti.LocalSymbol.restrictCLM`, {forward}`TauCeti.Symbol.restrictCLM`);
+* {forward}`TauCeti.Symbol.restrictTopCLE`: over all of $`\mathbb{R}^n` the local symbols are the
+  symbols on $`\mathbb{R}^n \times \mathbb{R}^n` with their topology
+  ({forward}`TauCeti.Symbol.seminorm_restrictTopEquiv`);
+* {forward}`TauCeti.LocalSymbol.exists_seminorm_extend_le`: the seminorms of the cut-off extension
+  $`\psi(x) a(x, \xi)` on a compact set $`K` are controlled by seminorms of $`a` on a compact subset
+  of $`U` containing $`K \cap \operatorname{tsupport}(\psi)`, so extension by a cutoff is continuous
+  ({forward}`TauCeti.LocalSymbol.extendCLM`); it does not change the seminorms on a compact set near
+  which $`\psi = 1` ({forward}`TauCeti.LocalSymbol.seminorm_extend_of_eventuallyEq_one`);
+* {forward}`TauCeti.LocalSymbol.inclusionCLM`: the order inclusions are continuous.
 
 Consequently a family of local symbols is continuous exactly when its cut-off extensions by all
-compactly supported cutoffs are continuous families of symbols on `ℝⁿ`
-(`TauCeti.LocalSymbol.continuous_iff_forall_continuous_extend`). This reduces continuity questions
-for local symbols, for instance for parameter families or after a change of chart, to the global
-symbol class `TauCeti.Symbol n V W m`.
+compactly supported cutoffs are continuous families of symbols on $`\mathbb{R}^n`
+({forward}`TauCeti.LocalSymbol.continuous_iff_forall_continuous_extend`). This reduces continuity
+questions for local symbols, for instance for parameter families or after a change of chart, to the
+global symbol class {name}`TauCeti.Symbol` $`n` $`V` $`W` $`m`.
 
-Every mixed derivative at a point of `U` is a continuous linear function of the local symbol
-(`TauCeti.LocalSymbol.mixedDerivCLM`, `TauCeti.LocalSymbol.continuous_mixedDeriv`).
+Every mixed derivative at a point of $`U` is a continuous linear function of the local symbol
+({forward}`TauCeti.LocalSymbol.mixedDerivCLM`,
+{forward}`TauCeti.LocalSymbol.continuous_mixedDeriv`).
 
 The operations of the local symbol calculus
-(`TauCeti.Analysis.Pseudodifferential.LocalSymbol.Calculus`) are continuous for these topologies,
-as their counterparts on `ℝⁿ` are:
+({module}`TauCeti.Analysis.Pseudodifferential.LocalSymbol.Calculus`) are continuous for these
+topologies, as their counterparts on $`\mathbb{R}^n` are:
 
-* the frequency and position derivatives `∂_{ξ_j}` and `∂_{x_j}` are continuous linear maps
-  (`TauCeti.LocalSymbol.frequencyDerivCLM`, `TauCeti.LocalSymbol.spatialDerivCLM`);
-* the pointwise composition `(b, a) ↦ b ∘ a` is jointly continuous
-  (`TauCeti.LocalSymbol.continuous_comp`), so the composition of two continuous parameter
-  families of local symbols is continuous (`Continuous.localSymbol_comp`); with one factor fixed it
-  is a continuous linear map (`TauCeti.LocalSymbol.compLeftCLM`,
-  `TauCeti.LocalSymbol.compRightCLM`).
+* the frequency and position derivatives $`\partial_{\xi_j}` and $`\partial_{x_j}` are continuous
+  linear maps ({forward}`TauCeti.LocalSymbol.frequencyDerivCLM`,
+  {forward}`TauCeti.LocalSymbol.spatialDerivCLM`);
+* the pointwise composition $`(b, a) \mapsto b \circ a` is jointly continuous
+  ({forward}`TauCeti.LocalSymbol.continuous_comp`), so the composition of two continuous parameter
+  families of local symbols is continuous ({forward}`Continuous.localSymbol_comp`); with one factor
+  fixed it is a continuous linear map ({forward}`TauCeti.LocalSymbol.compLeftCLM`,
+  {forward}`TauCeti.LocalSymbol.compRightCLM`).
 
-Each is reduced to the corresponding statement for `TauCeti.Symbol` through the cut-off extensions:
-`ψ ∂_{ξ_j} a` is `∂_{ξ_j} (ψ a)`, `ψ ∂_{x_j} a` is `∂_{x_j} (ψ a) - (∂_j ψ) a` by the Leibniz rule,
-and `ψ (b ∘ a)` is `(ψ' b) ∘ (ψ a)` for a cutoff `ψ'` equal to `1` on the support of `ψ`.
+Each is reduced to the corresponding statement for {name}`TauCeti.Symbol` through the cut-off
+extensions: $`\psi \partial_{\xi_j} a` is $`\partial_{\xi_j} (\psi a)`, $`\psi \partial_{x_j} a` is
+$`\partial_{x_j} (\psi a) - (\partial_j \psi) a` by the Leibniz rule, and $`\psi (b \circ a)` is
+$`(\psi' b) \circ (\psi a)` for a cutoff $`\psi'` equal to $`1` on the support of $`\psi`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Definition 7.8.1:
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Definition 7.8.1:
   symbol classes on an open set with constants depending on a compact set of positions, whose
   best constants are the seminorms used here.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -95,27 +104,30 @@ variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
 
 section Seminorm
 
-/-- A cutoff equal to `1` near the compact set `K ⊆ U`, with compact support inside `U`. -/
+/-- A cutoff equal to $`1` near the compact set $`K \subseteq U`, with compact support inside
+{lean}`U`. -/
 private theorem exists_cutoff {K : Compacts (CoordinateSpace n)}
     (hK : (K : Set (CoordinateSpace n)) ⊆ U) :
     ∃ ψ : CoordinateSpace n → ℝ, ContDiff ℝ ∞ ψ ∧ tsupport ψ ⊆ U ∧ ∀ x ∈ K, ψ =ᶠ[𝓝 x] 1 :=
   let ⟨ψ, hψ, _, hψ1, _, hψU⟩ := K.isCompact.exists_contDiff_cutoff_eventuallyEq_one U.isOpen hK
   ⟨ψ, hψ, hψU, hψ1⟩
 
-/-- The seminorm `p_{K,α,β}` on the symbols of order `m` on `U`, for a compact set `K ⊆ U`: the
-best constant `C` in the estimate `‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for all positions
-`x ∈ K` and all frequencies `ξ`, where `⟨ξ⟩^t = (1 + ‖ξ‖²)^(t/2)` (`le_seminorm`,
-`seminorm_le_bound`). It is the corresponding seminorm of the cut-off extension of `a` by a cutoff
-equal to `1` near `K`, which does not depend on the cutoff
-(`seminorm_extend_of_eventuallyEq_one`). -/
+/-- The seminorm $`p_{K,\alpha,\beta}` on the symbols of order {lean}`m` on {lean}`U`, for a compact
+set $`K \subseteq U`: the best constant $`C` in the estimate
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` for all
+positions $`x \in K` and all frequencies $`\xi`, where
+$`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t/2}` ({forward}`le_seminorm`,
+{forward}`seminorm_le_bound`). It is the corresponding seminorm of the cut-off extension of $`a` by
+a cutoff equal to $`1` near {lean}`K`, which does not depend on the cutoff
+({forward}`seminorm_extend_of_eventuallyEq_one`). -/
 protected def seminorm (K : Compacts (CoordinateSpace n))
     (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fin n)) :
     Seminorm ℂ (LocalSymbol U V W m) :=
   (Symbol.seminorm K α β).comp
     (extend _ (exists_cutoff hK).choose_spec.1 (exists_cutoff hK).choose_spec.2.1)
 
-/-- On `K`, the mixed derivatives of `a` are those of the cut-off extension defining
-`LocalSymbol.seminorm`. -/
+/-- On {lean}`K`, the mixed derivatives of {lean}`a` are those of the cut-off extension defining
+{name}`LocalSymbol.seminorm`. -/
 private theorem mixedDeriv_extend_cutoff {K : Compacts (CoordinateSpace n)}
     (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fin n)) (a : LocalSymbol U V W m)
     {x : CoordinateSpace n} (hx : x ∈ K) (ξ : CoordinateSpace n) :
@@ -125,7 +137,9 @@ private theorem mixedDeriv_extend_cutoff {K : Compacts (CoordinateSpace n)}
 
 variable {K L : Compacts (CoordinateSpace n)}
 
-/-- The seminorm `p_{K,α,β}(a)` bounds `‖∂_x^α ∂_ξ^β a(x, ξ)‖ / ⟨ξ⟩^(m - |β|)` for `x ∈ K`. -/
+/-- The seminorm $`p_{K,\alpha,\beta}(a)` bounds
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| / \langle\xi\rangle^{m - |\beta|}` for
+$`x \in K`. -/
 theorem le_seminorm (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fin n))
     (a : LocalSymbol U V W m) {x : CoordinateSpace n} (hx : x ∈ K) (ξ : CoordinateSpace n) :
     ‖mixedDeriv α β a.coefficient x ξ‖ ≤
@@ -133,7 +147,8 @@ theorem le_seminorm (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fi
   rw [← mixedDeriv_extend_cutoff hK α β a hx ξ]
   exact Symbol.le_seminorm K α β _ hx ξ
 
-/-- A constant in the estimate of `∂_x^α ∂_ξ^β a` on `K` bounds the seminorm `p_{K,α,β}(a)`. -/
+/-- A constant in the estimate of $`\partial_x^\alpha \partial_\xi^\beta a` on {lean}`K` bounds the
+seminorm $`p_{K,\alpha,\beta}(a)`. -/
 theorem seminorm_le_bound (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fin n))
     (a : LocalSymbol U V W m) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x ∈ K, ∀ ξ,
@@ -143,8 +158,8 @@ theorem seminorm_le_bound (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : Li
     rw [mixedDeriv_extend_cutoff hK α β a hx ξ]
     exact h x hx ξ
 
-/-- The seminorm `p_{K,α,β}(a)` is at most `C ≥ 0` exactly when `C` is a constant in the estimate
-of `∂_x^α ∂_ξ^β a` on `K`. -/
+/-- The seminorm $`p_{K,\alpha,\beta}(a)` is at most $`C \ge 0` exactly when {lean}`C` is a constant
+in the estimate of $`\partial_x^\alpha \partial_\xi^\beta a` on {lean}`K`. -/
 theorem seminorm_le_iff {hK : (K : Set (CoordinateSpace n)) ⊆ U} {α β : List (Fin n)}
     {a : LocalSymbol U V W m} {C : ℝ} (hC : 0 ≤ C) :
     LocalSymbol.seminorm K hK α β a ≤ C ↔ ∀ x ∈ K, ∀ ξ,
@@ -152,7 +167,7 @@ theorem seminorm_le_iff {hK : (K : Set (CoordinateSpace n)) ⊆ U} {α β : List
   refine ⟨fun h x hx ξ => (le_seminorm hK α β a hx ξ).trans ?_, seminorm_le_bound hK α β a hC⟩
   exact mul_le_mul_of_nonneg_right h (rpow_weight_pos ξ _).le
 
-/-- The seminorm `p_{K,[],[]}(a)` bounds `‖a(x, ξ)‖ / ⟨ξ⟩^m` for `x ∈ K`. -/
+/-- The seminorm $`p_{K,[],[]}(a)` bounds $`\|a(x, \xi)\| / \langle\xi\rangle^m` for $`x \in K`. -/
 theorem norm_coefficient_le_seminorm (hK : (K : Set (CoordinateSpace n)) ⊆ U)
     (a : LocalSymbol U V W m) {x : CoordinateSpace n} (hx : x ∈ K) (ξ : CoordinateSpace n) :
     ‖a.coefficient (x, ξ)‖ ≤ LocalSymbol.seminorm K hK [] [] a * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -165,8 +180,8 @@ theorem seminorm_mono (hK : (K : Set (CoordinateSpace n)) ⊆ U)
     LocalSymbol.seminorm K hK α β a ≤ LocalSymbol.seminorm L hL α β a :=
   seminorm_le_bound hK α β a (apply_nonneg _ _) fun _ hx ξ => le_seminorm hL α β a (hKL hx) ξ
 
-/-- Viewing a symbol of order `m` on `U` as one of order `m' ≥ m` does not increase its
-seminorms. -/
+/-- Viewing a symbol of order {lean}`m` on {lean}`U` as one of order $`m' \ge m` does not increase
+its seminorms. -/
 theorem seminorm_inclusion_le (h : m ≤ m') (hK : (K : Set (CoordinateSpace n)) ⊆ U)
     (α β : List (Fin n)) (a : LocalSymbol U V W m) :
     LocalSymbol.seminorm K hK α β (inclusion h a) ≤ LocalSymbol.seminorm K hK α β a := by
@@ -175,8 +190,8 @@ theorem seminorm_inclusion_le (h : m ≤ m') (hK : (K : Set (CoordinateSpace n))
   refine (le_seminorm hK α β a hx ξ).trans (mul_le_mul_of_nonneg_left ?_ (apply_nonneg _ _))
   exact rpow_weight_le_rpow_weight ξ (by linarith)
 
-/-- The seminorms on `K` only depend on the mixed derivatives at the positions of `K`, so local
-symbols on different open sets containing `K` can be compared. -/
+/-- The seminorms on {lean}`K` only depend on the mixed derivatives at the positions of {lean}`K`,
+so local symbols on different open sets containing {lean}`K` can be compared. -/
 theorem seminorm_congr {a : LocalSymbol U V W m} {b : LocalSymbol U' V W m}
     (hK : (K : Set (CoordinateSpace n)) ⊆ U) (hK' : (K : Set (CoordinateSpace n)) ⊆ U')
     {α β : List (Fin n)}
@@ -189,8 +204,8 @@ theorem seminorm_congr {a : LocalSymbol U V W m} {b : LocalSymbol U' V W m}
   · rw [← h x hx ξ]
     exact le_seminorm hK α β a hx ξ
 
-/-- Restricting a local symbol to a smaller open set `U'` does not change its seminorms on the
-compact subsets of `U'`. -/
+/-- Restricting a local symbol to a smaller open set {lean}`U'` does not change its seminorms on the
+compact subsets of {lean}`U'`. -/
 @[simp]
 theorem seminorm_restrict (h : U' ≤ U) (hK : (K : Set (CoordinateSpace n)) ⊆ U')
     (α β : List (Fin n)) (a : LocalSymbol U V W m) :
@@ -199,7 +214,8 @@ theorem seminorm_restrict (h : U' ≤ U) (hK : (K : Set (CoordinateSpace n)) ⊆
     rw [coefficient_restrict, mixedDeriv_indicator_of_mem_nhds
       (prod_mem_nhds (U'.isOpen.mem_nhds (hK hx)) Filter.univ_mem)]
 
-/-- The local symbol on `⊤` corresponding to a symbol on `ℝⁿ` has the same seminorms. -/
+/-- The local symbol on {lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` corresponding to a
+symbol on $`\mathbb{R}^n` has the same seminorms. -/
 @[simp]
 theorem _root_.TauCeti.Symbol.seminorm_restrictTopEquiv
     (hK : (K : Set (CoordinateSpace n)) ⊆ (⊤ : TopologicalSpace.Opens (CoordinateSpace n)))
@@ -212,7 +228,8 @@ theorem _root_.TauCeti.Symbol.seminorm_restrictTopEquiv
   · rw [← Symbol.coefficient_restrictTopEquiv_apply]
     exact LocalSymbol.le_seminorm hK α β _ hx ξ
 
-/-- The symbol on `ℝⁿ` corresponding to a local symbol on `⊤` has the same seminorms. -/
+/-- The symbol on $`\mathbb{R}^n` corresponding to a local symbol on
+{lean}`(⊤ : TopologicalSpace.Opens (CoordinateSpace n))` has the same seminorms. -/
 @[simp]
 theorem _root_.TauCeti.Symbol.seminorm_restrictTopEquiv_symm (α β : List (Fin n))
     (a : LocalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m) :
@@ -221,8 +238,8 @@ theorem _root_.TauCeti.Symbol.seminorm_restrictTopEquiv_symm (α β : List (Fin 
   rw [← Symbol.seminorm_restrictTopEquiv (fun x _ => TopologicalSpace.Opens.mem_top x),
     LinearEquiv.apply_symm_apply]
 
-/-- Restricting a symbol on `ℝⁿ` to an open set `U` does not change its seminorms on the compact
-subsets of `U`. -/
+/-- Restricting a symbol on $`\mathbb{R}^n` to an open set {lean}`U` does not change its seminorms
+on the compact subsets of {lean}`U`. -/
 @[simp]
 theorem _root_.TauCeti.Symbol.seminorm_restrict (hK : (K : Set (CoordinateSpace n)) ⊆ U)
     (α β : List (Fin n)) (a : Symbol n V W m) :
@@ -235,8 +252,9 @@ end Seminorm
 section Topology
 
 variable (U V W m) in
-/-- The family of all seminorms `p_{K,α,β}` on the symbols of order `m` on `U`, indexed by the
-compact sets `K ⊆ U` of positions and the words `α`, `β` of coordinate indices. -/
+/-- The family of all seminorms $`p_{K,\alpha,\beta}` on the symbols of order {lean}`m` on
+{lean}`U`, indexed by the compact sets $`K \subseteq U` of positions and the words $`\alpha`,
+$`\beta` of coordinate indices. -/
 def seminormFamily :
     SeminormFamily ℂ (LocalSymbol U V W m)
       ({K : Compacts (CoordinateSpace n) // (K : Set (CoordinateSpace n)) ⊆ U} ×
@@ -248,12 +266,13 @@ theorem seminormFamily_apply (K : Compacts (CoordinateSpace n))
     (hK : (K : Set (CoordinateSpace n)) ⊆ U) (α β : List (Fin n)) :
     seminormFamily U V W m (⟨K, hK⟩, α, β) = LocalSymbol.seminorm K hK α β := (rfl)
 
-/-- The topology of the symbol class on `U`: the locally convex topology of the seminorms
-`p_{K,α,β}` for the compact sets `K ⊆ U`. -/
+/-- The topology of the symbol class on {lean}`U`: the locally convex topology of the seminorms
+$`p_{K,\alpha,\beta}` for the compact sets $`K \subseteq U`. -/
 instance instTopologicalSpace : TopologicalSpace (LocalSymbol U V W m) :=
   (seminormFamily U V W m).moduleFilterBasis.topology'
 
-/-- The topology of the symbol class on `U` is induced by the seminorms `p_{K,α,β}`. -/
+/-- The topology of the symbol class on {lean}`U` is induced by the seminorms $`p_{K,\alpha,\beta}`.
+-/
 theorem withSeminorms : WithSeminorms (seminormFamily U V W m) :=
   ⟨rfl⟩
 
@@ -275,8 +294,9 @@ instance instPolynormableSpace : PolynormableSpace ℂ (LocalSymbol U V W m) :=
 instance instLocallyConvexSpace : LocallyConvexSpace ℝ (LocalSymbol U V W m) :=
   withSeminorms.toLocallyConvexSpace
 
-/-- The symbol class on `U` is T1, hence Hausdorff: the seminorms `p_{K,α,β}` separate local
-symbols, since a local symbol is determined by its values at the positions of `U`. -/
+/-- The symbol class on {lean}`U` is T1, hence Hausdorff: the seminorms $`p_{K,\alpha,\beta}`
+separate local symbols, since a local symbol is determined by its values at the positions of
+{lean}`U`. -/
 instance instT1Space : T1Space (LocalSymbol U V W m) := by
   refine withSeminorms.T1_of_separating fun a ha => ?_
   obtain ⟨x, hx, ξ, hxξ⟩ : ∃ x ∈ U, ∃ ξ, a.coefficient (x, ξ) ≠ 0 := by
@@ -295,7 +315,8 @@ theorem continuous_inclusion (h : m ≤ m') :
     fun ⟨⟨K, hK⟩, α, β⟩ => ⟨{(⟨K, hK⟩, α, β)}, 1, fun a => by
       simpa using seminorm_inclusion_le h hK α β a⟩
 
-/-- The order inclusion `inclusion h` as a continuous linear map. -/
+/-- The order inclusion {forward_lean (ns := Continuous)}`inclusion h` as a continuous linear map.
+-/
 def inclusionCLM (h : m ≤ m') : LocalSymbol U V W m →L[ℂ] LocalSymbol U V W m' where
   toLinearMap := inclusion h
   cont := continuous_inclusion h
@@ -310,7 +331,8 @@ theorem continuous_restrict (h : U' ≤ U) :
   WithSeminorms.continuous_of_isBounded withSeminorms withSeminorms _
     fun ⟨⟨K, hK⟩, α, β⟩ => ⟨{(⟨K, hK.trans h⟩, α, β)}, 1, fun a => by simp⟩
 
-/-- The restriction `restrict h` to a smaller open set as a continuous linear map. -/
+/-- The restriction {lean}`restrict (V := V) (W := W) (m := m) h` to a smaller open set as a
+continuous linear map. -/
 def restrictCLM (h : U' ≤ U) : LocalSymbol U V W m →L[ℂ] LocalSymbol U' V W m where
   toLinearMap := restrict h
   cont := continuous_restrict h
@@ -326,10 +348,11 @@ section Extend
 variable {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U)
   {K L : Compacts (CoordinateSpace n)}
 
-/-- **Seminorm estimate for the cut-off extension.** The seminorm `p_{K,α,β}` of the extension
-`ψ(x) a(x, ξ)` of a local symbol `a` is at most a constant, independent of `a`, times the sum of
-the seminorms `p_{L,w,β}(a)` over the words `w` of length at most `|α|`, for any compact set
-`L ⊆ U` containing `K ∩ tsupport ψ`. -/
+/-- *Seminorm estimate for the cut-off extension.* The seminorm $`p_{K,\alpha,\beta}` of the
+extension $`\psi(x) a(x, \xi)` of a local symbol $`a` is at most a constant, independent of $`a`,
+times the sum of the seminorms $`p_{L,w,\beta}(a)` over the words $`w` of length at most
+$`|\alpha|`, for any compact set $`L \subseteq U` containing
+$`K \cap \operatorname{tsupport}(\psi)`. -/
 theorem exists_seminorm_extend_le (hL : (L : Set (CoordinateSpace n)) ⊆ U)
     (hKL : (K : Set (CoordinateSpace n)) ∩ tsupport ψ ⊆ L) (α β : List (Fin n)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ a : LocalSymbol U V W m, Symbol.seminorm K α β (extend ψ hψ hψU a) ≤
@@ -376,8 +399,8 @@ theorem exists_seminorm_extend_le (hL : (L : Set (CoordinateSpace n)) ⊆ U)
     exact mul_nonneg (mul_nonneg (Finset.sum_nonneg fun i _ => hc i)
       (Finset.sum_nonneg fun i _ => hS i)) hw
 
-/-- The cut-off extension `ψ(x) a(x, ξ)` of a local symbol has the same seminorms as `a` on a
-compact set `K ⊆ U` near which `ψ = 1`. -/
+/-- The cut-off extension $`\psi(x) a(x, \xi)` of a local symbol has the same seminorms as {lean}`a`
+on a compact set $`K \subseteq U` near which $`\psi = 1`. -/
 theorem seminorm_extend_of_eventuallyEq_one (hK : (K : Set (CoordinateSpace n)) ⊆ U)
     (h1 : ∀ x ∈ K, ψ =ᶠ[𝓝 x] 1) (α β : List (Fin n)) (a : LocalSymbol U V W m) :
     Symbol.seminorm K α β (extend ψ hψ hψU a) = LocalSymbol.seminorm K hK α β a := by
@@ -418,8 +441,8 @@ theorem continuous_extend :
   rw [Symbol.seminormFamily_apply, mul_assoc]
   exact (hCa a).trans (mul_le_mul_of_nonneg_left hsum hC)
 
-/-- Extension by a cutoff as a continuous linear map from the symbols on `U` to the symbols on
-`ℝⁿ`. -/
+/-- Extension by a cutoff as a continuous linear map from the symbols on {lean}`U` to the symbols on
+$`\mathbb{R}^n`. -/
 def extendCLM : LocalSymbol U V W m →L[ℂ] Symbol n V W m where
   toLinearMap := extend ψ hψ hψU
   cont := continuous_extend hψ hψU
@@ -428,10 +451,10 @@ def extendCLM : LocalSymbol U V W m →L[ℂ] Symbol n V W m where
 theorem extendCLM_apply (a : LocalSymbol U V W m) :
     extendCLM hψ hψU a = extend ψ hψ hψU a := (rfl)
 
-/-- **Continuity through cut-off extensions.** A family of local symbols on `U`, parametrized by a
-topological space, is continuous exactly when its cut-off extensions `ψ(x) a_t(x, ξ)` are
-continuous families of symbols on `ℝⁿ` for all compactly supported cutoffs `ψ` whose support is
-contained in `U`. -/
+/-- *Continuity through cut-off extensions.* A family of local symbols on {lean}`U`, parametrized by
+a topological space, is continuous exactly when its cut-off extensions $`\psi(x) a_t(x, \xi)` are
+continuous families of symbols on $`\mathbb{R}^n` for all compactly supported cutoffs $`\psi` whose
+support is contained in {lean}`U`. -/
 theorem continuous_iff_forall_continuous_extend {X : Type*} [TopologicalSpace X]
     {f : X → LocalSymbol U V W m} :
     Continuous f ↔ ∀ (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U),
@@ -453,8 +476,8 @@ section MixedDeriv
 
 variable {x : CoordinateSpace n}
 
-/-- At a position `x ∈ U`, the mixed derivatives of a local symbol are those of its extension by a
-cutoff equal to `1` near `x`. -/
+/-- At a position $`x \in U`, the mixed derivatives of a local symbol are those of its extension by
+a cutoff equal to $`1` near {lean}`x`. -/
 private theorem exists_mixedDeriv_eq_extend (hx : x ∈ U) (α β : List (Fin n))
     (ξ : CoordinateSpace n) :
     ∃ (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U),
@@ -466,8 +489,9 @@ private theorem exists_mixedDeriv_eq_extend (hx : x ∈ U) (α β : List (Fin n)
     rw [Symbol.mixedDerivCLM_apply, mixedDeriv_extend_of_eventuallyEq_one hψ hψU (hψ1 x rfl)]⟩
 
 variable (V W m) in
-/-- The mixed derivative `a ↦ ∂_x^α ∂_ξ^β a(x, ξ)` at a point with `x ∈ U`, as a continuous linear
-map on the local symbols of order `m`; in particular the value `a ↦ a(x, ξ)` for `α = β = []`. -/
+/-- The mixed derivative $`a \mapsto \partial_x^\alpha \partial_\xi^\beta a(x, \xi)` at a point with
+$`x \in U`, as a continuous linear map on the local symbols of order {lean}`m`; in particular the
+value $`a \mapsto a(x, \xi)` for $`\alpha = \beta = []`. -/
 def mixedDerivCLM (hx : x ∈ U) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     LocalSymbol U V W m →L[ℂ] V →L[ℂ] W where
   toFun a := mixedDeriv α β a.coefficient x ξ
@@ -487,8 +511,9 @@ theorem mixedDerivCLM_apply (hx : x ∈ U) (α β : List (Fin n)) (ξ : Coordina
     (a : LocalSymbol U V W m) :
     mixedDerivCLM V W m hx α β ξ a = mixedDeriv α β a.coefficient x ξ := (rfl)
 
-/-- Every mixed derivative `∂_x^α ∂_ξ^β a(x, ξ)` at a point with `x ∈ U` is a continuous function
-of the local symbol `a`; in particular so is the value `a(x, ξ)`. -/
+/-- Every mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)` at a point with
+$`x \in U` is a continuous function of the local symbol $`a`; in particular so is the value
+$`a(x, \xi)`. -/
 theorem continuous_mixedDeriv (hx : x ∈ U) (α β : List (Fin n)) (ξ : CoordinateSpace n) :
     Continuous fun a : LocalSymbol U V W m => mixedDeriv α β a.coefficient x ξ :=
   (mixedDerivCLM V W m hx α β ξ).continuous
@@ -505,7 +530,8 @@ theorem continuous_frequencyDeriv (j : Fin n) :
     simp_rw [← frequencyDeriv_extend]
     exact (Symbol.continuous_frequencyDeriv j).comp (continuous_extend hψ hψU)
 
-/-- The frequency derivative `frequencyDeriv j` of local symbols as a continuous linear map. -/
+/-- The frequency derivative $`\operatorname{frequencyDeriv}(j)` of local symbols as a continuous
+linear map. -/
 def frequencyDerivCLM (j : Fin n) : LocalSymbol U V W m →L[ℂ] LocalSymbol U V W (m - 1) where
   toLinearMap := frequencyDeriv j
   cont := continuous_frequencyDeriv j
@@ -528,7 +554,8 @@ theorem continuous_spatialDeriv (j : Fin n) :
     exact ((Symbol.continuous_spatialDeriv j).comp (continuous_extend hψ hψU)).sub
       (continuous_extend _ _)
 
-/-- The position derivative `spatialDeriv j` of local symbols as a continuous linear map. -/
+/-- The position derivative $`\operatorname{spatialDeriv}(j)` of local symbols as a continuous
+linear map. -/
 def spatialDerivCLM (j : Fin n) : LocalSymbol U V W m →L[ℂ] LocalSymbol U V W m where
   toLinearMap := spatialDeriv j
   cont := continuous_spatialDeriv j
@@ -560,8 +587,8 @@ theorem continuous_comp :
     exact ((continuous_extend hψ' hψ'U).comp continuous_fst).symbol_comp
       ((continuous_extend hψ hψU).comp continuous_snd)
 
-/-- Composition on the left with a fixed local symbol `b`, `a ↦ b ∘ a`, as a continuous linear
-map. -/
+/-- Composition on the left with a fixed local symbol {lean}`b`, $`a \mapsto b \circ a`, as a
+continuous linear map. -/
 def compLeftCLM (b : LocalSymbol U W X m') :
     LocalSymbol U V W m →L[ℂ] LocalSymbol U V X (m' + m) where
   toFun a := b.comp a
@@ -573,8 +600,8 @@ def compLeftCLM (b : LocalSymbol U W X m') :
 theorem compLeftCLM_apply (b : LocalSymbol U W X m') (a : LocalSymbol U V W m) :
     compLeftCLM b a = b.comp a := (rfl)
 
-/-- Composition on the right with a fixed local symbol `a`, `b ↦ b ∘ a`, as a continuous linear
-map. -/
+/-- Composition on the right with a fixed local symbol {lean}`a`, $`b \mapsto b \circ a`, as a
+continuous linear map. -/
 def compRightCLM (a : LocalSymbol U V W m) :
     LocalSymbol U W X m' →L[ℂ] LocalSymbol U V X (m' + m) where
   toFun b := b.comp a
@@ -604,13 +631,14 @@ variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
   {K : Compacts (CoordinateSpace n)}
 
-/-- Restriction of symbols on `ℝⁿ` to an open set is continuous. -/
+/-- Restriction of symbols on $`\mathbb{R}^n` to an open set is continuous. -/
 theorem continuous_restrict (U : TopologicalSpace.Opens (CoordinateSpace n)) :
     Continuous (restrict (V := V) (W := W) (m := m) U) :=
   WithSeminorms.continuous_of_isBounded withSeminorms LocalSymbol.withSeminorms _
     fun ⟨⟨K, hK⟩, α, β⟩ => ⟨{(K, α, β)}, 1, fun a => by simp⟩
 
-/-- The restriction `restrict U` of symbols on `ℝⁿ` to an open set as a continuous linear map. -/
+/-- The restriction {lean}`restrict (V := V) (W := W) (m := m) U` of symbols on $`\mathbb{R}^n` to
+an open set as a continuous linear map. -/
 def restrictCLM (U : TopologicalSpace.Opens (CoordinateSpace n)) :
     Symbol n V W m →L[ℂ] LocalSymbol U V W m where
   toLinearMap := restrict U
@@ -620,8 +648,9 @@ def restrictCLM (U : TopologicalSpace.Opens (CoordinateSpace n)) :
 theorem restrictCLM_apply (U : TopologicalSpace.Opens (CoordinateSpace n)) (a : Symbol n V W m) :
     restrictCLM U a = a.restrict U := (rfl)
 
-/-- Over all of `ℝⁿ`, the local symbols are the symbols on `ℝⁿ × ℝⁿ` with their topology:
-`restrictTopEquiv` as a continuous linear equivalence. -/
+/-- Over all of $`\mathbb{R}^n`, the local symbols are the symbols on
+$`\mathbb{R}^n \times \mathbb{R}^n` with their topology: {name}`restrictTopEquiv` as a continuous
+linear equivalence. -/
 def restrictTopCLE :
     Symbol n V W m ≃L[ℂ] LocalSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m where
   toLinearEquiv := restrictTopEquiv

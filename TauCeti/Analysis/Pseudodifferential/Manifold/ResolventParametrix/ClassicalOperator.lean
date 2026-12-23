@@ -15,87 +15,98 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.Power.Remainder
 import TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol.ChartQuantization
 import TauCeti.Analysis.Pseudodifferential.Symbol.ChartCompression
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The powers of an operator of Laplace type are classical pseudodifferential operators
 
-Let `D` be a real differential operator of order at most `2` on a compact manifold `M` of positive
-dimension modelled on `ℝⁿ`, whose geometric principal symbol is negative definite (an operator of
-Laplace type such as `1 - Δ`), `P` its complexification, and `A` the realization of `P` in
-`L²(M, μ)` with domain `H²(M)`, assumed self-adjoint, strictly positive and with compact resolvent.
-Its spectral powers map smooth functions to smooth functions
-(`TauCeti.IsClassicalElliptic.exists_toLp_eq_posPow_chartSobolevRealization_toLp`,
-`TauCeti.IsClassicalElliptic.exists_toLp_eq_negPow_chartSobolevRealization_toLp`). This file shows
-that on smooth functions they are classical pseudodifferential operators of the expected orders:
+Let $`D` be a real differential operator of order at most $`2` on a compact manifold $`M` of
+positive dimension modelled on $`\mathbb{R}^n`, whose geometric principal symbol is negative
+definite (an operator of Laplace type such as $`1 - \Delta`), $`P` its complexification, and $`A`
+the realization of $`P` in $`L^2(M, \mu)` with domain $`H^2(M)`, assumed self-adjoint, strictly
+positive and with compact resolvent. Its spectral powers map smooth functions to smooth functions
+({name}`TauCeti.IsClassicalElliptic.exists_toLp_eq_posPow_chartSobolevRealization_toLp`,
+{name}`TauCeti.IsClassicalElliptic.exists_toLp_eq_negPow_chartSobolevRealization_toLp`). This file
+shows that on smooth functions they are classical pseudodifferential operators of the expected
+orders:
 
-* for every real `σ ≥ 0`, `A^σ` is a classical pseudodifferential operator of order `2 σ`
-  (`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`);
-* for every real `σ ≥ 0`, `A^{-σ}` is a classical pseudodifferential operator of order `-2 σ`
-  (`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`).
+* for every real $`\sigma \ge 0`, $`A^{\sigma}` is a classical pseudodifferential operator of order
+  $`2 \sigma`
+  ({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`);
+* for every real $`\sigma \ge 0`, $`A^{-\sigma}` is a classical pseudodifferential operator of order
+  $`-2 \sigma`
+  ({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`).
 
-So every real power `A^z` is classical of order `2 z` on smooth functions. Its principal symbol is
-the `z`-th power of that of `P`: at a nonzero covector `ξ ∈ T*ₓM` it is `(-σ(D)(ξ)) ^ z`, where
-`σ(D)` is the geometric principal symbol of `D`
-(`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`,
-`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`). For instance,
-for the operator `1 - Δ` of a Riemannian metric, if its realization in `L²(M, μ)` is self-adjoint,
-strictly positive and has compact resolvent, then `(1 - Δ)^{1/2}` is a classical
-pseudodifferential operator of order `1` with principal symbol `‖ξ‖`
-(`TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealization`).
+So every real power $`A^z` is classical of order $`2 z` on smooth functions. Its principal symbol is
+the $`z`-th power of that of $`P`: at a nonzero covector $`\xi \in T^*_x M` it is
+$`(-\sigma(D)(\xi))^z`, where $`\sigma(D)` is the geometric principal symbol of $`D`
+({forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`,
+{forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`). For
+instance, for the operator $`1 - \Delta` of a Riemannian metric, if its realization in
+$`L^2(M, \mu)` is self-adjoint, strictly positive and has compact resolvent, then
+$`(1 - \Delta)^{1/2}` is a classical pseudodifferential operator of order $`1` with principal symbol
+$`\|\xi\|`
+({forward}`TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealization`).
 
 ## The argument
 
-Seeley's construction describes these powers as chart quantizations `Q = ∑ᵢ θᵢ Op(cᵢ) φᵢ` of
-classical symbols `cᵢ`, modulo remainders that map one fixed Sobolev space, `H^{2 σ}(M)` for `A^σ`
-and `L²(M, μ)` for `A^{-σ}`, into every `H^s(M)`
-(`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
-On smooth functions `Q` is a classical pseudodifferential operator, a sum of chart quantizations
-(`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`).
+Seeley's construction describes these powers as chart quantizations
+$`Q = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of classical symbols $`c_i`, modulo
+remainders that map one fixed Sobolev space, $`H^{2 \sigma}(M)` for $`A^{\sigma}` and $`L^2(M, \mu)`
+for $`A^{-\sigma}`, into every $`H^s(M)`
+({name}`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`,
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
+On smooth functions $`Q` is a classical pseudodifferential operator, a sum of chart quantizations
+({name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`).
 
-The inverse `G` of `P` on smooth functions, which is `A^{-1}` there, is a classical
-pseudodifferential operator of order `-2`
-(`TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`), and the
-powers of `A` commute with `A^{-1}`. So the operator `T` on smooth functions given by a power
-satisfies `T = P T G`, and the remainder `T - Q` has order `-∞` by
-`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_comp_eq`: conjugating by `P` and `G`
-moves the fixed source space of the remainder down by two orders at a time. This argument holds
-for elliptic operators of every positive order, and is applied here in the forms
-`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow_of_eq_sub` and
-`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow_of_eq_sub`, to
-remainders read from `L²(M, μ)` on smooth functions. This shows that
-`A^{-σ}` is classical for `0 < σ < 1`, and that `A^σ - Q` has order `-∞` for the chart
-quantization `Q` describing `A^σ`. Every real power is then classical by composition
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one` and its
-positive counterpart in `TauCeti.Analysis.Pseudodifferential.Manifold.Power.Classical`):
-`A^{-σ} = (A^{-σ / N})^N` for `N > σ`, and `A^σ = A^k A^{-(k - σ)}` with `k = ⌈σ⌉`, where `A^k` is
-`P^k` on smooth functions.
+The inverse $`G` of $`P` on smooth functions, which is $`A^{-1}` there, is a classical
+pseudodifferential operator of order $`-2`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Inverse")}`TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`),
+and the powers of $`A` commute with $`A^{-1}`. So the operator $`T` on smooth functions given by a
+power satisfies $`T = P T G`, and the remainder $`T - Q` has order $`-\infty` by
+{name}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_comp_eq`: conjugating by $`P`
+and $`G` moves the fixed source space of the remainder down by two orders at a time. This argument
+holds for elliptic operators of every positive order, and is applied here in the forms
+{name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_negPow_of_eq_sub`
+and
+{name}`TauCeti.IsClassicalElliptic.exists_mem_classicalPseudodifferentialOperators_posPow_of_eq_sub`,
+to remainders read from $`L^2(M, \mu)` on smooth functions. This shows that $`A^{-\sigma}` is
+classical for $`0 < \sigma < 1`, and that $`A^{\sigma} - Q` has order $`-\infty` for the chart
+quantization $`Q` describing $`A^{\sigma}`. Every real power is then classical by composition
+({name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one` and its
+positive counterpart in {module}`TauCeti.Analysis.Pseudodifferential.Manifold.Power.Classical`):
+$`A^{-\sigma} = (A^{-\sigma / N})^N` for $`N > \sigma`, and $`A^{\sigma} = A^k A^{-(k - \sigma)}`
+with $`k = \lceil\sigma\rceil`, where $`A^k` is $`P^k` on smooth functions.
 
-**Principal symbols.** The principal symbol of `A^σ` is that of Seeley's chart quantization `Q`,
-since `A^σ - Q` has order `-∞`. In the chart `eᵢ`, Seeley's symbol of `A^σ` has principal symbol
-`ψᵢ qᵢ ^ σ`, where `qᵢ` is the principal symbol of `-D` read in the chart, so `qᵢ(eᵢ x, ηᵢ) =
--σ(D)(ξ)` at the frequency `ηᵢ` dual to `ξ ∘ (deᵢ)⁻¹`. The partition `∑ᵢ φᵢ = 1` then gives
-`σ(Q)(x, ξ) = (-σ(D)(ξ)) ^ σ`. The operator describing `A^{-σ}` is a left inverse of the one
-describing `A^σ`, so their principal symbols are inverse.
+*Principal symbols.* The principal symbol of $`A^{\sigma}` is that of Seeley's chart quantization
+$`Q`, since $`A^{\sigma} - Q` has order $`-\infty`. In the chart $`e_i`, Seeley's symbol of
+$`A^{\sigma}` has principal symbol $`\psi_i q_i^{\sigma}`, where $`q_i` is the principal symbol of
+$`-D` read in the chart, so $`q_i(e_i(x), \eta_i) = -\sigma(D)(\xi)` at the frequency $`\eta_i` dual
+to $`\xi \circ (de_i)^{-1}`. The partition $`\sum_i \varphi_i = 1` then gives
+$`\sigma(Q)(x, \xi) = (-\sigma(D)(\xi))^{\sigma}`. The operator describing $`A^{-\sigma}` is a left
+inverse of the one describing $`A^{\sigma}`, so their principal symbols are inverse.
 
 ## Main results
 
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`: the
-  positive powers `A^σ` are classical of order `2 σ`.
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`: the
-  negative powers `A^{-σ}` are classical of order `-2 σ`.
-* `TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`,
-  `TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`: their principal
-  symbols are `(-σ(D)(ξ)) ^ σ` and `(-σ(D)(ξ)) ^ (-σ)`.
-* `TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealization`,
-  `TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_negPow_chartSobolevRealization`: for
-  `σ(D)(ξ) = -c ‖ξ‖²`, these are `c ^ σ ‖ξ‖ ^ (2 σ)` and `c ^ (-σ) ‖ξ‖ ^ (-2 σ)`.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`:
+  the positive powers $`A^{\sigma}` are classical of order $`2 \sigma`.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`:
+  the negative powers $`A^{-\sigma}` are classical of order $`-2 \sigma`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`,
+  {forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`: their
+  principal symbols are $`(-\sigma(D)(\xi))^{\sigma}` and $`(-\sigma(D)(\xi))^{-\sigma}`.
+* {forward}`TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealization`,
+  {forward}`TauCeti.IsLaplaceType.classicalPrincipalSymbol_eq_of_negPow_chartSobolevRealization`:
+  for $`\sigma(D)(\xi) = -c \|\xi\|^2`, these are $`c^{\sigma} \|\xi\|^{2 \sigma}` and
+  $`c^{-\sigma} \|\xi\|^{-2 \sigma}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers of an elliptic operator are classical).
 -/
 
@@ -119,14 +130,15 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {φ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
   (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
 
-/-! ### Seeley's chart symbols and the principal symbol of `D` -/
+/-! ### Seeley's chart symbols and the principal symbol of $`D` -/
 
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] [IsFiniteMeasure μ] in
-/-- **The scalar principal symbol in a chart.** Let `q` be the scalar symbol of the summands of
-order `2` of a differential symbol that agrees, near the support of `ψ`, with the classical symbol
-of the chart compression of `D` by a cutoff `θ` equal to `1` on the support of `ψ`, as in Seeley's
-construction. At a point `e x` of the support of `ψ`, `q` is the principal symbol of `-D`: for a
-nonzero covector `ξ ∈ T*ₓM`, `q (e x, η) = -σ(D)(ξ)` at the frequency `η` dual to `ξ ∘ (de_x)⁻¹`. -/
+/-- *The scalar principal symbol in a chart.* Let {lean}`q` be the scalar symbol of the summands of
+order $`2` of a differential symbol that agrees, near the support of {lean}`ψ`, with the classical
+symbol of the chart compression of {lean}`D` by a cutoff {lean}`θ` equal to $`1` on the support of
+{lean}`ψ`, as in Seeley's construction. At a point {lean}`e x` of the support of {lean}`ψ`,
+{lean}`q` is the principal symbol of $`-D`: for a nonzero covector $`\xi \in T^*_x M`,
+$`q(e(x), \eta) = -\sigma(D)(\xi)` at the frequency $`\eta` dual to $`\xi \circ (de_x)^{-1}`. -/
 private theorem apply_eq_neg_smoothPrincipalSymbol {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {θ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθψ : ∀ y ∈ tsupport ψ, θ y = 1) {κ : Type*}
@@ -173,11 +185,12 @@ private theorem apply_eq_neg_smoothPrincipalSymbol {e : OpenPartialHomeomorph M 
 
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] [IsFiniteMeasure μ] in
 include hφ in
-/-- **The principal symbol of Seeley's chart quantization of a power.** If `D` has negative
-definite principal symbol and the symbols `dᵢ` of order `2 σ` have principal symbol `ψᵢ qᵢ ^ σ`
-at large frequencies, where `qᵢ` is the scalar symbol of the summands of order `2` of Seeley's
-chart symbol of `D`, then the chart quantization `∑ᵢ θᵢ Op(dᵢ) φᵢ` has principal symbol
-`(-σ(D)(ξ)) ^ σ` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *The principal symbol of Seeley's chart quantization of a power.* If {lean}`D` has negative
+definite principal symbol and the symbols $`d_i` of order $`2 \sigma` have principal symbol
+$`\psi_i q_i^{\sigma}` at large frequencies, where $`q_i` is the scalar symbol of the summands of
+order $`2` of Seeley's chart symbol of {lean}`D`, then the chart quantization
+$`\sum_i \theta_i \operatorname{Op}(d_i) \varphi_i` has principal symbol
+$`(-\sigma(D)(\xi))^{\sigma}` at every nonzero covector $`\xi \in T^*_x M`. -/
 private theorem classicalPrincipalSymbol_sum_chartQuantization
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -237,9 +250,9 @@ variable {hμ he hφ}
   (hker : (chartSobolevRealization hμ he φ hφ (ContMDiffMap.complexifyLinearMap D.val)
     (zero_le_two : (0 : ℝ) ≤ 2)).ker = ⊥)
 
-/-- A bounded operator `S : L²(M, μ) → H^{2 (s / 2)}(M)`, followed by the inclusion, is a bounded
-operator `L²(M, μ) → H^s(M)` with the same values in `L²(M, μ)`. This puts Seeley's remainders,
-which gain the orders `2 s`, in the form gaining every order `s`. -/
+/-- A bounded operator $`S : L^2(M, \mu) \to H^{2 (s / 2)}(M)`, followed by the inclusion, is a
+bounded operator $`L^2(M, \mu) \to H^s(M)` with the same values in $`L^2(M, \mu)`. This puts
+Seeley's remainders, which gain the orders $`2 s`, in the form gaining every order {lean}`s`. -/
 private theorem exists_chartSobolevToLp_eq_of_div_two (s : ℝ≥0)
     (S : Lp ℂ 2 μ →L[ℂ] chartSobolevSpace he φ (((s / 2 : ℝ≥0) : ℝ) * 2)) :
     ∃ S' : Lp ℂ 2 μ →L[ℂ] chartSobolevSpace he φ s, ∀ f,
@@ -249,9 +262,10 @@ private theorem exists_chartSobolevToLp_eq_of_div_two (s : ℝ≥0)
     rw [ContinuousLinearMap.comp_apply, chartSobolevToLp_chartSobolevInclusion]⟩
 
 include hpos hker in
-/-- Seeley's chart quantization `Q = ∑ᵢ θᵢ Op(dᵢ) φᵢ` of `A^σ`, whose remainder `A^σ - Q` maps
-`H^{2 σ}(M)` into every `H^{2 s}(M)`, differs from every operator `T` that is `A^σ` on smooth
-functions by an operator of order `-∞`. -/
+/-- Seeley's chart quantization $`Q = \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i` of
+$`A^{\sigma}`, whose remainder $`A^{\sigma} - Q` maps $`H^{2 \sigma}(M)` into every $`H^{2 s}(M)`,
+differs from every operator {lean}`T` that is $`A^{\sigma}` on smooth functions by an operator of
+order $`-\infty`. -/
 private theorem sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators_of_posPow
     [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
@@ -308,8 +322,8 @@ private theorem sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperato
   exact hT'Q
 
 include hpos hker in
-/-- The negative powers `A^{-σ}`, `0 < σ < 1`, of an operator of Laplace type are classical
-pseudodifferential operators of order `-2 σ` on smooth functions. -/
+/-- The negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, of an operator of Laplace type are
+classical pseudodifferential operators of order $`-2 \sigma` on smooth functions. -/
 private theorem exists_mem_classicalPseudodifferentialOperators_negPow_of_lt_one [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -335,13 +349,13 @@ private theorem exists_mem_classicalPseudodifferentialOperators_negPow_of_lt_one
   exact ⟨T, hTmem, hT⟩
 
 include hpos hker in
-/-- **The positive powers of an operator of Laplace type are classical pseudodifferential
-operators.** Let `D` be a real differential operator of order at most `2` on a compact manifold of
+/-- *The positive powers of an operator of Laplace type are classical pseudodifferential operators.*
+Let {lean}`D` be a real differential operator of order at most $`2` on a compact manifold of
 positive dimension whose geometric principal symbol is negative definite, and suppose that the
-realization `A` of its complexification `P` in `L²(M, μ)` with domain `H²(M)` is self-adjoint,
-strictly positive and has compact resolvent. For every real `σ ≥ 0` there is a classical
-pseudodifferential operator `T` of order `2 σ` which is `A^σ` on smooth functions: every smooth
-`u` lies in the domain of `A^σ`, and `A^σ u = T u`. -/
+realization $`A` of its complexification $`P` in $`L^2(M, \mu)` with domain $`H^2(M)` is
+self-adjoint, strictly positive and has compact resolvent. For every real $`\sigma \ge 0` there is a
+classical pseudodifferential operator $`T` of order $`2 \sigma` which is $`A^{\sigma}` on smooth
+functions: every smooth $`u` lies in the domain of $`A^{\sigma}`, and $`A^{\sigma} u = T u`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -360,13 +374,13 @@ theorem exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevReali
       exists_mem_classicalPseudodifferentialOperators_negPow_of_lt_one hA h hpos hker hD hτ hτ1) σ
 
 include hpos hker in
-/-- **The negative powers of an operator of Laplace type are classical pseudodifferential
-operators.** Let `D` be a real differential operator of order at most `2` on a compact manifold of
+/-- *The negative powers of an operator of Laplace type are classical pseudodifferential operators.*
+Let {lean}`D` be a real differential operator of order at most $`2` on a compact manifold of
 positive dimension whose geometric principal symbol is negative definite, and suppose that the
-realization `A` of its complexification in `L²(M, μ)` with domain `H²(M)` is self-adjoint,
-strictly positive and has compact resolvent. For every real `σ ≥ 0` there is a classical
-pseudodifferential operator `T` of order `-2 σ` which is `A^{-σ}` on smooth functions:
-`A^{-σ} u = T u` for every smooth `u`. -/
+realization $`A` of its complexification in $`L^2(M, \mu)` with domain $`H^2(M)` is self-adjoint,
+strictly positive and has compact resolvent. For every real $`\sigma \ge 0` there is a classical
+pseudodifferential operator $`T` of order $`-2 \sigma` which is $`A^{-\sigma}` on smooth functions:
+$`A^{-\sigma} u = T u` for every smooth $`u`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -384,14 +398,16 @@ theorem exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevReali
 /-! ### Principal symbols of the powers -/
 
 include hpos hker in
-/-- **The principal symbol of the positive powers of an operator of Laplace type.** Let `D` be a
-real differential operator of order at most `2` on a compact manifold of positive dimension whose
-geometric principal symbol is negative definite, and suppose that the realization `A` of its
-complexification `P` in `L²(M, μ)` with domain `H²(M)` is self-adjoint, strictly positive and has
-compact resolvent. Let `σ ≥ 0` and `T` an operator on smooth functions which is `A^σ` there, as in
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`. Then at
-every nonzero covector `ξ ∈ T*ₓM` the principal symbol of order `2 σ` of `T` is
-`(-σ(D)(ξ)) ^ σ`, the `σ`-th power of the principal symbol `σ_2(P)(x, ξ) = -σ(D)(ξ) > 0` of `P`. -/
+/-- *The principal symbol of the positive powers of an operator of Laplace type.* Let {lean}`D` be a
+real differential operator of order at most $`2` on a compact manifold of positive dimension whose
+geometric principal symbol is negative definite, and suppose that the realization $`A` of its
+complexification $`P` in $`L^2(M, \mu)` with domain $`H^2(M)` is self-adjoint, strictly positive and
+has compact resolvent. Let $`\sigma \ge 0` and {lean}`T` an operator on smooth functions which is
+$`A^{\sigma}` there, as in
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`. Then
+at every nonzero covector $`\xi \in T^*_x M` the principal symbol of order $`2 \sigma` of {lean}`T`
+is $`(-\sigma(D)(\xi))^{\sigma}`, the {lean}`σ`-th power of the principal symbol
+$`\sigma_2(P)(x, \xi) = -\sigma(D)(\xi) > 0` of $`P`. -/
 theorem classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -421,13 +437,13 @@ theorem classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization [NeZe
   exact classicalPrincipalSymbol_sum_chartQuantization he hφ hD hψ hθ hb hk hq heq hdp x hξ
 
 include hpos hker in
-/-- **The principal symbol of the negative powers of an operator of Laplace type.** Let `D`, `P`
-and `A` be as in
-`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`, `σ ≥ 0`, and `T` an
-operator on smooth functions which is `A^{-σ}` there, as in
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`. Then at
-every nonzero covector `ξ ∈ T*ₓM` the principal symbol of order `-2 σ` of `T` is
-`(-σ(D)(ξ)) ^ (-σ)`. -/
+/-- *The principal symbol of the negative powers of an operator of Laplace type.* Let {lean}`D`,
+$`P` and $`A` be as in
+{name}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`, $`\sigma \ge 0`,
+and {lean}`T` an operator on smooth functions which is $`A^{-\sigma}` there, as in
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`. Then
+at every nonzero covector $`\xi \in T^*_x M` the principal symbol of order $`-2 \sigma` of {lean}`T`
+is $`(-\sigma(D)(\xi))^{-\sigma}`. -/
 theorem classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization [NeZero n]
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -469,11 +485,12 @@ open Bundle
 variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)] {c : ℝ}
 
 include hpos hker in
-/-- **The principal symbol of the positive powers of an operator of Laplace type**, in terms of
-the metric. If `σ(D)(ξ) = -c ‖ξ‖²` (`TauCeti.IsLaplaceType`), then an operator `T` on smooth
-functions which is `A^σ` there has principal symbol `c ^ σ ‖ξ‖ ^ (2 σ)` of order `2 σ` at every
-nonzero covector `ξ ∈ T*ₓM`. For instance, if `A` is the realization of `1 - Δ` for a Riemannian
-metric, then `A^σ` has principal symbol `‖ξ‖ ^ (2 σ)`. -/
+/-- *The principal symbol of the positive powers of an operator of Laplace type*, in terms of the
+metric. If $`\sigma(D)(\xi) = -c \|\xi\|^2` ({name}`TauCeti.IsLaplaceType`), then an operator
+{lean}`T` on smooth functions which is $`A^{\sigma}` there has principal symbol
+$`c^{\sigma} \|\xi\|^{2 \sigma}` of order $`2 \sigma` at every nonzero covector $`\xi \in T^*_x M`.
+For instance, if $`A` is the realization of $`1 - \Delta` for a Riemannian metric, then
+$`A^{\sigma}` has principal symbol $`\|\xi\|^{2 \sigma}`. -/
 theorem IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealization [NeZero n]
     (hL : IsLaplaceType D c) {σ : ℝ≥0}
     {T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -491,10 +508,11 @@ theorem IsLaplaceType.classicalPrincipalSymbol_eq_of_posPow_chartSobolevRealizat
     ← Real.rpow_mul (x := ‖ξ‖) (by positivity), Nat.cast_ofNat]
 
 include hpos hker in
-/-- **The principal symbol of the negative powers of an operator of Laplace type**, in terms of
-the metric. If `σ(D)(ξ) = -c ‖ξ‖²` (`TauCeti.IsLaplaceType`), then an operator `T` on smooth
-functions which is `A^{-σ}` there has principal symbol `c ^ (-σ) ‖ξ‖ ^ (-2 σ)` of order `-2 σ`
-at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *The principal symbol of the negative powers of an operator of Laplace type*, in terms of the
+metric. If $`\sigma(D)(\xi) = -c \|\xi\|^2` ({name}`TauCeti.IsLaplaceType`), then an operator
+{lean}`T` on smooth functions which is $`A^{-\sigma}` there has principal symbol
+$`c^{-\sigma} \|\xi\|^{-2 \sigma}` of order $`-2 \sigma` at every nonzero covector
+$`\xi \in T^*_x M`. -/
 theorem IsLaplaceType.classicalPrincipalSymbol_eq_of_negPow_chartSobolevRealization [NeZero n]
     (hL : IsLaplaceType D c) {σ : ℝ≥0}
     {T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]

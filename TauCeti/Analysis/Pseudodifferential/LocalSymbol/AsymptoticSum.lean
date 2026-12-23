@@ -9,67 +9,73 @@ public import TauCeti.Analysis.Pseudodifferential.AsymptoticSum
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Classical
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Topology
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic summation of symbols on an open set
 
-Let `U ⊆ ℝⁿ` be open, let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to `-∞` and let `aⱼ` be symbols of
-order `mⱼ` on `U` (`TauCeti.LocalSymbol`). This file shows that they have an *asymptotic sum* on
-`U`: a symbol `b` of order `m₀` on `U` such that for every `N` the remainder `b - ∑_{j < N} aⱼ` is
-a symbol of order `m_N` on `U` (`TauCeti.LocalSymbol.IsAsymptoticSum`,
-`TauCeti.LocalSymbol.exists_asymptoticSum`). It is unique modulo smoothing symbols on `U`
-(`TauCeti.LocalSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
+Let $`U \subseteq \mathbb{R}^n` be open, let $`m_0 \ge m_1 \ge \cdots` be real orders tending to
+$`-\infty` and let $`a_j` be symbols of order $`m_j` on $`U` ({name}`TauCeti.LocalSymbol`). This
+file shows that they have an _asymptotic sum_ on $`U`: a symbol $`b` of order $`m_0` on $`U` such
+that for every $`N` the remainder $`b - \sum_{j < N} a_j` is a symbol of order $`m_N` on $`U`
+({forward}`TauCeti.LocalSymbol.IsAsymptoticSum`,
+{forward}`TauCeti.LocalSymbol.exists_asymptoticSum`). It is unique modulo smoothing symbols on $`U`
+({forward}`TauCeti.LocalSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
 
 This is Borel's theorem for the symbols read in a chart of a manifold, whose estimates only hold on
-the compact subsets of the chart domain `U`. Such a symbol need not extend to a symbol on `ℝⁿ`, so
-the asymptotic summation of symbols on `ℝⁿ` (`TauCeti.Symbol.exists_asymptoticSum`) does not apply
-to it directly. It does apply after localization. Choose smooth compactly supported functions `ζₖ`
-on `U` which sum to `1` on `U` and are locally finite there, and cutoffs `χₖ` on `U` equal to `1`
-on the support of `ζₖ` (`IsOpen.exists_contDiff_decomposition_cutoff`). The cut-off symbols
-`χₖ aⱼ` extend to symbols on `ℝⁿ` (`TauCeti.LocalSymbol.extend`), with an asymptotic sum `Bₖ` on
-`ℝⁿ`. Then `b = ∑ₖ ζₖ Bₖ` is an asymptotic sum on `U`: near every position of `U` only finitely
-many `ζₖ` are nonzero, and there `b - ∑_{j < N} aⱼ = ∑ₖ ζₖ (Bₖ - ∑_{j < N} χₖ aⱼ)` is a finite sum
-of symbols of order `m_N` (`TauCeti.LocalSymbol.ofEventuallyEq`).
+the compact subsets of the chart domain $`U`. Such a symbol need not extend to a symbol on
+$`\mathbb{R}^n`, so the asymptotic summation of symbols on $`\mathbb{R}^n`
+({name}`TauCeti.Symbol.exists_asymptoticSum`) does not apply to it directly. It does apply after
+localization. Choose smooth compactly supported functions $`\zeta_k` on $`U` which sum to $`1` on
+$`U` and are locally finite there, and cutoffs $`\chi_k` on $`U` equal to $`1` on the support of
+$`\zeta_k` ({name}`IsOpen.exists_contDiff_decomposition_cutoff`). The cut-off symbols $`\chi_k a_j`
+extend to symbols on $`\mathbb{R}^n` ({name}`TauCeti.LocalSymbol.extend`), with an asymptotic sum
+$`B_k` on $`\mathbb{R}^n`. Then $`b = \sum_k \zeta_k B_k` is an asymptotic sum on $`U`: near every
+position of $`U` only finitely many $`\zeta_k` are nonzero, and there
+$`b - \sum_{j < N} a_j = \sum_k \zeta_k (B_k - \sum_{j < N} \chi_k a_j)` is a finite sum of symbols
+of order $`m_N` ({name}`TauCeti.LocalSymbol.ofEventuallyEq`).
 
-The construction also works for continuous families `aⱼ : T → S^{mⱼ}(U)` over a compact space `T`,
-continuity being for the topology of the symbols on `U`
-(`TauCeti.LocalSymbol.instTopologicalSpace`): there is a continuous family `b` whose remainders
-`b(τ) - ∑_{j < N} aⱼ(τ)` are continuous families of symbols of order `m_N` on `U`
-(`TauCeti.LocalSymbol.exists_continuous_asymptoticSum`). The
-asymptotic sums `Bₖ(τ)` on `ℝⁿ` are then chosen continuous in `τ`
-(`TauCeti.Symbol.exists_continuous_asymptoticSum`). A cutoff `ψ` with compact support in `U` meets
-only finitely many `ζₖ`, so `ψ (b(τ) - ∑_{j < N} aⱼ(τ))` is a finite sum of the continuous families
-`ψ ζₖ (Bₖ(τ) - ∑_{j < N} χₖ aⱼ(τ))`, and this is continuity on `U`
-(`TauCeti.LocalSymbol.continuous_iff_forall_continuous_extend`). Such families arise from
-homotopies of symbols read in a chart.
+The construction also works for continuous families $`a_j : T \to S^{m_j}(U)` over a compact space
+$`T`, continuity being for the topology of the symbols on $`U`
+({name}`TauCeti.LocalSymbol.instTopologicalSpace`): there is a continuous family $`b` whose
+remainders $`b(\tau) - \sum_{j < N} a_j(\tau)` are continuous families of symbols of order $`m_N` on
+$`U` ({forward}`TauCeti.LocalSymbol.exists_continuous_asymptoticSum`). The asymptotic sums
+$`B_k(\tau)` on $`\mathbb{R}^n` are then chosen continuous in $`\tau`
+({name}`TauCeti.Symbol.exists_continuous_asymptoticSum`). A cutoff $`\psi` with compact support in
+$`U` meets only finitely many $`\zeta_k`, so $`\psi (b(\tau) - \sum_{j < N} a_j(\tau))` is a finite
+sum of the continuous families $`\psi \zeta_k (B_k(\tau) - \sum_{j < N} \chi_k a_j(\tau))`, and this
+is continuity on $`U` ({name}`TauCeti.LocalSymbol.continuous_iff_forall_continuous_extend`). Such
+families arise from homotopies of symbols read in a chart.
 
-Such a family `b` is a *continuous asymptotic sum* of the `aⱼ`
-(`TauCeti.LocalSymbol.IsContinuousAsymptoticSum`), and these are unique modulo continuous families
-of smoothing symbols on `U` (`TauCeti.LocalSymbol.IsContinuousSmoothing`): another family `b'` is a
-continuous asymptotic sum of the `aⱼ` exactly when `b' - b` is continuous into every class
-`S^{m'}(U)`
-(`LocalSymbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`).
+Such a family $`b` is a _continuous asymptotic sum_ of the $`a_j`
+({forward}`TauCeti.LocalSymbol.IsContinuousAsymptoticSum`), and these are unique modulo continuous
+families of smoothing symbols on $`U` ({forward}`TauCeti.LocalSymbol.IsContinuousSmoothing`):
+another family $`b'` is a continuous asymptotic sum of the $`a_j` exactly when $`b' - b` is
+continuous into every class $`S^{m'}(U)`
+({forward (full := TauCeti.LocalSymbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub)}`LocalSymbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`).
 
 Asymptotic sums commute with restriction to smaller open sets
-(`TauCeti.LocalSymbol.IsAsymptoticSum.restrict`), with restriction of symbols on `ℝⁿ`
-(`TauCeti.Symbol.IsAsymptoticSum.restrict`), and with the cut-off extension to `ℝⁿ`
-(`TauCeti.LocalSymbol.IsAsymptoticSum.extend`).
+({forward}`TauCeti.LocalSymbol.IsAsymptoticSum.restrict`), with restriction of symbols on
+$`\mathbb{R}^n` ({forward}`TauCeti.Symbol.IsAsymptoticSum.restrict`), and with the cut-off extension
+to $`\mathbb{R}^n` ({forward}`TauCeti.LocalSymbol.IsAsymptoticSum.extend`).
 
-Applied to the cut-off terms `χ(ξ) a_{m-j}(x, ξ)` of homogeneous symbols on `U`, asymptotic
-summation constructs a classical symbol on `U` with any prescribed homogeneous terms
-(`TauCeti.LocalClassicalSymbol.exists_term_eq`). So the homogeneous terms identify the classical
-symbols of order `m` on `U` modulo the smoothing ones with all sequences of homogeneous symbols of
-degrees `m - j` on `U` (`TauCeti.LocalClassicalSymbol.termsEquiv`), as on `ℝⁿ`
-(`TauCeti.ClassicalSymbol.termsEquiv`). Asymptotic summation on `U` is what turns formal
-expansions read in a chart, such as the inverse-symbol recursion of an elliptic classical symbol
-on `U`, into actual symbols on `U`.
+Applied to the cut-off terms $`\chi(\xi) a_{m-j}(x, \xi)` of homogeneous symbols on $`U`, asymptotic
+summation constructs a classical symbol on $`U` with any prescribed homogeneous terms
+({forward}`TauCeti.LocalClassicalSymbol.exists_term_eq`). So the homogeneous terms identify the
+classical symbols of order $`m` on $`U` modulo the smoothing ones with all sequences of homogeneous
+symbols of degrees $`m - j` on $`U` ({forward}`TauCeti.LocalClassicalSymbol.termsEquiv`), as on
+$`\mathbb{R}^n` ({name}`TauCeti.ClassicalSymbol.termsEquiv`). Asymptotic summation on $`U` is what
+turns formal expansions read in a chart, such as the inverse-symbol recursion of an elliptic
+classical symbol on $`U`, into actual symbols on $`U`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Proposition 18.1.3.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, Proposition 2.3 and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Proposition 18.1.3.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, Proposition 2.3 and
   (2.55)–(2.57).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17).
 -/
 
@@ -89,8 +95,9 @@ namespace LocalSymbol
 
 /-! ### Asymptotic sums -/
 
-/-- A symbol `b` of order `m₀` on `U` is an *asymptotic sum* `b ∼ ∑ⱼ aⱼ` of symbols `aⱼ` of orders
-`mⱼ` on `U` if for every `N` the remainder `b - ∑_{j < N} aⱼ` is a symbol of order `m_N` on `U`. -/
+/-- A symbol {lean}`b` of order $`m_0` on {lean}`U` is an _asymptotic sum_ $`b \sim \sum_j a_j` of
+symbols $`a_j` of orders $`m_j` on {lean}`U` if for every $`N` the remainder $`b - \sum_{j < N} a_j`
+is a symbol of order $`m_N` on {lean}`U`. -/
 def IsAsymptoticSum {m : ℕ → ℝ} (b : LocalSymbol U V W (m 0)) (a : ∀ j, LocalSymbol U V W (m j)) :
     Prop :=
   ∀ N, ∃ r : LocalSymbol U V W (m N),
@@ -102,8 +109,8 @@ theorem isAsymptoticSum_iff {m : ℕ → ℝ} {b : LocalSymbol U V W (m 0)}
       b.coefficient - ∑ j ∈ Finset.range N, (a j).coefficient = r.coefficient :=
   Iff.rfl
 
-/-- Restricting an asymptotic sum on `U` and its terms to a smaller open set gives an asymptotic
-sum there. -/
+/-- Restricting an asymptotic sum on {lean}`U` and its terms to a smaller open set gives an
+asymptotic sum there. -/
 theorem IsAsymptoticSum.restrict {m : ℕ → ℝ} {b : LocalSymbol U V W (m 0)}
     {a : ∀ j, LocalSymbol U V W (m j)} (hb : b.IsAsymptoticSum a) (h : U' ≤ U) :
     (LocalSymbol.restrict h b).IsAsymptoticSum fun j => LocalSymbol.restrict h (a j) := fun N => by
@@ -113,8 +120,8 @@ theorem IsAsymptoticSum.restrict {m : ℕ → ℝ} {b : LocalSymbol U V W (m 0)}
   · simpa [hx, Finset.sum_apply] using congrFun hr (x, ξ)
   · simp [hx, Finset.sum_apply]
 
-/-- The cut-off extension to `ℝⁿ` of an asymptotic sum on `U` is an asymptotic sum of the cut-off
-extensions of its terms. -/
+/-- The cut-off extension to $`\mathbb{R}^n` of an asymptotic sum on {lean}`U` is an asymptotic sum
+of the cut-off extensions of its terms. -/
 theorem IsAsymptoticSum.extend {m : ℕ → ℝ} {b : LocalSymbol U V W (m 0)}
     {a : ∀ j, LocalSymbol U V W (m j)} (hb : b.IsAsymptoticSum a) {ψ : CoordinateSpace n → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U) :
@@ -130,11 +137,11 @@ section Family
 
 variable {T : Type*} [TopologicalSpace T]
 
-/-- A family `c : T → S^m(U)` of symbols on `U` is a *continuous family of smoothing symbols* if
-for every real order `m'` its coefficients are those of a continuous family `T → S^{m'}(U)` of
-symbols of order `m'` on `U`. Each `c τ` is then smoothing
-(`TauCeti.LocalSymbol.IsContinuousSmoothing.isSmoothing`), and `c` is continuous
-(`TauCeti.LocalSymbol.IsContinuousSmoothing.continuous`). -/
+/-- A family $`c : T \to S^m(U)` of symbols on {lean}`U` is a _continuous family of smoothing
+symbols_ if for every real order $`m'` its coefficients are those of a continuous family
+$`T \to S^{m'}(U)` of symbols of order $`m'` on {lean}`U`. Each $`c \tau` is then smoothing
+({forward}`TauCeti.LocalSymbol.IsContinuousSmoothing.isSmoothing`), and {lean}`c` is continuous
+({forward}`TauCeti.LocalSymbol.IsContinuousSmoothing.continuous`). -/
 def IsContinuousSmoothing {m : ℝ} (c : T → LocalSymbol U V W m) : Prop :=
   ∀ m' : ℝ, ∃ s : T → LocalSymbol U V W m', Continuous s ∧
     ∀ τ, (s τ).coefficient = (c τ).coefficient
@@ -144,19 +151,19 @@ theorem isContinuousSmoothing_iff {m : ℝ} {c : T → LocalSymbol U V W m} :
       ∀ τ, (s τ).coefficient = (c τ).coefficient :=
   Iff.rfl
 
-/-- The members of a continuous family of smoothing symbols on `U` are smoothing. -/
+/-- The members of a continuous family of smoothing symbols on {lean}`U` are smoothing. -/
 theorem IsContinuousSmoothing.isSmoothing {m : ℝ} {c : T → LocalSymbol U V W m}
     (hc : IsContinuousSmoothing c) (τ : T) : (c τ).IsSmoothing :=
   isSmoothing_iff.2 fun m' => (hc m').elim fun s hs => ⟨s τ, hs.2 τ⟩
 
-/-- A continuous family of smoothing symbols on `U` is continuous. -/
+/-- A continuous family of smoothing symbols on {lean}`U` is continuous. -/
 theorem IsContinuousSmoothing.continuous {m : ℝ} {c : T → LocalSymbol U V W m}
     (hc : IsContinuousSmoothing c) : Continuous c := by
   obtain ⟨s, hs, hsc⟩ := hc m
   rwa [show s = c from funext fun τ => LocalSymbol.ext (hsc τ)] at hs
 
-/-- A constant family is a continuous family of smoothing symbols on `U` exactly when its value
-is smoothing. -/
+/-- A constant family is a continuous family of smoothing symbols on {lean}`U` exactly when its
+value is smoothing. -/
 @[simp]
 theorem isContinuousSmoothing_const_iff [Nonempty T] {m : ℝ} {a : LocalSymbol U V W m} :
     IsContinuousSmoothing (fun _ : T => a) ↔ a.IsSmoothing := by
@@ -190,21 +197,21 @@ theorem IsContinuousSmoothing.smul {m : ℝ} {c : T → LocalSymbol U V W m}
   obtain ⟨s, hs, hsc⟩ := hc m'
   exact ⟨z • s, hs.const_smul z, fun τ => by simp [hsc]⟩
 
-/-- A family of symbols on `U` is a continuous family of smoothing symbols exactly when its
+/-- A family of symbols on {lean}`U` is a continuous family of smoothing symbols exactly when its
 negative is. -/
 @[simp]
 theorem isContinuousSmoothing_neg_iff {m : ℝ} {c : T → LocalSymbol U V W m} :
     IsContinuousSmoothing (-c) ↔ IsContinuousSmoothing c :=
   ⟨fun hc => neg_neg c ▸ hc.neg, IsContinuousSmoothing.neg⟩
 
-/-- Including a continuous family of smoothing symbols on `U` into a higher order gives a
+/-- Including a continuous family of smoothing symbols on {lean}`U` into a higher order gives a
 continuous family of smoothing symbols. -/
 theorem IsContinuousSmoothing.inclusion {m m' : ℝ} {c : T → LocalSymbol U V W m}
     (hc : IsContinuousSmoothing c) (h : m ≤ m') :
     IsContinuousSmoothing fun τ => inclusion h (c τ) :=
   fun m'' => (hc m'').imp fun _ hs => ⟨hs.1, fun τ => by rw [hs.2, coefficient_inclusion]⟩
 
-/-- Including a family of symbols on `U` into a higher order does not change whether it is a
+/-- Including a family of symbols on {lean}`U` into a higher order does not change whether it is a
 continuous family of smoothing symbols. -/
 @[simp]
 theorem isContinuousSmoothing_inclusion_iff {m m' : ℝ} {c : T → LocalSymbol U V W m}
@@ -213,11 +220,13 @@ theorem isContinuousSmoothing_inclusion_iff {m m' : ℝ} {c : T → LocalSymbol 
   ⟨fun hc m'' => (hc m'').imp fun _ hs => ⟨hs.1, fun τ => by rw [hs.2, coefficient_inclusion]⟩,
     (·.inclusion h)⟩
 
-/-- A family `b : T → S^{m₀}(U)` of symbols on `U` is a *continuous asymptotic sum* `b ∼ ∑ⱼ aⱼ`
-of families `aⱼ : T → S^{mⱼ}(U)` if for every `N` the remainders `b(τ) - ∑_{j < N} aⱼ(τ)` are the
-coefficients of a continuous family `T → S^{m_N}(U)` of symbols of order `m_N` on `U`. Then `b` is
-continuous (`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.continuous`) and each `b τ` is an
-asymptotic sum of the `aⱼ τ` (`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.isAsymptoticSum`). -/
+/-- A family $`b : T \to S^{m_0}(U)` of symbols on {lean}`U` is a _continuous asymptotic sum_
+$`b \sim \sum_j a_j` of families $`a_j : T \to S^{m_j}(U)` if for every $`N` the remainders
+$`b(\tau) - \sum_{j < N} a_j(\tau)` are the coefficients of a continuous family $`T \to S^{m_N}(U)`
+of symbols of order $`m_N` on {lean}`U`. Then {lean}`b` is continuous
+({forward}`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.continuous`) and each $`b \tau` is an
+asymptotic sum of the $`a_j \tau`
+({forward}`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.isAsymptoticSum`). -/
 def IsContinuousAsymptoticSum {m : ℕ → ℝ} (b : T → LocalSymbol U V W (m 0))
     (a : ∀ j, T → LocalSymbol U V W (m j)) : Prop :=
   ∀ N, ∃ r : T → LocalSymbol U V W (m N), Continuous r ∧
@@ -229,21 +238,21 @@ theorem isContinuousAsymptoticSum_iff {m : ℕ → ℝ} {b : T → LocalSymbol U
       ∀ τ, (b τ).coefficient - ∑ j ∈ Finset.range N, (a j τ).coefficient = (r τ).coefficient :=
   Iff.rfl
 
-/-- A continuous asymptotic sum on `U` is continuous, being its remainder after no terms. -/
+/-- A continuous asymptotic sum on {lean}`U` is continuous, being its remainder after no terms. -/
 theorem IsContinuousAsymptoticSum.continuous {m : ℕ → ℝ} {b : T → LocalSymbol U V W (m 0)}
     {a : ∀ j, T → LocalSymbol U V W (m j)} (hb : IsContinuousAsymptoticSum b a) :
     Continuous b := by
   obtain ⟨r, hr, hbr⟩ := hb 0
   rwa [show r = b from funext fun τ => LocalSymbol.ext (by simpa using (hbr τ).symm)] at hr
 
-/-- Each member of a continuous asymptotic sum on `U` is an asymptotic sum. -/
+/-- Each member of a continuous asymptotic sum on {lean}`U` is an asymptotic sum. -/
 theorem IsContinuousAsymptoticSum.isAsymptoticSum {m : ℕ → ℝ} {b : T → LocalSymbol U V W (m 0)}
     {a : ∀ j, T → LocalSymbol U V W (m j)} (hb : IsContinuousAsymptoticSum b a) (τ : T) :
     (b τ).IsAsymptoticSum fun j => a j τ :=
   fun N => (hb N).elim fun r hr => ⟨r τ, hr.2 τ⟩
 
-/-- A constant family is a continuous asymptotic sum on `U` of constant families exactly when its
-value is an asymptotic sum of their values. -/
+/-- A constant family is a continuous asymptotic sum on {lean}`U` of constant families exactly when
+its value is an asymptotic sum of their values. -/
 @[simp]
 theorem isContinuousAsymptoticSum_const_iff [Nonempty T] {m : ℕ → ℝ}
     {b : LocalSymbol U V W (m 0)} {a : ∀ j, LocalSymbol U V W (m j)} :
@@ -252,11 +261,11 @@ theorem isContinuousAsymptoticSum_const_iff [Nonempty T] {m : ℕ → ℝ}
   obtain ⟨r, hr⟩ := h N
   exact ⟨fun _ => r, continuous_const, fun _ => hr⟩
 
-/-- **Uniqueness of continuous asymptotic sums on an open set.** Continuous asymptotic sums on `U`
-are unique modulo continuous families of smoothing symbols on `U`: if `b` is a continuous
-asymptotic sum of families `aⱼ` whose orders tend to `-∞`, then `b'` is one exactly when `b' - b`
-is a continuous family of smoothing symbols. This holds over every parameter space `T`, compact or
-not. -/
+/-- *Uniqueness of continuous asymptotic sums on an open set.* Continuous asymptotic sums on
+{lean}`U` are unique modulo continuous families of smoothing symbols on {lean}`U`: if {lean}`b` is a
+continuous asymptotic sum of families $`a_j` whose orders tend to $`-\infty`, then {lean}`b'` is one
+exactly when $`b' - b` is a continuous family of smoothing symbols. This holds over every parameter
+space {lean}`T`, compact or not. -/
 theorem IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub
     {m : ℕ → ℝ} (hm' : Tendsto m atTop atBot) {a : ∀ j, T → LocalSymbol U V W (m j)}
     {b b' : T → LocalSymbol U V W (m 0)} (hb : IsContinuousAsymptoticSum b a) :
@@ -279,9 +288,9 @@ end Family
 
 /-! ### Uniqueness of asymptotic sums -/
 
-/-- Asymptotic sums on `U` are unique modulo smoothing symbols: if `b` is an asymptotic sum of
-symbols `aⱼ` on `U` whose orders tend to `-∞`, then `b'` is one exactly when `b' - b` is
-smoothing. -/
+/-- Asymptotic sums on {lean}`U` are unique modulo smoothing symbols: if {lean}`b` is an asymptotic
+sum of symbols $`a_j` on {lean}`U` whose orders tend to $`-\infty`, then {lean}`b'` is one exactly
+when $`b' - b` is smoothing. -/
 theorem IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub {m : ℕ → ℝ}
     (hm' : Tendsto m atTop atBot) {a : ∀ j, LocalSymbol U V W (m j)}
     {b b' : LocalSymbol U V W (m 0)} (hb : b.IsAsymptoticSum a) :
@@ -295,15 +304,16 @@ theorem IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub {m : ℕ → ℝ}
 
 /-! ### Existence of asymptotic sums -/
 
-/-- The glued sum `∑ₖ ζₖ(x) Bₖ(x, ξ)` of symbols `Bₖ` on `ℝⁿ` weighted by functions `ζₖ` of the
-position. -/
+/-- The glued sum $`\sum_k \zeta_k(x) B_k(x, \xi)` of symbols $`B_k` on $`\mathbb{R}^n` weighted by
+functions $`\zeta_k` of the position. -/
 private def gluedSum {m : ℝ} (ζ : ℕ → CoordinateSpace n → ℝ) (B : ℕ → Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) : V →L[ℂ] W :=
   ∑ᶠ k, ζ k p.1 • (B k).coefficient p
 
-/-- At a position `y` where only the first `M` weights `ζₖ` are nonzero and they sum to `1`, each
-`ζₖ` being supported where the cutoff `χₖ` equals `1`, the glued sum of symbols `Bₖ` differs from
-`∑_{j < N} aⱼ` by `∑_{k < M} ζₖ(y) (Bₖ - ∑_{j < N} χₖ(y) aⱼ)`. -/
+/-- At a position {lean}`y` where only the first {lean}`M` weights $`\zeta_k` are nonzero and they
+sum to $`1`, each $`\zeta_k` being supported where the cutoff $`\chi_k` equals $`1`, the glued sum
+of symbols $`B_k` differs from $`\sum_{j < N} a_j` by
+$`\sum_{k < M} \zeta_k(y) (B_k - \sum_{j < N} \chi_k(y) a_j)`. -/
 private theorem gluedSum_sub_eq_sum {μ : ℝ} {m : ℕ → ℝ} {a : ∀ j, LocalSymbol U V W (m j)}
     {ζ χ : ℕ → CoordinateSpace n → ℝ} (hζχ : ∀ k y, ζ k y * χ k y = ζ k y)
     (B : ℕ → Symbol n V W μ) {y : CoordinateSpace n} {M : ℕ} (hzero : ∀ k, M ≤ k → ζ k y = 0)
@@ -321,10 +331,10 @@ private theorem gluedSum_sub_eq_sum {μ : ℝ} {m : ℕ → ℝ} {a : ∀ j, Loc
       one_smul]
   simp only [hglued, ha, ← Finset.sum_sub_distrib, smul_sub]
 
-/-- If the weights `ζₖ` sum to `1` near a position `x` of `U` and only the first `M` of them are
-nonzero there, and each `ζₖ` is supported where the cutoff `χₖ` equals `1`, then near `x` the
-glued sum of asymptotic sums `Bₖ` of the cut-off symbols `χₖ aⱼ` differs from `∑_{j < N} aⱼ` by a
-symbol of order `m_N` on `ℝⁿ`. -/
+/-- If the weights $`\zeta_k` sum to $`1` near a position {lean}`x` of {lean}`U` and only the first
+{lean}`M` of them are nonzero there, and each $`\zeta_k` is supported where the cutoff $`\chi_k`
+equals $`1`, then near {lean}`x` the glued sum of asymptotic sums $`B_k` of the cut-off symbols
+$`\chi_k a_j` differs from $`\sum_{j < N} a_j` by a symbol of order $`m_N` on $`\mathbb{R}^n`. -/
 private theorem exists_eventually_eq_gluedSum_sub {m : ℕ → ℝ} {a : ∀ j, LocalSymbol U V W (m j)}
     {ζ χ : ℕ → CoordinateSpace n → ℝ}
     (hζ : ∀ k, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ U)
@@ -347,9 +357,9 @@ private theorem exists_eventually_eq_gluedSum_sub {m : ℕ → ℝ} {a : ∀ j, 
       image_eq_zero_of_notMem_tsupport fun h => hy ((hζ k).2.2 h)
     simp [hζy, gluedSum, (a _).coefficient_of_notMem y hy η]
 
-/-- If near every position of `U` only finitely many of the weights `ζₖ` are nonzero and they sum
-to `1`, then on every compact subset `K` of `U` the weights `ζₖ` with `k ≥ M` vanish and the first
-`M` of them sum to `1`, for one `M`. -/
+/-- If near every position of {lean}`U` only finitely many of the weights $`\zeta_k` are nonzero and
+they sum to $`1`, then on every compact subset {lean}`K` of {lean}`U` the weights $`\zeta_k` with
+$`k \ge M` vanish and the first $`M` of them sum to $`1`, for one $`M`. -/
 private theorem exists_forall_mem_weights {ζ : ℕ → CoordinateSpace n → ℝ}
     (hloc : ∀ x ∈ U, ∃ M, ∀ᶠ y in 𝓝 x,
       (∀ k, M ≤ k → ζ k y = 0) ∧ ∀ M', M ≤ M' → ∑ k ∈ Finset.range M', ζ k y = 1)
@@ -363,10 +373,10 @@ private theorem exists_forall_mem_weights {ζ : ℕ → CoordinateSpace n → �
       ⟨fun k hk => hy.1 k (hMM'.trans hk), fun N hN => hy.2 N (hMM'.trans hN)⟩)
   exact ⟨M, fun y hy => (interior_subset (hM hy)).imp_right fun h => h M le_rfl⟩
 
-/-- Let `r` be the glued sum of symbols `Bₖ` minus `∑_{j < N} aⱼ`, where `Bₖ - ∑_{j < N} χₖ aⱼ` is
-the symbol `Rₖ`. If the weights `ζₖ` with `k ≥ M` vanish on the support of a cutoff `ψ` and the
-first `M` of them sum to `1` there, then the cut-off extension `ψ r` is the finite sum of the
-products `ψ ζₖ Rₖ`. -/
+/-- Let {lean}`r` be the glued sum of symbols $`B_k` minus $`\sum_{j < N} a_j`, where
+$`B_k - \sum_{j < N} \chi_k a_j` is the symbol $`R_k`. If the weights $`\zeta_k` with $`k \ge M`
+vanish on the support of a cutoff {lean}`ψ` and the first {lean}`M` of them sum to $`1` there, then
+the cut-off extension $`\psi r` is the finite sum of the products $`\psi \zeta_k R_k`. -/
 private theorem extend_eq_sum_extend {μ : ℝ} {m : ℕ → ℝ} {a : ∀ j, LocalSymbol U V W (m j)}
     {ζ χ : ℕ → CoordinateSpace n → ℝ} (hζ : ∀ k, ContDiff ℝ ∞ (ζ k))
     (hχ : ∀ k, ContDiff ℝ ∞ (χ k) ∧ HasCompactSupport (χ k) ∧ tsupport (χ k) ⊆ U)
@@ -390,12 +400,13 @@ private theorem extend_eq_sum_extend {μ : ℝ} {m : ℕ → ℝ} {a : ∀ j, Lo
         (hM x hx).2, hRk, Finset.smul_sum, smul_smul]
   · simp [image_eq_zero_of_notMem_tsupport hx, Symbol.coefficient_sum]
 
-/-- **Asymptotic summation with parameters on an open set** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real
-orders tending to `-∞`, let `T` be a compact space, and let `aⱼ : T → S^{mⱼ}(U)` be continuous
-families of symbols on the open set `U`. Then they have a continuous asymptotic sum: a family
-`b : T → S^{m₀}(U)` such that for every `N` the remainders `b(τ) - ∑_{j < N} aⱼ(τ)` form a
-continuous family of symbols of order `m_N` on `U`. In particular `b` is continuous
-(`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.continuous`). -/
+/-- *Asymptotic summation with parameters on an open set* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be
+real orders tending to $`-\infty`, let {lean}`T` be a compact space, and let
+$`a_j : T \to S^{m_j}(U)` be continuous families of symbols on the open set {lean}`U`. Then they
+have a continuous asymptotic sum: a family $`b : T \to S^{m_0}(U)` such that for every $`N` the
+remainders $`b(\tau) - \sum_{j < N} a_j(\tau)` form a continuous family of symbols of order $`m_N`
+on {lean}`U`. In particular $`b` is continuous
+({name}`TauCeti.LocalSymbol.IsContinuousAsymptoticSum.continuous`). -/
 theorem exists_continuous_asymptoticSum {T : Type*} [TopologicalSpace T] [CompactSpace T]
     {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     {a : ∀ j, T → LocalSymbol U V W (m j)} (ha : ∀ j, Continuous (a j)) :
@@ -448,10 +459,10 @@ theorem exists_continuous_asymptoticSum {T : Type*} [TopologicalSpace T] [Compac
   refine ⟨r 0, fun N => ⟨r N, hrc N, fun τ => ?_⟩⟩
   simp [r]
 
-/-- **Asymptotic summation on an open set** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to
-`-∞`, and let `aⱼ` be symbols of order `mⱼ` on the open set `U`. Then there is a symbol `b` of order
-`m₀` on `U` such that for every `N` the remainder `b - ∑_{j < N} aⱼ` is a symbol of order `m_N` on
-`U`. -/
+/-- *Asymptotic summation on an open set* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be real orders
+tending to $`-\infty`, and let $`a_j` be symbols of order $`m_j` on the open set {lean}`U`. Then
+there is a symbol $`b` of order $`m_0` on {lean}`U` such that for every $`N` the remainder
+$`b - \sum_{j < N} a_j` is a symbol of order $`m_N` on {lean}`U`. -/
 theorem exists_asymptoticSum {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     (a : ∀ j, LocalSymbol U V W (m j)) : ∃ b : LocalSymbol U V W (m 0), b.IsAsymptoticSum a := by
   obtain ⟨b, hb⟩ := exists_continuous_asymptoticSum (T := Unit) hm hm' (a := fun j _ => a j)
@@ -460,8 +471,8 @@ theorem exists_asymptoticSum {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto 
 
 end LocalSymbol
 
-/-- Restricting an asymptotic sum on `ℝⁿ` and its terms to an open set `U` gives an asymptotic sum
-on `U`. -/
+/-- Restricting an asymptotic sum on $`\mathbb{R}^n` and its terms to an open set {lean}`U` gives an
+asymptotic sum on {lean}`U`. -/
 theorem Symbol.IsAsymptoticSum.restrict {m : ℕ → ℝ} {b : Symbol n V W (m 0)}
     {a : ∀ j, Symbol n V W (m j)} (hb : b.IsAsymptoticSum a) :
     (b.restrict U).IsAsymptoticSum fun j => (a j).restrict U := by
@@ -477,9 +488,9 @@ namespace LocalClassicalSymbol
 
 variable {m : ℝ}
 
-/-- **Borel summation of homogeneous terms on an open set.** Every sequence of homogeneous symbols
-`a_{m-j}` of degrees `m - j` on `U` is the sequence of homogeneous terms of a classical symbol of
-order `m` on `U`. -/
+/-- *Borel summation of homogeneous terms on an open set.* Every sequence of homogeneous symbols
+$`a_{m-j}` of degrees $`m - j` on {lean}`U` is the sequence of homogeneous terms of a classical
+symbol of order {lean}`m` on {lean}`U`. -/
 theorem exists_term_eq (a : ∀ j : ℕ, LocalHomogeneousSymbol U V W (m - j)) :
     ∃ b : LocalClassicalSymbol U V W m, b.term = a := by
   let χ : FrequencyCutoff (CoordinateSpace n) := default
@@ -493,16 +504,17 @@ theorem exists_term_eq (a : ∀ j : ℕ, LocalHomogeneousSymbol U V W (m - j)) :
   obtain ⟨r, hr⟩ := hb N
   exact ⟨r, fun p => by simp [← hr, Finset.sum_apply]⟩
 
-/-- Every sequence of homogeneous terms of degrees `m - j` on `U` is the expansion of a classical
-symbol of order `m` on `U`. -/
+/-- Every sequence of homogeneous terms of degrees $`m - j` on {lean}`U` is the expansion of a
+classical symbol of order {lean}`m` on {lean}`U`. -/
 theorem termsLinearMap_surjective : Function.Surjective (termsLinearMap U V W m) :=
   fun a => (exists_term_eq a).imp fun b hb => (termsLinearMap_apply b).trans hb
 
 variable (U V W m) in
-/-- Classical symbols of order `m` on `U` modulo smoothing symbols are the formal sums of
-homogeneous terms of degrees `m - j` on `U`: the homogeneous terms identify the quotient by the
-kernel of `TauCeti.LocalClassicalSymbol.termsLinearMap`, the smoothing classical symbols on `U`
-(`TauCeti.LocalClassicalSymbol.mem_ker_termsLinearMap`), with all sequences of homogeneous terms. -/
+/-- Classical symbols of order {lean}`m` on {lean}`U` modulo smoothing symbols are the formal sums
+of homogeneous terms of degrees $`m - j` on {lean}`U`: the homogeneous terms identify the quotient
+by the kernel of {name}`TauCeti.LocalClassicalSymbol.termsLinearMap`, the smoothing classical
+symbols on {lean}`U` ({name}`TauCeti.LocalClassicalSymbol.mem_ker_termsLinearMap`), with all
+sequences of homogeneous terms. -/
 def termsEquiv : (LocalClassicalSymbol U V W m ⧸ LinearMap.ker (termsLinearMap U V W m)) ≃ₗ[ℂ]
     ∀ j : ℕ, LocalHomogeneousSymbol U V W (m - j) :=
   (termsLinearMap U V W m).quotKerEquivOfSurjective termsLinearMap_surjective

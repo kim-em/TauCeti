@@ -12,74 +12,89 @@ import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Fourier–Schur estimate for coefficients with position regularity
 
-Let `p(x, ξ)` be a continuous coefficient on `ℝⁿ × ℝⁿ` with values in `V →L[ℂ] W` that vanishes
-for positions `x` outside a compact set `K`, and let `Op(p) u (x) = ∫ exp(2πi ⟪ζ, x⟫) p(x, 2πζ)
-(𝓕 u ζ) dζ` be its left quantization on Schwartz functions (`TauCeti.quantizeSchwartzValue`). This
-file proves the Sobolev estimate
+Let $`p(x, \xi)` be a continuous coefficient on $`\mathbb{R}^n \times \mathbb{R}^n` with values in
+$`V \to W`, continuous $`\mathbb{C}`-linear maps from $`V` to $`W` that vanishes for positions $`x`
+outside a compact set $`K`, and let
+$`\operatorname{Op}(p) u (x) = \int \exp(2\pi i \langle\zeta, x\rangle) p(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+be its left quantization on Schwartz functions ({name}`TauCeti.quantizeSchwartzValue`). This file
+proves the Sobolev estimate
 
-`‖Op(p) u‖_{H^{s - m}} ≤ C A ‖u‖_{H^s}`
+$`\|\operatorname{Op}(p) u\|_{H^{s - m}} \le C A \|u\|_{H^s}`
 
-on the Fourier side, under bounds `‖∂ₓ^α p(x, ξ)‖ ≤ A ⟨ξ⟩ ^ m` on the position derivatives of order
-at most `N = ⌈|s - m|⌉₊ + n + 1` only
-(`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`). The
-constant `C` depends on `n`, `m`, `s` and `K`, not on `p`. No derivative of `p` in the frequency
-enters, and the position slices need only be `C^N`, so `p` need not be a symbol: for instance
-`q(x, ξ) χ(y)` on `ℝ^k × ℝ^l`, for a symbol `q` of order `m ≥ 0` on `ℝ^k` vanishing for positions
-`x` outside a compact set and a compactly supported smooth `χ`, vanishes for positions outside a
-compact set and satisfies these bounds with the weight `⟨(ξ, η)⟩ ^ m`, while its frequency
-derivatives of order larger than `m` do not decay in the frequency `η` of the second factor.
-Estimates for such coefficients, linear in `A`, are what give operator-norm bounds `C ε` for
-differences of quantizations whose position derivatives are `O(ε ⟨ξ⟩ ^ m)`.
+on the Fourier side, under bounds $`\|\partial_x^\alpha p(x, \xi)\| \le A \langle\xi\rangle^m` on
+the position derivatives of order at most $`N = \lceil|s - m|\rceil_+ + n + 1` only
+({forward}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`).
+The constant $`C` depends on $`n`, $`m`, $`s` and $`K`, not on $`p`. No derivative of $`p` in the
+frequency enters, and the position slices need only be $`C^N`, so $`p` need not be a symbol: for
+instance $`q(x, \xi) \chi(y)` on $`\mathbb{R}^k \times \mathbb{R}^l`, for a symbol $`q` of order
+$`m \ge 0` on $`\mathbb{R}^k` vanishing for positions $`x` outside a compact set and a compactly
+supported smooth $`\chi`, vanishes for positions outside a compact set and satisfies these bounds
+with the weight $`\langle(\xi, \eta)\rangle^m`, while its frequency derivatives of order larger than
+$`m` do not decay in the frequency $`\eta` of the second factor. Estimates for such coefficients,
+linear in $`A`, are what give operator-norm bounds $`C \varepsilon` for differences of quantizations
+whose position derivatives are $`O(\varepsilon \langle\xi\rangle^m)`.
 
 ## The argument
 
-Taking the Fourier transform of `Op(p) u` in `x` gives
-`𝓕 (Op(p) u) ξ = ∫ p̂(ξ - ζ, 2πζ) (𝓕 u ζ) dζ` (`TauCeti.fourier_quantizeSchwartzValue`), where
-`p̂(η, ξ)` is the Fourier transform of the position slice `x ↦ p(x, ξ)` at `η`. Integrating by parts
-`N` times in the position gives the decay `(1 + ‖η‖) ^ N ‖p̂(η, ξ)‖ ≤ 2 ^ N A vol(K) ⟨ξ⟩ ^ m`
-(`TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`). Peetre's inequality
-`⟨ξ⟩ ^ (s - m) ≤ 2 ^ (|s - m| / 2) ⟨ξ - ζ⟩ ^ |s - m| ⟨ζ⟩ ^ (s - m)` then bounds
-`⟨ξ⟩ ^ (s - m) ‖𝓕 (Op(p) u) ξ‖` by the integral of the convolution kernel
-`k(ξ - ζ) = (1 + ‖ξ - ζ‖) ^ (|s - m| - N)`, which is integrable since `N > n + |s - m|`, against
-`⟨ζ⟩ ^ s ‖𝓕 u ζ‖`. Schur's test (`TauCeti.eLpNorm_lintegral_mul_le`) bounds this in `L²` by
-`‖k‖₁` times the `L²` norm of `⟨ζ⟩ ^ s 𝓕 u`, which is the `H^s` norm of `u`. The step from a
-decay bound on `p̂` to the estimate is
-`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`; for symbols it gives
-the Sobolev mapping theorem `TauCeti.Symbol.quantizeSobolev`.
+Taking the Fourier transform of $`\operatorname{Op}(p) u` in $`x` gives
+$`\mathcal{F} (\operatorname{Op}(p) u)(\xi) = \int \hat{p}(\xi - \zeta, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+({forward}`TauCeti.fourier_quantizeSchwartzValue`), where $`\hat{p}(\eta, \xi)` is the Fourier
+transform of the position slice $`x \mapsto p(x, \xi)` at $`\eta`. Integrating by parts $`N` times
+in the position gives the decay
+$`(1 + \|\eta\|)^N \|\hat{p}(\eta, \xi)\| \le 2^N A \operatorname{vol}(K) \langle\xi\rangle^m`
+({name}`TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`). Peetre's inequality
+$`\langle\xi\rangle^{s - m} \le 2^{|s - m| / 2} \langle\xi - \zeta\rangle^{|s - m|} \langle\zeta\rangle^{s - m}`
+then bounds $`\langle\xi\rangle^{s - m} \|\mathcal{F} (\operatorname{Op}(p) u) \xi\|` by the
+integral of the convolution kernel $`k(\xi - \zeta) = (1 + \|\xi - \zeta\|)^{|s - m| - N}`, which is
+integrable since $`N > n + |s - m|`, against $`\langle\zeta\rangle^s \|\mathcal{F} u \zeta\|`.
+Schur's test ({name}`TauCeti.eLpNorm_lintegral_mul_le`) bounds this in $`L^2` by $`\|k\|_1` times
+the $`L^2` norm of $`\langle\zeta\rangle^s \mathcal{F} u`, which is the $`H^s` norm of $`u`. The
+step from a decay bound on $`\hat{p}` to the estimate is
+{forward}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`; for symbols it
+gives the Sobolev mapping theorem
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Sobolev")}`TauCeti.Symbol.quantizeSobolev`.
 
-A coefficient `g` that does not vanish at positions outside a compact set is first localized by a
-smooth compactly supported `ψ`: `ψ Op(g) = Op(ψ g)`, and by the Leibniz rule the position
-derivatives of `ψ g` are bounded by those of `g` on the support of `ψ`
-(`TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`). This
-is the form used for differences of quantizations that are close in their position derivatives
+A coefficient $`g` that does not vanish at positions outside a compact set is first localized by a
+smooth compactly supported $`\psi`: $`\psi \operatorname{Op}(g) = \operatorname{Op}(\psi g)`, and by
+the Leibniz rule the position derivatives of $`\psi g` are bounded by those of $`g` on the support
+of $`\psi`
+({forward}`TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`).
+This is the form used for differences of quantizations that are close in their position derivatives
 only, such as the cut-off lifts of symbols to a product
-(`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`).
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.ConicLift")}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`).
 
 ## Main results
 
-* `TauCeti.fourier_integral_fourierChar_smul_apply`: the Fourier transform of
-  `x ↦ ∫ exp(2πi ⟪ζ, x⟫) p(x, g ζ) (𝓕 u ζ) dζ` is `ξ ↦ ∫ p̂(ξ - ζ, g ζ) (𝓕 u ζ) dζ`, for a
-  continuous frequency map `g`.
-* `TauCeti.fourier_quantizeSchwartzValue`: `𝓕 (Op(p) u) ξ = ∫ p̂(ξ - ζ, 2πζ) (𝓕 u ζ) dζ`.
-* `TauCeti.rpow_mul_norm_fourier_apply_le`: the pointwise kernel bound
-  `⟨ξ⟩ ^ (s - m) ‖p̂(ξ - ζ, 2πζ) v‖ ≤ B k(ξ - ζ) ⟨ζ⟩ ^ s ‖v‖` from a decay bound on `p̂`.
-* `TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`: the Sobolev estimate
-  with a constant linear in a decay constant of `p̂`.
-* `TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`: the
-  Sobolev estimate with a constant linear in bounds on finitely many position derivatives of `p`.
-* `TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`: the
-  same for `ψ Op(g)`, with bounds on the position derivatives of `g` on the support of `ψ` only,
-  linear in a common scale `c`.
+* {forward}`TauCeti.fourier_integral_fourierChar_smul_apply`: the Fourier transform of
+  $`x \mapsto \int \exp(2\pi i \langle\zeta, x\rangle) p(x, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`
+  is $`\xi \mapsto \int \hat{p}(\xi - \zeta, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`, for a
+  continuous frequency map $`g`.
+* {forward}`TauCeti.fourier_quantizeSchwartzValue`:
+  $`\mathcal{F} (\operatorname{Op}(p) u)(\xi) = \int \hat{p}(\xi - \zeta, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`.
+* {forward}`TauCeti.rpow_mul_norm_fourier_apply_le`: the pointwise kernel bound
+  $`\langle\xi\rangle^{s - m} \|\hat{p}(\xi - \zeta, 2\pi\zeta) v\| \le B k(\xi - \zeta) \langle\zeta\rangle^s \|v\|`
+  from a decay bound on $`\hat{p}`.
+* {forward}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`: the Sobolev
+  estimate with a constant linear in a decay constant of $`\hat{p}`.
+* {forward}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`:
+  the Sobolev estimate with a constant linear in bounds on finitely many position derivatives of
+  $`p`.
+* {forward}`TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`:
+  the same for $`\psi \operatorname{Op}(g)`, with bounds on the position derivatives of $`g` on the
+  support of $`\psi` only, linear in a common scale $`c`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.13.
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.13.
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.18 (Schur's test).
 -/
 
@@ -101,9 +116,9 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
 section Fourier
 
 /-- The integrand of the double integral giving the Fourier transform of
-`x ↦ ∫ exp(2πi ⟪ζ, x⟫) p(x, g ζ) (𝓕 u ζ) dζ` is integrable in the position and the frequency: it is
-dominated by the indicator of `K` times the integrable function `C ⟨g ζ⟩ ^ m ‖𝓕 u ζ‖` of the
-frequency. -/
+$`x \mapsto \int \exp(2\pi i \langle\zeta, x\rangle) p(x, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`
+is integrable in the position and the frequency: it is dominated by the indicator of {lean}`K` times
+the integrable function $`C \langle g \zeta\rangle^m \|\mathcal{F} u \zeta\|` of the frequency. -/
 private theorem integrable_fourierChar_smul_apply (hp : Continuous p) (hK : IsCompact K)
     {C : ℝ} (hC : ∀ x ∈ K, ∀ ξ, ‖p (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (hKp : ∀ x ∉ K, ∀ ξ, p (x, ξ) = 0) (u : 𝓢(CoordinateSpace n, V))
@@ -125,12 +140,16 @@ private theorem integrable_fourierChar_smul_apply (hp : Continuous p) (hK : IsCo
   · rw [Set.indicator_of_notMem hx, zero_mul]
     simp [hKp q.1 hx]
 
-/-- **The Fourier transform of a quantization integral.** For a continuous coefficient `p` that
-vanishes at positions outside a compact set `K`, with `‖p(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` on `K`, and a
-continuous frequency map `g` such that `⟨g ζ⟩ ^ m ‖𝓕 u ζ‖` is integrable, the Fourier transform of
-`x ↦ ∫ exp(2πi ⟪ζ, x⟫) p(x, g ζ) (𝓕 u ζ) dζ` is `ξ ↦ ∫ p̂(ξ - ζ, g ζ) (𝓕 u ζ) dζ`, where
-`p̂(η, ξ)` is the Fourier transform of the position slice `x ↦ p(x, ξ)` at `η`. For `g ζ = 2πζ`
-this is the Fourier transform of the quantization (`TauCeti.fourier_quantizeSchwartzValue`). -/
+/-- *The Fourier transform of a quantization integral.* For a continuous coefficient {lean}`p` that
+vanishes at positions outside a compact set {lean}`K`, with
+$`\|p(x, \xi)\| \le C \langle\xi\rangle^m` on {lean}`K`, and a continuous frequency map {lean}`g`
+such that $`\langle g \zeta\rangle^m \|\mathcal{F} u \zeta\|` is integrable, the Fourier transform
+of
+$`x \mapsto \int \exp(2\pi i \langle\zeta, x\rangle) p(x, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`
+is $`\xi \mapsto \int \hat{p}(\xi - \zeta, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`, where
+$`\hat{p}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto p(x, \xi)` at
+$`\eta`. For $`g(\zeta) = 2\pi\zeta` this is the Fourier transform of the quantization
+({forward}`TauCeti.fourier_quantizeSchwartzValue`). -/
 theorem fourier_integral_fourierChar_smul_apply (hp : Continuous p) (hK : IsCompact K)
     {C : ℝ} (hC : ∀ x ∈ K, ∀ ξ, ‖p (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (hKp : ∀ x ∉ K, ∀ ξ, p (x, ξ) = 0) (u : 𝓢(CoordinateSpace n, V))
@@ -163,10 +182,12 @@ theorem fourier_integral_fourierChar_smul_apply (hp : Continuous p) (hK : IsComp
         rw [Real.fourier_eq, ContinuousLinearMap.integral_apply hint]
         simp only [hF, Circle.smul_def, smul_apply]
 
-/-- **The Fourier transform of the quantization.** For a continuous coefficient `p` that vanishes
-at positions outside a compact set `K`, with `‖p(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` on `K`,
-`𝓕 (Op(p) u) ξ = ∫ p̂(ξ - ζ, 2πζ) (𝓕 u ζ) dζ`, where `p̂(η, ξ)` is the Fourier transform of the
-position slice `x ↦ p(x, ξ)` at `η`. -/
+/-- *The Fourier transform of the quantization.* For a continuous coefficient {lean}`p` that
+vanishes at positions outside a compact set {lean}`K`, with
+$`\|p(x, \xi)\| \le C \langle\xi\rangle^m` on {lean}`K`,
+$`\mathcal{F} (\operatorname{Op}(p) u)(\xi) = \int \hat{p}(\xi - \zeta, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`,
+where $`\hat{p}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto p(x, \xi)` at
+$`\eta`. -/
 theorem fourier_quantizeSchwartzValue (hp : Continuous p) (hK : IsCompact K)
     {C : ℝ} (hC : ∀ x ∈ K, ∀ ξ, ‖p (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (hKp : ∀ x ∉ K, ∀ ξ, p (x, ξ) = 0) (u : 𝓢(CoordinateSpace n, V)) (ξ : CoordinateSpace n) :
@@ -191,17 +212,17 @@ end Fourier
 
 section Estimate
 
-/-- A decay constant of `p̂` is nonnegative. -/
+/-- A decay constant of $`\hat{p}` is nonnegative. -/
 private theorem nonneg_of_decay {C₀ : ℝ} {N : ℕ}
     (hdecay : ∀ η ξ : CoordinateSpace n,
       (1 + ‖η‖) ^ N * ‖𝓕 (fun x ↦ p (x, ξ)) η‖ ≤ C₀ * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) : 0 ≤ C₀ :=
   (mul_nonneg_iff_of_pos_right (by positivity)).1
     ((mul_nonneg (by positivity) (norm_nonneg _)).trans (hdecay 0 0))
 
-/-- **The pointwise kernel bound** behind the Sobolev estimate: Peetre's inequality and a decay
-bound `(1 + ‖η‖) ^ N ‖p̂(η, ξ)‖ ≤ C₀ ⟨ξ⟩ ^ m` give
-`⟨ξ⟩ ^ (s - m) ‖p̂(ξ - ζ, 2πζ) v‖ ≤ B k(ξ - ζ) ⟨ζ⟩ ^ s ‖v‖` with
-`k(η) = (1 + ‖η‖) ^ (|s - m| - N)` and `B = 2 ^ (|s - m| / 2) C₀ (2π) ^ |m|`. -/
+/-- *The pointwise kernel bound* behind the Sobolev estimate: Peetre's inequality and a decay bound
+$`(1 + \|\eta\|)^N \|\hat{p}(\eta, \xi)\| \le C_0 \langle\xi\rangle^m` give
+$`\langle\xi\rangle^{s - m} \|\hat{p}(\xi - \zeta, 2\pi\zeta) v\| \le B k(\xi - \zeta) \langle\zeta\rangle^s \|v\|`
+with $`k(\eta) = (1 + \|\eta\|)^{|s - m| - N}` and $`B = 2^{|s - m| / 2} C_0 (2\pi)^{|m|}`. -/
 theorem rpow_mul_norm_fourier_apply_le {s C₀ : ℝ} {N : ℕ}
     (hdecay : ∀ η ξ : CoordinateSpace n,
       (1 + ‖η‖) ^ N * ‖𝓕 (fun x ↦ p (x, ξ)) η‖ ≤ C₀ * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -239,9 +260,10 @@ theorem rpow_mul_norm_fourier_apply_le {s C₀ : ℝ} {N : ℕ}
           (((1 + ‖ζ‖ ^ 2) ^ ((s - m) / 2) * (1 + ‖ζ‖ ^ 2) ^ (m / 2)) * ‖v‖) := by ring
     _ = _ := by rw [hk, hw]
 
-/-- The pointwise form of the Sobolev estimate: `⟨ξ⟩ ^ (s - m) ‖𝓕 (Op(p) u) ξ‖` is bounded by the
-integral of the kernel `B k(ξ - ζ)` of `rpow_mul_norm_fourier_apply_le` against
-`⟨ζ⟩ ^ s ‖𝓕 u ζ‖`. -/
+/-- The pointwise form of the Sobolev estimate:
+$`\langle\xi\rangle^{s - m} \|\mathcal{F} (\operatorname{Op}(p) u) \xi\|` is bounded by the integral
+of the kernel $`B k(\xi - \zeta)` of {name}`rpow_mul_norm_fourier_apply_le` against
+$`\langle\zeta\rangle^s \|\mathcal{F} u \zeta\|`. -/
 private theorem enorm_smul_fourier_quantizeSchwartzValue_le (hp : Continuous p) (hK : IsCompact K)
     {C : ℝ} (hC : ∀ x ∈ K, ∀ ξ, ‖p (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (hKp : ∀ x ∉ K, ∀ ξ, p (x, ξ) = 0) {s C₀ : ℝ} {N : ℕ}
@@ -273,13 +295,15 @@ private theorem enorm_smul_fourier_quantizeSchwartzValue_le (hp : Continuous p) 
           ← ENNReal.ofReal_mul (by positivity)]
         exact ENNReal.ofReal_le_ofReal (rpow_mul_norm_fourier_apply_le hdecay ξ ζ (𝓕 u ζ))
 
-/-- **The Sobolev estimate from the decay of `p̂`.** For every real `s` there is a constant `C`
-such that every continuous coefficient `p` vanishing at positions outside a compact set, with a
-growth bound `‖p(x, ξ)‖ ≤ C' ⟨ξ⟩ ^ m` there, whose position Fourier transform satisfies
-`(1 + ‖η‖) ^ N ‖p̂(η, ξ)‖ ≤ C₀ ⟨ξ⟩ ^ m` with `N = ⌈|s - m|⌉₊ + n + 1`, has
-`‖⟨ξ⟩ ^ (s - m) 𝓕 (Op(p) u)‖_{L²} ≤ C C₀ ‖⟨ξ⟩ ^ s 𝓕 u‖_{L²}` for every Schwartz function `u`,
-that is, `‖Op(p) u‖_{H^{s-m}} ≤ C C₀ ‖u‖_{H^s}`. The constant `C` depends only on `n`, `m` and
-`s`. -/
+/-- *The Sobolev estimate from the decay of $`\hat{p}`.* For every real {lean}`s` there is a
+constant $`C` such that every continuous coefficient $`p` vanishing at positions outside a compact
+set, with a growth bound $`\|p(x, \xi)\| \le C' \langle\xi\rangle^m` there, whose position Fourier
+transform satisfies $`(1 + \|\eta\|)^N \|\hat{p}(\eta, \xi)\| \le C_0 \langle\xi\rangle^m` with
+$`N = \lceil|s - m|\rceil_+ + n + 1`, has
+$`\|\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(p) u)\|_{L^2} \le C C_0 \|\langle\xi\rangle^s \mathcal{F} u\|_{L^2}`
+for every Schwartz function $`u`, that is,
+$`\|\operatorname{Op}(p) u\|_{H^{s-m}} \le C C_0 \|u\|_{H^s}`. The constant $`C` depends only on
+{lean}`n`, {lean}`m` and {lean}`s`. -/
 theorem exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay (n : ℕ) (m s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (p : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
       (K : Set (CoordinateSpace n)) (C' C₀ : ℝ), Continuous p → IsCompact K →
@@ -341,13 +365,15 @@ theorem exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay (n : ℕ) 
         rw [← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num), eLpNorm_eNorm _ hgmeas,
           sub_add_cancel, ENNReal.rpow_one]
 
-/-- **The weighted Fourier–Schur estimate.** Let `K` be compact, `m` and `s` real and
-`N = ⌈|s - m|⌉₊ + n + 1`. There is a constant `C`, depending only on `n`, `m`, `s` and `K`, such
-that every continuous coefficient `p` vanishing at positions outside `K`, whose position slices
-`x ↦ p(x, ξ)` are `C^N` with `‖∂ₓ^l p(x, ξ)‖ ≤ A ⟨ξ⟩ ^ m` for `l ≤ N` and `x ∈ K`, satisfies
-`‖⟨ξ⟩ ^ (s - m) 𝓕 (Op(p) u)‖_{L²} ≤ C A ‖⟨ξ⟩ ^ s 𝓕 u‖_{L²}` for every Schwartz function `u`,
-that is, `‖Op(p) u‖_{H^{s-m}} ≤ C A ‖u‖_{H^s}`. No derivative of `p` in the frequency is
-assumed. -/
+/-- *The weighted Fourier–Schur estimate.* Let {lean}`K` be compact, {lean}`m` and {lean}`s` real
+and $`N = \lceil|s - m|\rceil_+ + n + 1`. There is a constant $`C`, depending only on {lean}`n`,
+{lean}`m`, {lean}`s` and {lean}`K`, such that every continuous coefficient $`p` vanishing at
+positions outside {lean}`K`, whose position slices $`x \mapsto p(x, \xi)` are $`C^N` with
+$`\|\partial_x^l p(x, \xi)\| \le A \langle\xi\rangle^m` for $`l \le N` and $`x \in K`, satisfies
+$`\|\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(p) u)\|_{L^2} \le C A \|\langle\xi\rangle^s \mathcal{F} u\|_{L^2}`
+for every Schwartz function $`u`, that is,
+$`\|\operatorname{Op}(p) u\|_{H^{s-m}} \le C A \|u\|_{H^s}`. No derivative of $`p` in the frequency
+is assumed. -/
 theorem exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le
     (hK : IsCompact K) (m s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (p : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W) (A : ℝ),
@@ -396,11 +422,13 @@ theorem exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDe
   ring
 
 /-- The Leibniz bound behind
-`TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`: if the
-derivatives of `ψ` at `x` are bounded by `B i` and the position derivatives of `g` along words of
-length at most `l` by `A`, then the `l`-th position derivative of `ψ g` at `x` is at most
-`(∑ᵢ (l choose i) B i) (n + 1) ^ l A`. The factor `(n + 1) ^ l` bounds the number `n ^ k` of
-words of each length `k ≤ l`, so that `TauCeti.norm_iteratedFDeriv_smul_le_of_forall_le` applies. -/
+{forward}`TauCeti.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le`:
+if the derivatives of {lean}`ψ` at {lean}`x` are bounded by $`B(i)` and the position derivatives of
+{lean}`g` along words of length at most {lean}`l` by {lean}`A`, then the {lean}`l`-th position
+derivative of $`\psi g` at {lean}`x` is at most
+$`\left(\sum_i \binom{l}{i} B(i)\right) (n + 1)^l A`. The factor $`(n + 1)^l` bounds the number
+$`n^k` of words of each length $`k \le l`, so that
+{name}`TauCeti.norm_iteratedFDeriv_smul_le_of_forall_le` applies. -/
 private theorem norm_iteratedFDeriv_smul_le_of_norm_mixedDeriv_le {ψ : CoordinateSpace n → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) {g : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hg : ContDiff ℝ ∞ g) {x ξ : CoordinateSpace n} {B : ℕ → ℝ}
@@ -426,19 +454,22 @@ private theorem norm_iteratedFDeriv_smul_le_of_norm_mixedDeriv_le {ψ : Coordina
   exact (norm_iteratedFDeriv_smul_le_of_forall_le hψ hgξ x (by exact_mod_cast le_top)
     (fun i _ ↦ hB i) hgk).trans_eq (mul_assoc ..).symm
 
-/-- **The weighted Fourier–Schur estimate after localization in the position.** Let `ψ` be a smooth
-compactly supported function, `m` and `s` real, and `D α` a constant for each word `α` of
-coordinate directions. There is a constant `C` such that every smooth coefficient `g` whose position
-derivatives satisfy `‖∂ₓ^α g(x, ξ)‖ ≤ D α c ⟨ξ⟩ ^ m` on the support of `ψ`, for some `c ≥ 0`, has
+/-- *The weighted Fourier–Schur estimate after localization in the position.* Let {lean}`ψ` be a
+smooth compactly supported function, {lean}`m` and {lean}`s` real, and $`D \alpha` a constant for
+each word $`\alpha` of coordinate directions. There is a constant $`C` such that every smooth
+coefficient $`g` whose position derivatives satisfy
+$`\|\partial_x^\alpha g(x, \xi)\| \le D(\alpha) c \langle\xi\rangle^m` on the support of {lean}`ψ`,
+for some $`c \ge 0`, has
 
-`‖ψ Op(g) u‖_{H^{s-m}} ≤ C c ‖u‖_{H^s}`
+$`\|\psi \operatorname{Op}(g) u\|_{H^{s-m}} \le C c \|u\|_{H^s}`
 
-for every Schwartz function `u`. Only the derivatives of order at most `⌈|s - m|⌉₊ + n + 1` enter.
-As in `TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`, no
-derivative of `g` in the frequency is assumed, and `g` need not vanish at positions outside a
-compact set. This is the form in which bounds `O(ε ⟨ξ⟩ ^ m)` on the position derivatives of the
-difference of two coefficients give operator-norm bounds `O(ε)` for the localized difference of
-their quantizations. -/
+for every Schwartz function $`u`. Only the derivatives of order at most
+$`\lceil|s - m|\rceil_+ + n + 1` enter. As in
+{name}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_norm_iteratedFDeriv_le`, no
+derivative of $`g` in the frequency is assumed, and $`g` need not vanish at positions outside a
+compact set. This is the form in which bounds $`O(\varepsilon \langle\xi\rangle^m)` on the position
+derivatives of the difference of two coefficients give operator-norm bounds $`O(\varepsilon)` for
+the localized difference of their quantizations. -/
 theorem exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_le_of_norm_mixedDeriv_le
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (m s : ℝ)
     (D : List (Fin n) → ℝ) :

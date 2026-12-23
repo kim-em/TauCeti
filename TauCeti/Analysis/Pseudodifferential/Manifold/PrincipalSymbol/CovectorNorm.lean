@@ -11,53 +11,61 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Cotangent
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length of covectors as a homogeneous symbol
 
-Let `M` be a manifold modelled on `ℝⁿ` with a smooth Riemannian metric, given by a
-`RiemannianBundle` structure on its tangent bundle. The metric induces a norm `|ξ|` on every
-cotangent space `T*ₓM`, the operator norm of `ξ` for the metric norm on `TₓM`. This file shows
-that `(x, ξ) ↦ |ξ| ^ 2` is a smooth positively homogeneous function of degree `2` on the cotangent
-bundle (`TauCeti.norm_sq_mem_homogeneousCotangentSymbols`), and hence that so is
-`(x, ξ) ↦ |ξ| ^ r` of degree `r` for every real `r ≠ 0`
-(`TauCeti.norm_rpow_mem_homogeneousCotangentSymbols`). Both are positive at nonzero covectors
-(`TauCeti.norm_sq_pos_of_ne_zero`, `TauCeti.ofReal_norm_rpow_pos_of_ne_zero`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` with a smooth Riemannian metric, given by a
+{name}`Bundle.RiemannianBundle` structure on its tangent bundle. The metric induces a norm $`|\xi|`
+on every cotangent space $`T^*_xM`, the operator norm of $`\xi` for the metric norm on $`T_xM`. This
+file shows that $`(x, \xi) \mapsto |\xi|^2` is a smooth positively homogeneous function of degree
+$`2` on the cotangent bundle ({forward}`TauCeti.norm_sq_mem_homogeneousCotangentSymbols`), and hence
+that so is $`(x, \xi) \mapsto |\xi|^r` of degree $`r` for every real $`r \ne 0`
+({forward}`TauCeti.norm_rpow_mem_homogeneousCotangentSymbols`). Both are positive at nonzero
+covectors ({forward}`TauCeti.norm_sq_pos_of_ne_zero`,
+{forward}`TauCeti.ofReal_norm_rpow_pos_of_ne_zero`).
 
 These are the weights with which principal symbols are normalized on a Riemannian manifold: the
-normalization `w U` of the polar decomposition `σ = U |σ|` of an elliptic symbol of order `m ≠ 0`
-uses `w = |ξ| ^ m`
-(`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`),
-and the conic cutoffs `χ(q₁ / (q₁ + q₂))` lifting symbols from a factor of a product
-`M₁ × M₂` (`TauCeti.conicCutoffFstCotangentSymbol`) use `q₁ = |ξ| ^ 2` and `q₂ = |η| ^ 2` for
-Riemannian metrics on the factors. Both take the weight as two hypotheses, membership in
-`TauCeti.homogeneousCotangentSymbols` and positivity at nonzero covectors, which this file
-supplies in the form those theorems use. Order `m = 0` is not covered, since a member of
-`TauCeti.homogeneousCotangentSymbols` vanishes at the zero covector.
+normalization $`w U` of the polar decomposition $`\sigma = U |\sigma|` of an elliptic symbol of
+order $`m \ne 0` uses $`w = |\xi|^m`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PolarDecomposition")}`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`),
+and the conic cutoffs $`\chi(q_1 / (q_1 + q_2))` lifting symbols from a factor of a product
+$`M_1 \times M_2`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol.Prod")}`TauCeti.conicCutoffFstCotangentSymbol`)
+use $`q_1 = |\xi|^2` and $`q_2 = |\eta|^2` for Riemannian metrics on the factors. Both take the
+weight as two hypotheses, membership in {name}`TauCeti.homogeneousCotangentSymbols` and positivity
+at nonzero covectors, which this file supplies in the form those theorems use. Order $`m = 0` is not
+covered, since a member of {name}`TauCeti.homogeneousCotangentSymbols` vanishes at the zero
+covector.
 
-In the chart `e` at a point `x₀`, the covector read at `(y, η)` is `ξ = ⟪η, ·⟫ ∘ de_x` with
-`x = e⁻¹ y`. On the chart-local frame `Fⱼ` at `x₀`, which the chart reads as the basis vectors
-`bⱼ` of `ℝⁿ` (`TauCeti.Manifold.mfderiv_extChartAt_localFrame_trivializationAt`), it takes the
-values `ξ(Fⱼ) = ⟪η, bⱼ⟫`. So `|ξ| ^ 2 = ∑ᵢⱼ gⁱʲ(x) ⟪η, bᵢ⟫ ⟪η, bⱼ⟫`
-for the inverse Gram matrix `gⁱʲ` of the frame
-(`Riemannian.Tensor.norm_sq_eq_dotProduct_chartInvGramMatrix_mulVec`), whose entries are smooth on
-the chart domain (`Riemannian.Tensor.contMDiffOn_chartInvGramMatrix_entry`): in the chart, `|ξ| ^ 2`
-is a quadratic form in `η` with coefficients smooth in `y`.
+In the chart $`e` at a point $`x_0`, the covector read at $`(y, \eta)` is
+$`\xi = \langle \eta, \cdot \rangle \circ de_x` with $`x = e^{-1} y`. On the chart-local frame
+$`F_j` at $`x_0`, which the chart reads as the basis vectors $`b_j` of $`\mathbb{R}^n`
+({name}`TauCeti.Manifold.mfderiv_extChartAt_localFrame_trivializationAt`), it takes the values
+$`\xi(F_j) = \langle \eta, b_j \rangle`. So
+$`|\xi|^2 = \sum_{i,j} g^{ij}(x) \langle \eta, b_i \rangle \langle \eta, b_j \rangle` for the
+inverse Gram matrix $`g^{ij}` of the frame
+({name}`Riemannian.Tensor.norm_sq_eq_dotProduct_chartInvGramMatrix_mulVec`), whose entries are
+smooth on the chart domain ({name}`Riemannian.Tensor.contMDiffOn_chartInvGramMatrix_entry`): in the
+chart, $`|\xi|^2` is a quadratic form in $`\eta` with coefficients smooth in $`y`.
 
 ## Main results
 
-* `TauCeti.norm_sq_mem_homogeneousCotangentSymbols`: `|ξ| ^ 2` is a smooth positively homogeneous
-  function of degree `2` on the cotangent bundle.
-* `TauCeti.norm_rpow_mem_homogeneousCotangentSymbols`: `|ξ| ^ r` is one of degree `r` for
-  `r ≠ 0`.
-* `TauCeti.norm_sq_pos_of_ne_zero`, `TauCeti.ofReal_norm_rpow_pos_of_ne_zero`: both are positive
-  at nonzero covectors.
+* {forward}`TauCeti.norm_sq_mem_homogeneousCotangentSymbols`: $`|\xi|^2` is a smooth positively
+  homogeneous function of degree $`2` on the cotangent bundle.
+* {forward}`TauCeti.norm_rpow_mem_homogeneousCotangentSymbols`: $`|\xi|^r` is one of degree $`r` for
+  $`r \ne 0`.
+* {forward}`TauCeti.norm_sq_pos_of_ne_zero`, {forward}`TauCeti.ofReal_norm_rpow_pos_of_ne_zero`:
+  both are positive at nonzero covectors.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (principal
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (principal
   symbols as functions on the cotangent bundle).
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2 (the metric in coordinates).
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2 (the metric in coordinates).
 -/
 
 public section
@@ -71,9 +79,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
 
-/-- The squared length of the covector `⟪η, ·⟫ ∘ de_x` read in the chart `e` at `x₀`, with
-`x = e⁻¹ y`, is `∑ᵢ ∑ⱼ gⁱʲ(x) ⟪η, bᵢ⟫ ⟪η, bⱼ⟫`, the quadratic form of the inverse Gram matrix of
-the chart-local frame at `x` on the components of `η`. -/
+/-- The squared length of the covector $`\langle \eta, \cdot \rangle \circ de_x` read in the chart
+$`e` at {lean}`x₀`, with $`x = e^{-1} y`, is
+$`\sum_i \sum_j g^{ij}(x) \langle \eta, b_i \rangle \langle \eta, b_j \rangle`, the quadratic form
+of the inverse Gram matrix of the chart-local frame at $`x` on the components of {lean}`η`. -/
 private theorem norm_sq_innerSL_comp_mvfderiv_chartAt (x₀ : M) {y : CoordinateSpace n}
     (hy : y ∈ (chartAt (CoordinateSpace n) x₀).target) (η : CoordinateSpace n) :
     ‖(innerSL ℝ η).comp (mvfderiv 𝓘(ℝ, CoordinateSpace n) (chartAt (CoordinateSpace n) x₀)
@@ -101,17 +110,19 @@ private theorem norm_sq_innerSL_comp_mvfderiv_chartAt (x₀ : M) {y : Coordinate
     ContinuousLinearMap.comp_apply, innerSL_apply_apply, hF]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The squared length of covectors is positive at nonzero covectors**, in the form of the
-positivity hypotheses of `TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`
-and its `Snd` twin. -/
+/-- *The squared length of covectors is positive at nonzero covectors*, in the form of the
+positivity hypotheses of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol.Prod")}`TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`
+and its second-factor (Snd) twin. -/
 theorem norm_sq_pos_of_ne_zero :
     ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 → 0 < ‖ξ‖ ^ 2 :=
   fun _ ξ hξ ↦ pow_pos ((norm_pos_iff (a := ξ)).2 hξ) 2
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Real powers of the length of covectors are positive at nonzero covectors**, in the form of
-the positivity hypothesis of
-`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`. -/
+/-- *Real powers of the length of covectors are positive at nonzero covectors*, in the form of the
+positivity hypothesis of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PolarDecomposition")}`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`.
+-/
 theorem ofReal_norm_rpow_pos_of_ne_zero (r : ℝ) :
     ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       0 < ((‖ξ‖ ^ r : ℝ) : ℂ) :=
@@ -120,9 +131,9 @@ theorem ofReal_norm_rpow_pos_of_ne_zero (r : ℝ) :
 variable [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ (CoordinateSpace n)
   (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
 
-/-- **The squared length of covectors is a homogeneous symbol.** For a smooth Riemannian metric on
-`M`, the function `(x, ξ) ↦ |ξ| ^ 2` on the cotangent bundle, with `|ξ|` the norm the metric
-induces on `T*ₓM`, is a smooth positively homogeneous function of degree `2`. -/
+/-- *The squared length of covectors is a homogeneous symbol.* For a smooth Riemannian metric on
+{lean}`M`, the function $`(x, \xi) \mapsto |\xi|^2` on the cotangent bundle, with $`|\xi|` the norm
+the metric induces on $`T^*_xM`, is a smooth positively homogeneous function of degree $`2`. -/
 theorem norm_sq_mem_homogeneousCotangentSymbols :
     (fun (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) ↦ ((‖ξ‖ ^ 2 : ℝ) : ℂ)) ∈
       homogeneousCotangentSymbols n M 2 := by
@@ -155,10 +166,10 @@ theorem norm_sq_mem_homogeneousCotangentSymbols :
   rw [chartCotangentSymbol_apply, norm_sq_innerSL_comp_mvfderiv_chartAt x₀ hq.1,
     Function.comp_apply, Complex.ofRealCLM_apply]
 
-/-- **Powers of the length of covectors are homogeneous symbols.** For a smooth Riemannian metric
-on `M` and a real `r ≠ 0`, the function `(x, ξ) ↦ |ξ| ^ r` on the cotangent bundle is a smooth
-positively homogeneous function of degree `r`. At the zero covector it vanishes, as `0 ^ r = 0`
-for `r ≠ 0`. -/
+/-- *Powers of the length of covectors are homogeneous symbols.* For a smooth Riemannian metric on
+{lean}`M` and a real $`r \ne 0`, the function $`(x, \xi) \mapsto |\xi|^r` on the cotangent bundle is
+a smooth positively homogeneous function of degree {lean}`r`. At the zero covector it vanishes, as
+$`0^r = 0` for $`r \ne 0`. -/
 theorem norm_rpow_mem_homogeneousCotangentSymbols {r : ℝ} (hr : r ≠ 0) :
     (fun (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) ↦ ((‖ξ‖ ^ r : ℝ) : ℂ)) ∈
       homogeneousCotangentSymbols n M r := by

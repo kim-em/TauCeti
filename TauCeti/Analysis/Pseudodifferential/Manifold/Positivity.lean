@@ -14,56 +14,63 @@ import TauCeti.Analysis.Pseudodifferential.Positivity
 import TauCeti.Geometry.Manifold.ContMDiffMap.L2
 import TauCeti.Geometry.Manifold.Measure.Chart.Basic
 import TauCeti.Geometry.Manifold.Measure.SmoothDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive pseudodifferential operators on a manifold have positive principal symbols
 
-Let `M` be a manifold modelled on `ℝⁿ` with a positive continuous density measure `μ`
-(`TauCeti.IsPositiveDensityMeasure`), for instance a Riemannian volume, and let `P` be a classical
-pseudodifferential operator of order `m` on `M` (`TauCeti.classicalPseudodifferentialOperators`).
-If `P` is positive on the compactly supported smooth functions supported in an open set `U`,
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` with a positive continuous density measure $`\mu`
+({name}`TauCeti.IsPositiveDensityMeasure`), for instance a Riemannian volume, and let $`P` be a
+classical pseudodifferential operator of order $`m` on $`M`
+({name}`TauCeti.classicalPseudodifferentialOperators`). If $`P` is positive on the compactly
+supported smooth functions supported in an open set $`U`,
 
-`0 ≤ ∫ ⟪P f (x), f (x)⟫ dμ(x)`
+$`0 \le \int \langle P f(x), f(x) \rangle \, d\mu(x)`
 
-(a complex number that is real and nonnegative), then its principal symbol `σ_m(P)(x, ξ)` is real
-and nonnegative at every point `x ∈ U` and every covector `ξ ∈ T*ₓM`
-(`TauCeti.classicalPrincipalSymbol_nonneg`). Where `P` is moreover elliptic it is positive at every
-nonzero covector (`TauCeti.IsClassicalEllipticAt.classicalPrincipalSymbol_pos`). So a positive
-elliptic operator, such as a strictly positive self-adjoint elliptic operator on a compact manifold,
-has a principal symbol that is positive off the zero section
-(`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`); this is what makes its real powers
-`σ_m(P) ^ z` well defined. On a compact manifold it suffices that the realization of `P` in
-`L²(M, μ)` with domain `H^m(M)` be symmetric with a nonnegative quadratic form
-(`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`).
+(a complex number that is real and nonnegative), then its principal symbol $`\sigma_m(P)(x, \xi)` is
+real and nonnegative at every point $`x \in U` and every covector $`\xi \in T^*_x M`
+({forward}`TauCeti.classicalPrincipalSymbol_nonneg`). Where $`P` is moreover elliptic it is positive
+at every nonzero covector ({forward}`TauCeti.IsClassicalEllipticAt.classicalPrincipalSymbol_pos`).
+So a positive elliptic operator, such as a strictly positive self-adjoint elliptic operator on a
+compact manifold, has a principal symbol that is positive off the zero section
+({forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`); this is what makes its real
+powers $`\sigma_m(P)^z` well defined. On a compact manifold it suffices that the realization of $`P`
+in $`L^2(M, \mu)` with domain $`H^m(M)` be symmetric with a nonnegative quadratic form
+({forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`).
 
-The proof reads `P` in the preferred chart `e` at `x`, with both cutoffs equal to `1` on a closed
-ball `K` around `e x` inside the image of `U`. For a Schwartz function `u` supported in the interior
-of `K`, the function `f = u ∘ e` on `M` satisfies
+The proof reads $`P` in the preferred chart $`e` at $`x`, with both cutoffs equal to $`1` on a
+closed ball $`K` around $`e(x)` inside the image of $`U`. For a Schwartz function $`u` supported in
+the interior of $`K`, the function $`f = u \circ e` on $`M` satisfies
 
-`∫ ⟪P f, f⟫ dμ = ∫ w(y) ⟪Op(a) u (y), u (y)⟫ dy`,
+$`\int \langle P f, f \rangle \, d\mu = \int w(y) \langle \operatorname{Op}(a) u(y), u(y) \rangle \, dy`,
 
-where `a` is the chart symbol of `P` and `w` the continuous density of `μ` in the chart
-(`TauCeti.integral_eq_setIntegral_smul_extChartAt_symm`). So `Op(a)` is positive near `e x` for the
-pairing weighted by `w`, and testing on high-frequency wave packets shows that its principal symbol
-is positive there (`TauCeti.ClassicalSymbol.isPositive_coefficient_principal_of_weight`). The
-principal symbol of `a` at `e x` is `σ_m(P)` read at the corresponding covector
-(`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`).
+where $`a` is the chart symbol of $`P` and $`w` the continuous density of $`\mu` in the chart
+({name}`TauCeti.integral_eq_setIntegral_smul_extChartAt_symm`). So $`\operatorname{Op}(a)` is
+positive near $`e(x)` for the pairing weighted by $`w`, and testing on high-frequency wave packets
+shows that its principal symbol is positive there
+({name}`TauCeti.ClassicalSymbol.isPositive_coefficient_principal_of_weight`). The principal symbol
+of $`a` at $`e(x)` is $`\sigma_m(P)` read at the corresponding covector
+({name}`TauCeti.coefficient_principal_apply_eq_classicalPrincipalSymbol`).
 
 ## Main results
 
-* `TauCeti.classicalPrincipalSymbol_nonneg`: an operator that is positive on the functions
-  supported in an open set `U` has a nonnegative principal symbol over `U`.
-* `TauCeti.IsClassicalEllipticAt.classicalPrincipalSymbol_pos`: where it is moreover elliptic, the
-  principal symbol is positive at nonzero covectors.
-* `TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`: a positive elliptic operator has a
-  positive principal symbol at every nonzero covector.
-* `TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`: the same
-  on a compact manifold, for an operator whose realization in `L²(M, μ)` is symmetric and positive.
+* {forward}`TauCeti.classicalPrincipalSymbol_nonneg`: an operator that is positive on the functions
+  supported in an open set $`U` has a nonnegative principal symbol over $`U`.
+* {forward}`TauCeti.IsClassicalEllipticAt.classicalPrincipalSymbol_pos`: where it is moreover
+  elliptic, the principal symbol is positive at nonzero covectors.
+* {forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos`: a positive elliptic operator
+  has a positive principal symbol at every nonzero covector.
+* {forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization`:
+  the same on a compact manifold, for an operator whose realization in $`L^2(M, \mu)` is symmetric
+  and positive.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
-  (pseudodifferential operators acting on rapidly oscillating functions `exp(i t ⟪y, ξ⟫) φ(y)`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
+  (pseudodifferential operators acting on rapidly oscillating functions
+  $`\exp(i t \langle y, \xi \rangle) \varphi(y)`).
 -/
 
 public section
@@ -80,10 +87,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The pairing of `P` read in a chart.** In the preferred chart `e` at `x`, let `a` be the
-symbol of the compression of `P` by a cutoff `χ` on both sides, and `w ≥ 0` the continuous density
-of `μ` in the chart. For a Schwartz function `u` with `χ = 1` wherever `u ≠ 0`, the pairing of `P`
-with `f = u ∘ e` on `M` is the pairing of `Op(a)` with `u` weighted by `w`. -/
+/-- *The pairing of {lean}`P` read in a chart.* In the preferred chart {lean}`e` at {lean}`x`, let
+{lean}`a` be the symbol of the compression of {lean}`P` by a cutoff {lean}`χ` on both sides, and
+$`w \ge 0` the continuous density of {lean}`μ` in the chart. For a Schwartz function {lean}`u` with
+$`\chi = 1` wherever $`u \ne 0`, the pairing of {lean}`P` with $`f = u \circ e` on {lean}`M` is the
+pairing of $`\operatorname{Op}(a)` with {lean}`u` weighted by {lean}`w`. -/
 private theorem integral_inner_complexCutoffPullback_eq {x : M}
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -131,12 +139,13 @@ private theorem integral_inner_complexCutoffPullback_eq {x : M}
   rw [hint, ← setIntegral_eq_integral_of_forall_compl_eq_zero h0,
     setIntegral_congr_fun e.open_target.measurableSet hOp]
 
-/-- **A positive operator has a nonnegative principal symbol.** Let `μ` be a positive continuous
-density measure on `M`, `U` an open set and `P` an operator on `C^∞(M, ℂ)`. If
-`0 ≤ ∫ ⟪P f (x), f (x)⟫ dμ(x)` for every compactly supported smooth function `f` supported in `U`
-(a real nonnegative number), then the principal symbol `σ_m(P)(x, ξ)` is real and nonnegative at
-every `x ∈ U` and every covector `ξ ∈ T*ₓM`. This is the content when `P` is a classical
-pseudodifferential operator of order `m`; otherwise `σ_m(P)` is `0` by convention. -/
+/-- *A positive operator has a nonnegative principal symbol.* Let {lean}`μ` be a positive continuous
+density measure on {lean}`M`, {lean}`U` an open set and {lean}`P` an operator on
+$`C^{\infty}(M, \mathbb{C})`. If $`0 \le \int \langle P f(x), f(x) \rangle \, d\mu(x)` for every
+compactly supported smooth function $`f` supported in {lean}`U` (a real nonnegative number), then
+the principal symbol $`\sigma_m(P)(x, \xi)` is real and nonnegative at every $`x \in U` and every
+covector $`\xi \in T^*_x M`. This is the content when {lean}`P` is a classical pseudodifferential
+operator of order {lean}`m`; otherwise $`\sigma_m(P)` is $`0` by convention. -/
 theorem classicalPrincipalSymbol_nonneg
     (hμ : IsPositiveDensityMeasure 𝓘(ℝ, CoordinateSpace n) μ) {U : Set M} (hU : IsOpen U)
     (hpos : ∀ f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport f →
@@ -190,11 +199,12 @@ theorem classicalPrincipalSymbol_nonneg
   simp [hχ1 _ (Metric.mem_closedBall_self hr.le)] at hprin
   simpa [RCLike.inner_apply, hprin] using hσ.inner_nonneg_right 1
 
-/-- **A positive operator elliptic at a point has a positive principal symbol there.** Let `μ` be
-a positive continuous density measure on `M`, `U` an open set and `P` an operator on `C^∞(M, ℂ)`
-with `0 ≤ ∫ ⟪P f (x), f (x)⟫ dμ(x)` for every compactly supported smooth function `f` supported in
-`U`. If `P` is elliptic of order `m` at `x ∈ U`, then `σ_m(P)(x, ξ)` is real and positive at every
-nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *A positive operator elliptic at a point has a positive principal symbol there.* Let {lean}`μ`
+be a positive continuous density measure on {lean}`M`, {lean}`U` an open set and {lean}`P` an
+operator on $`C^{\infty}(M, \mathbb{C})` with $`0 \le \int \langle P f(x), f(x) \rangle \, d\mu(x)`
+for every compactly supported smooth function $`f` supported in {lean}`U`. If {lean}`P` is elliptic
+of order {lean}`m` at $`x \in U`, then $`\sigma_m(P)(x, \xi)` is real and positive at every nonzero
+covector $`\xi \in T^*_x M`. -/
 theorem IsClassicalEllipticAt.classicalPrincipalSymbol_pos {x : M}
     (hPx : IsClassicalEllipticAt m P x) (hμ : IsPositiveDensityMeasure 𝓘(ℝ, CoordinateSpace n) μ)
     {U : Set M} (hU : IsOpen U)
@@ -205,10 +215,11 @@ theorem IsClassicalEllipticAt.classicalPrincipalSymbol_pos {x : M}
   (classicalPrincipalSymbol_nonneg hμ hU hpos hx ξ).lt_of_ne
     (isClassicalEllipticAt_iff.1 hPx ξ hξ).symm
 
-/-- **A positive elliptic operator has a positive principal symbol.** Let `μ` be a positive
-continuous density measure on `M` and `P` an operator on `C^∞(M, ℂ)`, elliptic of order `m`, with
-`0 ≤ ∫ ⟪P f (x), f (x)⟫ dμ(x)` for every compactly supported smooth function `f`. Then
-`σ_m(P)(x, ξ)` is real and positive at every point `x` and every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *A positive elliptic operator has a positive principal symbol.* Let {lean}`μ` be a positive
+continuous density measure on {lean}`M` and {lean}`P` an operator on $`C^{\infty}(M, \mathbb{C})`,
+elliptic of order {lean}`m`, with $`0 \le \int \langle P f(x), f(x) \rangle \, d\mu(x)` for every
+compactly supported smooth function $`f`. Then $`\sigma_m(P)(x, \xi)` is real and positive at every
+point {lean}`x` and every nonzero covector $`\xi \in T^*_x M`. -/
 theorem IsClassicalElliptic.classicalPrincipalSymbol_pos (hPe : IsClassicalElliptic m P)
     (hμ : IsPositiveDensityMeasure 𝓘(ℝ, CoordinateSpace n) μ)
     (hpos : ∀ f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport f →
@@ -218,12 +229,13 @@ theorem IsClassicalElliptic.classicalPrincipalSymbol_pos (hPe : IsClassicalEllip
   (isClassicalElliptic_iff.1 hPe x).classicalPrincipalSymbol_pos hμ isOpen_univ
     (fun f hf _ ↦ hpos f hf) (mem_univ x) hξ
 
-/-- **A positive realization has a positive principal symbol.** Let `P` be an elliptic classical
-pseudodifferential operator of order `m ≥ 0` on a compact manifold with a smooth positive density
-measure `μ`, and suppose that its realization `A` in `L²(M, μ)` with domain `H^m(M)` is symmetric
-with a nonnegative quadratic form, `0 ≤ re ⟪A u, u⟫` for every `u` in the domain; for instance a
-self-adjoint, nonnegative realization. Then `σ_m(P)(x, ξ)` is real and positive at every point `x`
-and every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *A positive realization has a positive principal symbol.* Let {lean}`P` be an elliptic classical
+pseudodifferential operator of order $`m \ge 0` on a compact manifold with a smooth positive density
+measure {lean}`μ`, and suppose that its realization $`A` in $`L^2(M, \mu)` with domain $`H^m(M)` is
+symmetric with a nonnegative quadratic form, $`0 \le \operatorname{re} \langle A u, u \rangle` for
+every $`u` in the domain; for instance a self-adjoint, nonnegative realization. Then
+$`\sigma_m(P)(x, \xi)` is real and positive at every point {lean}`x` and every nonzero covector
+$`\xi \in T^*_x M`. -/
 theorem IsClassicalElliptic.classicalPrincipalSymbol_pos_of_chartSobolevRealization [CompactSpace M]
     [IsFiniteMeasure μ] (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {ι : Type*}
     [Fintype ι] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}

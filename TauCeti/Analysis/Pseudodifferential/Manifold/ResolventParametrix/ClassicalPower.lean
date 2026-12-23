@@ -6,72 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative powers of an operator of Laplace type are chart quantizations of classical symbols
 
-Let `D` be a real differential operator of order at most `2` on a compact manifold `M` modelled on
-`ℝⁿ` whose geometric principal symbol is negative definite (an operator of Laplace type such as
-`1 - Δ`), `P` its complexification, and `A` the realization of `P` in `L²(M, μ)`, assumed
-self-adjoint, strictly positive and with compact resolvent. For `0 < σ < 1`, the negative power
-`A^{-σ}` is Balakrishnan's integral `(sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt` of Seeley's resolvent
-parametrix `G(z) = ∑ᵢ θᵢ Op(ψᵢ Bₙ,ᵢ(z)) φᵢ`, up to an operator gaining `2 s < N` orders
-(`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`). This
-file identifies that integral with a chart quantization of classical symbols:
+Let $`D` be a real differential operator of order at most $`2` on a compact manifold $`M` modelled
+on $`\mathbb{R}^n` whose geometric principal symbol is negative definite (an operator of Laplace
+type such as $`1 - \Delta`), $`P` its complexification, and $`A` the realization of $`P` in
+$`L^2(M, \mu)`, assumed self-adjoint, strictly positive and with compact resolvent. For
+$`0 < \sigma < 1`, the negative power $`A^{-\sigma}` is Balakrishnan's integral
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt` of Seeley's resolvent
+parametrix $`G(z) = \sum_i \theta_i \operatorname{Op}(\psi_i B_{N,i}(z)) \varphi_i`, up to an
+operator gaining $`2 s < N` orders
+({name}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`).
+This file identifies that integral with a chart quantization of classical symbols:
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`
 
-where each `cᵢ` is a classical symbol of order `-2 σ` with principal symbol
-`ψᵢ(x) q(x, ξ) ^ (-σ)`, `q` being the principal symbol of `D` read in the chart, and `S` is a
-bounded operator `L²(M, μ) → H^{2 s}(M)`, for any prescribed `s ≥ 0`
-(`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
-The symbols `cᵢ` are the same for every `s`: the local operators of Laplace type whose Seeley
-parametrices are used are chosen once, independently of the number `N` of terms, and `cᵢ` is
-`ψᵢ` times the Balakrishnan integral of the asymptotic sum of all the terms, which involves no
-`N`. So
-`A^{-σ} - ∑ᵢ θᵢ Op(cᵢ) φᵢ` maps `L²(M, μ)` into every `H^{2 s}(M)`: `A^{-σ}` is patched from
-classical pseudodifferential operators of order `-2 σ` in the charts, whose principal symbols are
-the powers `q ^ (-σ)` of the principal symbol of `D` where `ψᵢ = 1`, modulo an operator mapping
-`L²(M, μ)` into every `H^{2 s}(M)`. This refines
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`, where the symbols
-are the Balakrishnan integrals of the truncated parametrices, not shown to be classical.
+where each $`c_i` is a classical symbol of order $`-2 \sigma` with principal symbol
+$`\psi_i(x) q(x, \xi)^{-\sigma}`, $`q` being the principal symbol of $`D` read in the chart, and
+$`S` is a bounded operator $`L^2(M, \mu) \to H^{2 s}(M)`, for any prescribed $`s \ge 0`
+({forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`).
+The symbols $`c_i` are the same for every $`s`: the local operators of Laplace type whose Seeley
+parametrices are used are chosen once, independently of the number $`N` of terms, and $`c_i` is
+$`\psi_i` times the Balakrishnan integral of the asymptotic sum of all the terms, which involves no
+$`N`. So $`A^{-\sigma} - \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` maps $`L^2(M, \mu)` into
+every $`H^{2 s}(M)`: $`A^{-\sigma}` is patched from classical pseudodifferential operators of order
+$`-2 \sigma` in the charts, whose principal symbols are the powers $`q^{-\sigma}` of the principal
+symbol of $`D` where $`\psi_i = 1`, modulo an operator mapping $`L^2(M, \mu)` into every
+$`H^{2 s}(M)`. This refines
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`, where the
+symbols are the Balakrishnan integrals of the truncated parametrices, not shown to be classical.
 
-**Balakrishnan integrals of chart quantizations.** The chart quantization of the Balakrishnan
-integrals `B_σ(Bᵢ)` of parameter-dependent symbols (`TauCeti.ParameterSymbol.balakrishnanIntegral`)
-is Balakrishnan's integral of the chart quantizations of the `Bᵢ(-t)`, as Bochner integrals of
-operators between the Sobolev spaces of `M`, also after composing with fixed operators on both
-sides (`TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp`). This is the
-symbol-level formula `TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral` in every chart,
-moved through the readings and pullbacks of the charts
-(`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`).
+*Balakrishnan integrals of chart quantizations.* The chart quantization of the Balakrishnan
+integrals $`B_{\sigma}(B_i)` of parameter-dependent symbols
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`) is Balakrishnan's integral of the chart
+quantizations of the $`B_i(-t)`, as Bochner integrals of operators between the Sobolev spaces of
+$`M`, also after composing with fixed operators on both sides
+({forward}`TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp`). This is the
+symbol-level formula {name}`TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral` in every
+chart, moved through the readings and pullbacks of the charts
+({name}`TauCeti.comp_chartSobolevQuantization_comp_eq_smul_integral`).
 
-**Seeley's symbols.** In each chart, `Bₙ,ᵢ` is the sum of the first `N` terms of the formal right
-inverse of the symbol of `P - z`, whose asymptotic sum has as Balakrishnan integral Seeley's
-classical symbol of order `-2 σ`
-(`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`). The
-truncation differs from the asymptotic sum by a parameter-dependent symbol of order `-2 - N`, whose
-Balakrishnan integral has order `-N - 2 σ` and so quantizes to an operator `L²(M) → H^{N + 2 σ}(M)`
-(with the cutoff `ψᵢ`, the theorem
-`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub` in the namespace
-`TauCeti.ParameterSymbol`).
+*Seeley's symbols.* In each chart, $`B_{N,i}` is the sum of the first $`N` terms of the formal right
+inverse of the symbol of $`P - z`, whose asymptotic sum has as Balakrishnan integral Seeley's
+classical symbol of order $`-2 \sigma`
+({name}`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`). The
+truncation differs from the asymptotic sum by a parameter-dependent symbol of order $`-2 - N`, whose
+Balakrishnan integral has order $`-N - 2 \sigma` and so quantizes to an operator
+$`L^2(M) \to H^{N + 2 \sigma}(M)` (with the cutoff $`\psi_i`, the theorem
+{name (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub`
+in the namespace {name}`TauCeti.ParameterSymbol`).
 
 ## Main results
 
-* `TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp`: the chart quantization of a
-  Balakrishnan integral is the Balakrishnan integral of the chart quantizations.
-* `TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`:
-  the negative powers of an operator of Laplace type are chart quantizations of classical symbols
-  of order `-2 σ` with principal symbol `q ^ (-σ)`, modulo an operator mapping `L²(M, μ)` into
-  every `H^{2 s}(M)`.
+* {forward}`TauCeti.comp_chartSobolevQuantization_balakrishnanIntegral_comp`: the chart quantization
+  of a Balakrishnan integral is the Balakrishnan integral of the chart quantizations.
+* {forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`:
+  the negative powers of an operator of Laplace type are chart quantizations of classical symbols of
+  order $`-2 \sigma` with principal symbol $`q^{-\sigma}`, modulo an operator mapping $`L^2(M, \mu)`
+  into every $`H^{2 s}(M)`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers and their symbols).
-* A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by them*,
-  Pacific J. Math. **10** (1960), 419–437.
+* A. V. Balakrishnan, _Fractional powers of closed operators and the semigroups generated by them_,
+  Pacific J. Math. *10* (1960), 419–437.
 -/
 
 public section
@@ -95,17 +101,17 @@ variable {ι : Type*} [Fintype ι] {e : ι → OpenPartialHomeomorph M (Coordina
   (φ θ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) {Λ : Opens ℂ} {m σ : ℝ}
   (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) (hσ : σ < 1) (hm : m - 2 * σ + 2 < 0)
 
-/-- **The chart quantization of a Balakrishnan integral, between fixed operators.** Let `Bᵢ` be
-parameter-dependent symbols of order `m` whose sets of spectral parameters contain the closed
-negative real axis, vanishing at the positions outside compact sets `Kᵢ`, and let `σ < 1` and
-`m - 2 σ + 2 < m' ≤ 0`. For bounded operators `P : H^{r - m'}(M) → G` and `R : G' → H^r(M)`, the
-chart quantization of the Balakrishnan integrals `B_σ(Bᵢ)`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`) satisfies
+/-- *The chart quantization of a Balakrishnan integral, between fixed operators.* Let $`B_i` be
+parameter-dependent symbols of order {lean}`m` whose sets of spectral parameters contain the closed
+negative real axis, vanishing at the positions outside compact sets $`K_i`, and let $`\sigma < 1`
+and $`m - 2 \sigma + 2 < m' \le 0`. For bounded operators $`P : H^{r - m'}(M) \to G` and
+$`R : G' \to H^r(M)`, the chart quantization of the Balakrishnan integrals $`B_{\sigma}(B_i)`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`) satisfies
 
-`P Op(B_σ(B)) R = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) P Op(B(-t)) R dt`,
+$`P \operatorname{Op}(B_\sigma(B)) R = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} P \operatorname{Op}(B(-t)) R \, dt`,
 
-a Bochner integral of operators `G' → G`. For instance `P` and `R` may identify `H⁰(M)` and the
-target of `Op(B(-t))` with `L²(M, μ)`. -/
+a Bochner integral of operators $`G' \to G`. For instance {lean}`P` and {lean}`R` may identify
+$`H^0(M)` and the target of $`\operatorname{Op}(B(-t))` with $`L^2(M, \mu)`. -/
 theorem comp_chartSobolevQuantization_balakrishnanIntegral_comp
     {G G' : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [CompleteSpace G]
     [NormedAddCommGroup G'] [NormedSpace ℂ G'] (B : ι → ParameterSymbol n Λ ℂ ℂ m)
@@ -139,10 +145,10 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [Measu
   {φ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
   (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
 
-/-- Read in `L²`, Balakrishnan's integral of the chart quantizations of parameter-dependent
-symbols `Bᵢ` of order `-2` is the chart quantization of their Balakrishnan integrals. If these are
-`cᵢ - Rᵢ`, with `Rᵢ` of order `d`, it is the chart quantization of the `cᵢ` minus an operator with
-values in `H^{2 s}(M)` for `2 s ≤ -d`. -/
+/-- Read in $`L^2`, Balakrishnan's integral of the chart quantizations of parameter-dependent
+symbols $`B_i` of order $`-2` is the chart quantization of their Balakrishnan integrals. If these
+are $`c_i - R_i`, with $`R_i` of order {lean}`d`, it is the chart quantization of the $`c_i` minus
+an operator with values in $`H^{2 s}(M)` for $`2 s \le -d`. -/
 private theorem exists_integral_chartSobolevToLp_comp_chartSobolevQuantization_comp_eq_sub
     {Λ : Opens ℂ} (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) {σ : ℝ} (hσ0 : 0 < σ) (hσ : σ < 1)
     (hm : (0 + -2) - 2 * σ + 2 < 0) (B : ι → ParameterSymbol n Λ ℂ ℂ (0 + -2))
@@ -206,20 +212,23 @@ variable {D : differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M;
   {ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
 
 open ParameterSymbol in
-/-- **The negative powers of an operator of Laplace type are chart quantizations of classical
-symbols.** Let `D`, `P`, the charts `eᵢ` and the cutoffs `φᵢ`, `ψᵢ`, `θᵢ` be as in
-`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`, and
-suppose that the realization `A` of `P` in `L²(M, μ)` with domain `H²(M)` is self-adjoint, strictly
-positive and has compact resolvent, and let `0 < σ < 1`. Then, with `q i` the principal symbol
-of `D` read in the chart `eᵢ`, there are classical symbols `cᵢ` of order `-2 σ`, vanishing at the
-positions outside the support of `ψᵢ`, with principal symbol `ψᵢ(x) q i (x, ξ) ^ (-σ)` at every
-nonzero frequency, such that for every `s ≥ 0` there is a bounded operator
-`S : L²(M, μ) → H^{2 s}(M)` with
+/-- *The negative powers of an operator of Laplace type are chart quantizations of classical
+symbols.* Let {lean}`D`, $`P`, the charts $`e_i` and the cutoffs $`\varphi_i`, $`\psi_i`,
+$`\theta_i` be as in
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`, and
+suppose that the realization $`A` of $`P` in $`L^2(M, \mu)` with domain $`H^2(M)` is self-adjoint,
+strictly positive and has compact resolvent, and let $`0 < \sigma < 1`. Then, with $`q_i` the
+principal symbol of {lean}`D` read in the chart $`e_i`, there are classical symbols $`c_i` of order
+$`-2 \sigma`, vanishing at the positions outside the support of $`\psi_i`, with principal symbol
+$`\psi_i(x) q i (x, \xi)^{-\sigma}` at every nonzero frequency, such that for every $`s \ge 0` there
+is a bounded operator $`S : L^2(M, \mu) \to H^{2 s}(M)` with
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`,
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`,
 
-the chart quantization `H⁰(M) → H^{2 σ}(M)` of the `cᵢ` read in `L²(M, μ)`. The symbols `cᵢ` do not
-depend on `s`, so `A^{-σ} - ∑ᵢ θᵢ Op(cᵢ) φᵢ` maps `L²(M, μ)` into every `H^{2 s}(M)`. -/
+the chart quantization $`H^0(M) \to H^{2 \sigma}(M)` of the $`c_i` read in $`L^2(M, \mu)`. The
+symbols $`c_i` do not depend on $`s`, so
+$`A^{-\sigma} - \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` maps $`L^2(M, \mu)` into every
+$`H^{2 s}(M)`. -/
 theorem exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)

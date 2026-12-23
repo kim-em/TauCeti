@@ -25,12 +25,13 @@ set_option doc.verso true
 /-!
 # Elliptic regularity of differential operators on distributions
 
-Let `P = ∑ i ∈ t, c i g i ∂^(m i)` be a linear differential operator on an open set
-$`\Omega \subseteq \mathbb{R}^n`, with smooth real coefficients `g i`, complex constants `c i` and
-iterated directional derivatives `∂^(m i)` of orders $`k i \le M`, acting on complex distributions
-$`T : \mathcal{D}'(\Omega, \mathbb{C})`. It is *elliptic at $`x`* if its principal symbol of order
-$`M` with the coefficients frozen at $`x`, `constCoeffPrincipalSymbol t (fun i ↦ c i * g i x) m M`,
-vanishes at no $`\xi \ne 0`. This file proves *interior elliptic regularity* on the $`L^p`
+Let $`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` be a linear differential operator on an open
+set $`\Omega \subseteq \mathbb{R}^n`, with smooth real coefficients $`g(i)`, complex constants
+$`c(i)` and iterated directional derivatives $`\partial^{m(i)}` of orders $`k i \le M`, acting on
+complex distributions $`T : \mathcal{D}'(\Omega, \mathbb{C})`. It is *elliptic at $`x`* if its
+principal symbol of order $`M` with the coefficients frozen at $`x`,
+{name}`TauCeti.constCoeffPrincipalSymbol` applied to $`t`, $`i \mapsto c(i) \cdot g(i)(x)`, $`m` and
+$`M`, vanishes at no $`\xi \ne 0`. This file proves *interior elliptic regularity* on the $`L^p`
 Bessel-potential scale, for $`1 < p < \infty`:
 
 $`P T \in H^{s,p}` near $`x` and $`P` elliptic at $`x` ⟹ $`T \in H^{s + M,p}` near $`x`
@@ -42,27 +43,28 @@ scale $`H^s`
 with the mapping property of differential operators
 ({name}`Distribution.IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`), an operator
 elliptic at every point of $`\Omega` shifts the $`H^s` singular support exactly by its order:
-`singsupp_s(P T) = singsupp_(s + M)(T)`
+$`\operatorname{singsupp}_s(P T) = \operatorname{singsupp}_{s + M}(T)`
 ({forward}`Distribution.sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`),
-for instance `singsupp_s(Δ T) = singsupp_(s + 2)(T)` for the Laplacian
-({forward}`Distribution.sobolevSingularSupport_laplacianCLM`).
+for instance $`\operatorname{singsupp}_s(\Delta T) = \operatorname{singsupp}_{s + 2}(T)` for the
+Laplacian ({forward}`Distribution.sobolevSingularSupport_laplacianCLM`).
 
 Elliptic regularity also holds *microlocally*. Let $`\xi` be noncharacteristic for $`P` at $`x`: the
 principal symbol with the coefficients frozen at $`x`, {name}`TauCeti.principalSymbol`, does not
-vanish at $`\xi`. If `P T` is microlocally $`H^s` at $`(x, \xi)`, then $`T` is microlocally
+vanish at $`\xi`. If $`P T` is microlocally $`H^s` at $`(x, \xi)`, then $`T` is microlocally
 $`H^{s + M}` there
 ({forward}`Distribution.IsMicrolocallySobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`). In
 terms of the $`H^s` wave front sets,
 
-`WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)`
+$`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)`
 
 ({forward (full := Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union)}`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`
-in the namespace {name}`Distribution`), where `Char(P)` is the characteristic set
-{name}`TauCeti.characteristicSet`. Together with the mapping property `WF_s(P T) ⊆ WF_(s + M)(T)`,
-an operator elliptic at every point of $`\Omega` shifts the $`H^s` wave front set exactly by its
-order. These are the variable-coefficient forms of the statements for constant coefficients, such as
-`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`, and the $`H^s`
-refinements of the statements for the wave front set, such as
+in the namespace {name}`Distribution`), where $`\operatorname{Char}(P)` is the characteristic set
+{name}`TauCeti.characteristicSet`. Together with the mapping property
+$`\operatorname{WF}_s(P T) \subseteq \operatorname{WF}_{s + M}(T)`, an operator elliptic at every
+point of $`\Omega` shifts the $`H^s` wave front set exactly by its order. These are the
+variable-coefficient forms of the statements for constant coefficients, such as
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.EllipticRegularity")}`Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`,
+and the $`H^s` refinements of the statements for the wave front set, such as
 {name (full := Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union)}`waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`,
 all in the namespace {name}`Distribution`.
 
@@ -92,8 +94,8 @@ calculus.
   ({name}`TauCeti.ClassicalSymbol.IsElliptic.exists_isEllipticAbove`), whose coefficients agree with
   those of $`P` near $`x` ({forward}`TauCeti.exists_cutoffs_isEllipticAbove_ofDifferentialSymbol`).
 
-The regularity theorem on $`H^{r,p}` then gives `φ (χ T) = φ T ∈ H^{s + M,p}` for every cutoff
-$`\varphi` supported where $`\psi = 1`.
+The regularity theorem on $`H^{r,p}` then gives $`\varphi(\chi T) = \varphi T \in H^{s + M,p}` for
+every cutoff $`\varphi` supported where $`\psi = 1`.
 
 For the microlocal statement at $`(x, \xi)` no freezing is needed. If $`\psi = 1` near $`x`, the
 principal symbol of the cut-off operator at $`(x, \xi)` is that of $`P`, so it is elliptic in a
@@ -102,7 +104,7 @@ conic neighbourhood of $`(x, \xi)` at large frequencies
 Microlocal elliptic regularity on $`H^r` for symbols with compact spatial support
 ({name (full := TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev)}`HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`
 in the namespace {name}`TauCeti.Symbol`) then passes from $`\psi P T` to $`\chi T`, which agree with
-`P T` and $`T` near $`x`.
+$`P T` and $`T` near $`x`.
 
 The same cutoffs give *interior elliptic regularity on the Besov scale* $`B^s_{p,q}`, for
 $`1 < p \le \infty` and $`1 \le q \le \infty`
@@ -145,8 +147,9 @@ operators, see
 * {forward (full := Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union)}`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`
   and
   {forward (full := Distribution.sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero)}`sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero`,
-  in the namespace {name}`Distribution`: `WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)`, and
-  `WF_s(P T) = WF_(s + M)(T)` for elliptic $`P`.
+  in the namespace {name}`Distribution`:
+  $`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)`,
+  and $`\operatorname{WF}_s(P T) = \operatorname{WF}_{s + M}(T)` for elliptic $`P`.
 * {forward}`Distribution.IsLocallyMemBesovAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`,
   {forward}`Distribution.IsLocallyCkHolderAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`: interior
   elliptic regularity on $`B^s_{p,q}` and the local Schauder theorem on $`C^{j,\alpha}`,
@@ -212,10 +215,11 @@ theorem ClassicalSymbol.isElliptic_ofDifferentialSymbol_smul_id_iff (M : ℕ)
 
 open Metric in
 /-- *Freezing the coefficients away from a point.* If the top-order part of the differential symbol
-with smooth coefficients `B i : ℝⁿ → (V →L[ℂ] W)` is invertible at every point $`y` of the ball
-$`B(x, \varepsilon)` and every $`\xi \ne 0`, then for $`0 < r < \varepsilon` some differential
-symbol with smooth coefficients, equal to the `B i` on the closed ball {lean}`closedBall x r` and
-constant outside $`B(x, \varepsilon)`, is elliptic above some radius. -/
+with smooth coefficients $`B(i)`, maps from $`\mathbb{R}^n` to the continuous $`\mathbb{C}`-linear
+maps from $`V` to $`W` is invertible at every point $`y` of the ball $`B(x, \varepsilon)` and every
+$`\xi \ne 0`, then for $`0 < r < \varepsilon` some differential symbol with smooth coefficients,
+equal to the $`B(i)` on the closed ball {lean}`closedBall x r` and constant outside
+$`B(x, \varepsilon)`, is elliptic above some radius. -/
 private theorem exists_isEllipticAbove_ofDifferentialSymbol {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [CompleteSpace V] [NormedAddCommGroup W] [NormedSpace ℂ W]
     {B : ι → CoordinateSpace n → V →L[ℂ] W} (hB : ∀ i ∈ t, ContDiff ℝ ∞ (B i)) {M : ℕ}
@@ -241,8 +245,8 @@ private theorem exists_isEllipticAbove_ofDifferentialSymbol {V W : Type*} [Norme
         differentialSymbol_def, hρx y hy]⟩
   exact ⟨_, hb, R, hR, fun y hy i ↦ by rw [hρid y hy]⟩
 
-/-- Ellipticity of `∑ i ∈ t, c i g i ∂^(m i)` at {lean}`x` is an open condition, stated with the
-differential symbol of its scalar coefficients $`(c i g i) \cdot id`. -/
+/-- Ellipticity of $`\sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` at {lean}`x` is an open
+condition, stated with the differential symbol of its scalar coefficients $`(c i g i) \cdot id`. -/
 private theorem eventually_isInvertible_differentialSymbol_smul_id {c : ι → ℂ}
     {g : ι → CoordinateSpace n → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ}
     {x : CoordinateSpace n}
@@ -258,9 +262,9 @@ private theorem eventually_isInvertible_differentialSymbol_smul_id {c : ι → �
 
 variable {Ω : Opens (CoordinateSpace n)} {c : ι → ℂ} {g : ι → CoordinateSpace n → ℝ}
 
-/-- The differential symbol with coefficients `c i g i A i`, cut off by {lean}`ψ`: the scalar
-factors `c i (g i ψ)` of its coefficients are smooth and compactly supported, and so it has compact
-spatial support. -/
+/-- The differential symbol with coefficients $`c(i)\, g(i)\, A(i)`, cut off by {lean}`ψ`: the
+scalar factors $`c(i)\,(g(i)\, \psi)` of its coefficients are smooth and compactly supported, and so
+it has compact spatial support. -/
 private theorem exists_hasCompactSpatialSupport_cutoff {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
     {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) (A : ι → V →L[ℂ] W) (ψ : 𝓓(Ω, ℂ)) :
@@ -276,10 +280,10 @@ private theorem exists_hasCompactSpatialSupport_cutoff {V W : Type*} [NormedAddC
     ClassicalSymbol.hasCompactSpatialSupport_toSymbol_ofDifferentialSymbol M t m _ _ hk
       fun i hi ↦ (hβc i hi).smul_right⟩
 
-/-- The differential symbol with coefficients `c i g i A i`, cut off by {lean}`ψ`: the scalar
-factors `c i (g i ψ)` of its coefficients are smooth and compactly supported, and along any filter
-{lean}`l` on which $`\psi = 1` and the coefficients of {lean}`b` are $`(c(i) \cdot g(i)) \cdot A(i)`
-for $`i \in t`, its symbol agrees with that of {lean}`b`. -/
+/-- The differential symbol with coefficients $`c(i)\, g(i)\, A(i)`, cut off by {lean}`ψ`: the
+scalar factors $`c(i)\,(g(i)\, \psi)` of its coefficients are smooth and compactly supported, and
+along any filter {lean}`l` on which $`\psi = 1` and the coefficients of {lean}`b` are
+$`(c(i) \cdot g(i)) \cdot A(i)` for $`i \in t`, its symbol agrees with that of {lean}`b`. -/
 theorem exists_cutoff_ofDifferentialSymbol_coefficient_eq {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (hg : ∀ i, ContDiff ℝ ∞ (g i))
     {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) (A : ι → V →L[ℂ] W) (ψ : 𝓓(Ω, ℂ))
@@ -305,12 +309,13 @@ theorem exists_cutoff_ofDifferentialSymbol_coefficient_eq {V W : Type*} [NormedA
 
 open Metric in
 /-- The cutoffs of the regularity argument at a point $`x \in \Omega` near which the top-order part
-of the differential symbol with smooth coefficients `B i : ℝⁿ → (V →L[ℂ] W)` is invertible at every
-$`\xi \ne 0`, inside a neighbourhood {lean}`U` of {lean}`x`: test functions $`\chi` and $`\psi` on
-{lean}`Ω` with $`\psi` supported in {lean}`U` and $`\chi = 1` on its support, a differential symbol
-elliptic above some radius, and a neighbourhood $`O \subseteq \Omega` of {lean}`x` such that every
-test function $`\varphi` supported in $`O` has $`\chi = 1` on its support, while $`\psi = 1` and the
-coefficients of the symbol are the `B i` near its support. -/
+of the differential symbol with smooth coefficients $`B(i)`, maps from $`\mathbb{R}^n` to the
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W` is invertible at every $`\xi \ne 0`, inside a
+neighbourhood {lean}`U` of {lean}`x`: test functions $`\chi` and $`\psi` on {lean}`Ω` with $`\psi`
+supported in {lean}`U` and $`\chi = 1` on its support, a differential symbol elliptic above some
+radius, and a neighbourhood $`O \subseteq \Omega` of {lean}`x` such that every test function
+$`\varphi` supported in $`O` has $`\chi = 1` on its support, while $`\psi = 1` and the coefficients
+of the symbol are the $`B(i)` near its support. -/
 theorem exists_cutoffs_isEllipticAbove_ofDifferentialSymbol {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [CompleteSpace V] [NormedAddCommGroup W] [NormedSpace ℂ W]
     {B : ι → CoordinateSpace n → V →L[ℂ] W} (hB : ∀ i ∈ t, ContDiff ℝ ∞ (B i)) {M : ℕ}
@@ -393,10 +398,11 @@ private theorem memSobolev_cutoffTempered_of_isEllipticAbove {p : ℝ≥0∞} [F
   rwa [hφS, hr.toBesselPotentialSpace_toDistr, smulLeftCLM_cutoffTempered T hχφ] at hreg
 
 /-- *Interior elliptic regularity for differential operators on $`H^{s,p}`.* Let $`1 < p < \infty`,
-let `P = ∑ i ∈ t, c i g i ∂^(m i)` have smooth real coefficients `g i`, complex constants `c i` and
-orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its principal symbol of order {lean}`M`
-with the coefficients frozen at {lean}`x` vanishes at no $`\xi \ne 0`. If `P T` is $`H^{s,p}` near
-{lean}`x`, then {lean}`T` is $`H^{s + M,p}` near {lean}`x`. -/
+let $`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` have smooth real coefficients $`g(i)`,
+complex constants $`c(i)` and orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its
+principal symbol of order {lean}`M` with the coefficients frozen at {lean}`x` vanishes at no
+$`\xi \ne 0`. If $`P T` is $`H^{s,p}` near {lean}`x`, then {lean}`T` is $`H^{s + M,p}` near
+{lean}`x`. -/
 theorem IsLocallyMemSobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ}
     (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)} {x : CoordinateSpace n} {s : ℝ}
@@ -413,11 +419,11 @@ theorem IsLocallyMemSobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp {p : �
     memSobolev_cutoffTempered_of_isEllipticAbove hp hp_top hg hk T hχψ (hφ φ hφs).1 hb hR
       (hφ φ hφs).2 (hPU ψ hψU)⟩
 
-/-- *Interior elliptic regularity for differential operators.* Let `P = ∑ i ∈ t, c i g i ∂^(m i)`
-have smooth real coefficients `g i`, complex constants `c i` and orders $`k i \le M`, and let $`P`
-be elliptic at {lean}`x`: its principal symbol of order {lean}`M` with the coefficients frozen at
-{lean}`x` vanishes at no $`\xi \ne 0`. If `P T` is $`H^s` near {lean}`x`, then {lean}`T` is
-$`H^{s + M}` near {lean}`x`. -/
+/-- *Interior elliptic regularity for differential operators.* Let
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` have smooth real coefficients $`g(i)`, complex
+constants $`c(i)` and orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its principal
+symbol of order {lean}`M` with the coefficients frozen at {lean}`x` vanishes at no $`\xi \ne 0`. If
+$`P T` is $`H^s` near {lean}`x`, then {lean}`T` is $`H^{s + M}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
     {x : CoordinateSpace n} {s : ℝ}
@@ -430,9 +436,9 @@ theorem IsLocallySobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
       ENNReal.one_lt_two ENNReal.ofNat_ne_top hg hk hσ (isLocallyMemSobolevAt_two_iff.2 hPT)
 
 /-- *Elliptic operators shift local Sobolev regularity by exactly their order.* If
-`P = ∑ i ∈ t, c i g i ∂^(m i)`, with smooth real coefficients `g i` and orders $`k i \le M`, is
-elliptic at {lean}`x`, then `P T` is $`H^s` near {lean}`x` exactly when {lean}`T` is $`H^{s + M}`
-near {lean}`x`. -/
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}`, with smooth real coefficients $`g(i)` and
+orders $`k i \le M`, is elliptic at {lean}`x`, then $`P T` is $`H^s` near {lean}`x` exactly when
+{lean}`T` is $`H^{s + M}` near {lean}`x`. -/
 theorem isLocallySobolevAt_sum_smul_smulLeftCLM_iteratedLineDerivOp_iff
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
     {x : CoordinateSpace n} {s : ℝ}
@@ -443,8 +449,9 @@ theorem isLocallySobolevAt_sum_smul_smulLeftCLM_iteratedLineDerivOp_iff
     simpa using h.sum_smul_smulLeftCLM_iteratedLineDerivOp t c hg m hk⟩
 
 /-- *Elliptic differential operators shift the $`H^s` singular support by their order.* If
-`P = ∑ i ∈ t, c i g i ∂^(m i)`, with smooth real coefficients `g i` and orders $`k i \le M`, is
-elliptic at every point of {lean}`Ω`, then {lean}`T` is $`H^{s + M}` exactly where `P T` is $`H^s`.
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}`, with smooth real coefficients $`g(i)` and
+orders $`k i \le M`, is elliptic at every point of {lean}`Ω`, then {lean}`T` is $`H^{s + M}` exactly
+where $`P T` is $`H^s`.
 -/
 theorem sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero
     (s : ℝ) (t : Finset ι) (c : ι → ℂ) (hg : ∀ i, ContDiff ℝ ∞ (g i))
@@ -476,10 +483,10 @@ theorem sobolevSingularSupport_laplacianCLM (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
 /-! ### Microlocal Sobolev regularity -/
 
 /-- *Microlocal Sobolev elliptic regularity for differential operators.* Let
-`P = ∑ i ∈ t, c i g i ∂^(m i)` have smooth real coefficients `g i`, complex constants `c i` and
-orders $`k i \le M`, and let {lean}`ξ` be noncharacteristic for $`P` at {lean}`x`: the principal
-symbol with the coefficients frozen at {lean}`x`,
-{lean}`principalSymbol t (fun i y ↦ c i * g i y) m M x`, does not vanish at {lean}`ξ`. If `P T` is
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` have smooth real coefficients $`g(i)`, complex
+constants $`c(i)` and orders $`k i \le M`, and let {lean}`ξ` be noncharacteristic for $`P` at
+{lean}`x`: the principal symbol with the coefficients frozen at {lean}`x`,
+{lean}`principalSymbol t (fun i y ↦ c i * g i y) m M x`, does not vanish at {lean}`ξ`. If $`P T` is
 microlocally $`H^s` at $`(x, \xi)`, then {lean}`T` is microlocally $`H^{s + M}` there. -/
 theorem IsMicrolocallySobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
@@ -532,9 +539,10 @@ theorem IsMicrolocallySobolevAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
   exact (isMicrolocallySobolevAt_iff_of_isVanishingOn_sub hV hxV
     (isVanishingOn_sub_toDistribution_cutoffTempered T hχx)).2 hD
 
-/-- At a noncharacteristic covector $`(x, \xi)` of `P = ∑ i ∈ t, c i g i ∂^(m i)`, with smooth real
-coefficients `g i` and orders $`k i \le M`, `P T` is microlocally $`H^s` exactly when {lean}`T` is
-microlocally $`H^{s + M}`. -/
+/-- At a noncharacteristic covector $`(x, \xi)` of
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}`, with smooth real coefficients $`g(i)` and
+orders $`k i \le M`, $`P T` is microlocally $`H^s` exactly when {lean}`T` is microlocally
+$`H^{s + M}`. -/
 theorem isMicrolocallySobolevAt_sum_smul_smulLeftCLM_iteratedLineDerivOp_iff
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
     {x ξ : CoordinateSpace n} {s : ℝ}
@@ -545,10 +553,11 @@ theorem isMicrolocallySobolevAt_sum_smul_smulLeftCLM_iteratedLineDerivOp_iff
     simpa using h.sum_smul_smulLeftCLM_iteratedLineDerivOp t c hg m hk⟩
 
 /-- *Microlocal Sobolev elliptic regularity for differential operators*:
-`WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)` for `P = ∑ i ∈ t, c i g i ∂^(m i)` with smooth real
-coefficients `g i` and orders $`k i \le M`, where
-`Char(P) = characteristicSet t (fun i y ↦ c i * g i y) m M` is the set of $`(x, \xi)` with
-$`\xi \ne 0` at which the principal symbol with the coefficients frozen at $`x` vanishes. -/
+$`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)` for
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` with smooth real coefficients $`g(i)` and orders
+$`k i \le M`, where $`\operatorname{Char}(P)` =
+{lean}`characteristicSet t (fun i y ↦ c i * g i y) m M` is the set of $`(x, \xi)` with $`\xi \ne 0`
+at which the principal symbol with the coefficients frozen at $`x` vanishes. -/
 theorem
     sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union
     (s : ℝ) (t : Finset ι) (c : ι → ℂ) (hg : ∀ i, ContDiff ℝ ∞ (g i))
@@ -564,9 +573,9 @@ theorem
     (by simpa [hx, hξ] using h.1) fun h0 ↦ h.2 ⟨hξ, h0⟩)
 
 /-- *Elliptic differential operators shift the $`H^s` wave front set by their order.* If the
-principal symbol of `P = ∑ i ∈ t, c i g i ∂^(m i)` of order {lean}`M`, with smooth real coefficients
-`g i` frozen at any point of {lean}`Ω`, vanishes at no $`\xi \ne 0`, then
-`WF_s(P T) = WF_(s + M)(T)`. -/
+principal symbol of $`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` of order {lean}`M`, with
+smooth real coefficients $`g(i)` frozen at any point of {lean}`Ω`, vanishes at no $`\xi \ne 0`, then
+$`\operatorname{WF}_s(P T) = \operatorname{WF}_{s + M}(T)`. -/
 theorem sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_forall_ne_zero (s : ℝ)
     (t : Finset ι) (c : ι → ℂ) (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (m : ∀ i, Fin (k i) → CoordinateSpace n) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
@@ -617,12 +626,12 @@ private theorem memBesov_cutoffTempered_of_isEllipticAbove
   rwa [hφS, smulLeftCLM_cutoffTempered T hχφ] at hreg
 
 /-- *Interior elliptic regularity for differential operators on Besov spaces.* Let
-$`1 < p \le \infty` and $`1 \le q \le \infty`, let `P = ∑ i ∈ t, c i g i ∂^(m i)` have smooth real
-coefficients `g i`, complex constants `c i` and orders $`k i \le M`, and let $`P` be elliptic at
-{lean}`x`: its principal symbol of order {lean}`M` with the coefficients frozen at {lean}`x`
-vanishes at no $`\xi \ne 0`. If `P T` is $`B^s_{p,q}` near {lean}`x`, then {lean}`T` is
-$`B^{s + M}_{p,q}` near {lean}`x`. For $`p = q = \infty` this is regularity on the Hölder–Zygmund
-scale $`\mathcal{C}^s`. -/
+$`1 < p \le \infty` and $`1 \le q \le \infty`, let
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` have smooth real coefficients $`g(i)`, complex
+constants $`c(i)` and orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its principal
+symbol of order {lean}`M` with the coefficients frozen at {lean}`x` vanishes at no $`\xi \ne 0`. If
+$`P T` is $`B^s_{p,q}` near {lean}`x`, then {lean}`T` is $`B^{s + M}_{p,q}` near {lean}`x`. For
+$`p = q = \infty` this is regularity on the Hölder–Zygmund scale $`\mathcal{C}^s`. -/
 theorem IsLocallyMemBesovAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
     {ρ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hp : 1 < p) (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
@@ -641,10 +650,11 @@ theorem IsLocallyMemBesovAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
       (hPU ψ hψU)⟩
 
 /-- *Local Schauder regularity for differential operators.* Let $`0 < \alpha < 1`, let
-`P = ∑ i ∈ t, c i g i ∂^(m i)` have smooth real coefficients `g i`, complex constants `c i` and
-orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its principal symbol of order {lean}`M`
-with the coefficients frozen at {lean}`x` vanishes at no $`\xi \ne 0`. If `P T` is a $`C^{j,\alpha}`
-function near {lean}`x`, then {lean}`T` is a $`C^{j + M,\alpha}` function near {lean}`x`. -/
+$`P = \sum_{i \in t} c(i)\, g(i)\, \partial^{m(i)}` have smooth real coefficients $`g(i)`, complex
+constants $`c(i)` and orders $`k i \le M`, and let $`P` be elliptic at {lean}`x`: its principal
+symbol of order {lean}`M` with the coefficients frozen at {lean}`x` vanishes at no $`\xi \ne 0`. If
+$`P T` is a $`C^{j,\alpha}` function near {lean}`x`, then {lean}`T` is a $`C^{j + M,\alpha}`
+function near {lean}`x`. -/
 theorem IsLocallyCkHolderAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)}
     {x : CoordinateSpace n} {j : ℕ} {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)

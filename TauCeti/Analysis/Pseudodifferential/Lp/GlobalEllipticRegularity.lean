@@ -8,68 +8,79 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Composition.Parametrix
 public import TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace
 public import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic estimates and regularity on `H^{s,p}(ℝⁿ)` for uniform symbols
+# Elliptic estimates and regularity on $`H^{s,p}(\mathbb{R}^n)` for uniform symbols
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with values in `V →L[ℂ] W`, for complex Hilbert spaces
-`V` and `W`, whose estimates hold uniformly in the position (`TauCeti.Symbol.IsUniform`) and which
-is uniformly elliptic above some radius: `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` for `‖ξ‖ ≥ R`, with `C` and `R`
-independent of `x` (`TauCeti.Symbol.IsUniformlyEllipticAbove`). For `1 < p < ∞` its quantization is
-a bounded operator `T = Op(a) : H^{s,p}(ℝⁿ; V) → H^{s - m,p}(ℝⁿ; W)` between Bessel-potential
-spaces for every real `s` (`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`). This file proves
-the `Lᵖ` elliptic theory of `T` on the whole space, in the namespace `TauCeti.Symbol`:
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`, for complex Hilbert spaces $`V` and $`W`, whose
+estimates hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`) and which is uniformly
+elliptic above some radius: $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` for $`\|\xi\| \ge R`,
+with $`C` and $`R` independent of $`x` ({name}`TauCeti.Symbol.IsUniformlyEllipticAbove`). For
+$`1 < p < \infty` its quantization is a bounded operator
+$`T = \operatorname{Op}(a) : H^{s,p}(\mathbb{R}^n; V) \to H^{s - m,p}(\mathbb{R}^n; W)` between
+Bessel-potential spaces for every real $`s`
+({name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`). This file proves the $`L^p` elliptic
+theory of $`T` on the whole space, in the namespace {name}`TauCeti.Symbol`:
 
-* `IsUniformlyEllipticAbove.exists_comp_quantizeUniformBesselPotentialSpace_eq_id_add`:
-  **the parametrix on `H^{s,p}`.** There is a bounded operator `B : H^{s - m,p} → H^{s,p}` with
+* {forward (full := TauCeti.Symbol.IsUniformlyEllipticAbove.exists_comp_quantizeUniformBesselPotentialSpace_eq_id_add)}`IsUniformlyEllipticAbove.exists_comp_quantizeUniformBesselPotentialSpace_eq_id_add`:
+  *the parametrix on $`H^{s,p}`.* There is a bounded operator $`B : H^{s - m,p} \to H^{s,p}` with
 
-  `B T = 1 + K ι` and `T B = 1 + K' ι'`,
+  $`B T = 1 + K \iota` and $`T B = 1 + K' \iota'`,
 
-  where for every `r ≤ s` the operator `K` is bounded `H^{r,p} → H^{s,p}` and `ι` is the inclusion
-  `H^{s,p} ⊆ H^{r,p}`, and likewise for `K'` and `ι'` below the order `s - m`. So `T` is invertible
-  modulo operators that gain any number of derivatives.
-* `IsUniformlyEllipticAbove.exists_norm_le_quantizeUniformBesselPotentialSpace`:
-  **the global elliptic estimate.** For all real `r ≤ s` there is a constant `C` with
+  where for every $`r \le s` the operator $`K` is bounded $`H^{r,p} \to H^{s,p}` and $`\iota` is the
+  inclusion $`H^{s,p} \subseteq H^{r,p}`, and likewise for $`K'` and $`\iota'` below the order
+  $`s - m`. So $`T` is invertible modulo operators that gain any number of derivatives.
+* {forward (full := TauCeti.Symbol.IsUniformlyEllipticAbove.exists_norm_le_quantizeUniformBesselPotentialSpace)}`IsUniformlyEllipticAbove.exists_norm_le_quantizeUniformBesselPotentialSpace`:
+  *the global elliptic estimate.* For all real $`r \le s` there is a constant $`C` with
 
-  `‖u‖_{H^{s,p}} ≤ C (‖T u‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})` for all `u ∈ H^{s,p}(ℝⁿ; V)`.
+  $`\|u\|_{H^{s,p}} \le C (\|T u\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})` for all
+  $`u \in H^{s,p}(\mathbb{R}^n; V)`.
 
-* `IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace`:
-  **global elliptic regularity.** If `u ∈ H^{t,p}` and `T u ∈ H^{s - m,p}`, then `u ∈ H^{s,p}`, for
-  all real `s` and `t`.
-* `IsUniformlyEllipticAbove.map_toDistrCLM_ker_quantizeUniformBesselPotentialSpace`:
-  **the kernel does not depend on the order.** As a space of tempered distributions, the kernel of
-  `T` on `H^{s,p}` is the same for every real `s`.
+* {forward (full := TauCeti.Symbol.IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace)}`IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace`:
+  *global elliptic regularity.* If $`u \in H^{t,p}` and $`T u \in H^{s - m,p}`, then
+  $`u \in H^{s,p}`, for all real $`s` and $`t`.
+* {forward (full := TauCeti.Symbol.IsUniformlyEllipticAbove.map_toDistrCLM_ker_quantizeUniformBesselPotentialSpace)}`IsUniformlyEllipticAbove.map_toDistrCLM_ker_quantizeUniformBesselPotentialSpace`:
+  *the kernel does not depend on the order.* As a space of tempered distributions, the kernel of
+  $`T` on $`H^{s,p}` is the same for every real $`s`.
 
-The lower-order term `‖u‖_{H^{r,p}}` in the estimate cannot be dropped, since a uniformly elliptic
-operator may have a kernel: for a smooth compactly supported `ψ` equal to `1` near `0`, the symbol
-`1 - ψ(ξ)` is uniformly elliptic of order `0`, and its quantization, a Fourier multiplier, vanishes
-on the nonzero Schwartz functions whose Fourier transforms are supported where `ψ = 1`. For `p = 2`
-the estimate and regularity are proved with Plancherel's theorem alone in
-`TauCeti.Analysis.Pseudodifferential.GlobalEllipticRegularity`; for `p ≠ 2` the boundedness of `T`
-rests on the Calderón–Zygmund theory of `TauCeti.Analysis.Pseudodifferential.Lp.CalderonZygmund`.
+The lower-order term $`\|u\|_{H^{r,p}}` in the estimate cannot be dropped, since a uniformly
+elliptic operator may have a kernel: for a smooth compactly supported $`\psi` equal to $`1` near
+$`0`, the symbol $`1 - \psi(\xi)` is uniformly elliptic of order $`0`, and its quantization, a
+Fourier multiplier, vanishes on the nonzero Schwartz functions whose Fourier transforms are
+supported where $`\psi = 1`. For $`p = 2` the estimate and regularity are proved with Plancherel's
+theorem alone in {module -checked}`TauCeti.Analysis.Pseudodifferential.GlobalEllipticRegularity`;
+for $`p \ne 2` the boundedness of $`T` rests on the Calderón–Zygmund theory of
+{module}`TauCeti.Analysis.Pseudodifferential.Lp.CalderonZygmund`.
 
 ## The argument
 
 The uniform parametrix
-(`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`) is a uniform
-symbol `b` of order `-m` with `Op(b) Op(a) = 1 + Op(q)` and `Op(a) Op(b) = 1 + Op(q')` on Schwartz
-space, for uniformly smoothing symbols `q` and `q'`. A uniformly smoothing symbol is uniform of
-every order, so `Op(q)` is bounded `H^{r,p} → H^{σ,p}` for all real `r` and `σ`
-(`TauCeti.Symbol.IsUniformlySmoothing.exists_comp_toBesselPotentialSpaceCLM_eq_quantizeUniformCLM`).
-By density of the Schwartz functions in `H^{s,p}`, the two operator identities hold on `H^{s,p}`
-(`TauCeti.Symbol.toDistr_apply_apply_eq_add_of_comp_eq_id_add`), which gives the parametrix and the
-estimate. For `u ∈ H^{t,p}` with `T u ∈ H^{s - m,p}` the identity
-`u = Op(b) (T u) - Op(q) u` of tempered distributions shows `u ∈ H^{s,p}`: the operators `Op(b)` on
-the different spaces `H^{σ,p}` agree on tempered distributions
-(`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr` in the
-namespace `TauCeti.Symbol`), so `Op(b) (T u)` lies in `H^{s,p}`, and `Op(q) u` lies in every
-`H^{σ,p}`.
+({name}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`) is a
+uniform symbol $`b` of order $`-m` with
+$`\operatorname{Op}(b) \operatorname{Op}(a) = 1 + \operatorname{Op}(q)` and
+$`\operatorname{Op}(a) \operatorname{Op}(b) = 1 + \operatorname{Op}(q')` on Schwartz space, for
+uniformly smoothing symbols $`q` and $`q'`. A uniformly smoothing symbol is uniform of every order,
+so $`\operatorname{Op}(q)` is bounded $`H^{r,p} \to H^{\sigma,p}` for all real $`r` and $`\sigma`
+({name}`TauCeti.Symbol.IsUniformlySmoothing.exists_comp_toBesselPotentialSpaceCLM_eq_quantizeUniformCLM`).
+By density of the Schwartz functions in $`H^{s,p}`, the two operator identities hold on $`H^{s,p}`
+({name}`TauCeti.Symbol.toDistr_apply_apply_eq_add_of_comp_eq_id_add`), which gives the parametrix
+and the estimate. For $`u \in H^{t,p}` with $`T u \in H^{s - m,p}` the identity
+$`u = \operatorname{Op}(b) (T u) - \operatorname{Op}(q) u` of tempered distributions shows
+$`u \in H^{s,p}`: the operators $`\operatorname{Op}(b)` on the different spaces $`H^{\sigma,p}`
+agree on tempered distributions
+({name (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr)}`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr`
+in the namespace {name}`TauCeti.Symbol`), so $`\operatorname{Op}(b) (T u)` lies in $`H^{s,p}`, and
+$`\operatorname{Op}(q) u` lies in every $`H^{\sigma,p}`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
   (3.1)–(3.8).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -90,13 +101,13 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 
 variable {a : Symbol n V W m}
 
-/-- **The parametrix on `H^{s,p}`.** Let `a` be a symbol of order `m` whose estimates hold uniformly
-in the position and which is uniformly elliptic above some radius, let `1 < p < ∞`, and let
-`T : H^{s,p} → H^{s - m,p}` be its quantization. There is a bounded operator
-`B : H^{s - m,p} → H^{s,p}` inverting `T` on both sides modulo operators that gain any number of
-derivatives: for every `r ≤ s` there is a bounded `K : H^{r,p} → H^{s,p}` with `B T = 1 + K ι`, and
-for every `r ≤ s - m` a bounded `K' : H^{r,p} → H^{s - m,p}` with `T B = 1 + K' ι'`, where `ι` and
-`ι'` are the inclusions into `H^{r,p}`. -/
+/-- *The parametrix on $`H^{s,p}`.* Let {lean}`a` be a symbol of order {lean}`m` whose estimates
+hold uniformly in the position and which is uniformly elliptic above some radius, let
+$`1 < p < \infty`, and let $`T : H^{s,p} \to H^{s - m,p}` be its quantization. There is a bounded
+operator $`B : H^{s - m,p} \to H^{s,p}` inverting $`T` on both sides modulo operators that gain any
+number of derivatives: for every $`r \le s` there is a bounded $`K : H^{r,p} \to H^{s,p}` with
+$`B T = 1 + K \iota`, and for every $`r \le s - m` a bounded $`K' : H^{r,p} \to H^{s - m,p}` with
+$`T B = 1 + K' \iota'`, where $`\iota` and $`\iota'` are the inclusions into $`H^{r,p}`. -/
 theorem IsUniformlyEllipticAbove.exists_comp_quantizeUniformBesselPotentialSpace_eq_id_add
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) (hp : 1 < p) (hp_top : p ≠ ∞)
     (s : ℝ) :
@@ -138,13 +149,13 @@ theorem IsUniformlyEllipticAbove.exists_comp_quantizeUniformBesselPotentialSpace
 
 /-! ### The global elliptic estimate -/
 
-/-- **The global elliptic estimate on `H^{s,p}`.** Let `a` be a symbol of order `m` whose estimates
-hold uniformly in the position and which is uniformly elliptic above some radius, and let
-`1 < p < ∞`. For every real `r ≤ s` there is a constant `C` with
+/-- *The global elliptic estimate on $`H^{s,p}`.* Let {lean}`a` be a symbol of order {lean}`m` whose
+estimates hold uniformly in the position and which is uniformly elliptic above some radius, and let
+$`1 < p < \infty`. For every real $`r \le s` there is a constant $`C` with
 
-`‖u‖_{H^{s,p}} ≤ C (‖Op(a) u‖_{H^{s - m,p}} + ‖u‖_{H^{r,p}})`
+$`\|u\|_{H^{s,p}} \le C (\|\operatorname{Op}(a) u\|_{H^{s - m,p}} + \|u\|_{H^{r,p}})`
 
-for all `u ∈ H^{s,p}(ℝⁿ; V)`. No cutoff in the position is needed. -/
+for all $`u \in H^{s,p}(\mathbb{R}^n; V)`. No cutoff in the position is needed. -/
 theorem IsUniformlyEllipticAbove.exists_norm_le_quantizeUniformBesselPotentialSpace
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) (hp : 1 < p) (hp_top : p ≠ ∞)
     {r s : ℝ} (hrs : r ≤ s) :
@@ -172,10 +183,11 @@ theorem IsUniformlyEllipticAbove.exists_norm_le_quantizeUniformBesselPotentialSp
 
 namespace IsUniformlyEllipticAbove
 
-/-- **Global elliptic regularity on `H^{s,p}`.** Let `a` be a symbol of order `m` whose estimates
-hold uniformly in the position and which is uniformly elliptic above some radius, and let
-`1 < p < ∞`. If `u ∈ H^{t,p}(ℝⁿ; V)` and `Op(a) u ∈ H^{s - m,p}`, then `u ∈ H^{s,p}`, for all real
-`s` and `t`. -/
+/-- *Global elliptic regularity on $`H^{s,p}`.* Let {lean}`a` be a symbol of order {lean}`m` whose
+estimates hold uniformly in the position and which is uniformly elliptic above some radius, and let
+$`1 < p < \infty`. If $`u \in H^{t,p}(\mathbb{R}^n; V)` and
+$`\operatorname{Op}(a) u \in H^{s - m,p}`, then $`u \in H^{s,p}`, for all real {lean}`s` and
+{lean}`t`. -/
 theorem memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) (hp : 1 < p) (hp_top : p ≠ ∞)
     {s t : ℝ} {u : H^{t, p}(CoordinateSpace n, V)}
@@ -203,11 +215,12 @@ theorem memSobolev_toDistr_of_memSobolev_quantizeUniformBesselPotentialSpace
   exact (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring)).sub
     (BesselPotentialSpace.memSobolev_toDistr _)
 
-/-- **The kernel of a uniformly elliptic operator does not depend on the order.** Let `a` be a
-symbol of order `m` whose estimates hold uniformly in the position and which is uniformly elliptic
-above some radius, and let `1 < p < ∞`. The kernels of `Op(a) : H^{s,p} → H^{s - m,p}` and of
-`Op(a) : H^{t,p} → H^{t - m,p}` consist of the same tempered distributions, for all real `s` and
-`t`. -/
+/-- *The kernel of a uniformly elliptic operator does not depend on the order.* Let {lean}`a` be a
+symbol of order {lean}`m` whose estimates hold uniformly in the position and which is uniformly
+elliptic above some radius, and let $`1 < p < \infty`. The kernels of
+$`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` and of
+$`\operatorname{Op}(a) : H^{t,p} \to H^{t - m,p}` consist of the same tempered distributions, for
+all real {lean}`s` and {lean}`t`. -/
 theorem map_toDistrCLM_ker_quantizeUniformBesselPotentialSpace
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) (hp : 1 < p) (hp_top : p ≠ ∞)
     (s t : ℝ) :

@@ -24,116 +24,124 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Classical
 import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Splitting
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Covector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging pseudodifferential operators over a compact group of diffeomorphisms
 
-Let `M` be a manifold modelled on `ℝⁿ` and `ρ : G →* (M ≃ₘ M)` an action of a group `G` on `M` by
-diffeomorphisms. An operator `P` on the complex-valued smooth functions on `M` is moved by `g ∈ G`
-to its pushforward `(ρ g)_* P : u ↦ P (u ∘ ρ g) ∘ (ρ g)⁻¹` (`Diffeomorph.pushforwardOperator`).
-For a finite group the average `|G|⁻¹ ∑_g (ρ g)_* P` is handled in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`. Here `G` is a compact manifold, for
-instance a compact Lie group, carrying a finite measure `ν` such as its normalized Haar measure,
-and the action is smooth: `(g, x) ↦ (ρ g)⁻¹ x` is smooth on `G × M`. The **Haar average** of `P` is
-the operator
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\rho`, a monoid homomorphism from $`G` to
+the diffeomorphisms of $`M`, an action of a group $`G` on $`M` by diffeomorphisms. An operator $`P`
+on the complex-valued smooth functions on $`M` is moved by $`g \in G` to its pushforward
+$`(\rho g)_* P : u \mapsto P(u \circ \rho g) \circ (\rho g)^{-1}`
+({name}`Diffeomorph.pushforwardOperator`). For a finite group the average
+$`|G|^{-1} \sum_g (\rho g)_* P` is handled in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`. Here $`G` is a compact
+manifold, for instance a compact Lie group, carrying a finite measure $`\nu` such as its normalized
+Haar measure, and the action is smooth: $`(g, x) \mapsto (\rho g)^{-1} x` is smooth on
+$`G \times M`. The *Haar average* of $`P` is the operator
 
-`avg(P) u (x) = ∫ ((ρ g)_* P) u (x) dν(g)`.
+$`\operatorname{avg}(P) u(x) = \int ((\rho g)_* P) u(x) \, d\nu(g)`.
 
-This file shows that Haar averaging preserves the operators of order `-∞` and the classical
-pseudodifferential operators of every order `m`, on a compact manifold `M`:
+This file shows that Haar averaging preserves the operators of order $`-\infty` and the classical
+pseudodifferential operators of every order $`m`, on a compact manifold $`M`:
 
-* `TauCeti.exists_mem_smoothingPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`:
-  **the Haar average of an operator of order `-∞` is an operator of order `-∞`,** for a measure
-  `μ` on `M` that has smooth nonvanishing densities in the charts and is preserved by the action,
-  such as the Riemannian volume of an invariant metric;
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`:
-  **the Haar average of a classical pseudodifferential operator of order `m`
-  (`TauCeti.classicalPseudodifferentialOperators`) is one,** for a boundaryless compact `G` such as
-  a compact Lie group, with no measure on `M`.
+* {forward}`TauCeti.exists_mem_smoothingPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`:
+  *the Haar average of an operator of order $`-\infty` is an operator of order $`-\infty`,* for a
+  measure $`\mu` on $`M` that has smooth nonvanishing densities in the charts and is preserved by
+  the action, such as the Riemannian volume of an invariant metric;
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`:
+  *the Haar average of a classical pseudodifferential operator of order $`m`
+  ({name}`TauCeti.classicalPseudodifferentialOperators`) is one,* for a boundaryless compact $`G`
+  such as a compact Lie group, with no measure on $`M`.
 
-More generally, for weights `c g x` and `D g x` smooth jointly in `g ∈ G` and `x ∈ M`, the
-**weighted Haar average**
+More generally, for weights $`c(g, x)` and $`D(g, x)` smooth jointly in $`g \in G` and $`x \in M`,
+the *weighted Haar average*
 
-`u ↦ ∫ c(g, ·) ((ρ g)_* P) (D(g, ·) u) dν(g)`
+$`u \mapsto \int c(g, \cdot) ((\rho g)_* P)(D(g, \cdot) u) \, d\nu(g)`
 
-of a classical pseudodifferential operator of order `m` is one:
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
-The Haar average is the case `c = D = 1`. Such weights appear when an operator between vector
-bundles, moved by a fibrewise-linear action of `G`, is read in frames: they are the matrix
+of a classical pseudodifferential operator of order $`m` is one:
+{forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
+The Haar average is the case $`c = D = 1`. Such weights appear when an operator between vector
+bundles, moved by a fibrewise-linear action of $`G`, is read in frames: they are the matrix
 coefficients of the action on the fibres.
 
-The principal symbol of the average is the average of the principal symbol of `P` over the action
-of `G` on the cotangent bundle, which needs no measure on `M` either:
+The principal symbol of the average is the average of the principal symbol of $`P` over the action
+of $`G` on the cotangent bundle, which needs no measure on $`M` either:
 
-* `TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`,
-  `TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`:
-  `σ_m(avg P)(x, ξ) = ∫ c(g, x) σ_m(P)((ρ g)⁻¹ x, ξ ∘ dρ_g) D(g, x) dν(g)`, and its case
-  `c = D = 1`, with an integrand continuous in `g`
-  (`TauCeti.continuous_classicalPrincipalSymbol_symm_comp_mfderiv`);
-* `TauCeti.classicalPrincipalSymbol_eq_measureReal_univ_mul_of_forall_eq`: **Haar averaging
-  fixes invariant principal symbols,** up to the total mass `ν(G)`;
-* `sub_smul_mem_classicalPseudodifferentialOperators_of_apply_eq_integral_pushforwardOperator`:
-  if `σ_m(P)` is invariant under the cotangent action,
-  then `avg P - ν(G) P` has order `m - 1`. For the normalized Haar measure, averaging thus makes an
-  operator with invariant principal symbol equivariant without changing its principal symbol;
-* `TauCeti.re_classicalPrincipalSymbol_pos_of_apply_eq_integral`,
-  `TauCeti.isClassicalElliptic_of_apply_eq_integral`: for `ν ≠ 0`, averaging keeps a principal
-  symbol with positive real part at nonzero covectors, and its result is then elliptic.
+* {forward}`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`,
+  {forward}`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`:
+  $`\sigma_m(\operatorname{avg} P)(x, \xi) = \int c(g, x) \sigma_m(P)((\rho g)^{-1} x, \xi \circ d\rho_g) D(g, x) \, d\nu(g)`,
+  and its case $`c = D = 1`, with an integrand continuous in $`g`
+  ({forward}`TauCeti.continuous_classicalPrincipalSymbol_symm_comp_mfderiv`);
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_measureReal_univ_mul_of_forall_eq`: *Haar averaging
+  fixes invariant principal symbols,* up to the total mass $`\nu(G)`;
+* {forward (full := TauCeti.sub_smul_mem_classicalPseudodifferentialOperators_of_apply_eq_integral_pushforwardOperator)}`sub_smul_mem_classicalPseudodifferentialOperators_of_apply_eq_integral_pushforwardOperator`:
+  if $`\sigma_m(P)` is invariant under the cotangent action, then
+  $`\operatorname{avg}(P) - \nu(G) P` has order $`m - 1`. For the normalized Haar measure, averaging
+  thus makes an operator with invariant principal symbol equivariant without changing its principal
+  symbol;
+* {forward}`TauCeti.re_classicalPrincipalSymbol_pos_of_apply_eq_integral`,
+  {forward}`TauCeti.isClassicalElliptic_of_apply_eq_integral`: for $`\nu \ne 0`, averaging keeps a
+  principal symbol with positive real part at nonzero covectors, and its result is then elliptic.
 
 The finite-group versions of these statements are in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`. The invariance of the Haar average of
-any operator under the action, the fact that averaging fixes invariant operators, and the kernel
-of the Haar average of an integral operator and its smoothness hold for any manifold and are in
-`TauCeti.Geometry.Diffeomorphism.HaarAverage`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Averaging`. The invariance of the
+Haar average of any operator under the action, the fact that averaging fixes invariant operators,
+and the kernel of the Haar average of an integral operator and its smoothness hold for any manifold
+and are in {module}`TauCeti.Geometry.Diffeomorphism.HaarAverage`.
 
 ## The argument
 
-An operator of order `-∞` on a compact manifold is an integral operator
-`P u (x) = ∫ K(x, y) u(y) dμ(y)` with a smooth kernel `K`
-(`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`).
-Since `ρ g` preserves `μ`, its pushforward has the kernel `K((ρ g)⁻¹ x, (ρ g)⁻¹ y)`, and Fubini's
-theorem gives the kernel of the average,
+An operator of order $`-\infty` on a compact manifold is an integral operator
+$`P u(x) = \int K(x, y) u(y) \, d\mu(y)` with a smooth kernel $`K`
+({name}`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`).
+Since $`\rho g` preserves $`\mu`, its pushforward has the kernel
+$`K((\rho g)^{-1} x, (\rho g)^{-1} y)`, and Fubini's theorem gives the kernel of the average,
 
-`K_ν(x, y) = ∫ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) dν(g)`
+$`K_\nu(x, y) = \int K((\rho g)^{-1} x, (\rho g)^{-1} y) \, d\nu(g)`
 
-(`TauCeti.integral_pushforwardOperator_apply_eq_integral`). It is smooth by differentiation under
-the integral over the compact parameter manifold `G` (`TauCeti.contMDiff_integral_symm_symm`,
-from `ContMDiff.parametric_integral`), so the average is the integral operator of a smooth kernel,
-which has order `-∞` (`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`).
+({name}`TauCeti.integral_pushforwardOperator_apply_eq_integral`). It is smooth by differentiation
+under the integral over the compact parameter manifold $`G`
+({name}`TauCeti.contMDiff_integral_symm_symm`, from {name}`ContMDiff.parametric_integral`), so the
+average is the integral operator of a smooth kernel, which has order $`-\infty`
+({name}`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`).
 
-A Lie group acting smoothly on `M` satisfies the smoothness hypothesis on the inverse action, since
-`(ρ g)⁻¹ = ρ g⁻¹` and inversion is smooth.
+A Lie group acting smoothly on $`M` satisfies the smoothness hypothesis on the inverse action, since
+$`(\rho g)^{-1} = \rho g^{-1}` and inversion is smooth.
 
-A classical operator `P` is split exactly into finitely many pieces `r P χ` between cutoffs in
-charts (`TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`), so no remainder of order `-∞`,
-and no measure on `M`, is needed. For a chart piece in a chart `e`, near each `g₀ ∈ G` the
-transition maps
-`y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))` are the identity at `g = g₀`, so near the supports of the cutoffs
-they agree with homeomorphisms `κ_p` of `ℝⁿ` close to the identity and smooth in the chart
-coordinate `p` of `g` (`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`). The average over
-`g` near `g₀`, against a cutoff in `g`, moved back by `ρ g₀`, is then an average of the chart
-symbol of `P` transported by the `κ_p`. The weights `c` and `D`, read in the chart of `M` and in
-the chart of `G` at `g₀`, act as smooth maps of the fibres `ℂ` on its output and its input. It is
-the quantization of a classical symbol of order `m` by Kuranishi's trick for families of changes
-of coordinates with maps of the fibres
-(`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`). So it is the
-pushforward by `ρ g₀` of a chart quantization, which is classical of order `m`
-(`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`,
-`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`). A partition of unity on
-the compact group adds these up.
+A classical operator $`P` is split exactly into finitely many pieces $`r P \chi` between cutoffs in
+charts ({name}`TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`), so no remainder of order
+$`-\infty`, and no measure on $`M`, is needed. For a chart piece in a chart $`e`, near each
+$`g_0 \in G` the transition maps $`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))` are the identity
+at $`g = g_0`, so near the supports of the cutoffs they agree with homeomorphisms $`\kappa_p` of
+$`\mathbb{R}^n` close to the identity and smooth in the chart coordinate $`p` of $`g`
+({name}`TauCeti.exists_homeomorph_family_eq_of_eventually_eq_id`). The average over $`g` near
+$`g_0`, against a cutoff in $`g`, moved back by $`\rho g_0`, is then an average of the chart symbol
+of $`P` transported by the $`\kappa_p`. The weights $`c` and $`D`, read in the chart of $`M` and in
+the chart of $`G` at $`g_0`, act as smooth maps of the fibres $`\mathbb{C}` on its output and its
+input. It is the quantization of a classical symbol of order $`m` by Kuranishi's trick for families
+of changes of coordinates with maps of the fibres
+({name}`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`). So it is the
+pushforward by $`\rho g_0` of a chart quantization, which is classical of order $`m`
+({name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`,
+{name}`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`). A partition of unity
+on the compact group adds these up.
 
 The symbol given by Kuranishi's trick has principal symbol
-`∫ c σ(a)(κ_p y, (Dκ_p(y)*)⁻¹ η) D`, the weighted average of the principal symbol `σ(a)` of the
-chart symbol transported by the cotangent maps of the `κ_p`. Since `κ_p` is the coordinate
-expression of `(ρ g)⁻¹ ∘ ρ g₀` near the cutoffs, these are the principal symbols of the
-`(ρ g)_* (r P χ)` read in the chart (`TauCeti.toDual_symm_comp_mfderiv_comp_inverse_mvfderiv`).
+$`\int c \, \sigma(a)(\kappa_p y, (D\kappa_p(y)^*)^{-1} \eta) \, D`, the weighted average of the
+principal symbol $`\sigma(a)` of the chart symbol transported by the cotangent maps of the
+$`\kappa_p`. Since $`\kappa_p` is the coordinate expression of $`(\rho g)^{-1} \circ \rho g_0` near
+the cutoffs, these are the principal symbols of the $`(\rho g)_* (r P \chi)` read in the chart
+({name}`TauCeti.toDual_symm_comp_mfderiv_comp_inverse_mvfderiv`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the operators
-  of order `-∞` are those with smooth kernels; Theorem 18.1.17, invariance of the classical
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the operators
+  of order $`-\infty` are those with smooth kernels; Theorem 18.1.17, invariance of the classical
   operators under changes of coordinates, and Kuranishi's trick).
 -/
 
@@ -158,12 +166,13 @@ section Smoothing
 variable [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G]
   (ν : Measure G) [IsFiniteMeasure ν] [T2Space M] [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
 
-/-- **The Haar average of an operator of order `-∞` has order `-∞`.** Let `M` be a compact
-manifold of positive dimension with a measure `μ` that has smooth nonvanishing densities in the
-charts, and let a compact manifold `G` act on `M` by diffeomorphisms `ρ g` preserving `μ`, with
-smooth inverse action `(g, x) ↦ (ρ g)⁻¹ x`. For every finite measure `ν` on `G` and every operator
-`P` of order `-∞`, the Haar average `u ↦ ∫ ((ρ g)_* P) u dν(g)`, whose integrand is integrable, is
-an operator of order `-∞`. -/
+/-- *The Haar average of an operator of order $`-\infty` has order $`-\infty`.* Let {lean}`M` be a
+compact manifold of positive dimension with a measure {lean}`μ` that has smooth nonvanishing
+densities in the charts, and let a compact manifold {lean}`G` act on {lean}`M` by diffeomorphisms
+$`\rho g` preserving {lean}`μ`, with smooth inverse action $`(g, x) \mapsto (\rho g)^{-1} x`. For
+every finite measure {lean}`ν` on {lean}`G` and every operator {lean}`P` of order $`-\infty`, the
+Haar average $`u \mapsto \int ((\rho g)_* P) u \, d\nu(g)`, whose integrand is integrable, is an
+operator of order $`-\infty`. -/
 theorem exists_mem_smoothingPseudodifferentialOperators_apply_eq_integral_pushforwardOperator
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [NeZero n]
     [IsFiniteMeasureOnCompacts μ] [ChartedSpace H G] [IsManifold I ∞ G] [T2Space G]
@@ -200,8 +209,8 @@ end Smoothing
 
 section Classical
 
-/-- The pushforward of a piece `r P χ` of `P` between two functions, at `x`, is the piece applied
-to `u ∘ Φ` at `Φ⁻¹ x`. -/
+/-- The pushforward of a piece $`r P \chi` of {lean}`P` between two functions, at {lean}`x`, is the
+piece applied to $`u \circ \Phi` at {lean}`Φ⁻¹ x`. -/
 private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply
     (Φ : M ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M)
     (f g u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M) :
@@ -210,8 +219,8 @@ private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply
   rw [pushforwardOperator_apply_apply]
   simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, ContMDiffMap.coe_mul, Pi.mul_apply]
 
-/-- The map `(y, p) ↦ (c⁻¹ p, ρ g₀ (e⁻¹ y))`, where `c` is the extended chart of `G` at `g₀`, is
-smooth on the product of the targets of `e` and `c`. -/
+/-- The map $`(y, p) \mapsto (c^{-1}(p), \rho g_0(e^{-1}(y)))`, where $`c` is the extended chart of
+{lean}`G` at {lean}`g₀`, is smooth on the product of the targets of {lean}`e` and $`c`. -/
 private theorem contMDiffOn_extChartAt_symm_prodMk_comp_symm [TopologicalSpace G]
     [ChartedSpace H G] [IsManifold I ∞ G] {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) (g₀ : G) :
@@ -223,9 +232,9 @@ private theorem contMDiffOn_extChartAt_symm_prodMk_comp_symm [TopologicalSpace G
   · exact (ρ g₀).contMDiff.comp_contMDiffOn ((contMDiffOn_symm_of_mem_maximalAtlas he).comp
       contDiff_fst.contMDiff.contMDiffOn fun _ hq ↦ hq.1)
 
-/-- The transition maps `y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))`, with `g` read in the chart of `G` at
-`g₀`, are smooth jointly in `y` and the chart coordinate of `g` on the open set where they are
-defined. -/
+/-- The transition maps $`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))`, with $`g` read in the
+chart of {lean}`G` at {lean}`g₀`, are smooth jointly in $`y` and the chart coordinate of $`g` on the
+open set where they are defined. -/
 private theorem isOpen_and_contDiffOn_transition [TopologicalSpace G] [I.Boundaryless]
     [ChartedSpace H G] [IsManifold I ∞ G]
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
@@ -243,12 +252,13 @@ private theorem isOpen_and_contDiffOn_transition [TopologicalSpace G] [I.Boundar
     (isOpen_extChartAt_target g₀)) e.open_source, contMDiffOn_iff_contDiffOn.1 ?_⟩
   exact (contMDiffOn_of_mem_maximalAtlas he).comp (hΦ.mono inter_subset_left) fun q hq ↦ hq.2
 
-/-- **The transition maps near `g₀` as homeomorphisms close to the identity.** For a compact set
-`L` in the target of a chart `e` and `δ > 0`, there are homeomorphisms `κ p` of `ℝⁿ`, smooth in
-`(y, p)` with inverses continuous in `(z, p)`, moving points by at most `δ` and with invertible
-derivatives and averaged derivatives (`hadamardFactor`), such that for `g` near `g₀` the
-transition map `y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))` is defined on `L` and agrees there with `κ (c g)`,
-where `c` is the chart of `G` at `g₀`. -/
+/-- *The transition maps near {lean}`g₀` as homeomorphisms close to the identity.* For a compact set
+{lean}`L` in the target of a chart {lean}`e` and $`\delta > 0`, there are homeomorphisms $`\kappa p`
+of $`\mathbb{R}^n`, smooth in $`(y, p)` with inverses continuous in $`(z, p)`, moving points by at
+most {lean}`δ` and with invertible derivatives and averaged derivatives ({name}`hadamardFactor`),
+such that for $`g` near {lean}`g₀` the transition map
+$`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))` is defined on {lean}`L` and agrees there with
+$`\kappa(c(g))`, where $`c` is the chart of {lean}`G` at {lean}`g₀`. -/
 private theorem exists_homeomorph_family_transition [TopologicalSpace G]
     [FiniteDimensional ℝ E] [I.Boundaryless] [ChartedSpace H G]
     [IsManifold I ∞ G] (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
@@ -293,10 +303,11 @@ private theorem exists_homeomorph_family_transition [TopologicalSpace G]
   refine ⟨hgc, fun y hy ↦ ⟨hg y hy, ?_⟩⟩
   rw [hκF _ hgW y hy, c.left_inv hgc]
 
-/-- The input of `P` in the transported piece: if a Schwartz function `v` satisfies
-`v (κ z) = u (ρ g₀ (e⁻¹ z))` near the support of `χ`, for a homeomorphism `κ` moving points by at
-most `δ` that is the transition map `y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))` on `L`, then
-`(χ v) ∘ e = χ · (u ∘ ρ g)` on `M`. -/
+/-- The input of $`P` in the transported piece: if a Schwartz function {lean}`v` satisfies
+$`v(\kappa(z)) = u(\rho g_0(e^{-1}(z)))` near the support of {lean}`χ`, for a homeomorphism
+{lean}`κ` moving points by at most {lean}`δ` that is the transition map
+$`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))` on {lean}`L`, then
+$`(\chi v) \circ e = \chi \cdot (u \circ \rho g)` on {lean}`M`. -/
 private theorem complexCutoffPullback_ofContDiff_eq_mul_compRight [T2Space M]
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -332,13 +343,16 @@ private theorem complexCutoffPullback_ofContDiff_eq_mul_compRight [T2Space M]
       OpenPartialHomeomorph.complexCutoffPullback_apply_of_notMem he _ _ hps]
     simp
 
-/-- **The transported piece, pointwise.** Let `a` be the symbol of the chart compression of `P` by
-cutoffs `r`, `χ` in a chart `e`, and `T = r P χ`. Let `κ` be a homeomorphism moving points by at
-most `δ` that agrees on `L` with the transition map `y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))`, where `L`
-contains the `δ`-thickenings of the supports of `r` and `χ`, and assume that `(ρ g)⁻¹ ∘ ρ g₀` maps
-no point outside `e⁻¹(L)` into `e⁻¹(supp r)`. Then at `ρ g₀ y`, for `y` in the chart source,
-`(ρ g)_* T` applied to `u` is `φ'(e y) Op(a) v (κ (e y))`, for any `φ'` equal to `1` on `L` and any
-Schwartz function `v` with `v (κ z) = u (ρ g₀ (e⁻¹ z))` near the support of `χ`. -/
+/-- *The transported piece, pointwise.* Let {lean}`a` be the symbol of the chart compression of
+{lean}`P` by cutoffs {lean}`r`, {lean}`χ` in a chart {lean}`e`, and $`T = r P \chi`. Let {lean}`κ`
+be a homeomorphism moving points by at most {lean}`δ` that agrees on {lean}`L` with the transition
+map $`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))`, where {lean}`L` contains the
+{lean}`δ`-thickenings of the supports of {lean}`r` and {lean}`χ`, and assume that
+$`(\rho g)^{-1} \circ \rho g_0` maps no point outside $`e^{-1}(L)` into
+$`e^{-1}(\operatorname{supp}(r))`. Then at {lean}`ρ g₀ y`, for {lean}`y` in the chart source,
+$`(\rho g)_* T` applied to {lean}`u` is $`\varphi'(e(y)) \operatorname{Op}(a) v(\kappa(e(y)))`, for
+any {lean}`φ'` equal to $`1` on {lean}`L` and any Schwartz function {lean}`v` with
+$`v(\kappa(z)) = u(\rho g_0(e^{-1}(z)))` near the support of {lean}`χ`. -/
 private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul [T2Space M] {m : ℝ}
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -381,8 +395,9 @@ private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul [T2S
       simpa using hκδ (κ (e y))
     rw [hr0, zero_mul, hq0, smul_zero]
 
-/-- Off the chart source, the transported piece vanishes at `ρ g₀ y` when `(ρ g)⁻¹ ∘ ρ g₀` maps
-no point outside the chart source into `e⁻¹(supp r)`. -/
+/-- Off the chart source, the transported piece vanishes at {lean}`ρ g₀ y` when
+$`(\rho g)^{-1} \circ \rho g_0` maps no point outside the chart source into
+$`e^{-1}(\operatorname{supp}(r))`. -/
 private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_zero [T2Space M]
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -398,15 +413,19 @@ private theorem pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_zero [T2S
       hy
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- **The weighted average of the transported piece, at one point.** In the setting of
-`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with homeomorphisms `κ (ι g)` for
-the `g` in the support of a weight `θ ≥ 0`, let `c g x` and `D g x` be weights read in the chart
-through functions `Wc` on `L` and `Wd` on the support of `ψ`, and let
-`v g (κ (ι g) z) = ψ(z) Wd(z, ι g) uA(z)` with `uA = ψ' · (u ∘ ρ g₀) ∘ e⁻¹`, where `ψ = 1` near
-the `δ`-thickening of `supp χ` and `ψ' = 1` on `supp ψ`. If the average of
-`Wc(e y, ι g) Op(a) (v g) (κ (ι g) (e y))` against `θ ν` is `Op(b) uA (e y)`, then the pushforward
-by `ρ g₀` of the chart quantization of `b` at `ρ g₀ y` is the weighted average of
-`c(g, ·) ((ρ g)_* (r P χ)) (D(g, ·) u)` there. -/
+/-- *The weighted average of the transported piece, at one point.* In the setting of
+{name}`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with homeomorphisms
+$`\kappa(\iota(g))` for the $`g` in the support of a weight $`\theta \ge 0`, let $`c(g, x)` and
+$`D(g, x)` be weights read in the chart through functions {lean}`Wc` on {lean}`L` and {lean}`Wd` on
+the support of {lean}`ψ`, and let
+$`v(g)(\kappa(\iota(g))(z)) = \psi(z) \operatorname{Wd}(z, \iota(g)) \operatorname{uA}(z)` with
+$`\operatorname{uA} = \psi' \cdot (u \circ \rho g_0) \circ e^{-1}`, where $`\psi = 1` near the
+{lean}`δ`-thickening of $`\operatorname{supp}(\chi)` and $`\psi' = 1` on
+$`\operatorname{supp}(\psi)`. If the average of
+$`\operatorname{Wc}(e(y), \iota(g)) \operatorname{Op}(a)(v(g))(\kappa(\iota(g))(e(y)))` against
+$`\theta \nu` is $`\operatorname{Op}(b) \operatorname{uA}(e(y))`, then the pushforward by
+{lean}`ρ g₀` of the chart quantization of {lean}`b` at {lean}`ρ g₀ y` is the weighted average of
+$`c(g, \cdot) ((\rho g)_* (r P \chi)) (D(g, \cdot) u)` there. -/
 private theorem integrable_and_pushforwardOperator_chartQuantization_eq_integral [T2Space M]
     [TopologicalSpace G] [MeasurableSpace G] (ν : Measure G) {m : ℝ}
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -498,8 +517,8 @@ private theorem integrable_and_pushforwardOperator_chartQuantization_eq_integral
 
 /-! ### Principal symbols of Haar averages -/
 
-/-- The principal symbol of the pushforward of a piece `r P χ` vanishes at the points whose
-preimage lies off `e⁻¹(supp r)`. -/
+/-- The principal symbol of the pushforward of a piece $`r P \chi` vanishes at the points whose
+preimage lies off $`e^{-1}(\operatorname{supp}(r))`. -/
 private theorem classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_mulLeft_eq_zero
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -516,10 +535,12 @@ private theorem classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_m
     image_eq_zero_of_notMem_tsupport fun h ↦ hx (e.tsupport_complexCutoffPullback_subset he r 1 h)]
   simp
 
-/-- Off `interior L`, where `interior L` contains the `δ`-thickening of `supp r` and
-`(ρ g)⁻¹ ∘ ρ g₀` maps no point outside `e⁻¹(interior L)` into `e⁻¹(supp r)`, the principal symbol of
-`(ρ g)_* (r P χ)` at `ρ g₀ y` vanishes, and so does that of `a` at `κ (e y)`, which lies off the
-support of `r` for a homeomorphism `κ` moving points by at most `δ`. -/
+/-- Off {lean}`interior L`, where {lean}`interior L` contains the {lean}`δ`-thickening of
+$`\operatorname{supp}(r)` and $`(\rho g)^{-1} \circ \rho g_0` maps no point outside
+$`e^{-1}(\operatorname{interior}(L))` into $`e^{-1}(\operatorname{supp}(r))`, the principal symbol
+of $`(\rho g)_* (r P \chi)` at {lean}`ρ g₀ y` vanishes, and so does that of {lean}`a` at
+{lean}`κ (e y)`, which lies off the support of {lean}`r` for a homeomorphism {lean}`κ` moving points
+by at most {lean}`δ`. -/
 private theorem classicalPrincipalSymbol_pushforwardOperator_eq_zero_of_notMem_interior
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -545,13 +566,15 @@ private theorem classicalPrincipalSymbol_pushforwardOperator_eq_zero_of_notMem_i
       rw [ha, OpenPartialHomeomorph.complexChartCompression_apply,
         image_eq_zero_of_notMem_tsupport hκr, zero_smul]⟩
 
-/-- **The principal symbol of a transported piece.** In the setting of
-`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with `interior L` containing the
-`δ`-thickening of `supp r`, let `y` be a point of the chart source and `ξ` a covector at `ρ g₀ y`,
-and let `η` be the frequency of the covector `ξ ∘ dρ_{g₀}` read through `e` at `y`. Then the
-principal symbol of `(ρ g)_* (r P χ)` at `(ρ g₀ y, ξ)` is the principal symbol of `a` at `κ (e y)`
-and the transported frequency `(Dκ(e y)*)⁻¹ η`, times the values at `e y` of cutoffs `φ'`, `ψ'`,
-`ψ` that are `1` wherever this principal symbol does not vanish. -/
+/-- *The principal symbol of a transported piece.* In the setting of
+{name}`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with {lean}`interior L`
+containing the {lean}`δ`-thickening of $`\operatorname{supp}(r)`, let {lean}`y` be a point of the
+chart source and {lean}`ξ` a covector at {lean}`ρ g₀ y`, and let $`\eta` be the frequency of the
+covector $`\xi \circ d\rho_{g_0}` read through {lean}`e` at {lean}`y`. Then the principal symbol of
+$`(\rho g)_* (r P \chi)` at {lean}`(ρ g₀ y, ξ)` is the principal symbol of {lean}`a` at
+{lean}`κ (e y)` and the transported frequency $`(D\kappa(e(y))^*)^{-1} \eta`, times the values at
+{lean}`e y` of cutoffs {lean}`φ'`, {lean}`ψ'`, {lean}`ψ` that are $`1` wherever this principal
+symbol does not vanish. -/
 private theorem classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_mulLeft_eq_mul
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -622,15 +645,18 @@ private theorem classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_m
     hφ' _ (hδχ hmem)]
   simp [ζ]
 
-/-- **The principal symbol of a weighted average of a transported piece.** In the setting of
-`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with `interior L` containing
-the `δ`-thickening of `supp r` and homeomorphisms `κ (ι g)` from a smooth family `κ` with a
-continuous parameter `ι`, let `c g x` and `D g x` be weights, read in the charts through continuous
-functions `Wc`, `Wd` on the support of `ψ`, and let `b` be a classical symbol whose principal
-symbol at `(x, η)` is `ψ(x)` times the `θ ν`-average of `Wc(x, ι g) Wd(x, ι g)` times the principal
-symbols of `a` at `κ_{ι g} x` and `(Dκ_{ι g}(x)*)⁻¹ η`. Then the principal symbol of the pushforward
-by `ρ g₀` of the chart quantization of `b` is the weighted average of `c(g, ·) D(g, ·)` times the
-principal symbols of `(ρ g)_* (r P χ)`, whose integrand is continuous in `g`. -/
+/-- *The principal symbol of a weighted average of a transported piece.* In the setting of
+{name}`pushforwardOperator_mulLeft_comp_comp_mulLeft_apply_eq_smul`, with {lean}`interior L`
+containing the {lean}`δ`-thickening of $`\operatorname{supp}(r)` and homeomorphisms
+$`\kappa(\iota(g))` from a smooth family {lean}`κ` with a continuous parameter {lean}`ι`, let
+$`c(g, x)` and $`D(g, x)` be weights, read in the charts through continuous functions {lean}`Wc`,
+{lean}`Wd` on the support of {lean}`ψ`, and let {lean}`b` be a classical symbol whose principal
+symbol at $`(x, \eta)` is $`\psi(x)` times the $`\theta \nu`-average of
+$`\operatorname{Wc}(x, \iota(g)) \operatorname{Wd}(x, \iota(g))` times the principal symbols of
+{lean}`a` at $`\kappa_{\iota g} x` and $`(D\kappa_{\iota g}(x)^*)^{-1} \eta`. Then the principal
+symbol of the pushforward by {lean}`ρ g₀` of the chart quantization of {lean}`b` is the weighted
+average of $`c(g, \cdot) D(g, \cdot)` times the principal symbols of $`(\rho g)_* (r P \chi)`, whose
+integrand is continuous in $`g`. -/
 private theorem continuous_and_classicalPrincipalSymbol_pushforwardOperator_chartQuantization
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [TopologicalSpace G] [CompactSpace G]
     [MeasurableSpace G] [OpensMeasurableSpace G] (ν : Measure G) [IsFiniteMeasure ν] {m : ℝ}
@@ -747,11 +773,13 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [CompactSpa
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space G] [CompactSpace G] [MeasurableSpace G]
   [OpensMeasurableSpace G] in
-/-- **The transition data near `g₀`.** For cutoffs `r`, `χ` in a chart `e`, there are a compact set
-`L` in the chart target whose interior contains the `δ`-thickenings of the supports of `r` and
-`χ`, the homeomorphisms `κ` of `exists_homeomorph_family_transition` for `L` and `δ`, and an open
-neighbourhood `U` of `g₀` on which the transition maps agree with `κ` on `L` and `(ρ g)⁻¹ ∘ ρ g₀`
-maps no point outside `e⁻¹(interior L)` into `e⁻¹(supp r)`. -/
+/-- *The transition data near {lean}`g₀`.* For cutoffs {lean}`r`, {lean}`χ` in a chart {lean}`e`,
+there are a compact set $`L` in the chart target whose interior contains the $`\delta`-thickenings
+of the supports of {lean}`r` and {lean}`χ`, the homeomorphisms $`\kappa` of
+{name}`exists_homeomorph_family_transition` for $`L` and $`\delta`, and an open neighbourhood $`U`
+of {lean}`g₀` on which the transition maps agree with $`\kappa` on $`L` and
+$`(\rho g)^{-1} \circ \rho g_0` maps no point outside $`e^{-1}(\operatorname{interior}(L))` into
+$`e^{-1}(\operatorname{supp}(r))`. -/
 private theorem exists_transition_data
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2) {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -798,11 +826,12 @@ private theorem exists_transition_data
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [CompactSpace M] [T2Space G]
   [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- **A weight read in charts.** Let `w g x` be smooth jointly in `g ∈ G` and `x ∈ M`, let `e` be a
-chart of `M`, and let `ι : G → E` agree with the chart `c` of `G` at `g₀` on a compact set `S` in
-the source of `c`. There is a smooth function `W` on `ℝⁿ × E` with
-`W (z, ι g) = w g (ρ g₀ (e⁻¹ z))` for `z` in a compact subset of the target of `e` and `g ∈ S`: a
-smooth extension of the weight read through `c⁻¹` and `ρ g₀ ∘ e⁻¹`. -/
+/-- *A weight read in charts.* Let $`w(g, x)` be smooth jointly in $`g \in G` and $`x \in M`, let
+{lean}`e` be a chart of {lean}`M`, and let $`\iota : G \to E` agree with the chart $`c` of {lean}`G`
+at {lean}`g₀` on a compact set {lean}`S` in the source of $`c`. There is a smooth function $`W` on
+$`\mathbb{R}^n \times E` with $`W(z, \iota(g)) = w(g, \rho g_0(e^{-1}(z)))` for $`z` in a compact
+subset of the target of {lean}`e` and $`g \in S`: a smooth extension of the weight read through
+$`c^{-1}` and $`\rho g_0 \circ e^{-1}`. -/
 private theorem exists_contDiff_eq_weight {w : G → M → ℂ}
     (hw : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞ fun p : G × M ↦ w p.1 p.2)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -825,25 +854,27 @@ private theorem exists_contDiff_eq_weight {w : G → M → ℂ}
   dsimp only
   rw [(extChartAt I g₀).left_inv (hSc hg)]
 
-/-- **The weighted Haar average of a chart piece, near one group element.** Let `P` be a classical
-pseudodifferential operator of order `m`, `T = r P χ` its piece between two cutoffs `r`, `χ` in a
-chart `e`, and let `c g x` and `D g x` be weights, smooth jointly in `g ∈ G` and `x ∈ M`. Every
-`g₀ ∈ G` has an open neighbourhood `U` such that, for every continuous `θ ≥ 0` supported in `U`, the
-weighted average `u ↦ ∫ θ(g) c(g, ·) ((ρ g)_* T) (D(g, ·) u) dν(g)` is a classical
-pseudodifferential operator of order `m`, with integrable integrand, whose principal symbol is the
-weighted average of `c(g, ·) D(g, ·)` times the principal symbols of the `(ρ g)_* T`, with an
-integrand continuous in `g`.
+/-- *The weighted Haar average of a chart piece, near one group element.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m`, $`T = r P \chi` its piece between two
+cutoffs {lean}`r`, {lean}`χ` in a chart {lean}`e`, and let $`c(g, x)` and $`D(g, x)` be weights,
+smooth jointly in $`g \in G` and $`x \in M`. Every $`g_0 \in G` has an open neighbourhood $`U` such
+that, for every continuous $`\theta \ge 0` supported in $`U`, the weighted average
+$`u \mapsto \int \theta(g) c(g, \cdot) ((\rho g)_* T)(D(g, \cdot) u) \, d\nu(g)` is a classical
+pseudodifferential operator of order {lean}`m`, with integrable integrand, whose principal symbol is
+the weighted average of $`c(g, \cdot) D(g, \cdot)` times the principal symbols of the
+$`(\rho g)_* T`, with an integrand continuous in $`g`.
 
-Near `g₀` the transition maps `y ↦ e((ρ g)⁻¹ (ρ g₀ (e⁻¹ y)))` agree on a compact neighbourhood
-`L` of the supports of `r` and `χ` with homeomorphisms `κ_p` close to the identity, smooth in the
-chart coordinate `p` of `g` (`exists_transition_data`). Moved back by `ρ g₀`, the weighted average
-is an average of transported chart quantizations of the symbol `a` of `T`, with the weights read
-in the charts (`exists_contDiff_eq_weight`) acting as maps of the fibres `ℂ` on the output and the
-input. It is the quantization of a classical symbol `b` of order `m`
-(`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`), so the weighted
-average is the pushforward by `ρ g₀` of a chart quantization of `b`, and the principal symbol of
-`b` is the weighted average of the transported principal symbols of `a`
-(`continuous_and_classicalPrincipalSymbol_pushforwardOperator_chartQuantization`). -/
+Near {lean}`g₀` the transition maps $`y \mapsto e((\rho g)^{-1}(\rho g_0(e^{-1}(y))))` agree on a
+compact neighbourhood $`L` of the supports of {lean}`r` and {lean}`χ` with homeomorphisms
+$`\kappa_p` close to the identity, smooth in the chart coordinate $`p` of $`g`
+({name}`exists_transition_data`). Moved back by {lean}`ρ g₀`, the weighted average is an average of
+transported chart quantizations of the symbol $`a` of $`T`, with the weights read in the charts
+({name}`exists_contDiff_eq_weight`) acting as maps of the fibres $`\mathbb{C}` on the output and the
+input. It is the quantization of a classical symbol $`b` of order {lean}`m`
+({name}`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`), so the
+weighted average is the pushforward by {lean}`ρ g₀` of a chart quantization of $`b`, and the
+principal symbol of $`b` is the weighted average of the transported principal symbols of $`a`
+({name}`continuous_and_classicalPrincipalSymbol_pushforwardOperator_chartQuantization`). -/
 private theorem exists_isOpen_forall_exists_mem_classical_integral_smul {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -941,13 +972,14 @@ private theorem exists_isOpen_forall_exists_mem_classical_integral_smul {m : ℝ
     (fun g hg z hz ↦ hWceq z (.inl hz) g hg) (fun g hg z hz ↦ hWdeq z (.inr hz) g hg) u y hv hint
     heq
 
-/-- **The weighted Haar average of a chart piece.** For a classical pseudodifferential operator `P`
-of order `m`, cutoffs `r`, `χ` in a chart `e` and weights `c g x`, `D g x` smooth jointly in
-`g ∈ G` and `x ∈ M`, the weighted Haar average `u ↦ ∫ c(g, ·) ((ρ g)_* (r P χ)) (D(g, ·) u) dν(g)`
-is a classical pseudodifferential operator of order `m`, with integrable integrand, whose principal
-symbol is the Haar average of `c(g, ·) D(g, ·)` times the principal symbols of the
-`(ρ g)_* (r P χ)`, which are continuous in `g`: a partition of unity on the compact group
-subordinate to the neighbourhoods of `exists_isOpen_forall_exists_mem_classical_integral_smul`
+/-- *The weighted Haar average of a chart piece.* For a classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, cutoffs {lean}`r`, {lean}`χ` in a chart {lean}`e` and weights
+$`c(g, x)`, $`D(g, x)` smooth jointly in $`g \in G` and $`x \in M`, the weighted Haar average
+$`u \mapsto \int c(g, \cdot) ((\rho g)_* (r P \chi))(D(g, \cdot) u) \, d\nu(g)` is a classical
+pseudodifferential operator of order {lean}`m`, with integrable integrand, whose principal symbol is
+the Haar average of $`c(g, \cdot) D(g, \cdot)` times the principal symbols of the
+$`(\rho g)_* (r P \chi)`, which are continuous in $`g`: a partition of unity on the compact group
+subordinate to the neighbourhoods of {name}`exists_isOpen_forall_exists_mem_classical_integral_smul`
 splits it into finitely many local averages. -/
 private theorem exists_mem_classical_integral_pushforwardOperator_mulLeft_comp_comp_mulLeft
     {m : ℝ} (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -1004,9 +1036,9 @@ private theorem exists_mem_classical_integral_pushforwardOperator_mulLeft_comp_c
 omit [CompactSpace M] [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace G]
   [ChartedSpace H G] [IsManifold I ∞ G] [T2Space G] [CompactSpace G] [MeasurableSpace G]
   [OpensMeasurableSpace G] in
-/-- For a splitting `P = ∑ i, rᵢ P χᵢ` of `P` into pieces in charts, the principal symbols of the
-moved pieces `(ρ g)_* (rᵢ P χᵢ)` at `(x, ξ)` add up to the moved principal symbol
-`σ_m(P)((ρ g)⁻¹ x, ξ ∘ d(ρ g))`. -/
+/-- For a splitting $`P = \sum_i r_i P \chi_i` of {lean}`P` into pieces in charts, the principal
+symbols of the moved pieces $`(\rho g)_* (r_i P \chi_i)` at $`(x, \xi)` add up to the moved
+principal symbol $`\sigma_m(P)((\rho g)^{-1} x, \xi \circ d(\rho g))`. -/
 private theorem sum_classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_mulLeft
     {m : ℝ} (hP : P ∈ classicalPseudodifferentialOperators m) {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -1028,11 +1060,12 @@ private theorem sum_classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_co
     classicalPrincipalSymbol_pushforwardOperator_apply]
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- **The moved principal symbol is continuous in the group element.** Let a compact boundaryless
-manifold `G` act on a compact manifold `M` by diffeomorphisms `ρ g`, with smooth inverse action
-`(g, x) ↦ (ρ g)⁻¹ x`. For a classical pseudodifferential operator `P` of order `m`, a point `x`
-and a covector `ξ ∈ T*ₓM`, the principal symbol `σ_m(P)((ρ g)⁻¹ x, ξ ∘ d(ρ g))` of the pushforward
-`(ρ g)_* P` at `(x, ξ)` is a continuous function of `g`. -/
+/-- *The moved principal symbol is continuous in the group element.* Let a compact boundaryless
+manifold {lean}`G` act on a compact manifold {lean}`M` by diffeomorphisms $`\rho g`, with smooth
+inverse action $`(g, x) \mapsto (\rho g)^{-1} x`. For a classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, a point {lean}`x` and a covector $`\xi \in T^*_x M`, the principal
+symbol $`\sigma_m(P)((\rho g)^{-1} x, \xi \circ d(\rho g))` of the pushforward $`(\rho g)_* P` at
+$`(x, \xi)` is a continuous function of $`g`. -/
 theorem continuous_classicalPrincipalSymbol_symm_comp_mfderiv {m : ℝ}
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -1060,19 +1093,21 @@ theorem continuous_classicalPrincipalSymbol_symm_comp_mfderiv {m : ℝ}
       (by simpa using contMDiff_const)
   simpa using (hσ x ξ).1
 
-/-- **The principal symbol of a weighted Haar average.** Let a compact boundaryless manifold `G`,
-for instance a compact Lie group, act on a compact manifold `M` by diffeomorphisms `ρ g`, with
-smooth inverse action `(g, x) ↦ (ρ g)⁻¹ x`, let `c g x` and `D g x` be weights, smooth jointly in
-`g ∈ G` and `x ∈ M`, let `ν` be a finite measure on `G` and let `P` be a classical
-pseudodifferential operator of order `m`. If `Q` is the weighted Haar average of `P`,
-`Q u (x) = ∫ c(g, x) ((ρ g)_* P) (D(g, ·) u) (x) dν(g)` for all `u` and `x`, then the principal
-symbol of `Q` is the weighted average of the principal symbol of `P` over the action of `G` on the
-cotangent bundle, whose integrand is integrable:
+/-- *The principal symbol of a weighted Haar average.* Let a compact boundaryless manifold
+{lean}`G`, for instance a compact Lie group, act on a compact manifold {lean}`M` by diffeomorphisms
+$`\rho g`, with smooth inverse action $`(g, x) \mapsto (\rho g)^{-1} x`, let $`c(g, x)` and
+$`D(g, x)` be weights, smooth jointly in $`g \in G` and $`x \in M`, let {lean}`ν` be a finite
+measure on {lean}`G` and let {lean}`P` be a classical pseudodifferential operator of order
+{lean}`m`. If {lean}`Q` is the weighted Haar average of {lean}`P`,
+$`Q u(x) = \int c(g, x) ((\rho g)_* P)(D(g, \cdot) u)(x) \, d\nu(g)` for all $`u` and {lean}`x`,
+then the principal symbol of {lean}`Q` is the weighted average of the principal symbol of {lean}`P`
+over the action of {lean}`G` on the cotangent bundle, whose integrand is integrable:
 
-`σ_m(Q)(x, ξ) = ∫ c(g, x) σ_m(P)((ρ g)⁻¹ x, ξ ∘ dρ_g) D(g, x) dν(g)`.
+$`\sigma_m(Q)(x, \xi) = \int c(g, x) \sigma_m(P)((\rho g)^{-1} x, \xi \circ d\rho_g) D(g, x) \, d\nu(g)`.
 
-No measure on `M` is needed. `Q` is a classical pseudodifferential operator of order `m` by
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
+No measure on {lean}`M` is needed. {lean}`Q` is a classical pseudodifferential operator of order
+{lean}`m` by
+{forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
 -/
 theorem integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
@@ -1131,23 +1166,26 @@ theorem integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_
     (sum_classicalPrincipalSymbol_pushforwardOperator_mulLeft_comp_comp_mulLeft hP he r χ
       (hsplit P) g x ξ)
 
-/-- **The principal symbol of the Haar average.** Let a compact boundaryless manifold `G`, for
-instance a compact Lie group, act on a compact manifold `M` by diffeomorphisms `ρ g`, with smooth
-inverse action `(g, x) ↦ (ρ g)⁻¹ x`, let `ν` be a finite measure on `G`, such as its normalized
-Haar measure, and let `P` be a classical pseudodifferential operator of order `m`. If `Q` is the
-Haar average of `P`, `Q u (x) = ∫ ((ρ g)_* P) u (x) dν(g)` for all `u` and `x`, then the principal
-symbol of `Q` is the average of the principal symbol of `P` over the action of `G` on the
-cotangent bundle, whose integrand is integrable:
+/-- *The principal symbol of the Haar average.* Let a compact boundaryless manifold {lean}`G`, for
+instance a compact Lie group, act on a compact manifold {lean}`M` by diffeomorphisms $`\rho g`, with
+smooth inverse action $`(g, x) \mapsto (\rho g)^{-1} x`, let {lean}`ν` be a finite measure on
+{lean}`G`, such as its normalized Haar measure, and let {lean}`P` be a classical pseudodifferential
+operator of order {lean}`m`. If {lean}`Q` is the Haar average of {lean}`P`,
+$`Q u(x) = \int ((\rho g)_* P) u(x) \, d\nu(g)` for all $`u` and {lean}`x`, then the principal
+symbol of {lean}`Q` is the average of the principal symbol of {lean}`P` over the action of {lean}`G`
+on the cotangent bundle, whose integrand is integrable:
 
-`σ_m(Q)(x, ξ) = ∫ σ_m(P)((ρ g)⁻¹ x, ξ ∘ dρ_g) dν(g)`.
+$`\sigma_m(Q)(x, \xi) = \int \sigma_m(P)((\rho g)^{-1} x, \xi \circ d\rho_g) \, d\nu(g)`.
 
-The integrand is even continuous in `g`
-(`TauCeti.continuous_classicalPrincipalSymbol_symm_comp_mfderiv`). No measure on `M` is needed.
-`Q` is a classical pseudodifferential operator of order `m` by
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`;
-this is the Haar-measure form of `TauCeti.classicalPrincipalSymbol_averageMap` for finite groups,
-and the case `c = D = 1` of
-`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`. -/
+The integrand is even continuous in $`g`
+({name}`TauCeti.continuous_classicalPrincipalSymbol_symm_comp_mfderiv`). No measure on {lean}`M` is
+needed. {lean}`Q` is a classical pseudodifferential operator of order {lean}`m` by
+{forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`;
+this is the Haar-measure form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Averaging")}`TauCeti.classicalPrincipalSymbol_averageMap`
+for finite groups, and the case $`c = D = 1` of
+{name}`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`.
+-/
 theorem integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -1166,11 +1204,12 @@ theorem integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_i
     hρ (c := fun _ _ ↦ 1) contMDiff_const (D := fun _ ↦ 1) (by simpa using contMDiff_const) hP
     (by simpa using hQ) x ξ
 
-/-- **Haar averaging fixes invariant principal symbols.** In the setting of
-`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`, if the
-principal symbol of `P` is invariant under the cotangent action of `G`,
-`σ_m(P)(ρ g y, ξ) = σ_m(P)(y, ξ ∘ dρ_g)`, then the principal symbol of the Haar average `Q` of `P`
-is `ν(G) σ_m(P)`. For the normalized Haar measure, `Q` has the same principal symbol as `P`. -/
+/-- *Haar averaging fixes invariant principal symbols.* In the setting of
+{name}`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`, if
+the principal symbol of {lean}`P` is invariant under the cotangent action of {lean}`G`,
+$`\sigma_m(P)(\rho g y, \xi) = \sigma_m(P)(y, \xi \circ d\rho_g)`, then the principal symbol of the
+Haar average {lean}`Q` of {lean}`P` is $`\nu(G) \sigma_m(P)`. For the normalized Haar measure,
+{lean}`Q` has the same principal symbol as {lean}`P`. -/
 theorem classicalPrincipalSymbol_eq_measureReal_univ_mul_of_forall_eq
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -1193,10 +1232,10 @@ theorem classicalPrincipalSymbol_eq_measureReal_univ_mul_of_forall_eq
   rw [(integrable_and_classicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral ν hρ hP hQ x
     ξ).2, integral_congr_ae (.of_forall h), integral_const, Complex.real_smul]
 
-/-- **Haar averaging preserves positive principal symbols.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` has positive real part at every nonzero covector, so
-does the principal symbol of its Haar average `u ↦ ∫ ((ρ g)_* P) u dν(g)` for a nonzero finite
-measure `ν`. -/
+/-- *Haar averaging preserves positive principal symbols.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has positive real part at every nonzero
+covector, so does the principal symbol of its Haar average
+$`u \mapsto \int ((\rho g)_* P) u \, d\nu(g)` for a nonzero finite measure {lean}`ν`. -/
 theorem re_classicalPrincipalSymbol_pos_of_apply_eq_integral [NeZero ν] {m : ℝ}
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -1222,9 +1261,10 @@ theorem re_classicalPrincipalSymbol_pos_of_apply_eq_integral [NeZero ν] {m : �
     Function.support_eq_univ fun g ↦ (hpos' g).ne']
   exact Measure.measure_univ_pos.2 (NeZero.ne ν)
 
-/-- **Haar averaging preserves positive ellipticity.** If the principal symbol of a classical
-pseudodifferential operator `P` of order `m` has positive real part at every nonzero covector,
-then its Haar average `u ↦ ∫ ((ρ g)_* P) u dν(g)` for a nonzero finite measure `ν` is elliptic. -/
+/-- *Haar averaging preserves positive ellipticity.* If the principal symbol of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` has positive real part at every nonzero
+covector, then its Haar average $`u \mapsto \int ((\rho g)_* P) u \, d\nu(g)` for a nonzero finite
+measure {lean}`ν` is elliptic. -/
 theorem isClassicalElliptic_of_apply_eq_integral [NeZero ν] {m : ℝ}
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -1240,22 +1280,23 @@ theorem isClassicalElliptic_of_apply_eq_integral [NeZero ν] {m : ℝ}
       (by rw [h, Complex.zero_re])
 
 
-/-- **Weighted Haar averages of classical pseudodifferential operators are classical.** Let `M` be
-a compact manifold of positive dimension and let a compact boundaryless manifold `G` act on `M` by
-diffeomorphisms `ρ g`, with smooth inverse action `(g, x) ↦ (ρ g)⁻¹ x`; for instance a compact Lie
-group acting smoothly. Let `c g x` and `D g x` be weights, smooth jointly in `g ∈ G` and `x ∈ M`.
-For every finite measure `ν` on `G` and every classical pseudodifferential operator `P` of order
-`m`, the weighted Haar average
+/-- *Weighted Haar averages of classical pseudodifferential operators are classical.* Let {lean}`M`
+be a compact manifold of positive dimension and let a compact boundaryless manifold {lean}`G` act on
+{lean}`M` by diffeomorphisms $`\rho g`, with smooth inverse action
+$`(g, x) \mapsto (\rho g)^{-1} x`; for instance a compact Lie group acting smoothly. Let $`c(g, x)`
+and $`D(g, x)` be weights, smooth jointly in $`g \in G` and $`x \in M`. For every finite measure
+{lean}`ν` on {lean}`G` and every classical pseudodifferential operator {lean}`P` of order {lean}`m`,
+the weighted Haar average
 
-`u ↦ ∫ c(g, ·) ((ρ g)_* P) (D(g, ·) u) dν(g)`,
+$`u \mapsto \int c(g, \cdot) ((\rho g)_* P)(D(g, \cdot) u) \, d\nu(g)`,
 
-whose integrand is integrable, is a classical pseudodifferential operator of order `m`. No measure
-on `M` is needed. Its principal symbol is computed by
-`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`.
+whose integrand is integrable, is a classical pseudodifferential operator of order {lean}`m`. No
+measure on {lean}`M` is needed. Its principal symbol is computed by
+{name}`TauCeti.integrable_and_classicalPrincipalSymbol_eq_integral_mul_of_forall_apply_eq_integral`.
 
-The weights are what a fibrewise-linear action of `G` on vector bundles contributes when the moved
-operators `g ∘ P ∘ g⁻¹` between bundles are read in frames: there `c` and `D` are matrix
-coefficients of the actions on the fibres. -/
+The weights are what a fibrewise-linear action of {lean}`G` on vector bundles contributes when the
+moved operators $`g \circ P \circ g^{-1}` between bundles are read in frames: there {lean}`c` and
+{lean}`D` are matrix coefficients of the actions on the fibres. -/
 theorem exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator
     [NeZero n]
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
@@ -1285,14 +1326,15 @@ theorem exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pu
   rw [integral_finsetSum _ fun i _ ↦ (hQeq i u x).1]
   simp [Finset.sum_apply, fun i ↦ (hQeq i u x).2]
 
-/-- **The Haar average of a classical pseudodifferential operator is classical.** Let `M` be a
-compact manifold of positive dimension, and let a compact boundaryless manifold `G` act on `M` by
-diffeomorphisms `ρ g`, with smooth inverse action `(g, x) ↦ (ρ g)⁻¹ x`; for instance a compact Lie
-group acting smoothly. For every finite measure `ν` on `G`, such as its normalized Haar measure,
-and every classical pseudodifferential operator `P` of order `m`, the Haar average
-`u ↦ ∫ ((ρ g)_* P) u dν(g)`, whose integrand is integrable, is a classical pseudodifferential
-operator of order `m`. This is the case `c = D = 1` of
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
+/-- *The Haar average of a classical pseudodifferential operator is classical.* Let {lean}`M` be a
+compact manifold of positive dimension, and let a compact boundaryless manifold {lean}`G` act on
+{lean}`M` by diffeomorphisms $`\rho g`, with smooth inverse action
+$`(g, x) \mapsto (\rho g)^{-1} x`; for instance a compact Lie group acting smoothly. For every
+finite measure {lean}`ν` on {lean}`G`, such as its normalized Haar measure, and every classical
+pseudodifferential operator {lean}`P` of order {lean}`m`, the Haar average
+$`u \mapsto \int ((\rho g)_* P) u \, d\nu(g)`, whose integrand is integrable, is a classical
+pseudodifferential operator of order {lean}`m`. This is the case $`c = D = 1` of
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`.
 -/
 theorem exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator
     [NeZero n]
@@ -1306,13 +1348,14 @@ theorem exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushfo
     exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator ν hρ
       (c := fun _ _ ↦ 1) contMDiff_const (D := fun _ ↦ 1) (by simpa using contMDiff_const) hP
 
-/-- **Haar averaging changes an operator with invariant principal symbol only in lower order.** In
-the setting of
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`, if
-the principal symbol of `P` is invariant under the action of `G` on the cotangent bundle, then the
-Haar average `Q` of `P` differs from `ν(G) P` by an operator of order `m - 1`. For a probability
-measure `ν`, such as the normalized Haar measure, averaging thus turns `P` into an operator with
-the same principal symbol; when `P` is elliptic so is its average. -/
+/-- *Haar averaging changes an operator with invariant principal symbol only in lower order.* In the
+setting of
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`,
+if the principal symbol of {lean}`P` is invariant under the action of {lean}`G` on the cotangent
+bundle, then the Haar average {lean}`Q` of {lean}`P` differs from $`\nu(G) P` by an operator of
+order $`m - 1`. For a probability measure {lean}`ν`, such as the normalized Haar measure, averaging
+thus turns {lean}`P` into an operator with the same principal symbol; when {lean}`P` is elliptic so
+is its average. -/
 theorem sub_smul_mem_classicalPseudodifferentialOperators_of_apply_eq_integral_pushforwardOperator
     [NeZero n]
     (hρ : ContMDiff (I.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞

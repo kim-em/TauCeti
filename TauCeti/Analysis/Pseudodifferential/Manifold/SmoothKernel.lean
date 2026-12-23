@@ -10,49 +10,55 @@ import TauCeti.Analysis.Pseudodifferential.SmoothKernel
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.Measure.CutoffPullback
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral operators with smooth kernels on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `μ` a measure on `M` with a smooth density in every
-chart `e` of the maximal smooth atlas: there is a function `ρ`, smooth on the chart target, with
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\mu` a measure on $`M` with a smooth
+density in every chart $`e` of the maximal smooth atlas: there is a function $`\rho`, smooth on the
+chart target, with
 
-`∫ f dμ = ∫_{e.target} ρ(y) f(e⁻¹ y) dy`
+$`\int f \, d\mu = \int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y)) \, dy`
 
-for every continuous compactly supported `f` supported in the chart source. Measures given by
+for every continuous compactly supported $`f` supported in the chart source. Measures given by
 smooth densities, such as Riemannian volumes, are of this kind. This file shows that an operator
-`P` on the complex-valued smooth functions on `M` given by a smooth compactly supported kernel,
+$`P` on the complex-valued smooth functions on $`M` given by a smooth compactly supported kernel,
 
-`P u (x) = ∫ K(x, y) u(y) dμ(y)`,
+$`P(u)(x) = \int K(x, y) u(y) \, d\mu(y)`,
 
-is an operator of order `-∞` (`TauCeti.smoothingPseudodifferentialOperators`), as in Hörmander
-(III, §18.1). Such operators are the remainders of the pseudodifferential calculus, and the
-finite-rank projections of elliptic theory, onto spans of smooth compactly supported functions,
-are of this form. For a measure that is also finite on compact sets the file constructs the
-operator itself (`TauCeti.smoothKernelOperator`).
+is an operator of order $`-\infty` ({name}`TauCeti.smoothingPseudodifferentialOperators`), as in
+Hörmander (III, §18.1). Such operators are the remainders of the pseudodifferential calculus, and
+the finite-rank projections of elliptic theory, onto spans of smooth compactly supported functions,
+are of this form. For a measure that is also finite on compact sets the file constructs the operator
+itself ({forward}`TauCeti.smoothKernelOperator`).
 
-* `TauCeti.isProperlySupported_of_forall_apply_eq_integral`: an operator with a compactly supported
-  kernel is properly supported: its outputs are supported in the first projection of the support
-  of the kernel, and it only sees its input on the second projection. No smoothness and no density
-  are needed here.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`: **an operator
-  with a smooth compactly supported kernel has order `-∞`.** In a chart `e`, with cutoffs `φ` and
-  `ψ`, its compression is the Euclidean integral operator with kernel
-  `φ(x) ψ(y) ρ(y) K(e⁻¹ x, e⁻¹ y)`, a smooth compactly supported function on `ℝⁿ × ℝⁿ`, so it is
-  the quantization of the smoothing symbol `TauCeti.Symbol.ofKernel` of that kernel.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smul`: the
-  rank-one operators `u ↦ (∫ g u dμ) f`, with smooth compactly supported `f` and `g`, have
-  order `-∞`.
-* `TauCeti.smoothKernelOperator`: for a measure that is finite on compact sets, the operator
-  `u ↦ (x ↦ ∫ K(x, y) u(y) dμ(y))`; the integral is smooth in `x` because `K(x, ·)` vanishes off a
-  fixed compact set. When `μ` has smooth chart densities it has order `-∞`
-  (`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`).
+* {forward}`TauCeti.isProperlySupported_of_forall_apply_eq_integral`: an operator with a compactly
+  supported kernel is properly supported: its outputs are supported in the first projection of the
+  support of the kernel, and it only sees its input on the second projection. No smoothness and no
+  density are needed here.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`: *an
+  operator with a smooth compactly supported kernel has order $`-\infty`.* In a chart $`e`, with
+  cutoffs $`\varphi` and $`\psi`, its compression is the Euclidean integral operator with kernel
+  $`\varphi(x) \psi(y) \rho(y) K(e^{-1} x, e^{-1} y)`, a smooth compactly supported function on
+  $`\mathbb{R}^n \times \mathbb{R}^n`, so it is the quantization of the smoothing symbol
+  {name}`TauCeti.Symbol.ofKernel` of that kernel.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smul`: the
+  rank-one operators $`u \mapsto \left(\int g u \, d\mu\right) f`, with smooth compactly supported
+  $`f` and $`g`, have order $`-\infty`.
+* {forward}`TauCeti.smoothKernelOperator`: for a measure that is finite on compact sets, the
+  operator $`u \mapsto \left(x \mapsto \int K(x, y) u(y) \, d\mu(y)\right)`; the integral is smooth
+  in $`x` because $`K(x, \cdot)` vanishes off a fixed compact set. When $`\mu` has smooth chart
+  densities it has order $`-\infty`
+  ({forward}`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the operators
-  of order `-∞` are those with smooth kernels).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the operators
+  of order $`-\infty` are those with smooth kernels).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -67,10 +73,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Operators with compactly supported kernels are properly supported.** If
-`P u (x) = ∫ K(x, y) u(y) dμ(y)` for a kernel `K` with compact support, then `P u` is supported in
-the first projection of the support of `K`, and `P u` vanishes as soon as `u` vanishes on the second
-projection. -/
+/-- *Operators with compactly supported kernels are properly supported.* If
+$`P(u)(x) = \int K(x, y) u(y) \, d\mu(y)` for a kernel {lean}`K` with compact support, then $`P(u)`
+is supported in the first projection of the support of {lean}`K`, and $`P(u)` vanishes as soon as
+$`u` vanishes on the second projection. -/
 theorem isProperlySupported_of_forall_apply_eq_integral (hKc : HasCompactSupport K)
     (hP : ∀ u x, P u x = ∫ y, K (x, y) * u y ∂μ) : IsProperlySupported P := by
   -- The kernel vanishes at `(x, y)` unless `x ∈ A` and `y ∈ B`, the projections of its support.
@@ -91,8 +97,9 @@ theorem isProperlySupported_of_forall_apply_eq_integral (hKc : HasCompactSupport
     · simp [hK (.inr hy)]
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [MeasurableSpace M] in
-/-- A kernel `K` on `M × M`, read in two charts `e`, `e'` and localized by cutoffs `φ`, `ψ` in their
-targets, is supported in the product of the supports of the cutoffs. -/
+/-- A kernel {lean}`K` on $`M \times M`, read in two charts {lean}`e`, {lean}`e'` and localized by
+cutoffs {lean}`φ`, {lean}`ψ` in their targets, is supported in the product of the supports of the
+cutoffs. -/
 private theorem tsupport_chartKernel_subset {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (ρ : CoordinateSpace n → ℝ) :
@@ -103,9 +110,10 @@ private theorem tsupport_chartKernel_subset {e e' : OpenPartialHomeomorph M (Coo
     rcases not_and_or.1 hp with hp | hp <;> simp [image_eq_zero_of_notMem_tsupport hp]
 
 omit [T2Space M] [MeasurableSpace M] in
-/-- A smooth kernel `K` on `M × M`, read in two charts `e`, `e'` of the maximal atlas and
-localized by cutoffs `φ`, `ψ` in their targets and a function `ρ` smooth on the target of `e'`, is
-a smooth function on `ℝⁿ × ℝⁿ`. -/
+/-- A smooth kernel {lean}`K` on $`M \times M`, read in two charts {lean}`e`, {lean}`e'` of the
+maximal atlas and localized by cutoffs {lean}`φ`, {lean}`ψ` in their targets and a function
+{lean}`ρ` smooth on the target of {lean}`e'`, is a smooth function on
+$`\mathbb{R}^n \times \mathbb{R}^n`. -/
 private theorem contDiff_chartKernel {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -137,7 +145,7 @@ private theorem contDiff_chartKernel {e e' : OpenPartialHomeomorph M (Coordinate
         ψ.tsupport_subset (tsupport_chartKernel_subset φ ψ ρ h).2⟩)
 
 omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [MeasurableSpace M] in
-/-- The kernel of `TauCeti.contDiff_chartKernel` has compact support, in the product of the
+/-- The kernel of {name}`TauCeti.contDiff_chartKernel` has compact support, in the product of the
 supports of the cutoffs. -/
 private theorem hasCompactSupport_chartKernel {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
@@ -153,11 +161,11 @@ section SmoothKernelOperator
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [OpensMeasurableSpace M]
 
-/-- **The integral operator of a smooth kernel.** For a measure `μ` that is finite on compact sets
-and a smooth compactly supported kernel `K` on `M × M`, the operator
-`u ↦ (x ↦ ∫ K(x, y) u(y) dμ(y))` on the complex-valued smooth functions on `M`. When `μ` has
-smooth chart densities it has order `-∞`
-(`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`). -/
+/-- *The integral operator of a smooth kernel.* For a measure {lean}`μ` that is finite on compact
+sets and a smooth compactly supported kernel {lean}`K` on $`M \times M`, the operator
+$`u \mapsto \left(x \mapsto \int K(x, y) u(y) \, d\mu(y)\right)` on the complex-valued smooth
+functions on {lean}`M`. When {lean}`μ` has smooth chart densities it has order $`-\infty`
+({forward}`TauCeti.smoothKernelOperator_mem_smoothingPseudodifferentialOperators`). -/
 noncomputable def smoothKernelOperator (μ : Measure M) [IsFiniteMeasureOnCompacts μ]
     (hK : ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞ K)
     (hKc : HasCompactSupport K) :
@@ -201,9 +209,9 @@ variable (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       ∀ f : M → ℂ, Continuous f → HasCompactSupport f → tsupport f ⊆ e.source →
         ∫ x, f x ∂μ = ∫ y in e.target, (ρ y : ℂ) * f (e.symm y))
 
-/-- **The kernel read in a chart.** If `μ` has the density `ρ` in the chart `c`, then integrating
-`K(x, ·)` against a function `(θ g) ∘ c` pulled back from the chart is integrating
-`θ(w) ρ(w) K(x, c⁻¹ w) g(w)` over `ℝⁿ`. -/
+/-- *The kernel read in a chart.* If {lean}`μ` has the density {lean}`ρ` in the chart {lean}`c`,
+then integrating $`K(x, \cdot)` against a function $`(\theta g) \circ c` pulled back from the chart
+is integrating $`\theta(w) \rho(w) K(x, c^{-1} w) g(w)` over $`\mathbb{R}^n`. -/
 private theorem integral_mul_complexCutoffPullback {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) {ρ : CoordinateSpace n → ℝ}
     (hint : ∀ f : M → ℂ, Continuous f → HasCompactSupport f → tsupport f ⊆ c.source →
@@ -223,11 +231,12 @@ private theorem integral_mul_complexCutoffPullback {c : OpenPartialHomeomorph M 
 
 include hμ
 
-/-- **Operators with smooth kernels have order `-∞`.** Let `μ` be a measure on `M` with a smooth
-density `ρ` in every chart `e` of the maximal atlas, in the sense that
-`∫ f dμ = ∫_{e.target} ρ(y) f(e⁻¹ y) dy` for continuous compactly supported functions `f`
-supported in the chart source. If `K` is a smooth compactly supported function on `M × M` and
-`P u (x) = ∫ K(x, y) u(y) dμ(y)` for every smooth `u`, then `P` is an operator of order `-∞`. -/
+/-- *Operators with smooth kernels have order $`-\infty`.* Let {lean}`μ` be a measure on {lean}`M`
+with a smooth density $`\rho` in every chart $`e` of the maximal atlas, in the sense that
+$`\int f \, d\mu = \int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y)) \, dy` for continuous
+compactly supported functions $`f` supported in the chart source. If {lean}`K` is a smooth compactly
+supported function on $`M \times M` and $`P(u)(x) = \int K(x, y) u(y) \, d\mu(y)` for every smooth
+$`u`, then {lean}`P` is an operator of order $`-\infty`. -/
 theorem mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral
     (hK : ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞ K)
     (hKc : HasCompactSupport K) (hP : ∀ u x, P u x = ∫ y, K (x, y) * u y ∂μ) :
@@ -249,11 +258,11 @@ theorem mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral
   push_cast
   ring
 
-/-- **Rank-one operators with smooth compactly supported factors have order `-∞`.** For a measure
-`μ` with smooth chart densities as in
-`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`, and smooth
-compactly supported functions `f` and `g`, an operator `P` with `P u = (∫ g u dμ) f` for every
-smooth `u` has order `-∞`. -/
+/-- *Rank-one operators with smooth compactly supported factors have order $`-\infty`.* For a
+measure {lean}`μ` with smooth chart densities as in
+{name}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`, and smooth
+compactly supported functions {lean}`f` and {lean}`g`, an operator {lean}`P` with
+$`P(u) = \left(\int g u \, d\mu\right) f` for every smooth $`u` has order $`-\infty`. -/
 theorem mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smul
     {f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hf : HasCompactSupport f)
     (hg : HasCompactSupport g) (hP : ∀ u, P u = (∫ y, g y * u y ∂μ) • f) :
@@ -268,9 +277,10 @@ theorem mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smu
   · rw [hP, ContMDiffMap.complex_smul_apply, ← integral_mul_const]
     exact integral_congr_ae (.of_forall fun y ↦ by dsimp only; ring)
 
-/-- **The integral operator of a smooth kernel has order `-∞`.** For a measure `μ` with smooth
-chart densities that is finite on compact sets, and a smooth compactly supported kernel `K` on
-`M × M`, the operator `u ↦ (x ↦ ∫ K(x, y) u(y) dμ(y))` has order `-∞`. -/
+/-- *The integral operator of a smooth kernel has order $`-\infty`.* For a measure {lean}`μ` with
+smooth chart densities that is finite on compact sets, and a smooth compactly supported kernel
+{lean}`K` on $`M \times M`, the operator
+$`u \mapsto \left(x \mapsto \int K(x, y) u(y) \, d\mu(y)\right)` has order $`-\infty`. -/
 theorem smoothKernelOperator_mem_smoothingPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ]

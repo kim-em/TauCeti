@@ -14,90 +14,99 @@ import TauCeti.Geometry.Manifold.Algebra.StoneWeierstrass
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.KernelComp
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses of elliptic operators on a compact manifold
 
-Let `M` be a compact manifold of positive dimension modelled on `ℝⁿ`, and `P` an elliptic
-classical pseudodifferential operator of order `m` on the complex-valued smooth functions of `M`
-(`TauCeti.IsClassicalElliptic`). This file shows that **every left inverse of `P` is a classical
-pseudodifferential operator of order `-m`**, with principal symbol `σ_m(P)⁻¹`
-(`TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`,
-`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id`). In particular the
-inverse of an invertible elliptic operator `A` of order `m` is classical of order `-m`, so every
-integer power `A^k`, `k ∈ ℤ`, is classical of order `k m`
-(`TauCeti.IsClassicalElliptic.coe_zpow_mem_classicalPseudodifferentialOperators`). Conversely, an
-operator with a left inverse of order `-m` is elliptic
-(`TauCeti.mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic`), so ellipticity
-cannot be dropped.
+Let $`M` be a compact manifold of positive dimension modelled on $`\mathbb{R}^n`, and $`P` an
+elliptic classical pseudodifferential operator of order $`m` on the complex-valued smooth functions
+of $`M` ({name}`TauCeti.IsClassicalElliptic`). This file shows that *every left inverse of $`P` is a
+classical pseudodifferential operator of order $`-m`*, with principal symbol $`\sigma_m(P)^{-1}`
+({forward}`TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`,
+{forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id`). In particular
+the inverse of an invertible elliptic operator $`A` of order $`m` is classical of order $`-m`, so
+every integer power $`A^k`, $`k \in \mathbb{Z}`, is classical of order $`k m`
+({forward}`TauCeti.IsClassicalElliptic.coe_zpow_mem_classicalPseudodifferentialOperators`).
+Conversely, an operator with a left inverse of order $`-m` is elliptic
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic`), so
+ellipticity cannot be dropped.
 
-Only left inverses are pseudodifferential in general: a right inverse of an elliptic `P` with
-nonzero kernel may be changed by `u ↦ ℓ(u) v` for any linear functional `ℓ`, continuous or not,
-and any `v` with `P v = 0`.
+Only left inverses are pseudodifferential in general: a right inverse of an elliptic $`P` with
+nonzero kernel may be changed by $`u \mapsto \mathcal{l}(u) v` for any linear functional
+$`\mathcal{l}`, continuous or not, and any $`v` with $`P v = 0`.
 
 ## The argument
 
-Let `Q₀` be a parametrix of `P`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`), so
-that `R = 1 - P Q₀` has order `-∞`, and let `Q` be a left inverse, `Q P = 1`. Then
-`Q (1 - R) = Q P Q₀ = Q₀`. The difficulty is that `Q` is a mere linear map, without any
-continuity, so `Q R` cannot be handled through the calculus. Instead `R` is split.
+Let $`Q_0` be a parametrix of $`P`
+({name}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`),
+so that $`R = 1 - P Q_0` has order $`-\infty`, and let $`Q` be a left inverse, $`Q P = 1`. Then
+$`Q (1 - R) = Q P Q_0 = Q_0`. The difficulty is that $`Q` is a mere linear map, without any
+continuity, so $`Q R` cannot be handled through the calculus. Instead $`R` is split.
 
-For a measure `μ` with a smooth positive density (`TauCeti.exists_hasSmoothPositiveDensity`),
-`R` is the integral operator of a smooth kernel `K`
-(`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`).
-By the Stone–Weierstrass theorem (`TauCeti.exists_forall_norm_sub_sum_mul_lt`),
-`K(x, y) = ∑ᵢ fᵢ(x) gᵢ(y) + K'(x, y)` with smooth `fᵢ`, `gᵢ` and a smooth kernel `K'` so small
-that `sup |K'| · μ(M) < 1`. So `R = F + R'`, where `F u = ∑ᵢ (∫ gᵢ u dμ) fᵢ` has finite rank and
-`R'` is the integral operator of `K'`.
+For a measure $`\mu` with a smooth positive density
+({name}`TauCeti.exists_hasSmoothPositiveDensity`), $`R` is the integral operator of a smooth kernel
+$`K`
+({name}`TauCeti.exists_contMDiff_forall_apply_eq_integral_of_mem_smoothingPseudodifferentialOperators`).
+By the Stone–Weierstrass theorem ({name}`TauCeti.exists_forall_norm_sub_sum_mul_lt`),
+$`K(x, y) = \sum_i f_i(x) g_i(y) + K'(x, y)` with smooth $`f_i`, $`g_i` and a smooth kernel $`K'` so
+small that $`\sup |K'| \cdot \mu(M) < 1`. So $`R = F + R'`, where
+$`F u = \sum_i \left(\int g_i u \, d\mu\right) f_i` has finite rank and $`R'` is the integral
+operator of $`K'`.
 
-**Neumann series of a small kernel.** For a smooth kernel `K'` with `sup |K'| · μ(M) < 1`, the
-integral equation `s = K' + K' ⋆ s`, where `(a ⋆ b)(x, y) = ∫ a(x, z) b(z, y) dμ(z)`
-(`TauCeti.kernelComp`), has a smooth solution `s`. Its integral operator `S` has order `-∞` and
-satisfies `(1 - R') (1 + S) = 1`; this is the case of `1 × 1` matrices below. So
-`(1 - R) (1 + S) = 1 - F (1 + S)`: `1 - R` is invertible on the right modulo finite rank.
+*Neumann series of a small kernel.* For a smooth kernel $`K'` with $`\sup |K'| \cdot \mu(M) < 1`,
+the integral equation $`s = K' + K' \star s`, where
+$`(a \star b)(x, y) = \int a(x, z) b(z, y) \, d\mu(z)` ({name}`TauCeti.kernelComp`), has a smooth
+solution $`s`. Its integral operator $`S` has order $`-\infty` and satisfies $`(1 - R')(1 + S) = 1`;
+this is the case of $`1 \times 1` matrices below. So $`(1 - R)(1 + S) = 1 - F(1 + S)`: $`1 - R` is
+invertible on the right modulo finite rank.
 
-Applying `Q` gives `Q₀ (1 + S) = Q - Q F (1 + S)`, so
+Applying $`Q` gives $`Q_0 (1 + S) = Q - Q F (1 + S)`, so
 
-`Q = Q₀ + Q₀ S + ∑ᵢ Bᵢ (1 + S)`,
+$`Q = Q_0 + Q_0 S + \sum_i B_i (1 + S)`,
 
-where `Bᵢ u = (∫ gᵢ u dμ) Q fᵢ` is the integral operator of the smooth kernel `(Q fᵢ)(x) gᵢ(y)`,
-since `Q fᵢ` is a smooth function. So `Q - Q₀` has order `-∞`.
+where $`B_i u = \left(\int g_i u \, d\mu\right) Q f_i` is the integral operator of the smooth kernel
+$`(Q f_i)(x) g_i(y)`, since $`Q f_i` is a smooth function. So $`Q - Q_0` has order $`-\infty`.
 
-**Matrices.** The Neumann series also inverts `1 - R'` for a `κ × κ` matrix `R'` of integral
-operators with smooth kernels, `κ` finite, when `sup |K'| · #κ · μ(M) < 1`
-(`TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`): the matrix of
-kernels is a single kernel on `M × κ`, for the product of `μ` and the counting measure
-(`TauCeti.exists_contMDiff_eq_add_sum_kernelComp`). Splitting the kernels of a matrix `A` of
-operators of order `-∞` as above, `1 - A` is invertible on the right modulo finite rank
-(`TauCeti.exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul`); the argument above uses the case
-of `1 × 1` matrices. Operators between vector bundles are matrices of operators on functions in
-cut-off frames, and this inverts them
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Inverse`).
+*Matrices.* The Neumann series also inverts $`1 - R'` for a $`\kappa \times \kappa` matrix $`R'` of
+integral operators with smooth kernels, $`\kappa` finite, when
+$`\sup |K'| \cdot \#\kappa \cdot \mu(M) < 1`
+({forward}`TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`): the
+matrix of kernels is a single kernel on $`M \times \kappa`, for the product of $`\mu` and the
+counting measure ({name}`TauCeti.exists_contMDiff_eq_add_sum_kernelComp`). Splitting the kernels of
+a matrix $`A` of operators of order $`-\infty` as above, $`1 - A` is invertible on the right modulo
+finite rank ({forward}`TauCeti.exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul`); the argument
+above uses the case of $`1 \times 1` matrices. Operators between vector bundles are matrices of
+operators on functions in cut-off frames, and this inverts them
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Inverse`).
 
 ## Main results
 
-* `TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`: a matrix `R`
-  of integral operators with small smooth kernels has `1 - R` invertible on the right by `1 + S`,
-  with the entries of `S` of order `-∞`.
-* `TauCeti.exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul`: for a matrix `A` of operators of
-  order `-∞`, `1 - A` is invertible on the right modulo operators of finite rank.
-* `TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`: a left
-  inverse of an elliptic operator of order `m` is classical of order `-m`.
-* `TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id`: its principal
-  symbol is `σ_m(P)⁻¹`.
-* `TauCeti.mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic`: an operator with
-  a left inverse has a left inverse of order `-m` exactly when it is elliptic.
-* `TauCeti.IsClassicalElliptic.coe_zpow_mem_classicalPseudodifferentialOperators`: the integer
-  powers `A^k` of an invertible elliptic operator `A` of order `m` are classical of order `k m`.
+* {forward}`TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`: a
+  matrix $`R` of integral operators with small smooth kernels has $`1 - R` invertible on the right
+  by $`1 + S`, with the entries of $`S` of order $`-\infty`.
+* {forward}`TauCeti.exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul`: for a matrix $`A` of
+  operators of order $`-\infty`, $`1 - A` is invertible on the right modulo operators of finite
+  rank.
+* {forward}`TauCeti.IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id`: a
+  left inverse of an elliptic operator of order $`m` is classical of order $`-m`.
+* {forward}`TauCeti.IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id`: its
+  principal symbol is $`\sigma_m(P)^{-1}`.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic`: an
+  operator with a left inverse has a left inverse of order $`-m` exactly when it is elliptic.
+* {forward}`TauCeti.IsClassicalElliptic.coe_zpow_mem_classicalPseudodifferentialOperators`: the
+  integer powers $`A^k` of an invertible elliptic operator $`A` of order $`m` are classical of order
+  $`k m`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   §8 (the inverse of an invertible elliptic operator on a compact manifold is pseudodifferential).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (operators of
-  order `-∞` and their kernels).
-* F. Riesz and B. Sz.-Nagy, *Functional Analysis*, Ungar, 1955, §§66–67 (Neumann series of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (operators of
+  order $`-\infty` and their kernels).
+* F. Riesz and B. Sz.-Nagy, _Functional Analysis_, Ungar, 1955, §§66–67 (Neumann series of
   integral equations with small kernels).
 -/
 
@@ -119,13 +128,15 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
 /-! ### Operators with small smooth kernels -/
 
-/-- **Neumann series for matrices of operators with small smooth kernels.** On a compact manifold
-`M` with a finite measure `μ` with smooth chart densities, let `R k l`, for `k` and `l` in a finite
-type `κ`, be the integral operators `R k l u (x) = ∫ K k l (x, y) u(y) dμ(y)` of smooth kernels
-with `|K k l| ≤ c`, where `c · #κ · μ(M) < 1`. Then the matrix `1 - R` has a right inverse `1 + S`
-whose entries `S k l` have order `-∞`: `S k l = R k l + ∑ⱼ R k j ∘ S j l`. The kernels of the
-`S k l` are the entries of the solution of the matrix integral equation `s = K + K ⋆ s`, which is
-the scalar equation for the kernel on `M × κ` defined by the matrix `K`. -/
+/-- *Neumann series for matrices of operators with small smooth kernels.* On a compact manifold
+{lean}`M` with a finite measure {lean}`μ` with smooth chart densities, let $`R(k, l)`, for $`k` and
+$`l` in a finite type {lean}`κ`, be the integral operators
+$`R(k, l)(u)(x) = \int K(k, l)(x, y) u(y) \, d\mu(y)` of smooth kernels with $`|K k l| \le c`, where
+$`c \cdot \#\kappa \cdot \mu(M) < 1`. Then the matrix $`1 - R` has a right inverse $`1 + S` whose
+entries $`S(k, l)` have order $`-\infty`: $`S(k, l) = R(k, l) + \sum_j R(k, j) \circ S(j, l)`. The
+kernels of the $`S(k, l)` are the entries of the solution of the matrix integral equation
+$`s = K + K \star s`, which is the scalar equation for the kernel on $`M \times \kappa` defined by
+the matrix {lean}`K`. -/
 theorem exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp
     [MeasurableSpace M] [BorelSpace M] {μ : Measure M} [IsFiniteMeasure μ]
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
@@ -167,8 +178,9 @@ theorem exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp
   refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun j _ ↦ ?_)
   exact (integral_mul_integral_eq_integral_kernelComp μ (a k j) (s j l) hu x).symm
 
-/-- If `R` is the integral operator of a smooth kernel `K` and `R'` that of
-`K - ∑ᵢ fᵢ ⊗ gᵢ`, then `R - R'` is the finite-rank operator `v ↦ ∑ᵢ (∫ gᵢ v dμ) fᵢ`. -/
+/-- If {lean}`R` is the integral operator of a smooth kernel {lean}`K` and $`R'` that of
+$`K - \sum_i f_i \otimes g_i`, then $`R - R'` is the finite-rank operator
+$`v \mapsto \sum_i \left(\int g_i v \, d\mu\right) f_i`. -/
 private theorem sub_smoothKernelOperator_apply_eq_sum [MeasurableSpace M] [BorelSpace M]
     {μ : Measure M} [IsFiniteMeasure μ] {K : M × M → ℂ} (hKc : Continuous K)
     (hR : ∀ u x, R u x = ∫ y, K (x, y) * u y ∂μ) {r : ℕ}
@@ -193,16 +205,17 @@ private theorem sub_smoothKernelOperator_apply_eq_sum [MeasurableSpace M] [Borel
   rw [← integral_mul_const]
   simp only [mul_assoc, mul_comm (f i x)]
 
-/-- **Matrices of operators of order `-∞` are invertible modulo finite rank.** On a compact manifold
-`M` of positive dimension with a finite measure `μ` having a smooth positive density, let `A k l`,
-for `k` and `l` in a finite type `κ`, be operators of order `-∞`. There are operators `S k l` of
-order `-∞` and smooth functions `f k l i`, `g k l i` such that `(1 - A) (1 + S) = 1 - F (1 + S)`
-for the finite-rank operators `F k l v = ∑ᵢ (∫ g k l i v dμ) f k l i`: for every family `h` of
-smooth functions, with `w = h + S h`,
-`w k - ∑ₗ A k l (w l) = h k - ∑ₗ ∑ᵢ (∫ g k l i (w l) dμ) f k l i`.
-The kernels of the `A k l` are split by the Stone–Weierstrass theorem into finite sums of products
-plus small remainders, and the matrix of remainders is inverted by its Neumann series
-(`TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`). -/
+/-- *Matrices of operators of order $`-\infty` are invertible modulo finite rank.* On a compact
+manifold {lean}`M` of positive dimension with a finite measure {lean}`μ` having a smooth positive
+density, let $`A(k, l)`, for $`k` and $`l` in a finite type {lean}`κ`, be operators of order
+$`-\infty`. There are operators $`S(k, l)` of order $`-\infty` and smooth functions $`f(k, l, i)`,
+$`g(k, l, i)` such that $`(1 - A)(1 + S) = 1 - F(1 + S)` for the finite-rank operators
+$`F(k, l)(v) = \sum_i \left(\int g(k, l, i) v \, d\mu\right) f(k, l, i)`: for every family $`h` of
+smooth functions, with $`w = h + S h`,
+$`w(k) - \sum_l A(k, l)(w(l)) = h(k) - \sum_l \sum_i \left(\int g(k, l, i) \, w(l) \, d\mu\right) f(k, l, i)`.
+The kernels of the $`A(k, l)` are split by the Stone–Weierstrass theorem into finite sums of
+products plus small remainders, and the matrix of remainders is inverted by its Neumann series
+({name}`TauCeti.exists_forall_mem_smoothingPseudodifferentialOperators_eq_add_sum_comp`). -/
 theorem exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul [NeZero n] [MeasurableSpace M]
     [BorelSpace M] {μ : Measure M} [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {κ : Type*} [Fintype κ]
@@ -254,10 +267,10 @@ theorem exists_add_sum_sub_sum_eq_sub_sum_sum_integral_smul [NeZero n] [Measurab
 
 /-! ### Left inverses of elliptic operators -/
 
-/-- **Left inverses of elliptic operators are pseudodifferential.** On a compact manifold `M` of
-positive dimension, let `P` be an elliptic classical pseudodifferential operator of order `m`.
-Every left inverse `Q` of `P`, `Q ∘ P = 1`, is a classical pseudodifferential operator of order
-`-m`. No continuity of `Q` is assumed. -/
+/-- *Left inverses of elliptic operators are pseudodifferential.* On a compact manifold {lean}`M` of
+positive dimension, let {lean}`P` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. Every left inverse {lean}`Q` of {lean}`P`, $`Q \circ P = 1`, is a classical
+pseudodifferential operator of order $`-m`. No continuity of {lean}`Q` is assumed. -/
 theorem IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_id [NeZero n]
     (hPe : IsClassicalElliptic m P) (hQP : Q ∘ₗ P = LinearMap.id) :
     Q ∈ classicalPseudodifferentialOperators (-m) := by
@@ -309,9 +322,10 @@ theorem IsClassicalElliptic.mem_classicalPseudodifferentialOperators_of_comp_eq_
           (smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators 0
             (hS () ())))))
 
-/-- **The principal symbol of a left inverse.** On a compact manifold of positive dimension, a
-left inverse `Q` of an elliptic operator `P` of order `m` has the principal symbol
-`σ_{-m}(Q)(x, ξ) = σ_m(P)(x, ξ)⁻¹` of order `-m`. At `ξ = 0` both sides vanish. -/
+/-- *The principal symbol of a left inverse.* On a compact manifold of positive dimension, a left
+inverse {lean}`Q` of an elliptic operator {lean}`P` of order {lean}`m` has the principal symbol
+$`\sigma_{-m}(Q)(x, \xi) = \sigma_m(P)(x, \xi)^{-1}` of order $`-m`. At $`\xi = 0` both sides
+vanish. -/
 theorem IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id [NeZero n]
     (hPe : IsClassicalElliptic m P) (hQP : Q ∘ₗ P = LinearMap.id) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -324,9 +338,10 @@ theorem IsClassicalElliptic.classicalPrincipalSymbol_eq_inv_of_comp_eq_id [NeZer
   rw [← classicalPrincipalSymbol_comp hQ hP, neg_add_cancel, hQP,
     classicalPrincipalSymbol_id x hξ]
 
-/-- **Ellipticity is necessary.** On a compact manifold of positive dimension, let `P` be a
-classical pseudodifferential operator of order `m` with a left inverse `Q`. Then `Q` is a classical
-pseudodifferential operator of order `-m` exactly when `P` is elliptic. -/
+/-- *Ellipticity is necessary.* On a compact manifold of positive dimension, let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` with a left inverse {lean}`Q`. Then
+{lean}`Q` is a classical pseudodifferential operator of order $`-m` exactly when {lean}`P` is
+elliptic. -/
 theorem mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic [NeZero n]
     (hP : P ∈ classicalPseudodifferentialOperators m) (hQP : Q ∘ₗ P = LinearMap.id) :
     Q ∈ classicalPseudodifferentialOperators (-m) ↔ IsClassicalElliptic m P := by
@@ -335,10 +350,10 @@ theorem mem_classicalPseudodifferentialOperators_neg_iff_isClassicalElliptic [Ne
     (by simp [hQP])
   rwa [neg_neg] at h
 
-/-- **Integer powers of an invertible elliptic operator.** On a compact manifold of positive
-dimension, let `A` be an invertible operator on the smooth functions which is elliptic of order
-`m`. Then every integer power `A^k`, `k ∈ ℤ`, is a classical pseudodifferential operator of order
-`k m`; in particular `A⁻¹` has order `-m`. -/
+/-- *Integer powers of an invertible elliptic operator.* On a compact manifold of positive
+dimension, let {lean}`A` be an invertible operator on the smooth functions which is elliptic of
+order {lean}`m`. Then every integer power $`A^k`, $`k \in \mathbb{Z}`, is a classical
+pseudodifferential operator of order $`k m`; in particular $`A^{-1}` has order $`-m`. -/
 theorem IsClassicalElliptic.coe_zpow_mem_classicalPseudodifferentialOperators [NeZero n]
     {A : (Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)ˣ}
     (hAe : IsClassicalElliptic m (A : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯))

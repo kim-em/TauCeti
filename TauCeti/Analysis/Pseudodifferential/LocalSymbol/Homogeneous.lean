@@ -9,52 +9,61 @@ public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Homogeneous
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous symbols on an open set of positions
 
-For an open set `U ⊆ ℝⁿ`, a homogeneous symbol of degree `m` on `U` is a map `a(x, ξ)`, smooth on
-`U × (ℝⁿ \ {0})` and positively homogeneous of degree `m` in the frequency:
-`a(x, t ξ) = t ^ m a(x, ξ)` for `t > 0`. These are the terms of the classical expansion of a symbol
-on `U` (`TauCeti/Analysis/Pseudodifferential/LocalSymbol/Classical.lean`), as they arise in a
-chart of a manifold. As for `TauCeti.HomogeneousSymbol` and `TauCeti.LocalSymbol`, values where
-the symbol is not smooth are fixed by a convention: the coefficient is `0` at the zero frequency and
-at every position outside `U`. So a homogeneous symbol on `U` is determined by its values on
-`U × (ℝⁿ \ {0})` (`TauCeti.LocalHomogeneousSymbol.ext_of_mem`).
+For an open set $`U \subseteq \mathbb{R}^n`, a homogeneous symbol of degree $`m` on $`U` is a map
+$`a(x, \xi)`, smooth on $`U \times (\mathbb{R}^n \setminus \{0\})` and positively homogeneous of
+degree $`m` in the frequency: $`a(x, t \xi) = t^m a(x, \xi)` for $`t > 0`. These are the terms of
+the classical expansion of a symbol on $`U`
+({module -checked}`TauCeti.Analysis.Pseudodifferential.LocalSymbol.Classical`), as they arise in a
+chart of a manifold. As for {name}`TauCeti.HomogeneousSymbol` and {name}`TauCeti.LocalSymbol`,
+values where the symbol is not smooth are fixed by a convention: the coefficient is $`0` at the zero
+frequency and at every position outside $`U`. So a homogeneous symbol on $`U` is determined by its
+values on $`U \times (\mathbb{R}^n \setminus \{0\})`
+({forward}`TauCeti.LocalHomogeneousSymbol.ext_of_mem`).
 
-This file defines the class `TauCeti.LocalHomogeneousSymbol U V W m`, shows that it is a complex
-vector space, and compares it with the homogeneous symbols on `ℝⁿ`:
+This file defines the class {forward}`TauCeti.LocalHomogeneousSymbol` of $`U`, $`V`, $`W` and $`m`,
+shows that it is a complex vector space, and compares it with the homogeneous symbols on
+$`\mathbb{R}^n`:
 
-* `TauCeti.HomogeneousSymbol.restrictTopEquiv`: the homogeneous symbols on `⊤` are the homogeneous
-  symbols on `ℝⁿ`;
-* `TauCeti.HomogeneousSymbol.restrict`: a homogeneous symbol on `ℝⁿ` restricts to `U`;
-* `TauCeti.LocalHomogeneousSymbol.restrict`: a homogeneous symbol on `U` restricts to every smaller
-  open set, and restrictions compose;
-* `TauCeti.LocalHomogeneousSymbol.extend`: after multiplication by a smooth cutoff `ψ(x)` whose
-  support is a closed subset of `ℝⁿ` contained in `U`, a homogeneous symbol on `U` extends by zero
-  to a homogeneous symbol on `ℝⁿ`; restricting the extension to an open set on which `ψ = 1`
-  recovers the restriction of the original symbol
-  (`TauCeti.LocalHomogeneousSymbol.restrict_extend_of_eqOn_one`);
-* `TauCeti.LocalHomogeneousSymbol.cutoffSymbol χ a`: for a frequency cutoff `χ`, the cut-off term
-  `χ(ξ) a(x, ξ)` is a symbol of order `m` on `U`. It commutes with restriction
-  (`TauCeti.HomogeneousSymbol.restrict_cutoffSymbol`) and with extension
-  (`TauCeti.LocalHomogeneousSymbol.extend_cutoffSymbol`).
+* {forward}`TauCeti.HomogeneousSymbol.restrictTopEquiv`: the homogeneous symbols on $`\top` are the
+  homogeneous symbols on $`\mathbb{R}^n`;
+* {forward}`TauCeti.HomogeneousSymbol.restrict`: a homogeneous symbol on $`\mathbb{R}^n` restricts
+  to $`U`;
+* {forward}`TauCeti.LocalHomogeneousSymbol.restrict`: a homogeneous symbol on $`U` restricts to
+  every smaller open set, and restrictions compose;
+* {forward}`TauCeti.LocalHomogeneousSymbol.extend`: after multiplication by a smooth cutoff
+  $`\psi(x)` whose support is a closed subset of $`\mathbb{R}^n` contained in $`U`, a homogeneous
+  symbol on $`U` extends by zero to a homogeneous symbol on $`\mathbb{R}^n`; restricting the
+  extension to an open set on which $`\psi = 1` recovers the restriction of the original symbol
+  ({forward}`TauCeti.LocalHomogeneousSymbol.restrict_extend_of_eqOn_one`);
+* {forward_lean}`TauCeti.LocalHomogeneousSymbol.cutoffSymbol χ a`: for a frequency cutoff
+  $`\chi`, the cut-off term $`\chi(\xi) a(x, \xi)` is a symbol of order $`m` on $`U`. It commutes
+  with restriction
+  ({forward}`TauCeti.HomogeneousSymbol.restrict_cutoffSymbol`) and with extension
+  ({forward}`TauCeti.LocalHomogeneousSymbol.extend_cutoffSymbol`).
 
-Operations on homogeneous symbols on `ℝⁿ` that only involve the germ at a position localize to `U`
-(`TauCeti.LocalHomogeneousSymbol.ofEventuallyEq`). This gives the pointwise composition
-`TauCeti.LocalHomogeneousSymbol.comp` with its unit `TauCeti.LocalHomogeneousSymbol.id`, and the
-spatial and frequency derivatives `TauCeti.LocalHomogeneousSymbol.spatialDeriv` and
-`TauCeti.LocalHomogeneousSymbol.frequencyDeriv`, the operations from which the formal composition
-of expansions on `U` is built. As on `ℝⁿ`, the composition is bilinear and associative, the
-derivatives are linear in the symbol and in the direction, and they satisfy the product rule
-(`TauCeti.LocalHomogeneousSymbol.spatialDeriv_comp`,
-`TauCeti.LocalHomogeneousSymbol.frequencyDeriv_comp`). All of them commute with restriction to
-smaller open sets and with the restriction of homogeneous symbols on `ℝⁿ` to `U`.
+Operations on homogeneous symbols on $`\mathbb{R}^n` that only involve the germ at a position
+localize to $`U` ({forward}`TauCeti.LocalHomogeneousSymbol.ofEventuallyEq`). This gives the
+pointwise composition {forward}`TauCeti.LocalHomogeneousSymbol.comp` with its unit
+{forward}`TauCeti.LocalHomogeneousSymbol.id`, and the spatial and frequency derivatives
+{forward}`TauCeti.LocalHomogeneousSymbol.spatialDeriv` and
+{forward}`TauCeti.LocalHomogeneousSymbol.frequencyDeriv`, the operations from which the formal
+composition of expansions on $`U` is built. As on $`\mathbb{R}^n`, the composition is bilinear and
+associative, the derivatives are linear in the symbol and in the direction, and they satisfy the
+product rule ({forward}`TauCeti.LocalHomogeneousSymbol.spatialDeriv_comp`,
+{forward}`TauCeti.LocalHomogeneousSymbol.frequencyDeriv_comp`). All of them commute with restriction
+to smaller open sets and with the restriction of homogeneous symbols on $`\mathbb{R}^n` to $`U`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5.
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17).
 -/
 
@@ -69,15 +78,16 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- A homogeneous symbol of degree `m` on `U × ℝⁿ`, for an open set `U ⊆ ℝⁿ` of positions, with
-values in `V →L[ℂ] W`: a map `a(x, ξ)`, smooth on `U × (ℝⁿ \ {0})`, with
-`a(x, t ξ) = t ^ m a(x, ξ)` for every `t > 0`. By convention the coefficient vanishes at the zero
-frequency and at positions outside `U`. -/
+/-- A homogeneous symbol of degree {lean}`m` on $`U \times \mathbb{R}^n`, for an open set
+$`U \subseteq \mathbb{R}^n` of positions, with values in {lean}`V →L[ℂ] W`: a map $`a(x, \xi)`,
+smooth on $`U \times (\mathbb{R}^n \setminus \{0\})`, with $`a(x, t \xi) = t^m a(x, \xi)` for every
+$`t > 0`. By convention the coefficient vanishes at the zero frequency and at positions outside
+{lean}`U`. -/
 @[ext]
 structure LocalHomogeneousSymbol (U : TopologicalSpace.Opens (CoordinateSpace n)) (V W : Type*)
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (m : ℝ) where
-  /-- The value `a(x, ξ)` at the position `x` and the frequency `ξ`, set to `0` at positions
-  outside `U` and at `ξ = 0`. -/
+  /-- The value $`a(x, \xi)` at the position $`x` and the frequency $`\xi`, set to $`0` at positions
+  outside {lean}`U` and at $`\xi = 0`. -/
   coefficient : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W
   coefficient_of_notMem : ∀ x ∉ U, ∀ ξ, coefficient (x, ξ) = 0
   zero_covector : ∀ x, coefficient (x, 0) = 0
@@ -96,8 +106,8 @@ theorem coefficient_injective : Function.Injective
     (coefficient : LocalHomogeneousSymbol U V W m → CoordinateSpace n × CoordinateSpace n → _) :=
   fun _ _ h => LocalHomogeneousSymbol.ext h
 
-/-- A homogeneous symbol on `U` is determined by its values at the positions of `U` and the nonzero
-frequencies. -/
+/-- A homogeneous symbol on {lean}`U` is determined by its values at the positions of {lean}`U` and
+the nonzero frequencies. -/
 theorem ext_of_mem {a b : LocalHomogeneousSymbol U V W m}
     (h : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → a.coefficient (x, ξ) = b.coefficient (x, ξ)) : a = b := by
   ext1
@@ -110,9 +120,11 @@ theorem ext_of_mem {a b : LocalHomogeneousSymbol U V W m}
 
 section mk'
 
-/-- The homogeneous symbol of degree `m` on `U` defined by a function `f` that is smooth on
-`U × (ℝⁿ \ {0})` and positively homogeneous of degree `m` there; its value at positions outside `U`
-and at the zero frequency is set to zero, whatever `f` does there. -/
+/-- The homogeneous symbol of degree {lean}`m` on {lean}`U` defined by a function {lean}`f` that is
+smooth on $`U \times (\mathbb{R}^n \setminus \{0\})` and positively homogeneous of degree {lean}`m`
+there; its value at positions outside {lean}`U` and at the zero frequency is set to zero, whatever
+{lean}`f` does there.
+-/
 def mk' (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (hf : ContDiffOn ℝ ∞ f ((U : Set (CoordinateSpace n)) ×ˢ {ξ | ξ ≠ 0}))
     (hhom : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → ∀ t : ℝ, 0 < t → f (x, t • ξ) = t ^ m • f (x, ξ)) :
@@ -143,7 +155,7 @@ theorem coefficient_mk'_of_notMem {x : CoordinateSpace n} (hx : x ∉ U) (ξ : C
     (mk' f hf hhom).coefficient (x, ξ) = 0 :=
   (mk' f hf hhom).coefficient_of_notMem x hx ξ
 
-/-- Rebuilding a homogeneous symbol on `U` from its own coefficient gives back the symbol. -/
+/-- Rebuilding a homogeneous symbol on {lean}`U` from its own coefficient gives back the symbol. -/
 @[simp]
 theorem mk'_coefficient (a : LocalHomogeneousSymbol U V W m) :
     mk' a.coefficient a.contDiffOn_coefficient (fun x _ ξ _ t ht => a.homogeneous x ξ t ht) = a :=
@@ -242,8 +254,8 @@ section CastDegree
 
 variable {m' : ℝ}
 
-/-- Transport a homogeneous symbol on `U` along an equality of degrees, for instance to identify
-the degree `m - (0 : ℕ)` of a leading term with `m`. -/
+/-- Transport a homogeneous symbol on {lean}`U` along an equality of degrees, for instance to
+identify the degree $`m - (0 : \mathbb{N})` of a leading term with {lean}`m`. -/
 def castDegree (h : m = m') (a : LocalHomogeneousSymbol U V W m) :
     LocalHomogeneousSymbol U V W m' where
   coefficient := a.coefficient
@@ -267,9 +279,9 @@ theorem castDegree_castDegree {m'' : ℝ} (h : m = m') (h' : m' = m'')
     (a.castDegree h).castDegree h' = a.castDegree (h.trans h') :=
   (rfl)
 
-/-- In a family `a i` of homogeneous symbols on `U` whose degrees depend on the index, the
-coefficient of `a i` depends only on the value of `i`, although the types of `a i` and `a i'`
-differ. -/
+/-- In a family {lean}`a i` of homogeneous symbols on {lean}`U` whose degrees depend on the index,
+the coefficient of {lean}`a i` depends only on the value of {lean}`i`, although the types of
+{lean}`a i` and {lean}`a i'` differ. -/
 theorem coefficient_congr_index {ι : Type*} {d : ι → ℝ}
     (a : (i : ι) → LocalHomogeneousSymbol U V W (d i)) {i i' : ι} (h : i = i') :
     (a i).coefficient = (a i').coefficient := by
@@ -305,8 +317,8 @@ end CastDegree
 
 section Restrict
 
-/-- The restriction of a homogeneous symbol on `U` to a smaller open set `U'`, extended by zero at
-positions outside `U'`. -/
+/-- The restriction of a homogeneous symbol on {lean}`U` to a smaller open set {lean}`U'`, extended
+by zero at positions outside {lean}`U'`. -/
 def restrict (h : U' ≤ U) :
     LocalHomogeneousSymbol U V W m →ₗ[ℂ] LocalHomogeneousSymbol U' V W m where
   toFun a :=
@@ -368,9 +380,10 @@ namespace HomogeneousSymbol
 variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- Over all of `ℝⁿ`, the homogeneous symbols on an open set are exactly the homogeneous symbols
-on `ℝⁿ × ℝⁿ`: a homogeneous symbol on `ℝⁿ × ℝⁿ` is a homogeneous symbol on `⊤` with the same
-coefficient, and this is a linear equivalence. -/
+/-- Over all of $`\mathbb{R}^n`, the homogeneous symbols on an open set are exactly the homogeneous
+symbols on $`\mathbb{R}^n \times \mathbb{R}^n`: a homogeneous symbol on
+$`\mathbb{R}^n \times \mathbb{R}^n` is a homogeneous symbol on $`\top` with the same coefficient,
+and this is a linear equivalence. -/
 def restrictTopEquiv : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m ≃ₗ[ℂ]
     LocalHomogeneousSymbol (⊤ : TopologicalSpace.Opens (CoordinateSpace n)) V W m where
   toFun a :=
@@ -417,9 +430,9 @@ theorem restrictTopEquiv_symm_castDegree {m' : ℝ} (h : m = m')
   HomogeneousSymbol.ext (by simp)
 
 variable (U) in
-/-- The restriction of a homogeneous symbol on `ℝⁿ` to the open set `U` of positions, extended by
-zero at positions outside `U`: the restriction from `⊤` to `U` of the corresponding homogeneous
-symbol on `⊤`. -/
+/-- The restriction of a homogeneous symbol on $`\mathbb{R}^n` to the open set {lean}`U` of
+positions, extended by zero at positions outside {lean}`U`: the restriction from $`\top` to
+{lean}`U` of the corresponding homogeneous symbol on $`\top`. -/
 def restrict : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m →ₗ[ℂ]
     LocalHomogeneousSymbol U V W m :=
   LocalHomogeneousSymbol.restrict le_top ∘ₗ restrictTopEquiv.toLinearMap
@@ -447,15 +460,15 @@ theorem restrict_restrict (h : U' ≤ U)
     LocalHomogeneousSymbol.restrict h (restrict U a) = restrict U' a :=
   LocalHomogeneousSymbol.restrict_restrict le_top h (restrictTopEquiv a)
 
-/-- Restricting a homogeneous symbol to all of `ℝⁿ` gives the corresponding homogeneous symbol on
-`⊤`. -/
+/-- Restricting a homogeneous symbol to all of $`\mathbb{R}^n` gives the corresponding homogeneous
+symbol on $`\top`. -/
 @[simp]
 theorem restrict_top (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :
     restrict ⊤ a = restrictTopEquiv a :=
   LocalHomogeneousSymbol.restrict_self (restrictTopEquiv a)
 
-/-- Restricting the homogeneous symbol on `⊤` corresponding to a homogeneous symbol on `ℝⁿ` gives
-the restriction of that homogeneous symbol. -/
+/-- Restricting the homogeneous symbol on $`\top` corresponding to a homogeneous symbol on
+$`\mathbb{R}^n` gives the restriction of that homogeneous symbol. -/
 @[simp]
 theorem restrict_restrictTopEquiv (h : U ≤ ⊤)
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :
@@ -479,9 +492,9 @@ section Extend
 
 variable {ψ : CoordinateSpace n → ℝ}
 
-/-- The extension by zero of the cut-off homogeneous symbol `ψ(x) a(x, ξ)`, for a smooth cutoff
-`ψ` whose support is a closed subset of `ℝⁿ` contained in `U`: a homogeneous symbol on `ℝⁿ` of the
-same degree. -/
+/-- The extension by zero of the cut-off homogeneous symbol $`\psi(x) a(x, \xi)`, for a smooth
+cutoff {lean}`ψ` whose support is a closed subset of $`\mathbb{R}^n` contained in {lean}`U`: a
+homogeneous symbol on $`\mathbb{R}^n` of the same degree. -/
 def extend (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U) :
     LocalHomogeneousSymbol U V W m →ₗ[ℂ]
       HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m where
@@ -503,8 +516,9 @@ theorem coefficient_extend (a : LocalHomogeneousSymbol U V W m)
     (p : CoordinateSpace n × CoordinateSpace n) :
     (extend ψ hψ hψU a).coefficient p = ψ p.1 • a.coefficient p := (rfl)
 
-/-- A homogeneous symbol on `U` is determined by its cut-off extensions to `ℝⁿ`: two homogeneous
-symbols on `U` are equal if their extensions agree for every smooth cutoff supported in `U`. -/
+/-- A homogeneous symbol on {lean}`U` is determined by its cut-off extensions to $`\mathbb{R}^n`:
+two homogeneous symbols on {lean}`U` are equal if their extensions agree for every smooth cutoff
+supported in {lean}`U`. -/
 theorem ext_of_extend {a b : LocalHomogeneousSymbol U V W m}
     (h : ∀ (ψ : CoordinateSpace n → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψU : tsupport ψ ⊆ U),
       extend ψ hψ hψU a = extend ψ hψ hψU b) : a = b := by
@@ -519,8 +533,8 @@ theorem extend_castDegree {m' : ℝ} (h : m = m') (a : LocalHomogeneousSymbol U 
     extend ψ hψ hψU (a.castDegree h) = (extend ψ hψ hψU a).castDegree h :=
   HomogeneousSymbol.ext (funext fun p => by simp)
 
-/-- The cut-off extension of the restriction of a homogeneous symbol on `ℝⁿ` is its product with
-the cutoff. -/
+/-- The cut-off extension of the restriction of a homogeneous symbol on $`\mathbb{R}^n` is its
+product with the cutoff. -/
 theorem coefficient_extend_restrict
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -530,15 +544,15 @@ theorem coefficient_extend_restrict
   · simp [hx]
   · simp [hx, image_eq_zero_of_notMem_tsupport fun h => hx (hψU h)]
 
-/-- On an open set `U' ⊆ U` on which the cutoff equals `1`, the extension restricts to the
+/-- On an open set $`U' \subseteq U` on which the cutoff equals $`1`, the extension restricts to the
 restriction of the original homogeneous symbol. -/
 theorem restrict_extend_of_eqOn_one (h : U' ≤ U) (hψ1 : EqOn ψ 1 U')
     (a : LocalHomogeneousSymbol U V W m) :
     HomogeneousSymbol.restrict U' (extend ψ hψ hψU a) = restrict h a :=
   ext_of_mem fun x hx ξ _ => by simp [hx, (hψ1 hx).trans (Pi.one_apply x)]
 
-/-- For a cutoff supported in a smaller open set `U' ⊆ U`, extending the restriction to `U'` is
-extending the original homogeneous symbol. -/
+/-- For a cutoff supported in a smaller open set $`U' \subseteq U`, extending the restriction to
+{lean}`U'` is extending the original homogeneous symbol. -/
 @[simp]
 theorem extend_restrict (h : U' ≤ U) (hψU' : tsupport ψ ⊆ U')
     (a : LocalHomogeneousSymbol U V W m) :
@@ -548,7 +562,7 @@ theorem extend_restrict (h : U' ≤ U) (hψU' : tsupport ψ ⊆ U')
     · simp [hx]
     · simp [hx, image_eq_zero_of_notMem_tsupport fun hy => hx (hψU' hy)])
 
-/-- Near a position at which the cutoff equals `1`, the cut-off extension agrees with the original
+/-- Near a position at which the cutoff equals $`1`, the cut-off extension agrees with the original
 homogeneous symbol at every frequency. -/
 theorem eventually_coefficient_extend_eq {x : CoordinateSpace n} (hψ1 : ψ =ᶠ[𝓝 x] 1)
     (a : LocalHomogeneousSymbol U V W m) :
@@ -561,8 +575,8 @@ section CutoffSymbol
 
 variable (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- The cut-off term `χ(ξ) a(x, ξ)` of a homogeneous symbol `a` of degree `m` on `U`, as a symbol
-of order `m` on `U`. -/
+/-- The cut-off term $`\chi(\xi) a(x, \xi)` of a homogeneous symbol $`a` of degree {lean}`m` on
+{lean}`U`, as a symbol of order {lean}`m` on {lean}`U`. -/
 def cutoffSymbol : LocalHomogeneousSymbol U V W m →ₗ[ℂ] LocalSymbol U V W m where
   toFun a := LocalSymbol.ofEventuallyEq (fun p => χ p.2 • a.coefficient p)
     (fun x hx ξ => by simp [a.coefficient_of_notMem x hx ξ]) fun x hx => by
@@ -586,7 +600,7 @@ theorem restrict_cutoffSymbol (h : U' ≤ U) (a : LocalHomogeneousSymbol U V W m
     LocalSymbol.restrict h (cutoffSymbol χ a) = cutoffSymbol χ (restrict h a) :=
   LocalSymbol.ext_of_mem fun x hx ξ => by simp [hx]
 
-/-- The cut-off term commutes with the cut-off extension to `ℝⁿ`. -/
+/-- The cut-off term commutes with the cut-off extension to $`\mathbb{R}^n`. -/
 @[simp]
 theorem extend_cutoffSymbol {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) (a : LocalHomogeneousSymbol U V W m) :
@@ -598,11 +612,12 @@ end CutoffSymbol
 
 section OfEventuallyEq
 
-/-- The homogeneous symbol of degree `m` on `U` given by a function `f` which, near every position
-of `U`, agrees at the nonzero frequencies with a homogeneous symbol of degree `m` on `ℝⁿ`; its value
-at positions outside `U` and at the zero frequency is set to zero. Operations on homogeneous
-symbols on `ℝⁿ` that only involve the germ at a position, such as derivatives, localize to `U`
-through this constructor, applied to the cut-off extensions equal to the symbol near a position. -/
+/-- The homogeneous symbol of degree {lean}`m` on {lean}`U` given by a function {lean}`f` which,
+near every position of {lean}`U`, agrees at the nonzero frequencies with a homogeneous symbol of
+degree {lean}`m` on $`\mathbb{R}^n`; its value at positions outside {lean}`U` and at the zero
+frequency is set to zero. Operations on homogeneous symbols on $`\mathbb{R}^n` that only involve the
+germ at a position, such as derivatives, localize to {lean}`U` through this constructor, applied to
+the cut-off extensions equal to the symbol near a position. -/
 def ofEventuallyEq (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (h : ∀ x ∈ U, ∃ A : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m,
       ∀ᶠ y in 𝓝 x, ∀ η, η ≠ 0 → A.coefficient (y, η) = f (y, η)) :
@@ -645,8 +660,8 @@ section Comp
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] {m' : ℝ}
 
-/-- The pointwise composition of homogeneous symbols of degrees `m'` and `m` on `U`, a homogeneous
-symbol of degree `m' + m` on `U`. -/
+/-- The pointwise composition of homogeneous symbols of degrees {lean}`m'` and {lean}`m` on
+{lean}`U`, a homogeneous symbol of degree $`m' + m` on {lean}`U`. -/
 def comp (b : LocalHomogeneousSymbol U W Y m') (a : LocalHomogeneousSymbol U V W m) :
     LocalHomogeneousSymbol U V Y (m' + m) where
   coefficient p := b.coefficient p ∘L a.coefficient p
@@ -730,7 +745,8 @@ theorem castDegree_comp {m'' : ℝ} (h : m' = m'') (b : LocalHomogeneousSymbol U
     (b.castDegree h).comp a = (b.comp a).castDegree (by rw [h]) :=
   (rfl)
 
-/-- Composition of homogeneous symbols on `U` is associative, up to transport of the degree. -/
+/-- Composition of homogeneous symbols on {lean}`U` is associative, up to transport of the degree.
+-/
 theorem comp_assoc {Y' : Type*} [NormedAddCommGroup Y'] [NormedSpace ℂ Y'] {m'' : ℝ}
     (c : LocalHomogeneousSymbol U Y Y' m'') (b : LocalHomogeneousSymbol U W Y m')
     (a : LocalHomogeneousSymbol U V W m) :
@@ -745,8 +761,9 @@ theorem restrict_comp (h : U' ≤ U) (b : LocalHomogeneousSymbol U W Y m')
   ext_of_mem fun x hx ξ _ => by simp [coefficient_restrict_of_mem h _ hx]
 
 variable (U V) in
-/-- The identity homogeneous symbol of degree `0` on `U`: the identity of `V` at every position of
-`U` and every nonzero frequency. It is the unit for `TauCeti.LocalHomogeneousSymbol.comp`. -/
+/-- The identity homogeneous symbol of degree $`0` on {lean}`U`: the identity of {lean}`V` at every
+position of {lean}`U` and every nonzero frequency. It is the unit for
+{name}`TauCeti.LocalHomogeneousSymbol.comp`. -/
 def id : LocalHomogeneousSymbol U V V 0 :=
   mk' (fun _ => ContinuousLinearMap.id ℂ V) contDiffOn_const fun _ _ _ _ _ _ => by simp
 
@@ -782,7 +799,7 @@ section Deriv
 
 variable (a : LocalHomogeneousSymbol U V W m)
 
-/-- At a position of `U` and a nonzero frequency, the coefficient is differentiable in the
+/-- At a position of {lean}`U` and a nonzero frequency, the coefficient is differentiable in the
 position. -/
 theorem differentiableAt_coefficient_position {x : CoordinateSpace n} (hx : x ∈ U)
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
@@ -792,7 +809,7 @@ theorem differentiableAt_coefficient_position {x : CoordinateSpace n} (hx : x �
     (differentiableAt_id.prodMk (differentiableAt_const ξ))
 
 /-- At a nonzero frequency, the coefficient is differentiable in the frequency, at every
-position: off `U` it vanishes identically in the frequency. -/
+position: off {lean}`U` it vanishes identically in the frequency. -/
 theorem differentiableAt_coefficient_frequency (x : CoordinateSpace n)
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     DifferentiableAt ℝ (fun η => a.coefficient (x, η)) ξ := by
@@ -804,9 +821,9 @@ theorem differentiableAt_coefficient_frequency (x : CoordinateSpace n)
       funext fun η => a.coefficient_of_notMem x hx η]
     exact differentiableAt_const _
 
-/-- The derivative of a homogeneous symbol on `U` in the spatial direction `v`; it is homogeneous
-of the same degree. Near each position of `U` it is the spatial derivative of a cut-off extension
-equal to `a` there. -/
+/-- The derivative of a homogeneous symbol on {lean}`U` in the spatial direction {lean}`v`; it is
+homogeneous of the same degree. Near each position of {lean}`U` it is the spatial derivative of a
+cut-off extension equal to {lean}`a` there. -/
 def spatialDeriv (v : CoordinateSpace n) : LocalHomogeneousSymbol U V W m :=
   ofEventuallyEq (fun p => fderiv ℝ (fun y => a.coefficient (y, p.2)) p.1 v) fun x hx => by
     obtain ⟨ψ, hψ, -, hψ1, -, hψU⟩ := isCompact_singleton.exists_contDiff_cutoff_eventuallyEq_one
@@ -818,9 +835,9 @@ def spatialDeriv (v : CoordinateSpace n) : LocalHomogeneousSymbol U V W m :=
         fun z => a.coefficient (z, η) := hy.mono fun z hz => hz η
     rw [HomogeneousSymbol.coefficient_spatialDeriv, hyη.fderiv_eq]
 
-/-- The derivative of a homogeneous symbol of degree `m` on `U` in the frequency direction `w`; it
-is homogeneous of degree `m - 1`. Near each position of `U` it is the frequency derivative of a
-cut-off extension equal to `a` there. -/
+/-- The derivative of a homogeneous symbol of degree {lean}`m` on {lean}`U` in the frequency
+direction {lean}`w`; it is homogeneous of degree $`m - 1`. Near each position of {lean}`U` it is the
+frequency derivative of a cut-off extension equal to {lean}`a` there. -/
 def frequencyDeriv (w : CoordinateSpace n) : LocalHomogeneousSymbol U V W (m - 1) :=
   ofEventuallyEq (fun p => fderiv ℝ (fun η => a.coefficient (p.1, η)) p.2 w) fun x hx => by
     obtain ⟨ψ, hψ, -, hψ1, -, hψU⟩ := isCompact_singleton.exists_contDiff_cutoff_eventuallyEq_one
@@ -830,8 +847,8 @@ def frequencyDeriv (w : CoordinateSpace n) : LocalHomogeneousSymbol U V W (m - 1
     rw [HomogeneousSymbol.coefficient_frequencyDeriv _ _ hη]
     simp only [hy]
 
-/-- At a position of `U`, the spatial derivative is the partial derivative in the position. At the
-zero frequency both sides vanish, since the coefficient is zero along `ξ = 0`. -/
+/-- At a position of {lean}`U`, the spatial derivative is the partial derivative in the position. At
+the zero frequency both sides vanish, since the coefficient is zero along $`\xi = 0`. -/
 @[simp]
 theorem coefficient_spatialDeriv (v : CoordinateSpace n) {x : CoordinateSpace n} (hx : x ∈ U)
     (ξ : CoordinateSpace n) :
@@ -841,7 +858,7 @@ theorem coefficient_spatialDeriv (v : CoordinateSpace n) {x : CoordinateSpace n}
   · exact coefficient_ofEventuallyEq_of_mem _ _ hx hξ
 
 /-- At a nonzero frequency, the frequency derivative is the partial derivative in the frequency.
-Off `U` both sides vanish, since there the coefficient is zero at every frequency. -/
+Off {lean}`U` both sides vanish, since there the coefficient is zero at every frequency. -/
 @[simp]
 theorem coefficient_frequencyDeriv (w : CoordinateSpace n) {x : CoordinateSpace n}
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
@@ -1001,8 +1018,8 @@ theorem spatialDeriv_comp (v : CoordinateSpace n) :
     rw [coefficient_add, Pi.add_apply, add_comm (_ : V →L[ℂ] Y)]
     simpa [hx] using congrArg (fun L => L v) h
 
-/-- The product rule for the frequency derivative of a composition. The degrees `m' - 1 + m`
-and `m' + (m - 1)` of the two terms are transported to the degree `m' + m - 1` of the left side,
+/-- The product rule for the frequency derivative of a composition. The degrees $`m' - 1 + m`
+and $`m' + (m - 1)` of the two terms are transported to the degree $`m' + m - 1` of the left side,
 since they are equal but not definitionally so. -/
 theorem frequencyDeriv_comp (w : CoordinateSpace n) :
     (b.comp a).frequencyDeriv w =
@@ -1020,7 +1037,7 @@ end CompDeriv
 
 end LocalHomogeneousSymbol
 
-/-- The cut-off term commutes with restriction from `ℝⁿ` to an open set. -/
+/-- The cut-off term commutes with restriction from $`\mathbb{R}^n` to an open set. -/
 @[simp]
 theorem HomogeneousSymbol.restrict_cutoffSymbol {U : TopologicalSpace.Opens (CoordinateSpace n)}
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
@@ -1030,8 +1047,8 @@ theorem HomogeneousSymbol.restrict_cutoffSymbol {U : TopologicalSpace.Opens (Coo
       LocalHomogeneousSymbol.cutoffSymbol χ (HomogeneousSymbol.restrict U a) :=
   LocalSymbol.ext_of_mem fun x hx ξ => by simp [hx]
 
-/-- The cut-off term commutes with the identification of homogeneous symbols on `ℝⁿ` with
-homogeneous symbols on `⊤`. -/
+/-- The cut-off term commutes with the identification of homogeneous symbols on $`\mathbb{R}^n` with
+homogeneous symbols on $`\top`. -/
 @[simp]
 theorem HomogeneousSymbol.restrictTopEquiv_cutoffSymbol {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
@@ -1041,8 +1058,8 @@ theorem HomogeneousSymbol.restrictTopEquiv_cutoffSymbol {V W : Type*} [NormedAdd
       LocalHomogeneousSymbol.cutoffSymbol χ (HomogeneousSymbol.restrictTopEquiv a) :=
   LocalSymbol.ext (funext fun p => by simp)
 
-/-- The cut-off term commutes with the identification of homogeneous symbols on `⊤` with
-homogeneous symbols on `ℝⁿ`. -/
+/-- The cut-off term commutes with the identification of homogeneous symbols on $`\top` with
+homogeneous symbols on $`\mathbb{R}^n`. -/
 @[simp]
 theorem HomogeneousSymbol.restrictTopEquiv_symm_cutoffSymbol {V W : Type*}
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
@@ -1059,21 +1076,22 @@ variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W Y : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y] {m m' : ℝ}
 
-/-- Composition commutes with the restriction of homogeneous symbols on `ℝⁿ` to an open set. -/
+/-- Composition commutes with the restriction of homogeneous symbols on $`\mathbb{R}^n` to an open
+set. -/
 @[simp]
 theorem restrict_comp (b : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W Y m')
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :
     restrict U (b.comp a) = (restrict U b).comp (restrict U a) :=
   LocalHomogeneousSymbol.ext_of_mem fun x hx ξ _ => by simp [hx]
 
-/-- The identity symbol on `ℝⁿ` restricts to the identity symbol on `U`. -/
+/-- The identity symbol on $`\mathbb{R}^n` restricts to the identity symbol on {lean}`U`. -/
 @[simp]
 theorem restrict_id :
     restrict U (id (CoordinateSpace n) (CoordinateSpace n) V) = LocalHomogeneousSymbol.id U V :=
   LocalHomogeneousSymbol.ext_of_mem fun x hx ξ hξ => by simp [hx, hξ]
 
-/-- Spatial derivatives commute with the restriction of homogeneous symbols on `ℝⁿ` to an open
-set. -/
+/-- Spatial derivatives commute with the restriction of homogeneous symbols on $`\mathbb{R}^n` to an
+open set. -/
 @[simp]
 theorem restrict_spatialDeriv (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     (v : CoordinateSpace n) : restrict U (a.spatialDeriv v) = (restrict U a).spatialDeriv v :=
@@ -1086,8 +1104,8 @@ theorem restrict_spatialDeriv (a : HomogeneousSymbol (CoordinateSpace n) (Coordi
       exact coefficient_restrict_of_mem a hy ξ
     rw [hxξ.fderiv_eq]
 
-/-- Frequency derivatives commute with the restriction of homogeneous symbols on `ℝⁿ` to an open
-set. -/
+/-- Frequency derivatives commute with the restriction of homogeneous symbols on $`\mathbb{R}^n` to
+an open set. -/
 @[simp]
 theorem restrict_frequencyDeriv
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (w : CoordinateSpace n) :

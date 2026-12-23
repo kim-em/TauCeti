@@ -10,71 +10,77 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
 import TauCeti.Analysis.Pseudodifferential.Manifold.Parametrix
 import TauCeti.Geometry.Manifold.Sobolev.ChartReading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness and finite-dimensional kernels on a compact manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. A complex-valued smooth function `u` on `M` is read in a
-chart `e` of the maximal atlas through a cutoff `ψ` as the Schwartz function `ψ · (u ∘ e⁻¹)`
-(`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). For finitely many charts `e'ᵢ` and cutoffs
-`ψᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M` add up to `1`, which exist on a compact manifold
-(`IsCompact.exists_sum_cutoffPullback_eq_one`), the sum `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^s}` is a norm
-defining `H^s(M)` up to equivalence, as in Taylor. It is a norm on the smooth functions: a function
-all of whose readings vanish is zero, since `u = ∑ᵢ Ψᵢ u`
-(`OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. A complex-valued smooth function $`u` on $`M` is
+read in a chart $`e` of the maximal atlas through a cutoff $`\psi` as the Schwartz function
+$`\psi \cdot (u \circ e^{-1})` ({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). For
+finitely many charts $`e'_i` and cutoffs $`\psi_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on
+$`M` add up to $`1`, which exist on a compact manifold
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one`), the sum
+$`\sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{H^s}` is a norm defining $`H^s(M)` up to equivalence,
+as in Taylor. It is a norm on the smooth functions: a function all of whose readings vanish is zero,
+since $`u = \sum_i \Psi_i u`
+({name}`OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`).
 
-**Rellich's theorem for pseudodifferential operators.** If `P` is a classical pseudodifferential
-operator of order `m` (`TauCeti.classicalPseudodifferentialOperators`) and `r < s - m`, the readings
-`(φⱼ · ((P u) ∘ eⱼ⁻¹))ⱼ` in `H^r`, for finitely many cutoffs `φⱼ` in charts `eⱼ`, of the functions
-`P u` with `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^s}` bounded form a relatively compact set
-(`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`). Indeed
-`P` maps them to a bounded set of readings in `H^{s - m}`
-(`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`), all
-supported in the fixed compact set `supp φⱼ`, and such sets are relatively compact in `H^r` by
-Rellich's theorem for chart readings
-(`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
-For `m < 0` and
-`r = s` this says that operators of negative order are compact from `H^s(M)` to `H^s(M)`, on
-smooth functions.
+*Rellich's theorem for pseudodifferential operators.* If $`P` is a classical pseudodifferential
+operator of order $`m` ({name}`TauCeti.classicalPseudodifferentialOperators`) and $`r < s - m`, the
+readings $`(\varphi_j \cdot ((P u) \circ e_j^{-1}))_j` in $`H^r`, for finitely many cutoffs
+$`\varphi_j` in charts $`e_j`, of the functions $`P u` with
+$`\sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{H^s}` bounded form a relatively compact set
+({forward}`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`).
+Indeed $`P` maps them to a bounded set of readings in $`H^{s - m}`
+({name}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`),
+all supported in the fixed compact set $`\operatorname{supp}(\varphi_j)`, and such sets are
+relatively compact in $`H^r` by Rellich's theorem for chart readings
+({name}`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
+For $`m < 0` and $`r = s` this says that operators of negative order are compact from $`H^s(M)` to
+$`H^s(M)`, on smooth functions.
 
-**Eigenspaces and kernels are finite-dimensional.** If `M` is compact and `R` has negative order,
-then for `μ ≠ 0` the eigenspace `{u | R u = μ u}` is finite-dimensional
-(`TauCeti.finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators`), as for a
-compact operator. With the readings in `H⁰` as coordinates, the ball of radius `2` of the
-eigenspace lies in the image under `μ⁻¹ R` of a bounded set, which is relatively compact by
+*Eigenspaces and kernels are finite-dimensional.* If $`M` is compact and $`R` has negative order,
+then for $`\mu \ne 0` the eigenspace $`\{u \mid R u = \mu u\}` is finite-dimensional
+({forward}`TauCeti.finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators`), as
+for a compact operator. With the readings in $`H^0` as coordinates, the ball of radius $`2` of the
+eigenspace lies in the image under $`\mu^{-1} R` of a bounded set, which is relatively compact by
 Rellich's theorem, and a vector space with an injective linear map into a normed space sending a
 ball into a totally bounded set is finite-dimensional
-(`FiniteDimensional.of_injective_of_totallyBounded`, from Riesz's theorem).
+({name}`FiniteDimensional.of_injective_of_totallyBounded`, from Riesz's theorem).
 
-If `P` is elliptic (`TauCeti.IsClassicalElliptic`), the functions `u` with `P u = 0` form a
-finite-dimensional space (`TauCeti.IsClassicalElliptic.finiteDimensional_ker`): for a parametrix
-`Q` of `P`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`), the
-operator `1 - Q P` has order `-1` and fixes the kernel of `P`. A properly supported formal adjoint
-of `P` is elliptic as well (`TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`), so its
-kernel is also finite-dimensional
-(`TauCeti.IsClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`). The finiteness
-of the kernel is one half of the Fredholm property of an elliptic operator on a compact manifold;
-the other half concerns the range of its extension to the Sobolev spaces of `M`.
+If $`P` is elliptic ({name}`TauCeti.IsClassicalElliptic`), the functions $`u` with $`P u = 0` form a
+finite-dimensional space ({forward}`TauCeti.IsClassicalElliptic.finiteDimensional_ker`): for a
+parametrix $`Q` of $`P`
+({name}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`),
+the operator $`1 - Q P` has order $`-1` and fixes the kernel of $`P`. A properly supported formal
+adjoint of $`P` is elliptic as well
+({name}`TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`), so its kernel is also
+finite-dimensional
+({forward}`TauCeti.IsClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`). The
+finiteness of the kernel is one half of the Fredholm property of an elliptic operator on a compact
+manifold; the other half concerns the range of its extension to the Sobolev spaces of $`M`.
 
 ## Main results
 
-* `TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`: Rellich's
-  theorem for a classical pseudodifferential operator of order `m` on a compact manifold, from
-  `H^s` to `H^r` for `r < s - m`.
-* `TauCeti.finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators`: the
+* {forward}`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`:
+  Rellich's theorem for a classical pseudodifferential operator of order $`m` on a compact manifold,
+  from $`H^s` to $`H^r` for $`r < s - m`.
+* {forward}`TauCeti.finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators`: the
   eigenspaces of an operator of negative order at nonzero eigenvalues are finite-dimensional.
-* `TauCeti.IsClassicalElliptic.finiteDimensional_ker`: the kernel of an elliptic classical
+* {forward}`TauCeti.IsClassicalElliptic.finiteDimensional_ker`: the kernel of an elliptic classical
   pseudodifferential operator on the smooth functions of a compact manifold is finite-dimensional.
-* `TauCeti.IsClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`: so is the
-  kernel of a properly supported formal adjoint.
+* {forward}`TauCeti.IsClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`: so is
+  the kernel of a properly supported formal adjoint.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds and Rellich's theorem).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Theorem 19.2.1 (elliptic operators on compact manifolds are Fredholm).
 -/
 
@@ -95,12 +101,14 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ}
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
-/-- **Rellich's theorem for pseudodifferential operators on a compact manifold.** Let `P` be a
-classical pseudodifferential operator of order `m`, `φⱼ` finitely many cutoffs in charts `eⱼ`, and
-`ψᵢ` finitely many cutoffs in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`. For
-`r < s - m`, the readings `(φⱼ · ((P u) ∘ eⱼ⁻¹))ⱼ` in `H^r` of the functions `P u` with
-`∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^s} ≤ B` form a set with compact closure. For `m < 0`, `r = s` and
-`φ = ψ`, this is the compactness of `P`, on smooth functions, in the chart-reading `H^s` norm. -/
+/-- *Rellich's theorem for pseudodifferential operators on a compact manifold.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m`, $`\varphi_j` finitely many cutoffs in
+charts $`e_j`, and $`\psi_i` finitely many cutoffs in charts $`e'_i` whose readings
+$`\psi_i \circ e'_i` on {lean}`M` add up to $`1`. For $`r < s - m`, the readings
+$`(\varphi_j \cdot ((P u) \circ e_j^{-1}))_j` in $`H^r` of the functions $`P u` with
+$`\sum_i \|\psi_i \cdot (u \circ e'^{-1}_i)\|_{H^s} \le B` form a set with compact closure. For
+$`m < 0`, $`r = s` and $`\varphi = \psi`, this is the compactness of {lean}`P`, on smooth functions,
+in the chart-reading $`H^s` norm. -/
 theorem isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz
     (hP : P ∈ classicalPseudodifferentialOperators m) {κ : Type*}
     {e : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -124,10 +132,10 @@ theorem isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwa
       (isProperlySupported_of_compactSpace P) (he j) (φ j)
   exact hK he' ψ (fun x _ ↦ hψ x) m hP 2 ENNReal.one_lt_two ENNReal.ofNat_ne_top s
 
-/-- **Eigenspaces of operators of negative order are finite-dimensional.** If `P` is a classical
-pseudodifferential operator of negative order `m` on the smooth functions of a compact manifold,
-then for every nonzero `μ` the smooth functions `u` with `P u = μ u` form a finite-dimensional
-complex vector space, as for compact operators. -/
+/-- *Eigenspaces of operators of negative order are finite-dimensional.* If {lean}`P` is a classical
+pseudodifferential operator of negative order {lean}`m` on the smooth functions of a compact
+manifold, then for every nonzero {lean}`μ` the smooth functions $`u` with $`P u = \mu u` form a
+finite-dimensional complex vector space, as for compact operators. -/
 theorem finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators [CompactSpace M]
     (hP : P ∈ classicalPseudodifferentialOperators m) (hm : m < 0) {μ : ℂ} (hμ : μ ≠ 0) :
     FiniteDimensional ℂ (Module.End.eigenspace P μ) := by
@@ -173,9 +181,10 @@ theorem finiteDimensional_eigenspace_of_mem_classicalPseudodifferentialOperators
       Finset.sum_le_sum fun i _ ↦ (norm_le_pi_norm (L u) i).trans hu.le
     _ = 2 * N := by simp [mul_comm]
 
-/-- **The kernel of an elliptic operator on a compact manifold is finite-dimensional.** If `P` is
-an elliptic classical pseudodifferential operator of order `m` on the smooth functions of a compact
-manifold, the smooth functions `u` with `P u = 0` form a finite-dimensional complex vector space.
+/-- *The kernel of an elliptic operator on a compact manifold is finite-dimensional.* If {lean}`P`
+is an elliptic classical pseudodifferential operator of order {lean}`m` on the smooth functions of a
+compact manifold, the smooth functions $`u` with $`P u = 0` form a finite-dimensional complex vector
+space.
 -/
 theorem IsClassicalElliptic.finiteDimensional_ker [CompactSpace M]
     (hPe : IsClassicalElliptic m P) :
@@ -190,10 +199,11 @@ theorem IsClassicalElliptic.finiteDimensional_ker [CompactSpace M]
     Module.End.mem_eigenspace_iff.2 (by simp [LinearMap.mem_ker.1 hu])
   exact Submodule.finiteDimensional_of_le hle
 
-/-- **The kernel of the formal adjoint of an elliptic operator is finite-dimensional.** If `P` is
-an elliptic classical pseudodifferential operator of order `m` on a compact manifold with a measure
-`μ` of smooth positive density, and `Q` is a properly supported formal adjoint of `P` for `μ`,
-then the smooth functions `v` with `Q v = 0` form a finite-dimensional complex vector space. -/
+/-- *The kernel of the formal adjoint of an elliptic operator is finite-dimensional.* If {lean}`P`
+is an elliptic classical pseudodifferential operator of order {lean}`m` on a compact manifold with a
+measure {lean}`μ` of smooth positive density, and {lean}`Q` is a properly supported formal adjoint
+of {lean}`P` for {lean}`μ`, then the smooth functions $`v` with $`Q v = 0` form a finite-dimensional
+complex vector space. -/
 theorem IsClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq [CompactSpace M]
     [MeasurableSpace M] {μ : MeasureTheory.Measure M}
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)

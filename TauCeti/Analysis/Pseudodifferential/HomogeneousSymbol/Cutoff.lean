@@ -11,33 +11,39 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.IteratedFDeriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-off homogeneous symbols and their symbol estimates
 
-A homogeneous symbol `a : HomogeneousSymbol X E V W m` need not be smooth at the zero frequency.
-Multiplying by a frequency cutoff `χ : FrequencyCutoff E`, which vanishes near `ξ = 0` and equals
-`1` for `‖ξ‖ ≥ 2`, produces a smooth function `χ(ξ) • a(x, ξ)` on the whole space `X × E` that
-satisfies the symbol estimates of order `m` on a proper frequency space.
+A homogeneous symbol $`a` of degree $`m`, a term of {name}`TauCeti.HomogeneousSymbol` on
+$`X \times E` with values in the continuous $`\mathbb{C}`-linear maps $`V \to W`, need not be
+smooth at the zero frequency. Multiplying by a frequency cutoff $`\chi` on $`E` (a
+{name}`TauCeti.FrequencyCutoff`), which vanishes near $`\xi = 0` and equals $`1` for
+$`\|\xi\| \ge 2`, produces a smooth function $`\chi(\xi) \cdot a(x, \xi)` on the whole space
+$`X \times E` that satisfies the symbol estimates of order $`m` on a proper frequency space.
 
 ## Main results
 
-* `TauCeti.HomogeneousSymbol.contDiff_comp_inv_smul_snd_smul_coefficient`: for any scale `R`, the
-  rescaled cut-off term `χ(ξ / R) • a(x, ξ)` is smooth on all of `X × E`.
-* `TauCeti.HomogeneousSymbol.contDiff_smul_coefficient`: the cut-off term `χ(ξ) • a(x, ξ)` is
-  smooth on all of `X × E`.
-* `TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_smul_coefficient_le`: on a proper
-  frequency space, `χ(ξ) • a(x, ξ)` satisfies the symbol estimates of order `m` with weight
-  `⟨ξ⟩ ^ (m - l) = (1 + ‖ξ‖ ^ 2) ^ ((m - l) / 2)`.
-* `TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_sub_smul_coefficient_le`: changing the
-  cutoff changes the cut-off term by a smoothing function, whose derivatives are bounded by every
-  power of `⟨ξ⟩`.
+* {forward}`TauCeti.HomogeneousSymbol.contDiff_comp_inv_smul_snd_smul_coefficient`: for any scale
+  $`R`, the rescaled cut-off term $`\chi(\xi / R) \cdot a(x, \xi)` is smooth on all of
+  $`X \times E`.
+* {forward}`TauCeti.HomogeneousSymbol.contDiff_smul_coefficient`: the cut-off term
+  $`\chi(\xi) \cdot a(x, \xi)` is smooth on all of $`X \times E`.
+* {forward}`TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_smul_coefficient_le`: on a proper
+  frequency space, $`\chi(\xi) \cdot a(x, \xi)` satisfies the symbol estimates of order $`m` with
+  weight $`\langle\xi\rangle^{m - l} = (1 + \|\xi\|^2)^{(m - l) / 2}`.
+* {forward}`TauCeti.HomogeneousSymbol.exists_norm_iteratedFDeriv_sub_smul_coefficient_le`: changing
+  the cutoff changes the cut-off term by a smoothing function, whose derivatives are bounded by
+  every power of $`\langle\xi\rangle`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.17).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2.
 -/
 
 public section
@@ -52,8 +58,8 @@ variable {X E V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAdd
   [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ} (a : HomogeneousSymbol X E V W m)
 
-/-- For a frequency cutoff `χ` and a scale `R`, the cut-off term `χ(ξ / R) • a(x, ξ)` is smooth on
-the whole space, including the zero frequency. -/
+/-- For a frequency cutoff {lean}`χ` and a scale {lean}`R`, the cut-off term
+$`\chi(\xi / R) \cdot a(x, \xi)` is smooth on the whole space, including the zero frequency. -/
 theorem contDiff_comp_inv_smul_snd_smul_coefficient (χ : FrequencyCutoff E) (R : ℝ) :
     ContDiff ℝ ∞ fun p : X × E ↦ χ (R⁻¹ • p.2) • a.coefficient p := by
   rw [contDiff_iff_contDiffAt]
@@ -64,16 +70,16 @@ theorem contDiff_comp_inv_smul_snd_smul_coefficient (χ : FrequencyCutoff E) (R 
       (χ.comp_inv_smul_snd_smul_eventuallyEq_zero R a.coefficient (by simp [h]))
   · exact (χ.contDiff_comp_inv_smul_snd R).contDiffAt.smul (a.contDiffAt_coefficient h)
 
-/-- For a frequency cutoff `χ`, the cut-off term `χ(ξ) • a(x, ξ)` is smooth on the whole space,
-including the zero frequency. -/
+/-- For a frequency cutoff {lean}`χ`, the cut-off term $`\chi(\xi) \cdot a(x, \xi)` is smooth on the
+whole space, including the zero frequency. -/
 theorem contDiff_smul_coefficient (χ : FrequencyCutoff E) :
     ContDiff ℝ ∞ fun p : X × E ↦ χ p.2 • a.coefficient p := by
   simpa using a.contDiff_comp_inv_smul_snd_smul_coefficient χ 1
 
-/-- On a proper frequency space, the cut-off term `χ(ξ) a(x, ξ)` of a homogeneous symbol of
-degree `m` satisfies the symbol estimates of order `m`: its derivatives in `j` position
-directions and `l` frequency directions are bounded by `C ⟨ξ⟩ ^ (m - l)` for positions in a
-compact set and every frequency. -/
+/-- On a proper frequency space, the cut-off term $`\chi(\xi) a(x, \xi)` of a homogeneous symbol of
+degree {lean}`m` satisfies the symbol estimates of order {lean}`m`: its derivatives in {lean}`j`
+position directions and {lean}`l` frequency directions are bounded by $`C \langle\xi\rangle^{m - l}`
+for positions in a compact set and every frequency. -/
 theorem exists_norm_iteratedFDeriv_smul_coefficient_le [ProperSpace E] (χ : FrequencyCutoff E)
     {K : Set X} (hK : IsCompact K) (j l : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ (ξ : E) (u : Fin j → X) (w : Fin l → E),
@@ -112,7 +118,7 @@ theorem exists_norm_iteratedFDeriv_smul_coefficient_le [ProperSpace E] (χ : Fre
 
 /-- On a proper frequency space, changing the frequency cutoff changes the cut-off term of a
 homogeneous symbol by a smoothing term: for positions in a compact set, every derivative of the
-difference is bounded by `C ⟨ξ⟩ ^ r`, for every real `r`. -/
+difference is bounded by $`C \langle\xi\rangle^r`, for every real {lean}`r`. -/
 theorem exists_norm_iteratedFDeriv_sub_smul_coefficient_le [ProperSpace E]
     (χ χ' : FrequencyCutoff E) {K : Set X} (hK : IsCompact K) (k : ℕ) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ : E,

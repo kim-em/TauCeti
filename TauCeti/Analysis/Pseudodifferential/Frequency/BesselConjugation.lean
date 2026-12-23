@@ -9,48 +9,59 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Sharp
 public import TauCeti.Analysis.Sobolev.BesselPotential.Extension
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of uniform symbols by Bessel multipliers
 
-Write `J^t` for Mathlib's Bessel multiplier, the Fourier multiplier `(1 + ‖ζ‖²) ^ (t / 2)`; it is
-the quantization of the uniform symbol `⟨ξ / 2π⟩ ^ t` of order `t`
-(`TauCeti.Symbol.besselPotential`, `TauCeti.Symbol.quantizeUniformCLM_besselPotential`).
-Composition with `J^t` on the right is exact: `Op(a) ∘ J^t` is the quantization of
-`a ⟨ξ / 2π⟩ ^ t` (`TauCeti.Symbol.quantizeUniformCLM_comp_besselMultiplier`). Composition on the
-left is given explicitly by `TauCeti.Symbol.uniformSharp`, so for a uniform symbol `a` of order `m`
-and every real `s`, the explicit order-zero symbol
+Write $`J^t` for Mathlib's Bessel multiplier, the Fourier multiplier $`(1 + \|\zeta\|^2)^{t / 2}`;
+it is the quantization of the uniform symbol $`\langle\xi / 2\pi\rangle^t` of order $`t`
+({name}`TauCeti.Symbol.besselPotential`, {name}`TauCeti.Symbol.quantizeUniformCLM_besselPotential`).
+Composition with $`J^t` on the right is exact: $`\operatorname{Op}(a) \circ J^t` is the quantization
+of $`a \langle\xi / 2\pi\rangle^t`
+({name}`TauCeti.Symbol.quantizeUniformCLM_comp_besselMultiplier`). Composition on the left is given
+explicitly by {name}`TauCeti.Symbol.uniformSharp`, so for a uniform symbol $`a` of order $`m` and
+every real $`s`, the explicit order-zero symbol
 
-`a.besselConjugate ha s = ⟨ξ / 2π⟩ ^ (s - m) # (a ∘ ⟨ξ / 2π⟩ ^ (-s))`
+$`\operatorname{besselConjugate}(a, ha, s) = \langle\xi / 2\pi\rangle^{s - m} \mathbin{\#} (a \circ \langle\xi / 2\pi\rangle^{-s})`
 
-is uniform (`TauCeti.Symbol.IsUniform.besselConjugate`) and satisfies
+is uniform ({forward}`TauCeti.Symbol.IsUniform.besselConjugate`) and satisfies
 
-`Op(a.besselConjugate ha s) = J^{s - m} ∘ Op(a) ∘ J^{-s}` and
-`J^{s - m} ∘ Op(a) = Op(a.besselConjugate ha s) ∘ J^s`
+$`\operatorname{Op}(\operatorname{besselConjugate}(a, ha, s)) = J^{s - m} \circ \operatorname{Op}(a) \circ J^{-s}`
+and
+$`J^{s - m} \circ \operatorname{Op}(a) = \operatorname{Op}(\operatorname{besselConjugate}(a, ha, s)) \circ J^s`
 
-on Schwartz space (`TauCeti.Symbol.quantizeUniformCLM_besselConjugate`,
-`TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
-`TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`).
-This reduces the mapping of `Op(a)` between Bessel-potential spaces of orders `s` and `s - m` to
-the boundedness of `a.besselConjugate ha s` at order `0`
-(`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_iff_besselConjugate`), on `L²` by
-Calderón–Vaillancourt and on `Lᵖ` by Calderón–Zygmund.
+on Schwartz space ({forward}`TauCeti.Symbol.quantizeUniformCLM_besselConjugate`,
+{forward}`TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
+{forward}`TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`). This
+reduces the mapping of $`\operatorname{Op}(a)` between Bessel-potential spaces of orders $`s` and
+$`s - m` to the boundedness of $`\operatorname{besselConjugate}(a, ha, s)` at order $`0`
+({forward}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_iff_besselConjugate`), on $`L^2` by
+Calderón–Vaillancourt and on $`L^p` by Calderón–Zygmund.
 
 ## Main declarations
 
-* `TauCeti.Symbol.besselConjugate`, `TauCeti.Symbol.IsUniform.besselConjugate`: explicit order-zero
-  uniform symbol `⟨ξ / 2π⟩ ^ (s - m) # (a ∘ ⟨ξ / 2π⟩ ^ (-s))`, linear in `a`
-  (`besselConjugate_{add,smul,zero,neg,sub}`).
-* `TauCeti.Symbol.quantizeUniformCLM_besselConjugate`,
-  `TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
-  `TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`: intertwining of
-  `Op(a)` with Bessel multipliers on Schwartz space.
-* `TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_iff_besselConjugate`: `Op(a)` extends to
-  `H^s → H^{s - m}` if and only if `Op(a.besselConjugate ha s)` extends on `H^0 = L²`.
+* {forward}`TauCeti.Symbol.besselConjugate`, {forward}`TauCeti.Symbol.IsUniform.besselConjugate`:
+  explicit order-zero uniform symbol
+  $`\langle\xi / 2\pi\rangle^{s - m} \mathbin{\#} (a \circ \langle\xi / 2\pi\rangle^{-s})`, linear
+  in $`a` ({forward}`TauCeti.Symbol.besselConjugate_add`,
+  {forward}`TauCeti.Symbol.besselConjugate_smul`,
+  {forward}`TauCeti.Symbol.besselConjugate_zero`,
+  {forward}`TauCeti.Symbol.besselConjugate_neg` and
+  {forward}`TauCeti.Symbol.besselConjugate_sub`).
+* {forward}`TauCeti.Symbol.quantizeUniformCLM_besselConjugate`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
+  {forward}`TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`:
+  intertwining of $`\operatorname{Op}(a)` with Bessel multipliers on Schwartz space.
+* {forward}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_iff_besselConjugate`:
+  $`\operatorname{Op}(a)` extends to $`H^s \to H^{s - m}` if and only if
+  $`\operatorname{Op}(\operatorname{besselConjugate}(a, ha, s))` extends on $`H^0 = L^2`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
 -/
 
 public section
@@ -71,14 +82,16 @@ section Symbol
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **Bessel conjugation of a uniform symbol.** For uniform `a : Symbol n V W m` and `s : ℝ`, the
-symbol `⟨ξ / 2π⟩ ^ (s - m) # (a ∘ ⟨ξ / 2π⟩ ^ (-s))` viewed at order `0`, quantizing on Schwartz
-space to `J^{s - m} ∘ Op(a) ∘ J^{-s}` (`quantizeUniformCLM_besselConjugate`). -/
+/-- *Bessel conjugation of a uniform symbol.* For uniform {lean}`a : Symbol n V W m` and
+$`s : \mathbb{R}`, the symbol
+$`\langle\xi / 2\pi\rangle^{s - m} \mathbin{\#} (a \circ \langle\xi / 2\pi\rangle^{-s})` viewed at
+order $`0`, quantizing on Schwartz space to $`J^{s - m} \circ \operatorname{Op}(a) \circ J^{-s}`
+({forward}`quantizeUniformCLM_besselConjugate`). -/
 def besselConjugate (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ) : Symbol n V W 0 :=
   inclusion (by linarith) ((besselPotential (s - m) : Symbol n W W (s - m)).uniformSharp
     (a.comp (besselPotential (-s))) (ha.comp (isUniform_besselPotential (-s))))
 
-/-- Defining formula for `Symbol.besselConjugate`. -/
+/-- Defining formula for {name}`Symbol.besselConjugate`. -/
 theorem besselConjugate_def (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ) :
     a.besselConjugate ha s = inclusion (by linarith)
       ((besselPotential (s - m) : Symbol n W W (s - m)).uniformSharp
@@ -130,7 +143,9 @@ section Quantize
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- On Schwartz functions, `Op(a.besselConjugate ha s) = J^{s - m} ∘ Op(a) ∘ J^{-s}`. -/
+/-- On Schwartz functions,
+$`\operatorname{Op}(\operatorname{besselConjugate}(a, ha, s)) = J^{s - m} \circ \operatorname{Op}(a) \circ J^{-s}`.
+-/
 theorem quantizeUniformCLM_besselConjugate {a : Symbol n V W m} (ha : a.IsUniform) (s : ℝ)
     (v : 𝓢(CoordinateSpace n, V)) :
     quantizeUniformCLM (a.besselConjugate ha s) (ha.besselConjugate s) v =
@@ -146,8 +161,9 @@ theorem quantizeUniformCLM_besselConjugate {a : Symbol n V W m} (ha : a.IsUnifor
     ← quantizeUniformCLM_apply _ hc, quantizeUniformCLM_besselPotential_uniformSharp,
     comp_apply, hcomp, comp_apply]
 
-/-- **Intertwining with Bessel multipliers**: `Op(a.besselConjugate ha s) (J^s u) = J^{s - m}
-(Op(a) u)`. -/
+/-- *Intertwining with Bessel multipliers*:
+$`\operatorname{Op}(\operatorname{besselConjugate}(a, ha, s))(J^s u) = J^{s - m}(\operatorname{Op}(a) u)`.
+-/
 theorem quantizeUniformCLM_besselConjugate_fourierMultiplierCLM {a : Symbol n V W m}
     (ha : a.IsUniform) (s : ℝ) (u : 𝓢(CoordinateSpace n, V)) :
     quantizeUniformCLM (a.besselConjugate ha s) (ha.besselConjugate s)
@@ -160,9 +176,9 @@ theorem quantizeUniformCLM_besselConjugate_fourierMultiplierCLM {a : Symbol n V 
   rw [neg_neg] at hinv
   rw [quantizeUniformCLM_besselConjugate, hinv]
 
-/-- **Conjugation by Bessel multipliers.** For a uniform symbol `a` of order `m` and every real
-`s` there is a uniform symbol `b` of order `0` with `J^{s - m} ∘ Op(a) = Op(b) ∘ J^s` on Schwartz
-space. -/
+/-- *Conjugation by Bessel multipliers.* For a uniform symbol {lean}`a` of order {lean}`m` and every
+real {lean}`s` there is a uniform symbol $`b` of order $`0` with
+$`J^{s - m} \circ \operatorname{Op}(a) = \operatorname{Op}(b) \circ J^s` on Schwartz space. -/
 theorem IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq {a : Symbol n V W m}
     (ha : a.IsUniform) (s : ℝ) :
     ∃ (b : Symbol n V W 0) (hb : b.IsUniform),
@@ -174,8 +190,9 @@ theorem IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq {a : Symbol
   ⟨a.besselConjugate ha s, ha.besselConjugate s, ContinuousLinearMap.ext fun u ↦
     (quantizeUniformCLM_besselConjugate_fourierMultiplierCLM ha s u).symm⟩
 
-/-- Over arbitrary complete complex normed fibres, `Op(a)` extends to `H^s → H^{s - m}` if and only
-if its Bessel conjugate `a.besselConjugate ha s` extends on `H^0 = L²`. -/
+/-- Over arbitrary complete complex normed fibres, $`\operatorname{Op}(a)` extends to
+$`H^s \to H^{s - m}` if and only if its Bessel conjugate {lean}`a.besselConjugate ha s` extends on
+$`H^0 = L^2`. -/
 theorem hasSobolevExtension_quantizeUniformCLM_iff_besselConjugate {a : Symbol n V W m}
     (ha : a.IsUniform) (s : ℝ) :
     HasSobolevExtension (quantizeUniformCLM a ha) s (s - m) ↔

@@ -9,80 +9,86 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers from Seeley's resolvent parametrix on a compact manifold
 
-Let `D` be a real differential operator of order at most `2` on a compact manifold `M` modelled on
-`ℝⁿ`, whose geometric principal symbol is negative definite (an operator of Laplace type such as
-`1 - Δ`), and `P` its complexification. Seeley's resolvent parametrix of `P - z`
-(`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`) is a sum
-`G(z) u = ∑ᵢ (θᵢ · Op(Qᵢ(z)) (φᵢ · (u ∘ eᵢ⁻¹))) ∘ eᵢ` of local parametrices in charts `eᵢ`, with
-`(P - z) G(z) = 1 + V(z)` on smooth functions and remainders `V(z)` gaining `N` orders, uniformly
-in the spectral parameter `z` down to `z = 0`. This file extends these operators to the Sobolev
-spaces of `M`, as chart quantizations on the Sobolev scale (`TauCeti.chartSobolevQuantization`),
-and uses them to describe the negative powers `A^{-σ}`, `0 < σ < 1`, of the realization `A` of `P`
-in `L²(M, μ)` by Balakrishnan's integral.
+Let $`D` be a real differential operator of order at most $`2` on a compact manifold $`M` modelled
+on $`\mathbb{R}^n`, whose geometric principal symbol is negative definite (an operator of Laplace
+type such as $`1 - \Delta`), and $`P` its complexification. Seeley's resolvent parametrix of
+$`P - z` ({name}`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`)
+is a sum
+$`G(z) u = \sum_i (\theta_i \cdot \operatorname{Op}(Q_i(z)) (\varphi_i \cdot (u \circ e_i^{-1}))) \circ e_i`
+of local parametrices in charts $`e_i`, with $`(P - z) G(z) = 1 + V(z)` on smooth functions and
+remainders $`V(z)` gaining $`N` orders, uniformly in the spectral parameter $`z` down to $`z = 0`.
+This file extends these operators to the Sobolev spaces of $`M`, as chart quantizations on the
+Sobolev scale ({name}`TauCeti.chartSobolevQuantization`), and uses them to describe the negative
+powers $`A^{-\sigma}`, $`0 < \sigma < 1`, of the realization $`A` of $`P` in $`L^2(M, \mu)` by
+Balakrishnan's integral.
 
-**The parametrix on the Sobolev scale.** Seeley's parametrix `G(z) : H^r(M) → H^{r + 2}(M)` and
-its remainder `V(z) : H^r(M) → H^{r + N}(M)` satisfy `(P - z) G(z) = 1 + V(z)` for every real `r`,
-by density of the smooth functions. The remainders are bounded uniformly in `z`, and `G(z)`, as an
-operator `H^r(M) → H^{r + 1}(M)`, depends continuously on `z`
-(`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`).
+*The parametrix on the Sobolev scale.* Seeley's parametrix $`G(z) : H^r(M) \to H^{r + 2}(M)` and its
+remainder $`V(z) : H^r(M) \to H^{r + N}(M)` satisfy $`(P - z) G(z) = 1 + V(z)` for every real $`r`,
+by density of the smooth functions. The remainders are bounded uniformly in $`z`, and $`G(z)`, as an
+operator $`H^r(M) \to H^{r + 1}(M)`, depends continuously on $`z`
+({forward}`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`).
 
-**Negative powers.** If `A` is self-adjoint, strictly positive and has compact resolvent, then for
-`0 < σ < 1` and `2 s < N`,
+*Negative powers.* If $`A` is self-adjoint, strictly positive and has compact resolvent, then for
+$`0 < \sigma < 1` and $`2 s < N`,
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt - S`
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt - S`
 
-with `G(-t)` read in `L²(M, μ)` and `S : L²(M, μ) → H^{2 s}(M)` bounded
-(`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`). This is
-the abstract statement
-`TauCeti.IsClassicalElliptic.exists_negPow_chartSobolevRealization_eq_integral_sub` applied to
+with $`G(-t)` read in $`L^2(M, \mu)` and $`S : L^2(M, \mu) \to H^{2 s}(M)` bounded
+({forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`).
+This is the abstract statement
+{name}`TauCeti.IsClassicalElliptic.exists_negPow_chartSobolevRealization_eq_integral_sub` applied to
 these approximate resolvents, through its form for right parametrices on the Sobolev scale
-(`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`). The remainders
-`V(-t)` are continuous in `t` as operators into `H^{-1}(M)`, by the parametrix identity and the
-continuity of `G`, and bounded into `H^N(M)`. Since the inclusion `H^N(M) ⊆ H^{2 s}(M)` is compact,
-Ehrling's inequality makes them continuous into `H^{2 s}(M)`
-(`TauCeti.continuousOn_chartSobolevInclusion_comp_of_sub_smul_eq_add`).
+({name}`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`). The
+remainders $`V(-t)` are continuous in $`t` as operators into $`H^{-1}(M)`, by the parametrix
+identity and the continuity of $`G`, and bounded into $`H^N(M)`. Since the inclusion
+$`H^N(M) \subseteq H^{2 s}(M)` is compact, Ehrling's inequality makes them continuous into
+$`H^{2 s}(M)` ({name}`TauCeti.continuousOn_chartSobolevInclusion_comp_of_sub_smul_eq_add`).
 
-**Seeley's symbol of the negative powers.** The Balakrishnan integral of the chart quantizations
-`G(-t)` of parameter-dependent symbols `Bᵢ` is the chart quantization of their Balakrishnan
-integrals `B_σ(Bᵢ) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) Bᵢ(-t) dt`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`), as operators on `L²(M, μ)`
-(`TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`): in each chart this
-is `TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`, and composing with the readings
-and pullbacks of the charts commutes with the Bochner integral. Hence
+*Seeley's symbol of the negative powers.* The Balakrishnan integral of the chart quantizations
+$`G(-t)` of parameter-dependent symbols $`B_i` is the chart quantization of their Balakrishnan
+integrals $`B_{\sigma}(B_i) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B_i(-t) \, dt`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), as operators on $`L^2(M, \mu)`
+({forward}`TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`): in each
+chart this is {name}`TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`, and composing
+with the readings and pullbacks of the charts commutes with the Bochner integral. Hence
 
-`A^{-σ} = Op_χ(B_σ(B)) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(B_{\sigma}(B)) - S`,
 
-where the `B_σ(Bᵢ)` are the symbols of order `-2 σ` that Seeley's construction assigns to `A^{-σ}`
-in the charts (`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`).
-That these symbols are classical up to lower order, with principal symbol `σ(P) ^ (-σ)`, is
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`.
+where the $`B_{\sigma}(B_i)` are the symbols of order $`-2 \sigma` that Seeley's construction
+assigns to $`A^{-\sigma}` in the charts
+({forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`). That
+these symbols are classical up to lower order, with principal symbol $`\sigma(P)^{-\sigma}`, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalPower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`.
 
 ## Main results
 
-* `TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`: Seeley's
-  resolvent parametrix on the Sobolev scale of a compact manifold.
-* `TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`: the
-  negative powers of the realization as Balakrishnan's integral of Seeley's parametrix, modulo an
-  operator gaining `2 s < N` orders.
-* `TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`: the chart
+* {forward}`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`:
+  Seeley's resolvent parametrix on the Sobolev scale of a compact manifold.
+* {forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`:
+  the negative powers of the realization as Balakrishnan's integral of Seeley's parametrix, modulo
+  an operator gaining $`2 s < N` orders.
+* {forward}`TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`: the chart
   quantization of Balakrishnan integrals of symbols is the Balakrishnan integral of their chart
-  quantizations, on `L²(M, μ)`.
-* `TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`: the negative
-  powers of the realization as the chart quantization of Seeley's symbol, modulo an operator
-  gaining `2 s < N` orders.
+  quantizations, on $`L^2(M, \mu)`.
+* {forward}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`: the
+  negative powers of the realization as the chart quantization of Seeley's symbol, modulo an
+  operator gaining $`2 s < N` orders.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§9–11 (the resolvent parametrix and the complex powers).
-* A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by them*,
-  Pacific J. Math. **10** (1960), 419–437.
+* A. V. Balakrishnan, _Fractional powers of closed operators and the semigroups generated by them_,
+  Pacific J. Math. *10* (1960), 419–437.
 -/
 
 public section
@@ -108,10 +114,10 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   {φ ψ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
 
-/-- **From smooth functions to the Sobolev scale.** An identity `P ∘ G - z G = 1 + V` between
-operators on smooth functions, with `G` and `V` chart quantizations of symbols `Qᵢ` of order `-2`
-and `Tᵢ` of order `-N` and `P` the complexification of `D`, holds between their extensions to
-`H^r(M)` for every real `r`. -/
+/-- *From smooth functions to the Sobolev scale.* An identity $`P \circ G - z G = 1 + V` between
+operators on smooth functions, with $`G` and $`V` chart quantizations of symbols $`Q_i` of order
+$`-2` and $`T_i` of order $`-N` and $`P` the complexification of {lean}`D`, holds between their
+extensions to $`H^r(M)` for every real {lean}`r`. -/
 private theorem chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1) {N : ℕ}
     {Q : ι → Symbol n ℂ ℂ (0 + -2)} (hQ : ∀ i, (Q i).HasCompactSpatialSupport)
@@ -144,21 +150,23 @@ private theorem chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_
   rw [← map_smul, ← map_sub, h u, map_add]
 
 open ParameterSymbol in
-/-- **Seeley's resolvent parametrix on the Sobolev scale.** Let `D` be a real differential operator
-of order at most `2` on `M` whose geometric principal symbol is negative definite, `P` its
-complexification, `φᵢ` cutoffs in charts `eᵢ` whose readings on `M` add up to `1`, `ψᵢ`, `θᵢ`
-cutoffs as in `TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`,
-and read the Sobolev spaces `H^r(M)` through the `φᵢ`. On every open set `Λ` of spectral
-parameters in a half plane `Re z ≤ r₀` as there, and for every `N ≥ 1`, let `Qᵢ(z)` be the symbols
-`ψᵢ Bₙ,ᵢ(z)`
-of the local Seeley parametrices and `G(z) : H^r(M) → H^{r + 2}(M)` their chart quantization
-through the `φᵢ` and `θᵢ` (`TauCeti.chartSobolevQuantization`). Then there are symbols `Tᵢ(z)` of
-order `-N` with compact spatial support such that, with `V(z) : H^r(M) → H^{r + N}(M)` their chart
-quantization through the `ψᵢ` and `θᵢ`, for every real `r`:
+/-- *Seeley's resolvent parametrix on the Sobolev scale.* Let {lean}`D` be a real differential
+operator of order at most $`2` on {lean}`M` whose geometric principal symbol is negative definite,
+$`P` its complexification, $`\varphi_i` cutoffs in charts $`e_i` whose readings on {lean}`M` add up
+to $`1`, $`\psi_i`, $`\theta_i` cutoffs as in
+{name}`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`, and read
+the Sobolev spaces $`H^r(M)` through the $`\varphi_i`. On every open set $`\Lambda` of spectral
+parameters in a half plane $`\operatorname{Re} z \le r_0` as there, and for every $`N \ge 1`, let
+$`Q_i(z)` be the symbols $`\psi_i B_{N,i}(z)` of the local Seeley parametrices and
+$`G(z) : H^r(M) \to H^{r + 2}(M)` their chart quantization through the $`\varphi_i` and $`\theta_i`
+({name}`TauCeti.chartSobolevQuantization`). Then there are symbols $`T_i(z)` of order $`-N` with
+compact spatial support such that, with $`V(z) : H^r(M) \to H^{r + N}(M)` their chart quantization
+through the $`\psi_i` and $`\theta_i`, for every real $`r`:
 
-* `(P - z) G(z) = 1 + V(z)` for `z ∈ Λ`, where `P : H^{r + 2}(M) → H^r(M)` is the extension of `P`;
-* the operators `V(z)` are bounded uniformly in `z ∈ Λ`;
-* `G(z)`, as an operator `H^r(M) → H^{r + 1}(M)`, depends continuously on `z ∈ Λ`. -/
+* $`(P - z) G(z) = 1 + V(z)` for $`z \in \Lambda`, where $`P : H^{r + 2}(M) \to H^r(M)` is the
+  extension of $`P`;
+* the operators $`V(z)` are bounded uniformly in $`z \in \Lambda`;
+* $`G(z)`, as an operator $`H^r(M) \to H^{r + 1}(M)`, depends continuously on $`z \in \Lambda`. -/
 theorem exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -261,20 +269,21 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [Measu
   (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
 
 open ParameterSymbol in
-/-- **Negative powers from Seeley's resolvent parametrix.** Let `D`, `P`, the charts and the
+/-- *Negative powers from Seeley's resolvent parametrix.* Let {lean}`D`, $`P`, the charts and the
 cutoffs be as in
-`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`, let `μ` be a
-finite measure on the compact manifold `M` with a smooth positive density, and suppose that the
-realization `A` of `P` in `L²(M, μ)` with domain `H²(M)` is self-adjoint, strictly positive and has
-compact resolvent, and let `0 < σ < 1`. Then on an open set `Λ` of spectral parameters containing
-the closed negative real axis the local Seeley parametrices are defined, and for all `s ≥ 0` and
-`N > 2 s`, with `G(z) : H⁰(M) → H²(M)` the chart quantization of the symbols `Qᵢ(z)` of their first
-`N` terms, read in `L²(M, μ)`, there is a bounded operator `S : L²(M, μ) → H^{2 s}(M)` with
+{name}`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`, let
+{lean}`μ` be a finite measure on the compact manifold {lean}`M` with a smooth positive density, and
+suppose that the realization $`A` of $`P` in $`L^2(M, \mu)` with domain $`H^2(M)` is self-adjoint,
+strictly positive and has compact resolvent, and let $`0 < \sigma < 1`. Then on an open set
+$`\Lambda` of spectral parameters containing the closed negative real axis the local Seeley
+parametrices are defined, and for all $`s \ge 0` and $`N > 2 s`, with $`G(z) : H^0(M) \to H^2(M)`
+the chart quantization of the symbols $`Q_i(z)` of their first $`N` terms, read in $`L^2(M, \mu)`,
+there is a bounded operator $`S : L^2(M, \mu) \to H^{2 s}(M)` with
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt - S`.
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt - S`.
 
-The local operators of Laplace type whose parametrices are used, and the set `Λ`, are the same for
-all `s` and `N`. -/
+The local operators of Laplace type whose parametrices are used, and the set $`\Lambda`, are the
+same for all $`s` and $`N`. -/
 theorem exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)
@@ -353,17 +362,18 @@ variable {Λ : Opens ℂ} (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) {m �
 
 variable (θ ψ) in
 include hφ hBK in
-/-- **Balakrishnan's formula for chart quantizations on `L²`.** Let `Bᵢ` be parameter-dependent
-symbols of order `m` on a set `Λ` of spectral parameters containing the closed negative real axis,
-vanishing at the positions outside compact sets `Kᵢ`, and let `σ < 1` with `m - 2 σ + 2 < 0`. Read
-in `L²(M, μ)`, the chart quantization of their Balakrishnan integrals `B_σ(Bᵢ)`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`), symbols of order `m - 2 σ + 2`, is the
-Balakrishnan integral of the chart quantizations `G(-t)` of the symbols `Bᵢ(-t)`:
+/-- *Balakrishnan's formula for chart quantizations on $`L^2`.* Let $`B_i` be parameter-dependent
+symbols of order {lean}`m` on a set {lean}`Λ` of spectral parameters containing the closed negative
+real axis, vanishing at the positions outside compact sets $`K_i`, and let $`\sigma < 1` with
+$`m - 2 \sigma + 2 < 0`. Read in $`L^2(M, \mu)`, the chart quantization of their Balakrishnan
+integrals $`B_{\sigma}(B_i)` ({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), symbols of
+order $`m - 2 \sigma + 2`, is the Balakrishnan integral of the chart quantizations $`G(-t)` of the
+symbols $`B_i(-t)`:
 
-`Op_χ(B_σ(B)) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt`,
+$`\operatorname{Op}_{\chi}(B_{\sigma}(B)) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt`,
 
-a Bochner integral of bounded operators on `L²(M, μ)`. This is the chart form of
-`TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`. -/
+a Bochner integral of bounded operators on $`L^2(M, \mu)`. This is the chart form of
+{name}`TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`. -/
 theorem chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral :
     chartSobolevToLp μ he φ hμ hφ (by linarith : (0 : ℝ) ≤ 0 - (m - 2 * σ + 2)) ∘L
         chartSobolevQuantization he φ θ ψ (fun i ↦ (B i).balakrishnanIntegral hΛ hσ hm)
@@ -413,22 +423,25 @@ theorem chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral :
     (fun i ↦ (B i).quantizeSobolev_balakrishnanIntegral hΛ hσ hm hm' hm'0 (K i) (hBK i) 0) _ _
 
 open ParameterSymbol in
-/-- **The negative powers are chart quantizations of Seeley's symbol.** Let `D`, `P`, the charts,
-the cutoffs and the realization `A` of `P` in `L²(M, μ)` be as in
-`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`, so
-that `A` is self-adjoint, strictly positive and has compact resolvent, and let `0 < σ < 1`. On an
-open set `Λ` of spectral parameters containing the closed negative real axis, chosen independently
-of `s` and `N`, let `s ≥ 0` and `N > 2 s`, and let `Bᵢ` be the parameter-dependent symbols
-`ψᵢ Bₙ,ᵢ` of the first `N` terms of the local Seeley parametrices.
-Their Balakrishnan integrals `B_σ(Bᵢ) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) Bᵢ(-t) dt`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`), Seeley's symbols of `A^{-σ}` in the charts, are
-symbols of order `-2 σ`, and there is a bounded operator `S : L²(M, μ) → H^{2 s}(M)` with
+/-- *The negative powers are chart quantizations of Seeley's symbol.* Let {lean}`D`, $`P`, the
+charts, the cutoffs and the realization $`A` of $`P` in $`L^2(M, \mu)` be as in
+{name}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`, so
+that $`A` is self-adjoint, strictly positive and has compact resolvent, and let $`0 < \sigma < 1`.
+On an open set $`\Lambda` of spectral parameters containing the closed negative real axis, chosen
+independently of $`s` and $`N`, let $`s \ge 0` and $`N > 2 s`, and let $`B_i` be the
+parameter-dependent symbols $`\psi_i B_{N,i}` of the first $`N` terms of the local Seeley
+parametrices. Their Balakrishnan integrals
+$`B_{\sigma}(B_i) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B_i(-t) \, dt`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), Seeley's symbols of $`A^{-\sigma}` in the
+charts, are symbols of order $`-2 \sigma`, and there is a bounded operator
+$`S : L^2(M, \mu) \to H^{2 s}(M)` with
 
-`A^{-σ} = Op_χ(B_σ(B)) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(B_{\sigma}(B)) - S`,
 
-where `Op_χ(B_σ(B)) : H⁰(M) → H^{2 σ}(M)` is the chart quantization of these symbols, read in
-`L²(M, μ)`. So `A^{-σ}` is the chart quantization of Seeley's symbol up to an operator gaining
-`2 s` orders, for any `s` once the parametrices have `N > 2 s` terms. -/
+where $`\operatorname{Op}_{\chi}(B_{\sigma}(B)) : H^0(M) \to H^{2 \sigma}(M)` is the chart
+quantization of these symbols, read in $`L^2(M, \mu)`. So $`A^{-\sigma}` is the chart quantization
+of Seeley's symbol up to an operator gaining $`2 s` orders, for any $`s` once the parametrices have
+$`N > 2 s` terms. -/
 theorem exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub
     (hD : ∀ (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ), ξ ≠ 0 →
       smoothPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) BoundarylessManifold.isInteriorPoint D ξ < 0)

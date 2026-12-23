@@ -10,59 +10,65 @@ public import TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier
 public import TauCeti.Analysis.Pseudodifferential.Sobolev
 public import TauCeti.Analysis.Pseudodifferential.UniformSobolev
 public import TauCeti.Analysis.Sobolev.BesselPotential.ComplexOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of a Bessel potential with a multiplication operator
 
-Let `f : ℝⁿ → (V →L[ℂ] W)` be a smooth compactly supported function with values in the bounded
-operators between two complex Hilbert spaces, for instance a matrix of test functions, and let
-`M_f u = f u` be multiplication by `f`. Write `J^s` for Mathlib's Bessel potential, the Fourier
-multiplier with symbol `⟨ζ⟩ ^ s = (1 + ‖ζ‖²) ^ (s / 2)`, so that `‖u‖_{H^s} = ‖J^s u‖_{L²}`.
+Let $`f`, a function from $`\mathbb{R}^n` to the continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W`, be a smooth compactly supported function with values in the bounded operators between two
+complex Hilbert spaces, for instance a matrix of test functions, and let $`M_f u = f u` be
+multiplication by $`f`. Write $`J^s` for Mathlib's Bessel potential, the Fourier multiplier with
+symbol $`\langle\zeta\rangle^s = (1 + \|\zeta\|^2)^{s / 2}`, so that
+$`\|u\|_{H^s} = \|J^s u\|_{L^2}`.
 
-The commutator `[J^s, M_f] = J^s M_f - M_f J^s` has order `s - 1`, one less than either product:
-it is the quantization of the remainder of order `s - 1` in the composition expansion of the
-Bessel weight `⟨ξ / 2π⟩ ^ s # f`
-(`TauCeti.Symbol.besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`).
-Indeed, `J^s M_f` is the quantization of `⟨ξ / 2π⟩ ^ s # f`, whose leading term is the pointwise
-product `⟨ξ / 2π⟩ ^ s f(x)`, and composing with the frequency multiplier `J^s` on the right is
-exact, so `M_f J^s` is the quantization of exactly that product. The remainder is a symbol whose
-estimates hold uniformly in the position, so the commutator extends to a bounded operator
-`H^r → H^{r - s + 1}` for every real `r`, in particular `H^{s - 1} → L²`
-(`TauCeti.Symbol.hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`).
+The commutator $`[J^s, M_f] = J^s M_f - M_f J^s` has order $`s - 1`, one less than either product:
+it is the quantization of the remainder of order $`s - 1` in the composition expansion of the Bessel
+weight $`\langle\xi / 2\pi\rangle^s \# f`
+({forward}`TauCeti.Symbol.besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`). Indeed,
+$`J^s M_f` is the quantization of $`\langle\xi / 2\pi\rangle^s \# f`, whose leading term is the
+pointwise product $`\langle\xi / 2\pi\rangle^s f(x)`, and composing with the frequency multiplier
+$`J^s` on the right is exact, so $`M_f J^s` is the quantization of exactly that product. The
+remainder is a symbol whose estimates hold uniformly in the position, so the commutator extends to a
+bounded operator $`H^r \to H^{r - s + 1}` for every real $`r`, in particular $`H^{s - 1} \to L^2`
+({forward}`TauCeti.Symbol.hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`).
 
-Writing `J^s (f u) = f J^s u + [J^s, M_f] u` and bounding `‖f J^s u‖_{L²}` pointwise gives the
-**multiplier estimate with leading constant one**
+Writing $`J^s (f u) = f J^s u + [J^s, M_f] u` and bounding $`\|f J^s u\|_{L^2}` pointwise gives the
+*multiplier estimate with leading constant one*
 
-`‖f u‖_{H^s} ≤ (sup_x ‖f(x)‖) ‖u‖_{H^s} + C ‖u‖_{H^{s - 1}}`,
+$`\|f u\|_{H^s} \le (\sup_x \|f(x)\|) \|u\|_{H^s} + C \|u\|_{H^{s - 1}}`,
 
-where `sup_x ‖f(x)‖` is the supremum of the operator norms of the values of `f` and `C` depends on
-`f` and `s` only (`TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_le`). Only the lower-order
-term carries a constant depending on the derivatives of `f`. This is what makes a small principal
-coefficient small in `H^s`: in the interior estimates for elliptic operators, a coefficient which is
-small on a small chart contributes a small multiple of the top-order norm, which is absorbed, plus a
-lower-order term. The estimate holds for every real `s`, including negative orders, where `u` is a
-genuine tempered distribution and `f u` is given by the quantization `Op(f)` of the symbol
-`f(x)` of order `0` (`TauCeti.Symbol.quantizeSobolev`); for scalar Schwartz multipliers that is the
-multiplication `BesselPotentialSpace.smulLeftCLM`
-(`TauCeti.Symbol.toDistr_quantizeSobolev_ofSpatial_smul_id`).
+where $`\sup_x \|f(x)\|` is the supremum of the operator norms of the values of $`f` and $`C`
+depends on $`f` and $`s` only ({forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_le`).
+Only the lower-order term carries a constant depending on the derivatives of $`f`. This is what
+makes a small principal coefficient small in $`H^s`: in the interior estimates for elliptic
+operators, a coefficient which is small on a small chart contributes a small multiple of the
+top-order norm, which is absorbed, plus a lower-order term. The estimate holds for every real $`s`,
+including negative orders, where $`u` is a genuine tempered distribution and $`f u` is given by the
+quantization $`\operatorname{Op}(f)` of the symbol $`f(x)` of order $`0`
+({name}`TauCeti.Symbol.quantizeSobolev`); for scalar Schwartz multipliers that is the multiplication
+{name}`BesselPotentialSpace.smulLeftCLM`
+({name}`TauCeti.Symbol.toDistr_quantizeSobolev_ofSpatial_smul_id`).
 
 ## Main results
 
-* `TauCeti.Symbol.besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`: the commutator
-  `J^s M_f - M_f J^s` on Schwartz functions is the quantization of the remainder symbol
-  `TauCeti.Symbol.sharpRemainder` of order `s - 1`.
-* `TauCeti.Symbol.hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`:
-  the commutator extends to a bounded operator `H^r → H^{r - s + 1}` for every real `r`.
-* `TauCeti.Symbol.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_ofSpatial_le`: the
-  multiplier estimate on Schwartz functions.
-* `TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_le`: the multiplier estimate on all of
-  `H^s`.
+* {forward}`TauCeti.Symbol.besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`: the commutator
+  $`J^s M_f - M_f J^s` on Schwartz functions is the quantization of the remainder symbol
+  {name}`TauCeti.Symbol.sharpRemainder` of order $`s - 1`.
+* {forward}`TauCeti.Symbol.hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub`:
+  the commutator extends to a bounded operator $`H^r \to H^{r - s + 1}` for every real $`r`.
+* {forward}`TauCeti.Symbol.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_ofSpatial_le`:
+  the multiplier estimate on Schwartz functions.
+* {forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_le`: the multiplier estimate on all
+  of $`H^s`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8 (the
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8 (the
   composition of pseudodifferential operators and its asymptotic expansion).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.5)–(2.7)
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.5)–(2.7)
   (the composition expansion).
 -/
 
@@ -87,10 +93,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f)
 
-/-- **The commutator of the Bessel potential with a multiplication operator.** For a smooth
-compactly supported `f`, the commutator `J^s M_f - M_f J^s` of Mathlib's Bessel potential `J^s`
-with multiplication by `f` is, on Schwartz functions, the quantization of the remainder symbol of
-order `s - 1` of the composition `⟨ξ / 2π⟩ ^ s # f`. -/
+/-- *The commutator of the Bessel potential with a multiplication operator.* For a smooth compactly
+supported {lean}`f`, the commutator $`J^s M_f - M_f J^s` of Mathlib's Bessel potential $`J^s` with
+multiplication by {lean}`f` is, on Schwartz functions, the quantization of the remainder symbol of
+order $`s - 1` of the composition $`\langle\xi / 2\pi\rangle^s \# f`. -/
 theorem besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub
     (h : (ofSpatial f hf).HasCompactSpatialSupport) (s : ℝ) :
     SchwartzMap.besselPotentialCLM (E := CoordinateSpace n) (F := W) (s : ℂ) ∘L
@@ -128,10 +134,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f)
 
-/-- **The commutator of the Bessel potential with a multiplication operator has order `s - 1`.**
-For a smooth compactly supported `f`, the commutator `J^s M_f - M_f J^s` extends to a bounded
-operator `H^r → H^{r - s + 1}` for every real `r`; for `r = s - 1` this is a bounded operator
-`H^{s - 1} → L²`. -/
+/-- *The commutator of the Bessel potential with a multiplication operator has order $`s - 1`.* For
+a smooth compactly supported {lean}`f`, the commutator $`J^s M_f - M_f J^s` extends to a bounded
+operator $`H^r \to H^{r - s + 1}` for every real {lean}`r`; for $`r = s - 1` this is a bounded
+operator $`H^{s - 1} \to L^2`. -/
 theorem hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial_sub
     (h : (ofSpatial f hf).HasCompactSpatialSupport) (s r : ℝ) :
     SchwartzMap.HasSobolevExtension
@@ -148,10 +154,10 @@ theorem hasSobolevExtension_besselPotentialCLM_comp_quantizeUniformCLM_ofSpatial
 
 /-! ### The multiplier estimate -/
 
-/-- **The multiplier estimate on Schwartz functions.** For a smooth compactly supported `f` and
-every real `s` there is a constant `C` such that every Schwartz function `u` satisfies
-`‖f u‖_{H^s} ≤ (sup_x ‖f(x)‖) ‖u‖_{H^s} + C ‖u‖_{H^{s - 1}}`: the leading coefficient is the
-supremum of `‖f‖`, and the derivatives of `f` only enter the lower-order term. -/
+/-- *The multiplier estimate on Schwartz functions.* For a smooth compactly supported {lean}`f` and
+every real {lean}`s` there is a constant $`C` such that every Schwartz function $`u` satisfies
+$`\|f u\|_{H^s} \le (\sup_x \|f(x)\|) \|u\|_{H^s} + C \|u\|_{H^{s - 1}}`: the leading coefficient is
+the supremum of $`\|f\|`, and the derivatives of {lean}`f` only enter the lower-order term. -/
 theorem exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_ofSpatial_le
     (h : (ofSpatial f hf).HasCompactSpatialSupport) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
@@ -186,14 +192,15 @@ theorem exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_ofSpatial_le
             zero_add]
         · exact hC u
 
-/-- **The multiplier estimate.** For a smooth compactly supported `f : ℝⁿ → (V →L[ℂ] W)` and every
-real `s` there is a constant `C` such that multiplication by `f`, the operator
-`Op(f) : H^s → H^s` (`TauCeti.Symbol.quantizeSobolev`), satisfies
+/-- *The multiplier estimate.* For a smooth compactly supported $`f`, a function from
+$`\mathbb{R}^n` to the continuous $`\mathbb{C}`-linear maps from $`V` to $`W`, and every real
+{lean}`s` there is a constant $`C` such that multiplication by {lean}`f`, the operator
+$`\operatorname{Op}(f) : H^s \to H^s` ({name}`TauCeti.Symbol.quantizeSobolev`), satisfies
 
-`‖f u‖_{H^s} ≤ (sup_x ‖f(x)‖) ‖u‖_{H^s} + C ‖u‖_{H^{s - 1}}`
+$`\|f u\|_{H^s} \le (\sup_x \|f(x)\|) \|u\|_{H^s} + C \|u\|_{H^{s - 1}}`
 
-for every `u ∈ H^s`. The leading coefficient is the supremum of the operator norms of the values of
-`f`; the constant `C` of the lower-order term depends on `f` and `s`. -/
+for every $`u \in H^s`. The leading coefficient is the supremum of the operator norms of the values
+of {lean}`f`; the constant $`C` of the lower-order term depends on {lean}`f` and {lean}`s`. -/
 theorem exists_norm_quantizeSobolev_ofSpatial_le (h : (ofSpatial f hf).HasCompactSpatialSupport)
     (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : H^{s}(CoordinateSpace n, V),

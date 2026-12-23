@@ -10,83 +10,92 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Splitting
 public import TauCeti.Analysis.Pseudodifferential.Manifold.ChartQuantization
 public import TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Smoothing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patched quantization on a manifold
 
 Locally finite sums of chart quantizations are how pseudodifferential operators on a manifold are
 built from local symbols (Hörmander III, §18.1; Melrose, §5.3): with a locally finite atlas, a
-partition of unity `φᵢ` and cutoffs `ψᵢ` equal to `1` near the supports of the `φᵢ`, the operator
-`∑ᵢ φᵢ Op(aᵢ) ψᵢ` is the patched quantization of the local symbols `aᵢ`. Each summand is a
-classical pseudodifferential operator
-(`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`), and a
+partition of unity $`\varphi_i` and cutoffs $`\psi_i` equal to $`1` near the supports of the
+$`\varphi_i`, the operator $`\sum_i \varphi_i \operatorname{Op}(a_i) \psi_i` is the patched
+quantization of the local symbols $`a_i`. Each summand is a classical pseudodifferential operator
+({name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`), and a
 locally finite sum of such operators is one too
-(`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`); this file shows that the
-patched quantization is one.
+({name}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators`); this file shows that
+the patched quantization is one.
 
-Conversely, on a compact manifold of positive dimension every classical pseudodifferential
-operator is a finite sum of chart quantizations, exactly and not only modulo an operator of order
-`-∞` as in `TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`.
-Every operator splits as `P = ∑ᵢ φᵢ P ψᵢ` for finitely many pairs of cutoffs `φᵢ`, `ψᵢ`, each pair
-in one chart of the maximal atlas (`TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`). In
-that chart `φᵢ P ψᵢ` is the chart quantization of the symbol of a chart compression of `P`
-(`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`). So the classical
-pseudodifferential operators of order `m` on a compact manifold are the span of the chart
-quantizations of classical symbols of order `m`, and a property of operators that is preserved
-by finite sums holds for all of them once it holds for chart quantizations. This fails in
-dimension `0` as soon as `M` has two points, since a chart then sees a single point. On any
-manifold of positive dimension, compact or not, the same argument shows that a piece `ρ P τ` of a
-classical pseudodifferential operator, localized by cutoffs `ρ` and `τ` in two charts, is a finite
-sum of chart quantizations
-(`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`).
+Conversely, on a compact manifold of positive dimension every classical pseudodifferential operator
+is a finite sum of chart quantizations, exactly and not only modulo an operator of order $`-\infty`
+as in {forward}`TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`.
+Every operator splits as $`P = \sum_i \varphi_i P \psi_i` for finitely many pairs of cutoffs
+$`\varphi_i`, $`\psi_i`, each pair in one chart of the maximal atlas
+({name}`TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`). In that chart
+$`\varphi_i P \psi_i` is the chart quantization of the symbol of a chart compression of $`P`
+({name}`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`). So the classical
+pseudodifferential operators of order $`m` on a compact manifold are the span of the chart
+quantizations of classical symbols of order $`m`, and a property of operators that is preserved by
+finite sums holds for all of them once it holds for chart quantizations. This fails in dimension
+$`0` as soon as $`M` has two points, since a chart then sees a single point. On any manifold of
+positive dimension, compact or not, the same argument shows that a piece $`\rho P \tau` of a
+classical pseudodifferential operator, localized by cutoffs $`\rho` and $`\tau` in two charts, is a
+finite sum of chart quantizations
+({forward}`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`).
 
-On any manifold, a classical pseudodifferential operator `P` is the patched quantization of its
-chart symbols modulo an operator of order `-∞`
-(`TauCeti.sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`): for a locally finite
-partition of unity `ρᵢ` in charts and cutoffs `χᵢ` equal to `1` near the supports of the `ρᵢ`, the
-difference `P - ∑ᵢ ρᵢ P χᵢ` is the locally finite sum of the operators `ρᵢ P (1 - χᵢ)`, which have
-order `-∞` by pseudolocality. That sum is properly supported, being the difference of two properly
-supported operators, so it has order `-∞`
-(`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlySupported`). On a
-σ-compact manifold, compact or not, such charts and cutoffs exist, chosen once for all operators
-(`TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`). Constructions
-with symbols, such as asymptotic sums, are thereby carried out chart by chart on a noncompact
-manifold, using that the patched quantization is additive in the symbols
-(`TauCeti.patchedQuantization_eq_add`).
+On any manifold, a classical pseudodifferential operator $`P` is the patched quantization of its
+chart symbols modulo an operator of order $`-\infty`
+({forward}`TauCeti.sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`): for a locally
+finite partition of unity $`\rho_i` in charts and cutoffs $`\chi_i` equal to $`1` near the supports
+of the $`\rho_i`, the difference $`P - \sum_i \rho_i P \chi_i` is the locally finite sum of the
+operators $`\rho_i P (1 - \chi_i)`, which have order $`-\infty` by pseudolocality. That sum is
+properly supported, being the difference of two properly supported operators, so it has order
+$`-\infty`
+({name}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators_of_isProperlySupported`).
+On a σ-compact manifold, compact or not, such charts and cutoffs exist, chosen once for all
+operators
+({forward}`TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`).
+Constructions with symbols, such as asymptotic sums, are thereby carried out chart by chart on a
+noncompact manifold, using that the patched quantization is additive in the symbols
+({forward}`TauCeti.patchedQuantization_eq_add`).
 
 ## Main results
 
-* `TauCeti.patchedQuantization`: the **patched quantization** `∑ᵢ φᵢ Op(aᵢ) ψᵢ` of classical
-  symbols `aᵢ` in charts `eᵢ`, for cutoffs whose supports form a locally finite family on `M`.
-* `TauCeti.patchedQuantization_mem_classicalPseudodifferentialOperators`: the patched quantization
-  of classical symbols of order `m` is a classical pseudodifferential operator of order `m`.
-* `TauCeti.classicalPrincipalSymbol_patchedQuantization`: its principal symbol is the locally
-  finite sum of the principal symbols of the chart quantizations, which
-  `OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization` computes.
-* `TauCeti.patchedQuantization_congr`, `TauCeti.patchedQuantization_eq_add`: the patched
-  quantization only depends on the full symbols, additively, also across orders.
-* `TauCeti.sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`: a classical
+* {forward}`TauCeti.patchedQuantization`: the *patched quantization*
+  $`\sum_i \varphi_i \operatorname{Op}(a_i) \psi_i` of classical symbols $`a_i` in charts $`e_i`,
+  for cutoffs whose supports form a locally finite family on $`M`.
+* {forward}`TauCeti.patchedQuantization_mem_classicalPseudodifferentialOperators`: the patched
+  quantization of classical symbols of order $`m` is a classical pseudodifferential operator of
+  order $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_patchedQuantization`: its principal symbol is the
+  locally finite sum of the principal symbols of the chart quantizations, which
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.SymbolQuantization")}`OpenPartialHomeomorph.classicalPrincipalSymbol_chartQuantization`
+  computes.
+* {forward}`TauCeti.patchedQuantization_congr`, {forward}`TauCeti.patchedQuantization_eq_add`: the
+  patched quantization only depends on the full symbols, additively, also across orders.
+* {forward}`TauCeti.sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`: a classical
   pseudodifferential operator differs from the patched quantization of its chart symbols, for a
-  locally finite partition of unity in charts, by an operator of order `-∞`.
-* `TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`: on a
-  σ-compact manifold, every classical pseudodifferential operator of order `m` is a patched
-  quantization of classical symbols of order `m` modulo an operator of order `-∞`, for charts and
-  cutoffs that do not depend on the operator.
-* `TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`: on a manifold of positive
-  dimension, a classical pseudodifferential operator localized by cutoffs in two charts is a finite
-  sum of chart quantizations of classical symbols of the same order.
-* `TauCeti.exists_eq_sum_chartQuantization`: on a compact manifold of positive dimension, every
-  classical pseudodifferential operator of order `m` is a finite sum of chart quantizations of
-  classical symbols of order `m`.
-* `TauCeti.classicalPseudodifferentialOperators_eq_span_chartQuantization`: there, the classical
-  pseudodifferential operators of order `m` are the span of the chart quantizations.
+  locally finite partition of unity in charts, by an operator of order $`-\infty`.
+* {forward}`TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`: on a
+  σ-compact manifold, every classical pseudodifferential operator of order $`m` is a patched
+  quantization of classical symbols of order $`m` modulo an operator of order $`-\infty`, for charts
+  and cutoffs that do not depend on the operator.
+* {forward}`TauCeti.exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization`: on a manifold of
+  positive dimension, a classical pseudodifferential operator localized by cutoffs in two charts is
+  a finite sum of chart quantizations of classical symbols of the same order.
+* {forward}`TauCeti.exists_eq_sum_chartQuantization`: on a compact manifold of positive dimension,
+  every classical pseudodifferential operator of order $`m` is a finite sum of chart quantizations
+  of classical symbols of order $`m`.
+* {forward}`TauCeti.classicalPseudodifferentialOperators_eq_span_chartQuantization`: there, the
+  classical pseudodifferential operators of order $`m` are the span of the chart quantizations.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -109,10 +118,13 @@ variable {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
   (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (φ ψ : (i : ι) → 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) (a : ι → ClassicalSymbol n ℂ ℂ m)
 
-/-- The **patched quantization** `f ↦ ∑ᵢ (φᵢ · Op(aᵢ) (ψᵢ · (f ∘ eᵢ⁻¹))) ∘ eᵢ` of classical symbols
-`aᵢ` in charts `eᵢ` of the maximal atlas, with cutoffs `φᵢ`, `ψᵢ` with compact supports in the
-chart targets whose chart preimages `eᵢ⁻¹(supp φᵢ ∪ supp ψᵢ)` form a locally finite family: the
-locally finite sum of the chart quantizations (`OpenPartialHomeomorph.chartQuantization`). -/
+/-- The *patched quantization*
+$`f \mapsto \sum_i (\varphi_i \cdot \operatorname{Op}(a_i)(\psi_i \cdot (f \circ e_i^{-1}))) \circ e_i`
+of classical symbols $`a_i` in charts $`e_i` of the maximal atlas, with cutoffs $`\varphi_i`,
+$`\psi_i` with compact supports in the chart targets whose chart preimages
+$`e_i^{-1}(\operatorname{supp}(\varphi_i) \cup \operatorname{supp}(\psi_i))` form a locally finite
+family: the locally finite sum of the chart quantizations
+({name}`OpenPartialHomeomorph.chartQuantization`). -/
 def patchedQuantization
     (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i))) :
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -132,11 +144,13 @@ theorem patchedQuantization_apply
       ∑ᶠ i, (e i).chartQuantization (he i) (φ i) (ψ i) (a i) f x :=
   ContMDiffMap.locallyFiniteSum_apply f x
 
-/-- **Patched quantization.** For charts `eᵢ` of the maximal atlas, classical symbols `aᵢ` of order
-`m` and cutoffs `φᵢ`, `ψᵢ` with compact supports in the chart targets, such that the chart preimages
-`eᵢ⁻¹(supp φᵢ ∪ supp ψᵢ)` form a locally finite family, the patched quantization
-`f ↦ ∑ᵢ (φᵢ · Op(aᵢ) (ψᵢ · (f ∘ eᵢ⁻¹))) ∘ eᵢ` is a classical pseudodifferential operator of order
-`m` on `M`. -/
+/-- *Patched quantization.* For charts $`e_i` of the maximal atlas, classical symbols $`a_i` of
+order {lean}`m` and cutoffs $`\varphi_i`, $`\psi_i` with compact supports in the chart targets, such
+that the chart preimages
+$`e_i^{-1}(\operatorname{supp}(\varphi_i) \cup \operatorname{supp}(\psi_i))` form a locally finite
+family, the patched quantization
+$`f \mapsto \sum_i (\varphi_i \cdot \operatorname{Op}(a_i)(\psi_i \cdot (f \circ e_i^{-1}))) \circ e_i`
+is a classical pseudodifferential operator of order {lean}`m` on {lean}`M`. -/
 theorem patchedQuantization_mem_classicalPseudodifferentialOperators
     (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i))) :
     patchedQuantization he φ ψ a hS ∈ classicalPseudodifferentialOperators m :=
@@ -150,8 +164,8 @@ theorem patchedQuantization_mem_classicalPseudodifferentialOperators
     fun i _ hf ↦ (e i).chartQuantization_eq_zero (he i) _ _ _ fun p hp ↦
       hf.self_of_nhdsSet p (image_mono subset_union_right hp)
 
-/-- **The principal symbol of a patched quantization** is the locally finite sum of the principal
-symbols of its chart quantizations `φᵢ Op(aᵢ) ψᵢ`. -/
+/-- *The principal symbol of a patched quantization* is the locally finite sum of the principal
+symbols of its chart quantizations $`\varphi_i \operatorname{Op}(a_i) \psi_i`. -/
 theorem classicalPrincipalSymbol_patchedQuantization [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i))) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -182,8 +196,9 @@ theorem patchedQuantization_congr {m' : ℝ} {b : ι → ClassicalSymbol n ℂ �
   simp only [patchedQuantization_apply, (e _).chartQuantization_congr (he _) _ _ (h _)]
 
 /-- The patched quantization is additive in the full symbols, also for classical symbols of
-different orders: if the full symbols of `aᵢ` are the sums of those of `bᵢ` and `cᵢ`, then
-`∑ᵢ Op_{eᵢ}(aᵢ) = ∑ᵢ Op_{eᵢ}(bᵢ) + ∑ᵢ Op_{eᵢ}(cᵢ)`. -/
+different orders: if the full symbols of $`a_i` are the sums of those of $`b_i` and $`c_i`, then
+$`\sum_i \operatorname{Op}_{e_i}(a_i) = \sum_i \operatorname{Op}_{e_i}(b_i) + \sum_i \operatorname{Op}_{e_i}(c_i)`.
+-/
 theorem patchedQuantization_eq_add {m₁ m₂ : ℝ} {b : ι → ClassicalSymbol n ℂ ℂ m₁}
     {c : ι → ClassicalSymbol n ℂ ℂ m₂}
     (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i)))
@@ -200,8 +215,8 @@ theorem patchedQuantization_eq_add {m₁ m₂ : ℝ} {b : ι → ClassicalSymbol
     ContMDiffMap.coe_add, Pi.add_apply]
 
 /-- The patched quantization is homogeneous in the full symbols, also for classical symbols of
-different orders: if the full symbols of `aᵢ` are `c` times those of `bᵢ`, then
-`∑ᵢ Op_{eᵢ}(aᵢ) = c • ∑ᵢ Op_{eᵢ}(bᵢ)`. -/
+different orders: if the full symbols of $`a_i` are {lean}`c` times those of $`b_i`, then
+$`\sum_i \operatorname{Op}_{e_i}(a_i) = c \cdot \sum_i \operatorname{Op}_{e_i}(b_i)`. -/
 theorem patchedQuantization_eq_smul {m₁ : ℝ} {b : ι → ClassicalSymbol n ℂ ℂ m₁} (c : ℂ)
     (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i)))
     (h : ∀ i, (a i).toSymbol.coefficient = c • (b i).toSymbol.coefficient) :
@@ -219,10 +234,11 @@ section FiniteSum
 variable {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- A finite sum `∑ᵢ φᵢ P ψᵢ` of pieces of a classical pseudodifferential operator `P` of order `m`,
-each localized by two cutoffs in one chart, is a finite sum of chart quantizations of classical
-symbols of order `m`: the piece `φᵢ P ψᵢ` is the chart quantization of the symbol of the
-compression of `P` by `φᵢ` and `ψᵢ`, localized by cutoffs equal to `1` on their supports. -/
+/-- A finite sum $`\sum_i \varphi_i P \psi_i` of pieces of a classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, each localized by two cutoffs in one chart, is a finite sum of chart
+quantizations of classical symbols of order {lean}`m`: the piece $`\varphi_i P \psi_i` is the chart
+quantization of the symbol of the compression of {lean}`P` by $`\varphi_i` and $`\psi_i`, localized
+by cutoffs equal to $`1` on their supports. -/
 private theorem exists_sum_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization
     (hP : P ∈ classicalPseudodifferentialOperators m) {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -247,12 +263,13 @@ private theorem exists_sum_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization
   exact Finset.sum_congr rfl fun i _ ↦ ((e i).chartQuantization_eq_mulLeft_comp_comp_mulLeft
     (he i) (ha i) (hφ₁ i) (hψ₁ i)).symm
 
-/-- **A localized classical pseudodifferential operator is a finite sum of chart quantizations.**
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold modelled on `ℝⁿ` with
-`n ≠ 0`, and let `ρ` and `τ` be cutoffs in charts `e` and `e'` of the maximal atlas. Then `ρ P τ`,
-with the cutoffs read on `M` through the charts, is exactly `∑ᵢ Op_{eᵢ}(aᵢ)` for finitely many
-charts `eᵢ` of the maximal atlas, cutoffs `φᵢ`, `ψᵢ` in their targets and classical symbols `aᵢ`
-of order `m`. No compactness of `M` is needed. -/
+/-- *A localized classical pseudodifferential operator is a finite sum of chart quantizations.* Let
+{lean}`P` be a classical pseudodifferential operator of order {lean}`m` on a manifold modelled on
+$`\mathbb{R}^n` with $`n \ne 0`, and let {lean}`ρ` and {lean}`τ` be cutoffs in charts {lean}`e` and
+{lean}`e'` of the maximal atlas. Then $`\rho P \tau`, with the cutoffs read on {lean}`M` through the
+charts, is exactly $`\sum_i \operatorname{Op}_{e_i}(a_i)` for finitely many charts $`e_i` of the
+maximal atlas, cutoffs $`\varphi_i`, $`\psi_i` in their targets and classical symbols $`a_i` of
+order {lean}`m`. No compactness of {lean}`M` is needed. -/
 theorem exists_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NeZero n]
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -283,11 +300,12 @@ variable [CompactSpace M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NeZer
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
   C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **On a compact manifold, a classical pseudodifferential operator is a finite sum of chart
-quantizations.** If `M` is compact and modelled on `ℝⁿ` with `n ≠ 0`, every classical
-pseudodifferential operator `P` of order `m` is exactly `∑ᵢ Op_{eᵢ}(aᵢ)` for finitely many charts
-`eᵢ` of the maximal atlas, cutoffs `φᵢ`, `ψᵢ` in their targets and classical symbols `aᵢ` of order
-`m`, with no remainder of order `-∞`. -/
+/-- *On a compact manifold, a classical pseudodifferential operator is a finite sum of chart
+quantizations.* If {lean}`M` is compact and modelled on $`\mathbb{R}^n` with $`n \ne 0`, every
+classical pseudodifferential operator {lean}`P` of order {lean}`m` is exactly
+$`\sum_i \operatorname{Op}_{e_i}(a_i)` for finitely many charts $`e_i` of the maximal atlas, cutoffs
+$`\varphi_i`, $`\psi_i` in their targets and classical symbols $`a_i` of order {lean}`m`, with no
+remainder of order $`-\infty`. -/
 theorem exists_eq_sum_chartQuantization (hP : P ∈ classicalPseudodifferentialOperators m) :
     ∃ (k : ℕ) (e : Fin k → OpenPartialHomeomorph M (CoordinateSpace n))
       (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -299,16 +317,16 @@ theorem exists_eq_sum_chartQuantization (hP : P ∈ classicalPseudodifferentialO
   exact exists_sum_mulLeft_comp_comp_mulLeft_eq_sum_chartQuantization hP he φ ψ
 
 variable (n M m) in
-/-- **The classical pseudodifferential operators on a compact manifold are spanned by chart
-quantizations.** If `M` is compact and modelled on `ℝⁿ` with `n ≠ 0`, the classical
-pseudodifferential operators of order `m` are the complex span of the chart quantizations
-`Op_e(a)` of classical symbols `a` of order `m`, over all charts `e` of the maximal atlas and all
-cutoffs in their targets.
+/-- *The classical pseudodifferential operators on a compact manifold are spanned by chart
+quantizations.* If {lean}`M` is compact and modelled on $`\mathbb{R}^n` with $`n \ne 0`, the
+classical pseudodifferential operators of order {lean}`m` are the complex span of the chart
+quantizations $`\operatorname{Op}_e(a)` of classical symbols $`a` of order {lean}`m`, over all
+charts $`e` of the maximal atlas and all cutoffs in their targets.
 
-In dimension `0` this fails as soon as `M` has two points: a chart then has a single point in its
-source, so chart quantizations only multiply each value of a function by a constant, while every
+In dimension $`0` this fails as soon as {lean}`M` has two points: a chart then has a single point in
+its source, so chart quantizations only multiply each value of a function by a constant, while every
 operator, such as the exchange of the two values, is a classical pseudodifferential operator
-(`TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`). -/
+({name}`TauCeti.mem_classicalPseudodifferentialOperators_of_dim_eq_zero`). -/
 theorem classicalPseudodifferentialOperators_eq_span_chartQuantization :
     classicalPseudodifferentialOperators (M := M) m = Submodule.span ℂ
       {Q | ∃ (e : OpenPartialHomeomorph M (CoordinateSpace n))
@@ -323,7 +341,7 @@ theorem classicalPseudodifferentialOperators_eq_span_chartQuantization :
 
 end Compact
 
-/-! ### Operators are patched quantizations modulo order `-∞` -/
+/-! ### Operators are patched quantizations modulo order $`-\infty` -/
 
 section ModuloSmoothing
 
@@ -331,16 +349,18 @@ variable {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ �
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
   {ρ χ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
 
-/-- **A classical pseudodifferential operator is a patched quantization modulo order `-∞`.** Let
-`P` be a classical pseudodifferential operator of order `m`. Let `ρᵢ` be cutoffs in charts `eᵢ`
-whose pullbacks add up to `1`, `χᵢ` cutoffs equal to `1` near the supports of the `ρᵢ`, and `aᵢ`
-the symbol of the chart compression of `P` by `ρᵢ` and `χᵢ`. If `φᵢ` and `ψᵢ` are cutoffs equal to
-`1` on the supports of `ρᵢ` and `χᵢ`, with locally finite chart preimages, then `P` and the patched
-quantization `∑ᵢ Op_{eᵢ}(aᵢ)` differ by an operator of order `-∞`. This is the locally finite
-counterpart of `TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`.
+/-- *A classical pseudodifferential operator is a patched quantization modulo order $`-\infty`.* Let
+{lean}`P` be a classical pseudodifferential operator of order {lean}`m`. Let $`\rho_i` be cutoffs in
+charts $`e_i` whose pullbacks add up to $`1`, $`\chi_i` cutoffs equal to $`1` near the supports of
+the $`\rho_i`, and $`a_i` the symbol of the chart compression of {lean}`P` by $`\rho_i` and
+$`\chi_i`. If $`\varphi_i` and $`\psi_i` are cutoffs equal to $`1` on the supports of $`\rho_i` and
+$`\chi_i`, with locally finite chart preimages, then {lean}`P` and the patched quantization
+$`\sum_i \operatorname{Op}_{e_i}(a_i)` differ by an operator of order $`-\infty`. This is the
+locally finite counterpart of
+{name}`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`.
 
-The difference is the locally finite sum of the operators `ρᵢ P (1 - χᵢ)`, which have order `-∞`
-by pseudolocality; it is properly supported as the difference of two properly supported
+The difference is the locally finite sum of the operators $`\rho_i P (1 - \chi_i)`, which have order
+$`-\infty` by pseudolocality; it is properly supported as the difference of two properly supported
 operators. -/
 theorem sub_patchedQuantization_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -390,12 +410,13 @@ theorem sub_patchedQuantization_mem_smoothingPseudodifferentialOperators
 
 end ModuloSmoothing
 
-/-- **On a σ-compact manifold, classical pseudodifferential operators are patched quantizations
-modulo order `-∞`.** There are points `cᵢ` and cutoffs `φᵢ`, `ψᵢ` in the preferred charts at the
-`cᵢ`, whose chart preimages form a locally finite family, such that every classical
-pseudodifferential operator `P` of any order `m` differs from the patched quantization
-`∑ᵢ Op_{eᵢ}(aᵢ)` of classical symbols `aᵢ` of order `m` (`TauCeti.patchedQuantization`) by an
-operator of order `-∞`. The charts and cutoffs do not depend on `P`. -/
+/-- *On a σ-compact manifold, classical pseudodifferential operators are patched quantizations
+modulo order $`-\infty`.* There are points $`c_i` and cutoffs $`\varphi_i`, $`\psi_i` in the
+preferred charts at the $`c_i`, whose chart preimages form a locally finite family, such that every
+classical pseudodifferential operator $`P` of any order $`m` differs from the patched quantization
+$`\sum_i \operatorname{Op}_{e_i}(a_i)` of classical symbols $`a_i` of order $`m`
+({name}`TauCeti.patchedQuantization`) by an operator of order $`-\infty`. The charts and cutoffs do
+not depend on $`P`. -/
 theorem exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators
     [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] :
     ∃ (ι : Type u) (c : ι → M)

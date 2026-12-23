@@ -9,80 +9,91 @@ public import TauCeti.Analysis.Pseudodifferential.Integral.Basic
 public import TauCeti.Analysis.Pseudodifferential.Sobolev
 public import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter integrals of symbols as Bochner integrals of Sobolev operators
 
-Let `a_y`, `y ∈ Y`, be a family of symbols of order `m` on `ℝⁿ` over a compact parameter space
-`Y` with a finite measure `μ`, whose spatial jets are jointly continuous in `y` and `(x, ξ)` and
-whose symbol estimates hold with constants independent of `y`. These are the hypotheses under
-which the coefficient integral `∫ a_y dμ(y)` is a symbol of order `m` (`TauCeti.Symbol.integral`);
-the Haar average of a symbol over a compact group is the main example
-(`TauCeti.Symbol.average`). If all `a_y` vanish at positions outside one compact set, their
-quantizations are bounded operators `Op(a_y) : H^s → H^{s - m}` for every real `s`
-(`TauCeti.Symbol.quantizeSobolev`). This file shows that the operator of the integral is the
-integral of the operators, as a Bochner integral in `H^{s - m}`:
+Let $`a_y`, $`y \in Y`, be a family of symbols of order $`m` on $`\mathbb{R}^n` over a compact
+parameter space $`Y` with a finite measure $`\mu`, whose spatial jets are jointly continuous in $`y`
+and $`(x, \xi)` and whose symbol estimates hold with constants independent of $`y`. These are the
+hypotheses under which the coefficient integral $`\int a_y \, d\mu(y)` is a symbol of order $`m`
+({name}`TauCeti.Symbol.integral`); the Haar average of a symbol over a compact group is the main
+example
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Averaging.Basic")}`TauCeti.Symbol.average`).
+If all $`a_y` vanish at positions outside one compact set, their quantizations are bounded operators
+$`\operatorname{Op}(a_y) : H^s \to H^{s - m}` for every real $`s`
+({name}`TauCeti.Symbol.quantizeSobolev`). This file shows that the operator of the integral is the
+integral of the operators, as a Bochner integral in $`H^{s - m}`:
 
-`Op(∫ a_y dμ(y)) u = ∫ Op(a_y) u dμ(y)` for every `u ∈ H^s`
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) u = \int \operatorname{Op}(a_y) u \, d\mu(y)`
+for every $`u \in H^s`
 
-(`TauCeti.Symbol.quantizeSobolev_integral_apply`). Consequently a bound `‖Op(a_y)‖ ≤ C` on the
-operator norms, uniform in `y`, gives `‖Op(∫ a_y dμ(y))‖ ≤ μ(Y) C`
-(`TauCeti.Symbol.norm_quantizeSobolev_integral_le`). Read in any larger order `m' > m`, the
-operators `Op(a_y) : H^s → H^{s - m'}` depend continuously on `y` in operator norm, and the identity
-holds as a Bochner integral of operators,
+({forward}`TauCeti.Symbol.quantizeSobolev_integral_apply`). Consequently a bound
+$`\|\operatorname{Op}(a_y)\| \le C` on the operator norms, uniform in $`y`, gives
+$`\left\|\operatorname{Op}\left(\int a_y \, d\mu(y)\right)\right\| \le \mu(Y) C`
+({forward}`TauCeti.Symbol.norm_quantizeSobolev_integral_le`). Read in any larger order $`m' > m`,
+the operators $`\operatorname{Op}(a_y) : H^s \to H^{s - m'}` depend continuously on $`y` in operator
+norm, and the identity holds as a Bochner integral of operators,
 
-`Op(∫ a_y dμ(y)) = ∫ Op(a_y) dμ(y)` in `H^s → H^{s - m'}`
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) = \int \operatorname{Op}(a_y) \, d\mu(y)` in
+$`H^s \to H^{s - m'}`
 
-(`TauCeti.Symbol.integrable_quantizeSobolev_inclusion`,
-`TauCeti.Symbol.quantizeSobolev_inclusion_integral`). The file
-`TauCeti/Analysis/Pseudodifferential/Averaging/Sobolev.lean` specializes these statements to Haar
-averages over a compact group.
+({forward}`TauCeti.Symbol.integrable_quantizeSobolev_inclusion`,
+{forward}`TauCeti.Symbol.quantizeSobolev_inclusion_integral`). The file
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Averaging.Sobolev` specializes these
+statements to Haar averages over a compact group.
 
 ## The integrand
 
-The integrand `y ↦ Op(a_y) u` is continuous into `H^{s - m}`
-(`TauCeti.Symbol.continuous_quantizeSobolev_apply_of_continuous_jets`), hence Bochner integrable
-over the compact space `Y`. This is not a consequence of continuity of `y ↦ a_y` in the symbol
-class of order `m`, which fails in general. For a smooth compactly supported `χ` and a smooth
-compactly supported `ψ` equal to `1` near `0`, the family `a_t(x, ξ) = χ(x) ψ(t ξ)`, `t ∈ [0, 1]`,
-has jointly continuous jets and estimates of order `0` uniform in `t`, but for `t > 0` the
-difference `a_t - a_0 = χ(x) (ψ(t ξ) - 1)` equals `-χ(x)` at large frequencies, so `t ↦ a_t` is
-not continuous at `0` in the symbols of order `0`. The proof uses two weaker facts.
+The integrand $`y \mapsto \operatorname{Op}(a_y) u` is continuous into $`H^{s - m}`
+({forward}`TauCeti.Symbol.continuous_quantizeSobolev_apply_of_continuous_jets`), hence Bochner
+integrable over the compact space $`Y`. This is not a consequence of continuity of $`y \mapsto a_y`
+in the symbol class of order $`m`, which fails in general. For a smooth compactly supported $`\chi`
+and a smooth compactly supported $`\psi` equal to $`1` near $`0`, the family
+$`a_t(x, \xi) = \chi(x) \psi(t \xi)`, $`t \in [0, 1]`, has jointly continuous jets and estimates of
+order $`0` uniform in $`t`, but for $`t > 0` the difference $`a_t - a_0 = \chi(x) (\psi(t \xi) - 1)`
+equals $`-\chi(x)` at large frequencies, so $`t \mapsto a_t` is not continuous at $`0` in the
+symbols of order $`0`. The proof uses two weaker facts.
 
-* **Continuity in larger orders.** Jointly continuous jets and uniform estimates of order `m`
-  make `y ↦ a_y` continuous into the symbols of every order `m' > m`
-  (`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`): on bounded frequencies the jets are
-  uniformly continuous on compact sets, and at large frequencies `⟨ξ⟩ ^ (m - m')` is small. So
-  `y ↦ Op(a_y) : H^{s + 1} → H^{s - m}`, read in order `m + 1`, is continuous in operator norm
-  (`TauCeti.Symbol.continuous_quantizeSobolev`).
-* **Uniform bounds.** The operator norms `‖Op(a_y)‖_{H^s → H^{s - m}}` are bounded uniformly in
-  `y`, since they are controlled by finitely many symbol seminorms
-  (`TauCeti.Symbol.exists_forall_norm_quantizeSobolev_le`). So the family is equicontinuous, and
-  the set of `u ∈ H^s` at which `y ↦ Op(a_y) u` is continuous is closed. It contains the dense
-  subspace of Schwartz functions, which lie in `H^{s + 1}`, hence it is all of `H^s`.
+* *Continuity in larger orders.* Jointly continuous jets and uniform estimates of order $`m` make
+  $`y \mapsto a_y` continuous into the symbols of every order $`m' > m`
+  ({name}`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`): on bounded frequencies the jets
+  are uniformly continuous on compact sets, and at large frequencies $`\langle\xi\rangle^{m - m'}`
+  is small. So $`y \mapsto \operatorname{Op}(a_y) : H^{s + 1} \to H^{s - m}`, read in order
+  $`m + 1`, is continuous in operator norm ({name}`TauCeti.Symbol.continuous_quantizeSobolev`).
+* *Uniform bounds.* The operator norms $`\|\operatorname{Op}(a_y)\|_{H^s \to H^{s - m}}` are bounded
+  uniformly in $`y`, since they are controlled by finitely many symbol seminorms
+  ({name}`TauCeti.Symbol.exists_forall_norm_quantizeSobolev_le`). So the family is equicontinuous,
+  and the set of $`u \in H^s` at which $`y \mapsto \operatorname{Op}(a_y) u` is continuous is
+  closed. It contains the dense subspace of Schwartz functions, which lie in $`H^{s + 1}`, hence it
+  is all of $`H^s`.
 
-The identity of the integrals then holds on Schwartz functions, where both sides are the
-tempered distributions `φ ↦ ∫∫ φ(x) Op(a_y) u (x) dμ(y) dx`, by
-`TauCeti.Symbol.quantizeSchwartzValue_integral` and Fubini's theorem; both sides are continuous
-in `u`, and Schwartz functions are dense in `H^s`.
+The identity of the integrals then holds on Schwartz functions, where both sides are the tempered
+distributions $`\varphi \mapsto \iint \varphi(x) \operatorname{Op}(a_y) u (x) \, d\mu(y) \, dx`, by
+{name}`TauCeti.Symbol.quantizeSchwartzValue_integral` and Fubini's theorem; both sides are
+continuous in $`u`, and Schwartz functions are dense in $`H^s`.
 
 ## Main results
 
-* `TauCeti.Symbol.continuous_quantizeSobolev_apply_of_continuous_jets`: continuity of the
+* {forward}`TauCeti.Symbol.continuous_quantizeSobolev_apply_of_continuous_jets`: continuity of the
   integrand.
-* `TauCeti.Symbol.quantizeSobolev_integral_apply`,
-  `TauCeti.Symbol.norm_quantizeSobolev_integral_le`: the operator of the integral is the Bochner
-  integral of the operators, with operator norm at most `μ(Y) sup_y ‖Op(a_y)‖`.
-* `TauCeti.Symbol.integrable_quantizeSobolev_inclusion`,
-  `TauCeti.Symbol.quantizeSobolev_inclusion_integral`: in every larger order `m' > m`, the
+* {forward}`TauCeti.Symbol.quantizeSobolev_integral_apply`,
+  {forward}`TauCeti.Symbol.norm_quantizeSobolev_integral_le`: the operator of the integral is the
+  Bochner integral of the operators, with operator norm at most
+  $`\mu(Y) \sup_y \|\operatorname{Op}(a_y)\|`.
+* {forward}`TauCeti.Symbol.integrable_quantizeSobolev_inclusion`,
+  {forward}`TauCeti.Symbol.quantizeSobolev_inclusion_integral`: in every larger order $`m' > m`, the
   operators are Bochner integrable in operator norm and the operator of the integral is their
   Bochner integral.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III, proof of Theorem 9.7,
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III, proof of Theorem 9.7,
   p. 214: compact-group averaging of operators.
 -/
 
@@ -120,9 +131,9 @@ private theorem bddAbove_seminorm (K : Compacts (CoordinateSpace n)) (α : List 
   exact ⟨C, forall_mem_range.2 fun y ↦ seminorm_le_bound K α [] (a y) hC0 (hC y)⟩
 
 include hjets hbound in
-/-- **Continuity of the integrand.** For a family of symbols of order `m` with jointly continuous
-jets, uniform estimates and a common compact spatial support, `y ↦ Op(a_y) u` is continuous into
-`H^{s - m}` for every `u ∈ H^s`. -/
+/-- *Continuity of the integrand.* For a family of symbols of order {lean}`m` with jointly
+continuous jets, uniform estimates and a common compact spatial support,
+$`y \mapsto \operatorname{Op}(a_y) u` is continuous into $`H^{s - m}` for every $`u \in H^s`. -/
 theorem continuous_quantizeSobolev_apply_of_continuous_jets (s : ℝ)
     (u : H^{s}(CoordinateSpace n, V)) :
     Continuous fun y ↦ (a y).quantizeSobolev
@@ -173,7 +184,7 @@ variable [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   (μ : Measure Y) [IsFiniteMeasure μ]
 
 include hjets hbound in
-/-- The integrand `y ↦ Op(a_y) u` is Bochner integrable in `H^{s - m}`. -/
+/-- The integrand $`y \mapsto \operatorname{Op}(a_y) u` is Bochner integrable in $`H^{s - m}`. -/
 theorem integrable_quantizeSobolev_apply (s : ℝ) (u : H^{s}(CoordinateSpace n, V)) :
     Integrable (fun y ↦ (a y).quantizeSobolev
       (hasCompactSpatialSupport_iff.2 ⟨K, K.isCompact, haK y⟩) s u) μ :=
@@ -181,8 +192,9 @@ theorem integrable_quantizeSobolev_apply (s : ℝ) (u : H^{s}(CoordinateSpace n,
     ).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 include hjets hbound haK in
-/-- On a Schwartz function `v`, the operator of the integral is the integral of the operators,
-tested against a Schwartz function `φ`: both are `∫∫ φ(x) Op(a_y) v (x) dμ(y) dx`. -/
+/-- On a Schwartz function {lean}`v`, the operator of the integral is the integral of the operators,
+tested against a Schwartz function {lean}`φ`: both are
+$`\iint \varphi(x) \operatorname{Op}(a_y) v (x) \, d\mu(y) \, dx`. -/
 private theorem toDistr_quantizeSobolev_integral_toBesselPotentialSpaceCLM_apply
     (hI : (integral μ a hjets hbound).HasCompactSpatialSupport) (s : ℝ)
     (v : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)) :
@@ -225,10 +237,11 @@ private theorem toDistr_quantizeSobolev_integral_toBesselPotentialSpaceCLM_apply
     _ = _ := (integral_integral_swap hint).symm
 
 include hjets hbound haK in
-/-- **The operator of an integral of symbols is the integral of the operators.** For a compact
-family of symbols `a_y` of order `m` with jointly continuous jets, uniform estimates and a common
-compact spatial support, `Op(∫ a_y dμ(y)) u = ∫ Op(a_y) u dμ(y)` for every `u ∈ H^s`, the right
-side being a Bochner integral in `H^{s - m}`. -/
+/-- *The operator of an integral of symbols is the integral of the operators.* For a compact family
+of symbols $`a_y` of order {lean}`m` with jointly continuous jets, uniform estimates and a common
+compact spatial support,
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) u = \int \operatorname{Op}(a_y) u \, d\mu(y)`
+for every $`u \in H^s`, the right side being a Bochner integral in $`H^{s - m}`. -/
 theorem quantizeSobolev_integral_apply
     (hI : (integral μ a hjets hbound).HasCompactSpatialSupport) (s : ℝ)
     (u : H^{s}(CoordinateSpace n, V)) :
@@ -266,8 +279,10 @@ theorem quantizeSobolev_integral_apply
   exact hL
 
 include hjets hbound haK in
-/-- **Operator-norm control.** If the operators `Op(a_y) : H^s → H^{s - m}` have norm at most `C`
-for every `y`, the operator of `∫ a_y dμ(y)` has norm at most `μ(Y) C`. -/
+/-- *Operator-norm control.* If the operators $`\operatorname{Op}(a_y) : H^s \to H^{s - m}` have
+norm at most {lean}`C` for every $`y`, the operator of $`\int a_y \, d\mu(y)` has norm at most
+$`\mu(Y) C`.
+-/
 theorem norm_quantizeSobolev_integral_le
     (hI : (integral μ a hjets hbound).HasCompactSpatialSupport) (s : ℝ) {C : ℝ}
     (hC : ∀ y, ‖(a y).quantizeSobolev
@@ -285,10 +300,11 @@ theorem norm_quantizeSobolev_integral_le
   ring
 
 include hjets hbound in
-/-- **The quantizations are Bochner integrable in operator norm.** If the symbols `a_y` of order
-`m` all vanish at positions outside a fixed compact set `K`, and `m < m'`, the operators
-`Op(a_y) : H^s → H^{s - m'}` are Bochner integrable in operator norm: read in order `m'`, they
-depend continuously on `y` (`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`). -/
+/-- *The quantizations are Bochner integrable in operator norm.* If the symbols $`a_y` of order
+{lean}`m` all vanish at positions outside a fixed compact set {lean}`K`, and $`m < m'`, the
+operators $`\operatorname{Op}(a_y) : H^s \to H^{s - m'}` are Bochner integrable in operator norm:
+read in order {lean}`m'`, they depend continuously on $`y`
+({name}`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`). -/
 theorem integrable_quantizeSobolev_inclusion {m' : ℝ} (h : m < m') (s : ℝ) :
     Integrable (fun y ↦ (inclusion h.le (a y)).quantizeSobolev
       ((hasCompactSpatialSupport_iff.2 ⟨K, K.isCompact, haK y⟩).inclusion h.le) s) μ :=
@@ -297,12 +313,12 @@ theorem integrable_quantizeSobolev_inclusion {m' : ℝ} (h : m < m') (s : ℝ) :
     s).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 include hjets hbound in
-/-- **The operator of an integral of symbols is the integral of the operators, in operator
-norm.** For a compact family of symbols `a_y` of order `m` with jointly continuous jets, uniform
-estimates and a common compact spatial support, and `m < m'`, as bounded operators
-`H^s → H^{s - m'}` the quantization of the integral is the Bochner integral of the quantizations:
+/-- *The operator of an integral of symbols is the integral of the operators, in operator norm.* For
+a compact family of symbols $`a_y` of order {lean}`m` with jointly continuous jets, uniform
+estimates and a common compact spatial support, and $`m < m'`, as bounded operators
+$`H^s \to H^{s - m'}` the quantization of the integral is the Bochner integral of the quantizations:
 
-`Op(∫ a_y dμ(y)) = ∫ Op(a_y) dμ(y)`. -/
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) = \int \operatorname{Op}(a_y) \, d\mu(y)`. -/
 theorem quantizeSobolev_inclusion_integral {m' : ℝ} (h : m < m') (s : ℝ) :
     (inclusion h.le (integral μ a hjets hbound)).quantizeSobolev
         ((hasCompactSpatialSupport_integral μ a hjets hbound K.isCompact haK).inclusion h.le) s =

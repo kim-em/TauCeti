@@ -7,74 +7,85 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Adjoint
 public import TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators modulo order `-∞` as compatible families of full symbols
+# Operators modulo order $`-\infty` as compatible families of full symbols
 
-Let `M` be a manifold modelled on `ℝⁿ` and `eᵢ` a family of charts of its maximal atlas. A family
-`aᵢ` of classical symbols of order `m` is **compatible** (`TauCeti.compatibleChartSymbols`) when
-`aᵢ` in `eᵢ` and `aⱼ` in `eⱼ` agree on every chart overlap modulo order `-∞`
-(`TauCeti.IsChartSymbolCompatible`). The compatible families form a complex vector space, and they
-contain the **smoothing families** (`TauCeti.smoothingChartSymbols`), whose chart quantizations all
-have order `-∞`. The full symbols of one operator in the charts `eᵢ` form a compatible family.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`e_i` a family of charts of its maximal
+atlas. A family $`a_i` of classical symbols of order $`m` is *compatible*
+({forward}`TauCeti.compatibleChartSymbols`) when $`a_i` in $`e_i` and $`a_j` in $`e_j` agree on
+every chart overlap modulo order $`-\infty` ({name}`TauCeti.IsChartSymbolCompatible`). The
+compatible families form a complex vector space, and they contain the *smoothing families*
+({forward}`TauCeti.smoothingChartSymbols`), whose chart quantizations all have order $`-\infty`. The
+full symbols of one operator in the charts $`e_i` form a compatible family.
 
-Fix cutoffs `φᵢ` in the charts whose pullbacks add up to `1` and cutoffs `ψᵢ` equal to `1` near
-the supports of the `φᵢ`, with locally finite chart preimages. The patched quantization
-`Q(a) = ∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` (`TauCeti.patchedQuantization`) is linear in the family
-(`TauCeti.patchedQuantizationLinearMap`), and this file shows that it identifies compatible
-families modulo smoothing families with classical pseudodifferential operators of order `m` modulo
-operators of order `-∞`, the composition of operators corresponding to the composition `#` of
-symbols chart by chart:
+Fix cutoffs $`\varphi_i` in the charts whose pullbacks add up to $`1` and cutoffs $`\psi_i` equal to
+$`1` near the supports of the $`\varphi_i`, with locally finite chart preimages. The patched
+quantization $`Q(a) = \sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i`
+({name}`TauCeti.patchedQuantization`) is linear in the family
+({forward}`TauCeti.patchedQuantizationLinearMap`), and this file shows that it identifies compatible
+families modulo smoothing families with classical pseudodifferential operators of order $`m` modulo
+operators of order $`-\infty`, the composition of operators corresponding to the composition $`\#`
+of symbols chart by chart:
 
-* `forall_hasChartFullSymbol_iff_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`
-  (in the namespace `TauCeti`): a compatible family is the family of full symbols of an
-  operator `P` exactly when `P - Q(a)` has order `-∞`;
-* `TauCeti.patchedQuantization_mem_smoothingPseudodifferentialOperators_iff`: for a compatible
-  family `a`, the operator `Q(a)` has order `-∞` exactly when `a` is a smoothing family;
-* `TauCeti.patchedQuantizationQuotientEquiv`: if every operator of order `m` has a full symbol in
-  each chart `eᵢ`, as it does in charts relatively compact in larger charts
-  (`TauCeti.exists_hasChartFullSymbol`), then `Q` induces a linear equivalence from the compatible
-  families modulo the smoothing families onto `Ψ^m / Ψ^{-∞}`, whose inverse sends the class of an
-  operator to the class of its full symbols
-  (`TauCeti.patchedQuantizationQuotientEquiv_symm_mk`). On a σ-compact manifold such charts and
-  cutoffs exist
-  (`TauCeti.exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChartFullSymbol`);
-* `patchedQuantization_comp_patchedQuantization_sub_mem_smoothingPseudodifferentialOperators`, in
-  the namespace `TauCeti`: if `a` and `b` are compatible and `cᵢ ∼ ∑ₖ sharpTerm aᵢ bᵢ k` in each
-  chart, then `c` is compatible and `Q(a) ∘ Q(b) - Q(c)` has order `-∞`. So the composition of
-  operators modulo order `-∞` is the chartwise composition `#` of full symbols.
+* {forward (full := TauCeti.forall_hasChartFullSymbol_iff_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators)}`forall_hasChartFullSymbol_iff_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`
+  (in the namespace TauCeti): a compatible family is the family of full symbols of an operator $`P`
+  exactly when $`P - Q(a)` has order $`-\infty`;
+* {forward}`TauCeti.patchedQuantization_mem_smoothingPseudodifferentialOperators_iff`: for a
+  compatible family $`a`, the operator $`Q(a)` has order $`-\infty` exactly when $`a` is a smoothing
+  family;
+* {forward}`TauCeti.patchedQuantizationQuotientEquiv`: if every operator of order $`m` has a full
+  symbol in each chart $`e_i`, as it does in charts relatively compact in larger charts
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Existence")}`TauCeti.exists_hasChartFullSymbol`),
+  then $`Q` induces a linear equivalence from the compatible families modulo the smoothing families
+  onto $`\Psi^m / \Psi^{-\infty}`, whose inverse sends the class of an operator to the class of its
+  full symbols ({forward}`TauCeti.patchedQuantizationQuotientEquiv_symm_mk`). On a σ-compact
+  manifold such charts and cutoffs exist
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Existence")}`TauCeti.exists_locallyFinite_finsum_complexCutoffPullback_eq_one_forall_hasChartFullSymbol`);
+* {forward (full := TauCeti.patchedQuantization_comp_patchedQuantization_sub_mem_smoothingPseudodifferentialOperators)}`patchedQuantization_comp_patchedQuantization_sub_mem_smoothingPseudodifferentialOperators`,
+  in the namespace TauCeti: if $`a` and $`b` are compatible and
+  $`c_i \sim \sum_k \operatorname{sharpTerm}(a_i, b_i, k)` ({name}`TauCeti.Symbol.sharpTerm`) in
+  each chart, then $`c` is compatible and $`Q(a) \circ Q(b) - Q(c)` has order $`-\infty`. So the
+  composition of operators modulo order $`-\infty` is the chartwise composition $`\#` of full
+  symbols.
 
-Formal adjoints correspond to the chartwise **weighted adjoints** of full symbols. Let `μ` be a
-measure on `M` with a smooth positive density, reading in each chart `eᵢ` as `ρᵢ(y) dy`, and let
-`gᵢ` be smooth functions on `ℝⁿ` with invertible values which are multiplication by `ρᵢ` on the
-chart targets, as they exist in relatively compact charts
-(`TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`). Let `cᵢ` be an asymptotic
-sum of the weighted adjoint expansion of `aᵢ` for the weight `gᵢ`,
-`cᵢ ∼ ∑ⱼ weightedAdjointTerm aᵢ j` (`TauCeti.Symbol.weightedAdjointTerm`), in each chart:
+Formal adjoints correspond to the chartwise *weighted adjoints* of full symbols. Let $`\mu` be a
+measure on $`M` with a smooth positive density, reading in each chart $`e_i` as $`\rho_i(y) dy`, and
+let $`g_i` be smooth functions on $`\mathbb{R}^n` with invertible values which are multiplication by
+$`\rho_i` on the chart targets, as they exist in relatively compact charts
+({name}`TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`). Let $`c_i` be an
+asymptotic sum of the weighted adjoint expansion of $`a_i` for the weight $`g_i`,
+$`c_i \sim \sum_j \operatorname{weightedAdjointTerm}(a_i, j)`
+({name}`TauCeti.Symbol.weightedAdjointTerm`), in each chart:
 
-* `sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`,
-  in the namespace `TauCeti`: if the operator `P` has the full symbols `aᵢ` and `Q` is a formal
-  adjoint of `P` for `μ` of order `m`, then `Q - Q(c)` has order `-∞`;
-* `TauCeti.patchedQuantizationQuotientEquiv_symm_mk`, applied to the full symbols
-  `TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq` of `Q`: in `Ψ^m / Ψ^{-∞}`, the class
-  of `Q` corresponds to the class of the family `c`;
-* `exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq_and_sub_mem`
-  and `mem_compatibleChartSymbols_of_forall_isAsymptoticSum_weightedAdjointTerm`, in the
-  namespace `TauCeti`: on a σ-compact manifold of positive dimension, for every compatible
-  family `a`, `Q(a)` has a formal adjoint `Q` of order `m` with `Q - Q(c)` of order `-∞`, and `c`
-  is compatible. So `Q(c)` is a formal adjoint of `Q(a)` modulo order `-∞`.
+* {forward (full := TauCeti.sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq)}`sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`,
+  in the namespace TauCeti: if the operator $`P` has the full symbols $`a_i` and $`Q` is a formal
+  adjoint of $`P` for $`\mu` of order $`m`, then $`Q - Q(c)` has order $`-\infty`;
+* {forward}`TauCeti.patchedQuantizationQuotientEquiv_symm_mk`, applied to the full symbols
+  {name}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq` of $`Q`: in
+  $`\Psi^m / \Psi^{-\infty}`, the class of $`Q` corresponds to the class of the family $`c`;
+* {forward (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq_and_sub_mem)}`exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq_and_sub_mem`
+  and
+  {forward (full := TauCeti.mem_compatibleChartSymbols_of_forall_isAsymptoticSum_weightedAdjointTerm)}`mem_compatibleChartSymbols_of_forall_isAsymptoticSum_weightedAdjointTerm`,
+  in the namespace TauCeti: on a σ-compact manifold of positive dimension, for every compatible
+  family $`a`, $`Q(a)` has a formal adjoint $`Q` of order $`m` with $`Q - Q(c)` of order $`-\infty`,
+  and $`c` is compatible. So $`Q(c)` is a formal adjoint of $`Q(a)` modulo order $`-\infty`.
 
 These rest on the full symbol of a formal adjoint in one chart
-(`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`) and on the existence of formal adjoints
-(`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`, in
-the namespace `TauCeti`).
+({name}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`) and on the existence of formal
+adjoints
+({name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`,
+in the namespace TauCeti).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Propositions 5.1 and 5.2.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3) and §8
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Propositions 5.1 and 5.2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3) and §8
   (the adjoint expansion and its invariance).
 -/
 
@@ -98,9 +109,9 @@ variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (CoordinateSp
 
 /-! ### Compatible and smoothing families -/
 
-/-- The **compatible families** of classical symbols of order `m` in the charts `eᵢ`: the families
-`aᵢ` such that `aᵢ` in `eᵢ` and `aⱼ` in `eⱼ` are compatible (`TauCeti.IsChartSymbolCompatible`)
-for all `i` and `j`. -/
+/-- The *compatible families* of classical symbols of order {lean}`m` in the charts $`e_i`: the
+families $`a_i` such that $`a_i` in $`e_i` and $`a_j` in $`e_j` are compatible
+({name}`TauCeti.IsChartSymbolCompatible`) for all $`i` and $`j`. -/
 def compatibleChartSymbols (m : ℝ) : Submodule ℂ (ι → ClassicalSymbol n ℂ ℂ m) where
   carrier := {a | ∀ i j, IsChartSymbolCompatible (he i) (a i) (he j) (a j)}
   zero_mem' i j :=
@@ -113,15 +124,15 @@ theorem mem_compatibleChartSymbols_iff {a : ι → ClassicalSymbol n ℂ ℂ m} 
       ∀ i j, IsChartSymbolCompatible (he i) (a i) (he j) (a j) :=
   Iff.rfl
 
-/-- The full symbols of one operator in the charts `eᵢ` form a compatible family. -/
+/-- The full symbols of one operator in the charts $`e_i` form a compatible family. -/
 theorem mem_compatibleChartSymbols_of_forall_hasChartFullSymbol {a : ι → ClassicalSymbol n ℂ ℂ m}
     (ha : ∀ i, HasChartFullSymbol P (he i) (a i)) : a ∈ compatibleChartSymbols he m :=
   fun i j ↦ (ha i).isChartSymbolCompatible (ha j)
 
-/-- The **smoothing families** of classical symbols of order `m` in the charts `eᵢ`: the families
-`aᵢ` all of whose chart quantizations `φ Op_{eᵢ}(aᵢ) ψ` have order `-∞`, that is, the families of
-full symbols of the zero operator
-(`TauCeti.mem_smoothingChartSymbols_iff_forall_hasChartFullSymbol`). -/
+/-- The *smoothing families* of classical symbols of order {lean}`m` in the charts $`e_i`: the
+families $`a_i` all of whose chart quantizations $`\varphi \operatorname{Op}_{e_i}(a_i) \psi` have
+order $`-\infty`, that is, the families of full symbols of the zero operator
+({forward}`TauCeti.mem_smoothingChartSymbols_iff_forall_hasChartFullSymbol`). -/
 def smoothingChartSymbols (m : ℝ) : Submodule ℂ (ι → ClassicalSymbol n ℂ ℂ m) where
   carrier := {a | ∀ i φ ψ, (e i).chartQuantization (he i) φ ψ (a i) ∈
     smoothingPseudodifferentialOperators}
@@ -154,8 +165,9 @@ theorem smoothingChartSymbols_le_compatibleChartSymbols :
 variable (φ ψ : (i : ι) → 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
   (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i)))
 
-/-- The patched quantization `a ↦ ∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` (`TauCeti.patchedQuantization`) of
-families of classical symbols of order `m`, as a complex-linear map. -/
+/-- The patched quantization $`a \mapsto \sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i`
+({name}`TauCeti.patchedQuantization`) of families of classical symbols of order {lean}`m`, as a
+complex-linear map. -/
 def patchedQuantizationLinearMap (m : ℝ) :
     (ι → ClassicalSymbol n ℂ ℂ m) →ₗ[ℂ]
       (C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -176,11 +188,12 @@ variable {φ ψ} [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   (hψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)
 include hφ hψ
 
-/-- **The operators with given full symbols.** Let `φᵢ` be chart cutoffs whose pullbacks add up to
-`1` and `ψᵢ` cutoffs equal to `1` near their supports, with locally finite chart preimages. A
-compatible family `aᵢ` of classical symbols of order `m` is the family of full symbols in the
-charts `eᵢ` of a classical pseudodifferential operator `P` of order `m` exactly when `P` differs
-from the patched quantization `∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` by an operator of order `-∞`. -/
+/-- *The operators with given full symbols.* Let $`\varphi_i` be chart cutoffs whose pullbacks add
+up to $`1` and $`\psi_i` cutoffs equal to $`1` near their supports, with locally finite chart
+preimages. A compatible family $`a_i` of classical symbols of order {lean}`m` is the family of full
+symbols in the charts $`e_i` of a classical pseudodifferential operator {lean}`P` of order {lean}`m`
+exactly when {lean}`P` differs from the patched quantization
+$`\sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i` by an operator of order $`-\infty`. -/
 theorem
     forall_hasChartFullSymbol_iff_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) {a : ι → ClassicalSymbol n ℂ ℂ m}
@@ -196,8 +209,9 @@ theorem
   rw [← neg_sub]
   exact neg_mem h
 
-/-- An operator `P` of order `m` with the full symbols `aᵢ` in every chart `eᵢ` differs from the
-patched quantization `∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` by an operator of order `-∞`. -/
+/-- An operator {lean}`P` of order {lean}`m` with the full symbols $`a_i` in every chart $`e_i`
+differs from the patched quantization $`\sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i` by an
+operator of order $`-\infty`. -/
 theorem
     sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_hasChartFullSymbol
     (hP : P ∈ classicalPseudodifferentialOperators m) {a : ι → ClassicalSymbol n ℂ ℂ m}
@@ -206,8 +220,9 @@ theorem
   (forall_hasChartFullSymbol_iff_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators
     he hS hφ hψ hP (mem_compatibleChartSymbols_of_forall_hasChartFullSymbol he ha)).1 ha
 
-/-- **The kernel of the patched quantization.** For a compatible family `a`, the patched
-quantization `∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` has order `-∞` exactly when `a` is a smoothing family. -/
+/-- *The kernel of the patched quantization.* For a compatible family {lean}`a`, the patched
+quantization $`\sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i` has order $`-\infty` exactly
+when {lean}`a` is a smoothing family. -/
 theorem patchedQuantization_mem_smoothingPseudodifferentialOperators_iff
     {a : ι → ClassicalSymbol n ℂ ℂ m} (ha : a ∈ compatibleChartSymbols he m) :
     patchedQuantization he φ ψ a hS ∈ smoothingPseudodifferentialOperators ↔
@@ -217,10 +232,11 @@ theorem patchedQuantization_mem_smoothingPseudodifferentialOperators_iff
       he hS hφ hψ (zero_mem _) ha,
     zero_sub, neg_mem_iff]
 
-/-- **The composition of compatible families.** Let `a` and `b` be compatible families of
-classical symbols of orders `m'` and `m`, and `cᵢ ∼ ∑ₖ sharpTerm aᵢ bᵢ k` an asymptotic sum of the
-terms of the composition expansion in each chart. Then `cᵢ` is a full symbol in `eᵢ` of the
-composition of the patched quantizations of `a` and `b`. -/
+/-- *The composition of compatible families.* Let {lean}`a` and {lean}`b` be compatible families of
+classical symbols of orders {lean}`m'` and {lean}`m`, and
+$`c_i \sim \sum_k \operatorname{sharpTerm}(a_i, b_i, k)` ({name}`TauCeti.Symbol.sharpTerm`) an
+asymptotic sum of the terms of the composition expansion in each chart. Then $`c_i` is a full symbol
+in $`e_i` of the composition of the patched quantizations of {lean}`a` and {lean}`b`. -/
 theorem hasChartFullSymbol_patchedQuantization_comp_patchedQuantization
     {a : ι → ClassicalSymbol n ℂ ℂ m'} {b : ι → ClassicalSymbol n ℂ ℂ m}
     (ha : a ∈ compatibleChartSymbols he m') (hb : b ∈ compatibleChartSymbols he m)
@@ -236,9 +252,10 @@ theorem hasChartFullSymbol_patchedQuantization_comp_patchedQuantization
     (hasChartFullSymbol_patchedQuantization he φ ψ b hS hφ hψ (he i) fun j ↦ hb j i) (hc i)
 
 include hS in
-/-- The chartwise composition `#` of two compatible families is compatible: if `a` and `b` are
-compatible families of classical symbols of orders `m'` and `m`, then so is every family `c` with
-`cᵢ ∼ ∑ₖ sharpTerm aᵢ bᵢ k` in each chart, for charts `eᵢ` carrying cutoffs as above. -/
+/-- The chartwise composition $`\#` of two compatible families is compatible: if {lean}`a` and
+{lean}`b` are compatible families of classical symbols of orders {lean}`m'` and {lean}`m`, then so
+is every family {lean}`c` with $`c_i \sim \sum_k \operatorname{sharpTerm}(a_i, b_i, k)`
+({name}`TauCeti.Symbol.sharpTerm`) in each chart, for charts $`e_i` carrying cutoffs as above. -/
 theorem mem_compatibleChartSymbols_of_forall_isAsymptoticSum_sharpTerm
     {a : ι → ClassicalSymbol n ℂ ℂ m'} {b : ι → ClassicalSymbol n ℂ ℂ m}
     (ha : a ∈ compatibleChartSymbols he m') (hb : b ∈ compatibleChartSymbols he m)
@@ -249,10 +266,11 @@ theorem mem_compatibleChartSymbols_of_forall_isAsymptoticSum_sharpTerm
   mem_compatibleChartSymbols_of_forall_hasChartFullSymbol he
     (hasChartFullSymbol_patchedQuantization_comp_patchedQuantization he hS hφ hψ ha hb hc)
 
-/-- **Composition is the chartwise composition of full symbols.** Let `a` and `b` be compatible
-families of classical symbols of orders `m'` and `m`, and `cᵢ ∼ ∑ₖ sharpTerm aᵢ bᵢ k` in each
-chart. Then the composition of the patched quantizations of `a` and `b` differs from the patched
-quantization of `c` by an operator of order `-∞`. -/
+/-- *Composition is the chartwise composition of full symbols.* Let {lean}`a` and {lean}`b` be
+compatible families of classical symbols of orders {lean}`m'` and {lean}`m`, and
+$`c_i \sim \sum_k \operatorname{sharpTerm}(a_i, b_i, k)` ({name}`TauCeti.Symbol.sharpTerm`) in each
+chart. Then the composition of the patched quantizations of {lean}`a` and {lean}`b` differs from the
+patched quantization of {lean}`c` by an operator of order $`-\infty`. -/
 theorem patchedQuantization_comp_patchedQuantization_sub_mem_smoothingPseudodifferentialOperators
     {a : ι → ClassicalSymbol n ℂ ℂ m'} {b : ι → ClassicalSymbol n ℂ ℂ m}
     (ha : a ∈ compatibleChartSymbols he m') (hb : b ∈ compatibleChartSymbols he m)
@@ -268,11 +286,11 @@ theorem patchedQuantization_comp_patchedQuantization_sub_mem_smoothingPseudodiff
     (mem_compatibleChartSymbols_of_forall_isAsymptoticSum_sharpTerm he hS hφ hψ ha hb hc)).1
     (hasChartFullSymbol_patchedQuantization_comp_patchedQuantization he hS hφ hψ ha hb hc)
 
-/-! ### Operators modulo order `-∞` -/
+/-! ### Operators modulo order $`-\infty` -/
 
 omit hφ hψ in
 /-- The patched quantization of compatible families, followed by the projection to operators
-modulo order `-∞`, as a linear map to the classes of the operators of order `m`. -/
+modulo order $`-\infty`, as a linear map to the classes of the operators of order {lean}`m`. -/
 private def patchedQuantizationMkQ :
     compatibleChartSymbols he m →ₗ[ℂ] (classicalPseudodifferentialOperators (M := M) m).map
       (smoothingPseudodifferentialOperators (n := n) (M := M)).mkQ :=
@@ -308,15 +326,17 @@ private theorem surjective_patchedQuantizationMkQ
     sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_hasChartFullSymbol
       he hS hφ hψ hP ha
 
-/-- **Operators modulo order `-∞` are compatible families of full symbols modulo smoothing
-families.** Let `eᵢ` be charts in which every classical pseudodifferential operator of order `m`
-has a full symbol, as relatively compact charts do (`TauCeti.exists_hasChartFullSymbol`), with
-cutoffs `φᵢ` whose pullbacks add up to `1` and cutoffs `ψᵢ` equal to `1` near their supports, with
-locally finite chart preimages. The patched quantization `a ↦ ∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` induces a
-linear equivalence from the compatible families of classical symbols of order `m` modulo the
-smoothing families onto the classes modulo order `-∞` of the classical pseudodifferential
-operators of order `m`. Its inverse sends the class of an operator to the class of the family of
-its full symbols (`TauCeti.patchedQuantizationQuotientEquiv_symm_mk`). -/
+/-- *Operators modulo order $`-\infty` are compatible families of full symbols modulo smoothing
+families.* Let $`e_i` be charts in which every classical pseudodifferential operator of order
+{lean}`m` has a full symbol, as relatively compact charts do
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Existence")}`TauCeti.exists_hasChartFullSymbol`),
+with cutoffs $`\varphi_i` whose pullbacks add up to $`1` and cutoffs $`\psi_i` equal to $`1` near
+their supports, with locally finite chart preimages. The patched quantization
+$`a \mapsto \sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i` induces a linear equivalence from
+the compatible families of classical symbols of order {lean}`m` modulo the smoothing families onto
+the classes modulo order $`-\infty` of the classical pseudodifferential operators of order
+{lean}`m`. Its inverse sends the class of an operator to the class of the family of its full symbols
+({forward}`TauCeti.patchedQuantizationQuotientEquiv_symm_mk`). -/
 def patchedQuantizationQuotientEquiv
     (hfull : ∀ i, ∀ P ∈ classicalPseudodifferentialOperators m,
       ∃ a : ClassicalSymbol n ℂ ℂ m, HasChartFullSymbol P (he i) a) :
@@ -374,8 +394,9 @@ variable [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
 include hμ hρ0 hμe hgρ
 
 omit hφ hψ in
-/-- A formal adjoint `Q` of an operator with the full symbols `aᵢ` has the full symbols `cᵢ` in
-every chart, by the one-chart lemma `TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`. -/
+/-- A formal adjoint {lean}`Q` of an operator with the full symbols $`a_i` has the full symbols
+$`c_i` in every chart, by the one-chart lemma
+{name}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`. -/
 private theorem forall_hasChartFullSymbol_of_forall_integral_inner_eq
     (ha : ∀ i, HasChartFullSymbol P (he i) (a i))
     (hPQ : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport u →
@@ -387,15 +408,17 @@ private theorem forall_hasChartFullSymbol_of_forall_integral_inner_eq
   HasChartFullSymbol.of_forall_integral_inner_eq hμ (hρ0 i) (hμe i) (hg i) (hgi i) (hgρ i) hPQ
     (ha i) (hc i)
 
-/-- **Formal adjoints are the patched quantizations of the weighted adjoint symbols.** Let `μ` be
-a measure on `M` with a smooth positive density, reading in each chart `eᵢ` as `ρᵢ(y) dy`, and let
-`gᵢ` be smooth functions on `ℝⁿ` with invertible values which are multiplication by `ρᵢ` on the
-chart targets. Let `P` have the full symbols `aᵢ` in the charts `eᵢ`, and let `Q` be a classical
-pseudodifferential operator of order `m` which is a formal adjoint of `P` for `μ`,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for compactly supported smooth `u` and `v`. If
-`cᵢ ∼ ∑ⱼ weightedAdjointTerm aᵢ j` is an asymptotic sum of the weighted adjoint expansion of `aᵢ`
-for the weight `gᵢ` in each chart, then `Q` differs from the patched quantization
-`∑ᵢ φᵢ Op_{eᵢ}(cᵢ) ψᵢ` by an operator of order `-∞`. -/
+/-- *Formal adjoints are the patched quantizations of the weighted adjoint symbols.* Let {lean}`μ`
+be a measure on {lean}`M` with a smooth positive density, reading in each chart $`e_i` as
+$`\rho_i(y) dy`, and let $`g_i` be smooth functions on $`\mathbb{R}^n` with invertible values which
+are multiplication by $`\rho_i` on the chart targets. Let {lean}`P` have the full symbols $`a_i` in
+the charts $`e_i`, and let {lean}`Q` be a classical pseudodifferential operator of order {lean}`m`
+which is a formal adjoint of {lean}`P` for {lean}`μ`,
+$`\int \langle P(u), v \rangle \, d\mu = \int \langle u, Q(v) \rangle \, d\mu` for compactly
+supported smooth $`u` and $`v`. If $`c_i \sim \sum_j \operatorname{weightedAdjointTerm}(a_i, j)` is
+an asymptotic sum of the weighted adjoint expansion of $`a_i` for the weight $`g_i` in each chart,
+then {lean}`Q` differs from the patched quantization
+$`\sum_i \varphi_i \operatorname{Op}_{e_i}(c_i) \psi_i` by an operator of order $`-\infty`. -/
 theorem sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq
     (ha : ∀ i, HasChartFullSymbol P (he i) (a i)) (hQ : Q ∈ classicalPseudodifferentialOperators m)
     (hPQ : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport u →
@@ -408,8 +431,8 @@ theorem sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_fora
     he hS hφ hψ hQ
     (forall_hasChartFullSymbol_of_forall_integral_inner_eq he hμ hρ0 hμe hg hgi hgρ ha hPQ hc)
 
-/-- On a σ-compact manifold of positive dimension, the patched quantization `Q(a)` of a compatible
-family has a formal adjoint `Q` of order `m` with the full symbols `cᵢ` in every chart. -/
+/-- On a σ-compact manifold of positive dimension, the patched quantization $`Q(a)` of a compatible
+family has a formal adjoint $`Q` of order {lean}`m` with the full symbols $`c_i` in every chart. -/
 private theorem exists_formalAdjoint_forall_hasChartFullSymbol
     [SigmaCompactSpace M] [NeZero n] [IsFiniteMeasureOnCompacts μ]
     (ha : a ∈ compatibleChartSymbols he m)
@@ -428,14 +451,15 @@ private theorem exists_formalAdjoint_forall_hasChartFullSymbol
     (fun i ↦ hasChartFullSymbol_patchedQuantization he φ ψ a hS hφ hψ (he i) fun j ↦ ha j i) hPQ
     hc⟩
 
-/-- **Patched quantizations have formal adjoints modulo order `-∞` given by the weighted adjoint
-symbols.** On a σ-compact manifold modelled on `ℝⁿ` with `n ≠ 0`, let `μ` be finite on compact
-sets, and let `μ` and the weights `gᵢ` be as in
-`sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`.
-For a compatible family `a` of classical symbols of order `m` and asymptotic sums
-`cᵢ ∼ ∑ⱼ weightedAdjointTerm aᵢ j` of the weighted adjoint expansions, the patched quantization
-`Q(a) = ∑ᵢ φᵢ Op_{eᵢ}(aᵢ) ψᵢ` has a formal adjoint `Q` for `μ` which is a classical
-pseudodifferential operator of order `m` and differs from `Q(c)` by an operator of order `-∞`. -/
+/-- *Patched quantizations have formal adjoints modulo order $`-\infty` given by the weighted
+adjoint symbols.* On a σ-compact manifold modelled on $`\mathbb{R}^n` with $`n \ne 0`, let {lean}`μ`
+be finite on compact sets, and let {lean}`μ` and the weights $`g_i` be as in
+{name}`sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`.
+For a compatible family {lean}`a` of classical symbols of order {lean}`m` and asymptotic sums
+$`c_i \sim \sum_j \operatorname{weightedAdjointTerm}(a_i, j)` of the weighted adjoint expansions,
+the patched quantization $`Q(a) = \sum_i \varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i` has a formal
+adjoint $`Q` for {lean}`μ` which is a classical pseudodifferential operator of order {lean}`m` and
+differs from $`Q(c)` by an operator of order $`-\infty`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq_and_sub_mem
     [SigmaCompactSpace M] [NeZero n] [IsFiniteMeasureOnCompacts μ]
     (ha : a ∈ compatibleChartSymbols he m)
@@ -454,12 +478,14 @@ theorem exists_mem_classicalPseudodifferentialOperators_forall_integral_inner_eq
       he hS hφ hψ hQ hQc⟩
 
 include hS in
-/-- **The chartwise weighted adjoint of a compatible family is compatible.** On a σ-compact
-manifold modelled on `ℝⁿ` with `n ≠ 0`, let `μ`, finite on compact sets, and the weights `gᵢ` be
-as in `sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`
-for charts `eᵢ` carrying cutoffs as above. If `a` is a compatible family of classical symbols of
-order `m`, then so is every family `c` with `cᵢ ∼ ∑ⱼ weightedAdjointTerm aᵢ j` in each chart: it is
-the family of full symbols of a formal adjoint of `Q(a)`. -/
+/-- *The chartwise weighted adjoint of a compatible family is compatible.* On a σ-compact manifold
+modelled on $`\mathbb{R}^n` with $`n \ne 0`, let {lean}`μ`, finite on compact sets, and the weights
+$`g_i` be as in
+{name}`sub_patchedQuantization_mem_smoothingPseudodifferentialOperators_of_forall_integral_inner_eq`
+for charts $`e_i` carrying cutoffs as above. If {lean}`a` is a compatible family of classical
+symbols of order {lean}`m`, then so is every family {lean}`c` with
+$`c_i \sim \sum_j \operatorname{weightedAdjointTerm}(a_i, j)` in each chart: it is the family of
+full symbols of a formal adjoint of $`Q(a)`. -/
 theorem mem_compatibleChartSymbols_of_forall_isAsymptoticSum_weightedAdjointTerm
     [SigmaCompactSpace M] [NeZero n] [IsFiniteMeasureOnCompacts μ]
     (ha : a ∈ compatibleChartSymbols he m)

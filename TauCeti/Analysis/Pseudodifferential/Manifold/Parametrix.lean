@@ -11,107 +11,116 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.AsymptoticSum
 import TauCeti.Analysis.Pseudodifferential.Manifold.Composition
 import TauCeti.Analysis.Pseudodifferential.Manifold.SymbolQuantization
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrices of elliptic operators on a manifold
 
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold `M` modelled on
-`ℝⁿ` (`TauCeti.classicalPseudodifferentialOperators`). A **parametrix** of `P` is an operator `Q`
-inverting `P` modulo the operators of order `-∞` (`TauCeti.smoothingPseudodifferentialOperators`):
-`Q ∘ P - 1` and `P ∘ Q - 1` have order `-∞`. This file proves two facts on which the construction
-of a parametrix of an elliptic operator rests, and constructs parametrices of properly supported
-elliptic operators on a σ-compact manifold, for instance of every elliptic operator on a compact
-one. Conversely, an operator with a parametrix is elliptic, so on a σ-compact manifold the elliptic
-operators of order `m` are exactly those invertible modulo operators of order `-∞`.
+Let $`P` be a classical pseudodifferential operator of order $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`). A *parametrix* of $`P` is an
+operator $`Q` inverting $`P` modulo the operators of order $`-\infty`
+({name}`TauCeti.smoothingPseudodifferentialOperators`): $`Q \circ P - 1` and $`P \circ Q - 1` have
+order $`-\infty`. This file proves two facts on which the construction of a parametrix of an
+elliptic operator rests, and constructs parametrices of properly supported elliptic operators on a
+σ-compact manifold, for instance of every elliptic operator on a compact one. Conversely, an
+operator with a parametrix is elliptic, so on a σ-compact manifold the elliptic operators of order
+$`m` are exactly those invertible modulo operators of order $`-\infty`.
 
-**Left and right parametrices agree.** If `L` is a left parametrix and `R` a right parametrix of
-`P`, both classical pseudodifferential operators, then `L - R` has order `-∞`
-(`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id`), because
+*Left and right parametrices agree.* If $`L` is a left parametrix and $`R` a right parametrix of
+$`P`, both classical pseudodifferential operators, then $`L - R` has order $`-\infty`
+({forward}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id`), because
 
-`L - R = (L ∘ P - 1) ∘ R - L ∘ (P ∘ R - 1)`
+$`L - R = (L \circ P - 1) \circ R - L \circ (P \circ R - 1)`
 
-and the operators of order `-∞` form a two-sided ideal
-(`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
-`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`). Consequently each of them is a
-two-sided parametrix (`TauCeti.comp_left_sub_id_mem_smoothingPseudodifferentialOperators`,
-`TauCeti.right_comp_sub_id_mem_smoothingPseudodifferentialOperators`), and a parametrix is unique
-modulo order `-∞`. So a parametrix may be built one side at a time.
+and the operators of order $`-\infty` form a two-sided ideal
+({name}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
+{name}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`). Consequently each of them
+is a two-sided parametrix
+({forward}`TauCeti.comp_left_sub_id_mem_smoothingPseudodifferentialOperators`,
+{forward}`TauCeti.right_comp_sub_id_mem_smoothingPseudodifferentialOperators`), and a parametrix is
+unique modulo order $`-\infty`. So a parametrix may be built one side at a time.
 
-**The inverse principal symbol is quantized.** If `P` is elliptic at every point of a compact set
-`K` (`TauCeti.IsClassicalEllipticAt`), there is a classical pseudodifferential operator `Q₀` of
-order `-m`, elliptic over `K`, whose principal symbol is `σ_m(P)(x, ξ)⁻¹` for `x ∈ K`
-(`IsCompact.exists_classicalPrincipalSymbol_eq_inv`). It quantizes the cut-off inverse
-`σ(x) σ_m(P)(x, ξ)⁻¹` (`TauCeti.mul_inv_mem_homogeneousCotangentSymbols`) for a smooth cutoff `σ`
-equal to `1` near `K` and supported where `P` is elliptic. On a σ-compact manifold every smooth
+*The inverse principal symbol is quantized.* If $`P` is elliptic at every point of a compact set
+$`K` ({name}`TauCeti.IsClassicalEllipticAt`), there is a classical pseudodifferential operator
+$`Q_0` of order $`-m`, elliptic over $`K`, whose principal symbol is $`\sigma_m(P)(x, \xi)^{-1}` for
+$`x \in K` ({forward}`IsCompact.exists_classicalPrincipalSymbol_eq_inv`). It quantizes the cut-off
+inverse $`\sigma(x) \sigma_m(P)(x, \xi)^{-1}`
+({name}`TauCeti.mul_inv_mem_homogeneousCotangentSymbols`) for a smooth cutoff $`\sigma` equal to
+$`1` near $`K` and supported where $`P` is elliptic. On a σ-compact manifold every smooth
 homogeneous function on the cotangent bundle is a principal symbol
-(`TauCeti.classicalPrincipalSymbolLinearMap_surjective`), so an elliptic `P` has an elliptic `Q₀`
-with `σ_{-m}(Q₀) = σ_m(P)⁻¹` everywhere
-(`TauCeti.IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv`). This `Q₀` is the first
-approximation to a parametrix: the principal symbols of `P ∘ Q₀` and `Q₀ ∘ P` are
-`σ_m(P) σ_{-m}(Q₀) = 1` at nonzero covectors, so these compositions differ from the identity by
-operators of order `-1` (`TauCeti.classicalPrincipalSymbol_comp`,
-`TauCeti.classicalPrincipalSymbol_id`).
+({name}`TauCeti.classicalPrincipalSymbolLinearMap_surjective`), so an elliptic $`P` has an elliptic
+$`Q_0` with $`\sigma_{-m}(Q_0) = \sigma_m(P)^{-1}` everywhere
+({forward}`TauCeti.IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv`). This $`Q_0` is the
+first approximation to a parametrix: the principal symbols of $`P \circ Q_0` and $`Q_0 \circ P` are
+$`\sigma_m(P) \sigma_{-m}(Q_0) = 1` at nonzero covectors, so these compositions differ from the
+identity by operators of order $`-1` ({name}`TauCeti.classicalPrincipalSymbol_comp`,
+{name}`TauCeti.classicalPrincipalSymbol_id`).
 
-**Parametrices modulo order `-∞`.** With `R = 1 - P Q₀` and `L = 1 - Q₀ P`, both of order `-1`,
-the full Neumann series `∑ R^k` has an asymptotic sum `S` of order `0` on a σ-compact manifold,
-with `(1 - R) S - 1` of order `-∞`
-(`TauCeti.exists_one_sub_mul_sub_one_mem_smoothingPseudodifferentialOperators`). Then `Q₀ S` is a
-right parametrix of `P`; in the same way a left parametrix is obtained from `Q₀ P = 1 - L`, and
-since left and right parametrices agree, `Q₀ S` is a two-sided parametrix of `P`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`); on a
-compact manifold every operator is properly supported
-(`TauCeti.isProperlySupported_of_compactSpace`). It is unique modulo operators of order `-∞`
-(`TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`).
-In particular, on a compact manifold an elliptic `P` of order `m` has, for every `N : ℕ`, an
-operator `Q` of order `-m` with `P ∘ Q - 1` and `Q ∘ P - 1` of order `-N`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`).
+*Parametrices modulo order $`-\infty`.* With $`R = 1 - P Q_0` and $`L = 1 - Q_0 P`, both of order
+$`-1`, the full Neumann series $`\sum_k R^k` has an asymptotic sum $`S` of order $`0` on a σ-compact
+manifold, with $`(1 - R) S - 1` of order $`-\infty`
+({name}`TauCeti.exists_one_sub_mul_sub_one_mem_smoothingPseudodifferentialOperators`). Then $`Q_0 S`
+is a right parametrix of $`P`; in the same way a left parametrix is obtained from $`Q_0 P = 1 - L`,
+and since left and right parametrices agree, $`Q_0 S` is a two-sided parametrix of $`P`
+({forward}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`);
+on a compact manifold every operator is properly supported
+({name}`TauCeti.isProperlySupported_of_compactSpace`). It is unique modulo operators of order
+$`-\infty`
+({forward}`TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`).
+In particular, on a compact manifold an elliptic $`P` of order $`m` has, for every
+$`N : \mathbb{N}`, an operator $`Q` of order $`-m` with $`P \circ Q - 1` and $`Q \circ P - 1` of
+order $`-N`
+({forward}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`).
 Operators of negative order are compact between Sobolev spaces of a compact manifold, so these
 parametrices are what makes an elliptic operator Fredholm.
 
-**The converse.** If `Q` has order `-m` and `P ∘ Q - 1` has order `-1`, the principal symbols
-satisfy `σ_m(P) σ_{-m}(Q) = 1` at nonzero covectors
-(`TauCeti.classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem`), so both
-`P` and `Q` are elliptic and `σ_{-m}(Q) = σ_m(P)⁻¹`. In particular, on a σ-compact manifold `P` is
-elliptic exactly when it has a two-sided parametrix modulo operators of order `-∞`
-(`TauCeti.isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`).
+*The converse.* If $`Q` has order $`-m` and $`P \circ Q - 1` has order $`-1`, the principal symbols
+satisfy $`\sigma_m(P) \sigma_{-m}(Q) = 1` at nonzero covectors
+({forward}`TauCeti.classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem`), so
+both $`P` and $`Q` are elliptic and $`\sigma_{-m}(Q) = \sigma_m(P)^{-1}`. In particular, on a
+σ-compact manifold $`P` is elliptic exactly when it has a two-sided parametrix modulo operators of
+order $`-\infty`
+({forward}`TauCeti.isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`).
 
 ## Main results
 
-* `TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id`: a left and a right
-  parametrix of the same operator differ by an operator of order `-∞`.
-* `TauCeti.comp_left_sub_id_mem_smoothingPseudodifferentialOperators`,
-  `TauCeti.right_comp_sub_id_mem_smoothingPseudodifferentialOperators`: if an operator has both
-  a left parametrix and a right parametrix, each of them is a two-sided parametrix.
-* `IsCompact.exists_classicalPrincipalSymbol_eq_inv`: an operator of order `m` elliptic
-  over a compact set `K` has an operator of order `-m` elliptic over `K` with the inverse principal
-  symbol over `K`.
-* `TauCeti.IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv`: on a σ-compact manifold,
-  an elliptic operator of order `m` has an elliptic operator of order `-m` with the inverse
-  principal symbol.
-* `TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`: an
-  elliptic classical pseudodifferential operator of order `m` on a compact manifold has, for every
-  `N : ℕ`, a two-sided parametrix of order `-m` modulo operators of order `-N`.
-* `TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`: a
-  properly supported elliptic operator of order `m` on a σ-compact manifold, for instance any
-  elliptic operator on a compact manifold, has a two-sided parametrix of order `-m` modulo
-  operators of order `-∞`.
-* `TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`:
-  parametrices modulo operators of order `-∞` are unique modulo operators of order `-∞`.
-* `TauCeti.classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem`,
-  `TauCeti.isClassicalElliptic_left_of_comp_sub_id_mem`,
-  `TauCeti.isClassicalElliptic_right_of_comp_sub_id_mem`: if `P ∘ Q - 1` has order `-1`, then `P`
-  and `Q` are elliptic with inverse principal symbols.
-* `TauCeti.IsClassicalElliptic.comp`: compositions of elliptic operators are elliptic.
-* `TauCeti.isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`:
-  on a σ-compact manifold, ellipticity is invertibility modulo operators of order `-∞`.
+* {forward}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id`: a left and a right
+  parametrix of the same operator differ by an operator of order $`-\infty`.
+* {forward}`TauCeti.comp_left_sub_id_mem_smoothingPseudodifferentialOperators`,
+  {forward}`TauCeti.right_comp_sub_id_mem_smoothingPseudodifferentialOperators`: if an operator has
+  both a left parametrix and a right parametrix, each of them is a two-sided parametrix.
+* {forward}`IsCompact.exists_classicalPrincipalSymbol_eq_inv`: an operator of order $`m` elliptic
+  over a compact set $`K` has an operator of order $`-m` elliptic over $`K` with the inverse
+  principal symbol over $`K`.
+* {forward}`TauCeti.IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv`: on a σ-compact
+  manifold, an elliptic operator of order $`m` has an elliptic operator of order $`-m` with the
+  inverse principal symbol.
+* {forward}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators`:
+  an elliptic classical pseudodifferential operator of order $`m` on a compact manifold has, for
+  every $`N : \mathbb{N}`, a two-sided parametrix of order $`-m` modulo operators of order $`-N`.
+* {forward}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`:
+  a properly supported elliptic operator of order $`m` on a σ-compact manifold, for instance any
+  elliptic operator on a compact manifold, has a two-sided parametrix of order $`-m` modulo
+  operators of order $`-\infty`.
+* {forward}`TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`:
+  parametrices modulo operators of order $`-\infty` are unique modulo operators of order $`-\infty`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem`,
+  {forward}`TauCeti.isClassicalElliptic_left_of_comp_sub_id_mem`,
+  {forward}`TauCeti.isClassicalElliptic_right_of_comp_sub_id_mem`: if $`P \circ Q - 1` has order
+  $`-1`, then $`P` and $`Q` are elliptic with inverse principal symbols.
+* {forward}`TauCeti.IsClassicalElliptic.comp`: compositions of elliptic operators are elliptic.
+* {forward}`TauCeti.isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`:
+  on a σ-compact manifold, ellipticity is invertibility modulo operators of order $`-\infty`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (parametrices
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (parametrices
   of elliptic operators, and the discussion after Definition 18.1.20).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4,
   (4.1)–(4.6).
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
 -/
 
 public section
@@ -137,10 +146,11 @@ variable {m' m'' : ℝ} (hL : L ∈ classicalPseudodifferentialOperators m')
 
 include hL hR hLP hPR
 
-/-- **Left and right parametrices agree modulo order `-∞`.** If `L` and `R` are classical
-pseudodifferential operators such that `L ∘ P - 1` and `P ∘ R - 1` have order `-∞`, then `L - R`
-has order `-∞`, since `L - R = (L ∘ P - 1) ∘ R - L ∘ (P ∘ R - 1)`. No hypothesis on `P` is
-needed. -/
+/-- *Left and right parametrices agree modulo order $`-\infty`.* If {lean}`L` and {lean}`R` are
+classical pseudodifferential operators such that $`L \circ P - 1` and $`P \circ R - 1` have order
+$`-\infty`, then $`L - R` has order $`-\infty`, since
+$`L - R = (L \circ P - 1) \circ R - L \circ (P \circ R - 1)`. No hypothesis on {lean}`P` is needed.
+-/
 theorem sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id :
     L - R ∈ smoothingPseudodifferentialOperators := by
   have h : L - R = (L ∘ₗ P - LinearMap.id) ∘ₗ R - L ∘ₗ (P ∘ₗ R - LinearMap.id) := by
@@ -150,8 +160,9 @@ theorem sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id :
   exact sub_mem (comp_mem_smoothingPseudodifferentialOperators_of_left hLP hR)
     (comp_mem_smoothingPseudodifferentialOperators_of_right hL hPR)
 
-/-- **A right parametrix is a left parametrix.** If `P` is a classical pseudodifferential operator
-with a left parametrix `L` and a right parametrix `R`, then `R ∘ P - 1` has order `-∞`. -/
+/-- *A right parametrix is a left parametrix.* If {lean}`P` is a classical pseudodifferential
+operator with a left parametrix {lean}`L` and a right parametrix {lean}`R`, then $`R \circ P - 1`
+has order $`-\infty`. -/
 theorem right_comp_sub_id_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) :
     R ∘ₗ P - LinearMap.id ∈ smoothingPseudodifferentialOperators := by
@@ -162,8 +173,9 @@ theorem right_comp_sub_id_mem_smoothingPseudodifferentialOperators
   exact sub_mem hLP (comp_mem_smoothingPseudodifferentialOperators_of_left
     (sub_mem_smoothingPseudodifferentialOperators_of_comp_sub_id hL hR hLP hPR) hP)
 
-/-- **A left parametrix is a right parametrix.** If `P` is a classical pseudodifferential operator
-with a left parametrix `L` and a right parametrix `R`, then `P ∘ L - 1` has order `-∞`. -/
+/-- *A left parametrix is a right parametrix.* If {lean}`P` is a classical pseudodifferential
+operator with a left parametrix {lean}`L` and a right parametrix {lean}`R`, then $`P \circ L - 1`
+has order $`-\infty`. -/
 theorem comp_left_sub_id_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) :
     P ∘ₗ L - LinearMap.id ∈ smoothingPseudodifferentialOperators := by
@@ -178,14 +190,15 @@ end LeftRight
 
 /-! ### The inverse principal symbol -/
 
-/-- **Quantizing the inverse principal symbol over a compact set.** Let `P` be a classical
-pseudodifferential operator of order `m` which is elliptic at every point of a compact set `K`.
-Then there is a classical pseudodifferential operator `Q` of order `-m`, elliptic at every point of
-`K`, whose principal symbol is the inverse of that of `P` over `K`:
-`σ_{-m}(Q)(x, ξ) = σ_m(P)(x, ξ)⁻¹` for `x ∈ K` and every covector `ξ ∈ T*ₓM`.
+/-- *Quantizing the inverse principal symbol over a compact set.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`m` which is elliptic at every point of a compact set
+{lean}`K`. Then there is a classical pseudodifferential operator $`Q` of order $`-m`, elliptic at
+every point of {lean}`K`, whose principal symbol is the inverse of that of {lean}`P` over {lean}`K`:
+$`\sigma_{-m}(Q)(x, \xi) = \sigma_m(P)(x, \xi)^{-1}` for $`x \in K` and every covector
+$`\xi \in T^*_x M`.
 
-The operator `Q` quantizes `σ(x) σ_m(P)(x, ξ)⁻¹` for a smooth cutoff `σ` equal to `1` near `K` and
-supported in the open set where `P` is elliptic. -/
+The operator $`Q` quantizes $`\sigma(x) \sigma_m(P)(x, \xi)^{-1}` for a smooth cutoff $`\sigma`
+equal to $`1` near {lean}`K` and supported in the open set where {lean}`P` is elliptic. -/
 theorem _root_.IsCompact.exists_classicalPrincipalSymbol_eq_inv {K : Set M} (hK : IsCompact K)
     (hP : ∀ x ∈ K, IsClassicalEllipticAt m P x) :
     ∃ Q ∈ classicalPseudodifferentialOperators (-m), (∀ x ∈ K, IsClassicalEllipticAt (-m) Q x) ∧
@@ -204,10 +217,11 @@ theorem _root_.IsCompact.exists_classicalPrincipalSymbol_eq_inv {K : Set M} (hK 
   rw [hQK x hx]
   exact inv_ne_zero (isClassicalEllipticAt_iff.1 (hP x hx) ξ hξ)
 
-/-- **Quantizing the inverse principal symbol.** On a σ-compact manifold, for instance a compact
-one, an elliptic classical pseudodifferential operator `P` of order `m` has an elliptic classical
-pseudodifferential operator `Q` of order `-m` whose principal symbol is the inverse of that of `P`:
-`σ_{-m}(Q)(x, ξ) = σ_m(P)(x, ξ)⁻¹` for every covector `ξ ∈ T*ₓM`. -/
+/-- *Quantizing the inverse principal symbol.* On a σ-compact manifold, for instance a compact one,
+an elliptic classical pseudodifferential operator {lean}`P` of order {lean}`m` has an elliptic
+classical pseudodifferential operator $`Q` of order $`-m` whose principal symbol is the inverse of
+that of {lean}`P`: $`\sigma_{-m}(Q)(x, \xi) = \sigma_m(P)(x, \xi)^{-1}` for every covector
+$`\xi \in T^*_x M`. -/
 theorem IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv [SigmaCompactSpace M]
     (hP : IsClassicalElliptic m P) :
     ∃ Q ∈ classicalPseudodifferentialOperators (-m), IsClassicalElliptic (-m) Q ∧
@@ -221,11 +235,11 @@ theorem IsClassicalElliptic.exists_classicalPrincipalSymbol_eq_inv [SigmaCompact
   rw [hσ]
   exact inv_ne_zero (isClassicalEllipticAt_iff.1 (isClassicalElliptic_iff.1 hP x) ξ hξ)
 
-/-! ### Inverting the principal symbol modulo order `-1` -/
+/-! ### Inverting the principal symbol modulo order $`-1` -/
 
-/-- **Inverting the principal symbol.** On a σ-compact manifold, a properly supported elliptic
-operator `P` of order `m` has an inverse modulo operators of order `-1`: an operator `Q` of order
-`-m` with principal symbol `σ_m(P)⁻¹`. -/
+/-- *Inverting the principal symbol.* On a σ-compact manifold, a properly supported elliptic
+operator {lean}`P` of order {lean}`m` has an inverse modulo operators of order $`-1`: an operator
+$`Q` of order $`-m` with principal symbol $`\sigma_m(P)^{-1}`. -/
 private theorem IsClassicalElliptic.exists_comp_sub_id_mem_neg_one [SigmaCompactSpace M]
     (hPe : IsClassicalElliptic m P) (hPs : IsProperlySupported P) :
     ∃ Q ∈ classicalPseudodifferentialOperators (-m),
@@ -266,9 +280,9 @@ variable (hP : P ∈ classicalPseudodifferentialOperators m)
 
 include hP hQ hPQ
 
-/-- **The principal symbols of an operator and of a right parametrix are inverse.** If `P` has
-order `m`, `Q` has order `-m` and `P ∘ Q - 1` has order `-1`, then
-`σ_m(P)(x, ξ) σ_{-m}(Q)(x, ξ) = 1` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *The principal symbols of an operator and of a right parametrix are inverse.* If {lean}`P` has
+order {lean}`m`, {lean}`Q` has order $`-m` and $`P \circ Q - 1` has order $`-1`, then
+$`\sigma_m(P)(x, \xi) \sigma_{-m}(Q)(x, \xi) = 1` at every nonzero covector $`\xi \in T^*_x M`. -/
 theorem classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     classicalPrincipalSymbol m P x ξ * classicalPrincipalSymbol (-m) Q x ξ = 1 := by
@@ -277,9 +291,10 @@ theorem classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem
     classicalPrincipalSymbol_add_of_mem_sub_one (by simpa using hPQ),
     classicalPrincipalSymbol_id x hξ]
 
-/-- **The principal symbol of a right parametrix.** If `P` has order `m`, `Q` has order `-m` and
-`P ∘ Q - 1` has order `-1`, then `σ_{-m}(Q)(x, ξ) = σ_m(P)(x, ξ)⁻¹` for every covector `ξ`. At
-`ξ = 0` both sides vanish. -/
+/-- *The principal symbol of a right parametrix.* If {lean}`P` has order {lean}`m`, {lean}`Q` has
+order $`-m` and $`P \circ Q - 1` has order $`-1`, then
+$`\sigma_{-m}(Q)(x, \xi) = \sigma_m(P)(x, \xi)^{-1}` for every covector {lean}`ξ`. At $`\xi = 0`
+both sides vanish. -/
 theorem classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol (-m) Q x ξ = (classicalPrincipalSymbol m P x ξ)⁻¹ := by
@@ -288,15 +303,16 @@ theorem classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem (x : M)
   · exact eq_inv_of_mul_eq_one_right
       (classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem hP hQ hPQ hξ)
 
-/-- **An operator with a right parametrix is elliptic.** If `P` has order `m` and there is an
-operator `Q` of order `-m` such that `P ∘ Q - 1` has order `-1`, then `P` is elliptic. -/
+/-- *An operator with a right parametrix is elliptic.* If {lean}`P` has order {lean}`m` and there is
+an operator {lean}`Q` of order $`-m` such that $`P \circ Q - 1` has order $`-1`, then {lean}`P` is
+elliptic. -/
 theorem isClassicalElliptic_left_of_comp_sub_id_mem : IsClassicalElliptic m P :=
   isClassicalElliptic_iff.2 fun _ ↦ isClassicalEllipticAt_iff.2 fun _ hξ ↦
     left_ne_zero_of_mul_eq_one
       (classicalPrincipalSymbol_mul_classicalPrincipalSymbol_of_comp_sub_id_mem hP hQ hPQ hξ)
 
-/-- **A right parametrix is elliptic.** If `P` has order `m` and `Q` is an operator of order `-m`
-such that `P ∘ Q - 1` has order `-1`, then `Q` is elliptic. -/
+/-- *A right parametrix is elliptic.* If {lean}`P` has order {lean}`m` and {lean}`Q` is an operator
+of order $`-m` such that $`P \circ Q - 1` has order $`-1`, then {lean}`Q` is elliptic. -/
 theorem isClassicalElliptic_right_of_comp_sub_id_mem : IsClassicalElliptic (-m) Q :=
   isClassicalElliptic_iff.2 fun _ ↦ isClassicalEllipticAt_iff.2 fun _ hξ ↦
     right_ne_zero_of_mul_eq_one
@@ -304,10 +320,10 @@ theorem isClassicalElliptic_right_of_comp_sub_id_mem : IsClassicalElliptic (-m) 
 
 end PrincipalSymbol
 
-/-- **Compositions of elliptic operators are elliptic.** If `P` is an elliptic classical
-pseudodifferential operator of order `m'` and `Q` one of order `m`, then `P ∘ Q` is elliptic of
-order `m' + m`: its principal symbol is the product of theirs
-(`TauCeti.classicalPrincipalSymbol_comp`). -/
+/-- *Compositions of elliptic operators are elliptic.* If {lean}`P` is an elliptic classical
+pseudodifferential operator of order {lean}`m'` and {lean}`Q` one of order {lean}`m`, then
+$`P \circ Q` is elliptic of order $`m' + m`: its principal symbol is the product of theirs
+({name}`TauCeti.classicalPrincipalSymbol_comp`). -/
 theorem IsClassicalElliptic.comp {m' : ℝ} (hP : P ∈ classicalPseudodifferentialOperators m')
     (hQ : Q ∈ classicalPseudodifferentialOperators m) (hPe : IsClassicalElliptic m' P)
     (hQe : IsClassicalElliptic m Q) : IsClassicalElliptic (m' + m) (P ∘ₗ Q) :=
@@ -316,19 +332,20 @@ theorem IsClassicalElliptic.comp {m' : ℝ} (hP : P ∈ classicalPseudodifferent
     exact mul_ne_zero (isClassicalEllipticAt_iff.1 (isClassicalElliptic_iff.1 hPe x) ξ hξ)
       (isClassicalEllipticAt_iff.1 (isClassicalElliptic_iff.1 hQe x) ξ hξ)
 
-/-! ### Parametrices modulo operators of order `-∞` -/
+/-! ### Parametrices modulo operators of order $`-\infty` -/
 
-/-- **Parametrices of elliptic operators.** On a σ-compact manifold `M`, let `P` be a properly
-supported elliptic operator of order `m`: its principal symbol of order `m` vanishes at no nonzero
-covector (so `P` is a classical pseudodifferential operator of order `m`,
-`TauCeti.IsClassicalElliptic.mem_of_isProperlySupported`). Then there is a classical
-pseudodifferential operator `Q` of order `-m` that inverts `P` modulo operators of order `-∞` on
-both sides: `P ∘ Q - 1` and `Q ∘ P - 1` have order `-∞`.
+/-- *Parametrices of elliptic operators.* On a σ-compact manifold {lean}`M`, let {lean}`P` be a
+properly supported elliptic operator of order {lean}`m`: its principal symbol of order {lean}`m`
+vanishes at no nonzero covector (so {lean}`P` is a classical pseudodifferential operator of order
+{lean}`m`, {name}`TauCeti.IsClassicalElliptic.mem_of_isProperlySupported`). Then there is a
+classical pseudodifferential operator $`Q` of order $`-m` that inverts {lean}`P` modulo operators of
+order $`-\infty` on both sides: $`P \circ Q - 1` and $`Q \circ P - 1` have order $`-\infty`.
 
-The parametrix `Q` is unique modulo operators of order `-∞`
-(`TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`),
-elliptic of order `-m` (`TauCeti.isClassicalElliptic_right_of_comp_sub_id_mem`) and its
-principal symbol is `σ_m(P)⁻¹` (`TauCeti.classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem`). -/
+The parametrix $`Q` is unique modulo operators of order $`-\infty`
+({forward}`TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators`),
+elliptic of order $`-m` ({name}`TauCeti.isClassicalElliptic_right_of_comp_sub_id_mem`) and its
+principal symbol is $`\sigma_m(P)^{-1}`
+({name}`TauCeti.classicalPrincipalSymbol_eq_inv_of_comp_sub_id_mem`). -/
 theorem IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators
     [SigmaCompactSpace M] (hPe : IsClassicalElliptic m P) (hPs : IsProperlySupported P) :
     ∃ Q ∈ classicalPseudodifferentialOperators (-m),
@@ -354,12 +371,13 @@ theorem IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOp
   exact ⟨Q₀ ∘ₗ S, hR, hPR,
     right_comp_sub_id_mem_smoothingPseudodifferentialOperators hL hR hLP hPR hP⟩
 
-/-- **Parametrices modulo operators of finite order.** On a compact manifold `M`, let `P` be an
-elliptic operator of order `m`. For every `N : ℕ` there is a classical pseudodifferential operator
-`Q` of order `-m` that inverts `P` modulo operators of order `-N` on both sides: `P ∘ Q - 1` and
-`Q ∘ P - 1` are classical pseudodifferential operators of order `-N`. The parametrix of
-`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators` does,
-since every operator on a compact manifold is properly supported. -/
+/-- *Parametrices modulo operators of finite order.* On a compact manifold {lean}`M`, let {lean}`P`
+be an elliptic operator of order {lean}`m`. For every $`N : \mathbb{N}` there is a classical
+pseudodifferential operator $`Q` of order $`-m` that inverts {lean}`P` modulo operators of order
+$`-N` on both sides: $`P \circ Q - 1` and $`Q \circ P - 1` are classical pseudodifferential
+operators of order $`-N`. The parametrix of
+{name}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`
+does, since every operator on a compact manifold is properly supported. -/
 theorem IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOperators
     [CompactSpace M] (hPe : IsClassicalElliptic m P) (N : ℕ) :
     ∃ Q ∈ classicalPseudodifferentialOperators (-m),
@@ -370,10 +388,10 @@ theorem IsClassicalElliptic.exists_comp_sub_id_mem_classicalPseudodifferentialOp
   ⟨Q, hQ, smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators _ hPQ,
     smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators _ hQP⟩
 
-/-- **Ellipticity is invertibility modulo operators of order `-∞`.** On a σ-compact manifold, a
-classical pseudodifferential operator `P` of order `m` is elliptic exactly when it has a two-sided
-parametrix of order `-m`: an operator `Q` of order `-m` with `P ∘ Q - 1` and `Q ∘ P - 1` of order
-`-∞`. -/
+/-- *Ellipticity is invertibility modulo operators of order $`-\infty`.* On a σ-compact manifold, a
+classical pseudodifferential operator {lean}`P` of order {lean}`m` is elliptic exactly when it has a
+two-sided parametrix of order $`-m`: an operator $`Q` of order $`-m` with $`P \circ Q - 1` and
+$`Q \circ P - 1` of order $`-\infty`. -/
 theorem isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferentialOperators
     [SigmaCompactSpace M] (hP : P ∈ classicalPseudodifferentialOperators m) :
     IsClassicalElliptic m P ↔ ∃ Q ∈ classicalPseudodifferentialOperators (-m),
@@ -384,10 +402,10 @@ theorem isClassicalElliptic_iff_exists_comp_sub_id_mem_smoothingPseudodifferenti
     fun ⟨_, hQ, hPQ, _⟩ ↦ isClassicalElliptic_left_of_comp_sub_id_mem hP hQ
       (smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators _ hPQ)⟩
 
-/-- **Parametrices are unique modulo operators of order `-∞`.** Let `Q` be a two-sided parametrix
-of a classical pseudodifferential operator `P` modulo operators of order `-∞`. A classical
-pseudodifferential operator `Q'` is also a two-sided parametrix of `P` exactly when `Q' - Q` has
-order `-∞`. -/
+/-- *Parametrices are unique modulo operators of order $`-\infty`.* Let {lean}`Q` be a two-sided
+parametrix of a classical pseudodifferential operator {lean}`P` modulo operators of order
+$`-\infty`. A classical pseudodifferential operator {lean}`Q'` is also a two-sided parametrix of
+{lean}`P` exactly when $`Q' - Q` has order $`-\infty`. -/
 theorem comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_smoothingPseudodifferentialOperators
     {m' m'' : ℝ} {Q' : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}

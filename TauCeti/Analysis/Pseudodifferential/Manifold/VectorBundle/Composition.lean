@@ -12,84 +12,93 @@ import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
 import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal symbols of compositions of pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F`, `G` smooth complex vector bundles over `M`
-with finite-dimensional model fibres. If `P : Γ(E) → Γ(F)` and `R : Γ(F) → Γ(G)` are classical
-pseudodifferential operators of orders `m` and `m'`, then `R ∘ P` has order `m' + m`
-(`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`). This file shows that its
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F`, $`G` smooth complex vector
+bundles over $`M` with finite-dimensional model fibres. If $`P : \Gamma(E) \to \Gamma(F)` and
+$`R : \Gamma(F) \to \Gamma(G)` are classical pseudodifferential operators of orders $`m` and $`m'`,
+then $`R \circ P` has order $`m' + m`
+({name}`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`). This file shows that its
 principal symbol is the composition of the principal symbols
-(`TauCeti.sectionClassicalPrincipalSymbol_comp`):
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_comp`):
 
-`σ_{m'+m}(R ∘ P)(x, ξ) = σ_{m'}(R)(x, ξ) ∘ σ_m(P)(x, ξ) : E_x → G_x`.
+$`\sigma_{m'+m}(R \circ P)(x, \xi) = \sigma_{m'}(R)(x, \xi) \circ \sigma_m(P)(x, \xi) : E_x \to G_x`.
 
-This is the bundle form of the scalar `TauCeti.classicalPrincipalSymbol_comp`. In contrast with the
-scalar case, the principal symbols are linear maps between the fibres, which need not commute, so
-the order of the factors matters.
+This is the bundle form of the scalar {name}`TauCeti.classicalPrincipalSymbol_comp`. In contrast
+with the scalar case, the principal symbols are linear maps between the fibres, which need not
+commute, so the order of the factors matters.
 
-The file also computes the full symbol of a composition in a chart, beyond its principal part. In
-a chart over whose source the bundles are trivial, let `a` and `b` be the symbols of the chart
-compressions of `R` and `P`, and `X` a cutoff in the chart read on `M`, with the cutoff on the
-input of `R` equal to `1` on the support of `X`. Then `a # b` is the symbol of the chart
-compression of `R ∘ X P`
-(`TauCeti.quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp`), the bundle
-form of `TauCeti.quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_mulLeft_comp`.
+The file also computes the full symbol of a composition in a chart, beyond its principal part. In a
+chart over whose source the bundles are trivial, let $`a` and $`b` be the symbols of the chart
+compressions of $`R` and $`P`, and $`X` a cutoff in the chart read on $`M`, with the cutoff on the
+input of $`R` equal to $`1` on the support of $`X`. Then `a # b` is the symbol of the chart
+compression of $`R \circ X P`
+({forward}`TauCeti.quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp`), the
+bundle form of
+{name}`TauCeti.quantizeSchwartzValue_sharp_eq_complexChartCompression_comp_mulLeft_comp`.
 
 ## The argument
 
 The principal symbol is read off from the matrix entries `f ↦ χ ℓ(t'' (R (P (f ψ t⁻¹ v))))` of
-`R ∘ P` (`TauCeti.sectionClassicalPrincipalSymbol_eq_iff`). Insert a frame of `F` near `x`: for a
-trivialization `t'` of `F` at `x`, a cutoff `ρ` supported in its base set and a cutoff `θ` supported
-where `ρ = 1`, every section `s` of `F` is
+$`R \circ P` ({name}`TauCeti.sectionClassicalPrincipalSymbol_eq_iff`). Insert a frame of $`F` near
+$`x`: for a trivialization $`t'` of $`F` at $`x`, a cutoff $`\rho` supported in its base set and a
+cutoff $`\theta` supported where $`\rho = 1`, every section $`s` of $`F` is
 
 `s = ∑ⱼ θ ρ bⱼ*(t' s) · ρ t'⁻¹ bⱼ + (1 - θ) s`
 
-(`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`). Applied to `s = P (f ψ t⁻¹ v)`,
-this writes the entry of `R ∘ P` as the sum over `j` of the compositions of an entry of `R`, the
-multiplication by `θ` and an entry of `P`, plus the entry of `R (1 - θ) P`. The scalar composition
-theorem computes the principal symbols of the first terms, and their sum over `j` is the matrix
-product of the entries of `σ(R)` and `σ(P)`. Near `x`, where a cutoff `θ₀` with `θ = 1` near its
-support equals `1`, the last entry agrees with that of `θ₀ R (1 - θ) P`, and `θ₀ R (1 - θ)` has
-order `-∞` by pseudolocality
-(`TauCeti.smul_comp_smul_mem_sectionSmoothingPseudodifferentialOperators`); so it does not
-contribute to the principal symbol at `x`.
+({name}`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`). Applied to
+`s = P (f ψ t⁻¹ v)`, this writes the entry of $`R \circ P` as the sum over $`j` of the compositions
+of an entry of $`R`, the multiplication by $`\theta` and an entry of $`P`, plus the entry of
+$`R (1 - \theta) P`. The scalar composition theorem computes the principal symbols of the first
+terms, and their sum over $`j` is the matrix product of the entries of $`\sigma(R)` and
+$`\sigma(P)`. Near $`x`, where a cutoff $`\theta_0` with $`\theta = 1` near its support equals $`1`,
+the last entry agrees with that of $`\theta_0 R (1 - \theta) P`, and $`\theta_0 R (1 - \theta)` has
+order $`-\infty` by pseudolocality
+({name}`TauCeti.smul_comp_smul_mem_sectionSmoothingPseudodifferentialOperators`); so it does not
+contribute to the principal symbol at $`x`.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_smul_left`,
-  `TauCeti.sectionClassicalPrincipalSymbol_comp_smul`: multiplying an operator by a smooth function
-  `g` on either side multiplies its principal symbol at `x` by `g(x)`.
-* `TauCeti.sectionClassicalPrincipalSymbol_smul_comp_smul_inv`,
-  `TauCeti.isSectionClassicalElliptic_smul_comp_smul_inv_iff`: conjugating an operator by a nowhere
-  vanishing smooth function `g`, `s ↦ g P (g⁻¹ s)`, changes neither its principal symbol nor its
-  ellipticity.
-* `TauCeti.sectionClassicalPrincipalSymbol_comp`: the principal symbol of a composition is the
-  composition of the principal symbols.
-* `TauCeti.sectionClassicalPrincipalSymbol_pow`: the principal symbol of a power is the power of
-  the principal symbol.
-* `TauCeti.IsSectionClassicalEllipticAt.comp`, `TauCeti.IsSectionClassicalElliptic.comp`: a
-  composition of elliptic operators is elliptic.
-* `TauCeti.sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators`,
-  `TauCeti.sectionClassicalPrincipalSymbol_sum_comp_comp`: the order and principal symbol of an
-  operator `∑ₖ Lₖ Tₖ Rₖ` assembled from blocks `Tₖ` through operators `Lₖ`, `Rₖ` of order `0`.
-* `LinearMap.IsPiDecomposition.sectionClassicalPrincipalSymbol`: the principal symbols of
-  operators of order `0` decomposing the sections into a finite product decompose the fibres.
-* `TauCeti.quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp`: in a chart
-  over which the bundles are trivial, the composition `a # b` of the symbols of chart compressions
-  of `R` and `P` is the symbol of the chart compression of `R ∘ X P`, where `X` is a cutoff in the
-  chart.
-* `TauCeti.sectionClassicalPrincipalSymbol_comp_eq_id_of_comp_sub_id_mem`: if `Q ∘ P - 1` has
-  order `-1`, with orders adding up to `0`, then `σ(Q) ∘ σ(P) = 1` at nonzero covectors.
-* `TauCeti.IsSectionClassicalEllipticAt.of_comp_sub_id_mem`: an operator which is invertible
-  modulo order `-1`, with an inverse on both sides, is elliptic.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_smul_left`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_smul`: multiplying an operator by a smooth
+  function $`g` on either side multiplies its principal symbol at $`x` by $`g(x)`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_smul_comp_smul_inv`,
+  {forward}`TauCeti.isSectionClassicalElliptic_smul_comp_smul_inv_iff`: conjugating an operator by a
+  nowhere vanishing smooth function $`g`, `s ↦ g P (g⁻¹ s)`, changes neither its principal symbol
+  nor its ellipticity.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp`: the principal symbol of a composition is
+  the composition of the principal symbols.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_pow`: the principal symbol of a power is the
+  power of the principal symbol.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt.comp`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.comp`: a composition of elliptic operators is
+  elliptic.
+* {forward}`TauCeti.sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_comp_comp`: the order and principal symbol
+  of an operator `∑ₖ Lₖ Tₖ Rₖ` assembled from blocks $`T_k` through operators $`L_k`, $`R_k` of
+  order $`0`.
+* {forward}`LinearMap.IsPiDecomposition.sectionClassicalPrincipalSymbol`: the principal symbols of
+  operators of order $`0` decomposing the sections into a finite product decompose the fibres.
+* {forward}`TauCeti.quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp`: in a
+  chart over which the bundles are trivial, the composition `a # b` of the symbols of chart
+  compressions of $`R` and $`P` is the symbol of the chart compression of $`R \circ X P`, where $`X`
+  is a cutoff in the chart.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_id_of_comp_sub_id_mem`: if
+  $`Q \circ P - 1` has order $`-1`, with orders adding up to $`0`, then
+  $`\sigma(Q) \circ \sigma(P) = 1` at nonzero covectors.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt.of_comp_sub_id_mem`: an operator which is
+  invertible modulo order $`-1`, with an inverse on both sides, is elliptic.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the principal
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the principal
   symbol of a composition of pseudodifferential operators between sections of vector bundles).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -116,8 +125,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Multiplication by smooth functions -/
 
-/-- If every entry of `Q` has, at `ξ ∈ T*ₓM`, `c` times the principal symbol of the corresponding
-entry of `P`, then `σ_m(Q)(x, ξ) = c σ_m(P)(x, ξ)`. -/
+/-- If every entry of {lean}`Q` has, at `ξ ∈ T*ₓM`, {lean}`c` times the principal symbol of the
+corresponding entry of {lean}`P`, then $`\sigma_m(Q)(x, \xi) = c \sigma_m(P)(x, \xi)`. -/
 private theorem sectionClassicalPrincipalSymbol_eq_smul_of_forall
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -142,8 +151,8 @@ private theorem sectionClassicalPrincipalSymbol_eq_smul_of_forall
   simp only [LinearMap.smul_apply, map_smul, smul_eq_mul]
   ring
 
-/-- **Multiplication on the left.** For a complex-valued smooth function `g`, the principal symbol
-of `s ↦ g P s` is `σ_m(g P)(x, ξ) = g(x) σ_m(P)(x, ξ)`. -/
+/-- *Multiplication on the left.* For a complex-valued smooth function {lean}`g`, the principal
+symbol of $`s \mapsto g P s` is $`\sigma_m(g P)(x, \xi) = g(x) \sigma_m(P)(x, \xi)`. -/
 theorem sectionClassicalPrincipalSymbol_smul_left
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M)
@@ -157,8 +166,8 @@ theorem sectionClassicalPrincipalSymbol_smul_left
   rw [sectionEntry_smul, classicalPrincipalSymbol_mulLeft_comp
     ((mem_sectionClassicalPseudodifferentialOperators_iff.1 hP).2 t ψ hψ v t' χ hχ ℓ)]
 
-/-- **Multiplication on the right.** For a complex-valued smooth function `g`, the principal symbol
-of `s ↦ P (g s)` is `σ_m(P g)(x, ξ) = g(x) σ_m(P)(x, ξ)`. -/
+/-- *Multiplication on the right.* For a complex-valued smooth function {lean}`g`, the principal
+symbol of `s ↦ P (g s)` is $`\sigma_m(P g)(x, \xi) = g(x) \sigma_m(P)(x, \xi)`. -/
 theorem sectionClassicalPrincipalSymbol_comp_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M)
@@ -172,8 +181,8 @@ theorem sectionClassicalPrincipalSymbol_comp_smul
   rw [sectionEntry_comp_smul, classicalPrincipalSymbol_comp_mulLeft
     ((mem_sectionClassicalPseudodifferentialOperators_iff.1 hP).2 t ψ hψ v t' χ hχ ℓ), mul_comm]
 
-/-- **Conjugation by a nowhere vanishing function.** For a unit `g` of the ring of complex smooth
-functions, the conjugate `s ↦ g P (g⁻¹ s)` has the principal symbol of `P`. -/
+/-- *Conjugation by a nowhere vanishing function.* For a unit {lean}`g` of the ring of complex
+smooth functions, the conjugate `s ↦ g P (g⁻¹ s)` has the principal symbol of {lean}`P`. -/
 theorem sectionClassicalPrincipalSymbol_smul_comp_smul_inv
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ˣ) (x : M)
@@ -190,8 +199,8 @@ theorem sectionClassicalPrincipalSymbol_smul_comp_smul_inv
       (comp_smul_mem_sectionClassicalPseudodifferentialOperators hP _),
     sectionClassicalPrincipalSymbol_comp_smul hP, smul_smul, hg, one_smul]
 
-/-- **Conjugation by a nowhere vanishing function preserves ellipticity.** For a unit `g` of the
-ring of complex smooth functions, the conjugate `s ↦ g P (g⁻¹ s)` is elliptic exactly when `P`
+/-- *Conjugation by a nowhere vanishing function preserves ellipticity.* For a unit {lean}`g` of the
+ring of complex smooth functions, the conjugate `s ↦ g P (g⁻¹ s)` is elliptic exactly when {lean}`P`
 is. -/
 theorem isSectionClassicalElliptic_smul_comp_smul_inv_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -216,11 +225,12 @@ variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimension
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V]
   [FiniteDimensional ℂ U] in
-/-- **Splitting an entry of a composition along a frame of the middle bundle.** Let `ρ` be a cutoff
-supported in the base set of a trivialization `t'` of `F`, and `θ` a cutoff supported where `ρ = 1`.
-Then the entry `f ↦ χ ℓ(t'' (R (P (f ψ t⁻¹ v))))` of `R ∘ P` is the sum over a basis `(bⱼ)` of `W`
-of the compositions of the entry of `R` with input frame `ρ t'⁻¹ bⱼ`, the multiplication by `θ`
-and the entry of `P` with output coordinate `ρ bⱼ*(t' ·)`, plus the entry of `R (1 - θ) P`. -/
+/-- *Splitting an entry of a composition along a frame of the middle bundle.* Let {lean}`ρ` be a
+cutoff supported in the base set of a trivialization {lean}`t'` of {lean}`F`, and {lean}`θ` a cutoff
+supported where $`\rho = 1`. Then the entry `f ↦ χ ℓ(t'' (R (P (f ψ t⁻¹ v))))` of $`R \circ P` is
+the sum over a basis $`(b_j)` of {lean}`W` of the compositions of the entry of {lean}`R` with input
+frame $`\rho t'^{-1} b_j`, the multiplication by {lean}`θ` and the entry of {lean}`P` with output
+coordinate $`\rho(b_j)\cdot(t' \cdot)`, plus the entry of $`R (1 - \theta) P`. -/
 private theorem sectionEntry_comp_eq_sum_add
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
     (ψ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ : tsupport ψ ⊆ t.baseSet) (v : V)
@@ -248,10 +258,11 @@ private theorem sectionEntry_comp_eq_sum_add
   simp only [map_add, map_sum, mul_one]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ U] in
-/-- **The part of a composition away from a point.** If the cutoff `θ` equals `1` near `x`, then
-every entry of `R (1 - θ) P` has principal symbol `0` of order `m' + m` at `x`: near `x` it agrees
-with the corresponding entry of `θ₀ R (1 - θ) P` for a cutoff `θ₀` equal to `1` near `x` with
-`θ = 1` near its support, and `θ₀ R (1 - θ)` has order `-∞` by pseudolocality. -/
+/-- *The part of a composition away from a point.* If the cutoff {lean}`θ` equals $`1` near
+{lean}`x`, then every entry of $`R (1 - \theta) P` has principal symbol $`0` of order $`m' + m` at
+{lean}`x`: near {lean}`x` it agrees with the corresponding entry of $`\theta_0 R (1 - \theta) P` for
+a cutoff $`\theta_0` equal to $`1` near {lean}`x` with $`\theta = 1` near its support, and
+$`\theta_0 R (1 - \theta)` has order $`-\infty` by pseudolocality. -/
 private theorem classicalPrincipalSymbol_sectionEntry_comp_one_sub_comp_eq_zero
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -294,9 +305,10 @@ private theorem classicalPrincipalSymbol_sectionEntry_comp_one_sub_comp_eq_zero
     (classicalPseudodifferentialOperators_le 1 (by norm_num) hS'e) hloc ξ,
     classicalPrincipalSymbol_eq_zero_of_mem_sub_one hS'e]
 
-/-- **The principal symbol of a composition** is the composition of the principal symbols:
-`σ_{m'+m}(R ∘ P)(x, ξ) = σ_{m'}(R)(x, ξ) ∘ σ_m(P)(x, ξ)` for classical pseudodifferential
-operators `P : Γ(E) → Γ(F)` of order `m` and `R : Γ(F) → Γ(G)` of order `m'`. -/
+/-- *The principal symbol of a composition* is the composition of the principal symbols:
+$`\sigma_{m'+m}(R \circ P)(x, \xi) = \sigma_{m'}(R)(x, \xi) \circ \sigma_m(P)(x, \xi)` for classical
+pseudodifferential operators $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` and
+$`R : \Gamma(F) \to \Gamma(G)` of order {lean}`m'`. -/
 theorem sectionClassicalPrincipalSymbol_comp
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
@@ -358,10 +370,11 @@ theorem sectionClassicalPrincipalSymbol_comp
   push_cast
   ring
 
-/-- **Composing with operators of order `0` on both sides.** For `B : Γ(G) → Γ(E)` and
-`A : Γ(F) → Γ(G')` of order `0` and `P : Γ(E) → Γ(F)` of order `m`,
-`σ_m(A ∘ P ∘ B)(x, ξ) = σ₀(A)(x, ξ) ∘ σ_m(P)(x, ξ) ∘ σ₀(B)(x, ξ)`. This is the principal symbol
-of an entry `prᵢ ∘ P ∘ inⱼ` of an operator between direct sums, and of a block `inᵢ ∘ Pᵢⱼ ∘ prⱼ`. -/
+/-- *Composing with operators of order $`0` on both sides.* For $`B : \Gamma(G) \to \Gamma(E)` and
+$`A : \Gamma(F) \to \Gamma(G')` of order $`0` and $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`,
+$`\sigma_m(A \circ P \circ B)(x, \xi) = \sigma_0(A)(x, \xi) \circ \sigma_m(P)(x, \xi) \circ \sigma_0(B)(x, \xi)`.
+This is the principal symbol of an entry $`pr_i \circ P \circ in_j` of an operator between direct
+sums, and of a block $`in_i \circ P_{ij} \circ pr_j`. -/
 theorem sectionClassicalPrincipalSymbol_comp_comp {U' : Type*} [NormedAddCommGroup U']
     [NormedSpace ℂ U'] [FiniteDimensional ℂ U'] {G' : M → Type*}
     [TopologicalSpace (TotalSpace U' G')] [∀ x, AddCommGroup (G' x)] [∀ x, Module ℝ (G' x)]
@@ -383,10 +396,11 @@ theorem sectionClassicalPrincipalSymbol_comp_comp {U' : Type*} [NormedAddCommGro
   exact h
 
 omit [FiniteDimensional ℂ W] in
-/-- **The principal symbol of a power** is the power of the principal symbol:
-`σ_{k m}(P ^ k)(x, ξ) = σ_m(P)(x, ξ) ^ k` for a classical pseudodifferential operator
-`P : Γ(E) → Γ(E)` of order `m` and a nonzero covector `ξ`. The covector must be nonzero for
-`k = 0`, since the principal symbol of the identity vanishes at the zero covector. -/
+/-- *The principal symbol of a power* is the power of the principal symbol:
+$`\sigma_{k m}(P^k)(x, \xi) = \sigma_m(P)(x, \xi)^k` for a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(E)` of order {lean}`m` and a nonzero covector {lean}`ξ`. The covector
+must be nonzero for $`k = 0`, since the principal symbol of the identity vanishes at the zero
+covector. -/
 theorem sectionClassicalPrincipalSymbol_pow
     {P : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (k : ℕ) (x : M)
@@ -405,8 +419,9 @@ theorem sectionClassicalPrincipalSymbol_pow
 
 /-! ### Ellipticity -/
 
-/-- **Compositions of elliptic operators are elliptic.** If `P : Γ(E) → Γ(F)` of order `m` and
-`R : Γ(F) → Γ(G)` of order `m'` are elliptic at `x`, then so is `R ∘ P`, of order `m' + m`. -/
+/-- *Compositions of elliptic operators are elliptic.* If $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` and $`R : \Gamma(F) \to \Gamma(G)` of order {lean}`m'` are elliptic at {lean}`x`, then so
+is $`R \circ P`, of order $`m' + m`. -/
 theorem IsSectionClassicalEllipticAt.comp
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {x : M}
@@ -417,7 +432,7 @@ theorem IsSectionClassicalEllipticAt.comp
     exact (isSectionClassicalEllipticAt_iff.1 hRx ξ hξ).comp
       (isSectionClassicalEllipticAt_iff.1 hPx ξ hξ)
 
-/-- **Compositions of elliptic operators are elliptic.** -/
+/-- *Compositions of elliptic operators are elliptic.* -/
 theorem IsSectionClassicalElliptic.comp
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -438,12 +453,14 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ U G 𝓘(ℝ, CoordinateSpace n)] in
-/-- **The chart symbol of `R ∘ X P`.** Let `X` be a cutoff `χ` in the chart target read on `M`,
-`χ ∘ e` on the chart source and `0` off it, and let `χ₂` equal `1` on the support of `χ`. If `a`
-and `b` are the symbols of the chart compressions of `R : Γ(F) → Γ(G)` by `φ`, `χ₂` and of
-`P : Γ(E) → Γ(F)` by `χ`, `ψ`, read in trivializations of `E`, `F` and `G` over the chart source,
-then `a # b` is the symbol of the chart compression of `R ∘ X P` by `φ` and `ψ`: the factor `X`
-keeps the output of `P` inside the chart, where it is read off by `Op(b)`. -/
+/-- *The chart symbol of $`R \circ X P`.* Let $`X` be a cutoff {lean}`χ` in the chart target read on
+{lean}`M`, $`\chi \circ e` on the chart source and $`0` off it, and let {lean}`χ₂` equal $`1` on the
+support of {lean}`χ`. If {lean}`a` and {lean}`b` are the symbols of the chart compressions of
+$`R : \Gamma(F) \to \Gamma(G)` by {lean}`φ`, {lean}`χ₂` and of $`P : \Gamma(E) \to \Gamma(F)` by
+{lean}`χ`, {lean}`ψ`, read in trivializations of {lean}`E`, {lean}`F` and {lean}`G` over the chart
+source, then `a # b` is the symbol of the chart compression of $`R \circ X P` by {lean}`φ` and
+{lean}`ψ`: the factor $`X` keeps the output of {lean}`P` inside the chart, where it is read off by
+$`\operatorname{Op}(b)`. -/
 theorem quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp
     {φ ψ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ₂ : ∀ y ∈ tsupport χ, χ₂ y = 1)
     {a : ClassicalSymbol n W U m'} {b : ClassicalSymbol n V W m}
@@ -511,8 +528,10 @@ variable {ι : Type*} [Fintype ι]
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); UX k, X k⟯}
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- An operator `∑ₖ Lₖ Tₖ Rₖ : Γ(E) → Γ(F)` assembled from blocks `Tₖ : Γ(Xₖ) → Γ(Yₖ)` of order
-`m`, through operators `Rₖ : Γ(E) → Γ(Xₖ)` and `Lₖ : Γ(Yₖ) → Γ(F)` of order `0`, has order `m`. -/
+/-- An operator `∑ₖ Lₖ Tₖ Rₖ : Γ(E) → Γ(F)` assembled from blocks
+$`T_k : \Gamma(X_k) \to \Gamma(Y_k)` of order {lean}`m`, through operators
+$`R_k : \Gamma(E) \to \Gamma(X_k)` and $`L_k : \Gamma(Y_k) \to \Gamma(F)` of order $`0`, has order
+{lean}`m`. -/
 theorem sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators
     (hL : ∀ k, L k ∈ sectionClassicalPseudodifferentialOperators 0)
     (hT : ∀ k, T k ∈ sectionClassicalPseudodifferentialOperators m)
@@ -521,8 +540,8 @@ theorem sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators
   Submodule.sum_mem _ fun k _ ↦
     comp_comp_mem_sectionClassicalPseudodifferentialOperators (hL k) (hT k) (hR k)
 
-/-- The principal symbol of `∑ₖ Lₖ Tₖ Rₖ`, for `Tₖ` of order `m` and `Lₖ`, `Rₖ` of order `0`, is
-`∑ₖ σ₀(Lₖ) σ_m(Tₖ) σ₀(Rₖ)`. -/
+/-- The principal symbol of `∑ₖ Lₖ Tₖ Rₖ`, for $`T_k` of order {lean}`m` and $`L_k`, $`R_k` of order
+$`0`, is `∑ₖ σ₀(Lₖ) σ_m(Tₖ) σ₀(Rₖ)`. -/
 theorem sectionClassicalPrincipalSymbol_sum_comp_comp
     (hL : ∀ k, L k ∈ sectionClassicalPseudodifferentialOperators 0)
     (hT : ∀ k, T k ∈ sectionClassicalPseudodifferentialOperators m)
@@ -541,9 +560,9 @@ variable {J : ∀ k, Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); UX k, X k⟯ →�
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {p : ∀ k, Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); UX k, X k⟯}
 
-/-- The principal symbols of order `0` of operators `Jₖ : Γ(Xₖ) → Γ(E)` and `pₖ : Γ(E) → Γ(Xₖ)`
-that decompose `Γ(E)` into the `Γ(Xₖ)` decompose the fibre `E_x` into the `Xₖ x`, at every
-nonzero covector. -/
+/-- The principal symbols of order $`0` of operators $`J_k : \Gamma(X_k) \to \Gamma(E)` and
+$`p_k : \Gamma(E) \to \Gamma(X_k)` that decompose $`\Gamma(E)` into the $`\Gamma(X_k)` decompose the
+fibre $`E_x` into the $`X_k x`, at every nonzero covector. -/
 theorem _root_.LinearMap.IsPiDecomposition.sectionClassicalPrincipalSymbol
     (h : LinearMap.IsPiDecomposition J p)
     (hJ : ∀ k, J k ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -575,9 +594,10 @@ section Inverse
 variable {m' : ℝ}
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
-/-- **Left inverses modulo lower order.** Let `P : Γ(E) → Γ(F)` have order `m` and
-`Q : Γ(F) → Γ(E)` order `m'`, with `m' + m = 0`. If `Q ∘ P - 1` has order `-1`, then
-`σ_{m'}(Q)(x, ξ) ∘ σ_m(P)(x, ξ)` is the identity of `E_x` at every nonzero covector `ξ`. -/
+/-- *Left inverses modulo lower order.* Let $`P : \Gamma(E) \to \Gamma(F)` have order {lean}`m` and
+$`Q : \Gamma(F) \to \Gamma(E)` order {lean}`m'`, with $`m' + m = 0`. If $`Q \circ P - 1` has order
+$`-1`, then $`\sigma_{m'}(Q)(x, \xi) \circ \sigma_m(P)(x, \xi)` is the identity of $`E_x` at every
+nonzero covector {lean}`ξ`. -/
 theorem sectionClassicalPrincipalSymbol_comp_eq_id_of_comp_sub_id_mem
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m' + m = 0)
@@ -590,9 +610,10 @@ theorem sectionClassicalPrincipalSymbol_comp_eq_id_of_comp_sub_id_mem
     sectionClassicalPrincipalSymbol_add_of_mem_sub_one (by rwa [zero_sub]),
     sectionClassicalPrincipalSymbol_id x hξ]
 
-/-- **Operators invertible modulo lower order are elliptic.** Let `P : Γ(E) → Γ(F)` have order `m`
-and `Q : Γ(F) → Γ(E)` order `m'`, with `m' + m = 0`. If `Q ∘ P - 1` and `P ∘ Q - 1` have
-order `-1`, then `P` is elliptic of order `m` at every point. -/
+/-- *Operators invertible modulo lower order are elliptic.* Let $`P : \Gamma(E) \to \Gamma(F)` have
+order {lean}`m` and $`Q : \Gamma(F) \to \Gamma(E)` order {lean}`m'`, with $`m' + m = 0`. If
+$`Q \circ P - 1` and $`P \circ Q - 1` have order $`-1`, then {lean}`P` is elliptic of order
+{lean}`m` at every point. -/
 theorem IsSectionClassicalEllipticAt.of_comp_sub_id_mem
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m' + m = 0)

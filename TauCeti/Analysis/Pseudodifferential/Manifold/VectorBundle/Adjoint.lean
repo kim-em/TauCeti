@@ -17,152 +17,169 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E` and `F` be smooth complex vector bundles of finite
-rank over `M` and let `μ` be a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`). The fibres carry smooth real inner products that are
-invariant under multiplication by `i`; these are exactly the real parts of Hermitian metrics
-`⟪v, w⟫_ℂ = ⟪v, w⟫ - i ⟪v, i w⟫` (`TauCeti.extendRCLike_innerₗ_apply`). An operator
-`Q : Γ(F) → Γ(E)` is a formal adjoint of `P : Γ(E) → Γ(F)` when `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`
-for compactly supported smooth sections (`LinearMap.IsFormalAdjoint`, for the real inner
-products). For complex-linear `P` and `Q` this is the same as the identity for the Hermitian
-metrics, since the imaginary part of `⟪v, w⟫_ℂ` is `-⟪v, i w⟫`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E` and $`F` be smooth complex vector
+bundles of finite rank over $`M` and let $`\mu` be a measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`). The fibres carry smooth real inner products that are
+invariant under multiplication by $`i`; these are exactly the real parts of Hermitian metrics
+$`\langle v, w\rangle_{\mathbb{C}} = \langle v, w\rangle - i \langle v, i w\rangle`
+({name}`TauCeti.extendRCLike_innerₗ_apply`). An operator $`Q : \Gamma(F) \to \Gamma(E)` is a formal
+adjoint of $`P : \Gamma(E) \to \Gamma(F)` when
+$`\int \langle P u, v\rangle \, d\mu = \int \langle u, Q v\rangle \, d\mu` for compactly supported
+smooth sections ({name}`LinearMap.IsFormalAdjoint`, for the real inner products). For complex-linear
+$`P` and $`Q` this is the same as the identity for the Hermitian metrics, since the imaginary part
+of $`\langle v, w\rangle_{\mathbb{C}}` is $`-\langle v, i w\rangle`.
 
-This file shows that a properly supported formal adjoint of a classical pseudodifferential
-operator `P` of order `m` from `E` to `F` (`TauCeti.sectionClassicalPseudodifferentialOperators`)
-is a classical pseudodifferential operator of order `m` from `F` to `E`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`). This is the bundle
-form of the scalar theorem
-`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, to which it is
-reduced. As there, proper support of `Q` is a hypothesis: the adjoint identity only involves the
-values of `Q` on compactly supported sections.
+This file shows that a properly supported formal adjoint of a classical pseudodifferential operator
+$`P` of order $`m` from $`E` to $`F` ({name}`TauCeti.sectionClassicalPseudodifferentialOperators`)
+is a classical pseudodifferential operator of order $`m` from $`F` to $`E`
+({forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`). This is the
+bundle form of the scalar theorem
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`, to which it is
+reduced. As there, proper support of $`Q` is a hypothesis: the adjoint identity only involves the
+values of $`Q` on compactly supported sections.
 
-Its principal symbol is the adjoint of that of `P`: for every covector `ξ ∈ T*ₓM`,
-`⟪σ_m(P)(x, ξ) u, w⟫ = ⟪u, σ_m(Q)(x, ξ) w⟫` for `u ∈ E_x` and `w ∈ F_x`
-(`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). This is the bundle form
-of the scalar `TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`, where the
-adjoint of a complex number is its conjugate. Consequently `Q` is elliptic exactly where `P` is,
-and a formally self-adjoint operator has symmetric principal symbols.
+Its principal symbol is the adjoint of that of $`P`: for every covector $`\xi \in T^*_x M`,
+$`\langle \sigma_m(P)(x, \xi) u, w\rangle = \langle u, \sigma_m(Q)(x, \xi) w\rangle` for
+$`u \in E_x` and $`w \in F_x`
+({forward}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). This is the bundle
+form of the scalar {name}`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`,
+where the adjoint of a complex number is its conjugate. Consequently $`Q` is elliptic exactly where
+$`P` is, and a formally self-adjoint operator has symmetric principal symbols.
 
-On every σ-compact manifold of positive dimension, compact or not, with `μ` finite on compact
-sets, every classical pseudodifferential operator `P` of order `m` from `E` to `F` has a formal
-adjoint, a classical pseudodifferential operator of order `m` from `F` to `E`
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`), which is
-elliptic when `P` is
-(`TauCeti.IsSectionClassicalElliptic.exists_isSectionClassicalElliptic_isFormalAdjoint`). This is
-the bundle form of the scalar
-`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`, in
-the namespace `TauCeti`.
-For properly supported operators the adjoint identity on pairs of compactly supported sections
-already gives it whenever one of the two sections is compactly supported
-(`TauCeti.isFormalAdjoint_of_forall_isCompact_integral_inner_eq`).
-In the Fredholm theory of an elliptic operator between bundles over a compact manifold, the kernel
-of this adjoint describes the cokernel of the operator.
+On every σ-compact manifold of positive dimension, compact or not, with $`\mu` finite on compact
+sets, every classical pseudodifferential operator $`P` of order $`m` from $`E` to $`F` has a formal
+adjoint, a classical pseudodifferential operator of order $`m` from $`F` to $`E`
+({forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`), which
+is elliptic when $`P` is
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_isSectionClassicalElliptic_isFormalAdjoint`).
+This is the bundle form of the scalar
+{name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`,
+in the namespace TauCeti. For properly supported operators the adjoint identity on pairs of
+compactly supported sections already gives it whenever one of the two sections is compactly
+supported ({forward}`TauCeti.isFormalAdjoint_of_forall_isCompact_integral_inner_eq`). In the
+Fredholm theory of an elliptic operator between bundles over a compact manifold, the kernel of this
+adjoint describes the cokernel of the operator.
 
 ## The argument
 
-An entry `f ↦ χ ℓ(t' (Q (f ψ t⁻¹ w)))` of `Q` (`TauCeti.sectionEntry`) is read on functions `f`
-supported in a compact set `K`, on which `ψ t⁻¹ w` may be replaced by a compactly supported
-section `σ` (`IsCompact.exists_isCompact_tsupport_forall_smul_eq`). The values `y = Q (f σ) x`
-then lie over a compact set `K'`. Take finitely many compactly supported sections `sᵢ` of `E`
-forming a Parseval frame of every fibre over `K'` (`IsCompact.exists_sum_inner_smul_apply_eq`), so
-that `y = ½ ∑ᵢ ⟪sᵢ(x), y⟫_ℂ sᵢ(x)` (`TauCeti.sum_extendRCLike_innerₗ_smul_eq`). Applying the
-complex-linear functional `ℓ ∘ t'ₓ`, the entry is a sum of smooth multiples of the operators
-`f ↦ ⟪s, Q (f σ)⟫_ℂ` for the compactly supported sections `s = sᵢ`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`).
+An entry $`f \mapsto \chi \, \ell(t'(Q(f \psi t^{-1} w)))` of $`Q` ({name}`TauCeti.sectionEntry`) is
+read on functions $`f` supported in a compact set $`K`, on which $`\psi t^{-1} w` may be replaced by
+a compactly supported section $`\sigma`
+({name}`IsCompact.exists_isCompact_tsupport_forall_smul_eq`). The values $`y = Q(f \sigma)(x)` then
+lie over a compact set $`K'`. Take finitely many compactly supported sections $`s_i` of $`E` forming
+a Parseval frame of every fibre over $`K'` ({name}`IsCompact.exists_sum_inner_smul_apply_eq`), so
+that $`y = \frac{1}{2} \sum_i \langle s_i(x), y\rangle_{\mathbb{C}} \, s_i(x)`
+({name}`TauCeti.sum_extendRCLike_innerₗ_smul_eq`). Applying the complex-linear functional
+$`\mathcal{l} \circ t'_x`, the entry is a sum of smooth multiples of the operators
+$`f \mapsto \langle s, Q(f \sigma)\rangle_{\mathbb{C}}` for the compactly supported sections
+$`s = s_i`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`).
 
-Each of these is a properly supported formal adjoint, for `μ`, of the scalar operator
-`g ↦ ⟪σ, P (g s)⟫_ℂ`: the Hermitian metrics are conjugate-linear in the first argument and
-Hermitian (`TauCeti.extendRCLike_innerₗ_smul_left`, `TauCeti.conj_extendRCLike_innerₗ`), which
-turns the scalar adjoint identity into the adjoint identity of `P` and `Q` for the sections `g s`
-and `f σ` with the complex pairings
-(`LinearMap.IsFormalAdjoint.integral_complexInnerSection_eq`). Over the support of `σ`, the
-pairing with `σ` is a sum of cut-off frame coefficients with smooth coefficients, so
-`g ↦ ⟪σ, P (g s)⟫_ℂ` is a classical pseudodifferential operator of order `m` by
-`TauCeti.cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`.
+Each of these is a properly supported formal adjoint, for $`\mu`, of the scalar operator
+$`g \mapsto \langle \sigma, P(g s)\rangle_{\mathbb{C}}`: the Hermitian metrics are conjugate-linear
+in the first argument and Hermitian ({name}`TauCeti.extendRCLike_innerₗ_smul_left`,
+{name}`TauCeti.conj_extendRCLike_innerₗ`), which turns the scalar adjoint identity into the adjoint
+identity of $`P` and $`Q` for the sections $`g s` and $`f \sigma` with the complex pairings
+({name}`LinearMap.IsFormalAdjoint.integral_complexInnerSection_eq`). Over the support of $`\sigma`,
+the pairing with $`\sigma` is a sum of cut-off frame coefficients with smooth coefficients, so
+$`g \mapsto \langle \sigma, P(g s)\rangle_{\mathbb{C}}` is a classical pseudodifferential operator
+of order $`m` by
+{name}`TauCeti.cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`.
 The scalar theorem then applies.
 
-For the principal symbols, extend `u ∈ E_x` and `w ∈ F_x` to compactly supported sections `s` and
-`σ`. Near `x` the pairing with `σ` is a combination of the frame coefficients of a trivialization
-of `F` at `x`, so the principal symbol of `f ↦ ⟪σ, P (f s)⟫_ℂ` at `ξ` is
-`⟪σ(x), σ_m(P)(x, ξ) s(x)⟫_ℂ`, by
-`TauCeti.classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton`; likewise that of
-`g ↦ ⟪s, Q (g σ)⟫_ℂ` is `⟪s(x), σ_m(Q)(x, ξ) σ(x)⟫_ℂ`. These two scalar operators are formal
-adjoints of each other, so their principal symbols are complex conjugate, and taking real parts
-gives the identity for the fibre inner products.
+For the principal symbols, extend $`u \in E_x` and $`w \in F_x` to compactly supported sections $`s`
+and $`\sigma`. Near $`x` the pairing with $`\sigma` is a combination of the frame coefficients of a
+trivialization of $`F` at $`x`, so the principal symbol of
+$`f \mapsto \langle \sigma, P(f s)\rangle_{\mathbb{C}}` at $`\xi` is
+$`\langle \sigma(x), \sigma_m(P)(x, \xi) s(x)\rangle_{\mathbb{C}}`, by
+{name}`TauCeti.classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton`; likewise that
+of $`g \mapsto \langle s, Q(g \sigma)\rangle_{\mathbb{C}}` is
+$`\langle s(x), \sigma_m(Q)(x, \xi) \sigma(x)\rangle_{\mathbb{C}}`. These two scalar operators are
+formal adjoints of each other, so their principal symbols are complex conjugate, and taking real
+parts gives the identity for the fibre inner products.
 
-For the existence of formal adjoints, take a locally finite partition of unity `gᵢ` in charts,
-with compact supports and real values, and split `P` into the pieces `u ↦ gᵢ P (gⱼ u)`. Over the
-compact sets `supp gⱼ` and `supp gᵢ` take finite Parseval frames `(s k)` of `E` and `(σ l)` of `F`
-by compactly supported sections (`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`), with
-`y = ∑ₖ ⟪s k x, y⟫_ℂ • s k x` on every fibre of `E` over `supp gⱼ`, and likewise for `F`.
-Expanding `gⱼ u` and `gᵢ v` in them, `⟪P (gⱼ u), gᵢ v⟫` is the sum over `k` and `l` of the real
-parts of the scalar pairings of `Aₗₖ ⟪s k, gⱼ u⟫_ℂ` with `⟪σ l, gᵢ v⟫_ℂ`, for the scalar classical
-pseudodifferential operators `Aₗₖ f = ⟪σ l, P (f • s k)⟫_ℂ` of order `m`. With formal adjoints
-`Bₗₖ` of the `Aₗₖ` on compactly supported functions
-(`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`,
-in the namespace `TauCeti`), the operator
+For the existence of formal adjoints, take a locally finite partition of unity $`g_i` in charts,
+with compact supports and real values, and split $`P` into the pieces $`u \mapsto g_i P(g_j u)`.
+Over the compact sets $`\operatorname{supp}(g_j)` and $`\operatorname{supp}(g_i)` take finite
+Parseval frames $`(s k)` of $`E` and $`(\sigma l)` of $`F` by compactly supported sections
+({name}`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`), with
+$`y = \sum_k \langle s k x, y\rangle_{\mathbb{C}} \cdot s k x` on every fibre of $`E` over
+$`\operatorname{supp}(g_j)`, and likewise for $`F`. Expanding $`g_j u` and $`g_i v` in them,
+$`\langle P(g_j u), g_i v\rangle` is the sum over $`k` and $`l` of the real parts of the scalar
+pairings of $`A_{lk} \langle s k, g_j u\rangle_{\mathbb{C}}` with
+$`\langle \sigma l, g_i v\rangle_{\mathbb{C}}`, for the scalar classical pseudodifferential
+operators $`A_{lk} f = \langle \sigma l, P(f \cdot s k)\rangle_{\mathbb{C}}` of order $`m`. With
+formal adjoints $`B_{lk}` of the $`A_{lk}` on compactly supported functions
+({name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_inner_eq`,
+in the namespace TauCeti), the operator
 
-`v ↦ gⱼ ∑ₖ ∑ₗ Bₗₖ ⟪σ l, gᵢ v⟫_ℂ • s k`
+$`v \mapsto g_j \sum_k \sum_l B_{lk} \langle \sigma l, g_i v\rangle_{\mathbb{C}} \cdot s k`
 
-is a formal adjoint of the piece, with output in `supp gⱼ` and only depending on `v` over
-`supp gᵢ`. Proper support of `P` leaves only finitely many nonzero pieces near each compact set
-(`IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero`), so the
-locally finite sum `Q` of these formal adjoints is properly supported
-(`TauCeti.isSectionProperlySupported_locallyFiniteSum`), and it is a classical pseudodifferential
-operator of order `m` by the first part of this file. The construction is that of the transposes
-of `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`,
+is a formal adjoint of the piece, with output in $`\operatorname{supp}(g_j)` and only depending on
+$`v` over $`\operatorname{supp}(g_i)`. Proper support of $`P` leaves only finitely many nonzero
+pieces near each compact set
+({name (full := TauCeti.IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero)}`IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero`),
+so the locally finite sum $`Q` of these formal adjoints is properly supported
+({name}`TauCeti.isSectionProperlySupported_locallyFiniteSum`), and it is a classical
+pseudodifferential operator of order $`m` by the first part of this file. The construction is that
+of the transposes of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Transpose")}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`,
 with the Hermitian metrics in place of the complex-bilinear pairings.
 
 ## Main results
 
-* `TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`,
-  `TauCeti.classicalPrincipalSymbol_complexInnerSection_comp_comp_toSpanSingleton`: reading `P`
-  along a section `s` and pairing with a compactly supported section `σ` gives the scalar classical
-  pseudodifferential operator `f ↦ ⟪σ, P (f s)⟫_ℂ` of order `m`, with principal symbol
-  `⟪σ(x), σ_m(P)(x, ξ) s(x)⟫_ℂ`.
-* `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`: a properly
-  supported formal adjoint of a classical pseudodifferential operator of order `m` between vector
-  bundles is a classical pseudodifferential operator of order `m`.
-* `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_isFormalAdjoint`: likewise for
-  operators of order `-∞`.
-* `TauCeti.inner_complexCutoffPullback_smul_apply`: real chart cutoffs move across the pairing of
-  sections.
-* `TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`,
-  `TauCeti.restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAdjoint`: its
-  principal symbol is the adjoint of the principal symbol of `P`.
-* `TauCeti.isSymmetric_sectionClassicalPrincipalSymbol_of_isFormalAdjoint`: a formally
+* {forward}`TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`,
+  {forward}`TauCeti.classicalPrincipalSymbol_complexInnerSection_comp_comp_toSpanSingleton`: reading
+  $`P` along a section $`s` and pairing with a compactly supported section $`\sigma` gives the
+  scalar classical pseudodifferential operator
+  $`f \mapsto \langle \sigma, P(f s)\rangle_{\mathbb{C}}` of order $`m`, with principal symbol
+  $`\langle \sigma(x), \sigma_m(P)(x, \xi) s(x)\rangle_{\mathbb{C}}`.
+* {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`: a properly
+  supported formal adjoint of a classical pseudodifferential operator of order $`m` between vector
+  bundles is a classical pseudodifferential operator of order $`m`.
+* {forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_isFormalAdjoint`: likewise
+  for operators of order $`-\infty`.
+* {forward}`TauCeti.inner_complexCutoffPullback_smul_apply`: real chart cutoffs move across the
+  pairing of sections.
+* {forward}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`,
+  {forward}`TauCeti.restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAdjoint`:
+  its principal symbol is the adjoint of the principal symbol of $`P`.
+* {forward}`TauCeti.isSymmetric_sectionClassicalPrincipalSymbol_of_isFormalAdjoint`: a formally
   self-adjoint operator has symmetric principal symbols.
-* `TauCeti.bijective_sectionClassicalPrincipalSymbol_iff_of_isFormalAdjoint`,
-  `TauCeti.isSectionClassicalEllipticAt_iff_of_isFormalAdjoint`,
-  `TauCeti.isSectionClassicalElliptic_iff_of_isFormalAdjoint`: the principal symbol of the formal
-  adjoint is bijective exactly where that of `P` is, so the formal adjoint is elliptic exactly
-  where `P` is.
-* `TauCeti.mem_and_isSectionClassicalElliptic_of_isFormalAdjoint`: on a compact manifold, the
-  formal adjoint of an elliptic classical pseudodifferential operator of order `m` is an elliptic
-  classical pseudodifferential operator of order `m`.
-* `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
-  `TauCeti.isSectionClassicalElliptic_iff_of_forall_integral_inner_eq`,
-  `TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_forall_integral_inner_eq`: the same on a
-  compact manifold for bundles with Hermitian metrics and a formal adjoint for them; the principal
-  symbol of the formal adjoint is then the Hermitian adjoint of that of `P`.
-* `TauCeti.isFormalAdjoint_of_forall_isCompact_integral_inner_eq`: for properly supported
+* {forward}`TauCeti.bijective_sectionClassicalPrincipalSymbol_iff_of_isFormalAdjoint`,
+  {forward}`TauCeti.isSectionClassicalEllipticAt_iff_of_isFormalAdjoint`,
+  {forward}`TauCeti.isSectionClassicalElliptic_iff_of_isFormalAdjoint`: the principal symbol of the
+  formal adjoint is bijective exactly where that of $`P` is, so the formal adjoint is elliptic
+  exactly where $`P` is.
+* {forward}`TauCeti.mem_and_isSectionClassicalElliptic_of_isFormalAdjoint`: on a compact manifold,
+  the formal adjoint of an elliptic classical pseudodifferential operator of order $`m` is an
+  elliptic classical pseudodifferential operator of order $`m`.
+* {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
+  {forward}`TauCeti.isSectionClassicalElliptic_iff_of_forall_integral_inner_eq`,
+  {forward}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_forall_integral_inner_eq`: the same
+  on a compact manifold for bundles with Hermitian metrics and a formal adjoint for them; the
+  principal symbol of the formal adjoint is then the Hermitian adjoint of that of $`P`.
+* {forward}`TauCeti.isFormalAdjoint_of_forall_isCompact_integral_inner_eq`: for properly supported
   operators, the adjoint identity on compactly supported sections makes them formal adjoints.
-* `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`: on a
+* {forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`: on a
   σ-compact manifold of positive dimension, every classical pseudodifferential operator between
   bundles has a formal adjoint, which is a classical pseudodifferential operator of the same order.
-* `TauCeti.IsSectionClassicalElliptic.exists_isSectionClassicalElliptic_isFormalAdjoint`: the
-  formal adjoint of an elliptic operator is elliptic.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_isSectionClassicalElliptic_isFormalAdjoint`:
+  the formal adjoint of an elliptic operator is elliptic.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7
-  (adjoints on `ℝⁿ`) and §18.1 after Definition 18.1.20 (operators between sections of vector
-  bundles).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3) and §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7
+  (adjoints on $`\mathbb{R}^n`) and §18.1 after Definition 18.1.20 (operators between sections of
+  vector bundles).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3) and §8.
 -/
 
 public section
@@ -191,9 +208,9 @@ section Cutoff
 
 variable [T2Space M]
 
-/-- A real cutoff read on `M` through a chart moves across the pairing of sections of a bundle
-whose fibres carry real inner products. This is `TauCeti.inner_mul_complexCutoffPullback_apply`
-for sections of a bundle. -/
+/-- A real cutoff read on {lean}`M` through a chart moves across the pairing of sections of a bundle
+whose fibres carry real inner products. This is
+{name}`TauCeti.inner_mul_complexCutoffPullback_apply` for sections of a bundle. -/
 theorem inner_complexCutoffPullback_smul_apply {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (s σ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (x : M) :
@@ -218,8 +235,10 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E] in
-/-- Reading `P` along a section `s` of `E` and pairing the result with a compactly supported section
-`σ` of `F`, `f ↦ ⟪σ, P (f · s)⟫_ℂ`, gives a classical pseudodifferential operator of order `m`. -/
+/-- Reading {lean}`P` along a section {lean}`s` of {lean}`E` and pairing the result with a compactly
+supported section {lean}`σ` of {lean}`F`,
+$`f \mapsto \langle \sigma, P(f \cdot s)\rangle_{\mathbb{C}}`, gives a classical pseudodifferential
+operator of order {lean}`m`. -/
 theorem complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -234,9 +253,10 @@ theorem complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodiffere
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- Pairing with compactly supported sections turns the formal adjoint identity of `P` and `Q` into
-a scalar one: `g ↦ ⟪s, Q (g · σ)⟫_ℂ` is a formal adjoint of `f ↦ ⟪σ, P (f · s)⟫_ℂ`, for the complex
-inner product of `ℂ` and `μ`. -/
+/-- Pairing with compactly supported sections turns the formal adjoint identity of {lean}`P` and
+{lean}`Q` into a scalar one: $`g \mapsto \langle s, Q(g \cdot \sigma)\rangle_{\mathbb{C}}` is a
+formal adjoint of $`f \mapsto \langle \sigma, P(f \cdot s)\rangle_{\mathbb{C}}`, for the complex
+inner product of $`\mathbb{C}` and {lean}`μ`. -/
 private theorem integral_inner_complexInnerSection_comp_comp_toSpanSingleton_eq
     [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -266,11 +286,13 @@ private theorem integral_inner_complexInnerSection_comp_comp_toSpanSingleton_eq
     (ContMDiffSection.isCompact_tsupport_smul_function_of_normedAlgebra u hs)
     (ContMDiffSection.isCompact_tsupport_smul_function_of_normedAlgebra v hσ)
 
-/-- Reading `Q` along a compactly supported section `σ` of `F` and pairing the result with a
-compactly supported section `s` of `E`, `f ↦ ⟪s, Q (f · σ)⟫_ℂ`, gives a classical
-pseudodifferential operator of order `m`: it is a properly supported formal adjoint of the
-operator `g ↦ ⟪σ, P (g · s)⟫_ℂ` of
-`TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`. -/
+/-- Reading {lean}`Q` along a compactly supported section {lean}`σ` of {lean}`F` and pairing the
+result with a compactly supported section {lean}`s` of {lean}`E`,
+$`f \mapsto \langle s, Q(f \cdot \sigma)\rangle_{\mathbb{C}}`, gives a classical pseudodifferential
+operator of order {lean}`m`: it is a properly supported formal adjoint of the operator
+$`g \mapsto \langle \sigma, P(g \cdot s)\rangle_{\mathbb{C}}` of
+{name}`TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`.
+-/
 private theorem complexInnerSection_comp_comp_toSpanSingleton_mem_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -290,14 +312,15 @@ private theorem complexInnerSection_comp_comp_toSpanSingleton_mem_of_isFormalAdj
     (hQ.comp_comp_toSpanSingleton (fun r x h ↦ by simp [h]) σ) fun u v _ _ ↦
       integral_inner_complexInnerSection_comp_comp_toSpanSingleton_eq hE hF hPQ hs hσ u v
 
-/-- **Formal adjoints of pseudodifferential operators between vector bundles.** Let `E` and `F` be
-smooth complex vector bundles of finite rank over a manifold `M` modelled on `ℝⁿ`, whose fibres
-carry smooth real inner products invariant under multiplication by `i`, the real parts of
-Hermitian metrics, and let `μ` be a measure on `M`, finite on compact sets, with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`). If `P : Γ(E) → Γ(F)` is a classical
-pseudodifferential operator of order `m` and `Q : Γ(F) → Γ(E)` is a properly supported formal
-adjoint of `P` for these inner products and `μ` (`LinearMap.IsFormalAdjoint`), then `Q` is a
-classical pseudodifferential operator of order `m`. -/
+/-- *Formal adjoints of pseudodifferential operators between vector bundles.* Let {lean}`E` and
+{lean}`F` be smooth complex vector bundles of finite rank over a manifold {lean}`M` modelled on
+$`\mathbb{R}^n`, whose fibres carry smooth real inner products invariant under multiplication by
+$`i`, the real parts of Hermitian metrics, and let {lean}`μ` be a measure on {lean}`M`, finite on
+compact sets, with a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`). If
+$`P : \Gamma(E) \to \Gamma(F)` is a classical pseudodifferential operator of order {lean}`m` and
+$`Q : \Gamma(F) \to \Gamma(E)` is a properly supported formal adjoint of {lean}`P` for these inner
+products and {lean}`μ` ({name}`LinearMap.IsFormalAdjoint`), then {lean}`Q` is a classical
+pseudodifferential operator of order {lean}`m`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -332,11 +355,12 @@ theorem mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint
       rw [← h, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **Formal adjoints of operators of order `-∞` between bundles have order `-∞`.** Let `E` and
-`F` be smooth complex vector bundles whose fibres carry smooth real inner products invariant under
-multiplication by `i`, and let `μ` be a measure on `M`, finite on compact sets, with a smooth
-positive density. A properly supported formal adjoint `Q : Γ(F) → Γ(E)` of an operator
-`P : Γ(E) → Γ(F)` of order `-∞` has order `-∞`. -/
+/-- *Formal adjoints of operators of order $`-\infty` between bundles have order $`-\infty`.* Let
+{lean}`E` and {lean}`F` be smooth complex vector bundles whose fibres carry smooth real inner
+products invariant under multiplication by $`i`, and let {lean}`μ` be a measure on {lean}`M`, finite
+on compact sets, with a smooth positive density. A properly supported formal adjoint
+$`Q : \Gamma(F) \to \Gamma(E)` of an operator $`P : \Gamma(E) \to \Gamma(F)` of order $`-\infty` has
+order $`-\infty`. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -354,9 +378,10 @@ theorem mem_sectionSmoothingPseudodifferentialOperators_of_isFormalAdjoint
 /-! ### The principal symbol of a formal adjoint -/
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E] in
-/-- The principal symbol at `ξ ∈ T*ₓM` of `f ↦ ⟪σ, P (f · s)⟫_ℂ`
-(`TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`)
-is `⟪σ(x), σ_m(P)(x, ξ) s(x)⟫_ℂ`. -/
+/-- The principal symbol at $`\xi \in T^*_x M` of
+$`f \mapsto \langle \sigma, P(f \cdot s)\rangle_{\mathbb{C}}`
+({name}`TauCeti.complexInnerSection_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`)
+is $`\langle \sigma(x), \sigma_m(P)(x, \xi) s(x)\rangle_{\mathbb{C}}`. -/
 theorem classicalPrincipalSymbol_complexInnerSection_comp_comp_toSpanSingleton
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -370,12 +395,13 @@ theorem classicalPrincipalSymbol_complexInnerSection_comp_comp_toSpanSingleton
     (complexInnerSection_apply σ) hσ (fun y hy ↦ LinearMap.ext fun v ↦ by
       simp [Module.Dual.extendRCLike_apply, σ.eq_zero_of_notMem_tsupport hy]) x ξ
 
-/-- **The principal symbol of a formal adjoint is the adjoint of the principal symbol.** Under the
-hypotheses of `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, if `Q`
-is a properly supported formal adjoint of the classical pseudodifferential operator `P` of order
-`m`, then at every covector `ξ ∈ T*ₓM` the principal symbol `σ_m(Q)(x, ξ) : F_x → E_x` is the
-adjoint of `σ_m(P)(x, ξ) : E_x → F_x` for the inner products of the fibres:
-`⟪σ_m(P)(x, ξ) u, w⟫ = ⟪u, σ_m(Q)(x, ξ) w⟫`. -/
+/-- *The principal symbol of a formal adjoint is the adjoint of the principal symbol.* Under the
+hypotheses of {name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, if
+{lean}`Q` is a properly supported formal adjoint of the classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, then at every covector $`\xi \in T^*_x M` the principal symbol
+$`\sigma_m(Q)(x, \xi) : F_x \to E_x` is the adjoint of $`\sigma_m(P)(x, \xi) : E_x \to F_x` for the
+inner products of the fibres:
+$`\langle \sigma_m(P)(x, \xi) u, w\rangle = \langle u, \sigma_m(Q)(x, \xi) w\rangle`. -/
 theorem inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -407,11 +433,12 @@ theorem inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint
   -- The real inner products are the real parts of the complex pairings.
   simpa [extendRCLike_innerₗ_apply] using (congrArg Complex.re h).symm
 
-/-- **The principal symbol of a formal adjoint is the adjoint of the principal symbol**, as an
+/-- *The principal symbol of a formal adjoint is the adjoint of the principal symbol*, as an
 equation of real-linear maps between the fibres. Under the hypotheses of
-`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`, at every covector
-`ξ ∈ T*ₓM` the principal symbol `σ_m(Q)(x, ξ) : F_x → E_x` is the adjoint
-`LinearMap.adjoint` of `σ_m(P)(x, ξ) : E_x → F_x` for the inner products of the fibres. -/
+{name}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`, at every covector
+$`\xi \in T^*_x M` the principal symbol $`\sigma_m(Q)(x, \xi) : F_x \to E_x` is the adjoint
+{name}`LinearMap.adjoint` of $`\sigma_m(P)(x, \xi) : E_x \to F_x` for the inner products of the
+fibres. -/
 theorem restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -428,11 +455,11 @@ theorem restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAd
     simpa [real_inner_comm] using
       (inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint hμ hE hF hP hQ hPQ x ξ u w).symm
 
-/-- **Formally self-adjoint operators have symmetric principal symbols.** If a classical
-pseudodifferential operator `R : Γ(E) → Γ(E)` of order `m` is its own formal adjoint, for fibre
-inner products invariant under multiplication by `i` and a measure `μ` with a smooth positive
-density, then at every covector `ξ ∈ T*ₓM` its principal symbol `σ_m(R)(x, ξ)` is a symmetric
-endomorphism of `E_x`. -/
+/-- *Formally self-adjoint operators have symmetric principal symbols.* If a classical
+pseudodifferential operator $`R : \Gamma(E) \to \Gamma(E)` of order {lean}`m` is its own formal
+adjoint, for fibre inner products invariant under multiplication by $`i` and a measure {lean}`μ`
+with a smooth positive density, then at every covector $`\xi \in T^*_x M` its principal symbol
+$`\sigma_m(R)(x, \xi)` is a symmetric endomorphism of $`E_x`. -/
 theorem isSymmetric_sectionClassicalPrincipalSymbol_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -446,8 +473,8 @@ theorem isSymmetric_sectionClassicalPrincipalSymbol_of_isFormalAdjoint
   inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint hμ hE hE hR
     (mem_sectionClassicalPseudodifferentialOperators_iff.1 hR).1 hRR x ξ u v
 
-/-- Where the principal symbol of `P` is bijective, so is that of its formal adjoint: a linear map
-between fibres of finite dimension is bijective when its adjoint is. -/
+/-- Where the principal symbol of {lean}`P` is bijective, so is that of its formal adjoint: a linear
+map between fibres of finite dimension is bijective when its adjoint is. -/
 private theorem bijective_sectionClassicalPrincipalSymbol_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -472,11 +499,11 @@ private theorem bijective_sectionClassicalPrincipalSymbol_of_isFormalAdjoint
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (LinearEquiv.ofBijective _ hA).finrank_eq.symm).1 hinj⟩
 
-/-- **The principal symbol of a formal adjoint is bijective where that of `P` is.** Under the
-hypotheses of `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, at every
-covector `ξ ∈ T*ₓM` the principal symbol `σ_m(Q)(x, ξ)` of the formal adjoint `Q` is bijective
-exactly when `σ_m(P)(x, ξ)` is, since it is its adjoint
-(`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
+/-- *The principal symbol of a formal adjoint is bijective where that of {lean}`P` is.* Under the
+hypotheses of {name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, at
+every covector $`\xi \in T^*_x M` the principal symbol $`\sigma_m(Q)(x, \xi)` of the formal adjoint
+{lean}`Q` is bijective exactly when $`\sigma_m(P)(x, \xi)` is, since it is its adjoint
+({name}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
 theorem bijective_sectionClassicalPrincipalSymbol_iff_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -493,10 +520,11 @@ theorem bijective_sectionClassicalPrincipalSymbol_iff_of_isFormalAdjoint
       (mem_sectionClassicalPseudodifferentialOperators_iff.1 hP).1 hPQ.symm,
     bijective_sectionClassicalPrincipalSymbol_of_isFormalAdjoint hμ hE hF hP hQ hPQ⟩
 
-/-- **The formal adjoint of an elliptic operator is elliptic.** Under the hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, the formal adjoint
-`Q` of `P` is elliptic at `x` exactly when `P` is, since its principal symbol is the adjoint of
-that of `P` (`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
+/-- *The formal adjoint of an elliptic operator is elliptic.* Under the hypotheses of
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, the formal
+adjoint {lean}`Q` of {lean}`P` is elliptic at {lean}`x` exactly when {lean}`P` is, since its
+principal symbol is the adjoint of that of {lean}`P`
+({name}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
 theorem isSectionClassicalEllipticAt_iff_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -509,9 +537,9 @@ theorem isSectionClassicalEllipticAt_iff_of_isFormalAdjoint
   simp only [isSectionClassicalEllipticAt_iff,
     bijective_sectionClassicalPrincipalSymbol_iff_of_isFormalAdjoint hμ hE hF hP hQ hPQ x]
 
-/-- **The formal adjoint of an elliptic operator is elliptic.** Under the hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, the formal adjoint
-`Q` of `P` is elliptic exactly when `P` is. -/
+/-- *The formal adjoint of an elliptic operator is elliptic.* Under the hypotheses of
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`, the formal
+adjoint {lean}`Q` of {lean}`P` is elliptic exactly when {lean}`P` is. -/
 theorem isSectionClassicalElliptic_iff_of_isFormalAdjoint
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -524,11 +552,11 @@ theorem isSectionClassicalElliptic_iff_of_isFormalAdjoint
   simp only [isSectionClassicalElliptic_iff,
     isSectionClassicalEllipticAt_iff_of_isFormalAdjoint hμ hE hF hP hQ hPQ]
 
-/-- **The formal adjoint of an elliptic operator on a compact manifold.** Under the hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint` on a compact
-manifold, where every operator is properly supported, the formal adjoint `Q` of an elliptic
-classical pseudodifferential operator `P` of order `m` is an elliptic classical
-pseudodifferential operator of order `m`. -/
+/-- *The formal adjoint of an elliptic operator on a compact manifold.* Under the hypotheses of
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint` on a compact
+manifold, where every operator is properly supported, the formal adjoint {lean}`Q` of an elliptic
+classical pseudodifferential operator {lean}`P` of order {lean}`m` is an elliptic classical
+pseudodifferential operator of order {lean}`m`. -/
 theorem mem_and_isSectionClassicalElliptic_of_isFormalAdjoint [CompactSpace M]
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -548,10 +576,11 @@ omit [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F] in
-/-- **Formal adjoints of properly supported operators.** If `P : Γ(E) → Γ(F)` and
-`Q : Γ(F) → Γ(E)` are properly supported and `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all compactly
-supported smooth sections `u` and `v`, then `Q` is a formal adjoint of `P`: the identity holds as
-soon as one of `u` and `v` is compactly supported. -/
+/-- *Formal adjoints of properly supported operators.* If $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F) \to \Gamma(E)` are properly supported and
+$`\int \langle P u, v\rangle \, d\mu = \int \langle u, Q v\rangle \, d\mu` for all compactly
+supported smooth sections $`u` and $`v`, then {lean}`Q` is a formal adjoint of {lean}`P`: the
+identity holds as soon as one of $`u` and $`v` is compactly supported. -/
 theorem isFormalAdjoint_of_forall_isCompact_integral_inner_eq [MeasurableSpace M]
     {μ : Measure M} (hP : IsSectionProperlySupported P) (hQ : IsSectionProperlySupported Q)
     (hPQ : ∀ (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯),
@@ -583,10 +612,12 @@ theorem isFormalAdjoint_of_forall_isCompact_integral_inner_eq [MeasurableSpace M
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- If the sections `u` of `E` and `v` of `F` expand in finite families `(s k)` and `(σ l)`,
-`u = ∑ₖ ⟪s k, u⟫_ℂ • s k` and `v = ∑ₗ ⟪σ l, v⟫_ℂ • σ l`, then the pointwise pairing `⟪P u, v⟫` is
-the sum over `k` and `l` of the real parts of the scalar pairings of
-`⟪σ l, P (⟪s k, u⟫_ℂ • s k)⟫_ℂ` with `⟪σ l, v⟫_ℂ`. -/
+/-- If the sections {lean}`u` of {lean}`E` and {lean}`v` of {lean}`F` expand in finite families
+$`(s k)` and $`(\sigma l)`, $`u = \sum_k \langle s k, u\rangle_{\mathbb{C}} \cdot s k` and
+$`v = \sum_l \langle \sigma l, v\rangle_{\mathbb{C}} \cdot \sigma l`, then the pointwise pairing
+$`\langle P u, v\rangle` is the sum over $`k` and $`l` of the real parts of the scalar pairings of
+$`\langle \sigma l, P(\langle s k, u\rangle_{\mathbb{C}} \cdot s k)\rangle_{\mathbb{C}}` with
+$`\langle \sigma l, v\rangle_{\mathbb{C}}`. -/
 private theorem inner_apply_eq_sum_sum_re_inner {K L : ℕ}
     {s : Fin K → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     {σ : Fin L → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
@@ -617,9 +648,11 @@ private theorem inner_apply_eq_sum_sum_re_inner {K L : ℕ}
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- For sections `s k` of `E`, `σ l` of `F` and operators `Bₗₖ` on complex-valued smooth
-functions, the pointwise pairing of `u` with `∑ₖ ∑ₗ Bₗₖ ⟪σ l, v⟫_ℂ • s k` is the sum over `k` and
-`l` of the real parts of the scalar pairings of `⟪s k, u⟫_ℂ` with `Bₗₖ ⟪σ l, v⟫_ℂ`. -/
+/-- For sections $`s k` of {lean}`E`, $`\sigma l` of {lean}`F` and operators $`B_{lk}` on
+complex-valued smooth functions, the pointwise pairing of {lean}`u` with
+$`\sum_k \sum_l B_{lk} \langle \sigma l, v\rangle_{\mathbb{C}} \cdot s k` is the sum over $`k` and
+$`l` of the real parts of the scalar pairings of $`\langle s k, u\rangle_{\mathbb{C}}` with
+$`B_{lk} \langle \sigma l, v\rangle_{\mathbb{C}}`. -/
 private theorem inner_sum_sum_apply_eq_sum_sum_re_inner {K L : ℕ}
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
     (s : Fin K → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -642,11 +675,15 @@ private theorem inner_sum_sum_apply_eq_sum_sum_re_inner {K L : ℕ}
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **An operator assembled from scalar formal adjoints is a formal adjoint.** Let the sections `a`
-of `E` and `b` of `F` expand in finite families `(s k)` and `(σ l)` of compactly supported sections,
-`a = ∑ₖ ⟪s k, a⟫_ℂ • s k` and `b = ∑ₗ ⟪σ l, b⟫_ℂ • σ l`, and let `Bₗₖ` be a formal adjoint for `μ`,
-on compactly supported functions, of the scalar operator `f ↦ ⟪σ l, P (f • s k)⟫_ℂ`. Then
-`∫ ⟪P a, b⟫ dμ = ∫ ⟪a, Q₀ b⟫ dμ` for `Q₀ w = ∑ₖ ∑ₗ Bₗₖ ⟪σ l, w⟫_ℂ • s k`. -/
+/-- *An operator assembled from scalar formal adjoints is a formal adjoint.* Let the sections
+{lean}`a` of {lean}`E` and {lean}`b` of {lean}`F` expand in finite families $`(s k)` and
+$`(\sigma l)` of compactly supported sections,
+$`a = \sum_k \langle s k, a\rangle_{\mathbb{C}} \cdot s k` and
+$`b = \sum_l \langle \sigma l, b\rangle_{\mathbb{C}} \cdot \sigma l`, and let $`B_{lk}` be a formal
+adjoint for {lean}`μ`, on compactly supported functions, of the scalar operator
+$`f \mapsto \langle \sigma l, P(f \cdot s k)\rangle_{\mathbb{C}}`. Then
+$`\int \langle P a, b\rangle \, d\mu = \int \langle a, Q_0 b\rangle \, d\mu` for
+$`Q_0 w = \sum_k \sum_l B_{lk} \langle \sigma l, w\rangle_{\mathbb{C}} \cdot s k`. -/
 private theorem integral_inner_eq_integral_inner_sum_sum [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ] {K L : ℕ}
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -696,14 +733,18 @@ private theorem integral_inner_eq_integral_inner_sum_sum [MeasurableSpace M]
   exact Finset.sum_congr rfl fun l _ ↦ by
     rw [hre _ _ (.inr (hcσ l)), hre _ _ (.inl (hcs k)), hAB l k _ _ (hcs k) (hcσ l)]
 
-/-- **Formal adjoints of localized operators.** Let `g₁` and `g₂` be compactly supported smooth
-functions with real values. If `P` is a classical pseudodifferential operator of order `m` between
-bundles, then the operator `u ↦ g₁ P (g₂ u)` has a formal adjoint `Q` on compactly supported
-sections whose outputs are supported in `supp g₂` and which only depends on `g₁ v`.
+/-- *Formal adjoints of localized operators.* Let {lean}`g₁` and {lean}`g₂` be compactly supported
+smooth functions with real values. If {lean}`P` is a classical pseudodifferential operator of order
+{lean}`m` between bundles, then the operator $`u \mapsto g_1 P(g_2 u)` has a formal adjoint $`Q` on
+compactly supported sections whose outputs are supported in $`\operatorname{supp}(g_2)` and which
+only depends on $`g_1 v`.
 
-Over `supp g₂` and `supp g₁` take finite Parseval frames `(s k)` of `E` and `(σ l)` of `F` for the
-complex pairings, by compactly supported sections. Then `Q v = g₂ ∑ₖ ∑ₗ Bₗₖ ⟪σ l, g₁ v⟫_ℂ • s k`
-for formal adjoints `Bₗₖ` of the scalar classical operators `f ↦ ⟪σ l, P (f • s k)⟫_ℂ`. -/
+Over $`\operatorname{supp}(g_2)` and $`\operatorname{supp}(g_1)` take finite Parseval frames
+$`(s k)` of {lean}`E` and $`(\sigma l)` of {lean}`F` for the complex pairings, by compactly
+supported sections. Then
+$`Q v = g_2 \sum_k \sum_l B_{lk} \langle \sigma l, g_1 v\rangle_{\mathbb{C}} \cdot s k` for formal
+adjoints $`B_{lk}` of the scalar classical operators
+$`f \mapsto \langle \sigma l, P(f \cdot s k)\rangle_{\mathbb{C}}`. -/
 private theorem exists_forall_integral_inner_smul_comp_comp_smul_eq [SigmaCompactSpace M]
     [NeZero n] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [MeasurableSpace M] [BorelSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -754,22 +795,22 @@ private theorem exists_forall_integral_inner_smul_comp_comp_smul_eq [SigmaCompac
           (ContMDiffSection.real_inner_smul_function_left_eq_real_inner_smul_function_right hg₂r
             u (Q₀ (g₁ • v))))
 
-/-- **Pseudodifferential operators between bundles on a σ-compact manifold have formal adjoints.**
-Let `E` and `F` be smooth complex vector bundles of finite rank over a σ-compact manifold `M`
-modelled on `ℝⁿ` with `n ≠ 0`, compact or not, whose fibres carry smooth real inner products
-invariant under multiplication by `i`, the real parts of Hermitian metrics, and let `μ` be a
-measure on `M`, finite on compact sets, with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`). Every classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` has a formal adjoint `Q : Γ(F) → Γ(E)` for these inner products and
-`μ`,
+/-- *Pseudodifferential operators between bundles on a σ-compact manifold have formal adjoints.* Let
+{lean}`E` and {lean}`F` be smooth complex vector bundles of finite rank over a σ-compact manifold
+{lean}`M` modelled on $`\mathbb{R}^n` with $`n \ne 0`, compact or not, whose fibres carry smooth
+real inner products invariant under multiplication by $`i`, the real parts of Hermitian metrics, and
+let {lean}`μ` be a measure on {lean}`M`, finite on compact sets, with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`). Every classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` has a formal adjoint
+$`Q : \Gamma(F) \to \Gamma(E)` for these inner products and {lean}`μ`,
 
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`
+$`\int \langle P u, v\rangle \, d\mu = \int \langle u, Q v\rangle \, d\mu`
 
-for all smooth sections `u` of `E` and `v` of `F`, one of them compactly supported
-(`LinearMap.IsFormalAdjoint`), which is a classical pseudodifferential operator of order `m`, in
-particular properly supported. It is unique (`LinearMap.IsFormalAdjoint.unique`), and its principal
-symbol is the adjoint of that of `P`
-(`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
+for all smooth sections $`u` of {lean}`E` and $`v` of {lean}`F`, one of them compactly supported
+({name}`LinearMap.IsFormalAdjoint`), which is a classical pseudodifferential operator of order
+{lean}`m`, in particular properly supported. It is unique
+({name}`LinearMap.IsFormalAdjoint.unique`), and its principal symbol is the adjoint of that of
+{lean}`P` ({name}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint
     [SigmaCompactSpace M] [NeZero n] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     [MeasurableSpace M] [BorelSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -809,10 +850,11 @@ theorem exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint
   exact ⟨Q, mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint hμ hE hF hP hprop
     hadj, hadj⟩
 
-/-- **The formal adjoint of an elliptic operator between bundles is elliptic.** Under the
-hypotheses of `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`,
-the formal adjoint of an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order
-`m` is an elliptic classical pseudodifferential operator `Γ(F) → Γ(E)` of order `m`. -/
+/-- *The formal adjoint of an elliptic operator between bundles is elliptic.* Under the hypotheses
+of {name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`, the
+formal adjoint of an elliptic classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+of order {lean}`m` is an elliptic classical pseudodifferential operator $`\Gamma(F) \to \Gamma(E)`
+of order {lean}`m`. -/
 theorem IsSectionClassicalElliptic.exists_isSectionClassicalElliptic_isFormalAdjoint
     [SigmaCompactSpace M] [NeZero n] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     [MeasurableSpace M] [BorelSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
@@ -848,13 +890,16 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpa
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯}
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯}
 
-/-- **Formal adjoints for Hermitian metrics.** Let `G` and `G'` be smooth complex vector bundles of
-finite rank over a compact manifold `M` modelled on `ℝⁿ`, whose fibres carry Hermitian inner
-products with smooth real parts `Re ⟪·, ·⟫_ℂ` (`InnerProductSpace.rclikeToReal`), and let `μ` be a
-measure on `M`, finite on compact sets, with a smooth positive density. If
-`P : Γ(G) → Γ(G')` is a classical pseudodifferential operator of order `m` and
-`∫ ⟪P u, v⟫_ℂ dμ = ∫ ⟪u, Q v⟫_ℂ dμ` for all smooth sections `u` and `v`, then `Q` is a classical
-pseudodifferential operator of order `m`. -/
+/-- *Formal adjoints for Hermitian metrics.* Let {lean}`G` and {lean}`G'` be smooth complex vector
+bundles of finite rank over a compact manifold {lean}`M` modelled on $`\mathbb{R}^n`, whose fibres
+carry Hermitian inner products with smooth real parts
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}`
+({name}`InnerProductSpace.rclikeToReal`), and let {lean}`μ` be a measure on {lean}`M`, finite on
+compact sets, with a smooth positive density. If $`P : \Gamma(G) \to \Gamma(G')` is a classical
+pseudodifferential operator of order {lean}`m` and
+$`\int \langle P u, v\rangle_{\mathbb{C}} \, d\mu = \int \langle u, Q v\rangle_{\mathbb{C}} \, d\mu`
+for all smooth sections $`u` and $`v`, then {lean}`Q` is a classical pseudodifferential operator of
+order {lean}`m`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hG : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (G x)
@@ -875,10 +920,10 @@ theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner
     (fun _ ↦ real_inner_smul_smul_of_norm_eq_one Complex.norm_I) hP
     (IsSectionProperlySupported.of_compactSpace Q) hPQ'
 
-/-- **The formal adjoint for Hermitian metrics of an elliptic operator is elliptic.** Under the
+/-- *The formal adjoint for Hermitian metrics of an elliptic operator is elliptic.* Under the
 hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`, `Q` is
-elliptic exactly when `P` is. -/
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
+{lean}`Q` is elliptic exactly when {lean}`P` is. -/
 theorem isSectionClassicalElliptic_iff_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hG : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (G x)
@@ -898,13 +943,14 @@ theorem isSectionClassicalElliptic_iff_of_forall_integral_inner_eq
     (fun _ ↦ real_inner_smul_smul_of_norm_eq_one Complex.norm_I) hP
     (IsSectionProperlySupported.of_compactSpace Q) hPQ'
 
-/-- **The principal symbol of a formal adjoint for Hermitian metrics is the Hermitian adjoint.**
-Under the hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`, at every
-covector `ξ ∈ T*ₓM` the principal symbol `σ_m(Q)(x, ξ) : G'_x → G_x` is the adjoint of
-`σ_m(P)(x, ξ) : G_x → G'_x` for the Hermitian inner products of the fibres:
-`⟪σ_m(P)(x, ξ) u, w⟫_ℂ = ⟪u, σ_m(Q)(x, ξ) w⟫_ℂ`. For `Q = P` this says that the principal symbols of
-an operator which is formally self-adjoint for a Hermitian metric are Hermitian. -/
+/-- *The principal symbol of a formal adjoint for Hermitian metrics is the Hermitian adjoint.* Under
+the hypotheses of
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`, at
+every covector $`\xi \in T^*_x M` the principal symbol $`\sigma_m(Q)(x, \xi) : G'_x \to G_x` is the
+adjoint of $`\sigma_m(P)(x, \xi) : G_x \to G'_x` for the Hermitian inner products of the fibres:
+$`\langle \sigma_m(P)(x, \xi) u, w\rangle_{\mathbb{C}} = \langle u, \sigma_m(Q)(x, \xi) w\rangle_{\mathbb{C}}`.
+For $`Q = P` this says that the principal symbols of an operator which is formally self-adjoint for
+a Hermitian metric are Hermitian. -/
 theorem inner_sectionClassicalPrincipalSymbol_eq_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hG : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (G x)

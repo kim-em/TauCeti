@@ -11,82 +11,96 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full symbol of a formal adjoint in a chart
 
-Let `M` be a manifold modelled on `ℝⁿ`, `μ` a measure on `M` with a smooth positive density, and `e`
-a chart of the maximal atlas in which `μ` reads as `ρ(y) dy`. A classical symbol `a` is a full
-symbol of an operator `P` in `e` (`TauCeti.HasChartFullSymbol`) when every compression `φ P ψ` by
-cutoffs in the chart agrees with the chart quantization `φ Op_e(a) ψ` modulo order `-∞`. This file
-computes the full symbol of a formal adjoint `Q` of `P` for `μ`,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`, from that of `P`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, $`\mu` a measure on $`M` with a smooth positive
+density, and $`e` a chart of the maximal atlas in which $`\mu` reads as $`\rho(y) dy`. A classical
+symbol $`a` is a full symbol of an operator $`P` in $`e` ({name}`TauCeti.HasChartFullSymbol`) when
+every compression $`\varphi P \psi` by cutoffs in the chart agrees with the chart quantization
+$`\varphi \operatorname{Op}_e(a) \psi` modulo order $`-\infty`. This file computes the full symbol
+of a formal adjoint $`Q` of $`P` for $`\mu`,
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`, from that of $`P`.
 
-Read in the chart, `Q` is `ρ⁻¹ Op(a)* ρ` modulo order `-∞`, where `Op(a)*` is the adjoint for
-Lebesgue measure. So its full symbol is the weighted adjoint symbol of `a` for the weight `ρ`,
-`ρ⁻¹ (ρ a)*`, which has the weighted adjoint expansion (`TauCeti.Symbol.weightedAdjointTerm`)
+Read in the chart, $`Q` is $`\rho^{-1} \operatorname{Op}(a)^* \rho` modulo order $`-\infty`, where
+$`\operatorname{Op}(a)^*` is the adjoint for Lebesgue measure. So its full symbol is the weighted
+adjoint symbol of $`a` for the weight $`\rho`, $`\rho^{-1} (\rho a)^*`, which has the weighted
+adjoint expansion ({name}`TauCeti.Symbol.weightedAdjointTerm`)
 
-`∑ⱼ ρ⁻¹ ((-i)^j / j!) ∑_{|w| = j} conj (∂_x^w ∂_ξ^w (ρ a))`.
+$`\sum_j \rho^{-1} \frac{(-i)^j}{j!} \sum_{|w| = j} \operatorname{conj}(\partial_x^w \partial_\xi^w (\rho a))`.
 
-Its leading term is `conj a`, so the principal symbol of `Q` is the conjugate of that of `P`
-(`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`). The next term
-`-i ∑ⱼ (conj (∂_{xⱼ} ∂_{ξⱼ} a) + ρ⁻¹ ∂ⱼρ conj (∂_{ξⱼ} a))` already depends on the density.
+Its leading term is $`\operatorname{conj}(a)`, so the principal symbol of $`Q` is the conjugate of
+that of $`P` ({name}`TauCeti.classicalPrincipalSymbol_eq_conj_of_forall_integral_inner_eq`). The
+next term
+$`-i \sum_j (\operatorname{conj}(\partial_{x_j} \partial_{\xi_j} a) + \rho^{-1} \partial_j \rho \operatorname{conj}(\partial_{\xi_j} a))`
+already depends on the density.
 
-To state this for a symbol `a` without compact spatial support, the weight must be defined on all
-of `ℝⁿ`: let `g` be a smooth function on `ℝⁿ` with invertible values which is multiplication by
-`ρ` on the chart target. Then every classical symbol `c ∼ ∑ⱼ weightedAdjointTerm a j`, an
-asymptotic sum of the terms of the weighted adjoint expansion of `a` for the weight `g`, is a full
-symbol of `Q` in `e` (`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`). When the chart
-target is relatively compact, a smooth compactly supported `θ` equal to `1` on it exists, and then
-the weighted adjoint symbol `(θ a)^♯` of `θ a` is itself a full symbol of `Q`, with no asymptotic
-summation (`TauCeti.HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq`).
+To state this for a symbol $`a` without compact spatial support, the weight must be defined on all
+of $`\mathbb{R}^n`: let $`g` be a smooth function on $`\mathbb{R}^n` with invertible values which is
+multiplication by $`\rho` on the chart target. Then every classical symbol
+$`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)`, an asymptotic sum of the terms of the
+weighted adjoint expansion of $`a` for the weight $`g`, is a full symbol of $`Q` in $`e`
+({forward}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`). When the chart target is
+relatively compact, a smooth compactly supported $`\theta` equal to $`1` on it exists, and then the
+weighted adjoint symbol $`(\theta a)^\sharp` of $`\theta a` is itself a full symbol of $`Q`, with no
+asymptotic summation
+({forward}`TauCeti.HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq`).
 
-**Relatively compact charts.** Let `e` have the same inverse as a chart `e₁` of the maximal atlas
-on its target, which lies in a compact subset `K` of the target of `e₁`, as for the charts of
-`TauCeti.exists_hasChartFullSymbol`. Then the weight exists, so the full symbol of a formal adjoint
-is given by the weighted adjoint expansion with no further hypothesis
-(`TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`). The density `ρ` of `μ` in
-`e₁` is also its density in `e` (`TauCeti.integral_eq_setIntegral_target_of_eqOn_symm`), since
-`e₁⁻¹ y` lies in the source of `e` only for `y` in the target of `e`. For a cutoff `χ` with values
-in `[0, 1]`, equal to `1` near `K` and supported in the target of `e₁`, the function `χ ρ + 1 - χ`
-is smooth on `ℝⁿ`, positive, and equal to `ρ` on `K`, and multiplication by it is the weight.
+*Relatively compact charts.* Let $`e` have the same inverse as a chart $`e_1` of the maximal atlas
+on its target, which lies in a compact subset $`K` of the target of $`e_1`, as for the charts of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Existence")}`TauCeti.exists_hasChartFullSymbol`.
+Then the weight exists, so the full symbol of a formal adjoint is given by the weighted adjoint
+expansion with no further hypothesis
+({forward}`TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`). The density
+$`\rho` of $`\mu` in $`e_1` is also its density in $`e`
+({name}`TauCeti.integral_eq_setIntegral_target_of_eqOn_symm`), since $`e_1^{-1} y` lies in the
+source of $`e` only for $`y` in the target of $`e`. For a cutoff $`\chi` with values in $`[0, 1]`,
+equal to $`1` near $`K` and supported in the target of $`e_1`, the function $`\chi \rho + 1 - \chi`
+is smooth on $`\mathbb{R}^n`, positive, and equal to $`\rho` on $`K`, and multiplication by it is
+the weight.
 
 ## Proof outline
 
-Fix cutoffs `φ`, `ψ` in the chart target, and a cutoff `θ` equal to `1` near the supports of `φ`
-and `ψ`. The weighted adjoint `p^♯` of the symbol `p = θ a`, which has compact spatial support, is
-the symbol of the formal adjoint of its chart quantization: `Op_e(p^♯)`, localized by `φ` and `ψ`,
-is a formal adjoint of `Op_e(p)` localized by `ψ` and `φ`
-(`OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`). Since `a` is a full
-symbol of `P` and `θ = 1` on the support of `ψ`, the operator `ψ P φ - Op_e(p)` has order `-∞`;
-its formal adjoint `φ Q ψ - Op_e(p^♯)` is then of order `-∞` as well
-(`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`). Finally `p = a`
-near the support of `φ`, so there the weighted adjoint expansions of `p` and `a` agree and `p^♯`
-is `c` up to a smoothing symbol
-(`TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`), and the two chart
-quantizations differ by an operator of order `-∞`.
+Fix cutoffs $`\varphi`, $`\psi` in the chart target, and a cutoff $`\theta` equal to $`1` near the
+supports of $`\varphi` and $`\psi`. The weighted adjoint $`p^\sharp` of the symbol $`p = \theta a`,
+which has compact spatial support, is the symbol of the formal adjoint of its chart quantization:
+$`\operatorname{Op}_e(p^\sharp)`, localized by $`\varphi` and $`\psi`, is a formal adjoint of
+$`\operatorname{Op}_e(p)` localized by $`\psi` and $`\varphi`
+({name}`OpenPartialHomeomorph.integral_inner_chartQuantization_weightedAdjoint`). Since $`a` is a
+full symbol of $`P` and $`\theta = 1` on the support of $`\psi`, the operator
+$`\psi P \varphi - \operatorname{Op}_e(p)` has order $`-\infty`; its formal adjoint
+$`\varphi Q \psi - \operatorname{Op}_e(p^\sharp)` is then of order $`-\infty` as well
+({name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_inner_eq`). Finally
+$`p = a` near the support of $`\varphi`, so there the weighted adjoint expansions of $`p` and $`a`
+agree and $`p^\sharp` is $`c` up to a smoothing symbol
+({name}`TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`), and the two
+chart quantizations differ by an operator of order $`-\infty`.
 
 ## Main results
 
-* `chartQuantization_weightedAdjoint_smulLeft_sub_mem_smoothingPseudodifferentialOperators`, in the
-  namespace `OpenPartialHomeomorph`: for `θ = 1` near the support of `φ` and
-  `c ∼ ∑ⱼ weightedAdjointTerm a j`, the chart quantizations of `(θ a)^♯` and of `c` by `φ`, `ψ`
-  differ by an operator of order `-∞`.
-* `TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`: the full symbol of a formal adjoint in
-  a chart is an asymptotic sum of the terms of the weighted adjoint expansion of the full symbol of
-  the operator.
-* `TauCeti.HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq`: for `θ` smooth with
-  compact support and equal to `1` on the chart target, the weighted adjoint symbol `(θ a)^♯` is a
-  full symbol of the formal adjoint.
-* `TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`: in a chart relatively
-  compact in a chart of the maximal atlas, a weight reading the density exists, so the weighted
-  adjoint expansion gives the full symbol of every formal adjoint.
+* {forward (full := OpenPartialHomeomorph.chartQuantization_weightedAdjoint_smulLeft_sub_mem_smoothingPseudodifferentialOperators)}`chartQuantization_weightedAdjoint_smulLeft_sub_mem_smoothingPseudodifferentialOperators`,
+  in the namespace {name}`OpenPartialHomeomorph`: for $`\theta = 1` near the support of $`\varphi`
+  and $`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)`, the chart quantizations of
+  $`(\theta a)^\sharp` and of $`c` by $`\varphi`, $`\psi` differ by an operator of order $`-\infty`.
+* {forward}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`: the full symbol of a formal
+  adjoint in a chart is an asymptotic sum of the terms of the weighted adjoint expansion of the full
+  symbol of the operator.
+* {forward}`TauCeti.HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq`: for $`\theta`
+  smooth with compact support and equal to $`1` on the chart target, the weighted adjoint symbol
+  $`(\theta a)^\sharp` is a full symbol of the formal adjoint.
+* {forward}`TauCeti.exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq`: in a chart
+  relatively compact in a chart of the maximal atlas, a weight reading the density exists, so the
+  weighted adjoint expansion gives the full symbol of every formal adjoint.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7 and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7 and
   §18.1 after Definition 18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3) and §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3) and §8.
 -/
 
 public section
@@ -104,12 +118,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 include he
 
-/-- **Localized chart quantizations of a weighted adjoint symbol.** Let `θ` be a cutoff equal to
-`1` near the support of `φ`, and let `c ∼ ∑ⱼ weightedAdjointTerm a j` be a classical symbol with the
-weighted adjoint expansion of the classical symbol `a` for weights `g` and `k`. Then the chart
-quantizations by `φ` and `ψ` of the weighted adjoint `(θ a)^♯` of `θ a` and of `c` differ by an
-operator of order `-∞`: where `φ ≠ 0`, the factor `θ` is invisible to the terms of the
-expansion. -/
+/-- *Localized chart quantizations of a weighted adjoint symbol.* Let {lean}`θ` be a cutoff equal to
+$`1` near the support of {lean}`φ`, and let
+$`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)` be a classical symbol with the weighted
+adjoint expansion of the classical symbol {lean}`a` for weights {lean}`g` and {lean}`k`. Then the
+chart quantizations by {lean}`φ` and {lean}`ψ` of the weighted adjoint $`(\theta a)^\sharp` of
+$`\theta a` and of {lean}`c` differ by an operator of order $`-\infty`: where $`\varphi \ne 0`, the
+factor {lean}`θ` is invisible to the terms of the expansion. -/
 theorem chartQuantization_weightedAdjoint_smulLeft_sub_mem_smoothingPseudodifferentialOperators
     {φ ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθφ : ∀ᶠ y in 𝓝ˢ (tsupport φ), θ y = 1)
     {g k : CoordinateSpace n → ℂ →L[ℂ] ℂ} (hg : ContDiff ℝ ∞ g) (hgi : ∀ y, (g y).IsInvertible)
@@ -164,9 +179,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The pairing `∫ ⟪φ P ψ u, v⟫ dμ` of the compression of `P` by cutoffs in a chart with a smooth
-function is `∫ ⟪u, ψ Q φ v⟫ dμ` for a formal adjoint `Q` of `P`, and both pairings are
-integrable. -/
+/-- The pairing $`\int \langle \varphi P \psi u, v \rangle \, d\mu` of the compression of {lean}`P`
+by cutoffs in a chart with a smooth function is $`\int \langle u, \psi Q \varphi v \rangle \, d\mu`
+for a formal adjoint {lean}`Q` of {lean}`P`, and both pairings are integrable. -/
 private theorem integral_inner_mulLeft_comp_comp_mulLeft_eq {ρ : CoordinateSpace n → ℝ}
     (hρ : ContinuousOn ρ e.target)
     (hμe : (μ.restrict e.source).map e =
@@ -208,9 +223,10 @@ private theorem integral_inner_mulLeft_comp_comp_mulLeft_eq {ρ : CoordinateSpac
       _ = _ := integral_congr_ae (Eventually.of_forall fun x ↦
         (inner_mul_complexCutoffPullback_apply he ψ _ _ x).symm)
 
-/-- The compression `φ Q ψ` of a formal adjoint `Q` of `P` agrees modulo order `-∞` with the chart
-quantization of the weighted adjoint `(θ a)^♯` of a full symbol `a` of `P` cut off by a smooth
-compactly supported `θ`, as soon as `θ = 1` on the support of `ψ`. -/
+/-- The compression $`\varphi Q \psi` of a formal adjoint {lean}`Q` of {lean}`P` agrees modulo order
+$`-\infty` with the chart quantization of the weighted adjoint $`(\theta a)^\sharp` of a full symbol
+{lean}`a` of {lean}`P` cut off by a smooth compactly supported {lean}`θ`, as soon as $`\theta = 1`
+on the support of {lean}`ψ`. -/
 private theorem mulLeft_comp_comp_mulLeft_sub_chartQuantization_weightedAdjoint_mem
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {ρ : CoordinateSpace n → ℝ}
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
@@ -263,14 +279,17 @@ private theorem mulLeft_comp_comp_mulLeft_sub_chartQuantization_weightedAdjoint_
     integral_sub hint₂ (e.integrable_inner_apply_chartQuantization he hρ hμe φ ψ d u v), hadj,
     e.integral_inner_chartQuantization_weightedAdjoint he hρ0 hμe hg hgi hgρ ψ φ hp u v]
 
-/-- **The full symbol of a formal adjoint.** Let `μ` be a measure on `M` with a smooth positive
-density, reading in the chart `e` as `ρ(y) dy`, and let `g` be a smooth function on `ℝⁿ` with
-invertible values which is multiplication by `ρ` on the chart target. Let `Q` be a formal adjoint of
-the operator `P` for `μ`, `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for compactly supported smooth `u` and
-`v`. If `a` is a full symbol of `P` in `e`, then every classical symbol `c` with
-`c ∼ ∑ⱼ weightedAdjointTerm a j`, an asymptotic sum of the terms
-`g⁻¹ ((-i)^j / j!) ∑_{|w| = j} (∂_x^w ∂_ξ^w (g† a))†` of the weighted adjoint expansion of `a` for
-the weight `g`, is a full symbol of `Q` in `e`. -/
+/-- *The full symbol of a formal adjoint.* Let {lean}`μ` be a measure on {lean}`M` with a smooth
+positive density, reading in the chart {lean}`e` as $`\rho(y) dy`, and let {lean}`g` be a smooth
+function on $`\mathbb{R}^n` with invertible values which is multiplication by {lean}`ρ` on the chart
+target. Let {lean}`Q` be a formal adjoint of the operator {lean}`P` for {lean}`μ`,
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu` for compactly supported
+smooth $`u` and $`v`. If {lean}`a` is a full symbol of {lean}`P` in {lean}`e`, then every classical
+symbol {lean}`c` with $`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)`, an asymptotic sum
+of the terms
+$`g^{-1} \frac{(-i)^j}{j!} \sum_{|w| = j} (\partial_x^w \partial_\xi^w (g^\dagger a))^\dagger` of
+the weighted adjoint expansion of {lean}`a` for the weight {lean}`g`, is a full symbol of {lean}`Q`
+in {lean}`e`. -/
 theorem HasChartFullSymbol.of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {ρ : CoordinateSpace n → ℝ}
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
@@ -297,11 +316,12 @@ theorem HasChartFullSymbol.of_forall_integral_inner_eq
     (e.chartQuantization_weightedAdjoint_smulLeft_sub_mem_smoothingPseudodifferentialOperators he
       (hθ.filter_mono (nhdsSet_mono subset_union_left)) hg hgi hg a hc)
 
-/-- **The full symbol of a formal adjoint, without asymptotic summation.** Under the hypotheses of
-`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`, let `θ` be a smooth compactly supported
-function equal to `1` on the chart target, which exists when the target is relatively compact. Then
-the weighted adjoint symbol `(θ a)^♯ = g⁻¹ (g† θ a)*` of `θ a` for the weight `g`
-(`TauCeti.ClassicalSymbol.weightedAdjoint`) is a full symbol of `Q` in `e`. -/
+/-- *The full symbol of a formal adjoint, without asymptotic summation.* Under the hypotheses of
+{name}`TauCeti.HasChartFullSymbol.of_forall_integral_inner_eq`, let {lean}`θ` be a smooth compactly
+supported function equal to $`1` on the chart target, which exists when the target is relatively
+compact. Then the weighted adjoint symbol $`(\theta a)^\sharp = g^{-1} (g^\dagger \theta a)^*` of
+$`\theta a` for the weight {lean}`g` ({name}`TauCeti.ClassicalSymbol.weightedAdjoint`) is a full
+symbol of {lean}`Q` in {lean}`e`. -/
 theorem HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {ρ : CoordinateSpace n → ℝ}
     (hρ0 : ∀ y ∈ e.target, 0 < ρ y)
@@ -322,15 +342,16 @@ theorem HasChartFullSymbol.weightedAdjoint_of_forall_integral_inner_eq
     mulLeft_comp_comp_mulLeft_sub_chartQuantization_weightedAdjoint_mem hμ hρ0 hμe hg hgi hgρ hPQ
       ha hθ hθc φ ψ fun y hy ↦ hθ1 y (ψ.tsupport_subset hy)
 
-/-- **The full symbol of a formal adjoint in a relatively compact chart.** Let `μ` be a measure on
-`M` with a smooth positive density, finite on compact sets, and let `e` be a chart of the maximal
-atlas with the same inverse as a chart `e₁` of the maximal atlas on its target, which lies in a
-compact subset `K` of the target of `e₁`. Then `μ` reads in `e` as `ρ(y) dy` for a function `ρ`
-positive on the chart target, and multiplication by `ρ` there extends to a smooth weight `g` on
-`ℝⁿ` with invertible values, such that for every order `m`, every operator `P` with a full symbol
-`a` of order `m` in `e` and every formal adjoint `Q` of `P` for `μ`, every classical symbol
-`c ∼ ∑ⱼ weightedAdjointTerm a j` of the weighted adjoint expansion of `a` for the weight `g` is a
-full symbol of `Q` in `e`. -/
+/-- *The full symbol of a formal adjoint in a relatively compact chart.* Let {lean}`μ` be a measure
+on {lean}`M` with a smooth positive density, finite on compact sets, and let {lean}`e` be a chart of
+the maximal atlas with the same inverse as a chart {lean}`e₁` of the maximal atlas on its target,
+which lies in a compact subset {lean}`K` of the target of {lean}`e₁`. Then {lean}`μ` reads in
+{lean}`e` as $`\rho(y) dy` for a function $`\rho` positive on the chart target, and multiplication
+by $`\rho` there extends to a smooth weight $`g` on $`\mathbb{R}^n` with invertible values, such
+that for every order $`m`, every operator $`P` with a full symbol $`a` of order $`m` in {lean}`e`
+and every formal adjoint $`Q` of $`P` for {lean}`μ`, every classical symbol
+$`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)` of the weighted adjoint expansion of $`a`
+for the weight $`g` is a full symbol of $`Q` in {lean}`e`. -/
 theorem exists_forall_hasChartFullSymbol_of_forall_integral_inner_eq [IsFiniteMeasureOnCompacts μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) {e₁ : OpenPartialHomeomorph M
       (CoordinateSpace n)} (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

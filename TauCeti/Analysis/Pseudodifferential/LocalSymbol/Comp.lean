@@ -9,53 +9,61 @@ public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Calculus
 public import TauCeti.Analysis.Pseudodifferential.LocalSymbol.Principal
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise composition of classical symbols on an open set
 
-For an open set `U ⊆ ℝⁿ` of positions, the pointwise composition `(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` of
-classical symbols of orders `m'` and `m` on `U` (`TauCeti.LocalClassicalSymbol`) is a classical
-symbol of order `m' + m` on `U` (`TauCeti.LocalClassicalSymbol.comp`). Its homogeneous term at
-degree drop `k` is `cₖ = ∑_{i + j = k} bᵢ ∘ aⱼ` (`TauCeti.LocalClassicalSymbol.compTerms`), so its
+For an open set $`U \subseteq \mathbb{R}^n` of positions, the pointwise composition
+$`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)` of classical symbols of orders $`m'` and $`m` on $`U`
+({name}`TauCeti.LocalClassicalSymbol`) is a classical symbol of order $`m' + m` on $`U`
+({forward}`TauCeti.LocalClassicalSymbol.comp`). Its homogeneous term at degree drop $`k` is
+$`c_k = \sum_{i + j = k} b_i \circ a_j` ({forward}`TauCeti.LocalClassicalSymbol.compTerms`), so its
 principal symbol is the composite of the principal symbols
-(`TauCeti.LocalClassicalSymbol.principal_comp`). For matrix-valued symbols this is the matrix
-product; in a chart of a vector bundle it multiplies the full symbol of an operator by order-zero
-symbols such as frame transition matrices, which are only defined on the chart overlap. This is the
-product rule of `TauCeti.ClassicalSymbol.comp` on `ℝⁿ`, read in a chart.
+({forward}`TauCeti.LocalClassicalSymbol.principal_comp`). For matrix-valued symbols this is the
+matrix product; in a chart of a vector bundle it multiplies the full symbol of an operator by
+order-zero symbols such as frame transition matrices, which are only defined on the chart overlap.
+This is the product rule of {name}`TauCeti.ClassicalSymbol.comp` on $`\mathbb{R}^n`, read in a
+chart.
 
-The homogeneous terms of a classical symbol on `U` need not extend to `ℝⁿ`, so the composition on
-`ℝⁿ` does not apply directly. It does apply after localization: near a position `x ∈ U`, choose a
-cutoff `ψ` equal to `1` near `x` with support in `U`. Then the cut-off extensions `ψ b` and `ψ a`
-are classical symbols on `ℝⁿ` (`TauCeti.LocalClassicalSymbol.extend`), and near `x` the remainders
-of `b ∘ a` agree with those of `(ψ b) ∘ (ψ a)` on `ℝⁿ`, which have the right orders.
+The homogeneous terms of a classical symbol on $`U` need not extend to $`\mathbb{R}^n`, so the
+composition on $`\mathbb{R}^n` does not apply directly. It does apply after localization: near a
+position $`x \in U`, choose a cutoff $`\psi` equal to $`1` near $`x` with support in $`U`. Then the
+cut-off extensions $`\psi b` and $`\psi a` are classical symbols on $`\mathbb{R}^n`
+({name}`TauCeti.LocalClassicalSymbol.extend`), and near $`x` the remainders of $`b \circ a` agree
+with those of $`(\psi b) \circ (\psi a)` on $`\mathbb{R}^n`, which have the right orders.
 
 The composition is compatible with the operations relating symbols on different open sets:
 
-* `TauCeti.LocalClassicalSymbol.restrict_comp`: it commutes with restriction to smaller open sets;
-* `TauCeti.ClassicalSymbol.restrict_comp`: on `U` the composition on `ℝⁿ` restricts to the
-  composition of the restrictions;
-* `TauCeti.LocalClassicalSymbol.extend_comp_extend`: the composition of the cut-off extensions
-  `ψ' b` and `ψ a` is the cut-off extension `(ψ' ψ) (b ∘ a)`.
+* {forward}`TauCeti.LocalClassicalSymbol.restrict_comp`: it commutes with restriction to smaller
+  open sets;
+* {forward}`TauCeti.ClassicalSymbol.restrict_comp`: on $`U` the composition on $`\mathbb{R}^n`
+  restricts to the composition of the restrictions;
+* {forward}`TauCeti.LocalClassicalSymbol.extend_comp_extend`: the composition of the cut-off
+  extensions $`\psi' b` and $`\psi a` is the cut-off extension $`(\psi' \psi) (b \circ a)`.
 
 ## Main definitions
 
-* `TauCeti.LocalClassicalSymbol.compTerms`: the homogeneous terms `cₖ = ∑_{i + j = k} qᵢ ∘ pⱼ` of
-  the composition of two expansions on `U`.
-* `TauCeti.LocalClassicalSymbol.comp`: the pointwise composition of classical symbols on `U`.
+* {forward}`TauCeti.LocalClassicalSymbol.compTerms`: the homogeneous terms
+  $`c_k = \sum_{i + j = k} q_i \circ p_j` of the composition of two expansions on $`U`.
+* {forward}`TauCeti.LocalClassicalSymbol.comp`: the pointwise composition of classical symbols on
+  $`U`.
 
 ## Main results
 
-* `TauCeti.LocalClassicalSymbol.principal_comp`: the principal symbol is multiplicative.
-* `TauCeti.LocalClassicalSymbol.comp_add`, `TauCeti.LocalClassicalSymbol.add_comp` and their
-  companions: the composition is bilinear.
-* `TauCeti.LocalClassicalSymbol.ofHomogeneous_comp_ofHomogeneous`: the composition of two cut-off
-  homogeneous terms is the cut-off composition of the terms, for the product cutoff.
+* {forward}`TauCeti.LocalClassicalSymbol.principal_comp`: the principal symbol is multiplicative.
+* {forward}`TauCeti.LocalClassicalSymbol.comp_add`, {forward}`TauCeti.LocalClassicalSymbol.add_comp`
+  and their companions: the composition is bilinear.
+* {forward}`TauCeti.LocalClassicalSymbol.ofHomogeneous_comp_ofHomogeneous`: the composition of two
+  cut-off homogeneous terms is the cut-off composition of the terms, for the product cutoff.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5
   and Proposition 18.1.3.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15) and (1.17).
 -/
 
@@ -80,9 +88,9 @@ variable {U U' : TopologicalSpace.Opens (CoordinateSpace n)} {V W Y : Type*}
 
 section CompTerms
 
-/-- The homogeneous terms `cₖ = ∑_{i + j = k} qᵢ ∘ pⱼ` on `U` of the pointwise composition of two
-classical symbols on `U`, with the terms `qᵢ` of degree `m' - i` and `pⱼ` of degree `m - j`. The
-term `cₖ` has degree `m' + m - k`. -/
+/-- The homogeneous terms $`c_k = \sum_{i + j = k} q_i \circ p_j` on {lean}`U` of the pointwise
+composition of two classical symbols on {lean}`U`, with the terms $`q_i` of degree $`m' - i` and
+$`p_j` of degree $`m - j`. The term $`c_k` has degree $`m' + m - k`. -/
 def compTerms (q : (i : ℕ) → LocalHomogeneousSymbol U W Y (m' - i))
     (p : (j : ℕ) → LocalHomogeneousSymbol U V W (m - j)) (k : ℕ) :
     LocalHomogeneousSymbol U V Y (m' + m - k) :=
@@ -92,7 +100,7 @@ def compTerms (q : (i : ℕ) → LocalHomogeneousSymbol U W Y (m' - i))
 variable (q : (i : ℕ) → LocalHomogeneousSymbol U W Y (m' - i))
   (p : (j : ℕ) → LocalHomogeneousSymbol U V W (m - j))
 
-/-- The coefficient of `cₖ` is `∑_{i ≤ k} qᵢ ∘ pₖ₋ᵢ`. -/
+/-- The coefficient of $`c_k` is $`\sum_{i \le k} q_i \circ p_{k-i}`. -/
 theorem coefficient_compTerms (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (compTerms q p k).coefficient z =
       ∑ i ∈ Finset.range (k + 1), ((q i).coefficient z).comp ((p (k - i)).coefficient z) := by
@@ -116,8 +124,8 @@ theorem restrict_compTerms (h : U' ≤ U) (k : ℕ) :
       simp [coefficient_compTerms, LocalHomogeneousSymbol.coefficient_restrict_of_mem,
         LocalHomogeneousSymbol.coefficient_restrict_of_notMem, hx]
 
-/-- The cut-off extension `(ψ' ψ) cₖ` of the terms of a composition is the term of the composition
-of the cut-off extensions `ψ' qᵢ` and `ψ pⱼ` on `ℝⁿ`. -/
+/-- The cut-off extension $`(\psi' \psi) c_k` of the terms of a composition is the term of the
+composition of the cut-off extensions $`\psi' q_i` and $`\psi p_j` on $`\mathbb{R}^n`. -/
 theorem extend_compTerms {ψ ψ' : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) (hψ' : ContDiff ℝ ∞ ψ') (hψ'U : tsupport ψ' ⊆ U) (k : ℕ) :
     LocalHomogeneousSymbol.extend (ψ' * ψ) (hψ'.mul hψ) (tsupport_mul_subset_right.trans hψU)
@@ -134,9 +142,9 @@ end CompTerms
 
 section Comp
 
-/-- Near every position of `U`, the remainders of the pointwise composition of classical symbols on
-`U` after `N` terms agree with the remainders of a composition of classical symbols on `ℝⁿ`, so
-they have order `m' + m - N`. -/
+/-- Near every position of {lean}`U`, the remainders of the pointwise composition of classical
+symbols on {lean}`U` after {lean}`N` terms agree with the remainders of a composition of classical
+symbols on $`\mathbb{R}^n`, so they have order $`m' + m - N`. -/
 private theorem exists_remainder_comp (χ : FrequencyCutoff (CoordinateSpace n))
     (b : LocalClassicalSymbol U W Y m') (a : LocalClassicalSymbol U V W m) (N : ℕ) :
     ∃ r : LocalSymbol U V Y (m' + m - N), ∀ p,
@@ -153,11 +161,11 @@ private theorem exists_remainder_comp (χ : FrequencyCutoff (CoordinateSpace n))
     filter_upwards [hψ1 x rfl] with y hy η
     simp [coefficient_compTerms, ClassicalSymbol.coefficient_compTerms, hy]
 
-/-- **Pointwise composition.** The pointwise composition `(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` of classical
-symbols of orders `m'` and `m` on `U` is a classical symbol of order `m' + m` on `U`, whose terms
-`cₖ = ∑_{i + j = k} bᵢ ∘ aⱼ` collect the products of the terms of total degree drop `k`. This is
-not the composition of the operators: the lower order terms of the symbol of a composition of
-operators also involve derivatives of the symbols. -/
+/-- *Pointwise composition.* The pointwise composition $`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)`
+of classical symbols of orders {lean}`m'` and {lean}`m` on {lean}`U` is a classical symbol of order
+$`m' + m` on {lean}`U`, whose terms $`c_k = \sum_{i + j = k} b_i \circ a_j` collect the products of
+the terms of total degree drop $`k`. This is not the composition of the operators: the lower order
+terms of the symbol of a composition of operators also involve derivatives of the symbols. -/
 def comp (b : LocalClassicalSymbol U W Y m') (a : LocalClassicalSymbol U V W m) :
     LocalClassicalSymbol U V Y (m' + m) where
   toLocalSymbol := b.toLocalSymbol.comp a.toLocalSymbol
@@ -174,7 +182,7 @@ theorem toLocalSymbol_comp : (b.comp a).toLocalSymbol = b.toLocalSymbol.comp a.t
 theorem term_comp (k : ℕ) : (b.comp a).term k = compTerms b.term a.term k :=
   (rfl)
 
-/-- **The principal symbol is multiplicative** for the pointwise composition. -/
+/-- *The principal symbol is multiplicative* for the pointwise composition. -/
 @[simp]
 theorem principal_comp : (b.comp a).principal = b.principal.comp a.principal :=
   LocalHomogeneousSymbol.coefficient_injective (funext fun z => by simp)
@@ -232,8 +240,8 @@ theorem ofHomogeneous_comp_ofHomogeneous (χ χ' : FrequencyCutoff (CoordinateSp
 theorem restrict_comp (h : U' ≤ U) : restrict h (b.comp a) = (restrict h b).comp (restrict h a) :=
   ext (by simp)
 
-/-- The composition of the cut-off extensions `ψ' b` and `ψ a` is the cut-off extension
-`(ψ' ψ) (b ∘ a)` by the product of the cutoffs. -/
+/-- The composition of the cut-off extensions $`\psi' b` and $`\psi a` is the cut-off extension
+$`(\psi' \psi) (b \circ a)` by the product of the cutoffs. -/
 theorem extend_comp_extend {ψ ψ' : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψU : tsupport ψ ⊆ U) (hψ' : ContDiff ℝ ∞ ψ') (hψ'U : tsupport ψ' ⊆ U) :
     (extend ψ' hψ' hψ'U b).comp (extend ψ hψ hψU a) =
@@ -250,8 +258,8 @@ variable {U : TopologicalSpace.Opens (CoordinateSpace n)} {V W Y : Type*}
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y] {m m' : ℝ}
 
-/-- On `U`, the terms of the composition of two expansions on `ℝⁿ` restrict to the terms of the
-composition of the restricted expansions. -/
+/-- On {lean}`U`, the terms of the composition of two expansions on $`\mathbb{R}^n` restrict to the
+terms of the composition of the restricted expansions. -/
 @[simp]
 theorem restrict_compTerms
     (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W Y (m' - i))
@@ -266,8 +274,8 @@ theorem restrict_compTerms
         HomogeneousSymbol.coefficient_restrict_of_mem,
         HomogeneousSymbol.coefficient_restrict_of_notMem, hx]
 
-/-- On `U`, the composition of classical symbols on `ℝⁿ` restricts to the composition of the
-restrictions. -/
+/-- On {lean}`U`, the composition of classical symbols on $`\mathbb{R}^n` restricts to the
+composition of the restrictions. -/
 @[simp]
 theorem restrict_comp (b : ClassicalSymbol n W Y m') (a : ClassicalSymbol n V W m) :
     restrict U (b.comp a) = (restrict U b).comp (restrict U a) :=

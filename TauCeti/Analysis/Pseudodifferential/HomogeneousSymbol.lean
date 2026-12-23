@@ -13,70 +13,94 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.ContDiff.Homogeneous
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous symbols
 
-A *homogeneous symbol of degree `m`* is a map `a : X × E → (V →L[ℂ] W)` of a position `x` and a
-frequency `ξ` that is smooth away from `ξ = 0` and positively homogeneous of real degree `m` in
-the frequency: `a (x, t • ξ) = t ^ m • a (x, ξ)` for every `t > 0`. These are the terms
-`aₘ₋ⱼ` of a classical symbol `a ∼ ∑ⱼ χ(ξ) aₘ₋ⱼ(x, ξ)`; the leading one is its principal symbol.
+A _homogeneous symbol of degree $`m`_ is a map $`a` from $`X \times E` to the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W` of a position $`x` and a frequency $`\xi` that is smooth
+away from $`\xi = 0` and positively homogeneous of real degree $`m` in the frequency:
+$`a (x, t \cdot \xi) = t^m \cdot a (x, \xi)` for every $`t > 0`. These are the terms $`a_{m-j}` of a
+classical symbol $`a \sim \sum_j \chi(\xi) a_{m-j}(x, \xi)`; the leading one is its principal
+symbol.
 
-A homogeneous term of degree `m` need not extend continuously to `ξ = 0` (think of
-`ξ / ‖ξ‖`, of degree `0`), so its value there is a convention: `TauCeti.HomogeneousSymbol` fixes
-it to be zero, which makes the carrier extensional on its coefficient, and `HomogeneousSymbol.mk'`
-builds a homogeneous symbol from a function given only away from `ξ = 0`. A nonzero
-homogeneous symbol has only one degree (`HomogeneousSymbol.degree_eq_of_coefficient_eq`).
+A homogeneous term of degree $`m` need not extend continuously to $`\xi = 0` (think of
+$`\xi / \|\xi\|`, of degree $`0`), so its value there is a convention:
+{forward}`TauCeti.HomogeneousSymbol` fixes it to be zero, which makes the carrier extensional on its
+coefficient, and {forward (full := TauCeti.HomogeneousSymbol.mk')}`HomogeneousSymbol.mk'` builds a
+homogeneous symbol from a function given only away from $`\xi = 0`. A nonzero homogeneous symbol has
+only one degree
+({forward (full := TauCeti.HomogeneousSymbol.degree_eq_of_coefficient_eq)}`HomogeneousSymbol.degree_eq_of_coefficient_eq`).
 
 The file develops:
 
-* the module structure on homogeneous symbols of a fixed degree, over every scalar ring acting
-  on `V →L[ℂ] W` compatibly with `ℝ` (in particular `ℝ` and `ℂ`), with the joint continuity and
-  smoothness of straight lines `s ↦ (1 - s) a + s b`
-  (`HomogeneousSymbol.continuousOn_coefficient_lineMap`,
-  `HomogeneousSymbol.contDiffOn_coefficient_lineMap`),
-  and the pointwise composition `HomogeneousSymbol.comp`, which adds degrees and has the identity
-  symbol `HomogeneousSymbol.id` of degree `0` as its unit;
-* transport along an equality of degrees (`HomogeneousSymbol.castDegree`);
-* the symbol `HomogeneousSymbol.ofLinear` of degree `1` given by a continuous real-linear function
-  of the frequency, as for first-order operators with constant coefficients;
-* the degree-zero symbol `HomogeneousSymbol.ofPositiveBranch` on the real frequency line, with a
-  smooth operator-valued coefficient on the positive ray and zero elsewhere;
-* the pullback `HomogeneousSymbol.compPosition` of the position along a smooth map, which keeps
-  the degree and in particular restricts a symbol to a set of positions, and the linear change
-  of variables `HomogeneousSymbol.compProdMap`, `(x, ξ) ↦ a(P x, Q ξ)` for a linear map `P` and a
-  linear isomorphism `Q`;
-* the image `HomogeneousSymbol.map Φ a`, `(x, ξ) ↦ Φ (a (x, ξ))`, under a continuous real-linear
-  map `Φ` of the coefficient spaces, of the same degree;
-* the growth bound `HomogeneousSymbol.exists_norm_coefficient_le`: on a compact set of positions,
-  `‖a (x, ξ)‖ ≤ C ‖ξ‖ ^ m`, for a proper (for instance finite-dimensional) frequency space; for
-  positive degree this makes a homogeneous symbol, with its value `0` at the zero frequency,
-  continuous on all of `X × E` (`HomogeneousSymbol.continuous_coefficient`), while a nonzero symbol
-  of nonpositive degree is discontinuous at the zero frequency
-  (`HomogeneousSymbol.continuous_coefficient_iff`);
-* on an inner product space, the symbol `HomogeneousSymbol.normRpow`, which is `‖ξ‖ ^ m` times
-  the identity and is homogeneous of every real degree `m`, and the homogeneous extension
-  `HomogeneousSymbol.ofSphere m g`, equal to `‖ξ‖ ^ m • g (x, ‖ξ‖⁻¹ • ξ)` at `ξ ≠ 0`, of a map `g`
-  smooth off the zero frequency; only the values of `g` on the unit sphere matter
-  (`HomogeneousSymbol.ofSphere_congr`), and every homogeneous symbol is the extension of its own
-  coefficient (`HomogeneousSymbol.ofSphere_coefficient`);
-* between Hilbert spaces, the pointwise adjoint `HomogeneousSymbol.adjoint`,
-  `(x, ξ) ↦ a (x, ξ)†`, of the same degree; it reverses composition
-  (`HomogeneousSymbol.adjoint_comp`).
+* the module structure on homogeneous symbols of a fixed degree, over every scalar ring acting on
+  the continuous $`\mathbb{C}`-linear maps from $`V` to $`W` compatibly with $`\mathbb{R}` (in
+  particular $`\mathbb{R}` and $`\mathbb{C}`), with the joint continuity and smoothness of straight
+  lines $`s \mapsto (1 - s) a + s b`
+  ({forward (full := TauCeti.HomogeneousSymbol.continuousOn_coefficient_lineMap)}`HomogeneousSymbol.continuousOn_coefficient_lineMap`,
+  {forward (full := TauCeti.HomogeneousSymbol.contDiffOn_coefficient_lineMap)}`HomogeneousSymbol.contDiffOn_coefficient_lineMap`),
+  and the pointwise composition
+  {forward (full := TauCeti.HomogeneousSymbol.comp)}`HomogeneousSymbol.comp`, which adds degrees and
+  has the identity symbol {forward (full := TauCeti.HomogeneousSymbol.id)}`HomogeneousSymbol.id` of
+  degree $`0` as its unit;
+* transport along an equality of degrees
+  ({forward (full := TauCeti.HomogeneousSymbol.castDegree)}`HomogeneousSymbol.castDegree`);
+* the symbol {forward (full := TauCeti.HomogeneousSymbol.ofLinear)}`HomogeneousSymbol.ofLinear` of
+  degree $`1` given by a continuous real-linear function of the frequency, as for first-order
+  operators with constant coefficients;
+* the degree-zero symbol
+  {forward (full := TauCeti.HomogeneousSymbol.ofPositiveBranch)}`HomogeneousSymbol.ofPositiveBranch`
+  on the real frequency line, with a smooth operator-valued coefficient on the positive ray and zero
+  elsewhere;
+* the pullback
+  {forward (full := TauCeti.HomogeneousSymbol.compPosition)}`HomogeneousSymbol.compPosition` of the
+  position along a smooth map, which keeps the degree and in particular restricts a symbol to a set
+  of positions, and the linear change of variables
+  {forward (full := TauCeti.HomogeneousSymbol.compProdMap)}`HomogeneousSymbol.compProdMap`,
+  $`(x, \xi) \mapsto a(P x, Q \xi)` for a linear map $`P` and a linear isomorphism $`Q`;
+* the image {forward_lean (ns := TauCeti)}`HomogeneousSymbol.map Φ a`,
+  $`(x, \xi) \mapsto \Phi (a (x, \xi))`, under a continuous real-linear map $`\Phi` of the
+  coefficient spaces, of the same degree;
+* the growth bound
+  {forward (full := TauCeti.HomogeneousSymbol.exists_norm_coefficient_le)}`HomogeneousSymbol.exists_norm_coefficient_le`:
+  on a compact set of positions, $`\|a (x, \xi)\| \le C \|\xi\|^m`, for a proper (for instance
+  finite-dimensional) frequency space; for positive degree this makes a homogeneous symbol, with its
+  value $`0` at the zero frequency, continuous on all of $`X \times E`
+  ({forward (full := TauCeti.HomogeneousSymbol.continuous_coefficient)}`HomogeneousSymbol.continuous_coefficient`),
+  while a nonzero symbol of nonpositive degree is discontinuous at the zero frequency
+  ({forward (full := TauCeti.HomogeneousSymbol.continuous_coefficient_iff)}`HomogeneousSymbol.continuous_coefficient_iff`);
+* on an inner product space, the symbol
+  {forward (full := TauCeti.HomogeneousSymbol.normRpow)}`HomogeneousSymbol.normRpow`, which is
+  $`\|\xi\|^m` times the identity and is homogeneous of every real degree $`m`, and the homogeneous
+  extension {forward (full := TauCeti.HomogeneousSymbol.ofSphere)}`HomogeneousSymbol.ofSphere` of
+  $`m` and $`g`, equal to $`\|\xi\|^m \cdot g(x, \|\xi\|^{-1} \cdot \xi)` at $`\xi \ne 0`, of a map
+  $`g` smooth off the zero frequency; only the values of $`g` on the unit sphere matter
+  ({forward (full := TauCeti.HomogeneousSymbol.ofSphere_congr)}`HomogeneousSymbol.ofSphere_congr`),
+  and every homogeneous symbol is the extension of its own coefficient
+  ({forward (full := TauCeti.HomogeneousSymbol.ofSphere_coefficient)}`HomogeneousSymbol.ofSphere_coefficient`);
+* between Hilbert spaces, the pointwise adjoint
+  {forward (full := TauCeti.HomogeneousSymbol.adjoint)}`HomogeneousSymbol.adjoint`,
+  $`(x, \xi) \mapsto a(x, \xi)^\dagger`, of the same degree; it reverses composition
+  ({forward (full := TauCeti.HomogeneousSymbol.adjoint_comp)}`HomogeneousSymbol.adjoint_comp`).
 
 Spatial and frequency derivatives are developed in
-`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Deriv`, higher Fréchet and mixed coordinate
-derivatives in `TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.IteratedFDeriv`, and cut-off
-terms `χ(ξ) • a(x, ξ)` with their symbol estimates in
-`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Deriv`, higher Fréchet and
+mixed coordinate derivatives in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.IteratedFDeriv`, and cut-off
+terms $`\chi(\xi) \cdot a(x, \xi)` with their symbol estimates in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2.
-* The positive-branch construction adapts the half-line argument in `PeriodicFourierSymbol.lean`
-  and `CircleFourierPseudodifferential.lean` of Alpha Squared Labs and Codex's
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.17).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2.
+* The positive-branch construction adapts the half-line argument in PeriodicFourierSymbol.lean
+  and CircleFourierPseudodifferential.lean of Alpha Squared Labs and Codex's
   [Lean-Atiyah-Singer](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer) formalization.
 -/
 
@@ -87,9 +111,9 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- A homogeneous symbol of real degree `m`: a map `X × E → (V →L[ℂ] W)` of a position and a
-frequency that vanishes at the zero frequency, is smooth away from it, and is positively
-homogeneous of degree `m` in the frequency. -/
+/-- A homogeneous symbol of real degree {lean}`m`: a map {lean}`X × E → (V →L[ℂ] W)` of a position
+and a frequency that vanishes at the zero frequency, is smooth away from it, and is positively
+homogeneous of degree {lean}`m` in the frequency. -/
 @[ext]
 structure HomogeneousSymbol (X E V W : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℂ V]
@@ -117,15 +141,16 @@ theorem ext_of_ne_zero {a b : HomogeneousSymbol X E V W m}
   · simp
   · exact h x ξ hξ
 
-/-- Rescaling the frequency by `t > 0` rescales the norm of a homogeneous symbol of degree `m` by
-`t ^ m`. -/
+/-- Rescaling the frequency by $`t > 0` rescales the norm of a homogeneous symbol of degree
+{lean}`m` by $`t^m`. -/
 theorem norm_homogeneous (a : HomogeneousSymbol X E V W m) (x : X) (ξ : E) {t : ℝ} (ht : 0 < t) :
     ‖a.coefficient (x, t • ξ)‖ = t ^ m * ‖a.coefficient (x, ξ)‖ := by
   rw [a.homogeneous x ξ t ht, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg ht.le m)]
 
-/-- A homogeneous symbol of degree `m` bounded at a position `x` by `C ⟨ξ⟩ ^ m'` at all
-frequencies of norm at least `R`, for some `m' < m`, vanishes at `x`: homogeneity transports the
-extra decay at large frequencies to every frequency. -/
+/-- A homogeneous symbol of degree {lean}`m` bounded at a position {lean}`x` by
+$`C \langle \xi \rangle^{m'}` at all frequencies of norm at least {lean}`R`, for some $`m' < m`,
+vanishes at {lean}`x`: homogeneity transports the extra decay at large frequencies to every
+frequency. -/
 theorem coefficient_eq_zero_of_norm_le {m' : ℝ} (hm : m' < m) (a : HomogeneousSymbol X E V W m)
     {x : X} {C R : ℝ} (h : ∀ ξ : E, R ≤ ‖ξ‖ → ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m' / 2))
     (ξ : E) : a.coefficient (x, ξ) = 0 := by
@@ -178,9 +203,9 @@ end Regularity
 section mk'
 
 open Classical in
-/-- The homogeneous symbol of degree `m` defined by a function `f` that is smooth and positively
-homogeneous of degree `m` away from the zero frequency; its value at the zero frequency is set
-to zero, whatever `f` does there. -/
+/-- The homogeneous symbol of degree {lean}`m` defined by a function {lean}`f` that is smooth and
+positively homogeneous of degree {lean}`m` away from the zero frequency; its value at the zero
+frequency is set to zero, whatever {lean}`f` does there. -/
 noncomputable def mk' (f : X × E → V →L[ℂ] W) (hf : ContDiffOn ℝ ∞ f {p | p.2 ≠ 0})
     (hhom : ∀ x ξ, ξ ≠ 0 → ∀ t : ℝ, 0 < t → f (x, t • ξ) = t ^ m • f (x, ξ)) :
     HomogeneousSymbol X E V W m where
@@ -236,8 +261,8 @@ instance {R : Type*} [Semiring R] [Module R (V →L[ℂ] W)] [SMulCommClass ℝ 
 theorem coefficient_zero : (0 : HomogeneousSymbol X E V W m).coefficient = 0 :=
   (rfl)
 
-/-- **Uniqueness of the degree.** A nonzero homogeneous symbol has only one degree: if its
-coefficient is also the coefficient of a homogeneous symbol of degree `m'`, then `m' = m`. -/
+/-- *Uniqueness of the degree.* A nonzero homogeneous symbol has only one degree: if its
+coefficient is also the coefficient of a homogeneous symbol of degree {lean}`m'`, then $`m' = m`. -/
 theorem degree_eq_of_coefficient_eq {a : HomogeneousSymbol X E V W m}
     {b : HomogeneousSymbol X E V W m'} (h : b.coefficient = a.coefficient) (ha : a ≠ 0) :
     m' = m := by
@@ -288,16 +313,16 @@ theorem coefficient_sum {ι : Type*} (s : Finset ι) (f : ι → HomogeneousSymb
     (∑ i ∈ s, f i).coefficient = ∑ i ∈ s, (f i).coefficient :=
   map_sum (AddMonoidHom.mk' coefficient coefficient_add) f s
 
-/-- The coefficient of a real affine combination `(1 - s) a + s b` of homogeneous symbols is the
-same combination of their coefficients. -/
+/-- The coefficient of a real affine combination {lean}`(1 - s) • a + s • b` of homogeneous symbols
+is the same combination of their coefficients. -/
 @[simp]
 theorem coefficient_lineMap (a b : HomogeneousSymbol X E V W m) (s : ℝ) (p : X × E) :
     (AffineMap.lineMap a b s).coefficient p =
       AffineMap.lineMap (a.coefficient p) (b.coefficient p) s := by
   simp [AffineMap.lineMap_apply_module]
 
-/-- The straight line `s ↦ (1 - s) a + s b` between two homogeneous symbols is jointly continuous
-in the time and the point at every nonzero frequency. -/
+/-- The straight line $`s \mapsto (1 - s) a + s b` between two homogeneous symbols is jointly
+continuous in the time and the point at every nonzero frequency. -/
 theorem continuousOn_coefficient_lineMap (a b : HomogeneousSymbol X E V W m) :
     ContinuousOn (fun q : ℝ × X × E ↦ (AffineMap.lineMap a b q.1).coefficient q.2)
       {q | q.2.2 ≠ 0} := by
@@ -306,8 +331,8 @@ theorem continuousOn_coefficient_lineMap (a b : HomogeneousSymbol X E V W m) :
     fun _ hq ↦ hq) (b.continuousOn_coefficient.comp continuous_snd.continuousOn fun _ hq ↦ hq)
     continuous_fst.continuousOn
 
-/-- The straight line `s ↦ (1 - s) a + s b` between two homogeneous symbols is jointly smooth in
-the time and the point at every nonzero frequency. -/
+/-- The straight line $`s \mapsto (1 - s) a + s b` between two homogeneous symbols is jointly smooth
+in the time and the point at every nonzero frequency. -/
 theorem contDiffOn_coefficient_lineMap (a b : HomogeneousSymbol X E V W m) :
     ContDiffOn ℝ ∞ (fun q : ℝ × X × E ↦ (AffineMap.lineMap a b q.1).coefficient q.2)
       {q | q.2.2 ≠ 0} := by
@@ -318,7 +343,7 @@ theorem contDiffOn_coefficient_lineMap (a b : HomogeneousSymbol X E V W m) :
 /-! ### Changing the degree -/
 
 /-- Transport a homogeneous symbol along an equality of degrees, for instance to identify the
-degrees `m' + m - 1` and `m' - 1 + m`, which are equal but not definitionally so. -/
+degrees $`m' + m - 1` and $`m' - 1 + m`, which are equal but not definitionally so. -/
 def castDegree (h : m = m') (a : HomogeneousSymbol X E V W m) : HomogeneousSymbol X E V W m' where
   coefficient := a.coefficient
   zero_covector := a.zero_covector
@@ -340,8 +365,9 @@ theorem castDegree_castDegree {m'' : ℝ} (h : m = m') (h' : m' = m'')
     (a.castDegree h).castDegree h' = a.castDegree (h.trans h') :=
   (rfl)
 
-/-- In a family `a i` of homogeneous symbols whose degrees depend on the index, the coefficient of
-`a i` depends only on the value of `i`, although the types of `a i` and `a i'` differ. -/
+/-- In a family {lean}`a i` of homogeneous symbols whose degrees depend on the index, the
+coefficient of {lean}`a i` depends only on the value of {lean}`i`, although the types of {lean}`a i`
+and {lean}`a i'` differ. -/
 theorem coefficient_congr_index {ι : Type*} {d : ι → ℝ}
     (a : (i : ι) → HomogeneousSymbol X E V W (d i)) {i i' : ι} (h : i = i') :
     (a i).coefficient = (a i').coefficient := by
@@ -378,8 +404,8 @@ theorem castDegree_smul {R : Type*} [Semiring R] [Module R (V →L[ℂ] W)]
 
 /-! ### Composition -/
 
-/-- The pointwise composition of homogeneous symbols of degrees `m'` and `m` is a homogeneous
-symbol of degree `m' + m`. -/
+/-- The pointwise composition of homogeneous symbols of degrees {lean}`m'` and {lean}`m` is a
+homogeneous symbol of degree $`m' + m`. -/
 def comp (b : HomogeneousSymbol X E W U m') (a : HomogeneousSymbol X E V W m) :
     HomogeneousSymbol X E V U (m' + m) where
   coefficient p := (b.coefficient p).comp (a.coefficient p)
@@ -397,8 +423,8 @@ theorem coefficient_comp (b : HomogeneousSymbol X E W U m') (a : HomogeneousSymb
     (p : X × E) : (b.comp a).coefficient p = (b.coefficient p).comp (a.coefficient p) :=
   (rfl)
 
-/-- If the composite `b a` of two homogeneous symbols vanishes, so does the composite of their
-values at every point. -/
+/-- If the composite {lean}`b.comp a` of two homogeneous symbols vanishes, so does the composite of
+their values at every point. -/
 theorem coefficient_comp_coefficient_eq_zero {b : HomogeneousSymbol X E W U m'}
     {a : HomogeneousSymbol X E V W m} (h : b.comp a = 0) (p : X × E) :
     b.coefficient p ∘L a.coefficient p = 0 := by
@@ -473,9 +499,9 @@ theorem comp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U'] {m'
     (c.comp b).comp a = (c.comp (b.comp a)).castDegree (add_assoc m'' m' m).symm := (rfl)
 
 variable (X E V) in
-/-- The identity homogeneous symbol of degree `0`: the identity of `V` at every nonzero
-frequency, and zero at the zero frequency by the convention of `HomogeneousSymbol`. It is the
-unit for `HomogeneousSymbol.comp`. -/
+/-- The identity homogeneous symbol of degree $`0`: the identity of {lean}`V` at every nonzero
+frequency, and zero at the zero frequency by the convention of {name}`HomogeneousSymbol`. It is the
+unit for {name}`HomogeneousSymbol.comp`. -/
 noncomputable def id : HomogeneousSymbol X E V V 0 :=
   mk' (fun _ ↦ ContinuousLinearMap.id ℂ V) contDiffOn_const fun _ _ _ _ _ ↦ by simp
 
@@ -499,9 +525,9 @@ theorem id_comp (a : HomogeneousSymbol X E V W m) :
   ext_of_ne_zero fun _ _ hξ ↦ by simp [hξ]
 
 variable (X) in
-/-- The homogeneous symbol of degree `1` given at every position by a continuous real-linear
-function `L` of the frequency, such as the principal symbol `∑ⱼ i ξⱼ Aⱼ` of a first-order operator
-`∑ⱼ Aⱼ ∂ⱼ` with constant coefficients. -/
+/-- The homogeneous symbol of degree $`1` given at every position by a continuous real-linear
+function {lean}`L` of the frequency, such as the principal symbol $`\sum_j i \xi_j A_j` of a
+first-order operator $`\sum_j A_j \partial_j` with constant coefficients. -/
 def ofLinear (L : E →L[ℝ] (V →L[ℂ] W)) : HomogeneousSymbol X E V W 1 where
   coefficient p := L p.2
   zero_covector _ := map_zero L
@@ -512,7 +538,7 @@ def ofLinear (L : E →L[ℝ] (V →L[ℂ] W)) : HomogeneousSymbol X E V W 1 whe
 theorem coefficient_ofLinear (L : E →L[ℝ] (V →L[ℂ] W)) (p : X × E) :
     (ofLinear X L).coefficient p = L p.2 := (rfl)
 
-/-- The degree-zero homogeneous symbol on the real frequency line that equals `g x` at positive
+/-- The degree-zero homogeneous symbol on the real frequency line that equals $`g(x)` at positive
 frequencies and vanishes at nonpositive frequencies. -/
 noncomputable def ofPositiveBranch (g : X → V →L[ℂ] W) (hg : ContDiff ℝ ∞ g) :
     HomogeneousSymbol X ℝ V W 0 where
@@ -539,9 +565,9 @@ section CompPosition
 variable {Y Z : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z]
   [NormedSpace ℝ Z]
 
-/-- Pullback in the position along a smooth map `g`: the coefficient `a (g y, ξ)` is again
-homogeneous of degree `m`. It restricts the symbol to the positions in the range of `g`, read in
-the parameter of `g`. -/
+/-- Pullback in the position along a smooth map {lean}`g`: the coefficient $`a(g(y), \xi)` is again
+homogeneous of degree {lean}`m`. It restricts the symbol to the positions in the range of {lean}`g`,
+read in the parameter of {lean}`g`. -/
 def compPosition (a : HomogeneousSymbol X E V W m) (g : Y → X) (hg : ContDiff ℝ ∞ g) :
     HomogeneousSymbol Y E V W m where
   coefficient p := a.coefficient (g p.1, p.2)
@@ -605,8 +631,9 @@ variable {X' X'' E' E'' : Type*} [NormedAddCommGroup X'] [NormedSpace ℝ X']
   [NormedAddCommGroup X''] [NormedSpace ℝ X''] [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [NormedAddCommGroup E''] [NormedSpace ℝ E'']
 
-/-- A linear change of variables `(x, ξ) ↦ a(P x, Q ξ)` in a homogeneous symbol of degree `m`, for
-a linear map `P` of positions and a linear isomorphism `Q` of frequencies. -/
+/-- A linear change of variables $`(x, \xi) \mapsto a(P x, Q \xi)` in a homogeneous symbol of degree
+{lean}`m`, for a linear map {lean}`P` of positions and a linear isomorphism {lean}`Q` of
+frequencies. -/
 def compProdMap (a : HomogeneousSymbol X E V W m) (P : X' →L[ℝ] X) (Q : E' ≃L[ℝ] E) :
     HomogeneousSymbol X' E' V W m where
   coefficient := a.coefficient ∘ P.prodMap (Q : E' →L[ℝ] E)
@@ -659,7 +686,7 @@ theorem compProdMap_id (a : HomogeneousSymbol X E V W m) :
     a.compProdMap (.id ℝ X) (.refl ℝ E) = a :=
   (rfl)
 
-/-- Two successive linear changes of variables compose: first `(P, Q)`, then `(P', Q')`. -/
+/-- Two successive linear changes of variables compose: first $`(P, Q)`, then $`(P', Q')`. -/
 @[simp]
 theorem compProdMap_compProdMap (a : HomogeneousSymbol X E V W m) (P' : X'' →L[ℝ] X')
     (Q' : E'' ≃L[ℝ] E') :
@@ -675,9 +702,10 @@ section Map
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W'] (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')) (a : HomogeneousSymbol X E V W m)
 
-/-- The image `(x, ξ) ↦ Φ (a (x, ξ))` of a homogeneous symbol under a continuous real-linear map
-`Φ` of the coefficient spaces is a homogeneous symbol of the same degree. For instance, a scalar
-symbol `p` gives the symbol `p · Id` with values in the endomorphisms of any space. -/
+/-- The image $`(x, \xi) \mapsto \Phi (a (x, \xi))` of a homogeneous symbol under a continuous
+real-linear map {lean}`Φ` of the coefficient spaces is a homogeneous symbol of the same degree. For
+instance, a scalar symbol $`p` gives the symbol $`p \cdot \operatorname{Id}` with values in the
+endomorphisms of any space. -/
 def map : HomogeneousSymbol X E V' W' m where
   coefficient := Φ ∘ a.coefficient
   zero_covector x := by simp
@@ -718,9 +746,9 @@ section Growth
 
 variable (a : HomogeneousSymbol X E V W m)
 
-/-- **Growth of a homogeneous symbol.** On a compact set of positions, a homogeneous symbol of
-degree `m` on a proper (for instance finite-dimensional) frequency space satisfies
-`‖a (x, ξ)‖ ≤ C ‖ξ‖ ^ m`. -/
+/-- *Growth of a homogeneous symbol.* On a compact set of positions, a homogeneous symbol of
+degree {lean}`m` on a proper (for instance finite-dimensional) frequency space satisfies
+$`\|a (x, \xi)\| \le C \|\xi\|^m`. -/
 theorem exists_norm_coefficient_le [ProperSpace E] {K : Set X} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ‖a.coefficient (x, ξ)‖ ≤ C * ‖ξ‖ ^ m := by
   -- `a` is bounded on the compact set `K × sphere 0 1`, and homogeneity rescales to it.
@@ -739,10 +767,10 @@ theorem exists_norm_coefficient_le [ProperSpace E] {K : Set X} (hK : IsCompact K
   exact mul_le_mul_of_nonneg_right ((hC (x, _) (mk_mem_prod hx hs)).trans (le_max_left _ _))
     (by positivity)
 
-/-- **Continuity at the zero frequency.** A homogeneous symbol of positive degree on a proper
-frequency space is bounded by `C ‖ξ‖ ^ m` near each position, so it tends to its value `0` at the
-zero frequency. It is therefore continuous on all of `X × E`, for a weakly locally compact (for
-instance finite-dimensional) space of positions. -/
+/-- *Continuity at the zero frequency.* A homogeneous symbol of positive degree on a proper
+frequency space is bounded by $`C \|\xi\|^m` near each position, so it tends to its value $`0` at
+the zero frequency. It is therefore continuous on all of $`X \times E`, for a weakly locally compact
+(for instance finite-dimensional) space of positions. -/
 theorem continuous_coefficient [ProperSpace E] [WeaklyLocallyCompactSpace X] (hm : 0 < m) :
     Continuous a.coefficient := by
   refine continuous_iff_continuousAt.2 fun ⟨x, ξ⟩ ↦ ?_
@@ -760,10 +788,10 @@ theorem continuous_coefficient [ProperSpace E] [WeaklyLocallyCompactSpace X] (hm
     exact hC q.1 hq.1 q.2
   · exact (a.contDiffAt_coefficient hξ).continuousAt
 
-/-- **Discontinuity at the zero frequency.** A homogeneous symbol of nonpositive degree that is
-continuous at a point `(x, 0)` vanishes at every frequency over `x`: as `t → 0⁺` the norm
-`‖a (x, t • ξ)‖ = t ^ m ‖a (x, ξ)‖` stays at least `‖a (x, ξ)‖`, while it tends to the value `0`
-at the zero frequency. -/
+/-- *Discontinuity at the zero frequency.* A homogeneous symbol of nonpositive degree that is
+continuous at a point $`(x, 0)` vanishes at every frequency over {lean}`x`: as $`t \to 0^+` the norm
+$`\|a (x, t \cdot \xi)\| = t^m \|a (x, \xi)\|` stays at least $`\|a (x, \xi)\|`, while it tends to
+the value $`0` at the zero frequency. -/
 theorem coefficient_eq_zero_of_continuousAt (hm : m ≤ 0) {x : X}
     (h : ContinuousAt a.coefficient (x, 0)) (ξ : E) : a.coefficient (x, ξ) = 0 := by
   have hray : Tendsto (fun t : ℝ ↦ (x, t • ξ)) (𝓝[>] 0) (𝓝 (x, 0)) := by
@@ -777,8 +805,8 @@ theorem coefficient_eq_zero_of_continuousAt (hm : m ≤ 0) {x : X}
   exact le_mul_of_one_le_left (norm_nonneg _)
     (Real.one_le_rpow_of_pos_of_le_one_of_nonpos ht.1 ht.2.le hm)
 
-/-- A homogeneous symbol of nonpositive degree is continuous on all of `X × E` only if it is zero.
-Compare `HomogeneousSymbol.continuous_coefficient` for positive degree. -/
+/-- A homogeneous symbol of nonpositive degree is continuous on all of $`X \times E` only if it is
+zero. Compare {name}`HomogeneousSymbol.continuous_coefficient` for positive degree. -/
 theorem continuous_coefficient_iff_eq_zero (hm : m ≤ 0) : Continuous a.coefficient ↔ a = 0 := by
   refine ⟨fun h ↦ HomogeneousSymbol.ext (funext fun ⟨x, ξ⟩ ↦ ?_), ?_⟩
   · simpa using a.coefficient_eq_zero_of_continuousAt hm h.continuousAt ξ
@@ -786,7 +814,7 @@ theorem continuous_coefficient_iff_eq_zero (hm : m ≤ 0) : Continuous a.coeffic
     rw [coefficient_zero]
     exact continuous_zero
 
-/-- A nonzero homogeneous symbol on a proper frequency space is continuous on all of `X × E`
+/-- A nonzero homogeneous symbol on a proper frequency space is continuous on all of $`X \times E`
 exactly when its degree is positive. -/
 theorem continuous_coefficient_iff [ProperSpace E] [WeaklyLocallyCompactSpace X] (ha : a ≠ 0) :
     Continuous a.coefficient ↔ 0 < m := by
@@ -806,8 +834,8 @@ variable (X : Type*) {E : Type*} (V : Type*) [NormedAddCommGroup X] [NormedSpace
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 variable (E) in
-/-- The homogeneous symbol `‖ξ‖ ^ m` times the identity of `V`, of degree `m`, set to `0` at
-`ξ = 0`. -/
+/-- The homogeneous symbol $`\|\xi\|^m` times the identity of {lean}`V`, of degree {lean}`m`, set to
+$`0` at $`\xi = 0`. -/
 noncomputable def normRpow (m : ℝ) : HomogeneousSymbol X E V V m :=
   mk' (fun p ↦ ‖p.2‖ ^ m • ContinuousLinearMap.id ℂ V)
     (fun p hp ↦ ((((contDiffAt_norm ℝ hp).comp p contDiffAt_snd).rpow_const_of_ne
@@ -840,10 +868,10 @@ variable {X E V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAdd
   [NormedSpace ℂ W] {m : ℝ}
 
 variable (m) in
-/-- The homogeneous symbol of degree `m` that agrees with `g` on the unit sphere of frequencies:
-its value at `ξ ≠ 0` is `‖ξ‖ ^ m • g (x, ‖ξ‖⁻¹ • ξ)`. Only the values of `g` on the unit sphere
-matter (`HomogeneousSymbol.ofSphere_congr`); smoothness off the zero frequency is assumed so that
-the extension is smooth. -/
+/-- The homogeneous symbol of degree {lean}`m` that agrees with {lean}`g` on the unit sphere of
+frequencies: its value at $`\xi \ne 0` is $`\|\xi\|^m \cdot g(x, \|\xi\|^{-1} \cdot \xi)`. Only the
+values of {lean}`g` on the unit sphere matter ({forward}`HomogeneousSymbol.ofSphere_congr`);
+smoothness off the zero frequency is assumed so that the extension is smooth. -/
 noncomputable def ofSphere (g : X × E → V →L[ℂ] W) (hg : ContDiffOn ℝ ∞ g {p | p.2 ≠ 0}) :
     HomogeneousSymbol X E V W m :=
   mk' (fun p ↦ ‖p.2‖ ^ m • g (p.1, ‖p.2‖⁻¹ • p.2)) (hg.norm_rpow_smul_comp_normalize m)
@@ -860,7 +888,7 @@ theorem coefficient_ofSphere_of_ne_zero (g : X × E → V →L[ℂ] W)
     (ofSphere m g hg).coefficient (x, ξ) = ‖ξ‖ ^ m • g (x, ‖ξ‖⁻¹ • ξ) :=
   coefficient_mk'_of_ne_zero _ _ _ hξ
 
-/-- On the unit sphere of frequencies the homogeneous extension of `g` is `g`. -/
+/-- On the unit sphere of frequencies the homogeneous extension of {lean}`g` is {lean}`g`. -/
 theorem coefficient_ofSphere_of_norm_eq_one (g : X × E → V →L[ℂ] W)
     (hg : ContDiffOn ℝ ∞ g {p | p.2 ≠ 0}) {x : X} {ξ : E} (hξ : ‖ξ‖ = 1) :
     (ofSphere m g hg).coefficient (x, ξ) = g (x, ξ) := by
@@ -896,9 +924,9 @@ variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
   [CompleteSpace U] [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {m m' : ℝ}
 
-/-- The pointwise adjoint `(x, ξ) ↦ a (x, ξ)†` of a homogeneous symbol between Hilbert spaces.
-Since positive homogeneity only involves real scalars, it is a homogeneous symbol of the same
-degree. -/
+/-- The pointwise adjoint $`(x, \xi) \mapsto a(x, \xi)^\dagger` of a homogeneous symbol between
+Hilbert spaces. Since positive homogeneity only involves real scalars, it is a homogeneous symbol of
+the same degree. -/
 noncomputable def adjoint (a : HomogeneousSymbol X E V W m) : HomogeneousSymbol X E W V m :=
   a.map ContinuousLinearMap.adjointRealCLM
 

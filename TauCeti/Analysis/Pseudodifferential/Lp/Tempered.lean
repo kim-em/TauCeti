@@ -12,32 +12,37 @@ public import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Pseudodifferential.AlmostOrthogonality
 import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quantizations with integrable kernels on `Lᵖ` functions as tempered distributions
+# Quantizations with integrable kernels on $`L^p` functions as tempered distributions
 
-For a scalar symbol `b` of order `m < -n` whose estimates are uniform in the position, `Op(b)`
-acts both on `Lᵖ` functions, as the integral operator with the kernel `K_b`
-(`TauCeti.Symbol.quantizeLp`), and on tempered distributions, by duality
-(`TauCeti.Symbol.quantizeTempered`). This file shows that the two actions agree: the transpose of
-`Op(b)` is the integral operator with the transposed kernel, and on the tempered distribution of an
-`Lᵖ` function `Op(b)` gives the tempered distribution of an `Lᵖ` function, with the scale-invariant
-bound of `TauCeti.Symbol.norm_quantizeLp_le`. Functions with values in a complex Banach space `F`
-are allowed, the scalar symbol acting on `F` by multiplication.
+For a scalar symbol $`b` of order $`m < -n` whose estimates are uniform in the position,
+$`\operatorname{Op}(b)` acts both on $`L^p` functions, as the integral operator with the kernel
+$`K_b` ({name}`TauCeti.Symbol.quantizeLp`), and on tempered distributions, by duality
+({name}`TauCeti.Symbol.quantizeTempered`). This file shows that the two actions agree: the transpose
+of $`\operatorname{Op}(b)` is the integral operator with the transposed kernel, and on the tempered
+distribution of an $`L^p` function $`\operatorname{Op}(b)` gives the tempered distribution of an
+$`L^p` function, with the scale-invariant bound of {name}`TauCeti.Symbol.norm_quantizeLp_le`.
+Functions with values in a complex Banach space $`F` are allowed, the scalar symbol acting on $`F`
+by multiplication.
 
 ## Main declarations
 
-* `TauCeti.Symbol.IsUniform.transposeUniformCLM_ae_eq_integral`: the transpose of `Op(b)` is the
-  integral operator with the transposed kernel.
-* `TauCeti.Symbol.quantizeTempered_toTemperedDistribution`: on the tempered distribution of an
-  `Lᵖ` function, `Op(b)` is the quantization `TauCeti.Symbol.quantizeLp` of `b` acting on `F` by
-  multiplication (`ContinuousLinearMap.scalarSMulL`).
-* `TauCeti.Symbol.exists_quantizeTempered_eq_and_norm_le`: `Op(b)` maps the tempered distribution
-  of an `Lᵖ` function to the tempered distribution of an `Lᵖ` function, of norm at most
-  `C A Rⁿ ‖f‖_p`.
-* `TauCeti.Symbol.IsUniform.exists_quantizeTempered_littlewoodPaleyPieceOfOrder_eq_and_norm_le`: the
-  same for the Littlewood–Paley pieces of a uniform symbol of order `m`, with the bound
-  `C (2^j)^m ‖f‖_p` of `TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`.
+* {forward}`TauCeti.Symbol.IsUniform.transposeUniformCLM_ae_eq_integral`: the transpose of
+  $`\operatorname{Op}(b)` is the integral operator with the transposed kernel.
+* {forward}`TauCeti.Symbol.quantizeTempered_toTemperedDistribution`: on the tempered distribution of
+  an $`L^p` function, $`\operatorname{Op}(b)` is the quantization {name}`TauCeti.Symbol.quantizeLp`
+  of $`b` acting on $`F` by multiplication ({name}`ContinuousLinearMap.scalarSMulL`).
+* {forward}`TauCeti.Symbol.exists_quantizeTempered_eq_and_norm_le`: $`\operatorname{Op}(b)` maps the
+  tempered distribution of an $`L^p` function to the tempered distribution of an $`L^p` function, of
+  norm at most $`C A R^n \|f\|_p`.
+* {forward}`TauCeti.Symbol.IsUniform.exists_quantizeTempered_littlewoodPaleyPieceOfOrder_eq_and_norm_le`:
+  the same for the Littlewood–Paley pieces of a uniform symbol of order $`m`, with the bound
+  $`C (2^j)^m \|f\|_p` of
+  {name}`TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`.
 -/
 
 public section
@@ -56,8 +61,8 @@ variable {n : ℕ} {m : ℝ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ
 
 variable [CompleteSpace F] {b : Symbol n ℂ ℂ m}
 
-/-- The kernel of the image of `b` under `ContinuousLinearMap.scalarSMulL` is the image of the
-kernel of `b`. -/
+/-- The kernel of the image of {lean}`b` under {name}`ContinuousLinearMap.scalarSMulL` is the image
+of the kernel of {lean}`b`. -/
 private theorem quantizationKernel_map_scalarSMulL (hm : m < -n) (x y : CoordinateSpace n) :
     quantizationKernel (b.map ((scalarSMulL ℂ F).restrictScalars ℝ)).coefficient x y =
       scalarSMulL ℂ F (quantizationKernel b.coefficient x y) := by
@@ -72,8 +77,8 @@ private theorem quantizationKernel_map_scalarSMulL_apply (hm : m < -n) (x y : Co
       quantizationKernel b.coefficient x y 1 • v := by
   rw [quantizationKernel_map_scalarSMulL hm, ContinuousLinearMap.scalarSMulL_apply_apply]
 
-/-- The product `φ(x) K_b(x, y) 1` of a Schwartz function and the kernel of a uniform symbol of
-order `m < -n` is integrable on `ℝⁿ × ℝⁿ`. -/
+/-- The product $`\varphi(x) K_b(x, y) 1` of a Schwartz function and the kernel of a uniform symbol
+of order $`m < -n` is integrable on $`\mathbb{R}^n \times \mathbb{R}^n`. -/
 private theorem integrable_mul_quantizationKernel (hb : b.IsUniform) (hm : m < -n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) :
     Integrable (fun z : CoordinateSpace n × CoordinateSpace n ↦
@@ -100,9 +105,9 @@ private theorem integrable_mul_quantizationKernel (hb : b.IsUniform) (hm : m < -
         integral_norm_eq_lintegral_eNorm hK.aestronglyMeasurable
     _ ≤ B := ENNReal.toReal_le_of_le_ofReal B.coe_nonneg (by simpa using hrow x)
 
-/-- **The kernel of the transpose.** For a uniform symbol `b` of order `m < -n`, the transpose
-`Op(b)ᵗ` of its quantization is the integral operator with the transposed kernel:
-`Op(b)ᵗ φ (y) = ∫ φ(x) K_b(x, y) dx` for almost every `y`. -/
+/-- *The kernel of the transpose.* For a uniform symbol {lean}`b` of order $`m < -n`, the transpose
+$`\operatorname{Op}(b)^t` of its quantization is the integral operator with the transposed kernel:
+$`\operatorname{Op}(b)^t \varphi(y) = \int \varphi(x) K_b(x, y) \, dx` for almost every $`y`. -/
 theorem IsUniform.transposeUniformCLM_ae_eq_integral (hb : b.IsUniform) (hm : m < -n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) :
     ⇑(transposeUniformCLM b hb φ) =ᵐ[volume]
@@ -142,8 +147,9 @@ theorem IsUniform.transposeUniformCLM_ae_eq_integral (hb : b.IsUniform) (hm : m 
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The integrand `(φ(x) K_b(x, y) 1) • f(y)` pairing a Schwartz function, the kernel of a uniform
-symbol of order `m < -n` and an `Lᵖ` function is integrable on `ℝⁿ × ℝⁿ`. -/
+/-- The integrand $`(\varphi(x) K_b(x, y) 1) \cdot f(y)` pairing a Schwartz function, the kernel of
+a uniform symbol of order $`m < -n` and an $`L^p` function is integrable on
+$`\mathbb{R}^n \times \mathbb{R}^n`. -/
 private theorem integrable_smul_quantizationKernel (hb : b.IsUniform) (hm : m < -n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) (f : Lp F p (volume : Measure (CoordinateSpace n))) :
     Integrable (fun z : CoordinateSpace n × CoordinateSpace n ↦
@@ -196,8 +202,9 @@ private theorem integrable_smul_quantizationKernel (hb : b.IsUniform) (hm : m < 
     exact integral_mono_of_nonneg (ae_of_all _ fun _ ↦ norm_nonneg _) (hx.const_mul _)
       (ae_of_all _ fun y ↦ hpt x y)
 
-/-- On the tempered distribution of an `Lᵖ` function, the quantization of a scalar symbol `b` of
-order `m < -n` is the quantization on `Lᵖ(ℝⁿ; F)` of `b` acting on `F` by multiplication. -/
+/-- On the tempered distribution of an $`L^p` function, the quantization of a scalar symbol
+{lean}`b` of order $`m < -n` is the quantization on $`L^p(\mathbb{R}^n; F)` of {lean}`b` acting on
+{lean}`F` by multiplication. -/
 theorem quantizeTempered_toTemperedDistribution (hb : b.IsUniform) (hm : m < -n)
     (f : Lp F p (volume : Measure (CoordinateSpace n))) :
     quantizeTempered F b hb (f : 𝓢'(CoordinateSpace n, F)) =
@@ -224,11 +231,12 @@ theorem quantizeTempered_toTemperedDistribution (hb : b.IsUniform) (hm : m < -n)
         rw [hx, ← integral_smul]
         simp_rw [quantizationKernel_map_scalarSMulL_apply hm, smul_smul]
 
-/-- **Quantization of `Lᵖ` functions.** Let `b` be a uniform symbol of order `m < -n`. For
-`1 ≤ p ≤ ∞` and `f ∈ Lᵖ(ℝⁿ; F)`, the quantization of the tempered distribution of `f` is the
-tempered distribution of an `Lᵖ` function `v`. If `∫ ‖b(x, ξ)‖ dξ ≤ A` and
-`∫ ‖∂_{ξ_j}^{n+1} b(x, ξ)‖ dξ ≤ A Rⁿ⁺¹` at every position and in every coordinate direction, then
-`‖v‖_p ≤ C A Rⁿ ‖f‖_p`, with `C` depending only on `n`. -/
+/-- *Quantization of $`L^p` functions.* Let $`b` be a uniform symbol of order $`m < -n`. For
+$`1 \le p \le \infty` and $`f \in L^p(\mathbb{R}^n; F)`, the quantization of the tempered
+distribution of $`f` is the tempered distribution of an $`L^p` function $`v`. If
+$`\int \|b(x, \xi)\| \, d\xi \le A` and
+$`\int \|\partial_{\xi_j}^{n+1} b(x, \xi)\| \, d\xi \le A R^{n+1}` at every position and in every
+coordinate direction, then $`\|v\|_p \le C A R^n \|f\|_p`, with $`C` depending only on {lean}`n`. -/
 theorem exists_quantizeTempered_eq_and_norm_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {m : ℝ} {b : Symbol n ℂ ℂ m} (hb : b.IsUniform), m < -n →
       ∀ {A R : ℝ}, 0 < R → (∀ x, ∫ ξ, ‖b.coefficient (x, ξ)‖ ≤ A) →
@@ -263,10 +271,11 @@ theorem exists_quantizeTempered_eq_and_norm_le :
   gcongr
   exact (norm_quantizeLp_le hR h₀' h₁').trans_eq (by ring)
 
-/-- **The Littlewood–Paley pieces on `Lᵖ` functions.** For a uniform symbol `a` of order `m` there
-is `C` such that, for `1 ≤ p ≤ ∞` and `f ∈ Lᵖ(ℝⁿ; F)`, the quantization of the `j`-th
-Littlewood–Paley piece of `a` maps the tempered distribution of `f` to the tempered distribution of
-an `Lᵖ` function `v` with `‖v‖_p ≤ C (2^j)^m ‖f‖_p`. -/
+/-- *The Littlewood–Paley pieces on $`L^p` functions.* For a uniform symbol {lean}`a` of order
+{lean}`m` there is $`C` such that, for $`1 \le p \le \infty` and $`f \in L^p(\mathbb{R}^n; F)`, the
+quantization of the $`j`-th Littlewood–Paley piece of {lean}`a` maps the tempered distribution of
+$`f` to the tempered distribution of an $`L^p` function $`v` with $`\|v\|_p \le C (2^j)^m \|f\|_p`.
+-/
 theorem IsUniform.exists_quantizeTempered_littlewoodPaleyPieceOfOrder_eq_and_norm_le
     (ψ : ContDiffBump (0 : CoordinateSpace n)) {a : Symbol n ℂ ℂ m} (ha : a.IsUniform) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℕ) {p : ℝ≥0∞} [Fact (1 ≤ p)]

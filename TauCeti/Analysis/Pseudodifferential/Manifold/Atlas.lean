@@ -9,84 +9,91 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Kernel
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical pseudodifferential operators from the charts of one atlas
 
-Let `M` be a manifold modelled on `ℝⁿ`. The class `TauCeti.classicalPseudodifferentialOperators m`
-asks every chart compression of an operator `P`, in every chart of the maximal smooth atlas, to be
-the quantization of a classical symbol of order `m`. Charts of the maximal atlas may have a source
-made of two distant coordinate balls, so this condition also controls `P` between distant points.
-This file shows that one covering atlas suffices once that off-diagonal part is controlled
-separately, as in Hörmander (III, Definition 18.1.20) and Melrose (*Introduction to Microlocal
-Analysis*, §5.3, Proposition 5.1). Let `A` be a set of charts of the maximal atlas whose sources
-cover `M`. A properly supported operator `P` is a classical pseudodifferential operator of order
-`m` exactly when
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. The class
+{name}`TauCeti.classicalPseudodifferentialOperators` $`m` asks every chart compression of an
+operator $`P`, in every chart of the maximal smooth atlas, to be the quantization of a classical
+symbol of order $`m`. Charts of the maximal atlas may have a source made of two distant coordinate
+balls, so this condition also controls $`P` between distant points. This file shows that one
+covering atlas suffices once that off-diagonal part is controlled separately, as in Hörmander (III,
+Definition 18.1.20) and Melrose (*Introduction to Microlocal Analysis*, §5.3, Proposition 5.1). Let
+$`A` be a set of charts of the maximal atlas whose sources cover $`M`. A properly supported operator
+$`P` is a classical pseudodifferential operator of order $`m` exactly when
 
-* **(off the diagonal)** for compactly supported smooth `f`, `g` with disjoint supports, the
-  operator `u ↦ f · P (g u)` has order `-∞` (`TauCeti.smoothingPseudodifferentialOperators`); and
-* **(in the charts of `A`)** for every chart `e ∈ A` and all cutoffs `φ`, `ψ` with compact supports
-  in its target, the chart compression `u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` is the quantization of a
-  classical symbol of order `m`
+* *(off the diagonal)* for compactly supported smooth $`f`, $`g` with disjoint supports, the
+  operator $`u \mapsto f \cdot P(g u)` has order $`-\infty`
+  ({name}`TauCeti.smoothingPseudodifferentialOperators`); and
+* *(in the charts of $`A`)* for every chart $`e \in A` and all cutoffs $`\varphi`, $`\psi` with
+  compact supports in its target, the chart compression
+  $`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` is the quantization of a classical
+  symbol of order $`m`
 
-(`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`). When the charts of `A` have small
-sources, such as coordinate balls, the second condition says nothing about `P` between distant
-points; that part of `P` is what the first condition controls.
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`). When the charts of $`A`
+have small sources, such as coordinate balls, the second condition says nothing about $`P` between
+distant points; that part of $`P` is what the first condition controls.
 
 The converse direction is pseudolocality
-(`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`) and the definition.
-For the direct one, near a compact set `K` write `∑ᵢ ρᵢ = 1` for a finite smooth partition of unity
-with each `ρᵢ` supported in the source of a chart `eᵢ ∈ A`
-(`IsCompact.exists_sum_cutoffPullback_eq_one_of_mem_source`), and choose cutoffs `χᵢ` in `eᵢ`
-equal to `1` near the support of `ρᵢ`. Then
+({name}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`) and the
+definition. For the direct one, near a compact set $`K` write $`\sum_i \rho_i = 1` for a finite
+smooth partition of unity with each $`\rho_i` supported in the source of a chart $`e_i \in A`
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one_of_mem_source`), and choose cutoffs $`\chi_i` in
+$`e_i` equal to $`1` near the support of $`\rho_i`. Then
 
-`(∑ᵢ ρᵢ) P = ∑ᵢ ρᵢ P χᵢ + ∑ᵢ ρᵢ P (1 - χᵢ)`.
+$`(\sum_i \rho_i) P = \sum_i \rho_i P \chi_i + \sum_i \rho_i P (1 - \chi_i)`.
 
-Each `ρᵢ P χᵢ` is a chart quantization in `eᵢ`
-(`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`), hence of order `m`
-(`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`), and each
-`ρᵢ P (1 - χᵢ)` has order `-∞` by the off-diagonal condition. Since membership in the class is
-local (`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem`), `P` has
-order `m`. The off-diagonal condition is only asked of compactly supported `f` and `g`: since `P`
-is properly supported, `f P g = f P (θ g)` for a compactly supported `θ` equal to `1` where
-`f P` looks at its input
-(`TauCeti.IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_eq`).
+Each $`\rho_i P \chi_i` is a chart quantization in $`e_i`
+({name}`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`), hence of order $`m`
+({name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`), and each
+$`\rho_i P (1 - \chi_i)` has order $`-\infty` by the off-diagonal condition. Since membership in the
+class is local
+({name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_mulLeft_comp_mem`), $`P` has
+order $`m`. The off-diagonal condition is only asked of compactly supported $`f` and $`g`: since
+$`P` is properly supported, $`f P g = f P (\theta g)` for a compactly supported $`\theta` equal to
+$`1` where $`f P` looks at its input
+({name}`TauCeti.IsProperlySupported.exists_hasCompactSupport_mulLeft_comp_comp_mulLeft_eq`).
 
-The atlas may be the atlas of the charted space `M` itself
-(`TauCeti.mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas`). The off-diagonal
-condition holds in particular when each `f P g` is an integral operator with a smooth compactly
-supported kernel, for a measure with smooth densities in charts
-(`TauCeti.mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral`). Conversely,
-for a measure that has nonvanishing smooth chart densities and is finite on compact sets, every
-operator of order `-∞`, localized by compactly supported smooth functions, is such an integral
-operator (`TauCeti.exists_contMDiff_forall_mul_apply_mul_eq_integral_of_hasCompactSupport`), and the
-off-diagonal pieces `f P g` of a classical pseudodifferential operator have order `-∞`. This gives
-Melrose's description of the class by a properly supported kernel that is smooth off the diagonal
-and by chart quantizations
-(`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas_of_apply_eq_integral`).
+The atlas may be the atlas of the charted space $`M` itself
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas`). The
+off-diagonal condition holds in particular when each $`f P g` is an integral operator with a smooth
+compactly supported kernel, for a measure with smooth densities in charts
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral`).
+Conversely, for a measure that has nonvanishing smooth chart densities and is finite on compact
+sets, every operator of order $`-\infty`, localized by compactly supported smooth functions, is such
+an integral operator
+({name}`TauCeti.exists_contMDiff_forall_mul_apply_mul_eq_integral_of_hasCompactSupport`), and the
+off-diagonal pieces $`f P g` of a classical pseudodifferential operator have order $`-\infty`. This
+gives Melrose's description of the class by a properly supported kernel that is smooth off the
+diagonal and by chart quantizations
+({forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas_of_apply_eq_integral`).
 
 ## Main results
 
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_atlas`: a properly supported operator whose
-  off-diagonal pieces have order `-∞` and whose chart compressions in the charts of a covering
-  atlas are quantizations of classical symbols of order `m` is a classical pseudodifferential
-  operator of order `m`.
-* `TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`: the corresponding
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_atlas`: a properly supported
+  operator whose off-diagonal pieces have order $`-\infty` and whose chart compressions in the
+  charts of a covering atlas are quantizations of classical symbols of order $`m` is a classical
+  pseudodifferential operator of order $`m`.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas`: the corresponding
   characterization of the class.
-* `TauCeti.mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas`: the same with the atlas
-  of `M`.
-* `TauCeti.mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral`: a sufficient
-  criterion with smooth kernels off the diagonal.
-* `TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas_of_apply_eq_integral`: the
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas`: the same with
+  the atlas of $`M`.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral`: a
+  sufficient criterion with smooth kernels off the diagonal.
+* {forward}`TauCeti.mem_classicalPseudodifferentialOperators_iff_atlas_of_apply_eq_integral`: the
   characterization of the class by a properly supported kernel that is smooth off the diagonal and
   by the chart compressions in the charts of a covering atlas.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985, §18.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1,
   Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -103,10 +110,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- For a properly supported operator `P`, if `f P g` has order `-∞` whenever `f` and `g` are
-compactly supported with disjoint supports, then it has order `-∞` as soon as `f` is compactly
-supported and the supports are disjoint: `f P g = f P (θ g)` for a compactly supported `θ` equal to
-`1` where `f P` looks at its input. -/
+/-- For a properly supported operator {lean}`P`, if $`f P g` has order $`-\infty` whenever {lean}`f`
+and {lean}`g` are compactly supported with disjoint supports, then it has order $`-\infty` as soon
+as {lean}`f` is compactly supported and the supports are disjoint: $`f P g = f P (\theta g)` for a
+compactly supported $`\theta` equal to $`1` where $`f P` looks at its input. -/
 private theorem mulLeft_comp_comp_mulLeft_mem_smoothing_of_hasCompactSupport
     (hP : IsProperlySupported P)
     (hoff : ∀ f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport f →
@@ -124,14 +131,16 @@ private theorem mulLeft_comp_comp_mulLeft_mem_smoothing_of_hasCompactSupport
   simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply] at h ⊢
   rw [← h, mul_assoc]
 
-/-- **Classical pseudodifferential operators from one atlas.** Let `A` be a set of charts of the
-maximal atlas whose sources cover `M`, and `P` a properly supported operator such that
+/-- *Classical pseudodifferential operators from one atlas.* Let {lean}`A` be a set of charts of the
+maximal atlas whose sources cover {lean}`M`, and {lean}`P` a properly supported operator such that
 
-* for compactly supported smooth `f`, `g` with disjoint supports, `u ↦ f · P (g u)` has order `-∞`;
-* for every chart `e ∈ A` and all cutoffs `φ`, `ψ` in its target, the chart compression of `P` by
-  `φ` and `ψ` is the quantization of a classical symbol of order `m`.
+* for compactly supported smooth $`f`, $`g` with disjoint supports, $`u \mapsto f \cdot P(g u)` has
+  order $`-\infty`;
+* for every chart $`e \in A` and all cutoffs $`\varphi`, $`\psi` in its target, the chart
+  compression of {lean}`P` by $`\varphi` and $`\psi` is the quantization of a classical symbol of
+  order {lean}`m`.
 
-Then `P` is a classical pseudodifferential operator of order `m`. -/
+Then {lean}`P` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_of_atlas
     {A : Set (OpenPartialHomeomorph M (CoordinateSpace n))}
     (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -183,11 +192,12 @@ theorem mem_classicalPseudodifferentialOperators_of_atlas
     exact ((e i).isCompact_symm_image_tsupport (r i)).of_isClosed_subset (isClosed_tsupport _)
       ((e i).tsupport_complexCutoffPullback_subset (he i) _ _)
 
-/-- **The classical pseudodifferential operators, through one atlas.** Let `A` be a set of charts
-of the maximal atlas whose sources cover `M`. An operator `P` is a classical pseudodifferential
-operator of order `m` exactly when it is properly supported, `u ↦ f · P (g u)` has order `-∞` for
-compactly supported smooth `f`, `g` with disjoint supports, and every chart compression of `P` in a
-chart of `A` is the quantization of a classical symbol of order `m`. -/
+/-- *The classical pseudodifferential operators, through one atlas.* Let {lean}`A` be a set of
+charts of the maximal atlas whose sources cover {lean}`M`. An operator {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` exactly when it is properly supported,
+$`u \mapsto f \cdot P(g u)` has order $`-\infty` for compactly supported smooth $`f`, $`g` with
+disjoint supports, and every chart compression of {lean}`P` in a chart of {lean}`A` is the
+quantization of a classical symbol of order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_iff_atlas
     {A : Set (OpenPartialHomeomorph M (CoordinateSpace n))}
     (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -208,11 +218,11 @@ theorem mem_classicalPseudodifferentialOperators_iff_atlas
     fun ⟨hP, hoff, hchart⟩ ↦
       mem_classicalPseudodifferentialOperators_of_atlas hA hAM hP hoff hchart⟩
 
-/-- **The classical pseudodifferential operators, through the atlas of `M`.** An operator `P` is a
-classical pseudodifferential operator of order `m` exactly when it is properly supported,
-`u ↦ f · P (g u)` has order `-∞` for compactly supported smooth `f`, `g` with disjoint supports,
-and every chart compression of `P` in a chart of the atlas of the charted space `M` is the
-quantization of a classical symbol of order `m`. -/
+/-- *The classical pseudodifferential operators, through the atlas of {lean}`M`.* An operator
+{lean}`P` is a classical pseudodifferential operator of order {lean}`m` exactly when it is properly
+supported, $`u \mapsto f \cdot P(g u)` has order $`-\infty` for compactly supported smooth $`f`,
+$`g` with disjoint supports, and every chart compression of {lean}`P` in a chart of the atlas of the
+charted space {lean}`M` is the quantization of a classical symbol of order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas :
     P ∈ classicalPseudodifferentialOperators m ↔ IsProperlySupported P ∧
       (∀ f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport f →
@@ -228,15 +238,17 @@ theorem mem_classicalPseudodifferentialOperators_iff_chartedSpaceAtlas :
   mem_classicalPseudodifferentialOperators_iff_atlas IsManifold.subset_maximalAtlas
     fun x ↦ ⟨chartAt (CoordinateSpace n) x, chart_mem_atlas _ x, mem_chart_source _ x⟩
 
-/-- **Classical pseudodifferential operators from one atlas and smooth kernels off the
-diagonal.** Let `μ` be a measure on `M` with a smooth density in every chart of the maximal atlas,
-and `A` a set of charts of the maximal atlas whose sources cover `M`. A properly supported operator
-`P` is a classical pseudodifferential operator of order `m` if
+/-- *Classical pseudodifferential operators from one atlas and smooth kernels off the diagonal.* Let
+{lean}`μ` be a measure on {lean}`M` with a smooth density in every chart of the maximal atlas, and
+{lean}`A` a set of charts of the maximal atlas whose sources cover {lean}`M`. A properly supported
+operator {lean}`P` is a classical pseudodifferential operator of order {lean}`m` if
 
-* for compactly supported smooth `f`, `g` with disjoint supports, `u ↦ f · P (g u)` is the integral
-  operator `u ↦ ∫ K(·, y) u(y) dμ(y)` of a smooth compactly supported kernel `K` on `M × M`;
-* for every chart `e ∈ A` and all cutoffs `φ`, `ψ` in its target, the chart compression of `P` by
-  `φ` and `ψ` is the quantization of a classical symbol of order `m`. -/
+* for compactly supported smooth $`f`, $`g` with disjoint supports, $`u \mapsto f \cdot P(g u)` is
+  the integral operator $`u \mapsto \int K(\cdot, y) u(y) \, d\mu(y)` of a smooth compactly
+  supported kernel $`K` on $`M \times M`;
+* for every chart $`e \in A` and all cutoffs $`\varphi`, $`\psi` in its target, the chart
+  compression of {lean}`P` by $`\varphi` and $`\psi` is the quantization of a classical symbol of
+  order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral [MeasurableSpace M]
     {μ : Measure M}
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
@@ -265,17 +277,19 @@ theorem mem_classicalPseudodifferentialOperators_of_atlas_of_apply_eq_integral [
         LinearMap.mulLeft_apply, ContMDiffMap.coe_mul, Pi.mul_apply, hfPg]
 
 
-/-- **The classical pseudodifferential operators, through one atlas and smooth kernels off the
-diagonal.** Let `M` be modelled on `ℝⁿ`, `n ≠ 0`, let `μ` be a measure on `M`, finite on compact
-sets, with a smooth nonvanishing density in every chart of the maximal atlas, and let `A` be a set
-of charts of the maximal atlas whose sources cover `M`. An operator `P` is a classical
-pseudodifferential operator of order `m` exactly when
+/-- *The classical pseudodifferential operators, through one atlas and smooth kernels off the
+diagonal.* Let {lean}`M` be modelled on $`\mathbb{R}^n`, $`n \ne 0`, let {lean}`μ` be a measure on
+{lean}`M`, finite on compact sets, with a smooth nonvanishing density in every chart of the maximal
+atlas, and let {lean}`A` be a set of charts of the maximal atlas whose sources cover {lean}`M`. An
+operator {lean}`P` is a classical pseudodifferential operator of order {lean}`m` exactly when
 
 * it is properly supported;
-* for compactly supported smooth `f`, `g` with disjoint supports, `u ↦ f · P (g u)` is the integral
-  operator `u ↦ ∫ K(·, y) u(y) dμ(y)` of a smooth compactly supported kernel `K` on `M × M`;
-* for every chart `e ∈ A` and all cutoffs `φ`, `ψ` in its target, the chart compression of `P` by
-  `φ` and `ψ` is the quantization of a classical symbol of order `m`. -/
+* for compactly supported smooth $`f`, $`g` with disjoint supports, $`u \mapsto f \cdot P(g u)` is
+  the integral operator $`u \mapsto \int K(\cdot, y) u(y) \, d\mu(y)` of a smooth compactly
+  supported kernel $`K` on $`M \times M`;
+* for every chart $`e \in A` and all cutoffs $`\varphi`, $`\psi` in its target, the chart
+  compression of {lean}`P` by $`\varphi` and $`\psi` is the quantization of a classical symbol of
+  order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_iff_atlas_of_apply_eq_integral [NeZero n]
     [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),

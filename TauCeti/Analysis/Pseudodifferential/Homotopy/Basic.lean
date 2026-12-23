@@ -11,49 +11,57 @@ import Mathlib.Geometry.Manifold.SmoothApprox
 import TauCeti.Analysis.Calculus.ContDiff.Homogeneous
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff
 import TauCeti.Topology.MetricSpace.ContinuousRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth homotopies of elliptic homogeneous symbols
 
 This file smooths homotopies of elliptic symbols. Index arguments produce homotopies
-`t ↦ a t` of principal symbols that are only continuous, for instance straight lines through
+$`t \mapsto a t` of principal symbols that are only continuous, for instance straight lines through
 merely continuous symbols, or the coefficient homotopies of cut-off external products. If such a
-homotopy is invertible on the unit sphere for `t ∈ [0, 1]` and joins two smooth homogeneous
-symbols `a₀` and `a₁`, then there is a family `b t` of elliptic homogeneous symbols of the same
-degree with `b t = a₀` for `t ≤ 0` and `b t = a₁` for `1 ≤ t`, whose coefficient
-`(t, x, ξ) ↦ b t (x, ξ)` is jointly smooth at nonzero frequencies and, on the unit sphere, within
-any prescribed continuous positive precision of `a (σ t)` for a time change `σ` fixing the ends
-(`HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`). Joint smoothness is the form in
-which such a homotopy can be quantized: every position and frequency derivative of `b t` is
-continuous in `(t, x, ξ)` at nonzero frequencies. On `ℝⁿ` this makes `t ↦ b t` a continuous path
-in every seminorm of the homogeneous symbols (`HomogeneousSymbol.continuous_of_contDiffOn`).
+homotopy is invertible on the unit sphere for $`t \in [0, 1]` and joins two smooth homogeneous
+symbols $`a_0` and $`a_1`, then there is a family $`b(t)` of elliptic homogeneous symbols of the
+same degree with $`b t = a_0` for $`t \le 0` and $`b t = a_1` for $`1 \le t`, whose coefficient
+$`(t, x, \xi) \mapsto b t (x, \xi)` is jointly smooth at nonzero frequencies and, on the unit
+sphere, within any prescribed continuous positive precision of $`a(\sigma(t))` for a time change
+$`\sigma` fixing the ends
+({forward (full := TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy)}`HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`).
+Joint smoothness is the form in which such a homotopy can be quantized: every position and frequency
+derivative of $`b(t)` is continuous in $`(t, x, \xi)` at nonzero frequencies. On $`\mathbb{R}^n`
+this makes $`t \mapsto b t` a continuous path in every seminorm of the homogeneous symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Topology")}`TauCeti.HomogeneousSymbol.continuous_of_contDiffOn`).
 
 The proof is a relative Whitney approximation in the open set of invertible operators. After a
-reparametrization `σ` that is constant near `t = 0` and `t = 1`, the map
-`(t, x, ξ) ↦ χ(2ξ) • a (σ t) (x, ‖ξ‖⁻¹ • ξ)`, where the rescaled frequency cutoff `χ(2ξ)`
-vanishes for `‖ξ‖ ≤ 1 / 2` and equals `1` for `‖ξ‖ ≥ 1`, in particular on the unit sphere, is
-continuous on the whole space and smooth for `t` near the ends. Mathlib's
-`Continuous.exists_contDiff_approx_and_eqOn` (A. Dedecker and P. Massot) approximates it by a
-smooth map `g` that is unchanged near the ends, within a continuous positive precision that keeps
-`g` invertible on the unit sphere and within the prescribed precision: the minimum of that
-precision and of the margin of invertibility (`IsOpen.exists_continuous_forall_dist_lt`
-for the open set of invertible operators) plus the distance to the unit sphere. The
-homogeneous extensions `b t = HomogeneousSymbol.ofSphere m (g t)` are the required symbols, and
-they are elliptic by `HomogeneousSymbol.isElliptic_ofSphere_iff`. No compactness of the positions
-is needed, since the precision is allowed to vary from point to point.
+reparametrization $`\sigma` that is constant near $`t = 0` and $`t = 1`, the map
+$`(t, x, \xi) \mapsto \chi(2\xi) \cdot a(\sigma(t))(x, \|\xi\|^{-1} \xi)`, where the rescaled
+frequency cutoff $`\chi(2\xi)` vanishes for $`\|\xi\| \le 1 / 2` and equals $`1` for
+$`\|\xi\| \ge 1`, in particular on the unit sphere, is continuous on the whole space and smooth for
+$`t` near the ends. Mathlib's {name}`Continuous.exists_contDiff_approx_and_eqOn` (A. Dedecker and P.
+Massot) approximates it by a smooth map $`g` that is unchanged near the ends, within a continuous
+positive precision that keeps $`g` invertible on the unit sphere and within the prescribed
+precision: the minimum of that precision and of the margin of invertibility
+({name}`IsOpen.exists_continuous_forall_dist_lt` for the open set of invertible operators) plus the
+distance to the unit sphere. The homogeneous extensions $`b(t)`, given by
+{name (full := TauCeti.HomogeneousSymbol.ofSphere)}`HomogeneousSymbol.ofSphere` of $`m` and $`g(t)`,
+are the required symbols, and they are elliptic by
+{name (full := TauCeti.HomogeneousSymbol.isElliptic_ofSphere_iff)}`HomogeneousSymbol.isElliptic_ofSphere_iff`.
+No compactness of the positions is needed, since the precision is allowed to vary from point to
+point.
 
 ## Main declaration
 
-* `TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`: a continuous homotopy
+* {forward}`TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`: a continuous homotopy
   through invertible maps between two smooth homogeneous symbols can be approximated, after a
   time change fixing the ends, by a jointly smooth homotopy of elliptic homogeneous symbols with
   the same endpoints.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 6.21
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 6.21
   (Whitney approximation for functions, relative to a closed set).
-* Mathlib, `Mathlib/Geometry/Manifold/SmoothApprox.lean`: the relative approximation theorem with
+* Mathlib, {module}`Mathlib.Geometry.Manifold.SmoothApprox`: the relative approximation theorem with
   a variable precision, used here as the smoothing step.
 -/
 
@@ -72,9 +80,9 @@ variable {X E V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAdd
   [InnerProductSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ}
 
-/-- The continuous map approximated in `exists_contDiffOn_isElliptic_homotopy`: the homotopy `a`,
-read on the unit sphere after a time change `σ`, extended to all frequencies by the cutoff
-`χ(2ξ)`, which vanishes near the zero frequency. -/
+/-- The continuous map approximated in {forward}`exists_contDiffOn_isElliptic_homotopy`: the
+homotopy {lean}`a`, read on the unit sphere after a time change {lean}`σ`, extended to all
+frequencies by the cutoff $`\chi(2\xi)`, which vanishes near the zero frequency. -/
 private theorem continuous_cutoff_smul_comp_normalize (χ : FrequencyCutoff E) {σ : ℝ → ℝ}
     (hσ : Continuous σ) (hσ_mem : ∀ t, σ t ∈ Icc (0 : ℝ) 1) {a : ℝ → X × E → V →L[ℂ] W}
     (ha : ContinuousOn (uncurry a) (Icc 0 1 ×ˢ {q : X × E | ‖q.2‖ = 1})) :
@@ -101,7 +109,8 @@ private theorem continuous_cutoff_smul_comp_normalize (χ : FrequencyCutoff E) {
       ((ha.comp hΦ hmaps).continuousAt
         ((isOpen_ne_fun continuous_snd continuous_const).mem_nhds hq0))
 
-/-- A time change `σ : ℝ → [0, 1]`, equal to `0` before `1 / 3` and to `1` after `2 / 3`. -/
+/-- A time change $`\sigma : \mathbb{R} \to [0, 1]`, equal to $`0` before $`1 / 3` and to $`1` after
+$`2 / 3`. -/
 private theorem exists_timeChange : ∃ σ : ℝ → ℝ, Continuous σ ∧ (∀ t, σ t ∈ Icc (0 : ℝ) 1) ∧
     (∀ t < 1 / 3, σ t = 0) ∧ ∀ t, 2 / 3 < t → σ t = 1 :=
   ⟨fun t ↦ projIcc (0 : ℝ) 1 zero_le_one (3 * t - 1),
@@ -109,9 +118,10 @@ private theorem exists_timeChange : ∃ σ : ℝ → ℝ, Continuous σ ∧ (∀
     fun t ht ↦ by simp [projIcc_of_le_left _ (show 3 * t - 1 ≤ 0 by linarith)],
     fun t ht ↦ by simp [projIcc_of_right_le _ (show 1 ≤ 3 * t - 1 by linarith)]⟩
 
-/-- If the time change `σ` is `0` before `1 / 3` and `1` after `2 / 3`, and `a 0`, `a 1` agree on
-the unit sphere with homogeneous symbols `a₀`, `a₁`, then the map of
-`continuous_cutoff_smul_comp_normalize` is smooth at times before `1 / 3` and after `2 / 3`. -/
+/-- If the time change {lean}`σ` is $`0` before $`1 / 3` and $`1` after $`2 / 3`, and {lean}`a 0`,
+{lean}`a 1` agree on the unit sphere with homogeneous symbols {lean}`a₀`, {lean}`a₁`, then the map
+of {name}`continuous_cutoff_smul_comp_normalize` is smooth at times before $`1 / 3` and after
+$`2 / 3`. -/
 private theorem contDiffOn_cutoff_smul_comp_normalize (χ : FrequencyCutoff E) {σ : ℝ → ℝ}
     (hσ₀ : ∀ t < 1 / 3, σ t = 0) (hσ₁ : ∀ t, 2 / 3 < t → σ t = 1) {a : ℝ → X × E → V →L[ℂ] W}
     (a₀ a₁ : HomogeneousSymbol X E V W m)
@@ -146,10 +156,10 @@ private theorem contDiffOn_cutoff_smul_comp_normalize (χ : FrequencyCutoff E) {
   · exact key a₁ 1 ha₁ (fun q hq ↦ hσ₁ _ hq)
       (isOpen_lt continuous_const (continuous_fst.comp continuous_fst)) hq
 
-/-- The two ends `{t ≤ 1 / 4} ∪ {3 / 4 ≤ t}` of the time interval, where the approximation in
-`exists_contDiffOn_isElliptic_homotopy` is unchanged, form a closed set, and the set
-`{t < 1 / 3} ∪ {2 / 3 < t}` where the time change of `exists_timeChange` is constant is a
-neighbourhood of it. -/
+/-- The two ends $`\{t \le 1 / 4\} \cup \{3 / 4 \le t\}` of the time interval, where the
+approximation in {forward}`exists_contDiffOn_isElliptic_homotopy` is unchanged, form a closed set,
+and the set $`\{t < 1 / 3\} \cup \{2 / 3 < t\}` where the time change of {name}`exists_timeChange`
+is constant is a neighbourhood of it. -/
 private theorem isClosed_ends_and_mem_nhdsSet {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] :
     IsClosed ({q : (ℝ × Y) × Z | q.1.1 ≤ 1 / 4} ∪ {q | 3 / 4 ≤ q.1.1}) ∧
@@ -162,16 +172,19 @@ private theorem isClosed_ends_and_mem_nhdsSet {Y Z : Type*} [TopologicalSpace Y]
       (union_subset_union (fun q (hq : q.1.1 ≤ 1 / 4) ↦ (show q.1.1 < 1 / 3 by linarith))
         fun q (hq : 3 / 4 ≤ q.1.1) ↦ (show 2 / 3 < q.1.1 by linarith))⟩
 
-/-- **Smoothing a homotopy of elliptic symbols.** Let `a t`, `t ∈ [0, 1]`, be maps that depend
-continuously on `(t, x, ξ)` and are invertible on the unit sphere of frequencies, joining two
-homogeneous symbols `a₀` and `a₁` of degree `m` there, and let `δ` be a continuous positive
-precision. Then there are a continuous time change `σ : ℝ → [0, 1]`, equal to `0` for `t ≤ 0` and to
-`1` for `1 ≤ t`, and elliptic homogeneous symbols `b t` of degree `m` for all `t`, with `b t = a₀`
-for `t ≤ 0` and `b t = a₁` for `1 ≤ t`, whose coefficient is jointly smooth in `(t, x, ξ)` at
-nonzero frequencies and is within `δ (t, x, ξ)` of `a (σ t) (x, ξ)` on the unit sphere.
+/-- *Smoothing a homotopy of elliptic symbols.* Let $`a(t)`, $`t \in [0, 1]`, be maps that depend
+continuously on $`(t, x, \xi)` and are invertible on the unit sphere of frequencies, joining two
+homogeneous symbols {lean}`a₀` and {lean}`a₁` of degree {lean}`m` there, and let {lean}`δ` be a
+continuous positive precision. Then there are a continuous time change
+$`\sigma : \mathbb{R} \to [0, 1]`, equal to $`0` for $`t \le 0` and to $`1` for $`1 \le t`, and
+elliptic homogeneous symbols $`b(t)` of degree {lean}`m` for all $`t`, with $`b t = a_0` for
+$`t \le 0` and $`b t = a_1` for $`1 \le t`, whose coefficient is jointly smooth in $`(t, x, \xi)` at
+nonzero frequencies and is within $`\delta (t, x, \xi)` of $`a(\sigma(t))(x, \xi)` on the unit
+sphere.
 
-Only the values of `a t` on the unit sphere are used, so homotopies of homogeneous maps need only be
-checked there. Continuity is required on `[0, 1]` only, and the endpoints are matched exactly. -/
+Only the values of $`a(t)` on the unit sphere are used, so homotopies of homogeneous maps need only
+be checked there. Continuity is required on $`[0, 1]` only, and the endpoints are matched exactly.
+-/
 theorem exists_contDiffOn_isElliptic_homotopy [FiniteDimensional ℝ X] [FiniteDimensional ℝ E]
     [CompleteSpace V] (a₀ a₁ : HomogeneousSymbol X E V W m) {a : ℝ → X × E → V →L[ℂ] W}
     (ha : ContinuousOn (uncurry a) (Icc 0 1 ×ˢ {q : X × E | ‖q.2‖ = 1}))

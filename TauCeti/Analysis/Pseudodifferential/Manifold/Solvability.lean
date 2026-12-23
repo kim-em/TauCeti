@@ -12,84 +12,90 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.Adjoint
 import TauCeti.Analysis.Pseudodifferential.Manifold.Rellich
 import TauCeti.Geometry.Manifold.Measure.PositiveDensity
 import TauCeti.Geometry.Manifold.Sobolev.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of elliptic equations on a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and `P` an elliptic
-classical pseudodifferential operator of order `m` on the complex-valued smooth functions of `M`
-(`TauCeti.IsClassicalElliptic`). Let `Q` be its formal adjoint for `μ`,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all smooth `u` and `v`. This file proves that the equation
-`P u = f` is solvable exactly when `f` satisfies the finitely many **compatibility conditions**
-given by the smooth solutions of `Q v = 0`:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and
+$`P` an elliptic classical pseudodifferential operator of order $`m` on the complex-valued smooth
+functions of $`M` ({name}`TauCeti.IsClassicalElliptic`). Let $`Q` be its formal adjoint for $`\mu`,
+$`\int \langle\!\langle P(u), v\rangle\!\rangle \, d\mu = \int \langle\!\langle u, Q(v)\rangle\!\rangle \, d\mu`
+for all smooth $`u` and $`v`. This file proves that the equation $`P(u) = f` is solvable exactly
+when $`f` satisfies the finitely many *compatibility conditions* given by the smooth solutions of
+$`Q(v) = 0`:
 
-* for a smooth `f`, there is a smooth `u` with `P u = f` exactly when `∫ ⟪v, f⟫ dμ = 0` for every
-  smooth `v` with `Q v = 0`
-  (`TauCeti.IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`);
-* for every real `s` and every `f` in the Sobolev space `H^{s - m}(M)`, there is `u ∈ H^s(M)` with
-  `P u = f` exactly when the pairing `⟨v, f⟩` of `f` with `v` (`TauCeti.chartSobolevPairing`)
-  vanishes for every smooth `v` with `Q v = 0`
-  (`TauCeti.IsClassicalElliptic.mem_range_chartSobolevExtension_iff`), also when `s - m` is
-  negative and `f` is not a function.
+* for a smooth $`f`, there is a smooth $`u` with $`P(u) = f` exactly when
+  $`\int \langle\!\langle v, f\rangle\!\rangle \, d\mu = 0` for every smooth $`v` with $`Q(v) = 0`
+  ({forward}`TauCeti.IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`);
+* for every real $`s` and every $`f` in the Sobolev space $`H^{s - m}(M)`, there is $`u \in H^s(M)`
+  with $`P(u) = f` exactly when the pairing $`\langle v, f\rangle` of $`f` with $`v`
+  ({name}`TauCeti.chartSobolevPairing`) vanishes for every smooth $`v` with $`Q(v) = 0`
+  ({forward}`TauCeti.IsClassicalElliptic.mem_range_chartSobolevExtension_iff`), also when $`s - m`
+  is negative and $`f` is not a function.
 
-So the cokernel of `P : H^s(M) → H^{s - m}(M)` has the dimension of the kernel of `Q`
-(`TauCeti.IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension`), and the index of `P`
-is `dim ker P - dim ker Q`
-(`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank`). In particular a
-formally self-adjoint elliptic operator has index `0`
-(`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_zero`).
+So the cokernel of $`P : H^s(M) \to H^{s - m}(M)` has the dimension of the kernel of $`Q`
+({forward}`TauCeti.IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension`), and the index
+of $`P` is $`\dim \ker P - \dim \ker Q`
+({forward}`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank`). In
+particular a formally self-adjoint elliptic operator has index $`0`
+({forward}`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_zero`).
 
 ## The argument
 
-That the conditions are necessary is `TauCeti.chartSobolevPairing_apply_eq_zero_of_mem_range`. For
-the converse, first let `f` be smooth, and work in `L²(M, μ) ≃ H⁰(M)`
-(`TauCeti.chartSobolevSpaceZeroEquivLp`), where the pairing of order `0` is the inner product
-(`TauCeti.chartSobolevPairing_apply_eq_inner_chartSobolevSpaceZeroEquivLp`). If `g ∈ L²` is
-orthogonal to `P u` for every smooth `u`, then pairing the extension `Q g ∈ H^{-m}(M)` with a
-smooth `w` gives `⟨w, Q g⟩ = ⟪P w, g⟫ = 0`
-(`TauCeti.chartSobolevPairing_comp_of_forall_integral_inner_eq`), so `Q g = 0`, since the pairings
-with smooth functions determine the elements of `H^{-m}(M)`
-(`TauCeti.eq_of_forall_chartSobolevPairing_eq`). As `Q` is elliptic
-(`TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`), `g` is a smooth solution of
-`Q g = 0` (`TauCeti.IsClassicalElliptic.ker_chartSobolevExtension`). So a smooth `f` satisfying the
-compatibility conditions is orthogonal to the orthogonal complement of the range of `P` on smooth
-functions, hence lies in the closure of that range in `L²`. Read in `H^{m - m}(M) ⊇ H⁰(M)`, this
-closure lies in the range of `P : H^m(M) → H^{m - m}(M)`, which is closed by the Fredholm property
-(`TauCeti.IsClassicalElliptic.isFredholm_chartSobolevExtension`). By elliptic regularity
-(`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`), the solution is smooth.
+That the conditions are necessary is {name}`TauCeti.chartSobolevPairing_apply_eq_zero_of_mem_range`.
+For the converse, first let $`f` be smooth, and work in $`L^2(M, \mu) \simeq H^0(M)`
+({name}`TauCeti.chartSobolevSpaceZeroEquivLp`), where the pairing of order $`0` is the inner product
+({name}`TauCeti.chartSobolevPairing_apply_eq_inner_chartSobolevSpaceZeroEquivLp`). If $`g \in L^2`
+is orthogonal to $`P(u)` for every smooth $`u`, then pairing the extension $`Q g \in H^{-m}(M)` with
+a smooth $`w` gives $`\langle w, Q(g)\rangle = \langle\!\langle P(w), g\rangle\!\rangle = 0`
+({name}`TauCeti.chartSobolevPairing_comp_of_forall_integral_inner_eq`), so $`Q(g) = 0`, since the
+pairings with smooth functions determine the elements of $`H^{-m}(M)`
+({name}`TauCeti.eq_of_forall_chartSobolevPairing_eq`). As $`Q` is elliptic
+({name}`TauCeti.isClassicalElliptic_iff_of_forall_integral_inner_eq`), $`g` is a smooth solution of
+$`Q(g) = 0` ({name}`TauCeti.IsClassicalElliptic.ker_chartSobolevExtension`). So a smooth $`f`
+satisfying the compatibility conditions is orthogonal to the orthogonal complement of the range of
+$`P` on smooth functions, hence lies in the closure of that range in $`L^2`. Read in
+$`H^{m - m}(M) \supseteq H^0(M)`, this closure lies in the range of $`P : H^m(M) \to H^{m - m}(M)`,
+which is closed by the Fredholm property
+({name}`TauCeti.IsClassicalElliptic.isFredholm_chartSobolevExtension`). By elliptic regularity
+({name}`TauCeti.IsClassicalElliptic.exists_chartSobolevInclusion_eq`), the solution is smooth.
 
-For `f ∈ H^{s - m}(M)`, let `v₁, …, v_d` be a basis of the kernel of `Q`, and `Ψ f = (⟨vᵢ, f⟩)ᵢ`.
-The map `v ↦ Ψ v` on the kernel of `Q` is injective, since `μ` is positive on nonempty open sets,
-so it is bijective. With `σ` its inverse, `Π = 1 - σ ∘ Ψ` is a continuous projection of
-`H^{s - m}(M)` onto the kernel of `Ψ`. It maps smooth functions to smooth functions satisfying the
-compatibility conditions, which lie in the closed range of `P` by the smooth case, so by density it
-maps `H^{s - m}(M)` into that range. An `f` with `Ψ f = 0` is `Π f`. So the range of `P` is the
-kernel of `Ψ`, and `Ψ`, which is onto, identifies the cokernel of `P` with `ℂᵈ`.
+For $`f \in H^{s - m}(M)`, let $`v_1, \ldots, v_d` be a basis of the kernel of $`Q`, and
+$`\Psi f = (\langle v_i, f\rangle)_i`. The map $`v \mapsto \Psi v` on the kernel of $`Q` is
+injective, since $`\mu` is positive on nonempty open sets, so it is bijective. With $`\sigma` its
+inverse, $`\Pi = 1 - \sigma \circ \Psi` is a continuous projection of $`H^{s - m}(M)` onto the
+kernel of $`\Psi`. It maps smooth functions to smooth functions satisfying the compatibility
+conditions, which lie in the closed range of $`P` by the smooth case, so by density it maps
+$`H^{s - m}(M)` into that range. An $`f` with $`\Psi f = 0` is $`\Pi f`. So the range of $`P` is the
+kernel of $`\Psi`, and $`\Psi`, which is onto, identifies the cokernel of $`P` with $`\mathbb{C}^d`.
 This step holds for any closed subspace and pairing
-(`TauCeti.mem_of_forall_apply_eq_zero_of_denseRange`,
-`TauCeti.finrank_quotient_eq_finrank_of_forall_mem_iff`).
+({name}`TauCeti.mem_of_forall_apply_eq_zero_of_denseRange`,
+{name}`TauCeti.finrank_quotient_eq_finrank_of_forall_mem_iff`).
 
 ## Main results
 
-* `TauCeti.IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`: `P u = f` has a
-  smooth solution exactly when `f` is `L²`-orthogonal to the kernel of the formal adjoint.
-* `TauCeti.IsClassicalElliptic.mem_range_chartSobolevExtension_iff`: the same on the whole
+* {forward}`TauCeti.IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`: $`P(u) = f`
+  has a smooth solution exactly when $`f` is $`L^2`-orthogonal to the kernel of the formal adjoint.
+* {forward}`TauCeti.IsClassicalElliptic.mem_range_chartSobolevExtension_iff`: the same on the whole
   Sobolev scale, with the compatibility conditions read through the pairings with smooth functions.
-* `TauCeti.IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension`: the cokernel of
-  `P : H^s(M) → H^{s - m}(M)` has the dimension of the kernel of the formal adjoint.
-* `TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank`: the index of
-  `P` is `dim ker P - dim ker Q`.
-* `TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_zero`: formally self-adjoint
-  elliptic operators have index `0`.
+* {forward}`TauCeti.IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension`: the cokernel
+  of $`P : H^s(M) \to H^{s - m}(M)` has the dimension of the kernel of the formal adjoint.
+* {forward}`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank`: the
+  index of $`P` is $`\dim \ker P - \dim \ker Q`.
+* {forward}`TauCeti.IsClassicalElliptic.index_chartSobolevExtension_eq_zero`: formally self-adjoint
+  elliptic operators have index $`0`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the cokernel of an elliptic operator as the kernel of its adjoint).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §11
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §11
   (solvability of elliptic equations on compact manifolds).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Theorem 19.2.1.
 -/
 
@@ -114,8 +120,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {hc' : ∀ j, c' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {φ : ∀ j, 𝓓(⟨(c' j).target, (c' j).open_target⟩, ℝ)}
 
-/-- **Weak solutions of the adjoint equation are smooth.** An element `g` of `H⁰(M) ≃ L²(M, μ)`
-whose pairings with `P u` vanish for every smooth `u` is a smooth solution of `Q g = 0`. -/
+/-- *Weak solutions of the adjoint equation are smooth.* An element {lean}`g` of
+$`H^0(M) \simeq L^2(M, \mu)` whose pairings with $`P(u)` vanish for every smooth $`u` is a smooth
+solution of $`Q(g) = 0`. -/
 private theorem IsClassicalElliptic.exists_eq_toChartSobolevSpace_of_forall_chartSobolevPairing
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)
@@ -144,9 +151,9 @@ private theorem IsClassicalElliptic.exists_eq_toChartSobolevSpace_of_forall_char
   obtain ⟨v, hv, rfl⟩ := hker
   exact ⟨v, hv, rfl⟩
 
-/-- **The smooth case, in `H^{m - m}(M)`.** A smooth `f` that is `L²`-orthogonal to every smooth
-solution of `Q v = 0` is, read in `H^{m - m}(M)`, in the range of the extension
-`H^m(M) → H^{m - m}(M)` of `P`. -/
+/-- *The smooth case, in $`H^{m - m}(M)`.* A smooth {lean}`f` that is $`L^2`-orthogonal to every
+smooth solution of $`Q(v) = 0` is, read in $`H^{m - m}(M)`, in the range of the extension
+$`H^m(M) \to H^{m - m}(M)` of {lean}`P`. -/
 private theorem IsClassicalElliptic.toChartSobolevSpace_mem_range_of_forall_integral_inner_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)
@@ -196,10 +203,12 @@ private theorem IsClassicalElliptic.toChartSobolevSpace_mem_range_of_forall_inte
   have h := hVR hfV
   rwa [Submodule.mem_comap, ContinuousLinearMap.coe_coe, hJ] at h
 
-/-- **Solvability in smooth functions.** Let `P` be an elliptic classical pseudodifferential
-operator of order `m` on a compact manifold, with formal adjoint `Q` for a finite measure `μ` with a
-smooth positive density. For a smooth `f`, the equation `P u = f` has a smooth solution `u` exactly
-when `∫ ⟪v, f⟫ dμ = 0` for every smooth solution `v` of `Q v = 0`. -/
+/-- *Solvability in smooth functions.* Let {lean}`P` be an elliptic classical pseudodifferential
+operator of order {lean}`m` on a compact manifold, with formal adjoint {lean}`Q` for a finite
+measure {lean}`μ` with a smooth positive density. For a smooth {lean}`f`, the equation $`P(u) = f`
+has a smooth solution $`u` exactly when $`\int \langle\!\langle v, f\rangle\!\rangle \, d\mu = 0`
+for every smooth solution $`v` of $`Q(v) = 0`.
+-/
 theorem IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)
@@ -231,8 +240,8 @@ theorem IsClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero
   rw [← chartSobolevExtension_toChartSobolevSpace_of_mem hP hψ' le_rfl]
   exact hx
 
-/-- The pairing of order `t` of a smooth `v` with its own element of `H^t(M)` vanishes only for
-`v = 0`, as `μ` is positive on nonempty open sets. -/
+/-- The pairing of order {lean}`t` of a smooth {lean}`v` with its own element of $`H^t(M)` vanishes
+only for $`v = 0`, as {lean}`μ` is positive on nonempty open sets. -/
 private theorem eq_zero_of_chartSobolevPairing_toChartSobolevSpace_self_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hφ : ∀ x, ∑ j, (c' j).cutoffPullback (hc' j) (φ j) 1 x = 1) {t : ℝ}
@@ -243,11 +252,11 @@ private theorem eq_zero_of_chartSobolevPairing_toChartSobolevSpace_self_eq_zero
     inner_self_eq_zero, ← map_zero (ContMDiffMap.toL2 (I := 𝓘(ℝ, CoordinateSpace n)) μ)] at hv
   exact ContMDiffMap.toL2_injective μ hv
 
-/-- **Solvability on the Sobolev scale.** Let `P` be an elliptic classical pseudodifferential
-operator of order `m` on a compact manifold, with formal adjoint `Q` for a finite measure `μ` with a
-smooth positive density. For every real `s`, an element `f` of `H^{s - m}(M)` is `P u` for some
-`u ∈ H^s(M)` exactly when its pairing `⟨v, f⟩` with every smooth solution `v` of `Q v = 0`
-vanishes. -/
+/-- *Solvability on the Sobolev scale.* Let {lean}`P` be an elliptic classical pseudodifferential
+operator of order {lean}`m` on a compact manifold, with formal adjoint {lean}`Q` for a finite
+measure {lean}`μ` with a smooth positive density. For every real {lean}`s`, an element {lean}`f` of
+$`H^{s - m}(M)` is $`P(u)` for some $`u \in H^s(M)` exactly when its pairing $`\langle v, f\rangle`
+with every smooth solution $`v` of $`Q(v) = 0` vanishes. -/
 theorem IsClassicalElliptic.mem_range_chartSobolevExtension_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (hPe : IsClassicalElliptic m P)
     (hPQ : ∀ u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -277,11 +286,11 @@ theorem IsClassicalElliptic.mem_range_chartSobolevExtension_iff
   rw [ContinuousLinearMap.coe_coe, chartSobolevExtension_toChartSobolevSpace_of_mem hP hψ le_rfl,
     hu]
 
-/-- **The cokernel of an elliptic operator is the kernel of its formal adjoint.** Let `P` be an
-elliptic classical pseudodifferential operator of order `m` on a compact manifold, with formal
-adjoint `Q` for a finite measure `μ` with a smooth positive density. For every real `s`, the
-cokernel of the extension `P : H^s(M) → H^{s - m}(M)` has the dimension of the space of smooth
-solutions of `Q v = 0`. -/
+/-- *The cokernel of an elliptic operator is the kernel of its formal adjoint.* Let {lean}`P` be an
+elliptic classical pseudodifferential operator of order {lean}`m` on a compact manifold, with formal
+adjoint {lean}`Q` for a finite measure {lean}`μ` with a smooth positive density. For every real
+{lean}`s`, the cokernel of the extension $`P : H^s(M) \to H^{s - m}(M)` has the dimension of the
+space of smooth solutions of $`Q(v) = 0`. -/
 theorem IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)
@@ -301,11 +310,11 @@ theorem IsClassicalElliptic.finrank_quotient_range_chartSobolevExtension
       (by simpa using hv))
     fun f ↦ by simpa using hPe.mem_range_chartSobolevExtension_iff hμ hPQ hψ hφ s f
 
-/-- **The index of an elliptic operator is `dim ker P - dim ker Q`.** Let `P` be an elliptic
-classical pseudodifferential operator of order `m` on a compact manifold, with formal adjoint `Q`
-for a finite measure `μ` with a smooth positive density. For every real `s`, the index of the
-extension `P : H^s(M) → H^{s - m}(M)` is the dimension of the space of smooth solutions of
-`P u = 0` minus that of the smooth solutions of `Q v = 0`. -/
+/-- *The index of an elliptic operator is $`\dim \ker P - \dim \ker Q`.* Let {lean}`P` be an
+elliptic classical pseudodifferential operator of order {lean}`m` on a compact manifold, with formal
+adjoint {lean}`Q` for a finite measure {lean}`μ` with a smooth positive density. For every real
+{lean}`s`, the index of the extension $`P : H^s(M) \to H^{s - m}(M)` is the dimension of the space
+of smooth solutions of $`P(u) = 0` minus that of the smooth solutions of $`Q(v) = 0`. -/
 theorem IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)
@@ -319,10 +328,10 @@ theorem IsClassicalElliptic.index_chartSobolevExtension_eq_finrank_sub_finrank
     hPe.finrank_quotient_range_chartSobolevExtension hμ hPQ hψ hφ s,
     ← hPe.finrank_ker_chartSobolevExtension hψ hφ s]
 
-/-- **Formally self-adjoint elliptic operators have index `0`.** If an elliptic classical
-pseudodifferential operator `P` of order `m` on a compact manifold is formally self-adjoint for a
-finite measure `μ` with a smooth positive density, then its extension `H^s(M) → H^{s - m}(M)` has
-index `0`, for every real `s`. -/
+/-- *Formally self-adjoint elliptic operators have index $`0`.* If an elliptic classical
+pseudodifferential operator {lean}`P` of order {lean}`m` on a compact manifold is formally
+self-adjoint for a finite measure {lean}`μ` with a smooth positive density, then its extension
+$`H^s(M) \to H^{s - m}(M)` has index $`0`, for every real {lean}`s`. -/
 theorem IsClassicalElliptic.index_chartSobolevExtension_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hPe : IsClassicalElliptic m P)

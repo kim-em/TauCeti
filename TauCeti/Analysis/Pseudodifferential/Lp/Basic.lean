@@ -8,42 +8,50 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Kernel
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Basic
 public import TauCeti.MeasureTheory.Integral.DecayMajorant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` boundedness of quantizations with integrable kernels
+# $`L^p` boundedness of quantizations with integrable kernels
 
-A symbol `a` of order `m < -n` has an integrable frequency slice, so its quantization is the
-integral operator `Op(a) u (x) = ∫ K_a(x, y) u(y) dy` with the continuous kernel
-`K_a = TauCeti.quantizationKernel a`. The decay of `K_a` off the diagonal
-(`TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`), with `n + 1` frequency
-derivatives, makes its row integral at `x` finite. When the symbol estimates are moreover uniform
-in the position (`TauCeti.Symbol.IsUniform`), the row and column integrals are bounded uniformly,
-and Schur's test (`TauCeti.integralOperatorLp`) then bounds `Op(a)` on every `Lᵖ`, `1 ≤ p ≤ ∞`.
+A symbol $`a` of order $`m < -n` has an integrable frequency slice, so its quantization is the
+integral operator $`\operatorname{Op}(a) u (x) = \int K_a(x, y) u(y) \, dy` with the continuous
+kernel $`K_a` = {name}`TauCeti.quantizationKernel` of $`a`. The decay of $`K_a` off the diagonal
+({name}`TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`), with $`n + 1`
+frequency derivatives, makes its row integral at $`x` finite. When the symbol estimates are moreover
+uniform in the position ({name}`TauCeti.Symbol.IsUniform`), the row and column integrals are bounded
+uniformly, and Schur's test ({name}`TauCeti.integralOperatorLp`) then bounds $`\operatorname{Op}(a)`
+on every $`L^p`, $`1 \le p \le \infty`.
 
 The bounds are stated in a scale-invariant form. If at every position
-`∫ ‖a(x, ξ)‖ dξ ≤ A` and `∫ ‖∂_{ξ_j}^{n+1} a(x, ξ)‖ dξ ≤ A Rⁿ⁺¹` for every coordinate `j`, then
-the row and column integrals of `‖K_a‖`, and hence the `Lᵖ` operator norm, are at most `C_n A Rⁿ`
-with a constant `C_n` depending only on `n`. A uniform symbol of order `0` multiplied by a smooth
-dyadic cutoff to frequencies of size `2^k` satisfies these hypotheses at every position with `A`
-of size `2^{kn}` and `R = 2^{-k}`, so these dyadic pieces have `Lᵖ` norms bounded independently
-of `k`; these are the diagonal estimates of the almost-orthogonality argument
-(`TauCeti.norm_sum_le_of_almost_orthogonal`) for the `L²` boundedness of uniform operators of
-order `0`.
+$`\int \|a(x, \xi)\| \, d\xi \le A` and
+$`\int \|\partial_{\xi_j}^{n+1} a(x, \xi)\| \, d\xi \le A R^{n+1}` for every coordinate $`j`, then
+the row and column integrals of $`\|K_a\|`, and hence the $`L^p` operator norm, are at most
+$`C_n A R^n` with a constant $`C_n` depending only on $`n`. A uniform symbol of order $`0`
+multiplied by a smooth dyadic cutoff to frequencies of size $`2^k` satisfies these hypotheses at
+every position with $`A` of size $`2^{kn}` and $`R = 2^{-k}`, so these dyadic pieces have $`L^p`
+norms bounded independently of $`k`; these are the diagonal estimates of the almost-orthogonality
+argument
+({name (scope := "TauCeti.Analysis.InnerProductSpace.CotlarStein")}`TauCeti.norm_sum_le_of_almost_orthogonal`)
+for the $`L^2` boundedness of uniform operators of order $`0`.
 
 ## Main results
 
-* `TauCeti.Symbol.lintegral_enorm_quantizationKernel_right_le` and
-  `TauCeti.Symbol.lintegral_enorm_quantizationKernel_left_le`: the bounds
-  `∫ ‖K_a(x, y)‖ dy ≤ C_n A Rⁿ` and `∫ ‖K_a(x, y)‖ dx ≤ C_n A Rⁿ`.
-* `TauCeti.Symbol.quantizeLp`: for a symbol of order `m < -n` with estimates uniform in the
-  position, the quantization as a bounded operator `Lᵖ(ℝⁿ; V) → Lᵖ(ℝⁿ; W)`.
-* `TauCeti.Symbol.coeFn_quantizeLp_toLp`: on Schwartz functions it is `Op(a)`.
-* `TauCeti.Symbol.norm_quantizeLp_le`: its norm is at most `C_n A Rⁿ`.
+* {forward}`TauCeti.Symbol.lintegral_enorm_quantizationKernel_right_le` and
+  {forward}`TauCeti.Symbol.lintegral_enorm_quantizationKernel_left_le`: the bounds
+  $`\int \|K_a(x, y)\| \, dy \le C_n A R^n` and $`\int \|K_a(x, y)\| \, dx \le C_n A R^n`.
+* {forward}`TauCeti.Symbol.quantizeLp`: for a symbol of order $`m < -n` with estimates uniform in
+  the position, the quantization as a bounded operator
+  $`L^p(\mathbb{R}^n; V) \to L^p(\mathbb{R}^n; W)`.
+* {forward}`TauCeti.Symbol.coeFn_quantizeLp_toLp`: on Schwartz functions it is
+  $`\operatorname{Op}(a)`.
+* {forward}`TauCeti.Symbol.norm_quantizeLp_le`: its norm is at most $`C_n A R^n`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.18 (Schur's test).
 -/
 
@@ -61,10 +69,10 @@ namespace Symbol
 variable {n : ℕ} {m : ℝ}
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **Schur bound in the second variable.** If at the position `x` the frequency slice of a
-symbol of order `m < -n` has `∫ ‖a(x, ξ)‖ dξ ≤ A` and its `(n + 1)`-st frequency derivatives have
-`∫ ‖∂_{ξ_j}^{n+1} a(x, ξ)‖ dξ ≤ A Rⁿ⁺¹`, then `∫ ‖K_a(x, y)‖ dy ≤ C_n A Rⁿ`, with a constant
-`C_n` depending only on `n`. -/
+/-- *Schur bound in the second variable.* If at the position {lean}`x` the frequency slice of a
+symbol of order $`m < -n` has $`\int \|a(x, \xi)\| \, d\xi \le A` and its $`(n + 1)`-st frequency
+derivatives have $`\int \|\partial_{\xi_j}^{n+1} a(x, \xi)\| \, d\xi \le A R^{n+1}`, then
+$`\int \|K_a(x, y)\| \, dy \le C_n A R^n`, with a constant $`C_n` depending only on {lean}`n`. -/
 theorem lintegral_enorm_quantizationKernel_right_le (a : Symbol n V W m) (hm : m < -n)
     {x : CoordinateSpace n} {A R : ℝ} (hR : 0 < R) (h₀ : ∫ ξ, ‖a.coefficient (x, ξ)‖ ≤ A)
     (h₁ : ∀ j, ∫ ξ, ‖mixedDeriv [] (List.replicate (n + 1) j) a.coefficient x ξ‖ ≤
@@ -82,9 +90,9 @@ theorem lintegral_enorm_quantizationKernel_right_le (a : Symbol n V W m) (hm : m
   rw [← div_eq_mul_inv, le_div_iff₀ (by positivity), mul_comm]
   exact a.one_add_norm_div_pow_mul_norm_quantizationKernel_le hm hR (n + 1) h₀ h₁ y
 
-/-- **Schur bound in the first variable.** Under the bounds of
-`TauCeti.Symbol.lintegral_enorm_quantizationKernel_right_le` at every position,
-`∫ ‖K_a(x, y)‖ dx ≤ C_n A Rⁿ` for every `y`. -/
+/-- *Schur bound in the first variable.* Under the bounds of
+{name}`TauCeti.Symbol.lintegral_enorm_quantizationKernel_right_le` at every position,
+$`\int \|K_a(x, y)\| \, dx \le C_n A R^n` for every {lean}`y`. -/
 theorem lintegral_enorm_quantizationKernel_left_le (a : Symbol n V W m) (hm : m < -n)
     {A R : ℝ} (hR : 0 < R) (h₀ : ∀ x, ∫ ξ, ‖a.coefficient (x, ξ)‖ ≤ A)
     (h₁ : ∀ x j, ∫ ξ, ‖mixedDeriv [] (List.replicate (n + 1) j) a.coefficient x ξ‖ ≤
@@ -102,7 +110,8 @@ theorem lintegral_enorm_quantizationKernel_left_le (a : Symbol n V W m) (hm : m 
   rw [← div_eq_mul_inv, le_div_iff₀ (by positivity), mul_comm]
   exact a.one_add_norm_div_pow_mul_norm_quantizationKernel_le hm hR (n + 1) (h₀ x) (h₁ x) y
 
-/-- A uniform symbol of order `m < -n` satisfies the hypotheses of the Schur bounds with `R = 1`. -/
+/-- A uniform symbol of order $`m < -n` satisfies the hypotheses of the Schur bounds with $`R = 1`.
+-/
 private theorem IsUniform.exists_integral_norm_le {a : Symbol n V W m} (ha : a.IsUniform)
     (hm : m < -n) :
     ∃ A, (∀ x, ∫ ξ, ‖a.coefficient (x, ξ)‖ ≤ A) ∧
@@ -131,7 +140,7 @@ private theorem IsUniform.exists_integral_norm_le {a : Symbol n V W m} (ha : a.I
     exact (Finset.single_le_sum (fun i _ ↦ hC i) (Finset.mem_univ j)).trans
       (le_add_of_nonneg_left hC₀)
 
-/-- A uniform symbol of order `m < -n` has a kernel with uniformly bounded row and column
+/-- A uniform symbol of order $`m < -n` has a kernel with uniformly bounded row and column
 integrals. -/
 theorem IsUniform.exists_lintegral_enorm_quantizationKernel_le {a : Symbol n V W m}
     (ha : a.IsUniform) (hm : m < -n) :
@@ -150,7 +159,7 @@ theorem IsUniform.exists_lintegral_enorm_quantizationKernel_le {a : Symbol n V W
   · rw [ENNReal.ofNNReal_toNNReal]
     exact a.lintegral_enorm_quantizationKernel_left_le hm one_pos h₀ h₁' y
 
-/-- A uniform symbol of order `m < -n` has integrable kernel slices `y ↦ K_a(x, y)`. -/
+/-- A uniform symbol of order $`m < -n` has integrable kernel slices $`y \mapsto K_a(x, y)`. -/
 theorem IsUniform.integrable_quantizationKernel {a : Symbol n V W m} (ha : a.IsUniform)
     (hm : m < -n) (x : CoordinateSpace n) : Integrable (quantizationKernel a.coefficient x) := by
   obtain ⟨B, hB, -⟩ := ha.exists_lintegral_enorm_quantizationKernel_le hm
@@ -160,10 +169,11 @@ theorem IsUniform.integrable_quantizationKernel {a : Symbol n V W m} (ha : a.IsU
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (p) in
-/-- The quantization of a uniform symbol of order `m < -n` as a bounded operator
-`Lᵖ(ℝⁿ; V) → Lᵖ(ℝⁿ; W)`, for `1 ≤ p ≤ ∞`: the integral operator with kernel `K_a`, whose row and
-column integrals are bounded. On Schwartz functions it is the quantization
-`TauCeti.quantizeSchwartzValue` (`TauCeti.Symbol.coeFn_quantizeLp_toLp`). -/
+/-- The quantization of a uniform symbol of order $`m < -n` as a bounded operator
+$`L^p(\mathbb{R}^n; V) \to L^p(\mathbb{R}^n; W)`, for $`1 \le p \le \infty`: the integral operator
+with kernel $`K_a`, whose row and column integrals are bounded. On Schwartz functions it is the
+quantization {name}`TauCeti.quantizeSchwartzValue`
+({forward}`TauCeti.Symbol.coeFn_quantizeLp_toLp`). -/
 def quantizeLp (a : Symbol n V W m) (hm : m < -n) (ha : a.IsUniform) :
     Lp V p (volume : Measure (CoordinateSpace n)) →L[ℂ]
       Lp W p (volume : Measure (CoordinateSpace n)) :=
@@ -174,13 +184,14 @@ def quantizeLp (a : Symbol n V W m) (hm : m < -n) (ha : a.IsUniform) :
 
 variable {a : Symbol n V W m} {hm : m < -n} {ha : a.IsUniform}
 
-/-- The operator `TauCeti.Symbol.quantizeLp` acts by `u ↦ (x ↦ ∫ K_a(x, y) u(y) dy)`. -/
+/-- The operator {name}`TauCeti.Symbol.quantizeLp` acts by
+$`u \mapsto (x \mapsto \int K_a(x, y) u(y) \, dy)`. -/
 theorem coeFn_quantizeLp (u : Lp V p (volume : Measure (CoordinateSpace n))) :
     a.quantizeLp p hm ha u =ᵐ[volume] fun x ↦ ∫ y, quantizationKernel a.coefficient x y (u y) :=
   coeFn_integralOperatorLp u
 
-/-- `TauCeti.Symbol.quantizeLp` is the integral operator with kernel `K_a`, for any bounds on the
-row and column integrals of the kernel. -/
+/-- {name}`TauCeti.Symbol.quantizeLp` is the integral operator with kernel $`K_a`, for any bounds on
+the row and column integrals of the kernel. -/
 theorem quantizeLp_eq_integralOperatorLp {A B : ℝ≥0}
     (hA : ∀ᵐ x ∂volume, ∫⁻ y, ‖quantizationKernel a.coefficient x y‖ₑ ≤ A)
     (hB : ∀ᵐ y ∂volume, ∫⁻ x, ‖quantizationKernel a.coefficient x y‖ₑ ≤ B) :
@@ -188,7 +199,8 @@ theorem quantizeLp_eq_integralOperatorLp {A B : ℝ≥0}
       (a.continuous_quantizationKernel hm).aestronglyMeasurable hA hB :=
   ContinuousLinearMap.ext fun u ↦ (integralOperatorLp_eq_iff.2 (coeFn_quantizeLp u).symm).symm
 
-/-- On Schwartz functions, `TauCeti.Symbol.quantizeLp` is the quantization `Op(a)`. -/
+/-- On Schwartz functions, {name}`TauCeti.Symbol.quantizeLp` is the quantization
+$`\operatorname{Op}(a)`. -/
 theorem coeFn_quantizeLp_toLp [CompleteSpace V] [CompleteSpace W]
     (u : 𝓢(CoordinateSpace n, V)) :
     a.quantizeLp p hm ha (u.toLp p) =ᵐ[volume] quantizeSchwartzValue a.coefficient u := by
@@ -199,9 +211,9 @@ theorem coeFn_quantizeLp_toLp [CompleteSpace V] [CompleteSpace W]
   filter_upwards [u.coeFn_toLp hp0] with y hy
   rw [hy]
 
-/-- **Scale-invariant `Lᵖ` bound.** If `∫ ‖a(x, ξ)‖ dξ ≤ A` and
-`∫ ‖∂_{ξ_j}^{n+1} a(x, ξ)‖ dξ ≤ A Rⁿ⁺¹` at every position and in every coordinate direction, then
-`‖Op(a)‖_{Lᵖ → Lᵖ} ≤ C_n A Rⁿ`. -/
+/-- *Scale-invariant $`L^p` bound.* If $`\int \|a(x, \xi)\| \, d\xi \le A` and
+$`\int \|\partial_{\xi_j}^{n+1} a(x, \xi)\| \, d\xi \le A R^{n+1}` at every position and in every
+coordinate direction, then $`\|\operatorname{Op}(a)\|_{L^p \to L^p} \le C_n A R^n`. -/
 theorem norm_quantizeLp_le {A R : ℝ} (hR : 0 < R) (h₀ : ∀ x, ∫ ξ, ‖a.coefficient (x, ξ)‖ ≤ A)
     (h₁ : ∀ x j, ∫ ξ, ‖mixedDeriv [] (List.replicate (n + 1) j) a.coefficient x ξ‖ ≤
       A * R ^ (n + 1)) :

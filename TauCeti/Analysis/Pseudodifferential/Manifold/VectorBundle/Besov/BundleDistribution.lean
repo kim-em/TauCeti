@@ -8,83 +8,93 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DensityTranspose.LocalRegularity
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Besov
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Zygmund
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Besov and Schauder regularity of pseudodifferential operators on distributional sections
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E`, `F` be smooth complex vector
-bundles over `M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m`. It acts on the distributional sections `u` of `E`
-(`TauCeti.BundleDistribution`) through its density transpose
-(`ContinuousLinearMap.extendBundleDistributionCLM`), extending its action on smooth sections. This
-file proves that this action loses `m` orders of local Besov regularity, and no more when `P` is
-elliptic, for every real `s` and `1 ≤ p, q ≤ ∞`; for `p = q = ∞` these are the Hölder–Zygmund
-spaces `𝒞^s = B^s_{∞,∞}`, and for positive non-integer `s = k + α` the Hölder spaces `C^{k,α}`.
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E`, $`F` be smooth
+complex vector bundles over $`M` with finite-dimensional model fibres, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`. It acts on
+the distributional sections $`u` of $`E` ({name}`TauCeti.BundleDistribution`) through its density
+transpose ({name}`ContinuousLinearMap.extendBundleDistributionCLM`), extending its action on smooth
+sections. This file proves that this action loses $`m` orders of local Besov regularity, and no more
+when $`P` is elliptic, for every real $`s` and $`1 \le p, q \le \infty`; for $`p = q = \infty` these
+are the Hölder–Zygmund spaces $`\mathcal{C}^s = B^s_{\infty,\infty}`, and for positive non-integer
+$`s = k + \alpha` the Hölder spaces $`C^{k,\alpha}`.
 
-* `IsLocallyMemBesovAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM` (in the namespace
-  `TauCeti.BundleTest`): if `u` is `B^s_{p,q}` near `x`, then `P u` is `B^{s - m}_{p,q}` near `x`;
-  similarly for the little Besov spaces `b^s_{p,∞}` and, for integer orders, for the local Hölder
-  spaces `C^{k,α}` (`IsLocallyCkHolderAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`).
-* `TauCeti.IsSectionClassicalElliptic.isLocallyMemBesovAt_of_extendBundleDistributionCLM`
-  (**local Besov elliptic regularity**): if `P` is elliptic and `P u` is `B^{s - m}_{p,q}` near
-  `x`, then `u` is `B^s_{p,q}` near `x`.
-* `TauCeti.IsSectionClassicalElliptic.isLocallyCkHolderAt_of_extendBundleDistributionCLM` (the
-  **local Schauder theorem**): if `P` is elliptic of integer order `m = j - k` and `P u` is
-  `C^{k,α}` near `x`, `0 < α < 1`, then `u` is `C^{j,α}` near `x`.
+* {forward (full := TauCeti.BundleTest.IsLocallyMemBesovAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM)}`IsLocallyMemBesovAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
+  (in the namespace {name}`TauCeti.BundleTest`): if $`u` is $`B^s_{p,q}` near $`x`, then $`P u` is
+  $`B^{s - m}_{p,q}` near $`x`; similarly for the little Besov spaces $`b^s_{p,\infty}` and, for
+  integer orders, for the local Hölder spaces $`C^{k,\alpha}`
+  ({forward (full := TauCeti.BundleTest.IsLocallyCkHolderAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM)}`IsLocallyCkHolderAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`).
+* {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyMemBesovAt_of_extendBundleDistributionCLM`
+  (*local Besov elliptic regularity*): if $`P` is elliptic and $`P u` is $`B^{s - m}_{p,q}` near
+  $`x`, then $`u` is $`B^s_{p,q}` near $`x`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyCkHolderAt_of_extendBundleDistributionCLM`
+  (the *local Schauder theorem*): if $`P` is elliptic of integer order $`m = j - k` and $`P u` is
+  $`C^{k,\alpha}` near $`x`, $`0 < \alpha < 1`, then $`u` is $`C^{j,\alpha}` near $`x`.
 * On a compact manifold, the global forms for the Besov spaces of square chart partitions
-  (`MemBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM` and
-  `memBesov_extendBundleDistributionCLM_iff`, in the namespace `TauCeti.SquareChartPartition`) and
-  for the Hölder spaces `C^{k,α}(E)` of finite bundle atlases
-  (`TauCeti.FiniteBundleAtlas.MemHolderSection`). The operator `P` maps the distributional section
-  of every `C^{j,α}` section of `E`, not only of the smooth ones, to the distributional section of a
-  `C^{k,α'}` section of `F` whenever `k + α' + m ≤ j + α`
-  (`MemHolderSection.exists_memHolderSection_ofSection_eq_extendBundleDistributionCLM`, in the
-  namespace `TauCeti.FiniteBundleAtlas`). If `P` is elliptic and `P u` is the distributional
-  section of a `C^{k,α}` section of `F`, then `u` is the distributional section of a `C^{j,α}`
-  section of `E` (`exists_memHolderSection_ofSection_eq_of_extendBundleDistributionCLM_eq`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`).
-* On a compact manifold, the action of `P` as a **bounded operator** from the Besov space
-  `B^s_{p,q}` of a square chart partition `A` of the dual-density bundle of `E` to the Besov space
-  `B^{s - m}_{p,q}` of one `B` of `F`
-  (`TauCeti.SquareChartPartition.besovSectionPseudodifferentialCLM`), for every real `s` and `m`;
-  for `p = q = ∞` this is the bounded operator `𝒞^s → 𝒞^{s - m}` between the Hölder–Zygmund spaces
-  of distributional sections. It restricts to the little Besov spaces `b^s_{p,∞} → b^{s - m}_{p,∞}`
-  (`TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialCLM`).
-* The **elliptic estimate** on these spaces: if `P` is elliptic and `r ≤ s`, then
-  `‖u‖_{B^s_{p,q}} ≤ C (‖P u‖_{B^{s - m}_{p,q}} + ‖u‖_{B^r_{p,q}})` for every distributional
-  section `u` of `E` in `B^s_{p,q}`
-  (`exists_norm_le_mul_norm_besovSectionPseudodifferentialCLM_add`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
+  ({forward (full := TauCeti.SquareChartPartition.MemBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM)}`MemBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
+  and
+  {forward (full := TauCeti.SquareChartPartition.memBesov_extendBundleDistributionCLM_iff)}`memBesov_extendBundleDistributionCLM_iff`,
+  in the namespace {name}`TauCeti.SquareChartPartition`) and for the Hölder spaces
+  $`C^{k,\alpha}(E)` of finite bundle atlases ({name}`TauCeti.FiniteBundleAtlas.MemHolderSection`).
+  The operator $`P` maps the distributional section of every $`C^{j,\alpha}` section of $`E`, not
+  only of the smooth ones, to the distributional section of a $`C^{k,\alpha'}` section of $`F`
+  whenever $`k + \alpha' + m \le j + \alpha`
+  ({forward (full := TauCeti.FiniteBundleAtlas.MemHolderSection.exists_memHolderSection_ofSection_eq_extendBundleDistributionCLM)}`MemHolderSection.exists_memHolderSection_ofSection_eq_extendBundleDistributionCLM`,
+  in the namespace {name}`TauCeti.FiniteBundleAtlas`). If $`P` is elliptic and $`P u` is the
+  distributional section of a $`C^{k,\alpha}` section of $`F`, then $`u` is the distributional
+  section of a $`C^{j,\alpha}` section of $`E`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_memHolderSection_ofSection_eq_of_extendBundleDistributionCLM_eq)}`exists_memHolderSection_ofSection_eq_of_extendBundleDistributionCLM_eq`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
+* On a compact manifold, the action of $`P` as a *bounded operator* from the Besov space
+  $`B^s_{p,q}` of a square chart partition $`A` of the dual-density bundle of $`E` to the Besov
+  space $`B^{s - m}_{p,q}` of one $`B` of $`F`
+  ({forward}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialCLM`), for every real $`s`
+  and $`m`; for $`p = q = \infty` this is the bounded operator
+  $`\mathcal{C}^s \to \mathcal{C}^{s - m}` between the Hölder–Zygmund spaces of distributional
+  sections. It restricts to the little Besov spaces $`b^s_{p,\infty} \to b^{s - m}_{p,\infty}`
+  ({forward}`TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialCLM`).
+* The *elliptic estimate* on these spaces: if $`P` is elliptic and $`r \le s`, then
+  $`\|u\|_{B^s_{p,q}} \le C (\|P u\|_{B^{s - m}_{p,q}} + \|u\|_{B^r_{p,q}})` for every
+  distributional section $`u` of $`E` in $`B^s_{p,q}`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_besovSectionPseudodifferentialCLM_add)}`exists_norm_le_mul_norm_besovSectionPseudodifferentialCLM_add`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## The argument
 
-These statements are known for the transpose `T ↦ T ∘ P`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acting on functionals on the bundle tests of
-`F`: `TauCeti.BundleTest.IsLocallyMemBesovAt.sectionPseudodifferentialDualCLM` and
-`TauCeti.IsSectionClassicalElliptic.isLocallyMemBesovAt_of_sectionPseudodifferentialDualCLM`. Every
-invariant notion of local regularity of `P u`, among them being `B^s_{p,q}` near a point, is the
-same notion for the transpose by a classical pseudodifferential operator `Q : Γ(F) → Γ(E)` of order
-`m`, elliptic when `P` is, of a functional with the regularity of `u`
-(`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`). The Hölder statements
-follow from the identification of `C^{k,α}` with `B^{k+α}_{∞,∞}`, locally
-(`TauCeti.BundleTest.isLocallyCkHolderAt_iff_isLocallyMemBesovAt`) and for sections of a compact
-manifold
-(`TauCeti.FiniteBundleAtlas.exists_memHolderSection_ofSection_eq_iff_forall_isLocallyMemBesovAt`).
+These statements are known for the transpose $`T \mapsto T \circ P`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acting on functionals on the bundle
+tests of $`F`: {name}`TauCeti.BundleTest.IsLocallyMemBesovAt.sectionPseudodifferentialDualCLM` and
+{name}`TauCeti.IsSectionClassicalElliptic.isLocallyMemBesovAt_of_sectionPseudodifferentialDualCLM`.
+Every invariant notion of local regularity of $`P u`, among them being $`B^s_{p,q}` near a point, is
+the same notion for the transpose by a classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(E)` of order $`m`, elliptic when $`P` is, of a functional with the
+regularity of $`u` ({name}`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`).
+The Hölder statements follow from the identification of $`C^{k,\alpha}` with
+$`B^{k+\alpha}_{\infty,\infty}`, locally
+({name}`TauCeti.BundleTest.isLocallyCkHolderAt_iff_isLocallyMemBesovAt`) and for sections of a
+compact manifold
+({name}`TauCeti.FiniteBundleAtlas.exists_memHolderSection_ofSection_eq_iff_forall_isLocallyMemBesovAt`).
 The global Besov spaces are local Besov regularity at every point
-(`TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`).
+({name}`TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`).
 
-The bounded operator comes from the closed graph theorem: the image of `u`, tested on a
-dual-density test `Φ` of `F`, is `u` tested on `Pᵗ Φ`, which depends continuously on `u`. For the
-elliptic estimate, take a parametrix `Q` of order `-m` with `R = Q ∘ P - 1` of order `-N`,
-`N ≥ s - r`. Then `u = Q (P u) - R u` on distributional sections, and `Q` and `R` are bounded
-`B^{s - m}_{p,q} → B^s_{p,q}` and `B^r_{p,q} → B^s_{p,q}`.
+The bounded operator comes from the closed graph theorem: the image of $`u`, tested on a
+dual-density test $`\Phi` of $`F`, is $`u` tested on $`P^t \Phi`, which depends continuously on
+$`u`. For the elliptic estimate, take a parametrix $`Q` of order $`-m` with $`R = Q \circ P - 1` of
+order $`-N`, $`N \ge s - r`. Then $`u = Q(P u) - R u` on distributional sections, and $`Q` and $`R`
+are bounded $`B^{s - m}_{p,q} \to B^s_{p,q}` and $`B^r_{p,q} \to B^s_{p,q}`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles and their action on
   distributional sections).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.32)–(3.34)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.32)–(3.34)
   (the Zygmund spaces, their Hölder identification and the mapping theorem).
 -/
 
@@ -119,11 +129,12 @@ namespace BundleTest
 
 variable {s : ℝ}
 
-/-- **Pseudodifferential operators lose their order on the Besov scale of distributional
-sections.** If a distributional section `u` of `E` is `B^s_{p,q}` near `x`, then its image `P u`
-under a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `B^{s - m}_{p,q}`
-near `x`, for all `1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is the order shift `𝒞^s → 𝒞^{s - m}` on the
-local Hölder–Zygmund spaces. -/
+/-- *Pseudodifferential operators lose their order on the Besov scale of distributional sections.*
+If a distributional section {lean}`u` of {lean}`E` is $`B^s_{p,q}` near {lean}`x`, then its image
+$`P u` under a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` is $`B^{s - m}_{p,q}` near {lean}`x`, for all $`1 \le p, q \le \infty`. For
+$`p = q = \infty` this is the order shift $`\mathcal{C}^s \to \mathcal{C}^{s - m}` on the local
+Hölder–Zygmund spaces. -/
 theorem IsLocallyMemBesovAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
@@ -138,11 +149,12 @@ theorem IsLocallyMemBesovAt.extendBundleDistributionCLM_sectionPseudodifferentia
       (isLocallyMemBesovAt_def.2 hT).sectionPseudodifferentialDualCLM hQ
 
 omit [Fact (1 ≤ q)] in
-/-- **Pseudodifferential operators lose their order on the little Besov scale of distributional
-sections.** If a distributional section `u` of `E` is `b^s_{p,∞}` near `x`, then its image `P u`
-under a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `b^{s - m}_{p,∞}`
-near `x`, for all `1 ≤ p ≤ ∞`. For `p = ∞` this is the order shift `c^s → c^{s - m}` on the local
-little Hölder–Zygmund spaces. -/
+/-- *Pseudodifferential operators lose their order on the little Besov scale of distributional
+sections.* If a distributional section {lean}`u` of {lean}`E` is $`b^s_{p,\infty}` near {lean}`x`,
+then its image $`P u` under a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+of order {lean}`m` is $`b^{s - m}_{p,\infty}` near {lean}`x`, for all $`1 \le p \le \infty`. For
+$`p = \infty` this is the order shift $`c^s \to c^{s - m}` on the local little Hölder–Zygmund
+spaces. -/
 theorem IsLocallyMemLittleBesovAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
@@ -157,10 +169,10 @@ theorem IsLocallyMemLittleBesovAt.extendBundleDistributionCLM_sectionPseudodiffe
       (isLocallyMemLittleBesovAt_def.2 hT).sectionPseudodifferentialDualCLM hQ
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **Pseudodifferential operators lose their order on the Hölder scale of distributional
-sections.** Let `P : Γ(E) → Γ(F)` be a classical pseudodifferential operator of integer order
-`m = j - k` and `0 < α < 1`. If a distributional section `u` of `E` is `C^{j,α}` near `x`, then
-`P u` is `C^{k,α}` near `x`. -/
+/-- *Pseudodifferential operators lose their order on the Hölder scale of distributional sections.*
+Let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of integer order
+$`m = j - k` and $`0 < \alpha < 1`. If a distributional section {lean}`u` of {lean}`E` is
+$`C^{j,\alpha}` near {lean}`x`, then $`P u` is $`C^{k,\alpha}` near {lean}`x`. -/
 theorem IsLocallyCkHolderAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {k j : ℕ} (hkj : (k : ℝ) + m = j)
     {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
@@ -181,11 +193,12 @@ open BundleTest
 
 variable {s : ℝ}
 
-/-- **Local Besov elliptic regularity of distributional sections.** On a σ-compact manifold of
-positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m`. If the image `P u` of a distributional section `u` of `E` is `B^{s - m}_{p,q}` near a
-point `x`, then `u` is `B^s_{p,q}` near `x`, for every real `s` and `1 ≤ p, q ≤ ∞`. For
-`p = q = ∞` this is elliptic regularity on the local Hölder–Zygmund spaces. -/
+/-- *Local Besov elliptic regularity of distributional sections.* On a σ-compact manifold of
+positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of order {lean}`m`. If the image $`P u` of a distributional section {lean}`u` of {lean}`E`
+is $`B^{s - m}_{p,q}` near a point {lean}`x`, then {lean}`u` is $`B^s_{p,q}` near {lean}`x`, for
+every real {lean}`s` and $`1 \le p, q \le \infty`. For $`p = q = \infty` this is elliptic regularity
+on the local Hölder–Zygmund spaces. -/
 theorem isLocallyMemBesovAt_of_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
@@ -200,10 +213,11 @@ theorem isLocallyMemBesovAt_of_extendBundleDistributionCLM
         (isLocallyMemBesovAt_def.2 hT))
     (isLocallyMemBesovAt_def.1 h)
 
-/-- **Elliptic operators lose exactly their order on the Besov scale of distributional
-sections.** On a σ-compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m`. A distributional section `u` of `E` is
-`B^s_{p,q}` near `x` exactly when `P u` is `B^{s - m}_{p,q}` near `x`. -/
+/-- *Elliptic operators lose exactly their order on the Besov scale of distributional sections.* On
+a σ-compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of order {lean}`m`. A distributional section {lean}`u` of
+{lean}`E` is $`B^s_{p,q}` near {lean}`x` exactly when $`P u` is $`B^{s - m}_{p,q}` near {lean}`x`.
+-/
 theorem isLocallyMemBesovAt_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M} :
@@ -214,11 +228,11 @@ theorem isLocallyMemBesovAt_extendBundleDistributionCLM_iff
     fun h ↦ h.extendBundleDistributionCLM_sectionPseudodifferentialCLM hP⟩
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **The local Schauder theorem for distributional sections.** On a σ-compact manifold of positive
-dimension, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of integer
-order `m = j - k`, properly supported like every operator of this class. For `0 < α < 1`, if the
-image `P u` of a distributional section `u` of `E` is `C^{k,α}` near `x`, then `u` is `C^{j,α}`
-near `x`. -/
+/-- *The local Schauder theorem for distributional sections.* On a σ-compact manifold of positive
+dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator
+of integer order $`m = j - k`, properly supported like every operator of this class. For
+$`0 < \alpha < 1`, if the image $`P u` of a distributional section {lean}`u` of {lean}`E` is
+$`C^{k,\alpha}` near {lean}`x`, then {lean}`u` is $`C^{j,\alpha}` near {lean}`x`. -/
 theorem isLocallyCkHolderAt_of_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {k j : ℕ} (hkj : (k : ℝ) + m = j) {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
@@ -232,11 +246,11 @@ theorem isLocallyCkHolderAt_of_extendBundleDistributionCLM
   rwa [show (j + α : ℝ) - m = k + α by linarith]
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **Elliptic operators lose exactly their order on the Hölder scale of distributional
-sections.** On a σ-compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of integer order `m = j - k` and `0 < α < 1`. A
-distributional section `u` of `E` is `C^{j,α}` near `x` exactly when `P u` is `C^{k,α}` near
-`x`. -/
+/-- *Elliptic operators lose exactly their order on the Hölder scale of distributional sections.* On
+a σ-compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of integer order $`m = j - k` and $`0 < \alpha < 1`. A
+distributional section {lean}`u` of {lean}`E` is $`C^{j,\alpha}` near {lean}`x` exactly when $`P u`
+is $`C^{k,\alpha}` near {lean}`x`. -/
 theorem isLocallyCkHolderAt_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {k j : ℕ} (hkj : (k : ℝ) + m = j) {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
@@ -263,12 +277,13 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
   {s : ℝ}
 
 variable {A} in
-/-- **Besov mapping of pseudodifferential operators on distributional sections.** Let `A` and `B`
-be square chart partitions of the dual-density bundles of `E` and `F`, which exist on every compact
-manifold. If a distributional section `u` of `E` is `B^s_{p,q}` with respect to `A`, then its image
-`P u` under a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is
-`B^{s - m}_{p,q}` with respect to `B`, for all `1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is the order
-shift `𝒞^s → 𝒞^{s - m}` on the Hölder–Zygmund spaces of distributional sections. -/
+/-- *Besov mapping of pseudodifferential operators on distributional sections.* Let {lean}`A` and
+{lean}`B` be square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`, which
+exist on every compact manifold. If a distributional section {lean}`u` of {lean}`E` is $`B^s_{p,q}`
+with respect to {lean}`A`, then its image $`P u` under a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is $`B^{s - m}_{p,q}` with respect to {lean}`B`,
+for all $`1 \le p, q \le \infty`. For $`p = q = \infty` this is the order shift
+$`\mathcal{C}^s \to \mathcal{C}^{s - m}` on the Hölder–Zygmund spaces of distributional sections. -/
 theorem MemBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} (hu : A.MemBesov φ s p q u) :
@@ -277,11 +292,12 @@ theorem MemBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     ((A.memBesov_iff_forall_isLocallyMemBesovAt φ).1 hu
       x).extendBundleDistributionCLM_sectionPseudodifferentialCLM hP
 
-/-- **Besov elliptic regularity of distributional sections.** Let `A` and `B` be square chart
-partitions of the dual-density bundles of `E` and `F`, and let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m`. The image `P u` of a distributional section `u`
-of `E` is `B^{s - m}_{p,q}` with respect to `B` exactly when `u` is `B^s_{p,q}` with respect to
-`A`, for every real `s` and `1 ≤ p, q ≤ ∞`. -/
+/-- *Besov elliptic regularity of distributional sections.* Let {lean}`A` and {lean}`B` be square
+chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. The image $`P u` of a distributional section {lean}`u` of {lean}`E` is $`B^{s - m}_{p,q}`
+with respect to {lean}`B` exactly when {lean}`u` is $`B^s_{p,q}` with respect to {lean}`A`, for
+every real {lean}`s` and $`1 \le p, q \le \infty`. -/
 theorem memBesov_extendBundleDistributionCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} :
@@ -292,12 +308,13 @@ theorem memBesov_extendBundleDistributionCLM_iff
 
 omit [Fact (1 ≤ q)] in
 variable {A} in
-/-- **Little Besov mapping of pseudodifferential operators on distributional sections.** Let `A`
-and `B` be square chart partitions of the dual-density bundles of `E` and `F`. If a distributional
-section `u` of `E` is `b^s_{p,∞}` with respect to `A`, then its image `P u` under a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `b^{s - m}_{p,∞}` with respect to
-`B`, for all `1 ≤ p ≤ ∞`. For `p = ∞` this is the order shift `c^s → c^{s - m}` on the little
-Hölder–Zygmund spaces of distributional sections. -/
+/-- *Little Besov mapping of pseudodifferential operators on distributional sections.* Let {lean}`A`
+and {lean}`B` be square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`. If
+a distributional section {lean}`u` of {lean}`E` is $`b^s_{p,\infty}` with respect to {lean}`A`, then
+its image $`P u` under a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of
+order {lean}`m` is $`b^{s - m}_{p,\infty}` with respect to {lean}`B`, for all $`1 \le p \le \infty`.
+For $`p = \infty` this is the order shift $`c^s \to c^{s - m}` on the little Hölder–Zygmund spaces
+of distributional sections. -/
 theorem MemLittleBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} (hu : A.MemLittleBesov φ s p u) :
@@ -307,8 +324,8 @@ theorem MemLittleBesov.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     ((A.memLittleBesov_iff_forall_isLocallyMemLittleBesovAt φ).1 hu
       x).extendBundleDistributionCLM_sectionPseudodifferentialCLM hP
 
-/-- The image under `P` of an element of the Besov space `B^s_{p,q}` of `A`, as an element of the
-Besov space `B^{s - m}_{p,q}` of `B`, as a linear map. -/
+/-- The image under {lean}`P` of an element of the Besov space $`B^s_{p,q}` of {lean}`A`, as an
+element of the Besov space $`B^{s - m}_{p,q}` of {lean}`B`, as a linear map. -/
 private def besovSectionPseudodifferentialLinearMap (φ : ContDiffBump (0 : CoordinateSpace n))
     (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -327,14 +344,15 @@ private theorem besovToDistribution_besovSectionPseudodifferentialLinearMap
         (A.besovToDistribution φ s p q u) := by
   simp [besovSectionPseudodifferentialLinearMap]
 
-/-- **Pseudodifferential operators between Besov spaces of distributional sections.** For square
-chart partitions `A` and `B` of the dual-density bundles of `E` and `F` and a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the action of `P` on distributional
-sections is a bounded operator from the Besov space `B^s_{p,q}` of `A` to the Besov space
-`B^{s - m}_{p,q}` of `B`, for every real `s` and `1 ≤ p, q ≤ ∞`
-(`TauCeti.SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialCLM`). For
-`p = q = ∞` this is the bounded operator `𝒞^s → 𝒞^{s - m}` between the Hölder–Zygmund spaces of
-distributional sections. -/
+/-- *Pseudodifferential operators between Besov spaces of distributional sections.* For square chart
+partitions {lean}`A` and {lean}`B` of the dual-density bundles of {lean}`E` and {lean}`F` and a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, the action
+of {lean}`P` on distributional sections is a bounded operator from the Besov space $`B^s_{p,q}` of
+{lean}`A` to the Besov space $`B^{s - m}_{p,q}` of {lean}`B`, for every real {lean}`s` and
+$`1 \le p, q \le \infty`
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialCLM`). For
+$`p = q = \infty` this is the bounded operator $`\mathcal{C}^s \to \mathcal{C}^{s - m}` between the
+Hölder–Zygmund spaces of distributional sections. -/
 def besovSectionPseudodifferentialCLM (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ)
     (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -350,8 +368,8 @@ def besovSectionPseudodifferentialCLM (φ : ContDiffBump (0 : CoordinateSpace n)
         ext Φ
         simp [besovToDistribution_besovSectionPseudodifferentialLinearMap]⟩
 
-/-- The element of `B^{s - m}_{p,q}` of `B` obtained from `u` represents the image under `P` of the
-distributional section represented by `u`. -/
+/-- The element of $`B^{s - m}_{p,q}` of {lean}`B` obtained from {lean}`u` represents the image
+under {lean}`P` of the distributional section represented by {lean}`u`. -/
 @[simp]
 theorem besovToDistribution_besovSectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (u : A.besovSpace φ s p q) :
@@ -360,8 +378,8 @@ theorem besovToDistribution_besovSectionPseudodifferentialCLM
         (A.besovToDistribution φ s p q u) :=
   besovToDistribution_besovSectionPseudodifferentialLinearMap A B hP u
 
-/-- The bounded operator sends the element of the Besov space of `A` representing `u` to the
-element of the Besov space of `B` representing `P u`. -/
+/-- The bounded operator sends the element of the Besov space of {lean}`A` representing {lean}`u` to
+the element of the Besov space of {lean}`B` representing $`P u`. -/
 @[simp]
 theorem besovSectionPseudodifferentialCLM_ofMemBesov
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -370,14 +388,15 @@ theorem besovSectionPseudodifferentialCLM_ofMemBesov
       B.ofMemBesov φ (hu.extendBundleDistributionCLM_sectionPseudodifferentialCLM B hP) :=
   B.besovToDistribution_injective φ (by simp)
 
-/-- **Pseudodifferential operators between little Besov spaces of distributional sections.** For
-square chart partitions `A` and `B` of the dual-density bundles of `E` and `F` and a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the bounded operator
-`B^s_{p,∞}(A) → B^{s - m}_{p,∞}(B)`
-(`TauCeti.SquareChartPartition.besovSectionPseudodifferentialCLM`) maps the little Besov space
-`b^s_{p,∞}` of `A` into the little Besov space `b^{s - m}_{p,∞}` of `B`, for every real `s` and
-`1 ≤ p ≤ ∞`; this is its restriction. For `p = ∞` it is the bounded operator `c^s → c^{s - m}`
-between the little Hölder–Zygmund spaces of distributional sections. -/
+/-- *Pseudodifferential operators between little Besov spaces of distributional sections.* For
+square chart partitions {lean}`A` and {lean}`B` of the dual-density bundles of {lean}`E` and
+{lean}`F` and a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m`, the bounded operator $`B^s_{p,\infty}(A) \to B^{s - m}_{p,\infty}(B)`
+({name}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialCLM`) maps the little Besov space
+$`b^s_{p,\infty}` of {lean}`A` into the little Besov space $`b^{s - m}_{p,\infty}` of {lean}`B`, for
+every real {lean}`s` and $`1 \le p \le \infty`; this is its restriction. For $`p = \infty` it is the
+bounded operator $`c^s \to c^{s - m}` between the little Hölder–Zygmund spaces of distributional
+sections. -/
 def littleBesovSectionPseudodifferentialCLM (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     A.littleBesovSpace φ s p →L[ℝ] B.littleBesovSpace φ (s - m) p :=
@@ -390,8 +409,8 @@ def littleBesovSectionPseudodifferentialCLM (φ : ContDiffBump (0 : CoordinateSp
         u.property).extendBundleDistributionCLM_sectionPseudodifferentialCLM B hP
 
 omit [Fact (1 ≤ q)] in
-/-- On the little Besov space, the bounded operator of `P` is that on the Besov space
-`B^s_{p,∞}`. -/
+/-- On the little Besov space, the bounded operator of {lean}`P` is that on the Besov space
+$`B^s_{p,\infty}`. -/
 @[simp]
 theorem coe_littleBesovSectionPseudodifferentialCLM_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (u : A.littleBesovSpace φ s p) :
@@ -400,8 +419,8 @@ theorem coe_littleBesovSectionPseudodifferentialCLM_apply
   (rfl)
 
 omit [Fact (1 ≤ q)] in
-/-- The bounded operator sends the element of the little Besov space of `A` representing `u` to
-the element of the little Besov space of `B` representing `P u`. -/
+/-- The bounded operator sends the element of the little Besov space of {lean}`A` representing
+{lean}`u` to the element of the little Besov space of {lean}`B` representing $`P u`. -/
 @[simp]
 theorem littleBesovSectionPseudodifferentialCLM_ofMemLittleBesov
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -425,16 +444,16 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
     (fun x ↦ F x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
   {s : ℝ}
 
-/-- **The elliptic estimate on the Besov spaces of distributional sections.** Let `A` and `B` be
-square chart partitions of the dual-density bundles of `E` and `F`, and let `P : Γ(E) → Γ(F)` be
-an elliptic classical pseudodifferential operator of order `m`. For `r ≤ s` there is a constant
-`C` such that every distributional section `u` of `E` in the Besov space `B^s_{p,q}` of `A`
-satisfies
+/-- *The elliptic estimate on the Besov spaces of distributional sections.* Let {lean}`A` and
+{lean}`B` be square chart partitions of the dual-density bundles of {lean}`E` and {lean}`F`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. For $`r \le s` there is a constant $`C` such that every distributional section $`u` of
+{lean}`E` in the Besov space $`B^s_{p,q}` of {lean}`A` satisfies
 
-`‖u‖_{B^s_{p,q}} ≤ C (‖P u‖_{B^{s - m}_{p,q}} + ‖u‖_{B^r_{p,q}})`,
+$`\|u\|_{B^s_{p,q}} \le C (\|P u\|_{B^{s - m}_{p,q}} + \|u\|_{B^r_{p,q}})`,
 
-for all `1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is the global Schauder estimate for distributional
-sections in the Hölder–Zygmund norms. -/
+for all $`1 \le p, q \le \infty`. For $`p = q = \infty` this is the global Schauder estimate for
+distributional sections in the Hölder–Zygmund norms. -/
 theorem exists_norm_le_mul_norm_besovSectionPseudodifferentialCLM_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     {r : ℝ} (hrs : r ≤ s) :
@@ -485,12 +504,14 @@ variable {A : FiniteBundleAtlas (CoordinateSpace n) M V E}
 namespace FiniteBundleAtlas
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **Pseudodifferential operators on Hölder sections.** Let `A` and `A'` be finite bundle atlases
-of `E` and `F`, so that `M` is compact, and let `P : Γ(E) → Γ(F)` be a classical pseudodifferential
-operator of order `m`. For exponents `0 < α, α' < 1` and natural numbers `j`, `k` with
-`k + α' + m ≤ j + α`, the image under `P` of the distributional section of a `C^{j,α}` section `w`
-of `E` is the distributional section of a `C^{k,α'}` section of `F`. Here `w` need not be smooth,
-and `C^{j,α}` regularity is read in the charts of `A`. -/
+/-- *Pseudodifferential operators on Hölder sections.* Let {lean}`A` and {lean}`A'` be finite bundle
+atlases of {lean}`E` and {lean}`F`, so that {lean}`M` is compact, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order {lean}`m`. For
+exponents $`0 < \alpha, \alpha' < 1` and natural numbers {lean}`j`, {lean}`k` with
+$`k + \alpha' + m \le j + \alpha`, the image under {lean}`P` of the distributional section of a
+$`C^{j,\alpha}` section {lean}`w` of {lean}`E` is the distributional section of a $`C^{k,\alpha'}`
+section of {lean}`F`. Here {lean}`w` need not be smooth, and $`C^{j,\alpha}` regularity is read in
+the charts of {lean}`A`. -/
 theorem MemHolderSection.exists_memHolderSection_ofSection_eq_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {α' : ℝ≥0}
     (hm : (k : ℝ) + α' + m ≤ j + α) (hα0 : 0 < α) (hα1 : α < 1) (hα0' : 0 < α') (hα1' : α' < 1)
@@ -512,11 +533,12 @@ end FiniteBundleAtlas
 namespace IsSectionClassicalElliptic
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ q)] in
-/-- **The Schauder theorem for distributional sections on compact manifolds.** Let `A` and `A'` be
-finite bundle atlases of `E` and `F`, so that `M` is compact, and let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of integer order `m = j - k`. For `0 < α < 1`, if the
-image `P u` of a distributional section `u` of `E` is the distributional section of a `C^{k,α}`
-section `f` of `F`, then `u` is the distributional section of a `C^{j,α}` section of `E`. -/
+/-- *The Schauder theorem for distributional sections on compact manifolds.* Let {lean}`A` and
+{lean}`A'` be finite bundle atlases of {lean}`E` and {lean}`F`, so that {lean}`M` is compact, and
+let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of integer
+order $`m = j - k`. For $`0 < \alpha < 1`, if the image $`P u` of a distributional section {lean}`u`
+of {lean}`E` is the distributional section of a $`C^{k,\alpha}` section {lean}`f` of {lean}`F`, then
+{lean}`u` is the distributional section of a $`C^{j,\alpha}` section of {lean}`E`. -/
 theorem exists_memHolderSection_ofSection_eq_of_extendBundleDistributionCLM_eq
     (A : FiniteBundleAtlas (CoordinateSpace n) M V E)
     {A' : FiniteBundleAtlas (CoordinateSpace n) M W F}

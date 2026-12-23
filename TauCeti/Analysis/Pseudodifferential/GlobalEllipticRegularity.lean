@@ -10,56 +10,67 @@ public import TauCeti.Analysis.Pseudodifferential.UniformSobolev
 import TauCeti.Analysis.Pseudodifferential.BesselPotentialSpace
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic estimates and regularity on all of `ℝⁿ` for uniform symbols
+# Elliptic estimates and regularity on all of $`\mathbb{R}^n` for uniform symbols
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with values in `V →L[ℂ] W`, for complex Hilbert spaces
-`V` and `W`, whose estimates hold uniformly in the position (`TauCeti.Symbol.IsUniform`) and which
-is uniformly elliptic above some radius: `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` for `‖ξ‖ ≥ R`, with `C` and `R`
-independent of `x` (`TauCeti.Symbol.IsUniformlyEllipticAbove`). Its quantization `Op(a)` extends to
-bounded operators `T : H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)` for every real `s`
-(`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM`). This file proves the elliptic estimate
-and elliptic regularity for these operators on the whole space, with no cutoff:
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`, for complex Hilbert spaces $`V` and $`W`, whose
+estimates hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`) and which is uniformly
+elliptic above some radius: $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` for $`\|\xi\| \ge R`,
+with $`C` and $`R` independent of $`x` ({name}`TauCeti.Symbol.IsUniformlyEllipticAbove`). Its
+quantization $`\operatorname{Op}(a)` extends to bounded operators
+$`T : H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)` for every real $`s`
+({name}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM`). This file proves the elliptic
+estimate and elliptic regularity for these operators on the whole space, with no cutoff:
 
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_norm_le`: **the global elliptic estimate.** For
-  all real `r ≤ s` there is a constant `C` with
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_norm_le`: *the global elliptic estimate.*
+  For all real $`r \le s` there is a constant $`C` with
 
-  `‖u‖_{H^s} ≤ C (‖T u‖_{H^{s - m}} + ‖u‖_{H^r})` for all `u ∈ H^s(ℝⁿ; V)`.
+  $`\|u\|_{H^s} \le C (\|T u\|_{H^{s - m}} + \|u\|_{H^r})` for all $`u \in H^s(\mathbb{R}^n; V)`.
 
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev`: **global elliptic
-  regularity.** If `u ∈ H^t` and `T u ∈ H^{s - m}`, then `u ∈ H^s`, for all real `s` and `t`.
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_contDiff_of_forall_memSobolev`:
-  **hypoellipticity.** If `u ∈ H^t` and `T u` lies in every `H^σ`, for instance if `T u = 0`, then
-  `u` is a smooth function.
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev`: *global
+  elliptic regularity.* If $`u \in H^t` and $`T u \in H^{s - m}`, then $`u \in H^s`, for all real
+  $`s` and $`t`.
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_contDiff_of_forall_memSobolev`:
+  *hypoellipticity.* If $`u \in H^t` and $`T u` lies in every $`H^{\sigma}`, for instance if
+  $`T u = 0`, then $`u` is a smooth function.
 
-The interior versions `TauCeti.Symbol.IsEllipticAbove.exists_norm_smulLeftCLM_le` and
-`TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM` only need ellipticity above a radius on a
-compact set of positions, and conclude for `φ u` with a compactly supported cutoff `φ`, with
-constants depending on `φ`. The lower-order term `‖u‖_{H^r}` cannot be dropped, since a uniformly
-elliptic operator may have a kernel: for a smooth compactly supported `ψ` equal to `1` near `0`,
-the symbol `1 - ψ(ξ)` is uniformly elliptic of order `0`, and its quantization, a Fourier
-multiplier, vanishes on the nonzero Schwartz functions whose Fourier transforms are supported in a
-small enough ball around `0`.
+The interior versions
+{name (scope := "TauCeti.Analysis.Pseudodifferential.InteriorEstimate")}`TauCeti.Symbol.IsEllipticAbove.exists_norm_smulLeftCLM_le`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.EllipticRegularity.Basic")}`TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM`
+only need ellipticity above a radius on a compact set of positions, and conclude for $`\varphi u`
+with a compactly supported cutoff $`\varphi`, with constants depending on $`\varphi`. The
+lower-order term $`\|u\|_{H^r}` cannot be dropped, since a uniformly elliptic operator may have a
+kernel: for a smooth compactly supported $`\psi` equal to $`1` near $`0`, the symbol
+$`1 - \psi(\xi)` is uniformly elliptic of order $`0`, and its quantization, a Fourier multiplier,
+vanishes on the nonzero Schwartz functions whose Fourier transforms are supported in a small enough
+ball around $`0`.
 
 ## Proof outline
 
 The uniform parametrix
-(`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`) is a uniform
-symbol `b` of order `-m` with `Op(b) Op(a) = 1 + Op(r)` on Schwartz space, for a uniformly
-smoothing symbol `r`. Both `Op(b) : H^{s - m} → H^s` and `Op(r) : H^r → H^s` are bounded, for all
-real `r` and `s` (`TauCeti.Symbol.IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM`),
-and by density of the Schwartz functions the identity `u = Op(b) (T u) - Op(r) u` holds on every
-`H^t`, as an identity of tempered distributions. For `u ∈ H^s` this gives the estimate. For
-`u ∈ H^t` with `T u ∈ H^{s - m}`, the first term lies in `H^s` and so does the second, because `r`
-is smoothing; Sobolev realizations of `Op(b)` at different orders agree as maps of tempered
-distributions (`SchwartzMap.toDistr_apply_congr_of_comp_eq`).
+({name}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`) is a
+uniform symbol $`b` of order $`-m` with
+$`\operatorname{Op}(b) \operatorname{Op}(a) = 1 + \operatorname{Op}(r)` on Schwartz space, for a
+uniformly smoothing symbol $`r`. Both $`\operatorname{Op}(b) : H^{s - m} \to H^s` and
+$`\operatorname{Op}(r) : H^r \to H^s` are bounded, for all real $`r` and $`s`
+({name}`TauCeti.Symbol.IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM`), and by density
+of the Schwartz functions the identity $`u = \operatorname{Op}(b)(T u) - \operatorname{Op}(r) u`
+holds on every $`H^t`, as an identity of tempered distributions. For $`u \in H^s` this gives the
+estimate. For $`u \in H^t` with $`T u \in H^{s - m}`, the first term lies in $`H^s` and so does the
+second, because $`r` is smoothing; Sobolev realizations of $`\operatorname{Op}(b)` at different
+orders agree as maps of tempered distributions ({name}`SchwartzMap.toDistr_apply_congr_of_comp_eq`).
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (4.6)–(4.11).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -77,14 +88,14 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 
 /-! ### The global elliptic estimate -/
 
-/-- **The global elliptic estimate.** Let `a` be a symbol of order `m` whose estimates hold
-uniformly in the position and which is uniformly elliptic above some radius, and let
-`T : H^s → H^{s - m}` be the bounded operator extending `Op(a)` from Schwartz functions. For every
-real `r ≤ s` there is a constant `C` with
+/-- *The global elliptic estimate.* Let {lean}`a` be a symbol of order {lean}`m` whose estimates
+hold uniformly in the position and which is uniformly elliptic above some radius, and let
+$`T : H^s \to H^{s - m}` be the bounded operator extending $`\operatorname{Op}(a)` from Schwartz
+functions. For every real $`r \le s` there is a constant $`C` with
 
-`‖u‖_{H^s} ≤ C (‖T u‖_{H^{s - m}} + ‖u‖_{H^r})`
+$`\|u\|_{H^s} \le C (\|T u\|_{H^{s - m}} + \|u\|_{H^r})`
 
-for all `u ∈ H^s(ℝⁿ; V)`. No cutoff in the position is needed. -/
+for all $`u \in H^s(\mathbb{R}^n; V)`. No cutoff in the position is needed. -/
 theorem IsUniformlyEllipticAbove.exists_norm_le (ha : a.IsUniformlyEllipticAbove R)
     (hau : a.IsUniform) {r s : ℝ} (hrs : r ≤ s)
     {T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{s - m}(CoordinateSpace n, W)}
@@ -119,10 +130,11 @@ theorem IsUniformlyEllipticAbove.exists_norm_le (ha : a.IsUniformlyEllipticAbove
 
 /-! ### Global elliptic regularity -/
 
-/-- **Global elliptic regularity.** Let `a` be a symbol of order `m` whose estimates hold uniformly
-in the position and which is uniformly elliptic above some radius, and let
-`T : H^t → H^{t - m}` be the bounded operator extending `Op(a)` from Schwartz functions. If
-`u ∈ H^t(ℝⁿ; V)` and `T u ∈ H^{s - m}`, then `u ∈ H^s`, for all real `s` and `t`. -/
+/-- *Global elliptic regularity.* Let {lean}`a` be a symbol of order {lean}`m` whose estimates hold
+uniformly in the position and which is uniformly elliptic above some radius, and let
+$`T : H^t \to H^{t - m}` be the bounded operator extending $`\operatorname{Op}(a)` from Schwartz
+functions. If $`u \in H^t(\mathbb{R}^n; V)` and $`T u \in H^{s - m}`, then $`u \in H^s`, for all
+real {lean}`s` and {lean}`t`. -/
 theorem IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) {s t : ℝ}
     {T : H^{t}(CoordinateSpace n, V) →L[ℂ] H^{t - m}(CoordinateSpace n, W)}
@@ -149,11 +161,12 @@ theorem IsUniformlyEllipticAbove.memSobolev_toDistr_of_memSobolev
   exact (BesselPotentialSpace.memSobolev_toDistr_of_eq _ (by ring)).sub
     (BesselPotentialSpace.memSobolev_toDistr _)
 
-/-- **Hypoellipticity of uniformly elliptic operators.** Let `a` be a symbol of order `m` whose
-estimates hold uniformly in the position and which is uniformly elliptic above some radius, and
-let `T : H^t → H^{t - m}` be the bounded operator extending `Op(a)` from Schwartz functions. If
-`u ∈ H^t(ℝⁿ; V)` and `T u` lies in every `H^σ`, for instance if `T u = 0`, then `u` is a smooth
-function `g`: it pairs with every Schwartz function `ψ` as `∫ ψ • g`. -/
+/-- *Hypoellipticity of uniformly elliptic operators.* Let {lean}`a` be a symbol of order {lean}`m`
+whose estimates hold uniformly in the position and which is uniformly elliptic above some radius,
+and let $`T : H^t \to H^{t - m}` be the bounded operator extending $`\operatorname{Op}(a)` from
+Schwartz functions. If $`u \in H^t(\mathbb{R}^n; V)` and {lean}`T u` lies in every $`H^{\sigma}`,
+for instance if {lean}`T u = 0`, then {lean}`u` is a smooth function $`g`: it pairs with every
+Schwartz function $`\psi` as $`\int \psi \bullet g`. -/
 theorem IsUniformlyEllipticAbove.exists_contDiff_of_forall_memSobolev
     (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) {t : ℝ}
     {T : H^{t}(CoordinateSpace n, V) →L[ℂ] H^{t - m}(CoordinateSpace n, W)}

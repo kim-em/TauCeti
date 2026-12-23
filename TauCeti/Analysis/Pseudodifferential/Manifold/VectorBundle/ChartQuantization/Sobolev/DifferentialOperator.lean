@@ -10,33 +10,42 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQua
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev.Complexification
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Complexification
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A differential operator after a chart quantization on a vector bundle
 
-Let `V` be a real vector bundle over a manifold `M` modelled on `ℝⁿ`, `b` a basis of its model
-fibre, and `P : Γ(V) → Γ(V)` a real differential operator of order at most `m`, acting on the
-sections of the complexification `ℂ ⊗ V` by complexification. Let `e` be a chart, `t` a frame of
-`V` over its source, `ψ`, `θ` cutoffs in the chart with `θ = 1` on the support of `ψ`, and `p'` the
-symbol of a differential operator on `ℝⁿ` with values in the matrices on `ℂ^ι` that agrees near
-the support of `ψ` with the matrix of compressions of `P` in the frame along `b`. For a matrix
-symbol `c` vanishing outside the support of `ψ`, the function `Op(c) f` is supported there, so
-applying `P` to its pullback to the sections of `ℂ ⊗ V` is exactly the pullback of `Op(p' # c) f`,
-with the composition symbol `p' # c` (`TauCeti.Symbol.sharp`) and no remainder, since
-`Op(p' # c) = Op(p') Op(c)` and `P` is local. By density of the smooth sections the same holds on
-the Sobolev scale of `ℂ ⊗ V`. This is the bundle form of
-`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization` for
-functions; it lets the symbols of `P` act on chart quantizations, as in the passage from one
+Let $`V` be a real vector bundle over a manifold $`M` modelled on $`\mathbb{R}^n`, $`b` a basis of
+its model fibre, and $`P : \Gamma(V) \to \Gamma(V)` a real differential operator of order at most
+$`m`, acting on the sections of the complexification $`\mathbb{C} \otimes V` by complexification.
+Let $`e` be a chart, $`t` a frame of $`V` over its source, $`\psi`, $`\theta` cutoffs in the chart
+with $`\theta = 1` on the support of $`\psi`, and $`p'` the symbol of a differential operator on
+$`\mathbb{R}^n` with values in the matrices on $`\mathbb{C}^{\iota}` that agrees near the support of
+$`\psi` with the matrix of compressions of $`P` in the frame along $`b`. For a matrix symbol $`c`
+vanishing outside the support of $`\psi`, the function $`\operatorname{Op}(c) f` is supported there,
+so applying $`P` to its pullback to the sections of $`\mathbb{C} \otimes V` is exactly the pullback
+of $`\operatorname{Op}(p' \# c) f`, with the composition symbol $`p' \# c`
+({name}`TauCeti.Symbol.sharp`) and no remainder, since
+$`\operatorname{Op}(p' \# c) = \operatorname{Op}(p') \operatorname{Op}(c)` and $`P` is local. By
+density of the smooth sections the same holds on the Sobolev scale of $`\mathbb{C} \otimes V`. This
+is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.DifferentialOperator")}`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_comp_chartSobolevQuantization`
+for functions; it lets the symbols of $`P` act on chart quantizations, as in the passage from one
 negative power of an operator of Laplace type to the next. Its first step pulls the local identity
-`Op(p) w = Op(p' # c) f` in a chart back to `M`
-(`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`).
+$`\operatorname{Op}(p) w = \operatorname{Op}(p' \# c) f` in a chart back to $`M`
+({name}`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`).
 
 ## Main results
 
-* `TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_quantizeSchwartzValue_eq_sharp`: in one
-  chart, `P` applied to the pullback of `Op(c) f` is the pullback of `Op(p' # c) f`.
-* `TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`: on the Sobolev scale
-  of `ℂ ⊗ V`, `P ∘ ∑ᵢ θᵢ Op(cᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # cᵢ) φᵢ`, up to inclusions of Sobolev spaces.
+* {forward}`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_quantizeSchwartzValue_eq_sharp`:
+  in one chart, $`P` applied to the pullback of $`\operatorname{Op}(c) f` is the pullback of
+  $`\operatorname{Op}(p' \# c) f`.
+* {forward}`TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`: on the
+  Sobolev scale of $`\mathbb{C} \otimes V`,
+  $`P \circ \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c_i) \varphi_i`,
+  up to inclusions of Sobolev spaces.
 -/
 
 public section
@@ -66,17 +75,19 @@ local notation "Φ" =>
     b.complexification.equivFunL.symm b.complexification.equivFunL.symm :
     ((ι → ℂ) →L[ℂ] (ι → ℂ)) →L[ℂ] (Complexification F →L[ℂ] Complexification F))
 
-/-! ### `P` after a chart quantization -/
+/-! ### $`P` after a chart quantization -/
 
-/-- **`P` after a chart quantization, in one chart.** Let `e` be a chart, `t` a trivialization of
-`V` over its source, `b` a basis of the model fibre, `ψ`, `θ` cutoffs in the chart target with
-`θ = 1` on the support of `ψ`, and `p'` the classical symbol of a differential operator of order at
-most `m` on `ℝⁿ` with values in the matrices on `ℂ^ι` whose symbol equals, near the support of `ψ`,
-that of the matrix of compressions of `P` by `θ` in the frame `t` along `b`. For a matrix symbol `c`
-vanishing at the positions outside the support of `ψ` and a Schwartz function `f` with values in
-`ℂ^ι`, the pullback `g` through `θ` of `Op(c) f` to the sections of `ℂ ⊗ V` satisfies
-`P g = (the pullback through θ of Op(p' # c) f)`, with the composition symbol `p' # c` and no
-remainder. -/
+/-- *{lean}`P` after a chart quantization, in one chart.* Let {lean}`e` be a chart, {lean}`t` a
+trivialization of {lean}`V` over its source, {lean}`b` a basis of the model fibre, {lean}`ψ`,
+{lean}`θ` cutoffs in the chart target with $`\theta = 1` on the support of {lean}`ψ`, and $`p'` the
+classical symbol of a differential operator of order at most {lean}`m` on $`\mathbb{R}^n` with
+values in the matrices on $`\mathbb{C}^{\iota}` whose symbol equals, near the support of {lean}`ψ`,
+that of the matrix of compressions of {lean}`P` by {lean}`θ` in the frame {lean}`t` along {lean}`b`.
+For a matrix symbol {lean}`c` vanishing at the positions outside the support of {lean}`ψ` and a
+Schwartz function {lean}`f` with values in $`\mathbb{C}^{\iota}`, the pullback $`g` through
+{lean}`θ` of $`\operatorname{Op}(c) f` to the sections of $`\mathbb{C} \otimes V` satisfies $`P g`
+equals the pullback through $`\theta` of $`\operatorname{Op}(p' \# c) f`, with the composition
+symbol $`p' \# c` and no remainder. -/
 theorem complexifyLinearMap_sectionComplexCutoffPullback_quantizeSchwartzValue_eq_sharp
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -146,18 +157,23 @@ variable {κ γ : Type*} [Fintype κ] [Fintype γ]
   {v' : ∀ i α, Fin (k' i α) → CoordinateSpace n}
   {b' : γ → κ' → CoordinateSpace n → (ι → ℂ) →L[ℂ] (ι → ℂ)}
 
-/-- **`P` after a chart quantization, on the Sobolev scale of `ℂ ⊗ V`.** Read the Sobolev spaces
-`H^r(M; ℂ ⊗ V)` through chart and frame data whose cutoffs add up to `1`, with the complexified
-basis `b_ℂ`. Let `eᵢ` be charts over whose sources `V` has frames `tᵢ`, `φᵢ`, `ψᵢ`, `θᵢ` cutoffs
-with `θᵢ = 1` on the support of `ψᵢ`, `ρᵢ` supported in the base set of `tᵢ` and equal to `1` on
-`eᵢ⁻¹(supp θᵢ)` and `eᵢ⁻¹(supp φᵢ)`, and `p'ᵢ` as in
-`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_quantizeSchwartzValue_eq_sharp` in each
-chart. For matrix symbols `cᵢ` of order `a` vanishing outside the supports of the `ψᵢ`, the
-extension `H^s(M; ℂ ⊗ V) → H^q(M; ℂ ⊗ V)` of `P`, composed with the chart quantization
-`H^r(M; ℂ ⊗ V) → H^{r - a}(M; ℂ ⊗ V)` of the `cᵢ` through the `θᵢ`, the `φᵢ` and the complexified
-frames, is the chart quantization `H^r(M; ℂ ⊗ V) → H^{r - (m + a)}(M; ℂ ⊗ V)` of the compositions
-`p'ᵢ # cᵢ`, up to the inclusions of Sobolev spaces:
-`P ∘ ∑ᵢ θᵢ Op(cᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # cᵢ) φᵢ`. -/
+/-- *{lean}`P` after a chart quantization, on the Sobolev scale of $`\mathbb{C} \otimes V`.* Read
+the Sobolev spaces $`H^r(M; \mathbb{C} \otimes V)` through chart and frame data whose cutoffs add up
+to $`1`, with the complexified basis $`b_{\mathbb{C}}`. Let $`e_i` be charts over whose sources
+{lean}`V` has frames $`t_i`, $`\varphi_i`, $`\psi_i`, $`\theta_i` cutoffs with $`\theta_i = 1` on
+the support of $`\psi_i`, $`\rho_i` supported in the base set of $`t_i` and equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\theta_i))` and $`e_i^{-1}(\operatorname{supp}(\varphi_i))`, and
+$`p'_i` as in
+{name}`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_quantizeSchwartzValue_eq_sharp` in
+each chart. For matrix symbols $`c_i` of order {lean}`a` vanishing outside the supports of the
+$`\psi_i`, the extension $`H^s(M; \mathbb{C} \otimes V) \to H^q(M; \mathbb{C} \otimes V)` of
+{lean}`P`, composed with the chart quantization
+$`H^r(M; \mathbb{C} \otimes V) \to H^{r - a}(M; \mathbb{C} \otimes V)` of the $`c_i` through the
+$`\theta_i`, the $`\varphi_i` and the complexified frames, is the chart quantization
+$`H^r(M; \mathbb{C} \otimes V) \to H^{r - (m + a)}(M; \mathbb{C} \otimes V)` of the compositions
+$`p'_i \# c_i`, up to the inclusions of Sobolev spaces:
+$`P \circ \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c_i) \varphi_i`.
+-/
 theorem sectionChartSobolevExtension_comp_sectionChartSobolevQuantization
     (hφ₀ : ∀ x, ∑ i, (e₀ i).cutoffPullback (he₀ i) (φ₀ i) 1 x = 1)
     (hρ₀φ₀ : ∀ i, ∀ y ∈ tsupport (φ₀ i), ρ₀ i ((e₀ i).symm y) = 1)

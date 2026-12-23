@@ -17,9 +17,10 @@ set_option doc.verso true
 # The symbol complex of the de Rham complex
 
 Let $`E` be a finite-dimensional real inner product space, the frequency (cotangent) space of a
-Euclidean space or of a Riemannian manifold at a point. Complex-valued $`k`-forms at a point are
-the complexification $`(\bigwedge^k E)_{\mathbb{C}}` of the $`k`-th exterior power, a complex Hilbert space. In the
-Fourier convention $`\sigma(\partial_j) = i \xi_j`, the exterior derivative $`d = \sum_j dx_j \land \partial_j` has principal symbol
+Euclidean space or of a Riemannian manifold at a point. Complex-valued $`k`-forms at a point are the
+complexification $`(\bigwedge^k E)_{\mathbb{C}}` of the $`k`-th exterior power, a complex Hilbert
+space. In the Fourier convention $`\sigma(\partial_j) = i \xi_j`, the exterior derivative
+$`d = \sum_j dx_j \land \partial_j` has principal symbol
 
 $`\sigma(d)(x, \xi) = i \varepsilon_{\xi} : (\bigwedge^k E)_{\mathbb{C}} \to (\bigwedge^{k+1} E)_{\mathbb{C}}`,
 
@@ -31,8 +32,8 @@ $`-i \iota_{\xi}`, with $`\iota_{\xi}` the contraction by $`\langle \xi, \cdot \
 
 Since $`\xi \land \xi = 0`, the symbols form a complex
 ({forward}`TauCeti.HomogeneousSymbol.extDeriv_comp_extDeriv`), and the anticommutator identity
-$`\varepsilon_{\xi} \iota_{\xi} + \iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2` says that its Laplacian is the symbol of the Hodge Laplacian
-$`d d^* + d^* d`:
+$`\varepsilon_{\xi} \iota_{\xi} + \iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2` says that its Laplacian
+is the symbol of the Hodge Laplacian $`d d^* + d^* d`:
 
 $`\sigma(d) \sigma(d)^\dagger + \sigma(d)^\dagger \sigma(d) = \|\xi\|^2 \operatorname{Id}`
 
@@ -53,8 +54,8 @@ image is the line $`\mathbb{C} \xi`
 $`\xi \ne 0` ({forward}`TauCeti.HomogeneousSymbol.finrank_range_coefficient_extDeriv_zero`). It is
 therefore invertible only in dimension at most one
 ({forward}`TauCeti.HomogeneousSymbol.isElliptic_extDeriv_zero_iff`). For instance on $`\mathbb{R}^2`
-the symbol at $`\xi = (1, 0)` has image spanned by $`dx`, while on $`\mathbb{R}` it is the invertible
-scalar $`i \xi`.
+the symbol at $`\xi = (1, 0)` has image spanned by $`dx`, while on $`\mathbb{R}` it is the
+invertible scalar $`i \xi`.
 
 In degrees $`1 \le k \le \dim E` no exterior derivative is elliptic: for $`\xi \ne 0`, completing
 $`\xi` to linearly independent vectors $`\xi, v_1, \ldots, v_{k-1}` gives the nonzero $`k`-vector
@@ -94,9 +95,9 @@ def extDerivLinear (k : ℕ) :
       (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ ExteriorAlgebra.wedgeLeftₗ ℝ E k))
 
 /-- *The principal symbol of the exterior derivative* on {lean}`k`-forms, in the Fourier convention
-$`\sigma(\partial_j) = i \xi_j`: at every position and every covector $`\xi`, the complexification of
-$`i (\xi \land \cdot)`, from complex {lean}`k`-forms $`(\bigwedge^k E)_{\mathbb{C}}` to complex $`(k + 1)`-forms. It is
-homogeneous of degree $`1`. -/
+$`\sigma(\partial_j) = i \xi_j`: at every position and every covector $`\xi`, the complexification
+of $`i (\xi \land \cdot)`, from complex {lean}`k`-forms $`(\bigwedge^k E)_{\mathbb{C}}` to complex
+$`(k + 1)`-forms. It is homogeneous of degree $`1`. -/
 def extDeriv (k : ℕ) :
     HomogeneousSymbol X E (WithLp 2 (Complexification (⋀[ℝ]^k E)))
       (WithLp 2 (Complexification (⋀[ℝ]^(k + 1) E))) 1 :=
@@ -117,7 +118,8 @@ theorem coefficient_extDeriv (k : ℕ) (p : X × E) :
   rw [extDeriv, coefficient_ofLinear, extDerivLinear_apply]
 
 /-- The adjoint of the symbol of the exterior derivative, the symbol of the codifferential, is
-$`-i \iota_{\xi}`, the complexified contraction by $`\langle \xi, \cdot \rangle` multiplied by $`-i`. -/
+$`-i \iota_{\xi}`, the complexified contraction by $`\langle \xi, \cdot \rangle` multiplied by
+$`-i`. -/
 theorem coefficient_adjoint_extDeriv (k : ℕ) (p : X × E) :
     (extDeriv X E k).adjoint.coefficient p =
       -Complex.I • (koszulDifferential (innerₗ E p.2) k).toContinuousLinearMap.complexifyL2 := by
@@ -133,24 +135,27 @@ theorem extDeriv_comp_extDeriv (k : ℕ) : (extDeriv X E (k + 1)).comp (extDeriv
   ext1 v
   simp [← ContinuousLinearMap.complexifyL2_comp]
 
-/-- *The symbol of the Hodge Laplacian* on $`(k + 1)`-forms: $`\sigma(d) \sigma(d)^\dagger + \sigma(d)^\dagger \sigma(d) = \|\xi\|^2 \operatorname{Id}`,
-from the anticommutator identity $`\varepsilon_{\xi} \iota_{\xi} + \iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2`. -/
+/-- *The symbol of the Hodge Laplacian* on $`(k + 1)`-forms:
+$`\sigma(d) \sigma(d)^\dagger + \sigma(d)^\dagger \sigma(d) = \|\xi\|^2 \operatorname{Id}`, from the
+anticommutator identity
+$`\varepsilon_{\xi} \iota_{\xi} + \iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2`. -/
 theorem coefficient_hodgeLaplacian_extDeriv (k : ℕ) (p : X × E) :
     ((extDeriv X E k).hodgeLaplacian (extDeriv X E (k + 1))).coefficient p =
       (‖p.2‖ ^ 2 : ℝ) • ContinuousLinearMap.id ℂ _ := by
   simp [coefficient_hodgeLaplacian, ContinuousLinearMap.hodgeLaplacian_smul_smul,
     ContinuousLinearMap.hodgeLaplacian_complexifyL2, hodgeLaplacian_wedgeLeft]
 
-/-- The Laplacian of the de Rham symbol complex on $`(k + 1)`-forms is the symbol $`\|\xi\|^2 \operatorname{Id}` of
-degree $`2`. -/
+/-- The Laplacian of the de Rham symbol complex on $`(k + 1)`-forms is the symbol
+$`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
 theorem hodgeLaplacian_extDeriv (k : ℕ) :
     (extDeriv X E k).hodgeLaplacian (extDeriv X E (k + 1)) = normRpow X E _ (2 * 1) :=
   ext_of_ne_zero fun x ξ hξ ↦ by
     rw [coefficient_hodgeLaplacian_extDeriv, coefficient_normRpow_of_ne_zero _ _ _ hξ, mul_one,
       Real.rpow_two]
 
-/-- *The symbol of the Laplacian on functions*: $`\sigma(d)^\dagger \sigma(d) = \|\xi\|^2 \operatorname{Id}` on complex $`0`-forms,
-from $`\iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2`. -/
+/-- *The symbol of the Laplacian on functions*:
+$`\sigma(d)^\dagger \sigma(d) = \|\xi\|^2 \operatorname{Id}` on complex $`0`-forms, from
+$`\iota_{\xi} \varepsilon_{\xi} = \|\xi\|^2`. -/
 theorem coefficient_adjoint_comp_extDeriv_zero (p : X × E) :
     ((extDeriv X E 0).adjoint.comp (extDeriv X E 0)).coefficient p =
       (‖p.2‖ ^ 2 : ℝ) • ContinuousLinearMap.id ℂ _ := by
@@ -159,7 +164,8 @@ theorem coefficient_adjoint_comp_extDeriv_zero (p : X × E) :
   simp [ContinuousLinearMap.adjoint_complexifyL2, ← ContinuousLinearMap.complexifyL2_comp,
     adjoint_wedgeLeft_comp_wedgeLeft_zero]
 
-/-- The Laplacian $`\sigma(d)^\dagger \sigma(d)` on functions is the symbol $`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
+/-- The Laplacian $`\sigma(d)^\dagger \sigma(d)` on functions is the symbol
+$`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
 theorem adjoint_comp_extDeriv_zero :
     (extDeriv X E 0).adjoint.comp (extDeriv X E 0) = normRpow X E _ (1 + 1) :=
   ext_of_ne_zero fun x ξ hξ ↦ by
@@ -173,15 +179,16 @@ theorem isElliptic_hodgeLaplacian_extDeriv (k : ℕ) :
   rw [hodgeLaplacian_extDeriv]
   exact isElliptic_normRpow X E _ _
 
-/-- The Laplacian $`\sigma(d)^\dagger \sigma(d)` of the de Rham symbol complex on functions is elliptic. -/
+/-- The Laplacian $`\sigma(d)^\dagger \sigma(d)` of the de Rham symbol complex on functions is
+elliptic. -/
 theorem isElliptic_adjoint_comp_extDeriv_zero :
     ((extDeriv X E 0).adjoint.comp (extDeriv X E 0)).IsElliptic := by
   rw [adjoint_comp_extDeriv_zero]
   exact isElliptic_normRpow X E _ _
 
 /-- *The de Rham symbol sequence is exact at every nonzero covector*:
-$`(\bigwedge^k E)_{\mathbb{C}} \to (\bigwedge^{k+1} E)_{\mathbb{C}} \to (\bigwedge^{k+2} E)_{\mathbb{C}}`, both maps given by $`i \xi \land \cdot`, is exact for
-$`\xi \ne 0`. -/
+$`(\bigwedge^k E)_{\mathbb{C}} \to (\bigwedge^{k+1} E)_{\mathbb{C}} \to (\bigwedge^{k+2} E)_{\mathbb{C}}`,
+both maps given by $`i \xi \land \cdot`, is exact for $`\xi \ne 0`. -/
 theorem exact_extDeriv (k : ℕ) {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     Function.Exact ((extDeriv X E k).coefficient (x, ξ))
       ((extDeriv X E (k + 1)).coefficient (x, ξ)) :=
@@ -197,8 +204,9 @@ theorem injective_extDeriv_zero {x : X} {ξ : E} (hξ : ξ ≠ 0) :
   exact h.of_comp
 
 /-- On functions, the symbol of the exterior derivative at $`\xi` sends the constant $`1`, the
-complexification of $`1 \in \bigwedge^0 E \simeq \mathbb{R}` ({name}`exteriorPower.zeroEquiv`), to $`i \xi`, the covector
-$`\xi` read as a $`1`-form through $`\bigwedge^1 E \simeq E` ({name}`exteriorPower.oneEquiv`). -/
+complexification of $`1 \in \bigwedge^0 E \simeq \mathbb{R}` ({name}`exteriorPower.zeroEquiv`), to
+$`i \xi`, the covector $`\xi` read as a $`1`-form through $`\bigwedge^1 E \simeq E`
+({name}`exteriorPower.oneEquiv`). -/
 theorem coefficient_extDeriv_zero_toLp_ofReal_one (p : X × E) :
     (extDeriv X E 0).coefficient p
         (WithLp.toLp 2 (Complexification.ofReal ((exteriorPower.zeroEquiv ℝ E).symm 1))) =
@@ -223,8 +231,8 @@ theorem finrank_range_coefficient_extDeriv_zero {x : X} {ξ : E} (hξ : ξ ≠ 0
 
 /-- *The image of the symbol of the exterior derivative on functions*: the image of
 $`\sigma(d)(x, \xi) : \mathbb{C} \to E_{\mathbb{C}}` is the complex line spanned by {lean}`ξ`, read
-as a $`1`-form through $`\bigwedge^1 E \simeq E` ({name}`exteriorPower.oneEquiv`). At $`\xi = 0` both sides are
-$`0`. -/
+as a $`1`-form through $`\bigwedge^1 E \simeq E` ({name}`exteriorPower.oneEquiv`). At $`\xi = 0`
+both sides are $`0`. -/
 theorem range_coefficient_extDeriv_zero (x : X) (ξ : E) :
     LinearMap.range ((extDeriv X E 0).coefficient (x, ξ)).toLinearMap =
       (ℂ ∙ WithLp.toLp 2 (Complexification.ofReal ((exteriorPower.oneEquiv ℝ E).symm ξ)) :
@@ -280,8 +288,8 @@ theorem isElliptic_extDeriv_zero_iff [Nonempty X] :
 /-- *The exterior derivative is elliptic only on functions in dimension at most one, or above the
 dimension.* For $`1 \le k \le \dim E` and $`\xi \ne 0`, the symbol $`i \xi \land \cdot` on complex
 {lean}`k`-forms kills the nonzero {lean}`k`-vector $`\xi \land v_1 \land \cdots \land v_{k-1}`, for
-vectors completing $`\xi` to a linearly independent family; for $`k > \dim E` both $`(\bigwedge^k E)_{\mathbb{C}}` and
-$`(\bigwedge^{k+1} E)_{\mathbb{C}}` are zero. -/
+vectors completing $`\xi` to a linearly independent family; for $`k > \dim E` both
+$`(\bigwedge^k E)_{\mathbb{C}}` and $`(\bigwedge^{k+1} E)_{\mathbb{C}}` are zero. -/
 theorem isElliptic_extDeriv_iff [Nonempty X] (k : ℕ) :
     (extDeriv X E k).IsElliptic ↔ finrank ℝ E < k ∨ k = 0 ∧ finrank ℝ E ≤ 1 := by
   rcases k with _ | k

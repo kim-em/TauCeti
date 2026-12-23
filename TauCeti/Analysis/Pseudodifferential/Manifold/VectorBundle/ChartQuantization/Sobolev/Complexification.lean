@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Section.Complexification.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart quantizations of matrix symbols on the Sobolev scale of a complexified bundle
 
-Let `V` be a real vector bundle with model fibre `F` and `b` a basis of `F`. The smooth sections of
-the complexification `ℂ ⊗ V` are read in a chart through a real frame `t` along `b`, as functions
-with values in `ℂ^ι` (`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`,
-`OpenPartialHomeomorph.sectionComplexCutoffPullback`), while the Sobolev scale of the complex
-bundle `ℂ ⊗ V` reads them through the complexified frames along the complexified basis `b_ℂ`
-(`Module.Basis.complexification`). This file compares the chart quantizations of matrix symbols
-in the two readings.
+Let $`V` be a real vector bundle with model fibre $`F` and $`b` a basis of $`F`. The smooth sections
+of the complexification $`\mathbb{C} \otimes V` are read in a chart through a real frame $`t` along
+$`b`, as functions with values in $`\mathbb{C}^{\iota}`
+({name}`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`,
+{name}`OpenPartialHomeomorph.sectionComplexCutoffPullback`), while the Sobolev scale of the complex
+bundle $`\mathbb{C} \otimes V` reads them through the complexified frames along the complexified
+basis $`b_{\mathbb{C}}` ({name}`Module.Basis.complexification`). This file compares the chart
+quantizations of matrix symbols in the two readings.
 
-A matrix symbol `A` on `ℂ^ι` is transported to `F_ℂ` by the coordinates along `b_ℂ`, and the
-entries of the transported symbol along `b_ℂ` are those of `A`
-(`TauCeti.Symbol.sum_quantizeSchwartzValue_map_entryMap_equivFunL`). Hence the chart quantization on
-the Sobolev scale of the transported symbols, through the complexified frames, is on smooth sections
-the operator `u ↦ ∑ᵢ (the pullback through θᵢ of Op(Aᵢ) (ψ₀ᵢ · tᵢ(u ∘ eᵢ⁻¹)))` built from the real
-frames (`TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`).
+A matrix symbol $`A` on $`\mathbb{C}^{\iota}` is transported to $`F_{\mathbb{C}}` by the coordinates
+along $`b_{\mathbb{C}}`, and the entries of the transported symbol along $`b_{\mathbb{C}}` are those
+of $`A` ({name}`TauCeti.Symbol.sum_quantizeSchwartzValue_map_entryMap_equivFunL`). Hence the chart
+quantization on the Sobolev scale of the transported symbols, through the complexified frames, is on
+smooth sections the operator $`u \mapsto \sum_i` (the pullback through $`\theta_i` of
+$`\operatorname{Op}(A_i) (\psi_{0i} \cdot t_i(u \circ e_i^{-1}))`) built from the real frames
+({forward}`TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`).
 
 ## Main results
 
-* `TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`: the chart quantization
-  on the Sobolev scale of transported matrix symbols, on smooth sections of `ℂ ⊗ V`.
-* `TauCeti.sectionChartSobolevQuantization_map_eq_sectionChartSobolevInclusion`: the chart
-  quantization of the symbols `χᵢ(x) • id`, with `χᵢ = 1` on the supports of the cutoffs, is the
-  inclusion of Sobolev spaces.
+* {forward}`TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`: the chart
+  quantization on the Sobolev scale of transported matrix symbols, on smooth sections of
+  $`\mathbb{C} \otimes V`.
+* {forward}`TauCeti.sectionChartSobolevQuantization_map_eq_sectionChartSobolevInclusion`: the chart
+  quantization of the symbols $`\chi_i(x) \cdot id`, with $`\chi_i = 1` on the supports of the
+  cutoffs, is the inclusion of Sobolev spaces.
 -/
 
 public section
@@ -83,15 +89,17 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   (ht : ∀ i, (e i).source ⊆ (t i).baseSet)
   (ρ : γ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
 
-/-- **Chart quantizations of matrix symbols on the sections of `ℂ ⊗ V`.** Read `H^r(M; ℂ ⊗ V)`
-through chart and frame data whose cutoffs add up to `1`. Let `Aᵢ` be symbols with values in
-matrices `ℂ^ι → ℂ^ι` and compact spatial support in charts `eᵢ`, over whose sources `V` has frames
-`tᵢ`, and let `ρᵢ` be supported in the base set of `tᵢ` and equal to `1` on `eᵢ⁻¹(supp θᵢ)` and
-`eᵢ⁻¹(supp ψ₀ᵢ)`. Transported to `F_ℂ` by the coordinates along the complexified basis `b`, their
-chart quantization on the Sobolev scale through `θᵢ`, `ψ₀ᵢ` and the complexified frames sends a
-smooth section `u` of `ℂ ⊗ V` to the sum over `i` of the pullbacks through `θᵢ` of
-`Op(Aᵢ) (ψ₀ᵢ · tᵢ(u ∘ eᵢ⁻¹))`, read with the real frames `tᵢ`
-(`OpenPartialHomeomorph.sectionComplexCutoffPullback`). -/
+/-- *Chart quantizations of matrix symbols on the sections of $`\mathbb{C} \otimes V`.* Read
+$`H^r(M; \mathbb{C} \otimes V)` through chart and frame data whose cutoffs add up to $`1`. Let
+$`A_i` be symbols with values in matrices $`\mathbb{C}^{\iota} \to \mathbb{C}^{\iota}` and compact
+spatial support in charts $`e_i`, over whose sources {lean}`V` has frames $`t_i`, and let $`\rho_i`
+be supported in the base set of $`t_i` and equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\theta_i))` and $`e_i^{-1}(\operatorname{supp}(\psi_{0i}))`.
+Transported to $`F_{\mathbb{C}}` by the coordinates along the complexified basis {lean}`b`, their
+chart quantization on the Sobolev scale through $`\theta_i`, $`\psi_{0i}` and the complexified
+frames sends a smooth section {lean}`u` of $`\mathbb{C} \otimes V` to the sum over $`i` of the
+pullbacks through $`\theta_i` of $`\operatorname{Op}(A_i) (\psi_{0i} \cdot t_i(u \circ e_i^{-1}))`,
+read with the real frames $`t_i` ({name}`OpenPartialHomeomorph.sectionComplexCutoffPullback`). -/
 theorem sectionChartSobolevQuantization_map_toSectionChartSobolevSpace
     (hφ₀ : ∀ x, ∑ i, (e₀ i).cutoffPullback (he₀ i) (φ₀ i) 1 x = 1)
     (hρ₀φ₀ : ∀ i, ∀ y ∈ tsupport (φ₀ i), ρ₀ i ((e₀ i).symm y) = 1)
@@ -132,13 +140,17 @@ theorem sectionChartSobolevQuantization_map_toSectionChartSobolevSpace
       sectionComplexCutoffPullback_apply_of_notMem _ _ _ _ _ _ hx]
 
 include ht in
-/-- **The identity as a chart quantization on the sections of `ℂ ⊗ V`.** Let the cutoffs `φᵢ` read
-on `M` add up to `1`, and let `θᵢ` and `χᵢ` equal `1` on the support of `φᵢ`. If the matrix symbols
-`Aᵢ` of order `m ≥ 0` are `χᵢ(x) • id`, then their chart quantization
-`H^r(M; ℂ ⊗ V) → H^{r - m}(M; ℂ ⊗ V)` through the `θᵢ`, the `φᵢ` and the complexified frames is the
-inclusion `H^r(M; ℂ ⊗ V) ⊆ H^{r - m}(M; ℂ ⊗ V)`: `Op(Aᵢ)` is multiplication by `χᵢ`, and the `φᵢ`
-add up to `1`. This is the bundle form of
-`TauCeti.chartSobolevQuantization_eq_chartSobolevInclusion`. -/
+/-- *The identity as a chart quantization on the sections of $`\mathbb{C} \otimes V`.* Let the
+cutoffs $`\varphi_i` read on {lean}`M` add up to $`1`, and let $`\theta_i` and $`\chi_i` equal $`1`
+on the support of $`\varphi_i`. If the matrix symbols $`A_i` of order $`m \ge 0` are
+$`\chi_i(x) \cdot id`, then their chart quantization
+$`H^r(M; \mathbb{C} \otimes V) \to H^{r - m}(M; \mathbb{C} \otimes V)` through the $`\theta_i`, the
+$`\varphi_i` and the complexified frames is the inclusion
+$`H^r(M; \mathbb{C} \otimes V) \subseteq H^{r - m}(M; \mathbb{C} \otimes V)`:
+$`\operatorname{Op}(A_i)` is multiplication by $`\chi_i`, and the $`\varphi_i` add up to $`1`. This
+is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic")}`TauCeti.chartSobolevQuantization_eq_chartSobolevInclusion`.
+-/
 theorem sectionChartSobolevQuantization_map_eq_sectionChartSobolevInclusion
     (hφ₀ : ∀ x, ∑ i, (e₀ i).cutoffPullback (he₀ i) (φ₀ i) 1 x = 1)
     (hρ₀φ₀ : ∀ i, ∀ y ∈ tsupport (φ₀ i), ρ₀ i ((e₀ i).symm y) = 1)

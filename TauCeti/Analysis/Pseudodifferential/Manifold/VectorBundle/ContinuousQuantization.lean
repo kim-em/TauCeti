@@ -9,73 +9,77 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.ContinuousQuantizatio
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Quantization
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous quantization of principal symbols between vector bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`. Every classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` extends to a bounded operator `H^s(M; E) → H^q(M; F)`, `q ≤ s - m`
-(`TauCeti.sectionChartSobolevExtension`), and its principal symbol is a smooth positively
-homogeneous `Hom(E, F)`-valued symbol of degree `m` (`TauCeti.sectionHomogeneousCotangentSymbols`).
-This file shows that there is a linear map `Q` from these symbols to the classical
-pseudodifferential operators of order `m` with `σ_m(Q(a)) = a`, continuous for the `C^∞` topology of
-the symbols on compact sets of positions times the unit sphere of frequencies, read in charts and
-frames, and the operator norm of `H^s(M; E) → H^q(M; F)`. As a consequence, a continuous family
-`a_y` of principal symbols, for instance a homotopy of elliptic symbols, lifts to a family of
-classical pseudodifferential operators `P_y` with `σ_m(P_y) = a_y`, continuous in the operator norm,
-which starts at any prescribed operator `P₀` with principal symbol `a_{y₀}`: take
-`P_y = Q(a_y) + P₀ - Q(a_{y₀})`. This is the bundle form of
-`TauCeti.exists_classicalPrincipalSymbol_eq_and_continuous_chartSobolevExtension`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector
+bundles over $`M` with finite-dimensional model fibres $`V` and $`W`. Every classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m` extends to a bounded
+operator `H^s(M; E) → H^q(M; F)`, $`q \le s - m` ({name}`TauCeti.sectionChartSobolevExtension`), and
+its principal symbol is a smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbol of
+degree $`m` ({name}`TauCeti.sectionHomogeneousCotangentSymbols`). This file shows that there is a
+linear map $`Q` from these symbols to the classical pseudodifferential operators of order $`m` with
+$`\sigma_m(Q(a)) = a`, continuous for the $`C^{\infty}` topology of the symbols on compact sets of
+positions times the unit sphere of frequencies, read in charts and frames, and the operator norm of
+`H^s(M; E) → H^q(M; F)`. As a consequence, a continuous family $`a_y` of principal symbols, for
+instance a homotopy of elliptic symbols, lifts to a family of classical pseudodifferential operators
+$`P_y` with $`\sigma_m(P_y) = a_y`, continuous in the operator norm, which starts at any prescribed
+operator $`P_0` with principal symbol $`a_{y_0}`: take $`P_y = Q(a_y) + P_0 - Q(a_{y_0})`. This is
+the bundle form of
+{name}`TauCeti.exists_classicalPrincipalSymbol_eq_and_continuous_chartSobolevExtension`.
 
 ## The construction
 
-Take a finite partition of unity `ρᵢ` on `M` subordinate to the common base sets of
-trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, cutoffs `θᵢ` equal to `1` near the supports of the
-`ρᵢ` and supported in these base sets, bases `(bₖ)` of `V` and `(cⱼ)` of `W`, and the continuous
-linear quantization `Q₀` of scalar principal symbols
-(`TauCeti.exists_linearMap_classicalPrincipalSymbol_eq_and_continuous`). Then
+Take a finite partition of unity $`\rho_i` on $`M` subordinate to the common base sets of
+trivializations $`t_i` of $`E` and $`t'_i` of $`F`, cutoffs $`\theta_i` equal to $`1` near the
+supports of the $`\rho_i` and supported in these base sets, bases $`(b_k)` of $`V` and $`(c_j)` of
+$`W`, and the continuous linear quantization $`Q_0` of scalar principal symbols
+({name}`TauCeti.exists_linearMap_classicalPrincipalSymbol_eq_and_continuous`). Then
 
 `Q(a) s = ∑ᵢ ∑ⱼ ∑ₖ Q₀(aᵢⱼₖ) (θᵢ bₖ*(tᵢ s)) θᵢ t'ᵢ⁻¹ cⱼ`,
 
-where `aᵢⱼₖ(x, ξ) = ρᵢ(x) θᵢ(x) cⱼ*(t'ᵢ (a(x, ξ) (tᵢ⁻¹ bₖ)))` are the scalar readings of `a`. It has
-principal symbol `∑ᵢ ρᵢ a = a`
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`).
+where `aᵢⱼₖ(x, ξ) = ρᵢ(x) θᵢ(x) cⱼ*(t'ᵢ (a(x, ξ) (tᵢ⁻¹ bₖ)))` are the scalar readings of $`a`. It
+has principal symbol `∑ᵢ ρᵢ a = a`
+({name}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`).
 
 ## Continuity
 
-Each term is a scalar operator `A` tensored with cut-off frames, `s ↦ A (ρ ℓ(t s)) σ`. Its
-extension to `H^s(M; E) → H^q(M; F)` factors as
+Each term is a scalar operator $`A` tensored with cut-off frames,
+$`s \mapsto A (\rho \mathcal{l}(t s)) \sigma`. Its extension to `H^s(M; E) → H^q(M; F)` factors as
 
 `H^s(M; E) → H^s(M) → H^q(M) → H^q(M; F)`
 
-through the extension of `A` to the scalar Sobolev spaces
-(`TauCeti.sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`): taking a
-frame coefficient `s ↦ ρ ℓ(t s)` is bounded `H^s(M; E) → H^s(M)`
-(`TauCeti.exists_norm_chartReading_cutoffFrameCoeff_le`), and so is multiplying a function by the
-smooth section `σ`, from `H^q(M)` to `H^q(M; F)`
-(`TauCeti.exists_norm_sectionChartReading_smul_le`): its readings are those of the function
-multiplied by the smooth frame coefficients of `σ`, an operator of order `0`. Since composition
-with fixed bounded operators is continuous, the continuity of `Q₀` in the operator norm of the
-scalar Sobolev spaces passes to `Q`.
+through the extension of $`A` to the scalar Sobolev spaces
+({name}`TauCeti.sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`): taking a
+frame coefficient $`s \mapsto \rho \mathcal{l}(t s)` is bounded `H^s(M; E) → H^s(M)`
+({name}`TauCeti.exists_norm_chartReading_cutoffFrameCoeff_le`), and so is multiplying a function by
+the smooth section $`\sigma`, from $`H^q(M)` to `H^q(M; F)`
+({name}`TauCeti.exists_norm_sectionChartReading_smul_le`): its readings are those of the function
+multiplied by the smooth frame coefficients of $`\sigma`, an operator of order $`0`. Since
+composition with fixed bounded operators is continuous, the continuity of $`Q_0` in the operator
+norm of the scalar Sobolev spaces passes to $`Q`.
 
 ## Main results
 
-* `TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`: on a compact
-  manifold there is a linear map `Q` from principal symbols to classical pseudodifferential
-  operators between the bundles with `σ_m(Q(a)) = a`, continuous in the above sense.
-* `Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`:
+* {forward}`TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`: on a
+  compact manifold there is a linear map $`Q` from principal symbols to classical pseudodifferential
+  operators between the bundles with $`\sigma_m(Q(a)) = a`, continuous in the above sense.
+* {forward}`Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`:
   a reading of a family of principal symbols that is jointly smooth in the parameter, the position
   and the nonzero frequency is continuous in this sense.
-* `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`:
+* {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`:
   continuous families of principal symbols lift to continuous families of operators with a
   prescribed initial value.
 
 ## References
 
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.2 and its proof,
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.2 and its proof,
   (5.35)–(5.36) (the quantization of principal symbols by patching and its continuity).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5 (continuous families of symbols and operators).
 -/
 
@@ -122,8 +126,9 @@ variable (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
 /-! ### The quantization of principal symbols between bundles -/
 
 variable (n V E W F m) in
-/-- The reading `χ(x) ψ(x) ℓ(t'ₓ (a(x, ξ) (t⁻¹ₓ v)))` of a smooth homogeneous `Hom(E, F)`-valued
-symbol `a`, as a linear map to the smooth homogeneous scalar symbols. -/
+/-- The reading $`\chi(x) \psi(x) \mathcal{l}(t'_x (a(x, \xi) (t^{-1}_x v)))` of a smooth
+homogeneous $`\operatorname{Hom}(E, F)`-valued symbol $`a`, as a linear map to the smooth
+homogeneous scalar symbols. -/
 private def sectionSymbolReading (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
     (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
     (t₀' : Trivialization W (π W F)) [MemTrivializationAtlas t₀']
@@ -139,7 +144,8 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NormedSpace �
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ W]
   [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- The reading of `a` is the function `(x, ξ) ↦ χ(x) ψ(x) ℓ(t'ₓ (a(x, ξ) (t⁻¹ₓ v)))`. -/
+/-- The reading of {lean}`a` is the function
+$`(x, \xi) \mapsto \chi(x) \psi(x) \mathcal{l}(t'_x (a(x, \xi) (t^{-1}_x v)))`. -/
 private theorem coe_sectionSymbolReading_apply (t₀ : Trivialization V (π V E))
     [MemTrivializationAtlas t₀] (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
     (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V) (t₀' : Trivialization W (π W F))
@@ -165,9 +171,9 @@ variable {Q₀ : homogeneousCotangentSymbols n M m →ₗ[ℂ]
 
 variable (Q₀ T T' ϱ θ hθE hθF hϱF) in
 /-- The term `u ↦ Q₀(aᵢⱼₖ) (θᵢ bₖ*(Tᵢ u)) θᵢ T'ᵢ⁻¹ cⱼ` of the quantization of a smooth homogeneous
-`Hom(E, F)`-valued symbol `a`, built from the quantization `Q₀` of its scalar reading
-`aᵢⱼₖ(x, ξ) = ϱᵢ(x) θᵢ(x) cⱼ*(T'ᵢ (a(x, ξ) (Tᵢ⁻¹ bₖ)))`, for bases `(bₖ)` of `V` and `(cⱼ)` of
-`W`. -/
+$`\operatorname{Hom}(E, F)`-valued symbol {lean}`a`, built from the quantization {lean}`Q₀` of its
+scalar reading `aᵢⱼₖ(x, ξ) = ϱᵢ(x) θᵢ(x) cⱼ*(T'ᵢ (a(x, ξ) (Tᵢ⁻¹ bₖ)))`, for bases $`(b_k)` of
+{lean}`V` and $`(c_j)` of {lean}`W`. -/
 private def sectionQuantizationTerm (i : γ) (j : Fin (finrank ℂ W)) (k : Fin (finrank ℂ V))
     (a : sectionHomogeneousCotangentSymbols n V E W F m) :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ :=
@@ -178,7 +184,7 @@ private def sectionQuantizationTerm (i : γ) (j : Fin (finrank ℂ W)) (k : Fin 
     (T i).cutoffFrameCoeff (θ i) (hθE i) ((finBasis ℂ V).coord k).toContinuousLinearMap
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [Fintype γ] in
-/-- Each term of the quantization is a classical pseudodifferential operator of order `m`. -/
+/-- Each term of the quantization is a classical pseudodifferential operator of order {lean}`m`. -/
 private theorem sectionQuantizationTerm_mem
     (hQ₀ : ∀ a, Q₀ a ∈ classicalPseudodifferentialOperators m) (i : γ) (j : Fin (finrank ℂ W))
     (k : Fin (finrank ℂ V)) (a : sectionHomogeneousCotangentSymbols n V E W F m) :
@@ -188,8 +194,9 @@ private theorem sectionQuantizationTerm_mem
     (hQ₀ _) _ _ _ _ _
 
 variable (Q₀ T T' ϱ θ hθE hθF hϱF) in
-/-- The quantization `Q(a) = ∑ᵢ ∑ⱼ ∑ₖ Qᵢⱼₖ(a)` of smooth homogeneous `Hom(E, F)`-valued symbols,
-the sum of the terms `TauCeti.sectionQuantizationTerm`. -/
+/-- The quantization `Q(a) = ∑ᵢ ∑ⱼ ∑ₖ Qᵢⱼₖ(a)` of smooth homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols, the sum of the terms
+{name}`TauCeti.sectionQuantizationTerm`. -/
 private def sectionQuantization :
     sectionHomogeneousCotangentSymbols n V E W F m →ₗ[ℂ]
       (Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) where
@@ -209,7 +216,8 @@ private theorem sectionQuantization_apply (a : sectionHomogeneousCotangentSymbol
   rfl
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The quantization of every symbol is a classical pseudodifferential operator of order `m`. -/
+/-- The quantization of every symbol is a classical pseudodifferential operator of order {lean}`m`.
+-/
 private theorem sectionQuantization_mem (hQ₀ : ∀ a, Q₀ a ∈ classicalPseudodifferentialOperators m)
     (a : sectionHomogeneousCotangentSymbols n V E W F m) :
     sectionQuantization Q₀ T T' ϱ θ hθE hθF hϱF a ∈
@@ -218,8 +226,8 @@ private theorem sectionQuantization_mem (hQ₀ : ∀ a, Q₀ a ∈ classicalPseu
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦ Submodule.sum_mem _ fun k _ ↦
     sectionQuantizationTerm_mem hQ₀ i j k a
 
-/-- The quantization inverts the principal symbol map when `Q₀` does, the `ϱᵢ` add up to `1` and
-`θᵢ = 1` on the support of `ϱᵢ`. -/
+/-- The quantization inverts the principal symbol map when {lean}`Q₀` does, the $`\varrho_i` add up
+to $`1` and $`\theta_i = 1` on the support of $`\varrho_i`. -/
 private theorem sectionClassicalPrincipalSymbol_sectionQuantization
     (hQ₀ : ∀ a, Q₀ a ∈ classicalPseudodifferentialOperators m)
     (hQ₀a : ∀ a, classicalPrincipalSymbol m (Q₀ a) = a) (hϱ : ∀ x, ∑ i, ϱ i x = 1)
@@ -239,8 +247,8 @@ private theorem sectionClassicalPrincipalSymbol_sectionQuantization
   rw [← Finset.sum_smul, ← Complex.ofReal_sum, hϱ x, Complex.ofReal_one, one_smul]
 
 include hψ hρψ hφ₀ in
-/-- The quantization is continuous when `Q₀` is continuous for the chart partition `φ₀ᵢ` in the
-charts `cᵢ`. -/
+/-- The quantization is continuous when {lean}`Q₀` is continuous for the chart partition
+$`\varphi_{0i}` in the charts $`c_i`. -/
 private theorem continuous_sectionChartSobolevExtension_sectionQuantization
     (hQ₀ : ∀ a, Q₀ a ∈ classicalPseudodifferentialOperators m) (hq : q ≤ s - m) {X : Type*}
     [TopologicalSpace X]
@@ -280,15 +288,16 @@ private theorem continuous_sectionChartSobolevExtension_sectionQuantization
 
 end Quantization
 
-/-- **A continuous linear quantization of principal symbols between bundles.** On a compact
-manifold there is a linear map `Q` from the smooth positively homogeneous `Hom(E, F)`-valued
-symbols of degree `m` on the cotangent bundle to the classical pseudodifferential operators of order
-`m` from `Γ(E)` to `Γ(F)` that inverts the principal symbol map, `σ_m(Q(a)) = a`, and is
-continuous: for every family `y ↦ a y` whose readings `χ(x) ψ(x) ℓ(t'ₓ (a_y(x, ξ) (t⁻¹ₓ v)))` in all
-trivializations, read in every chart of the maximal atlas and localized by every cutoff, depend
-continuously on `y` as homogeneous symbols, the extensions `H^s(M; E) → H^q(M; F)`, `q ≤ s - m`,
-of the operators `Q(a y)` depend continuously on `y` in the operator norm, for the Sobolev spaces of
-all chart and frame data. -/
+/-- *A continuous linear quantization of principal symbols between bundles.* On a compact manifold
+there is a linear map $`Q` from the smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued
+symbols of degree {lean}`m` on the cotangent bundle to the classical pseudodifferential operators of
+order {lean}`m` from $`\Gamma(E)` to $`\Gamma(F)` that inverts the principal symbol map,
+$`\sigma_m(Q(a)) = a`, and is continuous: for every family $`y \mapsto a y` whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (a_y(x, \xi) (t^{-1}_x v)))` in all trivializations, read in
+every chart of the maximal atlas and localized by every cutoff, depend continuously on $`y` as
+homogeneous symbols, the extensions `H^s(M; E) → H^q(M; F)`, $`q \le s - m`, of the operators
+`Q(a y)` depend continuously on $`y` in the operator norm, for the Sobolev spaces of all chart and
+frame data. -/
 theorem exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous [CompactSpace M] :
     ∃ Q : sectionHomogeneousCotangentSymbols n V E W F m →ₗ[ℂ]
         (Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯),
@@ -359,15 +368,17 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NormedSpace �
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ W]
   [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **Jointly smooth readings of bundle symbols are continuous localized chart readings.** Let
-`p ↦ c p` be a family of smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m`,
-indexed by a real normed space, whose reading `χ(x) ψ(x) ℓ(t'ₓ (c_p(x, ξ) (t⁻¹ₓ v)))` in the
-trivializations `t`, `t'`, read in a chart `e₀` of the maximal atlas, is jointly smooth in the
-parameter `p`, the position and the nonzero frequency. Then this reading, localized by a cutoff
-`θ₀` in the chart target, depends continuously on `p` as a homogeneous symbol. For all readings
-at once, this is the continuity hypothesis of
-`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`,
-and the bundle form of `OpenPartialHomeomorph.continuous_chartHomogeneousSymbol_of_contDiffOn`. -/
+/-- *Jointly smooth readings of bundle symbols are continuous localized chart readings.* Let
+$`p \mapsto c p` be a family of smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued
+symbols of degree {lean}`m`, indexed by a real normed space, whose reading
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (c_p(x, \xi) (t^{-1}_x v)))` in the trivializations $`t`, $`t'`,
+read in a chart {lean}`e₀` of the maximal atlas, is jointly smooth in the parameter $`p`, the
+position and the nonzero frequency. Then this reading, localized by a cutoff {lean}`θ₀` in the chart
+target, depends continuously on $`p` as a homogeneous symbol. For all readings at once, this is the
+continuity hypothesis of
+{forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`,
+and the bundle form of
+{name}`OpenPartialHomeomorph.continuous_chartHomogeneousSymbol_of_contDiffOn`. -/
 theorem _root_.Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {c : Y → sectionHomogeneousCotangentSymbols n V E W F m}
@@ -389,17 +400,18 @@ theorem _root_.Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDi
     (fun p ↦ mem_sectionHomogeneousCotangentSymbols_iff.1 (c p).property t₀ ψ₀ hψ₀ v t₀' χ₀ hχ₀ ℓ)
     hc θ₀
 
-/-- **Continuous lifts of families of principal symbols between bundles, with a prescribed initial
-value.** On a compact manifold, let `y ↦ a y` be a family of smooth positively homogeneous
-`Hom(E, F)`-valued symbols of degree `m` on the cotangent bundle whose readings
-`χ(x) ψ(x) ℓ(t'ₓ (a_y(x, ξ) (t⁻¹ₓ v)))` in all trivializations, read in every chart of the maximal
-atlas and localized by every cutoff, depend continuously on `y` as homogeneous symbols, and let
-`P₀ : Γ(E) → Γ(F)` be a classical pseudodifferential operator of order `m` with principal symbol
-`a y₀`. Then there are classical pseudodifferential operators `P y` of order `m` with principal
-symbols `a y` and `P y₀ = P₀`, whose extensions `H^s(M; E) → H^q(M; F)`, `q ≤ s - m`, depend
-continuously on `y` in the operator norm, for the Sobolev spaces of all chart and frame data. They
-are `P y = Q(a y) + P₀ - Q(a y₀)` for the continuous linear quantization `Q` of
-`TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`. -/
+/-- *Continuous lifts of families of principal symbols between bundles, with a prescribed initial
+value.* On a compact manifold, let $`y \mapsto a y` be a family of smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m` on the cotangent bundle whose
+readings $`\chi(x) \psi(x) \mathcal{l}(t'_x (a_y(x, \xi) (t^{-1}_x v)))` in all trivializations,
+read in every chart of the maximal atlas and localized by every cutoff, depend continuously on $`y`
+as homogeneous symbols, and let $`P_0 : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential
+operator of order {lean}`m` with principal symbol {lean}`a y₀`. Then there are classical
+pseudodifferential operators `P y` of order {lean}`m` with principal symbols `a y` and
+$`P y_0 = P_0`, whose extensions `H^s(M; E) → H^q(M; F)`, $`q \le s - m`, depend continuously on
+$`y` in the operator norm, for the Sobolev spaces of all chart and frame data. They are
+$`P y = Q(a y) + P_0 - Q(a y_0)` for the continuous linear quantization $`Q` of
+{name}`TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`. -/
 theorem exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension
     [CompactSpace M] {X : Type*} [TopologicalSpace X]
     {a : X → sectionHomogeneousCotangentSymbols n V E W F m}

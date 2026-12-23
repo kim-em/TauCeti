@@ -15,73 +15,81 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Transpose
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.SquareChartPartition
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.IntegralInner
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel projection of an elliptic operator on the `H^{s,p}` scale
+# The kernel projection of an elliptic operator on the $`H^{s,p}` scale
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `E`, `F` smooth complex vector bundles with
-finite-dimensional model fibres whose fibres carry real inner products forming smooth Riemannian
-metrics, preserved by multiplication by `i`. Let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m` (`TauCeti.IsSectionClassicalElliptic`) and
-`Q : Γ(F) → Γ(E)` a formal adjoint of `P` for `μ` and these metrics (`LinearMap.IsFormalAdjoint`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`E`, $`F` smooth complex
+vector bundles with finite-dimensional model fibres whose fibres carry real inner products forming
+smooth Riemannian metrics, preserved by multiplication by $`i`. Let $`P : \Gamma(E) \to \Gamma(F)`
+be an elliptic classical pseudodifferential operator of order $`m`
+({name}`TauCeti.IsSectionClassicalElliptic`) and $`Q : \Gamma(F) \to \Gamma(E)` a formal adjoint of
+$`P` for $`\mu` and these metrics ({name}`LinearMap.IsFormalAdjoint`).
 
-For `1 < p < ∞` the transpose `T ↦ T ∘ P` is a Fredholm operator from the Bessel-potential space
-`H^{s,p}(A)` of a square chart partition `A` of `F` to `H^{s - m,p}(B)`, for every real `s`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`).
-Through `μ` and the fibre metric a smooth section `f` of `F` is the functional
-`φ ↦ ∫ ⟪f, φ⟫ dμ` on the tests of `F` (`TauCeti.BundleTest.integralInnerL`), and the transpose of
-`P` sends it to the functional of `Q f`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`): the transpose of `P` is the
-extension of `Q` to `H^{s,p}`. This file proves for it the results that hold for the extension of
-an elliptic operator to the `L²` Sobolev scale in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.KernelProjection`.
+For $`1 < p < \infty` the transpose $`T \mapsto T \circ P` is a Fredholm operator from the
+Bessel-potential space $`H^{s,p}(A)` of a square chart partition $`A` of $`F` to $`H^{s - m,p}(B)`,
+for every real $`s`
+({name}`TauCeti.IsSectionClassicalElliptic.isFredholm_besselPotentialSectionPseudodifferentialDualCLM`).
+Through $`\mu` and the fibre metric a smooth section $`f` of $`F` is the functional
+$`\varphi \mapsto \int \langle f, \varphi\rangle \, d\mu` on the tests of $`F`
+({name}`TauCeti.BundleTest.integralInnerL`), and the transpose of $`P` sends it to the functional of
+$`Q f` ({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`): the transpose
+of $`P` is the extension of $`Q` to $`H^{s,p}`. This file proves for it the results that hold for
+the extension of an elliptic operator to the $`L^2` Sobolev scale in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.KernelProjection`.
 
-* **The kernel is the smooth kernel.** An element of `H^{s,p}(A)` is annihilated by the transpose
-  of `P` exactly when it is the functional of a smooth solution `v` of `Q v = 0`
-  (`besselPotentialSectionPseudodifferentialDualCLM_eq_zero_iff` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
-  Conversely the functional of every such `v` lies in `H^{s,p}(A)`, for every `s`
-  (`TauCeti.IsSectionClassicalElliptic.memBesselPotential_integralInnerL`), by elliptic regularity,
-  since its transpose vanishes.
-* **The `L²`-orthogonal complement.** On a compact manifold every smooth section `v` of `F` is a
-  test, so elements `u` of `H^{s,p}(A)` pair with it, `⟨u, v⟩ = u(v)`
-  (`TauCeti.SquareChartPartition.besselPotentialPairing`); on the functional of a smooth `f` this
-  is `∫ ⟪f, v⟫ dμ`. The kernel of the transpose and the elements with `⟨u, v⟩ = 0` for every
-  smooth solution `v` of `Q v = 0` are **topological complements** in `H^{s,p}(A)`
-  (`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
-* **The elliptic estimate without lower-order term.** On this complement,
-  `‖u‖_{H^{s,p}} ≤ C ‖u ∘ P‖_{H^{s - m,p}}`
-  (`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_of_pairing_eq_zero` in
-  the namespace `TauCeti.IsSectionClassicalElliptic`), since the transpose has closed range. On
-  all of `H^{s,p}(A)` a lower-order term is needed: on the circle `d/dx` kills the constants.
-* **The kernel projection.** The resulting continuous projection of `H^{s,p}(A)` onto the kernel
-  (`Submodule.projectionL`) sends the functional of a smooth section `f` to the functional of its
-  `L²`-orthogonal projection `w` onto the kernel of `Q`, characterized by `Q w = 0` and
-  `∫ ⟪f, v⟫ dμ = ∫ ⟪w, v⟫ dμ` for every smooth solution `v` of `Q v = 0`
-  (`TauCeti.IsSectionClassicalElliptic.exists_projectionL_eq_integralInnerL`), and the projections
-  agree along the inclusions `H^{s,p}(A) ⊆ H^{r,p}(A)`
-  (`TauCeti.IsSectionClassicalElliptic.besselPotentialInclusion_projectionL`).
+* *The kernel is the smooth kernel.* An element of $`H^{s,p}(A)` is annihilated by the transpose of
+  $`P` exactly when it is the functional of a smooth solution $`v` of $`Q v = 0`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.besselPotentialSectionPseudodifferentialDualCLM_eq_zero_iff)}`besselPotentialSectionPseudodifferentialDualCLM_eq_zero_iff`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). Conversely the functional of every
+  such $`v` lies in $`H^{s,p}(A)`, for every $`s`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.memBesselPotential_integralInnerL`), by elliptic
+  regularity, since its transpose vanishes.
+* *The $`L^2`-orthogonal complement.* On a compact manifold every smooth section $`v` of $`F` is a
+  test, so elements $`u` of $`H^{s,p}(A)` pair with it, $`\langle u, v\rangle = u(v)`
+  ({name}`TauCeti.SquareChartPartition.besselPotentialPairing`); on the functional of a smooth $`f`
+  this is $`\int \langle f, v\rangle \, d\mu`. The kernel of the transpose and the elements with
+  $`\langle u, v\rangle = 0` for every smooth solution $`v` of $`Q v = 0` are *topological
+  complements* in $`H^{s,p}(A)`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM)}`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
+* *The elliptic estimate without lower-order term.* On this complement,
+  $`\|u\|_{H^{s,p}} \le C \|u \circ P\|_{H^{s - m,p}}`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_of_pairing_eq_zero)}`exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_of_pairing_eq_zero`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), since the transpose has closed
+  range. On all of $`H^{s,p}(A)` a lower-order term is needed: on the circle $`d/dx` kills the
+  constants.
+* *The kernel projection.* The resulting continuous projection of $`H^{s,p}(A)` onto the kernel
+  ({name}`Submodule.projectionL`) sends the functional of a smooth section $`f` to the functional of
+  its $`L^2`-orthogonal projection $`w` onto the kernel of $`Q`, characterized by $`Q w = 0` and
+  $`\int \langle f, v\rangle \, d\mu = \int \langle w, v\rangle \, d\mu` for every smooth solution
+  $`v` of $`Q v = 0`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_projectionL_eq_integralInnerL`), and the
+  projections agree along the inclusions $`H^{s,p}(A) \subseteq H^{r,p}(A)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.besselPotentialInclusion_projectionL`).
 
 ## The argument
 
-The functionals of the smooth solutions of `Q v = 0` form a finite-dimensional subspace of
-`H^{s,p}(A)` (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_isFormalAdjoint`), on
-which the pairing is nondegenerate, since `⟨v, v⟩ = ∫ ‖v‖² dμ`. So it is a topological complement
-of the elements orthogonal to it (`TauCeti.isTopCompl_map_iInf_ker`). It lies in the kernel of the
-transpose, and the kernel meets the orthogonal elements only in `0`: on smooth sections
-`Γ(F) = P Γ(E) ⊕ ker Q`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`), and an element of the
-kernel vanishes on `P Γ(E)`, while an orthogonal element vanishes on `ker Q`. Hence it is the
-kernel.
+The functionals of the smooth solutions of $`Q v = 0` form a finite-dimensional subspace of
+$`H^{s,p}(A)` ({name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_isFormalAdjoint`),
+on which the pairing is nondegenerate, since $`\langle v, v\rangle = \int \|v\|^2 \, d\mu`. So it is
+a topological complement of the elements orthogonal to it ({name}`TauCeti.isTopCompl_map_iInf_ker`).
+It lies in the kernel of the transpose, and the kernel meets the orthogonal elements only in $`0`:
+on smooth sections $`\Gamma(F) = P \Gamma(E) \oplus \ker Q`
+({name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`), and an element of
+the kernel vanishes on $`P \Gamma(E)`, while an orthogonal element vanishes on $`\ker Q`. Hence it
+is the kernel.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the orthogonal complement of the kernel of an elliptic operator on a compact manifold).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, (3.1)–(3.8)
-  (the `H^{s,p}` estimates for elliptic operators).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, (3.1)–(3.8)
+  (the $`H^{s,p}` estimates for elliptic operators).
 -/
 
 public section
@@ -117,10 +125,11 @@ namespace IsSectionClassicalElliptic
 
 variable (A : SquareChartPartition ι 𝓘(ℝ, CoordinateSpace n) W F) {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Smooth solutions of the adjoint equation lie in every `H^{s,p}`.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator with formal adjoint `Q`. For
-a smooth solution `v` of `Q v = 0`, the `L²` pairing with `v` is `H^{s,p}` for every real `s` and
-`1 < p < ∞`: its transpose by `P` vanishes. -/
+/-- *Smooth solutions of the adjoint equation lie in every $`H^{s,p}`.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator with formal
+adjoint {lean}`Q`. For a smooth solution {lean}`v` of {lean}`Q v = 0`, the $`L^2` pairing with
+{lean}`v` is $`H^{s,p}` for every real {lean}`s` and $`1 < p < \infty`: its transpose by {lean}`P`
+vanishes. -/
 theorem memBesselPotential_integralInnerL
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) (hp : 1 < p)
@@ -143,22 +152,22 @@ variable {κ : Type*} [Fintype κ] (B : SquareChartPartition κ 𝓘(ℝ, Coordi
   (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) (hp : 1 < p)
   (hp_top : p ≠ (∞ : ℝ≥0∞)) (s : ℝ)
 
-/-- The `L²` pairings with the smooth solutions of `Q v = 0`, as elements of `H^{s,p}(A)`. -/
+/-- The $`L^2` pairings with the smooth solutions of $`Q v = 0`, as elements of $`H^{s,p}(A)`. -/
 def kerPairing : LinearMap.ker Q →ₗ[ℝ] A.besselPotentialSpace s p where
   toFun v := A.ofMemBesselPotential
     (memBesselPotential_integralInnerL A hP hPe hPQ hp hp_top s (LinearMap.mem_ker.1 v.property))
   map_add' v w := A.besselPotentialToDistribution_injective (by simp)
   map_smul' c v := A.besselPotentialToDistribution_injective (by simp)
 
-/-- The element `kerPairing A hP hPe hPQ hp hp_top s v` of `H^{s,p}(A)` represents the `L²`
-pairing with `v`. -/
+/-- The element {lean}`kerPairing A hP hPe hPQ hp hp_top s v` of $`H^{s,p}(A)` represents the $`L^2`
+pairing with {lean}`v`. -/
 @[simp]
 theorem besselPotentialToDistribution_kerPairing (v : LinearMap.ker Q) :
     A.besselPotentialToDistribution s p (kerPairing A hP hPe hPQ hp hp_top s v) =
       BundleTest.integralInnerL μ (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) := by
   simp [kerPairing]
 
-/-- The pairings of `H^{s,p}(A)` with the smooth solutions of `Q v = 0`. -/
+/-- The pairings of $`H^{s,p}(A)` with the smooth solutions of $`Q v = 0`. -/
 def kerPairingFunctional : LinearMap.ker Q →ₗ[ℝ] A.besselPotentialSpace s p →L[ℝ] ℝ where
   toFun v := A.besselPotentialPairing s p v
   map_add' v w := by ext u; simp
@@ -168,16 +177,17 @@ omit [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℂ V] [∀ x, IsScal
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F] in
-/-- `kerPairingFunctional A s v` is the pairing with `v`. -/
+/-- {name}`kerPairingFunctional` applied to {lean}`A`, {lean}`s` and {lean}`v` is the pairing with
+{lean}`v`. -/
 @[simp]
 theorem kerPairingFunctional_apply (v : LinearMap.ker Q) (u : A.besselPotentialSpace s p) :
     kerPairingFunctional A s v u = A.besselPotentialPairing s p v u := by
   simp [kerPairingFunctional]
 
 include hμ in
-/-- **Nondegeneracy of the pairing on the smooth kernel of `Q`.** The pairing of the `L²` pairing
-with a smooth solution `v` of `Q v = 0` with `v` itself is `∫ ‖v‖² dμ`, so it vanishes only for
-`v = 0`. -/
+/-- *Nondegeneracy of the pairing on the smooth kernel of {lean}`Q`.* The pairing of the $`L^2`
+pairing with a smooth solution {lean}`v` of {lean}`Q v = 0` with {lean}`v` itself is
+$`\int \|v\|^2 \, d\mu`, so it vanishes only for $`v = 0`. -/
 theorem eq_zero_of_kerPairingFunctional_kerPairing_eq_zero {v : LinearMap.ker Q}
     (hv : kerPairingFunctional A s v (kerPairing A hP hPe hPQ hp hp_top s v) = 0) : v = 0 := by
   have := hμ.isPositiveDensityMeasure.isOpenPosMeasure
@@ -189,15 +199,15 @@ theorem eq_zero_of_kerPairingFunctional_kerPairing_eq_zero {v : LinearMap.ker Q}
   simpa [BundleTest.integralInnerL_apply] using hv
 
 include hμ in
-/-- The `L²` pairings with the smooth solutions of `Q v = 0` determine the solution. -/
+/-- The $`L^2` pairings with the smooth solutions of $`Q v = 0` determine the solution. -/
 theorem kerPairing_injective : Function.Injective (kerPairing A hP hPe hPQ hp hp_top s) :=
   (injective_iff_map_eq_zero _).2 fun _ hv ↦
     eq_zero_of_kerPairingFunctional_kerPairing_eq_zero A hμ hP hPe hPQ hp hp_top s
       (by rw [hv, map_zero])
 
 include hμ hE hF in
-/-- The `L²` pairings with the smooth kernel of `Q` and the elements `L²`-orthogonal to it are
-topological complements in `H^{s,p}(A)`. -/
+/-- The $`L^2` pairings with the smooth kernel of {lean}`Q` and the elements $`L^2`-orthogonal to it
+are topological complements in $`H^{s,p}(A)`. -/
 private theorem isTopCompl_range_kerPairing :
     (LinearMap.range (kerPairing A hP hPe hPQ hp hp_top s)).IsTopCompl
       (⨅ v : LinearMap.ker Q, (A.besselPotentialPairing s p v).ker) := by
@@ -213,8 +223,9 @@ private theorem isTopCompl_range_kerPairing :
   exact ⟨fun h v ↦ h v, fun h v ↦ h ⟨v, trivial⟩⟩
 
 include hμ hE hF hPe hPQ in
-/-- An element of `H^{s,p}(A)` whose transpose by `P` vanishes and which is `L²`-orthogonal to the
-smooth kernel of `Q` is zero: on smooth sections `Γ(F) = P Γ(E) ⊕ ker Q`. -/
+/-- An element of $`H^{s,p}(A)` whose transpose by {lean}`P` vanishes and which is $`L^2`-orthogonal
+to the smooth kernel of {lean}`Q` is zero: on smooth sections
+$`\Gamma(F) = P \Gamma(E) \oplus \ker Q`. -/
 private theorem eq_zero_of_mem_ker_of_mem_iInf {u : A.besselPotentialSpace s p}
     (hu : A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top u = 0)
     (hv : u ∈ ⨅ v : LinearMap.ker Q, (A.besselPotentialPairing s p v).ker) : u = 0 := by
@@ -240,7 +251,8 @@ private theorem eq_zero_of_mem_ker_of_mem_iInf {u : A.besselPotentialSpace s p}
   simp [hw']
 
 include hμ hE hF in
-/-- The transpose by `P` vanishes exactly on the `L²` pairings with the smooth kernel of `Q`. -/
+/-- The transpose by {lean}`P` vanishes exactly on the $`L^2` pairings with the smooth kernel of
+{lean}`Q`. -/
 theorem ker_eq_range_kerPairing :
     (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top).ker =
       LinearMap.range (kerPairing A hP hPe hPQ hp hp_top s) := by
@@ -261,12 +273,12 @@ theorem ker_eq_range_kerPairing :
   simpa [hb0] using ha
 
 include hμ hE hF hPe hPQ in
-/-- **The kernel of the transpose of an elliptic operator on `H^{s,p}`.** On a compact manifold
-with a finite measure `μ` having a smooth positive density, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m` and `Q` a formal adjoint of `P` for `μ` and
-Hermitian fibre metrics. For `1 < p < ∞` and real `s`, an element of `H^{s,p}(A)` is annihilated by
-the transpose `T ↦ T ∘ P` exactly when it represents the `L²` pairing with a smooth solution `v` of
-`Q v = 0`. -/
+/-- *The kernel of the transpose of an elliptic operator on $`H^{s,p}`.* On a compact manifold with
+a finite measure {lean}`μ` having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)` be
+an elliptic classical pseudodifferential operator of order {lean}`m` and {lean}`Q` a formal adjoint
+of {lean}`P` for {lean}`μ` and Hermitian fibre metrics. For $`1 < p < \infty` and real {lean}`s`, an
+element of $`H^{s,p}(A)` is annihilated by the transpose $`T \mapsto T \circ P` exactly when it
+represents the $`L^2` pairing with a smooth solution $`v` of $`Q v = 0`. -/
 theorem besselPotentialSectionPseudodifferentialDualCLM_eq_zero_iff
     {u : A.besselPotentialSpace s p} :
     A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top u = 0 ↔
@@ -282,12 +294,13 @@ theorem besselPotentialSectionPseudodifferentialDualCLM_eq_zero_iff
     exact LinearMap.mem_range_self _ _
 
 include hμ hE hF hPe hPQ in
-/-- **The kernel of an elliptic operator and its orthogonal complement in `H^{s,p}`.** On a compact
-manifold with a finite measure `μ` having a smooth positive density, let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m` and `Q` a formal adjoint of `P` for `μ`
-and Hermitian fibre metrics. For `1 < p < ∞` and real `s`, the kernel of the transpose
-`T ↦ T ∘ P` on `H^{s,p}(A)` and the elements `u` with `⟨u, v⟩ = 0` for every smooth solution `v` of
-`Q v = 0` are topological complements. -/
+/-- *The kernel of an elliptic operator and its orthogonal complement in $`H^{s,p}`.* On a compact
+manifold with a finite measure {lean}`μ` having a smooth positive density, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` and {lean}`Q` a formal adjoint of {lean}`P` for {lean}`μ` and Hermitian fibre metrics. For
+$`1 < p < \infty` and real {lean}`s`, the kernel of the transpose $`T \mapsto T \circ P` on
+$`H^{s,p}(A)` and the elements $`u` with $`\langle u, v\rangle = 0` for every smooth solution $`v`
+of $`Q v = 0` are topological complements. -/
 theorem isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM :
     (A.besselPotentialSectionPseudodifferentialDualCLM B s p hP hp hp_top).ker.IsTopCompl
       (⨅ v : LinearMap.ker Q, (A.besselPotentialPairing s p v).ker) := by
@@ -295,12 +308,12 @@ theorem isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM :
   exact isTopCompl_range_kerPairing A hμ hE hF hP hPe hPQ hp hp_top s
 
 include hμ hE hF hPe hPQ in
-/-- **The elliptic estimate on `H^{s,p}` without lower-order term.** On a compact manifold with a
-finite measure `μ` having a smooth positive density, let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m` and `Q` a formal adjoint of `P` for `μ` and Hermitian
-fibre metrics. For `1 < p < ∞` and real `s` there is `C > 0` with
-`‖u‖_{H^{s,p}} ≤ C ‖u ∘ P‖_{H^{s - m,p}}` for every `u ∈ H^{s,p}(A)` with `⟨u, v⟩ = 0` for every
-smooth solution `v` of `Q v = 0`. -/
+/-- *The elliptic estimate on $`H^{s,p}` without lower-order term.* On a compact manifold with a
+finite measure {lean}`μ` having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)` be an
+elliptic classical pseudodifferential operator of order {lean}`m` and {lean}`Q` a formal adjoint of
+{lean}`P` for {lean}`μ` and Hermitian fibre metrics. For $`1 < p < \infty` and real {lean}`s` there
+is $`C > 0` with $`\|u\|_{H^{s,p}} \le C \|u \circ P\|_{H^{s - m,p}}` for every $`u \in H^{s,p}(A)`
+with $`\langle u, v\rangle = 0` for every smooth solution $`v` of $`Q v = 0`. -/
 theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_of_pairing_eq_zero :
     ∃ C > 0, ∀ u : A.besselPotentialSpace s p,
       (∀ v, Q v = 0 → A.besselPotentialPairing s p v u = 0) →
@@ -312,12 +325,13 @@ theorem exists_norm_le_mul_norm_besselPotentialSectionPseudodifferentialDualCLM_
       hp_top s)
   exact ⟨C, hC, fun u hu ↦ h u (Submodule.mem_iInf _ |>.2 fun v ↦ hu v v.property)⟩
 
-/-- **The kernel projection on `H^{s,p}` extends the `L²`-orthogonal projection.** In the setting of
-`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM`,
-the projection of `H^{s,p}(A)` onto the kernel of the transpose of `P`, along the elements
-`L²`-orthogonal to the smooth kernel of `Q`, sends the element representing the `L²` pairing with a
-smooth section `f` to the `L²` pairing with the smooth `w` with `Q w = 0` and
-`∫ ⟪f, v⟫ dμ = ∫ ⟪w, v⟫ dμ` for every smooth solution `v` of `Q v = 0`. -/
+/-- *The kernel projection on $`H^{s,p}` extends the $`L^2`-orthogonal projection.* In the setting
+of {name}`isTopCompl_ker_besselPotentialSectionPseudodifferentialDualCLM`, the projection of
+$`H^{s,p}(A)` onto the kernel of the transpose of {lean}`P`, along the elements $`L^2`-orthogonal to
+the smooth kernel of {lean}`Q`, sends the element representing the $`L^2` pairing with a smooth
+section {lean}`f` to the $`L^2` pairing with the smooth $`w` with $`Q w = 0` and
+$`\int \langle f, v\rangle \, d\mu = \int \langle w, v\rangle \, d\mu` for every smooth solution
+$`v` of $`Q v = 0`. -/
 theorem exists_projectionL_eq_integralInnerL {f : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     {u : A.besselPotentialSpace s p}
     (hu : A.besselPotentialToDistribution s p u = BundleTest.integralInnerL μ f) :
@@ -343,7 +357,8 @@ theorem exists_projectionL_eq_integralInnerL {f : Cₛ^∞⟮𝓘(ℝ, Coordinat
     A.besselPotentialPairing_of_eq_integralInnerL hπ] at hv'
   exact hv'
 
-/-- **The kernel projections on `H^{s,p}` agree along the inclusions `H^{s,p} ⊆ H^{r,p}`.** -/
+/-- *The kernel projections on $`H^{s,p}` agree along the inclusions $`H^{s,p} \subseteq H^{r,p}`.*
+-/
 theorem besselPotentialInclusion_projectionL {r : ℝ} (hrs : r ≤ s)
     (u : A.besselPotentialSpace s p) :
     A.besselPotentialInclusion hrs

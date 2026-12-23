@@ -12,61 +12,72 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.Composition.Parametrix
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full symbol of a composition in a chart
 
-Let `M` be a manifold modelled on `ℝⁿ` and `e` a chart of its maximal atlas. A classical symbol `a`
-is a full symbol of an operator `P` in `e` (`TauCeti.HasChartFullSymbol`) when every compression
-`φ P ψ` by cutoffs in the chart agrees with the chart quantization `φ Op_e(a) ψ` modulo order
-`-∞`. This file shows that if `a` and `b` are full symbols in `e` of classical pseudodifferential
-operators `P` and `Q`, then every classical symbol `c ∼ ∑ₖ sharpTerm a b k`, an asymptotic sum of
-the terms of the composition expansion of `a` and `b`, is a full symbol of `P ∘ Q` in `e`
-(`TauCeti.HasChartFullSymbol.comp`). Since asymptotic sums are unique modulo smoothing symbols,
-taking full symbols in a chart turns the composition of operators into the composition `#` of
-symbols, modulo order `-∞` on both sides. Unlike
-`TauCeti.classicalPrincipalSymbol_comp`, which only gives the product `σ(P) σ(Q)` of the leading
-terms, this keeps all the lower order terms of the composition.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`e` a chart of its maximal atlas. A
+classical symbol $`a` is a full symbol of an operator $`P` in $`e`
+({name}`TauCeti.HasChartFullSymbol`) when every compression $`\varphi P \psi` by cutoffs in the
+chart agrees with the chart quantization $`\varphi \operatorname{Op}_e(a) \psi` modulo order
+$`-\infty`. This file shows that if $`a` and $`b` are full symbols in $`e` of classical
+pseudodifferential operators $`P` and $`Q`, then every classical symbol
+$`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, an asymptotic sum of the terms of the
+composition expansion of $`a` and $`b`, is a full symbol of $`P \circ Q` in $`e`
+({forward}`TauCeti.HasChartFullSymbol.comp`). Since asymptotic sums are unique modulo smoothing
+symbols, taking full symbols in a chart turns the composition of operators into the composition
+$`\#` of symbols, modulo order $`-\infty` on both sides. Unlike
+{name}`TauCeti.classicalPrincipalSymbol_comp`, which only gives the product $`\sigma(P) \sigma(Q)`
+of the leading terms, this keeps all the lower order terms of the composition.
 
-Applied to the two bracketings of a composition `P ∘ Q ∘ R` of three operators, this shows that the
-composition of full symbols is associative modulo order `-∞`: the two bracketings
-`(a # b) # c` and `a # (b # c)` of their full symbols are full symbols of the same operator, so they
-are compatible (`TauCeti.HasChartFullSymbol.isChartSymbolCompatible_sharpTerm_assoc`).
+Applied to the two bracketings of a composition $`P \circ Q \circ R` of three operators, this shows
+that the composition of full symbols is associative modulo order $`-\infty`: the two bracketings
+$`(a \# b) \# c` and $`a \# (b \# c)` of their full symbols are full symbols of the same operator,
+so they are compatible
+({forward}`TauCeti.HasChartFullSymbol.isChartSymbolCompatible_sharpTerm_assoc`).
 
 ## Proof outline
 
-Fix cutoffs `φ`, `ψ` in the chart target, a cutoff `χ` equal to `1` near the support of `φ` and a
-cutoff `χ₂` equal to `1` on the support of `χ`, all read on `M` through the chart. Since `χ₂ χ = χ`,
-`φ P Q ψ = (φ P χ₂) (χ Q ψ) + φ P (1 - χ) Q ψ`, and the second term has order `-∞` by
-pseudolocality
-(`TauCeti.mulLeft_comp_comp_mulLeft_sub_comp_mem_smoothingPseudodifferentialOperators`). Up to
-order `-∞` the factors of the first term are the chart quantizations of `a` by `φ`, `χ₂` and of `b`
-by `χ`, `ψ`, whose composition is the chart quantization of `a # (χ b)` by
-`φ`, `ψ` (`OpenPartialHomeomorph.chartQuantization_comp_chartQuantization`). For a smooth `θ` equal
-to `1` on the support of `φ` and with `χ = 1` near the support of `θ`, the symbol `a # (χ b)` may be
-replaced by `(θ a) # (χ b)` where `φ ≠ 0`, and this is `θ c` up to a smoothing symbol
-(`TauCeti.Symbol.isSmoothing_smulLeft_sharp_sub_of_isAsymptoticSum`), since `χ b = b` near the
-support of `θ`. Chart quantizations of smoothing symbols have order `-∞`
-(`OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodifferentialOperators`).
+Fix cutoffs $`\varphi`, $`\psi` in the chart target, a cutoff $`\chi` equal to $`1` near the support
+of $`\varphi` and a cutoff $`\chi_2` equal to $`1` on the support of $`\chi`, all read on $`M`
+through the chart. Since $`\chi_2 \chi = \chi`,
+$`\varphi P Q \psi = (\varphi P \chi_2) (\chi Q \psi) + \varphi P (1 - \chi) Q \psi`, and the second
+term has order $`-\infty` by pseudolocality
+({name}`TauCeti.mulLeft_comp_comp_mulLeft_sub_comp_mem_smoothingPseudodifferentialOperators`). Up to
+order $`-\infty` the factors of the first term are the chart quantizations of $`a` by $`\varphi`,
+$`\chi_2` and of $`b` by $`\chi`, $`\psi`, whose composition is the chart quantization of
+$`a \# (\chi b)` by $`\varphi`, $`\psi`
+({forward}`OpenPartialHomeomorph.chartQuantization_comp_chartQuantization`). For a smooth $`\theta`
+equal to $`1` on the support of $`\varphi` and with $`\chi = 1` near the support of $`\theta`, the
+symbol $`a \# (\chi b)` may be replaced by $`(\theta a) \# (\chi b)` where $`\varphi \ne 0`, and
+this is $`\theta c` up to a smoothing symbol
+({name}`TauCeti.Symbol.isSmoothing_smulLeft_sharp_sub_of_isAsymptoticSum`), since $`\chi b = b` near
+the support of $`\theta`. Chart quantizations of smoothing symbols have order $`-\infty`
+({name}`OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodifferentialOperators`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.chartQuantization_comp_chartQuantization`: the composition of the chart
-  quantizations of `a` by `φ`, `χ₂` and of `b` by `χ`, `ψ` is the chart quantization of `a # (χ b)`
-  by `φ`, `ψ`, when `χ₂ = 1` on the support of `χ`.
-* `chartQuantization_sharp_smulLeft_sub_mem_smoothingPseudodifferentialOperators`, in the namespace
-  `OpenPartialHomeomorph`: for `χ = 1` near the support of `φ` and `c ∼ ∑ₖ sharpTerm a b k`, the
-  chart quantizations of `a # (χ b)` and of `c` by `φ`, `ψ` differ by an operator of order `-∞`.
-* `TauCeti.HasChartFullSymbol.comp`: the full symbol of a composition in a chart is an asymptotic
-  sum of the terms of the composition expansion of the full symbols of the factors.
-* `TauCeti.HasChartFullSymbol.isChartSymbolCompatible_sharpTerm_assoc`: **associativity** of the
-  composition of full symbols in a chart, modulo order `-∞`.
+* {forward}`OpenPartialHomeomorph.chartQuantization_comp_chartQuantization`: the composition of the
+  chart quantizations of $`a` by $`\varphi`, $`\chi_2` and of $`b` by $`\chi`, $`\psi` is the chart
+  quantization of $`a \# (\chi b)` by $`\varphi`, $`\psi`, when $`\chi_2 = 1` on the support of
+  $`\chi`.
+* {forward (full := OpenPartialHomeomorph.chartQuantization_sharp_smulLeft_sub_mem_smoothingPseudodifferentialOperators)}`chartQuantization_sharp_smulLeft_sub_mem_smoothingPseudodifferentialOperators`,
+  in the namespace {name}`OpenPartialHomeomorph`: for $`\chi = 1` near the support of $`\varphi` and
+  $`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, the chart quantizations of $`a \# (\chi b)`
+  and of $`c` by $`\varphi`, $`\psi` differ by an operator of order $`-\infty`.
+* {forward}`TauCeti.HasChartFullSymbol.comp`: the full symbol of a composition in a chart is an
+  asymptotic sum of the terms of the composition expansion of the full symbols of the factors.
+* {forward}`TauCeti.HasChartFullSymbol.isChartSymbolCompatible_sharpTerm_assoc`: *associativity* of
+  the composition of full symbols in a chart, modulo order $`-\infty`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.8
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.8
   and Definition 18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §2 and §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §2 and §8.
 -/
 
 public section
@@ -84,10 +95,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 include he
 
-/-- **The composition of two chart quantizations.** Let `χ₂` be equal to `1` on the support of
-`χ`. The composition of the chart quantization of `a` by `φ` and `χ₂` with that of `b` by `χ` and
-`ψ` is the chart quantization by `φ` and `ψ` of the composition symbol `a # (χ b)`, the symbol of
-`Op(a) χ Op(b)`. -/
+/-- *The composition of two chart quantizations.* Let {lean}`χ₂` be equal to $`1` on the support of
+{lean}`χ`. The composition of the chart quantization of {lean}`a` by {lean}`φ` and {lean}`χ₂` with
+that of {lean}`b` by {lean}`χ` and {lean}`ψ` is the chart quantization by {lean}`φ` and {lean}`ψ` of
+the composition symbol $`a \# (\chi b)`, the symbol of
+$`\operatorname{Op}(a) \chi \operatorname{Op}(b)`.
+-/
 theorem chartQuantization_comp_chartQuantization {φ ψ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχ₂ : ∀ y ∈ tsupport χ, χ₂ y = 1) (a : ClassicalSymbol n ℂ ℂ m')
     (b : ClassicalSymbol n ℂ ℂ m) :
@@ -127,11 +140,12 @@ theorem chartQuantization_comp_chartQuantization {φ ψ χ χ₂ : 𝓓(⟨e.tar
   · rw [LinearMap.comp_apply, chartQuantization_apply_of_notMem he φ χ₂ a _ hp,
       chartQuantization_apply_of_notMem he φ ψ _ u hp]
 
-/-- **Localized chart quantizations of a composition symbol.** Let `χ` be equal to `1` near the
-support of `φ`, and let `c ∼ ∑ₖ sharpTerm a b k` be a classical symbol with the composition
-expansion of `a` and `b`. Then the chart quantizations of `a # (χ b)` and of `c` by `φ` and `ψ`
-differ by an operator of order `-∞`: where `φ ≠ 0`, the factor `χ` is invisible to the terms of the
-expansion. -/
+/-- *Localized chart quantizations of a composition symbol.* Let {lean}`χ` be equal to $`1` near the
+support of {lean}`φ`, and let $`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)` be a classical
+symbol with the composition expansion of {lean}`a` and {lean}`b`. Then the chart quantizations of
+$`a \# (\chi b)` and of {lean}`c` by {lean}`φ` and {lean}`ψ` differ by an operator of order
+$`-\infty`: where $`\varphi \ne 0`, the factor {lean}`χ` is invisible to the terms of the expansion.
+-/
 theorem chartQuantization_sharp_smulLeft_sub_mem_smoothingPseudodifferentialOperators
     {φ ψ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχφ : ∀ᶠ y in 𝓝ˢ (tsupport φ), χ y = 1)
     (a : ClassicalSymbol n ℂ ℂ m') (b : ClassicalSymbol n ℂ ℂ m)
@@ -181,11 +195,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
 
-/-- **The full symbol of a composition.** Let `P` and `Q` be classical pseudodifferential
-operators with full symbols `a` and `b` in the chart `e`. Then every classical symbol `c` with
-`c ∼ ∑ₖ sharpTerm a b k`, an asymptotic sum of the terms
-`((-i)^k / k!) ∑_{|w| = k} ∂_ξ^w a ∘ ∂_x^w b` of the composition expansion of `a` and `b`, is a full
-symbol of `P ∘ Q` in `e`. -/
+/-- *The full symbol of a composition.* Let {lean}`P` and {lean}`Q` be classical pseudodifferential
+operators with full symbols {lean}`a` and {lean}`b` in the chart {lean}`e`. Then every classical
+symbol {lean}`c` with $`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, an asymptotic sum of the
+terms $`((-i)^k / k!) \sum_{|w| = k} \partial_\xi^w a \circ \partial_x^w b` of the composition
+expansion of {lean}`a` and {lean}`b`, is a full symbol of $`P \circ Q` in {lean}`e`. -/
 theorem HasChartFullSymbol.comp (hP : P ∈ classicalPseudodifferentialOperators μ')
     (hQ : Q ∈ classicalPseudodifferentialOperators μ) {a : ClassicalSymbol n ℂ ℂ m'}
     {b : ClassicalSymbol n ℂ ℂ m} {c : ClassicalSymbol n ℂ ℂ (m' + m)}
@@ -232,13 +246,15 @@ theorem HasChartFullSymbol.comp (hP : P ∈ classicalPseudodifferentialOperators
       ((hasChartFullSymbol_iff he b).1 hb χ ψ)))
     (e.chartQuantization_sharp_smulLeft_sub_mem_smoothingPseudodifferentialOperators he hχ a b hc)
 
-/-- **Associativity of the composition of full symbols.** Let `P`, `Q` and `R` be classical
-pseudodifferential operators with full symbols `a`, `b` and `c` in the chart `e`, and let
-`d ∼ ∑ₖ sharpTerm a b k` and `d' ∼ ∑ₖ sharpTerm b c k` be asymptotic sums of the composition
-expansions of `a` with `b` and of `b` with `c`. Then every asymptotic sum `f ∼ ∑ₖ sharpTerm d c k`,
-a bracketing `(a # b) # c`, is compatible in `e` with every asymptotic sum
-`f' ∼ ∑ₖ sharpTerm a d' k`, a bracketing `a # (b # c)`: their chart quantizations agree modulo order
-`-∞`. Both are full symbols of `P ∘ Q ∘ R`. -/
+/-- *Associativity of the composition of full symbols.* Let {lean}`P`, {lean}`Q` and {lean}`R` be
+classical pseudodifferential operators with full symbols {lean}`a`, {lean}`b` and {lean}`c` in the
+chart {lean}`e`, and let $`d \sim \sum_k \operatorname{sharpTerm}(a, b, k)` and
+$`d' \sim \sum_k \operatorname{sharpTerm}(b, c, k)` be asymptotic sums of the composition expansions
+of {lean}`a` with {lean}`b` and of {lean}`b` with {lean}`c`. Then every asymptotic sum
+$`f \sim \sum_k \operatorname{sharpTerm}(d, c, k)`, a bracketing $`(a \# b) \# c`, is compatible in
+{lean}`e` with every asymptotic sum $`f' \sim \sum_k \operatorname{sharpTerm}(a, d', k)`, a
+bracketing $`a \# (b \# c)`: their chart quantizations agree modulo order $`-\infty`. Both are full
+symbols of $`P \circ Q \circ R`. -/
 theorem HasChartFullSymbol.isChartSymbolCompatible_sharpTerm_assoc {μ'' m'' : ℝ}
     {R : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}

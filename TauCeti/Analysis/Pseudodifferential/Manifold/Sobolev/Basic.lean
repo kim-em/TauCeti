@@ -11,86 +11,98 @@ public import TauCeti.Geometry.Manifold.Sobolev.Completion
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace
 import TauCeti.Analysis.Sobolev.BesselPotential.LocalizedChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev estimates for classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ` and `P` a classical pseudodifferential operator of order `m`
-on `M` (`TauCeti.classicalPseudodifferentialOperators`). A complex-valued smooth function `u` on
-`M` is read in a chart `e` of the maximal atlas through a cutoff `φ` with compact support in the
-chart target as the Schwartz function `φ · (u ∘ e⁻¹)` on `ℝⁿ`
-(`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Following Taylor, for `1 < p < ∞` an
-`Lᵖ` Sobolev norm of `u` on a compact manifold is `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}` for finitely
-many charts `e'ᵢ` and cutoffs `ψᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, with the
-Bessel-potential spaces `H^{s,p}(ℝⁿ)`. For `p = 2` it is equivalent to Taylor's Hilbert norm
-`(∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖²_{H^s})^{1/2}`. This file proves that `P` loses `m` orders in these
-norms: for every real `s` and `1 < p < ∞` there is a constant `C` such that
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`P` a classical pseudodifferential operator
+of order $`m` on $`M` ({name}`TauCeti.classicalPseudodifferentialOperators`). A complex-valued
+smooth function $`u` on $`M` is read in a chart $`e` of the maximal atlas through a cutoff
+$`\varphi` with compact support in the chart target as the Schwartz function
+$`\varphi \cdot (u \circ e^{-1})` on $`\mathbb{R}^n`
+({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Following Taylor, for $`1 < p < \infty`
+an $`L^p` Sobolev norm of $`u` on a compact manifold is
+$`\sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|_{H^{s,p}}` for finitely many charts $`e'_i` and
+cutoffs $`\psi_i` whose readings $`\psi_i \circ e'_i` on $`M` add up to $`1`, with the
+Bessel-potential spaces $`H^{s,p}(\mathbb{R}^n)`. For $`p = 2` it is equivalent to Taylor's Hilbert
+norm $`\left(\sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|^2_{H^s}\right)^{1/2}`. This file proves
+that $`P` loses $`m` orders in these norms: for every real $`s` and $`1 < p < \infty` there is a
+constant $`C` such that
 
-`∑ⱼ ‖φⱼ · ((P u) ∘ eⱼ⁻¹)‖_{H^{s - m,p}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`
+$`\sum_j \|\varphi_j \cdot ((P u) \circ e_j^{-1})\|_{H^{s - m,p}} \le C \sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|_{H^{s,p}}`
 
-for every smooth `u`, where `(eⱼ, φⱼ)` is any finite family of charts and cutoffs
-(`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`).
-This is the a priori estimate through which `P` extends to a bounded operator
-`H^{s,p}(M) → H^{s - m,p}(M)`, the starting point of the Fredholm theory of elliptic operators on
-compact manifolds and of their `Lᵖ` elliptic estimates. Taking for `P` the identity, an operator
-of order `0`, it also compares the norms of two such partitions.
+for every smooth $`u`, where $`(e_j, \varphi_j)` is any finite family of charts and cutoffs
+({forward}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`).
+This is the a priori estimate through which $`P` extends to a bounded operator
+$`H^{s,p}(M) \to H^{s - m,p}(M)`, the starting point of the Fredholm theory of elliptic operators on
+compact manifolds and of their $`L^p` elliptic estimates. Taking for $`P` the identity, an operator
+of order $`0`, it also compares the norms of two such partitions.
 
-**Extension to Sobolev spaces.** With `H^s(M)` the closure of the chart readings of smooth functions
-in the Hilbert sum `⨁ᵢ H^s(ℝⁿ)` (`TauCeti.chartSobolevSpace`), the estimate in its Hilbert norm
-(`TauCeti.exists_norm_chartReading_apply_le`) makes the continuous extension
-`TauCeti.chartSobolevExtension` of `P` to `H^s(M) → H^t(M)`, `t ≤ s - m`, agree with `P` on smooth
-functions (`TauCeti.chartSobolevExtension_toChartSobolevSpace_of_mem`). These extensions compose
-(`TauCeti.chartSobolevExtension_comp_of_mem`), commute with the inclusions between the Sobolev
-spaces
-(`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem`),
-and by Rellich's theorem they are compact when `t < s - m`
-(`TauCeti.isCompactOperator_chartSobolevExtension_of_mem`), in particular for operators of negative
-order.
+*Extension to Sobolev spaces.* With $`H^s(M)` the closure of the chart readings of smooth functions
+in the Hilbert sum $`\bigoplus_i H^s(\mathbb{R}^n)` ({name}`TauCeti.chartSobolevSpace`), the
+estimate in its Hilbert norm ({forward}`TauCeti.exists_norm_chartReading_apply_le`) makes the
+continuous extension {name}`TauCeti.chartSobolevExtension` of $`P` to $`H^s(M) \to H^t(M)`,
+$`t \le s - m`, agree with $`P` on smooth functions
+({forward}`TauCeti.chartSobolevExtension_toChartSobolevSpace_of_mem`). These extensions compose
+({forward}`TauCeti.chartSobolevExtension_comp_of_mem`), commute with the inclusions between the
+Sobolev spaces
+({forward}`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem`),
+and by Rellich's theorem they are compact when $`t < s - m`
+({forward}`TauCeti.isCompactOperator_chartSobolevExtension_of_mem`), in particular for operators of
+negative order.
 
 ## The argument
 
 These are the chart-patching estimates of
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`,
-`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_le_sum` and
-`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_apply_le_sum` for the source norm `H^{s,p}` and
-the target norm `H^{s - m,p}`. Their hypotheses hold because the inclusion of Schwartz functions in
-`H^{s,p}` is injective (`SchwartzMap.toBesselPotentialSpaceCLM_injective`), localized changes of
-variables are bounded on `H^{s,p}`
-(`BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp`), and `Op(a)` is
-bounded `H^{s,p} → H^{s - m,p}` for every uniform symbol `a` of order `m`, in particular for every
-symbol with compact spatial support
-(`TauCeti.Symbol.IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le`).
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_mulLeft_le`,
+{name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_apply_le_sum` and
+{name}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_apply_le_sum` for the source norm
+$`H^{s,p}` and the target norm $`H^{s - m,p}`. Their hypotheses hold because the inclusion of
+Schwartz functions in $`H^{s,p}` is injective
+({name}`SchwartzMap.toBesselPotentialSpaceCLM_injective`), localized changes of variables are
+bounded on $`H^{s,p}`
+({name}`BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp`), and
+$`\operatorname{Op}(a)` is bounded $`H^{s,p} \to H^{s - m,p}` for every uniform symbol $`a` of order
+$`m`, in particular for every symbol with compact spatial support
+({name}`TauCeti.Symbol.IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le`).
 
 ## Main results
 
-* `TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le`: the
-  estimate between two charts, in `H^{s - m,p}` and `H^{s,p}` for `1 < p < ∞`.
-* `TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`: the
-  Sobolev estimate `‖P u‖_{H^{s - m,p}} ≤ C ‖u‖_{H^{s,p}}` in these norms, for `1 < p < ∞`.
-* `TauCeti.IsProperlySupported.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_sum`: on
-  any manifold, the reading of `P u` in one chart is bounded by the readings of `u` through
-  cutoffs adding up to `1` on a compact set depending only on `P` and the chart cutoff.
-* `TauCeti.chartSobolevExtension_toChartSobolevSpace_of_mem`: `P` extends to a bounded operator
-  `H^s(M) → H^t(M)` for `t ≤ s - m`.
-* `TauCeti.isCompactOperator_chartSobolevExtension_of_mem`: the extension is compact for
-  `t < s - m`.
-* `TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem`:
-  the extensions commute with the inclusions `H^{s'}(M) ⊆ H^s(M)`.
-* `TauCeti.chartSobolevExtension_add_of_mem`, `TauCeti.chartSobolevExtension_sub_of_mem` and
-  `TauCeti.chartSobolevExtension_sum_of_mem`: the extension of a sum, a difference or a finite sum
-  is the sum, the difference or the sum of the extensions.
-* `TauCeti.exists_norm_chartReading_complexCutoffPullback_quantizeSchwartzValue_le`: for a symbol
-  `T` of order `m` with compact spatial support and cutoffs `ψ`, `θ` in a chart `e`, the operator
-  `u ↦ (θ · Op(T) (ψ · (u ∘ e⁻¹))) ∘ e` is bounded from order `r` to order `r - m` in the chart
-  Sobolev norms, with a constant proportional to `‖Op(T)‖_{H^r → H^{r - m}}`.
+* {forward}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le`:
+  the estimate between two charts, in $`H^{s - m,p}` and $`H^{s,p}` for $`1 < p < \infty`.
+* {forward}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`:
+  the Sobolev estimate $`\|P u\|_{H^{s - m,p}} \le C \|u\|_{H^{s,p}}` in these norms, for
+  $`1 < p < \infty`.
+* {forward}`TauCeti.IsProperlySupported.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_sum`:
+  on any manifold, the reading of $`P u` in one chart is bounded by the readings of $`u` through
+  cutoffs adding up to $`1` on a compact set depending only on $`P` and the chart cutoff.
+* {forward}`TauCeti.chartSobolevExtension_toChartSobolevSpace_of_mem`: $`P` extends to a bounded
+  operator $`H^s(M) \to H^t(M)` for $`t \le s - m`.
+* {forward}`TauCeti.isCompactOperator_chartSobolevExtension_of_mem`: the extension is compact for
+  $`t < s - m`.
+* {forward}`TauCeti.chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem`:
+  the extensions commute with the inclusions $`H^{s'}(M) \subseteq H^s(M)`.
+* {forward}`TauCeti.chartSobolevExtension_add_of_mem`,
+  {forward}`TauCeti.chartSobolevExtension_sub_of_mem` and
+  {forward}`TauCeti.chartSobolevExtension_sum_of_mem`: the extension of a sum, a difference or a
+  finite sum is the sum, the difference or the sum of the extensions.
+* {forward}`TauCeti.exists_norm_chartReading_complexCutoffPullback_quantizeSchwartzValue_le`: for a
+  symbol $`T` of order $`m` with compact spatial support and cutoffs $`\psi`, $`\theta` in a chart
+  $`e`, the operator
+  $`u \mapsto (\theta \cdot \operatorname{Op}(T) (\psi \cdot (u \circ e^{-1}))) \circ e` is bounded
+  from order $`r` to order $`r - m` in the chart Sobolev norms, with a constant proportional to
+  $`\|\operatorname{Op}(T)\|_{H^r \to H^{r - m}}`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds, defined through a partition of unity and charts).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31)
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31)
   and §8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1, Theorem 18.1.13 and Definition 18.1.20.
 -/
 
@@ -111,13 +123,15 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ}
   {e e' : OpenPartialHomeomorph M (CoordinateSpace n)} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Sobolev estimate between two charts.** Let `P` be a classical pseudodifferential
-operator of order `m`, `φ` a cutoff in a chart `e` and `ψ` a cutoff in a chart `e'`, with `Ψ` the
-smooth function `ψ ∘ e'` on `M`, extended by `0`. For every real `s` and `1 < p < ∞` there is a
-constant `C` such that for every smooth `g` on `M`, the reading `φ · (P (Ψ g) ∘ e⁻¹)` of `P (Ψ g)`
-in `e` satisfies
+/-- *The Sobolev estimate between two charts.* Let {lean}`P` be a classical pseudodifferential
+operator of order {lean}`m`, {lean}`φ` a cutoff in a chart {lean}`e` and {lean}`ψ` a cutoff in a
+chart {lean}`e'`, with $`\Psi` the smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`.
+For every real {lean}`s` and $`1 < p < \infty` there is a constant $`C` such that for every smooth
+$`g` on {lean}`M`, the reading $`\varphi \cdot (P(\Psi g) \circ e^{-1})` of $`P(\Psi g)` in
+{lean}`e` satisfies
 
-`‖φ · (P (Ψ g) ∘ e⁻¹)‖_{H^{s - m,p}} ≤ C ‖ψ · (g ∘ e'⁻¹)‖_{H^{s,p}}`. -/
+$`\|\varphi \cdot (P(\Psi g) \circ e^{-1})\|_{H^{s - m,p}} \le C \|\psi \cdot (g \circ e'^{-1})\|_{H^{s,p}}`.
+-/
 theorem exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_mulLeft_le
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ classicalPseudodifferentialOperators m)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -138,14 +152,17 @@ theorem exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_mu
       ⟨C, hC⟩)
     he he' φ ψ
 
-/-- **Sobolev estimate for classical pseudodifferential operators on a manifold.** Let `P` be a
-classical pseudodifferential operator of order `m` and `ψᵢ` finitely many cutoffs in charts `e'ᵢ`
-whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1`, which forces `M` to be
-compact. For `1 < p < ∞`, in the norm `∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`, which defines
-`H^{s,p}(M)` up to equivalence of norms, `P` loses `m` orders: for finitely many cutoffs `φⱼ` in
-charts `eⱼ` and every real `s` there is a constant `C` such that every smooth `u` on `M` satisfies
+/-- *Sobolev estimate for classical pseudodifferential operators on a manifold.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` and $`\psi_i` finitely many cutoffs in
+charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended by $`0`, add up
+to $`1`, which forces {lean}`M` to be compact. For $`1 < p < \infty`, in the norm
+$`\sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|_{H^{s,p}}`, which defines $`H^{s,p}(M)` up to
+equivalence of norms, {lean}`P` loses {lean}`m` orders: for finitely many cutoffs $`\varphi_j` in
+charts $`e_j` and every real {lean}`s` there is a constant $`C` such that every smooth $`u` on
+{lean}`M` satisfies
 
-`∑ⱼ ‖φⱼ · ((P u) ∘ eⱼ⁻¹)‖_{H^{s - m,p}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`. -/
+$`\sum_j \|\varphi_j \cdot ((P u) \circ e_j^{-1})\|_{H^{s - m,p}} \le C \sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|_{H^{s,p}}`.
+-/
 theorem exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ classicalPseudodifferentialOperators m)
     {κ : Type*} [Fintype κ]
@@ -172,19 +189,20 @@ theorem exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_appl
       ⟨C, hC⟩)
     he φ he' ψ hψ
 
-/-- **The Sobolev estimate in one chart, on any manifold.** Let `P` be a properly supported
-operator and `φ` a cutoff in a chart `e`. There is a compact set `K ⊆ M` with the following
-property. Let `ψᵢ` be finitely many cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`,
-extended by `0`, add up to `1` on `K`. If `P` is a classical pseudodifferential operator of order
-`m`, then for every real `s` and `1 < p < ∞` there is a constant `C` such that every smooth `u` on
-`M` satisfies
+/-- *The Sobolev estimate in one chart, on any manifold.* Let {lean}`P` be a properly supported
+operator and {lean}`φ` a cutoff in a chart {lean}`e`. There is a compact set $`K \subseteq M` with
+the following property. Let $`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings
+$`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended by $`0`, add up to $`1` on $`K`. If {lean}`P`
+is a classical pseudodifferential operator of order $`m`, then for every real $`s` and
+$`1 < p < \infty` there is a constant $`C` such that every smooth $`u` on {lean}`M` satisfies
 
-`‖φ · ((P u) ∘ e⁻¹)‖_{H^{s - m,p}} ≤ C ∑ᵢ ‖ψᵢ · (u ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`.
+$`\|\varphi \cdot ((P u) \circ e^{-1})\|_{H^{s - m,p}} \le C \sum_i \|\psi_i \cdot (u \circ (e'_i)^{-1})\|_{H^{s,p}}`.
 
-The cutoffs `ψᵢ` need only add up to `1` on the compact set `K`, so `M` need not be compact. On a
-compact manifold every operator is properly supported
-(`TauCeti.isProperlySupported_of_compactSpace`) and cutoffs adding up to `1` everywhere qualify.
-The set `K` depends only on `P` and `φ`, not on the order `m`, on `s` or on `p`. -/
+The cutoffs $`\psi_i` need only add up to $`1` on the compact set $`K`, so {lean}`M` need not be
+compact. On a compact manifold every operator is properly supported
+({name}`TauCeti.isProperlySupported_of_compactSpace`) and cutoffs adding up to $`1` everywhere
+qualify. The set $`K` depends only on {lean}`P` and {lean}`φ`, not on the order $`m`, on $`s` or on
+$`p`. -/
 theorem IsProperlySupported.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_sum
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : IsProperlySupported P)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -226,12 +244,13 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {ι κ ν : Type*} [Fin
   {hc' : ∀ j, c' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {φ : ∀ j, 𝓓(⟨(c' j).target, (c' j).open_target⟩, ℝ)} {s t : ℝ}
 
-/-- **The Sobolev estimate in the Hilbert norms of chart readings.** Let `P` be a classical
-pseudodifferential operator of order `m` and `ψᵢ` cutoffs in charts `cᵢ` whose readings on `M` add
-up to `1`. For any finitely many cutoffs `φⱼ` in charts `c'ⱼ` and real orders `t ≤ s - m` there is a
-constant `C` such that every smooth `u` on `M` satisfies
+/-- *The Sobolev estimate in the Hilbert norms of chart readings.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`m` and $`\psi_i` cutoffs in charts $`c_i` whose readings
+on {lean}`M` add up to $`1`. For any finitely many cutoffs $`\varphi_j` in charts $`c'_j` and real
+orders $`t \le s - m` there is a constant $`C` such that every smooth $`u` on {lean}`M` satisfies
 
-`‖(φⱼ · ((P u) ∘ c'ⱼ⁻¹))ⱼ‖_{⨁ H^t} ≤ C ‖(ψᵢ · (u ∘ cᵢ⁻¹))ᵢ‖_{⨁ H^s}`. -/
+$`\|(\varphi_j \cdot ((P u) \circ (c'_j)^{-1}))_j\|_{\bigoplus H^t} \le C \|(\psi_i \cdot (u \circ c_i^{-1}))_i\|_{\bigoplus H^s}`.
+-/
 theorem exists_norm_chartReading_apply_le (hP : P ∈ classicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1) (ht : t ≤ s - m) :
     ∃ C, ∀ u, ‖chartReading hc' φ t (P u)‖ ≤ C * ‖chartReading hc ψ s u‖ := by
@@ -245,11 +264,11 @@ theorem exists_norm_chartReading_apply_le (hP : P ∈ classicalPseudodifferentia
   rw [← BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM ht]
   exact BesselPotentialSpace.norm_inclusion_apply_le ht _
 
-/-- **Classical pseudodifferential operators act on Sobolev spaces.** On a compact manifold, with
-the Sobolev spaces `H^s(M)` of a chart partition `ψᵢ` (`TauCeti.chartSobolevSpace`), a classical
-pseudodifferential operator `P` of order `m` extends to a continuous linear map
-`H^s(M) → H^t(M)` for every `t ≤ s - m`, `TauCeti.chartSobolevExtension`: the extension agrees with
-`P` on smooth functions. -/
+/-- *Classical pseudodifferential operators act on Sobolev spaces.* On a compact manifold, with the
+Sobolev spaces $`H^s(M)` of a chart partition $`\psi_i` ({name}`TauCeti.chartSobolevSpace`), a
+classical pseudodifferential operator {lean}`P` of order {lean}`m` extends to a continuous linear
+map $`H^s(M) \to H^t(M)` for every $`t \le s - m`, {name}`TauCeti.chartSobolevExtension`: the
+extension agrees with {lean}`P` on smooth functions. -/
 theorem chartSobolevExtension_toChartSobolevSpace_of_mem
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1) (ht : t ≤ s - m)
@@ -258,10 +277,11 @@ theorem chartSobolevExtension_toChartSobolevSpace_of_mem
       toChartSobolevSpace hc' φ t (P u) :=
   LinearMap.rangeClosureExtension_toRangeClosure (exists_norm_chartReading_apply_le hP hψ ht) u
 
-/-- **Operators gaining more than their order are compact.** On a compact manifold, the extension
-of a classical pseudodifferential operator `P` of order `m` to `H^s(M) → H^t(M)` is a compact
-operator when `t < s - m`: it factors through the compact inclusion `H^{s - m}(M) ⊆ H^t(M)`. In
-particular operators of negative order are compact on every `H^s(M)`. -/
+/-- *Operators gaining more than their order are compact.* On a compact manifold, the extension of a
+classical pseudodifferential operator {lean}`P` of order {lean}`m` to $`H^s(M) \to H^t(M)` is a
+compact operator when $`t < s - m`: it factors through the compact inclusion
+$`H^{s - m}(M) \subseteq H^t(M)`. In particular operators of negative order are compact on every
+$`H^s(M)`. -/
 theorem isCompactOperator_chartSobolevExtension_of_mem
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1) (ht : t < s - m) :
@@ -270,10 +290,10 @@ theorem isCompactOperator_chartSobolevExtension_of_mem
     (piMap_inclusion_chartReading hc' φ ht.le) (exists_norm_chartReading_apply_le hP hψ le_rfl)]
   exact (isCompactOperator_chartSobolevInclusion hc' φ ht).comp_clm _
 
-/-- **Extensions of classical pseudodifferential operators compose.** If `Q` and `P` are classical
-pseudodifferential operators of orders `m'` and `m`, with `t ≤ s - m'` and `r ≤ t - m`, then the
-extension of `P ∘ Q` to `H^s(M) → H^r(M)` is the extension of `Q` to `H^s(M) → H^t(M)` followed by
-that of `P` to `H^t(M) → H^r(M)`. -/
+/-- *Extensions of classical pseudodifferential operators compose.* If {lean}`Q` and {lean}`P` are
+classical pseudodifferential operators of orders {lean}`m'` and {lean}`m`, with $`t \le s - m'` and
+$`r \le t - m`, then the extension of $`P \circ Q` to $`H^s(M) \to H^r(M)` is the extension of
+{lean}`Q` to $`H^s(M) \to H^t(M)` followed by that of {lean}`P` to $`H^t(M) \to H^r(M)`. -/
 theorem chartSobolevExtension_comp_of_mem {c'' : ν → OpenPartialHomeomorph M (CoordinateSpace n)}
     {hc'' : ∀ k, c'' k ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
     {χ : ∀ k, 𝓓(⟨(c'' k).target, (c'' k).open_target⟩, ℝ)}
@@ -289,10 +309,11 @@ theorem chartSobolevExtension_comp_of_mem {c'' : ν → OpenPartialHomeomorph M 
   LinearMap.rangeClosureExtension_comp (exists_norm_chartReading_apply_le hP hφ hr)
     (exists_norm_chartReading_apply_le hQ hψ ht)
 
-/-- **Extensions of classical pseudodifferential operators commute with the inclusions.** Let `P` be
-a classical pseudodifferential operator of order `m`, with `s ≤ s'`, `t ≤ t'`, `t ≤ s - m` and
-`t' ≤ s' - m`. Extending `P` to `H^{s'}(M) → H^{t'}(M)` and then including `H^{t'}(M) ⊆ H^t(M)`
-is including `H^{s'}(M) ⊆ H^s(M)` and then extending `P` to `H^s(M) → H^t(M)`. -/
+/-- *Extensions of classical pseudodifferential operators commute with the inclusions.* Let
+{lean}`P` be a classical pseudodifferential operator of order {lean}`m`, with $`s \le s'`,
+$`t \le t'`, $`t \le s - m` and $`t' \le s' - m`. Extending {lean}`P` to $`H^{s'}(M) \to H^{t'}(M)`
+and then including $`H^{t'}(M) \subseteq H^t(M)` is including $`H^{s'}(M) \subseteq H^s(M)` and then
+extending {lean}`P` to $`H^s(M) \to H^t(M)`. -/
 theorem chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusion_comp_of_mem
     {s' t' : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -305,8 +326,8 @@ theorem chartSobolevExtension_comp_chartSobolevInclusion_eq_chartSobolevInclusio
     LinearMap.rangeClosureMap_comp_rangeClosureExtension (piMap_inclusion_chartReading hc' φ ht)
       (exists_norm_chartReading_apply_le hP hψ hts')]
 
-/-- **Extensions of sums.** The extension to `H^s(M) → H^t(M)`, `t ≤ s - m`, of the sum of two
-classical pseudodifferential operators of order `m` is the sum of their extensions. -/
+/-- *Extensions of sums.* The extension to $`H^s(M) \to H^t(M)`, $`t \le s - m`, of the sum of two
+classical pseudodifferential operators of order {lean}`m` is the sum of their extensions. -/
 theorem chartSobolevExtension_add_of_mem
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -318,9 +339,9 @@ theorem chartSobolevExtension_add_of_mem
   LinearMap.rangeClosureExtension_add (exists_norm_chartReading_apply_le hP hψ ht)
     (exists_norm_chartReading_apply_le hQ hψ ht)
 
-/-- **Extensions of differences.** The extension to `H^s(M) → H^t(M)`, `t ≤ s - m`, of the
-difference of two classical pseudodifferential operators of order `m` is the difference of their
-extensions. -/
+/-- *Extensions of differences.* The extension to $`H^s(M) \to H^t(M)`, $`t \le s - m`, of the
+difference of two classical pseudodifferential operators of order {lean}`m` is the difference of
+their extensions. -/
 theorem chartSobolevExtension_sub_of_mem
     {Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -332,8 +353,8 @@ theorem chartSobolevExtension_sub_of_mem
   LinearMap.rangeClosureExtension_sub (exists_norm_chartReading_apply_le hP hψ ht)
     (exists_norm_chartReading_apply_le hQ hψ ht)
 
-/-- **Extensions of finite sums.** The extension to `H^s(M) → H^t(M)`, `t ≤ s - m`, of a finite
-sum of classical pseudodifferential operators of order `m` is the sum of their extensions. -/
+/-- *Extensions of finite sums.* The extension to $`H^s(M) \to H^t(M)`, $`t \le s - m`, of a finite
+sum of classical pseudodifferential operators of order {lean}`m` is the sum of their extensions. -/
 theorem chartSobolevExtension_sum_of_mem {α : Type*} (S : Finset α)
     {A : α → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -350,11 +371,13 @@ end Extension
 
 /-! ### Chart localizations of symbols -/
 
-/-- **A chart-localized symbol of order `m` loses `m` orders on `M`.** For a symbol `T` of order
-`m` vanishing outside a compact set, a cutoff `θ` in a chart `e` and a cutoff `ψ` in the same
-chart, the operator `u ↦ (θ · Op(T) (ψ · (u ∘ e⁻¹))) ∘ e` is bounded from the chart Sobolev norm
-of order `r` to that of order `r - m`, with a constant `C ‖Op(T)‖_{H^r → H^{r - m}}`, where `C`
-depends on the charts, the cutoffs, `r` and `m`, but not on `T` or `u`. -/
+/-- *A chart-localized symbol of order {lean}`m` loses {lean}`m` orders on {lean}`M`.* For a symbol
+$`T` of order {lean}`m` vanishing outside a compact set, a cutoff {lean}`θ` in a chart {lean}`e` and
+a cutoff {lean}`ψ` in the same chart, the operator
+$`u \mapsto (\theta \cdot \operatorname{Op}(T) (\psi \cdot (u \circ e^{-1}))) \circ e` is bounded
+from the chart Sobolev norm of order {lean}`r` to that of order $`r - m`, with a constant
+$`C \|\operatorname{Op}(T)\|_{H^r \to H^{r - m}}`, where $`C` depends on the charts, the cutoffs,
+{lean}`r` and {lean}`m`, but not on $`T` or $`u`. -/
 theorem exists_norm_chartReading_complexCutoffPullback_quantizeSchwartzValue_le
     {ι : Type*} [Fintype ι] {c : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

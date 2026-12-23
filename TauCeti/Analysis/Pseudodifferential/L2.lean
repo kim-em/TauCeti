@@ -8,39 +8,46 @@ module
 public import TauCeti.Analysis.Pseudodifferential.CalderonVaillancourt
 public import TauCeti.Analysis.Pseudodifferential.SchwartzMapping
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bounded extension of uniform symbols of order zero to `L²`
+# The bounded extension of uniform symbols of order zero to $`L^2`
 
-Let `a` be a symbol of order `0` on `ℝⁿ` whose estimates
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α,β} ⟨ξ⟩^(-|β|)` hold with constants independent of the position `x`
-(`TauCeti.Symbol.IsUniform`). By the Calderón–Vaillancourt theorem
-(`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`,
-`TauCeti.Symbol.exists_quantizeUniformOrderZero`) its Kohn–Nirenberg quantization `Op(a)`
-extends to a bounded operator on `L²` when the coefficient spaces are complex Hilbert spaces or
-finite-dimensional. This file records the resulting `L²` estimate on Schwartz functions and names
-the extension, as an operator on the Bessel-potential space `H^0 = L²`, so that it can be compared
-across symbols. The extension is defined for normed coefficient spaces; its API assumes the `L²`
-estimate on Schwartz functions.
+Let $`a` be a symbol of order $`0` on $`\mathbb{R}^n` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha,\beta} \langle\xi\rangle^{-|\beta|}`
+hold with constants independent of the position $`x` ({name}`TauCeti.Symbol.IsUniform`). By the
+Calderón–Vaillancourt theorem ({name}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`,
+{name}`TauCeti.Symbol.exists_quantizeUniformOrderZero`) its Kohn–Nirenberg quantization
+$`\operatorname{Op}(a)` extends to a bounded operator on $`L^2` when the coefficient spaces are
+complex Hilbert spaces or finite-dimensional. This file records the resulting $`L^2` estimate on
+Schwartz functions and names the extension, as an operator on the Bessel-potential space
+$`H^0 = L^2`, so that it can be compared across symbols. The extension is defined for normed
+coefficient spaces; its API assumes the $`L^2` estimate on Schwartz functions.
 
 ## Main declarations
 
-* `TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le`,
-  `TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`: there is
-  a constant `C` with `‖Op(a) u‖_{L²} ≤ C ‖u‖_{L²}` for every Schwartz function `u`.
-* `TauCeti.Symbol.quantizeUniformOrderZero`: the bounded extension `H^0(ℝⁿ; V) → H^0(ℝⁿ; W)`,
-  with `TauCeti.Symbol.toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply`
+* {forward}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le`,
+  {forward}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`:
+  there is a constant $`C` with $`\|\operatorname{Op}(a) u\|_{L^2} \le C \|u\|_{L^2}` for every
+  Schwartz function $`u`.
+* {forward}`TauCeti.Symbol.quantizeUniformOrderZero`: the bounded extension
+  $`H^0(\mathbb{R}^n; V) \to H^0(\mathbb{R}^n; W)`, with
+  {forward}`TauCeti.Symbol.toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply`
   identifying its values on Schwartz functions, its norm bound
-  `TauCeti.Symbol.norm_quantizeUniformOrderZero_le` and its linearity in the symbol.
-* `TauCeti.Symbol.exists_forall_norm_quantizeUniformOrderZero_le`,
-  `TauCeti.Symbol.exists_forall_norm_quantizeUniformOrderZero_le_of_finiteDimensional`:
-  `‖Op(a)‖ ≤ K C` for a constant `K` independent of `a`, whenever the derivatives of `a` of order
-  at most `4n` in the position and in the frequency are bounded by `C`.
-* `TauCeti.Symbol.tendsto_quantizeUniformOrderZero_of_exists_forall`: consequently `Op(a)` depends
-  continuously in operator norm on the symbol, for uniform convergence of these finitely many
-  derivatives, given such a bound on Schwartz functions. For complex Hilbert or finite-dimensional
-  coefficient spaces this is `TauCeti.Symbol.tendsto_quantizeUniformOrderZero` and
-  `TauCeti.Symbol.tendsto_quantizeUniformOrderZero_of_finiteDimensional`.
+  {forward}`TauCeti.Symbol.norm_quantizeUniformOrderZero_le` and its linearity in the symbol.
+* {forward}`TauCeti.Symbol.exists_forall_norm_quantizeUniformOrderZero_le`,
+  {forward}`TauCeti.Symbol.exists_forall_norm_quantizeUniformOrderZero_le_of_finiteDimensional`:
+  $`\|\operatorname{Op}(a)\| \le K C` for a constant $`K` independent of $`a`, whenever the
+  derivatives of $`a` of order at most $`4n` in the position and in the frequency are bounded by
+  $`C`.
+* {forward}`TauCeti.Symbol.tendsto_quantizeUniformOrderZero_of_exists_forall`: consequently
+  $`\operatorname{Op}(a)` depends continuously in operator norm on the symbol, for uniform
+  convergence of these finitely many derivatives, given such a bound on Schwartz functions. For
+  complex Hilbert or finite-dimensional coefficient spaces this is
+  {forward}`TauCeti.Symbol.tendsto_quantizeUniformOrderZero` and
+  {forward}`TauCeti.Symbol.tendsto_quantizeUniformOrderZero_of_finiteDimensional`.
 -/
 
 public section
@@ -59,8 +66,8 @@ section NormedSpace
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {a : Symbol n V W 0}
 
-/-- A Calderón–Vaillancourt estimate with finitely many seminorms gives an `L²` estimate on
-Schwartz functions for each uniform symbol of order `0`. -/
+/-- A Calderón–Vaillancourt estimate with finitely many seminorms gives an $`L^2` estimate on
+Schwartz functions for each uniform symbol of order $`0`. -/
 private theorem IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_exists_forall
     (hK : ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -82,9 +89,9 @@ section InnerProductSpace
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W 0}
 
-/-- **`L²` boundedness of uniform symbols of order zero.** For a symbol `a` of order `0` between
-complex Hilbert spaces whose estimates are uniform in the position, there is a constant `C` with
-`‖Op(a) u‖_{L²} ≤ C ‖u‖_{L²}` for every Schwartz function `u`. -/
+/-- *$`L^2` boundedness of uniform symbols of order zero.* For a symbol {lean}`a` of order $`0`
+between complex Hilbert spaces whose estimates are uniform in the position, there is a constant $`C`
+with $`\|\operatorname{Op}(a) u\|_{L^2} \le C \|u\|_{L^2}` for every Schwartz function $`u`. -/
 theorem IsUniform.exists_eLpNorm_quantizeSchwartzValue_le (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -99,9 +106,9 @@ section FiniteDimensional
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W 0}
 
-/-- **`L²` boundedness of uniform symbols of order zero** for finite-dimensional coefficient
-spaces: there is a constant `C` with `‖Op(a) u‖_{L²} ≤ C ‖u‖_{L²}` for every Schwartz
-function `u`. -/
+/-- *$`L^2` boundedness of uniform symbols of order zero* for finite-dimensional coefficient spaces:
+there is a constant $`C` with $`\|\operatorname{Op}(a) u\|_{L^2} \le C \|u\|_{L^2}` for every
+Schwartz function $`u`. -/
 theorem IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -116,7 +123,7 @@ section Extension
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {a : Symbol n V W 0}
 
-/-- An `L²` estimate for `Op(a)` on Schwartz functions, in `H^0` norms. -/
+/-- An $`L^2` estimate for $`\operatorname{Op}(a)` on Schwartz functions, in $`H^0` norms. -/
 private theorem norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le (ha : a.IsUniform) {C : ℝ}
     (hC0 : 0 ≤ C)
     (hC : ∀ u : 𝓢(CoordinateSpace n, V), eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -129,22 +136,24 @@ private theorem norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le (ha : a.IsU
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     (u.memLp 2 two_ne_zero).eLpNorm_ne_top) (hC u)
 
-/-- **The bounded extension of `Op(a)` to `L²`**, for a uniform symbol `a` of order `0`, as an
-operator on the Bessel-potential space `H^0 = L²`. When `Op(a)` satisfies an `L²` estimate on
-Schwartz functions (for instance for complex Hilbert spaces,
-`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le`, or finite-dimensional ones,
-`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`), it
+/-- *The bounded extension of $`\operatorname{Op}(a)` to $`L^2`*, for a uniform symbol {lean}`a` of
+order $`0`, as an operator on the Bessel-potential space $`H^0 = L^2`. When $`\operatorname{Op}(a)`
+satisfies an $`L^2` estimate on Schwartz functions (for instance for complex Hilbert spaces,
+{name}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le`, or finite-dimensional
+ones,
+{name}`TauCeti.Symbol.IsUniform.exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`), it
 extends the quantization of Schwartz functions
-(`TauCeti.Symbol.toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply`), and it is the
-unique continuous linear map with this property (`BesselPotentialSpace.continuousLinearMap_ext`).
-Without such an estimate it is `0`. -/
+({forward}`TauCeti.Symbol.toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply`), and it
+is the unique continuous linear map with this property
+({name}`BesselPotentialSpace.continuousLinearMap_ext`). Without such an estimate it is $`0`. -/
 def quantizeUniformOrderZero (a : Symbol n V W 0) (ha : a.IsUniform) :
     H^{0}(CoordinateSpace n, V) →L[ℂ] H^{0}(CoordinateSpace n, W) :=
   ((SchwartzMap.toBesselPotentialSpaceCLM (E := CoordinateSpace n) (F := W) 0 2).comp
       (quantizeUniformCLM a ha)).toLinearMap.extendOfNorm
     (SchwartzMap.toBesselPotentialSpaceCLM (E := CoordinateSpace n) (F := V) 0 2).toLinearMap
 
-/-- On Schwartz functions, the bounded extension of `Op(a)` is `Op(a)`, given an `H^0` bound. -/
+/-- On Schwartz functions, the bounded extension of $`\operatorname{Op}(a)` is
+$`\operatorname{Op}(a)`, given an $`H^0` bound. -/
 private theorem quantizeUniformOrderZero_toBesselPotentialSpaceCLM_of_norm_le (ha : a.IsUniform)
     (hC : ∃ C, ∀ u : 𝓢(CoordinateSpace n, V),
       ‖SchwartzMap.toBesselPotentialSpaceCLM 0 2 (quantizeUniformCLM a ha u)‖ ≤
@@ -155,7 +164,8 @@ private theorem quantizeUniformOrderZero_toBesselPotentialSpaceCLM_of_norm_le (h
   LinearMap.extendOfNorm_eq
     (SchwartzMap.denseRange_toBesselPotentialSpaceCLM (p := 2) 0 ENNReal.ofNat_ne_top) hC u
 
-/-- An `L²` estimate for `Op(a)` on Schwartz functions gives one in `H^0` norms. -/
+/-- An $`L^2` estimate for $`\operatorname{Op}(a)` on Schwartz functions gives one in $`H^0` norms.
+-/
 private theorem exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le (ha : a.IsUniform)
     (hC : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -166,8 +176,9 @@ private theorem exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le (ha 
   let ⟨C, hC0, hC⟩ := hC
   ⟨C, norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le ha hC0 hC⟩
 
-/-- On Schwartz functions, the bounded extension of `Op(a)` is `Op(a)`, provided `Op(a)` satisfies
-an `L²` estimate on Schwartz functions. -/
+/-- On Schwartz functions, the bounded extension of $`\operatorname{Op}(a)` is
+$`\operatorname{Op}(a)`, provided $`\operatorname{Op}(a)` satisfies an $`L^2` estimate on Schwartz
+functions. -/
 @[simp]
 theorem quantizeUniformOrderZero_toBesselPotentialSpaceCLM (ha : a.IsUniform)
     (hC : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
@@ -179,9 +190,10 @@ theorem quantizeUniformOrderZero_toBesselPotentialSpaceCLM (ha : a.IsUniform)
   quantizeUniformOrderZero_toBesselPotentialSpaceCLM_of_norm_le ha
     (exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le ha hC) u
 
-/-- On a Schwartz function `u`, the bounded extension of `Op(a)` to `H^0` gives the tempered
-distribution of the function `Op(a) u = quantizeSchwartzValue a.coefficient u`, provided `Op(a)`
-satisfies an `L²` estimate on Schwartz functions. -/
+/-- On a Schwartz function {lean}`u`, the bounded extension of $`\operatorname{Op}(a)` to $`H^0`
+gives the tempered distribution of the function $`\operatorname{Op}(a) u`, that is
+{lean}`quantizeSchwartzValue a.coefficient u`, provided $`\operatorname{Op}(a)` satisfies an $`L^2`
+estimate on Schwartz functions. -/
 theorem toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply (ha : a.IsUniform)
     (hC : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -192,8 +204,8 @@ theorem toDistr_quantizeUniformOrderZero_toBesselPotentialSpaceCLM_apply (ha : a
   rw [quantizeUniformOrderZero_toBesselPotentialSpaceCLM ha hC,
     SchwartzMap.toDistr_toBesselPotentialSpaceCLM, SchwartzMap.coe_apply, coe_quantizeUniformCLM]
 
-/-- The operator norm of the bounded extension of `Op(a)` is at most any constant of the `L²`
-estimate on Schwartz functions. -/
+/-- The operator norm of the bounded extension of $`\operatorname{Op}(a)` is at most any constant of
+the $`L^2` estimate on Schwartz functions. -/
 theorem norm_quantizeUniformOrderZero_le (ha : a.IsUniform) {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ u : 𝓢(CoordinateSpace n, V), eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
       ENNReal.ofReal C * eLpNorm u 2 volume) :
@@ -202,8 +214,8 @@ theorem norm_quantizeUniformOrderZero_le (ha : a.IsUniform) {C : ℝ} (hC0 : 0 �
     (SchwartzMap.denseRange_toBesselPotentialSpaceCLM (p := 2) 0 ENNReal.ofNat_ne_top) hC0
     (norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le ha hC0 hC)
 
-/-- The bounded extension of `Op(a)` is additive in the symbol, for symbols satisfying `L²`
-estimates on Schwartz functions. -/
+/-- The bounded extension of $`\operatorname{Op}(a)` is additive in the symbol, for symbols
+satisfying $`L^2` estimates on Schwartz functions. -/
 theorem quantizeUniformOrderZero_add {b : Symbol n V W 0} (ha : a.IsUniform) (hb : b.IsUniform)
     (hCa : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -227,8 +239,8 @@ theorem quantizeUniformOrderZero_add {b : Symbol n V W 0} (ha : a.IsUniform) (hb
     quantizeUniformOrderZero_toBesselPotentialSpaceCLM_of_norm_le hb ⟨Cb, hCb⟩,
     quantizeUniformCLM_add ha hb, add_apply, map_add]
 
-/-- The bounded extension of `Op(a)` is homogeneous in the symbol, for a symbol satisfying an `L²`
-estimate on Schwartz functions. -/
+/-- The bounded extension of $`\operatorname{Op}(a)` is homogeneous in the symbol, for a symbol
+satisfying an $`L^2` estimate on Schwartz functions. -/
 theorem quantizeUniformOrderZero_smul (ha : a.IsUniform)
     (hC : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -246,8 +258,8 @@ theorem quantizeUniformOrderZero_smul (ha : a.IsUniform)
     quantizeUniformOrderZero_toBesselPotentialSpaceCLM_of_norm_le ha ⟨C, hC⟩,
     quantizeUniformCLM_smul ha c, smul_apply, map_smul]
 
-/-- The bounded extension of `Op(a)` takes differences of symbols to differences of operators, for
-symbols satisfying `L²` estimates on Schwartz functions. -/
+/-- The bounded extension of $`\operatorname{Op}(a)` takes differences of symbols to differences of
+operators, for symbols satisfying $`L^2` estimates on Schwartz functions. -/
 theorem quantizeUniformOrderZero_sub {b : Symbol n V W 0} (ha : a.IsUniform) (hb : b.IsUniform)
     (hCa : ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
       eLpNorm (quantizeSchwartzValue a.coefficient u) 2 volume ≤
@@ -272,7 +284,8 @@ theorem quantizeUniformOrderZero_sub {b : Symbol n V W 0} (ha : a.IsUniform) (hb
     quantizeUniformCLM_sub ha hb, sub_apply, map_sub]
 
 /-- A Calderón–Vaillancourt estimate with finitely many seminorms on Schwartz functions bounds the
-operator norm of the bounded extension of `Op(a)` to `H^0 = L²` by the same multiple of `C`. -/
+operator norm of the bounded extension of $`\operatorname{Op}(a)` to $`H^0 = L^2` by the same
+multiple of $`C`. -/
 private theorem exists_forall_norm_quantizeUniformOrderZero_le_of_exists_forall
     (hK : ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -288,12 +301,13 @@ private theorem exists_forall_norm_quantizeUniformOrderZero_le_of_exists_forall
   have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 (Nat.zero_le _) 0 0).1
   exact norm_quantizeUniformOrderZero_le ha (mul_nonneg hK0 hC0) (hK a hC)
 
-/-- **Continuity of the quantization in operator norm**, given a Calderón–Vaillancourt estimate
-with finitely many seminorms: a constant `K` with `‖Op(a) u‖_{L²} ≤ K C ‖u‖_{L²}` for Schwartz
-functions `u` whenever the derivatives of `a` of order at most `4n` in the position and in the
-frequency are bounded by `C`. If these derivatives of `a i - b` tend to `0` uniformly in the
-position and in the frequency, then the bounded extensions of `Op(a i)` to `H^0 = L²` tend to that
-of `Op(b)` in operator norm. -/
+/-- *Continuity of the quantization in operator norm*, given a Calderón–Vaillancourt estimate with
+finitely many seminorms: a constant $`K` with
+$`\|\operatorname{Op}(a) u\|_{L^2} \le K C \|u\|_{L^2}` for Schwartz functions $`u` whenever the
+derivatives of {lean}`a` of order at most $`4n` in the position and in the frequency are bounded by
+$`C`. If these derivatives of $`a(i) - b` tend to $`0` uniformly in the position and in the
+frequency, then the bounded extensions of $`\operatorname{Op}(a(i))` to $`H^0 = L^2` tend to that of
+$`\operatorname{Op}(b)` in operator norm. -/
 theorem tendsto_quantizeUniformOrderZero_of_exists_forall
     (hK : ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -327,11 +341,11 @@ section InnerProductSpace
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **The finite-seminorm bound of the Calderón–Vaillancourt theorem** for the bounded extension
-of `Op(a)` to `H^0 = L²`, for complex Hilbert coefficient spaces. There is a constant `K` such that
-`‖Op(a)‖ ≤ K C` for every uniform symbol `a` of order `0` whose derivatives of order at most `4n`
-in the position and in the frequency are bounded by `C`
-(`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le`). -/
+/-- *The finite-seminorm bound of the Calderón–Vaillancourt theorem* for the bounded extension of
+$`\operatorname{Op}(a)` to $`H^0 = L^2`, for complex Hilbert coefficient spaces. There is a constant
+$`K` such that $`\|\operatorname{Op}(a)\| \le K C` for every uniform symbol $`a` of order $`0` whose
+derivatives of order at most $`4n` in the position and in the frequency are bounded by $`C`
+({name}`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le`). -/
 theorem exists_forall_norm_quantizeUniformOrderZero_le :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) (ha : a.IsUniform) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -340,10 +354,11 @@ theorem exists_forall_norm_quantizeUniformOrderZero_le :
   exists_forall_norm_quantizeUniformOrderZero_le_of_exists_forall
     exists_forall_eLpNorm_quantizeSchwartzValue_le
 
-/-- **Continuity of the quantization in operator norm**, for complex Hilbert coefficient spaces.
-If the derivatives of order at most `4n` in the position and in the frequency of `a i - b` tend to
-`0` uniformly in the position and in the frequency, then the bounded extensions of `Op(a i)` to
-`H^0 = L²` tend to that of `Op(b)` in operator norm. -/
+/-- *Continuity of the quantization in operator norm*, for complex Hilbert coefficient spaces. If
+the derivatives of order at most $`4n` in the position and in the frequency of $`a(i) - b` tend to
+$`0` uniformly in the position and in the frequency, then the bounded extensions of
+$`\operatorname{Op}(a(i))` to $`H^0 = L^2` tend to that of $`\operatorname{Op}(b)` in operator norm.
+-/
 theorem tendsto_quantizeUniformOrderZero {ι : Type*} {l : Filter ι} {a : ι → Symbol n V W 0}
     {b : Symbol n V W 0} (ha : ∀ i, (a i).IsUniform) (hb : b.IsUniform)
     (h : ∀ ε > 0, ∀ᶠ i in l, ∀ p ≤ 4 * n, ∀ x ξ,
@@ -362,11 +377,12 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Com
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W]
 
-/-- **The finite-seminorm bound of the Calderón–Vaillancourt theorem** for the bounded extension
-of `Op(a)` to `H^0 = L²`, for finite-dimensional coefficient spaces. There is a constant `K` such
-that `‖Op(a)‖ ≤ K C` for every uniform symbol `a` of order `0` whose derivatives of order at most
-`4n` in the position and in the frequency are bounded by `C`
-(`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`). -/
+/-- *The finite-seminorm bound of the Calderón–Vaillancourt theorem* for the bounded extension of
+$`\operatorname{Op}(a)` to $`H^0 = L^2`, for finite-dimensional coefficient spaces. There is a
+constant $`K` such that $`\|\operatorname{Op}(a)\| \le K C` for every uniform symbol $`a` of order
+$`0` whose derivatives of order at most $`4n` in the position and in the frequency are bounded by
+$`C` ({name}`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`).
+-/
 theorem exists_forall_norm_quantizeUniformOrderZero_le_of_finiteDimensional :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) (ha : a.IsUniform) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -375,10 +391,11 @@ theorem exists_forall_norm_quantizeUniformOrderZero_le_of_finiteDimensional :
   exists_forall_norm_quantizeUniformOrderZero_le_of_exists_forall
     exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional
 
-/-- **Continuity of the quantization in operator norm**, for finite-dimensional coefficient
-spaces. If the derivatives of order at most `4n` in the position and in the frequency of `a i - b`
-tend to `0` uniformly in the position and in the frequency, then the bounded extensions of
-`Op(a i)` to `H^0 = L²` tend to that of `Op(b)` in operator norm. -/
+/-- *Continuity of the quantization in operator norm*, for finite-dimensional coefficient spaces. If
+the derivatives of order at most $`4n` in the position and in the frequency of $`a(i) - b` tend to
+$`0` uniformly in the position and in the frequency, then the bounded extensions of
+$`\operatorname{Op}(a(i))` to $`H^0 = L^2` tend to that of $`\operatorname{Op}(b)` in operator norm.
+-/
 theorem tendsto_quantizeUniformOrderZero_of_finiteDimensional {ι : Type*} {l : Filter ι}
     {a : ι → Symbol n V W 0} {b : Symbol n V W 0} (ha : ∀ i, (a i).IsUniform) (hb : b.IsUniform)
     (h : ∀ ε > 0, ∀ᶠ i in l, ∀ p ≤ 4 * n, ∀ x ξ,

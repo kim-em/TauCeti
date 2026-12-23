@@ -12,67 +12,84 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Tensor
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.CutoffFrame
 import TauCeti.Algebra.GroupWithZero.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart operators of one factor of a product, read in product charts
 
-Let `M` and `N` be manifolds modelled on `ℝⁿ` and `ℝⁿ'`, charted together on `ℝⁿ⁺ⁿ'` by the
-product charts `c = e.prodEuclidean e'` (`TauCeti.prodEuclideanChartedSpace`). Let `E₀`, `E₁` be
-smooth complex bundles over `M`, `F` one over `N`, and let
-`Op_e(a) = e.sectionChartQuantization he t₀ t₁ φ ψ hφ hψ a` be a chart term of an operator
-`P : Γ(E₀) → Γ(E₁)`. On sections of the external tensor products `E₀ ⊠ F → E₁ ⊠ F`, the
-amplified operator `P ⊗ 1` acts on a pure tensor `s ⊠ u` by `P s ⊠ u`; localizing it in a chart
-`e'` of `N` by a cutoff `θ` gives the chart term `s ⊠ u ↦ Op_e(a) s ⊠ θ u`. This file reads that
-term in the product chart `c` and the product frames `t₀ ⊠ τ`, `t₁ ⊠ τ`
-(`Bundle.Trivialization.externalTensor`), and compares it with a classical operator on `M × N`.
+Let $`M` and $`N` be manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^{n'}`, charted together
+on $`\mathbb{R}^{n+n'}` by the product charts $`c`, the product chart
+{name}`OpenPartialHomeomorph.prodEuclidean` of $`e` and $`e'`
+({name}`TauCeti.prodEuclideanChartedSpace`). Let $`E_0`, $`E_1` be smooth complex bundles over $`M`,
+$`F` one over $`N`, and let $`\operatorname{Op}_e(a)`, the chart quantization
+{name}`OpenPartialHomeomorph.sectionChartQuantization` of $`a` in $`e` (with $`he`, $`t_0`, $`t_1`,
+$`\varphi`, $`\psi`, $`h\varphi`, $`h\psi`) be a chart term of an operator
+$`P : \Gamma(E_0) \to \Gamma(E_1)`. On sections of the external tensor products
+$`E_0 \boxtimes F \to E_1 \boxtimes F`, the amplified operator $`P \otimes 1` acts on a pure tensor
+$`s \boxtimes u` by $`P s \boxtimes u`; localizing it in a chart $`e'` of $`N` by a cutoff $`\theta`
+gives the chart term $`s \boxtimes u \mapsto \operatorname{Op}_e(a) s \boxtimes \theta u`. This file
+reads that term in the product chart $`c` and the product frames $`t_0 \boxtimes \tau`,
+$`t_1 \boxtimes \tau` ({name}`Bundle.Trivialization.externalTensor`), and compares it with a
+classical operator on $`M \times N`.
 
-* **The chart decomposition is exact**
-  (`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul`). Let
-  `θ' = 1` on the support of `θ`. Read in `c` through a cutoff equal to `1` on the support of the
-  product cutoff `φ ⊠ θ`, the section `Op_e(a) s ⊠ θ u` is
-  `(φ ⊠ θ) · Op((a ⊗ 1) ∘ (P₁ × P₁)) v`, where `v` is the reading of `s ⊠ u` through `ψ ⊠ θ'`,
-  `P₁` is the first coordinate of `ℝⁿ⁺ⁿ' = ℝⁿ × ℝⁿ'`
-  (`EuclideanSpace.finAddLinearIsometryEquivProd`), and `a ⊗ 1` is the symbol
-  `TauCeti.ClassicalSymbol.rTensor` with values in operators `V₀ ⊗ G → V₁ ⊗ G` of the model
-  fibres. The lifted coefficient `(a ⊗ 1) ∘ (P₁ × P₁)` is not a symbol on `ℝⁿ⁺ⁿ'`.
-* **The cut-off lift is `O(ε ^ m)` close**
-  (`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`).
-  Replacing the lifted coefficient by its lift cut off near the axis `P₁ ζ = 0`
-  (`TauCeti.ClassicalSymbol.conicLift`), which is a classical symbol on `ℝⁿ⁺ⁿ'`, gives the
-  chart quantization `Q_ε` in `c` of a classical symbol of order `m`, a classical
-  pseudodifferential operator `Γ(E₀ ⊠ F) → Γ(E₁ ⊠ F)` on `M × N`. For `m ≥ 0` and fixed chart
-  data, the reading of `Op_e(a) s ⊠ θ u - Q_ε (s ⊠ u)` in `H^{r - m}(ℝⁿ⁺ⁿ')` is at most
-  `C ε ^ m` times the reading of `s ⊠ u` in `H^r(ℝⁿ⁺ⁿ')`, uniformly in the conic cutoff, the
-  frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`. For `m = 1` and `r = 1` this is the bound `C ε`
-  from `H¹` to `L²`.
+* *The chart decomposition is exact*
+  ({forward}`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul`).
+  Let $`\theta' = 1` on the support of $`\theta`. Read in $`c` through a cutoff equal to $`1` on the
+  support of the product cutoff $`\varphi \boxtimes \theta`, the section
+  $`\operatorname{Op}_e(a) s \boxtimes \theta u` is
+  $`(\varphi \boxtimes \theta) \cdot \operatorname{Op}((a \otimes 1) \circ (P_1 \times P_1)) v`,
+  where $`v` is the reading of $`s \boxtimes u` through $`\psi \boxtimes \theta'`, $`P_1` is the
+  first coordinate of $`\mathbb{R}^{n+n'} = \mathbb{R}^n \times \mathbb{R}^{n'}`
+  ({name}`EuclideanSpace.finAddLinearIsometryEquivProd`), and $`a \otimes 1` is the symbol
+  {name}`TauCeti.ClassicalSymbol.rTensor` with values in operators
+  $`V_0 \otimes G \to V_1 \otimes G` of the model fibres. The lifted coefficient
+  $`(a \otimes 1) \circ (P_1 \times P_1)` is not a symbol on $`\mathbb{R}^{n+n'}`.
+* *The cut-off lift is $`O(\varepsilon^m)` close*
+  ({forward}`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`).
+  Replacing the lifted coefficient by its lift cut off near the axis $`P_1 \zeta = 0`
+  ({name}`TauCeti.ClassicalSymbol.conicLift`), which is a classical symbol on $`\mathbb{R}^{n+n'}`,
+  gives the chart quantization $`Q_{\varepsilon}` in $`c` of a classical symbol of order $`m`, a
+  classical pseudodifferential operator $`\Gamma(E_0 \boxtimes F) \to \Gamma(E_1 \boxtimes F)` on
+  $`M \times N`. For $`m \ge 0` and fixed chart data, the reading of
+  $`\operatorname{Op}_e(a) s \boxtimes \theta u - Q_{\varepsilon} (s \boxtimes u)` in
+  $`H^{r - m}(\mathbb{R}^{n+n'})` is at most $`C \varepsilon^m` times the reading of
+  $`s \boxtimes u` in $`H^r(\mathbb{R}^{n+n'})`, uniformly in the conic cutoff, the frequency
+  cutoff, $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`. For $`m = 1` and $`r = 1` this is
+  the bound $`C \varepsilon` from $`H^1` to $`L^2`.
 
-The same holds for the chart terms `s ⊠ u ↦ θ s ⊠ Op_{e'}(b) u` of `1 ⊗ Q`, with the symbol
-`1 ⊗ b` (`TauCeti.ClassicalSymbol.lTensor`) and the second coordinate `P₂`
-(`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization`,
-`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_lTensor_le`).
+The same holds for the chart terms
+$`s \boxtimes u \mapsto \theta s \boxtimes \operatorname{Op}_{e'}(b) u` of $`1 \otimes Q`, with the
+symbol $`1 \otimes b` ({name}`TauCeti.ClassicalSymbol.lTensor`) and the second coordinate $`P_2`
+({forward}`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization`,
+{forward}`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_lTensor_le`).
 
 These are the Euclidean comparisons of
-`TauCeti.Analysis.Pseudodifferential.Quantization.ProductChart` carried to sections of external
-tensor products, on pure tensors. Summing them over the charts of `P` and a partition of unity on
-`N` compares `P ⊗ 1` with a classical operator on `M × N`; that sum is not formed here.
+{module}`TauCeti.Analysis.Pseudodifferential.Quantization.ProductChart` carried to sections of
+external tensor products, on pure tensors. Summing them over the charts of $`P` and a partition of
+unity on $`N` compares $`P \otimes 1` with a classical operator on $`M \times N`; that sum is not
+formed here.
 
-Such a comparison lives in the product chart: if `σ'` is nonzero only where the pullbacks of the
-output cutoffs `φ` and `θ` are, then `σ' - Q σ`, for a chart quantization `Q` in `c` with output
-cutoff `φ ⊠ θ`, is nonzero only where the pullback of a product cutoff `Ξ₁ ⊠ Ξ₂` equal to `1` on the
-supports of `φ` and `θ` is `1`
-(`TauCeti.cutoffPullback_prodEuclideanCutoff_eq_one_of_sub_sectionChartQuantization_apply_ne_zero`).
+Such a comparison lives in the product chart: if $`\sigma'` is nonzero only where the pullbacks of
+the output cutoffs $`\varphi` and $`\theta` are, then $`\sigma' - Q \sigma`, for a chart
+quantization $`Q` in $`c` with output cutoff $`\varphi \boxtimes \theta`, is nonzero only where the
+pullback of a product cutoff $`\Xi_1 \boxtimes \Xi_2` equal to $`1` on the supports of $`\varphi`
+and $`\theta` is $`1`
+({forward}`TauCeti.cutoffPullback_prodEuclideanCutoff_eq_one_of_sub_sectionChartQuantization_apply_ne_zero`).
 
-Along the way the chart term of `P` is read in its own chart
-(`OpenPartialHomeomorph.sectionCutoffPushforwardSchwartz_sectionChartQuantization`), and the
-uncut lift of `a ⊗ 1` acts on the slices of a reading
-(`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv`), where
-`(a ⊗ 1) (v ⊗ w) = a v ⊗ w` (`TauCeti.ProjectiveTensor.mapL_id_comp_tmulL_flip`).
+Along the way the chart term of $`P` is read in its own chart
+({name}`OpenPartialHomeomorph.sectionCutoffPushforwardSchwartz_sectionChartQuantization`), and the
+uncut lift of $`a \otimes 1` acts on the slices of a reading
+({name}`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv`), where
+$`(a \otimes 1) (v \otimes w) = a v \otimes w`
+({name}`TauCeti.ProjectiveTensor.mapL_id_comp_tmulL_flip`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
-  pp. 526–530 (the operators `P ⊗ 1` and `1 ⊗ Q` on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530 (the operators $`P \otimes 1` and $`1 \otimes Q` on a product).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -85,8 +102,8 @@ open scoped ContDiff Manifold TensorProduct Distributions SchwartzMap FourierTra
 
 namespace TauCeti
 
-/-- The product cutoff `ψ ⊠ θ'` read in the coordinates
-`EuclideanSpace.finAddLinearIsometryEquivProd` of `ℝⁿ⁺ⁿ'`. -/
+/-- The product cutoff $`\psi \boxtimes \theta'` read in the coordinates
+{name}`EuclideanSpace.finAddLinearIsometryEquivProd` of $`\mathbb{R}^{n+n'}`. -/
 private theorem coe_prodEuclideanCutoff {n n' : ℕ} {M N : Type*} [TopologicalSpace M]
     [TopologicalSpace N] {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')} (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
@@ -141,9 +158,10 @@ variable (t₀ : Trivialization V₀ (π V₀ E₀)) [MemTrivializationAtlas t�
   (τ : Trivialization G (π G F)) [MemTrivializationAtlas τ]
 
 omit [∀ y, Module ℝ (F y)] [VectorBundle ℝ G F] in
-/-- The slice at `y` of the reading of `s ⊠ u` through `ψ ⊠ θ'`, in the coordinates
-`EuclideanSpace.finAddLinearIsometryEquivProd`, is `θ'(y)` times the reading of `s` through `ψ`
-tensored with the reading `τ(u(e'⁻¹ y))` of `u`. -/
+/-- The slice at {lean}`y` of the reading of $`s \boxtimes u` through $`\psi \boxtimes \theta'`, in
+the coordinates {name}`EuclideanSpace.finAddLinearIsometryEquivProd`, is $`\theta'(y)` times the
+reading of {lean}`s` through {lean}`ψ` tensored with the reading $`\tau(u(e'^{-1} y))` of {lean}`u`.
+-/
 private theorem withLpSliceLeftCLM_sectionCutoffPushforwardSchwartz_tmul
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hψ : e.symm '' tsupport ψ ⊆ t₀.baseSet)
     {θ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hθ' : e'.symm '' tsupport θ' ⊆ τ.baseSet)
@@ -186,8 +204,9 @@ private theorem withLpSliceLeftCLM_sectionCutoffPushforwardSchwartz_tmul
     Complex.ofReal_mul, mul_comm]
 
 omit [∀ y, Module ℝ (F y)] [VectorBundle ℝ G F] in
-/-- The quantization of the uncut lift of `a ⊗ 1` on the reading of `s ⊠ u` through `ψ ⊠ θ'` is
-`θ'(y) Op(a) v (x) ⊗ τ(u(e'⁻¹ y))` at `z = (x, y)`, for the reading `v` of `s` through `ψ`. -/
+/-- The quantization of the uncut lift of $`a \otimes 1` on the reading of $`s \boxtimes u` through
+$`\psi \boxtimes \theta'` is $`\theta'(y) \operatorname{Op}(a) v (x) \otimes \tau(u(e'^{-1} y))` at
+$`z = (x, y)`, for the reading $`v` of {lean}`s` through {lean}`ψ`. -/
 private theorem quantizeSchwartzValue_rTensor_comp_sectionCutoffPushforwardSchwartz_tmul
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hψ : e.symm '' tsupport ψ ⊆ t₀.baseSet)
     {θ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hθ' : e'.symm '' tsupport θ' ⊆ τ.baseSet)
@@ -226,8 +245,10 @@ private theorem quantizeSchwartzValue_rTensor_comp_sectionCutoffPushforwardSchwa
 omit [VectorBundle ℝ (ProjectiveTensor ℂ V₀ G) (ExternalTensor ℂ E₀ F)]
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V₀ G) (ExternalTensor ℂ E₀ F)
     𝓘(ℝ, CoordinateSpace (n + n'))] in
-/-- In a product chart, the section `Op_e(a) s ⊠ θ u` is read, at a point `z = (x, y)` of the
-target, as `φ(x) θ(y) Op(a) v (x) ⊗ τ(u(e'⁻¹ y))`, for the reading `v` of `s` through `ψ`. -/
+/-- In a product chart, the section $`\operatorname{Op}_e(a) s \boxtimes \theta u` is read, at a
+point $`z = (x, y)` of the target, as
+$`\varphi(x) \theta(y) \operatorname{Op}(a) v (x) \otimes \tau(u(e'^{-1} y))`, for the reading $`v`
+of {lean}`s` through {lean}`ψ`. -/
 private theorem sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul_of_mem
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t₁.baseSet)
     (hψ : e.symm '' tsupport ψ ⊆ t₀.baseSet) {θ θ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
@@ -286,17 +307,21 @@ private theorem sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul_o
   simp only [← Complex.coe_smul, TensorProduct.smul_tmul_smul, ProjectiveTensor.mk_smul,
     Complex.ofReal_mul]
 
-/-- **The chart term of `P ⊗ 1` in a product chart.** Let `Op_e(a)` be the chart quantization of
-`a` in the chart `e` of `M` and the frames `t₀`, `t₁`, with cutoffs `φ`, `ψ`, and let `θ`, `θ'` be
-cutoffs in the chart `e'` of `N` with `θ' = 1` on the support of `θ` and `e'⁻¹(supp θ')` in the
-base set of the frame `τ` of `F`. Let `σ = s ⊠ u` and `σ' = Op_e(a) s ⊠ θ u` (with `θ` read on
-`N` through `e'`). Read in the product chart `c = e.prodEuclidean e'` and the frame `t₁ ⊠ τ`
-through a cutoff `Ξ` equal to `1` on the support of `φ ⊠ θ`, `σ'` is
+/-- *The chart term of $`P \otimes 1` in a product chart.* Let $`\operatorname{Op}_e(a)` be the
+chart quantization of {lean}`a` in the chart {lean}`e` of {lean}`M` and the frames {lean}`t₀`,
+{lean}`t₁`, with cutoffs {lean}`φ`, {lean}`ψ`, and let {lean}`θ`, {lean}`θ'` be cutoffs in the chart
+{lean}`e'` of {lean}`N` with $`\theta' = 1` on the support of {lean}`θ` and
+$`e'^{-1}(\operatorname{supp}(\theta'))` in the base set of the frame {lean}`τ` of {lean}`F`. Let
+$`\sigma = s \boxtimes u` and $`\sigma' = \operatorname{Op}_e(a) s \boxtimes \theta u` (with
+{lean}`θ` read on {lean}`N` through {lean}`e'`). Read in the product chart
+$`c = \operatorname{prodEuclidean}(e, e')` and the frame $`t_1 \boxtimes \tau` through a cutoff
+{lean}`Ξ` equal to $`1` on the support of $`\varphi \boxtimes \theta`, {lean}`σ'` is
 
-`(φ ⊠ θ) · Op((a ⊗ 1) ∘ (P₁ × P₁)) v`,
+$`(\varphi \boxtimes \theta) \cdot \operatorname{Op}((a \otimes 1) \circ (P_1 \times P_1)) v`,
 
-where `v` is the reading of `σ` in `c` and `t₀ ⊠ τ` through `ψ ⊠ θ'`, and `P₁` is the first
-coordinate of `ℝⁿ⁺ⁿ' = ℝⁿ × ℝⁿ'`. -/
+where $`v` is the reading of {lean}`σ` in $`c` and $`t_0 \boxtimes \tau` through
+$`\psi \boxtimes \theta'`, and $`P_1` is the first coordinate of
+$`\mathbb{R}^{n+n'} = \mathbb{R}^n \times \mathbb{R}^{n'}`. -/
 theorem prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t₁.baseSet)
     (hψ : e.symm '' tsupport ψ ⊆ t₀.baseSet) {θ θ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
@@ -339,9 +364,10 @@ theorem prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_
   -- Since `θ θ' = θ`, the factor `θ'` disappears.
   rw [Complex.coe_smul, smul_smul, mul_assoc, ← Pi.mul_apply ⇑θ ⇑θ', hθθ'.mul_eq_left]
 
-/-- The reading of `σ' - Q_ε σ` through `Ξ` is the error of the Euclidean estimate
-`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le`
-on the reading of `σ` through `Ξ'`. -/
+/-- The reading of $`\sigma' - Q_{\varepsilon} \sigma` through {lean}`Ξ` is the error of the
+Euclidean estimate
+{name}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le`
+on the reading of {lean}`σ` through {lean}`Ξ'`. -/
 private theorem sectionCutoffPushforwardSchwartz_sub_sectionChartQuantization_conicLift_rTensor
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t₁.baseSet)
     (hψ : e.symm '' tsupport ψ ⊆ t₀.baseSet) {θ θ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
@@ -410,18 +436,21 @@ private theorem sectionCutoffPushforwardSchwartz_sub_sectionChartQuantization_co
   -- Since `θ θ' = θ`, the factor `θ'` disappears.
   rw [Complex.coe_smul, smul_smul, mul_assoc, ← Pi.mul_apply ⇑θ ⇑θ', hθθ'.mul_eq_left]
 
-/-- **The classical approximation of the chart term of `P ⊗ 1`.** In the setting of
-`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul`, with `a`
-of order `m ≥ 0`, let `Q_ε` be the chart quantization in the product chart and frames, with
-cutoffs `φ ⊠ θ` and `ψ ⊠ θ'`, of the lift of `a ⊗ 1` along `P₁` cut off near the axis
-`P₁ ζ = 0` (`TauCeti.ClassicalSymbol.conicLift`), a classical operator `Γ(E₀ ⊠ F) → Γ(E₁ ⊠ F)`.
-For every real `r` there is `C` such that, for every pure tensor `σ = s ⊠ u`,
+/-- *The classical approximation of the chart term of $`P \otimes 1`.* In the setting of
+{name}`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_sectionChartQuantization_tmul`, with
+{lean}`a` of order $`m \ge 0`, let $`Q_{\varepsilon}` be the chart quantization in the product chart
+and frames, with cutoffs $`\varphi \boxtimes \theta` and $`\psi \boxtimes \theta'`, of the lift of
+$`a \otimes 1` along $`P_1` cut off near the axis $`P_1 \zeta = 0`
+({name}`TauCeti.ClassicalSymbol.conicLift`), a classical operator
+$`\Gamma(E_0 \boxtimes F) \to \Gamma(E_1 \boxtimes F)`. For every real {lean}`r` there is $`C` such
+that, for every pure tensor $`\sigma = s \boxtimes u`,
 
-`‖Ξ · (σ' - Q_ε σ)‖_{H^{r - m}} ≤ C ε ^ m ‖Ξ' · σ‖_{H^r}`,
+$`\|\Xi \cdot (\sigma' - Q_{\varepsilon} \sigma)\|_{H^{r - m}} \le C \varepsilon^m \|\Xi' \cdot \sigma\|_{H^r}`,
 
-for the readings in the product chart through `Ξ`, equal to `1` on the support of `φ ⊠ θ`, and
-`Ξ'`, equal to `1` on the support of `ψ ⊠ θ'`, uniformly in the conic cutoff, the frequency cutoff,
-`ε > 0` and `R ≥ max 1 ε⁻¹`. The Sobolev norms are the weighted `L²` norms of the Fourier
+for the readings in the product chart through {lean}`Ξ`, equal to $`1` on the support of
+$`\varphi \boxtimes \theta`, and {lean}`Ξ'`, equal to $`1` on the support of
+$`\psi \boxtimes \theta'`, uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0`
+and $`R \ge \max 1 \varepsilon^{-1}`. The Sobolev norms are the weighted $`L^2` norms of the Fourier
 transforms. -/
 theorem exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le
     (hm : 0 ≤ m)
@@ -521,9 +550,9 @@ variable (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
   (τ₁ : Trivialization G₁ (π G₁ F₁)) [MemTrivializationAtlas τ₁]
 
 omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] in
-/-- The slice at `x` of the reading of `s ⊠ u` through `θ' ⊠ ψ`, in the coordinates
-`EuclideanSpace.finAddLinearIsometryEquivProd`, is `θ'(x)` times the reading `t(s(e⁻¹ x))` of `s`
-tensored with the reading of `u` through `ψ`. -/
+/-- The slice at {lean}`x` of the reading of $`s \boxtimes u` through $`\theta' \boxtimes \psi`, in
+the coordinates {name}`EuclideanSpace.finAddLinearIsometryEquivProd`, is $`\theta'(x)` times the
+reading $`t(s(e^{-1} x))` of {lean}`s` tensored with the reading of {lean}`u` through {lean}`ψ`. -/
 private theorem withLpSliceRightCLM_sectionCutoffPushforwardSchwartz_tmul
     {ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hψ : e'.symm '' tsupport ψ ⊆ τ₀.baseSet)
     {θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθ' : e.symm '' tsupport θ' ⊆ t.baseSet)
@@ -566,8 +595,9 @@ private theorem withLpSliceRightCLM_sectionCutoffPushforwardSchwartz_tmul
     Complex.ofReal_mul]
 
 omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] in
-/-- The quantization of the uncut lift of `1 ⊗ b` on the reading of `s ⊠ u` through `θ' ⊠ ψ` is
-`θ'(x) t(s(e⁻¹ x)) ⊗ Op(b) v (y)` at `z = (x, y)`, for the reading `v` of `u` through `ψ`. -/
+/-- The quantization of the uncut lift of $`1 \otimes b` on the reading of $`s \boxtimes u` through
+$`\theta' \boxtimes \psi` is $`\theta'(x) t(s(e^{-1} x)) \otimes \operatorname{Op}(b) v (y)` at
+$`z = (x, y)`, for the reading $`v` of {lean}`u` through {lean}`ψ`. -/
 private theorem quantizeSchwartzValue_lTensor_comp_sectionCutoffPushforwardSchwartz_tmul
     {ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hψ : e'.symm '' tsupport ψ ⊆ τ₀.baseSet)
     {θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθ' : e.symm '' tsupport θ' ⊆ t.baseSet)
@@ -606,8 +636,10 @@ private theorem quantizeSchwartzValue_lTensor_comp_sectionCutoffPushforwardSchwa
 omit [VectorBundle ℝ (ProjectiveTensor ℂ V G₀) (ExternalTensor ℂ E F₀)]
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V G₀) (ExternalTensor ℂ E F₀)
     𝓘(ℝ, CoordinateSpace (n + n'))] in
-/-- In a product chart, the section `θ s ⊠ Op_{e'}(b) u` is read, at a point `z = (x, y)` of the
-target, as `θ(x) φ(y) t(s(e⁻¹ x)) ⊗ Op(b) v (y)`, for the reading `v` of `u` through `ψ`. -/
+/-- In a product chart, the section $`\theta s \boxtimes \operatorname{Op}_{e'}(b) u` is read, at a
+point $`z = (x, y)` of the target, as
+$`\theta(x) \varphi(y) t(s(e^{-1} x)) \otimes \operatorname{Op}(b) v (y)`, for the reading $`v` of
+{lean}`u` through {lean}`ψ`. -/
 private theorem sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization_of_mem
     {φ ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hφ : e'.symm '' tsupport φ ⊆ τ₁.baseSet)
     (hψ : e'.symm '' tsupport ψ ⊆ τ₀.baseSet) {θ θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -666,17 +698,21 @@ private theorem sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization_o
   simp only [← Complex.coe_smul, TensorProduct.smul_tmul_smul, ProjectiveTensor.mk_smul,
     Complex.ofReal_mul]
 
-/-- **The chart term of `1 ⊗ Q` in a product chart.** Let `Op_{e'}(b)` be the chart quantization
-of `b` in the chart `e'` of `N` and the frames `τ₀`, `τ₁`, with cutoffs `φ`, `ψ`, and let `θ`, `θ'`
-be cutoffs in the chart `e` of `M` with `θ' = 1` on the support of `θ` and `e⁻¹(supp θ')` in the
-base set of the frame `t` of `E`. Let `σ = s ⊠ u` and `σ' = θ s ⊠ Op_{e'}(b) u` (with `θ` read on
-`M` through `e`). Read in the product chart `c = e.prodEuclidean e'` and the frame `t ⊠ τ₁`
-through a cutoff `Ξ` equal to `1` on the support of `θ ⊠ φ`, `σ'` is
+/-- *The chart term of $`1 \otimes Q` in a product chart.* Let $`\operatorname{Op}_{e'}(b)` be the
+chart quantization of {lean}`b` in the chart {lean}`e'` of {lean}`N` and the frames {lean}`τ₀`,
+{lean}`τ₁`, with cutoffs {lean}`φ`, {lean}`ψ`, and let {lean}`θ`, {lean}`θ'` be cutoffs in the chart
+{lean}`e` of {lean}`M` with $`\theta' = 1` on the support of {lean}`θ` and
+$`e^{-1}(\operatorname{supp}(\theta'))` in the base set of the frame {lean}`t` of {lean}`E`. Let
+$`\sigma = s \boxtimes u` and $`\sigma' = \theta s \boxtimes \operatorname{Op}_{e'}(b) u` (with
+{lean}`θ` read on {lean}`M` through {lean}`e`). Read in the product chart
+$`c = \operatorname{prodEuclidean}(e, e')` and the frame $`t \boxtimes \tau_1` through a cutoff
+{lean}`Ξ` equal to $`1` on the support of $`\theta \boxtimes \varphi`, {lean}`σ'` is
 
-`(θ ⊠ φ) · Op((1 ⊗ b) ∘ (P₂ × P₂)) v`,
+$`(\theta \boxtimes \varphi) \cdot \operatorname{Op}((1 \otimes b) \circ (P_2 \times P_2)) v`,
 
-where `v` is the reading of `σ` in `c` and `t ⊠ τ₀` through `θ' ⊠ ψ`, and `P₂` is the second
-coordinate of `ℝⁿ⁺ⁿ' = ℝⁿ × ℝⁿ'`. -/
+where $`v` is the reading of {lean}`σ` in $`c` and $`t \boxtimes \tau_0` through
+$`\theta' \boxtimes \psi`, and $`P_2` is the second coordinate of
+$`\mathbb{R}^{n+n'} = \mathbb{R}^n \times \mathbb{R}^{n'}`. -/
 theorem prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization
     {φ ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hφ : e'.symm '' tsupport φ ⊆ τ₁.baseSet)
     (hψ : e'.symm '' tsupport ψ ⊆ τ₀.baseSet) {θ θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -719,9 +755,10 @@ theorem prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantiza
   -- Since `θ θ' = θ`, the factor `θ'` disappears.
   rw [Complex.coe_smul, smul_smul, mul_right_comm, ← Pi.mul_apply ⇑θ ⇑θ', hθθ'.mul_eq_left]
 
-/-- The reading of `σ' - Q_ε σ` through `Ξ` is the error of the Euclidean estimate
-`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_sndL_le`
-on the reading of `σ` through `Ξ'`. -/
+/-- The reading of $`\sigma' - Q_{\varepsilon} \sigma` through {lean}`Ξ` is the error of the
+Euclidean estimate
+{name}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_sndL_le`
+on the reading of {lean}`σ` through {lean}`Ξ'`. -/
 private theorem sectionCutoffPushforwardSchwartz_sub_sectionChartQuantization_conicLift_lTensor
     {φ ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hφ : e'.symm '' tsupport φ ⊆ τ₁.baseSet)
     (hψ : e'.symm '' tsupport ψ ⊆ τ₀.baseSet) {θ θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -790,18 +827,21 @@ private theorem sectionCutoffPushforwardSchwartz_sub_sectionChartQuantization_co
   -- Since `θ θ' = θ`, the factor `θ'` disappears.
   rw [Complex.coe_smul, smul_smul, mul_right_comm, ← Pi.mul_apply ⇑θ ⇑θ', hθθ'.mul_eq_left]
 
-/-- **The classical approximation of the chart term of `1 ⊗ Q`.** In the setting of
-`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization`, with `b`
-of order `m ≥ 0`, let `Q_ε` be the chart quantization in the product chart and frames, with
-cutoffs `θ ⊠ φ` and `θ' ⊠ ψ`, of the lift of `1 ⊗ b` along `P₂` cut off near the axis
-`P₂ ζ = 0` (`TauCeti.ClassicalSymbol.conicLift`), a classical operator `Γ(E ⊠ F₀) → Γ(E ⊠ F₁)`.
-For every real `r` there is `C` such that, for every pure tensor `σ = s ⊠ u`,
+/-- *The classical approximation of the chart term of $`1 \otimes Q`.* In the setting of
+{name}`TauCeti.prodEuclidean_sectionCutoffPushforwardSchwartz_tmul_sectionChartQuantization`, with
+{lean}`b` of order $`m \ge 0`, let $`Q_{\varepsilon}` be the chart quantization in the product chart
+and frames, with cutoffs $`\theta \boxtimes \varphi` and $`\theta' \boxtimes \psi`, of the lift of
+$`1 \otimes b` along $`P_2` cut off near the axis $`P_2 \zeta = 0`
+({name}`TauCeti.ClassicalSymbol.conicLift`), a classical operator
+$`\Gamma(E \boxtimes F_0) \to \Gamma(E \boxtimes F_1)`. For every real {lean}`r` there is $`C` such
+that, for every pure tensor $`\sigma = s \boxtimes u`,
 
-`‖Ξ · (σ' - Q_ε σ)‖_{H^{r - m}} ≤ C ε ^ m ‖Ξ' · σ‖_{H^r}`,
+$`\|\Xi \cdot (\sigma' - Q_{\varepsilon} \sigma)\|_{H^{r - m}} \le C \varepsilon^m \|\Xi' \cdot \sigma\|_{H^r}`,
 
-for the readings in the product chart through `Ξ`, equal to `1` on the support of `θ ⊠ φ`, and
-`Ξ'`, equal to `1` on the support of `θ' ⊠ ψ`, uniformly in the conic cutoff, the frequency cutoff,
-`ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+for the readings in the product chart through {lean}`Ξ`, equal to $`1` on the support of
+$`\theta \boxtimes \varphi`, and {lean}`Ξ'`, equal to $`1` on the support of
+$`\theta' \boxtimes \psi`, uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0`
+and $`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_lTensor_le
     (hm : 0 ≤ m)
     {φ ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hφ : e'.symm '' tsupport φ ⊆ τ₁.baseSet)
@@ -882,11 +922,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
 
-/-- **A product-chart comparison lives where a larger product cutoff is `1`.** Let `Q` be a chart
-quantization in the product chart `e.prodEuclidean e'` with output cutoff `φ₁ ⊠ φ₂`, and let `Ξ₁`,
-`Ξ₂` be cutoffs equal to `1` on the supports of `φ₁` and `φ₂`. If a section `σ'` is nonzero only
-where the pullbacks of `φ₁` and `φ₂` to `M` and `N` are, then `σ' - Q σ` is nonzero only where the
-pullback of `Ξ₁ ⊠ Ξ₂` to `M × N` is `1`. -/
+/-- *A product-chart comparison lives where a larger product cutoff is $`1`.* Let $`Q` be a chart
+quantization in the product chart {lean}`e.prodEuclidean e'` with output cutoff
+$`\varphi_1 \boxtimes \varphi_2`, and let {lean}`Ξ₁`, {lean}`Ξ₂` be cutoffs equal to $`1` on the
+supports of {lean}`φ₁` and {lean}`φ₂`. If a section {lean}`σ'` is nonzero only where the pullbacks
+of {lean}`φ₁` and {lean}`φ₂` to {lean}`M` and {lean}`N` are, then $`\sigma' - Q \sigma` is nonzero
+only where the pullback of $`\Xi_1 \boxtimes \Xi_2` to $`M \times N` is $`1`. -/
 theorem cutoffPullback_prodEuclideanCutoff_eq_one_of_sub_sectionChartQuantization_apply_ne_zero
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n') ∞ N)

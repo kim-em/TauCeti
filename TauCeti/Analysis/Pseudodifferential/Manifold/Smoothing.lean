@@ -14,81 +14,89 @@ import TauCeti.Analysis.Pseudodifferential.CoordinateChange.Chart
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing operators and pseudolocality on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. The **operators of order `-∞`** on `M` are the
-operators that are classical pseudodifferential operators of every real order
-(`TauCeti.smoothingPseudodifferentialOperators`). Equivalently, they are the properly supported
-operators all of whose chart compressions are quantizations of smoothing symbols
-(`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). Their principal symbols
-vanish in every order. Having order `-∞` is a local property of a properly supported operator `P`:
-it holds as soon as `f P g` has order `-∞` for all compactly supported smooth functions `f` and `g`
-(`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. The *operators of order $`-\infty`* on $`M` are
+the operators that are classical pseudodifferential operators of every real order
+({forward}`TauCeti.smoothingPseudodifferentialOperators`). Equivalently, they are the properly
+supported operators all of whose chart compressions are quantizations of smoothing symbols
+({forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). Their principal
+symbols vanish in every order. Having order $`-\infty` is a local property of a properly supported
+operator $`P`: it holds as soon as $`f P g` has order $`-\infty` for all compactly supported smooth
+functions $`f` and $`g`
+({forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`).
 
 The patching of pseudodifferential operators from local data rests on two facts, as in
-Hörmander (III, §18.1) and Melrose (*Introduction to Microlocal Analysis*, §5.3):
+Hörmander (III, §18.1) and Melrose (_Introduction to Microlocal Analysis_, §5.3):
 
-* **Pseudolocality.** If `P` is a classical pseudodifferential operator and `f`, `g` are smooth
-  functions with disjoint supports, then `f P g` has order `-∞`
-  (`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`). In a chart, its
-  compression only involves the kernel of the chart symbol away from the diagonal, which is
-  smooth (`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`).
-* **Localization.** If `φ` and `ψ` are cutoffs in a chart `e` and `a` is the symbol of the chart
-  compression of `P` by `φ` and `ψ`, then `φ P ψ`, with the cutoffs read on `M`, is exactly the
-  chart quantization of `a`
-  (`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`, next to the chart
+* *Pseudolocality.* If $`P` is a classical pseudodifferential operator and $`f`, $`g` are smooth
+  functions with disjoint supports, then $`f P g` has order $`-\infty`
+  ({forward}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`). In a
+  chart, its compression only involves the kernel of the chart symbol away from the diagonal, which
+  is smooth ({name}`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`).
+* *Localization.* If $`\varphi` and $`\psi` are cutoffs in a chart $`e` and $`a` is the symbol of
+  the chart compression of $`P` by $`\varphi` and $`\psi`, then $`\varphi P \psi`, with the cutoffs
+  read on $`M`, is exactly the chart quantization of $`a`
+  ({name}`OpenPartialHomeomorph.chartQuantization_eq_mulLeft_comp_comp_mulLeft`, next to the chart
   quantization itself).
 
 Together they show that a classical pseudodifferential operator is, modulo an operator of order
-`-∞`, the sum of the chart quantizations of its chart symbols: for cutoffs `ρᵢ` in charts `eᵢ`
-and cutoffs `χᵢ` equal to `1` near the supports of the `ρᵢ`, the operator `(∑ᵢ ρᵢ) P` differs from
-`∑ᵢ Op_{eᵢ}(aᵢ)` by an operator of order `-∞`, where `aᵢ` is the symbol of the compression of `P`
-by `ρᵢ` and `χᵢ`
-(`TauCeti.mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`).
-When the `ρᵢ` add up to `1`, this is `P` itself
-(`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`). This is the
-converse of `OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`.
-On a σ-compact manifold, the locally finite version with charts and cutoffs chosen once for all
-operators is `TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`.
+$`-\infty`, the sum of the chart quantizations of its chart symbols: for cutoffs $`\rho_i` in charts
+$`e_i` and cutoffs $`\chi_i` equal to $`1` near the supports of the $`\rho_i`, the operator
+$`(\sum_i \rho_i) P` differs from $`\sum_i \operatorname{Op}_{e_i}(a_i)` by an operator of order
+$`-\infty`, where $`a_i` is the symbol of the compression of $`P` by $`\rho_i` and $`\chi_i`
+({forward}`TauCeti.mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`).
+When the $`\rho_i` add up to $`1`, this is $`P` itself
+({forward}`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`). This is the
+converse of
+{name}`OpenPartialHomeomorph.chartQuantization_mem_classicalPseudodifferentialOperators`. On a
+σ-compact manifold, the locally finite version with charts and cutoffs chosen once for all operators
+is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.PatchedQuantization")}`TauCeti.exists_sub_patchedQuantization_mem_smoothingPseudodifferentialOperators`.
 
 ## Main definitions
 
-* `TauCeti.smoothingPseudodifferentialOperators`: the operators of order `-∞` on `M`.
+* {forward}`TauCeti.smoothingPseudodifferentialOperators`: the operators of order $`-\infty` on
+  $`M`.
 
 ## Main results
 
-* `TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`: an operator has order `-∞`
-  exactly when it is properly supported and its chart compressions are quantizations of smoothing
-  symbols.
-* `TauCeti.isSmoothing_of_eq_complexChartCompression`: every chart symbol of an operator of order
-  `-∞` is smoothing.
-* `OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodifferentialOperators`: chart
-  quantizations of classical symbols whose full symbol is smoothing have order `-∞`.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_eq_complexChartCompression`: conversely, an
-  operator localized in a chart with a smoothing chart symbol has order `-∞`.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_mem`: an operator has order `-∞`
-  exactly when it has every order `m - N`, `N ∈ ℕ`, for one real `m`.
-* `TauCeti.classicalPrincipalSymbol_eq_zero_of_mem_smoothingPseudodifferentialOperators`: the
-  principal symbol of an operator of order `-∞` vanishes in every order.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`: a properly
-  supported operator has order `-∞` as soon as all its localizations by compactly supported smooth
-  functions do.
-* `TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`: pseudolocality.
-* `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_mulLeft_comp_comp_mulLeft_mem`: order
-  `-∞` is local: an operator has order `-∞` when its compressions by cutoffs in the charts of a
-  family covering `M` do.
-* `TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`: a classical
-  pseudodifferential operator is a sum of chart quantizations modulo an operator of order `-∞`,
-  given cutoffs in charts adding up to `1`.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`: an operator has order
+  $`-\infty` exactly when it is properly supported and its chart compressions are quantizations of
+  smoothing symbols.
+* {forward}`TauCeti.isSmoothing_of_eq_complexChartCompression`: every chart symbol of an operator of
+  order $`-\infty` is smoothing.
+* {forward}`OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodifferentialOperators`: chart
+  quantizations of classical symbols whose full symbol is smoothing have order $`-\infty`.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_eq_complexChartCompression`:
+  conversely, an operator localized in a chart with a smoothing chart symbol has order $`-\infty`.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_mem`: an operator has order
+  $`-\infty` exactly when it has every order $`m - N`, $`N \in \mathbb{N}`, for one real $`m`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_zero_of_mem_smoothingPseudodifferentialOperators`:
+  the principal symbol of an operator of order $`-\infty` vanishes in every order.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`: a
+  properly supported operator has order $`-\infty` as soon as all its localizations by compactly
+  supported smooth functions do.
+* {forward}`TauCeti.mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators`:
+  pseudolocality.
+* {forward}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_mulLeft_comp_comp_mulLeft_mem`:
+  order $`-\infty` is local: an operator has order $`-\infty` when its compressions by cutoffs in
+  the charts of a family covering $`M` do.
+* {forward}`TauCeti.sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`: a classical
+  pseudodifferential operator is a sum of chart quantizations modulo an operator of order
+  $`-\infty`, given cutoffs in charts adding up to $`1`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.17
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.17
   and Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -103,11 +111,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-! ### Operators of order `-∞` -/
+/-! ### Operators of order $`-\infty` -/
 
-/-- The **operators of order `-∞`** on a manifold `M` modelled on `ℝⁿ`: the classical
-pseudodifferential operators of every real order. Their chart compressions are the quantizations
-of smoothing symbols (`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). -/
+/-- The *operators of order $`-\infty`* on a manifold {lean}`M` modelled on $`\mathbb{R}^n`: the
+classical pseudodifferential operators of every real order. Their chart compressions are the
+quantizations of smoothing symbols
+({forward}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`). -/
 noncomputable def smoothingPseudodifferentialOperators :
     Submodule ℂ (C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :=
@@ -118,14 +127,15 @@ theorem mem_smoothingPseudodifferentialOperators_iff :
       ∀ m : ℝ, P ∈ classicalPseudodifferentialOperators m :=
   Submodule.mem_iInf _
 
-/-- An operator of order `-∞` is a classical pseudodifferential operator of every order `m`. -/
+/-- An operator of order $`-\infty` is a classical pseudodifferential operator of every order
+{lean}`m`. -/
 theorem smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators (m : ℝ) :
     smoothingPseudodifferentialOperators (n := n) (M := M) ≤
       classicalPseudodifferentialOperators m :=
   iInf_le _ m
 
-/-- An operator differing from a classical pseudodifferential operator of order `m` by an operator
-of order `-∞` is a classical pseudodifferential operator of order `m`. -/
+/-- An operator differing from a classical pseudodifferential operator of order {lean}`m` by an
+operator of order $`-\infty` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem mem_classicalPseudodifferentialOperators_of_sub_mem_smoothingPseudodifferentialOperators
     {T Q : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {m : ℝ}
@@ -135,9 +145,10 @@ theorem mem_classicalPseudodifferentialOperators_of_sub_mem_smoothingPseudodiffe
   simpa using add_mem hQ
     (smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators m h)
 
-/-- **Operators of order `-∞` in charts.** For any real `m`, an operator has order `-∞` exactly
-when it is properly supported and, for every chart `e` of the maximal atlas and all cutoffs `φ`,
-`ψ`, its chart compression is the quantization of a smoothing symbol of order `m`. -/
+/-- *Operators of order $`-\infty` in charts.* For any real {lean}`m`, an operator has order
+$`-\infty` exactly when it is properly supported and, for every chart $`e` of the maximal atlas and
+all cutoffs $`\varphi`, $`\psi`, its chart compression is the quantization of a smoothing symbol of
+order {lean}`m`. -/
 theorem mem_smoothingPseudodifferentialOperators_iff_isSmoothing (m : ℝ) :
     P ∈ smoothingPseudodifferentialOperators ↔ IsProperlySupported P ∧
       ∀ (e : OpenPartialHomeomorph M (CoordinateSpace n))
@@ -164,9 +175,10 @@ theorem mem_smoothingPseudodifferentialOperators_iff_isSmoothing (m : ℝ) :
     refine ⟨ClassicalSymbol.ofIsSmoothing b (hr.of_coefficient_eq hb), fun u x ↦ ?_⟩
     rw [ClassicalSymbol.toSymbol_ofIsSmoothing, hb, hop]
 
-/-- **The chart symbols of an operator of order `-∞` are smoothing.** If `P` has order `-∞`, then
-every symbol whose quantization is a chart compression of `P` is smoothing: it has the coefficient
-of the smoothing symbol given by `TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`.
+/-- *The chart symbols of an operator of order $`-\infty` are smoothing.* If {lean}`P` has order
+$`-\infty`, then every symbol whose quantization is a chart compression of {lean}`P` is smoothing:
+it has the coefficient of the smoothing symbol given by
+{name}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_isSmoothing`.
 -/
 theorem isSmoothing_of_eq_complexChartCompression (hP : P ∈ smoothingPseudodifferentialOperators)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -183,9 +195,9 @@ theorem isSmoothing_of_eq_complexChartCompression (hP : P ∈ smoothingPseudodif
       funext fun x ↦ (hrq u x).trans (ha u x).symm
   exact hr.of_coefficient_eq hcoeff.symm
 
-/-- **Chart quantizations of smoothing symbols have order `-∞`.** If the full symbol of the
-classical symbol `a` is smoothing, then its chart quantization by cutoffs `φ`, `ψ` has order
-`-∞`. -/
+/-- *Chart quantizations of smoothing symbols have order $`-\infty`.* If the full symbol of the
+classical symbol {lean}`a` is smoothing, then its chart quantization by cutoffs {lean}`φ`, {lean}`ψ`
+has order $`-\infty`. -/
 theorem _root_.OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodifferentialOperators
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -200,11 +212,12 @@ theorem _root_.OpenPartialHomeomorph.chartQuantization_mem_smoothingPseudodiffer
     (by rw [ClassicalSymbol.toSymbol_ofIsSmoothing, hb])]
   exact e.chartQuantization_mem_classicalPseudodifferentialOperators he _ _ _
 
-/-- **An operator localized in a chart with a smoothing chart symbol has order `-∞`.** Let `P` be
-an operator equal to its localization `u ↦ φ · P (ψ u)` by cutoffs `φ` and `ψ` in a chart `e`, read
-on `M`. If the chart compression of `P` by `φ` and `ψ` is the quantization of a smoothing symbol,
-then `P` has order `-∞`. This is a converse of
-`TauCeti.isSmoothing_of_eq_complexChartCompression`. -/
+/-- *An operator localized in a chart with a smoothing chart symbol has order $`-\infty`.* Let
+{lean}`P` be an operator equal to its localization $`u \mapsto \varphi \cdot P(\psi u)` by cutoffs
+{lean}`φ` and {lean}`ψ` in a chart {lean}`e`, read on {lean}`M`. If the chart compression of
+{lean}`P` by {lean}`φ` and {lean}`ψ` is the quantization of a smoothing symbol, then {lean}`P` has
+order $`-\infty`. This is a converse of {name}`TauCeti.isSmoothing_of_eq_complexChartCompression`.
+-/
 theorem mem_smoothingPseudodifferentialOperators_of_eq_complexChartCompression
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -229,9 +242,9 @@ theorem mem_smoothingPseudodifferentialOperators_of_eq_complexChartCompression
   exact e.chartQuantization_mem_smoothingPseudodifferentialOperators he _ _
     (by rwa [ClassicalSymbol.toSymbol_ofIsSmoothing])
 
-/-- **Operators of order `-∞` through the orders `m - N`.** For any real `m`, an operator has order
-`-∞` exactly when it is a classical pseudodifferential operator of order `m - N` for every natural
-number `N`. -/
+/-- *Operators of order $`-\infty` through the orders $`m - N`.* For any real {lean}`m`, an operator
+has order $`-\infty` exactly when it is a classical pseudodifferential operator of order $`m - N`
+for every natural number $`N`. -/
 theorem mem_smoothingPseudodifferentialOperators_iff_forall_mem (m : ℝ) :
     P ∈ smoothingPseudodifferentialOperators ↔
       ∀ N : ℕ, P ∈ classicalPseudodifferentialOperators (m - N) := by
@@ -249,7 +262,7 @@ theorem mem_smoothingPseudodifferentialOperators_iff_forall_mem (m : ℝ) :
   exact ⟨Symbol.inclusion (by linarith) (a N).toSymbol, by
     rw [Symbol.coefficient_inclusion, Symbol.coefficient_inclusion, hcoeff]⟩
 
-/-- An operator of order `-∞` has principal symbol `0` in every order. -/
+/-- An operator of order $`-\infty` has principal symbol $`0` in every order. -/
 theorem classicalPrincipalSymbol_eq_zero_of_mem_smoothingPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : P ∈ smoothingPseudodifferentialOperators)
     (m : ℝ) (x : M)
@@ -258,8 +271,8 @@ theorem classicalPrincipalSymbol_eq_zero_of_mem_smoothingPseudodifferentialOpera
   classicalPrincipalSymbol_eq_zero_of_mem_sub_one
     (smoothingPseudodifferentialOperators_le_classicalPseudodifferentialOperators (m - 1) hP) x ξ
 
-/-- Multiplying an operator of order `-∞` on the left by a smooth function keeps it of order
-`-∞`. -/
+/-- Multiplying an operator of order $`-\infty` on the left by a smooth function keeps it of order
+$`-\infty`. -/
 theorem mulLeft_comp_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ smoothingPseudodifferentialOperators)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -268,8 +281,8 @@ theorem mulLeft_comp_mem_smoothingPseudodifferentialOperators
     mulLeft_comp_mem_classicalPseudodifferentialOperators
       (mem_smoothingPseudodifferentialOperators_iff.1 hP m) g
 
-/-- Multiplying an operator of order `-∞` on the right by a smooth function keeps it of order
-`-∞`. -/
+/-- Multiplying an operator of order $`-\infty` on the right by a smooth function keeps it of order
+$`-\infty`. -/
 theorem comp_mulLeft_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ smoothingPseudodifferentialOperators)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -278,9 +291,9 @@ theorem comp_mulLeft_mem_smoothingPseudodifferentialOperators
     comp_mulLeft_mem_classicalPseudodifferentialOperators
       (mem_smoothingPseudodifferentialOperators_iff.1 hP m) g
 
-/-- **Order `-∞` is detected between compactly supported cutoffs.** A properly supported operator
-`P` has order `-∞` as soon as `f P g` has order `-∞` for all compactly supported smooth functions
-`f` and `g`. -/
+/-- *Order $`-\infty` is detected between compactly supported cutoffs.* A properly supported
+operator {lean}`P` has order $`-\infty` as soon as $`f P g` has order $`-\infty` for all compactly
+supported smooth functions $`f` and $`g`. -/
 theorem mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] (hP : IsProperlySupported P)
     (h : ∀ f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport f →
@@ -302,10 +315,11 @@ theorem mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport
 
 /-! ### Pseudolocality -/
 
-/-- In a chart `e`, the compression of `f P g` by `φ` and `ψ` vanishes off the set of points of
-`tsupport φ` read on `M` inside `tsupport f`, and only sees its input on the set of points of
-`tsupport ψ` read on `M` inside `tsupport g`. So the input may be multiplied by a cutoff `ψ₁` equal
-to `1` on the second set, and the output by a cutoff `φ₁` equal to `1` on the first. -/
+/-- In a chart {lean}`e`, the compression of $`f P g` by {lean}`φ` and {lean}`ψ` vanishes off the
+set of points of {lean}`tsupport φ` read on {lean}`M` inside {lean}`tsupport f`, and only sees its
+input on the set of points of {lean}`tsupport ψ` read on {lean}`M` inside {lean}`tsupport g`. So the
+input may be multiplied by a cutoff {lean}`ψ₁` equal to $`1` on the second set, and the output by a
+cutoff {lean}`φ₁` equal to $`1` on the first. -/
 private theorem complexChartCompression_mulLeft_comp_comp_mulLeft_eq_smul
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -333,8 +347,10 @@ private theorem complexChartCompression_mulLeft_comp_comp_mulLeft_eq_smul
     hφ₁ ⟨subset_tsupport _ (left_ne_zero_of_smul h),
       subset_tsupport _ (left_ne_zero_of_mul (right_ne_zero_of_smul h))⟩
 
-/-- **Pseudolocality.** If `P` is a classical pseudodifferential operator and `f`, `g` are smooth
-functions with disjoint supports, then `u ↦ f · P (g u)` has order `-∞`. -/
+/-- *Pseudolocality.* If {lean}`P` is a classical pseudodifferential operator and {lean}`f`,
+{lean}`g` are smooth functions with disjoint supports, then $`u \mapsto f \cdot P(g u)` has order
+$`-\infty`.
+-/
 theorem mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
     {f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -373,11 +389,12 @@ theorem mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators {m : 
       (fun y hy ↦ interior_subset (hφ₁1 hy)) (fun y hy ↦ interior_subset (hψ₁1 hy)) hw x, ← ha]
   simp
 
-/-! ### Order `-∞` is a local property -/
+/-! ### Order $`-\infty` is a local property -/
 
-/-- **Order `-∞` is local.** Let `e` be a family of charts of the maximal atlas whose sources cover
-`M`. A classical pseudodifferential operator `P` has order `-∞` as soon as, for every chart of the
-family and all cutoffs `φ`, `ψ` in it, the compression `u ↦ φ · P (ψ u)` has order `-∞`. -/
+/-- *Order $`-\infty` is local.* Let {lean}`e` be a family of charts of the maximal atlas whose
+sources cover {lean}`M`. A classical pseudodifferential operator {lean}`P` has order $`-\infty` as
+soon as, for every chart of the family and all cutoffs $`\varphi`, $`\psi` in it, the compression
+$`u \mapsto \varphi \cdot P(\psi u)` has order $`-\infty`. -/
 theorem mem_smoothingPseudodifferentialOperators_of_forall_mulLeft_comp_comp_mulLeft_mem
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℝ}
     (hP : P ∈ classicalPseudodifferentialOperators m)
@@ -440,7 +457,7 @@ theorem mem_smoothingPseudodifferentialOperators_of_forall_mulLeft_comp_comp_mul
 
 end TauCeti
 
-/-! ### Chart quantizations modulo operators of order `-∞` -/
+/-! ### Chart quantizations modulo operators of order $`-\infty` -/
 
 namespace TauCeti
 
@@ -452,12 +469,14 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {ρ χ φ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)} {a : ι → ClassicalSymbol n ℂ ℂ m}
 
-/-- **Classical pseudodifferential operators are patched from their chart symbols, modulo order
-`-∞`.** Let `P` be a classical pseudodifferential operator of order `m`. For finitely many charts
-`eᵢ`, let `ρᵢ` be cutoffs, `χᵢ` cutoffs equal to `1` near the supports of the `ρᵢ`, and `aᵢ` the
-symbol of the chart compression of `P` by `ρᵢ` and `χᵢ`. If `φᵢ` and `ψᵢ` are cutoffs equal to
-`1` on the supports of `ρᵢ` and `χᵢ`, then `(∑ᵢ ρᵢ) P` and the patched operator
-`∑ᵢ Op_{eᵢ}(aᵢ)`, localized by the `φᵢ` and `ψᵢ`, differ by an operator of order `-∞`. -/
+/-- *Classical pseudodifferential operators are patched from their chart symbols, modulo order
+$`-\infty`.* Let {lean}`P` be a classical pseudodifferential operator of order {lean}`m`. For
+finitely many charts $`e_i`, let $`\rho_i` be cutoffs, $`\chi_i` cutoffs equal to $`1` near the
+supports of the $`\rho_i`, and $`a_i` the symbol of the chart compression of {lean}`P` by $`\rho_i`
+and $`\chi_i`. If $`\varphi_i` and $`\psi_i` are cutoffs equal to $`1` on the supports of $`\rho_i`
+and $`\chi_i`, then $`(\sum_i \rho_i) P` and the patched operator
+$`\sum_i \operatorname{Op}_{e_i}(a_i)`, localized by the $`\varphi_i` and $`\psi_i`, differ by an
+operator of order $`-\infty`. -/
 theorem mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hχ : ∀ i ∈ s, ∀ᶠ y in 𝓝ˢ (tsupport (ρ i)), χ i y = 1)
@@ -483,10 +502,11 @@ theorem mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferenti
     mulLeft_comp_comp_mulLeft_mem_smoothingPseudodifferentialOperators hP
       (OpenPartialHomeomorph.disjoint_tsupport_complexCutoffPullback_one_sub (he i) (hχ i hi))
 
-/-- **A classical pseudodifferential operator is a sum of chart quantizations modulo order
-`-∞`.** In the setting of
-`TauCeti.mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`, if
-the cutoffs `ρᵢ`, read on `M`, add up to `1`, then `P - ∑ᵢ Op_{eᵢ}(aᵢ)` has order `-∞`. -/
+/-- *A classical pseudodifferential operator is a sum of chart quantizations modulo order
+$`-\infty`.* In the setting of
+{name}`TauCeti.mulLeft_sum_comp_sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators`,
+if the cutoffs $`\rho_i`, read on {lean}`M`, add up to $`1`, then
+$`P - \sum_i \operatorname{Op}_{e_i}(a_i)` has order $`-\infty`. -/
 theorem sub_sum_chartQuantization_mem_smoothingPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (hρ : ∑ i ∈ s, (e i).complexCutoffPullback (he i) (ρ i) 1 = 1)

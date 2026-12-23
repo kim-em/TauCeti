@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial and frequency derivatives of homogeneous symbols
 
-Differentiating a homogeneous symbol `a : HomogeneousSymbol X E V W m` in a position direction `v`
-preserves homogeneity of degree `m`, while differentiating in a frequency direction `w` lowers the
-degree by `1`. This file defines these two directional derivatives as homogeneous symbols and
-records their basic properties:
+Differentiating a homogeneous symbol $`a` (a {name}`TauCeti.HomogeneousSymbol` of degree $`m`) in a
+position direction $`v` preserves homogeneity of degree $`m`, while differentiating in a frequency
+direction $`w` lowers the degree by $`1`. This file defines these two directional derivatives as
+homogeneous symbols and records their basic properties:
 
-* `TauCeti.HomogeneousSymbol.spatialDeriv`: the derivative in a position direction `v`, of degree
-  `m`;
-* `TauCeti.HomogeneousSymbol.frequencyDeriv`: the derivative in a frequency direction `w`, of degree
-  `m - 1`;
+* {forward}`TauCeti.HomogeneousSymbol.spatialDeriv`: the derivative in a position direction $`v`, of
+  degree $`m`;
+* {forward}`TauCeti.HomogeneousSymbol.frequencyDeriv`: the derivative in a frequency direction $`w`,
+  of degree $`m - 1`;
 * linearity in both the symbol and the direction, and commutation with
-  `TauCeti.HomogeneousSymbol.castDegree`;
-* commutation with `TauCeti.HomogeneousSymbol.map` (`TauCeti.HomogeneousSymbol.spatialDeriv_map`,
-  `TauCeti.HomogeneousSymbol.frequencyDeriv_map`);
-* the product rule for `TauCeti.HomogeneousSymbol.comp`
-  (`TauCeti.HomogeneousSymbol.spatialDeriv_comp`,
-  `TauCeti.HomogeneousSymbol.frequencyDeriv_comp`).
+  {name}`TauCeti.HomogeneousSymbol.castDegree`;
+* commutation with {name}`TauCeti.HomogeneousSymbol.map`
+  ({forward}`TauCeti.HomogeneousSymbol.spatialDeriv_map`,
+  {forward}`TauCeti.HomogeneousSymbol.frequencyDeriv_map`);
+* the product rule for {name}`TauCeti.HomogeneousSymbol.comp`
+  ({forward}`TauCeti.HomogeneousSymbol.spatialDeriv_comp`,
+  {forward}`TauCeti.HomogeneousSymbol.frequencyDeriv_comp`).
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.17).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2.
 -/
 
 public section
@@ -53,8 +57,8 @@ section Deriv
 
 variable (a : HomogeneousSymbol X E V W m)
 
-/-- Differentiating the homogeneity relation: the derivative at `(x, t • ξ)` in the direction
-`(u, t • w)` is `t ^ m` times the derivative at `(x, ξ)` in the direction `(u, w)`. -/
+/-- Differentiating the homogeneity relation: the derivative at $`(x, t \cdot \xi)` in the direction
+$`(u, t \cdot w)` is $`t^m` times the derivative at $`(x, \xi)` in the direction $`(u, w)`. -/
 theorem fderiv_coefficient_smul {x : X} {ξ : E} {t : ℝ} (ht : 0 < t) (u : X) (w : E) :
     fderiv ℝ a.coefficient (x, t • ξ) (u, t • w) =
       t ^ m • fderiv ℝ a.coefficient (x, ξ) (u, w) := by
@@ -87,14 +91,14 @@ theorem contDiffOn_fderiv_coefficient_apply (q : X × E) :
   (a.contDiffOn_coefficient.fderiv_of_isOpen (isOpen_compl_singleton.preimage continuous_snd)
     (by simp)).clm_apply contDiffOn_const
 
-/-- The derivative of a homogeneous symbol in the spatial direction `v`; it is homogeneous of the
-same degree. -/
+/-- The derivative of a homogeneous symbol in the spatial direction {lean}`v`; it is homogeneous of
+the same degree. -/
 noncomputable def spatialDeriv (v : X) : HomogeneousSymbol X E V W m :=
   mk' (fun p ↦ fderiv ℝ a.coefficient p (v, 0)) (a.contDiffOn_fderiv_coefficient_apply (v, 0))
     fun x ξ _ t ht ↦ by simpa using a.fderiv_coefficient_smul (x := x) (ξ := ξ) ht v 0
 
-/-- The derivative of a homogeneous symbol of degree `m` in the frequency direction `w`; it is
-homogeneous of degree `m - 1`. -/
+/-- The derivative of a homogeneous symbol of degree {lean}`m` in the frequency direction {lean}`w`;
+it is homogeneous of degree $`m - 1`. -/
 noncomputable def frequencyDeriv (w : E) : HomogeneousSymbol X E V W (m - 1) :=
   mk' (fun p ↦ fderiv ℝ a.coefficient p (0, w)) (a.contDiffOn_fderiv_coefficient_apply (0, w))
     fun x ξ _ t ht ↦ by
@@ -103,8 +107,8 @@ noncomputable def frequencyDeriv (w : E) : HomogeneousSymbol X E V W (m - 1) :=
       rw [h0, ContinuousLinearMap.map_smul] at h
       simp [Real.rpow_sub_one ht.ne', div_eq_inv_mul, mul_smul, ← h, ht.ne']
 
-/-- The spatial derivative is the derivative of the coefficient in the direction `(v, 0)`. At the
-zero frequency both sides vanish, since the coefficient is zero along `ξ = 0`. -/
+/-- The spatial derivative is the derivative of the coefficient in the direction $`(v, 0)`. At the
+zero frequency both sides vanish, since the coefficient is zero along $`\xi = 0`. -/
 theorem coefficient_spatialDeriv_eq_fderiv (v : X) {x : X} {ξ : E} :
     (a.spatialDeriv v).coefficient (x, ξ) = fderiv ℝ a.coefficient (x, ξ) (v, 0) := by
   rcases eq_or_ne ξ 0 with rfl | hξ
@@ -114,13 +118,13 @@ theorem coefficient_spatialDeriv_eq_fderiv (v : X) {x : X} {ξ : E} :
   · exact coefficient_mk'_of_ne_zero _ _ _ hξ
 
 /-- At a nonzero frequency, the frequency derivative is the derivative of the coefficient in the
-direction `(0, w)`. -/
+direction $`(0, w)`. -/
 theorem coefficient_frequencyDeriv_eq_fderiv (w : E) {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     (a.frequencyDeriv w).coefficient (x, ξ) = fderiv ℝ a.coefficient (x, ξ) (0, w) :=
   coefficient_mk'_of_ne_zero _ _ _ hξ
 
 /-- The spatial derivative is the partial derivative in the position. At the zero frequency both
-sides vanish, since the coefficient is zero along `ξ = 0`. -/
+sides vanish, since the coefficient is zero along $`\xi = 0`. -/
 @[simp]
 theorem coefficient_spatialDeriv (v : X) {x : X} {ξ : E} :
     (a.spatialDeriv v).coefficient (x, ξ) = fderiv ℝ (fun y ↦ a.coefficient (y, ξ)) x v := by
@@ -262,8 +266,8 @@ section MapDeriv
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W'] (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')) (a : HomogeneousSymbol X E V W m)
 
-/-- Function-level form of `HomogeneousSymbol.coefficient_map`, matching
-`ContinuousLinearMap.fderiv_comp_left`. -/
+/-- Function-level form of {name}`HomogeneousSymbol.coefficient_map`, matching
+{name}`ContinuousLinearMap.fderiv_comp_left`. -/
 private theorem coefficient_map_eq_comp : (a.map Φ).coefficient = Φ ∘ a.coefficient :=
   funext (coefficient_map Φ a)
 
@@ -292,8 +296,8 @@ section CompDeriv
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
   (b : HomogeneousSymbol X E W U m') (a : HomogeneousSymbol X E V W m)
 
-/-- The product rule: away from the zero frequency, the derivative of the composition `b ∘ a` in
-the direction `q` is `b' q ∘ a + b ∘ a' q`. -/
+/-- The product rule: away from the zero frequency, the derivative of the composition $`b \circ a`
+in the direction {lean}`q` is $`b' q \circ a + b \circ a' q`. -/
 theorem fderiv_coefficient_comp {p : X × E} (hp : p.2 ≠ 0) (q : X × E) :
     fderiv ℝ (b.comp a).coefficient p q =
       (fderiv ℝ b.coefficient p q).comp (a.coefficient p) +
@@ -310,8 +314,8 @@ theorem spatialDeriv_comp (v : X) :
   ext_of_ne_zero fun x ξ hξ ↦ by
     simp [coefficient_spatialDeriv_eq_fderiv _ _, fderiv_coefficient_comp b a (p := (x, ξ)) hξ]
 
-/-- The product rule for the frequency derivative of a composition. The degrees `m' - 1 + m`
-and `m' + (m - 1)` of the two terms are transported to the degree `m' + m - 1` of the left side,
+/-- The product rule for the frequency derivative of a composition. The degrees $`m' - 1 + m`
+and $`m' + (m - 1)` of the two terms are transported to the degree $`m' + m - 1` of the left side,
 since they are equal but not definitionally so. -/
 theorem frequencyDeriv_comp (w : E) :
     (b.comp a).frequencyDeriv w =

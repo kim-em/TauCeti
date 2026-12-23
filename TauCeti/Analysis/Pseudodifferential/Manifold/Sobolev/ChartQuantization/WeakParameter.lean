@@ -9,29 +9,35 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.ChartQuantization.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.OperatorParametrix
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart quantizations of weakly parametric symbols on the Sobolev spaces of a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`, with the chart Sobolev norms `‖chartReading Φ s u‖` of a
-finite atlas. For a weakly parameter-dependent symbol `A` of frequency order `m` on an open set `R`
-of reciprocal parameters (`TauCeti.WeakParameterSymbol`) and cutoffs `φ`, `θ` in a chart `e`, the
-operators `u ↦ (θ · Op(A(r)) (φ · (u ∘ e⁻¹))) ∘ e` lose `m` orders on the Sobolev scale of `M`,
-uniformly in `r ∈ R`, and so do their sums over finitely many charts, the patched quantizations
-(`TauCeti.patchedSymbolQuantization`). If `A` decays in the parameter, multiplying these operators
-by `r` gives the operators of a weakly parametric symbol of frequency order `m - d`. These are
-the estimates behind the weakly parametric resolvent parametrices of elliptic operators on a
-compact manifold.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, with the chart Sobolev norms
+$`\|\operatorname{chartReading}(\Phi, s, u)\|` of a finite atlas. For a weakly parameter-dependent
+symbol $`A` of frequency order $`m` on an open set $`R` of reciprocal parameters
+({name}`TauCeti.WeakParameterSymbol`) and cutoffs $`\varphi`, $`\theta` in a chart $`e`, the
+operators
+$`u \mapsto (\theta \cdot \operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))) \circ e` lose
+$`m` orders on the Sobolev scale of $`M`, uniformly in $`r \in R`, and so do their sums over
+finitely many charts, the patched quantizations ({name}`TauCeti.patchedSymbolQuantization`). If $`A`
+decays in the parameter, multiplying these operators by $`r` gives the operators of a weakly
+parametric symbol of frequency order $`m - d`. These are the estimates behind the weakly parametric
+resolvent parametrices of elliptic operators on a compact manifold.
 
 ## Main results
 
-* `TauCeti.exists_norm_chartReading_complexCutoffPullback_toSymbol_le`: a chart quantization of a
-  weakly parametric symbol of frequency order `m` loses `m` orders, uniformly in the parameter.
-* `TauCeti.exists_norm_chartReading_patchedSymbolQuantization_toSymbol_le`: the same for the
-  patched quantization over finitely many charts.
-* `TauCeti.exists_smul_complexCutoffPullback_eq_of_hasParameterDecay`: `r` times the chart
-  quantization of a decaying symbol of frequency order `m` is the chart quantization of a weakly
-  parametric symbol of frequency order `m - d`.
+* {forward}`TauCeti.exists_norm_chartReading_complexCutoffPullback_toSymbol_le`: a chart
+  quantization of a weakly parametric symbol of frequency order $`m` loses $`m` orders, uniformly in
+  the parameter.
+* {forward}`TauCeti.exists_norm_chartReading_patchedSymbolQuantization_toSymbol_le`: the same for
+  the patched quantization over finitely many charts.
+* {forward}`TauCeti.exists_smul_complexCutoffPullback_eq_of_hasParameterDecay`: $`r` times the chart
+  quantization of a decaying symbol of frequency order $`m` is the chart quantization of a weakly
+  parametric symbol of frequency order $`m - d`.
 
 ## References
 
@@ -57,8 +63,9 @@ variable {κ : Type*} [Fintype κ] {c : κ → OpenPartialHomeomorph M (Coordina
   {hc : ∀ j, c j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {Φ : ∀ j, 𝓓(⟨(c j).target, (c j).open_target⟩, ℝ)}
 
-/-- The case of `TauCeti.exists_norm_chartReading_complexCutoffPullback_toSymbol_le` where `A`
-vanishes outside a compact set `K`, so that its values have uniformly bounded quantizations. -/
+/-- The case of {forward}`TauCeti.exists_norm_chartReading_complexCutoffPullback_toSymbol_le` where
+{lean}`A` vanishes outside a compact set {lean}`K`, so that its values have uniformly bounded
+quantizations. -/
 private theorem exists_norm_chartReading_complexCutoffPullback_toSymbol_le_of_isCompact
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -79,11 +86,13 @@ private theorem exists_norm_chartReading_complexCutoffPullback_toSymbol_le_of_is
   rw [mul_assoc, mul_assoc]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hE r) (norm_nonneg _)) hD0
 
-/-- **A local quantization of weakly parametric symbols, read on `M`.** For a weakly
-parameter-dependent symbol `A` of frequency order `m` and cutoffs `φ`, `θ` in a chart `e`, the
-operators `u ↦ (θ · Op(A(r)) (φ · (u ∘ e⁻¹))) ∘ e` lose `m` orders in the chart Sobolev norms of
-`M`, uniformly in `r`. No support condition on `A` is needed: `θ Op(A(r)) = θ Op(χ A(r))` for a
-cutoff `χ = 1` on the support of `θ`, and `χ A` vanishes outside a compact set. -/
+/-- *A local quantization of weakly parametric symbols, read on {lean}`M`.* For a weakly
+parameter-dependent symbol {lean}`A` of frequency order {lean}`m` and cutoffs {lean}`φ`, {lean}`θ`
+in a chart {lean}`e`, the operators
+$`u \mapsto (\theta \cdot \operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))) \circ e` lose
+{lean}`m` orders in the chart Sobolev norms of {lean}`M`, uniformly in $`r`. No support condition on
+{lean}`A` is needed: $`\theta \operatorname{Op}(A(r)) = \theta \operatorname{Op}(\chi A(r))` for a
+cutoff $`\chi = 1` on the support of {lean}`θ`, and $`\chi A` vanishes outside a compact set. -/
 theorem exists_norm_chartReading_complexCutoffPullback_toSymbol_le
     (hΦ : ∀ x, ∑ j, (c j).cutoffPullback (hc j) (Φ j) 1 x = 1)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -120,12 +129,12 @@ theorem exists_norm_chartReading_complexCutoffPullback_toSymbol_le
 
 end Local
 
-/-- **The patched quantization of weakly parametric symbols loses the frequency order, uniformly
-in the parameter.** If each `Aᵢ` is a weakly parameter-dependent symbol of frequency order `m` on
-an open set `Rᵢ` of reciprocal parameters, then for every real `s` the patched quantization of
-the values `Aᵢ(r)` maps `H^s(M)` to `H^{s - m}(M)`, in the chart Sobolev norms of any finite atlas,
-with norm bounded uniformly in the parameters `r` in every `Rᵢ`. No support condition on the `Aᵢ`
-is needed. -/
+/-- *The patched quantization of weakly parametric symbols loses the frequency order, uniformly in
+the parameter.* If each $`A_i` is a weakly parameter-dependent symbol of frequency order {lean}`m`
+on an open set $`R_i` of reciprocal parameters, then for every real {lean}`s` the patched
+quantization of the values $`A_i(r)` maps $`H^s(M)` to $`H^{s - m}(M)`, in the chart Sobolev norms
+of any finite atlas, with norm bounded uniformly in the parameters $`r` in every $`R_i`. No support
+condition on the $`A_i` is needed. -/
 theorem exists_norm_chartReading_patchedSymbolQuantization_toSymbol_le
     {κ : Type*} [Fintype κ] {c : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ j, c j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -145,11 +154,12 @@ theorem exists_norm_chartReading_patchedSymbolQuantization_toSymbol_le
   rw [patchedSymbolQuantization_apply, map_sum, Finset.sum_mul]
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ ↦ hC i ⟨r, hr i⟩ u)
 
-/-- **A decaying local quantization times the parameter.** If the weakly parameter-dependent
-symbol `A` of frequency order `m` decays in the parameter, there is a weakly parameter-dependent
-symbol `B` of frequency order `m - d` with `B(r) = r A(r)`, so that `r` times the pullback through
-`θ` of `Op(A(r)) (φ · (u ∘ e⁻¹))` is the pullback through `θ` of `Op(B(r)) (φ · (u ∘ e⁻¹))`, for
-every `r ∈ R`. -/
+/-- *A decaying local quantization times the parameter.* If the weakly parameter-dependent symbol
+{lean}`A` of frequency order {lean}`m` decays in the parameter, there is a weakly
+parameter-dependent symbol $`B` of frequency order $`m - d` with $`B(r) = r A(r)`, so that $`r`
+times the pullback through {lean}`θ` of $`\operatorname{Op}(A(r)) (\varphi \cdot (u \circ e^{-1}))`
+is the pullback through {lean}`θ` of $`\operatorname{Op}(B(r)) (\varphi \cdot (u \circ e^{-1}))`,
+for every $`r \in R`. -/
 theorem exists_smul_complexCutoffPullback_eq_of_hasParameterDecay
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (φ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {R : Opens ℂ} {d m : ℝ}

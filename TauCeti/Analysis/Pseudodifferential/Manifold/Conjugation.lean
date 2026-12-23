@@ -8,51 +8,56 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.PrincipalSymbol
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Pseudodifferential.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation of pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. Pseudodifferential operators on `M` act on complex-valued
-smooth functions (`TauCeti.classicalPseudodifferentialOperators`), with symbols in the Fourier
-convention, so operators on real-valued functions, such as real differential operators, enter
-through their complexifications. This file shows that the class is compatible with complex
-conjugation, which recovers the real operators.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. Pseudodifferential operators on $`M` act on
+complex-valued smooth functions ({name}`TauCeti.classicalPseudodifferentialOperators`), with symbols
+in the Fourier convention, so operators on real-valued functions, such as real differential
+operators, enter through their complexifications. This file shows that the class is compatible with
+complex conjugation, which recovers the real operators.
 
-The **conjugate** of an operator `P` is `Pᶜ : f ↦ conj (P (conj f))`
-(`ContMDiffMap.intrinsicConj`). If `P` is a classical pseudodifferential operator of order `m`, so
-is `Pᶜ` (`TauCeti.intrinsicConj_mem_classicalPseudodifferentialOperators_iff`), and its principal
-symbol is
+The *conjugate* of an operator $`P` is $`P^c : f \mapsto \overline{P(\overline{f})}`
+({name}`ContMDiffMap.intrinsicConj`). If $`P` is a classical pseudodifferential operator of order
+$`m`, so is $`P^c` ({forward}`TauCeti.intrinsicConj_mem_classicalPseudodifferentialOperators_iff`),
+and its principal symbol is
 
-`σ_m(Pᶜ)(x, ξ) = conj σ_m(P)(x, -ξ)`
+$`\sigma_m(P^c)(x, \xi) = \overline{\sigma_m(P)(x, -\xi)}`
 
-(`TauCeti.classicalPrincipalSymbol_intrinsicConj`). In a chart this is the Euclidean identity
-`conj (Op(a) u) = Op(ã) (conj u)` with `ã(x, ξ) = conj a(x, -ξ)`
-(`TauCeti.ClassicalSymbol.quantizeSchwartzValue_conjCLM`): conjugation reverses the phase
-`exp(i x·ξ)` and so the sign of the frequency.
+({forward}`TauCeti.classicalPrincipalSymbol_intrinsicConj`). In a chart this is the Euclidean
+identity $`\overline{\operatorname{Op}(a) u} = \operatorname{Op}(\tilde{a}) \overline{u}` with
+$`\tilde{a}(x, \xi) = \overline{a(x, -\xi)}`
+({name}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_conjCLM`): conjugation reverses the phase
+$`\exp(i x\cdot\xi)` and so the sign of the frequency.
 
-The operators commuting with conjugation are exactly the complexifications of real-linear
-operators on real-valued functions (`ContMDiffMap.intrinsicConj_eq_self_iff`). For them the
-principal symbol satisfies `σ_m(P)(x, -ξ) = conj σ_m(P)(x, ξ)`
-(`TauCeti.classicalPrincipalSymbol_neg_covector_of_intrinsicConj_eq_self`); for instance `∂ⱼ` has
-principal symbol `i ξⱼ`. Every classical pseudodifferential operator is `A + i B` with `A`
-and `B` complexifications of real operators, and `A`, `B` are classical pseudodifferential
-operators of the same order
-(`TauCeti.exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq`).
+The operators commuting with conjugation are exactly the complexifications of real-linear operators
+on real-valued functions ({name}`ContMDiffMap.intrinsicConj_eq_self_iff`). For them the principal
+symbol satisfies $`\sigma_m(P)(x, -\xi) = \overline{\sigma_m(P)(x, \xi)}`
+({forward}`TauCeti.classicalPrincipalSymbol_neg_covector_of_intrinsicConj_eq_self`); for instance
+$`\partial_j` has principal symbol $`i \xi_j`. Every classical pseudodifferential operator is
+$`A + i B` with $`A` and $`B` complexifications of real operators, and $`A`, $`B` are classical
+pseudodifferential operators of the same order
+({forward}`TauCeti.exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq`).
 
 ## Main results
 
-* `TauCeti.IsProperlySupported.intrinsicConj`: conjugation preserves proper support.
-* `TauCeti.intrinsicConj_mem_classicalPseudodifferentialOperators_iff`: `Pᶜ` is a classical
-  pseudodifferential operator of order `m` exactly when `P` is.
-* `TauCeti.classicalPrincipalSymbol_intrinsicConj`: `σ_m(Pᶜ)(x, ξ) = conj σ_m(P)(x, -ξ)`.
-* `TauCeti.classicalPrincipalSymbol_neg_covector_of_intrinsicConj_eq_self`: the principal symbol
-  of a real operator satisfies `σ_m(P)(x, -ξ) = conj σ_m(P)(x, ξ)`.
-* `TauCeti.exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq`: the decomposition of a
-  classical pseudodifferential operator into real and imaginary parts.
+* {forward}`TauCeti.IsProperlySupported.intrinsicConj`: conjugation preserves proper support.
+* {forward}`TauCeti.intrinsicConj_mem_classicalPseudodifferentialOperators_iff`: $`P^c` is a
+  classical pseudodifferential operator of order $`m` exactly when $`P` is.
+* {forward}`TauCeti.classicalPrincipalSymbol_intrinsicConj`:
+  $`\sigma_m(P^c)(x, \xi) = \overline{\sigma_m(P)(x, -\xi)}`.
+* {forward}`TauCeti.classicalPrincipalSymbol_neg_covector_of_intrinsicConj_eq_self`: the principal
+  symbol of a real operator satisfies $`\sigma_m(P)(x, -\xi) = \overline{\sigma_m(P)(x, \xi)}`.
+* {forward}`TauCeti.exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq`: the decomposition
+  of a classical pseudodifferential operator into real and imaginary parts.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -68,7 +73,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **Conjugation preserves proper support.** -/
+/-- *Conjugation preserves proper support.* -/
 theorem IsProperlySupported.intrinsicConj (hP : IsProperlySupported P) :
     IsProperlySupported (ContMDiffMap.intrinsicConj P) := by
   rw [isProperlySupported_iff] at hP ⊢
@@ -82,9 +87,11 @@ theorem IsProperlySupported.intrinsicConj (hP : IsProperlySupported P) :
 
 variable [T2Space M]
 
-/-- If the classical symbol `a` represents the chart compression of `P` by the cutoffs `φ`, `ψ`,
-then `ã = (a ∘ (id × -id))†`, with `ã(x, ξ) = conj a(x, -ξ)`, represents the chart compression of
-the conjugate `f ↦ conj (P (conj f))` by the same cutoffs. -/
+/-- If the classical symbol {lean}`a` represents the chart compression of {lean}`P` by the cutoffs
+{lean}`φ`, {lean}`ψ`, then
+$`\tilde{a} = (a \circ (\operatorname{id} \times -\operatorname{id}))^\dagger`, with
+$`\tilde{a}(x, \xi) = \overline{a(x, -\xi)}`, represents the chart compression of the conjugate
+$`f \mapsto \overline{P(\overline{f})}` by the same cutoffs. -/
 private theorem quantizeSchwartzValue_eq_complexChartCompression_intrinsicConj
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -108,8 +115,8 @@ private theorem quantizeSchwartzValue_eq_complexChartCompression_intrinsicConj
   rw [hq, e.complexChartCompression_intrinsicConj, ContMDiffMap.intrinsicConj_apply,
     ContMDiffMap.conj_apply, hconj, ← ha, starRingEnd_apply]
 
-/-- The conjugate of a classical pseudodifferential operator of order `m` is one. In each chart
-compression the symbol `a` is replaced by `ã(x, ξ) = conj a(x, -ξ)`. -/
+/-- The conjugate of a classical pseudodifferential operator of order {lean}`m` is one. In each
+chart compression the symbol $`a` is replaced by $`\tilde{a}(x, \xi) = \overline{a(x, -\xi)}`. -/
 theorem intrinsicConj_mem_classicalPseudodifferentialOperators
     (hP : P ∈ classicalPseudodifferentialOperators m) :
     ContMDiffMap.intrinsicConj P ∈ classicalPseudodifferentialOperators m := by
@@ -118,8 +125,8 @@ theorem intrinsicConj_mem_classicalPseudodifferentialOperators
   obtain ⟨a, ha⟩ := hP.2 e he φ ψ
   exact ⟨_, quantizeSchwartzValue_eq_complexChartCompression_intrinsicConj he ha⟩
 
-/-- **Conjugation and the class.** The conjugate `f ↦ conj (P (conj f))` of `P` is a classical
-pseudodifferential operator of order `m` exactly when `P` is. -/
+/-- *Conjugation and the class.* The conjugate $`f \mapsto \overline{P(\overline{f})}` of {lean}`P`
+is a classical pseudodifferential operator of order {lean}`m` exactly when {lean}`P` is. -/
 @[simp]
 theorem intrinsicConj_mem_classicalPseudodifferentialOperators_iff :
     ContMDiffMap.intrinsicConj P ∈ classicalPseudodifferentialOperators m ↔
@@ -128,9 +135,10 @@ theorem intrinsicConj_mem_classicalPseudodifferentialOperators_iff :
     intrinsicConj_mem_classicalPseudodifferentialOperators h,
     intrinsicConj_mem_classicalPseudodifferentialOperators⟩
 
-/-- **Real and imaginary parts.** Every classical pseudodifferential operator `P` of order `m` is
-`A + i B`, where `A = (P + Pᶜ) / 2` and `B = (P - Pᶜ) / (2 i)` are complexifications of real-linear
-operators on real-valued functions and classical pseudodifferential operators of order `m`. -/
+/-- *Real and imaginary parts.* Every classical pseudodifferential operator {lean}`P` of order
+{lean}`m` is $`A + i B`, where $`A = (P + P^c) / 2` and $`B = (P - P^c) / (2 i)` are
+complexifications of real-linear operators on real-valued functions and classical pseudodifferential
+operators of order {lean}`m`. -/
 theorem exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq
     (hP : P ∈ classicalPseudodifferentialOperators m) :
     ∃ A B : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯,
@@ -145,8 +153,9 @@ theorem exists_complexifyLinearMap_add_I_smul_complexifyLinearMap_eq
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
-/-- **The principal symbol of the conjugate.** `σ_m(Pᶜ)(x, ξ) = conj σ_m(P)(x, -ξ)`: conjugation
-reverses the sign of the frequency. -/
+/-- *The principal symbol of the conjugate.*
+$`\sigma_m(P^c)(x, \xi) = \overline{\sigma_m(P)(x, -\xi)}`: conjugation reverses the sign of the
+frequency. -/
 theorem classicalPrincipalSymbol_intrinsicConj (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol m (ContMDiffMap.intrinsicConj P) x ξ =
@@ -177,9 +186,9 @@ theorem classicalPrincipalSymbol_intrinsicConj (x : M)
   rw [← h₁, ← h₂, hba, ClassicalSymbol.coefficient_principal_pointwiseAdjoint_compProdMap_neg,
     ContinuousLinearMap.neg_comp, map_neg]
 
-/-- **The principal symbol of a real operator.** If `P` commutes with conjugation, that is, `P` is
-the complexification of a real-linear operator on real-valued functions, then
-`σ_m(P)(x, -ξ) = conj σ_m(P)(x, ξ)`. -/
+/-- *The principal symbol of a real operator.* If {lean}`P` commutes with conjugation, that is,
+{lean}`P` is the complexification of a real-linear operator on real-valued functions, then
+$`\sigma_m(P)(x, -\xi) = \overline{\sigma_m(P)(x, \xi)}`. -/
 theorem classicalPrincipalSymbol_neg_covector_of_intrinsicConj_eq_self
     (hP : ContMDiffMap.intrinsicConj P = P) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :

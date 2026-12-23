@@ -10,51 +10,58 @@ public import Mathlib.RingTheory.FilteredAlgebra.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Parametrix
 import TauCeti.Analysis.Pseudodifferential.Manifold.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filtered algebra of classical pseudodifferential operators on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`, and write `Ψ^m` for the classical pseudodifferential
-operators of order `m` on the complex-valued smooth functions on `M`
-(`TauCeti.classicalPseudodifferentialOperators`). Composition adds orders, the identity has
-order `0`, operators of order `m - 1` have order `m`, and the operators of order `-∞`
-(`TauCeti.smoothingPseudodifferentialOperators`) are absorbed by composition with any classical
-operator. This file packages these facts in the language of filtered algebras and quotient
-algebras (Melrose, *Introduction to Microlocal Analysis*, §5.3).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, and write $`\Psi^m` for the classical
+pseudodifferential operators of order $`m` on the complex-valued smooth functions on $`M`
+({name}`TauCeti.classicalPseudodifferentialOperators`). Composition adds orders, the identity has
+order $`0`, operators of order $`m - 1` have order $`m`, and the operators of order $`-\infty`
+({name}`TauCeti.smoothingPseudodifferentialOperators`) are absorbed by composition with any
+classical operator. This file packages these facts in the language of filtered algebras and quotient
+algebras (Melrose, _Introduction to Microlocal Analysis_, §5.3).
 
-* **Grading by real orders.** The family `m ↦ Ψ^m` of submodules of the endomorphisms of
-  `C^∞(M, ℂ)` is a graded monoid indexed by `ℝ`: `1 ∈ Ψ^0` and `Ψ^m Ψ^m' ⊆ Ψ^(m + m')`
-  (`TauCeti.instGradedMonoidClassicalPseudodifferentialOperators`). Orders whose difference is
-  not an integer are not comparable, as for classical symbols.
-* **Filtration by integer orders.** The family `k ↦ Ψ^k` over `k ∈ ℤ` is increasing, so it is a
-  ring filtration of the endomorphisms of `C^∞(M, ℂ)` in the sense of Mathlib's
-  `IsRingFiltration`, with `Ψ^(k - 1)` as the part below `k`
-  (`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators`). Its union is the
-  subalgebra `Ψ^ℤ` of the operators of integer order
-  (`TauCeti.classicalPseudodifferentialAlgebra`), whose underlying submodule is
-  `⨆ k : ℤ, Ψ^k` (`TauCeti.toSubmodule_classicalPseudodifferentialAlgebra`).
-* **The full symbol quotient.** The operators of order `-∞` form a two-sided ideal of `Ψ^ℤ`
-  (`TauCeti.smoothingPseudodifferentialTwoSidedIdeal`), and the quotient algebra `Ψ^ℤ / Ψ^{-∞}`
-  is the full symbol algebra (`TauCeti.ClassicalFullSymbolAlgebra`). Two operators have the same
-  class (`TauCeti.classicalFullSymbol`) exactly when they differ by an operator of order `-∞`
-  (`TauCeti.classicalFullSymbol_eq_classicalFullSymbol_iff`). The principal symbol of order `m`
-  only depends on this class
-  (`TauCeti.classicalPrincipalSymbol_eq_of_classicalFullSymbol_eq`), and on a σ-compact manifold
-  every elliptic operator of integer order is a unit of the full symbol algebra, its inverse
-  being the class of a parametrix (`TauCeti.IsClassicalElliptic.isUnit_classicalFullSymbol`).
-* **The graded pieces.** The principal symbol `σ_m` vanishes exactly on `Ψ^(m-1)`
-  (`TauCeti.ker_classicalPrincipalSymbolLinearMap`) and, on a σ-compact manifold, takes every
-  smooth positively homogeneous function of degree `m` on the cotangent bundle as a value
-  (`TauCeti.classicalPrincipalSymbolLinearMap_surjective`), so it identifies each graded piece
-  `Ψ^m / Ψ^(m-1)` of the filtration with these functions; it is multiplicative
-  (`TauCeti.classicalPrincipalSymbol_comp`).
+* *Grading by real orders.* The family $`m \mapsto \Psi^m` of submodules of the endomorphisms of
+  $`C^{\infty}(M, \mathbb{C})` is a graded monoid indexed by $`\mathbb{R}`: $`1 \in \Psi^0` and
+  $`\Psi^m \Psi^{m'} \subseteq \Psi^{m + m'}`
+  ({forward}`TauCeti.instGradedMonoidClassicalPseudodifferentialOperators`). Orders whose difference
+  is not an integer are not comparable, as for classical symbols.
+* *Filtration by integer orders.* The family $`k \mapsto \Psi^k` over $`k \in \mathbb{Z}` is
+  increasing, so it is a ring filtration of the endomorphisms of $`C^{\infty}(M, \mathbb{C})` in the
+  sense of Mathlib's {name}`IsRingFiltration`, with $`\Psi^{k - 1}` as the part below $`k`
+  ({forward}`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators`). Its union is the
+  subalgebra $`\Psi^{\mathbb{Z}}` of the operators of integer order
+  ({forward}`TauCeti.classicalPseudodifferentialAlgebra`), whose underlying submodule is
+  $`\bigsqcup_{k \in \mathbb{Z}} \Psi^k`
+  ({forward}`TauCeti.toSubmodule_classicalPseudodifferentialAlgebra`).
+* *The full symbol quotient.* The operators of order $`-\infty` form a two-sided ideal of
+  $`\Psi^{\mathbb{Z}}` ({forward}`TauCeti.smoothingPseudodifferentialTwoSidedIdeal`), and the
+  quotient algebra $`\Psi^{\mathbb{Z}} / \Psi^{-\infty}` is the full symbol algebra
+  ({forward}`TauCeti.ClassicalFullSymbolAlgebra`). Two operators have the same class
+  ({forward}`TauCeti.classicalFullSymbol`) exactly when they differ by an operator of order
+  $`-\infty` ({forward}`TauCeti.classicalFullSymbol_eq_classicalFullSymbol_iff`). The principal
+  symbol of order $`m` only depends on this class
+  ({forward}`TauCeti.classicalPrincipalSymbol_eq_of_classicalFullSymbol_eq`), and on a σ-compact
+  manifold every elliptic operator of integer order is a unit of the full symbol algebra, its
+  inverse being the class of a parametrix
+  ({forward}`TauCeti.IsClassicalElliptic.isUnit_classicalFullSymbol`).
+* *The graded pieces.* The principal symbol $`\sigma_m` vanishes exactly on $`\Psi^{m-1}`
+  ({name}`TauCeti.ker_classicalPrincipalSymbolLinearMap`) and, on a σ-compact manifold, takes every
+  smooth positively homogeneous function of degree $`m` on the cotangent bundle as a value
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.SymbolQuantization")}`TauCeti.classicalPrincipalSymbolLinearMap_surjective`),
+  so it identifies each graded piece $`\Psi^m / \Psi^{m-1}` of the filtration with these functions;
+  it is multiplicative ({name}`TauCeti.classicalPrincipalSymbol_comp`).
 
 ## References
 
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Propositions 5.1 and 5.2 (the
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Propositions 5.1 and 5.2 (the
   filtered algebra of pseudodifferential operators on a manifold and its principal symbol
   sequence).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (composition
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (composition
   of properly supported operators and parametrices of elliptic operators).
 -/
 
@@ -71,8 +78,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### The grading by real orders and the filtration by integer orders -/
 
-/-- **The classical pseudodifferential operators are graded by their real orders**: the identity
-has order `0` and the composition of operators of orders `m` and `m'` has order `m + m'`. -/
+/-- *The classical pseudodifferential operators are graded by their real orders*: the identity
+has order $`0` and the composition of operators of orders $`m` and $`m'` has order $`m + m'`. -/
 instance instGradedMonoidClassicalPseudodifferentialOperators :
     SetLike.GradedMonoid (classicalPseudodifferentialOperators (n := n) (M := M)) where
   one_mem := by
@@ -83,7 +90,7 @@ instance instGradedMonoidClassicalPseudodifferentialOperators :
     exact comp_mem_classicalPseudodifferentialOperators hP hQ
 
 /-- The classical pseudodifferential operators of integer orders form a graded monoid indexed
-by `ℤ`. -/
+by $`\mathbb{Z}`. -/
 instance instGradedMonoidClassicalPseudodifferentialOperatorsInt :
     SetLike.GradedMonoid
       fun k : ℤ ↦ classicalPseudodifferentialOperators (n := n) (M := M) k where
@@ -100,9 +107,9 @@ theorem monotone_classicalPseudodifferentialOperators_int :
     Monotone fun k : ℤ ↦ classicalPseudodifferentialOperators (n := n) (M := M) k :=
   monotone_int_of_le_succ fun k ↦ classicalPseudodifferentialOperators_le 1 (by push_cast; ring)
 
-/-- **The filtered algebra of classical pseudodifferential operators.** The classical
-pseudodifferential operators `Ψ^k` of integer order `k` form a ring filtration of the
-endomorphisms of `C^∞(M, ℂ)`, the part below `Ψ^k` being `Ψ^(k - 1)`. -/
+/-- *The filtered algebra of classical pseudodifferential operators.* The classical
+pseudodifferential operators $`\Psi^k` of integer order $`k` form a ring filtration of the
+endomorphisms of $`C^{\infty}(M, \mathbb{C})`, the part below $`\Psi^k` being $`\Psi^{k - 1}`. -/
 instance instIsRingFiltrationClassicalPseudodifferentialOperators :
     IsRingFiltration (fun k : ℤ ↦ classicalPseudodifferentialOperators (n := n) (M := M) k)
       fun k ↦ classicalPseudodifferentialOperators ((k - 1 : ℤ) : ℝ) :=
@@ -111,10 +118,10 @@ instance instIsRingFiltrationClassicalPseudodifferentialOperators :
 /-! ### The algebra of operators of integer order -/
 
 variable (n M) in
-/-- The **algebra `Ψ^ℤ` of classical pseudodifferential operators of integer order** on `M`: the
-operators on `C^∞(M, ℂ)` which are classical pseudodifferential operators of some integer order.
-It is the union of the ring filtration
-`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators`. -/
+/-- The *algebra $`\Psi^{\mathbb{Z}}` of classical pseudodifferential operators of integer order* on
+{lean}`M`: the operators on $`C^{\infty}(M, \mathbb{C})` which are classical pseudodifferential
+operators of some integer order. It is the union of the ring filtration
+{name}`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators`. -/
 def classicalPseudodifferentialAlgebra :
     Subalgebra ℂ (Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) where
   carrier := {P | ∃ k : ℤ, P ∈ classicalPseudodifferentialOperators (k : ℝ)}
@@ -135,14 +142,16 @@ theorem mem_classicalPseudodifferentialAlgebra_iff
       ∃ k : ℤ, P ∈ classicalPseudodifferentialOperators (k : ℝ) :=
   Iff.rfl
 
-/-- A classical pseudodifferential operator of integer order lies in `Ψ^ℤ`. -/
+/-- A classical pseudodifferential operator of integer order lies in $`\Psi^{\mathbb{Z}}`. -/
 theorem mem_classicalPseudodifferentialAlgebra_of_mem {k : ℤ}
     {P : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
     (hP : P ∈ classicalPseudodifferentialOperators (k : ℝ)) :
     P ∈ classicalPseudodifferentialAlgebra n M :=
   ⟨k, hP⟩
 
-/-- The underlying submodule of `Ψ^ℤ` is the union `⨆ k : ℤ, Ψ^k` of the filtration. -/
+/-- The underlying submodule of $`\Psi^{\mathbb{Z}}` is the union
+$`\bigsqcup_{k \in \mathbb{Z}} \Psi^k` of the filtration.
+-/
 theorem toSubmodule_classicalPseudodifferentialAlgebra :
     Subalgebra.toSubmodule (classicalPseudodifferentialAlgebra n M) =
       ⨆ k : ℤ, classicalPseudodifferentialOperators (n := n) (M := M) k := by
@@ -151,7 +160,8 @@ theorem toSubmodule_classicalPseudodifferentialAlgebra :
     Submodule.mem_iSup_of_directed _
       monotone_classicalPseudodifferentialOperators_int.directed_le]
 
-/-- The operators of order `-∞` have every integer order, so they lie in `Ψ^ℤ`. -/
+/-- The operators of order $`-\infty` have every integer order, so they lie in $`\Psi^{\mathbb{Z}}`.
+-/
 theorem mem_classicalPseudodifferentialAlgebra_of_mem_smoothingPseudodifferentialOperators
     {P : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
     (hP : P ∈ smoothingPseudodifferentialOperators) :
@@ -161,10 +171,10 @@ theorem mem_classicalPseudodifferentialAlgebra_of_mem_smoothingPseudodifferentia
 /-! ### The full symbol algebra -/
 
 variable (n M) in
-/-- The **operators of order `-∞` form a two-sided ideal** of the algebra `Ψ^ℤ` of classical
-pseudodifferential operators of integer order: they absorb composition on either side
-(`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
-`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`). -/
+/-- The *operators of order $`-\infty` form a two-sided ideal* of the algebra $`\Psi^{\mathbb{Z}}`
+of classical pseudodifferential operators of integer order: they absorb composition on either side
+({name}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_left`,
+{name}`TauCeti.comp_mem_smoothingPseudodifferentialOperators_of_right`). -/
 def smoothingPseudodifferentialTwoSidedIdeal :
     TwoSidedIdeal (classicalPseudodifferentialAlgebra n M) :=
   TwoSidedIdeal.mk'
@@ -187,17 +197,19 @@ theorem mem_smoothingPseudodifferentialTwoSidedIdeal_iff
   TwoSidedIdeal.mem_mk' ..
 
 variable (n M) in
-/-- The **full symbol algebra** `Ψ^ℤ / Ψ^{-∞}` of `M`: the classical pseudodifferential
-operators of integer order modulo the operators of order `-∞`. The name reflects that an operator
-is determined modulo order `-∞` by its full symbols in the charts of a covering family
-(`TauCeti.sub_mem_smoothingPseudodifferentialOperators_iff_hasChartFullSymbol`). -/
+/-- The *full symbol algebra* $`\Psi^{\mathbb{Z}} / \Psi^{-\infty}` of {lean}`M`: the classical
+pseudodifferential operators of integer order modulo the operators of order $`-\infty`. The name
+reflects that an operator is determined modulo order $`-\infty` by its full symbols in the charts of
+a covering family
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic")}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_iff_hasChartFullSymbol`).
+-/
 abbrev ClassicalFullSymbolAlgebra : Type _ :=
   (smoothingPseudodifferentialTwoSidedIdeal n M).ringCon.Quotient
 
 variable (n M) in
-/-- The **full symbol** of a classical pseudodifferential operator of integer order: its class
-modulo the operators of order `-∞`, as an algebra map from `Ψ^ℤ` onto
-`TauCeti.ClassicalFullSymbolAlgebra`. -/
+/-- The *full symbol* of a classical pseudodifferential operator of integer order: its class
+modulo the operators of order $`-\infty`, as an algebra map from $`\Psi^{\mathbb{Z}}` onto
+{name}`TauCeti.ClassicalFullSymbolAlgebra`. -/
 def classicalFullSymbol :
     classicalPseudodifferentialAlgebra n M →ₐ[ℂ] ClassicalFullSymbolAlgebra n M :=
   (smoothingPseudodifferentialTwoSidedIdeal n M).ringCon.mkₐ ℂ
@@ -205,8 +217,8 @@ def classicalFullSymbol :
 theorem classicalFullSymbol_surjective : Function.Surjective (classicalFullSymbol n M) :=
   RingCon.mkₐ_surjective _
 
-/-- **Two operators have the same full symbol exactly when they differ by an operator of order
-`-∞`.** -/
+/-- *Two operators have the same full symbol exactly when they differ by an operator of order
+$`-\infty`.* -/
 theorem classicalFullSymbol_eq_classicalFullSymbol_iff
     {P Q : classicalPseudodifferentialAlgebra n M} :
     classicalFullSymbol n M P = classicalFullSymbol n M Q ↔
@@ -215,7 +227,7 @@ theorem classicalFullSymbol_eq_classicalFullSymbol_iff
   rw [classicalFullSymbol, RingCon.mkₐ_apply, RingCon.mkₐ_apply, RingCon.eq,
     TwoSidedIdeal.rel_iff, mem_smoothingPseudodifferentialTwoSidedIdeal_iff, Subalgebra.coe_sub]
 
-/-- **The full symbol of an operator vanishes exactly when it has order `-∞`.** -/
+/-- *The full symbol of an operator vanishes exactly when it has order $`-\infty`.* -/
 theorem classicalFullSymbol_eq_zero_iff {P : classicalPseudodifferentialAlgebra n M} :
     classicalFullSymbol n M P = 0 ↔
       (P : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) ∈
@@ -223,8 +235,8 @@ theorem classicalFullSymbol_eq_zero_iff {P : classicalPseudodifferentialAlgebra 
   rw [← map_zero (classicalFullSymbol n M), classicalFullSymbol_eq_classicalFullSymbol_iff,
     ZeroMemClass.coe_zero, sub_zero]
 
-/-- **The full symbol of an operator is `1` exactly when the operator differs from the identity
-by an operator of order `-∞`.** -/
+/-- *The full symbol of an operator is $`1` exactly when the operator differs from the identity
+by an operator of order $`-\infty`.* -/
 @[simp]
 theorem classicalFullSymbol_eq_one_iff {P : classicalPseudodifferentialAlgebra n M} :
     classicalFullSymbol n M P = 1 ↔
@@ -233,9 +245,9 @@ theorem classicalFullSymbol_eq_one_iff {P : classicalPseudodifferentialAlgebra n
   rw [← map_one (classicalFullSymbol n M), classicalFullSymbol_eq_classicalFullSymbol_iff,
     Subalgebra.coe_one, Module.End.one_eq_id]
 
-/-- **The principal symbol only depends on the full symbol.** If two classical pseudodifferential
-operators of order `m` have the same full symbol, they have the same principal symbol of order
-`m`. -/
+/-- *The principal symbol only depends on the full symbol.* If two classical pseudodifferential
+operators of order {lean}`m` have the same full symbol, they have the same principal symbol of order
+{lean}`m`. -/
 theorem classicalPrincipalSymbol_eq_of_classicalFullSymbol_eq {m : ℝ}
     {P Q : classicalPseudodifferentialAlgebra n M}
     (hP : (P : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) ∈
@@ -250,11 +262,11 @@ theorem classicalPrincipalSymbol_eq_of_classicalFullSymbol_eq {m : ℝ}
   rw [← sub_eq_zero, ← classicalPrincipalSymbol_sub hP hQ,
     classicalPrincipalSymbol_eq_zero_of_mem_sub_one hR]
 
-/-- **Elliptic operators are units of the full symbol algebra.** On a σ-compact manifold, an
-elliptic classical pseudodifferential operator `P` of integer order `k` has a parametrix `Q` of
-order `-k`, inverting `P` modulo operators of order `-∞`
-(`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`), so
-the full symbol of `P` is invertible, with inverse the full symbol of `Q`. -/
+/-- *Elliptic operators are units of the full symbol algebra.* On a σ-compact manifold, an elliptic
+classical pseudodifferential operator {lean}`P` of integer order {lean}`k` has a parametrix $`Q` of
+order $`-k`, inverting {lean}`P` modulo operators of order $`-\infty`
+({name}`TauCeti.IsClassicalElliptic.exists_comp_sub_id_mem_smoothingPseudodifferentialOperators`),
+so the full symbol of {lean}`P` is invertible, with inverse the full symbol of $`Q`. -/
 theorem IsClassicalElliptic.isUnit_classicalFullSymbol [SigmaCompactSpace M] {k : ℤ}
     {P : classicalPseudodifferentialAlgebra n M}
     (hP : (P : Module.End ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) ∈

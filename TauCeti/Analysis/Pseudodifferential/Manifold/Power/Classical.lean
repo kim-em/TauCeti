@@ -9,63 +9,67 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.L2
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.Pseudodifferential.Manifold.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every real power is classical once the fractional negative powers are
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `P` a classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in
-`L²(M, μ)`, with domain `H^m(M)` (`TauCeti.chartSobolevRealization`), is self-adjoint, strictly
-positive and has compact resolvent. Seeley's construction of the powers of `A` integrates
-parametrices of its resolvent, and it describes directly only the negative powers `A^{-τ}` with
-`0 < τ < 1`. This file passes from these to every real power.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`P` a classical pseudodifferential operator of order $`m \ge 0` whose
+realization $`A` in $`L^2(M, \mu)`, with domain $`H^m(M)` ({name}`TauCeti.chartSobolevRealization`),
+is self-adjoint, strictly positive and has compact resolvent. Seeley's construction of the powers of
+$`A` integrates parametrices of its resolvent, and it describes directly only the negative powers
+$`A^{-\tau}` with $`0 < \tau < 1`. This file passes from these to every real power.
 
-Suppose that for every `0 < τ < 1` there is a classical pseudodifferential operator `T_τ` of order
-`-m τ` which is `A^{-τ}` on smooth functions: `A^{-τ} u = T_τ u`.
+Suppose that for every $`0 < \tau < 1` there is a classical pseudodifferential operator $`T_{\tau}`
+of order $`-m \tau` which is $`A^{-\tau}` on smooth functions: $`A^{-\tau} u = T_{\tau} u`.
 
-* **Negative powers.** For every real `σ ≥ 0`, `A^{-σ}` is a classical pseudodifferential operator
-  of order `-m σ` on smooth functions
-  (`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`). Indeed, for
-  `0 < σ < N` the spectral powers satisfy `A^{-σ} = (A^{-σ / N})^N`, so `A^{-σ}` is `T_{σ / N}^N`
-  on smooth functions. At `σ = 0` it is the identity. Under the same hypothesis on the
-  fractional powers, this argument also applies to the Green powers of a nonnegative
-  self-adjoint realization with compact resolvent, even with a nontrivial kernel.
-* **Positive powers.** For every real `σ ≥ 0`, every smooth function lies in the domain of `A^σ`,
-  and `A^σ` is a classical pseudodifferential operator of order `m σ` on smooth functions
-  (`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`).
-  Indeed, with `k = ⌈σ⌉`, `A^σ = A^k A^{-(k - σ)}`, and `A^k` is `P^k` on smooth functions
-  (`TauCeti.posPow_natCast_chartSobolevRealization_toLp`), so `A^σ` is
-  `P^k ∘ T` for the operator `T` describing `A^{-(k - σ)}`.
+* *Negative powers.* For every real $`\sigma \ge 0`, $`A^{-\sigma}` is a classical
+  pseudodifferential operator of order $`-m \sigma` on smooth functions
+  ({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`).
+  Indeed, for $`0 < \sigma < N` the spectral powers satisfy $`A^{-\sigma} = (A^{-\sigma / N})^N`, so
+  $`A^{-\sigma}` is $`T_{\sigma / N}^N` on smooth functions. At $`\sigma = 0` it is the identity.
+  Under the same hypothesis on the fractional powers, this argument also applies to the Green powers
+  of a nonnegative self-adjoint realization with compact resolvent, even with a nontrivial kernel.
+* *Positive powers.* For every real $`\sigma \ge 0`, every smooth function lies in the domain of
+  $`A^{\sigma}`, and $`A^{\sigma}` is a classical pseudodifferential operator of order $`m \sigma`
+  on smooth functions
+  ({forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`).
+  Indeed, with $`k = \lceil\sigma\rceil`, $`A^{\sigma} = A^k A^{-(k - \sigma)}`, and $`A^k` is
+  $`P^k` on smooth functions ({name}`TauCeti.posPow_natCast_chartSobolevRealization_toLp`), so
+  $`A^{\sigma}` is $`P^k \circ T` for the operator $`T` describing $`A^{-(k - \sigma)}`.
 
-So every real power `A^z` is classical of order `m z` on smooth functions. The principal symbols
-follow the same formulas. Fix a nonzero covector `ξ ∈ T*ₓM` and `r > 0`, and suppose that the
-principal symbol of order `-m τ` of `T_τ` at `ξ` is `r ^ (-τ)` for every `0 < τ < 1`. Then the
-principal symbol of `A^{-σ}` at `ξ` is `r ^ (-σ)`
-(`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`), and, if the principal
-symbol of `P` at `ξ` is `r`, that of `A^σ` is `r ^ σ`
-(`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`), since
-principal symbols multiply under composition (`TauCeti.classicalPrincipalSymbol_pow`).
+So every real power $`A^z` is classical of order $`m z` on smooth functions. The principal symbols
+follow the same formulas. Fix a nonzero covector $`\xi \in T^*_x M` and $`r > 0`, and suppose that
+the principal symbol of order $`-m \tau` of $`T_{\tau}` at $`\xi` is $`r^{-\tau}` for every
+$`0 < \tau < 1`. Then the principal symbol of $`A^{-\sigma}` at $`\xi` is $`r^{-\sigma}`
+({forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`), and, if the
+principal symbol of $`P` at $`\xi` is $`r`, that of $`A^{\sigma}` is $`r^{\sigma}`
+({forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`), since principal
+symbols multiply under composition ({name}`TauCeti.classicalPrincipalSymbol_pow`).
 
 For operators of Laplace type the fractional negative powers are known to be classical, and the
 results here give all their real powers
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`,
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`).
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_chartSobolevRealization`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`).
 
 ## Main results
 
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`: the negative
-  powers `A^{-σ}` are classical of order `-m σ`.
-* `TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`: the positive
-  powers `A^σ` are classical of order `m σ`.
-* `TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`,
-  `TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`: their
-  principal symbols are `r ^ (-σ)` and `r ^ σ`.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`: the
+  negative powers $`A^{-\sigma}` are classical of order $`-m \sigma`.
+* {forward}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one`: the
+  positive powers $`A^{\sigma}` are classical of order $`m \sigma`.
+* {forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one`,
+  {forward}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one`: their
+  principal symbols are $`r^{-\sigma}` and $`r^{\sigma}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers of an elliptic operator are classical).
 -/
 
@@ -100,7 +104,7 @@ local notation "𝒜" => chartSobolevRealization hμ he φ hφ P hm
 /-! ### Negative powers -/
 
 include hpos in
-/-- If `T` is `A^{-τ}` on smooth functions, then `T ^ N` is `A^{-N τ}` there. -/
+/-- If {lean}`T` is $`A^{-\tau}` on smooth functions, then $`T^N` is $`A^{-N \tau}` there. -/
 private theorem negPow_natCast_mul_toL2 {τ : ℝ≥0}
     {T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -114,12 +118,13 @@ private theorem negPow_natCast_mul_toL2 {τ : ℝ≥0}
       pow_succ, mul_apply_eq_comp]
 
 include hpos in
-/-- **The negative powers are classical once the fractional ones are.** Let the realization
-`A` of `P` in `L²(M, μ)` with domain `H^m(M)`, `m ≥ 0`, be nonnegative and self-adjoint with
-compact resolvent. Interpret `A^{-τ}` as the power `G^τ` of the Green operator, allowing a
-nontrivial kernel. Suppose that for every `0 < τ < 1` some classical pseudodifferential operator
-of order `-m τ` is `A^{-τ}` on smooth functions. Then for every real `σ ≥ 0` some classical
-pseudodifferential operator `T` of order `-m σ` satisfies `A^{-σ} u = T u` for every smooth `u`. -/
+/-- *The negative powers are classical once the fractional ones are.* Let the realization $`A` of
+{lean}`P` in $`L^2(M, \mu)` with domain $`H^m(M)`, $`m \ge 0`, be nonnegative and self-adjoint with
+compact resolvent. Interpret $`A^{-\tau}` as the power $`G^{\tau}` of the Green operator, allowing a
+nontrivial kernel. Suppose that for every $`0 < \tau < 1` some classical pseudodifferential operator
+of order $`-m \tau` is $`A^{-\tau}` on smooth functions. Then for every real $`\sigma \ge 0` some
+classical pseudodifferential operator $`T` of order $`-m \sigma` satisfies $`A^{-\sigma} u = T u`
+for every smooth $`u`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one
     (H : ∀ τ : ℝ≥0, 0 < τ → τ < 1 → ∃ T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
         C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -146,8 +151,8 @@ theorem exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one
 /-! ### Positive powers -/
 
 include hpos hker in
-/-- `A^{-σ}` sends `P^k (T u)` back to `u`, for `σ ≤ k` and `T` describing `A^{-(k - σ)}` on smooth
-functions. -/
+/-- $`A^{-\sigma}` sends {lean}`(P ^ k) (T u)` back to {lean}`u`, for $`\sigma \le k` and {lean}`T`
+describing $`A^{-(k - \sigma)}` on smooth functions. -/
 private theorem negPow_toL2_pow_apply (hP : P ∈ classicalPseudodifferentialOperators m)
     {σ : ℝ≥0} {k : ℕ} (hσk : σ ≤ k)
     {T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -163,13 +168,13 @@ private theorem negPow_toL2_pow_apply (hP : P ∈ classicalPseudodifferentialOpe
   exact negPow_natCast_toLp_pow_apply hA h hpos hP hker k (T u)
 
 include hpos hker in
-/-- **The positive powers are classical once the fractional negative ones are.** Let `P` be a
-classical pseudodifferential operator of order `m ≥ 0` on a compact manifold whose
-realization `A` in `L²(M, μ)` is self-adjoint, strictly positive and has compact resolvent.
-Suppose that for every `0 < τ < 1` some classical pseudodifferential operator of order `-m τ` is
-`A^{-τ}` on smooth functions. Then for every real `σ ≥ 0` some classical pseudodifferential operator
-`T` of order `m σ` is `A^σ` on smooth functions: every smooth `u` lies in the domain of `A^σ`, and
-`A^σ u = T u`. -/
+/-- *The positive powers are classical once the fractional negative ones are.* Let {lean}`P` be a
+classical pseudodifferential operator of order $`m \ge 0` on a compact manifold whose realization
+$`A` in $`L^2(M, \mu)` is self-adjoint, strictly positive and has compact resolvent. Suppose that
+for every $`0 < \tau < 1` some classical pseudodifferential operator of order $`-m \tau` is
+$`A^{-\tau}` on smooth functions. Then for every real $`\sigma \ge 0` some classical
+pseudodifferential operator $`T` of order $`m \sigma` is $`A^{\sigma}` on smooth functions: every
+smooth $`u` lies in the domain of $`A^{\sigma}`, and $`A^{\sigma} u = T u`. -/
 theorem exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (H : ∀ τ : ℝ≥0, 0 < τ → τ < 1 → ∃ T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -200,12 +205,13 @@ theorem exists_mem_classicalPseudodifferentialOperators_posPow_of_forall_lt_one
 /-! ### Principal symbols -/
 
 include hpos in
-/-- **The principal symbols of the negative powers.** Let `P` and `A` be as in
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`, `ξ ∈ T*ₓM` a
-nonzero covector and `r ≥ 0`. Suppose that for every `0 < τ < 1` some classical pseudodifferential
-operator of order `-m τ` which is `A^{-τ}` on smooth functions has principal symbol `r ^ (-τ)` at
-`ξ`. Then for every real `σ ≥ 0`, an operator `T` on smooth functions which is `A^{-σ}` there has
-principal symbol `r ^ (-σ)` of order `-m σ` at `ξ`. -/
+/-- *The principal symbols of the negative powers.* Let {lean}`P` and $`A` be as in
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_negPow_of_forall_lt_one`,
+$`\xi \in T^*_x M` a nonzero covector and $`r \ge 0`. Suppose that for every $`0 < \tau < 1` some
+classical pseudodifferential operator of order $`-m \tau` which is $`A^{-\tau}` on smooth functions
+has principal symbol $`r^{-\tau}` at {lean}`ξ`. Then for every real $`\sigma \ge 0`, an operator
+{lean}`T` on smooth functions which is $`A^{-\sigma}` there has principal symbol $`r^{-\sigma}` of
+order $`-m \sigma` at {lean}`ξ`. -/
 theorem classicalPrincipalSymbol_eq_rpow_neg_of_negPow_of_forall_lt_one
     {x : M} {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) {r : ℝ}
     (hr : 0 ≤ r)
@@ -248,18 +254,19 @@ private theorem denseRange_negPow_of_forall_toL2_mem_domain_posPow {σ : ℝ≥0
   exact Dense.mono (Set.range_subset_iff.2 hd)
     (ContMDiffMap.denseRange_toL2 (I := 𝓘(ℝ, CoordinateSpace n)) μ)
 
-/-- **The principal symbols of the positive powers.** Let the realization `A` of `P` in
-`L²(M, μ)` with domain `H^m(M)`, `m ≥ 0`, be self-adjoint with compact resolvent and Green
-operator `G`. Interpret `A^{-τ}` as the Green power `G^τ` (`LinearPMap.negPow`) and `A^σ`
-as `LinearPMap.posPow` with reduced domain `ran(G^σ)`.
+/-- *The principal symbols of the positive powers.* Let the realization $`A` of {lean}`P` in
+$`L^2(M, \mu)` with domain $`H^m(M)`, $`m \ge 0`, be self-adjoint with compact resolvent and Green
+operator $`G`. Interpret $`A^{-\tau}` as the Green power $`G^{\tau}` ({name}`LinearPMap.negPow`) and
+$`A^{\sigma}` as {name}`LinearPMap.posPow` with reduced domain $`\operatorname{ran}(G^{\sigma})`.
 
-Fix a covector `ξ ∈ T*ₓM` at which the principal symbol of order `m` of `P` is a real `r > 0`.
-Suppose that for every `0 < τ < 1` some operator acting as `A^{-τ}` on smooth functions has
-principal symbol `r ^ (-τ)` of order `-m τ` at `ξ`. As the symbol is nonzero, the operator is
-automatically classical of that order. For every real `σ ≥ 0`, if all smooth functions lie in
-`ran(G^σ)` and `A^σ` acts on them as `T`, then `T` has principal symbol `r ^ σ` of order `m σ`
-at `ξ`. This domain assumption forces `A` to be nonnegative since `G^σ` has dense range.
-For `σ > 0` the reduced domain is orthogonal to `ker A`, so containing all smooth functions
+Fix a covector $`\xi \in T^*_x M` at which the principal symbol of order {lean}`m` of {lean}`P` is a
+real $`r > 0`. Suppose that for every $`0 < \tau < 1` some operator acting as $`A^{-\tau}` on smooth
+functions has principal symbol $`r^{-\tau}` of order $`-m \tau` at {lean}`ξ`. As the symbol is
+nonzero, the operator is automatically classical of that order. For every real $`\sigma \ge 0`, if
+all smooth functions lie in $`\operatorname{ran}(G^{\sigma})` and $`A^{\sigma}` acts on them as
+{lean}`T`, then {lean}`T` has principal symbol $`r^{\sigma}` of order $`m \sigma` at {lean}`ξ`. This
+domain assumption forces $`A` to be nonnegative since $`G^{\sigma}` has dense range. For
+$`\sigma > 0` the reduced domain is orthogonal to $`\ker A`, so containing all smooth functions
 forces injectivity by density. The full spectral-power domain includes the kernel. -/
 theorem classicalPrincipalSymbol_eq_rpow_of_posPow_of_forall_lt_one
     {x : M} {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ}

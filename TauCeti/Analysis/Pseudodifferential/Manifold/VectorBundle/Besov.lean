@@ -11,112 +11,123 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Microloc
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Besov
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LocalizedChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder–Zygmund and Besov estimates for pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
-with model fibres `V` (finite-dimensional) and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
-A smooth section `u` of `E` is read in a chart `e'` of the maximal atlas, a trivialization `t` of
-`E` and a cutoff `ψ` in the chart target through its frame coefficients
-`ψ · (ρ b_k*(t u) ∘ e'⁻¹)`, for a basis `(b_k)` of `V`
-(`Bundle.Trivialization.cutoffFrameCoeff`), as for the Sobolev estimates of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev`.
-Following Triebel, a Besov norm of `u` on a compact manifold is
-`∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{B^s_{p,q}}` for finitely many charts `e'ᵢ`,
-trivializations `tᵢ` and cutoffs `ψᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, the
-Euclidean norms being those of the Littlewood–Paley partition of a fixed bump function `β`
-(`TauCeti.BesovSpace`). For `p = q = ∞` these are the Hölder–Zygmund norms `𝒞^s = B^s_{∞,∞}`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector bundles
+over $`M` with model fibres $`V` (finite-dimensional) and $`W`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). A smooth section $`u` of $`E` is read
+in a chart $`e'` of the maximal atlas, a trivialization $`t` of $`E` and a cutoff $`\psi` in the
+chart target through its frame coefficients $`\psi \cdot (\rho(b_k)\cdot(t(u)) \circ e'^{-1})`, for
+a basis $`(b_k)` of $`V` ({name}`Bundle.Trivialization.cutoffFrameCoeff`), as for the Sobolev
+estimates of {module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev`. Following
+Triebel, a Besov norm of $`u` on a compact manifold is
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i\, b_k^*(t_i(u)) \circ e_i'^{-1})\|_{B^s_{p,q}}` for finitely
+many charts $`e'_i`, trivializations $`t_i` and cutoffs $`\psi_i` whose readings
+$`\psi_i \circ e'_i` on $`M` add up to $`1`, the Euclidean norms being those of the Littlewood–Paley
+partition of a fixed bump function $`\beta` ({name}`TauCeti.BesovSpace`). For $`p = q = \infty`
+these are the Hölder–Zygmund norms $`\mathcal{C}^s = B^s_{\infty,\infty}`.
 
-This file proves that `P` loses `m` orders on the scale `B^s_{p,∞}`: for every real `s` and
-`1 ≤ p ≤ ∞` there is a constant `C` such that
+This file proves that $`P` loses $`m` orders on the scale $`B^s_{p,\infty}`: for every real $`s` and
+$`1 \le p \le \infty` there is a constant $`C` such that
 
-`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)‖_{B^{s - m}_{p,∞}}`
-`  ≤ C ∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`
+$`\sum_j \sum_l \|\varphi_j \cdot (\chi_j\, \ell_l(t'_j(P(u))) \circ e_j^{-1})\|_{B^{s - m}_{p,\infty}}`
+$`\le C \sum_i \sum_k \|\psi_i \cdot (\rho_i\, b_k^*(t_i(u)) \circ e_i'^{-1})\|_{B^s_{p,\infty}}`
 
-for every smooth section `u` of `E`, where `(eⱼ, t'ⱼ, χⱼ, φⱼ)` is any finite family of charts,
-trivializations of `F`, smooth functions `χⱼ` supported in their base sets and cutoffs, and `ℓₗ`
-any finite family of functionals on `W`
-(`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`).
-Its left side is a Besov norm of `P u` when the `φⱼ ∘ eⱼ` add up to `1`, each `χⱼ` equals `1` on
-`eⱼ⁻¹(supp φⱼ)` and the `ℓₗ` are the coordinate functionals of a basis of `W` (so `W` is
-finite-dimensional). For such data and `p = ∞` this is the Zygmund estimate
-`‖P u‖_{𝒞^{s - m}(F)} ≤ C ‖u‖_{𝒞^s(E)}` on a compact manifold, for every real `s` and `m`;
-operators of order `0` need not be bounded on `L^∞`. For other data it bounds the readings
-`φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)` of `P u`, without being a norm of `P u` (for an empty family of
-`ℓₗ` it is `0`). It is the bundle form of the scalar estimate
-`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`.
+for every smooth section $`u` of $`E`, where $`(e_j, t'_j, \chi_j, \varphi_j)` is any finite family
+of charts, trivializations of $`F`, smooth functions $`\chi_j` supported in their base sets and
+cutoffs, and $`\mathcal{l}_l` any finite family of functionals on $`W`
+({forward}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`).
+Its left side is a Besov norm of $`P(u)` when the $`\varphi_j \circ e_j` add up to $`1`, each
+$`\chi_j` equals $`1` on $`e_j^{-1}(\operatorname{supp}(\varphi_j))` and the $`\mathcal{l}_l` are
+the coordinate functionals of a basis of $`W` (so $`W` is finite-dimensional). For such data and
+$`p = \infty` this is the Zygmund estimate
+$`\|P(u)\|_{\mathcal{C}^{s - m}(F)} \le C \|u\|_{\mathcal{C}^s(E)}` on a compact manifold, for every
+real $`s` and $`m`; operators of order $`0` need not be bounded on $`L^{\infty}`. For other data it
+bounds the readings $`\varphi_j \cdot (\chi_j\, \ell_l(t'_j(P(u))) \circ e_j^{-1})` of $`P(u)`,
+without being a norm of $`P(u)` (for an empty family of $`\mathcal{l}_l` it is $`0`). It is the
+bundle form of the scalar estimate
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Besov")}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`.
 
 The estimates are instances of the patching theorems of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartPatching` for the source norm
-`B^s_{p,∞}` and the target norm `B^{s - m}_{p,∞}`. Their hypotheses hold because the inclusion of
-Schwartz functions in `B^s_{p,∞}` is injective (`SchwartzMap.toBesovSpaceCLM_injective`),
-localized changes of variables are bounded on `B^s_{p,∞}`
-(`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`), and `Op(a)` is bounded
-`B^s_{p,∞} → B^{s - m}_{p,∞}` for every symbol `a` of order `m` with compact spatial support
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartPatching` for the source
+norm $`B^s_{p,\infty}` and the target norm $`B^{s - m}_{p,\infty}`. Their hypotheses hold because
+the inclusion of Schwartz functions in $`B^s_{p,\infty}` is injective
+({name}`SchwartzMap.toBesovSpaceCLM_injective`), localized changes of variables are bounded on
+$`B^s_{p,\infty}` ({name}`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`), and
+$`\operatorname{Op}(a)` is bounded $`B^s_{p,\infty} \to B^{s - m}_{p,\infty}` for every symbol $`a`
+of order $`m` with compact spatial support
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
 
-**Distributional sections.** On distributions the order shift holds on the whole Besov scale
-`B^s_{p,q}`, `1 ≤ p, q ≤ ∞`, through the transpose `T ↦ T ∘ P`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`), which acts on the real functionals `T` on
-the bundle tests of `F`, for instance on distributional sections of a bundle. The Besov spaces of
-such functionals are those of square chart partitions (`TauCeti.SquareChartPartition.besovSpace`),
-which only exist on compact manifolds and do not depend on the partition. If `T` is `B^s_{p,q}`
-with respect to a square chart partition `A` of `F`, then `T ∘ P` is `B^{s - m}_{p,q}` with respect
-to any square chart partition `B` of `E`
-(`TauCeti.SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM`), since both are local
-Besov regularity at every point and the transpose shifts it point by point
-(`TauCeti.BundleTest.IsLocallyMemBesovAt.sectionPseudodifferentialDualCLM`). The transpose is then a
-bounded operator `B^s_{p,q}(A) → B^{s - m}_{p,q}(B)`
-(`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`) by the closed graph
+*Distributional sections.* On distributions the order shift holds on the whole Besov scale
+$`B^s_{p,q}`, $`1 \le p, q \le \infty`, through the transpose $`T \mapsto T \circ P`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`), which acts on the real functionals
+$`T` on the bundle tests of $`F`, for instance on distributional sections of a bundle. The Besov
+spaces of such functionals are those of square chart partitions
+({name}`TauCeti.SquareChartPartition.besovSpace`), which only exist on compact manifolds and do not
+depend on the partition. If $`T` is $`B^s_{p,q}` with respect to a square chart partition $`A` of
+$`F`, then $`T \circ P` is $`B^{s - m}_{p,q}` with respect to any square chart partition $`B` of
+$`E` ({forward}`TauCeti.SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM`), since both
+are local Besov regularity at every point and the transpose shifts it point by point
+({name}`TauCeti.BundleTest.IsLocallyMemBesovAt.sectionPseudodifferentialDualCLM`). The transpose is
+then a bounded operator $`B^s_{p,q}(A) \to B^{s - m}_{p,q}(B)`
+({forward}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`) by the closed graph
 theorem, since the represented functional, tested on each bundle test, depends continuously on an
-element of either Besov space. For `p = q = ∞` this is the bounded operator `𝒞^s → 𝒞^{s - m}`
-between the Hölder–Zygmund spaces of distributional sections, for every real `s` and `m`.
+element of either Besov space. For $`p = q = \infty` this is the bounded operator
+$`\mathcal{C}^s \to \mathcal{C}^{s - m}` between the Hölder–Zygmund spaces of distributional
+sections, for every real $`s` and $`m`.
 
-**Little Besov spaces.** The transpose also preserves the little Besov spaces `b^s_{p,∞}`, the
-closures of the Schwartz functions in `B^s_{p,∞}`, read on the localizations of a square chart
-partition (`TauCeti.SquareChartPartition.littleBesovSpace`). If `T` is `b^s_{p,∞}` with respect to
-`A`, then `T ∘ P` is `b^{s - m}_{p,∞}` with respect to `B`
-(`TauCeti.SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM`), again point by
-point (`TauCeti.BundleTest.IsLocallyMemLittleBesovAt.sectionPseudodifferentialDualCLM`). So the
-bounded transpose `B^s_{p,∞}(A) → B^{s - m}_{p,∞}(B)` restricts to a bounded operator between the
-closed subspaces `b^s_{p,∞}(A) → b^{s - m}_{p,∞}(B)`
-(`TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM`). For `p = ∞` this is
-the bounded operator `c^s → c^{s - m}` between the little Hölder–Zygmund spaces of distributional
-sections.
+*Little Besov spaces.* The transpose also preserves the little Besov spaces $`b^s_{p,\infty}`, the
+closures of the Schwartz functions in $`B^s_{p,\infty}`, read on the localizations of a square chart
+partition ({name}`TauCeti.SquareChartPartition.littleBesovSpace`). If $`T` is $`b^s_{p,\infty}` with
+respect to $`A`, then $`T \circ P` is $`b^{s - m}_{p,\infty}` with respect to $`B`
+({forward}`TauCeti.SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM`), again
+point by point
+({name}`TauCeti.BundleTest.IsLocallyMemLittleBesovAt.sectionPseudodifferentialDualCLM`). So the
+bounded transpose $`B^s_{p,\infty}(A) \to B^{s - m}_{p,\infty}(B)` restricts to a bounded operator
+between the closed subspaces $`b^s_{p,\infty}(A) \to b^{s - m}_{p,\infty}(B)`
+({forward}`TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM`). For
+$`p = \infty` this is the bounded operator $`c^s \to c^{s - m}` between the little Hölder–Zygmund
+spaces of distributional sections.
 
 ## Main results
 
-* `TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`: the
-  estimate between two charts.
-* `TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: one
-  frame coefficient of `P u`, read in one chart, is bounded in `B^{s - m}_{p,∞}` by the
-  `B^s_{p,∞}` norm of `u` for a partition.
-* `TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`:
-  the Besov estimate `‖P u‖_{B^{s - m}_{p,∞}} ≤ C ‖u‖_{B^s_{p,∞}}` in these norms, in particular
-  the Hölder–Zygmund estimate for `p = ∞`. Its left side is such a Besov norm of `P u` when the
-  `φⱼ ∘ eⱼ` add up to `1`, each `χⱼ` equals `1` on `eⱼ⁻¹(supp φⱼ)` and the `ℓₗ` are the
-  coordinate functionals of a basis of `W`. For other data it bounds the readings
-  `φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)` of `P u`, without being a norm of `P u`.
-* `TauCeti.SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM`: the transpose maps the
-  functionals that are `B^s_{p,q}` with respect to one square chart partition to functionals that
-  are `B^{s - m}_{p,q}` with respect to another.
-* `TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`: the transpose as a bounded
-  operator between the Besov spaces of two square chart partitions.
-* `TauCeti.SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM`: the transpose
-  maps the functionals that are `b^s_{p,∞}` with respect to one square chart partition to
-  functionals that are `b^{s - m}_{p,∞}` with respect to another.
-* `TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM`: the transpose as a
-  bounded operator between the little Besov spaces of two square chart partitions.
+* {forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`:
+  the estimate between two charts.
+* {forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`:
+  one frame coefficient of $`P(u)`, read in one chart, is bounded in $`B^{s - m}_{p,\infty}` by the
+  $`B^s_{p,\infty}` norm of $`u` for a partition.
+* {forward}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`:
+  the Besov estimate $`\|P(u)\|_{B^{s - m}_{p,\infty}} \le C \|u\|_{B^s_{p,\infty}}` in these norms,
+  in particular the Hölder–Zygmund estimate for $`p = \infty`. Its left side is such a Besov norm of
+  $`P(u)` when the $`\varphi_j \circ e_j` add up to $`1`, each $`\chi_j` equals $`1` on
+  $`e_j^{-1}(\operatorname{supp}(\varphi_j))` and the $`\mathcal{l}_l` are the coordinate
+  functionals of a basis of $`W`. For other data it bounds the readings
+  $`\varphi_j \cdot (\chi_j\, \ell_l(t'_j(P(u))) \circ e_j^{-1})` of $`P(u)`, without being a norm
+  of $`P(u)`.
+* {forward}`TauCeti.SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM`: the transpose
+  maps the functionals that are $`B^s_{p,q}` with respect to one square chart partition to
+  functionals that are $`B^{s - m}_{p,q}` with respect to another.
+* {forward}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`: the transpose as a
+  bounded operator between the Besov spaces of two square chart partitions.
+* {forward}`TauCeti.SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM`: the
+  transpose maps the functionals that are $`b^s_{p,\infty}` with respect to one square chart
+  partition to functionals that are $`b^{s - m}_{p,\infty}` with respect to another.
+* {forward}`TauCeti.SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM`: the transpose
+  as a bounded operator between the little Besov spaces of two square chart partitions.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (3.32)–(3.34) (pseudodifferential operators on the Zygmund spaces) and §8.
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
   defined through charts and a partition of unity).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles).
 -/
 
@@ -144,15 +155,17 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
   {ι : Type*} [Fintype ι]
 
-/-- **The Besov estimate between two charts for operators between bundles.** Let `P` be a
-classical pseudodifferential operator of order `m` between bundles, `φ` a cutoff in a chart `e`,
-`t'` a trivialization of `F` with a cutoff `χ` and `ℓ` a functional on `W`, and `ψ` a cutoff in a
-chart `e'`, with `Ψ` the smooth function `ψ ∘ e'` on `M`, extended by `0`. Let `t` be a
-trivialization of `E`, `ρ` a smooth function supported in its base set and equal to `1` on
-`e'⁻¹(supp ψ)`, and `(b_k)` a basis of `V`. For every real `s` and `1 ≤ p ≤ ∞` there is a
-constant `C` such that for every smooth section `u` of `E`,
+/-- *The Besov estimate between two charts for operators between bundles.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` between bundles, {lean}`φ` a cutoff in a
+chart {lean}`e`, {lean}`t'` a trivialization of {lean}`F` with a cutoff {lean}`χ` and {lean}`ℓ` a
+functional on {lean}`W`, and {lean}`ψ` a cutoff in a chart {lean}`e'`, with $`\Psi` the smooth
+function $`\psi \circ e'` on {lean}`M`, extended by $`0`. Let {lean}`t` be a trivialization of
+{lean}`E`, {lean}`ρ` a smooth function supported in its base set and equal to $`1` on
+$`e'^{-1}(\operatorname{supp}(\psi))`, and $`(b_k)` a basis of {lean}`V`. For every real {lean}`s`
+and $`1 \le p \le \infty` there is a constant $`C` such that for every smooth section $`u` of
+{lean}`E`,
 
-`‖φ · (χ ℓ(t' (P (Ψ u))) ∘ e⁻¹)‖_{B^{s - m}_{p,∞}} ≤ C ∑ₖ ‖ψ · (ρ b_k*(t u) ∘ e'⁻¹)‖_{B^s_{p,∞}}`.
+$`\|\varphi \cdot (\chi\, \ell(t'(P(\Psi(u)))) \circ e^{-1})\|_{B^{s - m}_{p,\infty}} \le C \sum_k \|\psi \cdot (\rho\, b_k^*(t(u)) \circ e'^{-1})\|_{B^s_{p,\infty}}`.
 -/
 theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -179,16 +192,18 @@ theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_s
       fun _ hA w ↦ hA.2 w)
     he he' φ t' χ hχ ℓ ψ t ρ hρ hρψ b
 
-/-- **The Besov estimate in one chart for operators between bundles.** Let `P` be a classical
-pseudodifferential operator of order `m` between bundles, and let `ψᵢ` be finitely many cutoffs in
-charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1`, with
-trivializations `tᵢ` of `E` and smooth functions `ρᵢ` supported in their base sets and equal to
-`1` on `e'ᵢ⁻¹(supp ψᵢ)`. Let `(b_k)` be a basis of `V`. For a cutoff `φ` in a chart `e`, a
-trivialization `t'` of `F` with a cutoff `χ`, a functional `ℓ` on `W`, every real `s` and
-`1 ≤ p ≤ ∞`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *The Besov estimate in one chart for operators between bundles.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`m` between bundles, and let $`\psi_i` be finitely many
+cutoffs in charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on {lean}`M`, extended by
+$`0`, add up to $`1`, with trivializations $`t_i` of {lean}`E` and smooth functions $`\rho_i`
+supported in their base sets and equal to $`1` on $`e_i'^{-1}(\operatorname{supp}(\psi_i))`. Let
+$`(b_k)` be a basis of {lean}`V`. For a cutoff {lean}`φ` in a chart {lean}`e`, a trivialization
+{lean}`t'` of {lean}`F` with a cutoff {lean}`χ`, a functional {lean}`ℓ` on {lean}`W`, every real
+{lean}`s` and $`1 \le p \le \infty`, there is a constant $`C` such that every smooth section $`u` of
+{lean}`E` satisfies
 
-`‖φ · (χ ℓ(t' (P u)) ∘ e⁻¹)‖_{B^{s - m}_{p,∞}}`
-`  ≤ C ∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`.
+$`\|\varphi \cdot (\chi\, \ell(t'(P(u))) \circ e^{-1})\|_{B^{s - m}_{p,\infty}}`
+$`\le C \sum_i \sum_k \|\psi_i \cdot (\rho_i\, b_k^*(t_i(u)) \circ e_i'^{-1})\|_{B^s_{p,\infty}}`.
 -/
 theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -219,23 +234,27 @@ theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_l
       fun _ hA w ↦ hA.2 w)
     he φ t' χ hχ ℓ he' ψ hψ t ρ hρ hρψ b
 
-/-- **Besov and Hölder–Zygmund estimates for classical pseudodifferential operators between
-bundles.** Let `P` be a classical pseudodifferential operator of order `m` between bundles, and
-let `ψᵢ` be finitely many cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended
-by `0`, add up to `1`, which forces `M` to be compact, with trivializations `tᵢ` of `E` and smooth
-functions `ρᵢ` supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`. Let `(b_k)` be
-a basis of `V`. In the norm `∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`, `P` loses `m`
-orders: for finitely many cutoffs `φⱼ` in charts `eⱼ`, trivializations `t'ⱼ` of `F` with cutoffs
-`χⱼ`, finitely many functionals `ℓₗ` on `W`, every real `s` and `1 ≤ p ≤ ∞`, there is a constant
-`C` such that every smooth section `u` of `E` satisfies
+/-- *Besov and Hölder–Zygmund estimates for classical pseudodifferential operators between bundles.*
+Let {lean}`P` be a classical pseudodifferential operator of order {lean}`m` between bundles, and let
+$`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings $`\Psi_i = \psi_i \circ e'_i` on
+{lean}`M`, extended by $`0`, add up to $`1`, which forces {lean}`M` to be compact, with
+trivializations $`t_i` of {lean}`E` and smooth functions $`\rho_i` supported in their base sets and
+equal to $`1` on $`e_i'^{-1}(\operatorname{supp}(\psi_i))`. Let $`(b_k)` be a basis of {lean}`V`. In
+the norm
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i\, b_k^*(t_i(u)) \circ e_i'^{-1})\|_{B^s_{p,\infty}}`,
+{lean}`P` loses {lean}`m` orders: for finitely many cutoffs $`\varphi_j` in charts $`e_j`,
+trivializations $`t'_j` of {lean}`F` with cutoffs $`\chi_j`, finitely many functionals
+$`\mathcal{l}_l` on {lean}`W`, every real {lean}`s` and $`1 \le p \le \infty`, there is a constant
+$`C` such that every smooth section $`u` of {lean}`E` satisfies
 
-`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)‖_{B^{s - m}_{p,∞}}`
-`  ≤ C ∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}}`.
+$`\sum_j \sum_l \|\varphi_j \cdot (\chi_j\, \ell_l(t'_j(P(u))) \circ e_j^{-1})\|_{B^{s - m}_{p,\infty}}`
+$`\le C \sum_i \sum_k \|\psi_i \cdot (\rho_i\, b_k^*(t_i(u)) \circ e_i'^{-1})\|_{B^s_{p,\infty}}`.
 
-For `p = ∞` the right side is the Hölder–Zygmund norm `𝒞^s = B^s_{∞,∞}` of `u`. The left side is
-the `B^{s - m}_{p,∞}` norm of `P u` (the `𝒞^{s - m}` norm for `p = ∞`) when the `φⱼ ∘ eⱼ` add up
-to `1`, each `χⱼ` equals `1` on `eⱼ⁻¹(supp φⱼ)` and the `ℓₗ` are the coordinate functionals of a
-basis of `W`; for other data it only bounds these readings of `P u`. -/
+For $`p = \infty` the right side is the Hölder–Zygmund norm $`\mathcal{C}^s = B^s_{\infty,\infty}`
+of $`u`. The left side is the $`B^{s - m}_{p,\infty}` norm of $`P(u)` (the $`\mathcal{C}^{s - m}`
+norm for $`p = \infty`) when the $`\varphi_j \circ e_j` add up to $`1`, each $`\chi_j` equals $`1`
+on $`e_j^{-1}(\operatorname{supp}(\varphi_j))` and the $`\mathcal{l}_l` are the coordinate
+functionals of a basis of {lean}`W`; for other data it only bounds these readings of $`P(u)`. -/
 theorem exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ν : Type*} [Fintype ν]
     {e : ν → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -276,12 +295,13 @@ variable [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x
   (B : SquareChartPartition κ 𝓘(ℝ, CoordinateSpace n) V E)
   (φ : ContDiffBump (0 : CoordinateSpace n)) {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Besov mapping of pseudodifferential operators between bundles.** Let `A` and `B` be square
-chart partitions of `F` and `E`, which exist on every compact manifold. If a functional `T` on the
-bundle tests of `F` is `B^s_{p,q}` with respect to `A`, then its transpose `T ∘ P` by a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is `B^{s - m}_{p,q}` with respect to
-`B`, for all `1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is the order shift `𝒞^s → 𝒞^{s - m}` on the
-Hölder–Zygmund spaces. -/
+/-- *Besov mapping of pseudodifferential operators between bundles.* Let {lean}`A` and {lean}`B` be
+square chart partitions of {lean}`F` and {lean}`E`, which exist on every compact manifold. If a
+functional {lean}`T` on the bundle tests of {lean}`F` is $`B^s_{p,q}` with respect to {lean}`A`,
+then its transpose $`T \circ P` by a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is $`B^{s - m}_{p,q}` with respect to {lean}`B`,
+for all $`1 \le p, q \le \infty`. For $`p = q = \infty` this is the order shift
+$`\mathcal{C}^s \to \mathcal{C}^{s - m}` on the Hölder–Zygmund spaces. -/
 theorem SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} (hT : A.MemBesov φ s p q T) :
@@ -291,8 +311,8 @@ theorem SquareChartPartition.MemBesov.sectionPseudodifferentialDualCLM
 
 variable (s p q)
 
-/-- The transpose by `P` of an element of the Besov space `B^s_{p,q}` of `A`, as an element of the
-Besov space `B^{s - m}_{p,q}` of `B`, as a linear map. -/
+/-- The transpose by {lean}`P` of an element of the Besov space $`B^s_{p,q}` of {lean}`A`, as an
+element of the Besov space $`B^{s - m}_{p,q}` of {lean}`B`, as a linear map. -/
 private def besovSectionPseudodifferentialDualLinearMap
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     A.besovSpace φ s p q →ₗ[ℝ] B.besovSpace φ (s - m) p q :=
@@ -308,14 +328,15 @@ private theorem besovToDistribution_besovSectionPseudodifferentialDualLinearMap
       BundleTest.sectionPseudodifferentialDualCLM P hP (A.besovToDistribution φ s p q u) := by
   simp [besovSectionPseudodifferentialDualLinearMap]
 
-/-- **The transpose of a pseudodifferential operator between Besov spaces of distributional
-sections.** For square chart partitions `A` of `F` and `B` of `E` and a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the transpose `T ↦ T ∘ P` is a bounded
-operator from the Besov space `B^s_{p,q}` of `A` to the Besov space `B^{s - m}_{p,q}` of `B`, for
-every real `s` and `1 ≤ p, q ≤ ∞`
-(`TauCeti.SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialDualCLM`). For
-`p = q = ∞` this is the bounded operator `𝒞^s → 𝒞^{s - m}` between the Hölder–Zygmund spaces of
-distributional sections. -/
+/-- *The transpose of a pseudodifferential operator between Besov spaces of distributional
+sections.* For square chart partitions {lean}`A` of {lean}`F` and {lean}`B` of {lean}`E` and a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, the
+transpose $`T \mapsto T \circ P` is a bounded operator from the Besov space $`B^s_{p,q}` of
+{lean}`A` to the Besov space $`B^{s - m}_{p,q}` of {lean}`B`, for every real {lean}`s` and
+$`1 \le p, q \le \infty`
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialDualCLM`).
+For $`p = q = \infty` this is the bounded operator $`\mathcal{C}^s \to \mathcal{C}^{s - m}` between
+the Hölder–Zygmund spaces of distributional sections. -/
 def SquareChartPartition.besovSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     A.besovSpace φ s p q →L[ℝ] B.besovSpace φ (s - m) p q :=
@@ -332,8 +353,8 @@ def SquareChartPartition.besovSectionPseudodifferentialDualCLM
 
 variable {s p q}
 
-/-- The element of `B^{s - m}_{p,q}` of `B` obtained from `u` represents the transpose by `P` of
-the functional represented by `u`. -/
+/-- The element of $`B^{s - m}_{p,q}` of {lean}`B` obtained from {lean}`u` represents the transpose
+by {lean}`P` of the functional represented by {lean}`u`. -/
 @[simp]
 theorem SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (u : A.besovSpace φ s p q) :
@@ -341,8 +362,8 @@ theorem SquareChartPartition.besovToDistribution_besovSectionPseudodifferentialD
       BundleTest.sectionPseudodifferentialDualCLM P hP (A.besovToDistribution φ s p q u) :=
   besovToDistribution_besovSectionPseudodifferentialDualLinearMap A B φ s p q hP u
 
-/-- The transpose sends the tuple of localizations of `T` with respect to `A` to the tuple of
-localizations of `T ∘ P` with respect to `B`. -/
+/-- The transpose sends the tuple of localizations of {lean}`T` with respect to {lean}`A` to the
+tuple of localizations of $`T \circ P` with respect to {lean}`B`. -/
 @[simp]
 theorem SquareChartPartition.besovSectionPseudodifferentialDualCLM_ofMemBesov
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -353,12 +374,12 @@ theorem SquareChartPartition.besovSectionPseudodifferentialDualCLM_ofMemBesov
 
 /-! ### The transpose on the little Besov spaces of distributional sections -/
 
-/-- **Little Besov mapping of pseudodifferential operators between bundles.** Let `A` and `B` be
-square chart partitions of `F` and `E`. If a functional `T` on the bundle tests of `F` is
-`b^s_{p,∞}` with respect to `A`, then its transpose `T ∘ P` by a classical pseudodifferential
-operator `P : Γ(E) → Γ(F)` of order `m` is `b^{s - m}_{p,∞}` with respect to `B`, for all
-`1 ≤ p ≤ ∞`. For `p = ∞` this is the order shift `c^s → c^{s - m}` on the little Hölder–Zygmund
-spaces. -/
+/-- *Little Besov mapping of pseudodifferential operators between bundles.* Let {lean}`A` and
+{lean}`B` be square chart partitions of {lean}`F` and {lean}`E`. If a functional {lean}`T` on the
+bundle tests of {lean}`F` is $`b^s_{p,\infty}` with respect to {lean}`A`, then its transpose
+$`T \circ P` by a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` is $`b^{s - m}_{p,\infty}` with respect to {lean}`B`, for all $`1 \le p \le \infty`. For
+$`p = \infty` this is the order shift $`c^s \to c^{s - m}` on the little Hölder–Zygmund spaces. -/
 theorem SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} (hT : A.MemLittleBesov φ s p T) :
@@ -368,14 +389,15 @@ theorem SquareChartPartition.MemLittleBesov.sectionPseudodifferentialDualCLM
       x).sectionPseudodifferentialDualCLM hP
 
 variable (s p) in
-/-- **The transpose of a pseudodifferential operator between little Besov spaces of distributional
-sections.** For square chart partitions `A` of `F` and `B` of `E` and a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the bounded transpose
-`B^s_{p,∞}(A) → B^{s - m}_{p,∞}(B)`
-(`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`) maps the little Besov space
-`b^s_{p,∞}` of `A` into the little Besov space `b^{s - m}_{p,∞}` of `B`, for every real `s` and
-`1 ≤ p ≤ ∞`; this is its restriction. For `p = ∞` it is the bounded operator `c^s → c^{s - m}`
-between the little Hölder–Zygmund spaces of distributional sections. -/
+/-- *The transpose of a pseudodifferential operator between little Besov spaces of distributional
+sections.* For square chart partitions {lean}`A` of {lean}`F` and {lean}`B` of {lean}`E` and a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, the bounded
+transpose $`B^s_{p,\infty}(A) \to B^{s - m}_{p,\infty}(B)`
+({name}`TauCeti.SquareChartPartition.besovSectionPseudodifferentialDualCLM`) maps the little Besov
+space $`b^s_{p,\infty}` of {lean}`A` into the little Besov space $`b^{s - m}_{p,\infty}` of
+{lean}`B`, for every real {lean}`s` and $`1 \le p \le \infty`; this is its restriction. For
+$`p = \infty` it is the bounded operator $`c^s \to c^{s - m}` between the little Hölder–Zygmund
+spaces of distributional sections. -/
 def SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     A.littleBesovSpace φ s p →L[ℝ] B.littleBesovSpace φ (s - m) p :=
@@ -387,8 +409,8 @@ def SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM
       exact ((A.mem_littleBesovSpace_iff_memLittleBesov φ).1
         u.property).sectionPseudodifferentialDualCLM A B φ hP
 
-/-- On the little Besov space, the transpose by `P` is the transpose by `P` on the Besov space
-`B^s_{p,∞}`. -/
+/-- On the little Besov space, the transpose by {lean}`P` is the transpose by {lean}`P` on the Besov
+space $`B^s_{p,\infty}`. -/
 @[simp]
 theorem SquareChartPartition.coe_littleBesovSectionPseudodifferentialDualCLM_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (u : A.littleBesovSpace φ s p) :
@@ -396,8 +418,8 @@ theorem SquareChartPartition.coe_littleBesovSectionPseudodifferentialDualCLM_app
       A.besovSectionPseudodifferentialDualCLM B φ s p ∞ hP u :=
   (rfl)
 
-/-- The transpose sends the element of the little Besov space of `A` representing `T` to the
-element of the little Besov space of `B` representing `T ∘ P`. -/
+/-- The transpose sends the element of the little Besov space of {lean}`A` representing {lean}`T` to
+the element of the little Besov space of {lean}`B` representing $`T \circ P`. -/
 @[simp]
 theorem SquareChartPartition.littleBesovSectionPseudodifferentialDualCLM_ofMemLittleBesov
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)

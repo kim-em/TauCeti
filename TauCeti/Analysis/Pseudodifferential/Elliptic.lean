@@ -53,7 +53,7 @@ degree:
   the homogeneous extension $`\operatorname{ofSphere}(m, g)` of a map $`g` from the unit sphere of
   frequencies is elliptic exactly when $`g` is invertible there.
 * {forward (full := TauCeti.HomogeneousSymbol.isElliptic_normRpow)}`HomogeneousSymbol.isElliptic_normRpow`:
-  the powers `‖ξ‖ ^ m Id` of the frequency norm are elliptic.
+  the powers $`\|\xi\|^m \operatorname{Id}` of the frequency norm are elliptic.
 * {forward (full := TauCeti.HomogeneousSymbol.IsElliptic.compProdMap)}`HomogeneousSymbol.IsElliptic.compProdMap`
   and
   {forward (full := TauCeti.HomogeneousSymbol.isElliptic_compProdMap_iff)}`HomogeneousSymbol.isElliptic_compProdMap_iff`:
@@ -334,7 +334,8 @@ theorem fderiv_coefficient_inverse {p : X × E} (hp : p.2 ≠ 0) (q : X × E) :
         (a.inverse ha).coefficient p)) :=
   (a.differentiableAt_coefficient hp).fderiv_clm_inverse (ha p.1 p.2 hp) q
 
-/-- The spatial derivative of the inverse of an elliptic symbol is `-(a⁻¹ ∘ ∂ₓa ∘ a⁻¹)`. -/
+/-- The spatial derivative of the inverse of an elliptic symbol is
+$`-(a^{-1} \circ \partial_x a \circ a^{-1})`. -/
 theorem spatialDeriv_inverse (v : X) :
     (a.inverse ha).spatialDeriv v =
       -((a.inverse ha).comp ((a.spatialDeriv v).comp (a.inverse ha))).castDegree (by ring) :=
@@ -342,8 +343,9 @@ theorem spatialDeriv_inverse (v : X) :
     simp [coefficient_spatialDeriv_eq_fderiv _ _,
       fderiv_coefficient_inverse a ha (p := (x, ξ)) hξ]
 
-/-- The frequency derivative of the inverse of an elliptic symbol is `-(a⁻¹ ∘ ∂_ξa ∘ a⁻¹)`; its
-degree $`-m + ((m - 1) + -m)` is transported to the degree $`-m - 1` of the left side. -/
+/-- The frequency derivative of the inverse of an elliptic symbol is
+$`-(a^{-1} \circ \partial_\xi a \circ a^{-1})`; its degree $`-m + ((m - 1) + -m)` is transported to
+the degree $`-m - 1` of the left side. -/
 theorem frequencyDeriv_inverse (w : E) :
     (a.inverse ha).frequencyDeriv w =
       -((a.inverse ha).comp ((a.frequencyDeriv w).comp (a.inverse ha))).castDegree (by ring) :=
@@ -382,7 +384,7 @@ theorem isElliptic_ofSphere_iff {E : Type*} [NormedAddCommGroup E] [InnerProduct
 /-! ### Powers of the frequency norm -/
 
 variable (X) in
-/-- The powers `‖ξ‖ ^ m Id` of the frequency norm are elliptic. -/
+/-- The powers $`\|\xi\|^m \operatorname{Id}` of the frequency norm are elliptic. -/
 theorem isElliptic_normRpow (E V : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℂ V] (m : ℝ) : (normRpow X E V m).IsElliptic :=
   fun _ ξ hξ ↦ by

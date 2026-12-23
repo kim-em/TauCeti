@@ -39,32 +39,33 @@ $`b` of order $`m` whose leading term is the pullback of $`a` by the cotangent m
 $`b(x, \xi) = \psi(x) a(\kappa x, (D\kappa(x)^*)^{-1} \xi)` modulo symbols of order $`m - 1`.
 
 If $`a` is a classical symbol, then so is $`b`, and its principal symbol is
-$`\psi(x) \sigma(a)(\kappa x, (D\kappa(x)^*)^{-1} \xi)`. When the target space $`W` is complete, $`b` is the left symbol of
-an amplitude, so its full asymptotic expansion is given by the amplitude calculus; when $`W` is not
-complete, all the quantizations involved are $`0`.
+$`\psi(x) \sigma(a)(\kappa x, (D\kappa(x)^*)^{-1} \xi)`. When the target space $`W` is complete,
+$`b` is the left symbol of an amplitude, so its full asymptotic expansion is given by the amplitude
+calculus; when $`W` is not complete, all the quantizations involved are $`0`.
 
-The hypothesis is that the averaged derivative $`\Phi(x, y) = \int_0^1 D\kappa(y + t (x - y)) \, dt` of $`\kappa`
-along the segment from $`y` to $`x` ($`\operatorname{hadamardFactor}(\kappa, y, x)`) is invertible
-for $`\kappa x \in K` and $`y` in the support of $`\psi`, where $`D\kappa` is invertible. It holds
-whenever these sets are small enough, since $`\Phi(x, x) = D\kappa(x)`
+The hypothesis is that the averaged derivative $`\Phi(x, y) = \int_0^1 D\kappa(y + t (x - y)) \, dt`
+of $`\kappa` along the segment from $`y` to $`x` ($`\operatorname{hadamardFactor}(\kappa, y, x)`) is
+invertible for $`\kappa x \in K` and $`y` in the support of $`\psi`, where $`D\kappa` is invertible.
+It holds whenever these sets are small enough, since $`\Phi(x, x) = D\kappa(x)`
 ({name}`ContDiff.exists_mem_nhds_isUnit_hadamardFactor`); this is how operators on manifolds are
 localized to charts.
 
 ## Kuranishi's trick
 
 Since $`\kappa x - \kappa y = \Phi(x, y) (x - y)`, the phase of the transported operator is
-$`\langle \kappa x - \kappa y, \eta \rangle = \langle x - y, \Phi^* \eta \rangle`. After the substitution $`\eta = M \xi` with $`M = (\Phi^{-1})^*`,
-it is the amplitude quantization of
+$`\langle \kappa x - \kappa y, \eta \rangle = \langle x - y, \Phi^* \eta \rangle`. After the
+substitution $`\eta = M \xi` with $`M = (\Phi^{-1})^*`, it is the amplitude quantization of
 
 $`c(x, y, \xi) = \psi(y) |\det D\kappa(y)| |\det M(x, y)| a(\kappa x, M(x, y) \xi)`,
 
 an amplitude of order $`m` with proper input support ({name}`TauCeti.Symbol.compAmplitude`). For a
 complete $`W`, its left symbol $`b` ({name}`TauCeti.Amplitude.leftSymbol`) satisfies
-$`b \sim \sum_k \operatorname{leftTerm}(c, k)`. The restriction $`c(x, x, \xi)` to the diagonal, the leading term of this
-expansion, is the pullback of $`a` described above, since $`M(x, x) = (D\kappa(x)^*)^{-1}`. The amplitude
-actually used cuts $`M = (\Phi^{-1})^*` off away from the diagonal, but near the diagonal it is the
-Kuranishi amplitude {name}`TauCeti.kuranishiCoefficient` of κ, ψ and a, which involves no choices; so the terms
-of the expansion depend only on $`a`, $`\kappa` and $`\psi`
+$`b \sim \sum_k \operatorname{leftTerm}(c, k)`. The restriction $`c(x, x, \xi)` to the diagonal, the
+leading term of this expansion, is the pullback of $`a` described above, since
+$`M(x, x) = (D\kappa(x)^*)^{-1}`. The amplitude actually used cuts $`M = (\Phi^{-1})^*` off away
+from the diagonal, but near the diagonal it is the Kuranishi amplitude
+{name}`TauCeti.kuranishiCoefficient` of κ, ψ and a, which involves no choices; so the terms of the
+expansion depend only on $`a`, $`\kappa` and $`\psi`
 ({name (scope := "TauCeti.Analysis.Pseudodifferential.CoordinateChange.Expansion")}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq`).
 
 The oscillatory integrals do not converge absolutely, so the substitution is carried out for the
@@ -86,8 +87,8 @@ acting by diffeomorphisms. A single change of coordinates is the constant family
 ## Main definitions
 
 * {forward}`TauCeti.kuranishiCoefficient` of κ, ψ and f: the Kuranishi amplitude
-  $`\psi(y) |\det D\kappa(y)| |\det N(x, y)| f(\kappa x, N(x, y) \xi)`, with $`N(x, y) = (\Phi(x, y)^{-1})^*`. It only
-  depends on $`\kappa` locally near the diagonal
+  $`\psi(y) |\det D\kappa(y)| |\det N(x, y)| f(\kappa x, N(x, y) \xi)`, with
+  $`N(x, y) = (\Phi(x, y)^{-1})^*`. It only depends on $`\kappa` locally near the diagonal
   ({forward}`Filter.EventuallyEq.kuranishiCoefficient`), and it is smooth when all the averaged
   derivatives of $`\kappa` are invertible ({forward}`TauCeti.contDiff_kuranishiCoefficient`).
 
@@ -109,12 +110,13 @@ acting by diffeomorphisms. A single change of coordinates is the constant family
   $`\kappa x \in K`, and $`M(x, x) = (D\kappa(x)^*)^{-1}` wherever also
   $`x \in \operatorname{tsupport}(\psi)`.
 * {forward}`TauCeti.Symbol.exists_quantizeSchwartzValue_comp_eq`: the transported operator is
-  $`\operatorname{Op}(b)` for a symbol $`b` of order $`m` with $`b(x, \xi) - \psi(x) a(\kappa x, (D\kappa(x)^*)^{-1} \xi)`
-  of order $`m - 1`.
+  $`\operatorname{Op}(b)` for a symbol $`b` of order $`m` with
+  $`b(x, \xi) - \psi(x) a(\kappa x, (D\kappa(x)^*)^{-1} \xi)` of order $`m - 1`.
 * {forward}`TauCeti.ClassicalSymbol.exists_quantizeSchwartzValue_comp_eq`: if $`a` is classical, so
-  is $`b`, and its principal symbol is $`\psi(x) \sigma(a)(\kappa x, (D\kappa(x)^*)^{-1} \xi)`: the principal symbol
-  transforms by the cotangent map of $`\kappa`. For a complete $`W`, the homogeneous terms of $`b`
-  come from those of $`a` through {name}`TauCeti.ClassicalAmplitude.leftSymbol`.
+  is $`b`, and its principal symbol is $`\psi(x) \sigma(a)(\kappa x, (D\kappa(x)^*)^{-1} \xi)`: the
+  principal symbol transforms by the cotangent map of $`\kappa`. For a complete $`W`, the
+  homogeneous terms of $`b` come from those of $`a` through
+  {name}`TauCeti.ClassicalAmplitude.leftSymbol`.
 
 ## References
 
@@ -149,11 +151,11 @@ private theorem fourierChar_smul_fourierChar_smul (a b : ℝ) (w : W) :
 
 omit [CompleteSpace V] [CompleteSpace W] in
 /-- *The frequency substitution at a fixed position.* For an invertible continuous linear map
-{lean}`N`, the frequency integral of $`\zeta \mapsto e(\langle \zeta, a \rangle) A(\zeta) w` equals $`|\det N|` times the integral of
-the same integrand with $`N \zeta` substituted for $`\zeta`:
-$`\int e(\langle \zeta, a \rangle) A(\zeta) w \, d\zeta = |\det N| \int e(\langle N \zeta, a \rangle) A(N \zeta) w \, d\zeta`. This is the whole-space,
-translation-free case of {name}`LinearMap.integral_image_affine`, whose image is the whole space
-since {lean}`N` is surjective. -/
+{lean}`N`, the frequency integral of $`\zeta \mapsto e(\langle \zeta, a \rangle) A(\zeta) w` equals
+$`|\det N|` times the integral of the same integrand with $`N \zeta` substituted for $`\zeta`:
+$`\int e(\langle \zeta, a \rangle) A(\zeta) w \, d\zeta = |\det N| \int e(\langle N \zeta, a \rangle) A(N \zeta) w \, d\zeta`.
+This is the whole-space, translation-free case of {name}`LinearMap.integral_image_affine`, whose
+image is the whole space since {lean}`N` is surjective. -/
 private theorem integral_fourierChar_smul_apply_eq_abs_det_smul {N : E →L[ℝ] E} (hN : IsUnit N)
     (a : E) (A : E → V →L[ℂ] W) (w : V) :
     ∫ ζ, 𝐞 ⟪ζ, a⟫ • A ζ w = |N.det| • ∫ ζ, 𝐞 ⟪N ζ, a⟫ • A (N ζ) w := by
@@ -171,14 +173,16 @@ omit [CompleteSpace W] in
 /-- *Transport of a quantization with compactly supported coefficient.* Let {lean}`κ` be a $`C^1`
 homeomorphism of {lean}`E`, {lean}`A` a continuous compactly supported coefficient of the frequency,
 {lean}`ψ` a continuous compactly supported cutoff and {lean}`N` a continuous family of linear maps.
-Suppose that $`v \circ \kappa = \psi \cdot u` and that $`\langle N(y) \zeta, \Phi(y) h \rangle = \langle \zeta, h \rangle` for all $`\zeta`,
-$`h` and all $`y` in the topological support {lean}`tsupport ψ`, which makes $`N(y)` invertible
-there; here $`\Phi(y) = \operatorname{hadamardFactor}(\kappa, y, x)` satisfies
-$`\kappa x - \kappa y = \Phi(y) (x - y)`. Then the Bochner integral $`\int e(\langle \zeta, \kappa x \rangle) A(\zeta) (\mathcal{F} v(\zeta)) \, d\zeta`
-equals the corresponding integral for the amplitude $`(y, \zeta) \mapsto \psi(y) |\det D\kappa(y)| |\det N(y)| A(N(y) \zeta)`
-at {lean}`x`. The identity is between totalized Bochner integrals: when {lean}`W` is complete, the
-continuity and compact support assumptions make both integrals converge absolutely; otherwise both
-are $`0`. -/
+Suppose that $`v \circ \kappa = \psi \cdot u` and that
+$`\langle N(y) \zeta, \Phi(y) h \rangle = \langle \zeta, h \rangle` for all $`\zeta`, $`h` and all
+$`y` in the topological support {lean}`tsupport ψ`, which makes $`N(y)` invertible there; here
+$`\Phi(y) = \operatorname{hadamardFactor}(\kappa, y, x)` satisfies
+$`\kappa x - \kappa y = \Phi(y) (x - y)`. Then the Bochner integral
+$`\int e(\langle \zeta, \kappa x \rangle) A(\zeta) (\mathcal{F} v(\zeta)) \, d\zeta` equals the
+corresponding integral for the amplitude
+$`(y, \zeta) \mapsto \psi(y) |\det D\kappa(y)| |\det N(y)| A(N(y) \zeta)` at {lean}`x`. The identity
+is between totalized Bochner integrals: when {lean}`W` is complete, the continuity and compact
+support assumptions make both integrals converge absolutely; otherwise both are $`0`. -/
 private theorem integral_fourierChar_smul_apply_fourier_comp_eq {κ : E ≃ₜ E}
     (hκ : ContDiff ℝ 1 κ) (x : E) {A : E → V →L[ℂ] W} (hA : Continuous A)
     (hAc : HasCompactSupport A) {ψ : E → ℝ} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
@@ -574,7 +578,8 @@ theorem _root_.Filter.EventuallyEq.kuranishiCoefficient
 
 omit [CompleteSpace V] [CompleteSpace W] in
 /-- For a smooth map {lean}`κ` all of whose Hadamard factors are invertible (in particular all of
-whose derivatives $`D\kappa(y) = \Phi(y, y)` are), the Kuranishi amplitude of a smooth coefficient is smooth.
+whose derivatives $`D\kappa(y) = \Phi(y, y)` are), the Kuranishi amplitude of a smooth coefficient
+is smooth.
 -/
 theorem contDiff_kuranishiCoefficient {κ : CoordinateSpace n → CoordinateSpace n}
     (hκ : ContDiff ℝ ∞ κ) (hκΦ : ∀ x y, IsUnit (hadamardFactor κ y x)) {ψ : CoordinateSpace n → ℝ}
@@ -602,9 +607,9 @@ $`M = (\Phi^{-1})^*` on $`\operatorname{supp}(\varphi) \times L` for a neighbour
 the support of {lean}`ψ`, where $`\Phi(x, y) = \operatorname{hadamardFactor}(\kappa, y, x)`. Then
 the amplitude $`g(x, y) \cdot a(\kappa x, M(x, y) \xi)` with weight
 $`g(x, y) = \varphi(x) \psi(y) |\det D\kappa(y)| |\det M(x, y)|` is the Kuranishi amplitude
-{name}`TauCeti.kuranishiCoefficient` of κ, ψ and a near every point $`(x, x, \xi)` of the diagonal: near positions
-{lean}`x` with {lean}`κ x ∉ K` or $`x \notin \operatorname{supp}(\psi)` both vanish, and elsewhere
-$`\varphi = 1` and $`M = (\Phi^{-1})^*` nearby. -/
+{name}`TauCeti.kuranishiCoefficient` of κ, ψ and a near every point $`(x, x, \xi)` of the diagonal:
+near positions {lean}`x` with {lean}`κ x ∉ K` or $`x \notin \operatorname{supp}(\psi)` both vanish,
+and elsewhere $`\varphi = 1` and $`M = (\Phi^{-1})^*` nearby. -/
 private theorem coefficient_compAmplitude_eventuallyEq_kuranishiCoefficient {m : ℝ}
     (a : Symbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsClosed K)
     (haK : ∀ z ∉ K, ∀ η, a.coefficient (z, η) = 0) {κ : CoordinateSpace n → CoordinateSpace n}
@@ -642,9 +647,11 @@ private theorem coefficient_compAmplitude_eventuallyEq_kuranishiCoefficient {m :
     rw [Symbol.coefficient_compAmplitude, kuranishiCoefficient_apply, hgdef]
     simp [show ψ y = 0 from hp]
 
-/-- On the diagonal, the weight $`g(x, x) = \psi(x)` and the frequency map $`M(x, x) = (D\kappa(x)^*)^{-1}` of
-a change of coordinates turn $`g(x, x) \cdot f(\kappa x, M(x, x) \xi)` into
-$`\psi(x) \cdot f(\kappa x, (D\kappa(x)^*)^{-1} \xi)`, for any function {lean}`f` vanishing at positions outside {lean}`K`.
+/-- On the diagonal, the weight $`g(x, x) = \psi(x)` and the frequency map
+$`M(x, x) = (D\kappa(x)^*)^{-1}` of a change of coordinates turn
+$`g(x, x) \cdot f(\kappa x, M(x, x) \xi)` into
+$`\psi(x) \cdot f(\kappa x, (D\kappa(x)^*)^{-1} \xi)`, for any function {lean}`f` vanishing at
+positions outside {lean}`K`.
 -/
 private theorem smul_apply_eq_of_diagonal_eq {F : Type*} [AddCommGroup F] [Module ℝ F]
     (f : CoordinateSpace n × CoordinateSpace n → F) {K : Set (CoordinateSpace n)}
@@ -720,8 +727,8 @@ $`c(x, y, \xi) = \psi(y) |\det D\kappa(y)| |\det M(x, y)| a(\kappa x, M(x, y) \x
 $`M(x, y) = (\Phi(x, y)^{-1})^*` for the averaged derivative
 $`\Phi(x, y) = \operatorname{hadamardFactor}(\kappa, y, x)`, invertible for $`y` in the support of
 {lean}`ψ`; when {lean}`κ x ∉ K` it suffices that {lean}`c` vanish at {lean}`x`. Then, whenever
-$`v \circ \kappa = \psi \cdot u`, $`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)` for the left symbol $`b` of
-{lean}`c`. -/
+$`v \circ \kappa = \psi \cdot u`, $`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)`
+for the left symbol $`b` of {lean}`c`. -/
 private theorem quantizeSchwartzValue_comp_eq_leftSymbol (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (haK : ∀ z ∉ K, ∀ η, a.coefficient (z, η) = 0)
     (κ : CoordinateSpace n ≃ₜ CoordinateSpace n) (hκ : ContDiff ℝ ∞ κ)
@@ -849,10 +856,11 @@ private theorem exists_cutoff_eq_adjoint_ringInverse_hadamardFactor_family {P : 
       (hMS _ ⟨((x, p), y), ⟨hx, hy⟩, rfl⟩).eq_of_nhds⟩⟩
 
 /-- *The weight of Kuranishi's trick for a family.* The weight
-$`g(x, y, p) = \varphi(x, p) \psi(y) |\det D\kappa_p(y)| |\det M(x, y, p)|` is smooth with compact support, and
-$`M(x, y, p)` is invertible on its support, if {lean}`φ`, {lean}`ψ`, {lean}`κ` and {lean}`M` are
-smooth, {lean}`φ` and {lean}`ψ` have compact supports, and $`D\kappa_p(y)` and $`M(x, y, p)` are
-invertible for $`(x, p) \in \operatorname{supp}(\varphi)` and $`y \in \operatorname{supp}(\psi)`. -/
+$`g(x, y, p) = \varphi(x, p) \psi(y) |\det D\kappa_p(y)| |\det M(x, y, p)|` is smooth with compact
+support, and $`M(x, y, p)` is invertible on its support, if {lean}`φ`, {lean}`ψ`, {lean}`κ` and
+{lean}`M` are smooth, {lean}`φ` and {lean}`ψ` have compact supports, and $`D\kappa_p(y)` and
+$`M(x, y, p)` are invertible for $`(x, p) \in \operatorname{supp}(\varphi)` and
+$`y \in \operatorname{supp}(\psi)`. -/
 private theorem contDiff_hasCompactSupport_weight_family {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {κ : P → CoordinateSpace n → CoordinateSpace n}
     (hκ : ContDiff ℝ ∞ fun q : CoordinateSpace n × P ↦ κ q.2 q.1) {φ : CoordinateSpace n × P → ℝ}
@@ -902,24 +910,24 @@ omit [CompleteSpace V] [CompleteSpace W] in
 $`\mathbb{R}^n` depending on a parameter $`p` in a finite-dimensional real normed space {lean}`P`,
 smooth in $`(x, p)` jointly, with inverses $`(z, p) \mapsto \kappa_p^{-1} z` continuous. Let
 {lean}`C` be a compact set of parameters, {lean}`K` a compact set and {lean}`ψ` a smooth compactly
-supported cutoff. Suppose that for $`p \in C` the derivative $`D\kappa_p` is invertible on the support of
-{lean}`ψ`, and the averaged derivative $`\operatorname{hadamardFactor}(\kappa(p), y, x)` of
-$`\kappa_p` on the segment from $`y` to $`x` is invertible whenever $`\kappa_p x \in K` and $`y`
+supported cutoff. Suppose that for $`p \in C` the derivative $`D\kappa_p` is invertible on the
+support of {lean}`ψ`, and the averaged derivative $`\operatorname{hadamardFactor}(\kappa(p), y, x)`
+of $`\kappa_p` on the segment from $`y` to $`x` is invertible whenever $`\kappa_p x \in K` and $`y`
 lies in the support of {lean}`ψ`. Then there are a smooth family $`M(x, y, p)` of linear maps and a
 smooth weight $`g(x, y, p)` with compact support in $`(x, y, p)`, with $`M` invertible on the
 support of $`g`, such that for every $`p \in C` and *every* symbol $`a` vanishing at positions
 outside {lean}`K`, whenever $`v \circ \kappa_p = \psi \cdot u`,
 
-$`\operatorname{Op}(a) v (\kappa_p x) = \operatorname{Op}(b_p) u (x)` for the left symbol $`b_p` of the amplitude
-$`c_p(x, y, \xi) = g(x, y, p) \cdot a(\kappa_p x, M(x, y, p) \xi)`
+$`\operatorname{Op}(a) v (\kappa_p x) = \operatorname{Op}(b_p) u (x)` for the left symbol $`b_p` of
+the amplitude $`c_p(x, y, \xi) = g(x, y, p) \cdot a(\kappa_p x, M(x, y, p) \xi)`
 ({name}`TauCeti.Symbol.compAmplitudeFamily`).
 
-For $`p \in C`, on the diagonal $`g(x, x, p) = \psi(x)` and $`M(x, x, p) = (D\kappa_p(x)^*)^{-1}` (the latter
-on the support of {lean}`ψ`) wherever $`\kappa_p x \in K`, and near every point $`(x, x, \xi)` of
-the diagonal the amplitude $`c_p` is the Kuranishi amplitude
-{name}`TauCeti.kuranishiCoefficient` of κ p, ψ and a. Since the data are smooth in $`p`, the amplitudes $`c_p`
-have the parameter-uniform estimates and jointly continuous jets under which they can be integrated
-over a compact parameter space; the case of a single change of coordinates is
+For $`p \in C`, on the diagonal $`g(x, x, p) = \psi(x)` and $`M(x, x, p) = (D\kappa_p(x)^*)^{-1}`
+(the latter on the support of {lean}`ψ`) wherever $`\kappa_p x \in K`, and near every point
+$`(x, x, \xi)` of the diagonal the amplitude $`c_p` is the Kuranishi amplitude
+{name}`TauCeti.kuranishiCoefficient` of κ p, ψ and a. Since the data are smooth in $`p`, the
+amplitudes $`c_p` have the parameter-uniform estimates and jointly continuous jets under which they
+can be integrated over a compact parameter space; the case of a single change of coordinates is
 {forward}`TauCeti.exists_forall_quantizeSchwartzValue_comp_eq_compAmplitude`. -/
 theorem exists_forall_quantizeSchwartzValue_comp_eq_compAmplitudeFamily {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -992,11 +1000,12 @@ omit [CompleteSpace V] [CompleteSpace W] in
 classical symbol vanishing at positions outside {lean}`K`, and suppose that at the parameter
 {lean}`p` the data of the amplitudes $`g(x, y, p) \cdot a(\kappa(x, p), M(x, y, p) \xi)`
 ({name}`TauCeti.ClassicalSymbol.compAmplitudeFamily`) satisfy $`g(x, x, p) = \psi(x)` and
-$`M(x, x, p) = (D\kappa_p(x)^*)^{-1}` (the latter on the support of {lean}`ψ`) wherever $`\kappa(x, p) \in K`,
-as Kuranishi's trick provides
+$`M(x, x, p) = (D\kappa_p(x)^*)^{-1}` (the latter on the support of {lean}`ψ`) wherever
+$`\kappa(x, p) \in K`, as Kuranishi's trick provides
 ({name}`TauCeti.exists_forall_quantizeSchwartzValue_comp_eq_compAmplitudeFamily`). Then the leading
 term of the amplitude at {lean}`p` restricts on the diagonal to the pullback
-$`\psi(x) \sigma(a)(\kappa(x, p), (D\kappa_p(x)^*)^{-1} \xi)` of the principal symbol of {lean}`a` by the cotangent map. -/
+$`\psi(x) \sigma(a)(\kappa(x, p), (D\kappa_p(x)^*)^{-1} \xi)` of the principal symbol of {lean}`a`
+by the cotangent map. -/
 theorem ClassicalSymbol.coefficient_term_zero_compAmplitudeFamily_self {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] (a : ClassicalSymbol n V W m)
     {K : Set (CoordinateSpace n)} (haK : ∀ z ∉ K, ∀ η, a.toSymbol.coefficient (z, η) = 0)
@@ -1018,23 +1027,24 @@ theorem ClassicalSymbol.coefficient_term_zero_compAmplitudeFamily_self {P : Type
 
 omit [CompleteSpace V] [CompleteSpace W] in
 /-- *Kuranishi's trick.* Let {lean}`κ` be a smooth homeomorphism of $`\mathbb{R}^n`, {lean}`K` a
-compact set, and {lean}`ψ` a smooth compactly supported cutoff such that $`D\kappa` is invertible on the
-support of {lean}`ψ`. Suppose the averaged derivative $`\operatorname{hadamardFactor}(\kappa, y, x)`
-of {lean}`κ` on the segment from $`y` to $`x` is invertible whenever $`\kappa x \in K` and $`y` lies
-in the support of {lean}`ψ`. Then there are a smooth family $`M(x, y)` of linear maps and a smooth
-compactly supported weight $`g(x, y)`, with $`M(x, y)` invertible on the support of $`g`, such that
-for *every* symbol $`a` vanishing at positions outside {lean}`K`, whenever
-$`v \circ \kappa = \psi \cdot u`,
+compact set, and {lean}`ψ` a smooth compactly supported cutoff such that $`D\kappa` is invertible on
+the support of {lean}`ψ`. Suppose the averaged derivative
+$`\operatorname{hadamardFactor}(\kappa, y, x)` of {lean}`κ` on the segment from $`y` to $`x` is
+invertible whenever $`\kappa x \in K` and $`y` lies in the support of {lean}`ψ`. Then there are a
+smooth family $`M(x, y)` of linear maps and a smooth compactly supported weight $`g(x, y)`, with
+$`M(x, y)` invertible on the support of $`g`, such that for *every* symbol $`a` vanishing at
+positions outside {lean}`K`, whenever $`v \circ \kappa = \psi \cdot u`,
 
-$`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)` for the left symbol $`b` of the amplitude
-$`c(x, y, \xi) = g(x, y) \cdot a(\kappa x, M(x, y) \xi)` ({name}`TauCeti.Symbol.compAmplitude`),
+$`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)` for the left symbol $`b` of the
+amplitude $`c(x, y, \xi) = g(x, y) \cdot a(\kappa x, M(x, y) \xi)`
+({name}`TauCeti.Symbol.compAmplitude`),
 
-and on the diagonal $`g(x, x) = \psi(x)` and $`M(x, x) = (D\kappa(x)^*)^{-1}` (the latter on the support of
-{lean}`ψ`) wherever $`\kappa x \in K`. Near every point $`(x, x, \xi)` of the diagonal, the
-amplitude $`c` is the Kuranishi amplitude {name}`TauCeti.kuranishiCoefficient` of κ, ψ and a, which does not
-depend on the choice of $`M` and $`g`. The data $`M` and $`g` do not depend on $`a` or its order, so
-the transported operators of all the symbols vanishing outside {lean}`K` are left quantizations of
-amplitudes of the same form;
+and on the diagonal $`g(x, x) = \psi(x)` and $`M(x, x) = (D\kappa(x)^*)^{-1}` (the latter on the
+support of {lean}`ψ`) wherever $`\kappa x \in K`. Near every point $`(x, x, \xi)` of the diagonal,
+the amplitude $`c` is the Kuranishi amplitude {name}`TauCeti.kuranishiCoefficient` of κ, ψ and a,
+which does not depend on the choice of $`M` and $`g`. The data $`M` and $`g` do not depend on $`a`
+or its order, so the transported operators of all the symbols vanishing outside {lean}`K` are left
+quantizations of amplitudes of the same form;
 {forward}`TauCeti.Symbol.exists_amplitude_quantizeSchwartzValue_comp_eq` is the statement for a
 single symbol. -/
 theorem exists_forall_quantizeSchwartzValue_comp_eq_compAmplitude {K : Set (CoordinateSpace n)}
@@ -1072,26 +1082,28 @@ theorem exists_forall_quantizeSchwartzValue_comp_eq_compAmplitude {K : Set (Coor
 omit [CompleteSpace V] [CompleteSpace W] in
 /-- *Changes of coordinates for pseudodifferential operators.* Let {lean}`κ` be a smooth
 homeomorphism of $`\mathbb{R}^n`, {lean}`a` a symbol of order {lean}`m` vanishing at positions
-outside a compact set {lean}`K`, and {lean}`ψ` a smooth compactly supported cutoff such that $`D\kappa` is
-invertible on the support of {lean}`ψ`. Suppose the averaged derivative
+outside a compact set {lean}`K`, and {lean}`ψ` a smooth compactly supported cutoff such that
+$`D\kappa` is invertible on the support of {lean}`ψ`. Suppose the averaged derivative
 $`\operatorname{hadamardFactor}(\kappa, y, x)` of {lean}`κ` on the segment from $`y` to $`x` is
 invertible whenever $`\kappa x \in K` and $`y` lies in the support of {lean}`ψ`. Then there are a
 smooth family $`M(x, y)` of linear maps and a smooth compactly supported weight $`g(x, y)`, with
 $`M(x, y)` invertible on the support of $`g`, such that, whenever $`v \circ \kappa = \psi \cdot u`,
 
-$`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)` for the left symbol $`b` of the amplitude
-$`c(x, y, \xi) = g(x, y) \cdot a(\kappa x, M(x, y) \xi)` ({name}`TauCeti.Symbol.compAmplitude`),
+$`\operatorname{Op}(a) v (\kappa x) = \operatorname{Op}(b) u (x)` for the left symbol $`b` of the
+amplitude $`c(x, y, \xi) = g(x, y) \cdot a(\kappa x, M(x, y) \xi)`
+({name}`TauCeti.Symbol.compAmplitude`),
 
-and on the diagonal $`g(x, x) = \psi(x)` and $`M(x, x) = (D\kappa(x)^*)^{-1}` (the latter on the support of
-{lean}`ψ`) wherever $`\kappa x \in K`; so the restriction of $`c` to the diagonal is
-$`\psi(x) a(\kappa x, (D\kappa(x)^*)^{-1} \xi)`. Near every point of the diagonal, $`c` is the Kuranishi amplitude
-{lean}`TauCeti.kuranishiCoefficient κ ψ a.coefficient`. In particular the operator
-$`u \mapsto \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is the quantization of a
-symbol of order {lean}`m`. When {lean}`W` is complete, the full asymptotic expansion of $`b` is
-$`b \sim \sum_k \operatorname{leftTerm}(c, k)` ({name}`TauCeti.Amplitude.isAsymptoticSum_leftSymbol`), whose terms are
-computed from the Kuranishi amplitude alone
-({name (scope := "TauCeti.Analysis.Pseudodifferential.CoordinateChange.Expansion")}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq`); otherwise
-both quantizations are $`0`. -/
+and on the diagonal $`g(x, x) = \psi(x)` and $`M(x, x) = (D\kappa(x)^*)^{-1}` (the latter on the
+support of {lean}`ψ`) wherever $`\kappa x \in K`; so the restriction of $`c` to the diagonal is
+$`\psi(x) a(\kappa x, (D\kappa(x)^*)^{-1} \xi)`. Near every point of the diagonal, $`c` is the
+Kuranishi amplitude {lean}`TauCeti.kuranishiCoefficient κ ψ a.coefficient`. In particular the
+operator $`u \mapsto \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is the
+quantization of a symbol of order {lean}`m`. When {lean}`W` is complete, the full asymptotic
+expansion of $`b` is $`b \sim \sum_k \operatorname{leftTerm}(c, k)`
+({name}`TauCeti.Amplitude.isAsymptoticSum_leftSymbol`), whose terms are computed from the Kuranishi
+amplitude alone
+({name (scope := "TauCeti.Analysis.Pseudodifferential.CoordinateChange.Expansion")}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq`);
+otherwise both quantizations are $`0`. -/
 theorem Symbol.exists_amplitude_quantizeSchwartzValue_comp_eq (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ z ∉ K, ∀ η, a.coefficient (z, η) = 0)

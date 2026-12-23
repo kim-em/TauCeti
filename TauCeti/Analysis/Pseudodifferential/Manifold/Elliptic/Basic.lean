@@ -11,86 +11,98 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic classical pseudodifferential operators on a manifold
 
-Let `P` be a classical pseudodifferential operator of order `m` on a manifold `M` modelled on
-`ℝⁿ` (`TauCeti.classicalPseudodifferentialOperators`), with principal symbol `σ_m(P)` on the
-cotangent bundle (`TauCeti.classicalPrincipalSymbol`). The operator is **elliptic at** `x`
-(`TauCeti.IsClassicalEllipticAt`) when `σ_m(P)(x, ξ) ≠ 0` for every nonzero covector `ξ ∈ T*ₓM`,
-and **elliptic** (`TauCeti.IsClassicalElliptic`) when it is elliptic at every point.
+Let $`P` be a classical pseudodifferential operator of order $`m` on a manifold $`M` modelled on
+$`\mathbb{R}^n` ({name}`TauCeti.classicalPseudodifferentialOperators`), with principal symbol
+$`\sigma_m(P)` on the cotangent bundle ({name}`TauCeti.classicalPrincipalSymbol`). The operator is
+*elliptic at* $`x` ({forward}`TauCeti.IsClassicalEllipticAt`) when $`\sigma_m(P)(x, \xi) \ne 0` for
+every nonzero covector $`\xi \in T^*_x M`, and *elliptic* ({forward}`TauCeti.IsClassicalElliptic`)
+when it is elliptic at every point.
 
 Ellipticity only sees the principal symbol, so it is unchanged by adding an operator of order
-`m - 1` and by multiplying by a nonzero constant. It is an open condition
-(`TauCeti.IsClassicalEllipticAt.eventually`). In positive dimension an operator elliptic at some
-point has order `m` and not `m - 1`, while in dimension zero there are no nonzero covectors and
-every operator is elliptic.
+$`m - 1` and by multiplying by a nonzero constant. It is an open condition
+({forward}`TauCeti.IsClassicalEllipticAt.eventually`). In positive dimension an operator elliptic at
+some point has order $`m` and not $`m - 1`, while in dimension zero there are no nonzero covectors
+and every operator is elliptic.
 
-Ellipticity is read in charts. If `a` is the symbol of a chart compression
-`u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` and `φ ψ` does not vanish at `e x`, then `P` is elliptic at `x`
-exactly when the principal symbol of `a` is invertible at `e x` at every nonzero frequency
-(`TauCeti.isClassicalEllipticAt_iff_forall_isInvertible`). So on an open set `U` where `φ ψ ≠ 0`,
-which lies in the chart target since the cutoffs are supported there, the restriction of `a` to `U`
-is an elliptic classical symbol on `U` exactly when `P` is elliptic over `U`
-(`TauCeti.isElliptic_restrict_iff_forall_isClassicalEllipticAt`). On a compact subset of such a set,
-`a` is then elliptic at large frequencies with the inverse bound of order `-m`, and a symbol of
-order `-m` inverts `a` at large frequencies near that compact set
-(`TauCeti.exists_isEllipticOn_of_forall_isClassicalEllipticAt`,
-`TauCeti.exists_comp_eq_id_of_forall_isClassicalEllipticAt`). These are the local inverse symbols
-from which a parametrix of an elliptic operator is assembled chart by chart.
+Ellipticity is read in charts. If $`a` is the symbol of a chart compression
+$`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` and $`\varphi \psi` does not vanish
+at $`e(x)`, then $`P` is elliptic at $`x` exactly when the principal symbol of $`a` is invertible at
+$`e(x)` at every nonzero frequency
+({forward}`TauCeti.isClassicalEllipticAt_iff_forall_isInvertible`). So on an open set $`U` where
+$`\varphi \psi \ne 0`, which lies in the chart target since the cutoffs are supported there, the
+restriction of $`a` to $`U` is an elliptic classical symbol on $`U` exactly when $`P` is elliptic
+over $`U` ({forward}`TauCeti.isElliptic_restrict_iff_forall_isClassicalEllipticAt`). On a compact
+subset of such a set, $`a` is then elliptic at large frequencies with the inverse bound of order
+$`-m`, and a symbol of order $`-m` inverts $`a` at large frequencies near that compact set
+({forward}`TauCeti.exists_isEllipticOn_of_forall_isClassicalEllipticAt`,
+{forward}`TauCeti.exists_comp_eq_id_of_forall_isClassicalEllipticAt`). These are the local inverse
+symbols from which a parametrix of an elliptic operator is assembled chart by chart.
 
-The complexification of a real differential operator of order at most `m` is elliptic exactly
-where its geometric principal symbol has no nonzero zero covectors
-(`TauCeti.isClassicalEllipticAt_complexifyLinearMap_iff`,
-`TauCeti.isClassicalElliptic_complexifyLinearMap_iff`). For example the complexification of an
-operator of Laplace type with constant `c`, such as `-Δ`, has principal symbol `c ‖ξ‖²` and is
-elliptic of order `2` (`TauCeti.IsLaplaceType.isClassicalElliptic_complexifyLinearMap`), and so is
-the complexification of `1 - Δ`
-(`TauCeti.isClassicalElliptic_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`).
+The complexification of a real differential operator of order at most $`m` is elliptic exactly where
+its geometric principal symbol has no nonzero zero covectors
+({forward}`TauCeti.isClassicalEllipticAt_complexifyLinearMap_iff`,
+{forward}`TauCeti.isClassicalElliptic_complexifyLinearMap_iff`). For example the complexification of
+an operator of Laplace type with constant $`c`, such as $`-\Delta`, has principal symbol
+$`c \|\xi\|^2` and is elliptic of order $`2`
+({forward}`TauCeti.IsLaplaceType.isClassicalElliptic_complexifyLinearMap`), and so is the
+complexification of $`1 - \Delta`
+({forward}`TauCeti.isClassicalElliptic_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`).
 
 ## Main definitions
 
-* `TauCeti.IsClassicalEllipticAt m P x`: the principal symbol `σ_m(P)(x, ·)` vanishes at no
-  nonzero covector.
-* `TauCeti.IsClassicalElliptic m P`: `P` is elliptic at every point.
+* {forward}`TauCeti.IsClassicalEllipticAt` $`m` $`P` $`x`: the principal symbol
+  $`\sigma_m(P)(x, \cdot)` vanishes at no nonzero covector.
+* {forward}`TauCeti.IsClassicalElliptic` $`m` $`P`: $`P` is elliptic at every point.
 
 ## Main results
 
-* `TauCeti.isClassicalElliptic_of_mem_slitPlane`: an operator whose principal symbol lies in the
-  slit plane `ℂ \ (-∞, 0]` at nonzero covectors is elliptic.
-* `TauCeti.isClassicalEllipticAt_add_iff`, `TauCeti.isClassicalEllipticAt_smul_iff`: ellipticity
-  is unchanged by perturbations of order `m - 1` and by nonzero scalars.
-* `TauCeti.IsClassicalEllipticAt.mem`, `TauCeti.IsClassicalEllipticAt.notMem_sub_one`: in positive
-  dimension an operator elliptic at a point has order `m` and not `m - 1`.
-* `TauCeti.IsClassicalElliptic.mem_of_isProperlySupported`: in every dimension a properly supported
-  elliptic operator has order `m`.
-* `TauCeti.isClassicalEllipticAt_of_subsingleton`: in dimension zero every operator is elliptic.
-* `TauCeti.IsClassicalEllipticAt.eventually`, `TauCeti.isOpen_setOf_isClassicalEllipticAt`:
-  ellipticity is an open condition.
-* `TauCeti.isClassicalEllipticAt_iff_forall_isInvertible`: ellipticity read on the symbol of a chart
-  compression.
-* `TauCeti.isElliptic_restrict_iff_forall_isClassicalEllipticAt`: the chart symbol restricted to an
-  open set where the cutoffs do not vanish is elliptic exactly when `P` is elliptic there.
-* `TauCeti.IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`: the
-  inverse `σ_m(P)⁻¹` of the principal symbol of an elliptic operator is a smooth homogeneous
-  function of degree `-m` on the cotangent bundle.
-* `TauCeti.exists_isEllipticOn_of_forall_isClassicalEllipticAt`,
-  `TauCeti.exists_comp_eq_id_of_forall_isClassicalEllipticAt`: ellipticity of the chart symbol at
-  large frequencies over a compact set, and a local inverse symbol of order `-m`.
-* `TauCeti.isClassicalEllipticAt_complexifyLinearMap_iff`,
-  `TauCeti.isClassicalElliptic_complexifyLinearMap_iff`: complexified differential operators.
-* `TauCeti.IsLaplaceType.classicalPrincipalSymbol_complexifyLinearMap`,
-  `TauCeti.IsLaplaceType.isClassicalElliptic_complexifyLinearMap`: operators of Laplace type.
-* `TauCeti.complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators`,
-  `TauCeti.isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami`: the complexification
-  of `-Δ` is an elliptic classical pseudodifferential operator of order `2`.
+* {forward}`TauCeti.isClassicalElliptic_of_mem_slitPlane`: an operator whose principal symbol lies
+  in the slit plane $`\mathbb{C} \setminus (-\infty, 0]` at nonzero covectors is elliptic.
+* {forward}`TauCeti.isClassicalEllipticAt_add_iff`,
+  {forward}`TauCeti.isClassicalEllipticAt_smul_iff`: ellipticity is unchanged by perturbations of
+  order $`m - 1` and by nonzero scalars.
+* {forward}`TauCeti.IsClassicalEllipticAt.mem`,
+  {forward}`TauCeti.IsClassicalEllipticAt.notMem_sub_one`: in positive dimension an operator
+  elliptic at a point has order $`m` and not $`m - 1`.
+* {forward}`TauCeti.IsClassicalElliptic.mem_of_isProperlySupported`: in every dimension a properly
+  supported elliptic operator has order $`m`.
+* {forward}`TauCeti.isClassicalEllipticAt_of_subsingleton`: in dimension zero every operator is
+  elliptic.
+* {forward}`TauCeti.IsClassicalEllipticAt.eventually`,
+  {forward}`TauCeti.isOpen_setOf_isClassicalEllipticAt`: ellipticity is an open condition.
+* {forward}`TauCeti.isClassicalEllipticAt_iff_forall_isInvertible`: ellipticity read on the symbol
+  of a chart compression.
+* {forward}`TauCeti.isElliptic_restrict_iff_forall_isClassicalEllipticAt`: the chart symbol
+  restricted to an open set where the cutoffs do not vanish is elliptic exactly when $`P` is
+  elliptic there.
+* {forward}`TauCeti.IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`:
+  the inverse $`\sigma_m(P)^{-1}` of the principal symbol of an elliptic operator is a smooth
+  homogeneous function of degree $`-m` on the cotangent bundle.
+* {forward}`TauCeti.exists_isEllipticOn_of_forall_isClassicalEllipticAt`,
+  {forward}`TauCeti.exists_comp_eq_id_of_forall_isClassicalEllipticAt`: ellipticity of the chart
+  symbol at large frequencies over a compact set, and a local inverse symbol of order $`-m`.
+* {forward}`TauCeti.isClassicalEllipticAt_complexifyLinearMap_iff`,
+  {forward}`TauCeti.isClassicalElliptic_complexifyLinearMap_iff`: complexified differential
+  operators.
+* {forward}`TauCeti.IsLaplaceType.classicalPrincipalSymbol_complexifyLinearMap`,
+  {forward}`TauCeti.IsLaplaceType.isClassicalElliptic_complexifyLinearMap`: operators of Laplace
+  type.
+* {forward}`TauCeti.complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators`,
+  {forward}`TauCeti.isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami`: the
+  complexification of $`-\Delta` is an elliptic classical pseudodifferential operator of order $`2`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (classical
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (classical
   pseudodifferential operators on manifolds and their principal symbols).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4 and §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4 and §8.
 -/
 
 public section
@@ -110,16 +122,17 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 /-! ### Ellipticity at a point -/
 
 variable (m P) in
-/-- A classical pseudodifferential operator `P` of order `m` on `M` is **elliptic at** `x` if its
-principal symbol `σ_m(P)(x, ξ)` (`TauCeti.classicalPrincipalSymbol`) is nonzero at every nonzero
-covector `ξ ∈ T*ₓM`. -/
+/-- A classical pseudodifferential operator {lean}`P` of order {lean}`m` on {lean}`M` is *elliptic
+at* {lean}`x` if its principal symbol $`\sigma_m(P)(x, \xi)`
+({name}`TauCeti.classicalPrincipalSymbol`) is nonzero at every nonzero covector $`\xi \in T^*_x M`.
+-/
 def IsClassicalEllipticAt (x : M) : Prop :=
   ∀ ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ, ξ ≠ 0 →
     classicalPrincipalSymbol m P x ξ ≠ 0
 
 variable (m P) in
-/-- A classical pseudodifferential operator `P` of order `m` on `M` is **elliptic** if it is
-elliptic at every point (`TauCeti.IsClassicalEllipticAt`). -/
+/-- A classical pseudodifferential operator {lean}`P` of order {lean}`m` on {lean}`M` is *elliptic*
+if it is elliptic at every point ({name}`TauCeti.IsClassicalEllipticAt`). -/
 def IsClassicalElliptic : Prop :=
   ∀ x : M, IsClassicalEllipticAt m P x
 
@@ -131,21 +144,22 @@ theorem isClassicalEllipticAt_iff {x : M} :
 theorem isClassicalElliptic_iff : IsClassicalElliptic m P ↔ ∀ x : M, IsClassicalEllipticAt m P x :=
   Iff.rfl
 
-/-- An operator whose principal symbol takes values in the slit plane `ℂ \ (-∞, 0]` at nonzero
-covectors, for instance a real positive principal symbol, is elliptic. -/
+/-- An operator whose principal symbol takes values in the slit plane
+$`\mathbb{C} \setminus (-\infty, 0]` at nonzero covectors, for instance a real positive principal
+symbol, is elliptic. -/
 theorem isClassicalElliptic_of_mem_slitPlane
     (h : ∀ x ξ, ξ ≠ 0 → classicalPrincipalSymbol m P x ξ ∈ Complex.slitPlane) :
     IsClassicalElliptic m P :=
   isClassicalElliptic_iff.2 fun x ↦ isClassicalEllipticAt_iff.2 fun ξ hξ ↦
     Complex.slitPlane_ne_zero (h x ξ hξ)
 
-/-- **Ellipticity ignores lower order terms.** Adding an operator of order `m - 1` does not change
+/-- *Ellipticity ignores lower order terms.* Adding an operator of order $`m - 1` does not change
 ellipticity at a point. -/
 theorem isClassicalEllipticAt_add_iff (hQ : Q ∈ classicalPseudodifferentialOperators (m - 1))
     {x : M} : IsClassicalEllipticAt m (P + Q) x ↔ IsClassicalEllipticAt m P x :=
   forall₂_congr fun ξ _ ↦ by rw [classicalPrincipalSymbol_add_of_mem_sub_one hQ]
 
-/-- **Ellipticity ignores lower order terms.** Adding an operator of order `m - 1` does not change
+/-- *Ellipticity ignores lower order terms.* Adding an operator of order $`m - 1` does not change
 ellipticity. -/
 theorem isClassicalElliptic_add_iff (hQ : Q ∈ classicalPseudodifferentialOperators (m - 1)) :
     IsClassicalElliptic m (P + Q) ↔ IsClassicalElliptic m P :=
@@ -164,8 +178,8 @@ theorem isClassicalElliptic_smul_iff {c : ℂ} (hc : c ≠ 0) :
     IsClassicalElliptic m (c • P) ↔ IsClassicalElliptic m P :=
   forall_congr' fun _ ↦ isClassicalEllipticAt_smul_iff hc
 
-/-- Over a manifold of positive dimension, the principal symbol of an operator elliptic at `x` is
-nonzero at some covector at `x`, read in the preferred chart at `x`. -/
+/-- Over a manifold of positive dimension, the principal symbol of an operator elliptic at {lean}`x`
+is nonzero at some covector at {lean}`x`, read in the preferred chart at {lean}`x`. -/
 private theorem IsClassicalEllipticAt.exists_ne_zero [Nontrivial (CoordinateSpace n)] {x : M}
     (hPx : IsClassicalEllipticAt m P x) :
     ∃ ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ, classicalPrincipalSymbol m P x ξ ≠ 0 := by
@@ -175,8 +189,8 @@ private theorem IsClassicalEllipticAt.exists_ne_zero [Nontrivial (CoordinateSpac
   exact ⟨_, hPx _ ((innerSL_comp_mvfderiv_eq_zero_iff
     (IsManifold.maximalAtlas_subset_of_le (by simp) he) (mem_chart_source _ x)).not.2 hη)⟩
 
-/-- **Ellipticity forces the order.** Over a manifold of positive dimension, an operator elliptic
-at some point is a classical pseudodifferential operator of order `m`: otherwise its principal
+/-- *Ellipticity forces the order.* Over a manifold of positive dimension, an operator elliptic
+at some point is a classical pseudodifferential operator of order {lean}`m`: otherwise its principal
 symbol vanishes by convention. -/
 theorem IsClassicalEllipticAt.mem [Nontrivial (CoordinateSpace n)] {x : M}
     (hPx : IsClassicalEllipticAt m P x) : P ∈ classicalPseudodifferentialOperators m := by
@@ -184,8 +198,8 @@ theorem IsClassicalEllipticAt.mem [Nontrivial (CoordinateSpace n)] {x : M}
   obtain ⟨ξ, hξ⟩ := hPx.exists_ne_zero
   exact hξ (classicalPrincipalSymbol_of_notMem hP x ξ)
 
-/-- **Ellipticity forces the order of a properly supported operator.** A properly supported
-operator elliptic at every point is a classical pseudodifferential operator of order `m`. Proper
+/-- *Ellipticity forces the order of a properly supported operator.* A properly supported operator
+elliptic at every point is a classical pseudodifferential operator of order {lean}`m`. Proper
 support is only needed in dimension zero, where every operator is elliptic. -/
 theorem IsClassicalElliptic.mem_of_isProperlySupported (hPe : IsClassicalElliptic m P)
     (hPs : IsProperlySupported P) : P ∈ classicalPseudodifferentialOperators m := by
@@ -197,8 +211,9 @@ theorem IsClassicalElliptic.mem_of_isProperlySupported (hPe : IsClassicalEllipti
   · have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
     exact (hPe x).mem
 
-/-- **An elliptic operator has exact order `m`.** Over a manifold of positive dimension, an operator
-elliptic at some point is not of order `m - 1`, since its principal symbol would vanish. -/
+/-- *An elliptic operator has exact order {lean}`m`.* Over a manifold of positive dimension, an
+operator elliptic at some point is not of order $`m - 1`, since its principal symbol would vanish.
+-/
 theorem IsClassicalEllipticAt.notMem_sub_one [Nontrivial (CoordinateSpace n)] {x : M}
     (hPx : IsClassicalEllipticAt m P x) : P ∉ classicalPseudodifferentialOperators (m - 1) := by
   intro hP
@@ -220,10 +235,11 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
   {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {a : ClassicalSymbol n ℂ ℂ m}
 
-/-- **Ellipticity in a chart.** Let `a` be the symbol of the chart compression
-`u ↦ φ · (P ((ψ u) ∘ e)) ∘ e⁻¹` of a classical pseudodifferential operator `P` of order `m`. At a
-point `x` of the chart source where `φ ψ` does not vanish, `P` is elliptic exactly when the
-principal symbol of `a` is invertible at `e x` at every nonzero frequency. -/
+/-- *Ellipticity in a chart.* Let {lean}`a` be the symbol of the chart compression
+$`u \mapsto \varphi \cdot (P ((\psi u) \circ e)) \circ e^{-1}` of a classical pseudodifferential
+operator {lean}`P` of order {lean}`m`. At a point {lean}`x` of the chart source where
+$`\varphi \psi` does not vanish, {lean}`P` is elliptic exactly when the principal symbol of
+{lean}`a` is invertible at {lean}`e x` at every nonzero frequency. -/
 theorem isClassicalEllipticAt_iff_forall_isInvertible
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -243,10 +259,11 @@ theorem isClassicalEllipticAt_iff_forall_isInvertible
   have hηξ := innerSL_toDual_symm_comp_inverse_mvfderiv he₁ hx ξ
   exact hηξ ▸ h _ (toDual_symm_comp_inverse_mvfderiv_ne_zero he₁ hx hξ)
 
-/-- **The chart symbol of an elliptic operator.** Let `a` be the symbol of the chart compression of
-`P` by `φ`, `ψ` in a chart `e`, and let `U` be an open set on which `φ ψ` does not vanish (so `U`
-lies in the chart target). The restriction of `a` to `U` is an elliptic classical symbol on `U`
-exactly when `P` is elliptic at `e⁻¹ y` for every `y ∈ U`. -/
+/-- *The chart symbol of an elliptic operator.* Let {lean}`a` be the symbol of the chart compression
+of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e`, and let {lean}`U` be an open set on which
+$`\varphi \psi` does not vanish (so {lean}`U` lies in the chart target). The restriction of
+{lean}`a` to {lean}`U` is an elliptic classical symbol on {lean}`U` exactly when {lean}`P` is
+elliptic at $`e^{-1} y` for every $`y \in U`. -/
 theorem isElliptic_restrict_iff_forall_isClassicalEllipticAt
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -263,8 +280,8 @@ theorem isElliptic_restrict_iff_forall_isClassicalEllipticAt
 
 /-! ### Openness -/
 
-/-- **Ellipticity is an open condition.** A classical pseudodifferential operator elliptic at `x` is
-elliptic at every point near `x`. -/
+/-- *Ellipticity is an open condition.* A classical pseudodifferential operator elliptic at
+{lean}`x` is elliptic at every point near {lean}`x`. -/
 theorem IsClassicalEllipticAt.eventually {x : M} (hPx : IsClassicalEllipticAt m P x) :
     ∀ᶠ y in 𝓝 x, IsClassicalEllipticAt m P y := by
   -- In dimension zero every operator is elliptic; otherwise `P` has order `m`.
@@ -288,7 +305,7 @@ theorem IsClassicalEllipticAt.eventually {x : M} (hPx : IsClassicalEllipticAt m 
   exact (isClassicalEllipticAt_iff_forall_isInvertible hP ha hy (by simp [hy'.1])).2 hy'.2
 
 variable (m P) in
-/-- **Ellipticity is an open condition.** The points at which a classical pseudodifferential
+/-- *Ellipticity is an open condition.* The points at which a classical pseudodifferential
 operator is elliptic form an open set. -/
 theorem isOpen_setOf_isClassicalEllipticAt :
     IsOpen {x : M | IsClassicalEllipticAt m P x} :=
@@ -296,9 +313,9 @@ theorem isOpen_setOf_isClassicalEllipticAt :
 
 /-! ### The inverse principal symbol -/
 
-/-- **The inverse principal symbol of an elliptic operator.** If `P` is elliptic of order `m`, the
-inverse `σ_m(P)(x, ξ)⁻¹` of its principal symbol is a smooth positively homogeneous function of
-degree `-m` on the cotangent bundle. -/
+/-- *The inverse principal symbol of an elliptic operator.* If {lean}`P` is elliptic of order
+{lean}`m`, the inverse $`\sigma_m(P)(x, \xi)^{-1}` of its principal symbol is a smooth positively
+homogeneous function of degree $`-m` on the cotangent bundle. -/
 theorem IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangentSymbols
     (hP : IsClassicalElliptic m P) :
     (fun x ξ ↦ (classicalPrincipalSymbol m P x ξ)⁻¹) ∈ homogeneousCotangentSymbols n M (-m) :=
@@ -307,8 +324,8 @@ theorem IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangen
 
 /-! ### Local inverse symbols -/
 
-/-- The chart symbol of `P` is elliptic on an open set containing a set `K` at whose points `φ ψ`
-does not vanish and over which `P` is elliptic. -/
+/-- The chart symbol of {lean}`P` is elliptic on an open set containing a set {lean}`K` at whose
+points $`\varphi \psi` does not vanish and over which {lean}`P` is elliptic. -/
 private theorem exists_isElliptic_restrict_of_forall_isClassicalEllipticAt
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -325,11 +342,12 @@ private theorem exists_isElliptic_restrict_of_forall_isClassicalEllipticAt
     (isElliptic_restrict_iff_forall_isClassicalEllipticAt (U := U) hP ha fun _ hy ↦ hy.1).2
       fun _ hy ↦ hy.2⟩
 
-/-- **Ellipticity of a chart symbol over a compact set.** Let `a` be the symbol of the chart
-compression of `P` by `φ`, `ψ` in a chart `e`, and `K` a compact set at whose points `φ ψ` does not
-vanish (so `K` lies in the chart target) and over which `P` is elliptic. Then `a` is elliptic over
-`K` at all frequencies of norm at least some radius `R`: its value is invertible there, with
-`‖a(y, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. -/
+/-- *Ellipticity of a chart symbol over a compact set.* Let {lean}`a` be the symbol of the chart
+compression of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e`, and {lean}`K` a compact set
+at whose points $`\varphi \psi` does not vanish (so {lean}`K` lies in the chart target) and over
+which {lean}`P` is elliptic. Then {lean}`a` is elliptic over {lean}`K` at all frequencies of norm at
+least some radius $`R`: its value is invertible there, with
+$`\|a(y, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. -/
 theorem exists_isEllipticOn_of_forall_isClassicalEllipticAt
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -341,10 +359,11 @@ theorem exists_isEllipticOn_of_forall_isClassicalEllipticAt
   obtain ⟨U, hKU, hUa⟩ := exists_isElliptic_restrict_of_forall_isClassicalEllipticAt hP ha hKφψ hKP
   exact ClassicalSymbol.exists_isEllipticOn_of_isElliptic_restrict hUa hKU hK
 
-/-- **Local inverse symbols of an elliptic operator.** Let `a` be the symbol of the chart
-compression of `P` by `φ`, `ψ` in a chart `e`, and `K` a compact set at whose points `φ ψ` does not
-vanish (so `K` lies in the chart target) and over which `P` is elliptic. Then a symbol `b` of order
-`-m` inverts `a` on both sides at all large frequencies and all positions near `K`. -/
+/-- *Local inverse symbols of an elliptic operator.* Let {lean}`a` be the symbol of the chart
+compression of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e`, and {lean}`K` a compact set
+at whose points $`\varphi \psi` does not vanish (so {lean}`K` lies in the chart target) and over
+which {lean}`P` is elliptic. Then a symbol $`b` of order $`-m` inverts {lean}`a` on both sides at
+all large frequencies and all positions near {lean}`K`. -/
 theorem exists_comp_eq_id_of_forall_isClassicalEllipticAt
     (hP : P ∈ classicalPseudodifferentialOperators m)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, ℂ)) (y : CoordinateSpace n),
@@ -360,10 +379,10 @@ theorem exists_comp_eq_id_of_forall_isClassicalEllipticAt
 
 /-! ### Differential operators -/
 
-/-- **Elliptic differential operators.** The complexification of a differential operator `D` of
-order at most `m` on the real-valued smooth functions on `M` is elliptic of order `m` at `x` exactly
-when the geometric principal symbol of `D` (`TauCeti.smoothPrincipalSymbol`) vanishes at no nonzero
-covector at `x`. -/
+/-- *Elliptic differential operators.* The complexification of a differential operator {lean}`D` of
+order at most {lean}`m` on the real-valued smooth functions on {lean}`M` is elliptic of order
+{lean}`m` at {lean}`x` exactly when the geometric principal symbol of {lean}`D`
+({name}`TauCeti.smoothPrincipalSymbol`) vanishes at no nonzero covector at {lean}`x`. -/
 theorem isClassicalEllipticAt_complexifyLinearMap_iff {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
@@ -376,10 +395,10 @@ theorem isClassicalEllipticAt_complexifyLinearMap_iff {m : ℕ}
     rw [classicalPrincipalSymbol_complexifyLinearMap hD x hξ, mul_ne_zero_iff,
       and_iff_right (pow_ne_zero _ Complex.I_ne_zero), Complex.ofReal_ne_zero]
 
-/-- The complexification of a differential operator `D` of order at most `m` on the real-valued
-smooth functions on `M` is elliptic of order `m` exactly when the geometric principal symbol of `D`
-(`TauCeti.smoothPrincipalSymbol`) vanishes at no nonzero covector. For instance an operator with
-negative definite principal symbol is elliptic. -/
+/-- The complexification of a differential operator {lean}`D` of order at most {lean}`m` on the
+real-valued smooth functions on {lean}`M` is elliptic of order {lean}`m` exactly when the geometric
+principal symbol of {lean}`D` ({name}`TauCeti.smoothPrincipalSymbol`) vanishes at no nonzero
+covector. For instance an operator with negative definite principal symbol is elliptic. -/
 theorem isClassicalElliptic_complexifyLinearMap_iff {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
@@ -394,9 +413,9 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace
   {D : differentialOperators ℝ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ 2} {c : ℝ}
 
-/-- **The principal symbol of an operator of Laplace type.** The complexification of an operator
-of Laplace type with constant `c` has principal symbol `c ‖ξ‖²` of order `2`, the norm being the
-one the metric induces on `T*ₓM`. -/
+/-- *The principal symbol of an operator of Laplace type.* The complexification of an operator of
+Laplace type with constant {lean}`c` has principal symbol $`c \|\xi\|^2` of order $`2`, the norm
+being the one the metric induces on $`T^*_x M`. -/
 theorem IsLaplaceType.classicalPrincipalSymbol_complexifyLinearMap (hD : IsLaplaceType D c)
     (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     classicalPrincipalSymbol 2 (ContMDiffMap.complexifyLinearMap
@@ -410,8 +429,8 @@ theorem IsLaplaceType.classicalPrincipalSymbol_complexifyLinearMap (hD : IsLapla
   push_cast
   ring
 
-/-- **Operators of Laplace type are elliptic.** The complexification of an operator of Laplace
-type, such as `-Δ`, is an elliptic classical pseudodifferential operator of order `2`. -/
+/-- *Operators of Laplace type are elliptic.* The complexification of an operator of Laplace
+type, such as $`-\Delta`, is an elliptic classical pseudodifferential operator of order $`2`. -/
 theorem IsLaplaceType.isClassicalElliptic_complexifyLinearMap (hD : IsLaplaceType D c) :
     IsClassicalElliptic 2 (ContMDiffMap.complexifyLinearMap
       (D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)) :=
@@ -423,7 +442,7 @@ theorem IsLaplaceType.isClassicalElliptic_complexifyLinearMap (hD : IsLaplaceTyp
 variable [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ (CoordinateSpace n)
   (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
 
-/-- The complexification of `-Δ` is a classical pseudodifferential operator of order `2`. -/
+/-- The complexification of $`-\Delta` is a classical pseudodifferential operator of order $`2`. -/
 theorem complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators :
     ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) ∈
       classicalPseudodifferentialOperators (n := n) (M := M) 2 := by
@@ -431,7 +450,7 @@ theorem complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodiffere
     (neg_mem (smoothLaplaceBeltrami_mem_differentialOperators_two
       (I := 𝓘(ℝ, CoordinateSpace n)) (M := M)))
 
-/-- The complexification of `-Δ` is elliptic of order `2`. -/
+/-- The complexification of $`-\Delta` is elliptic of order $`2`. -/
 theorem isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami :
     IsClassicalElliptic 2
       (ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M)) := by
@@ -439,7 +458,7 @@ theorem isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami :
     (M := M)).isClassicalElliptic_complexifyLinearMap
 
 omit [T2Space M] in
-/-- The complexification of `1 - Δ` is `1` plus the complexification of `-Δ`. -/
+/-- The complexification of $`1 - \Delta` is $`1` plus the complexification of $`-\Delta`. -/
 private theorem complexifyLinearMap_id_sub_smoothLaplaceBeltrami_eq :
     ContMDiffMap.complexifyLinearMap
         (LinearMap.id - smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) =
@@ -447,8 +466,8 @@ private theorem complexifyLinearMap_id_sub_smoothLaplaceBeltrami_eq :
         ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) := by
   rw [sub_eq_add_neg, map_add, ContMDiffMap.complexifyLinearMap_id]
 
-/-- The complexification of `1 - Δ`, where `Δ = div grad`, is a classical pseudodifferential
-operator of order `2`. -/
+/-- The complexification of $`1 - \Delta`, where $`\Delta = \operatorname{div} \operatorname{grad}`,
+is a classical pseudodifferential operator of order $`2`. -/
 theorem complexifyLinearMap_id_sub_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators :
     ContMDiffMap.complexifyLinearMap
         (LinearMap.id - smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) ∈
@@ -458,7 +477,7 @@ theorem complexifyLinearMap_id_sub_smoothLaplaceBeltrami_mem_classicalPseudodiff
       id_mem_classicalPseudodifferentialOperators)
     complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators
 
-/-- **The complexification of `1 - Δ` is elliptic** of order `2`. -/
+/-- *The complexification of $`1 - \Delta` is elliptic* of order $`2`. -/
 theorem isClassicalElliptic_complexifyLinearMap_id_sub_smoothLaplaceBeltrami :
     IsClassicalElliptic 2 (ContMDiffMap.complexifyLinearMap
       (LinearMap.id - smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M)) := by
