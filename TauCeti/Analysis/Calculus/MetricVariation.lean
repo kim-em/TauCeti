@@ -9,6 +9,9 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Variation
 import TauCeti.Topology.EMetricSpace.VariationOnFromTo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric variation of a continuously differentiable curve
@@ -19,29 +22,29 @@ metric total variation equals the integral of the norm of its derivative.
 The metric derivative identity for absolutely continuous curves, together with identification
 of the derivative at interior points, gives the equality.
 
-On a `C¹` piece `[c, d]` of a set `s`, the cumulative variation `variationOnFromTo γ s a`, from a
-basepoint `a ∈ s`, of a curve of locally bounded variation on `s` is therefore its value at `c`
-plus the integral of the speed. It has the speed as derivative at every point `t` with `s ∈ 𝓝 t`
-at which the curve is `C¹`. On an interval
-`[c, d] ⊆ s` inside which the derivative vanishes nowhere, the cumulative variation is strictly
-increasing, for where it is flat the curve is constant.
+On a $`C^1` piece $`[c, d]` of a set $`s`, the cumulative variation
+$`\operatorname{variationOnFromTo}(\gamma, s, a)`, from a basepoint $`a \in s`, of a curve of
+locally bounded variation on $`s` is therefore its value at $`c` plus the integral of the speed. It
+has the speed as derivative at every point $`t` with $`s \in \mathcal{N} t` at which the curve is
+$`C^1`. On an interval $`[c, d] \subseteq s` inside which the derivative vanishes nowhere, the
+cumulative variation is strictly increasing, for where it is flat the curve is constant.
 
 ## Main results
 
-* `TauCeti.eVariationOn_eq_lintegral_enorm_derivWithin`: metric variation
+* {forward}`TauCeti.eVariationOn_eq_lintegral_enorm_derivWithin`: metric variation
   equals the integral of the derivative norm.
-* `LocallyBoundedVariationOn.variationOnFromTo_eq_add_integral`: on a `C¹` piece, cumulative
-  variation from a basepoint `a ∈ s` grows by the integral of the speed.
-* `LocallyBoundedVariationOn.hasDerivAt_variationOnFromTo`: at a point `t` with `s ∈ 𝓝 t` at
-  which the curve is `C¹`, cumulative variation from a basepoint `a ∈ s` has the speed as
-  derivative.
-* `LocallyBoundedVariationOn.strictMonoOn_variationOnFromTo_of_deriv_ne_zero`: on an interval
-  inside which the derivative vanishes nowhere, cumulative variation from a basepoint `a ∈ s` is
-  strictly increasing.
+* {forward}`LocallyBoundedVariationOn.variationOnFromTo_eq_add_integral`: on a $`C^1` piece,
+  cumulative variation from a basepoint $`a \in s` grows by the integral of the speed.
+* {forward}`LocallyBoundedVariationOn.hasDerivAt_variationOnFromTo`: at a point $`t` with
+  $`s \in \mathcal{N} t` at which the curve is $`C^1`, cumulative variation from a basepoint
+  $`a \in s` has the speed as derivative.
+* {forward}`LocallyBoundedVariationOn.strictMonoOn_variationOnFromTo_of_deriv_ne_zero`: on an
+  interval inside which the derivative vanishes nowhere, cumulative variation from a basepoint
+  $`a \in s` is strictly increasing.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 7, Section 2.
 -/
 
 public section
@@ -55,7 +58,7 @@ noncomputable section
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The metric total variation of a `C¹` curve in a real normed space equals the integral
+/-- The metric total variation of a $`C^1` curve in a real normed space equals the integral
 of the norm of its derivative. Completeness of the target is not needed. -/
 theorem eVariationOn_eq_lintegral_enorm_derivWithin {f : ℝ → F} {a b : ℝ}
     (hf : ContDiffOn ℝ 1 f (Icc a b)) :
@@ -83,8 +86,8 @@ section variationOnFromTo
 
 variable {γ : ℝ → F} {s : Set ℝ} {a c d : ℝ}
 
-/-- On a `C¹` piece `[c, d]` of `s`, the cumulative variation from a basepoint `a ∈ s` of a curve
-of locally bounded variation on `s` grows by the integral of the speed. -/
+/-- On a $`C^1` piece $`[c, d]` of {lean}`s`, the cumulative variation from a basepoint $`a \in s`
+of a curve of locally bounded variation on {lean}`s` grows by the integral of the speed. -/
 theorem _root_.LocallyBoundedVariationOn.variationOnFromTo_eq_add_integral
     (hγ : LocallyBoundedVariationOn γ s) (ha : a ∈ s) (hcd : Icc c d ⊆ s)
     (hC : ContDiffOn ℝ 1 γ (Icc c d)) {x : ℝ} (hx : x ∈ Icc c d) :
@@ -110,8 +113,8 @@ theorem _root_.LocallyBoundedVariationOn.variationOnFromTo_eq_add_integral
     intervalIntegral.integral_of_le hx.1, ← integral_Icc_eq_integral_Ioc,
     integral_norm_eq_lintegral_eNorm hint.aestronglyMeasurable]
 
-/-- Inside a `C¹` piece `[c, d]` of `s`, the cumulative variation from a basepoint `a ∈ s` of a
-curve of locally bounded variation on `s` has the speed as derivative. -/
+/-- Inside a $`C^1` piece $`[c, d]` of {lean}`s`, the cumulative variation from a basepoint
+$`a \in s` of a curve of locally bounded variation on {lean}`s` has the speed as derivative. -/
 private theorem hasDerivAt_variationOnFromTo_of_Icc
     (hγ : LocallyBoundedVariationOn γ s) (ha : a ∈ s) (hcd : Icc c d ⊆ s)
     (hC : ContDiffOn ℝ 1 γ (Icc c d)) {t : ℝ} (ht : t ∈ Ioo c d) :
@@ -130,9 +133,9 @@ private theorem hasDerivAt_variationOnFromTo_of_Icc
   exact hderiv.congr_of_eventuallyEq (eventually_of_mem hmem fun x hx ↦
     hγ.variationOnFromTo_eq_add_integral ha hcd hC hx)
 
-/-- At a point `t` with `s ∈ 𝓝 t` where the curve is `C¹`, the cumulative variation from a
-basepoint `a ∈ s` of a curve of locally bounded variation on `s` has the speed `‖deriv γ t‖` as
-derivative. -/
+/-- At a point {lean}`t` with {lean}`s ∈ 𝓝 t` where the curve is $`C^1`, the cumulative variation
+from a basepoint $`a \in s` of a curve of locally bounded variation on {lean}`s` has the speed
+{lean}`‖deriv γ t‖` as derivative. -/
 theorem _root_.LocallyBoundedVariationOn.hasDerivAt_variationOnFromTo
     (hγ : LocallyBoundedVariationOn γ s) (ha : a ∈ s) {t : ℝ} (hs : s ∈ 𝓝 t)
     (hC : ContDiffAt ℝ 1 γ t) :
@@ -144,9 +147,9 @@ theorem _root_.LocallyBoundedVariationOn.hasDerivAt_variationOnFromTo
     (hCu.mono (hsub.trans inter_subset_right))
     (by simpa only [interior_Icc] using mem_interior_iff_mem_nhds.2 hcdt)
 
-/-- On an interval `[c, d] ⊆ s` inside which the derivative vanishes nowhere, the cumulative
-variation from a basepoint `a ∈ s` of a curve of locally bounded variation on `s` is strictly
-increasing. -/
+/-- On an interval $`[c, d] \subseteq s` inside which the derivative vanishes nowhere, the
+cumulative variation from a basepoint $`a \in s` of a curve of locally bounded variation on
+{lean}`s` is strictly increasing. -/
 theorem _root_.LocallyBoundedVariationOn.strictMonoOn_variationOnFromTo_of_deriv_ne_zero
     (hγ : LocallyBoundedVariationOn γ s) (ha : a ∈ s) (hcd : Icc c d ⊆ s)
     (hne : ∀ t ∈ Ioo c d, deriv γ t ≠ 0) :

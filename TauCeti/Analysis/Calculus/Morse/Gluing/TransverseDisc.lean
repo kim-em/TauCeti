@@ -9,79 +9,83 @@ public import TauCeti.Analysis.Calculus.Morse.Gluing.Compactification
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import TauCeti.Analysis.Calculus.RadialRescaleGraph
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of transverse discs on the faces of the split hyperbolic box
 
-The gluing theorems for the split hyperbolic flow `φ t (x, y) = (e^{-t} x, e^t y)`
-(`TauCeti.splitQuadraticFlow`) on the box `‖x‖ ≤ ε, ‖y‖ ≤ ε`, such as
-`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image`, take as input a Lipschitz graph
-`y ↦ (g y, y)` in the entrance face `‖x‖ = ε` and a Lipschitz graph `x ↦ (x, k x)` in the exit
-face `‖y‖ = ε`. In Morse homology these graphs are the traces on the faces of the unstable
-manifold of the starting critical point and of the stable manifold of the final one. Those are
-known only as differentiable discs through the broken entrance point `(x₀, 0)` and exit point
-`(0, y₀)`, transverse there to the stable set `y = 0` and to the unstable set `x = 0`
-respectively, and they need not lie in the faces.
+The gluing theorems for the split hyperbolic flow $`\varphi t (x, y) = (e^{-t} x, e^t y)`
+({name}`TauCeti.splitQuadraticFlow`) on the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon`,
+such as {name}`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image`, take as input a
+Lipschitz graph $`y \mapsto (g y, y)` in the entrance face $`\|x\| = \varepsilon` and a Lipschitz
+graph $`x \mapsto (x, k x)` in the exit face $`\|y\| = \varepsilon`. In Morse homology these graphs
+are the traces on the faces of the unstable manifold of the starting critical point and of the
+stable manifold of the final one. Those are known only as differentiable discs through the broken
+entrance point $`(x_0, 0)` and exit point $`(0, y_0)`, transverse there to the stable set $`y = 0`
+and to the unstable set $`x = 0` respectively, and they need not lie in the faces.
 
-This file produces the graphs. Let `ψ : F → WithLp 2 (Eₛ × Eᵤ)` be strictly differentiable at
-`0`, with `ψ 0 = (x₀, 0)`, `‖x₀‖ = ε`, and with the derivative of its expanding component `y` an
-isomorphism. Flowing each point `ψ z` to its entry time `log (‖x‖ / ε)` moves it onto the entrance
-face, to the point `((ε / ‖x‖) • x, (‖x‖ / ε) • y)`. The expanding component of this point is
-again strictly differentiable at `0`, with the same derivative
-(`TauCeti.hasStrictFDerivAt_norm_div_smul`), although the faces are not smooth for a
-general norm. By the inverse function theorem, near the broken entrance point the entry points
-of the orbits through the disc form a Lipschitz graph `y ↦ (g y, y)` in the entrance face
-(`TauCeti.exists_lipschitzOnWith_rescale_graph_prod`, with a trivial parameter). The exit face is
-treated in the same way, using exit times.
+This file produces the graphs. Let $`\psi : F \to \operatorname{WithLp}(2, E_s \times E_u)` be
+strictly differentiable at $`0`, with $`\psi 0 = (x_0, 0)`, $`\|x_0\| = \varepsilon`, and with the
+derivative of its expanding component $`y` an isomorphism. Flowing each point $`\psi z` to its entry
+time $`\log (\|x\| / \varepsilon)` moves it onto the entrance face, to the point
+$`((\varepsilon / \|x\|) \cdot x, (\|x\| / \varepsilon) \cdot y)`. The expanding component of this
+point is again strictly differentiable at $`0`, with the same derivative
+({name}`TauCeti.hasStrictFDerivAt_norm_div_smul`), although the faces are not smooth for a general
+norm. By the inverse function theorem, near the broken entrance point the entry points of the orbits
+through the disc form a Lipschitz graph $`y \mapsto (g y, y)` in the entrance face
+({name}`TauCeti.exists_lipschitzOnWith_rescale_graph_prod`, with a trivial parameter). The exit face
+is treated in the same way, using exit times.
 
 Transversality to the stable set in the usual sense, that the tangent space of the disc and the
-stable set together span, means that the derivative of the expanding component of `ψ` is
+stable set together span, means that the derivative of the expanding component of $`\psi` is
 surjective. A complement of its kernel is then a disc on which it is an isomorphism; for the
 unstable manifold of a critical point whose index exceeds by one that of the critical point at the
 centre of the box, the kernel is the flow direction.
 
 Feeding both graphs to the local compactification
-`TauCeti.exists_homeomorph_closure_splitGluingPairs` shows that, near a broken orbit, the orbits
-running from a disc transverse to the stable set to a disc transverse to the unstable set form a
-half-open arc whose closure adds exactly the broken orbit.
+{name}`TauCeti.exists_homeomorph_closure_splitGluingPairs` shows that, near a broken orbit, the
+orbits running from a disc transverse to the stable set to a disc transverse to the unstable set
+form a half-open arc whose closure adds exactly the broken orbit.
 
-The same holds for families of discs. When the broken orbit is a once-broken trajectory whose
-middle critical point has index less by more than one than the first critical point, the
-trajectories from the first critical point to the middle one form a family of positive dimension,
-and the trace of the unstable manifold of the first critical point on the entrance face is a family
-of discs transverse to the stable set, parametrized by these trajectories; likewise on the exit
-face. A parameter `c` on the domain of `ψ`,
-with the derivative of `z ↦ (c z, y(ψ z))` invertible, cuts it into the slices `c = s`, and the
-entrance traces of all slices are the graphs `y ↦ (g (s, y), y)` of one map `g`, Lipschitz jointly
-in `s` and `y`. Through the local compactification of jointly Lipschitz families of graphs
-(`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_prod`), the orbits running from the
-first family of discs to the second, together with the broken ones, form a product of `[0, r₀]`
-with a ball of parameters. This is the local model of a collar along the once-broken
-trajectories of a compactified space of trajectories. The single-disc traces and gluing are the
-case of the trivial parameter in `Unit`.
+The same holds for families of discs. When the broken orbit is a once-broken trajectory whose middle
+critical point has index less by more than one than the first critical point, the trajectories from
+the first critical point to the middle one form a family of positive dimension, and the trace of the
+unstable manifold of the first critical point on the entrance face is a family of discs transverse
+to the stable set, parametrized by these trajectories; likewise on the exit face. A parameter $`c`
+on the domain of $`\psi`, with the derivative of $`z \mapsto (c z, y(\psi z))` invertible, cuts it
+into the slices $`c = s`, and the entrance traces of all slices are the graphs
+$`y \mapsto (g (s, y), y)` of one map $`g`, Lipschitz jointly in $`s` and $`y`. Through the local
+compactification of jointly Lipschitz families of graphs
+({name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_prod`), the orbits running from
+the first family of discs to the second, together with the broken ones, form a product of
+$`[0, r_0]` with a ball of parameters. This is the local model of a collar along the once-broken
+trajectories of a compactified space of trajectories. The single-disc traces and gluing are the case
+of the trivial parameter in {name}`Unit`.
 
 ## Main results
 
-* `TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod`: the entry points of the
+* {forward}`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod`: the entry points of the
   orbits through the slices of a family of discs transverse to the stable set form, near the broken
   entrance point, graphs over the expanding factor in the entrance face, of a map Lipschitz jointly
   in the parameter and the point, and every entry point of an orbit through a nearby point of the
   disc lies on the graph of its parameter.
-* `TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph`: for a single disc, the entry
+* {forward}`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph`: for a single disc, the entry
   points form a Lipschitz graph over the expanding factor in the entrance face.
-* `TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`: the same for exit points of
-  the orbits through a family of discs transverse to the unstable set, as graphs over the
+* {forward}`TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`: the same for exit points
+  of the orbits through a family of discs transverse to the unstable set, as graphs over the
   contracting factor in the exit face.
-* `TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`: the orbits
-  through the box from one family of transverse discs to the other, near the broken orbit, form a
-  product of `[0, r₀]` with a ball of parameters once the broken orbits are added, and these are
-  all such orbits.
-* `TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`: for single discs,
-  they form a closed interval once the broken orbit is added.
+* {forward}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`: the
+  orbits through the box from one family of transverse discs to the other, near the broken orbit,
+  form a product of $`[0, r_0]` with a ball of parameters once the broken orbits are added, and
+  these are all such orbits.
+* {forward}`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`: for single
+  discs, they form a closed interval once the broken orbit is added.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -97,16 +101,16 @@ variable {F Eₛ Eᵤ : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Compl
   [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ] [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
   {ε : ℝ} {ψ : F → WithLp 2 (Eₛ × Eᵤ)} {ψ' : F →L[ℝ] WithLp 2 (Eₛ × Eᵤ)} {U : Set F}
 
-/-- **Entrance traces of a family of transverse discs.** Let `ψ` be a disc through the point
-`(x₀, 0)` of the stable set on the entrance face `‖x‖ = ε`, strictly differentiable at `0`, and
-let `c` be a parameter on its domain, strictly differentiable at `0` with `c 0 = 0`, such that the
-derivative of `z ↦ (c z, y(ψ z))` is invertible: the slices `c = s` are discs transverse to the
-stable set. Near `(x₀, 0)`, the points where the orbits through the slice `c = s` enter the box
-form a graph `y ↦ (g (s, y), y)` in the entrance face, for one map `g` Lipschitz on a closed ball
-of `P × Eᵤ`, with `g 0 = x₀`: every point of the graph of `g (s, ·)` is the entry point of the
-orbit through `ψ z` for some `z` in a prescribed neighbourhood `U` of `0` with `c z = s`, and
-conversely, for `z` near `0`, the entry point of the orbit through `ψ z` lies on the graph of
-`g (c z, ·)`. -/
+/-- *Entrance traces of a family of transverse discs.* Let {lean}`ψ` be a disc through the point
+$`(x_0, 0)` of the stable set on the entrance face $`\|x\| = \varepsilon`, strictly differentiable
+at $`0`, and let {lean}`c` be a parameter on its domain, strictly differentiable at $`0` with
+{lean}`c 0 = 0`, such that the derivative of $`z \mapsto (c z, y(\psi z))` is invertible: the slices
+$`c = s` are discs transverse to the stable set. Near $`(x_0, 0)`, the points where the orbits
+through the slice $`c = s` enter the box form a graph $`y \mapsto (g (s, y), y)` in the entrance
+face, for one map $`g` Lipschitz on a closed ball of $`P \times E_u`, with $`g 0 = x_0`: every point
+of the graph of $`g (s, \cdot)` is the entry point of the orbit through $`\psi z` for some $`z` in a
+prescribed neighbourhood {lean}`U` of $`0` with $`c(z) = s`, and conversely, for $`z` near $`0`, the
+entry point of the orbit through $`\psi z` lies on the graph of $`g(c(z), \cdot)`. -/
 theorem exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {c : F → P} {c' : F →L[ℝ] P} {x₀ : Eₛ}
     (hψ : HasStrictFDerivAt ψ ψ' 0) (hc : HasStrictFDerivAt c c' 0)
@@ -136,16 +140,16 @@ theorem exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod {P : Type*} [Norm
     rw [splitQuadraticFlow_splitEntryTime hε hz₀]
     exact hz
 
-/-- **Exit traces of a family of transverse discs.** Let `ψ` be a disc through the point
-`(0, y₀)` of the unstable set on the exit face `‖y‖ = ε`, strictly differentiable at `0`, and let
-`c` be a parameter on its domain, strictly differentiable at `0` with `c 0 = 0`, such that the
-derivative of `z ↦ (c z, x(ψ z))` is invertible: the slices `c = s` are discs transverse to the
-unstable set. Near `(0, y₀)`, the points where the orbits through the slice `c = s` leave the box
-form a graph `x ↦ (x, k (s, x))` in the exit face, for one map `k` Lipschitz on a closed ball of
-`P × Eₛ`, with `k 0 = y₀`: every point of the graph of `k (s, ·)` is the exit point of the orbit
-through `ψ z` for some `z` in a prescribed neighbourhood `U` of `0` with `c z = s`, and
-conversely, for `z` near `0`, the exit point of the orbit through `ψ z` lies on the graph of
-`k (c z, ·)`. -/
+/-- *Exit traces of a family of transverse discs.* Let {lean}`ψ` be a disc through the point
+$`(0, y_0)` of the unstable set on the exit face $`\|y\| = \varepsilon`, strictly differentiable at
+$`0`, and let {lean}`c` be a parameter on its domain, strictly differentiable at $`0` with
+{lean}`c 0 = 0`, such that the derivative of $`z \mapsto (c z, x(\psi z))` is invertible: the slices
+$`c = s` are discs transverse to the unstable set. Near $`(0, y_0)`, the points where the orbits
+through the slice $`c = s` leave the box form a graph $`x \mapsto (x, k (s, x))` in the exit face,
+for one map $`k` Lipschitz on a closed ball of $`P \times E_s`, with $`k 0 = y_0`: every point of
+the graph of $`k (s, \cdot)` is the exit point of the orbit through $`\psi z` for some $`z` in a
+prescribed neighbourhood {lean}`U` of $`0` with $`c(z) = s`, and conversely, for $`z` near $`0`, the
+exit point of the orbit through $`\psi z` lies on the graph of $`k(c(z), \cdot)`. -/
 theorem exists_splitQuadraticFlow_splitExitTime_eq_graph_prod {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {c : F → P} {c' : F →L[ℝ] P} {y₀ : Eᵤ}
     (hψ : HasStrictFDerivAt ψ ψ' 0) (hc : HasStrictFDerivAt c c' 0)
@@ -175,16 +179,17 @@ theorem exists_splitQuadraticFlow_splitExitTime_eq_graph_prod {P : Type*} [Norme
     rw [splitQuadraticFlow_splitExitTime hε hz₀]
     exact hz
 
-/-- **Entrance trace of a transverse disc.** Let `ψ` be a disc through the point `(x₀, 0)` of the
-stable set on the entrance face `‖x‖ = ε`, strictly differentiable at `0` with the derivative of
-its expanding component invertible. Near `(x₀, 0)`, the points where the orbits through the disc
-enter the box form a Lipschitz graph `y ↦ (g y, y)` in the entrance face over a closed ball of
-the expanding factor, with `g 0 = x₀`: every point of the graph is the entry point of the orbit
-through `ψ z` for some `z` in a prescribed neighbourhood `U` of `0`, and conversely, for `z`
-near `0`, the entry point of the orbit through `ψ z` lies on the graph.
+/-- *Entrance trace of a transverse disc.* Let {lean}`ψ` be a disc through the point $`(x_0, 0)` of
+the stable set on the entrance face $`\|x\| = \varepsilon`, strictly differentiable at $`0` with the
+derivative of its expanding component invertible. Near $`(x_0, 0)`, the points where the orbits
+through the disc enter the box form a Lipschitz graph $`y \mapsto (g y, y)` in the entrance face
+over a closed ball of the expanding factor, with $`g 0 = x_0`: every point of the graph is the entry
+point of the orbit through $`\psi z` for some $`z` in a prescribed neighbourhood {lean}`U` of $`0`,
+and conversely, for $`z` near $`0`, the entry point of the orbit through $`\psi z` lies on the
+graph.
 
-This is the case of the trivial parameter in `Unit` of
-`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod`. -/
+This is the case of the trivial parameter in {name}`Unit` of
+{name}`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod`. -/
 theorem exists_splitQuadraticFlow_splitEntryTime_eq_graph {x₀ : Eₛ}
     (hψ : HasStrictFDerivAt ψ ψ' 0) (hψ' : (WithLp.sndL 2 ℝ Eₛ Eᵤ ∘L ψ').IsInvertible)
     (hψ₀ : ψ 0 = WithLp.toLp 2 (x₀, 0)) (hx₀ : ‖x₀‖ = ε) (hε : 0 < ε) (hU : U ∈ 𝓝 0) :
@@ -205,37 +210,39 @@ theorem exists_splitQuadraticFlow_splitEntryTime_eq_graph {x₀ : Eₛ}
   · obtain ⟨hgy, z, hzU, -, hz⟩ := hpts ((), y) (hmem y hy)
     exact ⟨hgy, z, hzU, hz⟩
 
-/-- **Gluing through families of transverse discs.** Let `ψ` be a disc through the broken entrance
-point `(x₀, 0)` with a parameter `c`, whose slices `c = s` are transverse to the stable set, and
-`χ` a disc through the broken exit point `(0, y₀)` with a parameter `d`, whose slices `d = t` are
-transverse to the unstable set, as in
-`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod` and
-`TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`. Suppose that the parameter spaces
-are proper and that, on `U` and `V`, the entry points of the orbits through `ψ` determine the
-parameter `c` and the exit points of the orbits through `χ` determine the parameter `d`. Then
-there are radii `r₀, ρ > 0` and maps `g`, `k` whose partial maps `g (s, ·)` and `k (t, ·)` are
-the entrance and exit traces of the slices `c = s` and `d = t`, such that, with `S` the closed
-ball of radius `ρ` in `P × Q`:
+/-- *Gluing through families of transverse discs.* Let {lean}`ψ` be a disc through the broken
+entrance point $`(x_0, 0)` with a parameter {lean}`c`, whose slices $`c = s` are transverse to the
+stable set, and {lean}`χ` a disc through the broken exit point $`(0, y_0)` with a parameter
+{lean}`d`, whose slices $`d = t` are transverse to the unstable set, as in
+{name}`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod` and
+{name}`TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`. Suppose that the parameter
+spaces are proper and that, on {lean}`U` and {lean}`V`, the entry points of the orbits through
+{lean}`ψ` determine the parameter {lean}`c` and the exit points of the orbits through {lean}`χ`
+determine the parameter {lean}`d`. Then there are radii $`r_0, \rho > 0` and maps $`g`, $`k` whose
+partial maps $`g (s, \cdot)` and $`k (t, \cdot)` are the entrance and exit traces of the slices
+$`c = s` and $`d = t`, such that, with $`S` the closed ball of radius $`\rho` in $`P \times Q`:
 
-* the closure of the union, over `(s, t) ∈ S`, of the entrance/exit pairs
-  `splitGluingPairs ε r₀ (g (s, ·)) (k (t, ·))` of unbroken orbits is homeomorphic to
-  `[0, r₀] × S`, with the gluing coordinate `‖y‖ / ε` of the entrance point as first inverse
-  coordinate, a positive gluing coordinate paired with `(s, t)` giving a pair of the member
-  `(s, t)`, and the broken pairs `((g (s, 0), 0), (0, k (t, 0)))` at gluing coordinate zero;
-* these broken pairs are the entry point of the orbit through a point of the slice `c = s` of `ψ`
-  on the stable set and the exit point of the orbit through a point of the slice `d = t` of `χ`
-  on the unstable set;
-* every pair of the member `(s, t)` consists of the entry point of the orbit through `ψ z` for
-  some `z ∈ U` with `c z = s` and the exit point of the orbit through `χ z'` for some `z' ∈ V`
-  with `d z' = t`;
-* conversely, for `z` and `z'` near `0`, the parameter `(c z, d z')` lies in `S`, and if the orbit
-  through `ψ z` enters the box off the stable set and leaves it at the exit point of the orbit
-  through `χ z'`, then this pair of entry and exit points is a pair of the member `(c z, d z')`.
+* the closure of the union, over $`(s, t) \in S`, of the entrance/exit pairs
+  $`\operatorname{splitGluingPairs}(\varepsilon, r_0, g(s, \cdot), k(t, \cdot))` of unbroken orbits
+  is homeomorphic to $`[0, r_0] \times S`, with the gluing coordinate $`\|y\| / \varepsilon` of the
+  entrance point as first inverse coordinate, a positive gluing coordinate paired with $`(s, t)`
+  giving a pair of the member $`(s, t)`, and the broken pairs $`((g(s, 0), 0), (0, k(t, 0)))` at
+  gluing coordinate zero;
+* these broken pairs are the entry point of the orbit through a point of the slice $`c = s` of
+  {lean}`ψ` on the stable set and the exit point of the orbit through a point of the slice $`d = t`
+  of {lean}`χ` on the unstable set;
+* every pair of the member $`(s, t)` consists of the entry point of the orbit through $`\psi z` for
+  some $`z \in U` with $`c(z) = s` and the exit point of the orbit through $`\chi z'` for some
+  $`z' \in V` with $`d(z') = t`;
+* conversely, for $`z` and $`z'` near $`0`, the parameter $`(c(z), d(z'))` lies in $`S`, and if the
+  orbit through $`\psi z` enters the box off the stable set and leaves it at the exit point of the
+  orbit through $`\chi z'`, then this pair of entry and exit points is a pair of the member
+  $`(c(z), d(z'))`.
 
 So, near a broken orbit, the orbits running from the first family of discs to the second form,
-once the broken orbits are added, a product of `[0, r₀]` with the parameter ball. This is the
+once the broken orbits are added, a product of $`[0, r_0]` with the parameter ball. This is the
 local model of a collar along the once-broken trajectories of a compactified space of trajectories,
-in which `s` and `t` parametrize the trajectories into and out of the middle critical point. -/
+in which $`s` and $`t` parametrize the trajectories into and out of the middle critical point. -/
 theorem exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt
     {G P Q : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [ProperSpace P]
@@ -336,26 +343,26 @@ theorem exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt
     refine ⟨hS, fun hne hpass ↦ mem_splitGluingPairs_splitQuadraticFlow_splitEntryTime hε hr₀₁
       hz₀ hne (by rwa [splitQuadraticFlow_splitEntryTime hε hz₀]) hzg hpass.symm hz'k⟩
 
-/-- **Gluing through transverse discs.** Let `ψ` be a disc through the broken entrance point
-`(x₀, 0)` transverse to the stable set, and `χ` a disc through the broken exit point `(0, y₀)`
-transverse to the unstable set, as in the trivial-parameter case of
-`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod` and
-`TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`. Then there are a radius `r₀ > 0`
-and graphs `g`, `k` in the entrance and exit faces such that:
+/-- *Gluing through transverse discs.* Let {lean}`ψ` be a disc through the broken entrance point
+$`(x_0, 0)` transverse to the stable set, and {lean}`χ` a disc through the broken exit point
+$`(0, y_0)` transverse to the unstable set, as in the trivial-parameter case of
+{name}`TauCeti.exists_splitQuadraticFlow_splitEntryTime_eq_graph_prod` and
+{name}`TauCeti.exists_splitQuadraticFlow_splitExitTime_eq_graph_prod`. Then there are a radius
+$`r_0 > 0` and graphs $`g`, $`k` in the entrance and exit faces such that:
 
-* the closure of the entrance/exit pairs `splitGluingPairs ε r₀ g k` of unbroken orbits is a
-  closed interval, with the gluing coordinate `‖y‖ / ε` of the entrance point as inverse
-  coordinate and the broken pair `((x₀, 0), (0, y₀))` at parameter zero, and this broken pair is
-  the only point the closure adds;
-* every such pair consists of the entry point of the orbit through `ψ z` for some `z ∈ U` and the
-  exit point of the orbit through `χ z'` for some `z' ∈ V`;
-* conversely, for `z` and `z'` near `0`, if the orbit through `ψ z` enters the box off the stable
-  set and leaves it at the exit point of the orbit through `χ z'`, then this pair of entry and
-  exit points is one of these pairs.
+* the closure of the entrance/exit pairs $`\operatorname{splitGluingPairs}(\varepsilon, r_0, g, k)`
+  of unbroken orbits is a closed interval, with the gluing coordinate $`\|y\| / \varepsilon` of the
+  entrance point as inverse coordinate and the broken pair $`((x_0, 0), (0, y_0))` at parameter
+  zero, and this broken pair is the only point the closure adds;
+* every such pair consists of the entry point of the orbit through $`\psi z` for some $`z \in U` and
+  the exit point of the orbit through $`\chi z'` for some $`z' \in V`;
+* conversely, for $`z` and $`z'` near $`0`, if the orbit through $`\psi z` enters the box off the
+  stable set and leaves it at the exit point of the orbit through $`\chi z'`, then this pair of
+  entry and exit points is one of these pairs.
 
 So, near the broken orbit, the orbits running from the first disc to the second form a half-open
 arc whose closure adds exactly the broken orbit. This is the case of trivial parameters in
-`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`. -/
+{name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`. -/
 theorem exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     {χ : G → WithLp 2 (Eₛ × Eᵤ)} {χ' : G →L[ℝ] WithLp 2 (Eₛ × Eᵤ)} {V : Set G}

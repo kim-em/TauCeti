@@ -10,73 +10,84 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Coordinates
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten Laplacian on Euclidean space and its frame formula
 
-A differential form on `ℝ^ι` (for a finite linearly ordered type `ι`) is written in the
-coordinates of the exterior basis `dx^s = dx^{i₁} ∧ ⋯ ∧ dx^{iₖ}`, `s = {i₁ < ⋯ < iₖ}`, as a
-function `φ : (ι → ℝ) → Finset ι → ℝ`. On these forms exterior multiplication by `dx^i` and
-contraction with the coordinate vector field `∂ᵢ` are the coordinate operators
-`εᵢ = (Pi.basisFun ℝ ι).exteriorCreation i` and `ιᵢ = (Pi.basisFun ℝ ι).exteriorContraction i`.
-The exterior derivative is `d = ∑ᵢ εᵢ ∂ᵢ`, and for the Euclidean metric its formal adjoint is
-`d^* = -∑ᵢ ιᵢ ∂ᵢ`: `ιᵢ` is the transpose of `εᵢ`
-(`Module.Basis.sum_exteriorCreation_apply_mul`) and `-∂ᵢ` is the formal adjoint of `∂ᵢ`.
+A differential form on $`\mathbb{R}^{\iota}` (for a finite linearly ordered type $`\iota`) is
+written in the coordinates of the exterior basis $`dx^s = dx^{i_1} \land \cdots \land dx^{i_k}`,
+`s = {i₁ < ⋯ < iₖ}`, as a function `φ : (ι → ℝ) → Finset ι → ℝ`. On these forms exterior
+multiplication by $`dx^i` and contraction with the coordinate vector field `∂ᵢ` are the coordinate
+operators `εᵢ = (Pi.basisFun ℝ ι).exteriorCreation i` and
+`ιᵢ = (Pi.basisFun ℝ ι).exteriorContraction i`. The exterior derivative is `d = ∑ᵢ εᵢ ∂ᵢ`, and for
+the Euclidean metric its formal adjoint is `d^* = -∑ᵢ ιᵢ ∂ᵢ`: $`\iota_i` is the transpose of
+$`\varepsilon_i` ({name}`Module.Basis.sum_exteriorCreation_apply_mul`) and `-∂ᵢ` is the formal
+adjoint of `∂ᵢ`.
 
-For a function `f` and a real parameter `t`, Witten's deformation `d_t = e^{-tf} d e^{tf}` of the
+For a function $`f` and a real parameter $`t`, Witten's deformation $`d_t = e^{-tf} d e^{tf}` of the
 exterior derivative is `d_t = d + t df ∧ = ∑ᵢ εᵢ (∂ᵢ + t ∂ᵢf)`
-(`TauCeti.euclideanWittenExtDeriv`), and its formal adjoint is
-`d_t^* = d^* + t ι_{∇f} = ∑ᵢ ιᵢ (-∂ᵢ + t ∂ᵢf)` (`TauCeti.euclideanWittenCodifferential`), since
-multiplication by `t ∂ᵢf` is symmetric: the pointwise pairings `⟨d_t φ, ψ⟩` and `⟨φ, d_t^* ψ⟩`
-differ by a divergence
-(`TauCeti.sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferential`). The
-**Witten Laplacian** is `Δ_t = d_t d_t^* + d_t^* d_t` (`TauCeti.euclideanWittenLaplacian`).
+({forward}`TauCeti.euclideanWittenExtDeriv`), and its formal adjoint is
+`d_t^* = d^* + t ι_{∇f} = ∑ᵢ ιᵢ (-∂ᵢ + t ∂ᵢf)` ({forward}`TauCeti.euclideanWittenCodifferential`),
+since multiplication by `t ∂ᵢf` is symmetric: the pointwise pairings
+$`\langle d_t \varphi, \psi\rangle` and `⟨φ, d_t^* ψ⟩` differ by a divergence
+({forward}`TauCeti.sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferential`). The
+*Witten Laplacian* is `Δ_t = d_t d_t^* + d_t^* d_t` ({forward}`TauCeti.euclideanWittenLaplacian`).
 
-The main result is Witten's formula for `Δ_t` in the orthonormal frame `∂ᵢ`
-(`TauCeti.euclideanWittenLaplacian_apply`): for a function `f` and a form `φ` that are `C²` at
-the point,
+The main result is Witten's formula for $`\Delta_t` in the orthonormal frame `∂ᵢ`
+({forward}`TauCeti.euclideanWittenLaplacian_apply`): for a function $`f` and a form $`\varphi` that
+are $`C^2` at the point,
 
 `Δ_t φ = Δ φ + t² |df|² φ + t ∑_{i,j} Hess f(∂ᵢ, ∂ⱼ) ⁅εᵢ, ιⱼ⁆ φ`,
 
 where `Δ = -∑ᵢ ∂ᵢ²` is the Hodge Laplacian, acting coefficientwise, and `⁅εᵢ, ιⱼ⁆ = εᵢ ιⱼ - ιⱼ εᵢ`.
-The zeroth-order term `t² |df|²` is a potential that, at each point where `df ≠ 0`, grows like
-`t²` as `t → ∞`, while at each point the Hessian term is an endomorphism of the finite-dimensional
-fiber `Finset ι → ℝ`, of size linear in `t`. Under suitable global hypotheses, for instance
-finitely many critical points, all nondegenerate, `|df|` bounded below outside a compact set and
-the Hessian of `f` bounded, this is the mechanism by which the low-lying spectrum of `Δ_t`
-concentrates near the critical points; no spectral statement is proved here. The proof expands
-`d_t d_t^*` and `d_t^* d_t` and uses the canonical anticommutation relation `εᵢ ιⱼ + ιⱼ εᵢ = δᵢⱼ`
-(`Module.Basis.exteriorCreation_mul_exteriorContraction_add_swap`), together with the symmetry of
-second derivatives of `C²` maps.
+The zeroth-order term `t² |df|²` is a potential that, at each point where $`df \ne 0`, grows like
+$`t^2` as $`t \to \infty`, while at each point the Hessian term is an endomorphism of the
+finite-dimensional fiber {forward_lean}`Finset ι → ℝ`, of size linear in $`t`. Under suitable global
+hypotheses, for instance finitely many critical points, all nondegenerate, `|df|` bounded below
+outside a compact set and the Hessian of $`f` bounded, this is the mechanism by which the low-lying
+spectrum of $`\Delta_t` concentrates near the critical points; no spectral statement is proved here.
+The proof expands `d_t d_t^*` and `d_t^* d_t` and uses the canonical anticommutation relation
+$`\varepsilon_i \iota_j + \iota_j \varepsilon_i = \delta_{ij}`
+({name}`Module.Basis.exteriorCreation_mul_exteriorContraction_add_swap`), together with the symmetry
+of second derivatives of $`C^2` maps.
 
 ## Main definitions
 
-* `TauCeti.euclideanWittenExtDeriv`: the deformed exterior derivative `d_t = d + t df ∧`.
-* `TauCeti.euclideanWittenCodifferential`: its formal adjoint `d_t^* = d^* + t ι_{∇f}`.
-* `TauCeti.euclideanWittenLaplacian`: the Witten Laplacian `d_t d_t^* + d_t^* d_t`.
+* {forward}`TauCeti.euclideanWittenExtDeriv`: the deformed exterior derivative
+  $`d_t = d + t df \land`.
+* {forward}`TauCeti.euclideanWittenCodifferential`: its formal adjoint `d_t^* = d^* + t ι_{∇f}`.
+* {forward}`TauCeti.euclideanWittenLaplacian`: the Witten Laplacian `d_t d_t^* + d_t^* d_t`.
 
 ## Main results
 
-* `TauCeti.euclideanWittenExtDeriv_apply_eq_exp_smul`: the conjugation formula
-  `d_t = e^{-tf} d e^{tf}`, and its coordinate form `TauCeti.exp_mul_euclideanWittenExtDeriv_apply`:
-  the `dx^s`-coefficient of `e^{tf} d_t φ` is `∑_{i ∈ s} ε(i, s) ∂ᵢ (e^{tf} φ)_{s ∖ {i}}`.
-* `TauCeti.euclideanWittenExtDeriv_euclideanWittenExtDeriv_apply`: `d_t d_t = 0` on `C²` forms.
-* `Filter.EventuallyEq.euclideanWittenLaplacian`: the Witten Laplacian is a local operator.
-* `TauCeti.euclideanWittenLaplacian_comp_add_right`, `TauCeti.euclideanWittenLaplacian_const_add`:
-  it commutes with translations and does not see constants added to `f`.
-* `TauCeti.sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferential`: the
-  Lagrange identity exhibiting `d_t^*` as the formal adjoint of `d_t`.
-* `TauCeti.euclideanWittenLaplacian_apply`: Witten's frame formula for the Witten Laplacian.
-* `TauCeti.sum_euclideanWittenLaplacian_apply_mul`: the frame formula paired pointwise with the
-  form itself.
-* `TauCeti.continuousAt_euclideanWittenLaplacian` and `TauCeti.continuous_euclideanWittenLaplacian`:
-  the Witten Laplacian of a `C²` form is continuous.
+* {forward}`TauCeti.euclideanWittenExtDeriv_apply_eq_exp_smul`: the conjugation formula
+  $`d_t = e^{-tf} d e^{tf}`, and its coordinate form
+  {forward}`TauCeti.exp_mul_euclideanWittenExtDeriv_apply`: the $`dx^s`-coefficient of
+  $`e^{tf} d_t \varphi` is `∑_{i ∈ s} ε(i, s) ∂ᵢ (e^{tf} φ)_{s ∖ {i}}`.
+* {forward}`TauCeti.euclideanWittenExtDeriv_euclideanWittenExtDeriv_apply`: $`d_t d_t = 0` on $`C^2`
+  forms.
+* {forward}`Filter.EventuallyEq.euclideanWittenLaplacian`: the Witten Laplacian is a local operator.
+* {forward}`TauCeti.euclideanWittenLaplacian_comp_add_right`,
+  {forward}`TauCeti.euclideanWittenLaplacian_const_add`: it commutes with translations and does not
+  see constants added to $`f`.
+* {forward}`TauCeti.sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferential`: the
+  Lagrange identity exhibiting `d_t^*` as the formal adjoint of $`d_t`.
+* {forward}`TauCeti.euclideanWittenLaplacian_apply`: Witten's frame formula for the Witten
+  Laplacian.
+* {forward}`TauCeti.sum_euclideanWittenLaplacian_apply_mul`: the frame formula paired pointwise with
+  the form itself.
+* {forward}`TauCeti.continuousAt_euclideanWittenLaplacian` and
+  {forward}`TauCeti.continuous_euclideanWittenLaplacian`: the Witten Laplacian of a $`C^2` form is
+  continuous.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340, §2.
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340, §2.
 -/
 
 public section
@@ -87,23 +98,24 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **The Witten differential** `d_t = d + t df ∧` on differential forms on `ℝ^ι`, written in the
-coordinates of the exterior basis: `d_t φ = ∑ᵢ εᵢ (∂ᵢ φ + t ∂ᵢ f · φ)`, with `εᵢ` exterior
-multiplication by `dx^i`. -/
+/-- *The Witten differential* $`d_t = d + t df \land` on differential forms on
+$`\mathbb{R}^{\iota}`, written in the coordinates of the exterior basis:
+`d_t φ = ∑ᵢ εᵢ (∂ᵢ φ + t ∂ᵢ f · φ)`, with $`\varepsilon_i` exterior multiplication by $`dx^i`. -/
 def euclideanWittenExtDeriv (f : (ι → ℝ) → ℝ) (t : ℝ) (φ : (ι → ℝ) → Finset ι → ℝ) :
     (ι → ℝ) → Finset ι → ℝ :=
   fun x ↦ ∑ i, (Pi.basisFun ℝ ι).exteriorCreation i
     (fderiv ℝ φ x (Pi.single i 1) + (t * fderiv ℝ f x (Pi.single i 1)) • φ x)
 
-/-- **The Witten codifferential** `d_t^* = d^* + t ι_{∇f}`, the formal adjoint of the Witten
+/-- *The Witten codifferential* `d_t^* = d^* + t ι_{∇f}`, the formal adjoint of the Witten
 differential for the Euclidean metric, written in the coordinates of the exterior basis:
-`d_t^* φ = ∑ᵢ ιᵢ (-∂ᵢ φ + t ∂ᵢ f · φ)`, with `ιᵢ` contraction with `∂ᵢ`. -/
+`d_t^* φ = ∑ᵢ ιᵢ (-∂ᵢ φ + t ∂ᵢ f · φ)`, with $`\iota_i` contraction with `∂ᵢ`. -/
 def euclideanWittenCodifferential (f : (ι → ℝ) → ℝ) (t : ℝ) (φ : (ι → ℝ) → Finset ι → ℝ) :
     (ι → ℝ) → Finset ι → ℝ :=
   fun x ↦ ∑ i, (Pi.basisFun ℝ ι).exteriorContraction i
     (-fderiv ℝ φ x (Pi.single i 1) + (t * fderiv ℝ f x (Pi.single i 1)) • φ x)
 
-/-- **The Witten Laplacian** `Δ_t = d_t d_t^* + d_t^* d_t` on differential forms on `ℝ^ι`. -/
+/-- *The Witten Laplacian* `Δ_t = d_t d_t^* + d_t^* d_t` on differential forms on
+$`\mathbb{R}^{\iota}`. -/
 def euclideanWittenLaplacian (f : (ι → ℝ) → ℝ) (t : ℝ) (φ : (ι → ℝ) → Finset ι → ℝ) :
     (ι → ℝ) → Finset ι → ℝ :=
   euclideanWittenExtDeriv f t (euclideanWittenCodifferential f t φ) +
@@ -127,14 +139,14 @@ theorem euclideanWittenLaplacian_def (f : (ι → ℝ) → ℝ) (t : ℝ) (φ : 
         euclideanWittenCodifferential f t (euclideanWittenExtDeriv f t φ) :=
   (rfl)
 
-/-- At `t = 0` the Witten differential is the exterior derivative `d = ∑ᵢ εᵢ ∂ᵢ`. -/
+/-- At $`t = 0` the Witten differential is the exterior derivative `d = ∑ᵢ εᵢ ∂ᵢ`. -/
 theorem euclideanWittenExtDeriv_zero_apply (f : (ι → ℝ) → ℝ) (φ : (ι → ℝ) → Finset ι → ℝ)
     (x : ι → ℝ) :
     euclideanWittenExtDeriv f 0 φ x =
       ∑ i, (Pi.basisFun ℝ ι).exteriorCreation i (fderiv ℝ φ x (Pi.single i 1)) := by
   simp only [euclideanWittenExtDeriv_apply, zero_mul, zero_smul, add_zero]
 
-/-- At `t = 0` the Witten codifferential is the Euclidean codifferential `d^* = -∑ᵢ ιᵢ ∂ᵢ`. -/
+/-- At $`t = 0` the Witten codifferential is the Euclidean codifferential `d^* = -∑ᵢ ιᵢ ∂ᵢ`. -/
 theorem euclideanWittenCodifferential_zero_apply (f : (ι → ℝ) → ℝ) (φ : (ι → ℝ) → Finset ι → ℝ)
     (x : ι → ℝ) :
     euclideanWittenCodifferential f 0 φ x =
@@ -201,22 +213,24 @@ section Locality
 
 open Topology
 
-/-- The Witten differential near `x` depends only on `f` and `φ` near `x`. -/
+/-- The Witten differential near {lean}`x` depends only on {lean}`f` and {lean}`φ` near {lean}`x`.
+-/
 theorem _root_.Filter.EventuallyEq.euclideanWittenExtDeriv {f g : (ι → ℝ) → ℝ}
     {φ ψ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : f =ᶠ[𝓝 x] g) (hφ : φ =ᶠ[𝓝 x] ψ) (t : ℝ) :
     euclideanWittenExtDeriv f t φ =ᶠ[𝓝 x] euclideanWittenExtDeriv g t ψ := by
   filter_upwards [hf.eventuallyEq_nhds, hφ.eventuallyEq_nhds, hφ] with y hfy hφy hy
   simp only [euclideanWittenExtDeriv_apply, hfy.fderiv_eq, hφy.fderiv_eq, hy]
 
-/-- The Witten codifferential near `x` depends only on `f` and `φ` near `x`. -/
+/-- The Witten codifferential near {lean}`x` depends only on {lean}`f` and {lean}`φ` near {lean}`x`.
+-/
 theorem _root_.Filter.EventuallyEq.euclideanWittenCodifferential {f g : (ι → ℝ) → ℝ}
     {φ ψ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : f =ᶠ[𝓝 x] g) (hφ : φ =ᶠ[𝓝 x] ψ) (t : ℝ) :
     euclideanWittenCodifferential f t φ =ᶠ[𝓝 x] euclideanWittenCodifferential g t ψ := by
   filter_upwards [hf.eventuallyEq_nhds, hφ.eventuallyEq_nhds, hφ] with y hfy hφy hy
   simp only [euclideanWittenCodifferential_apply, hfy.fderiv_eq, hφy.fderiv_eq, hy]
 
-/-- **The Witten Laplacian is a local operator.** Near `x` it depends only on `f` and `φ` near
-`x`. -/
+/-- *The Witten Laplacian is a local operator.* Near {lean}`x` it depends only on {lean}`f` and
+{lean}`φ` near {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.euclideanWittenLaplacian {f g : (ι → ℝ) → ℝ}
     {φ ψ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : f =ᶠ[𝓝 x] g) (hφ : φ =ᶠ[𝓝 x] ψ) (t : ℝ) :
     euclideanWittenLaplacian f t φ =ᶠ[𝓝 x] euclideanWittenLaplacian g t ψ := by
@@ -240,8 +254,8 @@ theorem euclideanWittenCodifferential_comp_add_right (f : (ι → ℝ) → ℝ) 
   funext x
   simp only [euclideanWittenCodifferential_apply, fderiv_comp_add_right]
 
-/-- The Witten Laplacian commutes with translations: translating both `f` and `φ` by `p`
-translates `Δ_t φ` by `p`. -/
+/-- The Witten Laplacian commutes with translations: translating both {lean}`f` and {lean}`φ` by
+{lean}`p` translates $`\Delta_t \varphi` by {lean}`p`. -/
 theorem euclideanWittenLaplacian_comp_add_right (f : (ι → ℝ) → ℝ) (t : ℝ)
     (φ : (ι → ℝ) → Finset ι → ℝ) (p : ι → ℝ) :
     euclideanWittenLaplacian (fun x ↦ f (x + p)) t (fun x ↦ φ (x + p)) =
@@ -250,21 +264,21 @@ theorem euclideanWittenLaplacian_comp_add_right (f : (ι → ℝ) → ℝ) (t : 
   simp only [euclideanWittenLaplacian_def, Pi.add_apply, euclideanWittenExtDeriv_comp_add_right,
     euclideanWittenCodifferential_comp_add_right]
 
-/-- Adding a constant to `f` does not change the Witten differential. -/
+/-- Adding a constant to {lean}`f` does not change the Witten differential. -/
 @[simp]
 theorem euclideanWittenExtDeriv_const_add (b : ℝ) (f : (ι → ℝ) → ℝ) (t : ℝ) :
     euclideanWittenExtDeriv (fun x ↦ b + f x) t = euclideanWittenExtDeriv f t := by
   funext φ x
   simp only [euclideanWittenExtDeriv_apply, fderiv_const_add]
 
-/-- Adding a constant to `f` does not change the Witten codifferential. -/
+/-- Adding a constant to {lean}`f` does not change the Witten codifferential. -/
 @[simp]
 theorem euclideanWittenCodifferential_const_add (b : ℝ) (f : (ι → ℝ) → ℝ) (t : ℝ) :
     euclideanWittenCodifferential (fun x ↦ b + f x) t = euclideanWittenCodifferential f t := by
   funext φ x
   simp only [euclideanWittenCodifferential_apply, fderiv_const_add]
 
-/-- Adding a constant to `f` does not change the Witten Laplacian. -/
+/-- Adding a constant to {lean}`f` does not change the Witten Laplacian. -/
 @[simp]
 theorem euclideanWittenLaplacian_const_add (b : ℝ) (f : (ι → ℝ) → ℝ) (t : ℝ) :
     euclideanWittenLaplacian (fun x ↦ b + f x) t = euclideanWittenLaplacian f t := by
@@ -274,8 +288,9 @@ theorem euclideanWittenLaplacian_const_add (b : ℝ) (f : (ι → ℝ) → ℝ) 
 
 end Locality
 
-/-- **The Witten differential is the conjugate `d_t = e^{-tf} d e^{tf}` of the exterior
-derivative.** For `f` and `φ` differentiable at `x`, `d_t φ = e^{-tf} d (e^{tf} φ)` at `x`. -/
+/-- *The Witten differential is the conjugate $`d_t = e^{-tf} d e^{tf}` of the exterior derivative.*
+For {lean}`f` and {lean}`φ` differentiable at {lean}`x`, $`d_t \varphi = e^{-tf} d (e^{tf} \varphi)`
+at {lean}`x`. -/
 theorem euclideanWittenExtDeriv_apply_eq_exp_smul {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : DifferentiableAt ℝ f x) (hφ : DifferentiableAt ℝ φ x) (t : ℝ) :
     euclideanWittenExtDeriv f t φ x =
@@ -289,9 +304,9 @@ theorem euclideanWittenExtDeriv_apply_eq_exp_smul {f : (ι → ℝ) → ℝ} {φ
     ContinuousLinearMap.smulRight_apply, smul_add, smul_smul, smul_eq_mul, ← mul_assoc,
     ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul, one_smul]
 
-/-- The weighted Witten differential is exact: `e^{tf} d_t φ = d (e^{tf} φ)`, so the
-`dx^s`-coefficient of `e^{tf} d_t φ` is the signed sum over `i ∈ s` of the partial derivatives
-`∂ᵢ` of the `dx^{s ∖ {i}}`-coefficients of `e^{tf} φ`. -/
+/-- The weighted Witten differential is exact: $`e^{tf} d_t \varphi = d (e^{tf} \varphi)`, so the
+$`dx^s`-coefficient of $`e^{tf} d_t \varphi` is the signed sum over $`i \in s` of the partial
+derivatives `∂ᵢ` of the `dx^{s ∖ {i}}`-coefficients of $`e^{tf} \varphi`. -/
 theorem exp_mul_euclideanWittenExtDeriv_apply {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : DifferentiableAt ℝ f x) (hφ : DifferentiableAt ℝ φ x) (t : ℝ)
     (s : Finset ι) :
@@ -311,9 +326,10 @@ theorem exp_mul_euclideanWittenExtDeriv_apply {f : (ι → ℝ) → ℝ} {φ : (
   simp only [Module.Basis.exteriorCreation_apply, hi, ↓reduceIte, Units.smul_def, zsmul_eq_mul, h,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply]
 
-/-- **The Lagrange identity: `d_t^*` is the formal adjoint of `d_t`.** For forms `φ`, `ψ`
-differentiable at `x`, the pointwise pairings `⟨d_t φ, ψ⟩` and `⟨φ, d_t^* ψ⟩` differ by the
-divergence `∑ᵢ ∂ᵢ ⟨φ, ιᵢ ψ⟩`, whose integral vanishes for compactly supported forms. -/
+/-- *The Lagrange identity: `d_t^*` is the formal adjoint of $`d_t`.* For forms {lean}`φ`, {lean}`ψ`
+differentiable at {lean}`x`, the pointwise pairings $`\langle d_t \varphi, \psi\rangle` and
+`⟨φ, d_t^* ψ⟩` differ by the divergence `∑ᵢ ∂ᵢ ⟨φ, ιᵢ ψ⟩`, whose integral vanishes for compactly
+supported forms. -/
 theorem sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferential
     (f : (ι → ℝ) → ℝ) (t : ℝ) {φ ψ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ}
     (hφ : DifferentiableAt ℝ φ x) (hψ : DifferentiableAt ℝ ψ x) :
@@ -364,7 +380,7 @@ theorem sum_euclideanWittenExtDeriv_mul_sub_sum_mul_euclideanWittenCodifferentia
 section FrameFormula
 
 /-- The derivative of a sum `∑ᵢ Lᵢ (c ∂ᵢ φ + t ∂ᵢ f · φ)` of summands of a Witten operator, for
-fixed linear maps `Lᵢ` of the coefficient space. -/
+fixed linear maps $`L_i` of the coefficient space. -/
 private theorem fderiv_sum_wittenSummand_apply {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x) (t c : ℝ)
     (L : ι → Module.End ℝ (Finset ι → ℝ)) (w : ι → ℝ) :
@@ -377,8 +393,8 @@ private theorem fderiv_sum_wittenSummand_apply {f : (ι → ℝ) → ℝ} {φ : 
     fderiv_sum_comp_smul_fderiv_add_mul_fderiv_smul_apply
       (fun i ↦ LinearMap.toContinuousLinearMap (L i)) (fun i ↦ Pi.single i 1) hf hφ t c w
 
-/-- **The Witten differential squares to zero**: `d_t d_t φ = 0` at `x` for `f` and `φ` that are
-`C²` at `x`. -/
+/-- *The Witten differential squares to zero*: $`d_t d_t \varphi = 0` at {lean}`x` for {lean}`f` and
+{lean}`φ` that are $`C^2` at {lean}`x`. -/
 theorem euclideanWittenExtDeriv_euclideanWittenExtDeriv_apply {f : (ι → ℝ) → ℝ}
     {φ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x)
     (t : ℝ) : euclideanWittenExtDeriv f t (euclideanWittenExtDeriv f t φ) x = 0 := by
@@ -405,12 +421,12 @@ theorem euclideanWittenExtDeriv_euclideanWittenExtDeriv_apply {f : (ι → ℝ) 
   simp only [ε, X, D, S, g, H, map_add, map_smul]
   module
 
-/-- **Witten's frame formula.** For a function `f` and a form `φ` on `ℝ^ι` that are `C²` at `x`,
-the Witten Laplacian at `x` is
+/-- *Witten's frame formula.* For a function {lean}`f` and a form {lean}`φ` on $`\mathbb{R}^{\iota}`
+that are $`C^2` at {lean}`x`, the Witten Laplacian at {lean}`x` is
 
 `Δ_t φ = -∑ᵢ ∂ᵢ² φ + t² |df|² φ + t ∑_{i,j} Hess f(∂ᵢ, ∂ⱼ) ⁅εᵢ, ιⱼ⁆ φ`,
 
-with `⁅εᵢ, ιⱼ⁆ = εᵢ ιⱼ - ιⱼ εᵢ` the commutator of exterior multiplication by `dx^i` and contraction
+with `⁅εᵢ, ιⱼ⁆ = εᵢ ιⱼ - ιⱼ εᵢ` the commutator of exterior multiplication by $`dx^i` and contraction
 with `∂ⱼ`. -/
 theorem euclideanWittenLaplacian_apply {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x) (t : ℝ) :
@@ -476,9 +492,9 @@ theorem euclideanWittenLaplacian_apply {f : (ι → ℝ) → ℝ} {φ : (ι → 
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     simp only [W, H, map_smul, smul_smul]
 
-/-- Witten's frame formula paired pointwise with the form itself: for `f` and `φ` that are `C²`
-at `x`, `⟨Δ_t φ, φ⟩ = ∑ᵢ ⟨-∂ᵢ²φ, φ⟩ + t² |df|² |φ|² + t ⟨∑ᵢⱼ ∂ᵢ∂ⱼf ⁅εᵢ, ιⱼ⁆ φ, φ⟩` at `x`, where
-`⟨ψ, φ⟩ = ∑ s, ψ s * φ s`. -/
+/-- Witten's frame formula paired pointwise with the form itself: for {lean}`f` and {lean}`φ` that
+are $`C^2` at {lean}`x`, `⟨Δ_t φ, φ⟩ = ∑ᵢ ⟨-∂ᵢ²φ, φ⟩ + t² |df|² |φ|² + t ⟨∑ᵢⱼ ∂ᵢ∂ⱼf ⁅εᵢ, ιⱼ⁆ φ, φ⟩`
+at {lean}`x`, where `⟨ψ, φ⟩ = ∑ s, ψ s * φ s`. -/
 theorem sum_euclideanWittenLaplacian_apply_mul {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x) (t : ℝ) :
     ∑ s, euclideanWittenLaplacian f t φ x s * φ x s =
@@ -499,8 +515,8 @@ theorem sum_euclideanWittenLaplacian_apply_mul {f : (ι → ℝ) → ℝ} {φ : 
       Finset.sum_congr rfl fun j _ ↦ ?_
     ring
 
-/-- The Witten Laplacian is additive on forms that are `C²` at the point, for `f` that is `C²` at
-the point. -/
+/-- The Witten Laplacian is additive on forms that are $`C^2` at the point, for {lean}`f` that is
+$`C^2` at the point. -/
 theorem euclideanWittenLaplacian_add_apply {f : (ι → ℝ) → ℝ} {φ ψ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x) (hψ : ContDiffAt ℝ 2 ψ x)
     (t : ℝ) :
@@ -519,8 +535,8 @@ theorem euclideanWittenLaplacian_add_apply {f : (ι → ℝ) → ℝ} {φ ψ : (
   simp only [add_apply, Pi.add_apply, map_add, smul_add, neg_add, Finset.sum_add_distrib]
   abel
 
-/-- The Witten Laplacian of a form that is `C²` at `x`, for a function `f` that is `C²` at `x`, is
-continuous at `x`. -/
+/-- The Witten Laplacian of a form that is $`C^2` at {lean}`x`, for a function {lean}`f` that is
+$`C^2` at {lean}`x`, is continuous at {lean}`x`. -/
 theorem continuousAt_euclideanWittenLaplacian {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ x) (t : ℝ) :
     ContinuousAt (euclideanWittenLaplacian f t φ) x := by
@@ -543,7 +559,7 @@ theorem continuousAt_euclideanWittenLaplacian {f : (ι → ℝ) → ℝ} {φ : (
   · filter_upwards [hf.eventually (by simp), hφ.eventually (by simp)] with y hfy hφy
     exact (euclideanWittenLaplacian_apply hfy hφy t).symm
 
-/-- The Witten Laplacian of a `C²` form, for a `C²` function `f`, is continuous. -/
+/-- The Witten Laplacian of a $`C^2` form, for a $`C^2` function {lean}`f`, is continuous. -/
 theorem continuous_euclideanWittenLaplacian {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     (hf : ContDiff ℝ 2 f) (hφ : ContDiff ℝ 2 φ) (t : ℝ) :
     Continuous (euclideanWittenLaplacian f t φ) :=

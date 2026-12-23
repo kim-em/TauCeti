@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
+set_option doc.verso true
+
 /-!
 # Directional derivatives through continuous bilinear maps
 

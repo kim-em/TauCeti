@@ -9,45 +9,49 @@ public import TauCeti.Analysis.Calculus.Morse.LinearizedTransversality
 public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic
 import TauCeti.Analysis.Calculus.Morse.RegularLevel
 import TauCeti.Analysis.Calculus.Morse.Transversality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Smale condition is surjectivity of the linearized operators
 
-Let `f` be a `C²` function with globally Lipschitz gradient on a finite-dimensional real inner
-product space `E`, and `γ` a trajectory of its negative gradient, `γ' = -∇f(γ)`, running from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. Linearizing
-the trajectory equation at `γ` gives the trajectory operator `D_γ ξ = ξ' + Hess f(γ) ξ` from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)`. At a single trajectory, `D_γ` is onto exactly when the unstable set
-of `p` and the stable set of `q` are transverse at `γ 0`
-(`TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff`). This file
-quantifies over all trajectories: `f` is Morse–Smale exactly when the linearized operator along
+Let $`f` be a $`C^2` function with globally Lipschitz gradient on a finite-dimensional real inner
+product space $`E`, and $`\gamma` a trajectory of its negative gradient,
+$`\gamma' = -\nabla f(\gamma)`, running from a nondegenerate critical point $`p` at $`-\infty` to a
+nondegenerate critical point $`q` at $`+\infty`. Linearizing the trajectory equation at $`\gamma`
+gives the trajectory operator $`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`. At a single trajectory, $`D_{\gamma}` is onto
+exactly when the unstable set of $`p` and the stable set of $`q` are transverse at $`\gamma 0`
+({name}`TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff`). This file
+quantifies over all trajectories: $`f` is Morse–Smale exactly when the linearized operator along
 every connecting trajectory is onto. So the regular points of the description of the spaces of
 trajectories as intersections of unstable and stable sets, and of Schwarz's description of them as
 zero sets of a Fredholm section, coincide.
 
-Along the constant trajectory at a nondegenerate critical point `p` the linearized operator is
-bijective, so the unstable and stable sets of `p` are transverse at `p`. Together with a count of
+Along the constant trajectory at a nondegenerate critical point $`p` the linearized operator is
+bijective, so the unstable and stable sets of $`p` are transverse at $`p`. Together with a count of
 dimensions this shows that the Morse–Smale condition only concerns trajectories between distinct
-critical points whose indices lie strictly between `0` and `dim E`.
+critical points whose indices lie strictly between $`0` and $`\dim E`.
 
 ## Main results
 
-* `TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator`: the negative gradient flow is
-  Morse–Smale exactly when the linearized operator along every trajectory between nondegenerate
-  critical points is onto.
-* `span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self` (in the namespace
-  `TauCeti.IsNondegenerateCriticalPoint`): the unstable and stable sets of a nondegenerate critical
-  point are transverse at that point.
-* `TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne`: it suffices to check the Morse–Smale
-  condition between distinct critical points of intermediate index.
+* {forward}`TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator`: the negative gradient
+  flow is Morse–Smale exactly when the linearized operator along every trajectory between
+  nondegenerate critical points is onto.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self)}`span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self`
+  (in the namespace {name}`TauCeti.IsNondegenerateCriticalPoint`): the unstable and stable sets of a
+  nondegenerate critical point are transverse at that point.
+* {forward}`TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne`: it suffices to check the
+  Morse–Smale condition between distinct critical points of intermediate index.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the linearized operator, its kernel and cokernel through decaying solutions, and
   transversality).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic Geometry and Topology*, IAS/Park City
-  Math. Ser. **7**, 1999, Lecture 2 (the linearized operator is onto exactly when the unstable and
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic Geometry and Topology_, IAS/Park City
+  Math. Ser. *7*, 1999, Lecture 2 (the linearized operator is onto exactly when the unstable and
   stable manifolds intersect transversally).
 -/
 
@@ -61,10 +65,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {K : ℝ≥0}
 
-/-- **Morse–Smale means every linearized operator is onto.** For a `C²` function with globally
+/-- *Morse–Smale means every linearized operator is onto.* For a $`C^2` function with globally
 Lipschitz gradient, the negative gradient flow is Morse–Smale exactly when, along every negative
-gradient trajectory `γ` between nondegenerate critical points, the linearized operator
-`ξ ↦ ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is onto. -/
+gradient trajectory $`\gamma` between nondegenerate critical points, the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is onto. -/
 theorem isMorseSmale_iff_forall_surjective_trajectoryOperator (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) :
     IsMorseSmale f hf ↔ ∀ ⦃p q : E⦄ ⦃γ : ℝ → E⦄, IsNondegenerateCriticalPoint f p →
@@ -96,9 +101,10 @@ theorem isMorseSmale_iff_forall_surjective_trajectoryOperator (hfs : ContDiff �
 
 namespace IsNondegenerateCriticalPoint
 
-/-- **Transversality at a critical point.** At a nondegenerate critical point `p` of a `C²` function
-with globally Lipschitz gradient, the unstable and stable sets of `p` are transverse at `p`, since
-the linearized operator `ξ ↦ ξ' + Hess f(p) ξ` along the constant trajectory at `p` is bijective. -/
+/-- *Transversality at a critical point.* At a nondegenerate critical point {lean}`p` of a $`C^2`
+function with globally Lipschitz gradient, the unstable and stable sets of {lean}`p` are transverse
+at {lean}`p`, since the linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(p) \xi` along
+the constant trajectory at {lean}`p` is bijective. -/
 theorem span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self
     {p : E} (hp : IsNondegenerateCriticalPoint f p) (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) :
@@ -115,18 +121,19 @@ theorem span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self
 
 end IsNondegenerateCriticalPoint
 
-/-- **The Morse–Smale condition is only a condition between intermediate indices.** Let `f` be a
-`C²` function with globally Lipschitz gradient on a space of dimension `n`. Its negative gradient
-flow is Morse–Smale as soon as `W^u(p)` and `W^s(q)` meet transversally for all distinct
-nondegenerate critical points `p` and `q` whose indices both differ from `0` and from `n`. All other
-pairs are transverse automatically:
+/-- *The Morse–Smale condition is only a condition between intermediate indices.* Let {lean}`f` be a
+$`C^2` function with globally Lipschitz gradient on a space of dimension $`n`. Its negative gradient
+flow is Morse–Smale as soon as $`W^u(p)` and $`W^s(q)` meet transversally for all distinct
+nondegenerate critical points {lean}`p` and {lean}`q` whose indices both differ from $`0` and from
+$`n`. All other pairs are transverse automatically:
 
-* if `p = q`, the only common point is `p`, where `W^u(p)` and `W^s(p)` are transverse
-  (`span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self`);
-* if `ind p = n` or `ind q = 0`, the tangent space of `W^u(p)` or of `W^s(q)` is already `E`;
-* if `ind p = 0` or `ind q = n` and `p ≠ q`, no trajectory runs from `p` to `q`, since its velocity
-  would be a nonzero tangent vector of `W^u(p)` or of `W^s(q)`, whose tangent spaces are then
-  zero. -/
+* if $`p = q`, the only common point is {lean}`p`, where $`W^u(p)` and $`W^s(p)` are transverse
+  ({name (full := TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self)}`span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_self`);
+* if $`\operatorname{ind}(p) = n` or $`\operatorname{ind}(q) = 0`, the tangent space of $`W^u(p)` or
+  of $`W^s(q)` is already {lean}`E`;
+* if $`\operatorname{ind}(p) = 0` or $`\operatorname{ind}(q) = n` and $`p \ne q`, no trajectory runs
+  from {lean}`p` to {lean}`q`, since its velocity would be a nonzero tangent vector of $`W^u(p)` or
+  of $`W^s(q)`, whose tangent spaces are then zero. -/
 theorem IsMorseSmale.of_forall_ne_of_morseIndex_ne (hfs : ContDiff ℝ 2 f)
     {hf : LipschitzWith K (∇ f)}
     (htr : ∀ ⦃p q y : E⦄, IsNondegenerateCriticalPoint f p → IsNondegenerateCriticalPoint f q →

@@ -11,61 +11,68 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm.Coordinates
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten operators on forms, read in the coordinates of an orthonormal frame
 
 The Witten differential, codifferential and Laplacian are defined in two ways. On an oriented
-finite-dimensional real inner product space `V` they act on differential forms
-`ω : V → V [⋀^Fin k]→L[ℝ] ℝ`: `TauCeti.wittenExtDeriv` and `Orientation.wittenCodifferential`,
-built from the exterior derivative and the Hodge star. On `ℝ^ι` they also act on forms written in
-the coordinates of the exterior basis, as functions `φ : (ι → ℝ) → Finset ι → ℝ`:
-`TauCeti.euclideanWittenExtDeriv`, `TauCeti.euclideanWittenCodifferential` and
-`TauCeti.euclideanWittenLaplacian`, which are sums of the coordinate creation and contraction
-operators applied to partial derivatives. This file identifies the two.
+finite-dimensional real inner product space $`V` they act on differential forms
+`ω : V → V [⋀^Fin k]→L[ℝ] ℝ`: {name}`TauCeti.wittenExtDeriv` and
+{name}`Orientation.wittenCodifferential`, built from the exterior derivative and the Hodge star. On
+$`\mathbb{R}^{\iota}` they also act on forms written in the coordinates of the exterior basis, as
+functions `φ : (ι → ℝ) → Finset ι → ℝ`: {name}`TauCeti.euclideanWittenExtDeriv`,
+{name}`TauCeti.euclideanWittenCodifferential` and {name}`TauCeti.euclideanWittenLaplacian`, which
+are sums of the coordinate creation and contraction operators applied to partial derivatives. This
+file identifies the two.
 
-Fix an orthonormal basis `b = (eᵢ)` of `V`, indexed by a finite linearly ordered type `ι`, and
-write `x ↦ ∑ᵢ xᵢ eᵢ` (`b.toBasis.equivFunL.symm`) for the linear coordinates it defines. A form
-`ω` on `V` has the coordinate form
+Fix an orthonormal basis $`b = (e_i)` of $`V`, indexed by a finite linearly ordered type $`\iota`,
+and write `x ↦ ∑ᵢ xᵢ eᵢ` (`b.toBasis.equivFunL.symm`) for the linear coordinates it defines. A form
+$`\omega` on $`V` has the coordinate form
 
 `φ(x) = b.alternatingFormCoeffs k (ω (∑ᵢ xᵢ eᵢ))`
 
-on `ℝ^ι`, whose value at `x` is the vector of coordinates
-(`OrthonormalBasis.alternatingFormCoeffs`) of the `k`-form `ω(∑ᵢ xᵢ eᵢ)`, and a function `f` on
-`V` has the coordinate function `f ∘ b.toBasis.equivFunL.symm`. Then:
+on $`\mathbb{R}^{\iota}`, whose value at $`x` is the vector of coordinates
+({name}`OrthonormalBasis.alternatingFormCoeffs`) of the $`k`-form `ω(∑ᵢ xᵢ eᵢ)`, and a function $`f`
+on $`V` has the coordinate function `f ∘ b.toBasis.equivFunL.symm`. Then:
 
-* the coordinate form of `d_t ω` is the coordinate Witten differential of the coordinate form of
-  `ω` (`OrthonormalBasis.alternatingFormCoeffs_wittenExtDeriv`);
-* the coordinate form of `δ_t ω` is the coordinate Witten codifferential of the coordinate form of
-  `ω` (`OrthonormalBasis.alternatingFormCoeffs_wittenCodifferential`), and the coordinate Witten
-  codifferential of the coordinate form of a function vanishes
-  (`OrthonormalBasis.euclideanWittenCodifferential_alternatingFormCoeffs_zero`);
-* so the coordinate Witten Laplacian of the coordinate form of `ω` is the coordinate form of the
-  Witten Laplacian `Δ_t ω = δ_t d_t ω + d_t δ_t ω`, in every degree: intermediate
-  (`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs`), zero, where
-  `Δ_t = δ_t d_t`
-  (`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_of_degree_zero`), and top,
-  where `Δ_t = d_t δ_t`
-  (`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_of_eq_finrank`).
+* the coordinate form of $`d_t \omega` is the coordinate Witten differential of the coordinate form
+  of $`\omega` ({forward}`OrthonormalBasis.alternatingFormCoeffs_wittenExtDeriv`);
+* the coordinate form of $`\delta_t \omega` is the coordinate Witten codifferential of the
+  coordinate form of $`\omega`
+  ({forward}`OrthonormalBasis.alternatingFormCoeffs_wittenCodifferential`), and the coordinate
+  Witten codifferential of the coordinate form of a function vanishes
+  ({forward}`OrthonormalBasis.euclideanWittenCodifferential_alternatingFormCoeffs_zero`);
+* so the coordinate Witten Laplacian of the coordinate form of $`\omega` is the coordinate form of
+  the Witten Laplacian $`\Delta_t \omega = \delta_t d_t \omega + d_t \delta_t \omega`, in every
+  degree: intermediate ({forward}`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs`),
+  zero, where $`\Delta_t = \delta_t d_t`
+  ({forward}`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_of_degree_zero`), and
+  top, where $`\Delta_t = d_t \delta_t`
+  ({forward}`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_of_eq_finrank`).
 
-These identities hold for all `f` and `ω`, with no differentiability hypothesis: the coordinates of
-a form are a linear injection with a continuous left inverse, so they commute with the Fréchet
-derivative whether or not it exists, and both sides are the same frame sums
-(`TauCeti.wittenExtDeriv_eq_sum`, `Orientation.wittenCodifferential_eq_sum`). Since the coordinates
-also carry the pointwise inner product of forms to the standard pairing of coordinate vectors
-(`OrthonormalBasis.sum_alternatingFormCoeffs_mul`), the quadratic form `⟨Δ_t ω, ω⟩` of the Witten
-Laplacian on forms of intermediate degree is that of the coordinate Witten Laplacian on the
-coordinate form of `ω` (`OrthonormalBasis.sum_euclideanWittenLaplacian_alternatingFormCoeffs_mul`).
-This is the pointwise identification through which the estimates proved for the coordinate
-operators, such as the harmonic-oscillator gap of `TauCeti.Analysis.Calculus.WittenLaplacian.Gap`
-and the low-energy dimension bound of `TauCeti.Analysis.Calculus.WittenLaplacian.LowEnergy`, are
-read on forms on `V`. Its integrated form, through the change of variables along the linear
-coordinates, is in `TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.HarmonicOscillator`.
+These identities hold for all $`f` and $`\omega`, with no differentiability hypothesis: the
+coordinates of a form are a linear injection with a continuous left inverse, so they commute with
+the Fréchet derivative whether or not it exists, and both sides are the same frame sums
+({name}`TauCeti.wittenExtDeriv_eq_sum`, {name}`Orientation.wittenCodifferential_eq_sum`). Since the
+coordinates also carry the pointwise inner product of forms to the standard pairing of coordinate
+vectors ({name}`OrthonormalBasis.sum_alternatingFormCoeffs_mul`), the quadratic form
+$`\langle\Delta_t \omega, \omega\rangle` of the Witten Laplacian on forms of intermediate degree is
+that of the coordinate Witten Laplacian on the coordinate form of $`\omega`
+({forward}`OrthonormalBasis.sum_euclideanWittenLaplacian_alternatingFormCoeffs_mul`). This is the
+pointwise identification through which the estimates proved for the coordinate operators, such as
+the harmonic-oscillator gap of {module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.Gap` and
+the low-energy dimension bound of
+{module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.LowEnergy`, are read on forms on $`V`.
+Its integrated form, through the change of variables along the linear coordinates, is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.HarmonicOscillator`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §2.2 and §6.1.
 -/
 
@@ -96,9 +103,9 @@ private theorem fderiv_alternatingFormCoeffs_comp {E : Type*} [NormedAddCommGrou
     (f := Φ) (b.alternatingFormCoeffs_injective k)
   exact congr($(Φ.fderiv_comp_left_of_leftInverse Ψ hΨ ω x) v)
 
-/-- **The Witten differential in coordinates**: the coordinate form of `d_t ω` is the coordinate
-Witten differential `TauCeti.euclideanWittenExtDeriv` of the coordinate form of `ω`, for the
-coordinate function of `f`. -/
+/-- *The Witten differential in coordinates*: the coordinate form of $`d_t \omega` is the coordinate
+Witten differential {name}`TauCeti.euclideanWittenExtDeriv` of the coordinate form of {lean}`ω`, for
+the coordinate function of {lean}`f`. -/
 theorem alternatingFormCoeffs_wittenExtDeriv (f : V → ℝ) (t : ℝ) (ω : V → V [⋀^Fin k]→L[ℝ] ℝ)
     (x : ι → ℝ) :
     b.alternatingFormCoeffs (k + 1) (wittenExtDeriv f t ω (b.toBasis.equivFunL.symm x)) =
@@ -112,9 +119,9 @@ theorem alternatingFormCoeffs_wittenExtDeriv (f : V → ℝ) (t : ℝ) (ω : V �
     b.toBasis.fderiv_comp_equivFunL_symm_single, b.toBasis.fderiv_comp_equivFunL_symm_single,
     OrthonormalBasis.coe_toBasis, map_add, map_smul]
 
-/-- **The Witten codifferential in coordinates**: the coordinate form of `δ_t ω` is the coordinate
-Witten codifferential `TauCeti.euclideanWittenCodifferential` of the coordinate form of `ω`, for
-the coordinate function of `f`. -/
+/-- *The Witten codifferential in coordinates*: the coordinate form of $`\delta_t \omega` is the
+coordinate Witten codifferential {name}`TauCeti.euclideanWittenCodifferential` of the coordinate
+form of {lean}`ω`, for the coordinate function of {lean}`f`. -/
 theorem alternatingFormCoeffs_wittenCodifferential {n : ℕ} [Fact (finrank ℝ V = n)]
     (o : Orientation ℝ V (Fin n)) {l : ℕ} (hkl : k + 1 + l = finrank ℝ V) (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) (x : ι → ℝ) :
@@ -129,8 +136,9 @@ theorem alternatingFormCoeffs_wittenCodifferential {n : ℕ} [Fact (finrank ℝ 
     b.toBasis.fderiv_comp_equivFunL_symm_single, b.toBasis.fderiv_comp_equivFunL_symm_single,
     OrthonormalBasis.coe_toBasis, map_add, map_neg, map_smul]
 
-/-- The coordinate form of `d_t ω` is the coordinate Witten differential of the coordinate form of
-`ω`, as functions on `ℝ^ι` (`OrthonormalBasis.alternatingFormCoeffs_wittenExtDeriv`). -/
+/-- The coordinate form of $`d_t \omega` is the coordinate Witten differential of the coordinate
+form of {lean}`ω`, as functions on $`\mathbb{R}^{\iota}`
+({name}`OrthonormalBasis.alternatingFormCoeffs_wittenExtDeriv`). -/
 theorem alternatingFormCoeffs_comp_wittenExtDeriv (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin k]→L[ℝ] ℝ) :
     (fun y ↦ b.alternatingFormCoeffs (k + 1) (wittenExtDeriv f t ω (b.toBasis.equivFunL.symm y))) =
@@ -138,8 +146,9 @@ theorem alternatingFormCoeffs_comp_wittenExtDeriv (f : V → ℝ) (t : ℝ)
         (fun y ↦ b.alternatingFormCoeffs k (ω (b.toBasis.equivFunL.symm y))) :=
   funext (b.alternatingFormCoeffs_wittenExtDeriv f t ω)
 
-/-- The coordinate form of `δ_t ω` is the coordinate Witten codifferential of the coordinate form
-of `ω`, as functions on `ℝ^ι` (`OrthonormalBasis.alternatingFormCoeffs_wittenCodifferential`). -/
+/-- The coordinate form of $`\delta_t \omega` is the coordinate Witten codifferential of the
+coordinate form of {lean}`ω`, as functions on $`\mathbb{R}^{\iota}`
+({name}`OrthonormalBasis.alternatingFormCoeffs_wittenCodifferential`). -/
 theorem alternatingFormCoeffs_comp_wittenCodifferential {n : ℕ} [Fact (finrank ℝ V = n)]
     (o : Orientation ℝ V (Fin n)) {l : ℕ} (hkl : k + 1 + l = finrank ℝ V) (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) :
@@ -149,8 +158,8 @@ theorem alternatingFormCoeffs_comp_wittenCodifferential {n : ℕ} [Fact (finrank
         (fun y ↦ b.alternatingFormCoeffs (k + 1) (ω (b.toBasis.equivFunL.symm y))) :=
   funext (b.alternatingFormCoeffs_wittenCodifferential o hkl f t ω)
 
-/-- **The Witten codifferential of a function vanishes in coordinates**: the coordinate Witten
-codifferential of the coordinate form of a `0`-form is zero, as the codifferential of functions
+/-- *The Witten codifferential of a function vanishes in coordinates*: the coordinate Witten
+codifferential of the coordinate form of a $`0`-form is zero, as the codifferential of functions
 is. -/
 theorem euclideanWittenCodifferential_alternatingFormCoeffs_zero (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin 0]→L[ℝ] ℝ) :
@@ -163,9 +172,10 @@ theorem euclideanWittenCodifferential_alternatingFormCoeffs_zero (f : V → ℝ)
     b.fderiv_alternatingFormCoeffs_comp (fun y ↦ ω (b.toBasis.equivFunL.symm y)), ← map_neg,
     ← map_smul, ← map_add, exteriorContraction_alternatingFormCoeffs_zero]
 
-/-- **The Witten Laplacian in coordinates**, in intermediate degree: the coordinate Witten
-Laplacian `TauCeti.euclideanWittenLaplacian` of the coordinate form of `ω`, for the coordinate
-function of `f`, is the coordinate form of `Δ_t ω = δ_t d_t ω + d_t δ_t ω`. -/
+/-- *The Witten Laplacian in coordinates*, in intermediate degree: the coordinate Witten Laplacian
+{name}`TauCeti.euclideanWittenLaplacian` of the coordinate form of {lean}`ω`, for the coordinate
+function of {lean}`f`, is the coordinate form of
+$`\Delta_t \omega = \delta_t d_t \omega + d_t \delta_t \omega`. -/
 theorem euclideanWittenLaplacian_alternatingFormCoeffs {n : ℕ} [Fact (finrank ℝ V = n)]
     (o : Orientation ℝ V (Fin n)) {l l' : ℕ} (hkl : k + 1 + l = finrank ℝ V)
     (hkl' : k + 1 + 1 + l' = finrank ℝ V) (f : V → ℝ) (t : ℝ)
@@ -180,8 +190,9 @@ theorem euclideanWittenLaplacian_alternatingFormCoeffs {n : ℕ} [Fact (finrank 
     ← b.alternatingFormCoeffs_wittenCodifferential o hkl', ← b.alternatingFormCoeffs_wittenExtDeriv,
     map_add, add_comm]
 
-/-- **The Witten Laplacian in coordinates**, in degree zero: the coordinate Witten Laplacian of the
-coordinate form of a function `ω` is the coordinate form of `Δ_t ω = δ_t d_t ω`. -/
+/-- *The Witten Laplacian in coordinates*, in degree zero: the coordinate Witten Laplacian of the
+coordinate form of a function {lean}`ω` is the coordinate form of
+$`\Delta_t \omega = \delta_t d_t \omega`. -/
 theorem euclideanWittenLaplacian_alternatingFormCoeffs_of_degree_zero {n : ℕ}
     [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n)) {l : ℕ} (hkl : 0 + 1 + l = finrank ℝ V)
     (f : V → ℝ) (t : ℝ) (ω : V → V [⋀^Fin 0]→L[ℝ] ℝ) (x : ι → ℝ) :
@@ -194,9 +205,9 @@ theorem euclideanWittenLaplacian_alternatingFormCoeffs_of_degree_zero {n : ℕ}
     Pi.zero_apply, zero_add,
     ← b.alternatingFormCoeffs_comp_wittenExtDeriv, ← b.alternatingFormCoeffs_wittenCodifferential o]
 
-/-- **The Witten Laplacian in coordinates**, in the top degree: the coordinate Witten Laplacian of
-the coordinate form of a form `ω` of degree `dim V` is the coordinate form of
-`Δ_t ω = d_t δ_t ω`. -/
+/-- *The Witten Laplacian in coordinates*, in the top degree: the coordinate Witten Laplacian of
+the coordinate form of a form {lean}`ω` of degree $`\dim V` is the coordinate form of
+$`\Delta_t \omega = d_t \delta_t \omega`. -/
 theorem euclideanWittenLaplacian_alternatingFormCoeffs_of_eq_finrank {n : ℕ}
     [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n)) (hkl : k + 1 + 0 = finrank ℝ V)
     (f : V → ℝ) (t : ℝ) (ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) (x : ι → ℝ) :
@@ -216,9 +227,10 @@ theorem euclideanWittenLaplacian_alternatingFormCoeffs_of_eq_finrank {n : ℕ}
     ← b.alternatingFormCoeffs_comp_wittenCodifferential o hkl,
     ← b.alternatingFormCoeffs_wittenExtDeriv]
 
-/-- **The quadratic form of the Witten Laplacian in coordinates**, in intermediate degree: the
-pointwise pairing `⟨Δ_t ω, ω⟩` of forms, for the inner product `TauCeti.alternatingFormInner`, is
-the standard pairing of the coordinate Witten Laplacian of the coordinate form `φ` of `ω` with `φ`.
+/-- *The quadratic form of the Witten Laplacian in coordinates*, in intermediate degree: the
+pointwise pairing $`\langle\Delta_t \omega, \omega\rangle` of forms, for the inner product
+{name}`TauCeti.alternatingFormInner`, is the standard pairing of the coordinate Witten Laplacian of
+the coordinate form $`\varphi` of {lean}`ω` with $`\varphi`.
 -/
 theorem sum_euclideanWittenLaplacian_alternatingFormCoeffs_mul {n : ℕ} [Fact (finrank ℝ V = n)]
     (o : Orientation ℝ V (Fin n)) {l l' : ℕ} (hkl : k + 1 + l = finrank ℝ V)

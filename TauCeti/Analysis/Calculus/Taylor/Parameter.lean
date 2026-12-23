@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Calculus.Taylor.Basic
 
+set_option doc.verso true
+
 /-!
 # Parameter-uniform spatial Taylor remainders
 
@@ -22,7 +24,7 @@ separate from the spatial remainders treated here.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 

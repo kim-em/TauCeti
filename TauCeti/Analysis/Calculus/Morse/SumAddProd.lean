@@ -15,42 +15,50 @@ import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.LinearAlgebra.QuadraticForm.Binary.Signature
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions `A(x) + B(y) + C(x) D(y)` on the Euclidean plane
+# Functions $`A(x) + B(y) + C(x) D(y)` on the Euclidean plane
 
-For four functions `A`, `B`, `C`, `D` of one real variable, `TauCeti.sumAddProd A B C D` is the
-function `(x, y) ↦ A x + B y + C x * D y` on the Euclidean plane. Its gradient and Hessian are
-computed from the first and second derivatives of the four functions:
+For four functions $`A`, $`B`, $`C`, $`D` of one real variable,
+{forward_lean}`TauCeti.sumAddProd A B C D` is the function $`(x, y) \mapsto A(x) + B(y) + C(x) D(y)`
+on the Euclidean plane. Its gradient and Hessian are computed from the first and second derivatives
+of the four functions:
 
-* the gradient is `(A' x + C' x * D y, B' y + C x * D' y)`;
-* the Hessian matrix has diagonal entries `A'' x + C'' x * D y` and `B'' y + C x * D'' y`, and
-  off-diagonal entry `C' x * D' y`.
+* the gradient is $`(A'(x) + C'(x) \cdot D(y), B'(y) + C(x) \cdot D'(y))`;
+* the Hessian matrix has diagonal entries $`A''(x) + C''(x) \cdot D(y)` and
+  $`B''(y) + C(x) \cdot D''(y)`, and off-diagonal entry $`C'(x) \cdot D'(y)`.
 
 So explicit Morse functions on the plane, their critical points, the Lipschitz constant of their
 gradient and their Morse indices reduce to one-variable calculus.
 
 ## Main definitions
 
-* `TauCeti.sumAddProd A B C D`: the function `(x, y) ↦ A x + B y + C x * D y`.
+* {forward_lean}`TauCeti.sumAddProd A B C D`: the function
+  $`(x, y) \mapsto A(x) + B(y) + C(x) D(y)`.
 
 ## Main results
 
-* `TauCeti.gradient_sumAddProd_apply_zero`, `TauCeti.gradient_sumAddProd_apply_one`: the
-  coordinates of the gradient; `TauCeti.fderiv_sumAddProd_eq_zero_iff`: the critical points.
-* `TauCeti.hessianQuadraticForm_sumAddProd`: the Hessian quadratic form.
-* `TauCeti.lipschitzWith_gradient_sumAddProd`: if the diagonal entries of the Hessian matrix are
-  bounded by `Ma` and `Md` in absolute value and the off-diagonal entry by `Mb`, the gradient is
-  `(max Ma Md + Mb)`-Lipschitz.
-* `TauCeti.isNondegenerateCriticalPoint_sumAddProd_iff`: a point is a nondegenerate critical point
-  exactly when it is critical and the determinant of the Hessian matrix does not vanish.
-* `TauCeti.morseIndex_sumAddProd`: at a point where the off-diagonal entry vanishes, the Morse
-  index is the number of negative diagonal entries (Sylvester's count).
-* `TauCeti.morseIndex_sumAddProd_eq_zero`, `TauCeti.morseIndex_sumAddProd_eq_one` and
-  `TauCeti.morseIndex_sumAddProd_eq_two`: the Morse index is `0` where the Hessian matrix is
-  positive semidefinite with `0 < a`, `1` where its determinant is negative, and `2` where it is
-  negative definite (Sylvester's criterion, `QuadraticForm.sigNeg_eq_one_of_discrim_pos` and its
-  siblings).
+* {forward}`TauCeti.gradient_sumAddProd_apply_zero`,
+  {forward}`TauCeti.gradient_sumAddProd_apply_one`: the coordinates of the gradient;
+  {forward}`TauCeti.fderiv_sumAddProd_eq_zero_iff`: the critical points.
+* {forward}`TauCeti.hessianQuadraticForm_sumAddProd`: the Hessian quadratic form.
+* {forward}`TauCeti.lipschitzWith_gradient_sumAddProd`: if the diagonal entries of the Hessian
+  matrix are bounded by $`\mathit{Ma}` and $`\mathit{Md}` in absolute value and the off-diagonal
+  entry by $`\mathit{Mb}`, the gradient is
+  $`(\max(\mathit{Ma}, \mathit{Md}) + \mathit{Mb})`-Lipschitz.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_sumAddProd_iff`: a point is a nondegenerate
+  critical point exactly when it is critical and the determinant of the Hessian matrix does not
+  vanish.
+* {forward}`TauCeti.morseIndex_sumAddProd`: at a point where the off-diagonal entry vanishes, the
+  Morse index is the number of negative diagonal entries (Sylvester's count).
+* {forward}`TauCeti.morseIndex_sumAddProd_eq_zero`, {forward}`TauCeti.morseIndex_sumAddProd_eq_one`
+  and {forward}`TauCeti.morseIndex_sumAddProd_eq_two`: the Morse index is $`0` where the Hessian
+  matrix is positive semidefinite with $`0 < a`, $`1` where its determinant is negative, and $`2`
+  where it is negative definite (Sylvester's criterion,
+  {name}`QuadraticForm.sigNeg_eq_one_of_discrim_pos` and its siblings).
 -/
 
 public section
@@ -62,7 +70,7 @@ namespace TauCeti
 
 variable {A B C D : ℝ → ℝ}
 
-/-- The function `(x, y) ↦ A x + B y + C x * D y` on the Euclidean plane. -/
+/-- The function $`(x, y) \mapsto A(x) + B(y) + C(x) D(y)` on the Euclidean plane. -/
 noncomputable def sumAddProd (A B C D : ℝ → ℝ) (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   A (z 0) + B (z 1) + C (z 0) * D (z 1)
 
@@ -71,8 +79,8 @@ theorem sumAddProd_apply (z : EuclideanSpace ℝ (Fin 2)) :
     sumAddProd A B C D z = A (z 0) + B (z 1) + C (z 0) * D (z 1) :=
   (rfl)
 
-/-- `sumAddProd A B C D` is `C^n` at `z` when the four functions are `C^n` at the coordinates of
-`z`. -/
+/-- {lean}`sumAddProd A B C D` is $`C^n` at {lean}`z` when the four functions are $`C^n` at the
+coordinates of {lean}`z`. -/
 theorem contDiffAt_sumAddProd {n : WithTop ℕ∞} {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ n A (z 0)) (hB : ContDiffAt ℝ n B (z 1)) (hC : ContDiffAt ℝ n C (z 0))
     (hD : ContDiffAt ℝ n D (z 1)) : ContDiffAt ℝ n (sumAddProd A B C D) z := by
@@ -82,7 +90,7 @@ theorem contDiffAt_sumAddProd {n : WithTop ℕ∞} {z : EuclideanSpace ℝ (Fin 
     (n := n) |>.contDiffAt (x := z)
   exact ((hA.comp z h0).add (hB.comp z h1)).add ((hC.comp z h0).mul (hD.comp z h1))
 
-/-- `sumAddProd A B C D` is as smooth as the four functions. -/
+/-- {lean}`sumAddProd A B C D` is as smooth as the four functions. -/
 theorem contDiff_sumAddProd {n : WithTop ℕ∞} (hA : ContDiff ℝ n A) (hB : ContDiff ℝ n B)
     (hC : ContDiff ℝ n C) (hD : ContDiff ℝ n D) : ContDiff ℝ n (sumAddProd A B C D) :=
   contDiff_iff_contDiffAt.2 fun _ ↦
@@ -99,7 +107,7 @@ private theorem smul_e₀_add_smul_e₁_apply_zero (a b : ℝ) : (a • e₀ + b
 private theorem smul_e₀_add_smul_e₁_apply_one (a b : ℝ) : (a • e₀ + b • e₁) 1 = b := by
   simp
 
-/-- The gradient field `(A' x + C' x * D y, B' y + C x * D' y)`. -/
+/-- The gradient field $`(A'(x) + C'(x) \cdot D(y), B'(y) + C(x) \cdot D'(y))`. -/
 private noncomputable def gradField (A B C D : ℝ → ℝ) (z : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) :=
   (deriv A (z 0) + deriv C (z 0) * D (z 1)) • e₀ +
@@ -138,22 +146,24 @@ private theorem gradient_sumAddProd (hA : Differentiable ℝ A) (hB : Differenti
     ∇ (sumAddProd A B C D) = gradField A B C D :=
   funext fun _ ↦ (hasGradientAt_sumAddProd (hA _) (hB _) (hC _) (hD _)).gradient
 
-/-- The first coordinate of the gradient of `A x + B y + C x * D y` is `A' x + C' x * D y`. -/
+/-- The first coordinate of the gradient of $`A(x) + B(y) + C(x) \cdot D(y)` is
+$`A'(x) + C'(x) \cdot D(y)`. -/
 theorem gradient_sumAddProd_apply_zero (z : EuclideanSpace ℝ (Fin 2))
     (hA : DifferentiableAt ℝ A (z 0)) (hB : DifferentiableAt ℝ B (z 1))
     (hC : DifferentiableAt ℝ C (z 0)) (hD : DifferentiableAt ℝ D (z 1)) :
     ∇ (sumAddProd A B C D) z 0 = deriv A (z 0) + deriv C (z 0) * D (z 1) := by
   rw [(hasGradientAt_sumAddProd hA hB hC hD).gradient, gradField_apply_zero]
 
-/-- The second coordinate of the gradient of `A x + B y + C x * D y` is `B' y + C x * D' y`. -/
+/-- The second coordinate of the gradient of $`A(x) + B(y) + C(x) \cdot D(y)` is
+$`B'(y) + C(x) \cdot D'(y)`. -/
 theorem gradient_sumAddProd_apply_one (z : EuclideanSpace ℝ (Fin 2))
     (hA : DifferentiableAt ℝ A (z 0)) (hB : DifferentiableAt ℝ B (z 1))
     (hC : DifferentiableAt ℝ C (z 0)) (hD : DifferentiableAt ℝ D (z 1)) :
     ∇ (sumAddProd A B C D) z 1 = deriv B (z 1) + C (z 0) * deriv D (z 1) := by
   rw [(hasGradientAt_sumAddProd hA hB hC hD).gradient, gradField_apply_one]
 
-/-- The critical points of `A x + B y + C x * D y` are the common zeros of the two coordinates of
-its gradient. -/
+/-- The critical points of $`A(x) + B(y) + C(x) \cdot D(y)` are the common zeros of the two
+coordinates of its gradient. -/
 theorem fderiv_sumAddProd_eq_zero_iff (z : EuclideanSpace ℝ (Fin 2))
     (hA : DifferentiableAt ℝ A (z 0)) (hB : DifferentiableAt ℝ B (z 1))
     (hC : DifferentiableAt ℝ C (z 0)) (hD : DifferentiableAt ℝ D (z 1)) :
@@ -173,7 +183,8 @@ theorem fderiv_sumAddProd_eq_zero_iff (z : EuclideanSpace ℝ (Fin 2))
 /-! ### The Hessian -/
 
 /-- The derivative of the gradient field: the matrix with diagonal entries
-`A'' x + C'' x * D y` and `B'' y + C x * D'' y`, and off-diagonal entry `C' x * D' y`. -/
+$`A''(x) + C''(x) \cdot D(y)` and $`B''(y) + C(x) \cdot D''(y)`, and off-diagonal entry
+$`C'(x) \cdot D'(y)`. -/
 private noncomputable def hessField (A B C D : ℝ → ℝ) (z : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ((deriv (deriv A) (z 0) + deriv (deriv C) (z 0) * D (z 1)) •
@@ -213,7 +224,7 @@ private theorem hasFDerivAt_gradField {z : EuclideanSpace ℝ (Fin 2)}
     simp only [add_apply, smul_apply, PiLp.proj_apply, Function.comp_apply, smul_eq_mul] <;>
     ring
 
-/-- Near a point where the four functions are `C²` at the coordinates, the gradient is the
+/-- Near a point where the four functions are $`C^2` at the coordinates, the gradient is the
 gradient field. -/
 private theorem gradient_sumAddProd_eventuallyEq {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
@@ -237,9 +248,9 @@ private theorem hessianOperator_sumAddProd {z : EuclideanSpace ℝ (Fin 2)}
   rw [← fderiv_gradient, (gradient_sumAddProd_eventuallyEq hA hB hC hD).fderiv_eq]
   exact (hasFDerivAt_gradField hA hB hC hD).fderiv
 
-/-- **The Hessian quadratic form of `A x + B y + C x * D y`.** It is
-`a u₀² + 2 b u₀ u₁ + d u₁²` with `a = A'' x + C'' x * D y`, `b = C' x * D' y` and
-`d = B'' y + C x * D'' y`. -/
+/-- *The Hessian quadratic form of $`A(x) + B(y) + C(x) \cdot D(y)`.* It is
+$`a u_0^2 + 2 b u_0 u_1 + d u_1^2` with $`a = A''(x) + C''(x) \cdot D(y)`, $`b = C'(x) \cdot D'(y)`
+and $`d = B''(y) + C(x) \cdot D''(y)`. -/
 theorem hessianQuadraticForm_sumAddProd (z : EuclideanSpace ℝ (Fin 2))
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))
@@ -254,9 +265,10 @@ theorem hessianQuadraticForm_sumAddProd (z : EuclideanSpace ℝ (Fin 2))
   simp only [RCLike.inner_apply, conj_trivial]
   ring
 
-/-- **A Lipschitz constant for the gradient.** If the diagonal entries of the Hessian matrix of
-`A x + B y + C x * D y` are bounded by `Ma` and `Md` in absolute value at every point, and the
-off-diagonal entry by `Mb`, its gradient is `(max Ma Md + Mb)`-Lipschitz. -/
+/-- *A Lipschitz constant for the gradient.* If the diagonal entries of the Hessian matrix of
+$`A(x) + B(y) + C(x) \cdot D(y)` are bounded by {lean}`Ma` and {lean}`Md` in absolute value at every
+point, and the off-diagonal entry by {lean}`Mb`, its gradient is {lean}`(max Ma Md + Mb)`-Lipschitz.
+-/
 theorem lipschitzWith_gradient_sumAddProd (hA : ContDiff ℝ 2 A) (hB : ContDiff ℝ 2 B)
     (hC : ContDiff ℝ 2 C) (hD : ContDiff ℝ 2 D) {Ma Mb Md : ℝ≥0}
     (ha : ∀ x y, |deriv (deriv A) x + deriv (deriv C) x * D y| ≤ Ma)
@@ -280,9 +292,9 @@ theorem lipschitzWith_gradient_sumAddProd (hA : ContDiff ℝ 2 A) (hB : ContDiff
 
 /-! ### Nondegenerate critical points and their index -/
 
-/-- At a point where the off-diagonal entry `C' x * D' y` of the Hessian matrix vanishes,
-the Hessian quadratic form is the diagonal form with entries `A'' x + C'' x * D y` and
-`B'' y + C x * D'' y`. -/
+/-- At a point where the off-diagonal entry $`C'(x) \cdot D'(y)` of the Hessian matrix vanishes,
+the Hessian quadratic form is the diagonal form with entries $`A''(x) + C''(x) \cdot D(y)` and
+$`B''(y) + C(x) \cdot D''(y)`. -/
 private theorem hessianQuadraticForm_sumAddProd_of_mul_eq_zero {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))
@@ -310,7 +322,7 @@ private theorem hessianQuadraticForm_sumAddProd_eq_comp {z : EuclideanSpace ℝ 
   simp [QuadraticMap.weightedSumSquares_apply, sq]
 
 /-- The derivative of the gradient field is injective exactly when the determinant
-`a d - b²` of the Hessian matrix does not vanish. -/
+$`a d - b^2` of the Hessian matrix does not vanish. -/
 private theorem injective_hessField_iff {z : EuclideanSpace ℝ (Fin 2)} :
     Function.Injective (hessField A B C D z) ↔
       (deriv (deriv A) (z 0) + deriv (deriv C) (z 0) * D (z 1)) *
@@ -328,10 +340,10 @@ private theorem injective_hessField_iff {z : EuclideanSpace ℝ (Fin 2)} :
     (WithLp.ofLp_bijective 2), Matrix.mulVec_injective_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
     isUnit_iff_ne_zero, Matrix.det_fin_two_of, pow_two]
 
-/-- **Nondegenerate critical points of `A x + B y + C x * D y`.** A point is a nondegenerate
-critical point exactly when it is critical and the determinant `a d - b²` of the Hessian matrix,
-with `a = A'' x + C'' x * D y`, `b = C' x * D' y` and `d = B'' y + C x * D'' y`, does not
-vanish. -/
+/-- *Nondegenerate critical points of $`A(x) + B(y) + C(x) \cdot D(y)`.* A point is a nondegenerate
+critical point exactly when it is critical and the determinant $`a d - b^2` of the Hessian matrix,
+with $`a = A''(x) + C''(x) \cdot D(y)`, $`b = C'(x) \cdot D'(y)` and
+$`d = B''(y) + C(x) \cdot D''(y)`, does not vanish. -/
 theorem isNondegenerateCriticalPoint_sumAddProd_iff {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1)) :
@@ -344,9 +356,9 @@ theorem isNondegenerateCriticalPoint_sumAddProd_iff {z : EuclideanSpace ℝ (Fin
     ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq rfl, injective_hessField_iff]
   simp [contDiffAt_sumAddProd hA hB hC hD, gradient_eq_zero_iff]
 
-/-- **The Morse index of `A x + B y + C x * D y`** at a point where the off-diagonal entry
-`C' x * D' y` of the Hessian matrix vanishes is the number of negative diagonal entries
-`A'' x + C'' x * D y` and `B'' y + C x * D'' y`. -/
+/-- *The Morse index of $`A(x) + B(y) + C(x) \cdot D(y)`* at a point where the off-diagonal entry
+$`C'(x) \cdot D'(y)` of the Hessian matrix vanishes is the number of negative diagonal entries
+$`A''(x) + C''(x) \cdot D(y)` and $`B''(y) + C(x) \cdot D''(y)`. -/
 theorem morseIndex_sumAddProd {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))
@@ -358,10 +370,10 @@ theorem morseIndex_sumAddProd {z : EuclideanSpace ℝ (Fin 2)}
     QuadraticForm.sigNeg_comp_of_surjective _ (LinearEquiv.surjective _),
     QuadraticForm.sigNeg_weightedSumSquares]
 
-/-- The Morse index of `A x + B y + C x * D y` is the negative index of its Hessian quadratic form
-read through the coordinates of the plane, the binary form
-`a u₀² + 2 b u₀ u₁ + d u₁²` with `a = A'' x + C'' x * D y`, `b = C' x * D' y` and
-`d = B'' y + C x * D'' y`. -/
+/-- The Morse index of $`A(x) + B(y) + C(x) \cdot D(y)` is the negative index of its Hessian
+quadratic form read through the coordinates of the plane, the binary form
+$`a u_0^2 + 2 b u_0 u_1 + d u_1^2` with $`a = A''(x) + C''(x) \cdot D(y)`, $`b = C'(x) \cdot D'(y)`
+and $`d = B''(y) + C(x) \cdot D''(y)`. -/
 private theorem morseIndex_sumAddProd_eq_sigNeg {z : EuclideanSpace ℝ (Fin 2)} :
     morseIndex (sumAddProd A B C D) z = sigNeg ((hessianQuadraticForm (sumAddProd A B C D) z).comp
       (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toLinearMap) := by
@@ -377,9 +389,10 @@ private theorem hessianQuadraticForm_sumAddProd_comp {z : EuclideanSpace ℝ (Fi
         (deriv (deriv B) (z 1) + C (z 0) * deriv (deriv D) (z 1)) * u 1 ^ 2 := by
   simp [hessianQuadraticForm_sumAddProd z hA hB hC hD]
 
-/-- **The Morse index of `A x + B y + C x * D y` with positive semidefinite Hessian.** At a point
-where the Hessian matrix has positive entry `a = A'' x + C'' x * D y` and non-negative determinant
-`a d - b²`, with `b = C' x * D' y` and `d = B'' y + C x * D'' y`, the Morse index is `0`. -/
+/-- *The Morse index of $`A(x) + B(y) + C(x) \cdot D(y)` with positive semidefinite Hessian.* At a
+point where the Hessian matrix has positive entry $`a = A''(x) + C''(x) \cdot D(y)` and non-negative
+determinant $`a d - b^2`, with $`b = C'(x) \cdot D'(y)` and $`d = B''(y) + C(x) \cdot D''(y)`, the
+Morse index is $`0`. -/
 theorem morseIndex_sumAddProd_eq_zero {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))
@@ -392,10 +405,10 @@ theorem morseIndex_sumAddProd_eq_zero {z : EuclideanSpace ℝ (Fin 2)}
   exact QuadraticForm.sigNeg_eq_zero_of_discrim_nonpos
     (hessianQuadraticForm_sumAddProd_comp hA hB hC hD) ha (by rw [discrim]; linarith)
 
-/-- **The Morse index of `A x + B y + C x * D y` when the Hessian determinant is negative.** At a
-point where the determinant `a d - b²` of the Hessian matrix is negative, with
-`a = A'' x + C'' x * D y`, `b = C' x * D' y` and `d = B'' y + C x * D'' y`, the Morse index is
-`1`. -/
+/-- *The Morse index of $`A(x) + B(y) + C(x) \cdot D(y)` when the Hessian determinant is negative.*
+At a point where the determinant $`a d - b^2` of the Hessian matrix is negative, with
+$`a = A''(x) + C''(x) \cdot D(y)`, $`b = C'(x) \cdot D'(y)` and $`d = B''(y) + C(x) \cdot D''(y)`,
+the Morse index is $`1`. -/
 theorem morseIndex_sumAddProd_eq_one {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))
@@ -407,9 +420,10 @@ theorem morseIndex_sumAddProd_eq_one {z : EuclideanSpace ℝ (Fin 2)}
   exact QuadraticForm.sigNeg_eq_one_of_discrim_pos
     (hessianQuadraticForm_sumAddProd_comp hA hB hC hD) (by rw [discrim]; linarith)
 
-/-- **The Morse index of `A x + B y + C x * D y` with negative definite Hessian.** At a point where
-the Hessian matrix has negative entry `a = A'' x + C'' x * D y` and positive determinant `a d - b²`,
-with `b = C' x * D' y` and `d = B'' y + C x * D'' y`, the Morse index is `2`. -/
+/-- *The Morse index of $`A(x) + B(y) + C(x) \cdot D(y)` with negative definite Hessian.* At a point
+where the Hessian matrix has negative entry $`a = A''(x) + C''(x) \cdot D(y)` and positive
+determinant $`a d - b^2`, with $`b = C'(x) \cdot D'(y)` and $`d = B''(y) + C(x) \cdot D''(y)`, the
+Morse index is $`2`. -/
 theorem morseIndex_sumAddProd_eq_two {z : EuclideanSpace ℝ (Fin 2)}
     (hA : ContDiffAt ℝ 2 A (z 0)) (hB : ContDiffAt ℝ 2 B (z 1))
     (hC : ContDiffAt ℝ 2 C (z 0)) (hD : ContDiffAt ℝ 2 D (z 1))

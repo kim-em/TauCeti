@@ -14,88 +14,95 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.Lojasiewicz.Comparison
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Bott lemma in product coordinates
 
-Let `f (b, v)` be a function on a product `P × F` of finite-dimensional spaces whose zero section
-`P × {0}` consists of critical points near `a`. Differentiating `b ↦ Df(b, 0) = 0` shows that the
-base directions `P × {0}` lie in the kernel of the Hessian at `(a, 0)`
-(`TauCeti.fderiv_fderiv_apply_inl_eq_zero`). The zero section is a **nondegenerate**, or
-**Morse–Bott**, critical submanifold at `(a, 0)` when this kernel is no larger. Then the
-restriction of the Hessian to the fibre `{a} × F`, the vertical Hessian, is invertible
-(`TauCeti.isInvertible_fderiv_fderiv_slice_right_of_ker_le`): a vector of the fibre in its kernel
-pairs to zero with the fibre directions, and with the base directions by symmetry, so it lies in
-the kernel of the Hessian, which meets the fibre only in `0`.
+Let $`f(b, v)` be a function on a product $`P \times F` of finite-dimensional spaces whose zero
+section $`P \times \{0\}` consists of critical points near $`a`. Differentiating
+$`b \mapsto Df(b, 0) = 0` shows that the base directions $`P \times \{0\}` lie in the kernel of the
+Hessian at $`(a, 0)` ({name}`TauCeti.fderiv_fderiv_apply_inl_eq_zero`). The zero section is a
+*nondegenerate*, or *Morse–Bott*, critical submanifold at $`(a, 0)` when this kernel is no larger.
+Then the restriction of the Hessian to the fibre $`\{a\} \times F`, the vertical Hessian, is
+invertible ({forward}`TauCeti.isInvertible_fderiv_fderiv_slice_right_of_ker_le`): a vector of the
+fibre in its kernel pairs to zero with the fibre directions, and with the base directions by
+symmetry, so it lies in the kernel of the Hessian, which meets the fibre only in $`0`.
 
-The same kernel condition makes the zero section isolated among the critical points: near
-`(a, 0)`, the derivative of `f` vanishes exactly on the zero section
-(`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`), since the derivative of `Df` at `(a, 0)`
-is injective on the fibre directions.
+The same kernel condition makes the zero section isolated among the critical points: near $`(a, 0)`,
+the derivative of $`f` vanishes exactly on the zero section
+({forward}`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`), since the derivative of $`Df` at
+$`(a, 0)` is injective on the fibre directions.
 
-Quantitatively, the derivative in the fibre directions grows linearly with the distance to the
-zero section: near `(a, 0)`, `‖Df(z) ∘ inr‖ ≥ c ‖z.2‖` for some `c > 0`
-(`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`), and hence `‖Df(z)‖ ≥ c ‖z.2‖`
-(`TauCeti.exists_mul_norm_snd_le_norm_fderiv`). On the other hand, near a point of any critical
-zero section the critical value is constant along it, and the energy difference is quadratic in the
-distance to it,
-`|f z - f (a, 0)| ≤ C ‖z.2‖ ^ 2` (`TauCeti.exists_abs_sub_le_mul_norm_snd_sq`). Together these give
-the **Morse–Bott form of Łojasiewicz's gradient inequality** with exponent `1 / 2`,
-`lam * |f z - f (a, 0)| ≤ ‖Df(z)‖ ^ 2`
-(`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`). It is the input for the exponential
-convergence of gradient trajectories to points of a Morse–Bott critical submanifold, exactly as at
-a nondegenerate critical point, although near a Morse–Bott zero section the critical points need
-not be isolated.
+Quantitatively, the derivative in the fibre directions grows linearly with the distance to the zero
+section: near $`(a, 0)`, $`\|Df(z) \circ \operatorname{inr}\| \ge c \|z_2\|` for some $`c > 0`
+({forward}`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`), and hence
+$`\|Df(z)\| \ge c \|z_2\|` ({forward}`TauCeti.exists_mul_norm_snd_le_norm_fderiv`). On the other
+hand, near a point of any critical zero section the critical value is constant along it, and the
+energy difference is quadratic in the distance to it, $`|f(z) - f(a, 0)| \le C \|z_2\|^2`
+({forward}`TauCeti.exists_abs_sub_le_mul_norm_snd_sq`). Together these give the *Morse–Bott form of
+Łojasiewicz's gradient inequality* with exponent $`1 / 2`,
+$`\mathit{lam} \cdot |f(z) - f(a, 0)| \le \|Df(z)\|^2`
+({forward}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`). It is the input for the
+exponential convergence of gradient trajectories to points of a Morse–Bott critical submanifold,
+exactly as at a nondegenerate critical point, although near a Morse–Bott zero section the critical
+points need not be isolated.
 
-With the parametric Morse lemma this gives the **Morse–Bott lemma** in product coordinates
-(`TauCeti.exists_morseBott_chart_of_contDiffOn`): if `f` is `C^{n+2}` near `(a, 0)`, with
-`1 ≤ n ≤ ∞`, there is a `C^n` change of fibre coordinates `ψ` preserving the base parameter and
-fixing the zero section in which `f` is its constant critical value plus half the vertical Hessian,
-`f z = f (a, 0) + ½ D²(f (z.1, ·))(0) ((ψ z).2, (ψ z).2)`, and the vertical Hessian is invertible
-along the whole zero section of the chart.
+With the parametric Morse lemma this gives the *Morse–Bott lemma* in product coordinates
+({forward}`TauCeti.exists_morseBott_chart_of_contDiffOn`): if $`f` is $`C^{n+2}` near $`(a, 0)`,
+with $`1 \le n \le \infty`, there is a $`C^n` change of fibre coordinates $`\psi` preserving the
+base parameter and fixing the zero section in which $`f` is its constant critical value plus half
+the vertical Hessian,
+$`f(z) = f(a, 0) + \tfrac{1}{2} D^2(f(z_1, \cdot))(0)((\psi(z))_2, (\psi(z))_2)`, and the vertical
+Hessian is invertible along the whole zero section of the chart.
 
-The vertical Hessians vary with the base point, but near `a` they are all congruent to the one at
-`a`, by a `C^n` family of invertible operators
-(`TauCeti.exists_congruence_fderiv_fderiv_slice_right`). Following these operators by
-Sylvester coordinates of the vertical Hessian at `a` normalizes the fibre form
-(`OpenPartialHomeomorph.exists_normalized_morseBott_chart`). This is the **normalized Morse–Bott
-lemma** (`TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`): in a `C^n` chart onto an
-open subset of `P × ℝᵐ`, `m = dim F`, preserving the base parameter and fixing the zero section,
+The vertical Hessians vary with the base point, but near $`a` they are all congruent to the one at
+$`a`, by a $`C^n` family of invertible operators
+({forward}`TauCeti.exists_congruence_fderiv_fderiv_slice_right`). Following these operators by
+Sylvester coordinates of the vertical Hessian at $`a` normalizes the fibre form
+({forward}`OpenPartialHomeomorph.exists_normalized_morseBott_chart`). This is the *normalized
+Morse–Bott lemma* ({forward}`TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`): in a $`C^n`
+chart onto an open subset of $`P \times \mathbb{R}^m`, $`m = \dim F`, preserving the base parameter
+and fixing the zero section,
 
-`f z = f (a, 0) - Σ_{i < λ} (ψ z).2ᵢ² + Σ_{i ≥ λ} (ψ z).2ᵢ²`,
+$`f(z) = f(a, 0) - \sum_{i < \lambda} (\psi(z))_{2,i}^2 + \sum_{i \ge \lambda} (\psi(z))_{2,i}^2`,
 
-where `λ` is the Morse index of `f` at `(a, 0)`. That index is the index of the vertical Hessian
-(`TauCeti.morseIndex_slice_right`), since the base directions are null for the Hessian and
-orthogonal to the fibre.
+where $`\lambda` is the Morse index of $`f` at $`(a, 0)`. That index is the index of the vertical
+Hessian ({name}`TauCeti.morseIndex_slice_right`), since the base directions are null for the Hessian
+and orthogonal to the fibre.
 
 ## Main declarations
 
-* `TauCeti.isInvertible_fderiv_fderiv_slice_right_of_ker_le`: the vertical Hessian at a
+* {forward}`TauCeti.isInvertible_fderiv_fderiv_slice_right_of_ker_le`: the vertical Hessian at a
   Morse–Bott point of the zero section is invertible.
-* `TauCeti.isNondegenerateCriticalPoint_slice_right_of_ker_le`: at a Morse–Bott point of the zero
-  section, the restriction of `f` to the normal fibre has a nondegenerate critical point at `0`.
-* `TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`: near a Morse–Bott point of the zero
+* {forward}`TauCeti.isNondegenerateCriticalPoint_slice_right_of_ker_le`: at a Morse–Bott point of
+  the zero section, the restriction of $`f` to the normal fibre has a nondegenerate critical point
+  at $`0`.
+* {forward}`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`: near a Morse–Bott point of the zero
   section, the critical points are exactly the points of the zero section.
-* `TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`,
-  `TauCeti.exists_mul_norm_snd_le_norm_fderiv`: near a Morse–Bott point of the zero section, the
-  fibre derivative, and hence the differential, is bounded below by a multiple of the distance to
-  the zero section.
-* `TauCeti.exists_abs_sub_le_mul_norm_snd_sq`: near a point of a critical zero section, the energy
-  difference is bounded by a multiple of the squared distance to it.
-* `TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`: the Morse–Bott form of
+* {forward}`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`,
+  {forward}`TauCeti.exists_mul_norm_snd_le_norm_fderiv`: near a Morse–Bott point of the zero
+  section, the fibre derivative, and hence the differential, is bounded below by a multiple of the
+  distance to the zero section.
+* {forward}`TauCeti.exists_abs_sub_le_mul_norm_snd_sq`: near a point of a critical zero section, the
+  energy difference is bounded by a multiple of the squared distance to it.
+* {forward}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`: the Morse–Bott form of
   Łojasiewicz's gradient inequality.
-* `TauCeti.exists_morseBott_chart_of_contDiffOn`: the Morse–Bott lemma in product coordinates.
-* `TauCeti.exists_congruence_fderiv_fderiv_slice_right`: nearby vertical Hessians are congruent
-  by a `C^n` family of invertible operators.
-* `OpenPartialHomeomorph.exists_normalized_morseBott_chart`: normalizing the fibre form of a
-  chart in which a function is a constant plus half its vertical Hessian.
-* `TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`: the normalized Morse–Bott lemma in
-  product coordinates.
+* {forward}`TauCeti.exists_morseBott_chart_of_contDiffOn`: the Morse–Bott lemma in product
+  coordinates.
+* {forward}`TauCeti.exists_congruence_fderiv_fderiv_slice_right`: nearby vertical Hessians are
+  congruent by a $`C^n` family of invertible operators.
+* {forward}`OpenPartialHomeomorph.exists_normalized_morseBott_chart`: normalizing the fibre form of
+  a chart in which a function is a constant plus half its vertical Hessian.
+* {forward}`TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`: the normalized Morse–Bott
+  lemma in product coordinates.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
 -/
 
@@ -109,9 +116,10 @@ namespace TauCeti
 variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : P × F → ℝ} {a : P}
 
-/-- **The vertical Hessian at a Morse–Bott point is invertible.** If `f` is `C²` at `(a, 0)`, every
-point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian at `(a, 0)` consists of
-base directions, then the Hessian at `0` of the fibre restriction `v ↦ f (a, v)` is invertible. -/
+/-- *The vertical Hessian at a Morse–Bott point is invertible.* If {lean}`f` is $`C^2` at $`(a, 0)`,
+every point $`(b, 0)` with $`b` near {lean}`a` is critical, and the kernel of the Hessian at
+$`(a, 0)` consists of base directions, then the Hessian at $`0` of the fibre restriction
+$`v \mapsto f (a, v)` is invertible. -/
 theorem isInvertible_fderiv_fderiv_slice_right_of_ker_le [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -134,10 +142,10 @@ theorem isInvertible_fderiv_fderiv_slice_right_of_ker_le [FiniteDimensional ℝ 
   obtain ⟨u, hu⟩ := hker hmem
   simpa using (congrArg Prod.snd hu).symm
 
-/-- **The normal restriction at a Morse–Bott point is nondegenerate.** If `f` is `C²` at `(a, 0)`,
-every point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian at `(a, 0)`
-consists of base directions, then the restriction `v ↦ f (a, v)` of `f` to the fibre over `a` has a
-nondegenerate critical point at `0`. -/
+/-- *The normal restriction at a Morse–Bott point is nondegenerate.* If {lean}`f` is $`C^2` at
+$`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and the kernel of the Hessian
+at $`(a, 0)` consists of base directions, then the restriction $`v \mapsto f (a, v)` of {lean}`f` to
+the fibre over {lean}`a` has a nondegenerate critical point at $`0`. -/
 theorem isNondegenerateCriticalPoint_slice_right_of_ker_le [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -147,9 +155,9 @@ theorem isNondegenerateCriticalPoint_slice_right_of_ker_le [FiniteDimensional �
       ContinuousLinearMap.zero_comp],
     isInvertible_fderiv_fderiv_slice_right_of_ker_le hf hcrit hker⟩
 
-/-- **The critical value is locally constant along a critical zero section.** If every point
-`(b, 0)` with `b` near `a` is a critical point of `f` at which `f` is differentiable, then
-`f (b, 0) = f (a, 0)` for every `b` near `a`. -/
+/-- *The critical value is locally constant along a critical zero section.* If every point $`(b, 0)`
+with $`b` near {lean}`a` is a critical point of {lean}`f` at which {lean}`f` is differentiable, then
+$`f(b, 0) = f(a, 0)` for every $`b` near {lean}`a`. -/
 theorem eventually_apply_mk_zero_eq (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hdiff : ∀ᶠ b in 𝓝 a, DifferentiableAt ℝ f (b, 0)) :
     ∀ᶠ b in 𝓝 a, f (b, 0) = f (a, 0) := by
@@ -164,7 +172,7 @@ theorem eventually_apply_mk_zero_eq (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b
     (fun b hb ↦ by rw [fderivWithin_of_isOpen Metric.isOpen_ball hb, (hd b hb).fderiv])
     hb (Metric.mem_ball_self hr)
 
-/-- At a Morse–Bott point of a critical zero section, the differential of `f` has a strict
+/-- At a Morse–Bott point of a critical zero section, the differential of {lean}`f` has a strict
 derivative, the Hessian, which is injective on the fibre directions. -/
 private theorem hasStrictFDerivAt_fderiv_and_injective (hf : ContDiffAt ℝ 2 f (a, 0))
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -177,10 +185,10 @@ private theorem hasStrictFDerivAt_fderiv_and_injective (hf : ContDiffAt ℝ 2 f 
   obtain ⟨u, hu⟩ := hker (LinearMap.mem_ker.2 hv)
   simpa using (congrArg Prod.snd hu).symm
 
-/-- **A Morse–Bott zero section is isolated among critical points.** If `f` is `C²` at `(a, 0)`,
-every point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian at `(a, 0)`
-consists of base directions, then near `(a, 0)` the critical points of `f` are exactly the points
-of the zero section. -/
+/-- *A Morse–Bott zero section is isolated among critical points.* If {lean}`f` is $`C^2` at
+$`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and the kernel of the Hessian
+at $`(a, 0)` consists of base directions, then near $`(a, 0)` the critical points of {lean}`f` are
+exactly the points of the zero section. -/
 theorem eventually_fderiv_eq_zero_iff_snd_eq_zero [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -188,11 +196,11 @@ theorem eventually_fderiv_eq_zero_iff_snd_eq_zero [FiniteDimensional ℝ F]
   have h := hasStrictFDerivAt_fderiv_and_injective hf hker
   h.1.eventually_apply_eq_zero_iff_snd_eq_zero hcrit h.2
 
-/-- **Near a Morse–Bott zero section the fibre derivative grows linearly with the distance to
-it.** If `f` is `C²` at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, and the
-kernel of the Hessian at `(a, 0)` consists of base directions, then near `(a, 0)` the derivative of
-`f` in the fibre directions, `Df(z) ∘ inr`, has norm at least a fixed positive multiple of
-`‖z.2‖`. -/
+/-- *Near a Morse–Bott zero section the fibre derivative grows linearly with the distance to it.* If
+{lean}`f` is $`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and
+the kernel of the Hessian at $`(a, 0)` consists of base directions, then near $`(a, 0)` the
+derivative of {lean}`f` in the fibre directions, $`Df(z) \circ \operatorname{inr}`, has norm at
+least a fixed positive multiple of $`\|z_2\|`. -/
 theorem exists_mul_norm_snd_le_norm_fderiv_comp_inr [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -217,11 +225,12 @@ theorem exists_mul_norm_snd_le_norm_fderiv_comp_inr [FiniteDimensional ℝ F]
     simpa [T, fderiv_fderiv_slice_right_apply hf] using congr($hv w)
   exact (T.hasStrictFDerivAt.comp (a, 0) hstrict).exists_mul_norm_snd_le_norm_apply hzero hinj
 
-/-- **Near a Morse–Bott zero section the differential grows linearly with the distance to it.**
-If `f` is `C²` at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, and the kernel of
-the Hessian at `(a, 0)` consists of base directions, then near `(a, 0)` the differential of `f` at
-`z` has norm at least a fixed positive multiple of `‖z.2‖`. This follows from the stronger bound
-`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr` on the fibre derivative. -/
+/-- *Near a Morse–Bott zero section the differential grows linearly with the distance to it.* If
+{lean}`f` is $`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and
+the kernel of the Hessian at $`(a, 0)` consists of base directions, then near $`(a, 0)` the
+differential of {lean}`f` at $`z` has norm at least a fixed positive multiple of $`\|z_2\|`. This
+follows from the stronger bound {name}`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr` on the
+fibre derivative. -/
 theorem exists_mul_norm_snd_le_norm_fderiv [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -230,10 +239,10 @@ theorem exists_mul_norm_snd_le_norm_fderiv [FiniteDimensional ℝ F]
   exact ⟨c, hc, hcz.mono fun z hz ↦ hz.trans <| (ContinuousLinearMap.opNorm_comp_le _ _).trans <|
     mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ P F)⟩
 
-/-- **Near a critical zero section the energy difference is quadratic in the distance to it.** If
-`f` is `C²` at `(a, 0)` and every point `(b, 0)` with `b` near `a` is critical, then near `(a, 0)`
-the difference `|f z - f (a, 0)|` is at most a fixed multiple of `‖z.2‖ ^ 2`. No nondegeneracy is
-needed. -/
+/-- *Near a critical zero section the energy difference is quadratic in the distance to it.* If
+{lean}`f` is $`C^2` at $`(a, 0)` and every point $`(b, 0)` with $`b` near {lean}`a` is critical,
+then near $`(a, 0)` the difference $`|f(z) - f(a, 0)|` is at most a fixed multiple of $`\|z_2\|^2`.
+No nondegeneracy is needed. -/
 theorem exists_abs_sub_le_mul_norm_snd_sq (hf : ContDiffAt ℝ 2 f (a, 0))
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0) :
     ∃ C > 0, ∀ᶠ z in 𝓝 (a, (0 : F)), |f z - f (a, 0)| ≤ C * ‖z.2‖ ^ 2 := by
@@ -283,13 +292,13 @@ theorem exists_abs_sub_le_mul_norm_snd_sq (hf : ContDiffAt ℝ 2 f (a, 0))
     _ ≤ K * ‖z.2‖ * ‖z.2‖ := hkey
     _ ≤ (K + 1) * ‖z.2‖ ^ 2 := by nlinarith [norm_nonneg z.2, K.coe_nonneg]
 
-/-- **The Morse–Bott form of Łojasiewicz's gradient inequality.** If `f` is `C²` at `(a, 0)`, every
-point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian at `(a, 0)` consists of
-base directions, then near `(a, 0)` the absolute energy difference is bounded by a multiple of the
-squared norm of the differential: the Łojasiewicz inequality holds with exponent `1 / 2`, as at a
-nondegenerate critical point
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_fderiv_sq`), although the
-critical points near `(a, 0)` need not be isolated. -/
+/-- *The Morse–Bott form of Łojasiewicz's gradient inequality.* If {lean}`f` is $`C^2` at $`(a, 0)`,
+every point $`(b, 0)` with $`b` near {lean}`a` is critical, and the kernel of the Hessian at
+$`(a, 0)` consists of base directions, then near $`(a, 0)` the absolute energy difference is bounded
+by a multiple of the squared norm of the differential: the Łojasiewicz inequality holds with
+exponent $`1 / 2`, as at a nondegenerate critical point
+({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_fderiv_sq`), although the
+critical points near $`(a, 0)` need not be isolated. -/
 theorem exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -302,13 +311,13 @@ theorem exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le [FiniteDimensional ℝ F]
 
 variable [FiniteDimensional ℝ P] [FiniteDimensional ℝ F] {W : Set (P × F)} {n : ℕ∞}
 
-/-- **The Morse–Bott lemma in product coordinates.** Let `f` be `C^{n+2}` on a neighbourhood `W`
-of `(a, 0)`, with `1 ≤ n ≤ ∞`, such that every point `(b, 0)` with `b` near `a` is critical and the
-kernel of the Hessian at `(a, 0)` consists of base directions. Then there is a `C^n` chart `ψ`
-with product source `U ×ˢ V` in `W`, preserving the base parameter in both directions and fixing
-the zero section, such that on `U` the vertical Hessian is invertible and the critical value is
-constant, and on the source of `ψ` the function `f` is that critical value plus half the vertical
-Hessian read in the chart. -/
+/-- *The Morse–Bott lemma in product coordinates.* Let {lean}`f` be $`C^{n+2}` on a neighbourhood
+{lean}`W` of $`(a, 0)`, with $`1 \le n \le \infty`, such that every point $`(b, 0)` with $`b` near
+{lean}`a` is critical and the kernel of the Hessian at $`(a, 0)` consists of base directions. Then
+there is a $`C^n` chart $`\psi` with product source {forward_lean}`U ×ˢ V` in {lean}`W`, preserving
+the base parameter in both directions and fixing the zero section, such that on $`U` the vertical
+Hessian is invertible and the critical value is constant, and on the source of $`\psi` the function
+{lean}`f` is that critical value plus half the vertical Hessian read in the chart. -/
 theorem exists_morseBott_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, 0))
     (hf : ContDiffOn ℝ (n + 2) f W) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F))
@@ -359,10 +368,10 @@ theorem exists_morseBott_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, 0))
   rw [← hconst z.1 hz.1]
   exact hψf z (hsource ▸ ⟨(hball z.1 hz.1).1, hz.2⟩)
 
-/-- **The vertical Hessians are locally congruent.** If `g` is `C^{n+2}` near `(a, 0)` and its
-vertical Hessian `D²(g (a, ·))(0)` is invertible, then near `a` every vertical Hessian
-`D²(g (b, ·))(0)` is congruent to the one at `a` by a `C^n` family of invertible operators `R b`,
-equal to the identity at `a` and with `C^n` inverses. -/
+/-- *The vertical Hessians are locally congruent.* If {lean}`g` is $`C^{n+2}` near $`(a, 0)` and its
+vertical Hessian $`D^2(g (a, \cdot))(0)` is invertible, then near {lean}`a` every vertical Hessian
+$`D^2(g (b, \cdot))(0)` is congruent to the one at {lean}`a` by a $`C^n` family of invertible
+operators $`R(b)`, equal to the identity at {lean}`a` and with $`C^n` inverses. -/
 theorem exists_congruence_fderiv_fderiv_slice_right {g : P × F → ℝ}
     (hg : ∀ᶠ z in 𝓝 (a, 0), ContDiffAt ℝ (n + 2) g z)
     (hHa : (fderiv ℝ (fderiv ℝ (fun v ↦ g (a, v))) 0).IsInvertible) :
@@ -404,16 +413,18 @@ theorem exists_congruence_fderiv_fderiv_slice_right {g : P × F → ℝ}
       (hR.contDiffAt (hW.mem_nhds (hUsub hb).1))).contDiffWithinAt, fun b hb w w' ↦ ?_⟩
   rw [← hA, ContinuousLinearEquiv.coe_coe, hRB b (hUsub hb).1, (hUsub hb).2.1]
 
-/-- **Normalizing the fibre form of a Morse–Bott chart.** Let `ψ` be a `C^n` chart of `P × F` with
-product source `U ×ˢ V`, preserving the base coordinate in both directions and fixing the zero
-section, in which `g z = c + ½ D²(g (z.1, ·))(0) ((ψ z).2, (ψ z).2)`, where `g` is `C^{n+2}` near
-`(a, 0)` and its vertical Hessian at `a` is invertible. Then a base-dependent linear change of the
-fibre coordinates turns `ψ` into a `C^n` chart `ψ'` onto an open subset of `P × ℝᵐ`, `m = dim F`,
-with the same properties over a smaller base `U' ∋ a`, in which
+/-- *Normalizing the fibre form of a Morse–Bott chart.* Let {lean}`ψ` be a $`C^n` chart of
+$`P \times F` with product source {lean}`U ×ˢ V`, preserving the base coordinate in both directions
+and fixing the zero section, in which
+$`g(z) = c + \tfrac{1}{2} D^2(g(z_1, \cdot))(0)((\psi(z))_2, (\psi(z))_2)`, where {lean}`g` is
+$`C^{n+2}` near $`(a, 0)` and its vertical Hessian at {lean}`a` is invertible. Then a base-dependent
+linear change of the fibre coordinates turns {lean}`ψ` into a $`C^n` chart $`\psi'` onto an open
+subset of $`P \times \mathbb{R}^m`, $`m = \dim F`, with the same properties over a smaller base
+$`U' \ni a`, in which
 
-`g z = c - Σ_{i < λ} (ψ' z).2ᵢ² + Σ_{i ≥ λ} (ψ' z).2ᵢ²`,
+$`g(z) = c - \sum_{i < \lambda} (\psi'(z))_{2,i}^2 + \sum_{i \ge \lambda} (\psi'(z))_{2,i}^2`,
 
-where `λ` is the Morse index at `0` of the fibre restriction `v ↦ g (a, v)`. -/
+where $`\lambda` is the Morse index at $`0` of the fibre restriction $`v \mapsto g (a, v)`. -/
 theorem _root_.OpenPartialHomeomorph.exists_normalized_morseBott_chart
     (ψ : OpenPartialHomeomorph (P × F) (P × F)) {U : Set P} {V : Set F} (hU : IsOpen U)
     (haU : a ∈ U) (hsource : ψ.source = U ×ˢ V) (hψfst : ∀ z, (ψ z).1 = z.1)
@@ -480,14 +491,15 @@ theorem _root_.OpenPartialHomeomorph.exists_normalized_morseBott_chart
       simp [Φ, hψfst]
     rw [hψg z hz.1, ← hRH z.1 hz₁.2, hT, hψ'z]
 
-/-- **The normalized Morse–Bott lemma in product coordinates.** Under the hypotheses of
-`TauCeti.exists_morseBott_chart_of_contDiffOn`, there is a `C^n` chart `ψ` from a product
-neighbourhood `U ×ˢ V ⊆ W` of `(a, 0)` onto an open subset of `P × ℝᵐ`, `m = dim F`, preserving
-the base parameter in both directions and fixing the zero section, in which
+/-- *The normalized Morse–Bott lemma in product coordinates.* Under the hypotheses of
+{name}`TauCeti.exists_morseBott_chart_of_contDiffOn`, there is a $`C^n` chart $`\psi` from a product
+neighbourhood {forward_lean}`U ×ˢ V ⊆ W` of $`(a, 0)` onto an open subset of
+$`P \times \mathbb{R}^m`, $`m = \dim F`, preserving the base parameter in both directions and fixing
+the zero section, in which
 
-`f z = f (a, 0) - Σ_{i < λ} (ψ z).2ᵢ² + Σ_{i ≥ λ} (ψ z).2ᵢ²`
+$`f(z) = f(a, 0) - \sum_{i < \lambda} (\psi(z))_{2,i}^2 + \sum_{i \ge \lambda} (\psi(z))_{2,i}^2`
 
-on the whole source, where `λ` is the Morse index of `f` at `(a, 0)`. -/
+on the whole source, where $`\lambda` is the Morse index of {lean}`f` at $`(a, 0)`. -/
 theorem exists_normalized_morseBott_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, 0))
     (hf : ContDiffOn ℝ (n + 2) f W) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F))

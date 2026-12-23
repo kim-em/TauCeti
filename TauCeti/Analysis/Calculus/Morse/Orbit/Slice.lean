@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.LevelSlice
 
+set_option doc.verso true
+
 /-!
 # Connecting orbits and intermediate level sets
 
@@ -17,7 +19,7 @@ points of an unparametrized Morse trajectory space with a level slice, before an
 structure or compactification is constructed.
 
 The use of an intermediate level as a slice follows Audin--Damian,
-*Morse Theory and Floer Homology*, Chapter 2.
+_Morse Theory and Floer Homology_, Chapter 2.
 -/
 
 public section

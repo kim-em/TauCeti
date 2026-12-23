@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Calculus.Morse.FlowExistence
 public import TauCeti.Analysis.Calculus.Morse.LocalInvariantManifold
 public import TauCeti.Dynamics.Flow.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From local invariant disks to global stable sets
@@ -26,26 +29,31 @@ manifold structures and intersected to form Morse trajectory spaces.
 
 ## Main declarations
 
-* `mem_localInvariantSet_iff_negativeGradientFlow`: characterizes a local invariant set over an
-  order-connected time set using the global flow.
-* `stableSet_eq_biUnion_orbit_localInvariantSet_Ici`: a convergent forward local invariant set
-  generates the global stable set under the flow.
-* `unstableSet_eq_biUnion_orbit_localInvariantSet_Iic`: the backward-time counterpart.
-* `IsNondegenerateCriticalPoint.stableSet_eq_biUnion_orbit_localStableSet` and
-  `IsNondegenerateCriticalPoint.unstableSet_eq_biUnion_orbit_localUnstableSet`: the corresponding
-  statements for the local Lyapunov--Perron sets.
-* `IsNondegenerateCriticalPoint.exists_stableSet_eq_biUnion_orbit_localStableSet` and
-  `IsNondegenerateCriticalPoint.exists_unstableSet_eq_biUnion_orbit_localUnstableSet`: positive
-  radii for which the local sets generate the global stable and unstable sets.
-* `IsNondegenerateCriticalPoint.isEmbedding_stableGraph_orbit` and
-  `IsNondegenerateCriticalPoint.isEmbedding_unstableGraph_orbit`: flowing a graph over the stable
-  or unstable spectral subspace gives another topological embedding.
-* `contDiffAt_negativeGradientFlow_graph`: when a graph and the function are `C¹` and `C²`
-  respectively, its transported parameterization is `C¹`.
+* {forward (full := TauCeti.mem_localInvariantSet_iff_negativeGradientFlow)}`mem_localInvariantSet_iff_negativeGradientFlow`:
+  characterizes a local invariant set over an order-connected time set using the global flow.
+* {forward (full := TauCeti.stableSet_eq_biUnion_orbit_localInvariantSet_Ici)}`stableSet_eq_biUnion_orbit_localInvariantSet_Ici`:
+  a convergent forward local invariant set generates the global stable set under the flow.
+* {forward (full := TauCeti.unstableSet_eq_biUnion_orbit_localInvariantSet_Iic)}`unstableSet_eq_biUnion_orbit_localInvariantSet_Iic`:
+  the backward-time counterpart.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.stableSet_eq_biUnion_orbit_localStableSet)}`IsNondegenerateCriticalPoint.stableSet_eq_biUnion_orbit_localStableSet`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.unstableSet_eq_biUnion_orbit_localUnstableSet)}`IsNondegenerateCriticalPoint.unstableSet_eq_biUnion_orbit_localUnstableSet`:
+  the corresponding statements for the local Lyapunov--Perron sets.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_eq_biUnion_orbit_localStableSet)}`IsNondegenerateCriticalPoint.exists_stableSet_eq_biUnion_orbit_localStableSet`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_eq_biUnion_orbit_localUnstableSet)}`IsNondegenerateCriticalPoint.exists_unstableSet_eq_biUnion_orbit_localUnstableSet`:
+  positive radii for which the local sets generate the global stable and unstable sets.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.isEmbedding_stableGraph_orbit)}`IsNondegenerateCriticalPoint.isEmbedding_stableGraph_orbit`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.isEmbedding_unstableGraph_orbit)}`IsNondegenerateCriticalPoint.isEmbedding_unstableGraph_orbit`:
+  flowing a graph over the stable or unstable spectral subspace gives another topological embedding.
+* {forward (full := TauCeti.contDiffAt_negativeGradientFlow_graph)}`contDiffAt_negativeGradientFlow_graph`:
+  when a graph and the function are $`C^1` and $`C^2` respectively, its transported parameterization
+  is $`C^1`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -245,8 +253,8 @@ theorem unstableSet_eq_biUnion_orbit_localInvariantSet_Iic
 variable [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- A `C¹` graph remains `C¹` after transport by any fixed time of a globally defined
-negative-gradient flow of a `C²` function. This applies to both the stable and unstable graph maps
+/-- A $`C^1` graph remains $`C^1` after transport by any fixed time of a globally defined
+negative-gradient flow of a $`C^2` function. This applies to both the stable and unstable graph maps
 at a Morse critical point. -/
 theorem contDiffAt_negativeGradientFlow_graph (hf : LipschitzWith K (∇ f))
     (hfs : ContDiff ℝ 2 f) {g : E → E} {v : E} (hg : ContDiffAt ℝ 1 g v) (t : ℝ) :

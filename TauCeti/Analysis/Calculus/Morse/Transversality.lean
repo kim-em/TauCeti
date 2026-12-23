@@ -9,58 +9,62 @@ public import TauCeti.Analysis.Calculus.Morse.GlobalChart
 public import TauCeti.Analysis.Calculus.TransverseIntersection
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Analysis.Calculus.Morse.RegularLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse intersections of unstable and stable manifolds
 
-Let `p` and `q` be nondegenerate critical points of a globally `C²` function `f` with globally
+Let $`p` and $`q` be nondegenerate critical points of a globally $`C^2` function $`f` with globally
 Lipschitz gradient on a finite-dimensional real inner product space. The points of
-`W^u(p) ∩ W^s(q)`, the intersection of the unstable set of `p` with the stable set of `q`, are the
-points lying on trajectories of the negative-gradient flow running from `p` to `q`. The
-**Morse–Smale condition**
-asks that these two embedded submanifolds meet transversally: at every common point `y`, their
-tangent spaces span the ambient space. Tangent spaces are taken intrinsically, as spans of the
-tangent cones `tangentConeAt ℝ _ y`.
+$`W^u(p) \cap W^s(q)`, the intersection of the unstable set of $`p` with the stable set of $`q`, are
+the points lying on trajectories of the negative-gradient flow running from $`p` to $`q`. The
+*Morse–Smale condition* asks that these two embedded submanifolds meet transversally: at every
+common point $`y`, their tangent spaces span the ambient space. Tangent spaces are taken
+intrinsically, as spans of the tangent cones $`\operatorname{tangentConeAt}(\mathbb{R}_y)`.
 
-This file proves the two basic consequences of transversality at a point `y` of
-`W^u(p) ∩ W^s(q)`.
+This file proves the two basic consequences of transversality at a point $`y` of
+$`W^u(p) \cap W^s(q)`.
 
-* Near `y`, the intersection is an embedded `C¹` submanifold of dimension
-  `morseIndex f p - morseIndex f q`: a `C¹` chart with `C¹` inverse flattens it onto the
-  intersection of the two tangent spaces, which is its own tangent space at `y`, of dimension `d`
-  with `d + morseIndex f q = morseIndex f p`. This is the set of points on connecting
-  trajectories, each trajectory counted once for every one of its points (the parametrized
-  trajectory locus). The space of unparametrized trajectories, whose points the Morse
-  differential counts, is modelled by a level slice of this locus, of dimension one fewer:
-  see `TauCeti.Analysis.Calculus.Morse.TrajectorySpace`.
-* If `p ≠ q`, the Morse index drops strictly: `morseIndex f q < morseIndex f p`. The velocity
-  `-∇f y` of the trajectory through `y` is tangent to both invariant sets and is nonzero, so the
+* Near $`y`, the intersection is an embedded $`C^1` submanifold of dimension
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q)`: a $`C^1` chart with $`C^1`
+  inverse flattens it onto the intersection of the two tangent spaces, which is its own tangent
+  space at $`y`, of dimension $`d` with
+  $`d + \operatorname{morseIndex}(f, q) = \operatorname{morseIndex}(f, p)`. This is the set of
+  points on connecting trajectories, each trajectory counted once for every one of its points (the
+  parametrized trajectory locus). The space of unparametrized trajectories, whose points the Morse
+  differential counts, is modelled by a level slice of this locus, of dimension one fewer: see
+  {module -checked}`TauCeti.Analysis.Calculus.Morse.TrajectorySpace`.
+* If $`p \ne q`, the Morse index drops strictly:
+  $`\operatorname{morseIndex}(f, q) < \operatorname{morseIndex}(f, p)`. The velocity $`-\nabla f y`
+  of the trajectory through $`y` is tangent to both invariant sets and is nonzero, so the
   intersection has positive dimension.
 
-The tangent spaces themselves have the expected dimensions: `morseIndex f p` for the unstable set
-of `p`, and the complementary dimension for the stable set of `q`.
+The tangent spaces themselves have the expected dimensions: $`\operatorname{morseIndex}(f, p)` for
+the unstable set of $`p`, and the complementary dimension for the stable set of $`q`.
 
 ## Main results
 
-* `TauCeti.neg_gradient_mem_tangentConeAt_unstableSet_inter_stableSet`: the velocity of a
-  connecting trajectory is tangent to `W^u(p) ∩ W^s(q)`.
-* `TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_unstableSet` and
-  `TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_stableSet_add_morseIndex`: the
-  dimensions of the tangent spaces of the unstable and stable sets.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_chart`: a transverse
-  intersection of an unstable and a stable set is an embedded `C^n` submanifold, flattened onto
-  the intersection of the tangent spaces.
-* `TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet`: the
-  tangent space of the intersection is the intersection of the tangent spaces.
-* `finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex` (in the namespace
-  `TauCeti.IsNondegenerateCriticalPoint`): the intersection has dimension
-  `morseIndex f p - morseIndex f q`.
-* `TauCeti.IsNondegenerateCriticalPoint.morseIndex_lt_of_mem_unstableSet_inter_stableSet`: along a
-  transverse trajectory joining distinct critical points, the Morse index drops strictly.
+* {forward}`TauCeti.neg_gradient_mem_tangentConeAt_unstableSet_inter_stableSet`: the velocity of a
+  connecting trajectory is tangent to $`W^u(p) \cap W^s(q)`.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_unstableSet` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_stableSet_add_morseIndex`:
+  the dimensions of the tangent spaces of the unstable and stable sets.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_chart`: a
+  transverse intersection of an unstable and a stable set is an embedded $`C^n` submanifold,
+  flattened onto the intersection of the tangent spaces.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet`:
+  the tangent space of the intersection is the intersection of the tangent spaces.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex)}`finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex`
+  (in the namespace {name}`TauCeti.IsNondegenerateCriticalPoint`): the intersection has dimension
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q)`.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.morseIndex_lt_of_mem_unstableSet_inter_stableSet`:
+  along a transverse trajectory joining distinct critical points, the Morse index drops strictly.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (Morse–Smale condition) and Chapter 3 (spaces of trajectories).
 -/
 
@@ -74,9 +78,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {p q y : E} {K : ℝ≥0}
 
-/-- The velocity `-∇f y` of the negative-gradient trajectory through a point `y` of
-`W^u(p) ∩ W^s(q)` is tangent to `W^u(p) ∩ W^s(q)`, since the trajectory stays in this invariant
-set. -/
+/-- The velocity $`-\nabla f y` of the negative-gradient trajectory through a point {lean}`y` of
+$`W^u(p) \cap W^s(q)` is tangent to $`W^u(p) \cap W^s(q)`, since the trajectory stays in this
+invariant set. -/
 theorem neg_gradient_mem_tangentConeAt_unstableSet_inter_stableSet (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
     (hys : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -90,8 +94,8 @@ theorem neg_gradient_mem_tangentConeAt_unstableSet_inter_stableSet (hf : Lipschi
 
 namespace IsNondegenerateCriticalPoint
 
-/-- The tangent space of the unstable set of a Morse critical point `p`, at any of its points, has
-dimension the Morse index of `p`. -/
+/-- The tangent space of the unstable set of a Morse critical point {lean}`p`, at any of its points,
+has dimension the Morse index of {lean}`p`. -/
 theorem finrank_span_tangentConeAt_unstableSet (hp : IsNondegenerateCriticalPoint f p)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p) :
@@ -107,8 +111,8 @@ theorem finrank_span_tangentConeAt_unstableSet (hp : IsNondegenerateCriticalPoin
     (Submodule.isClosed_of_finiteDimensional _) hye hy hA,
     hp.contDiffAt.finrank_unstableLinearSubspace]
 
-/-- The tangent space of the stable set of a Morse critical point `q`, at any of its points, has
-dimension the ambient dimension minus the Morse index of `q`. -/
+/-- The tangent space of the stable set of a Morse critical point {lean}`q`, at any of its points,
+has dimension the ambient dimension minus the Morse index of {lean}`q`. -/
 theorem finrank_span_tangentConeAt_stableSet_add_morseIndex (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -124,11 +128,11 @@ theorem finrank_span_tangentConeAt_stableSet_add_morseIndex (hq : IsNondegenerat
     (Submodule.isClosed_of_finiteDimensional _) hye hy hA]
   exact hq.finrank_stableLinearSubspace_add_morseIndex
 
-/-- **Transverse unstable and stable sets meet in an embedded submanifold.** If the unstable set of
-a Morse critical point `p` and the stable set of a Morse critical point `q` meet transversally at
-`y`, then near `y` their intersection, the set of points lying on trajectories from `p` to `q`, is
-flattened by a `C^n` chart with `C^n` inverse onto the intersection of their tangent spaces, for
-`f` globally `C^(n+1)`. -/
+/-- *Transverse unstable and stable sets meet in an embedded submanifold.* If the unstable set of a
+Morse critical point {lean}`p` and the stable set of a Morse critical point {lean}`q` meet
+transversally at {lean}`y`, then near {lean}`y` their intersection, the set of points lying on
+trajectories from {lean}`p` to {lean}`q`, is flattened by a $`C^n` chart with $`C^n` inverse onto
+the intersection of their tangent spaces, for {lean}`f` globally $`C^{n+1}`. -/
 theorem exists_unstableSet_inter_stableSet_chart (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) {n : ℕ} (hn : 1 ≤ n) (hfs : ContDiff ℝ (n + 1) f)
     (hf : LipschitzWith K (∇ f))
@@ -161,9 +165,10 @@ theorem exists_unstableSet_inter_stableSet_chart (hp : IsNondegenerateCriticalPo
       (Submodule.isClosed_of_finiteDimensional _))
   exact ⟨e, hye, he, hes, isSliceChart_iff.1 hS⟩
 
-/-- **The tangent space of a transverse intersection.** If the unstable set of a Morse critical
-point `p` and the stable set of a Morse critical point `q` meet transversally at `y`, then the
-tangent space of `W^u(p) ∩ W^s(q)` at `y` is the intersection of their tangent spaces. -/
+/-- *The tangent space of a transverse intersection.* If the unstable set of a Morse critical point
+{lean}`p` and the stable set of a Morse critical point {lean}`q` meet transversally at {lean}`y`,
+then the tangent space of $`W^u(p) \cap W^s(q)` at {lean}`y` is the intersection of their tangent
+spaces. -/
 theorem span_tangentConeAt_unstableSet_inter_stableSet (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -190,10 +195,10 @@ theorem span_tangentConeAt_unstableSet_inter_stableSet (hp : IsNondegenerateCrit
     (Submodule.ClosedComplemented.of_finiteDimensional_quotient
       (Submodule.isClosed_of_finiteDimensional _))
 
-/-- **The intersection has dimension the index difference.** If the unstable set of a Morse
-critical point `p` and the stable set of a Morse critical point `q` meet transversally at `y`,
-then the tangent space of `W^u(p) ∩ W^s(q)` at `y` has dimension
-`morseIndex f p - morseIndex f q`. -/
+/-- *The intersection has dimension the index difference.* If the unstable set of a Morse critical
+point {lean}`p` and the stable set of a Morse critical point {lean}`q` meet transversally at
+{lean}`y`, then the tangent space of $`W^u(p) \cap W^s(q)` at {lean}`y` has dimension
+{lean}`morseIndex f p - morseIndex f q`. -/
 theorem finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex
     (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -213,11 +218,11 @@ theorem finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex
   have hs := hq.finrank_span_tangentConeAt_stableSet_add_morseIndex hfs hf hys
   omega
 
-/-- **The Morse index drops strictly along a transverse trajectory.** If a trajectory of the
-negative-gradient flow runs from a Morse critical point `p` to a different Morse critical point
-`q`, and the unstable set of `p` meets the stable set of `q` transversally at a point `y` of it,
-then `morseIndex f q < morseIndex f p`. Under the Morse–Smale condition, trajectories therefore
-only run from higher to lower index. -/
+/-- *The Morse index drops strictly along a transverse trajectory.* If a trajectory of the
+negative-gradient flow runs from a Morse critical point {lean}`p` to a different Morse critical
+point {lean}`q`, and the unstable set of {lean}`p` meets the stable set of {lean}`q` transversally
+at a point {lean}`y` of it, then {lean}`morseIndex f q < morseIndex f p`. Under the Morse–Smale
+condition, trajectories therefore only run from higher to lower index. -/
 theorem morseIndex_lt_of_mem_unstableSet_inter_stableSet (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hpq : p ≠ q) (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)

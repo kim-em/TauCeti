@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Monotone
 
+set_option doc.verso true
+
 /-!
 # Almost everywhere differentiability of monotone functions
 
@@ -17,7 +19,8 @@ public section
 
 open MeasureTheory Set
 
-/-- A function monotone on a set `s` is differentiable at almost every interior point of `s`. -/
+/-- A function monotone on a set {lean}`s` is differentiable at almost every interior point of
+{lean}`s`. -/
 theorem MonotoneOn.ae_differentiableAt_of_mem_interior {g : ℝ → ℝ} {s : Set ℝ}
     (hg : MonotoneOn g s) : ∀ᵐ x, x ∈ interior s → DifferentiableAt ℝ g x := by
   filter_upwards [hg.ae_differentiableWithinAt_of_mem] with x hx hxs

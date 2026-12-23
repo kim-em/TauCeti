@@ -8,65 +8,70 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Bott
 import TauCeti.Analysis.Calculus.ContDiff.Shear
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting lemma in product coordinates
 
-Let `f (b, v)` be a function on a product `P × F` and `(a, c)` a point at which `f` is critical
-in the fibre direction, `D(f (a, ·))(c) = 0`, with invertible vertical Hessian
-`D²(f (a, ·))(c)`. Nothing is assumed about the derivatives in the base direction, so `f` may be
-degenerate at `(a, c)` in an arbitrary way along `P`. The **splitting lemma** of Gromoll and
-Meyer separates the nondegenerate fibre directions from the base: near `(a, c)`, after a change
-of coordinates preserving the base parameter,
+Let $`f(b, v)` be a function on a product $`P \times F` and $`(a, c)` a point at which $`f` is
+critical in the fibre direction, $`D(f (a, \cdot))(c) = 0`, with invertible vertical Hessian
+$`D^2(f (a, \cdot))(c)`. Nothing is assumed about the derivatives in the base direction, so $`f` may
+be degenerate at $`(a, c)` in an arbitrary way along $`P`. The *splitting lemma* of Gromoll and
+Meyer separates the nondegenerate fibre directions from the base: near $`(a, c)`, after a change of
+coordinates preserving the base parameter,
 
-`f (b, v) = g b - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`,
+$`f(b, v) = g(b) - \sum_{i < \lambda} y_i^2 + \sum_{i \ge \lambda} y_i^2`,
 
-where `g b = f (b, h b)` is the *reduced function* along the section `h` of vertical critical
-points, and `λ` is the Morse index of `f (a, ·)` at `c`. Taking for `P` the kernel of the Hessian
-of a function at a degenerate critical point, together with any parameters, this reduces the
-study of the function or family near the point to the reduced function on the kernel: this is the
-first step of the normal forms of degenerate critical points, such as the birth–death normal form
-of `TauCeti.birthDeathPotential` for one-parameter families of functions.
+where $`g(b) = f(b, h(b))` is the _reduced function_ along the section $`h` of vertical critical
+points, and $`\lambda` is the Morse index of $`f (a, \cdot)` at $`c`. Taking for $`P` the kernel of
+the Hessian of a function at a degenerate critical point, together with any parameters, this reduces
+the study of the function or family near the point to the reduced function on the kernel: this is
+the first step of the normal forms of degenerate critical points, such as the birth–death normal
+form of {name (scope := "TauCeti.Analysis.Calculus.Morse.BirthDeath")}`TauCeti.birthDeathPotential`
+for one-parameter families of functions.
 
-**The section of vertical critical points.** By the implicit function theorem applied to the
-vertical derivative `(b, v) ↦ D(f (b, ·))(v)`, there is a `C^n` section `h` with `h a = c` whose
-graph consists of vertical critical points, and near `(a, c)` it consists of all of them
-(`TauCeti.exists_vertical_critical_section_of_contDiffOn`, in
-`TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation`, which continues critical points in
-families). Along such a section, the critical
-points of `f` near `(a, h a)` are exactly the points `(b, h b)` where `b` is a critical point of
-the reduced function `b ↦ f (b, h b)`
-(`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_and_fderiv_comp_graph_eq_zero`), since the
-derivative of the reduced function is the base derivative of `f` along the graph.
+*The section of vertical critical points.* By the implicit function theorem applied to the vertical
+derivative $`(b, v) \mapsto D(f (b, \cdot))(v)`, there is a $`C^n` section $`h` with $`h(a) = c`
+whose graph consists of vertical critical points, and near $`(a, c)` it consists of all of them
+({name (scope := "TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation")}`TauCeti.exists_vertical_critical_section_of_contDiffOn`,
+in {module -checked}`TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation`, which continues
+critical points in families). Along such a section, the critical points of $`f` near $`(a, h(a))`
+are exactly the points $`(b, h(b))` where $`b` is a critical point of the reduced function
+$`b \mapsto f(b, h(b))`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation")}`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_and_fderiv_comp_graph_eq_zero`),
+since the derivative of the reduced function is the base derivative of $`f` along the graph.
 
-**The chart.** Given a `C^{n+2}` section `h` of vertical critical points, the shifted family
-`(b, w) ↦ f (b, w + h b) - f (b, h b)` vanishes on the zero section, which consists of vertical
-critical points, and its vertical Hessian at `a` is that of `f`. The parametric Morse lemma
-`TauCeti.exists_parametric_morse_chart_of_contDiffOn` applies to it, and composing with the shear
-`(b, v) ↦ (b, v - h b)` gives a `C^n` chart `ψ` preserving the base parameter in which
+*The chart.* Given a $`C^{n+2}` section $`h` of vertical critical points, the shifted family
+$`(b, w) \mapsto f(b, w + h(b)) - f(b, h(b))` vanishes on the zero section, which consists of
+vertical critical points, and its vertical Hessian at $`a` is that of $`f`. The parametric Morse
+lemma {name}`TauCeti.exists_parametric_morse_chart_of_contDiffOn` applies to it, and composing with
+the shear $`(b, v) \mapsto (b, v - h b)` gives a $`C^n` chart $`\psi` preserving the base parameter
+in which
 
-`f z = f (z.1, h z.1) + ½ D²(f (z.1, ·))(h z.1) ((ψ z).2, (ψ z).2)`
+$`f(z) = f(z_1, h(z_1)) + \tfrac{1}{2} D^2(f(z_1, \cdot))(h(z_1))((\psi(z))_2, (\psi(z))_2)`
 
-(`TauCeti.exists_splitting_chart_of_contDiffOn`). Normalizing the fibre form as in the Morse–Bott
-lemma (`OpenPartialHomeomorph.exists_normalized_morseBott_chart`) gives the sum of squares above
-(`TauCeti.exists_normalized_splitting_chart_of_contDiffOn`). When `h` is the zero section and the
-zero section is critical, the reduced function is constant and these are the Morse–Bott lemmas
-`TauCeti.exists_morseBott_chart_of_contDiffOn` and
-`TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`.
+({forward}`TauCeti.exists_splitting_chart_of_contDiffOn`). Normalizing the fibre form as in the
+Morse–Bott lemma ({name}`OpenPartialHomeomorph.exists_normalized_morseBott_chart`) gives the sum of
+squares above ({forward}`TauCeti.exists_normalized_splitting_chart_of_contDiffOn`). When $`h` is the
+zero section and the zero section is critical, the reduced function is constant and these are the
+Morse–Bott lemmas {name}`TauCeti.exists_morseBott_chart_of_contDiffOn` and
+{name}`TauCeti.exists_normalized_morseBott_chart_of_contDiffOn`.
 
-The implicit function theorem gives a section one derivative less regular than `f`, and the
-chart needs a `C^{n+2}` section, so a `C^{n+3}` family gives a `C^n` chart.
+The implicit function theorem gives a section one derivative less regular than $`f`, and the
+chart needs a $`C^{n+2}` section, so a $`C^{n+3}` family gives a $`C^n` chart.
 
 ## Main declarations
 
-* `TauCeti.exists_splitting_chart_of_contDiffOn`: the splitting lemma with the vertical Hessian
-  as fibre form.
-* `TauCeti.exists_normalized_splitting_chart_of_contDiffOn`: the splitting lemma with a sum of
-  squares as fibre form.
+* {forward}`TauCeti.exists_splitting_chart_of_contDiffOn`: the splitting lemma with the vertical
+  Hessian as fibre form.
+* {forward}`TauCeti.exists_normalized_splitting_chart_of_contDiffOn`: the splitting lemma with a sum
+  of squares as fibre form.
 
 ## References
 
-* D. Gromoll and W. Meyer, *On differentiable functions with isolated critical points*, Topology 8
+* D. Gromoll and W. Meyer, _On differentiable functions with isolated critical points_, Topology 8
   (1969), 361–369 (the splitting lemma).
 -/
 
@@ -81,8 +86,8 @@ variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : P × F → ℝ} {a : P}
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] in
-/-- The vertical Hessians of the shifted family `(b, w) ↦ f (b, w + h b) - f (b, h b)` are those
-of `f` translated by `h b`. -/
+/-- The vertical Hessians of the shifted family $`(b, w) \mapsto f(b, w + h(b)) - f(b, h(b))` are
+those of {lean}`f` translated by {lean}`h b`. -/
 private theorem fderiv_fderiv_shift (f : P × F → ℝ) (h : P → F) (b : P) (w : F) :
     fderiv ℝ (fderiv ℝ fun v ↦ f (b, v + h b) - f (b, h b)) w =
       fderiv ℝ (fderiv ℝ fun v ↦ f (b, v)) (w + h b) := by
@@ -91,12 +96,12 @@ private theorem fderiv_fderiv_shift (f : P × F → ℝ) (h : P → F) (b : P) (
   rw [hD]
   exact fderiv_fderiv_comp_add_right (fun v ↦ f (b, v)) (h b) w
 
-/-- Composing a chart `ψ₀` which preserves the base, fixes the zero section and has product source
-`U₁ ×ˢ V` with the shear along a `C^n` section `h` over an open set `U ⊇ U₁` gives a chart `ψ`
-with the same properties along the graph of `h`, whose source is the set of points `z` with
-`z.1 ∈ U₁` and `z.2 - h z.1 ∈ V`. An identity
-`f (z.1, z.2 + h z.1) - f (z.1, h z.1) = Q z.1 (ψ₀ z).2` for the shifted family on the source of
-`ψ₀` becomes `f z = f (z.1, h z.1) + Q z.1 (ψ z).2`. -/
+/-- Composing a chart {lean}`ψ₀` which preserves the base, fixes the zero section and has product
+source {lean}`U₁ ×ˢ V` with the shear along a $`C^n` section {lean}`h` over an open set
+$`U \supseteq U_1` gives a chart $`\psi` with the same properties along the graph of {lean}`h`,
+whose source is the set of points $`z` with $`z_1 \in U_1` and $`z_2 - h(z_1) \in V`. An identity
+$`f(z_1, z_2 + h(z_1)) - f(z_1, h(z_1)) = Q(z_1, (\psi_0(z))_2)` for the shifted family on the
+source of {lean}`ψ₀` becomes $`f(z) = f(z_1, h(z_1)) + Q(z_1, (\psi(z))_2)`. -/
 private theorem exists_shear_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {n : ℕ∞} {h : P → F} {U U₁ : Set P} {V : Set F} {W : Set (P × F)} (hU : IsOpen U)
     (hh : ContDiffOn ℝ n h U) (ψ₀ : OpenPartialHomeomorph (P × F) (P × G)) (hU₁U : U₁ ⊆ U)
@@ -141,8 +146,9 @@ private theorem exists_shear_trans {G : Type*} [NormedAddCommGroup G] [NormedSpa
 variable [FiniteDimensional ℝ P] [FiniteDimensional ℝ F] {n : ℕ∞} {h : P → F} {U : Set P}
   {W : Set (P × F)}
 
-/-- The shifted family `(b, w) ↦ f (b, w + h b) - f (b, h b)` along a `C^{n+2}` section `h` of
-vertical critical points has a parametric Morse chart over a base `U₁ ⊆ U`. -/
+/-- The shifted family $`(b, w) \mapsto f(b, w + h(b)) - f(b, h(b))` along a $`C^{n+2}` section
+{lean}`h` of vertical critical points has a parametric Morse chart over a base $`U_1 \subseteq U`.
+-/
 private theorem exists_shifted_parametric_morse_chart (hW : W ∈ 𝓝 (a, h a))
     (hf : ContDiffOn ℝ (n + 2) f W) (hU : IsOpen U) (haU : a ∈ U)
     (hh : ContDiffOn ℝ (n + 2) h U) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ f (b, v)) (h b) = 0)
@@ -198,18 +204,20 @@ private theorem exists_shifted_parametric_morse_chart (hW : W ∈ 𝓝 (a, h a))
     have hg0 : g (z.1, 0) = 0 := by simp [hg_def]
     rwa [hg0, zero_add, hgHess, zero_add] at hz'
 
-/-- **The splitting lemma in product coordinates.** Let `f` be `C^{n+2}` on a neighbourhood `W` of
-`(a, h a)`, with `1 ≤ n ≤ ∞`, where `h` is `C^{n+2}` on an open neighbourhood `U` of `a`, every
-point `(b, h b)` with `b ∈ U` is a critical point of the fibre restriction `v ↦ f (b, v)`, and the
-vertical Hessian at `(a, h a)` is invertible. Then there is a `C^n` chart `ψ` with source in `W`,
-preserving the base parameter in both directions and sending the graph of `h` to the zero section,
-on whose source
+/-- *The splitting lemma in product coordinates.* Let {lean}`f` be $`C^{n+2}` on a neighbourhood
+{lean}`W` of {lean}`(a, h a)`, with $`1 \le n \le \infty`, where {lean}`h` is $`C^{n+2}` on an open
+neighbourhood {lean}`U` of {lean}`a`, every point $`(b, h(b))` with $`b \in U` is a critical point
+of the fibre restriction $`v \mapsto f (b, v)`, and the vertical Hessian at {lean}`(a, h a)` is
+invertible. Then there is a $`C^n` chart $`\psi` with source in {lean}`W`, preserving the base
+parameter in both directions and sending the graph of {lean}`h` to the zero section, on whose source
 
-`f z = f (z.1, h z.1) + ½ D²(f (z.1, ·))(h z.1) ((ψ z).2, (ψ z).2)`.
+$`f(z) = f(z_1, h(z_1)) + \tfrac{1}{2} D^2(f(z_1, \cdot))(h(z_1))((\psi(z))_2, (\psi(z))_2)`.
 
-Its source is the set of points `z` with `z.1 ∈ U'` and `z.2 - h z.1 ∈ V`, for open
-neighbourhoods `U' ⊆ U` of `a` and `V` of `0`. A section `h` with these properties is supplied by
-`TauCeti.exists_vertical_critical_section_of_contDiffOn` for a `C^{n+3}` family. -/
+Its source is the set of points $`z` with $`z_1 \in U'` and $`z_2 - h(z_1) \in V`, for open
+neighbourhoods $`U' \subseteq U` of {lean}`a` and $`V` of $`0`. A section {lean}`h` with these
+properties is supplied by
+{name (scope := "TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation")}`TauCeti.exists_vertical_critical_section_of_contDiffOn`
+for a $`C^{n+3}` family. -/
 theorem exists_splitting_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, h a))
     (hf : ContDiffOn ℝ (n + 2) f W) (hU : IsOpen U) (haU : a ∈ U)
     (hh : ContDiffOn ℝ (n + 2) h U) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ f (b, v)) (h b) = 0)
@@ -230,16 +238,17 @@ theorem exists_splitting_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, h a))
       (fun b y ↦ (2 : ℝ)⁻¹ * fderiv ℝ (fderiv ℝ (fun v ↦ f (b, v))) (h b) y y) hψf
   exact ⟨ψ, U₁, V, hU₁, hV, haU₁, h0V, hU₁U, hsrc, hW', hfst, hgraph, hsymm, hC, hCinv, hψf'⟩
 
-/-- **The normalized splitting lemma in product coordinates.** Under the hypotheses of
-`TauCeti.exists_splitting_chart_of_contDiffOn`, there is a `C^n` chart `ψ` from a neighbourhood of
-`(a, h a)` in `W` onto an open subset of `P × ℝᵐ`, `m = dim F`, preserving the base parameter in
-both directions and sending the graph of `h` to the zero section, in which
+/-- *The normalized splitting lemma in product coordinates.* Under the hypotheses of
+{name}`TauCeti.exists_splitting_chart_of_contDiffOn`, there is a $`C^n` chart $`\psi` from a
+neighbourhood of {lean}`(a, h a)` in {lean}`W` onto an open subset of $`P \times \mathbb{R}^m`,
+$`m = \dim F`, preserving the base parameter in both directions and sending the graph of {lean}`h`
+to the zero section, in which
 
-`f z = f (z.1, h z.1) - Σ_{i < λ} (ψ z).2ᵢ² + Σ_{i ≥ λ} (ψ z).2ᵢ²`
+$`f(z) = f(z_1, h(z_1)) - \sum_{i < \lambda} (\psi(z))_{2,i}^2 + \sum_{i \ge \lambda} (\psi(z))_{2,i}^2`
 
-on the whole source, where `λ` is the Morse index of `v ↦ f (a, v)` at `h a`. Its source is the
-set of points `z` with `z.1 ∈ U'` and `z.2 - h z.1 ∈ V`, for open neighbourhoods `U' ⊆ U` of `a`
-and `V` of `0`. -/
+on the whole source, where $`\lambda` is the Morse index of $`v \mapsto f (a, v)` at {lean}`h a`.
+Its source is the set of points $`z` with $`z_1 \in U'` and $`z_2 - h(z_1) \in V`, for open
+neighbourhoods $`U' \subseteq U` of {lean}`a` and $`V` of $`0`. -/
 theorem exists_normalized_splitting_chart_of_contDiffOn (hW : W ∈ 𝓝 (a, h a))
     (hf : ContDiffOn ℝ (n + 2) f W) (hU : IsOpen U) (haU : a ∈ U)
     (hh : ContDiffOn ℝ (n + 2) h U) (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ f (b, v)) (h b) = 0)

@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.QuotientRange
 public import TauCeti.Analysis.Normed.Operator.QuotientRange
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Differentiability of coordinates for quotients by varying ranges
 
@@ -19,11 +21,11 @@ differentiability as the original family. Coordinate changes inherit this regula
 
 Applied to the differential of an immersion in manifold charts, this supplies
 local models for intrinsic normal fibres without choosing a Riemannian metric.
-The fibre equivalence is `ContinuousLinearMap.quotientRangeEquiv`; differentiability is
+The fibre equivalence is {name}`ContinuousLinearMap.quotientRangeEquiv`; differentiability is
 expressed on ambient representatives so it does not presuppose a differentiable structure
 on the total quotient bundle.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 the normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -54,7 +56,7 @@ theorem ContDiffWithinAt.quotientRangeCoordinate [CompleteSpace (E × G)]
     (contDiffWithinAt_const (c := ContinuousLinearMap.snd 𝕜 E G)).clm_comp
       (h.contDiffAt_map_inverse.comp_contDiffWithinAt x hcop)
 
-/-- Complementary coordinate operators are `C^n` at valid parameters for a `C^n` family. -/
+/-- Complementary coordinate operators are $`C^n` at valid parameters for a $`C^n` family. -/
 theorem ContDiffAt.quotientRangeCoordinate [CompleteSpace (E × G)]
     (hA : ContDiffAt 𝕜 n A x) (B : G →L[𝕜] F)
     (h : ((A x).coprod B).IsInvertible) :
@@ -62,14 +64,14 @@ theorem ContDiffAt.quotientRangeCoordinate [CompleteSpace (E × G)]
   rw [← contDiffWithinAt_univ] at hA ⊢
   exact hA.quotientRangeCoordinate B h
 
-/-- Complementary coordinates are `C^n` throughout an invertibility domain for a `C^n` family. -/
+/-- Complementary coordinates are $`C^n` throughout an invertibility domain for a $`C^n` family. -/
 theorem ContDiffOn.quotientRangeCoordinate [CompleteSpace (E × G)]
     (hA : ContDiffOn 𝕜 n A s) (B : G →L[𝕜] F)
     (h : ∀ x ∈ s, ((A x).coprod B).IsInvertible) :
     ContDiffOn 𝕜 n (fun y => (A y).quotientRangeCoordinate B) s :=
   fun x hx => (hA x hx).quotientRangeCoordinate B (h x hx)
 
-/-- A `C^n` family of operators which is split injective at one parameter admits `C^n`
+/-- A $`C^n` family of operators which is split injective at one parameter admits $`C^n`
 quotient coordinates with a fixed closed model fibre near that parameter. The neighbourhood
 is contained in the original open parameter domain. -/
 theorem ContDiffOn.exists_contDiffOn_quotientRangeCoordinate

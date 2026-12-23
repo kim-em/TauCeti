@@ -9,36 +9,41 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local contraction equation for Moser deformation
 
-Let `B₀` and `B₁` be families of bilinear forms which both agree at `x₀` with a fixed
-invertible bilinear form `L`. The contraction maps of `(1 - t) • B₀ x + t • B₁ x` are invertible
-on a single spatial neighbourhood of `x₀`, for every `t ∈ [0, 1]`. In fact, the time
+Let $`B_0` and $`B_1` be families of bilinear forms which both agree at $`x_0` with a fixed
+invertible bilinear form $`L`. The contraction maps of $`(1 - t) \cdot B_0 x + t \cdot B_1 x` are
+invertible on a single spatial neighbourhood of $`x_0`, for every $`t \in [0, 1]`. In fact, the time
 interval can also be enlarged to an open neighbourhood.
 
-For smooth `B₀`, `B₁` and a smooth one-form `α`, construct the jointly smooth vector field
-`X(t, x)` uniquely determined by
+For smooth $`B_0`, $`B_1` and a smooth one-form $`\alpha`, construct the jointly smooth vector field
+$`X(t, x)` uniquely determined by
 
-`((1 - t) • B₀ x + t • B₁ x) (X(t, x)) = -α x`.
+$`((1 - t) \cdot B_0 x + t \cdot B_1 x) (X(t, x)) = -\alpha x`.
 
 This is the local algebraic step in Moser's argument. By uniqueness, the solution is equivariant
-under every surjective linear symmetry of the data (`TauCeti.moserField_map_eq`). For Darboux's
-theorem `B₀` is the constant family `L`; for the relative Darboux theorem both families vary.
-Alternation and closedness of `B₀`, `B₁` are not needed for this step and are not imposed here.
+under every surjective linear symmetry of the data ({forward}`TauCeti.moserField_map_eq`). For
+Darboux's theorem $`B_0` is the constant family $`L`; for the relative Darboux theorem both families
+vary. Alternation and closedness of $`B_0`, $`B_1` are not needed for this step and are not imposed
+here.
 
-The analytic step is Moser's identity: for closed forms `ω₀`, `ω₁` with
-`ω₁ - ω₀ = dα`, a family of maps `ψₜ` moving along a field `Xₜ` with
-`ι_{Xₜ} ((1 - t) • ω₀ + t • ω₁) = -α` pulls `ω₁` back at time `1` to the pullback of `ω₀` at
-time `0` (`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`). The flow `ψₜ`
+The analytic step is Moser's identity: for closed forms $`\omega_0`, $`\omega_1` with
+$`\omega_1 - \omega_0 = d\alpha`, a family of maps $`\psi_t` moving along a field $`X_t` with
+$`\iota_{X_t} ((1 - t) \cdot \omega_0 + t \cdot \omega_1) = -\alpha` pulls $`\omega_1` back at time
+$`1` to the pullback of $`\omega_0` at time $`0`
+({forward}`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`). The flow $`\psi_t`
 itself and the Darboux chart are not constructed here.
 
-The argument follows McDuff--Salamon, *Introduction to Symplectic Topology*,
+The argument follows McDuff--Salamon, _Introduction to Symplectic Topology_,
 Section 3.2, and uses Mathlib's smooth inverse for continuous linear maps and
 its generalized tube lemma. Moser's identity combines the time derivative of pulled-back forms,
-`TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`, with Cartan's formula
-`TauCeti.lieDerivForm_eq_curryLeft_extDeriv_add`.
+{name}`TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`, with Cartan's formula
+{name}`TauCeti.lieDerivForm_eq_curryLeft_extDeriv_add`.
 -/
 
 public section
@@ -56,7 +61,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V
 
 /-- The straight-line family between two families of bilinear forms which agree at one point with
 an invertible bilinear form has invertible contraction maps on one neighbourhood, uniformly for
-all times in `[0, 1]`. The returned time neighbourhood is open, so subsequent smoothness is
+all times in $`[0, 1]`. The returned time neighbourhood is open, so subsequent smoothness is
 ordinary local smoothness, including at the endpoints. -/
 theorem exists_isOpen_isInvertible_sub_smul_add_smul (hL : L.IsInvertible)
     (hW : IsOpen W) (hx₀ : x₀ ∈ W) (hB₀ : ContinuousOn B₀ W) (hB₁ : ContinuousOn B₁ W)
@@ -97,8 +102,8 @@ theorem exists_isOpen_isInvertible_sub_smul_add_smul (hL : L.IsInvertible)
   intro p hp
   exact (hTU ⟨hp.1, hp.2.1⟩).2
 
-/-- Solve the local straight-line Moser contraction equation by a jointly `C^n` vector
-field, on an open time neighbourhood of `[0, 1]` and one spatial neighbourhood of `x₀`.
+/-- Solve the local straight-line Moser contraction equation by a jointly $`C^n` vector
+field, on an open time neighbourhood of $`[0, 1]` and one spatial neighbourhood of {lean}`x₀`.
 The displayed equivalence characterizes the solution uniquely without unfolding it.
 Closedness and alternation of the varying bilinear forms are separate geometric hypotheses. -/
 theorem exists_contDiffOn_moserField (hL : L.IsInvertible) {n : WithTop ℕ∞}
@@ -142,9 +147,10 @@ theorem exists_contDiffOn_moserField (hL : L.IsInvertible) {n : WithTop ℕ∞}
 
 omit [CompleteSpace V] in
 /-- The solution of a Moser contraction equation whose data are invariant under a surjective
-continuous linear map `e` is `e`-equivariant: if `X p` is characterized, at every point
-`p ∈ T ×ˢ U`, as the unique `v` with `A p v w = -a p.2 w` for all `w`, and `A` and `a` are
-invariant under `e` at `y`, then `X (t, e y) = e (X (t, y))`. -/
+continuous linear map {lean}`e` is {lean}`e`-equivariant: if $`X(p)` is characterized, at every
+point {forward_lean}`p ∈ T ×ˢ U`, as the unique $`v` with $`A(p)(v)(w) = -a(p_2)(w)` for all $`w`,
+and {lean}`A` and {lean}`a` are invariant under {lean}`e` at {lean}`y`, then
+{lean}`X (t, e y) = e (X (t, y))`. -/
 theorem moserField_map_eq {A : ℝ × V → V →L[ℝ] V →L[ℝ] ℝ} {a : V → V →L[ℝ] ℝ}
     {X : ℝ × V → V} {T : Set ℝ} {U : Set V}
     (hXeq : ∀ p ∈ T ×ˢ U, ∀ v : V, (∀ w : V, A p v w = -a p.2 w) ↔ v = X p) {t : ℝ} (ht : t ∈ T)
@@ -157,17 +163,19 @@ theorem moserField_map_eq {A : ℝ × V → V →L[ℝ] V →L[ℝ] ℝ} {a : V 
   rw [hA, ha]
   exact (hXeq (t, y) ⟨ht, hy⟩ _).2 rfl u
 
-/-! ### Moser's identity -/
+/-! ## Moser's identity -/
 
 section Identity
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {k : ℕ}
 
-/-- **Moser's identity.** Let `ω₀`, `ω₁` be forms that are closed along the orbit `t ↦ ψₜ x`,
-`t ∈ [0, 1]`, with `ω₁ - ω₀ = dα` there. If `ψₜ` moves along a time-dependent field `Xₜ` with
-`ι_{Xₜ} ((1 - t) • ω₀ + t • ω₁) = -α` near the orbit, and the derivative of `ψₜ` at `x` solves the
-variational equation, then `ψ₁^* ω₁ = ψ₀^* ω₀` at `x`. -/
+/-- *Moser's identity.* Let {lean}`ω₀`, {lean}`ω₁` be forms that are closed along the orbit
+$`t \mapsto \psi_t x`, $`t \in [0, 1]`, with $`\omega_1 - \omega_0 = d\alpha` there. If $`\psi_t`
+moves along a time-dependent field $`X_t` with
+$`\iota_{X_t} ((1 - t) \cdot \omega_0 + t \cdot \omega_1) = -\alpha` near the orbit, and the
+derivative of $`\psi_t` at {lean}`x` solves the variational equation, then
+$`\psi_1^* \omega_1 = \psi_0^* \omega_0` at {lean}`x`. -/
 theorem compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg
     {ω₀ ω₁ : E → E [⋀^Fin (k + 1)]→L[ℝ] F} {α : E → E [⋀^Fin k]→L[ℝ] F} {ψ X : ℝ → E → E}
     {x : E}

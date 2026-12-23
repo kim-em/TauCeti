@@ -9,46 +9,54 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic
 public import TauCeti.Analysis.Calculus.Morse.Prod
 import TauCeti.Analysis.Calculus.TangentCone.Prod
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-gradient flow of a separated sum
 
-For real functions `f` on `E` and `g` on `F`, the *separated sum*
-`TauCeti.separatedSum f g (x, y) = f x + g y` of `TauCeti.Analysis.Calculus.Morse.Prod` lives on the
-`L²` product `WithLp 2 (E × F)`, the product of the two inner product spaces with the inner product
-`⟪(x, y), (x', y')⟫ = ⟪x, x'⟫ + ⟪y, y'⟫`. With this inner product the gradient of the separated sum
-is the pair of gradients, so its negative-gradient flow is the product of the two flows,
+For real functions $`f` on $`E` and $`g` on $`F`, the _separated sum_
+$`\operatorname{separatedSum}(f, g)(x, y) = f(x) + g(y)` of
+{module}`TauCeti.Analysis.Calculus.Morse.Prod` lives on the $`L^2` product
+{forward_lean}`WithLp 2 (E × F)`, the product of the two inner product spaces with the inner product
+$`\langle (x, y), (x', y') \rangle = \langle x, x' \rangle + \langle y, y' \rangle`. With this inner
+product the gradient of the separated sum is the pair of gradients, so its negative-gradient flow is
+the product of the two flows,
 
-`φ t (x, y) = (φ_f t x, φ_g t y)`.
+$`\varphi t (x, y) = (\varphi_f t x, \varphi_g t y)`.
 
 Everything that the mod-two Morse complex is built from therefore splits:
 
-* the nondegenerate critical points of `separatedSum f g` are the pairs of nondegenerate critical
-  points, and the Morse index is additive (`TauCeti.Analysis.Calculus.Morse.Prod`);
+* the nondegenerate critical points of {forward_lean (ns := TauCeti)}`separatedSum f g` are the
+  pairs of nondegenerate critical points, and the Morse index is additive
+  ({module}`TauCeti.Analysis.Calculus.Morse.Prod`);
 * the stable and unstable sets of a pair of critical points are the products of the stable and
   unstable sets of its components;
-* if `f` and `g` have compact sublevels, so has `separatedSum f g`;
-* if `f` and `g` are Morse–Smale, so is `separatedSum f g`, because the span of the tangent cone of
-  a product contains the product of the spans of the tangent cones of the factors.
+* if $`f` and $`g` have compact sublevels, so has {forward_lean (ns := TauCeti)}`separatedSum f g`;
+* if $`f` and $`g` are Morse–Smale, so is {forward_lean (ns := TauCeti)}`separatedSum f g`, because
+  the span of the tangent cone of a product contains the product of the spans of the tangent cones
+  of the factors.
 
 These are the inputs for the comparison of the mod-two Morse complex of the separated sum with
-the tensor product of the complexes of `f` and `g`, in
-`TauCeti.Analysis.Calculus.Morse.Boundary.Prod`.
+the tensor product of the complexes of $`f` and $`g`, in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Boundary.Prod`.
 
 ## Main declarations
 
-* `TauCeti.negativeGradientFlow_separatedSum_apply`: the negative-gradient flow of the separated
-  sum is the product of the two flows.
-* `TauCeti.mem_stableSet_separatedSum` and `TauCeti.mem_unstableSet_separatedSum`: stable and
-  unstable sets of pairs are products.
-* `TauCeti.isCompact_sublevel_separatedSum`: compact sublevels.
-* `TauCeti.IsMorseSmale.separatedSum`: the separated sum of Morse–Smale functions is Morse–Smale.
+* {forward}`TauCeti.negativeGradientFlow_separatedSum_apply`: the negative-gradient flow of the
+  separated sum is the product of the two flows.
+* {forward}`TauCeti.mem_stableSet_separatedSum` and {forward}`TauCeti.mem_unstableSet_separatedSum`:
+  stable and unstable sets of pairs are products.
+* {forward}`TauCeti.isCompact_sublevel_separatedSum`: compact sublevels.
+* {forward}`TauCeti.IsMorseSmale.separatedSum`: the separated sum of Morse–Smale functions is
+  Morse–Smale.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1 (sums of Morse functions on products).
-* M. Hutchings, *Lecture notes on Morse homology*, 2002, §3, Exercise 2 (the Morse complex of a
+* M. Hutchings, _Lecture notes on Morse homology_, 2002, §3, Exercise 2 (the Morse complex of a
   product).
 -/
 
@@ -66,7 +74,7 @@ section Flow
 
 variable [CompleteSpace E] [CompleteSpace F] {K K' K'' : ℝ≥0}
 
-/-- **The negative-gradient flow of a separated sum is the product of the two flows.** -/
+/-- *The negative-gradient flow of a separated sum is the product of the two flows.* -/
 theorem negativeGradientFlow_separatedSum_apply (hfd : Differentiable ℝ f)
     (hgd : Differentiable ℝ g) (hf : LipschitzWith K (∇ f)) (hg : LipschitzWith K' (∇ g))
     (hh : LipschitzWith K'' (∇ (separatedSum f g))) (t : ℝ) (z : WithLp 2 (E × F)) :
@@ -85,9 +93,9 @@ theorem negativeGradientFlow_separatedSum_apply (hfd : Differentiable ℝ f)
   rw [h0] at h
   exact h.symm
 
-/-- **Stable sets of a separated sum are products.** A point flows to `z` under the
+/-- *Stable sets of a separated sum are products.* A point flows to {lean}`z` under the
 negative-gradient flow of the separated sum exactly when its components flow to the components of
-`z`. -/
+{lean}`z`. -/
 theorem mem_stableSet_separatedSum (hfd : Differentiable ℝ f) (hgd : Differentiable ℝ g)
     (hf : LipschitzWith K (∇ f)) (hg : LipschitzWith K' (∇ g))
     (hh : LipschitzWith K'' (∇ (separatedSum f g))) {y z : WithLp 2 (E × F)} :
@@ -99,7 +107,7 @@ theorem mem_stableSet_separatedSum (hfd : Differentiable ℝ f) (hgd : Different
     Prod.tendsto_iff]
   simp [negativeGradientFlow_separatedSum_apply hfd hgd hf hg hh]
 
-/-- **Unstable sets of a separated sum are products.** -/
+/-- *Unstable sets of a separated sum are products.* -/
 theorem mem_unstableSet_separatedSum (hfd : Differentiable ℝ f) (hgd : Differentiable ℝ g)
     (hf : LipschitzWith K (∇ f)) (hg : LipschitzWith K' (∇ g))
     (hh : LipschitzWith K'' (∇ (separatedSum f g))) {y z : WithLp 2 (E × F)} :
@@ -113,7 +121,7 @@ theorem mem_unstableSet_separatedSum (hfd : Differentiable ℝ f) (hgd : Differe
 
 end Flow
 
-/-- **A separated sum of functions with compact sublevels has compact sublevels.** -/
+/-- *A separated sum of functions with compact sublevels has compact sublevels.* -/
 theorem isCompact_sublevel_separatedSum (hfc : Continuous f) (hgc : Continuous g)
     (hcf : ∀ c, IsCompact {x | f x ≤ c}) (hcg : ∀ c, IsCompact {y | g y ≤ c}) (c : ℝ) :
     IsCompact {z : WithLp 2 (E × F) | separatedSum f g z ≤ c} := by
@@ -144,10 +152,10 @@ section MorseSmale
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {K K' K'' : ℝ≥0}
 
-/-- **The separated sum of Morse–Smale functions is Morse–Smale.** At a point of `W^u(p) ∩ W^s(q)`
+/-- *The separated sum of Morse–Smale functions is Morse–Smale.* At a point of $`W^u(p) \cap W^s(q)`
 for the separated sum, these sets are products. The span of the tangent cone of a product contains
 the product of the spans of the tangent cones of the factors, and those already span by the
-Morse–Smale condition for `f` and for `g`. -/
+Morse–Smale condition for {lean}`f` and for {lean}`g`. -/
 theorem IsMorseSmale.separatedSum (hfs : ContDiff ℝ 2 f) (hgs : ContDiff ℝ 2 g)
     {hf : LipschitzWith K (∇ f)} {hg : LipschitzWith K' (∇ g)} (htf : IsMorseSmale f hf)
     (htg : IsMorseSmale g hg) (hh : LipschitzWith K'' (∇ (separatedSum f g))) :

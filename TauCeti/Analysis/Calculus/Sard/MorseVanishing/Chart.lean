@@ -14,6 +14,8 @@ import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.LinearAlgebra.Pi.Coordinates
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Update
 
+set_option doc.verso true
+
 /-!
 # Graph charts used by the Morse vanishing lemma
 
@@ -22,9 +24,12 @@ of a globally smooth function of the remaining coordinates. Dropping the inserte
 makes the graph map injective and antilipschitz for the product norm.
 
 Adapted from [KLS](https://github.com/human-ai-mathematics/kls-lean) at commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`, `formalization/FunctionalInequalities/Analysis/Sard/`.
+[65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/](https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard).
 The decomposition follows A. Norton, *A critical set with nonnull image has large Hausdorff
 dimension*, Trans. Amer. Math. Soc. 296 (1986), Section 4, in its integer-regularity case.
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
 -/
 
 public section
@@ -45,10 +50,10 @@ theorem norm_sub_le_insertNth (i : Fin (n + 1)) (θ : (Fin n → ℝ) → ℝ) (
       - Fin.insertNth (α := fun _ => ℝ) i (θ b) b) (i.succAbove j)
   simpa using this
 
-/-- **The `C^k` graph chart of a regular zero set.**  Near a regular zero `x₀` of a `C^k`
-function `w` with `1 ≤ k`, every zero of `w` is the graph point of a globally `C^k` function `θ`
-of the remaining `n` coordinates.  The chart comes from the `C^k` inverse function theorem
-applied to the map replacing the `i`-th coordinate by `w`. -/
+/-- *The $`C^k` graph chart of a regular zero set.* Near a regular zero {lean}`x₀` of a $`C^k`
+function {lean}`w` with $`1 \le k`, every zero of {lean}`w` is the graph point of a globally $`C^k`
+function $`\theta` of the remaining {lean}`n` coordinates. The chart comes from the $`C^k` inverse
+function theorem applied to the map replacing the $`i`-th coordinate by {lean}`w`. -/
 theorem exists_graph {k : ℕ} (hk : 1 ≤ k) {w : (Fin (n + 1) → ℝ) → ℝ}
     {x₀ : Fin (n + 1) → ℝ} (hw : ContDiff ℝ k w) (hx₀ : w x₀ = 0) (hd : fderiv ℝ w x₀ ≠ 0) :
     ∃ (i : Fin (n + 1)) (θ : (Fin n → ℝ) → ℝ), ContDiff ℝ k θ ∧

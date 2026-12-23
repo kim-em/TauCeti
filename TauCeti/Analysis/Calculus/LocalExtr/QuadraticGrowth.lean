@@ -9,45 +9,50 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
 import TauCeti.Analysis.Calculus.TangentCone.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic growth from a second-order condition on the tangent cone
 
-A function `f` has *quadratic growth* on a set `s` at `x` when `f x + σ ‖y - x‖ ^ 2 ≤ f y` for
-some `σ > 0` and all `y ∈ s` near `x`; in particular `x` is then a strict local minimizer of `f`
-on `s`. This file proves the second-order sufficient condition for quadratic growth in a proper
-real normed space, in the form used for constrained minimization: the second-order information
-comes from an auxiliary function `L` that minorizes the increments of `f` on `s`,
-`L y - L x ≤ f y - f x`, and is `C²` and stationary at `x`. If the Hessian of `L` at `x` is
-positive on every nonzero direction `d` of the tangent cone `posTangentConeAt s x` along which
-`f` does not increase to first order, `fderiv ℝ f x d ≤ 0`, then `f` has quadratic growth on `s`
-at `x`.
+A function $`f` has _quadratic growth_ on a set $`s` at $`x` when
+$`f x + \sigma \|y - x\|^2 \le f y` for some $`\sigma > 0` and all $`y \in s` near $`x`; in
+particular $`x` is then a strict local minimizer of $`f` on $`s`. This file proves the second-order
+sufficient condition for quadratic growth in a proper real normed space, in the form used for
+constrained minimization: the second-order information comes from an auxiliary function $`L` that
+minorizes the increments of $`f` on $`s`, $`L y - L x \le f y - f x`, and is $`C^2` and stationary
+at $`x`. If the Hessian of $`L` at $`x` is positive on every nonzero direction $`d` of the tangent
+cone $`\operatorname{posTangentConeAt}(s, x)` along which $`f` does not increase to first order,
+$`\operatorname{fderiv}(\mathbb{R}, f, x, d) \le 0`, then $`f` has quadratic growth on $`s` at $`x`.
 
-For a nonlinear program, `s` is the feasible set and `L` is the Lagrangian
-`f + ∑ i, μ i • g i + ∑ j, ν j • h j` of a Karush–Kuhn–Tucker multiplier `(μ, ν)`: it is at most
-`f` on the feasible set, agrees with `f` at `x` by complementary slackness, and is stationary at
-`x`. Taking `L = f` gives the second-order sufficient condition at a point where `f` is `C²`
-with `fderiv ℝ f x = 0`, with positivity required on every nonzero tangent direction of `s`.
+For a nonlinear program, $`s` is the feasible set and $`L` is the Lagrangian
+$`f + \sum_i \mu(i) \cdot g(i) + \sum_j \nu(j) \cdot h(j)` of a Karush–Kuhn–Tucker multiplier
+$`(\mu, \nu)`: it is at most $`f` on the feasible set, agrees with $`f` at $`x` by complementary
+slackness, and is stationary at $`x`. Taking $`L = f` gives the second-order sufficient condition at
+a point where $`f` is $`C^2` with $`\operatorname{fderiv}(\mathbb{R}, f, x) = 0`, with positivity
+required on every nonzero tangent direction of $`s`.
 
-The proof is by contradiction. Points `y ∈ s` violating the growth estimate for every `σ > 0`
-accumulate at `x` along a direction `d` of the tangent cone
-(`TauCeti.exists_mem_posTangentConeAt_tendsto_inv_norm_smul_sub`). The first-order expansion of
-`f` gives `fderiv ℝ f x d ≤ 0`, and the second-order expansion of `L`
-(`ContDiffAt.isLittleO_sub_taylor_two`) gives `fderiv ℝ (fderiv ℝ L) x d d ≤ 0`,
-contradicting the hypothesis. No differentiability of `f` is needed: where `f` is not
-differentiable, `fderiv ℝ f x = 0` and the hypothesis asks for positivity on all of the tangent
-cone.
+The proof is by contradiction. Points $`y \in s` violating the growth estimate for every
+$`\sigma > 0` accumulate at $`x` along a direction $`d` of the tangent cone
+({name}`TauCeti.exists_mem_posTangentConeAt_tendsto_inv_norm_smul_sub`). The first-order expansion
+of $`f` gives $`\operatorname{fderiv}(\mathbb{R}, f, x, d) \le 0`, and the second-order expansion of
+$`L` ({name}`ContDiffAt.isLittleO_sub_taylor_two`) gives
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, L), x, d, d) \le 0`,
+contradicting the hypothesis. No differentiability of $`f` is needed: where $`f` is not
+differentiable, $`\operatorname{fderiv}(\mathbb{R}, f, x) = 0` and the hypothesis asks for
+positivity on all of the tangent cone.
 
 ## Main statements
 
-* `TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`: the second-order sufficient condition
-  for quadratic growth on a set.
+* {forward}`TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`: the second-order sufficient
+  condition for quadratic growth on a set.
 
 ## References
 
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Definition 2.11 and Proposition 2.12.
-* A. Nemirovski, *Optimization II: Numerical Methods for Nonlinear Continuous Optimization*,
+* A. Nemirovski, _Optimization II: Numerical Methods for Nonlinear Continuous Optimization_,
   Theorem 8.2.7.
 -/
 
@@ -61,9 +66,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-/-- If `f` does not have quadratic growth on `s` at `x`, there is a nontrivial filter converging
-to `x` through `s \ {x}` along which the increment `f y - f x` is eventually at most
-`ε * ‖y - x‖ ^ 2`, for every `ε > 0`. -/
+/-- If {lean}`f` does not have quadratic growth on {lean}`s` at {lean}`x`, there is a nontrivial
+filter converging to {lean}`x` through {lean}`s \ {x}` along which the increment $`f(y) - f(x)` is
+eventually at most $`\varepsilon \cdot \|y - x\|^2`, for every $`\varepsilon > 0`. -/
 private theorem exists_neBot_forall_eventually_sub_le_of_not_quadratic_growth {s : Set E}
     {f : E → ℝ} {x : E} (h : ¬∃ σ > 0, ∀ᶠ y in 𝓝[s] x, f x + σ * ‖y - x‖ ^ 2 ≤ f y) :
     ∃ l : Filter E, l.NeBot ∧ l ≤ 𝓝[s \ {x}] x ∧
@@ -90,12 +95,13 @@ private theorem exists_neBot_forall_eventually_sub_le_of_not_quadratic_growth {s
     rw [mem_ofPred_eq]
     nlinarith [mul_le_mul_of_nonneg_right hn.le (sq_nonneg ‖y - x‖)]
 
-/-- **Second-order sufficient condition for quadratic growth on a set.** In a proper real normed
-space, let `L` be `C²` at `x`, stationary at `x`, and with increments at most those of `f` on `s`
-near `x`. If the Hessian of `L` at `x` is
-positive on every nonzero direction `d` of the tangent cone of `s` at `x` with
-`fderiv ℝ f x d ≤ 0`, then `f` has quadratic growth on `s` at `x`: there is `σ > 0` with
-`f x + σ * ‖y - x‖ ^ 2 ≤ f y` for all `y ∈ s` near `x`. -/
+/-- *Second-order sufficient condition for quadratic growth on a set.* In a proper real normed
+space, let {lean}`L` be $`C^2` at {lean}`x`, stationary at {lean}`x`, and with increments at most
+those of {lean}`f` on {lean}`s` near {lean}`x`. If the Hessian of {lean}`L` at {lean}`x` is positive
+on every nonzero direction $`d` of the tangent cone of {lean}`s` at {lean}`x` with
+$`\operatorname{fderiv}(\mathbb{R}, f, x, d) \le 0`, then {lean}`f` has quadratic growth on
+{lean}`s` at {lean}`x`: there is $`\sigma > 0` with $`f(x) + \sigma \cdot \|y - x\|^2 \le f(y)` for
+all $`y \in s` near {lean}`x`. -/
 theorem exists_quadratic_growth_of_fderiv_fderiv_pos [ProperSpace E] {s : Set E} {f L : E → ℝ}
     {x : E} (hL : ContDiffAt ℝ 2 L x) (hLx : fderiv ℝ L x = 0)
     (hLf : ∀ᶠ y in 𝓝[s] x, L y - L x ≤ f y - f x)

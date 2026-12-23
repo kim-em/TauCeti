@@ -14,59 +14,66 @@ import TauCeti.Analysis.Calculus.Morse.Stable
 import TauCeti.Analysis.Calculus.ProjectionGraph
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Dynamics.Flow.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global stable and unstable manifolds of the gradient flow of a variable metric
 
-On a finite-dimensional real inner product space `E`, let `G : E → (E →L[ℝ] E)` be a field of
-operators with nonnegative quadratic forms, the metric `g_y(u, v) = ⟪G y u, v⟫` of a Riemannian
-manifold read in a chart, and let `x` be a nondegenerate critical point of `f` at which `G x` is
-coercive. When the negative metric gradient `-metricGradient G f = -G⁻¹ ∇ f` is globally
-Lipschitz, it generates a flow (`TauCeti.flowOfLipschitz`). This file shows that the stable and
-unstable sets of `x` under this flow are embedded submanifolds, of dimensions `dim E - ind_x f`
-and `ind_x f`, with no assumption that the metric is Euclidean, or even constant, near `x`.
+On a finite-dimensional real inner product space $`E`, let $`G`, a map from $`E` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`E`, be a field of operators with nonnegative quadratic
+forms, the metric $`g_y(u, v) = \langle G(y)(u), v \rangle` of a Riemannian manifold read in a
+chart, and let $`x` be a nondegenerate critical point of $`f` at which $`G(x)` is coercive. When the
+negative metric gradient $`-\operatorname{metricGradient}(G, f) = -G^{-1} \nabla f` is globally
+Lipschitz, it generates a flow ({name}`TauCeti.flowOfLipschitz`). This file shows that the stable
+and unstable sets of $`x` under this flow are embedded submanifolds, of dimensions
+$`\dim E - \operatorname{ind}_x f` and $`\operatorname{ind}_x f`, with no assumption that the metric
+is Euclidean, or even constant, near $`x`.
 
-* **`f` decreases along the flow, at a rate proportional to the speed near `x`.** Along
-  `-metricGradient G f` the derivative of `f` is `-g(w, w) ≤ 0`, with `w` the metric gradient
-  (`TauCeti.fderiv_apply_metricGradient_nonneg`). On a thin annulus around `x`, where `G` stays
-  coercive and bounded and `‖∇ f‖` is bounded below, `f` decreases at least `β` times as fast as
-  the flow moves (`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_metricGradient_le`).
-* **Near `x` the stable set is the local stable disk.** By the energy barrier
-  (`Flow.dist_le_of_mem_stableSet_of_isIntegralCurve`), a point of the stable set close to `x`
-  and with value close to `f x` never leaves a small ball, so it lies on the local stable graph
-  of `TauCeti.IsNondegenerateCriticalPoint.exists_localStableGraph_neg_metricGradient`. The graph
-  chart straightening this graph gives a chart at `x`, tangent to the identity, carrying the stable
-  set onto the stable subspace of the linearization `-(G x)⁻¹ ∘ Hess f(x)`.
-* **Transport along the flow.** When `G y` is invertible everywhere, `f` is `C^(n+1)` and `G` is
-  `C^n`, the time maps of the flow are `C^n`
-  (`TauCeti.contDiff_flowOfLipschitz_neg_metricGradient_apply`). A point of the stable set reaches
-  the domain of the chart at `x` in finite time, and the chart composed with that time map
-  straightens the stable set around the point (`TauCeti.exists_chart_of_isInvariant`).
+* *$`f` decreases along the flow, at a rate proportional to the speed near $`x`.* Along
+  $`-\operatorname{metricGradient}(G, f)` the derivative of $`f` is $`-g(w, w) \le 0`, with $`w` the
+  metric gradient ({name}`TauCeti.fderiv_apply_metricGradient_nonneg`). On a thin annulus around
+  $`x`, where $`G` stays coercive and bounded and $`\|\nabla f\|` is bounded below, $`f` decreases
+  at least $`\beta` times as fast as the flow moves
+  ({forward}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_metricGradient_le`).
+* *Near $`x` the stable set is the local stable disk.* By the energy barrier
+  ({name}`Flow.dist_le_of_mem_stableSet_of_isIntegralCurve`), a point of the stable set close to
+  $`x` and with value close to $`f(x)` never leaves a small ball, so it lies on the local stable
+  graph of {name}`TauCeti.IsNondegenerateCriticalPoint.exists_localStableGraph_neg_metricGradient`.
+  The graph chart straightening this graph gives a chart at $`x`, tangent to the identity, carrying
+  the stable set onto the stable subspace of the linearization
+  $`-(G(x))^{-1} \circ \operatorname{Hess} f(x)`.
+* *Transport along the flow.* When $`G(y)` is invertible everywhere, $`f` is $`C^{n+1}` and $`G` is
+  $`C^n`, the time maps of the flow are $`C^n`
+  ({forward}`TauCeti.contDiff_flowOfLipschitz_neg_metricGradient_apply`). A point of the stable set
+  reaches the domain of the chart at $`x` in finite time, and the chart composed with that time map
+  straightens the stable set around the point ({name}`TauCeti.exists_chart_of_isInvariant`).
 
 The unstable set is treated in the same way, in backward time. The argument follows the one for
-the Euclidean gradient flow of `TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart`.
+the Euclidean gradient flow of {name}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart`.
 
 ## Main declarations
 
-* `TauCeti.contDiff_flowOfLipschitz_neg_metricGradient_apply`: the time maps of the flow of
-  `-metricGradient G f` are `C^n` when `f` is `C^(n+1)` and `G` is a `C^n` field of invertible
-  operators.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_metricGradient_le`: the rate of growth of
-  `f` along the metric gradient on thin annuli around a nondegenerate critical point.
-* `IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient`
-  and its unstable counterpart: near `x`, stable and unstable trajectories stay in a given ball.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id`
+* {forward}`TauCeti.contDiff_flowOfLipschitz_neg_metricGradient_apply`: the time maps of the flow of
+  $`-\operatorname{metricGradient}(G, f)` are $`C^n` when $`f` is $`C^{n+1}` and $`G` is a $`C^n`
+  field of invertible operators.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_metricGradient_le`: the rate of
+  growth of $`f` along the metric gradient on thin annuli around a nondegenerate critical point.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient)}`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient`
+  and its unstable counterpart: near $`x`, stable and unstable trajectories stay in a given ball.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id`
   and its unstable counterpart: the charts at the critical point, tangent to the identity.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient` and
-  `TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart_neg_metricGradient`: every point
-  of the global stable, respectively unstable, set has a `C^n` ambient chart, with `C^n` inverse,
-  carrying the set onto the stable, respectively unstable, subspace of the linearization.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart_neg_metricGradient`: every
+  point of the global stable, respectively unstable, set has a $`C^n` ambient chart, with $`C^n`
+  inverse, carrying the set onto the stable, respectively unstable, subspace of the linearization.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (stable and unstable manifolds of a pseudo-gradient field).
-* C. Chicone, *Ordinary Differential Equations with Applications*, 2nd ed., Springer, 2006,
+* C. Chicone, _Ordinary Differential Equations with Applications_, 2nd ed., Springer, 2006,
   §4.3 (the stable-manifold theorem).
 -/
 
@@ -80,9 +87,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {G : E → E →L[ℝ] E} {f : E → ℝ} {x : E} {K : ℝ≥0} {c : ℝ}
 
-/-- **The time maps of a metric gradient flow are `C^n`.** If `f` is `C^(n+1)` with `n ≥ 1` and `G`
-is a `C^n` field of invertible operators such that `-metricGradient G f` is globally Lipschitz,
-then every time map of the flow of `-metricGradient G f` is `C^n`. -/
+/-- *The time maps of a metric gradient flow are $`C^n`.* If {lean}`f` is $`C^{n+1}` with $`n \ge 1`
+and {lean}`G` is a $`C^n` field of invertible operators such that {lean}`-metricGradient G f` is
+globally Lipschitz, then every time map of the flow of {lean}`-metricGradient G f` is $`C^n`. -/
 theorem contDiff_flowOfLipschitz_neg_metricGradient_apply
     (hV : LipschitzWith K (-metricGradient G f)) {n : ℕ} (hn : 1 ≤ n)
     (hf : ContDiff ℝ (n + 1) f) (hG : ContDiff ℝ n G) (hGi : ∀ y, (G y).IsInvertible) (t : ℝ) :
@@ -95,11 +102,12 @@ theorem contDiff_flowOfLipschitz_neg_metricGradient_apply
 
 namespace IsNondegenerateCriticalPoint
 
-/-- **`f` grows along the metric gradient (so decreases along `-metricGradient G f`) at a rate
-proportional to its length near a nondegenerate critical point.** If `G` is continuous at a
-nondegenerate critical point `x` of `f` and the quadratic form of `G x` is coercive, then inside
-any given radius there is an annulus `ρ / 2 < dist w x < ρ` and a `β > 0` with
-`β ‖w'‖ ≤ df_w(w')` on it, for `w'` the metric gradient of `f` at `w`. -/
+/-- *{lean}`f` grows along the metric gradient (so decreases along {lean}`-metricGradient G f`) at a
+rate proportional to its length near a nondegenerate critical point.* If {lean}`G` is continuous at
+a nondegenerate critical point {lean}`x` of {lean}`f` and the quadratic form of {lean}`G x` is
+coercive, then inside any given radius there is an annulus
+$`\rho / 2 < \operatorname{dist} w x < \rho` and a $`\beta > 0` with $`\beta \|w'\| \le df_w(w')` on
+it, for $`w'` the metric gradient of {lean}`f` at $`w`. -/
 theorem exists_mul_norm_metricGradient_le (h : IsNondegenerateCriticalPoint f x)
     (hG : ContinuousAt G x) (hc : 0 < c) (hGx : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪G x v, v⟫_ℝ) {r : ℝ}
     (hr : 0 < r) :
@@ -141,25 +149,27 @@ theorem exists_mul_norm_metricGradient_le (h : IsNondegenerateCriticalPoint f x)
 variable (hpos : ∀ y v, 0 ≤ ⟪G y v, v⟫_ℝ) (hV : LipschitzWith K (-metricGradient G f))
 include hpos
 
-/-- Along the flow of `-metricGradient G f`, for nonnegative quadratic forms, `f` decreases at
-the rate `df(metricGradient G f)` and is nonincreasing. -/
+/-- Along the flow of {lean}`-metricGradient G f`, for nonnegative quadratic forms, {lean}`f`
+decreases at the rate $`\operatorname{df}(\operatorname{metricGradient}(G, f))` and is
+nonincreasing. -/
 private theorem fderiv_apply_neg_metricGradient_nonpos (y : E) :
     fderiv ℝ f y ((-metricGradient G f) y) ≤ 0 := by
   rw [Pi.neg_apply, map_neg, neg_nonpos]
   exact fderiv_apply_metricGradient_nonneg (hpos y)
 
 omit hpos in
-/-- The rate of decrease of `f` along `-metricGradient G f`, in the form of the energy barrier. -/
+/-- The rate of decrease of {lean}`f` along {lean}`-metricGradient G f`, in the form of the energy
+barrier. -/
 private theorem mul_norm_le_neg_fderiv_apply_neg_metricGradient {β : ℝ} {w : E}
     (h : β * ‖metricGradient G f w‖ ≤ fderiv ℝ f w (metricGradient G f w)) :
     β * ‖(-metricGradient G f) w‖ ≤ -fderiv ℝ f w ((-metricGradient G f) w) := by
   rwa [Pi.neg_apply, norm_neg, map_neg, neg_neg]
 
-/-- **Near a nondegenerate critical point, stable trajectories of a metric gradient flow stay
-close.** For a field `G` of nonnegative quadratic forms, continuous at a nondegenerate critical
-point `x` of a differentiable function `f` and coercive there, every point near `x` whose
-trajectory under `-metricGradient G f` converges to `x` remains within any given distance `r > 0`
-of `x` at all nonnegative times. -/
+/-- *Near a nondegenerate critical point, stable trajectories of a metric gradient flow stay close.*
+For a field {lean}`G` of nonnegative quadratic forms, continuous at a nondegenerate critical point
+{lean}`x` of a differentiable function {lean}`f` and coercive there, every point near {lean}`x`
+whose trajectory under {lean}`-metricGradient G f` converges to {lean}`x` remains within any given
+distance $`r > 0` of {lean}`x` at all nonnegative times. -/
 theorem eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient
     (h : IsNondegenerateCriticalPoint f x) (hd : Differentiable ℝ f) (hG : ContinuousAt G x)
     (hc : 0 < c) (hGx : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪G x v, v⟫_ℝ) {r : ℝ} (hr : 0 < r) :
@@ -175,9 +185,9 @@ theorem eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient
     (fun w h₁ h₂ ↦ mul_norm_le_neg_fderiv_apply_neg_metricGradient (hrate w h₁ h₂))
     (mem_ball.1 hzb).le hzf ht).trans hρr
 
-/-- **Near a nondegenerate critical point, unstable trajectories of a metric gradient flow stay
-close in backward time.** The backward-time counterpart of
-`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient`.
+/-- *Near a nondegenerate critical point, unstable trajectories of a metric gradient flow stay
+close in backward time.* The backward-time counterpart of
+{name}`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet_neg_metricGradient`.
 -/
 theorem eventually_forall_dist_le_of_mem_unstableSet_neg_metricGradient
     (h : IsNondegenerateCriticalPoint f x) (hd : Differentiable ℝ f) (hG : ContinuousAt G x)
@@ -194,14 +204,15 @@ theorem eventually_forall_dist_le_of_mem_unstableSet_neg_metricGradient
     (fun w h₁ h₂ ↦ mul_norm_le_neg_fderiv_apply_neg_metricGradient (hrate w h₁ h₂))
     (mem_ball.1 hzb).le hzf ht).trans hρr
 
-/-- **A stable-set chart of a metric gradient flow at the critical point, tangent to the
-identity.** Let `x` be a nondegenerate critical point of a differentiable function `f`, `C^(n+1)`
-at `x` with `n ≥ 1`, and let `G` be a field of operators with nonnegative quadratic forms, `C^n` at
-`x` and coercive there, such that `-metricGradient G f` is globally Lipschitz. Then there is a
-`C^n` ambient chart around `x`, with `C^n` inverse and derivative the identity at `x`, carrying the
-stable set of `x` under the flow of `-metricGradient G f` onto the stable subspace of the
-linearization `-(G x)⁻¹ ∘ Hess f(x)`, of dimension `dim E - ind_x f`
-(`TauCeti.IsNondegenerateCriticalPoint.finrank_stableSubspace_neg_inverse_comp_hessianOperator`).
+/-- *A stable-set chart of a metric gradient flow at the critical point, tangent to the identity.*
+Let {lean}`x` be a nondegenerate critical point of a differentiable function {lean}`f`, $`C^{n+1}`
+at {lean}`x` with $`n \ge 1`, and let {lean}`G` be a field of operators with nonnegative quadratic
+forms, $`C^n` at {lean}`x` and coercive there, such that {lean}`-metricGradient G f` is globally
+Lipschitz. Then there is a $`C^n` ambient chart around {lean}`x`, with $`C^n` inverse and derivative
+the identity at {lean}`x`, carrying the stable set of {lean}`x` under the flow of
+{lean}`-metricGradient G f` onto the stable subspace of the linearization
+$`-(G(x))^{-1} \circ \operatorname{Hess} f(x)`, of dimension $`\dim E - \operatorname{ind}_x f`
+({name}`TauCeti.IsNondegenerateCriticalPoint.finrank_stableSubspace_neg_inverse_comp_hessianOperator`).
 -/
 theorem exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id
     (h : IsNondegenerateCriticalPoint f x) {n : ℕ} (hn : 1 ≤ n) (hf : ContDiffAt ℝ (n + 1) f x)
@@ -237,13 +248,14 @@ theorem exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id
     rw [← flowOfLipschitz_eq_add_of_isIntegralCurveOn hV ordConnected_Ici self_mem_Ici hy ht, hy0,
       add_sub_cancel]
 
-/-- **An unstable-set chart of a metric gradient flow at the critical point, tangent to the
-identity.** The backward-time counterpart of
-`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id`: a
-`C^n` ambient chart around `x`, with `C^n` inverse and derivative the identity at `x`, carrying the
-unstable set of `x` onto the unstable subspace of the linearization `-(G x)⁻¹ ∘ Hess f(x)`, of
-dimension the Morse index `ind_x f`
-(`TauCeti.IsNondegenerateCriticalPoint.finrank_unstableSubspace_neg_inverse_comp_hessianOperator`).
+/-- *An unstable-set chart of a metric gradient flow at the critical point, tangent to the
+identity.* The backward-time counterpart of
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient_hasFDerivAt_id`:
+a $`C^n` ambient chart around {lean}`x`, with $`C^n` inverse and derivative the identity at
+{lean}`x`, carrying the unstable set of {lean}`x` onto the unstable subspace of the linearization
+$`-(G(x))^{-1} \circ \operatorname{Hess} f(x)`, of dimension the Morse index
+$`\operatorname{ind}_x f`
+({name}`TauCeti.IsNondegenerateCriticalPoint.finrank_unstableSubspace_neg_inverse_comp_hessianOperator`).
 -/
 theorem exists_unstableSet_chart_neg_metricGradient_hasFDerivAt_id
     (h : IsNondegenerateCriticalPoint f x) {n : ℕ} (hn : 1 ≤ n) (hf : ContDiffAt ℝ (n + 1) f x)
@@ -287,14 +299,14 @@ theorem exists_unstableSet_chart_neg_metricGradient_hasFDerivAt_id
     rw [← flowOfLipschitz_eq_add_of_isIntegralCurveOn hV ordConnected_Iic self_mem_Iic hy ht, hy0,
       add_sub_cancel]
 
-/-- **The stable set of a metric gradient flow is an embedded `C^n` submanifold.** Let `x` be a
-nondegenerate critical point of a `C^(n+1)` function `f`, with `n ≥ 1`, and let `G` be a `C^n`
-field of invertible operators with nonnegative quadratic forms, coercive at `x`, such that
-`-metricGradient G f` is globally Lipschitz. Then every point `y` of the stable set of `x` under the
-flow of `-metricGradient G f` has a `C^n` ambient chart, with `C^n` inverse, carrying the stable
-set onto the stable subspace of the linearization `-(G x)⁻¹ ∘ Hess f(x)`, of dimension
-`dim E - ind_x f`
-(`TauCeti.IsNondegenerateCriticalPoint.finrank_stableSubspace_neg_inverse_comp_hessianOperator`).
+/-- *The stable set of a metric gradient flow is an embedded $`C^n` submanifold.* Let {lean}`x` be a
+nondegenerate critical point of a $`C^{n+1}` function {lean}`f`, with $`n \ge 1`, and let {lean}`G`
+be a $`C^n` field of invertible operators with nonnegative quadratic forms, coercive at {lean}`x`,
+such that {lean}`-metricGradient G f` is globally Lipschitz. Then every point {lean}`y` of the
+stable set of {lean}`x` under the flow of {lean}`-metricGradient G f` has a $`C^n` ambient chart,
+with $`C^n` inverse, carrying the stable set onto the stable subspace of the linearization
+$`-(G(x))^{-1} \circ \operatorname{Hess} f(x)`, of dimension $`\dim E - \operatorname{ind}_x f`
+({name}`TauCeti.IsNondegenerateCriticalPoint.finrank_stableSubspace_neg_inverse_comp_hessianOperator`).
 -/
 theorem exists_stableSet_chart_neg_metricGradient (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hn : 1 ≤ n) (hf : ContDiff ℝ (n + 1) f) (hG : ContDiff ℝ n G)
@@ -313,13 +325,13 @@ theorem exists_stableSet_chart_neg_metricGradient (h : IsNondegenerateCriticalPo
     (contDiff_flowOfLipschitz_neg_metricGradient_apply hV hn hf hG hGi)
     (Flow.isInvariant_stableSet _ x) heC heCs heS hT
 
-/-- **The unstable set of a metric gradient flow is an embedded `C^n` submanifold.** The
+/-- *The unstable set of a metric gradient flow is an embedded $`C^n` submanifold.* The
 backward-time counterpart of
-`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient`: every point of
-the unstable set has a `C^n` ambient chart, with `C^n` inverse, carrying the unstable set onto the
-unstable subspace of the linearization `-(G x)⁻¹ ∘ Hess f(x)`, of dimension the Morse index
-`ind_x f`
-(`TauCeti.IsNondegenerateCriticalPoint.finrank_unstableSubspace_neg_inverse_comp_hessianOperator`).
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_neg_metricGradient`: every point
+of the unstable set has a $`C^n` ambient chart, with $`C^n` inverse, carrying the unstable set onto
+the unstable subspace of the linearization $`-(G(x))^{-1} \circ \operatorname{Hess} f(x)`, of
+dimension the Morse index $`\operatorname{ind}_x f`
+({name}`TauCeti.IsNondegenerateCriticalPoint.finrank_unstableSubspace_neg_inverse_comp_hessianOperator`).
 -/
 theorem exists_unstableSet_chart_neg_metricGradient (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hn : 1 ≤ n) (hf : ContDiff ℝ (n + 1) f) (hG : ContDiff ℝ n G)

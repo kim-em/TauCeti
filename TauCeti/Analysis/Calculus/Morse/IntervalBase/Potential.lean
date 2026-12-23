@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.OneDimensional
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double-well potential of the interval base
 
-A continuation between two Morse functions `f₀` and `f₁` on `X` can be realized as a Morse
-function on the product `X × ℝ`, of the form `F(x, t) = C h(t) + f_t(x)` with the double-well
-`h(t) = (t² - 1)² / 4` and a large constant `C > 0`. This file studies its base factor, the
-function `C h` of the parameter `t` alone (`TauCeti.intervalBasePotential`).
+A continuation between two Morse functions $`f_0` and $`f_1` on $`X` can be realized as a Morse
+function on the product $`X \times \mathbb{R}`, of the form $`F(x, t) = C h(t) + f_t(x)` with the
+double-well $`h(t) = (t^2 - 1)^2 / 4` and a large constant $`C > 0`. This file studies its base
+factor, the function $`C h` of the parameter $`t` alone ({forward}`TauCeti.intervalBasePotential`).
 
-For `C > 0`, the source `0` has Hessian `-C` and Morse index one. The sinks `-1` and `1` have
-Hessian `2 C` and Morse index zero.
+For $`C > 0`, the source $`0` has Hessian $`-C` and Morse index one. The sinks $`-1` and $`1` have
+Hessian $`2 C` and Morse index zero.
 
 ## Main declarations
 
-* `TauCeti.intervalBasePotential`: the function `C (t² - 1)² / 4`.
-* `TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_zero`,
-  `TauCeti.morseIndex_intervalBasePotential_zero` and their analogues at `1`: the endpoint critical
-  points and their Morse indices.
-* `TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_iff` and
-  `TauCeti.morseIndex_intervalBasePotential_neg_one`: the critical points are `-1`, `0` and `1`.
+* {forward}`TauCeti.intervalBasePotential`: the function $`C (t^2 - 1)^2 / 4`.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_zero`,
+  {forward}`TauCeti.morseIndex_intervalBasePotential_zero` and their analogues at $`1`: the endpoint
+  critical points and their Morse indices.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_iff` and
+  {forward}`TauCeti.morseIndex_intervalBasePotential_neg_one`: the critical points are $`-1`, $`0`
+  and $`1`.
 
 ## References
 
@@ -42,8 +46,8 @@ namespace TauCeti
 
 variable {C : ℝ}
 
-/-- The base potential `C h(t)` of a continuation, with `h(t) = (t² - 1)² / 4`. Its negative
-gradient is `C t (1 - t²)`. -/
+/-- The base potential $`C h(t)` of a continuation, with $`h(t) = (t^2 - 1)^2 / 4`. Its negative
+gradient is $`C t (1 - t^2)`. -/
 noncomputable def intervalBasePotential (C : ℝ) (t : ℝ) : ℝ :=
   C * ((t ^ 2 - 1) ^ 2 / 4)
 
@@ -62,7 +66,7 @@ theorem contDiff_intervalBasePotential (C : ℝ) {n : WithTop ℕ∞} :
   unfold intervalBasePotential
   fun_prop
 
-/-- The derivative of the base potential is `C t (t² - 1)`. -/
+/-- The derivative of the base potential is $`C t (t^2 - 1)`. -/
 theorem hasDerivAt_intervalBasePotential (C t : ℝ) :
     HasDerivAt (intervalBasePotential C) (C * t * (t ^ 2 - 1)) t := by
   refine (((((hasDerivAt_pow 2 t).sub_const 1).pow 2).div_const 4).const_mul C).congr_deriv ?_
@@ -74,15 +78,15 @@ theorem deriv_intervalBasePotential (C : ℝ) :
     deriv (intervalBasePotential C) = fun t ↦ C * t * (t ^ 2 - 1) :=
   funext fun t ↦ (hasDerivAt_intervalBasePotential C t).deriv
 
-/-- The gradient of the base potential is `C t (t² - 1)`, so its negative gradient is the field
-`C t (1 - t²)`. -/
+/-- The gradient of the base potential is $`C t (t^2 - 1)`, so its negative gradient is the field
+$`C t (1 - t^2)`. -/
 @[simp]
 theorem gradient_intervalBasePotential (C t : ℝ) :
     ∇ (intervalBasePotential C) t = C * t * (t ^ 2 - 1) := by
   rw [gradient_eq_deriv', deriv_intervalBasePotential]
 
-/-- The second derivative of the base potential is `C (3 t² - 1)`: it is `-C` at `0` and `2 C` at
-`1`. -/
+/-- The second derivative of the base potential is $`C (3 t^2 - 1)`: it is $`-C` at $`0` and $`2 C`
+at $`1`. -/
 @[simp]
 theorem iteratedDeriv_two_intervalBasePotential (C t : ℝ) :
     iteratedDeriv 2 (intervalBasePotential C) t = C * (3 * t ^ 2 - 1) := by
@@ -92,7 +96,8 @@ theorem iteratedDeriv_two_intervalBasePotential (C t : ℝ) :
   simp only [id, Nat.cast_ofNat]
   ring
 
-/-- The Hessian operator of the base potential at `t` is multiplication by `C (3 t² - 1)`. -/
+/-- The Hessian operator of the base potential at {lean}`t` is multiplication by $`C (3 t^2 - 1)`.
+-/
 @[simp]
 theorem hessianOperator_intervalBasePotential (C t : ℝ) :
     hessianOperator (intervalBasePotential C) t =
@@ -101,14 +106,16 @@ theorem hessianOperator_intervalBasePotential (C t : ℝ) :
 
 /-! ### The critical points -/
 
-/-- For `C ≠ 0`, `0` is a nondegenerate critical point of the base potential, with Hessian `-C`. -/
+/-- For $`C \ne 0`, $`0` is a nondegenerate critical point of the base potential, with Hessian
+$`-C`. -/
 theorem isNondegenerateCriticalPoint_intervalBasePotential_zero (hC : C ≠ 0) :
     IsNondegenerateCriticalPoint (intervalBasePotential C) 0 := by
   rw [isNondegenerateCriticalPoint_real_iff (contDiff_intervalBasePotential C).contDiffAt,
     iteratedDeriv_two_intervalBasePotential, deriv_intervalBasePotential]
   simpa using hC
 
-/-- For `C ≠ 0`, `1` is a nondegenerate critical point of the base potential, with Hessian `2 C`.
+/-- For $`C \ne 0`, $`1` is a nondegenerate critical point of the base potential, with Hessian
+$`2 C`.
 -/
 theorem isNondegenerateCriticalPoint_intervalBasePotential_one (hC : C ≠ 0) :
     IsNondegenerateCriticalPoint (intervalBasePotential C) 1 := by
@@ -116,15 +123,15 @@ theorem isNondegenerateCriticalPoint_intervalBasePotential_one (hC : C ≠ 0) :
     iteratedDeriv_two_intervalBasePotential, deriv_intervalBasePotential]
   norm_num [hC]
 
-/-- For `C > 0` the critical point `0` of the base potential is a local maximum: its Morse index
-is `1`. -/
+/-- For $`C > 0` the critical point $`0` of the base potential is a local maximum: its Morse index
+is $`1`. -/
 @[simp]
 theorem morseIndex_intervalBasePotential_zero (hC : 0 < C) :
     morseIndex (intervalBasePotential C) 0 = 1 :=
   morseIndex_real_of_neg
     (by rw [iteratedDeriv_two_intervalBasePotential]; linarith)
 
-/-- For `0 ≤ C` the Morse index at `1` is zero. At `C = 0` the potential is constant. -/
+/-- For $`0 \le C` the Morse index at $`1` is zero. At $`C = 0` the potential is constant. -/
 @[simp]
 theorem morseIndex_intervalBasePotential_one (hC : 0 ≤ C) :
     morseIndex (intervalBasePotential C) 1 = 0 := by
@@ -135,8 +142,8 @@ theorem morseIndex_intervalBasePotential_one (hC : 0 ≤ C) :
     rw [iteratedDeriv_two_intervalBasePotential]
     nlinarith
 
-/-- **The base potential is a Morse function**: for `C ≠ 0` its critical points are `-1`, `0` and
-`1`, all nondegenerate. -/
+/-- *The base potential is a Morse function*: for $`C \ne 0` its critical points are $`-1`, $`0` and
+$`1`, all nondegenerate. -/
 @[simp]
 theorem isNondegenerateCriticalPoint_intervalBasePotential_iff (hC : C ≠ 0) {t : ℝ} :
     IsNondegenerateCriticalPoint (intervalBasePotential C) t ↔ t = -1 ∨ t = 0 ∨ t = 1 := by
@@ -149,7 +156,7 @@ theorem isNondegenerateCriticalPoint_intervalBasePotential_iff (hC : C ≠ 0) {t
   refine ⟨fun h ↦ by tauto, fun h ↦ ⟨by tauto, ?_⟩⟩
   rcases h with rfl | rfl | rfl <;> norm_num [hC]
 
-/-- For `0 ≤ C` the Morse index at `-1` is zero. At `C = 0` the potential is constant. -/
+/-- For $`0 \le C` the Morse index at $`-1` is zero. At $`C = 0` the potential is constant. -/
 @[simp]
 theorem morseIndex_intervalBasePotential_neg_one (hC : 0 ≤ C) :
     morseIndex (intervalBasePotential C) (-1) = 0 := by

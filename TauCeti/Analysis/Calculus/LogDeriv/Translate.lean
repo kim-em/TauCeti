@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Additivity of logarithmic derivatives of translation quotients
 
-The identity `f (u + v + w) / f w = (f (v + w) / f w) * (f (u + (v + w)) / f (v + w))`
+The identity $`f(u + v + w) / f(w) = (f(v + w) / f(w)) \cdot (f(u + (v + w)) / f(v + w))`
 implies additivity of the corresponding constant logarithmic derivatives. This is the calculus
 step used to extend logarithmic derivatives from a lattice to its ambient vector space in the
 construction of factors of automorphy.
@@ -22,9 +24,10 @@ namespace TauCeti
 
 variable {𝕜 V : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- If `f : V → 𝕜` has no zero, `w ↦ f (u + w) / f w` has derivative `(f (u + v) / f v) • a_u` at
-`v`, and `w ↦ f (v + w) / f w` and `w ↦ f (u + v + w) / f w` have derivatives
-`(f v / f 0) • a_v` and `(f (u + v) / f 0) • a_uv` at `0`, then `a_uv = a_u + a_v`. -/
+/-- If $`f : V \to \mathbb{k}` has no zero, $`w \mapsto f (u + w) / f w` has derivative
+{lean}`(f (u + v) / f v) • a_u` at {lean}`v`, and $`w \mapsto f (v + w) / f w` and
+$`w \mapsto f (u + v + w) / f w` have derivatives {lean}`(f v / f 0) • a_v` and
+{lean}`(f (u + v) / f 0) • a_uv` at $`0`, then {lean}`a_uv = a_u + a_v`. -/
 theorem eq_add_of_hasFDerivAt_div_add {f : V → 𝕜} (hf_ne : ∀ z : V, f z ≠ 0) {u v : V}
     {a_u a_v a_uv : V →L[𝕜] 𝕜}
     (hu : HasFDerivAt (fun w ↦ f (u + w) / f w) ((f (u + v) / f v) • a_u) v)

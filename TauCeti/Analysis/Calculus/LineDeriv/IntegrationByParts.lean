@@ -15,93 +15,102 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Topology.Algebra.Support
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts for directional derivatives
 
 ## Bilinear pairings of two directional derivatives of a compactly supported map
 
-For a compactly supported `C²` map `u` on a finite-dimensional real space and a continuous
-bilinear map `B`, the integral of `B (∂_v u) (∂_w u)` against a Haar measure does not change when
-the two directions are exchanged. Integrating by parts in the direction `w` turns it into
-`-∫ B (∂_w ∂_v u) u`, and the exchanged integral into `-∫ B (∂_v ∂_w u) u`; the two agree because
-the second derivative is symmetric.
+For a compactly supported $`C^2` map $`u` on a finite-dimensional real space and a continuous
+bilinear map $`B`, the integral of $`B(\partial_v u, \partial_w u)` against a Haar measure does not
+change when the two directions are exchanged. Integrating by parts in the direction $`w` turns it
+into $`-\int B(\partial_w \partial_v u, u)`, and the exchanged integral into
+$`-\int B(\partial_v \partial_w u, u)`; the two agree because the second derivative is symmetric.
 
-Consequently the integral vanishes whenever `B` is alternating. That is the vanishing of the
+Consequently the integral vanishes whenever $`B` is alternating. That is the vanishing of the
 integral over the whole space of the pullback of a constant two-form along a compactly supported
-map — the "null Lagrangian" phenomenon: for a map from the plane to the plane, with `B` the
+map — the "null Lagrangian" phenomenon: for a map from the plane to the plane, with $`B` the
 standard area form and the two coordinate directions, the integrand is the Jacobian determinant.
 It is what makes the energy of a compactly supported map into a symplectic vector space equal the
-square of the `L²` norm of its Cauchy--Riemann defect.
+square of the $`L^2` norm of its Cauchy--Riemann defect.
 
 ## The uncertainty inequality
 
-For a symmetric positive semidefinite bilinear form `B`, a linear functional `ℓ` and a direction
-`v` with `ℓ v = 1`, every compactly supported `C¹` map `u` satisfies
-`|ω| ∫ B(u, u) ≤ ∫ B(∂_v u, ∂_v u) + ω² ∫ ℓ² B(u, u)`. It comes from expanding
-`0 ≤ ∫ B(∂_v u + ω ℓ u, ∂_v u + ω ℓ u)` and integrating the cross term by parts. For a function on
-the line this is the lower bound `|ω|` for the harmonic oscillator `-d²/dx² + ω² x²`.
+For a symmetric positive semidefinite bilinear form $`B`, a linear functional $`\mathcal{l}` and a
+direction $`v` with $`\mathcal{l} v = 1`, every compactly supported $`C^1` map $`u` satisfies
+$`|\omega| \int B(u, u) \le \int B(\partial_v u, \partial_v u) + \omega^2 \int \ell^2 B(u, u)`. It
+comes from expanding $`0 \le \int B(\partial_v u + \omega \ell u, \partial_v u + \omega \ell u)` and
+integrating the cross term by parts. For a function on the line this is the lower bound $`|\omega|`
+for the harmonic oscillator $`-d^2/dx^2 + \omega^2 x^2`.
 
 ## Integration by parts against a Lipschitz function
 
-For an open set `U`, a function `f` that is `C¹` on `U`, and a Lipschitz function `g` with
-compact support in `U`, the identity `∫ (∂_v g) f = -∫ g (∂_v f)` holds, with `∂_v g` the
-directional derivative of `g`, which exists almost everywhere by Rademacher's theorem. A cutoff
-equal to one near the support of `g` reduces it to Mathlib's integration by parts for two
-Lipschitz functions. This is the smooth case of integration by parts in `W^{1,p}` against a
+For an open set $`U`, a function $`f` that is $`C^1` on $`U`, and a Lipschitz function $`g` with
+compact support in $`U`, the identity $`\int (\partial_v g) f = -\int g (\partial_v f)` holds, with
+$`\partial_v g` the directional derivative of $`g`, which exists almost everywhere by Rademacher's
+theorem. A cutoff equal to one near the support of $`g` reduces it to Mathlib's integration by parts
+for two Lipschitz functions. This is the smooth case of integration by parts in $`W^{1,p}` against a
 Lipschitz test function.
 
 ## Main results
 
-* `TauCeti.integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport`: integration by parts
-  `∫ B f (∂_v g) = -∫ B (∂_v f) g` against a compactly supported `C¹` map `g`, for `f` that is
-  `C¹` near the support of `g`.
-* `TauCeti.integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply`: integration by
-  parts `∫ B (∂_v f) (∂_w g) = -∫ B (∂_w ∂_v f) g` against a compactly supported map `g`, for `f`
-  that is `C²` near the support of `g`.
-* `TauCeti.integral_neg_fderiv_fderiv_apply_mul_eq_integral_sq`: for a continuous linear
-  functional `L`, `∫ -L (∂_v² u) * L u = ∫ L (∂_v u) ^ 2`.
-  `TauCeti.integrable_neg_fderiv_fderiv_apply_mul_of_hasCompactSupport`,
-  `TauCeti.integrable_mul_sq_of_hasCompactSupport` and
-  `TauCeti.integrable_sq_of_hasCompactSupport` record the integrability of `-L (∂_w ∂_v u) * L u`
-  and of the weighted squares `g · (L u) ^ 2`.
-* `TauCeti.integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply`: integration
-  by parts twice, `∫ B f (∂_v ∂_w g) = ∫ B (∂_w ∂_v f) g`, for compactly supported `g`.
-  `TauCeti.integrable_bilinear_of_forall_notMem_tsupport_eq_zero` records the integrability of
-  a bilinear pairing of continuous maps one of which vanishes off a compact support.
-* `TauCeti.integral_bilinear_fderiv_apply_comm`: the integral of `B (∂_v u) (∂_w u)` is symmetric
-  in the two directions, and `TauCeti.integral_bilinForm_fderiv_apply_comm` its form for a
-  bilinear form on a finite-dimensional space.
-* `TauCeti.integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`: for an alternating bilinear form
-  the integral vanishes.
-* `TauCeti.integral_fderiv_apply_eq_zero_of_integrable`: the integral of a directional derivative
-  `∂_v u` vanishes when `u` and `∂_v u` are integrable, and
-  `TauCeti.integral_fderiv_apply_eq_zero_of_hasCompactSupport` its form for a compactly supported
-  `C¹` map.
-  `TauCeti.integral_fderiv_eq_zero_of_hasCompactSupport` is the same statement for the whole
-  derivative, and `TauCeti.setIntegral_fderiv_apply_sub_fderiv_apply_eq_zero` its form for a
-  difference of two directional derivatives over a set containing both supports.
-  `TauCeti.integrable_fderiv_apply_of_hasCompactSupport` records the integrability.
-* `TauCeti.abs_mul_integral_bilinear_le_integral_bilinear_fderiv_apply_add`: the uncertainty
-  inequality, with `TauCeti.integral_mul_bilinear_fderiv_apply_eq_neg_integral_div_two` the
-  integration by parts behind it, and
-  `TauCeti.abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add` its consequence for
-  the harmonic oscillator `-∂_v² + ω² ℓ²` acting on a coordinate `L u`.
-  `TauCeti.integrable_mul_bilinear_fderiv_apply_of_hasCompactSupport` records the integrability
-  of the cross term `ℓ · B(u, ∂_v u)`.
-* `TauCeti.integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq`: the Dirichlet energy
-  identity `∫ ⟨-∂_v² φ, φ⟩ = ∫ |∂_v φ|²` for a compactly supported `C²` map into finite coordinate
-  vectors.
-* `TauCeti.integral_lineDeriv_mul_eq_neg_of_contDiffOn`: integration by parts between a function
-  `C¹` on an open set and a Lipschitz function with compact support in it.
+* {forward}`TauCeti.integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport`: integration by
+  parts $`\int B(f, \partial_v g) = -\int B(\partial_v f, g)` against a compactly supported $`C^1`
+  map $`g`, for $`f` that is $`C^1` near the support of $`g`.
+* {forward}`TauCeti.integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply`: integration
+  by parts $`\int B(\partial_v f, \partial_w g) = -\int B(\partial_w \partial_v f, g)` against a
+  compactly supported map $`g`, for $`f` that is $`C^2` near the support of $`g`.
+* {forward}`TauCeti.integral_neg_fderiv_fderiv_apply_mul_eq_integral_sq`: for a continuous linear
+  functional $`L`, $`\int -L(\partial_v^2 u) \cdot L(u) = \int L(\partial_v u)^2`.
+  {forward}`TauCeti.integrable_neg_fderiv_fderiv_apply_mul_of_hasCompactSupport`,
+  {forward}`TauCeti.integrable_mul_sq_of_hasCompactSupport` and
+  {forward}`TauCeti.integrable_sq_of_hasCompactSupport` record the integrability of
+  $`-L(\partial_w \partial_v u) \cdot L(u)` and of the weighted squares $`g \cdot (L u)^2`.
+* {forward}`TauCeti.integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply`:
+  integration by parts twice,
+  $`\int B(f, \partial_v \partial_w g) = \int B(\partial_w \partial_v f, g)`, for compactly
+  supported $`g`. {forward}`TauCeti.integrable_bilinear_of_forall_notMem_tsupport_eq_zero` records
+  the integrability of a bilinear pairing of continuous maps one of which vanishes off a compact
+  support.
+* {forward}`TauCeti.integral_bilinear_fderiv_apply_comm`: the integral of
+  $`B(\partial_v u, \partial_w u)` is symmetric in the two directions, and
+  {forward}`TauCeti.integral_bilinForm_fderiv_apply_comm` its form for a bilinear form on a
+  finite-dimensional space.
+* {forward}`TauCeti.integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`: for an alternating bilinear
+  form the integral vanishes.
+* {forward}`TauCeti.integral_fderiv_apply_eq_zero_of_integrable`: the integral of a directional
+  derivative $`\partial_v u` vanishes when $`u` and $`\partial_v u` are integrable, and
+  {forward}`TauCeti.integral_fderiv_apply_eq_zero_of_hasCompactSupport` its form for a compactly
+  supported $`C^1` map. {forward}`TauCeti.integral_fderiv_eq_zero_of_hasCompactSupport` is the same
+  statement for the whole derivative, and
+  {forward}`TauCeti.setIntegral_fderiv_apply_sub_fderiv_apply_eq_zero` its form for a difference of
+  two directional derivatives over a set containing both supports.
+  {forward}`TauCeti.integrable_fderiv_apply_of_hasCompactSupport` records the integrability.
+* {forward}`TauCeti.abs_mul_integral_bilinear_le_integral_bilinear_fderiv_apply_add`: the
+  uncertainty inequality, with
+  {forward}`TauCeti.integral_mul_bilinear_fderiv_apply_eq_neg_integral_div_two` the integration by
+  parts behind it, and
+  {forward}`TauCeti.abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add` its consequence
+  for the harmonic oscillator $`-\partial_v^2 + \omega^2 \ell^2` acting on a coordinate $`L u`.
+  {forward}`TauCeti.integrable_mul_bilinear_fderiv_apply_of_hasCompactSupport` records the
+  integrability of the cross term $`\ell \cdot B(u, \partial_v u)`.
+* {forward}`TauCeti.integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq`: the Dirichlet
+  energy identity
+  $`\int \langle -\partial_v^2 \varphi, \varphi \rangle = \int |\partial_v \varphi|^2` for a
+  compactly supported $`C^2` map into finite coordinate vectors.
+* {forward}`TauCeti.integral_lineDeriv_mul_eq_neg_of_contDiffOn`: integration by parts between a
+  function $`C^1` on an open set and a Lipschitz function with compact support in it.
 
 ## References
 
-* Sébastien Gouëzel, `Mathlib/Analysis/Calculus/LineDeriv/IntegrationByParts.lean`, theorem
-  `integral_bilinear_fderiv_right_eq_neg_left_of_integrable`: the integration by parts in a single
-  direction that every proof here is built on.
-* G. B. Folland and A. Sitaram, *The uncertainty principle: a mathematical survey*, J. Fourier
-  Anal. Appl. **3** (1997), 207–238, §1, for the proof of the uncertainty inequality by
+* Sébastien Gouëzel, {module}`Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts`, theorem
+  {name}`integral_bilinear_fderiv_right_eq_neg_left_of_integrable`: the integration by parts in a
+  single direction that every proof here is built on.
+* G. B. Folland and A. Sitaram, _The uncertainty principle: a mathematical survey_, J. Fourier
+  Anal. Appl. *3* (1997), 207–238, §1, for the proof of the uncertainty inequality by
   integration by parts.
 -/
 
@@ -119,8 +128,8 @@ variable {E V W : Type*}
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → V}
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- A continuous bilinear pairing `B (p x) (q x)` of continuous maps is integrable when `q`
-vanishes off the support of a compactly supported function `g`. -/
+/-- A continuous bilinear pairing $`B(p(x), q(x))` of continuous maps is integrable when {lean}`q`
+vanishes off the support of a compactly supported function {lean}`g`. -/
 theorem integrable_bilinear_of_forall_notMem_tsupport_eq_zero [IsFiniteMeasureOnCompacts μ]
     {V' α : Type*} [NormedAddCommGroup V'] [NormedSpace ℝ V'] [Zero α] (B : V →L[ℝ] V' →L[ℝ] W)
     {g : E → α} (hgc : HasCompactSupport g) {p : E → V} {q : E → V'} (hp : Continuous p)
@@ -129,11 +138,12 @@ theorem integrable_bilinear_of_forall_notMem_tsupport_eq_zero [IsFiniteMeasureOn
   ((B.continuous.comp hp).clm_apply hq).integrable_of_hasCompactSupport <|
     hgc.mono' <| Function.support_subset_iff'.2 fun x hx ↦ by simp [hq0 x hx]
 
-/-- **Integration by parts against a compactly supported map.** For a continuous bilinear map `B`,
-a compactly supported `C¹` map `g` and a map `f` that is `C¹` at every point of the support of
-`g`, integrating by parts in the direction `v` gives `∫ B f (∂_v g) = -∫ B (∂_v f) g`. Nothing is
-assumed about `f` away from the support of `g`: it is replaced by a globally `C¹` map agreeing with
-it near that support. -/
+/-- *Integration by parts against a compactly supported map.* For a continuous bilinear map
+{lean}`B`, a compactly supported $`C^1` map {lean}`g` and a map {lean}`f` that is $`C^1` at every
+point of the support of {lean}`g`, integrating by parts in the direction {lean}`v` gives
+$`\int B(f, \partial_v g) = -\int B(\partial_v f, g)`. Nothing is assumed about {lean}`f` away from
+the support of {lean}`g`: it is replaced by a globally $`C^1` map agreeing with it near that
+support. -/
 theorem integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport {V' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℝ V'] (B : V →L[ℝ] V' →L[ℝ] W) {f : E → V}
     {g : E → V'} (hf : ∀ x ∈ tsupport g, ContDiffAt ℝ 1 f x) (hg : ContDiff ℝ 1 g)
@@ -163,11 +173,13 @@ theorem integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport {V' : Ty
       hg0)
     (fun x _ ↦ hF.differentiable one_ne_zero x) fun x _ ↦ hg.differentiable one_ne_zero x
 
-/-- **Integration by parts against a directional derivative.** For a continuous bilinear map `B`,
-a compactly supported `C¹` map `g` and a map `f` that is `C²` at every point of the support of
-`g`, integrating by parts in the direction `w` gives `∫ B (∂_v f) (∂_w g) = -∫ B (∂_w ∂_v f) g`.
-Nothing is assumed about `f` away from the support of `g`: this is
-`integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport` for the map `x ↦ ∂_v f x`. -/
+/-- *Integration by parts against a directional derivative.* For a continuous bilinear map
+{lean}`B`, a compactly supported $`C^1` map {lean}`g` and a map {lean}`f` that is $`C^2` at every
+point of the support of {lean}`g`, integrating by parts in the direction {lean}`w` gives
+$`\int B(\partial_v f, \partial_w g) = -\int B(\partial_w \partial_v f, g)`. Nothing is assumed
+about {lean}`f` away from the support of {lean}`g`: this is
+{name}`integral_bilinear_fderiv_right_eq_neg_left_of_hasCompactSupport` for the map
+$`x \mapsto \partial_v f(x)`. -/
 theorem integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply {V' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℝ V'] (B : V →L[ℝ] V' →L[ℝ] W) {f : E → V}
     {g : E → V'} (hf : ∀ x ∈ tsupport g, ContDiffAt ℝ 2 f x) (hg : ContDiff ℝ 1 g)
@@ -186,9 +198,9 @@ theorem integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply {V' :
     simp
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Integration by parts for a coordinate of a second derivative.** For a compactly supported
-`C²` map `u` and a continuous linear functional `L`, the pairing of `-L (∂_v² u)` with `L u`
-integrates to the integral of `L (∂_v u) ^ 2`. -/
+/-- *Integration by parts for a coordinate of a second derivative.* For a compactly supported $`C^2`
+map {lean}`u` and a continuous linear functional {lean}`L`, the pairing of $`-L(\partial_v^2 u)`
+with $`L u` integrates to the integral of $`L(\partial_v u)^2`. -/
 theorem integral_neg_fderiv_fderiv_apply_mul_eq_integral_sq (L : V →L[ℝ] ℝ)
     (hu : ContDiff ℝ 2 u) (hsupp : HasCompactSupport u) (v : E) :
     ∫ x, -L (fderiv ℝ (fderiv ℝ u) x v v) * L (u x) ∂μ = ∫ x, L (fderiv ℝ u x v) ^ 2 ∂μ := by
@@ -198,10 +210,11 @@ theorem integral_neg_fderiv_fderiv_apply_mul_eq_integral_sq (L : V →L[ℝ] ℝ
   simp only [ContinuousLinearMap.bilinearComp_apply, ContinuousLinearMap.mul_apply'] at h
   simp only [sq, h, neg_mul, integral_neg]
 
-/-- **Integration by parts twice.** For a continuous bilinear map `B`, a compactly supported `C²`
-map `g` and a map `f` that is `C²` at every point of the support of `g`, the second derivative
-can be moved from `g` to `f`: `∫ B f (∂_v ∂_w g) = ∫ B (∂_w ∂_v f) g`. Nothing is assumed about
-`f` away from the support of `g`. -/
+/-- *Integration by parts twice.* For a continuous bilinear map {lean}`B`, a compactly supported
+$`C^2` map {lean}`g` and a map {lean}`f` that is $`C^2` at every point of the support of {lean}`g`,
+the second derivative can be moved from {lean}`g` to {lean}`f`:
+$`\int B(f, \partial_v \partial_w g) = \int B(\partial_w \partial_v f, g)`. Nothing is assumed about
+{lean}`f` away from the support of {lean}`g`. -/
 theorem integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply {V' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℝ V'] (B : V →L[ℝ] V' →L[ℝ] W) {f : E → V}
     {g : E → V'} (hf : ∀ x ∈ tsupport g, ContDiffAt ℝ 2 f x) (hg : ContDiff ℝ 2 g)
@@ -222,7 +235,7 @@ theorem integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply {V
     (hg.of_le (by norm_num)) hgc v w, neg_neg]
 
 /-- Exchanging the two differentiation directions does not change the integral of a continuous
-bilinear pairing of two directional derivatives of a compactly supported `C²` map. -/
+bilinear pairing of two directional derivatives of a compactly supported $`C^2` map. -/
 theorem integral_bilinear_fderiv_apply_comm (B : V →L[ℝ] V →L[ℝ] W) (hu : ContDiff ℝ 2 u)
     (hsupp : HasCompactSupport u) (v w : E) :
     ∫ x, B (fderiv ℝ u x v) (fderiv ℝ u x w) ∂μ =
@@ -236,8 +249,8 @@ theorem integral_bilinear_fderiv_apply_comm (B : V →L[ℝ] V →L[ℝ] W) (hu 
       (fun x _ ↦ hu.contDiffAt) hu₁ hsupp w v]
   simp only [hsymm]
 
-/-- The integral of a directional derivative `∂_v u` of a differentiable integrable map vanishes
-when `∂_v u` is integrable as well. -/
+/-- The integral of a directional derivative $`\partial_v u` of a differentiable integrable map
+vanishes when $`\partial_v u` is integrable as well. -/
 theorem integral_fderiv_apply_eq_zero_of_integrable (hu : Differentiable ℝ u)
     (hint : Integrable u μ) {v : E} (hint' : Integrable (fun x ↦ fderiv ℝ u x v) μ) :
     ∫ x, fderiv ℝ u x v ∂μ = 0 := by
@@ -246,7 +259,7 @@ theorem integral_fderiv_apply_eq_zero_of_integrable (hu : Differentiable ℝ u)
     (by simpa using hint) (fun _ _ ↦ differentiableAt_const _) (fun x _ ↦ hu x)
   simpa using h
 
-/-- The integral of a directional derivative of a compactly supported `C¹` map vanishes. -/
+/-- The integral of a directional derivative of a compactly supported $`C^1` map vanishes. -/
 theorem integral_fderiv_apply_eq_zero_of_hasCompactSupport (hu : ContDiff ℝ 1 u)
     (hsupp : HasCompactSupport u) (v : E) : ∫ x, fderiv ℝ u x v ∂μ = 0 :=
   integral_fderiv_apply_eq_zero_of_integrable (hu.differentiable one_ne_zero)
@@ -255,7 +268,7 @@ theorem integral_fderiv_apply_eq_zero_of_hasCompactSupport (hu : ContDiff ℝ 1 
       (hsupp.fderiv_apply (𝕜 := ℝ) v))
 
 omit [FiniteDimensional ℝ E] in
-/-- A directional derivative of a compactly supported `C¹` map is integrable. -/
+/-- A directional derivative of a compactly supported $`C^1` map is integrable. -/
 theorem integrable_fderiv_apply_of_hasCompactSupport (hu : ContDiff ℝ 1 u)
     (hsupp : HasCompactSupport u) (v : E) : Integrable (fun x ↦ fderiv ℝ u x v) μ :=
   ((hu.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
@@ -279,8 +292,8 @@ theorem integrable_sq_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ] (L : V
     (g := fun _ ↦ 1)
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- For a compactly supported `C²` map `u` and a continuous linear functional `L`, the pairing
-`-L (∂_w ∂_v u) * L u` is integrable. -/
+/-- For a compactly supported $`C^2` map {lean}`u` and a continuous linear functional {lean}`L`, the
+pairing $`-L(\partial_w \partial_v u) \cdot L(u)` is integrable. -/
 theorem integrable_neg_fderiv_fderiv_apply_mul_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ]
     (L : V →L[ℝ] ℝ) (hu : ContDiff ℝ 2 u) (hsupp : HasCompactSupport u) (v w : E) :
     Integrable (fun x ↦ -L (fderiv ℝ (fderiv ℝ u) x w v) * L (u x)) μ :=
@@ -288,8 +301,9 @@ theorem integrable_neg_fderiv_fderiv_apply_mul_of_hasCompactSupport [IsFiniteMea
       (L.continuous.comp hu.continuous)).integrable_of_hasCompactSupport <|
     hsupp.mono_of_eq_zero fun x hx ↦ by simp [hx]
 
-/-- For compactly supported `C¹` maps `f` and `g` whose supports lie in a set `D`, the integral
-over `D` of the difference of directional derivatives `x ↦ f'(x) v - g'(x) w` vanishes. -/
+/-- For compactly supported $`C^1` maps {lean}`f` and {lean}`g` whose supports lie in a set
+{lean}`D`, the integral over {lean}`D` of the difference of directional derivatives
+$`x \mapsto f'(x) v - g'(x) w` vanishes. -/
 theorem setIntegral_fderiv_apply_sub_fderiv_apply_eq_zero {f g : E → V} {D : Set E}
     (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) (hfD : tsupport f ⊆ D)
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) (hgD : tsupport g ⊆ D) (v w : E) :
@@ -303,7 +317,7 @@ theorem setIntegral_fderiv_apply_sub_fderiv_apply_eq_zero {f g : E → V} {D : S
     fderiv_of_notMem_tsupport ℝ fun h ↦ hx (hgD h), zero_apply, zero_apply,
     sub_zero]
 
-/-- The integral of the derivative of a compactly supported `C¹` map vanishes. -/
+/-- The integral of the derivative of a compactly supported $`C^1` map vanishes. -/
 theorem integral_fderiv_eq_zero_of_hasCompactSupport (hu : ContDiff ℝ 1 u)
     (hsupp : HasCompactSupport u) : ∫ x, fderiv ℝ u x ∂μ = 0 := by
   ext v
@@ -311,10 +325,12 @@ theorem integral_fderiv_eq_zero_of_hasCompactSupport (hu : ContDiff ℝ 1 u)
     |>.integrable_of_hasCompactSupport (hsupp.fderiv (𝕜 := ℝ))) v,
     integral_fderiv_apply_eq_zero_of_hasCompactSupport hu hsupp v, zero_apply]
 
-/-- **The Dirichlet energy by parts.** For a compactly supported `C²` map `φ` into a space of
-finite coordinate vectors and a direction `v`, `∫ ⟨-∂_v² φ, φ⟩ = ∫ |∂_v φ|²` for the coordinatewise
-pairing `⟨a, b⟩ = ∑ₖ aₖ bₖ`. This is
-`TauCeti.integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply` for the dot product. -/
+/-- *The Dirichlet energy by parts.* For a compactly supported $`C^2` map {lean}`φ` into a space of
+finite coordinate vectors and a direction {lean}`v`,
+$`\int \langle -\partial_v^2 \varphi, \varphi \rangle = \int |\partial_v \varphi|^2` for the
+coordinatewise pairing $`\langle a, b \rangle = \sum_k a_k b_k`. This is
+{name}`TauCeti.integral_bilinear_fderiv_apply_eq_neg_integral_fderiv_fderiv_apply` for the dot
+product. -/
 theorem integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq {κ : Type*} [Fintype κ]
     {φ : E → κ → ℝ} (hφ : ContDiff ℝ 2 φ) (hsupp : HasCompactSupport φ) (v : E) :
     ∫ x, ∑ k, -fderiv ℝ (fderiv ℝ φ) x v v k * φ x k ∂μ = ∫ x, ∑ k, fderiv ℝ φ x v k ^ 2 ∂μ := by
@@ -328,8 +344,9 @@ theorem integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq {κ : Type*}
 section Uncertainty
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- For a continuous bilinear form `B`, a continuous linear functional `ℓ` and a compactly
-supported `C¹` map `u`, the pairing `ℓ · B(u, ∂_v u)` is integrable. -/
+/-- For a continuous bilinear form {lean}`B`, a continuous linear functional {lean}`ℓ` and a
+compactly supported $`C^1` map {lean}`u`, the pairing $`\ell \cdot B(u, \partial_v u)` is
+integrable. -/
 theorem integrable_mul_bilinear_fderiv_apply_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : E →L[ℝ] ℝ) (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u)
     (v : E) :
@@ -341,10 +358,10 @@ theorem integrable_mul_bilinear_fderiv_apply_of_hasCompactSupport [IsFiniteMeasu
 
 variable {B : V →L[ℝ] V →L[ℝ] ℝ} {ℓ : E →L[ℝ] ℝ} {v : E}
 
-/-- For a symmetric continuous bilinear form `B`, a continuous linear functional `ℓ` with
-`ℓ v = 1` and a compactly supported `C¹` map `u`, the integral of `ℓ · B(u, ∂_v u)` is
-`-(1/2) ∫ B(u, u)`: the integral of the derivative `∂_v (ℓ · B(u, u)) = B(u, u) + 2 ℓ B(u, ∂_v u)`
-vanishes. -/
+/-- For a symmetric continuous bilinear form {lean}`B`, a continuous linear functional {lean}`ℓ`
+with {lean}`ℓ v = 1` and a compactly supported $`C^1` map {lean}`u`, the integral of
+$`\ell \cdot B(u, \partial_v u)` is $`-\frac{1}{2} \int B(u, u)`: the integral of the derivative
+$`\partial_v (\ell \cdot B(u, u)) = B(u, u) + 2 \ell B(u, \partial_v u)` vanishes. -/
 theorem integral_mul_bilinear_fderiv_apply_eq_neg_integral_div_two (hB : ∀ y z, B y z = B z y)
     (hv : ℓ v = 1) (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u) :
     ∫ x, ℓ x * B (u x) (fderiv ℝ u x v) ∂μ = -(∫ x, B (u x) (u x) ∂μ) / 2 := by
@@ -376,14 +393,15 @@ theorem integral_mul_bilinear_fderiv_apply_eq_neg_integral_div_two (hB : ∀ y z
   simp only [hB (fderiv ℝ u _ v)] at hibp
   linarith
 
-/-- **The uncertainty inequality** for a directional derivative and a linear weight. Let `B` be a
-symmetric positive semidefinite continuous bilinear form, `ℓ` a continuous linear functional and
-`v` a direction with `ℓ v = 1`. For a compactly supported `C¹` map `u` and every real `ω`,
-`|ω| ∫ B(u, u) ≤ ∫ B(∂_v u, ∂_v u) + ω² ∫ ℓ² B(u, u)`.
+/-- *The uncertainty inequality* for a directional derivative and a linear weight. Let {lean}`B` be
+a symmetric positive semidefinite continuous bilinear form, {lean}`ℓ` a continuous linear functional
+and {lean}`v` a direction with {lean}`ℓ v = 1`. For a compactly supported $`C^1` map {lean}`u` and
+every real {lean}`ω`,
+$`|\omega| \int B(u, u) \le \int B(\partial_v u, \partial_v u) + \omega^2 \int \ell^2 B(u, u)`.
 
-For a function on the line, with `B` the product, `ℓ = v = 1`, this says that the harmonic
-oscillator `-d²/dx² + ω² x²` is bounded below by `|ω|`, the energy of its ground state
-`e^{-|ω| x² / 2}`. -/
+For a function on the line, with {lean}`B` the product, $`\mathcal{l} = v = 1`, this says that the
+harmonic oscillator $`-d^2/dx^2 + \omega^2 x^2` is bounded below by $`|\omega|`, the energy of its
+ground state $`e^{-|\omega| x^2 / 2}`. -/
 theorem abs_mul_integral_bilinear_le_integral_bilinear_fderiv_apply_add
     (hB : ∀ y z, B y z = B z y) (hBnonneg : ∀ y, 0 ≤ B y y) (hv : ℓ v = 1)
     (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u) (ω : ℝ) :
@@ -428,10 +446,12 @@ theorem abs_mul_integral_bilinear_le_integral_bilinear_fderiv_apply_add
   · rw [h, ← neg_sq ω]
     simpa using key (-ω)
 
-/-- **The harmonic-oscillator lower bound** for a coordinate of a compactly supported `C²` map
-`u`. For a continuous linear functional `L`, a continuous linear functional `ℓ` with `ℓ v = 1` and
-every real `ω`, `⟨(-∂_v² + ω² ℓ²) L u, L u⟩ ≥ |ω| ‖L u‖²`: the uncertainty inequality for the
-form `(y, z) ↦ L y * L z`, with the derivative term integrated by parts. -/
+/-- *The harmonic-oscillator lower bound* for a coordinate of a compactly supported $`C^2` map
+{lean}`u`. For a continuous linear functional {lean}`L`, a continuous linear functional {lean}`ℓ`
+with {lean}`ℓ v = 1` and every real {lean}`ω`,
+$`\langle (-\partial_v^2 + \omega^2 \ell^2) L u, L u \rangle \ge |\omega| \|L u\|^2`: the
+uncertainty inequality for the form $`(y, z) \mapsto L(y) \cdot L(z)`, with the derivative term
+integrated by parts. -/
 theorem abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add (L : V →L[ℝ] ℝ)
     (hv : ℓ v = 1) (hu : ContDiff ℝ 2 u) (hsupp : HasCompactSupport u) (ω : ℝ) :
     |ω| * ∫ x, L (u x) ^ 2 ∂μ ≤
@@ -448,7 +468,7 @@ end Uncertainty
 variable [FiniteDimensional ℝ V]
 
 /-- Exchanging the two differentiation directions does not change the integral of a bilinear form
-evaluated on two directional derivatives of a compactly supported `C²` map into a
+evaluated on two directional derivatives of a compactly supported $`C^2` map into a
 finite-dimensional space. -/
 theorem integral_bilinForm_fderiv_apply_comm (b : LinearMap.BilinForm ℝ V) (hu : ContDiff ℝ 2 u)
     (hsupp : HasCompactSupport u) (v w : E) :
@@ -457,7 +477,7 @@ theorem integral_bilinForm_fderiv_apply_comm (b : LinearMap.BilinForm ℝ V) (hu
   simpa using integral_bilinear_fderiv_apply_comm b.toContinuousBilinearMap hu hsupp v w
 
 /-- The integral of an alternating bilinear form evaluated on two directional derivatives of a
-compactly supported `C²` map vanishes: the pullback of a constant two-form along a compactly
+compactly supported $`C^2` map vanishes: the pullback of a constant two-form along a compactly
 supported map integrates to zero. -/
 theorem integral_bilinForm_fderiv_apply_eq_zero_of_isAlt {b : LinearMap.BilinForm ℝ V}
     (hb : b.IsAlt) (hu : ContDiff ℝ 2 u) (hsupp : HasCompactSupport u) (v w : E) :
@@ -476,8 +496,8 @@ open scoped NNReal Topology
 variable {g : E → ℝ} {L : ℝ≥0}
 
 omit [FiniteDimensional ℝ E] in
-/-- The directional derivative of a Lipschitz function `g` with compact support lies in every
-`Lq`, being bounded with compact support. -/
+/-- The directional derivative of a Lipschitz function {lean}`g` with compact support lies in every
+$`L^q`, being bounded with compact support. -/
 theorem _root_.LipschitzWith.memLp_lineDeriv_of_hasCompactSupport {q : ENNReal} {ν : Measure E}
     [IsFiniteMeasureOnCompacts ν] (hg : LipschitzWith L g) (hgc : HasCompactSupport g) (v : E) :
     MemLp (fun x => lineDeriv ℝ g x v) q ν := by
@@ -486,12 +506,13 @@ theorem _root_.LipschitzWith.memLp_lineDeriv_of_hasCompactSupport {q : ENNReal} 
   exact hdgc.memLp_of_bound (aestronglyMeasurable_lineDeriv hg.continuous ν) (L * ‖v‖)
     (.of_forall fun _ => norm_lineDeriv_le_of_lipschitz ℝ hg)
 
-/-- **Integration by parts against a Lipschitz function.** For an open set `U`, a function `f`
-that is `C¹` on `U`, and a Lipschitz function `g` with compact support in `U`,
-`∫ (∂_v g) f = -∫ g (∂_v f)`, where `∂_v g = lineDeriv ℝ g · v` exists almost everywhere by
-Rademacher's theorem. Nothing is assumed about `f` outside `U`: a cutoff equal to one near
-`tsupport g` reduces this to Mathlib's integration by parts for two Lipschitz functions,
-`LipschitzWith.integral_lineDeriv_mul_eq`. -/
+/-- *Integration by parts against a Lipschitz function.* For an open set {lean}`U`, a function
+{lean}`f` that is $`C^1` on {lean}`U`, and a Lipschitz function {lean}`g` with compact support in
+{lean}`U`, $`\int (\partial_v g) f = -\int g (\partial_v f)`, where $`\partial_v g`, that is
+{lean}`fun x ↦ lineDeriv ℝ g x v`, exists almost everywhere by Rademacher's theorem. Nothing is
+assumed about {lean}`f` outside {lean}`U`: a cutoff equal to one near {lean}`tsupport g` reduces
+this to Mathlib's integration by parts for two Lipschitz functions,
+{name}`LipschitzWith.integral_lineDeriv_mul_eq`. -/
 theorem integral_lineDeriv_mul_eq_neg_of_contDiffOn {U : Set E} (hU : IsOpen U) {f : E → ℝ}
     (hf : ContDiffOn ℝ 1 f U) (hg : LipschitzWith L g) (hgc : HasCompactSupport g)
     (hgs : tsupport g ⊆ U) (v : E) :

@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of products at a common second-order zero
 
-Let `g` be `C²` at `a` and vanish there together with its derivative, and let `φ` be `C²` at `a`.
-In the second-order product rule (`TauCeti.fderiv_fderiv_mul_apply`)
+Let $`g` be $`C^2` at $`a` and vanish there together with its derivative, and let $`\varphi` be
+$`C^2` at $`a`. In the second-order product rule ({name}`TauCeti.fderiv_fderiv_mul_apply`)
 
-`D²(φ g) = φ D²g + g D²φ + Dφ ⊗ Dg + Dg ⊗ Dφ`
+$`D^2(\varphi g) = \varphi D^2 g + g D^2\varphi + D\varphi \otimes Dg + Dg \otimes D\varphi`
 
-every term but the first vanishes at `a`, so `D²(φ g)(a) = φ(a) D²g(a)`. For a finite sum
-`∑ₖ φₖ gₖ` of such products the second derivative at `a` is therefore `∑ₖ φₖ(a) D²gₖ(a)`
-(`TauCeti.fderiv_fderiv_sum_mul_of_eq_zero`): the factors `φₖ` enter only through their values at
-`a`. This is how second derivatives prescribed locally are glued by a partition of unity.
+every term but the first vanishes at $`a`, so $`D^2(\varphi g)(a) = \varphi(a) D^2g(a)`. For a
+finite sum $`\sum_k \varphi_k g_k` of such products the second derivative at $`a` is therefore
+$`\sum_k \varphi_k(a) D^2 g_k(a)` ({forward}`TauCeti.fderiv_fderiv_sum_mul_of_eq_zero`): the factors
+$`\varphi_k` enter only through their values at $`a`. This is how second derivatives prescribed
+locally are glued by a partition of unity.
 -/
 
 public section
@@ -27,9 +31,10 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **The second-order product rule at a common second-order zero.** If every `g k` is `C²` at `a`
-and vanishes there together with its derivative, and every `φ k` is `C²` at `a`, then the second
-derivative of `∑ₖ φₖ gₖ` at `a` is `∑ₖ φₖ(a) D²gₖ(a)`. -/
+/-- *The second-order product rule at a common second-order zero.* If every $`g_k` is $`C^2` at
+{lean}`a` and vanishes there together with its derivative, and every $`\varphi k` is $`C^2` at
+{lean}`a`, then the second derivative of $`\sum_k \varphi_k g_k` at {lean}`a` is
+$`\sum_k \varphi_k(a) D^2 g_k(a)`. -/
 theorem fderiv_fderiv_sum_mul_of_eq_zero {ι : Type*} (s : Finset ι) {φ g : ι → E → 𝕜} {a : E}
     (hφ : ∀ k ∈ s, ContDiffAt 𝕜 2 (φ k) a) (hg : ∀ k ∈ s, ContDiffAt 𝕜 2 (g k) a)
     (hg0 : ∀ k ∈ s, g k a = 0) (hdg : ∀ k ∈ s, fderiv 𝕜 (g k) a = 0) :

@@ -11,31 +11,35 @@ public import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improper integrals with a moving lower endpoint
 
-`TauCeti.continuousOn_integral_kernel_smul` proves continuity of
-`x ↦ ∫ v in Ioi x, K x v • F v ∂μ` for measures vanishing on singletons. Each integrand
-is almost everywhere strongly measurable on `(x, ∞)`. At each `x > a` the map
-`y ↦ K y v • F v` need only be continuous at `x` for almost every `v > x`. This allows jumps
-in the integration variable. Assume `‖K x v‖ ≤ P x * Q v` for each `x > a` and almost every
-`v > x`, with `P` bounded on compact subintervals and `Q * ‖F‖` integrable on each tail.
-The estimates `TauCeti.integrableOn_kernel_smul` and `TauCeti.norm_integral_kernel_smul_le`
-from `TauCeti.MeasureTheory.Integral.Bochner.Basic` apply on each slice.
+{forward}`TauCeti.continuousOn_integral_kernel_smul` proves continuity of
+$`x \mapsto \int_{(x, \infty)} K(x, v) \cdot F(v) \, d\mu(v)` for measures vanishing on singletons.
+Each integrand is almost everywhere strongly measurable on $`(x, \infty)`. At each $`x > a` the map
+$`y \mapsto K y v \cdot F v` need only be continuous at $`x` for almost every $`v > x`. This allows
+jumps in the integration variable. Assume $`\|K(x, v)\| \le P(x) \cdot Q(v)` for each $`x > a` and
+almost every $`v > x`, with $`P` bounded on compact subintervals and $`Q \cdot \|F\|` integrable on
+each tail. The estimates {name}`TauCeti.integrableOn_kernel_smul` and
+{name}`TauCeti.norm_integral_kernel_smul_le` from
+{module}`TauCeti.MeasureTheory.Integral.Bochner.Basic` apply on each slice.
 
-For Lebesgue measure, `TauCeti.hasDerivAt_integral_kernel_smul` differentiates this integral
-when, for almost every `v > a`, the map `x ↦ K x v` tends to zero as `x` approaches `v`
-from below and has derivative `K₁ x v` at each `x ∈ (a, v)`. Each
-original integrand `v ↦ K x v • F v` must be integrable on `(x, ∞)`. Only the derivative kernel
-`K₁` needs a separable bound. Assume `‖K₁ x v‖ ≤ P₁ x * Q v` for each `x > a` and almost
-every `v > x`, with `P₁` bounded on compact intervals in `(a, ∞)` and `Q * ‖F‖` integrable
-on each tail. For almost every `v > a` the derivative integrand must be continuous in
-`x` on `(a, v)`. Its measurability in `v` follows from
-`TauCeti.aestronglyMeasurable_of_hasDerivAt_Ioi` in `TauCeti.Analysis.Calculus.FDeriv.Measurable`.
-The proof writes an increment as a double integral and exchanges the order of integration.
-For incomplete target spaces both integrals vanish by Mathlib's convention for the Bochner
-integral.
+For Lebesgue measure, {forward}`TauCeti.hasDerivAt_integral_kernel_smul` differentiates this
+integral when, for almost every $`v > a`, the map $`x \mapsto K x v` tends to zero as $`x`
+approaches $`v` from below and has derivative $`K_1 x v` at each $`x \in (a, v)`. Each original
+integrand $`v \mapsto K x v \cdot F v` must be integrable on $`(x, \infty)`. Only the derivative
+kernel $`K_1` needs a separable bound. Assume $`\|K_1(x, v)\| \le P_1(x) \cdot Q(v)` for each
+$`x > a` and almost every $`v > x`, with $`P_1` bounded on compact intervals in $`(a, \infty)` and
+$`Q \cdot \|F\|` integrable on each tail. For almost every $`v > a` the derivative integrand must be
+continuous in $`x` on $`(a, v)`. Its measurability in $`v` follows from
+{name}`TauCeti.aestronglyMeasurable_of_hasDerivAt_Ioi` in
+{module}`TauCeti.Analysis.Calculus.FDeriv.Measurable`. The proof writes an increment as a double
+integral and exchanges the order of integration. For incomplete target spaces both integrals vanish
+by Mathlib's convention for the Bochner integral.
 -/
 
 public section
@@ -70,8 +74,8 @@ variable {𝕜 E : Type*} [SeminormedAddGroup 𝕜] [NormedAddCommGroup E]
 
 /-- For measures vanishing on singletons, a tail integral is continuous under an a.e.
 separable bound, with the first weight bounded on compact intervals and the second times
-`‖F‖` integrable on each tail. The product need only be measurable almost everywhere in `v`
-and continuous in the parameter at each `x` for almost every `v > x`. -/
+$`\|F\|` integrable on each tail. The product need only be measurable almost everywhere in $`v`
+and continuous in the parameter at each {lean}`x` for almost every $`v > x`. -/
 theorem continuousOn_integral_kernel_smul {μ : Measure ℝ} [NullSingletonClass μ]
     (hm : ∀ x ∈ Ioi a, AEStronglyMeasurable (fun v ↦ K x v • F v) (μ.restrict (Ioi x)))
     (hc : ∀ x ∈ Ioi a, ∀ᵐ v ∂μ.restrict (Ioi x), ContinuousAt (fun y ↦ K y v • F v) x)
@@ -115,10 +119,10 @@ theorem continuousOn_integral_kernel_smul {μ : Measure ℝ} [NullSingletonClass
 
 end Integration
 
-/-! ### Differentiation for kernels with zero left limit at the diagonal -/
+/-! ## Differentiation for kernels with zero left limit at the diagonal -/
 
 /-- The triangular cutoff is continuous in the parameter away from its two edges
-for almost every `v`. Neither edge contributes to the product measure. -/
+for almost every $`v`. Neither edge contributes to the product measure. -/
 private lemma aestronglyMeasurable_indicator_kernel_prod {E : Type*} [NormedAddCommGroup E]
     {a c y : ℝ} {G : ℝ → ℝ → E} (hc : a < c)
     (hm : ∀ s ∈ Ioi a, AEStronglyMeasurable (G s) (volume.restrict (Ioi s)))
@@ -158,9 +162,9 @@ variable {𝕜 E : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 
 
 variable {K₁ : ℝ → ℝ → 𝕜} {P₁ : ℝ → ℝ}
 
-/-- For `a < c ≤ y`, the function `(s, v) ↦ K₁ s v • F v`, cut off to `a < s < v`, is integrable
-on `(c, y] × (c, ∞)`. It is dominated by `M * ‖Q v * ‖F v‖‖`, with `M`
-a bound for `P₁` on `[c, y]`. -/
+/-- For $`a < c \le y`, the function $`(s, v) \mapsto K_1 s v \cdot F v`, cut off to $`a < s < v`,
+is integrable on $`(c, y] \times (c, \infty)`. It is dominated by
+$`M \cdot \|Q(v) \cdot \|F(v)\|\|`, with $`M` a bound for {lean}`P₁` on $`[c, y]`. -/
 private lemma integrable_indicator_kernel_smul_prod
     (hK₁ : ∀ᵐ v ∂volume.restrict (Ioi a), ContinuousOn (fun s ↦ K₁ s v • F v) (Ioo a v))
     (hP₁ : ∀ c y, a < c → ∃ M, ∀ z ∈ Icc c y, ‖P₁ z‖ ≤ M)
@@ -196,8 +200,9 @@ private lemma integrable_indicator_kernel_smul_prod
 
 variable [NormedSpace ℝ E] [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 E]
 
-/-- If `K s v` tends to zero as `s` approaches `v` from below, integrating `K₁ s v • F v` over
-`c < s < min y v` gives `K y v • F v - K c v • F v` when `v > y` and `-K c v • F v` otherwise. -/
+/-- If $`K(s, v)` tends to zero as $`s` approaches {lean}`v` from below, integrating
+$`K_1 s v \cdot F v` over $`c < s < \min(y, v)` gives {lean}`K y v • F v - K c v • F v` when
+$`v > y` and {lean}`-K c v • F v` otherwise. -/
 private lemma integral_Ioc_indicator_kernel_smul [CompleteSpace E]
     {c y v : ℝ} (hc : a < c) (hcy : c ≤ y) (hv : c < v)
     (hKdiag : Tendsto (fun s ↦ K s v) (𝓝[<] v) (𝓝 0))
@@ -236,9 +241,9 @@ private lemma integral_Ioc_indicator_kernel_smul [CompleteSpace E]
           (fun s hs ↦ (hKderiv s ⟨hc.trans hs.1, hs.2.trans_le hmv⟩).smul_const (F v)) hinterval
           ((hKderiv c ⟨hc, hv⟩).smul_const (F v)).continuousAt.continuousWithinAt hlim
 
-/-- With zero left limits at the diagonal and partial derivative `K₁` in the first variable,
-the difference of `x ↦ ∫ v in Ioi x, K x v • F v` between `y` and `c` for `a < c ≤ y` is the
-integral over `(c, y]` of `s ↦ ∫ v in Ioi s, K₁ s v • F v`. -/
+/-- With zero left limits at the diagonal and partial derivative {lean}`K₁` in the first variable,
+the difference of {lean}`fun x ↦ ∫ v in Ioi x, K x v • F v` between {lean}`y` and {lean}`c` for
+$`a < c \le y` is the integral over $`(c, y]` of {lean}`fun s ↦ ∫ v in Ioi s, K₁ s v • F v`. -/
 private lemma integral_Ioc_integral_kernel_smul [CompleteSpace E]
     (hKint : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ K x v • F v) (Ioi x))
     (hKdiag : ∀ᵐ v ∂volume.restrict (Ioi a), Tendsto (fun s ↦ K s v) (𝓝[<] v) (𝓝 0))
@@ -278,13 +283,13 @@ private lemma integral_Ioc_integral_kernel_smul [CompleteSpace E]
             measurableSet_Ioi).integrableOn) (hKint c hc),
           setIntegral_indicator measurableSet_Ioi, Ioi_inter_Ioi, sup_eq_right.2 hcy]
 
-/-- For almost every `v > a`, suppose `x ↦ K x v` has derivative `K₁ x v` on `(a, v)`
-and tends to zero as `x` approaches `v` from below, and `x ↦ K₁ x v • F v` is continuous on
-`(a, v)`. Assume `‖K₁ x v‖ ≤ P₁ x * Q v` for each `x > a` and almost every `v > x`, where
-`P₁` is bounded on compact intervals in `(a, ∞)`. If `K x • F` and `Q * ‖F‖` are integrable
-on `Ioi x` for every `x > a`, then
-`x ↦ ∫ v in Ioi x, K x v • F v` has derivative `∫ v in Ioi x, K₁ x v • F v` at every `x > a`.
-No value of either kernel on the diagonal enters the formula. -/
+/-- For almost every $`v > a`, suppose $`x \mapsto K x v` has derivative $`K_1 x v` on $`(a, v)` and
+tends to zero as {lean}`x` approaches $`v` from below, and $`x \mapsto K_1 x v \cdot F v` is
+continuous on $`(a, v)`. Assume $`\|K_1(x, v)\| \le P_1(x) \cdot Q(v)` for each $`x > a` and almost
+every $`v > x`, where {lean}`P₁` is bounded on compact intervals in $`(a, \infty)`. If
+{lean}`K x • F` and $`Q \cdot \|F\|` are integrable on {lean}`Ioi x` for every $`x > a`, then
+{lean}`fun x ↦ ∫ v in Ioi x, K x v • F v` has derivative {lean}`∫ v in Ioi x, K₁ x v • F v` at every
+$`x > a`. No value of either kernel on the diagonal enters the formula. -/
 theorem hasDerivAt_integral_kernel_smul
     (hKint : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ K x v • F v) (Ioi x))
     (hKdiag : ∀ᵐ v ∂volume.restrict (Ioi a), Tendsto (fun s ↦ K s v) (𝓝[<] v) (𝓝 0))

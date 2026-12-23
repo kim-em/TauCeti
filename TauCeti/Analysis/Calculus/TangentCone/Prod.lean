@@ -8,26 +8,29 @@ module
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of products
 
-Mathlib shows that the tangent cone of a product `s ×ˢ t` contains the tangent cones of the two
-factors, embedded along the coordinate axes (`subset_tangentConeAt_prod_left`,
-`subset_tangentConeAt_prod_right`). This file bounds it from above by the product of the tangent
-cones of the factors, and shows that for convex sets the positive tangent cone of the product is
-exactly the product of the positive tangent cones. The ranges of real models with corners are
-convex, so this computes the positive tangent cones of product models, from which the depth of a
+Mathlib shows that the tangent cone of a product {forward_lean}`s ×ˢ t` contains the tangent cones
+of the two factors, embedded along the coordinate axes ({name}`subset_tangentConeAt_prod_left`,
+{name}`subset_tangentConeAt_prod_right`). This file bounds it from above by the product of the
+tangent cones of the factors, and shows that for convex sets the positive tangent cone of the
+product is exactly the product of the positive tangent cones. The ranges of real models with corners
+are convex, so this computes the positive tangent cones of product models, from which the depth of a
 point of a product of manifolds with corners is read.
 
 ## Main results
 
-* `TauCeti.tangentConeAt_prod_subset`: the tangent cone of a product lies in the product of the
-  tangent cones.
-* `TauCeti.prod_span_tangentConeAt_le`: conversely, the span of the tangent cone of a product
-  contains the product of the spans of the tangent cones.
-* `Convex.posTangentConeAt_prod`: for convex sets the positive tangent cone of the product is the
-  product of the positive tangent cones.
+* {forward}`TauCeti.tangentConeAt_prod_subset`: the tangent cone of a product lies in the product of
+  the tangent cones.
+* {forward}`TauCeti.prod_span_tangentConeAt_le`: conversely, the span of the tangent cone of a
+  product contains the product of the spans of the tangent cones.
+* {forward}`Convex.posTangentConeAt_prod`: for convex sets the positive tangent cone of the product
+  is the product of the positive tangent cones.
 -/
 
 public section

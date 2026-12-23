@@ -14,6 +14,8 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.WeakL2Primitive
 import TauCeti.Topology.Order.IsLUB
 
+set_option doc.verso true
+
 /-!
 # Compactness and attainment for quadratic actions
 
@@ -25,9 +27,10 @@ minimality.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 7.2.
-* The reduced-action developments in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 7.2.
+* The reduced-action developments in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

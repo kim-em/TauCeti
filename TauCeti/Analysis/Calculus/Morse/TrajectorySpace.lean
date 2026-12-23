@@ -9,23 +9,27 @@ public import TauCeti.Analysis.Calculus.Morse.Orbit.Slice
 public import TauCeti.Analysis.Calculus.Morse.Transversality
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Analysis.Calculus.Morse.RegularLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level slices of transverse Morse trajectories
 
-Let `p ≠ q` be nondegenerate critical points of a globally `C²` function `f` with globally
-Lipschitz gradient on a finite-dimensional real inner product space. A negative-gradient
-trajectory from `p` to `q` crosses each intermediate level `{f = c}` exactly once, so the level
-slice `W^u(p) ∩ W^s(q) ∩ {f = c}` is in bijection with the space of unparametrized trajectories
-from `p` to `q` (`Flow.IsNegativeGradient.bijOn_quotient_mk_unstableSet_inter_stableSet_level`).
-This file shows that, where `W^u(p)` and `W^s(q)` meet transversally, the slice is an embedded
-submanifold of dimension `morseIndex f p - morseIndex f q - 1`, of class `C^n` when `f` is
-globally `C^(n+1)` with `1 ≤ n`.
+Let $`p \ne q` be nondegenerate critical points of a globally $`C^2` function $`f` with globally
+Lipschitz gradient on a finite-dimensional real inner product space. A negative-gradient trajectory
+from $`p` to $`q` crosses each intermediate level $`\{f = c\}` exactly once, so the level slice
+$`W^u(p) \cap W^s(q) \cap \{f = c\}` is in bijection with the space of unparametrized trajectories
+from $`p` to $`q`
+({name}`Flow.IsNegativeGradient.bijOn_quotient_mk_unstableSet_inter_stableSet_level`). This file
+shows that, where $`W^u(p)` and $`W^s(q)` meet transversally, the slice is an embedded submanifold
+of dimension $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) - 1`, of class
+$`C^n` when $`f` is globally $`C^{n+1}` with $`1 \le n`.
 
-The level `{f = c}` is cut transversally: the velocity `-∇f y` of the trajectory through a point
-`y` of the slice is tangent to `W^u(p) ∩ W^s(q)`, while `df_y(-∇f y) = -‖∇f y‖² ≠ 0`. Hence the
-tangent space of the slice at `y` is the tangent space of `W^u(p) ∩ W^s(q)` cut by `ker df_y`,
-one dimension less.
+The level $`\{f = c\}` is cut transversally: the velocity $`-\nabla f y` of the trajectory through a
+point $`y` of the slice is tangent to $`W^u(p) \cap W^s(q)`, while
+$`df_y(-\nabla f y) = -\|\nabla f y\|^2 \ne 0`. Hence the tangent space of the slice at $`y` is the
+tangent space of $`W^u(p) \cap W^s(q)` cut by $`\ker df_y`, one dimension less.
 
 When the Morse indices differ by one, the slice is therefore discrete under the Morse–Smale
 condition: its points are the isolated trajectories that the Morse differential counts.
@@ -33,23 +37,23 @@ Finiteness of the count needs, in addition, compactness of the slice.
 
 ## Main results
 
-* `TauCeti.span_tangentConeAt_unstableSet_inter_stableSet_sup_ker_fderiv_eq_top`: every level of
-  `f` is transverse to `W^u(p) ∩ W^s(q)`.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_level_chart`: under
-  transversality, the level slice of a globally `C^(n+1)` function is flattened by a `C^n` chart
-  with `C^n` inverse.
-* `TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`: its
-  tangent space is the tangent space of `W^u(p) ∩ W^s(q)` cut by `ker df_y`.
-* `finrank_span_tangentConeAt_unstableSet_inter_stableSet_level_add_morseIndex` (in the namespace
-  `TauCeti.IsNondegenerateCriticalPoint`): the slice has dimension
-  `morseIndex f p - morseIndex f q - 1`.
-* `TauCeti.IsNondegenerateCriticalPoint.isDiscrete_unstableSet_inter_stableSet_level`: if the
-  Morse indices differ by one and the Morse–Smale condition holds along the slice, then the slice
-  is discrete.
+* {forward}`TauCeti.span_tangentConeAt_unstableSet_inter_stableSet_sup_ker_fderiv_eq_top`: every
+  level of $`f` is transverse to $`W^u(p) \cap W^s(q)`.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_level_chart`:
+  under transversality, the level slice of a globally $`C^{n+1}` function is flattened by a $`C^n`
+  chart with $`C^n` inverse.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`:
+  its tangent space is the tangent space of $`W^u(p) \cap W^s(q)` cut by $`\ker df_y`.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.finrank_span_tangentConeAt_unstableSet_inter_stableSet_level_add_morseIndex)}`finrank_span_tangentConeAt_unstableSet_inter_stableSet_level_add_morseIndex`
+  (in the namespace {name}`TauCeti.IsNondegenerateCriticalPoint`): the slice has dimension
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) - 1`.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.isDiscrete_unstableSet_inter_stableSet_level`: if
+  the Morse indices differ by one and the Morse–Smale condition holds along the slice, then the
+  slice is discrete.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of trajectories).
 -/
 
@@ -63,7 +67,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {p q y : E} {K : ℝ≥0} {c : ℝ}
 
-/-- At a point `y` of a nonconstant connecting trajectory, `df_y` does not vanish on `∇f y`. -/
+/-- At a point {lean}`y` of a nonconstant connecting trajectory, $`df_y` does not vanish on
+$`\nabla f y`. -/
 private theorem fderiv_apply_gradient_ne_zero (hf : LipschitzWith K (∇ f)) (hpq : p ≠ q)
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
     (hys : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -73,9 +78,9 @@ private theorem fderiv_apply_gradient_ne_zero (hf : LipschitzWith K (∇ f)) (hp
   rw [← inner_gradient_left, real_inner_self_eq_norm_sq]
   positivity
 
-/-- **Levels are transverse to connecting trajectories.** At a point `y` of `W^u(p) ∩ W^s(q)` with
-`p ≠ q`, the tangent space of `W^u(p) ∩ W^s(q)` and the kernel of `df_y`, the tangent space of the
-level of `f` through `y`, span the whole space. -/
+/-- *Levels are transverse to connecting trajectories.* At a point {lean}`y` of
+$`W^u(p) \cap W^s(q)` with $`p \ne q`, the tangent space of $`W^u(p) \cap W^s(q)` and the kernel of
+$`df_y`, the tangent space of the level of {lean}`f` through {lean}`y`, span the whole space. -/
 theorem span_tangentConeAt_unstableSet_inter_stableSet_sup_ker_fderiv_eq_top
     (hf : LipschitzWith K (∇ f)) (hpq : p ≠ q)
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -92,8 +97,8 @@ theorem span_tangentConeAt_unstableSet_inter_stableSet_sup_ker_fderiv_eq_top
 
 namespace IsNondegenerateCriticalPoint
 
-/-- For `p = q` the intersection `W^u(p) ∩ W^s(p)` is the single point `p`, so the level slice is
-the whole intersection, and `df` vanishes at `y`. -/
+/-- For $`p = q` the intersection $`W^u(p) \cap W^s(p)` is the single point {lean}`p`, so the level
+slice is the whole intersection, and $`df` vanishes at {lean}`y`. -/
 private theorem unstableSet_inter_stableSet_level_self (hp : IsNondegenerateCriticalPoint f p)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -112,9 +117,9 @@ private theorem unstableSet_inter_stableSet_level_self (hp : IsNondegenerateCrit
   have hfz : f z = f y := by rw [hzp z hz, hyp]
   exact hfz.trans hyc
 
-/-- Under transversality, the level slice through `y` is cut out of `W^u(p) ∩ W^s(q)` by a
-transverse regular level set: it is flattened by a `C^n` chart, and its tangent space is that of
-`W^u(p) ∩ W^s(q)` cut by `ker df_y`. -/
+/-- Under transversality, the level slice through {lean}`y` is cut out of $`W^u(p) \cap W^s(q)` by a
+transverse regular level set: it is flattened by a $`C^n` chart, and its tangent space is that of
+$`W^u(p) \cap W^s(q)` cut by $`\ker df_y`. -/
 private theorem level_slice (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) {n : ℕ} (hn : 1 ≤ n) (hfs : ContDiff ℝ (n + 1) f)
     (hf : LipschitzWith K (∇ f)) (hpq : p ≠ q)
@@ -171,11 +176,12 @@ private theorem level_slice (hp : IsNondegenerateCriticalPoint f p)
       (Submodule.ClosedComplemented.of_finiteDimensional_quotient
         (Submodule.isClosed_of_finiteDimensional _))⟩
 
-/-- **The level slice of a transverse intersection is an embedded submanifold.** If the unstable
-set of a Morse critical point `p` and the stable set of a Morse critical point `q` meet
-transversally at `y`, and `f y = c`, then near `y` the level slice `W^u(p) ∩ W^s(q) ∩ {f = c}` is
-flattened by a `C^n` chart with `C^n` inverse onto the intersection of the tangent spaces of
-`W^u(p)` and `W^s(q)` with `ker df_y`, for `f` globally `C^(n+1)`. -/
+/-- *The level slice of a transverse intersection is an embedded submanifold.* If the unstable set
+of a Morse critical point {lean}`p` and the stable set of a Morse critical point {lean}`q` meet
+transversally at {lean}`y`, and {lean}`f y = c`, then near {lean}`y` the level slice
+$`W^u(p) \cap W^s(q) \cap \{f = c\}` is flattened by a $`C^n` chart with $`C^n` inverse onto the
+intersection of the tangent spaces of $`W^u(p)` and $`W^s(q)` with $`\ker df_y`, for {lean}`f`
+globally $`C^{n+1}`. -/
 theorem exists_unstableSet_inter_stableSet_level_chart (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) {n : ℕ} (hn : 1 ≤ n) (hfs : ContDiff ℝ (n + 1) f)
     (hf : LipschitzWith K (∇ f))
@@ -207,10 +213,11 @@ theorem exists_unstableSet_inter_stableSet_level_chart (hp : IsNondegenerateCrit
     (hfs.of_le (by exact_mod_cast (by omega : 2 ≤ n + 1))) hf hyu hys htr] at hS
   exact ⟨e, hye, he, hes, isSliceChart_iff.1 hS⟩
 
-/-- **The tangent space of a transverse level slice.** If the unstable set of a Morse critical
-point `p` and the stable set of a Morse critical point `q` meet transversally at `y`, and
-`f y = c`, then the tangent space of the level slice `W^u(p) ∩ W^s(q) ∩ {f = c}` at `y` is the
-intersection of the tangent spaces of `W^u(p)` and `W^s(q)` with `ker df_y`. -/
+/-- *The tangent space of a transverse level slice.* If the unstable set of a Morse critical point
+{lean}`p` and the stable set of a Morse critical point {lean}`q` meet transversally at {lean}`y`,
+and {lean}`f y = c`, then the tangent space of the level slice $`W^u(p) \cap W^s(q) \cap \{f = c\}`
+at {lean}`y` is the intersection of the tangent spaces of $`W^u(p)` and $`W^s(q)` with $`\ker df_y`.
+-/
 theorem span_tangentConeAt_unstableSet_inter_stableSet_level
     (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -231,10 +238,11 @@ theorem span_tangentConeAt_unstableSet_inter_stableSet_level
   rw [(hp.level_slice hq le_rfl (by simpa [one_add_one_eq_two] using hfs) hf hpq hyu hys htr
       hyc).2, hp.span_tangentConeAt_unstableSet_inter_stableSet hq hfs hf hyu hys htr]
 
-/-- **The level slice has dimension the index difference minus one.** If the unstable set of a
-Morse critical point `p` and the stable set of a different Morse critical point `q` meet
-transversally at `y`, then the tangent space at `y` of the level slice
-`W^u(p) ∩ W^s(q) ∩ {f = f y}` has dimension `morseIndex f p - morseIndex f q - 1`. -/
+/-- *The level slice has dimension the index difference minus one.* If the unstable set of a Morse
+critical point {lean}`p` and the stable set of a different Morse critical point {lean}`q` meet
+transversally at {lean}`y`, then the tangent space at {lean}`y` of the level slice
+$`W^u(p) \cap W^s(q) \cap \{f = f(y)\}` has dimension {lean}`morseIndex f p - morseIndex f q - 1`.
+-/
 theorem finrank_span_tangentConeAt_unstableSet_inter_stableSet_level_add_morseIndex
     (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -263,10 +271,10 @@ theorem finrank_span_tangentConeAt_unstableSet_inter_stableSet_level_add_morseIn
     hp.finrank_span_tangentConeAt_unstableSet_inter_stableSet_add_morseIndex hq hfs hf hyu hys htr
   omega
 
-/-- **Index-difference-one level slices are discrete.** If the Morse indices of `p` and `q` differ
-by one and the unstable set of `p` meets the stable set of `q` transversally at every point of the
-level slice `W^u(p) ∩ W^s(q) ∩ {f = c}`, then the slice is discrete: each of the trajectories it
-parametrizes is isolated. -/
+/-- *Index-difference-one level slices are discrete.* If the Morse indices of {lean}`p` and
+{lean}`q` differ by one and the unstable set of {lean}`p` meets the stable set of {lean}`q`
+transversally at every point of the level slice $`W^u(p) \cap W^s(q) \cap \{f = c\}`, then the slice
+is discrete: each of the trajectories it parametrizes is isolated. -/
 theorem isDiscrete_unstableSet_inter_stableSet_level (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hind : morseIndex f p = morseIndex f q + 1)

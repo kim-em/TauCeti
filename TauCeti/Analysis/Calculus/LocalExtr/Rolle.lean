@@ -14,45 +14,50 @@ import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Topology.Algebra.Order.UpperLower
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rolle's theorem on open sets and for finitely many zeros
 
-Rolle's theorem places a zero of `f'` strictly between any two zeros of a function `f : ℝ → ℝ`
-continuous between them. Applied to consecutive points of a finite set `Z` of zeros of `f`, it
-gives a set of `#Z - 1` zeros of `f'` separating the points of `Z`
-(`TauCeti.exists_finset_deriv_eq_zero`).
-Iterating along a sequence of functions on an interval, each the derivative of the previous one, a
-finite set of zeros of `f` has at most `k` more points than some finite set of zeros of the `k`-th
-function (`TauCeti.exists_card_le_card_add_of_hasDerivAt`).
+Rolle's theorem places a zero of $`f'` strictly between any two zeros of a function
+$`f : \mathbb{R} \to \mathbb{R}` continuous between them. Applied to consecutive points of a finite
+set $`Z` of zeros of $`f`, it gives a set of $`\#Z - 1` zeros of $`f'` separating the points of $`Z`
+({forward}`TauCeti.exists_finset_deriv_eq_zero`). Iterating along a sequence of functions on an
+interval, each the derivative of the previous one, a finite set of zeros of $`f` has at most $`k`
+more points than some finite set of zeros of the $`k`-th function
+({forward}`TauCeti.exists_card_le_card_add_of_hasDerivAt`).
 
 This is how one counts the real zeros of a function by repeatedly differentiating it, as in the
-zero estimate for real exponential polynomials `∑ pₖ(x) exp(γₖ x)`.
+zero estimate for real exponential polynomials $`\sum p_k(x) \exp(\gamma_k x)`.
 
-Counting zeros with multiplicity, where a zero of `g` of multiplicity `μ` at `z` means that the
-derivatives of `g` of order `k < μ` vanish at `z`, Rolle's theorem lowers the total multiplicity by
-one with each derivative. So if `g` has zeros in an interval `t` of total multiplicity more than
-`N`, its `N`-th derivative within `t` vanishes somewhere in `t`
-(`TauCeti.exists_iteratedDerivWithin_eq_zero`). This is the step behind the error formula of
-Hermite interpolation, where values and derivatives are prescribed at each node.
+Counting zeros with multiplicity, where a zero of $`g` of multiplicity $`\mu` at $`z` means that the
+derivatives of $`g` of order $`k < \mu` vanish at $`z`, Rolle's theorem lowers the total
+multiplicity by one with each derivative. So if $`g` has zeros in an interval $`t` of total
+multiplicity more than $`N`, its $`N`-th derivative within $`t` vanishes somewhere in $`t`
+({forward}`TauCeti.exists_iteratedDerivWithin_eq_zero`). This is the step behind the error formula
+of Hermite interpolation, where values and derivatives are prescribed at each node.
 
 ## Main results
 
-* `TauCeti.exists_hasDerivAt_eq_zero_of_tendsto_cocompact`: Rolle's theorem on an open set,
+* {forward}`TauCeti.exists_hasDerivAt_eq_zero_of_tendsto_cocompact`: Rolle's theorem on an open set,
   including a half-line, with the same limiting value at infinity as on the boundary.
-* `TauCeti.exists_finset_deriv_eq_zero`: a nonempty finite set `Z` of zeros of `f`, continuous on
-  `[min Z, max Z]`, is separated by a set of `#Z - 1` zeros of `deriv f`.
-* `TauCeti.exists_card_le_card_add_of_hasDerivAt`: on an interval `t`, if `F 0` is continuous and
-  `F (n + 1)` is the derivative of `F n` in the interior for `n < k`, a finite set `Z ⊆ t` of zeros
-  of `F 0` gives a finite set `Z' ⊆ t` of zeros of `F k` with `#Z ≤ #Z' + k`.
-* `TauCeti.exists_iteratedDerivWithin_eq_zero_of_continuousOn`,
-  `TauCeti.exists_iteratedDerivWithin_eq_zero`: **Rolle's theorem with multiplicities.** If `g`
-  has zeros at distinct points of an interval `t` with multiplicities adding up to more than `N`,
-  then its `N`-th derivative within `t` vanishes at some point of `t`.
+* {forward}`TauCeti.exists_finset_deriv_eq_zero`: a nonempty finite set $`Z` of zeros of $`f`,
+  continuous on $`[\min Z, \max Z]`, is separated by a set of $`\#Z - 1` zeros of
+  $`\operatorname{deriv}(f)`.
+* {forward}`TauCeti.exists_card_le_card_add_of_hasDerivAt`: on an interval $`t`, if $`F(0)` is
+  continuous and $`F(n + 1)` is the derivative of $`F(n)` in the interior for $`n < k`, a finite set
+  $`Z \subseteq t` of zeros of $`F(0)` gives a finite set $`Z' \subseteq t` of zeros of $`F(k)` with
+  $`\#Z \le \#Z' + k`.
+* {forward}`TauCeti.exists_iteratedDerivWithin_eq_zero_of_continuousOn`,
+  {forward}`TauCeti.exists_iteratedDerivWithin_eq_zero`: *Rolle's theorem with multiplicities.* If
+  $`g` has zeros at distinct points of an interval $`t` with multiplicities adding up to more than
+  $`N`, then its $`N`-th derivative within $`t` vanishes at some point of $`t`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.4, Exercise 4.5.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.4, Exercise 4.5.
 -/
 
 public section
@@ -63,7 +68,7 @@ namespace TauCeti
 
 open Filter Set in
 open scoped Topology in
-/-- **Rolle's theorem on a possibly unbounded open set.** If a continuous function on the
+/-- *Rolle's theorem on a possibly unbounded open set.* If a continuous function on the
 closure takes the same value on the boundary and at infinity, its derivative vanishes
 somewhere in the open set. -/
 theorem exists_hasDerivAt_eq_zero_of_tendsto_cocompact {s : Set ℝ} {f f' : ℝ → ℝ} {c : ℝ}
@@ -91,11 +96,11 @@ theorem exists_hasDerivAt_eq_zero_of_tendsto_cocompact {s : Set ℝ} {f f' : ℝ
   have he := hmax.hasDerivAt_eq_zero (((hd x hxs).sub_const c).pow 2)
   exact ⟨x, hxs, by simpa [hxc] using he⟩
 
-/-- **Rolle's theorem for finitely many zeros.** If a function `f : ℝ → ℝ`, continuous between
-the smallest and largest points of a nonempty finite set `Z`, vanishes on `Z`, then `deriv f`
-vanishes on a finite set `Z'` with one point fewer that separates the points of `Z`: every point of
-`Z'` lies strictly between two points of `Z`, and strictly between any two points of `Z` lies a
-point of `Z'`. -/
+/-- *Rolle's theorem for finitely many zeros.* If a function $`f : \mathbb{R} \to \mathbb{R}`,
+continuous between the smallest and largest points of a nonempty finite set {lean}`Z`, vanishes on
+{lean}`Z`, then {lean}`deriv f` vanishes on a finite set $`Z'` with one point fewer that separates
+the points of {lean}`Z`: every point of $`Z'` lies strictly between two points of {lean}`Z`, and
+strictly between any two points of {lean}`Z` lies a point of $`Z'`. -/
 theorem exists_finset_deriv_eq_zero {f : ℝ → ℝ} {Z : Finset ℝ} (hZ : Z.Nonempty)
     (hf : ContinuousOn f (Set.Icc (Z.min' hZ) (Z.max' hZ))) (hfZ : ∀ x ∈ Z, f x = 0) :
     ∃ Z' : Finset ℝ, #Z' + 1 = #Z ∧ (∀ z ∈ Z', deriv f z = 0) ∧
@@ -138,10 +143,11 @@ theorem exists_finset_deriv_eq_zero {f : ℝ → ℝ} {Z : Finset ℝ} (hZ : Z.N
       · obtain ⟨z, hz, hxz, hzy⟩ := hsep x hx y hy hxy
         exact ⟨z, Or.inr hz, hxz, hzy⟩
 
-/-- **Iterated Rolle's theorem.** Let `t` be an interval of `ℝ` (an order-connected set), let
-`F 0` be continuous on `t`, and let `F (n + 1)` be the derivative of `F n` in the interior of `t`
-for every `n < k`. Then every finite set `Z ⊆ t` of zeros of `F 0` has at most `k` more points than
-some finite set `Z' ⊆ t` of zeros of `F k`. -/
+/-- *Iterated Rolle's theorem.* Let {lean}`t` be an interval of $`\mathbb{R}` (an order-connected
+set), let {lean}`F 0` be continuous on {lean}`t`, and let $`F(n + 1)` be the derivative of $`F(n)`
+in the interior of {lean}`t` for every $`n < k`. Then every finite set $`Z \subseteq t` of zeros of
+{lean}`F 0` has at most {lean}`k` more points than some finite set $`Z' \subseteq t` of zeros of
+{lean}`F k`. -/
 theorem exists_card_le_card_add_of_hasDerivAt {t : Set ℝ} [t.OrdConnected] {F : ℕ → ℝ → ℝ}
     {k : ℕ} (hc : ContinuousOn (F 0) t)
     (hF : ∀ n < k, ∀ x ∈ interior t, HasDerivAt (F n) (F (n + 1) x) x) {Z : Finset ℝ}
@@ -173,10 +179,11 @@ theorem exists_card_le_card_add_of_hasDerivAt {t : Set ℝ} [t.OrdConnected] {F 
     refine ⟨Z'', fun x hx ↦ interior_subset (hZ'' x hx),
       fun x hx ↦ (hF k k.lt_succ_self x (hZ'' x hx)).deriv ▸ hderiv x hx, by omega, fun _ ↦ hZ''⟩
 
-/-- One derivative of Rolle's theorem with multiplicities: if the `k`-th derivative of `g` within
-an order-connected set `t` is continuous on `t` and `g` has zeros at the points of `Z ⊆ t` of
-multiplicities `μ` for its derivatives from order `k` on, with total `T + 1`, then `g` has zeros
-in `t` of positive multiplicities with total `T` for its derivatives from order `k + 1` on. -/
+/-- One derivative of Rolle's theorem with multiplicities: if the {lean}`k`-th derivative of
+{lean}`g` within an order-connected set {lean}`t` is continuous on {lean}`t` and {lean}`g` has zeros
+at the points of $`Z \subseteq t` of multiplicities {lean}`μ` for its derivatives from order
+{lean}`k` on, with total $`T + 1`, then {lean}`g` has zeros in {lean}`t` of positive multiplicities
+with total {lean}`T` for its derivatives from order $`k + 1` on. -/
 private theorem exists_zeros_iteratedDerivWithin_succ {t : Set ℝ} [t.OrdConnected] {g : ℝ → ℝ}
     {k T : ℕ} (hc : ContinuousOn (iteratedDerivWithin k g t) t) {Z : Finset ℝ}
     {μ : ℝ → ℕ} (hZ : ∀ x ∈ Z, x ∈ t) (hsum : ∑ x ∈ Z, μ x = T + 1)
@@ -237,11 +244,13 @@ private theorem exists_zeros_iteratedDerivWithin_succ {t : Set ℝ} [t.OrdConnec
     · rw [show k + 1 + j = k + (j + 1) by omega]
       exact hzero x (mem_filter.mp ((mem_union.mp hx).resolve_left h)).1 _ (by omega)
 
-/-- **Rolle's theorem with multiplicities.** Let `t` be an interval of `ℝ` (an order-connected
-set), let the derivatives within `t` of a function `g : ℝ → ℝ` of order `k < N` be continuous on
-`t`, and let `g` have zeros at distinct points `z i` of `t` of multiplicities `μ i`: the derivatives
-within `t` of order `k < μ i` vanish at `z i`. If the multiplicities add up to more than `N`, then
-the `N`-th derivative of `g` within `t` vanishes at some point of `t`. -/
+/-- *Rolle's theorem with multiplicities.* Let {lean}`t` be an interval of $`\mathbb{R}` (an
+order-connected set), let the derivatives within {lean}`t` of a function
+$`g : \mathbb{R} \to \mathbb{R}` of order $`k < N` be continuous on {lean}`t`, and let {lean}`g`
+have zeros at distinct points $`z(i)` of {lean}`t` of multiplicities $`\mu i`: the derivatives
+within {lean}`t` of order $`k < \mu i` vanish at $`z(i)`. If the multiplicities add up to more than
+{lean}`N`, then the {lean}`N`-th derivative of {lean}`g` within {lean}`t` vanishes at some point of
+{lean}`t`. -/
 theorem exists_iteratedDerivWithin_eq_zero_of_continuousOn {t : Set ℝ} [t.OrdConnected] {N : ℕ}
     {g : ℝ → ℝ} (hg : ∀ k < N, ContinuousOn (iteratedDerivWithin k g t) t) {ι : Type*}
     {s : Finset ι} {z : ι → ℝ} (hz : Set.InjOn z s) (hzt : ∀ i ∈ s, z i ∈ t) (μ : ι → ℕ)
@@ -277,11 +286,12 @@ theorem exists_iteratedDerivWithin_eq_zero_of_continuousOn {t : Set ℝ} [t.OrdC
   obtain ⟨x, hx⟩ : Z.Nonempty := nonempty_of_sum_ne_zero (f := ν') (by omega)
   exact ⟨x, hZ x hx, by simpa using hzero' x hx 0 (hpos x hx)⟩
 
-/-- **Rolle's theorem with multiplicities.** Let `t` be an interval of `ℝ` (an order-connected
-set), and let `g : ℝ → ℝ` be `N` times continuously differentiable on `t`, with zeros at distinct
-points `z i` of `t` of multiplicities `μ i`: the derivatives within `t` of order `k < μ i` vanish at
-`z i`. If the multiplicities add up to more than `N`, then the `N`-th derivative of `g` within `t`
-vanishes at some point of `t`. -/
+/-- *Rolle's theorem with multiplicities.* Let {lean}`t` be an interval of $`\mathbb{R}` (an
+order-connected set), and let $`g : \mathbb{R} \to \mathbb{R}` be {lean}`N` times continuously
+differentiable on {lean}`t`, with zeros at distinct points $`z(i)` of {lean}`t` of multiplicities
+$`\mu i`: the derivatives within {lean}`t` of order $`k < \mu i` vanish at $`z(i)`. If the
+multiplicities add up to more than {lean}`N`, then the {lean}`N`-th derivative of {lean}`g` within
+{lean}`t` vanishes at some point of {lean}`t`. -/
 theorem exists_iteratedDerivWithin_eq_zero {t : Set ℝ} [t.OrdConnected] {N : ℕ} {g : ℝ → ℝ}
     (hg : ContDiffOn ℝ N g t) {ι : Type*} {s : Finset ι} {z : ι → ℝ}
     (hz : Set.InjOn z s) (hzt : ∀ i ∈ s, z i ∈ t) (μ : ι → ℕ) (hμ : N < ∑ i ∈ s, μ i)

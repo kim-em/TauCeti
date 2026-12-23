@@ -14,56 +14,63 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import TauCeti.Analysis.ODE.Gronwall
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power growth from a differential inequality
 
-The inequality `α f(t) ≤ t f'(t)` makes `f(t) / t^α` nondecreasing on positive
+The inequality $`\alpha f(t) \le t f'(t)` makes $`f(t) / t^{\alpha}` nondecreasing on positive
 intervals. It gives power bounds at smaller radii from data at a larger radius,
-including when `f` vanishes. No division by `f` or positivity assumption on `f` is needed.
+including when $`f` vanishes. No division by $`f` or positivity assumption on $`f` is needed.
 
-A nonnegative `f` differentiable on `(0, a)` has `t f'(t)` below any `ε > 0` somewhere in `(0, a)`
-(`TauCeti.exists_mem_Ioo_mul_lt_of_hasDerivAt`), since otherwise `f(t) - ε log t` would be
-nondecreasing. Applied to the energy of a punctured (half-)disc, this gives arbitrarily small radii
-with small boundary density.
+A nonnegative $`f` differentiable on $`(0, a)` has $`t f'(t)` below any $`\varepsilon > 0` somewhere
+in $`(0, a)` ({forward}`TauCeti.exists_mem_Ioo_mul_lt_of_hasDerivAt`), since otherwise
+$`f(t) - \varepsilon \log t` would be nondecreasing. Applied to the energy of a punctured
+(half-)disc, this gives arbitrarily small radii with small boundary density.
 
-Conversely, the inequality `m(ρ) ^ (1 - a) ≤ K m'(ρ)`, holding only at almost every `ρ`, forces a
-monotone function `m` which is positive on `(0, r)` to grow at least like a power:
-`a r ≤ K m(r) ^ a` (`TauCeti.mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv`). No continuity of `m` is
-needed: the derivative of the monotone function `m ^ a` integrates to at most its increment. This
-is the integration step of the lower density estimates for sets of finite perimeter, where
-`m(ρ)` is the volume of the set in the ball of radius `ρ`.
+Conversely, the inequality $`m(\rho)^{1 - a} \le K m'(\rho)`, holding only at almost every $`\rho`,
+forces a monotone function $`m` which is positive on $`(0, r)` to grow at least like a power:
+$`a r \le K m(r)^a` ({forward}`TauCeti.mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv`). No continuity
+of $`m` is needed: the derivative of the monotone function $`m^a` integrates to at most its
+increment. This is the integration step of the lower density estimates for sets of finite perimeter,
+where $`m(\rho)` is the volume of the set in the ball of radius $`\rho`.
 
-The forced almost-Euler inequality `α f(σ) ≤ σ (1 + C σ) f'(σ) + A σ ^ n`, again only at almost
-every `σ` and for monotone `f`, makes `((1 + C σ) / σ) ^ α (f σ + A σ ^ n / (n - α))`
-nondecreasing (`TauCeti.rpow_mul_add_le_rpow_mul_add_of_mul_le_mul_deriv_add`). It follows from
-the almost-everywhere Grönwall inequality for monotone functions in
-`TauCeti.Analysis.ODE.Gronwall`: `g s exp (∫ₛᵗ k) ≤ g t` whenever `k g ≤ g'`
-(`TauCeti.mul_exp_integral_le_of_mul_le_deriv`), with
-`∫ₛᵗ 1 / (σ (1 + C σ)) = log (t / (1 + C t)) - log (s / (1 + C s))`
-(`TauCeti.integral_inv_mul_one_add_mul`).
+The forced almost-Euler inequality
+$`\alpha f(\sigma) \le \sigma (1 + C \sigma) f'(\sigma) + A \sigma^n`, again only at almost every
+$`\sigma` and for monotone $`f`, makes
+$`((1 + C \sigma) / \sigma)^{\alpha} (f \sigma + A \sigma^n / (n - \alpha))` nondecreasing
+({forward}`TauCeti.rpow_mul_add_le_rpow_mul_add_of_mul_le_mul_deriv_add`). It follows from the
+almost-everywhere Grönwall inequality for monotone functions in
+{module}`TauCeti.Analysis.ODE.Gronwall`: $`g(s) \exp\left(\int_s^t k\right) \le g(t)` whenever
+$`k g \le g'` ({name}`TauCeti.mul_exp_integral_le_of_mul_le_deriv`), with
+$`\int_s^t 1 / (\sigma (1 + C \sigma)) = \log(t / (1 + C t)) - \log(s / (1 + C s))`
+({name}`TauCeti.integral_inv_mul_one_add_mul`).
 
 When supporting lines satisfy the unforced Euler inequality, the same power bound follows
-without assuming differentiability (`TauCeti.le_rpow_mul_of_forall_supporting`).
+without assuming differentiability ({forward}`TauCeti.le_rpow_mul_of_forall_supporting`).
 
-In the normalization `f(σ) ≤ (σ / 2) (1 + C σ) (1 + δ) f'(σ) + A σ ^ 4` the exponent is
-`2 / (1 + δ)` (`TauCeti.rpow_mul_le_rpow_mul_add_of_le_mul_deriv_add`). When `0 < h ≤ 1` and
-`δ ≤ K h`, the power `σ ^ (2 / (1 + δ))` is bounded by a constant times `σ ^ 2` for
-`c h ≤ σ`, with a constant independent of `h` (`TauCeti.rpow_two_div_one_add_le_exp_mul_sq`).
-Consequently a bound on `f` at a fixed radius `σ₀ ≤ 1` gives the quadratic upper bound
-`f σ ≤ K' σ ^ 2` for `c h ≤ σ ≤ σ₀` (`TauCeti.le_mul_sq_of_le_mul_deriv_add`), and a lower bound
-`m h ^ 2 ≤ f (c h)` gives a quadratic lower bound `m' σ ^ 2 ≤ f σ + A σ ^ 4` for `c h ≤ σ ≤ 1`
-(`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`), both uniformly in `h`. At radii `σ` small enough
-that `2 A σ ^ 2 ≤ m'`, the error term is absorbed and `(m' / 2) σ ^ 2 ≤ f σ`
-(`TauCeti.mul_sq_le_of_le_mul_deriv_add`). This is the integration step
-of Taubes's monotonicity estimate for the local defect energy `r ∫_{B_σ} |1 - |ψ|²|` of the
-Seiberg–Witten equations on a symplectic four-manifold perturbed by a large multiple `r` of the
-symplectic form, where `h = r^(-1/2)`.
+In the normalization
+$`f(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + \delta) f'(\sigma) + A \sigma^4` the exponent is
+$`2 / (1 + \delta)` ({forward}`TauCeti.rpow_mul_le_rpow_mul_add_of_le_mul_deriv_add`). When
+$`0 < h \le 1` and $`\delta \le K h`, the power $`\sigma^{2 / (1 + \delta)}` is bounded by a
+constant times $`\sigma^2` for $`c h \le \sigma`, with a constant independent of $`h`
+({forward}`TauCeti.rpow_two_div_one_add_le_exp_mul_sq`). Consequently a bound on $`f` at a fixed
+radius $`\sigma_0 \le 1` gives the quadratic upper bound $`f \sigma \le K' \sigma^2` for
+$`c h \le \sigma \le \sigma_0` ({forward}`TauCeti.le_mul_sq_of_le_mul_deriv_add`), and a lower bound
+$`m h^2 \le f(c h)` gives a quadratic lower bound $`m' \sigma^2 \le f \sigma + A \sigma^4` for
+$`c h \le \sigma \le 1` ({forward}`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`), both uniformly in
+$`h`. At radii $`\sigma` small enough that $`2 A \sigma^2 \le m'`, the error term is absorbed and
+$`(m' / 2) \sigma^2 \le f \sigma` ({forward}`TauCeti.mul_sq_le_of_le_mul_deriv_add`). This is the
+integration step of Taubes's monotonicity estimate for the local defect energy
+$`r \int_{B_\sigma} |1 - |\psi|^2|` of the Seiberg–Witten equations on a symplectic four-manifold
+perturbed by a large multiple $`r` of the symplectic form, where $`h = r^{-1/2}`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
-  J. Amer. Math. Soc. **9** (1996), 845–918.
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
+  J. Amer. Math. Soc. *9* (1996), 845–918.
 -/
 
 public section
@@ -96,9 +103,10 @@ theorem monotoneOn_div_rpow_of_mul_le_mul_deriv {f f' : ℝ → ℝ} {s : Set �
   convert div_nonneg (mul_nonneg (sub_nonneg.mpr (hle t ht)) hp.le) ht0.le using 1
   field_simp
 
-/-- A nonnegative function differentiable on `(0, a)` has `t f'(t)` below any `ε > 0` at some
-`t ∈ (0, a)`. Otherwise `f(t) - ε log t` would be nondecreasing on `(0, a)`, and `f` would become
-negative near `0`. This produces radii at which a finite energy has small boundary density. -/
+/-- A nonnegative function differentiable on $`(0, a)` has $`t f'(t)` below any $`\varepsilon > 0`
+at some $`t \in (0, a)`. Otherwise $`f(t) - \varepsilon \log t` would be nondecreasing on $`(0, a)`,
+and {lean}`f` would become negative near $`0`. This produces radii at which a finite energy has
+small boundary density. -/
 theorem exists_mem_Ioo_mul_lt_of_hasDerivAt {f f' : ℝ → ℝ} {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hf : ∀ t ∈ Ioo 0 a, HasDerivAt f (f' t) t) (hnonneg : ∀ t ∈ Ioo 0 a, 0 ≤ f t) :
     ∃ t ∈ Ioo 0 a, t * f' t < ε := by
@@ -127,10 +135,10 @@ theorem exists_mem_Ioo_mul_lt_of_hasDerivAt {f f' : ℝ → ℝ} {a ε : ℝ} (h
     mul_div_cancel₀ _ hε.ne'] at hle
   linarith [hnonneg t ht]
 
-/-- **Power growth from an almost-everywhere differential inequality.** Let `m` be monotone on
-`[0, r]`, nonnegative at `0` and positive on `(0, r)`. If `m(ρ) ^ (1 - a) ≤ K m'(ρ)` for almost
-every `ρ ∈ (0, r)`, where `K ≥ 0`, then `a r ≤ K m(r) ^ a`. For `a ≤ 0` the inequality is
-immediate; the content is the case `a > 0`. -/
+/-- *Power growth from an almost-everywhere differential inequality.* Let {lean}`m` be monotone on
+$`[0, r]`, nonnegative at $`0` and positive on $`(0, r)`. If $`m(\rho)^{1 - a} \le K m'(\rho)` for
+almost every $`\rho \in (0, r)`, where $`K \ge 0`, then $`a r \le K m(r)^a`. For $`a \le 0` the
+inequality is immediate; the content is the case $`a > 0`. -/
 theorem mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv {m : ℝ → ℝ} {a K r : ℝ} (hr : 0 ≤ r)
     (hm : MonotoneOn m (Icc 0 r)) (hm0 : 0 ≤ m 0) (hpos : ∀ ρ ∈ Ioo 0 r, 0 < m ρ)
     (hK : 0 ≤ K) (h : ∀ᵐ ρ, ρ ∈ Ioo 0 r → m ρ ^ (1 - a) ≤ K * deriv m ρ) :
@@ -172,15 +180,16 @@ theorem mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv {m : ℝ → ℝ} {a K r : 
 
 /-! ### Almost-Euler inequalities with a forcing term -/
 
-/-- **Integrated almost-Euler inequality with a forcing term.** Let `C ≥ 0`, `A ≥ 0` and
-`α < n`. If `f` is monotone on `[s, t] ⊆ (0, ∞)`, `f s ≥ 0`, and
-`α f(σ) ≤ σ (1 + C σ) f'(σ) + A σ ^ n` at almost every `σ ∈ (s, t)`, then, with
-`B = A / (n - α)`,
-`(t / (1 + C t)) ^ α (f s + B s ^ n) ≤ (s / (1 + C s)) ^ α (f t + B t ^ n)`.
+/-- *Integrated almost-Euler inequality with a forcing term.* Let $`C \ge 0`, $`A \ge 0` and
+$`\alpha < n`. If {lean}`f` is monotone on $`[s, t] \subseteq (0, \infty)`, {lean}`f s ≥ 0`, and
+$`\alpha f(\sigma) \le \sigma (1 + C \sigma) f'(\sigma) + A \sigma^n` at almost every
+$`\sigma \in (s, t)`, then, with $`B = A / (n - \alpha)`,
+$`(t / (1 + C t))^{\alpha} (f s + B s^n) \le (s / (1 + C s))^{\alpha} (f t + B t^n)`.
 
-That is, `((1 + C σ) / σ) ^ α (f σ + B σ ^ n)` is nondecreasing. For `C = A = 0` this is the
-monotonicity of `f σ / σ ^ α`, as in `TauCeti.monotoneOn_div_rpow_of_mul_le_mul_deriv`; here the
-inequality is only required almost everywhere and `f` need not be continuous. -/
+That is, $`((1 + C \sigma) / \sigma)^{\alpha} (f \sigma + B \sigma^n)` is nondecreasing. For
+$`C = A = 0` this is the monotonicity of $`f \sigma / \sigma^{\alpha}`, as in
+{name}`TauCeti.monotoneOn_div_rpow_of_mul_le_mul_deriv`; here the inequality is only required almost
+everywhere and {lean}`f` need not be continuous. -/
 theorem rpow_mul_add_le_rpow_mul_add_of_mul_le_mul_deriv_add {f : ℝ → ℝ} {s t C α A : ℝ}
     {n : ℕ} (hs : 0 < s) (hst : s ≤ t) (hC : 0 ≤ C) (hαn : α < n) (hA : 0 ≤ A)
     (hf : MonotoneOn f (Icc s t)) (hfs : 0 ≤ f s)
@@ -232,10 +241,10 @@ theorem rpow_mul_add_le_rpow_mul_add_of_mul_le_mul_deriv_add {f : ℝ → ℝ} {
   linarith
 
 open Topology in
-/-- **Power growth from supporting lines.** Let `0 ≤ a` and `f ≥ 0` on `[0, 1]`. If each
-`s ∈ (0, 1]` has a supporting line on `[0, 1]` whose slope `σ` satisfies `a f(s) ≤ s σ`, then
-`f t ≤ t ^ a * f 1` for every `t ∈ (0, 1]`. The slopes imply monotonicity on `(0, 1]` and agree
-with the derivative at differentiability points in `(0, 1)`. -/
+/-- *Power growth from supporting lines.* Let $`0 \le a` and $`f \ge 0` on $`[0, 1]`. If each
+$`s \in (0, 1]` has a supporting line on $`[0, 1]` whose slope $`\sigma` satisfies
+$`a f(s) \le s \sigma`, then {lean}`f t ≤ t ^ a * f 1` for every $`t \in (0, 1]`. The slopes imply
+monotonicity on $`(0, 1]` and agree with the derivative at differentiability points in $`(0, 1)`. -/
 theorem le_rpow_mul_of_forall_supporting {f : ℝ → ℝ} {a : ℝ} (ha : 0 ≤ a)
     (hf : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ f t)
     (hsupp : ∀ s ∈ Ioc (0 : ℝ) 1, ∃ σ, (∀ t ∈ Icc (0 : ℝ) 1, f s + (t - s) * σ ≤ f t) ∧
@@ -264,13 +273,14 @@ theorem le_rpow_mul_of_forall_supporting {f : ℝ → ℝ} {a : ℝ} (ha : 0 ≤
     (by simpa only [zero_mul, add_zero, mul_one] using hae)
   simpa using key
 
-/-- **Integrated monotonicity inequality.** Let `C, δ, A ≥ 0` and `p = 2 / (1 + δ)`. If `f` is
-monotone on `[s, t] ⊆ (0, ∞)`, `f s ≥ 0`, and
-`f(σ) ≤ (σ / 2) (1 + C σ) (1 + δ) f'(σ) + A σ ^ 4` at almost every `σ ∈ (s, t)`, then
-`(t / (1 + C t)) ^ p f(s) ≤ (s / (1 + C s)) ^ p (f(t) + A t ^ 4)`.
+/-- *Integrated monotonicity inequality.* Let $`C, \delta, A \ge 0` and $`p = 2 / (1 + \delta)`. If
+{lean}`f` is monotone on $`[s, t] \subseteq (0, \infty)`, {lean}`f s ≥ 0`, and
+$`f(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + \delta) f'(\sigma) + A \sigma^4` at almost every
+$`\sigma \in (s, t)`, then $`(t / (1 + C t))^p f(s) \le (s / (1 + C s))^p (f(t) + A t^4)`.
 
-This is the form in which the local defect energy `E(σ)` of the large-parameter Seiberg–Witten
-equations on balls of radius `σ` obeys its monotonicity inequality, with `δ` of order `r^(-1/2)`.
+This is the form in which the local defect energy $`E(\sigma)` of the large-parameter Seiberg–Witten
+equations on balls of radius $`\sigma` obeys its monotonicity inequality, with {lean}`δ` of order
+$`r^{-1/2}`.
 -/
 theorem rpow_mul_le_rpow_mul_add_of_le_mul_deriv_add {f : ℝ → ℝ} {s t C δ A : ℝ}
     (hs : 0 < s) (hst : s ≤ t) (hC : 0 ≤ C) (hδ : 0 ≤ δ) (hA : 0 ≤ A)
@@ -305,9 +315,10 @@ theorem rpow_mul_le_rpow_mul_add_of_le_mul_deriv_add {f : ℝ → ℝ} {s t C δ
     _ ≤ (s / (1 + C * s)) ^ p * (f t + A * t ^ 4) := by
         gcongr
 
-/-- The power `s ^ (2 / (1 + δ))` is bounded by a constant times `s ^ 2`, uniformly on scales
-`c h ≤ s`, as long as `δ ≤ K h`: for `0 < h ≤ 1` and `c h ≤ s`,
-`s ^ (2 / (1 + δ)) ≤ exp (2 K (1 + |log c|)) s ^ 2`. The constant does not depend on `h`. -/
+/-- The power $`s^{2 / (1 + \delta)}` is bounded by a constant times $`s^2`, uniformly on scales
+$`c h \le s`, as long as $`\delta \le K h`: for $`0 < h \le 1` and $`c h \le s`,
+$`s^{2 / (1 + \delta)} \le \exp (2 K (1 + |\log c|)) s^2`. The constant does not depend on
+{lean}`h`. -/
 theorem rpow_two_div_one_add_le_exp_mul_sq {s c h δ K : ℝ} (hc : 0 < c) (hh : 0 < h)
     (hh1 : h ≤ 1) (hδ : 0 ≤ δ) (hδh : δ ≤ K * h) (hs : c * h ≤ s) :
     s ^ (2 / (1 + δ)) ≤ Real.exp (2 * K * (1 + |Real.log c|)) * s ^ 2 := by
@@ -348,8 +359,9 @@ theorem rpow_two_div_one_add_le_exp_mul_sq {s c h δ K : ℝ} (hc : 0 < c) (hh :
       _ ≤ K * (1 + |Real.log c|) := mul_le_mul_of_nonneg_left (by linarith) hK
   nlinarith
 
-/-- The bound `rpow_two_div_one_add_le_exp_mul_sq` survives the factor `1 / (1 + C s)` for
-`C ≥ 0`: `(s / (1 + C s)) ^ (2 / (1 + δ)) ≤ exp (2 K (1 + |log c|)) s ^ 2` for `c h ≤ s`. -/
+/-- The bound {name}`rpow_two_div_one_add_le_exp_mul_sq` survives the factor {lean}`1 / (1 + C * s)`
+for $`C \ge 0`: $`(s / (1 + C s))^{2 / (1 + \delta)} \le \exp (2 K (1 + |\log c|)) s^2` for
+$`c h \le s`. -/
 private theorem div_one_add_mul_rpow_two_div_one_add_le_exp_mul_sq {s c h δ K C : ℝ}
     (hC : 0 ≤ C) (hc : 0 < c) (hh : 0 < h) (hh1 : h ≤ 1) (hδ : 0 ≤ δ) (hδh : δ ≤ K * h)
     (hs : c * h ≤ s) :
@@ -359,15 +371,17 @@ private theorem div_one_add_mul_rpow_two_div_one_add_le_exp_mul_sq {s c h δ K C
     (div_le_self hs0.le (le_add_of_nonneg_right (by positivity))) (by positivity)).trans
     (rpow_two_div_one_add_le_exp_mul_sq hc hh hh1 hδ hδh hs)
 
-/-- **Quadratic upper bound from the monotonicity inequality.** Let `C, δ, A ≥ 0`,
-`0 < h ≤ 1`, `c > 0` and `δ ≤ K h`. Suppose `f` is monotone on `[σ, σ₀]`, where
-`c h ≤ σ ≤ σ₀ ≤ 1`, with `0 ≤ f σ` and `f σ₀ ≤ M`, and satisfies
-`f(τ) ≤ (τ / 2) (1 + C τ) (1 + δ) f'(τ) + A τ ^ 4` at almost every `τ ∈ (σ, σ₀)`. Then
-`f σ ≤ exp (2 K (1 + |log c|)) ((1 + C σ₀) / σ₀) ^ 2 (M + A) σ ^ 2`.
+/-- *Quadratic upper bound from the monotonicity inequality.* Let $`C, \delta, A \ge 0`,
+$`0 < h \le 1`, $`c > 0` and $`\delta \le K h`. Suppose {lean}`f` is monotone on
+$`[\sigma, \sigma_0]`, where $`c h \le \sigma \le \sigma_0 \le 1`, with {lean}`0 ≤ f σ` and
+{lean}`f σ₀ ≤ M`, and satisfies
+$`f(\tau) \le (\tau / 2) (1 + C \tau) (1 + \delta) f'(\tau) + A \tau^4` at almost every
+$`\tau \in (\sigma, \sigma_0)`. Then
+$`f \sigma \le \exp (2 K (1 + |\log c|)) ((1 + C \sigma_0) / \sigma_0)^2 (M + A) \sigma^2`.
 
-The constant depends neither on `h` nor on `δ`: with `h = r^(-1/2)`, a bound on the defect energy
-of the ball of fixed radius `σ₀` gives the quadratic bound on balls of radius between
-`c r^(-1/2)` and `σ₀`, uniformly in `r`. -/
+The constant depends neither on {lean}`h` nor on {lean}`δ`: with $`h = r^{-1/2}`, a bound on the
+defect energy of the ball of fixed radius {lean}`σ₀` gives the quadratic bound on balls of radius
+between $`c r^{-1/2}` and {lean}`σ₀`, uniformly in $`r`. -/
 theorem le_mul_sq_of_le_mul_deriv_add {f : ℝ → ℝ} {σ σ₀ C δ A c h K M : ℝ} (hC : 0 ≤ C)
     (hδ : 0 ≤ δ) (hA : 0 ≤ A) (hc : 0 < c) (hh : 0 < h) (hh1 : h ≤ 1) (hδh : δ ≤ K * h)
     (hσ : c * h ≤ σ) (hσσ₀ : σ ≤ σ₀) (hσ₀ : σ₀ ≤ 1) (hf : MonotoneOn f (Icc σ σ₀))
@@ -404,15 +418,16 @@ theorem le_mul_sq_of_le_mul_deriv_add {f : ℝ → ℝ} {σ σ₀ C δ A c h K M
         gcongr
     _ = Λ * ((1 + C * σ₀) / σ₀) ^ 2 * (M + A) * σ ^ 2 := by ring
 
-/-- **Quadratic lower bound from the monotonicity inequality.** Let `C, δ, A ≥ 0`,
-`0 < h ≤ 1`, `c > 0`, `m ≥ 0` and `δ ≤ K h`. Suppose `f` is monotone on `[c h, σ]`, where
-`c h ≤ σ ≤ 1`, with `m h ^ 2 ≤ f (c h)`, and satisfies
-`f(τ) ≤ (τ / 2) (1 + C τ) (1 + δ) f'(τ) + A τ ^ 4` at almost every `τ ∈ (c h, σ)`. Then
-`m / (c ^ 2 (1 + C) ^ 2 exp (2 K (1 + |log c|))) σ ^ 2 ≤ f σ + A σ ^ 4`.
+/-- *Quadratic lower bound from the monotonicity inequality.* Let $`C, \delta, A \ge 0`,
+$`0 < h \le 1`, $`c > 0`, $`m \ge 0` and $`\delta \le K h`. Suppose {lean}`f` is monotone on
+$`[c h, \sigma]`, where $`c h \le \sigma \le 1`, with $`m h^2 \le f(c h)`, and satisfies
+$`f(\tau) \le (\tau / 2) (1 + C \tau) (1 + \delta) f'(\tau) + A \tau^4` at almost every
+$`\tau \in (c h, \sigma)`. Then
+$`m / (c^2 (1 + C)^2 \exp (2 K (1 + |\log c|))) \sigma^2 \le f \sigma + A \sigma^4`.
 
-With `h = r^(-1/2)`, a lower bound of order `r⁻¹` for the defect energy on the ball of radius
-`c r^(-1/2)` about a zero propagates to a quadratic lower bound for `E(σ) + A σ ^ 4` on the balls
-of radius between `c r^(-1/2)` and `1`, uniformly in `r`. -/
+With $`h = r^{-1/2}`, a lower bound of order $`r^{-1}` for the defect energy on the ball of radius
+$`c r^{-1/2}` about a zero propagates to a quadratic lower bound for $`E(\sigma) + A \sigma^4` on
+the balls of radius between $`c r^{-1/2}` and $`1`, uniformly in $`r`. -/
 theorem mul_sq_le_add_of_le_mul_deriv_add {f : ℝ → ℝ} {σ C δ A c h K m : ℝ} (hC : 0 ≤ C)
     (hδ : 0 ≤ δ) (hA : 0 ≤ A) (hc : 0 < c) (hh : 0 < h) (hh1 : h ≤ 1) (hδh : δ ≤ K * h)
     (hσ : c * h ≤ σ) (hσ1 : σ ≤ 1) (hf : MonotoneOn f (Icc (c * h) σ)) (hm : 0 ≤ m)
@@ -459,13 +474,15 @@ theorem mul_sq_le_add_of_le_mul_deriv_add {f : ℝ → ℝ} {σ C δ A c h K m :
     _ ≤ Λ * (c * h) ^ 2 * (f σ + A * σ ^ 4) * (1 + C) ^ 2 := by gcongr
     _ = (f σ + A * σ ^ 4) * (c ^ 2 * (1 + C) ^ 2 * Λ) * h ^ 2 := by ring
 
-/-- **Quadratic lower bound at small radii.** Under the hypotheses of
-`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`, write
-`m' = m / (c ^ 2 (1 + C) ^ 2 exp (2 K (1 + |log c|)))` for its constant. At a radius `σ` small
-enough that `2 A σ ^ 2 ≤ m'`, the error term `A σ ^ 4` is absorbed: `(m' / 2) σ ^ 2 ≤ f σ`.
+/-- *Quadratic lower bound at small radii.* Under the hypotheses of
+{name}`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`, write
+$`m' = m / (c^2 (1 + C)^2 \exp (2 K (1 + |\log c|)))` for its constant. At a radius {lean}`σ` small
+enough that $`2 A \sigma^2 \le m'`, the error term $`A \sigma^4` is absorbed:
+$`(m' / 2) \sigma^2 \le f \sigma`.
 
-With `h = r^(-1/2)`, this is the lower bound `E(σ) ≥ c′ σ ^ 2` for the defect energy of a ball
-centred at a zero, at radii between `c r^(-1/2)` and a fixed small radius, uniformly in `r`. -/
+With $`h = r^{-1/2}`, this is the lower bound $`E(\sigma) \ge c' \sigma^2` for the defect energy of
+a ball centred at a zero, at radii between $`c r^{-1/2}` and a fixed small radius, uniformly in
+$`r`. -/
 theorem mul_sq_le_of_le_mul_deriv_add {f : ℝ → ℝ} {σ C δ A c h K m : ℝ} (hC : 0 ≤ C)
     (hδ : 0 ≤ δ) (hA : 0 ≤ A) (hc : 0 < c) (hh : 0 < h) (hh1 : h ≤ 1) (hδh : δ ≤ K * h)
     (hσ : c * h ≤ σ) (hσ1 : σ ≤ 1) (hf : MonotoneOn f (Icc (c * h) σ)) (hm : 0 ≤ m)

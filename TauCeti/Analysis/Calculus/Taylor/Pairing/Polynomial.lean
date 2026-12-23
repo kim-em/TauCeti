@@ -13,15 +13,20 @@ public import TauCeti.Analysis.MvPolynomial.PolynomialSpace
 import TauCeti.Analysis.Calculus.IteratedGradient.Integral
 import TauCeti.Analysis.Calculus.Taylor.Pairing.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomiality of Taylor-monomial and contracted-field pairings
 
-On `EuclideanSpace ℝ ι`, powerset combinations `x ↦ ∑ u ∈ t.powerset, (∏ l ∈ u, ⟪a l, x⟫_ℝ) * c u`
-of degree `t.card ≤ m` lie in `TauCeti.polynomialsDegLE ι m`
-(`TauCeti.sum_powerset_prod_inner_mul_mem_polynomialsDegLE`), so zero-order shifted inner-product
-pairings, iterated-derivative Taylor-monomial pairings, and shifted full-contraction pairings all
-belong to `polynomialsDegLE ι m`.
+On {forward_lean}`EuclideanSpace ℝ ι`, powerset combinations
+$`x \mapsto \sum_{u \in \operatorname{powerset}(t)} \left(\prod_{l \in u} \langle a(l), x \rangle_{\mathbb{R}}\right) c(u)`
+of degree {forward_lean}`(t : Finset α).card ≤ (m : ℕ)` lie in
+{forward_lean}`TauCeti.polynomialsDegLE ι m`
+({forward}`TauCeti.sum_powerset_prod_inner_mul_mem_polynomialsDegLE`), so zero-order shifted
+inner-product pairings, iterated-derivative Taylor-monomial pairings, and shifted full-contraction
+pairings all belong to {forward_lean (ns := TauCeti)}`polynomialsDegLE ι m`.
 -/
 
 public section
@@ -35,8 +40,9 @@ open scoped ContDiff InnerProductSpace
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Any powerset combination `x ↦ ∑ u ∈ t.powerset, (∏ l ∈ u, ⟪a l, x⟫_ℝ) * c u` with `t.card ≤ m`
-belongs to `TauCeti.polynomialsDegLE ι m`. -/
+/-- Any powerset combination
+$`x \mapsto \sum_{u \in \operatorname{powerset}(t)} \left(\prod_{l \in u} \langle a(l), x \rangle_{\mathbb{R}}\right) c(u)`
+with {lean}`t.card ≤ m` belongs to {lean}`TauCeti.polynomialsDegLE ι m`. -/
 theorem sum_powerset_prod_inner_mul_mem_polynomialsDegLE {α : Type*} {m : ℕ}
     (t : Finset α) (htm : t.card ≤ m) (a : α → EuclideanSpace ℝ ι) (c : Finset α → ℝ) :
     (fun x => ∑ u ∈ t.powerset, (∏ l ∈ u, ⟪a l, x⟫_ℝ) * c u) ∈ polynomialsDegLE ι m := by
@@ -50,8 +56,8 @@ theorem sum_powerset_prod_inner_mul_mem_polynomialsDegLE {α : Type*} {m : ℕ}
 
 variable [MeasurableSpace (EuclideanSpace ℝ ι)]
 
-/-- Zero-order shifted inner-product pairings of degree `t.card ≤ m` with integrable moments lie in
-`TauCeti.polynomialsDegLE ι m`. -/
+/-- Zero-order shifted inner-product pairings of degree {lean}`t.card ≤ m` with integrable moments
+lie in {lean}`TauCeti.polynomialsDegLE ι m`. -/
 theorem setIntegral_prod_inner_sub_right_mul_mem_polynomialsDegLE {α : Type*}
     {μ : Measure (EuclideanSpace ℝ ι)} {s : Set (EuclideanSpace ℝ ι)} {m : ℕ} (t : Finset α)
     (htm : t.card ≤ m) (a : α → EuclideanSpace ℝ ι) {w : EuclideanSpace ℝ ι → ℝ}
@@ -63,8 +69,8 @@ theorem setIntegral_prod_inner_sub_right_mul_mem_polynomialsDegLE {α : Type*}
 
 variable [OpensMeasurableSpace (EuclideanSpace ℝ ι)]
 
-/-- Taylor-monomial pairings (`iteratedFDerivAlong` form) of degree `t.card ≤ m` belong to
-`TauCeti.polynomialsDegLE ι m`. -/
+/-- Taylor-monomial pairings ({name}`iteratedFDerivAlong` form) of degree {lean}`t.card ≤ m` belong
+to {lean}`TauCeti.polynomialsDegLE ι m`. -/
 theorem setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_mem_polynomialsDegLE {α : Type*}
     {μ : Measure (EuclideanSpace ℝ ι)} {s : Set (EuclideanSpace ℝ ι)} {m : ℕ} (t : Finset α)
     (htm : t.card ≤ m) (a : α → EuclideanSpace ℝ ι) {n : ℕ∞ω} {φ : EuclideanSpace ℝ ι → ℝ}
@@ -77,8 +83,8 @@ theorem setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_mem_polynomialsDegLE 
   rw [funext (setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_eq_sum t a hφ hφc hφs vs hvs hv)]
   exact sum_powerset_prod_inner_mul_mem_polynomialsDegLE t htm a _
 
-/-- `iteratedFDeriv` form of
-`TauCeti.setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_mem_polynomialsDegLE`. -/
+/-- {name}`iteratedFDeriv` form of
+{name}`TauCeti.setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_mem_polynomialsDegLE`. -/
 theorem setIntegral_iteratedFDeriv_prod_inner_sub_mul_mem_polynomialsDegLE
     {μ : Measure (EuclideanSpace ℝ ι)} {s : Set (EuclideanSpace ℝ ι)} {j m : ℕ} (hjm : j ≤ m)
     (a : Fin j → EuclideanSpace ℝ ι) {φ : EuclideanSpace ℝ ι → ℝ} (hφ : ContDiff ℝ j φ)
@@ -90,8 +96,9 @@ theorem setIntegral_iteratedFDeriv_prod_inner_sub_mul_mem_polynomialsDegLE
   exact setIntegral_iteratedFDerivAlong_prod_inner_sub_mul_mem_polynomialsDegLE Finset.univ
     (by simpa using hjm) a hφ hφc hφs (List.ofFn a) (by simp) hv
 
-/-- Integrating `fullContractL k (x - y) (G y) * φ y` against locally integrable `G` on `s` and
-compactly supported `φ` continuous on `tsupport φ` lies in `polynomialsDegLE ι m` (`k + 1 ≤ m`). -/
+/-- Integrating $`\operatorname{fullContractL}(k, x - y, G(y)) \cdot \varphi(y)` against locally
+integrable {lean}`G` on {lean}`s` and compactly supported {lean}`φ` continuous on {lean}`tsupport φ`
+lies in {lean}`polynomialsDegLE ι m` ($`k + 1 \le m`). -/
 theorem setIntegral_fullContractL_sub_mul_mem_polynomialsDegLE
     {μ : Measure (EuclideanSpace ℝ ι)} {s : Set (EuclideanSpace ℝ ι)} {k m : ℕ} (hkm : k + 1 ≤ m)
     {G : EuclideanSpace ℝ ι → IteratedGradient (EuclideanSpace ℝ ι) k}

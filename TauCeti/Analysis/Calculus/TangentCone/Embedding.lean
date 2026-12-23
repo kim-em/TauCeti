@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 
+set_option doc.verso true
+
 /-!
 # Tangent cones under differentiable embeddings
 
@@ -34,7 +36,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
 
 /-- A parametrization with a differentiable left inverse carries the tangent cone of its
 parameter set onto the tangent cone of its image. The inverse need only be differentiable
-within that image, and the left inverse identity is required only on `insert x s`. -/
+within that image, and the left inverse identity is required only on {lean}`insert x s`. -/
 theorem image_tangentConeAt_of_leftInvOn (hf : HasFDerivWithinAt f f' s x)
     (hg : HasFDerivWithinAt g g' (f '' s) (f x)) (hgf : LeftInvOn g f (insert x s)) :
     f' '' tangentConeAt 𝕜 s x = tangentConeAt 𝕜 (f '' s) (f x) := by

@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # A first-order Taylor bound on the unit interval
 
-For a twice differentiable curve `c : ℝ → F` on `[0, 1]` with `‖c''‖ ≤ K` there,
-`‖c(1) - c(0) - c'(0)‖ ≤ K`. This controls the deviation of the endpoint from its first-order
+For a twice differentiable curve $`c : \mathbb{R} \to F` on $`[0, 1]` with $`\|c''\| \le K` there,
+$`\|c(1) - c(0) - c'(0)\| \le K`. This controls the deviation of the endpoint from its first-order
 affine approximation, for example when estimating the error in a tangent-plane projection.
 Continuity of the second derivative is not required.
 
-Adapted from Giada Franz's `ForTauCeti/Analysis/Calculus/TaylorSecondOrder.lean` in
-[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory).
+Adapted from Giada Franz's
+[ForTauCeti/Analysis/Calculus/TaylorSecondOrder.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/HEAD/ForTauCeti/Analysis/Calculus/TaylorSecondOrder.lean)
+in [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory).
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **First-order Taylor bound on `[0, 1]`.** If `c` and `deriv c` are differentiable at every
-point of `[0, 1]` and `‖c''‖ ≤ K` there, then `‖c(1) - c(0) - c'(0)‖ ≤ K`. -/
+/-- *First-order Taylor bound on $`[0, 1]`.* If {lean}`c` and {lean}`deriv c` are differentiable at
+every point of $`[0, 1]` and $`\|c''\| \le K` there, then $`\|c(1) - c(0) - c'(0)\| \le K`. -/
 theorem norm_sub_sub_deriv_le_of_norm_deriv_deriv_le {c : ℝ → F} {K : ℝ}
     (hc : ∀ t ∈ Icc (0 : ℝ) 1,
       DifferentiableAt ℝ c t ∧ DifferentiableAt ℝ (deriv c) t)

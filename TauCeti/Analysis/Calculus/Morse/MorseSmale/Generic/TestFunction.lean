@@ -9,29 +9,32 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic
 public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Perturbation
 public import Mathlib.Analysis.Distribution.TestFunction
 import TauCeti.Analysis.Calculus.Morse.MorseSmale.Generic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Smale perturbations in every neighbourhood of zero among test functions
 
-Let `f` be a `C^r` function on a finite-dimensional real inner product space `E`, with
-`r ≥ dim E + 2`, whose gradient is globally Lipschitz, whose critical points are nondegenerate and
-finite in number, and whose sublevel sets are compact. Every neighbourhood of `0` in the space
-`𝓓^{r}(E, ℝ)` of compactly supported `C^r` functions, with its canonical LF topology
-(`TestFunction`), contains a function `g` such that `f + g` is Morse–Smale, has the same critical
-points as `f`, all nondegenerate, and has Lipschitz gradient
-(`TauCeti.frequently_isMorseSmale_add`). For `r = ∞` this is the statement that `f` has
-Morse–Smale perturbations arbitrarily close to `0` in the `C^∞` topology of compactly supported
-smooth functions.
+Let $`f` be a $`C^r` function on a finite-dimensional real inner product space $`E`, with
+$`r \ge \dim E + 2`, whose gradient is globally Lipschitz, whose critical points are nondegenerate
+and finite in number, and whose sublevel sets are compact. Every neighbourhood of $`0` in the space
+$`\mathcal{D}^r(E, \mathbb{R})` of compactly supported $`C^r` functions, with its canonical LF
+topology ({name}`TestFunction`), contains a function $`g` such that $`f + g` is Morse–Smale, has the
+same critical points as $`f`, all nondegenerate, and has Lipschitz gradient
+({forward}`TauCeti.frequently_isMorseSmale_add`). For $`r = \infty` this is the statement that $`f`
+has Morse–Smale perturbations arbitrarily close to $`0` in the $`C^{\infty}` topology of compactly
+supported smooth functions.
 
-This is a consequence of `TauCeti.exists_isMorseSmale_perturb`, which gives one finite family `h`
-of admissible `C^r` perturbations and parameters `s` arbitrarily close to `0` for which
-`f + ∑ sᵢ hᵢ` is Morse–Smale: the map `s ↦ ∑ sᵢ hᵢ` from the finite-dimensional parameter space to
-`𝓓^{r}(E, ℝ)` is continuous and vanishes at `0`, so the preimage of a neighbourhood of `0` contains
-a ball around `0`.
+This is a consequence of {name}`TauCeti.exists_isMorseSmale_perturb`, which gives one finite family
+$`h` of admissible $`C^r` perturbations and parameters $`s` arbitrarily close to $`0` for which
+$`f + \sum_i s_i h_i` is Morse–Smale: the map $`s \mapsto \sum_i s_i h_i` from the
+finite-dimensional parameter space to $`\mathcal{D}^r(E, \mathbb{R})` is continuous and vanishes at
+$`0`, so the preimage of a neighbourhood of $`0` contains a ball around $`0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Theorem 2.2.5 (the Smale condition is generic).
 -/
 
@@ -45,14 +48,15 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {K : ℝ≥0}
 
-/-- **Morse–Smale perturbations in every neighbourhood of `0` among test functions.** Let `f` be a
-`C^r` function on a finite-dimensional real inner product space `E`, with `r ≥ dim E + 2`, whose
-gradient is globally Lipschitz, whose critical points are nondegenerate and finite in number, and
-whose sublevel sets are compact. Then every neighbourhood of `0` in the space `𝓓^{r}(E, ℝ)` of
-compactly supported `C^r` functions contains an admissible perturbation `g` of `f` such that
-`f + g` has the same critical points as `f`, all of them nondegenerate, has Lipschitz gradient, and
-satisfies the Morse–Smale condition. For `r = ∞` the neighbourhoods are those of the `C^∞`
-topology of compactly supported smooth functions. -/
+/-- *Morse–Smale perturbations in every neighbourhood of $`0` among test functions.* Let {lean}`f`
+be a $`C^r` function on a finite-dimensional real inner product space {lean}`E`, with
+$`r \ge \dim E + 2`, whose gradient is globally Lipschitz, whose critical points are nondegenerate
+and finite in number, and whose sublevel sets are compact. Then every neighbourhood of $`0` in the
+space $`\mathcal{D}^r(E, \mathbb{R})` of compactly supported $`C^r` functions contains an admissible
+perturbation $`g` of {lean}`f` such that $`f + g` has the same critical points as {lean}`f`, all of
+them nondegenerate, has Lipschitz gradient, and satisfies the Morse–Smale condition. For
+$`r = \infty` the neighbourhoods are those of the $`C^{\infty}` topology of compactly supported
+smooth functions. -/
 theorem frequently_isMorseSmale_add {r : ℕ∞}
     (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r) (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)

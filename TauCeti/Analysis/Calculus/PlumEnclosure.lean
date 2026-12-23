@@ -18,54 +18,62 @@ import TauCeti.Analysis.Fredholm.CompactPerturbation
 import TauCeti.Analysis.NonlinearEquations.RadiiPolynomial
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plum's existence and enclosure theorem
 
-Let `F : X → Y` be a map from a Banach space to a normed space, `ω ∈ X` an
-approximate zero and `L = F'(ω)`. Suppose that `‖F ω‖ ≤ δ`, that `‖v‖ ≤ K ‖L v‖` for all `v`, and
-that `‖F'(ω + v) - F'(ω)‖ ≤ g ‖v‖` for `‖v‖ ≤ α`, with `g` nondecreasing on `[0, α]`; write
-`G(t) = ∫₀^t g`. Plum's theorem turns a verified inequality `δ ≤ α / K - G(α)` into the existence
-of a zero of `F` in the closed ball of radius `α` about `ω`.
+Let $`F : X \to Y` be a map from a Banach space to a normed space, $`\omega \in X` an approximate
+zero and $`L = F'(\omega)`. Suppose that $`\|F \omega\| \le \delta`, that $`\|v\| \le K \|L v\|` for
+all $`v`, and that $`\|F'(\omega + v) - F'(\omega)\| \le g \|v\|` for $`\|v\| \le \alpha`, with $`g`
+nondecreasing on $`[0, \alpha]`; write $`G(t) = \int_0^t g`. Plum's theorem turns a verified
+inequality $`\delta \le \alpha / K - G(\alpha)` into the existence of a zero of $`F` in the closed
+ball of radius $`\alpha` about $`\omega`.
 
 ## Main results
 
-* `TauCeti.exists_zero_of_plum_denseRange`: **Plum's theorem, dense-range case.** If `L` has dense
-  range, `0 ≤ α`, `δ ≤ α / K - G(α)` and `K g(α) < 1`, then `F` has a zero `u` with
-  `‖u - ω‖ ≤ α`, and `F'(u)` is bijective. Differentiability of `F` on the ball is not assumed:
-  it follows from `K g(α) < 1`.
-* `TauCeti.exists_zero_of_plum_compact`: **Plum's theorem, compact case.** If `F = L₀ + N` with
-  `L₀` bounded and bijective between Banach spaces and `N` a compact map differentiable on the
-  ball, `0 ≤ α` and `δ ≤ α / K - G(α)`, then `F` has a zero `u` with `‖u - ω‖ ≤ α`, and `F'(u)`
-  is bijective when `K g(α) < 1`.
-* `TauCeti.exists_zero_of_plum_remainder`: **the remainder form.** In the compact case, a bound
-  `ρ` for the linearization remainder `N(ω + v) - N(ω) - N'(ω) v` on the sphere `‖v‖ = α` with
-  `δ ≤ α / K - ρ` gives a zero with `‖u - ω‖ ≤ α`. For a nondecreasing majorant `G` of the
-  remainder, `ρ = G(α)`.
-* `TauCeti.plum_zero_subsingleton`: **local uniqueness.** If `F` is differentiable on the closed
-  ball of radius `α'` about `ω` and `δ < α' / K - G(α')`, then `F` has at most one zero with
-  `‖u - ω‖ ≤ α'`; neither surjectivity of `L` nor completeness of `X` is needed.
+* {forward}`TauCeti.exists_zero_of_plum_denseRange`: *Plum's theorem, dense-range case.* If $`L` has
+  dense range, $`0 \le \alpha`, $`\delta \le \alpha / K - G(\alpha)` and $`K g(\alpha) < 1`, then
+  $`F` has a zero $`u` with $`\|u - \omega\| \le \alpha`, and $`F'(u)` is bijective.
+  Differentiability of $`F` on the ball is not assumed: it follows from $`K g(\alpha) < 1`.
+* {forward}`TauCeti.exists_zero_of_plum_compact`: *Plum's theorem, compact case.* If $`F = L_0 + N`
+  with $`L_0` bounded and bijective between Banach spaces and $`N` a compact map differentiable on
+  the ball, $`0 \le \alpha` and $`\delta \le \alpha / K - G(\alpha)`, then $`F` has a zero $`u` with
+  $`\|u - \omega\| \le \alpha`, and $`F'(u)` is bijective when $`K g(\alpha) < 1`.
+* {forward}`TauCeti.exists_zero_of_plum_remainder`: *the remainder form.* In the compact case, a
+  bound $`\rho` for the linearization remainder $`N(\omega + v) - N(\omega) - N'(\omega) v` on the
+  sphere $`\|v\| = \alpha` with $`\delta \le \alpha / K - \rho` gives a zero with
+  $`\|u - \omega\| \le \alpha`. For a nondecreasing majorant $`G` of the remainder,
+  $`\rho = G(\alpha)`.
+* {forward}`TauCeti.plum_zero_subsingleton`: *local uniqueness.* If $`F` is differentiable on the
+  closed ball of radius $`\alpha'` about $`\omega` and $`\delta < \alpha' / K - G(\alpha')`, then
+  $`F` has at most one zero with $`\|u - \omega\| \le \alpha'`; neither surjectivity of $`L` nor
+  completeness of $`X` is needed.
 
-The existence proof in the dense-range case uses that `L` is bijective
-(`ContinuousLinearMap.bijective_of_denseRange_of_norm_le`). It is then the case `A = L⁻¹` of the
-Newton–Kantorovich theorem with a derivative bound
-(`ContinuousLinearMap.existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le`), with the bound
-`‖I - L⁻¹ F'(x)‖ ≤ K g(‖x - ω‖)`: the simplified Newton map `x ↦ x - L⁻¹ F x` is a contraction
-of the closed ball of radius `α` with constant `K g(α)`. The uniqueness proof uses the
-linearization remainder `‖F(ω + v) - F ω - L v‖ ≤ G(‖v‖)`
-(`TauCeti.norm_add_sub_sub_fderiv_le_integral`).
+The existence proof in the dense-range case uses that $`L` is bijective
+({name}`ContinuousLinearMap.bijective_of_denseRange_of_norm_le`). It is then the case $`A = L^{-1}`
+of the Newton–Kantorovich theorem with a derivative bound
+({name}`ContinuousLinearMap.existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le`), with the bound
+$`\|I - L^{-1} F'(x)\| \le K g(\|x - \omega\|)`: the simplified Newton map
+$`x \mapsto x - L^{-1} F x` is a contraction of the closed ball of radius $`\alpha` with constant
+$`K g(\alpha)`. The uniqueness proof uses the linearization remainder
+$`\|F(\omega + v) - F \omega - L v\| \le G(\|v\|)`
+({name}`TauCeti.norm_add_sub_sub_fderiv_le_integral`).
 
-In the compact case `L = L₀ + N'(ω)` is a compact perturbation of `L₀`
-(`TauCeti.IsCompactMap.isCompactOperator_fderiv`) and injective by the inverse bound, so it is
+In the compact case $`L = L_0 + N'(\omega)` is a compact perturbation of $`L_0`
+({name}`TauCeti.IsCompactMap.isCompactOperator_fderiv`) and injective by the inverse bound, so it is
 invertible by Fredholm theory
-(`ContinuousLinearMap.IsInvertible.isInvertible_add_of_isCompactOperator_of_injective`). The
-simplified Newton map `v ↦ -L⁻¹ (L₀ ω + N(ω + v) - N'(ω) v)` sends the ball of radius `α` to a
-set with compact closure and maps the sphere of radius `α` into the closed ball, so it has a
-fixed point by the Leray–Schauder theorem (`TauCeti.leraySchauderFixedPoint_closedBall`).
+({name}`ContinuousLinearMap.IsInvertible.isInvertible_add_of_isCompactOperator_of_injective`). The
+simplified Newton map $`v \mapsto -L^{-1} (L_0 \omega + N(\omega + v) - N'(\omega) v)` sends the
+ball of radius $`\alpha` to a set with compact closure and maps the sphere of radius $`\alpha` into
+the closed ball, so it has a fixed point by the Leray–Schauder theorem
+({name}`TauCeti.leraySchauderFixedPoint_closedBall`).
 
 The contraction argument behind the dense-range existence proof, now
-`TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le`, is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file `NASC/VerifiedComputation/Enclosures.lean`,
+{name}`TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le`, is adapted from B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), file NASC/VerifiedComputation/Enclosures.lean,
 with AI assistance (Claude); the local uniqueness proof is new.
 
 ## References
@@ -73,7 +81,7 @@ with AI assistance (Claude); the local uniqueness proof is new.
 * M. T. Nakao, M. Plum and Y. Watanabe, *Numerical Verification Methods and Computer-Assisted
   Proofs for Partial Differential Equations*, Springer, 2019, §6.1, Theorem 6.2, Remark 6.3 and
   Theorem 6.4.
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), 287–449, Theorem 16.1 and the compact case (16.10).
 -/
 
@@ -86,7 +94,8 @@ namespace TauCeti
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {F : X → Y} {ω : X} {g : ℝ → ℝ}
 
-/-- On the closed ball of radius `r` about `ω`, the derivative stays within `g(r)` of `F'(ω)`. -/
+/-- On the closed ball of radius {lean}`r` about {lean}`ω`, the derivative stays within $`g(r)` of
+$`F'(\omega)`. -/
 private theorem norm_fderiv_sub_le_of_mem_closedBall {r : ℝ} (hg : MonotoneOn g (Icc 0 r))
     (hgF : ∀ v, ‖v‖ ≤ r → ‖fderiv ℝ F (ω + v) - fderiv ℝ F ω‖ ≤ g ‖v‖) {x : X}
     (hx : x ∈ closedBall ω r) : ‖fderiv ℝ F x - fderiv ℝ F ω‖ ≤ g r := by
@@ -94,14 +103,16 @@ private theorem norm_fderiv_sub_le_of_mem_closedBall {r : ℝ} (hg : MonotoneOn 
   have hr : 0 ≤ r := (norm_nonneg _).trans hxω
   simpa using (hgF (x - ω) hxω).trans (hg ⟨norm_nonneg _, hxω⟩ ⟨hr, le_rfl⟩ hxω)
 
-/-- The majorant `g` is nonnegative on `[0, r]`: `0 ≤ ‖F'(ω) - F'(ω)‖ ≤ g(0) ≤ g(t)`. -/
+/-- The majorant {lean}`g` is nonnegative on $`[0, r]`:
+$`0 \le \|F'(\omega) - F'(\omega)\| \le g(0) \le g(t)`. -/
 private theorem nonneg_of_mem_Icc {r : ℝ} (hg : MonotoneOn g (Icc 0 r))
     (hgF : ∀ v, ‖v‖ ≤ r → ‖fderiv ℝ F (ω + v) - fderiv ℝ F ω‖ ≤ g ‖v‖) {t : ℝ}
     (ht : t ∈ Icc 0 r) : 0 ≤ g t :=
   (norm_nonneg _).trans ((hgF 0 (by simpa using ht.1.trans ht.2)).trans
     (by simpa using hg ⟨le_rfl, ht.1.trans ht.2⟩ ht ht.1))
 
-/-- On the closed ball of radius `r` about `ω`, `‖F x - F y - F'(ω) (x - y)‖ ≤ g(r) ‖x - y‖`. -/
+/-- On the closed ball of radius {lean}`r` about {lean}`ω`,
+$`\|F x - F y - F'(\omega) (x - y)\| \le g(r) \|x - y\|`. -/
 private theorem norm_sub_sub_fderiv_le_of_mem_closedBall {r : ℝ} (hg : MonotoneOn g (Icc 0 r))
     (hF : ∀ z ∈ closedBall ω r, DifferentiableAt ℝ F z)
     (hgF : ∀ v, ‖v‖ ≤ r → ‖fderiv ℝ F (ω + v) - fderiv ℝ F ω‖ ≤ g ‖v‖) {x y : X}
@@ -110,7 +121,8 @@ private theorem norm_sub_sub_fderiv_le_of_mem_closedBall {r : ℝ} (hg : Monoton
   (convex_closedBall ω r).norm_image_sub_le_of_norm_fderiv_le' hF
     (fun _ hz ↦ norm_fderiv_sub_le_of_mem_closedBall hg hgF hz) hy hx
 
-/-- On the closed ball of radius `r` about `ω`, `‖F x - F ω - F'(ω) (x - ω)‖ ≤ G(r)`. -/
+/-- On the closed ball of radius {lean}`r` about {lean}`ω`,
+$`\|F x - F \omega - F'(\omega) (x - \omega)\| \le G(r)`. -/
 private theorem norm_sub_sub_fderiv_le_integral_of_mem_closedBall {r : ℝ}
     (hg : MonotoneOn g (Icc 0 r)) (hF : ∀ z ∈ closedBall ω r, DifferentiableAt ℝ F z)
     (hgF : ∀ v, ‖v‖ ≤ r → ‖fderiv ℝ F (ω + v) - fderiv ℝ F ω‖ ≤ g ‖v‖) {x : X}
@@ -128,7 +140,7 @@ private theorem norm_sub_sub_fderiv_le_integral_of_mem_closedBall {r : ℝ}
       nonneg_of_mem_Icc hg hgF ⟨ht.1.le, ht.2⟩) ?_)
   exact (hg.mono (uIcc_of_le hr).le).intervalIntegrable
 
-/-- A zero `u` of `F` satisfies `‖u - ω‖ ≤ K (G(‖u - ω‖) + δ)`. -/
+/-- A zero {lean}`u` of {lean}`F` satisfies $`\|u - \omega\| \le K (G(\|u - \omega\|) + \delta)`. -/
 private theorem norm_sub_le_of_eq_zero {u : X} (hg : MonotoneOn g (Icc 0 ‖u - ω‖))
     (hF : ∀ z ∈ closedBall ω ‖u - ω‖, DifferentiableAt ℝ F z) {K δ : ℝ} (hK : 0 ≤ K)
     (hδ : ‖F ω‖ ≤ δ) (hKL : ∀ v, ‖v‖ ≤ K * ‖fderiv ℝ F ω v‖)
@@ -142,11 +154,11 @@ private theorem norm_sub_le_of_eq_zero {u : X} (hg : MonotoneOn g (Icc 0 ‖u - 
   calc ‖fderiv ℝ F ω (u - ω)‖ = ‖-(-F ω - fderiv ℝ F ω (u - ω)) - F ω‖ := by congr 1; abel
     _ ≤ _ := (norm_sub_le _ _).trans (by rw [norm_neg]; exact add_le_add hrem hδ)
 
-/-- **Plum's theorem, dense-range case.** With residual `δ`, inverse bound `K`, a majorant `g`,
-nondecreasing on `[0, α]`, of the modulus of continuity of `F'` at `ω` on the closed ball of
-radius `α`, `G(α) = ∫₀^α g`, `0 ≤ α`,
-`δ ≤ α/K - G(α)` and `K g(α) < 1`, the equation `F u = 0` has a solution with `‖u - ω‖ ≤ α` at
-which `F'` is bijective. -/
+/-- *Plum's theorem, dense-range case.* With residual {lean}`δ`, inverse bound {lean}`K`, a majorant
+{lean}`g`, nondecreasing on $`[0, \alpha]`, of the modulus of continuity of $`F'` at {lean}`ω` on
+the closed ball of radius {lean}`α`, $`G(\alpha) = \int_0^\alpha g`, $`0 \le \alpha`,
+$`\delta \le \alpha/K - G(\alpha)` and $`K g(\alpha) < 1`, the equation $`F(u) = 0` has a solution
+with $`\|u - \omega\| \le \alpha` at which $`F'` is bijective. -/
 theorem exists_zero_of_plum_denseRange [CompleteSpace X] (F : X → Y) (ω : X) (g : ℝ → ℝ)
     {K δ α : ℝ} (hα : 0 ≤ α) (hg : MonotoneOn g (Icc 0 α)) (hδ : ‖F ω‖ ≤ δ)
     (hKL : ∀ v, ‖v‖ ≤ K * ‖fderiv ℝ F ω v‖)
@@ -192,9 +204,10 @@ theorem exists_zero_of_plum_denseRange [CompleteSpace X] (F : X → Y) (ω : X) 
     ((mul_le_mul_of_nonneg_left (norm_fderiv_sub_le_of_mem_closedBall hg hgF hu) hK.le).trans_lt
       hKg)).bijective⟩
 
-/-- **Local uniqueness in Plum's theorem.** If `F` is differentiable on the closed ball of radius
-`α'` about `ω`, `g`, nondecreasing on `[0, α']`, majorizes the modulus of continuity of `F'` at `ω`
-on that ball, and `δ < α'/K - G(α')`, then `F` has at most one zero with `‖u - ω‖ ≤ α'`. -/
+/-- *Local uniqueness in Plum's theorem.* If {lean}`F` is differentiable on the closed ball of
+radius {lean}`α'` about {lean}`ω`, {lean}`g`, nondecreasing on $`[0, \alpha']`, majorizes the
+modulus of continuity of $`F'` at {lean}`ω` on that ball, and $`\delta < \alpha'/K - G(\alpha')`,
+then {lean}`F` has at most one zero with $`\|u - \omega\| \le \alpha'`. -/
 theorem plum_zero_subsingleton (F : X → Y) (ω : X) (g : ℝ → ℝ) {K δ α' : ℝ}
     (hg : MonotoneOn g (Icc 0 α')) (hF : ∀ z ∈ closedBall ω α', DifferentiableAt ℝ F z)
     (hδ : ‖F ω‖ ≤ δ) (hKL : ∀ v, ‖v‖ ≤ K * ‖fderiv ℝ F ω v‖)
@@ -247,8 +260,8 @@ section Compact
 
 variable [CompleteSpace X] [CompleteSpace Y]
 
-/-- The linearization `L₀ + N'(ω)` of a compact perturbation `L₀ + N` of a bijective operator
-between Banach spaces is invertible once it satisfies an inverse bound. -/
+/-- The linearization $`L_0 + N'(\omega)` of a compact perturbation $`L_0 + N` of a bijective
+operator between Banach spaces is invertible once it satisfies an inverse bound. -/
 private theorem isInvertible_add_fderiv {L₀ : X →L[ℝ] Y} {N : X → Y}
     (hL₀ : Function.Bijective L₀) (hN : IsCompactMap N) {K : ℝ}
     (hKL : ∀ v, ‖v‖ ≤ K * ‖L₀ v + fderiv ℝ N ω v‖) : (L₀ + fderiv ℝ N ω).IsInvertible :=
@@ -256,12 +269,14 @@ private theorem isInvertible_add_fderiv {L₀ : X →L[ℝ] Y} {N : X → Y}
     hL₀).isInvertible_add_of_isCompactOperator_of_injective (hN.isCompactOperator_fderiv ω)
     (ContinuousLinearMap.injective_of_forall_norm_le (f := L₀ + fderiv ℝ N ω) (by simpa using hKL))
 
-/-- **Plum's theorem, remainder form.** Let `L₀` be a bounded bijective operator between Banach
-spaces and `N` a compact map, with residual `‖L₀ ω + N ω‖ ≤ δ` and inverse bound `K` for
-`L = L₀ + N'(ω)`. If the linearization remainder `N(ω + v) - N(ω) - N'(ω) v` is at most `ρ` on
-the sphere `‖v‖ = α`, `0 ≤ α` and `δ ≤ α / K - ρ`, then `L₀ u + N u = 0` has a solution with
-`‖u - ω‖ ≤ α`. For a nondecreasing majorant `G` of the remainder this applies with `ρ = G(α)`.
-Differentiability of `N` at `ω` is not assumed: where `N` is not differentiable, `N'(ω) = 0`. -/
+/-- *Plum's theorem, remainder form.* Let {lean}`L₀` be a bounded bijective operator between Banach
+spaces and {lean}`N` a compact map, with residual {lean}`‖L₀ ω + N ω‖ ≤ δ` and inverse bound
+{lean}`K` for $`L = L_0 + N'(\omega)`. If the linearization remainder
+$`N(\omega + v) - N(\omega) - N'(\omega) v` is at most {lean}`ρ` on the sphere $`\|v\| = \alpha`,
+$`0 \le \alpha` and $`\delta \le \alpha / K - \rho`, then $`L_0 u + N u = 0` has a solution with
+$`\|u - \omega\| \le \alpha`. For a nondecreasing majorant $`G` of the remainder this applies with
+$`\rho = G(\alpha)`. Differentiability of {lean}`N` at {lean}`ω` is not assumed: where {lean}`N` is
+not differentiable, $`N'(\omega) = 0`. -/
 theorem exists_zero_of_plum_remainder (L₀ : X →L[ℝ] Y) (N : X → Y) (ω : X) {K δ α ρ : ℝ}
     (hL₀ : Function.Bijective L₀) (hN : IsCompactMap N) (hα : 0 ≤ α)
     (hδ : ‖L₀ ω + N ω‖ ≤ δ) (hKL : ∀ v, ‖v‖ ≤ K * ‖L₀ v + fderiv ℝ N ω v‖)
@@ -312,12 +327,14 @@ theorem exists_zero_of_plum_remainder (L₀ : X →L[ℝ] Y) (N : X → Y) (ω :
   rw [map_add, ← neg_add_cancel (L₀ ω + N (ω + v) - N' v), hLv, add_apply]
   abel
 
-/-- **Plum's theorem, compact case.** Let `L₀` be a bounded bijective operator between Banach
-spaces and `N` a compact map, differentiable on the closed ball of radius `α` about `ω`. With
-residual `‖L₀ ω + N ω‖ ≤ δ`, inverse bound `K` for `L = L₀ + N'(ω)`, a majorant `g`,
-nondecreasing on `[0, α]`, of the modulus of continuity of `N'` at `ω` on that ball,
-`G(α) = ∫₀^α g`, `0 ≤ α` and `δ ≤ α / K - G(α)`, the equation `L₀ u + N u = 0` has a solution
-with `‖u - ω‖ ≤ α`, at which the derivative `L₀ + N'(u)` is bijective when `K g(α) < 1`. -/
+/-- *Plum's theorem, compact case.* Let {lean}`L₀` be a bounded bijective operator between Banach
+spaces and {lean}`N` a compact map, differentiable on the closed ball of radius {lean}`α` about
+{lean}`ω`. With residual {lean}`‖L₀ ω + N ω‖ ≤ δ`, inverse bound {lean}`K` for
+$`L = L_0 + N'(\omega)`, a majorant {lean}`g`, nondecreasing on $`[0, \alpha]`, of the modulus of
+continuity of $`N'` at {lean}`ω` on that ball, $`G(\alpha) = \int_0^\alpha g`, $`0 \le \alpha` and
+$`\delta \le \alpha / K - G(\alpha)`, the equation $`L_0 u + N u = 0` has a solution with
+$`\|u - \omega\| \le \alpha`, at which the derivative $`L_0 + N'(u)` is bijective when
+$`K g(\alpha) < 1`. -/
 theorem exists_zero_of_plum_compact (L₀ : X →L[ℝ] Y) (N : X → Y) (ω : X) (g : ℝ → ℝ)
     {K δ α : ℝ} (hL₀ : Function.Bijective L₀) (hN : IsCompactMap N) (hα : 0 ≤ α)
     (hg : MonotoneOn g (Icc 0 α)) (hNd : ∀ z ∈ closedBall ω α, DifferentiableAt ℝ N z)

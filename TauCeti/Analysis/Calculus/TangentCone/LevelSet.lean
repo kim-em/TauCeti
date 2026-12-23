@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of regular level sets
@@ -22,23 +25,23 @@ regular level set whose tangent cone at the base point is exactly that kernel. I
 the cone is already a linear subspace, so its span gives the same tangent space. Moreover,
 every vector of the kernel is the velocity of a curve through the base point inside the level set.
 
-This needs only strict differentiability at the base point, over any nontrivially normed field.
-It supplies the regular-level tangent-space calculation used in transverse intersections.
-Mathlib's `HasStrictFDerivAt.to_implicitFunctionOfComplemented` provides the local parametrization
-of the level set, with derivative equal to the kernel inclusion.
+This needs only strict differentiability at the base point, over any nontrivially normed field. It
+supplies the regular-level tangent-space calculation used in transverse intersections. Mathlib's
+{name}`HasStrictFDerivAt.to_implicitFunctionOfComplemented` provides the local parametrization of
+the level set, with derivative equal to the kernel inclusion.
 
 ## Main results
 
-* `HasStrictFDerivAt.exists_hasDerivAt_eventually_mem_preimage_singleton`: every vector of the
-  kernel is the velocity at `0` of a curve through the base point which stays in the fiber near
-  `0`.
-* `HasStrictFDerivAt.tangentConeAt_preimage_singleton`: the tangent cone of a regular fiber is
-  the derivative's kernel.
-* `HasStrictFDerivAt.span_tangentConeAt_preimage_singleton`: the corresponding tangent-space
-  calculation in terms of the span of the tangent cone.
-* `HasStrictFDerivAt.tangentConeAt_preimage_singleton_of_gradient_ne_zero`: on a Hilbert space, the
-  tangent cone of a level set of a scalar function at a point with `∇g ≠ 0` is the hyperplane
-  orthogonal to `∇g`.
+* {forward}`HasStrictFDerivAt.exists_hasDerivAt_eventually_mem_preimage_singleton`: every vector of
+  the kernel is the velocity at $`0` of a curve through the base point which stays in the fiber near
+  $`0`.
+* {forward}`HasStrictFDerivAt.tangentConeAt_preimage_singleton`: the tangent cone of a regular fiber
+  is the derivative's kernel.
+* {forward}`HasStrictFDerivAt.span_tangentConeAt_preimage_singleton`: the corresponding
+  tangent-space calculation in terms of the span of the tangent cone.
+* {forward}`HasStrictFDerivAt.tangentConeAt_preimage_singleton_of_gradient_ne_zero`: on a Hilbert
+  space, the tangent cone of a level set of a scalar function at a point with $`\nabla g \ne 0` is
+  the hyperplane orthogonal to $`\nabla g`.
 -/
 
 public section
@@ -53,8 +56,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {g : E → F} {g' : E →L[𝕜] F} {y : E}
 
-/-- Every vector `v` of the kernel of a surjective strict derivative with complemented kernel is
-the velocity at `0` of a curve through the base point which stays in the level set near `0`. -/
+/-- Every vector {lean}`v` of the kernel of a surjective strict derivative with complemented kernel
+is the velocity at $`0` of a curve through the base point which stays in the level set near $`0`. -/
 theorem exists_hasDerivAt_eventually_mem_preimage_singleton (hg : HasStrictFDerivAt g g' y)
     (hg' : g'.range = ⊤) (hker : g'.ker.ClosedComplemented) {v : E} (hv : v ∈ g'.ker) :
     ∃ c : 𝕜 → E, c 0 = y ∧ HasDerivAt c v 0 ∧ ∀ᶠ t in 𝓝 0, c t ∈ g ⁻¹' {g y} := by
@@ -90,8 +93,9 @@ theorem span_tangentConeAt_preimage_singleton (hg : HasStrictFDerivAt g g' y)
     Submodule.span 𝕜 (tangentConeAt 𝕜 (g ⁻¹' {g y}) y) = g'.ker := by
   rw [hg.tangentConeAt_preimage_singleton hg' hker, Submodule.span_eq]
 
-/-- The tangent cone of a level set of a scalar function `g` on a Hilbert space, at a point `z`
-where `g` is strictly differentiable with `∇g(z) ≠ 0`, is the hyperplane orthogonal to `∇g(z)`. -/
+/-- The tangent cone of a level set of a scalar function {lean}`g` on a Hilbert space, at a point
+{lean}`z` where {lean}`g` is strictly differentiable with $`\nabla g(z) \ne 0`, is the hyperplane
+orthogonal to $`\nabla g(z)`. -/
 theorem tangentConeAt_preimage_singleton_of_gradient_ne_zero {𝕜 H : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] {g : H → 𝕜}
     {g' : H →L[𝕜] 𝕜} {z : H} (hg : HasStrictFDerivAt g g' z) (h0 : ∇ g z ≠ 0) :

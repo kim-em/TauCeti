@@ -10,27 +10,30 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 -- Private: used only inside proofs.
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph coordinates over the tangent space
 
-Let `F : E → V` be a `C^n` map, `1 ≤ n`, from an open subset `U` of a finite-dimensional real
-normed space into a real inner product space, and let `u₀ ∈ U` be a point at which the
-differential of `F` is injective. Its image `R` is the tangent space of `F` at `u₀`. The
-orthogonal projection of `F` onto `R` is a local diffeomorphism near `u₀`, by the inverse
-function theorem, so near `u₀` the map `F` is a graph over `R`: in the coordinate given by that
-projection, `F = w + h(w)` with `h(w) ∈ Rᗮ`. This is the normal form of an immersion into an
-inner product space used to perturb distance functions along immersed submanifolds.
+Let $`F : E \to V` be a $`C^n` map, $`1 \le n`, from an open subset $`U` of a finite-dimensional
+real normed space into a real inner product space, and let $`u_0 \in U` be a point at which the
+differential of $`F` is injective. Its image $`R` is the tangent space of $`F` at $`u_0`. The
+orthogonal projection of $`F` onto $`R` is a local diffeomorphism near $`u_0`, by the inverse
+function theorem, so near $`u_0` the map $`F` is a graph over $`R`: in the coordinate given by that
+projection, $`F = w + h(w)` with $`h(w) \in R^{\perp}`. This is the normal form of an immersion into
+an inner product space used to perturb distance functions along immersed submanifolds.
 
 ## Main results
 
-* `ContDiffOn.exists_openPartialHomeomorph_starProjection`: a chart `Φ` of `E` around
-  `u₀`, `C^n` with invertible differential on its source and with `C^n` inverse, in which the
-  orthogonal projection of `F` onto its tangent space at `u₀` is a fixed linear isomorphism.
+* {forward}`ContDiffOn.exists_openPartialHomeomorph_starProjection`: a chart $`\Phi` of $`E` around
+  $`u_0`, $`C^n` with invertible differential on its source and with $`C^n` inverse, in which the
+  orthogonal projection of $`F` onto its tangent space at $`u_0` is a fixed linear isomorphism.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §3, for
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §3, for
   the local immersion theorem.
 -/
 
@@ -41,10 +44,11 @@ open Function
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {F : E → V} {U : Set E} {n : WithTop ℕ∞}
 
-/-- **Graph coordinates.** Near a point `u₀` at which its differential is injective, a `C^n` map
-`F` into an inner product space is a graph over its tangent space `R` at `u₀`: there is a chart
-`Φ` of `E` around `u₀`, `C^n` with invertible differential on its source and with `C^n` inverse,
-in which the orthogonal projection of `F` onto `R` is a fixed linear isomorphism `e₀ : E ≃ R`. -/
+/-- *Graph coordinates.* Near a point {lean}`u₀` at which its differential is injective, a $`C^n`
+map {lean}`F` into an inner product space is a graph over its tangent space $`R` at {lean}`u₀`:
+there is a chart $`\Phi` of {lean}`E` around {lean}`u₀`, $`C^n` with invertible differential on its
+source and with $`C^n` inverse, in which the orthogonal projection of {lean}`F` onto $`R` is a fixed
+linear isomorphism $`e_0 : E \simeq R`. -/
 theorem ContDiffOn.exists_openPartialHomeomorph_starProjection (hF : ContDiffOn ℝ n F U)
     (hU : IsOpen U) (hn : 1 ≤ n) {u₀ : E} (hu₀ : u₀ ∈ U) (hinj : Injective (fderiv ℝ F u₀)) :
     ∃ (e₀ : E ≃L[ℝ] LinearMap.range (fderiv ℝ F u₀ : E →ₗ[ℝ] V))

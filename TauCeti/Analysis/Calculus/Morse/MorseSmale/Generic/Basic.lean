@@ -14,88 +14,92 @@ import TauCeti.Analysis.Calculus.Morse.CompactSublevel
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
 import TauCeti.Dynamics.Flow.LevelCrossing
 import TauCeti.Dynamics.Flow.TangentCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Smale perturbations of a Morse function, for almost every small parameter
 
-Let `f` be a `C^r` function on a finite-dimensional real inner product space `E`, with
-`r ≥ dim E + 2`, whose gradient is globally Lipschitz, whose critical points are nondegenerate and
-finite in number, and whose sublevel sets are compact. This file proves that there are a finite
-family `h` of admissible `C^r` perturbations of `f` (`TauCeti.IsAdmissiblePerturbation`) and
-`ε > 0` such that, for almost every parameter `s` with `‖s‖ < ε`, the function
-`f_s = f + ∑ sᵢ hᵢ` (`TauCeti.perturb`) has the same critical points as `f`, all nondegenerate, and
-satisfies the Morse–Smale condition `TauCeti.IsMorseSmale`
-(`TauCeti.exists_ae_isMorseSmale_perturb`). In particular there are such parameters arbitrarily
-close to `0` (`TauCeti.exists_isMorseSmale_perturb`). The family does not depend on how small the
-parameter is asked to be, so `f_s - f` tends to `0` with `s` in every vector space topology on a
-space of functions containing the `hᵢ`.
+Let $`f` be a $`C^r` function on a finite-dimensional real inner product space $`E`, with
+$`r \ge \dim E + 2`, whose gradient is globally Lipschitz, whose critical points are nondegenerate
+and finite in number, and whose sublevel sets are compact. This file proves that there are a finite
+family $`h` of admissible $`C^r` perturbations of $`f` ({name}`TauCeti.IsAdmissiblePerturbation`)
+and $`\varepsilon > 0` such that, for almost every parameter $`s` with $`\|s\| < \varepsilon`, the
+function $`f_s = f + \sum_i s_i h_i` ({name}`TauCeti.perturb`) has the same critical points as $`f`,
+all nondegenerate, and satisfies the Morse–Smale condition {name}`TauCeti.IsMorseSmale`
+({forward}`TauCeti.exists_ae_isMorseSmale_perturb`). In particular there are such parameters
+arbitrarily close to $`0` ({forward}`TauCeti.exists_isMorseSmale_perturb`). The family does not
+depend on how small the parameter is asked to be, so $`f_s - f` tends to $`0` with $`s` in every
+vector space topology on a space of functions containing the $`h_i`.
 
-Without the finiteness of the critical points the same holds below every level `c` whose sublevel
-set `{f ≤ c}` is compact: there are such a family, supported in `{f < c}`, and `ε > 0` such that
-for almost every `s` with `‖s‖ < ε` the unstable set of `p` and the stable set of `q` for `f_s`
-are transverse for all critical points `p` and `q` with `f p < c`
-(`TauCeti.exists_ae_transverse_perturb_below`). Only the finitely many critical points in the
-compact sublevel set `{f ≤ c}` enter the proof, and the Morse–Smale statement above is the case of
-a level above all critical values.
+Without the finiteness of the critical points the same holds below every level $`c` whose sublevel
+set $`\{f \le c\}` is compact: there are such a family, supported in $`\{f < c\}`, and
+$`\varepsilon > 0` such that for almost every $`s` with $`\|s\| < \varepsilon` the unstable set of
+$`p` and the stable set of $`q` for $`f_s` are transverse for all critical points $`p` and $`q` with
+$`f(p) < c` ({forward}`TauCeti.exists_ae_transverse_perturb_below`). Only the finitely many critical
+points in the compact sublevel set $`\{f \le c\}` enter the proof, and the Morse–Smale statement
+above is the case of a level above all critical values.
 
 ## The proof
 
 This is Smale's induction over the critical values, perturbing the function rather than a
-pseudo-gradient field. Let `v` be a critical value and `c < v` a level with no critical value in
-`[c, v)`.
+pseudo-gradient field. Let $`v` be a critical value and $`c < v` a level with no critical value in
+$`[c, v)`.
 
-* **The slab** (`TauCeti.exists_slab_admissible_family`). Choose a level `c₃` in `(c, v)`. The part
-  `C` at this level of the unstable sets of the critical points of value `v` is compact
-  (`TauCeti.isCompact_biUnion_unstableSet_inter_level`). For a short time `T` the flow keeps `C`
-  above the level `c`, and it carries it below some level `c₁ < c₃`
-  (`TauCeti.exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo`). Universal
-  transversality (`TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top`)
-  gives a family `k` supported in a slab `c₁ < f < c₂`, `c₂ < c₃`, whose parameter derivative at
-  time `T` spans `E` with the flow direction at every point of `C`.
-* **One parameter for all levels.** The family grows by the slab family of each level, and the
-  step at the level `v` is applied to the whole family `H` at once, so that it gives almost every
-  joint parameter: no measurability of the good parameters of one level, as functions of those of
-  the others, is needed. In the directions of `k` the parameter derivative of `H` is that of `k`
-  (`TauCeti.fst_fderiv_perturbedFlow_inr_eq`), and spanning persists for small joint parameters
-  (`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
-* **A fixed target.** The stable set of a critical point `q` only stays fixed on a band around
-  `f q` that no support meets (`TauCeti.stableSet_perturb_inter_preimage_Iio_of_abs_sub_le`), so
-  the single-pair theorem
-  (`TauCeti.ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`) is
-  applied at the times `T + n`, `n : ℕ`, at which the orbits reach that band. After the time `T`
-  the orbits from `C` stay below the supports of `k`, so the spanning condition is carried along
-  (`TauCeti.range_fderiv_perturbedFlow_add_comp_sup_span_eq_top`). Countably many times and
-  finitely many pairs give transversality at the time-`T` images of `C` for almost every small
-  joint parameter. Every trajectory from a source of value `v` to another critical point crosses
-  the level `c₃` inside `C`, and transversality propagates along trajectories.
-* **Sources below the slab are not affected**
-  (`TauCeti.span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb`). A
-  perturbation supported above the value of `p` changes neither the unstable set of `p` nor the
+* *The slab* ({forward}`TauCeti.exists_slab_admissible_family`). Choose a level $`c_3` in $`(c, v)`.
+  The part $`C` at this level of the unstable sets of the critical points of value $`v` is compact
+  ({name}`TauCeti.isCompact_biUnion_unstableSet_inter_level`). For a short time $`T` the flow keeps
+  $`C` above the level $`c`, and it carries it below some level $`c_1 < c_3`
+  ({name}`TauCeti.exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo`). Universal
+  transversality
+  ({name}`TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top`) gives a
+  family $`k` supported in a slab $`c_1 < f < c_2`, $`c_2 < c_3`, whose parameter derivative at time
+  $`T` spans $`E` with the flow direction at every point of $`C`.
+* *One parameter for all levels.* The family grows by the slab family of each level, and the step at
+  the level $`v` is applied to the whole family $`H` at once, so that it gives almost every joint
+  parameter: no measurability of the good parameters of one level, as functions of those of the
+  others, is needed. In the directions of $`k` the parameter derivative of $`H` is that of $`k`
+  ({name}`TauCeti.fst_fderiv_perturbedFlow_inr_eq`), and spanning persists for small joint
+  parameters ({name}`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
+* *A fixed target.* The stable set of a critical point $`q` only stays fixed on a band around
+  $`f(q)` that no support meets
+  ({name}`TauCeti.stableSet_perturb_inter_preimage_Iio_of_abs_sub_le`), so the single-pair theorem
+  ({name}`TauCeti.ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`)
+  is applied at the times $`T + n`, $`n : \mathbb{N}`, at which the orbits reach that band. After
+  the time $`T` the orbits from $`C` stay below the supports of $`k`, so the spanning condition is
+  carried along ({name}`TauCeti.range_fderiv_perturbedFlow_add_comp_sup_span_eq_top`). Countably
+  many times and finitely many pairs give transversality at the time-$`T` images of $`C` for almost
+  every small joint parameter. Every trajectory from a source of value $`v` to another critical
+  point crosses the level $`c_3` inside $`C`, and transversality propagates along trajectories.
+* *Sources below the slab are not affected*
+  ({name}`TauCeti.span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb`). A
+  perturbation supported above the value of $`p` changes neither the unstable set of $`p` nor the
   stable sets near it, so the pairs with lower source stay transverse; for almost every joint
   parameter its block of lower parameters is good, since under the projection to that block
   preimages of Haar-null sets are Haar-null.
 
-The induction runs upward over the critical values below the level, adding the slab family of
-each to the family (`TauCeti.perturb_perturb_sumElim`) and keeping a band around every critical
+The induction runs upward over the critical values below the level, adding the slab family of each
+to the family ({name}`TauCeti.perturb_perturb_sumElim`) and keeping a band around every critical
 value free of supports.
 
 ## Main results
 
-* `TauCeti.exists_ae_transverse_perturb_below`: for one fixed admissible family supported below a
-  level `c`, almost every small parameter makes all pairs with source below `c` transverse, with no
-  finiteness assumption on the critical points.
-* `TauCeti.exists_ae_isMorseSmale_perturb`: for one fixed admissible family, almost every small
-  parameter gives a Morse–Smale perturbation of `f` with the same critical points.
-* `TauCeti.exists_isMorseSmale_perturb`: such perturbations exist with parameters arbitrarily
-  close to `0`.
-* `TauCeti.exists_slab_admissible_family`: the slab below a critical level and its family.
+* {forward}`TauCeti.exists_ae_transverse_perturb_below`: for one fixed admissible family supported
+  below a level $`c`, almost every small parameter makes all pairs with source below $`c`
+  transverse, with no finiteness assumption on the critical points.
+* {forward}`TauCeti.exists_ae_isMorseSmale_perturb`: for one fixed admissible family, almost every
+  small parameter gives a Morse–Smale perturbation of $`f` with the same critical points.
+* {forward}`TauCeti.exists_isMorseSmale_perturb`: such perturbations exist with parameters
+  arbitrarily close to $`0`.
+* {forward}`TauCeti.exists_slab_admissible_family`: the slab below a critical level and its family.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Theorem 2.2.5 and Lemma 2.2.8 (the Smale condition is generic; the induction over the critical
   values).
-* S. Smale, *On gradient dynamical systems*, Annals of Mathematics 74 (1961), 199–206.
+* S. Smale, _On gradient dynamical systems_, Annals of Mathematics 74 (1961), 199–206.
 -/
 
 public section
@@ -111,19 +115,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-! ### The slab below a critical level -/
 
 omit [FiniteDimensional ℝ E] in
-/-- The regularity `dim E + 2 ≤ r` of the main theorem gives `2 ≤ r`. -/
+/-- The regularity $`\dim E + 2 \le r` of the main theorem gives $`2 \le r`. -/
 private theorem two_le_of_finrank_add_two_le {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r) :
     (2 : ℕ∞) ≤ r :=
   le_trans (by exact_mod_cast Nat.le_add_left 2 _) hr
 
-/-- **Slab data below a critical level.** Let `f` be a `C^r` function, `r ≥ 2`, with globally
-Lipschitz gradient and nondegenerate critical points. Let `v` be a level whose sublevel set is
-compact and `c < v` such that no critical value lies in `[c, v)`. Then there are levels
-`c < c₁ < c₂ < c₃ < v`, a time `T > 0` and a finite family `k` of admissible `C^r` perturbations
-supported in the slab `c₁ < f < c₂` such that, for every point `x` at the level `c₃` of the unstable
-set of a critical point of value `v`: the flow carries `x` at time `T` strictly between the levels
-`c` and `c₁`, and the derivative at `0` of the parameter `s ↦ φ^{f + ∑ sᵢ kᵢ}_T x` spans `E`
-together with the flow direction. -/
+/-- *Slab data below a critical level.* Let {lean}`f` be a $`C^r` function, $`r \ge 2`, with
+globally Lipschitz gradient and nondegenerate critical points. Let {lean}`v` be a level whose
+sublevel set is compact and $`c < v` such that no critical value lies in $`[c, v)`. Then there are
+levels $`c < c_1 < c_2 < c_3 < v`, a time $`T > 0` and a finite family $`k` of admissible $`C^r`
+perturbations supported in the slab $`c_1 < f < c_2` such that, for every point $`x` at the level
+$`c_3` of the unstable set of a critical point of value {lean}`v`: the flow carries $`x` at time
+$`T` strictly between the levels {lean}`c` and $`c_1`, and the derivative at $`0` of the parameter
+$`s \mapsto \varphi^{f + \sum_i s_i k_i}_T(x)` spans {lean}`E` together with the flow direction. -/
 theorem exists_slab_admissible_family {r : ℕ∞} (hr : 2 ≤ r) (hfs : ContDiff ℝ r f)
     (hf : LipschitzWith K (∇ f)) (hM : HasNondegenerateCriticalPointsOn f univ)
     {c v : ℝ} (hcompact : IsCompact {z | f z ≤ v}) (hcv : c < v)
@@ -182,8 +186,8 @@ theorem exists_slab_admissible_family {r : ℕ∞} (hr : 2 ≤ r) (hfs : ContDif
 
 /-! ### Transversality of the pairs below a level -/
 
-/-- All pairs of nondegenerate critical points of `F` whose source lies strictly below the level
-`c` of `f` are transverse. -/
+/-- All pairs of nondegenerate critical points of {lean}`F` whose source lies strictly below the
+level {lean}`c` of {lean}`f` are transverse. -/
 private def TransverseBelow (f F : E → ℝ) {K' : ℝ≥0} (hF : LipschitzWith K' (∇ F)) (c : ℝ) :
     Prop :=
   ∀ ⦃p q y : E⦄, IsNondegenerateCriticalPoint F p → IsNondegenerateCriticalPoint F q → f p < c →
@@ -192,9 +196,9 @@ private def TransverseBelow (f F : E → ℝ) {K' : ℝ≥0} (hF : LipschitzWith
     Submodule.span ℝ (tangentConeAt ℝ (Flow.unstableSet (negativeGradientFlow F hF) p) y) ⊔
       Submodule.span ℝ (tangentConeAt ℝ (Flow.stableSet (negativeGradientFlow F hF) q) y) = ⊤
 
-/-- The unstable set of `p` and the stable set of `q` for `F` are transverse at the time-`T` image,
-under the flow of `F`, of every point at the level `c₃` of the unstable set of `p` for `f` that
-this flow carries into the stable set of `q`. -/
+/-- The unstable set of {lean}`p` and the stable set of {lean}`q` for {lean}`F` are transverse at
+the time-{lean}`T` image, under the flow of {lean}`F`, of every point at the level {lean}`c₃` of the
+unstable set of {lean}`p` for {lean}`f` that this flow carries into the stable set of {lean}`q`. -/
 private def TransverseAtLevel (f : E → ℝ) (hf : LipschitzWith K (∇ f)) (F : E → ℝ) {K' : ℝ≥0}
     (hF : LipschitzWith K' (∇ F)) (p q : E) (c₃ T : ℝ) : Prop :=
   ∀ ⦃x : E⦄, x ∈ Flow.unstableSet (negativeGradientFlow f hf) p → f x = c₃ →
@@ -205,19 +209,21 @@ private def TransverseAtLevel (f : E → ℝ) (hf : LipschitzWith K (∇ f)) (F 
         (negativeGradientFlow F hF T x)) = ⊤
 
 omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ E] [Fintype κ] in
-/-- A family supported in the slab `c₁ < f < c₂` is supported in the same slab of a perturbation of
-`f` supported below a level `c < c₁`. -/
+/-- A family supported in the slab $`c_1 < f < c_2` is supported in the same slab of a perturbation
+of {lean}`f` supported below a level $`c < c_1`. -/
 private theorem tsupport_subset_preimage_perturb_Ioo {c c₁ c₂ : ℝ} (hc1 : c < c₁)
     (hh : ∀ i, tsupport (h i) ⊆ f ⁻¹' Iio c) (hk : ∀ j, tsupport (k j) ⊆ f ⁻¹' Ioo c₁ c₂)
     (s₀ : EuclideanSpace ℝ ι) (j : κ) : tsupport (k j) ⊆ perturb f h s₀ ⁻¹' Ioo c₁ c₂ :=
   (hk j).trans (preimage_subset_preimage_perturb hh s₀ fun _ hw ↦ hc1.le.trans hw.1.le)
 
-/-- **Transversality at a source on the level `v`.** Let `g = perturb f h s₀` with `h` supported
-below the level `c`, and `G = perturb g k s₁` with `k` supported in the slab `c₁ < f < c₂`, where
-`c < c₁` and `c₂ < c₃ < v`, and no critical value of `f` lies in `[c, v)`. Let `p` be a critical
-point of value `v` and `q` a critical point. If, when `q` lies below the level `c`, the unstable set
-of `p` and the stable set of `q` for `G` are transverse at the time-`T` image of every point at the
-level `c₃` of the unstable set of `p` for `f`, they are transverse at every point. -/
+/-- *Transversality at a source on the level {lean}`v`.* Let
+$`g = \operatorname{perturb}(f, h, s_0)` with {lean}`h` supported below the level {lean}`c`, and
+$`G = \operatorname{perturb}(g, k, s_1)` with {lean}`k` supported in the slab $`c_1 < f < c_2`,
+where $`c < c_1` and $`c_2 < c_3 < v`, and no critical value of {lean}`f` lies in $`[c, v)`. Let
+{lean}`p` be a critical point of value {lean}`v` and {lean}`q` a critical point. If, when {lean}`q`
+lies below the level {lean}`c`, the unstable set of {lean}`p` and the stable set of {lean}`q` for
+$`G` are transverse at the time-{lean}`T` image of every point at the level {lean}`c₃` of the
+unstable set of {lean}`p` for {lean}`f`, they are transverse at every point. -/
 private theorem span_eq_top_of_value_eq (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hha : ∀ i, IsAdmissiblePerturbation f (h i)) (hka : ∀ j, IsAdmissiblePerturbation f (k j))
     {s₀ : EuclideanSpace ℝ ι} {s₁ : EuclideanSpace ℝ κ} {K₀ K₁ : ℝ≥0}
@@ -285,11 +291,12 @@ private theorem span_eq_top_of_value_eq (hfs : ContDiff ℝ 2 f) (hf : Lipschitz
     (Flow.isInvariant_unstableSet φ p) (Flow.isInvariant_stableSet φ q)
     (hdiff (-t₀) _) (hdiff t₀ _)).1 h2
 
-/-- **The induction step, given the parameter.** In the setting of `span_eq_top_of_value_eq`,
-suppose that every critical value of `f` below `c'` is below `c` or equal to `v`. If the pairs with
-source below `c` are transverse for `g`, and the pairs with source of value `v` and target below `c`
-are transverse for `G` at the time-`T` images of the level `c₃`, then the pairs with source below
-`c'` are transverse for `G`. -/
+/-- *The induction step, given the parameter.* In the setting of {name}`span_eq_top_of_value_eq`,
+suppose that every critical value of {lean}`f` below {lean}`c'` is below {lean}`c` or equal to
+{lean}`v`. If the pairs with source below {lean}`c` are transverse for $`g`, and the pairs with
+source of value {lean}`v` and target below {lean}`c` are transverse for $`G` at the time-{lean}`T`
+images of the level {lean}`c₃`, then the pairs with source below {lean}`c'` are transverse for $`G`.
+-/
 private theorem TransverseBelow.step (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hha : ∀ i, IsAdmissiblePerturbation f (h i)) (hka : ∀ j, IsAdmissiblePerturbation f (k j))
     {s₀ : EuclideanSpace ℝ ι} {s₁ : EuclideanSpace ℝ κ} {K₀ K₁ : ℝ≥0}
@@ -329,9 +336,10 @@ private theorem TransverseBelow.step (hfs : ContDiff ℝ 2 f) (hf : LipschitzWit
 
 /-! ### Directions of the slab family inside a concatenated family -/
 
-/-- **Spanning in the directions of the slab family, for small joint parameters.** If the family
-`k` spans at the parameter `0` at every point of a compact set `C`, then so does the concatenated
-family `Sum.elim h k` in the directions of `k`, and this persists for small joint parameters. -/
+/-- *Spanning in the directions of the slab family, for small joint parameters.* If the family
+{lean}`k` spans at the parameter $`0` at every point of a compact set {lean}`C`, then so does the
+concatenated family {forward_lean}`Sum.elim h k` in the directions of {lean}`k`, and this persists
+for small joint parameters. -/
 private theorem exists_pos_forall_range_comp_inr_sup_span_eq_top (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) {H : ι ⊕ κ → E → ℝ} (hHa : ∀ i, IsAdmissiblePerturbation f (H i))
     (hka : ∀ j, IsAdmissiblePerturbation f (k j)) (hHk : ∀ j, k j = H (Sum.inr j))
@@ -368,12 +376,13 @@ private theorem exists_pos_forall_range_comp_inr_sup_span_eq_top (hfs : ContDiff
       · simp
       · simp [Finset.sum_filter]
 
-/-- **Spanning at every later time, for small joint parameters.** Let `k` be supported above the
-level `c₁` and span at the parameter `0` at every point of a compact set `C` that the flow of `f`
-carries below `c₁` at the time `T`. Then for small parameters of a family `H` containing `k`, the
-parameter derivative of the time-`(T + t)` perturbed flow spans `E` together with the flow direction
-at every point of `C`, for every `t ≥ 0`: after the time `T` the orbits stay below the supports of
-`k`, so its directions are carried along by the flow. -/
+/-- *Spanning at every later time, for small joint parameters.* Let {lean}`k` be supported above the
+level {lean}`c₁` and span at the parameter $`0` at every point of a compact set {lean}`C` that the
+flow of {lean}`f` carries below {lean}`c₁` at the time {lean}`T`. Then for small parameters of a
+family {lean}`H` containing {lean}`k`, the parameter derivative of the time-$`(T + t)` perturbed
+flow spans {lean}`E` together with the flow direction at every point of {lean}`C`, for every
+$`t \ge 0`: after the time {lean}`T` the orbits stay below the supports of {lean}`k`, so its
+directions are carried along by the flow. -/
 private theorem exists_pos_forall_range_fderiv_perturbedFlow_add_sup_span_eq_top
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f)) {H : ι ⊕ κ → E → ℝ}
     (hHa : ∀ i, IsAdmissiblePerturbation f (H i)) (hka : ∀ j, IsAdmissiblePerturbation f (k j))
@@ -417,11 +426,12 @@ private theorem exists_pos_forall_range_fderiv_perturbedFlow_add_sup_span_eq_top
   simp only [ContinuousLinearMap.toLinearMap_comp]
   exact LinearMap.range_comp_le_range _ _
 
-/-- **Transversality at a later integer time suffices.** If, for an open set `O` containing `q`,
-the unstable set of `p` and the stable set of `q` for `F` are transverse at every point
-`φ_{T+n} x` (`n : ℕ`) in `O`, for `x` on the level `c₃` of the unstable set of `p` for `f`, then
-they are transverse at the time-`T` images of that level: the orbit of such an image in the stable
-set of `q` enters `O`, and transversality propagates along the flow. -/
+/-- *Transversality at a later integer time suffices.* If, for an open set {lean}`O` containing
+{lean}`q`, the unstable set of {lean}`p` and the stable set of {lean}`q` for {lean}`F` are
+transverse at every point $`\varphi_{T+n} x` ($`n : \mathbb{N}`) in {lean}`O`, for {lean}`x` on the
+level {lean}`c₃` of the unstable set of {lean}`p` for {lean}`f`, then they are transverse at the
+time-{lean}`T` images of that level: the orbit of such an image in the stable set of {lean}`q`
+enters {lean}`O`, and transversality propagates along the flow. -/
 private theorem transverseAtLevel_of_forall_nat (hf : LipschitzWith K (∇ f)) {F : E → ℝ}
     (hFs : ContDiff ℝ 2 F) {K₁ : ℝ≥0} (hG : LipschitzWith K₁ (∇ F)) {p q : E} {c₃ T : ℝ}
     {O : Set E} (hO : IsOpen O) (hqO : q ∈ O)
@@ -447,13 +457,14 @@ private theorem transverseAtLevel_of_forall_nat (hf : LipschitzWith K (∇ f)) {
     (Flow.isInvariant_unstableSet φ p) (Flow.isInvariant_stableSet φ q)
     (hdiff (-n) _) (hdiff n _)).1 key
 
-/-- **One pair with source on the level `v`, for almost every joint parameter.** Let `H` be a
-family containing a slab family `k` supported in `c₁ < f < c₂`, with all supports of `H` below
-`c₂` and none in the band `|f - f q| < ρ` around the value of a critical point `q`. Suppose that
-the flow of `f` carries the level `c₃ > c₂` of the unstable set of `p` at the time `T` below `c₁`,
-with the parameter derivative for `k` spanning `E` together with the flow direction. Then for
-almost every small parameter `s` of `H`, the unstable set of `p` and the stable set of `q` for
-`perturb f H s` are transverse at the time-`T` images of that level. -/
+/-- *One pair with source on the level $`v`, for almost every joint parameter.* Let {lean}`H` be a
+family containing a slab family {lean}`k` supported in $`c_1 < f < c_2`, with all supports of
+{lean}`H` below {lean}`c₂` and none in the band $`|f - f q| < \rho` around the value of a critical
+point {lean}`q`. Suppose that the flow of {lean}`f` carries the level $`c_3 > c_2` of the unstable
+set of {lean}`p` at the time {lean}`T` below {lean}`c₁`, with the parameter derivative for {lean}`k`
+spanning {lean}`E` together with the flow direction. Then for almost every small parameter $`s` of
+{lean}`H`, the unstable set of {lean}`p` and the stable set of {lean}`q` for
+$`\operatorname{perturb}(f, H, s)` are transverse at the time-{lean}`T` images of that level. -/
 private theorem exists_pos_ae_transverseAtLevel (ν : Measure (EuclideanSpace ℝ (ι ⊕ κ)))
     [ν.IsAddHaarMeasure] {r : WithTop ℕ∞} (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     {H : ι ⊕ κ → E → ℝ} (hHa : ∀ i, IsAdmissiblePerturbation f (H i))
@@ -520,10 +531,10 @@ private theorem exists_pos_ae_transverseAtLevel (ν : Measure (EuclideanSpace �
   exact transverseAtLevel_of_forall_nat hf (contDiff_perturb hfs2 (fun i ↦ (hHa i).contDiff) s)
     hG (hfc.isOpen_preimage _ isOpen_Ioo) hqO fun n x hxu hx3 ↦ hs n hsδ hG x ⟨hxu, hx3⟩
 
-/-- **All pairs with source on the level `v`, for almost every joint parameter.** The conclusion
-of `exists_pos_ae_transverseAtLevel` for all pairs of the finitely many critical points in the
-sublevel set at `v` with source of value `v`, for the family `Sum.elim h k` obtained by adding the
-slab family `k` below `v`. -/
+/-- *All pairs with source on the level {lean}`v`, for almost every joint parameter.* The conclusion
+of {name}`exists_pos_ae_transverseAtLevel` for all pairs of the finitely many critical points in the
+sublevel set at {lean}`v` with source of value {lean}`v`, for the family {lean}`Sum.elim h k`
+obtained by adding the slab family {lean}`k` below {lean}`v`. -/
 private theorem exists_pos_ae_forall_transverseAtLevel {r : ℕ∞}
     (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r) (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -590,9 +601,9 @@ private theorem exists_pos_ae_forall_transverseAtLevel {r : ℕ∞}
 
 /-! ### The induction over the critical values -/
 
-/-- There is one admissible `C^r` family, supported below the level `c` and away from a band
+/-- There is one admissible $`C^r` family, supported below the level {lean}`c` and away from a band
 around every critical value, such that for almost every small parameter all pairs with source
-below the level `c` are transverse. -/
+below the level {lean}`c` are transverse. -/
 private def AeBelow (f : E → ℝ) (r : ℕ∞) (c : ℝ) : Prop :=
   ∃ (ι : Type) (_ : Fintype ι) (h : ι → E → ℝ), (∀ i, IsAdmissiblePerturbation f (h i)) ∧
     (∀ i, ContDiff ℝ r (h i)) ∧ (∀ i, tsupport (h i) ⊆ f ⁻¹' Iio c) ∧
@@ -610,10 +621,11 @@ private theorem AeBelow.of_forall_le {r : ℕ∞} {c : ℝ}
   exact absurd hpc (not_lt.2 (hc p hp.fderiv_eq_zero))
 
 omit [FiniteDimensional ℝ E] [Fintype ι] [Fintype κ] in
-/-- **A band around every critical value avoided by the new family.** If the supports of `h`
-avoid the bands of half-width `ρ₀` around the critical values, and the slab family `k` below `v`
-is supported in `c₁ < f < c₂` with no critical value in `[c, v)`, then the supports of
-`Sum.elim h k` avoid the bands of half-width `min ρ₀ (min (c₁ - c) (v - c₂))`. -/
+/-- *A band around every critical value avoided by the new family.* If the supports of {lean}`h`
+avoid the bands of half-width {lean}`ρ₀` around the critical values, and the slab family {lean}`k`
+below {lean}`v` is supported in $`c_1 < f < c_2` with no critical value in $`[c, v)`, then the
+supports of {lean}`Sum.elim h k` avoid the bands of half-width
+{lean}`min ρ₀ (min (c₁ - c) (v - c₂))`. -/
 private theorem disjoint_tsupport_sumElim_band {c c₁ c₂ v ρ₀ : ℝ}
     (hband₀ : ∀ i a, fderiv ℝ f a = 0 →
       Disjoint (tsupport (h i)) (f ⁻¹' Ioo (f a - ρ₀) (f a + ρ₀)))
@@ -635,9 +647,10 @@ private theorem disjoint_tsupport_sumElim_band {c c₁ c₂ v ρ₀ : ℝ}
     · linarith [hv a ha hav]
     · linarith
 
-/-- **The induction step.** If no critical value lies in `[c, v)` and every critical value below
-`c'` is below `c` or equal to `v`, the statement below the level `c` gives the statement below the
-level `c'`: add to the family the slab family below `v`, and take the joint parameter. -/
+/-- *The induction step.* If no critical value lies in $`[c, v)` and every critical value below
+{lean}`c'` is below {lean}`c` or equal to {lean}`v`, the statement below the level {lean}`c` gives
+the statement below the level {lean}`c'`: add to the family the slab family below {lean}`v`, and
+take the joint parameter. -/
 private theorem AeBelow.step {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r)
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -769,14 +782,15 @@ private theorem aeBelow {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) 
     · exact AeBelow.of_forall_le fun a ha ↦ not_lt.1 fun hlt ↦
         hne ⟨f a, Finset.mem_filter.2 ⟨hmem a ha (hlt.le.trans hc'c), hlt⟩⟩
 
-/-- **Almost every small perturbation is Morse–Smale below a level.** Let `f` be a `C^r` function
-on a finite-dimensional real inner product space `E`, with `r ≥ dim E + 2`, whose gradient is
-globally Lipschitz and whose critical points are nondegenerate, and let `c` be a level whose
-sublevel set `{f ≤ c}` is compact; `f` may have infinitely many critical points. Then there are a
-finite family `h` of admissible `C^r` perturbations of `f`, supported below the level `c`, and
-`ε > 0` such that, for almost every parameter `s` with `‖s‖ < ε`, the function `f + ∑ sᵢ hᵢ` has
-the same critical points as `f`, all of them nondegenerate, and its unstable set of `p` and stable
-set of `q` are transverse for all critical points `p` and `q` with `f p < c`. -/
+/-- *Almost every small perturbation is Morse–Smale below a level.* Let {lean}`f` be a $`C^r`
+function on a finite-dimensional real inner product space {lean}`E`, with $`r \ge \dim E + 2`, whose
+gradient is globally Lipschitz and whose critical points are nondegenerate, and let {lean}`c` be a
+level whose sublevel set $`\{f \le c\}` is compact; {lean}`f` may have infinitely many critical
+points. Then there are a finite family $`h` of admissible $`C^r` perturbations of {lean}`f`,
+supported below the level {lean}`c`, and $`\varepsilon > 0` such that, for almost every parameter
+$`s` with $`\|s\| < \varepsilon`, the function $`f + \sum_i s_i h_i` has the same critical points as
+{lean}`f`, all of them nondegenerate, and its unstable set of $`p` and stable set of $`q` are
+transverse for all critical points $`p` and $`q` with $`f(p) < c`. -/
 theorem exists_ae_transverse_perturb_below {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r)
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -813,13 +827,13 @@ theorem exists_ae_transverse_perturb_below {r : ℕ∞} (hr : ((finrank ℝ E + 
     fun K' hf' p q y hp hq hpc hyu hys ↦ ?_⟩
   exact htr (hs.trans_le (min_le_left _ _)) hf' hp hq hpc ⟨hyu, hys⟩
 
-/-- **Almost every small perturbation is Morse–Smale.** Let `f` be a `C^r` function on a
-finite-dimensional real inner product space `E`, with `r ≥ dim E + 2`, whose gradient is globally
-Lipschitz, whose critical points are nondegenerate and finite in number, and whose sublevel sets
-are compact. Then there are a finite family `h` of admissible `C^r` perturbations of `f` and
-`ε > 0` such that, for almost every parameter `s` with `‖s‖ < ε`, the function `f + ∑ sᵢ hᵢ` has
-the same critical points as `f`, all of them nondegenerate, and satisfies the Morse–Smale
-condition. -/
+/-- *Almost every small perturbation is Morse–Smale.* Let {lean}`f` be a $`C^r` function on a
+finite-dimensional real inner product space {lean}`E`, with $`r \ge \dim E + 2`, whose gradient is
+globally Lipschitz, whose critical points are nondegenerate and finite in number, and whose sublevel
+sets are compact. Then there are a finite family $`h` of admissible $`C^r` perturbations of
+{lean}`f` and $`\varepsilon > 0` such that, for almost every parameter $`s` with
+$`\|s\| < \varepsilon`, the function $`f + \sum_i s_i h_i` has the same critical points as
+{lean}`f`, all of them nondegenerate, and satisfies the Morse–Smale condition. -/
 theorem exists_ae_isMorseSmale_perturb {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r)
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -841,10 +855,11 @@ theorem exists_ae_isMorseSmale_perturb {r : ℕ∞} (hr : ((finrank ℝ E + 2 : 
   refine ⟨hcrit, hiff, fun K' hf' ↦ .of_forall fun p q y hp hq hy ↦ htr hf' hp hq ?_ hy.1 hy.2⟩
   exact (hMub (mem_image_of_mem f ((hiff p).1 hp).fderiv_eq_zero)).trans_lt (lt_add_one M)
 
-/-- **Morse–Smale perturbations exist arbitrarily close to `f`.** In the setting of
-`exists_ae_isMorseSmale_perturb`, there is a finite family `h` of admissible `C^r` perturbations of
-`f` such that, for parameters `s` arbitrarily close to `0`, the function `f + ∑ sᵢ hᵢ` has the same
-critical points as `f`, all of them nondegenerate, and satisfies the Morse–Smale condition. -/
+/-- *Morse–Smale perturbations exist arbitrarily close to {lean}`f`.* In the setting of
+{name}`exists_ae_isMorseSmale_perturb`, there is a finite family $`h` of admissible $`C^r`
+perturbations of {lean}`f` such that, for parameters $`s` arbitrarily close to $`0`, the function
+$`f + \sum_i s_i h_i` has the same critical points as {lean}`f`, all of them nondegenerate, and
+satisfies the Morse–Smale condition. -/
 theorem exists_isMorseSmale_perturb {r : ℕ∞} (hr : ((finrank ℝ E + 2 : ℕ) : ℕ∞) ≤ r)
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)

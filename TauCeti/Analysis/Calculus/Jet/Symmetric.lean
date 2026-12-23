@@ -19,7 +19,7 @@ set_option doc.verso true
 The $`r`-jet at a point of a $`C^r` map $`s : E \to F` over $`\mathbb{R}` or $`\mathbb{C}` is the
 tuple $`(D^0 s(y), D^1 s(y), \ldots, D^r s(y))` of its iterated derivatives, and each $`D^i s(y)` is
 a symmetric multilinear map. The tuples all of whose components are symmetric form the closed
-subspace `TauCeti.symmetricJets 𝕜 E F r`, and every symmetric tuple is the jet of its Taylor
+subspace {name}`TauCeti.symmetricJets`, and every symmetric tuple is the jet of its Taylor
 polynomial. This subspace is the fibre of the bundle of $`r`-jets of a vector bundle.
 
 The coordinate change of jets {name}`TauCeti.linearJetCoordChange` is defined on all tuples, but its
@@ -29,9 +29,9 @@ symmetrization {forward}`TauCeti.symmetrizeJets`, which averages each component 
 permutations of its arguments ({forward}`TauCeti.toJets_symmetrizeJets_apply`). Composing with it
 gives the coordinate change of symmetric jets {forward}`TauCeti.symmetricJetCoordChange`, an
 operator on the symmetric jets which is defined for all coordinate maps. When the coordinate maps
-are smooth enough it is the restriction of `linearJetCoordChange`, and it then satisfies the
-identity and cocycle laws on the nose, so it can serve as the transition function of a vector
-bundle. It commutes with the truncation of symmetric jets to lower order.
+are smooth enough it is the restriction of {name}`TauCeti.linearJetCoordChange`, and it then
+satisfies the identity and cocycle laws on the nose, so it can serve as the transition function of a
+vector bundle. It commutes with the truncation of symmetric jets to lower order.
 
 For a possibly nonlinear, base-dependent change of fibre coordinates $`g : E' \times F \to G`, the
 higher-order chain rule {name}`TauCeti.jetCoordChange` followed by the symmetrization is the
@@ -65,9 +65,10 @@ the same way as the transition function of the bundle of jets of a fibre bundle.
   ({forward}`TauCeti.SymmetricJet.truncate_surjective`): this is the exact sequence
   $`0 \to \operatorname{Sym}^{r+1}(E, F) \to J^{r+1} \to J^r \to 0` of symmetric jets.
 * {forward}`TauCeti.SymmetricJet.symmetricJetCoordChange_ofTop`: coordinate changes preserve the
-  jets with only a top component and act on them tensorially, `A ↦ g x ∘ A ∘ (Dh(x) × ⋯ × Dh(x))`.
-  Its form for tuples is {name}`TauCeti.linearJetCoordChange_single_last`, proved through the
-  comparison {name}`TauCeti.linearJetCoordChange_eq_jetCoordChange` with the higher-order chain rule
+  jets with only a top component and act on them tensorially,
+  $`A \mapsto g(x) \circ A \circ (Dh(x) \times \cdots \times Dh(x))`. Its form for tuples is
+  {name}`TauCeti.linearJetCoordChange_single_last`, proved through the comparison
+  {name}`TauCeti.linearJetCoordChange_eq_jetCoordChange` with the higher-order chain rule
   {name}`TauCeti.jetCoordChange`, whose top-order terms are affine in the top component.
 * {forward}`TauCeti.SymmetricJet.oneEquiv`: a symmetric jet of order one is a value and a
   derivative, and its coordinate changes are the first-jet transformations
@@ -373,7 +374,7 @@ theorem symmetricJetCoordChange_id [CharZero 𝕜] (x : E) :
 {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise), and
 {lean}`h₂` and {lean}`g₂` are $`C^r` at {lean}`x`, then transforming a symmetric jet first by
 $`(h_1, g_1)` at {lean}`h₂ x` and then by $`(h_2, g_2)` at {lean}`x` is transforming it by the
-composite coordinate change `(h₁ ∘ h₂, z ↦ g₂ z ∘ g₁ (h₂ z))` at {lean}`x`. -/
+composite coordinate change $`(h_1 \circ h_2, z \mapsto g_2(z) \circ g_1(h_2(z)))` at {lean}`x`. -/
 theorem symmetricJetCoordChange_comp [CharZero 𝕜] {n : ℕ∞ω} {h₁ : E' → E}
     {g₁ : E' → F →L[𝕜] G} {h₂ : E'' → E'} {g₂ : E'' → G →L[𝕜] H} {x : E''}
     (hh₁ : ContDiffAt 𝕜 n h₁ (h₂ x)) (hg₁ : ContDiffAt 𝕜 n g₁ (h₂ x))
@@ -389,7 +390,7 @@ theorem symmetricJetCoordChange_comp [CharZero 𝕜] {n : ℕ∞ω} {h₁ : E' �
 {lean}`s` is $`C^n` at {lean}`h x` with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or
 $`\mathbb{C}`, analytic otherwise), the coordinate change of symmetric jets takes the {lean}`r`-jet
 of {lean}`s` at {lean}`h x` to the {lean}`r`-jet at {lean}`x` of the transformed map
-`z ↦ g z (s (h z))`. -/
+{lean}`fun z ↦ g z (s (h z))`. -/
 theorem toJets_symmetricJetCoordChange_iteratedFDeriv [CharZero 𝕜] {n : ℕ∞ω} {h : E' → E}
     {g : E' → F →L[𝕜] G} {x : E'} {s : E → F} (hs : ContDiffAt 𝕜 n s (h x))
     (hn : minSmoothness 𝕜 r ≤ n) (hh : ContDiffAt 𝕜 n h x) (hg : ContDiffAt 𝕜 n g x) :
@@ -449,7 +450,7 @@ theorem truncate_symmetrizeJets (hr : r' ≤ r) (A : (i : Fin (r + 1)) → E [×
   exact linearJetCoordChange_truncate hr contDiffAt_id contDiffAt_const A
 
 /-- *Truncation commutes with coordinate changes* of symmetric jets, where the coordinate maps
-are `C^r'`. -/
+are $`C^{r'}`. -/
 theorem truncate_symmetricJetCoordChange (hr : r' ≤ r) {h : E' → E} {g : E' → F →L[𝕜] G}
     {x : E'} (hh : ContDiffAt 𝕜 r' h x) (hg : ContDiffAt 𝕜 r' g x) (A : SymmetricJet 𝕜 E F r) :
     truncate 𝕜 E' G hr (symmetricJetCoordChange r h g x A) =
@@ -576,9 +577,10 @@ theorem ofTop_symmetrize [CharZero 𝕜] (A : E [×r]→L[𝕜] F) :
 
 /-- *Coordinate changes of top-order jets are tensorial.* If the coordinate maps {lean}`h` and
 {lean}`g` are $`C^r` at {lean}`x`, the coordinate change of symmetric {lean}`r`-jets takes
-{forward_lean}`ofTop A` to `ofTop (g x ∘ A ∘ (Dh(x) × ⋯ × Dh(x)))`: the jets with only a top
-component are preserved, and on them the coordinate change is the tensorial transformation by the
-derivatives at {lean}`x`. -/
+{forward_lean}`ofTop A` to
+$`\operatorname{ofTop}(g(x) \circ A \circ (Dh(x) \times \cdots \times Dh(x)))`: the jets with only a
+top component are preserved, and on them the coordinate change is the tensorial transformation by
+the derivatives at {lean}`x`. -/
 theorem symmetricJetCoordChange_ofTop [CharZero 𝕜] {h : E' → E} {g : E' → F →L[𝕜] G} {x : E'}
     (hh : ContDiffAt 𝕜 r h x) (hg : ContDiffAt 𝕜 r g x) (A : E [×r]→L[𝕜] F) :
     symmetricJetCoordChange r h g x (ofTop 𝕜 E F r A) =
@@ -750,9 +752,10 @@ theorem valueL_map (h : E' → E) (g : E' × F → G) (x : E') (A : SymmetricJet
     valueL 𝕜 E' G r (map h g x A) = g (x, valueL 𝕜 E F r A) := by
   rw [map_apply, valueL_symmetrizeJets, jetCoordChange_zero_apply, valueL_apply]
 
-/-- If {lean}`h` and {lean}`g` are $`C^n` at {lean}`x` and at `(x, value of A)`, with
-{lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise), the
-nonlinear coordinate change of a symmetric jet is the higher-order chain rule applied to its tuple.
+/-- If {lean}`h` and {lean}`g` are $`C^n` at {lean}`x` and at ({lean}`x`, the value of {lean}`A`),
+with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic otherwise),
+the nonlinear coordinate change of a symmetric jet is the higher-order chain rule applied to its
+tuple.
 -/
 theorem toJets_map [CharZero 𝕜] {h : E' → E} {g : E' × F → G} {x : E'} {n : ℕ∞ω}
     {A : SymmetricJet 𝕜 E F r} (hh : ContDiffAt 𝕜 n h x)
@@ -774,8 +777,8 @@ theorem map_id [CharZero 𝕜] (x : E) (A : SymmetricJet 𝕜 E F r) :
     map id (Prod.snd : E × F → F) x A = A := by
   rw [map_apply, jetCoordChange_id, symmetrizeJets_toJets]
 
-/-- *The cocycle law.* If {lean}`h` and {lean}`g` are $`C^n` at {lean}`k y` and at
-`(k y, value of A)`, with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`,
+/-- *The cocycle law.* If {lean}`h` and {lean}`g` are $`C^n` at {lean}`k y` and at ({lean}`k y`, the
+value of {lean}`A`), with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`,
 analytic otherwise), and {lean}`k` and {lean}`l` are $`C^r` at {lean}`y` and at the transformed
 value, then transforming a symmetric jet first by $`(h, g)` at {lean}`k y` and then by $`(k, l)` at
 {lean}`y` is transforming it by the composite coordinate change. -/
@@ -793,7 +796,7 @@ theorem map_comp [CharZero 𝕜] {n : ℕ∞ω} {h : E' → E} {k : E'' → E'} 
 /-- *Nonlinear coordinate changes of jets of maps.* If {lean}`h`, {lean}`g` and {lean}`s` are
 $`C^n`, with {lean}`minSmoothness 𝕜 r ≤ n` ($`C^r` over $`\mathbb{R}` or $`\mathbb{C}`, analytic
 otherwise), the nonlinear coordinate change takes the {lean}`r`-jet of {lean}`s` at {lean}`h x` to
-the {lean}`r`-jet at {lean}`x` of the transformed map `y ↦ g (y, s (h y))`. -/
+the {lean}`r`-jet at {lean}`x` of the transformed map {lean}`fun y ↦ g (y, s (h y))`. -/
 theorem toJets_map_mk_iteratedFDeriv [CharZero 𝕜] {n : ℕ∞ω} {h : E' → E} {g : E' × F → G}
     {x : E'} {s : E → F} (hs : ContDiffAt 𝕜 n s (h x)) (hn : minSmoothness 𝕜 r ≤ n)
     (hh : ContDiffAt 𝕜 n h x) (hg : ContDiffAt 𝕜 n g (x, s (h x))) :

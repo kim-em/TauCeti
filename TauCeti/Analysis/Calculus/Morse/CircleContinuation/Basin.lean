@@ -8,97 +8,103 @@ module
 public import TauCeti.Analysis.Calculus.Morse.CircleContinuation.Basic
 public import TauCeti.Analysis.Calculus.Morse.IntervalBase.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-preserving trajectories of the circle continuation, by basins
 
-The continuation of `δ cos (2 (θ - r))` on the circle along a path `t ↦ r t` counts trajectories of
-the parameter field `TauCeti.circleContinuationField` between its zeros at `t = 0` and `t = 1`.
-In the open slab `0 < t < 1` these trajectories are the graphs of the solutions of
-`Θ' = circleContinuationSlope δ r t (Θ t)` (`TauCeti.hasDerivAt_circleContinuationField`). This
-file classifies the ones that preserve the Morse index of the end functions, for `δ > 0` and a path
-that is constant near the two ends: `r = r₀` on `(0, a]` and `r = r₁` on `[b, 1)`, with
-`0 < a ≤ b < 1`. The zeros of the field at `t = 0` are the maxima `r₀ + j π` and the minima
-`r₀ + π / 2 + j π` of the source function, of index `2` and `1` for the field; at `t = 1` they are
-the maxima `r₁ + k π` and the minima `r₁ + π / 2 + k π` of the target function, of index `1` and
-`0`. The trajectories preserving the Morse index of the end functions run from a source minimum to a
-target minimum, or from a source maximum to a target maximum; along them the index for the field
+The continuation of $`\delta \cos (2 (\theta - r))` on the circle along a path $`t \mapsto r t`
+counts trajectories of the parameter field {name}`TauCeti.circleContinuationField` between its zeros
+at $`t = 0` and $`t = 1`. In the open slab $`0 < t < 1` these trajectories are the graphs of the
+solutions of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))`
+({name}`TauCeti.hasDerivAt_circleContinuationField`). This file classifies the ones that preserve
+the Morse index of the end functions, for $`\delta > 0` and a path that is constant near the two
+ends: $`r = r_0` on $`(0, a]` and $`r = r_1` on $`[b, 1)`, with $`0 < a \le b < 1`. The zeros of the
+field at $`t = 0` are the maxima $`r_0 + j \pi` and the minima $`r_0 + \pi / 2 + j \pi` of the
+source function, of index $`2` and $`1` for the field; at $`t = 1` they are the maxima
+$`r_1 + k \pi` and the minima $`r_1 + \pi / 2 + k \pi` of the target function, of index $`1` and
+$`0`. The trajectories preserving the Morse index of the end functions run from a source minimum to
+a target minimum, or from a source maximum to a target maximum; along them the index for the field
 drops by one.
 
-**The end windows.** While the path is constant, the time coordinate
-`U(t) = log t - (1 / 2) log (1 - t²)` of the base flow (`TauCeti.intervalBaseTimeCoordinate`)
-turns the equation into the negative gradient flow of `δ cos (2 (θ - r₀))` on the line of lifted
-angles, which is solved explicitly: near a zero `c` of the slope,
-`tan (Θ t - c) = tan (Θ s - c) e^{± 4 δ (U t - U s)}`. Since `U` tends to `-∞` at `0` and to `+∞`
-at `1`, this gives the four end behaviours.
+*The end windows.* While the path is constant, the time coordinate
+$`U(t) = \log t - (1 / 2) \log (1 - t^2)` of the base flow
+({name}`TauCeti.intervalBaseTimeCoordinate`) turns the equation into the negative gradient flow of
+$`\delta \cos (2 (\theta - r_0))` on the line of lifted angles, which is solved explicitly: near a
+zero $`c` of the slope, $`\tan(\Theta(t) - c) = \tan(\Theta(s) - c) e^{\pm 4 \delta (U(t) - U(s))}`.
+Since $`U` tends to $`-\infty` at $`0` and to $`+\infty` at $`1`, this gives the four end
+behaviours.
 
-* The only solution tending at `0` to a source minimum is constant on `(0, a]`
-  (`TauCeti.eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`), and the only
-  one tending at `1` to a target maximum is constant on `[b, 1)`
-  (`TauCeti.eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`).
-* A solution within `π / 2` of a target minimum at time `b` tends to it at `1`
-  (`TauCeti.tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`), and one within
-  `π / 2` of a source maximum at time `a` tends to it at `0`
-  (`TauCeti.tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`).
+* The only solution tending at $`0` to a source minimum is constant on $`(0, a]`
+  ({forward}`TauCeti.eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`), and
+  the only one tending at $`1` to a target maximum is constant on $`[b, 1)`
+  ({forward}`TauCeti.eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`).
+* A solution within $`\pi / 2` of a target minimum at time $`b` tends to it at $`1`
+  ({forward}`TauCeti.tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`), and one
+  within $`\pi / 2` of a source maximum at time $`a` tends to it at $`0`
+  ({forward}`TauCeti.tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`).
 
 These four statements only use the equation on the end interval, with one-sided derivatives at its
 inner endpoint.
 
-**Classification.** Solutions on windows `[a, b] ⊆ (0, 1)` are unique
-(`TauCeti.eqOn_of_hasDerivWithinAt_circleContinuationSlope`), and exist through every point when
-the path is continuous on the window
-(`TauCeti.exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope`); the explicit
-solutions on the ends extend them to solutions on all of `(0, 1)`
-(`TauCeti.exists_hasDerivAt_circleContinuationSlope`). Across the window
-`[a, b]` the angle moves by at most
-`D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt`
-(`TauCeti.abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope`). So if
-`|r₀ + j π - (r₁ + k π)| + D < π / 2`, the trajectory leaving the source minimum `r₀ + π / 2 + j π`
-ends at the target minimum `r₁ + π / 2 + k π`
-(`TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`), and the
-trajectory arriving at the target maximum `r₁ + k π` starts at the source maximum `r₀ + j π`
-(`TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`). Each of
-these trajectories is unique, and exists when the path is continuous on `[a, b]`. So there is
-exactly one trajectory from that source minimum to that target minimum and none from it to any other
-target minimum, and exactly one trajectory to that target maximum from that source maximum and none
-to it from any other source maximum. A source minimum is joined to no target maximum more than `D`
-away from it
-(`TauCeti.not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`),
-since the trajectory would be constant on both ends: both are zeros of index `1` for the field, and
+*Classification.* Solutions on windows $`[a, b] \subseteq (0, 1)` are unique
+({name}`TauCeti.eqOn_of_hasDerivWithinAt_circleContinuationSlope`), and exist through every point
+when the path is continuous on the window
+({name}`TauCeti.exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope`); the explicit
+solutions on the ends extend them to solutions on all of $`(0, 1)`
+({forward}`TauCeti.exists_hasDerivAt_circleContinuationSlope`). Across the window $`[a, b]` the
+angle moves by at most $`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt`
+({name}`TauCeti.abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope`). So if
+$`|r_0 + j \pi - (r_1 + k \pi)| + D < \pi / 2`, the trajectory leaving the source minimum
+$`r_0 + \pi / 2 + j \pi` ends at the target minimum $`r_1 + \pi / 2 + k \pi`
+({forward}`TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`),
+and the trajectory arriving at the target maximum $`r_1 + k \pi` starts at the source maximum
+$`r_0 + j \pi`
+({forward}`TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`).
+Each of these trajectories is unique, and exists when the path is continuous on $`[a, b]`. So there
+is exactly one trajectory from that source minimum to that target minimum and none from it to any
+other target minimum, and exactly one trajectory to that target maximum from that source maximum and
+none to it from any other source maximum. A source minimum is joined to no target maximum more than
+$`D` away from it
+({forward}`TauCeti.not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`),
+since the trajectory would be constant on both ends: both are zeros of index $`1` for the field, and
 such a connection is the failure of transversality exhibited by
-`TauCeti.exists_circleContinuationField_connection` for large `δ`. Under the condition above on
-`j` and `k`, every target maximum is more than `D` away from the source minimum
-`r₀ + π / 2 + j π`, so that minimum is joined to no target maximum at all.
+{name}`TauCeti.exists_circleContinuationField_connection` for large $`\delta`. Under the condition
+above on $`j` and $`k`, every target maximum is more than $`D` away from the source minimum
+$`r_0 + \pi / 2 + j \pi`, so that minimum is joined to no target maximum at all.
 
-For the circle continuation counterexamples, take `a = 1/6` and `b = 5/6`, and `δ` small enough
-that `D < π / 12`. For the half-turn `r₁ = r₀ + π`, the trajectory from `r₀ + π / 2 + j π` ends at
-`r₁ + π / 2 + (j - 1) π`, the same point of the circle: in fixed spatial bases the unsigned
-trajectory counts between the minima form the identity matrix, while tracking the critical points
-along the path exchanges the two minima, and likewise the two maxima. For a rotation by `π / 3` it
-ends at `r₁ + π / 2 + j π`, the tracked minimum, while for the rotation by `2 π / 3` concatenating
-two of them it ends at `r₁ + π / 2 + (j - 1) π`: for each rotation by `π / 3` the unsigned counts
-match the tracked labels identically, but for their concatenation they exchange them. Orientations,
-signs and the continuation chain map itself are not treated here.
+For the circle continuation counterexamples, take $`a = 1/6` and $`b = 5/6`, and $`\delta` small
+enough that $`D < \pi / 12`. For the half-turn $`r_1 = r_0 + \pi`, the trajectory from
+$`r_0 + \pi / 2 + j \pi` ends at $`r_1 + \pi / 2 + (j - 1) \pi`, the same point of the circle: in
+fixed spatial bases the unsigned trajectory counts between the minima form the identity matrix,
+while tracking the critical points along the path exchanges the two minima, and likewise the two
+maxima. For a rotation by $`\pi / 3` it ends at $`r_1 + \pi / 2 + j \pi`, the tracked minimum, while
+for the rotation by $`2 \pi / 3` concatenating two of them it ends at
+$`r_1 + \pi / 2 + (j - 1) \pi`: for each rotation by $`\pi / 3` the unsigned counts match the
+tracked labels identically, but for their concatenation they exchange them. Orientations, signs and
+the continuation chain map itself are not treated here.
 
 ## Main results
 
-* `TauCeti.eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`,
-  `TauCeti.eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`,
-  `TauCeti.tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`,
-  `TauCeti.tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`: the ends of the
-  trajectories.
-* `TauCeti.exists_hasDerivAt_circleContinuationSlope`: a trajectory through every point of the
-  window.
-* `TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`,
-  `TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`: the
-  classification by basins.
-* `TauCeti.not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`: no
-  source minimum is joined to a target maximum farther than the drift bound.
-* `TauCeti.eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`,
-  `TauCeti.eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`,
-  `TauCeti.exists_hasDerivAt_circleContinuationSlope_tendsto_add_pi_div_two`,
-  `TauCeti.exists_hasDerivAt_circleContinuationSlope_tendsto_add_int_mul_pi`: uniqueness and
-  existence of the index-preserving trajectories.
+* {forward}`TauCeti.eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`,
+  {forward}`TauCeti.eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`,
+  {forward}`TauCeti.tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope`,
+  {forward}`TauCeti.tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope`: the ends of
+  the trajectories.
+* {forward}`TauCeti.exists_hasDerivAt_circleContinuationSlope`: a trajectory through every point of
+  the window.
+* {forward}`TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`,
+  {forward}`TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`:
+  the classification by basins.
+* {forward}`TauCeti.not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`:
+  no source minimum is joined to a target maximum farther than the drift bound.
+* {forward}`TauCeti.eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`,
+  {forward}`TauCeti.eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`,
+  {forward}`TauCeti.exists_hasDerivAt_circleContinuationSlope_tendsto_add_pi_div_two`,
+  {forward}`TauCeti.exists_hasDerivAt_circleContinuationSlope_tendsto_add_int_mul_pi`: uniqueness
+  and existence of the index-preserving trajectories.
 
 ## References
 
@@ -114,9 +120,10 @@ namespace TauCeti
 
 /-! ### Explicit trajectories while the path is constant -/
 
-/-- The trajectory `c + arctan (tan (θ - c) e^{4 κ (U t - U s)})`, where `U` is the time coordinate
-of the base flow. It solves `Θ' = 2 κ sin (2 (Θ - c)) / (t (1 - t²))` on `(0, 1)` and passes
-through `θ` at time `s` when `|θ - c| < π / 2`. -/
+/-- The trajectory $`c + \arctan(\tan(\theta - c) e^{4 \kappa (U(t) - U(s))})`, where $`U` is the
+time coordinate of the base flow. It solves
+$`\Theta' = 2 \kappa \sin (2 (\Theta - c)) / (t (1 - t^2))` on $`(0, 1)` and passes through
+{lean}`θ` at time {lean}`s` when $`|\theta - c| < \pi / 2`. -/
 private noncomputable def endTrajectory (κ c s θ t : ℝ) : ℝ :=
   c + arctan (tan (θ - c) *
     exp (4 * κ * (intervalBaseTimeCoordinate t - intervalBaseTimeCoordinate s)))
@@ -146,8 +153,9 @@ private theorem hasDerivAt_endTrajectory (κ c s θ : ℝ) {t : ℝ} (ht : t ∈
     field_simp [hm.ne']
     ring
 
-/-- Near a critical point `c` of `δ cos (2 (θ - r₀))`, a zero of `sin (2 (c - r₀))`, the slope is
-`2 κ sin (2 (θ - c)) / (t (1 - t²))` with `κ = δ cos (2 (c - r₀)) = ± δ`. -/
+/-- Near a critical point {lean}`c` of $`\delta \cos (2 (\theta - r_0))`, a zero of
+$`\sin (2 (c - r_0))`, the slope is $`2 \kappa \sin (2 (\theta - c)) / (t (1 - t^2))` with
+$`\kappa = \delta \cos (2 (c - r_0)) = \pm \delta`. -/
 private theorem circleContinuationSlope_eq_of_sin_eq_zero {δ r₀ c t θ : ℝ} {r : ℝ → ℝ}
     (hr : r t = r₀) (hc : sin (2 * (c - r₀)) = 0) :
     circleContinuationSlope δ r t θ =
@@ -156,27 +164,28 @@ private theorem circleContinuationSlope_eq_of_sin_eq_zero {δ r₀ c t θ : ℝ}
     sin_add, hc, mul_zero, add_zero]
   ring
 
-/-- The points `r + n π / 2` are the critical points of `cos (2 (θ - r))`. -/
+/-- The points $`r + n \pi / 2` are the critical points of $`\cos (2 (\theta - r))`. -/
 private theorem sin_two_mul_add_pi_div_two_mul_int_sub (r : ℝ) (n : ℤ) :
     sin (2 * (r + π / 2 * n - r)) = 0 := by
   rw [show 2 * (r + π / 2 * n - r) = n * π by ring]
   exact sin_int_mul_pi n
 
-/-- The maxima `r + j π` of `cos (2 (θ - r))` are critical points. -/
+/-- The maxima $`r + j \pi` of $`\cos (2 (\theta - r))` are critical points. -/
 private theorem sin_two_mul_add_int_mul_pi_sub (r : ℝ) (j : ℤ) : sin (2 * (r + j * π - r)) = 0 := by
   convert sin_two_mul_add_pi_div_two_mul_int_sub r (2 * j) using 2
   push_cast
   ring
 
-/-- The minima `r + π / 2 + j π` of `cos (2 (θ - r))` are critical points. -/
+/-- The minima $`r + \pi / 2 + j \pi` of $`\cos (2 (\theta - r))` are critical points. -/
 private theorem sin_two_mul_add_pi_div_two_add_int_mul_pi_sub (r : ℝ) (j : ℤ) :
     sin (2 * (r + π / 2 + j * π - r)) = 0 := by
   convert sin_two_mul_add_pi_div_two_mul_int_sub r (2 * j + 1) using 2
   push_cast
   ring
 
-/-- On an interval `[s, u] ⊆ (0, 1)` where the path is constant, `r = r₀`, a solution taking the
-value of a critical point `c` of `δ cos (2 (θ - r₀))` at one parameter is constantly `c`. -/
+/-- On an interval $`[s, u] \subseteq (0, 1)` where the path is constant, $`r = r_0`, a solution
+taking the value of a critical point {lean}`c` of $`\delta \cos (2 (\theta - r_0))` at one parameter
+is constantly {lean}`c`. -/
 private theorem eqOn_const_of_hasDerivWithinAt_circleContinuationSlope {δ r₀ c s u t₁ : ℝ}
     {r Θ : ℝ → ℝ} (hs : 0 < s) (hu : u < 1) (ht₁ : t₁ ∈ Icc s u) (hr : ∀ t ∈ Icc s u, r t = r₀)
     (hc : sin (2 * (c - r₀)) = 0)
@@ -187,8 +196,8 @@ private theorem eqOn_const_of_hasDerivWithinAt_circleContinuationSlope {δ r₀ 
       (hasDerivAt_const_circleContinuationSlope (by rw [hr t ht]; exact hc)).hasDerivWithinAt)
     ht₁ hΘc
 
-/-- Near a maximum `c = r₀ + j π` of `δ cos (2 (θ - r₀))` the slope is
-`2 δ sin (2 (θ - c)) / (t (1 - t²))`. -/
+/-- Near a maximum $`c = r_0 + j \pi` of $`\delta \cos (2 (\theta - r_0))` the slope is
+$`2 \delta \sin (2 (\theta - c)) / (t (1 - t^2))`. -/
 private theorem circleContinuationSlope_eq_of_add_int_mul_pi {δ r₀ t θ : ℝ} {r : ℝ → ℝ}
     (hr : r t = r₀) (j : ℤ) :
     circleContinuationSlope δ r t θ =
@@ -197,8 +206,8 @@ private theorem circleContinuationSlope_eq_of_add_int_mul_pi {δ r₀ t θ : ℝ
   rw [circleContinuationSlope_eq_of_sin_eq_zero hr (sin_two_mul_add_int_mul_pi_sub r₀ j), h,
     cos_int_mul_two_pi, mul_one]
 
-/-- Near a minimum `c = r₀ + π / 2 + j π` of `δ cos (2 (θ - r₀))` the slope is
-`2 (-δ) sin (2 (θ - c)) / (t (1 - t²))`. -/
+/-- Near a minimum $`c = r_0 + \pi / 2 + j \pi` of $`\delta \cos (2 (\theta - r_0))` the slope is
+$`2 (-\delta) \sin (2 (\theta - c)) / (t (1 - t^2))`. -/
 private theorem circleContinuationSlope_eq_of_add_pi_div_two_add_int_mul_pi {δ r₀ t θ : ℝ}
     {r : ℝ → ℝ} (hr : r t = r₀) (j : ℤ) :
     circleContinuationSlope δ r t θ =
@@ -208,9 +217,10 @@ private theorem circleContinuationSlope_eq_of_add_pi_div_two_add_int_mul_pi {δ 
     (sin_two_mul_add_pi_div_two_add_int_mul_pi_sub r₀ j), h, cos_add_pi, cos_int_mul_two_pi,
     mul_neg_one]
 
-/-- Through every angle `v` at every parameter `s` passes an explicit solution on `(0, 1)` of the
-equation for a path which is `r₀` wherever the solution is used: the explicit trajectory around the
-critical point of `δ cos (2 (θ - r₀))` nearest to `v`, which is within `π / 4` of `v`. -/
+/-- Through every angle {lean}`v` at every parameter {lean}`s` passes an explicit solution on
+$`(0, 1)` of the equation for a path which is {lean}`r₀` wherever the solution is used: the explicit
+trajectory around the critical point of $`\delta \cos (2 (\theta - r_0))` nearest to {lean}`v`,
+which is within $`\pi / 4` of {lean}`v`. -/
 private theorem exists_endTrajectory {δ r₀ : ℝ} {r : ℝ → ℝ} (v s : ℝ) :
     ∃ E : ℝ → ℝ, E s = v ∧
       ∀ t ∈ Ioo 0 1, r t = r₀ → HasDerivAt E (circleContinuationSlope δ r t (E t)) t := by
@@ -227,7 +237,8 @@ private theorem exists_endTrajectory {δ r₀ : ℝ} {r : ℝ → ℝ} (v s : �
   rw [circleContinuationSlope_eq_of_sin_eq_zero hrt hc]
   exact hasDerivAt_endTrajectory _ _ _ _ ht
 
-/-- The explicit trajectory tends to `c` along a filter on which `4 κ (U t - U s) → -∞`. -/
+/-- The explicit trajectory tends to {lean}`c` along a filter on which
+$`4 \kappa (U(t) - U(s)) \to -\infty`. -/
 private theorem tendsto_endTrajectory {l : Filter ℝ} {κ c s θ : ℝ}
     (h : Tendsto (fun t ↦ 4 * κ * (intervalBaseTimeCoordinate t - intervalBaseTimeCoordinate s))
       l atBot) :
@@ -239,8 +250,8 @@ private theorem tendsto_endTrajectory {l : Filter ℝ} {κ c s θ : ℝ}
   rw [arctan_zero, add_zero] at h₁
   exact h₁
 
-/-- Off its centre, the explicit trajectory stays at distance at least `π / 4` from `c` along a
-filter on which `4 κ (U t - U s) → +∞`. -/
+/-- Off its centre, the explicit trajectory stays at distance at least $`\pi / 4` from {lean}`c`
+along a filter on which $`4 \kappa (U(t) - U(s)) \to +\infty`. -/
 private theorem eventually_pi_div_four_le_abs_endTrajectory_sub {l : Filter ℝ} {κ c s θ : ℝ}
     (hθ : θ ≠ c) (hθc : |θ - c| < π / 2)
     (h : Tendsto (fun t ↦ 4 * κ * (intervalBaseTimeCoordinate t - intervalBaseTimeCoordinate s))
@@ -268,8 +279,8 @@ private theorem eventually_pi_div_four_le_abs_endTrajectory_sub {l : Filter ℝ}
     rw [abs_of_neg (arctan_lt_zero.2 hx), ← arctan_neg]
     exact arctan_mono h1
 
-/-- While the slope is `2 κ sin (2 (θ - c)) / (t (1 - t²))`, a solution which is within `π / 2`
-of `c` at some time `s` is the explicit trajectory through `Θ s`. -/
+/-- While the slope is $`2 \kappa \sin (2 (\theta - c)) / (t (1 - t^2))`, a solution which is within
+$`\pi / 2` of {lean}`c` at some time {lean}`s` is the explicit trajectory through {lean}`Θ s`. -/
 private theorem eqOn_endTrajectory {δ κ c t₁ t₂ s : ℝ} {r Θ : ℝ → ℝ} (ht₁ : 0 < t₁) (ht₂ : t₂ < 1)
     (hslope : ∀ t ∈ Icc t₁ t₂, ∀ θ,
       circleContinuationSlope δ r t θ = 2 * κ * sin (2 * (θ - c)) / (t * (1 - t ^ 2)))
@@ -284,7 +295,7 @@ private theorem eqOn_endTrajectory {δ κ c t₁ t₂ s : ℝ} {r Θ : ℝ → �
         ⟨ht₁.trans_le ht.1, ht.2.trans_lt ht₂⟩).hasDerivWithinAt)
     hs (endTrajectory_self hΘs).symm
 
-/-- `U t - U s` tends to `-∞` at `0`. -/
+/-- $`U(t) - U(s)` tends to $`-\infty` at $`0`. -/
 private theorem tendsto_intervalBaseTimeCoordinate_sub_nhdsGT_zero (s : ℝ) :
     Tendsto (fun t ↦ intervalBaseTimeCoordinate t - intervalBaseTimeCoordinate s) (𝓝[>] 0)
       atBot := by
@@ -292,7 +303,7 @@ private theorem tendsto_intervalBaseTimeCoordinate_sub_nhdsGT_zero (s : ℝ) :
     tendsto_intervalBaseTimeCoordinate_nhdsGT_zero.atBot_add
       (tendsto_const_nhds (x := -intervalBaseTimeCoordinate s))
 
-/-- `U t - U s` tends to `+∞` at `1`. -/
+/-- $`U(t) - U(s)` tends to $`+\infty` at $`1`. -/
 private theorem tendsto_intervalBaseTimeCoordinate_sub_nhdsLT_one (s : ℝ) :
     Tendsto (fun t ↦ intervalBaseTimeCoordinate t - intervalBaseTimeCoordinate s) (𝓝[<] 1)
       atTop := by
@@ -300,10 +311,11 @@ private theorem tendsto_intervalBaseTimeCoordinate_sub_nhdsLT_one (s : ℝ) :
     tendsto_intervalBaseTimeCoordinate_nhdsLT_one.atTop_add
       (tendsto_const_nhds (x := -intervalBaseTimeCoordinate s))
 
-/-- While the slope is `2 κ sin (2 (θ - c)) / (t (1 - t²))` on an interval `S ⊆ (0, 1)` belonging
-to a filter `l`, and either `κ = 0` or `4 κ (U t - U s) → +∞` along `l`, the only solution on `S`
-tending to `c` along `l` is that constant: for `κ = 0` every solution is constant, and otherwise `c`
-repels every other solution of the explicit flow. -/
+/-- While the slope is $`2 \kappa \sin (2 (\theta - c)) / (t (1 - t^2))` on an interval
+$`S \subseteq (0, 1)` belonging to a filter {lean}`l`, and either $`\kappa = 0` or
+$`4 \kappa (U(t) - U(s)) \to +\infty` along {lean}`l`, the only solution on {lean}`S` tending to
+{lean}`c` along {lean}`l` is that constant: for $`\kappa = 0` every solution is constant, and
+otherwise {lean}`c` repels every other solution of the explicit flow. -/
 private theorem eq_of_tendsto_of_circleContinuationSlope_eq {l : Filter ℝ} [l.NeBot] {S : Set ℝ}
     {δ κ c : ℝ} {r Θ : ℝ → ℝ} (hS : S ⊆ Ioo 0 1) (hSc : S.OrdConnected) (hSl : S ∈ l)
     (hslope : ∀ t ∈ S, ∀ θ,
@@ -340,11 +352,11 @@ private theorem eq_of_tendsto_of_circleContinuationSlope_eq {l : Filter ℝ} [l.
 
 /-! ### The ends of the trajectories -/
 
-/-- **Leaving a source minimum.** While the path is constant, `r = r₀` on `(0, a]`, the only
-solution of `Θ' = circleContinuationSlope δ r t (Θ t)` that tends at `t = 0` to the minimum
-`r₀ + π / 2 + j π` of `δ cos (2 (θ - r₀))` is that constant. For `δ > 0` the minima of the source
-function repel the solutions of the explicit flow as `t` decreases to `0`; for `δ = 0` every
-solution is constant. -/
+/-- *Leaving a source minimum.* While the path is constant, $`r = r_0` on $`(0, a]`, the only
+solution of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` that tends
+at $`t = 0` to the minimum $`r_0 + \pi / 2 + j \pi` of $`\delta \cos (2 (\theta - r_0))` is that
+constant. For $`\delta > 0` the minima of the source function repel the solutions of the explicit
+flow as {lean}`t` decreases to $`0`; for $`\delta = 0` every solution is constant. -/
 theorem eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope {δ r₀ a : ℝ}
     {r Θ : ℝ → ℝ} (hδ : 0 ≤ δ) (ha : a < 1) (hr : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hΘ : ∀ t ∈ Ioc 0 a,
@@ -360,11 +372,11 @@ theorem eq_of_tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope {�
       (tendsto_intervalBaseTimeCoordinate_sub_nhdsGT_zero s).const_mul_atBot_of_neg (by linarith))
     hΘ hlim
 
-/-- **Arriving at a target maximum.** While the path is constant, `r = r₁` on `[b, 1)`, the only
-solution of `Θ' = circleContinuationSlope δ r t (Θ t)` that tends at `t = 1` to the maximum
-`r₁ + k π` of `δ cos (2 (θ - r₁))` is that constant. For `δ > 0` the maxima of the target function
-repel the solutions of the explicit flow as `t` increases to `1`; for `δ = 0` every solution is
-constant. -/
+/-- *Arriving at a target maximum.* While the path is constant, $`r = r_1` on $`[b, 1)`, the only
+solution of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` that tends
+at $`t = 1` to the maximum $`r_1 + k \pi` of $`\delta \cos (2 (\theta - r_1))` is that constant. For
+$`\delta > 0` the maxima of the target function repel the solutions of the explicit flow as
+{lean}`t` increases to $`1`; for $`\delta = 0` every solution is constant. -/
 theorem eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope {δ r₁ b : ℝ}
     {r Θ : ℝ → ℝ} (hδ : 0 ≤ δ) (hb : 0 < b) (hr : ∀ t ∈ Ico b 1, r t = r₁)
     (hΘ : ∀ t ∈ Ico b 1,
@@ -380,9 +392,10 @@ theorem eq_of_tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope {δ
       (tendsto_intervalBaseTimeCoordinate_sub_nhdsLT_one s).const_mul_atTop (by linarith))
     hΘ hlim
 
-/-- **Into the basin of a target minimum.** While the path is constant, `r = r₁` on `[b, 1)`, a
-solution of `Θ' = circleContinuationSlope δ r t (Θ t)` which at time `b` lies within `π / 2` of
-the minimum `r₁ + π / 2 + k π` of `δ cos (2 (θ - r₁))` tends to it at `t = 1`. -/
+/-- *Into the basin of a target minimum.* While the path is constant, $`r = r_1` on $`[b, 1)`, a
+solution of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` which at
+time {lean}`b` lies within $`\pi / 2` of the minimum $`r_1 + \pi / 2 + k \pi` of
+$`\delta \cos (2 (\theta - r_1))` tends to it at $`t = 1`. -/
 theorem tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope {δ r₁ b : ℝ} {r Θ : ℝ → ℝ}
     (hδ : 0 < δ) (hb : 0 < b) (hb1 : b < 1) (hr : ∀ t ∈ Ico b 1, r t = r₁)
     (hΘ : ∀ t ∈ Ico b 1,
@@ -400,9 +413,10 @@ theorem tendsto_nhdsLT_one_of_hasDerivWithinAt_circleContinuationSlope {δ r₁ 
   exact (tendsto_intervalBaseTimeCoordinate_sub_nhdsLT_one b).const_mul_atTop_of_neg
     (by linarith)
 
-/-- **Out of the basin of a source maximum.** While the path is constant, `r = r₀` on `(0, a]`, a
-solution of `Θ' = circleContinuationSlope δ r t (Θ t)` which at time `a` lies within `π / 2` of
-the maximum `r₀ + j π` of `δ cos (2 (θ - r₀))` tends to it at `t = 0`. -/
+/-- *Out of the basin of a source maximum.* While the path is constant, $`r = r_0` on $`(0, a]`, a
+solution of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` which at
+time {lean}`a` lies within $`\pi / 2` of the maximum $`r_0 + j \pi` of
+$`\delta \cos (2 (\theta - r_0))` tends to it at $`t = 0`. -/
 theorem tendsto_nhdsGT_zero_of_hasDerivWithinAt_circleContinuationSlope {δ r₀ a : ℝ} {r Θ : ℝ → ℝ}
     (hδ : 0 < δ) (ha : 0 < a) (ha1 : a < 1) (hr : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hΘ : ∀ t ∈ Ioc 0 a,
@@ -425,9 +439,9 @@ section Classification
 
 variable {δ r₀ r₁ a b : ℝ} {r Θ Θ₁ Θ₂ : ℝ → ℝ}
 
-/-- A solution on `[a, b]` within `π / 2 - D` of `y` at time `a`, where
-`D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bounds the drift across the window, is within `π / 2` of `y` at
-time `b`. -/
+/-- A solution on $`[a, b]` within $`\pi / 2 - D` of {lean}`y` at time {lean}`a`, where
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bounds the drift across the window, is within
+$`\pi / 2` of {lean}`y` at time {lean}`b`. -/
 private theorem abs_sub_lt_pi_div_two_right (hδ : 0 < δ) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
     (hΘ : ∀ t ∈ Icc a b, HasDerivWithinAt Θ (circleContinuationSlope δ r t (Θ t)) (Icc a b) t)
     {y : ℝ} (hy : |Θ a - y| + 2 * δ * ∫ t in a..b, (t * (1 - t ^ 2))⁻¹ < π / 2) :
@@ -436,9 +450,9 @@ private theorem abs_sub_lt_pi_div_two_right (hδ : 0 < δ) (ha : 0 < a) (hab : a
   rw [abs_of_pos hδ] at hdrift
   exact (abs_sub_le _ (Θ a) _).trans_lt (by linarith)
 
-/-- A solution on `[a, b]` within `π / 2 - D` of `y` at time `b`, where
-`D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bounds the drift across the window, is within `π / 2` of `y` at
-time `a`. -/
+/-- A solution on $`[a, b]` within $`\pi / 2 - D` of {lean}`y` at time {lean}`b`, where
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bounds the drift across the window, is within
+$`\pi / 2` of {lean}`y` at time {lean}`a`. -/
 private theorem abs_sub_lt_pi_div_two_left (hδ : 0 < δ) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
     (hΘ : ∀ t ∈ Icc a b, HasDerivWithinAt Θ (circleContinuationSlope δ r t (Θ t)) (Icc a b) t)
     {y : ℝ} (hy : |Θ b - y| + 2 * δ * ∫ t in a..b, (t * (1 - t ^ 2))⁻¹ < π / 2) :
@@ -447,11 +461,11 @@ private theorem abs_sub_lt_pi_div_two_left (hδ : 0 < δ) (ha : 0 < a) (hab : a 
   rw [abs_of_pos hδ, abs_sub_comm] at hdrift
   exact (abs_sub_le _ (Θ b) _).trans_lt (by linarith)
 
-/-- **The trajectory leaving a source minimum ends at a target minimum.** Let the path `r` be
-constant, `r₀` on `(0, a]` and `r₁` on `[b, 1)`, and let `D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bound the
-drift of the angle across the window `[a, b]`. If the target minimum `r₁ + π / 2 + k π` is within
-`π / 2 - D` of the source minimum `r₀ + π / 2 + j π`, then the trajectory leaving that source
-minimum ends at it. -/
+/-- *The trajectory leaving a source minimum ends at a target minimum.* Let the path {lean}`r` be
+constant, {lean}`r₀` on $`(0, a]` and {lean}`r₁` on $`[b, 1)`, and let
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bound the drift of the angle across the window
+$`[a, b]`. If the target minimum $`r_1 + \pi / 2 + k \pi` is within $`\pi / 2 - D` of the source
+minimum $`r_0 + \pi / 2 + j \pi`, then the trajectory leaving that source minimum ends at it. -/
 theorem tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope
     (hδ : 0 < δ) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hr₁ : ∀ t ∈ Ico b 1, r t = r₁)
@@ -469,11 +483,11 @@ theorem tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuati
     (fun t ht ↦ (hΘ t ⟨ha.trans_le ht.1, ht.2.trans_lt hb⟩).hasDerivWithinAt) ?_
   rwa [hΘa, show r₀ + π / 2 + j * π - (r₁ + π / 2 + k * π) = r₀ + j * π - (r₁ + k * π) by ring]
 
-/-- **The trajectory arriving at a target maximum starts at a source maximum.** Let the path `r`
-be constant, `r₀` on `(0, a]` and `r₁` on `[b, 1)`, and let `D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt`
-bound the drift of the angle across the window `[a, b]`. If the source maximum `r₀ + j π` is within
-`π / 2 - D` of the target maximum `r₁ + k π`, then the trajectory arriving at that target maximum
-starts at it. -/
+/-- *The trajectory arriving at a target maximum starts at a source maximum.* Let the path {lean}`r`
+be constant, {lean}`r₀` on $`(0, a]` and {lean}`r₁` on $`[b, 1)`, and let
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bound the drift of the angle across the window
+$`[a, b]`. If the source maximum $`r_0 + j \pi` is within $`\pi / 2 - D` of the target maximum
+$`r_1 + k \pi`, then the trajectory arriving at that target maximum starts at it. -/
 theorem tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope
     (hδ : 0 < δ) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hr₁ : ∀ t ∈ Ico b 1, r t = r₁)
@@ -490,13 +504,14 @@ theorem tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuati
   exact abs_sub_lt_pi_div_two_left hδ ha hab hb
     (fun t ht ↦ (hΘ t ⟨ha.trans_le ht.1, ht.2.trans_lt hb⟩).hasDerivWithinAt) (by rwa [hΘb])
 
-/-- **No connection from a source minimum to a target maximum.** Let the path `r` be constant,
-`r₀` on `(0, a]` and `r₁` on `[b, 1)`, and let `D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bound the drift of
-the angle across the window `[a, b]`. A trajectory leaving the source minimum `r₀ + π / 2 + j π`
-is constant on `(0, a]`, and one arriving at the target maximum `r₁ + k π` is constant on
-`[b, 1)`, so no trajectory joins them when they are more than `D` apart. Both are zeros of index
-`1` for the parameter field, and such a connection would be the failure of transversality
-exhibited by `TauCeti.exists_circleContinuationField_connection` for large `δ`. -/
+/-- *No connection from a source minimum to a target maximum.* Let the path {lean}`r` be constant,
+{lean}`r₀` on $`(0, a]` and {lean}`r₁` on $`[b, 1)`, and let
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bound the drift of the angle across the window
+$`[a, b]`. A trajectory leaving the source minimum $`r_0 + \pi / 2 + j \pi` is constant on
+$`(0, a]`, and one arriving at the target maximum $`r_1 + k \pi` is constant on $`[b, 1)`, so no
+trajectory joins them when they are more than $`D` apart. Both are zeros of index $`1` for the
+parameter field, and such a connection would be the failure of transversality exhibited by
+{name}`TauCeti.exists_circleContinuationField_connection` for large {lean}`δ`. -/
 theorem not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope
     (hδ : 0 ≤ δ) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hr₁ : ∀ t ∈ Ico b 1, r t = r₁)
@@ -518,7 +533,7 @@ theorem not_tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContin
   rw [abs_of_nonneg hδ, hΘa, hΘb] at hdrift
   exact hdrift.not_gt hjk
 
-/-- **There is at most one trajectory leaving a source minimum.** -/
+/-- *There is at most one trajectory leaving a source minimum.* -/
 theorem eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope (hδ : 0 ≤ δ)
     (ha : 0 < a) (ha1 : a < 1) (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hΘ₁ : ∀ t ∈ Ioo 0 1, HasDerivAt Θ₁ (circleContinuationSlope δ r t (Θ₁ t)) t)
@@ -533,7 +548,7 @@ theorem eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope (hδ :
   exact eqOn_Ioo_of_hasDerivAt_circleContinuationSlope ⟨ha, ha1⟩ hΘ₁ hΘ₂
     ((hend hΘ₁ h₁).trans (hend hΘ₂ h₂).symm)
 
-/-- **There is at most one trajectory arriving at a target maximum.** -/
+/-- *There is at most one trajectory arriving at a target maximum.* -/
 theorem eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope (hδ : 0 ≤ δ)
     (hb : 0 < b) (hb1 : b < 1) (hr₁ : ∀ t ∈ Ico b 1, r t = r₁)
     (hΘ₁ : ∀ t ∈ Ioo 0 1, HasDerivAt Θ₁ (circleContinuationSlope δ r t (Θ₁ t)) t)
@@ -549,10 +564,11 @@ theorem eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope (hδ : 
 
 /-! ### Existence -/
 
-/-- **Existence of trajectories.** If the path `r` is continuous on the window `[a, b] ⊆ (0, 1)`
-and constant on either side of it, then through every point `(θ₀, t₀)` with `t₀` in the window
-passes a solution of `Θ' = circleContinuationSlope δ r t (Θ t)` on the whole of `0 < t < 1`. It is
-unique, by `TauCeti.eqOn_Ioo_of_hasDerivAt_circleContinuationSlope`. -/
+/-- *Existence of trajectories.* If the path {lean}`r` is continuous on the window
+$`[a, b] \subseteq (0, 1)` and constant on either side of it, then through every point
+$`(\theta_0, t_0)` with {lean}`t₀` in the window passes a solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on the whole of
+$`0 < t < 1`. It is unique, by {name}`TauCeti.eqOn_Ioo_of_hasDerivAt_circleContinuationSlope`. -/
 theorem exists_hasDerivAt_circleContinuationSlope (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
     (hr : ContinuousOn r (Icc a b)) (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀)
     (hr₁ : ∀ t ∈ Ico b 1, r t = r₁) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc a b) (θ₀ : ℝ) :
@@ -567,12 +583,12 @@ theorem exists_hasDerivAt_circleContinuationSlope (ha : 0 < a) (hab : a ≤ b) (
     (fun t ht htb ↦ (hE₁' t ht (hr₁ t ⟨htb, ht.2⟩)).hasDerivWithinAt)
   exact ⟨Θ, by rw [hΘW t₀ ht₀, hW₀], hΘ⟩
 
-/-- **Existence of the trajectory leaving a source minimum.** Let the path `r` be continuous on
-`[a, b]`, constant, `r₀` on `(0, a]` and `r₁` on `[b, 1)`. Under the drift hypothesis of
-`TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`, there is
-a trajectory from the source minimum `r₀ + π / 2 + j π` to the target minimum
-`r₁ + π / 2 + k π`. It is unique, by
-`TauCeti.eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`. -/
+/-- *Existence of the trajectory leaving a source minimum.* Let the path {lean}`r` be continuous on
+$`[a, b]`, constant, {lean}`r₀` on $`(0, a]` and {lean}`r₁` on $`[b, 1)`. Under the drift hypothesis
+of {name}`TauCeti.tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`,
+there is a trajectory from the source minimum $`r_0 + \pi / 2 + j \pi` to the target minimum
+$`r_1 + \pi / 2 + k \pi`. It is unique, by
+{name}`TauCeti.eqOn_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope`. -/
 theorem exists_hasDerivAt_circleContinuationSlope_tendsto_add_pi_div_two (hδ : 0 < δ)
     (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (hr : ContinuousOn r (Icc a b))
     (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀) (hr₁ : ∀ t ∈ Ico b 1, r t = r₁) {j k : ℤ}
@@ -593,11 +609,13 @@ theorem exists_hasDerivAt_circleContinuationSlope_tendsto_add_pi_div_two (hδ : 
     tendsto_nhdsLT_one_of_tendsto_nhdsGT_zero_of_hasDerivAt_circleContinuationSlope hδ ha hab hb
       hr₀ hr₁ hΘ hjk hlim⟩
 
-/-- **Existence of the trajectory arriving at a target maximum.** Let the path `r` be continuous
-on `[a, b]`, constant, `r₀` on `(0, a]` and `r₁` on `[b, 1)`. Under the drift hypothesis of
-`TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`, there is
-a trajectory from the source maximum `r₀ + j π` to the target maximum `r₁ + k π`. It is unique, by
-`TauCeti.eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`. -/
+/-- *Existence of the trajectory arriving at a target maximum.* Let the path {lean}`r` be continuous
+on $`[a, b]`, constant, {lean}`r₀` on $`(0, a]` and {lean}`r₁` on $`[b, 1)`. Under the drift
+hypothesis of
+{name}`TauCeti.tendsto_nhdsGT_zero_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`,
+there is a trajectory from the source maximum $`r_0 + j \pi` to the target maximum $`r_1 + k \pi`.
+It is unique, by {name}`TauCeti.eqOn_of_tendsto_nhdsLT_one_of_hasDerivAt_circleContinuationSlope`.
+-/
 theorem exists_hasDerivAt_circleContinuationSlope_tendsto_add_int_mul_pi (hδ : 0 < δ)
     (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (hr : ContinuousOn r (Icc a b))
     (hr₀ : ∀ t ∈ Ioc 0 a, r t = r₀) (hr₁ : ∀ t ∈ Ico b 1, r t = r₁) {j k : ℤ}

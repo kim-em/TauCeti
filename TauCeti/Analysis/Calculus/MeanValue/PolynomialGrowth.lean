@@ -9,40 +9,44 @@ public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial growth from a polynomial bound on the derivative
 
-If a differentiable function `f` on a normed space has derivative bounded by `C (1 + ‖x‖) ^ m`,
-then `f` itself is bounded by `(‖f 0‖ + C) (1 + ‖x‖) ^ (m + 1)`
-(`Differentiable.norm_le_mul_one_add_norm_pow_succ`). This is the mean value inequality on the
-ball of radius `‖x‖`, on which the derivative is bounded by `C (1 + ‖x‖) ^ m`. Applied to the
-derivative, a polynomial bound on the second derivative bounds the first one
-(`Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ`), and composing with a function of
-bounded derivative keeps the degree `m + 1`
-(`Differentiable.norm_comp_le_mul_one_add_norm_pow_succ`). Polynomial bounds of degrees `m` and
-`n` multiply to one of degree `m + n` (`TauCeti.norm_mul_le_mul_one_add_norm_pow_add`).
+If a differentiable function $`f` on a normed space has derivative bounded by $`C (1 + \|x\|)^m`,
+then $`f` itself is bounded by $`(\|f 0\| + C) (1 + \|x\|)^{m + 1}`
+({forward}`Differentiable.norm_le_mul_one_add_norm_pow_succ`). This is the mean value inequality on
+the ball of radius $`\|x\|`, on which the derivative is bounded by $`C (1 + \|x\|)^m`. Applied to
+the derivative, a polynomial bound on the second derivative bounds the first one
+({forward}`Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ`), and composing with a function
+of bounded derivative keeps the degree $`m + 1`
+({forward}`Differentiable.norm_comp_le_mul_one_add_norm_pow_succ`). Polynomial bounds of degrees
+$`m` and $`n` multiply to one of degree $`m + n`
+({forward}`TauCeti.norm_mul_le_mul_one_add_norm_pow_add`).
 
 ## Main results
 
-* `Differentiable.norm_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree `m` on the
-  derivative gives a polynomial bound of degree `m + 1` on the function.
-* `Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree `m` on
-  the second derivative gives a polynomial bound of degree `m + 1` on the derivative.
-* `Differentiable.norm_comp_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree `m` on the
-  derivative of `g` and a bound on the derivative of `φ` give a polynomial bound of degree `m + 1`
-  on `φ ∘ g`.
-* `TauCeti.norm_mul_le_mul_one_add_norm_pow_add`: the product of functions with polynomial bounds
-  of degrees `m` and `n` has a polynomial bound of degree `m + n`.
+* {forward}`Differentiable.norm_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree $`m` on
+  the derivative gives a polynomial bound of degree $`m + 1` on the function.
+* {forward}`Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree
+  $`m` on the second derivative gives a polynomial bound of degree $`m + 1` on the derivative.
+* {forward}`Differentiable.norm_comp_le_mul_one_add_norm_pow_succ`: a polynomial bound of degree
+  $`m` on the derivative of $`g` and a bound on the derivative of $`\varphi` give a polynomial bound
+  of degree $`m + 1` on $`\varphi \circ g`.
+* {forward}`TauCeti.norm_mul_le_mul_one_add_norm_pow_add`: the product of functions with polynomial
+  bounds of degrees $`m` and $`n` has a polynomial bound of degree $`m + n`.
 -/
 
 public section
 
 open Metric
 
-/-- **Polynomial growth from the derivative.** If `f` is differentiable and
-`‖f' x‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then `‖f x‖ ≤ (‖f 0‖ + C) (1 + ‖x‖) ^ (m + 1)` for every
-`x`. -/
+/-- *Polynomial growth from the derivative.* If {lean}`f` is differentiable and
+$`\|f' x\| \le C (1 + \|x\|)^m` for every {lean}`x`, then
+$`\|f x\| \le (\|f 0\| + C) (1 + \|x\|)^{m + 1}` for every {lean}`x`. -/
 theorem Differentiable.norm_le_mul_one_add_norm_pow_succ {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -70,9 +74,9 @@ theorem Differentiable.norm_le_mul_one_add_norm_pow_succ {𝕜 E F : Type*}
           _ = C * (1 + ‖x‖) ^ (m + 1) := by ring
     _ = (‖f 0‖ + C) * (1 + ‖x‖) ^ (m + 1) := by ring
 
-/-- **Polynomial growth of the derivative from the second derivative.** If `f'` is differentiable
-and `‖D²f(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then
-`‖f' x‖ ≤ (‖f' 0‖ + C) (1 + ‖x‖) ^ (m + 1)` for every `x`. -/
+/-- *Polynomial growth of the derivative from the second derivative.* If $`f'` is differentiable
+and $`\|D^2f(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then
+$`\|f' x\| \le (\|f' 0\| + C) (1 + \|x\|)^{m + 1}` for every {lean}`x`. -/
 theorem Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -83,9 +87,9 @@ theorem Differentiable.norm_fderiv_le_mul_one_add_norm_pow_succ {𝕜 E F : Type
     rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
     exact h y) x
 
-/-- **Polynomial growth of a composition.** If `‖g' x‖ ≤ C (1 + ‖x‖) ^ m` for every `x` and
-`‖φ' y‖ ≤ B` for every `y`, then `‖φ (g x)‖ ≤ (‖φ (g 0)‖ + B C) (1 + ‖x‖) ^ (m + 1)` for every
-`x`. -/
+/-- *Polynomial growth of a composition.* If $`\|g' x\| \le C (1 + \|x\|)^m` for every {lean}`x` and
+$`\|\varphi' y\| \le B` for every $`y`, then
+$`\|\varphi (g x)\| \le (\|\varphi (g 0)\| + B C) (1 + \|x\|)^{m + 1}` for every {lean}`x`. -/
 theorem Differentiable.norm_comp_le_mul_one_add_norm_pow_succ {𝕜 E F G : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -100,8 +104,9 @@ theorem Differentiable.norm_comp_le_mul_one_add_norm_pow_succ {𝕜 E F G : Type
 
 namespace TauCeti
 
-/-- **Polynomial growth of a product.** If `‖u x‖ ≤ C (1 + ‖x‖) ^ m` and `‖v x‖ ≤ D (1 + ‖x‖) ^ n`
-for every `x`, then `‖u x * v x‖ ≤ C D (1 + ‖x‖) ^ (m + n)`. -/
+/-- *Polynomial growth of a product.* If $`\|u x\| \le C (1 + \|x\|)^m` and
+$`\|v x\| \le D (1 + \|x\|)^n` for every {lean}`x`, then
+{lean}`‖u x * v x‖ ≤ C * D * (1 + ‖x‖) ^ (m + n)`. -/
 theorem norm_mul_le_mul_one_add_norm_pow_add {E R : Type*} [SeminormedAddGroup E]
     [NonUnitalSeminormedRing R] {u v : E → R} {C D : ℝ} {m n : ℕ}
     (hu : ∀ x, ‖u x‖ ≤ C * (1 + ‖x‖) ^ m) (hv : ∀ x, ‖v x‖ ≤ D * (1 + ‖x‖) ^ n) (x : E) :

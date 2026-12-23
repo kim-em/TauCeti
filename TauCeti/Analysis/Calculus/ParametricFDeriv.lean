@@ -13,76 +13,86 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed derivatives of a parametric map
 
-For a map `F : P × E → F'` with the minimum smoothness needed for symmetric second derivatives,
-differentiating its spatial Jacobian in a parameter direction at `p₀` is the spatial derivative
-of its velocity in that direction at `p₀`. This is the mixed-partial identity needed to identify the
-derivative of a parametric-family pullback with a Lie bracket. Over `ℝ` or `ℂ`, the required
-smoothness is `C²`;
-over a general nontrivially normed field, it is analyticity.
+For a map $`F : P \times E \to F'` with the minimum smoothness needed for symmetric second
+derivatives, differentiating its spatial Jacobian in a parameter direction at $`p_0` is the spatial
+derivative of its velocity in that direction at $`p_0`. This is the mixed-partial identity needed to
+identify the derivative of a parametric-family pullback with a Lie bracket. Over $`\mathbb{R}` or
+$`\mathbb{C}`, the required smoothness is $`C^2`; over a general nontrivially normed field, it is
+analyticity.
 
 ## Main definitions
 
-* `spatialFDeriv`: the spatial Jacobian of a parametric map.
-* `timeFDeriv`: the parameter velocity at a specified parameter value.
+* {forward}`spatialFDeriv`: the spatial Jacobian of a parametric map.
+* {forward}`timeFDeriv`: the parameter velocity at a specified parameter value.
 
 ## Main results
 
-* `hasDerivAt_parameterCurve`: the parameter velocity differentiates the corresponding parameter
-  curve.
-* `hasFDerivAt_timeSlice`: the spatial Jacobian differentiates the corresponding fixed-parameter
-  slice.
-* `hasFDerivAt_timeSlice_of_differentiableWithinAt`: on a product with open spatial factor, the
-  spatial part of the within derivative differentiates the fixed-parameter slice.
-* `fderiv_timeSlice`: the derivative of a fixed-parameter slice is its spatial Jacobian.
-* `ContDiffOn.spatialFDeriv_of_isOpen`: the spatial derivative of a jointly `C^(n+1)` map is `C^n`.
-* `ContDiffOn.fderiv_timeSlice_of_uniqueDiffOn_prod_isOpen`: the derivative of the fixed-parameter
-  slice is `C^m` when the joint map is `C^n` with `m + 1 ≤ n`, including parameter boundaries.
-* `TauCeti.norm_iteratedFDeriv_spatialFDeriv`: spatial derivative jets have the norms of
+* {forward}`hasDerivAt_parameterCurve`: the parameter velocity differentiates the corresponding
+  parameter curve.
+* {forward}`hasFDerivAt_timeSlice`: the spatial Jacobian differentiates the corresponding
+  fixed-parameter slice.
+* {forward}`hasFDerivAt_timeSlice_of_differentiableWithinAt`: on a product with open spatial factor,
+  the spatial part of the within derivative differentiates the fixed-parameter slice.
+* {forward}`fderiv_timeSlice`: the derivative of a fixed-parameter slice is its spatial Jacobian.
+* {forward}`ContDiffOn.spatialFDeriv_of_isOpen`: the spatial derivative of a jointly $`C^{n+1}` map
+  is $`C^n`.
+* {forward}`ContDiffOn.fderiv_timeSlice_of_uniqueDiffOn_prod_isOpen`: the derivative of the
+  fixed-parameter slice is $`C^m` when the joint map is $`C^n` with $`m + 1 \le n`, including
+  parameter boundaries.
+* {forward}`TauCeti.norm_iteratedFDeriv_spatialFDeriv`: spatial derivative jets have the norms of
   the next jets of the fixed-parameter slice.
-* `TauCeti.norm_iteratedFDeriv_prodMk_spatialFDeriv`: pairing a slice with its spatial derivative
-  gives the maximum norm of two adjacent jets.
-* `TauCeti.hasDerivAt_parameterCurve_uncurry`, `TauCeti.hasDerivAt_timeSlice_uncurry`: the same
-  for a curried function `u`, as directional derivatives of `uncurry u`.
-* `TauCeti.hasDerivAt_comp_prodMk`: the chain rule along a curve `s ↦ F (s, γ s)`.
-* `TauCeti.hasFDerivAt_apply_snd_fst`: the derivative of `(x, (t, e)) ↦ F t x`, in terms of the
-  parameter velocity and the derivative of the slice `F t`.
-* `ContDiffAt.deriv_parameterCurve_eventuallyEq_timeFDeriv`: near a point, the derivatives of the
-  parameter curves are the parameter-velocity field.
-* `ContDiffAt.differentiableAt_timeFDeriv`: the parameter-velocity field of a jointly `C²` map is
-  differentiable, and `ContDiffAt.differentiableAt_deriv_snd` is the same statement for the
-  partial derivative in a scalar second variable, differentiated in a normed first variable.
-* `ContDiffAt.eventually_fderiv_comp`, `ContDiffAt.deriv_fderiv_comp`: for a family `g s`
-  composed with a fixed map `h`, the differentials `d(g s ∘ h)_x` near the parameter `t`, and their
-  parameter derivative at `t`, are those of `g s` at `h x`, composed with `Dh(x)`.
-* `TauCeti.hasFDerivWithinAt_fderivWithin_slice`: mixed derivatives within a product of sets
-  accumulated by their interiors, such as the ranges of models with corners.
-* `TauCeti.hasFDerivAt_fderivWithin_slice`: the special case with an unrestricted normed parameter.
-* `TauCeti.hasFDerivAt_spatialFDeriv`: mixed derivatives for a normed parameter space.
-* `hasDerivAt_spatialFDeriv`: the spatial Jacobian differentiates to the spatial derivative of the
-  parameter velocity.
-* `TauCeti.fderiv_fderiv_slice_piLp_apply_comm`: the same for a coordinate of a map into a finite
-  `L^p` product, differentiated before the parameter derivative is taken.
-* `TauCeti.hasDerivAt_fderivWithin_slice`: the case of a scalar parameter of mixed derivatives
-  within a set.
-* `deriv_spatialFDeriv_apply`: the parameter derivative of the spatial Jacobian equals the
+* {forward}`TauCeti.norm_iteratedFDeriv_prodMk_spatialFDeriv`: pairing a slice with its spatial
+  derivative gives the maximum norm of two adjacent jets.
+* {forward}`TauCeti.hasDerivAt_parameterCurve_uncurry`,
+  {forward}`TauCeti.hasDerivAt_timeSlice_uncurry`: the same for a curried function $`u`, as
+  directional derivatives of $`\operatorname{uncurry}(u)`.
+* {forward}`TauCeti.hasDerivAt_comp_prodMk`: the chain rule along a curve
+  $`s \mapsto F(s, \gamma(s))`.
+* {forward}`TauCeti.hasFDerivAt_apply_snd_fst`: the derivative of $`(x, (t, e)) \mapsto F t x`, in
+  terms of the parameter velocity and the derivative of the slice $`F(t)`.
+* {forward}`ContDiffAt.deriv_parameterCurve_eventuallyEq_timeFDeriv`: near a point, the derivatives
+  of the parameter curves are the parameter-velocity field.
+* {forward}`ContDiffAt.differentiableAt_timeFDeriv`: the parameter-velocity field of a jointly
+  $`C^2` map is differentiable, and {forward}`ContDiffAt.differentiableAt_deriv_snd` is the same
+  statement for the partial derivative in a scalar second variable, differentiated in a normed first
+  variable.
+* {forward}`ContDiffAt.eventually_fderiv_comp`, {forward}`ContDiffAt.deriv_fderiv_comp`: for a
+  family $`g(s)` composed with a fixed map $`h`, the differentials $`d(g s \circ h)_x` near the
+  parameter $`t`, and their parameter derivative at $`t`, are those of $`g(s)` at $`h(x)`, composed
+  with $`Dh(x)`.
+* {forward}`TauCeti.hasFDerivWithinAt_fderivWithin_slice`: mixed derivatives within a product of
+  sets accumulated by their interiors, such as the ranges of models with corners.
+* {forward}`TauCeti.hasFDerivAt_fderivWithin_slice`: the special case with an unrestricted normed
+  parameter.
+* {forward}`TauCeti.hasFDerivAt_spatialFDeriv`: mixed derivatives for a normed parameter space.
+* {forward}`hasDerivAt_spatialFDeriv`: the spatial Jacobian differentiates to the spatial derivative
+  of the parameter velocity.
+* {forward}`TauCeti.fderiv_fderiv_slice_piLp_apply_comm`: the same for a coordinate of a map into a
+  finite $`L^p` product, differentiated before the parameter derivative is taken.
+* {forward}`TauCeti.hasDerivAt_fderivWithin_slice`: the case of a scalar parameter of mixed
+  derivatives within a set.
+* {forward}`deriv_spatialFDeriv_apply`: the parameter derivative of the spatial Jacobian equals the
   derivative of the parameter-velocity field.
-* `deriv_deriv_comm`: for a map of two scalar variables, the two iterated partial derivatives
-  agree.
-* `TauCeti.contDiffAt_deriv_slice_left`, `TauCeti.contDiff_deriv_slice_left`: the partial
-  derivative in the first variable of a `C^(n+1)` map is `C^n`.
-* `TauCeti.contDiffWithinAt_deriv_slice_left`: the same within a set.
-* `TauCeti.deriv_deriv_slice_left`: **symmetry of the mixed partial derivatives**, the derivative
-  in the second variable of the partial derivative in the first variable is the mixed second
-  derivative in the directions `(1, 0)` and `(0, 1)`.
+* {forward}`deriv_deriv_comm`: for a map of two scalar variables, the two iterated partial
+  derivatives agree.
+* {forward}`TauCeti.contDiffAt_deriv_slice_left`, {forward}`TauCeti.contDiff_deriv_slice_left`: the
+  partial derivative in the first variable of a $`C^{n+1}` map is $`C^n`.
+* {forward}`TauCeti.contDiffWithinAt_deriv_slice_left`: the same within a set.
+* {forward}`TauCeti.deriv_deriv_slice_left`: *symmetry of the mixed partial derivatives*, the
+  derivative in the second variable of the partial derivative in the first variable is the mixed
+  second derivative in the directions $`(1, 0)` and $`(0, 1)`.
 
 ## References
 
-* Sébastien Gouëzel, `Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean`, theorem
-  `ContDiffAt.isSymmSndFDerivAt`.
+* Sébastien Gouëzel, {module}`Mathlib.Analysis.Calculus.FDeriv.Symmetric`, theorem
+  {name}`ContDiffAt.isSymmSndFDerivAt`.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -121,8 +131,9 @@ section Spatial
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
 
-/-- The spatial Jacobian of a parametric map at `x`, as a function of a normed-space
-parameter. If `F` is not differentiable at `(t, x)`, its value at `t` is the junk value `0`. -/
+/-- The spatial Jacobian of a parametric map at {lean}`x`, as a function of a normed-space
+parameter. If {lean}`F` is not differentiable at $`(t, x)`, its value at {lean}`t` is the junk value
+$`0`. -/
 def spatialFDeriv (F : P × E → F') (x : E) (t : P) : E →L[𝕜] F' :=
   (fderiv 𝕜 F (t, x)).comp (ContinuousLinearMap.inr 𝕜 P E)
 
@@ -145,8 +156,8 @@ theorem spatialFDeriv_apply (F : P × E → F') (x : E) (t : P) (w : E) :
 
 end Spatial
 
-/-- The parameter velocity of a parametric map at `(t, x)`. If `F` is not differentiable there,
-this is the junk value `0`. -/
+/-- The parameter velocity of a parametric map at $`(t, x)`. If {lean}`F` is not differentiable
+there, this is the junk value $`0`. -/
 def timeFDeriv (F : 𝕜 × E → F') (t : 𝕜) (x : E) : F' :=
   fderiv 𝕜 F (t, x) (1, 0)
 
@@ -160,14 +171,14 @@ theorem timeFDeriv_eq (F : 𝕜 × E → F') (t : 𝕜) :
     timeFDeriv F t = fun x => fderiv 𝕜 F (t, x) (1, 0) :=
   (rfl)
 
-/-- The parameter velocity is the derivative of the parameter curve `fun s ↦ F (s, x)`. -/
+/-- The parameter velocity is the derivative of the parameter curve {lean}`fun s ↦ F (s, x)`. -/
 theorem hasDerivAt_parameterCurve {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     (hF : DifferentiableAt 𝕜 F (t, x)) :
     HasDerivAt (fun s => F (s, x)) (timeFDeriv F t x) t := by
   simpa only [timeFDeriv_apply, Function.comp_def, ContinuousLinearMap.inl_apply] using
     hF.hasFDerivAt.comp_hasDerivAt t (hasFDerivAt_prodMk_left t x).hasDerivAt
 
-/-- The spatial Jacobian is the derivative of the fixed-parameter slice `fun y ↦ F (t, y)`. -/
+/-- The spatial Jacobian is the derivative of the fixed-parameter slice {lean}`fun y ↦ F (t, y)`. -/
 theorem hasFDerivAt_timeSlice {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {F : P × E → F'} {t : P} {x : E}
     (hF : DifferentiableAt 𝕜 F (t, x)) :
@@ -187,7 +198,7 @@ theorem hasFDerivAt_timeSlice_of_differentiableWithinAt
   (hF.hasFDerivWithinAt.comp x (hasFDerivAt_prodMk_right t x).hasFDerivWithinAt
     (fun _ hy ↦ ⟨ht, hy⟩)).hasFDerivAt (hU.mem_nhds hx)
 
-/-- The derivative of the fixed-parameter slice `fun y ↦ F (t, y)` is its spatial Jacobian. -/
+/-- The derivative of the fixed-parameter slice {lean}`fun y ↦ F (t, y)` is its spatial Jacobian. -/
 theorem fderiv_timeSlice {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {F : P × E → F'} {t : P} {x : E}
     (hF : DifferentiableAt 𝕜 F (t, x)) :
@@ -221,8 +232,8 @@ theorem _root_.ContDiffOn.spatialFDeriv_of_isOpen {m n : ℕ∞ω} {f : P × E �
   simp only [spatialFDeriv_def]
   exact (hf.fderiv_of_isOpen hW hmn).clm_comp contDiffOn_const
 
-/-- The fixed-parameter slice derivative is `C^m` on a product of a parameter set with unique
-derivatives and an open spatial set, when the joint map is `C^n` and `m + 1 ≤ n`. -/
+/-- The fixed-parameter slice derivative is $`C^m` on a product of a parameter set with unique
+derivatives and an open spatial set, when the joint map is $`C^n` and $`m + 1 \le n`. -/
 theorem _root_.ContDiffOn.fderiv_timeSlice_of_uniqueDiffOn_prod_isOpen
     {m n : ℕ∞ω} {f : P × E → F'} {S : Set P} {U : Set E}
     (hf : ContDiffOn 𝕜 n f (S ×ˢ U)) (hS : UniqueDiffOn 𝕜 S) (hU : IsOpen U)
@@ -235,7 +246,7 @@ theorem _root_.ContDiffOn.fderiv_timeSlice_of_uniqueDiffOn_prod_isOpen
   exact (hasFDerivAt_timeSlice_of_differentiableWithinAt hz.1 hz.2 hU
     (hf.differentiableOn (zero_lt_one.trans_le h₁).ne' z hz)).fderiv
 
-/-- The spatial derivative's `k`-th jet norm is the fixed-parameter slice's next jet norm. -/
+/-- The spatial derivative's {lean}`k`-th jet norm is the fixed-parameter slice's next jet norm. -/
 theorem norm_iteratedFDeriv_spatialFDeriv {k : ℕ} {f : P × E → F'}
     {t : P} {p : E} (hf : ∀ᶠ q in 𝓝 p, DifferentiableAt 𝕜 f (t, q)) :
     ‖iteratedFDeriv 𝕜 k (fun q ↦ spatialFDeriv (𝕜 := 𝕜) f q t) p‖ =
@@ -275,26 +286,28 @@ theorem _root_.ContDiffOn.norm_iteratedFDeriv_prodMk_spatialFDeriv
 
 end SpatialRegularity
 
-/-- For a function `u` of a scalar parameter and a spatial variable, the derivative of the
-parameter curve `s ↦ u s x` is the derivative of `uncurry u` in the direction `(1, 0)`. This is
-`hasDerivAt_parameterCurve` for `uncurry u`, with the parameter velocity unfolded. -/
+/-- For a function {lean}`u` of a scalar parameter and a spatial variable, the derivative of the
+parameter curve $`s \mapsto u s x` is the derivative of $`\operatorname{uncurry}(u)` in the
+direction $`(1, 0)`. This is {name}`hasDerivAt_parameterCurve` for $`\operatorname{uncurry}(u)`,
+with the parameter velocity unfolded. -/
 theorem hasDerivAt_parameterCurve_uncurry {u : 𝕜 → E → F'} {t : 𝕜} {x : E}
     (hu : DifferentiableAt 𝕜 (Function.uncurry u) (t, x)) :
     HasDerivAt (fun s ↦ u s x) (fderiv 𝕜 (Function.uncurry u) (t, x) (1, 0)) t := by
   simpa only [Function.uncurry_apply_pair, timeFDeriv_apply] using hasDerivAt_parameterCurve hu
 
-/-- For a function `u` of a parameter and a scalar spatial variable, the derivative of the
-fixed-parameter slice `u t` is the derivative of `uncurry u` in the direction `(0, 1)`. This is
-`hasFDerivAt_timeSlice` for `uncurry u`, with the spatial Jacobian applied to `1`. -/
+/-- For a function {lean}`u` of a parameter and a scalar spatial variable, the derivative of the
+fixed-parameter slice {lean}`u t` is the derivative of $`\operatorname{uncurry}(u)` in the direction
+$`(0, 1)`. This is {name}`hasFDerivAt_timeSlice` for $`\operatorname{uncurry}(u)`, with the spatial
+Jacobian applied to $`1`. -/
 theorem hasDerivAt_timeSlice_uncurry {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {u : P → 𝕜 → F'} {t : P} {x : 𝕜} (hu : DifferentiableAt 𝕜 (Function.uncurry u) (t, x)) :
     HasDerivAt (u t) (fderiv 𝕜 (Function.uncurry u) (t, x) (0, 1)) x := by
   simpa only [Function.uncurry_apply_pair, spatialFDeriv_apply] using
     (hasFDerivAt_timeSlice hu).hasDerivAt
 
-/-- **The chain rule along a curve.** If `F` is differentiable at `(t, γ t)` and `γ` has velocity
-`v` at `t`, then `s ↦ F (s, γ s)` has derivative the parameter velocity of `F` plus its spatial
-Jacobian applied to `v`. -/
+/-- *The chain rule along a curve.* If {lean}`F` is differentiable at {lean}`(t, γ t)` and {lean}`γ`
+has velocity {lean}`v` at {lean}`t`, then $`s \mapsto F(s, \gamma(s))` has derivative the parameter
+velocity of {lean}`F` plus its spatial Jacobian applied to {lean}`v`. -/
 theorem hasDerivAt_comp_prodMk {F : 𝕜 × E → F'} {γ : 𝕜 → E} {v : E} {t : 𝕜}
     (hF : DifferentiableAt 𝕜 F (t, γ t)) (hγ : HasDerivAt γ v t) :
     HasDerivAt (fun s ↦ F (s, γ s))
@@ -302,9 +315,10 @@ theorem hasDerivAt_comp_prodMk {F : 𝕜 × E → F'} {γ : 𝕜 → E} {v : E} 
   refine (hF.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id t).prodMk hγ)).congr_deriv ?_
   rw [timeFDeriv_apply, spatialFDeriv_apply, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
 
-/-- A scalar function `F(t, x)` of a parameter and a point, viewed as a function of
-`(x, (t, e))` that ignores the extra coordinate `e`, has derivative
-`(δx, δt, δe) ↦ ∂_t F(t, x) δt + d(F t)(x) δx` where it is differentiable. -/
+/-- A scalar function $`F(t, x)` of a parameter and a point, viewed as a function of $`(x, (t, e))`
+that ignores the extra coordinate {lean}`e`, has derivative
+$`(\delta x, \delta t, \delta e) \mapsto \partial_t F(t, x)\, \delta t + d(F(t))(x)\, \delta x`
+where it is differentiable. -/
 theorem hasFDerivAt_apply_snd_fst {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {F : 𝕜 → E → 𝕜} {t : 𝕜} {x : E}
     (hF : DifferentiableAt 𝕜 (Function.uncurry F) (t, x)) (e : G) :
@@ -335,12 +349,12 @@ private theorem exists_hasFDerivWithinAt_fderivWithin_nhds
   exact (((hFu.differentiableOn (by simp)) y hy).mono_of_mem_nhdsWithin
     (inter_mem_nhdsWithin s (hu.mem_nhds hy.2))).hasFDerivWithinAt
 
-/-- **Mixed derivatives within a product set.** If `F` is sufficiently smooth within
-`r ×ˢ s` at `(p, x)`, both sets have unique derivatives, and both points belong to their
+/-- *Mixed derivatives within a product set.* If {lean}`F` is sufficiently smooth within
+{lean}`r ×ˢ s` at $`(p, x)`, both sets have unique derivatives, and both points belong to their
 sets and to the closures of the interiors, the two orders of slice differentiation agree.
 
-Over `ℝ` or `ℂ` the required smoothness is `C²`. The ranges of models with corners satisfy
-the set hypotheses. -/
+Over $`\mathbb{R}` or $`\mathbb{C}` the required smoothness is $`C^2`. The ranges of models with
+corners satisfy the set hypotheses. -/
 theorem hasFDerivWithinAt_fderivWithin_slice {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {F : P × E → F'} {r : Set P} {s : Set E} {p : P} {x : E}
     (hF : ContDiffWithinAt 𝕜 (minSmoothness 𝕜 2) F (r ×ˢ s) (p, x))
@@ -423,7 +437,7 @@ theorem hasFDerivAt_spatialFDeriv {P : Type*} [NormedAddCommGroup P] [NormedSpac
     (Set.mem_univ x)
   simpa only [fderivWithin_univ] using h
 
-/-- The parameter derivative of a jointly `C²` map, applied to a fixed direction, is
+/-- The parameter derivative of a jointly $`C^2` map, applied to a fixed direction, is
 spatially differentiable. Its derivative is evaluation of the spatial derivative of the
 parameter-derivative family at that direction. -/
 theorem hasFDerivAt_parameterFDeriv_apply {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
@@ -435,10 +449,10 @@ theorem hasFDerivAt_parameterFDeriv_apply {P : Type*} [NormedAddCommGroup P] [No
   exact ((hswap.fderiv (m := 1) contDiffAt_const (by norm_num)).differentiableAt
     one_ne_zero).hasFDerivAt.clm_apply_const h
 
-/-- **Mixed partial derivatives commute.** For a map of two variables with the minimum smoothness
+/-- *Mixed partial derivatives commute.* For a map of two variables with the minimum smoothness
 needed for symmetric second derivatives, differentiating in the second variable in the direction
-`v` and then in the first variable in the direction `h` agrees with differentiating in the
-opposite order. -/
+{lean}`v` and then in the first variable in the direction {lean}`h` agrees with differentiating in
+the opposite order. -/
 theorem fderiv_fderiv_slice_apply_comm {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     {F : P × E → F'} {p : P} {x : E} (hF : ContDiffAt 𝕜 (minSmoothness 𝕜 2) F (p, x)) (h : P)
     (v : E) :
@@ -448,11 +462,12 @@ theorem fderiv_fderiv_slice_apply_comm {P : Type*} [NormedAddCommGroup P] [Norme
     (hasFDerivAt_parameterFDeriv_apply (hF.of_le le_minSmoothness) h).fderiv]
   simp only [ContinuousLinearMap.flip_apply]
 
-/-- **Mixed partial derivatives of a coordinate commute.** For a map `F` into a finite `L^p`
+/-- *Mixed partial derivatives of a coordinate commute.* For a map {lean}`F` into a finite $`L^p`
 product with the minimum smoothness needed for symmetric second derivatives, differentiating the
-coordinate `i` of `F` in the second variable in the direction `v` and then in the first variable
-in the direction `h` is the derivative in the direction `v` of the coordinate `i` of the
-derivative of `F` in the first variable in the direction `h`. -/
+coordinate {lean}`i` of {lean}`F` in the second variable in the direction {lean}`v` and then in the
+first variable in the direction {lean}`h` is the derivative in the direction {lean}`v` of the
+coordinate {lean}`i` of the derivative of {lean}`F` in the first variable in the direction
+{lean}`h`. -/
 theorem fderiv_fderiv_slice_piLp_apply_comm {ι : Type*} [Fintype ι] {β : ι → Type*}
     [∀ i, NormedAddCommGroup (β i)] [∀ i, NormedSpace 𝕜 (β i)] {r : ENNReal} [Fact (1 ≤ r)]
     {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P] {F : P × E → PiLp r β} {p : P} {x : E}
@@ -473,8 +488,8 @@ theorem fderiv_fderiv_slice_piLp_apply_comm {ι : Type*} [Fintype ι] {β : ι �
       DifferentiableAt 𝕜 (fun q ↦ F (q, y)) p).fderiv_piLp_apply i h
   rw [heq.fderiv_eq]
 
-/-- **Mixed derivatives within a set, scalar parameter.** The case `P = 𝕜` of
-`hasFDerivAt_fderivWithin_slice`, with the parameter derivative written as `deriv`. -/
+/-- *Mixed derivatives within a set, scalar parameter.* The case $`P = \mathbb{k}` of
+{name}`hasFDerivAt_fderivWithin_slice`, with the parameter derivative written as {name}`deriv`. -/
 theorem hasDerivAt_fderivWithin_slice {F : 𝕜 × E → F'} {s : Set E} {t : 𝕜} {x : E}
     (hF : ContDiffWithinAt 𝕜 (minSmoothness 𝕜 2) F (Set.univ ×ˢ s) (t, x))
     (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ closure (interior s)) (h'x : x ∈ s) :
@@ -499,7 +514,7 @@ end TauCeti
 
 namespace ContDiffAt
 
-/-- Near `x`, the derivative of each parameter curve is the parameter-velocity field. -/
+/-- Near {lean}`x`, the derivative of each parameter curve is the parameter-velocity field. -/
 theorem deriv_parameterCurve_eventuallyEq_timeFDeriv {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     (hF : ContDiffAt 𝕜 1 F (t, x)) :
     (fun y ↦ _root_.deriv (fun s ↦ F (s, y)) t) =ᶠ[nhds x] timeFDeriv F t := by
@@ -511,7 +526,7 @@ theorem deriv_parameterCurve_eventuallyEq_timeFDeriv {F : 𝕜 × E → F'} {t :
   filter_upwards [hsnd] with y hy
   exact (hasDerivAt_parameterCurve hy).deriv
 
-/-- For a jointly `C²` parametric map, the parameter-velocity field is differentiable in the
+/-- For a jointly $`C^2` parametric map, the parameter-velocity field is differentiable in the
 spatial variable. -/
 theorem differentiableAt_timeFDeriv {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     (hF : ContDiffAt 𝕜 2 F (t, x)) : DifferentiableAt 𝕜 (timeFDeriv F t) x := by
@@ -520,8 +535,8 @@ theorem differentiableAt_timeFDeriv {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     (differentiableAt_const t |>.prodMk differentiableAt_id) |>.clm_apply
       (differentiableAt_const (1, 0))
 
-/-- For a `C²` map at `(t, x)` with a scalar second factor, the partial derivative in the
-second variable at `x` is differentiable in the first variable at `t`. -/
+/-- For a $`C^2` map at $`(t, x)` with a scalar second factor, the partial derivative in the
+second variable at {lean}`x` is differentiable in the first variable at {lean}`t`. -/
 theorem differentiableAt_deriv_snd {g : E × 𝕜 → F'} {t : E} {x : 𝕜}
     (hg : ContDiffAt 𝕜 2 g (t, x)) :
     DifferentiableAt 𝕜 (fun s ↦ _root_.deriv (fun r ↦ g (s, r)) x) t :=
@@ -529,9 +544,10 @@ theorem differentiableAt_deriv_snd {g : E × 𝕜 → F'} {t : E} {x : 𝕜}
     (f := fun s ↦ (s, x)) t
     (differentiableAt_id.prodMk (differentiableAt_const x))
 
-/-- **The chain rule for a family composed with a fixed map.** If `g` is jointly `C^n` at
-`(t, h x)` with `1 ≤ n` and `h` is differentiable at `x`, then for all parameters `s` near `t` the
-differential of `y ↦ g s (h y)` at `x` is that of `g s` at `h x`, composed with `Dh(x)`. -/
+/-- *The chain rule for a family composed with a fixed map.* If {lean}`g` is jointly $`C^n` at
+{lean}`(t, h x)` with $`1 \le n` and {lean}`h` is differentiable at {lean}`x`, then for all
+parameters $`s` near {lean}`t` the differential of $`y \mapsto g(s)(h(y))` at {lean}`x` is that of
+$`g(s)` at {lean}`h x`, composed with $`Dh(x)`. -/
 theorem eventually_fderiv_comp {P G : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] {g : P → G → F'} {h : E → G} {t : P} {x : E}
     {n : ℕ∞ω} (hg : ContDiffAt 𝕜 n (Function.uncurry g) (t, h x)) (hh : DifferentiableAt 𝕜 h x)
@@ -543,9 +559,10 @@ theorem eventually_fderiv_comp {P G : Type*} [NormedAddCommGroup P] [NormedSpace
   exact fderiv_comp x
     ((hs.comp (h x) (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt one_ne_zero) hh
 
-/-- **The parameter derivative of the differential of a family composed with a fixed map.** If `g`
-is jointly `C²` at `(t, h x)` and `h` is differentiable at `x`, then the parameter derivative of
-`s ↦ d(g s ∘ h)_x` at `t` is that of `s ↦ d(g s)_{h x}`, composed with `Dh(x)`. -/
+/-- *The parameter derivative of the differential of a family composed with a fixed map.* If
+{lean}`g` is jointly $`C^2` at {lean}`(t, h x)` and {lean}`h` is differentiable at {lean}`x`, then
+the parameter derivative of $`s \mapsto d(g s \circ h)_x` at {lean}`t` is that of
+$`s \mapsto d(g s)_{h x}`, composed with $`Dh(x)`. -/
 theorem deriv_fderiv_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {g : 𝕜 → G → F'} {h : E → G} {t : 𝕜} {x : E}
     (hg : ContDiffAt 𝕜 2 (Function.uncurry g) (t, h x)) (hh : DifferentiableAt 𝕜 h x) :
@@ -564,7 +581,8 @@ theorem deriv_fderiv_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G
 
 end ContDiffAt
 
-/-- At `t`, the spatial Jacobian has derivative the spatial derivative of the parameter velocity. -/
+/-- At {lean}`t`, the spatial Jacobian has derivative the spatial derivative of the parameter
+velocity. -/
 theorem hasDerivAt_spatialFDeriv {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     (hF : ContDiffAt 𝕜 (minSmoothness 𝕜 2) F (t, x)) :
     HasDerivAt (spatialFDeriv (𝕜 := 𝕜) F x) (fderiv 𝕜 (timeFDeriv F t) x) t := by
@@ -584,8 +602,9 @@ theorem hasDerivAt_spatialFDeriv {F : 𝕜 × E → F'} {t : 𝕜} {x : E}
     exact (fderiv_timeSlice hs).symm)
   simpa only [flip_apply, hTime.fderiv] using hSpatial
 
-/-- If `W` is the parameter velocity of a jointly smooth family `G` at time `t` near `x`, then the
-parameter derivative of the spatial Jacobian of `G` at `x` is the derivative of `W` at `x`. -/
+/-- If {lean}`W` is the parameter velocity of a jointly smooth family {lean}`G` at time {lean}`t`
+near {lean}`x`, then the parameter derivative of the spatial Jacobian of {lean}`G` at {lean}`x` is
+the derivative of {lean}`W` at {lean}`x`. -/
 theorem ContDiffAt.hasDerivAt_fderiv_slice_of_eventually_hasDerivAt {G : 𝕜 × E → F'}
     {W : E → F'} {t : 𝕜} {x : E} (hG : ContDiffAt 𝕜 (minSmoothness 𝕜 2) G (t, x))
     (hvel : ∀ᶠ z in 𝓝 x, HasDerivAt (fun u ↦ G (u, z)) (W z) t) :
@@ -599,17 +618,18 @@ theorem ContDiffAt.hasDerivAt_fderiv_slice_of_eventually_hasDerivAt {G : 𝕜 ×
   rwa [hW.fderiv_eq] at h
 
 /-- For a sufficiently smooth parametric map, the parameter derivative of its spatial Jacobian,
-applied to `w`, is the spatial derivative of its parameter-velocity field applied to `w`. -/
+applied to {lean}`w`, is the spatial derivative of its parameter-velocity field applied to
+{lean}`w`. -/
 theorem deriv_spatialFDeriv_apply {F : 𝕜 × E → F'} {t : 𝕜} {x w : E}
     (hF : ContDiffAt 𝕜 (minSmoothness 𝕜 2) F (t, x)) :
     _root_.deriv (fun s => spatialFDeriv (𝕜 := 𝕜) F x s w) t =
       fderiv 𝕜 (timeFDeriv F t) x w := by
   exact ((hasDerivAt_spatialFDeriv hF).clm_apply_const w).deriv
 
-/-- **Iterated partial derivatives of a map of two scalar variables commute.** For a map
-`g : 𝕜 × 𝕜 → F'` which is smooth enough at `(t, x)` for its second derivative to be symmetric,
-differentiating the second partial derivative in the first variable gives the same value as
-differentiating the first partial derivative in the second variable. -/
+/-- *Iterated partial derivatives of a map of two scalar variables commute.* For a map
+$`g : \mathbb{k} \times \mathbb{k} \to F'` which is smooth enough at $`(t, x)` for its second
+derivative to be symmetric, differentiating the second partial derivative in the first variable
+gives the same value as differentiating the first partial derivative in the second variable. -/
 theorem deriv_deriv_comm {g : 𝕜 × 𝕜 → F'} {t x : 𝕜}
     (hg : ContDiffAt 𝕜 (minSmoothness 𝕜 2) g (t, x)) :
     _root_.deriv (fun s => _root_.deriv (fun r => g (s, r)) x) t =
@@ -630,8 +650,8 @@ theorem deriv_deriv_comm {g : 𝕜 × 𝕜 → F'} {t x : 𝕜}
 
 namespace TauCeti
 
-/-- If `u` is `C^(n+1)` at `(a, b)`, then its partial derivative in the first variable along the
-vertical line through `a` is `C^n` at `b`. -/
+/-- If {lean}`u` is $`C^{n+1}` at $`(a, b)`, then its partial derivative in the first variable along
+the vertical line through {lean}`a` is $`C^n` at {lean}`b`. -/
 theorem contDiffAt_deriv_slice_left {n : ℕ∞ω} {u : 𝕜 × E → F'} {a : 𝕜} {b : E}
     (hu : ContDiffAt 𝕜 (n + 1) u (a, b)) :
     ContDiffAt 𝕜 n (fun y ↦ _root_.deriv (fun s ↦ u (s, y)) a) b := by
@@ -641,15 +661,15 @@ theorem contDiffAt_deriv_slice_left {n : ℕ∞ω} {u : 𝕜 × E → F'} {a : �
   exact ((hu.fderiv_right le_rfl).comp b (contDiff_prodMk_right a).contDiffAt).clm_apply
     contDiffAt_const
 
-/-- If `u` is `C^(n+1)`, then its partial derivative in the first variable along every vertical
-line is `C^n`. -/
+/-- If {lean}`u` is $`C^{n+1}`, then its partial derivative in the first variable along every
+vertical line is $`C^n`. -/
 theorem contDiff_deriv_slice_left {n : ℕ∞ω} {u : 𝕜 × E → F'} (hu : ContDiff 𝕜 (n + 1) u)
     (a : 𝕜) : ContDiff 𝕜 n (fun y ↦ _root_.deriv (fun s ↦ u (s, y)) a) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_deriv_slice_left hu.contDiffAt
 
-/-- **The parameter derivative loses one derivative, within a set.** If `G` is `C^n` on `ℝ × s` at
-`(t, u₀)`, then the parameter derivative `u ↦ ∂ᵣ G (r, u)` at `r = t` is `C^m` within `s` at `u₀`,
-for `m + 1 ≤ n`. -/
+/-- *The parameter derivative loses one derivative, within a set.* If {lean}`G` is $`C^n` on
+$`\mathbb{R} \times s` at $`(t, u_0)`, then the parameter derivative $`u \mapsto \partial_r G(r, u)`
+at $`r = t` is $`C^m` within {lean}`s` at {lean}`u₀`, for $`m + 1 \le n`. -/
 theorem contDiffWithinAt_deriv_slice_left {m n : ℕ∞ω} {G : 𝕜 × E → F'} {s : Set E} {t : 𝕜}
     {u₀ : E} (hG : ContDiffWithinAt 𝕜 n G (Set.univ ×ˢ s) (t, u₀)) (hu₀ : u₀ ∈ s)
     (hmn : m + 1 ≤ n) :
@@ -662,10 +682,10 @@ theorem contDiffWithinAt_deriv_slice_left {m n : ℕ∞ω} {G : 𝕜 × E → F'
     fun _ _ ↦ Set.mem_univ _
   simpa only [fderivWithin_univ, fderiv_apply_one_eq_deriv] using h
 
-/-- **Symmetry of the mixed partial derivatives.** Near a point where `u` is `C²` (`C^ω` over a
-field other than `ℝ` or `ℂ`), the derivative in the second variable of the partial derivative of
-`u` in the first variable is the second derivative of `u` in the directions `(1, 0)` and
-`(0, 1)`. -/
+/-- *Symmetry of the mixed partial derivatives.* Near a point where {lean}`u` is $`C^2`
+($`C^{\omega}` over a field other than $`\mathbb{R}` or $`\mathbb{C}`), the derivative in the second
+variable of the partial derivative of {lean}`u` in the first variable is the second derivative of
+{lean}`u` in the directions $`(1, 0)` and $`(0, 1)`. -/
 theorem deriv_deriv_slice_left {n : ℕ∞ω} {u : 𝕜 × 𝕜 → F'} {a t : 𝕜}
     (hu : ContDiffAt 𝕜 n u (a, t)) (hn : minSmoothness 𝕜 2 ≤ n) :
     _root_.deriv (fun r ↦ _root_.deriv (fun s ↦ u (s, r)) a) t =

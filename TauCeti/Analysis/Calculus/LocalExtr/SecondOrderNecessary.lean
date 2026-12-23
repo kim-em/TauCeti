@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second-order necessary condition on the tangent cone
 
-Let `f` be a real function on a real normed space with a local minimum at `x` on a set `s`, and
-stationary at `x`, `fderiv ℝ f x = 0`. Then the Hessian of `f` at `x` is nonnegative on every
-direction of the tangent cone `posTangentConeAt s x`. This is the second-order counterpart of
-Mathlib's first-order condition `IsLocalMinOn.hasFDerivWithinAt_nonneg`, and the necessary
-counterpart of the quadratic growth condition
-`TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`.
+Let $`f` be a real function on a real normed space with a local minimum at $`x` on a set $`s`, and
+stationary at $`x`, $`\operatorname{fderiv}(\mathbb{R}, f, x) = 0`. Then the Hessian of $`f` at $`x`
+is nonnegative on every direction of the tangent cone $`\operatorname{posTangentConeAt}(s, x)`. This
+is the second-order counterpart of Mathlib's first-order condition
+{name}`IsLocalMinOn.hasFDerivWithinAt_nonneg`, and the necessary counterpart of the quadratic growth
+condition
+{name (scope := "TauCeti.Analysis.Calculus.LocalExtr.QuadraticGrowth")}`TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`.
 
-For `s` the whole space it recovers `TauCeti.fderiv_fderiv_self_nonneg_of_isLocalMin` at a critical
-point. For a nonlinear program, `f` is the Lagrangian of a Karush–Kuhn–Tucker multiplier and `s`
-is the part of the feasible set on which the Lagrangian agrees with the objective.
+For $`s` the whole space it recovers
+{name (scope := "TauCeti.Analysis.Calculus.DerivativeTest")}`TauCeti.fderiv_fderiv_self_nonneg_of_isLocalMin`
+at a critical point. For a nonlinear program, $`f` is the Lagrangian of a Karush–Kuhn–Tucker
+multiplier and $`s` is the part of the feasible set on which the Lagrangian agrees with the
+objective.
 
-A tangent direction `d` is a limit of `c n • v n` with `v n → 0` and `x + v n ∈ s`. By the
-second-order Taylor expansion of `f` at `x` with Peano remainder
-(`TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt`), the nonnegative quantities
-`c n ^ 2 * (f (x + v n) - f x)` tend to half the Hessian of `f` at `x` along `d`.
+A tangent direction $`d` is a limit of $`c n \cdot v n` with $`v n \to 0` and $`x + v n \in s`. By
+the second-order Taylor expansion of $`f` at $`x` with Peano remainder
+({name}`TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt`), the nonnegative quantities
+$`c(n)^2 \cdot (f(x + v(n)) - f(x))` tend to half the Hessian of $`f` at $`x` along $`d`.
 
 ## Main statements
 
-* `IsLocalMinOn.fderiv_fderiv_self_nonneg_of_mem_posTangentConeAt`: at a stationary local
-  minimizer on `s`, the Hessian is nonnegative on the tangent cone of `s`.
+* {forward}`IsLocalMinOn.fderiv_fderiv_self_nonneg_of_mem_posTangentConeAt`: at a stationary local
+  minimizer on $`s`, the Hessian is nonnegative on the tangent cone of $`s`.
 
 ## References
 
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Theorem 2.4.
 -/
 
@@ -45,10 +51,11 @@ open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} {f : E → ℝ} {x d : E}
 
-/-- **The second-order necessary condition on a set.** Let `f` have a local minimum at `x` on `s`,
-be differentiable near `x`, and be stationary at `x`. Then the Hessian of `f` at `x` is
-nonnegative on every direction of the tangent cone of `s` at `x`. If the derivative of `f` is not
-differentiable at `x`, the Hessian is zero by Mathlib's convention for `fderiv`. -/
+/-- *The second-order necessary condition on a set.* Let {lean}`f` have a local minimum at {lean}`x`
+on {lean}`s`, be differentiable near {lean}`x`, and be stationary at {lean}`x`. Then the Hessian of
+{lean}`f` at {lean}`x` is nonnegative on every direction of the tangent cone of {lean}`s` at
+{lean}`x`. If the derivative of {lean}`f` is not differentiable at {lean}`x`, the Hessian is zero by
+Mathlib's convention for {name}`fderiv`. -/
 theorem IsLocalMinOn.fderiv_fderiv_self_nonneg_of_mem_posTangentConeAt (hmin : IsLocalMinOn f s x)
     (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (hfx : fderiv ℝ f x = 0)
     (hd : d ∈ posTangentConeAt s x) : 0 ≤ fderiv ℝ (fderiv ℝ f) x d d := by

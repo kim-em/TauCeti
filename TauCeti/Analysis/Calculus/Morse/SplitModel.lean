@@ -13,6 +13,9 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split quadratic model of a Morse flow
@@ -20,11 +23,11 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 This file studies the standard split-quadratic example of a negative-gradient flow.  On a product
 of real Hilbert spaces, put
 
-`q(x, y) = (‖x‖² - ‖y‖²) / 2`.
+$`q(x, y) = \frac{\|x\|^2 - \|y\|^2}{2}`.
 
-Its gradient is `(x, -y)`, so its negative-gradient flow is
+Its gradient is $`(x, -y)`, so its negative-gradient flow is
 
-`φ t (x, y) = (exp (-t) • x, exp t • y)`.
+$`\varphi t (x, y) = (\exp (-t) \cdot x, \exp t \cdot y)`.
 
 The explicit flow and its stable and unstable set formulas are defined for real topological
 modules with continuous scalar multiplication; only the expanding factor needs to be Hausdorff.
@@ -36,22 +39,25 @@ and Hessian determine the corresponding linearized gradient flow and its contrac
 
 ## Main declarations
 
-* `TauCeti.splitQuadratic`: the standard split quadratic function.
-* `TauCeti.gradient_splitQuadratic`: its gradient is `(x, -y)`.
-* `TauCeti.lipschitzWith_gradient_splitQuadratic`: its gradient is globally `1`-Lipschitz.
-* `TauCeti.isNondegenerateCriticalPoint_splitQuadratic_zero`: the origin is nondegenerate.
-* `TauCeti.splitQuadraticFlow`: its explicit negative-gradient flow.
-* `TauCeti.strictAnti_sum_sq_sub_sum_sq_splitQuadraticFlow`: on coordinate spaces, the quadratic
-  form `Σᵢ uᵢ² - Σⱼ vⱼ²` strictly decreases along the orbits of the flow other than the origin.
-* `Flow.isNegativeGradient_splitQuadraticFlow`: the flow solves the negative-gradient equation.
-* `TauCeti.negativeGradientFlow_splitQuadratic`: the general construction of the negative gradient
-  flow returns this explicit flow.
-* `Flow.stableSet_splitQuadraticFlow_zero`: the stable set is the first coordinate plane.
-* `Flow.unstableSet_splitQuadraticFlow_zero`: the unstable set is the second coordinate plane.
+* {forward}`TauCeti.splitQuadratic`: the standard split quadratic function.
+* {forward}`TauCeti.gradient_splitQuadratic`: its gradient is $`(x, -y)`.
+* {forward}`TauCeti.lipschitzWith_gradient_splitQuadratic`: its gradient is globally $`1`-Lipschitz.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_splitQuadratic_zero`: the origin is nondegenerate.
+* {forward}`TauCeti.splitQuadraticFlow`: its explicit negative-gradient flow.
+* {forward}`TauCeti.strictAnti_sum_sq_sub_sum_sq_splitQuadraticFlow`: on coordinate spaces, the
+  quadratic form $`\Sigma_i u_i^2 - \Sigma_j v_j^2` strictly decreases along the orbits of the flow
+  other than the origin.
+* {forward}`Flow.isNegativeGradient_splitQuadraticFlow`: the flow solves the negative-gradient
+  equation.
+* {forward}`TauCeti.negativeGradientFlow_splitQuadratic`: the general construction of the negative
+  gradient flow returns this explicit flow.
+* {forward}`Flow.stableSet_splitQuadraticFlow_zero`: the stable set is the first coordinate plane.
+* {forward}`Flow.unstableSet_splitQuadraticFlow_zero`: the unstable set is the second coordinate
+  plane.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 1--2.
 -/
 
@@ -71,7 +77,7 @@ section Quadratic
 variable [NormedAddCommGroup Eₛ] [NormedAddCommGroup Eᵤ]
 
 /-- The standard split quadratic function, positive on the first factor and negative on the
-second.  The factor `2⁻¹` normalizes its gradient to `(x, -y)`. -/
+second.  The factor $`2^{-1}` normalizes its gradient to $`(x, -y)`. -/
 def splitQuadratic (z : WithLp 2 (Eₛ × Eᵤ)) : ℝ :=
   (‖z.fst‖ ^ 2 - ‖z.snd‖ ^ 2) / 2
 
@@ -120,7 +126,7 @@ theorem gradient_splitQuadratic_eq_zero_iff [InnerProductSpace ℝ Eₛ] [InnerP
     simp
 
 /-- The gradient of the split quadratic function is an isometry of the underlying space, hence in
-particular globally `1`-Lipschitz.  This is the hypothesis under which the negative gradient flow
+particular globally $`1`-Lipschitz.  This is the hypothesis under which the negative gradient flow
 of a function exists on the whole line. -/
 theorem lipschitzWith_gradient_splitQuadratic [InnerProductSpace ℝ Eₛ] [InnerProductSpace ℝ Eᵤ]
     [CompleteSpace Eₛ] [CompleteSpace Eᵤ] :
@@ -167,7 +173,7 @@ variable [TopologicalSpace Eₛ] [TopologicalSpace Eᵤ]
 
 /-- The standard split hyperbolic flow. Its first coordinate contracts in forward time and its
 second coordinate contracts in backward time. On real Hilbert spaces it is the negative-gradient
-flow of `splitQuadratic`. -/
+flow of {name}`splitQuadratic`. -/
 def splitQuadraticFlow : _root_.Flow ℝ (WithLp 2 (Eₛ × Eᵤ)) where
   toFun t z := WithLp.toLp 2 (Real.exp (-t) • z.fst, Real.exp t • z.snd)
   cont' := by fun_prop
@@ -192,10 +198,11 @@ section Coordinates
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **The coordinate quadratic form decreases along the split flow.** On coordinate spaces, the
-quadratic form `Σᵢ uᵢ² - Σⱼ vⱼ²`, which is twice `TauCeti.splitQuadratic` for the Euclidean norms,
-is strictly decreasing along the orbit of the split flow through any point other than the origin.
-In particular an orbit other than the origin meets each level of this form at most once. -/
+/-- *The coordinate quadratic form decreases along the split flow.* On coordinate spaces, the
+quadratic form $`\Sigma_i u_i^2 - \Sigma_j v_j^2`, which is twice {name}`TauCeti.splitQuadratic` for
+the Euclidean norms, is strictly decreasing along the orbit of the split flow through any point
+other than the origin. In particular an orbit other than the origin meets each level of this form at
+most once. -/
 theorem strictAnti_sum_sq_sub_sum_sq_splitQuadraticFlow {z : WithLp 2 ((ι → ℝ) × (κ → ℝ))}
     (hz : z ≠ 0) :
     StrictAnti fun t ↦
@@ -237,7 +244,7 @@ section GradientFlow
 variable [NormedAddCommGroup Eₛ] [NormedAddCommGroup Eᵤ]
 
 /-- Every orbit of the explicit split flow solves the negative-gradient equation for
-`TauCeti.splitQuadratic`. -/
+{name}`TauCeti.splitQuadratic`. -/
 theorem Flow.isNegativeGradient_splitQuadraticFlow
     [InnerProductSpace ℝ Eₛ] [InnerProductSpace ℝ Eᵤ]
     [CompleteSpace Eₛ] [CompleteSpace Eᵤ] :

@@ -7,39 +7,45 @@ module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals nonpositive on the tangent cone
 
-Let `S` be a set in a finite-dimensional real normed space `E` and `x` a point. A continuous
-linear functional `φ` that is nonpositive on the tangent cone `posTangentConeAt S x` is, along `S`,
-nonpositive up to a term of order `o(‖y - x‖)`: for every `ε > 0`, eventually
-`φ (y - x) ≤ ε * ‖y - x‖` for `y ∈ S` near `x`. The proof normalizes a sequence violating the bound
-and extracts a limit on the unit sphere, which is compact; the limit is a tangent direction on
-which `φ` is positive.
+Let $`S` be a set in a finite-dimensional real normed space $`E` and $`x` a point. A continuous
+linear functional $`\varphi` that is nonpositive on the tangent cone
+$`\operatorname{posTangentConeAt}(S, x)` is, along $`S`, nonpositive up to a term of order
+$`o(\|y - x\|)`: for every $`\varepsilon > 0`, eventually
+$`\varphi(y - x) \le \varepsilon \|y - x\|` for $`y \in S` near $`x`. The proof normalizes a
+sequence violating the bound and extracts a limit on the unit sphere, which is compact; the limit is
+a tangent direction on which $`\varphi` is positive.
 
-Consequently such a `φ` is the negated derivative at `x` of a function minimized on `S` at `x`,
-namely `y ↦ -φ (y - x) + max (φ (y - x)) 0` on `S` and `y ↦ -φ (y - x)` off `S`. Conversely, the
-negated derivative of a function with a local minimum on `S` at `x` is nonpositive on the tangent
-cone (Mathlib's `IsLocalMinOn.hasFDerivWithinAt_nonneg`). So the polar of the tangent cone consists
-exactly of the negated derivatives of the functions minimized on `S` at `x`. This is the step of the
+Consequently such a $`\varphi` is the negated derivative at $`x` of a function minimized on $`S` at
+$`x`, namely $`y \mapsto -\varphi (y - x) + \max (\varphi (y - x)) 0` on $`S` and
+$`y \mapsto -\varphi (y - x)` off $`S`. Conversely, the negated derivative of a function with a
+local minimum on $`S` at $`x` is nonpositive on the tangent cone (Mathlib's
+{name}`IsLocalMinOn.hasFDerivWithinAt_nonneg`). So the polar of the tangent cone consists exactly of
+the negated derivatives of the functions minimized on $`S` at $`x`. This is the step of the
 Gould–Tolle theorem of nonlinear programming that produces, from a functional nonpositive on the
 tangent cone of a feasible set, an objective with a local minimum there.
 
-The point `x` need not lie in `S`.
+The point $`x` need not lie in $`S`.
 
 ## Main statements
 
-* `TauCeti.eventually_apply_sub_le_mul_norm_sub_of_posTangentConeAt`: a functional nonpositive on
-  the tangent cone is at most `ε * ‖y - x‖` at the points `y ∈ S` near `x`.
-* `TauCeti.exists_hasFDerivAt_neg_isMinOn_iff`: `φ` is nonpositive on the tangent cone if and only
-  if `-φ` is the derivative at `x` of a function minimized on `S` at `x`.
+* {forward}`TauCeti.eventually_apply_sub_le_mul_norm_sub_of_posTangentConeAt`: a functional
+  nonpositive on the tangent cone is at most $`\varepsilon \cdot \|y - x\|` at the points $`y \in S`
+  near $`x`.
+* {forward}`TauCeti.exists_hasFDerivAt_neg_isMinOn_iff`: $`\varphi` is nonpositive on the tangent
+  cone if and only if $`-\varphi` is the derivative at $`x` of a function minimized on $`S` at $`x`.
 
 ## References
 
 * F. J. Gould and J. W. Tolle, *A necessary and sufficient qualification for constrained
   optimization*, SIAM J. Appl. Math. 20 (1971), 164–172.
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer, 1998,
   Theorem 6.11.
 * D. P. Bertsekas and A. E. Ozdaglar, *Pseudonormality and a Lagrange multiplier theory for
   constrained optimization*, J. Optim. Theory Appl. 114 (2002), 287–343, pp. 292–293.
@@ -54,8 +60,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {S : Set E} {x : E} {φ : StrongDual ℝ E}
 
-/-- A continuous linear functional nonpositive on the tangent cone of `S` at `x` is at most
-`ε * ‖y - x‖` at the points `y ∈ S` near `x`, for every `ε > 0`. -/
+/-- A continuous linear functional nonpositive on the tangent cone of {lean}`S` at {lean}`x` is at
+most $`\varepsilon \cdot \|y - x\|` at the points $`y \in S` near {lean}`x`, for every
+$`\varepsilon > 0`. -/
 theorem eventually_apply_sub_le_mul_norm_sub_of_posTangentConeAt
     (hφ : ∀ d ∈ posTangentConeAt S x, φ d ≤ 0) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y in 𝓝[S] x, φ (y - x) ≤ ε * ‖y - x‖ := by
@@ -86,9 +93,10 @@ theorem eventually_apply_sub_le_mul_norm_sub_of_posTangentConeAt
     linarith
   linarith [hφ v hv]
 
-/-- **Functionals nonpositive on the tangent cone are negated derivatives of functions minimized
-on the set.** A continuous linear functional `φ` is nonpositive on the tangent cone of `S` at `x`
-if and only if some function `f` with derivative `-φ` at `x` attains its minimum on `S` at `x`. -/
+/-- *Functionals nonpositive on the tangent cone are negated derivatives of functions minimized on
+the set.* A continuous linear functional {lean}`φ` is nonpositive on the tangent cone of {lean}`S`
+at {lean}`x` if and only if some function $`f` with derivative $`-\varphi` at {lean}`x` attains its
+minimum on {lean}`S` at {lean}`x`. -/
 theorem exists_hasFDerivAt_neg_isMinOn_iff :
     (∃ f : E → ℝ, HasFDerivAt f (-φ) x ∧ IsMinOn f S x) ↔
       ∀ d ∈ posTangentConeAt S x, φ d ≤ 0 := by

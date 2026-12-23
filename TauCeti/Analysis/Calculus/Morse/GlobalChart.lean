@@ -12,34 +12,38 @@ public import TauCeti.Analysis.Calculus.Morse.Stable
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.ContDiff.Translation
 import TauCeti.Dynamics.Flow.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global stable and unstable sets are embedded `C^n` submanifolds
+# Global stable and unstable sets are embedded $`C^n` submanifolds
 
-Let `x` be a nondegenerate critical point of a globally `C^(n+1)` function `f` on a
-finite-dimensional real inner product space whose gradient is globally Lipschitz. This file
-shows that the stable and unstable sets of `x` under the negative-gradient flow are embedded
-`C^n` submanifolds of the ambient space: every point of the stable set has a `C^n` ambient chart,
-with `C^n` inverse, carrying the stable set onto the stable Hessian subspace, and likewise for
-the unstable set. The case `n = 1`, a globally `C²` function, gives `C¹` charts. Their
-dimensions are `finrank E - morseIndex f x` and `morseIndex f x`
-(`IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex` and
-`finrank_unstableLinearSubspace`).
+Let $`x` be a nondegenerate critical point of a globally $`C^{n+1}` function $`f` on a
+finite-dimensional real inner product space whose gradient is globally Lipschitz. This file shows
+that the stable and unstable sets of $`x` under the negative-gradient flow are embedded $`C^n`
+submanifolds of the ambient space: every point of the stable set has a $`C^n` ambient chart, with
+$`C^n` inverse, carrying the stable set onto the stable Hessian subspace, and likewise for the
+unstable set. The case $`n = 1`, a globally $`C^2` function, gives $`C^1` charts. Their dimensions
+are $`\operatorname{finrank}(E) - \operatorname{morseIndex}(f, x)` and
+$`\operatorname{morseIndex}(f, x)`
+({name (full := TauCeti.IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex)}`IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex`
+and {name (full := ContDiffAt.finrank_unstableLinearSubspace)}`finrank_unstableLinearSubspace`).
 
 The proof has two steps.
 
-* **Near `x` the stable set is the local stable disk.** Since a nondegenerate critical point is
-  isolated, `‖∇ f‖` is bounded below by some `c > 0` on a thin annulus around `x`. A trajectory
-  that crosses the annulus loses at least `c` times its width in value
-  (`Flow.IsNegativeGradient.dist_le_of_mem_stableSet`), so a point of the stable set close to
-  `x` and with value close to `f x` never leaves the ball: it belongs to the confined local
+* *Near $`x` the stable set is the local stable disk.* Since a nondegenerate critical point is
+  isolated, $`\|\nabla f\|` is bounded below by some $`c > 0` on a thin annulus around $`x`. A
+  trajectory that crosses the annulus loses at least $`c` times its width in value
+  ({name}`Flow.IsNegativeGradient.dist_le_of_mem_stableSet`), so a point of the stable set close to
+  $`x` and with value close to $`f(x)` never leaves the ball: it belongs to the confined local
   stable set of the Lyapunov--Perron construction.
-* **Transport along the flow.** On that neighbourhood, the local straightening chart of
-  `IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt`, read in the
-  displacement from `x`, straightens the stable set; it is tangent to the identity at `x`. A
-  point `y` of the stable set reaches its domain at some time `T`, and composing it with the
-  time-`T` flow, a `C^n` diffeomorphism of the ambient space, straightens the stable set
-  around `y`.
+* *Transport along the flow.* On that neighbourhood, the local straightening chart of
+  {name (full := TauCeti.IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt)}`IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt`,
+  read in the displacement from $`x`, straightens the stable set; it is tangent to the identity at
+  $`x`. A point $`y` of the stable set reaches its domain at some time $`T`, and composing it with
+  the time-$`T` flow, a $`C^n` diffeomorphism of the ambient space, straightens the stable set
+  around $`y`.
 
 Without the first step the transported chart would only straighten the part of the stable set
 lying in the transported local disk; points of the stable set accumulating from far along the
@@ -47,23 +51,25 @@ flow could otherwise break embeddedness. For a gradient flow they cannot.
 
 ## Main declarations
 
-* `IsNondegenerateCriticalPoint.exists_forall_le_norm_gradient`: the gradient is bounded below on
-  thin annuli around a nondegenerate critical point.
-* `IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet` and
-  `IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_unstableSet`: near a
-  nondegenerate critical point, stable and unstable trajectories stay in a given ball.
-* `IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id` and
-  `IsNondegenerateCriticalPoint.exists_unstableSet_chart_hasFDerivAt_id`: at the critical point
-  itself, the straightening charts can be taken with derivative the identity.
-* `IsNondegenerateCriticalPoint.exists_stableSet_chart`: for a globally `C^(n+1)`
-  function, every point of the global stable set has a `C^n` straightening chart onto the stable
-  Hessian subspace.
-* `IsNondegenerateCriticalPoint.exists_unstableSet_chart`: the same for the unstable
-  set and the unstable Hessian subspace.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_forall_le_norm_gradient)}`IsNondegenerateCriticalPoint.exists_forall_le_norm_gradient`:
+  the gradient is bounded below on thin annuli around a nondegenerate critical point.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet)}`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_unstableSet)}`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_unstableSet`:
+  near a nondegenerate critical point, stable and unstable trajectories stay in a given ball.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id)}`IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart_hasFDerivAt_id)}`IsNondegenerateCriticalPoint.exists_unstableSet_chart_hasFDerivAt_id`:
+  at the critical point itself, the straightening charts can be taken with derivative the identity.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart)}`IsNondegenerateCriticalPoint.exists_stableSet_chart`:
+  for a globally $`C^{n+1}` function, every point of the global stable set has a $`C^n`
+  straightening chart onto the stable Hessian subspace.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart)}`IsNondegenerateCriticalPoint.exists_unstableSet_chart`:
+  the same for the unstable set and the unstable Hessian subspace.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -79,9 +85,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace IsNondegenerateCriticalPoint
 
-/-- Around a nondegenerate critical point the gradient is bounded below on thin annuli: inside
-any given radius there is an annulus `ρ / 2 < dist w x < ρ` on which `c ≤ ‖∇ f w‖` for some
-positive `c`. -/
+/-- Around a nondegenerate critical point the gradient is bounded below on thin annuli: inside any
+given radius there is an annulus $`\rho / 2 < \operatorname{dist} w x < \rho` on which
+$`c \le \|\nabla f w\|` for some positive $`c`. -/
 theorem exists_forall_le_norm_gradient (h : IsNondegenerateCriticalPoint f x) {r : ℝ}
     (hr : 0 < r) :
     ∃ ρ > 0, ρ ≤ r ∧ ∃ c > 0, ∀ w, ρ / 2 < dist w x → dist w x < ρ → c ≤ ‖∇ f w‖ := by
@@ -107,10 +113,10 @@ theorem exists_forall_le_norm_gradient (h : IsNondegenerateCriticalPoint f x) {r
 
 variable {φ : _root_.Flow ℝ E}
 
-/-- **Near a nondegenerate critical point, stable trajectories stay close.** For every radius
-`r > 0`, every point near the critical point `x` whose negative-gradient trajectory converges to
-`x` remains within distance `r` of `x` at all nonnegative times. Thus, near `x`, the stable set
-coincides with the local stable set of trajectories confined to a ball. -/
+/-- *Near a nondegenerate critical point, stable trajectories stay close.* For every radius
+$`r > 0`, every point near the critical point {lean}`x` whose negative-gradient trajectory converges
+to {lean}`x` remains within distance {lean}`r` of {lean}`x` at all nonnegative times. Thus, near
+{lean}`x`, the stable set coincides with the local stable set of trajectories confined to a ball. -/
 theorem eventually_forall_dist_le_of_mem_stableSet (h : IsNondegenerateCriticalPoint f x)
     (hφ : Flow.IsNegativeGradient φ f) (hd : Differentiable ℝ f) {r : ℝ} (hr : 0 < r) :
     ∀ᶠ z in 𝓝 x, z ∈ Flow.stableSet φ x → ∀ t, 0 ≤ t → dist (φ t z) x ≤ r := by
@@ -121,9 +127,9 @@ theorem eventually_forall_dist_le_of_mem_stableSet (h : IsNondegenerateCriticalP
   exact (hφ.dist_le_of_mem_stableSet hz (fun _ ↦ hd _) hd.continuous.continuousAt hc.le hgrad
     (mem_ball.1 hzb).le hzf ht).trans hρr
 
-/-- **Near a nondegenerate critical point, unstable trajectories stay close in backward time.**
+/-- *Near a nondegenerate critical point, unstable trajectories stay close in backward time.*
 The backward-time counterpart of
-`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet`. -/
+{name}`IsNondegenerateCriticalPoint.eventually_forall_dist_le_of_mem_stableSet`. -/
 theorem eventually_forall_dist_le_of_mem_unstableSet (h : IsNondegenerateCriticalPoint f x)
     (hφ : Flow.IsNegativeGradient φ f) (hd : Differentiable ℝ f) {r : ℝ} (hr : 0 < r) :
     ∀ᶠ z in 𝓝 x, z ∈ Flow.unstableSet φ x → ∀ t, t ≤ 0 → dist (φ t z) x ≤ r := by
@@ -136,11 +142,11 @@ theorem eventually_forall_dist_le_of_mem_unstableSet (h : IsNondegenerateCritica
 
 variable {K : ℝ≥0}
 
-/-- **A stable-set chart at the critical point, tangent to the identity.** For a globally
-`C^(n+1)` function with globally Lipschitz gradient and a nondegenerate critical point `x`, there
-is a `C^n` ambient chart around `x`, with `C^n` inverse and derivative the identity at `x`,
-carrying the stable set of `x` onto the stable Hessian subspace. Near `x` the tangent spaces of
-the stable set are therefore close to the stable Hessian subspace. -/
+/-- *A stable-set chart at the critical point, tangent to the identity.* For a globally $`C^{n+1}`
+function with globally Lipschitz gradient and a nondegenerate critical point {lean}`x`, there is a
+$`C^n` ambient chart around {lean}`x`, with $`C^n` inverse and derivative the identity at {lean}`x`,
+carrying the stable set of {lean}`x` onto the stable Hessian subspace. Near {lean}`x` the tangent
+spaces of the stable set are therefore close to the stable Hessian subspace. -/
 theorem exists_stableSet_chart_hasFDerivAt_id (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hfs : ContDiff ℝ (n + 1) f) (hf : LipschitzWith K (∇ f)) :
     ∃ e : OpenPartialHomeomorph E E, x ∈ e.source ∧
@@ -167,10 +173,10 @@ theorem exists_stableSet_chart_hasFDerivAt_id (h : IsNondegenerateCriticalPoint 
       ⟨w - x, (mem_localInvariantSet_Ici_iff_negativeGradientFlow hf _).2 (by rwa [hxw]), rfl⟩
     simpa only [hxw] using this
 
-/-- **An unstable-set chart at the critical point, tangent to the identity.** The backward-time
-counterpart of `IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id`: a `C^n`
-ambient chart around `x`, with `C^n` inverse and derivative the identity at `x`, carrying the
-unstable set of `x` onto the unstable Hessian subspace. -/
+/-- *An unstable-set chart at the critical point, tangent to the identity.* The backward-time
+counterpart of {name}`IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id`: a $`C^n`
+ambient chart around {lean}`x`, with $`C^n` inverse and derivative the identity at {lean}`x`,
+carrying the unstable set of {lean}`x` onto the unstable Hessian subspace. -/
 theorem exists_unstableSet_chart_hasFDerivAt_id (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hfs : ContDiff ℝ (n + 1) f) (hf : LipschitzWith K (∇ f)) :
     ∃ e : OpenPartialHomeomorph E E, x ∈ e.source ∧
@@ -197,11 +203,11 @@ theorem exists_unstableSet_chart_hasFDerivAt_id (h : IsNondegenerateCriticalPoin
       ⟨w - x, (mem_localInvariantSet_Iic_iff_negativeGradientFlow hf _).2 (by rwa [hxw]), rfl⟩
     simpa only [hxw] using this
 
-/-- **The stable set of a Morse critical point is an embedded `C^n` submanifold.** For a globally
-`C^(n+1)` function with globally Lipschitz gradient, every point `y` of the stable set of a
-nondegenerate critical point `x` under the negative-gradient flow has a `C^n` ambient chart,
-with `C^n` inverse, carrying the stable set onto the stable Hessian subspace, whose dimension is
-`finrank E - morseIndex f x`. -/
+/-- *The stable set of a Morse critical point is an embedded $`C^n` submanifold.* For a globally
+$`C^{n+1}` function with globally Lipschitz gradient, every point {lean}`y` of the stable set of a
+nondegenerate critical point {lean}`x` under the negative-gradient flow has a $`C^n` ambient chart,
+with $`C^n` inverse, carrying the stable set onto the stable Hessian subspace, whose dimension is
+$`\operatorname{finrank}(E) - \operatorname{morseIndex}(f, x)`. -/
 theorem exists_stableSet_chart (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hfs : ContDiff ℝ (n + 1) f) (hf : LipschitzWith K (∇ f)) {y : E}
     (hy : y ∈ Flow.stableSet (negativeGradientFlow f hf) x) :
@@ -215,9 +221,9 @@ theorem exists_stableSet_chart (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
   exact exists_chart_of_isInvariant (contDiff_negativeGradientFlow_apply f hf hfs)
     (Flow.isInvariant_stableSet _ x) heC heCs heS hT
 
-/-- **The unstable set of a Morse critical point is an embedded `C^n` submanifold.** The
-backward-time counterpart of `IsNondegenerateCriticalPoint.exists_stableSet_chart`:
-every point of the unstable set has a `C^n` ambient chart, with `C^n` inverse, carrying the
+/-- *The unstable set of a Morse critical point is an embedded $`C^n` submanifold.* The
+backward-time counterpart of {name}`IsNondegenerateCriticalPoint.exists_stableSet_chart`:
+every point of the unstable set has a $`C^n` ambient chart, with $`C^n` inverse, carrying the
 unstable set onto the unstable Hessian subspace, whose dimension is the Morse index. -/
 theorem exists_unstableSet_chart (h : IsNondegenerateCriticalPoint f x) {n : ℕ}
     (hfs : ContDiff ℝ (n + 1) f) (hf : LipschitzWith K (∇ f)) {y : E}

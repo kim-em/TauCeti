@@ -20,7 +20,8 @@ set_option doc.verso true
 # Nonlinear higher-order jet coordinate changes
 
 In local bundle coordinates an $`r`-jet at a base point is represented by a tuple
-`j : (i : Fin (r + 1)) → E [×i.val]→L[𝕜] F` of value and derivative data through order $`r`, where
+$`j : (i : \operatorname{Fin}(r + 1)) \to E[\times i] \to L[\Bbbk]\, F` of value and derivative
+data through order $`r`, where
 $`j(0)(0)` is the field value. If $`h : E' \to E` changes base coordinates and
 $`g : E' \times F \to G` changes fibre coordinates (possibly nonlinearly and depending on the base
 point), a local section $`s` transforms into $`y \mapsto g(y, s(h(y)))`.

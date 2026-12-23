@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import TauCeti.Analysis.Calculus.TangentCone.Basic
 
+set_option doc.verso true
+
 /-!
 # Tangent cones of sets lying above a graph
 
@@ -19,7 +21,7 @@ graph. If it has full dimension relative to the graph, equality follows.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 32.5.
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 32.5.
 -/
 
 public section

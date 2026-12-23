@@ -17,34 +17,37 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.ApproximateBound
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.Topology.UniformSpace.UniformConvergence.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of translates along a strip with vanishing derivatives on windows
 
-Let `w i : ℝ × ℝ → F` be `C¹` maps into a Banach space, and translate them along the first
-coordinate by parameters `s_i`, so that the translated windows `[a + s_i, b + s_i] × [0, 1]`
-eventually lie in the domain where the `w i` are `C¹`. Suppose that the translates
-`z ↦ w i (z + (s_i, 0))` converge locally uniformly on the strip `ℝ × [0, 1]` to a map `v`.
+Let $`w i : \mathbb{R} \times \mathbb{R} \to F` be $`C^1` maps into a Banach space, and translate
+them along the first coordinate by parameters $`s_i`, so that the translated windows
+$`[a + s_i, b + s_i] \times [0, 1]` eventually lie in the domain where the $`w_i` are $`C^1`.
+Suppose that the translates $`z \mapsto w i (z + (s_i, 0))` converge locally uniformly on the strip
+$`\mathbb{R} \times [0, 1]` to a map $`v`.
 
-* If the `L¹` norm of `∂_s w i` over every translated window tends to zero, then `v` does not
-  depend on the first coordinate
-  (`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add`): along each
-  horizontal segment the variation of `w i` is the integral of `∂_s w i`.
-* If moreover the `L¹` norm of the defect `∂_t w i - Φ(t, w i)` over the windows of width one
-  tends to zero, for a continuous time-dependent vector field `Φ`, then `x(t) = v(0, t)` solves
-  the integral equation `x(t₂) - x(t₁) = ∫_{t₁}^{t₂} Φ(t, x(t)) dt` and hence the differential
-  equation `x' = Φ(t, x)` on `[0, 1]`
-  (`TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`):
-  along each vertical segment the defect from the integral equation is the integral of
-  `∂_t w i - Φ(t, w i)`.
+* If the $`L^1` norm of $`\partial_s w_i` over every translated window tends to zero, then $`v` does
+  not depend on the first coordinate ({forward}`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add`):
+  along each horizontal segment the variation of $`w_i` is the integral of $`\partial_s w_i`.
+* If moreover the $`L^1` norm of the defect $`\partial_t w_i - \Phi(t, w_i)` over the windows of
+  width one tends to zero, for a continuous time-dependent vector field $`\Phi`, then
+  $`x(t) = v(0, t)` solves the integral equation
+  $`x(t_2) - x(t_1) = \int_{t_1}^{t_2} \Phi(t, x(t)) dt` and hence the differential equation
+  $`x' = \Phi(t, x)` on $`[0, 1]`
+  ({forward}`TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`): along each vertical
+  segment the defect from the integral equation is the integral of $`\partial_t w_i - \Phi(t, w_i)`.
 
-On windows of bounded measure, convergence to zero in `L²` implies convergence to zero in `L¹`
-(`TauCeti.MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setLIntegral_ofReal_norm_sq`,
+On windows of bounded measure, convergence to zero in $`L^2` implies convergence to zero in $`L^1`
+({name}`TauCeti.MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setLIntegral_ofReal_norm_sq`,
 specialized to the translated windows in
-`TauCeti.tendsto_setLIntegral_enorm_Icc_prod_of_tendsto_setLIntegral_ofReal_norm_sq`), which is the
-form in which energy bounds supply the hypotheses.
+{forward}`TauCeti.tendsto_setLIntegral_enorm_Icc_prod_of_tendsto_setLIntegral_ofReal_norm_sq`),
+which is the form in which energy bounds supply the hypotheses.
 
-These are the analytic steps of the breaking of Floer cylinders along necks, where `Φ` is a
+These are the analytic steps of the breaking of Floer cylinders along necks, where $`\Phi` is a
 Hamiltonian vector field and the derivative bounds come from the vanishing of the energy over the
 windows. Stated for maps into a Banach space, they apply both to Floer cylinders in a symplectic
 vector space and to Floer cylinders in a manifold read through an embedding into a vector space.
@@ -57,9 +60,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **`L²` control gives `L¹` control on translated windows.** On the windows
-`[a + s_i, b + s_i] × [c, d]`, which all have measure `(b - a) (d - c)`, if the `L²` norms of `g i`
-tend to zero then so do their `L¹` norms. -/
+/-- *$`L^2` control gives $`L^1` control on translated windows.* On the windows
+$`[a + s_i, b + s_i] \times [c, d]`, which all have measure $`(b - a)(d - c)`, if the $`L^2` norms
+of $`g_i` tend to zero then so do their $`L^1` norms. -/
 theorem tendsto_setLIntegral_enorm_Icc_prod_of_tendsto_setLIntegral_ofReal_norm_sq {ι F : Type*}
     [NormedAddCommGroup F] {l : Filter ι} {s : ι → ℝ} {a b c d : ℝ} {g : ι → ℝ × ℝ → F}
     (hg : ∀ᶠ i in l,
@@ -77,9 +80,10 @@ theorem tendsto_setLIntegral_enorm_Icc_prod_of_tendsto_setLIntegral_ofReal_norm_
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {U : Set (ℝ × ℝ)} {w : ℝ × ℝ → F}
 
-/-- Along a horizontal segment the variation of a `C¹` map `w` is the integral of `∂_s w`.
-Integrating over `t ∈ [0, 1]`, the variation between the two vertical sides of `[α, β] × [0, 1]` is
-controlled by the `L¹` norm of `∂_s w` over the rectangle. -/
+/-- Along a horizontal segment the variation of a $`C^1` map {lean}`w` is the integral of
+$`\partial_s w`. Integrating over $`t \in [0, 1]`, the variation between the two vertical sides of
+$`[\alpha, \beta] \times [0, 1]` is controlled by the $`L^1` norm of $`\partial_s w` over the
+rectangle. -/
 theorem setLIntegral_edist_le_setLIntegral_enorm_fderiv (hU : IsOpen U) (hw : ContDiffOn ℝ 1 w U)
     {α β : ℝ} (hαβ : α ≤ β) (hR : Icc α β ×ˢ Icc 0 1 ⊆ U) :
     ∫⁻ t in Icc (0 : ℝ) 1, edist (w (β, t)) (w (α, t)) ≤
@@ -100,10 +104,11 @@ theorem setLIntegral_edist_le_setLIntegral_enorm_fderiv (hU : IsOpen U) (hw : Co
     intervalIntegral.integral_of_le hαβ]
   exact (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono_set Ioc_subset_Icc_self)
 
-/-- Along a vertical segment `{r} × [t₁, t₂]` the defect of a `C¹` map `w` from the integral
-equation of the time-dependent vector field `Φ` is the integral of `∂_t w - Φ(t, w)`. Integrating
-over `r ∈ [α, β]`, the defect is controlled by the `L¹` norm of `∂_t w - Φ(t, w)` over the rectangle
-`[α, β] × [0, 1]`. -/
+/-- Along a vertical segment $`\{r\} \times [t_1, t_2]` the defect of a $`C^1` map {lean}`w` from
+the integral equation of the time-dependent vector field {lean}`Φ` is the integral of
+$`\partial_t w - \Phi(t, w)`. Integrating over $`r \in [\alpha, \beta]`, the defect is controlled by
+the $`L^1` norm of $`\partial_t w - \Phi(t, w)` over the rectangle $`[\alpha, \beta] \times [0, 1]`.
+-/
 theorem setLIntegral_enorm_sub_sub_integral_le {Φ : ℝ × F → F} (hΦ : Continuous Φ)
     (hU : IsOpen U) (hw : ContDiffOn ℝ 1 w U) {α β t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (ht : t₁ ≤ t₂)
     (ht₂ : t₂ ≤ 1) (hR : Icc α β ×ˢ Icc 0 1 ⊆ U) :
@@ -134,11 +139,13 @@ theorem setLIntegral_enorm_sub_sub_integral_le {Φ : ℝ × F → F} (hΦ : Cont
 
 variable {ι : Type*} {l : Filter ι} [l.NeBot] {w : ι → ℝ × ℝ → F} {s : ι → ℝ} {v : ℝ × ℝ → F}
 
-/-- **Translates with vanishing `∂_s` on windows have a limit independent of `s`.** Let each
-`w i` be `C¹` on an open set `U`, let the translated windows `[a + s_i, b + s_i] × [0, 1]`
-eventually lie in `U`, and let the `L¹` norm of `∂_s w i` over them tend to zero. If the
-translates `z ↦ w i (z + (s_i, 0))` converge locally uniformly on the strip `ℝ × [0, 1]` to `v`,
-then `v (r, t) = v (0, t)`. -/
+/-- *Translates with vanishing $`\partial_s` on windows have a limit independent of {lean}`s`.* Let
+each $`w_i` be $`C^1` on an open set {lean}`U`, let the translated windows
+$`[a + s_i, b + s_i] \times [0, 1]` eventually lie in {lean}`U`, and let the $`L^1` norm of
+$`\partial_s w_i` over them tend to zero. If the translates $`z \mapsto w i (z + (s_i, 0))` converge
+locally uniformly on the strip $`\mathbb{R} \times [0, 1]` to {lean}`v`, then
+{lean}`v (r, t) = v (0, t)`.
+-/
 theorem eq_of_tendstoLocallyUniformlyOn_comp_add (hU : IsOpen U)
     (hw : ∀ i, ContDiffOn ℝ 1 (w i) U)
     (hW : ∀ a b : ℝ, ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ Icc 0 1 ⊆ U)
@@ -187,10 +194,10 @@ theorem eq_of_tendstoLocallyUniformlyOn_comp_add (hU : IsOpen U)
   · exact key hr t ht
 
 omit [CompleteSpace F] [l.NeBot] in
-/-- The defect of the integral equation of `Φ` along the limit path `v (0, ·)` is eventually, for
-almost every `r ∈ [0, 1]`, at most `ε` more than the defect of `w i` along the segment
-`{r + s i} × [t₁, t₂]`, by the uniform convergence of the translates and of the vector field along
-them. -/
+/-- The defect of the integral equation of {lean}`Φ` along the limit path $`v (0, \cdot)` is
+eventually, for almost every $`r \in [0, 1]`, at most {lean}`ε` more than the defect of $`w_i` along
+the segment $`\{r + s_i\} \times [t_1, t_2]`, by the uniform convergence of the translates and of
+the vector field along them. -/
 private theorem eventually_ae_enorm_sub_sub_integral_le_add {Φ : ℝ × F → F} (hΦ : Continuous Φ)
     {t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (ht : t₁ ≤ t₂) (ht₂ : t₂ ≤ 1)
     (hUC : TendstoUniformlyOn (fun i z ↦ w i (z + (s i, 0))) v l (Icc 0 1 ×ˢ Icc 0 1))
@@ -241,12 +248,12 @@ private theorem eventually_ae_enorm_sub_sub_integral_le_add {Φ : ℝ × F → F
     ← ENNReal.ofReal_add (norm_nonneg _) ε.coe_nonneg]
   exact ENNReal.ofReal_le_ofReal hA
 
-/-- **Translates with vanishing defect on windows solve the integral equation in the limit.**
-Under the hypotheses of
-`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add`, let `Φ` be a
-continuous time-dependent vector field such that the `L¹` norm of the defect `∂_t w i - Φ(t, w i)`
-over the windows `[s_i, 1 + s_i] × [0, 1]` tends to zero. Then the path `x(t) = v(0, t)` satisfies
-the integral equation `x(t₂) - x(t₁) = ∫_{t₁}^{t₂} Φ(t, x(t)) dt` for `0 ≤ t₁ ≤ t₂ ≤ 1`. -/
+/-- *Translates with vanishing defect on windows solve the integral equation in the limit.* Under
+the hypotheses of {name}`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add`, let {lean}`Φ` be a
+continuous time-dependent vector field such that the $`L^1` norm of the defect
+$`\partial_t w_i - \Phi(t, w_i)` over the windows $`[s_i, 1 + s_i] \times [0, 1]` tends to zero.
+Then the path $`x(t) = v(0, t)` satisfies the integral equation
+$`x(t_2) - x(t_1) = \int_{t_1}^{t_2} \Phi(t, x(t)) dt` for $`0 \le t_1 \le t_2 \le 1`. -/
 theorem sub_sub_integral_eq_zero_of_tendstoLocallyUniformlyOn_comp_add
     {Φ : ℝ × F → F} (hΦ : Continuous Φ) (hU : IsOpen U) (hw : ∀ i, ContDiffOn ℝ 1 (w i) U)
     (hW : ∀ a b : ℝ, ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ Icc 0 1 ⊆ U)
@@ -292,10 +299,10 @@ theorem sub_sub_integral_eq_zero_of_tendstoLocallyUniformlyOn_comp_add
   rw [setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one] at hzero
   exact eNorm_eq_zero.1 hzero
 
-/-- **Translates with vanishing defect on windows converge to a solution.** Under the hypotheses
+/-- *Translates with vanishing defect on windows converge to a solution.* Under the hypotheses
 of
-`TauCeti.sub_sub_integral_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`,
-the path `x(t) = v(0, t)` solves `x'(t) = Φ(t, x(t))` on `[0, 1]`. -/
+{name}`TauCeti.sub_sub_integral_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`,
+the path $`x(t) = v(0, t)` solves $`x'(t) = \Phi(t, x(t))` on $`[0, 1]`. -/
 theorem hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add
     {Φ : ℝ × F → F} (hΦ : Continuous Φ) (hU : IsOpen U) (hw : ∀ i, ContDiffOn ℝ 1 (w i) U)
     (hW : ∀ a b : ℝ, ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ Icc 0 1 ⊆ U)

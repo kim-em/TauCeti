@@ -11,6 +11,9 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation of a nondegenerate critical point
@@ -25,25 +28,25 @@ The uniqueness assertion is local jointly in the parameter and spatial variables
 out other critical points only in the neighbourhood on which the implicit function theorem applies;
 it makes no global assertion about the critical locus of a member of the family.
 
-The construction only needs the critical point to be nondegenerate in the fibre direction, and
-works for a `C^{n+1}` family on a neighbourhood: it gives a `C^n` section `h` of critical points
-of the fibre restrictions `v ↦ f (b, v)`, unique near the base point, over an arbitrary complete
-base and fibre.  Along such a section, the critical points of the whole function `f (b, v)` are
-the points `(b, h b)` at which the reduced function `b ↦ f (b, h b)` is critical, since the
-derivative of the reduced function is the base derivative of `f` along the graph.
+The construction only needs the critical point to be nondegenerate in the fibre direction, and works
+for a $`C^{n+1}` family on a neighbourhood: it gives a $`C^n` section $`h` of critical points of the
+fibre restrictions $`v \mapsto f (b, v)`, unique near the base point, over an arbitrary complete
+base and fibre. Along such a section, the critical points of the whole function $`f(b, v)` are the
+points $`(b, h(b))` at which the reduced function $`b \mapsto f(b, h(b))` is critical, since the
+derivative of the reduced function is the base derivative of $`f` along the graph.
 
 ## Main declarations
 
-* `TauCeti.exists_vertical_critical_section_of_contDiffOn`: the section of vertical critical
-  points, unique near the base point.
-* `TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_and_fderiv_comp_graph_eq_zero`: the critical
-  points of `f` are the critical points of the reduced function, lifted along the section.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`: a local
-  C² branch of nondegenerate critical points, unique near its base point.
+* {forward}`TauCeti.exists_vertical_critical_section_of_contDiffOn`: the section of vertical
+  critical points, unique near the base point.
+* {forward}`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_and_fderiv_comp_graph_eq_zero`: the
+  critical points of $`f` are the critical points of the reduced function, lifted along the section.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`: a
+  local C² branch of nondegenerate critical points, unique near its base point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -63,11 +66,12 @@ open Set
 variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : P × F → ℝ} {a : P}
 
-/-- **The section of vertical critical points.** Let `f` be `C^{n+1}` on a neighbourhood `W` of
-`(a, c)`, with `n ≠ 0`, such that `v ↦ f (a, v)` is critical at `c` with invertible Hessian. Then
-there is a section `h`, `C^n` on an open neighbourhood `U` of `a` and with `h a = c`, whose graph
-over `U` lies in `W` and consists of critical points of the fibre restrictions `v ↦ f (b, v)`;
-near `(a, c)`, these vertical critical points are exactly the points of the graph. -/
+/-- *The section of vertical critical points.* Let {lean}`f` be $`C^{n+1}` on a neighbourhood
+{lean}`W` of $`(a, c)`, with $`n \ne 0`, such that $`v \mapsto f (a, v)` is critical at {lean}`c`
+with invertible Hessian. Then there is a section $`h`, $`C^n` on an open neighbourhood $`U` of
+{lean}`a` and with $`h(a) = c`, whose graph over $`U` lies in {lean}`W` and consists of critical
+points of the fibre restrictions $`v \mapsto f (b, v)`; near $`(a, c)`, these vertical critical
+points are exactly the points of the graph. -/
 theorem exists_vertical_critical_section_of_contDiffOn [CompleteSpace P] [CompleteSpace F]
     {n : WithTop ℕ∞} {c : F}
     {W : Set (P × F)} (hW : W ∈ 𝓝 (a, c)) (hf : ContDiffOn ℝ (n + 1) f W)
@@ -105,11 +109,12 @@ theorem exists_vertical_critical_section_of_contDiffOn [CompleteSpace P] [Comple
   rw [eq_comm (a := z.2)]
   simpa only [G, hcrit] using hz
 
-/-- **Critical points along a section of vertical critical points.** Let `f` be differentiable
-near `(a, h a)` and `h` differentiable near `a`, and suppose that near `(a, h a)` the critical
-points of the fibre restrictions `v ↦ f (b, v)` are exactly the points of the graph of `h`. Then
-near `(a, h a)` the critical points of `f` are exactly the points `(b, h b)` at which the reduced
-function `b ↦ f (b, h b)` is critical. -/
+/-- *Critical points along a section of vertical critical points.* Let {lean}`f` be differentiable
+near {lean}`(a, h a)` and {lean}`h` differentiable near {lean}`a`, and suppose that near
+{lean}`(a, h a)` the critical points of the fibre restrictions $`v \mapsto f (b, v)` are exactly the
+points of the graph of {lean}`h`. Then near {lean}`(a, h a)` the critical points of {lean}`f` are
+exactly the points $`(b, h(b))` at which the reduced function $`b \mapsto f(b, h(b))` is critical.
+-/
 theorem eventually_fderiv_eq_zero_iff_snd_eq_and_fderiv_comp_graph_eq_zero {h : P → F}
     (hf : ∀ᶠ z in 𝓝 (a, h a), DifferentiableAt ℝ f z)
     (hh : ∀ᶠ b in 𝓝 a, DifferentiableAt ℝ h b)
@@ -209,13 +214,13 @@ private theorem eventually_morseIndex_graph {G : P × E → E →L[ℝ] ℝ} {ψ
     (hG.continuousAt_fderiv_comp_inr hψ) hnd, hGAlong] with q hq hGq
   rw [hmorseIndex q hGq, hq, ← hmorseIndex p hG, hψp]
 
-/-- **Continuation of a nondegenerate critical point.**
+/-- *Continuation of a nondegenerate critical point.*
 
-Let `F p x` be a `C³` family of real functions.  A nondegenerate critical point `x` of the
-member at `p` extends to a `C²` branch `ψ` of nondegenerate critical points near `p`.  This branch
-is the unique critical point near `(p, x)`, and its Morse index is locally constant.  The
-corresponding critical value is `C²`, and its derivative at `p` is the derivative obtained by
-freezing the spatial variable at `x`.
+Let $`F(p, x)` be a $`C^3` family of real functions. A nondegenerate critical point {lean}`x` of the
+member at {lean}`p` extends to a $`C^2` branch $`\psi` of nondegenerate critical points near
+{lean}`p`. This branch is the unique critical point near $`(p, x)`, and its Morse index is locally
+constant. The corresponding critical value is $`C^2`, and its derivative at {lean}`p` is the
+derivative obtained by freezing the spatial variable at {lean}`x`.
 
 The continuation function is total, as is Mathlib's implicit function, but all its characteristic
 properties are local at the base parameter. -/

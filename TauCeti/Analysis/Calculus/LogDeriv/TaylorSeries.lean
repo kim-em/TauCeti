@@ -9,20 +9,24 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 public import TauCeti.Analysis.Analytic.TaylorSeries
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.Analysis.Calculus.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor series of logarithmic derivatives
 
-An analytic germ `f` with `f a = 1` has a formal logarithm `PowerSeries.logOf` of its Taylor
-series. Its formal logarithmic derivative is the Taylor series of the analytic logarithmic
-derivative `f' / f`, so formal and analytic logarithms can be compared without choosing a branch
-of the analytic logarithm. The values may lie in any complete normed field of characteristic
-zero over the field of the variable.
+An analytic germ $`f` with $`f(a) = 1` has a formal logarithm {name}`PowerSeries.logOf` of its
+Taylor series. Its formal logarithmic derivative is the Taylor series of the analytic logarithmic
+derivative $`f' / f`, so formal and analytic logarithms can be compared without choosing a branch of
+the analytic logarithm. The values may lie in any complete normed field of characteristic zero over
+the field of the variable.
 
 ## Main results
 
-* `AnalyticAt.taylorSeries_logDeriv`: `taylorSeries (logDeriv f) a` is
-  `PowerSeries.logDeriv (taylorSeries f a)` when `f a = 1`.
+* {forward}`AnalyticAt.taylorSeries_logDeriv`:
+  $`\operatorname{taylorSeries}(\operatorname{logDeriv}(f), a)` is
+  {name}`PowerSeries.logDeriv` of $`\operatorname{taylorSeries}(f, a)` when $`f(a) = 1`.
 
 ## Formalization source
 

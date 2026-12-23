@@ -11,104 +11,120 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.InnerProductSpace.Spectral.NullityGap
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.LinearAlgebra.Eigenspace.Isolated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along a Morse–Bott gradient trajectory
 
-Let `γ` be a negative gradient trajectory, `γ' = -∇f(γ)`, of a `C²` function `f` on a
-finite-dimensional real inner product space `E`, running from a critical point `p` at `-∞` to a
-critical point `q` at `+∞`. When `p` and `q` lie on critical manifolds `C` and `D` of a Morse–Bott
-function, the Hessians at the ends have kernels `ker Hess f(p) = T_p C` and
-`ker Hess f(q) = T_q D`, so the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` is not Fredholm on
-`W^{1,2}(ℝ, E)`. It becomes Fredholm on exponentially weighted spaces, and the trajectories near
-`γ`, which converge to other points of `C` and `D`, are recovered by adjoining the free endpoint
-variables `v ∈ ker Hess f(p)` at `-∞` and `v ∈ ker Hess f(q)` at `+∞`, extended into the line by
-cutoffs `χ`. Conjugating by the weight `exp w`, with slope `c = w'`, this extended operator is
+Let $`\gamma` be a negative gradient trajectory, $`\gamma' = -\nabla f(\gamma)`, of a $`C^2`
+function $`f` on a finite-dimensional real inner product space $`E`, running from a critical point
+$`p` at $`-\infty` to a critical point $`q` at $`+\infty`. When $`p` and $`q` lie on critical
+manifolds $`C` and $`D` of a Morse–Bott function, the Hessians at the ends have kernels
+$`\ker \operatorname{Hess} f(p) = T_p C` and $`\ker \operatorname{Hess} f(q) = T_q D`, so the
+linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` is not Fredholm on
+$`W^{1,2}(\mathbb{R}, E)`. It becomes Fredholm on exponentially weighted spaces, and the
+trajectories near $`\gamma`, which converge to other points of $`C` and $`D`, are recovered by
+adjoining the free endpoint variables $`v \in \ker \operatorname{Hess} f(p)` at $`-\infty` and
+$`v \in \ker \operatorname{Hess} f(q)` at $`+\infty`, extended into the line by cutoffs $`\chi`.
+Conjugating by the weight $`\exp w`, with slope $`c = w'`, this extended operator is
 
-`(trajectoryOperator AL).coprod (endTailL w χ (.id ℝ E) (Hess f ∘ γ) hmem)`,
+$`\operatorname{coprod}(\operatorname{trajectoryOperator}(AL), \operatorname{endTailL}(w, \chi, \operatorname{id}_E, \operatorname{Hess} f \circ \gamma, \mathrm{hmem}))`,
 
-with `AL` the class of `s ↦ Hess f(γ s) - c s • id` (see
-`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`). Two conditions on the weight make it
-work:
+with $`AL` the class of $`s \mapsto \operatorname{Hess} f(\gamma(s)) - c(s) \cdot \operatorname{id}`
+(see {module}`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`). Two conditions on the weight
+make it work:
 
-* the end tails of the free variables must lie in `L²`, which holds when the weight grows more
+* the end tails of the free variables must lie in $`L^2`, which holds when the weight grows more
   slowly than the trajectory converges to its ends
-  (`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot` and its `atTop`
-  companion);
-* the limits `δ⁻ < 0 < δ⁺` of the slope must lie below the spectral gaps at zero, `Hess f(p)`
-  having no eigenvalue in `[δ⁻, 0)` and `Hess f(q)` none in `(0, δ⁺]`; then the extended operator
-  is Fredholm of index `λ_C - λ_D + dim C`, by
-  `WeakDerivStep.index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add`
-  in the namespace `TauCeti`.
+  ({name}`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot` and its
+  {name}`Filter.atTop` companion);
+* the limits $`\delta^- < 0 < \delta^+` of the slope must lie below the spectral gaps at zero,
+  $`\operatorname{Hess} f(p)` having no eigenvalue in $`[\delta^-, 0)` and
+  $`\operatorname{Hess} f(q)` none in $`(0, \delta^+]`; then the extended operator is Fredholm of
+  index $`\lambda_C - \lambda_D + \dim C`, by
+  {name (full := TauCeti.WeakDerivStep.index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add)}`WeakDerivStep.index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add`
+  in the namespace TauCeti.
 
-This file shows that both can be met at once along an actual trajectory. If `f` is `C³` at the
-ends and satisfies there the Łojasiewicz gradient inequality with exponent `1 / 2`, as at a point
+This file shows that both can be met at once along an actual trajectory. If $`f` is $`C^3` at the
+ends and satisfies there the Łojasiewicz gradient inequality with exponent $`1 / 2`, as at a point
 of a Morse–Bott critical manifold in product coordinates
-(`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`), there is a threshold `δ₀ > 0`, smaller
-than the rates of exponential convergence at both ends and than both spectral gaps, such that
-every weight of growth rate below `δ₀` whose slope has limits in `(-δ₀, 0)` and `(0, δ₀)` meets
-both conditions. The extended operator is then Fredholm of index
-`morseIndex f p - morseIndex f q + dim ker Hess f(p)`, which is `λ_C - λ_D + dim C`: the expected
-dimension of the space of trajectories from `C` to `D` near `γ` (its dimension when the operator
-is surjective), before dividing by the translations of time. The spectral gaps come from the
-finiteness of the spectrum (`Module.End.eventually_nhdsNE_not_hasEigenvalue`).
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Bott")}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`),
+there is a threshold $`\delta_0 > 0`, smaller than the rates of exponential convergence at both ends
+and than both spectral gaps, such that every weight of growth rate below $`\delta_0` whose slope has
+limits in $`(-\delta_0, 0)` and $`(0, \delta_0)` meets both conditions. The extended operator is
+then Fredholm of index
+$`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`,
+which is $`\lambda_C - \lambda_D + \dim C`: the expected dimension of the space of trajectories from
+$`C` to $`D` near $`\gamma` (its dimension when the operator is surjective), before dividing by the
+translations of time. The spectral gaps come from the finiteness of the spectrum
+({name}`Module.End.eventually_nhdsNE_not_hasEigenvalue`).
 
-For the weight `δ log (cosh s)`, of slope `δ tanh s`, this holds for every `0 < δ < δ₀`. The
-threshold is assembled from a statement for explicitly given one-sided spectral gaps, which
-assumes the weighted-tail condition instead of proving it
-(`ContDiff.isFredholm_and_index_coprod_endTailL_hessianOperator`), and from its threshold
+For the weight $`\delta \log(\cosh s)`, of slope $`\delta \tanh s`, this holds for every
+$`0 < \delta < \delta_0`. The threshold is assembled from a statement for explicitly given one-sided
+spectral gaps, which assumes the weighted-tail condition instead of proving it
+({forward}`ContDiff.isFredholm_and_index_coprod_endTailL_hessianOperator`), and from its threshold
 form below both spectral gaps, which holds at any critical points and still assumes the
 weighted-tail condition
-(`ContDiff.exists_isFredholm_and_index_coprod_endTailL_hessianOperator`). When `p` is a
-nondegenerate critical point, the free variable at `-∞` vanishes and the index is the Morse count
-`morseIndex f p - morseIndex f q`, with no `C³` or Łojasiewicz assumption at `p` beyond the global
-`C²` hypothesis; the weighted-tail condition for the free variables at `q` is still assumed. When
-`q` is nondegenerate too, the free variables vanish and the index agrees with that of the
-unweighted linearized operator, `IsIntegralCurve.index_trajectoryOperator_hessianOperator`.
+({forward}`ContDiff.exists_isFredholm_and_index_coprod_endTailL_hessianOperator`). When $`p` is a
+nondegenerate critical point, the free variable at $`-\infty` vanishes and the index is the Morse
+count $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q)`, with no $`C^3` or
+Łojasiewicz assumption at $`p` beyond the global $`C^2` hypothesis; the weighted-tail condition for
+the free variables at $`q` is still assumed. When $`q` is nondegenerate too, the free variables
+vanish and the index agrees with that of the unweighted linearized operator,
+{name}`IsIntegralCurve.index_trajectoryOperator_hessianOperator`.
 
-The threshold can be chosen once for compact families of trajectories. On compact sets `K⁻` and
-`K⁺` of ends on each of which the nullity of the Hessian is locally constant, as on compact subsets
-of two critical manifolds of a Morse–Bott function, the nonzero spectrum of the Hessian is bounded
-away from zero uniformly (`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`). If moreover `f`
-is `C³` and satisfies the Łojasiewicz inequality at every point of `K⁻` and `K⁺`, and is constant
-on each, the negative gradient trajectories from `K⁻` to `K⁺` converge to their ends at one common
-exponential rate (`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot` and its `atTop`
-companion). Below both, one threshold `δ₀ > 0` serves every trajectory from `K⁻` to `K⁺`: every
-weight of growth rate below `δ₀` whose slope has limits in `(-δ₀, 0)` and `(0, δ₀)` meets the
-weighted-tail condition along each of them, and makes each extended operator Fredholm of index
-`λ_C - λ_D + dim C`. The statement for a single trajectory is the case of singletons.
+The threshold can be chosen once for compact families of trajectories. On compact sets $`K^-` and
+$`K^+` of ends on each of which the nullity of the Hessian is locally constant, as on compact
+subsets of two critical manifolds of a Morse–Bott function, the nonzero spectrum of the Hessian is
+bounded away from zero uniformly ({name}`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`). If
+moreover $`f` is $`C^3` and satisfies the Łojasiewicz inequality at every point of $`K^-` and
+$`K^+`, and is constant on each, the negative gradient trajectories from $`K^-` to $`K^+` converge
+to their ends at one common exponential rate
+({name}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot` and its {name}`Filter.atTop`
+companion). Below both, one threshold $`\delta_0 > 0` serves every trajectory from $`K^-` to $`K^+`:
+every weight of growth rate below $`\delta_0` whose slope has limits in $`(-\delta_0, 0)` and
+$`(0, \delta_0)` meets the weighted-tail condition along each of them, and makes each extended
+operator Fredholm of index $`\lambda_C - \lambda_D + \dim C`. The statement for a single trajectory
+is the case of singletons.
 
 ## Main results
 
-* `ContDiff.isFredholm_and_index_coprod_endTailL_hessianOperator`: for slopes with limits
-  `δ⁻ < 0 < δ⁺` such that `Hess f(p)` has no eigenvalue in `[δ⁻, 0)` and `Hess f(q)` none in
-  `(0, δ⁺]`, and weights meeting the weighted-tail condition, the extended operator is Fredholm of
-  index `morseIndex f p - morseIndex f q + dim ker Hess f(p)`.
-* `ContDiff.exists_isFredholm_and_index_coprod_endTailL_hessianOperator`: a threshold
-  `δ₀ > 0`, below both spectral gaps, for which the same holds for every slope with limits in
-  `(-δ₀, 0)` and `(0, δ₀)`, assuming the weighted-tail condition.
-* `ContDiff.exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isCompact`: one
-  threshold `δ₀ > 0` for all paths from a compact set `K⁻` to a compact set `K⁺`, on each of which
-  the nullity of the Hessian is locally constant, assuming the weighted-tail condition.
-* `IsCompact.exists_forall_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`:
-  one threshold `δ₀ > 0` for all negative gradient trajectories from `K⁻` to `K⁺`, below which
-  every weight gives the weighted-tail condition and the extended operators are Fredholm of index
-  `morseIndex f p - morseIndex f q + dim ker Hess f(p)`.
-* `IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`:
+* {forward}`ContDiff.isFredholm_and_index_coprod_endTailL_hessianOperator`: for slopes with limits
+  $`\delta^- < 0 < \delta^+` such that $`\operatorname{Hess} f(p)` has no eigenvalue in
+  $`[\delta^-, 0)` and $`\operatorname{Hess} f(q)` none in $`(0, \delta^+]`, and weights meeting the
+  weighted-tail condition, the extended operator is Fredholm of index
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
+* {forward}`ContDiff.exists_isFredholm_and_index_coprod_endTailL_hessianOperator`: a threshold
+  $`\delta_0 > 0`, below both spectral gaps, for which the same holds for every slope with limits in
+  $`(-\delta_0, 0)` and $`(0, \delta_0)`, assuming the weighted-tail condition.
+* {forward}`ContDiff.exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isCompact`:
+  one threshold $`\delta_0 > 0` for all paths from a compact set $`K^-` to a compact set $`K^+`, on
+  each of which the nullity of the Hessian is locally constant, assuming the weighted-tail
+  condition.
+* {forward}`IsCompact.exists_forall_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`:
+  one threshold $`\delta_0 > 0` for all negative gradient trajectories from $`K^-` to $`K^+`, below
+  which every weight gives the weighted-tail condition and the extended operators are Fredholm of
+  index
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
+* {forward}`IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`:
   the same for a single trajectory.
-* `exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator_log_cosh`
-  (namespace `IsIntegralCurve`): the same for the weights `δ log (cosh s)` with `0 < δ < δ₀`.
-* `exists_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isNondegenerateCriticalPoint`
-  (namespace `ContDiff`): from a nondegenerate critical point the extended operator is Fredholm
-  of index `morseIndex f p - morseIndex f q`, assuming the weighted-tail condition at `q`.
+* {forward (full := IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator_log_cosh)}`exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator_log_cosh`
+  (namespace {name}`IsIntegralCurve`): the same for the weights $`\delta \log(\cosh s)` with
+  $`0 < \delta < \delta_0`.
+* {forward (full := ContDiff.exists_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isNondegenerateCriticalPoint)}`exists_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isNondegenerateCriticalPoint`
+  (namespace {name}`ContDiff`): from a nondegenerate critical point the extended operator is
+  Fredholm of index $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q)`, assuming
+  the weighted-tail condition at $`q`.
 
 ## References
 
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory with exponential weights below the spectral gap and free asymptotic
   variables).
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447.
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447.
 -/
 
 public section
@@ -121,19 +137,22 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace ContDiff
 
-/-- **The Morse–Bott linearization with free endpoints, for given spectral gaps.** Let `γ` be a
-continuous path, for instance a negative gradient trajectory, of a `C²` function `f` on a
-finite-dimensional real inner product space, from `p` at `-∞` to `q` at `+∞`. Let `c` be a
-continuous slope with limits `δ⁻ < 0` at `-∞` and `δ⁺ > 0` at `+∞`, such that `Hess f(p)` has no
-eigenvalue in `[δ⁻, 0)` and `Hess f(q)` none in `(0, δ⁺]`. For any weight `w` and cutoffs `χ`
-whose end tails of the free variables `v ∈ ker Hess f(p)` and `v ∈ ker Hess f(q)` lie in `L²` (the
-hypothesis `hmem`), the trajectory operator `u ↦ u' + (Hess f(γ) - c) u` with these free variables
-adjoined is Fredholm of index `morseIndex f p - morseIndex f q + dim ker Hess f(p)`.
+/-- *The Morse–Bott linearization with free endpoints, for given spectral gaps.* Let {lean}`γ` be a
+continuous path, for instance a negative gradient trajectory, of a $`C^2` function {lean}`f` on a
+finite-dimensional real inner product space, from {lean}`p` at $`-\infty` to {lean}`q` at
+$`+\infty`. Let {lean}`c` be a continuous slope with limits $`\delta^- < 0` at $`-\infty` and
+$`\delta^+ > 0` at $`+\infty`, such that $`\operatorname{Hess} f(p)` has no eigenvalue in
+$`[\delta^-, 0)` and $`\operatorname{Hess} f(q)` none in $`(0, \delta^+]`. For any weight {lean}`w`
+and cutoffs {lean}`χ` whose end tails of the free variables $`v \in \ker \operatorname{Hess} f(p)`
+and $`v \in \ker \operatorname{Hess} f(q)` lie in $`L^2` (the hypothesis {lean}`hmem`), the
+trajectory operator $`u \mapsto u' + (\operatorname{Hess} f(\gamma) - c) u` with these free
+variables adjoined is Fredholm of index
+$`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
 
-No `C³` or Łojasiewicz assumption is made at the ends, beyond the global `C²` hypothesis: the
+No $`C^3` or Łojasiewicz assumption is made at the ends, beyond the global $`C^2` hypothesis: the
 gaps and the weighted-tail condition are hypotheses, so this form can be applied with gaps chosen
-uniformly over a family of trajectories. Such `δ⁻` and `δ⁺` exist by
-`Module.End.exists_pos_forall_dist_lt_not_hasEigenvalue`. -/
+uniformly over a family of trajectories. Such $`\delta^-` and $`\delta^+` exist by
+{name}`Module.End.exists_pos_forall_dist_lt_not_hasEigenvalue`. -/
 theorem isFredholm_and_index_coprod_endTailL_hessianOperator
     (hf : ContDiff ℝ 2 f) (hγ : Continuous γ)
     (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q))
@@ -169,14 +188,16 @@ theorem isFredholm_and_index_coprod_endTailL_hessianOperator
     (hf.contDiffAt (x := p)).morseIndex_eq_finrank_pointSpectralSubspace,
     (hf.contDiffAt (x := q)).morseIndex_eq_finrank_pointSpectralSubspace]
 
-/-- **A spectral-gap threshold for the Morse–Bott linearization.** Let `γ` be a continuous path,
-for instance a negative gradient trajectory, of a `C²` function `f` on a finite-dimensional real
-inner product space, from a critical point `p` at `-∞` to a critical point `q` at `+∞`. There is
-a threshold `δ₀ > 0`, below the spectral gaps of `Hess f(p)` and `Hess f(q)` at zero, such that for
-every continuous slope with limits in `(-δ₀, 0)` at `-∞` and `(0, δ₀)` at `+∞`, and every weight
-and cutoffs meeting the weighted-tail condition `hmem` (which is assumed here), the extended
-operator is Fredholm of index `morseIndex f p - morseIndex f q + dim ker Hess f(p)`. No `C³` or
-Łojasiewicz assumption is made at the ends beyond the global `C²` hypothesis. -/
+/-- *A spectral-gap threshold for the Morse–Bott linearization.* Let {lean}`γ` be a continuous path,
+for instance a negative gradient trajectory, of a $`C^2` function {lean}`f` on a finite-dimensional
+real inner product space, from a critical point {lean}`p` at $`-\infty` to a critical point
+{lean}`q` at $`+\infty`. There is a threshold $`\delta_0 > 0`, below the spectral gaps of
+$`\operatorname{Hess} f(p)` and $`\operatorname{Hess} f(q)` at zero, such that for every continuous
+slope with limits in $`(-\delta_0, 0)` at $`-\infty` and $`(0, \delta_0)` at $`+\infty`, and every
+weight and cutoffs meeting the weighted-tail condition hmem (which is assumed here), the extended
+operator is Fredholm of index
+$`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
+No $`C^3` or Łojasiewicz assumption is made at the ends beyond the global $`C^2` hypothesis. -/
 theorem exists_isFredholm_and_index_coprod_endTailL_hessianOperator
     (hf : ContDiff ℝ 2 f) (hγ : Continuous γ)
     (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q)) :
@@ -209,17 +230,18 @@ theorem exists_isFredholm_and_index_coprod_endTailL_hessianOperator
         rw [Real.dist_0_eq_abs, abs_of_pos hμ.1]; linarith [hμ.2, min_le_right εp εq]))
       hmem AL hAL⟩
 
-/-- **A spectral-gap threshold uniform over compact sets of ends.** Let `f` be a `C²` function on
-a finite-dimensional real inner product space, and `K⁻` and `K⁺` compact sets, for instance compact
-subsets of two critical manifolds of a Morse–Bott function, on each of which the nullity of the
-Hessian is locally constant (it suffices that near each `x` within the set it is eventually at
-least its value at `x`). There is one threshold `δ₀ > 0`, below the nonzero spectrum of `Hess f(x)`
-in absolute value for every `x ∈ K⁻ ∪ K⁺`, such that for every continuous path `γ` from a point
-`p ∈ K⁻` at `-∞` to a point `q ∈ K⁺` at `+∞`, every continuous slope with limits in `(-δ₀, 0)` at
-`-∞` and `(0, δ₀)` at `+∞`, and every weight and cutoffs meeting the weighted-tail condition `hmem`
-(which is assumed here), the extended operator is Fredholm of index
-`morseIndex f p - morseIndex f q + dim ker Hess f(p)`. The uniform gaps are
-`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`. -/
+/-- *A spectral-gap threshold uniform over compact sets of ends.* Let {lean}`f` be a $`C^2` function
+on a finite-dimensional real inner product space, and $`K^-` and $`K^+` compact sets, for instance
+compact subsets of two critical manifolds of a Morse–Bott function, on each of which the nullity of
+the Hessian is locally constant (it suffices that near each $`x` within the set it is eventually at
+least its value at $`x`). There is one threshold $`\delta_0 > 0`, below the nonzero spectrum of
+$`\operatorname{Hess} f(x)` in absolute value for every $`x \in K^- \cup K^+`, such that for every
+continuous path $`\gamma` from a point $`p \in K^-` at $`-\infty` to a point $`q \in K^+` at
+$`+\infty`, every continuous slope with limits in $`(-\delta_0, 0)` at $`-\infty` and
+$`(0, \delta_0)` at $`+\infty`, and every weight and cutoffs meeting the weighted-tail condition
+hmem (which is assumed here), the extended operator is Fredholm of index
+$`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
+The uniform gaps are {name}`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`. -/
 theorem exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isCompact
     (hf : ContDiff ℝ 2 f) {Kminus Kplus : Set E} (hKminus : IsCompact Kminus)
     (hKplus : IsCompact Kplus)
@@ -264,16 +286,16 @@ theorem exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_is
     rw [Real.norm_eq_abs, abs_of_pos hμ.1] at this
     linarith [hμ.2, min_le_right εminus εplus]
 
-/-- **A nondegenerate starting point.** Let `γ` be a continuous path, for instance a negative
-gradient trajectory, of a `C²` function from a nondegenerate critical point `p` to a critical
-point `q`. The Hessian at `p` has zero kernel, so the free endpoint variable at `-∞` vanishes,
-and there is a threshold `δ₀ > 0` such that for every slope with limits in `(-δ₀, 0)` and
-`(0, δ₀)`, and every weight and cutoffs meeting the weighted-tail condition `hmem` (which is
-assumed here, and is vacuous at `p`), the extended operator is Fredholm of index
-`morseIndex f p - morseIndex f q`. No `C³` or Łojasiewicz
-assumption is made at `p` beyond the global `C²` hypothesis. When `q` is nondegenerate too, both
+/-- *A nondegenerate starting point.* Let {lean}`γ` be a continuous path, for instance a negative
+gradient trajectory, of a $`C^2` function from a nondegenerate critical point {lean}`p` to a
+critical point {lean}`q`. The Hessian at {lean}`p` has zero kernel, so the free endpoint variable at
+$`-\infty` vanishes, and there is a threshold $`\delta_0 > 0` such that for every slope with limits
+in $`(-\delta_0, 0)` and $`(0, \delta_0)`, and every weight and cutoffs meeting the weighted-tail
+condition hmem (which is assumed here, and is vacuous at {lean}`p`), the extended operator is
+Fredholm of index {lean}`morseIndex f p - morseIndex f q`. No $`C^3` or Łojasiewicz assumption is
+made at {lean}`p` beyond the global $`C^2` hypothesis. When {lean}`q` is nondegenerate too, both
 free endpoint variables vanish and the index agrees with that of the unweighted linearized operator,
-`IsIntegralCurve.index_trajectoryOperator_hessianOperator`. -/
+{name}`IsIntegralCurve.index_trajectoryOperator_hessianOperator`. -/
 theorem exists_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isNondegenerateCriticalPoint
     (hf : ContDiff ℝ 2 f) (hγ : Continuous γ)
     (hp : IsNondegenerateCriticalPoint f p) (hbot : Tendsto γ atBot (𝓝 p))
@@ -305,32 +327,37 @@ end ContDiff
 
 namespace IsCompact
 
-/-- **The Morse–Bott linearization with free endpoints, uniformly over compact families.** Let `f`
-be a `C²` function on a finite-dimensional real inner product space, and `K⁻` and `K⁺` compact
-sets on which `f` takes the values `a` and `b`, at each point of which `f` is `C³` and
-satisfies the Łojasiewicz inequality `lam * |f x - f p| ≤ ‖∇f x‖ ^ 2`, and on each of which the
-nullity of the Hessian is locally constant: for instance compact pieces of two critical manifolds
-of a Morse–Bott function. There is one threshold `δ₀ > 0`, below a common rate of exponential
-convergence of the trajectories at their ends and below the nonzero spectrum of all the Hessians
-at points of `K⁻ ∪ K⁺` in absolute value, with the following property. Let `γ` be any negative
-gradient trajectory from a point `p ∈ K⁻` at `-∞` to a point `q ∈ K⁺` at `+∞`. Let `w` be a
-continuous weight growing at most like `δ |s| + C` on the supports of the cutoffs, with `δ < δ₀`,
-let `c` be a continuous slope with limits `δ⁻ ∈ (-δ₀, 0)` at `-∞` and `δ⁺ ∈ (0, δ₀)` at `+∞`, and
-let `χ 0` and `χ 1` be `C¹` cutoffs bounded by `1`, with compactly supported derivatives, vanishing
-on half-lines `(b₀, ∞)` and `(-∞, b₁)`. Then:
+/-- *The Morse–Bott linearization with free endpoints, uniformly over compact families.* Let
+{lean}`f` be a $`C^2` function on a finite-dimensional real inner product space, and $`K^-` and
+$`K^+` compact sets on which {lean}`f` takes the values {lean}`a` and {lean}`b`, at each point of
+which {lean}`f` is $`C^3` and satisfies the Łojasiewicz inequality
+$`\mathrm{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2`, and on each of which the nullity of the
+Hessian is locally constant: for instance compact pieces of two critical manifolds of a Morse–Bott
+function. There is one threshold $`\delta_0 > 0`, below a common rate of exponential convergence of
+the trajectories at their ends and below the nonzero spectrum of all the Hessians at points of
+$`K^- \cup K^+` in absolute value, with the following property. Let $`\gamma` be any negative
+gradient trajectory from a point $`p \in K^-` at $`-\infty` to a point $`q \in K^+` at $`+\infty`.
+Let $`w` be a continuous weight growing at most like $`\delta |s| + C` on the supports of the
+cutoffs, with $`\delta < \delta_0`, let $`c` be a continuous slope with limits
+$`\delta^- \in (-\delta_0, 0)` at $`-\infty` and $`\delta^+ \in (0, \delta_0)` at $`+\infty`, and
+let $`\chi 0` and $`\chi 1` be $`C^1` cutoffs bounded by $`1`, with compactly supported derivatives,
+vanishing on half-lines $`(b_0, \infty)` and $`(-\infty, b_1)`. Then:
 
-* the end tails of the free variables `v ∈ ker Hess f(p)` through `χ 0` and `v ∈ ker Hess f(q)`
-  through `χ 1` lie in `L²`;
-* the trajectory operator `u ↦ u' + (Hess f(γ) - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` with
-  these free variables adjoined is Fredholm of index
-  `morseIndex f p - morseIndex f q + dim ker Hess f(p)`.
+* the end tails of the free variables $`v \in \ker \operatorname{Hess} f(p)` through $`\chi 0` and
+  $`v \in \ker \operatorname{Hess} f(q)` through $`\chi 1` lie in $`L^2`;
+* the trajectory operator $`u \mapsto u' + (\operatorname{Hess} f(\gamma) - c) u` from
+  $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` with these free variables adjoined is Fredholm
+  of index
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
 
-So one weight, for instance `δ log (cosh s)` with `δ < δ₀`, serves every trajectory between the
-two families. The common rate is `IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot`
-and its `atTop` companion, and the common spectral gap is
-`ContDiff.exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isCompact`. The
-case of a single trajectory, with `K⁻ = {p}` and `K⁺ = {q}`, is
-`IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`. -/
+So one weight, for instance $`\delta \log(\cosh s)` with $`\delta < \delta_0`, serves every
+trajectory between the two families. The common rate is
+{name}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot` and its {name}`atTop` companion,
+and the common spectral gap is
+{name}`ContDiff.exists_forall_isFredholm_and_index_coprod_endTailL_hessianOperator_of_isCompact`.
+The case of a single trajectory, with $`K^- = \{p\}` and $`K^+ = \{q\}`, is
+{forward}`IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`.
+-/
 theorem exists_forall_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator
     {Kminus Kplus : Set E} {a b : ℝ} (hKminus : IsCompact Kminus) (hKplus : IsCompact Kplus)
     (hf : ContDiff ℝ 2 f) (hf₃minus : ∀ p ∈ Kminus, ContDiffAt ℝ 3 f p)
@@ -392,24 +419,27 @@ end IsCompact
 
 namespace IsIntegralCurve
 
-/-- **The Morse–Bott linearization with free endpoints is Fredholm.** Let `γ` be a negative
-gradient trajectory of a `C²` function `f` on a finite-dimensional real inner product space, from
-`p` at `-∞` to `q` at `+∞`, where `f` is `C³` and satisfies the Łojasiewicz inequality
-`lam * |f x - f p| ≤ ‖∇f x‖ ^ 2` (and likewise at `q`), as at points of Morse–Bott critical
-manifolds. There is a threshold `δ₀ > 0` with the following property. Let `w` be a continuous
-weight growing at most like `δ |s| + C` on the supports of the cutoffs, with `δ < δ₀`, let `c` be
-a continuous slope with limits `δ⁻ ∈ (-δ₀, 0)` at `-∞` and `δ⁺ ∈ (0, δ₀)` at `+∞`, and let
-`χ 0` and `χ 1` be `C¹` cutoffs bounded by `1`, with compactly supported derivatives, vanishing on
-half-lines `(b₀, ∞)` and `(-∞, b₁)`. Then:
+/-- *The Morse–Bott linearization with free endpoints is Fredholm.* Let {lean}`γ` be a negative
+gradient trajectory of a $`C^2` function {lean}`f` on a finite-dimensional real inner product space,
+from {lean}`p` at $`-\infty` to {lean}`q` at $`+\infty`, where {lean}`f` is $`C^3` and satisfies the
+Łojasiewicz inequality $`\mathrm{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2` (and likewise at
+{lean}`q`), as at points of Morse–Bott critical manifolds. There is a threshold $`\delta_0 > 0` with
+the following property. Let $`w` be a continuous weight growing at most like $`\delta |s| + C` on
+the supports of the cutoffs, with $`\delta < \delta_0`, let $`c` be a continuous slope with limits
+$`\delta^- \in (-\delta_0, 0)` at $`-\infty` and $`\delta^+ \in (0, \delta_0)` at $`+\infty`, and
+let $`\chi 0` and $`\chi 1` be $`C^1` cutoffs bounded by $`1`, with compactly supported derivatives,
+vanishing on half-lines $`(b_0, \infty)` and $`(-\infty, b_1)`. Then:
 
-* the end tails of the free variables `v ∈ ker Hess f(p)` through `χ 0` and `v ∈ ker Hess f(q)`
-  through `χ 1` lie in `L²`;
-* the trajectory operator `u ↦ u' + (Hess f(γ) - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` with
-  these free variables adjoined is Fredholm of index
-  `morseIndex f p - morseIndex f q + dim ker Hess f(p)`.
+* the end tails of the free variables $`v \in \ker \operatorname{Hess} f(p)` through $`\chi 0` and
+  $`v \in \ker \operatorname{Hess} f(q)` through $`\chi 1` lie in $`L^2`;
+* the trajectory operator $`u \mapsto u' + (\operatorname{Hess} f(\gamma) - c) u` from
+  $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` with these free variables adjoined is Fredholm
+  of index
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
 
-For `c = w'` this is the linearization along `γ` on the spaces weighted by `exp w`, and the index
-is `λ_C - λ_D + dim C` for a trajectory from a critical manifold `C` to a critical manifold `D`. -/
+For $`c = w'` this is the linearization along {lean}`γ` on the spaces weighted by $`\exp w`, and the
+index is $`\lambda_C - \lambda_D + \dim C` for a trajectory from a critical manifold $`C` to a
+critical manifold $`D`. -/
 theorem exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ContDiff ℝ 2 f)
     (hp : ContDiffAt ℝ 3 f p) (hq : ContDiffAt ℝ 3 f q)
@@ -451,12 +481,14 @@ theorem exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOpe
       (by simpa using hlojq) hker hker).imp fun _ ⟨hδ₀, h⟩ ↦
         ⟨hδ₀, h hγ (Set.mem_singleton p) (Set.mem_singleton q) hbot htop⟩
 
-/-- **The weights `δ log (cosh s)`.** Under the hypotheses of
-`IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`,
-there is a threshold `δ₀ > 0` such that for every `0 < δ < δ₀` the weight `δ log (cosh s)`, of
-slope `δ tanh s`, meets the weighted-tail condition for the free variables `ker Hess f(p)` and
-`ker Hess f(q)`, and the extended operator is Fredholm of index
-`morseIndex f p - morseIndex f q + dim ker Hess f(p)`. -/
+/-- *The weights $`\delta \log(\cosh s)`.* Under the hypotheses of
+{name}`IsIntegralCurve.exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator`,
+there is a threshold $`\delta_0 > 0` such that for every $`0 < \delta < \delta_0` the weight
+$`\delta \log(\cosh s)`, of slope $`\delta \tanh s`, meets the weighted-tail condition for the free
+variables $`\ker \operatorname{Hess} f(p)` and $`\ker \operatorname{Hess} f(q)`, and the extended
+operator is Fredholm of index
+$`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) + \dim \ker \operatorname{Hess} f(p)`.
+-/
 theorem exists_memLp_endTail_and_isFredholm_and_index_coprod_endTailL_hessianOperator_log_cosh
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ContDiff ℝ 2 f)
     (hp : ContDiffAt ℝ 3 f p) (hq : ContDiffAt ℝ 3 f q)

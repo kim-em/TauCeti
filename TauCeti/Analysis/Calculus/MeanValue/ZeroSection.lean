@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order remainders along the zero section of a family of maps
 
-Let `G : S × V → W` be a family of maps between real normed spaces, parametrized by a
-topological space `S`, and let `D (x, v)` be the derivative of `v ↦ G (x, v)` at `v`, for `(x, v)`
-near the zero section `S × {0}`. If `D` is continuous at the points of the zero section, the
-first-order remainder
+Let $`G : S \times V \to W` be a family of maps between real normed spaces, parametrized by a
+topological space $`S`, and let $`D(x, v)` be the derivative of $`v \mapsto G (x, v)` at $`v`, for
+$`(x, v)` near the zero section $`S \times \{0\}`. If $`D` is continuous at the points of the zero
+section, the first-order remainder
 
-`‖G (x, v) - G (x, 0) - D (x, 0) v‖ ≤ ε ‖v‖`
+$`\|G (x, v) - G (x, 0) - D (x, 0) v\| \le \varepsilon \|v\|`
 
-holds for every `ε > 0` on a neighbourhood of the zero section
-(`TauCeti.eventually_nhdsSet_norm_sub_sub_le_of_hasFDerivAt`). Near a point `(x₀, 0)` the fibre
-derivatives stay within `ε / 2` of `D (x₀, 0)`, so `v ↦ G (x, v) - D (x, 0) v` has derivative of
-norm at most `ε` on a ball of fixed radius for all `x` near `x₀`, and the mean value inequality
-applies on that ball. No compactness of `S` is needed: the conclusion is a statement about the
-neighbourhood filter of the zero section, which is the supremum of the neighbourhood filters of
-its points.
+holds for every $`\varepsilon > 0` on a neighbourhood of the zero section
+({forward}`TauCeti.eventually_nhdsSet_norm_sub_sub_le_of_hasFDerivAt`). Near a point $`(x_0, 0)` the
+fibre derivatives stay within $`\varepsilon / 2` of $`D (x_0, 0)`, so
+$`v \mapsto G (x, v) - D (x, 0) v` has derivative of norm at most $`\varepsilon` on a ball of fixed
+radius for all $`x` near $`x_0`, and the mean value inequality applies on that ball. No compactness
+of $`S` is needed: the conclusion is a statement about the neighbourhood filter of the zero section,
+which is the supremum of the neighbourhood filters of its points.
 
-This is the estimate that compares a function `g` defined near a submanifold with the fibre
-coordinate of a tube around it: if the derivative of `g` along the fibres of the tube is the
-identity on the zero section, then `g` is the fibre coordinate up to an error small compared with
+This is the estimate that compares a function $`g` defined near a submanifold with the fibre
+coordinate of a tube around it: if the derivative of $`g` along the fibres of the tube is the
+identity on the zero section, then $`g` is the fibre coordinate up to an error small compared with
 the distance to the zero section.
 -/
 
@@ -40,10 +43,10 @@ namespace TauCeti
 variable {S V W : Type*} [TopologicalSpace S] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- **The first-order remainder along the zero section.** Let `v ↦ G (x, v)` have derivative
-`D (x, v)` at `v` for `(x, v)` near the zero section, with `D` continuous at the points of the zero
-section. Then for every `ε > 0`, near the zero section,
-`‖G (x, v) - G (x, 0) - D (x, 0) v‖ ≤ ε ‖v‖`. -/
+/-- *The first-order remainder along the zero section.* Let $`v \mapsto G (x, v)` have derivative
+$`D(x, v)` at $`v` for $`(x, v)` near the zero section, with {lean}`D` continuous at the points of
+the zero section. Then for every $`\varepsilon > 0`, near the zero section,
+$`\|G (x, v) - G (x, 0) - D (x, 0) v\| \le \varepsilon \|v\|`. -/
 theorem eventually_nhdsSet_norm_sub_sub_le_of_hasFDerivAt {G : S × V → W}
     {D : S × V → V →L[ℝ] W}
     (hG : ∀ᶠ q in 𝓝ˢ {q : S × V | q.2 = 0}, HasFDerivAt (fun v ↦ G (q.1, v)) (D q) q.2)

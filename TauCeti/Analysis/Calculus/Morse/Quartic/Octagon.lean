@@ -7,67 +7,73 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.Quartic.UnstableCell
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactified unstable cell of the quartic on the plane is an octagon
 
 The origin is the critical point of index two of the Euclidean quartic
-`(y₀² - 1)² / 4 + (y₁² - 1)² / 4` on the plane `Fin 2 → ℝ`. Its compactified unstable cell
-`TauCeti.quarticCompactifiedCell (Fin 2)` is the closure, in
-`(Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)`, of the points `(y, D)` of the open square `(-1, 1)²`
-together with the separation matrix `D` of the arrival times of their coordinates. Over a point
-of the closed square with at most one coordinate at `±1` it has a single point, and over each of
-the four vertices its points are parametrized by the entry `D 0 1 ∈ [-∞, ∞]`, which records the
-order and the time separation with which the two coordinates arrived
-(`TauCeti.quarticCompactifiedCellFiberHomeomorphEReal`). This file shows that it is homeomorphic
-to the **vertex-truncated square**
-`TauCeti.truncatedSquare = {a | |a₀| ≤ 1, |a₁| ≤ 1, |a₀| + |a₁| ≤ 3 / 2}`, an octagon
-(`TauCeti.quarticCompactifiedCellHomeomorphTruncatedSquare`), with its faces labelled by the
-strata of the compactification.
+$`(y_0^2 - 1)^2 / 4 + (y_1^2 - 1)^2 / 4` on the plane {lean}`Fin 2 → ℝ`. Its compactified unstable
+cell {lean}`TauCeti.quarticCompactifiedCell (Fin 2)` is the closure, in
+{lean}`(Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)`, of the points $`(y, D)` of the open square
+$`(-1, 1)^2` together with the separation matrix $`D` of the arrival times of their coordinates.
+Over a point of the closed square with at most one coordinate at $`\pm1` it has a single point, and
+over each of the four vertices its points are parametrized by the entry
+$`D 0 1 \in [-\infty, \infty]`, which records the order and the time separation with which the two
+coordinates arrived ({name}`TauCeti.quarticCompactifiedCellFiberHomeomorphEReal`). This file shows
+that it is homeomorphic to the *vertex-truncated square*
+$`\operatorname{truncatedSquare} = \{a \mid |a_0| \le 1, |a_1| \le 1, |a_0| + |a_1| \le 3 / 2\}`, an
+octagon ({forward}`TauCeti.quarticCompactifiedCellHomeomorphTruncatedSquare`), with its faces
+labelled by the strata of the compactification.
 
-**The map.** Write `s = |y₀| + |y₁|`, so that `2 - s` is the `ℓ¹` distance from `(|y₀|, |y₁|)`
-to the vertex `(1, 1)`. The vertex weights `w₀ = (1 - |y₀|) / (2 - s)` and `w₁ = 1 - w₀`
-(`TauCeti.quarticCellWeight`) are the shares of the two coordinates in this distance. Away from
-the vertex they are functions of `y`; since `D 0 1 = ψ(y₀) - ψ(y₁)` for the arrival time
-`ψ(x) = -log (1 - x²) / 2`, they are also `w₀ = 1 / (1 + e^{2 D₀₁} (1 + |y₀|) / (1 + |y₁|))`,
-and this formula extends them continuously over the vertex fibres
-(`TauCeti.one_sub_abs_eq_quarticCellWeight_mul`). The octagon map
-`TauCeti.quarticOctagonMap` pushes each corner region `s > 1` of the square towards its corner
-along the vertex weights: in polar terms it keeps the signs of the coordinates and the weights, and
-replaces the distance `2 - s` to the vertex by `2 - s + max 0 ((s - 1) / 2) ≥ 1 / 2`
-(`TauCeti.abs_quarticOctagonMap`, `TauCeti.sign_quarticOctagonMap`). It is the identity where
-`s ≤ 1` (`TauCeti.quarticOctagonMap_of_abs_add_abs_le_one`), and it blows each vertex up to the
-segment of the line `|a₀| + |a₁| = 3 / 2` which truncates it.
+*The map.* Write $`s = |y_0| + |y_1|`, so that $`2 - s` is the $`\mathcal{l}^1` distance from
+$`(|y_0|, |y_1|)` to the vertex $`(1, 1)`. The vertex weights $`w_0 = (1 - |y_0|) / (2 - s)` and
+$`w_1 = 1 - w_0` ({forward}`TauCeti.quarticCellWeight`) are the shares of the two coordinates in
+this distance. Away from the vertex they are functions of $`y`; since
+$`D 0 1 = \psi(y_0) - \psi(y_1)` for the arrival time $`\psi(x) = -\log (1 - x^2) / 2`, they are
+also $`w_0 = 1 / (1 + e^{2 D_{01}} (1 + |y_0|) / (1 + |y_1|))`, and this formula extends them
+continuously over the vertex fibres ({forward}`TauCeti.one_sub_abs_eq_quarticCellWeight_mul`). The
+octagon map {forward}`TauCeti.quarticOctagonMap` pushes each corner region $`s > 1` of the square
+towards its corner along the vertex weights: in polar terms it keeps the signs of the coordinates
+and the weights, and replaces the distance $`2 - s` to the vertex by
+$`2 - s + \max 0 ((s - 1) / 2) \ge 1 / 2` ({forward}`TauCeti.abs_quarticOctagonMap`,
+{forward}`TauCeti.sign_quarticOctagonMap`). It is the identity where $`s \le 1`
+({forward}`TauCeti.quarticOctagonMap_of_abs_add_abs_le_one`), and it blows each vertex up to the
+segment of the line $`|a_0| + |a_1| = 3 / 2` which truncates it.
 
-**The homeomorphism.** The octagon map is continuous (`TauCeti.continuous_quarticOctagonMap`),
-injective on the compactified cell (`TauCeti.injOn_quarticOctagonMap`), and maps it onto the
-truncated square (`TauCeti.image_quarticOctagonMap_quarticCompactifiedCell`). Since the
-compactified cell is compact, it is a homeomorphism onto the truncated square.
+*The homeomorphism.* The octagon map is continuous
+({forward}`TauCeti.continuous_quarticOctagonMap`), injective on the compactified cell
+({forward}`TauCeti.injOn_quarticOctagonMap`), and maps it onto the truncated square
+({forward}`TauCeti.image_quarticOctagonMap_quarticCompactifiedCell`). Since the compactified cell is
+compact, it is a homeomorphism onto the truncated square.
 
-**The faces.** The eight edges of the octagon are the closures of the eight strata of dimension one
+*The faces.* The eight edges of the octagon are the closures of the eight strata of dimension one
 of the compactification:
 
-* the original side `a₀ = ±1` is where `D 0 1 = ⊤`, the first coordinate having arrived at `±1`
-  infinitely earlier than the second, and the side `a₁ = ±1` is where `D 0 1 = ⊥`
-  (`TauCeti.abs_quarticOctagonMap_zero_eq_one_iff`,
-  `TauCeti.abs_quarticOctagonMap_one_eq_one_iff`);
-* the truncation edge `|a₀| + |a₁| = 3 / 2` in the quadrant of a vertex is the fibre over that
+* the original side $`a_0 = \pm1` is where $`D 0 1 = \top`, the first coordinate having arrived at
+  $`\pm1` infinitely earlier than the second, and the side $`a_1 = \pm1` is where $`D 0 1 = \bot`
+  ({forward}`TauCeti.abs_quarticOctagonMap_zero_eq_one_iff`,
+  {forward}`TauCeti.abs_quarticOctagonMap_one_eq_one_iff`);
+* the truncation edge $`|a_0| + |a_1| = 3 / 2` in the quadrant of a vertex is the fibre over that
   vertex, the broken half-trajectories through it
-  (`TauCeti.abs_add_abs_quarticOctagonMap_eq_iff`);
+  ({forward}`TauCeti.abs_add_abs_quarticOctagonMap_eq_iff`);
 * the open cell is the part of the octagon off its eight edges
-  (`TauCeti.abs_quarticOctagonMap_lt_one_and_abs_add_abs_lt_iff`).
+  ({forward}`TauCeti.abs_quarticOctagonMap_lt_one_and_abs_add_abs_lt_iff`).
 
 The eight vertices of the octagon, where an original side meets a truncation edge, are the eight
-twice-broken half-trajectories: over a vertex of the square, `D 0 1 = ±∞`. This matches the counts
-of chains of critical points in `TauCeti.card_quarticCellChains_fin_two`.
+twice-broken half-trajectories: over a vertex of the square, $`D 0 1 = \pm\infty`. This matches the
+counts of chains of critical points in
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Quartic.Faces")}`TauCeti.card_quarticCellChains_fin_two`.
 
 ## Main definitions
 
-* `TauCeti.truncatedSquare`: the square `[-1, 1]²` truncated at its vertices, an octagon.
-* `TauCeti.quarticCellWeight`: the vertex weights of a point of the compactified cell.
-* `TauCeti.quarticOctagonMap`: the octagon map.
-* `TauCeti.quarticCompactifiedCellHomeomorphTruncatedSquare`: the compactified unstable cell of
-  the quartic on the plane is homeomorphic to the truncated square.
+* {forward}`TauCeti.truncatedSquare`: the square $`[-1, 1]^2` truncated at its vertices, an octagon.
+* {forward}`TauCeti.quarticCellWeight`: the vertex weights of a point of the compactified cell.
+* {forward}`TauCeti.quarticOctagonMap`: the octagon map.
+* {forward}`TauCeti.quarticCompactifiedCellHomeomorphTruncatedSquare`: the compactified unstable
+  cell of the quartic on the plane is homeomorphic to the truncated square.
 
 ## References
 
@@ -89,8 +95,8 @@ namespace TauCeti
 
 /-! ### The truncated square -/
 
-/-- The **vertex-truncated square**: the square `[-1, 1]²` with its four vertices cut off along
-the lines `|a₀| + |a₁| = 3 / 2`. It is an octagon, with the four original sides `|aᵢ| = 1` and
+/-- The *vertex-truncated square*: the square $`[-1, 1]^2` with its four vertices cut off along
+the lines $`|a_0| + |a_1| = 3 / 2`. It is an octagon, with the four original sides $`|a_i| = 1` and
 four truncation edges. -/
 def truncatedSquare : Set (Fin 2 → ℝ) := {a | |a 0| ≤ 1 ∧ |a 1| ≤ 1 ∧ |a 0| + |a 1| ≤ 3 / 2}
 
@@ -101,8 +107,8 @@ theorem mem_truncatedSquare_iff {a : Fin 2 → ℝ} :
 
 /-! ### The share of an extended real -/
 
-/-- The share `1 / (1 + e^{2 d} c)` of an extended real `d`, for a factor `c > 0`. It is `0` at
-`d = ⊤` and `1` at `d = ⊥`. -/
+/-- The share $`1 / (1 + e^{2 d} c)` of an extended real {lean}`d`, for a factor $`c > 0`. It is
+$`0` at $`d = \top` and $`1` at $`d = \bot`. -/
 private def share (d : EReal) (c : ℝ) : ℝ :=
   ((1 + EReal.exp d ^ 2 * ENNReal.ofReal c)⁻¹).toReal
 
@@ -139,7 +145,7 @@ private theorem share_eq_one_iff {d : EReal} {c : ℝ} (hc : 0 < c) : share d c 
 private theorem share_one (d : EReal) : share d 1 = ((1 + EReal.exp d ^ 2)⁻¹).toReal := by
   simp [share]
 
-/-- For the factor `1`, the share is injective. -/
+/-- For the factor $`1`, the share is injective. -/
 private theorem share_one_injective : Function.Injective fun d ↦ share d 1 := by
   intro d d' h
   simp only [share_one] at h
@@ -161,7 +167,7 @@ private theorem continuousAt_share {p : EReal × ℝ} (hp : 0 < p.2) :
 
 /-! ### The vertex weights -/
 
-/-- The factor `(1 + |y₀|) / (1 + |y₁|)` of the vertex weights. -/
+/-- The factor $`(1 + |y_0|) / (1 + |y_1|)` of the vertex weights. -/
 private def weightFactor (y : Fin 2 → ℝ) : ℝ := (1 + |y 0|) / (1 + |y 1|)
 
 private theorem weightFactor_pos (y : Fin 2 → ℝ) : 0 < weightFactor y := by
@@ -173,12 +179,12 @@ private theorem continuous_weightFactor : Continuous weightFactor := by
   exact (continuous_const.add (continuous_apply 0).abs).div
     (continuous_const.add (continuous_apply 1).abs) fun y ↦ by positivity
 
-/-- The **vertex weights** `(w₀, w₁)` of a point `(y, D)` of the compactified unstable cell of the
-quartic on the plane: `w₀ = 1 / (1 + e^{2 D₀₁} (1 + |y₀|) / (1 + |y₁|))` and `w₁ = 1 - w₀`.
-On the compactified cell, `wᵢ` is the share `(1 - |yᵢ|) / (2 - |y₀| - |y₁|)` of the coordinate
-`i` in the `ℓ¹` distance of `(|y₀|, |y₁|)` to the vertex `(1, 1)`
-(`TauCeti.one_sub_abs_eq_quarticCellWeight_mul`), and over a vertex of the square it reads the
-entry `D 0 1 ∈ [-∞, ∞]` of the fibre. -/
+/-- The *vertex weights* $`(w_0, w_1)` of a point $`(y, D)` of the compactified unstable cell of the
+quartic on the plane: $`w_0 = 1 / (1 + e^{2 D_{01}} (1 + |y_0|) / (1 + |y_1|))` and
+$`w_1 = 1 - w_0`. On the compactified cell, $`w_i` is the share $`(1 - |y_i|) / (2 - |y_0| - |y_1|)`
+of the coordinate $`i` in the $`\mathcal{l}^1` distance of $`(|y_0|, |y_1|)` to the vertex $`(1, 1)`
+({forward}`TauCeti.one_sub_abs_eq_quarticCellWeight_mul`), and over a vertex of the square it reads
+the entry $`D 0 1 \in [-\infty, \infty]` of the fibre. -/
 def quarticCellWeight (x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)) : Fin 2 → ℝ :=
   ![share (x.2 0 1) (weightFactor x.1), 1 - share (x.2 0 1) (weightFactor x.1)]
 
@@ -200,7 +206,7 @@ theorem quarticCellWeight_zero_add_one (x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 
     quarticCellWeight x 0 + quarticCellWeight x 1 = 1 := by
   rw [quarticCellWeight_one, add_sub_cancel]
 
-/-- The vertex weights lie in `[0, 1]`. -/
+/-- The vertex weights lie in $`[0, 1]`. -/
 theorem quarticCellWeight_mem_Icc (x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)) (k : Fin 2) :
     quarticCellWeight x k ∈ Icc 0 1 := by
   have h := share_mem_Icc (x.2 0 1) (weightFactor x.1)
@@ -222,21 +228,21 @@ theorem continuous_quarticCellWeight (k : Fin 2) :
   · simp only [Fin.mk_one, quarticCellWeight_one]
     exact continuous_const.sub h
 
-/-- The first vertex weight vanishes exactly where `D 0 1 = ⊤`: the first coordinate has arrived
-at `±1` infinitely earlier than the second. -/
+/-- The first vertex weight vanishes exactly where $`D 0 1 = \top`: the first coordinate has arrived
+at $`\pm1` infinitely earlier than the second. -/
 theorem quarticCellWeight_zero_eq_zero_iff {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)} :
     quarticCellWeight x 0 = 0 ↔ x.2 0 1 = ⊤ :=
   share_eq_zero_iff (weightFactor_pos x.1)
 
-/-- The second vertex weight vanishes exactly where `D 0 1 = ⊥`: the second coordinate has arrived
-at `±1` infinitely earlier than the first. -/
+/-- The second vertex weight vanishes exactly where $`D 0 1 = \bot`: the second coordinate has
+arrived at $`\pm1` infinitely earlier than the first. -/
 theorem quarticCellWeight_one_eq_zero_iff {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)} :
     quarticCellWeight x 1 = 0 ↔ x.2 0 1 = ⊥ := by
   rw [quarticCellWeight_one, sub_eq_zero, eq_comm, quarticCellWeight_zero_eq_share,
     share_eq_one_iff (weightFactor_pos x.1)]
 
-/-- Where `|y₀| = 1` and `|y₁| ≠ 1`, the entry `D 0 1` of a point of the compactified cell is
-`⊤`. -/
+/-- Where $`|y_0| = 1` and $`|y_1| \ne 1`, the entry $`D 0 1` of a point of the compactified cell is
+{lean}`(⊤ : EReal)`. -/
 private theorem apply_zero_one_eq_top_of_mem {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (h₀ : |x.1 0| = 1) (h₁ : |x.1 1| ≠ 1) :
     x.2 0 1 = ⊤ := by
@@ -244,24 +250,24 @@ private theorem apply_zero_one_eq_top_of_mem {x : (Fin 2 → ℝ) × (Fin 2 → 
     quarticCellTimeEReal_of_abs_eq_one h₀, quarticCellTimeEReal_of_abs_ne_one h₁,
     EReal.top_sub_coe]
 
-/-- Where `|y₀| ≠ 1` and `|y₁| = 1`, the entry `D 0 1` of a point of the compactified cell is
-`⊥`. -/
+/-- Where $`|y_0| \ne 1` and $`|y_1| = 1`, the entry $`D 0 1` of a point of the compactified cell is
+{lean}`(⊥ : EReal)`. -/
 private theorem apply_zero_one_eq_bot_of_mem {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (h₀ : |x.1 0| ≠ 1) (h₁ : |x.1 1| = 1) :
     x.2 0 1 = ⊥ := by
   rw [apply_eq_quarticCellTimeEReal_sub_of_mem_quarticCompactifiedCell hx (.inl h₀),
     quarticCellTimeEReal_of_abs_eq_one h₁, EReal.sub_top]
 
-/-- Where `|y₀| ≠ 1` and `|y₁| ≠ 1`, the entry `D 0 1` of a point of the compactified cell is the
-difference `ψ(y₀) - ψ(y₁)` of the arrival times. -/
+/-- Where $`|y_0| \ne 1` and $`|y_1| \ne 1`, the entry $`D 0 1` of a point of the compactified cell
+is the difference $`\psi(y_0) - \psi(y_1)` of the arrival times. -/
 private theorem apply_zero_one_eq_coe_of_mem {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (h₀ : |x.1 0| ≠ 1) (h₁ : |x.1 1| ≠ 1) :
     x.2 0 1 = ((quarticCellTime (x.1 0) - quarticCellTime (x.1 1) : ℝ) : EReal) := by
   rw [apply_eq_quarticCellTimeEReal_sub_of_mem_quarticCompactifiedCell hx (.inl h₀),
     quarticCellTimeEReal_of_abs_ne_one h₀, quarticCellTimeEReal_of_abs_ne_one h₁, EReal.coe_sub]
 
-/-- On the open square, `e^{2 (ψ(y₀) - ψ(y₁))}` times the weight factor is the ratio
-`(1 - |y₁|) / (1 - |y₀|)` of the distances to the sides. -/
+/-- On the open square, $`e^{2 (\psi(y_0) - \psi(y_1))}` times the weight factor is the ratio
+$`(1 - |y_1|) / (1 - |y_0|)` of the distances to the sides. -/
 private theorem exp_sub_quarticCellTime_sq_mul_weightFactor {y : Fin 2 → ℝ} (h₀ : |y 0| < 1)
     (h₁ : |y 1| < 1) :
     Real.exp (quarticCellTime (y 0) - quarticCellTime (y 1)) ^ 2 * weightFactor y =
@@ -291,8 +297,8 @@ private theorem one_sub_abs_eq_quarticCellWeight_zero_mul_of_lt
   field_simp
   ring
 
-/-- **The vertex weights split the distance to the vertex.** At a point `(y, D)` of the
-compactified cell, `1 - |yᵢ| = wᵢ (2 - |y₀| - |y₁|)`. -/
+/-- *The vertex weights split the distance to the vertex.* At a point $`(y, D)` of the
+compactified cell, $`1 - |y_i| = w_i (2 - |y_0| - |y_1|)`. -/
 theorem one_sub_abs_eq_quarticCellWeight_mul {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (k : Fin 2) :
     1 - |x.1 k| = quarticCellWeight x k * (2 - (|x.1 0| + |x.1 1|)) := by
@@ -315,12 +321,13 @@ theorem one_sub_abs_eq_quarticCellWeight_mul {x : (Fin 2 → ℝ) × (Fin 2 → 
 
 /-! ### The octagon map -/
 
-/-- The **octagon map** of the compactified unstable cell of the quartic on the plane. Writing
-`s = |y₀| + |y₁|` and `m = max 0 ((s - 1) / 2)`, it sends `(y, D)` to the point with coordinates
-`yᵢ - wᵢ clamp_{[-m, m]}(yᵢ)` for the vertex weights `wᵢ` (`TauCeti.quarticCellWeight`). On the
-compactified cell, this point has the signs of `y` (`TauCeti.sign_quarticOctagonMap`) and the
-absolute values `1 - wᵢ (2 - s + m)` (`TauCeti.abs_quarticOctagonMap`): the distance `2 - s` to
-the vertex is replaced by `2 - s + m ≥ 1 / 2`, along the vertex weights. -/
+/-- The *octagon map* of the compactified unstable cell of the quartic on the plane. Writing
+$`s = |y_0| + |y_1|` and {forward_lean}`m = max 0 ((s - 1) / 2)`, it sends $`(y, D)` to the point
+with coordinates $`y_i - w_i \operatorname{clamp}_{[-m, m]}(y_i)` for the vertex weights $`w_i`
+({name}`TauCeti.quarticCellWeight`). On the compactified cell, this point has the signs of $`y`
+({forward}`TauCeti.sign_quarticOctagonMap`) and the absolute values $`1 - w_i (2 - s + m)`
+({forward}`TauCeti.abs_quarticOctagonMap`): the distance $`2 - s` to the vertex is replaced by
+$`2 - s + m \ge 1 / 2`, along the vertex weights. -/
 def quarticOctagonMap (x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)) : Fin 2 → ℝ := fun k ↦
   x.1 k - quarticCellWeight x k *
     max (-max 0 ((|x.1 0| + |x.1 1| - 1) / 2)) (min (max 0 ((|x.1 0| + |x.1 1| - 1) / 2)) (x.1 k))
@@ -341,7 +348,7 @@ theorem continuous_quarticOctagonMap : Continuous quarticOctagonMap := by
     continuous_const.max ((((hy 0).abs.add (hy 1).abs).sub continuous_const).div_const 2)
   exact (hy k).sub ((continuous_quarticCellWeight k).mul (hm.neg.max (hm.min (hy k))))
 
-/-- **The octagon map is the identity away from the corners**: where `|y₀| + |y₁| ≤ 1`. -/
+/-- *The octagon map is the identity away from the corners*: where $`|y_0| + |y_1| \le 1`. -/
 theorem quarticOctagonMap_of_abs_add_abs_le_one {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (h : |x.1 0| + |x.1 1| ≤ 1) : quarticOctagonMap x = x.1 := by
   have hm : max 0 ((|x.1 0| + |x.1 1| - 1) / 2) = 0 := max_eq_left (by linarith)
@@ -351,8 +358,10 @@ theorem quarticOctagonMap_of_abs_add_abs_le_one {x : (Fin 2 → ℝ) × (Fin 2 �
   · simp [hk]
   · simp [hk]
 
-/-- Clamping `t` to `[-m, m]` and removing the fraction `w ∈ [0, 1]` of the result keeps the
-sign of `t` and lowers its absolute value by `w m`, provided `m < |t|` unless `m = 0`. -/
+/-- Clamping {lean}`t` to $`[-m, m]` and removing the fraction $`w \in [0, 1]` of the result keeps
+the sign of {lean}`t` and lowers its absolute value by {lean}`w * m`, provided $`m < |t|` unless
+$`m = 0`.
+-/
 private theorem abs_and_sign_sub_mul_clamp {t w m : ℝ} (hw₁ : w ≤ 1)
     (hm₀ : 0 ≤ m) (hm : m = 0 ∨ m < |t|) :
     |t - w * max (-m) (min m t)| = |t| - w * m ∧
@@ -372,8 +381,8 @@ private theorem abs_and_sign_sub_mul_clamp {t w m : ℝ} (hw₁ : w ≤ 1)
       sign_neg hneg, sign_neg (by linarith)]
     exact ⟨by ring, rfl⟩
 
-/-- On the compactified cell, the clamping bound `m = max 0 ((s - 1) / 2)` of the octagon map is
-`0` or less than the absolute value of each coordinate. -/
+/-- On the compactified cell, the clamping bound {forward_lean}`m = max 0 ((s - 1) / 2)` of the
+octagon map is $`0` or less than the absolute value of each coordinate. -/
 private theorem max_eq_zero_or_lt_abs {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (k : Fin 2) :
     max 0 ((|x.1 0| + |x.1 1| - 1) / 2) = 0 ∨ max 0 ((|x.1 0| + |x.1 1| - 1) / 2) < |x.1 k| := by
@@ -399,10 +408,10 @@ theorem sign_quarticOctagonMap {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ERea
     SignType.sign (quarticOctagonMap x k) = SignType.sign (x.1 k) :=
   (abs_and_sign_quarticOctagonMap hx k).2
 
-/-- **The octagon map in polar terms.** At a point of the compactified cell, with
-`s = |y₀| + |y₁|`, the coordinates of the octagon map have absolute values
-`1 - wᵢ (2 - s + max 0 ((s - 1) / 2))`: the distance `2 - s` to the vertex is replaced by
-`2 - s + max 0 ((s - 1) / 2)`, along the vertex weights `wᵢ`. -/
+/-- *The octagon map in polar terms.* At a point of the compactified cell, with
+$`s = |y_0| + |y_1|`, the coordinates of the octagon map have absolute values
+$`1 - w_i (2 - s + \max 0 ((s - 1) / 2))`: the distance $`2 - s` to the vertex is replaced by
+{forward_lean}`2 - s + max 0 ((s - 1) / 2)`, along the vertex weights $`w_i`. -/
 theorem abs_quarticOctagonMap {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) (k : Fin 2) :
     |quarticOctagonMap x k| = 1 - quarticCellWeight x k *
@@ -411,8 +420,8 @@ theorem abs_quarticOctagonMap {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal
     ← one_sub_abs_eq_quarticCellWeight_mul hx k]
   ring
 
-/-- At a point of the compactified cell, with `s = |y₀| + |y₁|`, the coordinates of the octagon
-map have absolute values summing to `min s ((s + 1) / 2)`. -/
+/-- At a point of the compactified cell, with $`s = |y_0| + |y_1|`, the coordinates of the octagon
+map have absolute values summing to {forward_lean}`min s ((s + 1) / 2)`. -/
 theorem abs_add_abs_quarticOctagonMap {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) :
     |quarticOctagonMap x 0| + |quarticOctagonMap x 1| =
@@ -424,8 +433,8 @@ theorem abs_add_abs_quarticOctagonMap {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 �
   · rw [max_eq_right h, min_eq_right (by linarith)]
     ring
 
-/-- The positive distance `2 - s + max 0 ((s - 1) / 2) ≥ 1 / 2` of the octagon map, where
-`s = |y₀| + |y₁| ≤ 2`. -/
+/-- The positive distance $`2 - s + \max 0 ((s - 1) / 2) \ge 1 / 2` of the octagon map, where
+$`s = |y_0| + |y_1| \le 2`. -/
 private theorem one_half_le_two_sub_add_max {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) :
     1 / 2 ≤ 2 - (|x.1 0| + |x.1 1|) + max 0 ((|x.1 0| + |x.1 1| - 1) / 2) := by
@@ -453,7 +462,7 @@ theorem quarticOctagonMap_mem_truncatedSquare {x : (Fin 2 → ℝ) × (Fin 2 →
 
 /-! ### Injectivity -/
 
-/-- The sum `min s ((s + 1) / 2)` determines `s`. -/
+/-- The sum {lean}`min s ((s + 1) / 2)` determines {lean}`s`. -/
 private theorem eq_of_min_eq {s s' : ℝ} (h : min s ((s + 1) / 2) = min s' ((s' + 1) / 2)) :
     s = s' := by
   rcases le_total s 1 with hs | hs <;> rcases le_total s' 1 with hs' | hs'
@@ -465,7 +474,7 @@ private theorem eq_of_min_eq {s s' : ℝ} (h : min s ((s + 1) / 2) = min s' ((s'
   · rw [min_eq_right (by linarith), min_eq_right (by linarith)] at h
     linarith
 
-/-- Over a point of the square with at most one coordinate at `±1`, the fibre of the compactified
+/-- Over a point of the square with at most one coordinate at $`\pm1`, the fibre of the compactified
 cell is a single point. -/
 private theorem subsingleton_of_not_and {y : Fin 2 → ℝ} (h : ¬(|y 0| = 1 ∧ |y 1| = 1)) :
     Subsingleton {i // |y i| = 1} := by
@@ -476,12 +485,13 @@ private theorem subsingleton_of_not_and {y : Fin 2 → ℝ} (h : ¬(|y 0| = 1 �
   · exact (h ⟨hj, hi⟩).elim
   · rfl
 
-/-- Over a vertex of the square, exactly the two coordinates are at `±1`. -/
+/-- Over a vertex of the square, exactly the two coordinates are at $`\pm1`. -/
 private theorem abs_eq_one_iff_of_vertex {y : Fin 2 → ℝ} (hv : |y 0| = 1 ∧ |y 1| = 1)
     (k : Fin 2) : |y k| = 1 ↔ k = 0 ∨ k = 1 := by
   fin_cases k <;> simp [hv.1, hv.2]
 
-/-- Over a vertex of the square, the first vertex weight reads the entry `D 0 1` of the fibre. -/
+/-- Over a vertex of the square, the first vertex weight reads the entry {lean}`D 0 1` of the fibre.
+-/
 private theorem quarticCellWeight_zero_eq_share_one_of_vertex {y : Fin 2 → ℝ}
     (hv : |y 0| = 1 ∧ |y 1| = 1) (D : Fin 2 → Fin 2 → EReal) :
     quarticCellWeight (y, D) 0 = share (D 0 1) 1 := by
@@ -521,7 +531,7 @@ private theorem fst_eq_of_quarticOctagonMap_eq {x x' : (Fin 2 → ℝ) × (Fin 2
     rw [← sign_quarticOctagonMap hx, ← sign_quarticOctagonMap hx', h]
   rw [← sign_mul_abs (x.1 k), ← sign_mul_abs (x'.1 k), hsign, habs]
 
-/-- **The octagon map is injective on the compactified cell.** -/
+/-- *The octagon map is injective on the compactified cell.* -/
 theorem injOn_quarticOctagonMap : InjOn quarticOctagonMap (quarticCompactifiedCell (Fin 2)) := by
   rintro ⟨y, D⟩ hx ⟨y', D'⟩ hx' h
   obtain ⟨rfl, hw⟩ := fst_eq_of_quarticOctagonMap_eq hx hx' h
@@ -543,8 +553,9 @@ theorem injOn_quarticOctagonMap : InjOn quarticOctagonMap (quarticCompactifiedCe
 
 /-! ### Surjectivity -/
 
-/-- A point of the compactified cell over `y` with first vertex weight `w`, when `1 - |y₀|` is
-`w` times the distance `2 - |y₀| - |y₁|` to the vertex and `w ∈ [0, 1]`. -/
+/-- A point of the compactified cell over {lean}`y` with first vertex weight {lean}`w`, when
+$`1 - |y_0|` is {lean}`w` times the distance $`2 - |y_0| - |y_1|` to the vertex and $`w \in [0, 1]`.
+-/
 private theorem exists_mem_quarticCompactifiedCell_quarticCellWeight_eq {y : Fin 2 → ℝ}
     (hy : y ∈ Icc (-1) 1) {w : ℝ} (hw : w ∈ Icc 0 1)
     (h : 1 - |y 0| = w * (2 - (|y 0| + |y 1|))) :
@@ -574,8 +585,8 @@ private theorem exists_mem_quarticCompactifiedCell_quarticCellWeight_eq {y : Fin
       exact hv ⟨by linarith, by linarith⟩
     exact mul_right_cancel₀ hr.ne' ((one_sub_abs_eq_quarticCellWeight_mul hD 0).symm.trans h)
 
-/-- The distance `2 - s + max 0 ((s - 1) / 2)` of the octagon map takes every value `2 - S` with
-`S ≤ 3 / 2`, at some `s ≥ S`, equal to `S` when `S ≤ 1`. -/
+/-- The distance {forward_lean}`2 - s + max 0 ((s - 1) / 2)` of the octagon map takes every value
+$`2 - S` with $`S \le 3 / 2`, at some $`s \ge S`, equal to {lean}`S` when $`S \le 1`. -/
 private theorem exists_two_sub_add_max_eq {S : ℝ} (hS : S ≤ 3 / 2) :
     ∃ s, 2 - s + max 0 ((s - 1) / 2) = 2 - S ∧ 2 - s ≤ 2 - S ∧ 0 ≤ 2 - s ∧ (S ≤ 1 → s = S) := by
   by_cases h : S ≤ 1
@@ -583,8 +594,8 @@ private theorem exists_two_sub_add_max_eq {S : ℝ} (hS : S ≤ 3 / 2) :
   · exact ⟨2 * S - 1, by rw [max_eq_right (by linarith)]; ring, by linarith, by linarith,
       fun h' ↦ absurd h' h⟩
 
-/-- The real number with the sign of `a` and the absolute value `t ≥ 0`, when `t > 0` unless
-`a = 0`, in which case `t = 0`. -/
+/-- The real number with the sign of {lean}`a` and the absolute value $`t \ge 0`, when $`t > 0`
+unless $`a = 0`, in which case $`t = 0`. -/
 private theorem abs_and_sign_sign_mul {a t : ℝ} (ht : 0 ≤ t) (hpos : a ≠ 0 → 0 < t)
     (hzero : a = 0 → t = 0) :
     |(SignType.sign a : ℝ) * t| = t ∧
@@ -594,9 +605,9 @@ private theorem abs_and_sign_sign_mul {a t : ℝ} (ht : 0 ≤ t) (hpos : a ≠ 0
   · simp [h, hzero h]
   · simp [h, abs_of_nonneg ht, sign_pos (hpos h.ne')]
 
-/-- Every point `a` of the truncated square has a preimage candidate: a point `y` of the square
-and weights `w` splitting its distance to the vertex, with the signs of `a`, whose octagon
-coordinates in polar terms have the absolute values of `a`. -/
+/-- Every point {lean}`a` of the truncated square has a preimage candidate: a point $`y` of the
+square and weights $`w` splitting its distance to the vertex, with the signs of {lean}`a`, whose
+octagon coordinates in polar terms have the absolute values of {lean}`a`. -/
 private theorem exists_of_mem_truncatedSquare {a : Fin 2 → ℝ} (ha : a ∈ truncatedSquare) :
     ∃ y w : Fin 2 → ℝ, y ∈ Icc (-1) 1 ∧ w 0 ∈ Icc 0 1 ∧ w 1 = 1 - w 0 ∧
       (∀ k, 1 - |y k| = w k * (2 - (|y 0| + |y 1|))) ∧
@@ -649,7 +660,7 @@ private theorem exists_of_mem_truncatedSquare {a : Fin 2 → ℝ} (ha : a ∈ tr
   · rw [hys, hρ, hwS]
     ring
 
-/-- **The octagon map sends the compactified cell onto the truncated square.** -/
+/-- *The octagon map sends the compactified cell onto the truncated square.* -/
 theorem image_quarticOctagonMap_quarticCompactifiedCell :
     quarticOctagonMap '' quarticCompactifiedCell (Fin 2) = truncatedSquare := by
   refine Subset.antisymm (image_subset_iff.2 fun x hx ↦ quarticOctagonMap_mem_truncatedSquare hx)
@@ -683,7 +694,7 @@ private theorem bijective_quarticOctagonMapRestrict :
     exact a.property
   exact ⟨⟨x, hx⟩, Subtype.ext hxa⟩
 
-/-- **The compactified unstable cell of the quartic on the plane is an octagon.** The octagon map
+/-- *The compactified unstable cell of the quartic on the plane is an octagon.* The octagon map
 is a homeomorphism from the compactified unstable cell of the origin onto the vertex-truncated
 square. -/
 def quarticCompactifiedCellHomeomorphTruncatedSquare :
@@ -700,21 +711,21 @@ theorem coe_quarticCompactifiedCellHomeomorphTruncatedSquare_apply
 
 /-! ### The faces -/
 
-/-- **The original sides `a₀ = ±1`** of the octagon are the points of the compactified cell with
-`D 0 1 = ⊤`: the first coordinate has arrived at `±1`, infinitely earlier than the second. -/
+/-- *The original sides $`a_0 = \pm1`* of the octagon are the points of the compactified cell with
+$`D 0 1 = \top`: the first coordinate has arrived at $`\pm1`, infinitely earlier than the second. -/
 theorem abs_quarticOctagonMap_zero_eq_one_iff {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) : |quarticOctagonMap x 0| = 1 ↔ x.2 0 1 = ⊤ := by
   rw [abs_quarticOctagonMap hx, sub_eq_self, mul_eq_zero,
     or_iff_left (by linarith [one_half_le_two_sub_add_max hx]), quarticCellWeight_zero_eq_zero_iff]
 
-/-- **The original sides `a₁ = ±1`** of the octagon are the points of the compactified cell with
-`D 0 1 = ⊥`: the second coordinate has arrived at `±1`, infinitely earlier than the first. -/
+/-- *The original sides $`a_1 = \pm1`* of the octagon are the points of the compactified cell with
+$`D 0 1 = \bot`: the second coordinate has arrived at $`\pm1`, infinitely earlier than the first. -/
 theorem abs_quarticOctagonMap_one_eq_one_iff {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) : |quarticOctagonMap x 1| = 1 ↔ x.2 0 1 = ⊥ := by
   rw [abs_quarticOctagonMap hx, sub_eq_self, mul_eq_zero,
     or_iff_left (by linarith [one_half_le_two_sub_add_max hx]), quarticCellWeight_one_eq_zero_iff]
 
-/-- **The truncation edges** `|a₀| + |a₁| = 3 / 2` of the octagon are the fibres of the
+/-- *The truncation edges* $`|a_0| + |a_1| = 3 / 2` of the octagon are the fibres of the
 compactified cell over the four vertices of the square. -/
 theorem abs_add_abs_quarticOctagonMap_eq_iff {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)}
     (hx : x ∈ quarticCompactifiedCell (Fin 2)) :
@@ -729,7 +740,7 @@ theorem abs_add_abs_quarticOctagonMap_eq_iff {x : (Fin 2 → ℝ) × (Fin 2 → 
   · rw [h.1, h.2, min_eq_right (by norm_num)]
     norm_num
 
-/-- **The open cell is the part of the octagon off its edges.** A point of the compactified cell
+/-- *The open cell is the part of the octagon off its edges.* A point of the compactified cell
 lies over the open square exactly when its image lies off the eight edges of the octagon. -/
 theorem abs_quarticOctagonMap_lt_one_and_abs_add_abs_lt_iff
     {x : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → EReal)} (hx : x ∈ quarticCompactifiedCell (Fin 2)) :

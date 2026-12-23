@@ -11,35 +11,38 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of almost-everywhere line derivatives
 
-Let `μ` be a translation-invariant measure on a module `E` over a nontrivially normed field `𝕜`,
-with continuous translations and scalar multiplication, measurable translations, and measurable
-open sets. Let `u : E → F` be a.e.-strongly measurable on a set `s` that is a neighbourhood of
-almost every point of a set `t`. If `u` has a line derivative `u' x` in a fixed direction `v` at
-almost every point of `t`, then `u'` is a.e.-strongly measurable on `t`
-(`MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt_of_mem_nhds`). Neither set needs to be
-open or measurable. The proof extends `u` from `interior s` by zero, uses translation invariance
-to make every translated slice a.e.-strongly measurable, and applies the parameter-derivative
-measurability theorem.
+Let $`\mu` be a translation-invariant measure on a module $`E` over a nontrivially normed field
+$`\mathbb{k}`, with continuous translations and scalar multiplication, measurable translations, and
+measurable open sets. Let $`u : E \to F` be a.e.-strongly measurable on a set $`s` that is a
+neighbourhood of almost every point of a set $`t`. If $`u` has a line derivative $`u'(x)` in a fixed
+direction $`v` at almost every point of $`t`, then $`u'` is a.e.-strongly measurable on $`t`
+({forward}`MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt_of_mem_nhds`). Neither set needs
+to be open or measurable. The proof extends $`u` from $`\operatorname{interior}(s)` by zero, uses
+translation invariance to make every translated slice a.e.-strongly measurable, and applies the
+parameter-derivative measurability theorem.
 
-The open-set result `MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt` is the special case
-`t = s` with `s` open. If `u` is moreover locally Lipschitz on `s` and `E` is seminormed, then
-`u'` is essentially locally bounded there (near each point it is bounded almost everywhere by
-`C * ‖v‖` for a local Lipschitz constant `C`), hence locally integrable provided `μ` is locally
-finite and `SecondCountableTopologyEither E F` holds
-(`LocallyLipschitzOn.locallyIntegrableOn_of_ae_hasLineDerivAt`).
+The open-set result {forward}`MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt` is the
+special case $`t = s` with $`s` open. If $`u` is moreover locally Lipschitz on $`s` and $`E` is
+seminormed, then $`u'` is essentially locally bounded there (near each point it is bounded almost
+everywhere by $`C \cdot \|v\|` for a local Lipschitz constant $`C`), hence locally integrable
+provided $`\mu` is locally finite and {name}`SecondCountableTopologyEither` holds for $`E` and
+$`F` ({forward}`LocallyLipschitzOn.locallyIntegrableOn_of_ae_hasLineDerivAt`).
 
-Mathlib's `aestronglyMeasurable_lineDeriv` covers `lineDeriv` of a globally continuous function.
-The results here only ask for measurability on `s` and for a line derivative almost everywhere, with
-an arbitrary candidate `u'`; this is the form in which a.e. derivatives of locally Lipschitz
-functions (Rademacher's theorem) enter the theory of weak derivatives.
+Mathlib's {name}`aestronglyMeasurable_lineDeriv` covers {name}`lineDeriv` of a globally continuous
+function. The results here only ask for measurability on $`s` and for a line derivative almost
+everywhere, with an arbitrary candidate $`u'`; this is the form in which a.e. derivatives of locally
+Lipschitz functions (Rademacher's theorem) enter the theory of weak derivatives.
 
-Finally, over a locally compact field `𝕜`, multiplying an integrable function by the line
-derivative of a Lipschitz function `E → 𝕜` keeps it integrable
-(`LipschitzWith.integrable_lineDeriv_smul`).
+Finally, over a locally compact field $`\mathbb{k}`, multiplying an integrable function by the line
+derivative of a Lipschitz function $`E \to \mathbb{k}` keeps it integrable
+({forward}`LipschitzWith.integrable_lineDeriv_smul`).
 -/
 
 public section
@@ -52,9 +55,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace E] {
 
 variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousConstVAdd E E]
   [ContinuousSMul 𝕜 E] [OpensMeasurableSpace E] [MeasurableAdd E] [μ.IsAddRightInvariant] in
-/-- An almost-everywhere line derivative on `t` is almost-everywhere strongly measurable if the
-source is almost-everywhere strongly measurable on a set that is a neighbourhood of almost
-every point of `t`. Neither set needs to be open or measurable. -/
+/-- An almost-everywhere line derivative on {lean}`t` is almost-everywhere strongly measurable if
+the source is almost-everywhere strongly measurable on a set that is a neighbourhood of almost every
+point of {lean}`t`. Neither set needs to be open or measurable. -/
 theorem MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt_of_mem_nhds
     (hu : AEStronglyMeasurable u (μ.restrict s))
     (hst : ∀ᵐ x ∂μ.restrict t, s ∈ 𝓝 x)
@@ -78,8 +81,9 @@ theorem MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt_of_mem_nhds
 
 variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousConstVAdd E E]
   [ContinuousSMul 𝕜 E] [OpensMeasurableSpace E] [MeasurableAdd E] in
-/-- For a translation-invariant measure `μ`, an almost-everywhere line derivative of a function
-a.e.-strongly measurable on an open set `s` is a.e.-strongly measurable on `s`. -/
+/-- For a translation-invariant measure {lean}`μ`, an almost-everywhere line derivative of a
+function a.e.-strongly measurable on an open set {lean}`s` is a.e.-strongly measurable on {lean}`s`.
+-/
 theorem MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt [μ.IsAddRightInvariant]
     (hu : AEStronglyMeasurable u (μ.restrict s)) (hs : IsOpen s)
     (h : ∀ᵐ x ∂μ, x ∈ s → HasLineDerivAt 𝕜 u (u' x) x v) :
@@ -89,10 +93,11 @@ theorem MeasureTheory.AEStronglyMeasurable.of_ae_hasLineDerivAt [μ.IsAddRightIn
     ((ae_restrict_iff' hs.measurableSet).2 h)
 
 variable [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [OpensMeasurableSpace E] [MeasurableAdd E] in
-/-- For a locally finite, translation-invariant measure `μ`, assuming
-`SecondCountableTopologyEither E F`, an almost-everywhere line derivative of a function locally
-Lipschitz on an open set `s` is locally integrable on `s`: it is measurable, and near each point it
-is bounded almost everywhere by `C * ‖v‖` for a local Lipschitz constant `C`. -/
+/-- For a locally finite, translation-invariant measure {lean}`μ`, assuming
+{lean}`SecondCountableTopologyEither E F`, an almost-everywhere line derivative of a function
+locally Lipschitz on an open set {lean}`s` is locally integrable on {lean}`s`: it is measurable, and
+near each point it is bounded almost everywhere by $`C \cdot \|v\|` for a local Lipschitz constant
+$`C`. -/
 theorem LocallyLipschitzOn.locallyIntegrableOn_of_ae_hasLineDerivAt
     [SecondCountableTopologyEither E F] [μ.IsAddRightInvariant] [IsLocallyFiniteMeasure μ]
     (hu : LocallyLipschitzOn s u) (hs : IsOpen s)
@@ -120,8 +125,8 @@ theorem LocallyLipschitzOn.locallyIntegrableOn_of_ae_hasLineDerivAt
 
 variable [LocallyCompactSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [OpensMeasurableSpace E]
   {g : E → F} {ψ : E → 𝕜} {K : ℝ≥0} in
-/-- Over a locally compact field `𝕜`, multiplying an integrable function by the line derivative of
-a Lipschitz function `ψ : E → 𝕜` keeps it integrable. -/
+/-- Over a locally compact field {lean}`𝕜`, multiplying an integrable function by the line
+derivative of a Lipschitz function $`\psi : E \to \mathbb{k}` keeps it integrable. -/
 theorem LipschitzWith.integrable_lineDeriv_smul
     (hψ : LipschitzWith K ψ) (hg : Integrable g μ) :
     Integrable (fun x => lineDeriv 𝕜 ψ x v • g x) μ := by

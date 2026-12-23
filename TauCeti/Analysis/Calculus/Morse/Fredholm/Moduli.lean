@@ -12,74 +12,87 @@ import TauCeti.Analysis.Calculus.Morse.Energy
 import TauCeti.Analysis.Calculus.Morse.Orbit.SquareIntegrable
 import TauCeti.Analysis.ODE.Regularity
 import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev moduli of connecting trajectories and the stable–unstable intersection
 
-Let `f` be a function on a real Hilbert space `E` and `γ` a negative gradient trajectory,
-`γ' = -∇f(γ)`, from a nondegenerate critical point `p` at `-∞` to a nondegenerate critical point
-`q` at `+∞`. Morse homology describes the trajectories from `p` to `q` in two ways.
+Let $`f` be a function on a real Hilbert space $`E` and $`\gamma` a negative gradient trajectory,
+$`\gamma' = -\nabla f(\gamma)`, from a nondegenerate critical point $`p` at $`-\infty` to a
+nondegenerate critical point $`q` at $`+\infty`. Morse homology describes the trajectories from $`p`
+to $`q` in two ways.
 
-* In the finite-dimensional flow model they are the points of `W^u(p) ∩ W^s(q)`, the points whose
-  orbit under the negative gradient flow tends to `p` in backward and to `q` in forward time.
-* In Schwarz's functional-analytic model they are the paths `ξ ∈ W^{1,2}(ℝ, E)` for which
-  `γ + ξ` is again a negative gradient trajectory. Here `ξ` is read through its continuous
-  representative `TauCeti.WeakDerivStep.toZeroAtInfty`. When `E` is proper and `∇f` is locally
-  Lipschitz, this set is the zero set of the trajectory section
-  `TauCeti.WeakDerivStep.boundedTrajectorySection` of `-∇f` around `γ`
-  (`TauCeti.WeakDerivStep.boundedTrajectorySection_eq_zero_iff`). For `C²` functions `f` the
-  linearization of this section at `ξ = 0` is the operator `ξ ↦ ξ' + Hess f(γ) ξ`, which Schwarz
-  shows is Fredholm when `E` is finite-dimensional. This file uses none of these hypotheses.
+* In the finite-dimensional flow model they are the points of $`W^u(p) \cap W^s(q)`, the points
+  whose orbit under the negative gradient flow tends to $`p` in backward and to $`q` in forward
+  time.
+* In Schwarz's functional-analytic model they are the paths $`\xi \in W^{1,2}(\mathbb{R}, E)` for
+  which $`\gamma + \xi` is again a negative gradient trajectory. Here $`\xi` is read through its
+  continuous representative {name}`TauCeti.WeakDerivStep.toZeroAtInfty`. When $`E` is proper and
+  $`\nabla f` is locally Lipschitz, this set is the zero set of the trajectory section
+  {name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.Section")}`TauCeti.WeakDerivStep.boundedTrajectorySection`
+  of $`-\nabla f` around $`\gamma`
+  ({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.Section")}`TauCeti.WeakDerivStep.boundedTrajectorySection_eq_zero_iff`).
+  For $`C^2` functions $`f` the linearization of this section at $`\xi = 0` is the operator
+  $`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi`, which Schwarz shows is Fredholm when $`E`
+  is finite-dimensional. This file uses none of these hypotheses.
 
-This file identifies the two sets, through the evaluation `ξ ↦ γ 0 + ξ 0` of the trajectory
-`γ + ξ` at time `0`.
+This file identifies the two sets, through the evaluation $`\xi \mapsto \gamma 0 + \xi 0` of the
+trajectory $`\gamma + \xi` at time $`0`.
 
-**Connecting trajectories differ by a `W^{1,2}` path.** If `δ` is another negative gradient
-trajectory from `p` to `q`, then `δ - γ` is the continuous representative of a unique element of
-`W^{1,2}(ℝ, E)` (`IsIntegralCurve.existsUnique_toZeroAtInfty_eq_sub`). Since the energy
-`f p - f q` of a trajectory is finite, `δ - γ` lies in `L²` (`IsIntegralCurve.memLp_two_sub`) and
-so does its derivative `∇f(γ) - ∇f(δ)` (`IsIntegralCurve.memLp_two_gradient_of_tendsto`); both
-estimates are in `Morse.Energy`. No Lipschitz bound on the gradient is used.
+*Connecting trajectories differ by a $`W^{1,2}` path.* If $`\delta` is another negative gradient
+trajectory from $`p` to $`q`, then $`\delta - \gamma` is the continuous representative of a unique
+element of $`W^{1,2}(\mathbb{R}, E)` ({forward}`IsIntegralCurve.existsUnique_toZeroAtInfty_eq_sub`).
+Since the energy $`f(p) - f(q)` of a trajectory is finite, $`\delta - \gamma` lies in $`L^2`
+({name}`IsIntegralCurve.memLp_two_sub`) and so does its derivative
+$`\nabla f(\gamma) - \nabla f(\delta)` ({name}`IsIntegralCurve.memLp_two_gradient_of_tendsto`); both
+estimates are in {module}`TauCeti.Analysis.Calculus.Morse.Energy`. No Lipschitz bound on the
+gradient is used.
 
-**Evaluation is a bijection.** When the gradient is globally Lipschitz, so that the negative
-gradient flow `φ` exists, the evaluation at time `0` maps the set of `ξ ∈ W^{1,2}(ℝ, E)` for which
-`γ + ξ` is a negative gradient trajectory bijectively onto `W^u(p) ∩ W^s(q)`
-(`IsIntegralCurve.bijOn_add_toZeroAtInfty_zero`). It lands there because `ξ` vanishes at `±∞`, and
-it is injective because a trajectory is the orbit of its value at time `0`
-(`IsIntegralCurve.toZeroAtInfty_eq_negativeGradientFlow_sub`, which also describes the inverse);
-the orbit of a point of `W^u(p) ∩ W^s(q)` is a trajectory from `p` to `q`, so by the first part it
-is `γ + ξ` for some `ξ ∈ W^{1,2}(ℝ, E)`. The evaluation is the restriction of a continuous map on
-`W^{1,2}(ℝ, E)`, since the continuous representative is bounded by the Sobolev norm.
+*Evaluation is a bijection.* When the gradient is globally Lipschitz, so that the negative gradient
+flow $`\varphi` exists, the evaluation at time $`0` maps the set of
+$`\xi \in W^{1,2}(\mathbb{R}, E)` for which $`\gamma + \xi` is a negative gradient trajectory
+bijectively onto $`W^u(p) \cap W^s(q)` ({forward}`IsIntegralCurve.bijOn_add_toZeroAtInfty_zero`). It
+lands there because $`\xi` vanishes at $`\pm\infty`, and it is injective because a trajectory is the
+orbit of its value at time $`0`
+({forward}`IsIntegralCurve.toZeroAtInfty_eq_negativeGradientFlow_sub`, which also describes the
+inverse); the orbit of a point of $`W^u(p) \cap W^s(q)` is a trajectory from $`p` to $`q`, so by the
+first part it is $`\gamma + \xi` for some $`\xi \in W^{1,2}(\mathbb{R}, E)`. The evaluation is the
+restriction of a continuous map on $`W^{1,2}(\mathbb{R}, E)`, since the continuous representative is
+bounded by the Sobolev norm.
 
-**Evaluation is a homeomorphism.** Its inverse is continuous as well, so the two descriptions of
-the trajectories agree as topological spaces (`IsIntegralCurve.sobolevModuliHomeomorph`). On the
-moduli the `W^{1,2}` distance is controlled by the `L²` distance, because the derivative of
-`ξ₁ - ξ₂` is the difference of the negative gradients along the trajectories `γ + ξ₁` and
-`γ + ξ₂` (`IsIntegralCurve.norm_sub_sq_le_mul_integral`). The `L²` distance of the orbits of two
-points of `W^u(p) ∩ W^s(q)` tends to `0` as the points approach each other, by the energy estimates
-for the tails of trajectories near nondegenerate critical points in `Morse.Orbit.SquareIntegrable`
-(`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`).
+*Evaluation is a homeomorphism.* Its inverse is continuous as well, so the two descriptions of the
+trajectories agree as topological spaces ({forward}`IsIntegralCurve.sobolevModuliHomeomorph`). On
+the moduli the $`W^{1,2}` distance is controlled by the $`L^2` distance, because the derivative of
+$`\xi_1 - \xi_2` is the difference of the negative gradients along the trajectories
+$`\gamma + \xi_1` and $`\gamma + \xi_2` ({forward}`IsIntegralCurve.norm_sub_sq_le_mul_integral`).
+The $`L^2` distance of the orbits of two points of $`W^u(p) \cap W^s(q)` tends to $`0` as the points
+approach each other, by the energy estimates for the tails of trajectories near nondegenerate
+critical points in {module}`TauCeti.Analysis.Calculus.Morse.Orbit.SquareIntegrable`
+({name}`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`).
 
 ## Main results
 
-* `IsIntegralCurve.existsUnique_toZeroAtInfty_eq_sub`: two negative gradient trajectories from
-  `p` to `q` differ by a unique element of `W^{1,2}(ℝ, E)`.
-* `IsIntegralCurve.toZeroAtInfty_eq_negativeGradientFlow_sub`: if `γ + ξ` is a negative gradient
-  trajectory, then `ξ` is the orbit of `γ 0 + ξ 0` minus `γ`.
-* `IsIntegralCurve.bijOn_add_toZeroAtInfty_zero`: the evaluation at time `0` is a bijection from
-  the Sobolev moduli onto `W^u(p) ∩ W^s(q)`.
-* `IsIntegralCurve.norm_sub_sq_le_mul_integral`: if `γ + ξ₁` and `γ + ξ₂` are integral curves
-  of a `K`-Lipschitz vector field, then `‖ξ₁ - ξ₂‖² ≤ (1 + K²) ∫ ‖ξ₁ t - ξ₂ t‖²`.
-* `IsIntegralCurve.sobolevModuliHomeomorph`: the evaluation at time `0` is a homeomorphism from the
-  Sobolev moduli onto `W^u(p) ∩ W^s(q)`.
+* {forward}`IsIntegralCurve.existsUnique_toZeroAtInfty_eq_sub`: two negative gradient trajectories
+  from $`p` to $`q` differ by a unique element of $`W^{1,2}(\mathbb{R}, E)`.
+* {forward}`IsIntegralCurve.toZeroAtInfty_eq_negativeGradientFlow_sub`: if $`\gamma + \xi` is a
+  negative gradient trajectory, then $`\xi` is the orbit of $`\gamma 0 + \xi 0` minus $`\gamma`.
+* {forward}`IsIntegralCurve.bijOn_add_toZeroAtInfty_zero`: the evaluation at time $`0` is a
+  bijection from the Sobolev moduli onto $`W^u(p) \cap W^s(q)`.
+* {forward}`IsIntegralCurve.norm_sub_sq_le_mul_integral`: if $`\gamma + \xi_1` and $`\gamma + \xi_2`
+  are integral curves of a $`K`-Lipschitz vector field, then
+  $`\|\xi_1 - \xi_2\|^2 \le (1 + K^2) \int \|\xi_1(t) - \xi_2(t)\|^2`.
+* {forward}`IsIntegralCurve.sobolevModuliHomeomorph`: the evaluation at time $`0` is a homeomorphism
+  from the Sobolev moduli onto $`W^u(p) \cap W^s(q)`.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the trajectories between two critical points as the zero set of a section over a Sobolev
   space of paths).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Chapter 10 (the space of paths `γ + W^{1,2}(ℝ, E)` and its trajectories).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
+  Chapter 10 (the space of paths $`\gamma + W^{1,2}(\mathbb{R}, E)` and its trajectories).
 -/
 
 public section
@@ -94,12 +107,12 @@ namespace IsIntegralCurve
 
 open TauCeti TauCeti.WeakDerivStep
 
-/-- **Two trajectories between nondegenerate critical points differ by a `W^{1,2}` path.** Let
-`δ` and `γ` be negative gradient trajectories of a function differentiable along both, from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. Then
-`δ - γ` is the continuous representative of a unique element of `W^{1,2}(ℝ, E)`: both the
-difference and its derivative `∇f(γ) - ∇f(δ)` are square integrable. The gradient need not be
-Lipschitz. -/
+/-- *Two trajectories between nondegenerate critical points differ by a $`W^{1,2}` path.* Let
+{lean}`δ` and {lean}`γ` be negative gradient trajectories of a function differentiable along both,
+from a nondegenerate critical point {lean}`p` at $`-\infty` to a nondegenerate critical point
+{lean}`q` at $`+\infty`. Then $`\delta - \gamma` is the continuous representative of a unique
+element of $`W^{1,2}(\mathbb{R}, E)`: both the difference and its derivative
+$`\nabla f(\gamma) - \nabla f(\delta)` are square integrable. The gradient need not be Lipschitz. -/
 theorem existsUnique_toZeroAtInfty_eq_sub (hδ : IsIntegralCurve δ fun _ x ↦ -∇ f x)
     (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x) (hδf : ∀ t, DifferentiableAt ℝ f (δ t))
     (hγf : ∀ t, DifferentiableAt ℝ f (γ t))
@@ -124,8 +137,8 @@ theorem existsUnique_toZeroAtInfty_eq_sub (hδ : IsIntegralCurve δ fun _ x ↦ 
   exact ⟨ξ, hξv, fun η hη ↦ toZeroAtInfty_injective ENNReal.ofNat_ne_top
     (DFunLike.coe_injective (hη.trans hξv.symm))⟩
 
-/-- Adding a `W^{1,2}` path to a path tending to `r` along a filter `l` at infinity gives a path
-tending to `r` along `l`. -/
+/-- Adding a $`W^{1,2}` path to a path tending to {lean}`r` along a filter {lean}`l` at infinity
+gives a path tending to {lean}`r` along {lean}`l`. -/
 private theorem tendsto_add_toZeroAtInfty {l : Filter ℝ} {r : E} (hl : l ≤ cocompact ℝ)
     (hγr : Tendsto γ l (𝓝 r))
     (ξ : WeakDerivStep volume ⊤ 2
@@ -136,10 +149,10 @@ private theorem tendsto_add_toZeroAtInfty {l : Filter ℝ} {r : E} (hl : l ≤ c
 
 variable {K : ℝ≥0}
 
-/-- **A point of the Sobolev moduli is an orbit minus the reference path.** For a function with
-globally Lipschitz gradient, if `γ + ξ` is a negative gradient trajectory, then
-`ξ = φ(·, γ 0 + ξ 0) - γ`, where `φ` is the negative gradient flow: the path `ξ` is determined
-by the value of `γ + ξ` at time `0`. -/
+/-- *A point of the Sobolev moduli is an orbit minus the reference path.* For a function with
+globally Lipschitz gradient, if $`\gamma + \xi` is a negative gradient trajectory, then
+$`\xi = \varphi(\cdot, \gamma 0 + \xi 0) - \gamma`, where $`\varphi` is the negative gradient flow:
+the path {lean}`ξ` is determined by the value of $`\gamma + \xi` at time $`0`. -/
 theorem toZeroAtInfty_eq_negativeGradientFlow_sub (hL : LipschitzWith K (∇ f))
     {ξ : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp E 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
@@ -154,12 +167,12 @@ theorem toZeroAtInfty_eq_negativeGradientFlow_sub (hL : LipschitzWith K (∇ f))
   simp only [Pi.add_apply] at h
   simp only [Pi.sub_apply, ← h, add_sub_cancel_left]
 
-/-- **The Sobolev moduli of trajectories is the stable–unstable intersection.** Let `f` be a
-differentiable function with globally Lipschitz gradient, with negative gradient flow `φ`, and let
-`γ` be a negative gradient trajectory from a nondegenerate critical point `p` at `-∞` to a
-nondegenerate critical point `q` at `+∞`. Then evaluation at time `0`, `ξ ↦ γ 0 + ξ 0`, maps the
-set of `ξ ∈ W^{1,2}(ℝ, E)` for which `γ + ξ` is again a negative gradient trajectory bijectively
-onto `W^u(p) ∩ W^s(q)`. -/
+/-- *The Sobolev moduli of trajectories is the stable–unstable intersection.* Let {lean}`f` be a
+differentiable function with globally Lipschitz gradient, with negative gradient flow $`\varphi`,
+and let {lean}`γ` be a negative gradient trajectory from a nondegenerate critical point {lean}`p` at
+$`-\infty` to a nondegenerate critical point {lean}`q` at $`+\infty`. Then evaluation at time $`0`,
+$`\xi \mapsto \gamma 0 + \xi 0`, maps the set of $`\xi \in W^{1,2}(\mathbb{R}, E)` for which
+$`\gamma + \xi` is again a negative gradient trajectory bijectively onto $`W^u(p) \cap W^s(q)`. -/
 theorem bijOn_add_toZeroAtInfty_zero (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x)
     (hf : Differentiable ℝ f) (hL : LipschitzWith K (∇ f))
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -201,11 +214,12 @@ theorem bijOn_add_toZeroAtInfty_zero (hγ : IsIntegralCurve γ fun _ x ↦ -∇ 
       rw [Pi.add_apply, _root_.Flow.map_zero_apply] at h0
       exact h0
 
-/-- **On the Sobolev moduli the `W^{1,2}` distance is controlled by the `L²` distance.** For a
-`K`-Lipschitz vector field `X`, if `γ + ξ₁` and `γ + ξ₂` are integral curves of `X`, then
-`‖ξ₁ - ξ₂‖² ≤ (1 + K²) ∫ ‖ξ₁ t - ξ₂ t‖²`, where `ξᵢ t` are the values of the continuous
-representatives. The derivative of `ξ₁ - ξ₂` is `X(γ + ξ₁) - X(γ + ξ₂)`, whose norm is at most
-`K ‖ξ₁ - ξ₂‖`. For `X = -∇f` this applies to negative gradient trajectories. -/
+/-- *On the Sobolev moduli the $`W^{1,2}` distance is controlled by the $`L^2` distance.* For a
+{lean}`K`-Lipschitz vector field {lean}`X`, if $`\gamma + \xi_1` and $`\gamma + \xi_2` are integral
+curves of {lean}`X`, then $`\|\xi_1 - \xi_2\|^2 \le (1 + K^2) \int \|\xi_1(t) - \xi_2(t)\|^2`, where
+$`\xi_i t` are the values of the continuous representatives. The derivative of $`\xi_1 - \xi_2` is
+$`X(\gamma + \xi_1) - X(\gamma + \xi_2)`, whose norm is at most $`K \|\xi_1 - \xi_2\|`. For
+$`X = -\nabla f` this applies to negative gradient trajectories. -/
 theorem norm_sub_sq_le_mul_integral {X : E → E} (hX : LipschitzWith K X)
     {ξ₁ ξ₂ : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp E 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
@@ -250,7 +264,7 @@ theorem norm_sub_sq_le_mul_integral {X : E → E} (hX : LipschitzWith K X)
   refine (hX.dist_le_mul _ _).trans_eq ?_
   rw [dist_eq_norm, Pi.add_apply, Pi.add_apply, add_sub_add_left_eq_sub]
 
-/-- Evaluation at time `0` maps the Sobolev moduli to `W^u(p) ∩ W^s(q)` continuously. -/
+/-- Evaluation at time $`0` maps the Sobolev moduli to $`W^u(p) \cap W^s(q)` continuously. -/
 private theorem continuous_bijOn_add_toZeroAtInfty_zero_equiv {S : Set E}
     (h : BijOn (fun ξ ↦ γ 0 + toZeroAtInfty (F := E) (p := 2) ENNReal.ofNat_ne_top ξ 0)
       {ξ : WeakDerivStep volume ⊤ 2
@@ -261,8 +275,8 @@ private theorem continuous_bijOn_add_toZeroAtInfty_zero_equiv {S : Set E}
   Continuous.restrict h.mapsTo <| continuous_const.add <|
     ((continuous_eval_const 0).comp ZeroAtInftyContinuousMap.isometry_toBCF.continuous).comp
       (toZeroAtInfty (F := E) (p := 2) ENNReal.ofNat_ne_top).continuous
-/-- The inverse of evaluation at time `0` sends a point `x` of `W^u(p) ∩ W^s(q)` to the orbit of
-`x` minus `γ`. -/
+/-- The inverse of evaluation at time $`0` sends a point {lean}`x` of $`W^u(p) \cap W^s(q)` to the
+orbit of {lean}`x` minus {lean}`γ`. -/
 private theorem toZeroAtInfty_bijOn_add_toZeroAtInfty_zero_equiv_symm
     (hL : LipschitzWith K (∇ f)) {S : Set E}
     (h : BijOn (fun ξ ↦ γ 0 + toZeroAtInfty (F := E) (p := 2) ENNReal.ofNat_ne_top ξ 0)
@@ -279,10 +293,10 @@ private theorem toZeroAtInfty_bijOn_add_toZeroAtInfty_zero_equiv_symm
     congrArg Subtype.val ((h.equiv _).apply_symm_apply x)
   rw [toZeroAtInfty_eq_negativeGradientFlow_sub hL ((h.equiv _).symm x).property, hx]
 
-/-- The inverse of evaluation at time `0` is continuous from `W^u(p) ∩ W^s(q)` to the Sobolev
-moduli: by `IsIntegralCurve.norm_sub_sq_le_mul_integral` the `W^{1,2}` distance of two points of
-the moduli is controlled by the `L²` distance of the orbits, which tends to `0` by
-`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`. -/
+/-- The inverse of evaluation at time $`0` is continuous from $`W^u(p) \cap W^s(q)` to the Sobolev
+moduli: by {name}`IsIntegralCurve.norm_sub_sq_le_mul_integral` the $`W^{1,2}` distance of two points
+of the moduli is controlled by the $`L^2` distance of the orbits, which tends to $`0` by
+{name}`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`. -/
 private theorem continuous_bijOn_add_toZeroAtInfty_zero_equiv_symm (hf : Differentiable ℝ f)
     (hL : LipschitzWith K (∇ f)) (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q)
@@ -311,14 +325,15 @@ private theorem continuous_bijOn_add_toZeroAtInfty_zero_equiv_symm (hf : Differe
   simp only [Pi.sub_apply, sub_sub_sub_cancel_right] at hb
   simpa only [Function.comp_apply, abs_norm] using Real.abs_le_sqrt hb
 
-/-- **The Sobolev moduli of trajectories is homeomorphic to the stable–unstable intersection.**
-Let `f` be a differentiable function with globally Lipschitz gradient, with negative gradient
-flow `φ`, and let `γ` be a negative gradient trajectory from a nondegenerate critical point `p`
-at `-∞` to a nondegenerate critical point `q` at `+∞`. Evaluation at time `0`,
-`ξ ↦ γ 0 + ξ 0`, is a homeomorphism from the set of `ξ ∈ W^{1,2}(ℝ, E)` for which `γ + ξ` is a
-negative gradient trajectory, with the topology of `W^{1,2}(ℝ, E)`, onto `W^u(p) ∩ W^s(q)`, with
-the topology of `E`. Its inverse sends `x` to the orbit of `x` minus `γ`
-(`IsIntegralCurve.toZeroAtInfty_sobolevModuliHomeomorph_symm_apply`). -/
+/-- *The Sobolev moduli of trajectories is homeomorphic to the stable–unstable intersection.* Let
+{lean}`f` be a differentiable function with globally Lipschitz gradient, with negative gradient flow
+$`\varphi`, and let {lean}`γ` be a negative gradient trajectory from a nondegenerate critical point
+{lean}`p` at $`-\infty` to a nondegenerate critical point {lean}`q` at $`+\infty`. Evaluation at
+time $`0`, $`\xi \mapsto \gamma 0 + \xi 0`, is a homeomorphism from the set of
+$`\xi \in W^{1,2}(\mathbb{R}, E)` for which $`\gamma + \xi` is a negative gradient trajectory, with
+the topology of $`W^{1,2}(\mathbb{R}, E)`, onto $`W^u(p) \cap W^s(q)`, with the topology of
+{lean}`E`. Its inverse sends $`x` to the orbit of $`x` minus {lean}`γ`
+({forward}`IsIntegralCurve.toZeroAtInfty_sobolevModuliHomeomorph_symm_apply`). -/
 noncomputable def sobolevModuliHomeomorph (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x)
     (hf : Differentiable ℝ f) (hL : LipschitzWith K (∇ f))
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -339,7 +354,7 @@ variable (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x) (hf : Differentiable �
   (hq : IsNondegenerateCriticalPoint f q) (hγp : Tendsto γ atBot (𝓝 p))
   (hγq : Tendsto γ atTop (𝓝 q))
 
-/-- The homeomorphism `IsIntegralCurve.sobolevModuliHomeomorph` is evaluation at time `0`. -/
+/-- The homeomorphism {name}`IsIntegralCurve.sobolevModuliHomeomorph` is evaluation at time $`0`. -/
 theorem coe_sobolevModuliHomeomorph_apply
     (ξ : {ξ : WeakDerivStep volume ⊤ 2
         (ContinuousLinearMap.id ℝ (Lp E 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))) |
@@ -349,8 +364,9 @@ theorem coe_sobolevModuliHomeomorph_apply
       γ 0 + toZeroAtInfty (F := E) (p := 2) ENNReal.ofNat_ne_top ξ 0 :=
   (rfl)
 
-/-- The inverse of `IsIntegralCurve.sobolevModuliHomeomorph` sends a point `x` of
-`W^u(p) ∩ W^s(q)` to the path whose continuous representative is the orbit of `x` minus `γ`. -/
+/-- The inverse of {name}`IsIntegralCurve.sobolevModuliHomeomorph` sends a point {lean}`x` of
+$`W^u(p) \cap W^s(q)` to the path whose continuous representative is the orbit of {lean}`x` minus
+{lean}`γ`. -/
 theorem toZeroAtInfty_sobolevModuliHomeomorph_symm_apply
     (x : ↥(_root_.Flow.unstableSet (negativeGradientFlow f hL) p ∩
       _root_.Flow.stableSet (negativeGradientFlow f hL) q)) :

@@ -13,40 +13,55 @@ public import TauCeti.Topology.Compactness.Normed
 import TauCeti.Analysis.Calculus.FDeriv.Const
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric integrals with a fixed compact support
 
-Let `X` be a topological space with a Borel measure finite on compact sets, and let `D t x`
-take values in a normed space over `𝕜 = ℝ` or `ℂ`. Suppose `D t` is continuous and vanishes
-outside a fixed compact set for parameters in a normed space near `t₀`. A jointly continuous
-parameter derivative can then be integrated to compute the derivative of the integral.
+Let $`X` be a topological space with a Borel measure finite on compact sets, and let $`D(t, x)` take
+values in a normed space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. Suppose $`D(t)` is
+continuous and vanishes outside a fixed compact set for parameters in a normed space near $`t_0`. A
+jointly continuous parameter derivative can then be integrated to compute the derivative of the
+integral.
 
-On an open parameter domain, the integral is `C¹` when the first parameter derivative is
-jointly continuous, and `C²` when both the first and second are jointly continuous. The
+On an open parameter domain, the integral is $`C^1` when the first parameter derivative is
+jointly continuous, and $`C^2` when both the first and second are jointly continuous. The
 second derivative is also computed by integration. A general successor step reduces higher
 regularity to the regularity of the integral of the first parameter derivative.
 
-For a compactly supported `C¹` function `Φ` on a product `H × Y` of normed spaces, the derivative
-of `t ↦ ∫ y, Φ (t, y)` is the integral of the derivative of `t ↦ Φ (t, y)`
-(`hasFDerivAt_integral_of_contDiff_of_hasCompactSupport`,
-`fderiv_integral_apply_of_contDiff_of_hasCompactSupport`), and these slice derivatives are
-integrable (`integrable_fderiv_of_contDiff_of_hasCompactSupport`). For a real inner product
-space, the same holds for the pairing `t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫` with a locally integrable field
-`κ` (`hasFDerivAt_integral_inner_of_contDiff_of_hasCompactSupport`,
-`fderiv_integral_inner_apply_of_contDiff_of_hasCompactSupport`, and
-`hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport` for a real parameter), whose
-integrand is integrable (`integrable_inner_fderiv_apply_of_contDiff_of_hasCompactSupport`).
+For a compactly supported $`C^1` function $`\Phi` on a product $`H \times Y` of normed spaces, the
+derivative of $`t \mapsto \int \Phi(t, y) \, dy` is the integral of the derivative of
+$`t \mapsto \Phi (t, y)`
+({forward (full := TauCeti.hasFDerivAt_integral_of_contDiff_of_hasCompactSupport)}`hasFDerivAt_integral_of_contDiff_of_hasCompactSupport`,
+{forward (full := TauCeti.fderiv_integral_apply_of_contDiff_of_hasCompactSupport)}`fderiv_integral_apply_of_contDiff_of_hasCompactSupport`),
+and these slice derivatives are integrable
+({forward (full := TauCeti.integrable_fderiv_of_contDiff_of_hasCompactSupport)}`integrable_fderiv_of_contDiff_of_hasCompactSupport`).
+For a real inner product space, the same holds for the pairing
+$`t \mapsto \int \langle \kappa(y), \Phi(t, y) \rangle \, dy` with a locally integrable field
+$`\kappa`
+({forward (full := TauCeti.hasFDerivAt_integral_inner_of_contDiff_of_hasCompactSupport)}`hasFDerivAt_integral_inner_of_contDiff_of_hasCompactSupport`,
+{forward (full := TauCeti.fderiv_integral_inner_apply_of_contDiff_of_hasCompactSupport)}`fderiv_integral_inner_apply_of_contDiff_of_hasCompactSupport`,
+and
+{forward (full := TauCeti.hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport)}`hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport`
+for a real parameter), whose integrand is integrable
+({forward (full := TauCeti.integrable_inner_fderiv_apply_of_contDiff_of_hasCompactSupport)}`integrable_inner_fderiv_apply_of_contDiff_of_hasCompactSupport`).
 
-The lemmas `integrable_of_hasFDerivAt_of_compact_support` and
-`integrable_of_hasFDerivAt_of_hasFDerivAt_of_compact_support` give integrability of the first
-and second parameter derivatives, including when the support hypothesis holds only on a
-neighbourhood of the parameter. Parallel `HasDerivAt`/`deriv` lemmas provide integrability,
-differentiation, and `C¹`/`C²`/successor regularity for scalar parameters in `𝕜`; in particular,
-`integrable_of_hasDerivAt_of_compact_support` and
-`integrable_of_hasDerivAt_of_hasDerivAt_of_compact_support` give scalar derivative integrability.
-Directional evaluation of the first derivative integral uses `ContinuousLinearMap.integral_apply`;
-the corresponding two-direction formula uses `ContinuousLinearMap.integral_apply_apply`.
+The lemmas
+{forward (full := TauCeti.integrable_of_hasFDerivAt_of_compact_support)}`integrable_of_hasFDerivAt_of_compact_support`
+and
+{forward (full := TauCeti.integrable_of_hasFDerivAt_of_hasFDerivAt_of_compact_support)}`integrable_of_hasFDerivAt_of_hasFDerivAt_of_compact_support`
+give integrability of the first and second parameter derivatives, including when the support
+hypothesis holds only on a neighbourhood of the parameter. Parallel {name}`HasDerivAt`/{name}`deriv`
+lemmas provide integrability, differentiation, and $`C^1`/$`C^2`/successor regularity for scalar
+parameters in $`\mathbb{k}`; in particular,
+{forward (full := TauCeti.integrable_of_hasDerivAt_of_compact_support)}`integrable_of_hasDerivAt_of_compact_support`
+and
+{forward (full := TauCeti.integrable_of_hasDerivAt_of_hasDerivAt_of_compact_support)}`integrable_of_hasDerivAt_of_hasDerivAt_of_compact_support`
+give scalar derivative integrability. Directional evaluation of the first derivative integral uses
+{name}`ContinuousLinearMap.integral_apply`; the corresponding two-direction formula uses
+{name (scope := "TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap")}`ContinuousLinearMap.integral_apply_apply`.
 -/
 
 public section
@@ -136,10 +151,10 @@ variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSp
   {U : Set H} {K : Set X} {D : H → X → E} {D₁ : H → X → H →L[𝕜] E}
   {D₂ : H → X → H →L[𝕜] H →L[𝕜] E}
 
-/-- **Differentiation under the integral sign with a fixed compact support.** Suppose `D t`
-is continuous and vanishes outside a fixed compact set for parameters in a neighbourhood of
-`t₀`. If its parameter derivative `D₁` is jointly continuous there, then the integral has
-derivative equal to the integral of `D₁ t₀`. -/
+/-- *Differentiation under the integral sign with a fixed compact support.* Suppose $`D(t)` is
+continuous and vanishes outside a fixed compact set for parameters in a neighbourhood of {lean}`t₀`.
+If its parameter derivative {lean}`D₁` is jointly continuous there, then the integral has derivative
+equal to the integral of {lean}`D₁ t₀`. -/
 theorem hasFDerivAt_integral_of_compact_support {t₀ : H} (hU : U ∈ 𝓝 t₀)
     (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ))
@@ -181,9 +196,9 @@ theorem hasFDerivAt_integral_of_compact_support {t₀ : H} (hU : U ∈ 𝓝 t₀
     · rw [hzero t ht.1 x hx, norm_zero]
       exact indicator_nonneg (fun _ _ ↦ le_max_right _ _) _
 
-/-- If the integral of the parameter derivative is `C^n`, then a family of continuous
+/-- If the integral of the parameter derivative is $`C^n`, then a family of continuous
 functions with fixed compact support and jointly continuous parameter derivative has a
-`C^(n+1)` integral. -/
+$`C^{n+1}` integral. -/
 theorem contDiffOn_succ_integral_of_compact_support {n : ℕ∞} (hU : IsOpen U)
     (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ))
@@ -198,7 +213,7 @@ theorem contDiffOn_succ_integral_of_compact_support {n : ℕ∞} (hU : IsOpen U)
       hI₁.congr fun t ht ↦ (h₁ t ht).fderiv⟩
 
 /-- A family of continuous functions with fixed compact support and jointly continuous
-parameter derivative has a `C¹` integral on its open parameter domain. -/
+parameter derivative has a $`C^1` integral on its open parameter domain. -/
 theorem contDiffOn_one_integral_of_compact_support (hU : IsOpen U) (hK : IsCompact K)
     (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ))
@@ -209,10 +224,10 @@ theorem contDiffOn_one_integral_of_compact_support (hU : IsOpen U) (hK : IsCompa
   refine contDiffOn_zero.2 (continuousOn_integral_of_compact_support hK hD₁ ?_)
   exact fun t x ht hx ↦ fderiv_eq_zero_of_support (hU.mem_nhds ht) (hderiv t ht x) hsupp hx
 
-/-- **Second differentiation under the integral sign with a fixed compact support.**
-For continuous `D t` with fixed compact support near `t₀`, jointly continuous first and second
-parameter derivatives can both be integrated to compute the derivative of the Fréchet
-derivative of the integral. -/
+/-- *Second differentiation under the integral sign with a fixed compact support.* For continuous
+$`D(t)` with fixed compact support near {lean}`t₀`, jointly continuous first and second parameter
+derivatives can both be integrated to compute the derivative of the Fréchet derivative of the
+integral. -/
 theorem hasFDerivAt_fderiv_integral_of_compact_support {t₀ : H} (hU : U ∈ 𝓝 t₀)
     (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ)) (hD₂ : ContinuousOn (uncurry D₂) (U ×ˢ univ))
@@ -233,9 +248,9 @@ theorem hasFDerivAt_fderiv_integral_of_compact_support {t₀ : H} (hU : U ∈ �
   exact (hasFDerivAt_integral_of_compact_support
     (mem_interior_iff_mem_nhds.1 ht) hK hD hD₁ hderiv₁ hsupp).fderiv
 
-/-- **`C²` parametric integrals with a fixed compact support.** A family of continuous
+/-- *$`C^2` parametric integrals with a fixed compact support.* A family of continuous
 functions with fixed compact support and jointly continuous first and second parameter
-derivatives has a `C²` integral on its open parameter domain. -/
+derivatives has a $`C^2` integral on its open parameter domain. -/
 theorem contDiffOn_two_integral_of_compact_support (hU : IsOpen U) (hK : IsCompact K)
     (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ)) (hD₂ : ContinuousOn (uncurry D₂) (U ×ˢ univ))
@@ -254,7 +269,8 @@ section Product
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {Φ : H × Y → E}
 
 omit [NormedSpace ℝ E] in
-/-- The slices `t ↦ Φ (t, y)` vanish for `y` off the projection of the support of `Φ`. -/
+/-- The slices $`t \mapsto \Phi (t, y)` vanish for {lean}`y` off the projection of the support of
+{lean}`Φ`. -/
 private theorem slice_eq_zero_of_notMem (t : H) {y : Y} (hy : y ∉ Prod.snd '' tsupport Φ) :
     Φ (t, y) = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hy ⟨(t, y), h, rfl⟩
@@ -262,8 +278,8 @@ private theorem slice_eq_zero_of_notMem (t : H) {y : Y} (hy : y ∉ Prod.snd '' 
 variable [MeasurableSpace Y] [OpensMeasurableSpace Y] {ν : Measure Y} [IsFiniteMeasureOnCompacts ν]
 
 omit [NormedSpace ℝ E] in
-/-- The derivatives of the slices `t ↦ Φ (t, y)` of a compactly supported `C¹` function `Φ` on a
-product are integrable. -/
+/-- The derivatives of the slices $`t \mapsto \Phi (t, y)` of a compactly supported $`C^1` function
+{lean}`Φ` on a product are integrable. -/
 theorem integrable_fderiv_of_contDiff_of_hasCompactSupport (hΦ : ContDiff 𝕜 1 Φ)
     (hΦc : HasCompactSupport Φ) (t₀ : H) :
     Integrable (fun y ↦ fderiv 𝕜 (fun t ↦ Φ (t, y)) t₀) ν := by
@@ -275,10 +291,10 @@ theorem integrable_fderiv_of_contDiff_of_hasCompactSupport (hΦ : ContDiff 𝕜 
       continuous_const)
     (fun y ↦ (hΦd (t₀, y)).hasFDerivAt_slice_fst) fun t _ _ hy ↦ slice_eq_zero_of_notMem t hy
 
-/-- **Differentiation under the integral sign for a compactly supported `C¹` function of two
-variables.** If `Φ : H × Y → E` is `C¹` with compact support, the integral
-`t ↦ ∫ y, Φ (t, y) ∂ν` has, at every `t₀`, the derivative obtained by integrating the derivative
-of `t ↦ Φ (t, y)` at `t₀`. -/
+/-- *Differentiation under the integral sign for a compactly supported $`C^1` function of two
+variables.* If $`\Phi : H \times Y \to E` is $`C^1` with compact support, the integral
+{lean}`fun t ↦ ∫ y, Φ (t, y) ∂ν` has, at every {lean}`t₀`, the derivative obtained by integrating
+the derivative of $`t \mapsto \Phi (t, y)` at {lean}`t₀`. -/
 theorem hasFDerivAt_integral_of_contDiff_of_hasCompactSupport (hΦ : ContDiff 𝕜 1 Φ)
     (hΦc : HasCompactSupport Φ) (t₀ : H) :
     HasFDerivAt (fun t ↦ ∫ y, Φ (t, y) ∂ν) (∫ y, fderiv 𝕜 (fun t ↦ Φ (t, y)) t₀ ∂ν) t₀ := by
@@ -291,10 +307,10 @@ theorem hasFDerivAt_integral_of_contDiff_of_hasCompactSupport (hΦ : ContDiff �
     ((hΦ.continuous_fderiv one_ne_zero).clm_comp continuous_const).continuousOn
     (fun t _ y ↦ (hΦd (t, y)).hasFDerivAt_slice_fst) fun t _ _ hy ↦ slice_eq_zero_of_notMem t hy
 
-/-- **Differentiation under the integral sign for a compactly supported `C¹` function of two
-variables, in a direction.** If `Φ : H × Y → E` is `C¹` with compact support, the derivative of
-`t ↦ ∫ y, Φ (t, y) ∂ν` at `t₀` along `v` is the integral of the derivatives of `t ↦ Φ (t, y)` at
-`t₀` along `v`. -/
+/-- *Differentiation under the integral sign for a compactly supported $`C^1` function of two
+variables, in a direction.* If $`\Phi : H \times Y \to E` is $`C^1` with compact support, the
+derivative of {lean}`fun t ↦ ∫ y, Φ (t, y) ∂ν` at {lean}`t₀` along {lean}`v` is the integral of the
+derivatives of $`t \mapsto \Phi (t, y)` at {lean}`t₀` along {lean}`v`. -/
 theorem fderiv_integral_apply_of_contDiff_of_hasCompactSupport (hΦ : ContDiff 𝕜 1 Φ)
     (hΦc : HasCompactSupport Φ) (t₀ v : H) :
     fderiv 𝕜 (fun t ↦ ∫ y, Φ (t, y) ∂ν) t₀ v = ∫ y, fderiv 𝕜 (fun t ↦ Φ (t, y)) t₀ v ∂ν := by
@@ -312,8 +328,9 @@ variable {P Y F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCo
   [NormedSpace ℝ Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] {ν : Measure Y}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] {Φ : P × Y → F} {κ : Y → F}
 
-/-- The pairing of a locally integrable field `κ` with the derivatives of the slices
-`t ↦ Φ (t, y)` of a compactly supported `C¹` function `Φ` on a product is integrable. -/
+/-- The pairing of a locally integrable field {lean}`κ` with the derivatives of the slices
+$`t \mapsto \Phi (t, y)` of a compactly supported $`C^1` function {lean}`Φ` on a product is
+integrable. -/
 theorem integrable_inner_fderiv_apply_of_contDiff_of_hasCompactSupport (hΦ : ContDiff ℝ 1 Φ)
     (hΦc : HasCompactSupport Φ) (hκ : LocallyIntegrable κ ν) (t₀ v : P) :
     Integrable (fun y ↦ ⟪κ y, fderiv ℝ (fun t ↦ Φ (t, y)) t₀ v⟫) ν := by
@@ -326,9 +343,10 @@ theorem integrable_inner_fderiv_apply_of_contDiff_of_hasCompactSupport (hΦ : Co
   rw [funext fun t ↦ slice_eq_zero_of_notMem t hy]
   simp
 
-/-- The pairings `⟪κ y, ∂ₜΦ (t, y) ·⟫` of a locally integrable field `κ` with the partial
-derivatives in `t` of a compactly supported `C¹` function `Φ` on a product are measurable in `y`
-and bounded by a fixed integrable function, uniformly in `t`. -/
+/-- The pairings $`\langle \kappa(y), \partial_t \Phi(t, y)(\cdot) \rangle` of a locally integrable
+field {lean}`κ` with the partial derivatives in $`t` of a compactly supported $`C^1` function
+{lean}`Φ` on a product are measurable in $`y` and bounded by a fixed integrable function, uniformly
+in $`t`. -/
 private theorem exists_integrable_bound_innerSL_comp (hΦ : ContDiff ℝ 1 Φ)
     (hΦc : HasCompactSupport Φ) (hκ : LocallyIntegrable κ ν) :
     (∀ t, AEStronglyMeasurable (fun y ↦ (innerSL ℝ (κ y)).comp
@@ -365,10 +383,10 @@ private theorem exists_integrable_bound_innerSL_comp (hΦ : ContDiff ℝ 1 Φ)
     exact mul_le_mul_of_nonneg_left (hC _) (norm_nonneg _)
   · rw [indicator_of_notMem hy, hz t hy, ContinuousLinearMap.comp_zero, norm_zero]
 
-/-- **Differentiation under the integral sign of a pairing.** For a locally integrable field `κ`
-and a compactly supported `C¹` function `Φ` on a product, the function
-`t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` has at `t₀` the derivative obtained by integrating the pairings of
-`κ` with the derivatives of the slices `t ↦ Φ (t, y)` at `t₀`. -/
+/-- *Differentiation under the integral sign of a pairing.* For a locally integrable field {lean}`κ`
+and a compactly supported $`C^1` function {lean}`Φ` on a product, the function
+{lean}`fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` has at {lean}`t₀` the derivative obtained by integrating the
+pairings of {lean}`κ` with the derivatives of the slices $`t \mapsto \Phi (t, y)` at {lean}`t₀`. -/
 theorem hasFDerivAt_integral_inner_of_contDiff_of_hasCompactSupport (hΦ : ContDiff ℝ 1 Φ)
     (hΦc : HasCompactSupport Φ) (hκ : LocallyIntegrable κ ν) (t₀ : P) :
     HasFDerivAt (fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν)
@@ -384,10 +402,12 @@ theorem hasFDerivAt_integral_inner_of_contDiff_of_hasCompactSupport (hΦ : ContD
     (ae_of_all _ fun y t _ ↦ hle t y) hbound (ae_of_all _ fun y t _ ↦
       (innerSL ℝ (κ y)).hasFDerivAt.comp t (hΦd (t, y)).hasFDerivAt_slice_fst)
 
-/-- **Differentiation under the integral sign of a pairing, in a direction.** For a locally
-integrable field `κ` and a compactly supported `C¹` function `Φ` on a product, the derivative of
-`t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` at `t₀` along `v` is the integral of the pairings of `κ` with the
-derivatives of the slices `t ↦ Φ (t, y)` at `t₀` along `v`. -/
+/-- *Differentiation under the integral sign of a pairing, in a direction.* For a locally integrable
+field {lean}`κ` and a compactly supported $`C^1` function {lean}`Φ` on a product, the derivative of
+{lean}`fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` at {lean}`t₀` along {lean}`v` is the integral of the
+pairings of {lean}`κ` with the derivatives of the slices $`t \mapsto \Phi (t, y)` at {lean}`t₀`
+along {lean}`v`.
+-/
 theorem fderiv_integral_inner_apply_of_contDiff_of_hasCompactSupport (hΦ : ContDiff ℝ 1 Φ)
     (hΦc : HasCompactSupport Φ) (hκ : LocallyIntegrable κ ν) (t₀ v : P) :
     fderiv ℝ (fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν) t₀ v =
@@ -399,10 +419,11 @@ theorem fderiv_integral_inner_apply_of_contDiff_of_hasCompactSupport (hΦ : Cont
   rw [ContinuousLinearMap.integral_apply (hbound.mono' (hmeas t₀) (ae_of_all _ (hle t₀)))]
   simp
 
-/-- **Differentiation under the integral sign of a pairing, for a real parameter.** For a locally
-integrable field `κ` and a compactly supported `C¹` function `Φ` on `ℝ × Y`, the function
-`t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` has derivative `∫ y, ⟪κ y, ∂ₜΦ (t₀, y)⟫ ∂ν` at `t₀`, where
-`∂ₜΦ (t, y) = DΦ (t, y) (1, 0)`. -/
+/-- *Differentiation under the integral sign of a pairing, for a real parameter.* For a locally
+integrable field {lean}`κ` and a compactly supported $`C^1` function {lean}`Φ` on
+$`\mathbb{R} \times Y`, the function {lean}`fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν` has derivative
+$`\int \langle \kappa(y), \partial_t \Phi(t_0, y) \rangle \, d\nu(y)` at {lean}`t₀`, where
+$`\partial_t \Phi(t, y) = D\Phi(t, y)(1, 0)`. -/
 theorem hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport {Φ : ℝ × Y → F}
     (hΦ : ContDiff ℝ 1 Φ) (hΦc : HasCompactSupport Φ) (hκ : LocallyIntegrable κ ν) (t₀ : ℝ) :
     HasDerivAt (fun t ↦ ∫ y, ⟪κ y, Φ (t, y)⟫ ∂ν) (∫ y, ⟪κ y, fderiv ℝ Φ (t₀, y) (1, 0)⟫ ∂ν)
@@ -436,8 +457,8 @@ theorem hasDerivAt_integral_of_compact_support {t₀ : 𝕜} (hU : U ∈ 𝓝 t�
   rw [e.integral_comp_comm (D₁ t₀)] at h
   exact hasDerivAt_iff_hasFDerivAt.2 h
 
-/-- If the integral of the scalar parameter derivative is `C^n`, then a continuous family
-with fixed compact support and jointly continuous derivative has a `C^(n+1)` integral. -/
+/-- If the integral of the scalar parameter derivative is $`C^n`, then a continuous family
+with fixed compact support and jointly continuous derivative has a $`C^{n+1}` integral. -/
 theorem contDiffOn_succ_integral_of_hasDerivAt_of_compact_support {n : ℕ∞}
     (hU : IsOpen U) (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ))
@@ -453,7 +474,7 @@ theorem contDiffOn_succ_integral_of_hasDerivAt_of_compact_support {n : ℕ∞}
   exact e.contDiff.comp_contDiffOn hI₁
 
 /-- A continuous family with fixed compact support and jointly continuous scalar parameter
-derivative has a `C¹` integral on its open parameter domain. -/
+derivative has a $`C^1` integral on its open parameter domain. -/
 theorem contDiffOn_one_integral_of_hasDerivAt_of_compact_support
     (hU : IsOpen U) (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ))
@@ -466,7 +487,7 @@ theorem contDiffOn_one_integral_of_hasDerivAt_of_compact_support
     (fun t ht x ↦ (hderiv t ht x).hasFDerivAt) hsupp
 
 /-- A continuous family with fixed compact support and jointly continuous first and second
-scalar parameter derivatives has a `C²` integral on its open parameter domain. -/
+scalar parameter derivatives has a $`C^2` integral on its open parameter domain. -/
 theorem contDiffOn_two_integral_of_hasDerivAt_of_compact_support
     (hU : IsOpen U) (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))
     (hD₁ : ContinuousOn (uncurry D₁) (U ×ˢ univ)) (hD₂ : ContinuousOn (uncurry D₂) (U ×ˢ univ))
@@ -484,7 +505,7 @@ theorem contDiffOn_two_integral_of_hasDerivAt_of_compact_support
     (fun t ht x ↦ (e.hasFDerivAt.comp_hasDerivAt t (hderiv₂ t ht x)).hasFDerivAt) hsupp
 
 /-- With a scalar parameter, jointly continuous first and second derivatives of a continuous
-family with fixed compact support near `t₀` can both be integrated to compute the derivative
+family with fixed compact support near {lean}`t₀` can both be integrated to compute the derivative
 of the derivative of the integral. -/
 theorem hasDerivAt_deriv_integral_of_compact_support {t₀ : 𝕜} (hU : U ∈ 𝓝 t₀)
     (hK : IsCompact K) (hD : ∀ t ∈ U, Continuous (D t))

@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Analysis.Calculus.LocalPotentials
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating one-forms with local potentials along continuous paths
 
-A covector field `φ` with local potentials (`TauCeti.HasLocalPotentials`) can be integrated along
-a merely continuous path, with no derivative of the path: near each time, the increments of the
-integral are the increments of a local potential evaluated along the path. No subdivision of the
-path enters the definition. Independence from the chosen primitive, and hence from the local
-potentials, is `TauCeti.IsPrimitiveAlong.potentialIntegral_eq`, which follows from
-`TauCeti.IsPrimitiveAlong.sub_eq_sub`. Existence of primitives along paths is proved by a
-connectedness argument, using a clopen subset of `[0, 1]`.
+A covector field $`\varphi` with local potentials ({name}`TauCeti.HasLocalPotentials`) can be
+integrated along a merely continuous path, with no derivative of the path: near each time, the
+increments of the integral are the increments of a local potential evaluated along the path. No
+subdivision of the path enters the definition. Independence from the chosen primitive, and hence
+from the local potentials, is {forward}`TauCeti.IsPrimitiveAlong.potentialIntegral_eq`, which
+follows from {forward}`TauCeti.IsPrimitiveAlong.sub_eq_sub`. Existence of primitives along paths is
+proved by a connectedness argument, using a clopen subset of $`[0, 1]`.
 
-We formalize this through primitives along maps. For `f : X → E`, a function `G : X → F` is a
-primitive of `φ` along `f` (`TauCeti.IsPrimitiveAlong φ f G`) if near every `x`, the increments
-of `G` are the increments of `g ∘ f` for some potential `g` of `φ` near `f x`.
+We formalize this through primitives along maps. For $`f : X \to E`, a function $`G : X \to F` is a
+primitive of $`\varphi` along $`f` ({forward_lean}`TauCeti.IsPrimitiveAlong φ f G`) if near
+every $`x`, the increments of $`G` are the increments of $`g \circ f` for some potential $`g` of
+$`\varphi` near $`f(x)`.
 
 ## Main definitions and results
 
-* `TauCeti.IsPrimitiveAlong φ f G`: `G` is a primitive of `φ` along `f`.
-* `TauCeti.IsPrimitiveAlong.isLocallyConstant_sub`: two primitives along a continuous map differ
-  by a locally constant function, so by a constant on a preconnected domain
-  (`TauCeti.IsPrimitiveAlong.sub_eq_sub`).
-* `TauCeti.HasLocalPotentials.exists_isPrimitiveAlong`: a field with local potentials on `s`
-  has a primitive along every continuous map `[0, 1] → s`.
-* `TauCeti.potentialIntegral φ γ`: the integral of `φ` along a path `γ`, the difference of the
-  endpoint values of a primitive along `γ` (and `0` if there is none).
-* `TauCeti.potentialIntegral_eq_sub_of_hasFDerivAt`: a global potential `g` gives the
-  integral `g b - g a`; in particular a constant covector `L` integrates to `L (b - a)`.
-* `TauCeti.potentialIntegral_refl`, `TauCeti.potentialIntegral_symm`,
-  `TauCeti.potentialIntegral_trans`, `TauCeti.potentialIntegral_reparam`: the integral vanishes
-  on constant paths, changes sign under reversal, is additive under concatenation and invariant
-  under reparametrization. Concatenation and reparametrization only need a primitive along the
-  relevant path (`TauCeti.IsPrimitiveAlong.potentialIntegral_trans`,
-  `TauCeti.IsPrimitiveAlong.potentialIntegral_reparam`).
+* {forward_lean}`TauCeti.IsPrimitiveAlong φ f G`: $`G` is a primitive of $`\varphi` along $`f`.
+* {forward}`TauCeti.IsPrimitiveAlong.isLocallyConstant_sub`: two primitives along a continuous map
+  differ by a locally constant function, so by a constant on a preconnected domain
+  ({forward}`TauCeti.IsPrimitiveAlong.sub_eq_sub`).
+* {forward}`TauCeti.HasLocalPotentials.exists_isPrimitiveAlong`: a field with local potentials on
+  $`s` has a primitive along every continuous map $`[0, 1] \to s`.
+* {forward_lean}`TauCeti.potentialIntegral φ γ`: the integral of $`\varphi` along a path
+  $`\gamma`, the difference of the endpoint values of a primitive along $`\gamma` (and $`0` if
+  there is none).
+* {forward}`TauCeti.potentialIntegral_eq_sub_of_hasFDerivAt`: a global potential $`g` gives the
+  integral $`g(b) - g(a)`; in particular a constant covector $`L` integrates to $`L(b - a)`.
+* {forward}`TauCeti.potentialIntegral_refl`, {forward}`TauCeti.potentialIntegral_symm`,
+  {forward}`TauCeti.potentialIntegral_trans`, {forward}`TauCeti.potentialIntegral_reparam`: the
+  integral vanishes on constant paths, changes sign under reversal, is additive under concatenation
+  and invariant under reparametrization. Concatenation and reparametrization only need a primitive
+  along the relevant path ({forward}`TauCeti.IsPrimitiveAlong.potentialIntegral_trans`,
+  {forward}`TauCeti.IsPrimitiveAlong.potentialIntegral_reparam`).
 
 ## References
 
-* Serge Lang, *Complex Analysis*, 4th ed., Graduate Texts in Mathematics 103, Springer, 1999,
+* Serge Lang, _Complex Analysis_, 4th ed., Graduate Texts in Mathematics 103, Springer, 1999,
   Chapter III, §4, primitives along continuous curves and the integral they define.
 -/
 
@@ -59,28 +64,28 @@ variable {E F X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace X] [TopologicalSpace Y]
   {φ : E → E →L[ℝ] F} {f : X → E} {G G₁ G₂ : X → F} {s : Set E}
 
-/-- The defining condition of `IsPrimitiveAlong` at a single point. -/
+/-- The defining condition of {forward}`IsPrimitiveAlong` at a single point. -/
 def IsPrimitiveAlongAt (φ : E → E →L[ℝ] F) (f : X → E) (G : X → F) (x : X) : Prop :=
   ∃ g : E → F, (∀ᶠ y in 𝓝 (f x), HasFDerivAt g (φ y) y) ∧
     ∀ᶠ x' in 𝓝 x, G x' - G x = g (f x') - g (f x)
 
-/-- A function `G : X → F` is a primitive of the covector field `φ` along `f : X → E` if near
-every point `x`, the increments of `G` are the increments along `f` of a potential of `φ`
-defined near `f x`. -/
+/-- A function $`G : X \to F` is a primitive of the covector field {lean}`φ` along $`f : X \to E` if
+near every point $`x`, the increments of {lean}`G` are the increments along {lean}`f` of a potential
+of {lean}`φ` defined near $`f(x)`. -/
 def IsPrimitiveAlong (φ : E → E →L[ℝ] F) (f : X → E) (G : X → F) : Prop :=
   ∀ x, IsPrimitiveAlongAt φ f G x
 
-/-- Unfold the definition of `IsPrimitiveAlongAt`. -/
+/-- Unfold the definition of {name}`IsPrimitiveAlongAt`. -/
 theorem isPrimitiveAlongAt_iff {x : X} : IsPrimitiveAlongAt φ f G x ↔
     ∃ g : E → F, (∀ᶠ y in 𝓝 (f x), HasFDerivAt g (φ y) y) ∧
       ∀ᶠ x' in 𝓝 x, G x' - G x = g (f x') - g (f x) := Iff.rfl
 
-/-- Unfold the definition of `IsPrimitiveAlong`. -/
+/-- Unfold the definition of {name}`IsPrimitiveAlong`. -/
 theorem isPrimitiveAlong_iff : IsPrimitiveAlong φ f G ↔ ∀ x, IsPrimitiveAlongAt φ f G x :=
   Iff.rfl
 
-/-- A potential of `φ` on an open set containing the image of `f` gives the primitive `g ∘ f`
-along `f`. -/
+/-- A potential of {lean}`φ` on an open set containing the image of {lean}`f` gives the primitive
+$`g \circ f` along {lean}`f`. -/
 theorem isPrimitiveAlong_comp_of_hasFDerivAt {U : Set E} {g : E → F} (hU : IsOpen U)
     (hg : ∀ y ∈ U, HasFDerivAt g (φ y) y) (hf : ∀ x, f x ∈ U) :
     IsPrimitiveAlong φ f (g ∘ f) :=
@@ -93,7 +98,8 @@ theorem IsPrimitiveAlong.add_const (hG : IsPrimitiveAlong φ f G) (c : F) :
   obtain ⟨g, hg, hGx⟩ := hG x
   exact ⟨g, hg, hGx.mono fun x' hx' ↦ by rw [add_sub_add_right_eq_sub, hx']⟩
 
-/-- A primitive along `f` restricts to a primitive along `f ∘ h` for a continuous `h`. -/
+/-- A primitive along {lean}`f` restricts to a primitive along $`f \circ h` for a continuous
+{lean}`h`. -/
 theorem IsPrimitiveAlong.comp (hG : IsPrimitiveAlong φ f G) {h : Y → X} (hh : Continuous h) :
     IsPrimitiveAlong φ (f ∘ h) (G ∘ h) := by
   intro y
@@ -142,14 +148,15 @@ theorem IsPrimitiveAlong.sub_eq_sub [PreconnectedSpace X] (hf : Continuous f)
 
 section Existence
 
-/-- The pointwise condition only sees the increments of `G` near the point. -/
+/-- The pointwise condition only sees the increments of {lean}`G` near the point. -/
 private theorem IsPrimitiveAlongAt.congr {G' : X → F} {x : X}
     (hG : IsPrimitiveAlongAt φ f G x) (h : ∀ᶠ x' in 𝓝 x, G' x' - G' x = G x' - G x) :
     IsPrimitiveAlongAt φ f G' x := by
   obtain ⟨g, hg, hGx⟩ := hG
   exact ⟨g, hg, (h.and hGx).mono fun _ hx' ↦ hx'.1.trans hx'.2⟩
 
-/-- Glue a primitive on `{t ≤ c}` and a primitive on a set `W ∋ c` at the point `c`. -/
+/-- Glue a primitive on $`\{t \le c\}` and a primitive on a set $`W \ni c` at the point {lean}`c`.
+-/
 private theorem exists_isPrimitiveAlongAt_of_le_or_mem {f : I → E} (hf : Continuous f)
     {G₁ G₂ : I → F} {c : I} {W : Set I} (h₁ : ∀ t ≤ c, IsPrimitiveAlongAt φ f G₁ t)
     (h₂ : ∀ t ∈ W, IsPrimitiveAlongAt φ f G₂ t) (hc : c ∈ W) :
@@ -171,8 +178,8 @@ private theorem exists_isPrimitiveAlongAt_of_le_or_mem {f : I → E} (hf : Conti
     simp only [hu.not_ge, htc.not_ge, ↓reduceIte]
     abel
 
-/-- A field with local potentials on `s` has a primitive along every continuous map from the
-unit interval into `s`. -/
+/-- A field with local potentials on {lean}`s` has a primitive along every continuous map from the
+unit interval into {lean}`s`. -/
 theorem HasLocalPotentials.exists_isPrimitiveAlong (hφ : HasLocalPotentials s φ) {f : I → E}
     (hf : Continuous f) (hfs : ∀ t, f t ∈ s) : ∃ G : I → F, IsPrimitiveAlong φ f G := by
   -- Near each time, a potential at the image point composed with `f` is a primitive.
@@ -215,10 +222,10 @@ end Existence
 variable {a b c : E} {γ : Path a b}
 
 open scoped Classical in
-/-- The integral of a covector field `φ` along a continuous path `γ`: the difference of the
-endpoint values of a primitive of `φ` along `γ`. It is `0` when there is no such primitive;
-for fields with local potentials on a set containing the path, primitives exist by
-`TauCeti.HasLocalPotentials.exists_isPrimitiveAlong`. -/
+/-- The integral of a covector field {lean}`φ` along a continuous path {lean}`γ`: the difference of
+the endpoint values of a primitive of {lean}`φ` along {lean}`γ`. It is $`0` when there is no such
+primitive; for fields with local potentials on a set containing the path, primitives exist by
+{name}`TauCeti.HasLocalPotentials.exists_isPrimitiveAlong`. -/
 noncomputable def potentialIntegral (φ : E → E →L[ℝ] F) (γ : Path a b) : F :=
   if h : ∃ G : I → F, IsPrimitiveAlong φ γ G then h.choose 1 - h.choose 0 else 0
 
@@ -229,13 +236,13 @@ theorem IsPrimitiveAlong.potentialIntegral_eq {G : I → F} (hG : IsPrimitiveAlo
   rw [potentialIntegral, dite_eq_left_of_eq_true (eq_true h)]
   exact h.choose_spec.sub_eq_sub γ.continuous hG 1 0
 
-/-- The integral is `0` when there is no primitive along the path. -/
+/-- The integral is $`0` when there is no primitive along the path. -/
 theorem potentialIntegral_of_not_exists (h : ¬∃ G : I → F, IsPrimitiveAlong φ γ G) :
     potentialIntegral φ γ = 0 := by
   rw [potentialIntegral, dite_eq_right_of_eq_false (eq_false h)]
 
-/-- A potential `g` of `φ` on an open set containing the path gives the integral
-`g b - g a`. -/
+/-- A potential {lean}`g` of {lean}`φ` on an open set containing the path gives the integral
+{lean}`g b - g a`. -/
 theorem potentialIntegral_eq_sub_of_hasFDerivAt {U : Set E} {g : E → F} (hU : IsOpen U)
     (hg : ∀ y ∈ U, HasFDerivAt g (φ y) y) (hγ : ∀ t, γ t ∈ U) :
     potentialIntegral φ γ = g b - g a := by
@@ -263,7 +270,7 @@ theorem potentialIntegral_refl (φ : E → E →L[ℝ] F) (a : E) :
     exact hGt.mono fun u hu ↦ sub_eq_zero.mp (by simpa using hu)
   · exact potentialIntegral_of_not_exists h
 
-/-- The integral of `φ` along the reversed path is the negative of the integral. -/
+/-- The integral of {lean}`φ` along the reversed path is the negative of the integral. -/
 @[simp]
 theorem potentialIntegral_symm (φ : E → E →L[ℝ] F) (γ : Path a b) :
     potentialIntegral φ γ.symm = -potentialIntegral φ γ := by
@@ -286,7 +293,7 @@ theorem potentialIntegral_cast (φ : E → E →L[ℝ] F) (γ : Path a b) {a' b'
   · rw [potentialIntegral_of_not_exists h,
       potentialIntegral_of_not_exists (γ := γ.cast ha hb) (by rwa [Path.cast_coe])]
 
-/-- If `φ` has a primitive along a path, the integral is invariant under reparametrization. -/
+/-- If {lean}`φ` has a primitive along a path, the integral is invariant under reparametrization. -/
 theorem IsPrimitiveAlong.potentialIntegral_reparam {G : I → F} (hG : IsPrimitiveAlong φ γ G)
     {h : I → I} (hh : Continuous h) (h₀ : h 0 = 0) (h₁ : h 1 = 1) :
     potentialIntegral φ (γ.reparam h hh h₀ h₁) = potentialIntegral φ γ := by
@@ -301,7 +308,7 @@ theorem potentialIntegral_reparam (hφ : HasLocalPotentials s φ) (hγ : ∀ t, 
   obtain ⟨G, hG⟩ := hφ.exists_isPrimitiveAlong γ.continuous hγ
   exact hG.potentialIntegral_reparam hh h₀ h₁
 
-/-- If `φ` has a primitive along the concatenation of two paths, the integral along the
+/-- If {lean}`φ` has a primitive along the concatenation of two paths, the integral along the
 concatenation is the sum of the integrals. -/
 theorem IsPrimitiveAlong.potentialIntegral_trans {δ : Path b c} {G : I → F}
     (hG : IsPrimitiveAlong φ (γ.trans δ) G) :

@@ -8,60 +8,65 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Passage
 public import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing transverse discs through the split hyperbolic box
 
-Let `b` be a critical point at which the flow is the split hyperbolic flow
-`φ t (x, y) = (e^{-t} x, e^t y)` (`TauCeti.splitQuadraticFlow`) on the box `‖x‖ ≤ ε, ‖y‖ ≤ ε`, and
-let a broken trajectory enter the box along the stable set at `(x₀, 0)` and leave it along the
-unstable set at `(0, y₀)`. In the gluing step of Morse homology, the unbroken trajectories near
-the broken one are those starting on a disc `S` in the entrance face that passes through
-`(x₀, 0)` transversally to the stable set, such as the trace there of the unstable manifold of
-the starting critical point, and ending on a disc `T` in the exit face that passes through
-`(0, y₀)` transversally to the unstable set, such as the trace there of the stable manifold of the
-final critical point. Near these two points, transversality makes `S` a graph `y ↦ (g y, y)` over
-the expanding factor and `T` a graph `x ↦ (x, k x)` over the contracting factor.
+Let $`b` be a critical point at which the flow is the split hyperbolic flow
+$`\varphi t (x, y) = (e^{-t} x, e^t y)` ({name}`TauCeti.splitQuadraticFlow`) on the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon`, and let a broken trajectory enter the box along the
+stable set at $`(x_0, 0)` and leave it along the unstable set at $`(0, y_0)`. In the gluing step of
+Morse homology, the unbroken trajectories near the broken one are those starting on a disc $`S` in
+the entrance face that passes through $`(x_0, 0)` transversally to the stable set, such as the trace
+there of the unstable manifold of the starting critical point, and ending on a disc $`T` in the exit
+face that passes through $`(0, y_0)` transversally to the unstable set, such as the trace there of
+the stable manifold of the final critical point. Near these two points, transversality makes $`S` a
+graph $`y \mapsto (g y, y)` over the expanding factor and $`T` a graph $`x \mapsto (x, k x)` over
+the contracting factor.
 
 This file proves that such orbits form a single continuous family converging to the broken
-trajectory. Write a point of the entrance face off the stable set as `(g (r • w), r • w)` with
-`‖w‖ = ε`; the number `0 < r ≤ 1` is the gluing parameter. By
-`TauCeti.splitPassage_toLp_smul` its exit point is `(r • g (r • w), w)`, so it lies on `T` exactly
-when `w = k (r • g (r • w))`. When `g` and `k` are Lipschitz, the right-hand side is a contraction
-of `w` with constant `Kk * Kg * r ^ 2`. For small `r`, Banach's fixed-point theorem gives one
-solution `w r`, depending Lipschitz-continuously on `r`. At `r = 0` the equation reads
-`w = k 0 = y₀`, so as `r → 0` the entrance points `(g (r • w r), r • w r)` tend to `(x₀, 0)` and
-the exit points `(r • g (r • w r), w r)` tend to `(0, y₀)`.
+trajectory. Write a point of the entrance face off the stable set as $`(g (r \cdot w), r \cdot w)`
+with $`\|w\| = \varepsilon`; the number $`0 < r \le 1` is the gluing parameter. By
+{name}`TauCeti.splitPassage_toLp_smul` its exit point is $`(r \cdot g (r \cdot w), w)`, so it lies
+on $`T` exactly when $`w = k (r \cdot g (r \cdot w))`. When $`g` and $`k` are Lipschitz, the
+right-hand side is a contraction of $`w` with constant $`\mathit{Kk} \cdot \mathit{Kg} \cdot r^2`.
+For small $`r`, Banach's fixed-point theorem gives one solution $`w(r)`, depending
+Lipschitz-continuously on $`r`. At $`r = 0` the equation reads $`w = k 0 = y_0`, so as $`r \to 0`
+the entrance points $`(g(r \cdot w(r)), r \cdot w(r))` tend to $`(x_0, 0)` and the exit points
+$`(r \cdot g(r \cdot w(r)), w(r))` tend to $`(0, y_0)`.
 
 This is the nonlinear form of the linear gluing statement
-`TauCeti.setOf_mem_splitPassage_source_eq_image`, which is the case of constant `g` and `k`.
+{name}`TauCeti.setOf_mem_splitPassage_source_eq_image`, which is the case of constant $`g` and $`k`.
 
-**Families of discs.** When the Morse indices of the three critical points of the broken
-trajectory are not consecutive, the trace of the unstable manifold of the starting critical point
-on the entrance face is no longer a single graph over the expanding factor, but a family of
-graphs `y ↦ (g p y, y)`; likewise the trace of the stable manifold of the final critical point on
-the exit face is a family of graphs `x ↦ (x, k p x)`. Here `p` ranges over pairs of a trajectory
-into the middle critical point and a trajectory out of it, with `g p` depending on the first and
-`k p` on the second. If the families are Lipschitz with uniform constants and depend continuously on
-`p`, the gluing parametrizations `w r p` of the pairs of discs `g p` and `k p` can be chosen to
-depend continuously on `(r, p)` jointly
-(`TauCeti.exists_continuousOn_and_forall_setOf_mem_splitPassage_source_graph_eq_image`): the
-gluing maps contract with a constant independent of `(r, p)`, so their fixed points move
+*Families of discs.* When the Morse indices of the three critical points of the broken trajectory
+are not consecutive, the trace of the unstable manifold of the starting critical point on the
+entrance face is no longer a single graph over the expanding factor, but a family of graphs
+$`y \mapsto (g p y, y)`; likewise the trace of the stable manifold of the final critical point on
+the exit face is a family of graphs $`x \mapsto (x, k p x)`. Here $`p` ranges over pairs of a
+trajectory into the middle critical point and a trajectory out of it, with $`g(p)` depending on the
+first and $`k(p)` on the second. If the families are Lipschitz with uniform constants and depend
+continuously on $`p`, the gluing parametrizations $`w(r, p)` of the pairs of discs $`g(p)` and
+$`k(p)` can be chosen to depend continuously on $`(r, p)` jointly
+({forward}`TauCeti.exists_continuousOn_and_forall_setOf_mem_splitPassage_source_graph_eq_image`):
+the gluing maps contract with a constant independent of $`(r, p)`, so their fixed points move
 continuously with the maps.
 
 ## Main results
 
-* `TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image`: the points of the graph of `g` in
-  the entrance face whose passage lies on the graph of `k` form the image of the gluing parameter
-  interval under `r ↦ (g (r • w r), r • w r)`, for a map `w` Lipschitz on `[0, r₀]` with
-  `w 0 = k 0` and `‖w r‖ = ε`.
-* `TauCeti.exists_continuousOn_and_forall_setOf_mem_splitPassage_source_graph_eq_image`: for
-  families of discs depending continuously on a parameter `p`, the same parametrizations, chosen
-  jointly continuous in the gluing parameter and in `p`.
+* {forward}`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image`: the points of the graph of
+  $`g` in the entrance face whose passage lies on the graph of $`k` form the image of the gluing
+  parameter interval under $`r \mapsto (g(r \cdot w(r)), r \cdot w(r))`, for a map $`w` Lipschitz on
+  $`[0, r_0]` with $`w(0) = k(0)` and $`\|w r\| = \varepsilon`.
+* {forward}`TauCeti.exists_continuousOn_and_forall_setOf_mem_splitPassage_source_graph_eq_image`:
+  for families of discs depending continuously on a parameter $`p`, the same parametrizations,
+  chosen jointly continuous in the gluing parameter and in $`p`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -77,34 +82,35 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
   [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
   {ε r₀ : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
 
-/-- A gluing parameter `r ∈ [0, r₀]` scales the closed ball of radius `ε` into the closed ball of
-radius `r₀ * ε`. -/
+/-- A gluing parameter $`r \in [0, r_0]` scales the closed ball of radius {lean}`ε` into the closed
+ball of radius $`r_0 \cdot \varepsilon`. -/
 private theorem smul_mem_closedBall_mul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {r : ℝ} (hr : r ∈ Icc 0 r₀) {v : E} (hv : ‖v‖ ≤ ε) :
     r • v ∈ closedBall (0 : E) (r₀ * ε) := by
   rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg hr.1]
   exact mul_le_mul hr.2 hv (norm_nonneg v) (hr.1.trans hr.2)
 
-/-- The gluing map `w ↦ k (r • g (r • w))` sends the closed ball of radius `ε` to the sphere of
-radius `ε`. -/
+/-- The gluing map $`w \mapsto k (r \cdot g (r \cdot w))` sends the closed ball of radius {lean}`ε`
+to the sphere of radius {lean}`ε`. -/
 private theorem norm_gluing_eq (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
     (hkε : ∀ x ∈ closedBall 0 (r₀ * ε), ‖k x‖ = ε) {r : ℝ} (hr : r ∈ Icc 0 r₀) {w : Eᵤ}
     (hw : ‖w‖ ≤ ε) : ‖k (r • g (r • w))‖ = ε :=
   hkε _ (smul_mem_closedBall_mul hr (hgε _ (smul_mem_closedBall_mul hr hw)).le)
 
-/-- The gluing map `w ↦ k (r • g (r • w))` sends the closed ball of radius `ε` to itself. -/
+/-- The gluing map $`w \mapsto k (r \cdot g (r \cdot w))` sends the closed ball of radius {lean}`ε`
+to itself. -/
 private theorem mapsTo_gluing (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
     (hkε : ∀ x ∈ closedBall 0 (r₀ * ε), ‖k x‖ = ε) {r : ℝ} (hr : r ∈ Icc 0 r₀) :
     MapsTo (fun v ↦ k (r • g (r • v))) (closedBall 0 ε) (closedBall 0 ε) := fun _ hv ↦
   mem_closedBall_zero_iff.2 (norm_gluing_eq hgε hkε hr (mem_closedBall_zero_iff.1 hv)).le
 
-/-- The contraction constant `Kk * Kg * r₀ ^ 2` of the gluing map, as a real number. -/
+/-- The contraction constant {lean}`Kk * Kg * r₀ ^ 2` of the gluing map, as a real number. -/
 private theorem coe_mul_mul_toNNReal_sq (hr₀ : 0 ≤ r₀) :
     ((Kk * Kg * r₀.toNNReal ^ 2 : ℝ≥0) : ℝ) = Kk * Kg * r₀ ^ 2 := by
   simp [Real.coe_toNNReal _ hr₀]
 
-/-- The gluing map `w ↦ k (r • g (r • w))` is Lipschitz with constant `Kk * Kg * r₀ ^ 2` on the
-closed ball of radius `ε`. -/
+/-- The gluing map $`w \mapsto k (r \cdot g (r \cdot w))` is Lipschitz with constant
+{lean}`Kk * Kg * r₀ ^ 2` on the closed ball of radius {lean}`ε`. -/
 private theorem dist_gluing_le (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
     (hk : LipschitzOnWith Kk k (closedBall 0 (r₀ * ε)))
@@ -128,8 +134,8 @@ private theorem dist_gluing_le (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * 
         ring
     _ ≤ Kk * Kg * r₀ ^ 2 * dist v v' := by gcongr
 
-/-- The gluing map `w ↦ k (r • g (r • w))` depends Lipschitz-continuously on the gluing parameter,
-uniformly on the closed ball of radius `ε`. -/
+/-- The gluing map $`w \mapsto k (r \cdot g (r \cdot w))` depends Lipschitz-continuously on the
+gluing parameter, uniformly on the closed ball of radius {lean}`ε`. -/
 private theorem dist_gluing_le_dist (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
     (hk : LipschitzOnWith Kk k (closedBall 0 (r₀ * ε)))
@@ -158,8 +164,8 @@ private theorem dist_gluing_le_dist (hg : LipschitzOnWith Kg g (closedBall 0 (r�
               exact (dist_pair_smul r s v).trans (by rw [dist_zero_right]; gcongr)
     _ = Kk * ((1 + Kg) * ε) * dist r s := by ring
 
-/-- For `r ∈ [0, r₀]`, the gluing map `w ↦ k (r • g (r • w))` restricts to a contraction of the
-closed ball of radius `ε`, with constant `Kk * Kg * r₀ ^ 2`. -/
+/-- For $`r \in [0, r_0]`, the gluing map $`w \mapsto k (r \cdot g (r \cdot w))` restricts to a
+contraction of the closed ball of radius {lean}`ε`, with constant {lean}`Kk * Kg * r₀ ^ 2`. -/
 private theorem contractingWith_gluing (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
     (hk : LipschitzOnWith Kk k (closedBall 0 (r₀ * ε))) (hK : Kk * Kg * r₀ ^ 2 < 1) {r : ℝ}
@@ -172,9 +178,10 @@ private theorem contractingWith_gluing (hg : LipschitzOnWith Kg g (closedBall 0 
   rw [hKr]
   exact dist_gluing_le hg hgε hk hr (mem_closedBall_zero_iff.1 hv) (mem_closedBall_zero_iff.1 hv')
 
-/-- A point `z` of the graph of `g` in the entrance face whose passage lies on the graph of `k` has
-gluing parameter `r = ‖z.snd‖ / ε`: its exit coordinate `v` satisfies `r • v = z.snd` and is a
-fixed point of the gluing map `v ↦ k (r • g (r • v))`. -/
+/-- A point {lean}`z` of the graph of {lean}`g` in the entrance face whose passage lies on the graph
+of {lean}`k` has gluing parameter $`r`, the norm of the second coordinate of $`z` divided by
+$`\varepsilon`: its exit coordinate $`v` satisfies $`r \cdot v = ` {lean}`z.snd` and is a fixed
+point of the gluing map $`v \mapsto k (r \cdot g (r \cdot v))`. -/
 private theorem isFixedPt_gluing_snd_splitPassage {z : WithLp 2 (Eₛ × Eᵤ)}
     (hsrc : z ∈ (splitPassage ε).source) (hzg : z.fst = g z.snd)
     (hzk : (splitPassage ε z).snd = k (splitPassage ε z).fst) :
@@ -189,10 +196,11 @@ private theorem isFixedPt_gluing_snd_splitPassage {z : WithLp 2 (Eₛ × Eᵤ)}
   rw [Function.IsFixedPt, hvz, ← hzg, ← fst_splitPassage hsrc]
   exact hzk.symm
 
-/-- A point `z` of the graph of `g` in the entrance face with `‖z.snd‖ ≤ r₀ * ε` whose passage lies
-on the graph of `k` is `(g (r • w r), r • w r)` for the gluing parameter `r = ‖z.snd‖ / ε`, where
-`w r` is the unique fixed point of the gluing map in the closed ball of radius `ε`: the exit
-coordinate of `z` is such a fixed point, hence equals `w r`. -/
+/-- A point {lean}`z` of the graph of {lean}`g` in the entrance face with {lean}`‖z.snd‖ ≤ r₀ * ε`
+whose passage lies on the graph of {lean}`k` is $`(g(r \cdot w(r)), r \cdot w(r))` for the gluing
+parameter $`r`, the norm of the second coordinate of $`z` divided by $`\varepsilon`, where $`w(r)`
+is the unique fixed point of the gluing map in the closed ball of radius {lean}`ε`: the exit
+coordinate of {lean}`z` is such a fixed point, hence equals $`w(r)`. -/
 private theorem toLp_mem_image_of_mem_graph (hε : 0 < ε) {w : ℝ → Eᵤ}
     (hw : ∀ r ∈ Icc 0 r₀, w r ∈ closedBall 0 ε ∧ k (r • g (r • w r)) = w r ∧
       ∀ v ∈ closedBall 0 ε, k (r • g (r • v)) = v → v = w r)
@@ -213,20 +221,23 @@ private theorem toLp_mem_image_of_mem_graph (hε : 0 < ε) {w : ℝ → Eᵤ}
     simpa using hzg.symm
   · simpa [← hvw] using hvz
 
-/-- **Gluing transverse discs through the split hyperbolic box.** Let `y ↦ (g y, y)` be a disc in
-the entrance face `‖x‖ = ε` over the closed ball of radius `r₀ * ε` of the expanding factor, and
-`x ↦ (x, k x)` a disc in the exit face `‖y‖ = ε` over the closed ball of radius `r₀ * ε` of the
-contracting factor, with `g` and `k` Lipschitz with constants `Kg` and `Kk`. If `r₀ ≤ 1` and
-`Kk * Kg * r₀ ^ 2 < 1`, then the points `z` of the first disc with `‖z.snd‖ ≤ r₀ * ε` whose passage
-through the box lies on the second disc are exactly the points `(g (r • w r), r • w r)` for
-`0 < r ≤ r₀`, where `w` is Lipschitz on `[0, r₀]`, has norm `ε` there, starts at `w 0 = k 0`,
-and satisfies the matching equation `k (r • g (r • w r)) = w r` throughout that interval.
+/-- *Gluing transverse discs through the split hyperbolic box.* Let $`y \mapsto (g y, y)` be a disc
+in the entrance face $`\|x\| = \varepsilon` over the closed ball of radius $`r_0 \cdot \varepsilon`
+of the expanding factor, and $`x \mapsto (x, k x)` a disc in the exit face $`\|y\| = \varepsilon`
+over the closed ball of radius $`r_0 \cdot \varepsilon` of the contracting factor, with {lean}`g`
+and {lean}`k` Lipschitz with constants {lean}`Kg` and {lean}`Kk`. If $`r_0 \le 1` and
+{lean}`Kk * Kg * r₀ ^ 2 < 1`, then the points $`z` of the first disc with the second coordinate of
+$`z` of norm at most $`r_0 \cdot \varepsilon` whose passage through the box lies on the second disc
+are exactly the points $`(g(r \cdot w(r)), r \cdot w(r))` for $`0 < r \le r_0`, where $`w` is
+Lipschitz on $`[0, r_0]`, has norm {lean}`ε` there, starts at $`w(0) = k(0)`, and satisfies the
+matching equation $`k(r \cdot g(r \cdot w(r))) = w(r)` throughout that interval.
 
-So these orbits form one continuous family, indexed by the gluing parameter `r = ‖z.snd‖ / ε`. By
-`TauCeti.splitPassage_toLp_smul`, the exit point of the orbit with parameter `r` is
-`(r • g (r • w r), w r)`. Since `w` is continuous at `0` with `w 0 = k 0` and `g` is Lipschitz,
-as `r → 0` the entrance points tend to `(g 0, 0)` and the exit points to `(0, k 0)`: the family
-converges to the broken orbit through these two points. -/
+So these orbits form one continuous family, indexed by the gluing parameter
+$`r = \|z_2\| / \varepsilon`, where $`z_2` is the second coordinate of $`z`. By
+{name}`TauCeti.splitPassage_toLp_smul`, the exit point of the orbit with parameter $`r` is
+$`(r \cdot g(r \cdot w(r)), w(r))`. Since $`w` is continuous at $`0` with $`w(0) = k(0)` and
+{lean}`g` is Lipschitz, as $`r \to 0` the entrance points tend to {lean}`(g 0, 0)` and the exit
+points to {lean}`(0, k 0)`: the family converges to the broken orbit through these two points. -/
 theorem exists_setOf_mem_splitPassage_source_graph_eq_image [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -286,9 +297,9 @@ theorem exists_setOf_mem_splitPassage_source_graph_eq_image [CompleteSpace Eᵤ]
 
 /-! ### Families of discs -/
 
-/-- For families of discs `g p` and `k p`, Lipschitz with uniform constants and continuous in the
-parameter `p ∈ S`, the value of the gluing map `w ↦ k p (r • g p (r • w))` at a fixed `v` depends
-continuously on the gluing parameter `r` and on `p` jointly. -/
+/-- For families of discs $`g(p)` and $`k(p)`, Lipschitz with uniform constants and continuous in
+the parameter $`p \in S`, the value of the gluing map $`w \mapsto k p (r \cdot g p (r \cdot w))` at
+a fixed {lean}`v` depends continuously on the gluing parameter $`r` and on $`p` jointly. -/
 private theorem continuousOn_gluing_family {P : Type*} [TopologicalSpace P] {S : Set P}
     {g : P → Eᵤ → Eₛ} {k : P → Eₛ → Eᵤ}
     (hg : ∀ p ∈ S, LipschitzOnWith Kg (g p) (closedBall 0 (r₀ * ε)))
@@ -309,21 +320,22 @@ private theorem continuousOn_gluing_family {P : Type*} [TopologicalSpace P] {S :
   exact hH.comp (continuousOn_snd.prodMk (continuousOn_fst.smul hin)) fun q hq ↦
     ⟨hq.2, smul_mem_closedBall_mul hq.1 (hgε _ hq.2 _ (smul_mem_closedBall_mul hq.1 hv)).le⟩
 
-/-- **Gluing families of transverse discs through the split hyperbolic box.** Let
-`y ↦ (g p y, y)` and `x ↦ (x, k p x)`, for `p` in a set `S` of a topological space, be families of
-discs in the entrance and exit faces satisfying the hypotheses of
-`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image` with uniform constants, and depending
-continuously on `p` at every point of their domains. Then the gluing parametrizations of that
-theorem can be chosen to depend continuously on the gluing parameter `r` and on `p` jointly: there
-is `w` with `(r, p) ↦ w r p` continuous on `[0, r₀] × S`, such that for each `p ∈ S` the map
-`r ↦ w r p` has all the properties of the parametrization of the single discs `g p` and `k p`.
+/-- *Gluing families of transverse discs through the split hyperbolic box.* Let
+$`y \mapsto (g p y, y)` and $`x \mapsto (x, k p x)`, for $`p` in a set {lean}`S` of a topological
+space, be families of discs in the entrance and exit faces satisfying the hypotheses of
+{name}`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image` with uniform constants, and
+depending continuously on $`p` at every point of their domains. Then the gluing parametrizations of
+that theorem can be chosen to depend continuously on the gluing parameter $`r` and on $`p` jointly:
+there is $`w` with $`(r, p) \mapsto w r p` continuous on $`[0, r_0] \times S`, such that for each
+$`p \in S` the map $`r \mapsto w r p` has all the properties of the parametrization of the single
+discs $`g(p)` and $`k(p)`.
 
-In the gluing of broken trajectories `p` ranges over pairs of a trajectory into the middle
-critical point and a trajectory out of it: the trace of the unstable manifold of the starting
-critical point on the entrance face is a family of graphs over the expanding factor, `g p`
-depending on the first trajectory, and likewise on the exit face, `k p` depending on the second.
-The points `(g p (r • w r p), r • w r p)` then sweep out all orbits running from the first family
-to the second, continuously in `(r, p)`. -/
+In the gluing of broken trajectories $`p` ranges over pairs of a trajectory into the middle critical
+point and a trajectory out of it: the trace of the unstable manifold of the starting critical point
+on the entrance face is a family of graphs over the expanding factor, $`g(p)` depending on the first
+trajectory, and likewise on the exit face, $`k(p)` depending on the second. The points
+$`(g(p)(r \cdot w(r, p)), r \cdot w(r, p))` then sweep out all orbits running from the first family
+to the second, continuously in $`(r, p)`. -/
 theorem exists_continuousOn_and_forall_setOf_mem_splitPassage_source_graph_eq_image
     [CompleteSpace Eᵤ] {P : Type*} [TopologicalSpace P] {S : Set P}
     {g : P → Eᵤ → Eₛ} {k : P → Eₛ → Eᵤ}

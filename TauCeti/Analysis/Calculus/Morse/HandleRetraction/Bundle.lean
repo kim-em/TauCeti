@@ -10,55 +10,61 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Analysis.Calculus.Morse.HandleRetraction.Basic
 import TauCeti.Topology.FiberBundle.Prod
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's handle retraction in a sum of vector bundles
 
-Near a nondegenerate critical submanifold `C` of index `λ` with critical value `c`, a Morse–Bott
-function has, after the Morse–Bott lemma, the form `f = c - ‖u‖² + ‖v‖²` on a neighbourhood of the
-zero section of its normal bundle `ν = ν⁻ ⊕ ν⁺`, where `u` runs over the fibre of the negative
-normal bundle `ν⁻`, of rank `λ`, and `v` over the fibre of the positive one `ν⁺`. Passing the
-critical level attaches the disc bundle `{‖u‖² ≤ ε, v = 0}` of `ν⁻` to the lower sublevel
-`{f ≤ c - ε}` along its sphere bundle. For an isolated critical point the base is a point and this
-is the attachment of a single `λ`-cell.
+Near a nondegenerate critical submanifold $`C` of index $`\lambda` with critical value $`c`, a
+Morse–Bott function has, after the Morse–Bott lemma, the form $`f = c - \|u\|^2 + \|v\|^2` on a
+neighbourhood of the zero section of its normal bundle $`\nu = \nu^- \oplus \nu^+`, where $`u` runs
+over the fibre of the negative normal bundle $`\nu^-`, of rank $`\lambda`, and $`v` over the fibre
+of the positive one $`\nu^+`. Passing the critical level attaches the disc bundle
+$`\{\|u\|^2 \le \varepsilon,\ v = 0\}` of $`\nu^-` to the lower sublevel
+$`\{f \le c - \varepsilon\}` along its sphere bundle. For an isolated critical point the base is a
+point and this is the attachment of a single $`\lambda`-cell.
 
-This file carries out Milnor's deformation for this quadratic model fibrewise. Let `Eᵤ` and `Eₛ`
-be bundles over a common base `B` with normed fibres, whose fibre norms are continuous on the
-total spaces, and with `Eₛ` a topological vector bundle. In the Whitney sum `Eᵤ ×ᵇ Eₛ`, the lower
-sublevel together with the negative disc bundle is `TauCeti.bundleQuadraticSublevelUnionCell`,
-the vectors `(u, v)` whose components lie in `TauCeti.quadraticSublevelUnionCell ε`: those with
-`-‖u‖² + ‖v‖² ≤ -ε`, or with `‖u‖² ≤ ε` and `v = 0`. It is closed
-(`TauCeti.isClosed_bundleQuadraticSublevelUnionCell`).
+This file carries out Milnor's deformation for this quadratic model fibrewise. Let $`E_u` and $`E_s`
+be bundles over a common base $`B` with normed fibres, whose fibre norms are continuous on the total
+spaces, and with $`E_s` a topological vector bundle. In the Whitney sum $`E_u \times^b E_s`, the
+lower sublevel together with the negative disc bundle is
+{forward}`TauCeti.bundleQuadraticSublevelUnionCell`, the vectors $`(u, v)` whose components lie in
+{name}`TauCeti.quadraticSublevelUnionCell` at level ε: those with
+$`-\|u\|^2 + \|v\|^2 \le -\varepsilon`, or with $`\|u\|^2 \le \varepsilon` and $`v = 0`. It is
+closed ({forward}`TauCeti.isClosed_bundleQuadraticSublevelUnionCell`).
 
-In each fibre the deformation is `TauCeti.quadraticHandleDeformation`: at time `t` it keeps `u` and
-multiplies `v` by `(1 - t) min 1 (√(‖u‖² - ε) / ‖v‖) + t`. This scalar depends only on the two
-fibre norms, so the fibrewise maps need no trivialization of the bundles to be defined. The scalar
-jumps where `v = 0` and `‖u‖² ≥ ε`, but it lies in `[0, 1]`, so the rescaled vector `v` still
-depends continuously on the point (`Continuous.smul_totalSpace_of_norm_le`). This gives the
-retraction `TauCeti.bundleQuadraticHandleRetraction` of the total space onto
-`TauCeti.bundleQuadraticSublevelUnionCell`, and the homotopy
-`TauCeti.bundleQuadraticHandleDeformation` from it to the identity which fixes that set and the
-base point throughout. Since the deformation only shrinks `v`, it preserves every set whose fibres
-over each `u` are star-shaped about the origin, and for every such set `X` the intersection
-`X ∩ bundleQuadraticSublevelUnionCell` is a strong deformation retract of `X`
-(`TauCeti.exists_inter_bundleQuadraticSublevelUnionCell_deformation`).
+In each fibre the deformation is {name}`TauCeti.quadraticHandleDeformation`: at time $`t` it keeps
+$`u` and multiplies $`v` by $`(1 - t) \min\left(1, \sqrt{\|u\|^2 - \varepsilon} / \|v\|\right) + t`.
+This scalar depends only on the two fibre norms, so the fibrewise maps need no trivialization of the
+bundles to be defined. The scalar jumps where $`v = 0` and $`\|u\|^2 \ge \varepsilon`, but it lies
+in $`[0, 1]`, so the rescaled vector $`v` still depends continuously on the point
+({name}`Continuous.smul_totalSpace_of_norm_le`). This gives the retraction
+{forward}`TauCeti.bundleQuadraticHandleRetraction` of the total space onto
+{forward}`TauCeti.bundleQuadraticSublevelUnionCell`, and the homotopy
+{forward}`TauCeti.bundleQuadraticHandleDeformation` from it to the identity which fixes that set and
+the base point throughout. Since the deformation only shrinks $`v`, it preserves every set whose
+fibres over each $`u` are star-shaped about the origin, and for every such set $`X` the intersection
+$`X \cap {}`{forward}`TauCeti.bundleQuadraticSublevelUnionCell` is a strong deformation retract of
+$`X` ({forward}`TauCeti.exists_inter_bundleQuadraticSublevelUnionCell_deformation`).
 
 ## Main declarations
 
-* `TauCeti.bundleQuadraticSublevelUnionCell`: the lower quadratic sublevel of the Whitney sum
-  together with the negative disc bundle of radius `√ε`.
-* `TauCeti.bundleQuadraticHandleRetraction`: the fibrewise retraction onto it.
-* `TauCeti.bundleQuadraticHandleDeformation`: the fibrewise deformation from the retraction to the
-  identity, relative to `TauCeti.bundleQuadraticSublevelUnionCell`.
-* `TauCeti.exists_inter_bundleQuadraticSublevelUnionCell_deformation`: the strong deformation
-  retraction of a set with star-shaped fibres onto its intersection with
-  `TauCeti.bundleQuadraticSublevelUnionCell`.
+* {forward}`TauCeti.bundleQuadraticSublevelUnionCell`: the lower quadratic sublevel of the Whitney
+  sum together with the negative disc bundle of radius $`\sqrt{\varepsilon}`.
+* {forward}`TauCeti.bundleQuadraticHandleRetraction`: the fibrewise retraction onto it.
+* {forward}`TauCeti.bundleQuadraticHandleDeformation`: the fibrewise deformation from the retraction
+  to the identity, relative to {forward}`TauCeti.bundleQuadraticSublevelUnionCell`.
+* {forward}`TauCeti.exists_inter_bundleQuadraticSublevelUnionCell_deformation`: the strong
+  deformation retraction of a set with star-shaped fibres onto its intersection with
+  {forward}`TauCeti.bundleQuadraticSublevelUnionCell`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -75,14 +81,15 @@ variable {B Fᵤ Fₛ : Type*} {Eᵤ Eₛ : B → Type*} [∀ x, NormedAddCommGr
 /-! ### The lower sublevel with the negative disc bundle attached -/
 
 variable (Fᵤ Fₛ Eᵤ Eₛ) in
-/-- The lower sublevel `{-‖u‖² + ‖v‖² ≤ -ε}` of the quadratic model `-‖u‖² + ‖v‖²` on the Whitney
-sum `Eᵤ ×ᵇ Eₛ`, together with the disc bundle `{‖u‖² ≤ ε, v = 0}` of radius `√ε` of `Eᵤ`: the
-vectors whose fibre components lie in `TauCeti.quadraticSublevelUnionCell ε`. -/
+/-- The lower sublevel $`\{-\|u\|^2 + \|v\|^2 \le -\varepsilon\}` of the quadratic model
+$`-\|u\|^2 + \|v\|^2` on the Whitney sum {lean}`Eᵤ ×ᵇ Eₛ`, together with the disc bundle
+$`\{\|u\|^2 \le \varepsilon,\ v = 0\}` of radius $`\sqrt{\varepsilon}` of {lean}`Eᵤ`: the vectors
+whose fibre components lie in {name}`TauCeti.quadraticSublevelUnionCell` at level ε. -/
 def bundleQuadraticSublevelUnionCell (ε : ℝ) : Set (TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)) :=
   {z | z.snd ∈ quadraticSublevelUnionCell ε}
 
-/-- A vector lies in `TauCeti.bundleQuadraticSublevelUnionCell` exactly when its fibre components
-lie in `TauCeti.quadraticSublevelUnionCell`. -/
+/-- A vector lies in {name}`TauCeti.bundleQuadraticSublevelUnionCell` exactly when its fibre
+components lie in {name}`TauCeti.quadraticSublevelUnionCell`. -/
 theorem mem_bundleQuadraticSublevelUnionCell_iff_snd_mem :
     z ∈ bundleQuadraticSublevelUnionCell Fᵤ Fₛ Eᵤ Eₛ ε ↔ z.snd ∈ quadraticSublevelUnionCell ε :=
   Iff.rfl
@@ -94,7 +101,7 @@ theorem mem_bundleQuadraticSublevelUnionCell :
   mem_quadraticSublevelUnionCell
 
 /-- A vector lies in the lower quadratic sublevel with the negative disc bundle attached exactly
-when its positive component has norm at most `√(‖u‖² - ε)`. -/
+when its positive component has norm at most $`\sqrt{\|u\|^2 - \varepsilon}`. -/
 theorem mem_bundleQuadraticSublevelUnionCell_iff_norm_le :
     z ∈ bundleQuadraticSublevelUnionCell Fᵤ Fₛ Eᵤ Eₛ ε ↔ ‖z.snd.2‖ ≤ √(‖z.snd.1‖ ^ 2 - ε) :=
   mem_quadraticSublevelUnionCell_iff_norm_le
@@ -148,9 +155,9 @@ private theorem continuous_quadraticHandleDeformation_totalSpace (ε : ℝ) :
       continuous_subtypeVal.fst'.continuousAt)
 
 include hᵤ hₛ in
-/-- **Milnor's retraction in a sum of vector bundles**: in each fibre of `Eᵤ ×ᵇ Eₛ` it keeps `u`
-and retracts `v` radially onto the closed ball of radius `√(‖u‖² - ε)`, so it retracts the total
-space onto `TauCeti.bundleQuadraticSublevelUnionCell`. -/
+/-- *Milnor's retraction in a sum of vector bundles*: in each fibre of {lean}`Eᵤ ×ᵇ Eₛ` it keeps
+$`u` and retracts $`v` radially onto the closed ball of radius $`\sqrt{\|u\|^2 - \varepsilon}`, so
+it retracts the total space onto {name}`TauCeti.bundleQuadraticSublevelUnionCell`. -/
 def bundleQuadraticHandleRetraction (ε : ℝ) :
     C(TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ), TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)) where
   toFun z := (⟨z.proj, quadraticHandleRetraction ε z.snd⟩ : TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ))
@@ -183,11 +190,11 @@ theorem bundleQuadraticHandleRetraction_eq_self_iff :
   simpa only [heq_eq_eq, true_and] using quadraticHandleRetraction_eq_self_iff
 
 include hᵤ hₛ in
-/-- **Milnor's deformation in a sum of vector bundles**: at time `t` it keeps the base point and
-`u`, and replaces `v` by `(1 - t) r(v) + t v`, where `r(v)` is the radial retraction of `v` onto
-the closed ball of radius `√(‖u‖² - ε)`. It is a homotopy from
-`TauCeti.bundleQuadraticHandleRetraction` to the identity which fixes
-`TauCeti.bundleQuadraticSublevelUnionCell`. -/
+/-- *Milnor's deformation in a sum of vector bundles*: at time $`t` it keeps the base point and
+$`u`, and replaces $`v` by $`(1 - t)\, r(v) + t v`, where $`r(v)` is the radial retraction of $`v`
+onto the closed ball of radius $`\sqrt{\|u\|^2 - \varepsilon}`. It is a homotopy from
+{name}`TauCeti.bundleQuadraticHandleRetraction` to the identity which fixes
+{name}`TauCeti.bundleQuadraticSublevelUnionCell`. -/
 def bundleQuadraticHandleDeformation (ε : ℝ) :
     (bundleQuadraticHandleRetraction hᵤ hₛ ε).HomotopyRel
       (ContinuousMap.id (TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)))
@@ -206,8 +213,8 @@ theorem bundleQuadraticHandleDeformation_apply (t : I) (z : TotalSpace (Fᵤ × 
       (⟨z.proj, quadraticHandleDeformation ε (t, z.snd)⟩ : TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)) :=
   (rfl)
 
-/-- The deformation preserves every set `X` whose fibres `{v | (u, v) ∈ X}` over each base point
-`x` and each `u` are star-shaped about the origin. -/
+/-- The deformation preserves every set {lean}`X` whose fibres $`\{v \mid (u, v) \in X\}` over each
+base point $`x` and each $`u` are star-shaped about the origin. -/
 theorem bundleQuadraticHandleDeformation_mem_of_starConvex
     {X : Set (TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ))}
     (hX : ∀ (x : B) (u : Eᵤ x),
@@ -219,13 +226,15 @@ theorem bundleQuadraticHandleDeformation_mem_of_starConvex
   exact starConvex_zero_iff.1 (hX z.proj z.snd.1) (by simpa using hz) hs.1 hs.2
 
 include hᵤ hₛ in
-/-- **Milnor's handle retraction in a sum of vector bundles.** If every fibre
-`{v | (u, v) ∈ X}` of `X` over a base point and a negative component `u` is star-shaped about the
-origin, then `X ∩ bundleQuadraticSublevelUnionCell ε` is a strong deformation retract of `X`: there
-is a retraction of `X` onto it, and a homotopy in `X` from this retraction to the identity which
-fixes `X ∩ bundleQuadraticSublevelUnionCell ε`. Both are restrictions of
-`TauCeti.bundleQuadraticHandleRetraction` and `TauCeti.bundleQuadraticHandleDeformation`, so they
-preserve the base point. -/
+/-- *Milnor's handle retraction in a sum of vector bundles.* If every fibre
+$`\{v \mid (u, v) \in X\}` of {lean}`X` over a base point and a negative component $`u` is
+star-shaped about the origin, then
+$`X \cap \operatorname{bundleQuadraticSublevelUnionCell}(\varepsilon)` is a strong deformation
+retract of {lean}`X`: there is a retraction of {lean}`X` onto it, and a homotopy in {lean}`X` from
+this retraction to the identity which fixes
+$`X \cap \operatorname{bundleQuadraticSublevelUnionCell}(\varepsilon)`. Both are restrictions of
+{name}`TauCeti.bundleQuadraticHandleRetraction` and
+{name}`TauCeti.bundleQuadraticHandleDeformation`, so they preserve the base point. -/
 theorem exists_inter_bundleQuadraticSublevelUnionCell_deformation
     {X : Set (TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ))}
     (hX : ∀ (x : B) (u : Eᵤ x),

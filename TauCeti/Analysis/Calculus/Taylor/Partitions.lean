@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.Taylor.Basic
 import TauCeti.Analysis.Normed.Group.UniformContinuity
 import Mathlib.Analysis.Asymptotics.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Accumulated Taylor remainders
 
@@ -19,7 +21,7 @@ function, local smoothness near a compact set gives a vanishing
 coefficient instead. Consequently, if the largest increment tends to zero and the quadratic
 sums remain bounded, the accumulated remainder tends to zero. The grids may contain
 repetitions or be empty. This last step holds for any residual that is uniformly
-`o((y - x) ^ 2)`, and is stated once in that generality.
+$`o((y - x)^2)`, and is stated once in that generality.
 
 These are deterministic estimates for the Taylor-expansion step in change-of-variables
 formulas along paths with controlled quadratic sums. Continuous real paths on a compact
@@ -84,10 +86,10 @@ theorem abs_sum_sub_taylorWithinEval_two_le {f : ℝ → ℝ} {a b : ℝ}
   simpa only [Real.norm_eq_abs, ← Finset.mul_sum] using
     norm_sum_le_of_le (Finset.range n) hstep
 
-/-- Residuals that are uniformly `o((y - x) ^ 2)` for steps starting in a set `s` have a
-vanishing total along grids whose left endpoints are eventually confined to `s`, with vanishing
-increments and eventually bounded quadratic sums. The grid family may be indexed by any filter.
-No nesting, ordering, or bound on the number of grid points is required. -/
+/-- Residuals that are uniformly $`o((y - x)^2)` for steps starting in a set {lean}`s` have a
+vanishing total along grids whose left endpoints are eventually confined to {lean}`s`, with
+vanishing increments and eventually bounded quadratic sums. The grid family may be indexed by any
+filter. No nesting, ordering, or bound on the number of grid points is required. -/
 theorem tendsto_sum_of_forall_abs_le_mul_sq {r : ℝ → ℝ → ℝ} {s : Set ℝ} {K : ℝ}
     (hr : ∀ ε > 0, ∃ η > 0, ∀ x ∈ s, ∀ y, |y - x| < η → |r x y| ≤ ε * (y - x) ^ 2)
     {ι : Type*} {l : Filter ι} {x : ι → ℕ → ℝ} {n : ι → ℕ} {δ : ι → ℝ}
@@ -117,7 +119,7 @@ theorem tendsto_sum_of_forall_abs_le_mul_sq {r : ℝ → ℝ → ℝ} {s : Set �
       abs_of_nonneg (hQnonneg k), norm_one, mul_one] using hk
 
 /-- Along grids eventually in a compact metric set with eventually controlled vanishing mesh
-and bounded quadratic sums, residuals that are uniformly `o((y - x) ^ 2)` for steps starting in
+and bounded quadratic sums, residuals that are uniformly $`o((y - x)^2)` for steps starting in
 the values of a continuous real path on that set have a vanishing total along the path. No
 variation bound on the path is assumed. -/
 theorem tendsto_sum_of_forall_abs_le_mul_sq_of_continuousOn {r : ℝ → ℝ → ℝ}

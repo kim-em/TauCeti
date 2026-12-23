@@ -16,49 +16,52 @@ import TauCeti.Analysis.Calculus.Morse.Energy
 import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.Calculus.Morse.Stable
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Connecting orbits depend continuously on their initial point in `L²`
+# Connecting orbits depend continuously on their initial point in $`L^2`
 
-Let `f` be a differentiable function on a real Hilbert space `E`, let `φ` be a negative gradient
-flow of `f`, and let `p` and `q` be nondegenerate critical points of `f`. Two points `x` and `y`
-of `W^u(p) ∩ W^s(q)` have orbits which differ by a square integrable path
-(`IsIntegralCurve.memLp_two_sub`). This file shows that this path tends to `0` in `L²(ℝ, E)` as
-`y` tends to `x` within `W^u(p) ∩ W^s(q)`
-(`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`). This is the estimate behind
-the continuity of the inverse of the identification of the Sobolev moduli of connecting
-trajectories with `W^u(p) ∩ W^s(q)`
-(`IsIntegralCurve.sobolevModuliHomeomorph`).
+Let $`f` be a differentiable function on a real Hilbert space $`E`, let $`\varphi` be a negative
+gradient flow of $`f`, and let $`p` and $`q` be nondegenerate critical points of $`f`. Two points
+$`x` and $`y` of $`W^u(p) \cap W^s(q)` have orbits which differ by a square integrable path
+({name}`IsIntegralCurve.memLp_two_sub`). This file shows that this path tends to $`0` in
+$`L^2(\mathbb{R}, E)` as $`y` tends to $`x` within $`W^u(p) \cap W^s(q)`
+({forward}`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`). This is the estimate behind the
+continuity of the inverse of the identification of the Sobolev moduli of connecting trajectories
+with $`W^u(p) \cap W^s(q)`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Fredholm.Moduli")}`IsIntegralCurve.sobolevModuliHomeomorph`).
 
-On a compact time interval the integral is controlled by the continuity of the flow. The tails
-are controlled by the energy. Near a nondegenerate critical point `q` the distance to `q` is at
-most a multiple of the norm of the gradient
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`), and the energy
-barrier `IsIntegralCurve.dist_le_of_lt_add_mul` keeps a trajectory which tends to `q`, once it is
-close to `q` at a value close to `f q`, in the region where this bound holds. After such a time
-`a` the square integral of the distance to `q` is therefore at most a multiple of the remaining
-energy `f (γ a) - f q`, and both the multiple and the neighbourhood of `q` in which `γ a` has to
-lie are independent of the trajectory
-(`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_le`). The same
-holds before time `a` near the critical point `p` at `-∞`
-(`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_le`). Since the
-remaining energy depends continuously on the initial point, the tails of the orbits of all
-points of `W^u(p) ∩ W^s(q)` near `x` are uniformly small.
+On a compact time interval the integral is controlled by the continuity of the flow. The tails are
+controlled by the energy. Near a nondegenerate critical point $`q` the distance to $`q` is at most a
+multiple of the norm of the gradient
+({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`), and the energy
+barrier {name}`IsIntegralCurve.dist_le_of_lt_add_mul` keeps a trajectory which tends to $`q`, once
+it is close to $`q` at a value close to $`f(q)`, in the region where this bound holds. After such a
+time $`a` the square integral of the distance to $`q` is therefore at most a multiple of the
+remaining energy $`f(\gamma(a)) - f(q)`, and both the multiple and the neighbourhood of $`q` in
+which $`\gamma a` has to lie are independent of the trajectory
+({forward}`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_le`). The
+same holds before time $`a` near the critical point $`p` at $`-\infty`
+({forward}`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_le`).
+Since the remaining energy depends continuously on the initial point, the tails of the orbits of all
+points of $`W^u(p) \cap W^s(q)` near $`x` are uniformly small.
 
 ## Main results
 
-* `TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_le` and
-  `TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_le`: the
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_le` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_le`: the
   square integral of the distance to a nondegenerate critical point along a forward or backward
   tail of a trajectory tending to it is bounded by the energy of that tail.
-* `Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`: the orbits of the points of
-  `W^u(p) ∩ W^s(q)` depend continuously in `L²(ℝ, E)` on the initial point.
+* {forward}`Flow.IsNegativeGradient.tendsto_integral_norm_sub_sq`: the orbits of the points of
+  $`W^u(p) \cap W^s(q)` depend continuously in $`L^2(\mathbb{R}, E)` on the initial point.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the trajectory spaces as subsets of Sobolev spaces of paths).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 6.5.a (the energy of trajectories).
 -/
 
@@ -72,9 +75,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 
 namespace TauCeti
 
-/-- Near a nondegenerate critical point `q`, a negative gradient trajectory tending to `q` which
-lies in a fixed neighbourhood of `q` at the time `a` stays, after `a`, where the norm of the
-gradient bounds a fixed multiple of the distance to `q`. -/
+/-- Near a nondegenerate critical point {lean}`q`, a negative gradient trajectory tending to
+{lean}`q` which lies in a fixed neighbourhood of {lean}`q` at the time $`a` stays, after $`a`, where
+the norm of the gradient bounds a fixed multiple of the distance to {lean}`q`. -/
 private theorem IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_gradient_of_le
     (hq : IsNondegenerateCriticalPoint f q) :
     ∃ c > 0, ∃ U ∈ 𝓝 q, ∀ γ : ℝ → E, IsIntegralCurve γ (fun _ x ↦ -∇ f x) →
@@ -103,7 +106,7 @@ private theorem IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_
   linarith
 
 /-- The backward counterpart of
-`TauCeti.IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_gradient_of_le`, by
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_gradient_of_le`, by
 reversing time. -/
 private theorem IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_gradient_of_ge
     (hp : IsNondegenerateCriticalPoint f p) :
@@ -116,8 +119,8 @@ private theorem IsNondegenerateCriticalPoint.exists_forall_mul_norm_sub_le_norm_
     (hγp.comp tendsto_neg_atTop_atBot) (-a) (by simpa using ha) (-t) (neg_le_neg hta)
   simpa [gradient_neg] using this
 
-/-- Where the norm of the gradient bounds `c` times the distance to `q` along a curve, the
-square integral of that distance is at most `c⁻²` times the energy. -/
+/-- Where the norm of the gradient bounds {lean}`c` times the distance to {lean}`q` along a curve,
+the square integral of that distance is at most $`c^{-2}` times the energy. -/
 private theorem integrableOn_and_setIntegral_le_of_mul_norm_sub_le {γ : ℝ → E}
     (hγ : Continuous γ) {s : Set ℝ} (hs : MeasurableSet s) {c : ℝ} (hc : 0 < c)
     (h : ∀ t ∈ s, c * ‖γ t - q‖ ≤ ‖∇ f (γ t)‖)
@@ -136,11 +139,11 @@ private theorem integrableOn_and_setIntegral_le_of_mul_norm_sub_le {γ : ℝ →
   exact ⟨hint', (setIntegral_mono_on hint' (hint.const_mul _) hs hle).trans_eq
     (integral_const_mul _ _)⟩
 
-/-- **The forward tail of a trajectory near a nondegenerate critical point is square integrable,
-with the energy as bound.** For a nondegenerate critical point `q` there are a constant `C` and
-a neighbourhood `U` of `q` such that for every negative gradient trajectory `γ` tending to `q`
-and every time `a` with `γ a ∈ U`, the square integral of `‖γ t - q‖` over `t > a` is at most
-`C (f (γ a) - f q)`. -/
+/-- *The forward tail of a trajectory near a nondegenerate critical point is square integrable, with
+the energy as bound.* For a nondegenerate critical point {lean}`q` there are a constant $`C` and a
+neighbourhood $`U` of {lean}`q` such that for every negative gradient trajectory $`\gamma` tending
+to {lean}`q` and every time $`a` with $`\gamma a \in U`, the square integral of $`\|\gamma t - q\|`
+over $`t > a` is at most $`C (f(\gamma(a)) - f(q))`. -/
 theorem IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_le
     (hq : IsNondegenerateCriticalPoint f q) :
     ∃ C ≥ 0, ∃ U ∈ 𝓝 q, ∀ γ : ℝ → E, IsIntegralCurve γ (fun _ x ↦ -∇ f x) →
@@ -155,11 +158,11 @@ theorem IsNondegenerateCriticalPoint.exists_forall_setIntegral_Ioi_norm_sub_sq_l
     (fun t ht ↦ h γ hγ hfγ hγq a ha t ht.le)
     ((hγ.isIntegralCurveOn _).integrableOn_Ioi_norm_gradient_sq a (fun t _ ↦ hfγ t) hfq)
 
-/-- **The backward tail of a trajectory near a nondegenerate critical point is square
-integrable, with the energy as bound.** For a nondegenerate critical point `p` there are a
-constant `C` and a neighbourhood `U` of `p` such that for every negative gradient trajectory `γ`
-tending to `p` at `-∞` and every time `a` with `γ a ∈ U`, the square integral of `‖γ t - p‖`
-over `t ≤ a` is at most `C (f p - f (γ a))`. -/
+/-- *The backward tail of a trajectory near a nondegenerate critical point is square integrable,
+with the energy as bound.* For a nondegenerate critical point {lean}`p` there are a constant $`C`
+and a neighbourhood $`U` of {lean}`p` such that for every negative gradient trajectory $`\gamma`
+tending to {lean}`p` at $`-\infty` and every time $`a` with $`\gamma a \in U`, the square integral
+of $`\|\gamma t - p\|` over $`t \le a` is at most $`C (f(p) - f(\gamma(a)))`. -/
 theorem IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_le
     (hp : IsNondegenerateCriticalPoint f p) :
     ∃ C ≥ 0, ∃ U ∈ 𝓝 p, ∀ γ : ℝ → E, IsIntegralCurve γ (fun _ x ↦ -∇ f x) →
@@ -176,8 +179,8 @@ theorem IsNondegenerateCriticalPoint.exists_forall_setIntegral_Iic_norm_sub_sq_l
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] in
 /-- The square integral of the difference of two curves is bounded by its value on the compact
-interval `[-T, T]` and by the square integrals of their distances to `p` before `-T` and to `q`
-after `T`. -/
+interval $`[-T, T]` and by the square integrals of their distances to {lean}`p` before $`-T` and to
+{lean}`q` after {lean}`T`. -/
 private theorem integral_norm_sub_sq_le {γ δ : ℝ → E}
     (hint : Integrable fun t ↦ ‖γ t - δ t‖ ^ 2) {T κ : ℝ} (hT : 0 ≤ T)
     (hγp : IntegrableOn (fun t ↦ ‖γ t - p‖ ^ 2) (Iic (-T)))
@@ -218,9 +221,10 @@ open TauCeti
 
 variable {φ : _root_.Flow ℝ E} {x : E}
 
-/-- For a point `x` of `W^u(p) ∩ W^s(q)` and `η > 0` there is a time `T ≥ 0` such that, for all
-points `y` of `W^u(p) ∩ W^s(q)` near `x`, the square integrals of the distance of the orbit of `y`
-to `p` before `-T` and to `q` after `T` are at most `η`. -/
+/-- For a point {lean}`x` of $`W^u(p) \cap W^s(q)` and $`\eta > 0` there is a time $`T \ge 0` such
+that, for all points $`y` of $`W^u(p) \cap W^s(q)` near {lean}`x`, the square integrals of the
+distance of the orbit of $`y` to {lean}`p` before $`-T` and to {lean}`q` after $`T` are at most
+{lean}`η`. -/
 private theorem IsNegativeGradient.exists_eventually_setIntegral_norm_sub_sq_le
     (hφ : IsNegativeGradient φ f) (hf : Differentiable ℝ f)
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -275,10 +279,11 @@ private theorem IsNegativeGradient.exists_eventually_setIntegral_norm_sub_sq_le
   exact ⟨⟨hyPi, hyP.trans ((mul_le_mul_of_nonneg_left (by linarith) hCp).trans hCpη)⟩,
     hyQi, hyQ.trans ((mul_le_mul_of_nonneg_left (by linarith) hCq).trans hCqη)⟩
 
-/-- **Connecting orbits depend continuously on their initial point in `L²`.** Let `φ` be a
-negative gradient flow of a differentiable function `f`, and let `p` and `q` be nondegenerate
-critical points of `f`. As `y` tends to `x` within `W^u(p) ∩ W^s(q)`, the square integral
-`∫ ‖φ t y - φ t x‖²` of the difference of their orbits tends to `0`. -/
+/-- *Connecting orbits depend continuously on their initial point in $`L^2`.* Let {lean}`φ` be a
+negative gradient flow of a differentiable function {lean}`f`, and let {lean}`p` and {lean}`q` be
+nondegenerate critical points of {lean}`f`. As $`y` tends to {lean}`x` within $`W^u(p) \cap W^s(q)`,
+the square integral $`\int \|\varphi(t, y) - \varphi(t, x)\|^2` of the difference of their orbits
+tends to $`0`. -/
 theorem IsNegativeGradient.tendsto_integral_norm_sub_sq (hφ : IsNegativeGradient φ f)
     (hf : Differentiable ℝ f) (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hx : x ∈ unstableSet φ p ∩ stableSet φ q) :

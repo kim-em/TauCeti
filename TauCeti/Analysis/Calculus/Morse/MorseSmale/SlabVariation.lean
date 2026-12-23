@@ -12,86 +12,99 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Calculus.FDeriv.Perturbation
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slab potential variations make continuation trajectories transverse
 
-A continuation from `f₀` to `f₁` is realized on the product `E × ℝ` by the continuation potential
-`F(x, t) = C h(t) + f(x, t)` of `TauCeti.continuationPotential`, with `h(t) = (t² - 1)² / 4`, and
-the product metric `dt² + g`; here `E` is a finite-dimensional real inner product space, so the
-product metric is the inner product of the `L²` product `WithLp 2 (E × ℝ)`, on which `F` is
-`continuationPotential C f ∘ WithLp.ofLp`. The constant `C` is chosen so large that the
-**slab condition**
+A continuation from $`f_0` to $`f_1` is realized on the product $`E \times \mathbb{R}` by the
+continuation potential $`F(x, t) = C h(t) + f(x, t)` of {name}`TauCeti.continuationPotential`, with
+$`h(t) = (t^2 - 1)^2 / 4`, and the product metric $`dt^2 + g`; here $`E` is a finite-dimensional
+real inner product space, so the product metric is the inner product of the $`L^2` product
+{forward_lean}`WithLp 2 (E × ℝ)`, on which $`F` is
+{forward_lean (ns := TauCeti)}`continuationPotential C f ∘ WithLp.ofLp`. The constant $`C` is chosen
+so large that the *slab condition*
 
-`∂ₜ f (x, t) < C t (1 - t²)` for `0 < t < 1`
+$`\partial_t f(x, t) < C t (1 - t^2)` for $`0 < t < 1`
 
-holds; then `F` decreases strictly in `t` across the open slab, and a continuation trajectory runs
-from a critical point `(p, 0)` to a critical point `(q, 1)`.
+holds; then $`F` decreases strictly in $`t` across the open slab, and a continuation trajectory runs
+from a critical point $`(p, 0)` to a critical point $`(q, 1)`.
 
 To make the continuation trajectories transversely cut out without moving the ends, one varies the
-path `f` only in an inner free slab `t₁ < t < t₂`: a variation `δf` supported there changes `F`
-by the same function `δf`, since `C h(t)` does not depend on `f`, and leaves `f` unchanged near
-`t = 0` and `t = 1`. This file proves that these slab variations make the universal linearization
-of the trajectory equation onto, that finitely many of them suffice, all small enough to keep
-the slab condition, and that they make the continuation trajectories near a given one transverse
-for all parameters outside a nowhere dense set.
+path $`f` only in an inner free slab $`t_1 < t < t_2`: a variation $`\delta f` supported there
+changes $`F` by the same function $`\delta f`, since $`C h(t)` does not depend on $`f`, and leaves
+$`f` unchanged near $`t = 0` and $`t = 1`. This file proves that these slab variations make the
+universal linearization of the trajectory equation onto, that finitely many of them suffice, all
+small enough to keep the slab condition, and that they make the continuation trajectories near a
+given one transverse for all parameters outside a nowhere dense set.
 
-* **Every continuation trajectory crosses the free slab at a regular point.** The time component
-  of a trajectory from a point at level `t ≤ t₁` to a point at level `t ≥ t₂` takes the value
-  `(t₁ + t₂) / 2` by the intermediate value theorem, and there the derivative of `F` in the time
-  direction is `-C t (1 - t²) + ∂ₜ f < 0`
-  (`TauCeti.gradient_continuationPotential_comp_ofLp_ne_zero`), so the gradient does not vanish
-  (`TauCeti.exists_slab_mem_nhds_and_gradient_continuationPotential_comp_ofLp_ne_zero`).
-* **Surjectivity.** Potential variations localized near a regular point of a trajectory make the
-  universal linearization onto (`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`);
-  applied at the crossing point with the slab as localizing set this gives
-  `TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`. The cokernel of the
-  linearized operator is killed by the adjoint argument there: a square-integrable solution `w` of
-  the adjoint equation satisfies `d/ds ⟪w, γ'⟫ = 0`, so it is normal to the trajectory, and its
-  normal component is detected by variations with prescribed normal gradient vanishing on a short
-  injective arc of the trajectory.
-* **Finitely many small variations.** The cokernel is finite-dimensional, so finitely many slab
-  variations `h₁, …, hₘ` suffice. Their supports lie in a compact subset of the slab, where the
-  slab condition holds with a positive margin; so there is `ε > 0` such that the path
-  `f + ∑ cᵢ hᵢ` satisfies the slab condition whenever every `|cᵢ| ≤ ε`
-  (`IsCompact.exists_pos_forall_fderiv_add_apply_lt`,
-  `TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`,
-  `TauCeti.exists_pos_forall_fderiv_add_sum_slab_lt`,
-  `TauCeti.exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top`). This keeps
-  the perturbed family of paths inside the space of admissible continuation data.
-* **Local parametric transversality.** The linearized operator along a continuation trajectory
-  from `a` to `b` is Fredholm of index `ind a - ind b`, so for a path of class `C^{k+2}` with
-  `ind a - ind b ≤ k` the local Sard–Smale theorem for the parametric trajectory section applies
-  (`IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`).
-  The perturbed potentials `F + ∑ cᵢ hᵢ` are the continuation potentials of the perturbed paths
-  `f + ∑ cᵢ hᵢ`, so near `γ` the trajectories of the continuation potentials of the small
-  perturbed paths are transversely cut out, for all parameters outside a nowhere dense set
-  (`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`).
-  For a trajectory from `(p, 0)` to `(q, 1)` the index is `ind p + 1 - ind q`, read from the end
-  functions `f₀ = f (·, 0)` and `f₁ = f (·, 1)` (the form `..._of_ends` of the previous theorem).
+* *Every continuation trajectory crosses the free slab at a regular point.* The time component of a
+  trajectory from a point at level $`t \le t_1` to a point at level $`t \ge t_2` takes the value
+  $`(t_1 + t_2) / 2` by the intermediate value theorem, and there the derivative of $`F` in the time
+  direction is $`-C t (1 - t^2) + \partial_t f < 0`
+  ({forward}`TauCeti.gradient_continuationPotential_comp_ofLp_ne_zero`), so the gradient does not
+  vanish
+  ({forward}`TauCeti.exists_slab_mem_nhds_and_gradient_continuationPotential_comp_ofLp_ne_zero`).
+* *Surjectivity.* Potential variations localized near a regular point of a trajectory make the
+  universal linearization onto
+  ({name}`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`); applied at the crossing
+  point with the slab as localizing set this gives
+  {forward}`TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`. The cokernel of
+  the linearized operator is killed by the adjoint argument there: a square-integrable solution $`w`
+  of the adjoint equation satisfies $`\frac{d}{ds} \langle w, \gamma' \rangle = 0`, so it is normal
+  to the trajectory, and its normal component is detected by variations with prescribed normal
+  gradient vanishing on a short injective arc of the trajectory.
+* *Finitely many small variations.* The cokernel is finite-dimensional, so finitely many slab
+  variations $`h_1, \ldots, h_m` suffice. Their supports lie in a compact subset of the slab, where
+  the slab condition holds with a positive margin; so there is $`\varepsilon > 0` such that the path
+  $`f + \sum_i c_i h_i` satisfies the slab condition whenever every $`|c_i| \le \varepsilon`
+  ({name}`IsCompact.exists_pos_forall_fderiv_add_apply_lt`,
+  {name}`TauCeti.exists_pos_forall_fderiv_add_sum_apply_lt`,
+  {forward}`TauCeti.exists_pos_forall_fderiv_add_sum_slab_lt`,
+  {forward}`TauCeti.exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top`). This
+  keeps the perturbed family of paths inside the space of admissible continuation data.
+* *Local parametric transversality.* The linearized operator along a continuation trajectory from
+  $`a` to $`b` is Fredholm of index $`\operatorname{ind}(a) - \operatorname{ind}(b)`, so for a path
+  of class $`C^{k+2}` with $`\operatorname{ind}(a) - \operatorname{ind}(b) \le k` the local
+  Sard–Smale theorem for the parametric trajectory section applies
+  ({name}`IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`).
+  The perturbed potentials $`F + \sum_i c_i h_i` are the continuation potentials of the perturbed
+  paths $`f + \sum_i c_i h_i`, so near $`\gamma` the trajectories of the continuation potentials of
+  the small perturbed paths are transversely cut out, for all parameters outside a nowhere dense set
+  ({forward}`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`).
+  For a trajectory from $`(p, 0)` to $`(q, 1)` the index is
+  $`\operatorname{ind}(p) + 1 - \operatorname{ind}(q)`, read from the end functions
+  $`f_0 = f (\cdot, 0)` and $`f_1 = f (\cdot, 1)` (the form
+  {forward}`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator_of_ends`
+  of the previous theorem).
   Passing from a neighbourhood of one trajectory to all of them, and to residual sets of paths,
   needs the compactness of broken continuation trajectories and is not done here.
 
 ## Main results
 
-* `TauCeti.gradient_continuationPotential_comp_ofLp_ne_zero`: the continuation potential on the
-  `L²` product has no critical point where the slab condition holds.
-* `TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`: the range of the
+* {forward}`TauCeti.gradient_continuationPotential_comp_ofLp_ne_zero`: the continuation potential on
+  the $`L^2` product has no critical point where the slab condition holds.
+* {forward}`TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`: the range of the
   linearized operator along a continuation trajectory and the potential variations supported in
-  the free slab span `L²(ℝ, E × ℝ)`.
-* `TauCeti.exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top`: finitely
-  many such variations suffice, and every small combination of them keeps the slab condition.
-* `TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`:
+  the free slab span $`L^2(\mathbb{R}, E \times \mathbb{R})`.
+* {forward}`TauCeti.exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top`:
+  finitely many such variations suffice, and every small combination of them keeps the slab
+  condition.
+* {forward}`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`:
   local parametric transversality of continuation trajectories under small slab variations, and
-  its form `..._of_ends` for a trajectory between critical points of the end functions.
+  its form
+  {forward}`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator_of_ends`
+  for a trajectory between critical points of the end functions.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (continuation maps from the product potential).
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section through the cokernel of the linearized operator).
-* S. Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. **87** (1965),
+* S. Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. *87* (1965),
   861--866 (the Sard–Smale theorem behind the nowhere dense set of bad parameters).
 -/
 
@@ -105,9 +118,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {C : ℝ}
   {f : E × ℝ → ℝ}
 
-/-- **The continuation potential is regular where the slab condition holds.** At a point `z` of
-the `L²` product where `∂ₜ f < C t (1 - t²)`, the derivative of the continuation potential in the
-time direction is negative, so its gradient does not vanish. -/
+/-- *The continuation potential is regular where the slab condition holds.* At a point {lean}`z` of
+the $`L^2` product where $`\partial_t f < C t (1 - t^2)`, the derivative of the continuation
+potential in the time direction is negative, so its gradient does not vanish. -/
 theorem gradient_continuationPotential_comp_ofLp_ne_zero {z : WithLp 2 (E × ℝ)}
     (hf : DifferentiableAt ℝ f z.ofLp)
     (h : fderiv ℝ f z.ofLp (0, 1) < C * z.snd * (1 - z.snd ^ 2)) :
@@ -125,11 +138,12 @@ theorem gradient_continuationPotential_comp_ofLp_ne_zero {z : WithLp 2 (E × ℝ
     WithLp.prodContinuousLinearEquiv_apply, zero_apply] at this
   exact hneg.ne this
 
-/-- **A continuation trajectory crosses the free slab at a regular point.** Let `t₁ < t₂`, let `f`
-be differentiable with `∂ₜ f < C t (1 - t²)` on the free slab `t₁ < t < t₂`, and let `γ` be a
-continuous path in the `L²` product `WithLp 2 (E × ℝ)` from a point at level `t ≤ t₁` at `-∞` to a
-point at level `t ≥ t₂` at `+∞`. Then `γ` passes through the open free slab at a point `γ s₀` where
-the gradient of the continuation potential does not vanish. -/
+/-- *A continuation trajectory crosses the free slab at a regular point.* Let $`t_1 < t_2`, let
+{lean}`f` be differentiable with $`\partial_t f < C t (1 - t^2)` on the free slab $`t_1 < t < t_2`,
+and let {lean}`γ` be a continuous path in the $`L^2` product {lean}`WithLp 2 (E × ℝ)` from a point
+at level $`t \le t_1` at $`-\infty` to a point at level $`t \ge t_2` at $`+\infty`. Then {lean}`γ`
+passes through the open free slab at a point $`\gamma s_0` where the gradient of the continuation
+potential does not vanish. -/
 theorem exists_slab_mem_nhds_and_gradient_continuationPotential_comp_ofLp_ne_zero
     (hf : Differentiable ℝ f) {γ : ℝ → WithLp 2 (E × ℝ)} (hγ : Continuous γ)
     {a b : WithLp 2 (E × ℝ)} (hbot : Tendsto γ atBot (𝓝 a)) (htop : Tendsto γ atTop (𝓝 b))
@@ -154,11 +168,12 @@ theorem exists_slab_mem_nhds_and_gradient_continuationPotential_comp_ofLp_ne_zer
       (by simpa using hlt (γ s₀).ofLp (by simpa using hs₀))⟩
 
 omit [CompleteSpace E] in
-/-- **Small slab variations keep the slab condition.** Let `f` be `C¹` with
-`∂ₜ f < C t (1 - t²)` on a set `S` containing the free slab `t₁ < t < t₂`, and let `h₁, …, hₘ` be
-compactly supported `C¹` functions on the `L²` product `WithLp 2 (E × ℝ)` supported in the free
-slab. There is `ε > 0` such that the path `f + ∑ cᵢ hᵢ` still satisfies the slab condition on `S`
-whenever every `|cᵢ| ≤ ε`. -/
+/-- *Small slab variations keep the slab condition.* Let {lean}`f` be $`C^1` with
+$`\partial_t f < C t (1 - t^2)` on a set {lean}`S` containing the free slab $`t_1 < t < t_2`, and
+let $`h_1, \ldots, h_m` be compactly supported $`C^1` functions on the $`L^2` product
+{lean}`WithLp 2 (E × ℝ)` supported in the free slab. There is $`\varepsilon > 0` such that the path
+$`f + \sum_i c_i h_i` still satisfies the slab condition on {lean}`S` whenever every
+$`|c_i| \le \varepsilon`. -/
 theorem exists_pos_forall_fderiv_add_sum_slab_lt (hf : ContDiff ℝ 1 f) {t₁ t₂ : ℝ}
     {S : Set (E × ℝ)} (hS : ∀ z : E × ℝ, z.2 ∈ Ioo t₁ t₂ → z ∈ S)
     (hlt : ∀ z ∈ S, fderiv ℝ f z (0, 1) < C * z.2 * (1 - z.2 ^ 2)) {m : ℕ}
@@ -179,13 +194,15 @@ theorem exists_pos_forall_fderiv_add_sum_slab_lt (hf : ContDiff ℝ 1 f) {t₁ t
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Slab variations make continuation trajectories transverse.** Let `f` be `Cⁿ`, `2 ≤ n`, and
-`γ` a negative gradient trajectory of the continuation potential `C h(t) + f(x, t)` on the `L²`
-product `WithLp 2 (E × ℝ)`, from a nondegenerate critical point `a` at level `t ≤ t₁` to a
-nondegenerate critical point `b` at level `t ≥ t₂`. If `∂ₜ f < C t (1 - t²)` on the free slab
-`t₁ < t < t₂`, the range of the linearized operator `ξ ↦ ξ' + Hess F(γ) ξ` from `W^{1,2}` to `L²`
-and the potential variations of class `Cⁿ` supported in the free slab together span `L²`. These
-variations change the potential `F` only through the path `f`, and only in the free slab. -/
+/-- *Slab variations make continuation trajectories transverse.* Let {lean}`f` be $`C^n`,
+$`2 \le n`, and {lean}`γ` a negative gradient trajectory of the continuation potential
+$`C h(t) + f(x, t)` on the $`L^2` product {lean}`WithLp 2 (E × ℝ)`, from a nondegenerate critical
+point {lean}`a` at level $`t \le t_1` to a nondegenerate critical point {lean}`b` at level
+$`t \ge t_2`. If $`\partial_t f < C t (1 - t^2)` on the free slab $`t_1 < t < t_2`, the range of the
+linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} F(\gamma) \xi` from $`W^{1,2}` to
+$`L^2` and the potential variations of class $`C^n` supported in the free slab together span $`L^2`.
+These variations change the potential $`F` only through the path {lean}`f`, and only in the free
+slab. -/
 theorem range_trajectoryOperator_sup_potentialVariations_slab_eq_top {n : ℕ∞}
     (hf : ContDiff ℝ n f) (hn : 2 ≤ n) {γ : ℝ → WithLp 2 (E × ℝ)}
     (hγ : IsIntegralCurve γ fun _ z ↦ -∇ (continuationPotential C f ∘ WithLp.ofLp) z)
@@ -208,13 +225,14 @@ theorem range_trajectoryOperator_sup_potentialVariations_slab_eq_top {n : ℕ∞
   exact range_trajectoryOperator_sup_potentialVariations_eq_top
     (hf.continuationPotential.comp WithLp.contDiff_ofLp) hn hγ ha hb hbot htop hAL hU hcrit
 
-/-- **Finitely many small slab variations make continuation trajectories transverse.** Under the
-hypotheses of `TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`, let `f`
-satisfy the slab condition `∂ₜ f < C t (1 - t²)` on a set `S` containing the free slab, for
-instance on the whole open slab `0 < t < 1`. There are finitely many compactly supported `Cⁿ`
-functions `h₁, …, hₘ` supported in the free slab and vanishing on `γ`, whose paths
-`s ↦ ∇hᵢ(γ s)` span `L²` together with the range of the linearized operator, and an `ε > 0` such
-that the path `f + ∑ cᵢ hᵢ` still satisfies the slab condition on `S` whenever every `|cᵢ| ≤ ε`. -/
+/-- *Finitely many small slab variations make continuation trajectories transverse.* Under the
+hypotheses of {name}`TauCeti.range_trajectoryOperator_sup_potentialVariations_slab_eq_top`, let
+{lean}`f` satisfy the slab condition $`\partial_t f < C t (1 - t^2)` on a set {lean}`S` containing
+the free slab, for instance on the whole open slab $`0 < t < 1`. There are finitely many compactly
+supported $`C^n` functions $`h_1, \ldots, h_m` supported in the free slab and vanishing on
+{lean}`γ`, whose paths $`s \mapsto \nabla h_i(\gamma s)` span $`L^2` together with the range of the
+linearized operator, and an $`\varepsilon > 0` such that the path $`f + \sum_i c_i h_i` still
+satisfies the slab condition on {lean}`S` whenever every $`|c_i| \le \varepsilon`. -/
 theorem exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top {n : ℕ∞}
     (hf : ContDiff ℝ n f) (hn : 2 ≤ n) {γ : ℝ → WithLp 2 (E × ℝ)}
     (hγ : IsIntegralCurve γ fun _ z ↦ -∇ (continuationPotential C f ∘ WithLp.ofLp) z)
@@ -264,22 +282,26 @@ theorem exists_slab_potentialVariations_range_trajectoryOperator_sup_span_eq_top
 
 /-! ### Local parametric transversality -/
 
-/-- **Local transversality of continuation trajectories under small slab variations.** Let `f` be
-`C^{k+2}` and `γ` a negative gradient trajectory of the continuation potential
-`F = C h(t) + f(x, t)` on the `L²` product `WithLp 2 (E × ℝ)`, from a nondegenerate critical point
-`a` at level `t ≤ t₁` to a nondegenerate critical point `b` at level `t ≥ t₂`, with
-`ind a - ind b ≤ k`. Let `f` satisfy the slab condition `∂ₜ f < C t (1 - t²)` on a set `S`
-containing the free slab `t₁ < t < t₂`. Then there are finitely many compactly supported
-`C^{k+2}` functions `hᵢ`, supported in the free slab and vanishing on `γ`, a neighbourhood `Q` of
-`(0, 0)` in `W^{1,2}(ℝ, E × ℝ) × ℝᵐ` and a nowhere dense set `B` of parameters such that:
+/-- *Local transversality of continuation trajectories under small slab variations.* Let {lean}`f`
+be $`C^{k+2}` and {lean}`γ` a negative gradient trajectory of the continuation potential
+$`F = C h(t) + f(x, t)` on the $`L^2` product {lean}`WithLp 2 (E × ℝ)`, from a nondegenerate
+critical point {lean}`a` at level $`t \le t_1` to a nondegenerate critical point {lean}`b` at level
+$`t \ge t_2`, with $`\operatorname{ind}(a) - \operatorname{ind}(b) \le k`. Let {lean}`f` satisfy the
+slab condition $`\partial_t f < C t (1 - t^2)` on a set {lean}`S` containing the free slab
+$`t_1 < t < t_2`. Then there are finitely many compactly supported $`C^{k+2}` functions $`h_i`,
+supported in the free slab and vanishing on {lean}`γ`, a neighbourhood $`Q` of $`(0, 0)` in
+$`W^{1,2}(\mathbb{R}, E \times \mathbb{R}) \times \mathbb{R}^m` and a nowhere dense set $`B` of
+parameters such that:
 
-* for `(ξ, c) ∈ Q` the perturbed path `f + ∑ cᵢ hᵢ` still satisfies the slab condition on `S`;
-* for `(ξ, c) ∈ Q` with `c ∉ B`, if `γ + ξ` is a negative gradient trajectory of the continuation
-  potential of `f + ∑ cᵢ hᵢ`, then its linearized operator `ξ ↦ ξ' + Hess F_c(γ + ξ) ξ` from
-  `W^{1,2}` to `L²` is onto.
+* for $`(\xi, c) \in Q` the perturbed path $`f + \sum_i c_i h_i` still satisfies the slab condition
+  on {lean}`S`;
+* for $`(\xi, c) \in Q` with $`c \notin B`, if $`\gamma + \xi` is a negative gradient trajectory of
+  the continuation potential of $`f + \sum_i c_i h_i`, then its linearized operator
+  $`\xi \mapsto \xi' + \operatorname{Hess} F_c(\gamma + \xi) \xi` from $`W^{1,2}` to $`L^2` is onto.
 
 The perturbed potential is the continuation potential of the perturbed path, which agrees with
-`f` outside the free slab, so the perturbations stay inside the admissible continuation data. -/
+{lean}`f` outside the free slab, so the perturbations stay inside the admissible continuation data.
+-/
 theorem exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator
     {k : ℕ} (hf : ContDiff ℝ (k + 2) f) {γ : ℝ → WithLp 2 (E × ℝ)}
     (hγ : IsIntegralCurve γ fun _ z ↦ -∇ (continuationPotential C f ∘ WithLp.ofLp) z)
@@ -340,19 +362,21 @@ theorem exists_slab_potentialVariations_isNowhereDense_forall_surjective_traject
   rw [hF] at hint hA
   exact hQB ξ c hξc.1 hc hint A hA
 
-/-- **Local transversality of the continuation trajectories from `f₀` to `f₁`.** Let `f` be a
-`C^{k+2}` path of functions on `E`, independent of the time `t` near `(p, 0)` and `(q, 1)`, where
-`p` is a nondegenerate critical point of `f₀ = f (·, 0)` and `q` one of `f₁ = f (·, 1)` with
-`ind p + 1 - ind q ≤ k`, and let `C > 0` satisfy the slab condition `∂ₜ f < C t (1 - t²)` on the
-open slab `0 < t < 1`. Let `γ` be a negative gradient trajectory of the continuation potential
-`C h(t) + f(x, t)` on the `L²` product `WithLp 2 (E × ℝ)` from `(p, 0)` to `(q, 1)`, and
-`0 ≤ t₁ < t₂ ≤ 1` a free slab. Then the conclusion of
-`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`
-holds with `S` the open slab: finitely many variations of `f` supported in the free slab, small
-enough to keep the slab condition, make the trajectories near `γ` of the perturbed continuation
-potentials transverse, outside a nowhere dense set of parameters. The index of the linearized
-operator along `γ` is `ind p + 1 - ind q`, since the ends `(p, 0)` and `(q, 1)` of the continuation
-potential have Morse indices `ind p + 1` and `ind q`. -/
+/-- *Local transversality of the continuation trajectories from $`f_0` to $`f_1`.* Let {lean}`f` be
+a $`C^{k+2}` path of functions on {lean}`E`, independent of the time $`t` near $`(p, 0)` and
+$`(q, 1)`, where {lean}`p` is a nondegenerate critical point of $`f_0 = f (\cdot, 0)` and {lean}`q`
+one of $`f_1 = f (\cdot, 1)` with $`\operatorname{ind}(p) + 1 - \operatorname{ind}(q) \le k`, and
+let $`C > 0` satisfy the slab condition $`\partial_t f < C t (1 - t^2)` on the open slab
+$`0 < t < 1`. Let {lean}`γ` be a negative gradient trajectory of the continuation potential
+$`C h(t) + f(x, t)` on the $`L^2` product {lean}`WithLp 2 (E × ℝ)` from $`(p, 0)` to $`(q, 1)`, and
+$`0 \le t_1 < t_2 \le 1` a free slab. Then the conclusion of
+{name}`TauCeti.exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator`
+holds with $`S` the open slab: finitely many variations of {lean}`f` supported in the free slab,
+small enough to keep the slab condition, make the trajectories near {lean}`γ` of the perturbed
+continuation potentials transverse, outside a nowhere dense set of parameters. The index of the
+linearized operator along {lean}`γ` is $`\operatorname{ind}(p) + 1 - \operatorname{ind}(q)`, since
+the ends $`(p, 0)` and $`(q, 1)` of the continuation potential have Morse indices
+$`\operatorname{ind}(p) + 1` and $`\operatorname{ind}(q)`. -/
 theorem exists_slab_potentialVariations_isNowhereDense_forall_surjective_trajectoryOperator_of_ends
     (hC : 0 < C) {k : ℕ} (hf : ContDiff ℝ (k + 2) f) {p q : E}
     (hf₀ : ∀ᶠ z in 𝓝 (p, 0), f z = f (z.1, 0)) (hf₁ : ∀ᶠ z in 𝓝 (q, 1), f z = f (z.1, 1))

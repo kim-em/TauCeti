@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Quadratic actions and weak minimizers
 
@@ -24,8 +26,9 @@ Its named projections give the admissibility conditions, action inequality, and 
 
 ## References
 
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -90,8 +93,8 @@ theorem intervalIntegrable_quadraticDensity_of_mapsTo {a b : ℝ} (hab : a ≤ b
     fun _ ht ↦ ⟨ht, huK ht⟩
   exact intervalIntegrable_quadraticDensity hab (hG.comp hpair hdom) (hV.comp hpair hdom) hw
 
-/-- A uniform lower bound `c * ‖v‖²` on the kinetic form and `-B` on the potential
-bound the quadratic action from below in terms of the squared `L²` velocity norm. -/
+/-- A uniform lower bound $`c \cdot \|v\|^2` on the kinetic form and $`-B` on the potential
+bound the quadratic action from below in terms of the squared $`L^2` velocity norm. -/
 theorem mul_norm_sq_sub_le_quadraticAction
     {a b : ℝ} (hab : a ≤ b) {K : Set E}
     {G : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ℝ × E → ℝ} {c B : ℝ}
@@ -122,7 +125,7 @@ theorem mul_norm_sq_sub_le_quadraticAction
     smul_eq_mul, mul_comm (b - a), hnorm] using hle
 
 /-- On an ordered interval the quadratic action is the sum of its kinetic and potential
-integrals when the coefficients are continuous along the path and the velocity is in `L²`. -/
+integrals when the coefficients are continuous along the path and the velocity is in $`L^2`. -/
 theorem quadraticAction_eq_integral_add_integral
     {G : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ℝ × E → ℝ}
     {u w : ℝ → E} {a b : ℝ} (hab : a ≤ b)

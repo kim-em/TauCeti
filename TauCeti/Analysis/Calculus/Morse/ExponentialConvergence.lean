@@ -14,73 +14,82 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.Morse.Lojasiewicz.UniformDecay
 import TauCeti.Analysis.ODE.Gronwall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence of a negative gradient trajectory
 
-A negative gradient trajectory that converges to a critical point `p` near which `f` satisfies
-**Łojasiewicz's gradient inequality** with the optimal exponent `1/2`,
+A negative gradient trajectory that converges to a critical point $`p` near which $`f` satisfies
+*Łojasiewicz's gradient inequality* with the optimal exponent $`1/2`,
 
-`lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2` for `x` near `p`, with `lam > 0`,
+$`\mathit{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2` for $`x` near $`p`, with
+$`\mathit{lam} > 0`,
 
 converges to it at an exponential rate:
 
-`‖γ t - p‖ ≤ C * exp (-μ * t)` for large `t`,
+$`\|\gamma(t) - p\| \le C \exp(-\mu t)` for large $`t`,
 
-and the same holds for the energy `f (γ t) - f p`, and, when `f` is `C³` at `p`, for the Hessian
-operator `Hess f (γ t) - Hess f (p)`. This is the asymptotic input the moduli spaces of Morse and
-Floer theory are built on: it is what puts a trajectory running between two critical points into
-the weighted Sobolev spaces on which the linearized operator `d/ds + A(s)` is Fredholm, and it is
-what makes the ends of a trajectory converge fast enough for the broken-trajectory compactness and
-gluing arguments that assemble the Morse and Floer complexes.
+and the same holds for the energy $`f(\gamma(t)) - f(p)`, and, when $`f` is $`C^3` at $`p`, for the
+Hessian operator $`\operatorname{Hess} f(\gamma(t)) - \operatorname{Hess} f(p)`. This is the
+asymptotic input the moduli spaces of Morse and Floer theory are built on: it is what puts a
+trajectory running between two critical points into the weighted Sobolev spaces on which the
+linearized operator $`\frac{d}{ds} + A(s)` is Fredholm, and it is what makes the ends of a
+trajectory converge fast enough for the broken-trajectory compactness and gluing arguments that
+assemble the Morse and Floer complexes.
 
 ## The inequality
 
-The inequality holds near every nondegenerate critical point: this is the **Morse form of
-Łojasiewicz's gradient inequality**
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`). Both halves of
-it come from the linearization `TauCeti.hessianOperator` of the gradient. Since the Hessian
-operator is invertible, the gradient is bounded below by a multiple of the distance to `p`
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`); since it vanishes at
-`p` and is bounded above by a multiple of that distance, the mean value inequality bounds the
-energy by the *square* of the distance (`ContDiffAt.exists_abs_sub_le_mul_norm_sub_sq`, which needs
-no nondegeneracy). It also holds near every point of a Morse–Bott critical manifold, where the
-critical points are not isolated; in product coordinates this is
-`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`. The theorems below take the inequality as
-a hypothesis, so that they apply to both.
+The inequality holds near every nondegenerate critical point: this is the *Morse form of
+Łojasiewicz's gradient inequality*
+({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`). Both halves
+of it come from the linearization {name}`TauCeti.hessianOperator` of the gradient. Since the Hessian
+operator is invertible, the gradient is bounded below by a multiple of the distance to $`p`
+({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`); since it
+vanishes at $`p` and is bounded above by a multiple of that distance, the mean value inequality
+bounds the energy by the _square_ of the distance
+({name}`ContDiffAt.exists_abs_sub_le_mul_norm_sub_sq`, which needs no nondegeneracy). It also holds
+near every point of a Morse–Bott critical manifold, where the critical points are not isolated; in
+product coordinates this is
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Bott")}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`.
+The theorems below take the inequality as a hypothesis, so that they apply to both.
 
 ## The argument
 
-Along the trajectory the energy `g t = f (γ t) - f p` is nonnegative — `f ∘ γ` is antitone and
-tends to `f p` — and satisfies `g' = -‖∇ f (γ t)‖ ^ 2 ≤ -lam * g`, so `g` decays like
-`exp (-lam * t)`.
+Along the trajectory the energy $`g(t) = f(\gamma(t)) - f(p)` is nonnegative — $`f \circ \gamma` is
+antitone and tends to $`f(p)` — and satisfies
+$`g' = -\|\nabla f(\gamma(t))\|^2 \le -\mathit{lam} \cdot g`, so $`g` decays like
+$`\exp(-\mathit{lam} \cdot t)`.
 
-That decay does not by itself bound `‖γ t - p‖`: an indefinite quadratic approximation has null
-directions, so the energy difference does not uniformly control the squared distance to `p`. The
-distance is instead recovered from the *length* of the trajectory, which by the Łojasiewicz length
-bound is at most a multiple of `sqrt (g t)`, and so decays like `exp (-lam * t / 2)`. This is the
-explicit estimate `IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`; the
-convergence theorem below is the case `K = {p}` of its uniform form
-`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`.
+That decay does not by itself bound $`\|\gamma t - p\|`: an indefinite quadratic approximation has
+null directions, so the energy difference does not uniformly control the squared distance to $`p`.
+The distance is instead recovered from the _length_ of the trajectory, which by the Łojasiewicz
+length bound is at most a multiple of $`\operatorname{sqrt}(g(t))`, and so decays like
+$`\exp(-\mathit{lam} \cdot t / 2)`. This is the explicit estimate
+{name}`IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`; the convergence theorem
+below is the case $`K = \{p\}` of its uniform form
+{name}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`.
 
 ## Main results
 
-* `IsIntegralCurveOn.exists_sub_le_mul_exp_atTop`: the energy along a trajectory
+* {forward}`IsIntegralCurveOn.exists_sub_le_mul_exp_atTop`: the energy along a trajectory
   converging to a critical point with a Łojasiewicz inequality decays exponentially.
-* `IsIntegralCurveOn.exists_norm_sub_le_mul_exp_atTop`: **the trajectory itself
-  converges exponentially fast**.
-* `IsIntegralCurveOn.exists_norm_gradient_le_mul_exp_atTop` and
-  `IsIntegralCurveOn.exists_norm_deriv_le_mul_exp_atTop`: the gradient and velocity decay
+* {forward}`IsIntegralCurveOn.exists_norm_sub_le_mul_exp_atTop`: *the trajectory itself
+  converges exponentially fast*.
+* {forward}`IsIntegralCurveOn.exists_norm_gradient_le_mul_exp_atTop` and
+  {forward}`IsIntegralCurveOn.exists_norm_deriv_le_mul_exp_atTop`: the gradient and velocity decay
   exponentially.
-* `IsIntegralCurveOn.exists_norm_hessianOperator_sub_le_mul_exp_atTop`: for `f` of class `C³` at
-  the limit, the Hessian operator along the trajectory converges exponentially to its limit.
-* The corresponding `atBot` theorems give backward-time energy, position, gradient, velocity and
-  Hessian decay by reversing time and negating the function.
+* {forward}`IsIntegralCurveOn.exists_norm_hessianOperator_sub_le_mul_exp_atTop`: for $`f` of class
+  $`C^3` at the limit, the Hessian operator along the trajectory converges exponentially to its
+  limit.
+* The corresponding {name (full := Filter.atBot)}`atBot` theorems give backward-time energy,
+  position, gradient, velocity and Hessian decay by reversing time and negating the function.
 
 ## References
 
-* M. Audin, M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014, Chapter 2.
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2, where the exponential convergence of
+* M. Audin, M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 2.
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2, where the exponential convergence of
   trajectories is what places them in the weighted Sobolev spaces of the Fredholm theory.
 -/
 
@@ -98,17 +107,17 @@ namespace IsIntegralCurveOn
 
 variable {T lam : ℝ}
 
-/-- Along a negative gradient trajectory the energy `f (γ t) - f p` has derivative
-`-‖∇ f (γ t)‖ ^ 2`. -/
+/-- Along a negative gradient trajectory the energy {lean}`f (γ t) - f p` has derivative
+{lean}`-‖∇ f (γ t)‖ ^ 2`. -/
 private theorem hasDerivAt_energy {t : ℝ} (hderiv : HasDerivAt γ (-∇ f (γ t)) t)
     (hdiff : DifferentiableAt ℝ f (γ t)) :
     HasDerivAt (fun s ↦ f (γ s) - f p) (-‖∇ f (γ t)‖ ^ 2) t := by
   refine ((hdiff.hasFDerivAt.comp_hasDerivAt t hderiv).congr_deriv ?_).sub_const _
   rw [TauCeti.fderiv_apply_neg_gradient]
 
-/-- The data extracted from the hypotheses of the energy-decay theorem: a time `T` after which the
-trajectory is confined to a neighbourhood of `p` on which Łojasiewicz's inequality holds and `f`
-is differentiable. -/
+/-- The data extracted from the hypotheses of the energy-decay theorem: a time $`T` after which the
+trajectory is confined to a neighbourhood of {lean}`p` on which Łojasiewicz's inequality holds and
+{lean}`f` is differentiable. -/
 private theorem exists_time_of_tendsto
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a))
     (hdiff : ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x)
@@ -130,8 +139,8 @@ private theorem exists_time_of_tendsto
     (hγ t (hT t ht).2.le).hasDerivAt (Ici_mem_nhds (hT t ht).2)
   exact ⟨lam, hlam, T, hderiv, fun t ht ↦ (hT t ht).1.2, fun t ht ↦ (hT t ht).1.1⟩
 
-/-- **The energy along a trajectory converging to a critical point with a Łojasiewicz inequality
-decays exponentially.** -/
+/-- *The energy along a trajectory converging to a critical point with a Łojasiewicz inequality
+decays exponentially.* -/
 theorem exists_sub_le_mul_exp_atTop (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a))
     (hdiff : ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -141,10 +150,10 @@ theorem exists_sub_le_mul_exp_atTop (hγ : IsIntegralCurveOn γ (fun _ x ↦ -�
   exact ⟨lam, hlam, exists_le_mul_exp_atTop_of_hasDerivAt_le_neg_mul (lam := lam)
     (fun s hs ↦ hasDerivAt_energy (hderiv s hs) (hdiff s hs)) fun s hs ↦ by linarith [hloj s hs]⟩
 
-/-- **A negative gradient trajectory converging to a critical point with a Łojasiewicz inequality
-converges to it exponentially fast.** This is the case `K = {p}` of
-`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`; the rate is half a Łojasiewicz constant
-valid near `p`. -/
+/-- *A negative gradient trajectory converging to a critical point with a Łojasiewicz inequality
+converges to it exponentially fast.* This is the case $`K = \{p\}` of
+{name}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`; the rate is half a Łojasiewicz
+constant valid near {lean}`p`. -/
 theorem exists_norm_sub_le_mul_exp_atTop (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a))
     (hdiff : ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -154,8 +163,8 @@ theorem exists_norm_sub_le_mul_exp_atTop (hγ : IsIntegralCurveOn γ (fun _ x �
     (b := f p) (fun _ hq ↦ by rw [hq]) (by rwa [nhdsSet_singleton]) fun _ hq ↦ by rwa [hq]
   exact ⟨μ, hμ, h hγ rfl hconv⟩
 
-/-- **The gradient along a trajectory converging to a critical point with a Łojasiewicz
-inequality decays exponentially.** -/
+/-- *The gradient along a trajectory converging to a critical point with a Łojasiewicz
+inequality decays exponentially.* -/
 theorem exists_norm_gradient_le_mul_exp_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a)) (hf : ContDiffAt ℝ 2 f p)
     (hcrit : ∇ f p = 0) (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -170,8 +179,8 @@ theorem exists_norm_gradient_le_mul_exp_atTop
     _ ≤ D * (C * Real.exp (-(μ * t))) := mul_le_mul_of_nonneg_left ht hD.le
     _ = D * C * Real.exp (-(μ * t)) := by ring
 
-/-- **The velocity of a trajectory converging to a critical point with a Łojasiewicz inequality
-decays exponentially.** -/
+/-- *The velocity of a trajectory converging to a critical point with a Łojasiewicz inequality
+decays exponentially.* -/
 theorem exists_norm_deriv_le_mul_exp_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a)) (hf : ContDiffAt ℝ 2 f p)
     (hcrit : ∇ f p = 0) (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -185,8 +194,8 @@ theorem exists_norm_deriv_le_mul_exp_atTop
   rw [hderiv.deriv, norm_neg]
   exact ht
 
-/-- **The energy along a backward trajectory converging to a critical point with a Łojasiewicz
-inequality decays exponentially.** -/
+/-- *The energy along a backward trajectory converging to a critical point with a Łojasiewicz
+inequality decays exponentially.* -/
 theorem exists_sub_le_mul_exp_atBot (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a))
     (hdiff : ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -201,10 +210,10 @@ theorem exists_sub_le_mul_exp_atBot (hγ : IsIntegralCurveOn γ (fun _ x ↦ -�
   filter_upwards [tendsto_neg_atBot_atTop.eventually hbound] with t ht
   simpa [sub_eq_add_neg, add_comm] using ht
 
-/-- **The backward-time form.** A negative gradient trajectory converging as `t → -∞` to a
+/-- *The backward-time form.* A negative gradient trajectory converging as $`t \to -\infty` to a
 critical point with a Łojasiewicz inequality converges to it exponentially fast. Reversing time
-turns the trajectory into a negative gradient trajectory of `-f`, which satisfies the same
-inequality at `p`. -/
+turns the trajectory into a negative gradient trajectory of $`-f`, which satisfies the same
+inequality at {lean}`p`. -/
 theorem exists_norm_sub_le_mul_exp_atBot (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a))
     (hdiff : ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -219,8 +228,8 @@ theorem exists_norm_sub_le_mul_exp_atBot (hγ : IsIntegralCurveOn γ (fun _ x �
   filter_upwards [tendsto_neg_atBot_atTop.eventually hbound] with t ht
   simpa using ht
 
-/-- **The gradient along a backward trajectory converging to a critical point with a Łojasiewicz
-inequality decays exponentially.** -/
+/-- *The gradient along a backward trajectory converging to a critical point with a Łojasiewicz
+inequality decays exponentially.* -/
 theorem exists_norm_gradient_le_mul_exp_atBot
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a)) (hf : ContDiffAt ℝ 2 f p)
     (hcrit : ∇ f p = 0) (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -235,8 +244,8 @@ theorem exists_norm_gradient_le_mul_exp_atBot
     _ ≤ D * (C * Real.exp (μ * t)) := mul_le_mul_of_nonneg_left ht hD.le
     _ = D * C * Real.exp (μ * t) := by ring
 
-/-- **The velocity of a backward trajectory converging to a critical point with a Łojasiewicz
-inequality decays exponentially.** -/
+/-- *The velocity of a backward trajectory converging to a critical point with a Łojasiewicz
+inequality decays exponentially.* -/
 theorem exists_norm_deriv_le_mul_exp_atBot
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a)) (hf : ContDiffAt ℝ 2 f p)
     (hcrit : ∇ f p = 0) (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -250,9 +259,10 @@ theorem exists_norm_deriv_le_mul_exp_atBot
   rw [hderiv.deriv, norm_neg]
   exact ht
 
-/-- **The Hessian along a trajectory converging to a critical point with a Łojasiewicz inequality
-converges exponentially.** For `f` of class `C³` at `p`, the Hessian operator is Lipschitz near
-`p`, so the exponential convergence of `γ t` to `p` carries over to `Hess f(γ t) → Hess f(p)`. -/
+/-- *The Hessian along a trajectory converging to a critical point with a Łojasiewicz inequality
+converges exponentially.* For {lean}`f` of class $`C^3` at {lean}`p`, the Hessian operator is
+Lipschitz near {lean}`p`, so the exponential convergence of $`\gamma t` to {lean}`p` carries over to
+$`\operatorname{Hess} f(\gamma(t)) \to \operatorname{Hess} f(p)`. -/
 theorem exists_norm_hessianOperator_sub_le_mul_exp_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a)) (hf : ContDiffAt ℝ 3 f p)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -265,8 +275,8 @@ theorem exists_norm_hessianOperator_sub_le_mul_exp_atTop
   refine ⟨μ, hμ, K * C, by positivity, ?_⟩
   simpa only [mul_assoc] using hbound
 
-/-- **The Hessian along a backward trajectory converging to a critical point with a Łojasiewicz
-inequality converges exponentially.** -/
+/-- *The Hessian along a backward trajectory converging to a critical point with a Łojasiewicz
+inequality converges exponentially.* -/
 theorem exists_norm_hessianOperator_sub_le_mul_exp_atBot
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a)) (hf : ContDiffAt ℝ 3 f p)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)

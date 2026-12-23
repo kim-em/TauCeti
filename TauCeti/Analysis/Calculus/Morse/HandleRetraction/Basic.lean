@@ -9,58 +9,68 @@ public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 public import Mathlib.Analysis.Convex.Star
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's retraction of a handle onto a lower sublevel with a cell attached
 
-Near a nondegenerate critical point of index `λ` with critical value `c`, a Morse function has the
-form `f = c - ‖u‖² + ‖v‖²`, where `u ∈ Eᵤ` runs over the `λ` negative directions and `v ∈ Eₛ`
-over the positive ones; these are the unstable and stable directions of the negative gradient
-flow. Passing the critical level attaches the `λ`-cell `e = {‖u‖² ≤ ε, v = 0}` to the
-lower sublevel `{f ≤ c - ε}`. In the quadratic model, the union of the lower sublevel and the cell
-is `TauCeti.quadraticSublevelUnionCell ε`, consisting of the points `(u, v)` with
-`-‖u‖² + ‖v‖² ≤ -ε` or with `‖u‖² ≤ ε` and `v = 0`. Equivalently, it is the set of points with
-`‖v‖ ≤ √(‖u‖² - ε)` (`TauCeti.mem_quadraticSublevelUnionCell_iff_norm_le`), using that the real
-square root of a negative number is `0`.
+Near a nondegenerate critical point of index $`\lambda` with critical value $`c`, a Morse function
+has the form $`f = c - \|u\|^2 + \|v\|^2`, where $`u \in E_u` runs over the $`\lambda` negative
+directions and $`v \in E_s` over the positive ones; these are the unstable and stable directions of
+the negative gradient flow. Passing the critical level attaches the $`\lambda`-cell
+$`e = \{\|u\|^2 \le \varepsilon,\ v = 0\}` to the lower sublevel $`\{f \le c - \varepsilon\}`. In
+the quadratic model, the union of the lower sublevel and the cell is
+$`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`, consisting of the points $`(u, v)` with
+$`-\|u\|^2 + \|v\|^2 \le -\varepsilon` or with $`\|u\|^2 \le \varepsilon` and $`v = 0`.
+Equivalently, it is the set of points with $`\|v\| \le \sqrt{\|u\|^2 - \varepsilon}`
+({forward}`TauCeti.mem_quadraticSublevelUnionCell_iff_norm_le`), using that the real square root of
+a negative number is $`0`.
 
-This file constructs Milnor's deformation `r_t` of the quadratic model onto that set. The end map
-`TauCeti.quadraticHandleRetraction ε` keeps `u` and retracts `v` radially onto the closed ball of
-radius `√(‖u‖² - ε)`; its fixed points are exactly the points of
-`TauCeti.quadraticSublevelUnionCell ε`. The homotopy `TauCeti.quadraticHandleDeformation ε` moves
-`v` along the segment from this retraction back to `v`, and fixes
-`TauCeti.quadraticSublevelUnionCell ε` throughout. In Milnor's three cases: points
-with `‖u‖² ≤ ε` move along `(u, t v)` and end on the cell, points with
-`ε ≤ ‖u‖² ≤ ‖v‖² + ε` end on the level `-‖u‖² + ‖v‖² = -ε`, and points of the lower sublevel stay
-fixed.
+This file constructs Milnor's deformation $`r_t` of the quadratic model onto that set. The end map
+$`\operatorname{quadraticHandleRetraction}(\varepsilon)` keeps $`u` and retracts $`v` radially onto
+the closed ball of radius $`\sqrt{\|u\|^2 - \varepsilon}`; its fixed points are exactly the points
+of $`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`. The homotopy
+$`\operatorname{quadraticHandleDeformation}(\varepsilon)` moves $`v` along the segment from this
+retraction back to $`v`, and fixes $`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`
+throughout. In Milnor's three cases: points with $`\|u\|^2 \le \varepsilon` move along $`(u, t v)`
+and end on the cell, points with $`\varepsilon \le \|u\|^2 \le \|v\|^2 + \varepsilon` end on the
+level $`-\|u\|^2 + \|v\|^2 = -\varepsilon`, and points of the lower sublevel stay fixed.
 
-At every time the deformation multiplies `v` by a scalar in `[0, 1]`, namely
-`(1 - t) min 1 (√(‖u‖² - ε) / ‖v‖) + t` (`TauCeti.quadraticHandleDeformation_apply_eq_smul`,
-`TauCeti.exists_quadraticHandleDeformation_apply_eq_smul`). This scalar depends only on `‖u‖`
-and `‖v‖`, which is what lets the deformation run fibrewise in a sum of normed vector bundles.
-Hence it preserves every set whose
-fibres `{v | (u, v) ∈ X}` are star-shaped about the origin, and
-`X ∩ quadraticSublevelUnionCell ε` is a strong deformation retract of each such `X`
-(`TauCeti.exists_inter_quadraticSublevelUnionCell_deformation`). Such sets include every sublevel
-of a function which, for fixed `u`, does not decrease when `v` is scaled up; Milnor applies the
-deformation to the sublevel `{F ≤ c - ε}` of a function `F = f - μ(‖u‖² + 2‖v‖²)` modified near the
-critical point; that sublevel is `{f ≤ c - ε}` together with a handle around the cell.
+At every time the deformation multiplies $`v` by a scalar in $`[0, 1]`, namely
+$`(1 - t) \min(1, \sqrt{\|u\|^2 - \varepsilon} / \|v\|) + t`
+({forward}`TauCeti.quadraticHandleDeformation_apply_eq_smul`,
+{forward}`TauCeti.exists_quadraticHandleDeformation_apply_eq_smul`). This scalar depends only on
+$`\|u\|` and $`\|v\|`, which is what lets the deformation run fibrewise in a sum of normed vector
+bundles. Hence it preserves every set whose fibres $`\{v \mid (u, v) \in X\}` are star-shaped about
+the origin, and $`X \cap \operatorname{quadraticSublevelUnionCell}(\varepsilon)` is a strong
+deformation retract of each such $`X`
+({forward}`TauCeti.exists_inter_quadraticSublevelUnionCell_deformation`). Such sets include every
+sublevel of a function which, for fixed $`u`, does not decrease when $`v` is scaled up; Milnor
+applies the deformation to the sublevel $`\{F \le c - \varepsilon\}` of a function
+$`F = f - \mu(\|u\|^2 + 2\|v\|^2)` modified near the critical point; that sublevel is
+$`\{f \le c - \varepsilon\}` together with a handle around the cell.
 
 ## Main declarations
 
-* `TauCeti.quadraticSublevelUnionCell`: the lower quadratic sublevel together with the cell.
-* `TauCeti.quadraticHandleRetraction`: the retraction onto
-  `TauCeti.quadraticSublevelUnionCell ε`, with `TauCeti.quadraticHandleRetraction_mem` and
-  `TauCeti.quadraticHandleRetraction_eq_self_iff`.
-* `TauCeti.quadraticHandleDeformation`: the deformation from the retraction to the identity,
-  relative to `TauCeti.quadraticSublevelUnionCell ε`.
-* `TauCeti.quadraticHandleDeformation_mem_of_starConvex`: the deformation preserves sets with
-  star-shaped fibres.
-* `TauCeti.exists_inter_quadraticSublevelUnionCell_deformation`: the strong deformation retraction
-  of such a set onto its intersection with `TauCeti.quadraticSublevelUnionCell ε`.
+* {forward}`TauCeti.quadraticSublevelUnionCell`: the lower quadratic sublevel together with the
+  cell.
+* {forward}`TauCeti.quadraticHandleRetraction`: the retraction onto
+  $`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`, with
+  {forward}`TauCeti.quadraticHandleRetraction_mem` and
+  {forward}`TauCeti.quadraticHandleRetraction_eq_self_iff`.
+* {forward}`TauCeti.quadraticHandleDeformation`: the deformation from the retraction to the
+  identity, relative to $`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`.
+* {forward}`TauCeti.quadraticHandleDeformation_mem_of_starConvex`: the deformation preserves sets
+  with star-shaped fibres.
+* {forward}`TauCeti.exists_inter_quadraticSublevelUnionCell_deformation`: the strong deformation
+  retraction of such a set onto its intersection with
+  $`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2.
 -/
 
@@ -77,9 +87,10 @@ variable {Eᵤ Eₛ : Type*} [NormedAddCommGroup Eᵤ] [NormedAddCommGroup Eₛ]
 
 /-! ### The lower sublevel with the cell attached -/
 
-/-- The lower sublevel `{-‖u‖² + ‖v‖² ≤ -ε}` of the quadratic model `-‖u‖² + ‖v‖²` of a Morse
-function at a critical point, together with the cell `{‖u‖² ≤ ε, v = 0}` of radius `√ε` in the
-negative directions `u`. -/
+/-- The lower sublevel $`\{-\|u\|^2 + \|v\|^2 \le -\varepsilon\}` of the quadratic model
+$`-\|u\|^2 + \|v\|^2` of a Morse function at a critical point, together with the cell
+$`\{\|u\|^2 \le \varepsilon,\ v = 0\}` of radius $`\sqrt{\varepsilon}` in the negative directions
+$`u`. -/
 def quadraticSublevelUnionCell (ε : ℝ) : Set (Eᵤ × Eₛ) :=
   {z | -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ≤ -ε} ∪ {z | ‖z.1‖ ^ 2 ≤ ε ∧ z.2 = 0}
 
@@ -90,7 +101,7 @@ theorem mem_quadraticSublevelUnionCell :
   Iff.rfl
 
 /-- A point lies in the lower quadratic sublevel with the cell attached exactly when its positive
-component has norm at most `√(‖u‖² - ε)`. -/
+component has norm at most $`\sqrt{\|u\|^2 - \varepsilon}`. -/
 theorem mem_quadraticSublevelUnionCell_iff_norm_le :
     z ∈ quadraticSublevelUnionCell ε ↔ ‖z.2‖ ≤ √(‖z.1‖ ^ 2 - ε) := by
   rw [mem_quadraticSublevelUnionCell]
@@ -113,8 +124,9 @@ theorem mem_quadraticSublevelUnionCell_iff_norm_le :
 
 variable [NormedSpace ℝ Eₛ]
 
-/-- **Milnor's retraction** of the quadratic model onto `TauCeti.quadraticSublevelUnionCell ε`:
-it keeps `u` and retracts `v` radially onto the closed ball of radius `√(‖u‖² - ε)`. -/
+/-- *Milnor's retraction* of the quadratic model onto
+$`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`: it keeps $`u` and retracts $`v` radially
+onto the closed ball of radius $`\sqrt{\|u\|^2 - \varepsilon}`. -/
 def quadraticHandleRetraction (ε : ℝ) : C(Eᵤ × Eₛ, Eᵤ × Eₛ) where
   toFun z := (z.1, radialRetraction √(‖z.1‖ ^ 2 - ε) z.2)
   continuous_toFun := continuous_fst.prodMk
@@ -143,11 +155,12 @@ theorem quadraticHandleRetraction_eq_self_iff :
 
 /-! ### The deformation -/
 
-/-- **Milnor's deformation** of the quadratic model onto `TauCeti.quadraticSublevelUnionCell ε`:
-at time `t` it keeps `u` and replaces `v` by `(1 - t) r(v) + t v`, where `r(v)` is the radial
-retraction of `v` onto the closed ball of radius `√(‖u‖² - ε)`. It is a homotopy from
-`TauCeti.quadraticHandleRetraction ε` to the identity which fixes
-`TauCeti.quadraticSublevelUnionCell ε`. -/
+/-- *Milnor's deformation* of the quadratic model onto
+$`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`: at time $`t` it keeps $`u` and replaces
+$`v` by $`(1 - t) r(v) + t v`, where $`r(v)` is the radial retraction of $`v` onto the closed ball
+of radius $`\sqrt{\|u\|^2 - \varepsilon}`. It is a homotopy from
+$`\operatorname{quadraticHandleRetraction}(\varepsilon)` to the identity which fixes
+$`\operatorname{quadraticSublevelUnionCell}(\varepsilon)`. -/
 def quadraticHandleDeformation (ε : ℝ) :
     (quadraticHandleRetraction ε).HomotopyRel (ContinuousMap.id (Eᵤ × Eₛ))
       (quadraticSublevelUnionCell ε) where
@@ -172,15 +185,16 @@ theorem quadraticHandleDeformation_apply (ε : ℝ) (t : I) (z : Eᵤ × Eₛ) :
       (z.1, (1 - (t : ℝ)) • radialRetraction √(‖z.1‖ ^ 2 - ε) z.2 + (t : ℝ) • z.2) :=
   (rfl)
 
-/-- At time `t` the deformation multiplies `v` by `(1 - t) min 1 (√(‖u‖² - ε) / ‖v‖) + t`. -/
+/-- At time {lean}`t` the deformation multiplies $`v` by
+$`(1 - t) \min(1, \sqrt{\|u\|^2 - \varepsilon} / \|v\|) + t`. -/
 theorem quadraticHandleDeformation_apply_eq_smul (ε : ℝ) (t : I) (z : Eᵤ × Eₛ) :
     quadraticHandleDeformation ε (t, z) =
       (z.1, ((1 - (t : ℝ)) * min 1 (√(‖z.1‖ ^ 2 - ε) / ‖z.2‖) + t) • z.2) := by
   rw [quadraticHandleDeformation_apply, radialRetraction_def, smul_smul, ← add_smul]
 
 omit [NormedSpace ℝ Eₛ] in
-/-- The scalar `(1 - t) min 1 (√(‖u‖² - ε) / ‖v‖) + t` by which the deformation multiplies `v` lies
-in `[0, 1]`. -/
+/-- The scalar $`(1 - t) \min(1, \sqrt{\|u\|^2 - \varepsilon} / \|v\|) + t` by which the deformation
+multiplies $`v` lies in $`[0, 1]`. -/
 theorem mem_Icc_quadraticHandleDeformation_scalar (ε : ℝ) (t : I) (z : Eᵤ × Eₛ) :
     (1 - (t : ℝ)) * min 1 (√(‖z.1‖ ^ 2 - ε) / ‖z.2‖) + t ∈ Icc (0 : ℝ) 1 := by
   set a := min 1 (√(‖z.1‖ ^ 2 - ε) / ‖z.2‖)
@@ -190,21 +204,21 @@ theorem mem_Icc_quadraticHandleDeformation_scalar (ε : ℝ) (t : I) (z : Eᵤ �
   have ht₁ : (t : ℝ) ≤ 1 := le_one t
   exact ⟨by nlinarith, by nlinarith⟩
 
-/-- At every time, the deformation keeps `u` and multiplies `v` by a scalar in `[0, 1]`. -/
+/-- At every time, the deformation keeps $`u` and multiplies $`v` by a scalar in $`[0, 1]`. -/
 theorem exists_quadraticHandleDeformation_apply_eq_smul (ε : ℝ) (t : I) (z : Eᵤ × Eₛ) :
     ∃ s ∈ Icc (0 : ℝ) 1, quadraticHandleDeformation ε (t, z) = (z.1, s • z.2) :=
   ⟨_, mem_Icc_quadraticHandleDeformation_scalar ε t z,
     quadraticHandleDeformation_apply_eq_smul ε t z⟩
 
-/-- The deformation never increases the norm of the positive component `v`. -/
+/-- The deformation never increases the norm of the positive component $`v`. -/
 theorem norm_snd_quadraticHandleDeformation_apply_le (ε : ℝ) (t : I) (z : Eᵤ × Eₛ) :
     ‖(quadraticHandleDeformation ε (t, z)).2‖ ≤ ‖z.2‖ := by
   obtain ⟨s, hs, h⟩ := exists_quadraticHandleDeformation_apply_eq_smul ε t z
   rw [h, norm_smul, Real.norm_of_nonneg hs.1]
   exact mul_le_of_le_one_left (norm_nonneg _) hs.2
 
-/-- The deformation preserves every set whose fibres `{v | (u, v) ∈ X}` are star-shaped about the
-origin. -/
+/-- The deformation preserves every set whose fibres $`\{v \mid (u, v) \in X\}` are star-shaped
+about the origin. -/
 theorem quadraticHandleDeformation_mem_of_starConvex {X : Set (Eᵤ × Eₛ)}
     (hX : ∀ u, StarConvex ℝ 0 {v | (u, v) ∈ X}) (ε : ℝ) (t : I) (hz : z ∈ X) :
     quadraticHandleDeformation ε (t, z) ∈ X := by
@@ -212,11 +226,12 @@ theorem quadraticHandleDeformation_mem_of_starConvex {X : Set (Eᵤ × Eₛ)}
   rw [h]
   exact starConvex_zero_iff.1 (hX z.1) (by simpa using hz) hs.1 hs.2
 
-/-- **Milnor's handle retraction.** If every fibre `{v | (u, v) ∈ X}` of `X` is star-shaped about
-the origin, then `X ∩ quadraticSublevelUnionCell ε` is a strong deformation retract of `X`: there
-is a retraction of `X` onto it, and a homotopy in `X` from this retraction to the identity which
-fixes `X ∩ quadraticSublevelUnionCell ε`. Both are restrictions of
-`TauCeti.quadraticHandleRetraction ε` and `TauCeti.quadraticHandleDeformation ε`. -/
+/-- *Milnor's handle retraction.* If every fibre $`\{v \mid (u, v) \in X\}` of {lean}`X` is
+star-shaped about the origin, then {lean}`X ∩ quadraticSublevelUnionCell ε` is a strong deformation
+retract of {lean}`X`: there is a retraction of {lean}`X` onto it, and a homotopy in {lean}`X` from
+this retraction to the identity which fixes {lean}`X ∩ quadraticSublevelUnionCell ε`. Both are
+restrictions of $`\operatorname{quadraticHandleRetraction}(\varepsilon)` and
+$`\operatorname{quadraticHandleDeformation}(\varepsilon)`. -/
 theorem exists_inter_quadraticSublevelUnionCell_deformation {X : Set (Eᵤ × Eₛ)}
     (hX : ∀ u, StarConvex ℝ 0 {v | (u, v) ∈ X}) (ε : ℝ) :
     ∃ r : C(X, ↥(X ∩ quadraticSublevelUnionCell ε)),

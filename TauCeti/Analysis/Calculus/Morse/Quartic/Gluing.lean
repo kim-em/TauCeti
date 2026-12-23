@@ -12,128 +12,142 @@ import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Order.Interval.Set.Pi
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing parameters of the trajectory spaces of the Euclidean quartic
 
-Let `p` and `q` be critical points of the Euclidean quartic `∑ i, (yᵢ² - 1)² / 4`, with `q`
-obtained from `p` by replacing some zero coordinates by `±1`. The time-shift chart
-`TauCeti.quarticTrajectoryPoint p q τ` parametrizes the points of the cube `[-1, 1]^ι` on
-trajectories from `p` to `q`: its moving coordinates `i` are `qᵢ q(τᵢ)` for the unit-rate trajectory
-`q(s) = 1 / √(1 + e^{-2s})` (`TauCeti.intervalBaseOrbit 1`), and the flow adds the same time to all
-time shifts (`TauCeti.Analysis.Calculus.Morse.Quartic.Trajectory`). This file shows that the
+Let $`p` and $`q` be critical points of the Euclidean quartic $`\sum_i (y_i^2 - 1)^2 / 4`, with $`q`
+obtained from $`p` by replacing some zero coordinates by $`\pm1`. The time-shift chart
+{forward_lean}`TauCeti.quarticTrajectoryPoint p q τ` parametrizes the points of the cube
+$`[-1, 1]^{\iota}` on trajectories from $`p` to $`q`: its moving coordinates $`i` are
+$`q_i q(\tau_i)` for the unit-rate trajectory $`q(s) = 1 / \sqrt{1 + e^{-2s}}`
+({lean}`TauCeti.intervalBaseOrbit 1`), and the flow adds the same time to all time shifts
+({module}`TauCeti.Analysis.Calculus.Morse.Quartic.Trajectory`). This file shows that the
 trajectories converge to broken trajectories smoothly in gluing parameters.
 
-### Slice evaluation
+## Slice evaluation
 
-A broken trajectory appears when the time separations `τᵢ - τⱼ` of moving coordinates become
-infinite. In the gluing parameter `ρ = e^{-T}` of a time separation `T`, the unit-rate trajectory
-is smooth up to `ρ = 0` at both of its ends:
+A broken trajectory appears when the time separations $`\tau_i - \tau_j` of moving coordinates
+become infinite. In the gluing parameter $`\rho = e^{-T}` of a time separation $`T`, the unit-rate
+trajectory is smooth up to $`\rho = 0` at both of its ends:
 
-* near the maximum `0`, `q(a + log ρ) = ρ / √(ρ² + e^{-2a})`
-  (`TauCeti.intervalBaseSourceGluing`), which leaves `0` to first order in `ρ`, matching the
-  rate `1` of the flow at `0`;
-* near the minimum `1`, `q(a - log ρ) = 1 / √(1 + e^{-2a} ρ²)`
-  (`TauCeti.intervalBaseTargetGluing`), an even function of `ρ` reaching `1` to exactly second
-  order, matching the rate `2` of the flow at `±1`.
+* near the maximum $`0`, $`q(a + \log \rho) = \rho / \sqrt{\rho^2 + e^{-2a}}`
+  ({name}`TauCeti.intervalBaseSourceGluing`), which leaves $`0` to first order in $`\rho`, matching
+  the rate $`1` of the flow at $`0`;
+* near the minimum $`1`, $`q(a - \log \rho) = 1 / \sqrt{1 + e^{-2a} \rho^2}`
+  ({name}`TauCeti.intervalBaseTargetGluing`), an even function of $`\rho` reaching $`1` to exactly
+  second order, matching the rate $`2` of the flow at $`\pm1`.
 
-Evaluate the trajectories on the slice `{|yⱼ| = c}` of a moving coordinate `j`, at a level
-`0 < c < 1`. A set `A` of coordinates selects the target profile for its moving coordinates
-`i ≠ j` and the source profile for the others. The slice point of the trajectory with time shifts
-`τ` is `TauCeti.quarticSliceGluing p q j c A ρ`, at the gluing parameters `ρᵢ = e^{-(τᵢ - τⱼ)}`
-for `i ∈ A` and `ρᵢ = e^{τᵢ - τⱼ}` otherwise
-(`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing`). For a moving `i ≠ j`,
-a parameter `0 < ρᵢ < 1` places `i` ahead of `j` if `i ∈ A` and behind `j` otherwise, `ρᵢ = 1` is a
-tie, and `ρᵢ > 1` reverses the order. Positive parameters are exactly the trajectory points
-(`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint`), and they are recovered from the slice
-point (`TauCeti.quarticSliceGluing_eq_quarticSliceGluing_iff`). The evaluation extends smoothly to
-all real parameters (`TauCeti.contDiff_quarticSliceGluing`); only its nonnegative parameters
-describe trajectories.
+Evaluate the trajectories on the slice $`\{|y_j| = c\}` of a moving coordinate $`j`, at a level
+$`0 < c < 1`. A set $`A` of coordinates selects the target profile for its moving coordinates
+$`i \ne j` and the source profile for the others. The slice point of the trajectory with time shifts
+$`\tau` is {forward_lean}`TauCeti.quarticSliceGluing p q j c A ρ`, at the gluing parameters
+$`\rho_i = e^{-(\tau_i - \tau_j)}` for $`i \in A` and $`\rho_i = e^{\tau_i - \tau_j}` otherwise
+({forward}`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing`). For a moving
+$`i \ne j`, a parameter $`0 < \rho_i < 1` places $`i` ahead of $`j` if $`i \in A` and behind $`j`
+otherwise, $`\rho_i = 1` is a tie, and $`\rho_i > 1` reverses the order. Positive parameters are
+exactly the trajectory points ({forward}`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint`), and
+they are recovered from the slice point
+({forward}`TauCeti.quarticSliceGluing_eq_quarticSliceGluing_iff`). The evaluation extends smoothly
+to all real parameters ({forward}`TauCeti.contDiff_quarticSliceGluing`); only its nonnegative
+parameters describe trajectories.
 
-Zero parameters describe broken trajectories. A coordinate `i ∈ A` with `ρᵢ = 0` has already moved
-to `qᵢ`, and one `i ∉ A` with `ρᵢ = 0` has not left `pᵢ`
-(`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`). For `j ∉ A`, at `ρ = 0` the
-slice evaluation is a point on the trajectory from the critical point `A.piecewise q p` to
-`(insert j A).piecewise q p` (`TauCeti.quarticSliceGluing_zero`,
-`TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`). When the gluing
-parameters of trajectory points converge, their slice points converge to the slice evaluation at
-the limit (`TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing`), in
+Zero parameters describe broken trajectories. A coordinate $`i \in A` with $`\rho_i = 0` has already
+moved to $`q_i`, and one $`i \notin A` with $`\rho_i = 0` has not left $`p_i`
+({forward}`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`). For $`j \notin A`,
+at $`\rho = 0` the slice evaluation is a point on the trajectory from the critical point
+$`\operatorname{piecewise}(A, q, p)` to
+$`\operatorname{piecewise}(\operatorname{insert}(j, A), q, p)`
+({forward}`TauCeti.quarticSliceGluing_zero`,
+{forward}`TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`). When the gluing
+parameters of trajectory points converge, their slice points converge to the slice evaluation at the
+limit
+({forward}`TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing`), in
 particular to a point of the broken trajectory when the time separations diverge
-(`TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing_zero`).
+({forward}`TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing_zero`).
 
 ### Gluing at a break
 
-The file also glues two trajectories at a break with the gluing parameter `ρ = e^{-T}`, where `T`
-is the time separating the two pieces. The glued points take time coordinates `u : ι → ℝ` on all
-coordinates, so that one family `u` restricts to the time shifts of both pieces and of the glued
-trajectory.
+The file also glues two trajectories at a break with the gluing parameter $`\rho = e^{-T}`, where
+$`T` is the time separating the two pieces. The glued points take time coordinates
+$`u : \iota \to \mathbb{R}` on all coordinates, so that one family $`u` restricts to the time shifts
+of both pieces and of the glued trajectory.
 
-Let `p → r → q` be a broken trajectory: the coordinates with `p i ≠ r i` move first, from `0` to
-`r i = q i`, and those with `r i ≠ q i` move afterwards, from `0` to `q i`. Running the first block
-a time `T = -log ρ` ahead of the second gives a trajectory from `p` to `q`. It is recorded at two
-points: an early point, near the first piece, with the second block delayed by `T`
-(`TauCeti.quarticGluingEarly`), and a late point, near the second piece, with the first block
-advanced by `T` (`TauCeti.quarticGluingLate`). For `ρ > 0` these are two points of the same
-trajectory, the late one the image of the early one under the flow for time `T`
-(`TauCeti.quarticWellSumFlow_neg_log_quarticGluingEarly`), which runs from `p` to `q`
-(`TauCeti.quarticGluingEarly_mem_quarticConnectingSet`,
-`TauCeti.quarticGluingLate_mem_quarticConnectingSet`), and at `ρ = 0` they are the two pieces
-of the broken trajectory (`TauCeti.quarticGluingEarly_zero`, `TauCeti.quarticGluingLate_zero`).
-For every `ρ`, including `ρ = 0`, the flow translates the time coordinates of both points
-(`TauCeti.quarticWellSumFlow_quarticGluingEarly`, `TauCeti.quarticWellSumFlow_quarticGluingLate`).
-For `ρ ≥ 0` the glued pair determines the time coordinates of the moving coordinates with
-`q i ≠ 0`, and the gluing parameter as soon as there is one
-(`TauCeti.quarticGluingEarly_eq_and_quarticGluingLate_eq_iff`), and both are recovered
-from it explicitly: the time coordinates
-(`TauCeti.intervalBaseTimeCoordinate_abs_quarticGluingEarly`,
-`TauCeti.intervalBaseTimeCoordinate_abs_quarticGluingLate`), the gluing parameter from the early
-point on a coordinate moving on the second piece
-(`TauCeti.exp_neg_mul_mul_quarticGluingEarly_div_sqrt_one_sub_sq`), and its absolute value from the
-late point on a coordinate moving on the first piece
-(`TauCeti.exp_mul_sqrt_one_sub_quarticGluingLate_sq_div_abs`).
+Let $`p \to r \to q` be a broken trajectory: the coordinates with $`p i \ne r i` move first, from
+$`0` to $`r(i) = q(i)`, and those with $`r i \ne q i` move afterwards, from $`0` to $`q(i)`. Running
+the first block a time $`T = -\log \rho` ahead of the second gives a trajectory from $`p` to $`q`.
+It is recorded at two points: an early point, near the first piece, with the second block delayed by
+$`T` ({forward}`TauCeti.quarticGluingEarly`), and a late point, near the second piece, with the
+first block advanced by $`T` ({forward}`TauCeti.quarticGluingLate`). For $`\rho > 0` these are two
+points of the same trajectory, the late one the image of the early one under the flow for time $`T`
+({forward}`TauCeti.quarticWellSumFlow_neg_log_quarticGluingEarly`), which runs from $`p` to $`q`
+({forward}`TauCeti.quarticGluingEarly_mem_quarticConnectingSet`,
+{forward}`TauCeti.quarticGluingLate_mem_quarticConnectingSet`), and at $`\rho = 0` they are the two
+pieces of the broken trajectory ({forward}`TauCeti.quarticGluingEarly_zero`,
+{forward}`TauCeti.quarticGluingLate_zero`). For every $`\rho`, including $`\rho = 0`, the flow
+translates the time coordinates of both points
+({forward}`TauCeti.quarticWellSumFlow_quarticGluingEarly`,
+{forward}`TauCeti.quarticWellSumFlow_quarticGluingLate`). For $`\rho \ge 0` the glued pair
+determines the time coordinates of the moving coordinates with $`q i \ne 0`, and the gluing
+parameter as soon as there is one
+({forward}`TauCeti.quarticGluingEarly_eq_and_quarticGluingLate_eq_iff`), and both are recovered from
+it explicitly: the time coordinates
+({forward}`TauCeti.intervalBaseTimeCoordinate_abs_quarticGluingEarly`,
+{forward}`TauCeti.intervalBaseTimeCoordinate_abs_quarticGluingLate`), the gluing parameter from the
+early point on a coordinate moving on the second piece
+({forward}`TauCeti.exp_neg_mul_mul_quarticGluingEarly_div_sqrt_one_sub_sq`), and its absolute value
+from the late point on a coordinate moving on the first piece
+({forward}`TauCeti.exp_mul_sqrt_one_sub_quarticGluingLate_sq_div_abs`).
 
-Both maps are smooth in the gluing parameter and the time coordinates jointly, across `ρ = 0`
-(`TauCeti.contDiff_quarticGluingEarly`, `TauCeti.contDiff_quarticGluingLate`). The parameter
-enters with integer powers of `ρ` matching the two asymptotic rates `1` and `2` of the quartic. A
-coordinate leaving `0` towards `q i = ±1`, at rate `1`, is `q i * x / √(1 + x²)` for
-`x = e^{u i} ρ` (`TauCeti.intervalBaseOrbit_eq_exp_mul_inv_sqrt`), so the early point moves off
-the first piece linearly in `ρ`, with nonzero speed in every coordinate of the second block
-(`TauCeti.hasDerivAt_quarticGluingEarly_zero`). A coordinate arriving at `q i = ±1`, at rate `2`,
-is `q i / √(1 + y²)` for `y = e^{-u i} ρ`
-(`TauCeti.intervalBaseOrbit_eq_inv_sqrt_one_add_exp_sq`), so the late point depends on `ρ` only
-through `ρ²` (`TauCeti.quarticGluingLate_neg`) and has derivative zero in `ρ` at the break
-(`TauCeti.hasDerivAt_quarticGluingLate_zero`).
+Both maps are smooth in the gluing parameter and the time coordinates jointly, across $`\rho = 0`
+({forward}`TauCeti.contDiff_quarticGluingEarly`, {forward}`TauCeti.contDiff_quarticGluingLate`). The
+parameter enters with integer powers of $`\rho` matching the two asymptotic rates $`1` and $`2` of
+the quartic. A coordinate leaving $`0` towards $`q i = \pm1`, at rate $`1`, is
+$`q(i) \cdot x / \sqrt{1 + x^2}` for $`x = e^{u i} \rho`
+({name}`TauCeti.intervalBaseOrbit_eq_exp_mul_inv_sqrt`), so the early point moves off the first
+piece linearly in $`\rho`, with nonzero speed in every coordinate of the second block
+({forward}`TauCeti.hasDerivAt_quarticGluingEarly_zero`). A coordinate arriving at $`q i = \pm1`, at
+rate $`2`, is $`q i / \sqrt{1 + y^2}` for $`y = e^{-u i} \rho`
+({name}`TauCeti.intervalBaseOrbit_eq_inv_sqrt_one_add_exp_sq`), so the late point depends on $`\rho`
+only through $`\rho^2` ({forward}`TauCeti.quarticGluingLate_neg`) and has derivative zero in $`\rho`
+at the break ({forward}`TauCeti.hasDerivAt_quarticGluingLate_zero`).
 
 ## Main definitions
 
-* `TauCeti.quarticSliceGluing`: the slice evaluation of trajectories in gluing parameters.
-* `TauCeti.quarticGluingEarly`, `TauCeti.quarticGluingLate`: the early and late points of the
-  trajectory glued at a break `p → r → q` with gluing parameter `ρ`.
+* {forward}`TauCeti.quarticSliceGluing`: the slice evaluation of trajectories in gluing parameters.
+* {forward}`TauCeti.quarticGluingEarly`, {forward}`TauCeti.quarticGluingLate`: the early and late
+  points of the trajectory glued at a break $`p \to r \to q` with gluing parameter $`\rho`.
 
 ## Main results
 
-* `TauCeti.contDiff_quarticSliceGluing`,
-  `TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing`,
-  `TauCeti.quarticSliceGluing_eq_quarticSliceGluing_iff`: smooth slice evaluation, injective on
-  positive parameters.
-* `TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`,
-  `TauCeti.quarticSliceGluing_zero`,
-  `TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`,
-  `TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing`: the slice
-  evaluation up to the broken trajectories.
-* `TauCeti.quarticWellSumFlow_neg_log_quarticGluingEarly`,
-  `TauCeti.quarticGluingEarly_mem_quarticConnectingSet`, `TauCeti.quarticGluingEarly_zero`,
-  `TauCeti.quarticGluingLate_zero`: the glued pair lies on one trajectory from `p` to `q` for
-  `ρ > 0` and is the broken pair at `ρ = 0`.
-* `TauCeti.quarticWellSumFlow_quarticGluingEarly`, `TauCeti.quarticWellSumFlow_quarticGluingLate`:
-  the flow translates the time coordinates of the glued pair, across `ρ = 0`.
-* `TauCeti.quarticGluingEarly_eq_and_quarticGluingLate_eq_iff`: the glued pair determines its
-  parameters on the moving coordinates with `q i ≠ 0`.
-* `TauCeti.contDiff_quarticGluingEarly`, `TauCeti.contDiff_quarticGluingLate`: smoothness across
-  the break.
-* `TauCeti.hasDerivAt_quarticGluingEarly_zero`, `TauCeti.hasDerivAt_quarticGluingLate_zero`,
-  `TauCeti.quarticGluingLate_neg`: the departing coordinates move linearly in `ρ`; the late point
-  is even in `ρ` and has derivative zero at `ρ = 0`.
+* {forward}`TauCeti.contDiff_quarticSliceGluing`,
+  {forward}`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing`,
+  {forward}`TauCeti.quarticSliceGluing_eq_quarticSliceGluing_iff`: smooth slice evaluation,
+  injective on positive parameters.
+* {forward}`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`,
+  {forward}`TauCeti.quarticSliceGluing_zero`,
+  {forward}`TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`,
+  {forward}`TauCeti.tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing`: the
+  slice evaluation up to the broken trajectories.
+* {forward}`TauCeti.quarticWellSumFlow_neg_log_quarticGluingEarly`,
+  {forward}`TauCeti.quarticGluingEarly_mem_quarticConnectingSet`,
+  {forward}`TauCeti.quarticGluingEarly_zero`, {forward}`TauCeti.quarticGluingLate_zero`: the glued
+  pair lies on one trajectory from $`p` to $`q` for $`\rho > 0` and is the broken pair at
+  $`\rho = 0`.
+* {forward}`TauCeti.quarticWellSumFlow_quarticGluingEarly`,
+  {forward}`TauCeti.quarticWellSumFlow_quarticGluingLate`: the flow translates the time coordinates
+  of the glued pair, across $`\rho = 0`.
+* {forward}`TauCeti.quarticGluingEarly_eq_and_quarticGluingLate_eq_iff`: the glued pair determines
+  its parameters on the moving coordinates with $`q i \ne 0`.
+* {forward}`TauCeti.contDiff_quarticGluingEarly`, {forward}`TauCeti.contDiff_quarticGluingLate`:
+  smoothness across the break.
+* {forward}`TauCeti.hasDerivAt_quarticGluingEarly_zero`,
+  {forward}`TauCeti.hasDerivAt_quarticGluingLate_zero`, {forward}`TauCeti.quarticGluingLate_neg`:
+  the departing coordinates move linearly in $`\rho`; the late point is even in $`\rho` and has
+  derivative zero at $`\rho = 0`.
 
 ## References
 
@@ -143,7 +157,7 @@ through `ρ²` (`TauCeti.quarticGluingLate_neg`) and has derivative zero in `ρ`
   quartic on the cube models).
 * K. Wehrheim, *Smooth structures on Morse trajectory spaces, featuring finite ends and associative
   gluing*, Geometry & Topology Monographs 18 (2012), arXiv:1205.0713, §1 and §2 (gluing parameters
-  `e^{-T}`, smoothness of evaluation maps up to the broken ends, and gluing near Euclidean critical
+  $`e^{-T}`, smoothness of evaluation maps up to the broken ends, and gluing near Euclidean critical
   points).
 -/
 
@@ -157,17 +171,19 @@ namespace TauCeti
 
 variable {ι : Type*} {p q : ι → ℝ} [DecidableEq ι]
 
-/-- The **slice evaluation in gluing parameters**. For a moving coordinate `j`, a level
-`0 < c < 1` and a set `A` selecting the target profile, this is the point on the slice
-`{|yⱼ| = c}` whose moving coordinates `i ≠ j` are `qᵢ` times the target profile
-`TauCeti.intervalBaseTargetGluing` at `U(c)` and `ρᵢ` if `i ∈ A`, and times the source profile
-`TauCeti.intervalBaseSourceGluing` otherwise. For positive `ρ` it is the point of the trajectory
-from `p` to `q` whose coordinates `i` are separated from `j` by the times `-log ρᵢ` if `i ∈ A` and
-`log ρᵢ` otherwise (`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint`). It is smooth in `ρ`
-(`TauCeti.contDiff_quarticSliceGluing`) and extends to the broken trajectories at `ρᵢ = 0`
-(`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`). The parameters at `j` and
-at the fixed coordinates are not used (`TauCeti.quarticSliceGluing_congr`); they keep the parameter
-space the whole of `ℝ^ι`. -/
+/-- The *slice evaluation in gluing parameters*. For a moving coordinate {lean}`j`, a level
+$`0 < c < 1` and a set {lean}`A` selecting the target profile, this is the point on the slice
+$`\{|y_j| = c\}` whose moving coordinates $`i \ne j` are $`q_i` times the target profile
+{name}`TauCeti.intervalBaseTargetGluing` at $`U(c)` and $`\rho_i` if $`i \in A`, and times the
+source profile {name}`TauCeti.intervalBaseSourceGluing` otherwise. For positive {lean}`ρ` it is the
+point of the trajectory from {lean}`p` to {lean}`q` whose coordinates $`i` are separated from
+{lean}`j` by the times $`-\log \rho_i` if $`i \in A` and $`\log \rho_i` otherwise
+({forward}`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint`). It is smooth in {lean}`ρ`
+({forward}`TauCeti.contDiff_quarticSliceGluing`) and extends to the broken trajectories at
+$`\rho_i = 0` ({forward}`TauCeti.quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero`). The
+parameters at {lean}`j` and at the fixed coordinates are not used
+({forward}`TauCeti.quarticSliceGluing_congr`); they keep the parameter space the whole of
+$`\mathbb{R}^{\iota}`. -/
 def quarticSliceGluing (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Finset ι) (ρ : ι → ℝ) : ι → ℝ :=
   fun i ↦ if p i = q i then p i else if i = j then q i * c else
     q i * if i ∈ A then intervalBaseTargetGluing (intervalBaseTimeCoordinate c) (ρ i)
@@ -205,7 +221,7 @@ theorem quarticSliceGluing_apply_of_notMem {j : ι} (c : ℝ) {A : Finset ι} (�
   simp [quarticSliceGluing_apply, h, hij, hA]
 
 /-- The slice evaluation reads only the gluing parameters of the moving coordinates other
-than `j`. -/
+than {lean}`j`. -/
 theorem quarticSliceGluing_congr (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Finset ι) {ρ ρ' : ι → ℝ}
     (h : ∀ i, p i ≠ q i → i ≠ j → ρ i = ρ' i) :
     quarticSliceGluing p q j c A ρ = quarticSliceGluing p q j c A ρ' := by
@@ -216,15 +232,15 @@ theorem quarticSliceGluing_congr (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Fins
   · simp [quarticSliceGluing_apply, hij]
   · simp [quarticSliceGluing_apply, h i hpq hij]
 
-/-- Whether `j` itself lies in `A` does not change the slice evaluation. -/
+/-- Whether {lean}`j` itself lies in {lean}`A` does not change the slice evaluation. -/
 @[simp]
 theorem quarticSliceGluing_erase (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Finset ι) :
     quarticSliceGluing p q j c (A.erase j) = quarticSliceGluing p q j c A := by
   funext ρ i
   by_cases hij : i = j <;> simp [quarticSliceGluing_apply, hij]
 
-/-- Coordinate `i` of the slice evaluation reads only the gluing parameter `ρ i`: it agrees with
-the slice evaluation at the constant parameter family `ρ i`. -/
+/-- Coordinate {lean}`i` of the slice evaluation reads only the gluing parameter {lean}`ρ i`: it
+agrees with the slice evaluation at the constant parameter family {lean}`ρ i`. -/
 theorem quarticSliceGluing_apply_eq_apply_const (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Finset ι)
     (ρ : ι → ℝ) (i : ι) :
     quarticSliceGluing p q j c A ρ i = quarticSliceGluing p q j c A (fun _ ↦ ρ i) i := by
@@ -250,17 +266,18 @@ theorem continuous_quarticSliceGluing (p q : ι → ℝ) (j : ι) (c : ℝ) (A :
     exact (contDiff_quarticSliceGluing_const_apply p q j c A i (n := 0)).continuous.comp
       (continuous_apply i)
 
-/-- **The slice evaluation is smooth in the gluing parameters**, including at the broken
-trajectories `ρᵢ = 0`. -/
+/-- *The slice evaluation is smooth in the gluing parameters*, including at the broken
+trajectories $`\rho_i = 0`. -/
 theorem contDiff_quarticSliceGluing [Fintype ι] (p q : ι → ℝ) (j : ι) (c : ℝ) (A : Finset ι)
     {n : WithTop ℕ∞} : ContDiff ℝ n (quarticSliceGluing p q j c A) :=
   contDiff_pi.2 fun i ↦ by
     rw [funext (quarticSliceGluing_apply_eq_apply_const p q j c A · i)]
     exact (contDiff_quarticSliceGluing_const_apply p q j c A i).comp (contDiff_apply _ _ i)
 
-/-- **Positive gluing parameters give trajectory points.** At gluing parameters which are positive
-on the moving coordinates other than `j`, the slice evaluation is the point with time shift `U(c)`
-at `j`, `U(c) - log ρᵢ` at the coordinates `i ∈ A`, and `U(c) + log ρᵢ` at the others. -/
+/-- *Positive gluing parameters give trajectory points.* At gluing parameters which are positive on
+the moving coordinates other than {lean}`j`, the slice evaluation is the point with time shift
+$`U(c)` at {lean}`j`, $`U(c) - \log \rho_i` at the coordinates $`i \in A`, and $`U(c) + \log \rho_i`
+at the others. -/
 theorem quarticSliceGluing_eq_quarticTrajectoryPoint (j : ι) {c : ℝ} (hc : c ∈ Ioo 0 1)
     (A : Finset ι) {ρ : ι → ℝ} (hρ : ∀ i : {i // p i ≠ q i}, (i : ι) ≠ j → 0 < ρ i) :
     quarticSliceGluing p q j c A ρ = quarticTrajectoryPoint p q fun i ↦
@@ -277,9 +294,9 @@ theorem quarticSliceGluing_eq_quarticTrajectoryPoint (j : ι) {c : ℝ} (hc : c 
   · simp [h, hij, hA, intervalBaseOrbit_one_sub_log _ (hρ ⟨i, h⟩ hij)]
   · simp [h, hij, hA, intervalBaseOrbit_one_add_log _ (hρ ⟨i, h⟩ hij)]
 
-/-- **The time shifts of the slice evaluation.** At gluing parameters which are positive on the
-moving coordinates other than `j`, the slice evaluation has time shift `U(c)` at `j`,
-`U(c) - log ρᵢ` at the coordinates `i ∈ A`, and `U(c) + log ρᵢ` at the others. -/
+/-- *The time shifts of the slice evaluation.* At gluing parameters which are positive on the
+moving coordinates other than {lean}`j`, the slice evaluation has time shift $`U(c)` at {lean}`j`,
+$`U(c) - \log \rho_i` at the coordinates $`i \in A`, and $`U(c) + \log \rho_i` at the others. -/
 theorem quarticTimeShift_quarticSliceGluing (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) (j : ι) {c : ℝ} (hc : c ∈ Ioo 0 1) (A : Finset ι)
     {ρ : ι → ℝ} (hρ : ∀ i : {i // p i ≠ q i}, (i : ι) ≠ j → 0 < ρ i) :
@@ -289,9 +306,9 @@ theorem quarticTimeShift_quarticSliceGluing (hq : ∀ i, q i = -1 ∨ q i = 0 �
   rw [quarticSliceGluing_eq_quarticTrajectoryPoint j hc A hρ,
     quarticTimeShift_quarticTrajectoryPoint hq hpq]
 
-/-- **Positive gluing parameters are determined by the slice point.** Two families of gluing
-parameters which are positive on the moving coordinates other than `j` give the same slice point
-exactly when they agree on these coordinates. -/
+/-- *Positive gluing parameters are determined by the slice point.* Two families of gluing
+parameters which are positive on the moving coordinates other than {lean}`j` give the same slice
+point exactly when they agree on these coordinates. -/
 theorem quarticSliceGluing_eq_quarticSliceGluing_iff (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) {j : ι} {c : ℝ} (hc : c ∈ Ioo 0 1) (A : Finset ι)
     {ρ ρ' : ι → ℝ} (hρ : ∀ i : {i // p i ≠ q i}, (i : ι) ≠ j → 0 < ρ i)
@@ -305,10 +322,11 @@ theorem quarticSliceGluing_eq_quarticSliceGluing_iff (hq : ∀ i, q i = -1 ∨ q
   refine log_injOn_pos (hρ ⟨i, hi⟩ hij) (hρ' ⟨i, hi⟩ hij) ?_
   by_cases hA : i ∈ A <;> simp only [hij, hA, ↓reduceIte] at hτ <;> linarith
 
-/-- **Faces of zero gluing parameters.** Let the gluing parameters vanish on a set `Z` of
-coordinates not containing `j`. Freezing the coordinates of `Z` in `A` at `q` and the other
-coordinates of `Z` at `p` does not change the slice evaluation: it is the slice evaluation for the
-endpoints obtained from `p` and `q` in this way, whose moving coordinates avoid `Z`. -/
+/-- *Faces of zero gluing parameters.* Let the gluing parameters vanish on a set {lean}`Z` of
+coordinates not containing {lean}`j`. Freezing the coordinates of {lean}`Z` in {lean}`A` at
+{lean}`q` and the other coordinates of {lean}`Z` at {lean}`p` does not change the slice evaluation:
+it is the slice evaluation for the endpoints obtained from {lean}`p` and {lean}`q` in this way,
+whose moving coordinates avoid {lean}`Z`. -/
 theorem quarticSliceGluing_eq_quarticSliceGluing_of_eqOn_zero {j : ι} {c : ℝ} {A : Finset ι}
     {ρ : ι → ℝ} {Z : Set ι} [DecidablePred (· ∈ Z)] (hjZ : j ∉ Z) (hZ : EqOn ρ 0 Z)
     (hpq : ∀ i ∈ Z, i ∉ A → p i ≠ q i → p i = 0) :
@@ -323,12 +341,13 @@ theorem quarticSliceGluing_eq_quarticSliceGluing_of_eqOn_zero {j : ι} {c : ℝ}
     · simpa [quarticSliceGluing_apply, hiZ, hA, hij, hZ hiZ, eq_comm] using hpq i hiZ hA
   · simp [quarticSliceGluing_apply, hiZ]
 
-/-- **Zero gluing parameters give points of broken trajectories.** Let the gluing parameters vanish
-on a set `Z` of coordinates not containing `j`, and be positive on the other moving coordinates
-`i ≠ j`. Then the slice evaluation is the point with time shift `U(c)` at `j`, `U(c) - log ρᵢ` at
-the coordinates `i ∈ A` and `U(c) + log ρᵢ` at the others, on the trajectories between the
-endpoints obtained from `p` and `q` by freezing the coordinates of `Z` in `A` at `q` (they have
-already moved) and the other coordinates of `Z` at `p` (they have not yet moved). -/
+/-- *Zero gluing parameters give points of broken trajectories.* Let the gluing parameters vanish on
+a set {lean}`Z` of coordinates not containing {lean}`j`, and be positive on the other moving
+coordinates $`i \ne j`. Then the slice evaluation is the point with time shift $`U(c)` at {lean}`j`,
+$`U(c) - \log \rho_i` at the coordinates $`i \in A` and $`U(c) + \log \rho_i` at the others, on the
+trajectories between the endpoints obtained from {lean}`p` and {lean}`q` by freezing the coordinates
+of {lean}`Z` in {lean}`A` at {lean}`q` (they have already moved) and the other coordinates of
+{lean}`Z` at {lean}`p` (they have not yet moved). -/
 theorem quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero {j : ι} {c : ℝ}
     (hc : c ∈ Ioo 0 1) {A : Finset ι} {ρ : ι → ℝ} {Z : Set ι} [DecidablePred (· ∈ Z)]
     (hjZ : j ∉ Z) (hZ : EqOn ρ 0 Z) (hpq : ∀ i ∈ Z, i ∉ A → p i ≠ q i → p i = 0)
@@ -346,11 +365,11 @@ theorem quarticSliceGluing_eq_quarticTrajectoryPoint_of_eqOn_zero {j : ι} {c : 
     i.property (by by_cases hA : (i : ι) ∈ A <;> simp [hiZ, hA])
   exact hρ ⟨i, by simpa [hiZ] using i.property⟩ hij hiZ
 
-/-- **The slice point of a trajectory in gluing parameters.** Flowing the point with time shifts
-`τ` for time `U(c) - τⱼ`, for a moving coordinate `j`, gives the slice evaluation with gluing
-parameters `e^{-(τᵢ - τⱼ)}` for the moving coordinates `i ∈ A` and `e^{τᵢ - τⱼ}` for the other
-moving coordinates; the parameters at the fixed coordinates do not matter. This is where the
-trajectory reaches the slice `{|yⱼ| = c}`. -/
+/-- *The slice point of a trajectory in gluing parameters.* Flowing the point with time shifts
+{lean}`τ` for time $`U(c) - \tau_j`, for a moving coordinate {lean}`j`, gives the slice evaluation
+with gluing parameters $`e^{-(\tau_i - \tau_j)}` for the moving coordinates $`i \in A` and
+$`e^{\tau_i - \tau_j}` for the other moving coordinates; the parameters at the fixed coordinates do
+not matter. This is where the trajectory reaches the slice $`\{|y_j| = c\}`. -/
 theorem quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (j : {i // p i ≠ q i}) {c : ℝ} (hc : c ∈ Ioo 0 1)
     (A : Finset ι) (τ : {i // p i ≠ q i} → ℝ) :
@@ -372,11 +391,12 @@ theorem quarticWellSumFlow_quarticTrajectoryPoint_eq_quarticSliceGluing
   · rw [log_exp]
     ring
 
-/-- **The broken trajectory at zero gluing parameters.** For `j ∉ A`, at `ρ = 0` the slice
-evaluation is the point with all time shifts `U(c)` on the trajectories from `A.piecewise q p` to
-`(insert j A).piecewise q p`. These differ at most in the coordinate `j`; when `pⱼ ≠ qⱼ`, the
-coordinates in `A` have already moved in the first and `j` has moved too in the second. When
-`pⱼ = qⱼ` the two coincide and the evaluation is `A.piecewise q p` itself. -/
+/-- *The broken trajectory at zero gluing parameters.* For $`j \notin A`, at $`\rho = 0` the slice
+evaluation is the point with all time shifts $`U(c)` on the trajectories from
+{lean}`A.piecewise q p` to {lean}`(insert j A).piecewise q p`. These differ at most in the
+coordinate {lean}`j`; when $`p_j \ne q_j`, the coordinates in {lean}`A` have already moved in the
+first and {lean}`j` has moved too in the second. When $`p_j = q_j` the two coincide and the
+evaluation is {lean}`A.piecewise q p` itself. -/
 theorem quarticSliceGluing_zero {j : ι} {c : ℝ} (hc : c ∈ Ioo 0 1) {A : Finset ι} (hjA : j ∉ A)
     (hpq : ∀ i, i ∉ A → i ≠ j → p i ≠ q i → p i = 0) :
     quarticSliceGluing p q j c A 0 = quarticTrajectoryPoint (A.piecewise q p)
@@ -403,12 +423,13 @@ theorem quarticSliceGluing_zero {j : ι} {c : ℝ} (hc : c ∈ Ioo 0 1) {A : Fin
   simp only [Pi.zero_apply, log_zero, sub_zero, add_zero, ite_self]
   exact key _ _ h₁ h₂
 
-/-- **The slice evaluation at zero gluing parameters lies on the broken trajectory.** For `j ∉ A`,
-at `ρ = 0` the slice evaluation lies on a trajectory from the critical point `A.piecewise q p` to
-`(insert j A).piecewise q p`. When `j` is a moving coordinate, `pⱼ ≠ qⱼ`, this is the piece through
-the slice `{|yⱼ| = c}` of the broken trajectory from `p` to `q` on which the coordinates in `A` move
-before `j`, and the other moving coordinates after it. When `pⱼ = qⱼ` the two critical points
-coincide and the trajectory is stationary. -/
+/-- *The slice evaluation at zero gluing parameters lies on the broken trajectory.* For
+$`j \notin A`, at $`\rho = 0` the slice evaluation lies on a trajectory from the critical point
+{lean}`A.piecewise q p` to {lean}`(insert j A).piecewise q p`. When {lean}`j` is a moving
+coordinate, $`p_j \ne q_j`, this is the piece through the slice $`\{|y_j| = c\}` of the broken
+trajectory from {lean}`p` to {lean}`q` on which the coordinates in {lean}`A` move before {lean}`j`,
+and the other moving coordinates after it. When $`p_j = q_j` the two critical points coincide and
+the trajectory is stationary. -/
 theorem tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) {j : ι} {c : ℝ} (hc : c ∈ Ioo 0 1) {A : Finset ι}
     (hjA : j ∉ A) (hpq : ∀ i, i ∉ A → p i ≠ q i → p i = 0) :
@@ -435,10 +456,11 @@ theorem tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop
       exact hpq i hjA hi
     · exact absurd (Finset.piecewise_insert_of_ne _ _ _ hij).symm hi
 
-/-- **Convergence of slice points.** Let points on the trajectories from `p` to `q` have gluing
-parameters `e^{-(τᵢ - τⱼ)}` for the moving coordinates `i ∈ A` and `e^{τᵢ - τⱼ}` for the other
-moving coordinates `i ≠ j` converging to `ρᵢ`. Then their flows for time `U(c) - τⱼ`, their slice
-points on `{|yⱼ| = c}`, converge to the slice evaluation at `ρ`. -/
+/-- *Convergence of slice points.* Let points on the trajectories from {lean}`p` to {lean}`q` have
+gluing parameters $`e^{-(\tau_i - \tau_j)}` for the moving coordinates $`i \in A` and
+$`e^{\tau_i - \tau_j}` for the other moving coordinates $`i \ne j` converging to $`\rho_i`. Then
+their flows for time $`U(c) - \tau_j`, their slice points on $`\{|y_j| = c\}`, converge to the slice
+evaluation at {lean}`ρ`. -/
 theorem tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing
     {α : Type*} {l : Filter α} (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     {j : {i // p i ≠ q i}} {c : ℝ} (hc : c ∈ Ioo 0 1) {A : Finset ι}
@@ -467,12 +489,13 @@ theorem tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluin
     quarticSliceGluing_congr p q j c A fun i h hij ↦ ?_
   simp [h, hij]
 
-/-- **Convergence to the broken trajectory.** Let points on the trajectories from `p` to `q` have
-time separations `τᵢ - τⱼ` tending to `+∞` for the moving coordinates `i ∈ A` and to `-∞` for the
-other moving coordinates `i ≠ j`. Then their slice points on `{|yⱼ| = c}` converge to the slice
-evaluation at zero gluing parameters. Since `j` itself is ignored
-(`TauCeti.quarticSliceGluing_erase`), this is the slice evaluation for `A.erase j`, a point of the
-broken trajectory (`TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`). -/
+/-- *Convergence to the broken trajectory.* Let points on the trajectories from {lean}`p` to
+{lean}`q` have time separations $`\tau_i - \tau_j` tending to $`+\infty` for the moving coordinates
+$`i \in A` and to $`-\infty` for the other moving coordinates $`i \ne j`. Then their slice points on
+$`\{|y_j| = c\}` converge to the slice evaluation at zero gluing parameters. Since {lean}`j` itself
+is ignored ({name}`TauCeti.quarticSliceGluing_erase`), this is the slice evaluation for
+{lean}`A.erase j`, a point of the broken trajectory
+({name}`TauCeti.tendsto_quarticWellSumFlow_quarticSliceGluing_zero_atBot_atTop`). -/
 theorem tendsto_quarticWellSumFlow_quarticTrajectoryPoint_nhds_quarticSliceGluing_zero
     {α : Type*} {l : Filter α} (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     {j : {i // p i ≠ q i}} {c : ℝ} (hc : c ∈ Ioo 0 1) {A : Finset ι}
@@ -495,23 +518,25 @@ variable {ι : Type*}
 
 /-! ### Gluing at a break -/
 
-/-- The **early point of the glued trajectory** at a break `p → r → q`, with gluing parameter
-`ρ`. For `ρ > 0` it is the trajectory point from `p` to `q` whose coordinates moving between `p`
-and `r` have time coordinates `u i`, and whose coordinates moving between `r` and `q` are delayed
-to `u i + log ρ` (`TauCeti.quarticGluingEarly_of_pos`). On these delayed coordinates the formula
-`q i * x / √(1 + x²)`, `x = e^{u i} ρ`, extends it smoothly to every `ρ`; at `ρ = 0` it is the
-point of the first piece (`TauCeti.quarticGluingEarly_zero`). -/
+/-- The *early point of the glued trajectory* at a break $`p \to r \to q`, with gluing parameter
+{lean}`ρ`. For $`\rho > 0` it is the trajectory point from {lean}`p` to {lean}`q` whose coordinates
+moving between {lean}`p` and {lean}`r` have time coordinates $`u(i)`, and whose coordinates moving
+between {lean}`r` and {lean}`q` are delayed to $`u i + \log \rho`
+({forward}`TauCeti.quarticGluingEarly_of_pos`). On these delayed coordinates the formula
+$`q(i) \cdot x / \sqrt{1 + x^2}`, $`x = e^{u i} \rho`, extends it smoothly to every {lean}`ρ`; at
+$`\rho = 0` it is the point of the first piece ({forward}`TauCeti.quarticGluingEarly_zero`). -/
 noncomputable def quarticGluingEarly (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) : ι → ℝ :=
   fun i ↦ if p i = q i then p i
     else if p i = r i then q i * (Real.exp (u i) * ρ * (√(1 + (Real.exp (u i) * ρ) ^ 2))⁻¹)
     else q i * intervalBaseOrbit 1 (u i)
 
-/-- The **late point of the glued trajectory** at a break `p → r → q`, with gluing parameter
-`ρ`. For `ρ > 0` it is the trajectory point from `p` to `q` whose coordinates moving between `r`
-and `q` have time coordinates `u i`, and whose coordinates moving between `p` and `r` are advanced
-to `u i - log ρ` (`TauCeti.quarticGluingLate_of_pos`). On these advanced coordinates the formula
-`q i / √(1 + y²)`, `y = e^{-u i} ρ`, extends it smoothly to every `ρ`; at `ρ = 0` it is the point
-of the second piece (`TauCeti.quarticGluingLate_zero`). -/
+/-- The *late point of the glued trajectory* at a break $`p \to r \to q`, with gluing parameter
+{lean}`ρ`. For $`\rho > 0` it is the trajectory point from {lean}`p` to {lean}`q` whose coordinates
+moving between {lean}`r` and {lean}`q` have time coordinates $`u(i)`, and whose coordinates moving
+between {lean}`p` and {lean}`r` are advanced to $`u i - \log \rho`
+({forward}`TauCeti.quarticGluingLate_of_pos`). On these advanced coordinates the formula
+$`q i / \sqrt{1 + y^2}`, $`y = e^{-u i} \rho`, extends it smoothly to every {lean}`ρ`; at
+$`\rho = 0` it is the point of the second piece ({forward}`TauCeti.quarticGluingLate_zero`). -/
 noncomputable def quarticGluingLate (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) : ι → ℝ :=
   fun i ↦ if p i = q i then p i
     else if p i = r i then q i * intervalBaseOrbit 1 (u i)
@@ -531,22 +556,22 @@ theorem quarticGluingLate_apply (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ)
       else q i * (√(1 + (Real.exp (-u i) * ρ) ^ 2))⁻¹ :=
   (rfl)
 
-/-- With equal endpoints `p = q` the early point is the constant trajectory at `p`. -/
+/-- With equal endpoints $`p = q` the early point is the constant trajectory at {lean}`p`. -/
 @[simp]
 theorem quarticGluingEarly_same (p r : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
     quarticGluingEarly p r p ρ u = p := by
   funext i
   simp
 
-/-- With equal endpoints `p = q` the late point is the constant trajectory at `p`. -/
+/-- With equal endpoints $`p = q` the late point is the constant trajectory at {lean}`p`. -/
 @[simp]
 theorem quarticGluingLate_same (p r : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
     quarticGluingLate p r p ρ u = p := by
   funext i
   simp
 
-/-- With the break at the end, `r = q`, the early point is the trajectory point with time
-coordinates `u` from `p` to `q`. -/
+/-- With the break at the end, $`r = q`, the early point is the trajectory point with time
+coordinates {lean}`u` from {lean}`p` to {lean}`q`. -/
 @[simp]
 theorem quarticGluingEarly_same_right (p q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
     quarticGluingEarly p q q ρ u = quarticTrajectoryPoint p q fun j ↦ u j := by
@@ -555,8 +580,8 @@ theorem quarticGluingEarly_same_right (p q : ι → ℝ) (ρ : ℝ) (u : ι → 
   · simp [quarticTrajectoryPoint_apply_of_eq _ h, h]
   · simp [quarticTrajectoryPoint_apply_of_ne _ h, h]
 
-/-- With the break at the start, `r = p`, the late point is the trajectory point with time
-coordinates `u` from `p` to `q`. -/
+/-- With the break at the start, $`r = p`, the late point is the trajectory point with time
+coordinates {lean}`u` from {lean}`p` to {lean}`q`. -/
 @[simp]
 theorem quarticGluingLate_same_left (p q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
     quarticGluingLate p p q ρ u = quarticTrajectoryPoint p q fun j ↦ u j := by
@@ -565,12 +590,13 @@ theorem quarticGluingLate_same_left (p q : ι → ℝ) (ρ : ℝ) (u : ι → �
   · simp [quarticTrajectoryPoint_apply_of_eq _ h, h]
   · simp [quarticTrajectoryPoint_apply_of_ne _ h, h]
 
-/-- Scaling a coordinate `a` of the cube by a factor `t` with `|t| ≤ 1` keeps it in `[-1, 1]`. -/
+/-- Scaling a coordinate {lean}`a` of the cube by a factor {lean}`t` with $`|t| \le 1` keeps it in
+$`[-1, 1]`. -/
 private theorem abs_mul_le_one_of_abs_le_one {a t : ℝ} (ha : |a| ≤ 1) (ht : |t| ≤ 1) :
     |a * t| ≤ 1 :=
   (abs_mul a t).trans_le ((mul_le_of_le_one_left (abs_nonneg t) ha).trans ht)
 
-/-- The early point lies in the cube `[-1, 1]^ι` when the endpoint `q` does. -/
+/-- The early point lies in the cube $`[-1, 1]^{\iota}` when the endpoint {lean}`q` does. -/
 theorem quarticGluingEarly_mem_Icc (p r : ι → ℝ) {q : ι → ℝ} (hq : q ∈ Icc (-1) 1) (ρ : ℝ)
     (u : ι → ℝ) : quarticGluingEarly p r q ρ u ∈ Icc (-1) 1 :=
   mem_Icc_neg_iff_forall_abs_le.2 fun i ↦ by
@@ -584,7 +610,7 @@ theorem quarticGluingEarly_mem_Icc (p r : ι → ℝ) {q : ι → ℝ} (hq : q �
       rwa [add_comm, div_eq_mul_inv] at h
     · exact abs_mul_le_one_of_abs_le_one hq' ((abs_of_pos ho.1).trans_le ho.2.le)
 
-/-- The late point lies in the cube `[-1, 1]^ι` when the endpoint `q` does. -/
+/-- The late point lies in the cube $`[-1, 1]^{\iota}` when the endpoint {lean}`q` does. -/
 theorem quarticGluingLate_mem_Icc (p r : ι → ℝ) {q : ι → ℝ} (hq : q ∈ Icc (-1) 1) (ρ : ℝ)
     (u : ι → ℝ) : quarticGluingLate p r q ρ u ∈ Icc (-1) 1 :=
   mem_Icc_neg_iff_forall_abs_le.2 fun i ↦ by
@@ -598,8 +624,8 @@ theorem quarticGluingLate_mem_Icc (p r : ι → ℝ) {q : ι → ℝ} (hq : q �
       rw [abs_inv, abs_of_nonneg (Real.sqrt_nonneg _)]
       exact inv_le_one_of_one_le₀ (Real.one_le_sqrt_one_add_sq _)
 
-/-- For `ρ > 0` the early point is the trajectory point with the second block delayed by
-`-log ρ`. -/
+/-- For $`\rho > 0` the early point is the trajectory point with the second block delayed by
+$`-\log \rho`. -/
 theorem quarticGluingEarly_of_pos (p r q : ι → ℝ) {ρ : ℝ} (hρ : 0 < ρ) (u : ι → ℝ) :
     quarticGluingEarly p r q ρ u =
       quarticTrajectoryPoint p q fun j ↦ if p j = r j then u j + Real.log ρ else u j := by
@@ -612,8 +638,8 @@ theorem quarticGluingEarly_of_pos (p r q : ι → ℝ) {ρ : ℝ} (hρ : 0 < ρ)
     · rw [← div_one (Real.log ρ), intervalBaseOrbit_add_log_div one_ne_zero hρ, one_mul]
     · rfl
 
-/-- For `ρ > 0` the late point is the trajectory point with the first block advanced by
-`-log ρ`. -/
+/-- For $`\rho > 0` the late point is the trajectory point with the first block advanced by
+$`-\log \rho`. -/
 theorem quarticGluingLate_of_pos (p r q : ι → ℝ) {ρ : ℝ} (hρ : 0 < ρ) (u : ι → ℝ) :
     quarticGluingLate p r q ρ u =
       quarticTrajectoryPoint p q fun j ↦ if p j = r j then u j else u j - Real.log ρ := by
@@ -627,7 +653,7 @@ theorem quarticGluingLate_of_pos (p r q : ι → ℝ) {ρ : ℝ} (hρ : 0 < ρ) 
     · rw [← div_one (Real.log ρ), intervalBaseOrbit_sub_log_div one_ne_zero hρ, one_mul]
 
 /-- The flow of the quartic translates all time coordinates of the early point at once, for every
-gluing parameter `ρ`, including the break `ρ = 0`. -/
+gluing parameter {lean}`ρ`, including the break $`\rho = 0`. -/
 theorem quarticWellSumFlow_quarticGluingEarly {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (s ρ : ℝ) (u : ι → ℝ) :
     quarticWellSumFlow s (quarticGluingEarly p r q ρ u) =
@@ -641,7 +667,7 @@ theorem quarticWellSumFlow_quarticGluingEarly {p r q : ι → ℝ}
   · simp [intervalBaseFlow_mul 1 s (hq i)]
 
 /-- The flow of the quartic translates all time coordinates of the late point at once, for every
-gluing parameter `ρ`, including the break `ρ = 0`. -/
+gluing parameter {lean}`ρ`, including the break $`\rho = 0`. -/
 theorem quarticWellSumFlow_quarticGluingLate {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (s ρ : ℝ) (u : ι → ℝ) :
     quarticWellSumFlow s (quarticGluingLate p r q ρ u) =
@@ -654,8 +680,8 @@ theorem quarticWellSumFlow_quarticGluingLate {p r q : ι → ℝ}
   · rw [intervalBaseFlow_mul 1 s (hq i), intervalBaseFlow_inv_sqrt_one_add_sq, one_mul, neg_add,
       Real.exp_add, mul_assoc (Real.exp (-s))]
 
-/-- **The glued pair lies on one trajectory.** For `ρ > 0` the flow for time `-log ρ` carries the
-early point to the late point. -/
+/-- *The glued pair lies on one trajectory.* For $`\rho > 0` the flow for time $`-\log \rho` carries
+the early point to the late point. -/
 theorem quarticWellSumFlow_neg_log_quarticGluingEarly {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) {ρ : ℝ} (hρ : 0 < ρ) (u : ι → ℝ) :
     quarticWellSumFlow (-Real.log ρ) (quarticGluingEarly p r q ρ u) =
@@ -666,7 +692,8 @@ theorem quarticWellSumFlow_neg_log_quarticGluingEarly {p r q : ι → ℝ}
   funext j
   split_ifs <;> ring
 
-/-- For `ρ > 0` the flow for time `log ρ` carries the late point back to the early point. -/
+/-- For $`\rho > 0` the flow for time {lean}`log ρ` carries the late point back to the early point.
+-/
 theorem quarticWellSumFlow_log_quarticGluingLate {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) {ρ : ℝ} (hρ : 0 < ρ) (u : ι → ℝ) :
     quarticWellSumFlow (Real.log ρ) (quarticGluingLate p r q ρ u) =
@@ -677,23 +704,23 @@ theorem quarticWellSumFlow_log_quarticGluingLate {p r q : ι → ℝ}
   funext j
   split_ifs <;> ring
 
-/-- For `ρ > 0` the early point lies on a trajectory from `p` to `q`. -/
+/-- For $`\rho > 0` the early point lies on a trajectory from {lean}`p` to {lean}`q`. -/
 theorem quarticGluingEarly_mem_quarticConnectingSet {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0) {ρ : ℝ}
     (hρ : 0 < ρ) (u : ι → ℝ) : quarticGluingEarly p r q ρ u ∈ quarticConnectingSet p q := by
   rw [quarticGluingEarly_of_pos p r q hρ]
   exact quarticTrajectoryPoint_mem_quarticConnectingSet hq hpq _
 
-/-- For `ρ > 0` the late point lies on a trajectory from `p` to `q`. -/
+/-- For $`\rho > 0` the late point lies on a trajectory from {lean}`p` to {lean}`q`. -/
 theorem quarticGluingLate_mem_quarticConnectingSet {p r q : ι → ℝ}
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0) {ρ : ℝ}
     (hρ : 0 < ρ) (u : ι → ℝ) : quarticGluingLate p r q ρ u ∈ quarticConnectingSet p q := by
   rw [quarticGluingLate_of_pos p r q hρ]
   exact quarticTrajectoryPoint_mem_quarticConnectingSet hq hpq _
 
-/-- **The broken end, early side.** At `ρ = 0` the early point is the point with time coordinates
-`u` on the first piece, from `p` to `r`, when the coordinates moving on the second piece start at
-`0` and those moving on the first piece stay put on the second. -/
+/-- *The broken end, early side.* At $`\rho = 0` the early point is the point with time coordinates
+{lean}`u` on the first piece, from {lean}`p` to {lean}`r`, when the coordinates moving on the second
+piece start at $`0` and those moving on the first piece stay put on the second. -/
 @[simp]
 theorem quarticGluingEarly_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i → r i = q i)
     (hrq : ∀ i, r i ≠ q i → r i = 0) (u : ι → ℝ) :
@@ -707,9 +734,9 @@ theorem quarticGluingEarly_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i �
   · rw [quarticTrajectoryPoint_apply_of_ne _ hpr', quarticGluingEarly_apply,
       ← hpr i hpr', ite_eq_right hpr', ite_eq_right hpr']
 
-/-- **The broken end, late side.** At `ρ = 0` the late point is the point with time coordinates
-`u` on the second piece, from `r` to `q`, when the coordinates moving on the first piece stay put on
-the second. -/
+/-- *The broken end, late side.* At $`\rho = 0` the late point is the point with time coordinates
+{lean}`u` on the second piece, from {lean}`r` to {lean}`q`, when the coordinates moving on the first
+piece stay put on the second. -/
 @[simp]
 theorem quarticGluingLate_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i → r i = q i) (u : ι → ℝ) :
     quarticGluingLate p r q 0 u = quarticTrajectoryPoint r q fun j ↦ u j := by
@@ -725,8 +752,8 @@ theorem quarticGluingLate_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i �
       ite_eq_right fun h ↦ hpr' (h.trans hrq'.symm), ite_eq_right hpr']
     simp [hrq']
 
-/-- The late point depends on the gluing parameter only through `ρ²`: the arriving coordinates
-approach `±1` at rate `2`. -/
+/-- The late point depends on the gluing parameter only through $`\rho^2`: the arriving coordinates
+approach $`\pm1` at rate $`2`. -/
 @[simp]
 theorem quarticGluingLate_neg (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
     quarticGluingLate p r q (-ρ) u = quarticGluingLate p r q ρ u := by
@@ -735,24 +762,25 @@ theorem quarticGluingLate_neg (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) :
 
 /-! ### Recovering the gluing parameter and the time coordinates -/
 
-/-- On a coordinate moving between `p` and `r` towards `q i = ±1`, the time coordinate is
-recovered from the early point. -/
+/-- On a coordinate moving between {lean}`p` and {lean}`r` towards $`q i = \pm1`, the time
+coordinate is recovered from the early point. -/
 theorem intervalBaseTimeCoordinate_abs_quarticGluingEarly {p r q : ι → ℝ} {i : ι}
     (hpq : p i ≠ q i) (hpr : p i ≠ r i) (hq : q i = -1 ∨ q i = 1) (ρ : ℝ) (u : ι → ℝ) :
     intervalBaseTimeCoordinate |quarticGluingEarly p r q ρ u i| = u i := by
   rw [quarticGluingEarly_apply, ite_eq_right hpq, ite_eq_right hpr,
     intervalBaseTimeCoordinate_abs_mul_intervalBaseOrbit hq, one_mul]
 
-/-- On a coordinate moving between `r` and `q` towards `q i = ±1`, the time coordinate is
-recovered from the late point. -/
+/-- On a coordinate moving between {lean}`r` and {lean}`q` towards $`q i = \pm1`, the time
+coordinate is recovered from the late point. -/
 theorem intervalBaseTimeCoordinate_abs_quarticGluingLate {p r q : ι → ℝ} {i : ι}
     (hpq : p i ≠ q i) (hpr : p i = r i) (hq : q i = -1 ∨ q i = 1) (ρ : ℝ) (u : ι → ℝ) :
     intervalBaseTimeCoordinate |quarticGluingLate p r q ρ u i| = u i := by
   rw [quarticGluingLate_apply, ite_eq_right hpq, ite_eq_left hpr,
     intervalBaseTimeCoordinate_abs_mul_intervalBaseOrbit hq, one_mul]
 
-/-- On a coordinate `i` moving between `r` and `q` towards `q i = ±1`, the gluing parameter is
-recovered from the early point `y` and the time coordinate as `e^{-u i} q i y i / √(1 - y i²)`. -/
+/-- On a coordinate {lean}`i` moving between {lean}`r` and {lean}`q` towards $`q i = \pm1`, the
+gluing parameter is recovered from the early point $`y` and the time coordinate as
+$`e^{-u i} q i y i / \sqrt{1 - y i^2}`. -/
 theorem exp_neg_mul_mul_quarticGluingEarly_div_sqrt_one_sub_sq {p r q : ι → ℝ} {i : ι}
     (hpq : p i ≠ q i) (hpr : p i = r i) (hq : q i = -1 ∨ q i = 1) (ρ : ℝ) (u : ι → ℝ) :
     Real.exp (-u i) * (q i * quarticGluingEarly p r q ρ u i /
@@ -761,9 +789,9 @@ theorem exp_neg_mul_mul_quarticGluingEarly_div_sqrt_one_sub_sq {p r q : ι → �
   rcases hq with h | h <;> simp only [h, neg_one_mul, neg_neg, neg_sq, one_mul] <;>
     simp [Real.mul_inv_sqrt_one_add_sq_div_sqrt_one_sub_sq, Real.exp_neg]
 
-/-- On a coordinate `i` moving between `p` and `r` towards `q i = ±1`, the absolute value of the
-gluing parameter is recovered from the late point `y` and the time coordinate as
-`e^{u i} √(1 - y i²) / |y i|`. -/
+/-- On a coordinate {lean}`i` moving between {lean}`p` and {lean}`r` towards $`q i = \pm1`, the
+absolute value of the gluing parameter is recovered from the late point $`y` and the time coordinate
+as $`e^{u i} \sqrt{1 - y i^2} / |y i|`. -/
 theorem exp_mul_sqrt_one_sub_quarticGluingLate_sq_div_abs {p r q : ι → ℝ} {i : ι}
     (hpq : p i ≠ q i) (hpr : p i ≠ r i) (hq : q i = -1 ∨ q i = 1) (ρ : ℝ) (u : ι → ℝ) :
     Real.exp (u i) * (√(1 - quarticGluingLate p r q ρ u i ^ 2) /
@@ -774,10 +802,10 @@ theorem exp_mul_sqrt_one_sub_quarticGluingLate_sq_div_abs {p r q : ι → ℝ} {
     rw [abs_of_pos (by positivity), Real.sqrt_one_sub_sq_div_inv_sqrt_one_add_sq]
     simp [abs_mul, Real.exp_neg]
 
-/-- **The glued pair determines its parameters.** For gluing parameters `ρ₁, ρ₂ ≥ 0`, the glued
-pairs agree exactly when the time coordinates agree on every moving coordinate with `q i ≠ 0`,
-and the gluing parameters agree as soon as some coordinate moves towards a nonzero `q i`. On a
-moving coordinate with `q i = 0` both points vanish whatever the parameters. -/
+/-- *The glued pair determines its parameters.* For gluing parameters $`\rho_1, \rho_2 \ge 0`, the
+glued pairs agree exactly when the time coordinates agree on every moving coordinate with
+$`q i \ne 0`, and the gluing parameters agree as soon as some coordinate moves towards a nonzero
+$`q(i)`. On a moving coordinate with $`q(i) = 0` both points vanish whatever the parameters. -/
 theorem quarticGluingEarly_eq_and_quarticGluingLate_eq_iff {p r q : ι → ℝ} {ρ₁ ρ₂ : ℝ}
     (hρ₁ : 0 ≤ ρ₁) (hρ₂ : 0 ≤ ρ₂) {u₁ u₂ : ι → ℝ} :
     quarticGluingEarly p r q ρ₁ u₁ = quarticGluingEarly p r q ρ₂ u₂ ∧
@@ -835,31 +863,33 @@ private theorem contDiff_quarticGluingLate_apply {E : Type*} [NormedAddCommGroup
   · exact contDiff_const.mul ((ContDiff.exp hu.neg).mul hρ).inv_sqrt_one_add_sq
 
 /-- The early point is smooth in the gluing parameter and the time coordinates jointly, including
-at the break `ρ = 0`. -/
+at the break $`\rho = 0`. -/
 theorem contDiff_quarticGluingEarly [Fintype ι] {n : WithTop ℕ∞} (p r q : ι → ℝ) :
     ContDiff ℝ n fun x : ℝ × (ι → ℝ) ↦ quarticGluingEarly p r q x.1 x.2 :=
   contDiff_pi.2 fun i ↦ contDiff_quarticGluingEarly_apply p r q i contDiff_fst (by fun_prop)
 
 /-- The late point is smooth in the gluing parameter and the time coordinates jointly, including
-at the break `ρ = 0`. -/
+at the break $`\rho = 0`. -/
 theorem contDiff_quarticGluingLate [Fintype ι] {n : WithTop ℕ∞} (p r q : ι → ℝ) :
     ContDiff ℝ n fun x : ℝ × (ι → ℝ) ↦ quarticGluingLate p r q x.1 x.2 :=
   contDiff_pi.2 fun i ↦ contDiff_quarticGluingLate_apply p r q i contDiff_fst (by fun_prop)
 
-/-- Coordinate `i` of the early point depends on the time coordinates only through `u i`. The
-continuity theorems below use this to apply the smoothness of one coordinate on `ℝ × ℝ`, since
-`ι → ℝ` carries no normed space structure without `Fintype ι`. -/
+/-- Coordinate {lean}`i` of the early point depends on the time coordinates only through
+{lean}`u i`. The continuity theorems below use this to apply the smoothness of one coordinate on
+$`\mathbb{R} \times \mathbb{R}`, since $`\iota \to \mathbb{R}` carries no normed space structure
+without {lean}`Fintype ι`. -/
 private theorem quarticGluingEarly_apply_const (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) (i : ι) :
     quarticGluingEarly p r q ρ (fun _ ↦ u i) i = quarticGluingEarly p r q ρ u i := by
   simp only [quarticGluingEarly_apply]
 
-/-- Coordinate `i` of the late point depends on the time coordinates only through `u i`. -/
+/-- Coordinate {lean}`i` of the late point depends on the time coordinates only through {lean}`u i`.
+-/
 private theorem quarticGluingLate_apply_const (p r q : ι → ℝ) (ρ : ℝ) (u : ι → ℝ) (i : ι) :
     quarticGluingLate p r q ρ (fun _ ↦ u i) i = quarticGluingLate p r q ρ u i := by
   simp only [quarticGluingLate_apply]
 
 /-- The early point depends continuously on the gluing parameter and the time coordinates
-jointly, including at the break `ρ = 0`. -/
+jointly, including at the break $`\rho = 0`. -/
 theorem continuous_quarticGluingEarly (p r q : ι → ℝ) :
     Continuous fun x : ℝ × (ι → ℝ) ↦ quarticGluingEarly p r q x.1 x.2 :=
   continuous_pi fun i ↦
@@ -869,7 +899,7 @@ theorem continuous_quarticGluingEarly (p r q : ι → ℝ) :
       fun x ↦ quarticGluingEarly_apply_const p r q x.1 x.2 i
 
 /-- The late point depends continuously on the gluing parameter and the time coordinates
-jointly, including at the break `ρ = 0`. -/
+jointly, including at the break $`\rho = 0`. -/
 theorem continuous_quarticGluingLate (p r q : ι → ℝ) :
     Continuous fun x : ℝ × (ι → ℝ) ↦ quarticGluingLate p r q x.1 x.2 :=
   continuous_pi fun i ↦
@@ -878,8 +908,8 @@ theorem continuous_quarticGluingLate (p r q : ι → ℝ) :
         (continuous_fst.prodMk ((continuous_apply i).comp continuous_snd))).congr
       fun x ↦ quarticGluingLate_apply_const p r q x.1 x.2 i
 
-/-- **Convergence to the broken trajectory, early side.** As the gluing parameter tends to `0`,
-the early point tends to the point with time coordinates `u` on the first piece. -/
+/-- *Convergence to the broken trajectory, early side.* As the gluing parameter tends to $`0`,
+the early point tends to the point with time coordinates {lean}`u` on the first piece. -/
 theorem tendsto_quarticGluingEarly_nhds_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i → r i = q i)
     (hrq : ∀ i, r i ≠ q i → r i = 0) (u : ι → ℝ) :
     Tendsto (fun ρ ↦ quarticGluingEarly p r q ρ u) (𝓝 0)
@@ -888,8 +918,8 @@ theorem tendsto_quarticGluingEarly_nhds_zero {p r q : ι → ℝ} (hpr : ∀ i, 
   exact ((continuous_quarticGluingEarly p r q).comp
     (continuous_id.prodMk continuous_const)).tendsto 0
 
-/-- **Convergence to the broken trajectory, late side.** As the gluing parameter tends to `0`,
-the late point tends to the point with time coordinates `u` on the second piece. -/
+/-- *Convergence to the broken trajectory, late side.* As the gluing parameter tends to $`0`,
+the late point tends to the point with time coordinates {lean}`u` on the second piece. -/
 theorem tendsto_quarticGluingLate_nhds_zero {p r q : ι → ℝ} (hpr : ∀ i, p i ≠ r i → r i = q i)
     (u : ι → ℝ) :
     Tendsto (fun ρ ↦ quarticGluingLate p r q ρ u) (𝓝 0)
@@ -898,9 +928,9 @@ theorem tendsto_quarticGluingLate_nhds_zero {p r q : ι → ℝ} (hpr : ∀ i, p
   exact ((continuous_quarticGluingLate p r q).comp
     (continuous_id.prodMk continuous_const)).tendsto 0
 
-/-- **Departure at rate `1`.** At the break, the early point moves off the first piece linearly in
-the gluing parameter: each coordinate moving between `r` and `q` has velocity `q i * e^{u i}`,
-nonzero when `q i ≠ 0`, and the other coordinates have velocity zero. -/
+/-- *Departure at rate $`1`.* At the break, the early point moves off the first piece linearly in
+the gluing parameter: each coordinate moving between {lean}`r` and {lean}`q` has velocity
+$`q(i) \cdot e^{u(i)}`, nonzero when $`q i \ne 0`, and the other coordinates have velocity zero. -/
 theorem hasDerivAt_quarticGluingEarly_zero (p r q : ι → ℝ) (u : ι → ℝ) :
     HasDerivAt (fun ρ ↦ quarticGluingEarly p r q ρ u)
       (fun i ↦ if p i ≠ q i ∧ p i = r i then q i * Real.exp (u i) else 0) 0 := by
@@ -923,7 +953,7 @@ theorem hasDerivAt_quarticGluingEarly_zero (p r q : ι → ℝ) (u : ι → ℝ)
       ite_eq_right fun h : p i ≠ q i ∧ p i = r i ↦ hpr h.2]
     exact hasDerivAt_const _ _
 
-/-- **Arrival at rate `2`.** At the break, the late point has derivative zero in the gluing
+/-- *Arrival at rate $`2`.* At the break, the late point has derivative zero in the gluing
 parameter. -/
 theorem hasDerivAt_quarticGluingLate_zero (p r q : ι → ℝ) (u : ι → ℝ) :
     HasDerivAt (fun ρ ↦ quarticGluingLate p r q ρ u) 0 0 := by

@@ -9,18 +9,21 @@ public import TauCeti.Topology.Algebra.Module.ProjectionGraph
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Algebra.Module.Determinant
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of graph-straightening charts
 
-The ambient chart `ContinuousLinearMap.projectionGraphChart` and its inverse inherit
-the differentiability of the graph map `g` at the projected point. Both have
-explicit linear-shear differentials. In particular, a graph map with zero derivative gives
-an ambient chart with identity derivative, as needed to identify the tangent space of a
-local invariant disk. When the derivative of `g` takes values in the kernel of `P`, the inverse
-chart preserves volume: its Jacobian determinant is `1`. Over a ball,
-`ContinuousLinearMap.exists_projectionGraphChart_ball` collects these facts into a smooth chart,
-tangent to the identity, that straightens a graph tangent to the range of an idempotent `P`.
+The ambient chart {name}`ContinuousLinearMap.projectionGraphChart` and its inverse inherit the
+differentiability of the graph map $`g` at the projected point. Both have explicit linear-shear
+differentials. In particular, a graph map with zero derivative gives an ambient chart with identity
+derivative, as needed to identify the tangent space of a local invariant disk. When the derivative
+of $`g` takes values in the kernel of $`P`, the inverse chart preserves volume: its Jacobian
+determinant is $`1`. Over a ball, {forward}`ContinuousLinearMap.exists_projectionGraphChart_ball`
+collects these facts into a smooth chart, tangent to the identity, that straightens a graph tangent
+to the range of an idempotent $`P`.
 -/
 
 public section
@@ -36,7 +39,7 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   {U : Set E} (hU : IsOpen U) (hg : ContinuousOn g (P.range ∩ U))
   (hPg : ∀ v ∈ (P.range : Set E) ∩ U, P (g v) = 0)
 
-/-- The graph chart is `C^n` wherever `g` is `C^n` at the projected point. -/
+/-- The graph chart is $`C^n` wherever {lean}`g` is $`C^n` at the projected point. -/
 theorem contDiffAt_projectionGraphChart {n : ℕ∞ω} {z : E}
     (hgs : ContDiffAt 𝕜 n g (P z)) :
     ContDiffAt 𝕜 n (P.projectionGraphChart g hU hg hPg) z := by
@@ -44,7 +47,7 @@ theorem contDiffAt_projectionGraphChart {n : ℕ∞ω} {z : E}
   ext w
   simp
 
-/-- The inverse chart is `C^n` wherever `g` is `C^n` at the projected point. -/
+/-- The inverse chart is $`C^n` wherever {lean}`g` is $`C^n` at the projected point. -/
 theorem contDiffAt_projectionGraphChart_symm {n : ℕ∞ω} {z : E}
     (hgs : ContDiffAt 𝕜 n g (P z)) :
     ContDiffAt 𝕜 n (P.projectionGraphChart g hU hg hPg).symm z := by
@@ -70,9 +73,10 @@ theorem hasFDerivAt_projectionGraphChart_symm {z : E} {D : E →L[𝕜] E}
   ext w
   simp
 
-/-- **The inverse graph chart preserves volume.** When the differential `D` of `g` takes values
-in the kernel of `P`, the differential `1 + D ∘ P` of the inverse chart has determinant
-`det (1 + P ∘ D) = 1`, by the Weinstein–Aronszajn identity `LinearMap.det_one_add_comp_comm`. -/
+/-- *The inverse graph chart preserves volume.* When the differential {lean}`D` of {lean}`g` takes
+values in the kernel of {lean}`P`, the differential $`1 + D \circ P` of the inverse chart has
+determinant $`\det (1 + P \circ D) = 1`, by the Weinstein–Aronszajn identity
+{name}`LinearMap.det_one_add_comp_comm`. -/
 theorem det_fderiv_projectionGraphChart_symm [FiniteDimensional 𝕜 E] {z : E} {D : E →L[𝕜] E}
     (hgs : HasFDerivAt g D (P z)) (hPD : P ∘L D = 0) :
     (fderiv 𝕜 (P.projectionGraphChart g hU hg hPg).symm z).det = 1 := by
@@ -81,11 +85,12 @@ theorem det_fderiv_projectionGraphChart_symm [FiniteDimensional 𝕜 E] {z : E} 
   rw [(P.hasFDerivAt_projectionGraphChart_symm g hU hg hPg hgs).fderiv]
   simpa [det, ← Module.End.one_eq_id] using h
 
-/-- **A graph chart over a ball.** Let `P` be idempotent and `g` a continuous map with values in
-the kernel of `P`, with zero derivative at `0` and `C^n` on the closed ball of radius `ρ`. Then
-the graph chart `z ↦ z - g (P z)` over the ball of radius `ρ` is a `C^n` ambient chart, with `C^n`
-inverse, on the cylinder `P ⁻¹' ball 0 ρ`. It has identity derivative at `0` and carries the graph
-of `g` over `range P ∩ closedBall 0 ρ` onto `range P`. -/
+/-- *A graph chart over a ball.* Let {lean}`P` be idempotent and {lean}`g` a continuous map with
+values in the kernel of {lean}`P`, with zero derivative at $`0` and $`C^n` on the closed ball of
+radius {lean}`ρ`. Then the graph chart {lean}`fun z ↦ z - g (P z)` over the ball of radius {lean}`ρ`
+is a $`C^n` ambient chart, with $`C^n` inverse, on the cylinder {lean}`P ⁻¹' Metric.ball 0 ρ`. It
+has identity derivative at $`0` and carries the graph of {lean}`g` over
+{lean}`range P ∩ Metric.closedBall 0 ρ` onto {lean}`range P`. -/
 theorem exists_projectionGraphChart_ball (hP : IsIdempotentElem P) (hgc : Continuous g)
     (hgP : ∀ v, P (g v) = 0) (hgd : HasFDerivAt g (0 : E →L[𝕜] E) 0) {n : ℕ∞ω} {ρ : ℝ}
     (hgs : ∀ v ∈ Metric.closedBall (0 : E) ρ, ContDiffAt 𝕜 n g v) :

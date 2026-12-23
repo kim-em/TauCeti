@@ -13,19 +13,24 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First variation of a quadratic action with square-integrable velocity
 
-`hasDerivAt_quadraticAction_affine` gives the derivative of the quadratic action under
-affine variations of a continuous position and a square-integrable velocity. The coefficient
-derivatives in the position variable admit uniform bounds on a set containing the variations.
+{forward (full := TauCeti.hasDerivAt_quadraticAction_affine)}`hasDerivAt_quadraticAction_affine`
+gives the derivative of the quadratic action under affine variations of a continuous position and a
+square-integrable velocity. The coefficient derivatives in the position variable admit uniform
+bounds on a set containing the variations.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.2.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.2.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

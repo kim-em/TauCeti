@@ -15,52 +15,57 @@ import TauCeti.Analysis.Calculus.Morse.SumAddProd
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper Morse function on the plane with a saddle connection
 
 On the Euclidean plane, the function
 
-`f(x, y) = x² / 2 - log (1 + x²) + y² / 2 - 2 y² / ((1 + y²) (1 + 4 (x - 1)²))`
+$`f(x, y) = x^2 / 2 - \log (1 + x^2) + y^2 / 2 - 2 y^2 / ((1 + y^2) (1 + 4 (x - 1)^2))`
 
-(`TauCeti.saddlePairPotential`) satisfies the hypotheses of the genericity theorem
-`TauCeti.exists_isMorseSmale_perturb`: it is smooth, its gradient is globally Lipschitz, its
-sublevel sets are compact, and it has five critical points, all nondegenerate: `(-1, 0)`,
-`(1, 1)`, `(1, -1)` and the saddles `(0, 0)` and `(1, 0)`.
+({forward}`TauCeti.saddlePairPotential`) satisfies the hypotheses of the genericity theorem
+{name}`TauCeti.exists_isMorseSmale_perturb`: it is smooth, its gradient is globally Lipschitz, its
+sublevel sets are compact, and it has five critical points, all nondegenerate: $`(-1, 0)`,
+$`(1, 1)`, $`(1, -1)` and the saddles $`(0, 0)` and $`(1, 0)`.
 
-* **It is not Morse–Smale.** The axis `y = 0` is invariant under the negative gradient flow, and on
-  it the flow is `x' = x (1 - x²) / (1 + x²)`, solved by `x = 2 / (e⁻ᵗ + √(e⁻²ᵗ + 4))`. This
-  trajectory runs from the saddle `(0, 0)` to the saddle `(1, 0)`, of the same Morse index, so the
-  flow is not Morse–Smale (`TauCeti.not_isMorseSmale_saddlePairPotential`).
-* **It has Morse–Smale perturbations arbitrarily close to it.** The genericity theorem gives one
-  finite family of smooth admissible perturbations and parameters arbitrarily close to `0` for
+* *It is not Morse–Smale.* The axis $`y = 0` is invariant under the negative gradient flow, and on
+  it the flow is $`x' = x (1 - x^2) / (1 + x^2)`, solved by
+  $`x = 2 / (e^{-t} + \sqrt{e^{-2t} + 4})`. This trajectory runs from the saddle $`(0, 0)` to the
+  saddle $`(1, 0)`, of the same Morse index, so the flow is not Morse–Smale
+  ({forward}`TauCeti.not_isMorseSmale_saddlePairPotential`).
+* *It has Morse–Smale perturbations arbitrarily close to it.* The genericity theorem gives one
+  finite family of smooth admissible perturbations and parameters arbitrarily close to $`0` for
   which the perturbed function has the same critical points, is Morse–Smale, and has no
-  trajectory from `(0, 0)` to `(1, 0)`
-  (`TauCeti.exists_isMorseSmale_perturb_saddlePairPotential`).
+  trajectory from $`(0, 0)` to $`(1, 0)`
+  ({forward}`TauCeti.exists_isMorseSmale_perturb_saddlePairPotential`).
 
-The function is of the form `A x + B y + C x * D y`, so its gradient, its Hessian and the Morse
-indices of its critical points are computed by `TauCeti.sumAddProd`.
+The function is of the form $`A(x) + B(y) + C(x) \cdot D(y)`, so its gradient, its Hessian and the
+Morse indices of its critical points are computed by {name}`TauCeti.sumAddProd`.
 
 ## Main results
 
-* `TauCeti.lipschitzWith_gradient_saddlePairPotential`: the gradient is `102`-Lipschitz.
-* `TauCeti.fderiv_saddlePairPotential_eq_zero_iff`,
-  `TauCeti.fderiv_saddlePairPotential_zero_zero`, `TauCeti.fderiv_saddlePairPotential_one_zero`,
-  `TauCeti.isNondegenerateCriticalPoint_saddlePairPotential`,
-  `TauCeti.finite_setOf_fderiv_saddlePairPotential_eq_zero`,
-  `TauCeti.morseIndex_saddlePairPotential_zero_zero`,
-  `TauCeti.morseIndex_saddlePairPotential_one_zero`: the
-  five critical points, their nondegeneracy, and the two saddles.
-* `TauCeti.isCompact_sublevel_saddlePairPotential`: the sublevel sets are compact.
-* `TauCeti.mem_unstableSet_inter_stableSet_saddlePairPotential`: the saddle connection.
-* `TauCeti.not_isMorseSmale_saddlePairPotential`: the function is not Morse–Smale.
-* `TauCeti.exists_isMorseSmale_perturb_saddlePairPotential`: it has Morse–Smale perturbations by
-  one admissible family, with parameters arbitrarily close to `0`, and they have no trajectory
-  between the two saddles.
+* {forward}`TauCeti.lipschitzWith_gradient_saddlePairPotential`: the gradient is $`102`-Lipschitz.
+* {forward}`TauCeti.fderiv_saddlePairPotential_eq_zero_iff`,
+  {forward}`TauCeti.fderiv_saddlePairPotential_zero_zero`,
+  {forward}`TauCeti.fderiv_saddlePairPotential_one_zero`,
+  {forward}`TauCeti.isNondegenerateCriticalPoint_saddlePairPotential`,
+  {forward}`TauCeti.finite_setOf_fderiv_saddlePairPotential_eq_zero`,
+  {forward}`TauCeti.morseIndex_saddlePairPotential_zero_zero`,
+  {forward}`TauCeti.morseIndex_saddlePairPotential_one_zero`: the five critical points, their
+  nondegeneracy, and the two saddles.
+* {forward}`TauCeti.isCompact_sublevel_saddlePairPotential`: the sublevel sets are compact.
+* {forward}`TauCeti.mem_unstableSet_inter_stableSet_saddlePairPotential`: the saddle connection.
+* {forward}`TauCeti.not_isMorseSmale_saddlePairPotential`: the function is not Morse–Smale.
+* {forward}`TauCeti.exists_isMorseSmale_perturb_saddlePairPotential`: it has Morse–Smale
+  perturbations by one admissible family, with parameters arbitrarily close to $`0`, and they have
+  no trajectory between the two saddles.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (the Smale condition and its genericity).
 -/
 
@@ -73,13 +78,13 @@ namespace TauCeti
 
 /-! ### The four functions of one variable -/
 
-/-- `A x = x² / 2 - log (1 + x²)`, a double well with wells at `±1` and a hill at `0`. -/
+/-- $`A x = x^2 / 2 - \log (1 + x^2)`, a double well with wells at $`\pm1` and a hill at $`0`. -/
 private noncomputable def potA (x : ℝ) : ℝ := x ^ 2 / 2 - Real.log (1 + x ^ 2)
 
-/-- `C x = -2 / (1 + 4 (x - 1)²)`, a negative bump at `1`. -/
+/-- $`C x = -2 / (1 + 4 (x - 1)^2)`, a negative bump at $`1`. -/
 private noncomputable def potC (x : ℝ) : ℝ := -2 / (1 + 4 * (x - 1) ^ 2)
 
-/-- `D y = y² / (1 + y²)`. -/
+/-- $`D y = y^2 / (1 + y^2)`. -/
 private noncomputable def potD (y : ℝ) : ℝ := y ^ 2 / (1 + y ^ 2)
 
 private theorem one_add_sq_pos (x : ℝ) : 0 < 1 + x ^ 2 := by positivity
@@ -196,8 +201,8 @@ private theorem contDiff_potD {n : WithTop ℕ∞} : ContDiff ℝ n potD :=
 
 /-! ### The function -/
 
-/-- The function `x² / 2 - log (1 + x²) + y² / 2 - 2 y² / ((1 + y²) (1 + 4 (x - 1)²))` on the
-Euclidean plane. -/
+/-- The function $`x^2 / 2 - \log (1 + x^2) + y^2 / 2 - 2 y^2 / ((1 + y^2) (1 + 4 (x - 1)^2))` on
+the Euclidean plane. -/
 noncomputable def saddlePairPotential (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   z 0 ^ 2 / 2 - Real.log (1 + z 0 ^ 2) + z 1 ^ 2 / 2 -
     2 * z 1 ^ 2 / ((1 + z 1 ^ 2) * (1 + 4 * (z 0 - 1) ^ 2))
@@ -222,8 +227,9 @@ theorem contDiff_saddlePairPotential {n : WithTop ℕ∞} : ContDiff ℝ n saddl
   rw [saddlePairPotential_eq]
   exact contDiff_sumAddProd contDiff_potA (by fun_prop) contDiff_potC contDiff_potD
 
-/-- The critical points off the axis `y = 0`, from the two critical point equations cleared of
-denominators: `(1 + y²)² (1 + 4 (x - 1)²) = 4` forces `x > 0`, then `x = 1` and `y = ±1`. -/
+/-- The critical points off the axis $`y = 0`, from the two critical point equations cleared of
+denominators: $`(1 + y^2)^2 (1 + 4 (x - 1)^2) = 4` forces $`x > 0`, then $`x = 1` and $`y = \pm1`.
+-/
 private theorem eq_one_and_sq_eq_one_of_ne_zero {x y : ℝ} (hy0 : y ≠ 0)
     (e1 : x * (x ^ 2 - 1) * (1 + 4 * (x - 1) ^ 2) ^ 2 * (1 + y ^ 2) +
       16 * (x - 1) * y ^ 2 * (1 + x ^ 2) = 0)
@@ -254,8 +260,8 @@ private theorem eq_one_and_sq_eq_one_of_ne_zero {x y : ℝ} (hy0 : y ≠ 0)
     exact (mul_eq_zero.1 h0).resolve_right (by positivity)
   exact ⟨rfl, (mul_eq_zero.1 hy1).imp (fun h ↦ by linarith) fun h ↦ by linarith⟩
 
-/-- **The critical points.** The function has exactly five critical points: `(0, 0)`, `(1, 0)`,
-`(-1, 0)`, `(1, 1)` and `(1, -1)`. -/
+/-- *The critical points.* The function has exactly five critical points: $`(0, 0)`, $`(1, 0)`,
+$`(-1, 0)`, $`(1, 1)` and $`(1, -1)`. -/
 theorem fderiv_saddlePairPotential_eq_zero_iff {z : EuclideanSpace ℝ (Fin 2)} :
     fderiv ℝ saddlePairPotential z = 0 ↔
       (z 0 = 0 ∧ z 1 = 0) ∨ (z 0 = 1 ∧ z 1 = 0) ∨ (z 0 = -1 ∧ z 1 = 0) ∨
@@ -326,7 +332,8 @@ private theorem abs_deriv_deriv_potD_le (y : ℝ) :
     nlinarith [mul_nonneg hu hu, mul_nonneg hu (mul_nonneg hu hu)]
   exact abs_div_le_of_abs_le (by positivity) (abs_le.2 ⟨by linarith, by linarith⟩)
 
-/-- The bounds on `C'` and `C''` are the bounds on `D'` and `D''` at `2 (x - 1)`, rescaled. -/
+/-- The bounds on $`C'` and $`C''` are the bounds on $`D'` and $`D''` at {lean}`2 * (x - 1)`,
+rescaled. -/
 private theorem abs_deriv_potC_le (x : ℝ) :
     |16 * (x - 1) / (1 + 4 * (x - 1) ^ 2) ^ 2| ≤ 4 := by
   have h : 16 * (x - 1) / (1 + 4 * (x - 1) ^ 2) ^ 2 =
@@ -341,7 +348,7 @@ private theorem abs_deriv_deriv_potC_le (x : ℝ) :
   rw [h, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 8)]
   linarith [abs_deriv_deriv_potD_le (2 * (x - 1))]
 
-/-- **The gradient is Lipschitz.** -/
+/-- *The gradient is Lipschitz.* -/
 theorem lipschitzWith_gradient_saddlePairPotential :
     LipschitzWith (2 * 51) (∇ saddlePairPotential) := by
   rw [saddlePairPotential_eq]
@@ -360,7 +367,7 @@ theorem lipschitzWith_gradient_saddlePairPotential :
 
 /-! ### Nondegeneracy, Morse indices and compact sublevels -/
 
-/-- The diagonal Hessian entry `A'' x + C'' x * D y`, in closed form. -/
+/-- The diagonal Hessian entry $`A''(x) + C''(x) \cdot D(y)`, in closed form. -/
 private theorem hessA_eq (z : EuclideanSpace ℝ (Fin 2)) :
     deriv (deriv potA) (z 0) + deriv (deriv potC) (z 0) * potD (z 1) =
       1 - 2 * (1 - z 0 ^ 2) / (1 + z 0 ^ 2) ^ 2 +
@@ -368,19 +375,19 @@ private theorem hessA_eq (z : EuclideanSpace ℝ (Fin 2)) :
           (z 1 ^ 2 / (1 + z 1 ^ 2)) := by
   rw [deriv_deriv_potA, deriv_deriv_potC, potD]
 
-/-- The off-diagonal Hessian entry `C' x * D' y`, in closed form. -/
+/-- The off-diagonal Hessian entry $`C'(x) \cdot D'(y)`, in closed form. -/
 private theorem hessB_eq (z : EuclideanSpace ℝ (Fin 2)) :
     deriv potC (z 0) * deriv potD (z 1) =
       16 * (z 0 - 1) / (1 + 4 * (z 0 - 1) ^ 2) ^ 2 * (2 * z 1 / (1 + z 1 ^ 2) ^ 2) := by
   rw [deriv_potC, deriv_potD]
 
-/-- The diagonal Hessian entry `B'' y + C x * D'' y`, in closed form. -/
+/-- The diagonal Hessian entry $`B''(y) + C(x) \cdot D''(y)`, in closed form. -/
 private theorem hessD_eq (z : EuclideanSpace ℝ (Fin 2)) :
     deriv (deriv fun y : ℝ ↦ y ^ 2 / 2) (z 1) + potC (z 0) * deriv (deriv potD) (z 1) =
       1 + -2 / (1 + 4 * (z 0 - 1) ^ 2) * (2 * (1 - 3 * z 1 ^ 2) / (1 + z 1 ^ 2) ^ 3) := by
   rw [deriv_sq_div_two, deriv_id'', deriv_deriv_potD, potC]
 
-/-- **The critical points are nondegenerate.** -/
+/-- *The critical points are nondegenerate.* -/
 theorem isNondegenerateCriticalPoint_saddlePairPotential {z : EuclideanSpace ℝ (Fin 2)}
     (hz : fderiv ℝ saddlePairPotential z = 0) :
     IsNondegenerateCriticalPoint saddlePairPotential z := by
@@ -392,7 +399,7 @@ theorem isNondegenerateCriticalPoint_saddlePairPotential {z : EuclideanSpace ℝ
     rw [hessA_eq, hessB_eq, hessD_eq, h0, h1]
     norm_num
 
-/-- **The function is a Morse function**: every critical point is nondegenerate. -/
+/-- *The function is a Morse function*: every critical point is nondegenerate. -/
 theorem hasNondegenerateCriticalPointsOn_saddlePairPotential :
     HasNondegenerateCriticalPointsOn saddlePairPotential univ :=
   hasNondegenerateCriticalPointsOn_iff.2 fun _ _ hz ↦
@@ -409,12 +416,12 @@ theorem finite_setOf_fderiv_saddlePairPotential_eq_zero :
     ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ <;>
     rw [key _ _ h0 h1] <;> simp
 
-/-- The saddle `(0, 0)` is a critical point. -/
+/-- The saddle $`(0, 0)` is a critical point. -/
 theorem fderiv_saddlePairPotential_zero_zero :
     fderiv ℝ saddlePairPotential !₂[0, 0] = 0 :=
   fderiv_saddlePairPotential_eq_zero_iff.2 (Or.inl ⟨by simp, by simp⟩)
 
-/-- The saddle `(1, 0)` is a critical point. -/
+/-- The saddle $`(1, 0)` is a critical point. -/
 theorem fderiv_saddlePairPotential_one_zero :
     fderiv ℝ saddlePairPotential !₂[1, 0] = 0 :=
   fderiv_saddlePairPotential_eq_zero_iff.2 (Or.inr (Or.inl ⟨by simp, by simp⟩))
@@ -422,8 +429,8 @@ theorem fderiv_saddlePairPotential_one_zero :
 private theorem zero_zero_ne_one_zero : (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) ≠ !₂[1, 0] :=
   fun he ↦ by simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) he
 
-/-- At `(0, 0)` and `(1, 0)` the Hessian determinant is `-1 / 5` and `-3`, so both points have
-Morse index `1`. -/
+/-- At $`(0, 0)` and $`(1, 0)` the Hessian determinant is $`-1 / 5` and $`-3`, so both points have
+Morse index $`1`. -/
 private theorem morseIndex_saddlePairPotential_of_eq_zero {z : EuclideanSpace ℝ (Fin 2)}
     (h0 : z 0 = 0 ∨ z 0 = 1) (h1 : z 1 = 0) : morseIndex saddlePairPotential z = 1 := by
   rw [saddlePairPotential_eq]
@@ -432,17 +439,18 @@ private theorem morseIndex_saddlePairPotential_of_eq_zero {z : EuclideanSpace �
   rw [hessA_eq, hessB_eq, hessD_eq, h1]
   rcases h0 with h0 | h0 <;> rw [h0] <;> norm_num
 
-/-- The critical point `(0, 0)` is a saddle. -/
+/-- The critical point $`(0, 0)` is a saddle. -/
 theorem morseIndex_saddlePairPotential_zero_zero :
     morseIndex saddlePairPotential !₂[0, 0] = 1 :=
   morseIndex_saddlePairPotential_of_eq_zero (Or.inl (by simp)) (by simp)
 
-/-- The critical point `(1, 0)` is a saddle. -/
+/-- The critical point $`(1, 0)` is a saddle. -/
 theorem morseIndex_saddlePairPotential_one_zero :
     morseIndex saddlePairPotential !₂[1, 0] = 1 :=
   morseIndex_saddlePairPotential_of_eq_zero (Or.inr (by simp)) (by simp)
 
-/-- **The sublevel sets are compact.** The function is at least `(x² + y²) / 4 - 5 / 4 - log 4`. -/
+/-- *The sublevel sets are compact.* The function is at least $`(x^2 + y^2) / 4 - 5 / 4 - \log 4`.
+-/
 theorem isCompact_sublevel_saddlePairPotential (c : ℝ) :
     IsCompact {z | saddlePairPotential z ≤ c} := by
   refine Metric.isCompact_of_isClosed_isBounded
@@ -465,7 +473,8 @@ theorem isCompact_sublevel_saddlePairPotential (c : ℝ) :
 
 /-! ### The saddle connection -/
 
-/-- The first coordinate `2 / (e⁻ᵗ + √(e⁻²ᵗ + 4))` of the trajectory along the axis `y = 0`. -/
+/-- The first coordinate $`2 / (e^{-t} + \sqrt{e^{-2t} + 4})` of the trajectory along the axis
+$`y = 0`. -/
 private noncomputable def connX (t : ℝ) : ℝ :=
   2 / (Real.exp (-t) + √(Real.exp (-t) ^ 2 + 4))
 
@@ -493,7 +502,7 @@ private theorem hasDerivAt_connX (t : ℝ) :
   field_simp
   ring
 
-/-- The trajectory `(2 / (e⁻ᵗ + √(e⁻²ᵗ + 4)), 0)` along the invariant axis `y = 0`. -/
+/-- The trajectory $`(2 / (e^{-t} + \sqrt{e^{-2t} + 4}), 0)` along the invariant axis $`y = 0`. -/
 private noncomputable def saddleConnection (t : ℝ) : EuclideanSpace ℝ (Fin 2) := !₂[connX t, 0]
 
 private theorem saddleConnection_eq_smul :
@@ -537,8 +546,8 @@ private theorem tendsto_connX_atTop : Tendsto connX atTop (𝓝 1) := by
   unfold connX
   simpa [Function.comp_def] using h
 
-/-- **The saddle connection.** The point `(2 / (1 + √5), 0)` lies on a trajectory from the saddle
-`(0, 0)` to the saddle `(1, 0)`. -/
+/-- *The saddle connection.* The point $`(2 / (1 + \sqrt{5}), 0)` lies on a trajectory from the
+saddle $`(0, 0)` to the saddle $`(1, 0)`. -/
 theorem mem_unstableSet_inter_stableSet_saddlePairPotential :
     !₂[2 / (1 + √5), 0] ∈
       Flow.unstableSet (negativeGradientFlow saddlePairPotential
@@ -555,8 +564,8 @@ theorem mem_unstableSet_inter_stableSet_saddlePairPotential :
   exact ⟨Flow.mem_unstableSet.2 (((hc.tendsto 0).comp tendsto_connX_atBot).congr hflow),
     Flow.mem_stableSet.2 (((hc.tendsto 1).comp tendsto_connX_atTop).congr hflow)⟩
 
-/-- **The function is not Morse–Smale.** Its negative gradient flow has a trajectory between the
-saddles `(0, 0)` and `(1, 0)`, both of Morse index `1`. -/
+/-- *The function is not Morse–Smale.* Its negative gradient flow has a trajectory between the
+saddles $`(0, 0)` and $`(1, 0)`, both of Morse index $`1`. -/
 theorem not_isMorseSmale_saddlePairPotential :
     ¬IsMorseSmale saddlePairPotential lipschitzWith_gradient_saddlePairPotential := by
   intro h
@@ -574,12 +583,12 @@ theorem not_isMorseSmale_saddlePairPotential :
 
 /-! ### Morse–Smale perturbations -/
 
-/-- **Morse–Smale perturbations of the function exist arbitrarily close to it.** There is a finite
-family `h` of smooth admissible perturbations such that, for parameters `s` arbitrarily close to
-`0`, the function `saddlePairPotential + ∑ sᵢ hᵢ` has the same critical points, all of them
-nondegenerate, satisfies the Morse–Smale condition, which `saddlePairPotential` itself does not
-(`TauCeti.not_isMorseSmale_saddlePairPotential`), and has no trajectory from the saddle `(0, 0)`
-to the saddle `(1, 0)`. -/
+/-- *Morse–Smale perturbations of the function exist arbitrarily close to it.* There is a finite
+family $`h` of smooth admissible perturbations such that, for parameters $`s` arbitrarily close to
+$`0`, the function $`\operatorname{saddlePairPotential} + \sum s_i h_i` has the same critical
+points, all of them nondegenerate, satisfies the Morse–Smale condition, which
+{name}`saddlePairPotential` itself does not ({name}`TauCeti.not_isMorseSmale_saddlePairPotential`),
+and has no trajectory from the saddle $`(0, 0)` to the saddle $`(1, 0)`. -/
 theorem exists_isMorseSmale_perturb_saddlePairPotential :
     ∃ (ι : Type) (_ : Fintype ι) (h : ι → EuclideanSpace ℝ (Fin 2) → ℝ),
       (∀ i, IsAdmissiblePerturbation saddlePairPotential (h i)) ∧

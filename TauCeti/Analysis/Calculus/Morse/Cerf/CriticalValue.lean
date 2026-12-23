@@ -15,67 +15,76 @@ import TauCeti.Analysis.Calculus.ContDiff.Even
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.Analysis.Calculus.Morse.Cerf.Trajectory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical values at a birth
 
-Let `g s : ℝ → ℝ` be a one-parameter family of functions of one variable with a birth–death point
-at `(t, x)`: `(g t)'(x) = (g t)''(x) = 0`, `(g t)'''(x) > 0` and `∂ₛ (g s)'(x) < 0` at `s = t`.
-This is the reduced family of a birth–death point after the splitting lemma
-(`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`). For `s > t` close to `t`,
-`g s` has exactly two critical points `p < q` near `x`, a local maximum and a local minimum
-(`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`), as the model
-`y ↦ y³ / 3 - σ y` of `TauCeti.birthDeathPotential` has the two critical points `∓√σ` for `σ > 0`,
-with the critical values `± 2 σ √σ / 3`.
+Let $`g s : \mathbb{R} \to \mathbb{R}` be a one-parameter family of functions of one variable with a
+birth–death point at $`(t, x)`: $`(g t)'(x) = (g t)''(x) = 0`, $`(g t)'''(x) > 0` and
+$`\partial_s (g s)'(x) < 0` at $`s = t`. This is the reduced family of a birth–death point after the
+splitting lemma
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.Splitting")}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`).
+For $`s > t` close to $`t`, $`g s` has exactly two critical points $`p < q` near $`x`, a local
+maximum and a local minimum
+({name}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`), as the
+model $`y \mapsto y^3 / 3 - \sigma y` of {name}`TauCeti.birthDeathPotential` has the two critical
+points $`\mp\sqrt{\sigma}` for $`\sigma > 0`, with the critical values
+$`\pm 2 \sigma \sqrt{\sigma} / 3`.
 
-Cerf's normal form says that near `(t, x)` the family is the model after a change of the
-parameter `s ↦ σ(s)`, a change of the variable depending on `s`, and the addition of a constant
-`c(s)`. A normal form preserves critical values, so `σ(s)` and `c(s)` are determined for `s > t`
-by matching the critical values of `g s` with those of the model:
+Cerf's normal form says that near $`(t, x)` the family is the model after a change of the parameter
+$`s \mapsto \sigma(s)`, a change of the variable depending on $`s`, and the addition of a constant
+$`c(s)`. A normal form preserves critical values, so $`\sigma(s)` and $`c(s)` are determined for
+$`s > t` by matching the critical values of $`g s` with those of the model:
 
-`g s p = 2 σ(s) √σ(s) / 3 + c(s)`, `g s q = -2 σ(s) √σ(s) / 3 + c(s)`.
+$`g s p = 2 \sigma(s) \sqrt{\sigma}(s) / 3 + c(s)`,
+$`g s q = -2 \sigma(s) \sqrt{\sigma}(s) / 3 + c(s)`.
 
-This file proves that these `σ` and `c` extend smoothly across `s = t`, with `σ(t) = 0` and
-`σ'(t) > 0`, so that `σ` is a genuine change of parameter
-(`TauCeti.exists_contDiff_birthDeathPotential_add_eq`). A family of class `C^{2k + 8}` near
-`(t, x)` gives `σ` and `c` of class `C^{k + 1}`; this regularity count is not optimal. The change of
-the variable is constructed in `TauCeti.Analysis.Calculus.Morse.Cerf.NormalForm`.
+This file proves that these $`\sigma` and $`c` extend smoothly across $`s = t`, with
+$`\sigma(t) = 0` and $`\sigma'(t) > 0`, so that $`\sigma` is a genuine change of parameter
+({forward}`TauCeti.exists_contDiff_birthDeathPotential_add_eq`). A family of class $`C^{2k + 8}`
+near $`(t, x)` gives $`\sigma` and $`c` of class $`C^{k + 1}`; this regularity count is not optimal.
+The change of the variable is constructed in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Cerf.NormalForm`.
 
 ## Proof
 
-Translate `(t, x)` to the origin and fix `s > 0`. Hadamard division and Taylor's formula write
-`(g s)'(a) = a² Q(a) + s M(s, a)` with `2 Q(0) = (g 0)'''(0) > 0` and `M(0, 0) = ∂ₛ (g s)'(0) < 0`.
-In the blown-up coordinates `s = r²`, `a = r b`, the critical points are the zeros of
-`b² Q(r b) + M(r², r b)`, which at `r = 0` has the simple zero `b₀ = √(-M(0, 0) / Q(0))`. The
-implicit function theorem gives a smooth curve `β` of zeros with `β(0) = b₀`, and the two critical
-points of `g (r²)` are `± r β(± r)`. The critical value `V(r) = g (r²) (r β(r))` at the second one
-is smooth in `r`, and `V(-r)` is the critical value at the first one. Whitney's theorem on even
-functions (`Function.Even.exists_contDiff_apply_sq_eq`) applied to the even and odd parts of `V`
-writes
+Translate $`(t, x)` to the origin and fix $`s > 0`. Hadamard division and Taylor's formula write
+$`(g s)'(a) = a^2 Q(a) + s M(s, a)` with $`2 Q(0) = (g 0)'''(0) > 0` and
+$`M(0, 0) = \partial_s (g s)'(0) < 0`. In the blown-up coordinates $`s = r^2`, $`a = r b`, the
+critical points are the zeros of $`b^2 Q(r b) + M(r^2, r b)`, which at $`r = 0` has the simple zero
+$`b_0 = \sqrt{-M(0, 0) / Q(0)}`. The implicit function theorem gives a smooth curve $`\beta` of
+zeros with $`\beta(0) = b_0`, and the two critical points of $`g (r^2)` are $`\pm r \beta(\pm r)`.
+The critical value $`V(r) = g (r^2) (r \beta(r))` at the second one is smooth in $`r`, and $`V(-r)`
+is the critical value at the first one. Whitney's theorem on even functions
+({name}`Function.Even.exists_contDiff_apply_sq_eq`) applied to the even and odd parts of $`V` writes
 
-`V(r) = C(r²) + r³ W(r²)`
+$`V(r) = C(r^2) + r^3 W(r^2)`
 
-(`ContDiff.exists_contDiff_eq_apply_sq_add_pow_smul_apply_sq`), since `V'(0) = 0`. Differentiating
-along the critical curve, where the partial derivative in the variable vanishes, gives
-`3 W(0) = 2 b₀ ∂ₛ (g s)'(0) < 0`, by the symmetry of second derivatives. Then
-`c = C` and `σ(s) = s (-(3/2) W(s))^{2/3}` match the critical values: `σ(s) √σ(s)` is
-`-(3/2) s √s W(s)`, and `σ'(0) = (-(3/2) W(0))^{2/3} > 0`.
+({name}`ContDiff.exists_contDiff_eq_apply_sq_add_pow_smul_apply_sq`), since $`V'(0) = 0`.
+Differentiating along the critical curve, where the partial derivative in the variable vanishes,
+gives $`3 W(0) = 2 b_0 \partial_s (g s)'(0) < 0`, by the symmetry of second derivatives. Then
+$`c = C` and $`\sigma(s) = s (-(3/2) W(s))^{2/3}` match the critical values:
+$`\sigma(s) \sqrt{\sigma}(s)` is $`-(3/2) s \sqrt{s} W(s)`, and
+$`\sigma'(0) = (-(3/2) W(0))^{2/3} > 0`.
 
 ## Main results
 
-* `TauCeti.deriv_eq_of_eventually_eq_apply_add`: translating a birth–death point to the origin,
-  and changing the family away from it, does not change the derivatives describing it.
-* `TauCeti.exists_contDiffAt_eventually_deriv_sq_mul_eq_zero`: the curve of critical points in the
-  blown-up coordinates `t = r²`, `a = r b`.
-* `TauCeti.exists_contDiff_birthDeathPotential_add_eq`: the critical values of a family near a
-  birth are those of the birth–death model, for a smooth change of parameter and a smooth additive
-  constant.
+* {forward}`TauCeti.deriv_eq_of_eventually_eq_apply_add`: translating a birth–death point to the
+  origin, and changing the family away from it, does not change the derivatives describing it.
+* {forward}`TauCeti.exists_contDiffAt_eventually_deriv_sq_mul_eq_zero`: the curve of critical points
+  in the blown-up coordinates $`t = r^2`, $`a = r b`.
+* {forward}`TauCeti.exists_contDiff_birthDeathPotential_add_eq`: the critical values of a family
+  near a birth are those of the birth–death model, for a smooth change of parameter and a smooth
+  additive constant.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
-* H. Whitney, *Differentiable even functions*, Duke Math. J. **10** (1943), 159–160.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
+* H. Whitney, _Differentiable even functions_, Duke Math. J. *10* (1943), 159–160.
 -/
 
 public section
@@ -89,22 +98,22 @@ variable {g : ℝ → ℝ → ℝ}
 
 /-! ### Derivatives of products with the variable -/
 
-/-- The derivative of `x ↦ x * f x` is `f a + a f'(a)`. -/
+/-- The derivative of {lean}`fun x ↦ x * f x` is $`f(a) + a f'(a)`. -/
 private theorem hasDerivAt_mul_self {f : ℝ → ℝ} {a : ℝ} (hf : DifferentiableAt ℝ f a) :
     HasDerivAt (fun x ↦ x * f x) (f a + a * deriv f a) a := by
   convert (hasDerivAt_id' a).mul hf.hasDerivAt using 1
   ring
 
-/-- The derivative of `x ↦ x * f x` at `0` is `f 0`. -/
+/-- The derivative of {lean}`fun x ↦ x * f x` at $`0` is {lean}`f 0`. -/
 private theorem deriv_mul_self_zero {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f 0) :
     deriv (fun x ↦ x * f x) 0 = f 0 := by
   simpa using (hasDerivAt_mul_self hf).deriv
 
 /-! ### Moving a birth–death point -/
 
-/-- **Moving a birth–death point to the origin.** If `g' s a = g (t + s) (x + a)` for `(s, a)` near
-the origin, then the derivatives describing a birth–death point, `(g' 0)'(0)`, `(g' 0)''(0)`,
-`(g' 0)'''(0)` and `∂ₛ (g' s)'(0)` at `s = 0`, are those of `g` at `(t, x)`. -/
+/-- *Moving a birth–death point to the origin.* If $`g'(s, a) = g(t + s, x + a)` for $`(s, a)` near
+the origin, then the derivatives describing a birth–death point, $`(g' 0)'(0)`, $`(g' 0)''(0)`,
+$`(g' 0)'''(0)` and $`\partial_s (g' s)'(0)` at $`s = 0`, are those of {lean}`g` at $`(t, x)`. -/
 theorem deriv_eq_of_eventually_eq_apply_add {g' : ℝ → ℝ → ℝ} {t x : ℝ}
     (h : ∀ᶠ p in 𝓝 ((0 : ℝ), (0 : ℝ)), g' p.1 p.2 = g (t + p.1) (x + p.2)) :
     deriv (g' 0) 0 = deriv (g t) x ∧ deriv (deriv (g' 0)) 0 = deriv (deriv (g t)) x ∧
@@ -127,10 +136,10 @@ theorem deriv_eq_of_eventually_eq_apply_add {g' : ℝ → ℝ → ℝ} {t x : �
 
 /-! ### The differential near a birth–death point -/
 
-/-- **The differential at a birth–death point.** If `(g 0)'(0) = (g 0)''(0) = 0`, the partial
-derivative `(g t)'(a)` is `a² Q(a) + t M(t, a)` with `2 Q(0) = (g 0)'''(0)` and
-`M(0, 0) = ∂ₜ (g t)'(0)`: Hadamard division in the parameter, and the Taylor remainder of
-`(g 0)'` at `0`. -/
+/-- *The differential at a birth–death point.* If $`(g 0)'(0) = (g 0)''(0) = 0`, the partial
+derivative $`(g t)'(a)` is $`a^2 Q(a) + t M(t, a)` with $`2 Q(0) = (g 0)'''(0)` and
+$`M(0, 0) = \partial_t (g t)'(0)`: Hadamard division in the parameter, and the Taylor remainder of
+$`(g 0)'` at $`0`. -/
 private theorem exists_deriv_eq_sq_mul_add_mul {m : ℕ} (hg : ContDiff ℝ (m + 4 : ℕ) (uncurry g))
     (h1 : deriv (g 0) 0 = 0) (h2 : deriv (deriv (g 0)) 0 = 0) :
     ∃ (Q : ℝ → ℝ) (M : ℝ × ℝ → ℝ), ContDiff ℝ (m + 1 : ℕ) Q ∧ ContDiff ℝ (m + 1 : ℕ) M ∧
@@ -164,12 +173,12 @@ private theorem exists_deriv_eq_sq_mul_add_mul {m : ℕ} (hg : ContDiff ℝ (m +
     have hMd : Differentiable ℝ M' := hM'.differentiable (by simp)
     rw [hM0, deriv_mul_self_zero (f := fun t ↦ M' (0, t)) (by fun_prop)]
 
-/-- **The critical points in the blown-up coordinate.** If `(g t)'(a) = a² Q(a) + t M(t, a)` with
-`Q(0) > 0 > M(0, 0)`, the substitution `t = r²`, `a = r b` turns the equation `(g t)'(a) = 0` into
-`r² H(r, b) = 0` with `H(r, b) = b² Q(r b) + M(r², r b)`. Since `H(0, b) = Q(0) b² + M(0, 0)` has
-the simple zero `b₀ = √(-M(0, 0) / Q(0))`, the implicit function theorem gives a curve `β` of
-zeros of `H` through `(0, b₀)`, and `r β(r)` is a zero of `a ↦ a² Q(a) + r² M(r², a)` for every
-small `r`. -/
+/-- *The critical points in the blown-up coordinate.* If $`(g t)'(a) = a^2 Q(a) + t M(t, a)` with
+$`Q(0) > 0 > M(0, 0)`, the substitution $`t = r^2`, $`a = r b` turns the equation $`(g t)'(a) = 0`
+into $`r^2 H(r, b) = 0` with $`H(r, b) = b^2 Q(r b) + M(r^2, r b)`. Since
+$`H(0, b) = Q(0) b^2 + M(0, 0)` has the simple zero $`b_0 = \sqrt{-M(0, 0) / Q(0)}`, the implicit
+function theorem gives a curve $`\beta` of zeros of $`H` through $`(0, b_0)`, and $`r \beta(r)` is a
+zero of $`a \mapsto a^2 Q(a) + r^2 M(r^2, a)` for every small $`r`. -/
 private theorem exists_curve_sq_mul_add_mul_eq_zero {m : ℕ} {Q : ℝ → ℝ} {M : ℝ × ℝ → ℝ}
     (hQ : ContDiff ℝ (m + 1 : ℕ) Q) (hM : ContDiff ℝ (m + 1 : ℕ) M) (hQ0 : 0 < Q 0)
     (hM0 : M (0, 0) < 0) :
@@ -211,11 +220,12 @@ private theorem exists_curve_sq_mul_add_mul_eq_zero {m : ℕ} {Q : ℝ → ℝ} 
         ring
     _ = 0 := by rw [hr, h0, mul_zero]
 
-/-- **The critical curve at a birth.** At a birth–death point at the origin of a family of class
-`C^{m + 4}` near the origin, with `(g 0)'(0) = (g 0)''(0) = 0` and `(g 0)'''(0) > 0 > ∂ₜ (g t)'(0)`,
-there is a function `β` of class `C^{m + 1}` near `0` with `β(0) > 0` such that `r β(r)` is a
-critical point of `g (r²)` for every small `r`: in the blown-up coordinates `t = r²`, `a = r b`, the
-critical points of the family near the origin include the curve `b = β(r)`. -/
+/-- *The critical curve at a birth.* At a birth–death point at the origin of a family of class
+$`C^{m + 4}` near the origin, with $`(g 0)'(0) = (g 0)''(0) = 0` and
+$`(g 0)'''(0) > 0 > \partial_t (g t)'(0)`, there is a function $`\beta` of class $`C^{m + 1}` near
+$`0` with $`\beta(0) > 0` such that $`r \beta(r)` is a critical point of $`g (r^2)` for every small
+$`r`: in the blown-up coordinates $`t = r^2`, $`a = r b`, the critical points of the family near the
+origin include the curve $`b = \beta(r)`. -/
 theorem exists_contDiffAt_eventually_deriv_sq_mul_eq_zero {m : ℕ}
     (hg : ContDiffAt ℝ (m + 4 : ℕ) (uncurry g) (0, 0)) (h1 : deriv (g 0) 0 = 0)
     (h2 : deriv (deriv (g 0)) 0 = 0) (h3 : 0 < deriv (deriv (deriv (g 0))) 0)
@@ -243,10 +253,11 @@ theorem exists_contDiffAt_eventually_deriv_sq_mul_eq_zero {m : ℕ}
 
 /-! ### The critical value along the critical curve -/
 
-/-- **The critical value along the critical curve.** Let `r ↦ (r², r β(r))` be a curve of critical
-points of the family, `(g (r²))'(r β(r)) = 0`. The critical value `V(r) = g (r²) (r β(r))` has
-derivative `2 r P(r)`, where `P(r) = ∂ₜ g (r², r β(r))`, since the partial derivative in the space
-variable vanishes along the curve; and `P'(0) = β(0) ∂ₜ (g t)'(0)`, by the symmetry of the
+/-- *The critical value along the critical curve.* Let $`r \mapsto (r^2, r \beta(r))` be a curve of
+critical points of the family, $`(g (r^2))'(r \beta(r)) = 0`. The critical value
+$`V(r) = g (r^2) (r \beta(r))` has derivative $`2 r P(r)`, where
+$`P(r) = \partial_t g (r^2, r \beta(r))`, since the partial derivative in the space variable
+vanishes along the curve; and $`P'(0) = \beta(0) \partial_t (g t)'(0)`, by the symmetry of the
 second derivative. -/
 private theorem criticalValue_hasDerivAt {m : ℕ} (hg : ContDiff ℝ (m + 4 : ℕ) (uncurry g))
     {β : ℝ → ℝ} (hβ : ContDiffAt ℝ (m + 1 : ℕ) β 0)
@@ -295,10 +306,11 @@ private theorem criticalValue_hasDerivAt {m : ℕ} (hg : ContDiff ℝ (m + 4 : �
     convert hP using 1
     rw [hμ', hv, map_smul, smul_apply, hsymm, smul_eq_mul]
 
-/-- **The leading odd coefficient of the critical value.** If `V(r) = C(r²) + r³ W(r²)` with `W` of
-class `C¹` and `V'(r) = 2 r P(r)` near `0`, then `3 W(0) = 2 P'(0)`: the odd part `r³ W(r²)` of `V`
-has derivative `r (P(r) - P(-r))`, so `3 W(r²) + 2 r² W'(r²) = (P(r) - P(-r)) / r` for small
-`r ≠ 0`, and both sides converge as `r → 0`. -/
+/-- *The leading odd coefficient of the critical value.* If $`V(r) = C(r^2) + r^3 W(r^2)` with
+{lean}`W` of class $`C^1` and $`V'(r) = 2 r P(r)` near $`0`, then $`3 W(0) = 2 P'(0)`: the odd part
+$`r^3 W(r^2)` of {lean}`V` has derivative $`r(P(r) - P(-r))`, so
+$`3 W(r^2) + 2 r^2 W'(r^2) = (P(r) - P(-r)) / r` for small $`r \ne 0`, and both sides converge as
+$`r \to 0`. -/
 private theorem three_mul_eq_two_mul_of_hasDerivAt {V P C W : ℝ → ℝ} {p' : ℝ}
     (hW : ContDiff ℝ 1 W) (hVCW : ∀ r, V r = C (r ^ 2) + r ^ 3 * W (r ^ 2))
     (hVd : ∀ᶠ r in 𝓝 0, HasDerivAt V (2 * r * P r) r) (hP : HasDerivAt P p' 0) :
@@ -343,10 +355,11 @@ private theorem three_mul_eq_two_mul_of_hasDerivAt {V P C W : ℝ → ℝ} {p' :
 
 /-! ### The parameter of the normal form -/
 
-/-- **The parameter matching an odd coefficient.** If `W(0) < 0`, the function
-`σ(t) = t (-(3/2) W(t))^{2/3}` is as smooth as `W` near `0`, vanishes at `0` with positive
-derivative, and for small `t ≥ 0` the critical values `∓ 2 σ √σ / 3` of the birth–death potential
-`x³ / 3 - σ x` at `±√σ` are `± t √t W(t)`. -/
+/-- *The parameter matching an odd coefficient.* If $`W(0) < 0`, the function
+$`\sigma(t) = t (-(3/2) W(t))^{2/3}` is as smooth as {lean}`W` near $`0`, vanishes at $`0` with
+positive derivative, and for small $`t \ge 0` the critical values $`\mp 2 \sigma \sqrt{\sigma} / 3`
+of the birth–death potential $`x^3 / 3 - \sigma x` at $`\pm\sqrt{\sigma}` are
+$`\pm t \sqrt{t} W(t)`. -/
 private theorem exists_contDiff_two_mul_mul_sqrt_div_three_eq {k : ℕ} {W : ℝ → ℝ}
     (hW : ContDiff ℝ (k + 1 : ℕ) W) (hW0 : W 0 < 0) :
     ∃ σ : ℝ → ℝ, ContDiff ℝ (k + 1 : ℕ) σ ∧ σ 0 = 0 ∧ 0 < deriv σ 0 ∧
@@ -375,11 +388,11 @@ private theorem exists_contDiff_two_mul_mul_sqrt_div_three_eq {k : ℕ} {W : ℝ
 
 /-! ### The critical values at a birth -/
 
-/-- **The critical curve and its critical value.** At a birth–death point of a `C^{2k + 8}` family,
-with `(g 0)'''(0) > 0 > ∂ₜ (g t)'(0)`, the critical points of `g (r²)` near `0` include `r β(r)`
-for a continuous `β` with `β(0) > 0`, and the critical value there is `C(r²) + r³ W(r²)` with `C` of
-class `C^{k + 2}`, `W` of class `C^{k + 1}` and `W(0) < 0`. Moreover `(g t)'(0) < 0` for small
-`t > 0`. -/
+/-- *The critical curve and its critical value.* At a birth–death point of a $`C^{2k + 8}` family,
+with $`(g 0)'''(0) > 0 > \partial_t (g t)'(0)`, the critical points of $`g (r^2)` near $`0` include
+$`r \beta(r)` for a continuous $`\beta` with $`\beta(0) > 0`, and the critical value there is
+$`C(r^2) + r^3 W(r^2)` with $`C` of class $`C^{k + 2}`, $`W` of class $`C^{k + 1}` and $`W(0) < 0`.
+Moreover $`(g t)'(0) < 0` for small $`t > 0`. -/
 private theorem exists_criticalCurve {k : ℕ} (hg : ContDiff ℝ (2 * k + 8 : ℕ) (uncurry g))
     (h1 : deriv (g 0) 0 = 0) (h2 : deriv (deriv (g 0)) 0 = 0)
     (h3 : 0 < deriv (deriv (deriv (g 0))) 0) (hμ : deriv (fun t ↦ deriv (g t) 0) 0 < 0) :
@@ -414,8 +427,9 @@ private theorem exists_criticalCurve {k : ℕ} (hg : ContDiff ℝ (2 * k + 8 : �
   · filter_upwards [hcrit, hVeq] with r hr hr'
     exact ⟨hr, by rw [← hr', hVCW, smul_eq_mul]⟩
 
-/-- If the zeros of `φ` in `(-r₀, r₀)` are `p₀ < 0 < q₀`, then for `r ≤ r₀` and any zeros
-`p < 0 < q` of `φ` in `(-r, r)`, the zeros of `φ` in `(-r, r)` are exactly `p` and `q`. -/
+/-- If the zeros of {lean}`φ` in $`(-r_0, r_0)` are $`p_0 < 0 < q_0`, then for $`r \le r_0` and any
+zeros $`p < 0 < q` of {lean}`φ` in $`(-r, r)`, the zeros of {lean}`φ` in $`(-r, r)` are exactly
+{lean}`p` and {lean}`q`. -/
 private theorem setOf_eq_pair_of_subset {φ : ℝ → ℝ} {r r₀ p q p₀ q₀ : ℝ} (hrr₀ : r ≤ r₀)
     (hset : {y ∈ Ioo (-r₀) r₀ | φ y = 0} = {p₀, q₀}) (hp₀ : p₀ < 0) (hq₀ : 0 < q₀)
     (hp : p ∈ Ioo (-r) r) (hq : q ∈ Ioo (-r) r) (hp0 : p < 0) (hq0 : 0 < q) (hφp : φ p = 0)
@@ -436,8 +450,8 @@ private theorem setOf_eq_pair_of_subset {φ : ℝ → ℝ} {r r₀ p q p₀ q₀
   · rintro (rfl | rfl)
     exacts [⟨hp, hφp⟩, ⟨hq, hφq⟩]
 
-/-- **The critical values at a birth, at the origin.** This is
-`TauCeti.exists_contDiff_birthDeathPotential_add_eq` at `(t, x) = (0, 0)`. -/
+/-- *The critical values at a birth, at the origin.* This is
+{forward}`TauCeti.exists_contDiff_birthDeathPotential_add_eq` at $`(t, x) = (0, 0)`. -/
 private theorem exists_contDiff_birthDeathPotential_add_eq_zero {k : ℕ}
     (hg : ContDiff ℝ (2 * k + 8 : ℕ) (uncurry g)) (h1 : deriv (g 0) 0 = 0)
     (h2 : deriv (deriv (g 0)) 0 = 0) (h3 : 0 < deriv (deriv (deriv (g 0))) 0)
@@ -484,8 +498,8 @@ private theorem exists_contDiff_birthDeathPotential_add_eq_zero {k : ℕ}
   · rw [hvq, birthDeathPotential_sqrt, hσt ht0.le]
     ring
 
-/-- **The critical values at a birth, for a globally smooth family.** This is
-`TauCeti.exists_contDiff_birthDeathPotential_add_eq` for a family that is `C^{2k + 8}`
+/-- *The critical values at a birth, for a globally smooth family.* This is
+{forward}`TauCeti.exists_contDiff_birthDeathPotential_add_eq` for a family that is $`C^{2k + 8}`
 everywhere, deduced from the case of the origin by translation. -/
 private theorem exists_contDiff_birthDeathPotential_add_eq_of_contDiff {k : ℕ} {t x : ℝ}
     (hg : ContDiff ℝ (2 * k + 8 : ℕ) (uncurry g)) (h1 : deriv (g t) x = 0)
@@ -524,21 +538,24 @@ private theorem exists_contDiff_birthDeathPotential_add_eq_of_contDiff {k : ℕ}
   rw [← hy]
   constructor <;> rintro ⟨⟨h₁, h₂⟩, h₃⟩ <;> exact ⟨⟨by linarith, by linarith⟩, h₃⟩
 
-/-- **The critical values at a birth match Cerf's model.** Let `g s : ℝ → ℝ` be a one-parameter
-family of functions of one variable, jointly of class `C^{2k + 8}`, with a birth–death point at
-`(t, x)`: `(g t)'(x) = (g t)''(x) = 0`, `(g t)'''(x) > 0` and `∂ₛ (g s)'(x) < 0` at `s = t`. Then
-there are a parameter change `σ` with `σ(t) = 0` and `σ'(t) > 0` and a function `c`, both of class
-`C^{k + 1}`, such that for every `s > t` close to `t` the two critical points `p < q` of `g s` near
-`x` have the critical values of the birth–death model `y ↦ y³ / 3 - σ(s) y` at its critical points
-`∓√σ(s)`, shifted by `c(s)`:
+/-- *The critical values at a birth match Cerf's model.* Let $`g s : \mathbb{R} \to \mathbb{R}` be a
+one-parameter family of functions of one variable, jointly of class $`C^{2k + 8}`, with a
+birth–death point at $`(t, x)`: $`(g t)'(x) = (g t)''(x) = 0`, $`(g t)'''(x) > 0` and
+$`\partial_s (g s)'(x) < 0` at $`s = t`. Then there are a parameter change $`\sigma` with
+$`\sigma(t) = 0` and $`\sigma'(t) > 0` and a function $`c`, both of class $`C^{k + 1}`, such that
+for every $`s > t` close to {lean}`t` the two critical points $`p < q` of $`g s` near {lean}`x` have
+the critical values of the birth–death model $`y \mapsto y^3 / 3 - \sigma(s) y` at its critical
+points $`\mp\sqrt{\sigma}(s)`, shifted by $`c(s)`:
 
-`g s p = 2 σ(s) √σ(s) / 3 + c(s)`, `g s q = -2 σ(s) √σ(s) / 3 + c(s)`.
+$`g s p = 2 \sigma(s) \sqrt{\sigma}(s) / 3 + c(s)`,
+$`g s q = -2 \sigma(s) \sqrt{\sigma}(s) / 3 + c(s)`.
 
-These two equations determine `σ(s) ≥ 0` and `c(s)` for `s > t`, so `σ` and `c` are the parameter
-and the additive constant of any normal form `g s (φ s y) = y³ / 3 - σ(s) y + c(s)` of the family
-near `(t, x)`; their smoothness across `s = t`, where the two critical values merge, is the content
-of this theorem. The signs of `(g t)'''(x)` and of `∂ₛ (g s)'(x)` are those of the model; the
-other cases reduce to this one by `y ↦ -y` and `s ↦ -s`. -/
+These two equations determine $`\sigma(s) \ge 0` and $`c(s)` for $`s > t`, so $`\sigma` and $`c` are
+the parameter and the additive constant of any normal form
+$`g s (\varphi s y) = y^3 / 3 - \sigma(s) y + c(s)` of the family near $`(t, x)`; their smoothness
+across $`s = t`, where the two critical values merge, is the content of this theorem. The signs of
+$`(g t)'''(x)` and of $`\partial_s (g s)'(x)` are those of the model; the other cases reduce to this
+one by $`y \mapsto -y` and $`s \mapsto -s`. -/
 theorem exists_contDiff_birthDeathPotential_add_eq {k : ℕ} {t x : ℝ}
     (hg : ContDiffAt ℝ (2 * k + 8 : ℕ) (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x)

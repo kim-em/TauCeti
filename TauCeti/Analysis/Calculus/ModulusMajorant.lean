@@ -11,14 +11,16 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Continuous and differentiable majorants of a modulus
 
-Averaging a monotone modulus over `[r, 2r]` gives a continuous majorant. Integrating that
+Averaging a monotone modulus over $`[r, 2r]` gives a continuous majorant. Integrating that
 majorant gives a differentiable bound on the first-order error. In finite coordinates, adding
 squares makes the bound strict away from the origin without changing the derivative there.
 
-The averaging argument follows L. C. Evans, *Partial Differential Equations*, 2nd ed., §10.1.2,
+The averaging argument follows L. C. Evans, _Partial Differential Equations_, 2nd ed., §10.1.2,
 Lemma (touching by a differentiable test function).
 -/
 
@@ -29,15 +31,15 @@ namespace TauCeti
 open Filter Set MeasureTheory
 open scoped Topology
 
-/-- Integrals over `[r, 2r]` of a function vanishing on `(-∞, 0]` vanish for `r ≤ 0`. -/
+/-- Integrals over $`[r, 2r]` of a function vanishing on $`(-\infty, 0]` vanish for $`r \le 0`. -/
 private theorem intervalIntegral_two_mul_eq_zero {f : ℝ → ℝ} (hf : ∀ t ≤ 0, f t = 0) {r : ℝ}
     (hr : r ≤ 0) : ∫ s in r..2 * r, f s = 0 := by
   rw [intervalIntegral.integral_congr (g := fun _ ↦ (0 : ℝ)) fun s hs ↦ hf s ?_]
   · simp
   rcases Set.mem_uIcc.1 hs with h | h <;> linarith [h.1, h.2]
 
-/-- On `[0, ∞)`, a monotone modulus tending to zero at zero lies below a continuous majorant.
-The majorant vanishes on `(-∞, 0]`. -/
+/-- On $`[0, \infty)`, a monotone modulus tending to zero at zero lies below a continuous majorant.
+The majorant vanishes on $`(-\infty, 0]`. -/
 theorem exists_continuous_majorant_of_monotone {ρ : ℝ → ℝ} (hρ : Monotone ρ)
     (hρt : Tendsto ρ (𝓝 0) (𝓝 0)) :
     ∃ ρ₁ : ℝ → ℝ, Continuous ρ₁ ∧ (∀ t ≤ 0, ρ₁ t = 0) ∧ ∀ t, 0 ≤ t → ρ t ≤ ρ₁ t := by
@@ -85,8 +87,8 @@ theorem exists_continuous_majorant_of_monotone {ρ : ℝ → ℝ} (hρ : Monoton
     · exact (hle s hs).1
     · exact ((hη₀ 0 le_rfl).trans (hρ₁0 0 le_rfl).symm).le
 
-/-- A monotone `ρ : ℝ → ℝ` that tends to `0` at `0` has a nonnegative
-`C¹` majorant `σ` of `r ↦ r * ρ r` on `[0, ∞)` with `σ 0 = 0`. -/
+/-- A monotone $`\rho : \mathbb{R} \to \mathbb{R}` that tends to $`0` at $`0` has a nonnegative
+$`C^1` majorant $`\sigma` of {lean}`fun r ↦ r * ρ r` on $`[0, \infty)` with $`\sigma 0 = 0`. -/
 theorem exists_contDiff_majorant_mul_of_monotone {ρ : ℝ → ℝ} (hρ : Monotone ρ)
     (hρt : Tendsto ρ (𝓝 0) (𝓝 0)) :
     ∃ σ : ℝ → ℝ, ContDiff ℝ 1 σ ∧ σ 0 = 0 ∧ (∀ t, 0 ≤ σ t) ∧ ∀ r, 0 ≤ r → r * ρ r ≤ σ r := by
@@ -115,8 +117,9 @@ theorem exists_contDiff_majorant_mul_of_monotone {ρ : ℝ → ℝ} (hρ : Monot
   · simp only [hσ, intervalIntegral_two_mul_eq_zero hρ₁0 ht, le_refl]
   · exact (mul_nonneg ht.le (hρnn t ht.le)).trans (hσle t ht.le)
 
-/-- If `G w ≤ ε ‖w‖` for small positive `‖w‖` and every `ε > 0`, then there is a
-monotone modulus `ρ` tending to zero at zero such that `G w ≤ ‖w‖ ρ(‖w‖)` for `0 < ‖w‖ ≤ r₀`. -/
+/-- If $`G w \le \varepsilon \|w\|` for small positive $`\|w\|` and every $`\varepsilon > 0`, then
+there is a monotone modulus $`\rho` tending to zero at zero such that $`G w \le \|w\| \rho(\|w\|)`
+for $`0 < \|w\| \le r_0`. -/
 theorem exists_monotone_modulus_of_eventually_le_mul_norm {E : Type*} [SeminormedAddCommGroup E]
     {G : E → ℝ}
     (hG : ∀ ε > 0, ∀ᶠ w in 𝓝 0, 0 < ‖w‖ → G w ≤ ε * ‖w‖) :
@@ -158,8 +161,9 @@ theorem exists_monotone_modulus_of_eventually_le_mul_norm {E : Type*} [Seminorme
       le_csSup (hSbdd _) (mem_insert_of_mem _ ⟨w, ⟨hw0, le_min le_rfl hw⟩, rfl⟩)
     rwa [div_le_iff₀ hw0, mul_comm] at h
 
-/-- On `Fin n → ℝ` with the sup norm: if `G w ≤ ε ‖w‖` near but not at `0` for every `ε > 0`, then a
-nonnegative `C¹` function `Ψ` with `Ψ 0 = 0` lies strictly above `G` at every `w ≠ 0` near `0`. -/
+/-- On {lean}`Fin n → ℝ` with the sup norm: if $`G w \le \varepsilon \|w\|` near but not at $`0` for
+every $`\varepsilon > 0`, then a nonnegative $`C^1` function $`\Psi` with $`\Psi 0 = 0` lies
+strictly above {lean}`G` at every $`w \ne 0` near $`0`. -/
 theorem exists_contDiff_strict_majorant_of_eventually_le_mul_norm {n : ℕ}
     {G : (Fin n → ℝ) → ℝ}
     (hG : ∀ ε > 0, ∀ᶠ w in 𝓝[≠] 0, G w ≤ ε * ‖w‖) :

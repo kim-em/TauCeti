@@ -12,6 +12,9 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.FDeriv.CriticalSet
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.LocallyNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outermost stratum, and the Morse--Sard theorem
@@ -23,51 +26,57 @@ in a measure-free form as well -- the critical values have empty interior -- for
 target carries no measurable structure of its own.
 
 The locus where the derivative vanishes is handled in
-`TauCeti.Analysis.Calculus.Sard.VanishingDerivative`, and this file supplies the outermost
-stratum, where the derivative is nonzero but not surjective, together with the assembly of the
-two into the theorem itself. The two earlier results,
-`Differentiable.addHaar_image_criticalPoints_eq_zero` (equal dimensions),
-`Differentiable.addHaar_image_not_surjective_fderiv_eq_zero_of_finrank_lt_finrank`
-(smaller source), need only differentiability. The theorem here needs no relation between the
-two dimensions, and holds at Sard's regularity: `C^k` with `k > finrank ℝ E - finrank ℝ F` and
-`k ≥ 1`.
+{module}`TauCeti.Analysis.Calculus.Sard.VanishingDerivative`, and this file supplies the outermost
+stratum, where the derivative is nonzero but not surjective, together with the assembly of the two
+into the theorem itself. The two earlier results,
+{name (scope := "TauCeti.Analysis.Calculus.Sard.EqualDimension")}`Differentiable.addHaar_image_criticalPoints_eq_zero`
+(equal dimensions),
+{name (scope := "TauCeti.Analysis.Calculus.Sard.LowDimension")}`Differentiable.addHaar_image_not_surjective_fderiv_eq_zero_of_finrank_lt_finrank`
+(smaller source), need only differentiability. The theorem here needs no relation between the two
+dimensions, and holds at Sard's regularity: $`C^k` with
+$`k > \operatorname{finrank}(\mathbb{R}, E) - \operatorname{finrank}(\mathbb{R}, F)` and $`k \ge 1`.
 
-The argument for the outermost stratum is Milnor's. Near a point `a` where the derivative does not
-vanish, pick `v₀` with `Df(a) v₀ ≠ 0` and a functional `φ` on the target with `φ (Df(a) v₀) = 1`.
-Then `u := φ ∘ f` has a nonvanishing differential at `a`, so `x ↦ (u x, π x)` is a local
-diffeomorphism onto `ℝ × ker (D u a)` for the projection `π` along `v₀`, and its local inverse `Θ`
-parametrizes all the nearby level sets of `u` at once. Splitting the target as `ℝ × ker φ` too,
-`f` becomes the map `(t, z) ↦ (t, G t z)` with `G t z := ρ (f (Θ (t, z)))`, where `ρ` projects the
-target along `Df(a) v₀`: it preserves the level `t`, so it carries each hyperplane into a
-hyperplane. Whenever a point is critical for `f`, it is critical for the restricted map `G t`,
-whose source has one dimension less, so the induction hypothesis makes every slice of the image of
-the critical set null, and Fubini finishes. Compactness enters only to make the slicing legitimate:
-an image with null slices need not be null unless it is measurable, so the
-argument runs over the pieces `crit f ∩ closedBall a r`. These are compact because
-`TauCeti.isOpen_setOf_surjective` makes the surjective operators an open set, so the critical
-locus, its preimage under the continuous derivative, is closed on the ball, and a closed subset of
-a compact ball is compact.
+The argument for the outermost stratum is Milnor's. Near a point $`a` where the derivative does not
+vanish, pick $`v_0` with $`Df(a)(v_0) \ne 0` and a functional $`\varphi` on the target with
+$`\varphi(Df(a)(v_0)) = 1`. Then $`u := \varphi \circ f` has a nonvanishing differential at $`a`, so
+$`x \mapsto (u x, \pi x)` is a local diffeomorphism onto $`\mathbb{R} \times \ker(D(u, a))` for the
+projection $`\pi` along $`v_0`, and its local inverse $`\Theta` parametrizes all the nearby level
+sets of $`u` at once. Splitting the target as $`\mathbb{R} \times \ker \varphi` too, $`f` becomes
+the map $`(t, z) \mapsto (t, G t z)` with $`G(t, z) := \rho(f(\Theta(t, z)))`, where $`\rho`
+projects the target along $`Df(a)(v_0)`: it preserves the level $`t`, so it carries each hyperplane
+into a hyperplane. Whenever a point is critical for $`f`, it is critical for the restricted map
+$`G(t, \cdot)`, whose source has one dimension less, so the induction hypothesis makes every slice
+of the image of the critical set null, and Fubini finishes. Compactness enters only to make the
+slicing legitimate: an image with null slices need not be null unless it is measurable, so the
+argument runs over the pieces $`\operatorname{crit}(f) \cap \operatorname{closedBall}(a, r)`. These
+are compact because {name}`TauCeti.isOpen_setOf_surjective` makes the surjective operators an open
+set, so the critical locus, its preimage under the continuous derivative, is closed on the ball, and
+a closed subset of a compact ball is compact.
 
-The induction is on the dimension of the source, and both spaces are quantified inside the
-statement carried through it, since the induction step replaces each of them by a
-hyperplane. No regularity is lost in the descent, since the inverse function theorem returns a
-local inverse as smooth as the map, and the difference `finrank ℝ E - finrank ℝ F` of the two
+The induction is on the dimension of the source, and both spaces are quantified inside the statement
+carried through it, since the induction step replaces each of them by a hyperplane. No regularity is
+lost in the descent, since the inverse function theorem returns a local inverse as smooth as the
+map, and the difference
+$`\operatorname{finrank}(\mathbb{R}, E) - \operatorname{finrank}(\mathbb{R}, F)` of the two
 dimensions is unchanged. The whole theorem therefore holds at every regularity at which the
-vanishing-derivative locus has null image, in every pair of dimensions reached by the descent.
-By `TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero` that locus has null image for `C^k` maps as
-soon as `finrank ℝ E ≤ k * finrank ℝ F`, and this inequality holds at the sharp exponent
-`k = max 1 (finrank ℝ E - finrank ℝ F + 1)` whenever the target is nontrivial.
+vanishing-derivative locus has null image, in every pair of dimensions reached by the descent. By
+{name}`TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero` that locus has null image for $`C^k` maps as
+soon as $`\operatorname{finrank}(\mathbb{R}, E) \le k \cdot \operatorname{finrank}(\mathbb{R}, F)`,
+and this inequality holds at the sharp exponent
+$`k = \max(1, \operatorname{finrank}(\mathbb{R}, E) - \operatorname{finrank}(\mathbb{R}, F) + 1)`
+whenever the target is nontrivial.
 
 ## Main results
 
-* `TauCeti.addHaar_image_criticalPoints_eq_zero`: **the Morse--Sard theorem** on a set, at the
-  sharp regularity `max 1 (finrank ℝ E - finrank ℝ F + 1)`: the critical values taken on a set
-  where the map is that smooth at every point form a null set.
-* `ContDiff.addHaar_image_criticalPoints_eq_zero`: its global form.
-* `ContDiff.ae_forall_surjective_fderiv`: almost every value is a regular value.
-* `ContDiff.dense_compl_image_criticalPoints`: the regular values are dense, without requiring a
-  measurable structure on the target.
-* `TauCeti.interior_image_criticalPoints_eq_empty`: the measure-free restatement, that the
+* {forward}`TauCeti.addHaar_image_criticalPoints_eq_zero`: *the Morse--Sard theorem* on a set, at
+  the sharp regularity
+  $`\max(1, \operatorname{finrank}(\mathbb{R}, E) - \operatorname{finrank}(\mathbb{R}, F) + 1)`: the
+  critical values taken on a set where the map is that smooth at every point form a null set.
+* {forward}`ContDiff.addHaar_image_criticalPoints_eq_zero`: its global form.
+* {forward}`ContDiff.ae_forall_surjective_fderiv`: almost every value is a regular value.
+* {forward}`ContDiff.dense_compl_image_criticalPoints`: the regular values are dense, without
+  requiring a measurable structure on the target.
+* {forward}`TauCeti.interior_image_criticalPoints_eq_empty`: the measure-free restatement, that the
   critical values have empty interior.
 
 Finite-dimensional Sard supplies the fibrewise step in Sard--Smale and the regular values used
@@ -76,10 +85,10 @@ in transversality arguments.
 ## References
 
 The stratification and the Fubini step are the proof of Sard's theorem in J. Milnor, *Topology
-from the Differentiable Viewpoint*, Section 3, and M. Hirsch, *Differential Topology*, Chapter 3.
+from the Differentiable Viewpoint*, Section 3, and M. Hirsch, _Differential Topology_, Chapter 3.
 The sharp regularity is that of A. Sard, *The measure of the critical values of differentiable
 maps*, Bull. Amer. Math. Soc. 48 (1942), 883–890; Whitney's example showing it cannot be lowered
-is in H. Whitney, *A function not constant on a connected set of critical points*, Duke Math. J.
+is in H. Whitney, _A function not constant on a connected set of critical points_, Duke Math. J.
 1 (1935), 514–517.
 -/
 
@@ -100,10 +109,11 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [MeasurableSpace F] [BorelSpace F] {U : Set E} {f : E → F} (ν : Measure F) [IsAddHaarMeasure ν]
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-/-- The straightening step: if `g` has an invertible derivative at `a` and is `C^k` there, then
-`g` has a `C^k` local inverse `Θ`, defined on an open set `V` around `g a`, whose values lie in `U`
-and keep `φ ∘ Df` nonzero in the direction `v₀`, and `g` is inverted by `Θ` on an open set `W`
-around `a` that `g` maps into `V`. -/
+/-- The straightening step: if {lean}`g` has an invertible derivative at {lean}`a` and is $`C^k`
+there, then {lean}`g` has a $`C^k` local inverse $`\Theta`, defined on an open set $`V` around
+{lean}`g a`, whose values lie in {lean}`U` and keep $`\varphi \circ Df` nonzero in the direction
+{lean}`v₀`, and {lean}`g` is inverted by $`\Theta` on an open set $`W` around {lean}`a` that
+{lean}`g` maps into $`V`. -/
 private theorem exists_isOpen_localInverse_nhds {k : ℕ} (hk : (k : ℕ∞ω) ≠ 0)
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hU : IsOpen U) {a : E} (haU : a ∈ U) (hfc : ContinuousAt (fderiv ℝ f) a)
@@ -143,9 +153,10 @@ private theorem exists_isOpen_localInverse_nhds {k : ℕ} (hk : (k : ℕ∞ω) �
   exact ⟨W, hVopen, hWopen, hVmem, hWmem, hVsub, hWsub⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The slices of a straightened map: if the critical points of `f` in a compact set `K` are cut
-by the level sets of `φ ∘ f` through a chart `Θ` onto slice maps `z ↦ ρ (f (Θ (t, z)))` whose
-critical values are null, then the image of the critical points in `K` is null. -/
+/-- The slices of a straightened map: if the critical points of {lean}`f` in a compact set {lean}`K`
+are cut by the level sets of $`\varphi \circ f` through a chart {lean}`Θ` onto slice maps
+$`z \mapsto \rho (f (\Theta (t, z)))` whose critical values are null, then the image of the critical
+points in {lean}`K` is null. -/
 private theorem addHaar_image_criticalPoints_inter_eq_zero {K : Set E} (hK : IsCompact K)
     {G₁ G₂ : Type*} [NormedAddCommGroup G₁] [NormedSpace ℝ G₁]
     [NormedAddCommGroup G₂] [NormedSpace ℝ G₂] [FiniteDimensional ℝ G₂]
@@ -172,9 +183,10 @@ private theorem addHaar_image_criticalPoints_inter_eq_zero {K : Set E} (hK : IsC
   · rw [hxeq]; exact hxc
   · simp only [hxeq]; exact congrArg Prod.snd hxy
 
-/-- The outermost stratum at one point: if `φ ∘ Df` is nonzero at `a`, `f` splits through the
-charts `eE`, `eF` as `ℝ × G₁` and `ℝ × G₂`, and the critical values of every smooth map from an
-open subset of `G₁` to `G₂` are null, then the critical points of `f` near `a` have a null
+/-- The outermost stratum at one point: if $`\varphi \circ Df` is nonzero at {lean}`a`, {lean}`f`
+splits through the charts {lean}`eE`, {lean}`eF` as $`\mathbb{R} \times G_1` and
+$`\mathbb{R} \times G_2`, and the critical values of every smooth map from an open subset of
+{lean}`G₁` to {lean}`G₂` are null, then the critical points of {lean}`f` near {lean}`a` have a null
 image. -/
 private theorem exists_pos_addHaar_image_criticalPoints_inter_closedBall_eq_zero {k : ℕ}
     (hk : (k : ℕ∞ω) ≠ 0) (hU : IsOpen U) {a : E} (haU : a ∈ U)
@@ -250,13 +262,13 @@ private theorem addHaar_image_criticalPoints_eq_zero_of_flat_of_local
   rintro x ⟨⟨⟨-, hxc⟩, -⟩, hxb⟩
   exact ⟨hxc, Metric.ball_subset_closedBall hxb⟩
 
-/-- The induction behind `TauCeti.addHaar_image_criticalPoints_eq_zero`, on the dimension `n` of
-the source, at a regularity `k ≥ finrank ℝ E - finrank ℝ F + 1`. The outermost stratum passes
-from the source and target to hyperplanes of each, at the same regularity `k`, and the
-vanishing-derivative locus is handled by `TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero`. Both
-spaces are quantified inside the statement because the induction step replaces each of them by a
-hyperplane; they stay in their own universes, since a hyperplane of a space is a submodule of
-it. -/
+/-- The induction behind {forward}`TauCeti.addHaar_image_criticalPoints_eq_zero`, on the dimension
+{lean}`n` of the source, at a regularity {lean}`k ≥ finrank ℝ E - finrank ℝ F + 1`. The outermost
+stratum passes from the source and target to hyperplanes of each, at the same regularity {lean}`k`,
+and the vanishing-derivative locus is handled by
+{name}`TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero`. Both spaces are quantified inside the
+statement because the induction step replaces each of them by a hyperplane; they stay in their own
+universes, since a hyperplane of a space is a submodule of it. -/
 private theorem addHaar_image_criticalPoints_eq_zero_aux (k : ℕ) (hk1 : 1 ≤ k) (n : ℕ) :
     ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E],
       finrank ℝ E ≤ n →
@@ -322,12 +334,12 @@ private theorem addHaar_image_criticalPoints_eq_zero_aux (k : ℕ) (hk1 : 1 ≤ 
     exact exists_pos_addHaar_image_criticalPoints_inter_closedBall_eq_zero ν hkne hU haU hf hφ
       π ρ eE eF heE heF fun O g hO hg ↦ ih _ (by omega) _ addHaar hkk O hO g hg
 
-/-- **The Morse--Sard theorem** on a set. The values taken at the points of `U` where the Fréchet
-derivative is not surjective form a set of additive Haar measure zero, provided the map is `C^n`
-at every point of `U` with `n > finrank ℝ E - finrank ℝ F` and `n ≥ 1`. The set need not be open,
-and no relation between the two finite dimensions is required.
+/-- *The Morse--Sard theorem* on a set. The values taken at the points of {lean}`U` where the
+Fréchet derivative is not surjective form a set of additive Haar measure zero, provided the map is
+$`C^n` at every point of {lean}`U` with {lean}`n > finrank ℝ E - finrank ℝ F` and $`n \ge 1`. The
+set need not be open, and no relation between the two finite dimensions is required.
 
-This is the regularity of Sard's theorem. It cannot be lowered in general: Whitney's `C¹`
+This is the regularity of Sard's theorem. It cannot be lowered in general: Whitney's $`C^1`
 function on the plane that is not constant along a connected arc of critical points has critical
 values of positive measure. -/
 theorem addHaar_image_criticalPoints_eq_zero {n : ℕ∞ω}
@@ -346,19 +358,19 @@ theorem addHaar_image_criticalPoints_eq_zero {n : ℕ∞ω}
     (by omega) (finrank ℝ E) E le_rfl F ν le_rfl V hVopen f hVsmooth)
   exact fun _ hx ↦ ⟨hx.2, hx.1.2⟩
 
-/-- **The Morse--Sard theorem.** The critical values of a `C^n` map between finite-dimensional
+/-- *The Morse--Sard theorem.* The critical values of a $`C^n` map between finite-dimensional
 real normed spaces, that is the values it takes at the points where its Fréchet derivative is not
-surjective, form a set of additive Haar measure zero, provided `n > finrank ℝ E - finrank ℝ F`
-and `n ≥ 1`. No relation between the two dimensions is required. -/
+surjective, form a set of additive Haar measure zero, provided {lean}`n > finrank ℝ E - finrank ℝ F`
+and $`n \ge 1`. No relation between the two dimensions is required. -/
 theorem _root_.ContDiff.addHaar_image_criticalPoints_eq_zero {n : ℕ∞ω} (hf : ContDiff ℝ n f)
     (hk : ((finrank ℝ E - finrank ℝ F + 1 : ℕ) : ℕ∞ω) ≤ n) :
     ν (f '' {x | ¬ Surjective (fderiv ℝ f x)}) = 0 := by
   simpa using TauCeti.addHaar_image_criticalPoints_eq_zero (U := univ) ν
     (fun x _ ↦ hf.contDiffAt) hk
 
-/-- Almost every value of a `C^n` map between finite-dimensional real normed spaces, with
-`n > finrank ℝ E - finrank ℝ F` and `n ≥ 1`, is a regular value: the derivative is surjective at
-every point of its preimage. -/
+/-- Almost every value of a $`C^n` map between finite-dimensional real normed spaces, with
+{lean}`n > finrank ℝ E - finrank ℝ F` and $`n \ge 1`, is a regular value: the derivative is
+surjective at every point of its preimage. -/
 theorem _root_.ContDiff.ae_forall_surjective_fderiv {n : ℕ∞ω} (hf : ContDiff ℝ n f)
     (hk : ((finrank ℝ E - finrank ℝ F + 1 : ℕ) : ℕ∞ω) ≤ n) :
     ∀ᵐ y ∂ν, ∀ x, f x = y → Surjective (fderiv ℝ f x) := by
@@ -377,12 +389,12 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {U : Set E} {f : E → F}
 
-/-- **The Morse--Sard theorem**, in the form that carries no measure-theoretic data: the critical
-values taken on a set where the map is `C^n` at every point, with
-`n > finrank ℝ E - finrank ℝ F` and `n ≥ 1`, have empty interior. The measure structure used to
-prove it is chosen inside the proof, so the target here carries no `MeasurableSpace` instance; this
-is the shape in which Sard is fed to the fibrewise step of the Sard--Smale theorem, where the
-target is a complement subspace with no measurable structure of its own. -/
+/-- *The Morse--Sard theorem*, in the form that carries no measure-theoretic data: the critical
+values taken on a set where the map is $`C^n` at every point, with
+{lean}`n > finrank ℝ E - finrank ℝ F` and $`n \ge 1`, have empty interior. The measure structure
+used to prove it is chosen inside the proof, so the target here carries no {name}`MeasurableSpace`
+instance; this is the shape in which Sard is fed to the fibrewise step of the Sard--Smale theorem,
+where the target is a complement subspace with no measurable structure of its own. -/
 theorem interior_image_criticalPoints_eq_empty {n : ℕ∞ω}
     (hf : ∀ x ∈ U, ContDiffAt ℝ n f x)
     (hk : ((finrank ℝ E - finrank ℝ F + 1 : ℕ) : ℕ∞ω) ≤ n) :
@@ -391,10 +403,10 @@ theorem interior_image_criticalPoints_eq_empty {n : ℕ∞ω}
   exact Measure.interior_eq_empty_of_null
     (TauCeti.addHaar_image_criticalPoints_eq_zero (ν := addHaar) hf hk)
 
-/-- The regular values of a `C^n` map between finite-dimensional real normed spaces, with
-`n > finrank ℝ E - finrank ℝ F` and `n ≥ 1`, are dense. This form of the Morse--Sard theorem needs
-no measurable structure on the target and supplies the regular values used in transversality
-arguments. -/
+/-- The regular values of a $`C^n` map between finite-dimensional real normed spaces, with
+{lean}`n > finrank ℝ E - finrank ℝ F` and $`n \ge 1`, are dense. This form of the Morse--Sard
+theorem needs no measurable structure on the target and supplies the regular values used in
+transversality arguments. -/
 theorem _root_.ContDiff.dense_compl_image_criticalPoints {n : ℕ∞ω} (hf : ContDiff ℝ n f)
     (hk : ((finrank ℝ E - finrank ℝ F + 1 : ℕ) : ℕ∞ω) ≤ n) :
     Dense (f '' {x | ¬ Surjective (fderiv ℝ f x)})ᶜ := by

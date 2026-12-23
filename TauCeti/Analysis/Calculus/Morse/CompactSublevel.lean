@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Calculus.Morse.Breaking
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.Morse.LevelSlice
 import TauCeti.Analysis.Calculus.Morse.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken Morse chains and finite index-one trajectory spaces from compact sublevels
@@ -28,17 +31,17 @@ for index-one trajectory slices. The slice at an intermediate value is a closed 
 a compact level, and Morse--Smale transversality makes it discrete. It therefore contains only
 finitely many unparametrized trajectories, the finiteness needed for the Morse differential.
 
-The same convergence facts control the levels of an unstable set. A limit of points of `W^u(p)`
-lies in the unstable set of `p` itself or of a critical point of strictly smaller value, so the
-level `W^u(p) ∩ {f = c}` is compact when no critical value lies in `[c, f p)`. When no critical
-value lies in `[c₁, c)`, the forward orbits of a compact set of noncritical points of value at
-most `c` all descend below `c₁` after a common time. The union over the critical points of one
-value of these compact levels is compact
-(`TauCeti.isCompact_biUnion_unstableSet_inter_level`), and in a short time a compact part of a
-regular level descends strictly, but stays above a given lower level
-(`TauCeti.exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo`). These are the dynamical
-inputs of the Morse--Smale genericity argument, which perturbs `f` on a band below each critical
-value.
+The same convergence facts control the levels of an unstable set. A limit of points of $`W^u(p)`
+lies in the unstable set of $`p` itself or of a critical point of strictly smaller value, so the
+level $`W^u(p) \cap \{f = c\}` is compact when no critical value lies in $`[c, f(p))`. When no
+critical value lies in $`[c_1, c)`, the forward orbits of a compact set of noncritical points of
+value at most $`c` all descend below $`c_1` after a common time. The union over the critical points
+of one value of these compact levels is compact
+({forward}`TauCeti.isCompact_biUnion_unstableSet_inter_level`), and in a short time a compact part
+of a regular level descends strictly, but stays above a given lower level
+({forward}`TauCeti.exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo`). These are the
+dynamical inputs of the Morse--Smale genericity argument, which perturbs $`f` on a band below each
+critical value.
 
 The compact-sublevel hypothesis is the usual properness condition for a bounded-below Morse
 function on Euclidean space. On a compact manifold, compactness comes from the ambient space
@@ -46,7 +49,7 @@ instead.
 
 ## Reference
 
-M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
 Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -108,10 +111,10 @@ theorem exists_unstableSet_of_mem_closure_unstableSet_of_isCompact_sublevel
   exact ⟨a, (hasNondegenerateCriticalPointsOn_iff.mp hM) (mem_univ a) ha',
     Flow.mem_unstableSet.mpr hlim⟩
 
-/-- For a globally Morse function with compact sublevels and Morse--Smale transversality,
-a stable-set closure incidence produces a finite chain `x :: l` from `x` to `q` of nonconstant
-connecting orbits between nondegenerate critical points. Compactness supplies forward convergence,
-and `l.length` is at most `morseIndex f x - morseIndex f q`. -/
+/-- For a globally Morse function with compact sublevels and Morse--Smale transversality, a
+stable-set closure incidence produces a finite chain $`x :: l` from {lean}`x` to {lean}`q` of
+nonconstant connecting orbits between nondegenerate critical points. Compactness supplies forward
+convergence, and {name}`List.length` of $`l` is at most {lean}`morseIndex f x - morseIndex f q`. -/
 theorem exists_isChain_of_mem_closure_stableSet_inter_stableSet_of_isCompact_sublevel
     {q x : E} (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -137,9 +140,10 @@ theorem exists_isChain_of_mem_closure_stableSet_inter_stableSet_of_isCompact_sub
       (fun {_} _ ↦ exists_stableSet_of_isCompact_sublevel hfs hf hM _ (hcompact _)) htr
 
 /-- For a globally Morse function with Morse--Smale transversality and compact sublevel at
-`f p`, an unstable-set closure incidence produces a finite chain `p :: l` from `p` to `x` of
-nonconstant connecting orbits between nondegenerate critical points. Compactness supplies backward
-convergence, and `l.length` is at most `morseIndex f p - morseIndex f x`. -/
+{lean}`f p`, an unstable-set closure incidence produces a finite chain $`p :: l` from {lean}`p` to
+{lean}`x` of nonconstant connecting orbits between nondegenerate critical points. Compactness
+supplies backward convergence, and {name}`List.length` of $`l` is at most
+{lean}`morseIndex f p - morseIndex f x`. -/
 theorem exists_isChain_of_mem_closure_unstableSet_inter_unstableSet_of_isCompact_sublevel
     {p x : E} (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -168,7 +172,7 @@ theorem exists_isChain_of_mem_closure_unstableSet_inter_unstableSet_of_isCompact
 
 /-- An index-one Morse--Smale trajectory space has finitely many trajectories when the Morse
 function has compact sublevels. A trajectory is represented by its unique point at the level
-`f = c`, where `f q < c < f p`. -/
+$`f = c`, where $`f(q) < c < f(p)`. -/
 theorem finite_unstableSet_inter_stableSet_inter_level_of_isCompact_sublevel
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -196,9 +200,9 @@ theorem finite_unstableSet_inter_stableSet_inter_level_of_isCompact_sublevel
 
 /-! ### Levels of unstable sets -/
 
-/-- **Broken limits lower the value.** Let `f` be a globally Morse function whose sublevel at `p`
-is compact. If a point of the unstable set of a nondegenerate critical point `a ≠ p` is a limit of
-points of the unstable set of `p`, then `f a < f p`. -/
+/-- *Broken limits lower the value.* Let {lean}`f` be a globally Morse function whose sublevel at
+{lean}`p` is compact. If a point of the unstable set of a nondegenerate critical point $`a \ne p` is
+a limit of points of the unstable set of {lean}`p`, then {lean}`f a < f p`. -/
 theorem value_lt_of_mem_closure_unstableSet_inter_unstableSet_of_isCompact_sublevel
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ) {p a y : E}
@@ -220,9 +224,9 @@ theorem value_lt_of_mem_closure_unstableSet_inter_unstableSet_of_isCompact_suble
   exact (hφ.value_lt_of_mem_unstableSet_inter_stableSet (fun _ ↦ hd _)
     hd.continuous.continuousAt hd.continuous.continuousAt hba ⟨hzb, hz.2⟩).trans_le hbp
 
-/-- **The levels of an unstable set are compact.** Let `f` be a globally Morse function whose
-sublevel at `p` is compact. If no critical value lies in `[c, f p)`, then the points of the
-unstable set of `p` at the level `c` form a compact set. -/
+/-- *The levels of an unstable set are compact.* Let {lean}`f` be a globally Morse function whose
+sublevel at {lean}`p` is compact. If no critical value lies in $`[c, f(p))`, then the points of the
+unstable set of {lean}`p` at the level {lean}`c` form a compact set. -/
 theorem isCompact_unstableSet_inter_level_of_isCompact_sublevel
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ) {p : E}
@@ -246,9 +250,10 @@ theorem isCompact_unstableSet_inter_level_of_isCompact_sublevel
   exact absurd (hc a ha (value_lt_of_mem_closure_unstableSet_inter_unstableSet_of_isCompact_sublevel
     hfs hf hM hcompact ha hpa ⟨hyu, hya⟩)) (hyc ▸ hle).not_gt
 
-/-- **Uniform descent below a regular band.** Let `f` be a globally Morse function whose sublevel
-at `c` is compact, with no critical value in `[c₁, c)`. The forward orbits of a compact set of
-noncritical points of value at most `c` all lie below `c₁` after a common time. -/
+/-- *Uniform descent below a regular band.* Let {lean}`f` be a globally Morse function whose
+sublevel at {lean}`c` is compact, with no critical value in $`[c_1, c)`. The forward orbits of a
+compact set of noncritical points of value at most {lean}`c` all lie below {lean}`c₁` after a common
+time. -/
 theorem exists_forall_value_negativeGradientFlow_lt_of_isCompact_sublevel
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ) {c₁ c : ℝ}
@@ -280,10 +285,11 @@ theorem exists_forall_value_negativeGradientFlow_lt_of_isCompact_sublevel
   obtain ⟨σ, hσ, hσc⟩ := hT x hx
   exact (negativeGradientFlow_orbit_antitone f hf x (hσ.2.le.trans ht)).trans_lt hσc
 
-/-- **A compact part of a regular level descends, but not far in a short time.** For a compact set
-`C` of points at the level `c₃`, none of them critical, and a lower level `c`, there are a time
-`T > 0` and a level `c₁` strictly between `c` and `c₃` such that the negative-gradient flow carries
-every point of `C` at time `T` to a point with value strictly between `c` and `c₁`. -/
+/-- *A compact part of a regular level descends, but not far in a short time.* For a compact set
+{lean}`C` of points at the level {lean}`c₃`, none of them critical, and a lower level {lean}`c`,
+there are a time $`T > 0` and a level $`c_1` strictly between {lean}`c` and {lean}`c₃` such that the
+negative-gradient flow carries every point of {lean}`C` at time $`T` to a point with value strictly
+between {lean}`c` and $`c_1`. -/
 theorem exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo (hd : Differentiable ℝ f)
     (hf : LipschitzWith K (∇ f)) {C : Set E} (hC : IsCompact C) {c c₃ : ℝ} (hc : c < c₃)
     (hCc : ∀ x ∈ C, f x = c₃) (hcrit : ∀ x ∈ C, ∇ f x ≠ 0) :
@@ -318,9 +324,10 @@ theorem exists_pos_exists_forall_value_negativeGradientFlow_mem_Ioo (hd : Differ
   · linarith [hlt x₀ hx₀]
   · linarith [hlt x₀ hx₀, hmax' x hx]
 
-/-- **The spheres below a critical level are compact.** For a function with nondegenerate critical
-points and a compact sublevel set at `v`, the part at a level `c₃ < v` of the unstable sets of the
-critical points of value `v` is compact, as soon as no critical value lies in `[c₃, v)`. -/
+/-- *The spheres below a critical level are compact.* For a function with nondegenerate critical
+points and a compact sublevel set at {lean}`v`, the part at a level $`c_3 < v` of the unstable sets
+of the critical points of value {lean}`v` is compact, as soon as no critical value lies in
+$`[c_3, v)`. -/
 theorem isCompact_biUnion_unstableSet_inter_level (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hM : HasNondegenerateCriticalPointsOn f univ) {c₃ v : ℝ}
     (hcompact : IsCompact {z | f z ≤ v}) (hv : ∀ a, fderiv ℝ f a = 0 → f a < v → f a < c₃) :

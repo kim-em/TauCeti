@@ -8,17 +8,20 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Local potentials of continuous one-forms
 
-`TauCeti.HasLocalPotentials s φ` says that the covector field `φ` is the derivative of a `C¹`
-function on a ball about each point of `s`. The ambient field is only used on `s`; its continuity
-there follows from the potentials. In particular, no differentiability of the field itself is
-required, and neither the domain nor the coefficient space needs to be complete.
+{forward_lean (ns := TauCeti)}`HasLocalPotentials s φ` says that the covector field $`\varphi` is
+the derivative of a $`C^1` function on a ball about each point of $`s`. The ambient field is only
+used on $`s`; its continuity there follows from the potentials. In particular, no
+differentiability of the field itself is required, and neither the domain nor the coefficient
+space needs to be complete.
 
 This is the local input for integrating continuous one-forms along continuous paths by endpoint
 differences of potentials. The predicate is local on open covers, is preserved by restriction
-to open subsets, and pulls back along `C¹` maps. It is stated for real normed spaces so that
+to open subsets, and pulls back along $`C^1` maps. It is stated for real normed spaces so that
 these operations also apply before specializing the domain to the complex plane.
 -/
 
@@ -33,8 +36,8 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
   {s t : Set E} {φ ψ : E → E →L[ℝ] F}
 
-/-- A covector field has local potentials on `s` if each point has a ball contained in `s`
-on which the field is the derivative of an ambient `C¹` function. -/
+/-- A covector field has local potentials on {lean}`s` if each point has a ball contained in
+{lean}`s` on which the field is the derivative of an ambient $`C^1` function. -/
 def HasLocalPotentials (s : Set E) (φ : E → E →L[ℝ] F) : Prop :=
   ∀ x ∈ s, ∃ r > 0, ball x r ⊆ s ∧ ∃ g : E → F,
     ContDiffOn ℝ 1 g (ball x r) ∧ ∀ y ∈ ball x r, HasFDerivAt g (φ y) y
@@ -44,7 +47,7 @@ theorem hasLocalPotentials_iff : HasLocalPotentials s φ ↔
     ∀ x ∈ s, ∃ r > 0, ball x r ⊆ s ∧ ∃ g : E → F,
       ContDiffOn ℝ 1 g (ball x r) ∧ ∀ y ∈ ball x r, HasFDerivAt g (φ y) y := Iff.rfl
 
-/-- Two potentials of the same field near `z` have the same increments near `z`. -/
+/-- Two potentials of the same field near {lean}`z` have the same increments near {lean}`z`. -/
 theorem eventually_sub_eq_sub_of_hasFDerivAt {g₁ g₂ : E → F} {z : E}
     (h₁ : ∀ᶠ y in 𝓝 z, HasFDerivAt g₁ (φ y) y) (h₂ : ∀ᶠ y in 𝓝 z, HasFDerivAt g₂ (φ y) y) :
     ∀ᶠ y in 𝓝 z, g₁ y - g₁ z = g₂ y - g₂ z := by
@@ -58,8 +61,9 @@ theorem eventually_sub_eq_sub_of_hasFDerivAt {g₁ g₂ : E → F} {z : E}
   rw [Pi.sub_apply, Pi.sub_apply] at this
   rw [sub_eq_sub_iff_sub_eq_sub, this]
 
-/-- A map whose derivative near `z` is a fixed continuous linear map `L` is a translate of `L`
-near `z`: it is a potential of the constant field `L`, as is `L` itself. -/
+/-- A map whose derivative near {lean}`z` is a fixed continuous linear map {lean}`L` is a translate
+of {lean}`L` near {lean}`z`: it is a potential of the constant field {lean}`L`, as is {lean}`L`
+itself. -/
 theorem exists_eventually_eq_add_of_hasFDerivAt {g : E → F} {L : E →L[ℝ] F} {z : E}
     (hd : ∀ᶠ y in 𝓝 z, HasFDerivAt g L y) : ∃ c, ∀ᶠ y in 𝓝 z, g y = L y + c := by
   refine ⟨g z - L z, ?_⟩
@@ -76,7 +80,7 @@ theorem hasLocalPotentials_empty : HasLocalPotentials ∅ φ := by
 theorem HasLocalPotentials.isOpen (hφ : HasLocalPotentials s φ) : IsOpen s := by
   exact Metric.isOpen_iff.mpr fun x hx ↦ (hφ x hx).imp fun r hr ↦ ⟨hr.1, hr.2.1⟩
 
-/-- A single `C¹` potential on an open set supplies local potentials. -/
+/-- A single $`C^1` potential on an open set supplies local potentials. -/
 theorem hasLocalPotentials_of_hasFDerivAt (hs : IsOpen s) {g : E → F}
     (hg : ContDiffOn ℝ 1 g s) (hd : ∀ x ∈ s, HasFDerivAt g (φ x) x) :
     HasLocalPotentials s φ := by
@@ -120,7 +124,7 @@ theorem hasLocalPotentials_iUnion_iff {ι : Sort*} {u : ι → Set E}
     HasLocalPotentials (⋃ i, u i) φ ↔ ∀ i, HasLocalPotentials (u i) φ :=
   ⟨fun h i ↦ h.mono (hu i) (subset_iUnion u i), hasLocalPotentials_iUnion⟩
 
-/-- A field with local `C¹` potentials is continuous on its domain. -/
+/-- A field with local $`C^1` potentials is continuous on its domain. -/
 theorem HasLocalPotentials.continuousOn (hφ : HasLocalPotentials s φ) : ContinuousOn φ s := by
   intro x hx
   obtain ⟨r, hr, -, g, hg, hd⟩ := hφ x hx
@@ -168,7 +172,7 @@ theorem HasLocalPotentials.smul (hφ : HasLocalPotentials s φ) (c : ℝ) :
   obtain ⟨r, hr, hrs, g, hg, hd⟩ := hφ x hx
   exact ⟨r, hr, hrs, c • g, hg.const_smul c, fun y hy ↦ (hd y hy).const_smul c⟩
 
-/-- Pullback of a locally potential covector field along a `C¹` map of open domains has
+/-- Pullback of a locally potential covector field along a $`C^1` map of open domains has
 local potentials, obtained by composing each potential with the map. -/
 theorem HasLocalPotentials.pullback {u : Set G} {f : G → E}
     (hφ : HasLocalPotentials s φ) (hu : IsOpen u) (hf : ContDiffOn ℝ 1 f u)

@@ -7,72 +7,81 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.Gluing.TransverseDisc
 import TauCeti.Analysis.Calculus.FDeriv.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a twice-broken trajectory through two split hyperbolic boxes
 
-A trajectory broken twice runs from a critical point `p` to a critical point `q₁`, from `q₁` to a
-critical point `q₂`, and from `q₂` to a critical point `q₃`. Near the twice-broken trajectory, the
-compactified space of trajectories from `p` to `q₃` is expected to have a corner: two gluing
-parameters, one at each break. This file constructs the local model of that corner from the model
-gluing in one split hyperbolic box, applied twice
-(`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`).
+A trajectory broken twice runs from a critical point $`p` to a critical point $`q_1`, from $`q_1` to
+a critical point $`q_2`, and from $`q_2` to a critical point $`q_3`. Near the twice-broken
+trajectory, the compactified space of trajectories from $`p` to $`q_3` is expected to have a corner:
+two gluing parameters, one at each break. This file constructs the local model of that corner from
+the model gluing in one split hyperbolic box, applied twice
+({name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`).
 
-In the first box, at `q₁`, the trace of the unstable manifold of `p` on the entrance face is a
-graph `y ↦ (g y, y)` with `‖g y‖ = ε`, a single disc when `ind p = ind q₁ + 1`. The orbit entering
-the box at `(g (r • w), r • w)`, for `‖w‖ = ε` and gluing parameter `0 < r`, leaves it at
-`(r • g (r • w), w)` (`TauCeti.splitPassage_toLp_smul`); at `r = 0` the point `(0, w)` lies on the
-unstable set of `q₁`. So the exits of the glued orbits and the unstable set of `q₁` are together
-the image of
+In the first box, at $`q_1`, the trace of the unstable manifold of $`p` on the entrance face is a
+graph $`y \mapsto (g y, y)` with $`\|g y\| = \varepsilon`, a single disc when
+$`\operatorname{ind}(p) = \operatorname{ind}(q_1) + 1`. The orbit entering the box at
+$`(g (r \cdot w), r \cdot w)`, for $`\|w\| = \varepsilon` and gluing parameter $`0 < r`, leaves it
+at $`(r \cdot g (r \cdot w), w)` ({name}`TauCeti.splitPassage_toLp_smul`); at $`r = 0` the point
+$`(0, w)` lies on the unstable set of $`q_1`. So the exits of the glued orbits and the unstable set
+of $`q_1` are together the image of
 
-`(r, w) ↦ (r • g (r • w), w)`,
+$`(r, w) \mapsto (r \cdot g (r \cdot w), w)`,
 
-and this map is strictly differentiable at `(0, w₀)`, with derivative `(r, w) ↦ (r • g 0, w)`,
-although `g` is only Lipschitz (`TauCeti.hasStrictFDerivAt_toLp_smul_smul`). Its values on the exit
-face determine `(r, w)` near `r = 0`, the sign of `r` included
-(`TauCeti.eq_and_eq_of_toLp_smul_smul_eq`).
+and this map is strictly differentiable at $`(0, w_0)`, with derivative
+$`(r, w) \mapsto (r \cdot g 0, w)`, although $`g` is only Lipschitz
+({forward}`TauCeti.hasStrictFDerivAt_toLp_smul_smul`). Its values on the exit face determine
+$`(r, w)` near $`r = 0`, the sign of $`r` included
+({forward}`TauCeti.eq_and_eq_of_toLp_smul_smul_eq`).
 
-Carried to the second box, at `q₂`, by a transition map `Ψ` that is strictly differentiable at the
-broken exit point and sends it to a point of the stable set of `q₂` on the entrance face, these
-exits form a disc through that point with the gluing parameter `r` of the first box as a
-coordinate, transverse to the stable set when the trace of the unstable manifold of `q₁` is. In
-Morse theory `Ψ` follows the flow of the pseudo-gradient from the exit face of the first box to the
-entrance face of the second, and the transversality is the Morse–Smale condition along the
-trajectory from `q₁` to `q₂`. Feeding this disc and the trace of the stable manifold of `q₃` to the
-model gluing in the second box gives a chart by `[0, r₀]` times a ball, whose coordinates are the
-gluing parameter of the second box, the gluing parameter `r` of the first box and the parameter of
-the last disc (`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`). The exit
-directions `w` from the first box range over a family parametrized near the broken exit direction
-`w₀`, and the chart only sees the orbits leaving the first box in these directions. Its part
-`0 ≤ r` consists of those orbits from the unstable manifold of `p` through both boxes to the stable
-manifold of `q₃`, together with the orbits broken at one or both critical points: the face `r = 0`
-carries the orbits broken at `q₁`, and the face of second gluing parameter `0` those broken at
-`q₂`. For the trajectories leaving the first box in the given exit directions, this is the local
-model of the corner of the compactified space of trajectories at a twice-broken trajectory.
+Carried to the second box, at $`q_2`, by a transition map $`\Psi` that is strictly differentiable at
+the broken exit point and sends it to a point of the stable set of $`q_2` on the entrance face,
+these exits form a disc through that point with the gluing parameter $`r` of the first box as a
+coordinate, transverse to the stable set when the trace of the unstable manifold of $`q_1` is. In
+Morse theory $`\Psi` follows the flow of the pseudo-gradient from the exit face of the first box to
+the entrance face of the second, and the transversality is the Morse–Smale condition along the
+trajectory from $`q_1` to $`q_2`. Feeding this disc and the trace of the stable manifold of $`q_3`
+to the model gluing in the second box gives a chart by $`[0, r_0]` times a ball, whose coordinates
+are the gluing parameter of the second box, the gluing parameter $`r` of the first box and the
+parameter of the last disc
+({forward}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`). The exit directions
+$`w` from the first box range over a family parametrized near the broken exit direction $`w_0`, and
+the chart only sees the orbits leaving the first box in these directions. Its part $`0 \le r`
+consists of those orbits from the unstable manifold of $`p` through both boxes to the stable
+manifold of $`q_3`, together with the orbits broken at one or both critical points: the face
+$`r = 0` carries the orbits broken at $`q_1`, and the face of second gluing parameter $`0` those
+broken at $`q_2`. For the trajectories leaving the first box in the given exit directions, this is
+the local model of the corner of the compactified space of trajectories at a twice-broken
+trajectory.
 
-Only the first disc is required to be a single disc. When `ind p > ind q₁ + 1` the trace of the
-unstable manifold of `p` in the first box is a family of discs, and the exits from the first box
-forget the member of the family at `r = 0`, so the reading in the second box alone does not
-separate the trajectories broken at `q₁`.
+Only the first disc is required to be a single disc. When
+$`\operatorname{ind}(p) > \operatorname{ind}(q_1) + 1` the trace of the unstable manifold of $`p` in
+the first box is a family of discs, and the exits from the first box forget the member of the family
+at $`r = 0`, so the reading in the second box alone does not separate the trajectories broken at
+$`q_1`.
 
 ## Main results
 
-* `TauCeti.hasStrictFDerivAt_toLp_smul_smul`: the map `(r, w) ↦ (r • g (r • w), w)` giving the
-  exits of the glued orbits is strictly differentiable at the broken exit point.
-* `TauCeti.eq_and_eq_of_toLp_smul_smul_eq`: a glued exit determines its gluing parameter and its
-  exit direction.
-* `TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`: the glued exits, carried
-  to a second box, glue to its exit disc; the orbits through both boxes near a twice-broken orbit
-  that leave the first box in a parametrized family of exit directions form, with the broken ones,
-  a chart by `[0, r₀]` times a ball, with coordinates the gluing parameter of the second box, the
-  gluing parameter `r` of the first box and the parameter of the last disc.
+* {forward}`TauCeti.hasStrictFDerivAt_toLp_smul_smul`: the map
+  $`(r, w) \mapsto (r \cdot g (r \cdot w), w)` giving the exits of the glued orbits is strictly
+  differentiable at the broken exit point.
+* {forward}`TauCeti.eq_and_eq_of_toLp_smul_smul_eq`: a glued exit determines its gluing parameter
+  and its exit direction.
+* {forward}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`: the glued exits,
+  carried to a second box, glue to its exit disc; the orbits through both boxes near a twice-broken
+  orbit that leave the first box in a parametrized family of exit directions form, with the broken
+  ones, a chart by $`[0, r_0]` times a ball, with coordinates the gluing parameter of the second
+  box, the gluing parameter $`r` of the first box and the parameter of the last disc.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A (the compactified trajectory spaces are manifolds with
   corners).
 -/
@@ -89,12 +98,13 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
 
 /-! ### The exits of the orbits glued through one box -/
 
-/-- **The glued exit map is strictly differentiable at the broken exit point.** For a map `g`
-Lipschitz near `0`, the map `(r, w) ↦ (r • g (r • w), w)` is strictly differentiable at every
-point `(0, w₀)`, with derivative `(r, w) ↦ (r • g 0, w)`. For `‖w‖ = ε` and `0 < r` its value is
-the exit point of the orbit of the split hyperbolic flow entering the box at `(g (r • w), r • w)`
-(`TauCeti.splitPassage_toLp_smul`); at `r = 0` it is the point `(0, w)` of the unstable set. When
-`g 0 ≠ 0` this derivative is injective. -/
+/-- *The glued exit map is strictly differentiable at the broken exit point.* For a map {lean}`g`
+Lipschitz near $`0`, the map $`(r, w) \mapsto (r \cdot g (r \cdot w), w)` is strictly differentiable
+at every point $`(0, w_0)`, with derivative $`(r, w) \mapsto (r \cdot g 0, w)`. For
+$`\|w\| = \varepsilon` and $`0 < r` its value is the exit point of the orbit of the split hyperbolic
+flow entering the box at $`(g (r \cdot w), r \cdot w)` ({name}`TauCeti.splitPassage_toLp_smul`); at
+$`r = 0` it is the point $`(0, w)` of the unstable set. When {lean}`g 0 ≠ 0` this derivative is
+injective. -/
 theorem hasStrictFDerivAt_toLp_smul_smul {K : ℝ≥0} {s : Set Eᵤ} (hg : LipschitzOnWith K g s)
     (hs : s ∈ 𝓝 0) (w₀ : Eᵤ) :
     HasStrictFDerivAt (fun q : ℝ × Eᵤ ↦ WithLp.toLp 2 (q.1 • g (q.1 • q.2), q.2))
@@ -130,10 +140,11 @@ theorem hasStrictFDerivAt_toLp_smul_smul {K : ℝ≥0} {s : Set Eᵤ} (hg : Lips
   ext q
   simp [smul_sub]
 
-/-- **A glued exit determines its gluing parameter and its direction.** Let `g` take values of
-norm `ε` on a set `s`, within `ε` of `g 0`. If `(r • g (r • w), w) = (r' • g (r' • w'), w')` with
-`r • w` and `r' • w'` in `s`, then `r = r'` and `w = w'`. The norm of `r • g (r • w)` gives `|r|`,
-and its sign is read off from `g (r • w)`, which stays within `ε` of `g 0`. -/
+/-- *A glued exit determines its gluing parameter and its direction.* Let {lean}`g` take values of
+norm {lean}`ε` on a set {lean}`s`, within {lean}`ε` of {lean}`g 0`. If
+{lean}`(r • g (r • w), w) = (r' • g (r' • w'), w')` with $`r \cdot w` and $`r' \cdot w'` in
+{lean}`s`, then $`r = r'` and $`w = w'`. The norm of {lean}`r • g (r • w)` gives $`|r|`, and its
+sign is read off from {lean}`g (r • w)`, which stays within {lean}`ε` of {lean}`g 0`. -/
 theorem eq_and_eq_of_toLp_smul_smul_eq {s : Set Eᵤ} (hgε : ∀ y ∈ s, ‖g y‖ = ε)
     (hg₀ : ∀ y ∈ s, ‖g y - g 0‖ < ε) {r r' : ℝ} {w w' : Eᵤ} (hr : r • w ∈ s) (hr' : r' • w' ∈ s)
     (h : WithLp.toLp 2 (r • g (r • w), w) = WithLp.toLp 2 (r' • g (r' • w'), w')) :
@@ -175,14 +186,14 @@ variable {W Fₛ Fᵤ : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {K : ℝ≥0} {s : Set Eᵤ} {σ : W → Eᵤ} {σ' : W →L[ℝ] Eᵤ}
   {Ψ : WithLp 2 (Eₛ × Eᵤ) → WithLp 2 (Fₛ × Fᵤ)} {Ψ' : WithLp 2 (Eₛ × Eᵤ) →L[ℝ] WithLp 2 (Fₛ × Fᵤ)}
 
-/-- The derivative at `0` of `(r, h) ↦ Ψ (r • g (r • σ h), σ h)`. -/
+/-- The derivative at $`0` of $`(r, h) \mapsto \Psi(r \cdot g(r \cdot \sigma(h)), \sigma(h))`. -/
 private noncomputable def gluedExitDeriv (g₀ : Eₛ) (σ' : W →L[ℝ] Eᵤ)
     (Ψ' : WithLp 2 (Eₛ × Eᵤ) →L[ℝ] WithLp 2 (Fₛ × Fᵤ)) : ℝ × W →L[ℝ] WithLp 2 (Fₛ × Fᵤ) :=
   Ψ' ∘L (WithLp.prodContinuousLinearEquiv 2 ℝ Eₛ Eᵤ).symm.toContinuousLinearMap ∘L
     (((ContinuousLinearMap.fst ℝ ℝ Eᵤ).smulRight g₀).prod (ContinuousLinearMap.snd ℝ ℝ Eᵤ)) ∘L
     ((ContinuousLinearMap.fst ℝ ℝ W).prod (σ' ∘L ContinuousLinearMap.snd ℝ ℝ W))
 
-/-- The glued exits carried by `Ψ` are strictly differentiable at `0`. -/
+/-- The glued exits carried by {lean}`Ψ` are strictly differentiable at $`0`. -/
 private theorem hasStrictFDerivAt_gluedExit (hg : LipschitzOnWith K g s) (hs : s ∈ 𝓝 0)
     (hσ : HasStrictFDerivAt σ σ' 0) (hΨ : HasStrictFDerivAt Ψ Ψ' (WithLp.toLp 2 (0, σ 0))) :
     HasStrictFDerivAt (fun z : ℝ × W ↦ Ψ (WithLp.toLp 2 (z.1 • g (z.1 • σ z.2), σ z.2)))
@@ -197,8 +208,8 @@ private theorem hasStrictFDerivAt_gluedExit (hg : LipschitzOnWith K g s) (hs : s
     simpa using hΨ
   exact hΨ''.comp (0 : ℝ × W) hE
 
-/-- The glued exits carried by `Ψ` are transverse to the stable set, with the gluing parameter as
-a coordinate, when `Ψ` carries the unstable set of the first box transversally to it. -/
+/-- The glued exits carried by $`\Psi` are transverse to the stable set, with the gluing parameter
+as a coordinate, when $`\Psi` carries the unstable set of the first box transversally to it. -/
 private theorem isInvertible_fst_prod_gluedExitDeriv (g₀ : Eₛ)
     (hΨ' : (WithLp.sndL 2 ℝ Fₛ Fᵤ ∘L Ψ' ∘L
       (WithLp.prodContinuousLinearEquiv 2 ℝ Eₛ Eᵤ).symm.toContinuousLinearMap ∘L
@@ -213,9 +224,9 @@ private theorem isInvertible_fst_prod_gluedExitDeriv (g₀ : Eₛ)
   simp [gluedExitDeriv]
 
 omit [NormedSpace ℝ W] in
-/-- Near `0`, the entry point in the second box of the orbit through a glued exit carried by `Ψ`
-determines the gluing parameter of the first box, when on the exit face of the first box the
-entry point of the orbit through `Ψ a` determines `a`. -/
+/-- Near $`0`, the entry point in the second box of the orbit through a glued exit carried by
+{lean}`Ψ` determines the gluing parameter of the first box, when on the exit face of the first box
+the entry point of the orbit through $`\Psi a` determines $`a`. -/
 private theorem exists_mem_nhds_fst_eq_of_splitEntryTime_eq {δ : ℝ}
     (hg : LipschitzOnWith K g s) (hs : s ∈ 𝓝 0) (hgε : ∀ y ∈ s, ‖g y‖ = ε) (hε : 0 < ε)
     (hσ : ContinuousAt σ 0) (hσε : ∀ᶠ h in 𝓝 0, ‖σ h‖ = ε)
@@ -253,39 +264,43 @@ private theorem exists_mem_nhds_fst_eq_of_splitEntryTime_eq {δ : ℝ}
   exact (eq_and_eq_of_toLp_smul_smul_eq (s := s ∩ {y | ‖g y - g 0‖ < ε})
     (fun y hy ↦ hgε y hy.1) (fun y hy ↦ hy.2) hzs hzs' heq).1
 
-/-- **Gluing a twice-broken orbit through two split boxes.** In a first split box of radius `ε`,
-let `y ↦ (g y, y)` be the entrance trace of a disc, with `g` Lipschitz near `0` and `‖g y‖ = ε`, and
-let `σ` parametrize, near `w₀ = σ 0`, exit directions on the exit face `‖w‖ = ε`, strictly
-differentiably at `0`. The glued orbits leave the first box at the points
-`(r • g (r • σ h), σ h)`, `0 < r` (`TauCeti.splitPassage_toLp_smul`), and the points with `r = 0`
-lie on the unstable set. Let `Ψ` carry these exits to a second split box of radius `δ`, strictly
-differentiably at the broken exit point `(0, w₀)`, which it sends to the point `(x₀, 0)` of the
-stable set on the entrance face, transversally: the expanding component of `Ψ` restricted to the
-unstable directions `(0, σ' h)` is invertible. Suppose that on the exit face of the first box, near
-`(0, w₀)`, the entry point into the second box of the orbit through `Ψ a` determines `a`. Let `χ`
-with parameter `d` be the exit disc of the second box, as in
-`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`.
+/-- *Gluing a twice-broken orbit through two split boxes.* In a first split box of radius {lean}`ε`,
+let $`y \mapsto (g y, y)` be the entrance trace of a disc, with {lean}`g` Lipschitz near $`0` and
+$`\|g y\| = \varepsilon`, and let {lean}`σ` parametrize, near $`w_0 = \sigma 0`, exit directions on
+the exit face $`\|w\| = \varepsilon`, strictly differentiably at $`0`. The glued orbits leave the
+first box at the points $`(r \cdot g(r \cdot \sigma(h)), \sigma(h))`, $`0 < r`
+({name}`TauCeti.splitPassage_toLp_smul`), and the points with $`r = 0` lie on the unstable set. Let
+{lean}`Ψ` carry these exits to a second split box of radius {lean}`δ`, strictly differentiably at
+the broken exit point $`(0, w_0)`, which it sends to the point $`(x_0, 0)` of the stable set on the
+entrance face, transversally: the expanding component of {lean}`Ψ` restricted to the unstable
+directions $`(0, \sigma' h)` is invertible. Suppose that on the exit face of the first box, near
+$`(0, w_0)`, the entry point into the second box of the orbit through $`\Psi a` determines $`a`. Let
+{lean}`χ` with parameter {lean}`d` be the exit disc of the second box, as in
+{name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_of_hasStrictFDerivAt`.
 
-Then the conclusion of that theorem holds for the disc `(r, h) ↦ Ψ (r • g (r • σ h), σ h)` with
-the gluing parameter `r` of the first box as its parameter. With `S` the closed ball of radius `ρ`
-in `ℝ × Q`, the closure of the union over `(r, t) ∈ S` of the pairs of orbits through the second
-box, from the entrance trace `g₂ (r, ·)` to the exit trace `k (t, ·)`, is homeomorphic to
-`[0, r₀] × S`, with the broken pairs at second gluing parameter `0`. The broken entry point
-`(g₂ (r, 0), 0)`, and the entry point of every glued pair of the member `(r, t)`, is the entry point
-into the second box of the orbit through `Ψ (r • g (r • σ h), σ h)` for some `h` with
-`(r, h) ∈ U`. For `0 < r` and `‖σ h‖ = ε` the point `(r • g (r • σ h), σ h)` is the exit point of an
-orbit glued through the first box with gluing parameter `r`, and for `r = 0` it is a point of the
-unstable set of the first box. Conversely, the orbits through the second box near the twice-broken
-one, from these points to the exit disc, are pairs of the member `(r, d z)`.
+Then the conclusion of that theorem holds for the disc
+$`(r, h) \mapsto \Psi(r \cdot g(r \cdot \sigma(h)), \sigma(h))` with the gluing parameter $`r` of
+the first box as its parameter. With $`S` the closed ball of radius $`\rho` in
+$`\mathbb{R} \times Q`, the closure of the union over $`(r, t) \in S` of the pairs of orbits through
+the second box, from the entrance trace $`g_2 (r, \cdot)` to the exit trace $`k (t, \cdot)`, is
+homeomorphic to $`[0, r_0] \times S`, with the broken pairs at second gluing parameter $`0`. The
+broken entry point $`(g_2 (r, 0), 0)`, and the entry point of every glued pair of the member
+$`(r, t)`, is the entry point into the second box of the orbit through
+$`\Psi(r \cdot g(r \cdot \sigma(h)), \sigma(h))` for some $`h` with $`(r, h) \in U`. For $`0 < r`
+and $`\|\sigma h\| = \varepsilon` the point $`(r \cdot g(r \cdot \sigma(h)), \sigma(h))` is the exit
+point of an orbit glued through the first box with gluing parameter $`r`, and for $`r = 0` it is a
+point of the unstable set of the first box. Conversely, the orbits through the second box near the
+twice-broken one, from these points to the exit disc, are pairs of the member $`(r, d(z))`.
 
-So, for the trajectories whose exit from the first box is a point `(r • g (r • σ h), σ h)`, the
-part `0 ≤ r` of the chart is the local model of the corner of a compactified space of trajectories
-at a twice-broken trajectory: the two gluing parameters `r` and the second-box coordinate, both
-nonnegative, times the parameter `t` of the last disc. Trajectories leaving the first box in exit
-directions outside the image of `σ` are not covered. Its face `r = 0` consists of the orbits
-broken at the first critical point, and its face of second gluing parameter `0` of the orbits broken
-at the second. The part `r < 0` carries the reflected points `(r • g (r • σ h), σ h)`, which are not
-glued through the first box. -/
+So, for the trajectories whose exit from the first box is a point
+$`(r \cdot g(r \cdot \sigma(h)), \sigma(h))`, the part $`0 \le r` of the chart is the local model of
+the corner of a compactified space of trajectories at a twice-broken trajectory: the two gluing
+parameters $`r` and the second-box coordinate, both nonnegative, times the parameter $`t` of the
+last disc. Trajectories leaving the first box in exit directions outside the image of {lean}`σ` are
+not covered. Its face $`r = 0` consists of the orbits broken at the first critical point, and its
+face of second gluing parameter $`0` of the orbits broken at the second. The part $`r < 0` carries
+the reflected points $`(r \cdot g(r \cdot \sigma(h)), \sigma(h))`, which are not glued through the
+first box. -/
 theorem exists_homeomorph_closure_biUnion_splitGluingPairs_corner
     {G Q : Type*} [CompleteSpace W] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] [ProperSpace Q]

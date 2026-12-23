@@ -9,68 +9,79 @@ public import TauCeti.Analysis.Calculus.Morse.Bott
 public import TauCeti.Analysis.Calculus.Morse.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbing a Morse–Bott function by a function on its critical submanifold
 
-Let `f (b, v)` be a function on a product `P × F` of finite-dimensional real normed spaces whose
-zero section `P × {0}` is a nondegenerate (Morse–Bott) critical submanifold, as in
-`TauCeti.Analysis.Calculus.Morse.Bott`. A function `h` on the critical submanifold `P` extends to
-`P × F` by making it constant in the normal directions, `(b, v) ↦ h b`, and cut off away from the
-zero section by a function `ρ` of the normal coordinate equal to `1` near `0`. This file studies
-the small perturbation
+Let $`f(b, v)` be a function on a product $`P \times F` of finite-dimensional real normed spaces
+whose zero section $`P \times \{0\}` is a nondegenerate (Morse–Bott) critical submanifold, as in
+{module}`TauCeti.Analysis.Calculus.Morse.Bott`. A function $`h` on the critical submanifold $`P`
+extends to $`P \times F` by making it constant in the normal directions, $`(b, v) \mapsto h b`, and
+cut off away from the zero section by a function $`\rho` of the normal coordinate equal to $`1` near
+$`0`. This file studies the small perturbation
 
-`f_ε (b, v) = f (b, v) + ε ρ(v) h(b)`.
+$`f_{\varepsilon} (b, v) = f (b, v) + \varepsilon \rho(v) h(b)`.
 
-Over a compact set `K ⊆ P` of Morse–Bott points, in a tube `‖v‖ ≤ r` of fixed radius and for small
-`ε ≠ 0`, the critical points `(b, v)` of `f_ε` with `b ∈ K` are exactly the points `(b, 0)` of the
-zero section with `b` critical for `h`. Each of them is nondegenerate for `f_ε` exactly when `b`
-is nondegenerate for `h`, and for `ε > 0` its Morse index is `ind_h(b) + ind_f(b, 0)`, the index
-of `h` plus the index of the normal Hessian. This is the perturbation through which the cascade
-complex of a Morse–Bott function, built from auxiliary Morse functions on the critical components,
-is compared with the Morse complex of a Morse function.
+Over a compact set $`K \subseteq P` of Morse–Bott points, in a tube $`\|v\| \le r` of fixed radius
+and for small $`\varepsilon \ne 0`, the critical points $`(b, v)` of $`f_{\varepsilon}` with
+$`b \in K` are exactly the points $`(b, 0)` of the zero section with $`b` critical for $`h`. Each of
+them is nondegenerate for $`f_{\varepsilon}` exactly when $`b` is nondegenerate for $`h`, and for
+$`\varepsilon > 0` its Morse index is $`\operatorname{ind}_h(b) + \operatorname{ind}_f(b, 0)`, the
+index of $`h` plus the index of the normal Hessian. This is the perturbation through which the
+cascade complex of a Morse–Bott function, built from auxiliary Morse functions on the critical
+components, is compared with the Morse complex of a Morse function.
 
-**Near the zero section.** Where `ρ = 1` the perturbation is `f + h ∘ Prod.fst`, after absorbing
-`ε` into `h`, and no smallness is needed. The derivative of `h ∘ Prod.fst` vanishes in the fibre
-directions, while near a Morse–Bott point the fibre derivative of `f` grows linearly with the
-distance to the zero section (`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`): the vertical
-Hessian is invertible. So a critical point of `f + h ∘ Prod.fst` lies on the zero section, where
-`f` is critical, and is therefore a critical point of `h`
-(`TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`). The neighbourhood depends only on
-`f`, not on `h`. At such a point the Hessian is block-diagonal: the Hessian of `f` at `(b, 0)`
-involves only the fibre directions, and that of `h ∘ Prod.fst` only the base directions
-(`TauCeti.hessianQuadraticForm_add_comp_fst`). Hence the Morse index is additive
-(`TauCeti.morseIndex_add_comp_fst`), and the critical point is nondegenerate exactly when it is
-nondegenerate for `h` (`TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`).
+*Near the zero section.* Where $`\rho = 1` the perturbation is
+{forward_lean}`(f + h ∘ Prod.fst : P × F → ℝ)`, after absorbing $`\varepsilon` into $`h`, and no
+smallness is needed. The derivative of {forward_lean}`h ∘ Prod.fst`
+vanishes in the fibre directions, while near a Morse–Bott point the fibre derivative of $`f` grows
+linearly with the distance to the zero section
+({name}`TauCeti.exists_mul_norm_snd_le_norm_fderiv_comp_inr`): the vertical Hessian is invertible.
+So a critical point of {forward_lean}`(f + h ∘ Prod.fst : P × F → ℝ)` lies on the zero section,
+where $`f` is critical, and is therefore a critical point of $`h`
+({forward}`TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`). The neighbourhood depends
+only on $`f`, not on $`h`. At such a point the Hessian is block-diagonal: the Hessian of $`f` at
+$`(b, 0)` involves only the fibre directions, and that of {forward_lean}`h ∘ Prod.fst` only the base
+directions ({forward}`TauCeti.hessianQuadraticForm_add_comp_fst`). Hence the Morse index is additive
+({forward}`TauCeti.morseIndex_add_comp_fst`), and the critical point is nondegenerate exactly when
+it is nondegenerate for $`h` ({forward}`TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`).
 
-**The cutoff region.** Over a compact set `K ⊆ P` of Morse–Bott points the fibre derivative of `f`
-vanishes only on the zero section, uniformly in a tube `K × closedBall 0 r` whose radius depends
-only on `f` and `K`. On the compact shell of that tube where `ρ` may differ from `1`, the fibre
-derivative of `f` is therefore bounded below, while the fibre derivative `ε h(b) Dρ(v)` of the
-perturbation is at most `|ε|` times a bound. So for small `ε ≠ 0` the shell contains no critical
-point, and the critical points of `f_ε` in the tube are exactly the points `(b, 0)` with `b ∈ K`
-critical for `h` (`TauCeti.exists_forall_fderiv_add_mul_mul_eq_zero_iff`). For `ε > 0` their Morse
-indices are `ind_h(b) + ind_f(b, 0)` (`TauCeti.morseIndex_add_mul_mul`).
+*The cutoff region.* Over a compact set $`K \subseteq P` of Morse–Bott points the fibre derivative
+of $`f` vanishes only on the zero section, uniformly in a tube
+$`K \times \operatorname{closedBall}(0, r)` whose radius depends only on $`f` and $`K`. On the
+compact shell of that tube where $`\rho` may differ from $`1`, the fibre derivative of $`f` is
+therefore bounded below, while the fibre derivative $`\varepsilon h(b) D\rho(v)` of the perturbation
+is at most $`|\varepsilon|` times a bound. So for small $`\varepsilon \ne 0` the shell contains no
+critical point, and the critical points of $`f_{\varepsilon}` in the tube are exactly the points
+$`(b, 0)` with $`b \in K` critical for $`h`
+({forward}`TauCeti.exists_forall_fderiv_add_mul_mul_eq_zero_iff`). For $`\varepsilon > 0` their
+Morse indices are $`\operatorname{ind}_h(b) + \operatorname{ind}_f(b, 0)`
+({forward}`TauCeti.morseIndex_add_mul_mul`).
 
 ## Main results
 
-* `TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`: near a Morse–Bott point, the
-  critical points of `f + h ∘ Prod.fst` are the critical points of `h` on the zero section, for
-  every `h`.
-* `TauCeti.hessianQuadraticForm_add_comp_fst`, `TauCeti.morseIndex_add_comp_fst`,
-  `TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`: the Hessian, Morse index and
-  nondegeneracy of `f + h ∘ Prod.fst` at a point of the zero section.
-* `TauCeti.exists_forall_fderiv_add_mul_mul_eq_zero_iff`: over a compact set of Morse–Bott points,
-  the critical points of the small cutoff perturbation `f + ε ρ h` near the zero section.
-* `TauCeti.morseIndex_add_mul_mul`, `TauCeti.isNondegenerateCriticalPoint_add_mul_mul_iff`: their
-  Morse indices and nondegeneracy.
+* {forward}`TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`: near a Morse–Bott point, the
+  critical points of {forward_lean}`(f + h ∘ Prod.fst : P × F → ℝ)` are the critical points of
+  $`h` on the zero section, for every $`h`.
+* {forward}`TauCeti.hessianQuadraticForm_add_comp_fst`, {forward}`TauCeti.morseIndex_add_comp_fst`,
+  {forward}`TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`: the Hessian, Morse index and
+  nondegeneracy of {forward_lean}`(f + h ∘ Prod.fst : P × F → ℝ)` at a point of the zero section.
+* {forward}`TauCeti.exists_forall_fderiv_add_mul_mul_eq_zero_iff`: over a compact set of Morse–Bott
+  points, the critical points of the small cutoff perturbation $`f + \varepsilon \rho h` near the
+  zero section.
+* {forward}`TauCeti.morseIndex_add_mul_mul`,
+  {forward}`TauCeti.isNondegenerateCriticalPoint_add_mul_mul_iff`: their Morse indices and
+  nondegeneracy.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (Morse–Bott homology and the comparison with a
   perturbation).
-* A. Banyaga and D. E. Hurtubise, *Morse–Bott homology*, Transactions of the American
+* A. Banyaga and D. E. Hurtubise, _Morse–Bott homology_, Transactions of the American
   Mathematical Society 362 (2010), 3997–4043 (perturbing a Morse–Bott function by Morse functions
   on its critical submanifolds).
 -/
@@ -87,8 +98,8 @@ variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 /-! ### Perturbing by a function on the base -/
 
-/-- Near a Morse–Bott point of the zero section, `f` is `C²`, critical along the zero section, and
-its fibre derivative vanishes only on the zero section. -/
+/-- Near a Morse–Bott point of the zero section, {lean}`f` is $`C^2`, critical along the zero
+section, and its fibre derivative vanishes only on the zero section. -/
 private theorem eventually_fderiv_comp_inr_eq_zero_imp [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -101,8 +112,9 @@ private theorem eventually_fderiv_comp_inr_eq_zero_imp [FiniteDimensional ℝ F]
   rw [hv, norm_zero] at hzc
   exact norm_le_zero_iff.1 (nonpos_of_mul_nonpos_right hzc hc)
 
-/-- The critical points of `f + h ∘ Prod.fst` at a point `z` where `f` is critical on the zero
-section through `z`, and where the fibre derivative of `f` vanishes only on the zero section. -/
+/-- The critical points of {lean}`f + h ∘ Prod.fst` at a point {lean}`z` where {lean}`f` is critical
+on the zero section through {lean}`z`, and where the fibre derivative of {lean}`f` vanishes only on
+the zero section. -/
 private theorem fderiv_add_comp_fst_eq_zero_iff {h : P → ℝ} {z : P × F}
     (hzf : DifferentiableAt ℝ f z) (hh : DifferentiableAt ℝ h z.1)
     (hz0 : fderiv ℝ f (z.1, 0) = 0)
@@ -120,11 +132,12 @@ private theorem fderiv_add_comp_fst_eq_zero_iff {h : P → ℝ} {z : P × F}
   · rintro ⟨h2, hh0⟩
     simp [hz h2, hh0]
 
-/-- **Critical points of a perturbation by a function on the critical submanifold.** If `f` is
-`C²` at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian
-at `(a, 0)` consists of base directions, then near `(a, 0)`, for every function `h` on the base
-differentiable at `z.1`, the point `z` is critical for `z ↦ f z + h z.1` exactly when it lies on
-the zero section and `z.1` is critical for `h`. The neighbourhood depends only on `f`. -/
+/-- *Critical points of a perturbation by a function on the critical submanifold.* If {lean}`f` is
+$`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and the kernel of
+the Hessian at $`(a, 0)` consists of base directions, then near $`(a, 0)`, for every function $`h`
+on the base differentiable at {forward_lean}`(z : P × F).1`, the point $`z` is critical for
+$`z \mapsto f(z) + h(z_1)` exactly when it lies on the zero section and
+{forward_lean}`(z : P × F).1` is critical for $`h`. The neighbourhood depends only on {lean}`f`. -/
 theorem eventually_forall_fderiv_add_comp_fst_eq_zero_iff [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hker : (fderiv ℝ (fderiv ℝ f) (a, 0)).ker ≤ LinearMap.range (LinearMap.inl ℝ P F)) :
@@ -136,10 +149,11 @@ theorem eventually_forall_fderiv_add_comp_fst_eq_zero_iff [FiniteDimensional ℝ
 
 variable {h : P → ℝ}
 
-/-- **The Hessian of a perturbation by a function on the critical submanifold.** If `f` is `C²`
-at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, and `h` is `C²` at `a`, then the
-Hessian quadratic form of `z ↦ f z + h z.1` at `(a, 0)` is the orthogonal product of the Hessian
-of `h` at `a` and the vertical Hessian of `f`, that of `v ↦ f (a, v)` at `0`. -/
+/-- *The Hessian of a perturbation by a function on the critical submanifold.* If {lean}`f` is
+$`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and {lean}`h` is
+$`C^2` at {lean}`a`, then the Hessian quadratic form of {lean}`fun z ↦ f z + h z.1` at $`(a, 0)` is
+the orthogonal product of the Hessian of {lean}`h` at {lean}`a` and the vertical Hessian of
+{lean}`f`, that of $`v \mapsto f (a, v)` at $`0`. -/
 theorem hessianQuadraticForm_add_comp_fst (hf : ContDiffAt ℝ 2 f (a, 0))
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0) (hh : ContDiffAt ℝ 2 h a) :
     hessianQuadraticForm (fun z ↦ f z + h z.1) (a, 0) =
@@ -153,10 +167,10 @@ theorem hessianQuadraticForm_add_comp_fst (hf : ContDiffAt ℝ 2 f (a, 0))
   ext ⟨u, v⟩
   simp [add_comm]
 
-/-- **The Morse index of a perturbation by a function on the critical submanifold is additive.**
-If `f` is `C²` at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, and `h` is `C²` at
-`a`, then the Morse index of `z ↦ f z + h z.1` at `(a, 0)` is the index of `h` at `a` plus the
-index of `f` at `(a, 0)`. -/
+/-- *The Morse index of a perturbation by a function on the critical submanifold is additive.* If
+{lean}`f` is $`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, and
+{lean}`h` is $`C^2` at {lean}`a`, then the Morse index of {lean}`fun z ↦ f z + h z.1` at $`(a, 0)`
+is the index of {lean}`h` at {lean}`a` plus the index of {lean}`f` at $`(a, 0)`. -/
 theorem morseIndex_add_comp_fst [FiniteDimensional ℝ P] [FiniteDimensional ℝ F]
     (hf : ContDiffAt ℝ 2 f (a, 0)) (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
     (hh : ContDiffAt ℝ 2 h a) :
@@ -165,11 +179,11 @@ theorem morseIndex_add_comp_fst [FiniteDimensional ℝ P] [FiniteDimensional ℝ
   simp only [morseIndex_def, hessianQuadraticForm_add_comp_fst hf hcrit hh,
     QuadraticForm.sigNeg_prod]
 
-/-- **Nondegenerate critical points of a perturbation by a function on the critical
-submanifold.** If `f` is `C²` at `(a, 0)`, every point `(b, 0)` with `b` near `a` is critical, the
-kernel of the Hessian at `(a, 0)` consists of base directions, and `h` is `C²` at `a`, then
-`(a, 0)` is a nondegenerate critical point of `z ↦ f z + h z.1` exactly when `a` is a
-nondegenerate critical point of `h`. -/
+/-- *Nondegenerate critical points of a perturbation by a function on the critical submanifold.* If
+{lean}`f` is $`C^2` at $`(a, 0)`, every point $`(b, 0)` with $`b` near {lean}`a` is critical, the
+kernel of the Hessian at $`(a, 0)` consists of base directions, and {lean}`h` is $`C^2` at
+{lean}`a`, then $`(a, 0)` is a nondegenerate critical point of {lean}`fun z ↦ f z + h z.1` exactly
+when {lean}`a` is a nondegenerate critical point of {lean}`h`. -/
 theorem isNondegenerateCriticalPoint_add_comp_fst_iff [FiniteDimensional ℝ P]
     [FiniteDimensional ℝ F] (hf : ContDiffAt ℝ 2 f (a, 0))
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
@@ -203,9 +217,9 @@ theorem isNondegenerateCriticalPoint_add_comp_fst_iff [FiniteDimensional ℝ P]
 
 /-! ### Small cutoff perturbations -/
 
-/-- Over a compact set of Morse–Bott points, the fibre derivative of `f` vanishes only on the zero
-section, uniformly in a tube around it, in which `f` is `C²` and critical along the zero
-section. -/
+/-- Over a compact set of Morse–Bott points, the fibre derivative of {lean}`f` vanishes only on the
+zero section, uniformly in a tube around it, in which {lean}`f` is $`C^2` and critical along the
+zero section. -/
 private theorem exists_pos_forall_fderiv_comp_inr_eq_zero_imp [FiniteDimensional ℝ F]
     {K : Set P} (hK : IsCompact K) (hf : ∀ a ∈ K, ContDiffAt ℝ 2 f (a, 0))
     (hcrit : ∀ a ∈ K, ∀ᶠ b in 𝓝 a, fderiv ℝ f (b, 0) = 0)
@@ -224,8 +238,8 @@ private theorem exists_pos_forall_fderiv_comp_inr_eq_zero_imp [FiniteDimensional
         (fderiv ℝ f (b, v) ∘L ContinuousLinearMap.inr ℝ P F = 0 → v = 0)) hloc)
   exact ⟨r, hr, fun b hb v hv ↦ hball v (by simpa using hv) b hb⟩
 
-/-- On a compact set of points at which `f` is `C¹` and its fibre derivative does not vanish, the
-fibre derivative is bounded below by a positive constant. -/
+/-- On a compact set of points at which {lean}`f` is $`C^1` and its fibre derivative does not
+vanish, the fibre derivative is bounded below by a positive constant. -/
 private theorem exists_pos_forall_le_norm_fderiv_comp_inr {T : Set (P × F)} (hT : IsCompact T)
     (hf : ∀ z ∈ T, ContDiffAt ℝ 1 f z)
     (hne : ∀ z ∈ T, fderiv ℝ f z ∘L ContinuousLinearMap.inr ℝ P F ≠ 0) :
@@ -235,8 +249,8 @@ private theorem exists_pos_forall_le_norm_fderiv_comp_inr {T : Set (P × F)} (hT
   exact ((ContinuousLinearMap.precomp ℝ
     (ContinuousLinearMap.inr ℝ P F)).continuous.continuousAt.comp hc).norm.continuousWithinAt
 
-/-- A point at which the fibre derivative of `f` is larger than that of the perturbation
-`ε ρ(v) h(b)` is not a critical point of `f + ε ρ h`. -/
+/-- A point at which the fibre derivative of {lean}`f` is larger than that of the perturbation
+$`\varepsilon \rho(v) h(b)` is not a critical point of $`f + \varepsilon \rho h`. -/
 private theorem fderiv_add_mul_mul_ne_zero {ρ : F → ℝ} {h : P → ℝ} {z : P × F} {ε m : ℝ}
     (hzf : DifferentiableAt ℝ f z) (hρ : DifferentiableAt ℝ ρ z.2)
     (hh : DifferentiableAt ℝ h z.1)
@@ -258,14 +272,16 @@ private theorem fderiv_add_mul_mul_ne_zero {ρ : F → ℝ} {h : P → ℝ} {z :
   rw [hcancel, norm_neg, norm_smul, Real.norm_eq_abs] at hm
   linarith
 
-/-- **Critical points of a small cutoff perturbation of a Morse–Bott function.** Let `K ⊆ P` be a
-compact set of Morse–Bott points of the zero section: at each `a ∈ K`, `f` is `C²` at `(a, 0)`,
-every point `(b, 0)` with `b` near `a` is critical, and the kernel of the Hessian at `(a, 0)`
-consists of base directions. Then there is a radius `r > 0`, depending only on `f` and `K`, with
-the following property. For every `C¹` cutoff `ρ` on the fibre equal to `1` near `0` and every
-function `h` on the base differentiable at the points of `K`, there is `ε₀ > 0` such that for
-`0 < |ε| < ε₀` the critical points `z` of `f_ε (b, v) = f (b, v) + ε ρ(v) h(b)` with `z.1 ∈ K`
-and `‖z.2‖ ≤ r` are exactly the points `(b, 0)` of the zero section at which `h` is critical. -/
+/-- *Critical points of a small cutoff perturbation of a Morse–Bott function.* Let $`K \subseteq P`
+be a compact set of Morse–Bott points of the zero section: at each $`a \in K`, {lean}`f` is $`C^2`
+at $`(a, 0)`, every point $`(b, 0)` with $`b` near $`a` is critical, and the kernel of the Hessian
+at $`(a, 0)` consists of base directions. Then there is a radius $`r > 0`, depending only on
+{lean}`f` and {lean}`K`, with the following property. For every $`C^1` cutoff $`\rho` on the fibre
+equal to $`1` near $`0` and every function $`h` on the base differentiable at the points of
+{lean}`K`, there is $`\varepsilon_0 > 0` such that for $`0 < |\varepsilon| < \varepsilon_0` the
+critical points $`z` of $`f_{\varepsilon} (b, v) = f (b, v) + \varepsilon \rho(v) h(b)` with
+$`z_1 \in K` and $`\|z_2\| \le r` are exactly the points $`(b, 0)` of the zero section at which $`h`
+is critical. -/
 theorem exists_forall_fderiv_add_mul_mul_eq_zero_iff [FiniteDimensional ℝ F] {K : Set P}
     (hK : IsCompact K)
     (hf : ∀ a ∈ K, ContDiffAt ℝ 2 f (a, 0))
@@ -334,11 +350,12 @@ private theorem add_mul_mul_eventuallyEq {ρ : F → ℝ} (hρ1 : ∀ᶠ v in �
   filter_upwards [(continuous_snd.tendsto' (b, (0 : F)) 0 rfl).eventually hρ1] with y hy
   simp [hy]
 
-/-- **The Morse index of a small cutoff perturbation of a Morse–Bott function.** If `f` is `C²`
-at `(b, 0)` and every point `(c, 0)` with `c` near `b` is critical, `ρ` is equal to `1` near `0`,
-`h` is `C²` at `b`, and `ε > 0`, then the Morse index of
-`f_ε (c, v) = f (c, v) + ε ρ(v) h(c)` at `(b, 0)` is the index of `h` at `b` plus the index of `f`
-at `(b, 0)`, the index of the normal Hessian. -/
+/-- *The Morse index of a small cutoff perturbation of a Morse–Bott function.* If {lean}`f` is
+$`C^2` at $`(b, 0)` and every point $`(c, 0)` with $`c` near {lean}`b` is critical, {lean}`ρ` is
+equal to $`1` near $`0`, {lean}`h` is $`C^2` at {lean}`b`, and $`\varepsilon > 0`, then the Morse
+index of $`f_{\varepsilon} (c, v) = f (c, v) + \varepsilon \rho(v) h(c)` at $`(b, 0)` is the index
+of {lean}`h` at {lean}`b` plus the index of {lean}`f` at $`(b, 0)`, the index of the normal Hessian.
+-/
 theorem morseIndex_add_mul_mul [FiniteDimensional ℝ P] [FiniteDimensional ℝ F] {b : P}
     {ρ : F → ℝ} (hf : ContDiffAt ℝ 2 f (b, 0)) (hcrit : ∀ᶠ c in 𝓝 b, fderiv ℝ f (c, 0) = 0)
     (hρ1 : ∀ᶠ v in 𝓝 0, ρ v = 1) (hh : ContDiffAt ℝ 2 h b) {ε : ℝ} (hε : 0 < ε) :
@@ -348,11 +365,12 @@ theorem morseIndex_add_mul_mul [FiniteDimensional ℝ P] [FiniteDimensional ℝ 
     morseIndex_add_comp_fst (h := ε • h) hf hcrit (hh.const_smul ε)]
   simp only [morseIndex_def, hessianQuadraticForm_smul, QuadraticForm.sigNeg_smul_of_pos _ hε]
 
-/-- **Nondegenerate critical points of a small cutoff perturbation of a Morse–Bott function.** If
-`f` is `C²` at `(b, 0)`, every point `(c, 0)` with `c` near `b` is critical, the kernel of the
-Hessian at `(b, 0)` consists of base directions, `ρ` is equal to `1` near `0`, `h` is `C²` at
-`b`, and `ε ≠ 0`, then `(b, 0)` is a nondegenerate critical point of
-`f_ε (c, v) = f (c, v) + ε ρ(v) h(c)` exactly when `b` is a nondegenerate critical point of `h`. -/
+/-- *Nondegenerate critical points of a small cutoff perturbation of a Morse–Bott function.* If
+{lean}`f` is $`C^2` at $`(b, 0)`, every point $`(c, 0)` with $`c` near {lean}`b` is critical, the
+kernel of the Hessian at $`(b, 0)` consists of base directions, {lean}`ρ` is equal to $`1` near
+$`0`, {lean}`h` is $`C^2` at {lean}`b`, and $`\varepsilon \ne 0`, then $`(b, 0)` is a nondegenerate
+critical point of $`f_{\varepsilon} (c, v) = f (c, v) + \varepsilon \rho(v) h(c)` exactly when
+{lean}`b` is a nondegenerate critical point of {lean}`h`. -/
 theorem isNondegenerateCriticalPoint_add_mul_mul_iff [FiniteDimensional ℝ P]
     [FiniteDimensional ℝ F] {b : P} {ρ : F → ℝ} (hf : ContDiffAt ℝ 2 f (b, 0))
     (hcrit : ∀ᶠ c in 𝓝 b, fderiv ℝ f (c, 0) = 0)

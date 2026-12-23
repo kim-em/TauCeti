@@ -18,89 +18,97 @@ import TauCeti.Analysis.Calculus.Morse.GradientFlow
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.Convex.StrictTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory joining the two critical points born at a birth
 
-Let `g s : ℝ → ℝ` be a one-parameter family of functions of one variable, jointly `C³` near
-`(t, x)`, where `x` is a critical point of `g t` with
+Let $`g s : \mathbb{R} \to \mathbb{R}` be a one-parameter family of functions of one variable,
+jointly $`C^3` near $`(t, x)`, where $`x` is a critical point of $`g(t)` with
 
-`(g t)'(x) = 0`, `(g t)''(x) = 0`, `0 < (g t)'''(x)`.
+$`g(t)'(x) = 0`, $`g(t)''(x) = 0`, $`0 < g(t)'''(x)`.
 
 This is the situation at a birth–death point after the splitting lemma: the reduced family of
-`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton` has these derivatives at
-`(t, 0)`, up to the sign of the third derivative, which changes when the kernel vector is replaced
-by its negative. Near `x`, the derivative `(g s)'` is strictly convex for `s` close to `t`, since
-its second derivative `(g s)'''` is positive, and it is positive at the two ends of a fixed
-interval `(x - r, x + r)`, since `(g t)'` vanishes to second order at `x` only. Therefore, for
-every `s` close to `t` at which `(g s)'(x) < 0` (on one side of `t` when the family is
-transverse, `∂ₛ (g s)'(x) ≠ 0`), the function `g s` has exactly two critical points `p < x < q`
-in `(x - r, x + r)`: a nondegenerate local maximum `p`, with `(g s)''(p) < 0`, and a nondegenerate
-local minimum `q`, with `0 < (g s)''(q)`, and `g s` decreases between them. They are the two
-critical points born at the birth, as in Cerf's model `x³ / 3 - s x`, and they are joined by
-exactly one unparametrized negative gradient trajectory of `g s`
-(`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`), by
-`TauCeti.exists_isIntegralCurve_neg_gradient_of_deriv_neg`.
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.Splitting")}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`
+has these derivatives at $`(t, 0)`, up to the sign of the third derivative, which changes when the
+kernel vector is replaced by its negative. Near $`x`, the derivative $`g(s)'` is strictly convex for
+$`s` close to $`t`, since its second derivative $`g(s)'''` is positive, and it is positive at the
+two ends of a fixed interval $`(x - r, x + r)`, since $`g(t)'` vanishes to second order at $`x`
+only. Therefore, for every $`s` close to $`t` at which $`g(s)'(x) < 0` (on one side of $`t` when the
+family is transverse, $`\partial_s g(s)'(x) \ne 0`), the function $`g(s)` has exactly two critical
+points $`p < x < q` in $`(x - r, x + r)`: a nondegenerate local maximum $`p`, with $`g(s)''(p) < 0`,
+and a nondegenerate local minimum $`q`, with $`0 < g(s)''(q)`, and $`g(s)` decreases between them.
+They are the two critical points born at the birth, as in Cerf's model $`x^3 / 3 - s x`, and they
+are joined by exactly one unparametrized negative gradient trajectory of $`g(s)`
+({forward}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`), by
+{name}`TauCeti.exists_isIntegralCurve_neg_gradient_of_deriv_neg`.
 
-This is the local trajectory statement at a birth for an arbitrary family, not only for the
-model `TauCeti.birthDeathPotential`, in which it is
-`TauCeti.exists_eq_birthDeathOrbit_comp_add`.
+This is the local trajectory statement at a birth for an arbitrary family, not only for the model
+{name (scope := "TauCeti.Analysis.Calculus.Morse.BirthDeath")}`TauCeti.birthDeathPotential`, in
+which it is
+{name (scope := "TauCeti.Analysis.Calculus.Morse.BirthDeath")}`TauCeti.exists_eq_birthDeathOrbit_comp_add`.
 
-**Transverse directions.** In the splitting chart of a birth–death point
-(`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`) the family becomes
-`(a, b) ↦ g s a + Q b`, where `g` is the reduced family of one variable and `Q` a nondegenerate
-quadratic form in the transverse coordinates `b`; Cerf's normal form is the case
-`g s a = a³ / 3 - s a`. For such separated sums, on the `L²` product of `ℝ` with a real Hilbert
-space `F` and for any differentiable `Q`, the birth looks the same
-(`TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`): in the
-slab `(x - r, x + r) × F` the critical points are the points `(p, b)` and `(q, b)` above the
-critical points `b` of `Q`, and the negative gradient trajectories of the separated sum from
-`(p, b)` to `(q, b)` are the time translates of `σ ↦ (γ σ, b)`. Their transverse component is
-constant because a negative gradient trajectory of `Q` with the same limit at both ends is constant;
-the first component of a trajectory of the separated sum is a trajectory of `g s` wherever it goes
-(`IsIntegralCurve.fst_of_separatedSum`), so the uniqueness holds among all trajectories, not only
-those in the slab. When `F` is finite-dimensional the two critical points above `b` have Morse
-indices `ind_Q(b) + 1` and `ind_Q(b)`, as in Cerf's normal form; the same theorem states this for
-the pair it joins, and `TauCeti.exists_pos_eventually_morseIndex_separatedSum_toLp` states it
-without assuming `Q` differentiable away from `b`. These
-statements use the product metric of the chart coordinates; the comparison with the trajectories
-of another metric is not treated here.
+*Transverse directions.* In the splitting chart of a birth–death point
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.Splitting")}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`)
+the family becomes $`(a, b) \mapsto g s a + Q b`, where $`g` is the reduced family of one variable
+and $`Q` a nondegenerate quadratic form in the transverse coordinates $`b`; Cerf's normal form is
+the case $`g s a = a^3 / 3 - s a`. For such separated sums, on the $`L^2` product of $`\mathbb{R}`
+with a real Hilbert space $`F` and for any differentiable $`Q`, the birth looks the same
+({forward}`TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`): in
+the slab $`(x - r, x + r) \times F` the critical points are the points $`(p, b)` and $`(q, b)` above
+the critical points $`b` of $`Q`, and the negative gradient trajectories of the separated sum from
+$`(p, b)` to $`(q, b)` are the time translates of $`\sigma \mapsto (\gamma \sigma, b)`. Their
+transverse component is constant because a negative gradient trajectory of $`Q` with the same limit
+at both ends is constant; the first component of a trajectory of the separated sum is a trajectory
+of $`g(s)` wherever it goes ({name}`IsIntegralCurve.fst_of_separatedSum`), so the uniqueness holds
+among all trajectories, not only those in the slab. When $`F` is finite-dimensional the two critical
+points above $`b` have Morse indices $`\operatorname{ind}_Q(b) + 1` and $`\operatorname{ind}_Q(b)`,
+as in Cerf's normal form; the same theorem states this for the pair it joins, and
+{forward}`TauCeti.exists_pos_eventually_morseIndex_separatedSum_toLp` states it without assuming
+$`Q` differentiable away from $`b`. These statements use the product metric of the chart
+coordinates; the comparison with the trajectories of another metric is not treated here.
 
-**Normal form near the birth point only.** A normal-form chart describes a family only near the
-birth point, while the trajectories of the whole family may a priori leave the chart and come
-back. Let `f s` be differentiable functions on `ℝ × F` which, for `s` close to `t`, are the
-separated sums `(a, y) ↦ g s a + Q y` on a fixed neighbourhood of `(x, b)`, where `b` is a
-nondegenerate critical point of `Q`. Then the newborn pair `(p, b)`, `(q, b)` is still joined by
-exactly one unparametrized negative gradient trajectory of `f s`
-(`TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum`). Away from `(x, b)` the
-gradient of the separated sum is bounded below on a fixed annulus around `(x, b)`, since `(g t)'`
-vanishes only at `x` near `x` and `‖∇ Q y‖` grows linearly in `‖y - b‖`; crossing the annulus
-therefore costs a fixed amount of energy. The energy `g s p - g s q` of a trajectory from `(p, b)`
-to `(q, b)` tends to `0` with `s - t`, as `p` and `q` tend to `x`, so such a trajectory never
-leaves the ball bounded by the annulus (`IsIntegralCurve.dist_le_of_sub_lt_mul`), on which `f s` is
-the separated sum. The annulus, the lower bound of the gradient on it and the energy bound are
-`TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`; they do not depend on
-`f s`, so the same barrier applies to a family on a manifold that is a separated sum in charts.
+*Normal form near the birth point only.* A normal-form chart describes a family only near the birth
+point, while the trajectories of the whole family may a priori leave the chart and come back. Let
+$`f(s)` be differentiable functions on $`\mathbb{R} \times F` which, for $`s` close to $`t`, are the
+separated sums $`(a, y) \mapsto g s a + Q y` on a fixed neighbourhood of $`(x, b)`, where $`b` is a
+nondegenerate critical point of $`Q`. Then the newborn pair $`(p, b)`, $`(q, b)` is still joined by
+exactly one unparametrized negative gradient trajectory of $`f(s)`
+({forward}`TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum`). Away from $`(x, b)`
+the gradient of the separated sum is bounded below on a fixed annulus around $`(x, b)`, since
+$`g(t)'` vanishes only at $`x` near $`x` and $`\|\nabla Q y\|` grows linearly in $`\|y - b\|`;
+crossing the annulus therefore costs a fixed amount of energy. The energy $`g(s, p) - g(s, q)` of a
+trajectory from $`(p, b)` to $`(q, b)` tends to $`0` with $`s - t`, as $`p` and $`q` tend to $`x`,
+so such a trajectory never leaves the ball bounded by the annulus
+({name}`IsIntegralCurve.dist_le_of_sub_lt_mul`), on which $`f(s)` is the separated sum. The annulus,
+the lower bound of the gradient on it and the energy bound are
+{forward}`TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`; they do not
+depend on $`f(s)`, so the same barrier applies to a family on a manifold that is a separated sum in
+charts.
 
 ## Main results
 
-* `TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`: the two critical
-  points born at a birth in one variable and the trajectory joining them.
-* `TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`: the same
-  with transverse directions: the critical points of `(a, b) ↦ g s a + Q b` near the birth and
-  the trajectories joining the newborn pairs.
-* `TauCeti.exists_pos_eventually_morseIndex_separatedSum_toLp`: their Morse indices, for `Q` only
-  `C²` at `b`.
-* `TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`: the energy barrier
-  around the newborn pair: an annulus about `(x, b)`, on which the gradient of the separated sum is
-  bounded below, that the trajectories between the newborn pair cannot afford to cross.
-* `TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum`: the newborn pair and the
-  unique trajectory joining it, for a family that is a separated sum only near the birth point.
+* {forward}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`: the two
+  critical points born at a birth in one variable and the trajectory joining them.
+* {forward}`TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`:
+  the same with transverse directions: the critical points of $`(a, b) \mapsto g s a + Q b` near the
+  birth and the trajectories joining the newborn pairs.
+* {forward}`TauCeti.exists_pos_eventually_morseIndex_separatedSum_toLp`: their Morse indices, for
+  $`Q` only $`C^2` at $`b`.
+* {forward}`TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`: the energy
+  barrier around the newborn pair: an annulus about $`(x, b)`, on which the gradient of the
+  separated sum is bounded below, that the trajectories between the newborn pair cannot afford to
+  cross.
+* {forward}`TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum`: the newborn pair
+  and the unique trajectory joining it, for a family that is a separated sum only near the birth
+  point.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (births and deaths in generic one-parameter families).
 -/
@@ -118,10 +126,11 @@ section Birth
 
 variable {g : ℝ → ℝ → ℝ} {t x : ℝ}
 
-/-- Near `(t, x)`, where `(g t)'` vanishes to second order and `0 < (g t)'''`, there is `r > 0`
-such that for `s` close to `t` the function `g s` is `C³` on `[x - r, x + r]` and its derivative is
-strictly convex there. Moreover, for every `0 < ε ≤ r`, the derivative `(g s)'` is bounded below at
-`x - ε` and at `x + ε` by a positive constant independent of `s`. -/
+/-- Near $`(t, x)`, where $`g(t)'` vanishes to second order and $`0 < g(t)'''`, there is $`r > 0`
+such that for $`s` close to {lean}`t` the function $`g(s)` is $`C^3` on $`[x - r, x + r]` and its
+derivative is strictly convex there. Moreover, for every $`0 < \varepsilon \le r`, the derivative
+$`g(s)'` is bounded below at $`x - \varepsilon` and at $`x + \varepsilon` by a positive constant
+independent of $`s`. -/
 private theorem exists_pos_forall_exists_pos_eventually_strictConvexOn_deriv
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x) :
@@ -173,9 +182,9 @@ private theorem exists_pos_forall_exists_pos_eventually_strictConvexOn_deriv
   exact ⟨fun y hy ↦ (hbox (hρI s hs y hy)).1.uncurry_left, hconv s hs,
     (min_le_left _ _).trans_lt hl, (min_le_right _ _).trans_lt hu⟩
 
-/-- Near `(t, x)`, where `(g t)'` vanishes to second order and `0 < (g t)'''`, there is `r > 0`
-such that for `s` close to `t` the function `g s` is `C³` on `[x - r, x + r]`, its derivative is
-strictly convex there and positive at both ends. -/
+/-- Near $`(t, x)`, where $`g(t)'` vanishes to second order and $`0 < g(t)'''`, there is $`r > 0`
+such that for $`s` close to {lean}`t` the function $`g(s)` is $`C^3` on $`[x - r, x + r]`, its
+derivative is strictly convex there and positive at both ends. -/
 private theorem exists_pos_eventually_strictConvexOn_deriv
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x) :
@@ -187,9 +196,9 @@ private theorem exists_pos_eventually_strictConvexOn_deriv
   exact ⟨r, hr, hev.mono fun s ⟨hC, hconv, hl, hu⟩ ↦ ⟨hC, hconv, hm.trans hl, hm.trans hu⟩⟩
 
 /-- The conclusion of
-`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve` for one function
-`φ` of the family, on an interval `[x - r, x + r]` on which `φ` is `C³`, with a
-strictly convex derivative, positive at both ends and negative at `x`. -/
+{forward}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve` for one
+function {lean}`φ` of the family, on an interval $`[x - r, x + r]` on which {lean}`φ` is $`C^3`,
+with a strictly convex derivative, positive at both ends and negative at {lean}`x`. -/
 private theorem exists_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve {φ : ℝ → ℝ} {r : ℝ}
     (hr : 0 < r) (hC : ∀ y ∈ Icc (x - r) (x + r), ContDiffAt ℝ 3 φ y)
     (hconv : StrictConvexOn ℝ (Icc (x - r) (x + r)) (deriv φ)) (hl : 0 < deriv φ (x - r))
@@ -211,16 +220,16 @@ private theorem exists_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve {φ : ℝ
       (by norm_num)) hp0 hq0 hbetween
   exact ⟨p, q, hp, hq, hset, hdp, hdq, hbetween, γ, hγ, hmem, hbot, htop, huniq⟩
 
-/-- **The two critical points born at a birth, and the trajectory joining them.** Let `g s` be a
-family of functions of one variable, jointly `C³` at `(t, x)`, where `(g t)'(x) = 0`,
-`(g t)''(x) = 0` and `0 < (g t)'''(x)`. Then there is `r > 0` such that, for every `s` close to `t`
-with `(g s)'(x) < 0`:
+/-- *The two critical points born at a birth, and the trajectory joining them.* Let $`g(s)` be a
+family of functions of one variable, jointly $`C^3` at $`(t, x)`, where $`g(t)'(x) = 0`,
+$`g(t)''(x) = 0` and $`0 < g(t)'''(x)`. Then there is $`r > 0` such that, for every $`s` close to
+{lean}`t` with $`g(s)'(x) < 0`:
 
-* the critical points of `g s` in `(x - r, x + r)` are exactly two points `p < x < q`, with
-  `(g s)''(p) < 0 < (g s)''(q)`, and `(g s)' < 0` on `(p, q)`;
-* there is a negative gradient trajectory `γ` of `g s` with values in `(p, q)`, tending to `p` at
-  `-∞` and to `q` at `+∞`, and every negative gradient trajectory of `g s` tending to `p` at `-∞`
-  and to `q` at `+∞` is a time translate of `γ`. -/
+* the critical points of $`g(s)` in $`(x - r, x + r)` are exactly two points $`p < x < q`, with
+  $`g(s)''(p) < 0 < g(s)''(q)`, and $`g(s)' < 0` on $`(p, q)`;
+* there is a negative gradient trajectory $`\gamma` of $`g(s)` with values in $`(p, q)`, tending to
+  $`p` at $`-\infty` and to $`q` at $`+\infty`, and every negative gradient trajectory of $`g(s)`
+  tending to $`p` at $`-\infty` and to $`q` at $`+\infty` is a time translate of $`\gamma`. -/
 theorem exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x) :
@@ -247,25 +256,29 @@ section Transverse
 variable {g : ℝ → ℝ → ℝ} {t x : ℝ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {Q : F → ℝ}
 
-/-- **The birth in the presence of transverse directions.** Let `g s` be a family of functions of
-one variable as in `TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`,
-jointly `C³` at `(t, x)` with `(g t)'(x) = 0`, `(g t)''(x) = 0` and `0 < (g t)'''(x)`, and let `Q`
-be a differentiable function on a real Hilbert space `F`. Consider the separated sums
-`(a, b) ↦ g s a + Q b` on `ℝ × F`, with the `L²` product metric. There is `r > 0` such that, for
-every `s` close to `t` with `(g s)'(x) < 0`, there are `p < x < q` in `(x - r, x + r)` with:
+/-- *The birth in the presence of transverse directions.* Let $`g(s)` be a family of functions of
+one variable as in
+{name}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`, jointly
+$`C^3` at $`(t, x)` with $`g(t)'(x) = 0`, $`g(t)''(x) = 0` and $`0 < g(t)'''(x)`, and let {lean}`Q`
+be a differentiable function on a real Hilbert space {lean}`F`. Consider the separated sums
+$`(a, b) \mapsto g s a + Q b` on $`\mathbb{R} \times F`, with the $`L^2` product metric. There is
+$`r > 0` such that, for every $`s` close to {lean}`t` with $`g(s)'(x) < 0`, there are $`p < x < q`
+in $`(x - r, x + r)` with:
 
-* the critical points of the separated sum in the slab `(x - r, x + r) × F` are the points `(p, b)`
-  and `(q, b)` with `b` a critical point of `Q`, where `(g s)''(p) < 0 < (g s)''(q)`; they are
-  nondegenerate when `b` is, and when `F` is finite-dimensional and `Q` is `C²` at `b` their
-  Morse indices are `ind_Q(b) + 1` and `ind_Q(b)`;
-* there is a negative gradient trajectory `γ` of `g s` with values in `(p, q)`, from `p` to `q`,
-  such that for every critical point `b` of `Q` the curve `σ ↦ (γ σ, b)` is a negative gradient
-  trajectory of the separated sum, and every negative gradient trajectory of the separated sum
-  from `(p, b)` to `(q, b)` is one of its time translates.
+* the critical points of the separated sum in the slab $`(x - r, x + r) \times F` are the points
+  $`(p, b)` and $`(q, b)` with $`b` a critical point of {lean}`Q`, where
+  $`g(s)''(p) < 0 < g(s)''(q)`; they are nondegenerate when $`b` is, and when {lean}`F` is
+  finite-dimensional and {lean}`Q` is $`C^2` at $`b` their Morse indices are
+  $`\operatorname{ind}_Q(b) + 1` and $`\operatorname{ind}_Q(b)`;
+* there is a negative gradient trajectory $`\gamma` of $`g(s)` with values in $`(p, q)`, from $`p`
+  to $`q`, such that for every critical point $`b` of {lean}`Q` the curve
+  $`\sigma \mapsto (\gamma \sigma, b)` is a negative gradient trajectory of the separated sum, and
+  every negative gradient trajectory of the separated sum from $`(p, b)` to $`(q, b)` is one of its
+  time translates.
 
-The uniqueness is global: it concerns all trajectories of the separated sum in `ℝ × F`, not only
-those in the slab. Since one statement gives the critical points, their Morse indices and the
-trajectories joining them, all three concern the same newborn pair. -/
+The uniqueness is global: it concerns all trajectories of the separated sum in
+$`\mathbb{R} \times F`, not only those in the slab. Since one statement gives the critical points,
+their Morse indices and the trajectories joining them, all three concern the same newborn pair. -/
 theorem exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve
     [CompleteSpace F] (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x)
@@ -339,15 +352,15 @@ theorem exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCu
   · -- Every trajectory from `(p, b)` to `(q, b)` is a translate of it.
     exact fun z hz ↦ hz.exists_eq_toLp_comp_add_of_separatedSum hQ hγd huniq
 
-/-- **The Morse indices of the two critical points born at a birth, with transverse directions.**
-In the situation of
-`TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`, on a
-finite-dimensional space `F`: there is `r > 0` such that, for every `s` close to `t` with
-`(g s)'(x) < 0`, the two critical points `p < x < q` of `g s` in `(x - r, x + r)` give, above every
-point `b` at which `Q` is `C²`, points `(p, b)` and `(q, b)` of Morse indices `ind_Q(b) + 1` and
-`ind_Q(b)` for the separated sum `(a, b) ↦ g s a + Q b`. Unlike that theorem, which also gives
-these indices for the pair it joins by trajectories, this one does not assume `Q` differentiable
-everywhere. -/
+/-- *The Morse indices of the two critical points born at a birth, with transverse directions.* In
+the situation of
+{name}`TauCeti.exists_pos_eventually_setOf_fderiv_separatedSum_eq_zero_and_isIntegralCurve`, on a
+finite-dimensional space {lean}`F`: there is $`r > 0` such that, for every $`s` close to {lean}`t`
+with $`g(s)'(x) < 0`, the two critical points $`p < x < q` of $`g(s)` in $`(x - r, x + r)` give,
+above every point $`b` at which {lean}`Q` is $`C^2`, points $`(p, b)` and $`(q, b)` of Morse indices
+$`\operatorname{ind}_Q(b) + 1` and $`\operatorname{ind}_Q(b)` for the separated sum
+$`(a, b) \mapsto g s a + Q b`. Unlike that theorem, which also gives these indices for the pair it
+joins by trajectories, this one does not assume {lean}`Q` differentiable everywhere. -/
 theorem exists_pos_eventually_morseIndex_separatedSum_toLp [FiniteDimensional ℝ F]
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x) :
@@ -378,12 +391,13 @@ section Local
 variable {g : ℝ → ℝ → ℝ} {t x : ℝ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [CompleteSpace F] {Q : F → ℝ}
 
-/-- **The gradient of a separated sum on an annulus.** Let `φ` be differentiable on
-`[x - r, x + r]` with `φ'` convex there, below `m` at `x` and above `m` at `x ± s / 2`, and let
-`c ‖y - b‖ ≤ ‖∇ Q y‖` within distance `r` of `b`, with `c ≥ 0`. On the annulus
-`s < dist w (x, b) < r` the gradient of `(a, y) ↦ φ a + Q y` has norm at least
-`min m (c * (s / 2))`: either the first coordinate of `w` is at distance at least `s / 2` from
-`x`, where `φ' > m`, or its second coordinate is at distance at least `s / 2` from `b`. -/
+/-- *The gradient of a separated sum on an annulus.* Let {lean}`φ` be differentiable on
+$`[x - r, x + r]` with $`\varphi'` convex there, below {lean}`m` at {lean}`x` and above {lean}`m` at
+$`x \pm s / 2`, and let $`c \|y - b\| \le \|\nabla Q y\|` within distance {lean}`r` of {lean}`b`,
+with $`c \ge 0`. On the annulus $`s < \operatorname{dist}(w, (x, b)) < r` the gradient of
+$`(a, y) \mapsto \varphi a + Q y` has norm at least {lean}`min m (c * (s / 2))`: either the first
+coordinate of {lean}`w` is at distance at least $`s / 2` from {lean}`x`, where $`\varphi' > m`, or
+its second coordinate is at distance at least $`s / 2` from {lean}`b`. -/
 private theorem min_le_norm_gradient_separatedSum {φ : ℝ → ℝ} {b : F} {r s m c : ℝ}
     (hφ : ∀ a ∈ Icc (x - r) (x + r), DifferentiableAt ℝ φ a)
     (hconv : ConvexOn ℝ (Icc (x - r) (x + r)) (deriv φ)) (hs : 0 < s) (hx : deriv φ x < m)
@@ -423,15 +437,16 @@ private theorem min_le_norm_gradient_separatedSum {φ : ℝ → ℝ} {b : F} {r 
       _ ≤ ‖∇ Q w.snd‖ := hQb _ (by linarith)
       _ ≤ _ := by simpa using WithLp.norm_snd_le (x := WithLp.toLp 2 (∇ φ w.fst, ∇ Q w.snd))
 
-/-- **Trajectories of a function equal to a separated sum on a ball.** Let `f'` be a
-differentiable function on the `L²` product `ℝ × F` equal to the separated sum
-`(a, y) ↦ φ a + Q y` on the ball of radius `R` about `(x, b)`, let the gradient of the separated
-sum have norm at least `κ` on the annulus `s < dist w (x, b) < r`, with `s < r < R`, and let `p`
-and `q` be within distance `s` and `R` of `x`, with `φ p - φ q < κ * (r - s)`. If every negative
-gradient trajectory of `φ` from `p` to `q` is a time translate of `γ`, then every negative gradient
-trajectory of `f'` from `(p, b)` to `(q, b)` is a time translate of `σ ↦ (γ σ, b)`: its energy is
-too small for it to cross the annulus, so it stays in the ball, where it is a trajectory of the
-separated sum. -/
+/-- *Trajectories of a function equal to a separated sum on a ball.* Let {lean}`f'` be a
+differentiable function on the $`L^2` product $`\mathbb{R} \times F` equal to the separated sum
+$`(a, y) \mapsto \varphi a + Q y` on the ball of radius {lean}`R` about $`(x, b)`, let the gradient
+of the separated sum have norm at least {lean}`κ` on the annulus
+$`s < \operatorname{dist}(w, (x, b)) < r`, with $`s < r < R`, and let {lean}`p` and {lean}`q` be
+within distance {lean}`s` and {lean}`R` of {lean}`x`, with {lean}`φ p - φ q < κ * (r - s)`. If every
+negative gradient trajectory of {lean}`φ` from {lean}`p` to {lean}`q` is a time translate of
+{lean}`γ`, then every negative gradient trajectory of {lean}`f'` from $`(p, b)` to $`(q, b)` is a
+time translate of $`\sigma \mapsto (\gamma \sigma, b)`: its energy is too small for it to cross the
+annulus, so it stays in the ball, where it is a trajectory of the separated sum. -/
 private theorem exists_eq_toLp_comp_add_of_eqOn_separatedSum {φ : ℝ → ℝ}
     {f' : WithLp 2 (ℝ × F) → ℝ} {b : F} {p q s r R κ : ℝ} {γ : ℝ → ℝ}
     (hf' : Differentiable ℝ f') (hQ : Differentiable ℝ Q) (hsr : s < r) (hrR : r < R)
@@ -466,25 +481,28 @@ private theorem exists_eq_toLp_comp_add_of_eqOn_separatedSum {φ : ℝ → ℝ}
     (hz τ).congr_deriv (congrArg Neg.neg (hball _ (by linarith [hconf τ])))
   exact hzG.exists_eq_toLp_comp_add_of_separatedSum hQ hγ huniq hzp hzq
 
-/-- **The energy barrier around the pair born at a birth.** Let `g s` be a family of functions of
-one variable, jointly `C³` at `(t, x)` with `(g t)'(x) = 0`, `(g t)''(x) = 0` and
-`0 < (g t)'''(x)`, and let `Q` be a differentiable function on a real Hilbert space `F` with a
-nondegenerate critical point `b`. For every `R > 0` there are radii `ε < s < r < R` and a rate
-`κ ≥ 0` such that, for every `s'` close to `t` with `(g s')'(x) < 0`:
+/-- *The energy barrier around the pair born at a birth.* Let $`g(s)` be a family of functions of
+one variable, jointly $`C^3` at $`(t, x)` with $`g(t)'(x) = 0`, $`g(t)''(x) = 0` and
+$`0 < g(t)'''(x)`, and let {lean}`Q` be a differentiable function on a real Hilbert space {lean}`F`
+with a nondegenerate critical point {lean}`b`. For every $`R > 0` there are radii
+$`\varepsilon < s < r < R` and a rate $`\kappa \ge 0` such that, for every $`s'` close to {lean}`t`
+with $`g(s')'(x) < 0`:
 
-* the gradient of the separated sum `(a, y) ↦ g s' a + Q y` has norm at least `κ` on the annulus
-  `s < dist w (x, b) < r` of the `L²` product `ℝ × F`;
-* the critical points of `g s'` in `(x - ε, x + ε)` are two nondegenerate critical points
-  `p < x < q`, so within distance `ε` of `x`, whose energy difference `g s' p - g s' q` is less
-  than `κ * (r - s)`, the cost of crossing the annulus;
-* there is a negative gradient trajectory `γ` of `g s'` with values in `(p, q)`, hence within
-  distance `ε` of `x`, from `p` to `q`, and every negative gradient trajectory of `g s'` from `p`
-  to `q` is a time translate of `γ`;
-* `g s'` is differentiable within distance `r` of `x`.
+* the gradient of the separated sum $`(a, y) \mapsto g s' a + Q y` has norm at least $`\kappa` on
+  the annulus $`s < \operatorname{dist}(w, (x, b)) < r` of the $`L^2` product
+  $`\mathbb{R} \times F`;
+* the critical points of $`g(s')` in $`(x - \varepsilon, x + \varepsilon)` are two nondegenerate
+  critical points $`p < x < q`, so within distance $`\varepsilon` of {lean}`x`, whose energy
+  difference $`g(s', p) - g(s', q)` is less than $`\kappa \cdot (r - s)`, the cost of crossing the
+  annulus;
+* there is a negative gradient trajectory $`\gamma` of $`g(s')` with values in $`(p, q)`, hence
+  within distance $`\varepsilon` of {lean}`x`, from $`p` to $`q`, and every negative gradient
+  trajectory of $`g(s')` from $`p` to $`q` is a time translate of $`\gamma`;
+* $`g(s')` is differentiable within distance $`r` of {lean}`x`.
 
-So a negative gradient trajectory from `(p, b)` to `(q, b)` of any function equal to the separated
-sum on the ball of radius `R` about `(x, b)` cannot cross the annulus, and never leaves the region
-where the function is the separated sum. -/
+So a negative gradient trajectory from $`(p, b)` to $`(q, b)` of any function equal to the separated
+sum on the ball of radius {lean}`R` about $`(x, b)` cannot cross the annulus, and never leaves the
+region where the function is the separated sum. -/
 theorem exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x)
@@ -555,25 +573,26 @@ theorem exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul
     γ, hγ, hmem, fun σ ↦ hdist ⟨hp.1.trans (hmem σ).1, (hmem σ).2.trans hq.2⟩, hbot, htop, huniq⟩
   rwa [← Real.closedBall_eq_Icc, Metric.mem_closedBall]
 
-/-- **The birth for a family in Cerf's normal form near the birth point.** Let `g s` be a family
-of functions of one variable as in
-`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`, jointly `C³` at
-`(t, x)` with `(g t)'(x) = 0`, `(g t)''(x) = 0` and `0 < (g t)'''(x)`, and let `Q` be a
-differentiable function on a real Hilbert space `F` with a nondegenerate critical point `b`. Let
-`f s` be differentiable functions on the `L²` product `ℝ × F` which, for `s` close to `t`, agree
-with the separated sums `(a, y) ↦ g s a + Q y` on a fixed neighbourhood `U` of `(x, b)`. There is
-`r > 0` such that, for every `s` close to `t` with `(g s)'(x) < 0`, there are `p < x < q` in
-`(x - r, x + r)` with:
+/-- *The birth for a family in Cerf's normal form near the birth point.* Let $`g(s)` be a family of
+functions of one variable as in
+{name}`TauCeti.exists_pos_eventually_setOf_deriv_eq_zero_eq_pair_and_isIntegralCurve`, jointly
+$`C^3` at $`(t, x)` with $`g(t)'(x) = 0`, $`g(t)''(x) = 0` and $`0 < g(t)'''(x)`, and let {lean}`Q`
+be a differentiable function on a real Hilbert space {lean}`F` with a nondegenerate critical point
+{lean}`b`. Let $`f(s)` be differentiable functions on the $`L^2` product $`\mathbb{R} \times F`
+which, for $`s` close to {lean}`t`, agree with the separated sums $`(a, y) \mapsto g s a + Q y` on a
+fixed neighbourhood {lean}`U` of $`(x, b)`. There is $`r > 0` such that, for every $`s` close to
+{lean}`t` with $`g(s)'(x) < 0`, there are $`p < x < q` in $`(x - r, x + r)` with:
 
-* the critical points of `g s` in `(x - r, x + r)` are `p` and `q`, and `(p, b)` and `(q, b)` are
-  nondegenerate critical points of `f s`;
-* there is a negative gradient trajectory `γ` of `g s` with values in `(p, q)`, from `p` to `q`,
-  such that `σ ↦ (γ σ, b)` is a negative gradient trajectory of `f s`, and every negative gradient
-  trajectory of `f s` from `(p, b)` to `(q, b)` is one of its time translates.
+* the critical points of $`g(s)` in $`(x - r, x + r)` are $`p` and $`q`, and $`(p, b)` and $`(q, b)`
+  are nondegenerate critical points of $`f(s)`;
+* there is a negative gradient trajectory $`\gamma` of $`g(s)` with values in $`(p, q)`, from $`p`
+  to $`q`, such that $`\sigma \mapsto (\gamma \sigma, b)` is a negative gradient trajectory of
+  $`f(s)`, and every negative gradient trajectory of $`f(s)` from $`(p, b)` to $`(q, b)` is one of
+  its time translates.
 
-Outside `U` nothing is assumed of `f s` beyond differentiability, so the uniqueness concerns all
-the trajectories of `f s`, not only those in `U`: `(p, b)` and `(q, b)` are joined by exactly one
-unparametrized negative gradient trajectory of `f s`. -/
+Outside {lean}`U` nothing is assumed of $`f(s)` beyond differentiability, so the uniqueness concerns
+all the trajectories of $`f(s)`, not only those in {lean}`U`: $`(p, b)` and $`(q, b)` are joined by
+exactly one unparametrized negative gradient trajectory of $`f(s)`. -/
 theorem exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum
     {f : ℝ → WithLp 2 (ℝ × F) → ℝ} {b : F} {U : Set (WithLp 2 (ℝ × F))}
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)

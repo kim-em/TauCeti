@@ -9,48 +9,55 @@ public import TauCeti.Analysis.Calculus.Morse.Index
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 public import TauCeti.Analysis.InnerProductSpace.ShapeOperator
 import TauCeti.LinearAlgebra.Eigenspace.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse index and focal points of squared distance via the shape operator
 
-Let `i : V → E` be a `C²` immersion from a finite-dimensional real normed space into a real inner
-product space, and let `a : E`. At a critical point `x` of the squared-distance function
-`ρ_a(y) = ‖i y - a‖²`, the displacement `i x - a` is normal to the tangent space `(Di(x)).range`,
-and the Hessian of `ρ_a` at `x` is `2 g((1 - S_{a - i x}) v, w)` for the induced metric
-`g(v, w) = ⟪Di(x) v, Di(x) w⟫`
-(`TauCeti.fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator`).
+Let $`i : V \to E` be a $`C^2` immersion from a finite-dimensional real normed space into a real
+inner product space, and let $`a : E`. At a critical point $`x` of the squared-distance function
+$`\rho_a(y) = \|i y - a\|^2`, the displacement $`i x - a` is normal to the tangent space
+$`\operatorname{range}(Di(x))`, and the Hessian of $`\rho_a` at $`x` is
+$`2 g((1 - S_{a - i x}) v, w)` for the induced metric $`g(v, w) = \langle Di(x) v, Di(x) w \rangle`
+({name}`TauCeti.fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator`).
 
-Transporting the shape operator `S_{a - i x}` along the linear isomorphism `Di(x)` onto its image
+Transporting the shape operator $`S_{a - i x}` along the linear isomorphism $`Di(x)` onto its image
 yields a symmetric operator on a finite-dimensional inner product space. Diagonalizing it in an
-orthonormal eigenbasis proves Milnor's focal-point formula (*Morse Theory*, Lemma 6.5):
+orthonormal eigenbasis proves Milnor's focal-point formula (_Morse Theory_, Lemma 6.5):
 
-* `x` is a nondegenerate critical point of `ρ_a` exactly when `i x - a` is normal and `1` is not an
-  eigenvalue of `S_{a - i x}`, that is, `a` is not a focal point of `i` at `x`;
-* the Morse index of `ρ_a` at any critical point `x` (degenerate or not) is the dimension of the
-  point-spectral subspace of `S_{a - i x}` for `(1, ∞)`, equivalently the sum of the focal
-  multiplicities along the open segment `{i x + t • (a - i x) | t ∈ (0, 1)}`.
+* $`x` is a nondegenerate critical point of $`\rho_a` exactly when $`i x - a` is normal and $`1` is
+  not an eigenvalue of $`S_{a - i x}`, that is, $`a` is not a focal point of $`i` at $`x`;
+* the Morse index of $`\rho_a` at any critical point $`x` (degenerate or not) is the dimension of
+  the point-spectral subspace of $`S_{a - i x}` for $`(1, \infty)`, equivalently the sum of the
+  focal multiplicities along the open segment $`\{ i x + t \cdot (a - i x) \mid t \in (0, 1) \}`.
 
-For a holomorphic immersion into a complex inner product space (equipped with `re ⟪·, ·⟫`), the
-paired principal curvatures and symmetric focal multiplicities of
-`TauCeti.Analysis.InnerProductSpace.ShapeOperator` imply that `i x - ν` and `i x + ν` have equal
-squared-distance Morse indices along every normal vector `ν`.
+For a holomorphic immersion into a complex inner product space (equipped with
+$`\operatorname{re} \langle \cdot, \cdot \rangle`), the paired principal curvatures and symmetric
+focal multiplicities of {module}`TauCeti.Analysis.InnerProductSpace.ShapeOperator` imply that
+$`i x - \nu` and $`i x + \nu` have equal squared-distance Morse indices along every normal vector
+$`\nu`.
 
 ## Main results
 
-* `TauCeti.isNondegenerateCriticalPoint_norm_sq_sub_comp_iff` and
-  `TauCeti.isNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff`: nondegeneracy of squared
-  distance in terms of the eigenvalues of the shape operator.
-* `TauCeti.morseIndex_norm_sq_sub_comp`: the Morse index of `y ↦ ‖i y - a‖²` at a critical point is
-  the dimension of `(shapeOperator i x (a - i x)).pointSpectralSubspace (Set.Ioi 1)`.
-* `TauCeti.morseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker`: Milnor's focal-point index formula
-  along the open segment from `i x` to `a`.
-* `ContDiffAt.isNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff` and
-  `ContDiffAt.morseIndex_norm_sq_sub_sub_comp`: symmetry of nondegeneracy and of the Morse index
-  under reflection `i x + ν ↔ i x - ν` in the normal space of a holomorphic immersion.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_norm_sq_sub_comp_iff` and
+  {forward}`TauCeti.isNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff`: nondegeneracy of
+  squared distance in terms of the eigenvalues of the shape operator.
+* {forward}`TauCeti.morseIndex_norm_sq_sub_comp`: the Morse index of $`y \mapsto \|i y - a\|^2` at a
+  critical point is the dimension of the point-spectral subspace
+  ({name}`Module.End.pointSpectralSubspace`) of the shape operator $`S_{a - i x}`
+  ({name}`TauCeti.shapeOperator`) for $`(1, \infty)`.
+* {forward}`TauCeti.morseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker`: Milnor's focal-point index
+  formula along the open segment from $`i x` to $`a`.
+* {forward}`ContDiffAt.isNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff` and
+  {forward}`ContDiffAt.morseIndex_norm_sq_sub_sub_comp`: symmetry of nondegeneracy and of the Morse
+  index under reflection $`i x + \nu \leftrightarrow i x - \nu` in the normal space of a holomorphic
+  immersion.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §6, Lemma 6.5, and §7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §6, Lemma 6.5, and §7.
 -/
 
 public section
@@ -65,9 +72,10 @@ section Real
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] {i : V → E} {x : V} {a : E}
 
-/-- **Nondegeneracy of squared distance via the shape operator.** Along a `C²` immersion `i`, `x`
-is a nondegenerate critical point of `y ↦ ‖i y - a‖²` if and only if `i x - a` is normal and `1` is
-not an eigenvalue of `S_{a - i x}` (that is, `a` is not a focal point of `i` at `x`). -/
+/-- *Nondegeneracy of squared distance via the shape operator.* Along a $`C^2` immersion {lean}`i`,
+{lean}`x` is a nondegenerate critical point of $`y \mapsto \|i y - a\|^2` if and only if
+{lean}`i x - a` is normal and $`1` is not an eigenvalue of $`S_{a - i x}` (that is, {lean}`a` is not
+a focal point of {lean}`i` at {lean}`x`). -/
 theorem isNondegenerateCriticalPoint_norm_sq_sub_comp_iff (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) :
     IsNondegenerateCriticalPoint (fun y ↦ ‖i y - a‖ ^ 2) x ↔
@@ -86,8 +94,9 @@ theorem isNondegenerateCriticalPoint_norm_sq_sub_comp_iff (hi : ContDiffAt ℝ 2
       ker_fderiv_fderiv_norm_sq_sub_comp hi h ha]
     rwa [Module.End.hasEigenvalue_iff, not_not] at hev
 
-/-- Along a normal ray `t ↦ i x + t • ν` (`t ≠ 0`), `x` is a nondegenerate critical point of
-squared distance from `i x + t • ν` if and only if `t⁻¹` is not an eigenvalue of `S_ν`. -/
+/-- Along a normal ray $`t \mapsto i x + t \cdot \nu` ($`t \ne 0`), {lean}`x` is a nondegenerate
+critical point of squared distance from {lean}`i x + t • ν` if and only if $`t^{-1}` is not an
+eigenvalue of $`S_{\nu}`. -/
 theorem isNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) {ν : E} (hν : ν ∈ (fderiv ℝ i x).rangeᗮ) {t : ℝ} (ht : t ≠ 0) :
     IsNondegenerateCriticalPoint (fun y ↦ ‖i y - (i x + t • ν)‖ ^ 2) x ↔
@@ -97,18 +106,18 @@ theorem isNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff (hi : ContDif
   rw [isNondegenerateCriticalPoint_norm_sq_sub_comp_iff hi h, and_iff_right ha,
     add_sub_cancel_left, shapeOperator_smul, Module.End.hasEigenvalue_smul_iff_div _ ht, one_div]
 
-/-- Squared distance from `i x` itself has a nondegenerate critical point at `x` along any `C²`
-immersion. -/
+/-- Squared distance from {lean}`i x` itself has a nondegenerate critical point at {lean}`x` along
+any $`C^2` immersion. -/
 theorem isNondegenerateCriticalPoint_norm_sq_sub_self_comp (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) :
     IsNondegenerateCriticalPoint (fun y ↦ ‖i y - i x‖ ^ 2) x := by
   rw [isNondegenerateCriticalPoint_norm_sq_sub_comp_iff hi h]
   simp [Module.End.hasEigenvalue_iff, eigenspace_def, Module.End.one_eq_id]
 
-/-- **Spectral formula for the Morse index of squared distance.** At any critical point `x` of
-`y ↦ ‖i y - a‖²` along a `C²` immersion `i` (degenerate or not), the Morse index equals the
-dimension of the point-spectral subspace of `S_{a - i x}` for eigenvalues strictly greater than
-`1`. -/
+/-- *Spectral formula for the Morse index of squared distance.* At any critical point {lean}`x` of
+$`y \mapsto \|i y - a\|^2` along a $`C^2` immersion {lean}`i` (degenerate or not), the Morse index
+equals the dimension of the point-spectral subspace of $`S_{a - i x}` for eigenvalues strictly
+greater than $`1`. -/
 theorem morseIndex_norm_sq_sub_comp (hi : ContDiffAt ℝ 2 i x) (h : Injective (fderiv ℝ i x))
     (ha : i x - a ∈ (fderiv ℝ i x).rangeᗮ) :
     morseIndex (fun y ↦ ‖i y - a‖ ^ 2) x =
@@ -163,10 +172,11 @@ theorem morseIndex_norm_sq_sub_comp (hi : ContDiffAt ℝ 2 i x) (h : Injective (
     ← hT.finrank_pointSpectralSubspace hn (Ioi 1), S.pointSpectralSubspace_conj eR,
     eR.finrank_map_eq]
 
-/-- **Milnor's focal-point formula for the Morse index of squared distance** (*Morse Theory*,
-Lemma 6.5). At any critical point `x` of `y ↦ ‖i y - a‖²` along a `C²` immersion `i`, the Morse
-index equals the sum over `t ∈ (0, 1)` of the focal multiplicities of `i x + t • (a - i x)` at `x`
-(only finitely many `t` have nonzero focal multiplicity). -/
+/-- *Milnor's focal-point formula for the Morse index of squared distance* (_Morse Theory_, Lemma
+6.5). At any critical point {lean}`x` of $`y \mapsto \|i y - a\|^2` along a $`C^2` immersion
+{lean}`i`, the Morse index equals the sum over $`t \in (0, 1)` of the focal multiplicities of
+$`i x + t \cdot (a - i x)` at {lean}`x` (only finitely many $`t` have nonzero focal multiplicity).
+-/
 theorem morseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) (ha : i x - a ∈ (fderiv ℝ i x).rangeᗮ) :
     morseIndex (fun y ↦ ‖i y - a‖ ^ 2) x =
@@ -183,8 +193,8 @@ theorem morseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker (hi : ContDiffAt ℝ 2
     rw [ker_fderiv_fderiv_norm_sq_sub_add_smul_comp hi h hν ht.1.ne']
     simp).symm
 
-/-- At the base point `a = i x`, the squared-distance function `y ↦ ‖i y - i x‖²` has Morse index
-`0` for any `C²` map `i` (no immersion hypothesis is needed). -/
+/-- At the base point $`a = i x`, the squared-distance function $`y \mapsto \|i y - i x\|^2` has
+Morse index $`0` for any $`C^2` map {lean}`i` (no immersion hypothesis is needed). -/
 @[simp]
 theorem morseIndex_norm_sq_sub_self_comp (hi : ContDiffAt ℝ 2 i x) :
     morseIndex (fun y ↦ ‖i y - i x‖ ^ 2) x = 0 := by
@@ -205,9 +215,10 @@ attribute [local instance] InnerProductSpace.complexToReal
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] {i : V → E} {x : V}
 
-/-- **Symmetric nondegeneracy across the tangent space.** For a `C²` holomorphic immersion `i` and
-any vector `ν : E`, `x` is a nondegenerate critical point of squared distance from `i x - ν` if and
-only if it is a nondegenerate critical point of squared distance from `i x + ν`. -/
+/-- *Symmetric nondegeneracy across the tangent space.* For a $`C^2` holomorphic immersion {lean}`i`
+and any vector $`\nu : E`, {lean}`x` is a nondegenerate critical point of squared distance from
+{lean}`i x - ν` if and only if it is a nondegenerate critical point of squared distance from
+{lean}`i x + ν`. -/
 theorem _root_.ContDiffAt.isNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff
     (hi : ContDiffAt ℂ 2 i x) (h : Injective (fderiv ℂ i x)) (ν : E) :
     IsNondegenerateCriticalPoint (fun y ↦ ‖i y - (i x - ν)‖ ^ 2) x ↔
@@ -220,10 +231,10 @@ theorem _root_.ContDiffAt.isNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff
     add_sub_cancel_left, shapeOperator_neg]
   rw [Module.End.hasEigenvalue_neg_iff, hi.hasEigenvalue_shapeOperator_neg_iff]
 
-/-- **Symmetric Morse indices along normal lines.** For a `C²` holomorphic immersion `i` and a
-normal vector `ν`, the squared-distance functions from `i x - ν` and from `i x + ν` have the same
-Morse index at `x`: every focal point `i x + t • ν` (`0 < t < 1`) is paired with `i x - t • ν` of
-equal multiplicity. -/
+/-- *Symmetric Morse indices along normal lines.* For a $`C^2` holomorphic immersion {lean}`i` and a
+normal vector {lean}`ν`, the squared-distance functions from {lean}`i x - ν` and from
+{lean}`i x + ν` have the same Morse index at {lean}`x`: every focal point $`i x + t \cdot \nu`
+($`0 < t < 1`) is paired with $`i x - t \cdot \nu` of equal multiplicity. -/
 theorem _root_.ContDiffAt.morseIndex_norm_sq_sub_sub_comp (hi : ContDiffAt ℂ 2 i x)
     (h : Injective (fderiv ℂ i x)) {ν : E} (hν : ν ∈ (fderiv ℝ i x).rangeᗮ) :
     morseIndex (fun y ↦ ‖i y - (i x - ν)‖ ^ 2) x =

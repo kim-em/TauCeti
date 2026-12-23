@@ -6,70 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal surjectivity along a broken string, with endpoint matching
 
-Let `f` be a `C²` function on a finite-dimensional real inner product space `E`, and let
-`γ 0, …, γ n` be negative gradient trajectories, `γ j` running from a critical point `p j` at
-`-∞` to a critical point `q j` at `+∞`. When `f` is Morse–Bott, the critical points lie on critical
-manifolds, and a **broken string** is such a family with `q j = p (j + 1)`: consecutive pieces meet
-at a point of the intermediate critical manifold `C (j + 1)`, whose tangent space is
-`T_{q j} C (j + 1) = ker Hess f(q j)`. The spaces of broken strings are the iterated fibre products
-`𝓜(C 0, C 1) ×_{C 1} 𝓜(C 1, C 2) ×_{C 2} ⋯` of the spaces of trajectories between consecutive
-critical manifolds, over the endpoint maps.
+Let $`f` be a $`C^2` function on a finite-dimensional real inner product space $`E`, and let
+$`\gamma 0, \ldots, \gamma n` be negative gradient trajectories, $`\gamma j` running from a critical
+point $`p(j)` at $`-\infty` to a critical point $`q(j)` at $`+\infty`. When $`f` is Morse–Bott, the
+critical points lie on critical manifolds, and a *broken string* is such a family with
+$`q(j) = p(j + 1)`: consecutive pieces meet at a point of the intermediate critical manifold
+$`C(j + 1)`, whose tangent space is $`T_{q(j)} C(j + 1) = \ker \operatorname{Hess} f(q(j))`. The
+spaces of broken strings are the iterated fibre products
+$`\mathcal{M}(C(0), C(1)) \times_{C(1)} \mathcal{M}(C(1), C(2)) \times_{C(2)} \cdots` of the spaces
+of trajectories between consecutive critical manifolds, over the endpoint maps.
 
-Along each piece the linearized trajectory equation is studied on spaces weighted by `exp w j`,
-with free endpoint variables `v j 0 ∈ ker Hess f(p j)` at `-∞` and `v j 1 ∈ ker Hess f(q j)` at
-`+∞`, which record the motion of the ends inside the critical manifolds. The extended operator
-`L j` is `(trajectoryOperator (AL j)).coprod (endTailL (w j) (χ j) (.id ℝ E) (Hess f ∘ γ j))`, with
-`AL j` the class of `Hess f(γ j) - c j • id` (`TauCeti.WeakDerivStep.endTailL`). Varying the
-metric by a field `H` of symmetric operators adds the metric variation
-`exp (w j) • H (γ j) (∇f (γ j))` along each piece (`TauCeti.metricVariations`). The linearization
-of the fibre product additionally carries the **matching map** `v ↦ (v j 1 - v (j + 1) 0)ⱼ`,
-valued in `∏ⱼ T_{q j} C (j + 1)`, the derivative of the conditions `γ j (+∞) = γ (j + 1) (-∞)`.
+Along each piece the linearized trajectory equation is studied on spaces weighted by $`\exp(w, j)`,
+with free endpoint variables $`v(j, 0) \in \ker \operatorname{Hess} f(p(j))` at $`-\infty` and
+$`v(j, 1) \in \ker \operatorname{Hess} f(q(j))` at $`+\infty`, which record the motion of the ends
+inside the critical manifolds. The extended operator $`L(j)` is
+$`\operatorname{coprod}(\operatorname{trajectoryOperator}(\operatorname{AL}(j)), \operatorname{endTailL}(w(j), \chi(j), \operatorname{id}_{E}, \operatorname{Hess} f \circ \gamma(j)))`,
+with $`\operatorname{AL}(j)` the class of
+$`\operatorname{Hess} f(\gamma(j)) - c(j) \cdot \operatorname{id}`
+({name}`TauCeti.WeakDerivStep.endTailL`). Varying the metric by a field $`H` of symmetric operators
+adds the metric variation $`\exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))` along each piece
+({name}`TauCeti.metricVariations`). The linearization of the fibre product additionally carries the
+*matching map* $`v \mapsto (v j 1 - v (j + 1) 0)_j`, valued in $`\prod_j T_{q(j)} C(j + 1)`, the
+derivative of the conditions $`\gamma j (+\infty) = \gamma (j + 1) (-\infty)`.
 
-This file proves that **one metric variation, localized in disjoint windows at regular levels of
+This file proves that *one metric variation, localized in disjoint windows at regular levels of
 the pieces, makes the universal linearization of the whole broken string onto, matching map
-included**. Precisely:
+included*. Precisely:
 
-* the free endpoint variables can be prescribed arbitrarily: for every family `v` of free
-  variables and every family `g` of paths in `L²(ℝ, E)`, there are one field `H` and paths `ξ j`
-  with `g j - L j (ξ j, v j) = exp (w j) • H (γ j) (∇f (γ j))` for every piece
-  (`TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`). With `g = 0`, the free endpoint
-  variables of the kernel of the universal linearization take every value: the endpoint map of the
-  universal trajectory space is a submersion;
-* hence the matching map can be prescribed together with the equations: for every family `z j`
-  of vectors of `T_{q j} C (j + 1)` there are such `H` and `ξ`, and free variables `v` with
-  `v j 1 - v (j + 1) 0 = z j` (`TauCeti.exists_forall_sub_eq_and_exists_sub_coprod_endTailL_ae_eq`).
-  This is the surjectivity of the universal linearization of the iterated fibre product, the input
-  to the Sard–Smale theorem for the simultaneous transversality of all of them.
+* the free endpoint variables can be prescribed arbitrarily: for every family $`v` of free variables
+  and every family $`g` of paths in $`L^2(\mathbb{R}, E)`, there are one field $`H` and paths
+  $`\xi j` with $`g(j) - L(j)(\xi(j), v(j)) = \exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))`
+  for every piece ({forward}`TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`). With
+  $`g = 0`, the free endpoint variables of the kernel of the universal linearization take every
+  value: the endpoint map of the universal trajectory space is a submersion;
+* hence the matching map can be prescribed together with the equations: for every family $`z(j)` of
+  vectors of $`T_{q j} C (j + 1)` there are such $`H` and $`\xi`, and free variables $`v` with
+  $`v(j, 1) - v(j + 1, 0) = z(j)`
+  ({forward}`TauCeti.exists_forall_sub_eq_and_exists_sub_coprod_endTailL_ae_eq`). This is the
+  surjectivity of the universal linearization of the iterated fibre product, the input to the
+  Sard–Smale theorem for the simultaneous transversality of all of them.
 
 The windows must be avoided by the other pieces. As in
-`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`, this holds
-when the ranges of values `[f (q j), f (p j)]` of the pieces overlap at most at their ends, and for
-a broken string this follows from the matching of the ends, since `f` decreases along each piece
-(`TauCeti.le_or_le_of_forall_castSucc_eq_succ`).
+{name}`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`, this
+holds when the ranges of values $`[f(q(j)), f(p(j))]` of the pieces overlap at most at their ends,
+and for a broken string this follows from the matching of the ends, since $`f` decreases along each
+piece ({name}`TauCeti.le_or_le_of_forall_castSucc_eq_succ`).
 
 Along each piece, the weighted trajectory operator without free variables already spans
-`L²(ℝ, E)` together with the metric variations localized near a regular point
-(`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`), so the end tails of
-any prescribed free variables can be moved to the right-hand side; the windows of the pieces are
+$`L^2(\mathbb{R}, E)` together with the metric variations localized near a regular point
+({name}`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`), so the end tails
+of any prescribed free variables can be moved to the right-hand side; the windows of the pieces are
 disjoint, so one field serves them all.
 
 ## Main results
 
-* `TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`: one localized metric variation makes
-  the universal linearization onto with arbitrarily prescribed free endpoint variables.
-* `TauCeti.exists_forall_sub_eq_and_exists_sub_coprod_endTailL_ae_eq`: the universal linearization
-  of the iterated fibre product, with its matching map, is onto.
+* {forward}`TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`: one localized metric variation
+  makes the universal linearization onto with arbitrarily prescribed free endpoint variables.
+* {forward}`TauCeti.exists_forall_sub_eq_and_exists_sub_coprod_endTailL_ae_eq`: the universal
+  linearization of the iterated fibre product, with its matching map, is onto.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section by variations of the metric).
-* A. Banyaga and D. E. Hurtubise, *Cascades and perturbed Morse–Bott functions*, Algebr. Geom.
-  Topol. **13** (2013), 237–275, arXiv:1110.4609, Definitions 10–11 and Lemma 12 (transversality of
+* A. Banyaga and D. E. Hurtubise, _Cascades and perturbed Morse–Bott functions_, Algebr. Geom.
+  Topol. *13* (2013), 237–275, arXiv:1110.4609, Definitions 10–11 and Lemma 12 (transversality of
   the fibre products of Morse–Bott trajectory spaces over the endpoint maps).
 -/
 
@@ -85,23 +93,26 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "μ⊤" => volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ)
 
-/-- **Prescribed free endpoint variables along a broken string.** Let `f` be a `C²` function on a
-finite-dimensional real inner product space, and `γ j`, for `j` in a finite type, negative gradient
-trajectories from critical points `p j` at `-∞` to critical points `q j` at `+∞`, possibly
-degenerate, whose ranges of values `[f (q j), f (p j)]` overlap at most at their ends, as for the
-pieces of a broken string (`TauCeti.le_or_le_of_forall_castSucc_eq_succ`). Along each piece take the
-operator `ξ ↦ ξ' + (Hess f(γ j) - c j) ξ` on the spaces weighted by `exp (w j)`, with slopes `c j`
-tending to non-eigenvalues of the Hessians at the ends, extended by finitely many spaces `K j i` of
-free variables through cutoffs `χ j i`; for a Morse–Bott broken string these are
-`ker Hess f(p j)` at `-∞` and `ker Hess f(q j)` at `+∞`.
+/-- *Prescribed free endpoint variables along a broken string.* Let {lean}`f` be a $`C^2` function
+on a finite-dimensional real inner product space, and $`\gamma j`, for $`j` in a finite type,
+negative gradient trajectories from critical points $`p(j)` at $`-\infty` to critical points $`q(j)`
+at $`+\infty`, possibly degenerate, whose ranges of values $`[f(q(j)), f(p(j))]` overlap at most at
+their ends, as for the pieces of a broken string
+({name}`TauCeti.le_or_le_of_forall_castSucc_eq_succ`). Along each piece take the operator
+$`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma(j)) - c(j))\,\xi` on the spaces weighted by
+$`\exp(w(j))`, with slopes $`c(j)` tending to non-eigenvalues of the Hessians at the ends, extended
+by finitely many spaces $`K(j, i)` of free variables through cutoffs $`\chi j i`; for a Morse–Bott
+broken string these are $`\ker \operatorname{Hess} f(p(j))` at $`-\infty` and
+$`\ker \operatorname{Hess} f(q(j))` at $`+\infty`.
 
-Then for neighbourhoods `U j` of regular points `γ j (s₀ j)`, every family `g` of paths in
-`L²(ℝ, E)` and every family `v` of free variables, there is one smooth compactly supported field `H`
-of symmetric operators, supported in the windows `U j ∩ f⁻¹ (f (q j), f (p j))`, such that for every
-piece some path `ξ` solves `g j - L j (ξ, v j) = exp (w j) • H (γ j) (∇f (γ j))`, where `L j` is
-the extended operator. So the universal linearization along all pieces at once, by one metric
-variation, is onto even when the free variables are prescribed; for `g = 0` this says that the free
-endpoint variables of its kernel take every value. -/
+Then for neighbourhoods $`U(j)` of regular points $`\gamma(j)(s_0(j))`, every family {lean}`g` of
+paths in $`L^2(\mathbb{R}, E)` and every family {lean}`v` of free variables, there is one smooth
+compactly supported field $`H` of symmetric operators, supported in the windows
+$`U(j) \cap f^{-1}(f(q(j)), f(p(j)))`, such that for every piece some path $`\xi` solves
+$`g(j) - L(j)(\xi, v(j)) = \exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))`, where $`L(j)` is the
+extended operator. So the universal linearization along all pieces at once, by one metric variation,
+is onto even when the free variables are prescribed; for $`g = 0` this says that the free endpoint
+variables of its kernel take every value. -/
 theorem exists_forall_exists_sub_coprod_endTailL_ae_eq {ι : Type*} [Finite ι]
     (hf : ContDiff ℝ 2 f) {γ : ι → ℝ → E} (hγ : ∀ j, IsIntegralCurve (γ j) (fun _ x ↦ -∇ f x))
     {p q : ι → E} (hbot : ∀ j, Tendsto (γ j) atBot (𝓝 (p j)))
@@ -143,19 +154,20 @@ theorem exists_forall_exists_sub_coprod_endTailL_ae_eq {ι : Type*} [Finite ι]
   convert hH j using 1
   rw [ContinuousLinearMap.coprod_apply, sub_add_eq_sub_sub_swap, ContinuousLinearMap.coe_coe]
 
-/-- **The universal linearization of a broken string, with its matching map, is onto.** Under the
-hypotheses of `TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`, for pieces indexed by
-`j ≤ n` with free variables `ker Hess f(p j)` at `-∞` and `ker Hess f(q j)` at `+∞`, let moreover
-`z j`, for `j < n`, be vectors of `ker Hess f(q j)`. For a broken string, where
-`q j = p (j + 1)`, this is the tangent space `T_{q j} C (j + 1)` of the critical manifold at which
-the pieces `j` and `j + 1` meet, and `v ↦ (v j 1 - v (j + 1) 0)ⱼ` is the derivative of the
-matching conditions `γ j (+∞) = γ (j + 1) (-∞)` of the iterated fibre product of the trajectory
-spaces. Then there are
-free endpoint variables `v` with `v j 1 - v (j + 1) 0 = z j` and one smooth compactly supported
-field `H` of symmetric operators, supported in the windows `U j ∩ f⁻¹ (f (q j), f (p j))`, such
-that for every piece some path `ξ` solves `g j - L j (ξ, v j) = exp (w j) • H (γ j) (∇f (γ j))`.
-This is the surjectivity of the universal linearization of the iterated fibre product, by metric
-variations in disjoint regular-level windows. -/
+/-- *The universal linearization of a broken string, with its matching map, is onto.* Under the
+hypotheses of {name}`TauCeti.exists_forall_exists_sub_coprod_endTailL_ae_eq`, for pieces indexed by
+$`j \le n` with free variables $`\ker \operatorname{Hess} f(p(j))` at $`-\infty` and
+$`\ker \operatorname{Hess} f(q(j))` at $`+\infty`, let moreover $`z(j)`, for $`j < n`, be vectors of
+$`\ker \operatorname{Hess} f(q(j))`. For a broken string, where $`q(j) = p(j + 1)`, this is the
+tangent space $`T_{q j} C (j + 1)` of the critical manifold at which the pieces $`j` and $`j + 1`
+meet, and $`v \mapsto (v j 1 - v (j + 1) 0)_j` is the derivative of the matching conditions
+$`\gamma j (+\infty) = \gamma (j + 1) (-\infty)` of the iterated fibre product of the trajectory
+spaces. Then there are free endpoint variables $`v` with $`v(j, 1) - v(j + 1, 0) = z(j)` and one
+smooth compactly supported field $`H` of symmetric operators, supported in the windows
+$`U(j) \cap f^{-1}(f(q(j)), f(p(j)))`, such that for every piece some path $`\xi` solves
+$`g(j) - L(j)(\xi, v(j)) = \exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))`. This is the
+surjectivity of the universal linearization of the iterated fibre product, by metric variations in
+disjoint regular-level windows. -/
 theorem exists_forall_sub_eq_and_exists_sub_coprod_endTailL_ae_eq {n : ℕ} (hf : ContDiff ℝ 2 f)
     {γ : Fin (n + 1) → ℝ → E} (hγ : ∀ j, IsIntegralCurve (γ j) (fun _ x ↦ -∇ f x))
     {p q : Fin (n + 1) → E} (hbot : ∀ j, Tendsto (γ j) atBot (𝓝 (p j)))

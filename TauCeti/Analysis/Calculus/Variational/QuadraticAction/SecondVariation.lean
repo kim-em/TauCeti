@@ -12,6 +12,8 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Analysis.Calculus.DerivativeTest
 
+set_option doc.verso true
+
 /-!
 # Second variation of quadratic actions
 
@@ -23,7 +25,7 @@ family through a local minimizer of the action.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 6.14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 6.14.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -71,7 +73,7 @@ theorem hasDerivAt_deriv_quadraticDensity {A : ℝ → E →L[ℝ] E →L[ℝ] �
   simp only [add_apply, hsym' (deriv w r) (w r)]
   ring
 
-/-- In a jointly `C²` variation of a quadratic action, the integral of the pointwise
+/-- In a jointly $`C^2` variation of a quadratic action, the integral of the pointwise
 second variation is the derivative of the first derivative of the action. -/
 theorem hasDerivAt_deriv_quadraticAction
     {G : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ℝ × E → ℝ}

@@ -17,6 +17,9 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's lemma in equal dimensions
@@ -30,27 +33,29 @@ including images of nondifferentiability points. On the real line this says that
 zero set of the totalized derivative is Lebesgue-null.
 
 Mathlib proves the corresponding result for an endomorphism of one normed space in
-`addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.  We transport the codomain across a continuous
-linear equivalence and use uniqueness of additive Haar measure to return to the original codomain.
-Together with the lower-dimensional-source case, this reduces the remaining Morse--Sard argument
-to maps whose source has strictly larger dimension, where higher regularity is needed.
+{name (full := MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero)}`addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.
+We transport the codomain across a continuous linear equivalence and use uniqueness of additive Haar
+measure to return to the original codomain. Together with the lower-dimensional-source case, this
+reduces the remaining Morse--Sard argument to maps whose source has strictly larger dimension, where
+higher regularity is needed.
 
 ## Main results
 
-* `TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`: a map between equal-dimensional
-  spaces sends a set of nonsurjective derivative points to a null set.
-* `Differentiable.addHaar_image_criticalPoints_eq_zero`: the critical values of a globally
+* {forward}`TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`: a map between
+  equal-dimensional spaces sends a set of nonsurjective derivative points to a null set.
+* {forward}`Differentiable.addHaar_image_criticalPoints_eq_zero`: the critical values of a globally
   differentiable map between equal-dimensional spaces form a null set.
-* `LipschitzWith.addHaar_image_criticalPoints_eq_zero`: the same nullity for Lipschitz maps,
-  including their nondifferentiability points in the totalized critical set.
-* `TauCeti.dense_setOf_forall_surjective_fderiv`: the regular values of a map differentiable
-  along a set, restricted to that set, are dense; `Differentiable.dense_compl_image_criticalPoints`
-  is the case of a globally differentiable map.
-* `TauCeti.exists_norm_lt_forall_det_one_sub_ne_zero`: arbitrarily small regular values of the
-  displacement `z ↦ z - g z` of a self-map, at which `det (1 - g')` does not vanish.
+* {forward}`LipschitzWith.addHaar_image_criticalPoints_eq_zero`: the same nullity for Lipschitz
+  maps, including their nondifferentiability points in the totalized critical set.
+* {forward}`TauCeti.dense_setOf_forall_surjective_fderiv`: the regular values of a map
+  differentiable along a set, restricted to that set, are dense;
+  {forward}`Differentiable.dense_compl_image_criticalPoints` is the case of a globally
+  differentiable map.
+* {forward}`TauCeti.exists_norm_lt_forall_det_one_sub_ne_zero`: arbitrarily small regular values of
+  the displacement $`z \mapsto z - g z` of a self-map, at which $`\det (1 - g')` does not vanish.
 
 The measure-theoretic input follows Sébastien Gouëzel's Mathlib formalization of the change of
-variables theorem, itself based on Fremlin, *Measure Theory*, volume 2.
+variables theorem, itself based on Fremlin, _Measure Theory_, volume 2.
 -/
 
 public section
@@ -68,9 +73,10 @@ variable {E F : Type*}
   {s : Set E} {f : E → F} {f' : E → E →L[ℝ] F}
   (ν : Measure F) [IsAddHaarMeasure ν]
 
-/-- **Sard's lemma in equal dimensions.** Let `E` and `F` be finite-dimensional real normed
-spaces of equal dimension. If `f` is differentiable along `s` with derivative `f'`, and `f'` is
-nowhere surjective on `s`, then `f '' s` has additive Haar measure zero in `F`.
+/-- *Sard's lemma in equal dimensions.* Let {lean}`E` and {lean}`F` be finite-dimensional real
+normed spaces of equal dimension. If {lean}`f` is differentiable along {lean}`s` with derivative
+{lean}`f'`, and {lean}`f'` is nowhere surjective on {lean}`s`, then $`f '' s` has additive Haar
+measure zero in {lean}`F`.
 
 Unlike the endomorphism version in Mathlib, the domain and codomain need not be the same normed
 space and may carry unrelated norms and Haar measure normalizations. -/
@@ -115,9 +121,9 @@ theorem _root_.Differentiable.addHaar_image_criticalPoints_eq_zero
     exact (hf x).hasFDerivAt.hasFDerivWithinAt
   · exact fun x hx ↦ hx
 
-/-- The totalized critical values of a Lipschitz map between equal-dimensional real normed
-spaces have additive Haar measure zero. This includes the images of nondifferentiability points,
-where `fderiv` is zero by convention. No measurability hypothesis on the critical set is needed. -/
+/-- The totalized critical values of a Lipschitz map between equal-dimensional real normed spaces
+have additive Haar measure zero. This includes the images of nondifferentiability points, where
+{name}`fderiv` is zero by convention. No measurability hypothesis on the critical set is needed. -/
 theorem _root_.LipschitzWith.addHaar_image_criticalPoints_eq_zero {K : ℝ≥0}
     (hf : LipschitzWith K f) (ν : Measure F) [IsAddHaarMeasure ν]
     (hdim : finrank ℝ E = finrank ℝ F) :
@@ -151,9 +157,9 @@ theorem _root_.LipschitzWith.volume_image_setOf_deriv_eq_zero {K : ℝ≥0} {v :
   rw [fderiv_eq_deriv_mul, hr, zero_mul] at ht
   exact zero_ne_one ht
 
-/-- **Regular values are dense.** Let `f` be a map between equal-dimensional finite-dimensional
-real normed spaces that is differentiable at every point of a set `s`. Then the values `y` at
-whose preimages in `s` the Fréchet derivative of `f` is surjective are dense. -/
+/-- *Regular values are dense.* Let {lean}`f` be a map between equal-dimensional finite-dimensional
+real normed spaces that is differentiable at every point of a set {lean}`s`. Then the values $`y` at
+whose preimages in {lean}`s` the Fréchet derivative of {lean}`f` is surjective are dense. -/
 theorem dense_setOf_forall_surjective_fderiv {s : Set E} (hf : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hdim : finrank ℝ E = finrank ℝ F) :
     Dense {y | ∀ x ∈ s, f x = y → Surjective (fderiv ℝ f x)} := by
@@ -176,10 +182,11 @@ theorem _root_.Differentiable.dense_compl_image_criticalPoints
   exact hx (hy x (mem_univ x) rfl)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Regular values of `z ↦ z - g z` exist near `0`.** For a map `g` of a finite-dimensional real
-normed space that has derivative `g' z` at every point `z` of a set `s`, there are vectors `v` of
-arbitrarily small norm such that `1 - g' z` is invertible at every `z ∈ s` with `z - g z = v`.
-This is `TauCeti.dense_setOf_forall_surjective_fderiv` for `z ↦ z - g z`. -/
+/-- *Regular values of $`z \mapsto z - g z` exist near $`0`.* For a map {lean}`g` of a
+finite-dimensional real normed space that has derivative $`g'(z)` at every point $`z` of a set
+{lean}`s`, there are vectors $`v` of arbitrarily small norm such that $`1 - g'(z)` is invertible at
+every $`z \in s` with $`z - g(z) = v`. This is {name}`TauCeti.dense_setOf_forall_surjective_fderiv`
+for $`z \mapsto z - g z`. -/
 theorem exists_norm_lt_forall_det_one_sub_ne_zero {s : Set E} {g : E → E}
     {g' : E → E →L[ℝ] E} (hg : ∀ z ∈ s, HasFDerivAt g (g' z) z) {η : ℝ} (hη : 0 < η) :
     ∃ v : E, ‖v‖ < η ∧ ∀ z ∈ s, z - g z = v → (1 - g' z).det ≠ 0 := by

@@ -14,56 +14,65 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many critical points are needed for Morse–Smale perturbations
 
-The genericity theorem `TauCeti.exists_isMorseSmale_perturb` makes a function `f` Morse–Smale by a
-compactly supported perturbation when `f` is `C^r` with `r ≥ dim E + 2`, has globally Lipschitz
-gradient, nondegenerate critical points and compact sublevel sets, and has finitely many critical
-points. This file shows that the last hypothesis cannot be dropped: there is a smooth function on
-a three-dimensional Euclidean space satisfying all the other hypotheses, with infinitely many
-critical points, such that `f + g` is not Morse–Smale for any compactly supported `C²` function
-`g` (`TauCeti.not_isMorseSmale_saddlePairChainPotential_add`). Its sublevel sets are compact, so
-the band form `TauCeti.exists_ae_transverse_perturb_below` still applies to it below every level.
+The genericity theorem
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.Generic.Basic")}`TauCeti.exists_isMorseSmale_perturb`
+makes a function $`f` Morse–Smale by a compactly supported perturbation when $`f` is $`C^r` with
+$`r \ge \dim E + 2`, has globally Lipschitz gradient, nondegenerate critical points and compact
+sublevel sets, and has finitely many critical points. This file shows that the last hypothesis
+cannot be dropped: there is a smooth function on a three-dimensional Euclidean space satisfying all
+the other hypotheses, with infinitely many critical points, such that $`f + g` is not Morse–Smale
+for any compactly supported $`C^2` function $`g`
+({forward}`TauCeti.not_isMorseSmale_saddlePairChainPotential_add`). Its sublevel sets are compact,
+so the band form
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.Generic.Basic")}`TauCeti.exists_ae_transverse_perturb_below`
+still applies to it below every level.
 
-* **A trajectory that a perturbation misses survives it.** If `g` agrees with `f` on an open set
-  `U` containing a trajectory of `f` between nondegenerate critical points `p ≠ q` with
-  `ind p ≤ ind q`, together with `p` and `q`, then this is a trajectory of `g` too, and `g` is not
-  Morse–Smale (`TauCeti.not_isMorseSmale_of_eqOn`).
-* **The function.** `TauCeti.logPeriodicWell x = (1 + x²) (2 + sin (3 log (1 + x²)))` is a smooth
-  function on `ℝ` with second derivative bounded by `60`, at least `1 + x²`, whose critical points
-  are all nondegenerate and unbounded: they are `0` and the points where
-  `2 + sin u + 3 cos u = 0` for `u = 3 log (1 + x²)`, and each interval `[2πn, 2πn + π]` contains
-  such a `u`. The function `TauCeti.saddlePairChainPotential` on `ℝ × ℝ²` is the separated sum of
-  it and the planar potential `TauCeti.saddlePairPotential`, whose saddles `(0, 0)` and `(1, 0)`,
-  both of Morse index `1`, are joined by a trajectory along the axis. Over each critical point `a`
-  of the first summand this gives a trajectory from `(a, (0, 0))` to `(a, (1, 0))`, two critical
-  points of the same Morse index, and it lies in the slice `{a} × ℝ²`. A compactly supported `g`
-  vanishes on the slices over the critical points `a` with `|a|` large.
+* *A trajectory that a perturbation misses survives it.* If $`g` agrees with $`f` on an open set
+  $`U` containing a trajectory of $`f` between nondegenerate critical points $`p \ne q` with
+  $`\operatorname{ind}(p) \le \operatorname{ind}(q)`, together with $`p` and $`q`, then this is a
+  trajectory of $`g` too, and $`g` is not Morse–Smale ({name}`TauCeti.not_isMorseSmale_of_eqOn`).
+* *The function.* $`\operatorname{logPeriodicWell}(x) = (1 + x^2)(2 + \sin(3 \log(1 + x^2)))` is a
+  smooth function on $`\mathbb{R}` with second derivative bounded by $`60`, at least $`1 + x^2`,
+  whose critical points are all nondegenerate and unbounded: they are $`0` and the points where
+  $`2 + \sin u + 3 \cos u = 0` for $`u = 3 \log (1 + x^2)`, and each interval
+  $`[2\pi n, 2\pi n + \pi]` contains such a $`u`. The function
+  {forward}`TauCeti.saddlePairChainPotential` on $`\mathbb{R} \times \mathbb{R}^2` is the separated
+  sum of it and the planar potential {name}`TauCeti.saddlePairPotential`, whose saddles $`(0, 0)`
+  and $`(1, 0)`, both of Morse index $`1`, are joined by a trajectory along the axis. Over each
+  critical point $`a` of the first summand this gives a trajectory from $`(a, (0, 0))` to
+  $`(a, (1, 0))`, two critical points of the same Morse index, and it lies in the slice
+  $`\{a\} \times \mathbb{R}^2`. A compactly supported $`g` vanishes on the slices over the critical
+  points $`a` with $`|a|` large.
 
 The separated sum is used so that its critical points, their nondegeneracy and their Morse indices
-reduce to those of the two summands (`TauCeti.Analysis.Calculus.Morse.Prod`).
+reduce to those of the two summands ({module}`TauCeti.Analysis.Calculus.Morse.Prod`).
 
 ## Main results
 
-* `TauCeti.contDiff_saddlePairChainPotential`,
-  `TauCeti.lipschitzWith_gradient_saddlePairChainPotential`,
-  `TauCeti.hasNondegenerateCriticalPointsOn_saddlePairChainPotential`,
-  `TauCeti.isCompact_sublevel_saddlePairChainPotential`: the hypotheses of the genericity theorem
-  other than finiteness.
-* `TauCeti.infinite_setOf_fderiv_saddlePairChainPotential_eq_zero`: there are infinitely many
-  critical points.
-* `TauCeti.mem_unstableSet_inter_stableSet_saddlePairChainPotential` and
-  `TauCeti.fst_negativeGradientFlow_saddlePairChainPotential`: over each critical point `a` of
-  `logPeriodicWell`, a trajectory joins the saddles `(a, (0, 0))` and `(a, (1, 0))` inside the
-  slice `{a} × ℝ²`.
-* `TauCeti.not_isMorseSmale_saddlePairChainPotential_add`: no compactly supported `C²`
+* {forward}`TauCeti.contDiff_saddlePairChainPotential`,
+  {forward}`TauCeti.lipschitzWith_gradient_saddlePairChainPotential`,
+  {forward}`TauCeti.hasNondegenerateCriticalPointsOn_saddlePairChainPotential`,
+  {forward}`TauCeti.isCompact_sublevel_saddlePairChainPotential`: the hypotheses of the genericity
+  theorem other than finiteness.
+* {forward}`TauCeti.infinite_setOf_fderiv_saddlePairChainPotential_eq_zero`: there are infinitely
+  many critical points.
+* {forward}`TauCeti.mem_unstableSet_inter_stableSet_saddlePairChainPotential` and
+  {forward}`TauCeti.fst_negativeGradientFlow_saddlePairChainPotential`: over each critical point
+  $`a` of {forward (full := TauCeti.logPeriodicWell)}`logPeriodicWell`, a trajectory joins the
+  saddles $`(a, (0, 0))` and $`(a, (1, 0))` inside the slice $`\{a\} \times \mathbb{R}^2`.
+* {forward}`TauCeti.not_isMorseSmale_saddlePairChainPotential_add`: no compactly supported $`C^2`
   perturbation is Morse–Smale.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Theorem 2.2.5 and Lemma 2.2.8 (the genericity of the Smale condition, for functions with
   finitely many critical points).
 -/
@@ -77,19 +86,19 @@ namespace TauCeti
 
 /-! ### A function of one variable with infinitely many critical points -/
 
-/-- The function `x ↦ (1 + x²) (2 + sin (3 log (1 + x²)))`: a well of quadratic growth whose
-oscillation in `log (1 + x²)` gives it infinitely many critical points, with bounded second
+/-- The function $`x \mapsto (1 + x^2) (2 + \sin (3 \log (1 + x^2)))`: a well of quadratic growth
+whose oscillation in $`\log (1 + x^2)` gives it infinitely many critical points, with bounded second
 derivative. -/
 noncomputable def logPeriodicWell (x : ℝ) : ℝ :=
   (1 + x ^ 2) * (2 + Real.sin (3 * Real.log (1 + x ^ 2)))
 
-/-- Unfolds `logPeriodicWell`. -/
+/-- Unfolds {name}`logPeriodicWell`. -/
 @[simp]
 theorem logPeriodicWell_apply (x : ℝ) :
     logPeriodicWell x = (1 + x ^ 2) * (2 + Real.sin (3 * Real.log (1 + x ^ 2))) :=
   (rfl)
 
-/-- The function is at least `1 + x²`, since `2 + sin u ≥ 1`. -/
+/-- The function is at least $`1 + x^2`, since $`2 + \sin u \ge 1`. -/
 theorem one_add_sq_le_logPeriodicWell (x : ℝ) : 1 + x ^ 2 ≤ logPeriodicWell x := by
   rw [logPeriodicWell_apply]
   nlinarith [Real.neg_one_le_sin (3 * Real.log (1 + x ^ 2)), sq_nonneg x]
@@ -98,14 +107,14 @@ private theorem hasDerivAt_one_add_sq (x : ℝ) :
     HasDerivAt (fun x : ℝ ↦ 1 + x ^ 2) (2 * x) x := by
   simpa using (hasDerivAt_pow 2 x).const_add 1
 
-/-- The phase `u = 3 log (1 + x²)` has derivative `6 x / (1 + x²)`. -/
+/-- The phase $`u = 3 \log (1 + x^2)` has derivative $`6 x / (1 + x^2)`. -/
 private theorem hasDerivAt_phase (x : ℝ) :
     HasDerivAt (fun x : ℝ ↦ 3 * Real.log (1 + x ^ 2)) (6 * x / (1 + x ^ 2)) x := by
   refine (((hasDerivAt_one_add_sq x).log (by positivity)).const_mul 3).congr_deriv ?_
   ring
 
-/-- The derivative of `logPeriodicWell` at `x` is `2 x (2 + sin u + 3 cos u)`, where
-`u = 3 log (1 + x²)`. -/
+/-- The derivative of {name}`logPeriodicWell` at {lean}`x` is $`2 x (2 + \sin u + 3 \cos u)`, where
+$`u = 3 \log (1 + x^2)`. -/
 theorem hasDerivAt_logPeriodicWell (x : ℝ) :
     HasDerivAt logPeriodicWell (2 * x * (2 + Real.sin (3 * Real.log (1 + x ^ 2)) +
       3 * Real.cos (3 * Real.log (1 + x ^ 2)))) x := by
@@ -115,13 +124,14 @@ theorem hasDerivAt_logPeriodicWell (x : ℝ) :
   field_simp
   ring
 
-/-- The derivative of `logPeriodicWell`, as a function. -/
+/-- The derivative of {name}`logPeriodicWell`, as a function. -/
 theorem deriv_logPeriodicWell : deriv logPeriodicWell = fun x ↦
     2 * x * (2 + Real.sin (3 * Real.log (1 + x ^ 2)) + 3 * Real.cos (3 * Real.log (1 + x ^ 2))) :=
   funext fun x ↦ (hasDerivAt_logPeriodicWell x).deriv
 
-/-- The second derivative of `logPeriodicWell` is
-`2 (2 + sin u + 3 cos u) + 12 x² / (1 + x²) (cos u - 3 sin u)` with `u = 3 log (1 + x²)`. -/
+/-- The second derivative of {name}`logPeriodicWell` is
+$`2 (2 + \sin u + 3 \cos u) + 12 x^2 / (1 + x^2) (\cos u - 3 \sin u)` with $`u = 3 \log (1 + x^2)`.
+-/
 theorem iteratedDeriv_two_logPeriodicWell (x : ℝ) :
     iteratedDeriv 2 logPeriodicWell x =
       2 * (2 + Real.sin (3 * Real.log (1 + x ^ 2)) + 3 * Real.cos (3 * Real.log (1 + x ^ 2))) +
@@ -143,8 +153,9 @@ theorem contDiff_logPeriodicWell {n : WithTop ℕ∞} : ContDiff ℝ n logPeriod
   exact h1.mul (contDiff_const.add (Real.contDiff_sin.comp
     (contDiff_const.mul (h1.log fun x ↦ by positivity))))
 
-/-- **The second derivative is at most `60`** in absolute value: with `u = 3 log (1 + x²)` and
-`0 ≤ x² / (1 + x²) ≤ 1`, it is `2 (2 + sin u + 3 cos u) + 12 x² / (1 + x²) (cos u - 3 sin u)`. -/
+/-- *The second derivative is at most $`60`* in absolute value: with $`u = 3 \log (1 + x^2)` and
+$`0 \le x^2 / (1 + x^2) \le 1`, it is
+$`2 (2 + \sin u + 3 \cos u) + 12 x^2 / (1 + x^2) (\cos u - 3 \sin u)`. -/
 theorem abs_iteratedDeriv_two_logPeriodicWell_le (x : ℝ) :
     |iteratedDeriv 2 logPeriodicWell x| ≤ 60 := by
   rw [iteratedDeriv_two_logPeriodicWell, mul_div_assoc, abs_le]
@@ -161,7 +172,7 @@ theorem abs_iteratedDeriv_two_logPeriodicWell_le (x : ℝ) :
   constructor <;> nlinarith [mul_nonneg hr0 (by linarith : (0 : ℝ) ≤ c - 3 * s + 4),
     mul_nonneg hr0 (by linarith : (0 : ℝ) ≤ 4 - (c - 3 * s))]
 
-/-- **The gradient is `60`-Lipschitz**, since the second derivative is at most `60` in absolute
+/-- *The gradient is $`60`-Lipschitz*, since the second derivative is at most $`60` in absolute
 value. -/
 theorem lipschitzWith_gradient_logPeriodicWell : LipschitzWith 60 (∇ logPeriodicWell) := by
   have hg : ∇ logPeriodicWell = deriv logPeriodicWell := funext fun _ ↦ gradient_eq_deriv'
@@ -173,18 +184,18 @@ theorem lipschitzWith_gradient_logPeriodicWell : LipschitzWith 60 (∇ logPeriod
   rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]
   exact_mod_cast h
 
-/-- **The critical points** are `0` and the points where `2 + sin u + 3 cos u = 0`, for
-`u = 3 log (1 + x²)`. -/
+/-- *The critical points* are $`0` and the points where $`2 + \sin u + 3 \cos u = 0`, for
+$`u = 3 \log (1 + x^2)`. -/
 theorem deriv_logPeriodicWell_eq_zero_iff {x : ℝ} :
     deriv logPeriodicWell x = 0 ↔ x = 0 ∨
       2 + Real.sin (3 * Real.log (1 + x ^ 2)) + 3 * Real.cos (3 * Real.log (1 + x ^ 2)) = 0 := by
   rw [deriv_logPeriodicWell]
   simp
 
-/-- **The critical points are nondegenerate.** At `0` the second derivative is `10`. At the other
-critical points it is `12 x² / (1 + x²) (cos u - 3 sin u)`, and `cos u = 3 sin u` together with
-`sin u + 3 cos u = -2` would give `sin u = -1/5`, `cos u = -3/5`, which do not satisfy
-`sin² u + cos² u = 1`. -/
+/-- *The critical points are nondegenerate.* At $`0` the second derivative is $`10`. At the other
+critical points it is $`12 x^2 / (1 + x^2) (\cos u - 3 \sin u)`, and $`\cos u = 3 \sin u` together
+with $`\sin u + 3 \cos u = -2` would give $`\sin u = -1/5`, $`\cos u = -3/5`, which do not satisfy
+$`\sin^2 u + \cos^2 u = 1`. -/
 theorem isNondegenerateCriticalPoint_logPeriodicWell {x : ℝ}
     (hx : deriv logPeriodicWell x = 0) : IsNondegenerateCriticalPoint logPeriodicWell x := by
   refine (isNondegenerateCriticalPoint_real_iff contDiff_logPeriodicWell.contDiffAt).2
@@ -200,13 +211,13 @@ theorem isNondegenerateCriticalPoint_logPeriodicWell {x : ℝ}
     have := Real.sin_sq_add_cos_sq (3 * Real.log (1 + x ^ 2))
     nlinarith
 
-/-- **The function has nondegenerate critical points.** -/
+/-- *The function has nondegenerate critical points.* -/
 theorem hasNondegenerateCriticalPointsOn_logPeriodicWell :
     HasNondegenerateCriticalPointsOn logPeriodicWell univ :=
   hasNondegenerateCriticalPointsOn_iff.2 fun _ _ hx ↦
     isNondegenerateCriticalPoint_logPeriodicWell (fderiv_eq_zero_iff_deriv_eq_zero.1 hx)
 
-/-- **The sublevel sets are compact**, since the function is at least `1 + x²`. -/
+/-- *The sublevel sets are compact*, since the function is at least $`1 + x^2`. -/
 theorem isCompact_sublevel_logPeriodicWell (c : ℝ) :
     IsCompact {x | logPeriodicWell x ≤ c} := by
   refine (isCompact_Icc (a := -(|c| + 1)) (b := |c| + 1)).of_isClosed_subset
@@ -215,9 +226,9 @@ theorem isCompact_sublevel_logPeriodicWell (c : ℝ) :
   have hge := one_add_sq_le_logPeriodicWell x
   constructor <;> nlinarith [abs_nonneg c, le_abs_self c]
 
-/-- **The critical points are unbounded.** In `[2πn, 2πn + π]` the function `2 + sin u + 3 cos u`
-runs from `5` to `-1`, so it vanishes at some `u ≥ 2πn`, and `x = √(exp (u / 3) - 1)` is then a
-critical point with `x² ≥ u / 3`. -/
+/-- *The critical points are unbounded.* In $`[2\pi n, 2\pi n + \pi]` the function
+$`2 + \sin u + 3 \cos u` runs from $`5` to $`-1`, so it vanishes at some $`u \ge 2\pi n`, and
+$`x = \sqrt{\exp(u / 3) - 1}` is then a critical point with $`x^2 \ge u / 3`. -/
 theorem exists_lt_abs_deriv_logPeriodicWell_eq_zero (R : ℝ) :
     ∃ a, R < |a| ∧ deriv logPeriodicWell a = 0 := by
   set n : ℕ := ⌈R ^ 2⌉₊ + 1
@@ -245,17 +256,18 @@ theorem exists_lt_abs_deriv_logPeriodicWell_eq_zero (R : ℝ) :
   refine (le_abs_self R).trans_lt (sq_lt_sq.1 ?_)
   nlinarith
 
-/-! ### The function on `ℝ × ℝ²` -/
+/-! ### The function on $`\mathbb{R} \times \mathbb{R}^2` -/
 
-/-- The separated sum `(x, z) ↦ logPeriodicWell x + saddlePairPotential z` on the Euclidean space
-`ℝ × ℝ²`. Over each of the infinitely many critical points `a` of `logPeriodicWell` it has a
-trajectory from `(a, (0, 0))` to `(a, (1, 0))`, two critical points of Morse index
-`ind a + 1`. -/
+/-- The separated sum
+{lean}`fun (x : ℝ) (z : EuclideanSpace ℝ (Fin 2)) ↦ logPeriodicWell x + saddlePairPotential z` on
+the Euclidean space $`\mathbb{R} \times \mathbb{R}^2`. Over each of the infinitely many critical
+points $`a` of {name}`logPeriodicWell` it has a trajectory from $`(a, (0, 0))` to $`(a, (1, 0))`,
+two critical points of Morse index $`\operatorname{ind}(a) + 1`. -/
 noncomputable def saddlePairChainPotential : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin 2)) → ℝ :=
   separatedSum logPeriodicWell saddlePairPotential
 
-/-- The function is the sum of `logPeriodicWell` in the first coordinate and
-`saddlePairPotential` in the second. -/
+/-- The function is the sum of {name}`logPeriodicWell` in the first coordinate and
+{name}`saddlePairPotential` in the second. -/
 @[simp]
 theorem saddlePairChainPotential_apply (z : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin 2))) :
     saddlePairChainPotential z = logPeriodicWell z.fst + saddlePairPotential z.snd :=
@@ -266,7 +278,7 @@ theorem contDiff_saddlePairChainPotential {n : WithTop ℕ∞} :
     ContDiff ℝ n saddlePairChainPotential :=
   contDiff_logPeriodicWell.separatedSum contDiff_saddlePairPotential
 
-/-- **The gradient is Lipschitz.** -/
+/-- *The gradient is Lipschitz.* -/
 theorem lipschitzWith_gradient_saddlePairChainPotential :
     LipschitzWith 102 (∇ saddlePairChainPotential) :=
   (lipschitzWith_gradient_separatedSum (contDiff_logPeriodicWell.differentiable one_ne_zero)
@@ -274,21 +286,21 @@ theorem lipschitzWith_gradient_saddlePairChainPotential :
     lipschitzWith_gradient_logPeriodicWell lipschitzWith_gradient_saddlePairPotential).weaken
     (by norm_num)
 
-/-- **The critical points are nondegenerate.** -/
+/-- *The critical points are nondegenerate.* -/
 theorem hasNondegenerateCriticalPointsOn_saddlePairChainPotential :
     HasNondegenerateCriticalPointsOn saddlePairChainPotential univ :=
   hasNondegenerateCriticalPointsOn_logPeriodicWell.separatedSum
     hasNondegenerateCriticalPointsOn_saddlePairPotential
 
-/-- **The sublevel sets are compact.** -/
+/-- *The sublevel sets are compact.* -/
 theorem isCompact_sublevel_saddlePairChainPotential (c : ℝ) :
     IsCompact {z | saddlePairChainPotential z ≤ c} :=
   isCompact_sublevel_separatedSum (contDiff_logPeriodicWell (n := 0)).continuous
     (contDiff_saddlePairPotential (n := 0)).continuous isCompact_sublevel_logPeriodicWell
     isCompact_sublevel_saddlePairPotential c
 
-/-- **There are infinitely many critical points**: the pairs `(a, (0, 0))` for the unboundedly
-many critical points `a` of `logPeriodicWell`. -/
+/-- *There are infinitely many critical points*: the pairs $`(a, (0, 0))` for the unboundedly
+many critical points $`a` of {name}`logPeriodicWell`. -/
 theorem infinite_setOf_fderiv_saddlePairChainPotential_eq_zero :
     {z | fderiv ℝ saddlePairChainPotential z = 0}.Infinite := by
   intro hfin
@@ -303,8 +315,8 @@ theorem infinite_setOf_fderiv_saddlePairChainPotential_eq_zero :
   rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at this
   exact (this.trans_lt hRa).false
 
-/-- The negative-gradient flow of `saddlePairChainPotential` is the product of the flows of its two
-summands. -/
+/-- The negative-gradient flow of {name}`saddlePairChainPotential` is the product of the flows of
+its two summands. -/
 private theorem negativeGradientFlow_saddlePairChainPotential_apply (t : ℝ)
     (z : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin 2))) :
     negativeGradientFlow saddlePairChainPotential lipschitzWith_gradient_saddlePairChainPotential t
@@ -322,9 +334,9 @@ private theorem negativeGradientFlow_logPeriodicWell_apply {a : ℝ}
     negativeGradientFlow logPeriodicWell lipschitzWith_gradient_logPeriodicWell t a = a :=
   (forall_negativeGradientFlow_eq_self_iff _ _ a).2 (by rw [gradient_eq_deriv', ha]) t
 
-/-- **The slices over the critical points are invariant.** If the first coordinate of `z` is a
-critical point of `logPeriodicWell`, then the whole orbit of `z` under the negative-gradient flow
-of `saddlePairChainPotential` has that first coordinate. -/
+/-- *The slices over the critical points are invariant.* If the first coordinate of {lean}`z` is a
+critical point of {name}`logPeriodicWell`, then the whole orbit of {lean}`z` under the
+negative-gradient flow of {name}`saddlePairChainPotential` has that first coordinate. -/
 theorem fst_negativeGradientFlow_saddlePairChainPotential
     {z : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin 2))} (hz : deriv logPeriodicWell z.fst = 0)
     (t : ℝ) :
@@ -333,9 +345,9 @@ theorem fst_negativeGradientFlow_saddlePairChainPotential
   rw [negativeGradientFlow_saddlePairChainPotential_apply, WithLp.toLp_fst,
     negativeGradientFlow_logPeriodicWell_apply hz]
 
-/-- **The saddle connection over a critical point.** For a critical point `a` of
-`logPeriodicWell`, the point `(a, (2 / (1 + √5), 0))` lies on a trajectory from `(a, (0, 0))` to
-`(a, (1, 0))`. -/
+/-- *The saddle connection over a critical point.* For a critical point {lean}`a` of
+{name}`logPeriodicWell`, the point $`(a, (2 / (1 + \sqrt{5}), 0))` lies on a trajectory from
+$`(a, (0, 0))` to $`(a, (1, 0))`. -/
 theorem mem_unstableSet_inter_stableSet_saddlePairChainPotential {a : ℝ}
     (ha : deriv logPeriodicWell a = 0) :
     WithLp.toLp 2 (a, !₂[2 / (1 + √5), 0]) ∈
@@ -354,13 +366,15 @@ theorem mem_unstableSet_inter_stableSet_saddlePairChainPotential {a : ℝ}
       lipschitzWith_gradient_saddlePairPotential _).2
       ⟨Flow.self_mem_stableSet_iff.2 hfix, hconn.2⟩⟩
 
-/-- **No compactly supported perturbation is Morse–Smale.** For every compactly supported `C²`
-function `g` with `f + g` of Lipschitz gradient, where `f = saddlePairChainPotential`, the function
-`f + g` is not Morse–Smale. The support of `g` misses the slice `{a} × ℝ²` over a critical point
-`a` of `logPeriodicWell` with `|a|` large, and the trajectory of `f` in that slice from the saddle
-`(a, (0, 0))` to the saddle `(a, (1, 0))`, of the same Morse index, is a trajectory of `f + g`. So
-the genericity theorem `TauCeti.exists_isMorseSmale_perturb` fails without its finiteness
-hypothesis, although `f` satisfies all the others. -/
+/-- *No compactly supported perturbation is Morse–Smale.* For every compactly supported $`C^2`
+function {lean}`g` with $`f + g` of Lipschitz gradient, where
+{forward_lean}`f = saddlePairChainPotential`, the function $`f + g` is not Morse–Smale. The support
+of {lean}`g` misses the slice $`\{a\} \times \mathbb{R}^2` over a critical point $`a` of
+{name}`logPeriodicWell` with $`|a|` large, and the trajectory of $`f` in that slice from the saddle
+$`(a, (0, 0))` to the saddle $`(a, (1, 0))`, of the same Morse index, is a trajectory of $`f + g`.
+So the genericity theorem
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.Generic.Basic")}`TauCeti.exists_isMorseSmale_perturb`
+fails without its finiteness hypothesis, although $`f` satisfies all the others. -/
 theorem not_isMorseSmale_saddlePairChainPotential_add
     {g : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin 2)) → ℝ} (hgs : ContDiff ℝ 2 g)
     (hgc : HasCompactSupport g) {K : ℝ≥0}

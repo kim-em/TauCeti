@@ -18,38 +18,43 @@ import TauCeti.Analysis.Calculus.Deriv.Basic
 import TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation
 import TauCeti.Analysis.Calculus.Morse.LocalNormalForm
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fold normal form
 
-Let `h (t, y)` be a smooth real function of a time `t` and a parameter `y ∈ E`, for a
-finite-dimensional `E`, near a point `(0, y₀)` at which `h (·, y₀)` has a nondegenerate maximum
-with value `0`: `h (0, y₀) = 0`, `∂ₜ h (0, y₀) = 0` and `∂ₜ² h (0, y₀) < 0`. This file describes the
-zeros of `h` near `(0, y₀)` by square roots of a single smooth function of the parameter
-(`TauCeti.exists_fold_normal_form`). There are smooth `Q (r, y)` and `a y`, with `Q` increasing in
-`r` at `(0, y₀)`, such that near `(0, y₀)` the function `h (·, y)` is nonnegative exactly on the
-interval from `Q (-√(a y), y)` to `Q (√(a y), y)` when `a y ≥ 0`, and negative everywhere when
-`a y < 0`; its zeros are the two endpoints. In particular `a y ≥ 0` whenever `h (0, y) ≥ 0`.
+Let $`h(t, y)` be a smooth real function of a time $`t` and a parameter $`y \in E`, for a
+finite-dimensional $`E`, near a point $`(0, y_0)` at which $`h (\cdot, y_0)` has a nondegenerate
+maximum with value $`0`: $`h (0, y_0) = 0`, $`\partial_t h(0, y_0) = 0` and
+$`\partial_t^2 h(0, y_0) < 0`. This file describes the zeros of $`h` near $`(0, y_0)` by square
+roots of a single smooth function of the parameter ({forward}`TauCeti.exists_fold_normal_form`).
+There are smooth $`Q(r, y)` and $`a y`, with $`Q` increasing in $`r` at $`(0, y_0)`, such that near
+$`(0, y_0)` the function $`h (\cdot, y)` is nonnegative exactly on the interval from
+$`Q (-\sqrt{a y}, y)` to $`Q (\sqrt{a y}, y)` when $`a y \ge 0`, and negative everywhere when
+$`a y < 0`; its zeros are the two endpoints. In particular $`a y \ge 0` whenever $`h (0, y) \ge 0`.
 
-This is how the exit time of a geodesic from a domain `{ρ ≥ 0}` with strictly convex boundary is
-studied near a geodesic tangent to the boundary: there `h (t, y) = ρ (γ_y t)` along the geodesic
-`γ_y` with initial data `y`, and the two roots are the exit time and minus the exit time of the
-reversed geodesic.
+This is how the exit time of a geodesic from a domain $`\{\rho \ge 0\}` with strictly convex
+boundary is studied near a geodesic tangent to the boundary: there $`h(t, y) = \rho(\gamma_y(t))`
+along the geodesic $`\gamma_y` with initial data $`y`, and the two roots are the exit time and minus
+the exit time of the reversed geodesic.
 
 ## Implementation notes
 
-The implicit function theorem gives the critical time `g y` of `h (·, y)` near `0`
-(`TauCeti.exists_vertical_critical_section_of_contDiffOn`). The shifted family
-`k (y, s) = h (s + g y, y)` is then critical along its zero section, and the parametric Morse lemma
-(`TauCeti.exists_parametric_morse_chart_of_contDiffOn`) gives a fibred chart
-`(y, s) ↦ (y, θ (y, s))` in which `k (y, s) = k (y, 0) - c y * θ (y, s) ^ 2`, with `c > 0`. The
-chart has derivative the identity at `(y₀, 0)` (`TauCeti.hasFDerivAt_parametricMorseCoord`), so
-the inverse `χ (y, ·)` of `θ (y, ·)` is increasing near `0`. With `a y = k (y, 0) = h (g y, y)`,
-the roots are `Q (±√(a y), y)` for `Q (r, y) = g y + χ (y, r / √(c y))`.
+The implicit function theorem gives the critical time $`g y` of $`h (\cdot, y)` near $`0`
+({name}`TauCeti.exists_vertical_critical_section_of_contDiffOn`). The shifted family
+$`k(y, s) = h(s + g y, y)` is then critical along its zero section, and the parametric Morse lemma
+({name}`TauCeti.exists_parametric_morse_chart_of_contDiffOn`) gives a fibred chart
+$`(y, s) \mapsto (y, \theta (y, s))` in which $`k(y, s) = k(y, 0) - c y \cdot \theta(y, s)^2`, with
+$`c > 0`. The chart has derivative the identity at $`(y_0, 0)`
+({name}`TauCeti.hasFDerivAt_parametricMorseCoord`), so the inverse $`\chi (y, \cdot)` of
+$`\theta (y, \cdot)` is increasing near $`0`. With $`a y = k(y, 0) = h(g y, y)`, the roots are
+$`Q (\pm\sqrt{a y}, y)` for $`Q (r, y) = g y + \chi (y, r / \sqrt{c y})`.
 
 ## Main results
 
-* `TauCeti.exists_fold_normal_form`: the zeros and the sign of a family of functions with a
+* {forward}`TauCeti.exists_fold_normal_form`: the zeros and the sign of a family of functions with a
   nondegenerate maximum, in terms of square roots of a smooth function of the parameter.
 
 ## References
@@ -68,10 +73,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The parametric Morse lemma for a family `k (y, s)` of functions of one real variable, critical
-along the zero section and with a nondegenerate maximum at `(y₀, 0)`: in a fibred chart
-`ψ (y, s) = (y, θ (y, s))`, `k (y, s) = k (y, 0) - c y * θ (y, s) ^ 2` with `c` smooth near `y₀`
-and `c y₀ > 0`. The inverse chart has derivative the identity at `(y₀, 0)`. -/
+/-- The parametric Morse lemma for a family $`k(y, s)` of functions of one real variable, critical
+along the zero section and with a nondegenerate maximum at $`(y_0, 0)`: in a fibred chart
+$`\psi (y, s) = (y, \theta (y, s))`, $`k(y, s) = k(y, 0) - c y \cdot \theta(y, s)^2` with $`c`
+smooth near {lean}`y₀` and $`c y_0 > 0`. The inverse chart has derivative the identity at
+$`(y_0, 0)`. -/
 private theorem exists_morse_chart_sub_mul_sq {k : E × ℝ → ℝ} {y₀ : E} {N : Set (E × ℝ)}
     (hN : N ∈ 𝓝 (y₀, 0)) (hk : ContDiffOn ℝ ∞ k N)
     (hcrit : ∀ᶠ y in 𝓝 y₀, deriv (fun s ↦ k (y, s)) 0 = 0)
@@ -118,8 +124,9 @@ private theorem exists_morse_chart_sub_mul_sq {k : E × ℝ → ℝ} {y₀ : E} 
     ring
 
 omit [FiniteDimensional ℝ E] in
-/-- The inverse of a fibred chart `ψ` whose derivative at `(y₀, 0)` is the identity is defined on
-a product neighbourhood `U × (-δ, δ)` of `(y₀, 0)` and has positive fibre derivative there. -/
+/-- The inverse of a fibred chart {lean}`ψ` whose derivative at $`(y_0, 0)` is the identity is
+defined on a product neighbourhood $`U \times (-\delta, \delta)` of $`(y_0, 0)` and has positive
+fibre derivative there. -/
 private theorem exists_fderiv_symm_apply_snd_pos {ψ : OpenPartialHomeomorph (E × ℝ) (E × ℝ)}
     {y₀ : E} (h0t : (y₀, 0) ∈ ψ.target) (hψsymm : ContDiffOn ℝ ∞ ψ.symm ψ.target)
     (hd : HasFDerivAt ψ.symm (ContinuousLinearMap.id ℝ (E × ℝ)) (y₀, 0)) :
@@ -137,10 +144,11 @@ private theorem exists_fderiv_symm_apply_snd_pos {ψ : OpenPartialHomeomorph (E 
   have hIoo : Ioo (-δ) δ ⊆ V := by simpa [Real.ball_eq_Ioo] using hδV
   exact ⟨δ, U, hδ, hU, hy₀U, fun y hy u hu ↦ hUV ⟨hy, hIoo hu⟩⟩
 
-/-- **The square normal form along a critical zero section.** A family `k (y, s)` of functions of
-one real variable, smooth near `(y₀, 0)`, critical along the zero section and with a nondegenerate
-maximum at `(y₀, 0)`, reads `k (y, χ (y, u)) = k (y, 0) - c y * u ^ 2` for a smooth `c > 0` and a
-smooth family `χ (y, ·)` of increasing maps onto neighbourhoods of `0`, with `χ (y₀, 0) = 0`. -/
+/-- *The square normal form along a critical zero section.* A family $`k(y, s)` of functions of one
+real variable, smooth near $`(y_0, 0)`, critical along the zero section and with a nondegenerate
+maximum at $`(y_0, 0)`, reads $`k(y, \chi(y, u)) = k(y, 0) - c(y) \cdot u^2` for a smooth $`c > 0`
+and a smooth family $`\chi (y, \cdot)` of increasing maps onto neighbourhoods of $`0`, with
+$`\chi (y_0, 0) = 0`. -/
 private theorem exists_sq_normal_form {k : E × ℝ → ℝ} {y₀ : E} {N : Set (E × ℝ)}
     (hN : N ∈ 𝓝 (y₀, 0)) (hk : ContDiffOn ℝ ∞ k N)
     (hcrit : ∀ᶠ y in 𝓝 y₀, deriv (fun s ↦ k (y, s)) 0 = 0)
@@ -182,8 +190,9 @@ private theorem exists_sq_normal_form {k : E × ℝ → ℝ} {y₀ : E} {N : Set
     have hpair : ((z.1, (ψ z).2) : E × ℝ) = ψ z := Prod.ext (hψ1 z).symm rfl
     rw [hpair, ψ.left_inv hzs]
 
-/-- The sign of `a - c u²`, for `c > 0`, read through a strictly increasing `φ`: it is nonnegative
-exactly when `a ≥ 0` and `φ u` lies between `φ (-(√a / √c))` and `φ (√a / √c)`. -/
+/-- The sign of $`a - c u^2`, for $`c > 0`, read through a strictly increasing {lean}`φ`: it is
+nonnegative exactly when $`a \ge 0` and {lean}`φ u` lies between {lean}`φ (-(√a / √c))` and
+{lean}`φ (√a / √c)`. -/
 private theorem nonneg_sub_mul_sq_iff {φ : ℝ → ℝ} {δ a c u : ℝ}
     (hφ : StrictMonoOn φ (Ioo (-δ) δ)) (hc : 0 < c) (hu : u ∈ Ioo (-δ) δ) (hr : √a / √c < δ) :
     0 ≤ a - c * u ^ 2 ↔ 0 ≤ a ∧ φ (-(√a / √c)) ≤ φ u ∧ φ u ≤ φ (√a / √c) := by
@@ -199,8 +208,9 @@ private theorem nonneg_sub_mul_sq_iff {φ : ℝ → ℝ} {δ a c u : ℝ}
   · rintro ⟨ha, h⟩
     linarith [(habs ha).1 h]
 
-/-- The zeros of `a - c u²`, for `c > 0`, read through a strictly increasing `φ`: it vanishes
-exactly when `a ≥ 0` and `φ u` is `φ (√a / √c)` or `φ (-(√a / √c))`. -/
+/-- The zeros of $`a - c u^2`, for $`c > 0`, read through a strictly increasing {lean}`φ`: it
+vanishes exactly when $`a \ge 0` and {lean}`φ u` is {lean}`φ (√a / √c)` or {lean}`φ (-(√a / √c))`.
+-/
 private theorem sub_mul_sq_eq_zero_iff {φ : ℝ → ℝ} {δ a c u : ℝ}
     (hφ : StrictMonoOn φ (Ioo (-δ) δ)) (hc : 0 < c) (hu : u ∈ Ioo (-δ) δ) (hr : √a / √c < δ) :
     a - c * u ^ 2 = 0 ↔ 0 ≤ a ∧ (φ u = φ (√a / √c) ∨ φ u = φ (-(√a / √c))) := by
@@ -216,8 +226,9 @@ private theorem sub_mul_sq_eq_zero_iff {φ : ℝ → ℝ} {δ a c u : ℝ}
   · rintro ⟨ha, h⟩
     rw [h, div_pow, Real.sq_sqrt ha, Real.sq_sqrt hc.le, mul_div_cancel₀ _ hc.ne', sub_self]
 
-/-- The data of the fold normal form of `h`: the critical time `g y` of `h (·, y)`, and the square
-normal form `h (g y + χ (y, u), y) = h (g y, y) - c y * u ^ 2` of `h` around it. -/
+/-- The data of the fold normal form of {lean}`h`: the critical time $`g y` of $`h (\cdot, y)`, and
+the square normal form $`h(g(y) + \chi(y, u), y) = h(g(y), y) - c(y) \cdot u^2` of {lean}`h` around
+it. -/
 private theorem exists_fold_data {h : ℝ × E → ℝ} {y₀ : E} {W : Set (ℝ × E)} (hW : W ∈ 𝓝 (0, y₀))
     (hh : ContDiffOn ℝ ∞ h W) (h1 : deriv (fun t ↦ h (t, y₀)) 0 = 0)
     (h2 : deriv (deriv fun t ↦ h (t, y₀)) 0 < 0) :
@@ -269,7 +280,7 @@ private theorem exists_fold_data {h : ℝ × E → ℝ} {y₀ : E} {W : Set (ℝ
     exact ⟨u, hu, by rw [hzu]; ring⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The function `(r, y) ↦ g y + χ (y, r / √(c y))` is smooth near `(0, y₀)`. -/
+/-- The function $`(r, y) \mapsto g y + \chi (y, r / \sqrt{c y})` is smooth near $`(0, y_0)`. -/
 private theorem exists_contDiffOn_add_div_sqrt {g c : E → ℝ} {χ : E × ℝ → ℝ} {Y : Set E} {y₀ : E}
     {δ : ℝ} (hY : Y ∈ 𝓝 y₀) (hδ : 0 < δ) (hg : ContDiffOn ℝ ∞ g Y) (hc : ContDiffOn ℝ ∞ c Y)
     (hcpos : ∀ y ∈ Y, 0 < c y) (hχ : ContDiffOn ℝ ∞ χ (Y ×ˢ Ioo (-δ) δ)) :
@@ -287,15 +298,17 @@ private theorem exists_contDiffOn_add_div_sqrt {g c : E → ℝ} {χ : E × ℝ 
     (contDiffOn_fst.div hsq fun z (hz : z ∈ O) ↦ (Real.sqrt_pos.2 (hcpos z.2 hz.1)).ne'))
     fun z (hz : z ∈ O) ↦ ⟨hz.1, hz.2⟩)
 
-/-- **The fold normal form.** Let `h (t, y)` be smooth near `(0, y₀)`, for a parameter `y` in a
-finite-dimensional space, with `h (0, y₀) = 0`, `∂ₜ h (0, y₀) = 0` and `∂ₜ² h (0, y₀) < 0`. Then
-there are `Q (r, y)` and `a y`, smooth near `(0, y₀)` and `y₀`, with `Q (0, y₀) = 0`,
-`a y₀ = 0` and `∂ᵣ Q (0, y₀) > 0`, such that near `(0, y₀)`:
-* `h (t, y) ≥ 0` exactly when `a y ≥ 0` and `Q (-√(a y), y) ≤ t ≤ Q (√(a y), y)`;
-* `h (t, y) = 0` exactly when `a y ≥ 0` and `t` is `Q (√(a y), y)` or `Q (-√(a y), y)`.
+/-- *The fold normal form.* Let $`h(t, y)` be smooth near $`(0, y_0)`, for a parameter $`y` in a
+finite-dimensional space, with {lean}`h (0, y₀) = 0`, $`\partial_t h(0, y_0) = 0` and
+$`\partial_t^2 h(0, y_0) < 0`. Then there are $`Q(r, y)` and $`a y`, smooth near $`(0, y_0)` and
+{lean}`y₀`, with $`Q (0, y_0) = 0`, $`a y_0 = 0` and $`\partial_r Q(0, y_0) > 0`, such that near
+$`(0, y_0)`:
+* $`h (t, y) \ge 0` exactly when $`a y \ge 0` and $`Q (-\sqrt{a y}, y) \le t \le Q (\sqrt{a y}, y)`;
+* $`h(t, y) = 0` exactly when $`a y \ge 0` and $`t` is $`Q (\sqrt{a y}, y)` or
+  $`Q (-\sqrt{a y}, y)`.
 
-In particular `a y ≥ 0` whenever `h (0, y) ≥ 0`, and `Q (-√(a y), y) ≤ Q (√(a y), y)` for `y`
-near `y₀`. -/
+In particular $`a y \ge 0` whenever $`h (0, y) \ge 0`, and
+$`Q (-\sqrt{a y}, y) \le Q (\sqrt{a y}, y)` for $`y` near {lean}`y₀`. -/
 theorem exists_fold_normal_form {h : ℝ × E → ℝ} {y₀ : E} {W : Set (ℝ × E)}
     (hW : W ∈ 𝓝 (0, y₀)) (hh : ContDiffOn ℝ ∞ h W) (h0 : h (0, y₀) = 0)
     (h1 : deriv (fun t ↦ h (t, y₀)) 0 = 0) (h2 : deriv (deriv fun t ↦ h (t, y₀)) 0 < 0) :

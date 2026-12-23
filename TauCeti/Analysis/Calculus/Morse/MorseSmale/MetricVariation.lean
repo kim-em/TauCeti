@@ -12,108 +12,120 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 import TauCeti.Analysis.InnerProductSpace.RankOne
 import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized metric variations make the linearized gradient trajectory equation onto
 
-Let `f` be a `C²` function on a finite-dimensional real inner product space `E`, and `γ` a
-negative gradient trajectory, `γ' = -∇f(γ)`. Linearizing the trajectory equation at `γ` gives the
-trajectory operator `D_γ ξ = ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)`
-(`TauCeti.WeakDerivStep.trajectoryOperator`). Changing the metric changes the equation as well.
-For a field `H` of symmetric operators, the metric `⟪(1 + ε H x) u, v⟫` has gradient
-`(1 + ε H)⁻¹ ∇f`, whose derivative at `ε = 0` is `-H ∇f`. So the derivative of the trajectory
-equation `(γ + ξ)' + (1 + ε H)⁻¹ ∇f(γ + ξ) = 0` in the direction of the metric variation `H` is
-minus the path
+Let $`f` be a $`C^2` function on a finite-dimensional real inner product space $`E`, and $`\gamma` a
+negative gradient trajectory, $`\gamma' = -\nabla f(\gamma)`. Linearizing the trajectory equation at
+$`\gamma` gives the trajectory operator $`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`
+({name}`TauCeti.WeakDerivStep.trajectoryOperator`). Changing the metric changes the equation as
+well. For a field $`H` of symmetric operators, the metric
+$`\langle (1 + \varepsilon H(x)) u, v \rangle` has gradient $`(1 + \varepsilon H)^{-1} \nabla f`,
+whose derivative at $`\varepsilon = 0` is $`-H \nabla f`. So the derivative of the trajectory
+equation $`(\gamma + \xi)' + (1 + \varepsilon H)^{-1} \nabla f(\gamma + \xi) = 0` in the direction
+of the metric variation $`H` is minus the path
 
-`s ↦ H (γ s) (∇f (γ s))`,
+$`s \mapsto H(\gamma(s))(\nabla f(\gamma(s)))`,
 
 and the universal linearization, in the trajectory and the metric together, is
-`(ξ, H) ↦ D_γ ξ - H(γ) ∇f(γ)`.
+$`(\xi, H) \mapsto D_{\gamma} \xi - H(\gamma) \nabla f(\gamma)`.
 
-When the ends of `γ` are degenerate critical points, as along a trajectory between two critical
-manifolds of a Morse–Bott function, the trajectory operator is studied on the spaces weighted by
-`exp w` for a weight `w` with slopes `δ±` at `±∞`. Multiplication by `exp w` identifies them with
-the unweighted spaces and conjugates `D_γ` to `ξ ↦ ξ' + (Hess f(γ) - w') ξ`, and it sends the path
-of a metric variation to `s ↦ exp (w s) • H (γ s) (∇f (γ s))`. The **metric variations** along `γ`
-localized in a set `U`, with weight `w` (`TauCeti.metricVariations f γ w U`), form the subspace of
-`L²(ℝ, E)` of the classes of these paths, for smooth compactly supported symmetric fields `H`
-supported in `U`. The unweighted variations are those of weight `0`.
+When the ends of $`\gamma` are degenerate critical points, as along a trajectory between two
+critical manifolds of a Morse–Bott function, the trajectory operator is studied on the spaces
+weighted by $`\exp w` for a weight $`w` with slopes $`\delta\pm` at $`\pm\infty`. Multiplication by
+$`\exp w` identifies them with the unweighted spaces and conjugates $`D_{\gamma}` to
+$`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - w') \xi`, and it sends the path of a metric
+variation to $`s \mapsto \exp(w(s)) \cdot H(\gamma(s))(\nabla f(\gamma(s)))`. The *metric
+variations* along $`\gamma` localized in a set $`U`, with weight $`w`
+({forward}`TauCeti.metricVariations`, applied to $`f`, $`\gamma`, $`w` and $`U`), form the subspace
+of $`L^2(\mathbb{R}, E)` of the classes of these paths, for smooth compactly supported symmetric
+fields $`H` supported in $`U`. The unweighted variations are those of weight $`0`.
 
-This file proves that these variations make the universal linearization onto as soon as `U` is a
-neighbourhood of one point `γ s₀` of the trajectory that is not a critical point of `f`:
+This file proves that these variations make the universal linearization onto as soon as $`U` is a
+neighbourhood of one point $`\gamma s_0` of the trajectory that is not a critical point of $`f`:
 
-* for every continuous shift `c` and weight `w`, a path orthogonal to the range of
-  `ξ ↦ ξ' + (Hess f(γ) - c) ξ` and to the metric variations of weight `w` vanishes
-  (`TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`), so the
-  range and the variations span `L²(ℝ, E)` whenever the range is closed of finite codimension, as
-  for a Fredholm operator
-  (`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG`);
+* for every continuous shift $`c` and weight $`w`, a path orthogonal to the range of
+  $`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` and to the metric variations of
+  weight $`w` vanishes
+  ({forward}`TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`),
+  so the range and the variations span $`L^2(\mathbb{R}, E)` whenever the range is closed of finite
+  codimension, as for a Fredholm operator
+  ({forward}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG`);
 * along a trajectory between nondegenerate critical points, without weights
-  (`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`), and finitely many variations
-  already suffice
-  (`TauCeti.exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_eq_top`);
-* along a trajectory between possibly degenerate critical points `p` and `q`, on the weighted
-  spaces whose slopes `δ±` are not eigenvalues of `Hess f(p)` and `Hess f(q)`
-  (`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`), and also for the
-  operator extended by free endpoint variables, which records the trajectories converging to
-  points of the critical manifolds rather than to `p` and `q` themselves
-  (`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`).
+  ({forward}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`), and finitely many
+  variations already suffice
+  ({forward}`TauCeti.exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_eq_top`);
+* along a trajectory between possibly degenerate critical points $`p` and $`q`, on the weighted
+  spaces whose slopes $`\delta\pm` are not eigenvalues of $`\operatorname{Hess} f(p)` and
+  $`\operatorname{Hess} f(q)`
+  ({forward}`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`), and also
+  for the operator extended by free endpoint variables, which records the trajectories converging to
+  points of the critical manifolds rather than to $`p` and $`q` themselves
+  ({forward}`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`).
 
-For a finite family of trajectories, such as the pieces of a broken trajectory, one metric
-variation serves all of them at once when it is localized in windows near regular points of each
-trajectory that the other trajectories avoid: every family of paths in `L²(ℝ, E)` is then reached
-by the operators along the trajectories and the paths of a single field `H`
-(`TauCeti.exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top`). Windows cut out
-by the regular levels of `f` are avoided by the other trajectories as soon as the ranges of values
-of `f` along them overlap at most at their ends, as for consecutive pieces of a broken trajectory
-(`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`). These
-statements hold at the given inner product of `E`, and are the surjectivity input for the universal
-linearization in the Fredholm-theoretic proofs that Morse–Smale metrics, and metrics transverse
-along the broken trajectories of a Morse–Bott function, are generic.
+For a finite family of trajectories, such as the pieces of a broken trajectory, one metric variation
+serves all of them at once when it is localized in windows near regular points of each trajectory
+that the other trajectories avoid: every family of paths in $`L^2(\mathbb{R}, E)` is then reached by
+the operators along the trajectories and the paths of a single field $`H`
+({forward}`TauCeti.exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top`). Windows
+cut out by the regular levels of $`f` are avoided by the other trajectories as soon as the ranges of
+values of $`f` along them overlap at most at their ends, as for consecutive pieces of a broken
+trajectory
+({forward}`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`).
+These statements hold at the given inner product of $`E`, and are the surjectivity input for the
+universal linearization in the Fredholm-theoretic proofs that Morse–Smale metrics, and metrics
+transverse along the broken trajectories of a Morse–Bott function, are generic.
 
-The proof goes through the cokernel. A nonzero path `v` orthogonal to the range of
-`ξ ↦ ξ' + (Hess f(γ) - c) ξ` agrees almost everywhere with a solution `u` of the formal adjoint
-equation `u' = (Hess f(γ) - c) u` which vanishes at no time, by uniqueness for linear equations
-(`WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`). Take the
-symmetric operator
-`B x = ⟪∇f(γ s₀), x⟫ u(s₀) + ⟪u(s₀), x⟫ ∇f(γ s₀)`, for which `⟪B ∇f(γ s₀), u(s₀)⟫ > 0`, and a
-bump function `ψ` at `γ s₀`. Since `f` strictly decreases along `γ` near the regular point
-`γ s₀`, and decreases along all of `γ`, a small enough bump meets the trajectory only at times
-close to `s₀`, where `⟪B ∇f(γ s), exp (w s) • u(s)⟫ > 0`. So the variation `H = ψ B` pairs
-positively with `v`
-(`TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`). When the
-range is closed with finite codimension, as a Fredholm range is, the sum of the range and the
-variations is closed, and its orthogonal complement is zero
-(`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG`).
+The proof goes through the cokernel. A nonzero path $`v` orthogonal to the range of
+$`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` agrees almost everywhere with a
+solution $`u` of the formal adjoint equation $`u' = (\operatorname{Hess} f(\gamma) - c) u` which
+vanishes at no time, by uniqueness for linear equations
+({name (full := TauCeti.WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator)}`WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`).
+Take the symmetric operator
+$`B x = \langle \nabla f(\gamma s_0), x \rangle u(s_0) + \langle u(s_0), x \rangle \nabla f(\gamma s_0)`,
+for which $`\langle B \nabla f(\gamma s_0), u(s_0) \rangle > 0`, and a bump function $`\psi` at
+$`\gamma s_0`. Since $`f` strictly decreases along $`\gamma` near the regular point $`\gamma s_0`,
+and decreases along all of $`\gamma`, a small enough bump meets the trajectory only at times close
+to $`s_0`, where $`\langle B \nabla f(\gamma s), \exp(w(s)) \cdot u(s) \rangle > 0`. So the
+variation $`H = \psi B` pairs positively with $`v`
+({forward}`TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`).
+When the range is closed with finite codimension, as a Fredholm range is, the sum of the range and
+the variations is closed, and its orthogonal complement is zero
+({forward}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG`).
 
 ## Main definitions
 
-* `TauCeti.metricVariations f γ w U`: the metric variations along `γ` localized in `U`, with
-  weight `w`.
+* {forward}`TauCeti.metricVariations` (arguments $`f`, $`\gamma`, $`w`, $`U`): the metric variations
+  along $`\gamma` localized in $`U`, with weight $`w`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`: a path
-  orthogonal to the range of `ξ ↦ ξ' + (Hess f(γ) - c) ξ` and to the metric variations localized
-  near a regular point of `γ` vanishes.
-* `TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`: the range of `D_γ` and the
-  metric variations span `L²(ℝ, E)`.
-* `TauCeti.exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_eq_top`:
+* {forward}`TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero`: a
+  path orthogonal to the range of $`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` and
+  to the metric variations localized near a regular point of $`\gamma` vanishes.
+* {forward}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`: the range of
+  $`D_{\gamma}` and the metric variations span $`L^2(\mathbb{R}, E)`.
+* {forward}`TauCeti.exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_eq_top`:
   finitely many metric variations suffice.
-* `TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top` and
-  `TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`: the same on weighted spaces, along
-  a trajectory between possibly degenerate critical points, without and with free endpoint
+* {forward}`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top` and
+  {forward}`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`: the same on weighted spaces,
+  along a trajectory between possibly degenerate critical points, without and with free endpoint
   variables.
-* `TauCeti.exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top` and
-  `TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`: one
-  metric variation localized in disjoint windows serves a finite family of trajectories at once.
+* {forward}`TauCeti.exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top` and
+  {forward}`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`:
+  one metric variation localized in disjoint windows serves a finite family of trajectories at once.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section by variations of the metric, through the cokernel of
   the linearized operator).
-* D. Salamon, *Morse theory, the Conley index and Floer homology*, Bull. London Math. Soc. **22**
+* D. Salamon, _Morse theory, the Conley index and Floer homology_, Bull. London Math. Soc. *22*
   (1990), 113--140 (genericity of Morse–Smale metrics by the Sard–Smale theorem, with the
   cokernel killed by metric variations and unique continuation for the adjoint equation).
 -/
@@ -128,7 +140,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {γ : ℝ → E}
 
-/-- The smooth compactly supported fields of symmetric operators supported in `U`, those whose
+/-- The smooth compactly supported fields of symmetric operators supported in {lean}`U`, those whose
 paths make up the metric variations. -/
 private def symmetricFields (U : Set E) : Submodule ℝ (E → E →L[ℝ] E) where
   carrier := {H | ContDiff ℝ ∞ H ∧ HasCompactSupport H ∧ tsupport H ⊆ U ∧
@@ -142,13 +154,16 @@ private def symmetricFields (U : Set E) : Submodule ℝ (E → E →L[ℝ] E) wh
       fun x ↦ (IsSelfAdjoint.all a).smul (hsa x)⟩
 
 variable (f γ) in
-/-- The **metric variations** along `γ` localized in `U`, with weight `w`: the subspace of
-`L²(ℝ, E)` of the classes of the paths `s ↦ exp (w s) • H (γ s) (∇f (γ s))`, for smooth compactly
-supported fields `H` of symmetric operators with support in `U`. For the metric
-`⟪(1 + ε H x) u, v⟫`, the path `s ↦ H (γ s) (∇f (γ s))` is minus the derivative at `ε = 0` of the
-gradient `(1 + ε H)⁻¹ ∇f` along `γ`, the direction in which varying the metric moves the gradient
-trajectory equation at `γ`; multiplying by `exp w` reads it in the coordinates which identify the
-spaces weighted by `exp w` with the unweighted ones. The unweighted variations have weight `0`. -/
+/-- The *metric variations* along {lean}`γ` localized in {lean}`U`, with weight {lean}`w`: the
+subspace of $`L^2(\mathbb{R}, E)` of the classes of the paths
+$`s \mapsto \exp(w(s)) \cdot H(\gamma(s))(\nabla f(\gamma(s)))`, for smooth compactly supported
+fields $`H` of symmetric operators with support in {lean}`U`. For the metric
+$`\langle (1 + \varepsilon H(x)) u, v \rangle`, the path
+$`s \mapsto H(\gamma(s))(\nabla f(\gamma(s)))` is minus the derivative at $`\varepsilon = 0` of the
+gradient $`(1 + \varepsilon H)^{-1} \nabla f` along {lean}`γ`, the direction in which varying the
+metric moves the gradient trajectory equation at {lean}`γ`; multiplying by $`\exp w` reads it in the
+coordinates which identify the spaces weighted by $`\exp w` with the unweighted ones. The unweighted
+variations have weight $`0`. -/
 def metricVariations (w : ℝ → ℝ) (U : Set E) :
     Submodule ℝ (Lp E 2 (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))) where
   carrier := {g | ∃ H : E → E →L[ℝ] E, ContDiff ℝ ∞ H ∧ HasCompactSupport H ∧ tsupport H ⊆ U ∧
@@ -191,12 +206,14 @@ theorem metricVariations_mono {w : ℝ → ℝ} {U V : Set E} (h : U ⊆ V) :
 /-! ### A metric variation pairing positively with a given path -/
 
 open InnerProductSpace in
-/-- Near a point `γ s₀` of a negative gradient trajectory which is not a critical point of `f`, a
-continuous path `u` with `u s₀ ≠ 0` pairs positively with the path of some metric variation
-localized in a given neighbourhood of `γ s₀`. The variation is `H = ψ B` for a bump function `ψ`
-at `γ s₀` and the symmetric operator `B x = ⟪∇f(γ s₀), x⟫ u(s₀) + ⟪u(s₀), x⟫ ∇f(γ s₀)`, which
-pairs `∇f(γ s)` positively with `u s` for `s` near `s₀`; the bump is so small that the trajectory
-only meets it at such times (`TauCeti.exists_contDiff_tsupport_subset_integral_comp_mul_pos`). -/
+/-- Near a point {lean}`γ s₀` of a negative gradient trajectory which is not a critical point of
+{lean}`f`, a continuous path {lean}`u` with {lean}`u s₀ ≠ 0` pairs positively with the path of some
+metric variation localized in a given neighbourhood of {lean}`γ s₀`. The variation is $`H = \psi B`
+for a bump function $`\psi` at {lean}`γ s₀` and the symmetric operator
+$`B x = \langle \nabla f(\gamma s_0), x \rangle u(s_0) + \langle u(s_0), x \rangle \nabla f(\gamma s_0)`,
+which pairs $`\nabla f(\gamma s)` positively with $`u(s)` for $`s` near {lean}`s₀`; the bump is so
+small that the trajectory only meets it at such times
+({name}`TauCeti.exists_contDiff_tsupport_subset_integral_comp_mul_pos`). -/
 private theorem exists_integral_inner_metricVariation_pos (hf : ContDiff ℝ 2 f)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {U : Set E} {s₀ : ℝ} (hU : U ∈ 𝓝 (γ s₀))
     (hcrit : ∇ f (γ s₀) ≠ 0) {u : ℝ → E} (huc : Continuous u) (hu0 : u s₀ ≠ 0) :
@@ -221,12 +238,14 @@ private theorem exists_integral_inner_metricVariation_pos (hf : ContDiff ℝ 2 f
 
 /-! ### The cokernel is detected by metric variations -/
 
-/-- **Paths orthogonal to the range and to the metric variations vanish.** Let `f` be `C²` and `γ`
-a negative gradient trajectory, and let `U` be a neighbourhood of a point `γ s₀` of the trajectory
-which is not a critical point of `f`. For continuous `c` and `w`, a path `v ∈ L²(ℝ, E)` orthogonal
-to the range of the operator `ξ ↦ ξ' + (Hess f(γ) - c) ξ` and to every metric variation of weight
-`w` localized in `U` vanishes. For `c = w'` this operator is the linearized operator `D_γ` read on
-the spaces weighted by `exp w`; for `c = w = 0` it is `D_γ` itself. -/
+/-- *Paths orthogonal to the range and to the metric variations vanish.* Let {lean}`f` be $`C^2` and
+{lean}`γ` a negative gradient trajectory, and let {lean}`U` be a neighbourhood of a point
+{lean}`γ s₀` of the trajectory which is not a critical point of {lean}`f`. For continuous {lean}`c`
+and {lean}`w`, a path $`v \in L^2(\mathbb{R}, E)` orthogonal to the range of the operator
+$`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` and to every metric variation of
+weight {lean}`w` localized in {lean}`U` vanishes. For $`c = w'` this operator is the linearized
+operator $`D_{\gamma}` read on the spaces weighted by $`\exp w`; for $`c = w = 0` it is
+$`D_{\gamma}` itself. -/
 theorem eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {c w : ℝ → ℝ}
     (hc : Continuous c) (hw : Continuous w)
@@ -264,12 +283,14 @@ theorem eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_ze
 
 /-! ### Surjectivity of the universal linearization -/
 
-/-- **Localized metric variations make a linearized operator with closed range of finite
-codimension onto.** Let `f` be `C²`, `γ` a negative gradient trajectory, and `U` a neighbourhood
-of a point `γ s₀` of the trajectory which is not a critical point of `f`. For continuous `c` and
-`w`, if the operator `ξ ↦ ξ' + (Hess f(γ) - c) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` has closed
-range of finite codimension, as a Fredholm operator does, then its range and the metric variations
-of weight `w` localized in `U` together span `L²(ℝ, E)`. -/
+/-- *Localized metric variations make a linearized operator with closed range of finite codimension
+onto.* Let {lean}`f` be $`C^2`, {lean}`γ` a negative gradient trajectory, and {lean}`U` a
+neighbourhood of a point {lean}`γ s₀` of the trajectory which is not a critical point of {lean}`f`.
+For continuous {lean}`c` and {lean}`w`, if the operator
+$`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` has closed range of finite codimension, as a Fredholm operator does, then its
+range and the metric variations of weight {lean}`w` localized in {lean}`U` together span
+$`L^2(\mathbb{R}, E)`. -/
 theorem range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {c w : ℝ → ℝ}
     (hc : Continuous c) (hw : Continuous w)
@@ -285,13 +306,15 @@ theorem range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG
     eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_forall_inner_eq_zero hf hγ hc hw hAL hU
       hcrit hv ((Submodule.mem_orthogonal _ _).1 hvar)
 
-/-- **Localized metric variations make the linearized operator onto.** Let `f` be a `C²` function
-on a finite-dimensional real inner product space and `γ` a negative gradient trajectory from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. If `U` is
-a neighbourhood of a point `γ s₀` of the trajectory which is not a critical point of `f`, the range
-of the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` and the
-unweighted metric variations localized in `U` together span `L²(ℝ, E)`. In other words, the
-universal linearization `(ξ, H) ↦ D_γ ξ - H(γ) ∇f(γ)` of the trajectory equation, in the
+/-- *Localized metric variations make the linearized operator onto.* Let {lean}`f` be a $`C^2`
+function on a finite-dimensional real inner product space and {lean}`γ` a negative gradient
+trajectory from a nondegenerate critical point {lean}`p` at $`-\infty` to a nondegenerate critical
+point {lean}`q` at $`+\infty`. If {lean}`U` is a neighbourhood of a point {lean}`γ s₀` of the
+trajectory which is not a critical point of {lean}`f`, the range of the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` and the unweighted metric variations localized in {lean}`U` together span
+$`L^2(\mathbb{R}, E)`. In other words, the universal linearization
+$`(\xi, H) \mapsto D_{\gamma} \xi - H(\gamma) \nabla f(\gamma)` of the trajectory equation, in the
 trajectory and the metric, is onto. -/
 theorem range_trajectoryOperator_sup_metricVariations_eq_top
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {p q : E}
@@ -307,10 +330,11 @@ theorem range_trajectoryOperator_sup_metricVariations_eq_top
     (c := fun _ ↦ 0) continuous_const continuous_const (hAL.trans (.of_forall fun s ↦ by simp))
     hU hcrit hD.isClosed_range hD.finite_coker
 
-/-- **Finitely many localized metric variations make the linearized operator onto.** Under the
-hypotheses of `TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`, finitely many
-metric variations localized in `U` already span `L²(ℝ, E)` together with the range of the
-linearized operator `ξ ↦ ξ' + Hess f(γ) ξ`: its cokernel is finite-dimensional. -/
+/-- *Finitely many localized metric variations make the linearized operator onto.* Under the
+hypotheses of {name}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`, finitely many
+metric variations localized in {lean}`U` already span $`L^2(\mathbb{R}, E)` together with the range
+of the linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi`: its cokernel is
+finite-dimensional. -/
 theorem exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_eq_top
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {p q : E}
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -330,16 +354,18 @@ theorem exists_finset_subset_metricVariations_range_trajectoryOperator_sup_span_
 
 /-! ### Weighted spaces and free endpoint variables -/
 
-/-- **Localized metric variations make the weighted linearized operator onto.** Let `f` be a `C²`
-function on a finite-dimensional real inner product space and `γ` a negative gradient trajectory
-from a critical point `p` at `-∞` to a critical point `q` at `+∞`, which may be degenerate, as for
-a trajectory between two critical manifolds of a Morse–Bott function. Let `c` be a continuous
-slope tending to `δ±` at `±∞`, where `δ⁻` is not an eigenvalue of `Hess f(p)` and `δ⁺` is not an
-eigenvalue of `Hess f(q)`. If `U` is a neighbourhood of a point `γ s₀` of the trajectory which is
-not a critical point of `f`, then for every continuous weight `w` the range of the operator
-`ξ ↦ ξ' + (Hess f(γ) - c) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` and the metric variations of weight
-`w` localized in `U` together span `L²(ℝ, E)`. For `c = w'` this is the surjectivity of the
-universal linearization on the spaces weighted by `exp w`. -/
+/-- *Localized metric variations make the weighted linearized operator onto.* Let {lean}`f` be a
+$`C^2` function on a finite-dimensional real inner product space and {lean}`γ` a negative gradient
+trajectory from a critical point {lean}`p` at $`-\infty` to a critical point {lean}`q` at
+$`+\infty`, which may be degenerate, as for a trajectory between two critical manifolds of a
+Morse–Bott function. Let {lean}`c` be a continuous slope tending to $`\delta\pm` at $`\pm\infty`,
+where $`\delta^-` is not an eigenvalue of $`\operatorname{Hess} f(p)` and $`\delta^+` is not an
+eigenvalue of $`\operatorname{Hess} f(q)`. If {lean}`U` is a neighbourhood of a point {lean}`γ s₀`
+of the trajectory which is not a critical point of {lean}`f`, then for every continuous weight
+{lean}`w` the range of the operator $`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` and the metric variations of weight
+{lean}`w` localized in {lean}`U` together span $`L^2(\mathbb{R}, E)`. For $`c = w'` this is the
+surjectivity of the universal linearization on the spaces weighted by $`\exp w`. -/
 theorem range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {p q : E}
     (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q))
@@ -361,16 +387,18 @@ theorem range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top
   exact range_trajectoryOperator_sup_metricVariations_eq_top_of_isClosed_of_coFG hf hγ hc hw hAL
     hU hcrit hD.isClosed_range hD.finite_coker
 
-/-- **Localized metric variations make the linearized operator with free endpoint variables
-onto.** Under the hypotheses of
-`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`, adjoin to the operator
-`ξ ↦ ξ' + (Hess f(γ) - c) ξ` free endpoint variables in finitely many subspaces `K i`, through
-cutoffs `χ i` and the weight `w` (`TauCeti.WeakDerivStep.endTailL`). The range of the extended
-operator and the metric variations of weight `w` localized in `U` together span `L²(ℝ, E)`. For a
-trajectory between critical manifolds `C` and `D` of a Morse–Bott function, with `c = w'`, the free
-variables `T C = ker Hess f(p)` at `-∞` and `T D = ker Hess f(q)` at `+∞`, this is the
-surjectivity of the universal linearization of the equation of the trajectories from `C` to `D`,
-whose ends move in the critical manifolds. -/
+/-- *Localized metric variations make the linearized operator with free endpoint variables onto.*
+Under the hypotheses of
+{name}`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top`, adjoin to the
+operator $`\xi \mapsto \xi' + (\operatorname{Hess} f(\gamma) - c) \xi` free endpoint variables in
+finitely many subspaces $`K(i)`, through cutoffs $`\chi i` and the weight {lean}`w`
+({name}`TauCeti.WeakDerivStep.endTailL`). The range of the extended operator and the metric
+variations of weight {lean}`w` localized in {lean}`U` together span $`L^2(\mathbb{R}, E)`. For a
+trajectory between critical manifolds $`C` and $`D` of a Morse–Bott function, with $`c = w'`, the
+free variables $`T C = \ker \operatorname{Hess} f(p)` at $`-\infty` and
+$`T D = \ker \operatorname{Hess} f(q)` at $`+\infty`, this is the surjectivity of the universal
+linearization of the equation of the trajectories from $`C` to $`D`, whose ends move in the critical
+manifolds. -/
 theorem range_coprod_endTailL_sup_metricVariations_eq_top
     (hf : ContDiff ℝ 2 f) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {p q : E}
     (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q))
@@ -395,15 +423,17 @@ theorem range_coprod_endTailL_sup_metricVariations_eq_top
 
 /-! ### Finite families of trajectories -/
 
-/-- **One metric variation for finitely many trajectories.** Let `γ j`, for `j` in a finite type,
-be paths, and `T j` linear maps into `L²(ℝ, E)` whose ranges span `L²(ℝ, E)` together with the
-metric variations along `γ j` of weight `w j` localized in `U j`. If the path `γ j` avoids every
-other window `U i`, then for every family `g` of paths in `L²(ℝ, E)` there are `x j` and one smooth
-compactly supported field `H` of symmetric operators supported in the union of the windows with
-`g j - T j (x j) = exp (w j) • H (γ j) (∇f (γ j))` for every `j`. Applied to the linearized
-operators along the pieces of a broken trajectory, it makes the universal linearization of the
-product of their trajectory equations onto, by one variation of the metric in disjoint windows;
-the matching conditions between consecutive pieces are not part of this statement. -/
+/-- *One metric variation for finitely many trajectories.* Let $`\gamma j`, for $`j` in a finite
+type, be paths, and $`T(j)` linear maps into $`L^2(\mathbb{R}, E)` whose ranges span
+$`L^2(\mathbb{R}, E)` together with the metric variations along $`\gamma j` of weight $`w(j)`
+localized in $`U(j)`. If the path $`\gamma j` avoids every other window $`U(i)`, then for every
+family {lean}`g` of paths in $`L^2(\mathbb{R}, E)` there are $`x(j)` and one smooth compactly
+supported field $`H` of symmetric operators supported in the union of the windows with
+$`g(j) - T(j)(x(j)) = \exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))` for every $`j`. Applied to
+the linearized operators along the pieces of a broken trajectory, it makes the universal
+linearization of the product of their trajectory equations onto, by one variation of the metric in
+disjoint windows; the matching conditions between consecutive pieces are not part of this statement.
+-/
 theorem exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top {ι : Type*}
     [Finite ι] {γ : ι → ℝ → E} {w : ι → ℝ → ℝ} {U : ι → Set E} {X : ι → Type*}
     [∀ j, AddCommGroup (X j)] [∀ j, Module ℝ (X j)]
@@ -433,19 +463,20 @@ theorem exists_forall_sub_ae_eq_of_forall_range_sup_metricVariations_eq_top {ι 
   filter_upwards [hHz j] with s hs
   rw [hs, hγj]
 
-/-- **One metric variation for a broken trajectory, in windows at regular levels.** Let `f` be
-differentiable and `γ j`, for `j` in a finite type, negative gradient trajectories from `p j` to
-`q j` whose ranges of values `[f (q j), f (p j)]` overlap at most at their ends, as for the
-consecutive pieces of a broken trajectory. Let `γ j (s₀ j)` be a regular point of each, and `T j`
-linear maps into `L²(ℝ, E)` whose ranges span `L²(ℝ, E)` together with the metric variations along
-`γ j` of weight `w j` localized in any neighbourhood of `γ j (s₀ j)`, as for the linearized
-operators of `TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`,
-`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top` and
-`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`. Then for all neighbourhoods `U j` of
-`γ j (s₀ j)` and every family `g` of paths in `L²(ℝ, E)` there are `x j` and one smooth compactly
-supported field `H` of symmetric operators supported in the union of the windows
-`U j ∩ f⁻¹ (f (q j), f (p j))`, which the other trajectories avoid, with
-`g j - T j (x j) = exp (w j) • H (γ j) (∇f (γ j))` for every `j`. -/
+/-- *One metric variation for a broken trajectory, in windows at regular levels.* Let {lean}`f` be
+differentiable and $`\gamma j`, for $`j` in a finite type, negative gradient trajectories from
+$`p(j)` to $`q(j)` whose ranges of values $`[f(q(j)), f(p(j))]` overlap at most at their ends, as
+for the consecutive pieces of a broken trajectory. Let $`\gamma(j)(s_0(j))` be a regular point of
+each, and $`T(j)` linear maps into $`L^2(\mathbb{R}, E)` whose ranges span $`L^2(\mathbb{R}, E)`
+together with the metric variations along $`\gamma j` of weight $`w(j)` localized in any
+neighbourhood of $`\gamma(j)(s_0(j))`, as for the linearized operators of
+{name}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`,
+{name}`TauCeti.range_trajectoryOperator_sub_smul_id_sup_metricVariations_eq_top` and
+{name}`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`. Then for all neighbourhoods
+$`U(j)` of $`\gamma(j)(s_0(j))` and every family {lean}`g` of paths in $`L^2(\mathbb{R}, E)` there
+are $`x(j)` and one smooth compactly supported field $`H` of symmetric operators supported in the
+union of the windows $`U(j) \cap f^{-1}(f(q(j)), f(p(j)))`, which the other trajectories avoid, with
+$`g(j) - T(j)(x(j)) = \exp(w(j)) \cdot H(\gamma(j))(\nabla f(\gamma(j)))` for every $`j`. -/
 theorem exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top {ι : Type*}
     [Finite ι] (hf : Differentiable ℝ f) {γ : ι → ℝ → E}
     (hγ : ∀ j, IsIntegralCurve (γ j) (fun _ x ↦ -∇ f x)) {p q : ι → E}

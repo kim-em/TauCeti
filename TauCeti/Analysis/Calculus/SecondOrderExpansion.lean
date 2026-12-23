@@ -14,48 +14,51 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 import TauCeti.Analysis.Calculus.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order Taylor expansions
 
-A map `f` between real normed spaces which is `C³` at `x` has the second-order Taylor expansion
+A map $`f` between real normed spaces which is $`C^3` at $`x` has the second-order Taylor expansion
 
-  `f x' = f x + Df(x) (x' - x) + ½ D²f(x) (x' - x) (x' - x) + O(‖x' - x‖ ^ 3)`.
+  $`f(x') = f(x) + Df(x)(x' - x) + \tfrac{1}{2} D^2f(x)(x' - x)(x' - x) + O(\|x' - x\|^3)`.
 
-More generally, the expansion holds whenever `f` is twice differentiable near `x` and its second
-derivative is Lipschitz at `x`, i.e. `D²f(x') - D²f(x) = O(‖x' - x‖)`. The remainder vanishes at
-`x`, and since the second derivative is symmetric its derivative is
-`Df(x') - Df(x) - D²f(x) (x' - x) = O(‖x' - x‖ ^ 2)`, so the estimate is two applications of the
+More generally, the expansion holds whenever $`f` is twice differentiable near $`x` and its second
+derivative is Lipschitz at $`x`, i.e. $`D^2f(x') - D^2f(x) = O(\|x' - x\|)`. The remainder vanishes
+at $`x`, and since the second derivative is symmetric its derivative is
+$`Df(x') - Df(x) - D^2f(x)(x' - x) = O(\|x' - x\|^2)`, so the estimate is two applications of the
 mean value inequality.
 
-If `f` is only differentiable near `x` and its derivative is differentiable at `x`, the same
-argument, with the derivative of the remainder now `o(‖x' - x‖)`, gives the expansion with
-remainder `o(‖x' - x‖ ^ 2)`; in particular, this holds for a map which is only `C²` at `x`.
+If $`f` is only differentiable near $`x` and its derivative is differentiable at $`x`, the same
+argument, with the derivative of the remainder now $`o(\|x' - x\|)`, gives the expansion with
+remainder $`o(\|x' - x\|^2)`; in particular, this holds for a map which is only $`C^2` at $`x`.
 
-Let `u` be a real function on a real inner product space `E`. A second-order Taylor expansion of
-`u` at `x` is an expansion
+Let $`u` be a real function on a real inner product space $`E`. A second-order Taylor expansion of
+$`u` at $`x` is an expansion
 
-  `u x' = u x + ⟪y, x' - x⟫ + ⟪A (x' - x), x' - x⟫ / 2 + o(‖x' - x‖ ^ 2)`
+  $`u(x') = u(x) + \langle y, x' - x\rangle + \langle A(x' - x), x' - x\rangle / 2 + o(\|x' - x\|^2)`
 
-with `y : E` and an operator `A : E →L[ℝ] E`. Only the quadratic form of `A` is determined by `u`,
-so `A` is unique once it is required to be symmetric: two symmetric second-order terms differ by a
-symmetric operator whose quadratic form is `o(‖x' - x‖ ^ 2)`, hence zero along every line through
-`x`, and a symmetric operator with vanishing quadratic form is zero. No differentiability of `u`
-beyond the expansion itself is assumed, so the statement applies to the Alexandrov Hessian of a
-convex function.
+with $`y : E` and an operator $`A`, a continuous $`\mathbb{R}`-linear map from $`E` to $`E`. Only
+the quadratic form of $`A` is determined by $`u`, so $`A` is unique once it is required to be
+symmetric: two symmetric second-order terms differ by a symmetric operator whose quadratic form is
+$`o(\|x' - x\|^2)`, hence zero along every line through $`x`, and a symmetric operator with
+vanishing quadratic form is zero. No differentiability of $`u` beyond the expansion itself is
+assumed, so the statement applies to the Alexandrov Hessian of a convex function.
 
 ## Main statements
 
-* `TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt` — the second-order Taylor expansion, with
-  Peano remainder, of a map that is differentiable near the point and whose derivative is
+* {forward}`TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt` — the second-order Taylor expansion,
+  with Peano remainder, of a map that is differentiable near the point and whose derivative is
   differentiable at the point.
-* `TauCeti.isBigO_sub_taylor_two_of_hasFDerivAt` — the second-order Taylor expansion, with cubic
-  remainder, of a twice differentiable map whose second derivative is Lipschitz at the point.
-* `ContDiffAt.isBigO_sub_taylor_two` — the second-order Taylor expansion of a `C³` map, with
-  cubic remainder.
-* `ContDiffAt.isLittleO_sub_taylor_two` — the second-order Taylor expansion of a `C²` map, with
-  Peano remainder `o(‖x' - x‖ ^ 2)`.
-* `TauCeti.eq_of_isSymmetric_of_isLittleO` — the symmetric second-order term of a Taylor
+* {forward}`TauCeti.isBigO_sub_taylor_two_of_hasFDerivAt` — the second-order Taylor expansion, with
+  cubic remainder, of a twice differentiable map whose second derivative is Lipschitz at the point.
+* {forward}`ContDiffAt.isBigO_sub_taylor_two` — the second-order Taylor expansion of a $`C^3` map,
+  with cubic remainder.
+* {forward}`ContDiffAt.isLittleO_sub_taylor_two` — the second-order Taylor expansion of a $`C^2`
+  map, with Peano remainder $`o(\|x' - x\|^2)`.
+* {forward}`TauCeti.eq_of_isSymmetric_of_isLittleO` — the symmetric second-order term of a Taylor
   expansion is unique.
 -/
 
@@ -71,9 +74,10 @@ section Existence
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For a symmetric bilinear `S`, the second-order Taylor remainder
-`x' ↦ f x' - f x - f' x (x' - x) - ½ S (x' - x) (x' - x)` has derivative
-`f' y - f' x - S (y - x)` at every point `y` where `f` has derivative `f' y`. -/
+/-- For a symmetric bilinear {lean}`S`, the second-order Taylor remainder
+$`x' \mapsto f(x') - f(x) - f'(x)(x' - x) - \tfrac{1}{2} S(x' - x)(x' - x)` has derivative
+{lean}`f' y - f' x - S (y - x)` at every point {lean}`y` where {lean}`f` has derivative
+{lean}`f' y`. -/
 private theorem hasFDerivAt_sub_taylor_two {f : E → F} {f' : E → E →L[ℝ] F}
     {S : E →L[ℝ] E →L[ℝ] F} {x y : E} (hS : ∀ v w, S v w = S w v)
     (hy : HasFDerivAt f (f' y) y) :
@@ -90,9 +94,9 @@ private theorem hasFDerivAt_sub_taylor_two {f : E → F} {f' : E → E →L[ℝ]
     ((f' x).hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const x))).sub hq).congr_fderiv
       (by ext v; simp)
 
-/-- **The second-order Taylor expansion with Peano remainder.** If `f` has derivative `f'` near
-`x` and `f'` has derivative `f''` at `x`, then
-`f x' = f x + f' x (x' - x) + ½ f'' (x' - x) (x' - x) + o(‖x' - x‖ ^ 2)`. -/
+/-- *The second-order Taylor expansion with Peano remainder.* If {lean}`f` has derivative {lean}`f'`
+near {lean}`x` and {lean}`f'` has derivative {lean}`f''` at {lean}`x`, then
+$`f(x') = f(x) + f'(x)(x' - x) + \tfrac{1}{2} f''(x' - x)(x' - x) + o(\|x' - x\|^2)`. -/
 theorem isLittleO_sub_taylor_two_of_hasFDerivAt {f : E → F} {f' : E → E →L[ℝ] F}
     {f'' : E →L[ℝ] E →L[ℝ] F} {x : E} (hf : ∀ᶠ y in 𝓝 x, HasFDerivAt f (f' y) y)
     (hf' : HasFDerivAt f' f'' x) :
@@ -131,10 +135,10 @@ theorem _root_.HasDerivAt.tendsto_div_sq_nhdsNE {f d : ℝ → ℝ} {a : ℝ}
   · simpa only [zero_pow (by decide : 2 ≠ 0)] using
       (hsq 0).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- **The second-order Taylor expansion with cubic remainder.** If `f` has derivative `f'` and
-`f'` has derivative `f''` near `x`, and `f''` is Lipschitz at `x` in the sense that
-`f'' y - f'' x = O(‖y - x‖)`, then
-`f x' = f x + f' x (x' - x) + ½ f'' x (x' - x) (x' - x) + O(‖x' - x‖ ^ 3)`. -/
+/-- *The second-order Taylor expansion with cubic remainder.* If {lean}`f` has derivative {lean}`f'`
+and {lean}`f'` has derivative {lean}`f''` near {lean}`x`, and {lean}`f''` is Lipschitz at {lean}`x`
+in the sense that $`f'' y - f'' x = O(\|y - x\|)`, then
+$`f(x') = f(x) + f'(x)(x' - x) + \tfrac{1}{2} f''(x)(x' - x)(x' - x) + O(\|x' - x\|^3)`. -/
 theorem isBigO_sub_taylor_two_of_hasFDerivAt {f : E → F} {f' : E → E →L[ℝ] F}
     {f'' : E → E →L[ℝ] E →L[ℝ] F} {x : E} (hf : ∀ᶠ y in 𝓝 x, HasFDerivAt f (f' y) y)
     (hf' : ∀ᶠ y in 𝓝 x, HasFDerivAt f' (f'' y) y)
@@ -166,8 +170,8 @@ theorem isBigO_sub_taylor_two_of_hasFDerivAt {f : E → F} {f' : E → E →L[�
     exact hh.congr' (hg'.mono fun y hy ↦ hy.fderiv.symm) EventuallyEq.rfl
   exact hg.congr' EventuallyEq.rfl (.of_forall fun y ↦ by norm_num)
 
-/-- **The second-order Taylor expansion of a `C³` map.** If `f` is `C³` at `x`, then
-`f x' = f x + Df(x) (x' - x) + ½ D²f(x) (x' - x) (x' - x) + O(‖x' - x‖ ^ 3)`. -/
+/-- *The second-order Taylor expansion of a $`C^3` map.* If {lean}`f` is $`C^3` at {lean}`x`, then
+$`f(x') = f(x) + Df(x)(x' - x) + \tfrac{1}{2} D^2f(x)(x' - x)(x' - x) + O(\|x' - x\|^3)`. -/
 theorem _root_.ContDiffAt.isBigO_sub_taylor_two {f : E → F} {x : E} (hf : ContDiffAt ℝ 3 f x) :
     (fun x' ↦ f x' - f x - fderiv ℝ f x (x' - x) -
         (2⁻¹ : ℝ) • fderiv ℝ (fderiv ℝ f) x (x' - x) (x' - x))
@@ -179,8 +183,9 @@ theorem _root_.ContDiffAt.isBigO_sub_taylor_two {f : E → F} {x : E} (hf : Cont
   exact (((hf.fderiv_right (m := 2) (by norm_num)).fderiv_right (m := 1)
     (by norm_num)).differentiableAt (by norm_num)).isBigO_sub
 
-/-- **The second-order Taylor expansion of a `C²` map with Peano remainder.** If `f` is `C²` at
-`x`, then `f x' = f x + Df(x) (x' - x) + ½ D²f(x) (x' - x) (x' - x) + o(‖x' - x‖ ^ 2)`. -/
+/-- *The second-order Taylor expansion of a $`C^2` map with Peano remainder.* If {lean}`f` is $`C^2`
+at {lean}`x`, then
+$`f(x') = f(x) + Df(x)(x' - x) + \tfrac{1}{2} D^2f(x)(x' - x)(x' - x) + o(\|x' - x\|^2)`. -/
 theorem _root_.ContDiffAt.isLittleO_sub_taylor_two {f : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f x) :
     (fun x' ↦ f x' - f x - fderiv ℝ f x (x' - x) -
@@ -194,10 +199,10 @@ end Existence
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The symmetric second-order term of a Taylor expansion is unique.** If the real function `u`
-has the second-order expansions
-`u x' = u x + ⟪y, x' - x⟫ + ⟪A (x' - x), x' - x⟫ / 2 + o(‖x' - x‖ ^ 2)` and the same with `B`, and
-`A` and `B` are symmetric, then `A = B`. -/
+/-- *The symmetric second-order term of a Taylor expansion is unique.* If the real function
+{lean}`u` has the second-order expansions
+$`u(x') = u(x) + \langle y, x' - x\rangle + \langle A(x' - x), x' - x\rangle / 2 + o(\|x' - x\|^2)`
+and the same with {lean}`B`, and {lean}`A` and {lean}`B` are symmetric, then $`A = B`. -/
 theorem eq_of_isSymmetric_of_isLittleO {u : E → ℝ} {x y : E} {A B : E →L[ℝ] E}
     (hA : A.IsSymmetric) (hB : B.IsSymmetric)
     (hTA : (fun x' => u x' - u x - ⟪y, x' - x⟫_ℝ - ⟪A (x' - x), x' - x⟫_ℝ / 2)

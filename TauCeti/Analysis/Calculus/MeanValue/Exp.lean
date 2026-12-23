@@ -11,33 +11,39 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential bounds from a bound on the derivative
 
-If the right derivative of `f` on `[a, b)` has norm at most `M e^{α(t - a)}`, then
-`‖f t - f a‖ ≤ gronwallBound 0 α M (t - a)` on `[a, b]`, which is `(M / α) (e^{α(t - a)} - 1)` for
-`α ≠ 0` and `M (t - a)` for `α = 0`; for `α > 0` and `M ≥ 0` this gives
-`‖f t‖ ≤ (‖f a‖ + M / α) e^{α(t - a)}`. Iterating this, an exponential bound of positive
-rate on the `n`th derivative of a `C^n` function on `[a, ∞)` gives exponential bounds of the
-same rate on all lower derivatives. This is the form in which a Laplace integral of an
-iterated derivative is shown to converge in the asymptotics of Laplace integrals by
-integration by parts (`TauCeti.Analysis.LaplaceTransform.IntegrationByParts`).
+If the right derivative of $`f` on $`[a, b)` has norm at most $`M e^{\alpha(t - a)}`, then
+$`\|f(t) - f(a)\| \le \operatorname{gronwallBound}(0, \alpha, M, t - a)` on $`[a, b]`, which is
+$`(M / \alpha) (e^{\alpha(t - a)} - 1)` for $`\alpha \ne 0` and $`M(t - a)` for $`\alpha = 0`; for
+$`\alpha > 0` and $`M \ge 0` this gives $`\|f t\| \le (\|f a\| + M / \alpha) e^{\alpha(t - a)}`.
+Iterating this, an exponential bound of positive rate on the $`n`th derivative of a $`C^n` function
+on $`[a, \infty)` gives exponential bounds of the same rate on all lower derivatives. This is the
+form in which a Laplace integral of an iterated derivative is shown to converge in the asymptotics
+of Laplace integrals by integration by parts
+({module -checked}`TauCeti.Analysis.LaplaceTransform.IntegrationByParts`).
 
 ## Main results
 
-* `TauCeti.norm_sub_le_gronwallBound_of_norm_deriv_right_le`: the bound for the increment of
-  `f` from the bound for `f'`.
-* `TauCeti.norm_le_mul_exp_of_hasDerivWithinAt`: the resulting bound for `f`, for `α > 0`.
-* `ContDiffOn.exists_norm_iteratedDerivWithin_le_mul_exp`: the bound for the lower derivatives
-  of a `C^n` function.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_norm_deriv_right_le`: the bound for the increment
+  of $`f` from the bound for $`f'`.
+* {forward}`TauCeti.norm_le_mul_exp_of_hasDerivWithinAt`: the resulting bound for $`f`, for
+  $`\alpha > 0`.
+* {forward}`ContDiffOn.exists_norm_iteratedDerivWithin_le_mul_exp`: the bound for the lower
+  derivatives of a $`C^n` function.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>):
-`Asymptotics.norm_le_mul_exp_of_hasDerivWithinAt` in
-`DLMFMathlib/Analysis/Asymptotics/ExponentialGrowth.lean` and the private
-`laplace_derivatives_exp_bound` in `DLMF/AsymptoticApproximations/Integrals/Parts.lean`. Here the
-increment bound is derived from Mathlib's fencing theorem
-`image_norm_le_of_norm_deriv_right_le_deriv_boundary`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`):
+the source's lemma bounding a norm by an exponential from a derivative bound in
+[DLMFMathlib/Analysis/Asymptotics/ExponentialGrowth.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/ExponentialGrowth.lean)
+and the private lemma bounding the derivatives in Laplace's method by an exponential, in
+[DLMF/AsymptoticApproximations/Integrals/Parts.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Integrals/Parts.lean).
+Here the increment bound is derived from Mathlib's fencing theorem
+{name}`image_norm_le_of_norm_deriv_right_le_deriv_boundary`.
 -/
 
 public section
@@ -49,10 +55,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- If `f` is continuous on `[a, b]`, has right derivative `f' x` at every `x ∈ [a, b)`, and
-`‖f' x‖ ≤ M e^{α(x - a)}` there, then `‖f x - f a‖ ≤ gronwallBound 0 α M (x - a)` for every
-`x ∈ [a, b]`. The bound is `(M / α) (e^{α(x - a)} - 1)` for `α ≠ 0` and `M (x - a)` for
-`α = 0`. -/
+/-- If {lean}`f` is continuous on $`[a, b]`, has right derivative {lean}`f' x` at every
+$`x \in [a, b)`, and $`\|f' x\| \le M e^{\alpha(x - a)}` there, then
+{lean}`‖f x - f a‖ ≤ gronwallBound 0 α M (x - a)` for every $`x \in [a, b]`. The bound is
+$`(M / \alpha) (e^{\alpha(x - a)} - 1)` for $`\alpha \ne 0` and $`M(x - a)` for $`\alpha = 0`. -/
 theorem norm_sub_le_gronwallBound_of_norm_deriv_right_le {f f' : ℝ → E} {a b α M : ℝ}
     (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x)
@@ -71,9 +77,9 @@ theorem norm_sub_le_gronwallBound_of_norm_deriv_right_le {f f' : ℝ → E} {a b
   exact image_norm_le_of_norm_deriv_right_le_deriv_boundary (hf.sub continuousOn_const)
     (fun x hx ↦ (hf' x hx).sub_const (f a)) (by simp [gronwallBound_x0]) hB hb
 
-/-- If `f` is continuous on `[a, t]`, has right derivative `f' u` at every `u ∈ [a, t)`, and
-`‖f' u‖ ≤ M e^{α(u - a)}` there with `α > 0` and `M ≥ 0`, then
-`‖f t‖ ≤ (‖f a‖ + M / α) e^{α(t - a)}`. -/
+/-- If {lean}`f` is continuous on $`[a, t]`, has right derivative $`f'(u)` at every $`u \in [a, t)`,
+and $`\|f' u\| \le M e^{\alpha(u - a)}` there with $`\alpha > 0` and $`M \ge 0`, then
+$`\|f t\| \le (\|f a\| + M / \alpha) e^{\alpha(t - a)}`. -/
 theorem norm_le_mul_exp_of_hasDerivWithinAt {f f' : ℝ → E} {a α M t : ℝ} (hα : 0 < α)
     (hM : 0 ≤ M) (ht : a ≤ t) (hf : ContinuousOn f (Icc a t))
     (hf' : ∀ u ∈ Ico a t, HasDerivWithinAt f (f' u) (Ici u) u)
@@ -88,9 +94,10 @@ theorem norm_le_mul_exp_of_hasDerivWithinAt {f f' : ℝ → E} {a α M t : ℝ} 
 
 end TauCeti
 
-/-- Let `f` be `C^n` on `[a, ∞)` and let its `n`th derivative within `[a, ∞)` have norm at most
-`M e^{α(t - a)}` there, with `α > 0`. Then for every `k ≤ n` the `k`th derivative has norm at
-most `C e^{α(t - a)}` on `[a, ∞)` for some constant `C`. -/
+/-- Let {lean}`f` be $`C^n` on $`[a, \infty)` and let its {lean}`n`th derivative within
+$`[a, \infty)` have norm at most $`M e^{\alpha(t - a)}` there, with $`\alpha > 0`. Then for every
+$`k \le n` the {lean}`k`th derivative has norm at most $`C e^{\alpha(t - a)}` on $`[a, \infty)` for
+some constant $`C`. -/
 theorem ContDiffOn.exists_norm_iteratedDerivWithin_le_mul_exp {f : ℝ → E} {a α M : ℝ} {n : ℕ}
     (hf : ContDiffOn ℝ n f (Ici a)) (hα : 0 < α)
     (hb : ∀ t ∈ Ici a, ‖iteratedDerivWithin n f (Ici a) t‖ ≤ M * Real.exp (α * (t - a)))

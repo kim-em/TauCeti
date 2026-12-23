@@ -10,24 +10,26 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of functions with a bounded second derivative
 
-Let `f` be a `C²` map on a real normed space whose second derivative is bounded by `C`. By the
-mean value inequality its derivative grows at most linearly,
-`‖f' x‖ ≤ ‖f' 0‖ + C ‖x‖`, and the function itself at most quadratically,
-`‖f x‖ ≤ ‖f 0‖ + ‖f' 0‖ ‖x‖ + C ‖x‖²`. Such bounds give the integrability of `f`, `f'` and their
-compositions with linear maps against measures with finite second moments, for instance Gaussian
-measures.
+Let $`f` be a $`C^2` map on a real normed space whose second derivative is bounded by $`C`. By the
+mean value inequality its derivative grows at most linearly, $`\|f' x\| \le \|f' 0\| + C \|x\|`, and
+the function itself at most quadratically, $`\|f(x)\| \le \|f(0)\| + \|f'(0)\| \|x\| + C \|x\|^2`.
+Such bounds give the integrability of $`f`, $`f'` and their compositions with linear maps against
+measures with finite second moments, for instance Gaussian measures.
 
 ## Main results
 
-* `ContDiff.norm_fderiv_le_of_norm_iteratedFDeriv_two_le`: linear growth of the derivative.
-* `ContDiff.norm_le_of_norm_iteratedFDeriv_two_le`: quadratic growth of the function.
-* `ContDiff.abs_add_sub_two_mul_le_of_norm_iteratedFDeriv_two_le`: for a real function, the
-  symmetric second difference `f (x + h) + f (x - h) - 2 f x` is at most `C ‖h‖²` in absolute
-  value, by the descent lemma `TauCeti.le_add_fderiv_add_of_lipschitz` at `±h`.
+* {forward}`ContDiff.norm_fderiv_le_of_norm_iteratedFDeriv_two_le`: linear growth of the derivative.
+* {forward}`ContDiff.norm_le_of_norm_iteratedFDeriv_two_le`: quadratic growth of the function.
+* {forward}`ContDiff.abs_add_sub_two_mul_le_of_norm_iteratedFDeriv_two_le`: for a real function, the
+  symmetric second difference $`f(x + h) + f(x - h) - 2 f(x)` is at most $`C \|h\|^2` in absolute
+  value, by the descent lemma {name}`TauCeti.le_add_fderiv_add_of_lipschitz` at $`\pm h`.
 -/
 
 public section
@@ -78,7 +80,7 @@ private theorem _root_.ContDiff.add_sub_two_mul_le_of_norm_iteratedFDeriv_two_le
   linarith
 
 /-- A bounded second derivative bounds the symmetric second difference of a real function:
-`|f (x + h) + f (x - h) - 2 f x| ≤ C ‖h‖²`. -/
+$`|f(x + h) + f(x - h) - 2 f(x)| \le C \|h\|^2`. -/
 theorem _root_.ContDiff.abs_add_sub_two_mul_le_of_norm_iteratedFDeriv_two_le {f : E → ℝ}
     (hf : ContDiff ℝ 2 f) (hf₂ : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) (x h : E) :
     |f (x + h) + f (x - h) - 2 * f x| ≤ C * ‖h‖ ^ 2 := by

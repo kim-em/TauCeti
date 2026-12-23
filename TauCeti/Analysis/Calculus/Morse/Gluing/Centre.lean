@@ -15,101 +15,105 @@ import TauCeti.Analysis.Normed.Group.Lipschitz
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.Topology.Homeomorph.CompactQuotient
 import TauCeti.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing into a disc through the centre of the split hyperbolic box
 
-The gluing theorems for the split hyperbolic flow `φ t (x, y) = (e^{-t} x, e^t y)`
-(`TauCeti.splitQuadraticFlow`) on the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` join a Lipschitz graph
-`y ↦ (g y, y)` in the entrance face `‖x‖ = ε` to a Lipschitz graph `x ↦ (x, k x)` in the exit face
-`‖y‖ = ε`. This file treats the case where the second disc passes through the centre `(0, 0)`
-instead: `x ↦ (x, k x)` with `k 0 = 0`, a disc transverse at the rest point to the unstable set
-`x = 0`.
+The gluing theorems for the split hyperbolic flow $`\varphi t (x, y) = (e^{-t} x, e^t y)`
+({name}`TauCeti.splitQuadraticFlow`) on the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon` join
+a Lipschitz graph $`y \mapsto (g y, y)` in the entrance face $`\|x\| = \varepsilon` to a Lipschitz
+graph $`x \mapsto (x, k x)` in the exit face $`\|y\| = \varepsilon`. This file treats the case where
+the second disc passes through the centre $`(0, 0)` instead: $`x \mapsto (x, k x)` with $`k(0) = 0`,
+a disc transverse at the rest point to the unstable set $`x = 0`.
 
-The orbit through the entrance point `(g y, y)` reaches the graph of `k` at time `T` exactly when
-`e^T y = k (e^{-T} g y)`, that is, when `y` is a fixed point of `y ↦ e^{-T} k (e^{-T} g y)`. For
-large `T` this map is a contraction of a closed ball, with Lipschitz constant
-`e^{-2T} Kk Kg`, so it has a fixed point
-(`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`). The orbit then stays in the box up to time
-`T`, and the point where it meets the graph of `k` tends to the centre as `T → ∞`. So, for every
-large `T`, some orbit from the entrance disc reaches the disc through the centre at time `T`, close
-to the centre.
+The orbit through the entrance point $`(g(y), y)` reaches the graph of $`k` at time $`T` exactly
+when $`e^T y = k(e^{-T} g(y))`, that is, when $`y` is a fixed point of
+$`y \mapsto e^{-T} k(e^{-T} g(y))`. For large $`T` this map is a contraction of a closed ball, with
+Lipschitz constant $`e^{-2T}\, Kk\, Kg`, so it has a fixed point
+({forward}`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`). The orbit then stays in the box up
+to time $`T`, and the point where it meets the graph of $`k` tends to the centre as $`T \to \infty`.
+So, for every large $`T`, some orbit from the entrance disc reaches the disc through the centre at
+time $`T`, close to the centre.
 
-The image of a disc through the centre which is strictly differentiable at `0`, with the
-derivative of its contracting component `x` invertible, is such a graph near the centre
-(`TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`), by the inverse function theorem.
-The same argument away from the centre shows that a disc through a point of the unstable set,
-transverse to it, contains a Lipschitz graph `x ↦ (x, k x)` near that point
-(`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`), and symmetrically for the
-stable set (`TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`).
+The image of a disc through the centre which is strictly differentiable at $`0`, with the derivative
+of its contracting component $`x` invertible, is such a graph near the centre
+({forward}`TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`), by the inverse function
+theorem. The same argument away from the centre shows that a disc through a point of the unstable
+set, transverse to it, contains a Lipschitz graph $`x \mapsto (x, k x)` near that point
+({forward}`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`), and symmetrically for
+the stable set ({forward}`TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`).
 
-**The compactified gluing arc.** Write `l = e^{-T}` for the gluing parameter. The orbit through
-`(g y, y)` meets the graph of `k` at time `T` exactly when `y` is a fixed point of the contraction
-`y ↦ l • k (l • g y)`, so for each small `l` there is exactly one such orbit, and its entrance point
-depends continuously on `l`. At `l = 0` the fixed point is `0`, which gives the broken orbit
-entering along the stable set at `(g 0, 0)` and resting at the centre. Recording a glued orbit by
-the pair of its entrance point and the point where it meets the graph of `k`
-(`TauCeti.splitCenterGluingPairs`), these pairs form a half-open arc, whose closure adds exactly
-the broken pair `((g 0, 0), 0)` and is homeomorphic to a closed interval, with the parameter
-`l = ‖x‖ / ε` read off the glued point `(x, k x)`
-(`TauCeti.eventually_exists_homeomorph_closure_splitCenterGluingPairs`). For discs given by
-strictly differentiable maps transverse to the stable set and to the unstable set, this arc
-consists of exactly the orbits from the first disc to the second near the broken orbit
-(`TauCeti.exists_homeomorph_closure_splitCenterGluingPairs_of_hasStrictFDerivAt`). Unlike the
-gluing arc between the entrance and exit faces
-(`TauCeti.exists_homeomorph_closure_splitGluingPairs`), the second disc passes through the rest
-point, so the broken orbit does not leave the box.
+*The compactified gluing arc.* Write $`l = e^{-T}` for the gluing parameter. The orbit through
+$`(g(y), y)` meets the graph of $`k` at time $`T` exactly when $`y` is a fixed point of the
+contraction $`y \mapsto l \cdot k(l \cdot g(y))`, so for each small $`l` there is exactly one such
+orbit, and its entrance point depends continuously on $`l`. At $`l = 0` the fixed point is $`0`,
+which gives the broken orbit entering along the stable set at $`(g(0), 0)` and resting at the
+centre. Recording a glued orbit by the pair of its entrance point and the point where it meets the
+graph of $`k` ({forward}`TauCeti.splitCenterGluingPairs`), these pairs form a half-open arc, whose
+closure adds exactly the broken pair $`((g(0), 0), 0)` and is homeomorphic to a closed interval,
+with the parameter $`l = \|x\| / \varepsilon` read off the glued point $`(x, k(x))`
+({forward}`TauCeti.eventually_exists_homeomorph_closure_splitCenterGluingPairs`). For discs given by
+strictly differentiable maps transverse to the stable set and to the unstable set, this arc consists
+of exactly the orbits from the first disc to the second near the broken orbit
+({forward}`TauCeti.exists_homeomorph_closure_splitCenterGluingPairs_of_hasStrictFDerivAt`). Unlike
+the gluing arc between the entrance and exit faces
+({name}`TauCeti.exists_homeomorph_closure_splitGluingPairs`), the second disc passes through the
+rest point, so the broken orbit does not leave the box.
 
-**The local compactified gluing space at the centre over balls of radius `r₀ ε`.** A variant
-bounds the entrance point and the glued point by the same radius `r₀ ε`. Record such an orbit by
-the pair
-`(z, φ_T z)` of its entrance point `z = (g y, y)` and its point on the graph of `k`
-(`TauCeti.splitCenterBallGluingPairs`). Its gluing parameter is `r = e^{-T}`, read off as
-`‖x‖ / ε` from the contracting coordinate of the second point, and the matching condition is that
-`y` is a fixed point of `y ↦ r • k (r • g y)`. For small `r` this is a contraction of a closed
-ball with constant `r² Kk Kg`, whose unique fixed point depends Lipschitz-continuously on `r`
-and is `0` at `r = 0`. So the pairs form a single arc, whose closure adds exactly the broken pair
-`((g 0, 0), 0)` of the entrance point on the stable set and the centre
-(`TauCeti.closure_splitCenterBallGluingPairs`), and that closure is homeomorphic to a closed
-interval (`TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`). This is the analogue at
-the centre of `TauCeti.exists_homeomorph_closure_splitGluingPairs`.
+*The local compactified gluing space at the centre over balls of radius $`r_0 \varepsilon`.* A
+variant bounds the entrance point and the glued point by the same radius $`r_0 \varepsilon`. Record
+such an orbit by the pair $`(z, \varphi_T z)` of its entrance point $`z = (g(y), y)` and its point
+on the graph of $`k` ({forward}`TauCeti.splitCenterBallGluingPairs`). Its gluing parameter is
+$`r = e^{-T}`, read off as $`\|x\| / \varepsilon` from the contracting coordinate of the second
+point, and the matching condition is that $`y` is a fixed point of
+$`y \mapsto r \cdot k(r \cdot g(y))`. For small $`r` this is a contraction of a closed ball with
+constant $`r^2\, Kk\, Kg`, whose unique fixed point depends Lipschitz-continuously on $`r` and is
+$`0` at $`r = 0`. So the pairs form a single arc, whose closure adds exactly the broken pair
+$`((g(0), 0), 0)` of the entrance point on the stable set and the centre
+({forward}`TauCeti.closure_splitCenterBallGluingPairs`), and that closure is homeomorphic to a
+closed interval ({forward}`TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`). This is
+the analogue at the centre of {name}`TauCeti.exists_homeomorph_closure_splitGluingPairs`.
 
-In Morse theory, the entrance disc is a piece of the unstable manifold of a critical point `p`
-which flows into the critical point `a` at the centre of the box, and the disc through the centre is
-a piece of a submanifold through `a` transverse to the unstable manifold of `a`, such as the stable
-manifold of a second pseudo-gradient. The glued orbits are then points of `W^u(p)` on that
-submanifold converging to `a`.
+In Morse theory, the entrance disc is a piece of the unstable manifold of a critical point $`p`
+which flows into the critical point $`a` at the centre of the box, and the disc through the centre
+is a piece of a submanifold through $`a` transverse to the unstable manifold of $`a`, such as the
+stable manifold of a second pseudo-gradient. The glued orbits are then points of $`W^u(p)` on that
+submanifold converging to $`a`.
 
 ## Main results
 
-* `TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`: near the centre, the image of a disc
-  through the centre transverse to the unstable set is a Lipschitz graph `x ↦ (x, k x)` with
-  `k 0 = 0`.
-* `TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`,
-  `TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`: discs transverse to the unstable
-  or the stable set contain Lipschitz graphs near a point of that set.
-* `TauCeti.mapsTo_and_dist_smul_comp_smul_le`, `TauCeti.existsUnique_smul_comp_smul_eq_self`: for
-  a small rate `l`, the gluing map `y ↦ l • k (l • g y)` of two Lipschitz graphs contracts a closed
-  ball, so it has exactly one fixed point there.
-* `TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`: for all large `T`, the orbit through some
-  point of the entrance graph stays in the box up to time `T` and meets the graph of `k` at time
-  `T`, in a prescribed neighbourhood of the centre.
-* `TauCeti.splitCenterGluingPairs`: the entrance points and glued points of the orbits from the
-  entrance graph to the graph through the centre.
-* `TauCeti.eventually_exists_homeomorph_closure_splitCenterGluingPairs`: their closure is a closed
-  interval, adding only the broken pair.
-* `TauCeti.exists_homeomorph_closure_splitCenterGluingPairs_of_hasStrictFDerivAt`: the same for
-  transverse discs, together with the identification of the glued orbits as all orbits from the
+* {forward}`TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`: near the centre, the image
+  of a disc through the centre transverse to the unstable set is a Lipschitz graph
+  $`x \mapsto (x, k x)` with $`k(0) = 0`.
+* {forward}`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`,
+  {forward}`TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`: discs transverse to the
+  unstable or the stable set contain Lipschitz graphs near a point of that set.
+* {forward}`TauCeti.mapsTo_and_dist_smul_comp_smul_le`,
+  {forward}`TauCeti.existsUnique_smul_comp_smul_eq_self`: for a small rate $`l`, the gluing map
+  $`y \mapsto l \cdot k(l \cdot g(y))` of two Lipschitz graphs contracts a closed ball, so it has
+  exactly one fixed point there.
+* {forward}`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`: for all large $`T`, the orbit
+  through some point of the entrance graph stays in the box up to time $`T` and meets the graph of
+  $`k` at time $`T`, in a prescribed neighbourhood of the centre.
+* {forward}`TauCeti.splitCenterGluingPairs`: the entrance points and glued points of the orbits from
+  the entrance graph to the graph through the centre.
+* {forward}`TauCeti.eventually_exists_homeomorph_closure_splitCenterGluingPairs`: their closure is a
+  closed interval, adding only the broken pair.
+* {forward}`TauCeti.exists_homeomorph_closure_splitCenterGluingPairs_of_hasStrictFDerivAt`: the same
+  for transverse discs, together with the identification of the glued orbits as all orbits from the
   first disc to the second near the broken orbit.
-* `TauCeti.splitCenterBallGluingPairs`: entrance points paired with the points where their orbits
-  meet the graph through the centre, both bounded by the radius `r₀ ε`.
-* `TauCeti.closure_splitCenterBallGluingPairs`: their closure adds exactly the broken pair.
-* `TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`: that closure is a closed interval,
-  with the gluing parameter as inverse coordinate.
+* {forward}`TauCeti.splitCenterBallGluingPairs`: entrance points paired with the points where their
+  orbits meet the graph through the centre, both bounded by the radius $`r_0 \varepsilon`.
+* {forward}`TauCeti.closure_splitCenterBallGluingPairs`: their closure adds exactly the broken pair.
+* {forward}`TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`: that closure is a closed
+  interval, with the gluing parameter as inverse coordinate.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing with a pseudo-gradient linear near the critical points).
 -/
 
@@ -123,12 +127,12 @@ namespace TauCeti
 variable {G Eₛ Eᵤ : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ] [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
 
-/-- **A disc through the centre transverse to the unstable set contains a graph.** Let `χ` be a
-disc through the centre `(0, 0)` of the split model, strictly differentiable at `0` with the
-derivative of its contracting component `x` invertible. There is a Lipschitz graph `x ↦ (x, k x)`
-over a closed ball of the contracting factor, with `k 0 = 0`, every point of which is `χ z` for
-some `z` in a prescribed neighbourhood `V` of `0`; conversely, for `z` near `0`, the point `χ z`
-lies on this graph. -/
+/-- *A disc through the centre transverse to the unstable set contains a graph.* Let {lean}`χ` be a
+disc through the centre $`(0, 0)` of the split model, strictly differentiable at $`0` with the
+derivative of its contracting component $`x` invertible. There is a Lipschitz graph
+$`x \mapsto (x, k x)` over a closed ball of the contracting factor, with $`k(0) = 0`, every point of
+which is $`\chi z` for some $`z` in a prescribed neighbourhood {lean}`V` of $`0`; conversely, for
+$`z` near $`0`, the point $`\chi z` lies on this graph. -/
 theorem exists_lipschitzOnWith_graph_of_hasStrictFDerivAt [CompleteSpace G]
     {χ : G → WithLp 2 (Eₛ × Eᵤ)} {χ' : G →L[ℝ] WithLp 2 (Eₛ × Eᵤ)}
     (hχ : HasStrictFDerivAt χ χ' 0) (hχ' : (WithLp.fstL 2 ℝ Eₛ Eᵤ ∘L χ').IsInvertible)
@@ -166,13 +170,13 @@ theorem exists_lipschitzOnWith_graph_of_hasStrictFDerivAt [CompleteSpace G]
     filter_upwards [ha.continuousAt.preimage_mem_nhds hη', hleft] with z hzη hz
     exact ⟨hzη, (congrArg (fun w ↦ (χ w).snd) hz).symm⟩
 
-/-- **A disc transverse to the unstable plane contains a graph over the contracting factor.** Let
-`χ` be a disc in the split model through a point `(0, y₀)` of the unstable plane, strictly
-differentiable at `0` with the derivative of its contracting component invertible. Near `(0, y₀)`
-the disc contains a Lipschitz graph `u ↦ (u, k u)` over a closed ball of the contracting factor,
-with `k 0 = y₀`, each point of which is `χ z` for some `z` in a prescribed neighbourhood `V` of
-`0`. For `y₀ = 0` this is the existence half of
-`TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`. -/
+/-- *A disc transverse to the unstable plane contains a graph over the contracting factor.* Let
+{lean}`χ` be a disc in the split model through a point $`(0, y_0)` of the unstable plane, strictly
+differentiable at $`0` with the derivative of its contracting component invertible. Near $`(0, y_0)`
+the disc contains a Lipschitz graph $`u \mapsto (u, k u)` over a closed ball of the contracting
+factor, with $`k 0 = y_0`, each point of which is $`\chi z` for some $`z` in a prescribed
+neighbourhood {lean}`V` of $`0`. For $`y_0 = 0` this is the existence half of
+{name}`TauCeti.exists_lipschitzOnWith_graph_of_hasStrictFDerivAt`. -/
 theorem exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt [CompleteSpace G]
     {χ : G → WithLp 2 (Eₛ × Eᵤ)}
     {χ' : G →L[ℝ] WithLp 2 (Eₛ × Eᵤ)} (hχ : HasStrictFDerivAt χ χ' 0)
@@ -196,12 +200,13 @@ theorem exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt [CompleteSpace G]
       simpa [c] using congrArg (fun w ↦ (WithLp.ofLp w).2) hzu
     exact (add_sub_cancel _ _).symm.trans (congrArg _ h)
 
-/-- **A disc transverse to the stable plane contains a graph over the expanding factor.** Let `ψ`
-be a disc in the split model through a point `(x₀, 0)` of the stable plane, strictly
-differentiable at `0` with the derivative of its expanding component invertible. Near `(x₀, 0)`
-the disc contains a Lipschitz graph `v ↦ (g v, v)` over a closed ball of the expanding factor,
-with `g 0 = x₀`, each point of which is `ψ z` for some `z` in a prescribed neighbourhood `V` of
-`0`. This is `TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt` with the two factors
+/-- *A disc transverse to the stable plane contains a graph over the expanding factor.* Let
+{lean}`ψ` be a disc in the split model through a point $`(x_0, 0)` of the stable plane, strictly
+differentiable at $`0` with the derivative of its expanding component invertible. Near $`(x_0, 0)`
+the disc contains a Lipschitz graph $`v \mapsto (g v, v)` over a closed ball of the expanding
+factor, with $`g 0 = x_0`, each point of which is $`\psi z` for some $`z` in a prescribed
+neighbourhood {lean}`V` of $`0`. This is
+{name}`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt` with the two factors
 exchanged. -/
 theorem exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt [CompleteSpace G]
     {ψ : G → WithLp 2 (Eₛ × Eᵤ)}
@@ -224,9 +229,10 @@ theorem exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt [CompleteSpace G]
   · simpa [e] using congrArg (fun w ↦ (WithLp.ofLp w).1) hzv
 
 omit [NormedSpace ℝ Eᵤ] in
-/-- Along the entrance graph `y ↦ (g y, y)` in the face `‖x‖ = ε`, scaled by a rate `l ≥ 0` with
-`l ε ≤ η`, the contracting component stays over the ball of radius `η` on which the graph `k`
-through the centre is defined, and `k` there has norm at most `Kk l ε`. -/
+/-- Along the entrance graph $`y \mapsto (g y, y)` in the face $`\|x\| = \varepsilon`, scaled by a
+rate $`l \ge 0` with $`l \varepsilon \le \eta`, the contracting component stays over the ball of
+radius {lean}`η` on which the graph {lean}`k` through the centre is defined, and {lean}`k` there has
+norm at most {lean}`Kk * l * ε`. -/
 private theorem smul_mem_closedBall_and_norm_le {ε δ η l : ℝ} {Kk : ℝ≥0} {g : Eᵤ → Eₛ}
     {k : Eₛ → Eᵤ} (hgε : ∀ y ∈ closedBall 0 δ, ‖g y‖ = ε)
     (hk : LipschitzOnWith Kk k (closedBall 0 η)) (hk₀ : k 0 = 0) (hl : 0 ≤ l) (h : l * ε ≤ η)
@@ -237,12 +243,13 @@ private theorem smul_mem_closedBall_and_norm_le {ε δ η l : ℝ} {Kk : ℝ≥0
   refine ⟨hmem, ?_⟩
   simpa [hk₀, hn] using hk.norm_sub_le hmem (mem_closedBall_self (dist_nonneg.trans hmem))
 
-/-- **The gluing map on a ball.** Let `g` be `Kg`-Lipschitz on the closed ball of radius `δ` of the
-expanding factor, with `‖g y‖ ≤ A` there, and `k` be `Kk`-Lipschitz on the closed ball of radius
-`η` of the contracting factor. For a rate `l ≥ 0` with `l A ≤ η` and `l (‖k 0‖ + Kk l A) ≤ δ`, the
-point `l • g y` lies over the ball of radius `η` whenever `‖y‖ ≤ δ`, and the gluing map
-`y ↦ l • k (l • g y)` sends the closed ball of radius `δ` into itself and is Lipschitz there with
-constant `l Kk l Kg`. -/
+/-- *The gluing map on a ball.* Let {lean}`g` be {lean}`Kg`-Lipschitz on the closed ball of radius
+{lean}`δ` of the expanding factor, with $`\|g y\| \le A` there, and {lean}`k` be
+{lean}`Kk`-Lipschitz on the closed ball of radius {lean}`η` of the contracting factor. For a rate
+$`l \ge 0` with $`l A \le \eta` and {lean}`l * (‖k 0‖ + Kk * l * A) ≤ δ`, the point $`l \cdot g y`
+lies over the ball of radius {lean}`η` whenever $`\|y\| \le \delta`, and the gluing map
+$`y \mapsto l \cdot k(l \cdot g(y))` sends the closed ball of radius {lean}`δ` into itself and is
+Lipschitz there with constant {lean}`l * Kk * l * Kg`. -/
 theorem mapsTo_and_dist_smul_comp_smul_le {δ η l A : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ}
     {k : Eₛ → Eᵤ} (hg : LipschitzOnWith Kg g (closedBall 0 δ))
     (hgA : ∀ y ∈ closedBall 0 δ, ‖g y‖ ≤ A) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -273,10 +280,11 @@ theorem mapsTo_and_dist_smul_comp_smul_le {δ η l A : ℝ} {Kg Kk : ℝ≥0} {g
         exact hg.dist_le_mul _ hy _ hy'
     _ = l * (Kk * (l * Kg)) * dist y y' := by ring
 
-/-- **The fixed point of the gluing map.** Under the conditions of
-`TauCeti.mapsTo_and_dist_smul_comp_smul_le`, if moreover `l Kk l Kg < 1`, the gluing map
-`y ↦ l • k (l • g y)` has exactly one fixed point in the closed ball of radius `δ`, by Banach's
-fixed point theorem (`TauCeti.exists_lipschitzOnWith_forall_fixedPt`). -/
+/-- *The fixed point of the gluing map.* Under the conditions of
+{name}`TauCeti.mapsTo_and_dist_smul_comp_smul_le`, if moreover {lean}`l * Kk * l * Kg < 1`, the
+gluing map $`y \mapsto l \cdot k(l \cdot g(y))` has exactly one fixed point in the closed ball of
+radius {lean}`δ`, by Banach's fixed point theorem
+({name}`TauCeti.exists_lipschitzOnWith_forall_fixedPt`). -/
 theorem existsUnique_smul_comp_smul_eq_self [CompleteSpace Eᵤ] {δ η l A : ℝ} {Kg Kk : ℝ≥0}
     {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ} (hδ : 0 ≤ δ) (hg : LipschitzOnWith Kg g (closedBall 0 δ))
     (hgA : ∀ y ∈ closedBall 0 δ, ‖g y‖ ≤ A) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -295,9 +303,10 @@ theorem existsUnique_smul_comp_smul_eq_self [CompleteSpace Eᵤ] {δ η l A : �
   exact ⟨w l, ⟨hwδ, hwfix⟩, fun y ⟨hy, hfix⟩ ↦ hwuniq y hy hfix⟩
 
 omit [NormedSpace ℝ Eₛ] [NormedSpace ℝ Eᵤ] in
-/-- For `l ∈ [0, l₀]` with `l₀ ≤ 1`, `l₀ ε ≤ η` and `l₀ Kk ε ≤ δ`, a graph `k` through the centre
-meets the conditions of `TauCeti.mapsTo_and_dist_smul_comp_smul_le` at the rate `l` with `A = ε`,
-and the Lipschitz constant `l Kk l Kg` there is at most `l₀ Kk Kg`. -/
+/-- For $`l \in [0, l_0]` with $`l_0 \le 1`, $`l_0 \varepsilon \le \eta` and
+{lean}`l₀ * Kk * ε ≤ δ`, a graph {lean}`k` through the centre meets the conditions of
+{name}`TauCeti.mapsTo_and_dist_smul_comp_smul_le` at the rate {lean}`l` with $`A = \varepsilon`, and
+the Lipschitz constant {lean}`l * Kk * l * Kg` there is at most {lean}`l₀ * Kk * Kg`. -/
 private theorem smul_comp_smul_conditions {ε δ η l₀ l : ℝ} {Kg Kk : ℝ≥0} {k : Eₛ → Eᵤ}
     (hε : 0 ≤ ε) (hk₀ : k 0 = 0) (hl : l ∈ Icc 0 l₀) (hl₀₁ : l₀ ≤ 1) (h₁ : l₀ * ε ≤ η)
     (h₂ : l₀ * (Kk * ε) ≤ δ) :
@@ -311,9 +320,10 @@ private theorem smul_comp_smul_conditions {ε δ η l₀ l : ℝ} {Kg Kk : ℝ�
   · calc l * (Kk * (l * Kg)) = (l * l) * (Kk * Kg) := by ring
       _ ≤ l₀ * (Kk * Kg) := by gcongr; nlinarith
 
-/-- **The contraction of gluing at the centre.** For `l ∈ [0, l₀]` with `l₀ ≤ 1`, `l₀ ε ≤ η`,
-`l₀ Kk ε ≤ δ` and `l₀ Kk Kg < 1`, the map `y ↦ l • k (l • g y)` restricts to a contraction of the
-closed ball of radius `δ`, with constant `l₀ Kk Kg`. -/
+/-- *The contraction of gluing at the centre.* For $`l \in [0, l_0]` with $`l_0 \le 1`,
+$`l_0 \varepsilon \le \eta`, {lean}`l₀ * Kk * ε ≤ δ` and {lean}`l₀ * Kk * Kg < 1`, the map
+$`y \mapsto l \cdot k(l \cdot g(y))` restricts to a contraction of the closed ball of radius
+{lean}`δ`, with constant {lean}`l₀ * Kk * Kg`. -/
 private theorem contractingWith_smul_comp_smul {ε δ η l₀ l : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ}
     {k : Eₛ → Eᵤ} (hε : 0 ≤ ε) (hg : LipschitzOnWith Kg g (closedBall 0 δ))
     (hgε : ∀ y ∈ closedBall 0 δ, ‖g y‖ = ε) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -331,10 +341,10 @@ private theorem contractingWith_smul_comp_smul {ε δ η l₀ l : ℝ} {Kg Kk : 
     Real.coe_toNNReal _ hc]
   exact (hdist _ y.property _ y'.property).trans (mul_le_mul_of_nonneg_right hlK dist_nonneg)
 
-/-- **The fixed points of gluing at the centre.** Under the conditions of
-`contractingWith_smul_comp_smul`, for each `l ∈ [0, l₀]` the map `y ↦ l • k (l • g y)` has
-exactly one fixed point `w l` in the closed ball of radius `δ`. It vanishes at `l = 0`, and
-depends continuously on `l`. -/
+/-- *The fixed points of gluing at the centre.* Under the conditions of
+{name}`contractingWith_smul_comp_smul`, for each $`l \in [0, l_0]` the map
+$`y \mapsto l \cdot k(l \cdot g(y))` has exactly one fixed point $`w(l)` in the closed ball of
+radius {lean}`δ`. It vanishes at $`l = 0`, and depends continuously on $`l`. -/
 private theorem exists_continuousOn_smul_comp_smul_eq_self [CompleteSpace Eᵤ] {ε δ η l₀ : ℝ}
     {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ} (hδ : 0 < δ)
     (hg : LipschitzOnWith Kg g (closedBall 0 δ))
@@ -385,12 +395,14 @@ private theorem exists_continuousOn_smul_comp_smul_eq_self [CompleteSpace Eᵤ] 
   filter_upwards [self_mem_nhdsWithin] with l hl
   exact hdist l hl (w l) (hwb l hl) (w l') (hwb l' hl') (hwfix l hl)
 
-/-- **Gluing at the centre of the split hyperbolic box.** Let `y ↦ (g y, y)` be a `Kg`-Lipschitz
-graph in the entrance face `‖x‖ = ε` over the closed ball of radius `δ > 0` of the expanding
-factor, and `x ↦ (x, k x)` a `Kk`-Lipschitz graph through the centre over the closed ball of
-radius `η > 0` of the contracting factor, with `k 0 = 0`. For every neighbourhood `W` of the centre
-and all large `T`, there is an entrance point `(g y, y)` whose orbit stays in the box
-`‖x‖ ≤ ε, ‖y‖ ≤ ε` for times in `[0, T]` and, at time `T`, lies in `W` on the graph of `k`. -/
+/-- *Gluing at the centre of the split hyperbolic box.* Let $`y \mapsto (g y, y)` be a
+{lean}`Kg`-Lipschitz graph in the entrance face $`\|x\| = \varepsilon` over the closed ball of
+radius $`\delta > 0` of the expanding factor, and $`x \mapsto (x, k x)` a {lean}`Kk`-Lipschitz graph
+through the centre over the closed ball of radius $`\eta > 0` of the contracting factor, with
+{lean}`k 0 = 0`. For every neighbourhood {lean}`W` of the centre and all large $`T`, there is an
+entrance point $`(g(y), y)` whose orbit stays in the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon` for times in $`[0, T]` and, at time $`T`, lies in
+{lean}`W` on the graph of {lean}`k`. -/
 theorem eventually_exists_splitQuadraticFlow_snd_eq [CompleteSpace Eᵤ] {ε δ η : ℝ}
     {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ} (hδ : 0 < δ) (hη : 0 < η)
     (hg : LipschitzOnWith Kg g (closedBall 0 δ)) (hgε : ∀ y ∈ closedBall 0 δ, ‖g y‖ = ε)
@@ -461,11 +473,12 @@ section Arc
 
 variable {ε δ η l₀ : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
 
-/-- The **gluing pairs at the centre** of the split hyperbolic box: the pairs `(w, z)` of a point
-`w = (g y, y)` of the entrance graph of `g`, with `‖y‖ ≤ δ`, and the point `z` of its orbit, at a
-time `T` with `e^{-T} ≤ l₀`, which lies on the graph `x ↦ (x, k x)`. When `k 0 = 0` this graph
-passes through the centre `(0, 0)`, the rate `e^{-T}` is the gluing parameter, and the broken orbit,
-entering along the stable set at `(g 0, 0)` and resting at the centre, is the limit `e^{-T} → 0`. -/
+/-- The *gluing pairs at the centre* of the split hyperbolic box: the pairs $`(w, z)` of a point
+$`w = (g(y), y)` of the entrance graph of {lean}`g`, with $`\|y\| \le \delta`, and the point $`z` of
+its orbit, at a time $`T` with $`e^{-T} \le l_0`, which lies on the graph $`x \mapsto (x, k x)`.
+When {lean}`k 0 = 0` this graph passes through the centre $`(0, 0)`, the rate $`e^{-T}` is the
+gluing parameter, and the broken orbit, entering along the stable set at {lean}`(g 0, 0)` and
+resting at the centre, is the limit $`e^{-T} \to 0`. -/
 def splitCenterGluingPairs (δ l₀ : ℝ) (g : Eᵤ → Eₛ) (k : Eₛ → Eᵤ) :
     Set (WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (Eₛ × Eᵤ)) :=
   {p | ‖p.1.snd‖ ≤ δ ∧ p.1.fst = g p.1.snd ∧
@@ -478,9 +491,10 @@ theorem mem_splitCenterGluingPairs {p : WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (E�
       (∃ T, Real.exp (-T) ≤ l₀ ∧ splitQuadraticFlow T p.1 = p.2) ∧ p.2.snd = k p.2.fst :=
   Iff.rfl
 
-/-- The gluing parametrization at the centre, extended continuously to the parameter `0`. Its
-values at positive parameters are the gluing pairs, its value at `0` is the broken pair
-`((g 0, 0), 0)`, and its parameter is recovered as `‖x‖ / ε` from the glued point `(x, k x)`. -/
+/-- The gluing parametrization at the centre, extended continuously to the parameter $`0`. Its
+values at positive parameters are the gluing pairs, its value at $`0` is the broken pair
+{lean}`((g 0, 0), 0)`, and its parameter is recovered as $`\|x\| / \varepsilon` from the glued point
+$`(x, k(x))`. -/
 private theorem exists_splitCenterGluingPairs_parametrization [CompleteSpace Eᵤ] (hδ : 0 < δ)
     (hε : 0 < ε) (hg : LipschitzOnWith Kg g (closedBall 0 δ))
     (hgε : ∀ y ∈ closedBall 0 δ, ‖g y‖ = ε) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -535,7 +549,8 @@ private theorem exists_splitCenterGluingPairs_parametrization [CompleteSpace E�
     rw [norm_smul, Real.norm_of_nonneg hl.1, hgε _ (hw l hl).1, mul_div_cancel_right₀ _ hε.ne']
 
 /-- Along the orbit of a gluing pair at the centre, from the entrance point to the glued point, the
-flow stays in the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` when `l₀ ≤ 1`, `l₀ ε ≤ η` and `l₀ Kk ≤ 1`. -/
+flow stays in the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon` when $`l_0 \le 1`,
+$`l_0 \varepsilon \le \eta` and {lean}`l₀ * Kk ≤ 1`. -/
 private theorem forall_mem_Icc_norm_splitQuadraticFlow_le (hη : 0 < η) (hε : 0 < ε)
     (hgε : ∀ y ∈ closedBall 0 δ, ‖g y‖ = ε) (hk : LipschitzOnWith Kk k (closedBall 0 η))
     (hk₀ : k 0 = 0) (hl₀₁ : l₀ ≤ 1) (h₁ : l₀ * ε ≤ η) (h₄ : l₀ * Kk ≤ 1)
@@ -570,22 +585,25 @@ private theorem forall_mem_Icc_norm_splitQuadraticFlow_le (hη : 0 < η) (hε : 
             Kk.coe_nonneg)
       _ ≤ ε := by nlinarith
 
-/-- For every `C` and `c > 0`, the product `l * C` is eventually smaller than `c` as `l → 0⁺`. -/
+/-- For every {lean}`C` and $`c > 0`, the product $`l \cdot C` is eventually smaller than {lean}`c`
+as $`l \to 0^+`. -/
 private theorem eventually_mul_lt (C : ℝ) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ l in 𝓝[>] (0 : ℝ), l * C < c :=
   (tendsto_mul_const_nhdsGT_zero C).eventually_lt_const hc
 
-/-- **The compactified gluing arc at the centre of the split box.** Let `y ↦ (g y, y)` be a
-Lipschitz graph in the entrance face `‖x‖ = ε` over the closed ball of radius `δ` of the expanding
-factor, and `x ↦ (x, k x)` a Lipschitz graph through the centre over the closed ball of radius `η`
-of the contracting factor, with `k 0 = 0`. For every small gluing parameter `l₀ > 0`:
+/-- *The compactified gluing arc at the centre of the split box.* Let $`y \mapsto (g y, y)` be a
+Lipschitz graph in the entrance face $`\|x\| = \varepsilon` over the closed ball of radius {lean}`δ`
+of the expanding factor, and $`x \mapsto (x, k x)` a Lipschitz graph through the centre over the
+closed ball of radius {lean}`η` of the contracting factor, with {lean}`k 0 = 0`. For every small
+gluing parameter $`l_0 > 0`:
 
-* the closure of the gluing pairs `splitCenterGluingPairs δ l₀ g k` is homeomorphic to the closed
-  interval `[0, l₀]`, with the inverse coordinate `‖x‖ / ε` read off the glued point `(x, k x)`,
-  and the broken pair `((g 0, 0), 0)` at the parameter `0`;
+* the closure of the gluing pairs {name}`TauCeti.splitCenterGluingPairs` applied to δ, l₀, g and k
+  is homeomorphic to the closed interval $`[0, l_0]`, with the inverse coordinate
+  $`\|x\| / \varepsilon` read off the glued point $`(x, k(x))`, and the broken pair
+  {lean}`((g 0, 0), 0)` at the parameter $`0`;
 * this broken pair is the only point the closure adds;
 * along every gluing pair, the orbit runs from the entrance point to the glued point inside the box
-  `‖x‖ ≤ ε, ‖y‖ ≤ ε`.
+  $`\|x\| \le \varepsilon, \|y\| \le \varepsilon`.
 
 So the orbits from the entrance disc to the disc through the centre form a half-open arc, whose
 closure adds exactly the broken orbit resting at the centre. -/
@@ -631,28 +649,29 @@ end Arc
 
 /-! ### Gluing a transverse disc to a disc through the centre -/
 
-/-- **Gluing a transverse disc to a disc through the centre.** Let `ψ` be a disc through the point
-`(x₀, 0)` of the stable set on the entrance face `‖x‖ = ε`, strictly differentiable at `0` with
-the derivative of its expanding component invertible, and `χ` a disc through the centre, strictly
-differentiable at `0` with the derivative of its contracting component invertible. Then there are a
-radius `δ > 0`, a graph `y ↦ (g y, y)` in the entrance face with `g 0 = x₀`, and a graph
-`x ↦ (x, k x)` through the centre such that:
+/-- *Gluing a transverse disc to a disc through the centre.* Let {lean}`ψ` be a disc through the
+point $`(x_0, 0)` of the stable set on the entrance face $`\|x\| = \varepsilon`, strictly
+differentiable at $`0` with the derivative of its expanding component invertible, and {lean}`χ` a
+disc through the centre, strictly differentiable at $`0` with the derivative of its contracting
+component invertible. Then there are a radius $`\delta > 0`, a graph $`y \mapsto (g y, y)` in the
+entrance face with $`g 0 = x_0`, and a graph $`x \mapsto (x, k x)` through the centre such that:
 
-* for every small gluing parameter `l₀ > 0`, the closure of the gluing pairs
-  `splitCenterGluingPairs δ l₀ g k` is homeomorphic to `[0, l₀]`, with the inverse coordinate
-  `‖x‖ / ε` read off the glued point `(x, k x)` and the broken pair `((x₀, 0), 0)` at the parameter
-  `0`; this broken pair is the only point the closure adds; every gluing pair consists of the entry
-  point of the orbit through `ψ z` for some `z ∈ U` and the point `χ z'` for some `z' ∈ V`; and
-  along it the orbit runs inside the box;
-* conversely, for `z` and `z'` near `0`, if the orbit through the entry point of the orbit through
-  `ψ z` reaches `χ z'` at a time `T` with `e^{-T} ≤ l₀`, then this entry point and `χ z'` form a
-  gluing pair.
+* for every small gluing parameter $`l_0 > 0`, the closure of the gluing pairs
+  {name}`TauCeti.splitCenterGluingPairs` applied to δ, l₀, g and k is homeomorphic to $`[0, l_0]`,
+  with the inverse coordinate $`\|x\| / \varepsilon` read off the glued point $`(x, k(x))` and the
+  broken pair $`((x_0, 0), 0)` at the parameter $`0`; this broken pair is the only point the closure
+  adds; every gluing pair consists of the entry point of the orbit through $`\psi z` for some
+  $`z \in U` and the point $`\chi z'` for some $`z' \in V`; and along it the orbit runs inside the
+  box;
+* conversely, for $`z` and $`z'` near $`0`, if the orbit through the entry point of the orbit
+  through $`\psi z` reaches $`\chi z'` at a time $`T` with $`e^{-T} \le l_0`, then this entry point
+  and $`\chi z'` form a gluing pair.
 
 So, near the broken orbit entering along the stable set and resting at the centre, the orbits from
 the first disc to the second form a half-open arc whose closure adds exactly the broken orbit. In
-Morse theory, `ψ` is the trace of the unstable manifold of a critical point `p` near a trajectory
-from `p` into the critical point `a` at the centre, and `χ` a submanifold through `a` transverse to
-the unstable manifold of `a`. -/
+Morse theory, {lean}`ψ` is the trace of the unstable manifold of a critical point $`p` near a
+trajectory from $`p` into the critical point $`a` at the centre, and {lean}`χ` a submanifold through
+$`a` transverse to the unstable manifold of $`a`. -/
 theorem exists_homeomorph_closure_splitCenterGluingPairs_of_hasStrictFDerivAt
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [CompleteSpace G]
     {ψ : F → WithLp 2 (Eₛ × Eᵤ)} {ψ' : F →L[ℝ] WithLp 2 (Eₛ × Eᵤ)}
@@ -729,10 +748,11 @@ section Compactification
 
 variable {ε r₀ : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
 
-/-- The pairs `(z, φ_T z)` of a point `z = (g y, y)` of the graph of `g` and the point of its orbit,
-at a time `T ≥ 0`, on the graph `x ↦ (x, k x)`, with `‖y‖` and the contracting coordinate of
-`φ_T z` at most `r₀ ε`. For `g` with values on the sphere of radius `ε`, the second condition reads
-`e^{-T} ≤ r₀`: the number `e^{-T}` is the gluing parameter of the pair. -/
+/-- The pairs $`(z, \varphi_T z)` of a point $`z = (g(y), y)` of the graph of {lean}`g` and the
+point of its orbit, at a time $`T \ge 0`, on the graph $`x \mapsto (x, k x)`, with $`\|y\|` and the
+contracting coordinate of $`\varphi_T z` at most $`r_0 \varepsilon`. For {lean}`g` with values on
+the sphere of radius {lean}`ε`, the second condition reads $`e^{-T} \le r_0`: the number $`e^{-T}`
+is the gluing parameter of the pair. -/
 def splitCenterBallGluingPairs (ε r₀ : ℝ) (g : Eᵤ → Eₛ) (k : Eₛ → Eᵤ) :
     Set (WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (Eₛ × Eᵤ)) :=
   {p | ‖p.1.snd‖ ≤ r₀ * ε ∧ p.1.fst = g p.1.snd ∧
@@ -753,8 +773,8 @@ variable (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
   (hk : LipschitzOnWith Kk k (closedBall 0 (r₀ * ε))) (hk₀ : k 0 = 0) (hr₀₁ : r₀ ≤ 1)
 
 include hgε hk hk₀ hr₀₁ in
-/-- The gluing map `y ↦ r • k (r • g y)` at the centre depends Lipschitz-continuously on the gluing
-parameter, uniformly on the closed ball of radius `r₀ ε`. -/
+/-- The gluing map $`y \mapsto r \cdot k(r \cdot g(y))` at the centre depends Lipschitz-continuously
+on the gluing parameter, uniformly on the closed ball of radius $`r_0 \varepsilon`. -/
 private theorem dist_centerGluing_le_dist {r s : ℝ} (hr : r ∈ Icc 0 r₀) (hs : s ∈ Icc 0 r₀)
     {y : Eᵤ} (hy : y ∈ closedBall 0 (r₀ * ε)) :
     dist (r • k (r • g y)) (s • k (s • g y)) ≤ 2 * Kk * ε * dist r s := by
@@ -781,10 +801,10 @@ private theorem dist_centerGluing_le_dist {r s : ℝ} (hr : r ∈ Icc 0 r₀) (h
 
 end Hypotheses
 
-/-- **The fixed points of the gluing maps at the centre.** For `r₀ ≤ 1`, `Kk * r₀ ≤ 1` and
-`Kk * Kg * r₀ ^ 2 < 1`, each gluing map `y ↦ r • k (r • g y)`, `r ∈ [0, r₀]`, contracts the closed
-ball of radius `r₀ ε`, so it has a unique fixed point `y r` there, and these fixed points form a
-Lipschitz family on `[0, r₀]`. -/
+/-- *The fixed points of the gluing maps at the centre.* For $`r_0 \le 1`, {lean}`Kk * r₀ ≤ 1` and
+{lean}`Kk * Kg * r₀ ^ 2 < 1`, each gluing map $`y \mapsto r \cdot k(r \cdot g(y))`,
+$`r \in [0, r_0]`, contracts the closed ball of radius $`r_0 \varepsilon`, so it has a unique fixed
+point $`y(r)` there, and these fixed points form a Lipschitz family on $`[0, r_0]`. -/
 private theorem exists_lipschitzOnWith_centerGluing_fixedPt [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -812,9 +832,10 @@ private theorem exists_lipschitzOnWith_centerGluing_fixedPt [CompleteSpace Eᵤ]
       (mul_le_mul_of_nonneg_right (hcontr hr) dist_nonneg))
     (fun r hr r' hr' v hv ↦ dist_centerGluing_le_dist hgε hk hk₀ hr₀₁ hr hr' hv)
 
-/-- **The gluing parameter of a pair at the centre.** A gluing pair at the centre is
-`((g y, y), (r • g y, k (r • g y)))` for its gluing parameter `r ∈ (0, r₀]` and the expanding
-coordinate `y` of its entrance point, which solves the gluing equation `r • k (r • g y) = y`. -/
+/-- *The gluing parameter of a pair at the centre.* A gluing pair at the centre is
+$`((g(y), y), (r \cdot g(y), k(r \cdot g(y))))` for its gluing parameter $`r \in (0, r_0]` and the
+expanding coordinate $`y` of its entrance point, which solves the gluing equation
+$`r \cdot k(r \cdot g(y)) = y`. -/
 private theorem exists_mem_Ioc_of_mem_splitCenterBallGluingPairs
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε) (hε : 0 < ε)
     {p : WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (Eₛ × Eᵤ)} (hp : p ∈ splitCenterBallGluingPairs ε r₀ g k) :
@@ -845,10 +866,11 @@ private theorem exists_mem_Ioc_of_mem_splitCenterBallGluingPairs
     · simp [hp2fst]
     · simp [hpk, hp2fst]
 
-/-- **Parametrizing the gluing pairs at the centre.** Under the hypotheses of
-`TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`, the gluing pairs at the centre are
-the values `F r`, `0 < r ≤ r₀`, of a map `F` continuous on `[0, r₀]`, with `F 0` the broken pair
-`((g 0, 0), 0)` and the gluing parameter `r` recovered as `‖(F r).2.fst‖ / ε`. -/
+/-- *Parametrizing the gluing pairs at the centre.* Under the hypotheses of
+{forward}`TauCeti.exists_homeomorph_closure_splitCenterBallGluingPairs`, the gluing pairs at the
+centre are the values $`F(r)`, $`0 < r \le r_0`, of a map $`F` continuous on $`[0, r_0]`, with
+$`F(0)` the broken pair {lean}`((g 0, 0), 0)` and the gluing parameter $`r` recovered as the norm of
+the contracting coordinate of the second point of $`F(r)` divided by $`\varepsilon`. -/
 private theorem exists_splitCenterBallGluingPairs_parametrization [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -916,8 +938,8 @@ variable [CompleteSpace Eᵤ]
 
 include hg hgε hk hk₀ hε hr₀ hr₀₁ hKk hK
 
-/-- **The closure of the gluing pairs at the centre.** The closure adds exactly the broken pair
-`((g 0, 0), 0)` of the entrance point on the stable set and the centre. -/
+/-- *The closure of the gluing pairs at the centre.* The closure adds exactly the broken pair
+{lean}`((g 0, 0), 0)` of the entrance point on the stable set and the centre. -/
 theorem closure_splitCenterBallGluingPairs :
     closure (splitCenterBallGluingPairs ε r₀ g k) =
       insert (WithLp.toLp 2 (g 0, 0), 0) (splitCenterBallGluingPairs ε r₀ g k) := by
@@ -931,16 +953,18 @@ theorem closure_splitCenterBallGluingPairs :
       ContinuousOn.image_closure (s := Ioc 0 r₀) (f := F) (by rwa [closure_Ioc hr₀.ne])
   rw [← himage, hclosure, ← insert_left_Ioc hr₀.le, image_insert_eq, hF₀]
 
-/-- **The local compactified gluing space at the centre is a closed interval.** Let
-`y ↦ (g y, y)` be a `Kg`-Lipschitz graph in the entrance face `‖x‖ = ε` and `x ↦ (x, k x)` a
-`Kk`-Lipschitz graph through the centre, with `k 0 = 0`, both over closed balls of radius `r₀ ε`.
-If `r₀ ≤ 1`, `Kk r₀ ≤ 1` and `Kk Kg r₀ ^ 2 < 1`, the closure of the gluing pairs at the centre is
-homeomorphic to `[0, r₀]`, with inverse coordinate the norm of the contracting coordinate of the
-second point divided by `ε`, and with the broken pair `((g 0, 0), 0)` at `0`.
+/-- *The local compactified gluing space at the centre is a closed interval.* Let
+$`y \mapsto (g y, y)` be a {lean}`Kg`-Lipschitz graph in the entrance face $`\|x\| = \varepsilon`
+and $`x \mapsto (x, k x)` a {lean}`Kk`-Lipschitz graph through the centre, with {lean}`k 0 = 0`,
+both over closed balls of radius $`r_0 \varepsilon`. If $`r_0 \le 1`, {lean}`Kk * r₀ ≤ 1` and
+{lean}`Kk * Kg * r₀ ^ 2 < 1`, the closure of the gluing pairs at the centre is homeomorphic to
+$`[0, r_0]`, with inverse coordinate the norm of the contracting coordinate of the second point
+divided by {lean}`ε`, and with the broken pair {lean}`((g 0, 0), 0)` at $`0`.
 
-For `r > 0` the pair at `r` is `(z, φ_T z)` with `z = (g y, y)` and `r = e^{-T}`, where `y` is the
-unique solution of `y = r • k (r • g y)` of norm at most `r₀ ε`; as `r → 0` the entrance point
-tends to the point `(g 0, 0)` of the stable set and `φ_T z` to the centre. -/
+For $`r > 0` the pair at $`r` is $`(z, \varphi_T z)` with $`z = (g(y), y)` and $`r = e^{-T}`, where
+$`y` is the unique solution of $`y = r \cdot k(r \cdot g(y))` of norm at most $`r_0 \varepsilon`; as
+$`r \to 0` the entrance point tends to the point {lean}`(g 0, 0)` of the stable set and
+$`\varphi_T z` to the centre. -/
 theorem exists_homeomorph_closure_splitCenterBallGluingPairs :
     ∃ e : Icc (0 : ℝ) r₀ ≃ₜ closure (splitCenterBallGluingPairs ε r₀ g k),
       (∀ p, (e.symm p : ℝ) = ‖p.val.2.fst‖ / ε) ∧

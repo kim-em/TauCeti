@@ -12,33 +12,37 @@ import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts against a vector field
 
-For a compactly supported `C¹` function `w` on a finite-dimensional real space and a vector field
-`F` that is `C¹` near the support of `w`, the derivative of `w` along `F` integrates to minus
-`w` times the divergence `div F = trace (DF)`:
+For a compactly supported $`C^1` function $`w` on a finite-dimensional real space and a vector field
+$`F` that is $`C^1` near the support of $`w`, the derivative of $`w` along $`F` integrates to minus
+$`w` times the divergence $`\operatorname{div} F = \operatorname{trace}(DF)`:
 
-`∫ Dw(x) (F x) = -∫ (div F)(x) w(x)`
+$`\int Dw(x)(F(x)) = -\int (\operatorname{div} F)(x)\, w(x)`
 
-against every additive Haar measure (`TauCeti.integral_fderiv_apply_eq_neg_integral_trace_mul`).
-It is the vanishing of the integral of the divergence of the compactly supported field `w F`.
+against every additive Haar measure
+({forward}`TauCeti.integral_fderiv_apply_eq_neg_integral_trace_mul`). It is the vanishing of the
+integral of the divergence of the compactly supported field $`w F`.
 
-For the radial field `‖x‖ ^ s x` on an inner product space of dimension `n`, whose divergence is
-`(n + s) ‖x‖ ^ s` away from the origin, this gives, for `w` vanishing near the origin,
+For the radial field $`\|x\|^s x` on an inner product space of dimension $`n`, whose divergence is
+$`(n + s) \|x\|^s` away from the origin, this gives, for $`w` vanishing near the origin,
 
-`∫ ‖x‖ ^ s Dw(x) x = -(n + s) ∫ ‖x‖ ^ s w(x)`
+$`\int \|x\|^s\, Dw(x)(x) = -(n + s) \int \|x\|^s\, w(x)`
 
-(`TauCeti.integral_norm_rpow_mul_fderiv_apply_self`), the identity behind the ground state
+({forward}`TauCeti.integral_norm_rpow_mul_fderiv_apply_self`), the identity behind the ground state
 representation of Hardy's inequality.
 
 ## Main results
 
-* `TauCeti.integral_fderiv_apply_eq_neg_integral_trace_mul`: integration by parts against a
+* {forward}`TauCeti.integral_fderiv_apply_eq_neg_integral_trace_mul`: integration by parts against a
   vector field.
-* `TauCeti.integral_norm_rpow_mul_fderiv_apply_self`: its form for the radial fields
-  `‖x‖ ^ s x`.
+* {forward}`TauCeti.integral_norm_rpow_mul_fderiv_apply_self`: its form for the radial fields
+  $`\|x\|^s x`.
 -/
 
 public section
@@ -53,10 +57,11 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Integration by parts against a vector field.** For a compactly supported `C¹` function
-`w` and a vector field `F` that is `C¹` at every point of the support of `w`,
-`∫ Dw(x) (F x) = -∫ (div F)(x) w(x)`, where `div F = trace (DF)`. Nothing is assumed about `F`
-away from the support of `w`. -/
+/-- *Integration by parts against a vector field.* For a compactly supported $`C^1` function
+{lean}`w` and a vector field {lean}`F` that is $`C^1` at every point of the support of {lean}`w`,
+$`\int Dw(x)(F(x)) = -\int (\operatorname{div} F)(x)\, w(x)`, where
+$`\operatorname{div} F = \operatorname{trace}(DF)`. Nothing is assumed about {lean}`F` away from the
+support of {lean}`w`. -/
 theorem integral_fderiv_apply_eq_neg_integral_trace_mul {w : E → ℝ} {F : E → E}
     (hw : ContDiff ℝ 1 w) (hc : HasCompactSupport w)
     (hF : ∀ x ∈ tsupport w, ContDiffAt ℝ 1 F x) :
@@ -106,10 +111,10 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Integration by parts against a radial field.** For a compactly supported `C¹` function `w`
-vanishing near the origin and every real `s`,
-`∫ ‖x‖ ^ s Dw(x) x = -(n + s) ∫ ‖x‖ ^ s w(x)` with `n = dim E`: the divergence of the field
-`‖x‖ ^ s x` is `(n + s) ‖x‖ ^ s` away from the origin. -/
+/-- *Integration by parts against a radial field.* For a compactly supported $`C^1` function
+{lean}`w` vanishing near the origin and every real {lean}`s`,
+$`\int \|x\|^s\, Dw(x)(x) = -(n + s) \int \|x\|^s\, w(x)` with $`n = \dim E`: the divergence of the
+field $`\|x\|^s x` is $`(n + s) \|x\|^s` away from the origin. -/
 theorem integral_norm_rpow_mul_fderiv_apply_self (s : ℝ) {w : E → ℝ} (hw : ContDiff ℝ 1 w)
     (hc : HasCompactSupport w) (h0 : (0 : E) ∉ tsupport w) :
     ∫ x, ‖x‖ ^ s * fderiv ℝ w x x ∂μ = -((finrank ℝ E + s) * ∫ x, ‖x‖ ^ s * w x ∂μ) := by

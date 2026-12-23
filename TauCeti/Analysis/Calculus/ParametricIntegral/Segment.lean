@@ -23,42 +23,47 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.MeasureTheory.Constructions.UnitInterval
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of derivatives along segments, with a parameter
 
-Let `s` be a convex subset of a real normed space `E` and `c ∈ s`. For a family
-`D : E × G → (E →L[ℝ] V)` of linear maps depending on a point of `E` and a parameter in a normed
-space `G`, this file studies the segment integral
+Let $`s` be a convex subset of a real normed space $`E` and $`c \in s`. For a family $`D` from
+$`E \times G` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`V` of linear maps depending
+on a point of $`E` and a parameter in a normed space $`G`, this file studies the segment integral
 
-`Q (y, q) = ∫₀¹ D (c + τ (y - c), q) (y - c) dτ`.
+$`Q(y, q) = \int_0^1 D(c + \tau (y - c), q)(y - c)\, d\tau`.
 
-If `D` is `C^r` on `s ×ˢ u` for a convex set `u` of parameters, where both sets have unique
-derivatives (for instance intersections of balls with the range of a model with corners), then
-`Q` is `C^r` on `s ×ˢ u` (`Convex.contDiffOn_intervalIntegral_lineMap_apply`). Neither set needs to
-be open, so the statement applies in boundary charts. If moreover `D (·, q)` is the derivative
-within `s` of a function `g`, then `Q (y, q) = g y - g c` for every `y ∈ s`, by the fundamental
-theorem of calculus along the segment from `c` to `y`
-(`StarConvex.sub_eq_intervalIntegral_lineMap_apply`).
+If $`D` is $`C^r` on {forward_lean}`s ×ˢ u` for a convex set $`u` of parameters, where both sets
+have unique derivatives (for instance intersections of balls with the range of a model with
+corners), then $`Q` is $`C^r` on {forward_lean}`s ×ˢ u`
+({forward}`Convex.contDiffOn_intervalIntegral_lineMap_apply`). Neither set needs to be open, so the
+statement applies in boundary charts. If moreover $`D (\cdot, q)` is the derivative within $`s` of a
+function $`g`, then $`Q(y, q) = g(y) - g(c)` for every $`y \in s`, by the fundamental theorem of
+calculus along the segment from $`c` to $`y`
+({forward}`StarConvex.sub_eq_intervalIntegral_lineMap_apply`).
 
-Together these say that the normalized primitives `y ↦ g y - g c` of a family of exact one-forms
-on a convex set depend on the parameter as smoothly as the forms do. This is the local step in
-the construction of smooth families of primitives on manifolds
-(`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`).
+Together these say that the normalized primitives $`y \mapsto g y - g c` of a family of exact
+one-forms on a convex set depend on the parameter as smoothly as the forms do. This is the local
+step in the construction of smooth families of primitives on manifolds
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.ParametricPrimitive")}`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`).
 
 The same normalization shows that an integral of exact one-forms over a compact interval of
 parameters is exact, when the forms depend continuously on the parameter and the point
-(`TauCeti.exists_hasFDerivAt_intervalIntegral`). No regularity of the given primitives in the
-parameter is needed.
+({forward}`TauCeti.exists_hasFDerivAt_intervalIntegral`). No regularity of the given primitives in
+the parameter is needed.
 
-Over a field `𝕜` which is `ℝ` or `ℂ`, the fundamental theorem of calculus along the segment from
-`a` to `b` reads `f b - f a = ∫₀¹ f' (a + t (b - a)) (b - a) dt` for `f` which is `C¹` at every
-point of the segment (`TauCeti.sub_eq_intervalIntegral_fderiv_apply`); this is the form used for
-analytic functions in `TauCeti.Analysis.Analytic.Hadamard`.
+Over a field $`\mathbb{k}` which is $`\mathbb{R}` or $`\mathbb{C}`, the fundamental theorem of
+calculus along the segment from $`a` to $`b` reads
+$`f(b) - f(a) = \int_0^1 f'(a + t (b - a))(b - a)\, dt` for $`f` which is $`C^1` at every point of
+the segment ({forward}`TauCeti.sub_eq_intervalIntegral_fderiv_apply`); this is the form used for
+analytic functions in {module -checked}`TauCeti.Analysis.Analytic.Hadamard`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 11.49 (line integrals of exact
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 11.49 (line integrals of exact
   covector fields) and Chapter 17 (the Poincaré lemma, whose primitive this is in degree one).
 -/
 
@@ -76,9 +81,10 @@ namespace StarConvex
 
 variable {s : Set E} {c : E}
 
-/-- **The fundamental theorem of calculus along segments.** On a set `s` star-convex with respect
-to `c`, a function `g` with derivative `D z` within `s` at every point `z ∈ s`, where `D` is
-continuous on `s`, satisfies `g y - g c = ∫₀¹ D (c + τ (y - c)) (y - c) dτ` for every `y ∈ s`. -/
+/-- *The fundamental theorem of calculus along segments.* On a set {lean}`s` star-convex with
+respect to {lean}`c`, a function {lean}`g` with derivative $`D(z)` within {lean}`s` at every point
+$`z \in s`, where {lean}`D` is continuous on {lean}`s`, satisfies
+$`g(y) - g(c) = \int_0^1 D(c + \tau (y - c))(y - c)\, d\tau` for every $`y \in s`. -/
 theorem sub_eq_intervalIntegral_lineMap_apply [CompleteSpace V] (hs : StarConvex ℝ c s)
     {g : E → V} {D : E → E →L[ℝ] V} (hD : ContinuousOn D s)
     (hg : ∀ z ∈ s, HasFDerivWithinAt g (D z) s z) {y : E} (hy : y ∈ s) :
@@ -107,9 +113,9 @@ namespace Convex
 
 variable {s : Set E} {c : E}
 
-/-- **Smoothness of segment integrals in a parameter.** Let `s` and `u` be convex sets with unique
-derivatives in `E` and `G`, with `c ∈ s`. If `D` is `C^r` on `s ×ˢ u`, then so is
-`(y, q) ↦ ∫₀¹ D (c + τ (y - c), q) (y - c) dτ`. -/
+/-- *Smoothness of segment integrals in a parameter.* Let {lean}`s` and {lean}`u` be convex sets
+with unique derivatives in {lean}`E` and {lean}`G`, with $`c \in s`. If {lean}`D` is $`C^r` on
+{lean}`s ×ˢ u`, then so is $`(y, q) \mapsto \int_0^1 D(c + \tau (y - c), q)(y - c)\, d\tau`. -/
 theorem contDiffOn_intervalIntegral_lineMap_apply (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
     (hc : c ∈ s) {u : Set G} (hu : Convex ℝ u) (huu : UniqueDiffOn ℝ u) {r : ℕ∞}
     {D : E × G → E →L[ℝ] V} (hD : ContDiffOn ℝ r D (s ×ˢ u)) :
@@ -135,10 +141,11 @@ end Convex
 
 namespace TauCeti
 
-/-- **An integral of exact one-forms is exact.** If `G t` has derivative `G' t y` at every point
-`y`, and `(t, y) ↦ G' t y` is continuous for `t` in the interval between `a` and `b`, then the
-one-form `y ↦ ∫ t in a..b, G' t y` is the derivative of some function. The primitives `G t` need
-not be measurable in `t`; for instance, an arbitrary function of `t` may be added to them. -/
+/-- *An integral of exact one-forms is exact.* If $`G(t)` has derivative $`G'(t, y)` at every point
+$`y`, and $`(t, y) \mapsto G' t y` is continuous for $`t` in the interval between {lean}`a` and
+{lean}`b`, then the one-form {lean}`fun y ↦ ∫ t in a..b, G' t y` is the derivative of some function.
+The primitives $`G(t)` need not be measurable in $`t`; for instance, an arbitrary function of $`t`
+may be added to them. -/
 theorem exists_hasFDerivAt_intervalIntegral [CompleteSpace V] {G : ℝ → E → V}
     {G' : ℝ → E → E →L[ℝ] V} {a b : ℝ} (hG : ∀ t ∈ uIcc a b, ∀ y, HasFDerivAt (G t) (G' t y) y)
     (hG' : ContinuousOn (fun p : ℝ × E ↦ G' p.1 p.2) (uIcc a b ×ˢ univ)) :
@@ -176,9 +183,9 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- The fundamental theorem of calculus along a segment: if `f` is `C¹` at every point of the
-segment from `a` to `b`, then `f b - f a` is the integral over `t ∈ [0, 1]` of the derivative of
-`f` at `a + t • (b - a)` in the direction `b - a`. -/
+/-- The fundamental theorem of calculus along a segment: if {lean}`f` is $`C^1` at every point of
+the segment from {lean}`a` to {lean}`b`, then {lean}`f b - f a` is the integral over $`t \in [0, 1]`
+of the derivative of {lean}`f` at $`a + t \cdot (b - a)` in the direction $`b - a`. -/
 theorem sub_eq_intervalIntegral_fderiv_apply [NormedSpace ℝ F] {f : E → F} {a b : E}
     (hf : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt 𝕜 1 f (a + (t : 𝕜) • (b - a))) :
     f b - f a = ∫ t in (0 : ℝ)..1, fderiv 𝕜 f (a + (t : 𝕜) • (b - a)) (b - a) := by

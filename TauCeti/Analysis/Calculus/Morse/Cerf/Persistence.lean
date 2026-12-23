@@ -15,100 +15,110 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence and genericity of families with only birth–death degeneracies
 
-Let `f t : E → ℝ` be a one-parameter family of functions on a finite-dimensional real normed
-space. Cerf's theorem describes the degenerate critical points of a generic family: at each of
-them the family is *transverse*, that is the derivative of the parametrized differential
-`(t, x) ↦ d(f t)_x` is onto, and along a nonzero vector `v` of the kernel of the Hessian the third
-derivative `D³(f t)_x (v, v, v)` does not vanish. These are the birth–death points, where a pair of
-critical points of adjacent indices is born or dies (`TauCeti.Analysis.Calculus.Morse.Cerf.Fold`).
-At a nondegenerate critical point of a jointly `C²` family both conditions hold automatically. A
-family **has only birth–death degeneracies** on a set `s ⊆ ℝ × E`
-(`TauCeti.HasBirthDeathCriticalPointsOn f s`) when both conditions hold at every critical point
-in `s`; in particular a family that is jointly `C²` at its critical points in `s`, all of which
-are nondegenerate, has only birth–death degeneracies there
-(`TauCeti.hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint`). The condition only
-depends on the germs of `(t, x) ↦ f t x` at the points of `s`
-(`TauCeti.HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq`). If such a family is jointly `C³`
-at every point of a compact set `K`, it has only finitely many degenerate critical points in `K`
-(`HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`).
+Let $`f t : E \to \mathbb{R}` be a one-parameter family of functions on a finite-dimensional real
+normed space. Cerf's theorem describes the degenerate critical points of a generic family: at each
+of them the family is _transverse_, that is the derivative of the parametrized differential
+$`(t, x) \mapsto d(f t)_x` is onto, and along a nonzero vector $`v` of the kernel of the Hessian the
+third derivative $`D^3(f t)_x (v, v, v)` does not vanish. These are the birth–death points, where a
+pair of critical points of adjacent indices is born or dies
+({module -checked}`TauCeti.Analysis.Calculus.Morse.Cerf.Fold`). At a nondegenerate critical point of
+a jointly $`C^2` family both conditions hold automatically. A family *has only birth–death
+degeneracies* on a set $`s \subseteq \mathbb{R} \times E`
+({forward}`TauCeti.HasBirthDeathCriticalPointsOn` of $`f` and $`s`) when both conditions hold at
+every critical point in $`s`; in particular a family that is jointly $`C^2` at its critical points
+in $`s`, all of which are nondegenerate, has only birth–death degeneracies there
+({forward}`TauCeti.hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint`). The condition
+only depends on the germs of $`(t, x) \mapsto f t x` at the points of $`s`
+({forward}`TauCeti.HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq`). If such a family is
+jointly $`C^3` at every point of a compact set $`K`, it has only finitely many degenerate critical
+points in $`K`
+({forward (full := TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint)}`HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`).
 
-This file proves that having only birth–death degeneracies on a compact set `K` is an open
-condition, and combines it with the density statements of `TauCeti.Analysis.Calculus.Morse.Cerf`
-and `TauCeti.Analysis.Calculus.Morse.Cerf.Cubic`.
+This file proves that having only birth–death degeneracies on a compact set $`K` is an open
+condition, and combines it with the density statements of
+{module}`TauCeti.Analysis.Calculus.Morse.Cerf` and
+{module}`TauCeti.Analysis.Calculus.Morse.Cerf.Cubic`.
 
-* **Persistence.** If `f` has only birth–death degeneracies on `K`, with differential and
-  derivative of the parametrized differential continuous on `K`, and Hessian and third derivative
-  along unit vectors continuous on `K × sphere 0 1`, then so does every family `g` whose
-  corresponding derivatives are uniformly close to those of `f` there
-  (`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`).
-  Both conditions are open, and compactness makes them uniform: transversality, because
-  surjective operators onto a finite-dimensional space form an open set
-  (`TauCeti.isOpen_setOf_surjective`), and the cubic condition, because it only needs to be
-  tested on the unit sphere of `E`, which is compact. Both alternatives are handled by
-  `IsCompact.exists_pos_forall_mem_of_norm_le`, applied on `K` and on `K × sphere 0 1`.
-* **Joint `C³` closeness.** The four derivatives are slices along `E` of the joint derivatives of
-  `(t, x) ↦ f t x` through order three. So if `f` is jointly `C³` at the points of `K`, the same
-  persistence holds for every family `g`, jointly `C³` there, whose joint iterated derivatives
-  through order three are within some `δ > 0` of those of `f` at the points of `K`
-  (`exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le` in the namespace
-  `TauCeti.HasBirthDeathCriticalPointsOn`). This is the form of closeness given, in a chart, by a
-  neighbourhood in the weak Whitney topology of families on a manifold.
-* **Families of families.** For families `f p` depending jointly `C³` on a parameter `p` in a
-  normed space, the parameters `p` for which `f p` has only birth–death degeneracies on `K` form an
-  open set (`TauCeti.HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn`).
-* **Polynomial perturbations.** For a family `f` jointly `C⁴` near `K`, the coefficients `p` of
-  the polynomials of degree at most three for which `f t - cubicPerturbation p` has only
-  birth–death degeneracies on `K` form an open
-  (`TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`, and more generally
-  for the perturbations `f t - χ t * cubicPerturbation p` with a `C³` factor `χ` depending on the
-  parameter, `TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`) and
-  dense (`TauCeti.dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`) set, whose
+* *Persistence.* If $`f` has only birth–death degeneracies on $`K`, with differential and derivative
+  of the parametrized differential continuous on $`K`, and Hessian and third derivative along unit
+  vectors continuous on $`K \times \operatorname{sphere}(0, 1)`, then so does every family $`g`
+  whose corresponding derivatives are uniformly close to those of $`f` there
+  ({forward}`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`).
+  Both conditions are open, and compactness makes them uniform: transversality, because surjective
+  operators onto a finite-dimensional space form an open set
+  ({name}`TauCeti.isOpen_setOf_surjective`), and the cubic condition, because it only needs to be
+  tested on the unit sphere of $`E`, which is compact. Both alternatives are handled by
+  {name}`IsCompact.exists_pos_forall_mem_of_norm_le`, applied on $`K` and on
+  $`K \times \operatorname{sphere}(0, 1)`.
+* *Joint $`C^3` closeness.* The four derivatives are slices along $`E` of the joint derivatives of
+  $`(t, x) \mapsto f t x` through order three. So if $`f` is jointly $`C^3` at the points of $`K`,
+  the same persistence holds for every family $`g`, jointly $`C^3` there, whose joint iterated
+  derivatives through order three are within some $`\delta > 0` of those of $`f` at the points of
+  $`K`
+  ({forward (full := TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le)}`exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le`
+  in the namespace {forward}`TauCeti.HasBirthDeathCriticalPointsOn`). This is the form of closeness
+  given, in a chart, by a neighbourhood in the weak Whitney topology of families on a manifold.
+* *Families of families.* For families $`f(p)` depending jointly $`C^3` on a parameter $`p` in a
+  normed space, the parameters $`p` for which $`f(p)` has only birth–death degeneracies on $`K` form
+  an open set
+  ({forward}`TauCeti.HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn`).
+* *Polynomial perturbations.* For a family $`f` jointly $`C^4` near $`K`, the coefficients $`p` of
+  the polynomials of degree at most three for which $`f(t) - \operatorname{cubicPerturbation}(p)`
+  has only birth–death degeneracies on $`K` form an open
+  ({forward}`TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`, and more
+  generally for the perturbations $`f(t) - \chi(t) \cdot \operatorname{cubicPerturbation}(p)` with a
+  $`C^3` factor $`\chi` depending on the parameter,
+  {forward}`TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`) and dense
+  ({forward}`TauCeti.dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`) set, whose
   complement is Haar null
-  (`TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`). Intersecting
-  these sets over the closed balls of integer radius, for a family jointly `C⁴` everywhere, the
-  coefficients for which `f t - cubicPerturbation p` has only birth–death degeneracies on all of
-  `ℝ × E` form a residual set
-  (`TauCeti.mem_residual_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`).
+  ({forward}`TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`). Intersecting these
+  sets over the closed balls of integer radius, for a family jointly $`C^4` everywhere, the
+  coefficients for which $`f(t) - \operatorname{cubicPerturbation}(p)` has only birth–death
+  degeneracies on all of $`\mathbb{R} \times E` form a residual set
+  ({forward}`TauCeti.mem_residual_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`).
 
 ## Main declarations
 
-* `TauCeti.HasBirthDeathCriticalPointsOn`: every critical point of the family in a set is
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn`: every critical point of the family in a set is
   nondegenerate or a birth–death point.
-* `TauCeti.HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq`: the condition depends only on the
-  germs of the family.
-* `TauCeti.hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint`: nondegenerate critical
-  points satisfy it.
-* `HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`:
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq`: the condition depends only
+  on the germs of the family.
+* {forward}`TauCeti.hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint`: nondegenerate
+  critical points satisfy it.
+* {forward (full := TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint)}`HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`:
   finitely many degenerate critical points in a compact set.
-* `TauCeti.HasBirthDeathCriticalPointsOn.eventually_isNondegenerateCriticalPoint`: near a point
-  with only birth–death degeneracies, every other critical point is nondegenerate.
-* `TauCeti.HasBirthDeathCriticalPointsOn.exists_ker_eq_span_singleton_and_mul_ne_zero`: a
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn.eventually_isNondegenerateCriticalPoint`: near a
+  point with only birth–death degeneracies, every other critical point is nondegenerate.
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn.exists_ker_eq_span_singleton_and_mul_ne_zero`: a
   degenerate critical point is a birth–death point, in the form used by Cerf's normal form.
-* `TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`:
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`:
   persistence under perturbations that are small up to third derivatives on a compact set.
-* `exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le` (in the namespace
-  `TauCeti.HasBirthDeathCriticalPointsOn`): persistence under perturbations that are small in the
-  joint `C³` norm on a compact set.
-* `TauCeti.HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn`: openness in a
-  jointly `C³` parameter.
-* `TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: almost every cubic
+* {forward (full := TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le)}`exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le`
+  (in the namespace {forward}`TauCeti.HasBirthDeathCriticalPointsOn`): persistence under
+  perturbations that are small in the joint $`C^3` norm on a compact set.
+* {forward}`TauCeti.HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn`:
+  openness in a jointly $`C^3` parameter.
+* {forward}`TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: almost every cubic
   perturbation leaves only birth–death degeneracies.
-* `TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`,
-  `TauCeti.dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: the good cubic
+* {forward}`TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`,
+  {forward}`TauCeti.dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: the good cubic
   perturbations form an open dense set.
-* `TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`: the good cubic
-  perturbations multiplied by a function of the parameter form an open set.
-* `TauCeti.mem_residual_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: a generic cubic
-  perturbation leaves only birth–death degeneracies.
+* {forward}`TauCeti.isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`: the good
+  cubic perturbations multiplied by a function of the parameter form an open set.
+* {forward}`TauCeti.mem_residual_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`: a
+  generic cubic perturbation leaves only birth–death degeneracies.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -122,25 +132,26 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A one-parameter family `f t : E → ℝ` **has only birth–death degeneracies** on a set
-`s ⊆ ℝ × E` when at every point `(t, x) ∈ s` at which `x` is a critical point of `f t`, the family
-is transverse, that is the derivative of the parametrized differential `(t, x) ↦ d(f t)_x` is onto,
-and no nonzero vector `v` in the kernel of the Hessian of `f t` at `x` has
-`D³(f t)_x (v, v, v) = 0`.
+/-- A one-parameter family $`f t : E \to \mathbb{R}` *has only birth–death degeneracies* on a set
+$`s \subseteq \mathbb{R} \times E` when at every point $`(t, x) \in s` at which $`x` is a critical
+point of $`f(t)`, the family is transverse, that is the derivative of the parametrized differential
+$`(t, x) \mapsto d(f t)_x` is onto, and no nonzero vector $`v` in the kernel of the Hessian of
+$`f(t)` at $`x` has $`D^3(f t)_x (v, v, v) = 0`.
 
-If the family is jointly `C²` at such a point, the critical point is either nondegenerate, or a
+If the family is jointly $`C^2` at such a point, the critical point is either nondegenerate, or a
 birth–death point: the Hessian has a one-dimensional kernel
-(`TauCeti.finrank_ker_fderiv_fderiv_le_one`), along which the third derivative and the parameter
-derivative of the differential (`TauCeti.surjective_fderiv_fderiv_iff`) do not vanish. -/
+({name}`TauCeti.finrank_ker_fderiv_fderiv_le_one`), along which the third derivative and the
+parameter derivative of the differential ({name}`TauCeti.surjective_fderiv_fderiv_iff`) do not
+vanish. -/
 def HasBirthDeathCriticalPointsOn (f : ℝ → E → ℝ) (s : Set (ℝ × E)) : Prop :=
   ∀ ⦃z : ℝ × E⦄, z ∈ s → fderiv ℝ (f z.1) z.2 = 0 →
     Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) z) ∧
       ∀ v, fderiv ℝ (fderiv ℝ (f z.1)) z.2 v = 0 →
         fderiv ℝ (fderiv ℝ (fderiv ℝ (f z.1))) z.2 v v v = 0 → v = 0
 
-/-- The introduction and elimination rule for `HasBirthDeathCriticalPointsOn`. Like
-`TauCeti.hasNondegenerateCriticalPointsOn_iff`, it is not a `simp` lemma, so that the predicate
-keeps its API. -/
+/-- The introduction and elimination rule for {name}`HasBirthDeathCriticalPointsOn`. Like
+{name}`TauCeti.hasNondegenerateCriticalPointsOn_iff`, it is not a {tactic}`simp` lemma, so that the
+predicate keeps its API. -/
 theorem hasBirthDeathCriticalPointsOn_iff {f : ℝ → E → ℝ} {s : Set (ℝ × E)} :
     HasBirthDeathCriticalPointsOn f s ↔ ∀ ⦃z : ℝ × E⦄, z ∈ s → fderiv ℝ (f z.1) z.2 = 0 →
       Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) z) ∧
@@ -158,9 +169,9 @@ theorem hasBirthDeathCriticalPointsOn_iff_forall_singleton {f : ℝ → E → �
     HasBirthDeathCriticalPointsOn f s ↔ ∀ z ∈ s, HasBirthDeathCriticalPointsOn f {z} := by
   simp only [hasBirthDeathCriticalPointsOn_iff, mem_singleton_iff, forall_eq]
 
-/-- **Having only birth–death degeneracies is local.** If `f` has only birth–death degeneracies on
-`s` and the family `g` agrees with `f`, as a function of `(t, x)`, near every point of `s`, then
-`g` has only birth–death degeneracies on `s`. -/
+/-- *Having only birth–death degeneracies is local.* If {lean}`f` has only birth–death degeneracies
+on {lean}`s` and the family {lean}`g` agrees with {lean}`f`, as a function of $`(t, x)`, near every
+point of {lean}`s`, then {lean}`g` has only birth–death degeneracies on {lean}`s`. -/
 theorem HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq {f g : ℝ → E → ℝ} {s : Set (ℝ × E)}
     (h : HasBirthDeathCriticalPointsOn f s) (hfg : ∀ z ∈ s, uncurry f =ᶠ[𝓝 z] uncurry g) :
     HasBirthDeathCriticalPointsOn g s := by
@@ -178,11 +189,11 @@ theorem HasBirthDeathCriticalPointsOn.congr_of_eventuallyEq {f g : ℝ → E →
   rw [← hD.fderiv_eq, ← h₀.fderiv.fderiv_eq, ← h₀.fderiv.fderiv.fderiv_eq]
   exact h hz hz₀
 
-/-- **Nondegenerate critical points are birth–death admissible.** If the family is jointly `C²` at
-each point `(t, x) ∈ s` at which `x` is a critical point of `f t`, and every such critical point
-is nondegenerate, then `f` has only birth–death degeneracies on `s`: the Hessian of `f t` at `x`
-is invertible, so it alone makes the derivative of the parametrized differential onto, and no
-nonzero vector lies in its kernel. -/
+/-- *Nondegenerate critical points are birth–death admissible.* If the family is jointly $`C^2` at
+each point $`(t, x) \in s` at which $`x` is a critical point of $`f(t)`, and every such critical
+point is nondegenerate, then {lean}`f` has only birth–death degeneracies on {lean}`s`: the Hessian
+of $`f(t)` at $`x` is invertible, so it alone makes the derivative of the parametrized differential
+onto, and no nonzero vector lies in its kernel. -/
 theorem hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint {f : ℝ → E → ℝ}
     {s : Set (ℝ × E)} (hf : ∀ z ∈ s, fderiv ℝ (f z.1) z.2 = 0 → ContDiffAt ℝ 2 (uncurry f) z)
     (h : ∀ z ∈ s, fderiv ℝ (f z.1) z.2 = 0 → IsNondegenerateCriticalPoint (f z.1) z.2) :
@@ -196,8 +207,8 @@ theorem hasBirthDeathCriticalPointsOn_of_isNondegenerateCriticalPoint {f : ℝ �
   · rw [← he] at hv
     simpa using hv
 
-/-- The family `x³ / 3 - s x` has only birth–death degeneracies at `(0, 0)`: it is transverse
-there, and its third derivative there is `2`. -/
+/-- The family $`x^3 / 3 - s x` has only birth–death degeneracies at $`(0, 0)`: it is transverse
+there, and its third derivative there is $`2`. -/
 theorem hasBirthDeathCriticalPointsOn_birthDeathPotential :
     HasBirthDeathCriticalPointsOn birthDeathPotential {(0, 0)} := by
   simp only [hasBirthDeathCriticalPointsOn_iff, mem_singleton_iff, forall_eq]
@@ -208,10 +219,10 @@ theorem hasBirthDeathCriticalPointsOn_birthDeathPotential :
 
 namespace HasBirthDeathCriticalPointsOn
 
-/-- **A family with only birth–death degeneracies has finitely many of them in a compact set.** If
-`f` has only birth–death degeneracies on a compact set `K ⊆ ℝ × E` and is jointly `C³` at every
-point of `K`, then only finitely many points `(t, x) ∈ K` are degenerate critical points of
-`f t`. -/
+/-- *A family with only birth–death degeneracies has finitely many of them in a compact set.* If
+{lean}`f` has only birth–death degeneracies on a compact set $`K \subseteq \mathbb{R} \times E` and
+is jointly $`C^3` at every point of {lean}`K`, then only finitely many points $`(t, x) \in K` are
+degenerate critical points of $`f(t)`. -/
 theorem finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint [FiniteDimensional ℝ E]
     {f : ℝ → E → ℝ} {K : Set (ℝ × E)} (h : HasBirthDeathCriticalPointsOn f K) (hK : IsCompact K)
     (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z) :
@@ -219,11 +230,11 @@ theorem finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint [Finite
   TauCeti.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint hK hf
     (fun _ hz hz₀ ↦ (h hz hz₀).1) fun _ hz hz₀ ↦ (h hz hz₀).2
 
-/-- **Degeneracies are isolated at a point where only birth–death degeneracies occur.** If `f` has
-only birth–death degeneracies at `z` and is jointly `C³` there, then every critical point of the
-family near `z`, other than `z` itself, is nondegenerate. At a critical point `z` this is
-`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`; otherwise the family has no
-critical point near `z` at all. -/
+/-- *Degeneracies are isolated at a point where only birth–death degeneracies occur.* If {lean}`f`
+has only birth–death degeneracies at {lean}`z` and is jointly $`C^3` there, then every critical
+point of the family near {lean}`z`, other than {lean}`z` itself, is nondegenerate. At a critical
+point {lean}`z` this is {name}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`;
+otherwise the family has no critical point near {lean}`z` at all. -/
 theorem eventually_isNondegenerateCriticalPoint [FiniteDimensional ℝ E] {f : ℝ → E → ℝ}
     {z : ℝ × E} (h : HasBirthDeathCriticalPointsOn f {z})
     (hf : ContDiffAt ℝ 3 (uncurry f) z) :
@@ -236,15 +247,17 @@ theorem eventually_isNondegenerateCriticalPoint [FiniteDimensional ℝ E] {f : �
     filter_upwards [nhdsWithin_le_nhds (hG.eventually_ne hz)] with w hw hw₀
     exact absurd hw₀ hw
 
-/-- **A degenerate critical point of a family with only birth–death degeneracies is a birth–death
-point.** Let `f` have only birth–death degeneracies at `(t, x)` and be jointly `C²` there, and let
-`x` be a degenerate critical point of `f t`. Then the kernel of the Hessian of `f t` at `x` is a
-line `ℝ v`, along which neither the third derivative nor the parameter derivative of the
-differential vanishes:
+/-- *A degenerate critical point of a family with only birth–death degeneracies is a birth–death
+point.* Let {lean}`f` have only birth–death degeneracies at $`(t, x)` and be jointly $`C^2` there,
+and let {lean}`x` be a degenerate critical point of {lean}`f t`. Then the kernel of the Hessian of
+{lean}`f t` at {lean}`x` is a line $`\mathbb{R} v`, along which neither the third derivative nor the
+parameter derivative of the differential vanishes:
 
-`D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v ≠ 0`.
+$`D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v \ne 0`.
 
-These are the hypotheses of Cerf's normal form `TauCeti.exists_birthDeathPotential_chart`. -/
+These are the hypotheses of Cerf's normal form
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.BirthDeath.Chart")}`TauCeti.exists_birthDeathPotential_chart`.
+-/
 theorem exists_ker_eq_span_singleton_and_mul_ne_zero [FiniteDimensional ℝ E] {f : ℝ → E → ℝ}
     {t : ℝ} {x : E} (h : HasBirthDeathCriticalPointsOn f {(t, x)})
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x)) (hc : fderiv ℝ (f t) x = 0)
@@ -273,7 +286,7 @@ section Persistence
 variable [FiniteDimensional ℝ E]
 
 /-- The cubic condition of a family with only birth–death degeneracies is uniform on a compact set:
-at points of `K` where the differential is small, along unit vectors on which the Hessian is
+at points of {lean}`K` where the differential is small, along unit vectors on which the Hessian is
 small, every number close to the third derivative is nonzero. -/
 private theorem exists_pos_forall_ne_zero_of_norm_le {f : ℝ → E → ℝ} {K : Set (ℝ × E)}
     (hK : IsCompact K) (hf₁ : ContinuousOn (fun z : ℝ × E ↦ fderiv ℝ (f z.1) z.2) K)
@@ -297,16 +310,17 @@ private theorem exists_pos_forall_ne_zero_of_norm_le {f : ℝ → E → ℝ} {K 
   refine ⟨δ, hδ, fun z hz u hu c hG hH hc ↦ hO (z, u) ⟨hz, hu⟩ c ?_ hc⟩
   exact norm_prod_le_iff.2 ⟨hG, hH⟩
 
-/-- **Only birth–death degeneracies persist under small perturbations on a compact set.**
+/-- *Only birth–death degeneracies persist under small perturbations on a compact set.*
 
-Let `f` be a one-parameter family of functions on a finite-dimensional real normed space with only
-birth–death degeneracies on a compact set `K ⊆ ℝ × E`. Suppose that its differential and the
-derivative of its parametrized differential are continuous on `K`, and that its Hessian and its
-third derivative, evaluated along unit vectors `u` as `Hess(f t)_x u` and `D³(f t)_x (u, u, u)`,
-are continuous on `K × sphere 0 1`. Then there is `δ > 0` such that every family `g` whose
-differential and derivative of the parametrized differential are within `δ` of those of `f`, and
-whose Hessian and third derivative along unit vectors are within `δ` of those of `f`, at every
-point of `K`, again has only birth–death degeneracies on `K`. -/
+Let {lean}`f` be a one-parameter family of functions on a finite-dimensional real normed space with
+only birth–death degeneracies on a compact set $`K \subseteq \mathbb{R} \times E`. Suppose that its
+differential and the derivative of its parametrized differential are continuous on {lean}`K`, and
+that its Hessian and its third derivative, evaluated along unit vectors $`u` as
+$`\operatorname{Hess}(f t)_x u` and $`D^3(f t)_x (u, u, u)`, are continuous on
+{lean}`K × sphere 0 1`. Then there is $`\delta > 0` such that every family $`g` whose differential
+and derivative of the parametrized differential are within $`\delta` of those of {lean}`f`, and
+whose Hessian and third derivative along unit vectors are within $`\delta` of those of {lean}`f`, at
+every point of {lean}`K`, again has only birth–death degeneracies on {lean}`K`. -/
 theorem HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn
     {f : ℝ → E → ℝ} {K : Set (ℝ × E)} (hK : IsCompact K)
     (hf₁ : ContinuousOn (fun z : ℝ × E ↦ fderiv ℝ (f z.1) z.2) K)
@@ -356,10 +370,10 @@ section Parameter
 
 variable {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ]
 
-/-- The derivatives entering `HasBirthDeathCriticalPointsOn`, read off a family of families
-`f p t x` that is jointly `C³` at `(p, z)`, depend continuously on `(p, z)` there; the Hessian and
-the third derivative along a vector `u`, `Hess(f p t)_x u` and `D³(f p t)_x (u, u, u)`, depend
-continuously on `(p, z, u)`. -/
+/-- The derivatives entering {name}`HasBirthDeathCriticalPointsOn`, read off a family of families
+$`f(p, t, x)` that is jointly $`C^3` at $`(p, z)`, depend continuously on $`(p, z)` there; the
+Hessian and the third derivative along a vector {lean}`u`, $`\operatorname{Hess}(f p t)_x u` and
+$`D^3(f p t)_x (u, u, u)`, depend continuously on $`(p, z, u)`. -/
 private theorem continuousAt_derivatives {f : Λ → ℝ → E → ℝ} {p : Λ} {z : ℝ × E}
     (hf : ContDiffAt ℝ 3 (fun q : Λ × (ℝ × E) ↦ f q.1 q.2.1 q.2.2) (p, z)) (u : E) :
     ContinuousAt (fun q : Λ × (ℝ × E) ↦ fderiv ℝ (f q.1 q.2.1) q.2.2) (p, z) ∧
@@ -400,11 +414,11 @@ private theorem continuousAt_derivatives {f : Λ → ℝ → E → ℝ} {p : Λ}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Only birth–death degeneracies on a compact set is an open condition in a parameter.** Let
-`f p` be one-parameter families of functions on a finite-dimensional real normed space, depending
-on a parameter `p` in a real normed space, jointly `C³` in `p`, `t` and `x` at every point of
-`{p₀} × K` for a compact set `K ⊆ ℝ × E`. If `f p₀` has only birth–death degeneracies on `K`, then
-so does `f p` for every `p` close to `p₀`. -/
+/-- *Only birth–death degeneracies on a compact set is an open condition in a parameter.* Let
+$`f(p)` be one-parameter families of functions on a finite-dimensional real normed space, depending
+on a parameter $`p` in a real normed space, jointly $`C^3` in $`p`, $`t` and $`x` at every point of
+$`\{p_0\} \times K` for a compact set $`K \subseteq \mathbb{R} \times E`. If {lean}`f p₀` has only
+birth–death degeneracies on {lean}`K`, then so does $`f(p)` for every $`p` close to {lean}`p₀`. -/
 theorem HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn
     {f : Λ → ℝ → E → ℝ} {p₀ : Λ} {K : Set (ℝ × E)} (hK : IsCompact K)
     (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (fun q : Λ × (ℝ × E) ↦ f q.1 q.2.1 q.2.2) (p₀, z))
@@ -456,15 +470,16 @@ theorem HasBirthDeathCriticalPointsOn.eventually_hasBirthDeathCriticalPointsOn
 
 end Parameter
 
-/-! ### Perturbations close in the joint `C³` norm -/
+/-! ### Perturbations close in the joint $`C^3` norm -/
 
 section Joint
 
 variable {f g : ℝ → E → ℝ}
 
-/-- The derivatives entering `HasBirthDeathCriticalPointsOn`, read off a family `f` jointly `C³` at
-the points of `K`, are continuous on `K`; the Hessian and the third derivative along a vector `u`
-are continuous on `K ×ˢ S` for every set `S` of vectors. -/
+/-- The derivatives entering {name}`HasBirthDeathCriticalPointsOn`, read off a family {lean}`f`
+jointly $`C^3` at the points of {lean}`K`, are continuous on {lean}`K`; the Hessian and the third
+derivative along a vector $`u` are continuous on {lean}`K ×ˢ S` for every set {lean}`S` of vectors.
+-/
 private theorem continuousOn_derivatives {K : Set (ℝ × E)}
     (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z) (S : Set E) :
     ContinuousOn (fun z : ℝ × E ↦ fderiv ℝ (f z.1) z.2) K ∧
@@ -487,7 +502,7 @@ private theorem continuousOn_derivatives {K : Set (ℝ × E)}
   · obtain ⟨-, -, -, h₃⟩ := hc q.1 hq.1 q.2
     exact (h₃.comp_of_eq (by fun_prop) rfl).continuousWithinAt
 
-/-- The differentials of the slices of two families jointly `C³` at `(t, x)` differ at most by
+/-- The differentials of the slices of two families jointly $`C^3` at $`(t, x)` differ at most by
 their joint first derivatives. -/
 private theorem dist_fderiv_slice_le {t : ℝ} {x : E} (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) :
@@ -500,8 +515,8 @@ private theorem dist_fderiv_slice_le {t : ℝ} {x : E} (hf : ContDiffAt ℝ 3 (u
     continuousMultilinearCurryFin1_iteratedFDeriv_one] at h₁
   rwa [dist_eq_norm]
 
-/-- The derivatives of the parametrized differentials of two families jointly `C²` at `z` differ
-at most by their joint second derivatives. -/
+/-- The derivatives of the parametrized differentials of two families jointly $`C^2` at {lean}`z`
+differ at most by their joint second derivatives. -/
 private theorem dist_fderiv_fderiv_slice_le {z : ℝ × E} (hf : ContDiffAt ℝ 2 (uncurry f) z)
     (hg : ContDiffAt ℝ 2 (uncurry g) z) :
     dist (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (g w.1) w.2) z)
@@ -526,7 +541,7 @@ private theorem dist_fderiv_fderiv_slice_le {z : ℝ × E} (hf : ContDiffAt ℝ 
     (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ ℝ E))).trans ?_
   exact ContinuousLinearMap.le_opNorm _ v
 
-/-- Along a unit vector, the Hessians of the slices of two families jointly `C³` at `(t, x)`
+/-- Along a unit vector, the Hessians of the slices of two families jointly $`C^3` at $`(t, x)`
 differ at most by their joint second derivatives. -/
 private theorem dist_fderiv_fderiv_apply_le {t : ℝ} {x : E}
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x)) (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) {u : E}
@@ -541,8 +556,8 @@ private theorem dist_fderiv_fderiv_apply_le {t : ℝ} {x : E}
   rw [dist_eq_norm, ← sub_apply]
   exact ((ContinuousLinearMap.le_opNorm _ u).trans_eq (by rw [hu, mul_one])).trans h₂
 
-/-- Along a unit vector, the third derivatives of the slices of two families jointly `C³` at
-`(t, x)` differ at most by their joint third derivatives. -/
+/-- Along a unit vector, the third derivatives of the slices of two families jointly $`C^3` at
+$`(t, x)` differ at most by their joint third derivatives. -/
 private theorem dist_fderiv_fderiv_fderiv_apply_le {t : ℝ} {x : E}
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x)) (hg : ContDiffAt ℝ 3 (uncurry g) (t, x)) {u : E}
     (hu : ‖u‖ = 1) :
@@ -561,13 +576,14 @@ variable [FiniteDimensional ℝ E]
 
 namespace HasBirthDeathCriticalPointsOn
 
-/-- **Only birth–death degeneracies persist under perturbations small in the joint `C³` norm.**
+/-- *Only birth–death degeneracies persist under perturbations small in the joint $`C^3` norm.*
 
-Let `f` be a one-parameter family of functions on a finite-dimensional real normed space, jointly
-`C³` at every point of a compact set `K ⊆ ℝ × E`, with only birth–death degeneracies on `K`. Then
-there is `δ > 0` such that every family `g`, jointly `C³` at the points of `K`, whose joint
-iterated derivatives of order at most three are within `δ` of those of `f` at every point of `K`,
-again has only birth–death degeneracies on `K`. -/
+Let {lean}`f` be a one-parameter family of functions on a finite-dimensional real normed space,
+jointly $`C^3` at every point of a compact set $`K \subseteq \mathbb{R} \times E`, with only
+birth–death degeneracies on {lean}`K`. Then there is $`\delta > 0` such that every family $`g`,
+jointly $`C^3` at the points of {lean}`K`, whose joint iterated derivatives of order at most three
+are within $`\delta` of those of {lean}`f` at every point of {lean}`K`, again has only birth–death
+degeneracies on {lean}`K`. -/
 theorem exists_pos_forall_hasBirthDeathCriticalPointsOn_of_norm_iteratedFDeriv_sub_le
     {K : Set (ℝ × E)} (hK : IsCompact K) (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z)
     (h : HasBirthDeathCriticalPointsOn f K) :
@@ -599,12 +615,13 @@ section Cubic
 
 variable [FiniteDimensional ℝ E] {f : ℝ → E → ℝ}
 
-/-- **The cubic perturbations multiplied by a function of the parameter and keeping only
-birth–death degeneracies form an open set.** Let `f` be a one-parameter family of functions on a
-finite-dimensional real normed space, jointly `C³` at every point of a compact set `K ⊆ ℝ × E`,
-and `χ` a function of the parameter, `C³` at the parameters of the points of `K`. The coefficients
-`p` of the polynomials of degree at most three for which `f t - χ t * cubicPerturbation p` has only
-birth–death degeneracies on `K` form an open set. -/
+/-- *The cubic perturbations multiplied by a function of the parameter and keeping only birth–death
+degeneracies form an open set.* Let {lean}`f` be a one-parameter family of functions on a
+finite-dimensional real normed space, jointly $`C^3` at every point of a compact set
+$`K \subseteq \mathbb{R} \times E`, and {lean}`χ` a function of the parameter, $`C^3` at the
+parameters of the points of {lean}`K`. The coefficients $`p` of the polynomials of degree at most
+three for which $`f(t) - \chi(t) \cdot \operatorname{cubicPerturbation}(p)` has only birth–death
+degeneracies on {lean}`K` form an open set. -/
 theorem isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation {K : Set (ℝ × E)}
     {χ : ℝ → ℝ} (hK : IsCompact K) (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z)
     (hχ : ∀ z ∈ K, ContDiffAt ℝ 3 χ z.1) :
@@ -620,11 +637,11 @@ theorem isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation {K 
     (hχ z hz).comp (p₀, z) contDiffAt_snd.fst
   exact ((hf z hz).comp (p₀, z) contDiffAt_snd).sub (hχ'.mul hP)
 
-/-- **The cubic perturbations keeping only birth–death degeneracies form an open set.** Let `f` be
-a one-parameter family of functions on a finite-dimensional real normed space, jointly `C³` at
-every point of a compact set `K ⊆ ℝ × E`. The coefficients `p` of the polynomials of degree at
-most three for which `f t - cubicPerturbation p` has only birth–death degeneracies on `K` form an
-open set. -/
+/-- *The cubic perturbations keeping only birth–death degeneracies form an open set.* Let {lean}`f`
+be a one-parameter family of functions on a finite-dimensional real normed space, jointly $`C^3` at
+every point of a compact set $`K \subseteq \mathbb{R} \times E`. The coefficients $`p` of the
+polynomials of degree at most three for which $`f(t) - \operatorname{cubicPerturbation}(p)` has only
+birth–death degeneracies on {lean}`K` form an open set. -/
 theorem isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation {K : Set (ℝ × E)}
     (hK : IsCompact K) (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z) :
     IsOpen {p : CubicCoefficients E |
@@ -632,12 +649,13 @@ theorem isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation {K : Se
   simpa using isOpen_setOf_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation hK hf
     (χ := 1) fun _ _ ↦ contDiffAt_const
 
-/-- **Almost every cubic perturbation leaves only birth–death degeneracies.** Let `f` be a
-one-parameter family of functions on a finite-dimensional real normed space, jointly `C⁴` at every
-point of a set `W ⊆ ℝ × E`. For a Haar measure `ν` on the coefficients and `ν`-almost every `p`,
-the family `f t - cubicPerturbation p` has only birth–death degeneracies on `W`. This combines
-`TauCeti.ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation` and
-`TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_cubicPerturbation_apply_ne_zero`. -/
+/-- *Almost every cubic perturbation leaves only birth–death degeneracies.* Let {lean}`f` be a
+one-parameter family of functions on a finite-dimensional real normed space, jointly $`C^4` at every
+point of a set $`W \subseteq \mathbb{R} \times E`. For a Haar measure {lean}`ν` on the coefficients
+and {lean}`ν`-almost every $`p`, the family $`f(t) - \operatorname{cubicPerturbation}(p)` has only
+birth–death degeneracies on {lean}`W`. This combines
+{name}`TauCeti.ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation` and
+{name}`TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_cubicPerturbation_apply_ne_zero`. -/
 theorem ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation
     [MeasurableSpace (CubicCoefficients E)] [BorelSpace (CubicCoefficients E)]
     (ν : MeasureTheory.Measure (CubicCoefficients E)) [ν.IsAddHaarMeasure] {W : Set (ℝ × E)}
@@ -651,11 +669,12 @@ theorem ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation
   by_contra hv₀
   exact h₃ z hz hz₀ v hv₀ hv hv₃
 
-/-- **The cubic perturbations leaving only birth–death degeneracies form a dense set.** Let `f` be
-a one-parameter family of functions on a finite-dimensional real normed space, jointly `C⁴` at
-every point of a set `W ⊆ ℝ × E`. The coefficients `p` of the polynomials of degree at most three
-for which `f t - cubicPerturbation p` has only birth–death degeneracies on `W` form a dense set:
-by `TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`, their complement is a Haar
+/-- *The cubic perturbations leaving only birth–death degeneracies form a dense set.* Let {lean}`f`
+be a one-parameter family of functions on a finite-dimensional real normed space, jointly $`C^4` at
+every point of a set $`W \subseteq \mathbb{R} \times E`. The coefficients $`p` of the polynomials of
+degree at most three for which $`f(t) - \operatorname{cubicPerturbation}(p)` has only birth–death
+degeneracies on {lean}`W` form a dense set: by
+{name}`TauCeti.ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation`, their complement is a Haar
 null set. -/
 theorem dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation {W : Set (ℝ × E)}
     (hf : ∀ z ∈ W, ContDiffAt ℝ 4 (uncurry f) z) :
@@ -665,11 +684,11 @@ theorem dense_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation {W : Set
   exact MeasureTheory.Measure.dense_of_ae
     (ae_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation MeasureTheory.Measure.addHaar hf)
 
-/-- **Generic cubic perturbations leave only birth–death degeneracies.** Let `f` be a jointly `C⁴`
-one-parameter family of functions on a finite-dimensional real normed space. For a residual set of
-coefficients `p`, the family `f t - cubicPerturbation p` has only birth–death degeneracies on all
-of `ℝ × E`: the good coefficients for each closed ball form an open dense set, and countably many
-balls exhaust `ℝ × E`. -/
+/-- *Generic cubic perturbations leave only birth–death degeneracies.* Let {lean}`f` be a jointly
+$`C^4` one-parameter family of functions on a finite-dimensional real normed space. For a residual
+set of coefficients $`p`, the family $`f(t) - \operatorname{cubicPerturbation}(p)` has only
+birth–death degeneracies on all of $`\mathbb{R} \times E`: the good coefficients for each closed
+ball form an open dense set, and countably many balls exhaust $`\mathbb{R} \times E`. -/
 theorem mem_residual_setOf_hasBirthDeathCriticalPointsOn_sub_cubicPerturbation
     (hf : ContDiff ℝ 4 (uncurry f)) :
     {p : CubicCoefficients E |

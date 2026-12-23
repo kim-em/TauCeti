@@ -10,68 +10,75 @@ public import TauCeti.Analysis.Calculus.Morse.Cerf
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Normed.Operator.Splitting.Bordered
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death points of a one-parameter family are isolated degeneracies
 
-Let `f t : E → ℝ` be a one-parameter family of functions on a finite-dimensional real normed space
-`E`, jointly `C³`. Its critical points are the zeros of the parametrized differential
-`G (t, x) = d(f t)_x`, and the family is *transverse* at `(t, x)` when the derivative of `G` there
-is onto (`TauCeti.surjective_fderiv_fderiv_iff`). At a transverse critical point the Hessian has
-corank at most one (`TauCeti.finrank_ker_fderiv_fderiv_le_one`), so a degenerate critical point has
-a kernel line spanned by some `v ≠ 0`. It is a *birth–death point*, or an `A₂` singularity, when
-moreover the third derivative along the kernel does not vanish:
+Let $`f t : E \to \mathbb{R}` be a one-parameter family of functions on a finite-dimensional real
+normed space $`E`, jointly $`C^3`. Its critical points are the zeros of the parametrized
+differential $`G (t, x) = d(f t)_x`, and the family is _transverse_ at $`(t, x)` when the derivative
+of $`G` there is onto ({name}`TauCeti.surjective_fderiv_fderiv_iff`). At a transverse critical point
+the Hessian has corank at most one ({name}`TauCeti.finrank_ker_fderiv_fderiv_le_one`), so a
+degenerate critical point has a kernel line spanned by some $`v \ne 0`. It is a _birth–death point_,
+or an $`A_2` singularity, when moreover the third derivative along the kernel does not vanish:
 
-`D³(f t)_x (v, v, v) ≠ 0`.
+$`D^3(f t)_x (v, v, v) \ne 0`.
 
 This is the condition of Cerf's theorem that a generic family satisfies at each of its degenerate
-critical points, besides transversality. The main result of this file is that a birth–death point
-is an **isolated degeneracy** of the family: near it, every other critical point of every nearby
-`f s` is nondegenerate (`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`). The
+critical points, besides transversality. The main result of this file is that a birth–death point is
+an *isolated degeneracy* of the family: near it, every other critical point of every nearby $`f(s)`
+is nondegenerate ({forward}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`). The
 hypotheses are stated so that they also cover a nondegenerate critical point, near which there is
 nothing to prove. Consequently, if the family is transverse and satisfies the cubic condition at
-every critical point of a compact set `K ⊆ ℝ × E`, it has only finitely many degenerate critical
-points in `K` (`TauCeti.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`), and in
-particular only finitely many parameters `t` at which `f t` has a degenerate critical point in `K`.
+every critical point of a compact set $`K \subseteq \mathbb{R} \times E`, it has only finitely many
+degenerate critical points in $`K`
+({forward}`TauCeti.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`), and in
+particular only finitely many parameters $`t` at which $`f(t)` has a degenerate critical point in
+$`K`.
 
-The proof uses two auxiliary linear maps at the birth–death point `(t₀, x₀)`, with `H(t, x)` the
-Hessian of `f t` at `x`, `v` a kernel vector of `H(t₀, x₀)` and `ℓ` a functional with `ℓ v = 1`.
+The proof uses two auxiliary linear maps at the birth–death point $`(t_0, x_0)`, with $`H(t, x)` the
+Hessian of $`f(t)` at $`x`, $`v` a kernel vector of $`H(t_0, x_0)` and $`\mathcal{l}` a functional
+with $`\mathcal{l} v = 1`.
 
-* The **bordered Hessian** `(w, μ) ↦ (H(t, x) w + μ ℓ, ℓ w)` is invertible at `(t₀, x₀)`, by the
-  symmetry of the Hessian, and so near it. Near `(t₀, x₀)`, whenever `H(t, x)` is degenerate, its
-  kernel is spanned by the vector `w(t, x)` read off the kernel section of the bordered Hessian
-  (`ContinuousLinearMap.kerSection`), which tends to `v`
-  (`ContinuousLinearMap.exists_tendsto_eventually_apply_eq_zero`).
-* The map `Ψ ((t, x), w) = (d(f t)_x, H(t, x) w, ℓ w)` has an injective derivative at
-  `((t₀, x₀), v)`: its first component cuts the critical locus transversally along the line of
-  `(0, v)`, and along that line the cubic condition moves `H(t, x) v` off the range of the
-  Hessian. So near `((t₀, x₀), v)` the map `Ψ` takes the value `Ψ ((t₀, x₀), v)` only there,
-  whereas a degenerate critical point `(t, x) ≠ (t₀, x₀)` near `(t₀, x₀)` would give
-  `Ψ ((t, x), w(t, x)) = Ψ ((t₀, x₀), v)`.
+* The *bordered Hessian* $`(w, \mu) \mapsto (H(t, x) w + \mu \mathcal{l}, \mathcal{l} w)` is
+  invertible at $`(t_0, x_0)`, by the symmetry of the Hessian, and so near it. Near $`(t_0, x_0)`,
+  whenever $`H(t, x)` is degenerate, its kernel is spanned by the vector $`w(t, x)` read off the
+  kernel section of the bordered Hessian ({name}`ContinuousLinearMap.kerSection`), which tends to
+  $`v` ({name}`ContinuousLinearMap.exists_tendsto_eventually_apply_eq_zero`).
+* The map $`\Psi ((t, x), w) = (d(f t)_x, H(t, x) w, \mathcal{l} w)` has an injective derivative at
+  $`((t_0, x_0), v)`: its first component cuts the critical locus transversally along the line of
+  $`(0, v)`, and along that line the cubic condition moves $`H(t, x) v` off the range of the
+  Hessian. So near $`((t_0, x_0), v)` the map $`\Psi` takes the value $`\Psi ((t_0, x_0), v)` only
+  there, whereas a degenerate critical point $`(t, x) \ne (t_0, x_0)` near $`(t_0, x_0)` would give
+  $`\Psi ((t, x), w(t, x)) = \Psi ((t_0, x_0), v)`.
 
-The cubic condition cannot be dropped. The family `f t x = t x` on `ℝ` is transverse at `(0, 0)`
-(`TauCeti.surjective_fderiv_fderiv_mul_zero_zero`), but its Hessians all vanish, and every point
-`(0, x)` is a degenerate critical point
-(`TauCeti.not_eventually_isNondegenerateCriticalPoint_mul_zero_zero`). The birth–death family
-`x³ / 3 - s x` of `TauCeti.Analysis.Calculus.Morse.BirthDeath` is the model case: it is transverse
-at its degenerate critical point `(0, 0)` (`TauCeti.surjective_fderiv_fderiv_birthDeathPotential`),
-and its third derivative is `2` (`TauCeti.iteratedDeriv_three_birthDeathPotential`).
+The cubic condition cannot be dropped. The family $`f(t)(x) = t x` on $`\mathbb{R}` is transverse at
+$`(0, 0)` ({forward}`TauCeti.surjective_fderiv_fderiv_mul_zero_zero`), but its Hessians all vanish,
+and every point $`(0, x)` is a degenerate critical point
+({forward}`TauCeti.not_eventually_isNondegenerateCriticalPoint_mul_zero_zero`). The birth–death
+family $`x^3 / 3 - s x` of {module}`TauCeti.Analysis.Calculus.Morse.BirthDeath` is the model case:
+it is transverse at its degenerate critical point $`(0, 0)`
+({name}`TauCeti.surjective_fderiv_fderiv_birthDeathPotential`), and its third derivative is $`2`
+({name}`TauCeti.iteratedDeriv_three_birthDeathPotential`).
 
 ## Main results
 
-* `TauCeti.eq_zero_of_fderiv_fderiv_fderiv_apply_eq_zero`: at a transverse point, one kernel
-  vector `v` of the Hessian with `D³(f t)_x (v, v, v) ≠ 0` gives the cubic condition for the whole
-  kernel.
-* `TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`: near a transverse critical
-  point at which the third derivative does not vanish along the kernel of the Hessian, every other
-  critical point of the family is nondegenerate.
-* `TauCeti.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`: such a family has
-  finitely many degenerate critical points in a compact set.
+* {forward}`TauCeti.eq_zero_of_fderiv_fderiv_fderiv_apply_eq_zero`: at a transverse point, one
+  kernel vector $`v` of the Hessian with $`D^3(f t)_x (v, v, v) \ne 0` gives the cubic condition for
+  the whole kernel.
+* {forward}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`: near a transverse
+  critical point at which the third derivative does not vanish along the kernel of the Hessian,
+  every other critical point of the family is nondegenerate.
+* {forward}`TauCeti.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`: such a family
+  has finitely many degenerate critical points in a compact set.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -87,12 +94,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E �
 
 /-! ### The derivative at a birth–death point -/
 
-/-- **The derivative of the augmented critical-point map is injective at a birth–death point.**
-Here `H₀` stands for the Hessian, symmetric with kernel the line spanned by `v`, `a` for the
-parameter derivative `∂ₜ (d(f t)_x)` of the differential, `D` for the derivative of the Hessian
-in the parameter and the point, and `ℓ v = 1`. The three equations are the vanishing of the
-derivative of `((t, x), w) ↦ (d(f t)_x, H(t, x) w, ℓ w)` at `((t₀, x₀), v)` in the direction
-`(q, η)`. -/
+/-- *The derivative of the augmented critical-point map is injective at a birth–death point.* Here
+{lean}`H₀` stands for the Hessian, symmetric with kernel the line spanned by {lean}`v`, {lean}`a`
+for the parameter derivative $`\partial_t (d(f(t))_x)` of the differential, {lean}`D` for the
+derivative of the Hessian in the parameter and the point, and {lean}`ℓ v = 1`. The three equations
+are the vanishing of the derivative of $`((t, x), w) \mapsto (d(f t)_x, H(t, x) w, \mathcal{l} w)`
+at $`((t_0, x_0), v)` in the direction $`(q, \eta)`. -/
 private theorem eq_zero_of_birthDeath {H₀ : E →L[ℝ] StrongDual ℝ E}
     (hsymm : ∀ u w, H₀ u w = H₀ w u) {v : E} (hv : H₀ v = 0)
     (hker : ∀ u, H₀ u = 0 → ∃ c : ℝ, u = c • v) {a : StrongDual ℝ E} (ha : a v ≠ 0)
@@ -121,11 +128,11 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The augmented critical-point map is locally injective at a birth–death point.** Let `G` be
-the parametrized differential and `H` the Hessian of a family, differentiable at `p`, with
-`dG_p (τ, ξ) = τ a + H p ξ`, and let `v`, `ℓ` and the hypotheses be as in
-`eq_zero_of_birthDeath`. Then the map `(q, w) ↦ (G q, H q w, ℓ w)` takes its value at `(p, v)` at
-no other point near `(p, v)`, since its derivative there is injective. -/
+/-- *The augmented critical-point map is locally injective at a birth–death point.* Let {lean}`G` be
+the parametrized differential and {lean}`H` the Hessian of a family, differentiable at {lean}`p`,
+with $`dG_p(\tau, \xi) = \tau a + H(p) \xi`, and let {lean}`v`, {lean}`ℓ` and the hypotheses be as
+in {name}`eq_zero_of_birthDeath`. Then the map $`(q, w) \mapsto (G q, H q w, \mathcal{l} w)` takes
+its value at $`(p, v)` at no other point near $`(p, v)`, since its derivative there is injective. -/
 private theorem eventually_ne_of_birthDeath {G : ℝ × E → StrongDual ℝ E}
     {H : ℝ × E → E →L[ℝ] StrongDual ℝ E} {p : ℝ × E} (hG : DifferentiableAt ℝ G p)
     (hH : DifferentiableAt ℝ H p) {a : StrongDual ℝ E}
@@ -151,9 +158,9 @@ private theorem eventually_ne_of_birthDeath {G : ℝ × E → StrongDual ℝ E}
   obtain ⟨K, -, hK⟩ := (D.toLinearMap.injective_iff_antilipschitz).1 hinj
   exact hΨ.eventually_ne ⟨K, hK⟩
 
-/-- The case of `TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero` at a degenerate
-critical point, with a nonzero kernel vector `v` of the Hessian: nearby, the Hessians at the other
-critical points are injective. -/
+/-- The case of {forward}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero` at a
+degenerate critical point, with a nonzero kernel vector {lean}`v` of the Hessian: nearby, the
+Hessians at the other critical points are injective. -/
 private theorem eventually_injective_of_birthDeath (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))
     (h3 : ∀ v, fderiv ℝ (fderiv ℝ (f t)) x v = 0 →
@@ -193,10 +200,11 @@ private theorem eventually_injective_of_birthDeath (hf : ContDiffAt ℝ 3 (uncur
   simp only [Prod.mk.injEq]
   exact ⟨⟨hz₀.trans hc.symm, h₁.trans hv.symm⟩, h₂.trans hℓ.symm⟩
 
-/-- **The cubic condition along the kernel line.** At a transverse point, if the Hessian of
-`f t` at `x` has a kernel vector `v` with `D³(f t)_x (v, v, v) ≠ 0`, then no nonzero kernel vector
-`u` has `D³(f t)_x (u, u, u) = 0`, since `u` is a multiple of `v`. So a single such `v` supplies the
-cubic hypothesis of `TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`. -/
+/-- *The cubic condition along the kernel line.* At a transverse point, if the Hessian of
+{lean}`f t` at {lean}`x` has a kernel vector {lean}`v` with $`D^3(f t)_x (v, v, v) \ne 0`, then no
+nonzero kernel vector {lean}`u` has $`D^3(f t)_x (u, u, u) = 0`, since {lean}`u` is a multiple of
+{lean}`v`. So a single such {lean}`v` supplies the cubic hypothesis of
+{forward}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`. -/
 theorem eq_zero_of_fderiv_fderiv_fderiv_apply_eq_zero
     (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x))) {v : E}
@@ -211,13 +219,14 @@ theorem eq_zero_of_fderiv_fderiv_fderiv_apply_eq_zero
   simp [pow_eq_zero_iff, hκ] at hk
   simp [hk]
 
-/-- **Birth–death points are isolated degeneracies.** Let `f t` be a family of functions on a
-finite-dimensional real normed space, jointly `C³` at `(t, x)` and transverse there: the derivative
-of the parametrized differential `(t, x) ↦ d(f t)_x` is onto. Suppose that no nonzero vector `v` of
-the kernel of the Hessian of `f t` at `x` has `D³(f t)_x (v, v, v) = 0`. Then near `(t, x)`, every
-critical point `y` of `f s`, with `(s, y) ≠ (t, x)`, is nondegenerate.
+/-- *Birth–death points are isolated degeneracies.* Let {lean}`f t` be a family of functions on a
+finite-dimensional real normed space, jointly $`C^3` at $`(t, x)` and transverse there: the
+derivative of the parametrized differential $`(t, x) \mapsto d(f t)_x` is onto. Suppose that no
+nonzero vector $`v` of the kernel of the Hessian of {lean}`f t` at {lean}`x` has
+$`D^3(f t)_x (v, v, v) = 0`. Then near $`(t, x)`, every critical point $`y` of $`f(s)`, with
+$`(s, y) \ne (t, x)`, is nondegenerate.
 
-At a critical point the hypotheses say that `(t, x)` is either a nondegenerate critical point or a
+At a critical point the hypotheses say that $`(t, x)` is either a nondegenerate critical point or a
 birth–death point. -/
 theorem eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
@@ -250,11 +259,12 @@ theorem eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero
   filter_upwards [nhdsWithin_le_nhds (hG.continuousAt.eventually_ne hG₀)] with z hz hz₀
   exact absurd hz₀ hz
 
-/-- **A family with only birth–death degeneracies has finitely many of them in a compact set.** Let
-`K ⊆ ℝ × E` be compact and the family jointly `C³` at every point of `K`. Suppose that at every
-critical point in `K` the family is transverse, and no nonzero vector `v` of the kernel of the
-Hessian has `D³(f t)_x (v, v, v) = 0`. Then only finitely many points `(t, x) ∈ K` are degenerate
-critical points of `f t`, so only finitely many parameters `t` have one in `K`. -/
+/-- *A family with only birth–death degeneracies has finitely many of them in a compact set.* Let
+$`K \subseteq \mathbb{R} \times E` be compact and the family jointly $`C^3` at every point of
+{lean}`K`. Suppose that at every critical point in {lean}`K` the family is transverse, and no
+nonzero vector $`v` of the kernel of the Hessian has $`D^3(f t)_x (v, v, v) = 0`. Then only finitely
+many points $`(t, x) \in K` are degenerate critical points of $`f(t)`, so only finitely many
+parameters $`t` have one in {lean}`K`. -/
 theorem finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint {K : Set (ℝ × E)}
     (hK : IsCompact K) (hf : ∀ z ∈ K, ContDiffAt ℝ 3 (uncurry f) z)
     (hs : ∀ z ∈ K, fderiv ℝ (f z.1) z.2 = 0 →
@@ -294,13 +304,13 @@ end FiniteDimensional
 
 /-! ### The cubic condition cannot be dropped -/
 
-/-- The differential of `y ↦ s y` is multiplication by `s`. -/
+/-- The differential of $`y \mapsto s y` is multiplication by {lean}`s`. -/
 private theorem fderiv_mul_left (s y : ℝ) :
     fderiv ℝ (fun y ↦ s * y) y = s • ContinuousLinearMap.id ℝ ℝ := by
   ext
   simp
 
-/-- **The family `f t x = t x` is transverse at `(0, 0)`.** The parameter derivative of its
+/-- *The family $`f(t)(x) = t x` is transverse at $`(0, 0)`.* The parameter derivative of its
 differential is the identity, which is injective on the kernel of every Hessian. -/
 theorem surjective_fderiv_fderiv_mul_zero_zero :
     Surjective (fderiv ℝ (fun w : ℝ × ℝ ↦ fderiv ℝ (fun y ↦ w.1 * y) w.2) (0, 0)) := by
@@ -311,11 +321,11 @@ theorem surjective_fderiv_fderiv_mul_zero_zero :
   simp_rw [fderiv_mul_left, hd.deriv] at hv
   simpa using hv
 
-/-- **Without the cubic condition degeneracies need not be isolated.** The family `f t x = t x` is
-transverse at `(0, 0)` (`TauCeti.surjective_fderiv_fderiv_mul_zero_zero`), but its Hessians all
-vanish, and every point `(0, x)` is a degenerate critical point. Its third derivative vanishes, so
-it does not satisfy the cubic condition of
-`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`. -/
+/-- *Without the cubic condition degeneracies need not be isolated.* The family $`f(t)(x) = t x` is
+transverse at $`(0, 0)` ({name}`TauCeti.surjective_fderiv_fderiv_mul_zero_zero`), but its Hessians
+all vanish, and every point $`(0, x)` is a degenerate critical point. Its third derivative vanishes,
+so it does not satisfy the cubic condition of
+{name}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`. -/
 theorem not_eventually_isNondegenerateCriticalPoint_mul_zero_zero :
     ¬ ∀ᶠ z in 𝓝[≠] ((0 : ℝ), (0 : ℝ)), fderiv ℝ (fun y ↦ z.1 * y) z.2 = 0 →
       IsNondegenerateCriticalPoint (fun y ↦ z.1 * y) z.2 := by

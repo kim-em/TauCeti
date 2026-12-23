@@ -8,53 +8,58 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Gluing.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.DenselyOrdered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactifying local glued Morse trajectories
 
 Record a trajectory through a split hyperbolic box by its entrance and exit points.
 When these lie on transverse Lipschitz discs, their pairs form a half-open arc. Its closure
-adds exactly the broken pair `((g 0, 0), (0, k 0))` and is homeomorphic to a closed interval.
+adds exactly the broken pair $`((g(0), 0), (0, k(0)))` and is homeomorphic to a closed interval.
 The inverse coordinate is the norm of the expanding entrance coordinate divided by the
 box radius. Thus the topology remembers both halves of a broken trajectory.
 
 The contraction construction in
-`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image` supplies every unbroken
+{name}`TauCeti.exists_setOf_mem_splitPassage_source_graph_eq_image` supplies every unbroken
 trajectory, not just a family approaching the broken one. Here it yields a topological boundary
 chart for the local gluing problem. This does not compactify global trajectory spaces or
 assert smoothness of the gluing chart.
 
-For families of discs `g p` and `k p`, indexed by a compact set `S` of parameters, Lipschitz with
-uniform constants and continuous in `p`, the closure of the pairs of all members adds exactly
-their broken pairs, and it is compact. When any two distinct members have disjoint entrance discs
-or disjoint exit discs, that closure is homeomorphic to `[0, r₀] × S`, with the broken pairs at
-the parameter `0`. When the Morse indices of the broken trajectory are not consecutive, `p` ranges
-over pairs of a trajectory into the middle critical point and a trajectory out of it, with `g p`
-depending on the first and `k p` on the second. In the split box, this chart is the model from
+For families of discs $`g(p)` and $`k(p)`, indexed by a compact set $`S` of parameters, Lipschitz
+with uniform constants and continuous in $`p`, the closure of the pairs of all members adds exactly
+their broken pairs, and it is compact. When any two distinct members have disjoint entrance discs or
+disjoint exit discs, that closure is homeomorphic to $`[0, r_0] \times S`, with the broken pairs at
+the parameter $`0`. When the Morse indices of the broken trajectory are not consecutive, $`p` ranges
+over pairs of a trajectory into the middle critical point and a trajectory out of it, with $`g(p)`
+depending on the first and $`k(p)` on the second. In the split box, this chart is the model from
 which a collar along once-broken trajectories is expected to come. When the discs are the graphs
-`y ↦ (g (s, y), y)` and `x ↦ (x, k (t, x))` of maps `g` and `k` Lipschitz jointly in a parameter
-from a proper space and the point, with distinct parameters giving disjoint graphs, these
-hypotheses hold on a small ball of parameters, which gives a chart by `[0, r₀]` times that ball.
+$`y \mapsto (g (s, y), y)` and $`x \mapsto (x, k (t, x))` of maps $`g` and $`k` Lipschitz jointly in
+a parameter from a proper space and the point, with distinct parameters giving disjoint graphs,
+these hypotheses hold on a small ball of parameters, which gives a chart by $`[0, r_0]` times that
+ball.
 
 ## Main results
 
-* `TauCeti.closure_splitGluingPairs`: precisely one broken pair is added.
-* `TauCeti.exists_homeomorph_closure_splitGluingPairs`: a closed interval chart with explicit
-  inverse coordinate and broken endpoint.
-* `TauCeti.isCompact_closure_splitGluingPairs`: compactness of the paired local gluing space.
-* `TauCeti.closure_biUnion_splitGluingPairs`: for a compact family of pairs of discs, precisely
-  the broken pairs of its members are added.
-* `TauCeti.isCompact_closure_biUnion_splitGluingPairs`: for a compact family of pairs of discs,
-  compactness of the closure of their gluing pairs.
-* `TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs`: for a compact family of pairs of
-  discs, a chart by `[0, r₀] × S` with the gluing parameter as first coordinate and the broken
-  pairs at `0`.
-* `TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_prod`: for jointly Lipschitz
+* {forward}`TauCeti.closure_splitGluingPairs`: precisely one broken pair is added.
+* {forward}`TauCeti.exists_homeomorph_closure_splitGluingPairs`: a closed interval chart with
+  explicit inverse coordinate and broken endpoint.
+* {forward}`TauCeti.isCompact_closure_splitGluingPairs`: compactness of the paired local gluing
+  space.
+* {forward}`TauCeti.closure_biUnion_splitGluingPairs`: for a compact family of pairs of discs,
+  precisely the broken pairs of its members are added.
+* {forward}`TauCeti.isCompact_closure_biUnion_splitGluingPairs`: for a compact family of pairs of
+  discs, compactness of the closure of their gluing pairs.
+* {forward}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs`: for a compact family of
+  pairs of discs, a chart by $`[0, r_0] \times S` with the gluing parameter as first coordinate and
+  the broken pairs at $`0`.
+* {forward}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_prod`: for jointly Lipschitz
   families of graphs over proper parameter spaces, such a chart over a small ball of parameters.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing with a pseudo-gradient linear near critical points).
 -/
 
@@ -69,8 +74,8 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
   [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
   {ε r₀ : ℝ} {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
 
-/-- Entrance and exit pairs of unbroken trajectories through the split box, with entrance
-on the graph of `g`, exit on the graph of `k`, and gluing parameter at most `r₀`. -/
+/-- Entrance and exit pairs of unbroken trajectories through the split box, with entrance on the
+graph of {lean}`g`, exit on the graph of {lean}`k`, and gluing parameter at most {lean}`r₀`. -/
 def splitGluingPairs (ε r₀ : ℝ) (g : Eᵤ → Eₛ) (k : Eₛ → Eᵤ) :
     Set (WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (Eₛ × Eᵤ)) :=
   {p | p.1 ∈ (splitPassage ε).source ∧ ‖p.1.snd‖ ≤ r₀ * ε ∧
@@ -84,10 +89,11 @@ theorem mem_splitGluingPairs {p : WithLp 2 (Eₛ × Eᵤ) × WithLp 2 (Eₛ × E
         p.1.fst = g p.1.snd ∧ p.2 = splitPassage ε p.1 ∧ p.2.snd = k p.2.fst :=
   Iff.rfl
 
-/-- **Entrance and exit pairs from an orbit entering the box.** If the orbit through a point `w`
-with `x(w) ≠ 0` enters the box off the stable set, at a point on the graph of `g` whose expanding
-coordinate has norm at most `r₀ * ε` with `r₀ ≤ 1`, and leaves it at a point `v` on the graph of
-`k`, then the entry point and `v` form a pair of `splitGluingPairs ε r₀ g k`. -/
+/-- *Entrance and exit pairs from an orbit entering the box.* If the orbit through a point {lean}`w`
+with $`x(w) \ne 0` enters the box off the stable set, at a point on the graph of {lean}`g` whose
+expanding coordinate has norm at most $`r_0 \cdot \varepsilon` with $`r_0 \le 1`, and leaves it at a
+point {lean}`v` on the graph of {lean}`k`, then the entry point and {lean}`v` form a pair of
+{lean}`splitGluingPairs ε r₀ g k`. -/
 theorem mem_splitGluingPairs_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hr₀₁ : r₀ ≤ 1)
     {w v : WithLp 2 (Eₛ × Eᵤ)} (hw : w.fst ≠ 0)
     (hne : (splitQuadraticFlow (splitEntryTime ε w) w).snd ≠ 0)
@@ -100,9 +106,9 @@ theorem mem_splitGluingPairs_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (h
     ⟨norm_fst_splitQuadraticFlow_splitEntryTime hε hw, hne,
       hsnd.trans (mul_le_of_le_one_left hε.le hr₀₁)⟩, hsnd, hg, hv, hk⟩
 
-/-- If the entrance points over `Ioc 0 r₀` are parametrized by an exhaustive family `w` of the
-sphere of radius `ε`, then the entrance and exit pairs built from `w` over `Ioc 0 δ` are exactly the
-pairs of the split gluing. -/
+/-- If the entrance points over {lean}`Ioc 0 r₀` are parametrized by an exhaustive family {lean}`w`
+of the sphere of radius {lean}`ε`, then the entrance and exit pairs built from {lean}`w` over
+{lean}`Ioc 0 δ` are exactly the pairs of the split gluing. -/
 theorem image_pairs_eq_splitGluingPairs {δ : ℝ} {w : ℝ → Eᵤ}
     (hδr : δ ≤ r₀) (hwnorm : ∀ r ∈ Ioc 0 r₀, ‖w r‖ = ε)
     (himage : {z | z ∈ (splitPassage ε).source ∧ ‖z.snd‖ ≤ r₀ * ε ∧ z.fst = g z.snd ∧
@@ -151,10 +157,10 @@ theorem image_pairs_eq_splitGluingPairs {δ : ℝ} {w : ℝ → Eᵤ}
     rw [hpass hrδ, hFe, ← hexit]
 
 /-- The gluing parametrization of a family of pairs of discs, extended continuously to the gluing
-parameter `0`. Its image over `[0, r₀] × S` consists of the unbroken pairs of all members of the
-family together with their broken pairs, its first coordinate is recovered by the norm of the
-expanding entrance coordinate, and its value at `(r, p)` is a pair of points of the entrance disc
-and the exit disc of the member `p`. -/
+parameter $`0`. Its image over $`[0, r_0] \times S` consists of the unbroken pairs of all members of
+the family together with their broken pairs, its first coordinate is recovered by the norm of the
+expanding entrance coordinate, and its value at $`(r, p)` is a pair of points of the entrance disc
+and the exit disc of the member $`p`. -/
 private theorem exists_splitGluingPairs_family_parametrization [CompleteSpace Eᵤ]
     {P : Type*} [TopologicalSpace P] {S : Set P} {g : P → Eᵤ → Eₛ} {k : P → Eₛ → Eᵤ}
     (hg : ∀ p ∈ S, LipschitzOnWith Kg (g p) (closedBall 0 (r₀ * ε)))
@@ -226,7 +232,7 @@ private theorem exists_splitGluingPairs_family_parametrization [CompleteSpace E�
 
 /-- Extend the paired gluing parametrization continuously to parameter zero. The norm
 coordinate recovers the parameter even at the broken pair. This is the case of a constant family
-in `exists_splitGluingPairs_family_parametrization`. -/
+in {name}`exists_splitGluingPairs_family_parametrization`. -/
 private theorem exists_splitGluingPairs_parametrization [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -281,10 +287,10 @@ section Family
 
 variable {P : Type*} [TopologicalSpace P] {S : Set P}
 
-/-- **The closure of the gluing pairs of a family of discs.** For a compact family of pairs of
+/-- *The closure of the gluing pairs of a family of discs.* For a compact family of pairs of
 discs, Lipschitz with uniform constants and continuous in the parameter, the closure of the
 unbroken entrance and exit pairs of all members of the family adds exactly the broken pairs
-`((g p 0, 0), (0, k p 0))` of the members `p ∈ S`. -/
+$`((g(p, 0), 0), (0, k(p, 0)))` of the members $`p \in S`. -/
 theorem closure_biUnion_splitGluingPairs [CompleteSpace Eᵤ] {g : P → Eᵤ → Eₛ} {k : P → Eₛ → Eᵤ}
     (hg : ∀ p ∈ S, LipschitzOnWith Kg (g p) (closedBall 0 (r₀ * ε)))
     (hgε : ∀ p ∈ S, ∀ y ∈ closedBall 0 (r₀ * ε), ‖g p y‖ = ε)
@@ -341,7 +347,7 @@ theorem isCompact_closure_biUnion_splitGluingPairs [CompleteSpace Eᵤ]
 
 /-- The closure of the paired local gluing space is compact, even when the stable and
 unstable ambient spaces are infinite dimensional. This is the case of a constant family in
-`isCompact_closure_biUnion_splitGluingPairs`. -/
+{name}`isCompact_closure_biUnion_splitGluingPairs`. -/
 theorem isCompact_closure_splitGluingPairs [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -355,16 +361,16 @@ theorem isCompact_closure_splitGluingPairs [CompleteSpace Eᵤ]
       (fun _ _ ↦ hkε) (fun _ _ ↦ continuousOn_const) (fun _ _ ↦ continuousOn_const) hε hr₀₁ hK
       isCompact_univ
 
-/-- **The local compactified gluing space of a family of discs is `[0, r₀] × S`.** Let the
-families of discs `y ↦ (g p y, y)` and `x ↦ (x, k p x)` be Lipschitz with uniform constants and
-continuous in the parameter `p` of a compact set `S`, and suppose that any two distinct members of
-the family have disjoint entrance discs or disjoint exit discs. Then the closure of the unbroken
-entrance and exit pairs of all members is homeomorphic to `[0, r₀] × S`. The first coordinate of
-the inverse is the gluing parameter, the norm of the expanding entrance coordinate divided by the
-box radius; the parameter `0` gives the broken pairs, and a positive parameter `r` paired with `p`
-gives an unbroken pair of the member `p`.
+/-- *The local compactified gluing space of a family of discs is $`[0, r_0] \times S`.* Let the
+families of discs $`y \mapsto (g p y, y)` and $`x \mapsto (x, k p x)` be Lipschitz with uniform
+constants and continuous in the parameter $`p` of a compact set {lean}`S`, and suppose that any two
+distinct members of the family have disjoint entrance discs or disjoint exit discs. Then the closure
+of the unbroken entrance and exit pairs of all members is homeomorphic to $`[0, r_0] \times S`. The
+first coordinate of the inverse is the gluing parameter, the norm of the expanding entrance
+coordinate divided by the box radius; the parameter $`0` gives the broken pairs, and a positive
+parameter $`r` paired with $`p` gives an unbroken pair of the member $`p`.
 
-In the gluing of broken trajectories, `p` ranges over pairs of a trajectory into the middle
+In the gluing of broken trajectories, $`p` ranges over pairs of a trajectory into the middle
 critical point and a trajectory out of it. In the split box, this is the model chart from which a
 collar along once-broken trajectories is expected to come. -/
 theorem exists_homeomorph_closure_biUnion_splitGluingPairs [CompleteSpace Eᵤ]
@@ -423,7 +429,7 @@ theorem exists_homeomorph_closure_biUnion_splitGluingPairs [CompleteSpace Eᵤ]
 /-- The local compactified gluing space is a closed interval. Its inverse gluing coordinate
 is the expanding entrance norm divided by the box radius, and parameter zero is the broken
 trajectory. The assertion includes all unbroken pairs in the prescribed range. This is the case of
-a constant family in `exists_homeomorph_closure_biUnion_splitGluingPairs`. -/
+a constant family in {name}`exists_homeomorph_closure_biUnion_splitGluingPairs`. -/
 theorem exists_homeomorph_closure_splitGluingPairs [CompleteSpace Eᵤ]
     (hg : LipschitzOnWith Kg g (closedBall 0 (r₀ * ε)))
     (hgε : ∀ y ∈ closedBall 0 (r₀ * ε), ‖g y‖ = ε)
@@ -462,16 +468,17 @@ section ProdFamily
 variable {P Q : Type*} [NormedAddCommGroup P] [ProperSpace P] [NormedAddCommGroup Q]
   [ProperSpace Q]
 
-/-- **The local compactified gluing space of jointly Lipschitz families of graphs.** Let
-`g : P × Eᵤ → Eₛ` and `k : Q × Eₛ → Eᵤ` be Lipschitz on closed balls of radii `δ₁` and `δ₂`, with
-values on the spheres of radius `ε`, so that `y ↦ (g (s, y), y)` and `x ↦ (x, k (t, x))` are
-families of graphs in the entrance and exit faces, indexed by parameters in proper spaces. Suppose
-that distinct parameters give disjoint graphs. Then there are radii `r₀ ≤ 1` and `ρ` such that a
-parameter in the closed ball `S` of radius `ρ` in `P × Q` together with a point of norm at most
-`r₀ * ε` lies in the domains of `g` and `k`, and such that the closure of the entrance and exit
-pairs of the members `(s, t)` of `S` is homeomorphic to `[0, r₀] × S`, with the gluing parameter as
-first inverse coordinate and the broken pairs at the parameter `0`. This closure adds exactly the
-broken pairs of the members of `S`. -/
+/-- *The local compactified gluing space of jointly Lipschitz families of graphs.* Let
+$`g : P \times E_u \to E_s` and $`k : Q \times E_s \to E_u` be Lipschitz on closed balls of radii
+{lean}`δ₁` and {lean}`δ₂`, with values on the spheres of radius {lean}`ε`, so that
+$`y \mapsto (g (s, y), y)` and $`x \mapsto (x, k (t, x))` are families of graphs in the entrance and
+exit faces, indexed by parameters in proper spaces. Suppose that distinct parameters give disjoint
+graphs. Then there are radii $`r_0 \le 1` and $`\rho` such that a parameter in the closed ball $`S`
+of radius $`\rho` in $`P \times Q` together with a point of norm at most $`r_0 \cdot \varepsilon`
+lies in the domains of {lean}`g` and {lean}`k`, and such that the closure of the entrance and exit
+pairs of the members $`(s, t)` of $`S` is homeomorphic to $`[0, r_0] \times S`, with the gluing
+parameter as first inverse coordinate and the broken pairs at the parameter $`0`. This closure adds
+exactly the broken pairs of the members of $`S`. -/
 theorem exists_homeomorph_closure_biUnion_splitGluingPairs_prod [CompleteSpace Eᵤ]
     {g : P × Eᵤ → Eₛ} {k : Q × Eₛ → Eᵤ} {δ₁ δ₂ : ℝ}
     (hg : LipschitzOnWith Kg g (closedBall 0 δ₁)) (hgε : ∀ q ∈ closedBall 0 δ₁, ‖g q‖ = ε)

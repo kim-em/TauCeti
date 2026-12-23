@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.HessianFlow
 public import TauCeti.Analysis.ODE.ExponentialDichotomy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential bounds for a linearized Morse flow
@@ -17,24 +20,24 @@ positive rate.  At a nondegenerate critical point these are the complementary st
 linear subspaces, so the bounds form an exponential dichotomy.
 
 This is the quantitative hyperbolicity estimate used by the Lyapunov--Perron proof of the local
-stable-manifold theorem.  The subspaces and the qualitative identification of their asymptotic
-sets are provided by `TauCeti.Analysis.Calculus.Morse.SpectralSplitting` and
-`TauCeti.Analysis.Calculus.Morse.HessianFlow`; this file supplies the uniform spectral gap that
-turns convergence into contraction.
+stable-manifold theorem. The subspaces and the qualitative identification of their asymptotic sets
+are provided by {module}`TauCeti.Analysis.Calculus.Morse.SpectralSplitting` and
+{module}`TauCeti.Analysis.Calculus.Morse.HessianFlow`; this file supplies the uniform spectral gap
+that turns convergence into contraction.
 
 ## Main declaration
 
-* `ContDiffAt.exists_linearized_flow_exponential_bounds`: the stable and unstable linearized
-  flows contract exponentially with a common positive rate.
-* `ContDiffAt.exists_stableProjection_exponential_bounds`: the same estimates in the projection
-  form consumed by the Lyapunov--Perron construction.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_stableProjection_exponential_bounds`: the
+* {forward}`ContDiffAt.exists_linearized_flow_exponential_bounds`: the stable and unstable
+  linearized flows contract exponentially with a common positive rate.
+* {forward}`ContDiffAt.exists_stableProjection_exponential_bounds`: the same estimates in the
+  projection form consumed by the Lyapunov--Perron construction.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_stableProjection_exponential_bounds`: the
   projection-form estimates specialized to the canonical projection at a nondegenerate critical
   point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -77,7 +80,7 @@ theorem exists_linearized_flow_exponential_bounds (hf : ContDiffAt ℝ 2 f x) :
         (hf.mem_unstableLinearSubspace_iff.mp hv))
 
 /-- When the Hessian is injective, the stable projection gives an exponential dichotomy for the
-negative Hessian operator. The common constant `K` absorbs the operator norms of the projection
+negative Hessian operator. The common constant $`K` absorbs the operator norms of the projection
 and its complementary projection. -/
 theorem exists_stableProjection_exponential_bounds (hf : ContDiffAt ℝ 2 f x)
     (hker : LinearMap.ker (hessianOperator f x).toLinearMap = ⊥) :

@@ -9,6 +9,8 @@ public import TauCeti.Dynamics.Flow.ConnectingOrbit
 public import TauCeti.Analysis.Calculus.Gradient
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso true
+
 /-!
 # Regular levels along connecting gradient trajectories
 
@@ -23,7 +25,7 @@ through a rest point and continue. This regularity is the differential input for
 slice the smooth structure used in Morse trajectory spaces.
 
 The trajectory-space construction follows M. Audin and M. Damian,
-*Morse Theory and Floer Homology*, Chapter 2.
+_Morse Theory and Floer Homology_, Chapter 2.
 -/
 
 public section

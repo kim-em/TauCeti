@@ -33,7 +33,9 @@ open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The rank-one iterated gradient built from {forward_lean}`(v : Fin (k + 1) → E)`: $`v(0)` at
-index $`0`, and `w ↦ ⟪v (Fin.last (k + 1)), w⟫_ℝ • rankOne k (Fin.init v)` at index $`k + 1`. -/
+index $`0`, and
+{forward_lean}`fun w ↦ ⟪(v : Fin (k + 2) → E) (Fin.last (k + 1)), w⟫_ℝ • rankOne k (Fin.init v)`
+at index $`k + 1`. -/
 def rankOne : (k : ℕ) → (Fin (k + 1) → E) → IteratedGradient E k
   | 0, v => v 0
   | k + 1, v => (innerSL ℝ (v (Fin.last (k + 1)))).smulRight (rankOne k (Fin.init v))

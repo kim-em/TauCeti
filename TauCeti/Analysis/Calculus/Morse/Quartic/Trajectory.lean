@@ -10,53 +10,62 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Homeomorph.Quotient
 public import TauCeti.Analysis.Calculus.Morse.Quartic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory spaces of the Euclidean quartic in time-shift coordinates
 
-The Euclidean quartic `quarticWellSum y = ∑ i, (yᵢ² - 1)² / 4` on `ι → ℝ` has the points of
-`{-1, 0, 1}^ι` as critical points, and its negative gradient flow keeps the cube `[-1, 1]^ι`
-invariant, acting by the one-dimensional flow `TauCeti.intervalBaseFlow 1` in each coordinate
-(`TauCeti.Analysis.Calculus.Morse.Quartic.Basic`). This file describes its spaces of connecting
-trajectories in the cube explicitly.
+The Euclidean quartic $`\operatorname{quarticWellSum}(y) = \sum_i (y_i^2 - 1)^2 / 4` on
+$`\iota \to \mathbb{R}` has the points of $`\{-1, 0, 1\}^{\iota}` as critical points, and its
+negative gradient flow keeps the cube $`[-1, 1]^{\iota}` invariant, acting by the one-dimensional
+flow {lean}`TauCeti.intervalBaseFlow 1` in each coordinate
+({module}`TauCeti.Analysis.Calculus.Morse.Quartic.Basic`). This file describes its spaces of
+connecting trajectories in the cube explicitly.
 
-Let `p` and `q` be critical points. The set of points of the cube whose trajectory runs from `p`
-to `q` (`TauCeti.quarticConnectingSet p q`, the intersection of the unstable set of `p` and the
-stable set of `q` with the cube) is nonempty exactly when `q` is obtained from `p` by replacing
-some zero coordinates by `±1` (`TauCeti.quarticConnectingSet_nonempty_iff`). The coordinates in
-which `p` and `q` differ, `{i // p i ≠ q i}`, are the *moving* coordinates: along a trajectory
-from `p` to `q` each of them travels from `0` to `q i` along the reference orbit
-`TauCeti.intervalBaseOrbit 1`, while the other coordinates stay at `p i`. A point of the
-connecting set is therefore determined by the times `τ j` at which its moving coordinates sit on
+Let $`p` and $`q` be critical points. The set of points of the cube whose trajectory runs from $`p`
+to $`q` ({forward_lean}`TauCeti.quarticConnectingSet p q`, the intersection of the unstable set of
+$`p` and the stable set of $`q` with the cube) is nonempty exactly when $`q` is obtained from $`p`
+by replacing some zero coordinates by $`\pm1`
+({forward}`TauCeti.quarticConnectingSet_nonempty_iff`). The coordinates in which $`p` and $`q`
+differ, $`\{i \mid p(i) \ne q(i)\}`, are the _moving_ coordinates: along a trajectory from $`p` to
+$`q` each of them travels from $`0` to $`q(i)` along the reference orbit
+{lean}`TauCeti.intervalBaseOrbit 1`, while the other coordinates stay at $`p(i)`. A point of the
+connecting set is therefore determined by the times $`\tau j` at which its moving coordinates sit on
 the reference orbit:
 
-`quarticTrajectoryPoint p q τ i = q i * intervalBaseOrbit 1 (τ i)` for `p i ≠ q i`,
+$`\operatorname{quarticTrajectoryPoint}(p, q, \tau)(i) = q(i) \cdot \operatorname{intervalBaseOrbit}(1, \tau(i))`
+for $`p i \ne q i`,
 
-and `p i` otherwise. These *time shifts* are recovered by the time coordinate
-`U(t) = log t - (1 / 2) log (1 - t²)` of the one-dimensional flow, applied to `|y i| = q i * y i`
-(`TauCeti.quarticTimeShift`). The time-shift chart is a bijection from `{i // p i ≠ q i} → ℝ`
-onto the connecting set (`TauCeti.bijOn_quarticTrajectoryPoint`), and the flow acts on it by
-translation along the diagonal (`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint`): every
-coordinate advances at unit rate, which is the rate of `U` along the flow. Consequently:
+and $`p(i)` otherwise. These _time shifts_ are recovered by the time coordinate
+$`U(t) = \log t - (1 / 2) \log (1 - t^2)` of the one-dimensional flow, applied to
+$`|y(i)| = q(i) \cdot y(i)` ({forward}`TauCeti.quarticTimeShift`). The time-shift chart is a
+bijection from $`\{i \mid p(i) \ne q(i)\} \to \mathbb{R}` onto the connecting set
+({forward}`TauCeti.bijOn_quarticTrajectoryPoint`), and the flow acts on it by translation along the
+diagonal ({forward}`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint`): every coordinate advances
+at unit rate, which is the rate of $`U` along the flow. Consequently:
 
-* every negative gradient trajectory of the quartic from `p` to `q` staying in the cube is
-  `t ↦ quarticTrajectoryPoint p q (t + τ)` for unique time shifts `τ`
-  (`TauCeti.existsUnique_eq_quarticTrajectoryPoint_of_isIntegralCurve`);
-* two points of the connecting set lie on the same trajectory exactly when their time shifts
-  differ by a constant (`TauCeti.exists_quarticWellSumFlow_eq_iff`), so the space of
-  unparametrized trajectories from `p` to `q` is the quotient of `{i // p i ≠ q i} → ℝ` by the
-  line of constant vectors (`TauCeti.quarticConnectingOrbitEquiv`);
+* every negative gradient trajectory of the quartic from $`p` to $`q` staying in the cube is
+  $`t \mapsto \operatorname{quarticTrajectoryPoint}(p, q, t + \tau)` for unique time shifts $`\tau`
+  ({forward}`TauCeti.existsUnique_eq_quarticTrajectoryPoint_of_isIntegralCurve`);
+* two points of the connecting set lie on the same trajectory exactly when their time shifts differ
+  by a constant ({forward}`TauCeti.exists_quarticWellSumFlow_eq_iff`), so the space of
+  unparametrized trajectories from $`p` to $`q` is the quotient of
+  $`\{i \mid p(i) \ne q(i)\} \to \mathbb{R}` by the line of constant vectors
+  ({forward}`TauCeti.quarticConnectingOrbitEquiv`);
 * the number of moving coordinates is the index difference
-  `morseIndex quarticWellSum p - morseIndex quarticWellSum q`
-  (`TauCeti.ncard_setOf_ne_add_morseIndex_quarticWellSum`), so for `p ≠ q` the space of
-  unparametrized trajectories has dimension `morseIndex p - morseIndex q - 1`
-  (`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`).
+  $`\operatorname{morseIndex}(\operatorname{quarticWellSum}, p) - \operatorname{morseIndex}(\operatorname{quarticWellSum}, q)`
+  ({forward}`TauCeti.ncard_setOf_ne_add_morseIndex_quarticWellSum`), so for $`p \ne q` the space of
+  unparametrized trajectories has dimension
+  $`\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1`
+  ({forward}`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`).
 
 These identifications are topological. The time shifts are continuous on the connecting set, with
 the topology of the cube, so the time-shift chart is a homeomorphism onto it
-(`TauCeti.quarticTimeShiftHomeomorph`), and the space of unparametrized trajectories, with the
-quotient topology, is homeomorphic to the time shifts modulo constants
-(`TauCeti.quarticConnectingOrbitHomeomorph`).
+({forward}`TauCeti.quarticTimeShiftHomeomorph`), and the space of unparametrized trajectories, with
+the quotient topology, is homeomorphic to the time shifts modulo constants
+({forward}`TauCeti.quarticConnectingOrbitHomeomorph`).
 
 These are the open strata of the compactified trajectory spaces of the quartic on the cube, the
 standard model for the comparison of Morse chains with cellular chains: a trajectory breaks when
@@ -65,29 +74,34 @@ time shifts tend to infinity.
 
 ## Main definitions
 
-* `TauCeti.quarticConnectingSet p q`: the points of the cube on trajectories from `p` to `q`.
-* `TauCeti.quarticTrajectoryPoint p q τ` and `TauCeti.quarticTimeShift p q y`: the time-shift chart
-  of the connecting set and its inverse.
-* `TauCeti.quarticTimeShiftEquiv`: the time-shift chart as an equivalence between the connecting
-  set and `{i // p i ≠ q i} → ℝ`.
-* `TauCeti.quarticConnectingOrbitSetoid p q`: lying on the same trajectory.
-* `TauCeti.quarticTimeShiftHomeomorph`, `TauCeti.quarticConnectingOrbitHomeomorph`: the time-shift
-  chart and its quotient by the flow, as homeomorphisms.
+* {forward_lean}`TauCeti.quarticConnectingSet p q`: the points of the cube on trajectories from $`p`
+  to $`q`.
+* {forward_lean}`TauCeti.quarticTrajectoryPoint p q τ` and
+  {forward_lean}`TauCeti.quarticTimeShift p q y`: the time-shift chart of the connecting set and its
+  inverse.
+* {forward}`TauCeti.quarticTimeShiftEquiv`: the time-shift chart as an equivalence between the
+  connecting set and $`\{i \mid p(i) \ne q(i)\} \to \mathbb{R}`.
+* {forward_lean}`TauCeti.quarticConnectingOrbitSetoid p q`: lying on the same trajectory.
+* {forward}`TauCeti.quarticTimeShiftHomeomorph`,
+  {forward}`TauCeti.quarticConnectingOrbitHomeomorph`: the time-shift chart and its quotient by the
+  flow, as homeomorphisms.
 
 ## Main results
 
-* `TauCeti.quarticConnectingSet_nonempty_iff`: which critical points are joined by trajectories.
-* `TauCeti.bijOn_quarticTrajectoryPoint`, `TauCeti.invOn_quarticTimeShift_quarticTrajectoryPoint`:
-  the time-shift chart.
-* `TauCeti.quarticWellSumFlow_quarticTrajectoryPoint`: the flow translates the time shifts.
-* `TauCeti.existsUnique_eq_quarticTrajectoryPoint_of_isIntegralCurve`,
-  `TauCeti.isIntegralCurve_quarticTrajectoryPoint`: the parametrized trajectories.
-* `TauCeti.quarticConnectingOrbitEquiv`: the unparametrized trajectories are the time shifts
-  modulo constants.
-* `TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`: their dimension is
-  the index difference minus one.
-* `TauCeti.nonempty_homeomorph_quotient_quarticConnectingOrbitSetoid_fin`: for `p ≠ q` the space
-  of unparametrized trajectories is homeomorphic to `ℝ^(morseIndex p - morseIndex q - 1)`.
+* {forward}`TauCeti.quarticConnectingSet_nonempty_iff`: which critical points are joined by
+  trajectories.
+* {forward}`TauCeti.bijOn_quarticTrajectoryPoint`,
+  {forward}`TauCeti.invOn_quarticTimeShift_quarticTrajectoryPoint`: the time-shift chart.
+* {forward}`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint`: the flow translates the time shifts.
+* {forward}`TauCeti.existsUnique_eq_quarticTrajectoryPoint_of_isIntegralCurve`,
+  {forward}`TauCeti.isIntegralCurve_quarticTrajectoryPoint`: the parametrized trajectories.
+* {forward}`TauCeti.quarticConnectingOrbitEquiv`: the unparametrized trajectories are the time
+  shifts modulo constants.
+* {forward}`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`: their
+  dimension is the index difference minus one.
+* {forward}`TauCeti.nonempty_homeomorph_quotient_quarticConnectingOrbitSetoid_fin`: for $`p \ne q`
+  the space of unparametrized trajectories is homeomorphic to
+  $`\mathbb{R}^{\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1}`.
 
 ## References
 
@@ -109,11 +123,12 @@ variable {ι : Type*} {p q y : ι → ℝ}
 
 /-! ### The time-shift chart -/
 
-/-- The **time-shift chart** of the trajectories from `p` to `q` of the Euclidean quartic: the
-point whose coordinates `i` with `p i ≠ q i` are `q i * intervalBaseOrbit 1 (τ i)`, and whose
-other coordinates are `p i`. For critical points with `q` obtained from `p` by replacing zero
-coordinates by `±1`, it parametrizes the points of the cube on trajectories from `p` to `q`
-(`TauCeti.bijOn_quarticTrajectoryPoint`). -/
+/-- The *time-shift chart* of the trajectories from {lean}`p` to {lean}`q` of the Euclidean quartic:
+the point whose coordinates $`i` with $`p i \ne q i` are
+$`q(i) \cdot \operatorname{intervalBaseOrbit}(1, \tau(i))`, and whose other coordinates are $`p(i)`.
+For critical points with {lean}`q` obtained from {lean}`p` by replacing zero coordinates by $`\pm1`,
+it parametrizes the points of the cube on trajectories from {lean}`p` to {lean}`q`
+({forward}`TauCeti.bijOn_quarticTrajectoryPoint`). -/
 def quarticTrajectoryPoint (p q : ι → ℝ) (τ : {i // p i ≠ q i} → ℝ) : ι → ℝ :=
   fun i ↦ if h : p i = q i then p i else q i * intervalBaseOrbit 1 (τ ⟨i, h⟩)
 
@@ -131,10 +146,10 @@ theorem quarticTrajectoryPoint_apply_coe (τ : {i // p i ≠ q i} → ℝ) (j : 
     quarticTrajectoryPoint p q τ j = q j * intervalBaseOrbit 1 (τ j) :=
   quarticTrajectoryPoint_apply_of_ne τ j.property
 
-/-- The **time shifts** of a point `y` on a trajectory from `p` to `q`: the time coordinate
-`TauCeti.intervalBaseTimeCoordinate` of `|y j| = q j * y j` in each coordinate `j` with
-`p j ≠ q j`. They invert the time-shift chart
-(`TauCeti.invOn_quarticTimeShift_quarticTrajectoryPoint`). -/
+/-- The *time shifts* of a point {lean}`y` on a trajectory from {lean}`p` to {lean}`q`: the time
+coordinate {name}`TauCeti.intervalBaseTimeCoordinate` of $`|y(j)| = q(j) \cdot y(j)` in each
+coordinate $`j` with $`p j \ne q j`. They invert the time-shift chart
+({forward}`TauCeti.invOn_quarticTimeShift_quarticTrajectoryPoint`). -/
 def quarticTimeShift (p q y : ι → ℝ) : {i // p i ≠ q i} → ℝ :=
   fun j ↦ intervalBaseTimeCoordinate (q j * y j)
 
@@ -143,7 +158,8 @@ theorem quarticTimeShift_apply (p q y : ι → ℝ) (j : {i // p i ≠ q i}) :
     quarticTimeShift p q y j = intervalBaseTimeCoordinate (q j * y j) :=
   (rfl)
 
-/-- A moving coordinate of a critical point `q` with `p i ≠ q i → p i = 0` is `±1`. -/
+/-- A moving coordinate of a critical point {lean}`q` with {lean}`p i ≠ q i → p i = 0` is $`\pm1`.
+-/
 theorem eq_neg_one_or_eq_one_of_ne (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) {i : ι} (h : p i ≠ q i) : q i = -1 ∨ q i = 1 := by
   rcases hq i with h' | h' | h'
@@ -155,8 +171,8 @@ private theorem mul_self_eq_one_of_ne (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i 
     (hpq : ∀ i, p i ≠ q i → p i = 0) {i : ι} (h : p i ≠ q i) : q i * q i = 1 := by
   rcases eq_neg_one_or_eq_one_of_ne hq hpq h with h' | h' <;> norm_num [h']
 
-/-- If `q` is a critical point of the quartic and `p` agrees with `q` off its zero coordinates,
-then `p` is a critical point too. -/
+/-- If {lean}`q` is a critical point of the quartic and {lean}`p` agrees with {lean}`q` off its zero
+coordinates, then {lean}`p` is a critical point too. -/
 theorem forall_eq_neg_one_or_eq_zero_or_eq_one_left
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0) :
     ∀ i, p i = -1 ∨ p i = 0 ∨ p i = 1 := fun i ↦ by
@@ -164,7 +180,7 @@ theorem forall_eq_neg_one_or_eq_zero_or_eq_one_left
   · exact h ▸ hq i
   · exact .inr (.inl (hpq i h))
 
-/-- The time shifts of the point with time shifts `τ` are `τ`. -/
+/-- The time shifts of the point with time shifts {lean}`τ` are {lean}`τ`. -/
 @[simp]
 theorem quarticTimeShift_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) (τ : {i // p i ≠ q i} → ℝ) :
@@ -179,9 +195,9 @@ theorem quarticTrajectoryPoint_injective (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q
 
 /-! ### Connecting trajectories -/
 
-/-- The points of the cube `[-1, 1]^ι` whose trajectory under the negative gradient flow of the
-Euclidean quartic runs from `p` to `q`: the intersection of the cube with the unstable set of `p`
-and the stable set of `q`. -/
+/-- The points of the cube $`[-1, 1]^{\iota}` whose trajectory under the negative gradient flow of
+the Euclidean quartic runs from {lean}`p` to {lean}`q`: the intersection of the cube with the
+unstable set of {lean}`p` and the stable set of {lean}`q`. -/
 def quarticConnectingSet (p q : ι → ℝ) : Set (ι → ℝ) :=
   {y | y ∈ Icc (-1) 1 ∧ Tendsto (fun s ↦ quarticWellSumFlow s y) atBot (𝓝 p) ∧
     Tendsto (fun s ↦ quarticWellSumFlow s y) atTop (𝓝 q)}
@@ -206,7 +222,7 @@ theorem apply_eq_of_mem_quarticConnectingSet (hy : y ∈ quarticConnectingSet p 
   · exact h1.symm
 
 /-- A moving coordinate of a point on a trajectory in the cube satisfies
-`q i * y i = |y i| ∈ (0, 1)`. -/
+$`q(i) \cdot y(i) = |y(i)| \in (0, 1)`. -/
 theorem mul_mem_Ioo_of_mem_quarticConnectingSet (hy : y ∈ quarticConnectingSet p q) {i : ι}
     (h : p i ≠ q i) : q i * y i ∈ Ioo 0 1 := by
   rcases (tendsto_quarticWellSumFlow_atBot_atTop_iff hy.1).1 hy.2 i with ⟨hy', h0, hs⟩ | ⟨-, h1, h2⟩
@@ -216,8 +232,8 @@ theorem mul_mem_Ioo_of_mem_quarticConnectingSet (hy : y ∈ quarticConnectingSet
   · exact absurd (h1.trans h2.symm) h
 
 /-- The target of a trajectory in the cube is a critical point of the quartic, obtained from the
-source by replacing some zero coordinates by `±1`; so the source is a critical point too
-(`TauCeti.forall_eq_neg_one_or_eq_zero_or_eq_one_left`). -/
+source by replacing some zero coordinates by $`\pm1`; so the source is a critical point too
+({name}`TauCeti.forall_eq_neg_one_or_eq_zero_or_eq_one_left`). -/
 theorem forall_eq_or_eq_of_mem_quarticConnectingSet (hy : y ∈ quarticConnectingSet p q) :
     (∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) ∧ ∀ i, p i ≠ q i → p i = 0 := by
   have h := (tendsto_quarticWellSumFlow_atBot_atTop_iff hy.1).1 hy.2
@@ -231,7 +247,7 @@ theorem forall_eq_or_eq_of_mem_quarticConnectingSet (hy : y ∈ quarticConnectin
     · exact h0
     · exact absurd (h1.trans h2.symm) hi
 
-/-- The point with time shifts `τ` lies in the cube. -/
+/-- The point with time shifts {lean}`τ` lies in the cube. -/
 theorem quarticTrajectoryPoint_mem_Icc (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0)
     (τ : {i // p i ≠ q i} → ℝ) : quarticTrajectoryPoint p q τ ∈ Icc (-1) 1 := by
@@ -246,7 +262,8 @@ theorem quarticTrajectoryPoint_mem_Icc (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i
         simp only [h', mem_Icc] <;> constructor <;> linarith [ho.1, ho.2]
   exact ⟨fun i ↦ (hmem i).1, fun i ↦ (hmem i).2⟩
 
-/-- **The flow translates the time shifts**: flowing for time `s` adds `s` to every time shift. -/
+/-- *The flow translates the time shifts*: flowing for time {lean}`s` adds {lean}`s` to every time
+shift. -/
 theorem quarticWellSumFlow_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (s : ℝ) (τ : {i // p i ≠ q i} → ℝ) :
     quarticWellSumFlow s (quarticTrajectoryPoint p q τ) =
@@ -259,7 +276,7 @@ theorem quarticWellSumFlow_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i 
   · rw [quarticTrajectoryPoint_apply_of_ne _ h, quarticTrajectoryPoint_apply_of_ne _ h]
     rcases hq i with h' | h' | h' <;> simp [h', intervalBaseFlow_neg]
 
-/-- The point with time shifts `τ` lies on a trajectory from `p` to `q`. -/
+/-- The point with time shifts {lean}`τ` lies on a trajectory from {lean}`p` to {lean}`q`. -/
 theorem quarticTrajectoryPoint_mem_quarticConnectingSet (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0)
     (τ : {i // p i ≠ q i} → ℝ) : quarticTrajectoryPoint p q τ ∈ quarticConnectingSet p q := by
@@ -282,7 +299,7 @@ theorem quarticTrajectoryPoint_mem_quarticConnectingSet (hq : ∀ i, q i = -1 �
       rw [sign_pos (by linarith [ho.1])]
       norm_num
 
-/-- **Points on connecting trajectories are given by their time shifts.** -/
+/-- *Points on connecting trajectories are given by their time shifts.* -/
 @[simp]
 theorem quarticTrajectoryPoint_quarticTimeShift (hy : y ∈ quarticConnectingSet p q) :
     quarticTrajectoryPoint p q (quarticTimeShift p q y) = y := by
@@ -296,27 +313,27 @@ theorem quarticTrajectoryPoint_quarticTimeShift (hy : y ∈ quarticConnectingSet
       ← mul_assoc, mul_self_eq_one_of_ne hq hpq hi, one_mul]
 
 /-- The time shifts and the time-shift chart are inverse bijections between the connecting set
-and `{i // p i ≠ q i} → ℝ`. -/
+and {lean}`{i // p i ≠ q i} → ℝ`. -/
 theorem invOn_quarticTimeShift_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     InvOn (quarticTimeShift p q) (quarticTrajectoryPoint p q) univ (quarticConnectingSet p q) :=
   ⟨fun τ _ ↦ quarticTimeShift_quarticTrajectoryPoint hq hpq τ,
     fun _ hy ↦ quarticTrajectoryPoint_quarticTimeShift hy⟩
 
-/-- **The time-shift chart of the connecting trajectories.** For critical points `p` and `q` of
-the Euclidean quartic, with `q` obtained from `p` by replacing some zero coordinates by `±1`, the
-time-shift chart is a bijection from `{i // p i ≠ q i} → ℝ` onto the points of the cube on
-trajectories from `p` to `q`. -/
+/-- *The time-shift chart of the connecting trajectories.* For critical points {lean}`p` and
+{lean}`q` of the Euclidean quartic, with {lean}`q` obtained from {lean}`p` by replacing some zero
+coordinates by $`\pm1`, the time-shift chart is a bijection from {lean}`{i // p i ≠ q i} → ℝ` onto
+the points of the cube on trajectories from {lean}`p` to {lean}`q`. -/
 theorem bijOn_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     BijOn (quarticTrajectoryPoint p q) univ (quarticConnectingSet p q) :=
   (invOn_quarticTimeShift_quarticTrajectoryPoint hq hpq).bijOn
     (fun τ _ ↦ quarticTrajectoryPoint_mem_quarticConnectingSet hq hpq τ) (mapsTo_univ _ _)
 
-/-- **Critical points joined by trajectories in the cube.** There is a trajectory from `p` to `q`
-in the cube exactly when `q` is a critical point of the Euclidean quartic obtained from `p` by
-replacing some zero coordinates by `±1`; then `p` is a critical point too
-(`TauCeti.forall_eq_neg_one_or_eq_zero_or_eq_one_left`). -/
+/-- *Critical points joined by trajectories in the cube.* There is a trajectory from {lean}`p` to
+{lean}`q` in the cube exactly when {lean}`q` is a critical point of the Euclidean quartic obtained
+from {lean}`p` by replacing some zero coordinates by $`\pm1`; then {lean}`p` is a critical point too
+({name}`TauCeti.forall_eq_neg_one_or_eq_zero_or_eq_one_left`). -/
 theorem quarticConnectingSet_nonempty_iff :
     (quarticConnectingSet p q).Nonempty ↔
       (∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) ∧ ∀ i, p i ≠ q i → p i = 0 :=
@@ -337,8 +354,8 @@ section Parametrized
 
 variable [Fintype ι]
 
-/-- A negative gradient trajectory of the Euclidean quartic staying in the cube `[-1, 1]^ι` and
-running from `p` to `q` passes at time `0` through the connecting set. -/
+/-- A negative gradient trajectory of the Euclidean quartic staying in the cube $`[-1, 1]^{\iota}`
+and running from {lean}`p` to {lean}`q` passes at time $`0` through the connecting set. -/
 theorem mem_quarticConnectingSet_of_isIntegralCurve {γ : ℝ → ι → ℝ}
     (hγ : IsIntegralCurve γ (fun _ z i ↦ -∇ (intervalBasePotential 1) (z i)))
     (hmem : ∀ t, γ t ∈ Icc (-1) 1) (hbot : Tendsto γ atBot (𝓝 p))
@@ -346,8 +363,9 @@ theorem mem_quarticConnectingSet_of_isIntegralCurve {γ : ℝ → ι → ℝ}
   have hγ' := eq_quarticWellSumFlow_of_isIntegralCurve hγ hmem
   exact ⟨hmem 0, hγ' ▸ hbot, hγ' ▸ htop⟩
 
-/-- The curve `t ↦ quarticTrajectoryPoint p q (t + τ)` is a negative gradient trajectory of the
-Euclidean quartic: the flow line through the point with time shifts `τ`. -/
+/-- The curve $`t \mapsto \operatorname{quarticTrajectoryPoint}(p, q, t + \tau)` is a negative
+gradient trajectory of the Euclidean quartic: the flow line through the point with time shifts
+{lean}`τ`. -/
 theorem isIntegralCurve_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) (τ : {i // p i ≠ q i} → ℝ) :
     IsIntegralCurve (fun t ↦ quarticTrajectoryPoint p q fun j ↦ t + τ j)
@@ -355,10 +373,11 @@ theorem isIntegralCurve_quarticTrajectoryPoint (hq : ∀ i, q i = -1 ∨ q i = 0
   simpa only [quarticWellSumFlow_quarticTrajectoryPoint hq] using
     isIntegralCurve_quarticWellSumFlow (quarticTrajectoryPoint_mem_Icc hq hpq τ)
 
-/-- **The parametrized trajectories from `p` to `q`.** A negative gradient trajectory of the
-Euclidean quartic staying in the cube `[-1, 1]^ι` and running from `p` to `q` is
-`t ↦ quarticTrajectoryPoint p q (t + τ)` for its time shifts `τ` at time `0`; these are the only
-time shifts with this property (`TauCeti.quarticTrajectoryPoint_injective`). -/
+/-- *The parametrized trajectories from {lean}`p` to {lean}`q`.* A negative gradient trajectory of
+the Euclidean quartic staying in the cube $`[-1, 1]^{\iota}` and running from {lean}`p` to {lean}`q`
+is $`t \mapsto \operatorname{quarticTrajectoryPoint}(p, q, t + \tau)` for its time shifts $`\tau` at
+time $`0`; these are the only time shifts with this property
+({name}`TauCeti.quarticTrajectoryPoint_injective`). -/
 theorem eq_quarticTrajectoryPoint_of_isIntegralCurve {γ : ℝ → ι → ℝ}
     (hγ : IsIntegralCurve γ (fun _ z i ↦ -∇ (intervalBasePotential 1) (z i)))
     (hmem : ∀ t, γ t ∈ Icc (-1) 1) (hbot : Tendsto γ atBot (𝓝 p))
@@ -370,8 +389,9 @@ theorem eq_quarticTrajectoryPoint_of_isIntegralCurve {γ : ℝ → ι → ℝ}
     ← quarticTrajectoryPoint_quarticTimeShift h0]
   simp only [quarticWellSumFlow_quarticTrajectoryPoint hq]
 
-/-- Every negative gradient trajectory of the Euclidean quartic from `p` to `q` staying in the cube
-is `t ↦ quarticTrajectoryPoint p q (t + τ)` for unique time shifts `τ`. -/
+/-- Every negative gradient trajectory of the Euclidean quartic from {lean}`p` to {lean}`q` staying
+in the cube is $`t \mapsto \operatorname{quarticTrajectoryPoint}(p, q, t + \tau)` for unique time
+shifts $`\tau`. -/
 theorem existsUnique_eq_quarticTrajectoryPoint_of_isIntegralCurve {γ : ℝ → ι → ℝ}
     (hγ : IsIntegralCurve γ (fun _ z i ↦ -∇ (intervalBasePotential 1) (z i)))
     (hmem : ∀ t, γ t ∈ Icc (-1) 1) (hbot : Tendsto γ atBot (𝓝 p))
@@ -403,7 +423,7 @@ theorem quarticConnectingOrbitSetoid_apply {y y' : quarticConnectingSet p q} :
     quarticConnectingOrbitSetoid p q y y' ↔ ∃ s, quarticWellSumFlow s (y : ι → ℝ) = y' :=
   Iff.rfl
 
-/-- **Points on the same trajectory.** Two points of the connecting set lie on the same trajectory
+/-- *Points on the same trajectory.* Two points of the connecting set lie on the same trajectory
 exactly when their time shifts differ by a constant vector. -/
 theorem exists_quarticWellSumFlow_eq_iff (hy : y ∈ quarticConnectingSet p q) {y' : ι → ℝ}
     (hy' : y' ∈ quarticConnectingSet p q) :
@@ -427,8 +447,9 @@ theorem exists_quarticWellSumFlow_eq_iff (hy : y ∈ quarticConnectingSet p q) {
     simp only [Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one, Pi.sub_apply] at this
     linarith
 
-/-- **The time-shift chart as an equivalence.** The time shifts identify the connecting set with
-`{i // p i ≠ q i} → ℝ`, with inverse the time-shift chart `TauCeti.quarticTrajectoryPoint`. -/
+/-- *The time-shift chart as an equivalence.* The time shifts identify the connecting set with
+{lean}`{i // p i ≠ q i} → ℝ`, with inverse the time-shift chart
+{name}`TauCeti.quarticTrajectoryPoint`. -/
 def quarticTimeShiftEquiv (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     quarticConnectingSet p q ≃ ({i // p i ≠ q i} → ℝ) where
@@ -458,9 +479,10 @@ private theorem quarticConnectingOrbitSetoid_iff_quotientRel {y y' : quarticConn
   rw [quarticConnectingOrbitSetoid_apply, exists_quarticWellSumFlow_eq_iff y.property y'.property,
     Submodule.quotientRel_def, ← neg_sub (quarticTimeShift p q y), Submodule.neg_mem_iff]
 
-/-- **The space of unparametrized trajectories from `p` to `q`.** The time shifts identify the
-trajectories of the Euclidean quartic from `p` to `q` in the cube, that is, the points of the
-connecting set up to the flow, with the time shifts modulo the line of constant vectors. -/
+/-- *The space of unparametrized trajectories from {lean}`p` to {lean}`q`.* The time shifts identify
+the trajectories of the Euclidean quartic from {lean}`p` to {lean}`q` in the cube, that is, the
+points of the connecting set up to the flow, with the time shifts modulo the line of constant
+vectors. -/
 def quarticConnectingOrbitEquiv (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     Quotient (quarticConnectingOrbitSetoid p q) ≃
@@ -492,8 +514,8 @@ theorem continuous_quarticTrajectoryPoint : Continuous (quarticTrajectoryPoint p
   · simp only [quarticTrajectoryPoint_apply_of_ne _ h]
     exact continuous_const.mul ((continuous_intervalBaseOrbit 1).comp (continuous_apply _))
 
-/-- The time shifts are continuous on the connecting set, where every moving coordinate `|y i|`
-lies in `(0, 1)`, the domain of the time coordinate. -/
+/-- The time shifts are continuous on the connecting set, where every moving coordinate $`|y(i)|`
+lies in $`(0, 1)`, the domain of the time coordinate. -/
 theorem continuousOn_quarticTimeShift :
     ContinuousOn (quarticTimeShift p q) (quarticConnectingSet p q) := by
   refine continuousOn_pi.2 fun j ↦ ?_
@@ -501,9 +523,9 @@ theorem continuousOn_quarticTimeShift :
     (continuous_const.mul (continuous_apply _)).continuousOn
     fun y hy ↦ mul_mem_Ioo_of_mem_quarticConnectingSet hy j.property
 
-/-- **The time-shift chart as a homeomorphism.** The time shifts identify the connecting set, with
-the topology of the cube, with `{i // p i ≠ q i} → ℝ`; the inverse is the time-shift chart
-`TauCeti.quarticTrajectoryPoint`. -/
+/-- *The time-shift chart as a homeomorphism.* The time shifts identify the connecting set, with
+the topology of the cube, with {lean}`{i // p i ≠ q i} → ℝ`; the inverse is the time-shift chart
+{name}`TauCeti.quarticTrajectoryPoint`. -/
 def quarticTimeShiftHomeomorph (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     quarticConnectingSet p q ≃ₜ ({i // p i ≠ q i} → ℝ) where
@@ -529,12 +551,12 @@ theorem quarticTimeShiftHomeomorph_toEquiv (hq : ∀ i, q i = -1 ∨ q i = 0 ∨
     (quarticTimeShiftHomeomorph hq hpq).toEquiv = quarticTimeShiftEquiv hq hpq :=
   (rfl)
 
-/-- **The space of unparametrized trajectories as a topological space.** With the quotient topology
-of the connecting set, the space of trajectories from `p` to `q` is homeomorphic to the time shifts
-modulo the line of constant vectors, a real vector space of dimension
-`morseIndex p - morseIndex q - 1` for `p ≠ q`
-(`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`). Its underlying
-equivalence is `TauCeti.quarticConnectingOrbitEquiv`. -/
+/-- *The space of unparametrized trajectories as a topological space.* With the quotient topology of
+the connecting set, the space of trajectories from {lean}`p` to {lean}`q` is homeomorphic to the
+time shifts modulo the line of constant vectors, a real vector space of dimension
+$`\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1` for $`p \ne q`
+({forward}`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`). Its underlying
+equivalence is {name}`TauCeti.quarticConnectingOrbitEquiv`. -/
 def quarticConnectingOrbitHomeomorph (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     Quotient (quarticConnectingOrbitSetoid p q) ≃ₜ
@@ -565,9 +587,10 @@ theorem quarticConnectingOrbitHomeomorph_symm_mk (hq : ∀ i, q i = -1 ∨ q i =
 
 variable [Fintype ι]
 
-/-- **The moving coordinates count the index difference.** For critical points `p` and `q` of the
-Euclidean quartic with `q` obtained from `p` by replacing some zero coordinates by `±1`, the
-number of coordinates in which they differ is `morseIndex p - morseIndex q`. -/
+/-- *The moving coordinates count the index difference.* For critical points {lean}`p` and {lean}`q`
+of the Euclidean quartic with {lean}`q` obtained from {lean}`p` by replacing some zero coordinates
+by $`\pm1`, the number of coordinates in which they differ is
+$`\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q)`. -/
 theorem ncard_setOf_ne_add_morseIndex_quarticWellSum (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) :
     {i | p i ≠ q i}.ncard + morseIndex quarticWellSum q = morseIndex quarticWellSum p := by
@@ -584,11 +607,12 @@ theorem ncard_setOf_ne_add_morseIndex_quarticWellSum (hq : ∀ i, q i = -1 ∨ q
     intro i hi h
     exact h (by rw [hpq i h, hi])
 
-/-- **The dimension of the space of unparametrized trajectories.** For distinct critical points `p`
-and `q` of the Euclidean quartic with `q` obtained from `p` by replacing some zero coordinates by
-`±1`, the time shifts modulo constants, which parametrize the unparametrized trajectories from `p`
-to `q` (`TauCeti.quarticConnectingOrbitEquiv`), form a space of dimension
-`morseIndex p - morseIndex q - 1`. -/
+/-- *The dimension of the space of unparametrized trajectories.* For distinct critical points
+{lean}`p` and {lean}`q` of the Euclidean quartic with {lean}`q` obtained from {lean}`p` by replacing
+some zero coordinates by $`\pm1`, the time shifts modulo constants, which parametrize the
+unparametrized trajectories from {lean}`p` to {lean}`q`
+({name}`TauCeti.quarticConnectingOrbitEquiv`), form a space of dimension
+$`\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1`. -/
 theorem finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (hne : p ≠ q) :
@@ -606,9 +630,10 @@ theorem finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum
   have := ncard_setOf_ne_add_morseIndex_quarticWellSum hq hpq
   omega
 
-/-- **Quotient charts of the trajectory spaces.** For `p ≠ q`, the space of unparametrized
-trajectories of the Euclidean quartic from `p` to `q` in the cube, with the quotient topology, is
-homeomorphic to `ℝ^(morseIndex p - morseIndex q - 1)`. -/
+/-- *Quotient charts of the trajectory spaces.* For $`p \ne q`, the space of unparametrized
+trajectories of the Euclidean quartic from {lean}`p` to {lean}`q` in the cube, with the quotient
+topology, is homeomorphic to
+$`\mathbb{R}^{\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1}`. -/
 theorem nonempty_homeomorph_quotient_quarticConnectingOrbitSetoid_fin
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0) (hne : p ≠ q) :
     Nonempty (Quotient (quarticConnectingOrbitSetoid p q) ≃ₜ

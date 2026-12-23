@@ -9,6 +9,9 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Analysis.Calculus.Morse.NormalForm
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametric Morse lemma in trivial and general vector bundles
@@ -18,74 +21,76 @@ Hessian admits local coordinates preserving the base parameter. The coordinate c
 zero section and transforms the function into its vertical Hessian quadratic form. Both the
 coordinate change and its local inverse are jointly smooth in base and fiber.
 
-The construction follows the operator-square-root proof of the Morse--Palais lemma, as formalized
-in `TauCeti.Analysis.Calculus.Morse.NormalForm`: apply its canonical congruence to the integral
-average of the vertical Hessian, then invert the map `(b, v) ↦ (b, R (b, v) v)`.
-The Hessian convention is the second derivative itself, so the quadratic formula has a factor
-`1 / 2`.
+The construction follows the operator-square-root proof of the Morse--Palais lemma, as formalized in
+{module}`TauCeti.Analysis.Calculus.Morse.NormalForm`: apply its canonical congruence to the integral
+average of the vertical Hessian, then invert the map $`(b, v) \mapsto (b, R (b, v) v)`. The Hessian
+convention is the second derivative itself, so the quadratic formula has a factor $`1 / 2`.
 
-The fibre coordinate is canonical: `TauCeti.parametricMorseCoord f (b, v) = R (b, v) v`, where
-`R (b, v)` is the canonical congruence `TauCeti.morseCongruence` of the averaged vertical Hessian
-with the vertical Hessian at `(b, 0)`. Because no choice enters, it is natural for fibrewise linear
-changes of coordinates: if `g (b, v) = f (b, e b v)` for any linear equivalences `e b`, then
-`parametricMorseCoord g (b, v) = (e b)⁻¹ (parametricMorseCoord f (b, e b v))` at every point
-(`TauCeti.parametricMorseCoord_comp`). This identity is exact: it needs no regularity of `f`,
-neither continuity of `e` nor nondegeneracy, and holds away from the zero section too, since the
-square root near the identity commutes with conjugation. The coordinate also depends only on the
-germ of `f` along the zero section (`Filter.EventuallyEq.parametricMorseCoord`) and reads `f` only
-along fibres, so if `f' (σ b, T b v) = f (b, v)` near the zero section, for any change of
-parameter `σ` and any fibre isomorphisms `T b`, then
-`parametricMorseCoord f' (σ b, T b v) = T b (parametricMorseCoord f (b, v))` near the zero section
-(`TauCeti.eventually_parametricMorseCoord_transition`).
+The fibre coordinate is canonical: $`\operatorname{parametricMorseCoord}(f, (b, v)) = R(b, v)(v)`,
+where $`R(b, v)` is the canonical congruence {name}`TauCeti.morseCongruence` of the averaged
+vertical Hessian with the vertical Hessian at $`(b, 0)`. Because no choice enters, it is natural for
+fibrewise linear changes of coordinates: if $`g(b, v) = f(b, e(b)(v))` for any linear equivalences
+$`e(b)`, then
+$`\operatorname{parametricMorseCoord}(g, (b, v)) = e(b)^{-1}(\operatorname{parametricMorseCoord}(f, (b, e(b)(v))))`
+at every point ({forward}`TauCeti.parametricMorseCoord_comp`). This identity is exact: it needs no
+regularity of $`f`, neither continuity of $`e` nor nondegeneracy, and holds away from the zero
+section too, since the square root near the identity commutes with conjugation. The coordinate also
+depends only on the germ of $`f` along the zero section
+({forward}`Filter.EventuallyEq.parametricMorseCoord`) and reads $`f` only along fibres, so if
+$`f'(\sigma(b), T(b)(v)) = f(b, v)` near the zero section, for any change of parameter $`\sigma` and
+any fibre isomorphisms $`T(b)`, then
+$`\operatorname{parametricMorseCoord}(f', (\sigma(b), T(b)(v))) = T(b)(\operatorname{parametricMorseCoord}(f, (b, v)))`
+near the zero section ({forward}`TauCeti.eventually_parametricMorseCoord_transition`).
 
-On a vector bundle `V` with fibre `F`, a function `g` on the total space read in a trivialization
-`e` is the family `(b, w) ↦ g ⟨b, e.symm b w⟩` on `B × F`. Read in two trivializations, the
-canonical coordinates of `g` agree exactly over the intersection of their base sets
-(`Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametricMorseCoord`), because the
-two families differ by the fibrewise linear coordinate change. This gives a fibre-preserving map of
-the total space, `TauCeti.bundleMorseCoord F g`, defined in the trivialization at each base point.
-It can be computed in any linear trivialization (`Bundle.Trivialization.bundleMorseCoord_eq`), so it
-does not depend on the trivialization. It vanishes on the zero section
-(`TauCeti.bundleMorseCoord_zeroSection`). It patches the local normal forms under these conditions:
-a `C^{n+2}` vector bundle with finite-dimensional fibre over a finite-dimensional, boundaryless,
-Hausdorff, second-countable `C^{n+2}` manifold, `n ≠ 0`, and `g` that is `C^{n+2}` near the zero
-section with each `0_b` a critical point of the fibre restriction with invertible vertical Hessian.
-Then near the whole zero section, `v ↦ ⟨v.proj, bundleMorseCoord F g v⟩` is a `C^n` partial
-diffeomorphism in which `g` is in fibrewise normal form
-(`TauCeti.exists_parametric_morse_partialDiffeomorph`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.VectorBundle`).
+On a vector bundle $`V` with fibre $`F`, a function $`g` on the total space read in a trivialization
+$`e` is the family $`(b, w) \mapsto g(\langle b, e^{-1}(b)(w) \rangle)` on $`B \times F`. Read in
+two trivializations, the canonical coordinates of $`g` agree exactly over the intersection of their
+base sets ({forward}`Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametricMorseCoord`),
+because the two families differ by the fibrewise linear coordinate change. This gives a
+fibre-preserving map of the total space, {forward}`TauCeti.bundleMorseCoord` of $`F` and $`g`,
+defined in the trivialization at each base point. It can be computed in any linear trivialization
+({forward}`Bundle.Trivialization.bundleMorseCoord_eq`), so it does not depend on the trivialization.
+It vanishes on the zero section ({forward}`TauCeti.bundleMorseCoord_zeroSection`). It patches the
+local normal forms under these conditions: a $`C^{n+2}` vector bundle with finite-dimensional fibre
+over a finite-dimensional, boundaryless, Hausdorff, second-countable $`C^{n+2}` manifold,
+$`n \ne 0`, and $`g` that is $`C^{n+2}` near the zero section with each $`0_b` a critical point of
+the fibre restriction with invertible vertical Hessian. Then near the whole zero section,
+$`v \mapsto \langle \operatorname{proj}(v), \operatorname{bundleMorseCoord}(F, g, v) \rangle` is a
+$`C^n` partial diffeomorphism in which $`g` is in fibrewise normal form
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.VectorBundle")}`TauCeti.exists_parametric_morse_partialDiffeomorph`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.VectorBundle`).
 
 ## Main declarations
 
-* `TauCeti.parametricMorseCoord`: the canonical fibre coordinate.
-* `TauCeti.parametricMorseCoord_congr_of_eqOn`: it only depends on the family near the segment
-  in the fibre.
-* `TauCeti.eventually_eq_add_parametricMorseCoord`: the family is its vertical Hessian quadratic
-  form in this coordinate.
-* `TauCeti.eventually_contDiffAt_parametricMorseCoord` and
-  `TauCeti.hasFDerivAt_parametricMorseCoord`: it is `C^n` for a `C^{n+2}` family, with
+* {forward}`TauCeti.parametricMorseCoord`: the canonical fibre coordinate.
+* {forward}`TauCeti.parametricMorseCoord_congr_of_eqOn`: it only depends on the family near the
+  segment in the fibre.
+* {forward}`TauCeti.eventually_eq_add_parametricMorseCoord`: the family is its vertical Hessian
+  quadratic form in this coordinate.
+* {forward}`TauCeti.eventually_contDiffAt_parametricMorseCoord` and
+  {forward}`TauCeti.hasFDerivAt_parametricMorseCoord`: it is $`C^n` for a $`C^{n+2}` family, with
   derivative the fibre projection on the zero section.
-* `TauCeti.parametricMorseCoord_comp`: exact naturality for fibrewise linear changes of
+* {forward}`TauCeti.parametricMorseCoord_comp`: exact naturality for fibrewise linear changes of
   coordinates.
-* `Filter.EventuallyEq.parametricMorseCoord`: the coordinate only depends on the germ of the
-  family along the zero section.
-* `TauCeti.eventually_parametricMorseCoord_transition`: compatibility with changes of
+* {forward}`Filter.EventuallyEq.parametricMorseCoord`: the coordinate only depends on the germ of
+  the family along the zero section.
+* {forward}`TauCeti.eventually_parametricMorseCoord_transition`: compatibility with changes of
   trivialization, allowing a change of parameter and only a local relation between the families.
-* `TauCeti.exists_parametric_morse_normal_form` and `TauCeti.exists_parametric_morse_chart`: the
-  resulting coordinate change and local chart on a product neighbourhood, given by the canonical
-  coordinate.
-* `Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametricMorseCoord`: the canonical
-  coordinates read in two trivializations of a vector bundle agree.
-* `TauCeti.bundleMorseCoord`: the fibre-preserving map of the total space of a vector bundle
-  given by the canonical Morse coordinate, with `Bundle.Trivialization.bundleMorseCoord_eq` (it is
-  computed in any linear trivialization) and
-  `TauCeti.bundleMorseCoord_zeroSection` (it vanishes on the zero section).
+* {forward}`TauCeti.exists_parametric_morse_normal_form` and
+  {forward}`TauCeti.exists_parametric_morse_chart`: the resulting coordinate change and local chart
+  on a product neighbourhood, given by the canonical coordinate.
+* {forward}`Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametricMorseCoord`: the
+  canonical coordinates read in two trivializations of a vector bundle agree.
+* {forward}`TauCeti.bundleMorseCoord`: the fibre-preserving map of the total space of a vector
+  bundle given by the canonical Morse coordinate, with
+  {forward}`Bundle.Trivialization.bundleMorseCoord_eq` (it is computed in any linear trivialization)
+  and {forward}`TauCeti.bundleMorseCoord_zeroSection` (it vanishes on the zero section).
 
 ## References
 
-* R. S. Palais, *The Morse lemma for Banach spaces*, Bull. Amer. Math. Soc. **75** (1969),
+* R. S. Palais, _The Morse lemma for Banach spaces_, Bull. Amer. Math. Soc. *75* (1969),
   968--971.
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299--340, Section 2.
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299--340, Section 2.
 -/
 
 public section
@@ -101,22 +106,22 @@ variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : P × E → ℝ} {a : P} {n : ℕ∞}
 
-/-- The **canonical parametric Morse coordinate** of a family `f (b, v)`: the fibre vector
-`R (b, v) v`, where `R (b, v)` is the canonical congruence `TauCeti.morseCongruence` comparing
-the averaged vertical Hessian along the segment from `(b, 0)` to `(b, v)` with the vertical
-Hessian at `(b, 0)`. For a `C^2` family whose zero section is critical near `a` and whose
-vertical Hessian `H b` at `(b, 0)` is invertible at `b = a`, near `(a, 0)` it satisfies
-`f (b, v) = f (b, 0) + 2⁻¹ * H b (parametricMorseCoord f (b, v)) (parametricMorseCoord f (b, v))`
-(`TauCeti.eventually_eq_add_parametricMorseCoord`). The coordinate is natural for fibrewise linear
-changes of coordinates `e b`: it is carried to that of `f` by `(e b)⁻¹`
-(`TauCeti.parametricMorseCoord_comp`). -/
+/-- The *canonical parametric Morse coordinate* of a family $`f(b, v)`: the fibre vector
+$`R(b, v)(v)`, where $`R(b, v)` is the canonical congruence {name}`TauCeti.morseCongruence`
+comparing the averaged vertical Hessian along the segment from $`(b, 0)` to $`(b, v)` with the
+vertical Hessian at $`(b, 0)`. For a $`C^2` family whose zero section is critical near $`a` and
+whose vertical Hessian $`H(b)` at $`(b, 0)` is invertible at $`b = a`, near $`(a, 0)` it satisfies
+$`f(b, v) = f(b, 0) + 2^{-1} \cdot H(b, \operatorname{parametricMorseCoord}(f, (b, v)), \operatorname{parametricMorseCoord}(f, (b, v)))`
+({forward}`TauCeti.eventually_eq_add_parametricMorseCoord`). The coordinate is natural for fibrewise
+linear changes of coordinates $`e(b)`: it is carried to that of {lean}`f` by $`(e b)^{-1}`
+({forward}`TauCeti.parametricMorseCoord_comp`). -/
 def parametricMorseCoord (f : P × E → ℝ) (z : P × E) : E :=
   morseCongruence (fderiv ℝ (fderiv ℝ fun v ↦ f (z.1, v)) 0)
     (hessianAverage (fun v ↦ f (z.1, v)) 0 z.2) z.2
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] in
 /-- The canonical parametric Morse coordinate applies the canonical congruence of the averaged
-vertical Hessian with the vertical Hessian at `(b, 0)` to the fibre vector. -/
+vertical Hessian with the vertical Hessian at $`(b, 0)` to the fibre vector. -/
 theorem parametricMorseCoord_def (f : P × E → ℝ) (z : P × E) :
     parametricMorseCoord f z = morseCongruence (fderiv ℝ (fderiv ℝ fun v ↦ f (z.1, v)) 0)
       (hessianAverage (fun v ↦ f (z.1, v)) 0 z.2) z.2 := by
@@ -130,9 +135,9 @@ theorem parametricMorseCoord_mk_zero (f : P × E → ℝ) (b : P) :
   simp [parametricMorseCoord_def]
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] in
-/-- The **canonical parametric Morse coordinate only depends on the family near the segment** in
-the fibre from `0` to `z.2`: families whose slices over `z.1` agree on an open set star-convex
-about `0` and containing `z.2` have the same coordinate at `z`. -/
+/-- The *canonical parametric Morse coordinate only depends on the family near the segment* in the
+fibre from $`0` to {lean}`z.2`: families whose slices over {lean}`z.1` agree on an open set
+star-convex about $`0` and containing {lean}`z.2` have the same coordinate at {lean}`z`. -/
 theorem parametricMorseCoord_congr_of_eqOn {f g : P × E → ℝ} {z : P × E} {V : Set E}
     (hV : IsOpen V) (hV₀ : StarConvex ℝ 0 V)
     (hfg : EqOn (fun v ↦ f (z.1, v)) (fun v ↦ g (z.1, v)) V) (hz : z.2 ∈ V) :
@@ -157,17 +162,19 @@ section Naturality
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] in
-/-- **The canonical parametric Morse coordinate is natural for fibrewise linear changes of
-coordinates.** Let `e b : E' ≃L[ℝ] E` be linear equivalences and `g (b, v) = f (b, e b v)`. At
-every point `z`, the canonical coordinate of `g` is that of `f` read through `e z.1`:
-`parametricMorseCoord g z = (e z.1)⁻¹ (parametricMorseCoord f (z.1, e z.1 z.2))`.
+/-- *The canonical parametric Morse coordinate is natural for fibrewise linear changes of
+coordinates.* Let {lean}`e`$`(b)` of type {lean}`E' ≃L[ℝ] E` be linear equivalences and
+$`g(b, v) = f(b, e(b)(v))`. At every point {lean}`z`, the canonical coordinate of $`g` is that of
+{lean}`f` read through {lean}`e z.1`:
+$`\operatorname{parametricMorseCoord}(g, z) = e(z_1)^{-1}(\operatorname{parametricMorseCoord}(f, (z_1, e(z_1)(z_2))))`.
 
-No regularity of `f`, continuity of `e`, nondegeneracy or smallness is needed, since the averaged
-Hessian is natural without differentiability (`TauCeti.hessianAverage_comp_continuousLinearEquiv`)
-and the canonical congruence is natural exactly (`TauCeti.morseCongruence_bilinearComp`). Applied
-to the coordinate changes of a vector bundle, this says that the canonical coordinates of a
-function read in two trivializations agree over the intersection of their base sets, so that they
-define a single fibre-preserving map of the total space. -/
+No regularity of {lean}`f`, continuity of {lean}`e`, nondegeneracy or smallness is needed, since the
+averaged Hessian is natural without differentiability
+({name}`TauCeti.hessianAverage_comp_continuousLinearEquiv`) and the canonical congruence is natural
+exactly ({name}`TauCeti.morseCongruence_bilinearComp`). Applied to the coordinate changes of a
+vector bundle, this says that the canonical coordinates of a function read in two trivializations
+agree over the intersection of their base sets, so that they define a single fibre-preserving map of
+the total space. -/
 theorem parametricMorseCoord_comp (e : P → E' ≃L[ℝ] E) (z : P × E') :
     parametricMorseCoord (fun z ↦ f (z.1, e z.1 z.2)) z =
       (e z.1).symm (parametricMorseCoord f (z.1, e z.1 z.2)) := by
@@ -189,9 +196,9 @@ theorem parametricMorseCoord_comp (e : P → E' ≃L[ℝ] E) (z : P × E') :
 
 end Naturality
 
-/-- The pair of forms compared by the canonical coordinate: the vertical Hessian at `(b, 0)` and
-the averaged vertical Hessian at `(b, v)`. It is jointly `C^n` for a `C^{n+2}` family, and it is
-the pair `(H a, H a)` at `(a, 0)`. -/
+/-- The pair of forms compared by the canonical coordinate: the vertical Hessian at $`(b, 0)` and
+the averaged vertical Hessian at $`(b, v)`. It is jointly $`C^n` for a $`C^{n+2}` family, and it is
+the pair $`(H(a), H(a))` at $`(a, 0)`. -/
 private theorem contDiff_verticalHessianPair (hf : ContDiff ℝ (n + 2) f) :
     ContDiff ℝ n fun z : P × E ↦ (fderiv ℝ (fderiv ℝ fun v ↦ f (z.1, v)) 0,
       hessianAverage (fun v ↦ f (z.1, v)) 0 z.2) := by
@@ -212,7 +219,7 @@ private theorem tendsto_verticalHessianPair (hf : ContDiff ℝ 2 f) :
 variable [CompleteSpace E]
 
 /-- Near a point of the zero section with invertible vertical Hessian, the canonical parametric
-Morse coordinate of a `C^{n+2}` family is `C^n`. -/
+Morse coordinate of a $`C^{n+2}` family is $`C^n`. -/
 theorem eventually_contDiffAt_parametricMorseCoord (hf : ContDiff ℝ (n + 2) f)
     (hH : (fderiv ℝ (fderiv ℝ fun v ↦ f (a, v)) 0).IsInvertible) :
     ∀ᶠ z in 𝓝 (a, 0), ContDiffAt ℝ n (parametricMorseCoord f) z := by
@@ -224,7 +231,7 @@ theorem eventually_contDiffAt_parametricMorseCoord (hf : ContDiff ℝ (n + 2) f)
     contDiffAt_snd
 
 /-- At a point of the zero section with invertible vertical Hessian, the derivative of the
-canonical parametric Morse coordinate of a `C^2` family is the projection to the fibre. -/
+canonical parametric Morse coordinate of a $`C^2` family is the projection to the fibre. -/
 theorem hasFDerivAt_parametricMorseCoord (hf : ContDiff ℝ 2 f)
     (hH : (fderiv ℝ (fderiv ℝ fun v ↦ f (a, v)) 0).IsInvertible) :
     HasFDerivAt (parametricMorseCoord f) (ContinuousLinearMap.snd ℝ P E) (a, 0) := by
@@ -247,9 +254,9 @@ theorem hasFDerivAt_parametricMorseCoord (hf : ContDiff ℝ 2 f)
   refine (le_of_eq ?_).trans (((R z - 1).le_opNorm _).trans (Real.le_norm_self _))
   simp [R]
 
-/-- **The parametric Morse normal form in the canonical coordinate.** Near a point `(a, 0)` of a
-critical zero section with invertible vertical Hessian, a `C^2` family `f` is its vertical
-Hessian quadratic form at `(b, 0)` evaluated on the canonical parametric Morse coordinate. -/
+/-- *The parametric Morse normal form in the canonical coordinate.* Near a point $`(a, 0)` of a
+critical zero section with invertible vertical Hessian, a $`C^2` family {lean}`f` is its vertical
+Hessian quadratic form at $`(b, 0)` evaluated on the canonical parametric Morse coordinate. -/
 theorem eventually_eq_add_parametricMorseCoord (hf : ContDiff ℝ 2 f)
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ (fun v ↦ f (b, v)) 0 = 0)
     (hH : (fderiv ℝ (fderiv ℝ fun v ↦ f (a, v)) 0).IsInvertible) :
@@ -273,8 +280,8 @@ theorem eventually_eq_add_parametricMorseCoord (hf : ContDiff ℝ 2 f)
 section Transition
 
 omit [NormedSpace ℝ P] [CompleteSpace E] in
-/-- **The canonical parametric Morse coordinate only depends on the germ of the family along the
-zero section.** If two families agree near `(a, 0)`, so do their canonical coordinates. -/
+/-- *The canonical parametric Morse coordinate only depends on the germ of the family along the
+zero section.* If two families agree near $`(a, 0)`, so do their canonical coordinates. -/
 theorem _root_.Filter.EventuallyEq.parametricMorseCoord {f₁ f₂ : P × E → ℝ}
     (h : f₁ =ᶠ[𝓝 (a, 0)] f₂) :
     parametricMorseCoord f₁ =ᶠ[𝓝 (a, 0)] parametricMorseCoord f₂ := by
@@ -298,19 +305,21 @@ variable {P' E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {f' : P' × E' → ℝ} {σ : P → P'} {T : P → E ≃L[ℝ] E'}
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace E] in
-/-- **The canonical parametric Morse coordinate only reads the family along fibres.** Changing
-the parameter of a family by any map `σ` changes its canonical coordinate in the same way. -/
+/-- *The canonical parametric Morse coordinate only reads the family along fibres.* Changing
+the parameter of a family by any map {lean}`σ` changes its canonical coordinate in the same way. -/
 theorem parametricMorseCoord_comp_prodMap (f : P' × E → ℝ) (σ : P → P') (b : P) (v : E) :
     parametricMorseCoord (fun z ↦ f (σ z.1, z.2)) (b, v) = parametricMorseCoord f (σ b, v) := by
   simp only [parametricMorseCoord_def]
 
 omit [NormedSpace ℝ P] [CompleteSpace E] in
-/-- **The canonical parametric Morse coordinate under a change of trivialization.** Let `f'` be
-the family `f` written in other coordinates near the zero section: `f' (σ b, T b v) = f (b, v)`
-for `(b, v)` near `(a, 0)`, where `σ` is any change of parameter and `T b : E ≃L[ℝ] E'` are linear
-isomorphisms of the fibres. No regularity of `f`, `f'` or `σ`, no continuity of `T` in `b` and no
-nondegeneracy is assumed. Then near `(a, 0)` the canonical coordinates correspond:
-`parametricMorseCoord f' (σ b, T b v) = T b (parametricMorseCoord f (b, v))`. -/
+/-- *The canonical parametric Morse coordinate under a change of trivialization.* Let {lean}`f'` be
+the family {lean}`f` written in other coordinates near the zero section:
+$`f'(\sigma(b), T(b)(v)) = f(b, v)` for $`(b, v)` near $`(a, 0)`, where {lean}`σ` is any change of
+parameter and {lean}`T`$`(b)` of type {lean}`E ≃L[ℝ] E'` are linear isomorphisms of the fibres. No
+regularity of {lean}`f`, {lean}`f'` or {lean}`σ`, no continuity of {lean}`T` in $`b` and no
+nondegeneracy is assumed. Then near $`(a, 0)` the canonical coordinates correspond:
+$`\operatorname{parametricMorseCoord}(f', (\sigma(b), T(b)(v))) = T(b)(\operatorname{parametricMorseCoord}(f, (b, v)))`.
+-/
 theorem eventually_parametricMorseCoord_transition
     (hcomp : ∀ᶠ z in 𝓝 (a, (0 : E)), f' (σ z.1, T z.1 z.2) = f z) :
     ∀ᶠ z in 𝓝 (a, (0 : E)), parametricMorseCoord f' (σ z.1, T z.1 z.2) =
@@ -326,12 +335,12 @@ theorem eventually_parametricMorseCoord_transition
 
 end Transition
 
-/-- **Parametric Morse normal form.** A jointly `C^{n+2}` family with a critical zero section
-near `a` and invertible vertical Hessian at `(a, 0)` has a jointly `C^n` fiber coordinate change
-`(b, v) ↦ (b, parametricMorseCoord f (b, v))` on a product neighborhood. It preserves the
-parameter, fixes the zero section (`TauCeti.parametricMorseCoord_mk_zero`), and has identity
-derivative at `(a, 0)`. The reference quadratic form is the vertical Hessian at each `(b, 0)`.
-The base space need not be complete for this forward coordinate construction. -/
+/-- *Parametric Morse normal form.* A jointly $`C^{n+2}` family with a critical zero section near
+{lean}`a` and invertible vertical Hessian at $`(a, 0)` has a jointly $`C^n` fiber coordinate change
+{lean}`fun ((b, v) : P × E) ↦ (b, parametricMorseCoord f (b, v))` on a product neighborhood. It
+preserves the parameter, fixes the zero section ({name}`TauCeti.parametricMorseCoord_mk_zero`), and
+has identity derivative at $`(a, 0)`. The reference quadratic form is the vertical Hessian at each
+$`(b, 0)`. The base space need not be complete for this forward coordinate construction. -/
 theorem exists_parametric_morse_normal_form (hf : ContDiff ℝ (n + 2) f)
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ (fun v ↦ f (b, v)) 0 = 0)
     (hH : (fderiv ℝ (fderiv ℝ (fun v ↦ f (a, v))) 0).IsInvertible) :
@@ -351,12 +360,12 @@ theorem exists_parametric_morse_normal_form (hf : ContDiff ℝ (n + 2) f)
   simpa only [ContinuousLinearMap.fst_prod_snd] using
     hasFDerivAt_fst.prodMk (hasFDerivAt_parametricMorseCoord (hf.of_le le_add_self) hH)
 
-/-- **The parametric Morse lemma, as a local chart.** The chart has a product source containing
-`(a, 0)` and is given by the canonical coordinate
-`(b, v) ↦ (b, parametricMorseCoord f (b, v))`, so it preserves the base parameter and fixes the
-zero section; its inverse preserves the base parameter too. Its quadratic equation uses the
-vertical Hessian on that same zero section. The base and the fiber are Banach spaces, so the
-ordinary inverse function theorem applies to their product. -/
+/-- *The parametric Morse lemma, as a local chart.* The chart has a product source containing
+$`(a, 0)` and is given by the canonical coordinate
+{lean}`fun ((b, v) : P × E) ↦ (b, parametricMorseCoord f (b, v))`, so it preserves the base
+parameter and fixes the zero section; its inverse preserves the base parameter too. Its quadratic
+equation uses the vertical Hessian on that same zero section. The base and the fiber are Banach
+spaces, so the ordinary inverse function theorem applies to their product. -/
 theorem exists_parametric_morse_chart [CompleteSpace P] (hf : ContDiff ℝ (n + 2) f)
     (hcrit : ∀ᶠ b in 𝓝 a, fderiv ℝ (fun v ↦ f (b, v)) 0 = 0)
     (hH : (fderiv ℝ (fderiv ℝ (fun v ↦ f (a, v))) 0).IsInvertible) (hn : n ≠ 0) :
@@ -409,12 +418,13 @@ variable {B F : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace 
   {V : B → Type*} [∀ b, AddCommMonoid (V b)] [∀ b, Module ℝ (V b)]
   [TopologicalSpace (TotalSpace F V)] {g : TotalSpace F V → ℝ}
 
-/-- **The canonical Morse coordinates of a function on a vector bundle, read in two
-trivializations, agree.** Over a point `b` of both base sets, read the function `g` on the total
-space in the trivializations `e` and `e'` as the families `(b, w) ↦ g ⟨b, e.symm b w⟩` and
-`(b, w) ↦ g ⟨b, e'.symm b w⟩`. For every vector `v` of the fibre over `b`, their canonical
-parametric Morse coordinates at the coordinates of `v`, transported back to the fibre, are the same
-vector. -/
+/-- *The canonical Morse coordinates of a function on a vector bundle, read in two trivializations,
+agree.* Over a point {lean}`b` of both base sets, read the function {lean}`g` on the total space in
+the trivializations {lean}`e` and {lean}`e'` as the families
+$`(b, w) \mapsto g(\langle b, e^{-1}(b)(w) \rangle)` and
+{lean}`fun ((b, w) : B × F) ↦ g ⟨b, e'.symm b w⟩`. For every vector {lean}`v` of the fibre over
+{lean}`b`, their canonical parametric Morse coordinates at the coordinates of {lean}`v`, transported
+back to the fibre, are the same vector. -/
 theorem _root_.Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametricMorseCoord
     (e e' : Trivialization F (π F V)) [e.IsLinear ℝ] [e'.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet ∩ e'.baseSet) (v : V b) :
@@ -439,15 +449,17 @@ theorem _root_.Bundle.Trivialization.symm_parametricMorseCoord_eq_symm_parametri
 variable [∀ b, TopologicalSpace (V b)] [FiberBundle F V] [VectorBundle ℝ F V]
 
 variable (F) in
-/-- The **canonical Morse coordinate** of a function `g` on the total space of a vector bundle: at
-a vector `v` over `b`, the canonical parametric Morse coordinate of `g` read in the trivialization
-at `b`, transported back to the fibre over `b`. This is a fibre-preserving map of the total space.
-It agrees with the canonical coordinate read in any linear trivialization
-(`Bundle.Trivialization.bundleMorseCoord_eq`), so it does not depend on the trivialization. When
-`g` is `C^{n+2}` (`n ≠ 0`) near the zero section, each `0_b` is a critical point of the fibre
-restriction with invertible vertical Hessian, the fibre is finite-dimensional and the base is a
-finite-dimensional, boundaryless, Hausdorff, second-countable manifold, it is a change of
-coordinates near the zero section (`TauCeti.exists_parametric_morse_partialDiffeomorph`). -/
+/-- The *canonical Morse coordinate* of a function {lean}`g` on the total space of a vector bundle:
+at a vector {lean}`v` over $`b`, the canonical parametric Morse coordinate of {lean}`g` read in the
+trivialization at $`b`, transported back to the fibre over $`b`. This is a fibre-preserving map of
+the total space. It agrees with the canonical coordinate read in any linear trivialization
+({forward}`Bundle.Trivialization.bundleMorseCoord_eq`), so it does not depend on the trivialization.
+When {lean}`g` is $`C^{n+2}` ($`n \ne 0`) near the zero section, each $`0_b` is a critical point of
+the fibre restriction with invertible vertical Hessian, the fibre is finite-dimensional and the base
+is a finite-dimensional, boundaryless, Hausdorff, second-countable manifold, it is a change of
+coordinates near the zero section
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.VectorBundle")}`TauCeti.exists_parametric_morse_partialDiffeomorph`).
+-/
 noncomputable def bundleMorseCoord (g : TotalSpace F V → ℝ) (v : TotalSpace F V) : V v.proj :=
   (trivializationAt F V v.proj).symm v.proj
     (parametricMorseCoord (fun z ↦ g ⟨z.1, (trivializationAt F V v.proj).symm z.1 z.2⟩)
@@ -463,8 +475,8 @@ theorem bundleMorseCoord_def (g : TotalSpace F V → ℝ) (v : TotalSpace F V) :
         (v.proj, (trivializationAt F V v.proj v).2)) :=
   (rfl)
 
-/-- **The canonical Morse coordinate of a function on a vector bundle is computed in any linear
-trivialization** whose base set contains the base point. -/
+/-- *The canonical Morse coordinate of a function on a vector bundle is computed in any linear
+trivialization* whose base set contains the base point. -/
 theorem _root_.Bundle.Trivialization.bundleMorseCoord_eq (e : Trivialization F (π F V))
     [e.IsLinear ℝ] {v : TotalSpace F V} (hv : v.proj ∈ e.baseSet) :
     bundleMorseCoord F g v =

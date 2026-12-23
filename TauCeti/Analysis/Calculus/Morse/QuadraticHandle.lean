@@ -15,65 +15,76 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's handle in the quadratic model is a product of discs
 
-Near a nondegenerate critical point of index `λ` with critical value `c`, a Morse function has the
-form `f = c - ‖u‖² + ‖v‖²`, where `u ∈ Eᵤ` runs over the `λ` negative directions and `v ∈ Eₛ`
-over the positive ones. Milnor lowers `f` near the critical point to
-`F = f - μ(‖u‖² + 2‖v‖²)`, where `μ` is a nonincreasing cutoff equal to `2ε` near `0` and vanishing
-on `[2ε, ∞)`. The modified function has the same upper sublevel `{F ≤ c + ε} = {f ≤ c + ε}` and no
-critical points in the band `F⁻¹[c - ε, c + ε]`, so `{f ≤ c + ε}` is diffeomorphic to the sublevel
-`{F ≤ c - ε}`. That sublevel is the lower sublevel `{f ≤ c - ε}` together with the *handle*
+Near a nondegenerate critical point of index $`\lambda` with critical value $`c`, a Morse function
+has the form $`f = c - \|u\|^2 + \|v\|^2`, where $`u \in E_u` runs over the $`\lambda` negative
+directions and $`v \in E_s` over the positive ones. Milnor lowers $`f` near the critical point to
+$`F = f - \mu(\|u\|^2 + 2\|v\|^2)`, where $`\mu` is a nonincreasing cutoff equal to $`2\varepsilon`
+near $`0` and vanishing on $`[2\varepsilon, \infty)`. The modified function has the same upper
+sublevel $`\{F \le c + \varepsilon\} = \{f \le c + \varepsilon\}` and no critical points in the band
+$`F^{-1}[c - \varepsilon, c + \varepsilon]`, so $`\{f \le c + \varepsilon\}` is diffeomorphic to the
+sublevel $`\{F \le c - \varepsilon\}`. That sublevel is the lower sublevel
+$`\{f \le c - \varepsilon\}` together with the _handle_
 
-`H = {-ε ≤ -‖u‖² + ‖v‖², -‖u‖² + ‖v‖² - μ(‖u‖² + 2‖v‖²) ≤ -ε, ‖u‖² + 2‖v‖² ≤ 2ε}`
+$`H = \{-\varepsilon \le -\|u\|^2 + \|v\|^2,\ -\|u\|^2 + \|v\|^2 - \mu(\|u\|^2 + 2\|v\|^2) \le -\varepsilon,\ \|u\|^2 + 2\|v\|^2 \le 2\varepsilon\}`
 
-(`TauCeti.quadraticHandle ε μ`): every point of `{F ≤ c - ε}` above the level `f = c - ε` lies
-in it (`TauCeti.mem_quadraticHandle_or_eq_of_le`). It meets the lower sublevel in its *attaching
-region* `H ∩ {-‖u‖² + ‖v‖² = -ε}`.
+({forward}`TauCeti.quadraticHandle` at $`\varepsilon` and $`\mu`): every point of
+$`\{F \le c - \varepsilon\}` above the level $`f = c - \varepsilon` lies in it
+({forward}`TauCeti.mem_quadraticHandle_or_eq_of_le`). It meets the lower sublevel in its
+*attaching region* $`H \cap \{-\|u\|^2 + \|v\|^2 = -\varepsilon\}`.
 
-This file identifies the handle with the product `D^λ × D^(m-λ)` of closed unit discs, carrying the
-attaching region onto `∂D^λ × D^(m-λ)`. The identification is explicit: `TauCeti.quadraticHandleMap`
-rescales the two components,
+This file identifies the handle with the product $`D^\lambda \times D^{m-\lambda}` of closed unit
+discs, carrying the attaching region onto $`\partial D^\lambda \times D^{m-\lambda}`. The
+identification is explicit: {forward}`TauCeti.quadraticHandleMap` rescales the two components,
 
-`(u, v) ↦ ((‖v‖² + ε)^(-1/2) • u, (‖u‖² + μ(‖u‖² + 2‖v‖²) - ε)^(-1/2) • v)`.
+$`(u, v) \mapsto ((\|v\|^2 + \varepsilon)^{-1/2} \cdot u, (\|u\|^2 + \mu(\|u\|^2 + 2\|v\|^2) - \varepsilon)^{-1/2} \cdot v)`.
 
-So the squared norms of the two components of the image are `s / (t + ε)` and
-`t / (s + μ(s + 2t) - ε)`, where `s = ‖u‖²` and `t = ‖v‖²`. On each line `s = σ (t + ε)` of
-constant first coordinate `σ ∈ [0, 1]`, the second coordinate increases strictly with `t` from `0`
-on the core `v = 0` to `1` on the top `F = c - ε` of the handle, because `μ` is nonincreasing. So
-the map is a bijection from the handle onto the product of the closed unit balls
-(`TauCeti.bijOn_quadraticHandleMap`), and since the handle is compact in finite dimensions it is
-a homeomorphism (`TauCeti.quadraticHandleHomeomorph`). The first component has norm `1` exactly on
-the attaching region (`TauCeti.norm_fst_quadraticHandleMap_eq_one_iff`) and the second exactly on
-the top of the handle (`TauCeti.norm_snd_quadraticHandleMap_eq_one_iff`); the second vanishes
-exactly on the core `v = 0` (`TauCeti.quadraticHandleMap_snd_eq_zero_iff`). The core contains the
-cell `{‖u‖² ≤ ε, v = 0}` (`TauCeti.sqrt_smul_mk_zero_mem_quadraticHandle`), which the map rescales
-onto `D^λ × {0}` by dividing by `√ε` (`TauCeti.quadraticHandleMap_sqrt_smul_mk_zero`).
+So the squared norms of the two components of the image are $`s / (t + \varepsilon)` and
+$`t / (s + \mu(s + 2t) - \varepsilon)`, where $`s = \|u\|^2` and $`t = \|v\|^2`. On each line
+$`s = \sigma (t + \varepsilon)` of constant first coordinate $`\sigma \in [0, 1]`, the second
+coordinate increases strictly with $`t` from $`0` on the core $`v = 0` to $`1` on the top
+$`F = c - \varepsilon` of the handle, because $`\mu` is nonincreasing. So the map is a bijection
+from the handle onto the product of the closed unit balls
+({forward}`TauCeti.bijOn_quadraticHandleMap`), and since the handle is compact in finite dimensions
+it is a homeomorphism ({forward}`TauCeti.quadraticHandleHomeomorph`). The first component has norm
+$`1` exactly on the attaching region ({forward}`TauCeti.norm_fst_quadraticHandleMap_eq_one_iff`) and
+the second exactly on the top of the handle
+({forward}`TauCeti.norm_snd_quadraticHandleMap_eq_one_iff`); the second vanishes exactly on the core
+$`v = 0` ({forward}`TauCeti.quadraticHandleMap_snd_eq_zero_iff`). The core contains the cell
+$`\{\|u\|^2 \le \varepsilon, v = 0\}` ({forward}`TauCeti.sqrt_smul_mk_zero_mem_quadraticHandle`),
+which the map rescales onto $`D^\lambda \times \{0\}` by dividing by $`\sqrt{\varepsilon}`
+({forward}`TauCeti.quadraticHandleMap_sqrt_smul_mk_zero`).
 
-The cutoff is assumed continuous, nonincreasing, larger than `ε` at `ε`, and positive exactly on
-`(-∞, 2ε)`; the last condition makes the handle end where the cutoff does.
+The cutoff is assumed continuous, nonincreasing, larger than $`\varepsilon` at $`\varepsilon`, and
+positive exactly on $`(-\infty, 2\varepsilon)`; the last condition makes the handle end where the
+cutoff does.
 
-The file also records the one-variable step of Milnor's proof that the lowered model has no
-critical points off the core: along the curve scaling `v` by `t`, the lowered function is
-`t ↦ C + t²‖v‖² - μ(a + 2t²‖v‖²)`, and for a nonincreasing cutoff `μ` its derivative
-`2‖v‖²(1 - 2μ')` at `t = 1` vanishes only if `v = 0`
-(`TauCeti.eq_zero_of_hasDerivAt_add_sq_mul_sub_comp`).
+The file also records the one-variable step of Milnor's proof that the lowered model has no critical
+points off the core: along the curve scaling $`v` by $`t`, the lowered function is
+$`t \mapsto C + t^2\|v\|^2 - \mu(a + 2t^2\|v\|^2)`, and for a nonincreasing cutoff $`\mu` its
+derivative $`2\|v\|^2(1 - 2\mu')` at $`t = 1` vanishes only if $`v = 0`
+({forward}`TauCeti.eq_zero_of_hasDerivAt_add_sq_mul_sub_comp`).
 
 ## Main declarations
 
-* `TauCeti.quadraticHandle`: Milnor's handle in the quadratic model.
-* `TauCeti.quadraticHandleMap`: the rescaling which straightens it.
-* `TauCeti.bijOn_quadraticHandleMap`: the rescaling maps the handle bijectively onto the product
-  of the closed unit balls.
-* `TauCeti.quadraticHandleHomeomorph`: the homeomorphism of the handle with `D^λ × D^(m-λ)`.
-* `TauCeti.eq_zero_of_hasDerivAt_add_sq_mul_sub_comp`: the one-variable step of Milnor's
+* {forward}`TauCeti.quadraticHandle`: Milnor's handle in the quadratic model.
+* {forward}`TauCeti.quadraticHandleMap`: the rescaling which straightens it.
+* {forward}`TauCeti.bijOn_quadraticHandleMap`: the rescaling maps the handle bijectively onto the
+  product of the closed unit balls.
+* {forward}`TauCeti.quadraticHandleHomeomorph`: the homeomorphism of the handle with
+  $`D^\lambda \times D^{m-\lambda}`.
+* {forward}`TauCeti.eq_zero_of_hasDerivAt_add_sq_mul_sub_comp`: the one-variable step of Milnor's
   critical-point argument.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2 and Remark 3.3.
 -/
 
@@ -88,9 +99,10 @@ namespace TauCeti
 variable {Eᵤ Eₛ : Type*} [NormedAddCommGroup Eᵤ] [NormedAddCommGroup Eₛ] {ε : ℝ} {μ : ℝ → ℝ}
   {z : Eᵤ × Eₛ}
 
-/-- **Milnor's handle** in the quadratic model `-‖u‖² + ‖v‖²` of a Morse function at a critical
-point: the points of the ellipsoid `‖u‖² + 2‖v‖² ≤ 2ε` lying on or above the level `-ε` of the
-model and on or below the level `-ε` of the lowered model `-‖u‖² + ‖v‖² - μ(‖u‖² + 2‖v‖²)`. -/
+/-- *Milnor's handle* in the quadratic model $`-\|u\|^2 + \|v\|^2` of a Morse function at a critical
+point: the points of the ellipsoid $`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon` lying on or above the
+level $`-\varepsilon` of the model and on or below the level $`-\varepsilon` of the lowered model
+$`-\|u\|^2 + \|v\|^2 - \mu(\|u\|^2 + 2\|v\|^2)`. -/
 def quadraticHandle (ε : ℝ) (μ : ℝ → ℝ) : Set (Eᵤ × Eₛ) :=
   {z | -ε ≤ -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ∧
     -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 - μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) ≤ -ε ∧
@@ -103,9 +115,10 @@ theorem mem_quadraticHandle :
       ‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2 ≤ 2 * ε :=
   Iff.rfl
 
-/-- Where the cutoff vanishes on `[2ε, ∞)`, a point on or above the level `-ε` of the model and on
-or below the level `-ε` of the lowered model lies in the handle or on the level `-ε` of the
-model. So the handle is what the lowering adds to the lower sublevel of the model. -/
+/-- Where the cutoff vanishes on $`[2\varepsilon, \infty)`, a point on or above the level
+$`-\varepsilon` of the model and on or below the level $`-\varepsilon` of the lowered model lies in
+the handle or on the level $`-\varepsilon` of the model. So the handle is what the lowering adds to
+the lower sublevel of the model. -/
 theorem mem_quadraticHandle_or_eq_of_le (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
     (h₁ : -ε ≤ -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2)
     (h₂ : -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 - μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) ≤ -ε) :
@@ -116,10 +129,10 @@ theorem mem_quadraticHandle_or_eq_of_le (hμ₀ : ∀ r, 2 * ε ≤ r → μ r =
     exact .inr (le_antisymm h₂ h₁)
 
 open Filter Topology in
-/-- **The one-variable step of Milnor's argument.** Along the curve scaling the positive
-coordinates by `t`, Milnor's function is `t ↦ C + t² b - μ(a + 2t² b)` near `t = 1`. If its
-derivative at `1`, which is `2b(1 - 2μ'(a + 2b))`, vanishes for a nonincreasing differentiable
-cutoff `μ`, then `b = 0`. -/
+/-- *The one-variable step of Milnor's argument.* Along the curve scaling the positive coordinates
+by $`t`, Milnor's function is $`t \mapsto C + t^2 b - \mu(a + 2t^2 b)` near $`t = 1`. If its
+derivative at $`1`, which is $`2b(1 - 2\mu'(a + 2b))`, vanishes for a nonincreasing differentiable
+cutoff {lean}`μ`, then $`b = 0`. -/
 theorem eq_zero_of_hasDerivAt_add_sq_mul_sub_comp (hμ : Differentiable ℝ μ)
     (hμa : Antitone μ) {h : ℝ → ℝ} {a b C : ℝ}
     (heq : h =ᶠ[𝓝 1] fun t ↦ C + t ^ 2 * b - μ (a + 2 * (t ^ 2 * b))) (hd : HasDerivAt h 0 1) :
@@ -133,9 +146,10 @@ theorem eq_zero_of_hasDerivAt_add_sq_mul_sub_comp (hμ : Differentiable ℝ μ)
 
 variable [NormedSpace ℝ Eᵤ] [NormedSpace ℝ Eₛ]
 
-/-- The rescaling `(u, v) ↦ ((‖v‖² + ε)^(-1/2) • u, (‖u‖² + μ(‖u‖² + 2‖v‖²) - ε)^(-1/2) • v)`
-which identifies Milnor's handle `TauCeti.quadraticHandle ε μ` with the product of the closed unit
-balls (`TauCeti.bijOn_quadraticHandleMap`). -/
+/-- The rescaling
+$`(u, v) \mapsto ((\|v\|^2 + \varepsilon)^{-1/2} \cdot u, (\|u\|^2 + \mu(\|u\|^2 + 2\|v\|^2) - \varepsilon)^{-1/2} \cdot v)`
+which identifies Milnor's handle {lean}`(TauCeti.quadraticHandle ε μ : Set (Eᵤ × Eₛ))` with the
+product of the closed unit balls ({forward}`TauCeti.bijOn_quadraticHandleMap`). -/
 def quadraticHandleMap (ε : ℝ) (μ : ℝ → ℝ) (z : Eᵤ × Eₛ) : Eᵤ × Eₛ :=
   ((√(‖z.2‖ ^ 2 + ε))⁻¹ • z.1, (√(‖z.1‖ ^ 2 + μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) - ε))⁻¹ • z.2)
 
@@ -144,19 +158,21 @@ theorem quadraticHandleMap_apply (z : Eᵤ × Eₛ) :
       (√(‖z.1‖ ^ 2 + μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) - ε))⁻¹ • z.2) :=
   (rfl)
 
-/-! ### The handle in the coordinates `s = ‖u‖²`, `t = ‖v‖²`
+/-! ### The handle in the coordinates $`s = \|u\|^2`, $`t = \|v\|^2`
 
-The handle and the rescaling only depend on `s = ‖u‖²` and `t = ‖v‖²`. In these coordinates the
-handle is the region `-ε ≤ -s + t`, `-s + t - μ(s + 2t) ≤ -ε`, `s + 2t ≤ 2ε`, and the squared norms
-of the components of the rescaling are `s / (t + ε)` and `t / (s + μ(s + 2t) - ε)`. -/
+The handle and the rescaling only depend on $`s = \|u\|^2` and $`t = \|v\|^2`. In these coordinates
+the handle is the region $`-\varepsilon \le -s + t`, $`-s + t - \mu(s + 2t) \le -\varepsilon`,
+$`s + 2t \le 2\varepsilon`, and the squared norms of the components of the rescaling are
+$`s / (t + \varepsilon)` and $`t / (s + \mu(s + 2t) - \varepsilon)`. -/
 
 section Coordinates
 
 variable (hμa : Antitone μ) (hμε : ε < μ ε)
 include hμa hμε
 
-/-- The denominator `s + μ(s + 2t) - ε` of the second coordinate is positive on the handle: it is
-at least `t` there, and for `t = 0` it is `s + μ(s) - ε ≥ μ(ε) - ε > 0`. -/
+/-- The denominator $`s + \mu(s + 2t) - \varepsilon` of the second coordinate is positive on the
+handle: it is at least {lean}`t` there, and for $`t = 0` it is
+$`s + \mu(s) - \varepsilon \ge \mu(\varepsilon) - \varepsilon > 0`. -/
 private theorem sub_pos_of_le {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (h₁ : -ε ≤ -s + t)
     (h₂ : -s + t - μ (s + 2 * t) ≤ -ε) : 0 < s + μ (s + 2 * t) - ε := by
   rcases ht.eq_or_lt with rfl | ht
@@ -164,10 +180,11 @@ private theorem sub_pos_of_le {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (h₁ : 
     linarith
   · linarith
 
-/-- Along a line `s = σ (t + ε)` of constant first coordinate, the second coordinate
-`t / (s + μ(s + 2t) - ε)` of points of the handle increases strictly with `t`. Writing
-`κ = μ(s + 2t) - (1 - σ) ε`, the claim is `t κ' < t' κ` for `t < t'`; here `κ' ≤ κ` because `μ` is
-nonincreasing, and `κ > 0` by the defining inequalities of the handle. -/
+/-- Along a line $`s = \sigma (t + \varepsilon)` of constant first coordinate, the second coordinate
+$`t / (s + \mu(s + 2t) - \varepsilon)` of points of the handle increases strictly with {lean}`t`.
+Writing $`\kappa = \mu(s + 2t) - (1 - \sigma) \varepsilon`, the claim is $`t \kappa' < t' \kappa`
+for $`t < t'`; here $`\kappa' \le \kappa` because {lean}`μ` is nonincreasing, and $`\kappa > 0` by
+the defining inequalities of the handle. -/
 private theorem mul_lt_mul_of_lt (hε : 0 < ε) (hμ_pos : ∀ r < 2 * ε, 0 < μ r) {s t s' t' : ℝ}
     (hs : 0 ≤ s) (ht : 0 ≤ t) (h₁ : -ε ≤ -s + t) (h₂ : -s + t - μ (s + 2 * t) ≤ -ε)
     (h₃' : s' + 2 * t' ≤ 2 * ε) (hσ : s * (t' + ε) = s' * (t + ε)) (htt : t < t') :
@@ -203,8 +220,8 @@ private theorem mul_lt_mul_of_lt (hε : 0 < ε) (hμ_pos : ∀ r < 2 * ε, 0 < �
   have h₂ : t * (μ₁ - (1 - σ) * ε) < t' * (μ₁ - (1 - σ) * ε) := mul_lt_mul_of_pos_right htt hκ
   linarith
 
-/-- Points of the handle with the same coordinates `s / (t + ε)` and `t / (s + μ(s + 2t) - ε)`
-have the same `s` and `t`. -/
+/-- Points of the handle with the same coordinates $`s / (t + \varepsilon)` and
+$`t / (s + \mu(s + 2t) - \varepsilon)` have the same {lean}`s` and {lean}`t`. -/
 private theorem eq_of_div_eq (hε : 0 < ε) (hμ_pos : ∀ r < 2 * ε, 0 < μ r) {s t s' t' : ℝ}
     (hs : 0 ≤ s) (ht : 0 ≤ t) (h₁ : -ε ≤ -s + t) (h₂ : -s + t - μ (s + 2 * t) ≤ -ε)
     (h₃ : s + 2 * t ≤ 2 * ε) (hs' : 0 ≤ s') (ht' : 0 ≤ t') (h₁' : -ε ≤ -s' + t')
@@ -227,9 +244,9 @@ private theorem eq_of_div_eq (hε : 0 < ε) (hμ_pos : ∀ r < 2 * ε, 0 < μ r)
   subst htt
   exact ⟨mul_right_cancel₀ (by linarith : t + ε ≠ 0) hσ, rfl⟩
 
-/-- Every pair of coordinates `(σ, ρ) ∈ [0, 1]²` is attained on the handle: on the line
-`s = σ (t + ε)`, the handle is the segment from `t = 0`, where `ρ = 0`, to the point on its top
-`-s + t - μ(s + 2t) = -ε`, where `ρ = 1`. -/
+/-- Every pair of coordinates $`(\sigma, \rho) \in [0, 1]^2` is attained on the handle: on the line
+$`s = \sigma (t + \varepsilon)`, the handle is the segment from $`t = 0`, where $`\rho = 0`, to the
+point on its top $`-s + t - \mu(s + 2t) = -\varepsilon`, where $`\rho = 1`. -/
 private theorem exists_div_eq (hε : 0 < ε) (hμ : Continuous μ) (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
     {σ ρ : ℝ}
     (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
@@ -288,21 +305,22 @@ variable (hε : 0 < ε) (hμa : Antitone μ) (hμε : ε < μ ε)
 include hε hμa hμε
 
 omit [NormedSpace ℝ Eᵤ] [NormedSpace ℝ Eₛ] hε in
-/-- On the handle, the denominator `‖u‖² + μ(‖u‖² + 2‖v‖²) - ε` of the second component of the
-rescaling is positive. -/
+/-- On the handle, the denominator $`\|u\|^2 + \mu(\|u\|^2 + 2\|v\|^2) - \varepsilon` of the second
+component of the rescaling is positive. -/
 private theorem sub_pos_of_mem_quadraticHandle (hz : z ∈ quadraticHandle ε μ) :
     0 < ‖z.1‖ ^ 2 + μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) - ε :=
   sub_pos_of_le hμa hμε (sq_nonneg _) (sq_nonneg _) hz.1 hz.2.1
 
 omit hμa hμε in
-/-- The squared norm of the first component of the rescaling is `‖u‖² / (‖v‖² + ε)`. -/
+/-- The squared norm of the first component of the rescaling is
+$`\|u\|^2 / (\|v\|^2 + \varepsilon)`. -/
 theorem norm_fst_quadraticHandleMap_sq (z : Eᵤ × Eₛ) :
     ‖(quadraticHandleMap ε μ z).1‖ ^ 2 = ‖z.1‖ ^ 2 / (‖z.2‖ ^ 2 + ε) := by
   rw [quadraticHandleMap_apply, norm_inv_sqrt_smul_sq (by positivity)]
 
 omit hε in
 /-- The squared norm of the second component of the rescaling is
-`‖v‖² / (‖u‖² + μ(‖u‖² + 2‖v‖²) - ε)`. -/
+$`\|v\|^2 / (\|u\|^2 + \mu(\|u\|^2 + 2\|v\|^2) - \varepsilon)`. -/
 theorem norm_snd_quadraticHandleMap_sq (hz : z ∈ quadraticHandle ε μ) :
     ‖(quadraticHandleMap ε μ z).2‖ ^ 2 =
       ‖z.2‖ ^ 2 / (‖z.1‖ ^ 2 + μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) - ε) := by
@@ -337,9 +355,10 @@ theorem injOn_quadraticHandleMap (hμ_pos : ∀ r < 2 * ε, 0 < μ r) :
   · exact inv_ne_zero (Real.sqrt_pos.2 (by positivity)).ne'
   · exact inv_ne_zero (Real.sqrt_pos.2 (ht ▸ hs ▸ sub_pos_of_mem_quadraticHandle hμa hμε hz)).ne'
 
-/-- The rescaling maps the handle onto the product of the closed unit balls. Given `(a, b)`, the
-coordinates `s` and `t` of a preimage are found on the line `s = ‖a‖² (t + ε)`, and the preimage is
-`(√(t + ε) • a, √(s + μ(s + 2t) - ε) • b)`. -/
+/-- The rescaling maps the handle onto the product of the closed unit balls. Given $`(a, b)`, the
+coordinates $`s` and $`t` of a preimage are found on the line $`s = \|a\|^2 (t + \varepsilon)`, and
+the preimage is $`(\sqrt{t + \varepsilon} \cdot a, \sqrt{s + \mu(s + 2t) - \varepsilon} \cdot b)`.
+-/
 theorem surjOn_quadraticHandleMap (hμ : Continuous μ) (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0) :
     SurjOn (quadraticHandleMap ε μ) (quadraticHandle ε μ)
       (closedBall (0 : Eᵤ) 1 ×ˢ closedBall (0 : Eₛ) 1) := by
@@ -361,8 +380,8 @@ theorem surjOn_quadraticHandleMap (hμ : Continuous μ) (hμ₀ : ∀ r, 2 * ε 
   · simp only [quadraticHandleMap_apply, hu, hv, smul_smul, inv_mul_cancel₀
       (Real.sqrt_pos.2 htε).ne', inv_mul_cancel₀ (Real.sqrt_pos.2 hD).ne', one_smul]
 
-/-- **Milnor's handle is a product of discs.** The rescaling `TauCeti.quadraticHandleMap` maps the
-handle bijectively onto the product of the closed unit balls of `Eᵤ` and `Eₛ`. -/
+/-- *Milnor's handle is a product of discs.* The rescaling {name}`TauCeti.quadraticHandleMap` maps
+the handle bijectively onto the product of the closed unit balls of {lean}`Eᵤ` and {lean}`Eₛ`. -/
 theorem bijOn_quadraticHandleMap (hμ : Continuous μ) (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
     (hμ_pos : ∀ r < 2 * ε, 0 < μ r) :
     BijOn (quadraticHandleMap ε μ) (quadraticHandle ε μ)
@@ -390,7 +409,7 @@ theorem isClosed_quadraticHandle (hμ : Continuous μ) :
 
 omit hε hμa hμε in
 /-- In finite dimensions the handle is compact: it is closed and lies in the ellipsoid
-`‖u‖² + 2‖v‖² ≤ 2ε`. -/
+$`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon`. -/
 theorem isCompact_quadraticHandle [FiniteDimensional ℝ Eᵤ] [FiniteDimensional ℝ Eₛ]
     (hμ : Continuous μ) : IsCompact (quadraticHandle ε μ : Set (Eᵤ × Eₛ)) := by
   refine isCompact_of_isClosed_isBounded (isClosed_quadraticHandle hμ)
@@ -401,10 +420,10 @@ theorem isCompact_quadraticHandle [FiniteDimensional ℝ Eᵤ] [FiniteDimensiona
   exact ⟨Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg ‖z.2‖]),
     Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg ‖z.1‖])⟩
 
-/-- **Milnor's handle is a product of discs**: the homeomorphism
-`TauCeti.quadraticHandleMap` from the handle onto the product of the closed unit balls of `Eᵤ` and
-`Eₛ`, that is onto `D^λ × D^(m-λ)`. The first component has norm `1` exactly on the attaching
-region (`TauCeti.norm_fst_quadraticHandleMap_eq_one_iff`). -/
+/-- *Milnor's handle is a product of discs*: the homeomorphism {name}`TauCeti.quadraticHandleMap`
+from the handle onto the product of the closed unit balls of {lean}`Eᵤ` and {lean}`Eₛ`, that is onto
+$`D^\lambda \times D^{m-\lambda}`. The first component has norm $`1` exactly on the attaching region
+({forward}`TauCeti.norm_fst_quadraticHandleMap_eq_one_iff`). -/
 def quadraticHandleHomeomorph [FiniteDimensional ℝ Eᵤ] [FiniteDimensional ℝ Eₛ]
     (hμ : Continuous μ) (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0) (hμ_pos : ∀ r < 2 * ε, 0 < μ r) :
     (quadraticHandle ε μ : Set (Eᵤ × Eₛ)) ≃ₜ closedBall (0 : Eᵤ) 1 × closedBall (0 : Eₛ) 1 :=
@@ -431,8 +450,9 @@ theorem coe_snd_quadraticHandleHomeomorph [FiniteDimensional ℝ Eᵤ] [FiniteDi
   (rfl)
 
 omit hμa hμε in
-/-- **The attaching region.** On the handle, the first component of the rescaling has norm `1`
-exactly on the level `-‖u‖² + ‖v‖² = -ε`, where the handle meets the lower sublevel. -/
+/-- *The attaching region.* On the handle, the first component of the rescaling has norm $`1`
+exactly on the level $`-\|u\|^2 + \|v\|^2 = -\varepsilon`, where the handle meets the lower
+sublevel. -/
 theorem norm_fst_quadraticHandleMap_eq_one_iff (z : Eᵤ × Eₛ) :
     ‖(quadraticHandleMap ε μ z).1‖ = 1 ↔ -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = -ε := by
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero, norm_fst_quadraticHandleMap_sq hε,
@@ -440,8 +460,9 @@ theorem norm_fst_quadraticHandleMap_eq_one_iff (z : Eᵤ × Eₛ) :
   constructor <;> intro h <;> linarith
 
 omit hε in
-/-- **The top of the handle.** On the handle, the second component of the rescaling has norm `1`
-exactly on the level `-‖u‖² + ‖v‖² - μ(‖u‖² + 2‖v‖²) = -ε` of the lowered model. -/
+/-- *The top of the handle.* On the handle, the second component of the rescaling has norm $`1`
+exactly on the level $`-\|u\|^2 + \|v\|^2 - \mu(\|u\|^2 + 2\|v\|^2) = -\varepsilon` of the lowered
+model. -/
 theorem norm_snd_quadraticHandleMap_eq_one_iff (hz : z ∈ quadraticHandle ε μ) :
     ‖(quadraticHandleMap ε μ z).2‖ = 1 ↔
       -‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 - μ (‖z.1‖ ^ 2 + 2 * ‖z.2‖ ^ 2) = -ε := by
@@ -451,16 +472,16 @@ theorem norm_snd_quadraticHandleMap_eq_one_iff (hz : z ∈ quadraticHandle ε μ
   constructor <;> intro h <;> linarith
 
 omit hε in
-/-- **The core of the handle.** On the handle, the second component of the rescaling vanishes
-exactly on the core `v = 0`, which contains the cell `{‖u‖² ≤ ε, v = 0}`. -/
+/-- *The core of the handle.* On the handle, the second component of the rescaling vanishes
+exactly on the core $`v = 0`, which contains the cell $`\{\|u\|^2 \le \varepsilon, v = 0\}`. -/
 theorem quadraticHandleMap_snd_eq_zero_iff (hz : z ∈ quadraticHandle ε μ) :
     (quadraticHandleMap ε μ z).2 = 0 ↔ z.2 = 0 := by
   rw [quadraticHandleMap_apply, smul_eq_zero, or_iff_right (inv_ne_zero
     (Real.sqrt_pos.2 (sub_pos_of_mem_quadraticHandle hμa hμε hz)).ne')]
 
 omit [NormedSpace ℝ Eₛ] in
-/-- **The cell lies in the handle.** The points `(√ε • u, 0)` with `‖u‖ ≤ 1`, which form the cell
-`{‖u‖² ≤ ε, v = 0}`, lie in the handle. -/
+/-- *The cell lies in the handle.* The points $`(\sqrt{\varepsilon} \cdot u, 0)` with
+$`\|u\| \le 1`, which form the cell $`\{\|u\|^2 \le \varepsilon, v = 0\}`, lie in the handle. -/
 theorem sqrt_smul_mk_zero_mem_quadraticHandle {u : Eᵤ} (hu : ‖u‖ ≤ 1) :
     ((√ε • u, 0) : Eᵤ × Eₛ) ∈ quadraticHandle ε μ := by
   have hs : ‖√ε • u‖ ^ 2 = ε * ‖u‖ ^ 2 := by
@@ -472,8 +493,8 @@ theorem sqrt_smul_mk_zero_mem_quadraticHandle {u : Eᵤ} (hu : ‖u‖ ≤ 1) :
   refine ⟨?_, ?_, ?_⟩ <;> nlinarith
 
 omit hμa hμε in
-/-- **The rescaling on the cell.** On the core `v = 0` the rescaling divides by `√ε`: it sends
-`(√ε • u, 0)` to `(u, 0)`. -/
+/-- *The rescaling on the cell.* On the core $`v = 0` the rescaling divides by
+$`\sqrt{\varepsilon}`: it sends $`(\sqrt{\varepsilon} \cdot u, 0)` to $`(u, 0)`. -/
 @[simp]
 theorem quadraticHandleMap_sqrt_smul_mk_zero (u : Eᵤ) :
     quadraticHandleMap ε μ ((√ε • u, 0) : Eᵤ × Eₛ) = (u, 0) := by

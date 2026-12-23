@@ -14,61 +14,68 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl fractional integral
 
-For `a > 0` and a function `g` on a half-line `[c₀, ∞)` whose support is bounded above, the
-Weyl fractional integral of order `a` is
+For $`a > 0` and a function $`g` on a half-line $`[c_0, \infty)` whose support is bounded above, the
+Weyl fractional integral of order $`a` is
 
-`W^a g(c) = Γ(a)⁻¹ ∫_c^∞ (w - c)^(a - 1) g(w) dw`,
+$`W^a g(c) = \Gamma(a)^{-1} \int_c^{\infty} (w - c)^{a - 1} g(w) dw`,
 
-the fractional integral taken from `+∞`. It is the integral operator behind the Abel transform
-of the rank-one symmetric spaces: with `G(u) = F(arcosh u)`, the Abel transform of a radial
-function `F` on the real hyperbolic space `ℍ^{m+1}` is a multiple of `W^{m/2} G` read at
-`u = cosh s`, and in the same way the Abel transform of the Jacobi analysis with parameters
-`(α, -1/2)` is a multiple of `W^{α + 1/2} G`. Inverting `W^a` inverts those transforms.
-Riemann–Liouville's fractional integral `TauCeti.fractionalIntegral` is taken from the base
-point `0` instead; for `g` vanishing to the right of `M` the two are related by the reflection
-`w ↦ M - w`, which depends on the choice of `M`, so `W^a` gets its own definition here.
+the fractional integral taken from $`+\infty`. It is the integral operator behind the Abel transform
+of the rank-one symmetric spaces: with $`G(u) = F(\operatorname{arcosh}(u))`, the Abel transform of
+a radial function $`F` on the real hyperbolic space $`\mathbb{H}^{m+1}` is a multiple of
+$`W^{m/2} G` read at $`u = \operatorname{cosh}(s)`, and in the same way the Abel transform of the
+Jacobi analysis with parameters $`(\alpha, -1/2)` is a multiple of $`W^{\alpha + 1/2} G`. Inverting
+$`W^a` inverts those transforms. Riemann–Liouville's fractional integral
+{name}`TauCeti.fractionalIntegral` is taken from the base point $`0` instead; for $`g` vanishing to the
+right of $`M` the two are related by the reflection $`w \mapsto M - w`, which depends on the choice
+of $`M`, so $`W^a` gets its own definition here.
 
-This file develops `W^a` on the functions continuous on `[c₀, ∞)` that vanish to the right of
-some `M`. Such a function is integrated against the kernel only over `(c, ∞)`, so `W^a g(c)` for
-`c ≥ c₀` sees `g` only on `[c₀, ∞)`, and `W^a g` again vanishes to the right of `M`. Euler's
-beta integral gives the semigroup law `W^a W^b = W^{a + b}`, and `W^1 g(c) = ∫_c^∞ g` is a
-primitive of `-g`; together they give `-(d/dc) W^{a + 1} g = W^a g`, so `n` derivatives invert
-`W^n` and, for `a < n`, `(-d/dc)^n W^{n - a}` inverts `W^a`. On smooth functions `W^a` commutes
-with differentiation, so `W^a` is a bijection of the smooth functions on `[c₀, ∞)` that vanish to
-the right of `M`.
+This file develops $`W^a` on the functions continuous on $`[c_0, \infty)` that vanish to the right
+of some $`M`. Such a function is integrated against the kernel only over $`(c, \infty)`, so
+$`W^a g(c)` for $`c \ge c_0` sees $`g` only on $`[c_0, \infty)`, and $`W^a g` again vanishes to the
+right of $`M`. Euler's beta integral gives the semigroup law $`W^a W^b = W^{a + b}`, and
+$`W^1 g(c) = \int_c^{\infty} g` is a primitive of $`-g`; together they give
+$`-(d/dc) W^{a + 1} g = W^a g`, so $`n` derivatives invert $`W^n` and, for $`a < n`,
+$`(-d/dc)^n W^{n - a}` inverts $`W^a`. On smooth functions $`W^a` commutes with differentiation, so
+$`W^a` is a bijection of the smooth functions on $`[c_0, \infty)` that vanish to the right of $`M`.
 
 ## Main definitions
 
-* `TauCeti.weylFractionalIntegral a g c`: the Weyl fractional integral `W^a g(c)`.
+* {forward}`TauCeti.weylFractionalIntegral` applied to $`a`, $`g` and $`c`: the Weyl fractional integral $`W^a g(c)`.
 
 ## Main results
 
-* `TauCeti.weylFractionalIntegral_eq_zero_of_le`: `W^a g` vanishes to the right of `M` when `g`
-  does.
-* `TauCeti.integrableOn_Ioi_rpow_sub_smul`: the integral defining `W^a g(c)` converges
+* {forward}`TauCeti.weylFractionalIntegral_eq_zero_of_le`: $`W^a g` vanishes to the right of $`M`
+  when $`g` does.
+* {forward}`TauCeti.integrableOn_Ioi_rpow_sub_smul`: the integral defining $`W^a g(c)` converges
   absolutely.
-* `TauCeti.weylFractionalIntegral_weylFractionalIntegral`: the semigroup law
-  `W^a W^b = W^{a + b}` on `[c₀, ∞)`.
-* `TauCeti.continuousOn_weylFractionalIntegral`: `W^a g` is continuous on `[c₀, ∞)`.
-* `TauCeti.hasDerivWithinAt_weylFractionalIntegral_one`,
-  `TauCeti.hasDerivWithinAt_weylFractionalIntegral_add_one`: the derivative of `W^1 g` is `-g`,
-  and that of `W^{a + 1} g` is `-W^a g`.
-* `TauCeti.hasDerivWithinAt_weylFractionalIntegral`, `TauCeti.contDiffOn_weylFractionalIntegral`,
-  `TauCeti.iteratedDerivWithin_weylFractionalIntegral`: `W^a` commutes with differentiation and
-  preserves the classes `C^n` on `[c₀, ∞)`.
-* `TauCeti.iteratedDerivWithin_weylFractionalIntegral_natCast`: `(-d/dc)^n W^n g = g`.
-* `TauCeti.eqOn_of_eqOn_weylFractionalIntegral`, `TauCeti.exists_weylFractionalIntegral_eqOn`:
-  `W^a` is injective on the continuous functions and maps the smooth functions onto themselves.
+* {forward}`TauCeti.weylFractionalIntegral_weylFractionalIntegral`: the semigroup law
+  $`W^a W^b = W^{a + b}` on $`[c_0, \infty)`.
+* {forward}`TauCeti.continuousOn_weylFractionalIntegral`: $`W^a g` is continuous on
+  $`[c_0, \infty)`.
+* {forward}`TauCeti.hasDerivWithinAt_weylFractionalIntegral_one`,
+  {forward}`TauCeti.hasDerivWithinAt_weylFractionalIntegral_add_one`: the derivative of $`W^1 g` is
+  $`-g`, and that of $`W^{a + 1} g` is $`-W^a g`.
+* {forward}`TauCeti.hasDerivWithinAt_weylFractionalIntegral`,
+  {forward}`TauCeti.contDiffOn_weylFractionalIntegral`,
+  {forward}`TauCeti.iteratedDerivWithin_weylFractionalIntegral`: $`W^a` commutes with
+  differentiation and preserves the classes $`C^n` on $`[c_0, \infty)`.
+* {forward}`TauCeti.iteratedDerivWithin_weylFractionalIntegral_natCast`: $`(-d/dc)^n W^n g = g`.
+* {forward}`TauCeti.eqOn_of_eqOn_weylFractionalIntegral`,
+  {forward}`TauCeti.exists_weylFractionalIntegral_eqOn`: $`W^a` is injective on the continuous
+  functions and maps the smooth functions onto themselves.
 
 ## References
 
 * S. G. Samko, A. A. Kilbas and O. I. Marichev, *Fractional integrals and derivatives: theory
   and applications*, Gordon and Breach, 1993 (the Weyl and Liouville fractional integrals).
-* G. Heckman and H. Schlichtkrull, *Harmonic analysis and special functions on symmetric spaces*,
+* G. Heckman and H. Schlichtkrull, _Harmonic analysis and special functions on symmetric spaces_,
   Academic Press, 1994, Part I, §5.4 (the Abel transform).
 * NIST Digital Library of Mathematical Functions, §1.15(vi) (fractional integrals) and 5.12.1
   (the beta integral).
@@ -85,43 +92,43 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The **Weyl fractional integral** of order `a`,
-`W^a g(c) = Γ(a)⁻¹ ∫_c^∞ (w - c)^(a - 1) g(w) dw`. It is meant for `a > 0`, `g` continuous on
-`[c₀, ∞)` with support bounded above, and `c ≥ c₀`, where the integral converges absolutely
-(`TauCeti.integrableOn_Ioi_rpow_sub_smul`). -/
+/-- The *Weyl fractional integral* of order {lean}`a`,
+$`W^a g(c) = \Gamma(a)^{-1} \int_c^{\infty} (w - c)^{a - 1} g(w) dw`. It is meant for $`a > 0`,
+{lean}`g` continuous on $`[c_0, \infty)` with support bounded above, and $`c \ge c_0`, where the
+integral converges absolutely ({forward}`TauCeti.integrableOn_Ioi_rpow_sub_smul`). -/
 def weylFractionalIntegral (a : ℝ) (g : ℝ → E) (c : ℝ) : E :=
   (Real.Gamma a)⁻¹ • ∫ w in Ioi c, (w - c) ^ (a - 1) • g w
 
-/-- The defining formula of `TauCeti.weylFractionalIntegral`. -/
+/-- The defining formula of {name}`TauCeti.weylFractionalIntegral`. -/
 theorem weylFractionalIntegral_def (a : ℝ) (g : ℝ → E) (c : ℝ) :
     weylFractionalIntegral a g c = (Real.Gamma a)⁻¹ • ∫ w in Ioi c, (w - c) ^ (a - 1) • g w :=
   (rfl)
 
-/-- `W^a g(c)` depends only on the values of `g` on `(c, ∞)`. -/
+/-- $`W^a g(c)` depends only on the values of $`g` on $`(c, \infty)`. -/
 theorem weylFractionalIntegral_congr {g₁ g₂ : ℝ → E} {c : ℝ} (h : EqOn g₁ g₂ (Ioi c)) (a : ℝ) :
     weylFractionalIntegral a g₁ c = weylFractionalIntegral a g₂ c := by
   rw [weylFractionalIntegral_def, weylFractionalIntegral_def]
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun w hw ↦ by simp only [h hw]
 
-/-- `W^a` maps the zero function to zero. -/
+/-- $`W^a` maps the zero function to zero. -/
 @[simp]
 theorem weylFractionalIntegral_zero (a c : ℝ) : weylFractionalIntegral a (0 : ℝ → E) c = 0 := by
   simp [weylFractionalIntegral_def]
 
-/-- `W^a` commutes with negation. -/
+/-- $`W^a` commutes with negation. -/
 @[simp]
 theorem weylFractionalIntegral_neg (a : ℝ) (g : ℝ → E) (c : ℝ) :
     weylFractionalIntegral a (-g) c = -weylFractionalIntegral a g c := by
   simp [weylFractionalIntegral_def, integral_neg]
 
-/-- `W^a` commutes with multiplication by a real scalar. -/
+/-- $`W^a` commutes with multiplication by a real scalar. -/
 @[simp]
 theorem weylFractionalIntegral_smul (a r : ℝ) (g : ℝ → E) (c : ℝ) :
     weylFractionalIntegral a (r • g) c = r • weylFractionalIntegral a g c := by
   simp only [weylFractionalIntegral_def, Pi.smul_apply, smul_comm _ r, integral_smul]
 
-/-- `W^a` is additive on functions for which both defining integrals converge. -/
+/-- $`W^a` is additive on functions for which both defining integrals converge. -/
 theorem weylFractionalIntegral_add {g₁ g₂ : ℝ → E} {a c : ℝ}
     (hg₁ : IntegrableOn (fun w ↦ (w - c) ^ (a - 1) • g₁ w) (Ioi c))
     (hg₂ : IntegrableOn (fun w ↦ (w - c) ^ (a - 1) • g₂ w) (Ioi c)) :
@@ -129,7 +136,7 @@ theorem weylFractionalIntegral_add {g₁ g₂ : ℝ → E} {a c : ℝ}
       weylFractionalIntegral a g₁ c + weylFractionalIntegral a g₂ c := by
   simp only [weylFractionalIntegral_def, Pi.add_apply, smul_add, integral_add hg₁ hg₂]
 
-/-- `W^a` is additive on functions for which both defining integrals converge, so it commutes
+/-- $`W^a` is additive on functions for which both defining integrals converge, so it commutes
 with subtraction on them. -/
 theorem weylFractionalIntegral_sub {g₁ g₂ : ℝ → E} {a c : ℝ}
     (hg₁ : IntegrableOn (fun w ↦ (w - c) ^ (a - 1) • g₁ w) (Ioi c))
@@ -138,12 +145,12 @@ theorem weylFractionalIntegral_sub {g₁ g₂ : ℝ → E} {a c : ℝ}
       weylFractionalIntegral a g₁ c - weylFractionalIntegral a g₂ c := by
   simp only [weylFractionalIntegral_def, Pi.sub_apply, smul_sub, integral_sub hg₁ hg₂]
 
-/-- `W^1 g(c) = ∫_c^∞ g`. -/
+/-- $`W^1 g(c) = \int_c^{\infty} g`. -/
 theorem weylFractionalIntegral_one (g : ℝ → E) (c : ℝ) :
     weylFractionalIntegral 1 g c = ∫ w in Ioi c, g w := by
   simp [weylFractionalIntegral_def]
 
-/-- If `g` vanishes to the right of `M`, so does `W^a g`. -/
+/-- If {lean}`g` vanishes to the right of {lean}`M`, so does $`W^a g`. -/
 theorem weylFractionalIntegral_eq_zero_of_le {g : ℝ → E} {M c : ℝ}
     (hgM : ∀ w, M < w → g w = 0) (hc : M ≤ c) (a : ℝ) : weylFractionalIntegral a g c = 0 := by
   rw [weylFractionalIntegral_def, setIntegral_congr_fun (g := fun _ ↦ (0 : E)) measurableSet_Ioi
@@ -151,9 +158,9 @@ theorem weylFractionalIntegral_eq_zero_of_le {g : ℝ → E} {M c : ℝ}
 
 variable {g : ℝ → E} {a b c₀ M c : ℝ}
 
-/-- The integral defining `W^a g(c)` converges absolutely: for `a > 0`, `g` continuous on
-`[c₀, ∞)` and vanishing to the right of `M`, and `c ≥ c₀`, the integrand
-`(w - c)^(a - 1) g(w)` is integrable on `(c, ∞)`. -/
+/-- The integral defining $`W^a g(c)` converges absolutely: for $`a > 0`, {lean}`g` continuous on
+$`[c_0, \infty)` and vanishing to the right of {lean}`M`, and $`c \ge c_0`, the integrand
+$`(w - c)^{a - 1} g(w)` is integrable on $`(c, \infty)`. -/
 theorem integrableOn_Ioi_rpow_sub_smul (ha : 0 < a) (hg : ContinuousOn g (Ici c₀))
     (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     IntegrableOn (fun w ↦ (w - c) ^ (a - 1) • g w) (Ioi c) := by
@@ -176,12 +183,12 @@ theorem integrableOn_Ioi_rpow_sub_smul (ha : 0 < a) (hg : ContinuousOn g (Ici c�
 section Semigroup
 
 /-- The integrand of the double integral behind the semigroup law,
-`(v, w) ↦ 1_{v < w} (v - c)^(a - 1) (w - v)^(b - 1) g(w)`. -/
+$`(v, w) \mapsto 1_{v < w} (v - c)^{a - 1} (w - v)^{b - 1} g(w)`. -/
 private def kernel (a b c : ℝ) (g : ℝ → E) (v w : ℝ) : E :=
   {p : ℝ × ℝ | p.1 < p.2}.indicator
     (fun p ↦ ((p.1 - c) ^ (a - 1) * (p.2 - p.1) ^ (b - 1)) • g p.2) (v, w)
 
-/-- Integrating the kernel in `v ∈ (c, w)` is Euler's beta integral. -/
+/-- Integrating the kernel in $`v \in (c, w)` is Euler's beta integral. -/
 private theorem integral_kernel_left {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F]
     (ha : 0 < a) (hb : 0 < b) {w : ℝ} (hw : c < w) (x : F) :
@@ -190,20 +197,20 @@ private theorem integral_kernel_left {F : Type*} [NormedAddCommGroup F] [NormedS
   rw [integral_indicator measurableSet_Iio, Measure.restrict_restrict measurableSet_Iio,
     Iio_inter_Ioi, integral_smul_const, integral_Ioo_sub_rpow_mul_sub_rpow ha hb hw]
 
-/-- The `v`-sections of the kernel. -/
+/-- The {lean}`v`-sections of the kernel. -/
 private theorem kernel_apply_left (a b c : ℝ) (g : ℝ → E) (v w : ℝ) :
     kernel a b c g v w =
       (Iio w).indicator (fun v ↦ ((v - c) ^ (a - 1) * (w - v) ^ (b - 1)) • g w) v := by
   simp only [kernel, indicator_apply, mem_ofPred_eq, mem_Iio]
 
-/-- The `w`-sections of the kernel. -/
+/-- The {lean}`w`-sections of the kernel. -/
 private theorem kernel_apply_right (a b c : ℝ) (g : ℝ → E) (v w : ℝ) :
     kernel a b c g v w =
       (Ioi v).indicator (fun w ↦ ((v - c) ^ (a - 1) * (w - v) ^ (b - 1)) • g w) w := by
   simp only [kernel, indicator_apply, mem_ofPred_eq, mem_Ioi]
 
-/-- The kernel is integrable on `(c, ∞)²`: its `v`-integral is a beta integral times `‖g(w)‖`,
-which is integrable in `w` by `TauCeti.integrableOn_Ioi_rpow_sub_smul`. -/
+/-- The kernel is integrable on $`(c, \infty)^2`: its $`v`-integral is a beta integral times
+$`\|g(w)\|`, which is integrable in $`w` by {name}`TauCeti.integrableOn_Ioi_rpow_sub_smul`. -/
 private theorem integrable_kernel (ha : 0 < a) (hb : 0 < b) (hg : ContinuousOn g (Ici c₀))
     (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     Integrable (Function.uncurry (kernel a b c g))
@@ -243,8 +250,9 @@ private theorem integrable_kernel (ha : 0 < a) (hb : 0 < b) (hg : ContinuousOn g
     rw [setIntegral_congr_fun measurableSet_Ioi hsec, integral_kernel_left ha hb hw,
       smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- **The semigroup law** of the Weyl fractional integral: for `a, b > 0`, `g` continuous on
-`[c₀, ∞)` and vanishing to the right of `M`, and `c ≥ c₀`, `W^a (W^b g)(c) = W^{a + b} g(c)`. -/
+/-- *The semigroup law* of the Weyl fractional integral: for $`a, b > 0`, {lean}`g` continuous on
+$`[c_0, \infty)` and vanishing to the right of {lean}`M`, and $`c \ge c_0`,
+$`W^a (W^b g)(c) = W^{a + b} g(c)`. -/
 theorem weylFractionalIntegral_weylFractionalIntegral [CompleteSpace E] (ha : 0 < a) (hb : 0 < b)
     (hg : ContinuousOn g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     weylFractionalIntegral a (weylFractionalIntegral b g) c =
@@ -288,8 +296,8 @@ end Semigroup
 
 /-! ### Continuity -/
 
-/-- `W^a g` is continuous on `[c₀, ∞)` for `a > 0` and `g` continuous on `[c₀, ∞)` and
-vanishing to the right of `M`. -/
+/-- $`W^a g` is continuous on $`[c_0, \infty)` for $`a > 0` and {lean}`g` continuous on
+$`[c_0, \infty)` and vanishing to the right of {lean}`M`. -/
 theorem continuousOn_weylFractionalIntegral (ha : 0 < a) (hg : ContinuousOn g (Ici c₀))
     (hgM : ∀ w, M < w → g w = 0) : ContinuousOn (weylFractionalIntegral a g) (Ici c₀) := by
   -- in the variable `s = w - c` the kernel is `s^(a - 1)`, independent of `c`, and the
@@ -342,7 +350,7 @@ theorem continuousOn_weylFractionalIntegral (ha : 0 < a) (hg : ContinuousOn g (I
 
 /-! ### Derivatives -/
 
-/-- For `x ≤ d` with `g` vanishing to the right of `M ≤ d`, `W^1 g(x) = ∫_x^d g`. -/
+/-- For $`x \le d` with {lean}`g` vanishing to the right of $`M \le d`, $`W^1 g(x) = \int_x^d g`. -/
 private theorem weylFractionalIntegral_one_eq_intervalIntegral {d x : ℝ}
     (hgM : ∀ w, M < w → g w = 0) (hMd : M ≤ d) (hxd : x ≤ d) :
     weylFractionalIntegral 1 g x = ∫ w in x..d, g w := by
@@ -350,8 +358,8 @@ private theorem weylFractionalIntegral_one_eq_intervalIntegral {d x : ℝ}
   exact setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
     Ioc_subset_Ioi_self fun w hw ↦ hgM w (hMd.trans_lt (not_le.1 fun h ↦ hw.2 ⟨hw.1, h⟩))
 
-/-- **The derivative of `W^1 g`.** `W^1 g(c) = ∫_c^∞ g` has derivative `-g(c)` within
-`[c₀, ∞)` at every `c ≥ c₀`. -/
+/-- *The derivative of $`W^1 g`.* $`W^1 g(c) = \int_c^{\infty} g` has derivative $`-g(c)` within
+$`[c_0, \infty)` at every $`c \ge c_0`. -/
 theorem hasDerivWithinAt_weylFractionalIntegral_one [CompleteSpace E]
     (hg : ContinuousOn g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     HasDerivWithinAt (weylFractionalIntegral 1 g) (-g c) (Ici c₀) c := by
@@ -370,8 +378,8 @@ theorem hasDerivWithinAt_weylFractionalIntegral_one [CompleteSpace E]
   rw [← Ici_inter_Iic]
   exact inter_mem_nhdsWithin _ (Iic_mem_nhds hcd)
 
-/-- **The derivative of `W^{a + 1} g`.** For `a > 0`, `W^{a + 1} g` has derivative `-W^a g(c)`
-within `[c₀, ∞)` at every `c ≥ c₀`. -/
+/-- *The derivative of $`W^{a + 1} g`.* For $`a > 0`, $`W^{a + 1} g` has derivative $`-W^a g(c)`
+within $`[c_0, \infty)` at every $`c \ge c_0`. -/
 theorem hasDerivWithinAt_weylFractionalIntegral_add_one [CompleteSpace E] (ha : 0 < a)
     (hg : ContinuousOn g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     HasDerivWithinAt (weylFractionalIntegral (a + 1) g) (-weylFractionalIntegral a g c)
@@ -382,9 +390,9 @@ theorem hasDerivWithinAt_weylFractionalIntegral_add_one [CompleteSpace E] (ha : 
   · rw [weylFractionalIntegral_weylFractionalIntegral one_pos ha hg hgM hx, add_comm]
   · rw [weylFractionalIntegral_weylFractionalIntegral one_pos ha hg hgM hc, add_comm]
 
-/-- **`W^a` commutes with differentiation.** For `a > 0` and `g` differentiable on `[c₀, ∞)`
-with continuous derivative, vanishing to the right of `M`, the derivative of `W^a g` within
-`[c₀, ∞)` is `W^a g'`. -/
+/-- *$`W^a` commutes with differentiation.* For $`a > 0` and {lean}`g` differentiable on
+$`[c_0, \infty)` with continuous derivative, vanishing to the right of {lean}`M`, the derivative of
+$`W^a g` within $`[c_0, \infty)` is $`W^a g'`. -/
 theorem hasDerivWithinAt_weylFractionalIntegral [CompleteSpace E] (ha : 0 < a)
     (hg : DifferentiableOn ℝ g (Ici c₀)) (hg' : ContinuousOn (derivWithin g (Ici c₀)) (Ici c₀))
     (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
@@ -414,8 +422,8 @@ theorem hasDerivWithinAt_weylFractionalIntegral [CompleteSpace E] (ha : 0 < a)
   simpa using ((hasDerivWithinAt_weylFractionalIntegral_add_one ha hg' hg'M hc).neg).congr hW
     (hW c hc)
 
-/-- Under the hypotheses of `TauCeti.hasDerivWithinAt_weylFractionalIntegral`, the derivative of
-`W^a g` within `[c₀, ∞)` is `W^a` of the derivative of `g` there. -/
+/-- Under the hypotheses of {name}`TauCeti.hasDerivWithinAt_weylFractionalIntegral`, the derivative
+of $`W^a g` within $`[c_0, \infty)` is $`W^a` of the derivative of {lean}`g` there. -/
 private theorem eqOn_derivWithin_weylFractionalIntegral [CompleteSpace E] (ha : 0 < a)
     (hg : DifferentiableOn ℝ g (Ici c₀)) (hg' : ContinuousOn (derivWithin g (Ici c₀)) (Ici c₀))
     (hgM : ∀ w, M < w → g w = 0) :
@@ -424,8 +432,8 @@ private theorem eqOn_derivWithin_weylFractionalIntegral [CompleteSpace E] (ha : 
   (hasDerivWithinAt_weylFractionalIntegral ha hg hg' hgM hx).derivWithin
     (uniqueDiffOn_Ici c₀ x hx)
 
-/-- **`W^a` preserves smoothness**: for `a > 0` and `g` of class `C^n` on `[c₀, ∞)`, vanishing
-to the right of `M`, `W^a g` is of class `C^n` on `[c₀, ∞)`. -/
+/-- *$`W^a` preserves smoothness*: for $`a > 0` and {lean}`g` of class $`C^n` on $`[c_0, \infty)`,
+vanishing to the right of {lean}`M`, $`W^a g` is of class $`C^n` on $`[c_0, \infty)`. -/
 theorem contDiffOn_weylFractionalIntegral [CompleteSpace E] {n : ℕ∞} (ha : 0 < a)
     (hg : ContDiffOn ℝ n g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) :
     ContDiffOn ℝ n (weylFractionalIntegral a g) (Ici c₀) := by
@@ -452,9 +460,9 @@ theorem contDiffOn_weylFractionalIntegral [CompleteSpace E] {n : ℕ∞} (ha : 0
   | top => exact contDiffOn_infty.2 fun k ↦ key k g (hg.of_le (by simp)) hgM
   | coe k => exact key k g hg hgM
 
-/-- **`W^a` commutes with iterated differentiation**: for `a > 0` and `g` of class `C^n` on
-`[c₀, ∞)`, vanishing to the right of `M`, the `n`-th derivative of `W^a g` within `[c₀, ∞)` is
-`W^a` of the `n`-th derivative of `g`. -/
+/-- *$`W^a` commutes with iterated differentiation*: for $`a > 0` and {lean}`g` of class $`C^n` on
+$`[c_0, \infty)`, vanishing to the right of {lean}`M`, the {lean}`n`-th derivative of $`W^a g`
+within $`[c_0, \infty)` is $`W^a` of the {lean}`n`-th derivative of {lean}`g`. -/
 theorem iteratedDerivWithin_weylFractionalIntegral [CompleteSpace E] {n : ℕ} (ha : 0 < a)
     (hg : ContDiffOn ℝ n g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     iteratedDerivWithin n (weylFractionalIntegral a g) (Ici c₀) c =
@@ -469,8 +477,9 @@ theorem iteratedDerivWithin_weylFractionalIntegral [CompleteSpace E] {n : ℕ} (
       iteratedDerivWithin_congr (eqOn_derivWithin_weylFractionalIntegral ha hg1 hg'c hgM) hc]
     exact ih (hg.derivWithin hs (by simp)) (fun w hw ↦ derivWithin_eq_zero_of_lt hgM _ hw) hc
 
-/-- **Inversion of `W^n`**: for a natural number `n ≥ 1` and `g` continuous on `[c₀, ∞)`,
-vanishing to the right of `M`, `(-d/dc)^n W^n g = g` on `[c₀, ∞)`. -/
+/-- *Inversion of $`W^n`*: for a natural number $`n \ge 1` and {lean}`g` continuous on
+$`[c_0, \infty)`, vanishing to the right of {lean}`M`, $`(-d/dc)^n W^n g = g` on $`[c_0, \infty)`.
+-/
 theorem iteratedDerivWithin_weylFractionalIntegral_natCast [CompleteSpace E] {n : ℕ} (hn : n ≠ 0)
     (hg : ContinuousOn g (Ici c₀)) (hgM : ∀ w, M < w → g w = 0) (hc : c₀ ≤ c) :
     iteratedDerivWithin n (weylFractionalIntegral n g) (Ici c₀) c = (-1 : ℝ) ^ n • g c := by
@@ -490,9 +499,9 @@ theorem iteratedDerivWithin_weylFractionalIntegral_natCast [CompleteSpace E] {n 
     rw [iteratedDerivWithin_succ', iteratedDerivWithin_congr hD hc, iteratedDerivWithin_neg,
       ih hc, pow_succ _ (k + 1), mul_neg_one, neg_smul]
 
-/-- **`W^a` is injective**: for `a > 0`, two functions continuous on `[c₀, ∞)` and vanishing to
-the right of some point, whose Weyl fractional integrals of order `a` agree on `[c₀, ∞)`, agree
-on `[c₀, ∞)`. -/
+/-- *$`W^a` is injective*: for $`a > 0`, two functions continuous on $`[c_0, \infty)` and vanishing
+to the right of some point, whose Weyl fractional integrals of order {lean}`a` agree on
+$`[c_0, \infty)`, agree on $`[c_0, \infty)`. -/
 theorem eqOn_of_eqOn_weylFractionalIntegral [CompleteSpace E] {g₁ g₂ : ℝ → E} {M₁ M₂ : ℝ}
     (ha : 0 < a) (hg₁ : ContinuousOn g₁ (Ici c₀)) (hg₁M : ∀ w, M₁ < w → g₁ w = 0)
     (hg₂ : ContinuousOn g₂ (Ici c₀)) (hg₂M : ∀ w, M₂ < w → g₂ w = 0)
@@ -514,10 +523,10 @@ theorem eqOn_of_eqOn_weylFractionalIntegral [CompleteSpace E] {g₁ g₂ : ℝ �
     iteratedDerivWithin_weylFractionalIntegral_natCast hk0 hg₂ hg₂M hx] at h₁
   exact smul_right_injective E (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) h₁.symm
 
-/-- **`W^a` is onto the smooth functions**: for `a > 0` and `h` smooth on `[c₀, ∞)` and
-vanishing to the right of `M`, there is a `g` smooth on `[c₀, ∞)` and vanishing to the right of
-`M` with `W^a g = h` on `[c₀, ∞)`, namely `g = (-d/dc)^k W^{k - a} h` for a natural number
-`k > a`. -/
+/-- *$`W^a` is onto the smooth functions*: for $`a > 0` and {lean}`h` smooth on $`[c_0, \infty)` and
+vanishing to the right of {lean}`M`, there is a $`g` smooth on $`[c_0, \infty)` and vanishing to the
+right of {lean}`M` with $`W^a g = h` on $`[c_0, \infty)`, namely $`g = (-d/dc)^k W^{k - a} h` for a
+natural number $`k > a`. -/
 theorem exists_weylFractionalIntegral_eqOn [CompleteSpace E] {h : ℝ → E} (ha : 0 < a)
     (hh : ContDiffOn ℝ ∞ h (Ici c₀)) (hhM : ∀ w, M < w → h w = 0) :
     ∃ g : ℝ → E, ContDiffOn ℝ ∞ g (Ici c₀) ∧ (∀ w, M < w → g w = 0) ∧

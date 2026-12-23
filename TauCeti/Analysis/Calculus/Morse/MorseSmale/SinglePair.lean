@@ -17,69 +17,77 @@ import TauCeti.Analysis.Calculus.Morse.GlobalChart
 import TauCeti.Analysis.Fredholm.LevelSet.Transverse
 import TauCeti.Analysis.Calculus.Morse.FlowExistence
 import TauCeti.Dynamics.Flow.TangentCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversality for one pair of critical points, by perturbation on a slab
 
-Let `f` be a function on a finite-dimensional real inner product space, with globally Lipschitz
-gradient, `p` and `q` nondegenerate critical points, and `c₁ < c₂` two levels. Perturb `f` by a
-finite family `h` of compactly supported functions with supports in the slab `c₁ < f < c₂`:
-`f_s = f + ∑ sᵢ hᵢ`. Above `c₂` the unstable set of `p` does not move, and below `c₁` the stable set
-of `q` does not move (`TauCeti.unstableSet_perturb_inter_preimage_Ici`,
-`TauCeti.stableSet_perturb_inter_preimage_Iic`). So the only effect of the perturbation is to move
-the trajectories while they cross the slab.
+Let $`f` be a function on a finite-dimensional real inner product space, with globally Lipschitz
+gradient, $`p` and $`q` nondegenerate critical points, and $`c_1 < c_2` two levels. Perturb $`f` by
+a finite family $`h` of compactly supported functions with supports in the slab $`c_1 < f < c_2`:
+$`f_s = f + \sum_i s_i h_i`. Above $`c_2` the unstable set of $`p` does not move, and below $`c_1`
+the stable set of $`q` does not move ({name}`TauCeti.unstableSet_perturb_inter_preimage_Ici`,
+{name}`TauCeti.stableSet_perturb_inter_preimage_Iic`). So the only effect of the perturbation is to
+move the trajectories while they cross the slab.
 
-Let `f` and the family be `C^r` with `r ≥ max (ind p - ind q) 0 + 2`, the regularity that the
+Let $`f` and the family be $`C^r` with
+$`r \ge \max(\operatorname{ind}(p) - \operatorname{ind}(q), 0) + 2`, the regularity that the
 parametric transversality theorem asks for (in Lean the difference of indices is the truncated
-subtraction of natural numbers, so `r ≥ 2` always). Fix a compact set `C` of points of the
-unstable set of `p` above `c₂` and a time `T`. If, at the parameter `0`, the derivative in the
-parameter of
-`s ↦ φ^{f_s}_T x` spans `E` together with the flow direction at every `x ∈ C` (as
-`TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top` provides), then
-for `ν`-almost every small parameter `s`, where `ν` is an additive Haar measure on the parameter
-space, the unstable set of `p` and the stable set of `q` for `f_s` are transverse at every point
-`y = φ^{f_s}_T x` (`x ∈ C`) with `f y < c₁` lying on a trajectory of `f_s` to `q`
-(`exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`).
-This is the single-pair step toward the Morse–Smale condition `TauCeti.IsMorseSmale`. To reach it
-through `TauCeti.IsMorseSmale.of_forall_exists_negativeGradientFlow`, one also needs every
-trajectory from `p` to `q` to pass through `C` and to end below `c₁`.
+subtraction of natural numbers, so $`r \ge 2` always). Fix a compact set $`C` of points of the
+unstable set of $`p` above $`c_2` and a time $`T`. If, at the parameter $`0`, the derivative in the
+parameter of $`s \mapsto \varphi^{f_s}_T x` spans $`E` together with the flow direction at every
+$`x \in C` (as
+{name}`TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top` provides),
+then for $`\nu`-almost every small parameter $`s`, where $`\nu` is an additive Haar measure on the
+parameter space, the unstable set of $`p` and the stable set of $`q` for $`f_s` are transverse at
+every point $`y = \varphi^{f_s}_T x` ($`x \in C`) with $`f y < c_1` lying on a trajectory of $`f_s`
+to $`q`
+({forward (full := TauCeti.exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top)}`exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`).
+This is the single-pair step toward the Morse–Smale condition
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic")}`TauCeti.IsMorseSmale`. To reach
+it through
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic")}`TauCeti.IsMorseSmale.of_forall_exists_negativeGradientFlow`,
+one also needs every trajectory from $`p` to $`q` to pass through $`C` and to end below $`c_1`.
 
 The slab is only used through two consequences, and the general form
-(`ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`) assumes just
-these, for every parameter `s` with `‖s‖ < δ`: on an open set `O'` containing `C` the unstable set
-of `p` for `f_s` is that for `f`, and on an open set `O` disjoint from the supports the stable set
-of `q` for `f_s` is that for `f`; the spanning condition is assumed for all these parameters. This
-allows families whose supports also lie below `c₁` or above `c₂`, as long as the time-`T` images
-that matter lie in `O`.
+({forward (full := TauCeti.ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top)}`ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`)
+assumes just these, for every parameter $`s` with $`\|s\| < \delta`: on an open set $`O'` containing
+$`C` the unstable set of $`p` for $`f_s` is that for $`f`, and on an open set $`O` disjoint from the
+supports the stable set of $`q` for $`f_s` is that for $`f`; the spanning condition is assumed for
+all these parameters. This allows families whose supports also lie below $`c_1` or above $`c_2`, as
+long as the time-$`T` images that matter lie in $`O`.
 
 The proof applies the parametric transversality theorem
-`TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top` to the universal map
-`G (v, s) = φ^{f_s}_T (e.symm v)`, where `e` is a chart flattening the unstable set of `p` onto its
-unstable subspace (`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart`), and to the
-stable set of `q` for `f`, flattened by
-`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart`. The derivative of `G` in the
-parameter, together with the flow direction, spans `E`
-(`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_sup_span_eq_top`), and the flow direction is
-tangent to the stable set; so `G` is transverse to the stable set. For almost every `s`, the
-derivative of `G` in `v` is then transverse to it too, and that derivative spans the image under
-the flow of the tangent space of the unstable set.
+{name}`TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top` to the universal map
+$`G(v, s) = \varphi^{f_s}_T(e^{-1}(v))`, where $`e` is a chart flattening the unstable set of $`p`
+onto its unstable subspace ({name}`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_chart`),
+and to the stable set of $`q` for $`f`, flattened by
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart`. The derivative of $`G` in the
+parameter, together with the flow direction, spans $`E`
+({name}`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_sup_span_eq_top`), and the flow
+direction is tangent to the stable set; so $`G` is transverse to the stable set. For almost every
+$`s`, the derivative of $`G` in $`v` is then transverse to it too, and that derivative spans the
+image under the flow of the tangent space of the unstable set.
 
 ## Main results
 
-* `ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`: for almost
-  every parameter `s` with `‖s‖ < δ`, the perturbed unstable set of `p` and stable set of `q` are
-  transverse at every time-`T` image `y = φ^{f_s}_T x` (`x ∈ C`) in `O` that lies in the perturbed
-  stable set of `q`, given the two agreement conditions and the spanning condition below `δ`.
-* `exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`:
-  for almost every small parameter `s`, the perturbed unstable set of `p` and stable set of `q` are
-  transverse at every time-`T` image `y = φ^{f_s}_T x` (`x ∈ C`) with `f y < c₁` that lies in the
-  perturbed stable set of `q`.
+* {forward (full := TauCeti.ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top)}`ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`:
+  for almost every parameter $`s` with $`\|s\| < \delta`, the perturbed unstable set of $`p` and
+  stable set of $`q` are transverse at every time-$`T` image $`y = \varphi^{f_s}_T x` ($`x \in C`)
+  in $`O` that lies in the perturbed stable set of $`q`, given the two agreement conditions and the
+  spanning condition below $`\delta`.
+* {forward (full := TauCeti.exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top)}`exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top`:
+  for almost every small parameter $`s`, the perturbed unstable set of $`p` and stable set of $`q`
+  are transverse at every time-$`T` image $`y = \varphi^{f_s}_T x` ($`x \in C`) with $`f y < c_1`
+  that lies in the perturbed stable set of $`q`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014
   (transversality of the unstable and stable manifolds of a Morse function by perturbation).
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, Theorem 2.7.
 -/
 
@@ -95,8 +103,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (ν : Measure (EuclideanSpace ℝ ι)) [ν.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] in
-/-- The chain rule for `(v, s) ↦ (Ψ (e.symm v, s)).1`, where `Ψ : E × Λ → E × Λ` is a
-differentiable map, `e` a chart and `v` ranges over a linear subspace `L` of `E`. -/
+/-- The chain rule for {lean}`fun ((v, s) : L × Λ) ↦ (Ψ (e.symm v, s)).1`, where
+$`\Psi : E \times \Lambda \to E \times \Lambda` is a differentiable map, {lean}`e` a chart and $`v`
+ranges over a linear subspace {lean}`L` of {lean}`E`. -/
 private theorem hasFDerivAt_fst_apply_symm {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ]
     {L : Submodule ℝ E} {e : OpenPartialHomeomorph E E} {Ψ : E × Λ → E × Λ} {z : L × Λ}
     (he : DifferentiableAt ℝ e.symm (z.1 : E)) (hΨ : DifferentiableAt ℝ Ψ (e.symm (z.1 : E), z.2)) :
@@ -108,7 +117,7 @@ private theorem hasFDerivAt_fst_apply_symm {Λ : Type*} [NormedAddCommGroup Λ] 
     (L.subtypeL.hasFDerivAt.comp z hasFDerivAt_fst)).prodMk hasFDerivAt_snd))
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative of `(v, s) ↦ (Ψ (e.symm v, s)).1` in the parameter `s`. -/
+/-- The derivative of {lean}`fun ((v, s) : L × Λ) ↦ (Ψ (e.symm v, s)).1` in the parameter $`s`. -/
 private theorem fderiv_fst_apply_symm_comp_inr {Λ : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] {L : Submodule ℝ E} {e : OpenPartialHomeomorph E E} {Ψ : E × Λ → E × Λ}
     {z : L × Λ} (he : DifferentiableAt ℝ e.symm (z.1 : E))
@@ -122,7 +131,8 @@ private theorem fderiv_fst_apply_symm_comp_inr {Λ : Type*} [NormedAddCommGroup 
   simp
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative of `(v, s) ↦ (Ψ (e.symm v, s)).1` in the starting point `v ∈ L`. -/
+/-- The derivative of {lean}`fun ((v, s) : L × Λ) ↦ (Ψ (e.symm v, s)).1` in the starting point
+$`v \in L`. -/
 private theorem fderiv_fst_apply_symm_comp_inl {Λ : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] {L : Submodule ℝ E} {e : OpenPartialHomeomorph E E} {Ψ : E × Λ → E × Λ}
     {z : L × Λ} (he : DifferentiableAt ℝ e.symm (z.1 : E))
@@ -136,9 +146,9 @@ private theorem fderiv_fst_apply_symm_comp_inl {Λ : Type*} [NormedAddCommGroup 
   ext w
   simp
 
-/-- The stable set of a nondegenerate critical point `q` of a `C^(n+2)` function is flattened by
-`C^(n+1)` slice charts around each of its points, in the form of the chart hypothesis of
-`TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`. -/
+/-- The stable set of a nondegenerate critical point {lean}`q` of a $`C^{n+2}` function is flattened
+by $`C^{n+1}` slice charts around each of its points, in the form of the chart hypothesis of
+{name}`TauCeti.ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top`. -/
 private theorem IsNondegenerateCriticalPoint.exists_isSliceChart_stableSet {q : E}
     (hq : IsNondegenerateCriticalPoint f q) {n : ℕ} (hfs : ContDiff ℝ (n + 2) f)
     (hf : LipschitzWith K (∇ f)) {y : E}
@@ -155,10 +165,10 @@ private theorem IsNondegenerateCriticalPoint.exists_isSliceChart_stableSet {q : 
   exact ⟨e, hy, fun z hz _ ↦ he z hz, fun z hz _ ↦ (hes _ (e.map_source hz)).differentiableAt
     (by exact_mod_cast (by omega : n + 1 ≠ 0)), isSliceChart_iff.2 hS⟩
 
-/-- On an open set `O` disjoint from the supports of the family, a linear map whose range spans `E`
-together with the gradient of the perturbation spans `E` together with the tangent space of the
-stable set of `q` for `f`: the gradients agree there, and the flow direction is tangent to the
-stable set. -/
+/-- On an open set {lean}`O` disjoint from the supports of the family, a linear map whose range
+spans {lean}`E` together with the gradient of the perturbation spans {lean}`E` together with the
+tangent space of the stable set of {lean}`q` for {lean}`f`: the gradients agree there, and the flow
+direction is tangent to the stable set. -/
 private theorem range_sup_span_tangentConeAt_stableSet_eq_top {W : Type*} [AddCommGroup W]
     [Module ℝ W] (hf : LipschitzWith K (∇ f)) {s : EuclideanSpace ℝ ι} {O : Set E}
     (hO : ∀ i, Disjoint (tsupport (h i)) O) {q y : E} (hy : y ∈ O)
@@ -176,10 +186,10 @@ private theorem range_sup_span_tangentConeAt_stableSet_eq_top {W : Type*} [AddCo
   rw [eq_top_iff, ← hA, hgrad]
   exact sup_le_sup_left ((Submodule.span_singleton_le_iff_mem _ _).2 hneg) _
 
-/-- On an open set `O'` where the perturbed unstable set of `p` agrees with that of `f`, the
-derivative of the perturbed flow sends the tangent space of the unstable set of `p` at `x`, read
-through a chart `e` flattening it onto `L`, into the tangent space of the perturbed unstable set of
-`p` at the end point. -/
+/-- On an open set {lean}`O'` where the perturbed unstable set of {lean}`p` agrees with that of
+{lean}`f`, the derivative of the perturbed flow sends the tangent space of the unstable set of
+{lean}`p` at {lean}`x`, read through a chart {lean}`e` flattening it onto {lean}`L`, into the
+tangent space of the perturbed unstable set of {lean}`p` at the end point. -/
 private theorem range_fderiv_comp_le_span_tangentConeAt_unstableSet_perturb
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f)) (hh : ∀ i, ContDiff ℝ 2 (h i)) {p x : E}
     {L : Submodule ℝ E} {e : OpenPartialHomeomorph E E}
@@ -207,11 +217,12 @@ private theorem range_fderiv_comp_le_span_tangentConeAt_unstableSet_perturb
   rintro _ ⟨w, rfl⟩
   exact ⟨A.symm (w : E), by simp, by simp⟩
 
-/-- **The universal map is transverse in the starting point.** For `ν`-almost every parameter
-`s`, the map `v ↦ φ^{f_s}_T (e.symm v)` on the unstable subspace of `p`, read through a chart `e`,
-is transverse to the stable set of `q` for `f` at every `v` sent from `C` into `O` and into that
-stable set: this is parametric transversality for `G (v, s) = φ^{f_s}_T (e.symm v)`, which is
-transverse there because of the spanning condition. -/
+/-- *The universal map is transverse in the starting point.* For {lean}`ν`-almost every parameter
+$`s`, the map $`v \mapsto \varphi^{f_s}_T(e^{-1}(v))` on the unstable subspace of {lean}`p`, read
+through a chart {lean}`e`, is transverse to the stable set of {lean}`q` for {lean}`f` at every $`v`
+sent from {lean}`C` into {lean}`O` and into that stable set: this is parametric transversality for
+$`G(v, s) = \varphi^{f_s}_T(e^{-1}(v))`, which is transverse there because of the spanning
+condition. -/
 private theorem ae_range_fderiv_comp_inl_sup_span_tangentConeAt_stableSet_eq_top {m : ℕ}
     (hfs : ContDiff ℝ (m + 2) f) (hf : LipschitzWith K (∇ f))
     (hc : ∀ i, HasCompactSupport (h i)) (hhs : ∀ i, ContDiff ℝ (m + 2) (h i)) {p q : E}
@@ -283,9 +294,10 @@ private theorem ae_range_fderiv_comp_inl_sup_span_tangentConeAt_stableSet_eq_top
     exact_mod_cast (by omega : morseIndex f p - morseIndex f q + 1 ≤ m + 1)
   exact ae_range_fderiv_comp_inl_sup_span_tangentConeAt_eq_top ν hGcont hchart htotal hn
 
-/-- **Transversality in one chart of the unstable set.** The statement of
-`ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top` for the points
-of `C` in the source of one chart `e` flattening the unstable set of `p`. -/
+/-- *Transversality in one chart of the unstable set.* The statement of
+{forward}`ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top` for the
+points of {lean}`C` in the source of one chart {lean}`e` flattening the unstable set of {lean}`p`.
+-/
 private theorem ae_span_tangentConeAt_sup_span_tangentConeAt_perturb_eq_top_of_unstableSet_chart
     {m : ℕ}
     (hfs : ContDiff ℝ (m + 2) f) (hf : LipschitzWith K (∇ f))
@@ -369,17 +381,19 @@ private theorem ae_span_tangentConeAt_sup_span_tangentConeAt_perturb_eq_top_of_u
       (tangentConeAt_congr (𝕜 := ℝ)
         (nhdsWithin_eq_nhdsWithin' (hO.mem_nhds hyO) (hSO s hsδ hf')))).ge
 
-/-- **Transversality for one pair of critical points, for almost every small perturbation.** Let
-`f` be a `C^r` function with Lipschitz gradient, `p` and `q` nondegenerate critical points with
-`max (ind p - ind q) 0 + 2 ≤ r` (truncated subtraction in the statement), and `h` a family of
-`C^r` compactly supported functions. Let `C` be a set of points of the unstable set of `p`,
-`O'` an open set containing `C` and `O` an open set disjoint from the supports of the family, and
-`δ ≤ 1`. Suppose that for every parameter `s` with `‖s‖ < δ` the unstable set of `p` for `f_s`
-agrees with that for `f` on `O'`, the stable set of `q` for `f_s` agrees with that for `f` on `O`,
-and at every `x ∈ C` the derivative in the parameter of `s ↦ φ^{f_s}_T x` spans `E` together with
-the flow direction. Then for `ν`-almost every parameter `s` with `‖s‖ < δ`, at every point
-`y = φ^{f_s}_T x` (`x ∈ C`) in `O` lying on a trajectory of `f_s` to `q`, the unstable set of `p`
-and the stable set of `q` for `f_s` are transverse. -/
+/-- *Transversality for one pair of critical points, for almost every small perturbation.* Let
+{lean}`f` be a $`C^r` function with Lipschitz gradient, {lean}`p` and {lean}`q` nondegenerate
+critical points with $`\max(\operatorname{ind}(p) - \operatorname{ind}(q), 0) + 2 \le r` (truncated
+subtraction in the statement), and {lean}`h` a family of $`C^r` compactly supported functions. Let
+{lean}`C` be a set of points of the unstable set of {lean}`p`, {lean}`O'` an open set containing
+{lean}`C` and {lean}`O` an open set disjoint from the supports of the family, and $`\delta \le 1`.
+Suppose that for every parameter $`s` with $`\|s\| < \delta` the unstable set of {lean}`p` for
+$`f_s` agrees with that for {lean}`f` on {lean}`O'`, the stable set of {lean}`q` for $`f_s` agrees
+with that for {lean}`f` on {lean}`O`, and at every $`x \in C` the derivative in the parameter of
+$`s \mapsto \varphi^{f_s}_T x` spans {lean}`E` together with the flow direction. Then for
+{lean}`ν`-almost every parameter $`s` with $`\|s\| < \delta`, at every point
+$`y = \varphi^{f_s}_T x` ($`x \in C`) in {lean}`O` lying on a trajectory of $`f_s` to {lean}`q`, the
+unstable set of {lean}`p` and the stable set of {lean}`q` for $`f_s` are transverse. -/
 theorem ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top
     {r : WithTop ℕ∞}
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) (hc : ∀ i, HasCompactSupport (h i))
@@ -438,15 +452,16 @@ theorem ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_pertu
     x ∈ ⋃ i ∈ t, (e i).source)
   exact hs ⟨i, hi⟩ hsδ hf' x hx hxi hO hys
 
-/-- **Transversality for one pair of critical points, by perturbation on a slab.** Let `f` be a
-`C^r` function with Lipschitz gradient, `p` and `q` nondegenerate critical points with
-`max (ind p - ind q) 0 + 2 ≤ r` (truncated subtraction in the statement), and `h` a family of
-`C^r` functions with compact supports in the slab `c₁ < f < c₂`. Let `C` be a compact set of
-points of the unstable set of `p` above `c₂`. If, at
-every `x ∈ C`, the derivative at the parameter `0` of `s ↦ φ^{f_s}_T x` spans `E` together with the
-flow direction, then for `ν`-almost every small parameter `s`, at every point `y = φ^{f_s}_T x`
-(`x ∈ C`) with `f y < c₁` lying on a trajectory of `f_s` to `q`, the unstable set of `p` and the
-stable set of `q` for `f_s` are transverse. -/
+/-- *Transversality for one pair of critical points, by perturbation on a slab.* Let {lean}`f` be a
+$`C^r` function with Lipschitz gradient, {lean}`p` and {lean}`q` nondegenerate critical points with
+$`\max(\operatorname{ind}(p) - \operatorname{ind}(q), 0) + 2 \le r` (truncated subtraction in the
+statement), and {lean}`h` a family of $`C^r` functions with compact supports in the slab
+$`c_1 < f < c_2`. Let {lean}`C` be a compact set of points of the unstable set of {lean}`p` above
+{lean}`c₂`. If, at every $`x \in C`, the derivative at the parameter $`0` of
+$`s \mapsto \varphi^{f_s}_T x` spans {lean}`E` together with the flow direction, then for
+{lean}`ν`-almost every small parameter $`s`, at every point $`y = \varphi^{f_s}_T x` ($`x \in C`)
+with $`f y < c_1` lying on a trajectory of $`f_s` to {lean}`q`, the unstable set of {lean}`p` and
+the stable set of {lean}`q` for $`f_s` are transverse. -/
 theorem exists_pos_ae_span_tangentConeAt_unstableSet_sup_span_tangentConeAt_stableSet_perturb_eq_top
     {r : WithTop ℕ∞}
     (hfs : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) (hc : ∀ i, HasCompactSupport (h i))

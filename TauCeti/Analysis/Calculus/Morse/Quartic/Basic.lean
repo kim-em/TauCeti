@@ -9,71 +9,77 @@ public import TauCeti.Analysis.Calculus.Morse.IntervalBase.Basic
 public import TauCeti.Analysis.Calculus.Morse.Pi
 public import TauCeti.Data.SignType.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative gradient flow of the Euclidean quartic
 
-The quartic `(x² - 1)² / 4` on `ℝ` is the base potential `TauCeti.intervalBasePotential 1`. It
-has a local maximum at `0` and minima at `±1`, and its negative gradient field is `x (1 - x²)`,
-whose linearization is `1` at `0` and `-2` at `±1`, so trajectories leave `0` at rate `1` and
-approach `±1` at rate `2`. Its flow `TauCeti.intervalBaseFlow 1`, trajectory
-`TauCeti.intervalBaseOrbit 1` from `0` to `1` and time coordinate
-`TauCeti.intervalBaseTimeCoordinate` on `(0, 1)` are developed in
-`TauCeti.Analysis.Calculus.Morse.IntervalBase.Basic`, for the base of a continuation, together with
-the facts about the whole interval `[-1, 1]` used here. For
-every `C`, the flow keeps `(-1, 1)` invariant and its lines are the only negative gradient
-trajectories staying in `[-1, 1]` (`TauCeti.eq_intervalBaseFlow_of_isIntegralCurve`), since the
-field is Lipschitz there. For `C ≠ 0` the critical points are `-1`, `0` and `1`
-(`TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_iff`). For `C > 0` the flow tends
-forward to the sign of the initial point (`TauCeti.tendsto_intervalBaseFlow_atTop_sign`) and
-backward to `0` or the fixed endpoint (`TauCeti.tendsto_intervalBaseFlow_atBot_ite`). Outside
-`[-1, 1]` the flow is not used. In the time coordinate
-`s`, the identities `q² = σ (2s)` and `1 - q² = σ (-2s)` for the sigmoid `σ` display the two
-asymptotic rates exactly, and the flow line through any point of `(0, 1)` is a translate of `q`
-(`TauCeti.intervalBaseFlow_eq_intervalBaseOrbit`).
+The quartic $`(x^2 - 1)^2 / 4` on $`\mathbb{R}` is the base potential
+{lean}`TauCeti.intervalBasePotential 1`. It has a local maximum at $`0` and minima at $`\pm1`, and
+its negative gradient field is $`x (1 - x^2)`, whose linearization is $`1` at $`0` and $`-2` at
+$`\pm1`, so trajectories leave $`0` at rate $`1` and approach $`\pm1` at rate $`2`. Its flow
+{lean}`TauCeti.intervalBaseFlow 1`, trajectory {lean}`TauCeti.intervalBaseOrbit 1` from $`0` to $`1`
+and time coordinate {name}`TauCeti.intervalBaseTimeCoordinate` on $`(0, 1)` are developed in
+{module}`TauCeti.Analysis.Calculus.Morse.IntervalBase.Basic`, for the base of a continuation,
+together with the facts about the whole interval $`[-1, 1]` used here. For every $`C`, the flow
+keeps $`(-1, 1)` invariant and its lines are the only negative gradient trajectories staying in
+$`[-1, 1]` ({name}`TauCeti.eq_intervalBaseFlow_of_isIntegralCurve`), since the field is Lipschitz
+there. For $`C \ne 0` the critical points are $`-1`, $`0` and $`1`
+({name}`TauCeti.isNondegenerateCriticalPoint_intervalBasePotential_iff`). For $`C > 0` the flow
+tends forward to the sign of the initial point ({name}`TauCeti.tendsto_intervalBaseFlow_atTop_sign`)
+and backward to $`0` or the fixed endpoint ({name}`TauCeti.tendsto_intervalBaseFlow_atBot_ite`).
+Outside $`[-1, 1]` the flow is not used. In the time coordinate $`s`, the identities
+$`q^2 = \sigma (2s)` and $`1 - q^2 = \sigma (-2s)` for the sigmoid $`\sigma` display the two
+asymptotic rates exactly, and the flow line through any point of $`(0, 1)` is a translate of $`q`
+({name}`TauCeti.intervalBaseFlow_eq_intervalBaseOrbit`).
 
-The separated sum `quarticWellSum y = ∑ i, (yᵢ² - 1)² / 4` on `ι → ℝ` is the standard model
-for compactified spaces of broken trajectories and for the comparison of Morse chains with
-cellular chains of the cube. Its critical points are the points of `{-1, 0, 1}^ι`, all
-nondegenerate, and the Morse index of such a point is the number of its zero coordinates
-(`TauCeti.morseIndex_quarticWellSum`). Its partial derivatives are those of the summands
-(`TauCeti.fderiv_quarticWellSum_apply`), so its negative gradient field for the Euclidean inner
-product acts coordinatewise, and its flow `quarticWellSumFlow` is the coordinatewise flow
-`TauCeti.intervalBaseFlow 1`. It keeps the cube `[-1, 1]^ι` invariant, and every point of the cube
-has a forward limit, the coordinatewise sign, and a backward limit, which keeps the coordinates
-equal to `±1` and replaces the others by `0`. So the points of the cube flowing backward to a
-critical point `p` form the open face of the cube centred at `p`
-(`TauCeti.tendsto_quarticWellSumFlow_atBot_iff`). A point `y` of the cube lies on a
-trajectory from `p` to `q` exactly when, coordinatewise, either `p i = 0`, `y i ∈ (-1, 1)` and
-`q i` is the sign of `y i`, or `y i = p i = q i = ±1`
-(`TauCeti.tendsto_quarticWellSumFlow_atBot_atTop_iff`). The coordinates that move are those with
-`p i = 0 ≠ q i`, and their number is the index difference.
+The separated sum $`\operatorname{quarticWellSum}(y) = \sum_i (y_i^2 - 1)^2 / 4` on
+$`\iota \to \mathbb{R}` is the standard model for compactified spaces of broken trajectories and for
+the comparison of Morse chains with cellular chains of the cube. Its critical points are the points
+of $`\{-1, 0, 1\}^{\iota}`, all nondegenerate, and the Morse index of such a point is the number of
+its zero coordinates ({forward}`TauCeti.morseIndex_quarticWellSum`). Its partial derivatives are
+those of the summands ({forward}`TauCeti.fderiv_quarticWellSum_apply`), so its negative gradient
+field for the Euclidean inner product acts coordinatewise, and its flow
+{forward (full := TauCeti.quarticWellSumFlow)}`quarticWellSumFlow` is the coordinatewise flow
+{lean}`TauCeti.intervalBaseFlow 1`. It keeps the cube $`[-1, 1]^{\iota}` invariant, and every point
+of the cube has a forward limit, the coordinatewise sign, and a backward limit, which keeps the
+coordinates equal to $`\pm1` and replaces the others by $`0`. So the points of the cube flowing
+backward to a critical point $`p` form the open face of the cube centred at $`p`
+({forward}`TauCeti.tendsto_quarticWellSumFlow_atBot_iff`). A point $`y` of the cube lies on a
+trajectory from $`p` to $`q` exactly when, coordinatewise, either $`p i = 0`, $`y i \in (-1, 1)` and
+$`q i` is the sign of $`y i`, or $`y i = p i = q i = \pm1`
+({forward}`TauCeti.tendsto_quarticWellSumFlow_atBot_atTop_iff`). The coordinates that move are those
+with $`p i = 0 \ne q i`, and their number is the index difference.
 
 ## Main definitions
 
-* `TauCeti.quarticWellSum`, `TauCeti.quarticWellSumFlow`: the separated sum on `ι → ℝ` and its
-  coordinatewise flow.
+* {forward}`TauCeti.quarticWellSum`, {forward}`TauCeti.quarticWellSumFlow`: the separated sum on
+  $`\iota \to \mathbb{R}` and its coordinatewise flow.
 
 ## Main results
 
-* `TauCeti.isNondegenerateCriticalPoint_quarticWellSum_iff`, `TauCeti.morseIndex_quarticWellSum`,
-  `TauCeti.morseIndex_quarticWellSum_signType`: the critical points of the separated sum and their
-  indices.
-* `TauCeti.hasDerivAt_quarticWellSumFlow`, `TauCeti.fderiv_quarticWellSum_apply`: the coordinatewise
-  flow integrates the negative Euclidean gradient.
-* `TauCeti.tendsto_quarticWellSumFlow_atTop`, `TauCeti.tendsto_quarticWellSumFlow_atBot`,
-  `TauCeti.tendsto_quarticWellSumFlow_atBot_iff`,
-  `TauCeti.tendsto_quarticWellSumFlow_atBot_atTop_iff`: limits, descending cells and connecting
-  trajectories in the cube.
-* `TauCeti.tendsto_quarticWellSumFlow_atBot_zero_iff`: the points of the cube flowing backward to
-  the origin form the open cube.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_quarticWellSum_iff`,
+  {forward}`TauCeti.morseIndex_quarticWellSum`,
+  {forward}`TauCeti.morseIndex_quarticWellSum_signType`: the critical points of the separated sum
+  and their indices.
+* {forward}`TauCeti.hasDerivAt_quarticWellSumFlow`, {forward}`TauCeti.fderiv_quarticWellSum_apply`:
+  the coordinatewise flow integrates the negative Euclidean gradient.
+* {forward}`TauCeti.tendsto_quarticWellSumFlow_atTop`,
+  {forward}`TauCeti.tendsto_quarticWellSumFlow_atBot`,
+  {forward}`TauCeti.tendsto_quarticWellSumFlow_atBot_iff`,
+  {forward}`TauCeti.tendsto_quarticWellSumFlow_atBot_atTop_iff`: limits, descending cells and
+  connecting trajectories in the cube.
+* {forward}`TauCeti.tendsto_quarticWellSumFlow_atBot_zero_iff`: the points of the cube flowing
+  backward to the origin form the open cube.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (the comparison of the Morse complex with cellular
   homology, which this quartic on the cube models).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (negative gradient trajectories and their limits).
 -/
 
@@ -94,8 +100,8 @@ section Sum
 
 variable {ι : Type*}
 
-/-- The **negative gradient flow of the Euclidean quartic** on the cube `[-1, 1]^ι`: the flow
-`TauCeti.intervalBaseFlow 1` in each coordinate. -/
+/-- The *negative gradient flow of the Euclidean quartic* on the cube $`[-1, 1]^{\iota}`: the flow
+{lean}`TauCeti.intervalBaseFlow 1` in each coordinate. -/
 def quarticWellSumFlow (s : ℝ) (y : ι → ℝ) : ι → ℝ := fun i ↦ intervalBaseFlow 1 s (y i)
 
 @[simp]
@@ -111,36 +117,36 @@ theorem quarticWellSumFlow_add {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) (s r : �
     quarticWellSumFlow (s + r) y = quarticWellSumFlow s (quarticWellSumFlow r y) :=
   funext fun i ↦ intervalBaseFlow_add 1 s r ⟨hy.1 i, hy.2 i⟩
 
-/-- The flow keeps the cube `[-1, 1]^ι` invariant. -/
+/-- The flow keeps the cube $`[-1, 1]^{\iota}` invariant. -/
 theorem quarticWellSumFlow_mem_Icc {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) (s : ℝ) :
     quarticWellSumFlow s y ∈ Icc (-1) 1 :=
   ⟨fun i ↦ (intervalBaseFlow_mem_Icc 1 s ⟨hy.1 i, hy.2 i⟩).1,
     fun i ↦ (intervalBaseFlow_mem_Icc 1 s ⟨hy.1 i, hy.2 i⟩).2⟩
 
-/-- The coordinatewise flow solves the negative gradient equation `yᵢ' = yᵢ (1 - yᵢ²)` of the
+/-- The coordinatewise flow solves the negative gradient equation $`y_i' = y_i (1 - y_i^2)` of the
 Euclidean quartic. -/
 theorem hasDerivAt_quarticWellSumFlow {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) (s : ℝ) :
     HasDerivAt (fun s ↦ quarticWellSumFlow s y)
       (fun i ↦ -∇ (intervalBasePotential 1) (quarticWellSumFlow s y i)) s :=
   hasDerivAt_pi.2 fun i ↦ isIntegralCurve_intervalBaseFlow 1 ⟨hy.1 i, hy.2 i⟩ s
 
-/-- **Forward limits**: every point flows to the critical point given by the signs of its
-coordinates. On the cube `[-1, 1]^ι` this is the forward limit of the negative gradient
+/-- *Forward limits*: every point flows to the critical point given by the signs of its
+coordinates. On the cube $`[-1, 1]^{\iota}` this is the forward limit of the negative gradient
 trajectory through the point. -/
 theorem tendsto_quarticWellSumFlow_atTop (y : ι → ℝ) :
     Tendsto (fun s ↦ quarticWellSumFlow s y) atTop (𝓝 fun i ↦ (SignType.sign (y i) : ℝ)) :=
   tendsto_pi_nhds.2 fun i ↦ tendsto_intervalBaseFlow_atTop_sign one_pos (y i)
 
-/-- **Backward limits on the cube**: as `s → -∞` a point of `[-1, 1]^ι` tends to the critical
-point keeping its coordinates equal to `±1` and replacing the others by `0`. -/
+/-- *Backward limits on the cube*: as $`s \to -\infty` a point of $`[-1, 1]^{\iota}` tends to the
+critical point keeping its coordinates equal to $`\pm1` and replacing the others by $`0`. -/
 theorem tendsto_quarticWellSumFlow_atBot {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) :
     Tendsto (fun s ↦ quarticWellSumFlow s y) atBot
       (𝓝 fun i ↦ if y i ∈ Ioo (-1) 1 then 0 else y i) :=
   tendsto_pi_nhds.2 fun i ↦ tendsto_intervalBaseFlow_atBot_ite one_pos ⟨hy.1 i, hy.2 i⟩
 
-/-- **Connecting trajectories in the cube.** A point `y` of `[-1, 1]^ι` lies on a trajectory from
-`p` to `q` exactly when each coordinate either moves, with `p i = 0`, `y i ∈ (-1, 1)` and `q i`
-the sign of `y i`, or stays at `y i = p i = q i = ±1`. -/
+/-- *Connecting trajectories in the cube.* A point {lean}`y` of $`[-1, 1]^{\iota}` lies on a
+trajectory from {lean}`p` to {lean}`q` exactly when each coordinate either moves, with $`p i = 0`,
+$`y i \in (-1, 1)` and $`q i` the sign of $`y i`, or stays at $`y i = p i = q i = \pm1`. -/
 theorem tendsto_quarticWellSumFlow_atBot_atTop_iff {y p q : ι → ℝ} (hy : y ∈ Icc (-1) 1) :
     Tendsto (fun s ↦ quarticWellSumFlow s y) atBot (𝓝 p) ∧
         Tendsto (fun s ↦ quarticWellSumFlow s y) atTop (𝓝 q) ↔
@@ -164,9 +170,10 @@ theorem tendsto_quarticWellSumFlow_atBot_atTop_iff {y p q : ι → ℝ} (hy : y 
   have hq : q = fun i ↦ (SignType.sign (y i) : ℝ) := funext fun i ↦ ((key i).2 (h i)).2
   exact ⟨hp ▸ hbot, hq ▸ htop⟩
 
-/-- In the cube `[-1, 1]^ι`, the descending manifold of the critical point `σ ∈ {-1, 0, 1}^ι` of
-the Euclidean quartic, the set of points flowing backward to `σ`, is the open face through `σ`:
-the coordinates `i` with `σ i = 0` range over `(-1, 1)` and the others are fixed at `σ i`. -/
+/-- In the cube $`[-1, 1]^{\iota}`, the descending manifold of the critical point
+$`\sigma \in \{-1, 0, 1\}^{\iota}` of the Euclidean quartic, the set of points flowing backward to
+{lean}`σ`, is the open face through {lean}`σ`: the coordinates $`i` with $`\sigma i = 0` range over
+$`(-1, 1)` and the others are fixed at $`\sigma i`. -/
 theorem tendsto_quarticWellSumFlow_atBot_iff {y : ι → ℝ} (hy : y ∈ Icc (-1) 1)
     (σ : ι → SignType) :
     Tendsto (fun s ↦ quarticWellSumFlow s y) atBot (𝓝 fun i ↦ (σ i : ℝ)) ↔
@@ -194,8 +201,8 @@ theorem tendsto_quarticWellSumFlow_atBot_iff {y : ι → ℝ} (hy : y ∈ Icc (-
     convert hlim using 2
     exact funext fun i ↦ ((hcoord i).2 (h i)).symm
 
-/-- **The unstable cell of the origin is the open cube.** A point of the cube `[-1, 1]^ι` flows
-backward to the origin exactly when none of its coordinates is `±1`. -/
+/-- *The unstable cell of the origin is the open cube.* A point of the cube $`[-1, 1]^{\iota}` flows
+backward to the origin exactly when none of its coordinates is $`\pm1`. -/
 theorem tendsto_quarticWellSumFlow_atBot_zero_iff {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) :
     Tendsto (fun s ↦ quarticWellSumFlow s y) atBot (𝓝 0) ↔
       y ∈ univ.pi fun _ ↦ Ioo (-1 : ℝ) 1 := by
@@ -203,8 +210,8 @@ theorem tendsto_quarticWellSumFlow_atBot_zero_iff {y : ι → ℝ} (hy : y ∈ I
 
 variable [Fintype ι]
 
-/-- The **Euclidean quartic** `∑ i, (yᵢ² - 1)² / 4` on `ι → ℝ`, the separated sum of copies of
-the base potential `TauCeti.intervalBasePotential 1`. -/
+/-- The *Euclidean quartic* $`\sum_i (y_i^2 - 1)^2 / 4` on $`\iota \to \mathbb{R}`, the separated
+sum of copies of the base potential {lean}`TauCeti.intervalBasePotential 1`. -/
 def quarticWellSum (y : ι → ℝ) : ℝ := ∑ i, intervalBasePotential 1 (y i)
 
 theorem quarticWellSum_def (y : ι → ℝ) :
@@ -226,17 +233,17 @@ theorem contDiff_quarticWellSum {n : WithTop ℕ∞} :
 theorem continuous_quarticWellSum : Continuous (quarticWellSum : (ι → ℝ) → ℝ) :=
   (contDiff_quarticWellSum (n := 0)).continuous
 
-/-- The partial derivatives of the Euclidean quartic are those of its summands, so its gradient
-for the Euclidean inner product is `(yᵢ (yᵢ² - 1))ᵢ`, and `TauCeti.quarticWellSumFlow` integrates
-its negative. -/
+/-- The partial derivatives of the Euclidean quartic are those of its summands, so its gradient for
+the Euclidean inner product is $`(y_i (y_i^2 - 1))_i`, and {name}`TauCeti.quarticWellSumFlow`
+integrates its negative. -/
 theorem fderiv_quarticWellSum_apply (y v : ι → ℝ) :
     fderiv ℝ quarticWellSum y v = ∑ i, ∇ (intervalBasePotential 1) (y i) * v i := by
   rw [quarticWellSum_eq,
     fderiv_sum_comp_eval fun _ ↦ (hasDerivAt_intervalBasePotential 1 _).differentiableAt]
   simp
 
-/-- **The Euclidean quartic is a Morse function**: its critical points are the points of
-`{-1, 0, 1}^ι`, all nondegenerate. -/
+/-- *The Euclidean quartic is a Morse function*: its critical points are the points of
+$`\{-1, 0, 1\}^{\iota}`, all nondegenerate. -/
 @[simp]
 theorem isNondegenerateCriticalPoint_quarticWellSum_iff {y : ι → ℝ} :
     IsNondegenerateCriticalPoint quarticWellSum y ↔ ∀ i, y i = -1 ∨ y i = 0 ∨ y i = 1 := by
@@ -261,8 +268,8 @@ theorem morseIndex_quarticWellSum {y : ι → ℝ} (hy : ∀ i, y i = -1 ∨ y i
   rcases hy i with h | h | h <;> rw [h] <;> norm_num
 
 open Finset in
-/-- The Morse index of the critical point `fun i ↦ (s i : ℝ)` of the Euclidean quartic is the
-number of zero coordinates of `s`. -/
+/-- The Morse index of the critical point {lean}`fun i ↦ (s i : ℝ)` of the Euclidean quartic is the
+number of zero coordinates of {lean}`s`. -/
 theorem morseIndex_quarticWellSum_signType (s : ι → SignType) :
     morseIndex quarticWellSum (fun i ↦ (s i : ℝ)) = #{i | s i = 0} := by
   rw [morseIndex_quarticWellSum fun i ↦ SignType.coe_eq_neg_one_or_eq_zero_or_eq_one (s i),
@@ -272,16 +279,17 @@ theorem morseIndex_quarticWellSum_signType (s : ι → SignType) :
   simp only [mem_ofPred_eq, coe_filter]
   cases s i <;> simp
 
-/-- The coordinatewise flow through a point of the cube `[-1, 1]^ι` is an integral curve of the
-negative Euclidean gradient field `(-∇ (TauCeti.intervalBasePotential 1) (zᵢ))ᵢ` of the quartic,
-see `TauCeti.fderiv_quarticWellSum_apply`. -/
+/-- The coordinatewise flow through a point of the cube $`[-1, 1]^{\iota}` is an integral curve of
+the negative Euclidean gradient field $`(-\nabla V(z_i))_i`, where $`V` is
+{lean}`TauCeti.intervalBasePotential 1` of the quartic, see
+{name}`TauCeti.fderiv_quarticWellSum_apply`. -/
 theorem isIntegralCurve_quarticWellSumFlow {y : ι → ℝ} (hy : y ∈ Icc (-1) 1) :
     IsIntegralCurve (fun s ↦ quarticWellSumFlow s y)
       (fun _ z i ↦ -∇ (intervalBasePotential 1) (z i)) :=
   hasDerivAt_quarticWellSumFlow hy
 
-/-- **Uniqueness of captured trajectories** on the cube: a negative gradient trajectory of the
-Euclidean quartic which stays in `[-1, 1]^ι` is the flow line through its initial point. -/
+/-- *Uniqueness of captured trajectories* on the cube: a negative gradient trajectory of the
+Euclidean quartic which stays in $`[-1, 1]^{\iota}` is the flow line through its initial point. -/
 theorem eq_quarticWellSumFlow_of_isIntegralCurve {γ : ℝ → ι → ℝ}
     (hγ : IsIntegralCurve γ (fun _ z i ↦ -∇ (intervalBasePotential 1) (z i)))
     (hmem : ∀ s, γ s ∈ Icc (-1) 1) : γ = fun s ↦ quarticWellSumFlow s (γ 0) := by

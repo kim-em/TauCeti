@@ -10,56 +10,63 @@ public import TauCeti.Analysis.Calculus.Morse.Fredholm
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm regularity of linearized trajectory operators in the birth–death model
 
-For `s > 0`, this file establishes the `W^{1,2} → L²` Fredholm regularity of the linearized
-trajectory operator `D_γ ξ = ξ' + Hess f(γ) ξ` along any newborn connecting trajectory of the
-birth–death model. Surjectivity and index-`1` Fredholm regularity of `D_γ` establish transversality
-of the unique newborn connecting trajectory in a birth–death bifurcation, supplying the analytic
-input for Morse-complex cancellation and continuation.
+For $`s > 0`, this file establishes the $`W^{1,2} \to L^2` Fredholm regularity of the linearized
+trajectory operator $`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi` along any newborn
+connecting trajectory of the birth–death model. Surjectivity and index-$`1` Fredholm regularity of
+$`D_{\gamma}` establish transversality of the unique newborn connecting trajectory in a birth–death
+bifurcation, supplying the analytic input for Morse-complex cancellation and continuation.
 
-* **In one dimension (`TauCeti.birthDeathPotential s`):** along any negative gradient trajectory `γ`
-  from `-√s` to `√s`, `D_γ` is Fredholm of index `1`, surjective, with one-dimensional kernel
-  spanned by `deriv γ`, trivial kernel for `D_{-Hess}` (hence injective formal adjoint
-  `-d/dt + Hess f(γ)`), and bijective constant operators at `±√s`.
-* **With a transverse function `g : F → ℝ`:** on a finite-dimensional real inner product space `F`,
-  above a nondegenerate critical point `y` of `g`, every negative gradient trajectory `z` of
-  `separatedSum (birthDeathPotential s) g` from `(-√s, y)` to `(√s, y)` (along which `g` is
-  differentiable in the second coordinate) stays at `y` in `F`. Consequently the square-integrable
-  solutions of `v' + Hess(z) v = 0` have initial-value space `ℝ ∙ (1, 0)`, and `D_z` is Fredholm of
-  index `1`, surjective, with kernel spanned by `deriv z`, trivial kernel for `D_{-Hess}`, and
-  bijective constant operators at `(-√s, y)` and `(√s, y)`.
+* *In one dimension ({forward_lean}`TauCeti.birthDeathPotential s`):* along any negative gradient
+  trajectory $`\gamma` from $`-\sqrt{s}` to $`\sqrt{s}`, $`D_{\gamma}` is Fredholm of index $`1`,
+  surjective, with one-dimensional kernel spanned by $`\operatorname{deriv}(\gamma)`, trivial kernel
+  for $`D_{-\operatorname{Hess}}` (hence injective formal adjoint
+  $`-\frac{d}{dt} + \operatorname{Hess} f(\gamma)`), and bijective constant operators at
+  $`\pm\sqrt{s}`.
+* *With a transverse function $`g : F \to \mathbb{R}`:* on a finite-dimensional real inner product
+  space $`F`, above a nondegenerate critical point $`y` of $`g`, every negative gradient trajectory
+  $`z` of {forward_lean (ns := TauCeti)}`separatedSum (birthDeathPotential s) g` from
+  $`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)` (along which $`g` is differentiable in the second
+  coordinate) stays at $`y` in $`F`. Consequently the square-integrable solutions of
+  $`v' + \operatorname{Hess}(z) v = 0` have initial-value space $`\mathbb{R} \cdot (1, 0)`, and
+  $`D_z` is Fredholm of index $`1`, surjective, with kernel spanned by $`\operatorname{deriv}(z)`,
+  trivial kernel for $`D_{-\operatorname{Hess}}`, and bijective constant operators at
+  $`(-\sqrt{s}, y)` and $`(\sqrt{s}, y)`.
 
 ## Main declarations
 
-* `TauCeti.isFredholm_trajectoryOperator_birthDeathPotential`,
-  `TauCeti.index_trajectoryOperator_birthDeathPotential`,
-  `TauCeti.finrank_ker_trajectoryOperator_birthDeathPotential_eq_one`,
-  `TauCeti.exists_ker_trajectoryOperator_birthDeathPotential_eq_span`,
-  `TauCeti.surjective_trajectoryOperator_birthDeathPotential`,
-  `TauCeti.ker_trajectoryOperator_neg_birthDeathPotential_eq_bot`,
-  `TauCeti.squareIntegrableSolutions_neg_hessianOperator_birthDeathPotential_eq_bot`,
-  `TauCeti.bijective_trajectoryOperator_birthDeathPotential_neg_sqrt`,
-  `TauCeti.bijective_trajectoryOperator_birthDeathPotential_sqrt`.
-* `TauCeti.squareIntegrableSolutions_hessianOperator_separatedSum_birthDeathPotential_eq_span`,
-  `TauCeti.isFredholm_trajectoryOperator_separatedSum_birthDeathPotential`,
-  `TauCeti.index_trajectoryOperator_separatedSum_birthDeathPotential`,
-  `TauCeti.finrank_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_one`,
-  `TauCeti.ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot`,
-  `TauCeti.squareIntegrableSolutions_neg_hessianOperator_separatedSum_birthDeathPotential_eq_bot`,
-  `TauCeti.surjective_trajectoryOperator_separatedSum_birthDeathPotential`,
-  `TauCeti.exists_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_span`,
-  `TauCeti.bijective_trajectoryOperator_separatedSum_birthDeathPotential_neg_sqrt`,
-  `TauCeti.bijective_trajectoryOperator_separatedSum_birthDeathPotential_sqrt`.
+* {forward}`TauCeti.isFredholm_trajectoryOperator_birthDeathPotential`,
+  {forward}`TauCeti.index_trajectoryOperator_birthDeathPotential`,
+  {forward}`TauCeti.finrank_ker_trajectoryOperator_birthDeathPotential_eq_one`,
+  {forward}`TauCeti.exists_ker_trajectoryOperator_birthDeathPotential_eq_span`,
+  {forward}`TauCeti.surjective_trajectoryOperator_birthDeathPotential`,
+  {forward}`TauCeti.ker_trajectoryOperator_neg_birthDeathPotential_eq_bot`,
+  {forward}`TauCeti.squareIntegrableSolutions_neg_hessianOperator_birthDeathPotential_eq_bot`,
+  {forward}`TauCeti.bijective_trajectoryOperator_birthDeathPotential_neg_sqrt`,
+  {forward}`TauCeti.bijective_trajectoryOperator_birthDeathPotential_sqrt`.
+* {forward}`TauCeti.squareIntegrableSolutions_hessianOperator_separatedSum_birthDeathPotential_eq_span`,
+  {forward}`TauCeti.isFredholm_trajectoryOperator_separatedSum_birthDeathPotential`,
+  {forward}`TauCeti.index_trajectoryOperator_separatedSum_birthDeathPotential`,
+  {forward}`TauCeti.finrank_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_one`,
+  {forward}`TauCeti.ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot`,
+  {forward}`TauCeti.squareIntegrableSolutions_neg_hessianOperator_separatedSum_birthDeathPotential_eq_bot`,
+  {forward}`TauCeti.surjective_trajectoryOperator_separatedSum_birthDeathPotential`,
+  {forward}`TauCeti.exists_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_span`,
+  {forward}`TauCeti.bijective_trajectoryOperator_separatedSum_birthDeathPotential_neg_sqrt`,
+  {forward}`TauCeti.bijective_trajectoryOperator_separatedSum_birthDeathPotential_sqrt`.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173.
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173.
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 10.
 -/
 
@@ -79,8 +86,9 @@ open TauCeti.WeakDerivStep
 variable {s : ℝ} {γ : ℝ → ℝ}
   {AL : Lp (ℝ →L[ℝ] ℝ) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- Along a negative gradient trajectory of `birthDeathPotential s` (`s > 0`) from `-√s` to `√s`,
-the linearized operator `ξ ↦ ξ' + 2 γ ξ` from `W^{1,2}(ℝ, ℝ)` to `L²(ℝ, ℝ)` is Fredholm. -/
+/-- Along a negative gradient trajectory of {lean}`birthDeathPotential s` ($`s > 0`) from
+$`-\sqrt{s}` to $`\sqrt{s}`, the linearized operator $`\xi \mapsto \xi' + 2 \gamma \xi` from
+$`W^{1,2}(\mathbb{R}, \mathbb{R})` to $`L^2(\mathbb{R}, \mathbb{R})` is Fredholm. -/
 theorem isFredholm_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -91,7 +99,7 @@ theorem isFredholm_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     (isNondegenerateCriticalPoint_birthDeathPotential_neg_sqrt hs)
     (isNondegenerateCriticalPoint_birthDeathPotential_sqrt hs) hbot htop hAL
 
-/-- **The linearized birth–death trajectory operator has Fredholm index `1`.** -/
+/-- *The linearized birth–death trajectory operator has Fredholm index $`1`.* -/
 theorem index_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -104,7 +112,7 @@ theorem index_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     morseIndex_birthDeathPotential_neg_sqrt hs, morseIndex_birthDeathPotential_sqrt hs]
   simp
 
-/-- **The kernel of the linearized birth–death trajectory operator is one-dimensional.** -/
+/-- *The kernel of the linearized birth–death trajectory operator is one-dimensional.* -/
 theorem finrank_ker_trajectoryOperator_birthDeathPotential_eq_one (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -114,7 +122,7 @@ theorem finrank_ker_trajectoryOperator_birthDeathPotential_eq_one (hs : 0 < s)
   hγ.finrank_ker_trajectoryOperator_hessianOperator_eq_one (Module.finrank_self ℝ)
     (contDiff_birthDeathPotential s) hbot htop (by linarith [Real.sqrt_pos.2 hs]) hAL
 
-/-- **The kernel of the linearized birth–death trajectory operator is spanned by `γ'`.** -/
+/-- *The kernel of the linearized birth–death trajectory operator is spanned by $`\gamma'`.* -/
 theorem exists_ker_trajectoryOperator_birthDeathPotential_eq_span (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -128,7 +136,7 @@ theorem exists_ker_trajectoryOperator_birthDeathPotential_eq_span (hs : 0 < s)
   hγ.exists_ker_trajectoryOperator_hessianOperator_eq_span (Module.finrank_self ℝ)
     (contDiff_birthDeathPotential s) hbot htop (by linarith [Real.sqrt_pos.2 hs]) hAL
 
-/-- **Transversality of the newborn connecting trajectory in one dimension.** -/
+/-- *Transversality of the newborn connecting trajectory in one dimension.* -/
 theorem surjective_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -142,7 +150,8 @@ theorem surjective_trajectoryOperator_birthDeathPotential (hs : 0 < s)
     (by linarith [Real.sqrt_pos.2 hs]) hAL).2
     (by rw [morseIndex_birthDeathPotential_neg_sqrt hs, morseIndex_birthDeathPotential_sqrt hs])
 
-/-- **Triviality of the kernel of `D_{-Hess}` in one dimension** (formal-adjoint injectivity). -/
+/-- *Triviality of the kernel of $`D_{-\operatorname{Hess}}` in one dimension* (formal-adjoint
+injectivity). -/
 theorem ker_trajectoryOperator_neg_birthDeathPotential_eq_bot (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s))
@@ -159,8 +168,9 @@ theorem ker_trajectoryOperator_neg_birthDeathPotential_eq_bot (hs : 0 < s)
     (isFredholm_trajectoryOperator_birthDeathPotential hs hγ hbot htop hAL).isClosed_range).1
     (surjective_trajectoryOperator_birthDeathPotential hs hγ hbot htop hAL)
 
-/-- Along any negative gradient trajectory of `birthDeathPotential s` (`s > 0`) from `-√s` to `√s`,
-the adjoint ODE `v' - 2 γ v = 0` has no nonzero square-integrable solution. -/
+/-- Along any negative gradient trajectory of {lean}`birthDeathPotential s` ($`s > 0`) from
+$`-\sqrt{s}` to $`\sqrt{s}`, the adjoint ODE $`v' - 2 \gamma v = 0` has no nonzero square-integrable
+solution. -/
 theorem squareIntegrableSolutions_neg_hessianOperator_birthDeathPotential_eq_bot (hs : 0 < s)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ (birthDeathPotential s) x))
     (hbot : Tendsto γ atBot (𝓝 (-√s))) (htop : Tendsto γ atTop (𝓝 √s)) :
@@ -182,7 +192,7 @@ theorem squareIntegrableSolutions_neg_hessianOperator_birthDeathPotential_eq_bot
   exact (ker_trajectoryOperator_eq_bot_iff hAneg (-AL) hALneg).1
     (ker_trajectoryOperator_neg_birthDeathPotential_eq_bot hs hγ hbot htop hAL)
 
-/-- At the constant trajectory `-√s` (`s > 0`), the linearized operator is bijective. -/
+/-- At the constant trajectory $`-\sqrt{s}` ($`s > 0`), the linearized operator is bijective. -/
 theorem bijective_trajectoryOperator_birthDeathPotential_neg_sqrt (hs : 0 < s)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
       fun _ ↦ hessianOperator (birthDeathPotential s) (-√s)) :
@@ -190,7 +200,7 @@ theorem bijective_trajectoryOperator_birthDeathPotential_neg_sqrt (hs : 0 < s)
   (isNondegenerateCriticalPoint_birthDeathPotential_neg_sqrt
     hs).bijective_trajectoryOperator_hessianOperator hAL
 
-/-- At the constant trajectory `√s` (`s > 0`), the linearized operator is bijective. -/
+/-- At the constant trajectory $`\sqrt{s}` ($`s > 0`), the linearized operator is bijective. -/
 theorem bijective_trajectoryOperator_birthDeathPotential_sqrt (hs : 0 < s)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
       fun _ ↦ hessianOperator (birthDeathPotential s) √s) :
@@ -210,8 +220,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   {s : ℝ} {g : F → ℝ} {y : F} {z : ℝ → WithLp 2 (ℝ × F)}
   {AL : Lp (WithLp 2 (ℝ × F) →L[ℝ] WithLp 2 (ℝ × F)) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- At any point `(x, y)` where `g` is `C²` at `y`, the Hessian operator of
-`separatedSum (birthDeathPotential s) g` splits as the block sum `(2 x) • P₁ + P₂`. -/
+/-- At any point $`(x, y)` where {lean}`g` is $`C^2` at {lean}`y`, the Hessian operator of
+{lean}`separatedSum (birthDeathPotential s) g` splits as the block sum $`(2 x) \cdot P_1 + P_2`. -/
 private theorem hessianOperator_separatedSum_birthDeathPotential_eq
     (hy : ContDiffAt ℝ 2 g y) (x : ℝ) :
     hessianOperator (separatedSum (birthDeathPotential s) g) (WithLp.toLp 2 (x, y)) =
@@ -222,10 +232,10 @@ private theorem hessianOperator_separatedSum_birthDeathPotential_eq
     hessianOperator_real, iteratedDeriv_two_birthDeathPotential]
   refine (WithLp.ext_iff 2).2 (Prod.ext ?_ ?_) <;> simp
 
-/-- Along a connecting trajectory `z` of `separatedSum (birthDeathPotential s) g` from `(-√s, y)`
-to `(√s, y)` above a nondegenerate critical point `y` of `g`, the transverse component stays at `y`,
-and the Hessian family along `z` is continuous and pointwise symmetric with invertible limits at
-`±∞`. -/
+/-- Along a connecting trajectory {lean}`z` of {lean}`separatedSum (birthDeathPotential s) g` from
+$`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)` above a nondegenerate critical point {lean}`y` of {lean}`g`,
+the transverse component stays at {lean}`y`, and the Hessian family along {lean}`z` is continuous
+and pointwise symmetric with invertible limits at $`\pm\infty`. -/
 private theorem trajectory_data_separatedSum_birthDeathPotential (hs : 0 < s)
     (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -291,10 +301,11 @@ private theorem trajectory_data_separatedSum_birthDeathPotential (hs : 0 < s)
   · rw [hH_eq, hessianOperator_separatedSum_birthDeathPotential_eq hy.contDiffAt]
     exact ((h₁top.const_mul 2).smul_const P₁).add tendsto_const_nhds
 
-/-- **Initial values of decaying linearized solutions along the newborn connecting trajectory.**
-Along any negative gradient trajectory `z` of `separatedSum (birthDeathPotential s) g` (`s > 0`)
-from `(-√s, y)` to `(√s, y)` above a nondegenerate critical point `y` of `g`, the initial values of
-the square-integrable solutions of `v' + Hess(z) v = 0` form the line `ℝ ∙ (1, 0)`. -/
+/-- *Initial values of decaying linearized solutions along the newborn connecting trajectory.* Along
+any negative gradient trajectory {lean}`z` of {lean}`separatedSum (birthDeathPotential s) g`
+($`s > 0`) from $`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)` above a nondegenerate critical point {lean}`y`
+of {lean}`g`, the initial values of the square-integrable solutions of
+$`v' + \operatorname{Hess}(z) v = 0` form the line $`\mathbb{R} \cdot (1, 0)`. -/
 theorem squareIntegrableSolutions_hessianOperator_separatedSum_birthDeathPotential_eq_span
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -326,8 +337,9 @@ theorem squareIntegrableSolutions_hessianOperator_separatedSum_birthDeathPotenti
   · rintro ⟨a, rfl⟩
     simp
 
-/-- Along any negative gradient trajectory `z` of `separatedSum (birthDeathPotential s) g` (`s > 0`)
-from `(-√s, y)` to `(√s, y)` above a nondegenerate critical point `y` of `g`, `D_z` is Fredholm. -/
+/-- Along any negative gradient trajectory {lean}`z` of
+{lean}`separatedSum (birthDeathPotential s) g` ($`s > 0`) from $`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)`
+above a nondegenerate critical point {lean}`y` of {lean}`g`, $`D_z` is Fredholm. -/
 theorem isFredholm_trajectoryOperator_separatedSum_birthDeathPotential
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -343,7 +355,7 @@ theorem isFredholm_trajectoryOperator_separatedSum_birthDeathPotential
     (ContinuousLinearMap.hasLyapunovForm_of_tendsto_of_isSymmetric hsym hAtop hα hplus)
     hAbot hAtop AL hAL
 
-/-- **The linearized operator along the newborn connecting trajectory has Fredholm index `1`.** -/
+/-- *The linearized operator along the newborn connecting trajectory has Fredholm index $`1`.* -/
 theorem index_trajectoryOperator_separatedSum_birthDeathPotential
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -366,7 +378,7 @@ theorem index_trajectoryOperator_separatedSum_birthDeathPotential
     morseIndex_separatedSum_birthDeathPotential_sqrt hs hy]
   push_cast; ring
 
-/-- **The kernel of `D_z` along the newborn connecting trajectory is one-dimensional.** -/
+/-- *The kernel of $`D_z` along the newborn connecting trajectory is one-dimensional.* -/
 theorem finrank_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_one
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -382,9 +394,10 @@ theorem finrank_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_one
       hs hg hy hz hbot htop,
     finrank_span_singleton (fun h ↦ by simpa using congrArg WithLp.fst h)]
 
-/-- **Formal-adjoint injectivity in the birth–death model with transverse directions:** along a
-connecting trajectory `z` from `(-√s, y)` to `(√s, y)`, `ξ ↦ ξ' - Hess(z) ξ` (minus the formal
-adjoint) has trivial kernel on `W^{1,2}`. -/
+/-- *Formal-adjoint injectivity in the birth–death model with transverse directions:* along a
+connecting trajectory {lean}`z` from $`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)`,
+$`\xi \mapsto \xi' - \operatorname{Hess}(z) \xi` (minus the formal adjoint) has trivial kernel on
+$`W^{1,2}`. -/
 theorem ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -416,9 +429,10 @@ theorem ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot
       hAL] at hidx
   exact Submodule.finrank_eq_zero.1 (by omega)
 
-/-- Along any negative gradient trajectory `z` of `separatedSum (birthDeathPotential s) g` (`s > 0`)
-from `(-√s, y)` to `(√s, y)` above a nondegenerate critical point `y` of `g`, the adjoint ODE
-`v' - Hess(z) v = 0` has no nonzero square-integrable solution. -/
+/-- Along any negative gradient trajectory {lean}`z` of
+{lean}`separatedSum (birthDeathPotential s) g` ($`s > 0`) from $`(-\sqrt{s}, y)` to $`(\sqrt{s}, y)`
+above a nondegenerate critical point {lean}`y` of {lean}`g`, the adjoint ODE
+$`v' - \operatorname{Hess}(z) v = 0` has no nonzero square-integrable solution. -/
 theorem squareIntegrableSolutions_neg_hessianOperator_separatedSum_birthDeathPotential_eq_bot
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -443,7 +457,7 @@ theorem squareIntegrableSolutions_neg_hessianOperator_separatedSum_birthDeathPot
   exact (ker_trajectoryOperator_eq_bot_iff hA.neg (-AL) hALneg).1
     (ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot hs hg hy hz hbot htop hAL)
 
-/-- **Transversality of the newborn connecting trajectory with transverse directions.** -/
+/-- *Transversality of the newborn connecting trajectory with transverse directions.* -/
 theorem surjective_trajectoryOperator_separatedSum_birthDeathPotential
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -464,7 +478,7 @@ theorem surjective_trajectoryOperator_separatedSum_birthDeathPotential
       hAL).isClosed_range).2
     (ker_trajectoryOperator_neg_separatedSum_birthDeathPotential_eq_bot hs hg hy hz hbot htop hAL)
 
-/-- **The kernel of `D_z` along the newborn connecting trajectory is spanned by `z'`.** -/
+/-- *The kernel of $`D_z` along the newborn connecting trajectory is spanned by $`z'`.* -/
 theorem exists_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_span
     (hs : 0 < s) (hg : ∀ t, DifferentiableAt ℝ g (z t).snd) (hy : IsNondegenerateCriticalPoint g y)
     (hz : IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum (birthDeathPotential s) g) w))
@@ -538,7 +552,8 @@ theorem exists_ker_trajectoryOperator_separatedSum_birthDeathPotential_eq_span
   rw [← hv_eq_deriv]
   exact huv
 
-/-- At the constant trajectory `(-√s, y)` (`s > 0`), the linearized operator is bijective. -/
+/-- At the constant trajectory $`(-\sqrt{s}, y)` ($`s > 0`), the linearized operator is bijective.
+-/
 theorem bijective_trajectoryOperator_separatedSum_birthDeathPotential_neg_sqrt
     (hs : 0 < s) (hy : IsNondegenerateCriticalPoint g y)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -547,7 +562,7 @@ theorem bijective_trajectoryOperator_separatedSum_birthDeathPotential_neg_sqrt
   ((isNondegenerateCriticalPoint_birthDeathPotential_neg_sqrt
     hs).separatedSum hy).bijective_trajectoryOperator_hessianOperator hAL
 
-/-- At the constant trajectory `(√s, y)` (`s > 0`), the linearized operator is bijective. -/
+/-- At the constant trajectory $`(\sqrt{s}, y)` ($`s > 0`), the linearized operator is bijective. -/
 theorem bijective_trajectoryOperator_separatedSum_birthDeathPotential_sqrt
     (hs : 0 < s) (hy : IsNondegenerateCriticalPoint g y)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]

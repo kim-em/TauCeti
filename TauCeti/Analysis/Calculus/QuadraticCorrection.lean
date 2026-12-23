@@ -10,80 +10,91 @@ public import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ImplicitFunction.FixedPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic correction for differentiable maps
 
 This file connects the quadratic correction of
-`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` with differential calculus: the
-correction depends smoothly on parameters, and for a differentiable map `f` the hypotheses of the
-correction are bounds on the derivative of `f`.
+{module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` with differential calculus: the
+correction depends smoothly on parameters, and for a differentiable map $`f` the hypotheses of the
+correction are bounds on the derivative of $`f`.
 
 ## Smooth dependence on parameters
 
-Let `e p + D p x + N p x = 0` be a family of equations parametrized by `p` in a Banach space `P`,
-for an unknown `x` in a Banach space `E`, both over an `RCLike` field `𝕜`, with additive right
-inverses `Q p` of `D p : E → F p` satisfying `‖Q p y‖ ≤ C ‖y‖` and remainders `N p` satisfying the
-quadratic estimate `‖N p x - N p y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` on the ball of radius `δ`, with
-`C` and `L` independent of `p`. If moreover `N p 0 = 0` and the residuals are small,
-`2 C ‖e p‖ ≤ δ` and `2 C² L ‖e p‖ < 1`, then by `TauCeti.exists_mem_range_norm_le_add_add_eq_zero`
-each equation has a small solution `x p` in the range of `Q p`. Two solutions in that range of norm
-at most `r` coincide whenever `r ≤ δ` and `C L r < 1` (`TauCeti.eq_of_add_add_eq_zero`). In
-gluing constructions `p` is a finite-dimensional gluing or obstruction parameter and `x p` the
-correction of an approximate solution; the finite-dimensional reduction needs `x` to be as smooth
-in `p` as the data.
+Let $`e(p) + D(p)(x) + N(p)(x) = 0` be a family of equations parametrized by $`p` in a Banach space
+$`P`, for an unknown $`x` in a Banach space $`E`, both over an {name}`RCLike` field $`\mathbb{k}`,
+with additive right inverses $`Q(p)` of $`D p : E \to F p` satisfying $`\|Q p y\| \le C \|y\|` and
+remainders $`N(p)` satisfying the quadratic estimate
+$`\|N p x - N p y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` on the ball of radius $`\delta`, with
+$`C` and $`L` independent of $`p`. If moreover $`N(p)(0) = 0` and the residuals are small,
+$`2 C \|e p\| \le \delta` and $`2 C^2 L \|e p\| < 1`, then by
+{name}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero` each equation has a small solution $`x(p)`
+in the range of $`Q(p)`. Two solutions in that range of norm at most $`r` coincide whenever
+$`r \le \delta` and $`C L r < 1` ({name}`TauCeti.eq_of_add_add_eq_zero`). In gluing constructions
+$`p` is a finite-dimensional gluing or obstruction parameter and $`x(p)` the correction of an
+approximate solution; the finite-dimensional reduction needs $`x` to be as smooth in $`p` as the
+data.
 
-This file proves that it is. Let `x p` be solutions in the range of `Q p`, all of norm at most `r`,
-where `r < δ` and `C L r < 1`. If the map `(p, z) ↦ Q p (e p + N p z)` is `C^n` at `(p₀, x p₀)`,
-then `x` is `C^n` at `p₀` (`TauCeti.contDiffAt_of_eventually_add_add_eq_zero`, which only needs
-the hypotheses for `p` near `p₀`). Consequently `x` is `C^n` on an open set `U` of parameters if
-that map is `C^n` at every `(p, x p)` with `p ∈ U` (`TauCeti.contDiffOn_of_forall_add_add_eq_zero`),
-and globally `C^n` if it is so at every `(p, x p)` (`TauCeti.contDiff_of_forall_add_add_eq_zero`).
-No smoothness of `p ↦ D p` is needed, and the range of `Q p` may move with `p`.
+This file proves that it is. Let $`x(p)` be solutions in the range of $`Q(p)`, all of norm at most
+$`r`, where $`r < \delta` and $`C L r < 1`. If the map $`(p, z) \mapsto Q(p)(e(p) + N(p)(z))` is
+$`C^n` at $`(p_0, x p_0)`, then $`x` is $`C^n` at $`p_0`
+({forward}`TauCeti.contDiffAt_of_eventually_add_add_eq_zero`, which only needs the hypotheses for
+$`p` near $`p_0`). Consequently $`x` is $`C^n` on an open set $`U` of parameters if that map is
+$`C^n` at every $`(p, x(p))` with $`p \in U`
+({forward}`TauCeti.contDiffOn_of_forall_add_add_eq_zero`), and globally $`C^n` if it is so at every
+$`(p, x(p))` ({forward}`TauCeti.contDiff_of_forall_add_add_eq_zero`). No smoothness of
+$`p \mapsto D p` is needed, and the range of $`Q(p)` may move with $`p`.
 
-The solutions in the range of `Q p` are the fixed points of `z ↦ -Q p (e p + N p z)`
-(`TauCeti.mem_range_and_add_add_eq_zero_iff`). The quadratic estimate makes
-`z ↦ Q p₀ (e p₀ + N p₀ z)` Lipschitz with constant `C L r'` on the ball of radius `r'`, for every
-`r'` between `r` and `δ`, so its derivative at `x p₀` has norm at most `C L r < 1`
-(`TauCeti.norm_le_of_hasFDerivAt_apply_add_apply`). For `n ≠ 0`, the smooth dependence of fixed
-points on a parameter, `ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`, then shows that `x` is
-`C^n` at `p₀`, since by `TauCeti.eq_of_add_add_eq_zero` the fixed points near `x p₀` are unique.
-For `n = 0`, `TauCeti.continuousAt_of_eventually_add_add_eq_zero`, applied at every point near
-`p₀`, shows that `x` is continuous near `p₀`.
+The solutions in the range of $`Q(p)` are the fixed points of $`z \mapsto -Q(p)(e(p) + N(p)(z))`
+({name}`TauCeti.mem_range_and_add_add_eq_zero_iff`). The quadratic estimate makes
+$`z \mapsto Q(p_0)(e(p_0) + N(p_0)(z))` Lipschitz with constant $`C L r'` on the ball of radius
+$`r'`, for every $`r'` between $`r` and $`\delta`, so its derivative at $`x p_0` has norm at most
+$`C L r < 1` ({forward}`TauCeti.norm_le_of_hasFDerivAt_apply_add_apply`). For $`n \ne 0`, the smooth
+dependence of fixed points on a parameter,
+{name}`ContDiffAt.contDiffAt_of_isFixedPt_of_norm_lt_one`, then shows that $`x` is $`C^n` at $`p_0`,
+since by {name}`TauCeti.eq_of_add_add_eq_zero` the fixed points near $`x p_0` are unique. For
+$`n = 0`, {name}`TauCeti.continuousAt_of_eventually_add_add_eq_zero`, applied at every point near
+$`p_0`, shows that $`x` is continuous near $`p_0`.
 
 ## Zeros of a map near an approximate zero
 
-Let `f : E → F` have derivative `f' w` on the closed ball of radius `δ` around `0`, and let `Q` be
-a right inverse of `f' 0` with `‖Q y‖ ≤ C ‖y‖`. Expanding `f` around the approximate zero `0`,
+Let $`f : E \to F` have derivative $`f'(w)` on the closed ball of radius $`\delta` around $`0`, and
+let $`Q` be a right inverse of $`f'(0)` with $`\|Q y\| \le C \|y\|`. Expanding $`f` around the
+approximate zero $`0`,
 
-`f x = f 0 + f' 0 x + N x`,  `N x = f x - f 0 - f' 0 x`,
+$`f(x) = f(0) + f'(0)(x) + N(x)`,  $`N(x) = f(x) - f(0) - f'(0)(x)`,
 
-the equation `f x = 0` takes the form `e + D x + N x = 0` with `e = f 0` and `D = f' 0`. If the
-derivative is Lipschitz at `0`, `‖f' w - f' 0‖ ≤ L ‖w‖` on the ball, the quadratic mean value
-inequality `Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le` is exactly the quadratic
-estimate `‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` on the ball. Hence, when `E` is complete,
-`2 C ‖f 0‖ ≤ δ` and `2 C² L ‖f 0‖ < 1`, the map `f` has a zero `x` in the range of `Q` with
-`‖x‖ ≤ 2 C ‖f 0‖`
-(`TauCeti.exists_mem_range_norm_le_apply_eq_zero_of_norm_hasFDerivWithin_sub_le`), and two zeros
-of `f` in the range of `Q` of norm at most `r ≤ δ` coincide when `C L r < 1`
-(`TauCeti.eq_of_apply_eq_zero_of_norm_hasFDerivWithin_sub_le`). The quadratic estimate of `N`
-itself is `TauCeti.norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le`, so every theorem of
-`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` applies to `f`. This is the Newton
-step of a gluing construction, with the approximate solution translated to the origin.
+the equation $`f(x) = 0` takes the form $`e + D(x) + N(x) = 0` with $`e = f(0)` and $`D = f'(0)`. If
+the derivative is Lipschitz at $`0`, $`\|f' w - f' 0\| \le L \|w\|` on the ball, the quadratic mean
+value inequality {name}`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le` is exactly the
+quadratic estimate $`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` on the ball. Hence, when
+$`E` is complete, $`2 C \|f 0\| \le \delta` and $`2 C^2 L \|f 0\| < 1`, the map $`f` has a zero $`x`
+in the range of $`Q` with $`\|x\| \le 2 C \|f 0\|`
+({forward}`TauCeti.exists_mem_range_norm_le_apply_eq_zero_of_norm_hasFDerivWithin_sub_le`), and two
+zeros of $`f` in the range of $`Q` of norm at most $`r \le \delta` coincide when $`C L r < 1`
+({forward}`TauCeti.eq_of_apply_eq_zero_of_norm_hasFDerivWithin_sub_le`). The quadratic estimate of
+$`N` itself is {forward}`TauCeti.norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le`, so every
+theorem of {module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` applies to $`f`.
+This is the Newton step of a gluing construction, with the approximate solution translated to the
+origin.
 
-The zeros outside the range of `Q` are described by their kernel components `x - Q (f' 0 x)`,
-which lie in the kernel of `f' 0`. Two zeros of norm at most `r ≤ δ` satisfy
-`(1 - C L r) ‖x - y‖ ≤ ‖(x - Q (f' 0 x)) - (y - Q (f' 0 y))‖`
-(`TauCeti.one_sub_mul_norm_sub_le_norm_sub_sub_of_apply_eq_zero`), and when `E` is complete every
-`k` in the kernel with `‖k‖ ≤ κ` is the kernel component of a zero `x` with `‖x - k‖ ≤ ρ`, as soon
-as `κ + ρ ≤ δ`, `2 C L (κ + ρ) ≤ 1` and `2 C ‖f 0‖ + C L κ² ≤ ρ`
-(`TauCeti.exists_norm_sub_le_apply_eq_zero_and_sub_apply_eq`). So the zeros near `0` form a
-Lipschitz graph over a ball in the kernel of `f' 0`: every zero near an approximate zero is
+The zeros outside the range of $`Q` are described by their kernel components $`x - Q(f'(0)(x))`,
+which lie in the kernel of $`f'(0)`. Two zeros of norm at most $`r \le \delta` satisfy
+$`(1 - C L r) \|x - y\| \le \|(x - Q (f' 0 x)) - (y - Q (f' 0 y))\|`
+({forward}`TauCeti.one_sub_mul_norm_sub_le_norm_sub_sub_of_apply_eq_zero`), and when $`E` is
+complete every $`k` in the kernel with $`\|k\| \le \kappa` is the kernel component of a zero $`x`
+with $`\|x - k\| \le \rho`, as soon as $`\kappa + \rho \le \delta`, $`2 C L (\kappa + \rho) \le 1`
+and $`2 C \|f 0\| + C L \kappa^2 \le \rho`
+({forward}`TauCeti.exists_norm_sub_le_apply_eq_zero_and_sub_apply_eq`). So the zeros near $`0` form
+a Lipschitz graph over a ball in the kernel of $`f'(0)`: every zero near an approximate zero is
 reached by the construction once its kernel component is prescribed.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Appendix A.3.
 -/
 
@@ -100,9 +111,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [FunLike G F E]
   [AddMonoidHomClass G F E] {Q : G} {N : E → F} {e : F} {C L : ℝ≥0} {δ : ℝ}
 
-/-- Let `Q` be additive with `‖Q y‖ ≤ C ‖y‖`, and let `N` satisfy the quadratic estimate
-`‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` on the closed ball of radius `δ`. Then the derivative
-`A` of the map `z ↦ Q (e + N z)` at a point `x` with `‖x‖ ≤ r < δ` has norm at most `C L r`. -/
+/-- Let {lean}`Q` be additive with $`\|Q y\| \le C \|y\|`, and let {lean}`N` satisfy the quadratic
+estimate $`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` on the closed ball of radius
+{lean}`δ`. Then the derivative {lean}`A` of the map {lean}`fun z ↦ Q (e + N z)` at a point {lean}`x`
+with $`\|x\| \le r < \delta` has norm at most {lean}`C * L * r`. -/
 theorem norm_le_of_hasFDerivAt_apply_add_apply (hQ : ∀ y, ‖Q y‖ ≤ C * ‖y‖)
     (hN : ∀ x ∈ closedBall (0 : E) δ, ∀ y ∈ closedBall (0 : E) δ,
       ‖N x - N y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
@@ -129,12 +141,13 @@ variable {𝕜 : Type*} [RCLike 𝕜] {P E : Type*} {F G : P → Type*}
   [∀ p, AddMonoidHomClass (G p) (F p) E]
   {Q : ∀ p, G p} {D N : ∀ p, E → F p} {e : ∀ p, F p} {C L : ℝ≥0} {δ : ℝ}
 
-/-- **Smooth dependence on a parameter.** Let `e p + D p x + N p x = 0` be a family of equations
-over Banach spaces `P` and `E` over an `RCLike` field `𝕜`, with right inverses `Q p` of `D p` and
-remainders `N p` satisfying the bounds with constants `C` and `L` uniform in `p` near `p₀`. Let
-`x p` be solutions in the range of `Q p`, of norm at most `r` for `p` near `p₀`, where `r < δ` and
-`C L r < 1`. If the map `(p, z) ↦ Q p (e p + N p z)` is `C^n` at `(p₀, x p₀)`, then `x` is `C^n`
-at `p₀`. -/
+/-- *Smooth dependence on a parameter.* Let $`e(p) + D(p)(x) + N(p)(x) = 0` be a family of equations
+over Banach spaces {lean}`P` and {lean}`E` over an {name}`RCLike` field {lean}`𝕜`, with right
+inverses $`Q(p)` of $`D(p)` and remainders $`N(p)` satisfying the bounds with constants {lean}`C`
+and {lean}`L` uniform in $`p` near {lean}`p₀`. Let $`x(p)` be solutions in the range of $`Q(p)`, of
+norm at most {lean}`r` for $`p` near {lean}`p₀`, where $`r < \delta` and $`C L r < 1`. If the map
+$`(p, z) \mapsto Q(p)(e(p) + N(p)(z))` is $`C^n` at {lean}`(p₀, x p₀)`, then {lean}`x` is $`C^n` at
+{lean}`p₀`. -/
 theorem contDiffAt_of_eventually_add_add_eq_zero {n : ℕ∞ω} {p₀ : P}
     (hDQ : ∀ᶠ p in 𝓝 p₀, ∀ y, D p (Q p y) = y) (hQ : ∀ᶠ p in 𝓝 p₀, ∀ y, ‖Q p y‖ ≤ C * ‖y‖)
     (hN : ∀ᶠ p in 𝓝 p₀, ∀ x ∈ closedBall (0 : E) δ, ∀ y ∈ closedBall (0 : E) δ,
@@ -182,10 +195,10 @@ theorem contDiffAt_of_eventually_add_add_eq_zero {n : ℕ∞ω} {p₀ : P}
   obtain ⟨hvQ, hve⟩ := (mem_range_and_add_add_eq_zero_iff hDQp).2 hfix.symm
   exact eq_of_add_add_eq_zero hDQp hQp hNp hr'δ.le hr' (hxp.trans hrr'.le) hv.le hxQp hxep hvQ hve
 
-/-- **Smooth dependence on a parameter** on an open set `U` of parameters: a family of solutions
-`x p` in the range of `Q p` for `p ∈ U`, of norm at most `r < δ` with `C L r < 1`, is `C^n` on `U`
-when the map `(p, z) ↦ Q p (e p + N p z)` is `C^n` at `(p, x p)` for every `p ∈ U`, and the
-bounds on `Q p` and `N p` hold for `p ∈ U`. -/
+/-- *Smooth dependence on a parameter* on an open set {lean}`U` of parameters: a family of solutions
+$`x(p)` in the range of $`Q(p)` for $`p \in U`, of norm at most $`r < \delta` with $`C L r < 1`, is
+$`C^n` on {lean}`U` when the map $`(p, z) \mapsto Q(p)(e(p) + N(p)(z))` is $`C^n` at $`(p, x(p))`
+for every $`p \in U`, and the bounds on $`Q(p)` and $`N(p)` hold for $`p \in U`. -/
 theorem contDiffOn_of_forall_add_add_eq_zero {n : ℕ∞ω} {U : Set P} (hU : IsOpen U)
     (hDQ : ∀ p ∈ U, ∀ y, D p (Q p y) = y) (hQ : ∀ p ∈ U, ∀ y, ‖Q p y‖ ≤ C * ‖y‖)
     (hN : ∀ p ∈ U, ∀ x ∈ closedBall (0 : E) δ, ∀ y ∈ closedBall (0 : E) δ,
@@ -204,9 +217,9 @@ variable (hDQ : ∀ p y, D p (Q p y) = y) (hQ : ∀ p y, ‖Q p y‖ ≤ C * ‖
     ‖N p x - N p y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 include hDQ hQ hN
 
-/-- **Smooth dependence on a parameter**, global form: a family of solutions `x p` in the range of
-`Q p`, of norm at most `r < δ` with `C L r < 1`, is `C^n` when the map
-`(p, z) ↦ Q p (e p + N p z)` is `C^n` at `(p, x p)` for every `p`. -/
+/-- *Smooth dependence on a parameter*, global form: a family of solutions $`x(p)` in the range of
+$`Q(p)`, of norm at most $`r < \delta` with $`C L r < 1`, is $`C^n` when the map
+$`(p, z) \mapsto Q(p)(e(p) + N(p)(z))` is $`C^n` at $`(p, x(p))` for every $`p`. -/
 theorem contDiff_of_forall_add_add_eq_zero {n : ℕ∞ω} {x : P → E} {r : ℝ}
     (hrδ : r < δ) (hr : C * L * r < 1) (hx : ∀ p, ‖x p‖ ≤ r) (hxQ : ∀ p, x p ∈ range (Q p))
     (hxe : ∀ p, e p + D p (x p) + N p (x p) = 0)
@@ -224,18 +237,20 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F G : Type*} [NormedAddCommGroup E] [No
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FunLike G F E] [AddMonoidHomClass G F E] {Q : G}
   {f : E → F} {f' : E → E →L[𝕜] F} {C L : ℝ≥0} {δ : ℝ}
 
-/-- The equation `f x = 0` in the form `e + D x + N x = 0` of the quadratic correction, with
-`e = f 0`, `D = f' 0` and `N x = f x - f 0 - f' 0 x`. -/
+/-- The equation {lean}`f x = 0` in the form $`e + D(x) + N(x) = 0` of the quadratic correction,
+with $`e = f(0)`, $`D = f'(0)` and $`N(x) = f(x) - f(0) - f'(0)(x)`. -/
 private lemma add_add_sub_sub_eq_zero_iff {x : E} :
     f 0 + f' 0 x + (f x - f 0 - f' 0 x) = 0 ↔ f x = 0 := by
   rw [show f 0 + f' 0 x + (f x - f 0 - f' 0 x) = f x by abel]
 
-/-- **The quadratic estimate of the remainder of a map.** If `f` has derivative `f' w` within the
-closed ball of radius `δ` around `0` at every point `w` of the ball and `‖f' w - f' 0‖ ≤ L ‖w‖`
-there, then the remainder `N x = f x - f 0 - f' 0 x` satisfies the quadratic estimate
-`‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` on the ball. This is the hypothesis `hN` of the
-theorems of `TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` for `e = f 0` and
-`D = f' 0`. -/
+/-- *The quadratic estimate of the remainder of a map.* If {lean}`f` has derivative $`f'(w)` within
+the closed ball of radius {lean}`δ` around $`0` at every point $`w` of the ball and
+$`\|f' w - f' 0\| \le L \|w\|` there, then the remainder $`N(x) = f(x) - f(0) - f'(0)(x)` satisfies
+the quadratic estimate $`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` on the ball. This is
+the hypothesis hN of the theorems of
+{module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic` for $`e = f(0)` and
+$`D = f'(0)`.
+-/
 theorem norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le
     (hf : ∀ w ∈ closedBall (0 : E) δ, HasFDerivWithinAt f (f' w) (closedBall 0 δ) w)
     (hf' : ∀ w ∈ closedBall (0 : E) δ, ‖f' w - f' 0‖ ≤ L * ‖w‖) :
@@ -251,11 +266,12 @@ theorem norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le
     abel
   · ring
 
-/-- **A zero of a map near an approximate zero.** Let `f` have derivative `f' w` within the closed
-ball of radius `δ` around `0` at every point `w` of the ball, Lipschitz at `0`:
-`‖f' w - f' 0‖ ≤ L ‖w‖`. Let `Q` be a right inverse of `f' 0` with `‖Q y‖ ≤ C ‖y‖`. If `E` is
-complete, `2 C ‖f 0‖ ≤ δ` and `2 C² L ‖f 0‖ < 1`, then `f` has a zero `x` in the range of `Q` with
-`‖x‖ ≤ 2 C ‖f 0‖`. -/
+/-- *A zero of a map near an approximate zero.* Let {lean}`f` have derivative $`f'(w)` within the
+closed ball of radius {lean}`δ` around $`0` at every point $`w` of the ball, Lipschitz at $`0`:
+$`\|f' w - f' 0\| \le L \|w\|`. Let {lean}`Q` be a right inverse of {lean}`f' 0` with
+$`\|Q y\| \le C \|y\|`. If {lean}`E` is complete, $`2 C \|f 0\| \le \delta` and
+$`2 C^2 L \|f 0\| < 1`, then {lean}`f` has a zero $`x` in the range of {lean}`Q` with
+$`\|x\| \le 2 C \|f 0\|`. -/
 theorem exists_mem_range_norm_le_apply_eq_zero_of_norm_hasFDerivWithin_sub_le
     [CompleteSpace E]
     (hf : ∀ w ∈ closedBall (0 : E) δ, HasFDerivWithinAt f (f' w) (closedBall 0 δ) w)
@@ -267,10 +283,11 @@ theorem exists_mem_range_norm_le_apply_eq_zero_of_norm_hasFDerivWithin_sub_le
     (norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le hf hf') (by simp) hδ he
   exact ⟨x, hxQ, hx, add_add_sub_sub_eq_zero_iff.1 hxe⟩
 
-/-- **Uniqueness of the zero of a map near an approximate zero.** Let `f` have derivative `f' w`
-within the closed ball of radius `δ` around `0` at every point `w` of the ball, Lipschitz at `0`:
-`‖f' w - f' 0‖ ≤ L ‖w‖`, and let `Q` be a right inverse of `f' 0` with `‖Q y‖ ≤ C ‖y‖`. Two zeros
-of `f` in the range of `Q`, of norm at most `r ≤ δ`, coincide when `C L r < 1`. -/
+/-- *Uniqueness of the zero of a map near an approximate zero.* Let {lean}`f` have derivative
+$`f'(w)` within the closed ball of radius {lean}`δ` around $`0` at every point $`w` of the ball,
+Lipschitz at $`0`: $`\|f' w - f' 0\| \le L \|w\|`, and let {lean}`Q` be a right inverse of
+{lean}`f' 0` with $`\|Q y\| \le C \|y\|`. Two zeros of {lean}`f` in the range of {lean}`Q`, of norm
+at most $`r \le \delta`, coincide when $`C L r < 1`. -/
 theorem eq_of_apply_eq_zero_of_norm_hasFDerivWithin_sub_le
     (hf : ∀ w ∈ closedBall (0 : E) δ, HasFDerivWithinAt f (f' w) (closedBall 0 δ) w)
     (hf' : ∀ w ∈ closedBall (0 : E) δ, ‖f' w - f' 0‖ ≤ L * ‖w‖) (hDQ : ∀ y, f' 0 (Q y) = y)
@@ -281,12 +298,14 @@ theorem eq_of_apply_eq_zero_of_norm_hasFDerivWithin_sub_le
     (norm_sub_sub_sub_le_of_norm_hasFDerivWithin_sub_le hf hf') hrδ hr hx hy hxQ
     (add_add_sub_sub_eq_zero_iff.2 hxf) hyQ (add_add_sub_sub_eq_zero_iff.2 hyf)
 
-/-- **Zeros of a map are determined by their kernel components.** Let `f` have derivative `f' w`
-within the closed ball of radius `δ` around `0` at every point `w` of the ball, Lipschitz at `0`:
-`‖f' w - f' 0‖ ≤ L ‖w‖`, and let `Q` be additive with `‖Q y‖ ≤ C ‖y‖`. Two zeros `x` and `y` of
-`f` of norm at most `r ≤ δ` satisfy `(1 - C L r) ‖x - y‖ ≤ ‖(x - Q (f' 0 x)) - (y - Q (f' 0 y))‖`.
-When `Q` is a right inverse of `f' 0`, the kernel components `x - Q (f' 0 x)` lie in the kernel of
-`f' 0`, and for `C L r < 1` a zero of norm at most `r` is determined by its kernel component. -/
+/-- *Zeros of a map are determined by their kernel components.* Let {lean}`f` have derivative
+$`f'(w)` within the closed ball of radius {lean}`δ` around $`0` at every point $`w` of the ball,
+Lipschitz at $`0`: $`\|f' w - f' 0\| \le L \|w\|`, and let {lean}`Q` be additive with
+$`\|Q y\| \le C \|y\|`. Two zeros {lean}`x` and {lean}`y` of {lean}`f` of norm at most
+$`r \le \delta` satisfy $`(1 - C L r) \|x - y\| \le \|(x - Q (f' 0 x)) - (y - Q (f' 0 y))\|`. When
+{lean}`Q` is a right inverse of {lean}`f' 0`, the kernel components {lean}`x - Q (f' 0 x)` lie in
+the kernel of {lean}`f' 0`, and for $`C L r < 1` a zero of norm at most {lean}`r` is determined by
+its kernel component. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_apply_eq_zero
     (hf : ∀ w ∈ closedBall (0 : E) δ, HasFDerivWithinAt f (f' w) (closedBall 0 δ) w)
     (hf' : ∀ w ∈ closedBall (0 : E) δ, ‖f' w - f' 0‖ ≤ L * ‖w‖)
@@ -304,12 +323,13 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_apply_eq_zero
   have hC := mul_le_mul_of_nonneg_left hxy C.coe_nonneg
   exact mul_le_mul_of_nonneg_right (by nlinarith) (norm_nonneg _)
 
-/-- **A zero of a map with a prescribed kernel component.** Let `E` be complete, let `f` have
-derivative `f' w` within the closed ball of radius `δ` around `0` at every point `w` of the ball,
-Lipschitz at `0`: `‖f' w - f' 0‖ ≤ L ‖w‖`, and let `Q` be a right inverse of `f' 0` with
-`‖Q y‖ ≤ C ‖y‖`. Let `k` lie in the kernel of `f' 0` with `‖k‖ ≤ κ`. If `κ + ρ ≤ δ`,
-`2 C L (κ + ρ) ≤ 1` and `2 C ‖f 0‖ + C L κ² ≤ ρ`, then `f` has a zero `x` with `‖x - k‖ ≤ ρ`
-whose kernel component `x - Q (f' 0 x)` is `k`. -/
+/-- *A zero of a map with a prescribed kernel component.* Let {lean}`E` be complete, let {lean}`f`
+have derivative $`f'(w)` within the closed ball of radius {lean}`δ` around $`0` at every point $`w`
+of the ball, Lipschitz at $`0`: $`\|f' w - f' 0\| \le L \|w\|`, and let {lean}`Q` be a right inverse
+of {lean}`f' 0` with $`\|Q y\| \le C \|y\|`. Let {lean}`k` lie in the kernel of {lean}`f' 0` with
+$`\|k\| \le \kappa`. If $`\kappa + \rho \le \delta`, $`2 C L (\kappa + \rho) \le 1` and
+$`2 C \|f 0\| + C L \kappa^2 \le \rho`, then {lean}`f` has a zero $`x` with $`\|x - k\| \le \rho`
+whose kernel component $`x - Q(f'(0)(x))` is {lean}`k`. -/
 theorem exists_norm_sub_le_apply_eq_zero_and_sub_apply_eq [CompleteSpace E]
     (hf : ∀ w ∈ closedBall (0 : E) δ, HasFDerivWithinAt f (f' w) (closedBall 0 δ) w)
     (hf' : ∀ w ∈ closedBall (0 : E) δ, ‖f' w - f' 0‖ ≤ L * ‖w‖) (hDQ : ∀ y, f' 0 (Q y) = y)

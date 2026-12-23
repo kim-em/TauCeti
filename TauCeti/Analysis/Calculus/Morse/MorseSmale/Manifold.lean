@@ -8,28 +8,33 @@ module
 public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Basic
 public import TauCeti.Analysis.Calculus.Morse.TrajectorySpace
 public import TauCeti.Geometry.Manifold.LinearSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory spaces of a Morse–Smale negative-gradient flow are manifolds
 
-Let `E` be a finite-dimensional real inner product space and `f : E → ℝ` a `C^(n+1)` function
-(`1 ≤ n`) with globally Lipschitz gradient. If `f` satisfies the Morse–Smale condition
-`IsMorseSmale f hf`, the pointwise results on transverse intersections of unstable and stable sets
-(`TauCeti.Analysis.Calculus.Morse.Transversality`, `…TrajectorySpace`) apply at every point, and the
-sets they describe are manifolds.
+Let $`E` be a finite-dimensional real inner product space and $`f : E \to \mathbb{R}` a $`C^{n+1}`
+function ($`1 \le n`) with globally Lipschitz gradient. If $`f` satisfies the Morse–Smale condition
+{name (full := TauCeti.IsMorseSmale)}`IsMorseSmale` (for $`f` with gradient hypothesis $`hf`), the
+pointwise results on transverse intersections of unstable and stable sets
+({module}`TauCeti.Analysis.Calculus.Morse.Transversality`,
+{module}`TauCeti.Analysis.Calculus.Morse.TrajectorySpace`) apply at every point, and the sets they
+describe are manifolds.
 
 ## Main declarations
 
-* `TauCeti.IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet`: under the Morse–Smale
-  condition, the set of points on trajectories from `p` to `q` is a `C^n` manifold of dimension
-  `morseIndex f p - morseIndex f q`, embedded in `E`.
-* `TauCeti.IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet_level`: each level slice
-  `W^u(p) ∩ W^s(q) ∩ {f = c}` of it is a `C^n` manifold of dimension
-  `morseIndex f p - morseIndex f q - 1`, embedded in `E`.
+* {forward}`TauCeti.IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet`: under the
+  Morse–Smale condition, the set of points on trajectories from $`p` to $`q` is a $`C^n` manifold of
+  dimension $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q)`, embedded in $`E`.
+* {forward}`TauCeti.IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet_level`: each level
+  slice $`W^u(p) \cap W^s(q) \cap \{f = c\}` of it is a $`C^n` manifold of dimension
+  $`\operatorname{morseIndex}(f, p) - \operatorname{morseIndex}(f, q) - 1`, embedded in $`E`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (the Morse–Smale condition).
 -/
 
@@ -42,10 +47,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {K : ℝ≥0} {hf : LipschitzWith K (∇ f)} {p q : E} {c : ℝ}
 
-/-- **The connecting locus is a manifold.** Under the Morse–Smale condition, for nondegenerate
-critical points `p` and `q` of a `C^(n+1)` function, the set `W^u(p) ∩ W^s(q)` of points on
-trajectories from `p` to `q` is a `C^n` manifold of dimension `morseIndex f p - morseIndex f q`: it
-is modelled on any subspace `L` of that dimension, and its inclusion into `E` is `C^n`. -/
+/-- *The connecting locus is a manifold.* Under the Morse–Smale condition, for nondegenerate
+critical points {lean}`p` and {lean}`q` of a $`C^{n+1}` function, the set $`W^u(p) \cap W^s(q)` of
+points on trajectories from {lean}`p` to {lean}`q` is a $`C^n` manifold of dimension
+{lean}`morseIndex f p - morseIndex f q`: it is modelled on any subspace {lean}`L` of that dimension,
+and its inclusion into {lean}`E` is $`C^n`. -/
 theorem IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet (h : IsMorseSmale f hf) {n : ℕ}
     (hn : 1 ≤ n) (hfs : ContDiff ℝ (n + 1) f) (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) {L : Submodule ℝ E}
@@ -68,10 +74,11 @@ theorem IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet (h : IsMorseS
   rw [hp.span_tangentConeAt_unstableSet_inter_stableSet hq hfs2 hf hyu hys htr] at hdim
   omega
 
-/-- **Level slices of the connecting locus are manifolds.** Under the Morse–Smale condition, for
-nondegenerate critical points `p` and `q` of a `C^(n+1)` function, each level slice
-`W^u(p) ∩ W^s(q) ∩ {f = c}` is a `C^n` manifold of dimension `morseIndex f p - morseIndex f q - 1`:
-it is modelled on any subspace `L` of that dimension, and its inclusion into `E` is `C^n`. -/
+/-- *Level slices of the connecting locus are manifolds.* Under the Morse–Smale condition, for
+nondegenerate critical points {lean}`p` and {lean}`q` of a $`C^{n+1}` function, each level slice
+$`W^u(p) \cap W^s(q) \cap \{f = c\}` is a $`C^n` manifold of dimension
+{lean}`morseIndex f p - morseIndex f q - 1`: it is modelled on any subspace {lean}`L` of that
+dimension, and its inclusion into {lean}`E` is $`C^n`. -/
 theorem IsMorseSmale.exists_isManifold_unstableSet_inter_stableSet_level (h : IsMorseSmale f hf)
     {n : ℕ} (hn : 1 ≤ n) (hfs : ContDiff ℝ (n + 1) f) (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) {L : Submodule ℝ E}

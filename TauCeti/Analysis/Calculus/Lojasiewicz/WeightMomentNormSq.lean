@@ -21,77 +21,87 @@ import TauCeti.Analysis.Calculus.WeightMomentNormSq
 import TauCeti.Analysis.InnerProductSpace.LinearCombination
 import TauCeti.Analysis.InnerProductSpace.Projection.SupSpan
 import TauCeti.Analysis.Normed.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz's inequality for the norm square of a weight moment map
 
-Let `E` be a finite-dimensional real inner product space, `W ⊆ E` a subspace, `ν ∈ E`, and let
-`w i ∈ E`, for `i` in a finite type `ι`, be weights. A torus whose dual Lie algebra is identified
-with `E` acts on `ℂ^ι` with weights `w i` and quadratic moment map `z ↦ ∑ ‖zᵢ‖² wᵢ`, up to the
-normalization of the weights. Near an orbit with stabilizer `T₀`, the moment map of a
-Hamiltonian torus action is, in symplectic slice coordinates, `ν + η + μ_V(z)` with `η` in the
-annihilator `W` of the Lie algebra of `T₀` and `μ_V` the moment map of the slice representation.
-So the norm square of the moment map is locally the polynomial
+Let $`E` be a finite-dimensional real inner product space, $`W \subseteq E` a subspace,
+$`\nu \in E`, and let $`w i \in E`, for $`i` in a finite type $`\iota`, be weights. A torus whose
+dual Lie algebra is identified with $`E` acts on $`\mathbb{C}^{\iota}` with weights $`w_i` and
+quadratic moment map $`z \mapsto \sum_i \|z_i\|^2 w_i`, up to the normalization of the weights. Near
+an orbit with stabilizer $`T_0`, the moment map of a Hamiltonian torus action is, in symplectic
+slice coordinates, $`\nu + \eta + \mu_V(z)` with $`\eta` in the annihilator $`W` of the Lie algebra
+of $`T_0` and $`\mu_V` the moment map of the slice representation. So the norm square of the moment
+map is locally the polynomial
 
-`p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²` on `W × ℂ^ι`,
+$`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2` on $`W \times \mathbb{C}^{\iota}`,
 
-whose gradient flow is Kirwan's norm-square flow. This file proves that `p` satisfies
-Łojasiewicz's gradient inequality with exponent `3 / 4` near every point `x₀`:
+whose gradient flow is Kirwan's norm-square flow. This file proves that $`p` satisfies
+Łojasiewicz's gradient inequality with exponent $`3 / 4` near every point $`x_0`:
 
-`λ |p x - p x₀| ^ 3 ≤ ‖Dp(x)‖ ^ 4`, that is, `‖Dp(x)‖ ≥ λ' |p x - p x₀| ^ (3 / 4)`
+$`\lambda |p(x) - p(x_0)|^3 \le \|Dp(x)\|^4`, that is,
+$`\|Dp(x)\| \ge \lambda' |p(x) - p(x_0)|^{3 / 4}`
 
-(`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`, and in the second form
-`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`). Here `‖Dp(x)‖` is the operator norm of the
-differential for Mathlib's sup norm on `W × (ι → ℂ)`, which is at least the Euclidean norm of the
-gradient and at most `√(1 + card ι)` times it. Gradient trajectories are taken for the Euclidean
-norm, so applying the finite-length theorem `TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` to
-them needs this comparison of norms, which changes the constant but not the exponent. The
-critical points of `p` are degenerate in general, and the exponent `1 / 2` of a nondegenerate or
-Morse–Bott critical point fails: for a single nonzero weight, `ν = 0` and `W = 0`, the polynomial
-is `p(z) = ‖w‖² |z|⁴`, whose gradient has norm `4 ‖w‖² |z|³`, of the order of `p ^ (3 / 4)`.
+({forward}`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`, and in the second form
+{forward}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`). Here $`\|Dp(x)\|` is the operator norm
+of the differential for Mathlib's sup norm on $`W \times (\iota \to \mathbb{C})`, which is at least
+the Euclidean norm of the gradient and at most $`\sqrt{1 + \operatorname{card} \iota}` times it.
+Gradient trajectories are taken for the Euclidean norm, so applying the finite-length theorem
+{name}`TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` to them needs this comparison of norms,
+which changes the constant but not the exponent. The critical points of $`p` are degenerate in
+general, and the exponent $`1 / 2` of a nondegenerate or Morse–Bott critical point fails: for a
+single nonzero weight, $`\nu = 0` and $`W = 0`, the polynomial is $`p(z) = \|w\|^2 |z|^4`, whose
+gradient has norm $`4 \|w\|^2 |z|^3`, of the order of $`p^{3 / 4}`.
 
 ## The argument
 
-Write `sᵢ = ‖zᵢ‖²`, `u = ν + η + ∑ sᵢ wᵢ`, and `G = ‖P_W u‖² + ∑ sᵢ ⟪u, wᵢ⟫²`, where `P_W` is the
-orthogonal projection onto `W`. Testing `Dp` on the vector `(P_W u, (⟪u, wᵢ⟫ zᵢ)ᵢ)` shows
-`4 G ≤ ‖Dp‖²`, so it suffices to bound `|p - p x₀| ^ 3` by a multiple of `G²`, with `p` and `G`
-read as functions of `(η, s)` on the region `s ≥ 0`.
+Write $`s_i = \|z_i\|^2`, $`u = \nu + \eta + \sum_i s_i w_i`, and
+$`G = \|P_W u\|^2 + \sum_i s_i \langle u, w_i \rangle^2`, where $`P_W` is the orthogonal projection
+onto $`W`. Testing $`Dp` on the vector $`(P_W u, (\langle u, w_i \rangle z_i)_i)` shows
+$`4 G \le \|Dp\|^2`, so it suffices to bound $`|p - p x_0|^3` by a multiple of $`G^2`, with $`p` and
+$`G` read as functions of $`(\eta, s)` on the region $`s \ge 0`.
 
-At a critical point `x₀ = (η₀, s⁰)`, with residual `u₀`, the indices split three ways: `sᵢ⁰ > 0`,
-which forces `⟪u₀, wᵢ⟫ = 0`; `sᵢ⁰ = 0` with `⟪u₀, wᵢ⟫ ≠ 0`, where `sᵢ = O(G)`; and `sᵢ⁰ = 0` with
-`⟪u₀, wᵢ⟫ = 0`. Let `K` be the span of `W` and of the weights of the first kind. The component of
-`u - u₀` in `K` has square `O(G)`, because `‖P_W y‖² + ∑ ⟪y, wᵢ⟫²` over the first kind is a
-positive definite form on `K`. The component orthogonal to `K` is, up to `O(G)`, the combination
-`∑ sᵢ bᵢ` of the projections `bᵢ` of the weights of the third kind, and its cube is `O(G)` by the
-**cone inequality**: for finitely many vectors `bᵢ` there is `c > 0` with
+At a critical point $`x_0 = (\eta_0, s^0)`, with residual $`u_0`, the indices split three ways:
+$`s_i^0 > 0`, which forces $`\langle u_0, w_i \rangle = 0`; $`s_i^0 = 0` with
+$`\langle u_0, w_i \rangle \ne 0`, where $`s_i = O(G)`; and $`s_i^0 = 0` with
+$`\langle u_0, w_i \rangle = 0`. Let $`K` be the span of $`W` and of the weights of the first kind.
+The component of $`u - u_0` in $`K` has square $`O(G)`, because
+$`\|P_W y\|^2 + \sum_i \langle y, w_i \rangle^2` over the first kind is a positive definite form on
+$`K`. The component orthogonal to $`K` is, up to $`O(G)`, the combination $`\sum_i s_i b_i` of the
+projections $`b_i` of the weights of the third kind, and its cube is $`O(G)` by the *cone
+inequality*: for finitely many vectors $`b_i` there is $`c > 0` with
 
-`c ‖∑ sᵢ bᵢ‖³ ≤ ∑ sᵢ ⟪∑ sⱼ bⱼ, bᵢ⟫²` for all `s ≥ 0`
+$`c \|\sum_i s_i b_i\|^3 \le \sum_i s_i \langle \sum_j s_j b_j, b_i \rangle^2` for all $`s \ge 0`
 
-(`TauCeti.exists_pos_mul_norm_sum_smul_pow_three_le`). Finally `p - p x₀` is `2 ⟪u₀, u - u₀⟫ +
-‖u - u₀‖²`, and `⟪u₀, u - u₀⟫` only involves the indices of the second kind.
+({forward}`TauCeti.exists_pos_mul_norm_sum_smul_pow_three_le`). Finally $`p - p x_0` is
+$`2 \langle u_0, u - u_0 \rangle + \|u - u_0\|^2`, and $`\langle u_0, u - u_0 \rangle` only involves
+the indices of the second kind.
 
-The cone inequality is the case `W = 0`, `ν = 0` of the gradient inequality at the origin. Both of
-its sides are homogeneous of degree three in `s`, so it suffices to prove it on the standard
-simplex, which is compact. Near a point of the simplex where `∑ sᵢ bᵢ ≠ 0` the right side is
-bounded below. Near a point where `∑ sᵢ bᵢ = 0` some coordinate is positive, so the indices of the
-third kind form a proper subset, and the local estimate above applies, granted the cone inequality
-for fewer vectors. This is an induction on the number of vectors.
+The cone inequality is the case $`W = 0`, $`\nu = 0` of the gradient inequality at the origin. Both
+of its sides are homogeneous of degree three in $`s`, so it suffices to prove it on the standard
+simplex, which is compact. Near a point of the simplex where $`\sum_i s_i b_i \ne 0` the right side
+is bounded below. Near a point where $`\sum_i s_i b_i = 0` some coordinate is positive, so the
+indices of the third kind form a proper subset, and the local estimate above applies, granted the
+cone inequality for fewer vectors. This is an induction on the number of vectors.
 
 ## Main results
 
-* `TauCeti.exists_pos_mul_norm_sum_smul_pow_three_le`: the cone inequality.
-* `TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`: Łojasiewicz's gradient
-  inequality with exponent `3 / 4` for `p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²`.
-* `TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`: the same inequality in the form
-  `c |p x - p x₀| ^ (3 / 4) ≤ ‖Dp(x)‖`, with `‖Dp(x)‖` the operator norm for the sup norm.
+* {forward}`TauCeti.exists_pos_mul_norm_sum_smul_pow_three_le`: the cone inequality.
+* {forward}`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`: Łojasiewicz's gradient
+  inequality with exponent $`3 / 4` for $`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2`.
+* {forward}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`: the same inequality in the form
+  $`c |p(x) - p(x_0)|^{3 / 4} \le \|Dp(x)\|`, with $`\|Dp(x)\|` the operator norm for the sup norm.
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
-* F. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984 (the norm square of a moment map).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (Łojasiewicz's inequality for the norm-square flow).
 -/
 
@@ -122,23 +132,25 @@ private theorem mul_sq_le_of_eq_add {t u p q g S P Q : ℝ} (ht0 : 0 ≤ t) (ht1
 
 /-! ### The cone inequality -/
 
-/-- The cone inequality `c ‖∑ sᵢ aᵢ‖³ ≤ ∑ sᵢ ⟪∑ sⱼ aⱼ, aᵢ⟫²` for the vectors `a i`, `i ∈ T`, and
-all coefficients `s` in the set `U`, for some `c > 0`. -/
+/-- The cone inequality
+$`c \|\sum_i s_i a_i\|^3 \le \sum_i s_i \langle \sum_j s_j a_j, a_i \rangle^2` for the vectors
+$`a_i`, $`i \in T`, and all coefficients $`s` in the set {lean}`U`, for some $`c > 0`. -/
 private def ConeIneqOn (T : Finset ι) (a : ι → E) (U : Set (ι → ℝ)) : Prop :=
   ∃ c > 0, ∀ s ∈ U,
     c * ‖∑ i ∈ T, s i • a i‖ ^ 3 ≤ ∑ i ∈ T, s i * ⟪∑ j ∈ T, s j • a j, a i⟫ ^ 2
 
-/-- The cone inequality for the vectors `a i`, `i ∈ T`, and all `s ≥ 0` on `T`. -/
+/-- The cone inequality for the vectors $`a_i`, $`i \in T`, and all $`s \ge 0` on {lean}`T`. -/
 private def ConeIneq (T : Finset ι) (a : ι → E) : Prop :=
   ConeIneqOn T a {s | ∀ i ∈ T, 0 ≤ s i}
 
 /-! ### The residual and the slope -/
 
-/-- The residual `ν + η + ∑ sᵢ aᵢ` at `x = (η, s)`. -/
+/-- The residual $`\nu + \eta + \sum_i s_i a_i` at $`x = (\eta, s)`. -/
 private def resid (ν : E) (a : ι → E) (T : Finset ι) (x : E × (ι → ℝ)) : E :=
   ν + x.1 + ∑ i ∈ T, x.2 i • a i
 
-/-- The slope `‖P_W u‖² + ∑ sᵢ ⟪u, aᵢ⟫²` at `x = (η, s)`, where `u` is the residual. -/
+/-- The slope $`\|P_W u\|^2 + \sum_i s_i \langle u, a_i \rangle^2` at $`x = (\eta, s)`, where $`u`
+is the residual. -/
 private def slope (W : Submodule ℝ E) [W.HasOrthogonalProjection] (ν : E) (a : ι → E)
     (T : Finset ι) (x : E × (ι → ℝ)) : ℝ :=
   ‖W.starProjection (resid ν a T x)‖ ^ 2 + ∑ i ∈ T, x.2 i * ⟪resid ν a T x, a i⟫ ^ 2
@@ -151,7 +163,7 @@ private theorem slope_apply (W : Submodule ℝ E) [W.HasOrthogonalProjection] (�
     slope W ν a T x =
       ‖W.starProjection (resid ν a T x)‖ ^ 2 + ∑ i ∈ T, x.2 i * ⟪resid ν a T x, a i⟫ ^ 2 := rfl
 
-/-- The feasible pairs `(η, s)`: `η ∈ W` and `s ≥ 0` on `T`. -/
+/-- The feasible pairs $`(\eta, s)`: $`\eta \in W` and $`s \ge 0` on {lean}`T`. -/
 private def feasible (W : Submodule ℝ E) (T : Finset ι) : Set (E × (ι → ℝ)) :=
   {x | x.1 ∈ W ∧ ∀ i ∈ T, 0 ≤ x.2 i}
 
@@ -196,28 +208,31 @@ section Local
 variable [FiniteDimensional ℝ E] (W : Submodule ℝ E) (ν : E) (a : ι → E)
   (T : Finset ι) (x₀ : E × (ι → ℝ))
 
-/-- The span of `W` and of the vectors `a i` with `x₀.2 i > 0`. -/
+/-- The span of {lean}`W` and of the vectors $`a_i` with positive $`i`-th coefficient in the second
+component of $`x_0`. -/
 private def critSpan : Submodule ℝ E :=
   W ⊔ Submodule.span ℝ (a '' ↑(T.filter fun i ↦ 0 < x₀.2 i))
 
-/-- The indices `i ∈ T` where the critical coefficient `x₀.2 i` and the critical pairing
-`⟪u₀, a i⟫` both vanish. -/
+/-- The indices $`i \in T` where the critical coefficient $`(x_0)_2(i)` and the critical pairing
+$`\langle u_0, a_i \rangle` both vanish. -/
 private def zeroIdx : Finset ι :=
   T.filter fun i ↦ x₀.2 i = 0 ∧ ⟪resid ν a T x₀, a i⟫ = 0
 
-/-- The other indices of `T`. -/
+/-- The other indices of {lean}`T`. -/
 private def restIdx : Finset ι :=
   T.filter fun i ↦ ¬(x₀.2 i = 0 ∧ ⟪resid ν a T x₀, a i⟫ = 0)
 
-/-- The weight `a i` projected orthogonally to `critSpan`. -/
+/-- The weight {lean}`a i` projected orthogonally to {name}`critSpan`. -/
 private def projWeight (i : ι) : E :=
   (critSpan W a T x₀)ᗮ.starProjection (a i)
 
-/-- The combination `∑ x.2 i • projWeight i` of the projected weights over `zeroIdx`. -/
+/-- The combination $`\sum_i x_2(i) \, \operatorname{projWeight}(i)` of the projected weights over
+{name}`zeroIdx`. -/
 private def zeroPart (x : E × (ι → ℝ)) : E :=
   ∑ i ∈ zeroIdx ν a T x₀, x.2 i • projWeight W a T x₀ i
 
-/-- The combination `∑ x.2 i • projWeight i` of the projected weights over `restIdx`. -/
+/-- The combination $`\sum_i x_2(i) \, \operatorname{projWeight}(i)` of the projected weights over
+{name}`restIdx`. -/
 private def restPart (x : E × (ι → ℝ)) : E :=
   ∑ i ∈ restIdx ν a T x₀, x.2 i • projWeight W a T x₀ i
 
@@ -254,8 +269,8 @@ private theorem slope_eq_zero (hW : W.starProjection (resid ν a T x₀) = 0)
   rw [slope_apply, hW, norm_zero, zero_pow two_ne_zero, zero_add]
   exact sum_eq_zero fun i hi ↦ by rw [sq, ← mul_assoc, hT i hi, zero_mul]
 
-/-- At a feasible point, the slope vanishes exactly when the projection of the residual to `W` and
-every product `x₀.2 i * ⟪u₀, a i⟫` vanish. -/
+/-- At a feasible point, the slope vanishes exactly when the projection of the residual to {lean}`W`
+and every product $`(x_0)_2(i) \, \langle u_0, a_i \rangle` vanish. -/
 private theorem slope_eq_zero_iff (hx₀ : ∀ i ∈ T, 0 ≤ x₀.2 i) :
     slope W ν a T x₀ = 0 ↔
       W.starProjection (resid ν a T x₀) = 0 ∧ ∀ i ∈ T, x₀.2 i * ⟪resid ν a T x₀, a i⟫ = 0 := by
@@ -275,8 +290,8 @@ private theorem tendsto_snd_apply (i : ι) :
     Tendsto (fun x : E × (ι → ℝ) ↦ x.2 i) (𝓝[feasible W T] x₀) (𝓝 (x₀.2 i)) :=
   (((continuous_apply i).comp continuous_snd).tendsto x₀).mono_left nhdsWithin_le_nhds
 
-/-- If `f` tends to `c > 0` and `f * g ≤ slope` with `g ≥ 0` at feasible points, then
-`g = O(slope)`. -/
+/-- If {lean}`f` tends to $`c > 0` and $`f \cdot g \le \operatorname{slope}` with $`g \ge 0` at
+feasible points, then $`g = O(\operatorname{slope})`. -/
 private theorem isBigO_slope_of_mul_le {f g : E × (ι → ℝ) → ℝ} {c : ℝ} (hc : 0 < c)
     (hf : Tendsto f (𝓝[feasible W T] x₀) (𝓝 c))
     (h : ∀ x ∈ feasible W T, 0 ≤ g x ∧ f x * g x ≤ slope W ν a T x) :
@@ -288,7 +303,8 @@ private theorem isBigO_slope_of_mul_le {f g : E × (ι → ℝ) → ℝ} {c : �
     le_div_iff₀ hc]
   nlinarith [mul_le_mul_of_nonneg_right hx.le hg]
 
-/-- A coefficient whose weight is not orthogonal to the critical residual is `O(slope)`. -/
+/-- A coefficient whose weight is not orthogonal to the critical residual is
+$`O(\operatorname{slope})`. -/
 private theorem isBigO_snd_slope {i : ι} (hi : i ∈ T) (hc : ⟪resid ν a T x₀, a i⟫ ≠ 0) :
     (fun x ↦ x.2 i) =O[𝓝[feasible W T] x₀] slope W ν a T := by
   refine isBigO_slope_of_mul_le (by positivity : 0 < ⟪resid ν a T x₀, a i⟫ ^ 2)
@@ -297,7 +313,8 @@ private theorem isBigO_snd_slope {i : ι} (hi : i ∈ T) (hc : ⟪resid ν a T x
   rw [mul_comm]
   exact mul_inner_sq_le_slope W ν a hx.2 hi
 
-/-- The component of the displacement of the residual along `critSpan` is `O(slope)`. -/
+/-- The component of the displacement of the residual along {name}`critSpan` is
+$`O(\operatorname{slope})`. -/
 private theorem isBigO_sq_norm_starProjection_critSpan
     (hW : W.starProjection (resid ν a T x₀) = 0)
     (hT : ∀ i ∈ T, x₀.2 i * ⟪resid ν a T x₀, a i⟫ = 0) :
@@ -322,8 +339,9 @@ private theorem isBigO_sq_norm_starProjection_critSpan
     abs_of_nonneg (add_nonneg (sq_nonneg _) (sum_nonneg fun _ _ ↦ sq_nonneg _))]
   exact hC _
 
-/-- Off `critSpan`, the displacement of the residual is the combination of the projected weights
-with the coefficients `x.2 i`, split along `zeroIdx` and `restIdx`. -/
+/-- Off {name}`critSpan`, the displacement of the residual is the combination of the projected
+weights with the coefficients {lean}`fun i ↦ x.2 i`, split along {name}`zeroIdx` and
+{name}`restIdx`. -/
 private theorem orthogonal_starProjection_resid_sub (hx₀ : x₀ ∈ feasible W T) {x : E × (ι → ℝ)}
     (hx : x ∈ feasible W T) :
     (critSpan W a T x₀)ᗮ.starProjection (resid ν a T x - resid ν a T x₀) =
@@ -338,7 +356,8 @@ private theorem orthogonal_starProjection_resid_sub (hx₀ : x₀ ∈ feasible W
   · rw [Submodule.starProjection_orthogonal_apply_eq_zero (mem_critSpan hi h)]; simp
   · simp [← h]
 
-/-- The part of the displacement off `critSpan` along `restIdx` is `O(slope)`. -/
+/-- The part of the displacement off {name}`critSpan` along {name}`restIdx` is
+$`O(\operatorname{slope})`. -/
 private theorem isBigO_restPart_slope (hx₀ : x₀ ∈ feasible W T) :
     restPart W ν a T x₀ =O[𝓝[feasible W T] x₀] slope W ν a T := by
   unfold restPart
@@ -355,8 +374,8 @@ private theorem isBigO_restPart_slope (hx₀ : x₀ ∈ feasible W T) :
       ((isBigO_snd_slope hi.1 hc).const_mul_left ‖projWeight W a T x₀ i‖)
     rw [norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_norm, mul_comm]
 
-/-- On `zeroIdx`, the pairing of the residual with a weight splits into the pairings of the three
-parts of the displacement. -/
+/-- On {name}`zeroIdx`, the pairing of the residual with a weight splits into the pairings of the
+three parts of the displacement. -/
 private theorem inner_resid_eq (hx₀ : x₀ ∈ feasible W T) {x : E × (ι → ℝ)}
     (hx : x ∈ feasible W T) {i : ι} (hi : ⟪resid ν a T x₀, a i⟫ = 0) :
     ⟪resid ν a T x, a i⟫ =
@@ -373,8 +392,8 @@ private theorem inner_resid_eq (hx₀ : x₀ ∈ feasible W T) {x : E × (ι →
     ← inner_add_left, Submodule.starProjection_add_starProjection_orthogonal,
     ← zero_add ⟪δ, a i⟫, ← hi, ← inner_add_left, add_sub_cancel]
 
-/-- The part of the displacement off `critSpan` along `zeroIdx` has cube `O(slope)`, by the cone
-inequality for the projected weights. -/
+/-- The part of the displacement off {name}`critSpan` along {name}`zeroIdx` has cube
+$`O(\operatorname{slope})`, by the cone inequality for the projected weights. -/
 private theorem isBigO_norm_zeroPart_pow_three (hx₀ : x₀ ∈ feasible W T)
     (hW : W.starProjection (resid ν a T x₀) = 0)
     (hT : ∀ i ∈ T, x₀.2 i * ⟪resid ν a T x₀, a i⟫ = 0)
@@ -409,7 +428,7 @@ private theorem isBigO_norm_zeroPart_pow_three (hx₀ : x₀ ∈ feasible W T)
     mul_nonneg (hxZ i hi) (sq_nonneg _)), le_inv_mul_iff₀ hc, zeroPart]
   exact hcone x.2 hxZ
 
-/-- The displacement of the residual has cube `O(slope)`. -/
+/-- The displacement of the residual has cube $`O(\operatorname{slope})`. -/
 private theorem isBigO_norm_resid_sub_pow_three (hx₀ : x₀ ∈ feasible W T)
     (hW : W.starProjection (resid ν a T x₀) = 0)
     (hT : ∀ i ∈ T, x₀.2 i * ⟪resid ν a T x₀, a i⟫ = 0)
@@ -454,10 +473,11 @@ private theorem isBigO_norm_resid_sub_pow_three (hx₀ : x₀ ∈ feasible W T)
         gcongr; exact (add_pow_le hq hr' 3).trans_eq (by norm_num)
     _ = 4 * p ^ 3 + 16 * q ^ 3 + 16 * r ^ 3 := by ring
 
-/-- **The local estimate at a critical point.** At a critical point `x₀` of the slope, where the
-projection of the residual to `W` and every product `x₀.2 i * ⟪u₀, a i⟫` vanish, the cube of the
-change of `‖u‖²` is `O(slope²)`, provided the cone inequality holds for the projected weights on
-`zeroIdx`, the indices where `x₀.2 i` and `⟪u₀, a i⟫` both vanish. -/
+/-- *The local estimate at a critical point.* At a critical point {lean}`x₀` of the slope, where the
+projection of the residual to {lean}`W` and every product $`(x_0)_2(i) \, \langle u_0, a_i \rangle`
+vanish, the cube of the change of $`\|u\|^2` is $`O(\operatorname{slope}^2)`, provided the cone
+inequality holds for the projected weights on {name}`zeroIdx`, the indices where $`i`-th coefficient
+of the second component of $`x_0` and $`\langle u_0, a_i \rangle` both vanish. -/
 private theorem isBigO_abs_sub_pow_three_of_crit (hx₀ : x₀ ∈ feasible W T)
     (hW : W.starProjection (resid ν a T x₀) = 0)
     (hT : ∀ i ∈ T, x₀.2 i * ⟪resid ν a T x₀, a i⟫ = 0)
@@ -501,9 +521,10 @@ private theorem isBigO_abs_sub_pow_three_of_crit (hx₀ : x₀ ∈ feasible W T)
         (add_pow_le (abs_nonneg _) (sq_nonneg B) 3).trans_eq (by norm_num)
     _ = 4 * (|2 * ∑ i ∈ T, x.2 i * ⟪resid ν a T x₀, a i⟫| ^ 3 + (B ^ 3) ^ 2) := by ring
 
-/-- **The local estimate.** At every feasible point `x₀`, the cube of the change of `‖u‖²` is
-`O(slope²)`, provided the cone inequality holds for the projected weights on `zeroIdx`, the
-indices where `x₀.2 i` and `⟪u₀, a i⟫` both vanish. -/
+/-- *The local estimate.* At every feasible point {lean}`x₀`, the cube of the change of $`\|u\|^2`
+is $`O(\operatorname{slope}^2)`, provided the cone inequality holds for the projected weights on
+{name}`zeroIdx`, the indices where $`i`-th coefficient of the second component of $`x_0` and
+$`\langle u_0, a_i \rangle` both vanish. -/
 private theorem isBigO_abs_sub_pow_three (hx₀ : x₀ ∈ feasible W T)
     (hcone : ConeIneq (zeroIdx ν a T x₀) (projWeight W a T x₀)) :
     (fun x ↦ |‖resid ν a T x‖ ^ 2 - ‖resid ν a T x₀‖ ^ 2| ^ 3)
@@ -536,7 +557,8 @@ end Local
 section Cone
 
 open scoped Classical in
-/-- The standard simplex on the coordinates in `T`, as functions on `ι` vanishing off `T`. -/
+/-- The standard simplex on the coordinates in {lean}`T`, as functions on {lean}`ι` vanishing off
+{lean}`T`. -/
 private def simplexOn (T : Finset ι) : Set (ι → ℝ) :=
   Set.range fun t : Convexity.StdSimplex ℝ T ↦ fun i ↦ if h : i ∈ T then t.weights ⟨i, h⟩ else 0
 
@@ -569,8 +591,8 @@ private theorem isCompact_simplexOn (T : Finset ι) : IsCompact (simplexOn T) :=
 
 variable [FiniteDimensional ℝ E]
 
-/-- Near a point of the simplex where `∑ sᵢ aᵢ` vanishes, the cone inequality holds, granted it
-for proper subsets: the local estimate applies, with `W = ⊥` and `ν = 0`. -/
+/-- Near a point of the simplex where $`\sum_i s_i a_i` vanishes, the cone inequality holds, granted
+it for proper subsets: the local estimate applies, with $`W = \bot` and $`\nu = 0`. -/
 private theorem exists_coneIneq_nhdsWithin_of_sum_smul_eq_zero {T : Finset ι}
     (ih : ∀ T' ⊂ T, ∀ b : ι → E, ConeIneq T' b) (a : ι → E) {s₀ : ι → ℝ}
     (hs₀ : s₀ ∈ simplexOn T) (hg : ∑ i ∈ T, s₀ i • a i = 0) :
@@ -609,8 +631,8 @@ private theorem exists_coneIneq_nhdsWithin_of_sum_smul_eq_zero {T : Finset ι}
       rw [mul_pow]; gcongr; nlinarith
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a point of the simplex where `∑ sᵢ aᵢ` does not vanish, the cone inequality holds, since
-its right side is bounded below there. -/
+/-- Near a point of the simplex where $`\sum_i s_i a_i` does not vanish, the cone inequality holds,
+since its right side is bounded below there. -/
 private theorem exists_coneIneq_nhdsWithin_of_sum_smul_ne_zero {T : Finset ι} (a : ι → E)
     {s₀ : ι → ℝ} (hs₀ : s₀ ∈ simplexOn T) (hg : ∑ i ∈ T, s₀ i • a i ≠ 0) :
     ∃ t ∈ 𝓝[simplexOn T] s₀, ConeIneqOn T a t := by
@@ -684,9 +706,10 @@ end Cone
 
 /-! ### The derivative of the norm square -/
 
-/-- The differential of `p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²` at `x`, with residual
-`u = ν + η + ∑ ‖zᵢ‖² wᵢ`, takes the value `2 (‖P_W u‖² + 2 ∑ ‖zᵢ‖² ⟪u, wᵢ⟫²)` on the vector
-`(P_W u, (⟪u, wᵢ⟫ zᵢ)ᵢ)`. -/
+/-- The differential of $`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2` at {lean}`x`, with
+residual $`u = \nu + \eta + \sum_i \|z_i\|^2 w_i`, takes the value
+$`2 (\|P_W u\|^2 + 2 \sum_i \|z_i\|^2 \langle u, w_i \rangle^2)` on the vector
+$`(P_W u, (\langle u, w_i \rangle z_i)_i)`. -/
 private theorem fderiv_normSq_apply [Fintype ι] (W : Submodule ℝ E) [W.HasOrthogonalProjection]
     (ν : E) (w : ι → E) (x : W × (ι → ℂ)) :
     fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x
@@ -703,8 +726,9 @@ private theorem fderiv_normSq_apply [Fintype ι] (W : Submodule ℝ E) [W.HasOrt
   simp_rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
   exact congrArg (2 * ·) (congrArg (_ + ·) (sum_congr rfl fun i _ ↦ by ring))
 
-/-- The differential of `p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²` dominates the slope at
-`(η, (‖zᵢ‖²)ᵢ)`: `4 · slope ≤ ‖Dp‖²`. It is tested on the vector `(P_W u, (⟪u, wᵢ⟫ zᵢ)ᵢ)`. -/
+/-- The differential of $`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2` dominates the slope
+at $`(\eta, (\|z_i\|^2)_i)`: $`4 \cdot \operatorname{slope} \le \|Dp\|^2`. It is tested on the
+vector $`(P_W u, (\langle u, w_i \rangle z_i)_i)`. -/
 private theorem four_mul_slope_le_norm_fderiv_sq [Fintype ι] (W : Submodule ℝ E)
     [W.HasOrthogonalProjection] (ν : E) (w : ι → E) (x : W × (ι → ℂ)) :
     4 * slope W ν w univ ((x.1 : E), fun i ↦ ‖x.2 i‖ ^ 2) ≤
@@ -741,12 +765,13 @@ private theorem four_mul_slope_le_norm_fderiv_sq [Fintype ι] (W : Submodule ℝ
 
 /-! ### Main results -/
 
-/-- **The cone inequality.** For finitely many vectors `a i` of a real inner product space there
-is `c > 0` such that `c ‖∑ sᵢ aᵢ‖³ ≤ ∑ sᵢ ⟪∑ sⱼ aⱼ, aᵢ⟫²` for all nonnegative coefficients `s`.
-The right side is one sixteenth of the squared Euclidean norm of the gradient of
-`z ↦ ‖∑ ‖zᵢ‖² aᵢ‖²` at a point with `‖zᵢ‖² = sᵢ`, and `‖∑ sᵢ aᵢ‖²` is its value, so this is
-Łojasiewicz's gradient inequality with exponent `3 / 4` at the origin. The exponent `3 / 4` cannot
-be lowered: for a single vector, both sides are multiples of `s³`. -/
+/-- *The cone inequality.* For finitely many vectors $`a_i` of a real inner product space there is
+$`c > 0` such that $`c \|\sum_i s_i a_i\|^3 \le \sum_i s_i \langle \sum_j s_j a_j, a_i \rangle^2`
+for all nonnegative coefficients $`s`. The right side is one sixteenth of the squared Euclidean norm
+of the gradient of $`z \mapsto \|\sum_i \|z_i\|^2 a_i\|^2` at a point with $`\|z_i\|^2 = s_i`, and
+$`\|\sum_i s_i a_i\|^2` is its value, so this is Łojasiewicz's gradient inequality with exponent
+$`3 / 4` at the origin. The exponent $`3 / 4` cannot be lowered: for a single vector, both sides are
+multiples of $`s^3`. -/
 theorem exists_pos_mul_norm_sum_smul_pow_three_le [Fintype ι] (a : ι → E) :
     ∃ c > 0, ∀ s : ι → ℝ, (∀ i, 0 ≤ s i) →
       c * ‖∑ i, s i • a i‖ ^ 3 ≤ ∑ i, s i * ⟪∑ j, s j • a j, a i⟫ ^ 2 := by
@@ -760,18 +785,19 @@ theorem exists_pos_mul_norm_sum_smul_pow_three_le [Fintype ι] (a : ι → E) :
   have hb : ((∑ i, s i • b i : F) : E) = ∑ i, s i • a i := by simp [b]
   simpa only [← Submodule.norm_coe, Submodule.coe_inner, hb] using h s fun i _ ↦ hs i
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a weight moment map.** Let `W` be
-a subspace of a finite-dimensional real inner product space `E`, let `ν ∈ E`, and let `w i ∈ E`
-be finitely many weights. The polynomial
+/-- *Łojasiewicz's gradient inequality for the norm square of a weight moment map.* Let {lean}`W` be
+a subspace of a finite-dimensional real inner product space {lean}`E`, let $`\nu \in E`, and let
+$`w i \in E` be finitely many weights. The polynomial
 
-`p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²`
+$`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2`
 
-on `W × ℂ^ι` satisfies, near every point `x₀`, the gradient inequality with exponent `3 / 4`:
-`λ |p x - p x₀| ^ 3 ≤ ‖Dp(x)‖ ^ 4` for some `λ > 0`, where `‖Dp(x)‖` is the operator norm for the
-sup norm on `W × (ι → ℂ)`. Its fourth root
-`c |p x - p x₀| ^ (3 / 4) ≤ ‖Dp(x)‖` is `TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`. At
-degenerate critical points the exponent `1 / 2` of a Morse–Bott point fails, as for
-`p(z) = |z|⁴` (one weight, `ν = 0`, `W = 0`). -/
+on $`W \times \mathbb{C}^{\iota}` satisfies, near every point {lean}`x₀`, the gradient inequality
+with exponent $`3 / 4`: $`\lambda |p(x) - p(x_0)|^3 \le \|Dp(x)\|^4` for some $`\lambda > 0`, where
+$`\|Dp(x)\|` is the operator norm for the sup norm on $`W \times (\iota \to \mathbb{C})`. Its fourth
+root $`c |p(x) - p(x_0)|^{3 / 4} \le \|Dp(x)\|` is
+{forward}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`. At degenerate critical points the
+exponent $`1 / 2` of a Morse–Bott point fails, as for $`p(z) = |z|^4` (one weight, $`\nu = 0`,
+$`W = 0`). -/
 theorem exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four [FiniteDimensional ℝ E] [Fintype ι]
     {W : Submodule ℝ E} (ν : E) (w : ι → E) (x₀ : W × (ι → ℂ)) :
     ∃ lam > 0, ∀ᶠ x in 𝓝 x₀,
@@ -802,12 +828,13 @@ theorem exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four [FiniteDimensional 
         pow_le_pow_left₀ (by positivity) (four_mul_slope_le_norm_fderiv_sq W ν w x) 2
     _ = _ := by ring
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a weight moment map**, in the form
-`c |p x - p x₀| ^ (3 / 4) ≤ ‖Dp(x)‖`: the fourth root of
-`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`, for the polynomial
-`p(η, z) = ‖ν + η + ∑ ‖zᵢ‖² wᵢ‖²` on `W × ℂ^ι`. Here `‖Dp(x)‖` is the operator norm for the sup
-norm on `W × (ι → ℂ)`. It is at most `√(1 + card ι)` times the Euclidean norm of the gradient, so
-the Euclidean form needed to apply `TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` to gradient
+/-- *Łojasiewicz's gradient inequality for the norm square of a weight moment map*, in the form
+$`c |p(x) - p(x_0)|^{3 / 4} \le \|Dp(x)\|`: the fourth root of
+{name}`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`, for the polynomial
+$`p(\eta, z) = \|\nu + \eta + \sum_i \|z_i\|^2 w_i\|^2` on $`W \times \mathbb{C}^{\iota}`. Here
+$`\|Dp(x)\|` is the operator norm for the sup norm on $`W \times (\iota \to \mathbb{C})`. It is at
+most $`\sqrt{1 + \operatorname{card} \iota}` times the Euclidean norm of the gradient, so the
+Euclidean form needed to apply {name}`TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` to gradient
 trajectories holds with a smaller constant and the same exponent. -/
 theorem exists_mul_abs_sub_rpow_le_norm_fderiv [FiniteDimensional ℝ E] [Fintype ι]
     {W : Submodule ℝ E} (ν : E) (w : ι → E) (x₀ : W × (ι → ℂ)) :

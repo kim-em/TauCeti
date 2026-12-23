@@ -10,57 +10,64 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Prod
 public import TauCeti.LinearAlgebra.DirectSum.Finsupp
 import TauCeti.Analysis.Calculus.Morse.Boundary.Square
 import TauCeti.Analysis.Calculus.Morse.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse complex of a separated sum
 
-Let `f` on `E` and `g` on `F` be `C²` functions with globally Lipschitz gradients, nondegenerate
-critical points, compact sublevels and the Morse–Smale property, on finite-dimensional real inner
-product spaces. Their separated sum `TauCeti.separatedSum f g (x, y) = f x + g y` on the `L²`
-product `WithLp 2 (E × F)` has all of these properties too
-(`TauCeti.Analysis.Calculus.Morse.MorseSmale.Prod`), so it has a mod-two Morse boundary. This file
-computes it: the mod-two Morse complex of the separated sum is the tensor product of the
-mod-two Morse complexes of `f` and of `g`.
+Let $`f` on $`E` and $`g` on $`F` be $`C^2` functions with globally Lipschitz gradients,
+nondegenerate critical points, compact sublevels and the Morse–Smale property, on finite-dimensional
+real inner product spaces. Their separated sum {name}`TauCeti.separatedSum` with
+$`\operatorname{separatedSum}(f, g)(x, y) = f(x) + g(y)` on the $`L^2` product
+{forward_lean}`WithLp 2 (E × F)` has all of these properties too
+({module}`TauCeti.Analysis.Calculus.Morse.MorseSmale.Prod`), so it has a mod-two Morse boundary.
+This file computes it: the mod-two Morse complex of the separated sum is the tensor product of the
+mod-two Morse complexes of $`f` and of $`g`.
 
-The critical points of the separated sum are the pairs `(p, q)` of critical points, of index
-`ind p + ind q`. Its negative-gradient flow is the product of the two flows, so a trajectory from
-`(p, q)` to `(p', q')` is a pair of trajectories, from `p` to `p'` and from `q` to `q'`. Under the
-Morse–Smale condition the index drops strictly along a nonconstant trajectory, so if the index of
-the pair drops by one, one of the two components is constant: either `p = p'` and the trajectory
-is a trajectory of `g` from `q` to `q'` with `ind q = ind q' + 1`, or `q = q'` and it is a
-trajectory of `f`. On the middle level these are read off by projecting to the moving factor.
-Hence the boundary coefficients of the separated sum are
+The critical points of the separated sum are the pairs $`(p, q)` of critical points, of index
+$`\operatorname{ind}(p) + \operatorname{ind}(q)`. Its negative-gradient flow is the product of the
+two flows, so a trajectory from $`(p, q)` to $`(p', q')` is a pair of trajectories, from $`p` to
+$`p'` and from $`q` to $`q'`. Under the Morse–Smale condition the index drops strictly along a
+nonconstant trajectory, so if the index of the pair drops by one, one of the two components is
+constant: either $`p = p'` and the trajectory is a trajectory of $`g` from $`q` to $`q'` with
+$`\operatorname{ind}(q) = \operatorname{ind}(q') + 1`, or $`q = q'` and it is a trajectory of $`f`.
+On the middle level these are read off by projecting to the moving factor. Hence the boundary
+coefficients of the separated sum are
 
-`⟨∂ (p, q), (p', q')⟩ = [p = p'] ⟨∂ q, q'⟩ + [q = q'] ⟨∂ p, p'⟩`,
+$`\langle\partial (p, q), (p', q')\rangle = [p = p'] \langle\partial q, q'\rangle + [q = q'] \langle\partial p, p'\rangle`,
 
-and on chains `∂ (p ⊗ q) = ∂ p ⊗ q + p ⊗ ∂ q`. Over `ZMod 2` there is no Koszul sign.
+and on chains $`\partial (p \otimes q) = \partial p \otimes q + p \otimes \partial q`. Over
+{lean}`ZMod 2` there is no Koszul sign.
 
-The statements take the hypotheses that define the boundary of the separated sum as arguments;
-they are supplied by `ContDiff.separatedSum`, `TauCeti.lipschitzWith_gradient_separatedSum`,
-`HasNondegenerateCriticalPointsOn.separatedSum`, `TauCeti.isCompact_sublevel_separatedSum` and
-`TauCeti.IsMorseSmale.separatedSum`.
+The statements take the hypotheses that define the boundary of the separated sum as arguments; they
+are supplied by {name}`ContDiff.separatedSum`, {name}`TauCeti.lipschitzWith_gradient_separatedSum`,
+{name (full := TauCeti.HasNondegenerateCriticalPointsOn.separatedSum)}`HasNondegenerateCriticalPointsOn.separatedSum`,
+{name}`TauCeti.isCompact_sublevel_separatedSum` and {name}`TauCeti.IsMorseSmale.separatedSum`.
 
 ## Main declarations
 
-* `TauCeti.MorseCriticalPoint.separatedSumEquiv`: the critical points of the separated sum are
-  the pairs of critical points.
-* `TauCeti.morseTrajectorySlice_separatedSum_toLp_left` and
-  `TauCeti.morseTrajectorySlice_separatedSum_toLp_right`: trajectories in which one component
-  is constant are trajectories of the other summand.
-* `TauCeti.morseTrajectorySlice_separatedSum_toLp_eq_empty`: under the Morse–Smale condition no
-  trajectory between critical points whose index differs by one moves both components.
-* `TauCeti.morseBoundaryCoeff_separatedSum`: the boundary coefficients of the separated sum.
-* `TauCeti.morseBoundary_separatedSum_single`: the boundary of a pair of critical points.
-* `TauCeti.morseChainSeparatedSumEquiv` and
-  `TauCeti.morseChainSeparatedSumEquiv_comp_morseBoundary`: the mod-two Morse chains of the
-  separated sum are the tensor product of the mod-two Morse chains of `f` and `g`, and the
-  boundary corresponds to `∂ ⊗ 1 + 1 ⊗ ∂`.
+* {forward}`TauCeti.MorseCriticalPoint.separatedSumEquiv`: the critical points of the separated sum
+  are the pairs of critical points.
+* {forward}`TauCeti.morseTrajectorySlice_separatedSum_toLp_left` and
+  {forward}`TauCeti.morseTrajectorySlice_separatedSum_toLp_right`: trajectories in which one
+  component is constant are trajectories of the other summand.
+* {forward}`TauCeti.morseTrajectorySlice_separatedSum_toLp_eq_empty`: under the Morse–Smale
+  condition no trajectory between critical points whose index differs by one moves both components.
+* {forward}`TauCeti.morseBoundaryCoeff_separatedSum`: the boundary coefficients of the separated
+  sum.
+* {forward}`TauCeti.morseBoundary_separatedSum_single`: the boundary of a pair of critical points.
+* {forward}`TauCeti.morseChainSeparatedSumEquiv` and
+  {forward}`TauCeti.morseChainSeparatedSumEquiv_comp_morseBoundary`: the mod-two Morse chains of the
+  separated sum are the tensor product of the mod-two Morse chains of $`f` and $`g`, and the
+  boundary corresponds to $`\partial \otimes 1 + 1 \otimes \partial`.
 
 ## References
 
-* M. Hutchings, *Lecture notes on Morse homology*, 2002, §3, Exercise 2 (the Morse complex of a
+* M. Hutchings, _Lecture notes on Morse homology_, 2002, §3, Exercise 2 (the Morse complex of a
   product is the tensor product of the Morse complexes).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -79,7 +86,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 namespace MorseCriticalPoint
 
 variable (f g) in
-/-- **The critical points of a separated sum are the pairs of critical points.** -/
+/-- *The critical points of a separated sum are the pairs of critical points.* -/
 noncomputable def separatedSumEquiv :
     MorseCriticalPoint (separatedSum f g) ≃ MorseCriticalPoint f × MorseCriticalPoint g where
   toFun P :=
@@ -89,7 +96,7 @@ noncomputable def separatedSumEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The critical point of the separated sum attached to a pair `(p, q)` is the point `(p, q)`. -/
+/-- The critical point of the separated sum attached to a pair $`(p, q)` is the point $`(p, q)`. -/
 @[simp]
 theorem coe_separatedSumEquiv_symm (pq : MorseCriticalPoint f × MorseCriticalPoint g) :
     ((separatedSumEquiv f g).symm pq : WithLp 2 (E × F)) =
@@ -114,9 +121,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 /-! ### Trajectories -/
 
-/-- **Trajectories of a separated sum that are constant in the first factor.** Between pairs with
-the same critical point `x` of `f` in the first factor, the trajectories of the separated sum are
-the trajectories of `g`, on the middle level. -/
+/-- *Trajectories of a separated sum that are constant in the first factor.* Between pairs with the
+same critical point {lean}`x` of {lean}`f` in the first factor, the trajectories of the separated
+sum are the trajectories of {lean}`g`, on the middle level. -/
 theorem morseTrajectorySlice_separatedSum_toLp_left (hfd : Differentiable ℝ f)
     (hgd : Differentiable ℝ g) (hf : LipschitzWith K (∇ f)) (hg : LipschitzWith K' (∇ g))
     (hh : LipschitzWith K'' (∇ (separatedSum f g))) {x : E} (hx : ∇ f x = 0) (q q' : F) :
@@ -139,9 +146,9 @@ theorem morseTrajectorySlice_separatedSum_toLp_left (hfd : Differentiable ℝ f)
       ).mem_unstableSet_inter_stableSet_self_iff hfd hfix (x := x)).2 rfl
     exact ⟨⟨hxx.1, hu⟩, ⟨hxx.2, hs⟩, by simp only [WithLp.toLp_fst, WithLp.toLp_snd]; linarith⟩
 
-/-- **Trajectories of a separated sum that are constant in the second factor.** Between pairs with
-the same critical point `y` of `g` in the second factor, the trajectories of the separated sum are
-the trajectories of `f`, on the middle level. -/
+/-- *Trajectories of a separated sum that are constant in the second factor.* Between pairs with the
+same critical point {lean}`y` of {lean}`g` in the second factor, the trajectories of the separated
+sum are the trajectories of {lean}`f`, on the middle level. -/
 theorem morseTrajectorySlice_separatedSum_toLp_right (hfd : Differentiable ℝ f)
     (hgd : Differentiable ℝ g) (hf : LipschitzWith K (∇ f)) (hg : LipschitzWith K' (∇ g))
     (hh : LipschitzWith K'' (∇ (separatedSum f g))) {y : F} (hy : ∇ g y = 0) (p p' : E) :
@@ -164,10 +171,10 @@ theorem morseTrajectorySlice_separatedSum_toLp_right (hfd : Differentiable ℝ f
       ).mem_unstableSet_inter_stableSet_self_iff hgd hfix (x := y)).2 rfl
     exact ⟨⟨hu, hyy.1⟩, ⟨hs, hyy.2⟩, by simp only [WithLp.toLp_fst, WithLp.toLp_snd]; linarith⟩
 
-/-- **No trajectory of index one moves both components.** For Morse–Smale `f` and `g`, if the
-index of the separated sum drops by one from `(p, q)` to `(p', q')` with `p ≠ p'` and `q ≠ q'`,
-there is no trajectory between them: each component would lower the index of its factor by at
-least one. -/
+/-- *No trajectory of index one moves both components.* For Morse–Smale {lean}`f` and {lean}`g`, if
+the index of the separated sum drops by one from $`(p, q)` to $`(p', q')` with $`p \ne p'` and
+$`q \ne q'`, there is no trajectory between them: each component would lower the index of its factor
+by at least one. -/
 theorem morseTrajectorySlice_separatedSum_toLp_eq_empty (hfs : ContDiff ℝ 2 f)
     (hgs : ContDiff ℝ 2 g) {hf : LipschitzWith K (∇ f)} {hg : LipschitzWith K' (∇ g)}
     (htf : IsMorseSmale f hf) (htg : IsMorseSmale g hg)
@@ -200,9 +207,10 @@ variable (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
   (hh : LipschitzWith K'' (∇ (separatedSum f g)))
 
 open scoped Classical in
-/-- **The boundary coefficients of a separated sum.** The coefficient of `(p', q')` in the mod-two
-Morse boundary of `(p, q)` counts the trajectories of `g` from `q` to `q'` when `p = p'`, and the
-trajectories of `f` from `p` to `p'` when `q = q'`; it vanishes when both components differ. -/
+/-- *The boundary coefficients of a separated sum.* The coefficient of $`(p', q')` in the mod-two
+Morse boundary of $`(p, q)` counts the trajectories of {lean}`g` from {lean}`q` to {lean}`q'` when
+$`p = p'`, and the trajectories of {lean}`f` from {lean}`p` to {lean}`p'` when $`q = q'`; it
+vanishes when both components differ. -/
 theorem morseBoundaryCoeff_separatedSum (hhs : ContDiff ℝ 2 (separatedSum f g))
     (hMh : HasNondegenerateCriticalPointsOn (separatedSum f g) univ)
     (hch : ∀ c : ℝ, IsCompact {z | separatedSum f g z ≤ c})
@@ -264,8 +272,9 @@ theorem morseBoundaryCoeff_separatedSum (hhs : ContDiff ℝ 2 (separatedSum f g)
     ncard_empty, Nat.cast_zero]
   simp [hpp, hqq]
 
-/-- **The boundary of a pair of critical points** is `∂ (p, q) = (∂ p, q) + (p, ∂ q)`: the sum of
-the boundary of `p` paired with `q` and of `p` paired with the boundary of `q`. -/
+/-- *The boundary of a pair of critical points* is
+$`\partial (p, q) = (\partial p, q) + (p, \partial q)`: the sum of the boundary of {lean}`p` paired
+with {lean}`q` and of {lean}`p` paired with the boundary of {lean}`q`. -/
 theorem morseBoundary_separatedSum_single (hhs : ContDiff ℝ 2 (separatedSum f g))
     (hMh : HasNondegenerateCriticalPointsOn (separatedSum f g) univ)
     (hch : ∀ c : ℝ, IsCompact {z | separatedSum f g z ≤ c})
@@ -313,15 +322,15 @@ theorem morseBoundary_separatedSum_single (hhs : ContDiff ℝ 2 (separatedSum f 
   split_ifs <;> simp [add_comm]
 
 variable (f g) in
-/-- **The mod-two Morse chains of a separated sum are the tensor product** of the mod-two Morse
-chains of the summands: the pair `(p, q)` of critical points corresponds to `p ⊗ q`. -/
+/-- *The mod-two Morse chains of a separated sum are the tensor product* of the mod-two Morse
+chains of the summands: the pair $`(p, q)` of critical points corresponds to $`p \otimes q`. -/
 noncomputable def morseChainSeparatedSumEquiv :
     MorseChain (separatedSum f g) ≃ₗ[ZMod 2] MorseChain f ⊗[ZMod 2] MorseChain g :=
   (Finsupp.domLCongr (MorseCriticalPoint.separatedSumEquiv f g)).trans
     (finsuppTensorFinsupp' (ZMod 2) (MorseCriticalPoint f) (MorseCriticalPoint g)).symm
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The chain `a • (p, q)` corresponds to `a • p ⊗ q`. -/
+/-- The chain $`a \cdot (p, q)` corresponds to $`a \cdot p \otimes q`. -/
 @[simp]
 theorem morseChainSeparatedSumEquiv_single (p : MorseCriticalPoint f) (q : MorseCriticalPoint g)
     (a : ZMod 2) :
@@ -330,11 +339,11 @@ theorem morseChainSeparatedSumEquiv_single (p : MorseCriticalPoint f) (q : Morse
       Finsupp.single p a ⊗ₜ Finsupp.single q 1 := by
   simp [morseChainSeparatedSumEquiv, finsuppTensorFinsupp'_symm_single_eq_tmul_single_one]
 
-/-- **The mod-two Morse complex of a separated sum is the tensor product complex.** Under the
+/-- *The mod-two Morse complex of a separated sum is the tensor product complex.* Under the
 identification of the mod-two Morse chains of the separated sum with the tensor product of the
-chains of `f` and of `g`, the Morse boundary of the separated sum is `∂ ⊗ 1 + 1 ⊗ ∂`. This is a
-chain-level statement: the Künneth formula for the homology of these complexes is not proved
-here. -/
+chains of {lean}`f` and of {lean}`g`, the Morse boundary of the separated sum is
+$`\partial \otimes 1 + 1 \otimes \partial`. This is a chain-level statement: the Künneth formula for
+the homology of these complexes is not proved here. -/
 theorem morseChainSeparatedSumEquiv_comp_morseBoundary (hhs : ContDiff ℝ 2 (separatedSum f g))
     (hMh : HasNondegenerateCriticalPointsOn (separatedSum f g) univ)
     (hch : ∀ c : ℝ, IsCompact {z | separatedSum f g z ≤ c})

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.Sard.EqualDimension
 public import TauCeti.Analysis.Calculus.FDeriv.Norm
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 
+set_option doc.verso true
+
 /-!
 # Critical values of radial Lipschitz functions
 
@@ -25,7 +27,7 @@ a radial distribution function with its reciprocal-gradient level integral.
 
 ## References
 
-* Bianchi–Gardner–Gronchi–Kiderlen, *The Pólya–Szegő inequality for smoothing rearrangements*,
+* Bianchi–Gardner–Gronchi–Kiderlen, _The Pólya–Szegő inequality for smoothing rearrangements_,
   arXiv:2206.09833, proof of Theorem 5.8 (the one-dimensional radial critical-value argument).
 -/
 

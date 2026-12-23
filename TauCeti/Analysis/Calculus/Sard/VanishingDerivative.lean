@@ -11,49 +11,56 @@ import TauCeti.Analysis.Calculus.Sard.MorseVanishing.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.MeasureTheory.Measure.LocallyNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's theorem on the locus where the derivative vanishes
 
-Let `f : E → F` be a map between finite-dimensional real normed spaces of dimensions `m` and
-`d ≥ 1`, and let `s` be a set of points at which the Fréchet derivative of `f` vanishes. If `f`
-is `C^k` at the points of `s` and `m ≤ k * d`, then `f '' s` has additive Haar measure zero. The
-set `s` need not be measurable.
+Let $`f : E \to F` be a map between finite-dimensional real normed spaces of dimensions $`m` and
+$`d \ge 1`, and let $`s` be a set of points at which the Fréchet derivative of $`f` vanishes. If
+$`f` is $`C^k` at the points of $`s` and $`m \le k \cdot d`, then $`f '' s` has additive Haar
+measure zero. The set $`s` need not be measurable.
 
-This is the estimate that the Morse--Sard theorem needs on the innermost part of the critical
-set. At Sard's regularity `k = max 1 (m - d + 1)` the inequality `m ≤ k * d` always holds, since
-`(m - d + 1) * d - m = (m - d) * (d - 1)`; so the vanishing-derivative locus causes no loss of
-regularity in any codimension. The remaining critical points, at which the derivative is nonzero
-but not surjective, are handled by a Fubini argument in
-`TauCeti.Analysis.Calculus.Sard.OutermostStratum`, where the theorem itself is assembled.
+This is the estimate that the Morse--Sard theorem needs on the innermost part of the critical set.
+At Sard's regularity {forward_lean}`k = max 1 (m - d + 1)` the inequality $`m \le k \cdot d` always
+holds, since $`(m - d + 1) \cdot d - m = (m - d) \cdot (d - 1)`; so the vanishing-derivative locus
+causes no loss of regularity in any codimension. The remaining critical points, at which the
+derivative is nonzero but not surjective, are handled by a Fubini argument in
+{module -checked}`TauCeti.Analysis.Calculus.Sard.OutermostStratum`, where the theorem itself is
+assembled.
 
-The proof is Morse's. By the Morse criticality lemma `TauCeti.exists_cover_of_fderiv_eq_zero`, the
-locus is covered by a countable set and countably many bounded pieces on each of which
-`‖f y - f x‖ = o(‖y - x‖ ^ k)` uniformly. Such a piece has an image of `d`-dimensional Hausdorff
-measure at most a multiple of `ε ^ d` times its `k * d`-dimensional Hausdorff measure, for every
-`ε > 0`, and `k * d ≥ m` makes the latter finite
-(`TauCeti.addHaar_image_eq_zero_of_oscillation_pow`). Since the order of the modulus is not
+The proof is Morse's. By the Morse criticality lemma {name}`TauCeti.exists_cover_of_fderiv_eq_zero`,
+the locus is covered by a countable set and countably many bounded pieces on each of which
+$`\|f y - f x\| = o(\|y - x\|^k)` uniformly. Such a piece has an image of $`d`-dimensional Hausdorff
+measure at most a multiple of $`\varepsilon^d` times its $`k \cdot d`-dimensional Hausdorff measure,
+for every $`\varepsilon > 0`, and $`k \cdot d \ge m` makes the latter finite
+({name}`TauCeti.addHaar_image_eq_zero_of_oscillation_pow`). Since the order of the modulus is not
 lowered by passing to lower-dimensional pieces, no derivatives are lost along the way.
 
 ## Main results
 
-* `TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero`: the image of a set of points at which the
-  derivative vanishes is null, for a map that is `C^n` at those points with `k ≤ n` and
-  `m ≤ k * d`.
-* `ContDiff.addHaar_image_vanishingFDeriv_eq_zero` and
-  `ContDiff.dense_compl_image_vanishingFDeriv`: the global forms.
-* `TauCeti.setOf_not_surjective_fderiv_eq_setOf_fderiv_eq_zero_of_finrank_eq_one`: for a
+* {forward}`TauCeti.addHaar_image_eq_zero_of_fderiv_eq_zero`: the image of a set of points at which
+  the derivative vanishes is null, for a map that is $`C^n` at those points with $`k \le n` and
+  $`m \le k \cdot d`.
+* {forward}`ContDiff.addHaar_image_vanishingFDeriv_eq_zero` and
+  {forward}`ContDiff.dense_compl_image_vanishingFDeriv`: the global forms.
+* {forward}`TauCeti.setOf_not_surjective_fderiv_eq_setOf_fderiv_eq_zero_of_finrank_eq_one`: for a
   one-dimensional target, the critical locus is exactly the vanishing-derivative locus.
 
 ## References
 
-* A. P. Morse, *The behavior of a function on its critical set*, Ann. of Math. 40 (1939),
+* A. P. Morse, _The behavior of a function on its critical set_, Ann. of Math. 40 (1939),
   62–70.
-* A. Norton, *A critical set with nonnull image has large Hausdorff dimension*, Trans. Amer. Math.
+* A. Norton, _A critical set with nonnull image has large Hausdorff dimension_, Trans. Amer. Math.
   Soc. 296 (1986), Sections 4 and 5, in their integer-regularity case.
 * The coordinate reduction follows [KLS](https://github.com/human-ai-mathematics/kls-lean) at
-  commit `65810c73f9dd7945fc646ab484cb19d673f5291d`,
-  `formalization/FunctionalInequalities/Analysis/Sard/Sharp.lean`.
+  commit [65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+  [formalization/FunctionalInequalities/Analysis/Sard/Sharp.lean][Sharp].
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
+[Sharp]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/Sharp.lean
 -/
 
 public section
@@ -72,8 +79,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → F} {s : Set E} {k : ℕ}
 
-/-- The vanishing-derivative locus of a globally `C^(k+1)` map out of a coordinate space has null
-image when `m ≤ (k + 1) * d`. -/
+/-- The vanishing-derivative locus of a globally $`C^{k+1}` map out of a coordinate space has null
+image when $`m \le (k + 1) \cdot d`. -/
 private theorem addHaar_image_vanishingFDeriv_eq_zero_pi {m : ℕ} {u : (Fin m → ℝ) → F}
     (hu : ContDiff ℝ (k + 1) u) (hdim : m ≤ (k + 1) * finrank ℝ F) :
     ν (u '' {x | fderiv ℝ u x = 0}) = 0 := by
@@ -87,11 +94,11 @@ private theorem addHaar_image_vanishingFDeriv_eq_zero_pi {m : ℕ} {u : (Fin m �
   exact addHaar_image_eq_zero_of_oscillation_pow ν (hmod S hS).1 (by simpa using hdim)
     (hmod S hS).2
 
-/-- **Sard's theorem on the locus where the derivative vanishes.** Let `f` be a map between
-finite-dimensional real normed spaces with nontrivial target, and let `s` be a set at each point
-of which `f` is `C^n` and its Fréchet derivative vanishes. If `k ≤ n` and
-`finrank ℝ E ≤ k * finrank ℝ F`, then `f '' s` has additive Haar measure zero. The set `s` need
-not be open or measurable. -/
+/-- *Sard's theorem on the locus where the derivative vanishes.* Let {lean}`f` be a map between
+finite-dimensional real normed spaces with nontrivial target, and let {lean}`s` be a set at each
+point of which {lean}`f` is $`C^n` and its Fréchet derivative vanishes. If $`k \le n` and
+{lean}`finrank ℝ E ≤ k * finrank ℝ F`, then $`f '' s` has additive Haar measure zero. The set
+{lean}`s` need not be open or measurable. -/
 theorem addHaar_image_eq_zero_of_fderiv_eq_zero {n : ℕ∞ω} (hf : ∀ x ∈ s, ContDiffAt ℝ n f x)
     (hk : (k : ℕ∞ω) ≤ n) (hdim : finrank ℝ E ≤ k * finrank ℝ F)
     (hs : ∀ x ∈ s, fderiv ℝ f x = 0) : ν (f '' s) = 0 := by
@@ -114,16 +121,16 @@ theorem addHaar_image_eq_zero_of_fderiv_eq_zero {n : ℕ∞ω} (hf : ∀ x ∈ s
   rintro _ ⟨y, hy, rfl⟩
   exact ⟨y, (hU hy.2).2.trans (hs y hy.1), (hU hy.2).1⟩
 
-/-- The image under a `C^n` map with nontrivial target of the whole locus where its Fréchet
-derivative vanishes has additive Haar measure zero, provided `k ≤ n` and
-`finrank ℝ E ≤ k * finrank ℝ F`. -/
+/-- The image under a $`C^n` map with nontrivial target of the whole locus where its Fréchet
+derivative vanishes has additive Haar measure zero, provided $`k \le n` and
+{lean}`finrank ℝ E ≤ k * finrank ℝ F`. -/
 theorem _root_.ContDiff.addHaar_image_vanishingFDeriv_eq_zero {n : ℕ∞ω} (hf : ContDiff ℝ n f)
     (hk : (k : ℕ∞ω) ≤ n) (hdim : finrank ℝ E ≤ k * finrank ℝ F) :
     ν (f '' {x | fderiv ℝ f x = 0}) = 0 :=
   addHaar_image_eq_zero_of_fderiv_eq_zero ν (fun _ _ ↦ hf.contDiffAt) hk hdim fun _ hx ↦ hx
 
-/-- The complement of the image of the locus where the derivative of a `C^n` map with nontrivial
-target vanishes is dense, provided `k ≤ n` and `finrank ℝ E ≤ k * finrank ℝ F`. -/
+/-- The complement of the image of the locus where the derivative of a $`C^n` map with nontrivial
+target vanishes is dense, provided $`k \le n` and {lean}`finrank ℝ E ≤ k * finrank ℝ F`. -/
 theorem _root_.ContDiff.dense_compl_image_vanishingFDeriv {n : ℕ∞ω} (hf : ContDiff ℝ n f)
     (hk : (k : ℕ∞ω) ≤ n) (hdim : finrank ℝ E ≤ k * finrank ℝ F) :
     Dense (f '' {x | fderiv ℝ f x = 0})ᶜ :=

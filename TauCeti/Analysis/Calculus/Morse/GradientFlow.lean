@@ -23,26 +23,30 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.ODE.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative gradient trajectories
 
-This file develops the first dynamical facts about negative gradient trajectories in a real
-Hilbert space.  A curve `γ` is read through Mathlib's existing `IsIntegralCurveOn` predicate for
-the autonomous vector field `fun _ x ↦ -∇ f x`; no parallel notion of trajectory is introduced.
+This file develops the first dynamical facts about negative gradient trajectories in a real Hilbert
+space. A curve $`\gamma` is read through Mathlib's existing {name}`IsIntegralCurveOn` predicate for
+the autonomous vector field $`x \mapsto -\nabla f(x)`; no parallel notion of trajectory is
+introduced.
 
 The basic calculation is
 
-`d/dt f(γ(t)) = -‖∇f(γ(t))‖²`.
+$`\frac{d}{dt} f(\gamma(t)) = -\|\nabla f(\gamma(t))\|^2`.
 
-It makes `f` a Lyapunov function: `f ∘ γ` is antitone, and strictly antitone on any interval on
-which the trajectory contains no critical point.  Integrating the calculation gives the energy
-identity
+It makes $`f` a Lyapunov function: $`f \circ \gamma` is antitone, and strictly antitone on any
+interval on which the trajectory contains no critical point. Integrating the calculation gives the
+energy identity
 
-`∫ t in a..b, ‖∇f(γ(t))‖² = f(γ(a)) - f(γ(b))`,
+$`\int_a^b \|\nabla f(\gamma(t))\|^2 \, dt = f(\gamma(a)) - f(\gamma(b))`,
 
-with no integrability hypothesis: the squared gradient is the nonnegative derivative of `-f ∘ γ`,
-hence automatically integrable on compact time intervals.
+with no integrability hypothesis: the squared gradient is the nonnegative derivative of
+$`-f \circ \gamma`, hence automatically integrable on compact time intervals.
 
 In particular a periodic negative gradient trajectory is stationary in the dynamical sense that
 its gradient vanishes at every point of the curve.  These statements are the entry point to the
@@ -51,51 +55,52 @@ route to Morse homology.
 
 ## Main results
 
-* `TauCeti.isIntegralCurve_const_neg_gradient_iff`: the constant curves are precisely those at
-  critical points of `f`.
-* `IsIntegralCurveOn.hasDerivWithinAt_comp_neg_gradient`: derivative of `f` along a
+* {forward}`TauCeti.isIntegralCurve_const_neg_gradient_iff`: the constant curves are precisely those
+  at critical points of $`f`.
+* {forward}`IsIntegralCurveOn.hasDerivWithinAt_comp_neg_gradient`: derivative of $`f` along a
   negative gradient trajectory.
-* `IsIntegralCurve.contDiff_neg_gradient`: a global trajectory of a `Cⁿ` function, `1 ≤ n`, is
-  `Cⁿ`.
-* `IsIntegralCurveOn.antitoneOn_comp_neg_gradient` and
-  `IsIntegralCurveOn.strictAntiOn_comp_neg_gradient`: Lyapunov monotonicity and strict
+* {forward}`IsIntegralCurve.contDiff_neg_gradient`: a global trajectory of a $`C^n` function,
+  $`1 \le n`, is $`C^n`.
+* {forward}`IsIntegralCurveOn.antitoneOn_comp_neg_gradient` and
+  {forward}`IsIntegralCurveOn.strictAntiOn_comp_neg_gradient`: Lyapunov monotonicity and strict
   descent away from critical points.
-* `IsIntegralCurve.exists_pos_forall_dist_lt_mem_Ioo`: near a point which is not critical, a
-  global trajectory passes only at nearby times; `IsIntegralCurve.comap_nhds_le_nhds` is the same
-  statement for filters.
-* `IsIntegralCurve.exists_contDiffAt_levelHittingTime`: near a point which is not critical, the
-  time at which a global trajectory of a `Cⁿ` function reaches a given level of `f` is `Cⁿ`: it
-  is a local inverse of `t ↦ f (γ t)`.
-* `IsIntegralCurveOn.intervalIntegrable_norm_gradient_sq`: finite energy on compact time
+* {forward}`IsIntegralCurve.exists_pos_forall_dist_lt_mem_Ioo`: near a point which is not critical,
+  a global trajectory passes only at nearby times; {forward}`IsIntegralCurve.comap_nhds_le_nhds` is
+  the same statement for filters.
+* {forward}`IsIntegralCurve.exists_contDiffAt_levelHittingTime`: near a point which is not critical,
+  the time at which a global trajectory of a $`C^n` function reaches a given level of $`f` is
+  $`C^n`: it is a local inverse of $`t \mapsto f(\gamma(t))`.
+* {forward}`IsIntegralCurveOn.intervalIntegrable_norm_gradient_sq`: finite energy on compact time
   intervals.
-* `IsIntegralCurveOn.integral_norm_gradient_sq_eq_sub` and
-  `IsIntegralCurve.integral_norm_gradient_sq_eq_sub`: the energy identity.
-* `IsIntegralCurveOn.intervalIntegrable_norm_gradient`: the speed is integrable on compact time
-  intervals.
-* `IsIntegralCurveOn.mul_sq_le_sub_of_le_norm_gradient`: a lower bound `κ` on the speed during a
-  time interval of length `ℓ` makes `f` drop by at least `ℓ κ²`.
-* `IsIntegralCurveOn.comp_neg_neg_gradient` and `IsIntegralCurve.comp_neg_neg_gradient`:
-  reversing time turns a negative gradient trajectory of `f` on `s` (or for all time) into one
-  of `-f` on `-s` (or for all time).
-* `IsIntegralCurve.gradient_eq_zero_of_eventually_const_value`: a trajectory on which
-  `f` is eventually constant passes through critical points.
-* `IsIntegralCurve.gradient_eq_zero_of_periodic` and
-  `IsIntegralCurve.eq_of_periodic_neg_gradient`: a periodic negative gradient trajectory
+* {forward}`IsIntegralCurveOn.integral_norm_gradient_sq_eq_sub` and
+  {forward}`IsIntegralCurve.integral_norm_gradient_sq_eq_sub`: the energy identity.
+* {forward}`IsIntegralCurveOn.intervalIntegrable_norm_gradient`: the speed is integrable on compact
+  time intervals.
+* {forward}`IsIntegralCurveOn.mul_sq_le_sub_of_le_norm_gradient`: a lower bound $`\kappa` on the
+  speed during a time interval of length $`\mathcal{l}` makes $`f` drop by at least
+  $`\mathcal{l} \kappa^2`.
+* {forward}`IsIntegralCurveOn.comp_neg_neg_gradient` and
+  {forward}`IsIntegralCurve.comp_neg_neg_gradient`: reversing time turns a negative gradient
+  trajectory of $`f` on $`s` (or for all time) into one of $`-f` on $`-s` (or for all time).
+* {forward}`IsIntegralCurve.gradient_eq_zero_of_eventually_const_value`: a trajectory on which
+  $`f` is eventually constant passes through critical points.
+* {forward}`IsIntegralCurve.gradient_eq_zero_of_periodic` and
+  {forward}`IsIntegralCurve.eq_of_periodic_neg_gradient`: a periodic negative gradient trajectory
   consists entirely of critical points and is constant.
-* `IsIntegralCurve.eq_const_of_tendsto`: a trajectory with the same limit at both ends is
+* {forward}`IsIntegralCurve.eq_const_of_tendsto`: a trajectory with the same limit at both ends is
   constant.
-* `TauCeti.le_or_le_of_forall_castSucc_eq_succ`: the level ranges of the pieces of a broken
+* {forward}`TauCeti.le_or_le_of_forall_castSucc_eq_succ`: the level ranges of the pieces of a broken
   trajectory overlap at most at their ends.
-* `Flow.IsNegativeGradient`: every orbit of a flow solves the negative gradient equation.
-* `Flow.isNegativeGradient_iff`: the introduction and elimination rule for that predicate.
-* `Flow.IsNegativeGradient.isIntegralCurve`: the orbit curve through a point, as an integral
-  curve of the negative gradient field.
-* `Flow.IsNegativeGradient.orbit_antitone`: the defining function is antitone along every orbit
-  of its negative gradient flow.
+* {forward}`Flow.IsNegativeGradient`: every orbit of a flow solves the negative gradient equation.
+* {forward}`Flow.isNegativeGradient_iff`: the introduction and elimination rule for that predicate.
+* {forward}`Flow.IsNegativeGradient.isIntegralCurve`: the orbit curve through a point, as an
+  integral curve of the negative gradient field.
+* {forward}`Flow.IsNegativeGradient.orbit_antitone`: the defining function is antitone along every
+  orbit of its negative gradient flow.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -112,7 +117,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 namespace TauCeti
 
 /-- A constant curve is an integral curve of the negative gradient field exactly when its value
-is a critical point of `f`. -/
+is a critical point of {lean}`f`. -/
 @[simp]
 theorem isIntegralCurve_const_neg_gradient_iff {x : E} :
     IsIntegralCurve (fun _ : ℝ ↦ x) (fun _ y ↦ -∇ f y) ↔ ∇ f x = 0 := by
@@ -127,8 +132,8 @@ end TauCeti
 
 namespace IsIntegralCurveOn
 
-/-- Along a negative gradient trajectory, the derivative of `f` is the negative squared norm of
-its gradient.  This within-set form is the one used for trajectories on their maximal interval of
+/-- Along a negative gradient trajectory, the derivative of {lean}`f` is the negative squared norm
+of its gradient. This within-set form is the one used for trajectories on their maximal interval of
 definition. -/
 theorem hasDerivWithinAt_comp_neg_gradient
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) (ht : t ∈ s)
@@ -138,7 +143,8 @@ theorem hasDerivWithinAt_comp_neg_gradient
   apply hcomp.congr_deriv
   rw [TauCeti.fderiv_apply_neg_gradient]
 
-/-- The value of `f` is antitone along a negative gradient trajectory on a convex time domain. -/
+/-- The value of {lean}`f` is antitone along a negative gradient trajectory on a convex time domain.
+-/
 theorem antitoneOn_comp_neg_gradient
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) (hs : Convex ℝ s)
     (hf : ∀ t ∈ s, DifferentiableAt ℝ f (γ t)) :
@@ -152,8 +158,8 @@ theorem antitoneOn_comp_neg_gradient
   · intro t _
     exact neg_nonpos.mpr (sq_nonneg _)
 
-/-- Away from critical points, the value of `f` is strictly decreasing along a negative gradient
-trajectory on a convex time domain. -/
+/-- Away from critical points, the value of {lean}`f` is strictly decreasing along a negative
+gradient trajectory on a convex time domain. -/
 theorem strictAntiOn_comp_neg_gradient
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) (hs : Convex ℝ s)
     (hf : ∀ t ∈ s, DifferentiableAt ℝ f (γ t))
@@ -170,7 +176,7 @@ theorem strictAntiOn_comp_neg_gradient
 
 /-- The squared gradient along a negative gradient trajectory is integrable on every compact
 time interval, assuming only differentiability of the defining function along that interval: it
-is the nonnegative derivative of `-f ∘ γ`. -/
+is the nonnegative derivative of $`-f \circ \gamma`. -/
 theorem intervalIntegrable_norm_gradient_sq
     (a b : ℝ) (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) [[a, b]])
     (hf : ∀ t ∈ [[a, b]], DifferentiableAt ℝ f (γ t)) :
@@ -184,9 +190,10 @@ theorem intervalIntegrable_norm_gradient_sq
     (fun t ht ↦ (hd t ⟨ht.1.le, ht.2.le⟩).hasDerivAt (Icc_mem_nhds ht.1 ht.2))
     (fun t _ ↦ sq_nonneg _)
 
-/-- **Energy identity for a negative gradient trajectory.**  Between two times of the trajectory's
-time domain, the drop in `f` equals the integral of the squared norm of its gradient along the
-trajectory.  No integrability hypothesis is needed: see `intervalIntegrable_norm_gradient_sq`. -/
+/-- *Energy identity for a negative gradient trajectory.* Between two times of the trajectory's time
+domain, the drop in {lean}`f` equals the integral of the squared norm of its gradient along the
+trajectory. No integrability hypothesis is needed: see {name}`intervalIntegrable_norm_gradient_sq`.
+-/
 theorem integral_norm_gradient_sq_eq_sub
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) (hsub : [[a, b]] ⊆ s)
     (hf : ∀ t ∈ [[a, b]], DifferentiableAt ℝ f (γ t)) :
@@ -200,9 +207,10 @@ theorem integral_norm_gradient_sq_eq_sub
     (fun t ht ↦ ((hd t ⟨ht.1.le, ht.2.le⟩).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).hasDerivWithinAt)
     (intervalIntegrable_norm_gradient_sq a b (hγ.mono hsub) hf), neg_sub_neg]
 
-/-- The speed `‖∇f(γ(t))‖` of a negative gradient trajectory is integrable on every compact time
-interval, assuming only differentiability of the defining function along that interval: it is
-the square root of the integrable squared gradient, and is dominated by `1 + ‖∇f(γ(t))‖²`. -/
+/-- The speed $`\|\nabla f(\gamma(t))\|` of a negative gradient trajectory is integrable on every
+compact time interval, assuming only differentiability of the defining function along that interval:
+it is the square root of the integrable squared gradient, and is dominated by
+$`1 + \|\nabla f(\gamma(t))\|^2`. -/
 theorem intervalIntegrable_norm_gradient
     (a b : ℝ) (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) [[a, b]])
     (hf : ∀ t ∈ [[a, b]], DifferentiableAt ℝ f (γ t)) :
@@ -216,8 +224,9 @@ theorem intervalIntegrable_norm_gradient
   · simp only [norm_norm]
     nlinarith [sq_nonneg (‖∇ f (γ t)‖ - 1)]
 
-/-- **Energy drop from a lower bound on the speed.** If the gradient has norm at least `κ ≥ 0`
-along a negative gradient trajectory during `[a, b]`, then `f` drops by at least `(b - a) κ²`. -/
+/-- *Energy drop from a lower bound on the speed.* If the gradient has norm at least $`\kappa \ge 0`
+along a negative gradient trajectory during $`[a, b]`, then {lean}`f` drops by at least
+$`(b - a) \kappa^2`. -/
 theorem mul_sq_le_sub_of_le_norm_gradient {κ : ℝ} (hab : a ≤ b)
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) (hsub : Icc a b ⊆ s)
     (hf : ∀ t ∈ Icc a b, DifferentiableAt ℝ f (γ t)) (hκ : 0 ≤ κ)
@@ -230,9 +239,9 @@ theorem mul_sq_le_sub_of_le_norm_gradient {κ : ℝ} (hab : a ≤ b)
     (intervalIntegrable_norm_gradient_sq a b (hγ.mono hsub) hf) fun t ht ↦
       pow_le_pow_left₀ hκ (hle t (by rwa [uIcc_of_le hab])) 2
 
-/-- **Time reversal.** Reversing time turns a negative gradient trajectory of `f` on `s` into a
-negative gradient trajectory of `-f` on `-s`. For instance a trajectory on `(-∞, a]` becomes one
-on `[-a, ∞)`, by `Set.neg_Iic`. -/
+/-- *Time reversal.* Reversing time turns a negative gradient trajectory of {lean}`f` on {lean}`s`
+into a negative gradient trajectory of $`-f` on $`-s`. For instance a trajectory on $`(-\infty, a]`
+becomes one on $`[-a, \infty)`, by {name}`Set.neg_Iic`. -/
 theorem comp_neg_neg_gradient (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) s) :
     IsIntegralCurveOn (fun t ↦ γ (-t)) (fun _ x ↦ -∇ (-f) x) (-s) := by
   convert hγ.comp_mul (-1) using 1 <;> ext <;> simp
@@ -241,7 +250,7 @@ end IsIntegralCurveOn
 
 namespace IsIntegralCurve
 
-/-- Along a global negative gradient trajectory, the derivative of `f` is the negative squared
+/-- Along a global negative gradient trajectory, the derivative of {lean}`f` is the negative squared
 norm of its gradient. -/
 theorem hasDerivAt_comp_neg_gradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : DifferentiableAt ℝ f (γ t)) :
@@ -249,9 +258,9 @@ theorem hasDerivAt_comp_neg_gradient
   ((hγ.isIntegralCurveOn univ).hasDerivWithinAt_comp_neg_gradient (mem_univ t) hf).hasDerivAt
     univ_mem
 
-/-- **Trajectories are as regular as the function.** A global negative gradient trajectory of a
-`Cⁿ` function `f`, `1 ≤ n`, is `Cⁿ`: its velocity `-∇f(γ)` is the composite of the `Cⁿ⁻¹`
-gradient with the curve itself. -/
+/-- *Trajectories are as regular as the function.* A global negative gradient trajectory of a $`C^n`
+function {lean}`f`, $`1 \le n`, is $`C^n`: its velocity $`-\nabla f(\gamma)` is the composite of the
+$`C^{n-1}` gradient with the curve itself. -/
 theorem contDiff_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {n : ℕ∞}
     (hf : ContDiff ℝ n f) (hn : 1 ≤ n) : ContDiff ℝ n γ := by
   have hsub : ((n - 1 : ℕ∞) : WithTop ℕ∞) + 1 = n := by
@@ -260,15 +269,15 @@ theorem contDiff_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) 
     ((hf.gradient_right (m := ((n - 1 : ℕ∞) : WithTop ℕ∞)) hsub.le).neg.comp contDiff_snd) hγ
   rwa [hsub] at h
 
-/-- The value of `f` is antitone along a global negative gradient trajectory. -/
+/-- The value of {lean}`f` is antitone along a global negative gradient trajectory. -/
 theorem antitone_comp_neg_gradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t)) :
     Antitone (f ∘ γ) :=
   antitone_of_hasDerivAt_nonpos
     (fun t ↦ hasDerivAt_comp_neg_gradient hγ (hf t)) fun _ ↦ neg_nonpos.mpr (sq_nonneg _)
 
-/-- If a global negative gradient trajectory contains no critical point, then the value of `f` is
-strictly decreasing along it. -/
+/-- If a global negative gradient trajectory contains no critical point, then the value of {lean}`f`
+is strictly decreasing along it. -/
 theorem strictAnti_comp_neg_gradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hcrit : ∀ t, ∇ f (γ t) ≠ 0) :
     StrictAnti (f ∘ γ) :=
@@ -277,9 +286,9 @@ theorem strictAnti_comp_neg_gradient
       (by_contra fun h ↦ hcrit t (gradient_eq_zero_of_not_differentiableAt h)))
     fun t ↦ neg_lt_zero.mpr (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (hcrit t)))
 
-/-- **Strict decrease at a regular point.** If `γ s₀` is not a critical point of `f`, then along
-the global negative gradient trajectory `γ` the value of `f` is larger than `f (γ s₀)` at all times
-just before `s₀`, and smaller at all times just after. -/
+/-- *Strict decrease at a regular point.* If {lean}`γ s₀` is not a critical point of {lean}`f`, then
+along the global negative gradient trajectory {lean}`γ` the value of {lean}`f` is larger than
+{lean}`f (γ s₀)` at all times just before {lean}`s₀`, and smaller at all times just after. -/
 theorem eventually_nhdsLT_lt_and_eventually_nhdsGT_lt_comp_neg_gradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {s₀ : ℝ} (hf : DifferentiableAt ℝ f (γ s₀))
     (hcrit : ∇ f (γ s₀) ≠ 0) :
@@ -294,11 +303,12 @@ theorem eventually_nhdsLT_lt_and_eventually_nhdsGT_lt_comp_neg_gradient
   · filter_upwards [hd.hasDerivWithinAt.eventually_nhdsGT_lt_of_pos hpos] with t ht
     simpa only [Pi.neg_apply, Function.comp_apply, neg_lt_neg_iff] using ht
 
-/-- **Near a regular point, a trajectory passes only at nearby times.** If `γ s₀` is not a
-critical point of `f`, then for every `δ > 0` there is a ball around `γ s₀` that the global
-negative gradient trajectory `γ` meets only at times within `δ` of `s₀`. The value of `f`
-decreases along `γ`, with negative derivative at `s₀`, and the ball is chosen so small that `f`
-stays strictly between its values at two times within `δ` before and after `s₀`. -/
+/-- *Near a regular point, a trajectory passes only at nearby times.* If {lean}`γ s₀` is not a
+critical point of {lean}`f`, then for every $`\delta > 0` there is a ball around {lean}`γ s₀` that
+the global negative gradient trajectory {lean}`γ` meets only at times within {lean}`δ` of
+{lean}`s₀`. The value of {lean}`f` decreases along {lean}`γ`, with negative derivative at
+{lean}`s₀`, and the ball is chosen so small that {lean}`f` stays strictly between its values at two
+times within {lean}`δ` before and after {lean}`s₀`. -/
 theorem exists_pos_forall_dist_lt_mem_Ioo
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
     {s₀ : ℝ} (hcrit : ∇ f (γ s₀) ≠ 0) {δ : ℝ} (hδ : 0 < δ) :
@@ -325,11 +335,12 @@ theorem exists_pos_forall_dist_lt_mem_Ioo
     simp only [Function.comp_apply] at this
     linarith [min_le_right (f (γ t₁) - f (γ s₀)) (f (γ s₀) - f (γ t₂))]
 
-/-- **Near a regular point, a trajectory passes only at nearby times**, in the language of
-filters: if `γ s₀` is not a critical point of `f`, the times at which the global negative gradient
-trajectory `γ` is close to `γ s₀` are close to `s₀`. This is the form in which bump functions at
-`γ s₀` are localized in time along `γ`
-(`TauCeti.exists_contDiff_tsupport_subset_integral_comp_mul_pos`). -/
+/-- *Near a regular point, a trajectory passes only at nearby times*, in the language of filters: if
+{lean}`γ s₀` is not a critical point of {lean}`f`, the times at which the global negative gradient
+trajectory {lean}`γ` is close to {lean}`γ s₀` are close to {lean}`s₀`. This is the form in which
+bump functions at {lean}`γ s₀` are localized in time along {lean}`γ`
+({name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Path")}`TauCeti.exists_contDiff_tsupport_subset_integral_comp_mul_pos`).
+-/
 theorem comap_nhds_le_nhds (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     (hf : ∀ t, DifferentiableAt ℝ f (γ t)) {s₀ : ℝ} (hcrit : ∇ f (γ s₀) ≠ 0) :
     comap γ (𝓝 (γ s₀)) ≤ 𝓝 s₀ := by
@@ -339,11 +350,12 @@ theorem comap_nhds_le_nhds (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
   exact mem_comap.2 ⟨Metric.ball (γ s₀) r, Metric.ball_mem_nhds _ hr,
     fun s hs ↦ hδS (by rw [Real.ball_eq_Ioo]; exact hrs s hs)⟩
 
-/-- **The level-hitting time near a regular point.** Let `f` be `Cⁿ`, `n ≠ 0`, and `γ` a negative
-gradient trajectory with `∇f(γ s₀) ≠ 0`, so that `γ` is `Cⁿ` as well. Then `f ∘ γ` has a local
-inverse `σ` near `s₀`, of class `Cⁿ` on an open set `T` containing `f (γ s₀)`:
-`f (γ (σ a)) = a` for `a ∈ T`, and `σ (f (γ s)) = s` for `s` near `s₀`. So for `f x ∈ T`,
-`σ (f x)` is the time at which the trajectory reaches the level of `f` at `x`. -/
+/-- *The level-hitting time near a regular point.* Let {lean}`f` be $`C^n`, $`n \ne 0`, and
+{lean}`γ` a negative gradient trajectory with $`\nabla f(\gamma s_0) \ne 0`, so that {lean}`γ` is
+$`C^n` as well. Then $`f \circ \gamma` has a local inverse $`\sigma` near {lean}`s₀`, of class
+$`C^n` on an open set $`T` containing {lean}`f (γ s₀)`: $`f(\gamma(\sigma(a))) = a` for $`a \in T`,
+and $`\sigma(f(\gamma(s))) = s` for $`s` near {lean}`s₀`. So for $`f x \in T`, $`\sigma(f(x))` is
+the time at which the trajectory reaches the level of {lean}`f` at $`x`. -/
 theorem exists_contDiffAt_levelHittingTime (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {n : ℕ∞}
     (hf : ContDiff ℝ n f) (hn0 : (n : WithTop ℕ∞) ≠ 0) {s₀ : ℝ} (hcrit : ∇ f (γ s₀) ≠ 0) :
     ∃ σ : ℝ → ℝ, ∃ T : Set ℝ, IsOpen T ∧ f (γ s₀) ∈ T ∧ (∀ a ∈ T, ContDiffAt ℝ n σ a) ∧
@@ -366,8 +378,8 @@ theorem exists_contDiffAt_levelHittingTime (hγ : IsIntegralCurve γ (fun _ x �
     fun a ha ↦ Φ.right_inv ha.1, ?_⟩
   filter_upwards [Φ.open_source.mem_nhds hs₀] with s hs using Φ.left_inv hs
 
-/-- Along a negative gradient trajectory from `p` at `-∞` to `q` at `+∞`, the value of `f` lies
-between `f q` and `f p`, since it decreases. -/
+/-- Along a negative gradient trajectory from {lean}`p` at $`-\infty` to {lean}`q` at $`+\infty`,
+the value of {lean}`f` lies between {lean}`f q` and {lean}`f p`, since it decreases. -/
 theorem mem_Icc_comp_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     (hf : ∀ t, DifferentiableAt ℝ f (γ t)) {p q : E} (hfp : ContinuousAt f p)
     (hfq : ContinuousAt f q) (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q))
@@ -375,9 +387,9 @@ theorem mem_Icc_comp_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f 
   ⟨(hγ.antitone_comp_neg_gradient hf).le_of_tendsto (hfq.tendsto.comp htop) s,
     (hγ.antitone_comp_neg_gradient hf).ge_of_tendsto (hfp.tendsto.comp hbot) s⟩
 
-/-- Along a negative gradient trajectory from `p` at `-∞` to `q` at `+∞`, the value of `f` at a
-point which is not a critical point lies strictly between `f q` and `f p`: it decreases, strictly
-near that point. -/
+/-- Along a negative gradient trajectory from {lean}`p` at $`-\infty` to {lean}`q` at $`+\infty`,
+the value of {lean}`f` at a point which is not a critical point lies strictly between {lean}`f q`
+and {lean}`f p`: it decreases, strictly near that point. -/
 theorem mem_Ioo_comp_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     (hf : ∀ t, DifferentiableAt ℝ f (γ t)) {p q : E} (hfp : ContinuousAt f p)
     (hfq : ContinuousAt f q) (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 q))
@@ -389,15 +401,15 @@ theorem mem_Ioo_comp_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f 
   exact ⟨(hγ.mem_Icc_comp_neg_gradient hf hfp hfq hbot htop t₂).1.trans_lt ht₂,
     ht₁.trans_le (hγ.mem_Icc_comp_neg_gradient hf hfp hfq hbot htop t₁).2⟩
 
-/-- **Energy identity for a global negative gradient trajectory.**  The drop in `f` between two
+/-- *Energy identity for a global negative gradient trajectory.*  The drop in {lean}`f` between two
 times equals the integral of the squared norm of its gradient along the trajectory. -/
 theorem integral_norm_gradient_sq_eq_sub
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t)) :
     ∫ t in a..b, ‖∇ f (γ t)‖ ^ 2 = f (γ a) - f (γ b) :=
   (hγ.isIntegralCurveOn univ).integral_norm_gradient_sq_eq_sub (subset_univ _) fun t _ ↦ hf t
 
-/-- If the value of `f` is eventually constant along a global negative gradient trajectory, then
-the gradient of `f` vanishes at the corresponding point. -/
+/-- If the value of {lean}`f` is eventually constant along a global negative gradient trajectory,
+then the gradient of {lean}`f` vanishes at the corresponding point. -/
 theorem gradient_eq_zero_of_eventually_const_value
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {c : ℝ} (hval : ∀ᶠ u in 𝓝 t, f (γ u) = c) :
     ∇ f (γ t) = 0 := by
@@ -433,9 +445,10 @@ theorem eq_of_periodic_neg_gradient
   rw [(hγ v).deriv]
   exact neg_eq_zero.mpr (gradient_eq_zero_of_periodic hγ hf hT hper v)
 
-/-- **A negative gradient trajectory with the same limit at both ends is constant.** If `f` is
-differentiable along the trajectory and continuous at the common limit `p`, then `f` takes the
-value `f p` all along it, so its gradient vanishes there and the trajectory stays at `p`. -/
+/-- *A negative gradient trajectory with the same limit at both ends is constant.* If {lean}`f` is
+differentiable along the trajectory and continuous at the common limit {lean}`p`, then {lean}`f`
+takes the value {lean}`f p` all along it, so its gradient vanishes there and the trajectory stays at
+{lean}`p`. -/
 theorem eq_const_of_tendsto (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     (hf : ∀ t, DifferentiableAt ℝ f (γ t)) {p : E} (hfp : ContinuousAt f p)
     (hbot : Tendsto γ atBot (𝓝 p)) (htop : Tendsto γ atTop (𝓝 p)) : γ = fun _ ↦ p := by
@@ -450,8 +463,8 @@ theorem eq_const_of_tendsto (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
   rw [hconst t]
   exact tendsto_nhds_unique tendsto_const_nhds (htop.congr hconst)
 
-/-- **Time reversal.** Reversing time turns a global negative gradient trajectory of `f` into a
-global negative gradient trajectory of `-f`. -/
+/-- *Time reversal.* Reversing time turns a global negative gradient trajectory of {lean}`f` into a
+global negative gradient trajectory of $`-f`. -/
 theorem comp_neg_neg_gradient (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) :
     IsIntegralCurve (fun t ↦ γ (-t)) (fun _ x ↦ -∇ (-f) x) := by
   rw [← isIntegralCurveOn_univ] at *
@@ -461,12 +474,13 @@ end IsIntegralCurve
 
 namespace TauCeti
 
-/-- **The level ranges of a broken string.** Let `γ j`, for `j ≤ n`, be negative gradient
-trajectories of a differentiable function `f`, from `p j` at `-∞` to `q j` at `+∞`, forming a broken
-string: `q j = p (j + 1)`. Then the ranges of values `[f (q j), f (p j)]` of two different pieces
-overlap at most at their ends, the hypothesis on the windows of
-`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`. Indeed
-`f` decreases along each piece, so `f ∘ p` is antitone. -/
+/-- *The level ranges of a broken string.* Let {lean}`γ j`, for $`j \le n`, be negative gradient
+trajectories of a differentiable function {lean}`f`, from {lean}`p j` at $`-\infty` to {lean}`q j`
+at $`+\infty`, forming a broken string: {lean}`q j = p (j + 1)`. Then the ranges of values
+{lean}`[f (q j), f (p j)]` of two different pieces overlap at most at their ends, the hypothesis on
+the windows of
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation")}`TauCeti.exists_forall_sub_ae_eq_of_forall_mem_nhds_range_sup_metricVariations_eq_top`.
+Indeed {lean}`f` decreases along each piece, so $`f \circ p` is antitone. -/
 theorem le_or_le_of_forall_castSucc_eq_succ {n : ℕ} (hf : Differentiable ℝ f)
     {γ : Fin (n + 1) → ℝ → E} (hγ : ∀ j, IsIntegralCurve (γ j) (fun _ x ↦ -∇ f x))
     {p q : Fin (n + 1) → E} (hbot : ∀ j, Tendsto (γ j) atBot (𝓝 (p j)))
@@ -499,9 +513,9 @@ namespace Flow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {φ : _root_.Flow ℝ E}
 
-/-- A real flow is the **negative gradient flow** of `f` when each of its orbit curves solves
-`γ' = -∇f(γ)`.  Regularity and uniqueness assumptions used to construct the flow remain
-separate; this predicate records precisely the differential equation needed by its dynamical
+/-- A real flow is the *negative gradient flow* of {lean}`f` when each of its orbit curves solves
+$`\gamma' = -\nabla f(\gamma)`. Regularity and uniqueness assumptions used to construct the flow
+remain separate; this predicate records precisely the differential equation needed by its dynamical
 consequences. -/
 def IsNegativeGradient (φ : _root_.Flow ℝ E) (f : E → ℝ) : Prop :=
   ∀ x, IsIntegralCurve (fun t ↦ φ t x) (fun _ y ↦ -∇ f y)

@@ -6,29 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear interpolation residual of a curve with a Lipschitz derivative
 
-Let `w : ℝ → E` be a curve in a real normed space with derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]`, and let `w'` be `M`-Lipschitz on `[a, b]`. On a subinterval `[t, t + h]`, the value
-of `w` at `t + s` differs from the linear interpolant of its values at the endpoints by
-`‖w (t + s) - w t - (s / h) • (w (t + h) - w t)‖ ≤ M s (h - s) / 2` for `0 ≤ s ≤ h`
-(`TauCeti.norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith`). At `s = h / 2` this is the
-midpoint interpolation residual `M h² / 8` of
-`TauCeti.norm_sub_half_smul_add_le_of_lipschitzOnWith`, and integrated over `s ∈ [0, h]` it
-gives `M h³ / 12`, the constant of the trapezoidal rule. The constant is attained by `w r = r²`,
-whose residual is `-s (h - s)` with `M = 2`.
+Let $`w : \mathbb{R} \to E` be a curve in a real normed space with derivative $`w'(r)` within
+$`[a, b]` at every $`r \in [a, b]`, and let $`w'` be $`M`-Lipschitz on $`[a, b]`. On a subinterval
+$`[t, t + h]`, the value of $`w` at $`t + s` differs from the linear interpolant of its values at
+the endpoints by $`\|w (t + s) - w t - (s / h) \cdot (w (t + h) - w t)\| \le M s (h - s) / 2` for
+$`0 \le s \le h` ({forward}`TauCeti.norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith`). At
+$`s = h / 2` this is the midpoint interpolation residual $`M h^2 / 8` of
+{forward}`TauCeti.norm_sub_half_smul_add_le_of_lipschitzOnWith`, and integrated over $`s \in [0, h]`
+it gives $`M h^3 / 12`, the constant of the trapezoidal rule. The constant is attained by
+$`w r = r^2`, whose residual is $`-s(h - s)` with $`M = 2`.
 
 The bound is the weighted sum of the forward and the backward first-order Taylor residuals at
-`t + s` (`TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`), with weights `s / h` and
-`1 - s / h` chosen so that the slope terms cancel.
+$`t + s` ({name}`TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`), with weights $`s / h` and
+$`1 - s / h` chosen so that the slope terms cancel.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Section 2.1.4, for the error of polynomial interpolation, whose case of two nodes is
-  `f x - P x = f''(ξ) (x - x₀) (x - x₁) / 2` for a `C²` function; the bound for a Lipschitz
+  $`f x - P x = f''(\xi) (x - x_0) (x - x_1) / 2` for a $`C^2` function; the bound for a Lipschitz
   derivative is proved here.
 -/
 
@@ -42,11 +45,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {w w' : ℝ → E} {a b t h s : ℝ} {M : ℝ≥0}
 
-/-- **The linear interpolation residual.** If `w` has derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]` and `w'` is `M`-Lipschitz on `[a, b]`, then for `a ≤ t`, `0 ≤ s ≤ h` and
-`t + h ≤ b`, the value of `w` at `t + s` differs from the linear interpolant of its values at `t`
-and `t + h` by at most `M s (h - s) / 2`:
-`‖w (t + s) - w t - (s / h) • (w (t + h) - w t)‖ ≤ M s (h - s) / 2`. -/
+/-- *The linear interpolation residual.* If {lean}`w` has derivative $`w'(r)` within $`[a, b]` at
+every $`r \in [a, b]` and {lean}`w'` is {lean}`M`-Lipschitz on $`[a, b]`, then for $`a \le t`,
+$`0 \le s \le h` and $`t + h \le b`, the value of {lean}`w` at $`t + s` differs from the linear
+interpolant of its values at {lean}`t` and $`t + h` by at most {lean}`M * s * (h - s) / 2`:
+$`\|w (t + s) - w t - (s / h) \cdot (w (t + h) - w t)\| \le M s (h - s) / 2`. -/
 theorem norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hM : LipschitzOnWith M w' (Icc a b)) (ht : a ≤ t) (hs : 0 ≤ s) (hsh : s ≤ h)
@@ -78,9 +81,10 @@ theorem norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith
           exact mul_le_mul_of_nonneg_left h₂ (sub_nonneg.2 hq1)
     _ = M * (q * h) * (h - q * h) / 2 := by ring
 
-/-- **The midpoint interpolation residual.** If `w` has derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]` and `w'` is `M`-Lipschitz on `[a, b]`, then for `a ≤ t`, `0 ≤ h` and `t + h ≤ b`,
-`‖w (t + h / 2) - (1 / 2) • (w t + w (t + h))‖ ≤ M h ^ 2 / 8`. -/
+/-- *The midpoint interpolation residual.* If {lean}`w` has derivative $`w'(r)` within $`[a, b]` at
+every $`r \in [a, b]` and {lean}`w'` is {lean}`M`-Lipschitz on $`[a, b]`, then for $`a \le t`,
+$`0 \le h` and $`t + h \le b`, $`\|w (t + h / 2) - (1 / 2) \cdot (w t + w (t + h))\| \le M h^2 / 8`.
+-/
 theorem norm_sub_half_smul_add_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hM : LipschitzOnWith M w' (Icc a b)) (ht : a ≤ t) (hh : 0 ≤ h) (hth : t + h ≤ b) :

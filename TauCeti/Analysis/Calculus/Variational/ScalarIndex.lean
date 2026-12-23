@@ -10,20 +10,23 @@ public import Mathlib.Algebra.QuadraticDiscriminant
 public import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Normed.Group.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationarity and boundary rigidity of a scalar index form
 
-The quadratic index form with coefficients `B` and `C` has density
-`f'² + B f f' + C f²`. Polarization turns a sharp universal lower bound into stationarity.
+The quadratic index form with coefficients $`B` and $`C` has density
+$`f'^2 + B f f' + C f^2`. Polarization turns a sharp universal lower bound into stationarity.
 Integration by parts and normalized power weights then determine its terminal boundary
 coefficient. This supplies the scalar equality argument in reduced-length index comparison.
 
 ## Main results
 
-* `TauCeti.scalarIndex_add_mul`: polarization of the quadratic integral.
-* `TauCeti.scalarIndex_stationary`: stationarity at equality in the lower bound.
-* `TauCeti.scalarIndex_boundary_rigidity`: the terminal coefficient is `1 / c + B c / 2`.
+* {forward}`TauCeti.scalarIndex_add_mul`: polarization of the quadratic integral.
+* {forward}`TauCeti.scalarIndex_stationary`: stationarity at equality in the lower bound.
+* {forward}`TauCeti.scalarIndex_boundary_rigidity`: the terminal coefficient is $`1 / c + B(c) / 2`.
 
 ## References
 
@@ -242,7 +245,8 @@ theorem scalarIndex_add_mul (B C f g : ℝ → ℝ) (c : ℝ)
         intervalIntegral.integral_add hfi (hmi.const_mul _),
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
 
-/-- Continuous coefficients and `C¹` weights give polarization with either interval orientation. -/
+/-- Continuous coefficients and $`C^1` weights give polarization with either interval orientation.
+-/
 theorem scalarIndex_add_mul_of_contDiffOn (B C f g : ℝ → ℝ) (c : ℝ)
     (U : Set ℝ) (hU : IsOpen U) (hKU : Set.uIcc 0 c ⊆ U)
     (hB : ContinuousOn B U) (hC : ContinuousOn C U)
@@ -262,7 +266,7 @@ theorem scalarIndex_add_mul_of_contDiffOn (B C f g : ℝ → ℝ) (c : ℝ)
     hfi hgi hmi t
 
 /-- Equality in a universal scalar index lower bound makes the linear weight stationary against
-every smooth weight vanishing at zero, with either interval orientation, including `c = 0`. -/
+every smooth weight vanishing at zero, with either interval orientation, including $`c = 0`. -/
 theorem scalarIndex_stationary (B C : ℝ → ℝ) (c : ℝ)
     (U : Set ℝ) (hU : IsOpen U) (hKU : Set.uIcc 0 c ⊆ U)
     (hB : ContinuousOn B U) (hC : ContinuousOn C U) (d : ℝ)

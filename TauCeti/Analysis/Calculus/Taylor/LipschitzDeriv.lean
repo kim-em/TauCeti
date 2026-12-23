@@ -10,44 +10,49 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor and quadrature residuals of curves with a Lipschitz derivative
 
-Let `w : ℝ → E` be a curve in a real normed space with derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]`. This file bounds, with sharp constants, the residuals of the elementary Taylor
-expansions and quadrature rules when the last derivative involved is Lipschitz on `[a, b]`. The
-space `E` need not be complete, and the derivatives are taken within `[a, b]`, so they are
-one-sided at the endpoints.
+Let $`w : \mathbb{R} \to E` be a curve in a real normed space with derivative $`w'(r)` within
+$`[a, b]` at every $`r \in [a, b]`. This file bounds, with sharp constants, the residuals of the
+elementary Taylor expansions and quadrature rules when the last derivative involved is Lipschitz on
+$`[a, b]`. The space $`E` need not be complete, and the derivatives are taken within $`[a, b]`, so
+they are one-sided at the endpoints.
 
-* First order, `w'` `M`-Lipschitz: `‖w u - w s - (u - s) • w' s‖ ≤ M (u - s)² / 2` for `s`, `u`
-  in `[a, b]` in either order (`TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`). With `u > s`
-  this is the forward Taylor residual, with `u < s` the backward one, which for `s = t + h`,
-  `u = t` reads `‖w (t + h) - w t - h • w' (t + h)‖ ≤ M h² / 2`
-  (`TauCeti.norm_sub_sub_smul_apply_add_le_of_lipschitzOnWith`). Asymptotically, it suffices
-  that `w` be differentiable near `s` with `w' r - w' s = O(r - s)` as `r → s`: then
-  `w (s + h) - w s - h • w' s = O(h²)` as `h → 0` (`TauCeti.isBigO_add_sub_sub_smul_sq`).
-* Second order, `w'` with derivative `w''` and `w''` `M`-Lipschitz:
-  `‖w u - w s - (u - s) • w' s - ((u - s)² / 2) • w'' s‖ ≤ M |u - s|³ / 6`
-  (`TauCeti.norm_sub_sub_smul_sub_smul_le_of_lipschitzOnWith`).
-* The trapezoidal rule: `‖w (t + h) - w t - (h/2) • (w' t + w' (t + h))‖ ≤ M h³ / 12` for `w''`
-  `M`-Lipschitz (`TauCeti.norm_sub_sub_smul_add_le_of_lipschitzOnWith`).
-* The midpoint rule: `‖w (t + h) - w t - h • w' (t + h/2)‖ ≤ M h³ / 24` for `w''` `M`-Lipschitz
-  (`TauCeti.norm_sub_sub_smul_apply_add_half_le_of_lipschitzOnWith`).
+* First order, $`w'` $`M`-Lipschitz: $`\|w u - w s - (u - s) \cdot w' s\| \le M (u - s)^2 / 2` for
+  $`s`, $`u` in $`[a, b]` in either order
+  ({forward}`TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`). With $`u > s` this is the forward
+  Taylor residual, with $`u < s` the backward one, which for $`s = t + h`, $`u = t` reads
+  $`\|w (t + h) - w t - h \cdot w' (t + h)\| \le M h^2 / 2`
+  ({forward}`TauCeti.norm_sub_sub_smul_apply_add_le_of_lipschitzOnWith`). Asymptotically, it
+  suffices that $`w` be differentiable near $`s` with $`w'(r) - w'(s) = O(r - s)` as $`r \to s`:
+  then $`w (s + h) - w s - h \cdot w' s = O(h^2)` as $`h \to 0`
+  ({forward}`TauCeti.isBigO_add_sub_sub_smul_sq`).
+* Second order, $`w'` with derivative $`w''` and $`w''` $`M`-Lipschitz:
+  $`\|w(u) - w(s) - (u - s) \cdot w'(s) - ((u - s)^2 / 2) \cdot w''(s)\| \le M |u - s|^3 / 6`
+  ({forward}`TauCeti.norm_sub_sub_smul_sub_smul_le_of_lipschitzOnWith`).
+* The trapezoidal rule: $`\|w (t + h) - w t - (h/2) \cdot (w' t + w' (t + h))\| \le M h^3 / 12` for
+  $`w''` $`M`-Lipschitz ({forward}`TauCeti.norm_sub_sub_smul_add_le_of_lipschitzOnWith`).
+* The midpoint rule: $`\|w (t + h) - w t - h \cdot w' (t + h/2)\| \le M h^3 / 24` for $`w''`
+  $`M`-Lipschitz ({forward}`TauCeti.norm_sub_sub_smul_apply_add_half_le_of_lipschitzOnWith`).
 
-The constants are attained by `w r = r²` (first order) and `w r = r³`
-(the second order and the two quadrature rules), and a Lipschitz bound `M` on a derivative holds
-whenever the next derivative has norm at most `M`. For a solution `y` of `y' = f(t, y)`, with
-`w = y` and `w' r = f r (y r)`, these residuals are the parts of the local errors of the Euler,
-trapezoidal and midpoint one-step methods that do not involve the Lipschitz constant of `f`.
+The constants are attained by $`w r = r^2` (first order) and $`w r = r^3`
+(the second order and the two quadrature rules), and a Lipschitz bound $`M` on a derivative holds
+whenever the next derivative has norm at most $`M`. For a solution $`y` of $`y' = f(t, y)`, with
+$`w = y` and $`w'(r) = f(r, y(r))`, these residuals are the parts of the local errors of the Euler,
+trapezoidal and midpoint one-step methods that do not involve the Lipschitz constant of $`f`.
 
 All bounds come from the mean value inequality with a polynomial majorant in
-`TauCeti.Analysis.Calculus.MeanValue`, chiefly its two-sided form
-`TauCeti.norm_image_sub_le_of_norm_deriv_le_mul_abs_sub_pow`.
+{module}`TauCeti.Analysis.Calculus.MeanValue`, chiefly its two-sided form
+{name}`TauCeti.norm_image_sub_le_of_norm_deriv_le_mul_abs_sub_pow`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford (2022), (19) and Section 2.4, for the truncation errors of the Euler, trapezoidal and
   midpoint methods.
 -/
@@ -65,16 +70,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {w w' w'' : ℝ → E} {a b : ℝ} {M : ℝ≥0}
 
-/-- The derivative of `r ↦ w r - (r - s) • v`, the first-order Taylor residual of `w` at `s`
-with the slope `v`. -/
+/-- The derivative of $`r \mapsto w r - (r - s) \cdot v`, the first-order Taylor residual of
+{lean}`w` at {lean}`s` with the slope {lean}`v`. -/
 private lemma hasDerivWithinAt_sub_sub_smul {S : Set ℝ} {r s : ℝ} {v : E}
     (hw : HasDerivWithinAt w (w' r) S r) :
     HasDerivWithinAt (fun ρ ↦ w ρ - (ρ - s) • v) (w' r - v) S r := by
   simpa using hw.fun_sub (((hasDerivAt_id' r).sub_const s).smul_const v).hasDerivWithinAt
 
-/-- **The first-order Taylor residual.** If `w` has derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]` and `w'` is `M`-Lipschitz on `[a, b]`, then for `s`, `u` in `[a, b]`, in either
-order, `‖w u - w s - (u - s) • w' s‖ ≤ M (u - s) ^ 2 / 2`. -/
+/-- *The first-order Taylor residual.* If {lean}`w` has derivative $`w'(r)` within $`[a, b]` at
+every $`r \in [a, b]` and {lean}`w'` is {lean}`M`-Lipschitz on $`[a, b]`, then for {lean}`s`,
+{lean}`u` in $`[a, b]`, in either order, $`\|w u - w s - (u - s) \cdot w' s\| \le M (u - s)^2 / 2`.
+-/
 theorem norm_sub_sub_smul_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hM : LipschitzOnWith M w' (Icc a b)) {s u : ℝ} (hs : s ∈ Icc a b) (hu : u ∈ Icc a b) :
@@ -86,9 +92,9 @@ theorem norm_sub_sub_smul_le_of_lipschitzOnWith
   · rw [sub_self, zero_smul, sub_zero, sub_right_comm]
   · norm_num [sq_abs]
 
-/-- **The backward Taylor residual.** If `w` has derivative `w' r` within `[a, b]` at every
-`r ∈ [a, b]` and `w'` is `M`-Lipschitz on `[a, b]`, then for `t` and `t + h` in `[a, b]`,
-`‖w (t + h) - w t - h • w' (t + h)‖ ≤ M h ^ 2 / 2`. -/
+/-- *The backward Taylor residual.* If {lean}`w` has derivative $`w'(r)` within $`[a, b]` at every
+$`r \in [a, b]` and {lean}`w'` is {lean}`M`-Lipschitz on $`[a, b]`, then for {lean}`t` and $`t + h`
+in $`[a, b]`, $`\|w (t + h) - w t - h \cdot w' (t + h)\| \le M h^2 / 2`. -/
 theorem norm_sub_sub_smul_apply_add_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hM : LipschitzOnWith M w' (Icc a b)) {t h : ℝ} (ht : t ∈ Icc a b) (hth : t + h ∈ Icc a b) :
@@ -100,10 +106,10 @@ theorem norm_sub_sub_smul_apply_add_le_of_lipschitzOnWith
     _ ≤ M * (t - (t + h)) ^ 2 / 2 := norm_sub_sub_smul_le_of_lipschitzOnWith hw hM hth ht
     _ = M * h ^ 2 / 2 := by ring
 
-/-- **The second-order Taylor residual.** If `w` has derivative `w' r` and `w'` has derivative
-`w'' r` within `[a, b]` at every `r ∈ [a, b]`, and `w''` is `M`-Lipschitz on `[a, b]`, then for `s`,
-`u` in `[a, b]`, in either order,
-`‖w u - w s - (u - s) • w' s - ((u - s) ^ 2 / 2) • w'' s‖ ≤ M |u - s| ^ 3 / 6`. -/
+/-- *The second-order Taylor residual.* If {lean}`w` has derivative $`w'(r)` and {lean}`w'` has
+derivative $`w''(r)` within $`[a, b]` at every $`r \in [a, b]`, and {lean}`w''` is
+{lean}`M`-Lipschitz on $`[a, b]`, then for {lean}`s`, {lean}`u` in $`[a, b]`, in either order,
+$`\|w u - w s - (u - s) \cdot w' s - ((u - s)^2 / 2) \cdot w'' s\| \le M |u - s|^3 / 6`. -/
 theorem norm_sub_sub_smul_sub_smul_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hw' : ∀ r ∈ Icc a b, HasDerivWithinAt w' (w'' r) (Icc a b) r)
@@ -127,9 +133,9 @@ theorem norm_sub_sub_smul_sub_smul_le_of_lipschitzOnWith
     abel
   · ring
 
-/-- **The first-order Taylor residual is quadratic.** If `w` has derivative `w' r` at every `r`
-near `s` and `w' r - w' s = O(r - s)` as `r → s`, then `w (s + h) - w s - h • w' s = O(h ^ 2)`
-as `h → 0`. -/
+/-- *The first-order Taylor residual is quadratic.* If {lean}`w` has derivative $`w'(r)` at every
+$`r` near {lean}`s` and $`w'(r) - w'(s) = O(r - s)` as $`r \to s`, then
+$`w (s + h) - w s - h \cdot w' s = O(h^2)` as $`h \to 0`. -/
 theorem isBigO_add_sub_sub_smul_sq {s : ℝ} (hw : ∀ᶠ r in 𝓝 s, HasDerivAt w (w' r) r)
     (hw' : (fun r ↦ w' r - w' s) =O[𝓝 s] fun r ↦ r - s) :
     (fun h ↦ w (s + h) - w s - h • w' s) =O[𝓝 0] fun h ↦ h ^ 2 := by
@@ -157,10 +163,10 @@ theorem isBigO_add_sub_sub_smul_sq {s : ℝ} (hw : ∀ᶠ r in 𝓝 s, HasDerivA
 
 variable {t h : ℝ}
 
-/-- **The trapezoidal rule residual.** If `w` has derivative `w' r` and `w'` has derivative
-`w'' r` within `[a, b]` at every `r ∈ [a, b]`, and `w''` is `M`-Lipschitz on `[a, b]`, then for
-`a ≤ t`, `0 ≤ h` and `t + h ≤ b`,
-`‖w (t + h) - w t - (h / 2) • (w' t + w' (t + h))‖ ≤ M h ^ 3 / 12`. -/
+/-- *The trapezoidal rule residual.* If {lean}`w` has derivative $`w'(r)` and {lean}`w'` has
+derivative $`w''(r)` within $`[a, b]` at every $`r \in [a, b]`, and {lean}`w''` is
+{lean}`M`-Lipschitz on $`[a, b]`, then for $`a \le t`, $`0 \le h` and $`t + h \le b`,
+$`\|w (t + h) - w t - (h / 2) \cdot (w' t + w' (t + h))\| \le M h^3 / 12`. -/
 theorem norm_sub_sub_smul_add_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hw' : ∀ r ∈ Icc a b, HasDerivWithinAt w' (w'' r) (Icc a b) r)
@@ -191,9 +197,10 @@ theorem norm_sub_sub_smul_add_le_of_lipschitzOnWith
   · simp
   · ring
 
-/-- **The midpoint rule residual.** If `w` has derivative `w' r` and `w'` has derivative `w'' r`
-within `[a, b]` at every `r ∈ [a, b]`, and `w''` is `M`-Lipschitz on `[a, b]`, then for `a ≤ t`,
-`0 ≤ h` and `t + h ≤ b`, `‖w (t + h) - w t - h • w' (t + h / 2)‖ ≤ M h ^ 3 / 24`. -/
+/-- *The midpoint rule residual.* If {lean}`w` has derivative $`w'(r)` and {lean}`w'` has derivative
+$`w''(r)` within $`[a, b]` at every $`r \in [a, b]`, and {lean}`w''` is {lean}`M`-Lipschitz on
+$`[a, b]`, then for $`a \le t`, $`0 \le h` and $`t + h \le b`,
+$`\|w (t + h) - w t - h \cdot w' (t + h / 2)\| \le M h^3 / 24`. -/
 theorem norm_sub_sub_smul_apply_add_half_le_of_lipschitzOnWith
     (hw : ∀ r ∈ Icc a b, HasDerivWithinAt w (w' r) (Icc a b) r)
     (hw' : ∀ r ∈ Icc a b, HasDerivWithinAt w' (w'' r) (Icc a b) r)

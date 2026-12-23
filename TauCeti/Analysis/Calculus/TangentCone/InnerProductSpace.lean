@@ -10,26 +10,31 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive tangent cones, normals and nearest points
 
-In a real inner product space, a vector `n` is an outward normal of a set `s` at `y` when
-`⟪n, k - y⟫ ≤ 0` for every `k ∈ s`. Such a normal pairs nonpositively with every positive tangent
-vector of `s` at `y`, since `y` is then a local maximum of `⟪n, ·⟫` on `s`.
+In a real inner product space, a vector $`n` is an outward normal of a set $`s` at $`y` when
+$`\langle n, k - y\rangle \le 0` for every $`k \in s`. Such a normal pairs nonpositively with every
+positive tangent vector of $`s` at $`y`, since $`y` is then a local maximum of
+$`\langle n, \cdot\rangle` on $`s`.
 
-The same first-variation argument applied to the squared distance shows that the residual `M - x`
-from a local nearest point `x` of `s` to `M` is orthogonal to every two-sided tangent vector of `s`
-at `x`. Dually, a retraction onto `s` that is constant along short segments normal to a subspace of
-tangent vectors has derivative the orthogonal projection onto that subspace.
+The same first-variation argument applied to the squared distance shows that the residual $`M - x`
+from a local nearest point $`x` of $`s` to $`M` is orthogonal to every two-sided tangent vector of
+$`s` at $`x`. Dually, a retraction onto $`s` that is constant along short segments normal to a
+subspace of tangent vectors has derivative the orthogonal projection onto that subspace.
 
 ## Main results
 
-* `TauCeti.real_inner_le_zero_of_mem_posTangentConeAt`: an outward normal of a set pairs
+* {forward}`TauCeti.real_inner_le_zero_of_mem_posTangentConeAt`: an outward normal of a set pairs
   nonpositively with its positive tangent vectors.
-* `TauCeti.real_inner_sub_eq_zero_of_isLocalMinOn_dist`: first variation of the distance to a set.
-* `TauCeti.fderiv_eq_starProjection_of_eventually_add_smul`: the derivative of a retraction that is
-  constant along normal segments is an orthogonal projection.
+* {forward}`TauCeti.real_inner_sub_eq_zero_of_isLocalMinOn_dist`: first variation of the distance to
+  a set.
+* {forward}`TauCeti.fderiv_eq_starProjection_of_eventually_add_smul`: the derivative of a retraction
+  that is constant along normal segments is an orthogonal projection.
 -/
 
 public section
@@ -41,8 +46,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace TauCeti
 
-/-- An outward normal `n` of a set `s` at `y`, in the sense that `⟪n, k - y⟫ ≤ 0` for every
-`k ∈ s`, pairs nonpositively with every positive tangent vector of `s` at `y`. -/
+/-- An outward normal {lean}`n` of a set {lean}`s` at {lean}`y`, in the sense that
+$`\langle n, k - y\rangle \le 0` for every $`k \in s`, pairs nonpositively with every positive
+tangent vector of {lean}`s` at {lean}`y`. -/
 theorem real_inner_le_zero_of_mem_posTangentConeAt {s : Set E} {y n w : E}
     (hn : ∀ k ∈ s, ⟪n, k - y⟫ ≤ 0) (hw : w ∈ posTangentConeAt s y) : ⟪n, w⟫ ≤ 0 := by
   have hmax : IsLocalMaxOn (innerSL ℝ n) s y :=
@@ -50,9 +56,9 @@ theorem real_inner_le_zero_of_mem_posTangentConeAt {s : Set E} {y n w : E}
       simpa [innerSL_apply_apply, inner_sub_right] using hn k hk
   simpa using hmax.hasFDerivWithinAt_nonpos (innerSL ℝ n).hasFDerivWithinAt hw
 
-/-- **First variation of the distance to a set.** If `x` is, locally in `s`, a nearest point of `s`
-to `M`, the residual `M - x` is orthogonal to every vector `w` such that `w` and `-w` are positive
-tangent vectors of `s` at `x`. -/
+/-- *First variation of the distance to a set.* If {lean}`x` is, locally in {lean}`s`, a nearest
+point of {lean}`s` to {lean}`M`, the residual $`M - x` is orthogonal to every vector {lean}`w` such
+that {lean}`w` and $`-w` are positive tangent vectors of {lean}`s` at {lean}`x`. -/
 theorem real_inner_sub_eq_zero_of_isLocalMinOn_dist {s : Set E} {x M w : E}
     (h : IsLocalMinOn (dist M) s x) (hw : w ∈ posTangentConeAt s x)
     (hw' : -w ∈ posTangentConeAt s x) : ⟪M - x, w⟫ = 0 := by
@@ -68,10 +74,11 @@ theorem real_inner_sub_eq_zero_of_isLocalMinOn_dist {s : Set E} {x M w : E}
   rw [← neg_sub, inner_neg_left, neg_eq_zero]
   exact h0
 
-/-- **The derivative of a retraction that is constant along normal segments.** Let `K` be a
-subspace of tangent vectors of `s` at `x ∈ s`. If `r` is differentiable at `x`, fixes every point
-of `s`, and satisfies `r (x + t • v) = x` for every `v` orthogonal to `K` and every small `t`, then
-its derivative at `x` is the orthogonal projection onto `K`. -/
+/-- *The derivative of a retraction that is constant along normal segments.* Let {lean}`K` be a
+subspace of tangent vectors of {lean}`s` at $`x \in s`. If {lean}`r` is differentiable at {lean}`x`,
+fixes every point of {lean}`s`, and satisfies $`r (x + t \cdot v) = x` for every $`v` orthogonal to
+{lean}`K` and every small $`t`, then its derivative at {lean}`x` is the orthogonal projection onto
+{lean}`K`. -/
 theorem fderiv_eq_starProjection_of_eventually_add_smul {s : Set E} {r : E → E} {x : E}
     (K : Submodule ℝ E) [K.HasOrthogonalProjection] (hK : (K : Set E) ⊆ tangentConeAt ℝ s x)
     (hr : DifferentiableAt ℝ r x) (hrs : EqOn r id s) (hx : x ∈ s)

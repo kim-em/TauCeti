@@ -8,43 +8,47 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Lojasiewicz
 public import TauCeti.Dynamics.Flow.Stable.Retraction
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable sets of a Łojasiewicz critical set of a negative gradient flow
 
-Let `φ` be a negative gradient flow of a differentiable function `f` on a real Hilbert space
-(`Flow.IsNegativeGradient`), and let `C` be a compact set of rest points of `φ` on which `f`
-takes the value `b`. Suppose that `f` satisfies a **Łojasiewicz gradient inequality** on a
-neighbourhood `U` of `C`:
+Let $`\varphi` be a negative gradient flow of a differentiable function $`f` on a real Hilbert space
+({name}`Flow.IsNegativeGradient`), and let $`C` be a compact set of rest points of $`\varphi` on
+which $`f` takes the value $`b`. Suppose that $`f` satisfies a *Łojasiewicz gradient inequality* on
+a neighbourhood $`U` of $`C`:
 
-`‖∇f(y)‖ ≥ c (f(y) - b) ^ θ` for `y ∈ U` with `f(y) ≥ b`, where `c > 0` and `θ < 1`.
+$`\|\nabla f(y)\| \ge c (f(y) - b)^{\theta}` for $`y \in U` with $`f(y) \ge b`, where $`c > 0` and
+$`\theta < 1`.
 
-Then the stable set `⋃ p ∈ C, stableSet φ p` of `C`, the points whose forward orbits converge to a
-point of `C`, behaves as follows.
+Then the stable set $`\bigcup_{p \in C} \operatorname{stableSet}(\varphi, p)` of $`C`, the points
+whose forward orbits converge to a point of $`C`, behaves as follows.
 
-* On it, the time-`t` maps converge locally uniformly, as `t → ∞`, to the map sending a point to
-  the limit of its orbit
-  (`Flow.IsNegativeGradient.tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz`), and this limit
-  map is continuous (`Flow.IsNegativeGradient.continuousOn_limUnder_of_lojasiewicz`). On compact
-  subsets of the stable set the convergence is uniform
-  (`Flow.IsNegativeGradient.tendstoUniformlyOn_limUnder_of_lojasiewicz`).
-* It strong deformation retracts onto `C`
-  (`Flow.IsNegativeGradient.exists_strong_deformation_retraction_of_lojasiewicz`).
+* On it, the time-$`t` maps converge locally uniformly, as $`t \to \infty`, to the map sending a
+  point to the limit of its orbit
+  ({forward}`Flow.IsNegativeGradient.tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz`), and this
+  limit map is continuous ({forward}`Flow.IsNegativeGradient.continuousOn_limUnder_of_lojasiewicz`).
+  On compact subsets of the stable set the convergence is uniform
+  ({forward}`Flow.IsNegativeGradient.tendstoUniformlyOn_limUnder_of_lojasiewicz`).
+* It strong deformation retracts onto $`C`
+  ({forward}`Flow.IsNegativeGradient.exists_strong_deformation_retraction_of_lojasiewicz`).
 
 The input is the finite-length bound for gradient trajectories
-(`IsIntegralCurveOn.norm_sub_le_of_lojasiewicz`): an orbit segment in `U` along which `f ≥ b`
-moves by at most `(f(x) - b) ^ (1 - θ) / (c (1 - θ))`
-(`Flow.IsNegativeGradient.dist_apply_le_of_lojasiewicz`). The topological consequences of such a
-bound hold for every flow with a Lyapunov function and are proved in
-`TauCeti.Dynamics.Flow.Stable.Retraction`. The exponent `θ` may exceed `1 / 2`, so degenerate
-critical sets are allowed. The Łojasiewicz inequality, which holds near every critical point of
-a real analytic function and for the norm square of a moment map, is a hypothesis here.
+({name}`IsIntegralCurveOn.norm_sub_le_of_lojasiewicz`): an orbit segment in $`U` along which
+$`f \ge b` moves by at most $`(f(x) - b)^{1 - \theta} / (c (1 - \theta))`
+({forward}`Flow.IsNegativeGradient.dist_apply_le_of_lojasiewicz`). The topological consequences of
+such a bound hold for every flow with a Lyapunov function and are proved in
+{module}`TauCeti.Dynamics.Flow.Stable.Retraction`. The exponent $`\theta` may exceed $`1 / 2`, so
+degenerate critical sets are allowed. The Łojasiewicz inequality, which holds near every critical
+point of a real analytic function and for the norm square of a moment map, is a hypothesis here.
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568, proof of Theorem 1.1.
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
 -/
 
@@ -58,10 +62,10 @@ namespace Flow.IsNegativeGradient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {φ : _root_.Flow ℝ E} {f : E → ℝ} {C U : Set E} {b c θ : ℝ}
 
-/-- **Displacement of an orbit segment under a Łojasiewicz inequality.** If `f` satisfies
-`‖∇f‖ ≥ c (f - b) ^ θ` on `U`, with `c > 0` and `θ < 1`, then an orbit segment of the negative
-gradient flow that lies in `U` and ends with `f ≥ b` moves by at most
-`(f(x) - b) ^ (1 - θ) / (c (1 - θ))`. -/
+/-- *Displacement of an orbit segment under a Łojasiewicz inequality.* If {lean}`f` satisfies
+$`\|\nabla f\| \ge c (f - b)^{\theta}` on {lean}`U`, with $`c > 0` and $`\theta < 1`, then an orbit
+segment of the negative gradient flow that lies in {lean}`U` and ends with $`f \ge b` moves by at
+most $`(f(x) - b)^{1 - \theta} / (c (1 - \theta))`. -/
 theorem dist_apply_le_of_lojasiewicz (hφ : IsNegativeGradient φ f) (hf : Differentiable ℝ f)
     (hc : 0 < c) (hθ : θ < 1) (hL : ∀ y ∈ U, b ≤ f y → c * (f y - b) ^ θ ≤ ‖∇ f y‖) {x : E}
     {T : ℝ} (hT : 0 ≤ T) (hU : ∀ t ∈ Icc 0 T, φ t x ∈ U) (hb : b ≤ f (φ T x)) :
@@ -89,10 +93,10 @@ private theorem forall_dist_apply_le :
       dist (φ T x) x ≤ (f x - b) ^ (1 - θ) / (c * (1 - θ)) :=
   fun _ _ hT hxU hb ↦ dist_apply_le_of_lojasiewicz hφ hf hc hθ hL hT hxU hb
 
-/-- **Orbits converge locally uniformly on the stable set of a Łojasiewicz critical set.** If `f`
-satisfies a Łojasiewicz inequality near the compact set `C`, on which `f = b`, then on the stable
-set of `C` the time maps of the negative gradient flow converge locally uniformly to the limit
-map `x ↦ limUnder atTop (φ · x)` as `t → ∞`. -/
+/-- *Orbits converge locally uniformly on the stable set of a Łojasiewicz critical set.* If
+{lean}`f` satisfies a Łojasiewicz inequality near the compact set {lean}`C`, on which $`f = b`, then
+on the stable set of {lean}`C` the time maps of the negative gradient flow converge locally
+uniformly to the limit map {lean}`fun x ↦ limUnder atTop (φ · x)` as $`t \to \infty`. -/
 theorem tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz :
     TendstoLocallyUniformlyOn (fun t x ↦ φ t x) (fun x ↦ limUnder atTop fun t ↦ φ t x) atTop
       (⋃ p ∈ C, φ.stableSet p) :=
@@ -101,11 +105,11 @@ theorem tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz :
     ((TauCeti.tendsto_rpow_div_const_nhds_zero (sub_pos.2 hθ) _).mono_left nhdsWithin_le_nhds)
     (forall_dist_apply_le hφ hf hc hθ hL)
 
-/-- **Orbits converge uniformly on compact subsets of the stable set of a Łojasiewicz critical
-set.** Under the hypotheses of
-`Flow.IsNegativeGradient.tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz`, the time maps of the
-negative gradient flow converge to the limit map uniformly on every compact subset of the stable
-set of `C`. -/
+/-- *Orbits converge uniformly on compact subsets of the stable set of a Łojasiewicz critical set.*
+Under the hypotheses of
+{name}`Flow.IsNegativeGradient.tendstoLocallyUniformlyOn_limUnder_of_lojasiewicz`, the time maps of
+the negative gradient flow converge to the limit map uniformly on every compact subset of the stable
+set of {lean}`C`. -/
 theorem tendstoUniformlyOn_limUnder_of_lojasiewicz {K : Set E} (hK : IsCompact K)
     (hKS : K ⊆ ⋃ p ∈ C, φ.stableSet p) :
     TendstoUniformlyOn (fun t x ↦ φ t x) (fun x ↦ limUnder atTop fun t ↦ φ t x) atTop K :=
@@ -114,9 +118,9 @@ theorem tendstoUniformlyOn_limUnder_of_lojasiewicz {K : Set E} (hK : IsCompact K
     ((TauCeti.tendsto_rpow_div_const_nhds_zero (sub_pos.2 hθ) _).mono_left nhdsWithin_le_nhds)
     (forall_dist_apply_le hφ hf hc hθ hL) hK hKS
 
-/-- **The limit map is continuous on the stable set of a Łojasiewicz critical set.** If `f`
-satisfies a Łojasiewicz inequality near the compact set `C`, on which `f = b`, then the map
-sending a point of the stable set of `C` to the limit of its orbit under the negative gradient
+/-- *The limit map is continuous on the stable set of a Łojasiewicz critical set.* If {lean}`f`
+satisfies a Łojasiewicz inequality near the compact set {lean}`C`, on which $`f = b`, then the map
+sending a point of the stable set of {lean}`C` to the limit of its orbit under the negative gradient
 flow is continuous on that stable set. -/
 theorem continuousOn_limUnder_of_lojasiewicz :
     ContinuousOn (fun x ↦ limUnder atTop fun t ↦ φ t x) (⋃ p ∈ C, φ.stableSet p) :=
@@ -125,10 +129,11 @@ theorem continuousOn_limUnder_of_lojasiewicz :
     ((TauCeti.tendsto_rpow_div_const_nhds_zero (sub_pos.2 hθ) _).mono_left nhdsWithin_le_nhds)
     (forall_dist_apply_le hφ hf hc hθ hL)
 
-/-- **The stable set of a Łojasiewicz critical set deformation retracts onto it.** Let `C` be a
-compact set of rest points of the negative gradient flow of `f`, on which `f = b`, and suppose
-`‖∇f‖ ≥ c (f - b) ^ θ` with `c > 0` and `θ < 1` near `C` wherever `f ≥ b`. Then the stable set
-`⋃ p ∈ C, stableSet φ p` strong deformation retracts onto `C`. -/
+/-- *The stable set of a Łojasiewicz critical set deformation retracts onto it.* Let {lean}`C` be a
+compact set of rest points of the negative gradient flow of {lean}`f`, on which $`f = b`, and
+suppose $`\|\nabla f\| \ge c (f - b)^{\theta}` with $`c > 0` and $`\theta < 1` near {lean}`C`
+wherever $`f \ge b`. Then the stable set {lean}`⋃ p ∈ C, stableSet φ p` strong deformation retracts
+onto {lean}`C`. -/
 theorem exists_strong_deformation_retraction_of_lojasiewicz
     (hfix : ∀ p ∈ C, ∀ t, φ t p = p) :
     ∃ r : C(↥(⋃ p ∈ C, φ.stableSet p), C),

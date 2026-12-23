@@ -10,63 +10,69 @@ public import TauCeti.Analysis.Calculus.Morse.Convergence
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.Calculus.Lojasiewicz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite length of gradient trajectories under a Łojasiewicz inequality
 
-Let `γ` be a negative gradient trajectory of `f : E → ℝ` in a real Hilbert space, so that
-`γ' = -∇f(γ)`, and suppose that along `γ` the values of `f` stay above `b` and satisfy the
-**Łojasiewicz gradient inequality**
+Let $`\gamma` be a negative gradient trajectory of $`f : E \to \mathbb{R}` in a real Hilbert space,
+so that $`\gamma' = -\nabla f(\gamma)`, and suppose that along $`\gamma` the values of $`f` stay
+above $`b` and satisfy the *Łojasiewicz gradient inequality*
 
-`‖∇f(γ(t))‖ ≥ c (f(γ(t)) - b) ^ θ`,  with `c > 0` and `θ < 1`.
+$`\|\nabla f(\gamma(t))\| \ge c (f(\gamma(t)) - b)^{\theta}`,  with $`c > 0` and $`\theta < 1`.
 
-Then `γ` has **finite length**: with `K = c (1 - θ)`,
+Then $`\gamma` has *finite length*: with $`K = c (1 - \theta)`,
 
-`∫_{t₀}^{t₁} ‖∇f(γ(t))‖ dt ≤ ((f(γ(t₀)) - b) ^ (1 - θ) - (f(γ(t₁)) - b) ^ (1 - θ)) / K`,
+$`\int_{t_0}^{t_1} \|\nabla f(\gamma(t))\| dt \le ((f(\gamma(t_0)) - b)^{1 - \theta} - (f(\gamma(t_1)) - b)^{1 - \theta}) / K`,
 
-and on a forward half-line `∫_{t₀}^∞ ‖∇f(γ(t))‖ dt ≤ (f(γ(t₀)) - b) ^ (1 - θ) / K`. Consequently
-the values `f(γ(t))` decrease to `b`, the trajectory converges to a single point `p`, and its tail
-obeys the explicit bound `‖γ(t) - p‖ ≤ (f(γ(t)) - b) ^ (1 - θ) / K`. When `∇ f` is continuous at
-`p`, the limit is a critical point (`IsIntegralCurveOn.gradient_eq_zero_of_tendsto`). Unlike the
-convergence theorem of `TauCeti.Analysis.Calculus.Morse.Convergence`, nothing is assumed about the
-critical locus: the gradient inequality excludes a trajectory spiralling towards a continuum of
-critical points, the phenomenon that a merely smooth `f` permits. The exponent `θ` is not assumed
-to be `1 / 2`, so degenerate critical points such as that of `x ↦ x⁴`, for which
-`|∇f| = 4 |f| ^ (3 / 4)`, are covered.
+and on a forward half-line
+$`\int_{t_0}^{\infty} \|\nabla f(\gamma(t))\| dt \le (f(\gamma(t_0)) - b)^{1 - \theta} / K`.
+Consequently the values $`f(\gamma(t))` decrease to $`b`, the trajectory converges to a single point
+$`p`, and its tail obeys the explicit bound
+$`\|\gamma(t) - p\| \le (f(\gamma(t)) - b)^{1 - \theta} / K`. When $`\nabla f` is continuous at
+$`p`, the limit is a critical point ({name}`IsIntegralCurveOn.gradient_eq_zero_of_tendsto`). Unlike
+the convergence theorem of {module}`TauCeti.Analysis.Calculus.Morse.Convergence`, nothing is assumed
+about the critical locus: the gradient inequality excludes a trajectory spiralling towards a
+continuum of critical points, the phenomenon that a merely smooth $`f` permits. The exponent
+$`\theta` is not assumed to be $`1 / 2`, so degenerate critical points such as that of
+$`x \mapsto x^4`, for which $`|\nabla f| = 4 |f|^{3 / 4}`, are covered.
 
 ## The argument
 
-Write `e(t) = f(γ(t)) - b ≥ 0` and `g(t) = ‖∇f(γ(t))‖`, so that `e' = -g²` and `c e ^ θ ≤ g`.
-The **Łojasiewicz potential** `Φ(t) = -e(t) ^ (1 - θ) / K` has right derivative
-`e ^ (-θ) g² / c`, which is at least `g`: where `e > 0` this is the chain rule together with the
-gradient inequality, and once `e` vanishes it stays zero, since `e` is antitone and nonnegative,
-so that both `Φ` and `g` vanish from then on. A function whose right derivative dominates `g` grows
-at least by the integral of `g`, and dominates the displacement of any curve with speed at most
-`g`. These two scalar statements
-(`TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` and
-`TauCeti.norm_sub_le_rpow_sub_rpow_of_lojasiewicz`, in `TauCeti.Analysis.Calculus.Lojasiewicz`)
-use nothing about gradients or about the norm in which `g` is measured. For a gradient trajectory
-of a Riemannian metric read in a chart, `g` is the metric norm of the gradient, and the
-displacement bound applies to the curve divided by a constant comparing the chart norm with the
-metric.
+Write $`e(t) = f(\gamma(t)) - b \ge 0` and $`g(t) = \|\nabla f(\gamma(t))\|`, so that $`e' = -g^2`
+and $`c e^{\theta} \le g`. The *Łojasiewicz potential* $`\Phi(t) = -e(t)^{1 - \theta} / K` has right
+derivative $`e^{-\theta} g^2 / c`, which is at least $`g`: where $`e > 0` this is the chain rule
+together with the gradient inequality, and once $`e` vanishes it stays zero, since $`e` is antitone
+and nonnegative, so that both $`\Phi` and $`g` vanish from then on. A function whose right
+derivative dominates $`g` grows at least by the integral of $`g`, and dominates the displacement of
+any curve with speed at most $`g`. These two scalar statements
+({name}`TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz` and
+{name}`TauCeti.norm_sub_le_rpow_sub_rpow_of_lojasiewicz`, in
+{module}`TauCeti.Analysis.Calculus.Lojasiewicz`) use nothing about gradients or about the norm in
+which $`g` is measured. For a gradient trajectory of a Riemannian metric read in a chart, $`g` is
+the metric norm of the gradient, and the displacement bound applies to the curve divided by a
+constant comparing the chart norm with the metric.
 
 ## Main results
 
-* `IsIntegralCurveOn.integral_norm_gradient_le_of_lojasiewicz`,
-  `IsIntegralCurveOn.norm_sub_le_of_lojasiewicz`: the length and displacement bounds for a
+* {forward}`IsIntegralCurveOn.integral_norm_gradient_le_of_lojasiewicz`,
+  {forward}`IsIntegralCurveOn.norm_sub_le_of_lojasiewicz`: the length and displacement bounds for a
   negative gradient trajectory on a compact time interval.
-* `IsIntegralCurveOn.integrableOn_norm_gradient_Ioi_of_lojasiewicz`,
-  `IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz`: a forward trajectory has
-  finite length, bounded by `(f(γ(t₀)) - b) ^ (1 - θ) / (c (1 - θ))`.
-* `IsIntegralCurveOn.tendsto_comp_atTop_of_lojasiewicz`: the values of `f` along it tend to `b`.
-* `IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz`: it converges to a single point, with
-  the tail bound `‖γ(t) - p‖ ≤ (f(γ(t)) - b) ^ (1 - θ) / (c (1 - θ))`.
+* {forward}`IsIntegralCurveOn.integrableOn_norm_gradient_Ioi_of_lojasiewicz`,
+  {forward}`IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz`: a forward trajectory
+  has finite length, bounded by $`(f(\gamma(t_0)) - b)^{1 - \theta} / (c (1 - \theta))`.
+* {forward}`IsIntegralCurveOn.tendsto_comp_atTop_of_lojasiewicz`: the values of $`f` along it tend
+  to $`b`.
+* {forward}`IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz`: it converges to a single point,
+  with the tail bound $`\|\gamma(t) - p\| \le (f(\gamma(t)) - b)^{1 - \theta} / (c (1 - \theta))`.
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568, proof of Theorem 1.1.
 -/
 
@@ -84,10 +90,10 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → ℝ} {γ : ℝ → E} {t₀ t₁ b c θ : ℝ}
 
-/-- **Finite length of a gradient trajectory on a compact time interval.** If along a negative
-gradient trajectory `f` stays above `b` and `‖∇f‖ ≥ c (f - b) ^ θ` with `c > 0` and `θ < 1`,
-then its length during `[t₀, t₁]` is at most
-`((f(γ(t₀)) - b) ^ (1 - θ) - (f(γ(t₁)) - b) ^ (1 - θ)) / (c (1 - θ))`. -/
+/-- *Finite length of a gradient trajectory on a compact time interval.* If along a negative
+gradient trajectory {lean}`f` stays above {lean}`b` and $`\|\nabla f\| \ge c (f - b)^{\theta}` with
+$`c > 0` and $`\theta < 1`, then its length during $`[t_0, t_1]` is at most
+$`((f(\gamma(t_0)) - b)^{1 - \theta} - (f(\gamma(t_1)) - b)^{1 - \theta}) / (c (1 - \theta))`. -/
 theorem integral_norm_gradient_le_of_lojasiewicz (ht : t₀ ≤ t₁)
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Icc t₀ t₁))
     (hf : ∀ t ∈ Icc t₀ t₁, DifferentiableAt ℝ f (γ t)) (hc : 0 < c) (hθ : θ < 1)
@@ -99,9 +105,10 @@ theorem integral_norm_gradient_le_of_lojasiewicz (ht : t₀ ≤ t₁)
     (fun t ht ↦ (hγ.hasDerivWithinAt_comp_neg_gradient ht (hf t ht)).sub_const b)
     (fun t ht ↦ sub_nonneg.mpr (hb t ht)) hL
 
-/-- **Displacement of a gradient trajectory on a compact time interval.** Under the hypotheses of
-`IsIntegralCurveOn.integral_norm_gradient_le_of_lojasiewicz`, the trajectory moves by at most
-`((f(γ(t₀)) - b) ^ (1 - θ) - (f(γ(t₁)) - b) ^ (1 - θ)) / (c (1 - θ))` during `[t₀, t₁]`. -/
+/-- *Displacement of a gradient trajectory on a compact time interval.* Under the hypotheses of
+{name}`IsIntegralCurveOn.integral_norm_gradient_le_of_lojasiewicz`, the trajectory moves by at most
+$`((f(\gamma(t_0)) - b)^{1 - \theta} - (f(\gamma(t_1)) - b)^{1 - \theta}) / (c (1 - \theta))` during
+$`[t_0, t_1]`. -/
 theorem norm_sub_le_of_lojasiewicz (ht : t₀ ≤ t₁)
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Icc t₀ t₁))
     (hf : ∀ t ∈ Icc t₀ t₁, DifferentiableAt ℝ f (γ t)) (hc : 0 < c) (hθ : θ < 1)
@@ -121,7 +128,8 @@ variable (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici t₀))
   (hL : ∀ t ∈ Ici t₀, c * (f (γ t) - b) ^ θ ≤ ‖∇ f (γ t)‖)
 include hγ hf hc hθ hb hL
 
-/-- The length bound on `[t, u] ⊆ [t₀, ∞)`, after discarding the nonnegative final term. -/
+/-- The length bound on $`[t, u] \subseteq [t_0, \infty)`, after discarding the nonnegative final
+term. -/
 private theorem integral_norm_gradient_le_of_lojasiewicz_of_le {t u : ℝ} (ht : t₀ ≤ t)
     (htu : t ≤ u) :
     ∫ s in t..u, ‖∇ f (γ s)‖ ≤ (f (γ t) - b) ^ (1 - θ) / (c * (1 - θ)) := by
@@ -131,7 +139,8 @@ private theorem integral_norm_gradient_le_of_lojasiewicz_of_le {t u : ℝ} (ht :
   gcongr
   exact sub_le_self _ (Real.rpow_nonneg (sub_nonneg.mpr (hb u (ht.trans htu))) _)
 
-/-- The displacement bound on `[t, u] ⊆ [t₀, ∞)`, after discarding the nonnegative final term. -/
+/-- The displacement bound on $`[t, u] \subseteq [t_0, \infty)`, after discarding the nonnegative
+final term. -/
 private theorem norm_sub_le_of_lojasiewicz_of_le {t u : ℝ} (ht : t₀ ≤ t) (htu : t ≤ u) :
     ‖γ u - γ t‖ ≤ (f (γ t) - b) ^ (1 - θ) / (c * (1 - θ)) := by
   have hsub : Icc t u ⊆ Ici t₀ := fun s hs ↦ mem_Ici.mpr (ht.trans hs.1)
@@ -140,8 +149,8 @@ private theorem norm_sub_le_of_lojasiewicz_of_le {t u : ℝ} (ht : t₀ ≤ t) (
   gcongr
   exact sub_le_self _ (Real.rpow_nonneg (sub_nonneg.mpr (hb u (ht.trans htu))) _)
 
-/-- **A forward gradient trajectory satisfying a Łojasiewicz inequality has finite length**: its
-speed `‖∇f(γ(t))‖` is integrable on `(t₀, ∞)`. -/
+/-- *A forward gradient trajectory satisfying a Łojasiewicz inequality has finite length*: its
+speed $`\|\nabla f(\gamma(t))\|` is integrable on $`(t_0, \infty)`. -/
 theorem integrableOn_norm_gradient_Ioi_of_lojasiewicz :
     IntegrableOn (fun t ↦ ‖∇ f (γ t)‖) (Ioi t₀) := by
   refine integrableOn_Ioi_of_intervalIntegral_norm_bounded
@@ -155,9 +164,9 @@ theorem integrableOn_norm_gradient_Ioi_of_lojasiewicz :
     simpa only [norm_norm, id] using
       integral_norm_gradient_le_of_lojasiewicz_of_le hγ hf hc hθ hb hL le_rfl hT
 
-/-- **The Łojasiewicz length bound on a half-line.** A forward negative gradient trajectory along
-which `f ≥ b` and `‖∇f‖ ≥ c (f - b) ^ θ`, with `c > 0` and `θ < 1`, has length at most
-`(f(γ(t₀)) - b) ^ (1 - θ) / (c (1 - θ))`. -/
+/-- *The Łojasiewicz length bound on a half-line.* A forward negative gradient trajectory along
+which $`f \ge b` and $`\|\nabla f\| \ge c (f - b)^{\theta}`, with $`c > 0` and $`\theta < 1`, has
+length at most $`(f(\gamma(t_0)) - b)^{1 - \theta} / (c (1 - \theta))`. -/
 theorem integral_Ioi_norm_gradient_le_of_lojasiewicz :
     ∫ t in Ioi t₀, ‖∇ f (γ t)‖ ≤ (f (γ t₀) - b) ^ (1 - θ) / (c * (1 - θ)) :=
   le_of_tendsto
@@ -168,9 +177,9 @@ theorem integral_Ioi_norm_gradient_le_of_lojasiewicz :
       exact integral_norm_gradient_le_of_lojasiewicz_of_le hγ hf hc hθ hb hL le_rfl hT)
 
 omit hθ in
-/-- **The values of `f` along the trajectory tend to `b`.** While `f(γ(t)) ≥ b + ε`, the gradient
-inequality keeps the speed above a positive constant, so `f` would drop without bound. Here the
-exponent `θ` may be arbitrary. -/
+/-- *The values of {lean}`f` along the trajectory tend to {lean}`b`.* While
+$`f(\gamma(t)) \ge b + \varepsilon`, the gradient inequality keeps the speed above a positive
+constant, so {lean}`f` would drop without bound. Here the exponent {lean}`θ` may be arbitrary. -/
 theorem tendsto_comp_atTop_of_lojasiewicz :
     Tendsto (fun t ↦ f (γ t)) atTop (𝓝 b) := by
   have hanti : AntitoneOn (fun t ↦ f (γ t)) (Ici t₀) :=
@@ -215,10 +224,10 @@ theorem tendsto_comp_atTop_of_lojasiewicz :
     ring
   nlinarith [sq_pos_of_pos hκpos]
 
-/-- **A forward gradient trajectory satisfying a Łojasiewicz inequality converges to a single
-point**, and its tail obeys `‖γ(t) - p‖ ≤ (f(γ(t)) - b) ^ (1 - θ) / (c (1 - θ))` for every
-`t ≥ t₀`. The limit is a critical point of `f` wherever the gradient is continuous at it, by
-`IsIntegralCurveOn.gradient_eq_zero_of_tendsto`. -/
+/-- *A forward gradient trajectory satisfying a Łojasiewicz inequality converges to a single point*,
+and its tail obeys $`\|\gamma(t) - p\| \le (f(\gamma(t)) - b)^{1 - \theta} / (c (1 - \theta))` for
+every $`t \ge t_0`. The limit is a critical point of {lean}`f` wherever the gradient is continuous
+at it, by {name}`IsIntegralCurveOn.gradient_eq_zero_of_tendsto`. -/
 theorem exists_tendsto_atTop_of_lojasiewicz :
     ∃ p, Tendsto γ atTop (𝓝 p) ∧
       ∀ t ∈ Ici t₀, ‖γ t - p‖ ≤ (f (γ t) - b) ^ (1 - θ) / (c * (1 - θ)) := by

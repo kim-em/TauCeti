@@ -11,29 +11,34 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shears of the plane
 
-For a function `g : ℝ → ℝ` the **shear** `(x, y) ↦ (x, y + g x)` of the plane `ℝ²`
-(`TauCeti.planeShear`) has inverse the shear along `-g`, and shears compose by adding their
-functions (`TauCeti.planeShear_planeShear`). For continuous `g` it is a homeomorphism
-(`TauCeti.planeShearHomeomorph`), and for measurable `g` a measurable equivalence
-(`TauCeti.planeShearMeasurableEquiv`) that preserves Lebesgue measure
-(`TauCeti.measurePreserving_planeShear`). Where `g` is differentiable the derivative of the shear is
-`v ↦ v + g'(x) v₀ e₁` (`TauCeti.hasFDerivAt_planeShear`), with determinant `1`
-(`TauCeti.det_fderiv_planeShear`), and the chain rule reads
-`D(f ∘ φ)(p) v = Df(φ p) v + g'(x) v₀ Df(φ p) e₁` (`TauCeti.fderiv_comp_planeShear_apply`).
+For a function $`g : \mathbb{R} \to \mathbb{R}` the *shear* $`(x, y) \mapsto (x, y + g x)` of the
+plane $`\mathbb{R}^2` ({forward}`TauCeti.planeShear`) has inverse the shear along $`-g`, and shears
+compose by adding their functions ({forward}`TauCeti.planeShear_planeShear`). For continuous $`g` it
+is a homeomorphism ({forward}`TauCeti.planeShearHomeomorph`), and for measurable $`g` a measurable
+equivalence ({forward}`TauCeti.planeShearMeasurableEquiv`) that preserves Lebesgue measure
+({forward}`TauCeti.measurePreserving_planeShear`). Where $`g` is differentiable the derivative of
+the shear is $`v \mapsto v + g'(x) v_0 e_1` ({forward}`TauCeti.hasFDerivAt_planeShear`), with
+determinant $`1` ({forward}`TauCeti.det_fderiv_planeShear`), and the chain rule reads
+$`D(f \circ \varphi)(p)(v) = Df(\varphi(p))(v) + g'(x) v_0 Df(\varphi(p))(e_1)`
+({forward}`TauCeti.fderiv_comp_planeShear_apply`).
 
 ## Main declarations
 
-* `TauCeti.planeShear g`: the shear `(x, y) ↦ (x, y + g x)`, with inverse `planeShear (-g)`.
-* `TauCeti.planeShearHomeomorph`, `TauCeti.planeShearMeasurableEquiv`: the shear as a homeomorphism
-  and as a measurable equivalence.
-* `TauCeti.measurePreserving_planeShear`: the shear preserves Lebesgue measure.
-* `TauCeti.hasFDerivAt_planeShear`, `TauCeti.det_fderiv_planeShear`: its derivative, of determinant
-  `1`.
-* `TauCeti.fderiv_comp_planeShear_apply`: the chain rule for precomposition with the shear.
+* {forward_lean}`TauCeti.planeShear g`: the shear $`(x, y) \mapsto (x, y + g x)`, with inverse
+  {forward_lean (ns := TauCeti)}`planeShear (-g)`.
+* {forward}`TauCeti.planeShearHomeomorph`, {forward}`TauCeti.planeShearMeasurableEquiv`: the shear
+  as a homeomorphism and as a measurable equivalence.
+* {forward}`TauCeti.measurePreserving_planeShear`: the shear preserves Lebesgue measure.
+* {forward}`TauCeti.hasFDerivAt_planeShear`, {forward}`TauCeti.det_fderiv_planeShear`: its
+  derivative, of determinant $`1`.
+* {forward}`TauCeti.fderiv_comp_planeShear_apply`: the chain rule for precomposition with the shear.
 -/
 
 public section
@@ -44,7 +49,8 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- The **shear** `(x, y) ↦ (x, y + g x)` of the plane along a function `g : ℝ → ℝ`. -/
+/-- The *shear* $`(x, y) \mapsto (x, y + g x)` of the plane along a function
+$`g : \mathbb{R} \to \mathbb{R}`. -/
 def planeShear (g : ℝ → ℝ) (p : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
   p + g (p 0) • EuclideanSpace.single 1 1
 
@@ -84,7 +90,7 @@ theorem planeShear_planeShear_neg (p : EuclideanSpace ℝ (Fin 2)) :
     planeShear g (planeShear (-g) p) = p := by
   simp
 
-/-- The derivative of the shear: `D φ(p) v = v + g'(p₀) v₀ e₁`. -/
+/-- The derivative of the shear: $`D \varphi(p) v = v + g'(p_0) v_0 e_1`. -/
 theorem hasFDerivAt_planeShear {p : EuclideanSpace ℝ (Fin 2)} (hg : DifferentiableAt ℝ g (p 0)) :
     HasFDerivAt (planeShear g)
       (ContinuousLinearMap.id ℝ _ +
@@ -98,14 +104,15 @@ theorem fderiv_planeShear_apply {p : EuclideanSpace ℝ (Fin 2)} (hg : Different
     fderiv ℝ (planeShear g) p v = v + (deriv g (p 0) * v 0) • EuclideanSpace.single 1 1 := by
   simp [(hasFDerivAt_planeShear hg).fderiv]
 
-/-- **The Jacobian determinant of a shear is `1`.** -/
+/-- *The Jacobian determinant of a shear is $`1`.* -/
 theorem det_fderiv_planeShear {p : EuclideanSpace ℝ (Fin 2)} (hg : DifferentiableAt ℝ g (p 0)) :
     (fderiv ℝ (planeShear g) p).det = 1 := by
   rw [ContinuousLinearMap.det,
     ← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis, Matrix.det_fin_two]
   simp [LinearMap.toMatrix_apply, fderiv_planeShear_apply hg]
 
-/-- **The chain rule for the shear**: `D(f ∘ φ)(p) v = Df(φ p) v + g'(p₀) v₀ Df(φ p) e₁`. -/
+/-- *The chain rule for the shear*:
+$`D(f \circ \varphi)(p)(v) = Df(\varphi(p))(v) + g'(p_0) v_0 Df(\varphi(p))(e_1)`. -/
 theorem fderiv_comp_planeShear_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : EuclideanSpace ℝ (Fin 2) → F} {p : EuclideanSpace ℝ (Fin 2)}
     (hf : DifferentiableAt ℝ f (planeShear g p)) (hg : DifferentiableAt ℝ g (p 0))
@@ -173,7 +180,7 @@ theorem coe_planeShearMeasurableEquiv_symm (hg : Measurable g) :
 theorem measurableEmbedding_planeShear (hg : Measurable g) : MeasurableEmbedding (planeShear g) :=
   (planeShearMeasurableEquiv hg).measurableEmbedding
 
-/-- **The shear along a measurable function preserves Lebesgue measure.** -/
+/-- *The shear along a measurable function preserves Lebesgue measure.* -/
 theorem measurePreserving_planeShear (hg : Measurable g) :
     MeasurePreserving (planeShear g) := by
   -- In coordinates `(x, y)` the shear is the skew product of the identity with the translations

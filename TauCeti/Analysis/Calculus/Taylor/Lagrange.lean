@@ -8,39 +8,43 @@ module
 public import Mathlib.Analysis.Calculus.Taylor
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.Calculus.Taylor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange remainder within a convex set and the second difference quotient
 
-Mathlib's `taylor_mean_remainder_lagrange` expands `f x` about `x₀` with the derivatives taken
-within the interval `uIcc x₀ x` between the two points. For a function that is `C^(n+1)` on a
-convex set `s` containing both points the same expansion holds with all derivatives taken within
-`s`, which is the form needed when several expansions about the same point are combined. For a
-function on `ℝ` whose derivatives `f, f′, …, f^(n)` are differentiable it holds with the ordinary
-iterated derivatives, with no continuity of `f^(n+1)`.
+Mathlib's {name}`taylor_mean_remainder_lagrange` expands $`f(x)` about $`x_0` with the derivatives
+taken within the interval $`\operatorname{uIcc}(x_0, x)` between the two points. For a function that
+is $`C^{n+1}` on a convex set $`s` containing both points the same expansion holds with all
+derivatives taken within $`s`, which is the form needed when several expansions about the same point
+are combined. For a function on $`\mathbb{R}` whose derivatives $`f, f', \ldots, f^n` are
+differentiable it holds with the ordinary iterated derivatives, with no continuity of $`f^{n+1}`.
 
-Adding the expansions of order three at `x + h` and `x - h` gives the classical estimate of the
+Adding the expansions of order three at $`x + h` and $`x - h` gives the classical estimate of the
 symmetric second difference quotient:
-`|(f (x + h) - 2 f x + f (x - h)) / h² - f''(x)| ≤ h² M / 12`, where `M` bounds the fourth
-derivative on `(x - h, x + h)`. The constant `1 / 12` is attained by `f x = x ^ 4` at `x = 0`.
+$`|(f (x + h) - 2 f x + f (x - h)) / h^2 - f''(x)| \le h^2 M / 12`, where $`M` bounds the fourth
+derivative on $`(x - h, x + h)`. The constant $`1 / 12` is attained by $`f x = x^4` at $`x = 0`.
 
 ## Main results
 
-* `TauCeti.exists_sub_taylorWithinEval_eq_iteratedDerivWithin_mul`: Taylor's theorem with the
-  Lagrange form of the remainder, with derivatives within a convex set.
-* `TauCeti.exists_sub_taylorWithinEval_univ_eq_iteratedDeriv_mul`: the ordinary derivative form
-  assuming `C^n` regularity on the segment and differentiability of `f^(n)` in its interior.
-* `TauCeti.exists_mem_Icc_sub_taylorWithinEval_univ_eq_mul`: if moreover `f^(n+1)` takes values
-  in `[a, b]`, the remainder is `c (x - x₀)^(n+1) / (n+1)!` with `c ∈ [a, b]`, for all `x₀, x`.
-* `TauCeti.abs_secondDifference_sub_iteratedDerivWithin_le`: the second difference quotient of a
-  function that is `C⁴` on a convex set differs from the second derivative within that set by at
-  most `h² M / 12`.
-* `TauCeti.abs_secondDifference_sub_le`: the same on the interval `[x - h, x + h]` itself, for
-  `0 ≤ h`.
+* {forward}`TauCeti.exists_sub_taylorWithinEval_eq_iteratedDerivWithin_mul`: Taylor's theorem with
+  the Lagrange form of the remainder, with derivatives within a convex set.
+* {forward}`TauCeti.exists_sub_taylorWithinEval_univ_eq_iteratedDeriv_mul`: the ordinary derivative
+  form assuming $`C^n` regularity on the segment and differentiability of $`f^n` in its interior.
+* {forward}`TauCeti.exists_mem_Icc_sub_taylorWithinEval_univ_eq_mul`: if moreover $`f^{n+1}` takes
+  values in $`[a, b]`, the remainder is $`c (x - x_0)^{n+1} / (n+1)!` with $`c \in [a, b]`, for all
+  $`x_0, x`.
+* {forward}`TauCeti.abs_secondDifference_sub_iteratedDerivWithin_le`: the second difference quotient
+  of a function that is $`C^4` on a convex set differs from the second derivative within that set by
+  at most $`h^2 M / 12`.
+* {forward}`TauCeti.abs_secondDifference_sub_le`: the same on the interval $`[x - h, x + h]` itself,
+  for $`0 \le h`.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   (7.4.11), p. 585.
 -/
 
@@ -51,11 +55,11 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- **Taylor's theorem with the Lagrange form of the remainder, within a convex set.** If `f` is
-`C^(n+1)` on a convex set `s` of real numbers and `x₀ ≠ x` are points of `s`, then for some `x'`
-strictly between `x₀` and `x`,
-`f x - (P_n f)(x₀, x) = f^(n+1)(x') (x - x₀)^(n+1) / (n+1)!`, where the Taylor polynomial and the
-derivative are taken within `s`. -/
+/-- *Taylor's theorem with the Lagrange form of the remainder, within a convex set.* If {lean}`f` is
+$`C^{n+1}` on a convex set {lean}`s` of real numbers and $`x_0 \ne x` are points of {lean}`s`, then
+for some $`x'` strictly between {lean}`x₀` and {lean}`x`,
+$`f x - (P_n f)(x_0, x) = f^{n+1}(x') (x - x_0)^{n+1} / (n+1)!`, where the Taylor polynomial and the
+derivative are taken within {lean}`s`. -/
 theorem exists_sub_taylorWithinEval_eq_iteratedDerivWithin_mul {f : ℝ → ℝ} {s : Set ℝ}
     {x₀ x : ℝ} {n : ℕ} (hs : Convex ℝ s) (hx₀ : x₀ ∈ s) (hx : x ∈ s) (hne : x₀ ≠ x)
     (hf : ContDiffOn ℝ (n + 1) f s) :
@@ -77,9 +81,9 @@ theorem exists_sub_taylorWithinEval_eq_iteratedDerivWithin_mul {f : ℝ → ℝ}
   refine congrArg (f x - ·) (Finset.sum_congr rfl fun k hk ↦ ?_)
   rw [key (Finset.mem_range.1 hk).le left_mem_uIcc]
 
-/-- **Taylor's theorem with Lagrange remainder** for ordinary derivatives. It suffices that
-`f` is `C^n` at each point of the segment and that its `n`-th derivative is differentiable
-in the interior. The derivative of order `n + 1` need not be continuous. -/
+/-- *Taylor's theorem with Lagrange remainder* for ordinary derivatives. It suffices that {lean}`f`
+is $`C^n` at each point of the segment and that its {lean}`n`-th derivative is differentiable in the
+interior. The derivative of order $`n + 1` need not be continuous. -/
 theorem exists_sub_taylorWithinEval_univ_eq_iteratedDeriv_mul {f : ℝ → ℝ} {x₀ x : ℝ} {n : ℕ}
     (hne : x₀ ≠ x) (hf : ∀ t ∈ uIcc x₀ x, ContDiffAt ℝ n f t)
     (hd : DifferentiableOn ℝ (iteratedDeriv n f) (uIoo x₀ x)) :
@@ -95,9 +99,9 @@ theorem exists_sub_taylorWithinEval_univ_eq_iteratedDeriv_mul {f : ℝ → ℝ} 
     ← iteratedDeriv_succ] at h
   exact ⟨y, hy, h⟩
 
-/-- **The Lagrange remainder for a bounded derivative.** If `f, f′, …, f^(n)` are differentiable
-on `ℝ` and `f^(n+1)` takes values in `[a, b]`, then for all `x₀` and `x` the remainder
-`f x - (P_n f)(x₀, x)` is `c (x - x₀)^(n+1) / (n+1)!` for some `c ∈ [a, b]`. -/
+/-- *The Lagrange remainder for a bounded derivative.* If $`f, f', \ldots, f^n` are differentiable
+on $`\mathbb{R}` and $`f^{n+1}` takes values in $`[a, b]`, then for all {lean}`x₀` and {lean}`x` the
+remainder $`f x - (P_n f)(x_0, x)` is $`c (x - x_0)^{n+1} / (n+1)!` for some $`c \in [a, b]`. -/
 theorem exists_mem_Icc_sub_taylorWithinEval_univ_eq_mul {f : ℝ → ℝ} {n : ℕ} {a b : ℝ}
     (hf : ∀ j ≤ n, Differentiable ℝ (iteratedDeriv j f))
     (hab : ∀ y, iteratedDeriv (n + 1) f y ∈ Icc a b) (x₀ x : ℝ) :
@@ -110,7 +114,7 @@ theorem exists_mem_Icc_sub_taylorWithinEval_univ_eq_mul {f : ℝ → ℝ} {n : �
       (fun _ _ ↦ hc.contDiffAt) (hf n le_rfl).differentiableOn
     exact ⟨_, hab x', hx'⟩
 
-/-- The expansion of order three about `x` at `x + d`, with the Lagrange remainder and all
+/-- The expansion of order three about {lean}`x` at $`x + d`, with the Lagrange remainder and all
 derivatives within a convex set. -/
 private theorem exists_eq_add_iteratedDerivWithin_four_mul {f : ℝ → ℝ} {s : Set ℝ} {x d : ℝ}
     (hs : Convex ℝ s) (hx : x ∈ s) (hxd : x + d ∈ s) (hd : d ≠ 0) (hf : ContDiffOn ℝ 4 f s) :
@@ -125,11 +129,11 @@ private theorem exists_eq_add_iteratedDerivWithin_four_mul {f : ℝ → ℝ} {s 
   norm_num [Nat.factorial] at h
   linear_combination h
 
-/-- **The second difference quotient within a convex set.** If `f` is `C⁴` on a convex set `s`
-containing `x - h` and `x + h`, with `0 < h`, and the fourth derivative within `s` is bounded by
-`M` in absolute value on `(x - h, x + h)`, then the second difference quotient
-`(f (x + h) - 2 f x + f (x - h)) / h²` differs from the second derivative within `s` at `x` by at
-most `h² M / 12`. -/
+/-- *The second difference quotient within a convex set.* If {lean}`f` is $`C^4` on a convex set
+{lean}`s` containing $`x - h` and $`x + h`, with $`0 < h`, and the fourth derivative within
+{lean}`s` is bounded by {lean}`M` in absolute value on $`(x - h, x + h)`, then the second difference
+quotient $`(f (x + h) - 2 f x + f (x - h)) / h^2` differs from the second derivative within
+{lean}`s` at {lean}`x` by at most $`h^2 M / 12`. -/
 theorem abs_secondDifference_sub_iteratedDerivWithin_le {f : ℝ → ℝ} {s : Set ℝ} {x h M : ℝ}
     (hh : 0 < h) (hs : Convex ℝ s) (hl : x - h ∈ s) (hr : x + h ∈ s) (hf : ContDiffOn ℝ 4 f s)
     (hM : ∀ y ∈ Ioo (x - h) (x + h), |iteratedDerivWithin 4 f s y| ≤ M) :
@@ -155,11 +159,11 @@ theorem abs_secondDifference_sub_iteratedDerivWithin_le {f : ℝ → ℝ} {s : S
           (hM ξ₂ ⟨hξ₂.1, by linarith [hξ₂.2]⟩))
     _ = h ^ 2 * M / 12 := by ring
 
-/-- **The second difference quotient.** If `f` is `C⁴` on `[x - h, x + h]` with `0 ≤ h` and the
-fourth derivative within that interval is bounded by `M` in absolute value on `(x - h, x + h)`,
-then `|(f (x + h) - 2 f x + f (x - h)) / h² - f''(x)| ≤ h² M / 12`, the second derivative being
-taken within the interval. For `h = 0` both sides are `0`: the quotient is `0 / 0 = 0` and the
-second derivative within a single point is `0`. -/
+/-- *The second difference quotient.* If {lean}`f` is $`C^4` on $`[x - h, x + h]` with $`0 \le h`
+and the fourth derivative within that interval is bounded by {lean}`M` in absolute value on
+$`(x - h, x + h)`, then $`|(f (x + h) - 2 f x + f (x - h)) / h^2 - f''(x)| \le h^2 M / 12`, the
+second derivative being taken within the interval. For $`h = 0` both sides are $`0`: the quotient is
+$`0 / 0 = 0` and the second derivative within a single point is $`0`. -/
 theorem abs_secondDifference_sub_le {f : ℝ → ℝ} {x h M : ℝ} (hh : 0 ≤ h)
     (hf : ContDiffOn ℝ 4 f (Icc (x - h) (x + h)))
     (hM : ∀ y ∈ Ioo (x - h) (x + h), |iteratedDerivWithin 4 f (Icc (x - h) (x + h)) y| ≤ M) :

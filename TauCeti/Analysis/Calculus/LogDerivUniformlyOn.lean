@@ -7,43 +7,54 @@ module
 
 public import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 import Mathlib.Analysis.Normed.Field.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform convergence of logarithmic derivatives
 
-Mathlib's `Complex.logDeriv_tendsto` and `logDeriv_tprod_eq_tsum` establish only *pointwise*
-convergence of logarithmic derivatives of locally uniformly convergent holomorphic sequences and
-infinite products, and `logDeriv_tprod_eq_tsum` additionally assumes that the termwise
-logarithmic-derivative series is already `Summable`.
+Mathlib's {name}`Complex.logDeriv_tendsto` and {name}`logDeriv_tprod_eq_tsum` establish only
+_pointwise_ convergence of logarithmic derivatives of locally uniformly convergent holomorphic
+sequences and infinite products, and {name}`logDeriv_tprod_eq_tsum` additionally assumes that the
+termwise logarithmic-derivative series is already {name}`Summable`.
 
-This file upgrades both results to locally uniform convergence on any zero-free subset `V` of the
-open domain `U ⊆ ℂ` (and uniform convergence on compact zero-free subsets `K ⊆ U`), while removing
-the redundant summability hypothesis on termwise logarithmic derivatives.
+This file upgrades both results to locally uniform convergence on any zero-free subset $`V` of the
+open domain $`U \subseteq \mathbb{C}` (and uniform convergence on compact zero-free subsets
+$`K \subseteq U`), while removing the redundant summability hypothesis on termwise logarithmic
+derivatives.
 
 ## Main results
 
-* `TendstoLocallyUniformlyOn.logDeriv_of_subset`: if holomorphic functions `F n` converge locally
-  uniformly to `f` on an open set `U ⊆ ℂ`, then `logDeriv (F n)` converges locally uniformly to
-  `logDeriv f` on every subset `V ⊆ U` where `f` has no zeros. (Mathlib's
-  `TendstoLocallyUniformlyOn.logDeriv` is the case `V = U`.)
-* `TendstoLocallyUniformlyOn.tendstoUniformlyOn_logDeriv_of_isCompact`: uniform convergence of
-  `logDeriv (F n)` to `logDeriv f` on compact zero-free subsets `K ⊆ U`.
-* `TendstoLocallyUniformlyOn.sum_logDeriv`: for finite partial products indexed along an arbitrary
-  filter (covering both sequential/symmetric partial products and unordered finite-subset products),
-  the finite sums of logarithmic derivatives converge locally uniformly to `logDeriv F` on subsets
-  `V ⊆ U` where the factors and limit do not vanish.
-* `HasProdLocallyUniformlyOn.hasSumLocallyUniformlyOn_logDeriv`: for an unordered holomorphic
-  infinite product `HasProdLocallyUniformlyOn f F U`, the series `∑' i, logDeriv (f i)` converges
-  locally uniformly to `logDeriv F` on any `V ⊆ U` where all `f i` and `F` are nonzero.
-* `HasProdLocallyUniformlyOn.hasSum_logDeriv`, `HasProdLocallyUniformlyOn.summable_logDeriv`,
-  `HasProdLocallyUniformlyOn.logDeriv_eq_tsum`, and
-  `MultipliableLocallyUniformlyOn.logDeriv_tprod_eq_tsum`: unconditional pointwise `HasSum`,
-  `Summable`, and `tsum` identities at any point `z ∈ U` where the factors and product are nonzero.
+* {forward}`TendstoLocallyUniformlyOn.logDeriv_of_subset`: if holomorphic functions $`F(n)` converge
+  locally uniformly to $`f` on an open set $`U \subseteq \mathbb{C}`, then
+  $`\operatorname{logDeriv}(F(n))` converges locally uniformly to $`\operatorname{logDeriv}(f)` on
+  every subset $`V \subseteq U` where $`f` has no zeros. (Mathlib's
+  {name}`TendstoLocallyUniformlyOn.logDeriv` is the case $`V = U`.)
+* {forward}`TendstoLocallyUniformlyOn.tendstoUniformlyOn_logDeriv_of_isCompact`: uniform convergence
+  of $`\operatorname{logDeriv}(F(n))` to $`\operatorname{logDeriv}(f)` on compact zero-free subsets
+  $`K \subseteq U`.
+* {forward}`TendstoLocallyUniformlyOn.sum_logDeriv`: for finite partial products indexed along an
+  arbitrary filter (covering both sequential/symmetric partial products and unordered finite-subset
+  products), the finite sums of logarithmic derivatives converge locally uniformly to
+  $`\operatorname{logDeriv}(F)` on subsets $`V \subseteq U` where the factors and limit do not
+  vanish.
+* {forward}`HasProdLocallyUniformlyOn.hasSumLocallyUniformlyOn_logDeriv`: for an unordered
+  holomorphic infinite product {name}`HasProdLocallyUniformlyOn` for $`f`, $`F` and $`U` (with
+  identifiers f, F, U), the series $`\sum_i \operatorname{logDeriv}(f(i))` converges locally
+  uniformly to $`\operatorname{logDeriv}(F)` on any $`V \subseteq U` where all $`f(i)` and $`F` are
+  nonzero.
+* {forward}`HasProdLocallyUniformlyOn.hasSum_logDeriv`,
+  {forward}`HasProdLocallyUniformlyOn.summable_logDeriv`,
+  {forward}`HasProdLocallyUniformlyOn.logDeriv_eq_tsum`, and
+  {forward}`MultipliableLocallyUniformlyOn.logDeriv_tprod_eq_tsum`: unconditional pointwise
+  {name}`HasSum`, {name}`Summable`, and {name}`tsum` identities at any point $`z \in U` where the
+  factors and product are nonzero.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis* (lecture notes, University of Vienna, 2022), Remark 15.4.
-* J. B. Conway, *Functions of One Complex Variable I*, 2nd ed., Springer, 1978, §VII.5.
+* A. Rainer, _Advanced Complex Analysis_ (lecture notes, University of Vienna, 2022), Remark 15.4.
+* J. B. Conway, _Functions of One Complex Variable I_, 2nd ed., Springer, 1978, §VII.5.
 -/
 
 public section
@@ -55,10 +66,10 @@ namespace TendstoLocallyUniformlyOn
 
 variable {ι κ : Type*} {l : Filter κ}
 
-/-- **Locally uniform convergence of logarithmic derivatives.** If `F a` converges locally uniformly
-to `f` on an open set `U ⊆ ℂ` and `F a` is eventually holomorphic on `U`, then `logDeriv (F a)`
-converges locally uniformly to `logDeriv f` on any subset `V ⊆ U` (not necessarily open) where `f`
-does not vanish. -/
+/-- *Locally uniform convergence of logarithmic derivatives.* If $`F(a)` converges locally uniformly
+to {lean}`f` on an open set $`U \subseteq \mathbb{C}` and $`F(a)` is eventually holomorphic on
+{lean}`U`, then $`\operatorname{logDeriv}(F(a))` converges locally uniformly to {lean}`logDeriv f`
+on any subset $`V \subseteq U` (not necessarily open) where {lean}`f` does not vanish. -/
 protected theorem logDeriv_of_subset {F : κ → ℂ → ℂ} {f : ℂ → ℂ} {U V : Set ℂ}
     (hF : TendstoLocallyUniformlyOn F f l U) (hU : IsOpen U)
     (hd : ∀ᶠ a in l, DifferentiableOn ℂ (F a) U) (hVU : V ⊆ U) (hf₀ : ∀ z ∈ V, f z ≠ 0) :
@@ -70,7 +81,7 @@ protected theorem logDeriv_of_subset {F : κ → ℂ → ℂ} {f : ℂ → ℂ} 
     exact ((hF.deriv hd hU).mono hVU).div₀ (hF.mono hVU)
       ((hdf.deriv hU).continuousOn.mono hVU) (hdf.continuousOn.mono hVU) hf₀
 
-/-- **Uniform convergence of logarithmic derivatives on compact zero-free subsets.** -/
+/-- *Uniform convergence of logarithmic derivatives on compact zero-free subsets.* -/
 theorem tendstoUniformlyOn_logDeriv_of_isCompact {F : κ → ℂ → ℂ} {f : ℂ → ℂ} {U K : Set ℂ}
     (hF : TendstoLocallyUniformlyOn F f l U) (hU : IsOpen U)
     (hd : ∀ᶠ a in l, DifferentiableOn ℂ (F a) U) (hK : IsCompact K) (hKU : K ⊆ U)
@@ -79,12 +90,14 @@ theorem tendstoUniformlyOn_logDeriv_of_isCompact {F : κ → ℂ → ℂ} {f : �
   (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK).mp
     (hF.logDeriv_of_subset hU hd hKU hf₀)
 
-/-- **Locally uniform logarithmic differentiation of finite partial products.** Let
-`I : κ → Finset ι` be any family of finite index sets (for instance `Finset.range` for sequential
-partial products, symmetric intervals for paired products, or `id` for unordered products). If the
-partial products `∏ i ∈ I a, f i z` of holomorphic functions on an open set `U ⊆ ℂ` converge locally
-uniformly on `U` to `F`, then `∑ i ∈ I a, logDeriv (f i) z` converges locally uniformly to
-`logDeriv F` on any subset `V ⊆ U` where all factors `f i` and the limit `F` are nonzero. -/
+/-- *Locally uniform logarithmic differentiation of finite partial products.* Let
+{lean}`I : κ → Finset ι` be any family of finite index sets (for instance {name}`Finset.range` for
+sequential partial products, symmetric intervals for paired products, or {name}`id` for unordered
+products). If the partial products $`\prod_{i \in I(a)} f(i, z)` of holomorphic functions on an open
+set $`U \subseteq \mathbb{C}` converge locally uniformly on {lean}`U` to {lean}`F`, then
+$`\sum_{i \in I(a)} \operatorname{logDeriv}(f(i))(z)` converges locally uniformly to
+{lean}`logDeriv F` on any subset $`V \subseteq U` where all factors $`f(i)` and the limit {lean}`F`
+are nonzero. -/
 theorem sum_logDeriv {I : κ → Finset ι} {f : ι → ℂ → ℂ} {F : ℂ → ℂ} {U V : Set ℂ}
     (hF : TendstoLocallyUniformlyOn (fun a z ↦ ∏ i ∈ I a, f i z) F l U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) (hVU : V ⊆ U)
@@ -103,18 +116,19 @@ namespace HasProdLocallyUniformlyOn
 
 variable {ι : Type*} {f : ι → ℂ → ℂ} {F : ℂ → ℂ} {U V K : Set ℂ}
 
-/-- **Term-by-term logarithmic differentiation of locally uniformly convergent holomorphic
-products.** If `HasProdLocallyUniformlyOn f F U` holds on an open set `U ⊆ ℂ` with each `f i`
-holomorphic on `U`, then `∑' i, logDeriv (f i)` converges locally uniformly to `logDeriv F` on any
-subset `V ⊆ U` where every factor `f i` and the limit `F` are nonzero. -/
+/-- *Term-by-term logarithmic differentiation of locally uniformly convergent holomorphic products.*
+If {lean}`HasProdLocallyUniformlyOn f F U` holds on an open set $`U \subseteq \mathbb{C}` with each
+$`f(i)` holomorphic on {lean}`U`, then {lean}`∑' i, logDeriv (f i)` converges locally uniformly to
+{lean}`logDeriv F` on any subset $`V \subseteq U` where every factor $`f(i)` and the limit {lean}`F`
+are nonzero. -/
 theorem hasSumLocallyUniformlyOn_logDeriv (hF : HasProdLocallyUniformlyOn f F U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) (hVU : V ⊆ U)
     (hf₀ : ∀ i, ∀ z ∈ V, f i z ≠ 0) (hF₀ : ∀ z ∈ V, F z ≠ 0) :
     HasSumLocallyUniformlyOn (fun i ↦ logDeriv (f i)) (logDeriv F) V :=
   TendstoLocallyUniformlyOn.sum_logDeriv (I := id) hF hU hd hVU hf₀ hF₀
 
-/-- Uniform convergence of `∑' i, logDeriv (f i)` to `logDeriv F` on a compact subset `K ⊆ U` on
-which every `f i` and `F` are nonzero. -/
+/-- Uniform convergence of {lean}`∑' i, logDeriv (f i)` to {lean}`logDeriv F` on a compact subset
+$`K \subseteq U` on which every $`f(i)` and {lean}`F` are nonzero. -/
 theorem hasSumUniformlyOn_logDeriv_of_isCompact (hF : HasProdLocallyUniformlyOn f F U)
     (hU : IsOpen U) (hd : ∀ i, DifferentiableOn ℂ (f i) U) (hK : IsCompact K) (hKU : K ⊆ U)
     (hf₀ : ∀ i, ∀ z ∈ K, f i z ≠ 0) (hF₀ : ∀ z ∈ K, F z ≠ 0) :
@@ -123,9 +137,9 @@ theorem hasSumUniformlyOn_logDeriv_of_isCompact (hF : HasProdLocallyUniformlyOn 
     ← tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK]
   exact hF.hasSumLocallyUniformlyOn_logDeriv hU hd hKU hf₀ hF₀
 
-/-- Pointwise `HasSum` for the logarithmic derivative of a locally uniformly convergent holomorphic
-product at a single point `z ∈ U` where all `f i z` and `F z` are nonzero, with no prior summability
-assumption on `fun i ↦ logDeriv (f i) z`. -/
+/-- Pointwise {name}`HasSum` for the logarithmic derivative of a locally uniformly convergent
+holomorphic product at a single point $`z \in U` where all $`f(i, z)` and {lean}`F z` are nonzero,
+with no prior summability assumption on {lean}`fun i ↦ logDeriv (f i) z`. -/
 theorem hasSum_logDeriv (hF : HasProdLocallyUniformlyOn f F U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) {z : ℂ} (hz : z ∈ U)
     (hf₀ : ∀ i, f i z ≠ 0) (hF₀ : F z ≠ 0) :
@@ -134,16 +148,17 @@ theorem hasSum_logDeriv (hF : HasProdLocallyUniformlyOn f F U) (hU : IsOpen U)
     (fun i _ hw ↦ mem_singleton_iff.mp hw ▸ hf₀ i)
     (fun _ hw ↦ mem_singleton_iff.mp hw ▸ hF₀)).hasSum (mem_singleton z)
 
-/-- Pointwise summability of `fun i ↦ logDeriv (f i) z` for a locally uniformly convergent
-holomorphic product at `z ∈ U` where all `f i z` and `F z` are nonzero. -/
+/-- Pointwise summability of {lean}`fun i ↦ logDeriv (f i) z` for a locally uniformly convergent
+holomorphic product at $`z \in U` where all $`f(i, z)` and {lean}`F z` are nonzero. -/
 theorem summable_logDeriv (hF : HasProdLocallyUniformlyOn f F U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) {z : ℂ} (hz : z ∈ U)
     (hf₀ : ∀ i, f i z ≠ 0) (hF₀ : F z ≠ 0) :
     Summable fun i ↦ logDeriv (f i) z :=
   (hF.hasSum_logDeriv hU hd hz hf₀ hF₀).summable
 
-/-- Pointwise `tsum` formula `logDeriv F z = ∑' i, logDeriv (f i) z` for a locally uniformly
-convergent holomorphic product, without assuming `Summable fun i ↦ logDeriv (f i) z`. -/
+/-- Pointwise {name}`tsum` formula {lean}`logDeriv F z = ∑' i, logDeriv (f i) z` for a locally
+uniformly convergent holomorphic product, without assuming
+{lean}`Summable fun i ↦ logDeriv (f i) z`. -/
 theorem logDeriv_eq_tsum (hF : HasProdLocallyUniformlyOn f F U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) {z : ℂ} (hz : z ∈ U)
     (hf₀ : ∀ i, f i z ≠ 0) (hF₀ : F z ≠ 0) :
@@ -156,15 +171,16 @@ namespace MultipliableLocallyUniformlyOn
 
 variable {ι : Type*} {f : ι → ℂ → ℂ} {U V : Set ℂ}
 
-/-- Existential-product form of `HasProdLocallyUniformlyOn.hasSumLocallyUniformlyOn_logDeriv`. -/
+/-- Existential-product form of {name}`HasProdLocallyUniformlyOn.hasSumLocallyUniformlyOn_logDeriv`.
+-/
 theorem hasSumLocallyUniformlyOn_logDeriv (h : MultipliableLocallyUniformlyOn f U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) (hVU : V ⊆ U)
     (hf₀ : ∀ i, ∀ z ∈ V, f i z ≠ 0) (hF₀ : ∀ z ∈ V, (∏' i, f i z) ≠ 0) :
     HasSumLocallyUniformlyOn (fun i ↦ logDeriv (f i)) (logDeriv (∏' i, f i ·)) V :=
   h.hasProdLocallyUniformlyOn.hasSumLocallyUniformlyOn_logDeriv hU hd hVU hf₀ hF₀
 
-/-- Strengthening of Mathlib's `logDeriv_tprod_eq_tsum` that drops the redundant hypothesis
-`Summable fun i ↦ logDeriv (f i) z`. -/
+/-- Strengthening of Mathlib's {name}`logDeriv_tprod_eq_tsum` that drops the redundant hypothesis
+{lean}`Summable fun i ↦ logDeriv (f i) z`. -/
 theorem logDeriv_tprod_eq_tsum (h : MultipliableLocallyUniformlyOn f U) (hU : IsOpen U)
     (hd : ∀ i, DifferentiableOn ℂ (f i) U) {z : ℂ} (hz : z ∈ U)
     (hf₀ : ∀ i, f i z ≠ 0) (hF₀ : (∏' i, f i z) ≠ 0) :

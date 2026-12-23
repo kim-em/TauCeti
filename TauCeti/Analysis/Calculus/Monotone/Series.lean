@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.Monotone.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise differentiation of series of monotone functions
@@ -24,28 +27,29 @@ part of the conclusion.
 
 ## Main results
 
-* `TauCeti.ae_hasDerivAt_tsum_of_monotoneOn_Icc`: the theorem on an interval `[a, b]`, where
-  convergence of the series is only needed at the two endpoints, since it extends to `[a, b]` by
-  `TauCeti.summable_of_monotoneOn_Icc`.
-* `TauCeti.ae_hasDerivAt_tsum_of_monotone`: the theorem on the real line.
+* {forward}`TauCeti.ae_hasDerivAt_tsum_of_monotoneOn_Icc`: the theorem on an interval $`[a, b]`,
+  where convergence of the series is only needed at the two endpoints, since it extends to $`[a, b]`
+  by {name}`TauCeti.summable_of_monotoneOn_Icc`.
+* {forward}`TauCeti.ae_hasDerivAt_tsum_of_monotone`: the theorem on the real line.
 
 The index type is arbitrary. This is no real gain in generality over a sequence: when the series
-converges at `a` and at `b`, all but countably many of the functions vanish on `[a, b]`.
+converges at $`a` and at $`b`, all but countably many of the functions vanish on $`[a, b]`.
 
 ## Implementation notes
 
-For a finite set `s` of indices the remainder `x ↦ ∑' i, f i x - ∑ i ∈ s, f i x` is monotone. Where
-all the functions are differentiable this bounds the finite sums of the derivatives `(f i)' x` by
-the derivative of the sum, hence gives their summability, and it bounds the defect
-`(∑' i, f i)' x - ∑' i, (f i)' x ≥ 0` by the derivative of every remainder. The integral over
-`[a, b]` of the derivative of a monotone function is at most its increment, and the increments of
-the remainders tend to `0`, so the defect vanishes almost everywhere.
+For a finite set $`s` of indices the remainder $`x \mapsto \sum_{i} f_i(x) - \sum_{i \in s} f_i(x)`
+is monotone. Where all the functions are differentiable this bounds the finite sums of the
+derivatives $`f_i'(x)` by the derivative of the sum, hence gives their summability, and it bounds
+the defect $`\left(\sum_{i} f_i\right)'(x) - \sum_{i} f_i'(x) \ge 0` by the derivative of every
+remainder. The integral over $`[a, b]` of the derivative of a monotone function is at most its
+increment, and the increments of the remainders tend to $`0`, so the defect vanishes almost
+everywhere.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, 2nd ed., AMS Graduate Studies in Mathematics 181
+* G. Leoni, _A First Course in Sobolev Spaces_, 2nd ed., AMS Graduate Studies in Mathematics 181
   (2017), Theorem 1.34, p. 23.
-* E. Hewitt and K. Stromberg, *Real and Abstract Analysis*, Springer, 1965, (17.18), p. 267.
+* E. Hewitt and K. Stromberg, _Real and Abstract Analysis_, Springer, 1965, (17.18), p. 267.
 -/
 
 public section
@@ -57,8 +61,8 @@ namespace TauCeti
 
 variable {ι : Type*} {f : ι → ℝ → ℝ} {a b : ℝ}
 
-/-- At almost every point of `(a, b)` all the functions of a family monotone on `[a, b]` and
-summable at `a` and `b` are differentiable. -/
+/-- At almost every point of $`(a, b)` all the functions of a family monotone on $`[a, b]` and
+summable at {lean}`a` and {lean}`b` are differentiable. -/
 private theorem ae_forall_differentiableAt (hf : ∀ i, MonotoneOn (f i) (Icc a b))
     (ha : Summable fun i ↦ f i a) (hb : Summable fun i ↦ f i b) :
     ∀ᵐ x, x ∈ Ioo a b → ∀ i, DifferentiableAt ℝ (f i) x := by
@@ -79,10 +83,10 @@ private theorem ae_forall_differentiableAt (hf : ∀ i, MonotoneOn (f i) (Icc a 
       (hi.1.symm.trans_le (hf i (left_mem_Icc.2 hab) hy hy.1))
   exact h0.differentiableAt_iff.2 (differentiableAt_const 0)
 
-/-- **Fubini's theorem on termwise differentiation**, on an interval. If the functions `f i` are
-monotone on `[a, b]` and the series `∑ f i` converges at `a` and at `b`, then at almost every point
-`x` of `(a, b)` the series of the derivatives converges and its sum is the derivative of
-`∑' i, f i` at `x`. -/
+/-- *Fubini's theorem on termwise differentiation*, on an interval. If the functions $`f_i` are
+monotone on $`[a, b]` and the series $`\sum f_i` converges at {lean}`a` and at {lean}`b`, then at
+almost every point $`x` of $`(a, b)` the series of the derivatives converges and its sum is the
+derivative of {lean}`∑' i, f i` at $`x`. -/
 theorem ae_hasDerivAt_tsum_of_monotoneOn_Icc (hf : ∀ i, MonotoneOn (f i) (Icc a b))
     (ha : Summable fun i ↦ f i a) (hb : Summable fun i ↦ f i b) :
     ∀ᵐ x, x ∈ Ioo a b → Summable (fun i ↦ deriv (f i) x) ∧
@@ -118,9 +122,9 @@ theorem ae_hasDerivAt_tsum_of_monotoneOn_Icc (hf : ∀ i, MonotoneOn (f i) (Icc 
   rw [le_antisymm (hs.tsum_le_of_sum_le hbound) (sub_nonpos.1 hdefect)]
   exact hdF.hasDerivAt
 
-/-- **Fubini's theorem on termwise differentiation.** If the functions `f i` are monotone and the
-series `∑ f i x` converges at every `x`, then at almost every `x` the series of the derivatives
-converges and its sum is the derivative of `∑' i, f i` at `x`. -/
+/-- *Fubini's theorem on termwise differentiation.* If the functions $`f_i` are monotone and the
+series $`\sum f_i(x)` converges at every $`x`, then at almost every $`x` the series of the
+derivatives converges and its sum is the derivative of {lean}`∑' i, f i` at $`x`. -/
 theorem ae_hasDerivAt_tsum_of_monotone (hf : ∀ i, Monotone (f i))
     (hs : ∀ x, Summable fun i ↦ f i x) :
     ∀ᵐ x, Summable (fun i ↦ deriv (f i) x) ∧

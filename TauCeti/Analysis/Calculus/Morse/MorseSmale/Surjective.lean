@@ -16,28 +16,32 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Dynamics.Flow.Variational
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible perturbations move the end of an orbit in every direction transverse to it
 
-Let `f` be a `C^r` function, `r ≥ 2`, with globally Lipschitz gradient on a finite-dimensional
-real inner product space `E`, `φ` its negative-gradient flow, `x` a point that is not a critical
-point of `f`, and `T > 0`. Perturbing `f` by functions vanishing near its critical points moves the
-point `φ_T x` in every direction transverse to the orbit: there is a finite family `h` of admissible
-perturbations such that the derivative at `s = 0` of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T x`, together with
-the flow direction `∇f(φ_T x)`, spans `E`.
+Let $`f` be a $`C^r` function, $`r \ge 2`, with globally Lipschitz gradient on a finite-dimensional
+real inner product space $`E`, $`\varphi` its negative-gradient flow, $`x` a point that is not a
+critical point of $`f`, and $`T > 0`. Perturbing $`f` by functions vanishing near its critical
+points moves the point $`\varphi_T x` in every direction transverse to the orbit: there is a finite
+family $`h` of admissible perturbations such that the derivative at $`s = 0` of
+$`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x`, together with the flow direction
+$`\nabla f(\varphi_T x)`, spans $`E`.
 
-The perturbations can be localized and are as regular as `f`: for any time `0 < σ₀ < T` and any
-neighbourhood `W` of the point `φ_{σ₀} x` of the orbit, the family can be chosen of class `C^r` and
-supported in `W`. Localization is what lets a perturbation change the unstable set of one critical
-point while leaving the stable sets of the others alone; the regularity is what makes the perturbed
-flow as smooth as a Sard-type argument in the parameter needs
-(`TauCeti.contDiff_perturbedFlow_of_contDiff`).
+The perturbations can be localized and are as regular as $`f`: for any time $`0 < \sigma_0 < T` and
+any neighbourhood $`W` of the point $`\varphi_{\sigma_0} x` of the orbit, the family can be chosen
+of class $`C^r` and supported in $`W`. Localization is what lets a perturbation change the unstable
+set of one critical point while leaving the stable sets of the others alone; the regularity is what
+makes the perturbed flow as smooth as a Sard-type argument in the parameter needs
+({name}`TauCeti.contDiff_perturbedFlow_of_contDiff`).
 
 A single family serves a compact set of start points. Spanning is an open condition on the start
 point, so finitely many of the families above cover the compact set, and their union spans wherever
 one of them does, because the parameter derivative only sees the functions of the family
-(`TauCeti.range_fst_fderiv_perturbedFlow_inr_le`).
+({name}`TauCeti.range_fst_fderiv_perturbedFlow_inr_le`).
 
 The statement includes the flow direction among the spanning vectors. This costs nothing for the
 intended application: the flow direction is tangent to both the unstable and the stable sets of
@@ -46,33 +50,33 @@ these sets for a generic perturbation needs.
 
 ## Main results
 
-* `TauCeti.exists_admissible_range_fderiv_perturbedFlow_sup_span_eq_top`: a finite family of
-  admissible `C^r` perturbations supported in a prescribed neighbourhood of a point of the orbit,
-  whose parameter derivative at `0` spans `E` together with the flow direction.
-* `TauCeti.exists_admissible_range_fderiv_perturbedFlow_sup_span_tangentConeAt_eq_top`: the range
-  of the parameter derivative and the linear span of the tangent cone of any flow-invariant set
-  containing `φ_T x` together span `E`. Where that set is a `C¹` submanifold near `φ_T x` (as the
-  stable set of a nondegenerate critical point is) and the span is its tangent space, this is
-  transversality of the parametrized flow to it.
-* `TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_sup_span_eq_top`: for a fixed family, spanning
-  is an open condition on the time, the start point and the parameter; so is spanning in the
-  directions of a continuous linear map into the parameter space
-  (`TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
-* `TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_zero_sup_span_eq_top`: at the parameter `0`
-  and a fixed time, spanning with the flow direction is an open condition on the start point.
-* `TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top`: one finite
-  family, supported in a prescribed open set, that spans at every point of a compact set of start
-  points whose orbits meet that open set.
-* `TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_sup_span_eq_top`: spanning at the
-  parameter `0` on a compact set of start points persists for all small parameters, also in the
+* {forward}`TauCeti.exists_admissible_range_fderiv_perturbedFlow_sup_span_eq_top`: a finite family
+  of admissible $`C^r` perturbations supported in a prescribed neighbourhood of a point of the
+  orbit, whose parameter derivative at $`0` spans $`E` together with the flow direction.
+* {forward}`TauCeti.exists_admissible_range_fderiv_perturbedFlow_sup_span_tangentConeAt_eq_top`: the
+  range of the parameter derivative and the linear span of the tangent cone of any flow-invariant
+  set containing $`\varphi_T x` together span $`E`. Where that set is a $`C^1` submanifold near
+  $`\varphi_T x` (as the stable set of a nondegenerate critical point is) and the span is its
+  tangent space, this is transversality of the parametrized flow to it.
+* {forward}`TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_sup_span_eq_top`: for a fixed family,
+  spanning is an open condition on the time, the start point and the parameter; so is spanning in
+  the directions of a continuous linear map into the parameter space
+  ({forward}`TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
+* {forward}`TauCeti.isOpen_setOf_range_fderiv_perturbedFlow_zero_sup_span_eq_top`: at the parameter
+  $`0` and a fixed time, spanning with the flow direction is an open condition on the start point.
+* {forward}`TauCeti.exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top`: one
+  finite family, supported in a prescribed open set, that spans at every point of a compact set of
+  start points whose orbits meet that open set.
+* {forward}`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_sup_span_eq_top`: spanning at the
+  parameter $`0` on a compact set of start points persists for all small parameters, also in the
   directions of a continuous linear map
-  (`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
+  ({forward}`TauCeti.exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top`).
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014
   (transversality of the unstable and stable manifolds of a Morse function by perturbation).
-* S. Smale, *On gradient dynamical systems*, Ann. of Math. **74** (1961), 199--206.
+* S. Smale, _On gradient dynamical systems_, Ann. of Math. *74* (1961), 199--206.
 -/
 
 public section
@@ -86,8 +90,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {f : E → ℝ} {K : ℝ≥0}
 
 
-/-- A test perturbation `θ (ψ ∘ f) ⟪w, ·⟫`, with `θ` a bump whose closed support lies in `W` and
-avoids the critical points of `f`, is admissible, as regular as `f`, and supported in `W`. -/
+/-- A test perturbation $`\theta \, (\psi \circ f) \, \langle w, \cdot \rangle`, with {lean}`θ` a
+bump whose closed support lies in {lean}`W` and avoids the critical points of {lean}`f`, is
+admissible, as regular as {lean}`f`, and supported in {lean}`W`. -/
 private theorem isAdmissiblePerturbation_bump_mul {r : ℕ∞} (hr : 2 ≤ r) (hfr : ContDiff ℝ r f)
     {z : E} (θ : ContDiffBump z) (hθ : ∀ p ∈ Metric.closedBall z θ.rOut, fderiv ℝ f p ≠ 0)
     {W : Set E} (hθW : Metric.closedBall z θ.rOut ⊆ W) {c : ℝ} (ψ : ContDiffBump c) (w : E) :
@@ -99,17 +104,18 @@ private theorem isAdmissiblePerturbation_bump_mul {r : ℕ∞} (hr : 2 ≤ r) (h
     θ.contDiff.mul ((ψ.contDiff.comp hfr).mul (innerSL ℝ w).contDiff),
     fun _ hp ↦ hθW (θ.tsupport_eq ▸ tsupport_mul_subset_left hp)⟩
 
-/-- The integral `∫₀ᵀ Dφ_{-σ}(φ_σ x) (∇g(φ_σ x)) dσ` that an admissible perturbation `g` contributes
-to the parameter derivative of the flow. -/
+/-- The integral
+$`\int_0^T D\varphi_{-\sigma}(\varphi_\sigma x) (\nabla g(\varphi_\sigma x)) \, d\sigma` that an
+admissible perturbation {lean}`g` contributes to the parameter derivative of the flow. -/
 private noncomputable def contribution (f : E → ℝ) (hf : LipschitzWith K (∇ f)) (x : E) (T : ℝ)
     (g : E → ℝ) : E :=
   ∫ σ in (0 : ℝ)..T,
     fderiv ℝ (negativeGradientFlow f hf (-σ)) (negativeGradientFlow f hf σ x)
       (∇ g (negativeGradientFlow f hf σ x))
 
-/-- **The contributions of admissible perturbations and the gradient span `E`.** The
-perturbations may be taken of class `C^r` and supported in a neighbourhood `W` of a point
-`φ_{σ₀} x`, `0 < σ₀ < T`, of the orbit. -/
+/-- *The contributions of admissible perturbations and the gradient span {lean}`E`.* The
+perturbations may be taken of class $`C^r` and supported in a neighbourhood {lean}`W` of a point
+$`\varphi_{\sigma_0} x`, $`0 < \sigma_0 < T`, of the orbit. -/
 private theorem span_insert_gradient_range_contribution_eq_top {r : ℕ∞} (hr : 2 ≤ r)
     (hfr : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) {x : E} (hx : ∇ f x ≠ 0) {T σ₀ : ℝ}
     (hσ₀ : σ₀ ∈ Ioo 0 T) {W : Set E} (hW : W ∈ 𝓝 (negativeGradientFlow f hf σ₀ x)) :
@@ -213,12 +219,13 @@ private theorem span_insert_gradient_range_contribution_eq_top {r : ℕ∞} (hr 
   rw [← inner_self_eq_zero (𝕜 := ℝ), ← this]
   simp [m, hm0]
 
-/-- **Admissible perturbations move the end of an orbit in every direction transverse to it.** For
-a `C^r` function `f`, `r ≥ 2`, a point `x` that is not critical, times `0 < σ₀ < T` and a
-neighbourhood `W` of the point `φ_{σ₀} x` of the orbit of `x`, there is a finite family `h` of
-admissible perturbations of `f`, each of class `C^r` and supported in `W`, such that the derivative
-at the parameter `0` of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T x`, together with the flow direction `∇f(φ_T x)`,
-spans `E`. -/
+/-- *Admissible perturbations move the end of an orbit in every direction transverse to it.* For a
+$`C^r` function {lean}`f`, $`r \ge 2`, a point {lean}`x` that is not critical, times
+$`0 < \sigma_0 < T` and a neighbourhood {lean}`W` of the point $`\varphi_{\sigma_0} x` of the orbit
+of {lean}`x`, there is a finite family $`h` of admissible perturbations of {lean}`f`, each of class
+$`C^r` and supported in {lean}`W`, such that the derivative at the parameter $`0` of
+$`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x`, together with the flow direction
+$`\nabla f(\varphi_T x)`, spans {lean}`E`. -/
 theorem exists_admissible_range_fderiv_perturbedFlow_sup_span_eq_top {r : ℕ∞} (hr : 2 ≤ r)
     (hfr : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) {x : E} (hx : ∇ f x ≠ 0) {T σ₀ : ℝ}
     (hσ₀ : σ₀ ∈ Ioo 0 T) {W : Set E} (hW : W ∈ 𝓝 (negativeGradientFlow f hf σ₀ x)) :
@@ -277,15 +284,17 @@ theorem exists_admissible_range_fderiv_perturbedFlow_sup_span_eq_top {r : ℕ∞
   rw [hwab]
   exact Submodule.add_mem_sup (hS hb) (Submodule.smul_mem _ c (Submodule.mem_span_singleton_self _))
 
-/-- **Spanning with the tangent cone of an invariant set.** For a `C^r` function `f`, `r ≥ 2`, a
-point `x` that is not critical, times `0 < σ₀ < T`, a neighbourhood `W` of `φ_{σ₀} x` and a set `S`
-invariant under the negative-gradient flow and containing `φ_T x` (for instance the stable or
-unstable set of a point), there is a finite family `h` of admissible perturbations of `f`, each of
-class `C^r` and supported in `W`, depending on `x`, `T`, `σ₀` and `W`, such that the range of the
-derivative at the parameter `0` of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T x` and the linear span of the tangent
-cone of `S` at `φ_T x` together span `E`. The flow direction lies in that tangent cone. When `S`
-is a `C¹` submanifold near `φ_T x` and this span is its tangent space, this says the parametrized
-flow is transverse to `S` at `(0, x)` through the parameter directions alone. -/
+/-- *Spanning with the tangent cone of an invariant set.* For a $`C^r` function {lean}`f`,
+$`r \ge 2`, a point {lean}`x` that is not critical, times $`0 < \sigma_0 < T`, a neighbourhood
+{lean}`W` of $`\varphi_{\sigma_0} x` and a set {lean}`S` invariant under the negative-gradient flow
+and containing $`\varphi_T x` (for instance the stable or unstable set of a point), there is a
+finite family $`h` of admissible perturbations of {lean}`f`, each of class $`C^r` and supported in
+{lean}`W`, depending on {lean}`x`, {lean}`T`, {lean}`σ₀` and {lean}`W`, such that the range of the
+derivative at the parameter $`0` of $`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x` and the linear
+span of the tangent cone of {lean}`S` at $`\varphi_T x` together span {lean}`E`. The flow direction
+lies in that tangent cone. When {lean}`S` is a $`C^1` submanifold near $`\varphi_T x` and this span
+is its tangent space, this says the parametrized flow is transverse to {lean}`S` at $`(0, x)`
+through the parameter directions alone. -/
 theorem exists_admissible_range_fderiv_perturbedFlow_sup_span_tangentConeAt_eq_top {r : ℕ∞}
     (hr : 2 ≤ r) (hfr : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) {x : E} (hx : ∇ f x ≠ 0)
     {T σ₀ : ℝ} (hσ₀ : σ₀ ∈ Ioo 0 T) {W : Set E} (hW : W ∈ 𝓝 (negativeGradientFlow f hf σ₀ x))
@@ -309,11 +318,12 @@ theorem exists_admissible_range_fderiv_perturbedFlow_sup_span_tangentConeAt_eq_t
   refine Submodule.span_le.2 (Set.singleton_subset_iff.2 ?_)
   simpa using Submodule.neg_mem _ (Submodule.subset_span hmem)
 
-/-- **Spanning in a space of directions is an open condition.** For a family `h` of `C²` compactly
-supported functions and a continuous linear map `L` into its parameter space, the triples
-`(t, x, s)` of a time, a start point and a parameter at which the range of the parameter derivative
-of the time-`t` map of the perturbed flow, restricted to the directions `L v`, and the gradient of
-`perturb f h s` at the end point together span `E` form an open set. -/
+/-- *Spanning in a space of directions is an open condition.* For a family {lean}`h` of $`C^2`
+compactly supported functions and a continuous linear map {lean}`L` into its parameter space, the
+triples $`(t, x, s)` of a time, a start point and a parameter at which the range of the parameter
+derivative of the time-$`t` map of the perturbed flow, restricted to the directions $`L(v)`, and the
+gradient of $`\operatorname{perturb}(f, h, s)` at the end point together span {lean}`E` form an open
+set. -/
 theorem isOpen_setOf_range_fderiv_perturbedFlow_comp_sup_span_eq_top {ι : Type*} [Fintype ι]
     {h : ι → E → ℝ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -373,11 +383,11 @@ theorem isOpen_setOf_range_fderiv_perturbedFlow_comp_sup_span_eq_top {ι : Type*
   rw [hset]
   exact isOpen_setOf_surjective.preimage hA
 
-/-- **Spanning is an open condition.** For a family `h` of `C²` compactly supported functions, the
-triples `(t, x, s)` of a time, a start point and a parameter at which the range of the parameter
-derivative of the time-`t` map of the perturbed flow and the gradient of `perturb f h s` at the end
-point together span `E` form an open set. For `‖s‖ ≤ 1` that gradient is the flow direction of the
-perturbation at the end of the orbit. -/
+/-- *Spanning is an open condition.* For a family {lean}`h` of $`C^2` compactly supported functions,
+the triples $`(t, x, s)` of a time, a start point and a parameter at which the range of the
+parameter derivative of the time-$`t` map of the perturbed flow and the gradient of
+$`\operatorname{perturb}(f, h, s)` at the end point together span {lean}`E` form an open set. For
+$`\|s\| \le 1` that gradient is the flow direction of the perturbation at the end of the orbit. -/
 theorem isOpen_setOf_range_fderiv_perturbedFlow_sup_span_eq_top {ι : Type*} [Fintype ι]
     {h : ι → E → ℝ} (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hh : ∀ i, ContDiff ℝ 2 (h i)) (hc : ∀ i, HasCompactSupport (h i)) :
@@ -390,10 +400,10 @@ theorem isOpen_setOf_range_fderiv_perturbedFlow_sup_span_eq_top {ι : Type*} [Fi
   simpa using isOpen_setOf_range_fderiv_perturbedFlow_comp_sup_span_eq_top hfs hf hh hc
     (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ ι))
 
-/-- **Spanning at the parameter `0` is an open condition on the start point.** For a family `h` of
-`C²` compactly supported functions and a time `T`, the start points `y` at which the range of the
-parameter derivative at `0` of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T y` and the flow direction `∇f(φ_T y)`
-together span `E` form an open set. -/
+/-- *Spanning at the parameter $`0` is an open condition on the start point.* For a family {lean}`h`
+of $`C^2` compactly supported functions and a time {lean}`T`, the start points $`y` at which the
+range of the parameter derivative at $`0` of $`s \mapsto \varphi^{f + \sum_i s_i h_i}_T y` and the
+flow direction $`\nabla f(\varphi_T y)` together span {lean}`E` form an open set. -/
 theorem isOpen_setOf_range_fderiv_perturbedFlow_zero_sup_span_eq_top {ι : Type*} [Fintype ι]
     {h : ι → E → ℝ} (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hh : ∀ i, ContDiff ℝ 2 (h i)) (hc : ∀ i, HasCompactSupport (h i)) (T : ℝ) :
@@ -409,11 +419,12 @@ theorem isOpen_setOf_range_fderiv_perturbedFlow_zero_sup_span_eq_top {ι : Type*
   ext y
   simp [perturbedFlow_apply_zero]
 
-/-- **One family for a compact set of orbits.** Let `C` be a compact set of points that are not
-critical, `T` a time and `W` an open set met, at some time in `(0, T)`, by the orbit of every point
-of `C`. Then there is a single finite family `h` of admissible perturbations of `f`, each of class
-`C^r` and supported in `W`, such that for every `x ∈ C` the derivative at the parameter `0` of
-`s ↦ φ^{f + ∑ sᵢ hᵢ}_T x`, together with the flow direction `∇f(φ_T x)`, spans `E`. -/
+/-- *One family for a compact set of orbits.* Let {lean}`C` be a compact set of points that are not
+critical, {lean}`T` a time and {lean}`W` an open set met, at some time in $`(0, T)`, by the orbit of
+every point of {lean}`C`. Then there is a single finite family $`h` of admissible perturbations of
+{lean}`f`, each of class $`C^r` and supported in {lean}`W`, such that for every $`x \in C` the
+derivative at the parameter $`0` of $`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x`, together with the
+flow direction $`\nabla f(\varphi_T x)`, spans {lean}`E`. -/
 theorem exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top {r : ℕ∞}
     (hr : 2 ≤ r) (hfr : ContDiff ℝ r f) (hf : LipschitzWith K (∇ f)) {C : Set E}
     (hC : IsCompact C) (hcrit : ∀ x ∈ C, ∇ f x ≠ 0) {T : ℝ} {W : Set E} (hW : IsOpen W)
@@ -464,12 +475,13 @@ theorem exists_admissible_forall_mem_range_fderiv_perturbedFlow_sup_span_eq_top 
   exact range_fst_fderiv_perturbedFlow_inr_le hfs hf _ _ _ _ (fun k ↦ eqv ⟨⟨x, hxt⟩, k⟩)
     (fun k ↦ by rw [Equiv.symm_apply_apply]) y T
 
-/-- **Spanning in a space of directions persists for small parameters.** If, for a family `h`, a
-time `T` and a continuous linear map `L` into the parameter space, the parameter derivative at `0`
-of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T x` in the directions `L v` spans `E` together with the flow direction
-`∇f(φ_T x)` at every point `x` of a compact set `C`, then for all sufficiently small parameters `s`
-the parameter derivative at `s` in these directions spans `E` together with the gradient of
-`perturb f h s` at the end point, at every point of `C`. -/
+/-- *Spanning in a space of directions persists for small parameters.* If, for a family {lean}`h`, a
+time {lean}`T` and a continuous linear map {lean}`L` into the parameter space, the parameter
+derivative at $`0` of $`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x` in the directions $`L(v)` spans
+{lean}`E` together with the flow direction $`\nabla f(\varphi_T x)` at every point $`x` of a compact
+set {lean}`C`, then for all sufficiently small parameters $`s` the parameter derivative at $`s` in
+these directions spans {lean}`E` together with the gradient of $`\operatorname{perturb}(f, h, s)` at
+the end point, at every point of {lean}`C`. -/
 theorem exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top {ι : Type*} [Fintype ι]
     {h : ι → E → ℝ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -501,11 +513,12 @@ theorem exists_pos_forall_range_fderiv_perturbedFlow_comp_sup_span_eq_top {ι : 
   obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
   exact ⟨δ, hδ, fun s hs ↦ hball (by rwa [dist_zero_right])⟩
 
-/-- **Spanning persists for small parameters.** If, for a family `h` and a time `T`, the
-parameter derivative at `0` of `s ↦ φ^{f + ∑ sᵢ hᵢ}_T x` spans `E` together with the flow
-direction `∇f(φ_T x)` at every point `x` of a compact set `C`, then for all sufficiently small
-parameters `s` the parameter derivative at `s` spans `E` together with the gradient of
-`perturb f h s` at the end point, at every point of `C`. -/
+/-- *Spanning persists for small parameters.* If, for a family {lean}`h` and a time {lean}`T`, the
+parameter derivative at $`0` of $`s \mapsto \varphi^{f + \sum_i s_i h_i}_T x` spans {lean}`E`
+together with the flow direction $`\nabla f(\varphi_T x)` at every point $`x` of a compact set
+{lean}`C`, then for all sufficiently small parameters $`s` the parameter derivative at $`s` spans
+{lean}`E` together with the gradient of $`\operatorname{perturb}(f, h, s)` at the end point, at
+every point of {lean}`C`. -/
 theorem exists_pos_forall_range_fderiv_perturbedFlow_sup_span_eq_top {ι : Type*} [Fintype ι]
     {h : ι → E → ℝ} (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hh : ∀ i, ContDiff ℝ 2 (h i)) (hc : ∀ i, HasCompactSupport (h i)) {C : Set E}

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Calculus.Sard.EqualDimension
 public import TauCeti.Analysis.Calculus.Sard.LowDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's theorem for a source of dimension at most that of the target
 
-A map with zero derivative along a set `s` sends `s` to an additive-Haar-null set whenever the
+A map with zero derivative along a set $`s` sends $`s` to an additive-Haar-null set whenever the
 source has dimension at most that of the target. Below the dimension of the target the whole image
-is null (`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`); at equal dimension every
-point of `s` is critical, so the equal-dimension Sard lemma
-(`TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`) applies.
+is null ({name}`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`); at equal dimension
+every point of $`s` is critical, so the equal-dimension Sard lemma
+({name}`TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`) applies.
 
 ## Main results
 
-* `TauCeti.addHaar_image_eq_zero_of_finrank_le_finrank`: the combined statement.
+* {forward}`TauCeti.addHaar_image_eq_zero_of_finrank_le_finrank`: the combined statement.
 -/
 
 public section
@@ -33,9 +36,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → F} {s : Set E}
 
-/-- A map with zero derivative along `s` sends `s` to a null set when the source has dimension at
-most that of the target: below it the whole image is null, and at equal dimension every point of
-`s` is critical. -/
+/-- A map with zero derivative along {lean}`s` sends {lean}`s` to a null set when the source has
+dimension at most that of the target: below it the whole image is null, and at equal dimension every
+point of {lean}`s` is critical. -/
 theorem addHaar_image_eq_zero_of_finrank_le_finrank (hEF : finrank ℝ E ≤ finrank ℝ F)
     (hf : ∀ x ∈ s, HasFDerivWithinAt f (0 : E →L[ℝ] F) s x) : ν (f '' s) = 0 := by
   rcases hEF.lt_or_eq with hEF | hEF

@@ -15,35 +15,39 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.InnerProductSpace.SquaredDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives and critical points of the norm square of a weight moment map
 
-Let `E` be a real inner product space, `W ⊆ E` a subspace, `ν ∈ E`, and `w i ∈ E`, for `i` in a
-finite type `ι`, weights. In symplectic slice coordinates near an orbit, the norm square of a torus
-moment map is the polynomial
+Let $`E` be a real inner product space, $`W \subseteq E` a subspace, $`\nu \in E`, and $`w i \in E`,
+for $`i` in a finite type $`\iota`, weights. In symplectic slice coordinates near an orbit, the norm
+square of a torus moment map is the polynomial
 
 `p(η, z) = ‖u(η, z)‖²`, with residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ`,
 
-on `W × ℂ^ι`. This file computes its first and second derivatives and describes its critical
-points. These are shared by its Łojasiewicz inequality
+on $`W \times \mathbb{C}^{\iota}`. This file computes its first and second derivatives and describes
+its critical points. These are shared by its Łojasiewicz inequality
 (`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`) and its minimal degeneracy
 (`TauCeti.morseIndex_norm_add_sum_smul_sq` and the surrounding results).
 
-* **The derivatives.** The polynomial `p` is smooth (`TauCeti.contDiff_norm_add_sum_smul_sq`). The
-  differential of `p` is `v ↦ 2 ⟪u, v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ⟫`
-  (`TauCeti.fderiv_norm_add_sum_smul_sq_apply`), and its second derivative along `v` is
-  `2 ‖v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ‖² + 4 ∑ ‖vᵢ‖² ⟪u, wᵢ⟫`
-  (`TauCeti.fderiv_fderiv_norm_add_sum_smul_sq_apply`).
-* **The critical set.** `x` is critical exactly when `u(x) ⊥ W` and `⟪u(x), wᵢ⟫ zᵢ = 0` for every
-  `i` (`TauCeti.fderiv_norm_add_sum_smul_sq_eq_zero_iff`). Near a critical point `x₀`, with
-  residual `b = u(x₀)`, the critical points are exactly the points with `u(x) = b` and `zᵢ = 0`
-  whenever `⟪b, wᵢ⟫ ≠ 0` (`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff`); in
-  particular the critical value is locally constant.
-* **The expansion at a critical point.** `p(x) = p(x₀) + ‖u(x) - b‖² + 2 ∑ ‖zᵢ‖² ⟪b, wᵢ⟫`
-  (`TauCeti.norm_add_sum_smul_sq_eq_of_fderiv_eq_zero`).
+* *The derivatives.* The polynomial $`p` is smooth
+  ({forward}`TauCeti.contDiff_norm_add_sum_smul_sq`). The differential of $`p` is
+  `v ↦ 2 ⟪u, v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ⟫` ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_apply`), and its
+  second derivative along $`v` is `2 ‖v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ‖² + 4 ∑ ‖vᵢ‖² ⟪u, wᵢ⟫`
+  ({forward}`TauCeti.fderiv_fderiv_norm_add_sum_smul_sq_apply`).
+* *The critical set.* $`x` is critical exactly when $`u(x) \bot W` and `⟪u(x), wᵢ⟫ zᵢ = 0` for every
+  $`i` ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_eq_zero_iff`). Near a critical point $`x_0`,
+  with residual $`b = u(x_0)`, the critical points are exactly the points with $`u(x) = b` and
+  $`z_i = 0` whenever `⟪b, wᵢ⟫ ≠ 0`
+  ({forward}`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff`); in particular the
+  critical value is locally constant.
+* *The expansion at a critical point.* `p(x) = p(x₀) + ‖u(x) - b‖² + 2 ∑ ‖zᵢ‖² ⟪b, wᵢ⟫`
+  ({forward}`TauCeti.norm_add_sum_smul_sq_eq_of_fderiv_eq_zero`).
 
-Here `ℂ` is a real inner product space, `⟪z, z'⟫ = re (conj z * z')`.
+Here $`\mathbb{C}` is a real inner product space, `⟪z, z'⟫ = re (conj z * z')`.
 -/
 
 public section
@@ -58,10 +62,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*} [Fintype ι]
   {W : Submodule ℝ E} {ν : E} {w : ι → E}
 
-/-! ### The residual and its derivatives -/
+/-! ## The residual and its derivatives -/
 
-/-- The continuous bilinear map `(x, y) ↦ ∑ ⟪xᵢ, yᵢ⟫ wᵢ` on `W × ℂ^ι`, whose diagonal is the
-quadratic part `∑ ‖zᵢ‖² wᵢ` of the residual. -/
+/-- The continuous bilinear map `(x, y) ↦ ∑ ⟪xᵢ, yᵢ⟫ wᵢ` on $`W \times \mathbb{C}^{\iota}`, whose
+diagonal is the quadratic part `∑ ‖zᵢ‖² wᵢ` of the residual. -/
 private def quadPart (W : Submodule ℝ E) (w : ι → E) :
     (W × (ι → ℂ)) →L[ℝ] (W × (ι → ℂ)) →L[ℝ] E :=
   ∑ i, (ContinuousLinearMap.compL ℝ (W × (ι → ℂ)) ℝ E
@@ -77,11 +81,11 @@ private theorem quadPart_apply (W : Submodule ℝ E) (w : ι → E) (x y : W × 
     ContinuousLinearMap.bilinearComp_apply, ContinuousLinearMap.toSpanSingleton_apply,
     ContinuousLinearMap.coe_snd', ContinuousLinearMap.proj_apply, innerSL_apply_apply]
 
-/-- The linear part `(η, z) ↦ η` of the residual. -/
+/-- The linear part $`(\eta, z) \mapsto \eta` of the residual. -/
 private abbrev linPart (W : Submodule ℝ E) : (W × (ι → ℂ)) →L[ℝ] E :=
   W.subtypeL.comp (ContinuousLinearMap.fst ℝ W (ι → ℂ))
 
-/-- The residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ` is affine plus the diagonal of `quadPart`. -/
+/-- The residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ` is affine plus the diagonal of {name}`quadPart`. -/
 private theorem residual_eq (W : Submodule ℝ E) (ν : E) (w : ι → E) :
     (fun x : W × (ι → ℂ) ↦ ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) =
       fun x ↦ ν + linPart W x + quadPart W w x x := by
@@ -132,7 +136,7 @@ private theorem fderiv_fderiv_residual_apply (W : Submodule ℝ E) (ν : E) (w :
   simp only [zero_add, add_apply, ContinuousLinearMap.flip_apply, quadPart_apply,
     real_inner_self_eq_norm_sq, ← Finset.sum_add_distrib, ← add_smul, two_mul]
 
-/-- At a vector `c ⊥ W`, the residual difference pairs only with the weights:
+/-- At a vector $`c \bot W`, the residual difference pairs only with the weights:
 `⟪c, u x - u y⟫ = ∑ (‖xᵢ‖² - ‖yᵢ‖²) ⟪c, wᵢ⟫`. -/
 private theorem inner_residual_sub_residual {c : E} (hc : c ∈ Wᗮ) (x y : W × (ι → ℂ)) :
     ⟪c, (ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) - (ν + y.1 + ∑ i, ‖y.2 i‖ ^ 2 • w i)⟫ =
@@ -153,7 +157,7 @@ theorem contDiff_norm_add_sum_smul_sq {n : WithTop ℕ∞} :
     ContDiff ℝ n fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2 :=
   (contDiff_norm_sq ℝ).comp (contDiff_residual W ν w)
 
-/-- **The derivative of the norm square of a weight moment map.** The differential of
+/-- *The derivative of the norm square of a weight moment map.* The differential of
 `p(η, z) = ‖u(η, z)‖²`, with residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ`, is
 `v ↦ 2 ⟪u, v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ⟫`. -/
 theorem fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
@@ -164,8 +168,8 @@ theorem fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
   simp only [smul_apply, ContinuousLinearMap.comp_apply, fderiv_residual_apply,
     innerSL_apply_apply, nsmul_eq_mul, Nat.cast_ofNat]
 
-/-- **The second derivative of the norm square of a weight moment map.** At every point
-`x = (η, z)`, with residual `u = u(x)`, the second derivative of `p = ‖u‖²` along `v` is
+/-- *The second derivative of the norm square of a weight moment map.* At every point
+$`x = (\eta, z)`, with residual $`u = u(x)`, the second derivative of `p = ‖u‖²` along {lean}`v` is
 `2 ‖v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ‖² + 4 ∑ ‖vᵢ‖² ⟪u, wᵢ⟫`. -/
 theorem fderiv_fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
     fderiv ℝ (fderiv ℝ fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x v v =
@@ -182,9 +186,9 @@ theorem fderiv_fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
 /-! ### The critical set -/
 
 
-/-- **The critical points of the norm square of a weight moment map.** A point `x = (η, z)` is
-critical for `p = ‖u‖²`, `u = ν + η + ∑ ‖zᵢ‖² wᵢ`, exactly when `u ⊥ W` and, for each `i`,
-`⟪u, wᵢ⟫ = 0` or `zᵢ = 0`. -/
+/-- *The critical points of the norm square of a weight moment map.* A point $`x = (\eta, z)` is
+critical for `p = ‖u‖²`, `u = ν + η + ∑ ‖zᵢ‖² wᵢ`, exactly when $`u \bot W` and, for each $`i`,
+`⟪u, wᵢ⟫ = 0` or $`z_i = 0`. -/
 theorem fderiv_norm_add_sum_smul_sq_eq_zero_iff (x : W × (ι → ℂ)) :
     fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x = 0 ↔
       ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i ∈ Wᗮ ∧
@@ -219,10 +223,10 @@ theorem fderiv_norm_add_sum_smul_sq_eq_zero_iff (x : W × (ι → ℂ)) :
     · ring
     · rcases hi i with h | h <;> simp [h]
 
-/-- **The critical set near a critical point.** Near a critical point `x₀` of `p = ‖u‖²`, with
-residual `b = u(x₀)`, the critical points of `p` are exactly the points `x` with `u(x) = b` and
-`zᵢ = 0` whenever `⟪b, wᵢ⟫ ≠ 0`. In particular `p` is constant, equal to `‖b‖²`, on the critical
-points near `x₀`. -/
+/-- *The critical set near a critical point.* Near a critical point {lean}`x₀` of `p = ‖u‖²`, with
+residual $`b = u(x_0)`, the critical points of $`p` are exactly the points $`x` with $`u(x) = b` and
+$`z_i = 0` whenever `⟪b, wᵢ⟫ ≠ 0`. In particular $`p` is constant, equal to `‖b‖²`, on the critical
+points near {lean}`x₀`. -/
 theorem eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff {x₀ : W × (ι → ℂ)}
     (hx₀ : fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x₀ = 0) :
     ∀ᶠ x in 𝓝 x₀,
@@ -277,8 +281,8 @@ theorem eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff {x₀ : W × (ι → 
 
 /-! ### The expansion at a critical point -/
 
-/-- **The norm square of a weight moment map at a critical point.** If `x₀` is a critical point
-of `p = ‖u‖²`, with residual `b = u(x₀)`, then for every `x`,
+/-- *The norm square of a weight moment map at a critical point.* If {lean}`x₀` is a critical point
+of `p = ‖u‖²`, with residual $`b = u(x_0)`, then for every {lean}`x`,
 `p(x) = p(x₀) + ‖u(x) - b‖² + 2 ∑ ‖zᵢ‖² ⟪b, wᵢ⟫`. -/
 theorem norm_add_sum_smul_sq_eq_of_fderiv_eq_zero {x₀ : W × (ι → ℂ)}
     (hx₀ : fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x₀ = 0)

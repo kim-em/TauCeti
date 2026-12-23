@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.Calculus.Sard.MorseVanishing.Chart
 import TauCeti.Analysis.Calculus.ContDiff.FinInsertNth
 public import TauCeti.Analysis.Calculus.Sard.MorseVanishing.Disk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The Morse vanishing lemma
 
-Every subset `A` of `Fin n → ℝ` and every order `k` have a **Morse decomposition**: a countable
-set together with countably many pieces, each carried by a `C¹` parametrized disk that is
-antilipschitz on the closed unit ball, such that *every* `C^k` function vanishing on `A` is flat of
-order `k` along the disk on each piece.
+Every subset $`A` of {forward_lean}`Fin n → ℝ` and every order $`k` have a *Morse decomposition*: a
+countable set together with countably many pieces, each carried by a $`C^1` parametrized disk that
+is antilipschitz on the closed unit ball, such that _every_ $`C^k` function vanishing on $`A` is
+flat of order $`k` along the disk on each piece.
 
-The proof is A. P. Morse's double induction on the pair `(dimension, order)`, in the `C^k`
-formulation of A. Norton. Dimension reduction preserves the order of the vanishing-set
+The proof is A. P. Morse's double induction on the pair $`(\text{dimension}, \text{order})`, in the
+$`C^k` formulation of A. Norton. Dimension reduction preserves the order of the vanishing-set
 decomposition; it does not apply lower-dimensional Sard to a derivative stratum:
 
-* order `0`, any dimension: uniform continuity on the compact body of a translated unit ball;
-* dimension `0`, any order: the whole space is a point, so the set is countable;
-* order `k → k + 1` in a fixed dimension: split `A` into the set `U` of points at which *every*
-  `C^(k+1)` function vanishing on `A` is critical, and the rest.  On `U` the coordinates of the
-  differential are `C^k` and vanish on `U`, so the order-`k` decomposition of `U` makes them flat
-  of order `k`, and the mean value step `TauCeti.MorseSard.abs_sub_le_of_flat_fderiv` raises the
-  order by one.
-* dimension `n → n + 1` at the **same** order: near a point of the rest some `C^(k+1)` function
-  vanishing on `A` has nonvanishing differential, so `A` lies locally on the graph of a `C^(k+1)`
-  function of `n` coordinates (`TauCeti.MorseSard.exists_graph`); the decomposition of the
-  preimage is pushed forward along the graph map, which is `1`-antilipschitz
-  (`TauCeti.MorseSard.norm_sub_le_insertNth`), so no constant changes.  Second countability makes
-  countably many of these neighbourhoods suffice.
+* order $`0`, any dimension: uniform continuity on the compact body of a translated unit ball;
+* dimension $`0`, any order: the whole space is a point, so the set is countable;
+* order $`k \to k + 1` in a fixed dimension: split $`A` into the set $`U` of points at which _every_
+  $`C^{k+1}` function vanishing on $`A` is critical, and the rest. On $`U` the coordinates of the
+  differential are $`C^k` and vanish on $`U`, so the order-$`k` decomposition of $`U` makes them
+  flat of order $`k`, and the mean value step {name}`TauCeti.MorseSard.abs_sub_le_of_flat_fderiv`
+  raises the order by one.
+* dimension $`n \to n + 1` at the *same* order: near a point of the rest some $`C^{k+1}` function
+  vanishing on $`A` has nonvanishing differential, so $`A` lies locally on the graph of a $`C^{k+1}`
+  function of $`n` coordinates ({name}`TauCeti.MorseSard.exists_graph`); the decomposition of the
+  preimage is pushed forward along the graph map, which is $`1`-antilipschitz
+  ({name}`TauCeti.MorseSard.norm_sub_le_insertNth`), so no constant changes. Second countability
+  makes countably many of these neighbourhoods suffice.
 
-The decomposition depends only on `A` and the order, not on the function. It therefore serves all
+The decomposition depends only on $`A` and the order, not on the function. It therefore serves all
 coordinates of a vector-valued map at once, which gives the Morse criticality lemma
-`TauCeti.exists_cover_of_fderiv_eq_zero` for `C^(k+1)` maps into any finite-dimensional real normed
-space: the set where the derivative vanishes is covered by countably many points and bounded
-pieces on which the map oscillates by `o(‖y - x‖ ^ (k + 1))`.
+{forward}`TauCeti.exists_cover_of_fderiv_eq_zero` for $`C^{k+1}` maps into any finite-dimensional
+real normed space: the set where the derivative vanishes is covered by countably many points and
+bounded pieces on which the map oscillates by $`o(\|y - x\|^{k + 1})`.
 
 Adapted from [KLS](https://github.com/human-ai-mathematics/kls-lean) at commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`, `formalization/FunctionalInequalities/Analysis/Sard/`.
+[65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/](https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard).
 The decomposition follows A. Norton, *A critical set with nonnull image has large Hausdorff
 dimension*, Trans. Amer. Math. Soc. 296 (1986), Section 4, in its integer-regularity case.
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
 -/
 
 public section
@@ -67,14 +73,14 @@ private structure Piece (n : ℕ) where
   /-- The parametrization of the disk carrying the piece. -/
   parametrization : (Fin dimension → ℝ) → (Fin n → ℝ)
 
-/-- The piece sits inside `A` and inside the body of its disk, and that disk is a disk. -/
+/-- The piece sits inside {lean}`A` and inside the body of its disk, and that disk is a disk. -/
 private def Carries (A : Set (Fin n → ℝ)) (q : Piece n) : Prop :=
   q.carrier ⊆ A ∧ q.carrier ⊆ q.parametrization '' closedBall (0 : Fin q.dimension → ℝ) 1 ∧
     ∃ κ : ℝ, IsDisk q.parametrization κ
 
-/-- `B` admits a Morse decomposition of order `k` **relative to** `A`: the pieces lie in `A`, and
-every `C^k` function vanishing on `A` is flat of order `k` along the disk on each piece.  The
-absolute statement is the case `B = A`. -/
+/-- {lean}`B` admits a Morse decomposition of order {lean}`k` *relative to* {lean}`A`: the pieces
+lie in {lean}`A`, and every $`C^k` function vanishing on {lean}`A` is flat of order {lean}`k` along
+the disk on each piece. The absolute statement is the case $`B = A`. -/
 private def HasDecompRel (k : ℕ) (A B : Set (Fin n → ℝ)) : Prop :=
   ∃ (A₀ : Set (Fin n → ℝ)) (P : Set (Piece n)), A₀.Countable ∧ P.Countable ∧
     B ⊆ A₀ ∪ ⋃ q ∈ P, q.carrier ∧ (∀ q ∈ P, Carries A q) ∧
@@ -124,7 +130,7 @@ private theorem HasDecompRel.union {A B₁ B₂ : Set (Fin n → ℝ)} (h₁ : H
   · simpa using h₂
   · simpa using h₁
 
-/-! ### The two bases of the double induction -/
+/-! ## The two bases of the double induction -/
 
 /-- Dimension zero: the whole space is a point, so every set is countable. -/
 private theorem hasDecompRel_dim_zero (k : ℕ) (A : Set (Fin 0 → ℝ)) : HasDecompRel k A A := by
@@ -133,8 +139,8 @@ private theorem hasDecompRel_dim_zero (k : ℕ) (A : Set (Fin 0 → ℝ)) : HasD
   · simp
 
 /--
-Order zero, any dimension: uniform continuity on the compact body of a translated closed unit
-ball.  The disks are the translations `a ↦ c + a` with integer centres, which are isometries. -/
+Order zero, any dimension: uniform continuity on the compact body of a translated closed unit ball.
+The disks are the translations $`a \mapsto c + a` with integer centres, which are isometries. -/
 private theorem hasDecompRel_order_zero (A : Set (Fin n → ℝ)) : HasDecompRel 0 A A := by
   classical
   set P : Set (Piece n) :=
@@ -199,9 +205,9 @@ private theorem hasDecompRel_order_zero (A : Set (Fin n → ℝ)) : HasDecompRel
 
 /-! ### The critical step: raising the order -/
 
-/-- Raising the order on the set where every `C^(k+1)` function vanishing on `A` is critical.
-The coordinates of the differential are `C^k` and vanish there, so the order-`k` decomposition
-makes them flat of order `k`, and the mean value step raises the order. -/
+/-- Raising the order on the set where every $`C^{k+1}` function vanishing on {lean}`A` is critical.
+The coordinates of the differential are $`C^k` and vanish there, so the order-{lean}`k`
+decomposition makes them flat of order {lean}`k`, and the mean value step raises the order. -/
 private theorem hasDecompRel_succ_of_critical {A U : Set (Fin n → ℝ)} (hUA : U ⊆ A)
     (hcrit : ∀ x ∈ U, ∀ f : (Fin n → ℝ) → ℝ, ContDiff ℝ (k + 1) f →
       (∀ y ∈ A, f y = 0) → fderiv ℝ f x = 0)
@@ -230,8 +236,8 @@ private theorem hasDecompRel_succ_of_critical {A U : Set (Fin n → ℝ)} (hUA :
 
 /-! ### The regular step: pushing a decomposition forward along a graph chart -/
 
-/-- Pushing a decomposition of the preimage forward along a `C^k` graph map.  The graph map is
-injective and `1`-antilipschitz, so every constant of the decomposition is preserved. -/
+/-- Pushing a decomposition of the preimage forward along a $`C^k` graph map.  The graph map is
+injective and $`1`-antilipschitz, so every constant of the decomposition is preserved. -/
 private theorem hasDecompRel_graph {A N : Set (Fin (n + 1) → ℝ)} (hk : 1 ≤ k) (i : Fin (n + 1))
     {θ : (Fin n → ℝ) → ℝ} (hθ : ContDiff ℝ k θ)
     (hN : ∀ x ∈ A, x ∈ N →
@@ -295,7 +301,7 @@ private theorem hasDecompRel_graph {A N : Set (Fin (n + 1) → ℝ)} (hk : 1 ≤
 
 /-! ### The Morse vanishing lemma -/
 
-/-- **The Morse vanishing lemma.**  Every subset of `Fin n → ℝ` has a Morse decomposition of
+/-- *The Morse vanishing lemma.*  Every subset of {lean}`Fin n → ℝ` has a Morse decomposition of
 every order.  Double induction on the order and then on the dimension; the order never drops. -/
 private theorem hasDecompRel_self : ∀ (k n : ℕ) (A : Set (Fin n → ℝ)), HasDecompRel k A A := by
   intro k
@@ -347,8 +353,8 @@ private theorem hasDecompRel_self : ∀ (k n : ℕ) (A : Set (Fin n → ℝ)), H
         · exact Or.inr ⟨hx, hxU⟩)
 
 /-- The Morse criticality lemma for real-valued functions, with the cover chosen uniformly: it
-depends only on `A` and the order, and every `C^(k+1)` function critical on `A` has a uniform
-`o(‖y - x‖ ^ (k + 1))` modulus on each of its pieces. -/
+depends only on {lean}`A` and the order, and every $`C^{k+1}` function critical on {lean}`A` has a
+uniform $`o(\|y - x\|^{k + 1})` modulus on each of its pieces. -/
 private theorem exists_cover_of_fderiv_eq_zero_real (k : ℕ) (A : Set (Fin n → ℝ)) :
     ∃ (A₀ : Set (Fin n → ℝ)) (P : Set (Set (Fin n → ℝ))), A₀.Countable ∧ P.Countable ∧
       A ⊆ A₀ ∪ ⋃₀ P ∧ (∀ S ∈ P, Bornology.IsBounded S) ∧
@@ -388,10 +394,10 @@ private theorem exists_cover_of_fderiv_eq_zero_real (k : ℕ) (A : Set (Fin n �
     rw [norm_sub_rev]
     exact this
 
-/-- **The Morse criticality lemma.**  The set on which a `C^(k+1)` map into a finite-dimensional
+/-- *The Morse criticality lemma.*  The set on which a $`C^{k+1}` map into a finite-dimensional
 real normed space is critical, in the sense that its derivative vanishes, is covered by a
 countable set and countably many bounded pieces, on each of which the map has a uniform
-`o(‖y - x‖ ^ (k + 1))` modulus.  Neither the set nor the pieces are assumed measurable. -/
+$`o(\|y - x\|^{k + 1})` modulus.  Neither the set nor the pieces are assumed measurable. -/
 theorem _root_.TauCeti.exists_cover_of_fderiv_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (A : Set (Fin n → ℝ)) {f : (Fin n → ℝ) → F}
     (hf : ContDiff ℝ (k + 1) f) (hA : ∀ x ∈ A, fderiv ℝ f x = 0) :

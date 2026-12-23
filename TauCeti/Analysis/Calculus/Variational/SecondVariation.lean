@@ -12,18 +12,21 @@ import TauCeti.Analysis.Calculus.LineDeriv.Basic
 import TauCeti.Analysis.Calculus.ParametricIntegral.CompactSupport
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second variation along an affine family
 
-Let `u` and `v` be continuous fields on a compact space with a finite measure for which
-every open set is measurable. A `C²` integrand can then be differentiated twice under the
-integral along `u + t • v`
-(`ContDiff.hasDerivAt_deriv_integral_add_smul`). At a local minimum of a real-valued
+Let $`u` and $`v` be continuous fields on a compact space with a finite measure for which
+every open set is measurable. A $`C^2` integrand can then be differentiated twice under the
+integral along $`u + t \cdot v`
+({forward}`ContDiff.hasDerivAt_deriv_integral_add_smul`). At a local minimum of a real-valued
 integral the resulting second variation is nonnegative
-(`IsLocalMin.integral_fderiv_fderiv_self_nonneg`).
+({forward}`IsLocalMin.integral_fderiv_fderiv_self_nonneg`).
 
-`IsLocalMin.setIntegral_fderiv_fderiv_self_nonneg` localizes this inequality to a compact
+{forward}`IsLocalMin.setIntegral_fderiv_fderiv_self_nonneg` localizes this inequality to a compact
 measurable set of finite measure. For gradient energies this lets us assume continuity
 of the gradients only on the support of the variation.
 -/
@@ -36,8 +39,8 @@ variable {X E : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   [NormedAddCommGroup E] {u v : X → E}
 
-/-- For continuous `u` and `v` on a compact space with measurable open sets and a finite
-measure, the second derivative of the integral of a `C²` function along `u + t • v` is the
+/-- For continuous {lean}`u` and {lean}`v` on a compact space with measurable open sets and a finite
+measure, the second derivative of the integral of a $`C^2` function along $`u + t \cdot v` is the
 integral of the second directional derivative. -/
 theorem ContDiff.hasDerivAt_deriv_integral_add_smul {𝕜 G : Type*} [RCLike 𝕜]
     [NormedSpace 𝕜 E] [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace 𝕜 G]
@@ -67,8 +70,8 @@ theorem ContDiff.hasDerivAt_deriv_integral_add_smul {𝕜 G : Type*} [RCLike �
     (fun _ _ ↦ by dsimp only [D]; fun_prop)
     hc₁.continuousOn hc₂.continuousOn (fun s _ ↦ hd s) (fun s _ ↦ hd' s) (by simp)
 
-/-- Under the hypotheses of `ContDiff.hasDerivAt_deriv_integral_add_smul`, if the integral
-of `F (u + t • v)` has a local minimum at zero, the second variation in the direction `v`
+/-- Under the hypotheses of {name}`ContDiff.hasDerivAt_deriv_integral_add_smul`, if the integral
+of $`F (u + t \cdot v)` has a local minimum at zero, the second variation in the direction {lean}`v`
 is nonnegative. -/
 theorem IsLocalMin.integral_fderiv_fderiv_self_nonneg [NormedSpace ℝ E] {F : E → ℝ}
     (hmin : IsLocalMin (fun t : ℝ ↦ ∫ x, F (u x + t • v x) ∂μ) 0)
@@ -81,9 +84,9 @@ theorem IsLocalMin.integral_fderiv_fderiv_self_nonneg [NormedSpace ℝ E] {F : E
   simpa using h
 
 omit [CompactSpace X] [IsFiniteMeasure μ] in
-/-- Suppose open sets are measurable and `u` and `v` are continuous on a compact measurable
-set `K` of finite measure. If the integral over `K` of a `C²` function along `u + t • v` has
-a local minimum at zero, its second variation is nonnegative. -/
+/-- Suppose open sets are measurable and {lean}`u` and {lean}`v` are continuous on a compact
+measurable set {lean}`K` of finite measure. If the integral over {lean}`K` of a $`C^2` function
+along $`u + t \cdot v` has a local minimum at zero, its second variation is nonnegative. -/
 theorem IsLocalMin.setIntegral_fderiv_fderiv_self_nonneg [NormedSpace ℝ E]
     {F : E → ℝ} {K : Set X}
     (hmin : IsLocalMin (fun t : ℝ ↦ ∫ x in K, F (u x + t • v x) ∂μ) 0)

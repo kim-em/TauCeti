@@ -8,63 +8,68 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import TauCeti.Analysis.Calculus.ContDiff.ContinuousLinearMap
 public import TauCeti.Analysis.Calculus.NormalExtension.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts adapted to a pseudoholomorphic curve
 
-Let `u : V → W` be a curve in a normed space `W` carrying a field `J` of endomorphisms with
-`J² = -1` along `u`, and let `u` be `J`-holomorphic for a fixed structure `j` on `V`:
-`Du (j v) = J (u a) (Du v)`. Unlike a totally real submanifold, the image of `u` is invariant
-under `J`, so the adapted extension of `TauCeti.adaptedNormalExtension` degenerates along it
-(`TauCeti.not_isInvertible_fderiv_adaptedNormalExtension_complexLine`, in
-`TauCeti.Analysis.Calculus.AdaptedChart`). Instead, choose a
-*complex normal frame* `Z a : N →L W`, for a real model `N` of the normal directions, such that
-`Du a`, `Z a` and `J (u a) ∘ Z a` together span `W` freely. The **complex normal extension**
+Let $`u : V \to W` be a curve in a normed space $`W` carrying a field $`J` of endomorphisms with
+$`J^2 = -1` along $`u`, and let $`u` be $`J`-holomorphic for a fixed structure $`j` on $`V`:
+$`Du(j(v)) = J(u(a))(Du(v))`. Unlike a totally real submanifold, the image of $`u` is invariant
+under $`J`, so the adapted extension of {name}`TauCeti.adaptedNormalExtension` degenerates along it
+({name (scope := "TauCeti.Analysis.Calculus.AdaptedChart")}`TauCeti.not_isInvertible_fderiv_adaptedNormalExtension_complexLine`,
+in {module -checked}`TauCeti.Analysis.Calculus.AdaptedChart`). Instead, choose a _complex normal
+frame_ $`Z a : N \to L W`, for a real model $`N` of the normal directions, such that $`Du(a)`,
+$`Z(a)` and $`J(u(a)) \circ Z(a)` together span $`W` freely. The *complex normal extension*
 
-`Φ (a, x, y) = u a + Z a x + J (u a) (Z a y)` (`TauCeti.complexNormalExtension`)
+$`\Phi(a, x, y) = u(a) + Z(a)(x) + J(u(a))(Z(a)(y))` ({forward}`TauCeti.complexNormalExtension`)
 
-is the normal extension of `u` by the doubled frame `(Z, J Z)`. On the zero section its
-derivative is `(v, x, y) ↦ Du v + Z x + J (Z y)`, which intertwines the standard structure
-`(v, x, y) ↦ (j v, -y, x)` with `J` (`TauCeti.fderiv_complexNormalExtension_intertwines`). So
-when this derivative is invertible, `Φ` is a local diffeomorphism
-(`TauCeti.exists_complexNormalChart`) which straightens the curve to the zero section `V × {0}`
-and pulls `J` back to the standard structure along it
-(`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_complexNormalExtension`). These are the local
-coordinates of McDuff–Salamon Lemma 2.4.2.
+is the normal extension of $`u` by the doubled frame $`(Z, J Z)`. On the zero section its derivative
+is $`(v, x, y) \mapsto Du(v) + Z(x) + J(Z(y))`, which intertwines the standard structure
+$`(v, x, y) \mapsto (j v, -y, x)` with $`J`
+({forward}`TauCeti.fderiv_complexNormalExtension_intertwines`). So when this derivative is
+invertible, $`\Phi` is a local diffeomorphism ({forward}`TauCeti.exists_complexNormalChart`) which
+straightens the curve to the zero section $`V \times \{0\}` and pulls $`J` back to the standard
+structure along it ({forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_complexNormalExtension`).
+These are the local coordinates of McDuff–Salamon Lemma 2.4.2.
 
-**Transverse control.** The chart is only as regular as `u`, `Z` and `J ∘ u`: for `C¹` data it
-is a `C¹` chart, and the pulled-back structure `Φ^* J = DΦ⁻¹ ∘ (J ∘ Φ) ∘ DΦ` is in general only
-continuous. It is nevertheless Lipschitz in the normal directions: near the base point,
+*Transverse control.* The chart is only as regular as $`u`, $`Z` and $`J \circ u`: for $`C^1` data
+it is a $`C^1` chart, and the pulled-back structure
+$`\Phi^* J = D\Phi^{-1} \circ (J \circ \Phi) \circ D\Phi` is in general only continuous. It is
+nevertheless Lipschitz in the normal directions: near the base point,
 
-`‖Φ^* J (a, w) - Φ^* J (a, 0)‖ ≤ C ‖w‖`
+$`\|\Phi^* J(a, w) - \Phi^* J(a, 0)\| \le C \|w\|`
 
-(`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`,
-in `TauCeti.Analysis.Calculus.NormalExtension.Chart`). This holds for any chart given by a normal
-extension `γ x + A x w` with `C¹` data and a field `J` that is Lipschitz near the base point,
-because such a chart is affine in the normal variable:
-`Φ (a, w) - Φ (a, 0) = A a w`, and `DΦ (a, w) - DΦ (a, 0)` is `(v, w') ↦ (DA v) w`, both linear
-in `w`. No derivative of `Φ^* J` in the curve direction enters. For the complex normal chart it
-gives `‖Φ^* J (a, w) - J_std‖ ≤ C ‖w‖`
-(`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_le_of_coe_eq_complexNormalExtension`). This is
-the coefficient bound behind the estimate `|∂_s b + J_std ∂_t b| ≤ C |b| |d(a, b)|` for the
-normal component `b` of a second `Φ^* J`-holomorphic curve `(a, b)`, through which unique
-continuation compares two holomorphic curves; that estimate itself is not stated here.
+({name}`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`,
+in {module}`TauCeti.Analysis.Calculus.NormalExtension.Chart`). This holds for any chart given by a
+normal extension $`\gamma x + A x w` with $`C^1` data and a field $`J` that is Lipschitz near the
+base point, because such a chart is affine in the normal variable:
+$`\Phi (a, w) - \Phi (a, 0) = A a w`, and $`D\Phi(a, w) - D\Phi(a, 0)` is
+$`(v, w') \mapsto (DA(v))(w)`, both linear in $`w`. No derivative of $`\Phi^* J` in the curve
+direction enters. For the complex normal chart it gives $`\|\Phi^* J(a, w) - J_{std}\| \le C \|w\|`
+({forward}`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_le_of_coe_eq_complexNormalExtension`).
+This is the coefficient bound behind the estimate
+$`|\partial_s b + J_{std} \partial_t b| \le C |b| |d(a, b)|` for the normal component $`b` of a
+second $`\Phi^* J`-holomorphic curve $`(a, b)`, through which unique continuation compares two
+holomorphic curves; that estimate itself is not stated here.
 
 ## Main declarations
 
-* `TauCeti.complexNormalExtension`: the extension `u a + Z a x + J (u a) (Z a y)`.
-* `TauCeti.fderiv_complexNormalExtension_zero`: its derivative on the zero section.
-* `TauCeti.fderiv_complexNormalExtension_intertwines`: that derivative is complex linear.
-* `TauCeti.exists_complexNormalChart`: the inverse function theorem for the extension, a case of
-  `TauCeti.exists_normalExtensionChart`.
-* `OpenPartialHomeomorph.pullbackEnd_of_coe_eq_complexNormalExtension`: the pulled-back
+* {forward}`TauCeti.complexNormalExtension`: the extension $`u(a) + Z(a)(x) + J(u(a))(Z(a)(y))`.
+* {forward}`TauCeti.fderiv_complexNormalExtension_zero`: its derivative on the zero section.
+* {forward}`TauCeti.fderiv_complexNormalExtension_intertwines`: that derivative is complex linear.
+* {forward}`TauCeti.exists_complexNormalChart`: the inverse function theorem for the extension, a
+  case of {name}`TauCeti.exists_normalExtensionChart`.
+* {forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_complexNormalExtension`: the pulled-back
   structure is standard on the zero section.
-* `OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_le_of_coe_eq_complexNormalExtension`: the
-  pulled-back structure differs from the standard one by `O(‖w‖)`.
+* {forward}`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_le_of_coe_eq_complexNormalExtension`:
+  the pulled-back structure differs from the standard one by $`O(\|w\|)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma 2.4.2 and its proof (coordinates along an embedded holomorphic disc).
 -/
 
@@ -81,8 +86,8 @@ variable {𝕜 V N W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup N] [NormedSpace 𝕜 N] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {u : V → W} {J : W → W →L[𝕜] W} {Z : V → N →L[𝕜] W}
 
-/-- The **complex normal extension** `(a, x, y) ↦ u a + Z a x + J (u a) (Z a y)` of a curve `u`
-by a frame `Z` of normal directions and its image `J Z`. -/
+/-- The *complex normal extension* $`(a, x, y) \mapsto u(a) + Z(a)(x) + J(u(a))(Z(a)(y))` of a curve
+{lean}`u` by a frame {lean}`Z` of normal directions and its image $`J Z`. -/
 def complexNormalExtension (u : V → W) (J : W → W →L[𝕜] W) (Z : V → N →L[𝕜] W) :
     V × (N × N) → W :=
   normalExtension u fun a ↦ (Z a).coprod ((J (u a)).comp (Z a))
@@ -107,15 +112,16 @@ omit [NormedAddCommGroup V] [NormedSpace 𝕜 V] in
 theorem complexNormalExtension_zero (a : V) : complexNormalExtension u J Z (a, 0) = u a := by
   simp
 
-/-- The complex normal extension has the common regularity of the curve, the frame and `J`. -/
+/-- The complex normal extension has the common regularity of the curve, the frame and {lean}`J`. -/
 theorem contDiffAt_complexNormalExtension {n : ℕ∞ω} {a : V} {y : N × N}
     (hu : ContDiffAt 𝕜 n u a) (hZ : ContDiffAt 𝕜 n Z a) (hJ : ContDiffAt 𝕜 n J (u a)) :
     ContDiffAt 𝕜 n (complexNormalExtension u J Z) (a, y) := by
   rw [complexNormalExtension_eq_normalExtension]
   exact contDiffAt_normalExtension hu (hZ.continuousLinearMapCoprod ((hJ.comp a hu).clm_comp hZ))
 
-/-- If `u` and `Z` are `C^n` on a set `U` and `u` maps `U` into a set `Ω` on which `J` is
-`C^n`, the complex normal extension is `C^n` on `U ×ˢ univ`. -/
+/-- If {lean}`u` and {lean}`Z` are $`C^n` on a set {lean}`U` and {lean}`u` maps {lean}`U` into a set
+{lean}`Ω` on which {lean}`J` is $`C^n`, the complex normal extension is $`C^n` on {lean}`U ×ˢ univ`.
+-/
 theorem contDiffOn_complexNormalExtension {n : ℕ∞ω} {U : Set V} {Ω : Set W}
     (hu : ContDiffOn 𝕜 n u U) (hZ : ContDiffOn 𝕜 n Z U) (hJ : ContDiffOn 𝕜 n J Ω)
     (huΩ : MapsTo u U Ω) :
@@ -125,7 +131,8 @@ theorem contDiffOn_complexNormalExtension {n : ℕ∞ω} {U : Set V} {Ω : Set W
     (hZ.continuousLinearMapCoprod ((hJ.comp hu huΩ).clm_comp hZ))
 
 /-- On the zero section the derivative of the complex normal extension is the frame
-`(v, x, y) ↦ Du v + Z x + J (Z y)`. It needs only a continuous frame and a continuous `J`. -/
+$`(v, x, y) \mapsto Du(v) + Z(x) + J(Z(y))`. It needs only a continuous frame and a continuous
+{lean}`J`. -/
 theorem hasFDerivAt_complexNormalExtension_zero {a : V} {D : V →L[𝕜] W}
     (hu : HasFDerivAt u D a) (hZ : ContinuousAt Z a) (hJ : ContinuousAt J (u a)) :
     HasFDerivAt (complexNormalExtension u J Z)
@@ -141,9 +148,10 @@ theorem fderiv_complexNormalExtension_zero {a : V} (hu : DifferentiableAt 𝕜 u
       (fderiv 𝕜 u a).coprod ((Z a).coprod ((J (u a)).comp (Z a))) :=
   (hasFDerivAt_complexNormalExtension_zero hu.hasFDerivAt hZ hJ).fderiv
 
-/-- **The first jet is complex linear.** If `u` is `J`-holomorphic at `a` for the structure `j`
-on `V` and `J (u a)² = -1`, the derivative of the complex normal extension at `(a, 0)` carries
-the standard structure `(v, x, y) ↦ (j v, -y, x)` to `J (u a)`. -/
+/-- *The first jet is complex linear.* If {lean}`u` is {lean}`J`-holomorphic at {lean}`a` for the
+structure {lean}`j` on {lean}`V` and $`J (u a)^2 = -1`, the derivative of the complex normal
+extension at $`(a, 0)` carries the standard structure $`(v, x, y) \mapsto (j v, -y, x)` to
+{lean}`J (u a)`. -/
 theorem fderiv_complexNormalExtension_intertwines {j : V →L[𝕜] V} {a : V}
     (hu : DifferentiableAt 𝕜 u a) (hZ : ContinuousAt Z a) (hJ : ContinuousAt J (u a))
     (hhol : ∀ v, fderiv 𝕜 u a (j v) = J (u a) (fderiv 𝕜 u a v))
@@ -155,8 +163,9 @@ theorem fderiv_complexNormalExtension_intertwines {j : V →L[𝕜] V} {a : V}
     hhol, hsq]
   abel
 
-/-- **The flat complex slice.** For the slice `V × {0}` of `V × (N × N)` with the standard
-structure and the frame `x ↦ (0, (x, 0))`, the complex normal extension is the identity. -/
+/-- *The flat complex slice.* For the slice $`V \times \{0\}` of $`V \times (N \times N)` with the
+standard structure and the frame $`x \mapsto (0, (x, 0))`, the complex normal extension is the
+identity. -/
 @[simp]
 theorem complexNormalExtension_inl (j : V →L[𝕜] V) :
     complexNormalExtension (ContinuousLinearMap.inl 𝕜 V (N × N))
@@ -174,11 +183,12 @@ variable {𝕜 V N W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 
   [NormedAddCommGroup N] [NormedSpace 𝕜 N] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {u : V → W} {J : W → W →L[𝕜] W} {Z : V → N →L[𝕜] W}
 
-/-- **Complex normal charts exist.** Let `u` and the frame `Z` be `C^ℓ` on an open `U`, and `J`
-be `C^ℓ` on an open `Ω` containing `u (U)`, with `1 ≤ ℓ`. If at `a₀ ∈ U` the frame
-`(v, x, y) ↦ Du v + Z x + J (Z y)` is invertible, the complex normal extension restricts to a
-partial homeomorphism around `(a₀, 0)` with source in `U × N × N`, target in `Ω`, and which is
-`C^ℓ` with `C^ℓ` inverse. -/
+/-- *Complex normal charts exist.* Let {lean}`u` and the frame {lean}`Z` be $`C^{\mathcal{l}}` on an
+open {lean}`U`, and {lean}`J` be $`C^{\mathcal{l}}` on an open {lean}`Ω` containing $`u(U)`, with
+$`1 \le \mathcal{l}`. If at $`a_0 \in U` the frame $`(v, x, y) \mapsto Du(v) + Z(x) + J(Z(y))` is
+invertible, the complex normal extension restricts to a partial homeomorphism around $`(a_0, 0)`
+with source in $`U \times N \times N`, target in {lean}`Ω`, and which is $`C^{\mathcal{l}}` with
+$`C^{\mathcal{l}}` inverse. -/
 theorem exists_complexNormalChart [CompleteSpace V] [CompleteSpace N] {U : Set V} {Ω : Set W}
     {a₀ : V} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hℓ : 1 ≤ ℓ)
     (hu : ContDiffOn 𝕜 ℓ u U) (hZ : ContDiffOn 𝕜 ℓ Z U) (hJ : ContDiffOn 𝕜 ℓ J Ω)
@@ -204,9 +214,10 @@ variable {𝕜 V N W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   {u : V → W} {J : W → W →L[𝕜] W} {Z : V → N →L[𝕜] W}
   {e : OpenPartialHomeomorph (V × (N × N)) W}
 
-/-- **The chart straightens `J` along the curve.** At a point `(a, 0)` of the source where `u` is
-`J`-holomorphic for `j`, `J (u a)² = -1` and the inverse chart is differentiable, the
-pulled-back structure is the standard structure `(v, x, y) ↦ (j v, -y, x)`. -/
+/-- *The chart straightens {lean}`J` along the curve.* At a point $`(a, 0)` of the source where
+{lean}`u` is {lean}`J`-holomorphic for {lean}`j`, $`J (u a)^2 = -1` and the inverse chart is
+differentiable, the pulled-back structure is the standard structure
+$`(v, x, y) \mapsto (j v, -y, x)`. -/
 theorem pullbackEnd_of_coe_eq_complexNormalExtension {j : V →L[𝕜] V}
     (he : ⇑e = TauCeti.complexNormalExtension u J Z) {a : V} (ha : (a, 0) ∈ e.source)
     (hu : DifferentiableAt 𝕜 u a) (hZ : ContinuousAt Z a) (hJ : ContinuousAt J (u a))
@@ -234,12 +245,13 @@ variable {𝕜 V N W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 
   {u : V → W} {J : W → W →L[𝕜] W} {Z : V → N →L[𝕜] W}
   {e : OpenPartialHomeomorph (V × (N × N)) W}
 
-/-- **McDuff–Salamon Lemma 2.4.2: transverse control in a complex normal chart.** Let `u` be
-`J`-holomorphic for `j` near `a₀`, with `J² = -1` along `u` near `a₀`, and let `e` be a chart
-whose underlying map is the complex normal extension, with `u` and the frame `Z` of class `C¹` at
-`a₀`, `J` of class `C¹` at `u a₀` and a `C¹` inverse at `u a₀`. Then near `(a₀, 0)` the pulled-back
-structure differs from the standard structure `(v, x, y) ↦ (j v, -y, x)` by at most a constant
-times the size of the normal coordinate. -/
+/-- *McDuff–Salamon Lemma 2.4.2: transverse control in a complex normal chart.* Let {lean}`u` be
+{lean}`J`-holomorphic for {lean}`j` near {lean}`a₀`, with $`J^2 = -1` along {lean}`u` near
+{lean}`a₀`, and let {lean}`e` be a chart whose underlying map is the complex normal extension, with
+{lean}`u` and the frame {lean}`Z` of class $`C^1` at {lean}`a₀`, {lean}`J` of class $`C^1` at
+{lean}`u a₀` and a $`C^1` inverse at {lean}`u a₀`. Then near $`(a_0, 0)` the pulled-back structure
+differs from the standard structure $`(v, x, y) \mapsto (j v, -y, x)` by at most a constant times
+the size of the normal coordinate. -/
 theorem exists_norm_pullbackEnd_sub_le_of_coe_eq_complexNormalExtension {j : V →L[𝕜] V}
     (he : ⇑e = TauCeti.complexNormalExtension u J Z) {a₀ : V} (ha₀ : (a₀, 0) ∈ e.source)
     (hu : ContDiffAt 𝕜 1 u a₀) (hZ : ContDiffAt 𝕜 1 Z a₀) (hJ : ContDiffAt 𝕜 1 J (u a₀))

@@ -7,46 +7,49 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.Gluing.Centre
 import TauCeti.Analysis.Normed.Group.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing in a fixed time through the split hyperbolic box
 
 Let the flow near a critical point be the split hyperbolic flow
-`φ t (x, y) = (e^{-t} x, e^t y)` (`TauCeti.splitQuadraticFlow`), and let a broken orbit arrive
-along the stable set `y = 0` and leave along the unstable set `x = 0`. Near the arrival point take
-a disc transverse to the stable set, written as a Lipschitz graph `y ↦ (g y, y)` over the
-expanding factor, and near the departure point a disc transverse to the unstable set, written as a
-Lipschitz graph `x ↦ (x, k x)` over the contracting factor. Neither disc has to lie in a face of a
-box, and neither has to pass through the centre.
+$`\varphi t (x, y) = (e^{-t} x, e^t y)` ({name}`TauCeti.splitQuadraticFlow`), and let a broken orbit
+arrive along the stable set $`y = 0` and leave along the unstable set $`x = 0`. Near the arrival
+point take a disc transverse to the stable set, written as a Lipschitz graph $`y \mapsto (g y, y)`
+over the expanding factor, and near the departure point a disc transverse to the unstable set,
+written as a Lipschitz graph $`x \mapsto (x, k x)` over the contracting factor. Neither disc has to
+lie in a face of a box, and neither has to pass through the centre.
 
-This file shows that for every large time `T` exactly one point of the first disc reaches the
-second disc at time `T`. The orbit through `(g y, y)` is at `(e^{-T} g y, e^T y)` at time `T`, so
-it lies on the graph of `k` exactly when `y` is a fixed point of
+This file shows that for every large time $`T` exactly one point of the first disc reaches the
+second disc at time $`T`. The orbit through $`(g(y), y)` is at $`(e^{-T} g y, e^T y)` at time $`T`,
+so it lies on the graph of $`k` exactly when $`y` is a fixed point of
 
-`y ↦ e^{-T} • k (e^{-T} • g y)`
+$`y \mapsto e^{-T} \cdot k(e^{-T} \cdot g(y))`
 
-(`TauCeti.splitQuadraticFlow_snd_eq_iff`). For large `T` this map sends a closed ball of the
-expanding factor into itself and contracts it with constant `e^{-2T} Kk Kg`, so Banach's fixed point
-theorem gives exactly one solution
-(`TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`). As `T → ∞` the solution tends to
-`0`, so the starting point tends to the arrival point `(g 0, 0)` and the point reached at time `T`
-tends to the departure point `(0, k 0)`
-(`TauCeti.tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq`). The solution also depends
-continuously on `T`: two solutions at times `T` and `T'` differ by at most a constant times
-`|e^{-T} - e^{-T'}|`, since the contraction constant absorbs half of their difference
-(`TauCeti.norm_sub_le_of_splitQuadraticFlow_snd_eq`), so the glued points form a continuous family
-in the time (`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`).
+({forward}`TauCeti.splitQuadraticFlow_snd_eq_iff`). For large $`T` this map sends a closed ball of
+the expanding factor into itself and contracts it with constant
+$`e^{-2T} \mathit{Kk} \, \mathit{Kg}`, so Banach's fixed point theorem gives exactly one solution
+({forward}`TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`). As $`T \to \infty` the
+solution tends to $`0`, so the starting point tends to the arrival point $`(g(0), 0)` and the point
+reached at time $`T` tends to the departure point $`(0, k(0))`
+({forward}`TauCeti.tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq`). The solution also
+depends continuously on $`T`: two solutions at times $`T` and $`T'` differ by at most a constant
+times $`|e^{-T} - e^{-T'}|`, since the contraction constant absorbs half of their difference
+({forward}`TauCeti.norm_sub_le_of_splitQuadraticFlow_snd_eq`), so the glued points form a continuous
+family in the time ({forward}`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`).
 
 The same estimate gives uniqueness among all orbits between two sets which are Lipschitz graphs in
 the same sense, without parametrizing them: the flow multiplies the difference of the expanding
-coordinates of two orbits by `e^T` and that of the contracting coordinates by `e^{-T}`, so two
-orbits of length `T` from a Lipschitz graph over the expanding factor to a Lipschitz graph over the
-contracting factor agree once `e^{2T}` exceeds the product of the Lipschitz constants
-(`TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`). Discs given by strictly
+coordinates of two orbits by $`e^T` and that of the contracting coordinates by $`e^{-T}`, so two
+orbits of length $`T` from a Lipschitz graph over the expanding factor to a Lipschitz graph over the
+contracting factor agree once $`e^{2T}` exceeds the product of the Lipschitz constants
+({forward}`TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`). Discs given by strictly
 differentiable maps, transverse to the stable or the unstable set, contain such graphs near the
 point, by the inverse function theorem
-(`TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`,
-`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`).
+({name}`TauCeti.exists_lipschitzOnWith_graph_snd_of_hasStrictFDerivAt`,
+{name}`TauCeti.exists_lipschitzOnWith_graph_fst_of_hasStrictFDerivAt`).
 
 This is the local model of gluing with a long neck: inserting a long flow time at an intermediate
 critical point between two transverse discs produces exactly one orbit of each large length near
@@ -56,21 +59,22 @@ the intermediate Morse function.
 
 ## Main results
 
-* `TauCeti.splitQuadraticFlow_snd_eq_iff`: the orbit of `(x, y)` meets the graph of `k` at time
-  `T` exactly when `y = e^{-T} • k (e^{-T} • x)`.
-* `TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`: for all large `T`, exactly one
-  point of the graph of `g` reaches the graph of `k` at time `T`.
-* `TauCeti.tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq`: these orbits converge to the
-  broken orbit through `(g 0, 0)` and `(0, k 0)`.
-* `TauCeti.norm_sub_le_of_splitQuadraticFlow_snd_eq`: glued points at nearby times are close.
-* `TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`: the glued points depend
+* {forward}`TauCeti.splitQuadraticFlow_snd_eq_iff`: the orbit of $`(x, y)` meets the graph of $`k`
+  at time $`T` exactly when $`y = e^{-T} \cdot k (e^{-T} \cdot x)`.
+* {forward}`TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`: for all large $`T`, exactly
+  one point of the graph of $`g` reaches the graph of $`k` at time $`T`.
+* {forward}`TauCeti.tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq`: these orbits converge
+  to the broken orbit through $`(g(0), 0)` and $`(0, k(0))`.
+* {forward}`TauCeti.norm_sub_le_of_splitQuadraticFlow_snd_eq`: glued points at nearby times are
+  close.
+* {forward}`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`: the glued points depend
   continuously on the time.
-* `TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`: orbits of a fixed large length
-  between two Lipschitz graphs are unique.
+* {forward}`TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`: orbits of a fixed large
+  length between two Lipschitz graphs are unique.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing with a pseudo-gradient linear near the critical points).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (composition of continuation maps).
@@ -86,8 +90,9 @@ namespace TauCeti
 variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
   [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
 
-/-- **Meeting a graph at a fixed time.** The orbit of `(x, y)` under the split hyperbolic flow
-meets the graph `x ↦ (x, k x)` at time `T` exactly when `y = e^{-T} • k (e^{-T} • x)`. -/
+/-- *Meeting a graph at a fixed time.* The orbit of $`(x, y)` under the split hyperbolic flow meets
+the graph $`x \mapsto (x, k x)` at time {lean}`T` exactly when
+$`y = e^{-T} \cdot k (e^{-T} \cdot x)`. -/
 theorem splitQuadraticFlow_snd_eq_iff {k : Eₛ → Eᵤ} {T : ℝ} {x : Eₛ} {y : Eᵤ} :
     (splitQuadraticFlow T (WithLp.toLp 2 (x, y))).snd =
         k (splitQuadraticFlow T (WithLp.toLp 2 (x, y))).fst ↔
@@ -95,15 +100,16 @@ theorem splitQuadraticFlow_snd_eq_iff {k : Eₛ → Eᵤ} {T : ℝ} {x : Eₛ} {
   simp only [splitQuadraticFlow_apply, WithLp.toLp_fst, WithLp.toLp_snd, Real.exp_neg]
   exact (eq_inv_smul_iff₀ (Real.exp_pos T).ne').symm
 
-/-- **Gluing in a fixed time through the split hyperbolic box.** Let `y ↦ (g y, y)` be a
-`Kg`-Lipschitz graph over the closed ball of radius `δ > 0` of the expanding factor, and
-`x ↦ (x, k x)` a `Kk`-Lipschitz graph over the closed ball of radius `η > 0` of the contracting
-factor. For all large `T`, exactly one point `(g y, y)` of the first graph, with `‖y‖ ≤ δ`, is
-carried by the split hyperbolic flow in time `T` to a point of the second graph over the ball of
-radius `η`. When the first graph lies in the face `‖g y‖ = ε` and `k 0 = 0`, so that the second
-graph passes through the centre, the existence half is
-`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`. The point is the fixed point of the gluing
-map of `TauCeti.existsUnique_smul_comp_smul_eq_self` at the rate `e^{-T}`. -/
+/-- *Gluing in a fixed time through the split hyperbolic box.* Let $`y \mapsto (g y, y)` be a
+{lean}`Kg`-Lipschitz graph over the closed ball of radius $`\delta > 0` of the expanding factor, and
+$`x \mapsto (x, k x)` a {lean}`Kk`-Lipschitz graph over the closed ball of radius $`\eta > 0` of the
+contracting factor. For all large $`T`, exactly one point $`(g(y), y)` of the first graph, with
+$`\|y\| \le \delta`, is carried by the split hyperbolic flow in time $`T` to a point of the second
+graph over the ball of radius {lean}`η`. When the first graph lies in the face
+$`\|g y\| = \varepsilon` and {lean}`k 0 = 0`, so that the second graph passes through the centre,
+the existence half is {name}`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`. The point is the
+fixed point of the gluing map of {name}`TauCeti.existsUnique_smul_comp_smul_eq_self` at the rate
+$`e^{-T}`. -/
 theorem eventually_existsUnique_splitQuadraticFlow_snd_eq [CompleteSpace Eᵤ] {δ η : ℝ}
     {Kg Kk : ℝ≥0} {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ} (hδ : 0 < δ) (hη : 0 < η)
     (hg : LipschitzOnWith Kg g (closedBall 0 δ)) (hk : LipschitzOnWith Kk k (closedBall 0 η)) :
@@ -143,13 +149,13 @@ theorem eventually_existsUnique_splitQuadraticFlow_snd_eq [CompleteSpace Eᵤ] {
     existsUnique_smul_comp_smul_eq_self hδ.le hg hgA hk hl.le h₁.le h₂' h₃'
   exact ⟨y, ⟨hy, (hiff y hy).2 hfix⟩, fun y' ⟨hy', h'⟩ ↦ huniq y' ⟨hy', (hiff y' hy').1 h'⟩⟩
 
-/-- **Glued orbits converge to the broken orbit.** Let `y ↦ (g y, y)` be a `Kg`-Lipschitz graph
-over the closed ball of radius `δ` of the expanding factor, and `x ↦ (x, k x)` a `Kk`-Lipschitz
-graph over the closed ball of radius `η` of the contracting factor. Let times `τ i` tend to
-`+∞` along a filter `l`. If, eventually along `l`, the point `(g (y i), y i)` with `‖y i‖ ≤ δ` is
-carried in time `τ i` to a point of the graph of `k` over the ball of radius `η`, then `y i → 0`,
-so the starting points tend to `(g 0, 0)`, and the points reached at time `τ i` tend to
-`(0, k 0)`. -/
+/-- *Glued orbits converge to the broken orbit.* Let $`y \mapsto (g y, y)` be a {lean}`Kg`-Lipschitz
+graph over the closed ball of radius {lean}`δ` of the expanding factor, and $`x \mapsto (x, k x)` a
+{lean}`Kk`-Lipschitz graph over the closed ball of radius {lean}`η` of the contracting factor. Let
+times $`\tau i` tend to $`+\infty` along a filter {lean}`l`. If, eventually along {lean}`l`, the
+point $`(g(y(i)), y(i))` with $`\|y i\| \le \delta` is carried in time $`\tau i` to a point of the
+graph of {lean}`k` over the ball of radius {lean}`η`, then $`y i \to 0`, so the starting points tend
+to {lean}`(g 0, 0)`, and the points reached at time $`\tau i` tend to {lean}`(0, k 0)`. -/
 theorem tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq {δ η : ℝ} {Kg Kk : ℝ≥0}
     {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
     (hg : LipschitzOnWith Kg g (closedBall 0 δ)) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -195,12 +201,14 @@ theorem tendsto_splitQuadraticFlow_of_splitQuadraticFlow_snd_eq {δ η : ℝ} {K
   filter_upwards [hy] with i ⟨_, _, hi⟩
   exact WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simpa using hi.symm))
 
-/-- **Glued points move little with the time.** Let `y ↦ (g y, y)` be a `Kg`-Lipschitz graph over
-the closed ball of radius `δ` of the expanding factor, and `x ↦ (x, k x)` a `Kk`-Lipschitz graph
-over the closed ball of radius `η` of the contracting factor. Let the points `(g y, y)` and
-`(g y', y')`, with `‖y‖, ‖y'‖ ≤ δ`, be carried by the split hyperbolic flow in times `T` and `T'` to
-points of the graph of `k` over the ball of radius `η`. If `2 Kk Kg ≤ e^{2T}`, then
-`‖y - y'‖ ≤ 2 (e^{-T} Kk (‖g 0‖ + Kg δ) + ‖k 0‖ + Kk η) |e^{-T} - e^{-T'}|`. -/
+/-- *Glued points move little with the time.* Let $`y \mapsto (g y, y)` be a {lean}`Kg`-Lipschitz
+graph over the closed ball of radius {lean}`δ` of the expanding factor, and $`x \mapsto (x, k x)` a
+{lean}`Kk`-Lipschitz graph over the closed ball of radius {lean}`η` of the contracting factor. Let
+the points {lean}`(g y, y)` and {lean}`(g y', y')`, with $`\|y\|, \|y'\| \le \delta`, be carried by
+the split hyperbolic flow in times {lean}`T` and {lean}`T'` to points of the graph of {lean}`k` over
+the ball of radius {lean}`η`. If $`2 \mathit{Kk} \, \mathit{Kg} \le e^{2T}`, then
+$`\|y - y'\| \le 2 (e^{-T} \mathit{Kk} (\|g(0)\| + \mathit{Kg} \, \delta) + \|k(0)\| + \mathit{Kk} \, \eta) |e^{-T} - e^{-T'}|`.
+-/
 theorem norm_sub_le_of_splitQuadraticFlow_snd_eq {δ η T T' : ℝ} {Kg Kk : ℝ≥0}
     {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
     (hg : LipschitzOnWith Kg g (closedBall 0 δ)) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -265,12 +273,13 @@ theorem norm_sub_le_of_splitQuadraticFlow_snd_eq {δ η T T' : ℝ} {Kg Kk : ℝ
     nlinarith [sq_nonneg l, mul_le_mul_of_nonneg_left hT (sq_nonneg l)]
   nlinarith [mul_le_mul_of_nonneg_right hl2 (norm_nonneg (y - y'))]
 
-/-- **Glued points depend continuously on the time.** Let `y ↦ (g y, y)` be a `Kg`-Lipschitz graph
-over the closed ball of radius `δ` of the expanding factor, and `x ↦ (x, k x)` a `Kk`-Lipschitz
-graph over the closed ball of radius `η` of the contracting factor. Let times `τ T` tend to `+∞`
-with `T`, continuously for all large `T`. If for all large `T` the point `(g (y T), y T)`, with
-`‖y T‖ ≤ δ`, is carried by the split hyperbolic flow in time `τ T` to a point of the graph of `k`
-over the ball of radius `η`, then `y` is continuous at every large `T`. -/
+/-- *Glued points depend continuously on the time.* Let $`y \mapsto (g y, y)` be a
+{lean}`Kg`-Lipschitz graph over the closed ball of radius {lean}`δ` of the expanding factor, and
+$`x \mapsto (x, k x)` a {lean}`Kk`-Lipschitz graph over the closed ball of radius {lean}`η` of the
+contracting factor. Let times $`\tau T` tend to $`+\infty` with $`T`, continuously for all large
+$`T`. If for all large $`T` the point $`(g(y(T)), y(T))`, with $`\|y T\| \le \delta`, is carried by
+the split hyperbolic flow in time $`\tau T` to a point of the graph of {lean}`k` over the ball of
+radius {lean}`η`, then {lean}`y` is continuous at every large $`T`. -/
 theorem eventually_continuousAt_of_splitQuadraticFlow_snd_eq {δ η : ℝ} {Kg Kk : ℝ≥0}
     {g : Eᵤ → Eₛ} {k : Eₛ → Eᵤ}
     (hg : LipschitzOnWith Kg g (closedBall 0 δ)) (hk : LipschitzOnWith Kk k (closedBall 0 η))
@@ -298,12 +307,14 @@ theorem eventually_continuousAt_of_splitQuadraticFlow_snd_eq {δ η : ℝ} {Kg K
   exact norm_sub_le_of_splitQuadraticFlow_snd_eq hg hk (hT₀ T hT.le).1 (hT₀ T' (le_of_lt hT')).1
     (hT₀ T hT.le).2
 
-/-- **Orbits of a fixed length between two Lipschitz graphs are unique.** Let `z` and `z'` lie on
-a set which is a Lipschitz graph over the expanding factor, `‖z - z'‖ ≤ KA ‖z.snd - z'.snd‖`, and
-let the split hyperbolic flow carry them in time `T` to a set which is a Lipschitz graph over the
-contracting factor, `‖e - e'‖ ≤ KZ ‖e.fst - e'.fst‖` for their images `e` and `e'`. If
-`KA KZ < e^{2T}`, then `z = z'`: the flow expands the difference of the expanding coordinates by
-`e^T` and contracts that of the contracting coordinates by `e^{-T}`. -/
+/-- *Orbits of a fixed length between two Lipschitz graphs are unique.* Let {lean}`z` and {lean}`z'`
+lie on a set which is a Lipschitz graph over the expanding factor,
+{lean}`‖z - z'‖ ≤ KA * ‖z.snd - z'.snd‖`, and let the split hyperbolic flow carry them in time
+{lean}`T` to a set which is a Lipschitz graph over the contracting factor,
+$`\|e - e'\| \le \mathit{KZ} \, \|\operatorname{fst}(e) - \operatorname{fst}(e')\|` for their images
+$`e` and $`e'`. If $`\mathit{KA} \, \mathit{KZ} < e^{2T}`, then $`z = z'`: the flow expands the
+difference of the expanding coordinates by $`e^T` and contracts that of the contracting coordinates
+by $`e^{-T}`. -/
 theorem eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le {KA KZ T : ℝ}
     {z z' : WithLp 2 (Eₛ × Eᵤ)} (hz : ‖z - z'‖ ≤ KA * ‖z.snd - z'.snd‖)
     (he : ‖splitQuadraticFlow T z - splitQuadraticFlow T z'‖ ≤

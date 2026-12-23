@@ -9,38 +9,41 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Analysis.Calculus.FDeriv.Rescale
 public import TauCeti.Analysis.InnerProductSpace.Indefinite
 public import TauCeti.Analysis.InnerProductSpace.Polar.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-disk rescaling of Morse coordinate transitions
 
-Suppose a coordinate transition `T`, fixing the origin, preserves the split expression
-`Q(u,v) = -‖u‖² + ‖v‖²` near the origin. Its rescaling `T(s • y) / s` extends jointly
-continuously at `s = 0` by `DT(0) y`, and preserves `Q` throughout the deformation.
-One sufficiently small closed ball works for every `s ∈ [0,1]`: all rescaled images lie in
+Suppose a coordinate transition $`T`, fixing the origin, preserves the split expression
+$`Q(u,v) = -\|u\|^2 + \|v\|^2` near the origin. Its rescaling $`T(s \cdot y) / s` extends jointly
+continuously at $`s = 0` by $`DT(0)(y)`, and preserves $`Q` throughout the deformation.
+One sufficiently small closed ball works for every $`s \in [0,1]`: all rescaled images lie in
 one controlled closed ball contained in any prescribed target neighborhood.
 
-On the negative disk `y = (u,0)`, the equation is exactly `Q = -‖u‖²`. Thus the boundary
-of a disk of radius `δ` remains at level `-δ²`, including the derivative endpoint. Composing
-with the inverse of a second Morse chart gives the small-disk part of a comparison of
-characteristic maps; no overlap of the original whole characteristic disks is required.
+On the negative disk $`y = (u,0)`, the equation is exactly $`Q = -\|u\|^2`. Thus the boundary of a
+disk of radius $`\delta` remains at level $`-\delta^2`, including the derivative endpoint. Composing
+with the inverse of a second Morse chart gives the small-disk part of a comparison of characteristic
+maps; no overlap of the original whole characteristic disks is required.
 
 Only homogeneity of the squared norms is used, so the estimates work for arbitrary real
 normed spaces. For Morse charts the spaces are the negative and positive Euclidean factors.
 
-On real inner product spaces the rescaling is followed by two linear stages, which together
-deform the small negative disk `u ↦ T (u, 0)` to `u ↦ (h u, 0)`, where `h` is the polar factor
-of the negative block `A_uu` of `A = DT(0)`
-(`HasFDerivAt.exists_negative_disk_homotopy_polarFactor`). First the positive component
-`A_vu u` of the linearized disk `A (u, 0) = (A_uu u, A_vu u)` is contracted to zero, which does
-not increase `Q`. Then `A_uu = h P` is deformed to `h` through `h P^(1-t)`
-(`ContinuousLinearMap.polarDeformation`); since `A` preserves `Q`, the block `A_uu` expands
-norms, and so does every stage of this deformation. Along the whole homotopy the point over `u`
-stays in a prescribed neighborhood of the origin and satisfies `Q ≤ -‖u‖²`, so a boundary sphere
-`‖u‖ = δ` never rises above the level `-δ²`.
+On real inner product spaces the rescaling is followed by two linear stages, which together deform
+the small negative disk $`u \mapsto T (u, 0)` to $`u \mapsto (h u, 0)`, where $`h` is the polar
+factor of the negative block $`A_{uu}` of $`A = DT(0)`
+({forward}`HasFDerivAt.exists_negative_disk_homotopy_polarFactor`). First the positive component
+$`A_{vu}(u)` of the linearized disk $`A(u, 0) = (A_{uu}(u), A_{vu}(u))` is contracted to zero, which
+does not increase $`Q`. Then $`A_{uu} = h P` is deformed to $`h` through $`h P^{1-t}`
+({name}`ContinuousLinearMap.polarDeformation`); since $`A` preserves $`Q`, the block $`A_{uu}`
+expands norms, and so does every stage of this deformation. Along the whole homotopy the point over
+$`u` stays in a prescribed neighborhood of the origin and satisfies $`Q \le -\|u\|^2`, so a boundary
+sphere $`\|u\| = \delta` never rises above the level $`-\delta^2`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §§2–3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §§2–3.
 -/
 
 public section
@@ -133,11 +136,13 @@ theorem _root_.HasFDerivAt.exists_small_disk_derivativeRescale
     simpa only [Metric.mem_closedBall, dist_zero_right] using
       hbound.trans (mul_le_mul_of_nonneg_left hynorm hL.le)
 
-/-- **The linear stages of the negative disk comparison.** If `C : E →L[ℝ] E × F` pulls
-`‖u‖² - ‖v‖²` back to `‖u‖²`, then `C` is homotopic to `u ↦ (h u, 0)`, where `h` is the polar
-factor of the negative block `fst ∘ C`. First the positive component of `C u` is contracted to
-zero, then the negative block `h P` is deformed to `h` through `h P^(1-t)`. Along the homotopy the
-point over `u` has norm at most `‖C u‖` and satisfies `-‖u'‖² + ‖v'‖² ≤ -‖u‖²`. -/
+/-- *The linear stages of the negative disk comparison.* If {lean}`C : E →L[ℝ] E × F` pulls
+$`\|u\|^2 - \|v\|^2` back to $`\|u\|^2`, then {lean}`C` is homotopic to $`u \mapsto (h u, 0)`, where
+$`h` is the polar factor of the negative block $`\operatorname{fst} \circ C`. First the positive
+component of $`C(u)` is contracted to zero, then the negative block $`h P` is deformed to $`h`
+through $`h P^{1-t}`. Along the homotopy the point over $`u` has norm at most $`\|C u\|` and
+satisfies $`-\|u'\|^2 + \|v'\|^2 \le -\|u\|^2`.
+-/
 theorem _root_.ContinuousLinearMap.exists_homotopy_polarFactor_of_norm_sq_sub
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (C : E →L[ℝ] E × F)
@@ -185,13 +190,14 @@ theorem _root_.ContinuousLinearMap.exists_homotopy_polarFactor_of_norm_sq_sub
   exact ⟨K.toHomotopy.toContinuousMap, fun u ↦ K.apply_zero u, fun u ↦ K.apply_one u,
     fun p ↦ K.prop p.1 p.2⟩
 
-/-- **The small negative disks of two Morse coordinate systems are homotopic.** Let `T`, fixing
-the origin and differentiable there with derivative `A`, preserve `Q(u,v) = -‖u‖² + ‖v‖²` near
-the origin, and let `h` be the polar factor of the negative block `A_uu` of `A`. For small `δ`
-there is a homotopy `H` from the negative disk `u ↦ T (u, 0)`, `‖u‖ ≤ δ`, to `u ↦ (h u, 0)`
-which stays in a prescribed neighborhood `V` of the origin and satisfies `Q (H (t, u)) ≤ -‖u‖²`
-throughout. The radius can be chosen so that the disk of radius `δ` lies in a prescribed
-neighborhood `U` of the origin. -/
+/-- *The small negative disks of two Morse coordinate systems are homotopic.* Let {lean}`T`, fixing
+the origin and differentiable there with derivative {lean}`A`, preserve
+$`Q(u,v) = -\|u\|^2 + \|v\|^2` near the origin, and let $`h` be the polar factor of the negative
+block $`A_{uu}` of {lean}`A`. For small $`\delta` there is a homotopy $`H` from the negative disk
+$`u \mapsto T (u, 0)`, $`\|u\| \le \delta`, to $`u \mapsto (h u, 0)` which stays in a prescribed
+neighborhood {lean}`V` of the origin and satisfies $`Q(H(t, u)) \le -\|u\|^2` throughout. The radius
+can be chosen so that the disk of radius $`\delta` lies in a prescribed neighborhood {lean}`U` of
+the origin. -/
 theorem _root_.HasFDerivAt.exists_negative_disk_homotopy_polarFactor
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]

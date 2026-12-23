@@ -10,84 +10,98 @@ public import TauCeti.Data.SignType.Basic
 public import TauCeti.Data.SignType.Specializes
 public import TauCeti.Data.SignType.Sum
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strata of the compactified cells of the Euclidean quartic
 
-The critical points of the Euclidean quartic `∑ i, (yᵢ² - 1)² / 4` on `ι → ℝ` are the points of
-`{-1, 0, 1}^ι`, that is, the sign vectors `s : ι → SignType` viewed as real points
-`fun i ↦ (s i : ℝ)`; the Morse index of `s` is its number of zero coordinates
-(`TauCeti.morseIndex_quarticWellSum_signType`). There is a nonconstant trajectory from `s` to `r`
-in the cube `[-1, 1]^ι` exactly when `r ≠ s` is obtained from `s` by replacing some zero
-coordinates by `±1` (`TauCeti.quarticDescends_iff`); we write `TauCeti.QuarticDescends s r`. This
-is the strict part of the specialization order `TauCeti.SignSpecializes s r`, so the relation is a
-strict order (an `IsStrictOrder` instance), and it lowers the index
-(`TauCeti.QuarticDescends.card_lt`). The critical points `r` of index one less with
-`QuarticDescends s r` are those obtained by replacing a single zero coordinate `i` of `s` by `±1`
-(`TauCeti.quarticDescends_update`, `TauCeti.card_filter_update_eq_zero_add_one`,
-`TauCeti.exists_eq_update_of_quarticDescends`): in the cube, the centres of the codimension-one
-faces of the face of `s`.
+The critical points of the Euclidean quartic $`\sum_i (y_i^2 - 1)^2 / 4` on $`\iota \to \mathbb{R}`
+are the points of $`\{-1, 0, 1\}^{\iota}`, that is, the sign vectors
+{forward_lean}`(s : ι → SignType)` viewed as real points
+{forward_lean}`fun i ↦ ((s : ι → SignType) i : ℝ)`; the Morse index of $`s` is its number of zero
+coordinates ({name}`TauCeti.morseIndex_quarticWellSum_signType`). There is a nonconstant trajectory
+from $`s` to $`r` in the cube $`[-1, 1]^{\iota}` exactly when $`r \ne s` is obtained from $`s` by
+replacing some zero coordinates by $`\pm1` ({forward}`TauCeti.quarticDescends_iff`); we write
+{forward_lean}`TauCeti.QuarticDescends s r`. This is the strict part of the specialization order
+{forward_lean}`TauCeti.SignSpecializes s r`, so the relation is a strict order (an
+{name}`IsStrictOrder` instance), and it lowers the index
+({forward}`TauCeti.QuarticDescends.card_lt`). The critical points $`r` of index one less with
+{forward_lean (ns := TauCeti.QuarticDescends)}`QuarticDescends s r` are those obtained by replacing
+a single zero coordinate $`i` of $`s` by $`\pm1` ({forward}`TauCeti.quarticDescends_update`,
+{forward}`TauCeti.card_filter_update_eq_zero_add_one`,
+{forward}`TauCeti.exists_eq_update_of_quarticDescends`): in the cube, the centres of the
+codimension-one faces of the face of $`s`.
 
-The compactified unstable cell of a critical point `p` adds to the open cell the broken
-half-trajectories from `p`. Its strata are the products
+The compactified unstable cell of a critical point $`p` adds to the open cell the broken
+half-trajectories from $`p`. Its strata are the products
 
-`𝓜(p, r₁) × 𝓜(r₁, r₂) × ⋯ × 𝓜(rₖ₋₁, rₖ) × Wᵘ(rₖ)`
+$`\mathcal{M}(p, r_1) \times \mathcal{M}(r_1, r_2) \times \cdots \times \mathcal{M}(r_{k-1}, r_k) \times W^u(r_k)`
 
 of spaces of unparametrized trajectories with an unstable cell, one for each chain
-`p ≺ r₁ ≺ ⋯ ≺ rₖ` of critical points, and the stratum of `l'` lies in the closure of the stratum of
-`l` when `l'` refines `l`. In the cube, the critical points `r ≻ p` are the centres of the proper
-faces of the face of `p`, so these chains are the flags of proper faces of a cube. This file
-develops the combinatorics of this stratification.
+$`p \prec r_1 \prec \cdots \prec r_k` of critical points, and the stratum of $`l'` lies in the
+closure of the stratum of $`l` when $`l'` refines $`l`. In the cube, the critical points
+$`r \succ p` are the centres of the proper faces of the face of $`p`, so these chains are the flags
+of proper faces of a cube. This file develops the combinatorics of this stratification.
 
-* The chains of length `k` from `p` form the finite set `TauCeti.quarticCellChains p k`
-  (`TauCeti.mem_quarticCellChains`). Choosing the first break `r₁` gives the recursion
-  `TauCeti.card_quarticCellChains_succ`, and chains are no longer than the index of `p`
-  (`TauCeti.quarticCellChains_eq_empty`).
-* **Codimension.** The stratum of a chain of length `k` has dimension `ind p - k`
-  (`TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`): the space of unparametrized
-  trajectories from `rⱼ` to `rⱼ₊₁` has dimension `ind rⱼ - ind rⱼ₊₁ - 1`
-  (`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`), and the unstable
-  cell of `rₖ` has dimension `ind rₖ`. So `#(quarticCellChains p k)` is the number of
-  `(ind p - k)`-dimensional strata.
-* **Euler characteristic.** The alternating count of the chains is
-  `∑ₖ (-1)ᵏ #(quarticCellChains p k) = (-1) ^ ind p`
-  (`TauCeti.sum_neg_one_pow_mul_card_quarticCellChains`), so the alternating count of the strata
-  by dimension is `1`, as for a closed ball, and that of the boundary strata is `1 - (-1) ^ ind p`,
-  as for a sphere of dimension `ind p - 1`. The proof chooses the first break and uses that the
-  sign vectors `r` with `p ≼ r` satisfy `∑ (-1) ^ ind r = 1`
-  (`TauCeti.sum_signSpecializes_neg_one_pow_card_filter_eq_zero_eq_one`), a product of one factor
-  `-1 + 1 + 1 = 1` for each zero coordinate of `p`.
+* The chains of length $`k` from $`p` form the finite set $`\operatorname{quarticCellChains}(p, k)`
+  ({forward}`TauCeti.mem_quarticCellChains`). Choosing the first break $`r_1` gives the recursion
+  {forward}`TauCeti.card_quarticCellChains_succ`, and chains are no longer than the index of $`p`
+  ({forward}`TauCeti.quarticCellChains_eq_empty`).
+* *Codimension.* The stratum of a chain of length $`k` has dimension $`\operatorname{ind}(p) - k`
+  ({forward}`TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`): the space of
+  unparametrized trajectories from $`r_j` to $`r_{j+1}` has dimension
+  $`\operatorname{ind}(r_j) - \operatorname{ind}(r_{j+1}) - 1`
+  ({name}`TauCeti.finrank_quotient_span_one_add_one_add_morseIndex_quarticWellSum`), and the
+  unstable cell of $`r_k` has dimension $`\operatorname{ind}(r_k)`. So
+  $`\#\operatorname{quarticCellChains}(p, k)` is the number of
+  $`(\operatorname{ind}(p) - k)`-dimensional strata.
+* *Euler characteristic.* The alternating count of the chains is
+  $`\sum_k (-1)^k \, \#\operatorname{quarticCellChains}(p, k) = (-1)^{\operatorname{ind}(p)}`
+  ({forward}`TauCeti.sum_neg_one_pow_mul_card_quarticCellChains`), so the alternating count of the
+  strata by dimension is $`1`, as for a closed ball, and that of the boundary strata is
+  $`1 - (-1)^{\operatorname{ind}(p)}`, as for a sphere of dimension $`\operatorname{ind}(p) - 1`.
+  The proof chooses the first break and uses that the sign vectors $`r` with $`p \preceq r` satisfy
+  $`\sum (-1)^{\operatorname{ind}(r)} = 1`
+  ({name}`TauCeti.sum_signSpecializes_neg_one_pow_card_filter_eq_zero_eq_one`), a product of one
+  factor $`-1 + 1 + 1 = 1` for each zero coordinate of $`p`.
 
-From the origin of `ℝ²` there are eight chains of length one and eight of length two
-(`TauCeti.card_quarticCellChains_fin_two`): as many strata of dimension one and zero as an octagon,
-the vertex-truncated square, has edges and vertices. From the origin of `ℝ³` there are `26`, `72`
-and `48` chains of lengths one, two and three (`TauCeti.card_quarticCellChains_fin_three`), with
-`48 - 72 + 26 = 2`. The chains of length one are the points `r ≻ 0`, labelling the strata
-`𝓜(0, r) × Wᵘ(r)`. Through each of the six centres `r` of the faces of the cube, where `𝓜(0, r)`
-is a point, pass eight chains of length two, as many as an octagon has edges; through each of the
-twelve centres of the edges, four; and through each of the eight vertices, where `Wᵘ(r)` is a
-point, six, as many as a hexagon has edges
-(`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_one`,
-`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_two`,
-`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_three`). These counts match
-the f-vector and the face shapes of the cube truncated at its vertices and then at its edges.
+From the origin of $`\mathbb{R}^2` there are eight chains of length one and eight of length two
+({forward}`TauCeti.card_quarticCellChains_fin_two`): as many strata of dimension one and zero as an
+octagon, the vertex-truncated square, has edges and vertices. From the origin of $`\mathbb{R}^3`
+there are $`26`, $`72` and $`48` chains of lengths one, two and three
+({forward}`TauCeti.card_quarticCellChains_fin_three`), with $`48 - 72 + 26 = 2`. The chains of
+length one are the points $`r \succ 0`, labelling the strata $`\mathcal{M}(0, r) \times W^u(r)`.
+Through each of the six centres $`r` of the faces of the cube, where $`\mathcal{M}(0, r)` is a
+point, pass eight chains of length two, as many as an octagon has edges; through each of the twelve
+centres of the edges, four; and through each of the eight vertices, where $`W^u(r)` is a point, six,
+as many as a hexagon has edges
+({forward}`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_one`,
+{forward}`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_two`,
+{forward}`TauCeti.card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_three`). These
+counts match the f-vector and the face shapes of the cube truncated at its vertices and then at its
+edges.
 
 This file is combinatorial: it labels the strata and counts them, but does not construct the
 topology of the compactification, its charts or the face maps between the strata.
 
 ## Main definitions
 
-* `TauCeti.QuarticDescends s r`: there is a nonconstant trajectory from `s` to `r` in the cube.
-* `TauCeti.quarticCellChains p k`: the chains `p ≺ r₁ ≺ ⋯ ≺ rₖ`, labelling the codimension-`k`
-  strata of the compactified unstable cell of `p`.
+* {forward_lean}`TauCeti.QuarticDescends s r`: there is a nonconstant trajectory from $`s` to $`r`
+  in the cube.
+* $`\operatorname{quarticCellChains}(p, k)`: the chains $`p \prec r_1 \prec \cdots \prec r_k`,
+  labelling the codimension-$`k` strata of the compactified unstable cell of $`p`.
 
 ## Main results
 
-* `TauCeti.quarticDescends_iff`: the relation in terms of connecting trajectories.
-* `TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`: the dimension of a stratum.
-* `TauCeti.sum_neg_one_pow_mul_card_quarticCellChains`: the Euler characteristic.
-* `TauCeti.card_quarticCellChains_fin_two`, `TauCeti.card_quarticCellChains_fin_three`: the chain
-  counts from the origin of `ℝ²` and `ℝ³`, matching the face counts of the octagon and of the cube
+* {forward}`TauCeti.quarticDescends_iff`: the relation in terms of connecting trajectories.
+* {forward}`TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`: the dimension of a
+  stratum.
+* {forward}`TauCeti.sum_neg_one_pow_mul_card_quarticCellChains`: the Euler characteristic.
+* {forward}`TauCeti.card_quarticCellChains_fin_two`,
+  {forward}`TauCeti.card_quarticCellChains_fin_three`: the chain counts from the origin of
+  $`\mathbb{R}^2` and $`\mathbb{R}^3`, matching the face counts of the octagon and of the cube
   truncated at its vertices and edges.
 
 ## References
@@ -107,14 +121,15 @@ variable {ι : Type*}
 
 /-! ### The descent relation -/
 
-/-- `QuarticDescends s r`: the critical point `r` of the Euclidean quartic is distinct from `s`
-and obtained from it by replacing some zero coordinates by `±1`, that is, `s` strictly specializes
-`r` (`TauCeti.SignSpecializes`). These are the pairs of critical points joined by a nonconstant
-trajectory in the cube (`TauCeti.quarticDescends_iff`). -/
+/-- {lean}`QuarticDescends s r`: the critical point {lean}`r` of the Euclidean quartic is distinct
+from {lean}`s` and obtained from it by replacing some zero coordinates by $`\pm1`, that is,
+{lean}`s` strictly specializes {lean}`r` ({name}`TauCeti.SignSpecializes`). These are the pairs of
+critical points joined by a nonconstant trajectory in the cube
+({forward}`TauCeti.quarticDescends_iff`). -/
 def QuarticDescends (s r : ι → SignType) : Prop :=
   s ≠ r ∧ SignSpecializes s r
 
-/-- The definition of `TauCeti.QuarticDescends`: `s ≠ r` specializes `r`. -/
+/-- The definition of {name}`TauCeti.QuarticDescends`: $`s \ne r` specializes {lean}`r`. -/
 theorem quarticDescends_iff_ne_and_signSpecializes {s r : ι → SignType} :
     QuarticDescends s r ↔ s ≠ r ∧ SignSpecializes s r :=
   Iff.rfl
@@ -122,8 +137,8 @@ theorem quarticDescends_iff_ne_and_signSpecializes {s r : ι → SignType} :
 instance [Fintype ι] (s r : ι → SignType) : Decidable (QuarticDescends s r) :=
   decidable_of_iff' _ quarticDescends_iff_ne_and_signSpecializes
 
-/-- **Descent as trajectories.** There is a trajectory from `s` to `r` in the cube, and the two
-critical points are distinct, exactly when `QuarticDescends s r`. -/
+/-- *Descent as trajectories.* There is a trajectory from {lean}`s` to {lean}`r` in the cube, and
+the two critical points are distinct, exactly when {lean}`QuarticDescends s r`. -/
 theorem quarticDescends_iff {s r : ι → SignType} :
     QuarticDescends s r ↔ (fun i ↦ (s i : ℝ)) ≠ (fun i ↦ (r i : ℝ)) ∧
       (quarticConnectingSet (fun i ↦ (s i : ℝ)) fun i ↦ (r i : ℝ)).Nonempty := by
@@ -162,8 +177,8 @@ instance : IsStrictOrder (ι → SignType) QuarticDescends where
   irrefl := QuarticDescends.irrefl
   trans _ _ _ := QuarticDescends.trans
 
-/-- **Descent lowers the index**: the zero coordinates of `r` are zero coordinates of `s`, and some
-zero coordinate of `s` is not one of `r`. -/
+/-- *Descent lowers the index*: the zero coordinates of {lean}`r` are zero coordinates of {lean}`s`,
+and some zero coordinate of {lean}`s` is not one of {lean}`r`. -/
 theorem QuarticDescends.card_lt [Fintype ι] {s r : ι → SignType} (h : QuarticDescends s r) :
     #{i | r i = 0} < #{i | s i = 0} := by
   refine card_lt_card ⟨fun i hi ↦ ?_, fun hsub ↦ ?_⟩
@@ -177,8 +192,8 @@ theorem QuarticDescends.card_lt [Fintype ι] {s r : ι → SignType} (h : Quarti
     have hr : r i = 0 := by simpa using hsub (by simpa using hs)
     exact hi (hs.trans hr.symm)
 
-/-- Replacing a zero coordinate of a critical point `σ` of the Euclidean quartic by `±1` gives a
-critical point joined to `σ` by a trajectory. -/
+/-- Replacing a zero coordinate of a critical point {lean}`σ` of the Euclidean quartic by $`\pm1`
+gives a critical point joined to {lean}`σ` by a trajectory. -/
 theorem quarticDescends_update [DecidableEq ι] {σ : ι → SignType} {i : ι} (hσ : σ i = 0)
     {a : SignType} (ha : a ≠ 0) : QuarticDescends σ (Function.update σ i a) := by
   refine quarticDescends_iff_ne_and_signSpecializes.2
@@ -188,15 +203,16 @@ theorem quarticDescends_update [DecidableEq ι] {σ : ι → SignType} {i : ι} 
     · exact Or.inl (hj ▸ hσ)
     · exact Or.inr (by simp [hj])
 
-/-- Replacing a zero coordinate of a critical point of the Euclidean quartic by `±1` lowers its
+/-- Replacing a zero coordinate of a critical point of the Euclidean quartic by $`\pm1` lowers its
 Morse index, the number of its zero coordinates, by one. -/
 theorem card_filter_update_eq_zero_add_one [Fintype ι] [DecidableEq ι] {σ : ι → SignType}
     {i : ι} (hσ : σ i = 0) {a : SignType} (ha : a ≠ 0) :
     #{j | Function.update σ i a j = 0} + 1 = #{j | σ j = 0} := by
   rw [filter_update_eq_zero _ _ _ ha, card_erase_add_one (by simpa using hσ)]
 
-/-- Conversely, a critical point `ρ` of the Euclidean quartic joined to `σ` by a trajectory, of
-Morse index one less, is obtained from `σ` by replacing one zero coordinate by `±1`. -/
+/-- Conversely, a critical point {lean}`ρ` of the Euclidean quartic joined to {lean}`σ` by a
+trajectory, of Morse index one less, is obtained from {lean}`σ` by replacing one zero coordinate by
+$`\pm1`. -/
 theorem exists_eq_update_of_quarticDescends [Fintype ι] [DecidableEq ι] {σ ρ : ι → SignType}
     (h : QuarticDescends σ ρ) (hcard : #{j | ρ j = 0} + 1 = #{j | σ j = 0}) :
     ∃ i, σ i = 0 ∧ ρ i ≠ 0 ∧ ρ = Function.update σ i (ρ i) := by
@@ -231,11 +247,13 @@ section Chains
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The **strata of the compactified unstable cell** of the critical point `p` of the Euclidean
-quartic in codimension `k`: the chains `[r₁, …, rₖ]` of critical points with
-`p ≺ r₁ ≺ ⋯ ≺ rₖ` for `TauCeti.QuarticDescends` (`TauCeti.mem_quarticCellChains`). The chain
-labels the stratum `𝓜(p, r₁) × ⋯ × 𝓜(rₖ₋₁, rₖ) × Wᵘ(rₖ)` of broken half-trajectories from `p`,
-of dimension `ind p - k` (`TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`). -/
+/-- The *strata of the compactified unstable cell* of the critical point $`p` of the Euclidean
+quartic in codimension $`k`: the chains $`[r_1, \ldots, r_k]` of critical points with
+$`p \prec r_1 \prec \cdots \prec r_k` for {name}`TauCeti.QuarticDescends`
+({forward}`TauCeti.mem_quarticCellChains`). The chain labels the stratum
+$`\mathcal{M}(p, r_1) \times \cdots \times \mathcal{M}(r_{k-1}, r_k) \times W^u(r_k)` of broken
+half-trajectories from $`p`, of dimension $`\operatorname{ind}(p) - k`
+({forward}`TauCeti.sum_finrank_add_length_add_morseIndex_quarticWellSum`). -/
 def quarticCellChains : (ι → SignType) → ℕ → Finset (List (ι → SignType))
   | _, 0 => {[]}
   | p, k + 1 => ({r | QuarticDescends p r} : Finset _).biUnion fun r ↦
@@ -250,8 +268,8 @@ theorem quarticCellChains_succ (p : ι → SignType) (k : ℕ) :
       (quarticCellChains r k).image (r :: ·) := by
   rw [quarticCellChains]
 
-/-- The chains of length `k` from `p` are the lists `l` of length `k` with `p :: l` a chain for
-`TauCeti.QuarticDescends`. -/
+/-- The chains of length {lean}`k` from {lean}`p` are the lists {lean}`l` of length {lean}`k` with
+$`p :: l` a chain for {name}`TauCeti.QuarticDescends`. -/
 @[simp]
 theorem mem_quarticCellChains {p : ι → SignType} {k : ℕ} {l : List (ι → SignType)} :
     l ∈ quarticCellChains p k ↔ l.length = k ∧ (p :: l).IsChain QuarticDescends := by
@@ -273,8 +291,8 @@ theorem mem_quarticCellChains {p : ι → SignType} {k : ℕ} {l : List (ι → 
         obtain ⟨hpr, hrl⟩ := List.isChain_cons_cons.1 hpl
         exact ⟨r, hpr, l, ⟨by simpa using hl, hrl⟩, rfl⟩
 
-/-- **Choosing the first break.** A chain of length `k + 1` from `p` is a critical point `r ≻ p`
-followed by a chain of length `k` from `r`. -/
+/-- *Choosing the first break.* A chain of length $`k + 1` from {lean}`p` is a critical point
+$`r \succ p` followed by a chain of length {lean}`k` from $`r`. -/
 theorem card_quarticCellChains_succ (p : ι → SignType) (k : ℕ) :
     #(quarticCellChains p (k + 1)) =
       ∑ r with QuarticDescends p r, #(quarticCellChains r k) := by
@@ -288,7 +306,7 @@ theorem card_quarticCellChains_succ (p : ι → SignType) (k : ℕ) :
     obtain ⟨l', _, hl'⟩ := mem_image.1 h'
     exact hrr' (List.cons_eq_cons.1 hl').1.symm
 
-/-- A chain from `p` is no longer than the index of `p`: there is no stratum of negative
+/-- A chain from {lean}`p` is no longer than the index of {lean}`p`: there is no stratum of negative
 dimension. -/
 theorem quarticCellChains_eq_empty {p : ι → SignType} {k : ℕ} (hk : #{i | p i = 0} < k) :
     quarticCellChains p k = ∅ := by
@@ -303,11 +321,13 @@ theorem quarticCellChains_eq_empty {p : ι → SignType} {k : ℕ} (hk : #{i | p
     exact notMem_empty l hl
 
 omit [DecidableEq ι] in
-/-- **The dimension of a stratum.** For a chain `p ≺ r₁ ≺ ⋯ ≺ rₖ`, the dimensions of the spaces of
-unparametrized trajectories between consecutive critical points (the time shifts modulo constants,
-`TauCeti.quarticConnectingOrbitEquiv`), plus `k`, plus the index of `rₖ`, add up to the index of
-`p`, its number of zero coordinates (`TauCeti.morseIndex_quarticWellSum_signType`). So the stratum
-`𝓜(p, r₁) × ⋯ × 𝓜(rₖ₋₁, rₖ) × Wᵘ(rₖ)` has codimension `k` in the unstable cell of `p`. -/
+/-- *The dimension of a stratum.* For a chain $`p \prec r_1 \prec \cdots \prec r_k`, the dimensions
+of the spaces of unparametrized trajectories between consecutive critical points (the time shifts
+modulo constants, {name}`TauCeti.quarticConnectingOrbitEquiv`), plus $`k`, plus the index of $`r_k`,
+add up to the index of {lean}`p`, its number of zero coordinates
+({name}`TauCeti.morseIndex_quarticWellSum_signType`). So the stratum
+$`\mathcal{M}(p, r_1) \times \cdots \times \mathcal{M}(r_{k-1}, r_k) \times W^u(r_k)` has
+codimension $`k` in the unstable cell of {lean}`p`. -/
 theorem sum_finrank_add_length_add_morseIndex_quarticWellSum {p : ι → SignType}
     {l : List (ι → SignType)} (hl : (p :: l).IsChain QuarticDescends) :
     ((p :: l).zipWith (fun s r : ι → SignType ↦ finrank ℝ (({i // (s i : ℝ) ≠ r i} → ℝ) ⧸
@@ -327,10 +347,10 @@ theorem sum_finrank_add_length_add_morseIndex_quarticWellSum {p : ι → SignTyp
       List.getLast_cons (List.cons_ne_nil r l)] at hrest ⊢
     omega
 
-/-- **The Euler characteristic of the compactified cell.** The alternating count of the chains
-from `p` is `(-1) ^ ind p`. Equivalently, the alternating count of the strata by dimension is `1`,
-as for a closed ball, and that of the boundary strata is `1 - (-1) ^ ind p`, as for a sphere of
-dimension `ind p - 1`. -/
+/-- *The Euler characteristic of the compactified cell.* The alternating count of the chains from
+{lean}`p` is $`(-1)^{\operatorname{ind}(p)}`. Equivalently, the alternating count of the strata by
+dimension is $`1`, as for a closed ball, and that of the boundary strata is
+$`1 - (-1)^{\operatorname{ind}(p)}`, as for a sphere of dimension $`\operatorname{ind}(p) - 1`. -/
 theorem sum_neg_one_pow_mul_card_quarticCellChains (p : ι → SignType) :
     ∑ k ∈ range (#{i | p i = 0} + 1), (-1 : ℤ) ^ k * #(quarticCellChains p k) =
       (-1) ^ #{i | p i = 0} := by
@@ -368,24 +388,24 @@ end Chains
 
 /-! ### The square and the cube -/
 
-/-- **The octagon count.** From the origin of `ℝ²` there are eight chains of length one and eight of
-length two: as many as the edges and the vertices of an octagon, the square truncated at its
-vertices, with `8 - 8 = 0`. -/
+/-- *The octagon count.* From the origin of $`\mathbb{R}^2` there are eight chains of length one and
+eight of length two: as many as the edges and the vertices of an octagon, the square truncated at
+its vertices, with $`8 - 8 = 0`. -/
 theorem card_quarticCellChains_fin_two :
     #(quarticCellChains (0 : Fin 2 → SignType) 1) = 8 ∧
       #(quarticCellChains (0 : Fin 2 → SignType) 2) = 8 := by
   decide +kernel
 
-/-- **The truncated cube count.** From the origin of `ℝ³` there are `26` chains of length one, `72`
-of length two and `48` of length three: as many as the faces, edges and vertices of the cube
-truncated at its vertices and then at its edges, with `48 - 72 + 26 = 2`. -/
+/-- *The truncated cube count.* From the origin of $`\mathbb{R}^3` there are $`26` chains of length
+one, $`72` of length two and $`48` of length three: as many as the faces, edges and vertices of the
+cube truncated at its vertices and then at its edges, with $`48 - 72 + 26 = 2`. -/
 theorem card_quarticCellChains_fin_three :
     #(quarticCellChains (0 : Fin 3 → SignType) 1) = 26 ∧
       #(quarticCellChains (0 : Fin 3 → SignType) 2) = 72 ∧
       #(quarticCellChains (0 : Fin 3 → SignType) 3) = 48 := by
   decide +kernel
 
-/-- **Octagon counts.** There are six points `r ≻ 0` of `Fin 3 → SignType` with one nonzero
+/-- *Octagon counts.* There are six points $`r \succ 0` of {lean}`Fin 3 → SignType` with one nonzero
 coordinate, the centres of the faces of the cube, and eight chains of length two from the origin
 pass through each of them, as many as an octagon has edges. -/
 theorem card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_one :
@@ -394,18 +414,18 @@ theorem card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_one :
         #{l ∈ quarticCellChains 0 2 | r ∈ l} = 8 := by
   decide +kernel
 
-/-- **Quadrilateral counts.** There are twelve points `r ≻ 0` of `Fin 3 → SignType` with two nonzero
-coordinates, the centres of the edges of the cube, and four chains of length two from the origin
-pass through each of them, as many as a quadrilateral has edges. -/
+/-- *Quadrilateral counts.* There are twelve points $`r \succ 0` of {lean}`Fin 3 → SignType` with
+two nonzero coordinates, the centres of the edges of the cube, and four chains of length two from
+the origin pass through each of them, as many as a quadrilateral has edges. -/
 theorem card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_two :
     #{r : Fin 3 → SignType | QuarticDescends 0 r ∧ #{i | r i ≠ 0} = 2} = 12 ∧
       ∀ r : Fin 3 → SignType, QuarticDescends 0 r → #{i | r i ≠ 0} = 2 →
         #{l ∈ quarticCellChains 0 2 | r ∈ l} = 4 := by
   decide +kernel
 
-/-- **Hexagon counts.** There are eight points `r ≻ 0` of `Fin 3 → SignType` with three nonzero
-coordinates, the vertices of the cube, and six chains of length two from the origin pass through
-each of them, as many as a hexagon has edges. -/
+/-- *Hexagon counts.* There are eight points $`r \succ 0` of {lean}`Fin 3 → SignType` with three
+nonzero coordinates, the vertices of the cube, and six chains of length two from the origin pass
+through each of them, as many as a hexagon has edges. -/
 theorem card_quarticCellChains_fin_three_filter_mem_of_card_ne_zero_eq_three :
     #{r : Fin 3 → SignType | QuarticDescends 0 r ∧ #{i | r i ≠ 0} = 3} = 8 ∧
       ∀ r : Fin 3 → SignType, QuarticDescends 0 r → #{i | r i ≠ 0} = 3 →

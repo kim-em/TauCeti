@@ -17,56 +17,62 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.Morse.GradientFlow
 import TauCeti.Analysis.Calculus.Morse.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate critical points of separated sums
 
-A *separated sum* `φ ∘ Prod.fst + ψ ∘ Prod.snd` on a product `E × F` has block-diagonal second
-derivative, so its Hessian quadratic form at `(a, b)` is the orthogonal product of the Hessians of
-`φ` at `a` and of `ψ` at `b`. Consequently `(a, b)` is a nondegenerate critical point of the sum
-exactly when `a` and `b` are nondegenerate critical points of the summands, and the Morse index
-is additive. This is the calculus behind the product of two Morse functions on a product manifold,
-whose critical points are the pairs of critical points, graded by the sum of the indices.
+A _separated sum_ $`\varphi \circ \operatorname{Prod.fst} + \psi \circ \operatorname{Prod.snd}` on a
+product $`E \times F` has block-diagonal second derivative, so its Hessian quadratic form at
+$`(a, b)` is the orthogonal product of the Hessians of
+$`\varphi` at $`a` and of $`\psi` at $`b`. Consequently $`(a, b)` is a nondegenerate critical point
+of the sum exactly when $`a` and $`b` are nondegenerate critical points of the summands, and the
+Morse index is additive. This is the calculus behind the product of two Morse functions on a product
+manifold, whose critical points are the pairs of critical points, graded by the sum of the indices.
 
-For real functions `f` and `g` on inner product spaces, `TauCeti.separatedSum f g` is the separated
-sum on the `L²` product `WithLp 2 (E × F)`, whose inner product makes the gradient of the sum the
-pair of gradients. The results above transfer to it through
-`WithLp.prodContinuousLinearEquiv`.
+For real functions $`f` and $`g` on inner product spaces, {forward_lean}`TauCeti.separatedSum f g`
+is the separated sum on the $`L^2` product {forward_lean}`WithLp 2 (E × F)`, whose inner product
+makes the gradient of the sum the pair of gradients. The results above transfer to it through
+{name}`WithLp.prodContinuousLinearEquiv`.
 
 ## Main declarations
 
-* `TauCeti.hessianQuadraticForm_comp_fst_add_comp_snd`: the Hessian of a separated sum is the
-  product of the Hessians of the summands.
-* `TauCeti.isNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff` and
-  `TauCeti.IsNondegenerateCriticalPoint.comp_fst_add_comp_snd`: nondegenerate critical points of
-  a separated sum are the pairs of nondegenerate critical points of the summands.
-* `TauCeti.morseIndex_comp_fst_add_comp_snd`: the Morse index of a separated sum is the sum of
-  the Morse indices of the summands.
-* `TauCeti.hessianQuadraticForm_comp_snd` and `TauCeti.morseIndex_comp_snd`: a function of the
-  second variable alone has the Hessian and the Morse index of the function, with no regularity
-  assumption.
-* `TauCeti.separatedSum`: the separated sum on the `L²` product.
-* `TauCeti.gradient_separatedSum` and `TauCeti.lipschitzWith_gradient_separatedSum`: its gradient is
-  the pair of gradients, and is Lipschitz when both gradients are.
-* `TauCeti.hessianOperator_separatedSum_apply`: its Hessian operator acts on each factor by the
-  Hessian operator of the corresponding summand.
-* `IsIntegralCurve.separatedSum` and `TauCeti.isIntegralCurve_separatedSum_iff`: the negative
-  gradient trajectories of the separated sum are the pairs of negative gradient trajectories of
-  the summands. `IsIntegralCurve.fst_of_separatedSum` and `IsIntegralCurve.snd_of_separatedSum`
-  project a trajectory of the separated sum to one factor when only the other summand is
-  differentiable along the curve, and
-  `IsIntegralCurve.exists_eq_toLp_comp_add_of_separatedSum` finds the trajectories between two
-  points with the same second component.
-* `TauCeti.isNondegenerateCriticalPoint_separatedSum_iff` and `TauCeti.morseIndex_separatedSum`:
-  its nondegenerate critical points are the pairs of nondegenerate critical points, with additive
-  Morse index.
-* `TauCeti.morseIndex_separatedSum_toLp_of_neg` and `TauCeti.morseIndex_separatedSum_toLp_of_pos`:
-  adding a real variable at a local maximum of a nondegenerate one-variable function raises the
-  Morse index by one, and adding it at a local minimum leaves it unchanged.
+* {forward}`TauCeti.hessianQuadraticForm_comp_fst_add_comp_snd`: the Hessian of a separated sum is
+  the product of the Hessians of the summands.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.comp_fst_add_comp_snd`: nondegenerate critical
+  points of a separated sum are the pairs of nondegenerate critical points of the summands.
+* {forward}`TauCeti.morseIndex_comp_fst_add_comp_snd`: the Morse index of a separated sum is the sum
+  of the Morse indices of the summands.
+* {forward}`TauCeti.hessianQuadraticForm_comp_snd` and {forward}`TauCeti.morseIndex_comp_snd`: a
+  function of the second variable alone has the Hessian and the Morse index of the function, with no
+  regularity assumption.
+* {forward}`TauCeti.separatedSum`: the separated sum on the $`L^2` product.
+* {forward}`TauCeti.gradient_separatedSum` and
+  {forward}`TauCeti.lipschitzWith_gradient_separatedSum`: its gradient is the pair of gradients, and
+  is Lipschitz when both gradients are.
+* {forward}`TauCeti.hessianOperator_separatedSum_apply`: its Hessian operator acts on each factor by
+  the Hessian operator of the corresponding summand.
+* {forward}`IsIntegralCurve.separatedSum` and {forward}`TauCeti.isIntegralCurve_separatedSum_iff`:
+  the negative gradient trajectories of the separated sum are the pairs of negative gradient
+  trajectories of the summands. {forward}`IsIntegralCurve.fst_of_separatedSum` and
+  {forward}`IsIntegralCurve.snd_of_separatedSum` project a trajectory of the separated sum to one
+  factor when only the other summand is differentiable along the curve, and
+  {forward}`IsIntegralCurve.exists_eq_toLp_comp_add_of_separatedSum` finds the trajectories between
+  two points with the same second component.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_separatedSum_iff` and
+  {forward}`TauCeti.morseIndex_separatedSum`: its nondegenerate critical points are the pairs of
+  nondegenerate critical points, with additive Morse index.
+* {forward}`TauCeti.morseIndex_separatedSum_toLp_of_neg` and
+  {forward}`TauCeti.morseIndex_separatedSum_toLp_of_pos`: adding a real variable at a local maximum
+  of a nondegenerate one-variable function raises the Morse index by one, and adding it at a local
+  minimum leaves it unchanged.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1 (sums of Morse functions on products).
 -/
 
@@ -81,8 +87,8 @@ section CompFstAddCompSnd
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : E → ℝ} {ψ : F → ℝ} {a : E} {b : F}
 
-/-- The Hessian quadratic form of a separated sum at `(a, b)` is the orthogonal product of the
-Hessians of the summands at `a` and `b`. -/
+/-- The Hessian quadratic form of a separated sum at $`(a, b)` is the orthogonal product of the
+Hessians of the summands at {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem hessianQuadraticForm_comp_fst_add_comp_snd (hφ : ContDiffAt ℝ 2 φ a)
     (hψ : ContDiffAt ℝ 2 ψ b) :
@@ -93,9 +99,9 @@ theorem hessianQuadraticForm_comp_fst_add_comp_snd (hφ : ContDiffAt ℝ 2 φ a)
     QuadraticMap.prod_apply, hessianQuadraticForm_apply, hessianQuadraticForm_apply]
   simp [coprodEquivL_apply_apply]
 
-/-- **Nondegenerate critical points of a separated sum.** The separated sum
-`φ ∘ Prod.fst + ψ ∘ Prod.snd` has a nondegenerate critical point at `(a, b)` exactly when `φ` has
-one at `a` and `ψ` has one at `b`. -/
+/-- *Nondegenerate critical points of a separated sum.* The separated sum
+{lean}`φ ∘ Prod.fst + ψ ∘ Prod.snd` has a nondegenerate critical point at $`(a, b)` exactly when
+{lean}`φ` has one at {lean}`a` and {lean}`ψ` has one at {lean}`b`. -/
 @[simp]
 theorem isNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff :
     IsNondegenerateCriticalPoint (φ ∘ Prod.fst + ψ ∘ Prod.snd) (a, b) ↔
@@ -119,16 +125,17 @@ theorem isNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff :
   · exact iff_of_false (fun h ↦ hc ⟨h.contDiffAt.of_comp_fst_add_comp_snd_left,
       h.contDiffAt.of_comp_fst_add_comp_snd_right⟩) fun h ↦ hc ⟨h.1.contDiffAt, h.2.contDiffAt⟩
 
-/-- A pair of nondegenerate critical points of `φ` and `ψ` is a nondegenerate critical point of
-the separated sum `φ ∘ Prod.fst + ψ ∘ Prod.snd`. -/
+/-- A pair of nondegenerate critical points of {lean}`φ` and {lean}`ψ` is a nondegenerate critical
+point of the separated sum {lean}`φ ∘ Prod.fst + ψ ∘ Prod.snd`. -/
 theorem IsNondegenerateCriticalPoint.comp_fst_add_comp_snd (hφ : IsNondegenerateCriticalPoint φ a)
     (hψ : IsNondegenerateCriticalPoint ψ b) :
     IsNondegenerateCriticalPoint (φ ∘ Prod.fst + ψ ∘ Prod.snd) (a, b) :=
   isNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff.2 ⟨hφ, hψ⟩
 
-/-- **The Morse index of a separated sum is additive**: for `φ` twice continuously differentiable
-at `a` and `ψ` twice continuously differentiable at `b`, the index of `φ ∘ Prod.fst + ψ ∘ Prod.snd`
-at `(a, b)` is the sum of the indices of `φ` at `a` and of `ψ` at `b`. -/
+/-- *The Morse index of a separated sum is additive*: for {lean}`φ` twice continuously
+differentiable at {lean}`a` and {lean}`ψ` twice continuously differentiable at {lean}`b`, the index
+of {lean}`φ ∘ Prod.fst + ψ ∘ Prod.snd` at $`(a, b)` is the sum of the indices of {lean}`φ` at
+{lean}`a` and of {lean}`ψ` at {lean}`b`. -/
 @[simp]
 theorem morseIndex_comp_fst_add_comp_snd [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (hφ : ContDiffAt ℝ 2 φ a) (hψ : ContDiffAt ℝ 2 ψ b) :
@@ -136,8 +143,8 @@ theorem morseIndex_comp_fst_add_comp_snd [FiniteDimensional ℝ E] [FiniteDimens
   simp only [morseIndex_def, hessianQuadraticForm_comp_fst_add_comp_snd hφ hψ,
     QuadraticForm.sigNeg_prod]
 
-/-- The Hessian quadratic form of a function `ψ` of the second variable alone is the Hessian of
-`ψ`, read on the second component. No regularity is needed: both sides use the totalized
+/-- The Hessian quadratic form of a function {lean}`ψ` of the second variable alone is the Hessian
+of {lean}`ψ`, read on the second component. No regularity is needed: both sides use the totalized
 derivative. -/
 theorem hessianQuadraticForm_comp_snd (ψ : F → ℝ) (z : E × F) :
     hessianQuadraticForm (ψ ∘ Prod.snd) z =
@@ -154,8 +161,8 @@ theorem hessianQuadraticForm_comp_snd (ψ : F → ℝ) (z : E × F) :
     hessianQuadraticForm_apply]
   simp [P]
 
-/-- **The Morse index of a function of the second variable alone** at `z` is the Morse index of
-the function at `z.2`: the first factor contributes nothing to the Hessian. -/
+/-- *The Morse index of a function of the second variable alone* at {lean}`z` is the Morse index of
+the function at {lean}`z.2`: the first factor contributes nothing to the Hessian. -/
 @[simp]
 theorem morseIndex_comp_snd [FiniteDimensional ℝ E] (ψ : F → ℝ) (z : E × F) :
     morseIndex (ψ ∘ Prod.snd) z = morseIndex ψ z.2 := by
@@ -181,8 +188,8 @@ section Defs
 
 variable {E F : Type*} {f : E → ℝ} {g : F → ℝ}
 
-/-- The **separated sum** `(x, y) ↦ f x + g y` of two real functions, on the `L²` product of their
-domains. -/
+/-- The *separated sum* $`(x, y) \mapsto f x + g y` of two real functions, on the $`L^2` product of
+their domains. -/
 def separatedSum (f : E → ℝ) (g : F → ℝ) (z : WithLp 2 (E × F)) : ℝ :=
   f z.fst + g z.snd
 
@@ -195,14 +202,14 @@ end Defs
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] {f : E → ℝ} {g : F → ℝ}
 
-/-- The separated sum is the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` on the plain product, read
-through the identification of the `L²` product with it. -/
+/-- The separated sum is the separated sum {lean}`f ∘ Prod.fst + g ∘ Prod.snd` on the plain product,
+read through the identification of the $`L^2` product with it. -/
 theorem separatedSum_eq_comp :
     separatedSum f g =
       (f ∘ Prod.fst + g ∘ Prod.snd) ∘ WithLp.prodContinuousLinearEquiv 2 ℝ E F :=
   (rfl)
 
-/-- A separated sum of `Cⁿ` functions is `Cⁿ`. -/
+/-- A separated sum of $`C^n` functions is $`C^n`. -/
 theorem _root_.ContDiff.separatedSum {n : WithTop ℕ∞} (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) :
     ContDiff ℝ n (separatedSum f g) := by
   rw [separatedSum_eq_comp]
@@ -213,7 +220,7 @@ section Gradient
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **The gradient of a separated sum is the pair of gradients.** -/
+/-- *The gradient of a separated sum is the pair of gradients.* -/
 theorem hasGradientAt_separatedSum {z : WithLp 2 (E × F)} (hf : DifferentiableAt ℝ f z.fst)
     (hg : DifferentiableAt ℝ g z.snd) :
     HasGradientAt (separatedSum f g) (WithLp.toLp 2 (∇ f z.fst, ∇ g z.snd)) z := by
@@ -224,7 +231,7 @@ theorem hasGradientAt_separatedSum {z : WithLp 2 (E × F)} (hf : DifferentiableA
   ext w
   simp [WithLp.prod_inner_apply]
 
-/-- **The gradient of a separated sum is the pair of gradients.** -/
+/-- *The gradient of a separated sum is the pair of gradients.* -/
 theorem gradient_separatedSum {z : WithLp 2 (E × F)} (hf : DifferentiableAt ℝ f z.fst)
     (hg : DifferentiableAt ℝ g z.snd) :
     ∇ (separatedSum f g) z = WithLp.toLp 2 (∇ f z.fst, ∇ g z.snd) :=
@@ -249,9 +256,10 @@ theorem lipschitzWith_gradient_separatedSum {K K' : ℝ≥0} (hfd : Differentiab
   refine Real.sqrt_le_sqrt ?_
   nlinarith [pow_le_pow_left₀ dist_nonneg h₁ 2, pow_le_pow_left₀ dist_nonneg h₂ 2]
 
-/-- **Negative gradient trajectories of a separated sum.** If `γ₁` and `γ₂` are negative gradient
-trajectories of `f` and `g`, then the pair `s ↦ (γ₁ s, γ₂ s)` is a negative gradient trajectory of
-`separatedSum f g`. -/
+/-- *Negative gradient trajectories of a separated sum.* If {lean}`γ₁` and {lean}`γ₂` are negative
+gradient trajectories of {lean}`f` and {lean}`g`, then the pair
+$`s \mapsto (\gamma_1 s, \gamma_2 s)` is a negative gradient trajectory of {lean}`separatedSum f g`.
+-/
 theorem _root_.IsIntegralCurve.separatedSum {γ₁ : ℝ → E} {γ₂ : ℝ → F}
     (h₁ : IsIntegralCurve γ₁ fun _ x ↦ -∇ f x) (h₂ : IsIntegralCurve γ₂ fun _ y ↦ -∇ g y)
     (hf : ∀ s, DifferentiableAt ℝ f (γ₁ s)) (hg : ∀ s, DifferentiableAt ℝ g (γ₂ s)) :
@@ -266,10 +274,10 @@ theorem _root_.IsIntegralCurve.separatedSum {γ₁ : ℝ → E} {γ₂ : ℝ →
   rw [gradient_separatedSum (z := WithLp.toLp 2 (γ₁ s, γ₂ s)) (hf s) (hg s), WithLp.toLp_fst,
     WithLp.toLp_snd, ← Prod.neg_mk, WithLp.toLp_neg]
 
-/-- **The first component of a negative gradient trajectory of a separated sum** is a negative
-gradient trajectory of `f`, as soon as `g` is differentiable along the second component. No
-differentiability of `f` is needed: where `f` is not differentiable, neither is the separated sum,
-and both gradients vanish. -/
+/-- *The first component of a negative gradient trajectory of a separated sum* is a negative
+gradient trajectory of {lean}`f`, as soon as {lean}`g` is differentiable along the second component.
+No differentiability of {lean}`f` is needed: where {lean}`f` is not differentiable, neither is the
+separated sum, and both gradients vanish. -/
 theorem _root_.IsIntegralCurve.fst_of_separatedSum {z : ℝ → WithLp 2 (E × F)}
     (hg : ∀ s, DifferentiableAt ℝ g (z s).snd)
     (hz : IsIntegralCurve z fun _ w ↦ -∇ (separatedSum f g) w) :
@@ -288,8 +296,9 @@ theorem _root_.IsIntegralCurve.fst_of_separatedSum {z : ℝ → WithLp 2 (E × F
     gradient_eq_zero_of_not_differentiableAt hf] using
     (WithLp.fstL 2 ℝ E F).hasFDerivAt.comp_hasDerivAt s (hz s)
 
-/-- **The second component of a negative gradient trajectory of a separated sum** is a negative
-gradient trajectory of `g`, as soon as `f` is differentiable along the first component. -/
+/-- *The second component of a negative gradient trajectory of a separated sum* is a negative
+gradient trajectory of {lean}`g`, as soon as {lean}`f` is differentiable along the first component.
+-/
 theorem _root_.IsIntegralCurve.snd_of_separatedSum {z : ℝ → WithLp 2 (E × F)}
     (hf : ∀ s, DifferentiableAt ℝ f (z s).fst)
     (hz : IsIntegralCurve z fun _ w ↦ -∇ (separatedSum f g) w) :
@@ -308,10 +317,10 @@ theorem _root_.IsIntegralCurve.snd_of_separatedSum {z : ℝ → WithLp 2 (E × F
     gradient_eq_zero_of_not_differentiableAt hg] using
     (WithLp.sndL 2 ℝ E F).hasFDerivAt.comp_hasDerivAt s (hz s)
 
-/-- **Negative gradient trajectories of a separated sum are pairs of trajectories.** A curve in the
-`L²` product, along which both summands are differentiable, is a negative gradient trajectory of
-`separatedSum f g` exactly when its two components are negative gradient trajectories of `f` and of
-`g`. -/
+/-- *Negative gradient trajectories of a separated sum are pairs of trajectories.* A curve in the
+$`L^2` product, along which both summands are differentiable, is a negative gradient trajectory of
+{lean}`separatedSum f g` exactly when its two components are negative gradient trajectories of
+{lean}`f` and of {lean}`g`. -/
 theorem isIntegralCurve_separatedSum_iff {z : ℝ → WithLp 2 (E × F)}
     (hf : ∀ s, DifferentiableAt ℝ f (z s).fst) (hg : ∀ s, DifferentiableAt ℝ g (z s).snd) :
     IsIntegralCurve z (fun _ w ↦ -∇ (separatedSum f g) w) ↔
@@ -323,12 +332,13 @@ theorem isIntegralCurve_separatedSum_iff {z : ℝ → WithLp 2 (E × F)}
     fun ⟨h₁, h₂⟩ ↦ h₁.separatedSum h₂ hf hg⟩
 
 open Filter in
-/-- **Trajectories of a separated sum with the same second component at both ends.** Suppose that
-every negative gradient trajectory of `f` from `p` to `q` is a time translate of `γ`, that `f` is
-differentiable along `γ`, and that `g` is differentiable. Then every negative gradient trajectory of
-the separated sum from `(p, b)` to `(q, b)` is a time translate of `σ ↦ (γ σ, b)`: its first
-component is a trajectory of `f` from `p` to `q`, and its second component is a trajectory of `g`
-with the same limit `b` at both ends, hence constant. -/
+/-- *Trajectories of a separated sum with the same second component at both ends.* Suppose that
+every negative gradient trajectory of {lean}`f` from {lean}`p` to {lean}`q` is a time translate of
+{lean}`γ`, that {lean}`f` is differentiable along {lean}`γ`, and that {lean}`g` is differentiable.
+Then every negative gradient trajectory of the separated sum from $`(p, b)` to $`(q, b)` is a time
+translate of $`\sigma \mapsto (\gamma \sigma, b)`: its first component is a trajectory of {lean}`f`
+from {lean}`p` to {lean}`q`, and its second component is a trajectory of {lean}`g` with the same
+limit {lean}`b` at both ends, hence constant. -/
 theorem _root_.IsIntegralCurve.exists_eq_toLp_comp_add_of_separatedSum (hg : Differentiable ℝ g)
     {γ : ℝ → E} {p q : E} {b : F} (hγ : ∀ σ, DifferentiableAt ℝ f (γ σ))
     (huniq : ∀ δ : ℝ → E, IsIntegralCurve δ (fun _ x ↦ -∇ f x) → Tendsto δ atBot (𝓝 p) →
@@ -353,7 +363,7 @@ theorem _root_.IsIntegralCurve.exists_eq_toLp_comp_add_of_separatedSum (hg : Dif
   · simpa using congrFun hτ σ
   · simpa using congrFun hb σ
 
-/-- **The Hessian operator of a separated sum** acts on each factor by the Hessian operator of the
+/-- *The Hessian operator of a separated sum* acts on each factor by the Hessian operator of the
 corresponding summand. -/
 theorem hessianOperator_separatedSum_apply {z : WithLp 2 (E × F)} (hf : ContDiffAt ℝ 2 f z.fst)
     (hg : ContDiffAt ℝ 2 g z.snd) (w : WithLp 2 (E × F)) :
@@ -378,7 +388,7 @@ end Gradient
 
 section Critical
 
-/-- **Nondegenerate critical points of a separated sum** are the pairs of nondegenerate critical
+/-- *Nondegenerate critical points of a separated sum* are the pairs of nondegenerate critical
 points of the summands. -/
 @[simp]
 theorem isNondegenerateCriticalPoint_separatedSum_iff {z : WithLp 2 (E × F)} :
@@ -401,7 +411,7 @@ theorem IsNondegenerateCriticalPoint.separatedSum {x : E} {y : F}
     IsNondegenerateCriticalPoint (separatedSum f g) (WithLp.toLp 2 (x, y)) :=
   isNondegenerateCriticalPoint_separatedSum_iff.2 ⟨hx, hy⟩
 
-/-- **Critical points of a separated sum** are the pairs of critical points of the summands. -/
+/-- *Critical points of a separated sum* are the pairs of critical points of the summands. -/
 theorem fderiv_separatedSum_eq_zero_iff {z : WithLp 2 (E × F)} (hf : DifferentiableAt ℝ f z.fst)
     (hg : DifferentiableAt ℝ g z.snd) :
     fderiv ℝ (separatedSum f g) z = 0 ↔ fderiv ℝ f z.fst = 0 ∧ fderiv ℝ g z.snd = 0 := by
@@ -426,7 +436,7 @@ theorem HasNondegenerateCriticalPointsOn.separatedSum
   have hg' := hasNondegenerateCriticalPointsOn_iff.1 hg (mem_univ _) h₂
   exact isNondegenerateCriticalPoint_separatedSum_iff.2 ⟨hf', hg'⟩
 
-/-- **The Morse index of a separated sum is additive.** -/
+/-- *The Morse index of a separated sum is additive.* -/
 theorem morseIndex_separatedSum [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {z : WithLp 2 (E × F)} (hf : ContDiffAt ℝ 2 f z.fst) (hg : ContDiffAt ℝ 2 g z.snd) :
     morseIndex (separatedSum f g) z = morseIndex f z.fst + morseIndex g z.snd := by
@@ -442,18 +452,21 @@ theorem morseIndex_separatedSum [FiniteDimensional ℝ E] [FiniteDimensional ℝ
   exact (QuadraticMap.Equivalent.sigNeg_eq
     ⟨QuadraticMap.isometryEquivOfCompLinearEquiv _ e.toLinearEquiv⟩).symm
 
-/-- **Adding a real variable at a nondegenerate maximum raises the Morse index by one.** If
-`φ : ℝ → ℝ` is `C²` at `p` with `φ''(p) < 0`, then the Morse index of the separated sum
-`(a, b) ↦ φ a + g b` at `(p, b)` is `ind_g(b) + 1`. -/
+/-- *Adding a real variable at a nondegenerate maximum raises the Morse index by one.* If
+$`\varphi : \mathbb{R} \to \mathbb{R}` is $`C^2` at {lean}`p` with $`\varphi''(p) < 0`, then the
+Morse index of the separated sum $`(a, b) \mapsto \varphi a + g b` at $`(p, b)` is
+$`\operatorname{ind}_g(b) + 1`.
+-/
 theorem morseIndex_separatedSum_toLp_of_neg [FiniteDimensional ℝ F] {φ : ℝ → ℝ} {p : ℝ} {b : F}
     (hp : ContDiffAt ℝ 2 φ p) (hdp : deriv (deriv φ) p < 0) (hb : ContDiffAt ℝ 2 g b) :
     morseIndex (separatedSum φ g) (WithLp.toLp 2 (p, b)) = morseIndex g b + 1 := by
   rw [morseIndex_separatedSum hp hb, morseIndex_real_of_neg (by
     rwa [iteratedDeriv_succ, iteratedDeriv_one]), add_comm, WithLp.toLp_snd]
 
-/-- **Adding a real variable at a nondegenerate minimum preserves the Morse index.** If
-`φ : ℝ → ℝ` is `C²` at `q` with `0 < φ''(q)`, then the Morse index of the separated sum
-`(a, b) ↦ φ a + g b` at `(q, b)` is `ind_g(b)`. -/
+/-- *Adding a real variable at a nondegenerate minimum preserves the Morse index.* If
+$`\varphi : \mathbb{R} \to \mathbb{R}` is $`C^2` at {lean}`q` with $`0 < \varphi''(q)`, then the
+Morse index of the separated sum $`(a, b) \mapsto \varphi a + g b` at $`(q, b)` is
+$`\operatorname{ind}_g(b)`. -/
 theorem morseIndex_separatedSum_toLp_of_pos [FiniteDimensional ℝ F] {φ : ℝ → ℝ} {q : ℝ} {b : F}
     (hq : ContDiffAt ℝ 2 φ q) (hdq : 0 < deriv (deriv φ) q) (hb : ContDiffAt ℝ 2 g b) :
     morseIndex (separatedSum φ g) (WithLp.toLp 2 (q, b)) = morseIndex g b := by

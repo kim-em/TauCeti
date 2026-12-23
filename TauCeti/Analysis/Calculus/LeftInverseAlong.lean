@@ -15,19 +15,22 @@ set_option doc.verso true
 /-!
 # Derivatives of the Lyapunov–Schmidt projections of a family of operators
 
-Let `L(σ) : E →L[𝕜] F` and `P(σ) : F →L[𝕜] Y` be families of continuous linear maps between normed
-spaces, depending on a parameter $`\sigma` in a normed space, with $`E` complete. At a parameter
-where $`A(\sigma) = P(\sigma) L(\sigma)` is invertible, the left inverse $`K = A^{-1} P`
+Let $`L(\sigma)`, $`\Bbbk`-linear from $`E` to $`F`, and $`P(\sigma)`, $`\Bbbk`-linear from $`F` to
+$`Y`, be families of continuous linear maps between normed spaces, depending on a parameter
+$`\sigma` in a normed space, with $`E` complete. At a parameter where
+$`A(\sigma) = P(\sigma) L(\sigma)` is invertible, the left inverse $`K = A^{-1} P`
 ({name}`ContinuousLinearMap.leftInverseAlong`) of $`L` along $`\ker P` is differentiable when the
-families are ({forward}`DifferentiableAt.leftInverseAlong`, with `WithinAt`, `On` and global
+families are ({forward}`DifferentiableAt.leftInverseAlong`, with within-a-set, on-a-set and global
 variants). So is $`\Pi = 1 - L K`, the projection onto $`\ker P` along the range of $`L`
 ({forward}`DifferentiableAt.id_sub_comp_leftInverseAlong` and its variants). The derivatives along a
 direction $`v` are
 
-`∂ᵥ K = A⁻¹ (∂ᵥ P) Π - K (∂ᵥ L) K` ({forward}`HasFDerivWithinAt.leftInverseAlong`,
-{forward}`HasFDerivAt.leftInverseAlong`, {forward}`DifferentiableAt.fderiv_leftInverseAlong`),
+$`\partial_v K = A^{-1} (\partial_v P) \Pi - K (\partial_v L) K`
+({forward}`HasFDerivWithinAt.leftInverseAlong`, {forward}`HasFDerivAt.leftInverseAlong`,
+{forward}`DifferentiableAt.fderiv_leftInverseAlong`),
 
-`∂ᵥ Π = -Π (∂ᵥ L) K - L A⁻¹ (∂ᵥ P) Π` ({forward}`HasFDerivWithinAt.id_sub_comp_leftInverseAlong`,
+$`\partial_v \Pi = -\Pi (\partial_v L) K - L A^{-1} (\partial_v P) \Pi`
+({forward}`HasFDerivWithinAt.id_sub_comp_leftInverseAlong`,
 {forward}`HasFDerivAt.id_sub_comp_leftInverseAlong`,
 {forward}`DifferentiableAt.fderiv_id_sub_comp_leftInverseAlong`). The differentiability lemmas for
 $`K` are {tactic}`fun_prop` rules.
@@ -37,8 +40,8 @@ $`L` split-injective there, is $`L(a)` for coefficients $`a = K \eta` differenti
 ({forward}`DifferentiableAt.exists_differentiableAt_eventually_eq_apply`).
 
 In a perturbative construction, $`P` and its kernel $`W` are often chosen once near a base parameter
-and then held fixed. Then `∂ᵥ P = 0` and the terms containing it vanish, and for a family of
-equations $`L(\sigma) f + S(\sigma) = 0` the reduced section
+and then held fixed. Then $`\partial_v P = 0` and the terms containing it vanish, and for a family
+of equations $`L(\sigma) f + S(\sigma) = 0` the reduced section
 $`\sigma \mapsto \Pi_{\sigma} S(\sigma)` takes values in the fixed space $`W`; its zeros are the
 parameters at which the equation is solvable ({name}`ContinuousLinearMap.apply_add_eq_zero_iff`).
 
@@ -132,9 +135,9 @@ theorem Differentiable.id_sub_comp_leftInverseAlong (hL : Differentiable 𝕜 L)
       (fun y ↦ ContinuousLinearMap.id 𝕜 F - L y ∘L (L y).leftInverseAlong (P y)) :=
   fun x ↦ (hL x).id_sub_comp_leftInverseAlong (hP x) (h x)
 
-/-- The derivative within a set of the left inverse $`K = A^{-1} P`, `A = P L`, of {lean}`L` along
+/-- The derivative within a set of the left inverse $`K = A^{-1} P`, $`A = P L`, of {lean}`L` along
 $`\ker P` at a parameter where $`A` is invertible: along a direction $`v`, it is
-`A⁻¹ (∂ᵥ P) (1 - L K) - K (∂ᵥ L) K`. -/
+$`A^{-1} (\partial_v P) (1 - L K) - K (\partial_v L) K`. -/
 theorem HasFDerivWithinAt.leftInverseAlong (hL : HasFDerivWithinAt L L' s x)
     (hP : HasFDerivWithinAt P P' s x) (h : (P x ∘L L x).IsInvertible) :
     HasFDerivWithinAt (fun y ↦ (L y).leftInverseAlong (P y))
@@ -151,9 +154,9 @@ theorem HasFDerivWithinAt.leftInverseAlong (hL : HasFDerivWithinAt L L' s x)
     _root_.id_eq]
   abel
 
-/-- The derivative of the left inverse $`K = A^{-1} P`, `A = P L`, of {lean}`L` along $`\ker P` at a
-parameter where $`A` is invertible: along a direction $`v`, it is
-`A⁻¹ (∂ᵥ P) (1 - L K) - K (∂ᵥ L) K`. -/
+/-- The derivative of the left inverse $`K = A^{-1} P`, $`A = P L`, of {lean}`L` along $`\ker P` at
+a parameter where $`A` is invertible: along a direction $`v`, it is
+$`A^{-1} (\partial_v P) (1 - L K) - K (\partial_v L) K`. -/
 theorem HasFDerivAt.leftInverseAlong (hL : HasFDerivAt L L' x) (hP : HasFDerivAt P P' x)
     (h : (P x ∘L L x).IsInvertible) :
     HasFDerivAt (fun y ↦ (L y).leftInverseAlong (P y))
@@ -164,8 +167,8 @@ theorem HasFDerivAt.leftInverseAlong (hL : HasFDerivAt L L' x) (hP : HasFDerivAt
   hasFDerivWithinAt_univ.1 <| hL.hasFDerivWithinAt.leftInverseAlong hP.hasFDerivWithinAt h
 
 /-- The derivative within a set of the Lyapunov–Schmidt projections $`\Pi = 1 - L A^{-1} P`,
-`A = P L`, at a parameter where $`A` is invertible: along a direction $`v`, it is
-`-Π (∂ᵥ L) A⁻¹ P - L A⁻¹ (∂ᵥ P) Π`. -/
+$`A = P L`, at a parameter where $`A` is invertible: along a direction $`v`, it is
+$`-\Pi (\partial_v L) A^{-1} P - L A^{-1} (\partial_v P) \Pi`. -/
 theorem HasFDerivWithinAt.id_sub_comp_leftInverseAlong (hL : HasFDerivWithinAt L L' s x)
     (hP : HasFDerivWithinAt P P' s x) (h : (P x ∘L L x).IsInvertible) :
     HasFDerivWithinAt
@@ -180,9 +183,9 @@ theorem HasFDerivWithinAt.id_sub_comp_leftInverseAlong (hL : HasFDerivWithinAt L
     flip_apply, id_apply, map_sub]
   abel
 
-/-- The derivative of the Lyapunov–Schmidt projections $`\Pi = 1 - L A^{-1} P`, `A = P L`, at a
+/-- The derivative of the Lyapunov–Schmidt projections $`\Pi = 1 - L A^{-1} P`, $`A = P L`, at a
 parameter where $`A` is invertible: along a direction $`v`, it is
-`-Π (∂ᵥ L) A⁻¹ P - L A⁻¹ (∂ᵥ P) Π`. -/
+$`-\Pi (\partial_v L) A^{-1} P - L A^{-1} (\partial_v P) \Pi`. -/
 theorem HasFDerivAt.id_sub_comp_leftInverseAlong (hL : HasFDerivAt L L' x)
     (hP : HasFDerivAt P P' x) (h : (P x ∘L L x).IsInvertible) :
     HasFDerivAt
@@ -194,9 +197,9 @@ theorem HasFDerivAt.id_sub_comp_leftInverseAlong (hL : HasFDerivAt L L' x)
   hasFDerivWithinAt_univ.1 <|
     hL.hasFDerivWithinAt.id_sub_comp_leftInverseAlong hP.hasFDerivWithinAt h
 
-/-- The derivative of the left inverse $`K = A^{-1} P`, `A = P L`, of {lean}`L` along $`\ker P` for
+/-- The derivative of the left inverse $`K = A^{-1} P`, $`A = P L`, of {lean}`L` along $`\ker P` for
 differentiable families, along a direction {lean}`v`, at a parameter where $`A` is invertible:
-`∂ᵥ K = A⁻¹ (∂ᵥ P) (1 - L K) - K (∂ᵥ L) K`. -/
+$`\partial_v K = A^{-1} (\partial_v P) (1 - L K) - K (\partial_v L) K`. -/
 theorem DifferentiableAt.fderiv_leftInverseAlong (hL : DifferentiableAt 𝕜 L x)
     (hP : DifferentiableAt 𝕜 P x) (h : (P x ∘L L x).IsInvertible) (v : X) :
     fderiv 𝕜 (fun y ↦ (L y).leftInverseAlong (P y)) x v =
@@ -205,9 +208,9 @@ theorem DifferentiableAt.fderiv_leftInverseAlong (hL : DifferentiableAt 𝕜 L x
   rw [(hL.hasFDerivAt.leftInverseAlong hP.hasFDerivAt h).fderiv]
   simp only [sub_apply, coe_comp, Function.comp_apply, compL_apply, flip_apply]
 
-/-- The derivative of the Lyapunov–Schmidt projections $`\Pi = 1 - L A^{-1} P`, `A = P L`, of
+/-- The derivative of the Lyapunov–Schmidt projections $`\Pi = 1 - L A^{-1} P`, $`A = P L`, of
 differentiable families along a direction {lean}`v`, at a parameter where $`A` is invertible:
-`∂ᵥ Π = -Π (∂ᵥ L) A⁻¹ P - L A⁻¹ (∂ᵥ P) Π`. -/
+$`\partial_v \Pi = -\Pi (\partial_v L) A^{-1} P - L A^{-1} (\partial_v P) \Pi`. -/
 theorem DifferentiableAt.fderiv_id_sub_comp_leftInverseAlong (hL : DifferentiableAt 𝕜 L x)
     (hP : DifferentiableAt 𝕜 P x) (h : (P x ∘L L x).IsInvertible) (v : X) :
     fderiv 𝕜 (fun y ↦ ContinuousLinearMap.id 𝕜 F - L y ∘L (L y).leftInverseAlong (P y)) x v =
@@ -218,12 +221,12 @@ theorem DifferentiableAt.fderiv_id_sub_comp_leftInverseAlong (hL : Differentiabl
   rw [(hL.hasFDerivAt.id_sub_comp_leftInverseAlong hP.hasFDerivAt h).fderiv]
   simp only [sub_apply, neg_apply, coe_comp, Function.comp_apply, compL_apply, flip_apply]
 
-/-- *Differentiable coefficients along a split-injective family.* Let `L y` be a family of operators
-out of a Banach space, differentiable at {lean}`x`, such that {lean}`L x` has a continuous linear
-left inverse. A family $`\eta y` differentiable at {lean}`x`, with $`\eta y` in the range of `L y`
-for $`y` near {lean}`x`, is `L y (a y)` near {lean}`x` for coefficients `a y` differentiable at
-{lean}`x`: one may take `a y = K y (η y)`, with `K y` the left inverse of `L y` along the kernel of
-a fixed left inverse of {lean}`L x`. -/
+/-- *Differentiable coefficients along a split-injective family.* Let $`L(y)` be a family of
+operators out of a Banach space, differentiable at {lean}`x`, such that {lean}`L x` has a continuous
+linear left inverse. A family $`\eta y` differentiable at {lean}`x`, with $`\eta y` in the range of
+$`L(y)` for $`y` near {lean}`x`, is $`L(y)(a(y))` near {lean}`x` for coefficients $`a(y)`
+differentiable at {lean}`x`: one may take $`a(y) = K(y)(\eta(y))`, with $`K(y)` the left inverse of
+$`L(y)` along the kernel of a fixed left inverse of {lean}`L x`. -/
 theorem DifferentiableAt.exists_differentiableAt_eventually_eq_apply
     (hL : DifferentiableAt 𝕜 L x) (hLx : (L x).HasLeftInverse) {η : X → F}
     (hη : DifferentiableAt 𝕜 η x) (hmem : ∀ᶠ y in nhds x, η y ∈ Set.range (L y)) :

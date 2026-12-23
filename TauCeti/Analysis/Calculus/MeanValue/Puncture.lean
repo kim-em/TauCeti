@@ -10,37 +10,41 @@ public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean value inequalities and derivative recovery across a puncture
 
-Let `s` be a convex open subset of a real normed space `E` of dimension greater than one, and let
-`p` be a point. If `f` is differentiable on `s ∖ {p}` with `‖Df‖ ≤ C` there, then
-`‖f y - f x‖ ≤ C ‖y - x‖` for all `x, y ∈ s ∖ {p}`, with the same constant as on a convex set,
-although `s ∖ {p}` is not convex.
+Let $`s` be a convex open subset of a real normed space $`E` of dimension greater than one, and let
+$`p` be a point. If $`f` is differentiable on $`s \setminus \{p\}` with $`\|Df\| \le C` there, then
+$`\|f y - f x\| \le C \|y - x\|` for all $`x, y \in s \setminus \{p\}`, with the same constant as on
+a convex set, although $`s \setminus \{p\}` is not convex.
 
-When the segment `[x, y]` avoids `p`, this is the mean value inequality. Otherwise `y - x` is
-parallel to `p - x`; moving `y` to `y + t v`, with `v` not parallel to `p - x`, gives segments
-`[x, y + t v]` that avoid `p` for `t ≠ 0`, and the inequality for `y` follows by letting `t → 0`.
+When the segment $`[x, y]` avoids $`p`, this is the mean value inequality. Otherwise $`y - x` is
+parallel to $`p - x`; moving $`y` to $`y + t v`, with $`v` not parallel to $`p - x`, gives segments
+$`[x, y + t v]` that avoid $`p` for $`t \ne 0`, and the inequality for $`y` follows by letting
+$`t \to 0`.
 
-In dimension one this mean value inequality fails: the sign function on `ℝ ∖ {0}` has
-zero derivative but is not continuous across `0`.
+In dimension one this mean value inequality fails: the sign function on
+$`\mathbb{R} \setminus \{0\}` has zero derivative but is not continuous across $`0`.
 
-In any dimension, a map continuous at `p`, differentiable on a punctured neighbourhood of `p`,
-and whose derivatives tend to `L` there has derivative `L` at `p`. This recovers differentiability
-at the puncture from continuity and convergence of the nearby derivatives.
+In any dimension, a map continuous at $`p`, differentiable on a punctured neighbourhood of $`p`, and
+whose derivatives tend to $`L` there has derivative $`L` at $`p`. This recovers differentiability at
+the puncture from continuity and convergence of the nearby derivatives.
 
 ## Main results
 
-* `Convex.norm_image_sub_le_of_norm_fderiv_le_sdiff_singleton`: the mean value inequality on
-  `s ∖ {p}`.
-* `Convex.lipschitzOnWith_sdiff_singleton_of_nnNorm_fderiv_le`: the Lipschitz form.
-* `TauCeti.hasFDerivAt_of_tendsto_fderiv_nhdsNE`: a continuous filling has the limiting
+* {forward}`Convex.norm_image_sub_le_of_norm_fderiv_le_sdiff_singleton`: the mean value inequality
+  on $`s \setminus \{p\}`.
+* {forward}`Convex.lipschitzOnWith_sdiff_singleton_of_nnNorm_fderiv_le`: the Lipschitz form.
+* {forward}`TauCeti.hasFDerivAt_of_tendsto_fderiv_nhdsNE`: a continuous filling has the limiting
   derivative at the puncture.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 32.5.
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 32.5.
 -/
 
 public section
@@ -51,9 +55,10 @@ open scoped NNReal Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {s : Set E} {p x y : E} {f : E → F} {C : ℝ}
 
-/-- **The mean value inequality across a puncture.** In a real normed space of dimension greater
-than one, if `f` is differentiable on `s ∖ {p}`, with `s` convex and open, and `‖Df‖ ≤ C` there,
-then `‖f y - f x‖ ≤ C ‖y - x‖` for all `x, y ∈ s ∖ {p}`. -/
+/-- *The mean value inequality across a puncture.* In a real normed space of dimension greater than
+one, if {lean}`f` is differentiable on $`s \setminus \{p\}`, with {lean}`s` convex and open, and
+$`\|Df\| \le C` there, then $`\|f y - f x\| \le C \|y - x\|` for all $`x, y \in s \setminus \{p\}`.
+-/
 theorem Convex.norm_image_sub_le_of_norm_fderiv_le_sdiff_singleton (hs : Convex ℝ s)
     (hso : IsOpen s) (hE : 1 < Module.rank ℝ E) (hf : ∀ z ∈ s \ {p}, DifferentiableAt ℝ f z)
     (bound : ∀ z ∈ s \ {p}, ‖fderiv ℝ f z‖ ≤ C) (hx : x ∈ s \ {p}) (hy : y ∈ s \ {p}) :
@@ -92,9 +97,9 @@ theorem Convex.norm_image_sub_le_of_norm_fderiv_le_sdiff_singleton (hs : Convex 
       ((hc.sub_const x).norm.const_mul C) hev
   · exact key y hy.1 hseg
 
-/-- **Lipschitz bound across a puncture.** In a real normed space of dimension greater than one,
-a function differentiable on `s ∖ {p}`, with `s` convex and open, and with `‖Df‖₊ ≤ C` there, is
-`C`-Lipschitz on `s ∖ {p}`. -/
+/-- *Lipschitz bound across a puncture.* In a real normed space of dimension greater than one, a
+function differentiable on $`s \setminus \{p\}`, with {lean}`s` convex and open, and with
+$`\|Df\|_+ \le C` there, is {lean}`C`-Lipschitz on $`s \setminus \{p\}`. -/
 theorem Convex.lipschitzOnWith_sdiff_singleton_of_nnNorm_fderiv_le (hs : Convex ℝ s)
     (hso : IsOpen s) (hE : 1 < Module.rank ℝ E) {C : ℝ≥0}
     (hf : ∀ z ∈ s \ {p}, DifferentiableAt ℝ f z) (bound : ∀ z ∈ s \ {p}, ‖fderiv ℝ f z‖₊ ≤ C) :

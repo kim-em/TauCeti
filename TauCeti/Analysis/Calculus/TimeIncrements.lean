@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Time increments along continuous paths
 
@@ -24,7 +26,7 @@ convergence along a continuous path requires only a topological state space.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.3.
 -/
 

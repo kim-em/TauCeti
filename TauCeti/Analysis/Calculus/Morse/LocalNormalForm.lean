@@ -8,34 +8,37 @@ module
 public import TauCeti.Analysis.Calculus.Morse.NormalForm
 public import TauCeti.Analysis.Calculus.Morse.Parametric
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Morse lemma
 
-`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart` puts a globally `C^{n+2}` function in
-quadratic normal form in `C^n` coordinates, for `1 ≤ n ≤ ∞`, near a nondegenerate critical
-point. The normal form only depends on the function near the point, and this file states it
-for a function that is `C^{n+2}` on a neighbourhood of the critical point only. This is the form
-in which the Morse lemma applies to the coordinate expressions of a function on a manifold,
-which are only defined on chart targets.
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart` puts a globally $`C^{n+2}` function
+in quadratic normal form in $`C^n` coordinates, for $`1 \le n \le \infty`, near a nondegenerate
+critical point. The normal form only depends on the function near the point, and this file states it
+for a function that is $`C^{n+2}` on a neighbourhood of the critical point only. This is the form in
+which the Morse lemma applies to the coordinate expressions of a function on a manifold, which are
+only defined on chart targets.
 
 The same localization applies to the parametric Morse lemma
-`TauCeti.exists_parametric_morse_chart`, for a family `f (b, v)` which is `C^{n+2}` only near a
-point `(a, 0)` of its zero section. This is the form in which it applies to the coordinate
+{name}`TauCeti.exists_parametric_morse_chart`, for a family $`f(b, v)` which is $`C^{n+2}` only near
+a point $`(a, 0)` of its zero section. This is the form in which it applies to the coordinate
 expressions of a function near a critical submanifold.
 
 ## Main declarations
 
-* `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`: the Morse lemma for a
-  function `C^{n+2}` on a neighbourhood of a nondegenerate critical point, with a `C^n` chart whose
-  source lies in that neighbourhood.
-* `TauCeti.exists_parametric_morse_chart_of_contDiffOn`: the parametric Morse lemma for a family
-  `C^{n+2}` on a neighbourhood of a point of its critical zero section, with a fibred `C^n` chart
-  whose source lies in that neighbourhood.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`: the Morse lemma
+  for a function $`C^{n+2}` on a neighbourhood of a nondegenerate critical point, with a $`C^n`
+  chart whose source lies in that neighbourhood.
+* {forward}`TauCeti.exists_parametric_morse_chart_of_contDiffOn`: the parametric Morse lemma for a
+  family $`C^{n+2}` on a neighbourhood of a point of its critical zero section, with a fibred $`C^n`
+  chart whose source lies in that neighbourhood.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Theorem 1.3.1.
 -/
 
@@ -49,10 +52,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {g : E → ℝ} {a : E} {U : Set E} {n : ℕ∞}
 
-/-- **The local Morse lemma.** If `g` is `C^{n+2}` on a
-neighbourhood `U` of a nondegenerate critical point `a`, with `1 ≤ n ≤ ∞`, there is a chart `ψ`
-with source in `U`, sending `a` to `0`, `C^n` in both directions, on whose source `g` is its
-Hessian quadratic form read in the chart. -/
+/-- *The local Morse lemma.* If {lean}`g` is $`C^{n+2}` on a neighbourhood {lean}`U` of a
+nondegenerate critical point {lean}`a`, with $`1 \le n \le \infty`, there is a chart $`\psi` with
+source in {lean}`U`, sending {lean}`a` to $`0`, $`C^n` in both directions, on whose source {lean}`g`
+is its Hessian quadratic form read in the chart. -/
 theorem IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn (hU : U ∈ 𝓝 a)
     (hg : ContDiffOn ℝ (n + 2) g U) (h : IsNondegenerateCriticalPoint g a) (hn : n ≠ 0) :
     ∃ ψ : OpenPartialHomeomorph E E, ψ.source ⊆ U ∧ a ∈ ψ.source ∧ ψ a = 0 ∧
@@ -82,13 +85,13 @@ variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {f : P × F → ℝ} {b₀ : P} {W : Set (P × F)}
 
-/-- **The local parametric Morse lemma.** If a family `f (b, v)` is `C^{n+2}` on a neighbourhood
-`W` of `(b₀, 0)`, with `1 ≤ n ≤ ∞`, its zero section is critical in the fibre direction near
-`b₀`, and its vertical Hessian at `b₀` is invertible, then there is a `C^n` chart `ψ` with
-product source in `W`, given on its source by the canonical coordinate
-`(b, v) ↦ (b, parametricMorseCoord f (b, v))`, preserving the base parameter in both directions
-and fixing the zero section, on whose source `f` is its value on the zero section plus half the
-vertical Hessian read in the chart. -/
+/-- *The local parametric Morse lemma.* If a family $`f(b, v)` is $`C^{n+2}` on a neighbourhood
+{lean}`W` of $`(b_0, 0)`, with $`1 \le n \le \infty`, its zero section is critical in the fibre
+direction near {lean}`b₀`, and its vertical Hessian at {lean}`b₀` is invertible, then there is a
+$`C^n` chart $`\psi` with product source in {lean}`W`, given on its source by the canonical
+coordinate {lean}`fun ((b, v) : P × F) ↦ (b, parametricMorseCoord f (b, v))`, preserving the base
+parameter in both directions and fixing the zero section, on whose source {lean}`f` is its value on
+the zero section plus half the vertical Hessian read in the chart. -/
 theorem exists_parametric_morse_chart_of_contDiffOn (hW : W ∈ 𝓝 (b₀, 0))
     (hf : ContDiffOn ℝ (n + 2) f W)
     (hcrit : ∀ᶠ b in 𝓝 b₀, fderiv ℝ (fun v ↦ f (b, v)) 0 = 0)

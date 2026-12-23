@@ -16,55 +16,57 @@ public import Mathlib.Data.List.Chain
 import TauCeti.Analysis.Calculus.Gradient
 -- Private: used for index drop and discreteness of trajectory slices.
 import TauCeti.Analysis.Calculus.Morse.TrajectorySpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative gradient trajectories break at nondegenerate critical points
 
 A negative gradient trajectory trapped, in forward time, in a closed ball containing no critical
-point other than its centre `x` converges to `x`; the same holds in backward time. So the radius of
-such a ball satisfies the trapping hypotheses of `TauCeti.Dynamics.Flow.Breaking`, and every
-sufficiently small radius about a nondegenerate critical point does.
+point other than its centre $`x` converges to $`x`; the same holds in backward time. So the radius
+of such a ball satisfies the trapping hypotheses of {module}`TauCeti.Dynamics.Flow.Breaking`, and
+every sufficiently small radius about a nondegenerate critical point does.
 
-Feeding this into `Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet` gives the
+Feeding this into {name}`Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet` gives the
 elementary step of the compactness theorem for spaces of Morse trajectories. If trajectories
-converging to a critical point `q` accumulate on a trajectory converging instead to a nondegenerate
-critical point `x ≠ q`, then they also accumulate on a nonconstant trajectory leaving `x`: the limit
-is a trajectory broken at `x`. In terms of sets, the closure of the stable set `W^s(q)` meets the
-unstable set `W^u(x)` on every small sphere about `x`. The time-reversed statement holds for
-unstable sets.
+converging to a critical point $`q` accumulate on a trajectory converging instead to a nondegenerate
+critical point $`x \ne q`, then they also accumulate on a nonconstant trajectory leaving $`x`: the
+limit is a trajectory broken at $`x`. In terms of sets, the closure of the stable set $`W^s(q)`
+meets the unstable set $`W^u(x)` on every small sphere about $`x`. The time-reversed statement holds
+for unstable sets.
 
 ## Main declarations
 
-* `Flow.IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall` and
-  `Flow.IsNegativeGradient.mem_unstableSet_of_forall_mem_closedBall`: a trajectory trapped in a
-  closed ball whose only critical point is its centre converges to the centre.
-* `TauCeti.IsNondegenerateCriticalPoint.eventually_forall_mem_stableSet_of_forall_mem_closedBall`
-  and its unstable counterpart: every small radius about a nondegenerate critical point isolates
-  it.
-* `TauCeti.IsNondegenerateCriticalPoint.eventually_exists_mem_closure_stableSet_inter_unstableSet`
+* {forward}`Flow.IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall` and
+  {forward}`Flow.IsNegativeGradient.mem_unstableSet_of_forall_mem_closedBall`: a trajectory trapped
+  in a closed ball whose only critical point is its centre converges to the centre.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.eventually_forall_mem_stableSet_of_forall_mem_closedBall`
+  and its unstable counterpart: every small radius about a nondegenerate critical point isolates it.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.eventually_exists_mem_closure_stableSet_inter_unstableSet`
   and its time reversal
-  `TauCeti.IsNondegenerateCriticalPoint.eventually_exists_mem_closure_unstableSet_inter_stableSet`:
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.eventually_exists_mem_closure_unstableSet_inter_stableSet`:
   limits of trajectories break at a nondegenerate critical point.
-* `TauCeti.exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stableSet` and
-  its time reversal
-  `TauCeti.exists_isNondegenerateCriticalPoint_of_mem_closure_unstableSet_inter_unstableSet`:
-  if the closure of `Wˢ(q)` (resp. `Wᵘ(p)`) meets the stable (resp. unstable) set of a
-  nondegenerate critical point `x ≠ q` (resp. `x ≠ p`), and every forward (resp. backward) orbit in
-  that closure converges to a nondegenerate critical point, then there is a nonconstant connecting
-  orbit from `x` to (resp. to `x` from) another nondegenerate critical point.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_isChain_of_mem_closure_stableSet_inter_stableSet`
-  and its time reversal: finite chains of nonconstant connecting orbits, with length bounded by
-  the index drop.
-* `TauCeti.IsNondegenerateCriticalPoint.morseIndex_lt_of_mem_closure_stableSet_inter_stableSet`
+* {forward}`TauCeti.exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stableSet`
+  and its time reversal
+  {forward}`TauCeti.exists_isNondegenerateCriticalPoint_of_mem_closure_unstableSet_inter_unstableSet`:
+  if the closure of $`W^s(q)` (resp. $`W^u(p)`) meets the stable (resp. unstable) set of a
+  nondegenerate critical point $`x \ne q` (resp. $`x \ne p`), and every forward (resp. backward)
+  orbit in that closure converges to a nondegenerate critical point, then there is a nonconstant
+  connecting orbit from $`x` to (resp. to $`x` from) another nondegenerate critical point.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_isChain_of_mem_closure_stableSet_inter_stableSet`
+  and its time reversal: finite chains of nonconstant connecting orbits, with length bounded by the
+  index drop.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.morseIndex_lt_of_mem_closure_stableSet_inter_stableSet`
   and its time reversal: iterating breaks through convergent Morse--Smale trajectories strictly
   lowers the Morse index.
-* `TauCeti.IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level` and
-  `TauCeti.IsNondegenerateCriticalPoint.finite_unstableSet_inter_stableSet_inter_level`: an
+* {forward}`TauCeti.IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.finite_unstableSet_inter_stableSet_inter_level`: an
   index-one trajectory slice is closed, and is finite when it is contained in a compact set.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -78,10 +80,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Flow
 
-/-- **A trajectory trapped near an isolated critical point converges to it.** If `f` is
-differentiable with continuous gradient on `closedBall x r`, and `x` is the only critical point of
-`f` in that ball, then a negative gradient trajectory staying in the ball at all nonnegative times
-converges to `x`. -/
+/-- *A trajectory trapped near an isolated critical point converges to it.* If {lean}`f` is
+differentiable with continuous gradient on {lean}`closedBall x r`, and {lean}`x` is the only
+critical point of {lean}`f` in that ball, then a negative gradient trajectory staying in the ball at
+all nonnegative times converges to {lean}`x`. -/
 theorem IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall (hφ : IsNegativeGradient φ f)
     (hdiff : ∀ y ∈ closedBall x r, DifferentiableAt ℝ f y)
     (hgrad : ContinuousOn (∇ f) (closedBall x r)) (hcrit : ∀ y ∈ closedBall x r, ∇ f y = 0 → y = x)
@@ -91,8 +93,9 @@ theorem IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall (hφ : IsNegat
     ((finite_singleton x).subset fun y hy ↦ hcrit y hy.1 hy.2)
   exact mem_stableSet.2 (hcrit p hp hp0 ▸ hlim)
 
-/-- **A trajectory trapped near an isolated critical point converges to it in backward time.** The
-backward-time counterpart of `Flow.IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall`. -/
+/-- *A trajectory trapped near an isolated critical point converges to it in backward time.* The
+backward-time counterpart of {name}`Flow.IsNegativeGradient.mem_stableSet_of_forall_mem_closedBall`.
+-/
 theorem IsNegativeGradient.mem_unstableSet_of_forall_mem_closedBall (hφ : IsNegativeGradient φ f)
     (hdiff : ∀ y ∈ closedBall x r, DifferentiableAt ℝ f y)
     (hgrad : ContinuousOn (∇ f) (closedBall x r)) (hcrit : ∀ y ∈ closedBall x r, ∇ f y = 0 → y = x)
@@ -125,9 +128,9 @@ private theorem eventually_closedBall (h : IsNondegenerateCriticalPoint f x) :
       |>.continuousWithinAt
   · rwa [← gradient_eq_zero_iff]
 
-/-- **Small balls isolate a nondegenerate critical point in forward time.** For every sufficiently
-small `r > 0`, a negative gradient trajectory staying in `closedBall x r` at all nonnegative times
-converges to the nondegenerate critical point `x`. -/
+/-- *Small balls isolate a nondegenerate critical point in forward time.* For every sufficiently
+small $`r > 0`, a negative gradient trajectory staying in $`\operatorname{closedBall}(x, r)` at all
+nonnegative times converges to the nondegenerate critical point {lean}`x`. -/
 theorem eventually_forall_mem_stableSet_of_forall_mem_closedBall
     (h : IsNondegenerateCriticalPoint f x) (hφ : Flow.IsNegativeGradient φ f) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ),
@@ -135,9 +138,9 @@ theorem eventually_forall_mem_stableSet_of_forall_mem_closedBall
   filter_upwards [h.eventually_closedBall] with r ⟨hdiff, hgrad, hcrit⟩ w hw
   exact hφ.mem_stableSet_of_forall_mem_closedBall hdiff hgrad hcrit hw
 
-/-- **Small balls isolate a nondegenerate critical point in backward time.** For every
-sufficiently small `r > 0`, a negative gradient trajectory staying in `closedBall x r` at all
-nonpositive times converges to the nondegenerate critical point `x` in backward time. -/
+/-- *Small balls isolate a nondegenerate critical point in backward time.* For every sufficiently
+small $`r > 0`, a negative gradient trajectory staying in $`\operatorname{closedBall}(x, r)` at all
+nonpositive times converges to the nondegenerate critical point {lean}`x` in backward time. -/
 theorem eventually_forall_mem_unstableSet_of_forall_mem_closedBall
     (h : IsNondegenerateCriticalPoint f x) (hφ : Flow.IsNegativeGradient φ f) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ),
@@ -145,10 +148,11 @@ theorem eventually_forall_mem_unstableSet_of_forall_mem_closedBall
   filter_upwards [h.eventually_closedBall] with r ⟨hdiff, hgrad, hcrit⟩ w hw
   exact hφ.mem_unstableSet_of_forall_mem_closedBall hdiff hgrad hcrit hw
 
-/-- **Limits of trajectories break at a nondegenerate critical point.** Let `x` be a nondegenerate
-critical point and `q ≠ x`. If a point `y` of the stable set of `x` is a limit of points of the
-stable set of `q`, then for every sufficiently small `r > 0` some point at distance `r` from `x`
-lies both in the unstable set of `x` and in the closure of the stable set of `q`. -/
+/-- *Limits of trajectories break at a nondegenerate critical point.* Let {lean}`x` be a
+nondegenerate critical point and $`q \ne x`. If a point {lean}`y` of the stable set of {lean}`x` is
+a limit of points of the stable set of {lean}`q`, then for every sufficiently small $`r > 0` some
+point at distance $`r` from {lean}`x` lies both in the unstable set of {lean}`x` and in the closure
+of the stable set of {lean}`q`. -/
 theorem eventually_exists_mem_closure_stableSet_inter_unstableSet
     (h : IsNondegenerateCriticalPoint f x) (hφ : Flow.IsNegativeGradient φ f) {q : E}
     (hqx : q ≠ x) {y : E} (hy : y ∈ closure (Flow.stableSet φ q) ∩ Flow.stableSet φ x) :
@@ -161,10 +165,11 @@ theorem eventually_exists_mem_closure_stableSet_inter_unstableSet
     (isCompact_sphere x r) hfwd hbwd (Flow.isInvariant_stableSet φ q)
     (Flow.disjoint_stableSet hqx) hy
 
-/-- **Limits of trajectories break at a nondegenerate critical point, in backward time.** Let `x` be
-a nondegenerate critical point and `p ≠ x`. If a point `y` of the unstable set of `x` is a limit of
-points of the unstable set of `p`, then for every sufficiently small `r > 0` some point at distance
-`r` from `x` lies both in the stable set of `x` and in the closure of the unstable set of `p`. -/
+/-- *Limits of trajectories break at a nondegenerate critical point, in backward time.* Let
+{lean}`x` be a nondegenerate critical point and $`p \ne x`. If a point {lean}`y` of the unstable set
+of {lean}`x` is a limit of points of the unstable set of {lean}`p`, then for every sufficiently
+small $`r > 0` some point at distance $`r` from {lean}`x` lies both in the stable set of {lean}`x`
+and in the closure of the unstable set of {lean}`p`. -/
 theorem eventually_exists_mem_closure_unstableSet_inter_stableSet
     (h : IsNondegenerateCriticalPoint f x) (hφ : Flow.IsNegativeGradient φ f) {p : E}
     (hpx : p ≠ x) {y : E} (hy : y ∈ closure (Flow.unstableSet φ p) ∩ Flow.unstableSet φ x) :
@@ -183,10 +188,10 @@ end IsNondegenerateCriticalPoint
 
 variable {K : ℝ≥0}
 
-/-- Let `x ≠ q` be a nondegenerate critical point. If the closure of `Wˢ(q)` meets `Wˢ(x)`, and
-every forward orbit in that closure converges to a nondegenerate critical point, then there is a
-nonconstant connecting orbit from `x` to another nondegenerate critical point `a`, with a point in
-the closure of `Wˢ(q)`. -/
+/-- Let $`x \ne q` be a nondegenerate critical point. If the closure of $`W^s(q)` meets $`W^s(x)`,
+and every forward orbit in that closure converges to a nondegenerate critical point, then there is a
+nonconstant connecting orbit from {lean}`x` to another nondegenerate critical point $`a`, with a
+point in the closure of $`W^s(q)`. -/
 theorem exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfd : Differentiable ℝ f)
     (hf : LipschitzWith K (∇ f)) {q y : E} (hqx : q ≠ x)
@@ -215,11 +220,11 @@ theorem exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stabl
   rw [hzx, dist_self] at hzr
   exact (ne_of_gt hr) hzr.symm
 
-/-- Let `x ≠ p` be a nondegenerate critical point. If the closure of `Wᵘ(p)` meets `Wᵘ(x)`, and
-every backward orbit in that closure converges to a nondegenerate critical point, then there is a
-nonconstant connecting orbit from another nondegenerate critical point `a` to `x`, with a point in
-the closure of `Wᵘ(p)`. This is the time-reversed counterpart of
-`exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stableSet`. -/
+/-- Let $`x \ne p` be a nondegenerate critical point. If the closure of $`W^u(p)` meets $`W^u(x)`,
+and every backward orbit in that closure converges to a nondegenerate critical point, then there is
+a nonconstant connecting orbit from another nondegenerate critical point $`a` to {lean}`x`, with a
+point in the closure of $`W^u(p)`. This is the time-reversed counterpart of
+{name}`exists_isNondegenerateCriticalPoint_of_mem_closure_stableSet_inter_stableSet`. -/
 theorem exists_isNondegenerateCriticalPoint_of_mem_closure_unstableSet_inter_unstableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfd : Differentiable ℝ f)
     (hf : LipschitzWith K (∇ f)) {p y : E} (hpx : p ≠ x)
@@ -250,11 +255,12 @@ theorem exists_isNondegenerateCriticalPoint_of_mem_closure_unstableSet_inter_uns
 
 namespace IsNondegenerateCriticalPoint
 
-/-- Suppose every point in the closure of `Wˢ(q)` converges forward to a nondegenerate critical
+/-- Suppose every point in the closure of $`W^s(q)` converges forward to a nondegenerate critical
 point, and connecting stable and unstable manifolds meet transversally. If that closure meets
-`Wˢ(x)` for `x ≠ q`, then `x :: l` is a finite chain from `x` to `q` of nondegenerate critical
-points. Each consecutive pair `a ≠ b` has a connecting orbit in `Wᵘ(a) ∩ Wˢ(b)`, and the number
-of components `l.length` is at most `morseIndex f x - morseIndex f q`. -/
+$`W^s(x)` for $`x \ne q`, then $`x :: l` is a finite chain from {lean}`x` to {lean}`q` of
+nondegenerate critical points. Each consecutive pair $`a \ne b` has a connecting orbit in
+$`W^u(a) \cap W^s(b)`, and the number of components {name}`List.length` of $`l` is at most
+{lean}`morseIndex f x - morseIndex f q`. -/
 theorem exists_isChain_of_mem_closure_stableSet_inter_stableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hqx : q ≠ x)
@@ -311,10 +317,10 @@ theorem exists_isChain_of_mem_closure_stableSet_inter_stableSet
             omega
   exact H (morseIndex f x) x rfl hx hqx hy
 
-/-- **Morse index drops along a broken forward limit.** Suppose every point in the closure of
-`Wˢ(q)` converges forward to a nondegenerate critical point, and all connecting stable and
-unstable manifolds meet transversally. If that closure meets `Wˢ(x)` for `x ≠ q`, then the
-Morse index of `q` is strictly smaller than that of `x`. -/
+/-- *Morse index drops along a broken forward limit.* Suppose every point in the closure of
+$`W^s(q)` converges forward to a nondegenerate critical point, and all connecting stable and
+unstable manifolds meet transversally. If that closure meets $`W^s(x)` for $`x \ne q`, then the
+Morse index of {lean}`q` is strictly smaller than that of {lean}`x`. -/
 theorem morseIndex_lt_of_mem_closure_stableSet_inter_stableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hqx : q ≠ x)
@@ -333,11 +339,12 @@ theorem morseIndex_lt_of_mem_closure_stableSet_inter_stableSet
       simp only [List.length_cons] at hlen
       omega
 
-/-- Suppose every point in the closure of `Wᵘ(p)` converges backward to a nondegenerate
-critical point, and connecting stable and unstable manifolds meet transversally. If that closure
-meets `Wᵘ(x)` for `x ≠ p`, then `p :: l` is a finite chain from `p` to `x` of nondegenerate
-critical points. Each consecutive pair `a ≠ b` has a connecting orbit in `Wᵘ(a) ∩ Wˢ(b)`, and
-`l.length` is at most `morseIndex f p - morseIndex f x`. -/
+/-- Suppose every point in the closure of $`W^u(p)` converges backward to a nondegenerate critical
+point, and connecting stable and unstable manifolds meet transversally. If that closure meets
+$`W^u(x)` for $`x \ne p`, then $`p :: l` is a finite chain from {lean}`p` to {lean}`x` of
+nondegenerate critical points. Each consecutive pair $`a \ne b` has a connecting orbit in
+$`W^u(a) \cap W^s(b)`, and {name}`List.length` of $`l` is at most
+{lean}`morseIndex f p - morseIndex f x`. -/
 theorem exists_isChain_of_mem_closure_unstableSet_inter_unstableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hpx : p ≠ x)
@@ -400,11 +407,11 @@ theorem exists_isChain_of_mem_closure_unstableSet_inter_unstableSet
             omega
   exact H (d - morseIndex f x) x rfl hx hpx hy
 
-/-- **Morse index drops along a broken backward limit.** Suppose every point in the closure of
-`Wᵘ(p)` converges backward to a nondegenerate critical point, and all connecting stable and
-unstable manifolds meet transversally. If that closure meets `Wᵘ(x)` for `x ≠ p`, then the
-Morse index of `x` is strictly smaller than that of `p`. This is the backward counterpart of
-`morseIndex_lt_of_mem_closure_stableSet_inter_stableSet`. -/
+/-- *Morse index drops along a broken backward limit.* Suppose every point in the closure of
+$`W^u(p)` converges backward to a nondegenerate critical point, and all connecting stable and
+unstable manifolds meet transversally. If that closure meets $`W^u(x)` for $`x \ne p`, then the
+Morse index of {lean}`x` is strictly smaller than that of {lean}`p`. This is the backward
+counterpart of {name}`morseIndex_lt_of_mem_closure_stableSet_inter_stableSet`. -/
 theorem morseIndex_lt_of_mem_closure_unstableSet_inter_unstableSet
     (hx : IsNondegenerateCriticalPoint f x) (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hpx : p ≠ x)
@@ -427,10 +434,10 @@ end IsNondegenerateCriticalPoint
 
 namespace IsMorseSmale
 
-/-- **An index-one Morse trajectory slice is closed.** Assume that points in the closures of the
-relevant stable and unstable manifolds converge to nondegenerate critical points, and that all
-such manifolds meet transversally. If the Morse indices of `p` and `q` differ by one, then their
-connecting set, cut at any value strictly between `f q` and `f p`, is closed. -/
+/-- *An index-one Morse trajectory slice is closed.* Assume that points in the closures of the
+relevant stable and unstable manifolds converge to nondegenerate critical points, and that all such
+manifolds meet transversally. If the Morse indices of {lean}`p` and {lean}`q` differ by one, then
+their connecting set, cut at any value strictly between {lean}`f q` and {lean}`f p`, is closed. -/
 theorem isClosed_unstableSet_inter_stableSet_inter_level
     {p q : E} (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hind : morseIndex f p = morseIndex f q + 1) {c : ℝ} (hc : f q < c ∧ c < f p)
@@ -493,11 +500,11 @@ end IsMorseSmale
 
 namespace IsNondegenerateCriticalPoint
 
-/-- **A compact index-one Morse trajectory slice is finite.** Assume that `p` and `q` are
+/-- *A compact index-one Morse trajectory slice is finite.* Assume that {lean}`p` and {lean}`q` are
 nondegenerate critical points and that the hypotheses of
-`IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level` hold. If the slice is contained in
-a compact set, then it is finite. This is the finiteness needed to define the coefficient of the
-Morse differential. -/
+{name}`IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level` hold. If the slice is
+contained in a compact set, then it is finite. This is the finiteness needed to define the
+coefficient of the Morse differential. -/
 theorem finite_unstableSet_inter_stableSet_inter_level
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))

@@ -14,6 +14,9 @@ import TauCeti.Analysis.Calculus.ContDiff.IsOpen
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact-parameter integration
@@ -24,75 +27,81 @@ is preserved at every finite or infinite order and with independent domain and c
 These results supply the analytic regularity used by smooth Hadamard factorization, differential
 forms and kernel integrals.
 
-The file also differentiates a parametrized interval integral `x ↦ ∫ t in a..b, G (x, t)` in a
-real parameter `x` at a point `x₀`, assuming only that `G` is `C¹` on an open set containing the
-compact segment `{x₀} × [a, b]`: the derivative is the integral of the partial derivative of `G`
-in `x`. When `G` is `C²` there, the integral can be differentiated twice at `x₀`, and its second
-derivative is the integral of the second partial derivatives
-(`TauCeti.hasDerivAt_deriv_intervalIntegral_of_contDiffOn`).
-For a real parameter, a jointly continuous integrand with a jointly continuous derivative in the
-parameter may be differentiated under a fixed interval integral
-(`intervalIntegral.hasDerivAt_integral_of_continuousOn_deriv`), the scalar form of Mathlib's
-`intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv`.
+The file also differentiates a parametrized interval integral $`x \mapsto \int_a^b G(x, t)\,dt` in a
+real parameter $`x` at a point $`x_0`, assuming only that $`G` is $`C^1` on an open set containing
+the compact segment $`\{x_0\} \times [a, b]`: the derivative is the integral of the partial
+derivative of $`G` in $`x`. When $`G` is $`C^2` there, the integral can be differentiated twice at
+$`x_0`, and its second derivative is the integral of the second partial derivatives
+({forward}`TauCeti.hasDerivAt_deriv_intervalIntegral_of_contDiffOn`). For a real parameter, a
+jointly continuous integrand with a jointly continuous derivative in the parameter may be
+differentiated under a fixed interval integral
+({forward}`intervalIntegral.hasDerivAt_integral_of_continuousOn_deriv`), the scalar form of
+Mathlib's {name}`intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv`.
 
-Iterated derivatives also pass under an interval integral `x ↦ ∫ s in a..b, u s x` of a family of
-`C^N` functions, provided each derivative `D^k (u s) x`, `k ≤ N`, is measurable in `s` and bounded
-uniformly in `x` by an integrable function of `s`
-(`TauCeti.iteratedFDeriv_intervalIntegral`, `TauCeti.contDiff_intervalIntegral`). No joint
-regularity in `(s, x)` is needed, and the bounds may blow up at the ends of the interval. This is
-the form needed for time integrals of heat-kernel convolutions, whose derivatives are singular at
-the final time.
+Iterated derivatives also pass under an interval integral $`x \mapsto \int_a^b u(s, x)\,ds` of a
+family of $`C^N` functions, provided each derivative $`D^k(u(s))(x)`, $`k \le N`, is measurable in
+$`s` and bounded uniformly in $`x` by an integrable function of $`s`
+({forward}`TauCeti.iteratedFDeriv_intervalIntegral`, {forward}`TauCeti.contDiff_intervalIntegral`).
+No joint regularity in $`(s, x)` is needed, and the bounds may blow up at the ends of the interval.
+This is the form needed for time integrals of heat-kernel convolutions, whose derivatives are
+singular at the final time.
 
-For a compact parameter space `α` mapped continuously into a topological space `P` by `ι`, an
-integrable weight `g` on `α` preserves integrability and continuity of the integrand in a
-topological parameter space `E`. No countability assumption on these spaces is needed.
+For a compact parameter space $`\alpha` mapped continuously into a topological space $`P` by
+$`\iota`, an integrable weight $`g` on $`\alpha` preserves integrability and continuity of the
+integrand in a topological parameter space $`E`. No countability assumption on these spaces is
+needed.
 
-When `E` and `P` are normed spaces and `F` is `C^n` on an open set `W ⊆ E × P`, the integral
-`x ↦ ∫ y, g y • F (x, ι y) ∂μ` is `C^n` on every set `U` with `U × ι(α) ⊆ W`
-(`TauCeti.contDiffOn_integral_smul_of_contDiffOn`), with derivative the integral of the partial
-derivatives of `F` in `x` (`TauCeti.hasFDerivAt_integral_smul_of_contDiffOn`).  The weight need
-not be continuous; this is the regularity of kernel integrals such as the Poisson integral of
-integrable boundary data on a sphere.
+When $`E` and $`P` are normed spaces and $`F` is $`C^n` on an open set $`W \subseteq E \times P`,
+the integral $`x \mapsto \int g(y) \cdot F(x, \iota(y))\,d\mu(y)` is $`C^n` on every set $`U` with
+$`U \times \iota(\alpha) \subseteq W` ({forward}`TauCeti.contDiffOn_integral_smul_of_contDiffOn`),
+with derivative the integral of the partial derivatives of $`F` in $`x`
+({forward}`TauCeti.hasFDerivAt_integral_smul_of_contDiffOn`). The weight need not be continuous;
+this is the regularity of kernel integrals such as the Poisson integral of integrable boundary data
+on a sphere.
 
-The parameter space `α` itself need carry no differentiable structure. If `F (x, y)` is `C^n` in
-`x` on an open set `U` for each `y`, and its partial derivatives in `x` of every order `k ≤ n`
-are jointly continuous on `U × α`, then `x ↦ ∫ y, g y • F (x, y) ∂μ` is `C^n` on `U`
-(`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`), with derivative the integral
-of the partial derivatives (`TauCeti.hasFDerivAt_integral_smul_of_continuousOn_fderiv`). This is
-the form needed for averages over a compact group acting smoothly. A `C^n` integrand on an open
-subset of `E × P`, for a normed space `P`, has jointly continuous partial derivatives in `x`
-(`ContDiffOn.continuousOn_iteratedFDeriv_partial`, in
-`TauCeti.Analysis.Calculus.IteratedFDeriv.Prod`).
+The parameter space $`\alpha` itself need carry no differentiable structure. If $`F(x, y)` is $`C^n`
+in $`x` on an open set $`U` for each $`y`, and its partial derivatives in $`x` of every order
+$`k \le n` are jointly continuous on $`U \times \alpha`, then
+$`x \mapsto \int g(y) \cdot F(x, y)\,d\mu(y)` is $`C^n` on $`U`
+({forward}`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`), with derivative the
+integral of the partial derivatives
+({forward}`TauCeti.hasFDerivAt_integral_smul_of_continuousOn_fderiv`). This is the form needed for
+averages over a compact group acting smoothly. A $`C^n` integrand on an open subset of
+$`E \times P`, for a normed space $`P`, has jointly continuous partial derivatives in $`x`
+({name}`ContDiffOn.continuousOn_iteratedFDeriv_partial`, in
+{module}`TauCeti.Analysis.Calculus.IteratedFDeriv.Prod`).
 
-If `F` is only `C^n` on a set `W ⊇ s × ι(α)` with unique derivatives, not necessarily open, for a
-convex set `s` with unique derivatives, the integral is `C^n` on `s`
-(`Convex.contDiffOn_integral_smul_of_contDiffOn`), with derivative within `s` the integral of the
-partial derivatives within `s` (`Convex.hasFDerivWithinAt_integral_smul_of_contDiffOn`). This
-is the regularity of the Poincaré homotopy operator on a closed half-ball. The same holds for the
-integral `x ↦ ∫ y in k, F (x, y) ∂ν` over a compact set `k ⊆ P` of finite measure
-(`Convex.contDiffOn_setIntegral_of_contDiffOn`), the form used in charts at boundary points of a
-manifold.
+If $`F` is only $`C^n` on a set $`W \supseteq s \times \iota(\alpha)` with unique derivatives, not
+necessarily open, for a convex set $`s` with unique derivatives, the integral is $`C^n` on $`s`
+({forward}`Convex.contDiffOn_integral_smul_of_contDiffOn`), with derivative within $`s` the integral
+of the partial derivatives within $`s`
+({forward}`Convex.hasFDerivWithinAt_integral_smul_of_contDiffOn`). This is the regularity of the
+Poincaré homotopy operator on a closed half-ball. The same holds for the integral
+$`x \mapsto \int_k F(x, y)\,d\nu(y)` over a compact set $`k \subseteq P` of finite measure
+({forward}`Convex.contDiffOn_setIntegral_of_contDiffOn`), the form used in charts at boundary points
+of a manifold.
 
-For a family `f : Y → E → F` with compact topological parameter `Y`, smooth slices on an
-open set and jointly continuous spatial jets, integration preserves smoothness
-(`TauCeti.contDiffOn_integral_of_continuous_jets`) and has the integrated spatial Taylor series
-(`TauCeti.hasFTaylorSeriesUpToOn_integral_of_continuous_jets`), whose derivative clause,
-differentiating each integrated `k`-th jet into the curried integrated `(k + 1)`-th jet, is
-`TauCeti.hasFDerivAt_integral_iteratedFDeriv_of_continuous_jets`. All iterated spatial derivatives
-commute with integration (`TauCeti.iteratedFDeriv_integral_of_continuous_jets`).
+For a family $`f : Y \to E \to F` with compact topological parameter $`Y`, smooth slices on an open
+set and jointly continuous spatial jets, integration preserves smoothness
+({forward}`TauCeti.contDiffOn_integral_of_continuous_jets`) and has the integrated spatial Taylor
+series ({forward}`TauCeti.hasFTaylorSeriesUpToOn_integral_of_continuous_jets`), whose derivative
+clause, differentiating each integrated $`k`-th jet into the curried integrated $`(k + 1)`-th jet,
+is {forward}`TauCeti.hasFDerivAt_integral_iteratedFDeriv_of_continuous_jets`. All iterated spatial
+derivatives commute with integration
+({forward}`TauCeti.iteratedFDeriv_integral_of_continuous_jets`).
 
 ## References
 
-* Lean-Atiyah-Singer, `AtiyahSinger/Analysis/CompactJetIntegral.lean`:
+* Lean-Atiyah-Singer, AtiyahSinger/Analysis/CompactJetIntegral.lean:
   the source formalization of continuous-jet integration.
-  <https://github.com/alpha-squared-labs/Lean-Atiyah-Singer>.
-* Mathlib, `hasFDerivAt_integral_of_continuousOn_fderiv`:
+  {url}`https://github.com/alpha-squared-labs/Lean-Atiyah-Singer`.
+* Mathlib, {name}`hasFDerivAt_integral_of_continuousOn_fderiv`:
   differentiation of compact-parameter integrals.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III,
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III,
   proof of Theorem 9.7, p. 214: compact-group averaging of operator homotopies.
   The continuous-jet integral lemmas are supplementary analytic inputs in the
   source formalization.
-  <https://doi.org/10.1515/9781400883912>.
+  {url}`https://doi.org/10.1515/9781400883912`.
 -/
 
 public section
@@ -109,10 +118,10 @@ variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- **Differentiation under a parametrized interval integral.** If `G` is `C¹` on an open set
-containing the segment `{x₀} × [a, b]`, then the partial derivative of `G` in the first variable
-is interval integrable along that segment, and `x ↦ ∫ t in a..b, G (x, t)` is differentiable at
-`x₀` with derivative the integral of this partial derivative. -/
+/-- *Differentiation under a parametrized interval integral.* If {lean}`G` is $`C^1` on an open set
+containing the segment $`\{x_0\} \times [a, b]`, then the partial derivative of {lean}`G` in the
+first variable is interval integrable along that segment, and $`x \mapsto \int_a^b G(x, t)\,dt` is
+differentiable at {lean}`x₀` with derivative the integral of this partial derivative. -/
 theorem hasDerivAt_intervalIntegral_of_contDiffOn {G : ℝ × ℝ → F}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hG : ContDiffOn ℝ 1 G U) {x₀ a b : ℝ}
     (hsub : {x₀} ×ˢ Set.uIcc a b ⊆ U) :
@@ -158,7 +167,7 @@ theorem hasDerivAt_intervalIntegral_of_contDiffOn {G : ℝ × ℝ → F}
       hC (x, t) ⟨hx, Set.uIoc_subset_uIcc ht⟩
   · exact Filter.Eventually.of_forall fun t ht x hx ↦ hdiff t ht x hx
 
-/-- For an integrand jointly `C¹` at each point of the central slice, the derivative of
+/-- For an integrand jointly $`C^1` at each point of the central slice, the derivative of
 its interval integral is the integral of the partial derivative in the first variable. -/
 theorem hasDerivAt_intervalIntegral_of_contDiffAt {G : ℝ × ℝ → F} {r : ℝ → F}
     {t a b : ℝ}
@@ -177,10 +186,10 @@ theorem hasDerivAt_intervalIntegral_of_contDiffAt {G : ℝ × ℝ → F} {r : �
   simpa only [timeFDeriv_apply] using
     (hasDerivAt_parameterCurve ((hG x hx).differentiableAt one_ne_zero)).unique (hd x hx)
 
-/-- **Differentiating twice under a parametrized interval integral.** If `G` is `C²` on an open
-set containing the segment `{x₀} × [a, b]`, then the second partial derivatives
-`∂²G/∂x² (x₀, t)` are interval integrable, and the derivative of `x ↦ ∫ t in a..b, G (x, t)` is
-differentiable at `x₀` with derivative their integral. -/
+/-- *Differentiating twice under a parametrized interval integral.* If {lean}`G` is $`C^2` on an
+open set containing the segment $`\{x_0\} \times [a, b]`, then the second partial derivatives
+$`\frac{\partial^2 G}{\partial x^2}(x_0, t)` are interval integrable, and the derivative of
+$`x \mapsto \int_a^b G(x, t)\,dt` is differentiable at {lean}`x₀` with derivative their integral. -/
 theorem hasDerivAt_deriv_intervalIntegral_of_contDiffOn {G : ℝ × ℝ → F}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hG : ContDiffOn ℝ 2 G U) {x₀ a b : ℝ}
     (hsub : {x₀} ×ˢ Set.uIcc a b ⊆ U) :
@@ -220,10 +229,11 @@ theorem hasDerivAt_deriv_intervalIntegral_of_contDiffOn {G : ℝ × ℝ → F}
   rw [← intervalIntegral.integral_congr hpt]
   exact hmain.congr_of_eventuallyEq hderiv
 
-/-- **Differentiation under the integral sign for a real parameter.** Let `u` be a neighbourhood
-of `x₀`. If `f : ℝ → ℝ → F` is continuous on `u × [a, b]` and has derivative `f' x t` in its first
-variable at every `x ∈ u`, with `f'` continuous on `u × [a, b]`, then
-`x ↦ ∫ t in a..b, f x t` has derivative `∫ t in a..b, f' x₀ t` at `x₀`. -/
+/-- *Differentiation under the integral sign for a real parameter.* Let {lean}`u` be a neighbourhood
+of {lean}`x₀`. If $`f : \mathbb{R} \to \mathbb{R} \to F` is continuous on $`u \times [a, b]` and has
+derivative $`f'(x, t)` in its first variable at every $`x \in u`, with {lean}`f'` continuous on
+$`u \times [a, b]`, then {lean}`fun x ↦ ∫ t in a..b, f x t` has derivative
+{lean}`∫ t in a..b, f' x₀ t` at {lean}`x₀`. -/
 theorem _root_.intervalIntegral.hasDerivAt_integral_of_continuousOn_deriv {μ : Measure ℝ}
     [IsLocallyFiniteMeasure μ] {f f' : ℝ → ℝ → F} {u : Set ℝ} {x₀ a b : ℝ} (hu : u ∈ nhds x₀)
     (hf : ContinuousOn (Function.uncurry f) (u ×ˢ [[a, b]]))
@@ -248,9 +258,10 @@ section IteratedFDeriv
 variable [CompleteSpace F] {μ : Measure ℝ} {a b : ℝ} {u : ℝ → E → F}
 
 omit [CompleteSpace F] in
-/-- If `F` is not complete, then `x ↦ ∫ s in a..b, D^m (u s) x` has derivative
-`∫ s in a..b, D^(m+1) (u s) x`, curried, without any hypothesis on `u`: both integrals vanish,
-except over a trivial `E`, where every function is constant and the derivative space is trivial. -/
+/-- If {lean}`F` is not complete, then $`x \mapsto \int_a^b D^m(u(s))(x)\,ds` has derivative
+$`\int_a^b D^{m+1}(u(s))(x)\,ds`, curried, without any hypothesis on {lean}`u`: both integrals
+vanish, except over a trivial {lean}`E`, where every function is constant and the derivative space
+is trivial. -/
 private theorem hasFDerivAt_intervalIntegral_iteratedFDeriv_of_not_completeSpace
     (hF : ¬ CompleteSpace F) (m : ℕ) (x : E) :
     HasFDerivAt (fun x ↦ ∫ s in a..b, iteratedFDeriv ℝ m (u s) x ∂μ)
@@ -268,12 +279,12 @@ private theorem hasFDerivAt_intervalIntegral_iteratedFDeriv_of_not_completeSpace
     exact hasFDerivAt_const 0 x
 
 omit [CompleteSpace F] in
-/-- **Differentiating an iterated derivative under an interval integral.** Let `u s` be `C^(m+1)`
-for almost every `s ∈ Ι a b`, with `m`-th and `(m+1)`-st derivatives measurable in `s` and bounded
-uniformly in `x` by integrable functions of `s`. Then `x ↦ ∫ s in a..b, D^m (u s) x` has derivative
-`∫ s in a..b, D^(m+1) (u s) x`, curried in its first variable. Completeness of `F` is not needed:
-if `F` is not complete, both integrals vanish, unless `E` is trivial, where every function is
-constant. -/
+/-- *Differentiating an iterated derivative under an interval integral.* Let $`u(s)` be $`C^{m+1}`
+for almost every $`s \in (\min(a, b), \max(a, b)]`, with {lean}`m`-th and $`(m+1)`-st derivatives
+measurable in $`s` and bounded uniformly in {lean}`x` by integrable functions of $`s`. Then
+$`x \mapsto \int_a^b D^m(u(s))(x)\,ds` has derivative $`\int_a^b D^{m+1}(u(s))(x)\,ds`, curried in
+its first variable. Completeness of {lean}`F` is not needed: if {lean}`F` is not complete, both
+integrals vanish, unless {lean}`E` is trivial, where every function is constant. -/
 theorem hasFDerivAt_intervalIntegral_iteratedFDeriv {m : ℕ}
     (hu : ∀ᵐ s ∂μ.restrict (Ι a b), ContDiff ℝ (m + 1) (u s))
     (hmeas₀ : ∀ x,
@@ -316,9 +327,10 @@ theorem hasFDerivAt_intervalIntegral_iteratedFDeriv {m : ℕ}
       y).hasFDerivAt
 
 omit [CompleteSpace F] in
-/-- **Continuity of an interval integral of iterated derivatives.** If `u s` is `C^k` for almost
-every `s ∈ Ι a b` and `D^k (u s) x` is measurable in `s` and bounded uniformly in `x` by an
-integrable function of `s`, then `x ↦ ∫ s in a..b, D^k (u s) x` is continuous. -/
+/-- *Continuity of an interval integral of iterated derivatives.* If $`u(s)` is $`C^k` for almost
+every $`s \in (\min(a, b), \max(a, b)]` and $`D^k(u(s))(x)` is measurable in $`s` and bounded
+uniformly in $`x` by an integrable function of $`s`, then $`x \mapsto \int_a^b D^k(u(s))(x)\,ds` is
+continuous. -/
 theorem continuous_intervalIntegral_iteratedFDeriv {k : ℕ}
     (hu : ∀ᵐ s ∂μ.restrict (Ι a b), ContDiff ℝ k (u s))
     (hmeas : ∀ x,
@@ -332,10 +344,11 @@ theorem continuous_intervalIntegral_iteratedFDeriv {k : ℕ}
   · filter_upwards [hu] with s hs hsI using (hs hsI).continuous_iteratedFDeriv le_rfl
 
 omit [CompleteSpace F] in
-/-- **Iterated derivatives under an interval integral.** If, for almost every `s ∈ Ι a b`, `u s`
-is `C^N` and each derivative `D^k (u s) x` with `k ≤ N` is measurable in `s` and bounded uniformly
-in `x` by an integrable function of `s`, then for `k ≤ N` the `k`-th derivative of
-`x ↦ ∫ s in a..b, u s x` is `x ↦ ∫ s in a..b, D^k (u s) x`. -/
+/-- *Iterated derivatives under an interval integral.* If, for almost every
+$`s \in (\min(a, b), \max(a, b)]`, $`u(s)` is $`C^N` and each derivative $`D^k(u(s))(x)` with
+$`k \le N` is measurable in $`s` and bounded uniformly in $`x` by an integrable function of $`s`,
+then for $`k \le N` the {lean}`k`-th derivative of $`x \mapsto \int_a^b u(s, x)\,ds` is
+$`x \mapsto \int_a^b D^k(u(s))(x)\,ds`. -/
 theorem iteratedFDeriv_intervalIntegral {N : ℕ}
     (hu : ∀ᵐ s ∂μ.restrict (Ι a b), ContDiff ℝ N (u s))
     (hmeas : ∀ k ≤ N, ∀ x,
@@ -364,10 +377,11 @@ theorem iteratedFDeriv_intervalIntegral {N : ℕ}
       LinearIsometryEquiv.symm_apply_apply]
 
 omit [CompleteSpace F] in
-/-- **Smoothness of an interval integral of a smooth family.** If, for almost every `s ∈ Ι a b`,
-`u s` is `C^N` and each derivative `D^k (u s) x` with `k ≤ N` is measurable in `s` and bounded
-uniformly in `x` by an integrable function of `s`, then `x ↦ ∫ s in a..b, u s x` is `C^N`. The
-bounds may blow up at the ends of the interval, as long as they stay integrable. -/
+/-- *Smoothness of an interval integral of a smooth family.* If, for almost every
+$`s \in (\min(a, b), \max(a, b)]`, $`u(s)` is $`C^N` and each derivative $`D^k(u(s))(x)` with
+$`k \le N` is measurable in $`s` and bounded uniformly in $`x` by an integrable function of $`s`,
+then $`x \mapsto \int_a^b u(s, x)\,ds` is $`C^N`. The bounds may blow up at the ends of the
+interval, as long as they stay integrable. -/
 theorem contDiff_intervalIntegral {N : ℕ}
     (hu : ∀ᵐ s ∂μ.restrict (Ι a b), ContDiff ℝ N (u s))
     (hmeas : ∀ k ≤ N, ∀ x,
@@ -403,8 +417,8 @@ section Topological
 
 variable {E P : Type*} [TopologicalSpace E] [TopologicalSpace P] {ι : α → P} {W : Set (E × P)}
 
-/-- An integrable weight on a compact space times a function continuous along `{x} × ι(α)` is
-integrable. -/
+/-- An integrable weight on a compact space times a function continuous along
+$`\{x\} \times \iota(\alpha)` is integrable. -/
 theorem integrable_smul_of_continuousOn {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {F : E × P → H} (hg : Integrable g μ) (hι : Continuous ι) (hF : ContinuousOn F W) {x : E}
     (hx : ∀ y, (x, ι y) ∈ W) :
@@ -415,8 +429,8 @@ theorem integrable_smul_of_continuousOn {H : Type*} [NormedAddCommGroup H] [Norm
   exact hg.smul_bdd C hm.aestronglyMeasurable (ae_of_all _ fun y ↦ hC y (mem_univ y))
 
 /-- Integration against an integrable weight over a compact parameter space is continuous in a
-parameter `x` of the integrand, at any `x₀` with `{x₀} × ι(α)` inside the open set where the
-integrand is continuous. -/
+parameter $`x` of the integrand, at any {lean}`x₀` with $`\{x_0\} \times \iota(\alpha)` inside the
+open set where the integrand is continuous. -/
 theorem continuousAt_integral_smul_of_continuousOn {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {F : E × P → G} (hg : Integrable g μ) (hι : Continuous ι) (hW : IsOpen W)
     (hF : ContinuousOn F W) {x₀ : E} (hx₀ : ∀ y, (x₀, ι y) ∈ W) :
@@ -433,21 +447,23 @@ end Topological
 
 /-! ### Parameters with continuous partial derivatives
 
-The parameter space `α` carries no differentiable structure. The integrand is only required to
-be `C^n` in `x` for each fixed parameter, with its partial derivatives in `x` of every order up to
-`n` jointly continuous in `(x, y)`. This is the setting of an average over a compact group, which
-is a manifold but not an open subset of a normed space. The results for a `C^n` integrand on an
-open subset of `E × P` below are the special case of the integrand `(x, y) ↦ F (x, ι y)`. -/
+The parameter space $`\alpha` carries no differentiable structure. The integrand is only required to
+be $`C^n` in $`x` for each fixed parameter, with its partial derivatives in $`x` of every order up
+to $`n` jointly continuous in $`(x, y)`. This is the setting of an average over a compact group,
+which is a manifold but not an open subset of a normed space. The results for a $`C^n` integrand on
+an open subset of $`E \times P` below are the special case of the integrand
+$`(x, y) \mapsto F(x, \iota(y))`.
+-/
 
 section PartialDerivatives
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E}
 
-/-- **Differentiation under the integral sign with continuous partial derivatives.** If `F` is
-continuous on `U × α`, differentiable in `x` on the open set `U` for every parameter `y`, and its
-partial derivative in `x` is continuous on `U × α`, then integrating `F (x, y)` against an
-integrable weight `g` over the compact space `α` is differentiable on `U`, with derivative the
-integral of the partial derivatives. -/
+/-- *Differentiation under the integral sign with continuous partial derivatives.* If {lean}`F` is
+continuous on $`U \times \alpha`, differentiable in $`x` on the open set {lean}`U` for every
+parameter $`y`, and its partial derivative in $`x` is continuous on $`U \times \alpha`, then
+integrating $`F(x, y)` against an integrable weight {lean}`g` over the compact space {lean}`α` is
+differentiable on {lean}`U`, with derivative the integral of the partial derivatives. -/
 theorem hasFDerivAt_integral_smul_of_continuousOn_fderiv {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {F : E × α → G} (hg : Integrable g μ) (hU : IsOpen U)
     (hF : ContinuousOn F (U ×ˢ univ)) (hdiff : ∀ y, DifferentiableOn ℝ (fun x ↦ F (x, y)) U)
@@ -476,10 +492,11 @@ theorem hasFDerivAt_integral_smul_of_continuousOn_fderiv {G : Type*} [NormedAddC
     exact mul_le_mul_of_nonneg_left (hx y).2 (norm_nonneg _)
   · exact ae_of_all _ fun y x hx ↦ (hderiv (x, y) (hx y).1).const_smul (g y)
 
-/-- **Smoothness of integrals with continuous partial derivatives.** Let `F` be `C^n` in `x` on
-the open set `U` for every parameter `y` of the compact space `α`, with partial derivatives in `x`
-of every order `k ≤ n` jointly continuous on `U × α`. Then integrating `F (x, y)` against an
-integrable weight `g` is `C^n` in `x` on `U`. -/
+/-- *Smoothness of integrals with continuous partial derivatives.* Let {lean}`F` be $`C^n` in
+{lean}`x` on the open set {lean}`U` for every parameter $`y` of the compact space {lean}`α`, with
+partial derivatives in {lean}`x` of every order $`k \le n` jointly continuous on $`U \times \alpha`.
+Then integrating $`F(x, y)` against an integrable weight {lean}`g` is $`C^n` in {lean}`x` on
+{lean}`U`. -/
 theorem contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {n : ℕ∞} {F : E × α → G} (hg : Integrable g μ)
     (hU : IsOpen U) (hF : ∀ y, ContDiffOn ℝ n (fun x ↦ F (x, y)) U)
@@ -523,10 +540,10 @@ end PartialDerivatives
 variable {E : Type u} {P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup P] [NormedSpace ℝ P] {ι : α → P} {W : Set (E × P)}
 
-/-- **Differentiation under the integral sign over a compact parameter space.** If `F` is `C¹`
-on an open set `W ⊆ E × P` containing `{x₀} × ι(α)`, then integrating `F (x, ι y)` against an
-integrable weight `g` is differentiable at `x₀`, with derivative the integral of the partial
-derivative of `F` in `x`. -/
+/-- *Differentiation under the integral sign over a compact parameter space.* If {lean}`F` is $`C^1`
+on an open set $`W \subseteq E \times P` containing $`\{x_0\} \times \iota(\alpha)`, then
+integrating $`F(x, \iota(y))` against an integrable weight {lean}`g` is differentiable at
+{lean}`x₀`, with derivative the integral of the partial derivative of {lean}`F` in $`x`. -/
 theorem hasFDerivAt_integral_smul_of_contDiffOn {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {F : E × P → G} (hg : Integrable g μ) (hι : Continuous ι) (hW : IsOpen W)
     (hF : ContDiffOn ℝ 1 F W) {x₀ : E} (hx₀ : ∀ y, (x₀, ι y) ∈ W) :
@@ -545,9 +562,11 @@ theorem hasFDerivAt_integral_smul_of_contDiffOn {G : Type*} [NormedAddCommGroup 
     ((ContDiffOn.fderiv_partial_of_isOpen (m := 0) (by simpa using hF) hW).continuousOn.comp
       hc.continuousOn hUW) hx₀
 
-/-- **Smoothness of integrals over a compact parameter space.** If `F` is `C^n` on an open set
-`W ⊆ E × P` and `{x} × ι(α) ⊆ W` for every `x` in a set `U`, then integrating `F (x, ι y)`
-against an integrable weight `g` is `C^n` in `x` on `U`. -/
+/-- *Smoothness of integrals over a compact parameter space.* If {lean}`F` is $`C^n` on an open set
+$`W \subseteq E \times P` and $`\{x\} \times \iota(\alpha) \subseteq W` for every {lean}`x` in a set
+{lean}`U`, then integrating $`F(x, \iota(y))` against an integrable weight {lean}`g` is $`C^n` in
+{lean}`x` on {lean}`U`.
+-/
 theorem contDiffOn_integral_smul_of_contDiffOn {G : Type v} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {n : ℕ∞} {F : E × P → G} (hg : Integrable g μ)
     (hι : Continuous ι) (hW : IsOpen W) (hF : ContDiffOn ℝ n F W) {U : Set E}
@@ -562,11 +581,12 @@ theorem contDiffOn_integral_smul_of_contDiffOn {G : Type v} [NormedAddCommGroup 
       (hF.continuousOn_iteratedFDeriv_partial hW (by exact_mod_cast hk)).comp
         (continuous_fst.prodMk (hι.comp continuous_snd)).continuousOn fun p hp ↦ hp.1 p.2
 
-/-- The first-order remainder of an integral against a weight over a compact parameter space is
-the integral of the pointwise remainder: if `F` and a candidate partial derivative `D` are
-continuous along `{x} × ι(α)` and `{x₀} × ι(α)`, then the integral of
-`g y • F (x, ι y)`, minus that of `g y • F (x₀, ι y)`, minus the integral of
-`g y • D (x₀, ι y)` applied to `x - x₀`, is the integral of the pointwise remainder. -/
+/-- The first-order remainder of an integral against a weight over a compact parameter space is the
+integral of the pointwise remainder: if {lean}`F` and a candidate partial derivative {lean}`D` are
+continuous along $`\{x\} \times \iota(\alpha)` and $`\{x_0\} \times \iota(\alpha)`, then the
+integral of $`g(y) \cdot F(x, \iota(y))`, minus that of $`g(y) \cdot F(x_0, \iota(y))`, minus the
+integral of $`g(y) \cdot D(x_0, \iota(y))` applied to $`x - x_0`, is the integral of the pointwise
+remainder. -/
 theorem integral_smul_sub_sub_apply {P : Type*} [TopologicalSpace P] {ι : α → P}
     {W : Set (E × P)} {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {F : E × P → G} {D : E × P → E →L[ℝ] G} (hg : Integrable g μ) (hι : Continuous ι)
@@ -587,19 +607,21 @@ theorem integral_smul_sub_sub_apply {P : Type*} [TopologicalSpace P] {ι : α �
 
 /-! ### Parameters in a convex set
 
-The parameter `x` now ranges over a convex set `s`, which need not be open, and the integrand is
-only assumed to be `C^n` on a set `W ⊇ s × ι(α)` with unique derivatives. Derivatives are taken
-within `s`. This is the setting of a closed half-ball, the image of a boundary chart. -/
+The parameter $`x` now ranges over a convex set $`s`, which need not be open, and the integrand is
+only assumed to be $`C^n` on a set $`W \supseteq s \times \iota(\alpha)` with unique derivatives.
+Derivatives are taken within $`s`. This is the setting of a closed half-ball, the image of a
+boundary chart. -/
 
 section Convex
 
 variable {s : Set E}
 
-/-- **Differentiation under the integral sign within a convex set.** If `F` is `C¹` on a set
-`W ⊆ E × P` with unique derivatives, `s` is convex, and `s × ι(α) ⊆ W`, then integrating
-`F (x, ι y)` against an integrable weight `g` is differentiable within `s` at every point `x₀` of
-`s` at which `s` has unique derivatives, with derivative the integral of the partial derivatives
-of `F` in `x` within `s`. -/
+/-- *Differentiation under the integral sign within a convex set.* If {lean}`F` is $`C^1` on a set
+$`W \subseteq E \times P` with unique derivatives, {lean}`s` is convex, and
+$`s \times \iota(\alpha) \subseteq W`, then integrating $`F(x, \iota(y))` against an integrable
+weight {lean}`g` is differentiable within {lean}`s` at every point {lean}`x₀` of {lean}`s` at which
+{lean}`s` has unique derivatives, with derivative the integral of the partial derivatives of
+{lean}`F` in $`x` within {lean}`s`. -/
 theorem _root_.Convex.hasFDerivWithinAt_integral_smul_of_contDiffOn {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {F : E × P → G} (hg : Integrable g μ)
     (hι : Continuous ι) (hs : Convex ℝ s) (hW : UniqueDiffOn ℝ W) (hF : ContDiffOn ℝ 1 F W)
@@ -693,10 +715,10 @@ private theorem _root_.Convex.contDiffOn_integral_smul_nat {G : Type max u v}
       dsimp only
       rw [hpart.fderivWithin (hsu x hx)]
 
-/-- **Smoothness of integrals over a compact parameter space, within a convex set.** If `F` is
-`C^n` on a set `W ⊆ E × P` with unique derivatives, `s` is convex with unique derivatives, and
-`s × ι(α) ⊆ W`, then integrating `F (x, ι y)` against an integrable weight `g` is `C^n` in `x`
-on `s`. -/
+/-- *Smoothness of integrals over a compact parameter space, within a convex set.* If {lean}`F` is
+$`C^n` on a set $`W \subseteq E \times P` with unique derivatives, {lean}`s` is convex with unique
+derivatives, and $`s \times \iota(\alpha) \subseteq W`, then integrating $`F(x, \iota(y))` against
+an integrable weight {lean}`g` is $`C^n` in {lean}`x` on {lean}`s`. -/
 theorem _root_.Convex.contDiffOn_integral_smul_of_contDiffOn {G : Type v} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {n : ℕ∞} {F : E × P → G} (hg : Integrable g μ) (hι : Continuous ι)
     (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s) (hW : UniqueDiffOn ℝ W) (hF : ContDiffOn ℝ n F W)
@@ -715,10 +737,11 @@ theorem _root_.Convex.contDiffOn_integral_smul_of_contDiffOn {G : Type v} [Norme
   simp only [Function.comp_apply, hsmul, ContinuousLinearEquiv.integral_comp_comm,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **Smoothness of set integrals over a compact set, within a convex set.** If `F` is `C^n` on a
-set `W ⊆ E × P` with unique derivatives, `s` is convex with unique derivatives, `k` is a compact
-set of finite measure and `s × k ⊆ W`, then `x ↦ ∫ y in k, F (x, y) ∂ν` is `C^n` on `s`. Unlike
-Mathlib's `ContDiffOn.parametric_integral`, the set `s` need not be open. -/
+/-- *Smoothness of set integrals over a compact set, within a convex set.* If {lean}`F` is $`C^n` on
+a set $`W \subseteq E \times P` with unique derivatives, {lean}`s` is convex with unique
+derivatives, {lean}`k` is a compact set of finite measure and $`s \times k \subseteq W`, then
+$`x \mapsto \int_k F(x, y)\,d\nu(y)` is $`C^n` on {lean}`s`. Unlike Mathlib's
+{name}`ContDiffOn.parametric_integral`, the set {lean}`s` need not be open. -/
 theorem _root_.Convex.contDiffOn_setIntegral_of_contDiffOn {G : Type v} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [MeasurableSpace P] [OpensMeasurableSpace P] {ν : Measure P} {n : ℕ∞}
     {F : E × P → G} {k : Set P} (hs : Convex ℝ s) (hsu : UniqueDiffOn ℝ s)
@@ -763,10 +786,10 @@ variable {Y H F : Type*} [TopologicalSpace Y] [CompactSpace Y]
 include hs hf hjets
 
 omit hf hjets in
-/-- **The derivative of an integrated spatial jet.** If every slice `f y` is `C^(k+1)` on the open
-set `s` and the `k`-th and `(k + 1)`-th spatial jets are jointly continuous on `Y × s`, then the
-integral of the `k`-th spatial jet has, at every point of `s`, the derivative given by currying the
-integral of the `(k + 1)`-th spatial jet. -/
+/-- *The derivative of an integrated spatial jet.* If every slice $`f(y)` is $`C^{k+1}` on the open
+set {lean}`s` and the {lean}`k`-th and $`(k + 1)`-th spatial jets are jointly continuous on
+$`Y \times s`, then the integral of the {lean}`k`-th spatial jet has, at every point of {lean}`s`,
+the derivative given by currying the integral of the $`(k + 1)`-th spatial jet. -/
 theorem hasFDerivAt_integral_iteratedFDeriv_of_continuous_jets (k : ℕ)
     (hfk : ∀ y, ContDiffOn ℝ (k + 1 : ℕ) (f y) s)
     (hk : ContinuousOn (fun p : Y × H ↦ iteratedFDeriv ℝ k (f p.1) p.2) (univ ×ˢ s))

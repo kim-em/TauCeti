@@ -10,57 +10,62 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic mean value inequality
 
-Let `f` be differentiable on a convex set `s`, and suppose that its derivative moves away from a
-fixed linear map `φ` at most linearly in the distance to a point `z`:
-`‖f' w - φ‖ ≤ L ‖w - z‖` for `w ∈ s`. Then for `x, y ∈ s`
+Let $`f` be differentiable on a convex set $`s`, and suppose that its derivative moves away from a
+fixed linear map $`\varphi` at most linearly in the distance to a point $`z`:
+$`\|f' w - \varphi\| \le L \|w - z\|` for $`w \in s`. Then for $`x, y \in s`
 
-`‖f y - f x - φ (y - x)‖ ≤ (L / 2) (‖x - z‖ + ‖y - z‖) ‖y - x‖`
+$`\|f y - f x - \varphi (y - x)\| \le (L / 2) (\|x - z\| + \|y - z\|) \|y - x\|`
 
-(`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`). Typically `z ∈ s` and
-`φ = f' z`, and the hypothesis says that the derivative is `L`-Lipschitz at `z`; it holds when
-`f'` is `L`-Lipschitz on `s` (`Convex.norm_image_sub_sub_le_of_lipschitzOnWith`). For `x = z`
-this is the first-order Taylor bound `‖f y - f z - f' z (y - z)‖ ≤ (L / 2) ‖y - z‖²`. The
-two-point form says that the nonlinear part `N w = f w - f z - f' z (w - z)` of `f` at `z`
-satisfies
+({forward}`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`). Typically $`z \in s` and
+$`\varphi = f' z`, and the hypothesis says that the derivative is $`L`-Lipschitz at $`z`; it holds
+when $`f'` is $`L`-Lipschitz on $`s` ({forward}`Convex.norm_image_sub_sub_le_of_lipschitzOnWith`).
+For $`x = z` this is the first-order Taylor bound
+$`\|f(y) - f(z) - f'(z)(y - z)\| \le (L / 2) \|y - z\|^2`. The two-point form says that the
+nonlinear part $`N(w) = f(w) - f(z) - f'(z)(w - z)` of $`f` at $`z` satisfies
 
-`‖N y - N x‖ ≤ (L / 2) (‖x - z‖ + ‖y - z‖) ‖y - x‖`,
+$`\|N y - N x\| \le (L / 2) (\|x - z\| + \|y - z\|) \|y - x\|`,
 
-which is the quadratic estimate used to solve `f = 0` near an approximate zero `z` by a
-contraction (`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic`). The constant `L / 2`
-is sharp: for `f t = t²` on `ℝ`, `z = 0`, `L = 2` and `0 ≤ x ≤ y`, both sides equal `y² - x²`.
+which is the quadratic estimate used to solve $`f = 0` near an approximate zero $`z` by a
+contraction ({module -checked}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic`). The
+constant $`L / 2` is sharp: for $`f t = t^2` on $`\mathbb{R}`, $`z = 0`, $`L = 2` and
+$`0 \le x \le y`, both sides equal $`y^2 - x^2`.
 
-Along the segment from `x` to `y`, the derivative of
-`t ↦ f (x + t (y - x)) - t φ (y - x)` is bounded by the affine function
-`L ((1 - t) ‖x - z‖ + t ‖y - z‖) ‖y - x‖` of `t`, and a derivative bounded by an affine function
-on `[0, 1]` gives an increment bounded by its integral
-(`TauCeti.norm_image_sub_le_of_norm_deriv_le_affine_segment_01`, by Mathlib's fencing theorem
-`image_norm_le_of_norm_deriv_right_le_deriv_boundary`). The constant bound
-`L max ‖x - z‖ ‖y - z‖` along the segment, with Mathlib's
-`Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le'`, would lose a factor up to `2`.
+Along the segment from $`x` to $`y`, the derivative of
+$`t \mapsto f (x + t (y - x)) - t \varphi (y - x)` is bounded by the affine function
+$`L ((1 - t) \|x - z\| + t \|y - z\|) \|y - x\|` of $`t`, and a derivative bounded by an affine
+function on $`[0, 1]` gives an increment bounded by its integral
+({forward}`TauCeti.norm_image_sub_le_of_norm_deriv_le_affine_segment_01`, by Mathlib's fencing
+theorem {name}`image_norm_le_of_norm_deriv_right_le_deriv_boundary`). The constant bound
+$`L \max \|x - z\| \|y - z\|` along the segment, with Mathlib's
+{name}`Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le'`, would lose a factor up to $`2`.
 
-For a family of maps that is jointly `C²`, a radius and a constant for the quadratic estimate,
-in the weaker form with `max ‖x - z‖ ‖y - z‖` in place of `(‖x - z‖ + ‖y - z‖) / 2`, can be
-chosen uniformly over a compact set of parameters, around centres that vary continuously with
-the parameter (`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`).
+For a family of maps that is jointly $`C^2`, a radius and a constant for the quadratic estimate, in
+the weaker form with $`\max \|x - z\| \|y - z\|` in place of $`(\|x - z\| + \|y - z\|) / 2`, can be
+chosen uniformly over a compact set of parameters, around centres that vary continuously with the
+parameter
+({name (scope := "TauCeti.Analysis.Calculus.FDeriv.Remainder")}`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`).
 
 ## Main results
 
-* `TauCeti.norm_image_sub_le_of_norm_deriv_le_affine_segment_01`: the increment of a function on
-  `[0, 1]` whose derivative is bounded by an affine function.
-* `StarConvex.norm_apply_sub_sub_le_of_affineCovariant` and
-  `ContinuousLinearMap.norm_apply_sub_sub_le_of_affineCovariant` bound the Taylor remainder
+* {forward}`TauCeti.norm_image_sub_le_of_norm_deriv_le_affine_segment_01`: the increment of a
+  function on $`[0, 1]` whose derivative is bounded by an affine function.
+* {forward}`StarConvex.norm_apply_sub_sub_le_of_affineCovariant` and
+  {forward}`ContinuousLinearMap.norm_apply_sub_sub_le_of_affineCovariant` bound the Taylor remainder
   after applying a continuous linear map, on the closure of a star-convex set or on a segment.
-* `Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`: the quadratic mean value
+* {forward}`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`: the quadratic mean value
   inequality.
-* `Convex.norm_image_sub_sub_le_of_lipschitzOnWith`: its form for a Lipschitz derivative.
+* {forward}`Convex.norm_image_sub_sub_le_of_lipschitzOnWith`: its form for a Lipschitz derivative.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Appendix A.3.
 -/
 
@@ -69,9 +74,10 @@ public section
 open Metric Set Filter Function
 open scoped NNReal Topology
 
-/-- **Increment bound for a derivative bounded by an affine function.** If `h` has derivative
-`h' t` within `[0, 1]` at every `t ∈ [0, 1]`, and `‖h' t‖ ≤ (1 - t) a + t b` for `t ∈ [0, 1)`,
-then `‖h 1 - h 0‖ ≤ (a + b) / 2`, the integral of the bound over `[0, 1]`. -/
+/-- *Increment bound for a derivative bounded by an affine function.* If {lean}`h` has derivative
+$`h'(t)` within $`[0, 1]` at every $`t \in [0, 1]`, and $`\|h' t\| \le (1 - t) a + t b` for
+$`t \in [0, 1)`, then {lean}`‖h 1 - h 0‖ ≤ (a + b) / 2`, the integral of the bound over $`[0, 1]`.
+-/
 theorem TauCeti.norm_image_sub_le_of_norm_deriv_le_affine_segment_01 {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {h h' : ℝ → G} {a b : ℝ}
     (hh : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivWithinAt h (h' t) (Icc 0 1) t)
@@ -98,11 +104,11 @@ section AffineCovariant
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
 
-/-- **Quadratic remainder at a point of the closure.** Let `D` be star-convex about `x`
-and let `f` have derivative `f'` within `D` at every point of `D`. If
-`‖A ((f' w - f' x) (w - x))‖ ≤ L ‖w - x‖²` there,
-the Taylor remainder after applying `A` is at most `L ‖y - x‖² / 2` at any `y` in the closure
-where `A ∘ f` is continuous within `D`. No derivative at a boundary point outside `D` is needed. -/
+/-- *Quadratic remainder at a point of the closure.* Let {lean}`D` be star-convex about {lean}`x`
+and let {lean}`f` have derivative {lean}`f'` within {lean}`D` at every point of {lean}`D`. If
+$`\|A((f'(w) - f'(x))(w - x))\| \le L \|w - x\|^2` there, the Taylor remainder after applying
+{lean}`A` is at most $`L \|y - x\|^2 / 2` at any {lean}`y` in the closure where $`A \circ f` is
+continuous within {lean}`D`. No derivative at a boundary point outside {lean}`D` is needed. -/
 theorem StarConvex.norm_apply_sub_sub_le_of_affineCovariant {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {f : E → F} {f' : E → E →L[ℝ] F}
     {D : Set E} {L : ℝ} {x y : E} (hD : StarConvex ℝ x D) (A : F →L[ℝ] G)
@@ -147,10 +153,11 @@ namespace ContinuousLinearMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **The affine-covariant remainder estimate.** Let the segment `[x, x⋆]` lie in `D`, `f` have
-derivative `f' y` at every `y ∈ D`, and let `A : F →L[ℝ] G` satisfy
-`‖A ((f'(y) - f'(x)) (y - x))‖ ≤ ω ‖y - x‖²` for `y ∈ D`. Then the first-order Taylor remainder
-satisfies `‖A (f(x⋆) - f(x) - f'(x) (x⋆ - x))‖ ≤ (ω / 2) ‖x⋆ - x‖²`. -/
+/-- *The affine-covariant remainder estimate.* Let the segment $`[x, x^\star]` lie in {lean}`D`,
+{lean}`f` have derivative $`f'(y)` at every $`y \in D`, and let {lean}`A : F →L[ℝ] G` satisfy
+$`\|A((f'(y) - f'(x))(y - x))\| \le \omega \|y - x\|^2` for $`y \in D`. Then the first-order Taylor
+remainder satisfies
+$`\|A(f(x^\star) - f(x) - f'(x)(x^\star - x))\| \le (\omega / 2) \|x^\star - x\|^2`. -/
 theorem norm_apply_sub_sub_le_of_affineCovariant {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω : ℝ} {x xStar : E}
     (A : F →L[ℝ] G) (hS : segment ℝ x xStar ⊆ D) (hf : ∀ y ∈ D, HasFDerivAt f (f' y) y)
@@ -170,9 +177,9 @@ variable {𝕜 G : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField �
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {f' : E → E →L[𝕜] G} {φ : E →L[𝕜] G}
   {s : Set E} {x y z : E}
 
-/-- **The quadratic mean value inequality.** If `f` has derivative `f' w` within the convex set
-`s` at every `w ∈ s`, and `‖f' w - φ‖ ≤ L ‖w - z‖` on `s`, then for `x, y ∈ s`,
-`‖f y - f x - φ (y - x)‖ ≤ (L / 2) (‖x - z‖ + ‖y - z‖) ‖y - x‖`. -/
+/-- *The quadratic mean value inequality.* If {lean}`f` has derivative $`f'(w)` within the convex
+set {lean}`s` at every $`w \in s`, and $`\|f' w - \varphi\| \le L \|w - z\|` on {lean}`s`, then for
+$`x, y \in s`, $`\|f y - f x - \varphi (y - x)\| \le (L / 2) (\|x - z\| + \|y - z\|) \|y - x\|`. -/
 theorem norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le {L : ℝ}
     (hf : ∀ w ∈ s, HasFDerivWithinAt f (f' w) s w) (bound : ∀ w ∈ s, ‖f' w - φ‖ ≤ L * ‖w - z‖)
     (hs : Convex ℝ s) (xs : x ∈ s) (ys : y ∈ s) :
@@ -220,9 +227,10 @@ theorem norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le {L : ℝ}
     sub_self, sub_zero] at key
   exact key.trans_eq (by ring)
 
-/-- **The quadratic mean value inequality**, version with `fderiv`: if `f` is differentiable at
-every point of the convex set `s` and `‖fderiv 𝕜 f w - φ‖ ≤ L ‖w - z‖` on `s`, then for
-`x, y ∈ s`, `‖f y - f x - φ (y - x)‖ ≤ (L / 2) (‖x - z‖ + ‖y - z‖) ‖y - x‖`. -/
+/-- *The quadratic mean value inequality*, version with {name}`fderiv`: if {lean}`f` is
+differentiable at every point of the convex set {lean}`s` and
+{lean}`∀ w ∈ s, ‖fderiv 𝕜 f w - φ‖ ≤ L * ‖w - z‖` on {lean}`s`, then for $`x, y \in s`,
+$`\|f y - f x - \varphi (y - x)\| \le (L / 2) (\|x - z\| + \|y - z\|) \|y - x\|`. -/
 theorem norm_image_sub_sub_le_of_norm_fderiv_sub_le {L : ℝ}
     (hf : ∀ w ∈ s, DifferentiableAt 𝕜 f w) (bound : ∀ w ∈ s, ‖fderiv 𝕜 f w - φ‖ ≤ L * ‖w - z‖)
     (hs : Convex ℝ s) (xs : x ∈ s) (ys : y ∈ s) :
@@ -230,9 +238,10 @@ theorem norm_image_sub_sub_le_of_norm_fderiv_sub_le {L : ℝ}
   hs.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le
     (fun w hw ↦ (hf w hw).hasFDerivAt.hasFDerivWithinAt) bound xs ys
 
-/-- **The quadratic mean value inequality for a Lipschitz derivative.** If `f` has derivative
-`f' w` within the convex set `s` at every `w ∈ s` and `f'` is `K`-Lipschitz on `s`, then for
-`x, y, z ∈ s`, `‖f y - f x - f' z (y - x)‖ ≤ (K / 2) (‖x - z‖ + ‖y - z‖) ‖y - x‖`. -/
+/-- *The quadratic mean value inequality for a Lipschitz derivative.* If {lean}`f` has derivative
+$`f'(w)` within the convex set {lean}`s` at every $`w \in s` and {lean}`f'` is {lean}`K`-Lipschitz
+on {lean}`s`, then for $`x, y, z \in s`,
+$`\|f y - f x - f' z (y - x)\| \le (K / 2) (\|x - z\| + \|y - z\|) \|y - x\|`. -/
 theorem norm_image_sub_sub_le_of_lipschitzOnWith {K : ℝ≥0}
     (hf : ∀ w ∈ s, HasFDerivWithinAt f (f' w) s w) (hf' : LipschitzOnWith K f' s)
     (hs : Convex ℝ s) (zs : z ∈ s) (xs : x ∈ s) (ys : y ∈ s) :

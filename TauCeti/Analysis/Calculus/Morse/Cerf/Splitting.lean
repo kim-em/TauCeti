@@ -11,55 +11,61 @@ public import TauCeti.Analysis.Calculus.Morse.Splitting
 -- Private: used only inside proofs.
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting lemma at a degenerate critical point of a family with a one-dimensional kernel
 
-Let `f t : E → ℝ` be a one-parameter family of functions on a finite-dimensional real normed
-space, and let `x` be a critical point of `f t₀` whose Hessian has a one-dimensional kernel `ℝ v`,
-as at a birth–death point. Choose a functional `ℓ` with `ℓ v = 1`, and write the points near `x` as
-`x + a v + w` with `a ∈ ℝ` and `w` in the kernel `K` of `ℓ`. The Hessian of `f t₀` at `x` is
-nondegenerate on `K`, so the splitting lemma
-`TauCeti.exists_normalized_splitting_chart_of_contDiffOn` applies to the family
-`((t, a), w) ↦ f t (x + a v + w)`, with base `(t, a) ∈ ℝ × ℝ` and fibre `K`. It gives a chart
-`ψ`, preserving `(t, a)`, in which
+Let $`f t : E \to \mathbb{R}` be a one-parameter family of functions on a finite-dimensional real
+normed space, and let $`x` be a critical point of $`f t_0` whose Hessian has a one-dimensional
+kernel $`\mathbb{R} v`, as at a birth–death point. Choose a functional $`\mathcal{l}` with
+$`\mathcal{l} v = 1`, and write the points near $`x` as $`x + a v + w` with $`a \in \mathbb{R}` and
+$`w` in the kernel $`K` of $`\mathcal{l}`. The Hessian of $`f t_0` at $`x` is nondegenerate on $`K`,
+so the splitting lemma {name}`TauCeti.exists_normalized_splitting_chart_of_contDiffOn` applies to
+the family $`((t, a), w) \mapsto f(t, x + a v + w)`, with base
+$`(t, a) \in \mathbb{R} \times \mathbb{R}` and fibre $`K`. It gives a chart $`\psi`, preserving
+$`(t, a)`, in which
 
-`f t (x + a v + w) = g t a - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`,  `y = (ψ ((t, a), w)).2`,
+$`f(t, x + a v + w) = g(t, a) - \sum_{i < \lambda} y_i^2 + \sum_{i \ge \lambda} y_i^2`,
+$`y = \psi((t, a), w)_2`,
 
-where `λ` is the Morse index of `f t₀` at `x` and `g t a = f t (x + a v + h (t, a))` is the
-**reduced family**, obtained by following the section `h` of critical points of `f t` along `K`.
-This reduces Cerf's normal form
-`x₁³ / 3 - s x₁ - x₂² / 2 - ⋯ - x_{λ+1}² / 2 + x_{λ+2}² / 2 + ⋯` of a birth–death point to a
-family of functions of one variable
-(`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`); the normal form of that
-one-variable family is not proved here.
+where $`\lambda` is the Morse index of $`f t_0` at $`x` and $`g(t, a) = f(t, x + a v + h(t, a))` is
+the *reduced family*, obtained by following the section $`h` of critical points of $`f(t)` along
+$`K`. This reduces Cerf's normal form
+$`x_1^3 / 3 - s x_1 - x_2^2 / 2 - \cdots - x_{\lambda+1}^2 / 2 + x_{\lambda+2}^2 / 2 + \cdots` of a
+birth–death point to a family of functions of one variable
+({forward}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`); the normal form of
+that one-variable family is not proved here.
 
-The reduced family keeps the data of the birth–death point. At `(t₀, 0)`:
+The reduced family keeps the data of the birth–death point. At $`(t_0, 0)`:
 
-* `0` is a critical point of `g t₀` with vanishing second derivative;
-* its third derivative is `D³(f t₀)_x (v, v, v)`;
-* the parameter derivative of `(g t)'(0)` is `∂ₜ (d(f t)_x) v`.
+* $`0` is a critical point of $`g t_0` with vanishing second derivative;
+* its third derivative is $`D^3(f t_0)_x (v, v, v)`;
+* the parameter derivative of $`(g(t))'(0)` is $`\partial_t (d(f(t))_x)(v)`.
 
-These are the conditions of a birth–death point in one variable, read with the kernel vector `1`:
-the cubic condition and the parameter condition of `g` at `(t₀, 0)` are those of `f` at `(t₀, x)`,
-and the product `D³(f t₀)_x (v, v, v) · ∂ₜ (d(f t)_x) v` that decides between a birth and a death
-in `TauCeti.Analysis.Calculus.Morse.Cerf.Fold` is the same for both. The differential of `g t` at
-`a` is that of `f t` at `x + a v + h (t, a)` in the direction `v`, because `f t` is critical along
-`K` at the points of the section; differentiating once more, the motion of the section only
-contributes values of the Hessian at `x` against `v`, which vanish.
+These are the conditions of a birth–death point in one variable, read with the kernel vector $`1`:
+the cubic condition and the parameter condition of $`g` at $`(t_0, 0)` are those of $`f` at
+$`(t_0, x)`, and the product $`D^3(f(t_0))_x (v, v, v) \cdot \partial_t (d(f(t))_x)(v)` that decides
+between a birth and a death in {module -checked}`TauCeti.Analysis.Calculus.Morse.Cerf.Fold` is the
+same for both. The differential of $`g(t)` at $`a` is that of $`f(t)` at $`x + a v + h(t, a)` in the
+direction $`v`, because $`f(t)` is critical along $`K` at the points of the section; differentiating
+once more, the motion of the section only contributes values of the Hessian at $`x` against $`v`,
+which vanish.
 
 ## Main results
 
-* `TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`: the splitting chart at a
-  critical point of `f t₀` whose Hessian has kernel `ℝ v`, together with the values of the
-  derivatives of the reduced family at `(t₀, 0)`.
+* {forward}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`: the splitting chart
+  at a critical point of $`f t_0` whose Hessian has kernel $`\mathbb{R} v`, together with the values
+  of the derivatives of the reduced family at $`(t_0, 0)`.
 
 ## References
 
-* D. Gromoll and W. Meyer, *On differentiable functions with isolated critical points*, Topology 8
+* D. Gromoll and W. Meyer, _On differentiable functions with isolated critical points_, Topology 8
   (1969), 361–369 (the splitting lemma).
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 -/
 
 public section
@@ -79,8 +85,8 @@ variable {f : ℝ → E → ℝ} {t : ℝ} {x v : E} {ℓ : StrongDual ℝ E}
 
 variable {h : ℝ × ℝ → ℓ.ker} {U : Set (ℝ × ℝ)}
 
-/-- The curve `b ↦ x + b v + h (s, b)` through the section `h` has velocity
-`v + ∂_b h (s, a)` at `a`. -/
+/-- The curve $`b \mapsto x + b v + h (s, b)` through the section {lean}`h` has velocity
+$`v + \partial_b h(s, a)` at {lean}`a`. -/
 private theorem hasDerivAt_add_smul_add_section {s a : ℝ} (hh : DifferentiableAt ℝ h (s, a)) :
     HasDerivAt (fun b ↦ x + b • v + (h (s, b) : E)) (v + (fderiv ℝ h (s, a) (0, 1) : E)) a := by
   have hh' : HasDerivAt (fun b ↦ h (s, b)) (fderiv ℝ h (s, a) (0, 1)) a :=
@@ -91,8 +97,8 @@ private theorem hasDerivAt_add_smul_add_section {s a : ℝ} (hh : Differentiable
     simp
   · simp
 
-/-- Along a section `h` of critical points of `f s` in the directions of the kernel of `ℓ`, the
-reduced family `a ↦ f s (x + a v + h (s, a))` has derivative `d(f s) v`. -/
+/-- Along a section {lean}`h` of critical points of $`f(s)` in the directions of the kernel of
+{lean}`ℓ`, the reduced family $`a \mapsto f s (x + a v + h (s, a))` has derivative $`d(f(s))(v)`. -/
 private theorem hasDerivAt_reduced (hU : IsOpen U) (hh : ContDiffOn ℝ 1 h U)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 1 (uncurry f) (p.1, x + p.2 • v + h p))
     (hcrit : ∀ p ∈ U, (fderiv ℝ (f p.1) (x + p.2 • v + h p)).comp ℓ.ker.subtypeL = 0)
@@ -110,19 +116,21 @@ private theorem hasDerivAt_reduced (hU : IsOpen U) (hh : ContDiffOn ℝ 1 h U)
   rw [map_add, hzero, add_zero] at hg
   exact hg
 
-/-- Near `t`, the points `(t, b)` with `b` near `0` lie in a neighbourhood `U` of `(t, 0)`. -/
+/-- Near {lean}`t`, the points $`(t, b)` with $`b` near $`0` lie in a neighbourhood {lean}`U` of
+$`(t, 0)`. -/
 private theorem eventually_mk_mem (hU : U ∈ 𝓝 (t, 0)) : ∀ᶠ b in 𝓝 (0 : ℝ), (t, b) ∈ U :=
   (continuousAt_const.prodMk continuousAt_id).preimage_mem_nhds hU
 
-/-- A family that is `C^m` along a section `h` through `x` at `(t, 0)` is `C^m` at `(t, x)`. -/
+/-- A family that is $`C^m` along a section {lean}`h` through {lean}`x` at $`(t, 0)` is $`C^m` at
+$`(t, x)`. -/
 private theorem contDiffAt_uncurry_of_section {m : WithTop ℕ∞} (htU : (t, 0) ∈ U)
     (hht : h (t, 0) = 0) (hf : ∀ p ∈ U, ContDiffAt ℝ m (uncurry f) (p.1, x + p.2 • v + h p)) :
     ContDiffAt ℝ m (uncurry f) (t, x) := by
   simpa [hht] using hf _ htU
 
-/-- The section of critical points does not move to first order in the direction `v` at
-`(t, 0)`: its derivative there vanishes on `(0, 1)`, since the Hessian of `f t` at `x` is
-nondegenerate on the kernel of `ℓ`. -/
+/-- The section of critical points does not move to first order in the direction {lean}`v` at
+$`(t, 0)`: its derivative there vanishes on $`(0, 1)`, since the Hessian of {lean}`f t` at {lean}`x`
+is nondegenerate on the kernel of {lean}`ℓ`. -/
 private theorem fderiv_section_apply_zero_one (hU : IsOpen U) (htU : (t, 0) ∈ U)
     (hh : ContDiffOn ℝ 1 h U) (hht : h (t, 0) = 0)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 2 (uncurry f) (p.1, x + p.2 • v + h p))
@@ -159,8 +167,8 @@ private theorem fderiv_section_apply_zero_one (hU : IsOpen U) (htU : (t, 0) ∈ 
     (ContinuousLinearMap.eq_zero_of_forall_apply_eq_zero_of_ker_eq_span_singleton hsymm hker hℓ hη
       hH)
 
-/-- Near `0`, the derivative of `a ↦ d(f t) v` along the curve `Γ a = x + a v + h (t, a)` is
-`Hess(f t) (Γ', v)` along `Γ`. -/
+/-- Near $`0`, the derivative of $`a \mapsto d(f t) v` along the curve
+$`\Gamma a = x + a v + h (t, a)` is $`\operatorname{Hess}(f(t))(\Gamma', v)` along $`\Gamma`. -/
 private theorem eventuallyEq_deriv_fderiv_reduced (hU : IsOpen U) (htU : (t, 0) ∈ U)
     (hh : ContDiffOn ℝ 3 h U)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 3 (uncurry f) (p.1, x + p.2 • v + h p)) :
@@ -178,10 +186,10 @@ private theorem eventuallyEq_deriv_fderiv_reduced (hU : IsOpen U) (htU : (t, 0) 
   have hc := hD.comp_hasDerivAt (E := E →L[ℝ] ℝ) b hΓb
   exact (hc.clm_apply (hasDerivAt_const b v)).deriv.trans (by simp)
 
-/-- **The second and third derivatives of the reduced function.** Along a `C³` section of critical
-points of `f t` in the directions of the kernel of `ℓ`, the reduced function
-`a ↦ f t (x + a v + h (t, a))` has vanishing second derivative at `0`, and third derivative
-`D³(f t)_x (v, v, v)`. -/
+/-- *The second and third derivatives of the reduced function.* Along a $`C^3` section of critical
+points of {lean}`f t` in the directions of the kernel of {lean}`ℓ`, the reduced function
+$`a \mapsto f t (x + a v + h (t, a))` has vanishing second derivative at $`0`, and third derivative
+$`D^3(f t)_x (v, v, v)`. -/
 private theorem deriv_deriv_reduced (hU : IsOpen U) (htU : (t, 0) ∈ U)
     (hh : ContDiffOn ℝ 3 h U) (hht : h (t, 0) = 0)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 3 (uncurry f) (p.1, x + p.2 • v + h p))
@@ -235,10 +243,11 @@ private theorem deriv_deriv_reduced (hU : IsOpen U) (htU : (t, 0) ∈ U)
     refine hcuv.deriv.trans ?_
     simp [hΓ0, hΓ', hsymm _ v, hv]
 
-/-- **The parameter derivative of the reduced differential.** Along a `C¹` section of critical
-points of `f s` in the directions of the kernel of `ℓ`, the derivative at `0` of the reduced
-function `a ↦ f s (x + a v + h (s, a))` has derivative `∂ₜ (d(f t)_x) v` in `s` at `t`: the motion
-of the section contributes a value of the Hessian of `f t` at `x` against `v`, which vanishes. -/
+/-- *The parameter derivative of the reduced differential.* Along a $`C^1` section of critical
+points of $`f(s)` in the directions of the kernel of {lean}`ℓ`, the derivative at $`0` of the
+reduced function $`a \mapsto f s (x + a v + h (s, a))` has derivative $`\partial_t (d(f(t))_x)(v)`
+in $`s` at {lean}`t`: the motion of the section contributes a value of the Hessian of {lean}`f t` at
+{lean}`x` against {lean}`v`, which vanishes. -/
 private theorem deriv_deriv_reduced_param (hU : IsOpen U) (htU : (t, 0) ∈ U)
     (hh : ContDiffOn ℝ 1 h U) (hht : h (t, 0) = 0)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 2 (uncurry f) (p.1, x + p.2 • v + h p))
@@ -283,8 +292,8 @@ private theorem deriv_deriv_reduced_param (hU : IsOpen U) (htU : (t, 0) ∈ U)
   simp only [hht, Submodule.coe_zero, zero_smul, add_zero, fderiv_fderiv_apply h1, one_smul,
     add_apply, hsymm _ v, hv, zero_apply, map_zero]
 
-/-- The reduced family `(s, a) ↦ f s (x + a v + h (s, a))` is `C^m` wherever the section `h` and
-the family `f` are. -/
+/-- The reduced family $`(s, a) \mapsto f s (x + a v + h (s, a))` is $`C^m` wherever the section
+{lean}`h` and the family {lean}`f` are. -/
 private theorem contDiffAt_uncurry_reduced {m : WithTop ℕ∞} (hU : IsOpen U)
     (hh : ContDiffOn ℝ m h U) (hf : ∀ p ∈ U, ContDiffAt ℝ m (uncurry f) (p.1, x + p.2 • v + h p))
     {p : ℝ × ℝ} (hp : p ∈ U) :
@@ -294,11 +303,12 @@ private theorem contDiffAt_uncurry_reduced {m : WithTop ℕ∞} (hU : IsOpen U)
       (ℓ.ker.subtypeL.contDiff.contDiffAt.comp p (hh.contDiffAt (hU.mem_nhds hp))))
   exact (hf p hp).comp p hΓ
 
-/-- **The reduced family at a degenerate critical point with a one-dimensional kernel.** Along a
-`C³` section `h` of critical points of `f s` in the directions of the kernel of `ℓ`, through `x` at
-`(t, 0)`, the reduced family `g s a = f s (x + a v + h (s, a))` has at `(t, 0)` a critical point
-of `g t` with vanishing second derivative, third derivative `D³(f t)_x (v, v, v)`, and parameter
-derivative of `(g s)'(0)` equal to `∂ₜ (d(f t)_x) v`. -/
+/-- *The reduced family at a degenerate critical point with a one-dimensional kernel.* Along a
+$`C^3` section {lean}`h` of critical points of $`f(s)` in the directions of the kernel of {lean}`ℓ`,
+through {lean}`x` at $`(t, 0)`, the reduced family $`g(s, a) = f(s, x + a v + h(s, a))` has at
+$`(t, 0)` a critical point of $`g(t)` with vanishing second derivative, third derivative
+$`D^3(f t)_x (v, v, v)`, and parameter derivative of $`(g(s))'(0)` equal to
+$`\partial_t (d(f(t))_x)(v)`. -/
 private theorem deriv_reduced (hU : IsOpen U) (htU : (t, 0) ∈ U)
     (hh : ContDiffOn ℝ 3 h U) (hht : h (t, 0) = 0)
     (hf : ∀ p ∈ U, ContDiffAt ℝ 3 (uncurry f) (p.1, x + p.2 • v + h p))
@@ -322,18 +332,19 @@ end Reduced
 
 /-! ### The splitting chart -/
 
-/-- In the coordinates `((s, a), w)`, the restriction of the family to `x + ker ℓ` at `(t, 0)` is
-`w ↦ f t (x + w)`. -/
+/-- In the coordinates $`((s, a), w)`, the restriction of the family to $`x + \ker \mathcal{l}` at
+$`(t, 0)` is $`w \mapsto f t (x + w)`. -/
 private theorem slice_mk_zero_eq (f : ℝ → E → ℝ) (t : ℝ) (x v : E) (ℓ : StrongDual ℝ E) :
     (fun w : ℓ.ker ↦ f (t, (0 : ℝ)).1 (x + (t, (0 : ℝ)).2 • v + w)) =
       fun w : ℓ.ker ↦ f t (x + w) := by
   ext w
   simp
 
-/-- In the coordinates `((s, a), w) ↦ (s, x + a v + w)`, with `w` in the kernel of `ℓ`, a
-`C^{n+3}` family `f` with a critical point `x` of `f t` whose Hessian has kernel `ℝ v` is `C^{n+2}`
-near `((t, 0), 0)` and has a `C^{n+2}` section `h` of critical points along the kernel of `ℓ`
-through `((t, 0), 0)`, along which `f` is `C^{n+2}`. -/
+/-- In the coordinates $`((s, a), w) \mapsto (s, x + a v + w)`, with $`w` in the kernel of
+{lean}`ℓ`, a $`C^{n+3}` family {lean}`f` with a critical point {lean}`x` of {lean}`f t` whose
+Hessian has kernel $`\mathbb{R} v` is $`C^{n+2}` near $`((t, 0), 0)` and has a $`C^{n+2}` section
+$`h` of critical points along the kernel of {lean}`ℓ` through $`((t, 0), 0)`, along which {lean}`f`
+is $`C^{n+2}`. -/
 private theorem exists_section_of_ker_eq_span_singleton [FiniteDimensional ℝ E]
     {f : ℝ → E → ℝ} {t : ℝ} {x v : E} {ℓ : StrongDual ℝ E} {n : ℕ∞} {W : Set (ℝ × E)}
     (hW : W ∈ 𝓝 (t, x)) (hf : ContDiffOn ℝ (n + 3) (uncurry f) W) (hft : ContDiffAt ℝ 2 (f t) x)
@@ -367,21 +378,23 @@ private theorem exists_section_of_ker_eq_span_singleton [FiniteDimensional ℝ E
     fun p hp ↦ (hf.contDiffAt (mem_interior_iff_mem_nhds.1 (hgraph p hp))).of_le
       (by gcongr; norm_num), hcrit⟩
 
-/-- **The splitting lemma at a critical point whose Hessian has a one-dimensional kernel.** Let
-`f t : E → ℝ` be a family on a finite-dimensional space, jointly `C^{n+3}` near `(t₀, x)` for some
-`1 ≤ n ≤ ∞` (`t₀` is `t` in the statement), and let `x` be a critical point of `f t₀` whose
-Hessian has kernel `ℝ v`. For a
-functional `ℓ` with `ℓ v = 1`, write the points near `x` as `x + a v + w` with `w` in the kernel
-of `ℓ`. Then there are a **reduced family** `g` of functions of one variable and a `C^n` chart `ψ`
-of `(ℝ × ℝ) × ker ℓ` around `((t₀, 0), 0)`, fixed there and preserving `(t, a)` in both
-directions, on whose source
+/-- *The splitting lemma at a critical point whose Hessian has a one-dimensional kernel.* Let
+{lean}`f t : E → ℝ` be a family on a finite-dimensional space, jointly $`C^{n+3}` near $`(t_0, x)`
+for some $`1 \le n \le \infty` ($`t_0` is {lean}`t` in the statement), and let {lean}`x` be a
+critical point of $`f t_0` whose Hessian has kernel $`\mathbb{R} v`. For a functional {lean}`ℓ` with
+{lean}`ℓ v = 1`, write the points near {lean}`x` as $`x + a v + w` with $`w` in the kernel of
+{lean}`ℓ`. Then there are a *reduced family* $`g` of functions of one variable and a $`C^n` chart
+$`\psi` of $`(\mathbb{R} \times \mathbb{R}) \times \ker \mathcal{l}` around $`((t_0, 0), 0)`, fixed
+there and preserving $`(t, a)` in both directions, on whose source
 
-`f t (x + a v + w) = g t a - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`,  `y = (ψ ((t, a), w)).2`,
+$`f(t, x + a v + w) = g(t, a) - \sum_{i < \lambda} y_i^2 + \sum_{i \ge \lambda} y_i^2`,
+$`y = \psi((t, a), w)_2`,
 
-where `λ` is the Morse index of `f t₀` at `x`. The reduced family is jointly `C^{n+2}` at `(t₀, 0)`,
-where it has the data of the degenerate critical point of `f`: `0` is a critical point of `g t₀`
-with vanishing second derivative, the third derivative of `g t₀` at `0` is
-`D³(f t₀)_x (v, v, v)`, and the parameter derivative of `(g t)'(0)` is `∂ₜ (d(f t)_x) v`. -/
+where $`\lambda` is the Morse index of $`f t_0` at {lean}`x`. The reduced family is jointly
+$`C^{n+2}` at $`(t_0, 0)`, where it has the data of the degenerate critical point of {lean}`f`: $`0`
+is a critical point of $`g t_0` with vanishing second derivative, the third derivative of $`g t_0`
+at $`0` is $`D^3(f t_0)_x (v, v, v)`, and the parameter derivative of $`(g(t))'(0)` is
+$`\partial_t (d(f(t))_x)(v)`. -/
 theorem exists_normalized_splitting_chart_of_ker_eq_span_singleton [FiniteDimensional ℝ E]
     {f : ℝ → E → ℝ} {t : ℝ} {x v : E} {ℓ : StrongDual ℝ E} {n : ℕ∞} {W : Set (ℝ × E)}
     (hW : W ∈ 𝓝 (t, x)) (hf : ContDiffOn ℝ (n + 3) (uncurry f) W)

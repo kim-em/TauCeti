@@ -10,6 +10,9 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 public import TauCeti.Analysis.Calculus.MeanValue
 public import TauCeti.Analysis.Normed.Module.Basic
 public import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional difference quotients
@@ -19,17 +22,20 @@ quotient whose endpoints remain in the domain. Hölder continuity of the derivat
 Hölder bound for those quotients with constant independent of the step, including a zero step.
 
 The algebraic and differentiation formulas hold over any nontrivially normed field.
-Difference quotients commute with derivatives of order `m` when the map is `C^m` at both
+Difference quotients commute with derivatives of order $`m` when the map is $`C^m` at both
 endpoints. For a continuously differentiable map on an open domain in any real normed space,
 they converge locally uniformly to the actual directional derivative. The proof uses local
 derivative continuity and the mean value inequality.
 
 ## Main declarations
 
-* `TauCeti.norm_differenceQuotient_le`: a uniform derivative bound controls the quotient.
-* `TauCeti.holderOnWith_differenceQuotient`: the derivative Hölder bound passes to the quotient.
-* `TauCeti.iteratedFDeriv_differenceQuotient`: finite derivatives commute with the quotient.
-* `TauCeti.tendstoLocallyUniformlyOn_differenceQuotient`: locally uniform convergence for C¹ maps.
+* {forward}`TauCeti.norm_differenceQuotient_le`: a uniform derivative bound controls the quotient.
+* {forward}`TauCeti.holderOnWith_differenceQuotient`: the derivative Hölder bound passes to the
+  quotient.
+* {forward}`TauCeti.iteratedFDeriv_differenceQuotient`: finite derivatives commute with the
+  quotient.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_differenceQuotient`: locally uniform convergence for
+  C¹ maps.
 -/
 
 public noncomputable section
@@ -109,7 +115,7 @@ theorem differenceQuotient_smul (φ : E → 𝕜) (f : E → F) (e : E) (t : �
   simp only [differenceQuotient_apply, Pi.smul_apply', smul_eq_mul]
   module
 
-/-- Difference quotients preserve `C^k` regularity, for any `k : ℕ∞ω`, where the translated
+/-- Difference quotients preserve $`C^k` regularity, for any {lean}`k : ℕ∞ω`, where the translated
 domain stays inside the original domain. -/
 theorem contDiffOn_differenceQuotient {f : E → F} {U S : Set E} {k : ℕ∞ω}
     (hf : ContDiffOn 𝕜 k f U) {e : E} {t : 𝕜} (hS : S ⊆ U)
@@ -129,8 +135,8 @@ theorem fderiv_differenceQuotient {f : E → F} {e x : E} {t : 𝕜}
     fderiv_sub ((differentiableAt_comp_add_right _).2 hshift) hf,
     fderiv_comp_add_right]
 
-/-- If `f` is `C^m` at `x` and `x + t • e`, the `m`-th derivative of the difference quotient
-at `x` is the difference quotient of the `m`-th derivative. -/
+/-- If {lean}`f` is $`C^m` at {lean}`x` and $`x + t \cdot e`, the {lean}`m`-th derivative of the
+difference quotient at {lean}`x` is the difference quotient of the {lean}`m`-th derivative. -/
 theorem iteratedFDeriv_differenceQuotient {f : E → F} {e x : E} {t : 𝕜} (m : ℕ)
     (hf : ContDiffAt 𝕜 m f x) (hshift : ContDiffAt 𝕜 m f (x + t • e)) :
     iteratedFDeriv 𝕜 m (differenceQuotient f e t) x =

@@ -9,73 +9,82 @@ public import TauCeti.Analysis.Calculus.Morse.Linearization
 public import TauCeti.Analysis.Calculus.Morse.Lojasiewicz.UniformDecay
 public import TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted-tail condition along a negative gradient trajectory
 
-Let `γ` be a negative gradient trajectory of a `C²` function `f` on a real Hilbert space `E`,
-`γ' = -∇f(γ)`, running from a critical point `p` at `-∞` to a critical point `q` at `+∞`. Its
-linearized equation is `ξ' + Hess f(γ) ξ = 0`. When `p` and `q` lie on critical manifolds `C` and
-`D` of a Morse–Bott function, the trajectories near `γ` converge to other points of `C` and `D`,
-and the linearized operator is studied on exponentially weighted spaces with free endpoint
-variables `v ∈ ker Hess f(p) = T_p C` at `-∞` and `v ∈ ker Hess f(q) = T_q D` at `+∞`, extended
-into the line by cutoffs `χ`. Such a variable contributes the end tail
-`TauCeti.endTail w χ (.id ℝ E) (Hess f ∘ γ) v = exp w • (χ' • v + χ • Hess f(γ) v)`, the weighted
-image of `χ • v` under the linearized operator, and the extended operator is defined only when these
-end tails lie in `Lᵖ`: this is the *weighted-tail condition* (`TauCeti.memLp_endTail`).
+Let $`\gamma` be a negative gradient trajectory of a $`C^2` function $`f` on a real Hilbert space
+$`E`, $`\gamma' = -\nabla f(\gamma)`, running from a critical point $`p` at $`-\infty` to a critical
+point $`q` at $`+\infty`. Its linearized equation is
+$`\xi' + \operatorname{Hess} f(\gamma)\,\xi = 0`. When $`p` and $`q` lie on critical manifolds $`C`
+and $`D` of a Morse–Bott function, the trajectories near $`\gamma` converge to other points of $`C`
+and $`D`, and the linearized operator is studied on exponentially weighted spaces with free endpoint
+variables $`v \in \ker \operatorname{Hess} f(p) = T_p C` at $`-\infty` and
+$`v \in \ker \operatorname{Hess} f(q) = T_q D` at $`+\infty`, extended into the line by cutoffs
+$`\chi`. Such a variable contributes the end tail
+$`\operatorname{endTail}(w, \chi, \operatorname{id}, \operatorname{Hess} f \circ \gamma, v) = \exp(w) \cdot (\chi' \cdot v + \chi \cdot \operatorname{Hess} f(\gamma)\, v)`
+(see {name}`TauCeti.endTail`), the weighted image of $`\chi \cdot v` under the linearized operator,
+and the extended operator is defined only when these end tails lie in $`L^p`: this is the
+_weighted-tail condition_ ({name}`TauCeti.memLp_endTail`).
 
-This file proves the weighted-tail condition for the actual linearizations, as soon as `f` is
-`C³` at the ends and satisfies there the Łojasiewicz gradient inequality with exponent `1 / 2`,
-`lam * |f x - f p| ≤ ‖∇f x‖ ^ 2` near `p`. This holds at a nondegenerate critical point
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`) and, in product
-coordinates, at a point of a Morse–Bott critical manifold
-(`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`). The trajectory then converges
-exponentially to its ends (`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot` and its `atTop`
+This file proves the weighted-tail condition for the actual linearizations, as soon as $`f` is
+$`C^3` at the ends and satisfies there the Łojasiewicz gradient inequality with exponent $`1 / 2`,
+$`\mathrm{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2` near $`p`. This holds at a nondegenerate
+critical point ({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`)
+and, in product coordinates, at a point of a Morse–Bott critical manifold
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Bott")}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`).
+The trajectory then converges exponentially to its ends
+({name}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot` and its {name}`Filter.atTop`
 companion), and so does the Hessian along it, since the Hessian is Lipschitz near the ends
-(`ContDiffAt.exists_norm_hessianOperator_sub_le_of_norm_sub_le`):
-`‖Hess f(γ s) - Hess f(p)‖ ≤ C exp (κ s)` as `s → -∞`, for some rate `κ > 0`. Since the Hessian
-along `γ` is continuous, this bound extends, with a larger constant, to every half-line
-`s ≤ b` in the two-sided form `C' exp (-κ |s|)`
-(`Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot`). For a weight growing at
-most like `δ |s| + c` on the support of the cutoff with `δ < κ`, the end tail is then dominated by
-the integrable function `C'' exp (-(κ - δ) |s|)`.
+({name}`ContDiffAt.exists_norm_hessianOperator_sub_le_of_norm_sub_le`):
+$`\|\operatorname{Hess} f(\gamma(s)) - \operatorname{Hess} f(p)\| \le C \exp(\kappa s)` as
+$`s \to -\infty`, for some rate $`\kappa > 0`. Since the Hessian along $`\gamma` is continuous, this
+bound extends, with a larger constant, to every half-line $`s \le b` in the two-sided form
+$`C' \exp (-\kappa |s|)`
+({name}`Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot`). For a weight growing
+at most like $`\delta |s| + c` on the support of the cutoff with $`\delta < \kappa`, the end tail is
+then dominated by the integrable function $`C'' \exp (-(\kappa - \delta) |s|)`.
 
-So there is a rate `κ > 0` such that, for every weight of slope less than `κ` at an end, the end
-tails of all free variables in the kernel of the limiting Hessian lie in every `Lᵖ`
-(`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot` and
-`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atTop`). These are the hypotheses
-`hmem` of the extended operator `TauCeti.WeakDerivStep.endTailL` along `γ`, used for instance in
-the surjectivity theorem `TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top` for the
-transversality of trajectories between critical manifolds. For the Fredholm theory the weights are
-also chosen below the smallest nonzero eigenvalue of the limiting Hessians; this file imposes no
-such condition.
+So there is a rate $`\kappa > 0` such that, for every weight of slope less than $`\kappa` at an end,
+the end tails of all free variables in the kernel of the limiting Hessian lie in every $`L^p`
+({forward}`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot` and
+{forward}`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atTop`). These are the
+hypotheses on $`L^p`-membership of the extended operator {name}`TauCeti.WeakDerivStep.endTailL`
+along $`\gamma`, used for instance in the surjectivity theorem
+{name (scope := "TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation")}`TauCeti.range_coprod_endTailL_sup_metricVariations_eq_top`
+for the transversality of trajectories between critical manifolds. For the Fredholm theory the
+weights are also chosen below the smallest nonzero eigenvalue of the limiting Hessians; this file
+imposes no such condition.
 
-The rate `κ` can be chosen once for a whole family of trajectories. If `K` is a compact set of
-critical points at a common level, at each of which `f` is `C³` and satisfies the Łojasiewicz
-inequality, for instance a compact piece of a Morse–Bott critical manifold, then one rate `κ > 0`
-of exponential convergence serves every trajectory ending on `K`
-(`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`). So a single weight slope `δ < κ`
-satisfies the weighted-tail condition along all trajectories ending on `K`, or emanating from it
-(`IsCompact.exists_forall_memLp_endTail_hessianOperator_atTop` and
-`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot`). The theorems for a single
-trajectory are the case where `K` is the singleton of its end.
+The rate $`\kappa` can be chosen once for a whole family of trajectories. If $`K` is a compact set
+of critical points at a common level, at each of which $`f` is $`C^3` and satisfies the Łojasiewicz
+inequality, for instance a compact piece of a Morse–Bott critical manifold, then one rate
+$`\kappa > 0` of exponential convergence serves every trajectory ending on $`K`
+({name}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`). So a single weight slope
+$`\delta < \kappa` satisfies the weighted-tail condition along all trajectories ending on $`K`, or
+emanating from it ({forward}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atTop` and
+{forward}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot`). The theorems for a single
+trajectory are the case where $`K` is the singleton of its end.
 
 ## Main results
 
-* `IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot`,
-  `IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atTop`: the weighted-tail
+* {forward}`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atBot`,
+  {forward}`IsIntegralCurve.exists_forall_memLp_endTail_hessianOperator_atTop`: the weighted-tail
   condition at the two ends of a negative gradient trajectory, for weights of slope below a rate
-  `κ > 0` of exponential convergence.
-* `IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot`,
-  `IsCompact.exists_forall_memLp_endTail_hessianOperator_atTop`: the same with one rate `κ` for
-  all trajectories emanating from, or ending on, a compact critical set.
+  $`\kappa > 0` of exponential convergence.
+* {forward}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atBot`,
+  {forward}`IsCompact.exists_forall_memLp_endTail_hessianOperator_atTop`: the same with one rate
+  $`\kappa` for all trajectories emanating from, or ending on, a compact critical set.
 
 ## References
 
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (exponential convergence to Morse–Bott asymptotics, and the weighted spaces with free
   asymptotic variables).
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the exponential convergence of
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the exponential convergence of
   trajectories that places them in the weighted spaces).
 -/
 
@@ -89,9 +98,10 @@ namespace IsIntegralCurve
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → ℝ} {γ : ℝ → E} {p : E}
 
-/-- The common step of the two ends: a two-sided exponential bound for `Hess f(γ) - Hess f(p)` on
-the support of the cutoff, at a rate `κ` larger than the slope `δ` of the weight there, gives the
-weighted-tail condition for every free variable in the kernel of `Hess f(p)`. -/
+/-- The common step of the two ends: a two-sided exponential bound for
+$`\operatorname{Hess} f(\gamma) - \operatorname{Hess} f(p)` on the support of the cutoff, at a rate
+{lean}`κ` larger than the slope {lean}`δ` of the weight there, gives the weighted-tail condition for
+every free variable in the kernel of $`\operatorname{Hess} f(p)`. -/
 private theorem memLp_endTail_hessianOperator_of_forall_le
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ContDiff ℝ 2 f) {w χ : ℝ → ℝ} {c δ κ C : ℝ}
     (hw : Continuous w) (hχ : ContDiff ℝ 1 χ) (hχ' : HasCompactSupport (deriv χ))
@@ -121,13 +131,15 @@ namespace IsCompact
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → ℝ} {K : Set E} {a : ℝ}
 
-/-- **One weight slope for all trajectories emanating from a compact critical set.** Let `K` be a
-compact set on which the `C²` function `f` takes the value `a`, and at each point `p` of which `f`
-is `C³` and satisfies the Łojasiewicz inequality `lam * |f x - f p| ≤ ‖∇f x‖ ^ 2`. There is a
-rate `κ > 0` such that for every negative gradient trajectory `γ` converging at `-∞` to a point
-`p ∈ K`, every weight `w` growing at most like `δ |s| + c` with `δ < κ` on the support of a cutoff
-`χ` vanishing on a half-line `(b, ∞)`, with `|χ| ≤ 1` and compactly supported derivative, and
-every free variable `v ∈ ker Hess f(p)`, the end tail of `v` lies in every `Lᵖ` with `p ≠ 0`. -/
+/-- *One weight slope for all trajectories emanating from a compact critical set.* Let {lean}`K` be
+a compact set on which the $`C^2` function {lean}`f` takes the value {lean}`a`, and at each point
+$`p` of which {lean}`f` is $`C^3` and satisfies the Łojasiewicz inequality
+$`\mathrm{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2`. There is a rate $`\kappa > 0` such that
+for every negative gradient trajectory $`\gamma` converging at $`-\infty` to a point $`p \in K`,
+every weight $`w` growing at most like $`\delta |s| + c` with $`\delta < \kappa` on the support of a
+cutoff $`\chi` vanishing on a half-line $`(b, \infty)`, with $`|\chi| \le 1` and compactly supported
+derivative, and every free variable $`v \in \ker \operatorname{Hess} f(p)`, the end tail of $`v`
+lies in every $`L^p` with $`p \ne 0`. -/
 theorem exists_forall_memLp_endTail_hessianOperator_atBot (hK : IsCompact K)
     (hf : ContDiff ℝ 2 f) (hf₃ : ∀ p ∈ K, ContDiffAt ℝ 3 f p) (hfK : ∀ p ∈ K, f p = a)
     (hloj : ∀ p ∈ K, ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2) :
@@ -151,13 +163,15 @@ theorem exists_forall_memLp_endTail_hessianOperator_atBot (hK : IsCompact K)
   exact IsIntegralCurve.memLp_endTail_hessianOperator_of_forall_le hγ hf hw hχ hχ' hχ₁ hwδ hδ
     (fun s hs ↦ hC' s (hsupp hs)) hv r hr
 
-/-- **One weight slope for all trajectories ending on a compact critical set.** Let `K` be a
-compact set on which the `C²` function `f` takes the value `a`, and at each point `q` of which `f`
-is `C³` and satisfies the Łojasiewicz inequality `lam * |f x - f q| ≤ ‖∇f x‖ ^ 2`. There is a
-rate `κ > 0` such that for every negative gradient trajectory `γ` converging at `+∞` to a point
-`q ∈ K`, every weight `w` growing at most like `δ |s| + c` with `δ < κ` on the support of a cutoff
-`χ` vanishing on a half-line `(-∞, b)`, with `|χ| ≤ 1` and compactly supported derivative, and
-every free variable `v ∈ ker Hess f(q)`, the end tail of `v` lies in every `Lᵖ` with `p ≠ 0`. -/
+/-- *One weight slope for all trajectories ending on a compact critical set.* Let {lean}`K` be a
+compact set on which the $`C^2` function {lean}`f` takes the value {lean}`a`, and at each point $`q`
+of which {lean}`f` is $`C^3` and satisfies the Łojasiewicz inequality
+$`\mathrm{lam} \cdot |f(x) - f(q)| \le \|\nabla f(x)\|^2`. There is a rate $`\kappa > 0` such that
+for every negative gradient trajectory $`\gamma` converging at $`+\infty` to a point $`q \in K`,
+every weight $`w` growing at most like $`\delta |s| + c` with $`\delta < \kappa` on the support of a
+cutoff $`\chi` vanishing on a half-line $`(-\infty, b)`, with $`|\chi| \le 1` and compactly
+supported derivative, and every free variable $`v \in \ker \operatorname{Hess} f(q)`, the end tail
+of $`v` lies in every $`L^p` with $`p \ne 0`. -/
 theorem exists_forall_memLp_endTail_hessianOperator_atTop (hK : IsCompact K)
     (hf : ContDiff ℝ 2 f) (hf₃ : ∀ p ∈ K, ContDiffAt ℝ 3 f p) (hfK : ∀ p ∈ K, f p = a)
     (hloj : ∀ p ∈ K, ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2) :
@@ -188,13 +202,14 @@ namespace IsIntegralCurve
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → ℝ} {γ : ℝ → E} {p : E}
 
-/-- **The weighted-tail condition at the negative end of a negative gradient trajectory.** Let
-`γ` be a negative gradient trajectory of a `C²` function `f`, converging at `-∞` to a point `p`
-at which `f` is `C³` and satisfies the Łojasiewicz inequality
-`lam * |f x - f p| ≤ ‖∇f x‖ ^ 2`. There is a rate `κ > 0` such that for every weight `w` growing
-at most like `δ |s| + c` with `δ < κ` on the support of a cutoff `χ` vanishing on a half-line
-`(b, ∞)`, with `|χ| ≤ 1` and compactly supported derivative, the end tail of every free variable
-`v ∈ ker Hess f(p)` lies in every `Lᵖ` with `p ≠ 0`. -/
+/-- *The weighted-tail condition at the negative end of a negative gradient trajectory.* Let
+{lean}`γ` be a negative gradient trajectory of a $`C^2` function {lean}`f`, converging at $`-\infty`
+to a point {lean}`p` at which {lean}`f` is $`C^3` and satisfies the Łojasiewicz inequality
+$`\mathrm{lam} \cdot |f(x) - f(p)| \le \|\nabla f(x)\|^2`. There is a rate $`\kappa > 0` such that
+for every weight $`w` growing at most like $`\delta |s| + c` with $`\delta < \kappa` on the support
+of a cutoff $`\chi` vanishing on a half-line $`(b, \infty)`, with $`|\chi| \le 1` and compactly
+supported derivative, the end tail of every free variable $`v \in \ker \operatorname{Hess} f(p)`
+lies in every $`L^p` with $`p \ne 0`. -/
 theorem exists_forall_memLp_endTail_hessianOperator_atBot
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ContDiff ℝ 2 f) (hp : ContDiffAt ℝ 3 f p)
     (hloj : ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2)
@@ -207,13 +222,14 @@ theorem exists_forall_memLp_endTail_hessianOperator_atBot
   (isCompact_singleton.exists_forall_memLp_endTail_hessianOperator_atBot hf (by simpa using hp)
     (fun _ ↦ congrArg f) (by simpa using hloj)).imp fun _ ⟨hκ, h⟩ ↦ ⟨hκ, h hγ rfl hbot⟩
 
-/-- **The weighted-tail condition at the positive end of a negative gradient trajectory.** Let
-`γ` be a negative gradient trajectory of a `C²` function `f`, converging at `+∞` to a point `q`
-at which `f` is `C³` and satisfies the Łojasiewicz inequality
-`lam * |f x - f q| ≤ ‖∇f x‖ ^ 2`. There is a rate `κ > 0` such that for every weight `w` growing
-at most like `δ |s| + c` with `δ < κ` on the support of a cutoff `χ` vanishing on a half-line
-`(-∞, b)`, with `|χ| ≤ 1` and compactly supported derivative, the end tail of every free variable
-`v ∈ ker Hess f(q)` lies in every `Lᵖ` with `p ≠ 0`. -/
+/-- *The weighted-tail condition at the positive end of a negative gradient trajectory.* Let
+{lean}`γ` be a negative gradient trajectory of a $`C^2` function {lean}`f`, converging at $`+\infty`
+to a point {lean}`q` at which {lean}`f` is $`C^3` and satisfies the Łojasiewicz inequality
+$`\mathrm{lam} \cdot |f(x) - f(q)| \le \|\nabla f(x)\|^2`. There is a rate $`\kappa > 0` such that
+for every weight $`w` growing at most like $`\delta |s| + c` with $`\delta < \kappa` on the support
+of a cutoff $`\chi` vanishing on a half-line $`(-\infty, b)`, with $`|\chi| \le 1` and compactly
+supported derivative, the end tail of every free variable $`v \in \ker \operatorname{Hess} f(q)`
+lies in every $`L^p` with $`p \ne 0`. -/
 theorem exists_forall_memLp_endTail_hessianOperator_atTop
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ContDiff ℝ 2 f) {q : E}
     (hq : ContDiffAt ℝ 3 f q)

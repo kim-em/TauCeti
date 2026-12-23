@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Analysis.Calculus.Morse.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse boundary
@@ -21,23 +24,23 @@ Morse--Smale hypotheses, this slice is finite, so its cardinality modulo two is 
 
 The boundary of one critical point is a finitely supported sum: every endpoint with nonzero
 coefficient is a critical point in the compact sublevel of the source. Extending this assignment
-linearly gives an endomorphism of the free `ZMod 2`-module on the critical points. Proving that
-this endomorphism squares to zero requires the compactification and gluing of index-two trajectory
-spaces and is not asserted here.
+linearly gives an endomorphism of the free {lean}`ZMod 2`-module on the critical points. Proving
+that this endomorphism squares to zero requires the compactification and gluing of index-two
+trajectory spaces and is not asserted here.
 
 ## Main declarations
 
-* `TauCeti.MorseCriticalPoint`: the type of nondegenerate critical points of a real-valued
+* {forward}`TauCeti.MorseCriticalPoint`: the type of nondegenerate critical points of a real-valued
   function.
-* `TauCeti.morseTrajectorySlice`: the middle-level representatives of trajectories from `p` to
-  `q`.
-* `TauCeti.morseTrajectoryCount`: the cardinality modulo two of a finite trajectory slice.
-* `TauCeti.morseBoundaryOnGenerator`: the finitely supported boundary of a critical point.
-* `TauCeti.morseBoundary`: the linear extension to mod-two Morse chains.
+* {forward}`TauCeti.morseTrajectorySlice`: the middle-level representatives of trajectories from
+  $`p` to $`q`.
+* {forward}`TauCeti.morseTrajectoryCount`: the cardinality modulo two of a finite trajectory slice.
+* {forward}`TauCeti.morseBoundaryOnGenerator`: the finitely supported boundary of a critical point.
+* {forward}`TauCeti.morseBoundary`: the linear extension to mod-two Morse chains.
 
 ## Reference
 
-M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
 Chapter 4 (the Morse complex).
 -/
 
@@ -73,7 +76,7 @@ end MorseCriticalPoint
 
 omit [FiniteDimensional ℝ E] in
 /-- Under compact sublevels, only finitely many critical points have critical value at most
-`c`. -/
+{lean}`c`. -/
 theorem finite_setOf_value_le_of_isCompact_sublevel (hfs : ContDiff ℝ 2 f)
     (hM : HasNondegenerateCriticalPointsOn f univ)
     (hcompact : ∀ c : ℝ, IsCompact {z | f z ≤ c}) (c : ℝ) :
@@ -87,8 +90,8 @@ theorem finite_setOf_value_le_of_isCompact_sublevel (hfs : ContDiff ℝ 2 f)
 /-- Mod-two Morse chains are finitely supported functions on the critical points. -/
 abbrev MorseChain (f : E → ℝ) := MorseCriticalPoint f →₀ ZMod 2
 
-/-- The middle-level slice representing unparametrized negative-gradient trajectories from `p`
-to `q`. Every nonconstant trajectory crosses this level exactly once. -/
+/-- The middle-level slice representing unparametrized negative-gradient trajectories from {lean}`p`
+to {lean}`q`. Every nonconstant trajectory crosses this level exactly once. -/
 noncomputable def morseTrajectorySlice (hf : LipschitzWith K (∇ f)) (p q : E) : Set E :=
   Flow.unstableSet (negativeGradientFlow f hf) p ∩
     Flow.stableSet (negativeGradientFlow f hf) q ∩
@@ -124,7 +127,7 @@ theorem morseTrajectorySlice_eq_empty_of_le (hfd : Differentiable ℝ f)
 
 /-- The canonical middle-level trajectory slice is finite for points of consecutive index under
 compact-sublevel and Morse--Smale hypotheses. It is empty unless the critical value drops
-(`morseTrajectorySlice_eq_empty_of_le`). -/
+({name}`morseTrajectorySlice_eq_empty_of_le`). -/
 theorem finite_morseTrajectorySlice_of_isCompact_sublevel
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hM : HasNondegenerateCriticalPointsOn f univ)
@@ -157,10 +160,10 @@ variable (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
   (hcompact : ∀ c : ℝ, IsCompact {z | f z ≤ c})
   (htr : IsMorseSmale f hf)
 
-/-- The coefficient of `q` in the mod-two boundary of `p`. It is zero unless the Morse index
-drops by one; otherwise it counts the canonical middle-level trajectory slice modulo two. That
+/-- The coefficient of {lean}`q` in the mod-two boundary of {lean}`p`. It is zero unless the Morse
+index drops by one; otherwise it counts the canonical middle-level trajectory slice modulo two. That
 slice is empty unless the critical value strictly decreases, so the coefficient vanishes in that
-case too (`morseBoundaryCoeff_eq_zero_of_value_le`). -/
+case too ({forward}`morseBoundaryCoeff_eq_zero_of_value_le`). -/
 noncomputable def morseBoundaryCoeff (p q : MorseCriticalPoint f) : ZMod 2 :=
   if hind : morseIndex f p = morseIndex f q + 1 then
     morseTrajectoryCount hf p q
@@ -210,7 +213,7 @@ theorem value_lt_of_morseBoundaryCoeff_ne_zero {p q : MorseCriticalPoint f}
   lt_of_not_ge fun hqp ↦
     hcoeff (morseBoundaryCoeff_eq_zero_of_value_le hfs hf hM hcompact htr p q hqp)
 
-/-- Only finitely many critical points have a nonzero coefficient in the boundary of `p`. -/
+/-- Only finitely many critical points have a nonzero coefficient in the boundary of {lean}`p`. -/
 private theorem finite_support_morseBoundaryCoeff (p : MorseCriticalPoint f) :
     (Function.support (morseBoundaryCoeff hfs hf hM hcompact htr p)).Finite :=
   (finite_setOf_value_le_of_isCompact_sublevel hfs hM hcompact (f p)).subset fun _ hq ↦
@@ -257,8 +260,8 @@ theorem morseBoundary_single (p : MorseCriticalPoint f) (a : ZMod 2) :
       a • morseBoundaryOnGenerator hfs hf hM hcompact htr p := by
   simp [morseBoundary]
 
-/-- The `q` coefficient of a Morse boundary is the finite sum of the input coefficients times
-the trajectory counts from their generators to `q`. -/
+/-- The {lean}`q` coefficient of a Morse boundary is the finite sum of the input coefficients times
+the trajectory counts from their generators to {lean}`q`. -/
 theorem morseBoundary_apply (c : MorseChain f) (q : MorseCriticalPoint f) :
     morseBoundary hfs hf hM hcompact htr c q =
       c.sum fun p a ↦ a * morseBoundaryCoeff hfs hf hM hcompact htr p q := by

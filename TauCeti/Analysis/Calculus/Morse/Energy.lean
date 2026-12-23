@@ -13,53 +13,61 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Asymptotics
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Calculus.Morse.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite energy of negative gradient trajectories
 
-For a negative gradient trajectory whose function values converge at both ends, the squared
-norm of the gradient is integrable on the whole real line, and its integral is the difference
-of the limiting values. Integrability is a conclusion, not an assumption. No continuity of the
-gradient or nondegeneracy of the limiting points is required: the nonnegative derivative of
-`-f ∘ γ` is automatically integrable on compact intervals, and convergence of its primitive
-controls the improper integrals. Equivalently, the gradient along such a trajectory, which is
-minus its velocity, lies in `L²(ℝ, E)` (`IsIntegralCurve.memLp_two_gradient`).
+For a negative gradient trajectory whose function values converge at both ends, the squared norm of
+the gradient is integrable on the whole real line, and its integral is the difference of the
+limiting values. Integrability is a conclusion, not an assumption. No continuity of the gradient or
+nondegeneracy of the limiting points is required: the nonnegative derivative of $`-f \circ \gamma`
+is automatically integrable on compact intervals, and convergence of its primitive controls the
+improper integrals. Equivalently, the gradient along such a trajectory, which is minus its velocity,
+lies in $`L^2(\mathbb{R}, E)` ({forward}`IsIntegralCurve.memLp_two_gradient`).
 
 When the limiting points are nondegenerate critical points, the energy also controls the
-distance between two trajectories with the same ends. Near a nondegenerate critical point `q` the
-distance to `q` is bounded by a multiple of the norm of the gradient
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`), so two negative
-gradient trajectories from `p` to `q` differ by a square integrable path
-(`IsIntegralCurve.memLp_two_sub`). No Lipschitz bound on the gradient is used.
+distance between two trajectories with the same ends. Near a nondegenerate critical point $`q` the
+distance to $`q` is bounded by a multiple of the norm of the gradient
+({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_norm_sub_le_norm_gradient`), so two negative
+gradient trajectories from $`p` to $`q` differ by a square integrable path
+({forward}`IsIntegralCurve.memLp_two_sub`). No Lipschitz bound on the gradient is used.
 
 The half-line formulas identify the energy remaining before or after any time. Mathlib's
-`MeasureTheory.tendsto_integral_Iic_zero` and `MeasureTheory.tendsto_integral_Ioi_zero` give the
-vanishing of these tails. Together with
-`IsIntegralCurveOn.exists_tendsto_comp_atTop` from `Morse.Convergence`, the forward
-integrability theorem gives finite energy for a negative gradient trajectory confined to a
-compact set. The forward and backward critical-point convergence theorems in that module
-similarly supply the limits for the whole-line identity. For a connecting orbit from `p` to `q`,
-the total energy is `f p - f q`; in particular it depends only on the endpoints. These energy
-formulas apply to the trajectories themselves, without manifold structures on their stable
-and unstable sets.
+{name}`MeasureTheory.tendsto_integral_Iic_zero` and {name}`MeasureTheory.tendsto_integral_Ioi_zero`
+give the vanishing of these tails. Together with
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Convergence")}`IsIntegralCurveOn.exists_tendsto_comp_atTop`
+from {module -checked}`TauCeti.Analysis.Calculus.Morse.Convergence`, the forward integrability
+theorem gives finite energy for a negative gradient trajectory confined to a compact set. The
+forward and backward critical-point convergence theorems in that module similarly supply the limits
+for the whole-line identity. For a connecting orbit from $`p` to $`q`, the total energy is
+$`f(p) - f(q)`; in particular it depends only on the endpoints. These energy formulas apply to the
+trajectories themselves, without manifold structures on their stable and unstable sets.
 
-The trajectory lemmas live in Mathlib's `IsIntegralCurveOn` and `IsIntegralCurve` namespaces,
-following the organization of `Morse.GradientFlow`, so they apply by dot notation on the curve
-hypothesis. The connecting-orbit lemmas are in `TauCeti.Flow.IsNegativeGradient`. With
-`open TauCeti`, use
-`hφ.integrable_norm_gradient_sq_of_mem_unstableSet_inter_stableSet hf hfp hfq hx` for finite
-energy, and `hφ.integral_norm_gradient_sq_eq_sub_of_mem_unstableSet_inter_stableSet hf hfp hfq hx`
-for the endpoint energy identity.
-The restricted-curve lemmas take the interval endpoints before the curve hypothesis; for example,
-`hγ.integrableOn_Ioi_norm_gradient_sq a hf hplus` proves finite forward energy after time `a`.
+The trajectory lemmas live in Mathlib's {name}`IsIntegralCurveOn` and {name}`IsIntegralCurve`
+namespaces, following the organization of {module}`TauCeti.Analysis.Calculus.Morse.GradientFlow`, so
+they apply by dot notation on the curve hypothesis. The connecting-orbit lemmas are in
+{name (scope := "TauCeti.Analysis.Calculus.Morse.GradientFlow")}`TauCeti.Flow.IsNegativeGradient`.
+With {lit}`open TauCeti`, apply
+{forward}`TauCeti.Flow.IsNegativeGradient.integrable_norm_gradient_sq_of_mem_unstableSet_inter_stableSet`
+for finite energy and
+{forward}`TauCeti.Flow.IsNegativeGradient.integral_norm_gradient_sq_eq_sub_of_mem_unstableSet_inter_stableSet`
+for the endpoint energy identity by dot notation on the negative-gradient hypothesis, followed by
+the differentiability, the two endpoint continuity and the membership hypotheses. The
+restricted-curve lemmas take the interval endpoints before the curve hypothesis; for example,
+{forward}`IsIntegralCurveOn.integrableOn_Ioi_norm_gradient_sq` takes the endpoint $`a`, then the
+curve hypothesis, the differentiability hypothesis and the limit of $`f` along the curve, and
+proves finite forward energy after time $`a`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (gradient trajectories) and Section 6.5.a (their energy).
 
 The improper-integral arguments use Mathlib's nonnegative-derivative FTC and
-`MeasureTheory.integrableOn_Iic_of_intervalIntegral_norm_tendsto`.
+{name}`MeasureTheory.integrableOn_Iic_of_intervalIntegral_norm_tendsto`.
 -/
 
 public section
@@ -92,7 +100,8 @@ theorem integrableOn_Ioi_norm_gradient_sq
   · exact fun t _ ↦ sq_nonneg _
   · exact hplus.neg
 
-/-- The energy after time `a` is the drop from the value at `a` to the forward limiting value. -/
+/-- The energy after time {lean}`a` is the drop from the value at {lean}`a` to the forward limiting
+value. -/
 theorem integral_Ioi_norm_gradient_sq_eq_sub
     (a : ℝ) (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici a))
     (hf : ∀ t ∈ Ici a, DifferentiableAt ℝ f (γ t))
@@ -131,7 +140,8 @@ theorem integrableOn_Iic_norm_gradient_sq
       (by rw [uIcc_of_le ht]; exact Icc_subset_Iic_self)
       (fun s hs ↦ hf s (by rw [uIcc_of_le ht] at hs; exact hs.2))).symm
 
-/-- The energy before time `a` is the drop from the backward limiting value to the value at `a`. -/
+/-- The energy before time {lean}`a` is the drop from the backward limiting value to the value at
+{lean}`a`. -/
 theorem integral_Iic_norm_gradient_sq_eq_sub
     (a : ℝ) (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic a))
     (hf : ∀ t ∈ Iic a, DifferentiableAt ℝ f (γ t))
@@ -165,10 +175,10 @@ theorem integrable_norm_gradient_sq
       hminus,
     (hγ.isIntegralCurveOn (Ici 0)).integrableOn_Ioi_norm_gradient_sq 0 (fun t _ ↦ hf t) hplus⟩
 
-/-- **The gradient along a trajectory of finite energy is square integrable.** For a negative
-gradient trajectory with finite limiting values of `f` at both ends, `t ↦ ∇f(γ t)`, which is minus
-its velocity, lies in `L²(ℝ, E)`; this is the finite energy
-`IsIntegralCurve.integrable_norm_gradient_sq`. -/
+/-- *The gradient along a trajectory of finite energy is square integrable.* For a negative gradient
+trajectory with finite limiting values of {lean}`f` at both ends, $`t \mapsto \nabla f(\gamma t)`,
+which is minus its velocity, lies in $`L^2(\mathbb{R}, E)`; this is the finite energy
+{name}`IsIntegralCurve.integrable_norm_gradient_sq`. -/
 theorem memLp_two_gradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
     (hminus : Tendsto (f ∘ γ) atBot (𝓝 cMinus))
@@ -181,9 +191,9 @@ theorem memLp_two_gradient
     simp [(hγ t).deriv]
   exact (memLp_two_iff_integrable_sq_norm hmeas).2 (hγ.integrable_norm_gradient_sq hf hminus hplus)
 
-/-- A negative gradient trajectory from `p` at `-∞` to `q` at `+∞`, for a function continuous at
-`p` and `q`, has square integrable gradient: this is `IsIntegralCurve.memLp_two_gradient` with
-the limiting values `f p` and `f q`. -/
+/-- A negative gradient trajectory from {lean}`p` at $`-\infty` to {lean}`q` at $`+\infty`, for a
+function continuous at {lean}`p` and {lean}`q`, has square integrable gradient: this is
+{name}`IsIntegralCurve.memLp_two_gradient` with the limiting values {lean}`f p` and {lean}`f q`. -/
 theorem memLp_two_gradient_of_tendsto {p q : E}
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
@@ -191,7 +201,7 @@ theorem memLp_two_gradient_of_tendsto {p q : E}
     MemLp (fun t ↦ ∇ f (γ t)) 2 :=
   hγ.memLp_two_gradient hf (hfp.tendsto.comp hγp) (hfq.tendsto.comp hγq)
 
-/-- **Total energy identity.** The energy of a negative gradient trajectory with finite limiting
+/-- *Total energy identity.* The energy of a negative gradient trajectory with finite limiting
 values at both ends equals their difference. Integrability is proved from these limits. -/
 theorem integral_norm_gradient_sq_eq_sub_of_tendsto
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
@@ -223,10 +233,11 @@ private theorem exists_pos_eventually_mul_norm_sub_le {l : Filter ℝ}
     simpa [norm_sub_rev p] using norm_sub_le_norm_sub_add_norm_sub (δ t) p (γ t)
   nlinarith
 
-/-- **Two trajectories between nondegenerate critical points differ by a square integrable
-path.** Let `δ` and `γ` be negative gradient trajectories of a function differentiable along
-both, from a nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at
-`+∞`. Then `δ - γ` lies in `L²(ℝ, E)`. The gradient need not be Lipschitz. -/
+/-- *Two trajectories between nondegenerate critical points differ by a square integrable path.* Let
+{lean}`δ` and {lean}`γ` be negative gradient trajectories of a function differentiable along both,
+from a nondegenerate critical point {lean}`p` at $`-\infty` to a nondegenerate critical point
+{lean}`q` at $`+\infty`. Then $`\delta - \gamma` lies in $`L^2(\mathbb{R}, E)`. The gradient need
+not be Lipschitz. -/
 theorem memLp_two_sub (hδ : IsIntegralCurve δ fun _ x ↦ -∇ f x)
     (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x) (hδf : ∀ t, DifferentiableAt ℝ f (δ t))
     (hγf : ∀ t, DifferentiableAt ℝ f (γ t))
@@ -274,7 +285,7 @@ open _root_.Flow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {φ : _root_.Flow ℝ E} {f : E → ℝ} {p q x : E}
 
-/-- Every orbit connecting `p` to `q` has integrable squared gradient. -/
+/-- Every orbit connecting {lean}`p` to {lean}`q` has integrable squared gradient. -/
 theorem IsNegativeGradient.integrable_norm_gradient_sq_of_mem_unstableSet_inter_stableSet
     (hφ : IsNegativeGradient φ f) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
@@ -284,7 +295,7 @@ theorem IsNegativeGradient.integrable_norm_gradient_sq_of_mem_unstableSet_inter_
     (hfp.tendsto.comp (mem_unstableSet.mp hx.1))
     (hfq.tendsto.comp (mem_stableSet.mp hx.2))
 
-/-- Every orbit connecting `p` to `q` has total energy `f p - f q`. -/
+/-- Every orbit connecting {lean}`p` to {lean}`q` has total energy {lean}`f p - f q`. -/
 theorem IsNegativeGradient.integral_norm_gradient_sq_eq_sub_of_mem_unstableSet_inter_stableSet
     (hφ : IsNegativeGradient φ f) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)

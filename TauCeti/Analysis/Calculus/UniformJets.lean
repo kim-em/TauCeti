@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Calculus.ContDiff.Bounds
 
+set_option doc.verso true
+
 /-!
 # Uniform bounds for derivatives of families
 
@@ -32,7 +34,7 @@ namespace TauCeti
 variable {ι E F G : Type*}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
 
-/-- Each derivative through order `n` has a bound shared by the family on `s`. -/
+/-- Each derivative through order {lean}`n` has a bound shared by the family on {lean}`s`. -/
 def HasUniformJetBoundsOn (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] (n : ℕ) (s : Set E) (f : ι → E → F) : Prop :=
   ∀ m : ℕ, m ≤ n → ∃ C : ℝ, ∀ i x, x ∈ s →
@@ -104,7 +106,8 @@ theorem HasUniformJetBoundsOn.succ_of_fderiv {n : ℕ} {s : Set E} {f : ι → E
     rw [← norm_iteratedFDeriv_fderiv]
     exact hC i x hx
 
-/-- Bounds through order `n + 1` give bounds through order `n` for the Fréchet derivative family. -/
+/-- Bounds through order $`n + 1` give bounds through order {lean}`n` for the Fréchet derivative
+family. -/
 theorem HasUniformJetBoundsOn.fderiv {n : ℕ} {s : Set E} {f : ι → E → F}
     (h : HasUniformJetBoundsOn 𝕜 (n + 1) s f) :
     HasUniformJetBoundsOn 𝕜 n s (fun i ↦ fderiv 𝕜 (f i)) := by

@@ -10,50 +10,60 @@ public import TauCeti.Analysis.Calculus.Morse.Cerf.Splitting
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.LinearAlgebra.Unimodular
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cerf's normal form chart at a birth–death point
 
-Let `f t : E → ℝ` be a one-parameter family of functions on a finite-dimensional real normed
-space, and let `x` be a birth–death point of `f t` (`TauCeti.IsBirthDeathPoint`) through which the
-family passes transversally (`TauCeti.IsTransverseBirthDeath`). For a family as smooth as the chart
-requires, this says, in the equivalent form the chart uses, that `x` is a critical point of `f t`
-whose Hessian has kernel `ℝ v`, with
+Let $`f t : E \to \mathbb{R}` be a one-parameter family of functions on a finite-dimensional real
+normed space, and let $`x` be a birth–death point of $`f(t)`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.BirthDeath.Point")}`TauCeti.IsBirthDeathPoint`)
+through which the family passes transversally
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.BirthDeath.Point")}`TauCeti.IsTransverseBirthDeath`).
+For a family as smooth as the chart requires, this says, in the equivalent form the chart uses, that
+$`x` is a critical point of $`f(t)` whose Hessian has kernel $`\mathbb{R} v`, with
 
-`D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v ≠ 0`.
+$`D^3(f(t))_x(v, v, v) \cdot \partial_t (d(f(t))_x)(v) \ne 0`.
 
-Cerf's normal form says that near `(t, x)`, after a change of coordinates of `ℝ × E` preserving
-the parameter and a change of the parameter `s ↦ σ(s)`, the family is the birth–death model in
-one variable plus a nondegenerate quadratic form in the others:
+Cerf's normal form says that near $`(t, x)`, after a change of coordinates of $`\mathbb{R} \times E`
+preserving the parameter and a change of the parameter $`s \mapsto \sigma(s)`, the family is the
+birth–death model in one variable plus a nondegenerate quadratic form in the others:
 
-`f s e = y³ / 3 - σ(s) y + c(s) - Σ_{i < λ} zᵢ² + Σ_{i ≥ λ} zᵢ²`,  `(s, y, z) = Ψ (s, e)`,
+$`f(s, e) = y^3 / 3 - \sigma(s) y + c(s) - \sum_{i < \lambda} z_i^2 + \sum_{i \ge \lambda} z_i^2`,
+$`(s, y, z) = \Psi (s, e)`,
 
-where `λ` is the Morse index of `f t` at `x` (`TauCeti.exists_birthDeathPotential_chart`). The
-sign of `σ'(t)` is opposite to that of the product above. Since the model has the two critical
-points `(-√σ, 0)` and `(√σ, 0)`, of indices `λ + 1` and `λ`, for `σ > 0` and none for `σ < 0`, a
-pair of critical points is born as `s` increases through `t` when the product is negative and dies
-when it is positive, as `TauCeti.Analysis.Calculus.Morse.Cerf.Fold` shows by counting critical
-points. The transverse coordinates are not halved: `zᵢ = xᵢ / √2` for the coordinates `xᵢ` of the
-form `x₁³ / 3 - σ x₁ ∓ Σ xⱼ² / 2`.
+where $`\lambda` is the Morse index of $`f(t)` at $`x`
+({forward}`TauCeti.exists_birthDeathPotential_chart`). The sign of $`\sigma'(t)` is opposite to that
+of the product above. Since the model has the two critical points $`(-\sqrt{\sigma}, 0)` and
+$`(\sqrt{\sigma}, 0)`, of indices $`\lambda + 1` and $`\lambda`, for $`\sigma > 0` and none for
+$`\sigma < 0`, a pair of critical points is born as $`s` increases through $`t` when the product is
+negative and dies when it is positive, as
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Cerf.Fold` shows by counting critical points. The
+transverse coordinates are not halved: $`z_i = x_i / \sqrt{2}` for the coordinates $`x_i` of the
+form $`x_1^3 / 3 - \sigma x_1 \mp \Sigma x_j^2 / 2`.
 
 The chart is assembled from two results. The splitting lemma
-`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton` writes the points near `x` as
-`x + a v + w`, with `w` in the kernel of a functional `ℓ` with `ℓ v = 1`, and gives a chart in
-which `f s (x + a v + w) = g s a ± Σ zᵢ²` for the reduced family `g` of one variable, which keeps
-the data of the birth–death point. Cerf's normal form of `g`
-(`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add_of_mul_ne_zero`) gives
-`g s (φ s y) = y³ / 3 - σ(s) y + c(s)`, and the chart replaces `a` by the inverse `y` of the change
-of variable `(s, y) ↦ (s, φ s y)`, a local diffeomorphism by the inverse function theorem
-(`ContDiffOn.exists_openPartialHomeomorph_prodMk`).
+{name}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton` writes the points near
+$`x` as $`x + a v + w`, with $`w` in the kernel of a functional $`\mathcal{l}` with
+$`\mathcal{l} v = 1`, and gives a chart in which $`f(s, x + a v + w) = g(s, a) \pm \sum z_i^2` for
+the reduced family $`g` of one variable, which keeps the data of the birth–death point. Cerf's
+normal form of $`g`
+({name}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add_of_mul_ne_zero`) gives
+$`g(s, \varphi(s, y)) = y^3 / 3 - \sigma(s) y + c(s)`, and the chart replaces $`a` by the inverse
+$`y` of the change of variable $`(s, y) \mapsto (s, \varphi s y)`, a local diffeomorphism by the
+inverse function theorem ({name}`ContDiffOn.exists_openPartialHomeomorph_prodMk`).
 
 ## Main results
 
-* `TauCeti.exists_birthDeathPotential_chart`: Cerf's normal form chart at a birth–death point.
+* {forward}`TauCeti.exists_birthDeathPotential_chart`: Cerf's normal form chart at a birth–death
+  point.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 -/
 
 public section
@@ -65,9 +75,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Affine coordinates `(s, e) ↦ ((s, ℓ (e - x)), (e - x) - ℓ (e - x) • v)` on `ℝ × E`, adapted
-to the splitting `E = ℝ v ⊕ ker ℓ` of `LinearMap.kerProdEquivOfApplyEqOne` at `x`, with inverse
-`((s, a), w) ↦ (s, x + a • v + w)`. -/
+/-- Affine coordinates
+$`(s, e) \mapsto ((s, \mathcal{l} (e - x)), (e - x) - \mathcal{l} (e - x) \cdot v)` on
+$`\mathbb{R} \times E`, adapted to the splitting $`E = \mathbb{R} v \oplus \ker \mathcal{l}` of
+{name}`LinearMap.kerProdEquivOfApplyEqOne` at {lean}`x`, with inverse
+$`((s, a), w) \mapsto (s, x + a \cdot v + w)`. -/
 private theorem exists_homeomorph_kerCoord [FiniteDimensional ℝ E] (x v : E) {ℓ : StrongDual ℝ E}
     (hℓ : ℓ v = 1) :
     ∃ A : (ℝ × E) ≃ₜ (ℝ × ℝ) × ℓ.ker, (∀ p, (A p).1 = (p.1, ℓ (p.2 - x))) ∧
@@ -89,9 +101,10 @@ private theorem exists_homeomorph_kerCoord [FiniteDimensional ℝ E] (x v : E) {
   · exact contDiff_fst.fst.prodMk (contDiff_const.add
       (e.contDiff.comp (contDiff_snd.prodMk contDiff_fst.snd)))
 
-/-- **The splitting chart on `ℝ × E`.** A chart `ψ` of `(ℝ × ℝ) × ker ℓ` preserving `(s, a)`, in
-which `f s (x + a v + w) = g s a + Q (ψ ((s, a), w)).2`, read through the affine coordinates of
-`ℝ × E` adapted to `ℝ v ⊕ ker ℓ`. -/
+/-- *The splitting chart on $`\mathbb{R} \times E`.* A chart {lean}`ψ` of
+$`(\mathbb{R} \times \mathbb{R}) \times \ker \mathcal{l}` preserving $`(s, a)`, in which
+{lean}`∀ (s a : ℝ) (w : ℓ.ker), f s (x + a • v + w) = g s a + Q (ψ ((s, a), w)).2`, read through the
+affine coordinates of $`\mathbb{R} \times E` adapted to $`\mathbb{R} v \oplus \ker \mathcal{l}`. -/
 private theorem exists_splitting_chart_prod [FiniteDimensional ℝ E] {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {f : ℝ → E → ℝ} {g : ℝ → ℝ → ℝ} {Q : G → ℝ} {t : ℝ}
     {x v : E} {ℓ : StrongDual ℝ E} (hℓ : ℓ v = 1) {n : WithTop ℕ∞}
@@ -117,10 +130,11 @@ private theorem exists_splitting_chart_prod [FiniteDimensional ℝ E] {G : Type*
   rw [← e1, hψf (A p) hp]
   simp [hA1]
 
-/-- **Assembling the chart.** Compose a chart `ψ` of `ℝ × E` around `(t, x)` whose first
-component is `(s, a(s, e))`, in which `f s e = g s a(s, e) + Q (ψ (s, e)).2`, with the inverse of
-the change of variable `(s, y) ↦ (s, φ s y)` of the one-variable normal form of `g`, and with a
-linear isometry `L` of the transverse coordinates. -/
+/-- *Assembling the chart.* Compose a chart {lean}`ψ` of $`\mathbb{R} \times E` around $`(t, x)`
+whose first component is $`(s, a(s, e))`, in which
+{lean}`∀ (s : ℝ) (e : E), f s e = g s (a (s, e)) + Q (ψ (s, e)).2`, with the inverse of the change
+of variable $`(s, y) \mapsto (s, \varphi s y)` of the one-variable normal form of {lean}`g`, and
+with a linear isometry {lean}`L` of the transverse coordinates. -/
 private theorem exists_chart_of_splitting_chart {G G' : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup G'] [NormedSpace ℝ G'] {f : ℝ → E → ℝ}
     {g φ : ℝ → ℝ → ℝ} {σ c : ℝ → ℝ} {Q : G → ℝ} {a : ℝ × E → ℝ} {t : ℝ} {x : E}
@@ -181,24 +195,25 @@ private theorem exists_chart_of_splitting_chart {G G' : Type*} [NormedAddCommGro
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Cerf's normal form of a birth–death point.** Let `f t : E → ℝ` be a one-parameter family of
-functions on a finite-dimensional real normed space, jointly of class `C^{2k + 15}` near `(t, x)`,
-and let `x` be a birth–death point of `f t` through which the family passes transversally, in the
-form: a critical point of `f t` whose Hessian has kernel `ℝ v`, with
+/-- *Cerf's normal form of a birth–death point.* Let {lean}`f t : E → ℝ` be a one-parameter family
+of functions on a finite-dimensional real normed space, jointly of class $`C^{2k + 15}` near
+$`(t, x)`, and let {lean}`x` be a birth–death point of {lean}`f t` through which the family passes
+transversally, in the form: a critical point of {lean}`f t` whose Hessian has kernel
+$`\mathbb{R} v`, with
 
-`D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v ≠ 0`.
+$`D^3(f(t))_x(v, v, v) \cdot \partial_t (d(f(t))_x)(v) \ne 0`.
 
-Then there are a chart `Ψ` of `ℝ × E` around `(t, x)` preserving the parameter in both
-directions, of class `C^{k + 1}` with `C^{k + 1}` inverse and sending `(t, x)` to `(t, 0, 0)`, and
-functions `σ`, `c` of class `C^{k + 1}` with `σ(t) = 0`, in which, writing `Ψ (s, e) = (s, y, z)`
-with `z` in `ℝ^{dim E - 1}`,
+Then there are a chart $`\Psi` of $`\mathbb{R} \times E` around $`(t, x)` preserving the parameter
+in both directions, of class $`C^{k + 1}` with $`C^{k + 1}` inverse and sending $`(t, x)` to
+$`(t, 0, 0)`, and functions $`\sigma`, $`c` of class $`C^{k + 1}` with $`\sigma(t) = 0`, in which,
+writing $`\Psi (s, e) = (s, y, z)` with $`z` in $`\mathbb{R}^{\dim E - 1}`,
 
-`f s e = y³ / 3 - σ(s) y + c(s) - Σ_{i < λ} zᵢ² + Σ_{i ≥ λ} zᵢ²`,
+$`f(s, e) = y^3 / 3 - \sigma(s) y + c(s) - \sum_{i < \lambda} z_i^2 + \sum_{i \ge \lambda} z_i^2`,
 
-where `λ` is the Morse index of `f t` at `x`. The derivative `σ'(t)` is nonzero, of the sign
-opposite to that of the product above. In the model, `f s` has the two critical points
-`(y, z) = (-√σ(s), 0)` and `(√σ(s), 0)`, of indices `λ + 1` and `λ`, when `σ(s) > 0` and none
-when `σ(s) < 0`. -/
+where $`\lambda` is the Morse index of {lean}`f t` at {lean}`x`. The derivative $`\sigma'(t)` is
+nonzero, of the sign opposite to that of the product above. In the model, $`f(s)` has the two
+critical points $`(y, z) = (-\sqrt{\sigma}(s), 0)` and $`(\sqrt{\sigma}(s), 0)`, of indices
+$`\lambda + 1` and $`\lambda`, when $`\sigma(s) > 0` and none when $`\sigma(s) < 0`. -/
 theorem exists_birthDeathPotential_chart {f : ℝ → E → ℝ} {t : ℝ} {x v : E} {k : ℕ}
     (hf : ContDiffAt ℝ (2 * k + 15 : ℕ) (uncurry f) (t, x)) (hc : fderiv ℝ (f t) x = 0)
     (hker : (fderiv ℝ (fderiv ℝ (f t)) x).ker = ℝ ∙ v)

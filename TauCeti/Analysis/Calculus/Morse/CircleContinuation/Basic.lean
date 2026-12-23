@@ -12,70 +12,78 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 public import TauCeti.Analysis.ODE.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The parameter field of a continuation of `δ cos (2 (θ - r))` on the circle
+# The parameter field of a continuation of $`\delta \cos (2 (\theta - r))` on the circle
 
-On the circle with angle `θ`, the functions `f_r(θ) = δ cos (2 (θ - r))` have, for `δ > 0`,
-maxima at `r + j π` and minima at `r + π / 2 + j π`, and their negative gradient for the metric
-`dθ²` is `2 δ sin (2 (θ - r)) ∂_θ`. A path `t ↦ r(t)` of rotations gives the continuation family
-`f_{r(t)}`, and its positive parameter field on the cylinder `(θ, t)`, `0 < t < 1`, is
+On the circle with angle $`\theta`, the functions $`f_r(\theta) = \delta \cos (2 (\theta - r))`
+have, for $`\delta > 0`, maxima at $`r + j \pi` and minima at $`r + \pi / 2 + j \pi`, and their
+negative gradient for the metric $`d\theta^2` is $`2 \delta \sin (2 (\theta - r)) \partial_\theta`.
+A path $`t \mapsto r(t)` of rotations gives the continuation family $`f_{r(t)}`, and its positive
+parameter field on the cylinder $`(\theta, t)`, $`0 < t < 1`, is
 
-`W = 2 δ sin (2 (θ - r(t))) ∂_θ + t (1 - t²) ∂_t`
+$`W = 2 \delta \sin (2 (\theta - r(t))) \partial_\theta + t (1 - t^2) \partial_t`
 
-(`TauCeti.circleContinuationField`). Its zeros at `t = 0` and `t = 1` are the critical points of
-the end functions, and the counts of its trajectories between them define the continuation map.
-This family is the source of the circle continuation counterexamples of Morse homology: tracking
-critical points along a path need not agree with the continuation map, and a path all of whose
-slices are Morse–Smale need not give a transverse parameter field.
+({forward}`TauCeti.circleContinuationField`). Its zeros at $`t = 0` and $`t = 1` are the critical
+points of the end functions, and the counts of its trajectories between them define the continuation
+map. This family is the source of the circle continuation counterexamples of Morse homology:
+tracking critical points along a path need not agree with the continuation map, and a path all of
+whose slices are Morse–Smale need not give a transverse parameter field.
 
-Since `t` increases along `W`, its trajectories in `0 < t < 1` are graphs of functions `Θ` of `t`
-solving `Θ' = 2 δ sin (2 (Θ - r t)) / (t (1 - t²))` (`TauCeti.circleContinuationSlope`). This
-file works with these graphs, and `TauCeti.hasDerivAt_circleContinuationField` turns such a graph
-back into a trajectory of `W`. It proves the three dynamical facts about this equation used by the
-counterexamples.
+Since $`t` increases along $`W`, its trajectories in $`0 < t < 1` are graphs of functions $`\Theta`
+of $`t` solving $`\Theta' = 2 \delta \sin (2 (\Theta - r t)) / (t (1 - t^2))`
+({forward}`TauCeti.circleContinuationSlope`). This file works with these graphs, and
+{forward}`TauCeti.hasDerivAt_circleContinuationField` turns such a graph back into a trajectory of
+$`W`. It proves the three dynamical facts about this equation used by the counterexamples.
 
-* **Drift bound.** Along any trajectory, between the levels `a` and `b` of `t` the angle moves by
-  at most `2 |δ| ∫_a^b (t (1 - t²))⁻¹ dt`, whatever the path `r`
-  (`TauCeti.abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope`). On the window
-  `1/6 ≤ t ≤ 5/6` containing all variation of the paths, this makes the transition map move every
-  lifted angle by less than `π / 12` once `2 δ T < π / 12`.
-* **Trapping.** For `r = π ρ` with `ρ` nondecreasing, the relative angle `ψ = θ - π ρ(t)` solves
-  `ψ' = 2 δ sin (2 ψ) / (t (1 - t²)) - π ρ'(t)`. When `2 δ > π ρ'(t) t (1 - t²)`, the strip
-  `π / 4 ≤ ψ ≤ π / 2` is invariant (`TauCeti.mem_Icc_of_hasDerivWithinAt_circleContinuationSlope`).
-  Its lower edge is a barrier for every slope `w (θ - r t) / (t (1 - t²))`: the relative angle
-  cannot cross a level `c` downwards while `r'(t) t (1 - t²) < w c`
-  (`TauCeti.le_sub_of_hasDerivWithinAt_div_mul_one_sub_sq`).
-* **A non-transverse connection.** For the half-turn `r = π ρ`, where `ρ` is `C¹`,
-  nondecreasing, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`, some `δ > 0` gives a trajectory of `W`
-  from the minimum `(π / 2, 0)` of the source function to the maximum `(π, 1)` of the target
-  function (`TauCeti.exists_circleContinuationField_connection`). For `δ = 0` the trajectory
-  leaving the source minimum ends at angle `π / 2`, while for large `δ` the trapping keeps its
-  relative angle at least `π / 4`, so it ends above `π`; the angle at `t = 5/6` depends
-  continuously on `δ`
-  (`TauCeti.abs_sub_le_gronwallBound_of_hasDerivWithinAt_circleContinuationSlope`, from Grönwall's
-  estimate for every slope `w (θ - r t) / (t (1 - t²))`,
-  `TauCeti.abs_sub_le_gronwallBound_of_hasDerivWithinAt_div_mul_one_sub_sq`), and the
-  intermediate value theorem gives an exact hit. Both ends are zeros of `W` with a
-  one-dimensional unstable manifold: the linearization of `W` is `diag(-4 δ, 1)` at the source
-  minimum and `diag(4 δ, -2)` at the target maximum
-  (`TauCeti.hasFDerivAt_circleContinuationField_pi_div_two_zero`,
-  `TauCeti.hasFDerivAt_circleContinuationField_pi_one`). A connection between two zeros of the
-  same index has expected dimension `-1`, so `W` is not transverse, although every slice
-  `f_{r(t)}` is a Morse function whose gradient flow on the circle is Morse–Smale.
+* *Drift bound.* Along any trajectory, between the levels $`a` and $`b` of $`t` the angle moves by
+  at most $`2 |\delta| \int_a^b (t (1 - t^2))^{-1} dt`, whatever the path $`r`
+  ({forward}`TauCeti.abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope`). On the
+  window $`1/6 \le t \le 5/6` containing all variation of the paths, this makes the transition map
+  move every lifted angle by less than $`\pi / 12` once $`2 \delta T < \pi / 12`.
+* *Trapping.* For $`r = \pi \rho` with $`\rho` nondecreasing, the relative angle
+  $`\psi = \theta - \pi \rho(t)` solves
+  $`\psi' = 2 \delta \sin (2 \psi) / (t (1 - t^2)) - \pi \rho'(t)`. When
+  $`2 \delta > \pi \rho'(t) t (1 - t^2)`, the strip $`\pi / 4 \le \psi \le \pi / 2` is invariant
+  ({forward}`TauCeti.mem_Icc_of_hasDerivWithinAt_circleContinuationSlope`). Its lower edge is a
+  barrier for every slope $`w(\theta - r(t)) / (t (1 - t^2))`: the relative angle cannot cross a
+  level $`c` downwards while $`r'(t) t (1 - t^2) < w c`
+  ({forward}`TauCeti.le_sub_of_hasDerivWithinAt_div_mul_one_sub_sq`).
+* *A non-transverse connection.* For the half-turn $`r = \pi \rho`, where $`\rho` is $`C^1`,
+  nondecreasing, $`0` for $`t \le 1/3` and $`1` for $`t \ge 2/3`, some $`\delta > 0` gives a
+  trajectory of $`W` from the minimum $`(\pi / 2, 0)` of the source function to the maximum
+  $`(\pi, 1)` of the target function ({forward}`TauCeti.exists_circleContinuationField_connection`).
+  For $`\delta = 0` the trajectory leaving the source minimum ends at angle $`\pi / 2`, while for
+  large $`\delta` the trapping keeps its relative angle at least $`\pi / 4`, so it ends above
+  $`\pi`; the angle at $`t = 5/6` depends continuously on $`\delta`
+  ({forward}`TauCeti.abs_sub_le_gronwallBound_of_hasDerivWithinAt_circleContinuationSlope`, from
+  Grönwall's estimate for every slope $`w(\theta - r(t)) / (t (1 - t^2))`,
+  {forward}`TauCeti.abs_sub_le_gronwallBound_of_hasDerivWithinAt_div_mul_one_sub_sq`), and the
+  intermediate value theorem gives an exact hit. Both ends are zeros of $`W` with a one-dimensional
+  unstable manifold: the linearization of $`W` is $`\operatorname{diag}(-4 \delta, 1)` at the source
+  minimum and $`\operatorname{diag}(4 \delta, -2)` at the target maximum
+  ({forward}`TauCeti.hasFDerivAt_circleContinuationField_pi_div_two_zero`,
+  {forward}`TauCeti.hasFDerivAt_circleContinuationField_pi_one`). A connection between two zeros of
+  the same index has expected dimension $`-1`, so $`W` is not transverse, although every slice
+  $`f_{r(t)}` is a Morse function whose gradient flow on the circle is Morse–Smale.
 
-On a window `[a, b] ⊆ (0, 1)` the slope is Lipschitz in the angle, uniformly in `t`, so solutions
-through a given point are unique (`TauCeti.eqOn_of_hasDerivWithinAt_circleContinuationSlope`) and,
-for a path continuous on the window, exist
-(`TauCeti.exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope`). So two solutions on
-`0 < t < 1` agreeing at one parameter agree everywhere
-(`TauCeti.eqOn_Ioo_of_hasDerivAt_circleContinuationSlope`), and solutions on the two sides of a
-window glue with a solution on the window (`TauCeti.exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc`).
-For small `δ`, the trajectories preserving the Morse index of the end functions (from a source
-minimum to a target minimum, and from a source maximum to a target maximum, where the index for `W`
-drops by one) are classified by the basins of their ends in
-`TauCeti.Analysis.Calculus.Morse.CircleContinuation.Basin`, which also excludes the same-index
-connection from a source minimum to a target maximum.
+On a window $`[a, b] \subseteq (0, 1)` the slope is Lipschitz in the angle, uniformly in $`t`, so
+solutions through a given point are unique
+({forward}`TauCeti.eqOn_of_hasDerivWithinAt_circleContinuationSlope`) and, for a path continuous on
+the window, exist
+({forward}`TauCeti.exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope`). So two
+solutions on $`0 < t < 1` agreeing at one parameter agree everywhere
+({forward}`TauCeti.eqOn_Ioo_of_hasDerivAt_circleContinuationSlope`), and solutions on the two sides
+of a window glue with a solution on the window
+({name}`TauCeti.exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc`). For small $`\delta`, the
+trajectories preserving the Morse index of the end functions (from a source minimum to a target
+minimum, and from a source maximum to a target maximum, where the index for $`W` drops by one) are
+classified by the basins of their ends in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.CircleContinuation.Basin`, which also excludes the
+same-index connection from a source minimum to a target maximum.
 
 ## References
 
@@ -90,15 +98,19 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The angular velocity per unit of the parameter `t` of the parameter field of the continuation
-family `δ cos (2 (θ - r t))`: `2 δ sin (2 (θ - r t)) / (t (1 - t²))`. The graph of a solution of
-`Θ' = circleContinuationSlope δ r t (Θ t)` is a trajectory of `TauCeti.circleContinuationField`
-(`TauCeti.hasDerivAt_circleContinuationField`). -/
+/-- The angular velocity per unit of the parameter {lean}`t` of the parameter field of the
+continuation family $`\delta \cos (2 (\theta - r t))`:
+$`2 \delta \sin (2 (\theta - r t)) / (t (1 - t^2))`. The graph of a solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` is a trajectory of
+{forward}`TauCeti.circleContinuationField` ({forward}`TauCeti.hasDerivAt_circleContinuationField`).
+-/
 noncomputable def circleContinuationSlope (δ : ℝ) (r : ℝ → ℝ) (t θ : ℝ) : ℝ :=
   2 * δ * sin (2 * (θ - r t)) / (t * (1 - t ^ 2))
 
-/-- The positive parameter field `2 δ sin (2 (θ - r t)) ∂_θ + t (1 - t²) ∂_t` of the continuation
-family `δ cos (2 (θ - r t))` on the circle, in the coordinates `(θ, t)` with lifted angle `θ`. -/
+/-- The positive parameter field
+$`2 \delta \sin (2 (\theta - r(t))) \partial_\theta + t (1 - t^2) \partial_t` of the continuation
+family $`\delta \cos (2 (\theta - r t))` on the circle, in the coordinates $`(\theta, t)` with
+lifted angle $`\theta`. -/
 noncomputable def circleContinuationField (δ : ℝ) (r : ℝ → ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   (2 * δ * sin (2 * (x.1 - r x.2)), x.2 * (1 - x.2 ^ 2))
 
@@ -109,18 +121,19 @@ theorem circleContinuationSlope_def (δ : ℝ) (r : ℝ → ℝ) (t θ : ℝ) :
 theorem circleContinuationField_apply (δ : ℝ) (r : ℝ → ℝ) (θ t : ℝ) :
     circleContinuationField δ r (θ, t) = (2 * δ * sin (2 * (θ - r t)), t * (1 - t ^ 2)) := (rfl)
 
-/-- The coefficient `t (1 - t²)` of `∂_t` is positive for `0 < t < 1`. -/
+/-- The coefficient $`t (1 - t^2)` of $`\partial_t` is positive for $`0 < t < 1`. -/
 private theorem baseSpeed_pos {t : ℝ} (h₀ : 0 < t) (h₁ : t < 1) : 0 < t * (1 - t ^ 2) := by
   have : t ^ 2 < 1 := by nlinarith
   positivity
 
-/-- On the window `1/3 ≤ t ≤ 5/6` the coefficient `t (1 - t²)` stays above `1/4`. -/
+/-- On the window $`1/3 \le t \le 5/6` the coefficient $`t (1 - t^2)` stays above $`1/4`. -/
 private theorem quarter_le_baseSpeed {t : ℝ} (h₀ : 1 / 3 ≤ t) (h₁ : t ≤ 5 / 6) :
     1 / 4 ≤ t * (1 - t ^ 2) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h₀) (sub_nonneg.2 h₁)]
 
-/-- The graph of a solution of `Θ' = circleContinuationSlope δ r t (Θ t)`, followed along a
-solution of `t' = t (1 - t²)` in `0 < t < 1`, is a trajectory of the parameter field. -/
+/-- The graph of a solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))`, followed along a
+solution of $`t' = t (1 - t^2)` in $`0 < t < 1`, is a trajectory of the parameter field. -/
 theorem hasDerivAt_circleContinuationField {δ : ℝ} {r Θ τ : ℝ → ℝ} {s : ℝ}
     (hτ : HasDerivAt τ (τ s * (1 - τ s ^ 2)) s) (hτ₀ : 0 < τ s) (hτ₁ : τ s < 1)
     (hΘ : HasDerivAt Θ (circleContinuationSlope δ r (τ s) (Θ (τ s))) (τ s)) :
@@ -134,7 +147,7 @@ theorem hasDerivAt_circleContinuationField {δ : ℝ} {r Θ τ : ℝ → ℝ} {s
   rw [hv]
   exact (hΘ.comp s hτ).prodMk hτ
 
-/-- The slope is bounded by `2 |δ| / (t (1 - t²))`. -/
+/-- The slope is bounded by $`2 |\delta| / (t (1 - t^2))`. -/
 theorem abs_circleContinuationSlope_le (δ : ℝ) (r : ℝ → ℝ) {t : ℝ} (h₀ : 0 < t)
     (h₁ : t < 1) (θ : ℝ) :
     |circleContinuationSlope δ r t θ| ≤ 2 * |δ| * (t * (1 - t ^ 2))⁻¹ := by
@@ -144,9 +157,10 @@ theorem abs_circleContinuationSlope_le (δ : ℝ) (r : ℝ → ℝ) {t : ℝ} (h
   rw [abs_mul, abs_mul, abs_two]
   exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
 
-/-- **Drift bound for the continuation trajectories.** Along a solution of
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `[a, b] ⊆ (0, 1)`, the angle moves by at most
-`2 |δ| ∫_a^b (t (1 - t²))⁻¹ dt`, for every path `r`. -/
+/-- *Drift bound for the continuation trajectories.* Along a solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on
+$`[a, b] \subseteq (0, 1)`, the angle moves by at most $`2 |\delta| \int_a^b (t (1 - t^2))^{-1} dt`,
+for every path {lean}`r`. -/
 theorem abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ} {r Θ : ℝ → ℝ}
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
     (hΘ : ∀ t ∈ Icc a b, HasDerivWithinAt Θ (circleContinuationSlope δ r t (Θ t)) (Icc a b) t) :
@@ -165,8 +179,10 @@ theorem abs_sub_le_integral_of_hasDerivWithinAt_circleContinuationSlope {δ : �
   exact abs_circleContinuationSlope_le δ r (hmem t (Ioo_subset_Icc_self ht)).1
     (hmem t (Ioo_subset_Icc_self ht)).2 _
 
-/-- Along a solution of `Θ' = circleContinuationSlope δ (π ρ) t (Θ t)` on `[a, b] ⊆ (0, 1)`, the
-relative angle `ψ = Θ - π ρ` has right derivative `2 δ sin (2 ψ) / (t (1 - t²)) - π ρ'`. -/
+/-- Along a solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, \pi(\rho), t, \Theta(t))` on
+$`[a, b] \subseteq (0, 1)`, the relative angle $`\psi = \Theta - \pi \rho` has right derivative
+$`2 \delta \sin (2 \psi) / (t (1 - t^2)) - \pi \rho'`. -/
 private theorem hasDerivWithinAt_sub_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ}
     {ρ ρ' Θ : ℝ → ℝ} {a b : ℝ} (hρ : ∀ t ∈ Icc a b, HasDerivAt ρ (ρ' t) t)
     (hΘ : ∀ t ∈ Icc a b,
@@ -179,10 +195,11 @@ private theorem hasDerivWithinAt_sub_of_hasDerivWithinAt_circleContinuationSlope
     (((hρ t (Ico_subset_Icc_self ht)).const_mul π).hasDerivWithinAt (s := Ici t))
   exact h.congr_deriv (by simp [circleContinuationSlope_def])
 
-/-- **A barrier for the relative angle.** Let `Θ` solve `Θ' = w (Θ - r t) / (t (1 - t²))` on
-`[a, b] ⊆ (0, 1)`, where `r` has derivative `r'`. If `r'(t) t (1 - t²) < w c` on `[a, b]`, then at
-the level `c` the relative angle `Θ - r` increases, so it cannot cross `c` downwards: if it starts
-at least `c`, it stays at least `c`. -/
+/-- *A barrier for the relative angle.* Let {lean}`Θ` solve
+$`\Theta' = w(\Theta - r(t)) / (t (1 - t^2))` on $`[a, b] \subseteq (0, 1)`, where {lean}`r` has
+derivative {lean}`r'`. If $`r'(t) t (1 - t^2) < w c` on $`[a, b]`, then at the level {lean}`c` the
+relative angle $`\Theta - r` increases, so it cannot cross {lean}`c` downwards: if it starts at
+least {lean}`c`, it stays at least {lean}`c`. -/
 theorem le_sub_of_hasDerivWithinAt_div_mul_one_sub_sq {w r r' Θ : ℝ → ℝ} {a b c : ℝ}
     (ha : 0 < a) (hb : b < 1) (hr : ∀ t ∈ Icc a b, HasDerivAt r (r' t) t)
     (hw : ∀ t ∈ Icc a b, r' t * (t * (1 - t ^ 2)) < w c)
@@ -206,9 +223,10 @@ theorem le_sub_of_hasDerivWithinAt_div_mul_one_sub_sq {w r r' Θ : ℝ → ℝ} 
     rw [show Θ s - r s = c by linarith [hseq], neg_lt_zero, sub_pos, lt_div_iff₀ hm]
     exact hw s hs'
 
-/-- The upper edge of the trapping strip: at `ψ = π / 2` we have `sin (2 ψ) = 0`, so the relative
-angle cannot increase. The edge is pushed out by a linearly growing `ε (s - a + 1)`, beyond which
-`sin (2 ψ) < 0` makes the crossing strict, and then `ε` tends to `0`. -/
+/-- The upper edge of the trapping strip: at $`\psi = \pi / 2` we have $`\sin (2 \psi) = 0`, so the
+relative angle cannot increase. The edge is pushed out by a linearly growing
+$`\varepsilon (s - a + 1)`, beyond which $`\sin (2 \psi) < 0` makes the crossing strict, and then
+$`\varepsilon` tends to $`0`. -/
 private theorem sub_le_pi_div_two_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ}
     {ρ ρ' Θ : ℝ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : b < 1) (hδ : 0 ≤ δ)
     (hρ : ∀ t ∈ Icc a b, HasDerivAt ρ (ρ' t) t) (hρ' : ∀ t ∈ Icc a b, 0 ≤ ρ' t)
@@ -249,11 +267,13 @@ private theorem sub_le_pi_div_two_of_hasDerivWithinAt_circleContinuationSlope {�
         (mul_nonpos_of_nonneg_of_nonpos (by positivity) hsin.le) hm.le
     linarith [mul_nonneg pi_pos.le (hρ' s hs')]
 
-/-- **Trapping in the strip `π / 4 ≤ θ - π ρ(t) ≤ π / 2`.** Let `ρ` be nondecreasing with
-derivative `ρ'` on `[a, b] ⊆ (0, 1)`, and let `2 δ > π ρ'(t) t (1 - t²)` there. A solution of
-`Θ' = circleContinuationSlope δ (π ρ) t (Θ t)` whose relative angle `Θ - π ρ` starts in
-`[π / 4, π / 2]` keeps it there. At the lower edge `sin (2 ψ) = 1` and the hypothesis makes the
-relative angle increase; at the upper edge `sin (2 ψ) = 0` and it cannot increase. -/
+/-- *Trapping in the strip $`\pi / 4 \le \theta - \pi \rho(t) \le \pi / 2`.* Let {lean}`ρ` be
+nondecreasing with derivative {lean}`ρ'` on $`[a, b] \subseteq (0, 1)`, and let
+$`2 \delta > \pi \rho'(t) t (1 - t^2)` there. A solution of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, \pi(\rho), t, \Theta(t))` whose relative
+angle $`\Theta - \pi \rho` starts in $`[\pi / 4, \pi / 2]` keeps it there. At the lower edge
+$`\sin (2 \psi) = 1` and the hypothesis makes the relative angle increase; at the upper edge
+$`\sin (2 \psi) = 0` and it cannot increase. -/
 theorem mem_Icc_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ} {ρ ρ' Θ : ℝ → ℝ} {a b : ℝ}
     (ha : 0 < a) (hb : b < 1) (hρ : ∀ t ∈ Icc a b, HasDerivAt ρ (ρ' t) t)
     (hρ' : ∀ t ∈ Icc a b, 0 ≤ ρ' t) (hδ : ∀ t ∈ Icc a b, π * ρ' t * (t * (1 - t ^ 2)) < 2 * δ)
@@ -277,7 +297,7 @@ theorem mem_Icc_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ} {ρ ρ' �
   exact ⟨hlo t ht,
     sub_le_pi_div_two_of_hasDerivWithinAt_circleContinuationSlope ha hb hδ0 hρ hρ' hΘ h₀.2 t ht⟩
 
-/-- The slope is `4 |δ| / (t (1 - t²))`-Lipschitz in the angle. -/
+/-- The slope is $`4 |\delta| / (t (1 - t^2))`-Lipschitz in the angle. -/
 theorem dist_circleContinuationSlope_le (δ : ℝ) (r : ℝ → ℝ) {t : ℝ} (h₀ : 0 < t)
     (h₁ : t < 1) (θ θ' : ℝ) :
     dist (circleContinuationSlope δ r t θ) (circleContinuationSlope δ r t θ') ≤
@@ -291,7 +311,7 @@ theorem dist_circleContinuationSlope_le (δ : ℝ) (r : ℝ → ℝ) {t : ℝ} (
   calc _ ≤ 2 * |δ| * (2 * |θ - θ'|) * (t * (1 - t ^ 2))⁻¹ := by gcongr
     _ = _ := by ring
 
-/-- Changing `δ` changes the slope by at most `2 |δ - δ'| / (t (1 - t²))`. -/
+/-- Changing {lean}`δ` changes the slope by at most $`2 |\delta - \delta'| / (t (1 - t^2))`. -/
 theorem dist_circleContinuationSlope_sub_le (δ δ' : ℝ) (r : ℝ → ℝ) {t : ℝ} (h₀ : 0 < t)
     (h₁ : t < 1) (θ : ℝ) :
     dist (circleContinuationSlope δ r t θ) (circleContinuationSlope δ' r t θ) ≤
@@ -302,8 +322,8 @@ theorem dist_circleContinuationSlope_sub_le (δ δ' : ℝ) (r : ℝ → ℝ) {t 
   simp only [circleContinuationSlope_def]
   ring
 
-/-- If `m₀ > 0` bounds `t (1 - t²)` below, the slope at time `t` is `4 |δ| / m₀`-Lipschitz in the
-angle. -/
+/-- If $`m_0 > 0` bounds $`t (1 - t^2)` below, the slope at time {lean}`t` is
+$`4 |\delta| / m_0`-Lipschitz in the angle. -/
 private theorem lipschitzWith_circleContinuationSlope {δ m₀ t : ℝ} (r : ℝ → ℝ) (hm₀ : 0 < m₀)
     (h₀ : 0 < t) (h₁ : t < 1) (hm : m₀ ≤ t * (1 - t ^ 2)) :
     LipschitzWith ⟨4 * |δ| / m₀, div_nonneg (by positivity) hm₀.le⟩
@@ -315,11 +335,12 @@ private theorem lipschitzWith_circleContinuationSlope {δ m₀ t : ℝ} (r : ℝ
   rw [div_eq_mul_inv]
   gcongr
 
-/-- **Grönwall's estimate for the slopes `w (θ - r t) / (t (1 - t²))`.** Let `m₀ > 0` bound
-`t (1 - t²)` below on `[a, b]`, let `w₂` be `K`-Lipschitz and let `w₁` differ from `w₂` by at most
-`ε`. Two solutions `Θ₁`, `Θ₂` of `Θ' = wᵢ (Θ - r t) / (t (1 - t²))` on `[a, b]` stay within the
-Grönwall bound with Lipschitz constant `K / m₀` and error `ε / m₀`: the trajectories depend
-continuously on the field `w` and on the initial angle. -/
+/-- *Grönwall's estimate for the slopes $`w(\theta - r(t)) / (t (1 - t^2))`.* Let $`m_0 > 0` bound
+$`t (1 - t^2)` below on $`[a, b]`, let {lean}`w₂` be {lean}`K`-Lipschitz and let {lean}`w₁` differ
+from {lean}`w₂` by at most {lean}`ε`. Two solutions {lean}`Θ₁`, {lean}`Θ₂` of
+$`\Theta' = w_i(\Theta - r(t)) / (t (1 - t^2))` on $`[a, b]` stay within the Grönwall bound with
+Lipschitz constant $`K / m_0` and error $`\varepsilon / m_0`: the trajectories depend continuously
+on the field $`w` and on the initial angle. -/
 theorem abs_sub_le_gronwallBound_of_hasDerivWithinAt_div_mul_one_sub_sq
     {w₁ w₂ r Θ₁ Θ₂ : ℝ → ℝ} {K : ℝ≥0} {ε m₀ a b : ℝ} (hm₀ : 0 < m₀)
     (hm : ∀ t ∈ Icc a b, m₀ ≤ t * (1 - t ^ 2)) (hK : LipschitzWith K w₂)
@@ -364,10 +385,12 @@ theorem abs_sub_le_gronwallBound_of_hasDerivWithinAt_div_mul_one_sub_sq
   rw [Real.dist_eq, add_zero] at h
   exact h
 
-/-- **Continuous dependence on `δ`.** Let `m₀ > 0` bound `t (1 - t²)` below on `[a, b]`.
-Two solutions `Θ₁`, `Θ₂` of `Θ' = circleContinuationSlope δᵢ r t (Θ t)` on `[a, b]` stay within the
-Grönwall bound with Lipschitz constant `4 |δ₂| / m₀` and error `2 |δ₁ - δ₂| / m₀`: the trajectories
-depend continuously on the amplitude `δ` and on the initial angle. -/
+/-- *Continuous dependence on $`\delta`.* Let $`m_0 > 0` bound $`t (1 - t^2)` below on $`[a, b]`.
+Two solutions {lean}`Θ₁`, {lean}`Θ₂` of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta_i, r, t, \Theta(t))` on $`[a, b]` stay
+within the Grönwall bound with Lipschitz constant $`4 |\delta_2| / m_0` and error
+$`2 |\delta_1 - \delta_2| / m_0`: the trajectories depend continuously on the amplitude $`\delta`
+and on the initial angle. -/
 theorem abs_sub_le_gronwallBound_of_hasDerivWithinAt_circleContinuationSlope
     {δ₁ δ₂ m₀ : ℝ} {r Θ₁ Θ₂ : ℝ → ℝ} {a b : ℝ} (hm₀ : 0 < m₀)
     (hm : ∀ t ∈ Icc a b, m₀ ≤ t * (1 - t ^ 2))
@@ -396,7 +419,7 @@ theorem abs_sub_le_gronwallBound_of_hasDerivWithinAt_circleContinuationSlope
 
 /-! ### Uniqueness and existence on a window -/
 
-/-- On `[a, b] ⊆ (0, 1)` the speed `t (1 - t²)` is at least `a (1 - b²)`. -/
+/-- On $`[a, b] \subseteq (0, 1)` the speed $`t (1 - t^2)` is at least $`a (1 - b^2)`. -/
 private theorem mul_one_sub_sq_le {a b t : ℝ} (ha : 0 < a) (hb : b < 1) (ht : t ∈ Icc a b) :
     a * (1 - b ^ 2) ≤ t * (1 - t ^ 2) := by
   have h1 : 0 ≤ t - a := sub_nonneg.2 ht.1
@@ -409,9 +432,9 @@ private theorem mul_one_sub_sq_pos {a b : ℝ} (ha : 0 < a) (hb : b < 1) (hab : 
     0 < a * (1 - b ^ 2) :=
   mul_pos ha (by nlinarith)
 
-/-- **Uniqueness of continuation trajectories.** Two solutions of
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `[a, b] ⊆ (0, 1)` which agree at one time agree on
-`[a, b]`. -/
+/-- *Uniqueness of continuation trajectories.* Two solutions of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on
+$`[a, b] \subseteq (0, 1)` which agree at one time agree on $`[a, b]`. -/
 theorem eqOn_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ} {r Θ₁ Θ₂ : ℝ → ℝ} {a b t₀ : ℝ}
     (ha : 0 < a) (hb : b < 1)
     (hΘ₁ : ∀ t ∈ Icc a b,
@@ -446,9 +469,10 @@ theorem eqOn_of_hasDerivWithinAt_circleContinuationSlope {δ : ℝ} {r Θ₁ Θ�
         (Icc_mem_nhdsGE_of_mem ⟨ht₀.1.trans ht.1, ht.2⟩))
       (fun _ _ ↦ mem_univ _) h
 
-/-- **Existence of continuation trajectories.** If the path `r` is continuous on the window
-`[a, b] ⊆ (0, 1)`, then through every point `(t₀, θ₀)` with `t₀ ∈ [a, b]` there is a solution of
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `[a, b]`, by Picard–Lindelöf. -/
+/-- *Existence of continuation trajectories.* If the path {lean}`r` is continuous on the window
+$`[a, b] \subseteq (0, 1)`, then through every point $`(t_0, \theta_0)` with $`t_0 \in [a, b]` there
+is a solution of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on
+$`[a, b]`, by Picard–Lindelöf. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope {δ a b t₀ : ℝ}
     {r : ℝ → ℝ} (θ₀ : ℝ) (ha : 0 < a) (hb : b < 1) (hr : ContinuousOn r (Icc a b))
     (ht₀ : t₀ ∈ Icc a b) :
@@ -484,10 +508,10 @@ theorem exists_eq_forall_mem_Icc_hasDerivWithinAt_circleContinuationSlope {δ a 
       exact max_le (by linarith [ht₀.1]) (by linarith [ht₀.2])
   exact hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
 
-/-- **Uniqueness of trajectories on `0 < t < 1`.** Two solutions of
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `0 < t < 1` that agree at one parameter agree
-everywhere on `0 < t < 1`: a trajectory of the parameter field is determined by one of its
-points. -/
+/-- *Uniqueness of trajectories on $`0 < t < 1`.* Two solutions of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on $`0 < t < 1` that
+agree at one parameter agree everywhere on $`0 < t < 1`: a trajectory of the parameter field is
+determined by one of its points. -/
 theorem eqOn_Ioo_of_hasDerivAt_circleContinuationSlope {δ : ℝ} {r Θ₁ Θ₂ : ℝ → ℝ} {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo 0 1)
     (h₁ : ∀ t ∈ Ioo 0 1, HasDerivAt Θ₁ (circleContinuationSlope δ r t (Θ₁ t)) t)
@@ -501,28 +525,28 @@ theorem eqOn_Ioo_of_hasDerivAt_circleContinuationSlope {δ : ℝ} {r Θ₁ Θ₂
     ⟨min_le_right _ _, le_max_right _ _⟩ h ⟨min_le_left _ _, le_max_left _ _⟩
 
 
-/-- The angular velocity vanishes where `sin (2 (θ - r t)) = 0`. -/
+/-- The angular velocity vanishes where $`\sin (2 (\theta - r t)) = 0`. -/
 theorem circleContinuationSlope_eq_zero {δ : ℝ} {r : ℝ → ℝ} {t θ : ℝ}
     (h : sin (2 * (θ - r t)) = 0) : circleContinuationSlope δ r t θ = 0 := by
   simp [circleContinuationSlope_def, h]
 
-/-- The slope is `π`-periodic in the angle, so translating a solution by a multiple of `π` gives
-a solution: in particular, the equation descends to the circle. -/
+/-- The slope is $`\pi`-periodic in the angle, so translating a solution by a multiple of $`\pi`
+gives a solution: in particular, the equation descends to the circle. -/
 theorem circleContinuationSlope_add_int_mul_pi (δ : ℝ) (r : ℝ → ℝ) (t θ : ℝ) (m : ℤ) :
     circleContinuationSlope δ r t (θ + m * π) = circleContinuationSlope δ r t θ := by
   rw [circleContinuationSlope_def, circleContinuationSlope_def,
     show 2 * (θ + m * π - r t) = 2 * (θ - r t) + m * (2 * π) by ring, sin_add_int_mul_two_pi]
 
-/-- The constant angle `m` solves the slope equation at the parameters where
-`sin (2 (m - r t)) = 0`. -/
+/-- The constant angle {lean}`m` solves the slope equation at the parameters where
+{lean}`sin (2 * (m - r t)) = 0`. -/
 theorem hasDerivAt_const_circleContinuationSlope {δ : ℝ} {r : ℝ → ℝ} {t m : ℝ}
     (h : sin (2 * (m - r t)) = 0) :
     HasDerivAt (fun _ ↦ m) (circleContinuationSlope δ r t m) t := by
   rw [circleContinuationSlope_eq_zero h]
   exact hasDerivAt_const t m
 
-/-- The base trajectory `τ s = (1 + e^{-2 s})^{-1/2}` of `t' = t (1 - t²)`, running from `t = 0`
-to `t = 1`. -/
+/-- The base trajectory $`\tau s = (1 + e^{-2 s})^{-1/2}` of $`t' = t (1 - t^2)`, running from
+$`t = 0` to $`t = 1`. -/
 private noncomputable def baseOrbit (s : ℝ) : ℝ := (√(1 + exp (-2 * s)))⁻¹
 
 private theorem one_lt_sqrt_baseOrbit (s : ℝ) : 1 < √(1 + exp (-2 * s)) := by
@@ -563,8 +587,9 @@ private theorem tendsto_baseOrbit_atTop : Tendsto baseOrbit atTop (𝓝 1) := by
   unfold baseOrbit
   simpa using h'
 
-/-- For the half-turn path, the amplitude `δ` at which the trajectory leaving the source minimum
-reaches angle exactly `π` at `t = 5/6`, with that trajectory on the window `[1/3, 5/6]`. -/
+/-- For the half-turn path, the amplitude $`\delta` at which the trajectory leaving the source
+minimum reaches angle exactly $`\pi` at $`t = 5/6`, with that trajectory on the window
+$`[1/3, 5/6]`. -/
 private theorem exists_hasDerivWithinAt_circleContinuationSlope_eq_pi {ρ : ℝ → ℝ}
     (hρ : ContDiff ℝ 1 ρ) (hmono : Monotone ρ) (h0 : ∀ t ≤ 1 / 3, ρ t = 0)
     (h1 : ∀ t, 2 / 3 ≤ t → ρ t = 1) :
@@ -625,16 +650,17 @@ private theorem exists_hasDerivWithinAt_circleContinuationSlope_eq_pi {ρ : ℝ 
   rw [hF0] at hδ
   linarith [pi_pos]
 
-/-- **A slice-wise Morse–Smale continuation whose parameter field is not transverse.** Let `ρ` be
-`C¹`, nondecreasing, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`, and consider the half-turn path
-`r = π ρ`, from `δ cos (2 θ)` to the same function `δ cos (2 (θ - π))`. For some `δ > 0` the
-parameter field `TauCeti.circleContinuationField δ (π ρ)` has a trajectory from the minimum
-`(π / 2, 0)` of the source function to the maximum `(π, 1)` of the target function. Both are zeros
-of the field with a one-dimensional unstable manifold
-(`TauCeti.hasFDerivAt_circleContinuationField_pi_div_two_zero`,
-`TauCeti.hasFDerivAt_circleContinuationField_pi_one`), so this connection has expected dimension
-`0 - 1 = -1`, and the field is not transverse, although every slice is a Morse function whose
-gradient flow on the circle is Morse–Smale. -/
+/-- *A slice-wise Morse–Smale continuation whose parameter field is not transverse.* Let {lean}`ρ`
+be $`C^1`, nondecreasing, $`0` for $`t \le 1/3` and $`1` for $`t \ge 2/3`, and consider the
+half-turn path $`r = \pi \rho`, from $`\delta \cos (2 \theta)` to the same function
+$`\delta \cos (2 (\theta - \pi))`. For some $`\delta > 0` the parameter field
+{lean}`fun δ : ℝ ↦ TauCeti.circleContinuationField δ (fun t ↦ π * ρ t)` has a trajectory from the
+minimum $`(\pi / 2, 0)` of the source function to the maximum $`(\pi, 1)` of the target function.
+Both are zeros of the field with a one-dimensional unstable manifold
+({forward}`TauCeti.hasFDerivAt_circleContinuationField_pi_div_two_zero`,
+{forward}`TauCeti.hasFDerivAt_circleContinuationField_pi_one`), so this connection has expected
+dimension $`0 - 1 = -1`, and the field is not transverse, although every slice is a Morse function
+whose gradient flow on the circle is Morse–Smale. -/
 theorem exists_circleContinuationField_connection {ρ : ℝ → ℝ} (hρ : ContDiff ℝ 1 ρ)
     (hmono : Monotone ρ) (h0 : ∀ t ≤ 1 / 3, ρ t = 0) (h1 : ∀ t, 2 / 3 ≤ t → ρ t = 1) :
     ∃ δ > 0, ∃ γ : ℝ → ℝ × ℝ,
@@ -663,8 +689,10 @@ theorem exists_circleContinuationField_connection {ρ : ℝ → ℝ} (hρ : Cont
       (5 / 6 : ℝ) < 1))] with s hs
     exact (hΘg₁ _ (le_of_lt hs)).symm
 
-/-- The derivative of the parameter field at `(θ, t)`, for a path `r` with derivative `r'` at `t`:
-`(dθ, dt) ↦ (4 δ cos (2 (θ - r t)) (dθ - r' dt), (1 - 3 t²) dt)`. -/
+/-- The derivative of the parameter field at $`(\theta, t)`, for a path {lean}`r` with derivative
+{lean}`r'` at {lean}`t`:
+$`(d\theta, dt) \mapsto (4 \delta \cos (2 (\theta - r(t))) (d\theta - r' \, dt), (1 - 3 t^2) \, dt)`.
+-/
 theorem hasFDerivAt_circleContinuationField {δ : ℝ} {r : ℝ → ℝ} {r' θ t : ℝ}
     (hr : HasDerivAt r r' t) :
     HasFDerivAt (circleContinuationField δ r)
@@ -687,22 +715,22 @@ theorem hasFDerivAt_circleContinuationField {δ : ℝ} {r : ℝ → ℝ} {r' θ 
   refine (h₁.prodMk h₂).congr_fderiv ?_
   ext <;> simp <;> ring
 
-/-- The critical point `π / 2` of the source function `δ cos (2 θ)`, a minimum for `δ > 0`, is a
-zero of the parameter field of the half-turn path `π ρ`. -/
+/-- The critical point $`\pi / 2` of the source function $`\delta \cos (2 \theta)`, a minimum for
+$`\delta > 0`, is a zero of the parameter field of the half-turn path $`\pi \rho`. -/
 theorem circleContinuationField_pi_div_two_zero {δ : ℝ} {ρ : ℝ → ℝ} (h0 : ρ 0 = 0) :
     circleContinuationField δ (fun t ↦ π * ρ t) (π / 2, 0) = 0 := by
   simp [h0, mul_div_cancel₀ _ (two_ne_zero' ℝ)]
 
-/-- The critical point `π` of the target function `δ cos (2 (θ - π))`, a maximum for `δ > 0`, is a
-zero of the parameter field of the half-turn path `π ρ`. -/
+/-- The critical point $`\pi` of the target function $`\delta \cos (2 (\theta - \pi))`, a maximum
+for $`\delta > 0`, is a zero of the parameter field of the half-turn path $`\pi \rho`. -/
 theorem circleContinuationField_pi_one {δ : ℝ} {ρ : ℝ → ℝ} (h1 : ρ 1 = 1) :
     circleContinuationField δ (fun t ↦ π * ρ t) (π, 1) = 0 := by
   simp [h1]
 
-/-- **For `δ > 0` the source minimum has index one.** If `ρ 0 = 0` and `ρ' 0 = 0`, the
-linearization of the parameter field of the half-turn path at the source minimum `(π / 2, 0)` is
-`diag(-4 δ, 1)`: for `δ > 0` the angle direction is contracting and the parameter direction
-expanding. -/
+/-- *For $`\delta > 0` the source minimum has index one.* If {lean}`ρ 0 = 0` and $`\rho' 0 = 0`, the
+linearization of the parameter field of the half-turn path at the source minimum $`(\pi / 2, 0)` is
+$`\operatorname{diag}(-4 \delta, 1)`: for $`\delta > 0` the angle direction is contracting and the
+parameter direction expanding. -/
 theorem hasFDerivAt_circleContinuationField_pi_div_two_zero {δ : ℝ} {ρ : ℝ → ℝ}
     (hρ : HasDerivAt ρ 0 0) (h0 : ρ 0 = 0) :
     HasFDerivAt (circleContinuationField δ (fun t ↦ π * ρ t))
@@ -711,10 +739,10 @@ theorem hasFDerivAt_circleContinuationField_pi_div_two_zero {δ : ℝ} {ρ : ℝ
   refine (hasFDerivAt_circleContinuationField (hρ.const_mul π)).congr_fderiv ?_
   ext <;> simp [h0, mul_div_cancel₀ _ (two_ne_zero' ℝ)]
 
-/-- **For `δ > 0` the target maximum has index one.** If `ρ 1 = 1` and `ρ' 1 = 0`, the
-linearization of the parameter field of the half-turn path at the target maximum `(π, 1)` is
-`diag(4 δ, -2)`: for `δ > 0` the angle direction is expanding and the parameter direction
-contracting. -/
+/-- *For $`\delta > 0` the target maximum has index one.* If {lean}`ρ 1 = 1` and $`\rho' 1 = 0`, the
+linearization of the parameter field of the half-turn path at the target maximum $`(\pi, 1)` is
+$`\operatorname{diag}(4 \delta, -2)`: for $`\delta > 0` the angle direction is expanding and the
+parameter direction contracting. -/
 theorem hasFDerivAt_circleContinuationField_pi_one {δ : ℝ} {ρ : ℝ → ℝ} (hρ : HasDerivAt ρ 0 1)
     (h1 : ρ 1 = 1) :
     HasFDerivAt (circleContinuationField δ (fun t ↦ π * ρ t))
@@ -724,8 +752,8 @@ theorem hasFDerivAt_circleContinuationField_pi_one {δ : ℝ} {ρ : ℝ → ℝ}
   ext <;> simp [h1]
   norm_num
 
-/-- The non-transverse connection of `TauCeti.exists_circleContinuationField_connection` for the
-standard smooth step `ρ t = smoothTransition (3 t - 1)`. -/
+/-- The non-transverse connection of {name}`TauCeti.exists_circleContinuationField_connection` for
+the standard smooth step $`\rho(t) = \operatorname{smoothTransition}(3 t - 1)`. -/
 theorem exists_circleContinuationField_connection_smoothTransition :
     ∃ δ > 0, ∃ γ : ℝ → ℝ × ℝ, (∀ s, HasDerivAt γ
         (circleContinuationField δ (fun t ↦ π * smoothTransition (3 * t - 1)) (γ s)) s) ∧

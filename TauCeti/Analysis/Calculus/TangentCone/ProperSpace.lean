@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.Calculus.TangentCone.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limiting directions of a set in a proper space
 
-Let `s` be a set in a proper real normed space `E` and let `y` approach `x` through points of `s`
-other than `x`. The unit vectors `‖y - x‖⁻¹ • (y - x)` pointing from `x` to `y` lie on the unit
-sphere, which is compact, so along a finer filter they converge to a unit vector `d`; such a
-limiting direction is tangent to `s` at `x`. This is the compactness step behind second-order
-sufficient conditions for a minimum on `s`: a sequence of points of `s` violating the claimed
-growth of a function is studied along a limiting direction, which lies in the tangent cone, where
-the hypotheses of the condition apply.
+Let $`s` be a set in a proper real normed space $`E` and let $`y` approach $`x` through points of
+$`s` other than $`x`. The unit vectors $`\|y - x\|^{-1} \cdot (y - x)` pointing from $`x` to $`y`
+lie on the unit sphere, which is compact, so along a finer filter they converge to a unit vector
+$`d`; such a limiting direction is tangent to $`s` at $`x`. This is the compactness step behind
+second-order sufficient conditions for a minimum on $`s`: a sequence of points of $`s` violating the
+claimed growth of a function is studied along a limiting direction, which lies in the tangent cone,
+where the hypotheses of the condition apply.
 
-Mathlib's `tangentConeAt_nonempty_of_properSpace` uses the same argument to show that the tangent
-cone at an accumulation point is nontrivial; the statement here keeps track of the filter along
-which the directions converge.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.TangentCone.ProperSpace")}`tangentConeAt_nonempty_of_properSpace`
+uses the same argument to show that the tangent cone at an accumulation point is nontrivial; the
+statement here keeps track of the filter along which the directions converge.
 
 ## Main statements
 
-* `TauCeti.exists_mem_posTangentConeAt_tendsto_inv_norm_smul_sub`: every nontrivial filter
-  converging to `x` through `s \ {x}` has a finer nontrivial filter along which the directions
-  `‖y - x‖⁻¹ • (y - x)` converge to a unit vector of the tangent cone `posTangentConeAt s x`.
+* {forward}`TauCeti.exists_mem_posTangentConeAt_tendsto_inv_norm_smul_sub`: every nontrivial filter
+  converging to $`x` through $`s \setminus \{x\}` has a finer nontrivial filter along which the
+  directions $`\|y - x\|^{-1} \cdot (y - x)` converge to a unit vector of the tangent cone
+  $`\operatorname{posTangentConeAt}(s, x)`.
 -/
 
 public section
@@ -40,10 +45,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Limiting directions are tangent.** In a proper real normed space, let `l` be a nontrivial
-filter that converges to `x` through points of `s` other than `x`. Then there are a unit vector
-`d` in the tangent cone `posTangentConeAt s x` and a nontrivial filter `l'` finer than `l` along
-which the directions `‖y - x‖⁻¹ • (y - x)` tend to `d`. -/
+/-- *Limiting directions are tangent.* In a proper real normed space, let {lean}`l` be a nontrivial
+filter that converges to {lean}`x` through points of {lean}`s` other than {lean}`x`. Then there are
+a unit vector $`d` in the tangent cone {lean}`posTangentConeAt s x` and a nontrivial filter $`l'`
+finer than {lean}`l` along which the directions $`\|y - x\|^{-1} \cdot (y - x)` tend to $`d`. -/
 theorem exists_mem_posTangentConeAt_tendsto_inv_norm_smul_sub [ProperSpace E] {s : Set E}
     {x : E} {l : Filter E} [l.NeBot] (hl : l ≤ 𝓝[s \ {x}] x) :
     ∃ d ∈ posTangentConeAt s x, ‖d‖ = 1 ∧ ∃ l' ≤ l, l'.NeBot ∧

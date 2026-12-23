@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.Index
 
+set_option doc.verso true
+
 /-!
 # Scalar reparametrization of Morse functions
 
@@ -18,7 +20,7 @@ This is the local calculation underlying reversal of a Morse exhaustion.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Sections 3 and 7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Sections 3 and 7.
 -/
 
 public section

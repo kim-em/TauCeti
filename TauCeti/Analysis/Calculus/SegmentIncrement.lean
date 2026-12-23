@@ -10,14 +10,17 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The increment of a function along a segment
 
-This file bounds the increment of a function between `x` and `x + h` by the integral of its
+This file bounds the increment of a function between $`x` and $`x + h` by the integral of its
 directional derivative along the segment joining them. It is the multi-dimensional form of the
-one-dimensional estimate for the composite with the affine parametrization `t ↦ x + t • h` of the
-segment.
+one-dimensional estimate for the composite with the affine parametrization
+$`t \mapsto x + t \cdot h` of the segment.
 
 The first estimate needs only differentiability of the function at each point of the closed
 segment, with no continuity of its derivative. The normalized real-valued estimate instead assumes
@@ -27,17 +30,19 @@ zero-length segment these hypotheses hold trivially.
 
 ## Main declarations
 
-* `TauCeti.enorm_sub_le_lintegral_enorm_fderiv_apply`: the segment increment estimate.
-* `TauCeti.norm_sub_le_integral_norm_fderiv_along_segment`: the corresponding normalized
+* {forward}`TauCeti.enorm_sub_le_lintegral_enorm_fderiv_apply`: the segment increment estimate.
+* {forward}`TauCeti.norm_sub_le_integral_norm_fderiv_along_segment`: the corresponding normalized
   real-integral estimate.
-* `TauCeti.enorm_sub_le_lintegral_fderiv_smul`: for a `C¹` function, the increment between two
-  points `a • ω` and `b • ω` of the line through a unit vector `ω`.
-* `TauCeti.enorm_apply_smul_le_lintegral_Ici`, `TauCeti.enorm_apply_smul_le_lintegral_Ioc`: the
-  bounds of a `C¹` function along a ray by the integral of the norm of its derivative.
+* {forward}`TauCeti.enorm_sub_le_lintegral_fderiv_smul`: for a $`C^1` function, the increment
+  between two points $`a \cdot \omega` and $`b \cdot \omega` of the line through a unit vector
+  $`\omega`.
+* {forward}`TauCeti.enorm_apply_smul_le_lintegral_Ici`,
+  {forward}`TauCeti.enorm_apply_smul_le_lintegral_Ioc`: the bounds of a $`C^1` function along a ray
+  by the integral of the norm of its derivative.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, where this is the starting point of the
+L. C. Evans, _Partial Differential Equations_, Chapter 5, where this is the starting point of the
 difference-quotient characterization of Sobolev functions.
 -/
 
@@ -53,9 +58,9 @@ open scoped ENNReal
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F}
 
-/-- **The segment increment estimate**: the norm of `u (x + h) - u x` is at most the integral
-along the segment from `x` to `x + h` of the norm of the directional derivative
-`Du(x + t • h) h`. -/
+/-- *The segment increment estimate*: the norm of {lean}`u (x + h) - u x` is at most the integral
+along the segment from {lean}`x` to $`x + h` of the norm of the directional derivative
+$`Du(x + t \cdot h)(h)`. -/
 theorem enorm_sub_le_lintegral_enorm_fderiv_apply (x h : E)
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ u (x + t • h)) :
     ‖u (x + h) - u x‖ₑ ≤ ∫⁻ t in Icc (0 : ℝ) 1, ‖fderiv ℝ u (x + t • h) h‖ₑ := by
@@ -111,8 +116,11 @@ the closed parameter interval, differentiable at its interior parameters, and th
 bound is interval-integrable. For a zero-length segment these hypotheses hold trivially.
 
 This is adapted from Scott Armstrong and Julia Kempe's Apache-2.0
-`scottnarmstrong/DeGiorgi/DeGiorgi/Poincare.lean`, commit
-`4c1b3077d3782b24065184df4ba59501b2e56fc7`, lines 382--431. -/
+[scottnarmstrong/DeGiorgi](https://github.com/scottnarmstrong/DeGiorgi) file DeGiorgi/Poincare.lean,
+commit [4c1b3077d3782b24065184df4ba59501b2e56fc7][DeGiorgi-4c1b307], lines 382--431.
+
+[DeGiorgi-4c1b307]: https://github.com/scottnarmstrong/DeGiorgi/tree/4c1b3077d3782b24065184df4ba59501b2e56fc7
+-/
 theorem norm_sub_le_integral_norm_fderiv_along_segment (x y : E)
     (hd : ∀ t ∈ Ioo (0 : ℝ) ‖x - y‖,
       DifferentiableAt ℝ u (x + t • (‖x - y‖⁻¹ • (y - x))))
@@ -138,8 +146,8 @@ theorem norm_sub_le_integral_norm_fderiv_along_segment (x y : E)
   rw [norm_sub_rev]
   simpa [hω_def, smul_smul, hL.ne'] using hkey
 
-/-- Along a unit vector `ω`, the increment of a `C¹` function between `a • ω` and `b • ω` is at
-most the integral of the norm of its derivative over `(a, b]`. -/
+/-- Along a unit vector {lean}`ω`, the increment of a $`C^1` function between $`a \cdot \omega` and
+$`b \cdot \omega` is at most the integral of the norm of its derivative over $`(a, b]`. -/
 theorem enorm_sub_le_lintegral_fderiv_smul {ω : E} (hu : ContDiff ℝ 1 u) (hω : ‖ω‖ = 1)
     {a b : ℝ} (hab : a ≤ b) :
     ‖u (b • ω) - u (a • ω)‖ₑ ≤ ∫⁻ t in Ioc a b, ‖fderiv ℝ u (t • ω)‖ₑ := by
@@ -155,7 +163,7 @@ open Metric
 
 variable {ω : E}
 
-/-- Along a unit vector, a compactly supported `C¹` function is bounded by the tail integral of
+/-- Along a unit vector, a compactly supported $`C^1` function is bounded by the tail integral of
 the norm of its derivative. -/
 theorem enorm_apply_smul_le_lintegral_Ici (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u)
     (hω : ‖ω‖ = 1) (r : ℝ) : ‖u (r • ω)‖ₑ ≤ ∫⁻ t in Ici r, ‖fderiv ℝ u (t • ω)‖ₑ := by
@@ -169,7 +177,7 @@ theorem enorm_apply_smul_le_lintegral_Ici (hu : ContDiff ℝ 1 u) (hc : HasCompa
         enorm_sub_le_lintegral_fderiv_smul hu hω (le_max_left _ _)
     _ ≤ _ := lintegral_mono_set (Ioc_subset_Ioi_self.trans Ioi_subset_Ici_self)
 
-/-- Along a unit vector, a `C¹` function vanishing at the origin is bounded by the integral of
+/-- Along a unit vector, a $`C^1` function vanishing at the origin is bounded by the integral of
 the norm of its derivative from the origin. -/
 theorem enorm_apply_smul_le_lintegral_Ioc (hu : ContDiff ℝ 1 u) (h0 : u 0 = 0)
     (hω : ‖ω‖ = 1) {r : ℝ} (hr : 0 ≤ r) :

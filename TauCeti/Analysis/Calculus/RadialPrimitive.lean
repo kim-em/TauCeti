@@ -14,23 +14,28 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial test functions as derivatives of weighted primitives
 
-Computations behind radial test functions on `ℝⁿ`: the radial Laplacian weight of
-`s ↦ ρ (s ^ 2)` is twice the derivative of `s ↦ s ^ n ρ' (s ^ 2)`, and every smooth test
-function `ψ` supported in `(0, R)` is of the form `s ↦ s ^ n ρ' (s ^ 2)` for a smooth `ρ`.
+Computations behind radial test functions on $`\mathbb{R}^n`: the radial Laplacian weight of
+$`s \mapsto \rho (s^2)` is twice the derivative of $`s \mapsto s^n \rho' (s^2)`, and every smooth
+test function $`\psi` supported in $`(0, R)` is of the form $`s \mapsto s^n \rho' (s^2)` for a
+smooth $`\rho`.
 
 ## Main results
 
-* `TauCeti.pow_mul_add_eq_two_mul_deriv`: if `ψ r = r ^ n * σ (r ^ 2)` for `r > 0`, then
-  `s ^ (n - 1) (4 s² σ' (s²) + 2 n σ (s²)) = 2 ψ' s` at `s > 0`.
-* `TauCeti.exists_contDiff_eq_pow_mul_deriv`: every smooth `ψ` supported in `(0, R)` is
-  `s ↦ s ^ n ρ' (s ^ 2)` for a smooth `ρ` vanishing for large arguments, nonpositive when `ψ` is
-  nonnegative, and bounded by the integral of `|ρ'|`.
-* `TauCeti.integral_abs_div_sqrt_pow_le`: if `ψ` is supported in `(a, R)` with `a > 0`, then
-  `∫ τ in 0..R², |ψ (√τ) / (√τ) ^ n| ≤ 2 (∫ |ψ|) / a ^ (n - 1)`.
+* {forward}`TauCeti.pow_mul_add_eq_two_mul_deriv`: if $`\psi(r) = r^n \cdot \sigma(r^2)` for
+  $`r > 0`, then $`s^{n - 1} (4 s^2 \sigma' (s^2) + 2 n \sigma (s^2)) = 2 \psi' s` at $`s > 0`.
+* {forward}`TauCeti.exists_contDiff_eq_pow_mul_deriv`: every smooth $`\psi` supported in $`(0, R)`
+  is $`s \mapsto s^n \rho' (s^2)` for a smooth $`\rho` vanishing for large arguments, nonpositive
+  when $`\psi` is nonnegative, and bounded by the integral of $`|\rho'|`.
+* {forward}`TauCeti.integral_abs_div_sqrt_pow_le`: if $`\psi` is supported in $`(a, R)` with
+  $`a > 0`, then
+  $`\int_0^{R^2} |\psi(\sqrt{\tau}) / (\sqrt{\tau})^n| \, d\tau \le 2 \left(\int |\psi|\right) / a^{n - 1}`.
 -/
 
 public section
@@ -42,8 +47,8 @@ open scoped ContDiff
 
 variable {R : ℝ}
 
-/-- If `ψ r = r ^ n * σ (r ^ 2)` for `r > 0`, then at `s > 0` the radial Laplacian weight
-`s ^ (n - 1) (4 s² σ' (s²) + 2 n σ (s²))` is `2 ψ' s`. -/
+/-- If $`\psi(r) = r^n \cdot \sigma(r^2)` for $`r > 0`, then at $`s > 0` the radial Laplacian weight
+$`s^{n - 1} (4 s^2 \sigma' (s^2) + 2 n \sigma (s^2))` is $`2 \psi' s`. -/
 lemma pow_mul_add_eq_two_mul_deriv {n : ℕ} (hn : n ≠ 0) {σ ψ : ℝ → ℝ} {s : ℝ}
     (hσ : DifferentiableAt ℝ σ (s ^ 2)) (hψ : ∀ r, 0 < r → ψ r = r ^ n * σ (r ^ 2))
     (hs : 0 < s) :
@@ -61,8 +66,9 @@ lemma pow_mul_add_eq_two_mul_deriv {n : ℕ} (hn : n ≠ 0) {σ ψ : ℝ → ℝ
   simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
   ring
 
-/-- A primitive `t ↦ ∫ s in c..t, σ s` of a continuous `σ` vanishing on `(-∞, 0]`, with
-`0 ≤ c ≤ d`, is bounded at every `t ≤ c` by `∫ τ in 0..d, |σ τ|`. -/
+/-- A primitive {lean}`fun t ↦ ∫ s in c..t, σ s` of a continuous {lean}`σ` vanishing on
+$`(-\infty, 0]`, with $`0 \le c \le d`, is bounded at every $`t \le c` by
+{lean}`∫ τ in 0..d, |σ τ|`. -/
 private lemma abs_integral_le_integral_abs_of_eq_zero {σ : ℝ → ℝ} (hσ : Continuous σ)
     (hσ0 : ∀ τ ≤ 0, σ τ = 0) {c d t : ℝ} (hc : 0 ≤ c) (hcd : c ≤ d) (ht : t ≤ c) :
     |∫ s in c..t, σ s| ≤ ∫ τ in (0 : ℝ)..d, |σ τ| := by
@@ -86,10 +92,10 @@ private lemma abs_integral_le_integral_abs_of_eq_zero {σ : ℝ → ℝ} (hσ : 
     (hσ.intervalIntegrable 0 t), h0, add_zero]
   exact hI 0 le_rfl hc
 
-/-- Every test function `ψ` on `(0, R)` is `s ↦ s ^ n ρ' (s ^ 2)` on `(0, ∞)` for a smooth `ρ`
-vanishing on `[R' ^ 2, ∞)` for some `R' < R`, and nonpositive when `ψ` is nonnegative: `ρ` is
-the primitive of `t ↦ ψ (√t) / (√t) ^ n` vanishing at `R' ^ 2`. It is bounded by the integral
-of the absolute value of its derivative over `(0, R ^ 2)`. -/
+/-- Every test function {lean}`ψ` on $`(0, R)` is $`s \mapsto s^n \rho' (s^2)` on $`(0, \infty)` for
+a smooth $`\rho` vanishing on $`[R'^2, \infty)` for some $`R' < R`, and nonpositive when {lean}`ψ`
+is nonnegative: $`\rho` is the primitive of $`t \mapsto \psi (\sqrt{t}) / (\sqrt{t})^n` vanishing at
+$`R'^2`. It is bounded by the integral of the absolute value of its derivative over $`(0, R^2)`. -/
 lemma exists_contDiff_eq_pow_mul_deriv (n : ℕ) (hR : 0 < R) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψs : tsupport ψ ⊆ Ioo 0 R) :
     ∃ R', 0 < R' ∧ R' < R ∧ ∃ ρ : ℝ → ℝ, ContDiff ℝ ∞ ρ ∧ (∀ t, R' ^ 2 ≤ t → ρ t = 0) ∧
@@ -138,10 +144,10 @@ lemma exists_contDiff_eq_pow_mul_deriv (n : ℕ) (hR : 0 < R) {ψ : ℝ → ℝ}
         image_eq_zero_of_notMem_tsupport fun h ↦ lt_irrefl _ (hψs' h).1])
       (sq_nonneg R') (pow_le_pow_left₀ hR'0.le hR'R.le 2) ht
 
-/-- The integral of the radial profile `τ ↦ |ψ (√τ) / (√τ) ^ n|` over `(0, R ^ 2)`, which bounds
-the primitive `ρ` of `TauCeti.exists_contDiff_eq_pow_mul_deriv`, is at most
-`2 (∫ |ψ|) / a ^ (n - 1)` when `n ≠ 0` and `ψ` is continuous and supported in `(a, R)` with
-`a > 0`. -/
+/-- The integral of the radial profile $`\tau \mapsto |\psi (\sqrt{\tau}) / (\sqrt{\tau})^n|` over
+$`(0, R^2)`, which bounds the primitive $`\rho` of {name}`TauCeti.exists_contDiff_eq_pow_mul_deriv`,
+is at most {lean}`2 * (∫ s, |ψ s|) / a ^ (n - 1)` when $`n \ne 0` and {lean}`ψ` is continuous and
+supported in $`(a, R)` with $`a > 0`. -/
 lemma integral_abs_div_sqrt_pow_le {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : n ≠ 0)
     {ψ : ℝ → ℝ} (hψ : Continuous ψ) (hψs : tsupport ψ ⊆ Ioo a R) :
     ∫ τ in (0 : ℝ)..R ^ 2, |ψ (√τ) / (√τ) ^ n| ≤ 2 * (∫ s, |ψ s|) / a ^ (n - 1) := by

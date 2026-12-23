@@ -7,81 +7,92 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.TriangleBase
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gluing chart of the interval of source-to-sink orbits of the ordered-triangle base
 
-The ordered-triangle base `0 ≤ v ≤ u ≤ 1` (`TauCeti.triangleBase`) carries the field
-`(C u (1 - u²), C v (1 - v²))`. Its orbits from the source `(0, 0)` to the sink `(1, 1)` are
-classified by the orbit parameter `T = U(u) - U(v) ∈ [0, ∞)`
-(`TauCeti.triangleBaseOrbitParameter`), where `U(t) = log t - (1 / 2) log (1 - t²)`. The value
-`T = 0` is the diagonal, and as `T → ∞` the orbits converge to the broken orbit, the two edges
-`v = 0` and `u = 1` through the corner `(1, 0)`. This file constructs the chart of the
-compactified interval `[0, ∞]` at the broken end, together with its evaluations on fixed slices.
+The ordered-triangle base $`0 \le v \le u \le 1` ({name}`TauCeti.triangleBase`) carries the field
+$`(C u (1 - u^2), C v (1 - v^2))`. Its orbits from the source $`(0, 0)` to the sink $`(1, 1)` are
+classified by the orbit parameter $`T = U(u) - U(v) \in [0, \infty)`
+({name}`TauCeti.triangleBaseOrbitParameter`), where $`U(t) = \log t - (1 / 2) \log (1 - t^2)`. The
+value $`T = 0` is the diagonal, and as $`T \to \infty` the orbits converge to the broken orbit, the
+two edges $`v = 0` and $`u = 1` through the corner $`(1, 0)`. This file constructs the chart of the
+compactified interval $`[0, \infty]` at the broken end, together with its evaluations on fixed
+slices.
 
-The chart is the **gluing parameter** `σ = e^{-T}` (`TauCeti.triangleBaseGluingParameter`). Since
-`e^{U(t)} = t / √(1 - t²)` (`TauCeti.exp_intervalBaseTimeCoordinate`), it is
+The chart is the *gluing parameter* $`\sigma = e^{-T}`
+({forward}`TauCeti.triangleBaseGluingParameter`). Since $`e^{U(t)} = t / \sqrt{1 - t^2}`
+({name}`TauCeti.exp_intervalBaseTimeCoordinate`), it is
 
-`σ(u, v) = v √(1 - u²) / (u √(1 - v²))`,
+$`\sigma(u, v) = v \sqrt{1 - u^2} / (u \sqrt{1 - v^2})`,
 
 which is continuous on the whole triangle away from the source and the sink
-(`TauCeti.continuousOn_triangleBaseGluingParameter`). It is constant along the flow, takes values
-in `[0, 1]` on the triangle and vanishes there exactly on the broken orbit. Away from the source
-and the sink it equals `1` exactly on the diagonal, and its level sets with `0 < σ` are single
-orbits. So `σ` identifies the compactified orbit interval
-`[0, ∞]` with `[0, 1]`, the broken orbit being `σ = 0`.
+({forward}`TauCeti.continuousOn_triangleBaseGluingParameter`). It is constant along the flow, takes
+values in $`[0, 1]` on the triangle and vanishes there exactly on the broken orbit. Away from the
+source and the sink it equals $`1` exactly on the diagonal, and its level sets with $`0 < \sigma`
+are single orbits. So $`\sigma` identifies the compactified orbit interval $`[0, \infty]` with
+$`[0, 1]`, the broken orbit being $`\sigma = 0`.
 
-The orbits are evaluated on two slices, `u = c` and `v = c` for `0 < c < 1`. The orbit with gluing
-parameter `σ` meets them at the points
+The orbits are evaluated on two slices, $`u = c` and $`v = c` for $`0 < c < 1`. The orbit with
+gluing parameter $`\sigma` meets them at the points
 
-* `(c, c σ / √(1 - c² + c² σ²))` (`TauCeti.triangleBaseFstSlice`), and
-* `(c / √(c² + (1 - c²) σ²), c)` (`TauCeti.triangleBaseSndSlice`).
+* $`(c, c \sigma / \sqrt{1 - c^2 + c^2 \sigma^2})` ({forward}`TauCeti.triangleBaseFstSlice`), and
+* $`(c / \sqrt{c^2 + (1 - c^2) \sigma^2}, c)` ({forward}`TauCeti.triangleBaseSndSlice`).
 
-Both are smooth functions of `σ` on all of `ℝ` (`TauCeti.contDiff_triangleBaseFstSlice`,
-`TauCeti.contDiff_triangleBaseSndSlice`), with the diagonal point `(c, c)` at `σ = 1` and the points
-`(c, 0)` and `(1, c)` of the broken orbit at `σ = 0`. On `[0, 1]` each is a bijection onto the slice
-of the triangle (`TauCeti.bijOn_triangleBaseFstSlice`, `TauCeti.bijOn_triangleBaseSndSlice`),
-inverse to `σ`. The two ends of the broken orbit are reached at different orders, because the
-interval base leaves its source `0` at rate `C` and enters its sink `1` at rate `2 C`: on the slice
-`u = c` the transverse coordinate `v` vanishes to first order in `σ`, with derivative
-`c / √(1 - c²) ≠ 0` (`TauCeti.hasDerivAt_snd_triangleBaseFstSlice_zero`), while on the slice `v = c`
-the point is even in `σ` and `1 - u²` vanishes to second order
-(`TauCeti.one_sub_sq_fst_triangleBaseSndSlice`). In both cases the evaluation is smooth in `σ`
-itself. In the parameter `τ = e^{-2T} = σ²` the first evaluation would be
-`c √τ / √(1 - c² + c² τ)`, which is not differentiable at the broken end `τ = 0`.
-The point of the slice `u = c` and the point of the slice `v = c'` with the same gluing parameter
-lie on the same orbit
-(`TauCeti.exists_triangleBaseFlow_triangleBaseFstSlice_eq_triangleBaseSndSlice`), so the two
-slices give the same chart of the orbit interval.
+Both are smooth functions of $`\sigma` on all of $`\mathbb{R}`
+({forward}`TauCeti.contDiff_triangleBaseFstSlice`,
+{forward}`TauCeti.contDiff_triangleBaseSndSlice`), with the diagonal point $`(c, c)` at
+$`\sigma = 1` and the points $`(c, 0)` and $`(1, c)` of the broken orbit at $`\sigma = 0`. On
+$`[0, 1]` each is a bijection onto the slice of the triangle
+({forward}`TauCeti.bijOn_triangleBaseFstSlice`, {forward}`TauCeti.bijOn_triangleBaseSndSlice`),
+inverse to $`\sigma`. The two ends of the broken orbit are reached at different orders, because the
+interval base leaves its source $`0` at rate $`C` and enters its sink $`1` at rate $`2 C`: on the
+slice $`u = c` the transverse coordinate $`v` vanishes to first order in $`\sigma`, with derivative
+$`c / \sqrt{1 - c^2} \ne 0` ({forward}`TauCeti.hasDerivAt_snd_triangleBaseFstSlice_zero`), while on
+the slice $`v = c` the point is even in $`\sigma` and $`1 - u^2` vanishes to second order
+({forward}`TauCeti.one_sub_sq_fst_triangleBaseSndSlice`). In both cases the evaluation is smooth in
+$`\sigma` itself. In the parameter $`\tau = e^{-2T} = \sigma^2` the first evaluation would be
+$`c \sqrt{\tau} / \sqrt{1 - c^2 + c^2 \tau}`, which is not differentiable at the broken end
+$`\tau = 0`. The point of the slice $`u = c` and the point of the slice $`v = c'` with the same
+gluing parameter lie on the same orbit
+({forward}`TauCeti.exists_triangleBaseFlow_triangleBaseFstSlice_eq_triangleBaseSndSlice`), so the
+two slices give the same chart of the orbit interval.
 
 ## Main definitions
 
-* `TauCeti.triangleBaseGluingParameter`: the gluing parameter `σ = e^{-T}` of the orbits.
-* `TauCeti.triangleBaseFstSlice`, `TauCeti.triangleBaseSndSlice`: the points of the orbit with
-  gluing parameter `σ` on the slices `u = c` and `v = c`.
+* {forward}`TauCeti.triangleBaseGluingParameter`: the gluing parameter $`\sigma = e^{-T}` of the
+  orbits.
+* {forward}`TauCeti.triangleBaseFstSlice`, {forward}`TauCeti.triangleBaseSndSlice`: the points of
+  the orbit with gluing parameter $`\sigma` on the slices $`u = c` and $`v = c`.
 
 ## Main results
 
-* `TauCeti.triangleBaseGluingParameter_eq_exp`: `σ = e^{-T}` on the open square `(0, 1)²`.
-* `TauCeti.triangleBaseGluingParameter_triangleBaseFlow`: `σ` is constant along the flow.
-* `TauCeti.exists_triangleBaseFlow_eq_iff_triangleBaseGluingParameter_eq`: `σ` classifies the
-  orbits through the open square.
-* `TauCeti.triangleBaseGluingParameter_mem_Icc`, `TauCeti.triangleBaseGluingParameter_eq_zero_iff`,
-  `TauCeti.triangleBaseGluingParameter_eq_one_iff`, `TauCeti.triangleBaseGluingParameter_pos_iff`:
-  on the triangle `σ ∈ [0, 1]`, it vanishes exactly on the broken orbit and is positive exactly
-  on the open square, and away from the source and the sink it equals `1` exactly on the
-  diagonal.
-* `TauCeti.bijOn_triangleBaseFstSlice`, `TauCeti.bijOn_triangleBaseSndSlice`: the slice evaluations
-  are bijections from `[0, 1]` onto the slices of the triangle.
-* `TauCeti.hasDerivAt_snd_triangleBaseFstSlice_zero`,
-  `TauCeti.one_sub_sq_fst_triangleBaseSndSlice`: the orders of vanishing at the broken end.
+* {forward}`TauCeti.triangleBaseGluingParameter_eq_exp`: $`\sigma = e^{-T}` on the open square
+  $`(0, 1)^2`.
+* {forward}`TauCeti.triangleBaseGluingParameter_triangleBaseFlow`: $`\sigma` is constant along the
+  flow.
+* {forward}`TauCeti.exists_triangleBaseFlow_eq_iff_triangleBaseGluingParameter_eq`: $`\sigma`
+  classifies the orbits through the open square.
+* {forward}`TauCeti.triangleBaseGluingParameter_mem_Icc`,
+  {forward}`TauCeti.triangleBaseGluingParameter_eq_zero_iff`,
+  {forward}`TauCeti.triangleBaseGluingParameter_eq_one_iff`,
+  {forward}`TauCeti.triangleBaseGluingParameter_pos_iff`: on the triangle $`\sigma \in [0, 1]`, it
+  vanishes exactly on the broken orbit and is positive exactly on the open square, and away from the
+  source and the sink it equals $`1` exactly on the diagonal.
+* {forward}`TauCeti.bijOn_triangleBaseFstSlice`, {forward}`TauCeti.bijOn_triangleBaseSndSlice`: the
+  slice evaluations are bijections from $`[0, 1]` onto the slices of the triangle.
+* {forward}`TauCeti.hasDerivAt_snd_triangleBaseFstSlice_zero`,
+  {forward}`TauCeti.one_sub_sq_fst_triangleBaseSndSlice`: the orders of vanishing at the broken end.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (composition of continuation maps).
 * K. Wehrheim, *Smooth structures on Morse trajectory spaces, featuring finite ends and
-  associative gluing*, arXiv:1205.0713, §2 (gluing parameters `e^{-T}` at broken trajectories).
+  associative gluing*, arXiv:1205.0713, §2 (gluing parameters $`e^{-T}` at broken trajectories).
 -/
 
 public section
@@ -94,13 +105,13 @@ variable {C : ℝ}
 
 /-! ### The gluing parameter -/
 
-/-- The **gluing parameter** `v √(1 - u²) / (u √(1 - v²))` of the orbits of the ordered-triangle
-base through `z = (u, v)`. On the open square `(0, 1)²` it is `e^{-T}` for the orbit parameter
-`T = U(u) - U(v)` (`TauCeti.triangleBaseGluingParameter_eq_exp`), so it is constant along the flow
-and classifies the orbits. Unlike `T`, it is continuous on the triangle away from the source
-`(0, 0)` and the sink `(1, 1)`; on the triangle it vanishes exactly on the broken orbit `v = 0` or
-`u = 1`. Where `u = 0` or `1 ≤ v²` its denominator vanishes, so it is `0` there, in particular at
-the source and the sink. -/
+/-- The *gluing parameter* $`v \sqrt{1 - u^2} / (u \sqrt{1 - v^2})` of the orbits of the
+ordered-triangle base through $`z = (u, v)`. On the open square $`(0, 1)^2` it is $`e^{-T}` for the
+orbit parameter $`T = U(u) - U(v)` ({forward}`TauCeti.triangleBaseGluingParameter_eq_exp`), so it is
+constant along the flow and classifies the orbits. Unlike $`T`, it is continuous on the triangle
+away from the source $`(0, 0)` and the sink $`(1, 1)`; on the triangle it vanishes exactly on the
+broken orbit $`v = 0` or $`u = 1`. Where $`u = 0` or $`1 \le v^2` its denominator vanishes, so it is
+$`0` there, in particular at the source and the sink. -/
 noncomputable def triangleBaseGluingParameter (z : WithLp 2 (ℝ × ℝ)) : ℝ :=
   z.snd * √(1 - z.fst ^ 2) / (z.fst * √(1 - z.snd ^ 2))
 
@@ -108,8 +119,8 @@ theorem triangleBaseGluingParameter_apply (z : WithLp 2 (ℝ × ℝ)) :
     triangleBaseGluingParameter z = z.snd * √(1 - z.fst ^ 2) / (z.fst * √(1 - z.snd ^ 2)) :=
   (rfl)
 
-/-- **The gluing parameter is `e^{-T}`** on the open square `(0, 1)²`, for the orbit parameter
-`T = U(u) - U(v)`. -/
+/-- *The gluing parameter is $`e^{-T}`* on the open square $`(0, 1)^2`, for the orbit parameter
+$`T = U(u) - U(v)`. -/
 theorem triangleBaseGluingParameter_eq_exp {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Ioo 0 1)
     (hv : z.snd ∈ Ioo 0 1) :
     triangleBaseGluingParameter z = Real.exp (-triangleBaseOrbitParameter z) := by
@@ -121,14 +132,15 @@ theorem triangleBaseGluingParameter_eq_exp {z : WithLp 2 (ℝ × ℝ)} (hu : z.f
     exp_intervalBaseTimeCoordinate hv, triangleBaseGluingParameter]
   field_simp [hu.1.ne']
 
-/-- On the open square `(0, 1)²`, the orbit parameter is `-log σ` for the gluing parameter `σ`. -/
+/-- On the open square $`(0, 1)^2`, the orbit parameter is $`-\log \sigma` for the gluing parameter
+$`\sigma`. -/
 theorem triangleBaseOrbitParameter_eq_neg_log_triangleBaseGluingParameter
     {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Ioo 0 1) (hv : z.snd ∈ Ioo 0 1) :
     triangleBaseOrbitParameter z = -Real.log (triangleBaseGluingParameter z) := by
   rw [triangleBaseGluingParameter_eq_exp hu hv, Real.log_exp, neg_neg]
 
-/-- The square of the gluing parameter is `v² (1 - u²) / (u² (1 - v²))` where `u² ≤ 1` and
-`v² ≤ 1`. -/
+/-- The square of the gluing parameter is $`v^2 (1 - u^2) / (u^2 (1 - v^2))` where $`u^2 \le 1` and
+$`v^2 \le 1`. -/
 theorem sq_triangleBaseGluingParameter {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ^ 2 ≤ 1)
     (hv : z.snd ^ 2 ≤ 1) :
     triangleBaseGluingParameter z ^ 2 =
@@ -136,7 +148,7 @@ theorem sq_triangleBaseGluingParameter {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ^
   rw [triangleBaseGluingParameter, div_pow, mul_pow, mul_pow, Real.sq_sqrt (by linarith),
     Real.sq_sqrt (by linarith)]
 
-/-- **The gluing parameter is a first integral** of the flow on the closed square `[0, 1]²`, in
+/-- *The gluing parameter is a first integral* of the flow on the closed square $`[0, 1]^2`, in
 particular on the whole triangle. -/
 @[simp]
 theorem triangleBaseGluingParameter_triangleBaseFlow (C s : ℝ) {z : WithLp 2 (ℝ × ℝ)}
@@ -161,8 +173,8 @@ theorem triangleBaseGluingParameter_triangleBaseFlow (C s : ℝ) {z : WithLp 2 (
   rw [triangleBaseGluingParameter_eq_exp hu' hv', triangleBaseGluingParameter_eq_exp hu'' hv'',
     triangleBaseOrbitParameter_triangleBaseFlow C s hu' hv']
 
-/-- **The gluing parameter classifies the orbits.** For `C ≠ 0`, two points of the open square
-`(0, 1)²` lie on the same flow line exactly when their gluing parameters agree. -/
+/-- *The gluing parameter classifies the orbits.* For $`C \ne 0`, two points of the open square
+$`(0, 1)^2` lie on the same flow line exactly when their gluing parameters agree. -/
 theorem exists_triangleBaseFlow_eq_iff_triangleBaseGluingParameter_eq (hC : C ≠ 0)
     {z w : WithLp 2 (ℝ × ℝ)} (hzu : z.fst ∈ Ioo 0 1) (hzv : z.snd ∈ Ioo 0 1)
     (hwu : w.fst ∈ Ioo 0 1) (hwv : w.snd ∈ Ioo 0 1) :
@@ -171,14 +183,14 @@ theorem exists_triangleBaseFlow_eq_iff_triangleBaseGluingParameter_eq (hC : C �
   rw [exists_triangleBaseFlow_eq_iff hC hzu hzv hwu hwv, triangleBaseGluingParameter_eq_exp hzu hzv,
     triangleBaseGluingParameter_eq_exp hwu hwv, Real.exp_eq_exp, neg_inj]
 
-/-- The gluing parameter is continuous where `u ≠ 0` and `v² < 1`, in particular on the triangle
-away from the source `(0, 0)` and the sink `(1, 1)`. -/
+/-- The gluing parameter is continuous where $`u \ne 0` and $`v^2 < 1`, in particular on the
+triangle away from the source $`(0, 0)` and the sink $`(1, 1)`. -/
 theorem continuousOn_triangleBaseGluingParameter :
     ContinuousOn triangleBaseGluingParameter {z | z.fst ≠ 0 ∧ z.snd ^ 2 < 1} :=
   ContinuousOn.div (by fun_prop) (by fun_prop) fun z hz ↦
     mul_ne_zero hz.1 (Real.sqrt_pos.2 (by linarith [hz.2])).ne'
 
-/-- On the triangle the gluing parameter lies in `[0, 1]`. -/
+/-- On the triangle the gluing parameter lies in $`[0, 1]`. -/
 theorem triangleBaseGluingParameter_mem_Icc {z : WithLp 2 (ℝ × ℝ)} (hz : z ∈ triangleBase) :
     triangleBaseGluingParameter z ∈ Icc 0 1 := by
   obtain ⟨hv0, hvu, hu1⟩ := mem_triangleBase.1 hz
@@ -191,8 +203,8 @@ theorem triangleBaseGluingParameter_mem_Icc {z : WithLp 2 (ℝ × ℝ)} (hz : z 
   have := pow_le_pow_left₀ hv0 hvu 2
   exact mul_le_mul hvu (Real.sqrt_le_sqrt (by linarith)) (Real.sqrt_nonneg _) hu.le
 
-/-- On the triangle the gluing parameter vanishes exactly on the broken orbit, the edges `v = 0`
-and `u = 1`. -/
+/-- On the triangle the gluing parameter vanishes exactly on the broken orbit, the edges $`v = 0`
+and $`u = 1`. -/
 theorem triangleBaseGluingParameter_eq_zero_iff {z : WithLp 2 (ℝ × ℝ)} (hz : z ∈ triangleBase) :
     triangleBaseGluingParameter z = 0 ↔ z.snd = 0 ∨ z.fst = 1 := by
   rw [mem_triangleBase] at hz
@@ -208,7 +220,7 @@ theorem triangleBaseGluingParameter_eq_zero_iff {z : WithLp 2 (ℝ × ℝ)} (hz 
     Real.sqrt_eq_zero', sub_nonpos]
   refine or_congr_right ⟨fun h ↦ le_antisymm hz.2.2 (by nlinarith), fun h ↦ by rw [h]; norm_num⟩
 
-/-- On the triangle away from the source and the sink, the gluing parameter equals `1` exactly on
+/-- On the triangle away from the source and the sink, the gluing parameter equals $`1` exactly on
 the diagonal. -/
 theorem triangleBaseGluingParameter_eq_one_iff {z : WithLp 2 (ℝ × ℝ)} (hz : z ∈ triangleBase)
     (hu : 0 < z.fst) (hv : z.snd < 1) :
@@ -227,7 +239,7 @@ theorem triangleBaseGluingParameter_eq_one_iff {z : WithLp 2 (ℝ × ℝ)} (hz :
       _ < z.fst * √(1 - z.snd ^ 2) := mul_lt_mul_of_pos_right hlt hv1
   exact this.ne h
 
-/-- On the triangle the gluing parameter is positive exactly on the open square `(0, 1)²`, where
+/-- On the triangle the gluing parameter is positive exactly on the open square $`(0, 1)^2`, where
 the source-to-sink orbits run. -/
 theorem triangleBaseGluingParameter_pos_iff {z : WithLp 2 (ℝ × ℝ)} (hz : z ∈ triangleBase) :
     0 < triangleBaseGluingParameter z ↔ z.fst ∈ Ioo 0 1 ∧ z.snd ∈ Ioo 0 1 := by
@@ -242,12 +254,12 @@ theorem triangleBaseGluingParameter_pos_iff {z : WithLp 2 (ℝ × ℝ)} (hz : z 
   · rintro ⟨hu', hv'⟩
     exact ⟨hv'.1.ne', hu'.2.ne⟩
 
-/-! ### Evaluation on the slice `u = c` -/
+/-! ### Evaluation on the slice $`u = c` -/
 
-/-- The point `(c, c σ / √(1 - c² + c² σ²))` on the slice `u = c` of the orbit with gluing
-parameter `σ`. For `0 < c < 1` and `σ ∈ [0, 1]` it runs over the slice of the triangle, from the
-point `(c, 0)` of the broken orbit at `σ = 0` to the diagonal point `(c, c)` at `σ = 1`
-(`TauCeti.bijOn_triangleBaseFstSlice`). -/
+/-- The point $`(c, c \sigma / \sqrt{1 - c^2 + c^2 \sigma^2})` on the slice $`u = c` of the orbit
+with gluing parameter {lean}`σ`. For $`0 < c < 1` and $`\sigma \in [0, 1]` it runs over the slice of
+the triangle, from the point $`(c, 0)` of the broken orbit at $`\sigma = 0` to the diagonal point
+$`(c, c)` at $`\sigma = 1` ({forward}`TauCeti.bijOn_triangleBaseFstSlice`). -/
 noncomputable def triangleBaseFstSlice (c σ : ℝ) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (c, c * σ / √(1 - c ^ 2 + c ^ 2 * σ ^ 2))
 
@@ -259,12 +271,12 @@ theorem snd_triangleBaseFstSlice (c σ : ℝ) :
     (triangleBaseFstSlice c σ).snd = c * σ / √(1 - c ^ 2 + c ^ 2 * σ ^ 2) :=
   (rfl)
 
-/-- At `σ = 0` the slice `u = c` meets the broken orbit, at `(c, 0)`. -/
+/-- At $`\sigma = 0` the slice $`u = c` meets the broken orbit, at $`(c, 0)`. -/
 @[simp]
 theorem triangleBaseFstSlice_zero (c : ℝ) : triangleBaseFstSlice c 0 = WithLp.toLp 2 (c, 0) := by
   simp [triangleBaseFstSlice]
 
-/-- At `σ = 1` the slice `u = c` meets the diagonal, at `(c, c)`. -/
+/-- At $`\sigma = 1` the slice $`u = c` meets the diagonal, at $`(c, c)`. -/
 @[simp]
 theorem triangleBaseFstSlice_one (c : ℝ) : triangleBaseFstSlice c 1 = WithLp.toLp 2 (c, c) := by
   simp [triangleBaseFstSlice]
@@ -273,15 +285,16 @@ private theorem one_sub_sq_add_pos {c : ℝ} (hc : c ^ 2 < 1) (σ : ℝ) :
     0 < 1 - c ^ 2 + c ^ 2 * σ ^ 2 := by
   nlinarith [sq_nonneg (c * σ)]
 
-/-- The square of the transverse coordinate on the slice `u = c` is `c² σ² / (1 - c² + c² σ²)`: it
-vanishes to second order at the broken end, so the coordinate itself to first order. -/
+/-- The square of the transverse coordinate on the slice $`u = c` is
+$`c^2 \sigma^2 / (1 - c^2 + c^2 \sigma^2)`: it vanishes to second order at the broken end, so the
+coordinate itself to first order. -/
 theorem sq_snd_triangleBaseFstSlice {c : ℝ} (hc : c ^ 2 ≤ 1) (σ : ℝ) :
     (triangleBaseFstSlice c σ).snd ^ 2 = c ^ 2 * σ ^ 2 / (1 - c ^ 2 + c ^ 2 * σ ^ 2) := by
   rw [snd_triangleBaseFstSlice, div_pow, mul_pow,
     Real.sq_sqrt (by nlinarith [sq_nonneg (c * σ)])]
 
-/-- **The evaluation on the slice `u = c` is smooth** in the gluing parameter, including at the
-broken end `σ = 0`. -/
+/-- *The evaluation on the slice $`u = c` is smooth* in the gluing parameter, including at the
+broken end $`\sigma = 0`. -/
 theorem contDiff_triangleBaseFstSlice {n : WithTop ℕ∞} {c : ℝ} (hc : c ^ 2 < 1) :
     ContDiff ℝ n (triangleBaseFstSlice c) := by
   have hs : ContDiff ℝ n fun σ : ℝ ↦ √(1 - c ^ 2 + c ^ 2 * σ ^ 2) :=
@@ -291,8 +304,9 @@ theorem contDiff_triangleBaseFstSlice {n : WithTop ℕ∞} {c : ℝ} (hc : c ^ 2
     (contDiff_const.mul contDiff_id).div hs fun σ ↦ (Real.sqrt_pos.2 (one_sub_sq_add_pos hc σ)).ne'
   exact (WithLp.contDiff_toLp (p := 2)).comp (contDiff_const.prodMk hv)
 
-/-- **The slice `u = c` is transverse to the broken end**: the transverse coordinate `v` has
-derivative `c / √(1 - c²)` in the gluing parameter at `σ = 0`, which is nonzero for `c ≠ 0`. -/
+/-- *The slice $`u = c` is transverse to the broken end*: the transverse coordinate $`v` has
+derivative $`c / \sqrt{1 - c^2}` in the gluing parameter at $`\sigma = 0`, which is nonzero for
+$`c \ne 0`. -/
 theorem hasDerivAt_snd_triangleBaseFstSlice_zero {c : ℝ} (hc : c ^ 2 < 1) :
     HasDerivAt (fun σ ↦ (triangleBaseFstSlice c σ).snd) (c / √(1 - c ^ 2)) 0 := by
   have h1 : 0 < 1 - c ^ 2 := by linarith
@@ -306,7 +320,7 @@ theorem hasDerivAt_snd_triangleBaseFstSlice_zero {c : ℝ} (hc : c ^ 2 < 1) :
   field_simp
   rw [Real.sq_sqrt h1.le]
 
-/-- **The gluing parameter inverts the evaluation on the slice `u = c`.** -/
+/-- *The gluing parameter inverts the evaluation on the slice $`u = c`.* -/
 @[simp]
 theorem triangleBaseGluingParameter_triangleBaseFstSlice {c : ℝ} (hc₀ : c ≠ 0) (hc₁ : c ^ 2 < 1)
     (σ : ℝ) : triangleBaseGluingParameter (triangleBaseFstSlice c σ) = σ := by
@@ -319,7 +333,7 @@ theorem triangleBaseGluingParameter_triangleBaseFstSlice {c : ℝ} (hc₀ : c �
     snd_triangleBaseFstSlice]
   field_simp
 
-/-- **Every point of a slice `u = c` is the evaluation of its gluing parameter.** -/
+/-- *Every point of a slice $`u = c` is the evaluation of its gluing parameter.* -/
 theorem triangleBaseFstSlice_triangleBaseGluingParameter {z : WithLp 2 (ℝ × ℝ)}
     (hu₀ : z.fst ≠ 0) (hu₁ : z.fst ^ 2 < 1) (hv : z.snd ^ 2 < 1) :
     triangleBaseFstSlice z.fst (triangleBaseGluingParameter z) = z := by
@@ -334,8 +348,8 @@ theorem triangleBaseFstSlice_triangleBaseGluingParameter {z : WithLp 2 (ℝ × �
   rw [snd_triangleBaseFstSlice, hD, Real.sqrt_div' _ h1v.le, triangleBaseGluingParameter]
   field_simp
 
-/-- The evaluation on the slice `u = c`, for `0 < c < 1` and `0 < σ`, lies in the open square
-`(0, 1)²`, where the source-to-sink orbits run. -/
+/-- The evaluation on the slice $`u = c`, for $`0 < c < 1` and $`0 < \sigma`, lies in the open
+square $`(0, 1)^2`, where the source-to-sink orbits run. -/
 theorem snd_triangleBaseFstSlice_mem_Ioo {c σ : ℝ} (hc : c ∈ Ioo 0 1) (hσ : 0 < σ) :
     (triangleBaseFstSlice c σ).snd ∈ Ioo 0 1 := by
   have hc₁ : c ^ 2 < 1 := pow_lt_one₀ hc.1.le hc.2 two_ne_zero
@@ -345,8 +359,8 @@ theorem snd_triangleBaseFstSlice_mem_Ioo {c σ : ℝ} (hc : c ∈ Ioo 0 1) (hσ 
     (div_lt_one (Real.sqrt_pos.2 hD)).2 ((Real.lt_sqrt (mul_pos hc.1 hσ).le).2 ?_)⟩
   nlinarith
 
-/-- **The slice `u = c` fills the interval of orbits.** For `0 < c < 1`, the evaluation on the
-slice `u = c` is a bijection from `[0, 1]` onto the points of the triangle with `u = c`; the
+/-- *The slice $`u = c` fills the interval of orbits.* For $`0 < c < 1`, the evaluation on the
+slice $`u = c` is a bijection from $`[0, 1]` onto the points of the triangle with $`u = c`; the
 gluing parameter is its inverse. -/
 theorem bijOn_triangleBaseFstSlice {c : ℝ} (hc : c ∈ Ioo 0 1) :
     BijOn (triangleBaseFstSlice c) (Icc 0 1) {z | z ∈ triangleBase ∧ z.fst = c} := by
@@ -367,8 +381,8 @@ theorem bijOn_triangleBaseFstSlice {c : ℝ} (hc : c ∈ Ioo 0 1) :
       triangleBaseFstSlice_triangleBaseGluingParameter hc.1.ne' hc₁ ?_⟩
     nlinarith [hz'.1, hz'.2.1, hc.2]
 
-/-- On the slice `u = c`, the orbit parameter of the orbit with gluing parameter `σ > 0` is
-`-log σ`. -/
+/-- On the slice $`u = c`, the orbit parameter of the orbit with gluing parameter $`\sigma > 0` is
+$`-\log \sigma`. -/
 theorem triangleBaseOrbitParameter_triangleBaseFstSlice {c σ : ℝ} (hc : c ∈ Ioo 0 1)
     (hσ : 0 < σ) : triangleBaseOrbitParameter (triangleBaseFstSlice c σ) = -Real.log σ := by
   have hc₁ : c ^ 2 < 1 := pow_lt_one₀ hc.1.le hc.2 two_ne_zero
@@ -376,12 +390,12 @@ theorem triangleBaseOrbitParameter_triangleBaseFstSlice {c σ : ℝ} (hc : c ∈
     (z := triangleBaseFstSlice c σ) hc (snd_triangleBaseFstSlice_mem_Ioo hc hσ),
     triangleBaseGluingParameter_triangleBaseFstSlice hc.1.ne' hc₁]
 
-/-! ### Evaluation on the slice `v = c` -/
+/-! ### Evaluation on the slice $`v = c` -/
 
-/-- The point `(c / √(c² + (1 - c²) σ²), c)` on the slice `v = c` of the orbit with gluing
-parameter `|σ|`. For `0 < c < 1` and `σ ∈ [0, 1]` it runs over the slice of the triangle, from
-the point `(1, c)` of the broken orbit at `σ = 0` to the diagonal point `(c, c)` at `σ = 1`
-(`TauCeti.bijOn_triangleBaseSndSlice`). -/
+/-- The point $`(c / \sqrt{c^2 + (1 - c^2) \sigma^2}, c)` on the slice $`v = c` of the orbit with
+gluing parameter $`|\sigma|`. For $`0 < c < 1` and $`\sigma \in [0, 1]` it runs over the slice of
+the triangle, from the point $`(1, c)` of the broken orbit at $`\sigma = 0` to the diagonal point
+$`(c, c)` at $`\sigma = 1` ({forward}`TauCeti.bijOn_triangleBaseSndSlice`). -/
 noncomputable def triangleBaseSndSlice (c σ : ℝ) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (c / √(c ^ 2 + (1 - c ^ 2) * σ ^ 2), c)
 
@@ -393,17 +407,17 @@ theorem fst_triangleBaseSndSlice (c σ : ℝ) :
 theorem snd_triangleBaseSndSlice (c σ : ℝ) : (triangleBaseSndSlice c σ).snd = c :=
   (rfl)
 
-/-- For `0 < c`, at `σ = 0` the slice `v = c` meets the broken orbit, at `(1, c)`. -/
+/-- For $`0 < c`, at $`\sigma = 0` the slice $`v = c` meets the broken orbit, at $`(1, c)`. -/
 theorem triangleBaseSndSlice_zero {c : ℝ} (hc : 0 < c) :
     triangleBaseSndSlice c 0 = WithLp.toLp 2 (1, c) := by
   simp [triangleBaseSndSlice, Real.sqrt_sq hc.le, hc.ne']
 
-/-- At `σ = 1` the slice `v = c` meets the diagonal, at `(c, c)`. -/
+/-- At $`\sigma = 1` the slice $`v = c` meets the diagonal, at $`(c, c)`. -/
 @[simp]
 theorem triangleBaseSndSlice_one (c : ℝ) : triangleBaseSndSlice c 1 = WithLp.toLp 2 (c, c) := by
   simp [triangleBaseSndSlice]
 
-/-- The evaluation on the slice `v = c` is even in the gluing parameter. -/
+/-- The evaluation on the slice $`v = c` is even in the gluing parameter. -/
 @[simp]
 theorem triangleBaseSndSlice_neg (c σ : ℝ) :
     triangleBaseSndSlice c (-σ) = triangleBaseSndSlice c σ := by
@@ -413,8 +427,8 @@ private theorem sq_add_one_sub_sq_pos {c : ℝ} (hc₀ : c ≠ 0) (hc₁ : c ^ 2
     0 < c ^ 2 + (1 - c ^ 2) * σ ^ 2 := by
   nlinarith [sq_pos_of_ne_zero hc₀, sq_nonneg σ]
 
-/-- **The slice `v = c` meets the broken end to second order**: on it,
-`1 - u² = (1 - c²) σ² / (c² + (1 - c²) σ²)`. -/
+/-- *The slice $`v = c` meets the broken end to second order*: on it,
+$`1 - u^2 = (1 - c^2) \sigma^2 / (c^2 + (1 - c^2) \sigma^2)`. -/
 theorem one_sub_sq_fst_triangleBaseSndSlice {c : ℝ} (hc₀ : c ≠ 0) (hc₁ : c ^ 2 ≤ 1) (σ : ℝ) :
     1 - (triangleBaseSndSlice c σ).fst ^ 2 =
       (1 - c ^ 2) * σ ^ 2 / (c ^ 2 + (1 - c ^ 2) * σ ^ 2) := by
@@ -423,8 +437,8 @@ theorem one_sub_sq_fst_triangleBaseSndSlice {c : ℝ} (hc₀ : c ≠ 0) (hc₁ :
   field_simp
   ring
 
-/-- **The evaluation on the slice `v = c` is smooth** in the gluing parameter, including at the
-broken end `σ = 0`. -/
+/-- *The evaluation on the slice $`v = c` is smooth* in the gluing parameter, including at the
+broken end $`\sigma = 0`. -/
 theorem contDiff_triangleBaseSndSlice {n : WithTop ℕ∞} {c : ℝ} (hc₀ : c ≠ 0) (hc₁ : c ^ 2 ≤ 1) :
     ContDiff ℝ n (triangleBaseSndSlice c) := by
   have hs : ContDiff ℝ n fun σ : ℝ ↦ √(c ^ 2 + (1 - c ^ 2) * σ ^ 2) :=
@@ -434,8 +448,8 @@ theorem contDiff_triangleBaseSndSlice {n : WithTop ℕ∞} {c : ℝ} (hc₀ : c 
     contDiff_const.div hs fun σ ↦ (Real.sqrt_pos.2 (sq_add_one_sub_sq_pos hc₀ hc₁ σ)).ne'
   exact (WithLp.contDiff_toLp (p := 2)).comp (hu.prodMk contDiff_const)
 
-/-- **The gluing parameter inverts the evaluation on the slice `v = c`** up to sign: the gluing
-parameter of `triangleBaseSndSlice c σ` is `|σ|`. -/
+/-- *The gluing parameter inverts the evaluation on the slice $`v = c`* up to sign: the gluing
+parameter of {lean}`triangleBaseSndSlice c σ` is $`|\sigma|`. -/
 @[simp]
 theorem triangleBaseGluingParameter_triangleBaseSndSlice {c : ℝ} (hc₀ : c ≠ 0) (hc₁ : c ^ 2 < 1)
     (σ : ℝ) : triangleBaseGluingParameter (triangleBaseSndSlice c σ) = |σ| := by
@@ -446,8 +460,8 @@ theorem triangleBaseGluingParameter_triangleBaseSndSlice {c : ℝ} (hc₀ : c �
     fst_triangleBaseSndSlice]
   field_simp
 
-/-- **Every point of a slice `v = c` with `0 < c` and `0 < u` is the evaluation of its gluing
-parameter.** -/
+/-- *Every point of a slice $`v = c` with $`0 < c` and $`0 < u` is the evaluation of its gluing
+parameter.* -/
 theorem triangleBaseSndSlice_triangleBaseGluingParameter {z : WithLp 2 (ℝ × ℝ)}
     (hu₀ : 0 < z.fst) (hu₁ : z.fst ^ 2 ≤ 1) (hv₀ : 0 < z.snd) (hv₁ : z.snd ^ 2 < 1) :
     triangleBaseSndSlice z.snd (triangleBaseGluingParameter z) = z := by
@@ -461,8 +475,8 @@ theorem triangleBaseSndSlice_triangleBaseGluingParameter {z : WithLp 2 (ℝ × �
   rw [fst_triangleBaseSndSlice, hE, Real.sqrt_sq (div_pos hv₀ hu₀).le]
   field_simp
 
-/-- The evaluation on the slice `v = c`, for `0 < c < 1` and `σ ≠ 0`, lies in the open square
-`(0, 1)²`, where the source-to-sink orbits run. -/
+/-- The evaluation on the slice $`v = c`, for $`0 < c < 1` and $`\sigma \ne 0`, lies in the open
+square $`(0, 1)^2`, where the source-to-sink orbits run. -/
 theorem fst_triangleBaseSndSlice_mem_Ioo {c σ : ℝ} (hc : c ∈ Ioo 0 1) (hσ : σ ≠ 0) :
     (triangleBaseSndSlice c σ).fst ∈ Ioo 0 1 := by
   have hc₁ : c ^ 2 < 1 := pow_lt_one₀ hc.1.le hc.2 two_ne_zero
@@ -472,8 +486,8 @@ theorem fst_triangleBaseSndSlice_mem_Ioo {c σ : ℝ} (hc : c ∈ Ioo 0 1) (hσ 
     (div_lt_one (Real.sqrt_pos.2 hE)).2 ((Real.lt_sqrt hc.1.le).2 ?_)⟩
   nlinarith [sq_pos_of_ne_zero hσ]
 
-/-- **The slice `v = c` fills the interval of orbits.** For `0 < c < 1`, the evaluation on the
-slice `v = c` is a bijection from `[0, 1]` onto the points of the triangle with `v = c`; the
+/-- *The slice $`v = c` fills the interval of orbits.* For $`0 < c < 1`, the evaluation on the
+slice $`v = c` is a bijection from $`[0, 1]` onto the points of the triangle with $`v = c`; the
 gluing parameter is its inverse. -/
 theorem bijOn_triangleBaseSndSlice {c : ℝ} (hc : c ∈ Ioo 0 1) :
     BijOn (triangleBaseSndSlice c) (Icc 0 1) {z | z ∈ triangleBase ∧ z.snd = c} := by
@@ -499,8 +513,8 @@ theorem bijOn_triangleBaseSndSlice {c : ℝ} (hc : c ∈ Ioo 0 1) :
       triangleBaseSndSlice_triangleBaseGluingParameter hu ?_ hc.1 hc₁⟩
     nlinarith [hz'.2.2]
 
-/-- On the slice `v = c`, the orbit parameter of the orbit through the evaluation at `σ ≠ 0` is
-`-log |σ|`. -/
+/-- On the slice $`v = c`, the orbit parameter of the orbit through the evaluation at
+$`\sigma \ne 0` is $`-\log |\sigma|`. -/
 theorem triangleBaseOrbitParameter_triangleBaseSndSlice {c σ : ℝ} (hc : c ∈ Ioo 0 1)
     (hσ : σ ≠ 0) : triangleBaseOrbitParameter (triangleBaseSndSlice c σ) = -Real.log |σ| := by
   have hc₁ : c ^ 2 < 1 := pow_lt_one₀ hc.1.le hc.2 two_ne_zero
@@ -508,9 +522,9 @@ theorem triangleBaseOrbitParameter_triangleBaseSndSlice {c σ : ℝ} (hc : c ∈
     (z := triangleBaseSndSlice c σ) (fst_triangleBaseSndSlice_mem_Ioo hc hσ) hc,
     triangleBaseGluingParameter_triangleBaseSndSlice hc.1.ne' hc₁]
 
-/-- **The two slices give the same chart of the orbit interval.** For `C ≠ 0`, `0 < c, c' < 1`
-and `0 < σ`, the point with gluing parameter `σ` on the slice `u = c` flows to the point with
-gluing parameter `σ` on the slice `v = c'`. -/
+/-- *The two slices give the same chart of the orbit interval.* For $`C \ne 0`, $`0 < c, c' < 1` and
+$`0 < \sigma`, the point with gluing parameter {lean}`σ` on the slice $`u = c` flows to the point
+with gluing parameter {lean}`σ` on the slice $`v = c'`. -/
 theorem exists_triangleBaseFlow_triangleBaseFstSlice_eq_triangleBaseSndSlice (hC : C ≠ 0)
     {c c' σ : ℝ} (hc : c ∈ Ioo 0 1) (hc' : c' ∈ Ioo 0 1) (hσ : 0 < σ) :
     ∃ s, triangleBaseFlow C s (triangleBaseFstSlice c σ) = triangleBaseSndSlice c' σ := by

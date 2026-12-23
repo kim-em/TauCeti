@@ -9,44 +9,52 @@ public import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
 public import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 public import TauCeti.Analysis.Calculus.Morse.Index
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate critical points of separated sums of functions of one variable
 
-For a finite family of functions `φ i : ℝ → ℝ`, the *separated sum* `y ↦ ∑ i, φ i (y i)` on
-`ι → ℝ` has diagonal second derivative: its Hessian quadratic form at `y` is the diagonal form
-`∑ i, φ i'' (y i) • (v i)²`, Mathlib's `QuadraticMap.weightedSumSquares` with weights the second
-derivatives of the summands. Consequently `y` is a critical point of the sum exactly when each
-`y i` is a critical point of `φ i`; it is a nondegenerate critical point exactly when, moreover,
-each second derivative `φ i'' (y i)` is nonzero; and its Morse index is the number of `i` with
-`φ i'' (y i) < 0`, by Sylvester's count `QuadraticForm.sigNeg_weightedSumSquares`. For the
-diagonal quadratic function `TauCeti.diagonalQuadratic a = ∑ i, aᵢ xᵢ² / 2`, the normal form of the
-Morse lemma, the origin is a nondegenerate critical point exactly when every `aᵢ` is nonzero, and
-the Morse index is the number of negative `aᵢ`.
+For a finite family of functions $`\varphi i : \mathbb{R} \to \mathbb{R}`, the _separated sum_
+$`y \mapsto \sum_i \varphi_i(y_i)` on $`\iota \to \mathbb{R}` has diagonal second derivative: its
+Hessian quadratic form at $`y` is the diagonal form $`\sum_i \varphi_i''(y_i) \cdot (v_i)^2`,
+Mathlib's {name}`QuadraticMap.weightedSumSquares` with weights the second derivatives of the
+summands. Consequently $`y` is a critical point of the sum exactly when each $`y_i` is a critical
+point of $`\varphi i`; it is a nondegenerate critical point exactly when, moreover, each second
+derivative $`\varphi_i''(y_i)` is nonzero; and its Morse index is the number of $`i` with
+$`\varphi_i''(y_i) < 0`, by Sylvester's count {name}`QuadraticForm.sigNeg_weightedSumSquares`. For
+the diagonal quadratic function $`\operatorname{diagonalQuadratic}(a) = \sum_i a_i x_i^2 / 2`, the
+normal form of the Morse lemma, the origin is a nondegenerate critical point exactly when every
+$`a_i` is nonzero, and the Morse index is the number of negative $`a_i`.
 
-This is the calculus behind the standard Morse function `∑ i, cos (2π xᵢ / pᵢ)` on a torus
-`∀ i, AddCircle (p i)`, whose charts have the real coordinates of the factors as coordinates. The
-binary analogue for two arbitrary summands is `TauCeti.Analysis.Calculus.Morse.Prod`.
+This is the calculus behind the standard Morse function $`\sum_i \cos(2\pi x_i / p_i)` on a torus
+$`\prod_i \operatorname{AddCircle}(p_i)`, whose charts have the real coordinates of the factors as
+coordinates. The binary analogue for two arbitrary summands is
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Prod`.
 
 The first-derivative calculus of separated sums, including their critical points
-`TauCeti.fderiv_sum_comp_eval_eq_zero_iff`, is in `TauCeti.Analysis.Calculus.FDeriv.Pi`; the
-diagonal second derivative `TauCeti.fderiv_fderiv_sum_comp_eval_apply` is in
-`TauCeti.Analysis.Calculus.SecondDerivative`.
+{name}`TauCeti.fderiv_sum_comp_eval_eq_zero_iff`, is in
+{module -checked}`TauCeti.Analysis.Calculus.FDeriv.Pi`; the diagonal second derivative
+{name}`TauCeti.fderiv_fderiv_sum_comp_eval_apply` is in
+{module}`TauCeti.Analysis.Calculus.SecondDerivative`.
 
 ## Main declarations
 
-* `TauCeti.hessianQuadraticForm_sum_comp_eval`: its Hessian quadratic form is a weighted sum of
-  squares.
-* `TauCeti.isNondegenerateCriticalPoint_sum_comp_eval_iff`: its nondegenerate critical points.
-* `TauCeti.morseIndex_sum_comp_eval`: its Morse index counts the negative second derivatives.
-* `TauCeti.isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff`,
-  `TauCeti.morseIndex_diagonalQuadratic`: the origin is a nondegenerate critical point of
-  `∑ i, aᵢ xᵢ² / 2` exactly when every `aᵢ` is nonzero, of Morse index the number of negative
-  `aᵢ`.
+* {forward}`TauCeti.hessianQuadraticForm_sum_comp_eval`: its Hessian quadratic form is a weighted
+  sum of squares.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_sum_comp_eval_iff`: its nondegenerate critical
+  points.
+* {forward}`TauCeti.morseIndex_sum_comp_eval`: its Morse index counts the negative second
+  derivatives.
+* {forward}`TauCeti.isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff`,
+  {forward}`TauCeti.morseIndex_diagonalQuadratic`: the origin is a nondegenerate critical point of
+  $`\sum_i a_i x_i^2 / 2` exactly when every $`a_i` is nonzero, of Morse index the number of
+  negative $`a_i`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -56,7 +64,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {φ : ι → ℝ → ℝ} {y : ι → ℝ}
 
-/-- **The Hessian of a separated sum is a weighted sum of squares**, with weights the second
+/-- *The Hessian of a separated sum is a weighted sum of squares*, with weights the second
 derivatives of the summands. -/
 @[simp]
 theorem hessianQuadraticForm_sum_comp_eval (hφ : ∀ i, ContDiffAt ℝ 2 (φ i) (y i)) :
@@ -65,10 +73,11 @@ theorem hessianQuadraticForm_sum_comp_eval (hφ : ∀ i, ContDiffAt ℝ 2 (φ i)
   ext v
   simp [fderiv_fderiv_sum_comp_eval_apply hφ, mul_assoc]
 
-/-- **Nondegenerate critical points of a separated sum.** For summands twice continuously
-differentiable at the coordinates of `y`, the separated sum `z ↦ ∑ i, φ i (z i)` has a
-nondegenerate critical point at `y` exactly when every `y i` is a critical point of `φ i` at which
-the second derivative of `φ i` does not vanish. -/
+/-- *Nondegenerate critical points of a separated sum.* For summands twice continuously
+differentiable at the coordinates of {lean}`y`, the separated sum
+{lean}`fun z : ι → ℝ ↦ ∑ i, φ i (z i)` has a nondegenerate critical point at {lean}`y` exactly when
+every $`y_i` is a critical point of $`\varphi i` at which the second derivative of $`\varphi i` does
+not vanish. -/
 @[simp]
 theorem isNondegenerateCriticalPoint_sum_comp_eval_iff
     (hφ : ∀ i, ContDiffAt ℝ 2 (φ i) (y i)) :
@@ -83,7 +92,7 @@ theorem isNondegenerateCriticalPoint_sum_comp_eval_iff
     hessianQuadraticForm_sum_comp_eval hφ, QuadraticMap.nondegenerate_weightedSumSquares_iff]
   simp only [hcont, true_and, forall_and, isRegular_iff_ne_zero]
 
-/-- **The Morse index of a separated sum** at a point at which every summand is twice continuously
+/-- *The Morse index of a separated sum* at a point at which every summand is twice continuously
 differentiable is the number of summands whose second derivative is negative there. -/
 @[simp]
 theorem morseIndex_sum_comp_eval (hφ : ∀ i, ContDiffAt ℝ 2 (φ i) (y i)) :
@@ -92,8 +101,8 @@ theorem morseIndex_sum_comp_eval (hφ : ∀ i, ContDiffAt ℝ 2 (φ i) (y i)) :
   rw [morseIndex_def, hessianQuadraticForm_sum_comp_eval hφ,
     QuadraticForm.sigNeg_weightedSumSquares]
 
-/-- The origin is a nondegenerate critical point of `∑ᵢ aᵢ xᵢ² / 2` exactly when every `aᵢ` is
-nonzero. -/
+/-- The origin is a nondegenerate critical point of $`\sum_i a_i x_i^2 / 2` exactly when every
+$`a_i` is nonzero. -/
 theorem isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff (a : ι → ℝ) :
     IsNondegenerateCriticalPoint (diagonalQuadratic a) 0 ↔ ∀ i, a i ≠ 0 := by
   rw [funext (diagonalQuadratic_apply a),
@@ -102,7 +111,7 @@ theorem isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff (a : ι → ℝ)
   simp only [funext (deriv_mul_sq_div_two _)]
   simp
 
-/-- The Morse index of `∑ᵢ aᵢ xᵢ² / 2` is the number of negative `aᵢ`. -/
+/-- The Morse index of $`\sum_i a_i x_i^2 / 2` is the number of negative $`a_i`. -/
 @[simp]
 theorem morseIndex_diagonalQuadratic (a x : ι → ℝ) :
     morseIndex (diagonalQuadratic a) x = (Finset.univ.filter fun i ↦ a i < 0).card := by

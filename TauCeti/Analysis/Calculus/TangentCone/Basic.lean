@@ -14,11 +14,14 @@ import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Calculus.TangentCone.Pi
 import Mathlib.Analysis.Complex.ReImTopology
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of linear subspaces and of curves
 
-Basic facts about Mathlib's tangent cone `tangentConeAt` in topological modules.
+Basic facts about Mathlib's tangent cone {name}`tangentConeAt` in topological modules.
 The subspace calculation lets flattening charts identify their model subspaces with intrinsic
 tangent spaces, while the curve lemma places velocities of invariant flows in the tangent cones
 of their invariant sets. Polyhedral cones cut out by independent linear coordinates, and their
@@ -28,36 +31,40 @@ cones, which lets chart transitions of a manifold with corners compare the corne
 
 ## Main results
 
-* `TauCeti.isClosed_tangentConeAt`: the tangent cone of any set at any point is closed.
-* `Submodule.tangentConeAt_eq`: the tangent cone of a closed subspace at one of its points is the
-  subspace itself.
-* `TauCeti.uniqueDiffOn_pi_halfSpace`: a coordinate half-space is a set of unique differentiability.
-* `ContinuousLinearMap.uniqueDiffOn_halfSpace`: a closed half-space `{a ≤ ℓ}` of a real normed
-  space is a set of unique differentiability.
-* `TauCeti.uniqueDiffOn_pi_Ici`: a closed coordinate orthant is a set of unique differentiability.
-* `TauCeti.uniqueDiffOn_preimage_Ici_of_surjective`: so is its preimage under a surjective
-  continuous linear map, and `TauCeti.uniqueDiffOn_ker_setOf_nonneg`: a face of such a cone has
-  unique derivatives within the kernel of the coordinates defining the face.
-* `TauCeti.uniqueDiffOn_setOfPred_le_im`: a closed half-plane `{z : ℂ | a ≤ z.im}` is a set of
-  unique differentiability.
-* `IsOpen.uniqueDiffOn_inter_setOf_im_nonneg`: so is its relatively open subset
-  `Ω ∩ {z | 0 ≤ z.im}`, for an open `Ω`.
-* `TauCeti.uniqueDiffOn_closedBall`: a closed ball of positive radius is a set of unique
+* {forward}`TauCeti.isClosed_tangentConeAt`: the tangent cone of any set at any point is closed.
+* {forward}`Submodule.tangentConeAt_eq`: the tangent cone of a closed subspace at one of its points
+  is the subspace itself.
+* {forward}`TauCeti.uniqueDiffOn_pi_halfSpace`: a coordinate half-space is a set of unique
   differentiability.
-* `TauCeti.mem_tangentConeAt_setOf_im_eq`: a real direction is tangent to a horizontal line in `ℂ`.
-* `IsPreconnected.uniqueDiffOn`: a preconnected set of reals containing two distinct points is a
-  set of unique differentiability.
-* `HasDerivAt.mem_tangentConeAt`: the velocity of a curve lying in a set is tangent to the set.
-* `HasFDerivWithinAt.mapsTo_posTangentConeAt`: a differential carries positive tangent cones into
-  positive tangent cones.
-* `ContinuousLinearEquiv.mem_posTangentConeAt_image_iff`: a continuous linear equivalence carries
-  positive tangent cones onto positive tangent cones.
-* `Filter.Tendsto.mem_posTangentConeAt_of_tendsto_inv_smul`: limits of positively rescaled points
-  of a set lie in its positive tangent cone.
-* `Convex.add_sub_mem_posTangentConeAt`: the positive tangent cone of a convex set `s` at `x` is
-  stable under adding the directions `y - x` towards points `y ∈ s`.
-* `TauCeti.fderiv_apply_eq_self_of_mem_tangentConeAt`: a map fixing a set has derivative the
-  identity on the tangent cone of that set.
+* {forward}`ContinuousLinearMap.uniqueDiffOn_halfSpace`: a closed half-space $`\{a \le \ell\}` of a
+  real normed space is a set of unique differentiability.
+* {forward}`TauCeti.uniqueDiffOn_pi_Ici`: a closed coordinate orthant is a set of unique
+  differentiability.
+* {forward}`TauCeti.uniqueDiffOn_preimage_Ici_of_surjective`: so is its preimage under a surjective
+  continuous linear map, and {forward}`TauCeti.uniqueDiffOn_ker_setOf_nonneg`: a face of such a cone
+  has unique derivatives within the kernel of the coordinates defining the face.
+* {forward}`TauCeti.uniqueDiffOn_setOfPred_le_im`: a closed half-plane
+  {forward_lean}`{z : ℂ | a ≤ z.im}` is a set of unique differentiability.
+* {forward}`IsOpen.uniqueDiffOn_inter_setOf_im_nonneg`: so is its relatively open subset
+  {forward_lean}`Ω ∩ {z : ℂ | 0 ≤ z.im}`, for an open $`\Omega`.
+* {forward}`TauCeti.uniqueDiffOn_closedBall`: a closed ball of positive radius is a set of unique
+  differentiability.
+* {forward}`TauCeti.mem_tangentConeAt_setOf_im_eq`: a real direction is tangent to a horizontal line
+  in $`\mathbb{C}`.
+* {forward}`IsPreconnected.uniqueDiffOn`: a preconnected set of reals containing two distinct points
+  is a set of unique differentiability.
+* {forward}`HasDerivAt.mem_tangentConeAt`: the velocity of a curve lying in a set is tangent to the
+  set.
+* {forward}`HasFDerivWithinAt.mapsTo_posTangentConeAt`: a differential carries positive tangent
+  cones into positive tangent cones.
+* {forward}`ContinuousLinearEquiv.mem_posTangentConeAt_image_iff`: a continuous linear equivalence
+  carries positive tangent cones onto positive tangent cones.
+* {forward}`Filter.Tendsto.mem_posTangentConeAt_of_tendsto_inv_smul`: limits of positively rescaled
+  points of a set lie in its positive tangent cone.
+* {forward}`Convex.add_sub_mem_posTangentConeAt`: the positive tangent cone of a convex set $`s` at
+  $`x` is stable under adding the directions $`y - x` towards points $`y \in s`.
+* {forward}`TauCeti.fderiv_apply_eq_self_of_mem_tangentConeAt`: a map fixing a set has derivative
+  the identity on the tangent cone of that set.
 -/
 
 public section
@@ -79,7 +86,7 @@ variable [DivisionRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace 𝕜] [TopologicalSpace E] [ContinuousSMul 𝕜 E]
   [(𝓝[≠] (0 : 𝕜)).NeBot]
 
-/-- Over a division ring where `0` is not isolated, the tangent cone of a closed submodule
+/-- Over a division ring where $`0` is not isolated, the tangent cone of a closed submodule
 at one of its points is the submodule itself. -/
 @[simp]
 theorem tangentConeAt_eq (L : Submodule 𝕜 E) (hL : IsClosed (L : Set E)) {x : E} (hx : x ∈ L) :
@@ -96,8 +103,8 @@ end Submodule
 variable [NontriviallyNormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul 𝕜 E]
 
-/-- The velocity of a curve which stays in a set `S` near time `t` lies in the tangent cone of `S`
-at the point reached at time `t`. -/
+/-- The velocity of a curve which stays in a set {lean}`S` near time {lean}`t` lies in the tangent
+cone of {lean}`S` at the point reached at time {lean}`t`. -/
 theorem HasDerivAt.mem_tangentConeAt {γ : 𝕜 → E} {v : E} {t : 𝕜} {S : Set E}
     (hγ : HasDerivAt γ v t) (hS : ∀ᶠ s in 𝓝 t, γ s ∈ S) : v ∈ tangentConeAt 𝕜 S (γ t) := by
   refine mem_tangentConeAt_of_seq (𝓝[≠] t) (fun s ↦ (s - t)⁻¹) (fun s ↦ γ s - γ t) ?_ ?_ ?_
@@ -125,8 +132,8 @@ theorem TauCeti.uniqueDiffOn_pi_halfSpace {ι : Type*} (i : ι) (a : ℝ) :
   exact mem_of_superset ((isOpen_lt continuous_const (continuous_apply i)).mem_nhds ha)
     fun x hx ↦ hx.le
 
-/-- A closed half-space `{x | a ≤ ℓ x}` of a real normed space has unique derivatives, including
-on its boundary hyperplane. -/
+/-- A closed half-space {lean}`{x | a ≤ ℓ x}` of a real normed space has unique derivatives,
+including on its boundary hyperplane. -/
 theorem ContinuousLinearMap.uniqueDiffOn_halfSpace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (ℓ : E →L[ℝ] ℝ) (a : ℝ) : UniqueDiffOn ℝ {x | a ≤ ℓ x} := by
   by_cases hℓ : ℓ = 0
@@ -140,14 +147,15 @@ theorem ContinuousLinearMap.uniqueDiffOn_halfSpace {E : Type*} [NormedAddCommGro
       ((isOpen_lt continuous_const ℓ.continuous).mem_nhds ?_) fun x (hx : a < ℓ x) ↦ hx.le⟩
   simp [div_mul_cancel₀ _ hw]
 
-/-- A closed coordinate orthant `{x | ∀ i, a i ≤ x i}` has unique derivatives, including at its
-corners. -/
+/-- A closed coordinate orthant {lean}`{x : ι → ℝ | ∀ i, a i ≤ x i}` has unique derivatives,
+including at its corners. -/
 theorem TauCeti.uniqueDiffOn_pi_Ici {ι : Type*} (a : ι → ℝ) : UniqueDiffOn ℝ (Ici a) := by
   rw [← pi_univ_Ici]
   exact UniqueDiffOn.univ_pi fun i ↦ uniqueDiffOn_Ici (a i)
 
-/-- The preimage of a closed orthant `{u | ∀ i, a i ≤ u i}` of finitely many real coordinates under
-a surjective continuous linear map has unique derivatives, including at its corners. -/
+/-- The preimage of a closed orthant {lean}`{u : ι → ℝ | ∀ i, a i ≤ u i}` of finitely many real
+coordinates under a surjective continuous linear map has unique derivatives, including at its
+corners. -/
 theorem TauCeti.uniqueDiffOn_preimage_Ici_of_surjective {E ι : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Finite ι] {q : E →L[ℝ] ι → ℝ} (hq : Function.Surjective q)
     (a : ι → ℝ) : UniqueDiffOn ℝ (q ⁻¹' Ici a) := by
@@ -161,10 +169,10 @@ theorem TauCeti.uniqueDiffOn_preimage_Ici_of_surjective {E ι : Type*} [NormedAd
   refine ⟨w, interior_maximal hsub hopen fun i _ ↦ ?_⟩
   simp [hw]
 
-/-- Let `q` be a surjective continuous linear map to finitely many real coordinates and `t` a set
-of these coordinates. In the kernel of the coordinates in `t`, the cone on which every coordinate
-of `q` is nonnegative has unique derivatives, including at its vertex `0`. This cone is the face of
-`q ⁻¹' Ici 0` on which the coordinates in `t` vanish. -/
+/-- Let {lean}`q` be a surjective continuous linear map to finitely many real coordinates and
+{lean}`t` a set of these coordinates. In the kernel of the coordinates in {lean}`t`, the cone on
+which every coordinate of {lean}`q` is nonnegative has unique derivatives, including at its vertex
+$`0`. This cone is the face of {lean}`q ⁻¹' Ici 0` on which the coordinates in {lean}`t` vanish. -/
 theorem TauCeti.uniqueDiffOn_ker_setOf_nonneg {E ι : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Finite ι] {q : E →L[ℝ] ι → ℝ} (hq : Function.Surjective q) (t : Set ι) :
     UniqueDiffOn ℝ
@@ -188,13 +196,14 @@ theorem TauCeti.uniqueDiffOn_ker_setOf_nonneg {E ι : Type*} [NormedAddCommGroup
   · exact (ContinuousLinearMap.mem_ker_pi_proj_comp.mp v.property i hi).ge
   · exact h ⟨i, hi⟩
 
-/-- A closed half-plane `{z : ℂ | a ≤ z.im}` has unique derivatives, including on its boundary. -/
+/-- A closed half-plane {lean}`{z : ℂ | a ≤ z.im}` has unique derivatives, including on its
+boundary. -/
 theorem TauCeti.uniqueDiffOn_setOfPred_le_im (a : ℝ) : UniqueDiffOn ℝ {z : ℂ | a ≤ z.im} :=
   uniqueDiffOn_convex (convex_halfSpace_im_ge a)
     ⟨Complex.I * (a + 1), by rw [Complex.interior_setOfPred_le_im]; simp⟩
 
-/-- The relatively open subset `Ω ∩ {z | 0 ≤ z.im}` of the closed upper half-plane, for an open
-`Ω ⊆ ℂ`, is a set of unique differentiability. -/
+/-- The relatively open subset {lean}`Ω ∩ {z | 0 ≤ z.im}` of the closed upper half-plane, for an
+open $`\Omega \subseteq \mathbb{C}`, is a set of unique differentiability. -/
 theorem IsOpen.uniqueDiffOn_inter_setOf_im_nonneg {Ω : Set ℂ} (hΩ : IsOpen Ω) :
     UniqueDiffOn ℝ (Ω ∩ {z | 0 ≤ z.im}) := by
   simpa only [Set.inter_comm] using (TauCeti.uniqueDiffOn_setOfPred_le_im 0).inter hΩ
@@ -206,8 +215,8 @@ theorem TauCeti.uniqueDiffOn_closedBall {E : Type*} [NormedAddCommGroup E] [Norm
   uniqueDiffOn_convex (convex_closedBall x r)
     ⟨x, mem_interior_iff_mem_nhds.mpr (Metric.closedBall_mem_nhds x hr)⟩
 
-/-- A real direction `v` is tangent to the horizontal line `{y : ℂ | y.im = c}` at each of its
-points. -/
+/-- A real direction {lean}`v` is tangent to the horizontal line {lean}`{y : ℂ | y.im = c}` at each
+of its points. -/
 theorem TauCeti.mem_tangentConeAt_setOf_im_eq {c : ℝ} {v w : ℂ} (hw : w.im = c) (hv : v.im = 0) :
     v ∈ tangentConeAt ℝ {y : ℂ | y.im = c} w := by
   have hseg : segment ℝ w (w + v) ⊆ {y : ℂ | y.im = c} := by
@@ -223,7 +232,8 @@ theorem IsPreconnected.uniqueDiffOn {s : Set ℝ} (hs : IsPreconnected s) {a b :
     simpa only [uIcc, interior_Icc] using interior_mono (hs.ordConnected.uIcc_subset ha hb)
 
 /-- The differential of a map carries the positive tangent cone of a set into the positive tangent
-cone of its image. This is the positive-cone form of `HasFDerivWithinAt.mapsTo_tangent_cone`. -/
+cone of its image. This is the positive-cone form of {name}`HasFDerivWithinAt.mapsTo_tangent_cone`.
+-/
 -- The proof follows Mathlib's proof of `HasFDerivWithinAt.mapsTo_tangent_cone`.
 theorem HasFDerivWithinAt.mapsTo_posTangentConeAt {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {f' : E →L[ℝ] F}
@@ -238,8 +248,8 @@ theorem HasFDerivWithinAt.mapsTo_posTangentConeAt {E F : Type*} [NormedAddCommGr
   · exact hds.mono fun n hn ↦ ⟨x + d n, hn, by simp⟩
   · exact h.lim hd₀ hds hcd
 
-/-- A continuous linear equivalence `e` identifies the positive tangent cone of `e '' s` at `e x`
-with the image of the positive tangent cone of `s` at `x`. -/
+/-- A continuous linear equivalence {lean}`e` identifies the positive tangent cone of $`e '' s` at
+{lean}`e x` with the image of the positive tangent cone of {lean}`s` at {lean}`x`. -/
 @[simp]
 theorem ContinuousLinearEquiv.mem_posTangentConeAt_image_iff {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (e : E ≃L[ℝ] F) {s : Set E}
@@ -247,8 +257,9 @@ theorem ContinuousLinearEquiv.mem_posTangentConeAt_image_iff {E F : Type*} [Norm
   refine ⟨fun h ↦ ?_, fun h ↦ e.hasFDerivAt.hasFDerivWithinAt.mapsTo_posTangentConeAt h⟩
   simpa [e.symm_image_image] using e.symm.hasFDerivAt.hasFDerivWithinAt.mapsTo_posTangentConeAt h
 
-/-- **Blow-up limits lie in the positive tangent cone.** If `z n ∈ S` eventually, `λ n → 0⁺` and
-`(λ n)⁻¹ • (z n - x) → w`, then `w` belongs to the positive tangent cone of `S` at `x`. -/
+/-- *Blow-up limits lie in the positive tangent cone.* If $`z n \in S` eventually,
+$`\lambda(n) \to 0^+` and $`\lambda(n)^{-1} \cdot (z(n) - x) \to w`, then {lean}`w` belongs to the
+positive tangent cone of {lean}`S` at {lean}`x`. -/
 theorem Filter.Tendsto.mem_posTangentConeAt_of_tendsto_inv_smul {P α : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {S : Set P} {x w : P} {l : Filter α} [l.NeBot] {lam : α → ℝ}
     {z : α → P} (hlam : Tendsto lam l (𝓝[>] 0)) (hz : ∀ᶠ n in l, z n ∈ S)
@@ -265,10 +276,10 @@ theorem Filter.Tendsto.mem_posTangentConeAt_of_tendsto_inv_smul {P α : Type*} [
   · refine hw.congr' (hpos.mono fun n hn ↦ ?_)
     simp only [NNReal.smul_def, Real.coe_toNNReal _ (inv_nonneg.2 hn.le)]
 
-/-- The positive tangent cone of a convex set `s` at `x ∈ s` is stable under adding the direction
-`y - x` towards any `y ∈ s`: if `v` is a positive tangent vector of `s` at `x`, so is
-`v + (y - x)`. Together with the inclusion of `s - x`, this is the convex cone structure of the
-positive tangent cone of a convex set. -/
+/-- The positive tangent cone of a convex set {lean}`s` at $`x \in s` is stable under adding the
+direction $`y - x` towards any $`y \in s`: if {lean}`v` is a positive tangent vector of {lean}`s` at
+{lean}`x`, so is $`v + (y - x)`. Together with the inclusion of $`s - x`, this is the convex cone
+structure of the positive tangent cone of a convex set. -/
 theorem Convex.add_sub_mem_posTangentConeAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) {x y v : E} (hx : x ∈ s) (hy : y ∈ s)
     (hv : v ∈ posTangentConeAt s x) : v + (y - x) ∈ posTangentConeAt s x := by
@@ -311,8 +322,8 @@ theorem Convex.add_sub_mem_posTangentConeAt {E : Type*} [NormedAddCommGroup E]
   · refine hcd'.congr fun p ↦ ?_
     rw [NNReal.smul_def, smul_smul, mul_inv_cancel₀ (hc'pos p).ne', one_smul]
 
-/-- A map that is differentiable at `x ∈ s` and fixes every point of `s` has derivative the
-identity on the tangent cone of `s` at `x`. -/
+/-- A map that is differentiable at $`x \in s` and fixes every point of {lean}`s` has derivative the
+identity on the tangent cone of {lean}`s` at {lean}`x`. -/
 theorem TauCeti.fderiv_apply_eq_self_of_mem_tangentConeAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {s : Set E} {r : E → E} {x v : E} (hr : DifferentiableAt 𝕜 r x)
     (hrs : EqOn r id s) (hx : x ∈ s) (hv : v ∈ tangentConeAt 𝕜 s x) : fderiv 𝕜 r x v = v :=

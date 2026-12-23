@@ -13,6 +13,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 import TauCeti.Analysis.Calculus.Rademacher
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean value inequalities with an almost everywhere bound
@@ -26,11 +29,11 @@ increment is continuous in the translation.
 
 ## Main results
 
-* `LipschitzOnWith.sub_le_of_ae_segment_fderiv_le`: the inequality along one segment.
-* `LocallyLipschitzOn.sub_le_of_ae_fderiv_le`: the inequality on an open convex set, from a bound
-  at almost every point for an additive Haar measure.
+* {forward}`LipschitzOnWith.sub_le_of_ae_segment_fderiv_le`: the inequality along one segment.
+* {forward}`LocallyLipschitzOn.sub_le_of_ae_fderiv_le`: the inequality on an open convex set, from a
+  bound at almost every point for an additive Haar measure.
 
-The proof is adapted from B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>).
+The proof is adapted from B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`).
 -/
 
 public section
@@ -40,8 +43,9 @@ open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
 
-/-- If `f` is Lipschitz on the segment from `y` to `y + v` and, at almost every point of it,
-differentiable with derivative at most `c` in the direction `v`, then `f (y + v) - f y ≤ c`. -/
+/-- If {lean}`f` is Lipschitz on the segment from {lean}`y` to $`y + v` and, at almost every point
+of it, differentiable with derivative at most {lean}`c` in the direction {lean}`v`, then
+{lean}`f (y + v) - f y ≤ c`. -/
 theorem LipschitzOnWith.sub_le_of_ae_segment_fderiv_le {K : ℝ≥0} {y v : E} {c : ℝ}
     (hf : LipschitzOnWith K f (segment ℝ y (y + v)))
     (hd : ∀ᵐ t : ℝ, t ∈ Icc (0 : ℝ) 1 →
@@ -70,9 +74,10 @@ theorem LipschitzOnWith.sub_le_of_ae_segment_fderiv_le {K : ℝ≥0} {y v : E} {
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
   [μ.IsAddHaarMeasure]
 
-/-- **A mean value inequality with an almost everywhere bound.** If `f` is locally Lipschitz on an
-open convex set `V` of a finite-dimensional space and `fderiv ℝ f w (z - y) ≤ c` for almost every
-`w ∈ V`, where `y, z ∈ V`, then `f z - f y ≤ c`. -/
+/-- *A mean value inequality with an almost everywhere bound.* If {lean}`f` is locally Lipschitz on
+an open convex set {lean}`V` of a finite-dimensional space and
+$`\operatorname{fderiv}(\mathbb{R}, f, w, z - y) \le c` for almost every $`w \in V`, where
+$`y, z \in V`, then {lean}`f z - f y ≤ c`. -/
 theorem LocallyLipschitzOn.sub_le_of_ae_fderiv_le {V : Set E} (hf : LocallyLipschitzOn V f)
     (hVo : IsOpen V) (hV : Convex ℝ V) {y z : E} (hy : y ∈ V) (hz : z ∈ V) {c : ℝ}
     (hc : ∀ᵐ w ∂μ, w ∈ V → fderiv ℝ f w (z - y) ≤ c) : f z - f y ≤ c := by

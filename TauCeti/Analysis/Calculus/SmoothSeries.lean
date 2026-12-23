@@ -10,49 +10,53 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series of smooth functions
 
-This file adapts Mathlib's `contDiff_tsum` and `iteratedFDeriv_tsum` in two directions: to bounds
-on the derivatives that decay geometrically, and to summable bounds that only hold near each point.
-It also records that a sum which is locally a finite sum of functions smooth at a point is smooth
-there.
+This file adapts Mathlib's {name}`contDiff_tsum` and {name}`iteratedFDeriv_tsum` in two directions:
+to bounds on the derivatives that decay geometrically, and to summable bounds that only hold near
+each point. It also records that a sum which is locally a finite sum of functions smooth at a point
+is smooth there.
 
 ## Geometric bounds
 
-If the derivatives of order `m ≤ k` of a sequence of functions `Gⱼ` are bounded by `B m * q ^ j`
-with `0 ≤ q < 1`, then `∑ⱼ Gⱼ` is `C^k`, its derivatives through order `k` are the sums of the
-derivatives, and its `m`-th derivative is bounded by `B m / (1 - q)`.
+If the derivatives of order $`m \le k` of a sequence of functions $`G_j` are bounded by
+$`B(m) \cdot q^j` with $`0 \le q < 1`, then $`\sum_j G_j` is $`C^k`, its derivatives through order
+$`k` are the sums of the derivatives, and its $`m`-th derivative is bounded by $`B(m) / (1 - q)`.
 
-* `TauCeti.contDiff_tsum_of_norm_iteratedFDeriv_le_geometric`: the sum is `C^k`.
-* `TauCeti.iteratedFDeriv_tsum_of_norm_iteratedFDeriv_le_geometric`: its derivatives through
-  order `k` are the sums of the derivatives.
-* `TauCeti.norm_iteratedFDeriv_tsum_le_of_geometric`: the bound `B m / (1 - q)` on them.
+* {forward}`TauCeti.contDiff_tsum_of_norm_iteratedFDeriv_le_geometric`: the sum is $`C^k`.
+* {forward}`TauCeti.iteratedFDeriv_tsum_of_norm_iteratedFDeriv_le_geometric`: its derivatives
+  through order $`k` are the sums of the derivatives.
+* {forward}`TauCeti.norm_iteratedFDeriv_tsum_le_of_geometric`: the bound $`B(m) / (1 - q)` on them.
 
 ## Locally summable bounds
 
-Mathlib's `contDiff_tsum` asks for bounds on the derivatives that hold at every point. A series
-whose terms are spread over the space, such as a sum of translates, often only has summable
-bounds near each point. On a finite-dimensional real space this suffices: multiplying every term
-by a bump function equal to `1` near a point gives a series with global summable bounds, which
-agrees with the original one near that point.
+Mathlib's {name}`contDiff_tsum` asks for bounds on the derivatives that hold at every point. A
+series whose terms are spread over the space, such as a sum of translates, often only has summable
+bounds near each point. On a finite-dimensional real space this suffices: multiplying every term by
+a bump function equal to $`1` near a point gives a series with global summable bounds, which agrees
+with the original one near that point.
 
-* `TauCeti.contDiff_tsum_of_locally_summable`: a series of `C^N` functions whose derivatives of
-  every order `k ≤ N` have summable bounds on a neighbourhood of each point is `C^N`.
-* `TauCeti.iteratedFDeriv_tsum_of_locally_summable`: its derivatives through order `N` are the
-  sums of the derivatives.
+* {forward}`TauCeti.contDiff_tsum_of_locally_summable`: a series of $`C^N` functions whose
+  derivatives of every order $`k \le N` have summable bounds on a neighbourhood of each point is
+  $`C^N`.
+* {forward}`TauCeti.iteratedFDeriv_tsum_of_locally_summable`: its derivatives through order $`N` are
+  the sums of the derivatives.
 
 ## Open sets
 
-* `TauCeti.contDiffOn_one_tsum_of_isPreconnected`: a series of functions with continuous
+* {forward}`TauCeti.contDiffOn_one_tsum_of_isPreconnected`: a series of functions with continuous
   derivatives on an open preconnected set, summable at one point and with summable bounds on the
-  derivatives over the set, is `C¹` there.
+  derivatives over the set, is $`C^1` there.
 
 ## Locally finite sums
 
-* `Finset.contDiffAt_tsum_of_eventually_eq_zero`: a sum of functions smooth at `x`, all but
-  finitely many of which vanish near `x`, is smooth at `x`.
+* {forward}`Finset.contDiffAt_tsum_of_eventually_eq_zero`: a sum of functions smooth at $`x`, all
+  but finitely many of which vanish near $`x`, is smooth at $`x`.
 -/
 
 public section
@@ -65,8 +69,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F] {k : ℕ} {G : ℕ → E → F} {B : ℕ → ℝ} {q : ℝ}
 
-/-- A series of `C^k` functions whose derivatives of order `m ≤ k` are bounded by `B m * q ^ j`,
-with `0 ≤ q < 1`, has a `C^k` sum. -/
+/-- A series of $`C^k` functions whose derivatives of order $`m \le k` are bounded by
+$`B(m) \cdot q^j`, with $`0 \le q < 1`, has a $`C^k` sum. -/
 theorem contDiff_tsum_of_norm_iteratedFDeriv_le_geometric (hG : ∀ j, ContDiff 𝕜 k (G j))
     (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hbd : ∀ m ≤ k, ∀ j x, ‖iteratedFDeriv 𝕜 m (G j) x‖ ≤ B m * q ^ j) :
@@ -74,9 +78,9 @@ theorem contDiff_tsum_of_norm_iteratedFDeriv_le_geometric (hG : ∀ j, ContDiff 
   contDiff_tsum hG (fun m _ ↦ (summable_geometric_of_lt_one hq0 hq1).mul_left (B m))
     fun m j x hm ↦ hbd m (by exact_mod_cast hm) j x
 
-/-- For a series of `C^k` functions whose derivatives of order `m ≤ k` are bounded by
-`B m * q ^ j`, with `0 ≤ q < 1`, the derivatives of the sum through order `k` are the sums of the
-derivatives. -/
+/-- For a series of $`C^k` functions whose derivatives of order $`m \le k` are bounded by
+$`B(m) \cdot q^j`, with $`0 \le q < 1`, the derivatives of the sum through order {lean}`k` are the
+sums of the derivatives. -/
 theorem iteratedFDeriv_tsum_of_norm_iteratedFDeriv_le_geometric (hG : ∀ j, ContDiff 𝕜 k (G j))
     (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hbd : ∀ m ≤ k, ∀ j x, ‖iteratedFDeriv 𝕜 m (G j) x‖ ≤ B m * q ^ j) {i : ℕ} (hi : i ≤ k) :
@@ -84,9 +88,9 @@ theorem iteratedFDeriv_tsum_of_norm_iteratedFDeriv_le_geometric (hG : ∀ j, Con
   iteratedFDeriv_tsum hG (fun m _ ↦ (summable_geometric_of_lt_one hq0 hq1).mul_left (B m))
     (fun m j x hm ↦ hbd m (by exact_mod_cast hm) j x) (by exact_mod_cast hi)
 
-/-- For a series of `C^k` functions whose derivatives of order `m ≤ k` are bounded by
-`B m * q ^ j`, with `0 ≤ q < 1`, the `i`-th derivative of the sum, `i ≤ k`, is bounded by
-`B i / (1 - q)`. -/
+/-- For a series of $`C^k` functions whose derivatives of order $`m \le k` are bounded by
+$`B(m) \cdot q^j`, with $`0 \le q < 1`, the {lean}`i`-th derivative of the sum, $`i \le k`, is
+bounded by {lean}`B i / (1 - q)`. -/
 theorem norm_iteratedFDeriv_tsum_le_of_geometric (hG : ∀ j, ContDiff 𝕜 k (G j))
     (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hbd : ∀ m ≤ k, ∀ j x, ‖iteratedFDeriv 𝕜 m (G j) x‖ ≤ B m * q ^ j) {i : ℕ} (hi : i ≤ k)
@@ -159,9 +163,9 @@ private theorem exists_eventuallyEq_tsum_of_locally_summable (hf : ∀ i, ContDi
   · filter_upwards [hρ1] with x hx
     simp [g, hx]
 
-/-- **Smoothness of a series with locally summable bounds.** A series of `C^N` functions on a
-finite-dimensional real space whose derivatives of every order `k ≤ N` have summable bounds on a
-neighbourhood of each point is `C^N`. -/
+/-- *Smoothness of a series with locally summable bounds.* A series of $`C^N` functions on a
+finite-dimensional real space whose derivatives of every order $`k \le N` have summable bounds on a
+neighbourhood of each point is $`C^N`. -/
 theorem contDiff_tsum_of_locally_summable (hf : ∀ i, ContDiff ℝ N (f i))
     (h : ∀ x₀, ∃ r > 0, ∀ k : ℕ, (k : ℕ∞) ≤ N → ∃ u : ι → ℝ, Summable u ∧
       ∀ i, ∀ x ∈ Metric.ball x₀ r, ‖iteratedFDeriv ℝ k (f i) x‖ ≤ u i) :
@@ -170,9 +174,9 @@ theorem contDiff_tsum_of_locally_summable (hf : ∀ i, ContDiff ℝ N (f i))
     obtain ⟨g, -, hgf, hgs, -⟩ := exists_eventuallyEq_tsum_of_locally_summable hf h x₀
     exact hgs.contDiffAt.congr_of_eventuallyEq hgf.symm
 
-/-- **Derivatives of a series with locally summable bounds.** For a series of `C^N` functions on a
-finite-dimensional real space whose derivatives of every order `k ≤ N` have summable bounds on a
-neighbourhood of each point, the derivatives of the sum through order `N` are the sums of the
+/-- *Derivatives of a series with locally summable bounds.* For a series of $`C^N` functions on a
+finite-dimensional real space whose derivatives of every order $`k \le N` have summable bounds on a
+neighbourhood of each point, the derivatives of the sum through order {lean}`N` are the sums of the
 derivatives. -/
 theorem iteratedFDeriv_tsum_of_locally_summable (hf : ∀ i, ContDiff ℝ N (f i))
     (h : ∀ x₀, ∃ r > 0, ∀ k : ℕ, (k : ℕ∞) ≤ N → ∃ u : ι → ℝ, Summable u ∧
@@ -191,10 +195,11 @@ variable {𝕜 E F α : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedFie
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F] {f : α → E → F} {f' : α → E → E →L[𝕜] F} {u : α → ℝ} {s : Set E} {x₀ : E}
 
-/-- **A series of `C¹` functions on an open set.** Let `s` be an open preconnected set on which
-every term `f n` of a series has a continuous derivative `f' n`, bounded on `s` by `u n` with `u`
-summable. If the series converges at one point of `s`, its sum is `C¹` on `s`. Unlike
-`contDiff_tsum`, neither the terms nor the bounds are asked for outside `s`. -/
+/-- *A series of $`C^1` functions on an open set.* Let {lean}`s` be an open preconnected set on
+which every term $`f(n)` of a series has a continuous derivative $`f'(n)`, bounded on {lean}`s` by
+$`u(n)` with {lean}`u` summable. If the series converges at one point of {lean}`s`, its sum is
+$`C^1` on {lean}`s`. Unlike {name}`contDiff_tsum`, neither the terms nor the bounds are asked for
+outside {lean}`s`. -/
 theorem contDiffOn_one_tsum_of_isPreconnected (hu : Summable u) (hs : IsOpen s)
     (h's : IsPreconnected s) (hf : ∀ n x, x ∈ s → HasFDerivAt (f n) (f' n x) x)
     (hf'c : ∀ n, ContinuousOn (f' n) s) (hf' : ∀ n x, x ∈ s → ‖f' n x‖ ≤ u n) (hx₀ : x₀ ∈ s)
@@ -211,9 +216,9 @@ section Eventually
 variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} {g : ι → E → F} {x : E}
 
-/-- A sum of functions which are smooth at `x` is smooth at `x` if, on a neighbourhood of `x`,
-all but finitely many of them vanish. This makes locally finite sums of smooth functions, such as
-those built from a smooth partition of unity, smooth. -/
+/-- A sum of functions which are smooth at {lean}`x` is smooth at {lean}`x` if, on a neighbourhood
+of {lean}`x`, all but finitely many of them vanish. This makes locally finite sums of smooth
+functions, such as those built from a smooth partition of unity, smooth. -/
 theorem _root_.Finset.contDiffAt_tsum_of_eventually_eq_zero (s : Finset ι)
     (hg : ∀ j ∈ s, ContDiffAt 𝕜 n (g j) x) (hs : ∀ᶠ y in 𝓝 x, ∀ j ∉ s, g j y = 0) :
     ContDiffAt 𝕜 n (fun y => ∑' j, g j y) x :=

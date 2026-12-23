@@ -10,17 +10,20 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import TauCeti.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Topology.Order.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Touching functions have equal derivatives
 
-If two real-valued functions satisfy `g ≤ φ` near a point `x`, with equality at `x`, then
-`g - φ` has a local maximum at `x`. By Fermat's theorem, if both are differentiable at `x`,
-then their derivatives at `x` agree.
+If two real-valued functions satisfy $`g \le \varphi` near a point $`x`, with equality at $`x`, then
+$`g - \varphi` has a local maximum at $`x`. By Fermat's theorem, if both are differentiable at $`x`,
+then their derivatives at $`x` agree.
 
 ## Main results
 
-* `HasFDerivAt.eq_of_eventuallyLE`: touching functions have equal Fréchet derivatives.
+* {forward}`HasFDerivAt.eq_of_eventuallyLE`: touching functions have equal Fréchet derivatives.
 -/
 
 public section
@@ -31,8 +34,9 @@ open scoped Topology
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
   [ContinuousSMul ℝ E] {g φ : E → ℝ} {g' φ' : E →L[ℝ] ℝ} {x : E}
 
-/-- If `g ≤ φ` near `x` with equality at `x`, and both are differentiable at `x`, then their
-derivatives at `x` agree: `g - φ` has a local maximum at `x`. -/
+/-- If $`g \le \varphi` near {lean}`x` with equality at {lean}`x`, and both are differentiable at
+{lean}`x`, then their derivatives at {lean}`x` agree: $`g - \varphi` has a local maximum at
+{lean}`x`. -/
 theorem HasFDerivAt.eq_of_eventuallyLE (hg : HasFDerivAt g g' x) (hφ : HasFDerivAt φ φ' x)
     (hle : g ≤ᶠ[𝓝 x] φ) (heq : g x = φ x) : g' = φ' := by
   have hmax := TauCeti.isLocalMax_sub_of_eventuallyLE heq.symm hle

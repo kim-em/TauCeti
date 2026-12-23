@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Calculus.VectorField
 public import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a parametric pullback
 
 For a differentiable vector field and a sufficiently smooth parametric family whose inverse spatial
 Jacobian is differentiable, the derivative at a base time of its pullback is the Lie bracket
-`[V, W]` of the family's parameter velocity `V` with the pulled-back field `W`, when the family
+$`[V, W]` of the family's parameter velocity $`V` with the pulled-back field $`W`, when the family
 agrees with the identity to first order at the point. This is the vector-space calculus statement
 underlying the infinitesimal adjoint action of a Lie group.
 
 ## Main result
 
-* `VectorField.hasDerivAt_parametric_pullback`: differentiating the parametric pullback gives the
-  Lie bracket.
-* `VectorField.hasDerivAt_parametric_pullback_of_completeSpace`: the Banach-space specialization.
+* {forward}`VectorField.hasDerivAt_parametric_pullback`: differentiating the parametric pullback
+  gives the Lie bracket.
+* {forward}`VectorField.hasDerivAt_parametric_pullback_of_completeSpace`: the Banach-space
+  specialization.
 
 ## References
 
-* Sébastien Gouëzel, `Mathlib/Analysis/Calculus/VectorField.lean`, definitions
-  `VectorField.pullback` and `VectorField.lieBracket`.
+* Sébastien Gouëzel, {module}`Mathlib.Analysis.Calculus.VectorField`, definitions
+  {name}`VectorField.pullback` and {name}`VectorField.lieBracket`.
 -/
 
 public section
@@ -48,11 +52,11 @@ private theorem isInvertible_spatialFDeriv_of_eq_id {F : 𝕜 × E → E} {t₀ 
   rw [hA0]
   exact ⟨ContinuousLinearEquiv.refl 𝕜 E, rfl⟩
 
-/-- Let `F` have the minimum smoothness needed for symmetric second derivatives at `(t₀, x)` and
-agree with the identity to first order at `x` when `t = t₀`. If the inverse spatial-Jacobian
-family is differentiable at `t₀` and `W` is differentiable at `x`, then the derivative of the
-pullback of `W` along `F` is the Lie bracket `[V, W]`, where `V` is the parameter velocity of `F`
-at `t₀`. -/
+/-- Let {lean}`F` have the minimum smoothness needed for symmetric second derivatives at $`(t_0, x)`
+and agree with the identity to first order at {lean}`x` when $`t = t_0`. If the inverse
+spatial-Jacobian family is differentiable at {lean}`t₀` and {lean}`W` is differentiable at
+{lean}`x`, then the derivative of the pullback of {lean}`W` along {lean}`F` is the Lie bracket
+$`[V, W]`, where $`V` is the parameter velocity of {lean}`F` at {lean}`t₀`. -/
 theorem hasDerivAt_parametric_pullback {F : 𝕜 × E → E} {W : E → E} {t₀ : 𝕜} {x : E}
     (hF : ContDiffAt 𝕜 (minSmoothness 𝕜 2) F (t₀, x)) (hF0 : F (t₀, x) = x)
     (hA0 : spatialFDeriv (𝕜 := 𝕜) F x t₀ = ContinuousLinearMap.id 𝕜 E)
@@ -83,9 +87,9 @@ theorem hasDerivAt_parametric_pullback {F : 𝕜 × E → E} {W : E → E} {t₀
       ContinuousLinearMap.id_apply, lieBracket] using hpull
   exact hpull'.congr_of_eventuallyEq hslice
 
-/-- The Banach-space specialization of `hasDerivAt_parametric_pullback`, where differentiability
-of the inverse spatial-Jacobian family follows automatically from invertibility at the base
-point. -/
+/-- The Banach-space specialization of {name}`hasDerivAt_parametric_pullback`, where
+differentiability of the inverse spatial-Jacobian family follows automatically from invertibility at
+the base point. -/
 theorem hasDerivAt_parametric_pullback_of_completeSpace [CompleteSpace E]
     {F : 𝕜 × E → E} {W : E → E} {t₀ : 𝕜} {x : E}
     (hF : ContDiffAt 𝕜 (minSmoothness 𝕜 2) F (t₀, x)) (hF0 : F (t₀, x) = x)

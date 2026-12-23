@@ -13,91 +13,101 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential variations make the linearized gradient trajectory equation onto
 
-Let `f` be a `C²` function on a finite-dimensional real inner product space `E`, and `γ` a
-negative gradient trajectory, `γ' = -∇f(γ)`. Linearizing the trajectory equation at `γ` gives the
-trajectory operator `D_γ ξ = ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)`
-(`TauCeti.WeakDerivStep.trajectoryOperator`). Changing the potential changes the equation as well:
-the derivative of `(γ + ξ)' + ∇(f + ε h)(γ + ξ) = 0` in the direction of a potential variation `h`
-is the path
+Let $`f` be a $`C^2` function on a finite-dimensional real inner product space $`E`, and $`\gamma` a
+negative gradient trajectory, $`\gamma' = -\nabla f(\gamma)`. Linearizing the trajectory equation at
+$`\gamma` gives the trajectory operator $`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`
+({name}`TauCeti.WeakDerivStep.trajectoryOperator`). Changing the potential changes the equation as
+well: the derivative of $`(\gamma + \xi)' + \nabla(f + \varepsilon h)(\gamma + \xi) = 0` in the
+direction of a potential variation $`h` is the path
 
-`s ↦ ∇h (γ s)`,
+$`s \mapsto \nabla h(\gamma(s))`,
 
 so the universal linearization, in the trajectory and the potential together, is
-`(ξ, h) ↦ D_γ ξ + ∇h(γ)`. The **potential variations** along `γ` of class `Cⁿ` localized in a set
-`U` (`TauCeti.potentialVariations γ n U`) are the span in `L²(ℝ, E)` of the classes of these paths,
-for compactly supported `Cⁿ` functions `h` supported in `U` which vanish on the trajectory. Such
-an `h` leaves the values of the potential along `γ` unchanged, so `∇h` is normal to `γ` at its
-points.
+$`(\xi, h) \mapsto D_{\gamma} \xi + \nabla h(\gamma)`. The *potential variations* along $`\gamma` of
+class $`C^n` localized in a set $`U` ({forward}`TauCeti.potentialVariations` for γ, n and U) are the
+span in $`L^2(\mathbb{R}, E)` of the classes of these paths, for compactly supported $`C^n`
+functions $`h` supported in $`U` which vanish on the trajectory. Such an $`h` leaves the values of
+the potential along $`\gamma` unchanged, so $`\nabla h` is normal to $`\gamma` at its points.
 
-This file proves that these variations make the universal linearization onto as soon as `U` is a
-neighbourhood of one point `γ s₀` of the trajectory that is not a critical point of `f`:
+This file proves that these variations make the universal linearization onto as soon as $`U` is a
+neighbourhood of one point $`\gamma s_0` of the trajectory that is not a critical point of $`f`:
 
-* a path orthogonal to the range of `D_γ` and to the potential variations vanishes, when `f` is
-  `Cⁿ` with `2 ≤ n` and the gradient is bounded along `γ`
-  (`eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations`),
-  so the range and the variations span `L²(ℝ, E)` whenever the range is closed of finite
+* a path orthogonal to the range of $`D_{\gamma}` and to the potential variations vanishes, when
+  $`f` is $`C^n` with $`2 \le n` and the gradient is bounded along $`\gamma`
+  ({forward (full := TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations)}`eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations`),
+  so the range and the variations span $`L^2(\mathbb{R}, E)` whenever the range is closed of finite
   codimension, as for a Fredholm operator
-  (`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top_of_isClosed_of_coFG`);
+  ({forward}`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top_of_isClosed_of_coFG`);
 * along a trajectory between nondegenerate critical points
-  (`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`), and finitely many variations
-  already suffice, given as functions `hᵢ`
-  (`IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`).
+  ({forward}`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`), and finitely many
+  variations already suffice, given as functions $`h_i`
+  ({forward}`IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`).
 
-The proof goes through the cokernel. A nonzero path `v` orthogonal to the range of `D_γ` agrees
-almost everywhere with a solution `u` of the formal adjoint equation `u' = Hess f(γ) u` which
-vanishes at no time
-(`WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`).
+The proof goes through the cokernel. A nonzero path $`v` orthogonal to the range of $`D_{\gamma}`
+agrees almost everywhere with a solution $`u` of the formal adjoint equation
+$`u' = \operatorname{Hess} f(\gamma) u` which vanishes at no time
+({name (full := TauCeti.WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator)}`WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`).
 
-* **The tangential component.** Since `γ'' = -Hess f(γ) γ'` and the Hessian is symmetric, the
-  pairing `⟪u, ∇f(γ)⟫` is constant (`TauCeti.hasDerivAt_inner_gradient_comp`). As `u` is square
-  integrable and `∇f(γ)` is bounded, the constant is `0`
-  (`TauCeti.inner_gradient_comp_eq_zero_of_memLp`): `u` is normal to the trajectory everywhere.
-* **The normal component.** Near the regular point `γ s₀`, the level-hitting time `τ = σ ∘ f`,
-  for a local inverse `σ` of `t ↦ f (γ t)` near `s₀`, satisfies `f (γ (τ x)) = f x` and is `Cⁿ`
-  (`IsIntegralCurve.exists_contDiffAt_levelHittingTime`). This is the inverse function theorem
-  for `t ↦ f (γ t)`, whose derivative `-‖∇f(γ t)‖²` does not vanish near `s₀`. The function
-  `g x = ⟪u s₀, x - γ (τ x)⟫` vanishes on the trajectory near `γ s₀`, and its derivative at `γ s`
-  is `⟪u s₀, ·⟫` on the vectors normal to `∇f(γ s)`. A bump `ψ` at `γ s₀` so small that the
-  trajectory meets it only at times close to `s₀` makes `h = ψ g` a potential variation whose path
-  pairs with `u` as `s ↦ ψ (γ s) ⟪u s₀, u s⟫`, positive near `s₀`. So `u (s₀) = 0`, and by
-  uniqueness for linear equations `u = 0`.
+* *The tangential component.* Since $`\gamma'' = -\operatorname{Hess} f(\gamma) \gamma'` and the
+  Hessian is symmetric, the pairing $`\langle u, \nabla f(\gamma) \rangle` is constant
+  ({forward}`TauCeti.hasDerivAt_inner_gradient_comp`). As $`u` is square integrable and
+  $`\nabla f(\gamma)` is bounded, the constant is $`0`
+  ({forward}`TauCeti.inner_gradient_comp_eq_zero_of_memLp`): $`u` is normal to the trajectory
+  everywhere.
+* *The normal component.* Near the regular point $`\gamma s_0`, the level-hitting time
+  $`\tau = \sigma \circ f`, for a local inverse $`\sigma` of $`t \mapsto f(\gamma(t))` near $`s_0`,
+  satisfies $`f(\gamma(\tau(x))) = f(x)` and is $`C^n`
+  ({name}`IsIntegralCurve.exists_contDiffAt_levelHittingTime`). This is the inverse function theorem
+  for $`t \mapsto f(\gamma(t))`, whose derivative $`-\|\nabla f(\gamma(t))\|^2` does not vanish near
+  $`s_0`. The function $`g(x) = \langle u(s_0), x - \gamma(\tau(x)) \rangle` vanishes on the
+  trajectory near $`\gamma s_0`, and its derivative at $`\gamma s` is
+  $`\langle u(s_0), \cdot \rangle` on the vectors normal to $`\nabla f(\gamma s)`. A bump $`\psi` at
+  $`\gamma s_0` so small that the trajectory meets it only at times close to $`s_0` makes
+  $`h = \psi g` a potential variation whose path pairs with $`u` as
+  $`s \mapsto \psi(\gamma(s)) \langle u(s_0), u(s) \rangle`, positive near $`s_0`. So
+  $`u (s_0) = 0`, and by uniqueness for linear equations $`u = 0`.
 
 When the range is closed with finite codimension, as a Fredholm range is, the sum of the range and
 the variations is closed, and its orthogonal complement is zero.
 
-The metric variations of `TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation` move the
-gradient along `γ` in every direction, including that of the trajectory, so they need no tangential
-argument. Potential variations vanishing on `γ` move it only in normal directions, and serve when
-the metric is kept fixed and only the function varies; the tangential component of the cokernel is
-then excluded by the adjoint identity instead.
+The metric variations of
+{module -checked}`TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation` move the gradient
+along $`\gamma` in every direction, including that of the trajectory, so they need no tangential
+argument. Potential variations vanishing on $`\gamma` move it only in normal directions, and serve
+when the metric is kept fixed and only the function varies; the tangential component of the cokernel
+is then excluded by the adjoint identity instead.
 
 ## Main definitions
 
-* `TauCeti.potentialVariations γ n U`: the potential variations of class `Cⁿ` along `γ` localized
-  in `U`, the smallest submodule containing the paths of these variations
-  (`TauCeti.potentialVariations_le_iff`).
+* {forward}`TauCeti.potentialVariations` for γ, n and U: the potential variations of class $`C^n`
+  along $`\gamma` localized in $`U`, the smallest submodule containing the paths of these variations
+  ({forward}`TauCeti.potentialVariations_le_iff`).
 
 ## Main results
 
-* `TauCeti.inner_gradient_comp_eq_zero_of_memLp`: a square-integrable solution of the adjoint
-  equation is normal to the trajectory.
-* `eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations`:
-  a path orthogonal to the range of `D_γ` and to the potential variations localized near a regular
-  point of `γ` vanishes.
-* `TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`: the range of `D_γ` and the
-  potential variations span `L²(ℝ, E)`.
-* `IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`: finitely many
-  potential variations, given as functions `hᵢ`, suffice.
+* {forward}`TauCeti.inner_gradient_comp_eq_zero_of_memLp`: a square-integrable solution of the
+  adjoint equation is normal to the trajectory.
+* {forward (full := TauCeti.eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations)}`eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations`:
+  a path orthogonal to the range of $`D_{\gamma}` and to the potential variations localized near a
+  regular point of $`\gamma` vanishes.
+* {forward}`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`: the range of
+  $`D_{\gamma}` and the potential variations span $`L^2(\mathbb{R}, E)`.
+* {forward}`IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`: finitely many
+  potential variations, given as functions $`h_i`, suffice.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section through the cokernel of the linearized operator).
-* D. Salamon, *Morse theory, the Conley index and Floer homology*, Bull. London Math. Soc. **22**
+* D. Salamon, _Morse theory, the Conley index and Floer homology_, Bull. London Math. Soc. *22*
   (1990), 113--140 (genericity of Morse–Smale data by the Sard–Smale theorem, with the cokernel
   killed by variations and unique continuation for the adjoint equation).
 -/
@@ -113,19 +123,20 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   {f : E → ℝ} {γ : ℝ → E}
 
 variable (γ) in
-/-- The **potential variations** of class `Cⁿ` along `γ` localized in `U`: the span in `L²(ℝ, E)`
-of the classes of the paths `s ↦ ∇h (γ s)`, for compactly supported `Cⁿ` functions `h` with support
-in `U` which vanish on the trajectory `γ`. The path `s ↦ ∇h (γ s)` is the derivative at `ε = 0` of
-the gradient of `f + ε h` along `γ`, the direction in which varying the potential moves the gradient
-trajectory equation at `γ`. -/
+/-- The *potential variations* of class $`C^n` along {lean}`γ` localized in {lean}`U`: the span in
+$`L^2(\mathbb{R}, E)` of the classes of the paths $`s \mapsto \nabla h(\gamma(s))`, for compactly
+supported $`C^n` functions $`h` with support in {lean}`U` which vanish on the trajectory {lean}`γ`.
+The path $`s \mapsto \nabla h(\gamma(s))` is the derivative at $`\varepsilon = 0` of the gradient of
+$`f + \varepsilon h` along {lean}`γ`, the direction in which varying the potential moves the
+gradient trajectory equation at {lean}`γ`. -/
 noncomputable def potentialVariations (n : ℕ∞) (U : Set E) :
     Submodule ℝ (Lp E 2 (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))) :=
   Submodule.span ℝ {g | ∃ h : E → ℝ, ContDiff ℝ n h ∧ HasCompactSupport h ∧ tsupport h ⊆ U ∧
     (∀ s, h (γ s) = 0) ∧
     g =ᵐ[volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ)] fun s ↦ ∇ h (γ s)}
 
-/-- The class of the path `s ↦ ∇h (γ s)` of a compactly supported `Cⁿ` function `h` supported in
-`U` and vanishing on `γ` is a potential variation. -/
+/-- The class of the path $`s \mapsto \nabla h(\gamma(s))` of a compactly supported $`C^n` function
+{lean}`h` supported in {lean}`U` and vanishing on {lean}`γ` is a potential variation. -/
 theorem mem_potentialVariations_of_ae_eq {n : ℕ∞} {U : Set E} {h : E → ℝ} (hh : ContDiff ℝ n h)
     (hc : HasCompactSupport h) (hU : tsupport h ⊆ U) (hγ : ∀ s, h (γ s) = 0)
     {g : Lp E 2 (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
@@ -133,9 +144,9 @@ theorem mem_potentialVariations_of_ae_eq {n : ℕ∞} {U : Set E} {h : E → ℝ
     g ∈ potentialVariations γ n U :=
   Submodule.subset_span ⟨h, hh, hc, hU, hγ, hg⟩
 
-/-- A submodule contains the potential variations if and only if it contains the class of the
-path `s ↦ ∇h (γ s)` of every compactly supported `Cⁿ` function `h` supported in `U` and vanishing
-on `γ`: the potential variations are the smallest such submodule. -/
+/-- A submodule contains the potential variations if and only if it contains the class of the path
+$`s \mapsto \nabla h(\gamma(s))` of every compactly supported $`C^n` function $`h` supported in
+{lean}`U` and vanishing on {lean}`γ`: the potential variations are the smallest such submodule. -/
 theorem potentialVariations_le_iff {n : ℕ∞} {U : Set E}
     {S : Submodule ℝ (Lp E 2 (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ)))} :
     potentialVariations γ n U ≤ S ↔ ∀ h : E → ℝ, ContDiff ℝ n h → HasCompactSupport h →
@@ -160,9 +171,10 @@ theorem potentialVariations_anti {m n : ℕ∞} (hmn : m ≤ n) (U : Set E) :
 
 /-! ### Adjoint solutions are normal to the trajectory -/
 
-/-- **The adjoint identity.** Let `f` be `C²`, `γ` a negative gradient trajectory and `u` a solution
-of the adjoint equation `u' = Hess f(γ) u` of the linearized operator. Then `⟪u, ∇f(γ)⟫`, the
-pairing of `u` with minus the velocity of `γ`, has derivative `0`. -/
+/-- *The adjoint identity.* Let {lean}`f` be $`C^2`, {lean}`γ` a negative gradient trajectory and
+{lean}`u` a solution of the adjoint equation $`u' = \operatorname{Hess} f(\gamma) u` of the
+linearized operator. Then $`\langle u, \nabla f(\gamma) \rangle`, the pairing of {lean}`u` with
+minus the velocity of {lean}`γ`, has derivative $`0`. -/
 theorem hasDerivAt_inner_gradient_comp (hf : ContDiff ℝ 2 f)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {u : ℝ → E}
     (hu : ∀ s, HasDerivAt u (hessianOperator f (γ s) (u s)) s) (s : ℝ) :
@@ -174,10 +186,12 @@ theorem hasDerivAt_inner_gradient_comp (hf : ContDiff ℝ 2 f)
   dsimp only
   rw [map_neg, inner_neg_right, hsym, neg_add_cancel]
 
-/-- **Square-integrable adjoint solutions are normal to the trajectory.** Let `f` be `C²`, `γ` a
-negative gradient trajectory along which `∇f` is bounded, and `u` a square-integrable solution of
-the adjoint equation `u' = Hess f(γ) u`. Then `u s` is orthogonal to `∇f(γ s)`, minus the
-velocity of the trajectory, at every time `s`. -/
+/-- *Square-integrable adjoint solutions are normal to the trajectory.* Let {lean}`f` be $`C^2`,
+{lean}`γ` a negative gradient trajectory along which $`\nabla f` is bounded, and {lean}`u` a
+square-integrable solution of the adjoint equation $`u' = \operatorname{Hess} f(\gamma) u`. Then
+{lean}`u s` is orthogonal to $`\nabla f(\gamma s)`, minus the velocity of the trajectory, at every
+time {lean}`s`.
+-/
 theorem inner_gradient_comp_eq_zero_of_memLp (hf : ContDiff ℝ 2 f)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {u : ℝ → E}
     (hu : ∀ s, HasDerivAt u (hessianOperator f (γ s) (u s)) s) (hu2 : MemLp u 2 volume)
@@ -196,12 +210,14 @@ theorem inner_gradient_comp_eq_zero_of_memLp (hf : ContDiff ℝ 2 f)
 
 /-! ### A potential variation pairing positively with a normal path -/
 
-/-- **A function vanishing on the trajectory with prescribed normal derivative.** Let `f` be `Cⁿ`,
-`n ≠ 0`, and `γ` a negative gradient trajectory with `∇f(γ s₀) ≠ 0`, so that `γ` is `Cⁿ` as well.
-For every vector `w` there is a function `g`, of class `Cⁿ` at the points of an open set
-`O ∋ γ s₀`, which vanishes on the trajectory at times near `s₀`, and whose derivative at every
-point `γ s ∈ O` is `⟪w, ·⟫` on the vectors orthogonal to `∇f(γ s)`: `g x = ⟪w, x - γ (σ (f x))⟫`
-for the level-hitting time `σ ∘ f` of `IsIntegralCurve.exists_contDiffAt_levelHittingTime`. -/
+/-- *A function vanishing on the trajectory with prescribed normal derivative.* Let {lean}`f` be
+$`C^n`, $`n \ne 0`, and {lean}`γ` a negative gradient trajectory with $`\nabla f(\gamma s_0) \ne 0`,
+so that {lean}`γ` is $`C^n` as well. For every vector {lean}`w` there is a function $`g`, of class
+$`C^n` at the points of an open set $`O \ni \gamma s_0`, which vanishes on the trajectory at times
+near {lean}`s₀`, and whose derivative at every point $`\gamma s \in O` is
+$`\langle w, \cdot \rangle` on the vectors orthogonal to $`\nabla f(\gamma s)`:
+$`g(x) = \langle w, x - \gamma(\sigma(f(x))) \rangle` for the level-hitting time $`\sigma \circ f`
+of {name}`IsIntegralCurve.exists_contDiffAt_levelHittingTime`. -/
 private theorem exists_contDiffAt_eventually_eq_zero_fderiv_eq_inner {n : ℕ∞}
     (hf : ContDiff ℝ n f) (hn0 : (n : WithTop ℕ∞) ≠ 0)
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {s₀ : ℝ} (hcrit : ∇ f (γ s₀) ≠ 0) (w : E) :
@@ -230,13 +246,13 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- Near a point `γ s₀` of a negative gradient trajectory which is not a critical point of a `Cⁿ`
-function `f`, `2 ≤ n`, a continuous path `u` with `u s₀ ≠ 0` which is normal to the trajectory
-pairs positively with the path of some potential variation localized in a given neighbourhood of
-`γ s₀`. The variation is `h = ψ g`, for the function `g` of
-`TauCeti.exists_contDiffAt_eventually_eq_zero_fderiv_eq_inner` with `w = u s₀`, and a bump `ψ` at
-`γ s₀` so small that the trajectory only meets it at times where `g` vanishes on `γ` and
-`⟪u s₀, u s⟫ > 0`. -/
+/-- Near a point {lean}`γ s₀` of a negative gradient trajectory which is not a critical point of a
+$`C^n` function {lean}`f`, $`2 \le n`, a continuous path {lean}`u` with {lean}`u s₀ ≠ 0` which is
+normal to the trajectory pairs positively with the path of some potential variation localized in a
+given neighbourhood of {lean}`γ s₀`. The variation is $`h = \psi g`, for the function $`g` of
+{name}`TauCeti.exists_contDiffAt_eventually_eq_zero_fderiv_eq_inner` with $`w = u s_0`, and a bump
+$`\psi` at {lean}`γ s₀` so small that the trajectory only meets it at times where $`g` vanishes on
+{lean}`γ` and $`\langle u(s_0), u(s) \rangle > 0`. -/
 private theorem exists_potentialVariation_integral_inner_pos {n : ℕ∞} (hf : ContDiff ℝ n f)
     (hn : 2 ≤ n) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {U : Set E} {s₀ : ℝ}
     (hU : U ∈ 𝓝 (γ s₀)) (hcrit : ∇ f (γ s₀) ≠ 0) {u : ℝ → E} (huc : Continuous u)
@@ -282,11 +298,12 @@ private theorem exists_potentialVariation_integral_inner_pos {n : ℕ∞} (hf : 
 
 /-! ### The cokernel is detected by potential variations -/
 
-/-- **Paths orthogonal to the range and to the potential variations vanish.** Let `f` be `Cⁿ`
-with `2 ≤ n`, and `γ` a negative gradient trajectory along which `∇f` is bounded, and let `U` be
-a neighbourhood of a point `γ s₀` of the trajectory which is not a critical point of `f`. A path
-`v ∈ L²(ℝ, E)` orthogonal to the range of the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` and to the
-potential variations of class `Cⁿ` localized in `U` vanishes. -/
+/-- *Paths orthogonal to the range and to the potential variations vanish.* Let {lean}`f` be $`C^n`
+with $`2 \le n`, and {lean}`γ` a negative gradient trajectory along which $`\nabla f` is bounded,
+and let {lean}`U` be a neighbourhood of a point {lean}`γ s₀` of the trajectory which is not a
+critical point of {lean}`f`. A path $`v \in L^2(\mathbb{R}, E)` orthogonal to the range of the
+linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` and to the potential
+variations of class $`C^n` localized in {lean}`U` vanishes. -/
 theorem eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations
     {n : ℕ∞} (hf : ContDiff ℝ n f) (hn : 2 ≤ n) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     {C : ℝ} (hC : ∀ s, ‖∇ f (γ s)‖ ≤ C)
@@ -326,12 +343,14 @@ theorem eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_pot
 
 /-! ### Surjectivity of the universal linearization -/
 
-/-- **Localized potential variations make a linearized operator with closed range of finite
-codimension onto.** Let `f` be `Cⁿ` with `2 ≤ n`, `γ` a negative gradient trajectory along which
-`∇f` is bounded, and `U` a neighbourhood of a point `γ s₀` of the trajectory which is not a
-critical point of `f`. If the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to
-`L²(ℝ, E)` has closed range of finite codimension, as a Fredholm operator does, then its range and
-the potential variations of class `Cⁿ` localized in `U` together span `L²(ℝ, E)`. -/
+/-- *Localized potential variations make a linearized operator with closed range of finite
+codimension onto.* Let {lean}`f` be $`C^n` with $`2 \le n`, {lean}`γ` a negative gradient trajectory
+along which $`\nabla f` is bounded, and {lean}`U` a neighbourhood of a point {lean}`γ s₀` of the
+trajectory which is not a critical point of {lean}`f`. If the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` has closed range of finite codimension, as a Fredholm operator does, then its
+range and the potential variations of class $`C^n` localized in {lean}`U` together span
+$`L^2(\mathbb{R}, E)`. -/
 theorem range_trajectoryOperator_sup_potentialVariations_eq_top_of_isClosed_of_coFG
     {n : ℕ∞} (hf : ContDiff ℝ n f) (hn : 2 ≤ n) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     {C : ℝ} (hC : ∀ s, ‖∇ f (γ s)‖ ≤ C)
@@ -347,14 +366,16 @@ theorem range_trajectoryOperator_sup_potentialVariations_eq_top_of_isClosed_of_c
     eq_zero_of_mem_orthogonal_range_trajectoryOperator_of_mem_orthogonal_potentialVariations
       hf hn hγ hC hAL hU hcrit
 
-/-- **Localized potential variations make the linearized operator onto.** Let `f` be a `Cⁿ`
-function, `2 ≤ n`, on a finite-dimensional real inner product space and `γ` a negative gradient
-trajectory from a nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at
-`+∞`. If `U` is a neighbourhood of a point `γ s₀` of the trajectory which is not a critical point
-of `f`, the range of the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to
-`L²(ℝ, E)` and the potential variations of class `Cⁿ` localized in `U` together span `L²(ℝ, E)`.
-In other words, the universal linearization `(ξ, h) ↦ D_γ ξ + ∇h(γ)` of the trajectory equation,
-in the trajectory and the potential, is onto, already for variations `h` vanishing on `γ`. -/
+/-- *Localized potential variations make the linearized operator onto.* Let {lean}`f` be a $`C^n`
+function, $`2 \le n`, on a finite-dimensional real inner product space and {lean}`γ` a negative
+gradient trajectory from a nondegenerate critical point {lean}`p` at $`-\infty` to a nondegenerate
+critical point {lean}`q` at $`+\infty`. If {lean}`U` is a neighbourhood of a point {lean}`γ s₀` of
+the trajectory which is not a critical point of {lean}`f`, the range of the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` and the potential variations of class $`C^n` localized in {lean}`U` together
+span $`L^2(\mathbb{R}, E)`. In other words, the universal linearization
+$`(\xi, h) \mapsto D_{\gamma} \xi + \nabla h(\gamma)` of the trajectory equation, in the trajectory
+and the potential, is onto, already for variations $`h` vanishing on {lean}`γ`. -/
 theorem range_trajectoryOperator_sup_potentialVariations_eq_top
     {n : ℕ∞} (hf : ContDiff ℝ n f) (hn : 2 ≤ n) (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x))
     {p q : E} (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -374,15 +395,16 @@ theorem range_trajectoryOperator_sup_potentialVariations_eq_top
     hAL hU hcrit hD.isClosed_range hD.finite_coker
 
 open TopologicalSpace in
-/-- **Finitely many potential variations, given as functions, make the linearized operator onto.**
-Let `f` be a `Cⁿ` function, `2 ≤ n`, on a finite-dimensional real inner product space and `γ` a
-negative gradient trajectory from a nondegenerate critical point `p` at `-∞` to a nondegenerate
-critical point `q` at `+∞`. If `U` is a neighbourhood of a point `γ s₀` that is not a critical point
-of `f`, there are finitely many compactly supported `Cⁿ` functions `hᵢ` supported in `U` and
-vanishing on `γ` such that the range of the linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` and the
-classes `gᵢ` of the paths `∇hᵢ(γ)` together span `L²(ℝ, E)`: the cokernel of the linearized
-operator is finite-dimensional, so finitely many generators of the potential variations
-(`TauCeti.potentialVariations`) suffice. -/
+/-- *Finitely many potential variations, given as functions, make the linearized operator onto.* Let
+{lean}`f` be a $`C^n` function, $`2 \le n`, on a finite-dimensional real inner product space and
+{lean}`γ` a negative gradient trajectory from a nondegenerate critical point {lean}`p` at $`-\infty`
+to a nondegenerate critical point {lean}`q` at $`+\infty`. If {lean}`U` is a neighbourhood of a
+point {lean}`γ s₀` that is not a critical point of {lean}`f`, there are finitely many compactly
+supported $`C^n` functions $`h_i` supported in {lean}`U` and vanishing on {lean}`γ` such that the
+range of the linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` and the
+classes $`g_i` of the paths $`\nabla h_i(\gamma)` together span $`L^2(\mathbb{R}, E)`: the cokernel
+of the linearized operator is finite-dimensional, so finitely many generators of the potential
+variations ({name}`TauCeti.potentialVariations`) suffice. -/
 theorem _root_.IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {n : ℕ∞} (hf : ContDiff ℝ n f) (hn : 2 ≤ n)
     {p q : E} (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)

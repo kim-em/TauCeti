@@ -12,78 +12,86 @@ import TauCeti.Analysis.Calculus.Morse.Cerf.Index
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.Pseudo.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death points are folds of the critical locus
 
-Let `f t : E → ℝ` be a one-parameter family of functions on a finite-dimensional real normed
-space, jointly `C³`, and let `x₀` be a *birth–death point* of `f t₀`: a critical point at which
-the family is transverse (the derivative of the parametrized differential `(t, x) ↦ d(f t)_x` is
-onto) and whose Hessian has a nonzero kernel vector `v` with
+Let $`f t : E \to \mathbb{R}` be a one-parameter family of functions on a finite-dimensional real
+normed space, jointly $`C^3`, and let $`x_0` be a _birth–death point_ of $`f t_0`: a critical point
+at which the family is transverse (the derivative of the parametrized differential
+$`(t, x) \mapsto d(f t)_x` is onto) and whose Hessian has a nonzero kernel vector $`v` with
 
-`D³(f t₀)_{x₀} (v, v, v) · ∂ₜ (d(f t)_{x₀}) v ≠ 0`.
+$`D^3(f t_0)_{x_0} (v, v, v) \cdot \partial_t (d(f t)_{x_0}) v \ne 0`.
 
-The sign of this product does not depend on `v`, which is determined up to a scalar factor `c`,
-by which the product is multiplied by `c⁴`. This file proves that near a birth–death point a
-pair of critical points is born or dies, as in Cerf's local model `x³ / 3 - s x` of
-`TauCeti.Analysis.Calculus.Morse.BirthDeath`: inside any neighbourhood of `x₀` there is a
-neighbourhood `U` of `x₀` such that
+The sign of this product does not depend on $`v`, which is determined up to a scalar factor $`c`,
+by which the product is multiplied by $`c^4`. This file proves that near a birth–death point a
+pair of critical points is born or dies, as in Cerf's local model $`x^3 / 3 - s x` of
+{module}`TauCeti.Analysis.Calculus.Morse.BirthDeath`: inside any neighbourhood of $`x_0` there is a
+neighbourhood $`U` of $`x_0` such that
 
-* `x₀` is the only critical point of `f t₀` in `U`;
-* if the product is negative, `f t` has no critical point in `U` for `t < t₀` close to `t₀`, and
-  exactly two, both nondegenerate, for `t > t₀` close to `t₀`
-  (`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg`);
+* $`x_0` is the only critical point of $`f t_0` in $`U`;
+* if the product is negative, $`f t` has no critical point in $`U` for $`t < t_0` close to $`t_0`,
+  and exactly two, both nondegenerate, for $`t > t_0` close to $`t_0`
+  ({forward}`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg`);
 * if the product is positive, the same holds with the two sides exchanged
-  (`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_pos`);
-* the two critical points have **adjacent Morse indices**: if `k` is the Morse index of `f t₀` at
-  `x₀`, one of them has index `k + 1` and the other index `k`
-  (`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg` and
-  `TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`).
+  ({forward}`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_pos`);
+* the two critical points have *adjacent Morse indices*: if $`k` is the Morse index of $`f t_0` at
+  $`x_0`, one of them has index $`k + 1` and the other index $`k`
+  ({forward}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg` and
+  {forward}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`).
 
-For the model `x³ / 3 - t x` at `(0, 0)` the third derivative is `2` and the parameter derivative
-of the differential is `-1`, so the product is `-2`: the two critical points `±√t` exist for
-`t > 0`, a local maximum `-√t` of index `1` and a local minimum `√t` of index `0`. Adjacent indices
-are what the cancellation of the two born or dying critical points against each other in the Morse
-complex requires.
+For the model $`x^3 / 3 - t x` at $`(0, 0)` the third derivative is $`2` and the parameter
+derivative of the differential is $`-1`, so the product is $`-2`: the two critical points
+$`\pm\sqrt{t}` exist for $`t > 0`, a local maximum $`-\sqrt{t}` of index $`1` and a local minimum
+$`\sqrt{t}` of index $`0`. Adjacent indices are what the cancellation of the two born or dying
+critical points against each other in the Morse complex requires.
 
 The proof follows the critical locus, which is the zero locus of the family of differentials
-`d(f s) : E → E*`. A birth–death point is a fold point of that family in the sense of
-`TauCeti.Analysis.Calculus.Bifurcation.Fold`, with the functional `φ` on `E*` given by evaluation
-at `v`, which vanishes on the range of the Hessian by its symmetry. Choose a functional `ℓ` with
-`ℓ v = 1`. By `TauCeti.exists_curve_apply_eq_zero`, the critical points of the family near
-`(t₀, x₀)` form a `C²` curve `c(s)` with `c(0) = (t₀, x₀)` and `c'(0) = (0, v)`, and the critical
-points of `f t` near `x₀` are the points `c(s)` with `τ(s) = t`, where `τ(s)` is the parameter
-component of `c(s)`. Since the fold coefficient is `D³(f t₀)_{x₀} (v, v, v) · ∂ₜ (d(f t)_{x₀}) v`,
-`TauCeti.eventually_fold_curve_fst` shows that, when the product above is negative, `τ` takes
-each value slightly above `t₀` exactly twice near `0`, once on each side, and no value below `t₀`.
-That the two critical points are nondegenerate is
-`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`.
+$`d(f s) : E \to E^*`. A birth–death point is a fold point of that family in the sense of
+{module}`TauCeti.Analysis.Calculus.Bifurcation.Fold`, with the functional $`\varphi` on $`E^*` given
+by evaluation at $`v`, which vanishes on the range of the Hessian by its symmetry. Choose a
+functional $`\mathcal{l}` with $`\mathcal{l} v = 1`. By {name}`TauCeti.exists_curve_apply_eq_zero`,
+the critical points of the family near $`(t_0, x_0)` form a $`C^2` curve $`c(s)` with
+$`c(0) = (t_0, x_0)` and $`c'(0) = (0, v)`, and the critical points of $`f t` near $`x_0` are the
+points $`c(s)` with $`\tau(s) = t`, where $`\tau(s)` is the parameter component of $`c(s)`. Since
+the fold coefficient is $`D^3(f t_0)_{x_0} (v, v, v) \cdot \partial_t (d(f t)_{x_0}) v`,
+{name}`TauCeti.eventually_fold_curve_fst` shows that, when the product above is negative, $`\tau`
+takes each value slightly above $`t_0` exactly twice near $`0`, once on each side, and no value
+below $`t_0`. That the two critical points are nondegenerate is
+{name}`TauCeti.eventually_isNondegenerateCriticalPoint_of_fderiv_eq_zero`.
 
 Their Morse indices come from the Hessians along the curve. The path
-`s ↦ Hess(f τ(s))_{ξ(s)}` of symmetric forms has derivative `D³(f t₀)_{x₀} (v, ·, ·)` at `0`,
-since `τ'(0) = 0` and `ξ'(0) = v`, so `0` is a crossing whose kernel is the line through `v` and
-whose crossing form is `D³(f t₀)_{x₀} (v, v, v) ≠ 0` there. Its negative index is therefore `k + 1`
-on one side of `0` and `k` on the other (`TauCeti.eventually_nhdsGT_morseIndex_eq` and
-`TauCeti.eventually_nhdsLT_morseIndex_eq` in `TauCeti.Analysis.Calculus.Morse.Cerf.Index`), and the
-two critical points of `f t` lie on the curve on opposite sides of `0`.
+$`s \mapsto \operatorname{Hess}(f \tau(s))_{\xi(s)}` of symmetric forms has derivative
+$`D^3(f t_0)_{x_0} (v, \cdot, \cdot)` at $`0`, since $`\tau'(0) = 0` and $`\xi'(0) = v`, so $`0` is
+a crossing whose kernel is the line through $`v` and whose crossing form is
+$`D^3(f t_0)_{x_0} (v, v, v) \ne 0` there. Its negative index is therefore $`k + 1` on one side of
+$`0` and $`k` on the other ({name}`TauCeti.eventually_nhdsGT_morseIndex_eq` and
+{name}`TauCeti.eventually_nhdsLT_morseIndex_eq` in
+{module}`TauCeti.Analysis.Calculus.Morse.Cerf.Index`), and the two critical points of $`f t` lie on
+the curve on opposite sides of $`0`.
 
 ## Main results
 
-* `TauCeti.exists_curve_fderiv_eq_zero`: the critical points of the family near a transverse
-  degenerate critical point form a `C²` curve through it, with velocity `(0, v)` for a kernel
-  vector `v` of the Hessian.
-* `TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg`: a birth at a birth–death
-  point where the product is negative, of two critical points of Morse indices `k + 1` and `k`.
-* `TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`: a death at a birth–death
-  point where the product is positive, of two critical points of Morse indices `k + 1` and `k`.
-* `TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg` and
-  `TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_pos`: the same births and
-  deaths, counted.
+* {forward}`TauCeti.exists_curve_fderiv_eq_zero`: the critical points of the family near a
+  transverse degenerate critical point form a $`C^2` curve through it, with velocity $`(0, v)` for a
+  kernel vector $`v` of the Hessian.
+* {forward}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg`: a birth at a
+  birth–death point where the product is negative, of two critical points of Morse indices $`k + 1`
+  and $`k`.
+* {forward}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`: a death at a
+  birth–death point where the product is positive, of two critical points of Morse indices $`k + 1`
+  and $`k`.
+* {forward}`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg` and
+  {forward}`TauCeti.exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_pos`: the same births
+  and deaths, counted.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -99,21 +107,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E �
 
 /-! ### The family of differentials -/
 
-/-- **Evaluation at a kernel vector of the Hessian vanishes on its range**, by the symmetry of the
-Hessian: `Hess(f t)_x (y, v) = Hess(f t)_x (v, y) = 0`. -/
+/-- *Evaluation at a kernel vector of the Hessian vanishes on its range*, by the symmetry of the
+Hessian: $`\operatorname{Hess}(f t)_x (y, v) = \operatorname{Hess}(f t)_x (v, y) = 0`. -/
 private theorem apply_fderiv_fderiv_apply_eq_zero (hf : ContDiffAt ℝ 2 (uncurry f) (t, x))
     {v : E} (hv : fderiv ℝ (fderiv ℝ (f t)) x v = 0) (y : E) :
     ContinuousLinearMap.apply ℝ ℝ v (fderiv ℝ (fderiv ℝ (f t)) x y) = 0 := by
   rw [ContinuousLinearMap.apply_apply, fderiv_fderiv_apply_comm_of_uncurry hf, hv,
     zero_apply]
 
-/-- **The critical curve folds back over the parameter.** Let `c` be a `C²` curve of critical
-points of the family through `(t, x)`, with velocity `(0, v)` for a kernel vector `v` of the
-Hessian of `f t` at `x`, and let `D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v < 0`. Then for every small
-`δ > 0` and every `s` near `t`, the parameter component of `c` on `(-δ, δ)` avoids `s` when
-`s < t`, takes the value `t` only at `0`, and takes the value `s` exactly twice, once on each side
-of `0`, when `s > t`. This is `TauCeti.eventually_fold_curve_fst` for the family of differentials
-`s ↦ d(f s)`, with `φ` the evaluation at `v`. -/
+/-- *The critical curve folds back over the parameter.* Let {lean}`c` be a $`C^2` curve of critical
+points of the family through $`(t, x)`, with velocity $`(0, v)` for a kernel vector {lean}`v` of the
+Hessian of {lean}`f t` at {lean}`x`, and let
+$`D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v < 0`. Then for every small $`\delta > 0` and
+every $`s` near {lean}`t`, the parameter component of {lean}`c` on $`(-\delta, \delta)` avoids $`s`
+when $`s < t`, takes the value {lean}`t` only at $`0`, and takes the value $`s` exactly twice, once
+on each side of $`0`, when $`s > t`. This is {name}`TauCeti.eventually_fold_curve_fst` for the
+family of differentials $`s \mapsto d(f s)`, with $`\varphi` the evaluation at {lean}`v`. -/
 private theorem eventually_fold_curve_fst_of_mul_neg (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     {v : E} (hv : fderiv ℝ (fderiv ℝ (f t)) x v = 0)
     (hsign : fderiv ℝ (fderiv ℝ (fderiv ℝ (f t))) x v v v *
@@ -135,12 +144,14 @@ private theorem eventually_fold_curve_fst_of_mul_neg (hf : ContDiffAt ℝ 3 (unc
 
 /-! ### Critical points near a curve of critical points -/
 
-/-- **Critical points near `(t, x)` lie on the critical curve.** If every critical point `z` of
-the family in a neighbourhood `N` of `(t, x)` is the point `c (ℓ z.2 - ℓ x)` of a curve `c`, and
-the critical points near `(t, x)` other than `(t, x)` are nondegenerate, then for some `r > 0`,
-with `ball x r` inside a prescribed neighbourhood `V` of `x`, every critical point `y` of `f s`
-with `|s - t| < r` and `y ∈ ball x r` is `c σ` for `σ = ℓ y - ℓ x ∈ (-δ, δ)`, and is
-nondegenerate unless `(s, y) = (t, x)`. -/
+/-- *Critical points near $`(t, x)` lie on the critical curve.* If every critical point $`z` of the
+family in a neighbourhood {lean}`N` of $`(t, x)` is the point $`c(\ell(z_2) - \ell(x))` of a curve
+{lean}`c`, and the critical points near $`(t, x)` other than $`(t, x)` are nondegenerate, then for
+some $`r > 0`, with $`\operatorname{ball}(x, r)` inside a prescribed neighbourhood {lean}`V` of
+{lean}`x`, every critical point $`y` of $`f s` with $`|s - t| < r` and
+$`y \in \operatorname{ball}(x, r)` is $`c \sigma` for
+$`\sigma = \mathcal{l} y - \mathcal{l} x \in (-\delta, \delta)`, and is nondegenerate unless
+$`(s, y) = (t, x)`. -/
 private theorem exists_pos_forall_mem_ball_fderiv_eq_zero {c : ℝ → ℝ × E} {ℓ : StrongDual ℝ E}
     {N : Set (ℝ × E)} (hN : N ∈ 𝓝 (t, x))
     (hcN : ∀ z ∈ N, fderiv ℝ (f z.1) z.2 = 0 → c (ℓ z.2 - ℓ x) = z)
@@ -160,14 +171,16 @@ private theorem exists_pos_forall_mem_ball_fderiv_eq_zero {c : ℝ → ℝ × E}
     (ball_subset_ball (min_le_left _ _) hy)
   exact ⟨hℓ, hcN _ hsN hy0, fun hne ↦ hsnd hne hy0⟩
 
-/-- **Two critical points after the fold.** Let `c` be a curve of critical points on `(-δ₀, δ₀)`.
-Suppose that for `s > t` close to `t` the parameter component of `c` takes the value `s` exactly
-twice on `(-δ₀, δ₀)` and exactly twice on `(-δ₁, δ₁)`, once on each side of `0`, where
-`δ₁ ≤ δ₀` and the curve stays over `ball x r` on `(-δ₁, δ₁)`. If the critical points in
-`ball x r` of `f s`, for `|s - t| < r`, are points `c σ` with `σ ∈ (-δ₀, δ₀)`, nondegenerate away
-from `(t, x)`, then for `s > t` close to `t` the critical points of `f s` in `ball x r` are the
-space components of `c σ₁` and `c σ₂` for some `σ₁ ∈ (-δ₁, 0)` and `σ₂ ∈ (0, δ₁)` with parameter
-components `s`, and they are nondegenerate. -/
+/-- *Two critical points after the fold.* Let {lean}`c` be a curve of critical points on
+$`(-\delta_0, \delta_0)`. Suppose that for $`s > t` close to {lean}`t` the parameter component of
+{lean}`c` takes the value $`s` exactly twice on $`(-\delta_0, \delta_0)` and exactly twice on
+$`(-\delta_1, \delta_1)`, once on each side of $`0`, where $`\delta_1 \le \delta_0` and the curve
+stays over {lean}`ball x r` on $`(-\delta_1, \delta_1)`. If the critical points in {lean}`ball x r`
+of $`f s`, for $`|s - t| < r`, are points $`c \sigma` with $`\sigma \in (-\delta_0, \delta_0)`,
+nondegenerate away from $`(t, x)`, then for $`s > t` close to {lean}`t` the critical points of
+$`f s` in {lean}`ball x r` are the space components of $`c \sigma_1` and $`c \sigma_2` for some
+$`\sigma_1 \in (-\delta_1, 0)` and $`\sigma_2 \in (0, \delta_1)` with parameter components $`s`, and
+they are nondegenerate. -/
 private theorem eventually_setOf_fderiv_eq_zero_eq_pair {c : ℝ → ℝ × E}
     {ℓ : StrongDual ℝ E} {δ₀ δ₁ r : ℝ} (hδ : δ₁ ≤ δ₀) (hr : 0 < r)
     (hcrit : ∀ σ ∈ Ioo (-δ₀) δ₀, fderiv ℝ (f (c σ).1) (c σ).2 = 0)
@@ -205,13 +218,14 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The critical curve through a birth–death point.** At a critical point `x` of `f t` where
-the family is transverse and the Hessian has a nonzero kernel vector `v`, with `ℓ v = 1`, there is
-a `C²` curve `c` through `(t, x)` with velocity `(0, v)`, made of critical points of the family,
-along which `ℓ` restricted to the space component increases at unit rate, and which passes
-through every critical point of the family near `(t, x)`. This is
-`TauCeti.exists_curve_apply_eq_zero` for the family of differentials `s ↦ d(f s)`, with `φ` the
-evaluation at `v`: the critical points of the family are the zeros of that family. -/
+/-- *The critical curve through a birth–death point.* At a critical point {lean}`x` of {lean}`f t`
+where the family is transverse and the Hessian has a nonzero kernel vector {lean}`v`, with
+{lean}`ℓ v = 1`, there is a $`C^2` curve $`c` through $`(t, x)` with velocity $`(0, v)`, made of
+critical points of the family, along which {lean}`ℓ` restricted to the space component increases at
+unit rate, and which passes through every critical point of the family near $`(t, x)`. This is
+{name}`TauCeti.exists_curve_apply_eq_zero` for the family of differentials $`s \mapsto d(f s)`, with
+$`\varphi` the evaluation at {lean}`v`: the critical points of the family are the zeros of that
+family. -/
 theorem exists_curve_fderiv_eq_zero (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))
     (hc : fderiv ℝ (f t) x = 0) {v : E} (hv : fderiv ℝ (fderiv ℝ (f t)) x v = 0)
@@ -233,14 +247,16 @@ theorem exists_curve_fderiv_eq_zero (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
 
 /-! ### The Morse index along the critical curve -/
 
-/-- **The Morse index along the critical curve.** Let `c` be a curve through `(t, x)` with
-velocity `(0, v)` at `0`, where `x` is a critical point of `f t` at which the family is jointly
-`C³` and transverse, and `v` is a kernel vector of the Hessian of `f t` at `x` with
-`κ = D³(f t)_x (v, v, v) ≠ 0`. The Hessians at the points of `c` form a path of symmetric forms
-with derivative `D³(f t)_x (v, ·, ·)` at `0`, so `0` is a crossing whose kernel is the line through
-`v` and whose crossing form is `κ` there. With `k` the Morse index of `f t` at `x`, the points of
-`c` just after `0` therefore have Morse index `k + 1` if `κ < 0` and `k` if `κ > 0`, and the points
-just before `0` the other one: this holds on `(0, ε)` and on `(-ε, 0)` for some `ε > 0`. -/
+/-- *The Morse index along the critical curve.* Let {lean}`c` be a curve through $`(t, x)` with
+velocity $`(0, v)` at $`0`, where {lean}`x` is a critical point of {lean}`f t` at which the family
+is jointly $`C^3` and transverse, and {lean}`v` is a kernel vector of the Hessian of {lean}`f t` at
+{lean}`x` with $`\kappa = D^3(f t)_x (v, v, v) \ne 0`. The Hessians at the points of {lean}`c` form
+a path of symmetric forms with derivative $`D^3(f t)_x (v, \cdot, \cdot)` at $`0`, so $`0` is a
+crossing whose kernel is the line through {lean}`v` and whose crossing form is $`\kappa` there. With
+$`k` the Morse index of {lean}`f t` at {lean}`x`, the points of {lean}`c` just after $`0` therefore
+have Morse index $`k + 1` if $`\kappa < 0` and $`k` if $`\kappa > 0`, and the points just before
+$`0` the other one: this holds on $`(0, \varepsilon)` and on $`(-\varepsilon, 0)` for some
+$`\varepsilon > 0`. -/
 private theorem exists_pos_morseIndex_curve (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x))) {v : E}
     (hv : fderiv ℝ (fderiv ℝ (f t)) x v = 0)
@@ -267,9 +283,9 @@ private theorem exists_pos_morseIndex_curve (hf : ContDiffAt ℝ 3 (uncurry f) (
 /-! ### Births and deaths -/
 
 omit [FiniteDimensional ℝ E] in
-/-- Two nondegenerate critical points which are all the critical points of `g` in `U`, one of
-Morse index `k` and the other of index `k + 1` in one order or the other according to a
-proposition `p`, are a critical point of index `k + 1` and one of index `k`. -/
+/-- Two nondegenerate critical points which are all the critical points of {lean}`g` in {lean}`U`,
+one of Morse index {lean}`k` and the other of index $`k + 1` in one order or the other according to
+a proposition {lean}`p`, are a critical point of index $`k + 1` and one of index {lean}`k`. -/
 private theorem exists_eq_pair_morseIndex {g : E → ℝ} {U : Set E} {y₁ y₂ : E} {k : ℕ}
     {p : Prop} [Decidable p] (hset : {y ∈ U | fderiv ℝ g y = 0} = {y₁, y₂})
     (hnd : ∀ y ∈ U, fderiv ℝ g y = 0 → IsNondegenerateCriticalPoint g y)
@@ -285,15 +301,17 @@ private theorem exists_eq_pair_morseIndex {g : E → ℝ} {U : Set E} {y₁ y₂
   · simp only [hp, ite_false, add_zero] at hi₁ hi₂
     exact ⟨y₁, y₂, hset, hnd _ h₁.1 h₁.2, hnd _ h₂.1 h₂.2, hi₁, hi₂⟩
 
-/-- **A pair of critical points of adjacent indices is born at a birth–death point.** Let `f t` be
-a family of functions on a finite-dimensional real normed space, jointly `C³` at `(t, x)`, where
-`x` is a critical point of `f t` at which the family is transverse: the derivative of the
-parametrized differential `(t, x) ↦ d(f t)_x` is onto. Let `v` be a kernel vector of the Hessian of
-`f t` at `x` with `D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v < 0`, and let `k` be the Morse index of
-`f t` at `x`. Then `x` has a neighbourhood `U`, inside any prescribed neighbourhood `V` of `x`, in
-which `x` is the only critical point of `f t`, `f s` has no critical point for `s < t` close to
-`t`, and for `s > t` close to `t` the critical points of `f s` in `U` are two nondegenerate
-critical points, of Morse indices `k + 1` and `k`. -/
+/-- *A pair of critical points of adjacent indices is born at a birth–death point.* Let {lean}`f t`
+be a family of functions on a finite-dimensional real normed space, jointly $`C^3` at $`(t, x)`,
+where {lean}`x` is a critical point of {lean}`f t` at which the family is transverse: the derivative
+of the parametrized differential $`(t, x) \mapsto d(f t)_x` is onto. Let {lean}`v` be a kernel
+vector of the Hessian of {lean}`f t` at {lean}`x` with
+$`D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v < 0`, and let $`k` be the Morse index of
+{lean}`f t` at {lean}`x`. Then {lean}`x` has a neighbourhood $`U`, inside any prescribed
+neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x` is the only critical point of {lean}`f t`,
+$`f s` has no critical point for $`s < t` close to {lean}`t`, and for $`s > t` close to {lean}`t`
+the critical points of $`f s` in $`U` are two nondegenerate critical points, of Morse indices
+$`k + 1` and $`k`. -/
 theorem exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))
@@ -356,15 +374,17 @@ theorem exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg
     have hi₂ := hs₂ ▸ hR σ₂ ⟨hσ₂.1, by linarith [hσ₂.2]⟩
     exact exists_eq_pair_morseIndex hset hnd hi₁ hi₂
 
-/-- **A pair of critical points of adjacent indices dies at a birth–death point.** Let `f t` be a
-family of functions on a finite-dimensional real normed space, jointly `C³` at `(t, x)`, where `x`
-is a critical point of `f t` at which the family is transverse: the derivative of the parametrized
-differential `(t, x) ↦ d(f t)_x` is onto. Let `v` be a kernel vector of the Hessian of `f t` at `x`
-with `0 < D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v`, and let `k` be the Morse index of `f t` at `x`.
-Then `x` has a neighbourhood `U`, inside any prescribed neighbourhood `V` of `x`, in which `x` is
-the only critical point of `f t`, `f s` has no critical point for `s > t` close to `t`, and for
-`s < t` close to `t` the critical points of `f s` in `U` are two nondegenerate critical points, of
-Morse indices `k + 1` and `k`. -/
+/-- *A pair of critical points of adjacent indices dies at a birth–death point.* Let {lean}`f t` be
+a family of functions on a finite-dimensional real normed space, jointly $`C^3` at $`(t, x)`, where
+{lean}`x` is a critical point of {lean}`f t` at which the family is transverse: the derivative of
+the parametrized differential $`(t, x) \mapsto d(f t)_x` is onto. Let {lean}`v` be a kernel vector
+of the Hessian of {lean}`f t` at {lean}`x` with
+$`0 < D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v`, and let $`k` be the Morse index of
+{lean}`f t` at {lean}`x`. Then {lean}`x` has a neighbourhood $`U`, inside any prescribed
+neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x` is the only critical point of {lean}`f t`,
+$`f s` has no critical point for $`s > t` close to {lean}`t`, and for $`s < t` close to {lean}`t`
+the critical points of $`f s` in $`U` are two nondegenerate critical points, of Morse indices
+$`k + 1` and $`k`. -/
 theorem exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))
@@ -400,7 +420,7 @@ theorem exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos
 
 omit [FiniteDimensional ℝ E] in
 /-- Two nondegenerate critical points of different Morse indices which are all the critical points
-of `g` in `U` are exactly two critical points, all nondegenerate. -/
+of {lean}`g` in {lean}`U` are exactly two critical points, all nondegenerate. -/
 private theorem ncard_setOf_fderiv_eq_zero_eq_two {g : E → ℝ} {U : Set E} {y₁ y₂ : E} {k : ℕ}
     (hset : {y ∈ U | fderiv ℝ g y = 0} = {y₁, y₂}) (hnd₁ : IsNondegenerateCriticalPoint g y₁)
     (hnd₂ : IsNondegenerateCriticalPoint g y₂) (hi₁ : morseIndex g y₁ = k + 1)
@@ -411,15 +431,16 @@ private theorem ncard_setOf_fderiv_eq_zero_eq_two {g : E → ℝ} {U : Set E} {y
   rcases (hset ▸ ⟨hy, hy0⟩ : y ∈ ({y₁, y₂} : Set E)) with rfl | rfl
   exacts [hnd₁, hnd₂]
 
-/-- **A pair of critical points is born at a birth–death point.** Let `f t` be a family of
-functions on a finite-dimensional real normed space, jointly `C³` at `(t, x)`, where `x` is a
-critical point of `f t` at which the family is transverse: the derivative of the parametrized
-differential `(t, x) ↦ d(f t)_x` is onto. Let `v` be a kernel vector of the Hessian of `f t` at
-`x` with `D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v < 0`. Then `x` has a neighbourhood `U`, inside any
-prescribed neighbourhood `V` of `x`, in which `x` is the only critical point of `f t`, `f s` has no
-critical point for `s < t` close to `t`, and `f s` has exactly two critical points, both
-nondegenerate, for `s > t` close to `t`. Their
-Morse indices are computed in `exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg`. -/
+/-- *A pair of critical points is born at a birth–death point.* Let {lean}`f t` be a family of
+functions on a finite-dimensional real normed space, jointly $`C^3` at $`(t, x)`, where {lean}`x` is
+a critical point of {lean}`f t` at which the family is transverse: the derivative of the
+parametrized differential $`(t, x) \mapsto d(f t)_x` is onto. Let {lean}`v` be a kernel vector of
+the Hessian of {lean}`f t` at {lean}`x` with
+$`D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v < 0`. Then {lean}`x` has a neighbourhood $`U`,
+inside any prescribed neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x` is the only critical
+point of {lean}`f t`, $`f s` has no critical point for $`s < t` close to {lean}`t`, and $`f s` has
+exactly two critical points, both nondegenerate, for $`s > t` close to {lean}`t`. Their Morse
+indices are computed in {name}`exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg`. -/
 theorem exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))
@@ -435,15 +456,16 @@ theorem exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_neg
   exact ⟨U, hU, hUV, h₀, h₁, h₂.mono fun _ ⟨_, _, hset, hnd₁, hnd₂, hi₁, hi₂⟩ ↦
     ncard_setOf_fderiv_eq_zero_eq_two hset hnd₁ hnd₂ hi₁ hi₂⟩
 
-/-- **A pair of critical points dies at a birth–death point.** Let `f t` be a family of
-functions on a finite-dimensional real normed space, jointly `C³` at `(t, x)`, where `x` is a
-critical point of `f t` at which the family is transverse: the derivative of the parametrized
-differential `(t, x) ↦ d(f t)_x` is onto. Let `v` be a kernel vector of the Hessian of `f t` at `x`
-with `0 < D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v`. Then `x` has a neighbourhood `U`, inside any
-prescribed neighbourhood `V` of `x`, in which `x` is the only critical point of `f t`, `f s` has no
-critical point for `s > t` close to `t`, and `f s` has exactly two critical points, both
-nondegenerate, for `s < t` close to `t`. Their Morse indices
-are computed in `exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`. -/
+/-- *A pair of critical points dies at a birth–death point.* Let {lean}`f t` be a family of
+functions on a finite-dimensional real normed space, jointly $`C^3` at $`(t, x)`, where {lean}`x` is
+a critical point of {lean}`f t` at which the family is transverse: the derivative of the
+parametrized differential $`(t, x) \mapsto d(f t)_x` is onto. Let {lean}`v` be a kernel vector of
+the Hessian of {lean}`f t` at {lean}`x` with
+$`0 < D^3(f t)_x (v, v, v) \cdot \partial_t (d(f t)_x) v`. Then {lean}`x` has a neighbourhood $`U`,
+inside any prescribed neighbourhood {lean}`V` of {lean}`x`, in which {lean}`x` is the only critical
+point of {lean}`f t`, $`f s` has no critical point for $`s > t` close to {lean}`t`, and $`f s` has
+exactly two critical points, both nondegenerate, for $`s < t` close to {lean}`t`. Their Morse
+indices are computed in {name}`exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos`. -/
 theorem exists_mem_nhds_ncard_setOf_fderiv_eq_zero_eq_two_of_mul_pos
     (hf : ContDiffAt ℝ 3 (uncurry f) (t, x))
     (hs : Surjective (fderiv ℝ (fun w : ℝ × E ↦ fderiv ℝ (f w.1) w.2) (t, x)))

@@ -11,36 +11,40 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mixed derivatives of a family with a `C¹` velocity
+# Mixed derivatives of a family with a $`C^1` velocity
 
-Let `G : ℝ × E → F` be a family of maps `G (u, ·)` whose velocity `∂ᵤ G = g` is a `C¹` map of
-`(u, z)` near `(t, x)`, and whose slice `G (t, ·)` is differentiable at `x`. Then the spatial
-derivative of `G` at `x` can be differentiated in the parameter at `t`, and the two partial
-derivatives commute:
+Let $`G : \mathbb{R} \times E \to F` be a family of maps $`G (u, \cdot)` whose velocity
+$`\partial_u G = g` is a $`C^1` map of $`(u, z)` near $`(t, x)`, and whose slice $`G (t, \cdot)` is
+differentiable at $`x`. Then the spatial derivative of $`G` at $`x` can be differentiated in the
+parameter at $`t`, and the two partial derivatives commute:
 
-`∂ᵤ (D_z G (u, x)) = D_z (∂ᵤ G (u, x))` at `u = t`
+$`\partial_u (D_z G(u, x)) = D_z (\partial_u G(u, x))` at $`u = t`
 
-(`TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`). No second derivative of `G` is
-assumed. This is the form in which the variational equation of the flow of a `C¹` vector field is
-obtained: such a flow is only `C¹`, but its velocity `v (G (u, z))` is again `C¹`, so the spatial
-derivative of the flow solves `∂ᵤ D_z G = Dv (G) ∘ D_z G`.
+({forward}`TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`). No second derivative of $`G` is
+assumed. This is the form in which the variational equation of the flow of a $`C^1` vector field is
+obtained: such a flow is only $`C^1`, but its velocity $`v(G(u, z))` is again $`C^1`, so the spatial
+derivative of the flow solves $`\partial_u D_z G = Dv(G) \circ D_z G`.
 
-The proof integrates the velocity: near the base point, `G (u, z) = G (t, z) + ∫ₜᵘ g (τ, z) dτ`.
-Differentiating under the integral sign, which is allowed since `g` is `C¹` on a compact box,
-gives `D_z G (u, x) = D_z G (t, x) + ∫ₜᵘ D_z g (τ, x) dτ`, and the fundamental theorem of calculus
-differentiates the right-hand side in `u`.
+The proof integrates the velocity: near the base point,
+$`G(u, z) = G(t, z) + \int_t^u g(\tau, z) \, d\tau`. Differentiating under the integral sign, which
+is allowed since $`g` is $`C^1` on a compact box, gives
+$`D_z G(u, x) = D_z G(t, x) + \int_t^u D_z g(\tau, x) \, d\tau`, and the fundamental theorem of
+calculus differentiates the right-hand side in $`u`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`: the parameter derivative of the
-  spatial derivative of a family with a `C¹` velocity is the spatial derivative of the velocity.
+* {forward}`TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`: the parameter derivative of the
+  spatial derivative of a family with a $`C^1` velocity is the spatial derivative of the velocity.
 
 ## References
 
-* P. Hartman, *Ordinary Differential Equations*, 2nd ed., SIAM, 2002, Chapter V, Theorem 3.1,
-  for the variational equation of a `C¹` vector field.
+* P. Hartman, _Ordinary Differential Equations_, 2nd ed., SIAM, 2002, Chapter V, Theorem 3.1,
+  for the variational equation of a $`C^1` vector field.
 -/
 
 public section
@@ -53,11 +57,11 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Mixed derivatives of a family with a `C¹` velocity.** Let `g : ℝ × E → F`, `C¹` at `(t, x)`,
-be the velocity of `G : ℝ × E → F` near `(t, x)`: the curves `u ↦ G (u, z)` have velocity
-`g (u, z)`. If the slice `G (t, ·)` is differentiable at `x`, then the spatial derivative
-`u ↦ D_z G (u, x)` has derivative `D_z g (t, x)` at `t`. This applies to a `C¹` map `G` with a
-`C¹` velocity. -/
+/-- *Mixed derivatives of a family with a $`C^1` velocity.* Let $`g : \mathbb{R} \times E \to F`,
+$`C^1` at $`(t, x)`, be the velocity of $`G : \mathbb{R} \times E \to F` near $`(t, x)`: the curves
+$`u \mapsto G (u, z)` have velocity $`g(u, z)`. If the slice $`G (t, \cdot)` is differentiable at
+{lean}`x`, then the spatial derivative $`u \mapsto D_z G (u, x)` has derivative $`D_z g (t, x)` at
+{lean}`t`. This applies to a $`C^1` map {lean}`G` with a $`C^1` velocity. -/
 theorem hasDerivAt_fderiv_slice_of_contDiffAt_velocity {G g : ℝ × E → F} {t : ℝ} {x : E}
     (hGt : DifferentiableAt ℝ (fun z ↦ G (t, z)) x) (hg : ContDiffAt ℝ 1 g (t, x))
     (hvel : ∀ᶠ p in 𝓝 (t, x), HasDerivAt (fun u ↦ G (u, p.2)) (g p) p.1) :

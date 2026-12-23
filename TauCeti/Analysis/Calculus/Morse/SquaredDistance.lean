@@ -13,42 +13,46 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import TauCeti.Analysis.Calculus.TangentGraphChart
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared distance from almost every point is Morse along an immersion
 
-Let `F : E → V` be a `C²` map from an open subset `U` of a finite-dimensional real normed space
-into a finite-dimensional real inner product space, whose differential is injective at every
-point of `U`. For almost every point `a` of `V`, with respect to any Haar measure, every critical
-point in `U` of the squared distance `u ↦ ‖F u - a‖²` is nondegenerate
-(`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`). This is the genericity that
-makes the squared distance from a point a Morse function on an immersed or embedded submanifold
-of Euclidean space; combined with properness along closed embeddings, it gives the Morse
-exhaustions used to build CW models of affine varieties and Stein manifolds.
+Let $`F : E \to V` be a $`C^2` map from an open subset $`U` of a finite-dimensional real normed
+space into a finite-dimensional real inner product space, whose differential is injective at every
+point of $`U`. For almost every point $`a` of $`V`, with respect to any Haar measure, every critical
+point in $`U` of the squared distance $`u \mapsto \|F(u) - a\|^2` is nondegenerate
+({forward}`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`). This is the genericity
+that makes the squared distance from a point a Morse function on an immersed or embedded submanifold
+of Euclidean space; combined with properness along closed embeddings, it gives the Morse exhaustions
+used to build CW models of affine varieties and Stein manifolds.
 
-The proof is local. Near a point `u₀`, let `R` be the image of the differential of `F` at `u₀`.
-The orthogonal projection of `F` to `R` is a local diffeomorphism, so in its coordinate `w ∈ R`
-the map becomes the graph `F = w + h(w)` with `h(w) ∈ Rᗮ`
-(`ContDiffOn.exists_openPartialHomeomorph_starProjection`). Writing `a = b + c` with
-`b ∈ R` and `c ∈ Rᗮ`, Pythagoras (`Submodule.norm_sub_add_sq_of_mem_of_mem_orthogonal`) gives
+The proof is local. Near a point $`u_0`, let $`R` be the image of the differential of $`F` at
+$`u_0`. The orthogonal projection of $`F` to $`R` is a local diffeomorphism, so in its coordinate
+$`w \in R` the map becomes the graph $`F = w + h(w)` with $`h(w) \in R^\perp`
+({name}`ContDiffOn.exists_openPartialHomeomorph_starProjection`). Writing $`a = b + c` with
+$`b \in R` and $`c \in R^\perp`, Pythagoras
+({name}`Submodule.norm_sub_add_sq_of_mem_of_mem_orthogonal`) gives
 
-`‖F - a‖² = (‖w‖² + ‖h(w) - c‖²) - 2⟪b, w⟫ + ‖b‖²`.
+$`\|F - a\|^2 = (\|w\|^2 + \|h(w) - c\|^2) - 2\langle b, w\rangle + \|b\|^2`.
 
-This is a family of functions of `w`, depending smoothly on the parameter `c`, perturbed by the
-linear form `2⟪b, ·⟫`; the joint genericity of such perturbations,
-`TauCeti.ae_hasNondegenerateCriticalPointsOn_sub_prod`, shows that almost every `(b, c)` gives
-only nondegenerate critical points. Countably many such neighbourhoods cover `U`.
+This is a family of functions of $`w`, depending smoothly on the parameter $`c`, perturbed by the
+linear form $`2\langle b, \cdot\rangle`; the joint genericity of such perturbations,
+{name}`TauCeti.ae_hasNondegenerateCriticalPointsOn_sub_prod`, shows that almost every $`(b, c)`
+gives only nondegenerate critical points. Countably many such neighbourhoods cover $`U`.
 
 ## Main results
 
-* `TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`: for almost every `a`, the
-  squared distance from `a` along a `C²` immersion has only nondegenerate critical points.
+* {forward}`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`: for almost every $`a`,
+  the squared distance from $`a` along a $`C^2` immersion has only nondegenerate critical points.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §6, Theorem 6.6, which proves the
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §6, Theorem 6.6, which proves the
   same genericity through the focal points of the normal bundle.
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §7, for
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §7, for
   the reduction to linear perturbations in graph coordinates.
 -/
 
@@ -62,8 +66,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {F : E → V} {U : Set E}
 
-/-- The local form of `TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`: a point
-at which the differential is injective has an open neighbourhood on which the squared distance
+/-- The local form of {forward}`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp`: a
+point at which the differential is injective has an open neighbourhood on which the squared distance
 from almost every point has only nondegenerate critical points. -/
 private theorem exists_isOpen_ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure]
@@ -113,10 +117,10 @@ private theorem exists_isOpen_ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_co
       Submodule.norm_sub_add_sq_of_mem_of_mem_orthogonal R _ b.property c.property, R]
   exact HasNondegenerateCriticalPointsOn.of_eqOn_comp_add_const ha hΦd hev
 
-/-- **The squared distance from almost every point is Morse along an immersion.** If `F` is `C²`
-on the open set `U` and its differential is injective at every point of `U`, then for almost every
-`a ∈ V`, with respect to any Haar measure `μ`, every critical point in `U` of `u ↦ ‖F u - a‖²` is
-nondegenerate. -/
+/-- *The squared distance from almost every point is Morse along an immersion.* If {lean}`F` is
+$`C^2` on the open set {lean}`U` and its differential is injective at every point of {lean}`U`, then
+for almost every $`a \in V`, with respect to any Haar measure {lean}`μ`, every critical point in
+{lean}`U` of $`u \mapsto \|F(u) - a\|^2` is nondegenerate. -/
 theorem ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp [MeasurableSpace V] [BorelSpace V]
     (μ : Measure V) [μ.IsAddHaarMeasure] (hU : IsOpen U) (hF : ContDiffOn ℝ 2 F U)
     (hinj : ∀ u ∈ U, Injective (fderiv ℝ F u)) :

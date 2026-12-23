@@ -15,68 +15,73 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Asymptotics.TruncatedPowerSeries
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor polynomials and remainder estimates
 
-Remainder bounds and identities for Mathlib's Taylor polynomials `taylorWithinEval f n s x₀ x`,
-including uniform second-order estimates for functions C² near compact sets and for
-families whose spatial second derivatives are jointly continuous on a compact cylinder.
-The file provides:
+Remainder bounds and identities for Mathlib's Taylor polynomials
+$`\operatorname{taylorWithinEval}(f, n, s, x_0, x)`, including uniform second-order estimates for
+functions C² near compact sets and for families whose spatial second derivatives are jointly
+continuous on a compact cylinder. The file provides:
 
-* **Uniform second-order remainder.** For a function C² near a compact set, the
-  second-order Taylor remainder is bounded by `ε * (y - x)²` whenever the increment is
-  sufficiently small, uniformly over expansion points in the set.
-* **Size of the remainder.** From the Lagrange form of the remainder, if `|f⁽ⁿ⁺¹⁾| ≤ M` between
-  `x₀` and `x`, then `|f x - T(x)| ≤ M |x - x₀|ⁿ⁺¹ / (n+1)!`, where `T` is the Taylor polynomial
-  of order `n` expanded at `x₀`. The same bound holds in a real normed space, with derivatives
-  taken within an interval `[a, b]` and the expansion at `a`. For `f` of
-  class `C^(n+1)` within a convex set at `x₀`, the
-  remainder is `O((x - x₀)ⁿ⁺¹)` as `x → x₀` within the set, also when `x₀` is only in its closure.
-* **Sign of the remainder.** As a function of the expansion point, the derivative of
-  `x₀ ↦ taylorWithinEval f n s x₀ x` is `(x - x₀)ⁿ / n! · f⁽ⁿ⁺¹⁾(x₀)`. If `(-1)ⁿ f⁽ⁿ⁺¹⁾ ≥ 0`
-  on `(x, y)`, this derivative is nonnegative there, so the Taylor polynomial of order `n`
-  expanded at `y` and evaluated at the left endpoint `x` dominates `f x`: the Taylor remainder
-  has a sign.
-* **Leading coefficient.** A function that is `C^(m+1)` at `0` and `O(hᵐ)` there is
-  `hᵐ Φ^(m)(0) / m! + O(h^(m+1))`: its Taylor terms of lower order vanish, by the uniqueness of
+* *Uniform second-order remainder.* For a function C² near a compact set, the second-order Taylor
+  remainder is bounded by $`\varepsilon \cdot (y - x)^2` whenever the increment is sufficiently
+  small, uniformly over expansion points in the set.
+* *Size of the remainder.* From the Lagrange form of the remainder, if $`|f^{(n+1)}| \le M` between
+  $`x_0` and $`x`, then $`|f(x) - T(x)| \le M |x - x_0|^{n+1} / (n+1)!`, where $`T` is the Taylor
+  polynomial of order $`n` expanded at $`x_0`. The same bound holds in a real normed space, with
+  derivatives taken within an interval $`[a, b]` and the expansion at $`a`. For $`f` of class
+  $`C^{n+1}` within a convex set at $`x_0`, the remainder is $`O((x - x_0)^{n+1})` as $`x \to x_0`
+  within the set, also when $`x_0` is only in its closure.
+* *Sign of the remainder.* As a function of the expansion point, the derivative of
+  $`x_0 \mapsto \operatorname{taylorWithinEval}(f, n, s, x_0, x)` is
+  $`(x - x_0)^n / n! \cdot f^{(n+1)}(x_0)`. If $`(-1)^n f^{(n+1)} \ge 0` on $`(x, y)`, this
+  derivative is nonnegative there, so the Taylor polynomial of order $`n` expanded at $`y` and
+  evaluated at the left endpoint $`x` dominates $`f(x)`: the Taylor remainder has a sign.
+* *Leading coefficient.* A function that is $`C^{m+1}` at $`0` and $`O(h^m)` there is
+  $`h^m \Phi^m(0) / m! + O(h^{m+1})`: its Taylor terms of lower order vanish, by the uniqueness of
   finite power expansions.
-* **Derivatives of `f(x) / x`.** By the Leibniz rule and `dᵐ/dxᵐ x⁻¹ = (-1)ᵐ m! x⁻ᵐ⁻¹`,
+* *Derivatives of $`f(x) / x`.* By the Leibniz rule and $`d^m/dx^m x^{-1} = (-1)^m m! x^{-m-1}`,
 
-  `dⁿ/dtⁿ (f(t) / t) = (-1)ⁿ n! t⁻ⁿ⁻¹ · Σ_{k ≤ n} f⁽ᵏ⁾(t) (0 - t)ᵏ / k!`,
+  $`d^n/dt^n (f(t) / t) = (-1)^n n! t^{-n-1} \cdot \Sigma_{k \le n} f^{(k)}(t) (0 - t)^k / k!`,
 
-  the last factor being the Taylor polynomial of order `n` of `f` expanded at `t` and evaluated
-  at `0`.
+  the last factor being the Taylor polynomial of order $`n` of $`f` expanded at $`t` and evaluated
+  at $`0`.
 
-The last two combined show that the iterated derivatives of `f(t) / t` alternate in sign whenever
-`f` is nonnegative and the derivatives of `f'` alternate in sign — the statement that a Bernstein
+The last two combined show that the iterated derivatives of $`f(t) / t` alternate in sign whenever
+$`f` is nonnegative and the derivatives of $`f'` alternate in sign — the statement that a Bernstein
 function divided by its parameter is completely monotone.
 
 ## Main declarations
 
-* `TauCeti.taylorWithinEval_univ_two`: the quadratic Taylor polynomial expressed using ordinary
-  derivatives.
-* `TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le_param`: the uniform quadratic
+* {forward}`TauCeti.taylorWithinEval_univ_two`: the quadratic Taylor polynomial expressed using
+  ordinary derivatives.
+* {forward}`TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le_param`: the uniform quadratic
   remainder estimate for compact parameter families.
-* `TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le`: a uniform small-coefficient
+* {forward}`TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le`: a uniform small-coefficient
   second-order remainder estimate on a compact interval. The variant
-  `TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le_of_isCompact` applies to any
+  {forward}`TauCeti.exists_pos_forall_abs_sub_taylorWithinEval_two_le_of_isCompact` applies to any
   compact set, requiring C² regularity only on a neighborhood of that set rather than on
   an entire interval containing it.
-* `TauCeti.abs_sub_taylorWithinEval_le`: a bound on the Taylor remainder when the next derivative
-  is bounded, with the error proportional to `|x - x₀|^(n+1)`.
-* `TauCeti.taylor_isBigO`: for `f` of class `C^(n+1)` within a convex set at `x₀` (not
-  necessarily in the set), the Taylor remainder of order `n` is `O((x - x₀)^(n+1))` within the set.
-* `TauCeti.le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg`: if
-  `(-1)ⁿ f⁽ⁿ⁺¹⁾ ≥ 0` on `(x, y)`, then `f x` is at most the Taylor polynomial of order `n` at `y`,
-  evaluated at `x`.
-* `TauCeti.isBigO_sub_pow_smul_iteratedDeriv`: a `C^(m+1)` function that is `O(hᵐ)` is
-  `hᵐ Φ^(m)(0) / m! + O(h^(m+1))`.
-* `TauCeti.iteratedDeriv_div_id`: the formula for the `n`-th derivative of `t ↦ f t / t`.
+* {forward}`TauCeti.abs_sub_taylorWithinEval_le`: a bound on the Taylor remainder when the next
+  derivative is bounded, with the error proportional to $`|x - x_0|^{n+1}`.
+* {forward}`TauCeti.taylor_isBigO`: for $`f` of class $`C^{n+1}` within a convex set at $`x_0` (not
+  necessarily in the set), the Taylor remainder of order $`n` is $`O((x - x_0)^{n+1})` within the
+  set.
+* {forward}`TauCeti.le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg`: if
+  $`(-1)^n f^{(n+1)} \ge 0` on $`(x, y)`, then $`f(x)` is at most the Taylor polynomial of order
+  $`n` at $`y`, evaluated at $`x`.
+* {forward}`TauCeti.isBigO_sub_pow_smul_iteratedDeriv`: a $`C^{m+1}` function that is $`O(h^m)` is
+  $`h^m \Phi^m(0) / m! + O(h^{m+1})`.
+* {forward}`TauCeti.iteratedDeriv_div_id`: the formula for the $`n`-th derivative of
+  $`t \mapsto f t / t`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3 (the quadratic remainder estimate used in Itô's formula).
 -/
 
@@ -97,11 +102,11 @@ theorem taylorWithinEval_uIcc_eq_univ {f : ℝ → ℝ} {n : ℕ} {x y : ℝ}
   rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc hxy)
     (hf.of_le (mod_cast Nat.le_of_lt_succ (Finset.mem_range.1 hk))) left_mem_uIcc]
 
-/-- **Taylor's theorem with a bounded remainder.** If `f` is `C^(n+1)` near each point between
-`x₀` and `x`, including the endpoints, and its `(n+1)`st derivative is bounded in absolute
-value by `M` strictly between `x₀` and `x`, then its Taylor
-polynomial of order `n` about `x₀` approximates `f x` with error at most
-`M * |x - x₀|^(n+1) / (n+1)!`. -/
+/-- *Taylor's theorem with a bounded remainder.* If {lean}`f` is $`C^{n+1}` near each point between
+{lean}`x₀` and {lean}`x`, including the endpoints, and its $`(n+1)`st derivative is bounded in
+absolute value by {lean}`M` strictly between {lean}`x₀` and {lean}`x`, then its Taylor polynomial of
+order {lean}`n` about {lean}`x₀` approximates {lean}`f x` with error at most
+$`M \cdot |x - x_0|^{n+1} / (n+1)!`. -/
 theorem abs_sub_taylorWithinEval_le {f : ℝ → ℝ} {n : ℕ} {M x₀ x : ℝ}
     (hf : ∀ t ∈ uIcc x₀ x, ContDiffAt ℝ (n + 1) f t)
     (hM : ∀ t ∈ uIoo x₀ x, |iteratedDeriv (n + 1) f t| ≤ M) :
@@ -116,11 +121,12 @@ theorem abs_sub_taylorWithinEval_le {f : ℝ → ℝ} {n : ℕ} {M x₀ x : ℝ}
   gcongr
   exact hM y hy
 
-/-- **Taylor's theorem with a sharp bound on the remainder on an interval.** If `f`, with values
-in a real normed space, is `C^(n+1)` on `[a, b]` and the `(n+1)`st derivative within `[a, b]` has
-norm at most `C` there, then for `x ∈ [a, b]` the Taylor polynomial of order `n` about `a`
-approximates `f x` with error at most `C * (x - a)^(n+1) / (n+1)!`. Mathlib's
-`taylor_mean_remainder_bound` has `n!` in place of `(n+1)!`; no completeness is needed. -/
+/-- *Taylor's theorem with a sharp bound on the remainder on an interval.* If {lean}`f`, with values
+in a real normed space, is $`C^{n+1}` on $`[a, b]` and the $`(n+1)`st derivative within $`[a, b]`
+has norm at most {lean}`C` there, then for $`x \in [a, b]` the Taylor polynomial of order {lean}`n`
+about {lean}`a` approximates {lean}`f x` with error at most $`C \cdot (x - a)^{n+1} / (n+1)!`.
+Mathlib's {name}`taylor_mean_remainder_bound` has $`n!` in place of $`(n+1)!`; no completeness is
+needed. -/
 theorem norm_sub_taylorWithinEval_Icc_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E} {a b C x : ℝ} {n : ℕ}
     (hf : ContDiffOn ℝ (n + 1) f (Icc a b)) (hx : x ∈ Icc a b)
@@ -163,10 +169,12 @@ theorem norm_sub_taylorWithinEval_Icc_le {E : Type*} [NormedAddCommGroup E]
     (by simp [g]) hB hbound (right_mem_Icc.2 hx.1)
   simpa [g, taylorWithinEval_self] using key
 
-/-- **Taylor's theorem with a big-O remainder.** If `f` is `C^(n+1)` within a convex set `s` at a
-point `x₀`, then `f x - taylorWithinEval f n s x₀ x = O((x - x₀)^(n+1))` as `x → x₀` within `s`.
-The point `x₀` need not lie in `s`, so `s` may be an open interval with endpoint `x₀`. Mathlib's
-`taylor_isLittleO` gives `o((x - x₀)^n)` for `f` of class `C^n` on `s`. -/
+/-- *Taylor's theorem with a big-O remainder.* If {lean}`f` is $`C^{n+1}` within a convex set
+{lean}`s` at a point {lean}`x₀`, then
+{lean}`(fun x ↦ f x - taylorWithinEval f n s x₀ x) =O[𝓝[s] x₀] fun x ↦ (x - x₀) ^ (n + 1)` as
+$`x \to x_0` within {lean}`s`. The point {lean}`x₀` need not lie in {lean}`s`, so {lean}`s` may be
+an open interval with endpoint {lean}`x₀`. Mathlib's {name}`taylor_isLittleO` gives
+$`o((x - x_0)^n)` for {lean}`f` of class $`C^n` on {lean}`s`. -/
 theorem taylor_isBigO {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}
     {x₀ : ℝ} {n : ℕ} {s : Set ℝ} (hs : Convex ℝ s) (hf : ContDiffWithinAt ℝ (n + 1) f s x₀) :
     (fun x ↦ f x - taylorWithinEval f n s x₀ x) =O[𝓝[s] x₀] fun x ↦ (x - x₀) ^ (n + 1) := by
@@ -325,9 +333,10 @@ theorem exists_pos_forall_abs_sub_taylorWithinEval_two_le_of_isCompact {f : ℝ 
   exact hTaylor z x (hball (Metric.mem_ball_self hδ)) y
     (hball (by simpa only [Metric.mem_ball, Real.dist_eq] using hxy))
 
-/-- **The Taylor remainder has a sign.** Let `f` be `C^(n+1)` on a set `s` of unique
-differentiability containing `[x, y]`, with `(-1)ⁿ f⁽ⁿ⁺¹⁾ ≥ 0` on `(x, y)`. Then the Taylor
-polynomial of order `n` of `f` expanded at `y` and evaluated at `x` is at least `f x`. -/
+/-- *The Taylor remainder has a sign.* Let {lean}`f` be $`C^{n+1}` on a set {lean}`s` of unique
+differentiability containing $`[x, y]`, with $`(-1)^n f^{(n+1)} \ge 0` on $`(x, y)`. Then the Taylor
+polynomial of order {lean}`n` of {lean}`f` expanded at {lean}`y` and evaluated at {lean}`x` is at
+least {lean}`f x`. -/
 theorem le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg {f : ℝ → ℝ} {s : Set ℝ}
     {n : ℕ} {x y : ℝ} (hs : UniqueDiffOn ℝ s) (hxy : x ≤ y) (hsub : Icc x y ⊆ s)
     (hf : ContDiffOn ℝ (n + 1) f s)
@@ -351,10 +360,10 @@ theorem le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg {f : �
         _ = _ := by rw [smul_eq_mul, ← neg_sub z x, neg_pow (z - x)]; ring
   simpa using hmono (left_mem_Icc.mpr hxy) (right_mem_Icc.mpr hxy) hxy
 
-/-- **The derivatives of `f(t) / t`.** If `f` is `C^n` at `t ≠ 0` and `s` is a set of unique
-differentiability containing `t` (for instance an open set, or an interval with `t` an endpoint),
-then `dⁿ/dtⁿ (f(t) / t) = (-1)ⁿ n! t⁻ⁿ⁻¹ · T(0)`, where `T` is the Taylor polynomial of order `n`
-of `f` expanded at `t` (within `s`). -/
+/-- *The derivatives of $`f(t) / t`.* If {lean}`f` is $`C^n` at $`t \ne 0` and {lean}`s` is a set of
+unique differentiability containing {lean}`t` (for instance an open set, or an interval with
+{lean}`t` an endpoint), then $`d^n/dt^n (f(t) / t) = (-1)^n n! t^{-n-1} \cdot T(0)`, where $`T` is
+the Taylor polynomial of order {lean}`n` of {lean}`f` expanded at {lean}`t` (within {lean}`s`). -/
 theorem iteratedDeriv_div_id {f : ℝ → ℝ} {s : Set ℝ} {n : ℕ} {t : ℝ}
     (hs : UniqueDiffOn ℝ s) (ht : t ∈ s) (ht0 : t ≠ 0) (hf : ContDiffAt ℝ n f t) :
     iteratedDeriv n (fun x => f x / x) t =
@@ -387,8 +396,8 @@ open Asymptotics
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The leading coefficient of a function vanishing to order `m`.** If `Φ` is `C^(m+1)` at `0`
-and `Φ h = O(hᵐ)`, then `Φ h = hᵐ c + O(h^(m+1))`, where `c = Φ^(m)(0) / m!`. -/
+/-- *The leading coefficient of a function vanishing to order {lean}`m`.* If {lean}`Φ` is $`C^{m+1}`
+at $`0` and $`\Phi h = O(h^m)`, then $`\Phi h = h^m c + O(h^{m+1})`, where $`c = \Phi^m(0) / m!`. -/
 theorem isBigO_sub_pow_smul_iteratedDeriv {Φ : ℝ → E} {m : ℕ}
     (hΦ : ContDiffAt ℝ (m + 1) Φ 0) (hm : Φ =O[𝓝 0] fun h ↦ h ^ m) :
     (fun h ↦ Φ h - h ^ m • ((m ! : ℝ)⁻¹ • iteratedDeriv m Φ 0)) =O[𝓝 0]

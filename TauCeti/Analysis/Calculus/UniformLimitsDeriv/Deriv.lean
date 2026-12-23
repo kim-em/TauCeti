@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.UniformLimitsDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform limits of derivatives of functions of one variable on a convex set
 
-On a convex set `D ⊆ 𝕜`, which need not be open, a locally uniform limit of derivatives within
-`D` is the derivative within `D` of the pointwise limit
-(`Convex.hasDerivWithinAt_of_tendstoLocallyUniformlyOn`). Here `𝕜` is `ℝ` or `ℂ`. This is the
-one-variable form of `Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`, and the version of
-Mathlib's `hasDerivAt_of_tendstoLocallyUniformlyOn` that applies on closed intervals.
+On a convex set $`D \subseteq \mathbb{k}`, which need not be open, a locally uniform limit of
+derivatives within $`D` is the derivative within $`D` of the pointwise limit
+({forward}`Convex.hasDerivWithinAt_of_tendstoLocallyUniformlyOn`). Here $`\mathbb{k}` is
+$`\mathbb{R}` or $`\mathbb{C}`. This is the one-variable form of
+{name}`Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`, and the version of Mathlib's
+{name}`hasDerivAt_of_tendstoLocallyUniformlyOn` that applies on closed intervals.
 -/
 
 public section
@@ -23,11 +27,12 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- **Uniform limits of derivatives on a convex subset of `𝕜`.** Let `f i` have derivative
-`f' i τ` within a convex set `D ⊆ 𝕜` at every `τ ∈ D`, converge pointwise on `D` to `g`, and let
-`f' i` converge locally uniformly on `D` to `g'`. Then `g` has derivative `g' t` within `D` at
-every `t ∈ D`. Unlike `hasDerivAt_of_tendstoLocallyUniformlyOn`, `D` need not be open, so this
-applies on closed intervals. -/
+/-- *Uniform limits of derivatives on a convex subset of {lean}`𝕜`.* Let $`f(i)` have derivative
+$`f' i \tau` within a convex set $`D \subseteq \mathbb{k}` at every $`\tau \in D`, converge
+pointwise on {lean}`D` to {lean}`g`, and let $`f'(i)` converge locally uniformly on {lean}`D` to
+{lean}`g'`. Then {lean}`g` has derivative {lean}`g' t` within {lean}`D` at every $`t \in D`. Unlike
+{name}`hasDerivAt_of_tendstoLocallyUniformlyOn`, {lean}`D` need not be open, so this applies on
+closed intervals. -/
 theorem _root_.Convex.hasDerivWithinAt_of_tendstoLocallyUniformlyOn {𝕜 ι V : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace ℝ 𝕜]
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] {D : Set 𝕜} (hD : Convex ℝ D) {l : Filter ι}

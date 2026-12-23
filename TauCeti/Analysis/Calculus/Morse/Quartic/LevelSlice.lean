@@ -8,46 +8,52 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Quartic.Trajectory
 public import TauCeti.Dynamics.Flow.LevelCrossing
 public import TauCeti.Dynamics.Flow.ConstantVelocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level slices of the trajectory spaces of the Euclidean quartic
 
-Let `p ≠ q` be critical points of the Euclidean quartic `TauCeti.quarticWellSum` on `ι → ℝ`, with
-`q` obtained from `p` by replacing some zero coordinates by `±1`. The time-shift chart
-`TauCeti.quarticTrajectoryPoint p q` parametrizes the points of the cube `[-1, 1]^ι` on
-trajectories from `p` to `q`, and the flow translates the time shifts along the diagonal
-(`TauCeti.Analysis.Calculus.Morse.Quartic.Trajectory`). This file shows that each trajectory from
-`p` to `q` crosses each level strictly between the critical values exactly once, and deduces the
-description of the unparametrized trajectories as the points of a level slice.
+Let $`p \ne q` be critical points of the Euclidean quartic {name}`TauCeti.quarticWellSum` on
+$`\iota \to \mathbb{R}`, with $`q` obtained from $`p` by replacing some zero coordinates by $`\pm1`.
+The time-shift chart {forward_lean}`TauCeti.quarticTrajectoryPoint p q` parametrizes the points of
+the cube $`[-1, 1]^{\iota}` on trajectories from $`p` to $`q`, and the flow translates the time
+shifts along the diagonal ({module}`TauCeti.Analysis.Calculus.Morse.Quartic.Trajectory`). This file
+shows that each trajectory from $`p` to $`q` crosses each level strictly between the critical values
+exactly once, and deduces the description of the unparametrized trajectories as the points of a
+level slice.
 
-* **Free action.** The flow fixes no point of a trajectory from `p` to `q` for a nonzero time
-  (`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_self_iff`).
-* **Strict decrease.** On each moving coordinate the summand `(yᵢ² - 1)² / 4` along the reference
-  trajectory is `σ(-2 u)² / 4` for the sigmoid `σ`, which decreases strictly in the time `u`. So
-  the quartic decreases strictly along every trajectory from `p` to `q`
-  (`TauCeti.strictAnti_quarticWellSum_quarticWellSumFlow_quarticTrajectoryPoint`).
-* **Level slices.** Each trajectory from `p` to `q` crosses every level strictly between the
-  values at `q` and at `p` exactly once
-  (`TauCeti.existsUnique_quarticWellSum_quarticWellSumFlow_eq_iff`).
-* **Unparametrized trajectories as a level slice.** For such a level `c`, sending a point of the
-  level slice `{y ∈ Wᵘ(p) ∩ Wˢ(q) ∩ [-1, 1]^ι | quarticWellSum y = c}` to its trajectory is a
-  homeomorphism onto the space of unparametrized trajectories from `p` to `q`, with the quotient
-  topology (`TauCeti.quarticConnectingOrbitHomeomorphLevelSlice`); its inverse evaluates a
-  trajectory on the level. So the level slices at two such levels are homeomorphic by following
-  the flow (`TauCeti.quarticLevelSliceHomeomorph`), and each is homeomorphic to the time shifts
-  modulo constants (`TauCeti.quarticConnectingOrbitHomeomorph`), a real vector space of dimension
-  `morseIndex p - morseIndex q - 1`.
+* *Free action.* The flow fixes no point of a trajectory from $`p` to $`q` for a nonzero time
+  ({forward}`TauCeti.quarticWellSumFlow_quarticTrajectoryPoint_eq_self_iff`).
+* *Strict decrease.* On each moving coordinate the summand $`(y_i^2 - 1)^2 / 4` along the reference
+  trajectory is $`\sigma(-2 u)^2 / 4` for the sigmoid $`\sigma`, which decreases strictly in the
+  time $`u`. So the quartic decreases strictly along every trajectory from $`p` to $`q`
+  ({forward}`TauCeti.strictAnti_quarticWellSum_quarticWellSumFlow_quarticTrajectoryPoint`).
+* *Level slices.* Each trajectory from $`p` to $`q` crosses every level strictly between the
+  values at $`q` and at $`p` exactly once
+  ({forward}`TauCeti.existsUnique_quarticWellSum_quarticWellSumFlow_eq_iff`).
+* *Unparametrized trajectories as a level slice.* For such a level $`c`, sending a point of the
+  level slice
+  $`\{y \in W^u(p) \cap W^s(q) \cap [-1, 1]^\iota \mid \operatorname{quarticWellSum}(y) = c\}` to
+  its trajectory is a homeomorphism onto the space of unparametrized trajectories from $`p` to $`q`,
+  with the quotient topology ({forward}`TauCeti.quarticConnectingOrbitHomeomorphLevelSlice`); its
+  inverse evaluates a trajectory on the level. So the level slices at two such levels are
+  homeomorphic by following the flow ({forward}`TauCeti.quarticLevelSliceHomeomorph`), and each is
+  homeomorphic to the time shifts modulo constants
+  ({name}`TauCeti.quarticConnectingOrbitHomeomorph`), a real vector space of dimension
+  $`\operatorname{morseIndex}(p) - \operatorname{morseIndex}(q) - 1`.
 
 Both homeomorphisms come from the general theory of level crossings of flows
-(`Flow.orbitQuotientHomeomorphLevelSlice` and `Flow.levelSliceHomeomorph`), applied in the
-time-shift chart, where the flow is the translation along the constant vectors
-(`TauCeti.constantVelocityFlow`).
+({name}`Flow.orbitQuotientHomeomorphLevelSlice` and {name}`Flow.levelSliceHomeomorph`), applied in
+the time-shift chart, where the flow is the translation along the constant vectors
+({name}`TauCeti.constantVelocityFlow`).
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.2 (unparametrized trajectories as points of a level set).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (connecting trajectories modulo time translation, represented on a level).
 -/
 
@@ -62,8 +68,8 @@ namespace TauCeti
 
 variable {ι : Type*} {p q : ι → ℝ}
 
-/-- **The translation action is free**: for `p ≠ q`, the flow moves every point of a trajectory
-from `p` to `q` for every nonzero time. -/
+/-- *The translation action is free*: for $`p \ne q`, the flow moves every point of a trajectory
+from {lean}`p` to {lean}`q` for every nonzero time. -/
 theorem quarticWellSumFlow_quarticTrajectoryPoint_eq_self_iff
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (hne : p ≠ q) {s : ℝ} {τ : {i // p i ≠ q i} → ℝ} :
@@ -75,8 +81,8 @@ theorem quarticWellSumFlow_quarticTrajectoryPoint_eq_self_iff
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hne
   simpa using congrFun h ⟨i, hi⟩
 
-/-- On a moving coordinate the quartic summand of `quarticTrajectoryPoint p q τ` is
-`σ(-2 τ j)² / 4`, for the sigmoid `σ`. -/
+/-- On a moving coordinate the quartic summand of {lean}`quarticTrajectoryPoint p q τ` is
+$`\sigma(-2 \tau j)^2 / 4`, for the sigmoid $`\sigma`. -/
 private theorem intervalBasePotential_quarticTrajectoryPoint_coe
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (τ : {i // p i ≠ q i} → ℝ) (j : {i // p i ≠ q i}) :
@@ -91,7 +97,8 @@ private theorem intervalBasePotential_quarticTrajectoryPoint_coe
 
 variable [Fintype ι]
 
-/-- **The quartic decreases strictly along the trajectories** from `p` to `q`, for `p ≠ q`. -/
+/-- *The quartic decreases strictly along the trajectories* from {lean}`p` to {lean}`q`, for
+$`p \ne q`. -/
 theorem strictAnti_quarticWellSum_quarticWellSumFlow_quarticTrajectoryPoint
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (hne : p ≠ q) (τ : {i // p i ≠ q i} → ℝ) :
@@ -114,9 +121,10 @@ theorem strictAnti_quarticWellSum_quarticWellSumFlow_quarticTrajectoryPoint
   · rw [quarticTrajectoryPoint_apply_of_eq _ hi, quarticTrajectoryPoint_apply_of_eq _ hi]
   · exact (hlt ⟨i, hi⟩).le
 
-/-- **Level slices of the trajectory spaces.** The levels of the quartic crossed exactly once
-along each trajectory from `p` to `q` are exactly those strictly between its values at `q` and at
-`p`. For `p = q` no level is crossed exactly once, since the trajectory is constant. -/
+/-- *Level slices of the trajectory spaces.* The levels of the quartic crossed exactly once along
+each trajectory from {lean}`p` to {lean}`q` are exactly those strictly between its values at
+{lean}`q` and at {lean}`p`. For $`p = q` no level is crossed exactly once, since the trajectory is
+constant. -/
 theorem existsUnique_quarticWellSum_quarticWellSumFlow_eq_iff
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (τ : {i // p i ≠ q i} → ℝ) {c : ℝ} :
@@ -195,7 +203,7 @@ private theorem ne_of_mem_Ioo_quarticWellSum (hc : c ∈ Ioo (quarticWellSum q) 
 
 /-- Following the translation flow of the time shifts, the quartic in the time-shift chart crosses
 each level strictly between the critical values at a continuous time. These are the hypotheses of
-`Flow.orbitQuotientHomeomorphLevelSlice` for the translation flow on all time shifts. -/
+{name}`Flow.orbitQuotientHomeomorphLevelSlice` for the translation flow on all time shifts. -/
 private theorem quarticTrajectoryPoint_levelCrossing (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) (hc : c ∈ Ioo (quarticWellSum q) (quarticWellSum p)) :
     IsInvariant (constantVelocityFlow (1 : {i // p i ≠ q i} → ℝ)) univ ∧
@@ -255,11 +263,12 @@ private theorem coe_quarticTimeShiftLevelSliceHomeomorph_symm
       quarticTimeShift p q y :=
   (rfl)
 
-/-- **The unparametrized trajectories are the points of a level slice.** For a level `c` strictly
-between the critical values of `q` and `p`, the space of trajectories of the Euclidean quartic from
-`p` to `q` in the cube, with the quotient topology of the connecting set, is homeomorphic to the
-level slice `{y ∈ quarticConnectingSet p q | quarticWellSum y = c}`. A trajectory is sent to its
-unique point on the level, and the inverse sends a point of the slice to its trajectory. -/
+/-- *The unparametrized trajectories are the points of a level slice.* For a level {lean}`c`
+strictly between the critical values of {lean}`q` and {lean}`p`, the space of trajectories of the
+Euclidean quartic from {lean}`p` to {lean}`q` in the cube, with the quotient topology of the
+connecting set, is homeomorphic to the level slice
+{lean}`{y ∈ quarticConnectingSet p q | quarticWellSum y = c}`. A trajectory is sent to its unique
+point on the level, and the inverse sends a point of the slice to its trajectory. -/
 def quarticConnectingOrbitHomeomorphLevelSlice (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) (hc : c ∈ Ioo (quarticWellSum q) (quarticWellSum p)) :
     Quotient (quarticConnectingOrbitSetoid p q) ≃ₜ
@@ -269,8 +278,8 @@ def quarticConnectingOrbitHomeomorphLevelSlice (hq : ∀ i, q i = -1 ∨ q i = 0
     ((Flow.orbitQuotientHomeomorphLevelSlice h.1 h.2.1 h.2.2.1 h.2.2.2).trans
       (quarticTimeShiftLevelSliceHomeomorph hq hpq c))
 
-/-- The inverse of `TauCeti.quarticConnectingOrbitHomeomorphLevelSlice` sends a point of the level
-slice to its trajectory. -/
+/-- The inverse of {name}`TauCeti.quarticConnectingOrbitHomeomorphLevelSlice` sends a point of the
+level slice to its trajectory. -/
 @[simp]
 theorem quarticConnectingOrbitHomeomorphLevelSlice_symm_apply
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
@@ -285,8 +294,8 @@ theorem quarticConnectingOrbitHomeomorphLevelSlice_symm_apply
   simp only [coe_quarticTimeShiftLevelSliceHomeomorph_symm, EquivLike.coe_coe,
     Homeomorph.trans_apply, quarticTimeShiftHomeomorph_apply, Homeomorph.Set.univ_symm_apply_coe]
 
-/-- **Evaluation on the level slice.** A trajectory is sent to the point `x` of the level slice
-exactly when `x` lies on it. -/
+/-- *Evaluation on the level slice.* A trajectory is sent to the point {lean}`x` of the level slice
+exactly when {lean}`x` lies on it. -/
 theorem quarticConnectingOrbitHomeomorphLevelSlice_mk_eq_iff
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0)
     (hc : c ∈ Ioo (quarticWellSum q) (quarticWellSum p)) (y : quarticConnectingSet p q)
@@ -297,9 +306,9 @@ theorem quarticConnectingOrbitHomeomorphLevelSlice_mk_eq_iff
     Quotient.eq]
   exact quarticConnectingOrbitSetoid_apply
 
-/-- **Level slices do not depend on the level.** For two levels `c` and `c'` strictly between the
-critical values of `q` and `p`, following the trajectories of the quartic from `p` to `q` is a
-homeomorphism between the two level slices. -/
+/-- *Level slices do not depend on the level.* For two levels {lean}`c` and {lean}`c'` strictly
+between the critical values of {lean}`q` and {lean}`p`, following the trajectories of the quartic
+from {lean}`p` to {lean}`q` is a homeomorphism between the two level slices. -/
 def quarticLevelSliceHomeomorph (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
     (hpq : ∀ i, p i ≠ q i → p i = 0) {c' : ℝ}
     (hc : c ∈ Ioo (quarticWellSum q) (quarticWellSum p))
@@ -312,7 +321,7 @@ def quarticLevelSliceHomeomorph (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1)
       (quarticTrajectoryPoint_levelCrossing hq hpq hc').2.2.2).trans
       (quarticTimeShiftLevelSliceHomeomorph hq hpq c'))
 
-/-- `TauCeti.quarticLevelSliceHomeomorph` sends a point of the first slice to the point of the
+/-- {name}`TauCeti.quarticLevelSliceHomeomorph` sends a point of the first slice to the point of the
 second slice on the same trajectory. -/
 theorem exists_quarticWellSumFlow_eq_quarticLevelSliceHomeomorph
     (hq : ∀ i, q i = -1 ∨ q i = 0 ∨ q i = 1) (hpq : ∀ i, p i ≠ q i → p i = 0) {c' : ℝ}

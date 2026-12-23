@@ -13,129 +13,144 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered-triangle base of a composition of continuations
 
-Two continuations `f₀ ⇝ f₁ ⇝ f₂` and the direct continuation `f₀ ⇝ f₂` are compared through a
-two-parameter family over the ordered triangle `0 ≤ v ≤ u ≤ 1` (`TauCeti.triangleBase`). Its base
-field is `(a(u), a(v))`, the field `a(t) = C t (1 - t²)` of the interval base
-(`TauCeti.intervalBasePotential`) in each coordinate: the negative gradient of the separated sum
-`C h(u) + C h(v)` (`TauCeti.triangleBasePotential`) on the `L²` plane. This file describes its
-dynamics on the triangle. The overview below assumes that the rate `C` is positive; each declaration
-states its own hypothesis on `C`.
+Two continuations $`f_0 \rightsquigarrow f_1 \rightsquigarrow f_2` and the direct continuation
+$`f_0 \rightsquigarrow f_2` are compared through a two-parameter family over the ordered triangle
+$`0 \le v \le u \le 1` ({forward}`TauCeti.triangleBase`). Its base field is $`(a(u), a(v))`, the
+field $`a(t) = C t (1 - t^2)` of the interval base ({name}`TauCeti.intervalBasePotential`) in each
+coordinate: the negative gradient of the separated sum $`C h(u) + C h(v)`
+({forward}`TauCeti.triangleBasePotential`) on the $`L^2` plane. This file describes its dynamics on
+the triangle. The overview below assumes that the rate $`C` is positive; each declaration states its
+own hypothesis on $`C`.
 
-* **Vertices.** The zeros of the field in the triangle are its three vertices `(0, 0)`, `(1, 0)`
-  and `(1, 1)`, nondegenerate critical points of Morse index `2`, `1` and `0`.
-* **Flow and face invariance.** The flow acts coordinatewise by the explicit flow of the interval
-  base (`TauCeti.triangleBaseFlow`). It preserves the triangle, and each of its three faces: the
-  edge `v = 0` from `(0, 0)` to `(1, 0)`, the edge `u = 1` from `(1, 0)` to `(1, 1)`, and the
-  diagonal `u = v` from `(0, 0)` to `(1, 1)`.
-* **The interval of source-to-sink orbits.** A point of the triangle with `0 < v` and `u < 1`
-  flows from the source `(0, 0)` to the sink `(1, 1)`. Since both coordinates advance at the
-  same rate `C` in the time coordinate `U(t) = log t - (1 / 2) log (1 - t²)` of the interval base,
-  the difference `U(u) - U(v)` (`TauCeti.triangleBaseOrbitParameter`) is constant along orbits,
-  and it classifies them: two such points lie on one orbit exactly when their parameters agree,
-  and the parameters fill `[0, ∞)`. The value `0` is the diagonal, the direct edge from the
-  source to the sink. As the parameter tends to `∞`, the orbits converge to the broken pair of
-  edges through `(1, 0)`: on a fixed level of `u` the coordinate `v` tends to `0`, and on a fixed
-  level of `v` the coordinate `u` tends to `1`. So the source-to-sink orbits form a half-open
-  interval `[0, ∞)`, and the broken orbit is their limit at `∞`.
-* **Regularity of the linearized operators.** Along every nonconstant orbit between two vertices,
-  the linearized operator `ξ ↦ ξ' + Hess(γ) ξ` from `W^{1,2}(ℝ, ℝ²)` to `L²(ℝ, ℝ²)` is onto. The
-  Hessian acts coordinatewise, so the linearized equation is the direct sum of the scalar
-  linearized equations of the interval base along the two coordinates, whose regularity is proved
-  in `TauCeti.Analysis.Calculus.Morse.IntervalBase.Fredholm`. Along a source-to-sink orbit,
-  including the diagonal, every linearized solution is square integrable, so the kernel has
-  dimension two, equal to the index. On the edge `v = 0` the square-integrable solutions start in
-  the tangent line `ℝ × 0`, and on the edge `u = 1` they start in `0 × ℝ`. The transverse coordinate
-  sits at a vertex of the interval base, where the constant linearized operator is invertible. So
-  each kernel is one dimensional, the index. At the three vertices the linearized operators are
-  bijective, by `TauCeti.IsNondegenerateCriticalPoint.bijective_trajectoryOperator_hessianOperator`.
-* **The normal kernel ray of the diagonal.** The orbit parameter `P` is a first integral, so the
-  linearized flow preserves its derivative: along a source-to-sink trajectory, `dP_{γ s} (ξ s)` is
-  the same for every time `s` and every linearized solution `ξ`. On the diagonal `dP` is a positive
-  multiple of the component `ξ.fst - ξ.snd` normal to the diagonal, and it vanishes exactly on the
-  tangent line `ℝ (1, 1)` of the diagonal face. So the two-dimensional kernel along the diagonal
-  consists of that tangent line and two open half-planes, each preserved by the linearized flow.
-  The positive one, where `ξ.snd < ξ.fst`, is where `P` increases and the vectors pointing into the
-  triangle lie. It contains the velocity `(C t (1 - t²), 0)` with which the points `(Φ_σ t, t)`,
-  `σ ≥ 0`, leave the diagonal point `(t, t)` and sweep out the source-to-sink orbits of parameter
-  `C σ`.
+* *Vertices.* The zeros of the field in the triangle are its three vertices $`(0, 0)`, $`(1, 0)`
+  and $`(1, 1)`, nondegenerate critical points of Morse index $`2`, $`1` and $`0`.
+* *Flow and face invariance.* The flow acts coordinatewise by the explicit flow of the interval base
+  ({forward}`TauCeti.triangleBaseFlow`). It preserves the triangle, and each of its three faces: the
+  edge $`v = 0` from $`(0, 0)` to $`(1, 0)`, the edge $`u = 1` from $`(1, 0)` to $`(1, 1)`, and the
+  diagonal $`u = v` from $`(0, 0)` to $`(1, 1)`.
+* *The interval of source-to-sink orbits.* A point of the triangle with $`0 < v` and $`u < 1` flows
+  from the source $`(0, 0)` to the sink $`(1, 1)`. Since both coordinates advance at the same rate
+  $`C` in the time coordinate $`U(t) = \log t - (1 / 2) \log (1 - t^2)` of the interval base, the
+  difference $`U(u) - U(v)` ({forward}`TauCeti.triangleBaseOrbitParameter`) is constant along
+  orbits, and it classifies them: two such points lie on one orbit exactly when their parameters
+  agree, and the parameters fill $`[0, \infty)`. The value $`0` is the diagonal, the direct edge
+  from the source to the sink. As the parameter tends to $`\infty`, the orbits converge to the
+  broken pair of edges through $`(1, 0)`: on a fixed level of $`u` the coordinate $`v` tends to
+  $`0`, and on a fixed level of $`v` the coordinate $`u` tends to $`1`. So the source-to-sink orbits
+  form a half-open interval $`[0, \infty)`, and the broken orbit is their limit at $`\infty`.
+* *Regularity of the linearized operators.* Along every nonconstant orbit between two vertices, the
+  linearized operator $`\xi \mapsto \xi' + \operatorname{Hess}(\gamma) \xi` from
+  $`W^{1,2}(\mathbb{R}, \mathbb{R}^2)` to $`L^2(\mathbb{R}, \mathbb{R}^2)` is onto. The Hessian acts
+  coordinatewise, so the linearized equation is the direct sum of the scalar linearized equations of
+  the interval base along the two coordinates, whose regularity is proved in
+  {module -checked}`TauCeti.Analysis.Calculus.Morse.IntervalBase.Fredholm`. Along a source-to-sink
+  orbit, including the diagonal, every linearized solution is square integrable, so the kernel has
+  dimension two, equal to the index. On the edge $`v = 0` the square-integrable solutions start in
+  the tangent line $`\mathbb{R} \times 0`, and on the edge $`u = 1` they start in
+  $`0 \times \mathbb{R}`. The transverse coordinate sits at a vertex of the interval base, where the
+  constant linearized operator is invertible. So each kernel is one dimensional, the index. At the
+  three vertices the linearized operators are bijective, by
+  {name}`TauCeti.IsNondegenerateCriticalPoint.bijective_trajectoryOperator_hessianOperator`.
+* *The normal kernel ray of the diagonal.* The orbit parameter $`P` is a first integral, so the
+  linearized flow preserves its derivative: along a source-to-sink trajectory,
+  $`dP_{\gamma(s)}(\xi(s))` is the same for every time $`s` and every linearized solution $`\xi`. On
+  the diagonal $`dP` is a positive multiple of the component $`\xi_1 - \xi_2` normal to the
+  diagonal, and it vanishes exactly on the tangent line $`\mathbb{R} (1, 1)` of the diagonal face.
+  So the two-dimensional kernel along the diagonal consists of that tangent line and two open
+  half-planes, each preserved by the linearized flow. The positive one, where $`\xi_2 < \xi_1`, is
+  where $`P` increases and the vectors pointing into the triangle lie. It contains the velocity
+  $`(C t (1 - t^2), 0)` with which the points $`(\Phi_{\sigma} t, t)`, $`\sigma \ge 0`, leave the
+  diagonal point $`(t, t)` and sweep out the source-to-sink orbits of parameter $`C \sigma`.
 
 ## Main declarations
 
-* `TauCeti.triangleBasePotential`, `TauCeti.gradient_triangleBasePotential`: the potential and
-  its gradient.
-* `TauCeti.gradient_triangleBasePotential_eq_zero_iff`: the zeros of the field in the triangle.
-* `TauCeti.add_pos_of_mem_triangleBase_of_gradient_ne_zero`: away from the vertices the base speed
-  `u (1 - u²) + v (1 - v²)` is positive on the triangle.
-* `TauCeti.morseIndex_triangleBasePotential_toLp_zero_zero`,
-  `TauCeti.morseIndex_triangleBasePotential_toLp_one_zero`,
-  `TauCeti.morseIndex_triangleBasePotential_toLp_one_one`: the vertex indices `2`, `1`, `0`.
-* `TauCeti.isCompact_triangleBase`: the triangle is compact.
-* `TauCeti.triangleBaseFlow`, `TauCeti.isIntegralCurve_triangleBaseFlow`,
-  `TauCeti.triangleBaseFlow_add`: the flow.
-* `TauCeti.eq_of_isIntegralCurve_triangleBasePotential`,
-  `TauCeti.eq_triangleBaseFlow_of_isIntegralCurve`: trajectories are determined by one of their
-  points, and those through the square `[-1, 1]²` are flow lines.
-* `TauCeti.mapsTo_triangleBaseFlow`, `TauCeti.snd_triangleBaseFlow_eq_zero_iff`,
-  `TauCeti.fst_triangleBaseFlow_eq_one_iff`, `TauCeti.fst_triangleBaseFlow_eq_snd_iff`: invariance
-  of the triangle and of its faces.
-* `TauCeti.tendsto_triangleBaseFlow_atBot_toLp_zero_zero`,
-  `TauCeti.tendsto_triangleBaseFlow_atTop_toLp_one_one` and the two limits at `(1, 0)`: the ends
-  of the orbits.
-* `TauCeti.triangleBaseOrbitParameter`, `TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`,
-  `TauCeti.exists_triangleBaseFlow_eq_iff`, `TauCeti.surjOn_triangleBaseOrbitParameter`: the
-  parameter of the source-to-sink orbits.
-* `TauCeti.tendsto_snd_nhds_zero_of_tendsto_triangleBaseOrbitParameter_atTop`,
-  `TauCeti.tendsto_fst_nhds_one_of_tendsto_triangleBaseOrbitParameter_atTop`: convergence to the
-  broken orbit.
-* `TauCeti.hessianOperator_triangleBasePotential_apply`: the Hessian acts coordinatewise.
-* `TauCeti.isIntegralCurve_triangleBasePotential_iff` and
-  `TauCeti.mem_squareIntegrableSolutions_triangleBasePotential`: the trajectories and their
+* {forward}`TauCeti.triangleBasePotential`, {forward}`TauCeti.gradient_triangleBasePotential`: the
+  potential and its gradient.
+* {forward}`TauCeti.gradient_triangleBasePotential_eq_zero_iff`: the zeros of the field in the
+  triangle.
+* {forward}`TauCeti.add_pos_of_mem_triangleBase_of_gradient_ne_zero`: away from the vertices the
+  base speed $`u (1 - u^2) + v (1 - v^2)` is positive on the triangle.
+* {forward}`TauCeti.morseIndex_triangleBasePotential_toLp_zero_zero`,
+  {forward}`TauCeti.morseIndex_triangleBasePotential_toLp_one_zero`,
+  {forward}`TauCeti.morseIndex_triangleBasePotential_toLp_one_one`: the vertex indices $`2`, $`1`,
+  $`0`.
+* {forward}`TauCeti.isCompact_triangleBase`: the triangle is compact.
+* {forward}`TauCeti.triangleBaseFlow`, {forward}`TauCeti.isIntegralCurve_triangleBaseFlow`,
+  {forward}`TauCeti.triangleBaseFlow_add`: the flow.
+* {forward}`TauCeti.eq_of_isIntegralCurve_triangleBasePotential`,
+  {forward}`TauCeti.eq_triangleBaseFlow_of_isIntegralCurve`: trajectories are determined by one of
+  their points, and those through the square $`[-1, 1]^2` are flow lines.
+* {forward}`TauCeti.mapsTo_triangleBaseFlow`, {forward}`TauCeti.snd_triangleBaseFlow_eq_zero_iff`,
+  {forward}`TauCeti.fst_triangleBaseFlow_eq_one_iff`,
+  {forward}`TauCeti.fst_triangleBaseFlow_eq_snd_iff`: invariance of the triangle and of its faces.
+* {forward}`TauCeti.tendsto_triangleBaseFlow_atBot_toLp_zero_zero`,
+  {forward}`TauCeti.tendsto_triangleBaseFlow_atTop_toLp_one_one` and the two limits at $`(1, 0)`:
+  the ends of the orbits.
+* {forward}`TauCeti.triangleBaseOrbitParameter`,
+  {forward}`TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`,
+  {forward}`TauCeti.exists_triangleBaseFlow_eq_iff`,
+  {forward}`TauCeti.surjOn_triangleBaseOrbitParameter`: the parameter of the source-to-sink orbits.
+* {forward}`TauCeti.tendsto_snd_nhds_zero_of_tendsto_triangleBaseOrbitParameter_atTop`,
+  {forward}`TauCeti.tendsto_fst_nhds_one_of_tendsto_triangleBaseOrbitParameter_atTop`: convergence
+  to the broken orbit.
+* {forward}`TauCeti.hessianOperator_triangleBasePotential_apply`: the Hessian acts coordinatewise.
+* {forward}`TauCeti.isIntegralCurve_triangleBasePotential_iff` and
+  {forward}`TauCeti.mem_squareIntegrableSolutions_triangleBasePotential`: the trajectories and their
   linearized equations split into those of the interval base along the two coordinates.
-* `TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top`,
-  `TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_one_zero`,
-  `TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_zero_one`:
-  the kernels of the linearized operators along the source-to-sink orbits and along the two
-  edges through the corner.
-* `TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_one`,
-  `TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_zero` and
-  `TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_one_zero_toLp_one_one`: the
-  linearized operators along these orbits are onto.
-* `TauCeti.hasFDerivAt_triangleBaseOrbitParameter`,
-  `TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply` and
-  `TauCeti.ker_fderiv_triangleBaseOrbitParameter_toLp`: the derivative of the orbit parameter, and
-  on the diagonal its kernel, the tangent line of the diagonal face.
-* `TauCeti.eventually_add_smul_mem_triangleBase_iff`: the vectors at the open diagonal pointing
-  into the triangle.
-* `TauCeti.triangleBaseOrbitParameter_toLp_intervalBaseFlow`,
-  `TauCeti.toLp_intervalBaseFlow_mem_triangleBase_iff`, `TauCeti.hasDerivAt_toLp_intervalBaseFlow`
-  and `TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply_toLp`: the points `(Φ_σ t, t)` leaving
-  the diagonal into the triangle, and their velocity along the positive normal ray.
-* `TauCeti.exists_eq_intervalBaseOrbit_of_isIntegralCurve_triangleBasePotential`,
-  `TauCeti.mem_Ioo_of_isIntegralCurve_triangleBasePotential` and
-  `TauCeti.fst_eq_snd_of_isIntegralCurve_triangleBasePotential`: the source-to-sink trajectories are
-  pairs of translates of `q`, stay in the open square, and run along the diagonal if they meet it.
-* `TauCeti.fderiv_triangleBaseOrbitParameter_apply_eq_of_isIntegralCurve_triangleBasePotential`:
+* {forward}`TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top`,
+  {forward}`TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_one_zero`,
+  {forward}`TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_zero_one`:
+  the kernels of the linearized operators along the source-to-sink orbits and along the two edges
+  through the corner.
+* {forward}`TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_one`,
+  {forward}`TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_zero`
+  and
+  {forward}`TauCeti.surjective_trajectoryOperator_triangleBasePotential_toLp_one_zero_toLp_one_one`:
+  the linearized operators along these orbits are onto.
+* {forward}`TauCeti.hasFDerivAt_triangleBaseOrbitParameter`,
+  {forward}`TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply` and
+  {forward}`TauCeti.ker_fderiv_triangleBaseOrbitParameter_toLp`: the derivative of the orbit
+  parameter, and on the diagonal its kernel, the tangent line of the diagonal face.
+* {forward}`TauCeti.eventually_add_smul_mem_triangleBase_iff`: the vectors at the open diagonal
+  pointing into the triangle.
+* {forward}`TauCeti.triangleBaseOrbitParameter_toLp_intervalBaseFlow`,
+  {forward}`TauCeti.toLp_intervalBaseFlow_mem_triangleBase_iff`,
+  {forward}`TauCeti.hasDerivAt_toLp_intervalBaseFlow` and
+  {forward}`TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply_toLp`: the points
+  $`(\Phi_{\sigma} t, t)` leaving the diagonal into the triangle, and their velocity along the
+  positive normal ray.
+* {forward}`TauCeti.exists_eq_intervalBaseOrbit_of_isIntegralCurve_triangleBasePotential`,
+  {forward}`TauCeti.mem_Ioo_of_isIntegralCurve_triangleBasePotential` and
+  {forward}`TauCeti.fst_eq_snd_of_isIntegralCurve_triangleBasePotential`: the source-to-sink
+  trajectories are pairs of translates of $`q`, stay in the open square, and run along the diagonal
+  if they meet it.
+* {forward}`TauCeti.fderiv_triangleBaseOrbitParameter_apply_eq_of_isIntegralCurve_triangleBasePotential`:
   the linearized flow preserves the derivative of the orbit parameter.
-* `TauCeti.sign_fst_sub_snd_eq_of_isIntegralCurve_triangleBasePotential`: along the diagonal the
-  normal component of every linearized solution keeps its sign.
-* `TauCeti.triangleBaseOrbitCurve`, `TauCeti.triangleBaseFlow_triangleBaseOrbitCurve` and
-  `TauCeti.neg_gradient_triangleBasePotential_triangleBaseOrbitCurve`: the orbit curves
-  `t ↦ (Φ_σ t, t)` from the source to the sink, along which the base field is tangent and moves at
-  the speed of the interval base in the parameter `t`.
-* `TauCeti.eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_zero_zero` and
-  `TauCeti.eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_one_one`: the orbit
-  curves of the times in `[0, S]` leave the source, and those of all times `σ ≥ 0` reach the sink,
-  uniformly in the time.
+* {forward}`TauCeti.sign_fst_sub_snd_eq_of_isIntegralCurve_triangleBasePotential`: along the
+  diagonal the normal component of every linearized solution keeps its sign.
+* {forward}`TauCeti.triangleBaseOrbitCurve`,
+  {forward}`TauCeti.triangleBaseFlow_triangleBaseOrbitCurve` and
+  {forward}`TauCeti.neg_gradient_triangleBasePotential_triangleBaseOrbitCurve`: the orbit curves
+  $`t \mapsto (\Phi_{\sigma} t, t)` from the source to the sink, along which the base field is
+  tangent and moves at the speed of the interval base in the parameter $`t`.
+* {forward}`TauCeti.eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_zero_zero`
+  and
+  {forward}`TauCeti.eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_one_one`:
+  the orbit curves of the times in $`[0, S]` leave the source, and those of all times
+  $`\sigma \ge 0` reach the sink, uniformly in the time.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (composition of continuation maps).
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the linearized trajectory operator).
 -/
 
@@ -150,9 +165,9 @@ variable {C : ℝ}
 
 /-! ### The potential and its critical points -/
 
-/-- The potential `C h(u) + C h(v)` of the ordered-triangle base, with `h(t) = (t² - 1)² / 4`: the
-separated sum of two copies of the interval base potential on the `L²` plane. Its negative
-gradient is the field `(C u (1 - u²), C v (1 - v²))`. -/
+/-- The potential $`C h(u) + C h(v)` of the ordered-triangle base, with $`h(t) = (t^2 - 1)^2 / 4`:
+the separated sum of two copies of the interval base potential on the $`L^2` plane. Its negative
+gradient is the field $`(C u (1 - u^2), C v (1 - v^2))`. -/
 noncomputable def triangleBasePotential (C : ℝ) : WithLp 2 (ℝ × ℝ) → ℝ :=
   separatedSum (intervalBasePotential C) (intervalBasePotential C)
 
@@ -165,7 +180,7 @@ theorem contDiff_triangleBasePotential (C : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (triangleBasePotential C) :=
   (contDiff_intervalBasePotential C).separatedSum (contDiff_intervalBasePotential C)
 
-/-- The gradient of the potential is `(C u (u² - 1), C v (v² - 1))`. -/
+/-- The gradient of the potential is $`(C u (u^2 - 1), C v (v^2 - 1))`. -/
 @[simp]
 theorem gradient_triangleBasePotential (C : ℝ) (z : WithLp 2 (ℝ × ℝ)) :
     ∇ (triangleBasePotential C) z =
@@ -175,7 +190,7 @@ theorem gradient_triangleBasePotential (C : ℝ) (z : WithLp 2 (ℝ × ℝ)) :
   rw [triangleBasePotential, gradient_separatedSum (hd _) (hd _), gradient_intervalBasePotential,
     gradient_intervalBasePotential]
 
-/-- The ordered triangle `0 ≤ v ≤ u ≤ 1` in the coordinates `z = (u, v)`. -/
+/-- The ordered triangle $`0 \le v \le u \le 1` in the coordinates $`z = (u, v)`. -/
 def triangleBase : Set (WithLp 2 (ℝ × ℝ)) :=
   {z | 0 ≤ z.snd ∧ z.snd ≤ z.fst ∧ z.fst ≤ 1}
 
@@ -216,7 +231,7 @@ private theorem mul_mul_sq_sub_one_eq_zero_iff (hC : C ≠ 0) {t : ℝ} (ht : 0 
   rw [mul_eq_zero, mul_eq_zero, sub_eq_zero, pow_eq_one_iff_of_nonneg ht two_ne_zero]
   simp [hC]
 
-/-- **The zeros of the field in the triangle are its vertices** `(0, 0)`, `(1, 0)` and `(1, 1)`. -/
+/-- *The zeros of the field in the triangle are its vertices* $`(0, 0)`, $`(1, 0)` and $`(1, 1)`. -/
 theorem gradient_triangleBasePotential_eq_zero_iff (hC : C ≠ 0) {z : WithLp 2 (ℝ × ℝ)}
     (hz : z ∈ triangleBase) :
     ∇ (triangleBasePotential C) z = 0 ↔
@@ -235,9 +250,9 @@ theorem gradient_triangleBasePotential_eq_zero_iff (hC : C ≠ 0) {z : WithLp 2 
     · exact Or.inr (Or.inr ⟨hu, hv⟩)
   · rintro (⟨hu, hv⟩ | ⟨hu, hv⟩ | ⟨hu, hv⟩) <;> simp [hu, hv]
 
-/-- **The base speed is positive on the triangle away from its vertices.** On the triangle, the sum
-`u (1 - u²) + v (1 - v²)` of the coordinates of the field, divided by `C`, is positive away from the
-zeros of the field. -/
+/-- *The base speed is positive on the triangle away from its vertices.* On the triangle, the sum
+$`u (1 - u^2) + v (1 - v^2)` of the coordinates of the field, divided by {lean}`C`, is positive away
+from the zeros of the field. -/
 theorem add_pos_of_mem_triangleBase_of_gradient_ne_zero {z : WithLp 2 (ℝ × ℝ)}
     (hz : z ∈ triangleBase) (hgrad : ∇ (triangleBasePotential C) z ≠ 0) :
     0 < z.fst * (1 - z.fst ^ 2) + z.snd * (1 - z.snd ^ 2) := by
@@ -251,19 +266,21 @@ theorem add_pos_of_mem_triangleBase_of_gradient_ne_zero {z : WithLp 2 (ℝ × �
   rw [gradient_triangleBasePotential, WithLp.toLp_eq_zero, Prod.mk_eq_zero]
   exact ⟨by linear_combination (-C) * e₁, by linear_combination (-C) * e₂⟩
 
-/-- For `C ≠ 0` the vertex `(0, 0)`, the source when `C > 0`, is a nondegenerate critical point. -/
+/-- For $`C \ne 0` the vertex $`(0, 0)`, the source when $`C > 0`, is a nondegenerate critical
+point. -/
 theorem isNondegenerateCriticalPoint_triangleBasePotential_toLp_zero_zero (hC : C ≠ 0) :
     IsNondegenerateCriticalPoint (triangleBasePotential C) (WithLp.toLp 2 (0, 0)) :=
   (isNondegenerateCriticalPoint_intervalBasePotential_zero hC).separatedSum
     (isNondegenerateCriticalPoint_intervalBasePotential_zero hC)
 
-/-- For `C ≠ 0` the corner `(1, 0)` is a nondegenerate critical point. -/
+/-- For $`C \ne 0` the corner $`(1, 0)` is a nondegenerate critical point. -/
 theorem isNondegenerateCriticalPoint_triangleBasePotential_toLp_one_zero (hC : C ≠ 0) :
     IsNondegenerateCriticalPoint (triangleBasePotential C) (WithLp.toLp 2 (1, 0)) :=
   (isNondegenerateCriticalPoint_intervalBasePotential_one hC).separatedSum
     (isNondegenerateCriticalPoint_intervalBasePotential_zero hC)
 
-/-- For `C ≠ 0` the vertex `(1, 1)`, the sink when `C > 0`, is a nondegenerate critical point. -/
+/-- For $`C \ne 0` the vertex $`(1, 1)`, the sink when $`C > 0`, is a nondegenerate critical point.
+-/
 theorem isNondegenerateCriticalPoint_triangleBasePotential_toLp_one_one (hC : C ≠ 0) :
     IsNondegenerateCriticalPoint (triangleBasePotential C) (WithLp.toLp 2 (1, 1)) :=
   (isNondegenerateCriticalPoint_intervalBasePotential_one hC).separatedSum
@@ -275,19 +292,19 @@ private theorem morseIndex_triangleBasePotential (C : ℝ) (z : WithLp 2 (ℝ ×
   morseIndex_separatedSum (contDiff_intervalBasePotential C).contDiffAt
     (contDiff_intervalBasePotential C).contDiffAt
 
-/-- For `C > 0` the source `(0, 0)` is a local maximum: its Morse index is `2`. -/
+/-- For $`C > 0` the source $`(0, 0)` is a local maximum: its Morse index is $`2`. -/
 @[simp]
 theorem morseIndex_triangleBasePotential_toLp_zero_zero (hC : 0 < C) :
     morseIndex (triangleBasePotential C) (WithLp.toLp 2 (0, 0)) = 2 := by
   simp [morseIndex_triangleBasePotential, hC]
 
-/-- For `C > 0` the corner `(1, 0)` is a saddle: its Morse index is `1`. -/
+/-- For $`C > 0` the corner $`(1, 0)` is a saddle: its Morse index is $`1`. -/
 @[simp]
 theorem morseIndex_triangleBasePotential_toLp_one_zero (hC : 0 < C) :
     morseIndex (triangleBasePotential C) (WithLp.toLp 2 (1, 0)) = 1 := by
   simp [morseIndex_triangleBasePotential, hC, hC.le]
 
-/-- For nonnegative rate the Morse index at `(1, 1)` is `0`. -/
+/-- For nonnegative rate the Morse index at $`(1, 1)` is $`0`. -/
 @[simp]
 theorem morseIndex_triangleBasePotential_toLp_one_one (hC : 0 ≤ C) :
     morseIndex (triangleBasePotential C) (WithLp.toLp 2 (1, 1)) = 0 := by
@@ -295,9 +312,9 @@ theorem morseIndex_triangleBasePotential_toLp_one_one (hC : 0 ≤ C) :
 
 /-! ### The flow -/
 
-/-- The flow of the triangle base field `(C u (1 - u²), C v (1 - v²))`: the flow
-`TauCeti.intervalBaseFlow` of the interval base in each coordinate. It is the negative gradient
-flow of `TauCeti.triangleBasePotential` on the square `[-1, 1]²`. -/
+/-- The flow of the triangle base field $`(C u (1 - u^2), C v (1 - v^2))`: the flow
+{name}`TauCeti.intervalBaseFlow` of the interval base in each coordinate. It is the negative
+gradient flow of {name}`TauCeti.triangleBasePotential` on the square $`[-1, 1]^2`. -/
 noncomputable def triangleBaseFlow (C s : ℝ) (z : WithLp 2 (ℝ × ℝ)) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (intervalBaseFlow C s z.fst, intervalBaseFlow C s z.snd)
 
@@ -311,37 +328,37 @@ theorem snd_triangleBaseFlow (C s : ℝ) (z : WithLp 2 (ℝ × ℝ)) :
     (triangleBaseFlow C s z).snd = intervalBaseFlow C s z.snd :=
   (rfl)
 
-/-- At time `0` the flow is the identity. -/
+/-- At time $`0` the flow is the identity. -/
 @[simp]
 theorem triangleBaseFlow_zero (C : ℝ) (z : WithLp 2 (ℝ × ℝ)) : triangleBaseFlow C 0 z = z := by
   simp [triangleBaseFlow, WithLp.ext_iff, Prod.ext_iff]
 
-/-- The flow fixes the vertex `(0, 0)`. -/
+/-- The flow fixes the vertex $`(0, 0)`. -/
 @[simp]
 theorem triangleBaseFlow_toLp_zero_zero (C s : ℝ) :
     triangleBaseFlow C s (WithLp.toLp 2 (0, 0)) = WithLp.toLp 2 (0, 0) := by
   simp [triangleBaseFlow]
 
-/-- The flow fixes the corner `(1, 0)`. -/
+/-- The flow fixes the corner $`(1, 0)`. -/
 @[simp]
 theorem triangleBaseFlow_toLp_one_zero (C s : ℝ) :
     triangleBaseFlow C s (WithLp.toLp 2 (1, 0)) = WithLp.toLp 2 (1, 0) := by
   simp [triangleBaseFlow]
 
-/-- The flow fixes the vertex `(1, 1)`. -/
+/-- The flow fixes the vertex $`(1, 1)`. -/
 @[simp]
 theorem triangleBaseFlow_toLp_one_one (C s : ℝ) :
     triangleBaseFlow C s (WithLp.toLp 2 (1, 1)) = WithLp.toLp 2 (1, 1) := by
   simp [triangleBaseFlow]
 
-/-- **The flow property** on the square `[-1, 1]²`. -/
+/-- *The flow property* on the square $`[-1, 1]^2`. -/
 theorem triangleBaseFlow_add (C s r : ℝ) {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Icc (-1) 1)
     (hv : z.snd ∈ Icc (-1) 1) :
     triangleBaseFlow C (s + r) z = triangleBaseFlow C s (triangleBaseFlow C r z) := by
   simp only [triangleBaseFlow, WithLp.toLp_fst, WithLp.toLp_snd, intervalBaseFlow_add C s r hu,
     intervalBaseFlow_add C s r hv]
 
-/-- The flow lines through the square `[-1, 1]²` are negative gradient trajectories of the
+/-- The flow lines through the square $`[-1, 1]^2` are negative gradient trajectories of the
 potential. -/
 theorem isIntegralCurve_triangleBaseFlow (C : ℝ) {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Icc (-1) 1)
     (hv : z.snd ∈ Icc (-1) 1) :
@@ -353,7 +370,7 @@ theorem isIntegralCurve_triangleBaseFlow (C : ℝ) {z : WithLp 2 (ℝ × ℝ)} (
   exact (isIntegralCurve_intervalBaseFlow C hu).separatedSum (isIntegralCurve_intervalBaseFlow C hv)
     (fun _ ↦ hd _) (fun _ ↦ hd _)
 
-/-- **Uniqueness of trajectories.** Two trajectories of the triangle base field on the plane
+/-- *Uniqueness of trajectories.* Two trajectories of the triangle base field on the plane
 which agree at one time agree at all times. -/
 theorem eq_of_isIntegralCurve_triangleBasePotential {γ γ' : ℝ → WithLp 2 (ℝ × ℝ)}
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
@@ -361,9 +378,9 @@ theorem eq_of_isIntegralCurve_triangleBasePotential {γ γ' : ℝ → WithLp 2 (
     (h : γ t₀ = γ' t₀) : γ = γ' :=
   hγ.eq_of_contDiff ((contDiff_triangleBasePotential C (n := ⊤)).gradient_right le_top).neg hγ' h
 
-/-- **The trajectories through the square are flow lines.** A trajectory of the triangle base field
-which lies in the square `[-1, 1]²` at time `s₀` is, at every time `s`, the image of that point
-under the flow for time `s - s₀`. -/
+/-- *The trajectories through the square are flow lines.* A trajectory of the triangle base field
+which lies in the square $`[-1, 1]^2` at time {lean}`s₀` is, at every time {lean}`s`, the image of
+that point under the flow for time $`s - s_0`. -/
 theorem eq_triangleBaseFlow_of_isIntegralCurve {γ : ℝ → WithLp 2 (ℝ × ℝ)}
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z)) {s₀ : ℝ}
     (hu : (γ s₀).fst ∈ Icc (-1) 1) (hv : (γ s₀).snd ∈ Icc (-1) 1) (s : ℝ) :
@@ -372,7 +389,7 @@ theorem eq_triangleBaseFlow_of_isIntegralCurve {γ : ℝ → WithLp 2 (ℝ × �
     (fun s ↦ (isIntegralCurve_triangleBaseFlow C hu hv (s - s₀)).comp_sub_const s s₀)
     (t₀ := s₀) (by simp)) s
 
-/-- **The flow preserves the triangle.** -/
+/-- *The flow preserves the triangle.* -/
 theorem mapsTo_triangleBaseFlow (C s : ℝ) :
     MapsTo (triangleBaseFlow C s) triangleBase triangleBase := fun _ hz ↦
   ⟨(intervalBaseFlow_mem_Icc_zero_one C s (snd_mem_Icc_of_mem_triangleBase hz)).1,
@@ -381,17 +398,17 @@ theorem mapsTo_triangleBaseFlow (C s : ℝ) :
       (Icc_subset_Icc_left (by norm_num) (fst_mem_Icc_of_mem_triangleBase hz)) hz.2.1,
     (intervalBaseFlow_mem_Icc_zero_one C s (fst_mem_Icc_of_mem_triangleBase hz)).2⟩
 
-/-- **The flow preserves the edge `v = 0`** and its complement in the triangle. -/
+/-- *The flow preserves the edge $`v = 0`* and its complement in the triangle. -/
 theorem snd_triangleBaseFlow_eq_zero_iff (C s : ℝ) {z : WithLp 2 (ℝ × ℝ)}
     (hv : z.snd ∈ Icc (-1) 1) : (triangleBaseFlow C s z).snd = 0 ↔ z.snd = 0 := by
   rw [snd_triangleBaseFlow, intervalBaseFlow_eq_zero_iff C s hv]
 
-/-- **The flow preserves the edge `u = 1`** and its complement in the triangle. -/
+/-- *The flow preserves the edge $`u = 1`* and its complement in the triangle. -/
 theorem fst_triangleBaseFlow_eq_one_iff (C s : ℝ) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Icc (-1) 1) : (triangleBaseFlow C s z).fst = 1 ↔ z.fst = 1 := by
   rw [fst_triangleBaseFlow, intervalBaseFlow_eq_one_iff C s hu]
 
-/-- **The flow preserves the diagonal `u = v`** and its complement in the triangle. -/
+/-- *The flow preserves the diagonal $`u = v`* and its complement in the triangle. -/
 theorem fst_triangleBaseFlow_eq_snd_iff (C s : ℝ) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Icc (-1) 1) (hv : z.snd ∈ Icc (-1) 1) :
     (triangleBaseFlow C s z).fst = (triangleBaseFlow C s z).snd ↔ z.fst = z.snd := by
@@ -406,31 +423,31 @@ private theorem tendsto_triangleBaseFlow {l : Filter ℝ} {z : WithLp 2 (ℝ × 
     Tendsto (fun s ↦ triangleBaseFlow C s z) l (𝓝 (WithLp.toLp 2 (a, b))) :=
   ((WithLp.prod_continuous_toLp 2 ℝ ℝ).tendsto (a, b)).comp (hu.prodMk_nhds hv)
 
-/-- For `C > 0`, the flow line through a point of the open square `(-1, 1)²` starts at the
-source `(0, 0)`. -/
+/-- For $`C > 0`, the flow line through a point of the open square $`(-1, 1)^2` starts at the
+source $`(0, 0)`. -/
 theorem tendsto_triangleBaseFlow_atBot_toLp_zero_zero (hC : 0 < C) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Ioo (-1) 1) (hv : z.snd ∈ Ioo (-1) 1) :
     Tendsto (fun s ↦ triangleBaseFlow C s z) atBot (𝓝 (WithLp.toLp 2 (0, 0))) :=
   tendsto_triangleBaseFlow (tendsto_intervalBaseFlow_atBot hC hu)
     (tendsto_intervalBaseFlow_atBot hC hv)
 
-/-- For `C > 0`, the flow line through a point of `(0, 1]²` ends at the sink `(1, 1)`. -/
+/-- For $`C > 0`, the flow line through a point of $`(0, 1]^2` ends at the sink $`(1, 1)`. -/
 theorem tendsto_triangleBaseFlow_atTop_toLp_one_one (hC : 0 < C) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Ioc 0 1) (hv : z.snd ∈ Ioc 0 1) :
     Tendsto (fun s ↦ triangleBaseFlow C s z) atTop (𝓝 (WithLp.toLp 2 (1, 1))) :=
   tendsto_triangleBaseFlow (tendsto_intervalBaseFlow_atTop hC hu)
     (tendsto_intervalBaseFlow_atTop hC hv)
 
-/-- For `C > 0`, the flow line through a point of the edge `v = 0` with `0 < u` ends at the
-corner `(1, 0)`. -/
+/-- For $`C > 0`, the flow line through a point of the edge $`v = 0` with $`0 < u` ends at the
+corner $`(1, 0)`. -/
 theorem tendsto_triangleBaseFlow_atTop_toLp_one_zero (hC : 0 < C) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Ioc 0 1) (hv : z.snd = 0) :
     Tendsto (fun s ↦ triangleBaseFlow C s z) atTop (𝓝 (WithLp.toLp 2 (1, 0))) :=
   tendsto_triangleBaseFlow (tendsto_intervalBaseFlow_atTop hC hu)
     (by simp [hv])
 
-/-- For `C > 0`, the flow line through a point of the edge `u = 1` with `-1 < v < 1` starts at the
-corner `(1, 0)`. -/
+/-- For $`C > 0`, the flow line through a point of the edge $`u = 1` with $`-1 < v < 1` starts at
+the corner $`(1, 0)`. -/
 theorem tendsto_triangleBaseFlow_atBot_toLp_one_zero (hC : 0 < C) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst = 1) (hv : z.snd ∈ Ioo (-1) 1) :
     Tendsto (fun s ↦ triangleBaseFlow C s z) atBot (𝓝 (WithLp.toLp 2 (1, 0))) :=
@@ -438,13 +455,13 @@ theorem tendsto_triangleBaseFlow_atBot_toLp_one_zero (hC : 0 < C) {z : WithLp 2 
 
 /-! ### The interval of source-to-sink orbits -/
 
-/-- The parameter `U(u) - U(v)` of the orbits of the triangle base through the open square
-`(0, 1)²`, where `U(t) = log t - (1 / 2) log (1 - t²)` is the time coordinate of the interval base
-(`TauCeti.intervalBaseTimeCoordinate`). It is constant along the flow
-(`TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`) and, for `C ≠ 0`, classifies the orbits
-(`TauCeti.exists_triangleBaseFlow_eq_iff`). On the part of the triangle in the open square
-`(0, 1)²` it is nonnegative and vanishes exactly on the diagonal. Its values off `(0, 1)²` are
-meaningless. -/
+/-- The parameter $`U(u) - U(v)` of the orbits of the triangle base through the open square
+$`(0, 1)^2`, where $`U(t) = \log t - (1 / 2) \log (1 - t^2)` is the time coordinate of the interval
+base ({name}`TauCeti.intervalBaseTimeCoordinate`). It is constant along the flow
+({forward}`TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`) and, for $`C \ne 0`, classifies the
+orbits ({forward}`TauCeti.exists_triangleBaseFlow_eq_iff`). On the part of the triangle in the open
+square $`(0, 1)^2` it is nonnegative and vanishes exactly on the diagonal. Its values off
+$`(0, 1)^2` are meaningless. -/
 noncomputable def triangleBaseOrbitParameter (z : WithLp 2 (ℝ × ℝ)) : ℝ :=
   intervalBaseTimeCoordinate z.fst - intervalBaseTimeCoordinate z.snd
 
@@ -453,7 +470,7 @@ theorem triangleBaseOrbitParameter_apply (z : WithLp 2 (ℝ × ℝ)) :
       intervalBaseTimeCoordinate z.fst - intervalBaseTimeCoordinate z.snd :=
   (rfl)
 
-/-- **The orbit parameter is a first integral** of the flow on the open square `(0, 1)²`. -/
+/-- *The orbit parameter is a first integral* of the flow on the open square $`(0, 1)^2`. -/
 @[simp]
 theorem triangleBaseOrbitParameter_triangleBaseFlow (C s : ℝ) {z : WithLp 2 (ℝ × ℝ)}
     (hu : z.fst ∈ Ioo 0 1) (hv : z.snd ∈ Ioo 0 1) :
@@ -463,23 +480,23 @@ theorem triangleBaseOrbitParameter_triangleBaseFlow (C s : ℝ) {z : WithLp 2 (�
     intervalBaseTimeCoordinate_intervalBaseFlow C s hv, triangleBaseOrbitParameter]
   ring
 
-/-- On the open square `(0, 1)²` the orbit parameter is nonnegative exactly on the triangle
-`v ≤ u`. -/
+/-- On the open square $`(0, 1)^2` the orbit parameter is nonnegative exactly on the triangle
+$`v \le u`. -/
 @[simp]
 theorem triangleBaseOrbitParameter_nonneg_iff {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Ioo 0 1)
     (hv : z.snd ∈ Ioo 0 1) : 0 ≤ triangleBaseOrbitParameter z ↔ z.snd ≤ z.fst := by
   rw [triangleBaseOrbitParameter, sub_nonneg]
   exact strictMonoOn_intervalBaseTimeCoordinate.le_iff_le hv hu
 
-/-- On the open square `(0, 1)²` the orbit parameter vanishes exactly on the diagonal. -/
+/-- On the open square $`(0, 1)^2` the orbit parameter vanishes exactly on the diagonal. -/
 @[simp]
 theorem triangleBaseOrbitParameter_eq_zero_iff {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Ioo 0 1)
     (hv : z.snd ∈ Ioo 0 1) : triangleBaseOrbitParameter z = 0 ↔ z.fst = z.snd := by
   rw [triangleBaseOrbitParameter, sub_eq_zero]
   exact strictMonoOn_intervalBaseTimeCoordinate.injOn.eq_iff hu hv
 
-/-- **The orbit parameter classifies the orbits.** For `C ≠ 0`, two points of the open square
-`(0, 1)²` lie on the same flow line exactly when their orbit parameters agree. -/
+/-- *The orbit parameter classifies the orbits.* For $`C \ne 0`, two points of the open square
+$`(0, 1)^2` lie on the same flow line exactly when their orbit parameters agree. -/
 theorem exists_triangleBaseFlow_eq_iff (hC : C ≠ 0) {z w : WithLp 2 (ℝ × ℝ)}
     (hzu : z.fst ∈ Ioo 0 1) (hzv : z.snd ∈ Ioo 0 1) (hwu : w.fst ∈ Ioo 0 1)
     (hwv : w.snd ∈ Ioo 0 1) :
@@ -508,8 +525,8 @@ theorem exists_triangleBaseFlow_eq_iff (hC : C ≠ 0) {z w : WithLp 2 (ℝ × �
     snd_triangleBaseFlow]
   exact ⟨h₁, h₂⟩
 
-/-- **The source-to-sink orbits of the triangle form the interval `[0, ∞)`.** Every nonnegative
-value is the orbit parameter of a point of the triangle with `0 < v ≤ u < 1`. -/
+/-- *The source-to-sink orbits of the triangle form the interval $`[0, \infty)`.* Every nonnegative
+value is the orbit parameter of a point of the triangle with $`0 < v \le u < 1`. -/
 theorem surjOn_triangleBaseOrbitParameter :
     SurjOn triangleBaseOrbitParameter
       {z | z.fst ∈ Ioo 0 1 ∧ z.snd ∈ Ioo 0 1 ∧ z.snd ≤ z.fst} (Ici 0) := by
@@ -523,9 +540,9 @@ theorem surjOn_triangleBaseOrbitParameter :
   exact ⟨WithLp.toLp 2 (u, v), ⟨hz.1, hz.2,
     (triangleBaseOrbitParameter_nonneg_iff hz.1 hz.2).1 (hP ▸ hc)⟩, hP⟩
 
-/-- **Orbits with parameter tending to `∞` approach the edge `v = 0`.** If points with second
-coordinates in `(0, 1)` have first coordinates tending to `u₀ ∈ (0, 1)` and orbit parameters
-tending to `∞`, their second coordinates tend to `0`. -/
+/-- *Orbits with parameter tending to $`\infty` approach the edge $`v = 0`.* If points with second
+coordinates in $`(0, 1)` have first coordinates tending to $`u_0 \in (0, 1)` and orbit parameters
+tending to $`\infty`, their second coordinates tend to $`0`. -/
 theorem tendsto_snd_nhds_zero_of_tendsto_triangleBaseOrbitParameter_atTop {α : Type*}
     {l : Filter α} {z : α → WithLp 2 (ℝ × ℝ)} {u₀ : ℝ} (hu₀ : u₀ ∈ Ioo 0 1)
     (hz : ∀ᶠ i in l, (z i).snd ∈ Ioo 0 1)
@@ -539,9 +556,9 @@ theorem tendsto_snd_nhds_zero_of_tendsto_triangleBaseOrbitParameter_atTop {α : 
   simp only [Function.comp_apply, triangleBaseOrbitParameter]
   ring
 
-/-- **Orbits with parameter tending to `∞` approach the edge `u = 1`.** If points with first
-coordinates in `(0, 1)` have second coordinates tending to `v₀ ∈ (0, 1)` and orbit parameters
-tending to `∞`, their first coordinates tend to `1`. -/
+/-- *Orbits with parameter tending to $`\infty` approach the edge $`u = 1`.* If points with first
+coordinates in $`(0, 1)` have second coordinates tending to $`v_0 \in (0, 1)` and orbit parameters
+tending to $`\infty`, their first coordinates tend to $`1`. -/
 theorem tendsto_fst_nhds_one_of_tendsto_triangleBaseOrbitParameter_atTop {α : Type*}
     {l : Filter α} {z : α → WithLp 2 (ℝ × ℝ)} {v₀ : ℝ} (hv₀ : v₀ ∈ Ioo 0 1)
     (hz : ∀ᶠ i in l, (z i).fst ∈ Ioo 0 1)
@@ -562,8 +579,8 @@ section Operator
 open MeasureTheory TopologicalSpace TauCeti.WeakDerivStep
 open scoped ENNReal
 
-/-- The Hessian operator of the triangle potential at `(u, v)` multiplies the first coordinate by
-`C (3 u² - 1)` and the second by `C (3 v² - 1)`. -/
+/-- The Hessian operator of the triangle potential at $`(u, v)` multiplies the first coordinate by
+$`C (3 u^2 - 1)` and the second by $`C (3 v^2 - 1)`. -/
 @[simp]
 theorem hessianOperator_triangleBasePotential_apply (C : ℝ) (z w : WithLp 2 (ℝ × ℝ)) :
     hessianOperator (triangleBasePotential C) z w =
@@ -576,7 +593,7 @@ variable {γ : ℝ → WithLp 2 (ℝ × ℝ)}
   {AL : Lp (WithLp 2 (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ × ℝ)) ∞
     (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- **The linearized equation along a trajectory of the triangle base decouples** into the
+/-- *The linearized equation along a trajectory of the triangle base decouples* into the
 linearized equations of the interval base along its two coordinates: a vector is the initial value
 of a square-integrable linearized solution exactly when each coordinate is one for the
 corresponding coordinate of the trajectory. -/
@@ -590,7 +607,7 @@ theorem mem_squareIntegrableSolutions_triangleBasePotential {x : WithLp 2 (ℝ �
     hessianOperator_separatedSum_apply (contDiff_intervalBasePotential C).contDiffAt
       (contDiff_intervalBasePotential C).contDiffAt _
 
-/-- **Trajectories of the triangle base** are exactly the curves whose two coordinates are
+/-- *Trajectories of the triangle base* are exactly the curves whose two coordinates are
 trajectories of the interval base. -/
 theorem isIntegralCurve_triangleBasePotential_iff :
     IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z) ↔
@@ -600,7 +617,7 @@ theorem isIntegralCurve_triangleBasePotential_iff :
     (fun _ ↦ (contDiff_intervalBasePotential C (n := 1)).differentiable one_ne_zero _)
     (fun _ ↦ (contDiff_intervalBasePotential C (n := 1)).differentiable one_ne_zero _)
 
-/-- A trajectory of the triangle-base potential whose first coordinate goes from `0` to `1`
+/-- A trajectory of the triangle-base potential whose first coordinate goes from $`0` to $`1`
 has positive rate, regardless of the second coordinates of its endpoints. -/
 theorem _root_.IsIntegralCurve.pos_of_tendsto_triangleBasePotential_fst
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z)) {a b : ℝ}
@@ -610,7 +627,7 @@ theorem _root_.IsIntegralCurve.pos_of_tendsto_triangleBasePotential_fst
     (((WithLp.continuous_fst 2 ℝ ℝ).tendsto' _ 0 rfl).comp hbot)
     (((WithLp.continuous_fst 2 ℝ ℝ).tendsto' _ 1 rfl).comp htop)
 
-/-- A trajectory of the triangle-base potential whose second coordinate goes from `0` to `1`
+/-- A trajectory of the triangle-base potential whose second coordinate goes from $`0` to $`1`
 has positive rate, regardless of the first coordinates of its endpoints. -/
 theorem _root_.IsIntegralCurve.pos_of_tendsto_triangleBasePotential_snd
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z)) {a b : ℝ}
@@ -620,11 +637,11 @@ theorem _root_.IsIntegralCurve.pos_of_tendsto_triangleBasePotential_snd
     (((WithLp.continuous_snd 2 ℝ ℝ).tendsto' _ 0 rfl).comp hbot)
     (((WithLp.continuous_snd 2 ℝ ℝ).tendsto' _ 1 rfl).comp htop)
 
-/-- **Along a source-to-sink orbit every linearized solution decays.** Along a trajectory of the
-triangle base from the source `(0, 0)` to the sink `(1, 1)`, including the diagonal, every solution
-of the linearized equation `ξ' + Hess(γ) ξ = 0` is square integrable. So the kernel of the
-linearized operator on `W^{1,2}(ℝ, ℝ²)` is two dimensional
-(`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`). -/
+/-- *Along a source-to-sink orbit every linearized solution decays.* Along a trajectory of the
+triangle base from the source $`(0, 0)` to the sink $`(1, 1)`, including the diagonal, every
+solution of the linearized equation $`\xi' + \operatorname{Hess}(\gamma) \xi = 0` is square
+integrable. So the kernel of the linearized operator on $`W^{1,2}(\mathbb{R}, \mathbb{R}^2)` is two
+dimensional ({name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`). -/
 theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -642,10 +659,10 @@ theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top
     hv.squareIntegrableSolutions_hessianOperator_eq_top (Module.finrank_self ℝ)
       (contDiff_intervalBasePotential C) hvbot hvtop zero_ne_one, and_self]
 
-/-- **Along the edge `v = 0` the linearized solutions are tangent to the edge.** Along
-a trajectory of the triangle base from the source `(0, 0)` to the corner `(1, 0)`, the initial
-values of the square-integrable solutions of the linearized equation form the line `ℝ × 0`
-tangent to the edge. -/
+/-- *Along the edge $`v = 0` the linearized solutions are tangent to the edge.* Along a trajectory
+of the triangle base from the source $`(0, 0)` to the corner $`(1, 0)`, the initial values of the
+square-integrable solutions of the linearized equation form the line $`\mathbb{R} \times 0` tangent
+to the edge. -/
 theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_one_zero
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -671,10 +688,10 @@ theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_
   · rintro ⟨a, rfl⟩
     simp
 
-/-- **Along the edge `u = 1` the linearized solutions are tangent to the edge.** Along
-a trajectory of the triangle base from the corner `(1, 0)` to the sink `(1, 1)`, the initial values
-of the square-integrable solutions of the linearized equation form the line `0 × ℝ` tangent to the
-edge. -/
+/-- *Along the edge $`u = 1` the linearized solutions are tangent to the edge.* Along a trajectory
+of the triangle base from the corner $`(1, 0)` to the sink $`(1, 1)`, the initial values of the
+square-integrable solutions of the linearized equation form the line $`0 \times \mathbb{R}` tangent
+to the edge. -/
 theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_toLp_zero_one
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (1, 0))))
@@ -700,10 +717,11 @@ theorem squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_span_
   · rintro ⟨a, rfl⟩
     simp
 
-/-- **The linearized operator along a source-to-sink orbit is onto.** Along a
-trajectory of the triangle base from the source `(0, 0)` to the sink `(1, 1)`, including the
-diagonal, the linearized operator `ξ ↦ ξ' + Hess(γ) ξ` from `W^{1,2}(ℝ, ℝ²)` to `L²(ℝ, ℝ²)` is
-surjective. Its index is `2`, the drop of the Morse index. -/
+/-- *The linearized operator along a source-to-sink orbit is onto.* Along a trajectory of the
+triangle base from the source $`(0, 0)` to the sink $`(1, 1)`, including the diagonal, the
+linearized operator $`\xi \mapsto \xi' + \operatorname{Hess}(\gamma) \xi` from
+$`W^{1,2}(\mathbb{R}, \mathbb{R}^2)` to $`L^2(\mathbb{R}, \mathbb{R}^2)` is surjective. Its index is
+$`2`, the drop of the Morse index. -/
 theorem surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_one
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -723,9 +741,10 @@ theorem surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_
     Module.finrank_prod, Module.finrank_self]
   norm_num
 
-/-- **The linearized operator along the edge `v = 0` is onto.** Along a trajectory of
-the triangle base from the source `(0, 0)` to the corner `(1, 0)`, the linearized operator
-`ξ ↦ ξ' + Hess(γ) ξ` from `W^{1,2}(ℝ, ℝ²)` to `L²(ℝ, ℝ²)` is surjective. Its index is `1`. -/
+/-- *The linearized operator along the edge $`v = 0` is onto.* Along a trajectory of the triangle
+base from the source $`(0, 0)` to the corner $`(1, 0)`, the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess}(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, \mathbb{R}^2)` to
+$`L^2(\mathbb{R}, \mathbb{R}^2)` is surjective. Its index is $`1`. -/
 theorem surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_one_zero
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -744,9 +763,10 @@ theorem surjective_trajectoryOperator_triangleBasePotential_toLp_zero_zero_toLp_
     morseIndex_triangleBasePotential_toLp_one_zero hC]
   norm_num
 
-/-- **The linearized operator along the edge `u = 1` is onto.** Along a trajectory of
-the triangle base from the corner `(1, 0)` to the sink `(1, 1)`, the linearized operator
-`ξ ↦ ξ' + Hess(γ) ξ` from `W^{1,2}(ℝ, ℝ²)` to `L²(ℝ, ℝ²)` is surjective. Its index is `1`. -/
+/-- *The linearized operator along the edge $`u = 1` is onto.* Along a trajectory of the triangle
+base from the corner $`(1, 0)` to the sink $`(1, 1)`, the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess}(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, \mathbb{R}^2)` to
+$`L^2(\mathbb{R}, \mathbb{R}^2)` is surjective. Its index is $`1`. -/
 theorem surjective_trajectoryOperator_triangleBasePotential_toLp_one_zero_toLp_one_one
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (1, 0))))
@@ -767,8 +787,8 @@ theorem surjective_trajectoryOperator_triangleBasePotential_toLp_one_zero_toLp_o
 
 /-! ### The normal kernel ray of the diagonal -/
 
-/-- **The derivative of the orbit parameter.** On the open square `(0, 1)²` the orbit parameter
-`U(u) - U(v)` has derivative `ξ ↦ ξ.fst / (u (1 - u²)) - ξ.snd / (v (1 - v²))`. -/
+/-- *The derivative of the orbit parameter.* On the open square $`(0, 1)^2` the orbit parameter
+$`U(u) - U(v)` has derivative $`\xi \mapsto \xi_1 / (u (1 - u^2)) - \xi_2 / (v (1 - v^2))`. -/
 theorem hasFDerivAt_triangleBaseOrbitParameter {z : WithLp 2 (ℝ × ℝ)} (hu : z.fst ∈ Ioo 0 1)
     (hv : z.snd ∈ Ioo 0 1) :
     HasFDerivAt triangleBaseOrbitParameter
@@ -789,7 +809,7 @@ theorem fderiv_triangleBaseOrbitParameter_apply {z : WithLp 2 (ℝ × ℝ)} (hu 
   simp [(hasFDerivAt_triangleBaseOrbitParameter hu hv).fderiv]
 
 /-- On the diagonal the derivative of the orbit parameter only sees the component
-`ξ.fst - ξ.snd` normal to the diagonal. -/
+{lean}`ξ.fst - ξ.snd` normal to the diagonal. -/
 theorem fderiv_triangleBaseOrbitParameter_toLp_apply {t : ℝ} (ht : t ∈ Ioo 0 1)
     (ξ : WithLp 2 (ℝ × ℝ)) :
     fderiv ℝ triangleBaseOrbitParameter (WithLp.toLp 2 (t, t)) ξ =
@@ -798,8 +818,8 @@ theorem fderiv_triangleBaseOrbitParameter_toLp_apply {t : ℝ} (ht : t ∈ Ioo 0
     WithLp.toLp_snd]
   ring
 
-/-- **On the diagonal, the derivative of the orbit parameter vanishes exactly on the diagonal
-line** `ℝ (1, 1)`, the tangent line of the diagonal face. -/
+/-- *On the diagonal, the derivative of the orbit parameter vanishes exactly on the diagonal
+line* $`\mathbb{R} (1, 1)`, the tangent line of the diagonal face. -/
 theorem ker_fderiv_triangleBaseOrbitParameter_toLp {t : ℝ} (ht : t ∈ Ioo 0 1) :
     LinearMap.ker (fderiv ℝ triangleBaseOrbitParameter (WithLp.toLp 2 (t, t))).toLinearMap =
       ℝ ∙ WithLp.toLp 2 ((1 : ℝ), (1 : ℝ)) := by
@@ -813,9 +833,9 @@ theorem ker_fderiv_triangleBaseOrbitParameter_toLp {t : ℝ} (ht : t ∈ Ioo 0 1
   · rintro ⟨a, rfl⟩
     simp
 
-/-- **A vector at a point of the open diagonal points into the triangle** exactly when its
-component normal to the diagonal is nonnegative, `ξ.snd ≤ ξ.fst`, that is, when the derivative of
-the orbit parameter is nonnegative on it. -/
+/-- *A vector at a point of the open diagonal points into the triangle* exactly when its component
+normal to the diagonal is nonnegative, {lean}`ξ.snd ≤ ξ.fst`, that is, when the derivative of the
+orbit parameter is nonnegative on it. -/
 theorem eventually_add_smul_mem_triangleBase_iff {t : ℝ} (ht : t ∈ Ioo 0 1)
     (ξ : WithLp 2 (ℝ × ℝ)) :
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), WithLp.toLp 2 (t, t) + ε • ξ ∈ triangleBase) ↔ ξ.snd ≤ ξ.fst := by
@@ -840,11 +860,12 @@ theorem eventually_add_smul_mem_triangleBase_iff {t : ℝ} (ht : t ∈ Ioo 0 1)
       WithLp.toLp_fst, WithLp.toLp_snd]
     nlinarith [mem_Ioi.1 hε]
 
-/-- **The orbits leaving the diagonal.** Flowing the first coordinate of a diagonal point
-`(t, t)` of the open square for the time `σ` gives the point `(Φ_σ t, t)`, whose orbit parameter
-is `C σ`. For `C > 0`, as `σ` runs through `[0, ∞)` these points meet every source-to-sink orbit
-once, since the orbit parameter classifies the orbits (`TauCeti.exists_triangleBaseFlow_eq_iff`) and
-takes every value in `[0, ∞)` on the triangle (`TauCeti.surjOn_triangleBaseOrbitParameter`). -/
+/-- *The orbits leaving the diagonal.* Flowing the first coordinate of a diagonal point $`(t, t)` of
+the open square for the time {lean}`σ` gives the point $`(\Phi_{\sigma} t, t)`, whose orbit
+parameter is $`C \sigma`. For $`C > 0`, as {lean}`σ` runs through $`[0, \infty)` these points meet
+every source-to-sink orbit once, since the orbit parameter classifies the orbits
+({name}`TauCeti.exists_triangleBaseFlow_eq_iff`) and takes every value in $`[0, \infty)` on the
+triangle ({name}`TauCeti.surjOn_triangleBaseOrbitParameter`). -/
 @[simp]
 theorem triangleBaseOrbitParameter_toLp_intervalBaseFlow (C σ : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 1) :
     triangleBaseOrbitParameter (WithLp.toLp 2 (intervalBaseFlow C σ t, t)) = C * σ := by
@@ -852,8 +873,8 @@ theorem triangleBaseOrbitParameter_toLp_intervalBaseFlow (C σ : ℝ) {t : ℝ} 
     intervalBaseTimeCoordinate_intervalBaseFlow C σ ht]
   ring
 
-/-- For `C > 0` the point `(Φ_σ t, t)` leaving the diagonal lies in the triangle exactly when
-`σ ≥ 0`. -/
+/-- For $`C > 0` the point $`(\Phi_{\sigma} t, t)` leaving the diagonal lies in the triangle exactly
+when $`\sigma \ge 0`. -/
 theorem toLp_intervalBaseFlow_mem_triangleBase_iff (hC : 0 < C) {σ t : ℝ} (ht : t ∈ Ioo 0 1) :
     WithLp.toLp 2 (intervalBaseFlow C σ t, t) ∈ triangleBase ↔ 0 ≤ σ := by
   have hΦ := intervalBaseFlow_mem_Ioo_zero_one C σ ht
@@ -864,7 +885,8 @@ theorem toLp_intervalBaseFlow_mem_triangleBase_iff (hC : 0 < C) {σ t : ℝ} (ht
   rw [mem_triangleBase, WithLp.toLp_fst, WithLp.toLp_snd, ← key]
   exact ⟨fun h ↦ h.2.1, fun h ↦ ⟨ht.1.le, h, hΦ.2.le⟩⟩
 
-/-- The points `(Φ_σ t, t)` leave the diagonal point `(t, t)` with velocity `(C t (1 - t²), 0)`. -/
+/-- The points $`(\Phi_{\sigma} t, t)` leave the diagonal point $`(t, t)` with velocity
+$`(C t (1 - t^2), 0)`. -/
 theorem hasDerivAt_toLp_intervalBaseFlow (C : ℝ) {t : ℝ} (ht : t ∈ Icc (-1) 1) :
     HasDerivAt (fun σ ↦ WithLp.toLp 2 (intervalBaseFlow C σ t, t))
       (WithLp.toLp 2 (C * t * (1 - t ^ 2), 0)) 0 := by
@@ -874,9 +896,9 @@ theorem hasDerivAt_toLp_intervalBaseFlow (C : ℝ) {t : ℝ} (ht : t ∈ Icc (-1
     intervalBaseFlow_zero] at h
   exact h
 
-/-- **The orbits leave the diagonal along the positive normal ray.** At a point `(t, t)` of the
-open diagonal, the velocity `(C t (1 - t²), 0)` of the points `(Φ_σ t, t)` is a direction in which
-the orbit parameter increases, at the rate `C`. -/
+/-- *The orbits leave the diagonal along the positive normal ray.* At a point $`(t, t)` of the open
+diagonal, the velocity $`(C t (1 - t^2), 0)` of the points $`(\Phi_{\sigma} t, t)` is a direction in
+which the orbit parameter increases, at the rate {lean}`C`. -/
 theorem fderiv_triangleBaseOrbitParameter_toLp_apply_toLp (C : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 1) :
     fderiv ℝ triangleBaseOrbitParameter (WithLp.toLp 2 (t, t))
       (WithLp.toLp 2 (C * t * (1 - t ^ 2), 0)) = C := by
@@ -884,9 +906,9 @@ theorem fderiv_triangleBaseOrbitParameter_toLp_apply_toLp (C : ℝ) {t : ℝ} (h
     inv_mul_eq_iff_eq_mul₀ (mul_one_sub_sq_pos_of_mem_Ioo ht).ne']
   ring
 
-/-- **The source-to-sink trajectories.** The two coordinates of a trajectory of the
-triangle base from the source `(0, 0)` to the sink `(1, 1)` are translates `s ↦ q (s + τ)` of the
-trajectory `q` of the interval base (`TauCeti.intervalBaseOrbit`). -/
+/-- *The source-to-sink trajectories.* The two coordinates of a trajectory of the triangle base from
+the source $`(0, 0)` to the sink $`(1, 1)` are translates $`s \mapsto q (s + \tau)` of the
+trajectory $`q` of the interval base ({name}`TauCeti.intervalBaseOrbit`). -/
 theorem exists_eq_intervalBaseOrbit_of_isIntegralCurve_triangleBasePotential
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -902,9 +924,8 @@ theorem exists_eq_intervalBaseOrbit_of_isIntegralCurve_triangleBasePotential
     (((WithLp.continuous_snd 2 ℝ ℝ).tendsto' _ 1 rfl).comp htop)
   exact ⟨τ₁, τ₂, fun s ↦ ⟨congrFun h₁ s, congrFun h₂ s⟩⟩
 
-/-- **A source-to-sink trajectory stays in the open square.** A trajectory of the
-triangle base from the source `(0, 0)` to the sink `(1, 1)` has both coordinates in `(0, 1)` at all
-times. -/
+/-- *A source-to-sink trajectory stays in the open square.* A trajectory of the triangle base from
+the source $`(0, 0)` to the sink $`(1, 1)` has both coordinates in $`(0, 1)` at all times. -/
 theorem mem_Ioo_of_isIntegralCurve_triangleBasePotential
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -915,9 +936,9 @@ theorem mem_Ioo_of_isIntegralCurve_triangleBasePotential
   rw [(h s).1, (h s).2]
   exact ⟨intervalBaseOrbit_mem_Ioo C _, intervalBaseOrbit_mem_Ioo C _⟩
 
-/-- **A source-to-sink trajectory meeting the diagonal runs along it.** A trajectory
-of the triangle base from the source `(0, 0)` to the sink `(1, 1)` which lies on the diagonal
-`u = v` at one time lies on it at all times. -/
+/-- *A source-to-sink trajectory meeting the diagonal runs along it.* A trajectory
+of the triangle base from the source $`(0, 0)` to the sink $`(1, 1)` which lies on the diagonal
+$`u = v` at one time lies on it at all times. -/
 theorem fst_eq_snd_of_isIntegralCurve_triangleBasePotential
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -935,12 +956,13 @@ theorem fst_eq_snd_of_isIntegralCurve_triangleBasePotential
     linarith [mul_left_cancel₀ hC.ne' hU]
   rw [(h s).1, (h s).2, hτ]
 
-/-- **The linearized flow preserves the derivative of the orbit parameter.** Along a trajectory
-`γ` of the triangle base in the open square `(0, 1)²`, for every solution `ξ` of the linearized
-equation `ξ' + Hess(γ) ξ = 0` the value `dP_{γ s} (ξ s)` of the derivative of the orbit parameter
-`P` does not depend on `s`. Since `P` is a first integral of the flow
-(`TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`), this is the linearization of
-`P ∘ Φ_s = P`. -/
+/-- *The linearized flow preserves the derivative of the orbit parameter.* Along a trajectory
+{lean}`γ` of the triangle base in the open square $`(0, 1)^2`, for every solution {lean}`ξ` of the
+linearized equation $`\xi' + \operatorname{Hess}(\gamma) \xi = 0` the value
+$`dP_{\gamma(s)}(\xi(s))` of the derivative of the orbit parameter $`P` does not depend on
+{lean}`s`. Since $`P` is a first integral of the flow
+({name}`TauCeti.triangleBaseOrbitParameter_triangleBaseFlow`), this is the linearization of
+$`P \circ \Phi_s = P`. -/
 theorem fderiv_triangleBaseOrbitParameter_apply_eq_of_isIntegralCurve_triangleBasePotential
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hγI : ∀ s, (γ s).fst ∈ Ioo 0 1 ∧ (γ s).snd ∈ Ioo 0 1) {ξ : ℝ → WithLp 2 (ℝ × ℝ)}
@@ -965,16 +987,17 @@ theorem fderiv_triangleBaseOrbitParameter_apply_eq_of_isIntegralCurve_triangleBa
     mul_one_sub_sq_inv_mul_eq_of_hasDerivAt (hasDerivAt_of_isIntegralCurve_intervalBasePotential hv)
       (fun s ↦ (hγI s).2) hw₂ s r]
 
-/-- **The positive normal kernel ray of the diagonal.** Let `γ` be a trajectory of
-the triangle base from the source `(0, 0)` to the sink `(1, 1)` along the diagonal `u = v`. Every
-solution `ξ` of the linearized equation `ξ' + Hess(γ) ξ = 0` along it is square integrable
-(`TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top`), and its
-component `ξ.fst - ξ.snd` normal to the diagonal keeps its sign for all times. So the kernel of the
+/-- *The positive normal kernel ray of the diagonal.* Let {lean}`γ` be a trajectory of the triangle
+base from the source $`(0, 0)` to the sink $`(1, 1)` along the diagonal $`u = v`. Every solution
+{lean}`ξ` of the linearized equation $`\xi' + \operatorname{Hess}(\gamma) \xi = 0` along it is
+square integrable
+({name}`TauCeti.squareIntegrableSolutions_hessianOperator_triangleBasePotential_eq_top`), and its
+component $`\xi_1 - \xi_2` normal to the diagonal keeps its sign for all times. So the kernel of the
 linearized operator splits into the tangent line of the diagonal face, where this component
 vanishes, and two open half-planes which the linearized flow preserves. The positive one, where
-`ξ.snd < ξ.fst`, is the one pointing into the triangle
-(`TauCeti.eventually_add_smul_mem_triangleBase_iff`), and on it the orbit parameter increases
-(`TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply`). -/
+$`\xi_2 < \xi_1`, is the one pointing into the triangle
+({name}`TauCeti.eventually_add_smul_mem_triangleBase_iff`), and on it the orbit parameter increases
+({name}`TauCeti.fderiv_triangleBaseOrbitParameter_toLp_apply`). -/
 theorem sign_fst_sub_snd_eq_of_isIntegralCurve_triangleBasePotential
     (hγ : IsIntegralCurve γ (fun _ z ↦ -∇ (triangleBasePotential C) z))
     (hbot : Tendsto γ atBot (𝓝 (WithLp.toLp 2 (0, 0))))
@@ -1009,14 +1032,15 @@ section OrbitCurve
 
 variable {σ t : ℝ}
 
-/-- The **orbit curve** `t ↦ (Φ_σ t, t)` of the ordered-triangle base, where `Φ_σ` is the flow of
-the interval base for the time `σ`. It sends `0` to the source `(0, 0)` and `1` to the sink
-`(1, 1)`. For `C σ ≥ 0` it maps `[0, 1]` into the triangle
-(`TauCeti.triangleBaseOrbitCurve_mem_triangleBase`) and `(0, 1)` onto the source-to-sink orbit of
-parameter `C σ` (`TauCeti.triangleBaseOrbitParameter_triangleBaseOrbitCurve`), and the flow of the
-base moves along it as the interval base moves its parameter
-(`TauCeti.triangleBaseFlow_triangleBaseOrbitCurve`). For `σ = 0` it is the diagonal
-(`TauCeti.triangleBaseOrbitCurve_zero`). -/
+/-- The *orbit curve* $`t \mapsto (\Phi_{\sigma} t, t)` of the ordered-triangle base, where
+$`\Phi_{\sigma}` is the flow of the interval base for the time {lean}`σ`. It sends $`0` to the
+source $`(0, 0)` and $`1` to the sink $`(1, 1)`. For $`C \sigma \ge 0` it maps $`[0, 1]` into the
+triangle ({forward}`TauCeti.triangleBaseOrbitCurve_mem_triangleBase`) and $`(0, 1)` onto the
+source-to-sink orbit of parameter $`C \sigma`
+({forward}`TauCeti.triangleBaseOrbitParameter_triangleBaseOrbitCurve`), and the flow of the base
+moves along it as the interval base moves its parameter
+({forward}`TauCeti.triangleBaseFlow_triangleBaseOrbitCurve`). For $`\sigma = 0` it is the diagonal
+({forward}`TauCeti.triangleBaseOrbitCurve_zero`). -/
 noncomputable def triangleBaseOrbitCurve (C σ t : ℝ) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (intervalBaseFlow C σ t, t)
 
@@ -1029,36 +1053,37 @@ theorem fst_triangleBaseOrbitCurve (C σ t : ℝ) :
 theorem snd_triangleBaseOrbitCurve (C σ t : ℝ) : (triangleBaseOrbitCurve C σ t).snd = t :=
   (rfl)
 
-/-- The orbit curves start at the source `(0, 0)`. -/
+/-- The orbit curves start at the source $`(0, 0)`. -/
 @[simp]
 theorem triangleBaseOrbitCurve_apply_zero (C σ : ℝ) :
     triangleBaseOrbitCurve C σ 0 = WithLp.toLp 2 (0, 0) := by
   simp [triangleBaseOrbitCurve]
 
-/-- The orbit curves end at the sink `(1, 1)`. -/
+/-- The orbit curves end at the sink $`(1, 1)`. -/
 @[simp]
 theorem triangleBaseOrbitCurve_apply_one (C σ : ℝ) :
     triangleBaseOrbitCurve C σ 1 = WithLp.toLp 2 (1, 1) := by
   simp [triangleBaseOrbitCurve]
 
-/-- The orbit curve of time `0` is the diagonal `t ↦ (0, 0) + t • (1, 1)`. -/
+/-- The orbit curve of time $`0` is the diagonal $`t \mapsto (0, 0) + t \cdot (1, 1)`. -/
 theorem triangleBaseOrbitCurve_zero (C t : ℝ) :
     triangleBaseOrbitCurve C 0 t = WithLp.toLp 2 (0, 0) + t • WithLp.toLp 2 (1, 1) := by
   simp [triangleBaseOrbitCurve, WithLp.ext_iff]
 
-/-- On `(0, 1)` the orbit curve of time `σ` runs along the orbit of parameter `C σ`. -/
+/-- On $`(0, 1)` the orbit curve of time {lean}`σ` runs along the orbit of parameter $`C \sigma`. -/
 @[simp]
 theorem triangleBaseOrbitParameter_triangleBaseOrbitCurve (C σ : ℝ) (ht : t ∈ Ioo 0 1) :
     triangleBaseOrbitParameter (triangleBaseOrbitCurve C σ t) = C * σ :=
   triangleBaseOrbitParameter_toLp_intervalBaseFlow C σ ht
 
-/-- For `C σ ≥ 0` the orbit curve maps `[0, 1]` into the triangle. -/
+/-- For $`C \sigma \ge 0` the orbit curve maps $`[0, 1]` into the triangle. -/
 theorem triangleBaseOrbitCurve_mem_triangleBase (hCσ : 0 ≤ C * σ) (ht : t ∈ Icc 0 1) :
     triangleBaseOrbitCurve C σ t ∈ triangleBase :=
   ⟨ht.1, le_intervalBaseFlow hCσ ht, (intervalBaseFlow_mem_Icc_zero_one C σ ht).2⟩
 
-/-- **The flow moves along the orbit curves.** On `[-1, 1]`, the flow of the triangle base for the
-time `s` moves the point of parameter `t` of an orbit curve to its point of parameter `Φ_s t`. -/
+/-- *The flow moves along the orbit curves.* On $`[-1, 1]`, the flow of the triangle base for the
+time {lean}`s` moves the point of parameter {lean}`t` of an orbit curve to its point of parameter
+$`\Phi_s t`. -/
 theorem triangleBaseFlow_triangleBaseOrbitCurve (C s σ : ℝ) (ht : t ∈ Icc (-1) 1) :
     triangleBaseFlow C s (triangleBaseOrbitCurve C σ t) =
       triangleBaseOrbitCurve C σ (intervalBaseFlow C s t) := by
@@ -1066,7 +1091,7 @@ theorem triangleBaseFlow_triangleBaseOrbitCurve (C s σ : ℝ) (ht : t ∈ Icc (
   simp only [triangleBaseFlow, triangleBaseOrbitCurve, WithLp.toLp_fst, WithLp.toLp_snd,
     ← intervalBaseFlow_add C _ _ ht, add_comm s σ]
 
-/-- For `C σ ≥ 0` the orbit curve has velocity `(Φ_σ' t, 1)`. -/
+/-- For $`C \sigma \ge 0` the orbit curve has velocity $`(\Phi_{\sigma}' t, 1)`. -/
 theorem hasDerivAt_triangleBaseOrbitCurve (hCσ : 0 ≤ C * σ) (t : ℝ) :
     HasDerivAt (triangleBaseOrbitCurve C σ)
       (WithLp.toLp 2 (deriv (intervalBaseFlow C σ) t, 1)) t := by
@@ -1075,15 +1100,15 @@ theorem hasDerivAt_triangleBaseOrbitCurve (hCσ : 0 ≤ C * σ) (t : ℝ) :
   exact (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.hasFDerivAt.comp_hasDerivAt t
     (hΦ.prodMk (hasDerivAt_id t))
 
-/-- For `C σ ≥ 0` the orbit curve is smooth. -/
+/-- For $`C \sigma \ge 0` the orbit curve is smooth. -/
 theorem contDiff_triangleBaseOrbitCurve (hCσ : 0 ≤ C * σ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (triangleBaseOrbitCurve C σ) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.contDiff.comp
     ((contDiff_intervalBaseFlow_of_mul_nonneg hCσ).prodMk contDiff_id)
 
-/-- **The base field is tangent to the orbit curves.** For `C σ ≥ 0`, the field of the triangle
-base at the point of parameter `t` of the orbit curve is `C t (1 - t²)` times the velocity of the
-curve: the curve moves at the speed of the interval base in its parameter. -/
+/-- *The base field is tangent to the orbit curves.* For $`C \sigma \ge 0`, the field of the
+triangle base at the point of parameter {lean}`t` of the orbit curve is $`C t (1 - t^2)` times the
+velocity of the curve: the curve moves at the speed of the interval base in its parameter. -/
 theorem neg_gradient_triangleBasePotential_triangleBaseOrbitCurve (hCσ : 0 ≤ C * σ) (t : ℝ) :
     -∇ (triangleBasePotential C) (triangleBaseOrbitCurve C σ t) =
       (C * t * (1 - t ^ 2)) • WithLp.toLp 2 (deriv (intervalBaseFlow C σ) t, 1) := by
@@ -1097,9 +1122,9 @@ theorem neg_gradient_triangleBasePotential_triangleBaseOrbitCurve (hCσ : 0 ≤ 
       smul_eq_mul, snd_triangleBaseOrbitCurve]
     ring
 
-/-- **The orbit curves leave the source uniformly.** For `C ≥ 0`, near `t = 0` the orbit curves of
-the times `σ ∈ [0, S]` lie, uniformly in `σ`, in any given neighbourhood of the source `(0, 0)`
-within the triangle. -/
+/-- *The orbit curves leave the source uniformly.* For $`C \ge 0`, near $`t = 0` the orbit curves of
+the times $`\sigma \in [0, S]` lie, uniformly in $`\sigma`, in any given neighbourhood of the source
+$`(0, 0)` within the triangle. -/
 theorem eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_zero_zero
     (hC : 0 ≤ C) (S : ℝ) {U : Set (WithLp 2 (ℝ × ℝ))}
     (hU : U ∈ 𝓝[triangleBase] WithLp.toLp 2 (0, 0)) :
@@ -1123,9 +1148,9 @@ theorem eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_zero
   · rw [Real.dist_eq, sub_zero, abs_of_pos ht.1]
     exact htε
 
-/-- **The orbit curves reach the sink uniformly.** For `C ≥ 0`, near `t = 1` the orbit curves of
-all the times `σ ≥ 0` lie, uniformly in `σ`, in any given neighbourhood of the sink `(1, 1)`
-within the triangle. -/
+/-- *The orbit curves reach the sink uniformly.* For $`C \ge 0`, near $`t = 1` the orbit curves of
+all the times $`\sigma \ge 0` lie, uniformly in $`\sigma`, in any given neighbourhood of the sink
+$`(1, 1)` within the triangle. -/
 theorem eventually_forall_triangleBaseOrbitCurve_mem_of_mem_nhdsWithin_toLp_one_one
     (hC : 0 ≤ C) {U : Set (WithLp 2 (ℝ × ℝ))}
     (hU : U ∈ 𝓝[triangleBase] WithLp.toLp 2 (1, 1)) :

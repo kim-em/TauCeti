@@ -10,12 +10,14 @@ public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 
+set_option doc.verso true
+
 /-!
 # First-order upper supports and Lipschitz estimates
 
 Bounds on the differentials of touching upper supports give growth, integral
 comparison and Lipschitz estimates without differentiability of the supported function.
-This is the comparison step in Morgan–Tian, *Ricci Flow and the Poincaré Conjecture*,
+This is the comparison step in Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_,
 Proposition 7.5.
 
 Public formalization references:
@@ -30,8 +32,8 @@ open scoped Topology NNReal
 
 namespace TauCeti
 
-/-- A touching upper support with derivative `d` gives right slopes below any `r > d`
-arbitrarily close to `x` on the right. -/
+/-- A touching upper support with derivative {lean}`d` gives right slopes below any $`r > d`
+arbitrarily close to {lean}`x` on the right. -/
 theorem frequently_slope_lt_of_upper_support {f g : ℝ → ℝ} {x d r : ℝ}
     (hg : HasDerivWithinAt g d (Ici x) x) (heq : g x = f x)
     (hle : ∀ᶠ y in 𝓝[>] x, f y ≤ g y) (hdr : d < r) :
@@ -58,7 +60,7 @@ theorem image_le_of_upper_supports {f B B' : ℝ → ℝ} {a b : ℝ}
   obtain ⟨g, d, hd, heq, hdom, hbound⟩ := hsupport x hx
   exact frequently_slope_lt_of_upper_support hd heq hdom (hbound.trans_lt hr)
 
-/-- First-order upper supports with derivative at most `C` bound endpoint growth. -/
+/-- First-order upper supports with derivative at most {lean}`C` bound endpoint growth. -/
 theorem sub_le_mul_of_upper_supports {f : ℝ → ℝ} {a b C : ℝ}
     (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hsupport : ∀ x ∈ Ico a b, ∃ g : ℝ → ℝ, ∃ d : ℝ,

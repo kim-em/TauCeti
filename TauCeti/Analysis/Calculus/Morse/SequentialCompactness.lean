@@ -10,6 +10,8 @@ public import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Analysis.Calculus.Morse.Stable
 import TauCeti.Analysis.Calculus.Morse.Transversality
 
+set_option doc.verso true
+
 /-!
 # Sequential compactness of index-two Morse trajectories
 
@@ -26,7 +28,7 @@ gluing.
 
 ## Reference
 
-M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
 Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -153,11 +155,11 @@ private theorem exists_backward_break_of_index_one {p r y : E}
   exact ⟨z, ⟨hza, hzS⟩, n ∘ ψ, t ∘ ψ, hnψ, ht.comp hψ.tendsto_atTop,
     hzlim.comp hψ.tendsto_atTop⟩
 
-/-- **Endpoints of a limit on a regular level.** A sequence in `Wᵘ(p) ∩ Wˢ(q) ∩ {f = c}` on a
-regular level has a subsequence converging to a point `y` of the level, which lies in
-`Wᵘ(a) ∩ Wˢ(b)` for critical points `a`, `b` with `morseIndex f b < morseIndex f a`, and
-`a` (resp. `b`) has strictly smaller (resp. larger) index than `p` (resp. `q`) unless it
-equals it. -/
+/-- *Endpoints of a limit on a regular level.* A sequence in $`W^u(p) \cap W^s(q) \cap \{f = c\}` on
+a regular level has a subsequence converging to a point $`y` of the level, which lies in
+$`W^u(a) \cap W^s(b)` for critical points $`a`, $`b` with
+$`\operatorname{morseIndex}(f, b) < \operatorname{morseIndex}(f, a)`, and $`a` (resp. $`b`) has
+strictly smaller (resp. larger) index than {lean}`p` (resp. {lean}`q`) unless it equals it. -/
 private theorem exists_subseq_endpoints_of_regular_level {p q : E} {c : ℝ}
     (hreg : ∀ y, f y = c → fderiv ℝ f y ≠ 0) {u : ℕ → E}
     (hu : ∀ n, u n ∈ Flow.unstableSet (negativeGradientFlow f hf) p ∩
@@ -204,13 +206,12 @@ private theorem exists_subseq_endpoints_of_regular_level {p q : E} {c : ℝ}
       (fun {_} _ ↦ exists_stableSet_of_isCompact_sublevel hfs hf hM _ (hcompact _)) htr
   exact ⟨n, y, a, b, hn, hyc, hlim, ha, hb, ⟨hya, hyb⟩, hba, hpa, hqb⟩
 
-/-- **Index-two sequential compactness at a regular intermediate level.** Every sequence in
-`Wᵘ(p) ∩ Wˢ(q) ∩ {f = c}` has a subsequence converging locally uniformly in time to an
-unbroken connecting trajectory or to one component of a pair broken at a critical point `r`.
-In the latter case,
-a second limit of time translates of that same subsequence supplies the other component.
-The times tend to `+∞` if the level lies on the first component and to `-∞` if it lies on the
-second; both components have index difference one.
+/-- *Index-two sequential compactness at a regular intermediate level.* Every sequence in
+$`W^u(p) \cap W^s(q) \cap \{f = c\}` has a subsequence converging locally uniformly in time to an
+unbroken connecting trajectory or to one component of a pair broken at a critical point $`r`. In the
+latter case, a second limit of time translates of that same subsequence supplies the other
+component. The times tend to $`+\infty` if the level lies on the first component and to $`-\infty`
+if it lies on the second; both components have index difference one.
 
 Regularity is required on the whole level, so the first limit cannot be a constant critical
 trajectory. The statement concerns actual sequential limits, without asserting a manifold

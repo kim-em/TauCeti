@@ -7,47 +7,50 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.SplitModel
 import TauCeti.Dynamics.LambdaLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The λ-lemma for the split hyperbolic flow
 
-The split hyperbolic flow `φ t (x, y) = (e^{-t} x, e^t y)` (`TauCeti.splitQuadraticFlow`) is the
-local model of a negative-gradient flow at a nondegenerate critical point: in a Morse chart, after
-splitting the coordinates by the sign of the weights, an adapted pseudo-gradient with weights `±1`
-reads as this flow. Linear flows with other rates are covered by the general statement. The stable
-set of this flow is the contracting factor `y = 0` and its unstable set the expanding factor
-`x = 0`.
+The split hyperbolic flow $`\varphi t (x, y) = (e^{-t} x, e^t y)`
+({name}`TauCeti.splitQuadraticFlow`) is the local model of a negative-gradient flow at a
+nondegenerate critical point: in a Morse chart, after splitting the coordinates by the sign of the
+weights, an adapted pseudo-gradient with weights $`\pm1` reads as this flow. Linear flows with other
+rates are covered by the general statement. The stable set of this flow is the contracting factor
+$`y = 0` and its unstable set the expanding factor $`x = 0`.
 
 This file specializes the λ-lemma for linear hyperbolic maps,
-`TauCeti.exists_graph_tendstoUniformlyOn_iteratedFDeriv`, to this flow. Let `ψ` be a `C^n` disc,
-`n ≥ 1`, through a point `ψ z₀ = (x₀, 0)` of the stable set, transverse to it in the sense that
-the derivative of its expanding component at `z₀` is invertible. Then for every radius `R`, the
-forward images `φ t (ψ (U))` of any piece of the disc around `z₀` eventually contain the graphs
-`{(h t v, v) | ‖v‖ < R}` of maps `h t` on the ball of radius `R` of the unstable set, and the
-maps `h t` tend to zero in `C^n` uniformly on that ball
-(`TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`). Explicitly,
-`h t v = e^{-t} g (e^{-t} v)` for the map `g`, `C^n` at `0`, whose graph is the disc near
-`(x₀, 0)`.
+{name}`TauCeti.exists_graph_tendstoUniformlyOn_iteratedFDeriv`, to this flow. Let $`\psi` be a
+$`C^n` disc, $`n \ge 1`, through a point $`\psi z_0 = (x_0, 0)` of the stable set, transverse to it
+in the sense that the derivative of its expanding component at $`z_0` is invertible. Then for every
+radius $`R`, the forward images $`\varphi t (\psi (U))` of any piece of the disc around $`z_0`
+eventually contain the graphs $`\{(h(t, v), v) \mid \|v\| < R\}` of maps $`h(t)` on the ball of
+radius $`R` of the unstable set, and the maps $`h(t)` tend to zero in $`C^n` uniformly on that ball
+({forward}`TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`). Explicitly,
+$`h t v = e^{-t} g (e^{-t} v)` for the map $`g`, $`C^n` at $`0`, whose graph is the disc near
+$`(x_0, 0)`.
 
 As a consequence every point of the unstable set is a limit of points of the forward images of the
 disc at arbitrarily large times
-(`TauCeti.toLp_zero_mem_closure_iUnion_splitQuadraticFlow_image`): the unstable set lies in the
-closure of the forward orbit of any disc crossing the stable set transversally. The `C⁰` passage
-of transverse discs through the box around the origin is
-`TauCeti.tendsto_splitPassage_toLp_smul`.
+({forward}`TauCeti.toLp_zero_mem_closure_iUnion_splitQuadraticFlow_image`): the unstable set lies in
+the closure of the forward orbit of any disc crossing the stable set transversally. The $`C^0`
+passage of transverse discs through the box around the origin is
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Passage")}`TauCeti.tendsto_splitPassage_toLp_smul`.
 
 ## Main results
 
-* `TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`: **the λ-lemma** for
-  the split hyperbolic flow.
-* `TauCeti.toLp_zero_mem_closure_iUnion_splitQuadraticFlow_image`: the unstable set lies in the
-  closure of the forward images of a transverse disc.
+* {forward}`TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`: *the
+  λ-lemma* for the split hyperbolic flow.
+* {forward}`TauCeti.toLp_zero_mem_closure_iUnion_splitQuadraticFlow_image`: the unstable set lies in
+  the closure of the forward images of a transverse disc.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (pseudo-gradients that are linear near the critical points).
 -/
 
@@ -62,19 +65,19 @@ variable {F Eₛ Eᵤ : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Compl
   [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ] [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
   {n : ℕ∞ω} {z₀ : F} {ψ : F → WithLp 2 (Eₛ × Eᵤ)} {ψ' : F →L[ℝ] WithLp 2 (Eₛ × Eᵤ)} {U : Set F}
 
-/-- **The λ-lemma for the split hyperbolic flow.** Let `ψ` be a disc, `C^n` at `z₀` with `n ≥ 1`,
-through a point `ψ z₀` of the stable set `y = 0`, transverse to it: the derivative of its expanding
-component at `z₀` is invertible. Fix a neighbourhood `U` of `z₀` and a radius `R`. Then there is
-a map `g` from the expanding factor to the contracting one, `C^n` at `0`, with `g 0` the contracting
-component of `ψ z₀`, such that
+/-- *The λ-lemma for the split hyperbolic flow.* Let {lean}`ψ` be a disc, $`C^n` at {lean}`z₀` with
+$`n \ge 1`, through a point {lean}`ψ z₀` of the stable set $`y = 0`, transverse to it: the
+derivative of its expanding component at {lean}`z₀` is invertible. Fix a neighbourhood {lean}`U` of
+{lean}`z₀` and a radius {lean}`R`. Then there is a map $`g` from the expanding factor to the
+contracting one, $`C^n` at $`0`, with $`g(0)` the contracting component of {lean}`ψ z₀`, such that
 
-* for all large `t`, the image under the flow at time `t` of the part of the disc over `U`
-  contains the graph `{(e^{-t} g (e^{-t} v), v) | ‖v‖ < R}`;
-* the maps `v ↦ e^{-t} g (e^{-t} v)` tend to zero in `C^n` uniformly on the ball of radius `R`:
-  their derivatives of each order `i ≤ n` tend to zero uniformly as `t → ∞`.
+* for all large $`t`, the image under the flow at time $`t` of the part of the disc over {lean}`U`
+  contains the graph $`\{(e^{-t} g(e^{-t} v), v) \mid \|v\| < R\}`;
+* the maps $`v \mapsto e^{-t} g (e^{-t} v)` tend to zero in $`C^n` uniformly on the ball of radius
+  {lean}`R`: their derivatives of each order $`i \le n` tend to zero uniformly as $`t \to \infty`.
 
-So the forward images of the disc contain discs converging in `C^n` to the ball of radius `R` of
-the unstable set `x = 0`. -/
+So the forward images of the disc contain discs converging in $`C^n` to the ball of radius {lean}`R`
+of the unstable set $`x = 0`. -/
 theorem exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv
     (hψ : ContDiffAt ℝ n ψ z₀) (hψ' : HasFDerivAt ψ ψ' z₀)
     (hψ'i : (WithLp.sndL 2 ℝ Eₛ Eᵤ ∘L ψ').IsInvertible) (hψ₀ : (ψ z₀).snd = 0) (hn : n ≠ 0)
@@ -123,11 +126,11 @@ theorem exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv
     exact ⟨z, hzU, by rw [splitQuadraticFlow_apply, h₁, h₂]⟩
   · simpa only [htransform] using hconv i hi
 
-/-- **The unstable set lies in the closure of the forward images of a transverse disc.** Let `ψ`
-be a disc, `C^n` at `z₀` with `n ≥ 1`, through a point `ψ z₀` of the stable set `y = 0`, with the
-derivative at `z₀` of its expanding component invertible. Then every point `(0, v)` of the unstable
-set is a limit of points of the images of the part of the disc over any neighbourhood `U` of `z₀`
-under the flow at times `t ≥ T₀`, for every `T₀`. -/
+/-- *The unstable set lies in the closure of the forward images of a transverse disc.* Let {lean}`ψ`
+be a disc, $`C^n` at {lean}`z₀` with $`n \ge 1`, through a point {lean}`ψ z₀` of the stable set
+$`y = 0`, with the derivative at {lean}`z₀` of its expanding component invertible. Then every point
+$`(0, v)` of the unstable set is a limit of points of the images of the part of the disc over any
+neighbourhood {lean}`U` of {lean}`z₀` under the flow at times $`t \ge T_0`, for every {lean}`T₀`. -/
 theorem toLp_zero_mem_closure_iUnion_splitQuadraticFlow_image
     (hψ : ContDiffAt ℝ n ψ z₀) (hψ' : HasFDerivAt ψ ψ' z₀)
     (hψ'i : (WithLp.sndL 2 ℝ Eₛ Eᵤ ∘L ψ').IsInvertible) (hψ₀ : (ψ z₀).snd = 0) (hn : n ≠ 0)

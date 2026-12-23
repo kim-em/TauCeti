@@ -15,108 +15,116 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse lemma
 
-Near a nondegenerate critical point a `C^{n+2}` function, with `1 ≤ n ≤ ∞`, is, in suitable
-`C^n` coordinates, exactly its Hessian quadratic form. This file proves that for a real-valued
-function on a Banach space, in the form
-`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart`: there is a chart `ψ` at the critical
-point `x`, carrying `x` to `0`, with both coordinate maps `C^n` on their domains, and with
+Near a nondegenerate critical point a $`C^{n+2}` function, with $`1 \le n \le \infty`, is, in
+suitable $`C^n` coordinates, exactly its Hessian quadratic form. This file proves that for a
+real-valued function on a Banach space, in the form
+{forward}`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart`: there is a chart $`\psi` at the
+critical point $`x`, carrying $`x` to $`0`, with both coordinate maps $`C^n` on their domains, and
+with
 
-`f y = f x + 2⁻¹ * fderiv ℝ (fderiv ℝ f) x (ψ y) (ψ y)`
+$`f(y) = f(x) + 2^{-1} \cdot \operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, f), x, \psi(y), \psi(y))`
 
-on the whole of its source.  Nondegeneracy is the one from
-`TauCeti.Analysis.Calculus.Morse.Basic`: the second derivative, read as a map from the space to
-its dual, is a linear homeomorphism.  In finite dimensions that is the classical condition that
+on the whole of its source. Nondegeneracy is the one from
+{module}`TauCeti.Analysis.Calculus.Morse.Basic`: the second derivative, read as a map from the space
+to its dual, is a linear homeomorphism. In finite dimensions that is the classical condition that
 the Hessian be a nondegenerate bilinear form, so this is the classical Morse lemma; in infinite
-dimensions it is the strong nondegeneracy of Morse theory on Banach and Hilbert manifolds, and
-the statement is the Morse--Palais lemma of Palais (1969).
+dimensions it is the strong nondegeneracy of Morse theory on Banach and Hilbert manifolds, and the
+statement is the Morse--Palais lemma of Palais (1969).
 
-The proof is Palais's.  Write `f (x + v) - f x - fderiv ℝ f x v = 2⁻¹ * B v v v`, where `B v` is
-the **averaged Hessian** `TauCeti.hessianAverage f x v`, the average of the second derivative
-along the segment from `x` to `x + v`, weighted so that `B 0` is the Hessian itself.  Then `B` is
-a `C^n` family of symmetric continuous bilinear forms with `B 0` invertible, so
-`TauCeti.exists_congruence_of_symmetric_family` produces a `C^n` family of operators `R v`,
-equal to the identity at `v = 0`, with `B v w w' = B 0 (R v w) (R v w')`.  Taking `w = w' = v`
-turns the second-order term into the Hessian evaluated at `φ v = R v v`, and `φ` has derivative
-the identity at `0`, so it is a chart by the inverse function theorem.
+The proof is Palais's. Write
+$`f(x + v) - f(x) - \operatorname{fderiv}(\mathbb{R}, f, x, v) = 2^{-1} \cdot B(v, v, v)`, where
+$`B(v)` is the *averaged Hessian* {forward}`TauCeti.hessianAverage` of $`f`, $`x` and $`v`, the
+average of the second derivative along the segment from $`x` to $`x + v`, weighted so that $`B(0)`
+is the Hessian itself. Then $`B` is a $`C^n` family of symmetric continuous bilinear forms with
+$`B(0)` invertible, so {forward}`TauCeti.exists_congruence_of_symmetric_family` produces a $`C^n`
+family of operators $`R(v)`, equal to the identity at $`v = 0`, with
+$`B(v, w, w') = B(0, R(v, w), R(v, w'))`. Taking $`w = w' = v` turns the second-order term into the
+Hessian evaluated at $`\varphi v = R v v`, and $`\varphi` has derivative the identity at $`0`, so it
+is a chart by the inverse function theorem.
 
-The weight `2 * (1 - t)` is what makes `B 0` the Hessian on the nose.  Iterating the smooth
-Hadamard factorisation of `TauCeti.Analysis.Calculus.Hadamard.Basic` twice would also produce a
-smooth family with `f (x + v) - f x = B v v v` at a critical point, but its value at `0` is then the
-derivative of a parametrised integral rather than the Hessian, and it is not symmetric; both are
-needed here.  The averaged Hessian and its Taylor formula are stated for a map into an arbitrary
-Banach space, nothing in them being special to real-valued functions; only the congruence and the
-Morse lemma itself need `f` real-valued.
+The weight $`2 \cdot (1 - t)` is what makes $`B(0)` the Hessian on the nose. Iterating the smooth
+Hadamard factorisation of {module}`TauCeti.Analysis.Calculus.Hadamard.Basic` twice would also
+produce a smooth family with $`f(x + v) - f(x) = B(v, v, v)` at a critical point, but its value at
+$`0` is then the derivative of a parametrised integral rather than the Hessian, and it is not
+symmetric; both are needed here. The averaged Hessian and its Taylor formula are stated for a map
+into an arbitrary Banach space, nothing in them being special to real-valued functions; only the
+congruence and the Morse lemma itself need $`f` real-valued.
 
-The family `R` is manufactured from a square root: the operator `C v = (B 0)⁻¹ ∘ B v` is close to
-the identity for `v` close to `0`, so it has a unique square root there
-(`TauCeti.sqrtNearOne`), and that square root is automatically self-adjoint for the pairing
-`B 0`, because the adjoint of a square root is a square root of the adjoint and the two are close
-to the identity.  Self-adjointness is exactly what turns `R v * R v = C v` into the congruence
-identity.
+The family $`R` is manufactured from a square root: the operator $`C v = (B 0)^{-1} \circ B v` is
+close to the identity for $`v` close to $`0`, so it has a unique square root there
+({name}`TauCeti.sqrtNearOne`), and that square root is automatically self-adjoint for the pairing
+$`B(0)`, because the adjoint of a square root is a square root of the adjoint and the two are close
+to the identity. Self-adjointness is exactly what turns $`R(v) \cdot R(v) = C(v)` into the
+congruence identity.
 
 The Morse lemma supplies the local model of a Morse function: the index of the critical point,
 the local handle structure, and the local form of the gradient flow are all read off it.  The
-averaged Hessian of a `C^{n+2}` function is `C^n`, and the congruence construction preserves the
-regularity of the family. The Morse lemma therefore gives a `C^n` chart for a `C^{n+2}`
-function when `1 ≤ n ≤ ∞`; taking `n = ∞` recovers the smooth Morse lemma.
+averaged Hessian of a $`C^{n+2}` function is $`C^n`, and the congruence construction preserves the
+regularity of the family. The Morse lemma therefore gives a $`C^n` chart for a $`C^{n+2}`
+function when $`1 \le n \le \infty`; taking $`n = \infty` recovers the smooth Morse lemma.
 
-The operators are a definite choice: the canonical congruence `TauCeti.morseCongruence B₀ B`
-is the square root near the identity of `B₀⁻¹ ∘ B`. It is a congruence for every pair of symmetric
-forms near a pair `(B₀, B₀)` with `B₀` invertible (`TauCeti.eventually_morseCongruence_apply`),
-and more generally for every such pair of forms with a common symmetry `B w w' = ε * B w' w`,
-skew-symmetric forms included (`TauCeti.eventually_morseCongruence_apply_of_eq_mul`), and it
-depends smoothly on both forms, so the reference form may vary too. Being canonical, it is
+The operators are a definite choice: the canonical congruence
+$`\operatorname{morseCongruence}(B_0, B)` is the square root near the identity of
+$`B_0^{-1} \circ B`. It is a congruence for every pair of symmetric forms near a pair $`(B_0, B_0)`
+with $`B_0` invertible ({forward}`TauCeti.eventually_morseCongruence_apply`), and more generally for
+every such pair of forms with a common symmetry $`B(w, w') = \varepsilon \cdot B(w', w)`,
+skew-symmetric forms included ({forward}`TauCeti.eventually_morseCongruence_apply_of_eq_mul`), and
+it depends smoothly on both forms, so the reference form may vary too. Being canonical, it is
 compatible with linear changes of coordinates, exactly and for all forms
-(`TauCeti.morseCongruence_bilinearComp`), which is what the parametric Morse lemma on a vector
-bundle needs to glue local normal forms.
+({forward}`TauCeti.morseCongruence_bilinearComp`), which is what the parametric Morse lemma on a
+vector bundle needs to glue local normal forms.
 
-The varying-reference variant `TauCeti.exists_parametric_congruence_of_symmetric_family`
-compares a jointly smooth family `B (b, v)` to `B (b, 0)` by jointly smooth invertible
-operators `R (b, v)`, with `R (b, 0) = 1` throughout a base neighbourhood and jointly smooth
-inverses. This is the linear normalization needed for a parameter-dependent Morse change of
-coordinates fixing the zero section, with its Hessian as the reference quadratic form.
-The operators are the canonical congruences `TauCeti.morseCongruence (B (b, 0)) (B (b, v))`.
-Inversion is smooth on a product neighbourhood of invertible operators. This preserves the
-differentiability order, including order zero.
+The varying-reference variant {forward}`TauCeti.exists_parametric_congruence_of_symmetric_family`
+compares a jointly smooth family $`B(b, v)` to $`B(b, 0)` by jointly smooth invertible operators
+$`R(b, v)`, with $`R(b, 0) = 1` throughout a base neighbourhood and jointly smooth inverses. This is
+the linear normalization needed for a parameter-dependent Morse change of coordinates fixing the
+zero section, with its Hessian as the reference quadratic form. The operators are the canonical
+congruences {forward}`TauCeti.morseCongruence` of $`B(b, 0)` and $`B(b, v)`. Inversion is smooth on
+a product neighbourhood of invertible operators. This preserves the differentiability order,
+including order zero.
 
 ## Main declarations
 
-* `TauCeti.hessianAverage`: the averaged Hessian along a segment, normalised so that
-  `TauCeti.hessianAverage_zero` identifies its value at `0` with the Hessian.
-* `TauCeti.map_add_eq_add_hessianAverage`: the second-order Taylor formula it satisfies.
-* `TauCeti.hessianAverage_comp_continuousLinearEquiv`: the averaged Hessian under a linear
+* {forward}`TauCeti.hessianAverage`: the averaged Hessian along a segment, normalised so that
+  {forward}`TauCeti.hessianAverage_zero` identifies its value at $`0` with the Hessian.
+* {forward}`TauCeti.map_add_eq_add_hessianAverage`: the second-order Taylor formula it satisfies.
+* {forward}`TauCeti.hessianAverage_comp_continuousLinearEquiv`: the averaged Hessian under a linear
   change of variables.
-* `TauCeti.morseCongruence`: the canonical congruence `√(B₀⁻¹ ∘ B)` comparing a form `B` with a
-  reference form `B₀`, with `TauCeti.eventually_morseCongruence_apply` (it is a congruence),
-  `TauCeti.eventually_morseCongruence_apply_of_eq_mul` (also for skew-symmetric forms),
-  `TauCeti.eventually_contDiffAt_morseCongruence` (it is smooth in both forms),
-  `TauCeti.tendsto_morseCongruence`, `TauCeti.eventually_morseCongruence_eq_of_tendsto` (it is
-  the unique square root near the identity) and `TauCeti.morseCongruence_bilinearComp` (it is
-  natural for linear changes of coordinates).
-* `TauCeti.exists_congruence_of_symmetric_family`: a `C^n` family of symmetric continuous
+* {forward}`TauCeti.morseCongruence`: the canonical congruence $`\sqrt{B_0^{-1} \circ B}` comparing
+  a form $`B` with a reference form $`B_0`, with {forward}`TauCeti.eventually_morseCongruence_apply`
+  (it is a congruence), {forward}`TauCeti.eventually_morseCongruence_apply_of_eq_mul` (also for
+  skew-symmetric forms), {forward}`TauCeti.eventually_contDiffAt_morseCongruence` (it is smooth in
+  both forms), {forward}`TauCeti.tendsto_morseCongruence`,
+  {forward}`TauCeti.eventually_morseCongruence_eq_of_tendsto` (it is the unique square root near the
+  identity) and {forward}`TauCeti.morseCongruence_bilinearComp` (it is natural for linear changes of
+  coordinates).
+* {forward}`TauCeti.exists_congruence_of_symmetric_family`: a $`C^n` family of symmetric continuous
   bilinear forms whose value at a basepoint is invertible is, near that point, the congruence of
-  that value by a `C^n` family of operators equal to the identity at the basepoint.
-* `TauCeti.exists_parametric_congruence_of_symmetric_family`: congruence to the varying
-  reference `B (b, 0)`, with identity operators on the zero section and jointly `C^n` inverses.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_normal_form`: **the Morse lemma**, in the form of a
-  `C^n` map `φ` fixing `0` with derivative the identity there.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart`: the Morse lemma as a chart at the
-  critical point.
+  that value by a $`C^n` family of operators equal to the identity at the basepoint.
+* {forward}`TauCeti.exists_parametric_congruence_of_symmetric_family`: congruence to the varying
+  reference $`B(b, 0)`, with identity operators on the zero section and jointly $`C^n` inverses.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_normal_form`: *the Morse lemma*, in the form
+  of a $`C^n` map $`\varphi` fixing $`0` with derivative the identity there.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart`: the Morse lemma as a chart at
+  the critical point.
 
 ## References
 
-* R. S. Palais, *The Morse lemma for Banach spaces*, Bull. Amer. Math. Soc. **75** (1969),
-  968--971, for the statement proved here: the theorem below asks only that `E` be a Banach
+* R. S. Palais, _The Morse lemma for Banach spaces_, Bull. Amer. Math. Soc. *75* (1969),
+  968--971, for the statement proved here: the theorem below asks only that $`E` be a Banach
   space, which is that note's setting rather than the Hilbert one.
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299--340, Section 2,
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299--340, Section 2,
   for the proof by an operator square root used here.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, 1963, Lemma 2.2, for the classical
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, 1963, Lemma 2.2, for the classical
   finite-dimensional statement.
-* M. Audin, M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014, Chapter 1.
+* M. Audin, M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 1.
 -/
 
 public section
@@ -138,11 +146,12 @@ section HessianAverage
 
 variable [CompleteSpace F] {f : E → F}
 
-/-- The **averaged Hessian** of `f` at `x` in the direction `v`: the average of the second
-derivative of `f` along the segment from `x` to `x + v`, against the weight `2 * (1 - t)`.  The
-weight is normalised so that the value at `v = 0` is the Hessian at `x` itself
-(`TauCeti.hessianAverage_zero`), while `TauCeti.map_add_eq_add_hessianAverage` says that
-`f (x + v)` differs from its first-order Taylor polynomial by `2⁻¹ • hessianAverage f x v v v`. -/
+/-- The *averaged Hessian* of {lean}`f` at {lean}`x` in the direction {lean}`v`: the average of the
+second derivative of {lean}`f` along the segment from {lean}`x` to $`x + v`, against the weight
+$`2 \cdot (1 - t)`. The weight is normalised so that the value at $`v = 0` is the Hessian at
+{lean}`x` itself ({forward}`TauCeti.hessianAverage_zero`), while
+{forward}`TauCeti.map_add_eq_add_hessianAverage` says that {lean}`f (x + v)` differs from its
+first-order Taylor polynomial by $`2^{-1} \cdot \operatorname{hessianAverage}(f, x, v, v, v)`. -/
 def hessianAverage (f : E → F) (x v : E) : E →L[ℝ] E →L[ℝ] F :=
   segmentAverage (fun t ↦ 2 * (1 - t)) (fderiv ℝ (fderiv ℝ f)) x v
 
@@ -154,8 +163,8 @@ theorem hessianAverage_eq_integral_Icc (f : E → F) (x : E) :
       (2 * (1 - t)) • fderiv ℝ (fderiv ℝ f) (x + t • v) := by
   exact segmentAverage_eq_integral_Icc _ _ _
 
-/-- At the basepoint the averaged Hessian is the Hessian: the weight `2 * (1 - t)` has integral
-`1` over the unit interval. -/
+/-- At the basepoint the averaged Hessian is the Hessian: the weight $`2 \cdot (1 - t)` has integral
+$`1` over the unit interval. -/
 @[simp]
 theorem hessianAverage_zero (f : E → F) (x : E) :
     hessianAverage f x 0 = fderiv ℝ (fderiv ℝ f) x := by
@@ -167,7 +176,7 @@ theorem hessianAverage_zero (f : E → F) (x : E) :
   rw [hI, one_smul]
 
 omit [CompleteSpace F] in
-/-- The averaged fiber Hessian of a jointly `C^{n+2}` family is jointly `C^n` in the parameter
+/-- The averaged fiber Hessian of a jointly $`C^{n+2}` family is jointly $`C^n` in the parameter
 and the fiber displacement. -/
 theorem contDiff_hessianAverage_param
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -191,7 +200,7 @@ theorem contDiff_hessianAverage_param
     ((by fun_prop : Continuous fun t : ℝ ↦ 2 * (1 - t)).intervalIntegrable 0 1) x
 
 omit [CompleteSpace F] in
-/-- The averaged Hessian of a `C^{n+2}` function is `C^n` in the direction. -/
+/-- The averaged Hessian of a $`C^{n+2}` function is $`C^n` in the direction. -/
 theorem contDiff_hessianAverage {n : ℕ∞} (hf : ContDiff ℝ (n + 2) f) (x : E) :
     ContDiff ℝ n (hessianAverage f x) := by
   exact (contDiff_hessianAverage_param (hf.comp contDiff_snd) x).comp
@@ -235,9 +244,10 @@ theorem hessianAverage_symm (hf : ContDiff ℝ 2 f) (x v w w' : E) :
     IsSymmSndFDerivAt ℝ f (x + t • v)) w w']
 
 omit [CompleteSpace F] in
-/-- **The averaged Hessian under a linear change of variables.** For a continuous linear
-equivalence `e`, the averaged Hessian of `f ∘ e` at `x` in the direction `v` is the pullback along
-`e` of that of `f` at `e x` in the direction `e v`. No differentiability is needed. -/
+/-- *The averaged Hessian under a linear change of variables.* For a continuous linear equivalence
+{lean}`e`, the averaged Hessian of $`f \circ e` at {lean}`x` in the direction {lean}`v` is the
+pullback along {lean}`e` of that of {lean}`f` at {lean}`e x` in the direction {lean}`e v`. No
+differentiability is needed. -/
 theorem hessianAverage_comp_continuousLinearEquiv {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (f : E → F) (e : G ≃L[ℝ] E) (x v : G) :
     hessianAverage (f ∘ e) x v =
@@ -259,9 +269,10 @@ theorem hessianAverage_comp_continuousLinearEquiv {G : Type*} [NormedAddCommGrou
   simp [hL, e.fderiv_fderiv_comp_right_apply_apply]
 
 omit [CompleteSpace F] in
-/-- **The averaged Hessian under a linear change of variables**, evaluated: for a continuous
-linear equivalence `e`, the averaged Hessian of `f ∘ e` at `x` in the direction `v`, applied to
-`w` and `w'`, is that of `f` at `e x` in the direction `e v`, applied to `e w` and `e w'`. -/
+/-- *The averaged Hessian under a linear change of variables*, evaluated: for a continuous linear
+equivalence {lean}`e`, the averaged Hessian of $`f \circ e` at {lean}`x` in the direction {lean}`v`,
+applied to {lean}`w` and {lean}`w'`, is that of {lean}`f` at {lean}`e x` in the direction
+{lean}`e v`, applied to {lean}`e w` and {lean}`e w'`. -/
 theorem hessianAverage_comp_continuousLinearEquiv_apply {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (f : E → F) (e : G ≃L[ℝ] E) (x v w w' : G) :
     hessianAverage (f ∘ e) x v w w' = hessianAverage f (e x) (e v) (e w) (e w') := by
@@ -269,9 +280,9 @@ theorem hessianAverage_comp_continuousLinearEquiv_apply {G : Type*} [NormedAddCo
   rfl
 
 omit [CompleteSpace F] in
-/-- **The averaged Hessian is local near the segment.** If `f₁` and `f₂` agree near every point
-of the segment from `x` to `x + v`, they have the same averaged Hessian at `x` in the direction
-`v`. No differentiability is needed. -/
+/-- *The averaged Hessian is local near the segment.* If {lean}`f₁` and {lean}`f₂` agree near every
+point of the segment from {lean}`x` to $`x + v`, they have the same averaged Hessian at {lean}`x` in
+the direction {lean}`v`. No differentiability is needed. -/
 theorem hessianAverage_congr_of_eventuallyEq {f₁ f₂ : E → F} {v : E}
     (h : ∀ t ∈ Set.Icc (0 : ℝ) 1, f₁ =ᶠ[𝓝 (x + t • v)] f₂) :
     hessianAverage f₁ x v = hessianAverage f₂ x v := by
@@ -279,7 +290,7 @@ theorem hessianAverage_congr_of_eventuallyEq {f₁ f₂ : E → F} {v : E}
   refine setIntegral_congr_fun measurableSet_Icc fun t ht ↦ ?_
   rw [(h t ht).fderiv.fderiv_eq]
 
-/-- **Taylor's formula to second order**, with the remainder written as the averaged Hessian
+/-- *Taylor's formula to second order*, with the remainder written as the averaged Hessian
 evaluated twice on the increment. -/
 theorem map_add_eq_add_hessianAverage (hf : ContDiff ℝ 2 f) (x v : E) :
     f (x + v) = f x + fderiv ℝ f x v + (2 : ℝ)⁻¹ • hessianAverage f x v v v := by
@@ -303,15 +314,15 @@ section Congruence
 
 open Set
 
-/-- The **canonical Morse congruence** comparing a bilinear form `B` with a reference form `B₀`:
-the square root near the identity of the comparison operator `B₀⁻¹ ∘ B`. When `B₀` is
-invertible, both forms are symmetric and `B` is close to `B₀`, it is a congruence,
-`B₀ (R w) (R w') = B w w'` (`TauCeti.eventually_morseCongruence_apply`). Its value is only
-meaningful for `B` close to an invertible `B₀`. -/
+/-- The *canonical Morse congruence* comparing a bilinear form {lean}`B` with a reference form
+{lean}`B₀`: the square root near the identity of the comparison operator $`B_0^{-1} \circ B`. When
+{lean}`B₀` is invertible, both forms are symmetric and {lean}`B` is close to {lean}`B₀`, it is a
+congruence, $`B_0(R(w), R(w')) = B(w, w')` ({forward}`TauCeti.eventually_morseCongruence_apply`).
+Its value is only meaningful for {lean}`B` close to an invertible {lean}`B₀`. -/
 def morseCongruence (B₀ B : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   sqrtNearOne (E →L[ℝ] E) (B₀.inverse ∘L B)
 
-/-- The canonical congruence is the square root near the identity of `B₀⁻¹ ∘ B`. -/
+/-- The canonical congruence is the square root near the identity of $`B_0^{-1} \circ B`. -/
 theorem morseCongruence_def (B₀ B : E →L[ℝ] E →L[ℝ] ℝ) :
     morseCongruence B₀ B = sqrtNearOne (E →L[ℝ] E) (B₀.inverse ∘L B) := by
   rw [morseCongruence]
@@ -323,10 +334,10 @@ variable {B₀ : E →L[ℝ] E →L[ℝ] ℝ}
 theorem morseCongruence_self (hB₀ : B₀.IsInvertible) : morseCongruence B₀ B₀ = 1 := by
   rw [morseCongruence, hB₀.inverse_comp_self, ← ContinuousLinearMap.one_def, sqrtNearOne_one]
 
-/-- **The canonical congruence is natural for linear changes of coordinates.** Pulling both forms
-back along a continuous linear equivalence `e` conjugates their canonical congruence by `e`. This
-holds exactly, for every pair of forms and every `e`, because the square root near the identity
-commutes with conjugation (`ContinuousAlgEquiv.map_sqrtNearOne`). -/
+/-- *The canonical congruence is natural for linear changes of coordinates.* Pulling both forms back
+along a continuous linear equivalence {lean}`e` conjugates their canonical congruence by {lean}`e`.
+This holds exactly, for every pair of forms and every {lean}`e`, because the square root near the
+identity commutes with conjugation ({name}`ContinuousAlgEquiv.map_sqrtNearOne`). -/
 theorem morseCongruence_bilinearComp {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (B₁ B : E →L[ℝ] E →L[ℝ] ℝ) (e : E' ≃L[ℝ] E) :
     morseCongruence (B₁.bilinearComp (e : E' →L[ℝ] E) (e : E' →L[ℝ] E))
@@ -349,7 +360,7 @@ theorem tendsto_morseCongruence (hB₀ : B₀.IsInvertible) :
     (continuousAt_sqrtNearOne (A := E →L[ℝ] E)).tendsto.comp hB₀.tendsto_inverse_comp
 
 /-- Near a pair of equal invertible forms, the canonical congruence is a square root of the
-comparison operator `B₀⁻¹ ∘ B`. -/
+comparison operator $`B_0^{-1} \circ B`. -/
 theorem eventually_morseCongruence_mul_self (hB₀ : B₀.IsInvertible) :
     ∀ᶠ p in 𝓝 (B₀, B₀), morseCongruence p.1 p.2 * morseCongruence p.1 p.2 = p.1.inverse ∘L p.2 :=
   hB₀.tendsto_inverse_comp.eventually eventually_mul_self_sqrtNearOne
@@ -366,10 +377,11 @@ theorem eventually_contDiffAt_morseCongruence (hB₀ : B₀.IsInvertible) {n : �
   exact hp.contDiffAt.comp p ((hp₁.contDiffAt_map_inverse.comp p contDiffAt_fst).clm_comp
     contDiffAt_snd)
 
-/-- **The canonical congruence is a congruence.** Near a pair of equal invertible forms, if both
-forms have the same symmetry, `B w w' = ε * B w' w` for one scalar `ε`, then
-`B₀ (R w) (R w') = B w w'` for `R = morseCongruence B₀ B`. The cases `ε = 1` and `ε = -1` are
-symmetric forms (`TauCeti.eventually_morseCongruence_apply`) and skew-symmetric forms. -/
+/-- *The canonical congruence is a congruence.* Near a pair of equal invertible forms, if both forms
+have the same symmetry, $`B(w, w') = \varepsilon \cdot B(w', w)` for one scalar {lean}`ε`, then
+$`B_0(R(w), R(w')) = B(w, w')` for $`R = \operatorname{morseCongruence}(B_0, B)`. The cases
+$`\varepsilon = 1` and $`\varepsilon = -1` are symmetric forms
+({forward}`TauCeti.eventually_morseCongruence_apply`) and skew-symmetric forms. -/
 theorem eventually_morseCongruence_apply_of_eq_mul (hB₀ : B₀.IsInvertible) (ε : ℝ) :
     ∀ᶠ p in 𝓝 (B₀, B₀), (∀ w w', p.1 w w' = ε * p.1 w' w) → (∀ w w', p.2 w w' = ε * p.2 w' w) →
       ∀ w w', p.1 (morseCongruence p.1 p.2 w) (morseCongruence p.1 p.2 w') = p.2 w w' := by
@@ -397,18 +409,18 @@ theorem eventually_morseCongruence_apply_of_eq_mul (hB₀ : B₀.IsInvertible) (
     _ = B₁ w ((R * R) w') := by rw [hp₁.pairingAdjoint_apply, mul_apply_eq_comp]
     _ = B w w' := by rw [hsq, h₁ w, hC, h₂ w w']
 
-/-- **The canonical congruence of symmetric forms is a congruence.** Near a pair of equal
-invertible forms, if both forms are symmetric then `B₀ (R w) (R w') = B w w'` for
-`R = morseCongruence B₀ B`. -/
+/-- *The canonical congruence of symmetric forms is a congruence.* Near a pair of equal
+invertible forms, if both forms are symmetric then $`B_0(R(w), R(w')) = B(w, w')` for
+$`R = \operatorname{morseCongruence}(B_0, B)`. -/
 theorem eventually_morseCongruence_apply (hB₀ : B₀.IsInvertible) :
     ∀ᶠ p in 𝓝 (B₀, B₀), (∀ w w', p.1 w w' = p.1 w' w) → (∀ w w', p.2 w w' = p.2 w' w) →
       ∀ w w', p.1 (morseCongruence p.1 p.2 w) (morseCongruence p.1 p.2 w') = p.2 w w' := by
   filter_upwards [eventually_morseCongruence_apply_of_eq_mul hB₀ 1] with p hp h₁ h₂
   exact hp (by simpa using h₁) (by simpa using h₂)
 
-/-- **Uniqueness of the canonical congruence.** Along any filter, a family of operators tending
-to the identity that eventually squares to the comparison operator `B₁⁻¹ ∘ B` is eventually the
-canonical congruence `TauCeti.morseCongruence B₁ B`. -/
+/-- *Uniqueness of the canonical congruence.* Along any filter, a family of operators tending to the
+identity that eventually squares to the comparison operator $`B_1^{-1} \circ B` is eventually the
+canonical congruence {name}`TauCeti.morseCongruence` of {lean}`B₁` and {lean}`B`. -/
 theorem eventually_morseCongruence_eq_of_tendsto {α : Type*} {l : Filter α}
     {B₁ B : α → E →L[ℝ] E →L[ℝ] ℝ} {r : α → E →L[ℝ] E} (hr : Tendsto r l (𝓝 1))
     (hsq : ∀ᶠ t in l, r t * r t = (B₁ t).inverse ∘L B t) :
@@ -416,13 +428,13 @@ theorem eventually_morseCongruence_eq_of_tendsto {α : Type*} {l : Filter α}
   simpa only [morseCongruence] using eventually_sqrtNearOne_eq_of_tendsto hr hsq
 
 omit [CompleteSpace E] in
-/-- A `C^n` family `B` of symmetric continuous bilinear forms on a Banach space whose value at
-`a` is invertible is, near `a`, the congruence of that value by a `C^n` family of continuous
-linear operators equal to the identity at `a`: there is `R` with `R a = 1` and
-`B₀ (R v w) (R v w') = B v w w'`. The parameter space `F` is independent of the Banach
-space `E` on which the forms act. In particular, continuity of the family suffices to obtain
-continuous congruences. The operators are the canonical congruences
-`TauCeti.morseCongruence (B a) (B v)`. -/
+/-- A $`C^n` family {lean}`B` of symmetric continuous bilinear forms on a Banach space whose value
+at {lean}`a` is invertible is, near {lean}`a`, the congruence of that value by a $`C^n` family of
+continuous linear operators equal to the identity at {lean}`a`: there is $`R` with $`R(a) = 1` and
+$`B_0(R(v, w), R(v, w')) = B(v, w, w')`. The parameter space {lean}`F` is independent of the Banach
+space {lean}`E` on which the forms act. In particular, continuity of the family suffices to obtain
+continuous congruences. The operators are the canonical congruences {name}`TauCeti.morseCongruence`
+of {lean}`B a` and $`B(v)`. -/
 theorem exists_congruence_of_symmetric_family
     {n : ℕ∞ω} {a : F} {B : F → E →L[ℝ] E →L[ℝ] ℝ} (hB : ContDiff ℝ n B)
     (hsymm : ∀ v w w', B v w w' = B v w' w)
@@ -448,13 +460,13 @@ theorem exists_congruence_of_symmetric_family
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- **Congruence with a varying reference form.** A jointly `C^n` symmetric family `B (b, v)`
-whose value at `(a, 0)` is invertible is, on a product neighbourhood, congruent to `B (b, 0)`
-by jointly `C^n` invertible operators. The operators are the identity on the entire zero
-section in that neighbourhood, and their inverses are jointly `C^n` there as well.
+/-- *Congruence with a varying reference form.* A jointly $`C^n` symmetric family $`B(b, v)`
+whose value at $`(a, 0)` is invertible is, on a product neighbourhood, congruent to $`B(b, 0)`
+by jointly $`C^n` invertible operators. The operators are the identity on the entire zero
+section in that neighbourhood, and their inverses are jointly $`C^n` there as well.
 
-The parameter spaces `P` and `F` need not be complete or finite-dimensional. No definiteness
-or constant-signature hypothesis is required. -/
+The parameter spaces {lean}`P` and {lean}`F` need not be complete or finite-dimensional. No
+definiteness or constant-signature hypothesis is required. -/
 theorem exists_parametric_congruence_of_symmetric_family
     {n : ℕ∞ω} {a : P} {B : P × F → E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ContDiff ℝ n B) (hsymm : ∀ z w w', B z w w' = B z w' w)
@@ -493,13 +505,14 @@ section MorseLemma
 variable [CompleteSpace E] {f : E → ℝ} {n : ℕ∞}
 
 omit [CompleteSpace E] in
-/-- **The Morse lemma.** Near a nondegenerate critical point `x` of a `C^{n+2}` function `f`,
-with `1 ≤ n ≤ ∞`, there is a `C^n` map `φ`, fixing `0` and with derivative the identity there,
-in terms of which `f` is exactly its Hessian quadratic form:
-`f (x + v) = f x + 2⁻¹ * fderiv ℝ (fderiv ℝ f) x (φ v) (φ v)` for `v` near `0`.
+/-- *The Morse lemma.* Near a nondegenerate critical point {lean}`x` of a $`C^{n+2}` function
+{lean}`f`, with $`1 \le n \le \infty`, there is a $`C^n` map $`\varphi`, fixing $`0` and with
+derivative the identity there, in terms of which {lean}`f` is exactly its Hessian quadratic form:
+$`f(x + v) = f(x) + 2^{-1} \cdot \operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, f), x, \varphi(v), \varphi(v))`
+for $`v` near $`0`.
 
-`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart` repackages this as a chart at
-`x`. -/
+{forward}`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart` repackages this as a chart at
+{lean}`x`. -/
 theorem IsNondegenerateCriticalPoint.exists_normal_form (hf : ContDiff ℝ (n + 2) f)
     (h : IsNondegenerateCriticalPoint f x) (hn : n ≠ 0) :
     ∃ (φ : E → E) (U : Set E), IsOpen U ∧ 0 ∈ U ∧ φ 0 = 0 ∧ ContDiffOn ℝ n φ U ∧
@@ -532,9 +545,10 @@ theorem IsNondegenerateCriticalPoint.exists_normal_form (hf : ContDiff ℝ (n + 
     rw [map_add_eq_add_hessianAverage hf₂, ← hRspec v hv v v, ← hB₀]
     simp [h.fderiv_eq_zero]
 
-/-- **The Morse lemma, as a chart.** At a nondegenerate critical point `x` of a `C^{n+2}`
-function `f`, with `1 ≤ n ≤ ∞`, there is a chart `ψ` sending `x` to `0`, `C^n` in both
-directions, on whose whole source `f` is its Hessian quadratic form read in that chart. -/
+/-- *The Morse lemma, as a chart.* At a nondegenerate critical point {lean}`x` of a $`C^{n+2}`
+function {lean}`f`, with $`1 \le n \le \infty`, there is a chart $`\psi` sending {lean}`x` to $`0`,
+$`C^n` in both directions, on whose whole source {lean}`f` is its Hessian quadratic form read in
+that chart. -/
 theorem IsNondegenerateCriticalPoint.exists_morse_chart (hf : ContDiff ℝ (n + 2) f)
     (h : IsNondegenerateCriticalPoint f x) (hn : n ≠ 0) :
     ∃ ψ : OpenPartialHomeomorph E E, x ∈ ψ.source ∧ ψ x = 0 ∧

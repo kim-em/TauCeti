@@ -26,82 +26,91 @@ import TauCeti.Analysis.Calculus.Morse.Cerf
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Fredholm.LevelSet.FiniteDimensional
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic one-parameter families have only cubic degenerate critical points
 
-A generic one-parameter family of functions `f t : E → ℝ` on a finite-dimensional real normed
-space has degenerate critical points only at isolated parameters, where pairs of critical points
-are born or die; this isolation is not proved here. Cerf's theorem says that for a generic family
-each degenerate critical point is a *birth–death point*: the family is transverse there, so that
-the Hessian has corank one, and along a nonzero vector `v` of the kernel of the Hessian the third
-derivative `D³ (f t)_x (v, v, v)` does not vanish. This file proves that these conditions hold
-after almost every perturbation of the family by a polynomial of degree at most three.
+A generic one-parameter family of functions $`f t : E \to \mathbb{R}` on a finite-dimensional real
+normed space has degenerate critical points only at isolated parameters, where pairs of critical
+points are born or die; this isolation is not proved here. Cerf's theorem says that for a generic
+family each degenerate critical point is a _birth–death point_: the family is transverse there, so
+that the Hessian has corank one, and along a nonzero vector $`v` of the kernel of the Hessian the
+third derivative $`D^3 (f t)_x (v, v, v)` does not vanish. This file proves that these conditions
+hold after almost every perturbation of the family by a polynomial of degree at most three.
 
-The perturbations are the polynomials `y ↦ a y + B (y, y) + C (y, y, y)`
-(`TauCeti.cubicPerturbation (a, B, C)`), with `a` a continuous linear functional and `B`, `C`
-continuous bilinear and trilinear forms, not assumed symmetric. The coefficients form the
-finite-dimensional space `TauCeti.CubicCoefficients E`, which carries any Haar measure, and the
-perturbed family is `f t - cubicPerturbation p`.
+The perturbations are the polynomials $`y \mapsto a y + B (y, y) + C (y, y, y)`
+({forward}`TauCeti.cubicPerturbation` applied to $`(a, B, C)`), with $`a` a continuous linear
+functional and $`B`, $`C` continuous bilinear and trilinear forms, not assumed symmetric. The
+coefficients form the finite-dimensional space {forward}`TauCeti.CubicCoefficients` of $`E`, which
+carries any Haar measure, and the perturbed family is $`f(t) - \operatorname{cubicPerturbation}(p)`.
 
-The genericity statements are proved for any linear map `P` from a finite-dimensional space `Λ` to
-functions on `E` that is jointly smooth in the parameter and the point and whose members realize
-enough derivatives at the points considered, so that they also apply to the localized polynomial
-perturbations of a chart on a manifold.
+The genericity statements are proved for any linear map $`P` from a finite-dimensional space
+$`\Lambda` to functions on $`E` that is jointly smooth in the parameter and the point and whose
+members realize enough derivatives at the points considered, so that they also apply to the
+localized polynomial perturbations of a chart on a manifold.
 
-* **Transversality**
-  (`TauCeti.ae_forall_surjective_fderiv_fderiv_sub_of_forall_exists_fderiv_eq`, in
-  `TauCeti.Analysis.Calculus.Morse.Cerf`). If the members of `P` realize every differential, then
-  for almost every `p` the derivative of the parametrized differential `(t, x) ↦ d(f t - P p)_x` is
-  onto at every critical point.
-* **The cubic condition**
-  (`TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_apply_ne_zero_of_forall_exists_fderiv_eq`). If along
-  every nonzero `v` the members of `P` realize every differential, every Hessian applied to `v` and
-  every third derivative at `(v, v, v)`, then for almost every `p`, at every critical point `x` of
-  `f t - P p` and for every nonzero `v` with `Hess(f t - P p)_x v = 0`, the third derivative
-  `D³ (f t - P p)_x (v, v, v)` is nonzero.
+* *Transversality*
+  ({name}`TauCeti.ae_forall_surjective_fderiv_fderiv_sub_of_forall_exists_fderiv_eq`, in
+  {module}`TauCeti.Analysis.Calculus.Morse.Cerf`). If the members of $`P` realize every
+  differential, then for almost every $`p` the derivative of the parametrized differential
+  $`(t, x) \mapsto d(f t - P p)_x` is onto at every critical point.
+* *The cubic condition*
+  ({forward}`TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_apply_ne_zero_of_forall_exists_fderiv_eq`).
+  If along every nonzero $`v` the members of $`P` realize every differential, every Hessian applied
+  to $`v` and every third derivative at $`(v, v, v)`, then for almost every $`p`, at every critical
+  point $`x` of $`f(t) - P(p)` and for every nonzero $`v` with
+  $`\operatorname{Hess}(f(t) - P(p))_x(v) = 0`, the third derivative $`D^3 (f t - P p)_x (v, v, v)`
+  is nonzero.
 
 The cubic condition is a dimension count. The map
 
-`Φ ((t, x, v), p) = (d(f t - P p)_x, Hess(f t - P p)_x v, D³ (f t - P p)_x (v, v, v))`
+$`\Phi((t, x, v), p) = (d(f(t) - P(p))_x, \operatorname{Hess}(f(t) - P(p))_x(v), D^3(f(t) - P(p))_x(v, v, v))`
 
-goes from `(ℝ × E × E) × Λ` to `E* × E* × ℝ`, and its zeros with `v ≠ 0` are the failures of the
-cubic condition. By hypothesis its derivative in the parameter is onto at every point with
-`v ≠ 0`, so by parametric transversality, for almost every `p`, the derivative of `Φ (·, p)` is
-onto at every zero with `v ≠ 0`. But `ℝ × E × E` and `E* × E* × ℝ` have the same dimension, so
-this derivative is injective, while it kills the direction `(0, 0, v)`: along
-`s ↦ ((t, x, (1 + s) v), p)` the map `Φ` is `(Φ₁, (1 + s) Φ₂, (1 + s)³ Φ₃)`, whose derivative at a
-zero vanishes. So for almost every `p` there are no such zeros. The map `Φ` involves third
-derivatives, so it is `C¹` once the family is jointly `C⁴`, which is the regularity the
-transversality theorem asks for when the source and the target have the same dimension.
+goes from $`(\mathbb{R} \times E \times E) \times \Lambda` to $`E^* \times E^* \times \mathbb{R}`,
+and its zeros with $`v \ne 0` are the failures of the cubic condition. By hypothesis its derivative
+in the parameter is onto at every point with $`v \ne 0`, so by parametric transversality, for almost
+every $`p`, the derivative of $`\Phi (\cdot, p)` is onto at every zero with $`v \ne 0`. But
+$`\mathbb{R} \times E \times E` and $`E^* \times E^* \times \mathbb{R}` have the same dimension, so
+this derivative is injective, while it kills the direction $`(0, 0, v)`: along
+$`s \mapsto ((t, x, (1 + s) v), p)` the map $`\Phi` is
+$`(\Phi_1, (1 + s) \Phi_2, (1 + s)^3 \Phi_3)`, whose derivative at a zero vanishes. So for almost
+every $`p` there are no such zeros. The map $`\Phi` involves third derivatives, so it is $`C^1` once
+the family is jointly $`C^4`, which is the regularity the transversality theorem asks for when the
+source and the target have the same dimension.
 
 Polynomials of degree at most three realize every such jet
-(`TauCeti.exists_cubicPerturbation_fderiv_eq`): choosing `ℓ` with `ℓ v = 1`, the cubic
-`y ↦ c / 6 * ℓ y ^ 3` has third derivative `c` at `(v, v, v)`, the quadratic form
-`y ↦ ℓ y * γ y` has Hessian `γ + γ v • ℓ` along `v`, which takes every value as `γ` varies, and
+({forward}`TauCeti.exists_cubicPerturbation_fderiv_eq`): choosing $`\mathcal{l}` with
+$`\mathcal{l} v = 1`, the cubic $`y \mapsto c / 6 \cdot \ell(y)^3` has third derivative $`c` at
+$`(v, v, v)`, the quadratic form $`y \mapsto \ell(y) \cdot \gamma(y)` has Hessian
+$`\gamma + \gamma v \cdot \mathcal{l}` along $`v`, which takes every value as $`\gamma` varies, and
 a linear functional changes only the differential.
 
 At a transverse critical point the Hessian has corank at most one
-(`TauCeti.finrank_ker_fderiv_fderiv_le_one`) and the parameter derivative of the differential does
-not vanish on its kernel (`TauCeti.surjective_fderiv_fderiv_iff`). So after almost every
+({name}`TauCeti.finrank_ker_fderiv_fderiv_le_one`) and the parameter derivative of the differential
+does not vanish on its kernel ({name}`TauCeti.surjective_fderiv_fderiv_iff`). So after almost every
 perturbation every degenerate critical point satisfies all the conditions of a birth–death point.
 
 ## Main declarations
 
-* `TauCeti.cubicPerturbation`: the polynomial `y ↦ a y + B (y, y) + C (y, y, y)`, as a linear map
-  from the coefficients `TauCeti.CubicCoefficients E` to functions on `E`.
-* `TauCeti.exists_cubicPerturbation_fderiv_eq`: polynomials of degree at most three realize every
-  differential, Hessian along a nonzero `v` and third derivative at `(v, v, v)`.
-* `TauCeti.ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation`: for almost every `p`, the
-  family `f t - cubicPerturbation p` is transverse at all of its critical points.
-* `TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_cubicPerturbation_apply_ne_zero`: for almost every
-  `p`, the third derivative of `f t - cubicPerturbation p` does not vanish on the nonzero kernel
-  vectors of the Hessian at its critical points.
+* {forward}`TauCeti.cubicPerturbation`: the polynomial $`y \mapsto a y + B (y, y) + C (y, y, y)`, as
+  a linear map from the coefficients {forward}`TauCeti.CubicCoefficients` of $`E` to functions on
+  $`E`.
+* {forward}`TauCeti.exists_cubicPerturbation_fderiv_eq`: polynomials of degree at most three realize
+  every differential, Hessian along a nonzero $`v` and third derivative at $`(v, v, v)`.
+* {forward}`TauCeti.ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation`: for almost every
+  $`p`, the family $`f(t) - \operatorname{cubicPerturbation}(p)` is transverse at all of its
+  critical points.
+* {forward}`TauCeti.ae_forall_fderiv_fderiv_fderiv_sub_cubicPerturbation_apply_ne_zero`: for almost
+  every $`p`, the third derivative of $`f(t) - \operatorname{cubicPerturbation}(p)` does not vanish
+  on the nonzero kernel vectors of the Hessian at its critical points.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -117,13 +126,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Polynomial perturbations of degree at most three -/
 
-/-- The coefficients `(a, B, C)` of a polynomial of degree at most three without constant term on
-`E`: a continuous linear functional, a continuous bilinear form and a continuous trilinear form. -/
+/-- The coefficients $`(a, B, C)` of a polynomial of degree at most three without constant term on
+{lean}`E`: a continuous linear functional, a continuous bilinear form and a continuous trilinear
+form. -/
 abbrev CubicCoefficients (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Type _ :=
   (E →L[ℝ] ℝ) × (E [×2]→L[ℝ] ℝ) × (E [×3]→L[ℝ] ℝ)
 
-/-- The polynomial `y ↦ a y + B (y, y) + C (y, y, y)` of degree at most three without constant
-term with coefficients `p = (a, B, C)`, as a linear function of the coefficients. -/
+/-- The polynomial $`y \mapsto a y + B (y, y) + C (y, y, y)` of degree at most three without
+constant term with coefficients $`p = (a, B, C)`, as a linear function of the coefficients. -/
 noncomputable def cubicPerturbation : CubicCoefficients E →ₗ[ℝ] E → ℝ where
   toFun p y := p.1 y + p.2.1 (fun _ ↦ y) + p.2.2 (fun _ ↦ y)
   map_add' p q := by
@@ -136,7 +146,7 @@ noncomputable def cubicPerturbation : CubicCoefficients E →ₗ[ℝ] E → ℝ 
       smul_eq_mul]
     ring
 
-/-- The value of the polynomial with coefficients `(a, B, C)` at `y`. -/
+/-- The value of the polynomial with coefficients $`(a, B, C)` at {lean}`y`. -/
 @[simp]
 theorem cubicPerturbation_apply (p : CubicCoefficients E) (y : E) :
     cubicPerturbation p y = p.1 y + p.2.1 (fun _ ↦ y) + p.2.2 (fun _ ↦ y) :=
@@ -161,14 +171,14 @@ private theorem cubicPerturbation_linear (a : E →L[ℝ] ℝ) :
   ext y
   simp [cubicPerturbation_apply]
 
-/-- The quadratic form `y ↦ ℓ y * β y` as a perturbation. -/
+/-- The quadratic form {lean}`fun y ↦ ℓ y * β y` as a perturbation. -/
 private theorem cubicPerturbation_quadratic (ℓ β : E →L[ℝ] ℝ) :
     cubicPerturbation ((0, (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 2)
       ℝ).compContinuousLinearMap ![ℓ, β], 0) : CubicCoefficients E) = fun y ↦ ℓ y * β y := by
   ext y
   simp [cubicPerturbation_apply, Fin.prod_univ_two]
 
-/-- The cube `y ↦ ℓ y ^ 3` of a linear functional as a perturbation. -/
+/-- The cube $`y \mapsto \mathcal{l} y^3` of a linear functional as a perturbation. -/
 private theorem cubicPerturbation_cube (ℓ : E →L[ℝ] ℝ) :
     cubicPerturbation ((0, 0, (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 3)
       ℝ).compContinuousLinearMap fun _ ↦ ℓ) : CubicCoefficients E) = fun y ↦ ℓ y ^ 3 := by
@@ -180,9 +190,10 @@ private theorem exists_fderiv_cubicPerturbation_eq (x : E) (a : E →L[ℝ] ℝ)
     ∃ q, fderiv ℝ (cubicPerturbation q) x = a :=
   ⟨(a, 0, 0), by rw [cubicPerturbation_linear]; exact a.fderiv⟩
 
-/-- **Cubic polynomials realize every third-order jet along a nonzero vector.** For a nonzero
-`v`, any functionals `a`, `b` and any `c`, some polynomial of degree at most three has
-differential `a` at `x`, Hessian `b` along `v` and third derivative `c` at `(v, v, v)`. -/
+/-- *Cubic polynomials realize every third-order jet along a nonzero vector.* For a nonzero
+{lean}`v`, any functionals {lean}`a`, {lean}`b` and any {lean}`c`, some polynomial of degree at most
+three has differential {lean}`a` at {lean}`x`, Hessian {lean}`b` along {lean}`v` and third
+derivative {lean}`c` at $`(v, v, v)`. -/
 theorem exists_cubicPerturbation_fderiv_eq (x : E) {v : E} (hv : v ≠ 0) (a b : E →L[ℝ] ℝ)
     (c : ℝ) :
     ∃ q, fderiv ℝ (cubicPerturbation q) x = a ∧
@@ -237,15 +248,15 @@ section Generic
 variable {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] {f : ℝ → E → ℝ}
   {P : Λ →ₗ[ℝ] E → ℝ}
 
-/-- The differential, the Hessian along `v` and the third derivative at `(v, v, v)` of the
-perturbed family `f t - P p` at `x`, as a function of `((t, x, v), p)`. -/
+/-- The differential, the Hessian along $`v` and the third derivative at $`(v, v, v)` of the
+perturbed family $`f(t) - P(p)` at $`x`, as a function of $`((t, x, v), p)`. -/
 private noncomputable def jetMap (f : ℝ → E → ℝ) (P : Λ →ₗ[ℝ] E → ℝ)
     (w : (ℝ × E × E) × Λ) : (E →L[ℝ] ℝ) × (E →L[ℝ] ℝ) × ℝ :=
   (fderiv ℝ (fun y ↦ f w.1.1 y - P w.2 y) w.1.2.1,
     fderiv ℝ (fderiv ℝ (fun y ↦ f w.1.1 y - P w.2 y)) w.1.2.1 w.1.2.2,
     fderiv ℝ (fderiv ℝ (fderiv ℝ (fun y ↦ f w.1.1 y - P w.2 y))) w.1.2.1 w.1.2.2 w.1.2.2 w.1.2.2)
 
-/-- The jet map is `C¹` where the family is jointly `C⁴`. -/
+/-- The jet map is $`C^1` where the family is jointly $`C^4`. -/
 private theorem contDiffAt_jetMap {t : ℝ} {x v : E} (hf : ContDiffAt ℝ 4 (uncurry f) (t, x))
     (hP : ContDiff ℝ 4 fun q : Λ × E ↦ P q.1 q.2) (p : Λ) :
     ContDiffAt ℝ 1 (jetMap f P) ((t, x, v), p) := by
@@ -260,8 +271,8 @@ private theorem contDiffAt_jetMap {t : ℝ} {x v : E} (hf : ContDiffAt ℝ 4 (un
     ((((h2.of_le (by norm_num)).comp ((t, x, v), p) hσ).clm_apply hv).prodMk
       (((h3.comp ((t, x, v), p) hσ).clm_apply hv).clm_apply hv |>.clm_apply hv))
 
-/-- Along the direction `(0, 0, v)` the jet map scales its last two components by `1 + s` and
-`(1 + s) ^ 3`, so its derivative there is `(0, Hess v, 3 D³ (v, v, v))`. -/
+/-- Along the direction $`(0, 0, v)` the jet map scales its last two components by $`1 + s` and
+$`(1 + s)^3`, so its derivative there is $`(0, \operatorname{Hess}(v), 3 D^3(v, v, v))`. -/
 private theorem fderiv_jetMap_apply_scale {w : (ℝ × E × E) × Λ}
     (hd : DifferentiableAt ℝ (jetMap f P) w) :
     fderiv ℝ (jetMap f P) w ((0, 0, w.1.2.2), 0) =
@@ -285,7 +296,8 @@ private theorem fderiv_jetMap_apply_scale {w : (ℝ × E × E) × Λ}
   refine Prod.ext rfl (Prod.ext (one_smul _ _) ?_)
   simp
 
-/-- In the direction `q` of the coefficients the jet map moves by minus the jet of `P q`. -/
+/-- In the direction {lean}`q` of the coefficients the jet map moves by minus the jet of
+{lean}`P q`. -/
 private theorem fderiv_jetMap_apply_coeff {t : ℝ} {x v : E} {p : Λ}
     (hf : ContDiffAt ℝ 4 (uncurry f) (t, x)) (hP : ContDiff ℝ 4 fun q : Λ × E ↦ P q.1 q.2)
     (q : Λ) :
@@ -313,15 +325,16 @@ private theorem fderiv_jetMap_apply_coeff {t : ℝ} {x v : E} {p : Λ}
       fderiv_fderiv_fderiv_const_smul, sub_apply, sub_apply, sub_apply, smul_apply, smul_apply,
       smul_apply, smul_eq_mul]
 
-/-- **For almost every member of a rich linear family of perturbations, the third derivative does
-not vanish on the kernel of a degenerate Hessian.** Let `f t` be a family of functions on a
-finite-dimensional real normed space `E`, jointly `C⁴` at every point of a set `W ⊆ ℝ × E`, and
-let `P` be a linear map from a finite-dimensional space `Λ` to functions on `E`, jointly `C⁴` in
-the parameter and the point, whose members realize, at the points of `W` and along every nonzero
-vector `v`, every differential, every Hessian applied to `v` and every third derivative at
-`(v, v, v)`. For a Haar measure `ν` on `Λ` and `ν`-almost every `p`, at every critical point
-`(t, x) ∈ W` of `f t - P p` and for every nonzero `v` in the kernel of its Hessian there,
-`D³ (f t - P p)_x (v, v, v) ≠ 0`. -/
+/-- *For almost every member of a rich linear family of perturbations, the third derivative does not
+vanish on the kernel of a degenerate Hessian.* Let $`f(t)` be a family of functions on a
+finite-dimensional real normed space {lean}`E`, jointly $`C^4` at every point of a set
+$`W \subseteq \mathbb{R} \times E`, and let {lean}`P` be a linear map from a finite-dimensional
+space {lean}`Λ` to functions on {lean}`E`, jointly $`C^4` in the parameter and the point, whose
+members realize, at the points of {lean}`W` and along every nonzero vector $`v`, every differential,
+every Hessian applied to $`v` and every third derivative at $`(v, v, v)`. For a Haar measure
+{lean}`ν` on {lean}`Λ` and {lean}`ν`-almost every $`p`, at every critical point $`(t, x) \in W` of
+$`f(t) - P(p)` and for every nonzero $`v` in the kernel of its Hessian there,
+$`D^3 (f t - P p)_x (v, v, v) \ne 0`. -/
 theorem ae_forall_fderiv_fderiv_fderiv_sub_apply_ne_zero_of_forall_exists_fderiv_eq
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ Λ] [MeasurableSpace Λ] [BorelSpace Λ]
     (ν : Measure Λ) [ν.IsAddHaarMeasure] {W : Set (ℝ × E)}
@@ -365,12 +378,13 @@ section Cubic
 
 variable [FiniteDimensional ℝ E] {f : ℝ → E → ℝ}
 
-/-- **For almost every polynomial perturbation of degree at most three, the family is transverse
-at all of its critical points.** Let `f t` be a family of functions on a finite-dimensional real
-normed space `E`, jointly `C³` at every point of a set `W ⊆ ℝ × E`. For a Haar measure `ν` on the
-coefficients and `ν`-almost every `p`, at every `(t, x) ∈ W` at which `x` is a critical point of
-`f t - cubicPerturbation p`, the derivative of the parametrized differential
-`(t, x) ↦ d(f t - cubicPerturbation p)_x` is onto. -/
+/-- *For almost every polynomial perturbation of degree at most three, the family is transverse at
+all of its critical points.* Let $`f(t)` be a family of functions on a finite-dimensional real
+normed space {lean}`E`, jointly $`C^3` at every point of a set $`W \subseteq \mathbb{R} \times E`.
+For a Haar measure {lean}`ν` on the coefficients and {lean}`ν`-almost every $`p`, at every
+$`(t, x) \in W` at which $`x` is a critical point of $`f(t) - \operatorname{cubicPerturbation}(p)`,
+the derivative of the parametrized differential
+$`(t, x) \mapsto d(f(t) - \operatorname{cubicPerturbation}(p))_x` is onto. -/
 theorem ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation
     [MeasurableSpace (CubicCoefficients E)] [BorelSpace (CubicCoefficients E)]
     (ν : Measure (CubicCoefficients E)) [ν.IsAddHaarMeasure] {W : Set (ℝ × E)}
@@ -381,12 +395,14 @@ theorem ae_forall_surjective_fderiv_fderiv_sub_cubicPerturbation
   ae_forall_surjective_fderiv_fderiv_sub_of_forall_exists_fderiv_eq ν hf
     contDiff_cubicPerturbation fun z _ ↦ exists_fderiv_cubicPerturbation_eq z.2
 
-/-- **For almost every polynomial perturbation of degree at most three, the third derivative does
-not vanish on the kernel of a degenerate Hessian.** Let `f t` be a family of functions on a
-finite-dimensional real normed space `E`, jointly `C⁴` at every point of a set `W ⊆ ℝ × E`. For a
-Haar measure `ν` on the coefficients and `ν`-almost every `p`, at every critical point
-`(t, x) ∈ W` of `f t - cubicPerturbation p` and for every nonzero `v` in the kernel of its Hessian
-there, the third derivative `D³ (f t - cubicPerturbation p)_x (v, v, v)` is nonzero. -/
+/-- *For almost every polynomial perturbation of degree at most three, the third derivative does not
+vanish on the kernel of a degenerate Hessian.* Let $`f(t)` be a family of functions on a
+finite-dimensional real normed space {lean}`E`, jointly $`C^4` at every point of a set
+$`W \subseteq \mathbb{R} \times E`. For a Haar measure {lean}`ν` on the coefficients and
+{lean}`ν`-almost every $`p`, at every critical point $`(t, x) \in W` of
+$`f(t) - \operatorname{cubicPerturbation}(p)` and for every nonzero $`v` in the kernel of its
+Hessian there, the third derivative $`D^3(f(t) - \operatorname{cubicPerturbation}(p))_x(v, v, v)` is
+nonzero. -/
 theorem ae_forall_fderiv_fderiv_fderiv_sub_cubicPerturbation_apply_ne_zero
     [MeasurableSpace (CubicCoefficients E)] [BorelSpace (CubicCoefficients E)]
     (ν : Measure (CubicCoefficients E)) [ν.IsAddHaarMeasure] {W : Set (ℝ × E)}

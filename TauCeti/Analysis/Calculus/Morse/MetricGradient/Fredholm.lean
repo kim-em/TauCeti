@@ -14,61 +14,73 @@ import TauCeti.Analysis.Fredholm.LevelSet.Smooth
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Energy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along a trajectory of the gradient of a variable metric
 
-On a finite-dimensional real inner product space `E`, a field `G : E → (E →L[ℝ] E)` of invertible
-operators defines the metrics `g_y(u, v) = ⟪G y u, v⟫` and the metric gradient
-`V = TauCeti.metricGradient G f = G⁻¹ ∇f` of a function `f`, the chart expression of the
-Riemannian gradient `g⁻¹ df`. Let `γ` be a trajectory of `-V`, running from a nondegenerate
-critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. This file carries the
-Fredholm theory of Schwarz's construction of Morse homology to a metric that varies from point to
-point; `G y` need not even be symmetric. The Euclidean results of
-`TauCeti.Analysis.Calculus.Morse.Fredholm` are the case `G = id`.
+On a finite-dimensional real inner product space $`E`, a field
+$`G \colon E \to (E \to_{L[\mathbb{R}]} E)` of invertible operators defines the metrics
+$`g_y(u, v) = \langle G(y)(u), v \rangle` and the metric gradient
+$`V = \operatorname{metricGradient}(G, f) = G^{-1} \nabla f` of a function $`f`, the chart
+expression of the Riemannian gradient $`g^{-1} df`. Let $`\gamma` be a trajectory of $`-V`, running
+from a nondegenerate critical point $`p` at $`-\infty` to a nondegenerate critical point $`q` at
+$`+\infty`. This file carries the Fredholm theory of Schwarz's construction of Morse homology to a
+metric that varies from point to point; $`G(y)` need not even be symmetric. The Euclidean results of
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Fredholm` are the case $`G = \operatorname{id}`.
 
-* **The section.** The trajectory section `ξ ↦ ξ' + V(γ + ξ) - V(γ)` of `-V` around `γ`
-  (`TauCeti.WeakDerivStep.boundedTrajectorySection`), from `W^{1,r}(ℝ, E)` to `Lʳ(ℝ, E)`, is
-  `C^k` when `f` is `C^(k+1)` and `G` is `C^k`, `k ≥ 1`
-  (`ContDiff.contDiff_boundedTrajectorySection_neg_metricGradient`), and its derivative at `ξ₀` is
-  the trajectory operator `ξ ↦ ξ' + DV(γ + ξ₀) ξ`
-  (`ContDiff.hasStrictFDerivAt_boundedTrajectorySection_neg_metricGradient`). Since inversion of
-  operators is smooth, `V` is `C^k` (`ContDiff.metricGradient`); no Christoffel symbols or
-  exponential charts of the metric enter.
-* **Fredholm property and index.** At a critical point `x` the derivative of `V` is
-  `(G x)⁻¹ ∘ Hess f(x)` (`TauCeti.hasFDerivAt_metricGradient_of_fderiv_eq_zero`). When `G p` and
-  `G q` are coercive, `c ‖v‖² ≤ ⟪G x v, v⟫`, the Hessian is a Lyapunov form of this operator, which
-  is therefore hyperbolic with stable dimension the Morse index of `f` at `x`. So the linearized
-  operator `D_γ ξ = ξ' + DV(γ) ξ : W^{1,2}(ℝ, E) → L²(ℝ, E)` is Fredholm
-  (`IsIntegralCurve.isFredholm_trajectoryOperator_fderiv_metricGradient`) of index
-  `ind(p) - ind(q)` (`IsIntegralCurve.index_trajectoryOperator_fderiv_metricGradient`), by the
-  index theorem for coefficients with hyperbolic limits,
-  `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank`. The
-  coefficient `DV(γ)` need not be symmetric, and the index does not depend on the metric.
-* **The velocity.** Differentiating `γ' = -V(γ)` shows that `s ↦ V(γ s)` solves the linearized
-  equation. It is square integrable when the metric is coercive along `γ` with a uniform constant:
-  the energy `∫ g(γ', γ') = f(p) - f(q)` is finite
-  (`TauCeti.IsMIntegralCurve.integrable_mvfderiv_apply_of_tendsto`). So the velocity lies in the
-  kernel of `D_γ` (`IsIntegralCurve.exists_trajectoryOperator_fderiv_metricGradient_eq_zero`),
-  which is nonzero when `p ≠ q`. A trajectory along which `D_γ` is onto therefore lowers the Morse
-  index (`morseIndex_lt_morseIndex_of_surjective_trajectoryOperator_fderiv_metricGradient` in the
-  namespace `IsIntegralCurve`).
-* **Transverse trajectories.** If `D_γ` is onto, the implicit function theorem for the section
-  parametrizes the trajectories of `-V` near `γ` by an open subset of `ℝ^(ind p - ind q)`
-  (`IsIntegralCurve.exists_openPartialHomeomorph_setOf_isIntegralCurve_neg_metricGradient`). For
-  `f` of class `C^(n+2)` and `G` of class `C^(n+1)` the parametrization is `C^(n+1)` into
-  `W^{1,2}(ℝ, E)`, with derivative at `γ` an isomorphism onto the kernel of `D_γ`.
+* *The section.* The trajectory section $`\xi \mapsto \xi' + V(\gamma + \xi) - V(\gamma)` of $`-V`
+  around $`\gamma` ({name}`TauCeti.WeakDerivStep.boundedTrajectorySection`), from
+  $`W^{1,r}(\mathbb{R}, E)` to $`L^r(\mathbb{R}, E)`, is $`C^k` when $`f` is $`C^{k+1}` and $`G` is
+  $`C^k`, $`k \ge 1` ({forward}`ContDiff.contDiff_boundedTrajectorySection_neg_metricGradient`), and
+  its derivative at $`\xi_0` is the trajectory operator
+  $`\xi \mapsto \xi' + DV(\gamma + \xi_0)(\xi)`
+  ({forward}`ContDiff.hasStrictFDerivAt_boundedTrajectorySection_neg_metricGradient`). Since
+  inversion of operators is smooth, $`V` is $`C^k` ({name}`ContDiff.metricGradient`); no Christoffel
+  symbols or exponential charts of the metric enter.
+* *Fredholm property and index.* At a critical point $`x` the derivative of $`V` is
+  $`G(x)^{-1} \circ \operatorname{Hess} f(x)`
+  ({name}`TauCeti.hasFDerivAt_metricGradient_of_fderiv_eq_zero`). When $`G(p)` and $`G(q)` are
+  coercive, $`c \|v\|^2 \le \langle G(x)(v), v \rangle`, the Hessian is a Lyapunov form of this
+  operator, which is therefore hyperbolic with stable dimension the Morse index of $`f` at $`x`. So
+  the linearized operator
+  $`D_{\gamma} \xi = \xi' + DV(\gamma)(\xi) : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)` is
+  Fredholm ({forward}`IsIntegralCurve.isFredholm_trajectoryOperator_fderiv_metricGradient`) of index
+  $`\operatorname{ind}(p) - \operatorname{ind}(q)`
+  ({forward}`IsIntegralCurve.index_trajectoryOperator_fderiv_metricGradient`), by the index theorem
+  for coefficients with hyperbolic limits,
+  {name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank`. The
+  coefficient $`DV(\gamma)` need not be symmetric, and the index does not depend on the metric.
+* *The velocity.* Differentiating $`\gamma' = -V(\gamma)` shows that $`s \mapsto V(\gamma s)` solves
+  the linearized equation. It is square integrable when the metric is coercive along $`\gamma` with
+  a uniform constant: the energy $`\int g(\gamma', \gamma') = f(p) - f(q)` is finite
+  ({name}`TauCeti.IsMIntegralCurve.integrable_mvfderiv_apply_of_tendsto`). So the velocity lies in
+  the kernel of $`D_{\gamma}`
+  ({forward}`IsIntegralCurve.exists_trajectoryOperator_fderiv_metricGradient_eq_zero`), which is
+  nonzero when $`p \ne q`. A trajectory along which $`D_{\gamma}` is onto therefore lowers the Morse
+  index
+  ({forward (full := IsIntegralCurve.morseIndex_lt_morseIndex_of_surjective_trajectoryOperator_fderiv_metricGradient)}`morseIndex_lt_morseIndex_of_surjective_trajectoryOperator_fderiv_metricGradient`
+  in the namespace {name}`IsIntegralCurve`).
+* *Transverse trajectories.* If $`D_{\gamma}` is onto, the implicit function theorem for the section
+  parametrizes the trajectories of $`-V` near $`\gamma` by an open subset of
+  $`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`
+  ({forward}`IsIntegralCurve.exists_openPartialHomeomorph_setOf_isIntegralCurve_neg_metricGradient`).
+  For $`f` of class $`C^{n+2}` and $`G` of class $`C^{n+1}` the parametrization is $`C^{n+1}` into
+  $`W^{1,2}(\mathbb{R}, E)`, with derivative at $`\gamma` an isomorphism onto the kernel of
+  $`D_{\gamma}`.
 
 In a chart of a Riemannian manifold the metric is positive definite at every point, so it is
-coercive on every compact set, in particular on the closure of the range of `γ`. The chart
+coercive on every compact set, in particular on the closure of the range of $`\gamma`. The chart
 neighbourhoods of a trajectory on a manifold, with their auxiliary metric and connection, are not
 treated here.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the trajectory section, its linearization and its Fredholm index).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 10 (the linearized operator along a trajectory of a pseudo-gradient field).
 -/
 
@@ -84,12 +96,14 @@ section TrajectorySection
 
 open TauCeti TauCeti.WeakDerivStep
 
-/-- **The derivative of the trajectory section of the negative metric gradient.** Let `f` be a
-`C²` function and `G` a `C¹` field of invertible operators on a finite-dimensional real inner
-product space, and let `γ` be a path with bounded range. Then at every `ξ₀` the trajectory section
-`ξ ↦ ξ' + V(γ + ξ) - V(γ)` of `-V`, `V = metricGradient G f`, from `W^{1,r}(ℝ, E)` to
-`Lʳ(ℝ, E)`, is strictly differentiable, with derivative the trajectory operator
-`ξ ↦ ξ' + DV(γ + ξ₀) ξ`. The metric gradient need not be globally Lipschitz. -/
+/-- *The derivative of the trajectory section of the negative metric gradient.* Let {lean}`f` be a
+$`C^2` function and {lean}`G` a $`C^1` field of invertible operators on a finite-dimensional real
+inner product space, and let {lean}`γ` be a path with bounded range. Then at every {lean}`ξ₀` the
+trajectory section $`\xi \mapsto \xi' + V(\gamma + \xi) - V(\gamma)` of $`-V`,
+$`V = \operatorname{metricGradient}(G, f)`, from $`W^{1,r}(\mathbb{R}, E)` to $`L^r(\mathbb{R}, E)`,
+is strictly differentiable, with derivative the trajectory operator
+$`\xi \mapsto \xi' + DV(\gamma + \xi_0)(\xi)`. The metric gradient need not be globally Lipschitz.
+-/
 theorem ContDiff.hasStrictFDerivAt_boundedTrajectorySection_neg_metricGradient
     (hf : ContDiff ℝ 2 f) (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible)
     (hγ : AEStronglyMeasurable γ volume) (hb : Bornology.IsBounded (range γ)) {r : ℝ≥0∞}
@@ -110,12 +124,12 @@ theorem ContDiff.hasStrictFDerivAt_boundedTrajectorySection_neg_metricGradient
   filter_upwards [hAL] with s hs
   rw [hs, neg_neg]
 
-/-- **The trajectory section of the negative metric gradient is `C^(n+1)`.** Let `f` be a
-`C^(n+2)` function and `G` a `C^(n+1)` field of invertible operators, `n ≤ ∞`, on a
-finite-dimensional real inner product space, and let `γ` be a continuous path with bounded range.
-Then the trajectory section `ξ ↦ ξ' + V(γ + ξ) - V(γ)` of `-V`, `V = metricGradient G f`, from
-`W^{1,r}(ℝ, E)` to `Lʳ(ℝ, E)`, is `C^(n+1)`: a `C^(k+1)` function and a `C^k` metric, `k ≥ 1`,
-give a `C^k` section. -/
+/-- *The trajectory section of the negative metric gradient is $`C^{n+1}`.* Let {lean}`f` be a
+$`C^{n+2}` function and {lean}`G` a $`C^{n+1}` field of invertible operators, $`n \le \infty`, on a
+finite-dimensional real inner product space, and let {lean}`γ` be a continuous path with bounded
+range. Then the trajectory section $`\xi \mapsto \xi' + V(\gamma + \xi) - V(\gamma)` of $`-V`,
+$`V = \operatorname{metricGradient}(G, f)`, from $`W^{1,r}(\mathbb{R}, E)` to $`L^r(\mathbb{R}, E)`,
+is $`C^{n+1}`: a $`C^{k+1}` function and a $`C^k` metric, $`k \ge 1`, give a $`C^k` section. -/
 theorem ContDiff.contDiff_boundedTrajectorySection_neg_metricGradient {n : ℕ∞}
     (hf : ContDiff ℝ (n + 2) f) (hG : ContDiff ℝ (n + 1) G) (hGinv : ∀ y, (G y).IsInvertible)
     (hγ : Continuous γ) (hb : Bornology.IsBounded (range γ)) {r : ℝ≥0∞} [Fact (1 ≤ r)]
@@ -136,8 +150,10 @@ namespace IsIntegralCurve
 
 open TauCeti TauCeti.WeakDerivStep
 
-/-- The coefficient family `s ↦ DV(γ s)` of the linearized operator, `V = metricGradient G f`, is
-continuous, with limits `(G p)⁻¹ ∘ Hess f(p)` and `(G q)⁻¹ ∘ Hess f(q)`, which are hyperbolic. -/
+/-- The coefficient family $`s \mapsto DV(\gamma(s))` of the linearized operator,
+$`V = \operatorname{metricGradient}(G, f)`, is continuous, with limits
+$`G(p)^{-1} \circ \operatorname{Hess} f(p)` and $`G(q)^{-1} \circ \operatorname{Hess} f(q)`, which
+are hyperbolic. -/
 private theorem trajectory_hypotheses_metricGradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible)
@@ -165,12 +181,13 @@ private theorem trajectory_hypotheses_metricGradient
   · exact hlim hp ▸ (hD.tendsto p).comp hbot
   · exact hlim hq ▸ (hD.tendsto q).comp htop
 
-/-- **The linearized operator along a metric gradient trajectory is Fredholm.** Let `f` be a `C²`
-function and `G` a `C¹` field of invertible operators on a finite-dimensional real inner product
-space, and let `γ` be a trajectory of `-V`, `V = metricGradient G f`, from a nondegenerate
-critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`, at which `G` is
-coercive. Then the linearized operator `ξ ↦ ξ' + DV(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is
-Fredholm. -/
+/-- *The linearized operator along a metric gradient trajectory is Fredholm.* Let {lean}`f` be a
+$`C^2` function and {lean}`G` a $`C^1` field of invertible operators on a finite-dimensional real
+inner product space, and let {lean}`γ` be a trajectory of $`-V`,
+$`V = \operatorname{metricGradient}(G, f)`, from a nondegenerate critical point {lean}`p` at
+$`-\infty` to a nondegenerate critical point {lean}`q` at $`+\infty`, at which {lean}`G` is
+coercive. Then the linearized operator $`\xi \mapsto \xi' + DV(\gamma)(\xi)` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is Fredholm. -/
 theorem isFredholm_trajectoryOperator_fderiv_metricGradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible)
@@ -186,11 +203,12 @@ theorem isFredholm_trajectoryOperator_fderiv_metricGradient
     trajectory_hypotheses_metricGradient hγ hf hG hGinv hp hq hc hGp hGq hbot htop
   exact isFredholm_trajectoryOperator_of_hasLyapunovForm hA hminus hplus hAbot hAtop AL hAL
 
-/-- **The index of the linearized operator along a metric gradient trajectory is the difference
-of the Morse indices.** Under the hypotheses of
-`IsIntegralCurve.isFredholm_trajectoryOperator_fderiv_metricGradient`, the Fredholm index of the
-linearized operator `ξ ↦ ξ' + DV(γ) ξ`, `V = metricGradient G f`, from `W^{1,2}(ℝ, E)` to
-`L²(ℝ, E)` is `morseIndex f p - morseIndex f q`, whatever the metric. -/
+/-- *The index of the linearized operator along a metric gradient trajectory is the difference of
+the Morse indices.* Under the hypotheses of
+{name}`IsIntegralCurve.isFredholm_trajectoryOperator_fderiv_metricGradient`, the Fredholm index of
+the linearized operator $`\xi \mapsto \xi' + DV(\gamma)(\xi)`,
+$`V = \operatorname{metricGradient}(G, f)`, from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`
+is {lean}`morseIndex f p - morseIndex f q`, whatever the metric. -/
 theorem index_trajectoryOperator_fderiv_metricGradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible)
@@ -208,12 +226,13 @@ theorem index_trajectoryOperator_fderiv_metricGradient
       hAL, hp.finrank_stableSubspace_inverse_comp_hessianOperator hc hGp,
     hq.finrank_stableSubspace_inverse_comp_hessianOperator hc hGq]
 
-/-- **The metric gradient along a trajectory lies in the kernel of the linearized operator.** Let
-`f` be a `C²` function and `G` a `C¹` field of invertible operators, coercive along `γ` with a
-uniform constant, and let `γ` be a trajectory of `-V`, `V = metricGradient G f`, with limits at
-both ends. Then `s ↦ V(γ s)`, which is minus the velocity of `γ`, is the value of an element of
-the kernel of `ξ ↦ ξ' + DV(γ) ξ` on `W^{1,2}(ℝ, E)`. It is square integrable because the energy
-`∫ g(γ', γ')` of `γ` is finite. -/
+/-- *The metric gradient along a trajectory lies in the kernel of the linearized operator.* Let
+{lean}`f` be a $`C^2` function and {lean}`G` a $`C^1` field of invertible operators, coercive along
+{lean}`γ` with a uniform constant, and let {lean}`γ` be a trajectory of $`-V`,
+$`V = \operatorname{metricGradient}(G, f)`, with limits at both ends. Then $`s \mapsto V(\gamma s)`,
+which is minus the velocity of {lean}`γ`, is the value of an element of the kernel of
+$`\xi \mapsto \xi' + DV(\gamma)(\xi)` on $`W^{1,2}(\mathbb{R}, E)`. It is square integrable because
+the energy $`\int g(\gamma', \gamma')` of {lean}`γ` is finite. -/
 theorem exists_trajectoryOperator_fderiv_metricGradient_eq_zero
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible) {c : ℝ} (hc : 0 < c)
@@ -260,11 +279,12 @@ theorem exists_trajectoryOperator_fderiv_metricGradient_eq_zero
         ((hV.differentiable one_ne_zero) (γ s)).hasFDerivAt.comp_hasDerivAt s (hγ s))
     hmem
 
-/-- **Along a nonconstant metric gradient trajectory the metric gradient is a nonzero kernel
-element.** Under the hypotheses of
-`IsIntegralCurve.exists_trajectoryOperator_fderiv_metricGradient_eq_zero`, if `p ≠ q`, the kernel
-element of `ξ ↦ ξ' + DV(γ) ξ` with value `s ↦ V(γ s)`, `V = metricGradient G f`, is nonzero,
-because the velocity of `γ` is not identically zero. -/
+/-- *Along a nonconstant metric gradient trajectory the metric gradient is a nonzero kernel
+element.* Under the hypotheses of
+{name}`IsIntegralCurve.exists_trajectoryOperator_fderiv_metricGradient_eq_zero`, if $`p \ne q`, the
+kernel element of $`\xi \mapsto \xi' + DV(\gamma)(\xi)` with value $`s \mapsto V(\gamma s)`,
+$`V = \operatorname{metricGradient}(G, f)`, is nonzero, because the velocity of {lean}`γ` is not
+identically zero. -/
 theorem exists_ne_zero_trajectoryOperator_fderiv_metricGradient_eq_zero
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible) {c : ℝ} (hc : 0 < c)
@@ -292,11 +312,12 @@ theorem exists_ne_zero_trajectoryOperator_fderiv_metricGradient_eq_zero
       hux.symm.trans (Lp.coeFn_zero _ _ _)
   exact congrFun ((Continuous.ae_eq_iff_eq volume hcont continuous_const).1 hae) t
 
-/-- **The linearized operator along a nonconstant metric gradient trajectory has a nonzero
-kernel.** Under the hypotheses of
-`IsIntegralCurve.exists_ne_zero_trajectoryOperator_fderiv_metricGradient_eq_zero`, the kernel of
-`ξ ↦ ξ' + DV(γ) ξ` on `W^{1,2}(ℝ, E)`, `V = metricGradient G f`, has positive dimension: it
-contains the velocity of `γ`, which is not identically zero. -/
+/-- *The linearized operator along a nonconstant metric gradient trajectory has a nonzero kernel.*
+Under the hypotheses of
+{name}`IsIntegralCurve.exists_ne_zero_trajectoryOperator_fderiv_metricGradient_eq_zero`, the kernel
+of $`\xi \mapsto \xi' + DV(\gamma)(\xi)` on $`W^{1,2}(\mathbb{R}, E)`,
+$`V = \operatorname{metricGradient}(G, f)`, has positive dimension: it contains the velocity of
+{lean}`γ`, which is not identically zero. -/
 theorem finrank_ker_trajectoryOperator_fderiv_metricGradient_pos
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible) {c : ℝ} (hc : 0 < c)
@@ -313,13 +334,15 @@ theorem finrank_ker_trajectoryOperator_fderiv_metricGradient_pos
     hG hGinv hc hGγ hbot htop hpq hAL
   exact Module.finrank_pos_iff_exists_ne_zero.2 ⟨⟨u, hu⟩, fun h0 ↦ hu0 (congrArg Subtype.val h0)⟩
 
-/-- **A surjective linearized operator along a metric gradient trajectory lowers the Morse
-index.** Let `f` be a `C²` function and `G` a `C¹` field of invertible operators, coercive along
-`γ` with a uniform constant, and let `γ` be a trajectory of `-metricGradient G f` from a
-nondegenerate critical point `p` at `-∞` to a different nondegenerate critical point `q` at `+∞`.
-If the linearized operator `ξ ↦ ξ' + DV(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is surjective,
-then `morseIndex f q < morseIndex f p`: its index `morseIndex f p - morseIndex f q` is then the
-dimension of its kernel, which contains the nonzero velocity of `γ`. -/
+/-- *A surjective linearized operator along a metric gradient trajectory lowers the Morse index.*
+Let {lean}`f` be a $`C^2` function and {lean}`G` a $`C^1` field of invertible operators, coercive
+along {lean}`γ` with a uniform constant, and let {lean}`γ` be a trajectory of
+{lean}`-metricGradient G f` from a nondegenerate critical point {lean}`p` at $`-\infty` to a
+different nondegenerate critical point {lean}`q` at $`+\infty`. If the linearized operator
+$`\xi \mapsto \xi' + DV(\gamma)(\xi)` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is
+surjective, then {lean}`morseIndex f q < morseIndex f p`: its index
+{lean}`morseIndex f p - morseIndex f q` is then the dimension of its kernel, which contains the
+nonzero velocity of {lean}`γ`. -/
 theorem morseIndex_lt_morseIndex_of_surjective_trajectoryOperator_fderiv_metricGradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ 2 f)
     (hG : ContDiff ℝ 1 G) (hGinv : ∀ y, (G y).IsInvertible)
@@ -344,18 +367,22 @@ theorem morseIndex_lt_morseIndex_of_surjective_trajectoryOperator_fderiv_metricG
     htop hpq hAL
   omega
 
-/-- **Near a transverse metric gradient trajectory, the trajectories are parametrized by
-`ℝ^(ind p - ind q)`.** Let `f` be a `C^(n+2)` function and `G` a `C^(n+1)` field of invertible
-operators, `n ≤ ∞`, on a finite-dimensional real inner product space, and let `γ` be a trajectory
-of `-V`, `V = metricGradient G f`, from a nondegenerate critical point `p` at `-∞` to a
-nondegenerate critical point `q` at `+∞`, at which `G` is coercive, along which the linearized
-operator `D_γ ξ = ξ' + DV(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is surjective. Then a
-neighbourhood of `0` in the set of paths `ξ ∈ W^{1,2}(ℝ, E)` for which `γ + ξ` is again a
-trajectory of `-V` is homeomorphic to an open subset of `ℝ^(ind p - ind q)`, by a chart sending `0`
-to `0`. Its inverse, followed by the inclusion into `W^{1,2}(ℝ, E)`, is `C^(n+1)` at `0`, with
-derivative there an isomorphism of `ℝ^(ind p - ind q)` onto the kernel of `D_γ`. These paths are
-the zeros of the trajectory section `TauCeti.WeakDerivStep.boundedTrajectorySection` of `-V` around
-`γ` (`TauCeti.WeakDerivStep.boundedTrajectorySection_eq_zero_iff`), to which the implicit function
+/-- *Near a transverse metric gradient trajectory, the trajectories are parametrized by
+$`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`.* Let {lean}`f` be a $`C^{n+2}`
+function and {lean}`G` a $`C^{n+1}` field of invertible operators, $`n \le \infty`, on a
+finite-dimensional real inner product space, and let {lean}`γ` be a trajectory of $`-V`,
+$`V = \operatorname{metricGradient}(G, f)`, from a nondegenerate critical point {lean}`p` at
+$`-\infty` to a nondegenerate critical point {lean}`q` at $`+\infty`, at which {lean}`G` is
+coercive, along which the linearized operator $`D_{\gamma} \xi = \xi' + DV(\gamma)(\xi)` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is surjective. Then a neighbourhood of $`0` in
+the set of paths $`\xi \in W^{1,2}(\mathbb{R}, E)` for which $`\gamma + \xi` is again a trajectory
+of $`-V` is homeomorphic to an open subset of
+$`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`, by a chart sending $`0` to $`0`. Its
+inverse, followed by the inclusion into $`W^{1,2}(\mathbb{R}, E)`, is $`C^{n+1}` at $`0`, with
+derivative there an isomorphism of $`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`
+onto the kernel of $`D_{\gamma}`. These paths are the zeros of the trajectory section
+{name}`TauCeti.WeakDerivStep.boundedTrajectorySection` of $`-V` around {lean}`γ`
+({name}`TauCeti.WeakDerivStep.boundedTrajectorySection_eq_zero_iff`), to which the implicit function
 theorem applies. -/
 theorem exists_openPartialHomeomorph_setOf_isIntegralCurve_neg_metricGradient {n : ℕ∞}
     (hγ : IsIntegralCurve γ (fun _ x ↦ -metricGradient G f x)) (hf : ContDiff ℝ (n + 2) f)

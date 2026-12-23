@@ -19,19 +19,22 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.InnerProduct
 
+set_option doc.verso true
+
 /-!
 # Smoothness of weak minimizers of quadratic actions
 
-A weak quadratic-action minimizer is stationary under `C¹` variations vanishing at the
-endpoints when its coefficients are `C¹` and the kinetic form is symmetric. If the kinetic
+A weak quadratic-action minimizer is stationary under $`C^1` variations vanishing at the
+endpoints when its coefficients are $`C^1` and the kinetic form is symmetric. If the kinetic
 operator is pointwise invertible, the velocity has a continuous representative. With
-`C^(n+1)` coefficients, the minimizing position is `C^n` on the closed time interval.
+$`C^{n+1}` coefficients, the minimizing position is $`C^n` on the closed time interval.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.2.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.2.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -71,9 +74,9 @@ local instance quadraticMinimizerTrilinearNormedSpace : NormedSpace ℝ (E →L[
 variable {G : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ℝ × E → ℝ}
   {U : Set E} {u w : ℝ → E} {a b : ℝ}
 
-/-- The fixed-time slice derivatives of the kinetic and potential coefficients are `C^m`
-up to the endpoints of a nontrivial time interval when the coefficients are `C^n` and
-`m + 1 ≤ n`. -/
+/-- The fixed-time slice derivatives of the kinetic and potential coefficients are $`C^m`
+up to the endpoints of a nontrivial time interval when the coefficients are $`C^n` and
+$`m + 1 \le n`. -/
 private theorem contDiffOn_quadraticSpatialDerivatives {m n : ℕ∞ω}
     (hab : a < b) (hU : IsOpen U) (hmn : m + 1 ≤ n)
     (hG : ContDiffOn ℝ n G (Icc a b ×ˢ U)) (hV : ContDiffOn ℝ n V (Icc a b ×ˢ U)) :
@@ -141,8 +144,8 @@ private theorem IsQuadraticActionMinimizerOn.isLocalMin_affine
 
 variable [CompleteSpace E]
 
-/-- A weak quadratic minimizer with `C¹` coefficients and symmetric kinetic form has zero affine
-first variation against every `C¹` variation field vanishing at the endpoints. -/
+/-- A weak quadratic minimizer with $`C^1` coefficients and symmetric kinetic form has zero affine
+first variation against every $`C^1` variation field vanishing at the endpoints. -/
 theorem IsQuadraticActionMinimizerOn.integral_firstVariation_eq_zero
     (hmin : IsQuadraticActionMinimizerOn G V U u w a b)
     (hU : IsOpen U)
@@ -215,8 +218,8 @@ local instance quadraticMomentumTrilinearNormedSpace : NormedSpace ℝ (E →L[�
   ContinuousLinearMap.toNormedSpace
 
 
-/-- A continuous velocity and its momentum primitive give `C^n` regularity of the position
-for `C^(n+1)` quadratic coefficients and a `C^n` inverse kinetic operator. -/
+/-- A continuous velocity and its momentum primitive give $`C^n` regularity of the position
+for $`C^{n+1}` quadratic coefficients and a $`C^n` inverse kinetic operator. -/
 private theorem contDiffOn_of_quadraticMomentum_primitive {n : ℕ∞} (hab : a < b)
     (hU : IsOpen U)
     (hG : ContDiffOn ℝ ((n : ℕ∞ω) + 1) G (Icc a b ×ˢ U))
@@ -416,8 +419,8 @@ theorem IsQuadraticActionMinimizerOn.exists_continuous_velocity
       filter_upwards [hwq] with r hr
       simp only [Q, Qq, hr]
 
-/-- A weak minimizer of a quadratic action with `C^(n+1)` coefficients and a pointwise
-invertible symmetric kinetic operator is `C^n` on its closed parameter interval. -/
+/-- A weak minimizer of a quadratic action with $`C^{n+1}` coefficients and a pointwise
+invertible symmetric kinetic operator is $`C^n` on its closed parameter interval. -/
 theorem IsQuadraticActionMinimizerOn.contDiffOn {n : ℕ∞}
     (hmin : IsQuadraticActionMinimizerOn G V U u w a b)
     (hU : IsOpen U)

@@ -12,80 +12,86 @@ import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.ODE.Gronwall
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform rate of exponential convergence near a compact critical set
 
-Let `f` be a function on a real Hilbert space and `K` a compact set of critical points of `f` at
-a common level `b`, for instance a compact piece of a Morse–Bott critical manifold. Suppose that
-near each point `p` of `K` Łojasiewicz's gradient inequality holds with exponent `1 / 2`,
+Let $`f` be a function on a real Hilbert space and $`K` a compact set of critical points of $`f` at
+a common level $`b`, for instance a compact piece of a Morse–Bott critical manifold. Suppose that
+near each point $`p` of $`K` Łojasiewicz's gradient inequality holds with exponent $`1 / 2`,
 
-`lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2`,
+$`\lambda |f(x) - f(p)| \le \|\nabla f(x)\|^2`,
 
-with a constant `lam > 0` which may depend on `p`. This holds at a nondegenerate critical point
-(`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`) and, in product
-coordinates, at a point of a Morse–Bott critical manifold
-(`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`). By compactness one constant `lam`
-then works on a whole neighbourhood of `K`, and this file shows that every negative gradient
-trajectory which ends on `K` converges to its limit at the same exponential rate `κ = lam / 2`.
-The rate does not depend on the trajectory: this is what allows exponential weights of one slope
-`δ < κ` for all the trajectories of a compact family ending on `K` at once.
+with a constant $`\lambda > 0` which may depend on $`p`. This holds at a nondegenerate critical
+point ({name}`TauCeti.IsNondegenerateCriticalPoint.exists_mul_abs_sub_le_norm_gradient_sq`) and, in
+product coordinates, at a point of a Morse–Bott critical manifold
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Bott")}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`).
+By compactness one constant $`\lambda` then works on a whole neighbourhood of $`K`, and this file
+shows that every negative gradient trajectory which ends on $`K` converges to its limit at the same
+exponential rate $`\kappa = \lambda / 2`. The rate does not depend on the trajectory: this is what
+allows exponential weights of one slope $`\delta < \kappa` for all the trajectories of a compact
+family ending on $`K` at once.
 
 ## The explicit estimate
 
-Along a negative gradient trajectory `γ` on `[T, ∞)` on which `f ≥ b` and
-`lam * (f - b) ≤ ‖∇ f‖ ^ 2`, the energy `e(t) = f (γ t) - b` satisfies `e' = -‖∇ f (γ t)‖ ^ 2 ≤
--lam * e`, so Grönwall's inequality gives `e(t) ≤ e(T) * exp (-(lam * (t - T)))`
-(`IsIntegralCurveOn.sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq`). The length of the trajectory
-after time `t` is at most `2 * √(e(t) / lam)`, by the Łojasiewicz length bound
-(`IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz` with exponent `1 / 2`), so the trajectory
-converges to a point `p`, and
+Along a negative gradient trajectory $`\gamma` on $`[T, \infty)` on which $`f \ge b` and
+$`\lambda (f - b) \le \|\nabla f\|^2`, the energy $`e(t) = f(\gamma(t)) - b` satisfies
+$`e' = -\|\nabla f(\gamma(t))\|^2 \le -\lambda e`, so Grönwall's inequality gives
+$`e(t) \le e(T) \exp(-(\lambda (t - T)))`
+({forward}`IsIntegralCurveOn.sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq`). The length of the
+trajectory after time $`t` is at most $`2 \sqrt{e(t) / \lambda}`, by the Łojasiewicz length bound
+({name}`IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz` with exponent $`1 / 2`), so the
+trajectory converges to a point $`p`, and
 
-`‖γ t - p‖ ≤ 2 * √(e(T) / lam) * exp (-(lam / 2 * (t - T)))`
+$`\|\gamma(t) - p\| \le 2 \sqrt{e(T) / \lambda} \exp(-(\lambda / 2 \cdot (t - T)))`
 
-(`IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`). The constants depend only on
-`lam` and the energy at time `T`.
+({forward}`IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`). The constants depend
+only on $`\lambda` and the energy at time $`T`.
 
 ## Trapping near a compact critical set
 
-The length bound also keeps trajectories near `K`. A trajectory starting close to `K`, with
-energy so small that its length is less than the distance to the boundary of the region where the
+The length bound also keeps trajectories near $`K`. A trajectory starting close to $`K`, with energy
+so small that its length is less than the distance to the boundary of the region where the
 inequality holds, never leaves that region
-(`IsIntegralCurveOn.mapsTo_thickening_of_mul_sub_le_norm_gradient_sq`), so the explicit estimate
-applies to it for all times. Hence
-(`IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`) there are `κ, C > 0` and a
-neighbourhood `W` of `K` such that every negative gradient trajectory on `[T, ∞)` with `γ T ∈ W`
-and `f ∘ γ ≥ b` stays in a prescribed neighbourhood of `K` and converges to a point `p` with
+({forward}`IsIntegralCurveOn.mapsTo_thickening_of_mul_sub_le_norm_gradient_sq`), so the explicit
+estimate applies to it for all times. Hence
+({forward}`IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`) there are $`\kappa, C > 0` and a
+neighbourhood $`W` of $`K` such that every negative gradient trajectory on $`[T, \infty)` with
+$`\gamma T \in W` and $`f \circ \gamma \ge b` stays in a prescribed neighbourhood of $`K` and
+converges to a point $`p` with
 
-`‖γ t - p‖ ≤ C * √(f (γ T) - b) * exp (-(κ * (t - T)))` for all `t ≥ T`.
+$`\|\gamma(t) - p\| \le C \sqrt{f(\gamma(T)) - b} \exp(-(\kappa (t - T)))` for all $`t \ge T`.
 
-Every trajectory converging to a point of `K` eventually enters `W`, so all of them converge at
-the rate `κ` (`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`), and by reversing time all
-trajectories emanating from `K` do as well
-(`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot`).
+Every trajectory converging to a point of $`K` eventually enters $`W`, so all of them converge at
+the rate $`\kappa` ({forward}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`), and by
+reversing time all trajectories emanating from $`K` do as well
+({forward}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot`).
 
 ## Main results
 
-* `IsIntegralCurveOn.sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq`: exponential decay of the
-  energy with an explicit constant.
-* `IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`: exponential convergence with
-  explicit constants depending only on the Łojasiewicz constant and the initial energy.
-* `IsIntegralCurveOn.mapsTo_thickening_of_mul_sub_le_norm_gradient_sq`: a trajectory whose
+* {forward}`IsIntegralCurveOn.sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq`: exponential decay of
+  the energy with an explicit constant.
+* {forward}`IsIntegralCurveOn.exists_tendsto_atTop_and_norm_sub_le_mul_exp`: exponential convergence
+  with explicit constants depending only on the Łojasiewicz constant and the initial energy.
+* {forward}`IsIntegralCurveOn.mapsTo_thickening_of_mul_sub_le_norm_gradient_sq`: a trajectory whose
   Łojasiewicz length bound is smaller than its distance to the boundary of a thickening stays in it.
-* `IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`: trajectories entering a neighbourhood
-  of a compact critical set stay near it and converge with uniform constants.
-* `IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`,
-  `IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot`: one rate `κ > 0` of exponential
-  convergence for all trajectories ending on, or emanating from, a compact critical set.
+* {forward}`IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`: trajectories entering a
+  neighbourhood of a compact critical set stay near it and converge with uniform constants.
+* {forward}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atTop`,
+  {forward}`IsCompact.exists_pos_forall_norm_sub_le_mul_exp_atBot`: one rate $`\kappa > 0` of
+  exponential convergence for all trajectories ending on, or emanating from, a compact critical set.
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
 * L. Simon, *Asymptotics for a class of non-linear evolution equations, with applications to
-  geometric problems*, Ann. of Math. **118** (1983), 525–571 (trapping by the Łojasiewicz length
-  bound, and the exponential rate for the exponent `1 / 2`).
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+  geometric problems*, Ann. of Math. *118* (1983), 525–571 (trapping by the Łojasiewicz length
+  bound, and the exponential rate for the exponent $`1 / 2`).
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (exponential convergence to Morse–Bott asymptotics).
 -/
 
@@ -106,9 +112,10 @@ variable (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici T))
   (hL : ∀ t ∈ Ici T, lam * (f (γ t) - b) ≤ ‖∇ f (γ t)‖ ^ 2)
 include hγ hf hL
 
-/-- **Exponential decay of the energy with an explicit constant.** Along a negative gradient
-trajectory on `[T, ∞)` on which `lam * (f - b) ≤ ‖∇ f‖ ^ 2`, the energy above the level `b`
-satisfies `f (γ t) - b ≤ (f (γ T) - b) * exp (-(lam * (t - T)))` for every `t ≥ T`. -/
+/-- *Exponential decay of the energy with an explicit constant.* Along a negative gradient
+trajectory on $`[T, \infty)` on which $`\lambda (f - b) \le \|\nabla f\|^2`, the energy above the
+level {lean}`b` satisfies {lean}`f (γ t) - b ≤ (f (γ T) - b) * Real.exp (-(lam * (t - T)))` for
+every $`t \ge T`. -/
 theorem sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq {t : ℝ} (ht : T ≤ t) :
     f (γ t) - b ≤ (f (γ T) - b) * Real.exp (-(lam * (t - T))) :=
   TauCeti.le_mul_exp_of_hasDerivWithinAt_le_neg_mul (g := fun s ↦ f (γ s) - b)
@@ -118,10 +125,12 @@ theorem sub_le_mul_exp_of_mul_sub_le_norm_gradient_sq {t : ℝ} (ht : T ≤ t) :
       (Ici_subset_Ici.2 hs))
     (fun s hs ↦ by linarith [hL s hs]) ht
 
-/-- **Exponential convergence with explicit constants.** A negative gradient trajectory on
-`[T, ∞)` along which `f ≥ b` and `lam * (f - b) ≤ ‖∇ f‖ ^ 2`, with `lam > 0`, converges to a point
-`p`, and `‖γ t - p‖ ≤ 2 * √((f (γ T) - b) / lam) * exp (-(lam / 2 * (t - T)))` for every
-`t ≥ T`. The rate `lam / 2` and the constant depend only on `lam` and the energy at time `T`. -/
+/-- *Exponential convergence with explicit constants.* A negative gradient trajectory on
+$`[T, \infty)` along which $`f \ge b` and $`\lambda (f - b) \le \|\nabla f\|^2`, with
+{lean}`lam > 0`, converges to a point $`p`, and
+$`\|\gamma(t) - p\| \le 2 \sqrt{(f(\gamma(T)) - b) / \lambda} \exp(-(\lambda / 2 \cdot (t - T)))`
+for every $`t \ge T`. The rate {lean}`lam / 2` and the constant depend only on {lean}`lam` and the
+energy at time {lean}`T`. -/
 theorem exists_tendsto_atTop_and_norm_sub_le_mul_exp (hlam : 0 < lam)
     (hb : ∀ t ∈ Ici T, b ≤ f (γ t)) :
     ∃ p, Tendsto γ atTop (𝓝 p) ∧ ∀ t ∈ Ici T,
@@ -150,12 +159,14 @@ theorem exists_tendsto_atTop_and_norm_sub_le_mul_exp (hlam : 0 < lam)
     _ = 2 * (√(f (γ T) - b) / √lam) * Real.exp (-(lam / 2 * (t - T))) := by ring
 
 omit hf hL in
-/-- **Trapping by the Łojasiewicz length bound.** Let `lam * (f - b) ≤ ‖∇ f‖ ^ 2` hold, and `f` be
-differentiable, on the `δ`-thickening of a set `K`. A negative gradient trajectory on `[T, ∞)`
-along which `f ≥ b`, starting in the `r`-thickening of `K` with
-`r + 2 * √((f (γ T) - b) / lam) ≤ δ`, never leaves the `δ`-thickening: as long as it stays
-there, its length is at most `2 * √((f (γ T) - b) / lam)`. This is the counterpart, for a single
-trajectory defined on a half-line, of `Flow.dist_apply_le_of_infDist_lt` for flows. -/
+/-- *Trapping by the Łojasiewicz length bound.* Let $`\lambda (f - b) \le \|\nabla f\|^2` hold, and
+{lean}`f` be differentiable, on the {lean}`δ`-thickening of a set {lean}`K`. A negative gradient
+trajectory on $`[T, \infty)` along which $`f \ge b`, starting in the {lean}`r`-thickening of
+{lean}`K` with {lean}`r + 2 * √((f (γ T) - b) / lam) ≤ δ`, never leaves the {lean}`δ`-thickening: as
+long as it stays there, its length is at most {lean}`2 * √((f (γ T) - b) / lam)`. This is the
+counterpart, for a single trajectory defined on a half-line, of
+{name (scope := "TauCeti.Dynamics.Flow.Stable.Retraction")}`TauCeti.Flow.dist_apply_le_of_infDist_lt`
+for flows. -/
 theorem mapsTo_thickening_of_mul_sub_le_norm_gradient_sq {K : Set E} {r δ : ℝ} (hlam : 0 < lam)
     (hK : ∀ x ∈ thickening δ K, lam * (f x - b) ≤ ‖∇ f x‖ ^ 2 ∧ DifferentiableAt ℝ f x)
     (hb : ∀ t ∈ Ici T, b ≤ f (γ t)) (hT : γ T ∈ thickening r K)
@@ -208,13 +219,14 @@ namespace IsCompact
 
 variable {K : Set E}
 
-/-- **Trapping and uniform exponential convergence near a compact critical set.** Let `K` be a
-compact set on which `f = b`, near which `f` is differentiable, and near each point `p` of which
-Łojasiewicz's inequality `lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2` holds for some `lam > 0`. For every
-neighbourhood `U` of `K` there are `κ, C > 0` and a neighbourhood `W` of `K` such that every
-negative gradient trajectory `γ` on `[T, ∞)` with `γ T ∈ W` and `f ∘ γ ≥ b` stays in `U` and
-converges to a point `p` with `‖γ t - p‖ ≤ C * √(f (γ T) - b) * exp (-(κ * (t - T)))` for every
-`t ≥ T`. -/
+/-- *Trapping and uniform exponential convergence near a compact critical set.* Let {lean}`K` be a
+compact set on which $`f = b`, near which {lean}`f` is differentiable, and near each point $`p` of
+which Łojasiewicz's inequality $`\lambda |f(x) - f(p)| \le \|\nabla f(x)\|^2` holds for some
+$`\lambda > 0`. For every neighbourhood {lean}`U` of {lean}`K` there are $`\kappa, C > 0` and a
+neighbourhood $`W` of {lean}`K` such that every negative gradient trajectory $`\gamma` on
+$`[T, \infty)` with $`\gamma T \in W` and $`f \circ \gamma \ge b` stays in {lean}`U` and converges
+to a point $`p` with $`\|\gamma(t) - p\| \le C \sqrt{f(\gamma(T)) - b} \exp(-(\kappa (t - T)))` for
+every $`t \ge T`. -/
 theorem exists_forall_mapsTo_and_norm_sub_le_mul_exp (hK : IsCompact K) {U : Set E}
     (hU : U ∈ 𝓝ˢ K) (hfK : ∀ p ∈ K, f p = b) (hdiff : ∀ᶠ x in 𝓝ˢ K, DifferentiableAt ℝ f x)
     (hloj : ∀ p ∈ K, ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2) :
@@ -258,10 +270,11 @@ theorem exists_forall_mapsTo_and_norm_sub_le_mul_exp (hK : IsCompact K) {U : Set
   rw [Real.sqrt_div' _ hlam.le]
   ring
 
-/-- **A uniform rate of convergence for the trajectories ending on a compact critical set.** Under
-the hypotheses of `IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`, there is one rate
-`κ > 0` such that every negative gradient trajectory converging to a point `p` of `K` satisfies
-`‖γ t - p‖ ≤ C * exp (-(κ * t))` for all large `t`, with a constant `C` depending on `γ`. -/
+/-- *A uniform rate of convergence for the trajectories ending on a compact critical set.* Under the
+hypotheses of {name}`IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`, there is one rate
+$`\kappa > 0` such that every negative gradient trajectory converging to a point $`p` of {lean}`K`
+satisfies $`\|\gamma(t) - p\| \le C \exp(-(\kappa t))` for all large $`t`, with a constant $`C`
+depending on $`\gamma`. -/
 theorem exists_pos_forall_norm_sub_le_mul_exp_atTop (hK : IsCompact K) (hfK : ∀ p ∈ K, f p = b)
     (hdiff : ∀ᶠ x in 𝓝ˢ K, DifferentiableAt ℝ f x)
     (hloj : ∀ p ∈ K, ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2) :
@@ -297,11 +310,12 @@ theorem exists_pos_forall_norm_sub_le_mul_exp_atTop (hK : IsCompact K) (hfK : �
         gcongr
         linarith
 
-/-- **A uniform rate of convergence for the trajectories emanating from a compact critical set.**
-Under the hypotheses of `IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`, there is one
-rate `κ > 0` such that every negative gradient trajectory converging as `t → -∞` to a point `p` of
-`K` satisfies `‖γ t - p‖ ≤ C * exp (κ * t)` for all `t` near `-∞`. Reversing time turns these
-trajectories into trajectories of `-f` ending on `K`. -/
+/-- *A uniform rate of convergence for the trajectories emanating from a compact critical set.*
+Under the hypotheses of {name}`IsCompact.exists_forall_mapsTo_and_norm_sub_le_mul_exp`, there is one
+rate $`\kappa > 0` such that every negative gradient trajectory converging as $`t \to -\infty` to a
+point $`p` of {lean}`K` satisfies $`\|\gamma(t) - p\| \le C \exp(\kappa t)` for all $`t` near
+$`-\infty`. Reversing time turns these trajectories into trajectories of $`-f` ending on {lean}`K`.
+-/
 theorem exists_pos_forall_norm_sub_le_mul_exp_atBot (hK : IsCompact K) (hfK : ∀ p ∈ K, f p = b)
     (hdiff : ∀ᶠ x in 𝓝ˢ K, DifferentiableAt ℝ f x)
     (hloj : ∀ p ∈ K, ∃ lam > 0, ∀ᶠ x in 𝓝 p, lam * |f x - f p| ≤ ‖∇ f x‖ ^ 2) :

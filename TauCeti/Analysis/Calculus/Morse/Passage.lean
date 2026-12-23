@@ -9,79 +9,89 @@ public import TauCeti.Analysis.Calculus.Morse.SplitModel
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Topology.PartialHomeomorph.Defs
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Passage of the split hyperbolic flow past the origin
 
-The split hyperbolic flow `φ t (x, y) = (e^{-t} x, e^t y)` (`TauCeti.splitQuadraticFlow`) is the
-local model of a negative-gradient flow near a nondegenerate critical point: the first coordinate
-`x` is the contracting (stable) one and the second coordinate `y` the expanding (unstable) one.
-This file describes how its orbits cross the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` around the origin. This is
-the local analysis behind both halves of the compactification of spaces of Morse trajectories:
-a sequence of trajectories that converges to the stable set must break at the critical point,
-and, conversely, every broken trajectory through the critical point is the limit of a one-parameter
-family of unbroken ones.
+The split hyperbolic flow $`\varphi t (x, y) = (e^{-t} x, e^t y)`
+({name}`TauCeti.splitQuadraticFlow`) is the local model of a negative-gradient flow near a
+nondegenerate critical point: the first coordinate $`x` is the contracting (stable) one and the
+second coordinate $`y` the expanding (unstable) one. This file describes how its orbits cross the
+box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon` around the origin. This is the local analysis
+behind both halves of the compactification of spaces of Morse trajectories: a sequence of
+trajectories that converges to the stable set must break at the critical point, and, conversely,
+every broken trajectory through the critical point is the limit of a one-parameter family of
+unbroken ones.
 
-The norms of the two coordinates move as `‖x(t)‖ = e^{-t} ‖x‖` and `‖y(t)‖ = e^t ‖y‖`, so their
-product is constant along orbits. An orbit with `x ≠ 0` and `y ≠ 0` lies in the box exactly for
-`t` between the **entry time** `log (‖x‖ / ε)` (`TauCeti.splitEntryTime`) and the **exit time**
-`log (ε / ‖y‖)` (`TauCeti.splitExitTime`). Orbits enter through the *entrance face*
-`‖x‖ = ε` and leave through the *exit face* `‖y‖ = ε`; an orbit on the stable set `y = 0` stays
-in the box for all later times once inside, and one on the unstable set `x = 0` for all earlier
+The norms of the two coordinates move as $`\|x(t)\| = e^{-t} \|x\|` and $`\|y(t)\| = e^t \|y\|`, so
+their product is constant along orbits. An orbit with $`x \ne 0` and $`y \ne 0` lies in the box
+exactly for $`t` between the *entry time* $`\log (\|x\| / \varepsilon)`
+({forward}`TauCeti.splitEntryTime`) and the *exit time* $`\log (\varepsilon / \|y\|)`
+({forward}`TauCeti.splitExitTime`). Orbits enter through the _entrance face_ $`\|x\| = \varepsilon`
+and leave through the _exit face_ $`\|y\| = \varepsilon`; an orbit on the stable set $`y = 0` stays
+in the box for all later times once inside, and one on the unstable set $`x = 0` for all earlier
 times.
 
-The **passage map** `TauCeti.splitPassage ε` sends a point `z = (x, y)` of the entrance face off the
-stable set to the point where its orbit leaves the box,
+The *passage map* {forward}`TauCeti.splitPassage` ε sends a point $`z = (x, y)` of the entrance face
+off the stable set to the point where its orbit leaves the box,
 
-`(x, y) ↦ ((‖y‖ / ε) • x, (ε / ‖y‖) • y)`.
+$`(x, y) \mapsto ((\|y\| / \varepsilon) \cdot x, (\varepsilon / \|y\|) \cdot y)`.
 
 It is a partial homeomorphism from the entrance face minus the stable set onto the exit face minus
 the unstable set, whose inverse follows each orbit back to the entrance face. It keeps the
 directions of both coordinates and swaps their sizes: the norm of the contracting coordinate at the
-exit is the norm `‖y‖` of the expanding coordinate at the entrance
-(`TauCeti.norm_fst_splitPassage`). Hence:
+exit is the norm $`\|y\|` of the expanding coordinate at the entrance
+({forward}`TauCeti.norm_fst_splitPassage`). Hence:
 
-* **Breaking.** If entrance points approach the stable set, their exit times tend to `+∞` and
-  their exit points approach the unstable set (`TauCeti.tendsto_splitExitTime_atTop`,
-  `TauCeti.tendsto_fst_splitPassage_nhds_zero`).
-* **Linear λ-lemma.** For entrance points `(x r, r • y₀)` approaching the stable set along any
-  family `x r` in the sphere `‖x‖ = ε` (for instance along a disc in the entrance face transverse
-  to the stable set), the exit points converge to the point `(0, y₀)` of the unstable set
-  (`TauCeti.tendsto_splitPassage_toLp_smul`). So the passage of a transverse disc accumulates on
-  every point of the exit sphere of the unstable set.
-* **Gluing.** For a point `(x₀, 0)` of the stable set on the entrance face and a point `(0, y₀)` of
-  the unstable set on the exit face, the orbits that enter at `x₀` and leave at `y₀` are exactly
-  those through `(x₀, r • y₀)` for `0 < r ≤ 1`; the passage sends this point to `(r • x₀, y₀)`
-  (`TauCeti.splitPassage_toLp_smul`, `TauCeti.setOf_mem_splitPassage_source_eq_image`). As the
-  gluing parameter `r` tends to `0`, the entrance points tend to `(x₀, 0)` and the exit points to
-  `(0, y₀)`: these orbits converge to the broken orbit through those two points.
+* *Breaking.* If entrance points approach the stable set, their exit times tend to $`+\infty` and
+  their exit points approach the unstable set ({forward}`TauCeti.tendsto_splitExitTime_atTop`,
+  {forward}`TauCeti.tendsto_fst_splitPassage_nhds_zero`).
+* *Linear λ-lemma.* For entrance points $`(x r, r \cdot y_0)` approaching the stable set along any
+  family $`x(r)` in the sphere $`\|x\| = \varepsilon` (for instance along a disc in the entrance
+  face transverse to the stable set), the exit points converge to the point $`(0, y_0)` of the
+  unstable set ({forward}`TauCeti.tendsto_splitPassage_toLp_smul`). So the passage of a transverse
+  disc accumulates on every point of the exit sphere of the unstable set.
+* *Gluing.* For a point $`(x_0, 0)` of the stable set on the entrance face and a point $`(0, y_0)`
+  of the unstable set on the exit face, the orbits that enter at $`x_0` and leave at $`y_0` are
+  exactly those through $`(x_0, r \cdot y_0)` for $`0 < r \le 1`; the passage sends this point to
+  $`(r \cdot x_0, y_0)` ({forward}`TauCeti.splitPassage_toLp_smul`,
+  {forward}`TauCeti.setOf_mem_splitPassage_source_eq_image`). As the gluing parameter $`r` tends to
+  $`0`, the entrance points tend to $`(x_0, 0)` and the exit points to $`(0, y_0)`: these orbits
+  converge to the broken orbit through those two points.
 
 Only the norms of the two factors enter, so the statements hold for arbitrary real normed spaces;
-the `L²` product norm carried by `WithLp 2` plays no role.
+the $`L^2` product norm carried by {lean}`WithLp 2` plays no role.
 
 ## Main declarations
 
-* `TauCeti.norm_fst_mul_norm_snd_splitQuadraticFlow`: `‖x‖ ‖y‖` is a first integral, and
-  `TauCeti.eq_zero_of_norm_snd_splitQuadraticFlow_eq`: off the stable plane, `‖y‖` determines the
-  point of an orbit.
-* `TauCeti.splitEntryTime`, `TauCeti.splitExitTime`: the entry and exit times, characterized by
-  `TauCeti.norm_fst_splitQuadraticFlow_le_iff` and `TauCeti.norm_snd_splitQuadraticFlow_le_iff`.
-* `TauCeti.splitPassage`: the passage map from the entrance face to the exit face.
-* `TauCeti.fst_splitPassage`, `TauCeti.snd_splitPassage`, `TauCeti.norm_fst_splitPassage`: its
-  explicit form, and `TauCeti.fst_splitPassage_symm`, `TauCeti.snd_splitPassage_symm`,
-  `TauCeti.norm_snd_splitPassage_symm`: that of its inverse.
-* `TauCeti.tendsto_splitExitTime_atTop`, `TauCeti.tendsto_fst_splitPassage_nhds_zero`: breaking.
-* `TauCeti.tendsto_splitPassage_toLp_smul`: the linear λ-lemma, along gluing parameters
-  `r → 0⁺`.
-* `TauCeti.toLp_smul_mem_splitPassage_source`, `TauCeti.splitPassage_toLp_smul`,
-  `TauCeti.splitPassage_symm_toLp_smul`, `TauCeti.setOf_mem_splitPassage_source_eq_image`: gluing.
+* {forward}`TauCeti.norm_fst_mul_norm_snd_splitQuadraticFlow`: $`\|x\| \|y\|` is a first integral,
+  and {forward}`TauCeti.eq_zero_of_norm_snd_splitQuadraticFlow_eq`: off the stable plane, $`\|y\|`
+  determines the point of an orbit.
+* {forward}`TauCeti.splitEntryTime`, {forward}`TauCeti.splitExitTime`: the entry and exit times,
+  characterized by {forward}`TauCeti.norm_fst_splitQuadraticFlow_le_iff` and
+  {forward}`TauCeti.norm_snd_splitQuadraticFlow_le_iff`.
+* {forward}`TauCeti.splitPassage`: the passage map from the entrance face to the exit face.
+* {forward}`TauCeti.fst_splitPassage`, {forward}`TauCeti.snd_splitPassage`,
+  {forward}`TauCeti.norm_fst_splitPassage`: its explicit form, and
+  {forward}`TauCeti.fst_splitPassage_symm`, {forward}`TauCeti.snd_splitPassage_symm`,
+  {forward}`TauCeti.norm_snd_splitPassage_symm`: that of its inverse.
+* {forward}`TauCeti.tendsto_splitExitTime_atTop`,
+  {forward}`TauCeti.tendsto_fst_splitPassage_nhds_zero`: breaking.
+* {forward}`TauCeti.tendsto_splitPassage_toLp_smul`: the linear λ-lemma, along gluing parameters
+  $`r \to 0^+`.
+* {forward}`TauCeti.toLp_smul_mem_splitPassage_source`, {forward}`TauCeti.splitPassage_toLp_smul`,
+  {forward}`TauCeti.splitPassage_symm_toLp_smul`,
+  {forward}`TauCeti.setOf_mem_splitPassage_source_eq_image`: gluing.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness and gluing of spaces of trajectories, via the flow near a critical point
   in which a pseudo-gradient is linear).
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2
   (the λ-lemma).
 -/
 
@@ -97,15 +107,17 @@ section Time
 
 variable {Eₛ Eᵤ : Type*} {ε : ℝ} {z : WithLp 2 (Eₛ × Eᵤ)}
 
-/-- The **entry time** of `z` into the box `‖x‖ ≤ ε, ‖y‖ ≤ ε`: when `z.fst ≠ 0` and `ε > 0`, the
-time at which the first coordinate of its orbit has norm `ε`. Before it, the orbit lies outside the
-box (`TauCeti.norm_fst_splitQuadraticFlow_le_iff`). -/
+/-- The *entry time* of {lean}`z` into the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon`: when
+{lean}`z.fst` is nonzero and $`\varepsilon > 0`, the time at which the first coordinate of its orbit
+has norm {lean}`ε`. Before it, the orbit lies outside the box
+({forward}`TauCeti.norm_fst_splitQuadraticFlow_le_iff`). -/
 def splitEntryTime [Norm Eₛ] (ε : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) : ℝ :=
   Real.log (‖z.fst‖ / ε)
 
-/-- The **exit time** of `z` from the box `‖x‖ ≤ ε, ‖y‖ ≤ ε`: when `z.snd ≠ 0` and `ε > 0`, the
-time at which the second coordinate of its orbit has norm `ε`. After it, the orbit lies outside the
-box (`TauCeti.norm_snd_splitQuadraticFlow_le_iff`). -/
+/-- The *exit time* of {lean}`z` from the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon`: when
+{lean}`z.snd` is nonzero and $`\varepsilon > 0`, the time at which the second coordinate of its
+orbit has norm {lean}`ε`. After it, the orbit lies outside the box
+({forward}`TauCeti.norm_snd_splitQuadraticFlow_le_iff`). -/
 def splitExitTime [Norm Eᵤ] (ε : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) : ℝ :=
   Real.log (ε / ‖z.snd‖)
 
@@ -117,18 +129,18 @@ theorem splitExitTime_def [Norm Eᵤ] (ε : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) :
     splitExitTime ε z = Real.log (ε / ‖z.snd‖) :=
   (rfl)
 
-/-- A point of the entrance face `‖x‖ = ε` has entry time zero. -/
+/-- A point of the entrance face $`\|x\| = \varepsilon` has entry time zero. -/
 theorem splitEntryTime_eq_zero [Norm Eₛ] (hz : ‖z.fst‖ = ε) :
     splitEntryTime ε z = 0 := by
   simp [splitEntryTime, hz]
 
-/-- A point of the exit face `‖y‖ = ε` has exit time zero. -/
+/-- A point of the exit face $`\|y\| = \varepsilon` has exit time zero. -/
 theorem splitExitTime_eq_zero [Norm Eᵤ] (hz : ‖z.snd‖ = ε) :
     splitExitTime ε z = 0 := by
   simp [splitExitTime, hz]
 
 /-- The exit time is nonnegative for a point whose second coordinate lies in the closed ball of
-radius `ε`. -/
+radius {lean}`ε`. -/
 theorem splitExitTime_nonneg [SeminormedAddCommGroup Eᵤ] (hzε : ‖z.snd‖ ≤ ε) :
     0 ≤ splitExitTime ε z := by
   rcases (norm_nonneg z.snd).eq_or_lt with hz | hz
@@ -136,14 +148,14 @@ theorem splitExitTime_nonneg [SeminormedAddCommGroup Eᵤ] (hzε : ‖z.snd‖ �
   · exact Real.log_nonneg ((one_le_div hz).2 hzε)
 
 /-- The entry time is nonpositive for a point whose first coordinate lies in the closed ball of
-radius `ε`. -/
+radius {lean}`ε`. -/
 theorem splitEntryTime_nonpos [SeminormedAddCommGroup Eₛ] (hzε : ‖z.fst‖ ≤ ε) :
     splitEntryTime ε z ≤ 0 :=
   have hε : 0 ≤ ε := (norm_nonneg _).trans hzε
   Real.log_nonpos (div_nonneg (norm_nonneg _) hε) (div_le_one_of_le₀ hzε hε)
 
-/-- **Long passages near the stable set.** If points approach the stable set `y = 0` from outside
-it, their exit times tend to `+∞`. -/
+/-- *Long passages near the stable set.* If points approach the stable set $`y = 0` from outside
+it, their exit times tend to $`+\infty`. -/
 theorem tendsto_splitExitTime_atTop [NormedAddCommGroup Eᵤ] {ι : Type*} {l : Filter ι}
     {z : ι → WithLp 2 (Eₛ × Eᵤ)} (hε : 0 < ε) (hz : ∀ᶠ i in l, (z i).snd ≠ 0)
     (hlim : Tendsto (fun i ↦ (z i).snd) l (𝓝 0)) :
@@ -161,32 +173,33 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
 
 /-! ### Norms along an orbit -/
 
-/-- The flow contracts the norm of the first coordinate by the factor `e^{-t}`. -/
+/-- The flow contracts the norm of the first coordinate by the factor $`e^{-t}`. -/
 theorem norm_fst_splitQuadraticFlow (t : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) :
     ‖(splitQuadraticFlow t z).fst‖ = Real.exp (-t) * ‖z.fst‖ := by
   simp [norm_smul]
 
-/-- The flow expands the norm of the second coordinate by the factor `e^t`. -/
+/-- The flow expands the norm of the second coordinate by the factor $`e^t`. -/
 theorem norm_snd_splitQuadraticFlow (t : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) :
     ‖(splitQuadraticFlow t z).snd‖ = Real.exp t * ‖z.snd‖ := by
   simp [norm_smul]
 
-/-- Off the stable plane, an orbit meets each level of `‖y‖` once: a time `t` at which the flow
-keeps the norm of the nonzero second coordinate is `0`. -/
+/-- Off the stable plane, an orbit meets each level of $`\|y\|` once: a time {lean}`t` at which the
+flow keeps the norm of the nonzero second coordinate is $`0`. -/
 theorem eq_zero_of_norm_snd_splitQuadraticFlow_eq (h : ‖(splitQuadraticFlow t z).snd‖ = ‖z.snd‖)
     (hz : z.snd ≠ 0) : t = 0 := by
   rw [norm_snd_splitQuadraticFlow] at h
   exact (Real.exp_eq_one_iff t).1 ((mul_eq_right₀ (norm_ne_zero_iff.2 hz)).1 h)
 
-/-- The product `‖x‖ ‖y‖` of the norms of the two coordinates is a first integral of the flow:
-every orbit lies on one of the hyperbolas `‖x‖ ‖y‖ = c`. -/
+/-- The product $`\|x\| \|y\|` of the norms of the two coordinates is a first integral of the flow:
+every orbit lies on one of the hyperbolas $`\|x\| \|y\| = c`. -/
 theorem norm_fst_mul_norm_snd_splitQuadraticFlow (t : ℝ) (z : WithLp 2 (Eₛ × Eᵤ)) :
     ‖(splitQuadraticFlow t z).fst‖ * ‖(splitQuadraticFlow t z).snd‖ = ‖z.fst‖ * ‖z.snd‖ := by
   rw [norm_fst_splitQuadraticFlow, norm_snd_splitQuadraticFlow, Real.exp_neg]
   field_simp
 
-/-- An orbit starting with `‖x‖ ≤ ε` and with `‖y‖ ≤ ε` at the time `T` stays in the box
-`‖x‖ ≤ ε, ‖y‖ ≤ ε` over the time interval `[0, T]`. -/
+/-- An orbit starting with $`\|x\| \le \varepsilon` and with $`\|y\| \le \varepsilon` at the time
+{lean}`T` stays in the box $`\|x\| \le \varepsilon, \|y\| \le \varepsilon` over the time interval
+$`[0, T]`. -/
 theorem norm_fst_le_and_norm_snd_le_splitQuadraticFlow {T s : ℝ} (hz : ‖z.fst‖ ≤ ε)
     (hT : ‖(splitQuadraticFlow T z).snd‖ ≤ ε) (hs : s ∈ Icc 0 T) :
     ‖(splitQuadraticFlow s z).fst‖ ≤ ε ∧ ‖(splitQuadraticFlow s z).snd‖ ≤ ε := by
@@ -195,8 +208,8 @@ theorem norm_fst_le_and_norm_snd_le_splitQuadraticFlow {T s : ℝ} (hz : ‖z.fs
   exact ⟨(mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.2 (by linarith [hs.1]))).trans
     hz, (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 hs.2) (norm_nonneg _)).trans hT⟩
 
-/-- For a time `|s| ≤ log 2`, the flow keeps a point of the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` in the box of
-radius `2 ε`. -/
+/-- For a time $`|s| \le \log 2`, the flow keeps a point of the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon` in the box of radius $`2 \varepsilon`. -/
 theorem norm_fst_le_and_norm_snd_le_splitQuadraticFlow_of_abs_le (hz₁ : ‖z.fst‖ ≤ ε)
     (hz₂ : ‖z.snd‖ ≤ ε) {s : ℝ} (hs : |s| ≤ Real.log 2) :
     ‖(splitQuadraticFlow s z).fst‖ ≤ 2 * ε ∧ ‖(splitQuadraticFlow s z).snd‖ ≤ 2 * ε := by
@@ -209,19 +222,21 @@ theorem norm_fst_le_and_norm_snd_le_splitQuadraticFlow_of_abs_le (hz₁ : ‖z.f
 
 /-! ### Entry and exit along an orbit -/
 
-/-- The first coordinate of the orbit of `z` has norm at most `ε` exactly from the entry time on. -/
+/-- The first coordinate of the orbit of {lean}`z` has norm at most {lean}`ε` exactly from the entry
+time on. -/
 theorem norm_fst_splitQuadraticFlow_le_iff (hε : 0 < ε) (hz : z.fst ≠ 0) :
     ‖(splitQuadraticFlow t z).fst‖ ≤ ε ↔ splitEntryTime ε z ≤ t := by
   rw [norm_fst_splitQuadraticFlow, Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos t), splitEntryTime,
     Real.log_le_iff_le_exp (div_pos (norm_pos_iff.2 hz) hε), div_le_iff₀ hε, mul_comm]
 
-/-- The second coordinate of the orbit of `z` has norm at most `ε` exactly up to the exit time. -/
+/-- The second coordinate of the orbit of {lean}`z` has norm at most {lean}`ε` exactly up to the
+exit time. -/
 theorem norm_snd_splitQuadraticFlow_le_iff (hε : 0 < ε) (hz : z.snd ≠ 0) :
     ‖(splitQuadraticFlow t z).snd‖ ≤ ε ↔ t ≤ splitExitTime ε z := by
   rw [norm_snd_splitQuadraticFlow, ← le_div_iff₀ (norm_pos_iff.2 hz), splitExitTime,
     Real.le_log_iff_exp_le (div_pos hε (norm_pos_iff.2 hz))]
 
-/-- Flowing for time `t` moves the entry time back by `t`. -/
+/-- Flowing for time {lean}`t` moves the entry time back by {lean}`t`. -/
 theorem splitEntryTime_splitQuadraticFlow (hε : ε ≠ 0) (hz : z.fst ≠ 0) (t : ℝ) :
     splitEntryTime ε (splitQuadraticFlow t z) = splitEntryTime ε z - t := by
   have := norm_ne_zero_iff.2 hz
@@ -229,54 +244,54 @@ theorem splitEntryTime_splitQuadraticFlow (hε : ε ≠ 0) (hz : z.fst ≠ 0) (t
   rw [Real.log_mul (by positivity) (by positivity), Real.log_exp]
   ring
 
-/-- Flowing for time `t` moves the exit time back by `t`. -/
+/-- Flowing for time {lean}`t` moves the exit time back by {lean}`t`. -/
 theorem splitExitTime_splitQuadraticFlow (hε : ε ≠ 0) (hz : z.snd ≠ 0) (t : ℝ) :
     splitExitTime ε (splitQuadraticFlow t z) = splitExitTime ε z - t := by
   have := norm_ne_zero_iff.2 hz
   simp only [splitExitTime, norm_snd_splitQuadraticFlow, div_mul_eq_div_div_swap]
   rw [Real.log_div (by positivity) (by positivity), Real.log_exp]
 
-/-- The point of the orbit of `z` at its exit time, in coordinates. -/
+/-- The point of the orbit of {lean}`z` at its exit time, in coordinates. -/
 theorem splitQuadraticFlow_splitExitTime (hε : 0 < ε) (hz : z.snd ≠ 0) :
     splitQuadraticFlow (splitExitTime ε z) z =
       WithLp.toLp 2 ((‖z.snd‖ / ε) • z.fst, (ε / ‖z.snd‖) • z.snd) := by
   rw [splitQuadraticFlow_apply, splitExitTime, Real.exp_neg,
     Real.exp_log (div_pos hε (norm_pos_iff.2 hz)), inv_div]
 
-/-- The point of the orbit of `z` at its entry time, in coordinates. -/
+/-- The point of the orbit of {lean}`z` at its entry time, in coordinates. -/
 theorem splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hz : z.fst ≠ 0) :
     splitQuadraticFlow (splitEntryTime ε z) z =
       WithLp.toLp 2 ((ε / ‖z.fst‖) • z.fst, (‖z.fst‖ / ε) • z.snd) := by
   rw [splitQuadraticFlow_apply, splitEntryTime, Real.exp_neg,
     Real.exp_log (div_pos (norm_pos_iff.2 hz) hε), inv_div]
 
-/-- At the entry time, the second coordinate of the orbit is `(‖x‖ / ε) y`. -/
+/-- At the entry time, the second coordinate of the orbit is $`(\|x\| / \varepsilon) y`. -/
 theorem snd_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hz : z.fst ≠ 0) :
     (splitQuadraticFlow (splitEntryTime ε z) z).snd = (‖z.fst‖ / ε) • z.snd := by
   rw [splitQuadraticFlow_splitEntryTime hε hz, WithLp.toLp_snd]
 
-/-- At the exit time, the second coordinate of the orbit has norm `ε`. -/
+/-- At the exit time, the second coordinate of the orbit has norm {lean}`ε`. -/
 theorem norm_snd_splitQuadraticFlow_splitExitTime (hε : 0 < ε) (hz : z.snd ≠ 0) :
     ‖(splitQuadraticFlow (splitExitTime ε z) z).snd‖ = ε := by
   have := norm_pos_iff.2 hz
   rw [norm_snd_splitQuadraticFlow, splitExitTime, Real.exp_log (by positivity)]
   field_simp
 
-/-- At the exit time, the first coordinate of the orbit has norm `‖x‖ ‖y‖ / ε`. -/
+/-- At the exit time, the first coordinate of the orbit has norm $`\|x\| \|y\| / \varepsilon`. -/
 theorem norm_fst_splitQuadraticFlow_splitExitTime (hε : 0 < ε) (hz : z.snd ≠ 0) :
     ‖(splitQuadraticFlow (splitExitTime ε z) z).fst‖ = ‖z.fst‖ * ‖z.snd‖ / ε := by
   have h := norm_fst_mul_norm_snd_splitQuadraticFlow (splitExitTime ε z) z
   rw [norm_snd_splitQuadraticFlow_splitExitTime hε hz] at h
   rw [eq_div_iff hε.ne', h]
 
-/-- At the entry time, the first coordinate of the orbit has norm `ε`. -/
+/-- At the entry time, the first coordinate of the orbit has norm {lean}`ε`. -/
 theorem norm_fst_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hz : z.fst ≠ 0) :
     ‖(splitQuadraticFlow (splitEntryTime ε z) z).fst‖ = ε := by
   have := norm_pos_iff.2 hz
   rw [norm_fst_splitQuadraticFlow, splitEntryTime, Real.exp_neg, Real.exp_log (by positivity)]
   field_simp
 
-/-- At the entry time, the second coordinate of the orbit has norm `‖x‖ ‖y‖ / ε`. -/
+/-- At the entry time, the second coordinate of the orbit has norm $`\|x\| \|y\| / \varepsilon`. -/
 theorem norm_snd_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hz : z.fst ≠ 0) :
     ‖(splitQuadraticFlow (splitEntryTime ε z) z).snd‖ = ‖z.fst‖ * ‖z.snd‖ / ε := by
   have h := norm_fst_mul_norm_snd_splitQuadraticFlow (splitEntryTime ε z) z
@@ -286,24 +301,25 @@ theorem norm_snd_splitQuadraticFlow_splitEntryTime (hε : 0 < ε) (hz : z.fst �
 /-! ### The passage map -/
 
 omit [NormedSpace ℝ Eₛ] [NormedSpace ℝ Eᵤ] in
-/-- A point of the entrance face off the stable set forces `0 < ε` and `x ≠ 0`. -/
+/-- A point of the entrance face off the stable set forces $`0 < \varepsilon` and $`x \ne 0`. -/
 private theorem pos_and_fst_ne_zero_of_entrance (hz : ‖z.fst‖ = ε ∧ z.snd ≠ 0 ∧ ‖z.snd‖ ≤ ε) :
     0 < ε ∧ z.fst ≠ 0 :=
   have hε := (norm_pos_iff.2 hz.2.1).trans_le hz.2.2
   ⟨hε, norm_ne_zero_iff.1 (hz.1 ▸ hε.ne')⟩
 
 omit [NormedSpace ℝ Eₛ] [NormedSpace ℝ Eᵤ] in
-/-- A point of the exit face off the unstable set forces `0 < ε` and `y ≠ 0`. -/
+/-- A point of the exit face off the unstable set forces $`0 < \varepsilon` and $`y \ne 0`. -/
 private theorem pos_and_snd_ne_zero_of_exit (hz : ‖z.snd‖ = ε ∧ z.fst ≠ 0 ∧ ‖z.fst‖ ≤ ε) :
     0 < ε ∧ z.snd ≠ 0 :=
   have hε := (norm_pos_iff.2 hz.2.1).trans_le hz.2.2
   ⟨hε, norm_ne_zero_iff.1 (hz.1 ▸ hε.ne')⟩
 
-/-- The **passage map** of the split hyperbolic flow through the box `‖x‖ ≤ ε, ‖y‖ ≤ ε`. Its
-source is the entrance face `‖x‖ = ε, ‖y‖ ≤ ε` minus the stable set `y = 0`, its target is the
-exit face `‖y‖ = ε, ‖x‖ ≤ ε` minus the unstable set `x = 0`, and it sends a point to the point where
-its orbit leaves the box, reached at the exit time. The inverse follows the orbit backwards to the
-entry time. -/
+/-- The *passage map* of the split hyperbolic flow through the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon`. Its source is the entrance face
+$`\|x\| = \varepsilon, \|y\| \le \varepsilon` minus the stable set $`y = 0`, its target is the exit
+face $`\|y\| = \varepsilon, \|x\| \le \varepsilon` minus the unstable set $`x = 0`, and it sends a
+point to the point where its orbit leaves the box, reached at the exit time. The inverse follows the
+orbit backwards to the entry time. -/
 def splitPassage (ε : ℝ) :
     PartialHomeomorph (WithLp 2 (Eₛ × Eᵤ)) (WithLp 2 (Eₛ × Eᵤ)) where
   toFun z := splitQuadraticFlow (splitExitTime ε z) z
@@ -380,37 +396,37 @@ theorem pos_of_mem_splitPassage_source (hz : z ∈ (splitPassage ε).source) : 0
 theorem pos_of_mem_splitPassage_target (hz : z ∈ (splitPassage ε).target) : 0 < ε :=
   (pos_and_snd_ne_zero_of_exit hz).1
 
-/-- The passage scales the first coordinate by `‖y‖ / ε`. -/
+/-- The passage scales the first coordinate by $`\|y\| / \varepsilon`. -/
 theorem fst_splitPassage (hz : z ∈ (splitPassage ε).source) :
     (splitPassage ε z).fst = (‖z.snd‖ / ε) • z.fst := by
   rw [splitPassage_apply, splitQuadraticFlow_splitExitTime (pos_of_mem_splitPassage_source hz)
     hz.2.1]
   simp
 
-/-- The passage scales the second coordinate by `ε / ‖y‖`. -/
+/-- The passage scales the second coordinate by $`\varepsilon / \|y\|`. -/
 theorem snd_splitPassage (hz : z ∈ (splitPassage ε).source) :
     (splitPassage ε z).snd = (ε / ‖z.snd‖) • z.snd := by
   rw [splitPassage_apply, splitQuadraticFlow_splitExitTime (pos_of_mem_splitPassage_source hz)
     hz.2.1]
   simp
 
-/-- **The passage swaps the sizes of the two coordinates.** At the exit, the first coordinate has
+/-- *The passage swaps the sizes of the two coordinates.* At the exit, the first coordinate has
 the norm that the second coordinate had at the entrance. Thus the exit point lies within distance
-`‖y‖` of the unstable set `x = 0`. -/
+$`\|y\|` of the unstable set $`x = 0`. -/
 theorem norm_fst_splitPassage (hz : z ∈ (splitPassage ε).source) :
     ‖(splitPassage ε z).fst‖ = ‖z.snd‖ := by
   have hε := pos_of_mem_splitPassage_source hz
   rw [splitPassage_apply, norm_fst_splitQuadraticFlow_splitExitTime hε hz.2.1, hz.1,
     mul_div_cancel_left₀ _ hε.ne']
 
-/-- The inverse passage scales the first coordinate by `ε / ‖x‖`. -/
+/-- The inverse passage scales the first coordinate by $`\varepsilon / \|x\|`. -/
 theorem fst_splitPassage_symm (hz : z ∈ (splitPassage ε).target) :
     ((splitPassage ε).symm z).fst = (ε / ‖z.fst‖) • z.fst := by
   rw [splitPassage_symm_apply,
     splitQuadraticFlow_splitEntryTime (pos_of_mem_splitPassage_target hz) hz.2.1]
   simp
 
-/-- The inverse passage scales the second coordinate by `‖x‖ / ε`. -/
+/-- The inverse passage scales the second coordinate by $`\|x\| / \varepsilon`. -/
 theorem snd_splitPassage_symm (hz : z ∈ (splitPassage ε).target) :
     ((splitPassage ε).symm z).snd = (‖z.fst‖ / ε) • z.snd := by
   rw [splitPassage_symm_apply,
@@ -425,8 +441,8 @@ theorem norm_snd_splitPassage_symm (hz : z ∈ (splitPassage ε).target) :
   rw [splitPassage_symm_apply, norm_snd_splitQuadraticFlow_splitEntryTime hε hz.2.1, hz.1,
     mul_div_cancel_right₀ _ hε.ne']
 
-/-- For a point of the entrance face, the orbit lies in the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` exactly between
-time `0` and the exit time. -/
+/-- For a point of the entrance face, the orbit lies in the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon` exactly between time $`0` and the exit time. -/
 theorem norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_source
     (hz : z ∈ (splitPassage ε).source) :
     ‖(splitQuadraticFlow t z).fst‖ ≤ ε ∧ ‖(splitQuadraticFlow t z).snd‖ ≤ ε ↔
@@ -435,8 +451,8 @@ theorem norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_source
   rw [norm_fst_splitQuadraticFlow_le_iff hε hx, norm_snd_splitQuadraticFlow_le_iff hε hz.2.1,
     splitEntryTime_eq_zero hz.1, mem_Icc]
 
-/-- For a point of the exit face, the orbit lies in the box `‖x‖ ≤ ε, ‖y‖ ≤ ε` exactly between
-the entry time and time `0`. -/
+/-- For a point of the exit face, the orbit lies in the box
+$`\|x\| \le \varepsilon, \|y\| \le \varepsilon` exactly between the entry time and time $`0`. -/
 theorem norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_target
     (hz : z ∈ (splitPassage ε).target) :
     ‖(splitQuadraticFlow t z).fst‖ ≤ ε ∧ ‖(splitQuadraticFlow t z).snd‖ ≤ ε ↔
@@ -447,8 +463,8 @@ theorem norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_target
 
 /-! ### Breaking, gluing, and the linear λ-lemma -/
 
-/-- **Breaking.** If points of the entrance face approach the stable set `y = 0`, their exit points
-approach the unstable set `x = 0`. -/
+/-- *Breaking.* If points of the entrance face approach the stable set $`y = 0`, their exit points
+approach the unstable set $`x = 0`. -/
 theorem tendsto_fst_splitPassage_nhds_zero {ι : Type*} {l : Filter ι}
     {z : ι → WithLp 2 (Eₛ × Eᵤ)} (hz : ∀ᶠ i in l, z i ∈ (splitPassage ε).source)
     (hlim : Tendsto (fun i ↦ (z i).snd) l (𝓝 0)) :
@@ -458,8 +474,8 @@ theorem tendsto_fst_splitPassage_nhds_zero {ι : Type*} {l : Filter ι}
   filter_upwards [hz] with i hi
   exact (norm_fst_splitPassage hi).symm
 
-/-- For `x₀` and `y₀` of norm `ε > 0` and `0 < r ≤ 1`, the point `(x₀, r • y₀)` lies on the
-entrance face off the stable set. -/
+/-- For {lean}`x₀` and {lean}`y₀` of norm $`\varepsilon > 0` and $`0 < r \le 1`, the point
+$`(x_0, r \cdot y_0)` lies on the entrance face off the stable set. -/
 theorem toLp_smul_mem_splitPassage_source {x₀ : Eₛ} {y₀ : Eᵤ} (hx₀ : ‖x₀‖ = ε) (hy₀ : ‖y₀‖ = ε)
     (hε : 0 < ε) {r : ℝ} (hr : r ∈ Ioc 0 1) :
     WithLp.toLp 2 (x₀, r • y₀) ∈ (splitPassage ε).source := by
@@ -468,8 +484,8 @@ theorem toLp_smul_mem_splitPassage_source {x₀ : Eₛ} {y₀ : Eᵤ} (hx₀ : �
   rw [WithLp.snd, WithLp.ofLp_toLp, norm_smul, Real.norm_of_nonneg hr.1.le, hy₀]
   exact mul_le_of_le_one_left hε.le hr.2
 
-/-- **The glued points.** For `y₀` of norm `ε > 0` and `0 < r`, the passage map carries
-`(x₀, r • y₀)` to `(r • x₀, y₀)`. -/
+/-- *The glued points.* For {lean}`y₀` of norm $`\varepsilon > 0` and $`0 < r`, the passage map
+carries $`(x_0, r \cdot y_0)` to $`(r \cdot x_0, y_0)`. -/
 theorem splitPassage_toLp_smul (x₀ : Eₛ) {y₀ : Eᵤ} (hy₀ : ‖y₀‖ = ε) (hε : 0 < ε) {r : ℝ}
     (hr : 0 < r) :
     splitPassage ε (WithLp.toLp 2 (x₀, r • y₀)) = WithLp.toLp 2 (r • x₀, y₀) := by
@@ -482,8 +498,8 @@ theorem splitPassage_toLp_smul (x₀ : Eₛ) {y₀ : Eᵤ} (hy₀ : ‖y₀‖ =
   rw [splitPassage_apply, splitQuadraticFlow_splitExitTime hε hy₀0]
   simp [hnorm, smul_smul, h₁, h₂]
 
-/-- **The glued points, backwards.** For `x₀` of norm `ε > 0` and `0 < r`, the inverse passage
-carries `(r • x₀, y₀)` to `(x₀, r • y₀)`. -/
+/-- *The glued points, backwards.* For {lean}`x₀` of norm $`\varepsilon > 0` and $`0 < r`, the
+inverse passage carries $`(r \cdot x_0, y_0)` to $`(x_0, r \cdot y_0)`. -/
 theorem splitPassage_symm_toLp_smul {x₀ : Eₛ} (y₀ : Eᵤ) (hx₀ : ‖x₀‖ = ε) (hε : 0 < ε) {r : ℝ}
     (hr : 0 < r) :
     (splitPassage ε).symm (WithLp.toLp 2 (r • x₀, y₀)) = WithLp.toLp 2 (x₀, r • y₀) := by
@@ -496,10 +512,11 @@ theorem splitPassage_symm_toLp_smul {x₀ : Eₛ} (y₀ : Eᵤ) (hx₀ : ‖x₀
   rw [splitPassage_symm_apply, splitQuadraticFlow_splitEntryTime hε hx₀0]
   simp [hnorm, smul_smul, h₁, h₂]
 
-/-- **Gluing.** For `x₀` and `y₀` of norm `ε`, the points of the entrance face with first
-coordinate `x₀` whose passage has second coordinate `y₀` are exactly the points `(x₀, r • y₀)` with
-`0 < r ≤ 1`. So the orbits entering with first coordinate exactly `x₀` and leaving with second
-coordinate exactly `y₀` form a single family indexed by the gluing parameter `r`. -/
+/-- *Gluing.* For {lean}`x₀` and {lean}`y₀` of norm {lean}`ε`, the points of the entrance face with
+first coordinate {lean}`x₀` whose passage has second coordinate {lean}`y₀` are exactly the points
+$`(x_0, r \cdot y_0)` with $`0 < r \le 1`. So the orbits entering with first coordinate exactly
+{lean}`x₀` and leaving with second coordinate exactly {lean}`y₀` form a single family indexed by the
+gluing parameter $`r`. -/
 theorem setOf_mem_splitPassage_source_eq_image {x₀ : Eₛ} {y₀ : Eᵤ} (hx₀ : ‖x₀‖ = ε) (hy₀ : ‖y₀‖ = ε)
     (hε : 0 < ε) :
     {z | z ∈ (splitPassage ε).source ∧ z.fst = x₀ ∧ (splitPassage ε z).snd = y₀} =
@@ -521,10 +538,10 @@ theorem setOf_mem_splitPassage_source_eq_image {x₀ : Eₛ} {y₀ : Eᵤ} (hx�
     refine ⟨toLp_smul_mem_splitPassage_source hx₀ hy₀ hε hr, rfl, ?_⟩
     simp [splitPassage_toLp_smul x₀ hy₀ hε hr.1]
 
-/-- **The linear λ-lemma.** Let `x r` be points of norm `ε` in the first factor, for instance the
-first coordinates `g (r • y₀)` of a disc `y ↦ (g y, y)` in the entrance face transverse to the
-stable set. As `r → 0⁺`, the points `(x r, r • y₀)` approach the stable set, and their exit points
-converge to the point `(0, y₀)` of the unstable set. -/
+/-- *The linear λ-lemma.* Let $`x(r)` be points of norm {lean}`ε` in the first factor, for instance
+the first coordinates $`g (r \cdot y_0)` of a disc $`y \mapsto (g y, y)` in the entrance face
+transverse to the stable set. As $`r \to 0^+`, the points $`(x r, r \cdot y_0)` approach the stable
+set, and their exit points converge to the point $`(0, y_0)` of the unstable set. -/
 theorem tendsto_splitPassage_toLp_smul {x : ℝ → Eₛ} {y₀ : Eᵤ}
     (hx : ∀ᶠ r in 𝓝[>] 0, ‖x r‖ = ε) (hy₀ : ‖y₀‖ = ε) :
     Tendsto (fun r ↦ splitPassage ε (WithLp.toLp 2 (x r, r • y₀))) (𝓝[>] 0)

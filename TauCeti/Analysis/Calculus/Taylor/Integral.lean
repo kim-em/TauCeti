@@ -17,43 +17,53 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.Taylor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives along a line and multivariate Taylor remainders
 
-Mathlib's `DifferentiableAt.deriv_comp_add_smul` computes the derivative of the restriction
-`s ↦ f (x + s • y)` of a function to a line, and `map_add_eq_sum_add_integral_iteratedFDeriv`
-expresses the Taylor remainder in integral form when the target space is complete.
+Mathlib's {name}`DifferentiableAt.deriv_comp_add_smul` computes the derivative of the restriction
+$`s \mapsto f (x + s \cdot y)` of a function to a line, and
+{name}`map_add_eq_sum_add_integral_iteratedFDeriv` expresses the Taylor remainder in integral form
+when the target space is complete.
 
-This file records the higher derivatives of `s ↦ f (x + s • y)` for functions over any
+This file records the higher derivatives of $`s \mapsto f (x + s \cdot y)` for functions over any
 nontrivially normed field, and deduces a norm bound on the multivariate Taylor remainder of any
-order over `ℝ` without assuming completeness of the target space, by pairing the remainder with a
-unit continuous linear functional via Hahn–Banach and applying the one-dimensional Lagrange
-remainder bound `TauCeti.abs_sub_taylorWithinEval_le` along the segment `[0, 1]`.
+order over $`\mathbb{R}` without assuming completeness of the target space, by pairing the remainder
+with a unit continuous linear functional via Hahn–Banach and applying the one-dimensional Lagrange
+remainder bound {name}`TauCeti.abs_sub_taylorWithinEval_le` along the segment $`[0, 1]`.
 
 ## Main results
 
-* `DifferentiableAt.hasDerivAt_deriv_comp_add_smul`: if `f` is differentiable near `x + t • y`
-  and `fderiv 𝕜 f` is differentiable at `x + t • y`, then the derivative of
-  `s ↦ f (x + s • y)` has derivative `fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y` at `t`.
-* `ContDiffAt.deriv_deriv_comp_add_smul` and `ContDiffAt.deriv_deriv_deriv_comp_add_smul`: the
-  second and third derivatives of `s ↦ f (x + s • y)` at `t` in curried `fderiv` form.
-* `TauCeti.hasDerivAt_deriv_quadratic_add_line`, `TauCeti.deriv_deriv_quadratic_add_line`:
-  adding `c / 2 * t ^ 2` to an affine-line restriction adds `c` to its second derivative, at any
-  parameter and at zero respectively.
-* `ContDiffAt.iteratedDeriv_comp_add_smul`: the `n`-th derivative of `s ↦ f (x + s • y)` at `t`
-  is `iteratedFDeriv 𝕜 n f (x + t • y) (fun _ ↦ y)`.
-* `TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le`: Taylor's remainder bound of order `n` along a
-  segment `[x, x + y]` between arbitrary real normed spaces.
-* `TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_norm_sub_le`: for a complete target, the
-  order-`(m + 1)` Taylor remainder along `[x, x + y]` is at most `B / (m + 1)!` when the top
-  derivative applied to `y` stays within `B` of its value at `x`, by the integral form of the
+* {forward}`DifferentiableAt.hasDerivAt_deriv_comp_add_smul`: if $`f` is differentiable near
+  $`x + t \cdot y` and $`\operatorname{fderiv}(\mathbb{k}, f)` is differentiable at
+  $`x + t \cdot y`, then the derivative of $`s \mapsto f (x + s \cdot y)` has derivative
+  $`\operatorname{fderiv}(\mathbb{k}, \operatorname{fderiv}(\mathbb{k}, f), x + t \cdot y, y, y)` at
+  $`t`.
+* {forward}`ContDiffAt.deriv_deriv_comp_add_smul` and
+  {forward}`ContDiffAt.deriv_deriv_deriv_comp_add_smul`: the second and third derivatives of
+  $`s \mapsto f (x + s \cdot y)` at $`t` in curried {name}`fderiv` form.
+* {forward}`TauCeti.hasDerivAt_deriv_quadratic_add_line`,
+  {forward}`TauCeti.deriv_deriv_quadratic_add_line`: adding $`c / 2 \cdot t^2` to an affine-line
+  restriction adds $`c` to its second derivative, at any parameter and at zero respectively.
+* {forward}`ContDiffAt.iteratedDeriv_comp_add_smul`: the $`n`-th derivative of
+  $`s \mapsto f (x + s \cdot y)` at $`t` is
+  $`\operatorname{iteratedFDeriv}(\mathbb{k}, n, f, x + t \cdot y, (\_ \mapsto y))`.
+* {forward}`TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le`: Taylor's remainder bound of order $`n`
+  along a segment $`[x, x + y]` between arbitrary real normed spaces.
+* {forward}`TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_norm_sub_le`: for a complete target,
+  the order-$`(m + 1)` Taylor remainder along $`[x, x + y]` is at most $`B / (m + 1)!` when the top
+  derivative applied to $`y` stays within $`B` of its value at $`x`, by the integral form of the
   remainder.
-* `TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_holderWith`: for a `C^n` map whose `n`-th
-  derivative is `α`-Hölder with constant `C`, the order-`n` Taylor remainder is at most
-  `C ‖y‖ ^ (n + α) / n!`, for an arbitrary target space, by pairing with a unit functional.
-* `ContDiffAt.isBigO_sub_sum_iteratedFDeriv` and `ContDiffAt.isBigO_sub_taylor_three`: asymptotic
-  `O(‖x' - x‖ ^ (n + 1))` and third-order `O(‖x' - x‖ ^ 4)` Taylor expansions at a point.
+* {forward}`TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_holderWith`: for a $`C^n` map whose
+  $`n`-th derivative is $`\alpha`-Hölder with constant $`C`, the order-$`n` Taylor remainder is at
+  most $`C \|y\|^{n + \alpha} / n!`, for an arbitrary target space, by pairing with a unit
+  functional.
+* {forward}`ContDiffAt.isBigO_sub_sum_iteratedFDeriv` and
+  {forward}`ContDiffAt.isBigO_sub_taylor_three`: asymptotic $`O(\|x' - x\|^{n + 1})` and third-order
+  $`O(\|x' - x\|^4)` Taylor expansions at a point.
 -/
 
 public section
@@ -66,9 +76,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : E → F} {x y : E} {t : 𝕜}
 
-/-- If `f` is differentiable near `x + t • y` and `fderiv 𝕜 f` is differentiable at
-`x + t • y`, then the derivative of the restriction `s ↦ f (x + s • y)` of `f` to a line has
-derivative the diagonal Hessian entry `fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y` at `t`. -/
+/-- If {lean}`f` is differentiable near $`x + t \cdot y` and {lean}`fderiv 𝕜 f` is differentiable at
+$`x + t \cdot y`, then the derivative of the restriction $`s \mapsto f (x + s \cdot y)` of {lean}`f`
+to a line has derivative the diagonal Hessian entry {lean}`fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y` at
+{lean}`t`. -/
 theorem DifferentiableAt.hasDerivAt_deriv_comp_add_smul
     (hf' : DifferentiableAt 𝕜 (fderiv 𝕜 f) (x + t • y))
     (hf : ∀ᶠ z in 𝓝 (x + t • y), DifferentiableAt 𝕜 f z) :
@@ -81,15 +92,16 @@ theorem DifferentiableAt.hasDerivAt_deriv_comp_add_smul
   simpa using ((hf'.hasFDerivAt.comp_hasDerivAt t hline).clm_apply
     (hasDerivAt_const t y)).congr_of_eventuallyEq hev.symm
 
-/-- The second derivative of the restriction `s ↦ f (x + s • y)` of a `C²` function to a line is
-the diagonal Hessian entry `fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y`. -/
+/-- The second derivative of the restriction $`s \mapsto f (x + s \cdot y)` of a $`C^2` function to
+a line is the diagonal Hessian entry {lean}`fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y`. -/
 theorem ContDiffAt.deriv_deriv_comp_add_smul (hf : ContDiffAt 𝕜 2 f (x + t • y)) :
     deriv (deriv fun s : 𝕜 => f (x + s • y)) t = fderiv 𝕜 (fderiv 𝕜 f) (x + t • y) y y :=
   ((hf.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasDerivAt_deriv_comp_add_smul
     (hf.eventually (by simp) |>.mono fun _ hz => hz.differentiableAt two_ne_zero) |>.deriv
 
-/-- The `n`-th derivative of the restriction `s ↦ f (x + s • y)` of a `C^n` function to a line is
-the `n`-th iterated derivative evaluated on the constant tuple `y`. -/
+/-- The {lean}`n`-th derivative of the restriction $`s \mapsto f (x + s \cdot y)` of a $`C^n`
+function to a line is the {lean}`n`-th iterated derivative evaluated on the constant tuple
+{lean}`y`. -/
 theorem ContDiffAt.iteratedDeriv_comp_add_smul {n : ℕ} (hf : ContDiffAt 𝕜 n f (x + t • y)) :
     iteratedDeriv n (fun s : 𝕜 => f (x + s • y)) t =
       iteratedFDeriv 𝕜 n f (x + t • y) (fun _ => y) := by
@@ -105,8 +117,8 @@ theorem ContDiffAt.iteratedDeriv_comp_add_smul {n : ℕ} (hf : ContDiffAt 𝕜 n
     rw [iteratedDeriv_succ, hev.deriv_eq]
     exact ContDiffAt.deriv_fderiv_add_smul (by simpa [Nat.cast_succ] using hf)
 
-/-- The third derivative of the restriction `s ↦ f (x + s • y)` of a `C³` function to a line is
-`fderiv 𝕜 (fderiv 𝕜 (fderiv 𝕜 f)) (x + t • y) y y y`. -/
+/-- The third derivative of the restriction $`s \mapsto f (x + s \cdot y)` of a $`C^3` function to a
+line is {lean}`fderiv 𝕜 (fderiv 𝕜 (fderiv 𝕜 f)) (x + t • y) y y y`. -/
 theorem ContDiffAt.deriv_deriv_deriv_comp_add_smul (hf : ContDiffAt 𝕜 3 f (x + t • y)) :
     deriv (deriv (deriv fun s : 𝕜 => f (x + s • y))) t =
       fderiv 𝕜 (fderiv 𝕜 (fderiv 𝕜 f)) (x + t • y) y y y := by
@@ -121,9 +133,10 @@ open Filter
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Adding `c / 2 * s ^ 2` to the restriction of `f` to the line through `x` in direction `v`
-adds `c` to its second derivative at every parameter `t`. Differentiability of `f` is needed only
-near `x + t • v`, and differentiability of its Fréchet derivative only at `x + t • v`. -/
+/-- Adding $`c / 2 \cdot s^2` to the restriction of {lean}`f` to the line through {lean}`x` in
+direction {lean}`v` adds {lean}`c` to its second derivative at every parameter {lean}`t`.
+Differentiability of {lean}`f` is needed only near $`x + t \cdot v`, and differentiability of its
+Fréchet derivative only at $`x + t \cdot v`. -/
 theorem TauCeti.hasDerivAt_deriv_quadratic_add_line {f : E → ℝ} {x v : E} {t : ℝ}
     (hf : ∀ᶠ y in 𝓝 (x + t • v), DifferentiableAt ℝ f y)
     (hf' : DifferentiableAt ℝ (fderiv ℝ f) (x + t • v)) (c : ℝ) :
@@ -142,9 +155,9 @@ theorem TauCeti.hasDerivAt_deriv_quadratic_add_line {f : E → ℝ} {x v : E} {t
   exact ((hf'.hasDerivAt_deriv_comp_add_smul hf).add
     (by simpa using (hasDerivAt_id t).const_mul c)).congr_of_eventuallyEq heq
 
-/-- Adding `c / 2 * t ^ 2` to the restriction of `f` to the line through `x` in direction `v`
-adds `c` to its second derivative at zero. Differentiability of `f` is needed only near `x`,
-and differentiability of its Fréchet derivative only at `x`. -/
+/-- Adding $`c / 2 \cdot t^2` to the restriction of {lean}`f` to the line through {lean}`x` in
+direction {lean}`v` adds {lean}`c` to its second derivative at zero. Differentiability of {lean}`f`
+is needed only near {lean}`x`, and differentiability of its Fréchet derivative only at {lean}`x`. -/
 theorem TauCeti.deriv_deriv_quadratic_add_line {f : E → ℝ} {x : E}
     (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y)
     (hf' : DifferentiableAt ℝ (fderiv ℝ f) x) (v : E) (c : ℝ) :
@@ -162,10 +175,10 @@ section RemainderBound
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Multivariate Taylor remainder bound without completeness.** If `f` is `C^(n + 1)` at each
-point of the segment from `x` to `x + y` and `‖D^(n + 1) f‖ ≤ M` on the open segment, then the
-order-`n` Taylor polynomial of `f` at `x` approximates `f (x + y)` with error at most
-`M * ‖y‖ ^ (n + 1) / (n + 1)!`. -/
+/-- *Multivariate Taylor remainder bound without completeness.* If {lean}`f` is $`C^{n + 1}` at each
+point of the segment from {lean}`x` to $`x + y` and $`\|D^{n + 1} f\| \le M` on the open segment,
+then the order-{lean}`n` Taylor polynomial of {lean}`f` at {lean}`x` approximates {lean}`f (x + y)`
+with error at most $`M \cdot \|y\|^{n + 1} / (n + 1)!`. -/
 theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le {f : E → F} {x y : E} {n : ℕ} {M : ℝ}
     (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContDiffAt ℝ (n + 1) f (x + t • y))
     (hM : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ‖iteratedFDeriv ℝ (n + 1) f (x + t • y)‖ ≤ M) :
@@ -210,11 +223,11 @@ theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le {f : E → F} {x y : E} {
   rw [htaylor, abs_of_nonneg (norm_nonneg rem)] at hbound
   simpa using hbound
 
-/-- **Taylor remainder bound from the oscillation of the top derivative.** If `f`, with values in
-a complete space, is `C^(m + 1)` at each point of the segment from `x` to `x + y`, and along that
-segment the top derivative
-`D^(m + 1) f (x + t • y) (y, …, y)` stays within `B` of its value at `x`, then the order-`(m + 1)`
-Taylor polynomial of `f` at `x` approximates `f (x + y)` with error at most `B / (m + 1)!`. -/
+/-- *Taylor remainder bound from the oscillation of the top derivative.* If {lean}`f`, with values
+in a complete space, is $`C^{m + 1}` at each point of the segment from {lean}`x` to $`x + y`, and
+along that segment the top derivative $`D^{m + 1} f (x + t \cdot y) (y, \ldots, y)` stays within
+{lean}`B` of its value at {lean}`x`, then the order-$`(m + 1)` Taylor polynomial of {lean}`f` at
+{lean}`x` approximates {lean}`f (x + y)` with error at most $`B / (m + 1)!`. -/
 theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_norm_sub_le [CompleteSpace F]
     {f : E → F} {x y : E} {m : ℕ}
     (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContDiffAt ℝ (m + 1) f (x + t • y)) {B : ℝ}
@@ -265,10 +278,10 @@ theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_norm_sub_le [CompleteS
         push_cast
         field_simp
 
-/-- **Multivariate Taylor remainder bound for a Hölder top derivative.** If `f` is `C^n` and its
-`n`-th derivative is `α`-Hölder with constant `C`, then the order-`n` Taylor polynomial of `f` at
-`x` approximates `f (x + y)` with error at most `C * ‖y‖ ^ (n + α) / n!`, without any completeness
-assumption on the target space. -/
+/-- *Multivariate Taylor remainder bound for a Hölder top derivative.* If {lean}`f` is $`C^n` and
+its {lean}`n`-th derivative is {lean}`α`-Hölder with constant {lean}`C`, then the order-{lean}`n`
+Taylor polynomial of {lean}`f` at {lean}`x` approximates {lean}`f (x + y)` with error at most
+$`C \cdot \|y\|^{n + \alpha} / n!`, without any completeness assumption on the target space. -/
 theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_holderWith {f : E → F} {n : ℕ}
     (hf : ContDiff ℝ n f) {C α : ℝ≥0} (hH : HolderWith C α (iteratedFDeriv ℝ n f)) (x y : E) :
     ‖f (x + y) - ∑ k ∈ Finset.range (n + 1),
@@ -317,9 +330,10 @@ theorem TauCeti.norm_map_add_sub_sum_iteratedFDeriv_le_of_holderWith {f : E → 
   rw [← hg_rem, hg]
   exact (Real.le_norm_self _).trans h
 
-/-- **Taylor's theorem of order `n` with `O(‖x' - x‖ ^ (n + 1))` remainder.** If `f` is `C^(n + 1)`
-at `x`, then `f x' - ∑ k ≤ n, (k!)⁻¹ • D^k f(x)(x' - x, …, x' - x) = O(‖x' - x‖ ^ (n + 1))` as
-`x' → x`, without any completeness assumption on the target space. -/
+/-- *Taylor's theorem of order {lean}`n` with $`O(\|x' - x\|^{n + 1})` remainder.* If {lean}`f` is
+$`C^{n + 1}` at {lean}`x`, then
+$`f(x') - \sum_{k \le n} (k!)^{-1} \cdot D^k f(x)(x' - x, \ldots, x' - x) = O(\|x' - x\|^{n + 1})`
+as $`x' \to x`, without any completeness assumption on the target space. -/
 theorem ContDiffAt.isBigO_sub_sum_iteratedFDeriv {f : E → F} {x : E} {n : ℕ}
     (hf : ContDiffAt ℝ (n + 1) f x) :
     (fun x' => f x' - ∑ k ∈ Finset.range (n + 1),
@@ -349,8 +363,8 @@ theorem ContDiffAt.isBigO_sub_sum_iteratedFDeriv {f : E → F} {x : E} {n : ℕ}
   rw [Real.norm_of_nonneg (pow_nonneg (norm_nonneg _) _)]
   exact hb.trans_eq (div_mul_eq_mul_div _ _ _).symm
 
-/-- **The third-order Taylor expansion of a `C⁴` map.** If `f` is `C⁴` at `x`, then
-`f x' = f x + Df(x)(x' - x) + ½ D²f(x)(x' - x)² + ⅙ D³f(x)(x' - x)³ + O(‖x' - x‖ ^ 4)`,
+/-- *The third-order Taylor expansion of a $`C^4` map.* If {lean}`f` is $`C^4` at {lean}`x`, then
+$`f(x') = f(x) + Df(x)(x' - x) + \tfrac{1}{2} D^2 f(x)(x' - x)^2 + \tfrac{1}{6} D^3 f(x)(x' - x)^3 + O(\|x' - x\|^4)`,
 without any completeness assumption on the target space. -/
 theorem ContDiffAt.isBigO_sub_taylor_three {f : E → F} {x : E} (hf : ContDiffAt ℝ 4 f x) :
     (fun x' => f x' - f x - fderiv ℝ f x (x' - x) -
@@ -370,8 +384,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Along `s ↦ x + s • v`, subtracting `K * ‖·‖² / 2` lowers the second derivative
-by `K * ‖v‖²`. -/
+/-- Along $`s \mapsto x + s \cdot v`, subtracting $`K \cdot \|\cdot\|^2 / 2` lowers the second
+derivative by $`K \cdot \|v\|^2`. -/
 theorem deriv_deriv_comp_add_smul_sub_norm_sq {f : E → ℝ} (x v : E) {t : ℝ}
     (hf : ContDiffAt ℝ 2 f (x + t • v)) (K : ℝ) :
     deriv (deriv (fun s : ℝ ↦ f (x + s • v) - K * ‖x + s • v‖ ^ 2 / 2)) t =

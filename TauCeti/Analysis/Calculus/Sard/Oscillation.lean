@@ -9,22 +9,27 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Null images of sets with a small oscillation modulus
 
-Let `E` and `F` be finite-dimensional real normed spaces of dimensions `m` and `d ≥ 1`. A bounded
-subset `A` of `E` has null image under a map `f : E → F` if `f` has a uniform little-o modulus of
-order `r` on `A`, that is `‖f y - f x‖ = o(‖y - x‖ ^ r)` uniformly for `x, y ∈ A`, and `m ≤ r * d`.
-The proof partitions a containing ball into small Borel pieces, applies
-`HolderOnWith.hausdorffMeasure_image_le` on each, and lets the Hölder constant tend to zero. The
-Hausdorff measures `μH[m]` on `E` and `μH[d]` on `F` are additive Haar measures, which is where the
-dimensions enter. Neither the set nor its image needs to be measurable.
+Let $`E` and $`F` be finite-dimensional real normed spaces of dimensions $`m` and $`d \ge 1`. A
+bounded subset $`A` of $`E` has null image under a map $`f : E \to F` if $`f` has a uniform little-o
+modulus of order $`r` on $`A`, that is $`\|f y - f x\| = o(\|y - x\|^r)` uniformly for
+$`x, y \in A`, and $`m \le r \cdot d`. The proof partitions a containing ball into small Borel
+pieces, applies {name}`HolderOnWith.hausdorffMeasure_image_le` on each, and lets the Hölder constant
+tend to zero. The Hausdorff measures $`\mu_H^{m}` on $`E` and $`\mu_H^{d}` on $`F` are additive Haar
+measures, which is where the dimensions enter. Neither the set nor its image needs to be measurable.
 
 This is the measure estimate in the Morse--Sard theorem. The input statement is adapted from KLS
-at commit `65810c73f9dd7945fc646ab484cb19d673f5291d`, `Analysis/Sard/QuadraticCover.lean`; the
-proof uses Mathlib's Hausdorff-measure API instead of its coordinate grid count. See A. Norton,
-*A critical set with nonnull image has large Hausdorff dimension*, Trans. Amer. Math. Soc. 296
+at commit 65810c73f9dd7945fc646ab484cb19d673f5291d, file
+[Analysis/Sard/QuadraticCover.lean][kls-qc]; the proof uses Mathlib's Hausdorff-measure
+API instead of its coordinate grid count. See A. Norton,
+_A critical set with nonnull image has large Hausdorff dimension_, Trans. Amer. Math. Soc. 296
 (1986), Section 5, Lemma 1.
+
+[kls-qc]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/QuadraticCover.lean
 -/
 
 public section
@@ -38,9 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Nontrivial F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- A bounded subset of a finite-dimensional real normed space `E`, on which `f` has a uniform
-little-o modulus of order `r`, has null image in a nontrivial finite-dimensional space `F` as soon
-as `finrank ℝ E ≤ r * finrank ℝ F`. The set need not be measurable. -/
+/-- A bounded subset of a finite-dimensional real normed space {lean}`E`, on which {lean}`f` has a
+uniform little-o modulus of order {lean}`r`, has null image in a nontrivial finite-dimensional space
+{lean}`F` as soon as {lean}`finrank ℝ E ≤ r * finrank ℝ F`. The set need not be measurable. -/
 theorem addHaar_image_eq_zero_of_oscillation_pow (ν : Measure F) [ν.IsAddHaarMeasure]
     {r : ℕ} {A : Set E} {f : E → F} (hA : Bornology.IsBounded A)
     (hr : finrank ℝ E ≤ r * finrank ℝ F)

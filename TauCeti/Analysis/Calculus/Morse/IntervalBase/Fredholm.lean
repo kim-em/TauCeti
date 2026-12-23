@@ -8,32 +8,36 @@ module
 public import TauCeti.Analysis.Calculus.Morse.Fredholm
 public import TauCeti.Analysis.Calculus.Morse.IntervalBase.Potential
 import TauCeti.Analysis.Calculus.Morse.IntervalBase.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar trajectory operators of the interval base
 
-The negative gradient of the interval base potential is `a(t) = C t (1 - t²)`. A trajectory
-from `0` to `1` forces `C > 0` and has a linearized operator `ξ ↦ ξ' - a'(γ) ξ` from
-`W^{1,2}(ℝ, ℝ)` to `L²(ℝ, ℝ)`. It is surjective of Fredholm index one. The velocity spans its
-kernel, and its formal adjoint is injective. At the constant endpoints, the operators are
-`d/ds - C` and `d/ds + 2 C`, both bijective for `C ≠ 0`.
+The negative gradient of the interval base potential is $`a(t) = C t (1 - t^2)`. A trajectory from
+$`0` to $`1` forces $`C > 0` and has a linearized operator $`\xi \mapsto \xi' - a'(\gamma) \xi` from
+$`W^{1,2}(\mathbb{R}, \mathbb{R})` to $`L^2(\mathbb{R}, \mathbb{R})`. It is surjective of Fredholm
+index one. The velocity spans its kernel, and its formal adjoint is injective. At the constant
+endpoints, the operators are $`\frac{d}{ds} - C` and $`\frac{d}{ds} + 2 C`, both bijective for
+$`C \ne 0`.
 
 ## Main declarations
 
-* `TauCeti.index_trajectoryOperator_intervalBasePotential`,
-  `TauCeti.exists_ker_trajectoryOperator_intervalBasePotential_eq_span`,
-  `TauCeti.surjective_trajectoryOperator_intervalBasePotential` and
-  `TauCeti.ker_trajectoryOperator_neg_intervalBasePotential_eq_bot`: the operator along a
-  trajectory from `0` to `1`.
-* `TauCeti.bijective_trajectoryOperator_intervalBasePotential_zero` and
-  `TauCeti.bijective_trajectoryOperator_intervalBasePotential_one`: the operators at the constant
-  trajectories.
+* {forward}`TauCeti.index_trajectoryOperator_intervalBasePotential`,
+  {forward}`TauCeti.exists_ker_trajectoryOperator_intervalBasePotential_eq_span`,
+  {forward}`TauCeti.surjective_trajectoryOperator_intervalBasePotential` and
+  {forward}`TauCeti.ker_trajectoryOperator_neg_intervalBasePotential_eq_bot`: the operator along a
+  trajectory from $`0` to $`1`.
+* {forward}`TauCeti.bijective_trajectoryOperator_intervalBasePotential_zero` and
+  {forward}`TauCeti.bijective_trajectoryOperator_intervalBasePotential_one`: the operators at the
+  constant trajectories.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (continuation maps).
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the linearized trajectory operator).
 -/
 
@@ -51,8 +55,8 @@ open WeakDerivStep
 variable {γ : ℝ → ℝ}
   {AL : Lp (ℝ →L[ℝ] ℝ) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- Along a trajectory of the base flow from `0` to `1`, the linearized operator
-`ξ ↦ ξ' - a'(γ) ξ`, with `a(t) = C t (1 - t²)`, is Fredholm. -/
+/-- Along a trajectory of the base flow from $`0` to $`1`, the linearized operator
+$`\xi \mapsto \xi' - a'(\gamma) \xi`, with $`a(t) = C t (1 - t^2)`, is Fredholm. -/
 theorem isFredholm_trajectoryOperator_intervalBasePotential
     (hγ : IsIntegralCurve γ (fun _ t ↦ -∇ (intervalBasePotential C) t))
     (hbot : Tendsto γ atBot (𝓝 0)) (htop : Tendsto γ atTop (𝓝 1))
@@ -64,9 +68,9 @@ theorem isFredholm_trajectoryOperator_intervalBasePotential
     (isNondegenerateCriticalPoint_intervalBasePotential_zero hC)
     (isNondegenerateCriticalPoint_intervalBasePotential_one hC) hbot htop hAL
 
-/-- **The base operator has index one.** Along a trajectory of the base flow from
-`0` to `1`, the linearized operator `ξ ↦ ξ' - a'(γ) ξ` has index `1`, the drop of the Morse index
-from the maximum `0` to the minimum `1`. -/
+/-- *The base operator has index one.* Along a trajectory of the base flow from $`0` to $`1`, the
+linearized operator $`\xi \mapsto \xi' - a'(\gamma) \xi` has index $`1`, the drop of the Morse index
+from the maximum $`0` to the minimum $`1`. -/
 theorem index_trajectoryOperator_intervalBasePotential
     (hγ : IsIntegralCurve γ (fun _ t ↦ -∇ (intervalBasePotential C) t))
     (hbot : Tendsto γ atBot (𝓝 0)) (htop : Tendsto γ atTop (𝓝 1))
@@ -80,9 +84,9 @@ theorem index_trajectoryOperator_intervalBasePotential
     morseIndex_intervalBasePotential_zero hC, morseIndex_intervalBasePotential_one hC.le]
   simp
 
-/-- **The kernel of the base operator is spanned by the velocity.** Along a trajectory `γ` of
-the base flow from `0` to `1`, the kernel of `ξ ↦ ξ' - a'(γ) ξ` on `W^{1,2}(ℝ, ℝ)` is the line
-through the element whose value is `γ'`. -/
+/-- *The kernel of the base operator is spanned by the velocity.* Along a trajectory {lean}`γ` of
+the base flow from $`0` to $`1`, the kernel of $`\xi \mapsto \xi' - a'(\gamma) \xi` on
+$`W^{1,2}(\mathbb{R}, \mathbb{R})` is the line through the element whose value is $`\gamma'`. -/
 theorem exists_ker_trajectoryOperator_intervalBasePotential_eq_span
     (hγ : IsIntegralCurve γ (fun _ t ↦ -∇ (intervalBasePotential C) t))
     (hbot : Tendsto γ atBot (𝓝 0)) (htop : Tendsto γ atTop (𝓝 1))
@@ -96,9 +100,9 @@ theorem exists_ker_trajectoryOperator_intervalBasePotential_eq_span
   hγ.exists_ker_trajectoryOperator_hessianOperator_eq_span (Module.finrank_self ℝ)
     (contDiff_intervalBasePotential C) hbot htop zero_ne_one hAL
 
-/-- **The base operator is onto.** Along a trajectory of the base flow from `0` to
-`1`, the linearized operator `ξ ↦ ξ' - a'(γ) ξ` from `W^{1,2}(ℝ, ℝ)` to `L²(ℝ, ℝ)` is
-surjective. -/
+/-- *The base operator is onto.* Along a trajectory of the base flow from $`0` to $`1`, the
+linearized operator $`\xi \mapsto \xi' - a'(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, \mathbb{R})` to
+$`L^2(\mathbb{R}, \mathbb{R})` is surjective. -/
 theorem surjective_trajectoryOperator_intervalBasePotential
     (hγ : IsIntegralCurve γ (fun _ t ↦ -∇ (intervalBasePotential C) t))
     (hbot : Tendsto γ atBot (𝓝 0)) (htop : Tendsto γ atTop (𝓝 1))
@@ -112,9 +116,9 @@ theorem surjective_trajectoryOperator_intervalBasePotential
     (isNondegenerateCriticalPoint_intervalBasePotential_one hC.ne') hbot htop zero_ne_one hAL).2
     (by rw [morseIndex_intervalBasePotential_zero hC, morseIndex_intervalBasePotential_one hC.le])
 
-/-- **The adjoint of the base operator is injective.** Along a trajectory of the
-base flow from `0` to `1`, the formal adjoint `-d/ds - a'(γ)` of the linearized operator has
-trivial kernel on `W^{1,2}(ℝ, ℝ)`: the kernel of `ξ ↦ ξ' + a'(γ) ξ` vanishes. -/
+/-- *The adjoint of the base operator is injective.* Along a trajectory of the base flow from $`0`
+to $`1`, the formal adjoint $`-d/ds - a'(\gamma)` of the linearized operator has trivial kernel on
+$`W^{1,2}(\mathbb{R}, \mathbb{R})`: the kernel of $`\xi \mapsto \xi' + a'(\gamma) \xi` vanishes. -/
 theorem ker_trajectoryOperator_neg_intervalBasePotential_eq_bot
     (hγ : IsIntegralCurve γ (fun _ t ↦ -∇ (intervalBasePotential C) t))
     (hbot : Tendsto γ atBot (𝓝 0)) (htop : Tendsto γ atTop (𝓝 1))
@@ -131,9 +135,9 @@ theorem ker_trajectoryOperator_neg_intervalBasePotential_eq_bot
     (isFredholm_trajectoryOperator_intervalBasePotential hγ hbot htop hAL).isClosed_range).1
     (surjective_trajectoryOperator_intervalBasePotential hγ hbot htop hAL)
 
-/-- **The base operator at `0` is invertible.** For `C ≠ 0`, the linearized operator at
-the constant trajectory at `0`, which is `ξ ↦ ξ' - C ξ`, is a bijection from `W^{1,2}(ℝ, ℝ)` onto
-`L²(ℝ, ℝ)`. -/
+/-- *The base operator at $`0` is invertible.* For $`C \ne 0`, the linearized operator at the
+constant trajectory at $`0`, which is $`\xi \mapsto \xi' - C \xi`, is a bijection from
+$`W^{1,2}(\mathbb{R}, \mathbb{R})` onto $`L^2(\mathbb{R}, \mathbb{R})`. -/
 theorem bijective_trajectoryOperator_intervalBasePotential_zero (hC : C ≠ 0)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
       fun _ ↦ hessianOperator (intervalBasePotential C) 0) :
@@ -141,9 +145,9 @@ theorem bijective_trajectoryOperator_intervalBasePotential_zero (hC : C ≠ 0)
   IsNondegenerateCriticalPoint.bijective_trajectoryOperator_hessianOperator
     (isNondegenerateCriticalPoint_intervalBasePotential_zero hC) hAL
 
-/-- **The base operator at `1` is invertible.** For `C ≠ 0`, the linearized operator at
-the constant trajectory at `1`, which is `ξ ↦ ξ' + 2 C ξ`, is a bijection from `W^{1,2}(ℝ, ℝ)`
-onto `L²(ℝ, ℝ)`. -/
+/-- *The base operator at $`1` is invertible.* For $`C \ne 0`, the linearized operator at the
+constant trajectory at $`1`, which is $`\xi \mapsto \xi' + 2 C \xi`, is a bijection from
+$`W^{1,2}(\mathbb{R}, \mathbb{R})` onto $`L^2(\mathbb{R}, \mathbb{R})`. -/
 theorem bijective_trajectoryOperator_intervalBasePotential_one (hC : C ≠ 0)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
       fun _ ↦ hessianOperator (intervalBasePotential C) 1) :

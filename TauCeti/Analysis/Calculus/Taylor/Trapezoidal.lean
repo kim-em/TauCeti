@@ -16,30 +16,35 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.Taylor.Partitions
 
+set_option doc.verso true
+
 /-!
 # Trapezoidal residuals with a small-oscillation second derivative
 
-For a function `f` of a real variable with values in a real normed space, the trapezoidal value
-of its derivative on a step from `x` to `y` is `((y - x) / 2) • (f' x + f' y)`, and its
-trapezoidal residual is the difference with the increment `f y - f x`. If `f''` stays within `ε`
-of `f'' x` between `x` and `y`, the residual has norm at most `ε / 2 * (y - x) ^ 2`. No
-continuity of `f''` is needed for this bound. Hence, for a real function `f` of class C² near a
-compact set, the residual is `o((y - x) ^ 2)` uniformly over steps
-starting in the set.
+For a function $`f` of a real variable with values in a real normed space, the trapezoidal value of
+its derivative on a step from $`x` to $`y` is $`((y - x) / 2) \cdot (f' x + f' y)`, and its
+trapezoidal residual is the difference with the increment $`f(y) - f(x)`. If $`f''` stays within
+$`\varepsilon` of $`f''(x)` between $`x` and $`y`, the residual has norm at most
+$`\varepsilon / 2 \cdot (y - x)^2`. No continuity of $`f''` is needed for this bound. Hence, for a
+real function $`f` of class C² near a compact set, the residual is $`o((y - x)^2)` uniformly over
+steps starting in the set.
 
-Summed along finite grids, the residuals have a vanishing total whenever the largest increment
-tends to zero and the quadratic sums stay bounded, with no bound on the number of grid points.
-Along a continuous path sampled at grids of vanishing mesh, this says that the symmetric-endpoint
-sums `Σ (f' x_i + f' x_{i+1}) / 2 * (x_{i+1} - x_i)` converge to `f x_n - f x_0` whenever the
+Summed along finite grids, the residuals have a vanishing total whenever the largest increment tends
+to zero and the quadratic sums stay bounded, with no bound on the number of grid points. Along a
+continuous path sampled at grids of vanishing mesh, this says that the symmetric-endpoint sums
+$`\Sigma(f'(x_i) + f'(x_{i+1})) / 2 \cdot (x_{i+1} - x_i)` converge to $`f x_n - f x_0` whenever the
 quadratic sums stay bounded. These are the deterministic estimates behind the convergence of
 Stratonovich symmetric sums along Brownian partitions to the ordinary chain rule.
 
-The accumulated estimates instantiate `TauCeti.tendsto_sum_of_forall_abs_le_mul_sq` and
-`TauCeti.tendsto_sum_of_forall_abs_le_mul_sq_of_continuousOn`, as do the second-order Taylor
-sums `TauCeti.tendsto_sub_sum_taylor_two` and `TauCeti.tendsto_sub_sum_taylor_two_of_continuousOn`.
-The trapezoidal-rule bound under a bounded second derivative of the integrand is Mathlib's
-`trapezoidal_error_le`, and the sharp bound under a Lipschitz second derivative of `f` is
-`TauCeti.norm_sub_sub_smul_add_le_of_lipschitzOnWith`. Here the integrand `f'` is only `C¹`.
+The accumulated estimates instantiate {name}`TauCeti.tendsto_sum_of_forall_abs_le_mul_sq` and
+{name}`TauCeti.tendsto_sum_of_forall_abs_le_mul_sq_of_continuousOn`, as do the second-order Taylor
+sums {name}`TauCeti.tendsto_sub_sum_taylor_two` and
+{name}`TauCeti.tendsto_sub_sum_taylor_two_of_continuousOn`. The trapezoidal-rule bound under a
+bounded second derivative of the integrand is Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.IntervalIntegral.TrapezoidalRule")}`trapezoidal_error_le`,
+and the sharp bound under a Lipschitz second derivative of $`f` is
+{name (scope := "TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv")}`TauCeti.norm_sub_sub_smul_add_le_of_lipschitzOnWith`.
+Here the integrand $`f'` is only $`C^1`.
 -/
 
 public section
@@ -49,10 +54,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **The trapezoidal residual under small oscillation of the second derivative.** If `f` has
-derivative `f'` and `f'` has derivative `f''` within `[[x, y]]` at every point of `[[x, y]]`,
-and `f''` stays within `ε` of `f'' x` there, then
-`‖((y - x) / 2) • (f' x + f' y) - (f y - f x)‖ ≤ ε / 2 * (y - x) ^ 2`. -/
+/-- *The trapezoidal residual under small oscillation of the second derivative.* If {lean}`f` has
+derivative {lean}`f'` and {lean}`f'` has derivative {lean}`f''` within $`[[x, y]]` at every point of
+$`[[x, y]]`, and {lean}`f''` stays within {lean}`ε` of {lean}`f'' x` there, then
+{lean}`‖((y - x) / 2) • (f' x + f' y) - (f y - f x)‖ ≤ ε / 2 * (y - x) ^ 2`. -/
 theorem norm_trapezoidal_sub_le_of_norm_sub_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f f' f'' : ℝ → E} {x y ε : ℝ}
     (hf : ∀ z ∈ uIcc x y, HasDerivWithinAt f (f' z) (uIcc x y) z)
@@ -101,9 +106,10 @@ theorem norm_trapezoidal_sub_le_of_norm_sub_le {E : Type*} [NormedAddCommGroup E
   · simp only [sq_abs, Nat.cast_one, one_add_one_eq_two]
     ring
 
-/-- **The uniform trapezoidal residual.** For `f` of class C² near a compact set `s`, the
-trapezoidal residual of a step from a point of `s` is at most `ε (y - x) ^ 2` once the step is
-short enough, uniformly over starting points in `s`. The endpoint `y` need not lie in `s`. -/
+/-- *The uniform trapezoidal residual.* For {lean}`f` of class C² near a compact set {lean}`s`, the
+trapezoidal residual of a step from a point of {lean}`s` is at most $`\varepsilon (y - x)^2` once
+the step is short enough, uniformly over starting points in {lean}`s`. The endpoint $`y` need not
+lie in {lean}`s`. -/
 theorem exists_pos_forall_abs_trapezoidal_sub_le_of_isCompact {f : ℝ → ℝ} {s : Set ℝ}
     (hf : ∀ z ∈ s, ContDiffAt ℝ 2 f z) (hs : IsCompact s) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ x ∈ s, ∀ y, |y - x| < δ →

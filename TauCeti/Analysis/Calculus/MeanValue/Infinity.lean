@@ -14,21 +14,26 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Behaviour at infinity from the decay of the derivative
 
-Let `f` be a map from a real normed space `E`, differentiable outside a bounded set, whose
-derivative decays like a power of `‖x‖`. This file integrates such a bound out to infinity.
+Let $`f` be a map from a real normed space $`E`, differentiable outside a bounded set, whose
+derivative decays like a power of $`\|x\|`. This file integrates such a bound out to infinity.
 
-* If `Df(x) = O(‖x‖ ^ (-τ - 1))` with `τ > 0`, and `E` is an inner product space of rank at least
-  two, then `f` has a limit `a` at infinity, and `f(x) - a = O(‖x‖ ^ (-τ))`
-  (`TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`). Along each ray this is the convergence of
-  `∫^∞ ρ ^ (-τ - 1) dρ`; two rays are joined along a sphere of radius `r`, which costs
-  `O(r · r ^ (-τ - 1))`. In dimension one the exterior of a ball is disconnected and the statement
-  fails: the sign function on `ℝ ∖ {0}` has zero derivative and no limit.
-* If `Df(x) = O(‖x‖ ^ (σ - 1))` with `σ > 0`, and `E` is proper, then `f(x) = O(‖x‖ ^ σ)`
-  (`TauCeti.isBigO_rpow_of_isBigO_fderiv`), by integrating along rays from a fixed sphere.
+* If $`Df(x) = O(\|x\|^{-\tau - 1})` with $`\tau > 0`, and $`E` is an inner product space of rank at
+  least two, then $`f` has a limit $`a` at infinity, and $`f(x) - a = O(\|x\|^{-\tau})`
+  ({forward}`TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`). Along each ray this is the
+  convergence of $`\int^\infty \rho^{-\tau - 1} \, d\rho`; two rays are joined along a sphere of
+  radius $`r`, which costs $`O(r \cdot r^{-\tau - 1})`. In dimension one the exterior of a ball is
+  disconnected and the statement fails: the sign function on $`\mathbb{R} \setminus \{0\}` has zero
+  derivative and no limit.
+* If $`Df(x) = O(\|x\|^{\sigma - 1})` with $`\sigma > 0`, and $`E` is proper, then
+  $`f(x) = O(\|x\|^{\sigma})` ({forward}`TauCeti.isBigO_rpow_of_isBigO_fderiv`), by integrating
+  along rays from a fixed sphere.
 
 Both are used for maps whose derivative is close to a constant at infinity, such as the change of
 coordinates between two asymptotically Euclidean coordinate systems, to recover the map itself
@@ -36,19 +41,21 @@ from its derivative up to a constant.
 
 ## Main results
 
-* `TauCeti.exists_forall_norm_fderiv_le_of_isBigO`: differentiability near infinity and
-  `Df(x) = O(‖x‖ ^ β)` as explicit bounds `‖Df(z)‖ ≤ C ‖z‖ ^ β` outside a ball, the hypotheses of
-  the quantitative statements below.
-* `TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_ray`: the increment of `f` along a ray.
-* `TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_radial`: for `Df = O(‖x‖ ^ (-τ - 1))`, the
-  increment `‖f z - f ((r / ‖z‖) z)‖ ≤ C / τ r ^ (-τ)` from the sphere of radius `r` out to `z`.
-* `TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_chord`: the increment of `f` along a nonacute
-  chord of the sphere of radius `r`, in an inner product space.
-* `TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow`: the quantitative form of the first statement,
-  `‖f x - f y‖ ≤ C (2 / τ + 2 ^ (3 + τ)) r ^ (-τ)` for `‖x‖, ‖y‖ ≥ r`.
-* `TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`: `f` converges at infinity at rate
-  `‖x‖ ^ (-τ)`.
-* `TauCeti.isBigO_rpow_of_isBigO_fderiv`: `f` grows at most like `‖x‖ ^ σ`.
+* {forward}`TauCeti.exists_forall_norm_fderiv_le_of_isBigO`: differentiability near infinity and
+  $`Df(x) = O(\|x\|^{\beta})` as explicit bounds $`\|Df(z)\| \le C \|z\|^{\beta}` outside a ball,
+  the hypotheses of the quantitative statements below.
+* {forward}`TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_ray`: the increment of $`f` along a
+  ray.
+* {forward}`TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_radial`: for
+  $`Df = O(\|x\|^{-\tau - 1})`, the increment $`\|f z - f ((r / \|z\|) z)\| \le C / \tau r^{-\tau}`
+  from the sphere of radius $`r` out to $`z`.
+* {forward}`TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow_chord`: the increment of $`f` along a
+  nonacute chord of the sphere of radius $`r`, in an inner product space.
+* {forward}`TauCeti.norm_image_sub_le_of_norm_fderiv_le_rpow`: the quantitative form of the first
+  statement, $`\|f x - f y\| \le C (2 / \tau + 2^{3 + \tau}) r^{-\tau}` for $`\|x\|, \|y\| \ge r`.
+* {forward}`TauCeti.exists_isBigO_sub_rpow_of_isBigO_fderiv`: $`f` converges at infinity at rate
+  $`\|x\|^{-\tau}`.
+* {forward}`TauCeti.isBigO_rpow_of_isBigO_fderiv`: $`f` grows at most like $`\|x\|^{\sigma}`.
 -/
 
 public section
@@ -64,9 +71,10 @@ section NormedSpace
 
 variable [NormedSpace ℝ E]
 
-/-- **The increment of `f` along a ray.** If `‖Df(z)‖ ≤ C ‖z‖ ^ β` for `‖z‖ > R ≥ 0`, with
-`β ≠ -1`, then along a unit vector `θ` and for `R < a ≤ b`,
-`‖f (b θ) - f (a θ)‖ ≤ C (b ^ (β + 1) - a ^ (β + 1)) / (β + 1)`, the integral of the bound. -/
+/-- *The increment of {lean}`f` along a ray.* If $`\|Df(z)\| \le C \|z\|^{\beta}` for
+$`\|z\| > R \ge 0`, with $`\beta \ne -1`, then along a unit vector {lean}`θ` and for $`R < a \le b`,
+$`\|f (b \theta) - f (a \theta)\| \le C (b^{\beta + 1} - a^{\beta + 1}) / (\beta + 1)`, the integral
+of the bound. -/
 theorem norm_image_sub_le_of_norm_fderiv_le_rpow_ray {f : E → F} {C R β : ℝ} (hR : 0 ≤ R)
     (hβ : β ≠ -1) (hf : ∀ z : E, R < ‖z‖ → DifferentiableAt ℝ f z)
     (hC : ∀ z : E, R < ‖z‖ → ‖fderiv ℝ f z‖ ≤ C * ‖z‖ ^ β) {θ : E} (hθ : ‖θ‖ = 1) {a b : ℝ}
@@ -103,15 +111,15 @@ theorem norm_image_sub_le_of_norm_fderiv_le_rpow_ray {f : E → F} {C R β : ℝ
     (right_mem_Icc.2 hab)
   simpa using this
 
-/-- The unit vector `‖z‖⁻¹ • z` along a nonzero vector `z` has norm one, and `‖z‖` times it is
-`z`. -/
+/-- The unit vector {lean}`‖z‖⁻¹ • z` along a nonzero vector {lean}`z` has norm one, and $`\|z\|`
+times it is {lean}`z`. -/
 private theorem norm_inv_norm_smul_eq_one_and_smul_eq {z : E} (hz : z ≠ 0) :
     ‖‖z‖⁻¹ • z‖ = 1 ∧ ‖z‖ • ‖z‖⁻¹ • z = z :=
   ⟨by simpa using norm_smul_inv_norm (𝕜 := ℝ) hz, smul_inv_smul₀ (norm_ne_zero_iff.2 hz) z⟩
 
-/-- The increment of `f` along the ray from the sphere of radius `r` out to `z`: if
-`‖Df(z)‖ ≤ C ‖z‖ ^ (-τ - 1)` for `‖z‖ > R`, with `0 ≤ R < r`, then
-`‖f z - f ((r / ‖z‖) z)‖ ≤ C / τ r ^ (-τ)` for `‖z‖ ≥ r`. -/
+/-- The increment of {lean}`f` along the ray from the sphere of radius {lean}`r` out to {lean}`z`:
+if $`\|Df(z)\| \le C \|z\|^{-\tau - 1}` for $`\|z\| > R`, with $`0 \le R < r`, then
+$`\|f z - f ((r / \|z\|) z)\| \le C / \tau r^{-\tau}` for $`\|z\| \ge r`. -/
 theorem norm_image_sub_le_of_norm_fderiv_le_rpow_radial {f : E → F}
     {C R τ : ℝ} (hτ : 0 < τ) (hR : 0 ≤ R) (hC0 : 0 ≤ C)
     (hf : ∀ z : E, R < ‖z‖ → DifferentiableAt ℝ f z)
@@ -131,10 +139,10 @@ theorem norm_image_sub_le_of_norm_fderiv_le_rpow_radial {f : E → F}
   rw [heq]
   linarith [mul_nonneg (div_nonneg hC0 hτ.le) (Real.rpow_nonneg hz0.le (-τ))]
 
-/-- **Explicit bounds from asymptotic ones.** Differentiability near infinity and
-`Df(x) = O(‖x‖ ^ β)`, as explicit bounds outside a ball:
-for some `R ≥ 0` and `C ≥ 0`, `f` is differentiable at every `z` with `‖z‖ > R`, and
-`‖Df(z)‖ ≤ C ‖z‖ ^ β` there. -/
+/-- *Explicit bounds from asymptotic ones.* Differentiability near infinity and
+$`Df(x) = O(\|x\|^{\beta})`, as explicit bounds outside a ball:
+for some $`R \ge 0` and $`C \ge 0`, {lean}`f` is differentiable at every $`z` with $`\|z\| > R`, and
+$`\|Df(z)\| \le C \|z\|^{\beta}` there. -/
 theorem exists_forall_norm_fderiv_le_of_isBigO {f : E → F} {β : ℝ}
     (hf : ∀ᶠ x in cobounded E, DifferentiableAt ℝ f x)
     (hdf : fderiv ℝ f =O[cobounded E] fun x ↦ ‖x‖ ^ β) :
@@ -154,9 +162,9 @@ section InnerProductSpace
 
 variable [InnerProductSpace ℝ E]
 
-/-- The increment of `f` along a nonacute chord of the sphere of radius `r`: if
-`‖Df(z)‖ ≤ C ‖z‖ ^ β` for `‖z‖ > R` with `β ≤ 0`, and `2 R < r`, then
-`‖f w - f a‖ ≤ 2 r C (r / 2) ^ β`. -/
+/-- The increment of {lean}`f` along a nonacute chord of the sphere of radius {lean}`r`: if
+$`\|Df(z)\| \le C \|z\|^{\beta}` for $`\|z\| > R` with $`\beta \le 0`, and {lean}`2 * R < r`, then
+$`\|f w - f a\| \le 2 r C (r / 2)^{\beta}`. -/
 theorem norm_image_sub_le_of_norm_fderiv_le_rpow_chord {f : E → F} {C R β : ℝ}
     (hβ : β ≤ 0) (hC0 : 0 ≤ C) (hf : ∀ z : E, R < ‖z‖ → DifferentiableAt ℝ f z)
     (hC : ∀ z : E, R < ‖z‖ → ‖fderiv ℝ f z‖ ≤ C * ‖z‖ ^ β) {a w : E} {r : ℝ} (hRr : 2 * R < r)
@@ -175,10 +183,10 @@ theorem norm_image_sub_le_of_norm_fderiv_le_rpow_chord {f : E → F} {C R β : �
     _ ≤ C * (r / 2) ^ β * (2 * r) := by gcongr
     _ = 2 * r * (C * (r / 2) ^ β) := by ring
 
-/-- **Increments of `f` at infinity from the decay of its derivative.** In a real inner product
-space of rank at least two, if `‖Df(z)‖ ≤ C ‖z‖ ^ (-τ - 1)` for `‖z‖ > R ≥ 0`, with
-`τ > 0`, then for `2 R < r` and `‖x‖, ‖y‖ ≥ r`,
-`‖f x - f y‖ ≤ C (2 / τ + 2 ^ (3 + τ)) r ^ (-τ)`. -/
+/-- *Increments of {lean}`f` at infinity from the decay of its derivative.* In a real inner product
+space of rank at least two, if $`\|Df(z)\| \le C \|z\|^{-\tau - 1}` for $`\|z\| > R \ge 0`, with
+$`\tau > 0`, then for {lean}`2 * R < r` and $`\|x\|, \|y\| \ge r`,
+$`\|f x - f y\| \le C (2 / \tau + 2^{3 + \tau}) r^{-\tau}`. -/
 theorem norm_image_sub_le_of_norm_fderiv_le_rpow (hE : 1 < Module.rank ℝ E) {f : E → F}
     {C R τ : ℝ} (hτ : 0 < τ) (hR : 0 ≤ R) (hf : ∀ z : E, R < ‖z‖ → DifferentiableAt ℝ f z)
     (hC : ∀ z : E, R < ‖z‖ → ‖fderiv ℝ f z‖ ≤ C * ‖z‖ ^ (-τ - 1)) {r : ℝ} (hRr : 2 * R < r)
@@ -221,10 +229,10 @@ theorem norm_image_sub_le_of_norm_fderiv_le_rpow (hE : 1 < Module.rank ℝ E) {f
         · rw [norm_sub_rev]; exact hray y hy
     _ = C * (2 / τ + 2 ^ (3 + τ)) * r ^ (-τ) := by rw [h2]; ring
 
-/-- **A map whose derivative decays faster than `‖x‖⁻¹` converges at infinity.** In a real inner
-product space of rank at least two, if `f` is differentiable near infinity and
-`Df(x) = O(‖x‖ ^ (-τ - 1))` with `τ > 0`, then `f` has a limit `a` at infinity, and
-`f(x) - a = O(‖x‖ ^ (-τ))`. -/
+/-- *A map whose derivative decays faster than $`\|x\|^{-1}` converges at infinity.* In a real inner
+product space of rank at least two, if {lean}`f` is differentiable near infinity and
+$`Df(x) = O(\|x\|^{-\tau - 1})` with $`\tau > 0`, then {lean}`f` has a limit $`a` at infinity, and
+$`f(x) - a = O(\|x\|^{-\tau})`. -/
 theorem exists_isBigO_sub_rpow_of_isBigO_fderiv [CompleteSpace F] (hE : 1 < Module.rank ℝ E)
     {f : E → F} {τ : ℝ} (hτ : 0 < τ) (hf : ∀ᶠ x in cobounded E, DifferentiableAt ℝ f x)
     (hdf : fderiv ℝ f =O[cobounded E] fun x ↦ ‖x‖ ^ (-τ - 1)) :
@@ -257,9 +265,9 @@ theorem exists_isBigO_sub_rpow_of_isBigO_fderiv [CompleteSpace F] (hE : 1 < Modu
 
 end InnerProductSpace
 
-/-- **A map whose derivative is `O(‖x‖ ^ (σ - 1))` is `O(‖x‖ ^ σ)`.** On a proper
-real normed space, if `f` is differentiable near infinity and `Df(x) = O(‖x‖ ^ (σ - 1))` with
-`σ > 0`, then `f(x) = O(‖x‖ ^ σ)`. -/
+/-- *A map whose derivative is $`O(\|x\|^{\sigma - 1})` is $`O(\|x\|^{\sigma})`.* On a proper real
+normed space, if {lean}`f` is differentiable near infinity and $`Df(x) = O(\|x\|^{\sigma - 1})` with
+$`\sigma > 0`, then $`f(x) = O(\|x\|^{\sigma})`. -/
 theorem isBigO_rpow_of_isBigO_fderiv [NormedSpace ℝ E] [ProperSpace E] {f : E → F} {σ : ℝ}
     (hσ : 0 < σ) (hf : ∀ᶠ x in cobounded E, DifferentiableAt ℝ f x)
     (hdf : fderiv ℝ f =O[cobounded E] fun x ↦ ‖x‖ ^ (σ - 1)) :

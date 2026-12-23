@@ -12,19 +12,22 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Integral.Semicontinuity
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 
+set_option doc.verso true
+
 /-!
 # Lower semicontinuity of quadratic actions
 
-When positions converge uniformly in a compact set and velocities converge weakly in `L²`,
+When positions converge uniformly in a compact set and velocities converge weakly in $`L^2`,
 an upper bound for the quadratic actions passes to the limit. The kinetic field is
 nonnegative on the diagonal, and both coefficients are continuous on the compact strip.
 The result also applies to finite sums on different ordered intervals.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 7.2.
-* The reduced-action developments in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 7.2.
+* The reduced-action developments in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -94,7 +97,7 @@ theorem exists_quadraticAction_lower_comparison
       add_le_add_left hn (∫ s in Icc a b, V (s, z n s))
 
 /-- An eventually valid upper bound on quadratic actions passes to the limit under uniform
-position convergence in a compact set and weak velocity convergence in `L²`. -/
+position convergence in a compact set and weak velocity convergence in $`L^2`. -/
 theorem quadraticAction_le_of_tendsto
     {G : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ℝ × E → ℝ}
     {a b : ℝ} (hab : a ≤ b) {K : Set E} (hK : IsCompact K)
@@ -113,7 +116,7 @@ theorem quadraticAction_le_of_tendsto
   exact le_of_tendsto_of_tendsto hl he ((hle.and hbound).mono fun _ hn ↦ hn.1.trans hn.2)
 
 /-- Upper bounds on finite sums of quadratic actions pass to the limit if each position
-converges uniformly in a compact set and each velocity converges weakly in `L²`. -/
+converges uniformly in a compact set and each velocity converges weakly in $`L^2`. -/
 theorem sum_quadraticAction_le_of_tendsto {ι : Type*} (S : Finset ι)
     {G : ι → ℝ × E → E →L[ℝ] E →L[ℝ] ℝ} {V : ι → ℝ × E → ℝ}
     {a b : ι → ℝ} (hab : ∀ i ∈ S, a i ≤ b i)

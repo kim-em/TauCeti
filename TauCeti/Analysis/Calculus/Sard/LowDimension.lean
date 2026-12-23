@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import TauCeti.Analysis.Calculus.FDeriv.Dimension
 import TauCeti.MeasureTheory.Measure.Haar.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's lemma when the source has smaller dimension
@@ -19,30 +22,30 @@ particular, the whole range is null.
 
 Every derivative in this dimension range is nonsurjective, so the range is exactly the set of
 critical values. The proof uses the Hausdorff-dimension route already developed in Mathlib:
-`DifferentiableOn.dimH_image_le` says that differentiable maps do not increase dimension, and
-`Measure.addHaar_eq_zero_of_dimH_lt_finrank` turns the strict dimension bound into nullity for every
-normalization of additive Haar measure.
+{name}`DifferentiableOn.dimH_image_le` says that differentiable maps do not increase dimension, and
+{name (full := MeasureTheory.Measure.addHaar_eq_zero_of_dimH_lt_finrank)}`Measure.addHaar_eq_zero_of_dimH_lt_finrank`
+turns the strict dimension bound into nullity for every normalization of additive Haar measure.
 
 Together with the equal-dimensional case, this isolates the higher-regularity Morse--Sard argument
 to the remaining case where the source dimension is larger.
 
 ## Main declarations
 
-* `DifferentiableOn.addHaar_image_eq_zero_of_dimH_lt_finrank`: a differentiable map on a
+* {forward}`DifferentiableOn.addHaar_image_eq_zero_of_dimH_lt_finrank`: a differentiable map on a
   set of sufficiently small Hausdorff dimension sends it to an additive-Haar-null set.
-* `DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`: a map differentiable on a
+* {forward}`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`: a map differentiable on a
   set in a strictly lower-dimensional space sends that set to an additive-Haar-null set.
-* `Differentiable.addHaar_range_eq_zero_of_finrank_lt_finrank`: the whole range of such a
+* {forward}`Differentiable.addHaar_range_eq_zero_of_finrank_lt_finrank`: the whole range of such a
   map is additive-Haar-null.
-* `TauCeti.not_surjective_fderiv_of_finrank_lt_finrank`: every derivative in this dimension range
-  is nonsurjective.
-* `TauCeti.setOf_not_surjective_fderiv_eq_univ_of_finrank_lt_finrank`: every point belongs to the
-  critical locus in this dimension range.
-* `Differentiable.addHaar_image_not_surjective_fderiv_eq_zero_of_finrank_lt_finrank`: the
+* {name}`TauCeti.not_surjective_fderiv_of_finrank_lt_finrank`: every derivative in this dimension
+  range is nonsurjective.
+* {name}`TauCeti.setOf_not_surjective_fderiv_eq_univ_of_finrank_lt_finrank`: every point belongs to
+  the critical locus in this dimension range.
+* {forward}`Differentiable.addHaar_image_not_surjective_fderiv_eq_zero_of_finrank_lt_finrank`: the
   critical values are additive-Haar-null, in the form used by Sard's theorem.
 
 The Hausdorff-dimension argument follows the one used for the lower-dimensional Sard corollary in
-Mathlib's `Topology.MetricSpace.HausdorffDimension`.
+Mathlib's {module}`Mathlib.Topology.MetricSpace.HausdorffDimension`.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSp
 /-- A differentiable map on a set of Hausdorff dimension strictly smaller than the dimension of
 the codomain sends that set to an additive-Haar-null set.
 
-The source may be any real normed space, the codomain may carry an arbitrary norm, and `ν` may be
-any normalization of additive Haar measure. -/
+The source may be any real normed space, the codomain may carry an arbitrary norm, and {lean}`ν` may
+be any normalization of additive Haar measure. -/
 theorem DifferentiableOn.addHaar_image_eq_zero_of_dimH_lt_finrank {s : Set E} {f : E → F}
     (ν : Measure F) [IsAddHaarMeasure ν]
     (hf : DifferentiableOn ℝ f s) (hsF : dimH s < finrank ℝ F) : ν (f '' s) = 0 :=

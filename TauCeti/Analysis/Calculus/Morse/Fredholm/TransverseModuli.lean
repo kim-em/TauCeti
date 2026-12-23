@@ -9,54 +9,61 @@ public import TauCeti.Analysis.Calculus.Morse.Fredholm
 public import TauCeti.Analysis.Calculus.Morse.Fredholm.Moduli
 public import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the comparison of the two models of the transverse moduli of trajectories
 
-Let `f` be a `C^(n+2)` function, `n ≤ ∞`, on a finite-dimensional real inner product space `E`,
-with globally Lipschitz gradient, and let `γ` be a negative gradient trajectory from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. Morse
-homology describes the trajectories from `p` to `q` near `γ` in two ways: as the points of
-`W^u(p) ∩ W^s(q)`, in the finite-dimensional flow model, and as the paths `ξ ∈ W^{1,2}(ℝ, E)` for
-which `γ + ξ` is again a trajectory, in Schwarz's functional-analytic model. Evaluation at time
-`0`, `Φ(ξ) = γ 0 + ξ 0`, is a homeomorphism from the second set onto the first
-(`IsIntegralCurve.sobolevModuliHomeomorph`).
+Let $`f` be a $`C^{n+2}` function, $`n \le \infty`, on a finite-dimensional real inner product space
+$`E`, with globally Lipschitz gradient, and let $`\gamma` be a negative gradient trajectory from a
+nondegenerate critical point $`p` at $`-\infty` to a nondegenerate critical point $`q` at
+$`+\infty`. Morse homology describes the trajectories from $`p` to $`q` near $`\gamma` in two ways:
+as the points of $`W^u(p) \cap W^s(q)`, in the finite-dimensional flow model, and as the paths
+$`\xi \in W^{1,2}(\mathbb{R}, E)` for which $`\gamma + \xi` is again a trajectory, in Schwarz's
+functional-analytic model. Evaluation at time $`0`, $`\Phi(\xi) = \gamma 0 + \xi 0`, is a
+homeomorphism from the second set onto the first ({name}`IsIntegralCurve.sobolevModuliHomeomorph`).
 
-This file shows that `Φ` is smooth on the transverse moduli, and an immersion there. Suppose that
-the linearized operator `D_γ ξ = ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is onto. The
-implicit function theorem gives a chart `e` of the Sobolev moduli at `0`, with values in
-`ℝ^(ind p - ind q)`, whose inverse is `C^(n+1)` into `W^{1,2}(ℝ, E)` with derivative an
-isomorphism onto `ker D_γ`
-(`IsIntegralCurve.exists_openPartialHomeomorph_setOf_isIntegralCurve_neg_gradient`). Transported
-along `Φ`, it is a chart of `W^u(p) ∩ W^s(q)` at `γ 0`, in which `Φ` reads as the identity. Its
-inverse, followed by the inclusion into `E`, is `γ 0` plus the evaluation at time `0` of the inverse
-of `e`; evaluation is continuous and linear on `W^{1,2}(ℝ, E)`, so this is again `C^(n+1)`. Its
-derivative at `0` is the evaluation at time `0` on `ker D_γ`, which is injective, with image the
-space of initial values of the square-integrable solutions of the linearized equation
-`v' + Hess f(γ) v = 0`, by uniqueness of solutions of linear equations
-(`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty`).
+This file shows that $`\Phi` is smooth on the transverse moduli, and an immersion there. Suppose
+that the linearized operator $`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is onto. The implicit function theorem gives a
+chart $`e` of the Sobolev moduli at $`0`, with values in
+$`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`, whose inverse is $`C^{n+1}` into
+$`W^{1,2}(\mathbb{R}, E)` with derivative an isomorphism onto $`\ker D_{\gamma}`
+({name}`IsIntegralCurve.exists_openPartialHomeomorph_setOf_isIntegralCurve_neg_gradient`).
+Transported along $`\Phi`, it is a chart of $`W^u(p) \cap W^s(q)` at $`\gamma 0`, in which $`\Phi`
+reads as the identity. Its inverse, followed by the inclusion into $`E`, is $`\gamma 0` plus the
+evaluation at time $`0` of the inverse of $`e`; evaluation is continuous and linear on
+$`W^{1,2}(\mathbb{R}, E)`, so this is again $`C^{n+1}`. Its derivative at $`0` is the evaluation at
+time $`0` on $`\ker D_{\gamma}`, which is injective, with image the space of initial values of the
+square-integrable solutions of the linearized equation $`v' + \operatorname{Hess} f(\gamma) v = 0`,
+by uniqueness of solutions of linear equations
+({name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty`).
 
-So `Φ`, read in the chart `e`, is a `C^(n+1)` immersion of an open subset of `ℝ^(ind p - ind q)`
-into `E` at `0`, which is a homeomorphism onto a neighbourhood of `γ 0` in `W^u(p) ∩ W^s(q)`. When
-`γ` is the orbit of `γ 0`, the image of its derivative is the intersection of the tangent spaces of
-`W^u(p)` and `W^s(q)` at `γ 0`
-(`TauCeti.squareIntegrableSolutions_hessianOperator_negativeGradientFlow`),
-the tangent space of the submanifold `W^u(p) ∩ W^s(q)` of the flow model
-(`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_chart`).
+So $`\Phi`, read in the chart $`e`, is a $`C^{n+1}` immersion of an open subset of
+$`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}` into $`E` at $`0`, which is a
+homeomorphism onto a neighbourhood of $`\gamma 0` in $`W^u(p) \cap W^s(q)`. When $`\gamma` is the
+orbit of $`\gamma 0`, the image of its derivative is the intersection of the tangent spaces of
+$`W^u(p)` and $`W^s(q)` at $`\gamma 0`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.LinearizedTransversality")}`TauCeti.squareIntegrableSolutions_hessianOperator_negativeGradientFlow`),
+the tangent space of the submanifold $`W^u(p) \cap W^s(q)` of the flow model
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Transversality")}`TauCeti.IsNondegenerateCriticalPoint.exists_unstableSet_inter_stableSet_chart`).
 
 ## Main results
 
-* `IsIntegralCurve.exists_openPartialHomeomorph_contDiffAt_sobolevModuliHomeomorph`: the chart of
-  the Sobolev moduli is `C^(n+1)` into `W^{1,2}(ℝ, E)`, and transported along `Φ` it is a chart of
-  `W^u(p) ∩ W^s(q)` whose inverse is a `C^(n+1)` immersion into `E` at `γ 0`, with tangent space the
-  initial values of the square-integrable linearized solutions.
+* {forward}`IsIntegralCurve.exists_openPartialHomeomorph_contDiffAt_sobolevModuliHomeomorph`: the
+  chart of the Sobolev moduli is $`C^{n+1}` into $`W^{1,2}(\mathbb{R}, E)`, and transported along
+  $`\Phi` it is a chart of $`W^u(p) \cap W^s(q)` whose inverse is a $`C^{n+1}` immersion into $`E`
+  at $`\gamma 0`, with tangent space the initial values of the square-integrable linearized
+  solutions.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (the trajectory section and the comparison of its zero set with the intersection of the unstable
   and stable manifolds).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 10 (the space of trajectories as the zero set of a Fredholm section).
 -/
 
@@ -72,22 +79,25 @@ namespace IsIntegralCurve
 
 open TauCeti TauCeti.WeakDerivStep
 
-/-- **The comparison of the two models of the trajectories is smooth on the transverse moduli.**
-Let `f` be a `C^(n+2)` function, `n ≤ ∞`, on a finite-dimensional real inner product space, with
-globally Lipschitz gradient, and let `γ` be a negative gradient trajectory from a nondegenerate
-critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`, along which the
-linearized operator `ξ ↦ ξ' + Hess f(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is onto. Then
-there is a chart `e` at `0` of the paths `ξ ∈ W^{1,2}(ℝ, E)` for which `γ + ξ` is a trajectory,
-with values in `ℝ^(ind p - ind q)`, such that
+/-- *The comparison of the two models of the trajectories is smooth on the transverse moduli.* Let
+{lean}`f` be a $`C^{n+2}` function, $`n \le \infty`, on a finite-dimensional real inner product
+space, with globally Lipschitz gradient, and let {lean}`γ` be a negative gradient trajectory from a
+nondegenerate critical point {lean}`p` at $`-\infty` to a nondegenerate critical point {lean}`q` at
+$`+\infty`, along which the linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is onto. Then there is a chart $`e` at $`0` of the paths
+$`\xi \in W^{1,2}(\mathbb{R}, E)` for which $`\gamma + \xi` is a trajectory, with values in
+$`\mathbb{R}^{\operatorname{ind}(p) - \operatorname{ind}(q)}`, such that
 
-* the inverse of `e`, followed by the inclusion into `W^{1,2}(ℝ, E)`, is `C^(n+1)` at `0`;
-* the transport of `e` along the evaluation homeomorphism `Φ` onto `W^u(p) ∩ W^s(q)`
-  (`IsIntegralCurve.sobolevModuliHomeomorph`) is a chart of `W^u(p) ∩ W^s(q)` whose inverse,
-  followed by the inclusion into `E`, is `C^(n+1)` at `0`, with injective derivative there whose
-  image is the space of initial values of the square-integrable solutions of
-  `v' + Hess f(γ) v = 0`.
+* the inverse of $`e`, followed by the inclusion into $`W^{1,2}(\mathbb{R}, E)`, is $`C^{n+1}` at
+  $`0`;
+* the transport of $`e` along the evaluation homeomorphism $`\Phi` onto $`W^u(p) \cap W^s(q)`
+  ({name}`IsIntegralCurve.sobolevModuliHomeomorph`) is a chart of $`W^u(p) \cap W^s(q)` whose
+  inverse, followed by the inclusion into {lean}`E`, is $`C^{n+1}` at $`0`, with injective
+  derivative there whose image is the space of initial values of the square-integrable solutions of
+  $`v' + \operatorname{Hess} f(\gamma) v = 0`.
 
-In these two charts `Φ` is the identity. -/
+In these two charts $`\Phi` is the identity. -/
 theorem exists_openPartialHomeomorph_contDiffAt_sobolevModuliHomeomorph {n : ℕ∞}
     (hγ : IsIntegralCurve γ fun _ x ↦ -∇ f x) (hf : ContDiff ℝ (n + 2) f)
     (hL : LipschitzWith K (∇ f)) (hp : IsNondegenerateCriticalPoint f p)

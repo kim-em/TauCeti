@@ -10,15 +10,20 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Parametrized disks and flatness along their chords
 
 The mean value estimate raises the order of flatness along a parametrized disk by one.
 
 Adapted from [KLS](https://github.com/human-ai-mathematics/kls-lean) at commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`, `formalization/FunctionalInequalities/Analysis/Sard/`.
+[65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/](https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard).
 The decomposition follows A. Norton, *A critical set with nonnull image has large Hausdorff
 dimension*, Trans. Amer. Math. Soc. 296 (1986), Section 4, in its integer-regularity case.
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
 -/
 
 public section
@@ -32,13 +37,13 @@ namespace TauCeti.MorseSard
 
 variable {n p k : ℕ}
 
-/-- A `C¹` parametrized disk with antilipschitz constant `κ` on the closed unit ball. -/
+/-- A $`C^1` parametrized disk with antilipschitz constant {lean}`κ` on the closed unit ball. -/
 def IsDisk (φ : (Fin p → ℝ) → (Fin n → ℝ)) (κ : ℝ) : Prop :=
   ContDiff ℝ 1 φ ∧ 0 ≤ κ ∧
     ∀ a ∈ closedBall (0 : Fin p → ℝ) 1, ∀ b ∈ closedBall (0 : Fin p → ℝ) 1,
       ‖a - b‖ ≤ κ * ‖φ a - φ b‖
 
-/-- `f` is flat of order `k` along the disk `φ` on the set `S`. -/
+/-- {lean}`f` is flat of order {lean}`k` along the disk {lean}`φ` on the set {lean}`S`. -/
 def FlatAlong (φ : (Fin p → ℝ) → (Fin n → ℝ)) (S : Set (Fin n → ℝ)) (k : ℕ)
     (f : (Fin n → ℝ) → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
@@ -60,9 +65,10 @@ theorem flatAlong_iff {φ : (Fin p → ℝ) → (Fin n → ℝ)} {S : Set (Fin n
         φ a ∈ S → φ b ∈ S → ‖φ a - φ b‖ < δ → ∀ s ∈ Icc (0 : ℝ) 1,
           |f (φ (a + s • (b - a)))| ≤ ε * ‖φ a - φ (a + s • (b - a))‖ ^ k := Iff.rfl
 
-/-- **The mean value step along a `C¹` parametrized disk.**  If every coordinate of `fderiv ℝ f`
-is flat of order `k` along the disk on `S`, then the increment of `f` from `φ a` is
-`o(‖φ a - φ z‖ ^ (k + 1))` along the parametric segments between points of `S`. -/
+/-- *The mean value step along a $`C^1` parametrized disk.* If every coordinate of
+{lean}`fderiv ℝ f` is flat of order {lean}`k` along the disk on {lean}`S`, then the increment of
+{lean}`f` from $`\varphi a` is $`o(\|\varphi a - \varphi z\|^{k + 1})` along the parametric segments
+between points of {lean}`S`. -/
 theorem abs_sub_le_of_flat_fderiv {φ : (Fin p → ℝ) → (Fin n → ℝ)} {κ : ℝ}
     (hφ : IsDisk φ κ) {S : Set (Fin n → ℝ)} {f : (Fin n → ℝ) → ℝ} (hf : Differentiable ℝ f)
     (hflat : ∀ j : Fin n, FlatAlong φ S k fun x => fderiv ℝ f x (Pi.single j (1 : ℝ))) :

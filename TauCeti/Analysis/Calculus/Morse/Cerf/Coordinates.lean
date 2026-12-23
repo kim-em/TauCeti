@@ -11,49 +11,55 @@ import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death degeneracies under a change of coordinates
 
-A one-parameter family `f t : E → ℝ` has only birth–death degeneracies on a set `s ⊆ ℝ × E`
-(`TauCeti.HasBirthDeathCriticalPointsOn`) when, at each of its critical points in `s`, the
-derivative of the parametrized differential `(t, x) ↦ d(f t)_x` is onto and the third derivative
-of `f t` does not vanish on the nonzero vectors of the kernel of the Hessian. This file proves
-that the condition does not depend on the coordinates: if `h : E → F` is `C³` at `x` with
-invertible derivative there, then the family `(t, y) ↦ g t (h y)` has only birth–death
-degeneracies at `(t, x)` exactly when `g` has only birth–death degeneracies at `(t, h x)`
-(`TauCeti.hasBirthDeathCriticalPointsOn_singleton_comp_iff`). The change of coordinates does not
-depend on the parameter, as is the case for the transition maps between charts of a manifold.
-This is what makes the birth–death condition meaningful for families of functions on a manifold.
+A one-parameter family $`f t : E \to \mathbb{R}` has only birth–death degeneracies on a set
+$`s \subseteq \mathbb{R} \times E` ({name}`TauCeti.HasBirthDeathCriticalPointsOn`) when, at each of
+its critical points in $`s`, the derivative of the parametrized differential
+$`(t, x) \mapsto d(f t)_x` is onto and the third derivative of $`f(t)` does not vanish on the
+nonzero vectors of the kernel of the Hessian. This file proves that the condition does not depend on
+the coordinates: if $`h : E \to F` is $`C^3` at $`x` with invertible derivative there, then the
+family $`(t, y) \mapsto g(t, h(y))` has only birth–death degeneracies at $`(t, x)` exactly when $`g`
+has only birth–death degeneracies at $`(t, h(x))`
+({forward}`TauCeti.hasBirthDeathCriticalPointsOn_singleton_comp_iff`). The change of coordinates
+does not depend on the parameter, as is the case for the transition maps between charts of a
+manifold. This is what makes the birth–death condition meaningful for families of functions on a
+manifold.
 
-Each ingredient is transported by the derivative `A = Dh(x)`:
+Each ingredient is transported by the derivative $`A = Dh(x)`:
 
-* the differentials: `d(g t ∘ h)_x = d(g t)_{h x} ∘ A`, so `x` is a critical point of `g t ∘ h`
-  exactly when `h x` is one of `g t`;
-* the parameter derivatives of the differentials: `∂ₜ d(g t ∘ h)_x = ∂ₜ d(g t)_{h x} ∘ A`;
-* at a critical point, the Hessians: `D²(g t ∘ h)_x (v, w) = D²(g t)_{h x} (A v, A w)`, by the
-  second-order chain rule `TauCeti.fderiv_fderiv_comp_apply_of_fderiv_eq_zero`;
-* at a critical point and along a vector `v` with `A v` in the kernel of the Hessian of `g t`,
-  the cubic terms: `D³(g t ∘ h)_x (v, v, v) = D³(g t)_{h x} (A v, A v, A v)`, by the third-order
-  chain rule `TauCeti.fderiv_fderiv_fderiv_comp_apply_of_fderiv_eq_zero`.
+* the differentials: $`d(g t \circ h)_x = d(g t)_{h x} \circ A`, so $`x` is a critical point of
+  $`g t \circ h` exactly when $`h(x)` is one of $`g(t)`;
+* the parameter derivatives of the differentials:
+  $`\partial_t d(g t \circ h)_x = \partial_t d(g t)_{h x} \circ A`;
+* at a critical point, the Hessians: $`D^2(g t \circ h)_x (v, w) = D^2(g t)_{h x} (A v, A w)`, by
+  the second-order chain rule {name}`TauCeti.fderiv_fderiv_comp_apply_of_fderiv_eq_zero`;
+* at a critical point and along a vector $`v` with $`A v` in the kernel of the Hessian of $`g(t)`,
+  the cubic terms: $`D^3(g t \circ h)_x (v, v, v) = D^3(g t)_{h x} (A v, A v, A v)`, by the
+  third-order chain rule {name}`TauCeti.fderiv_fderiv_fderiv_comp_apply_of_fderiv_eq_zero`.
 
-In general the third derivative of a composition has two more terms, `3 D²g(D²h (v, v), A v)` and
-`Dg(D³h (v, v, v))`; the second vanishes at a critical point and the first along the kernel of the
+In general the third derivative of a composition has two more terms, $`3 D^2g(D^2h (v, v), A v)` and
+$`Dg(D^3h (v, v, v))`; the second vanishes at a critical point and the first along the kernel of the
 Hessian, which is exactly where the birth–death condition tests the third derivative.
 
 ## Main declarations
 
-* `TauCeti.hasBirthDeathCriticalPointsOn_singleton_comp_iff`: the birth–death condition at a point
-  is invariant under a `C³` change of coordinates with invertible derivative.
-* `TauCeti.hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq`: the same, for a family
-  that agrees with `(t, y) ↦ g t (h y)` only near the point.
-* `TauCeti.hasBirthDeathCriticalPointsOn_comp_iff`: the set version, with the image of the set
-  under `(t, x) ↦ (t, h x)`.
+* {forward}`TauCeti.hasBirthDeathCriticalPointsOn_singleton_comp_iff`: the birth–death condition at
+  a point is invariant under a $`C^3` change of coordinates with invertible derivative.
+* {forward}`TauCeti.hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq`: the same, for a
+  family that agrees with $`(t, y) \mapsto g(t, h(y))` only near the point.
+* {forward}`TauCeti.hasBirthDeathCriticalPointsOn_comp_iff`: the set version, with the image of the
+  set under $`(t, x) \mapsto (t, h x)`.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 -/
 
 public section
@@ -68,10 +74,11 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {g : ℝ → F → ℝ} {h : E → F} {t : ℝ} {x : E}
 
-/-- **The birth–death condition at a point is invariant under a change of coordinates.** Let `g` be
-a family on `F` which is jointly `C³` at `(t, h x)`, and `h : E → F` a map which is `C³` at `x` with
-invertible derivative there. Then the family `(s, y) ↦ g s (h y)` has only birth–death
-degeneracies at `(t, x)` exactly when `g` has only birth–death degeneracies at `(t, h x)`. -/
+/-- *The birth–death condition at a point is invariant under a change of coordinates.* Let {lean}`g`
+be a family on {lean}`F` which is jointly $`C^3` at {lean}`(t, h x)`, and $`h : E \to F` a map which
+is $`C^3` at {lean}`x` with invertible derivative there. Then the family {lean}`fun s y ↦ g s (h y)`
+has only birth–death degeneracies at $`(t, x)` exactly when {lean}`g` has only birth–death
+degeneracies at {lean}`(t, h x)`. -/
 theorem hasBirthDeathCriticalPointsOn_singleton_comp_iff [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] (hg : ContDiffAt ℝ 3 (uncurry g) (t, h x)) (hh : ContDiffAt ℝ 3 h x)
     (hinv : (fderiv ℝ h x).IsInvertible) :
@@ -121,10 +128,11 @@ theorem hasBirthDeathCriticalPointsOn_singleton_comp_iff [FiniteDimensional ℝ 
     simp only [Function.comp_def] at h₃
     rw [h₃]
 
-/-- **The birth–death condition is invariant under a local change of coordinates.** If the family
-`f` agrees with `(s, y) ↦ g s (h y)` near `(t, x)`, where `g` is jointly `C³` at `(t, h x)` and
-`h` is `C³` at `x` with invertible derivative there, then `f` has only birth–death degeneracies at
-`(t, x)` exactly when `g` has only birth–death degeneracies at `(t, h x)`. -/
+/-- *The birth–death condition is invariant under a local change of coordinates.* If the family
+{lean}`f` agrees with {lean}`fun s y ↦ g s (h y)` near $`(t, x)`, where {lean}`g` is jointly $`C^3`
+at {lean}`(t, h x)` and {lean}`h` is $`C^3` at {lean}`x` with invertible derivative there, then
+{lean}`f` has only birth–death degeneracies at $`(t, x)` exactly when {lean}`g` has only birth–death
+degeneracies at {lean}`(t, h x)`. -/
 theorem hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {f : ℝ → E → ℝ}
     (hfg : uncurry f =ᶠ[𝓝 (t, x)] uncurry fun s y ↦ g s (h y))
@@ -137,10 +145,11 @@ theorem hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq [FiniteDimen
   · exact hfg
   · exact hfg.symm
 
-/-- **The birth–death condition on a set is invariant under a change of coordinates.** If `g` is
-jointly `C³` and `h` is `C³` with invertible derivative at the points of `s`, the family
-`(t, y) ↦ g t (h y)` has only birth–death degeneracies on `s` exactly when `g` has only birth–death
-degeneracies on the image of `s` under `(t, x) ↦ (t, h x)`. -/
+/-- *The birth–death condition on a set is invariant under a change of coordinates.* If {lean}`g` is
+jointly $`C^3` and {lean}`h` is $`C^3` with invertible derivative at the points of {lean}`s`, the
+family $`(t, y) \mapsto g(t, h(y))` has only birth–death degeneracies on {lean}`s` exactly when
+{lean}`g` has only birth–death degeneracies on the image of {lean}`s` under
+$`(t, x) \mapsto (t, h x)`. -/
 theorem hasBirthDeathCriticalPointsOn_comp_iff [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {s : Set (ℝ × E)} (hg : ∀ z ∈ s, ContDiffAt ℝ 3 (uncurry g) (z.1, h z.2))
     (hh : ∀ z ∈ s, ContDiffAt ℝ 3 h z.2) (hinv : ∀ z ∈ s, (fderiv ℝ h z.2).IsInvertible) :

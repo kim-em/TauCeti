@@ -21,79 +21,90 @@ import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodicity of the derivative and the logarithmic derivative
 
-Differentiation commutes with translation of the domain, so the Fréchet and the
-one-variable derivative of a periodic function are periodic with the same period, and
-hence so are the iterated and the logarithmic derivatives. All these statements are
-unconditional: `fderiv`, `deriv`, and with them `iteratedDeriv` and `logDeriv` take their junk
-values at non-differentiable points, and the translation identities hold there too.
+Differentiation commutes with translation of the domain, so the Fréchet and the one-variable
+derivative of a periodic function are periodic with the same period, and hence so are the iterated
+and the logarithmic derivatives. All these statements are unconditional: {name}`fderiv`,
+{name}`deriv`, and with them {name}`iteratedDeriv` and {name}`logDeriv` take their junk values at
+non-differentiable points, and the translation identities hold there too.
 
-These extensions of Mathlib's periodicity API live in the root `Function` namespace as
-`Periodic.*`, so that `hf.deriv` and its analogues resolve by receiver notation. They remain
-protected so that opening `Function.Periodic` does not shadow `deriv` and `logDeriv` themselves.
+These extensions of Mathlib's periodicity API live in the root namespace, under
+{name}`Function.Periodic`, so that {forward}`Function.Periodic.deriv` applied to a hypothesis hf and
+its analogues resolve by receiver notation. They remain protected so that opening
+{name}`Function.Periodic` does not shadow {name}`deriv` and {name}`logDeriv` themselves.
 
 ## Main declarations
 
-* `Function.Periodic.fderiv`: the Fréchet derivative of a periodic function is
+* {forward}`Function.Periodic.fderiv`: the Fréchet derivative of a periodic function is
   periodic.
-* `Function.Periodic.iteratedFDeriv`: the iterated Fréchet derivatives of a periodic function are
-  periodic.
-* `TauCeti.periodic_fderiv_of_apply_add_eq_add`: the Fréchet derivative of a function with
-  `f (x + c) = f x + d` is `c`-periodic.
-* `TauCeti.fderiv_add_fst_of_apply_add_eq_add`: its form on a product, for a translation of the
-  first coordinate.
-* `TauCeti.fderiv_add_eq_of_eventually_apply_add_eq_add`: its local form, for `f` satisfying
-  `f (y + c) = f y + d` only near a point `x`: the derivatives at `x + c` and `x` agree.
-* `TauCeti.periodic_deriv_of_apply_add_eq_add`: its one-variable form; for instance the derivative
-  of a lift of a degree one circle map is `1`-periodic.
-* `TauCeti.comp_deriv_add_eq`: differentiating a seam identity `P ∘ Φ(t + d) = G(t)` for
-  operator-valued maps gives `P ∘ Φ'(t + d) = G'(t)`.
-* `Function.deriv_add_eq_mul_of_forall_add_eq_mul`: the derivative of a function with a
+* {forward}`Function.Periodic.iteratedFDeriv`: the iterated Fréchet derivatives of a periodic
+  function are periodic.
+* {forward}`TauCeti.periodic_fderiv_of_apply_add_eq_add`: the Fréchet derivative of a function with
+  $`f(x + c) = f(x) + d` is $`c`-periodic.
+* {forward}`TauCeti.fderiv_add_fst_of_apply_add_eq_add`: its form on a product, for a translation of
+  the first coordinate.
+* {forward}`TauCeti.fderiv_add_eq_of_eventually_apply_add_eq_add`: its local form, for $`f`
+  satisfying $`f(y + c) = f(y) + d` only near a point $`x`: the derivatives at $`x + c` and $`x`
+  agree.
+* {forward}`TauCeti.periodic_deriv_of_apply_add_eq_add`: its one-variable form; for instance the
+  derivative of a lift of a degree one circle map is $`1`-periodic.
+* {forward}`TauCeti.comp_deriv_add_eq`: differentiating a seam identity
+  $`P \circ \Phi(t + d) = G(t)` for operator-valued maps gives $`P \circ \Phi'(t + d) = G'(t)`.
+* {forward}`Function.deriv_add_eq_mul_of_forall_add_eq_mul`: the derivative of a function with a
   multiplier under translation has the same multiplier.
-* `Function.Periodic.deriv`: the derivative of a periodic function is periodic.
-* `Function.Periodic.iteratedDeriv`: the iterated derivatives of a periodic function are
+* {forward}`Function.Periodic.deriv`: the derivative of a periodic function is periodic.
+* {forward}`Function.Periodic.iteratedDeriv`: the iterated derivatives of a periodic function are
   periodic.
-* `Function.Periodic.iteratedDerivWithin_Icc_left_eq_right`: the iterated derivatives within
-  `[a, b]` of a `C^n`, `(b - a)`-periodic function agree at `a` and at `b`.
-* `Function.Periodic.logDeriv`: the logarithmic derivative of a periodic
+* {forward}`Function.Periodic.iteratedDerivWithin_Icc_left_eq_right`: the iterated derivatives
+  within $`[a, b]` of a $`C^n`, $`(b - a)`-periodic function agree at $`a` and at $`b`.
+* {forward}`Function.Periodic.logDeriv`: the logarithmic derivative of a periodic
   function is periodic.
-* `Function.Periodic.exists_lipschitzWith`: a continuously differentiable periodic function of a
-  real variable is Lipschitz.
-* `Function.Periodic.exists_lipschitzWith_of_isCompact`: a continuously differentiable periodic
-  map whose support lies in the translates of a compact set by the multiples of its period is
-  Lipschitz.
-* `Function.Periodic.exists_forall_norm_le_comp_snd`: such a function, read on `E × ℝ` through
-  the second coordinate, is bounded together with its Fréchet derivative.
-* `TauCeti.fderiv_add_eq_smul`: a scalar twist `f (x + c) = a • f x` under translation, by a
-  scalar from any division semiring acting on the codomain, passes to the Fréchet derivative.
-* `TauCeti.fderiv_apply_eq_zero_of_forall_periodic_smul`: a function invariant under all
-  translations along a vector `v` has derivative vanishing on `v`.
-* `TauCeti.fderiv_add_snd_of_periodic_snd`: a map on a product of period `c` in the second
-  coordinate has a Fréchet derivative of period `c` in it.
-* `TauCeti.exists_mem_Ico_fderiv_comp_add_right_eq`: for such a map on `E × ℝ`, translation in
-  the first coordinate moves every point to `{0} × [0, c)` without changing the derivative.
-* `TauCeti.hasDerivAt_of_periodic_of_hasDerivWithinAt`: a periodic function solving `x' = Y` for a
-  periodic `Y` within a single closed period interval `[a, a + T]` solves it everywhere.
+* {forward}`Function.Periodic.exists_lipschitzWith`: a continuously differentiable periodic function
+  of a real variable is Lipschitz.
+* {forward}`Function.Periodic.exists_lipschitzWith_of_isCompact`: a continuously differentiable
+  periodic map whose support lies in the translates of a compact set by the multiples of its period
+  is Lipschitz.
+* {forward}`Function.Periodic.exists_forall_norm_le_comp_snd`: such a function, read on
+  $`E \times \mathbb{R}` through the second coordinate, is bounded together with its Fréchet
+  derivative.
+* {forward}`TauCeti.fderiv_add_eq_smul`: a scalar twist $`f (x + c) = a \cdot f x` under
+  translation, by a scalar from any division semiring acting on the codomain, passes to the Fréchet
+  derivative.
+* {forward}`TauCeti.fderiv_apply_eq_zero_of_forall_periodic_smul`: a function invariant under all
+  translations along a vector $`v` has derivative vanishing on $`v`.
+* {forward}`TauCeti.fderiv_add_snd_of_periodic_snd`: a map on a product of period $`c` in the second
+  coordinate has a Fréchet derivative of period $`c` in it.
+* {forward}`TauCeti.exists_mem_Ico_fderiv_comp_add_right_eq`: for such a map on
+  $`E \times \mathbb{R}`, translation in the first coordinate moves every point to
+  $`\{0\} \times [0, c)` without changing the derivative.
+* {forward}`TauCeti.hasDerivAt_of_periodic_of_hasDerivWithinAt`: a periodic function solving
+  $`x' = Y` for a periodic $`Y` within a single closed period interval $`[a, a + T]` solves it
+  everywhere.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Fréchet derivative of a function with `f (x + c) = f x + d` is `c`-periodic: translating
-the argument by `c` only adds the constant `d`. For `d = 0` this is `Function.Periodic.fderiv`. -/
+/-- The Fréchet derivative of a function with {lean}`f (x + c) = f x + d` is {lean}`c`-periodic:
+translating the argument by {lean}`c` only adds the constant {lean}`d`. For $`d = 0` this is
+{forward}`Function.Periodic.fderiv`. -/
 theorem periodic_fderiv_of_apply_add_eq_add {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {c : E} {d : F} (h : ∀ x, f (x + c) = f x + d) :
     Function.Periodic (fderiv 𝕜 f) c := fun x ↦ by
   rw [← fderiv_comp_add_right, funext h, fderiv_add_const]
 
-/-- If `f (y + c) = f y + d` for all `y` near `x`, the Fréchet derivative of `f` at `x + c` is its
-derivative at `x`. This is the local form of `TauCeti.periodic_fderiv_of_apply_add_eq_add`, for a
-map commuting with translations only on an open set, such as a collar of the strip. -/
+/-- If $`f(y + c) = f(y) + d` for all $`y` near {lean}`x`, the Fréchet derivative of {lean}`f` at
+$`x + c` is its derivative at {lean}`x`. This is the local form of
+{name}`TauCeti.periodic_fderiv_of_apply_add_eq_add`, for a map commuting with translations only on
+an open set, such as a collar of the strip. -/
 theorem fderiv_add_eq_of_eventually_apply_add_eq_add {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {c x : E} {d : F} (h : ∀ᶠ y in nhds x, f (y + c) = f y + d) :
@@ -102,9 +113,10 @@ theorem fderiv_add_eq_of_eventually_apply_add_eq_add {𝕜 E F : Type*} [Nontriv
     Filter.EventuallyEq.fderiv_eq (h : (fun y ↦ f (y + c)) =ᶠ[nhds x] fun y ↦ f y + d),
     fderiv_add_const]
 
-/-- A map on a product with `f (p + (c, 0)) = f p + d`, such as a map of the strip commuting with
-the deck translations, has a Fréchet derivative of period `c` in the first coordinate. This is
-`TauCeti.periodic_fderiv_of_apply_add_eq_add` for the translation `(c, 0)`. -/
+/-- A map on a product with {lean}`∀ p, f (p + (c, 0)) = f p + d`, such as a map of the strip
+commuting with the deck translations, has a Fréchet derivative of period {lean}`c` in the first
+coordinate. This is {name}`TauCeti.periodic_fderiv_of_apply_add_eq_add` for the translation
+$`(c, 0)`. -/
 theorem fderiv_add_fst_of_apply_add_eq_add {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E × F → G} {c : E} {d : G}
@@ -112,15 +124,16 @@ theorem fderiv_add_fst_of_apply_add_eq_add {𝕜 E F G : Type*} [NontriviallyNor
     fderiv 𝕜 f (x + c, y) = fderiv 𝕜 f (x, y) := by
   simpa using periodic_fderiv_of_apply_add_eq_add (𝕜 := 𝕜) h (x, y)
 
-/-- The derivative of a function with `f (x + c) = f x + d`, such as a lift of a degree one circle
-map (`c = d = 1`), is `c`-periodic. This is the one-variable form of
-`TauCeti.periodic_fderiv_of_apply_add_eq_add`; for `d = 0` it is `Function.Periodic.deriv`. -/
+/-- The derivative of a function with {lean}`f (x + c) = f x + d`, such as a lift of a degree one
+circle map ($`c = d = 1`), is {lean}`c`-periodic. This is the one-variable form of
+{name}`TauCeti.periodic_fderiv_of_apply_add_eq_add`; for $`d = 0` it is
+{forward}`Function.Periodic.deriv`. -/
 theorem periodic_deriv_of_apply_add_eq_add {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : 𝕜 → F} {c : 𝕜} {d : F}
     (h : ∀ x, f (x + c) = f x + d) : Function.Periodic (deriv f) c := fun x ↦ by
   simp only [← fderiv_apply_one_eq_deriv, periodic_fderiv_of_apply_add_eq_add h x]
 
-/-- Differentiating a seam identity `P Φ(t + d) = G(t)` gives `P Φ'(t + d) = G'(t)`. -/
+/-- Differentiating a seam identity $`P \Phi(t + d) = G(t)` gives $`P \Phi'(t + d) = G'(t)`. -/
 theorem comp_deriv_add_eq {F V : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup V] [NormedSpace ℝ V] {Φ : ℝ → F →L[ℝ] V} {P : V →L[ℝ] V} {d t : ℝ}
     {G : ℝ → F →L[ℝ] V} {G' : F →L[ℝ] V} (hΦd : DifferentiableAt ℝ Φ (t + d))
@@ -134,7 +147,7 @@ end TauCeti
 
 namespace Function
 
-/-- If `u(x + T) = ρ u(x)` for all `x`, then also `u'(x + T) = ρ u'(x)`. -/
+/-- If $`u(x + T) = \rho u(x)` for all {lean}`x`, then also $`u'(x + T) = \rho u'(x)`. -/
 theorem deriv_add_eq_mul_of_forall_add_eq_mul {T : ℝ} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] {u : ℝ → 𝕜} {ρ : 𝕜} (h : ∀ x, u (x + T) = ρ * u x) (x : ℝ) :
     deriv u (x + T) = ρ * deriv u x := by
@@ -165,8 +178,9 @@ protected theorem Periodic.iteratedDeriv {F : Type*} [NormedAddCommGroup F] [Nor
     {f : 𝕜 → F} {c : 𝕜} (hf : Periodic f c) (n : ℕ) : Periodic (iteratedDeriv n f) c := fun x ↦ by
   simp only [iteratedDeriv_eq_iteratedFDeriv, hf.iteratedFDeriv n x]
 
-/-- For `a < b` and a `(b - a)`-periodic `f` of class `C^n` on `ℝ`, the iterated derivatives of `f`
-of order `k ≤ n` within `[a, b]` agree at `a` and at `b`. -/
+/-- For $`a < b` and a $`(b - a)`-periodic {lean}`f` of class $`C^n` on $`\mathbb{R}`, the iterated
+derivatives of {lean}`f` of order $`k \le n` within $`[a, b]` agree at {lean}`a` and at {lean}`b`.
+-/
 theorem Periodic.iteratedDerivWithin_Icc_left_eq_right {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : ℝ → F} {a b : ℝ} (hper : Periodic f (b - a)) (hab : a < b) {n : ℕ}
     (hf : ContDiff ℝ n f) {k : ℕ} (hk : k ≤ n) :
@@ -183,7 +197,7 @@ protected theorem Periodic.logDeriv {𝕜' : Type*} [NontriviallyNormedField �
     Periodic (logDeriv f) c :=
   hf.deriv.div hf
 
-/-- **A periodic `C¹` function is Lipschitz.** A continuously differentiable periodic function of
+/-- *A periodic $`C^1` function is Lipschitz.* A continuously differentiable periodic function of
 a real variable with nonzero period is Lipschitz. -/
 theorem Periodic.exists_lipschitzWith {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : ℝ → F} {c : ℝ} (hf : Periodic f c) (hc : c ≠ 0) (hf₁ : ContDiff ℝ 1 f) :
@@ -195,10 +209,10 @@ theorem Periodic.exists_lipschitzWith {F : Type*} [NormedAddCommGroup F] [Normed
   rw [← NNReal.coe_le_coe, coe_nnNorm]
   exact (hC _ (Set.mem_range_self x)).trans (Real.le_coe_toNNReal C)
 
-/-- **A periodic `C¹` map with compact support modulo its period is Lipschitz.** Let `f` be a
-continuously differentiable map with period `c` whose topological support lies in the integer
-translates `K - m • c` of a compact set `K`. Then `f` is globally Lipschitz: its derivative is
-periodic, bounded on `K`, and zero off the support. -/
+/-- *A periodic $`C^1` map with compact support modulo its period is Lipschitz.* Let {lean}`f` be a
+continuously differentiable map with period {lean}`c` whose topological support lies in the integer
+translates $`K - m \cdot c` of a compact set {lean}`K`. Then {lean}`f` is globally Lipschitz: its
+derivative is periodic, bounded on {lean}`K`, and zero off the support. -/
 theorem Periodic.exists_lipschitzWith_of_isCompact {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {c : E}
     (hf : Periodic f c) (hf₁ : ContDiff ℝ 1 f) {K : Set E} (hK : IsCompact K)
@@ -215,9 +229,9 @@ theorem Periodic.exists_lipschitzWith_of_isCompact {E F : Type*} [NormedAddCommG
   · rw [fderiv_of_notMem_tsupport ℝ hx, norm_zero]
     exact NNReal.coe_nonneg _
 
-/-- A continuously differentiable periodic function `f` of a real variable with nonzero period,
-read on a product `E × ℝ` through the second coordinate, is bounded together with its Fréchet
-derivative there. -/
+/-- A continuously differentiable periodic function {lean}`f` of a real variable with nonzero
+period, read on a product $`E \times \mathbb{R}` through the second coordinate, is bounded together
+with its Fréchet derivative there. -/
 theorem Periodic.exists_forall_norm_le_comp_snd {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℝ → F} {c : ℝ}
     (hf : Periodic f c) (hc : c ≠ 0) (hf₁ : ContDiff ℝ 1 f) :
@@ -234,10 +248,11 @@ end Function
 
 namespace TauCeti
 
-/-- A scalar twist under translation, `f (x + c) = a • f x`, passes to the Fréchet derivative.
-The scalar `a` may come from any division semiring `R` acting on `F` compatibly with `𝕜`, such as
-a phase `a : ℂ` for a complex-valued function differentiated over `ℝ`. For `a = 1` this is
-`Function.Periodic.fderiv`, and for `a = -1` it covers antiperiodic maps. -/
+/-- A scalar twist under translation, {lean}`f (x + c) = a • f x`, passes to the Fréchet derivative.
+The scalar {lean}`a` may come from any division semiring {lean}`R` acting on {lean}`F` compatibly
+with {lean}`𝕜`, such as a phase $`a : \mathbb{C}` for a complex-valued function differentiated over
+$`\mathbb{R}`. For $`a = 1` this is {name}`Function.Periodic.fderiv`, and for $`a = -1` it covers
+antiperiodic maps. -/
 theorem fderiv_add_eq_smul {𝕜 R E F : Type*} [NontriviallyNormedField 𝕜] [DivisionSemiring R]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [Module R F]
     [SMulCommClass 𝕜 R F] [ContinuousConstSMul R F] {f : E → F} {c : E} {a : R}
@@ -245,9 +260,10 @@ theorem fderiv_add_eq_smul {𝕜 R E F : Type*} [NontriviallyNormedField 𝕜] [
   have hfun : (fun y ↦ f (y + c)) = a • f := funext h
   rw [← fderiv_comp_add_right, hfun, fderiv_const_smul_field, Pi.smul_apply]
 
-/-- A function invariant under all translations along a vector `v`, that is periodic with every
-period `τ • v`, has Fréchet derivative vanishing on `v` at every point. Since `fderiv` is again
-invariant (`Function.Periodic.fderiv`), the same holds for the iterated derivatives. -/
+/-- A function invariant under all translations along a vector {lean}`v`, that is periodic with
+every period $`\tau \cdot v`, has Fréchet derivative vanishing on {lean}`v` at every point. Since
+{name}`fderiv` is again invariant ({name}`Function.Periodic.fderiv`), the same holds for the
+iterated derivatives. -/
 theorem fderiv_apply_eq_zero_of_forall_periodic_smul {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {f : E → F} {v : E} (h : ∀ τ : 𝕜, Function.Periodic f (τ • v)) (x : E) :
@@ -259,8 +275,8 @@ theorem fderiv_apply_eq_zero_of_forall_periodic_smul {𝕜 E F : Type*} [Nontriv
     exact (hd.hasFDerivAt.hasLineDerivAt v).unique hline
   · simp [fderiv_zero_of_not_differentiableAt hd]
 
-/-- A map on a product of period `c` in the second coordinate has a Fréchet derivative of period
-`c` in it. This is `Function.Periodic.fderiv` for the period `(0, c)`. -/
+/-- A map on a product of period {lean}`c` in the second coordinate has a Fréchet derivative of
+period {lean}`c` in it. This is {name}`Function.Periodic.fderiv` for the period $`(0, c)`. -/
 theorem fderiv_add_snd_of_periodic_snd {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E × F → G} {c : F}
@@ -269,10 +285,11 @@ theorem fderiv_add_snd_of_periodic_snd {𝕜 E F G : Type*} [NontriviallyNormedF
   have hp : Function.Periodic f (0, c) := fun ⟨p, q⟩ ↦ by simpa using hf p q
   simpa using hp.fderiv (x, y)
 
-/-- **Moving a point of a periodic map into one period.** For a map `u` on `E × ℝ` of period
-`c > 0` in the second coordinate, every point `z` is moved, by translation in the first coordinate
-and periodicity in the second, to a point `(0, t)` with `t ∈ [0, c)` at which the translate
-`w ↦ u (w + (z.1, 0))` has the same Fréchet derivative as `u` at `z`. -/
+/-- *Moving a point of a periodic map into one period.* For a map {lean}`u` on
+$`E \times \mathbb{R}` of period $`c > 0` in the second coordinate, every point {lean}`z` is moved,
+by translation in the first coordinate and periodicity in the second, to a point $`(0, t)` with
+$`t \in [0, c)` at which the translate {lean}`fun w ↦ u (w + (z.1, 0))` has the same Fréchet
+derivative as {lean}`u` at {lean}`z`. -/
 theorem exists_mem_Ico_fderiv_comp_add_right_eq {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E × ℝ → F} {c : ℝ}
     (hc : 0 < c) (hu : ∀ x y, u (x, y + c) = u (x, y)) (z : E × ℝ) :
@@ -285,9 +302,9 @@ theorem exists_mem_Ico_fderiv_comp_add_right_eq {E F : Type*} [NormedAddCommGrou
   exact heq.symm
 
 open Set in
-/-- **Periodic solutions of a differential equation on one period.** Let `x` and `Y` be
-`T`-periodic, with `T > 0`. If `x` has derivative `Y t` within `[a, a + T]` at every
-`t ∈ [a, a + T]`, then `x` has derivative `Y t` at every `t`. -/
+/-- *Periodic solutions of a differential equation on one period.* Let {lean}`x` and {lean}`Y` be
+{lean}`T`-periodic, with $`T > 0`. If {lean}`x` has derivative {lean}`Y t` within $`[a, a + T]` at
+every $`t \in [a, a + T]`, then {lean}`x` has derivative {lean}`Y t` at every {lean}`t`. -/
 theorem hasDerivAt_of_periodic_of_hasDerivWithinAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {x Y : ℝ → E} {T : ℝ} (hT : 0 < T) (hxper : Function.Periodic x T)
     (hYper : Function.Periodic Y T) (a : ℝ)

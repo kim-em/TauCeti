@@ -12,40 +12,45 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Analysis.Normed.Operator.LowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse discs in a flattened set
 
-Let a chart `e` flatten a set `S` onto a closed linear subspace `L` near a point `y` of `S`, and
-let `π : E →L[𝕜] G` be a continuous linear surjection onto a finite-dimensional space. If the
-tangent space of `S` at `y` and the kernel of `π` together span `E`, then `π` maps the tangent
-space of `S` onto `G`, and `S` contains a disc through `y` that `π` sees as a chart of `G`: a map
-`ψ : G → E` with `ψ 0 = y`, strictly differentiable at `0` with derivative `ψ'` satisfying
-`π ∘ ψ' = id`, whose values near `0` lie in `S`.
+Let a chart $`e` flatten a set $`S` onto a closed linear subspace $`L` near a point $`y` of $`S`,
+and let $`\pi : E \to G`, $`\Bbbk`-linear, be a continuous linear surjection onto a
+finite-dimensional space. If the tangent space of $`S` at $`y` and the kernel of $`\pi` together
+span $`E`, then $`\pi` maps the tangent space of $`S` onto $`G`, and $`S` contains a disc through
+$`y` that $`\pi` sees as a chart of $`G`: a map $`\psi : G \to E` with $`\psi 0 = y`, strictly
+differentiable at $`0` with derivative $`\psi'` satisfying $`\pi \circ \psi' = id`, whose values
+near $`0` lie in $`S`.
 
-When `π` is the projection of a product onto one factor, the disc is parametrized by that factor
+When $`\pi` is the projection of a product onto one factor, the disc is parametrized by that factor
 and its derivative is a section of the projection. Discs of this kind, in an unstable manifold
 crossing the stable plane of a hyperbolic box, are the input of the gluing of broken Morse
-trajectories. The disc is `z ↦ e⁻¹ (e y + s z)` for a continuous linear right inverse
-`s : G → L` of the restriction of `π ∘ A⁻¹` to `L`, where `A` is the derivative of `e` at `y`.
+trajectories. The disc is $`z \mapsto e^{-1}(e(y) + s(z))` for a continuous linear right inverse
+$`s : G \to L` of the restriction of $`\pi \circ A^{-1}` to $`L`, where $`A` is the derivative of
+$`e` at $`y`.
 
-When moreover `dim L ≤ dim G`, so that `S` and the kernel of `π` have complementary dimensions,
-the restriction of `π ∘ A⁻¹` to `L` is an isomorphism onto `G`, and near `y` the set `S` is a
-Lipschitz graph over `G`: two of its points are at distance at most a constant times the distance
-of their images under `π`. This is what makes the points of `S` with given image under `π` unique
-near `y`, for instance in the uniqueness of glued trajectories.
+When moreover $`\dim L \le \dim G`, so that $`S` and the kernel of $`\pi` have complementary
+dimensions, the restriction of $`\pi \circ A^{-1}` to $`L` is an isomorphism onto $`G`, and near
+$`y` the set $`S` is a Lipschitz graph over $`G`: two of its points are at distance at most a
+constant times the distance of their images under $`\pi`. This is what makes the points of $`S` with
+given image under $`\pi` unique near $`y`, for instance in the uniqueness of glued trajectories.
 
 ## Main results
 
-* `TauCeti.IsSliceChart.exists_hasStrictFDerivAt_comp_eq_id`: a flattened set transverse to the
-  kernel of a surjection onto a finite-dimensional space contains a disc on which the surjection
+* {forward}`TauCeti.IsSliceChart.exists_hasStrictFDerivAt_comp_eq_id`: a flattened set transverse to
+  the kernel of a surjection onto a finite-dimensional space contains a disc on which the surjection
   restricts to a chart.
-* `TauCeti.IsSliceChart.exists_forall_norm_sub_le_mul_norm_sub`: in complementary dimensions, the
-  flattened set is locally a Lipschitz graph over the target of the surjection.
+* {forward}`TauCeti.IsSliceChart.exists_forall_norm_sub_le_mul_norm_sub`: in complementary
+  dimensions, the flattened set is locally a Lipschitz graph over the target of the surjection.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §5.
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §5.
 -/
 
 public section
@@ -62,9 +67,9 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   {e : OpenPartialHomeomorph E F} {L : Submodule 𝕜 F} {S : Set E} {y : E} {A : E ≃L[𝕜] F}
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 G] in
-/-- If the tangent space of a set `S` flattened by `e` onto `L` and the kernel of a surjection `π`
-span `E`, then `π` maps the tangent space `A⁻¹ L` onto `G`: the restriction of `π ∘ A⁻¹` to `L` is
-onto. -/
+/-- If the tangent space of a set {lean}`S` flattened by {lean}`e` onto {lean}`L` and the kernel of
+a surjection {lean}`π` span {lean}`E`, then {lean}`π` maps the tangent space $`A^{-1} L` onto
+{lean}`G`: the restriction of $`\pi \circ A^{-1}` to {lean}`L` is onto. -/
 private theorem range_comp_eq_top (h : IsSliceChart e (L : Set F) S)
     (hL : IsClosed (L : Set F)) (hy : y ∈ e.source) (hyS : y ∈ S)
     (hA : HasFDerivAt e (A : E →L[𝕜] F) y) {π : E →L[𝕜] G} (hπ : π.range = ⊤)
@@ -77,11 +82,12 @@ private theorem range_comp_eq_top (h : IsSliceChart e (L : Set F) S)
   refine ⟨⟨A u, hu⟩, ?_⟩
   simp_all
 
-/-- **A transverse disc in a flattened set.** Let the chart `e`, strictly differentiable at `y`
-with invertible derivative `A`, flatten `S` onto a closed subspace `L` near the point `y` of `S`.
-If the tangent space of `S` at `y` and the kernel of a continuous linear surjection `π` onto a
-finite-dimensional space span `E`, then there is a map `ψ` with `ψ 0 = y`, strictly differentiable
-at `0` with derivative `ψ'` such that `π ∘ ψ' = id`, whose values near `0` lie in `S`. -/
+/-- *A transverse disc in a flattened set.* Let the chart {lean}`e`, strictly differentiable at
+{lean}`y` with invertible derivative {lean}`A`, flatten {lean}`S` onto a closed subspace {lean}`L`
+near the point {lean}`y` of {lean}`S`. If the tangent space of {lean}`S` at {lean}`y` and the kernel
+of a continuous linear surjection {lean}`π` onto a finite-dimensional space span {lean}`E`, then
+there is a map $`\psi` with $`\psi 0 = y`, strictly differentiable at $`0` with derivative $`\psi'`
+such that $`\pi \circ \psi' = id`, whose values near $`0` lie in {lean}`S`. -/
 theorem exists_hasStrictFDerivAt_comp_eq_id (h : IsSliceChart e (L : Set F) S)
     (hL : IsClosed (L : Set F)) (hy : y ∈ e.source) (hyS : y ∈ S)
     (hA : HasStrictFDerivAt e (A : E →L[𝕜] F) y) {π : E →L[𝕜] G} (hπ : π.range = ⊤)
@@ -109,8 +115,8 @@ theorem exists_hasStrictFDerivAt_comp_eq_id (h : IsSliceChart e (L : Set F) S)
     rw [h.mem_iff (e.map_target hz), e.right_inv hz]
     exact L.add_mem hey (s z).property
 
-/-- In complementary dimensions, `π ∘ A⁻¹` restricts to an isomorphism from `L` onto `G`, so it
-bounds the vectors of `L` from below: `‖u‖ ≤ m ‖π (A⁻¹ u)‖`. -/
+/-- In complementary dimensions, $`\pi \circ A^{-1}` restricts to an isomorphism from {lean}`L` onto
+{lean}`G`, so it bounds the vectors of {lean}`L` from below: $`\|u\| \le m \|\pi (A^{-1} u)\|`. -/
 private theorem exists_forall_norm_le_mul_norm [FiniteDimensional 𝕜 L]
     (h : IsSliceChart e (L : Set F) S) (hL : IsClosed (L : Set F)) (hy : y ∈ e.source)
     (hyS : y ∈ S) (hA : HasFDerivAt e (A : E →L[𝕜] F) y) {π : E →L[𝕜] G}
@@ -133,13 +139,14 @@ private theorem exists_forall_norm_le_mul_norm [FiniteDimensional 𝕜 L]
   have h' := (Q.symm : G →L[𝕜] L).le_opNorm (Q u)
   rwa [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] at h'
 
-/-- **A flattened set of complementary dimension is locally a Lipschitz graph.** Let the chart
-`e`, strictly differentiable at `y` with invertible derivative `A`, flatten `S` onto a closed
-finite-dimensional subspace `L` near the point `y` of `S`, and let the tangent space of
-`S` at `y` and the kernel of a continuous linear surjection `π` onto a finite-dimensional space `G`
-span `E`. If `dim L ≤ dim G`, so that `S` and the kernel of `π` meet transversally in complementary
-dimensions, then near `y` the points of `S` are determined by their images under `π`, in a
-Lipschitz way: `‖x - x'‖ ≤ K ‖π x - π x'‖`. -/
+/-- *A flattened set of complementary dimension is locally a Lipschitz graph.* Let the chart
+{lean}`e`, strictly differentiable at {lean}`y` with invertible derivative {lean}`A`, flatten
+{lean}`S` onto a closed finite-dimensional subspace {lean}`L` near the point {lean}`y` of {lean}`S`,
+and let the tangent space of {lean}`S` at {lean}`y` and the kernel of a continuous linear surjection
+{lean}`π` onto a finite-dimensional space {lean}`G` span {lean}`E`. If $`\dim L \le \dim G`, so that
+{lean}`S` and the kernel of {lean}`π` meet transversally in complementary dimensions, then near
+{lean}`y` the points of {lean}`S` are determined by their images under {lean}`π`, in a Lipschitz
+way: $`\|x - x'\| \le K \|\pi x - \pi x'\|`. -/
 theorem exists_forall_norm_sub_le_mul_norm_sub [FiniteDimensional 𝕜 L]
     (h : IsSliceChart e (L : Set F) S) (hy : y ∈ e.source)
     (hyS : y ∈ S) (hA : HasStrictFDerivAt e (A : E →L[𝕜] F) y) {π : E →L[𝕜] G}

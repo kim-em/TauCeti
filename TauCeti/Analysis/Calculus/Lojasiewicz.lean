@@ -13,48 +13,54 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar Łojasiewicz differential inequality
 
-Let `e ≥ 0` have derivative `-g²` on `[a, b]`, and suppose `c e ^ θ ≤ g` with `c > 0` and
-`θ < 1`. Then, with `K = c (1 - θ)`,
+Let $`e \ge 0` have derivative $`-g^2` on $`[a, b]`, and suppose $`c e^{\theta} \le g` with $`c > 0`
+and $`\theta < 1`. Then, with $`K = c (1 - \theta)`,
 
-`∫_a^b g ≤ (e(a) ^ (1 - θ) - e(b) ^ (1 - θ)) / K`,
+$`\int_a^b g \le (e(a)^{1 - \theta} - e(b)^{1 - \theta}) / K`,
 
-and any curve whose speed is at most `g` moves by at most the same amount during `[a, b]`.
+and any curve whose speed is at most $`g` moves by at most the same amount during $`[a, b]`.
 This is the scalar core of Łojasiewicz's finite-length argument for gradient trajectories: there
-`e` is the excess of the function over a critical value and `g` the norm of its gradient. Nothing
-here refers to gradients or to the norm in which `g` is measured; the gradient-flow
-specialization lives in `TauCeti.Analysis.Calculus.Morse.Lojasiewicz`.
+$`e` is the excess of the function over a critical value and $`g` the norm of its gradient. Nothing
+here refers to gradients or to the norm in which $`g` is measured; the gradient-flow
+specialization lives in {module -checked}`TauCeti.Analysis.Calculus.Morse.Lojasiewicz`.
 
 ## The argument
 
-The **Łojasiewicz potential** `Φ(t) = -e(t) ^ (1 - θ) / K` has right derivative
-`e ^ (-θ) g² / c`, which is at least `g`: where `e > 0` this is the chain rule together with the
-inequality `c e ^ θ ≤ g`, and once `e` vanishes it stays zero, since `e` is antitone and
-nonnegative, so that both `Φ` and `g` vanish from then on. A function whose right derivative
-dominates `g` grows at least by the integral of `g`, and dominates the displacement of any curve
-with speed at most `g`.
+The *Łojasiewicz potential* $`\Phi(t) = -e(t)^{1 - \theta} / K` has right derivative
+$`e^{-\theta} g^2 / c`, which is at least $`g`: where $`e > 0` this is the chain rule together with
+the inequality $`c e^{\theta} \le g`, and once $`e` vanishes it stays zero, since $`e` is antitone
+and nonnegative, so that both $`\Phi` and $`g` vanish from then on. A function whose right
+derivative dominates $`g` grows at least by the integral of $`g`, and dominates the displacement of
+any curve with speed at most $`g`.
 
 ## Main results
 
-* `TauCeti.antitoneOn_of_hasDerivWithinAt_neg_sq`: a function with derivative `-g²` is antitone.
-* `TauCeti.sq_eq_zero_of_hasDerivWithinAt_neg_sq`: once such a nonnegative function vanishes, it
-  stays zero, and `g` vanishes there.
-* `TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz`: the scalar finite-length bound.
-* `TauCeti.norm_sub_le_rpow_sub_rpow_of_lojasiewicz`: the scalar displacement bound for a curve
-  whose speed is at most `g`.
-* `TauCeti.sqrt_mul_rpow_le_of_mul_le_sq`: the squared Łojasiewicz inequality `lam e ≤ g²`
-  gives the exponent `1 / 2` form `√lam e ^ (1 / 2) ≤ g` taken by these bounds.
-* `TauCeti.rpow_mul_rpow_le_of_mul_pow_le`: more generally, `lam e ^ k ≤ g ^ n` gives the
-  exponent `k / n` form `lam ^ (1 / n) e ^ (k / n) ≤ g`.
+* {forward}`TauCeti.antitoneOn_of_hasDerivWithinAt_neg_sq`: a function with derivative $`-g^2` is
+  antitone.
+* {forward}`TauCeti.sq_eq_zero_of_hasDerivWithinAt_neg_sq`: once such a nonnegative function
+  vanishes, it stays zero, and $`g` vanishes there.
+* {forward}`TauCeti.integral_le_rpow_sub_rpow_of_lojasiewicz`: the scalar finite-length bound.
+* {forward}`TauCeti.norm_sub_le_rpow_sub_rpow_of_lojasiewicz`: the scalar displacement bound for a
+  curve whose speed is at most $`g`.
+* {forward}`TauCeti.sqrt_mul_rpow_le_of_mul_le_sq`: the squared Łojasiewicz inequality
+  $`\operatorname{lam}(e) \le g^2` gives the exponent $`1 / 2` form $`\sqrt{l}am e^{1 / 2} \le g`
+  taken by these bounds.
+* {forward}`TauCeti.rpow_mul_rpow_le_of_mul_pow_le`: more generally,
+  $`\operatorname{lam}(e)^k \le g^n` gives the exponent $`k / n` form
+  $`\operatorname{lam}^{1 / n} e^{k / n} \le g`.
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568, proof of Theorem 1.1.
 -/
 
@@ -67,7 +73,7 @@ namespace TauCeti
 
 variable {e g : ℝ → ℝ} {a b c θ : ℝ}
 
-/-- A function with derivative `-g²` on `[a, b]` is antitone there. -/
+/-- A function with derivative $`-g^2` on $`[a, b]` is antitone there. -/
 theorem antitoneOn_of_hasDerivWithinAt_neg_sq
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t) :
     AntitoneOn e (Icc a b) :=
@@ -76,8 +82,8 @@ theorem antitoneOn_of_hasDerivWithinAt_neg_sq
     (fun t ht ↦ (he t (interior_subset ht)).mono interior_subset)
     (fun _ _ ↦ neg_nonpos.mpr (sq_nonneg _))
 
-/-- Where a nonnegative function with derivative `-g²` on `[a, b]` vanishes, before the end of the
-interval, so does `g`: the function stays zero from then on. -/
+/-- Where a nonnegative function with derivative $`-g^2` on $`[a, b]` vanishes, before the end of
+the interval, so does {lean}`g`: the function stays zero from then on. -/
 theorem sq_eq_zero_of_hasDerivWithinAt_neg_sq
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t)
     (he₀ : ∀ t ∈ Icc a b, 0 ≤ e t) {t : ℝ} (ht : t ∈ Ico a b) (hzero : e t = 0) :
@@ -95,7 +101,7 @@ theorem sq_eq_zero_of_hasDerivWithinAt_neg_sq
     (hasDerivWithinAt_const t (Ici t) (0 : ℝ)).congr_of_eventuallyEq heq hzero
   exact neg_eq_zero.mp ((uniqueDiffWithinAt_Ici t).eq_deriv _ hd₁ hd₂)
 
-/-- The right derivative of the **Łojasiewicz potential** `-e ^ (1 - θ) / (c (1 - θ))`. -/
+/-- The right derivative of the *Łojasiewicz potential* $`-e^{1 - \theta} / (c (1 - \theta))`. -/
 private theorem hasDerivWithinAt_lojasiewiczPotential (hθ : θ < 1)
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t)
     (he₀ : ∀ t ∈ Icc a b, 0 ≤ e t) {t : ℝ} (ht : t ∈ Ico a b) :
@@ -116,7 +122,7 @@ private theorem hasDerivWithinAt_lojasiewiczPotential (hθ : θ < 1)
       simp [hu, Real.zero_rpow hp]
     · simp [← hzero, Real.zero_rpow hp]
 
-/-- The right derivative of the Łojasiewicz potential dominates `g`. -/
+/-- The right derivative of the Łojasiewicz potential dominates {lean}`g`. -/
 private theorem le_lojasiewiczPotential_deriv (hc : 0 < c)
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t)
     (he₀ : ∀ t ∈ Icc a b, 0 ≤ e t) (hL : ∀ t ∈ Ico a b, c * e t ^ θ ≤ g t) {t : ℝ}
@@ -131,20 +137,20 @@ private theorem le_lojasiewiczPotential_deriv (hc : 0 < c)
     rw [hg, pow_eq_zero_iff two_ne_zero |>.mp hg]
     simp
 
-/-- The Łojasiewicz potential is continuous on `[a, b]`. -/
+/-- The Łojasiewicz potential is continuous on $`[a, b]`. -/
 private theorem continuousOn_lojasiewiczPotential (hθ : θ < 1)
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t) :
     ContinuousOn (fun u ↦ -e u ^ (1 - θ) / (c * (1 - θ))) (Icc a b) :=
   ((ContinuousOn.rpow_const (fun t ht ↦ (he t ht).continuousWithinAt)
     fun _ _ ↦ Or.inr (sub_pos.mpr hθ).le).neg).div_const _
 
-/-- **The scalar Łojasiewicz finite-length bound.** Let `e ≥ 0` have derivative `-g²` on
-`[a, b]`, and suppose `c e ^ θ ≤ g` with `c > 0` and `θ < 1`. Then
-`∫_a^b g ≤ (e(a) ^ (1 - θ) - e(b) ^ (1 - θ)) / (c (1 - θ))`.
+/-- *The scalar Łojasiewicz finite-length bound.* Let $`e \ge 0` have derivative $`-g^2` on
+$`[a, b]`, and suppose $`c e^{\theta} \le g` with $`c > 0` and $`\theta < 1`. Then
+$`\int_a^b g \le (e(a)^{1 - \theta} - e(b)^{1 - \theta}) / (c (1 - \theta))`.
 
-For a negative gradient trajectory, `e` is the excess of `f` over a critical value and `g` the norm
-of the gradient. No integrability of `g` is assumed: when `g` is not integrable its integral is
-`0`, and the right side is nonnegative. -/
+For a negative gradient trajectory, {lean}`e` is the excess of $`f` over a critical value and
+{lean}`g` the norm of the gradient. No integrability of {lean}`g` is assumed: when {lean}`g` is not
+integrable its integral is $`0`, and the right side is nonnegative. -/
 theorem integral_le_rpow_sub_rpow_of_lojasiewicz (hab : a ≤ b) (hc : 0 < c) (hθ : θ < 1)
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t)
     (he₀ : ∀ t ∈ Icc a b, 0 ≤ e t) (hL : ∀ t ∈ Ico a b, c * e t ^ θ ≤ g t) :
@@ -165,9 +171,10 @@ theorem integral_le_rpow_sub_rpow_of_lojasiewicz (hab : a ≤ b) (hc : 0 < c) (h
         (right_mem_Icc.mpr hab) hab) (sub_pos.mpr hθ).le))
       (mul_pos hc (sub_pos.mpr hθ)).le
 
-/-- **The scalar Łojasiewicz displacement bound.** Let `e ≥ 0` have derivative `-g²` on `[a, b]`,
-and suppose `c e ^ θ ≤ g` with `c > 0` and `θ < 1`. A curve `x` whose velocity has norm at most
-`g` moves by at most `(e(a) ^ (1 - θ) - e(b) ^ (1 - θ)) / (c (1 - θ))` during `[a, b]`. -/
+/-- *The scalar Łojasiewicz displacement bound.* Let $`e \ge 0` have derivative $`-g^2` on
+$`[a, b]`, and suppose $`c e^{\theta} \le g` with $`c > 0` and $`\theta < 1`. A curve {lean}`x`
+whose velocity has norm at most {lean}`g` moves by at most
+$`(e(a)^{1 - \theta} - e(b)^{1 - \theta}) / (c (1 - \theta))` during $`[a, b]`. -/
 theorem norm_sub_le_rpow_sub_rpow_of_lojasiewicz {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {x x' : ℝ → F} (hab : a ≤ b) (hc : 0 < c) (hθ : θ < 1)
     (he : ∀ t ∈ Icc a b, HasDerivWithinAt e (-g t ^ 2) (Icc a b) t)
@@ -191,16 +198,18 @@ theorem norm_sub_le_rpow_sub_rpow_of_lojasiewicz {F : Type*} [NormedAddCommGroup
   simp only [hΦ]
   ring
 
-/-- The squared form `lam * e ≤ g ^ 2` of the Łojasiewicz inequality with exponent `1 / 2` gives
-the form `√lam * e ^ (1 / 2) ≤ g` taken by `integral_le_rpow_sub_rpow_of_lojasiewicz`. -/
+/-- The squared form {lean}`lam * e ≤ g ^ 2` of the Łojasiewicz inequality with exponent $`1 / 2`
+gives the form {lean}`√lam * e ^ (1 / 2) ≤ g` taken by
+{name}`integral_le_rpow_sub_rpow_of_lojasiewicz`. -/
 theorem sqrt_mul_rpow_le_of_mul_le_sq {lam e g : ℝ} (hlam : 0 ≤ lam) (hg : 0 ≤ g)
     (h : lam * e ≤ g ^ 2) : √lam * e ^ (1 / 2 : ℝ) ≤ g := by
   rw [← Real.sqrt_eq_rpow, ← Real.sqrt_mul hlam]
   calc √(lam * e) ≤ √(g ^ 2) := Real.sqrt_le_sqrt h
     _ = g := Real.sqrt_sq hg
 
-/-- The power form `lam * e ^ k ≤ g ^ n` of the Łojasiewicz inequality with exponent `k / n` gives
-the form `lam ^ (1 / n) * e ^ (k / n) ≤ g` taken by `integral_le_rpow_sub_rpow_of_lojasiewicz`. -/
+/-- The power form {lean}`lam * e ^ k ≤ g ^ n` of the Łojasiewicz inequality with exponent $`k / n`
+gives the form {lean}`lam ^ (1 / n) * e ^ (k / n) ≤ g` taken by
+{name}`integral_le_rpow_sub_rpow_of_lojasiewicz`. -/
 theorem rpow_mul_rpow_le_of_mul_pow_le {lam e g : ℝ} {k n : ℕ} (hlam : 0 ≤ lam) (he : 0 ≤ e)
     (hg : 0 ≤ g) (hn : n ≠ 0) (h : lam * e ^ k ≤ g ^ n) :
     lam ^ (1 / n : ℝ) * e ^ (k / n : ℝ) ≤ g := by

@@ -12,53 +12,61 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Complex
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl integral of complex order
 
-For a complex order `α` and a function `f : ℝ → E` with values in a complex normed space, the
-Weyl integral (the right-sided Liouville fractional integral) is
+For a complex order $`\alpha` and a function $`f : \mathbb{R} \to E` with values in a complex normed
+space, the Weyl integral (the right-sided Liouville fractional integral) is
 
 `I^α_- f(x) = Γ(α)⁻¹ ∫_0^∞ t^(α - 1) f(x + t) dt = Γ(α)⁻¹ ∫_x^∞ (y - x)^(α - 1) f(y) dy`.
 
-It is meant for `0 < Re α`. Since `Complex.Gamma` vanishes at `0, -1, -2, …`, the operator is the
-junk value `0` at those orders, and like every Bochner integral it is `0` where the defining
-integral does not converge absolutely; its convergence is therefore stated as an integrability
-statement, never read off from a value.
+It is meant for $`0 < \operatorname{Re} \alpha`. Since {name}`Complex.Gamma` vanishes at
+$`0, -1, -2, \ldots`, the operator is the junk value $`0` at those orders, and like every Bochner
+integral it is $`0` where the defining integral does not converge absolutely; its convergence is
+therefore stated as an integrability statement, never read off from a value.
 
-At real order the operator is `TauCeti.weylFractionalIntegral`
-(`TauCeti.weylIntegral_ofReal_eq_weylFractionalIntegral`, for every `f`), so the calculus developed
-there for continuous data vanishing near `+∞` (differentiation, injectivity, surjectivity onto
-smooth functions) applies to it. This file treats general data: absolute convergence almost
-everywhere under the weighted integrability `∫_a^∞ ‖f(y)‖ y^(Re α - 1) dy < ∞`, and the semigroup
-law at every point where the integral of order `Re α + Re β` of `‖f‖` converges. The semigroup
-law reduces, by Fubini's theorem, to Euler's beta integral
-`∫_0^t s^(α - 1) (t - s)^(β - 1) ds = B(α, β) t^(α + β - 1)`, and the power pair is the beta
-integral `∫_0^∞ t^(α - 1) (x + t)^(-μ) dt = Γ(α) Γ(μ - α) / Γ(μ) x^(α - μ)` of
-`Complex.integral_cpow_mul_add_cpow`.
+At real order the operator is {name}`TauCeti.weylFractionalIntegral`
+({forward}`TauCeti.weylIntegral_ofReal_eq_weylFractionalIntegral`, for every $`f`), so the calculus
+developed there for continuous data vanishing near $`+\infty` (differentiation, injectivity,
+surjectivity onto smooth functions) applies to it. This file treats general data: absolute
+convergence almost everywhere under the weighted integrability
+$`\int_a^{\infty} \|f(y)\| y^{\operatorname{Re} \alpha - 1} dy < \infty`, and the semigroup law at
+every point where the integral of order $`\operatorname{Re} \alpha + \operatorname{Re} \beta` of
+$`\|f\|` converges. The semigroup law reduces, by Fubini's theorem, to Euler's beta integral
+$`\int_0^t s^{\alpha - 1} (t - s)^{\beta - 1} ds = B(\alpha, \beta) t^{\alpha + \beta - 1}`, and the
+power pair is the beta integral
+$`\int_0^{\infty} t^{\alpha - 1} (x + t)^{-\mu} dt = \Gamma(\alpha) \Gamma(\mu - \alpha) / \Gamma(\mu) x^{\alpha - \mu}`
+of {name}`Complex.integral_cpow_mul_add_cpow`.
 
 ## Main definitions
 
-* `TauCeti.weylIntegral α f x`: the Weyl integral `I^α_- f(x)` of complex order `α`.
+* `TauCeti.weylIntegral α f x`: the Weyl integral `I^α_- f(x)` of complex order $`\alpha`.
 
 ## Main results
 
-* `TauCeti.weylIntegral_eq_integral_Ioi`: the form `Γ(α)⁻¹ ∫_x^∞ (y - x)^(α - 1) f(y) dy`.
-* `TauCeti.weylIntegral_comp_add_left`: the Weyl integral commutes with translations.
-* `TauCeti.weylIntegral_ofReal_eq_weylFractionalIntegral`: at real order the operator is
-  `TauCeti.weylFractionalIntegral`.
-* `TauCeti.ae_integrableOn_weylIntegrand`: if `∫_a^∞ ‖f(y)‖ y^(Re α - 1) dy < ∞` with `a ≥ 0`,
-  the integral defining `I^α_- f(x)` converges absolutely for almost every `x > a`.
-* `TauCeti.weylIntegral_weylIntegral`: the semigroup law `I^α_- I^β_- f = I^(α + β)_- f`.
-* `TauCeti.weylIntegral_cpow_neg`: the power pair `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for
-  `0 < Re α < Re μ`.
+* {forward}`TauCeti.weylIntegral_eq_integral_Ioi`: the form
+  $`\Gamma(\alpha)^{-1} \int_x^{\infty} (y - x)^{\alpha - 1} f(y) dy`.
+* {forward}`TauCeti.weylIntegral_comp_add_left`: the Weyl integral commutes with translations.
+* {forward}`TauCeti.weylIntegral_ofReal_eq_weylFractionalIntegral`: at real order the operator is
+  {name}`TauCeti.weylFractionalIntegral`.
+* {forward}`TauCeti.ae_integrableOn_weylIntegrand`: if
+  $`\int_a^{\infty} \|f(y)\| y^{\operatorname{Re} \alpha - 1} dy < \infty` with $`a \ge 0`, the
+  integral defining `I^α_- f(x)` converges absolutely for almost every $`x > a`.
+* {forward}`TauCeti.weylIntegral_weylIntegral`: the semigroup law `I^α_- I^β_- f = I^(α + β)_- f`.
+* {forward}`TauCeti.weylIntegral_cpow_neg`: the power pair
+  `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for
+  $`0 < \operatorname{Re} \alpha < \operatorname{Re} \mu`.
 
 ## References
 
 * B. Rubin, *Introduction to Radon transforms: with elements of fractional calculus and harmonic
   analysis*, Cambridge University Press, 2015, §2.2, (2.2.2), (2.2.5), Lemma 2.12 and
   (2.2.7)–(2.2.8).
-* L. Debnath and D. Bhatta, *Integral transforms and their applications*, 3rd ed., CRC Press,
+* L. Debnath and D. Bhatta, _Integral transforms and their applications_, 3rd ed., CRC Press,
   2014, Definition 8.5.1, (8.5.7)–(8.5.8) and (8.5.29).
 * S. G. Samko, A. A. Kilbas and O. I. Marichev, *Fractional integrals and derivatives: theory
   and applications*, Gordon and Breach, 1993, §5.1.
@@ -74,18 +82,19 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The **Weyl integral** of complex order `α`, `I^α_- f(x) = Γ(α)⁻¹ ∫_0^∞ t^(α - 1) f(x + t) dt`,
-the right-sided Liouville fractional integral. It is meant for `0 < Re α`; see
-`TauCeti.ae_integrableOn_weylIntegrand` for the convergence of the defining integral. -/
+/-- The *Weyl integral* of complex order {lean}`α`,
+`I^α_- f(x) = Γ(α)⁻¹ ∫_0^∞ t^(α - 1) f(x + t) dt`, the right-sided Liouville fractional integral. It
+is meant for $`0 < \operatorname{Re} \alpha`; see {forward}`TauCeti.ae_integrableOn_weylIntegrand`
+for the convergence of the defining integral. -/
 def weylIntegral (α : ℂ) (f : ℝ → E) (x : ℝ) : E :=
   (Gamma α)⁻¹ • ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (α - 1) • f (x + t)
 
-/-- The defining formula of `TauCeti.weylIntegral`. -/
+/-- The defining formula of {name}`TauCeti.weylIntegral`. -/
 theorem weylIntegral_def (α : ℂ) (f : ℝ → E) (x : ℝ) :
     weylIntegral α f x = (Gamma α)⁻¹ • ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (α - 1) • f (x + t) :=
   (rfl)
 
-/-- The Weyl integral as an integral over `(x, ∞)`:
+/-- The Weyl integral as an integral over $`(x, \infty)`:
 `I^α_- f(x) = Γ(α)⁻¹ ∫_x^∞ (y - x)^(α - 1) f(y) dy`. -/
 theorem weylIntegral_eq_integral_Ioi (α : ℂ) (f : ℝ → E) (x : ℝ) :
     weylIntegral α f x =
@@ -94,8 +103,8 @@ theorem weylIntegral_eq_integral_Ioi (α : ℂ) (f : ℝ → E) (x : ℝ) :
   simp only [add_sub_cancel_right, zero_add] at h
   simp only [weylIntegral_def, add_comm x, h]
 
-/-- The integral defining `I^α_- f(x)` converges absolutely exactly when its form over `(x, ∞)`
-does. -/
+/-- The integral defining `I^α_- f(x)` converges absolutely exactly when its form over
+$`(x, \infty)` does. -/
 theorem integrableOn_weylIntegrand_iff {α : ℂ} {f : ℝ → E} {x : ℝ} :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • f (x + t)) (Ioi 0) ↔
       IntegrableOn (fun y : ℝ ↦ ((y - x : ℝ) : ℂ) ^ (α - 1) • f y) (Ioi x) := by
@@ -108,7 +117,7 @@ theorem weylIntegral_comp_add_left (α : ℂ) (f : ℝ → E) (x y : ℝ) :
     weylIntegral α (fun t ↦ f (x + t)) y = weylIntegral α f (x + y) := by
   simp only [weylIntegral_def, add_assoc]
 
-/-- `I^α_- f(x)` depends only on the values of `f` on `(x, ∞)`. -/
+/-- `I^α_- f(x)` depends only on the values of {lean}`f` on $`(x, \infty)`. -/
 theorem weylIntegral_congr {f g : ℝ → E} {x : ℝ} (h : EqOn f g (Ioi x)) (α : ℂ) :
     weylIntegral α f x = weylIntegral α g x := by
   rw [weylIntegral_eq_integral_Ioi, weylIntegral_eq_integral_Ioi]
@@ -151,7 +160,7 @@ theorem weylIntegral_sub {f g : ℝ → E} {α : ℂ} {x : ℝ}
 theorem weylIntegral_one (f : ℝ → E) (x : ℝ) : weylIntegral 1 f x = ∫ y in Ioi x, f y := by
   simp [weylIntegral_eq_integral_Ioi]
 
-/-- At real order `a` the Weyl integral is `TauCeti.weylFractionalIntegral a`. -/
+/-- At real order {lean}`a` the Weyl integral is `TauCeti.weylFractionalIntegral a`. -/
 theorem weylIntegral_ofReal_eq_weylFractionalIntegral (a : ℝ) (f : ℝ → E) (c : ℝ) :
     weylIntegral (a : ℂ) f c = weylFractionalIntegral a f c := by
   rw [weylIntegral_eq_integral_Ioi, weylFractionalIntegral_def, Gamma_ofReal, ← ofReal_inv,
@@ -167,19 +176,19 @@ section Convergence
 
 variable {α : ℂ} {f : ℝ → E}
 
-/-- The kernel `x ↦ 1_{x < y} (y - x)^(r - 1)` is nonnegative. -/
+/-- The kernel $`x \mapsto 1_{x < y} (y - x)^{r - 1}` is nonnegative. -/
 private theorem indicator_sub_rpow_nonneg (r y x : ℝ) :
     0 ≤ (Iio y).indicator (fun x ↦ (y - x) ^ (r - 1)) x :=
   indicator_nonneg (fun _ hx ↦ Real.rpow_nonneg (sub_pos.2 hx).le _) x
 
-/-- For `x < y`, the norm of the complex kernel `(y - x)^(α - 1)` is the real kernel
-`(y - x)^(Re α - 1)`. -/
+/-- For $`x < y`, the norm of the complex kernel $`(y - x)^{\alpha - 1}` is the real kernel
+$`(y - x)^{\operatorname{Re} \alpha - 1}`. -/
 private theorem norm_ofReal_sub_cpow_sub_one (α : ℂ) {x y : ℝ} (h : x < y) :
     ‖((y - x : ℝ) : ℂ) ^ (α - 1)‖ = (y - x) ^ (α.re - 1) := by
   rw [norm_cpow_eq_rpow_re_of_pos (sub_pos.2 h), sub_re, one_re]
 
-/-- For `r > 0` and `c < y`, the kernel `x ↦ 1_{x < y} (y - x)^(r - 1)` integrates over any
-`(c, b)` to at most `∫_c^y (y - x)^(r - 1) dx = B(1, r) (y - c)^r`. -/
+/-- For $`r > 0` and $`c < y`, the kernel $`x \mapsto 1_{x < y} (y - x)^{r - 1}` integrates over any
+$`(c, b)` to at most $`\int_c^y (y - x)^{r - 1} dx = B(1, r) (y - c)^r`. -/
 private theorem integral_Ioo_indicator_sub_rpow_le_beta {r : ℝ} (hr : 0 < r) {c b y : ℝ}
     (hy : c < y) :
     ∫ x in Ioo c b, (Iio y).indicator (fun x ↦ (y - x) ^ (r - 1)) x ≤
@@ -194,8 +203,8 @@ private theorem integral_Ioo_indicator_sub_rpow_le_beta {r : ℝ} (hr : 0 < r) {
   · rintro x ⟨hxy, hxc, -⟩
     exact ⟨hxc, hxy⟩
 
-/-- For `r > 0` and `y > 2b`, the kernel `x ↦ 1_{x < y} (y - x)^(r - 1)` integrates over `(c, b)`
-to at most `2 (b - c) y^(r - 1)`, since `y - x ≥ y / 2` there. -/
+/-- For $`r > 0` and $`y > 2b`, the kernel $`x \mapsto 1_{x < y} (y - x)^{r - 1}` integrates over
+$`(c, b)` to at most $`2 (b - c) y^{r - 1}`, since $`y - x \ge y / 2` there. -/
 private theorem integral_Ioo_indicator_sub_rpow_le_of_lt {r : ℝ} (hr : 0 < r) {c b y : ℝ}
     (hc : 0 < c) (hcb : c < b) (hyb : 2 * b < y) :
     ∫ x in Ioo c b, (Iio y).indicator (fun x ↦ (y - x) ^ (r - 1)) x ≤
@@ -220,8 +229,8 @@ private theorem integral_Ioo_indicator_sub_rpow_le_of_lt {r : ℝ} (hr : 0 < r) 
     rw [Real.norm_of_nonneg (indicator_sub_rpow_nonneg r y x)]
     exact hbound x hx
 
-/-- For `0 < c < b` and `r > 0`, the kernel `x ↦ 1_{x < y} (y - x)^(r - 1)` integrates over
-`(c, b)` to at most a constant multiple of `y^(r - 1)`, uniformly in `y > c`. -/
+/-- For $`0 < c < b` and $`r > 0`, the kernel $`x \mapsto 1_{x < y} (y - x)^{r - 1}` integrates over
+$`(c, b)` to at most a constant multiple of $`y^{r - 1}`, uniformly in $`y > c`. -/
 private theorem integral_Ioo_indicator_sub_rpow_le {r : ℝ} (hr : 0 < r) {c b y : ℝ} (hc : 0 < c)
     (hcb : c < b) (hy : c < y) :
     ∫ x in Ioo c b, (Iio y).indicator (fun x ↦ (y - x) ^ (r - 1)) x ≤
@@ -241,12 +250,13 @@ private theorem integral_Ioo_indicator_sub_rpow_le {r : ℝ} (hr : 0 < r) {c b y
   · refine (integral_Ioo_indicator_sub_rpow_le_of_lt hr hc hcb hyb).trans ?_
     nlinarith [mul_nonneg hB (by linarith : (0 : ℝ) ≤ b)]
 
-/-- The integrand `(x, y) ↦ 1_{x < y} (y - x)^(α - 1) f(y)` behind the convergence theorem. -/
+/-- The integrand $`(x, y) \mapsto 1_{x < y} (y - x)^{\alpha - 1} f(y)` behind the convergence
+theorem. -/
 private def convergenceKernel (α : ℂ) (f : ℝ → E) : ℝ × ℝ → E :=
   {p : ℝ × ℝ | p.1 < p.2}.indicator (fun p ↦ ((p.2 - p.1 : ℝ) : ℂ) ^ (α - 1) • f p.2)
 
-/-- The kernel is integrable on `(c, b) × (c, ∞)` for `0 < c < b`, by Tonelli's theorem: its
-`x`-integral is at most a constant multiple of `y^(Re α - 1) ‖f(y)‖`. -/
+/-- The kernel is integrable on $`(c, b) \times (c, \infty)` for $`0 < c < b`, by Tonelli's theorem:
+its $`x`-integral is at most a constant multiple of $`y^{\operatorname{Re} \alpha - 1} \|f(y)\|`. -/
 private theorem integrable_convergenceKernel (hα : 0 < α.re) {c b : ℝ} (hc : 0 < c)
     (hcb : c < b) (hfm : AEStronglyMeasurable f (volume.restrict (Ioi c)))
     (hf : IntegrableOn (fun y ↦ y ^ (α.re - 1) • f y) (Ioi c)) :
@@ -285,8 +295,9 @@ private theorem integrable_convergenceKernel (hα : 0 < α.re) {c b : ℝ} (hc :
     exact mul_le_mul_of_nonneg_right (integral_Ioo_indicator_sub_rpow_le hα hc hcb hy)
       (norm_nonneg _)
 
-/-- The local form of the convergence theorem: on a bounded interval `(c, b)` with `c > 0`, the
-integral `∫_x^∞ (y - x)^(α - 1) f(y) dy` converges absolutely for almost every `x`. -/
+/-- The local form of the convergence theorem: on a bounded interval $`(c, b)` with $`c > 0`, the
+integral $`\int_x^{\infty} (y - x)^{\alpha - 1} f(y) dy` converges absolutely for almost every $`x`.
+-/
 private theorem ae_integrableOn_Ioi_sub_cpow_smul (hα : 0 < α.re) {c b : ℝ} (hc : 0 < c)
     (hcb : c < b) (hf : IntegrableOn (fun y ↦ y ^ (α.re - 1) • f y) (Ioi c)) :
     ∀ᵐ x ∂volume.restrict (Ioo c b),
@@ -305,9 +316,10 @@ private theorem ae_integrableOn_Ioi_sub_cpow_smul (hα : 0 < α.re) {c b : ℝ} 
   have hxy : (x, y) ∈ {p : ℝ × ℝ | p.1 < p.2} := by simpa only [mem_ofPred_eq, mem_Ioi] using hy
   simp only [convergenceKernel, indicator_of_mem hxy]
 
-/-- **Convergence of the Weyl integral.** If `0 < Re α`, `a ≥ 0` and
-`∫_a^∞ ‖f(y)‖ y^(Re α - 1) dy < ∞`, then for almost every `x > a` the integral
-`∫_0^∞ t^(α - 1) f(x + t) dt` defining `I^α_- f(x)` converges absolutely. -/
+/-- *Convergence of the Weyl integral.* If $`0 < \operatorname{Re} \alpha`, $`a \ge 0` and
+$`\int_a^{\infty} \|f(y)\| y^{\operatorname{Re} \alpha - 1} dy < \infty`, then for almost every
+$`x > a` the integral $`\int_0^{\infty} t^{\alpha - 1} f(x + t) dt` defining `I^α_- f(x)` converges
+absolutely. -/
 theorem ae_integrableOn_weylIntegrand (hα : 0 < α.re) {a : ℝ} (ha : 0 ≤ a)
     (hf : IntegrableOn (fun y ↦ y ^ (α.re - 1) • f y) (Ioi a)) :
     ∀ᵐ x ∂volume.restrict (Ioi a),
@@ -327,25 +339,26 @@ section Semigroup
 variable {α β : ℂ} {g : ℝ → E}
 
 /-- The integrand of the double integral behind the semigroup law,
-`(s, t) ↦ 1_{s < t} s^(α - 1) (t - s)^(β - 1) g(t)`. -/
+$`(s, t) \mapsto 1_{s < t} s^{\alpha - 1} (t - s)^{\beta - 1} g(t)`. -/
 private def semigroupKernel (α β : ℂ) (g : ℝ → E) : ℝ × ℝ → E :=
   {p : ℝ × ℝ | p.1 < p.2}.indicator
     (fun p ↦ ((p.1 : ℂ) ^ (α - 1) * ((p.2 - p.1 : ℝ) : ℂ) ^ (β - 1)) • g p.2)
 
-/-- The `s`-sections of the kernel. -/
+/-- The {lean}`s`-sections of the kernel. -/
 private theorem semigroupKernel_apply_left (α β : ℂ) (g : ℝ → E) (s t : ℝ) :
     semigroupKernel α β g (s, t) = (Iio t).indicator
       (fun s ↦ ((s : ℂ) ^ (α - 1) * ((t - s : ℝ) : ℂ) ^ (β - 1)) • g t) s := by
   simp only [semigroupKernel, indicator_apply, mem_ofPred_eq, mem_Iio]
 
-/-- The `t`-sections of the kernel. -/
+/-- The {lean}`t`-sections of the kernel. -/
 private theorem semigroupKernel_apply_right (α β : ℂ) (g : ℝ → E) (s t : ℝ) :
     semigroupKernel α β g (s, t) = (Ioi s).indicator
       (fun t ↦ ((s : ℂ) ^ (α - 1) * ((t - s : ℝ) : ℂ) ^ (β - 1)) • g t) t := by
   simp only [semigroupKernel, indicator_apply, mem_ofPred_eq, mem_Ioi]
 
-/-- The kernel is integrable on `(0, ∞)²`: its `s`-integral is the real beta integral
-`B(Re α, Re β) t^(Re α + Re β - 1) ‖g(t)‖`. -/
+/-- The kernel is integrable on $`(0, \infty)^2`: its $`s`-integral is the real beta integral
+$`B(\operatorname{Re} \alpha, \operatorname{Re} \beta) t^{\operatorname{Re} \alpha + \operatorname{Re} \beta - 1} \|g(t)\|`.
+-/
 private theorem integrable_semigroupKernel (hα : 0 < α.re) (hβ : 0 < β.re)
     (hgm : AEStronglyMeasurable g (volume.restrict (Ioi 0)))
     (hg : IntegrableOn (fun t ↦ t ^ (α.re + β.re - 1) * ‖g t‖) (Ioi 0)) :
@@ -378,7 +391,8 @@ private theorem integrable_semigroupKernel (hα : 0 < α.re) (hβ : 0 < β.re)
       Measure.restrict_restrict measurableSet_Iio, Iio_inter_Ioi, integral_mul_const, hval,
       mul_assoc]
 
-/-- Integrating the kernel in `t` gives the inner Weyl integral, up to the factor `Γ(β)`. -/
+/-- Integrating the kernel in $`t` gives the inner Weyl integral, up to the factor $`\Gamma(\beta)`.
+-/
 private theorem integral_semigroupKernel_snd (α β : ℂ) (g : ℝ → E) {s : ℝ} (hs : 0 < s) :
     ∫ t in Ioi 0, semigroupKernel α β g (s, t) =
       (s : ℂ) ^ (α - 1) • ∫ t in Ioi s, ((t - s : ℝ) : ℂ) ^ (β - 1) • g t := by
@@ -387,7 +401,7 @@ private theorem integral_semigroupKernel_snd (α β : ℂ) (g : ℝ → E) {s : 
     Ioi_inter_Ioi, sup_eq_left.2 hs.le, ← integral_smul]
   simp only [mul_smul]
 
-/-- Integrating the kernel in `s` is Euler's beta integral. -/
+/-- Integrating the kernel in $`s` is Euler's beta integral. -/
 private theorem integral_semigroupKernel_fst [CompleteSpace E] (α β : ℂ) (g : ℝ → E) {t : ℝ}
     (ht : 0 < t) :
     ∫ s in Ioi 0, semigroupKernel α β g (s, t) =
@@ -398,8 +412,9 @@ private theorem integral_semigroupKernel_fst [CompleteSpace E] (α β : ℂ) (g 
     intervalIntegral.integral_of_le ht.le, integral_Ioc_eq_integral_Ioo]
   simp only [ofReal_sub]
 
-/-- **The semigroup law** of the Weyl integral: for `0 < Re α`, `0 < Re β` and `f` a.e. strongly
-measurable on `(x, ∞)` with `∫_0^∞ t^(Re α + Re β - 1) ‖f(x + t)‖ dt < ∞`,
+/-- *The semigroup law* of the Weyl integral: for $`0 < \operatorname{Re} \alpha`,
+$`0 < \operatorname{Re} \beta` and {lean}`f` a.e. strongly measurable on $`(x, \infty)` with
+$`\int_0^{\infty} t^{\operatorname{Re} \alpha + \operatorname{Re} \beta - 1} \|f(x + t)\| dt < \infty`,
 `I^α_- (I^β_- f)(x) = I^(α + β)_- f(x)`. -/
 theorem weylIntegral_weylIntegral (hα : 0 < α.re) (hβ : 0 < β.re) {x : ℝ} {f : ℝ → E}
     (hm : AEStronglyMeasurable f (volume.restrict (Ioi x)))
@@ -445,9 +460,9 @@ theorem weylIntegral_weylIntegral (hα : 0 < α.re) (hβ : 0 < β.re) {x : ℝ} 
 
 end Semigroup
 
-/-- The **power pair** `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for `0 < Re α < Re μ` and
-`x ≥ 0`. At `x = 0` both sides are `0`: the defining integral of `t^(α - 1 - μ)` diverges, and
-`0^(α - μ) = 0`. -/
+/-- The *power pair* `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for
+$`0 < \operatorname{Re} \alpha < \operatorname{Re} \mu` and $`x \ge 0`. At $`x = 0` both sides are
+$`0`: the defining integral of $`t^{\alpha - 1 - \mu}` diverges, and $`0^{\alpha - \mu} = 0`. -/
 theorem weylIntegral_cpow_neg {α μ : ℂ} (hα : 0 < α.re) (hαμ : α.re < μ.re) {x : ℝ}
     (hx : 0 ≤ x) :
     weylIntegral α (fun y ↦ (y : ℂ) ^ (-μ)) x =

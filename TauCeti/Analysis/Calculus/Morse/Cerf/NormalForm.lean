@@ -10,65 +10,74 @@ import Mathlib.Analysis.Calculus.ImplicitContDiff
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.Analysis.Calculus.Morse.Cerf.CriticalValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cerf's normal form of a birth
 
-Let `g s : ℝ → ℝ` be a one-parameter family of functions of one variable with a birth–death point
-at `(t, x)`: `(g t)'(x) = (g t)''(x) = 0`, `(g t)'''(x) > 0` and `∂ₛ (g s)'(x) < 0` at `s = t`.
-This is the reduced family of a birth–death point after the splitting lemma
-(`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`). Cerf's normal form says that
-near `(t, x)` the family is the birth–death model `y ↦ y³ / 3 - σ y`
-(`TauCeti.birthDeathPotential`) after a change of the parameter, a change of the variable depending
-on the parameter, and the addition of a constant:
+Let $`g s : \mathbb{R} \to \mathbb{R}` be a one-parameter family of functions of one variable with a
+birth–death point at $`(t, x)`: $`(g(t))'(x) = (g(t))''(x) = 0`, $`(g(t))'''(x) > 0` and
+$`\partial_s (g(s))'(x) < 0` at $`s = t`. This is the reduced family of a birth–death point after
+the splitting lemma
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Cerf.Splitting")}`TauCeti.exists_normalized_splitting_chart_of_ker_eq_span_singleton`).
+Cerf's normal form says that near $`(t, x)` the family is the birth–death model
+$`y \mapsto y^3 / 3 - \sigma y` ({name}`TauCeti.birthDeathPotential`) after a change of the
+parameter, a change of the variable depending on the parameter, and the addition of a constant:
 
-`g s (φ s y) = y³ / 3 - σ(s) y + c(s)`,
+$`g(s, \varphi(s, y)) = y^3 / 3 - \sigma(s) y + c(s)`,
 
-with `σ(t) = 0`, `σ'(t) > 0`, `φ t 0 = x` and `∂_y φ (t, 0) > 0`
-(`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add`). The parameter `σ` and the constant
-`c` are those of `TauCeti.exists_contDiff_birthDeathPotential_add_eq`, which match the critical
-values of `g s` with those of the model; this file constructs the change of the variable `φ`.
+with $`\sigma(t) = 0`, $`\sigma'(t) > 0`, $`\varphi t 0 = x` and $`\partial_y \varphi(t, 0) > 0`
+({forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add`). The parameter $`\sigma` and
+the constant $`c` are those of {name}`TauCeti.exists_contDiff_birthDeathPotential_add_eq`, which
+match the critical values of $`g(s)` with those of the model; this file constructs the change of the
+variable $`\varphi`.
 
 ## The model theorem
 
-`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential` is the case of a family `H τ` whose
-critical points include the critical points `±√τ` of the model for `τ > 0`, with the same critical
-values. Then `D = H - (b³ / 3 - τ b)` and its derivative in `b` vanish on the parabola `τ = b²`, and
-two Hadamard divisions, after the substitution `τ = b² - v`, give `D = (b² - τ)² P(τ, b)`. Look for
-the change of variable as `b = y + e z` with `e = y² - τ`, so that it fixes the critical points of
-the model. Then `b² - τ = e (1 + 2 y z + e z²)` and the difference of the values of the model at `b`
-and `y` is `e² z (1 + y z + e z² / 3)`, so
+{forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential` is the case of a family $`H \tau`
+whose critical points include the critical points $`\pm\sqrt{\tau}` of the model for $`\tau > 0`,
+with the same critical values. Then $`D = H - (b^3 / 3 - \tau b)` and its derivative in $`b` vanish
+on the parabola $`\tau = b^2`, and two Hadamard divisions, after the substitution $`\tau = b^2 - v`,
+give $`D = (b^2 - \tau)^2 P(\tau, b)`. Look for the change of variable as $`b = y + e z` with
+$`e = y^2 - \tau`, so that it fixes the critical points of the model. Then
+$`b^2 - \tau = e (1 + 2 y z + e z^2)` and the difference of the values of the model at $`b` and $`y`
+is $`e^2 z (1 + y z + e z^2 / 3)`, so
 
-`H τ b - (y³ / 3 - τ y) = e² (z (1 + y z + e z² / 3) + (1 + 2 y z + e z²)² P(τ, b))`.
+$`H \tau b - (y^3 / 3 - \tau y) = e^2 (z (1 + y z + e z^2 / 3) + (1 + 2 y z + e z^2)^2 P(\tau, b))`.
 
-At `(τ, y) = (0, 0)` the second factor is `z + P(0, 0)`, so the implicit function theorem solves its
-vanishing for `z = ζ(τ, y)`, and `φ τ y = y + (y² - τ) ζ(τ, y)`.
+At $`(\tau, y) = (0, 0)` the second factor is $`z + P(0, 0)`, so the implicit function theorem
+solves its vanishing for $`z = \zeta(\tau, y)`, and
+$`\varphi \tau y = y + (y^2 - \tau) \zeta(\tau, y)`.
 
 ## The normal form of a family
 
-Reparametrize the family by a local inverse `ς` of `σ`, and replace the variable by
-`χ(w) = r(w) β(r(w))`, where `r(w)² = ς(w²)` and `r ↦ r β(r)` is the curve of critical points of
-`g (r²)` (`TauCeti.exists_contDiffAt_eventually_deriv_sq_mul_eq_zero`). For small `w > 0` the points
-`χ(±w)` are the two critical points of `g (ς (w²))`, and their critical values are those of the
-model at `σ (ς (w²)) = w²`, shifted by `c (ς (w²))`. So `H τ b = g (ς τ) (χ b) - c (ς τ)` satisfies
-the hypotheses of the model theorem, and `φ s y = χ (φ₀ (σ s) y)` for the change of variable `φ₀`
-of `H`.
+Reparametrize the family by a local inverse $`\varsigma` of $`\sigma`, and replace the variable by
+$`\chi(w) = r(w) \beta(r(w))`, where $`r(w)^2 = \varsigma(w^2)` and $`r \mapsto r \beta(r)` is the
+curve of critical points of $`g (r^2)`
+({name}`TauCeti.exists_contDiffAt_eventually_deriv_sq_mul_eq_zero`). For small $`w > 0` the points
+$`\chi(\pm w)` are the two critical points of $`g (\varsigma (w^2))`, and their critical values are
+those of the model at $`\sigma (\varsigma (w^2)) = w^2`, shifted by $`c (\varsigma (w^2))`. So
+$`H(\tau, b) = g(\varsigma(\tau), \chi(b)) - c(\varsigma(\tau))` satisfies the hypotheses of the
+model theorem, and $`\varphi(s, y) = \chi(\varphi_0(\sigma(s), y))` for the change of variable
+$`\varphi_0` of $`H`.
 
 ## Main results
 
-* `TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential`: a family having the critical points and
-  critical values of the birth–death model on the parabola `τ = w²` is the model after a change of
-  the variable.
-* `TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add`: Cerf's normal form of a family of
-  functions of one variable near a birth.
-* `TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add_of_mul_ne_zero`: the same near a
-  birth or a death, with the signs of the third derivative and of the parameter derivative
+* {forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential`: a family having the critical
+  points and critical values of the birth–death model on the parabola $`\tau = w^2` is the model
+  after a change of the variable.
+* {forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add`: Cerf's normal form of a
+  family of functions of one variable near a birth.
+* {forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add_of_mul_ne_zero`: the same
+  near a birth or a death, with the signs of the third derivative and of the parameter derivative
   arbitrary.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 -/
 
 public section
@@ -78,12 +87,13 @@ open scoped Topology
 
 namespace TauCeti
 
-/-! ### Division by `b² - τ` -/
+/-! ### Division by $`b^2 - \tau` -/
 
-/-- **A first-order contact along the parabola.** Let `F` be a `C^{m + 2}` function of `(τ, b)`
-that agrees with the birth–death potential `b³ / 3 - τ b` on the parabola `τ = b²` of its critical
-points, and for which these points are critical as well, both for `b ≠ 0` near `0`. Then `F` is the
-potential plus `(b² - τ)² P(τ, b)` for `b` near `0`, with `P` of class `C^m`. -/
+/-- *A first-order contact along the parabola.* Let {lean}`F` be a $`C^{m + 2}` function of
+$`(\tau, b)` that agrees with the birth–death potential $`b^3 / 3 - \tau b` on the parabola
+$`\tau = b^2` of its critical points, and for which these points are critical as well, both for
+$`b \ne 0` near $`0`. Then {lean}`F` is the potential plus $`(b^2 - \tau)^2 P(\tau, b)` for $`b`
+near $`0`, with $`P` of class $`C^m`. -/
 private theorem exists_contDiff_eq_birthDeathPotential_add_sq_mul {m : ℕ} {F : ℝ × ℝ → ℝ}
     (hF : ContDiff ℝ (m + 2 : ℕ) F)
     (hcrit : ∀ᶠ w in 𝓝[≠] 0, deriv (fun b ↦ F (w ^ 2, b)) w = 0)
@@ -133,12 +143,12 @@ private theorem exists_contDiff_eq_birthDeathPotential_add_sq_mul {m : ℕ} {F :
 
 /-! ### The change of variable -/
 
-/-- **The equation of the change of variable.** For a `C^{n + 1}` function `P`, the equation
+/-- *The equation of the change of variable.* For a $`C^{n + 1}` function {lean}`P`, the equation
 
-`z (1 + y z + e z² / 3) + (1 + 2 y z + e z²)² P(τ, y + e z) = 0`,  `e = y² - τ`,
+$`z (1 + y z + e z^2 / 3) + (1 + 2 y z + e z^2)^2 P(\tau, y + e z) = 0`,  $`e = y^2 - \tau`,
 
-has a solution `z = ζ(τ, y)` of class `C^{n + 1}` near the origin, by the implicit function
-theorem: at `(τ, y) = (0, 0)` the left-hand side is `z + P(0, 0)`. -/
+has a solution $`z = \zeta(\tau, y)` of class $`C^{n + 1}` near the origin, by the implicit function
+theorem: at $`(\tau, y) = (0, 0)` the left-hand side is $`z + P(0, 0)`. -/
 private theorem exists_contDiffAt_eventually_mul_add_sq_mul_eq_zero {n : ℕ} {P : ℝ × ℝ → ℝ}
     (hP : ContDiff ℝ (n + 1 : ℕ) P) :
     ∃ ζ : ℝ × ℝ → ℝ, ContDiffAt ℝ (n + 1 : ℕ) ζ (0, 0) ∧ ∀ᶠ p in 𝓝 (0, 0),
@@ -170,16 +180,17 @@ private theorem exists_contDiffAt_eventually_mul_add_sq_mul_eq_zero {n : ℕ} {P
   rw [hΦ0] at hp
   exact hp
 
-/-- **Cerf's normal form from the critical parabola.** Let `H τ` be a family of functions of one
-variable, jointly `C^{n + 3}` near the origin, such that for `w ≠ 0` near `0` the point `w` is a
-critical point of `H (w²)` at which `H (w²)` takes the value `-2 w³ / 3` of the birth–death
-potential `y ↦ y³ / 3 - τ y` at `τ = w²`, `y = w`. Then near the origin `H` is the birth–death
-potential after a change of the variable: there is `φ`, jointly `C^{n + 1}` near the origin, with
-`φ 0 0 = 0` and `∂_y φ (0, 0) = 1`, such that `H τ (φ τ y) = y³ / 3 - τ y`.
+/-- *Cerf's normal form from the critical parabola.* Let $`H \tau` be a family of functions of one
+variable, jointly $`C^{n + 3}` near the origin, such that for $`w \ne 0` near $`0` the point $`w` is
+a critical point of $`H (w^2)` at which $`H (w^2)` takes the value $`-2 w^3 / 3` of the birth–death
+potential $`y \mapsto y^3 / 3 - \tau y` at $`\tau = w^2`, $`y = w`. Then near the origin {lean}`H`
+is the birth–death potential after a change of the variable: there is $`\varphi`, jointly
+$`C^{n + 1}` near the origin, with $`\varphi 0 0 = 0` and $`\partial_y \varphi(0, 0) = 1`, such that
+$`H(\tau, \varphi(\tau, y)) = y^3 / 3 - \tau y`.
 
-The hypotheses only ask the critical points `±√τ` of the model at `τ > 0` to be critical points of
-`H τ` with the same critical values; nothing is assumed for `τ < 0`, where the model has no critical
-point. -/
+The hypotheses only ask the critical points $`\pm\sqrt{\tau}` of the model at $`\tau > 0` to be
+critical points of $`H \tau` with the same critical values; nothing is assumed for $`\tau < 0`,
+where the model has no critical point. -/
 theorem exists_contDiffAt_apply_eq_birthDeathPotential {n : ℕ} {H : ℝ → ℝ → ℝ}
     (hH : ContDiffAt ℝ (n + 3 : ℕ) (uncurry H) (0, 0))
     (hcrit : ∀ᶠ w in 𝓝[≠] 0, deriv (H (w ^ 2)) w = 0)
@@ -230,10 +241,12 @@ theorem exists_contDiffAt_apply_eq_birthDeathPotential {n : ℕ} {H : ℝ → �
 
 /-! ### The normal form at a birth -/
 
-/-- **Inverting the parameter change.** If `σ` is `C^{k + 2}` with `σ 0 = 0` and `σ'(0) > 0`, it
-has a local inverse `ς` near `0`, of class `C^{k + 2}` at `0`, and `ς (w²) = (w ρ(w))²` near `0`
-for an even function `ρ` of class `C^{k + 1}` at `0` with `ρ(0) > 0`: write `σ(s) = s λ(s)` with
-`λ(0) > 0`, so that `ς(τ) = τ / λ(ς(τ))`, and take `ρ(w) = λ(ς(w²))^{-1/2}`. -/
+/-- *Inverting the parameter change.* If {lean}`σ` is $`C^{k + 2}` with {lean}`σ 0 = 0` and
+$`\sigma'(0) > 0`, it has a local inverse $`\varsigma` near $`0`, of class $`C^{k + 2}` at $`0`, and
+$`\varsigma (w^2) = (w \rho(w))^2` near $`0` for an even function $`\rho` of class $`C^{k + 1}` at
+$`0` with $`\rho(0) > 0`: write $`\sigma(s) = s \lambda(s)` with $`\lambda(0) > 0`, so that
+$`\varsigma(\tau) = \tau / \lambda(\varsigma(\tau))`, and take
+$`\rho(w) = \lambda(\varsigma(w^2))^{-1/2}`. -/
 private theorem exists_contDiffAt_eventually_comp_sq_eq_mul_sq {k : ℕ} {σ : ℝ → ℝ}
     (hσ : ContDiff ℝ (k + 2 : ℕ) σ) (hσ0 : σ 0 = 0) (hσd : 0 < deriv σ 0) :
     ∃ ς ρ : ℝ → ℝ, ContDiffAt ℝ (k + 2 : ℕ) ς 0 ∧ ContDiffAt ℝ (k + 1 : ℕ) ρ 0 ∧
@@ -282,7 +295,8 @@ private theorem exists_contDiffAt_eventually_comp_sq_eq_mul_sq {k : ℕ} {σ : �
   refine ⟨inv_pos.2 (Real.sqrt_pos.2 hw'), ?_⟩
   rw [mul_pow, inv_pow, Real.sq_sqrt hw'.le, eq_mul_inv_iff_mul_eq₀ hw'.ne', ← hσl, hσw]
 
-/-- Of two points `a < b` of `{p, q}`, with `p < q`, `a` is `p` and `b` is `q`. -/
+/-- Of two points $`a < b` of {lean}`({p, q} : Set ℝ)`, with $`p < q`, {lean}`a` is {lean}`p` and
+{lean}`b` is {lean}`q`. -/
 private theorem eq_and_eq_of_mem_pair {p q a b : ℝ} (hpq : p < q) (ha : a ∈ ({p, q} : Set ℝ))
     (hb : b ∈ ({p, q} : Set ℝ)) (hab : a < b) : a = p ∧ b = q := by
   simp only [mem_insert_iff, mem_singleton_iff] at ha hb
@@ -294,14 +308,15 @@ private theorem eq_and_eq_of_mem_pair {p q a b : ℝ} (hpq : p < q) (ha : a ∈ 
 
 variable {g : ℝ → ℝ → ℝ}
 
-/-- **The critical values along the parabola.** Let `σ`, `c` match the critical values of `g` near
-a birth at the origin (`TauCeti.exists_contDiff_birthDeathPotential_add_eq`), and let `r β(r)` be a
-critical point of `g (r²)` for small `r`, with `β(0) > 0`. If `ς (w²) = r(w)²` and
-`σ (ς (w²)) = w²` near `0`, for an odd `r` tending to `0` that is positive for `w > 0`, then for
-small `w > 0` the points `±r(w) β(±r(w))` are the two critical points of `g (ς (w²))` near `0`, with
-the critical values of the model `y ↦ y³ / 3 - w² y` at `±w`, shifted by `c (ς (w²))`. Hence for
-small `w ≠ 0` the value of `g (ς (w²)) - c (ς (w²))` at `r(w) β(r(w))` is that of the model at
-`w`. -/
+/-- *The critical values along the parabola.* Let {lean}`σ`, {lean}`c` match the critical values of
+{lean}`g` near a birth at the origin ({name}`TauCeti.exists_contDiff_birthDeathPotential_add_eq`),
+and let $`r \beta(r)` be a critical point of $`g (r^2)` for small {lean}`r`, with $`\beta(0) > 0`.
+If $`\varsigma (w^2) = r(w)^2` and $`\sigma (\varsigma (w^2)) = w^2` near $`0`, for an odd {lean}`r`
+tending to $`0` that is positive for $`w > 0`, then for small $`w > 0` the points
+$`\pm r(w) \beta(\pm r(w))` are the two critical points of $`g (\varsigma (w^2))` near $`0`, with
+the critical values of the model $`y \mapsto y^3 / 3 - w^2 y` at $`\pm w`, shifted by
+$`c (\varsigma (w^2))`. Hence for small $`w \ne 0` the value of
+$`g (\varsigma (w^2)) - c (\varsigma (w^2))` at $`r(w) \beta(r(w))` is that of the model at $`w`. -/
 private theorem eventually_sub_eq_birthDeathPotential {σ c ς r β : ℝ → ℝ}
     (hev : ∀ᶠ R in 𝓝[>] 0, ∀ᶠ s in 𝓝[>] 0, ∃ p q, p < q ∧
       {y ∈ Ioo (0 - R) (0 + R) | deriv (g s) y = 0} = {p, q} ∧
@@ -360,12 +375,13 @@ private theorem eventually_sub_eq_birthDeathPotential {σ c ς r β : ℝ → �
   have h := hw.2
   rwa [neg_sq, ← hrneg, neg_neg] at h
 
-/-- **The critical parabola in the new variable.** Let `σ`, `c` and `r β(r)` be as in
-`eventually_sub_eq_birthDeathPotential`, and let `ς (w²) = (w ρ(w))²` near `0` for an even `ρ` of
-class `C^{k + 1}` near `0` with `ρ(0) > 0`. Then `χ(w) = r(w) β(r(w))`, with `r(w) = w ρ(w)`, is of
-class `C^{k + 1}` near `0` with `χ(0) = 0` and `χ'(0) = ρ(0) β(0)`, and for small `w` the point `w`
-is a critical point of `b ↦ g (ς (w²)) (χ b) - c (ς (w²))`, with the critical value of the
-birth–death model `y ↦ y³ / 3 - w² y` at `w` when `w ≠ 0`. -/
+/-- *The critical parabola in the new variable.* Let {lean}`σ`, {lean}`c` and $`r \beta(r)` be as in
+{name}`eventually_sub_eq_birthDeathPotential`, and let $`\varsigma (w^2) = (w \rho(w))^2` near $`0`
+for an even {lean}`ρ` of class $`C^{k + 1}` near $`0` with $`\rho(0) > 0`. Then
+$`\chi(w) = r(w) \beta(r(w))`, with $`r(w) = w \rho(w)`, is of class $`C^{k + 1}` near $`0` with
+$`\chi(0) = 0` and $`\chi'(0) = \rho(0) \beta(0)`, and for small $`w` the point $`w` is a critical
+point of $`b \mapsto g (\varsigma (w^2)) (\chi b) - c (\varsigma (w^2))`, with the critical value of
+the birth–death model $`y \mapsto y^3 / 3 - w^2 y` at $`w` when $`w \ne 0`. -/
 private theorem exists_contDiffAt_criticalParabola {k : ℕ} {σ c ς ρ β : ℝ → ℝ}
     (hg : ContDiff ℝ 1 (uncurry g))
     (hev : ∀ᶠ R in 𝓝[>] 0, ∀ᶠ s in 𝓝[>] 0, ∃ p q, p < q ∧
@@ -412,8 +428,8 @@ private theorem exists_contDiffAt_criticalParabola {k : ℕ} {σ c ς ρ β : �
       (c (ς (w ^ 2)))).deriv.trans ?_
     rw [hςw, hcw, zero_mul]
 
-/-- **Cerf's normal form at a birth at the origin**, for a globally smooth family: this is
-`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add` at `(t, x) = (0, 0)`. -/
+/-- *Cerf's normal form at a birth at the origin*, for a globally smooth family: this is
+{forward}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add` at $`(t, x) = (0, 0)`. -/
 private theorem exists_contDiffAt_apply_eq_birthDeathPotential_add_zero {k : ℕ}
     (hg : ContDiff ℝ (2 * k + 14 : ℕ) (uncurry g)) (h1 : deriv (g 0) 0 = 0)
     (h2 : deriv (deriv (g 0)) 0 = 0) (h3 : 0 < deriv (deriv (deriv (g 0))) 0)
@@ -464,19 +480,20 @@ private theorem exists_contDiffAt_apply_eq_birthDeathPotential_add_zero {k : ℕ
     rw [hp'] at hp
     linarith
 
-/-- **Cerf's normal form of a birth in one variable.** Let `g s : ℝ → ℝ` be a one-parameter family
-of functions of one variable, jointly of class `C^{2k + 14}` near `(t, x)`, with a birth–death point
-at `(t, x)`: `(g t)'(x) = (g t)''(x) = 0`, `(g t)'''(x) > 0` and `∂ₛ (g s)'(x) < 0` at `s = t`. Then
-near `(t, x)` the family is the birth–death model `y ↦ y³ / 3 - σ y` after a change of the
-parameter, a change of the variable and the addition of a constant: there are `σ` and `c` of class
-`C^{k + 1}`, with `σ(t) = 0` and `σ'(t) > 0`, and `φ`, jointly of class `C^{k + 1}` near `(t, 0)`,
-with `φ t 0 = x` and `∂_y φ (t, 0) > 0`, such that
+/-- *Cerf's normal form of a birth in one variable.* Let $`g s : \mathbb{R} \to \mathbb{R}` be a
+one-parameter family of functions of one variable, jointly of class $`C^{2k + 14}` near $`(t, x)`,
+with a birth–death point at $`(t, x)`: $`(g(t))'(x) = (g(t))''(x) = 0`, $`(g(t))'''(x) > 0` and
+$`\partial_s (g(s))'(x) < 0` at $`s = t`. Then near $`(t, x)` the family is the birth–death model
+$`y \mapsto y^3 / 3 - \sigma y` after a change of the parameter, a change of the variable and the
+addition of a constant: there are $`\sigma` and $`c` of class $`C^{k + 1}`, with $`\sigma(t) = 0`
+and $`\sigma'(t) > 0`, and $`\varphi`, jointly of class $`C^{k + 1}` near $`(t, 0)`, with
+$`\varphi t 0 = x` and $`\partial_y \varphi(t, 0) > 0`, such that
 
-`g s (φ s y) = y³ / 3 - σ(s) y + c(s)`
+$`g(s, \varphi(s, y)) = y^3 / 3 - \sigma(s) y + c(s)`
 
-for `(s, y)` near `(t, 0)`. The signs of `(g t)'''(x)` and of `∂ₛ (g s)'(x)` are those of the model;
-the other cases reduce to this one by `y ↦ -y` and `s ↦ -s`. The regularity count is not
-optimal. -/
+for $`(s, y)` near $`(t, 0)`. The signs of $`(g(t))'''(x)` and of $`\partial_s (g(s))'(x)` are those
+of the model; the other cases reduce to this one by $`y \mapsto -y` and $`s \mapsto -s`. The
+regularity count is not optimal. -/
 theorem exists_contDiffAt_apply_eq_birthDeathPotential_add {k : ℕ} {t x : ℝ}
     (hg : ContDiffAt ℝ (2 * k + 14 : ℕ) (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x)
@@ -518,9 +535,9 @@ theorem exists_contDiffAt_apply_eq_birthDeathPotential_add {k : ℕ} {t x : ℝ}
     exact hp
 
 /-- Cerf's normal form at a birth–death point with positive third derivative, whatever the sign of
-the parameter derivative `∂ₛ (g s)'(x)`: when it is positive, apply
-`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add` to the reversed family
-`s ↦ g (2 t - s)`. -/
+the parameter derivative $`\partial_s (g(s))'(x)`: when it is positive, apply
+{name}`TauCeti.exists_contDiffAt_apply_eq_birthDeathPotential_add` to the reversed family
+$`s \mapsto g (2 t - s)`. -/
 private theorem exists_contDiffAt_apply_eq_birthDeathPotential_add_of_pos {k : ℕ} {t x : ℝ}
     (hg : ContDiffAt ℝ (2 * k + 14 : ℕ) (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0) (h3 : 0 < deriv (deriv (deriv (g t))) x)
@@ -556,19 +573,22 @@ private theorem exists_contDiffAt_apply_eq_birthDeathPotential_add_of_pos {k : �
     filter_upwards [hT.eventually hφeq] with p hp
     simpa only [sub_sub_cancel] using hp
 
-/-- **Cerf's normal form of a birth or a death in one variable.** Let `g s : ℝ → ℝ` be a
-one-parameter family of functions of one variable, jointly of class `C^{2k + 14}` near `(t, x)`,
-with a birth–death point at `(t, x)`: `(g t)'(x) = (g t)''(x) = 0` and
-`(g t)'''(x) · ∂ₛ (g s)'(x) ≠ 0` at `s = t`. Then near `(t, x)` the family is the birth–death
-model `y ↦ y³ / 3 - σ y` after a change of the parameter, a change of the variable and the
-addition of a constant: there are `σ` and `c` of class `C^{k + 1}`, with `σ(t) = 0`, and `φ`,
-jointly of class `C^{k + 1}` near `(t, 0)`, with `φ t 0 = x` and `∂_y φ (t, 0) ≠ 0`, such that
+/-- *Cerf's normal form of a birth or a death in one variable.* Let
+$`g s : \mathbb{R} \to \mathbb{R}` be a one-parameter family of functions of one variable, jointly
+of class $`C^{2k + 14}` near $`(t, x)`, with a birth–death point at $`(t, x)`:
+$`(g(t))'(x) = (g(t))''(x) = 0` and $`(g(t))'''(x) \cdot \partial_s (g(s))'(x) \ne 0` at $`s = t`.
+Then near $`(t, x)` the family is the birth–death model $`y \mapsto y^3 / 3 - \sigma y` after a
+change of the parameter, a change of the variable and the addition of a constant: there are
+$`\sigma` and $`c` of class $`C^{k + 1}`, with $`\sigma(t) = 0`, and $`\varphi`, jointly of class
+$`C^{k + 1}` near $`(t, 0)`, with $`\varphi t 0 = x` and $`\partial_y \varphi(t, 0) \ne 0`, such
+that
 
-`g s (φ s y) = y³ / 3 - σ(s) y + c(s)`
+$`g(s, \varphi(s, y)) = y^3 / 3 - \sigma(s) y + c(s)`
 
-for `(s, y)` near `(t, 0)`. The derivative `σ'(t)` is nonzero, of the sign opposite to
-`(g t)'''(x) · ∂ₛ (g s)'(x)`; as the model has the two critical points `±√σ` for `σ > 0` and none
-for `σ < 0`, the event is a birth when this product is negative and a death when it is positive. -/
+for $`(s, y)` near $`(t, 0)`. The derivative $`\sigma'(t)` is nonzero, of the sign opposite to
+$`(g(t))'''(x) \cdot \partial_s (g(s))'(x)`; as the model has the two critical points
+$`\pm\sqrt{\sigma}` for $`\sigma > 0` and none for $`\sigma < 0`, the event is a birth when this
+product is negative and a death when it is positive. -/
 theorem exists_contDiffAt_apply_eq_birthDeathPotential_add_of_mul_ne_zero {k : ℕ} {t x : ℝ}
     (hg : ContDiffAt ℝ (2 * k + 14 : ℕ) (uncurry g) (t, x)) (h1 : deriv (g t) x = 0)
     (h2 : deriv (deriv (g t)) x = 0)

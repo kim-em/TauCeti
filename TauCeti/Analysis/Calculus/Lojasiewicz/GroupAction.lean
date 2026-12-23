@@ -9,41 +9,44 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.MulAction
 import Mathlib.Algebra.Order.Group.Indicator
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz inequalities for invariant functions
 
-Let a compact monoid `G`, such as a compact group, act continuously on a space `M`, and let
-`f : M → ℝ` be invariant under `G`. Let `N : M → ℝ` be not increased by the action, such as the
-length of the gradient of `f` for a metric preserved by `G`, and let `S` be a closed set meeting
-every orbit. If `f` satisfies the Łojasiewicz inequality
+Let a compact monoid $`G`, such as a compact group, act continuously on a space $`M`, and let
+$`f : M \to \mathbb{R}` be invariant under $`G`. Let $`N : M \to \mathbb{R}` be not increased by the
+action, such as the length of the gradient of $`f` for a metric preserved by $`G`, and let $`S` be a
+closed set meeting every orbit. If $`f` satisfies the Łojasiewicz inequality
 
-`c |f y - f y₀| ^ θ ≤ N y`
+$`c |f y - f y_0|^{\theta} \le N y`
 
-near every point `y₀` of `S`, for the points `y` of `S` only, then it satisfies an inequality of
-the same form, with the same exponent, near every point of `M`
-(`TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`).
+near every point $`y_0` of $`S`, for the points $`y` of $`S` only, then it satisfies an inequality
+of the same form, with the same exponent, near every point of $`M`
+({forward}`TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`).
 
 This reduces Łojasiewicz's inequality for the norm square of the moment map of a compact Lie group
-to the case of its maximal torus, where `S` is the set of points at which the moment map,
+to the case of its maximal torus, where $`S` is the set of points at which the moment map,
 identified with an element of the Lie algebra, lies in the Lie algebra of the torus.
 
 ## The argument
 
-Near `x₀`, a point `x` is moved into `S` by some `g ∈ G`, and `g • x` is close to `g • x₀`, where
-the inequality at `g • x₀` applies, when `g` is close to an element `g₀` with `g₀ • x₀ ∈ S`.
-Compactness of `G` makes the constants of the finitely many points `g₀` needed uniform. Away from
-the elements `g₀` with `g₀ • x₀ ∈ S`, closedness of `S` keeps `g • x` out of `S`, so no constraint
-arises there.
+Near $`x_0`, a point $`x` is moved into $`S` by some $`g \in G`, and $`g \cdot x` is close to
+$`g \cdot x_0`, where the inequality at $`g \cdot x_0` applies, when $`g` is close to an element
+$`g_0` with $`g_0 \cdot x_0 \in S`. Compactness of $`G` makes the constants of the finitely many
+points $`g_0` needed uniform. Away from the elements $`g_0` with $`g_0 \cdot x_0 \in S`, closedness
+of $`S` keeps $`g \cdot x` out of $`S`, so no constraint arises there.
 
 ## Main results
 
-* `TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`: a Łojasiewicz inequality for an
-  invariant function on a closed set meeting every orbit holds near every point.
+* {forward}`TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`: a Łojasiewicz inequality
+  for an invariant function on a closed set meeting every orbit holds near every point.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, Section 3 (reduction of the norm square of a moment
   map to a maximal torus).
 -/
@@ -54,12 +57,13 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- **Łojasiewicz's inequality for an invariant function, from a closed set meeting every orbit.**
-Let a compact monoid `G`, such as a compact group, act continuously on `M`, let `f : M → ℝ` be
-`G`-invariant, and let `N : M → ℝ` satisfy `N (g • x) ≤ N x`. Let `S` be a closed set meeting
-every orbit. If near every `y₀ ∈ S` there is `c > 0` with `c |f y - f y₀| ^ θ ≤ N y` for the
-points `y ∈ S` near `y₀`, then near every `x₀ ∈ M` there is `c > 0` with
-`c |f x - f x₀| ^ θ ≤ N x` for all `x` near `x₀`. -/
+/-- *Łojasiewicz's inequality for an invariant function, from a closed set meeting every orbit.* Let
+a compact monoid {lean}`G`, such as a compact group, act continuously on {lean}`M`, let
+$`f : M \to \mathbb{R}` be {lean}`G`-invariant, and let $`N : M \to \mathbb{R}` satisfy
+$`N (g \cdot x) \le N x`. Let {lean}`S` be a closed set meeting every orbit. If near every
+$`y_0 \in S` there is $`c > 0` with $`c |f y - f y_0|^{\theta} \le N y` for the points $`y \in S`
+near $`y_0`, then near every $`x_0 \in M` there is $`c > 0` with $`c |f x - f x_0|^{\theta} \le N x`
+for all $`x` near {lean}`x₀`. -/
 theorem exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem {G M : Type*} [Monoid G]
     [TopologicalSpace G] [CompactSpace G] [TopologicalSpace M] [MulAction G M] [ContinuousSMul G M]
     {S : Set M} (hS : IsClosed S) (hSG : ∀ x, ∃ g : G, g • x ∈ S) {f N : M → ℝ}

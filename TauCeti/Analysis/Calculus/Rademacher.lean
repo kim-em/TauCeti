@@ -9,39 +9,42 @@ public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Analysis.Convex.Continuous
 public import TauCeti.Analysis.Convex.Measure
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher's theorem for locally Lipschitz and convex functions
 
 Mathlib proves Rademacher's theorem for a function between finite-dimensional real normed spaces
-that is Lipschitz on a set (`LipschitzOnWith.ae_differentiableWithinAt_of_mem`). This file
-localises it: a function that is only *locally* Lipschitz on a set `s` is differentiable within
-`s` at almost every point of `s`, and differentiable at almost every point of `s` when `s` is
+that is Lipschitz on a set ({name}`LipschitzOnWith.ae_differentiableWithinAt_of_mem`). This file
+localises it: a function that is only _locally_ Lipschitz on a set $`s` is differentiable within
+$`s` at almost every point of $`s`, and differentiable at almost every point of $`s` when $`s` is
 open.
 
-A convex function on a convex set `s` of a finite-dimensional real normed space is locally
-Lipschitz on the interior of `s` (`ConvexOn.locallyLipschitzOn_interior`), and the frontier of a
-convex set is Haar-null (`Convex.addHaar_frontier`). Together these give the classical fact that
-a real convex function is differentiable at almost every point of its (convex) domain, with no
-assumption that the domain be open or have nonempty interior: when the interior is empty the
+A convex function on a convex set $`s` of a finite-dimensional real normed space is locally
+Lipschitz on the interior of $`s` ({name}`ConvexOn.locallyLipschitzOn_interior`), and the frontier
+of a convex set is Haar-null ({name}`Convex.addHaar_frontier`). Together these give the classical
+fact that a real convex function is differentiable at almost every point of its (convex) domain,
+with no assumption that the domain be open or have nonempty interior: when the interior is empty the
 domain lies in a proper affine subspace and is itself null.
 
 ## Main statements
 
-* `LocallyLipschitzOn.ae_differentiableWithinAt_of_mem` and
-  `LocallyLipschitzOn.ae_differentiableAt_of_mem` — Rademacher's theorem for locally Lipschitz
-  functions;
-* `Convex.ae_mem_interior` — almost every point of a convex set is an interior point;
-* `ConvexOn.ae_differentiableAt_of_mem` — a convex function is differentiable at almost every
-  point of its domain;
-* `LipschitzOnWith.memLp_lineDeriv` — the directional derivatives of a real function Lipschitz on
-  an open set are essentially bounded there.
+* {forward}`LocallyLipschitzOn.ae_differentiableWithinAt_of_mem` and
+  {forward}`LocallyLipschitzOn.ae_differentiableAt_of_mem` — Rademacher's theorem for locally
+  Lipschitz functions;
+* {name}`Convex.ae_mem_interior` — almost every point of a convex set is an interior point;
+* {forward}`ConvexOn.ae_differentiableAt_of_mem` — a convex function is differentiable at almost
+  every point of its domain;
+* {forward}`LipschitzOnWith.memLp_lineDeriv` — the directional derivatives of a real function
+  Lipschitz on an open set are essentially bounded there.
 
 ## References
 
 * H. Rademacher, *Über partielle und totale Differenzierbarkeit von Funktionen mehrerer
   Variabeln und über die Transformation der Doppelintegrale*, Math. Ann. 79 (1919), 340--359;
-* R. T. Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, 1970, Theorem 25.5.
+* R. T. Rockafellar, _Convex Analysis_, Princeton Mathematical Series 28, 1970, Theorem 25.5.
 -/
 
 public section
@@ -56,7 +59,7 @@ namespace LocallyLipschitzOn
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {f : E → F}
 
-/-- **Rademacher's theorem** for locally Lipschitz functions: a function between
+/-- *Rademacher's theorem* for locally Lipschitz functions: a function between
 finite-dimensional real normed spaces which is locally Lipschitz on a set is differentiable
 within that set at almost every point of it. -/
 theorem ae_differentiableWithinAt_of_mem (hf : LocallyLipschitzOn s f) :
@@ -68,7 +71,7 @@ theorem ae_differentiableWithinAt_of_mem (hf : LocallyLipschitzOn s f) :
   exact (hx n ⟨hxs, hn⟩).mono_of_mem_nhdsWithin
     (inter_mem_nhdsWithin s ((hU n).mem_nhds hn))
 
-/-- **Rademacher's theorem** for locally Lipschitz functions on an open set: a function between
+/-- *Rademacher's theorem* for locally Lipschitz functions on an open set: a function between
 finite-dimensional real normed spaces which is locally Lipschitz on an open set is differentiable
 at almost every point of it. -/
 theorem ae_differentiableAt_of_mem (hf : LocallyLipschitzOn s f) (hs : IsOpen s) :
@@ -103,7 +106,7 @@ open scoped NNReal
 
 omit [FiniteDimensional ℝ E] [IsAddHaarMeasure μ] in
 /-- The directional derivatives of a real function that is Lipschitz on an open set are
-essentially bounded there. This is the local form of `LipschitzWith.memLp_lineDeriv`. -/
+essentially bounded there. This is the local form of {name}`LipschitzWith.memLp_lineDeriv`. -/
 theorem memLp_lineDeriv {f : E → ℝ} {K : ℝ≥0} (hf : LipschitzOnWith K f s) (hs : IsOpen s)
     (v : E) : MemLp (fun x => lineDeriv ℝ f x v) ⊤ (μ.restrict s) := by
   obtain ⟨g, hg, hgf⟩ := hf.extend_real

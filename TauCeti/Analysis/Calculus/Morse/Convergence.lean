@@ -15,72 +15,76 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of a negative gradient trajectory
 
-A negative gradient trajectory `γ` of `f`, followed forward in time and never leaving a compact
-set `K`, **converges** to a critical point of `f` provided that `f` has only finitely many critical
-points in `K`:
+A negative gradient trajectory $`\gamma` of $`f`, followed forward in time and never leaving a
+compact set $`K`, *converges* to a critical point of $`f` provided that $`f` has only finitely many
+critical points in $`K`:
 
-`∃ p ∈ K, ∇ f p = 0 ∧ Tendsto γ atTop (𝓝 p)`.
+$`\exists p \in K,\ \nabla f(p) = 0 \wedge \operatorname{Tendsto}(\gamma, \operatorname{atTop}, \mathcal{N}(p))`.
 
 This is the statement that makes the moduli spaces of the Morse complex — the trajectories running
 from one critical point to another — well defined objects at all. It builds on the dynamical
-facts of `TauCeti/Analysis/Calculus/Morse/GradientFlow.lean`.
+facts of {module}`TauCeti.Analysis.Calculus.Morse.GradientFlow`.
 
-Some hypothesis beyond compactness is needed to pin the limit down. For a merely smooth `f` a
+Some hypothesis beyond compactness is needed to pin the limit down. For a merely smooth $`f` a
 negative gradient trajectory can spiral forever towards a circle of critical points, its ω-limit
-set being the whole circle and the trajectory having no limit at all; for an analytic `f` this is
+set being the whole circle and the trajectory having no limit at all; for an analytic $`f` this is
 ruled out by Łojasiewicz's gradient inequality, and here it is ruled out by the Morse condition.
-The theorem below therefore assumes that `f` has only **finitely many critical points** in `K`,
+The theorem below therefore assumes that $`f` has only *finitely many critical points* in $`K`,
 which is exactly what a Morse function on a compact set provides, by
-`TauCeti.HasNondegenerateCriticalPointsOn.finite_setOfPred_fderiv_eq_zero`.
+{name}`TauCeti.HasNondegenerateCriticalPointsOn.finite_setOfPred_fderiv_eq_zero`.
 
 ## The argument
 
 The three steps are the classical ones (Audin--Damian, Chapter 2).
 
-*The energy converges.* Along the trajectory `f` is antitone
-(`IsIntegralCurveOn.antitoneOn_comp_neg_gradient`) and is bounded below on `K`, so
-`f ∘ γ` has a limit.
+_The energy converges._ Along the trajectory $`f` is antitone
+({name}`IsIntegralCurveOn.antitoneOn_comp_neg_gradient`) and is bounded below on $`K`, so
+$`f \circ \gamma` has a limit.
 
-*The gradient dies.* The trajectory is Lipschitz, with the bound on `‖∇ f‖` over `K` as its
-constant, and `∇ f` is uniformly continuous on `K`; so if `‖∇ f (γ t)‖ ≥ ε` at some time `t`, the
-same holds with `ε / 2` throughout a time interval `[t, t + δ]` whose length `δ` does not depend on
-`t`. The energy identity, in the form `IsIntegralCurveOn.mul_sq_le_sub_of_le_norm_gradient`, then
-makes `f` drop by at least `δ (ε / 2) ^ 2` across that interval — impossible infinitely often,
-since the energy converges. Hence `∇ f (γ t) → 0`.
+_The gradient dies._ The trajectory is Lipschitz, with the bound on $`\|\nabla f\|` over $`K` as its
+constant, and $`\nabla f` is uniformly continuous on $`K`; so if
+$`\|\nabla f (\gamma t)\| \ge \varepsilon` at some time $`t`, the same holds with $`\varepsilon / 2`
+throughout a time interval $`[t, t + \delta]` whose length $`\delta` does not depend on $`t`. The
+energy identity, in the form {name}`IsIntegralCurveOn.mul_sq_le_sub_of_le_norm_gradient`, then makes
+$`f` drop by at least $`\delta (\varepsilon / 2)^2` across that interval — impossible infinitely
+often, since the energy converges. Hence $`\nabla f(\gamma(t)) \to 0`.
 
-*The ω-limit set is a point.* Every cluster point of `γ` along `atTop` is therefore a critical
-point in `K`, so the ω-limit set is finite; and it is preconnected, by
-`TauCeti.isPreconnected_setOf_mapClusterPt_atTop`. A finite preconnected set is a single point,
-and a map into a compact set with a unique cluster point converges to it
-(`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`).
+_The ω-limit set is a point._ Every cluster point of $`\gamma` along
+{name (full := Filter.atTop)}`atTop` is therefore a critical point in $`K`, so the ω-limit set is
+finite; and it is preconnected, by {name}`TauCeti.isPreconnected_setOf_mapClusterPt_atTop`. A finite
+preconnected set is a single point, and a map into a compact set with a unique cluster point
+converges to it ({name}`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`).
 
 ## Main results
 
-* `IsIntegralCurveOn.exists_tendsto_comp_atTop`: the energy `f ∘ γ` converges.
-* `IsIntegralCurveOn.tendsto_gradient_atTop`: the gradient along the trajectory tends
-  to `0`.
-* `IsIntegralCurveOn.gradient_eq_zero_of_mapClusterPt`: every point of the ω-limit set is
+* {forward}`IsIntegralCurveOn.exists_tendsto_comp_atTop`: the energy $`f \circ \gamma` converges.
+* {forward}`IsIntegralCurveOn.tendsto_gradient_atTop`: the gradient along the trajectory tends
+  to $`0`.
+* {forward}`IsIntegralCurveOn.gradient_eq_zero_of_mapClusterPt`: every point of the ω-limit set is
   a critical point.
-* `IsIntegralCurveOn.gradient_eq_zero_of_tendsto`: a convergent trajectory along which `f` is
-  bounded below ends at a critical point, wherever the gradient is continuous at the limit.
-* `IsIntegralCurveOn.exists_tendsto_atTop`: **a confined negative gradient trajectory
-  converges to a critical point**, when the critical points in the confining compact set are
+* {forward}`IsIntegralCurveOn.gradient_eq_zero_of_tendsto`: a convergent trajectory along which $`f`
+  is bounded below ends at a critical point, wherever the gradient is continuous at the limit.
+* {forward}`IsIntegralCurveOn.exists_tendsto_atTop`: *a confined negative gradient trajectory
+  converges to a critical point*, when the critical points in the confining compact set are
   finite in number.
-* `IsIntegralCurveOn.exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn`: the Morse
+* {forward}`IsIntegralCurveOn.exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn`: the Morse
   form of the same statement, where the finiteness comes from nondegeneracy.
-* `IsIntegralCurveOn.exists_tendsto_atBot`: the corresponding backward-time statement.
-* `IsIntegralCurveOn.exists_tendsto_atBot_of_hasNondegenerateCriticalPointsOn`: its Morse
+* {forward}`IsIntegralCurveOn.exists_tendsto_atBot`: the corresponding backward-time statement.
+* {forward}`IsIntegralCurveOn.exists_tendsto_atBot_of_hasNondegenerateCriticalPointsOn`: its Morse
   form, where finiteness follows from nondegeneracy.
 
 ## References
 
-* M. Audin, M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014, Chapter 2.
-* S. Łojasiewicz, *Ensembles semi-analytiques*, IHÉS, 1965, for the gradient inequality that
-  replaces the finiteness hypothesis used here when `f` is analytic.
+* M. Audin, M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 2.
+* S. Łojasiewicz, _Ensembles semi-analytiques_, IHÉS, 1965, for the gradient inequality that
+  replaces the finiteness hypothesis used here when $`f` is analytic.
 -/
 
 public section
@@ -95,7 +99,7 @@ namespace IsIntegralCurveOn
 
 /-! ### The trajectory is Lipschitz -/
 
-/-- **A negative gradient trajectory confined to a compact set is Lipschitz**, with any bound for
+/-- *A negative gradient trajectory confined to a compact set is Lipschitz*, with any bound for
 the gradient on that set as its constant: the velocity is the negative gradient and therefore has
 the same norm as the gradient. -/
 theorem norm_sub_le_of_norm_gradient_le {C : ℝ}
@@ -108,7 +112,7 @@ theorem norm_sub_le_of_norm_gradient_le {C : ℝ}
 
 /-! ### The energy converges -/
 
-/-- **The value of `f` along a confined negative gradient trajectory converges.** It is antitone
+/-- *The value of {lean}`f` along a confined negative gradient trajectory converges.* It is antitone
 along the trajectory and bounded below on the compact set the trajectory never leaves. -/
 theorem exists_tendsto_comp_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hK : IsCompact K)
@@ -126,9 +130,10 @@ theorem exists_tendsto_comp_atTop
 
 /-! ### The gradient dies along the trajectory -/
 
-/-- **The gradient stays above `ε / 2` for a short time.** If `‖∇ f (γ t)‖` is at least `ε` at a
-time `t ≥ 0`, and `δ` is short enough that the trajectory cannot move by `η` in that time, then the
-modulus `hUC` keeps the gradient above `ε / 2` throughout `[t, t + δ]`. -/
+/-- *The gradient stays above $`\varepsilon / 2` for a short time.* If {lean}`‖∇ f (γ t)‖` is at
+least {lean}`ε` at a time $`t \ge 0`, and {lean}`δ` is short enough that the trajectory cannot move
+by {lean}`η` in that time, then the modulus {lean}`hUC` keeps the gradient above $`\varepsilon / 2`
+throughout $`[t, t + \delta]`. -/
 private theorem le_norm_gradient_of_mem_Icc {C δ ε η : ℝ}
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hmaps : MapsTo γ (Ici 0) K)
     (hC : ∀ y ∈ K, ‖∇ f y‖ ≤ C)
@@ -154,13 +159,14 @@ private theorem le_norm_gradient_of_mem_Icc {C δ ε η : ℝ}
     exact norm_sub_norm_le _ _
   linarith
 
-/-- **The gradient tends to zero along a confined negative gradient trajectory.**
+/-- *The gradient tends to zero along a confined negative gradient trajectory.*
 
-The trajectory is Lipschitz and `∇ f` is uniformly continuous on the compact set it stays in, so a
-time at which `‖∇ f (γ t)‖` is at least `ε` is the start of a time interval of a fixed length `δ`
-on which it is at least `ε / 2`. Across such an interval the energy identity makes `f` drop by at
-least `δ (ε / 2) ^ 2`; but the drops of `f` across intervals of fixed length tend to `0`, because
-`f` converges along the trajectory. So the times at which `‖∇ f (γ t)‖ ≥ ε` are bounded. -/
+The trajectory is Lipschitz and $`\nabla f` is uniformly continuous on the compact set it stays in,
+so a time at which $`\|\nabla f (\gamma t)\|` is at least $`\varepsilon` is the start of a time
+interval of a fixed length $`\delta` on which it is at least $`\varepsilon / 2`. Across such an
+interval the energy identity makes {lean}`f` drop by at least $`\delta (\varepsilon / 2)^2`; but the
+drops of {lean}`f` across intervals of fixed length tend to $`0`, because {lean}`f` converges along
+the trajectory. So the times at which $`\|\nabla f (\gamma t)\| \ge \varepsilon` are bounded. -/
 theorem tendsto_gradient_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hK : IsCompact K)
     (hmaps : MapsTo γ (Ici 0) K) (hdiff : ∀ y ∈ K, DifferentiableAt ℝ f y)
@@ -200,9 +206,9 @@ theorem tendsto_gradient_atTop
 
 /-! ### The ω-limit set -/
 
-/-- **Every cluster point of a confined negative gradient trajectory is a critical point.** The
-gradient tends to `0` along the trajectory, so the trajectory eventually lies in the closed set
-where `‖∇ f‖ ≤ ε`, and hence so does every one of its cluster points. -/
+/-- *Every cluster point of a confined negative gradient trajectory is a critical point.* The
+gradient tends to $`0` along the trajectory, so the trajectory eventually lies in the closed set
+where $`\|\nabla f\| \le \varepsilon`, and hence so does every one of its cluster points. -/
 theorem gradient_eq_zero_of_mapClusterPt
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hK : IsCompact K)
     (hmaps : MapsTo γ (Ici 0) K) (hdiff : ∀ y ∈ K, DifferentiableAt ℝ f y)
@@ -223,11 +229,12 @@ theorem gradient_eq_zero_of_mapClusterPt
 
 /-! ### Convergence -/
 
-/-- **A convergent negative gradient trajectory ends at a critical point.** If a forward
-negative gradient trajectory converges to `p`, the gradient is continuous at `p`, and `f` stays
-bounded below along the trajectory, then `p` is a critical point of `f`: otherwise the speed
-would stay above `‖∇ f p‖ / 2` for all large times, and `f` would drop without bound. No
-compactness or finiteness of the critical locus is needed once the limit is known to exist. -/
+/-- *A convergent negative gradient trajectory ends at a critical point.* If a forward negative
+gradient trajectory converges to {lean}`p`, the gradient is continuous at {lean}`p`, and {lean}`f`
+stays bounded below along the trajectory, then {lean}`p` is a critical point of {lean}`f`: otherwise
+the speed would stay above {lean}`‖∇ f p‖ / 2` for all large times, and {lean}`f` would drop without
+bound. No compactness or finiteness of the critical locus is needed once the limit is known to
+exist. -/
 theorem gradient_eq_zero_of_tendsto {t₀ b : ℝ} {p : E}
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici t₀))
     (hf : ∀ t ∈ Ici t₀, DifferentiableAt ℝ f (γ t)) (hb : ∀ t ∈ Ici t₀, b ≤ f (γ t))
@@ -256,17 +263,17 @@ theorem gradient_eq_zero_of_tendsto {t₀ b : ℝ} {p : E}
   nlinarith [sq_pos_of_pos hδpos]
 
 
-/-- **A negative gradient trajectory that never leaves a compact set converges to a critical point
-of `f` in it**, provided `f` has only finitely many critical points there.
+/-- *A negative gradient trajectory that never leaves a compact set converges to a critical point
+of {lean}`f` in it*, provided {lean}`f` has only finitely many critical points there.
 
 Some such hypothesis is needed: a negative gradient trajectory can spiral forever towards a circle
 of critical points and then have no limit, its ω-limit set being the whole circle. The finiteness
 holds for a Morse function, which is
-`IsIntegralCurveOn.exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn` below.
+{forward}`IsIntegralCurveOn.exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn` below.
 
-Nothing is claimed about the *rate* of convergence, nor about the backward limit: the reversed
-curve `fun t ↦ γ (-t)` is a negative gradient trajectory of `-f`, so the backward limit is this
-same theorem applied to `-f`, whose hypotheses have to be checked separately. -/
+Nothing is claimed about the _rate_ of convergence, nor about the backward limit: the reversed curve
+{lean}`fun t ↦ γ (-t)` is a negative gradient trajectory of $`-f`, so the backward limit is this
+same theorem applied to $`-f`, whose hypotheses have to be checked separately. -/
 theorem exists_tendsto_atTop
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hK : IsCompact K)
     (hmaps : MapsTo γ (Ici 0) K) (hdiff : ∀ y ∈ K, DifferentiableAt ℝ f y)
@@ -281,16 +288,16 @@ theorem exists_tendsto_atTop
     exists_tendsto_atTop_of_setOf_mapClusterPt_subset hK hγ.continuousOn hmaps hfin hsub
   exact ⟨p, hp.1, hp.2, h⟩
 
-/-- **The Morse form of the convergence theorem.** A negative gradient trajectory confined to a
-compact set on which `fderiv ℝ f` is continuous and every critical point of `f` is nondegenerate
-converges to a critical point of `f` in that set.
+/-- *The Morse form of the convergence theorem.* A negative gradient trajectory confined to a
+compact set on which {lean}`fderiv ℝ f` is continuous and every critical point of {lean}`f` is
+nondegenerate converges to a critical point of {lean}`f` in that set.
 
 Nondegeneracy enters through the finiteness of the critical locus, which is
-`TauCeti.HasNondegenerateCriticalPointsOn.finite_setOfPred_fderiv_eq_zero`, and through the
-differentiability of `f` on `K`
-(`TauCeti.HasNondegenerateCriticalPointsOn.differentiableAt`); the continuity of the gradient is
-read off the continuity of `fderiv ℝ f` on `K`, the
-gradient being the differential transported by the Riesz isometry. -/
+{name}`TauCeti.HasNondegenerateCriticalPointsOn.finite_setOfPred_fderiv_eq_zero`, and through the
+differentiability of {lean}`f` on {lean}`K`
+({name}`TauCeti.HasNondegenerateCriticalPointsOn.differentiableAt`); the continuity of the gradient
+is read off the continuity of {lean}`fderiv ℝ f` on {lean}`K`, the gradient being the differential
+transported by the Riesz isometry. -/
 theorem exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Ici 0)) (hK : IsCompact K)
     (hmaps : MapsTo γ (Ici 0) K)
@@ -302,10 +309,10 @@ theorem exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn
   · exact (hM.finite_setOfPred_fderiv_eq_zero hK hfderiv).subset
       fun y hy ↦ ⟨hy.1, gradient_eq_zero_iff.mp hy.2⟩
 
-/-- **A negative gradient trajectory confined to a compact set converges backwards to a critical
-point**, provided the critical locus in that set is finite.  Under these compactness, regularity,
-and finiteness hypotheses, this is the backward-time counterpart of `exists_tendsto_atTop` and
-gives a critical endpoint as `t` tends to `-∞`.
+/-- *A negative gradient trajectory confined to a compact set converges backwards to a critical
+point*, provided the critical locus in that set is finite.  Under these compactness, regularity,
+and finiteness hypotheses, this is the backward-time counterpart of {name}`exists_tendsto_atTop` and
+gives a critical endpoint as $`t` tends to $`-\infty`.
 -/
 theorem exists_tendsto_atBot
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic 0)) (hK : IsCompact K)
@@ -332,12 +339,12 @@ theorem exists_tendsto_atBot
   · simpa only [hgrad_neg, neg_eq_zero] using hp
   · simpa only [Function.comp_def, neg_neg] using hp_lim.comp tendsto_neg_atBot_atTop
 
-/-- **The Morse form of backward convergence.** A negative gradient trajectory confined to a
-compact set on which `fderiv ℝ f` is continuous and every critical point is nondegenerate converges
+/-- *The Morse form of backward convergence.* A negative gradient trajectory confined to a compact
+set on which {lean}`fderiv ℝ f` is continuous and every critical point is nondegenerate converges
 backwards to a critical point in that set.
 
-As in `exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn`, nondegeneracy is used to obtain
-finiteness of the critical locus and differentiability of `f` on `K`. -/
+As in {name}`exists_tendsto_atTop_of_hasNondegenerateCriticalPointsOn`, nondegeneracy is used to
+obtain finiteness of the critical locus and differentiability of {lean}`f` on {lean}`K`. -/
 theorem exists_tendsto_atBot_of_hasNondegenerateCriticalPointsOn
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ f x) (Iic 0)) (hK : IsCompact K)
     (hmaps : MapsTo γ (Iic 0) K)

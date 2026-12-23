@@ -15,39 +15,44 @@ import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of sets flattened by a differentiable chart
 
-A set `S` that some chart `e` flattens onto a closed linear subspace `L` (in the sense of
-`TauCeti.IsSliceChart`) has, at each of its points `y`, a tangent cone which is a linear
-subspace: it is the preimage of `L` under the derivative of `e` at `y`. This identifies Mathlib's
-intrinsic `tangentConeAt` with the tangent space read off any flattening chart, so a condition
+A set $`S` that some chart $`e` flattens onto a closed linear subspace $`L` (in the sense of
+{name}`TauCeti.IsSliceChart`) has, at each of its points $`y`, a tangent cone which is a linear
+subspace: it is the preimage of $`L` under the derivative of $`e` at $`y`. This identifies Mathlib's
+intrinsic {name}`tangentConeAt` with the tangent space read off any flattening chart, so a condition
 stated with tangent cones, such as the transversality of two submanifolds, does not depend on the
 charts used to verify it.
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_hasFDerivAt_of_chart`: a chart that is differentiable at a
+* {forward}`OpenPartialHomeomorph.exists_hasFDerivAt_of_chart`: a chart that is differentiable at a
   point, with inverse differentiable at the image point, has a derivative there represented by a
   continuous linear equivalence.
-* `TauCeti.image_tangentConeAt_eq_tangentConeAt_preimage_symm`: the invertible derivative `A` of a
-  chart at a point carries the tangent cone of a set there onto the tangent cone of its image.
-* `TauCeti.image_tangentConeAt_eq_of_preimage_eq`: the same for a homeomorphism carrying one set
-  onto another.
-* `TauCeti.IsSliceChart.tangentConeAt_eq_preimage`: the tangent cone of a set flattened onto a
-  closed subspace is the preimage of that subspace under the derivative of the chart.
-* `TauCeti.IsSliceChart.span_tangentConeAt_eq_comap`: hence the span of the tangent cone is that
-  preimage, viewed as a subspace, and it has the dimension of the model subspace
-  (`TauCeti.IsSliceChart.finrank_span_tangentConeAt`).
-* `TauCeti.IsSliceChart.eventually_forall_mem_span_tangentConeAt_inner_nonneg`: near a point
-  where a `C¹` flattening chart is tangent to the identity, the tangent spaces of the flattened
-  set stay in the cone where a quadratic form coercive on the model subspace is nonnegative.
-* `TauCeti.IsSliceChart.tangentConeAt_eq_empty`: at a point of the source outside the flattened
-  set, its tangent cone is empty, because a neighbourhood misses the set
-  (`TauCeti.IsSliceChart.exists_mem_nhds_disjoint`); near such a point a `C^n` chart with `C^n`
-  inverse flattens any set missing a neighbourhood onto the zero subspace
-  (`TauCeti.exists_isSliceChart_bot_of_disjoint`).
+* {forward}`TauCeti.image_tangentConeAt_eq_tangentConeAt_preimage_symm`: the invertible derivative
+  $`A` of a chart at a point carries the tangent cone of a set there onto the tangent cone of its
+  image.
+* {forward}`TauCeti.image_tangentConeAt_eq_of_preimage_eq`: the same for a homeomorphism carrying
+  one set onto another.
+* {forward}`TauCeti.IsSliceChart.tangentConeAt_eq_preimage`: the tangent cone of a set flattened
+  onto a closed subspace is the preimage of that subspace under the derivative of the chart.
+* {forward}`TauCeti.IsSliceChart.span_tangentConeAt_eq_comap`: hence the span of the tangent cone is
+  that preimage, viewed as a subspace, and it has the dimension of the model subspace
+  ({forward}`TauCeti.IsSliceChart.finrank_span_tangentConeAt`).
+* {forward}`TauCeti.IsSliceChart.eventually_forall_mem_span_tangentConeAt_inner_nonneg`: near a
+  point where a $`C^1` flattening chart is tangent to the identity, the tangent spaces of the
+  flattened set stay in the cone where a quadratic form coercive on the model subspace is
+  nonnegative.
+* {forward}`TauCeti.IsSliceChart.tangentConeAt_eq_empty`: at a point of the source outside the
+  flattened set, its tangent cone is empty, because a neighbourhood misses the set
+  ({name}`TauCeti.IsSliceChart.exists_mem_nhds_disjoint`); near such a point a $`C^n` chart with
+  $`C^n` inverse flattens any set missing a neighbourhood onto the zero subspace
+  ({forward}`TauCeti.exists_isSliceChart_bot_of_disjoint`).
 -/
 
 public section
@@ -71,9 +76,9 @@ end OpenPartialHomeomorph
 
 namespace TauCeti
 
-/-- **A chart transports tangent cones.** If the chart `e` has invertible derivative `A` at a point
-`y` of its source, then `A` maps the tangent cone of `S` at `y` onto the tangent cone at `e y` of
-the image of `S` read through `e`. -/
+/-- *A chart transports tangent cones.* If the chart {lean}`e` has invertible derivative {lean}`A`
+at a point {lean}`y` of its source, then {lean}`A` maps the tangent cone of {lean}`S` at {lean}`y`
+onto the tangent cone at {lean}`e y` of the image of {lean}`S` read through {lean}`e`. -/
 theorem image_tangentConeAt_eq_tangentConeAt_preimage_symm {e : OpenPartialHomeomorph E F}
     {S : Set E} {y : E} {A : E ≃L[𝕜] F} (hy : y ∈ e.source)
     (hA : HasFDerivAt e (A : E →L[𝕜] F) y) :
@@ -94,9 +99,10 @@ theorem image_tangentConeAt_eq_tangentConeAt_preimage_symm {e : OpenPartialHomeo
     rintro _ ⟨w, ⟨hwS, -⟩, rfl⟩
     exact hwS
 
-/-- **A homeomorphism transports tangent cones.** If a homeomorphism `Φ` carries `S` onto `T`, in
-the sense that `Φ ⁻¹' T = S`, and has invertible derivative `A` at `y`, then `A` maps the tangent
-cone of `S` at `y` onto the tangent cone of `T` at `Φ y`. -/
+/-- *A homeomorphism transports tangent cones.* If a homeomorphism {lean}`Φ` carries {lean}`S` onto
+{lean}`T`, in the sense that {lean}`Φ ⁻¹' T = S`, and has invertible derivative {lean}`A` at
+{lean}`y`, then {lean}`A` maps the tangent cone of {lean}`S` at {lean}`y` onto the tangent cone of
+{lean}`T` at {lean}`Φ y`. -/
 theorem image_tangentConeAt_eq_of_preimage_eq {Φ : E ≃ₜ F} {S : Set E} {T : Set F} {y : E}
     {A : E ≃L[𝕜] F} (hST : Φ ⁻¹' T = S) (hA : HasFDerivAt Φ (A : E →L[𝕜] F) y) :
     A '' tangentConeAt 𝕜 S y = tangentConeAt 𝕜 T (Φ y) := by
@@ -112,9 +118,9 @@ namespace IsSliceChart
 variable {e : OpenPartialHomeomorph E F} {L : Submodule 𝕜 F} {S : Set E} {y : E}
   {A : E ≃L[𝕜] F}
 
-/-- **The tangent cone of a flattened set.** If the chart `e` flattens `S` onto a closed linear
-subspace `L` and has invertible derivative `A` at a point `y` of `S`, then the tangent cone of `S`
-at `y` is `A⁻¹ L`. -/
+/-- *The tangent cone of a flattened set.* If the chart {lean}`e` flattens {lean}`S` onto a closed
+linear subspace {lean}`L` and has invertible derivative {lean}`A` at a point {lean}`y` of {lean}`S`,
+then the tangent cone of {lean}`S` at {lean}`y` is $`A^{-1} L`. -/
 theorem tangentConeAt_eq_preimage (h : IsSliceChart e (L : Set F) S) (hL : IsClosed (L : Set F))
     (hy : y ∈ e.source) (hyS : y ∈ S) (hA : HasFDerivAt e (A : E →L[𝕜] F) y) :
     tangentConeAt 𝕜 S y = A ⁻¹' L := by
@@ -128,8 +134,8 @@ theorem tangentConeAt_eq_preimage (h : IsSliceChart e (L : Set F) S) (hL : IsClo
     image_tangentConeAt_eq_tangentConeAt_preimage_symm hy hA, ← tangentConeAt_inter_nhds ht, hS,
     tangentConeAt_inter_nhds ht, L.tangentConeAt_eq hL hey]
 
-/-- The span of the tangent cone of a set flattened onto a closed subspace `L`, at a point where
-the chart has invertible derivative `A`, is the subspace `A⁻¹ L`. -/
+/-- The span of the tangent cone of a set flattened onto a closed subspace {lean}`L`, at a point
+where the chart has invertible derivative {lean}`A`, is the subspace $`A^{-1} L`. -/
 theorem span_tangentConeAt_eq_comap (h : IsSliceChart e (L : Set F) S)
     (hL : IsClosed (L : Set F)) (hy : y ∈ e.source) (hyS : y ∈ S)
     (hA : HasFDerivAt e (A : E →L[𝕜] F) y) :
@@ -137,8 +143,8 @@ theorem span_tangentConeAt_eq_comap (h : IsSliceChart e (L : Set F) S)
   rw [h.tangentConeAt_eq_preimage hL hy hyS hA]
   exact Submodule.span_eq (L.comap (A : E →ₗ[𝕜] F))
 
-/-- The tangent space of a set flattened onto a closed subspace `L`, at a point where the chart has
-invertible derivative, has the dimension of `L`. -/
+/-- The tangent space of a set flattened onto a closed subspace {lean}`L`, at a point where the
+chart has invertible derivative, has the dimension of {lean}`L`. -/
 theorem finrank_span_tangentConeAt (h : IsSliceChart e (L : Set F) S)
     (hL : IsClosed (L : Set F)) (hy : y ∈ e.source) (hyS : y ∈ S)
     (hA : HasFDerivAt e (A : E →L[𝕜] F) y) :
@@ -162,9 +168,10 @@ namespace IsSliceChart
 
 open scoped RealInnerProductSpace
 
-/-- **Tangent spaces near a point of tangency stay in a coercive cone.** Near a point `x` at which
-a `C¹` chart `e` flattening `S` onto a closed subspace `L` is tangent to the identity, the tangent
-spaces of `S` lie in the cone `⟪B v, v⟫ ≥ 0`, as soon as the form `⟪B u, u⟫` is coercive on `L`. -/
+/-- *Tangent spaces near a point of tangency stay in a coercive cone.* Near a point {lean}`x` at
+which a $`C^1` chart {lean}`e` flattening {lean}`S` onto a closed subspace {lean}`L` is tangent to
+the identity, the tangent spaces of {lean}`S` lie in the cone {lean}`{v : H | ⟪B v, v⟫ ≥ 0}`, as
+soon as the form {lean}`fun u : H => ⟪B u, u⟫` is coercive on {lean}`L`. -/
 theorem eventually_forall_mem_span_tangentConeAt_inner_nonneg {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {e : OpenPartialHomeomorph H H} {L : Submodule ℝ H} {S : Set H}
     (hS : IsSliceChart e (L : Set H) S) (hLc : IsClosed (L : Set H)) {B : H →L[ℝ] H} {x : H}
@@ -203,8 +210,8 @@ open scoped ContDiff
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Near a point missing a flattened set, a `C^n` chart with `C^n` inverse flattens that set onto
-the zero subspace: it is empty there, and a restricted translation avoids `0`. -/
+/-- Near a point missing a flattened set, a $`C^n` chart with $`C^n` inverse flattens that set onto
+the zero subspace: it is empty there, and a restricted translation avoids $`0`. -/
 theorem exists_isSliceChart_bot_of_disjoint {n : ℕ∞ω} {A U : Set E} {y : E} [Nontrivial E]
     (hU : U ∈ 𝓝 y) (hA : Disjoint U A) :
     ∃ e : OpenPartialHomeomorph E E, y ∈ e.source ∧

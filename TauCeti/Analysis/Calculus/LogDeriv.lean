@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic logarithmic derivatives
@@ -15,9 +18,10 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 The logarithmic derivative of an analytic function is analytic where the function is nonzero.
 The variable and value fields may differ; the value field is complete.
 
-The logarithmic derivative of the derivative, `logDeriv (deriv f) = f'' / f'` (the pre-Schwarzian
-derivative of `f`), is unchanged by an affine normalisation `w ↦ (w - c) / b` of the target:
-`TauCeti.logDeriv_deriv_sub_div_const`.
+The logarithmic derivative of the derivative,
+$`\operatorname{logDeriv}(\operatorname{deriv}(f)) = f'' / f'` (the pre-Schwarzian derivative of
+$`f`), is unchanged by an affine normalisation $`w \mapsto (w - c) / b` of the target:
+{forward}`TauCeti.logDeriv_deriv_sub_div_const`.
 -/
 
 public section
@@ -33,7 +37,7 @@ protected theorem AnalyticAt.logDeriv {𝕜 𝕝 : Type*} [NontriviallyNormedFie
 namespace TauCeti
 
 /-- The logarithmic derivative of the derivative (the pre-Schwarzian derivative) is unchanged by
-the affine normalisation `w ↦ (w - c) / b` of the target, for `b ≠ 0`. -/
+the affine normalisation $`w \mapsto (w - c) / b` of the target, for $`b \ne 0`. -/
 theorem logDeriv_deriv_sub_div_const {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜]
     [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] (f : 𝕜 → 𝕜') (c : 𝕜') {b : 𝕜'} (hb : b ≠ 0)
     (z : 𝕜) :

@@ -15,6 +15,9 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary real charts for one-dimensional changes of variables
@@ -22,19 +25,21 @@ import Mathlib.Analysis.Real.Sqrt
 This file records reusable calculus facts about elementary real charts that recur in density and
 special-function computations. The order-theoretic facts hold in any linearly ordered field and
 the derivative formulas in any nontrivially normed field; only the image computations that take
-square roots are specific to `ℝ`.
+square roots are specific to $`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.strictMonoOn_div_one_sub`, `TauCeti.image_div_one_sub_Ioo`, and
-  `TauCeti.hasDerivAt_div_one_sub` describe the chart `u ↦ u / (1 - u)` on intervals below `1`;
-* `TauCeti.integral_Ioi_eq_integral_div_one_sub` and
-  `TauCeti.integrableOn_Ioi_iff_integrableOn_div_one_sub` give substitution formulas for this chart;
-* `TauCeti.image_sq_div_const_Ioi`, `TauCeti.injOn_sq_div_const_Ioi`, and
-  `TauCeti.hasDerivAt_sq_div_const` describe the square chart `z ↦ z ^ 2 / ν` on positive
-  half-lines;
-* `TauCeti.image_add_mul_div_sq_add_Ioi` describes the chart `t ↦ c + p q / (t ^ 2 + p)` on the
-  positive half-line.
+* {forward}`TauCeti.strictMonoOn_div_one_sub`, {forward}`TauCeti.image_div_one_sub_Ioo`, and
+  {forward}`TauCeti.hasDerivAt_div_one_sub` describe the chart $`u \mapsto u / (1 - u)` on intervals
+  below $`1`;
+* {forward}`TauCeti.integral_Ioi_eq_integral_div_one_sub` and
+  {forward}`TauCeti.integrableOn_Ioi_iff_integrableOn_div_one_sub` give substitution formulas for
+  this chart;
+* {forward}`TauCeti.image_sq_div_const_Ioi`, {forward}`TauCeti.injOn_sq_div_const_Ioi`, and
+  {forward}`TauCeti.hasDerivAt_sq_div_const` describe the square chart $`z \mapsto z^2 / \nu` on
+  positive half-lines;
+* {forward}`TauCeti.image_add_mul_div_sq_add_Ioi` describes the chart
+  $`t \mapsto c + p q / (t^2 + p)` on the positive half-line.
 -/
 
 public section
@@ -46,15 +51,16 @@ open Set MeasureTheory
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-! ### The chart `u ↦ u / (1 - u)` -/
+/-! ### The chart $`u \mapsto u / (1 - u)` -/
 
-/-- The chart `u ↦ u / (1 - u)` is strictly increasing on `(-∞, 1)`. -/
+/-- The chart $`u \mapsto u / (1 - u)` is strictly increasing on $`(-\infty, 1)`. -/
 lemma strictMonoOn_div_one_sub : StrictMonoOn (fun u : α => u / (1 - u)) (Iio 1) := by
   intro u hu v hv huv
   rw [div_lt_div_iff₀ (sub_pos.2 hu) (sub_pos.2 hv)]
   nlinarith
 
-/-- The chart `u ↦ u / (1 - u)` carries `(u₀, 1)` onto `(u₀ / (1 - u₀), ∞)` for `u₀ < 1`. -/
+/-- The chart $`u \mapsto u / (1 - u)` carries $`(u_0, 1)` onto $`(u_0 / (1 - u_0), \infty)` for
+$`u_0 < 1`. -/
 lemma image_div_one_sub_Ioo {u0 : α} (hu1 : u0 < 1) :
     (fun u : α => u / (1 - u)) '' Ioo u0 1 = Ioi (u0 / (1 - u0)) := by
   have heq : EqOn (fun u : α => u / (1 - u)) ((· - 1) ∘ (·⁻¹) ∘ (1 - ·)) (Ioo u0 1) :=
@@ -70,15 +76,15 @@ lemma image_div_one_sub_Ioo {u0 : α} (hu1 : u0 < 1) :
   field_simp
   ring
 
-/-- The derivative of the chart `u ↦ u / (1 - u)` is `(1 - u) ^ (-2)`. -/
+/-- The derivative of the chart $`u \mapsto u / (1 - u)` is $`(1 - u)^{-2}`. -/
 lemma hasDerivAt_div_one_sub {u : 𝕜} (hu : u ≠ 1) :
     HasDerivAt (fun t : 𝕜 => t / (1 - t)) ((1 - u) ^ 2)⁻¹ u :=
   ((hasDerivAt_id' u).div ((hasDerivAt_id' u).const_sub 1)
     (sub_ne_zero.2 hu.symm)).congr_deriv (by ring)
 
-/-- The substitution `v = u / (1 - u)` identifies integration over the ray starting at
-`ρ / (1 - ρ)` with integration over `(ρ, 1)`, including totalized integrals without convergence
-hypotheses. The positive Jacobian is `(1 - u)⁻²`. -/
+/-- The substitution $`v = u / (1 - u)` identifies integration over the ray starting at
+$`\rho / (1 - \rho)` with integration over $`(\rho, 1)`, including totalized integrals without
+convergence hypotheses. The positive Jacobian is $`(1 - u)^{-2}`. -/
 theorem integral_Ioi_eq_integral_div_one_sub {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (f : ℝ → F) {ρ : ℝ} (hρ : ρ < 1) :
     ∫ v in Ioi (ρ / (1 - ρ)), f v =
@@ -88,8 +94,9 @@ theorem integral_Ioi_eq_integral_div_one_sub {F : Type*} [NormedAddCommGroup F]
     (fun u hu ↦ (hasDerivAt_div_one_sub hu.2.ne).hasDerivWithinAt)
     (strictMonoOn_div_one_sub.monotoneOn.mono Ioo_subset_Iio_self) f
 
-/-- Absolute integrability is preserved by the substitution `v = u / (1 - u)` from `(ρ, 1)`
-onto the ray starting at `ρ / (1 - ρ)`, with its Jacobian included in the pulled-back function. -/
+/-- Absolute integrability is preserved by the substitution $`v = u / (1 - u)` from $`(\rho, 1)`
+onto the ray starting at $`\rho / (1 - \rho)`, with its Jacobian included in the pulled-back
+function. -/
 theorem integrableOn_Ioi_iff_integrableOn_div_one_sub {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (f : ℝ → F) {ρ : ℝ} (hρ : ρ < 1) :
     IntegrableOn f (Ioi (ρ / (1 - ρ))) ↔
@@ -101,8 +108,8 @@ theorem integrableOn_Ioi_iff_integrableOn_div_one_sub {F : Type*} [NormedAddComm
 
 /-! ### The square chart on the positive half-line -/
 
-/-- The square chart `z ↦ z ^ 2 / ν` carries `(y, ∞)` onto `(y ^ 2 / ν, ∞)` for
-`0 ≤ y` and `0 < ν`. -/
+/-- The square chart $`z \mapsto z^2 / \nu` carries $`(y, \infty)` onto $`(y^2 / \nu, \infty)` for
+$`0 \le y` and $`0 < \nu`. -/
 lemma image_sq_div_const_Ioi {ν : ℝ} (hν : 0 < ν) {y : ℝ} (hy : 0 ≤ y) :
     (fun z : ℝ => z ^ 2 / ν) '' Ioi y = Ioi (y ^ 2 / ν) := by
   ext w
@@ -116,21 +123,22 @@ lemma image_sq_div_const_Ioi {ν : ℝ} (hν : 0 < ν) {y : ℝ} (hy : 0 ≤ y) 
     rw [Real.sq_sqrt ((sq_nonneg y).trans hνw.le)]
     field_simp
 
-/-- The chart `z ↦ z ^ 2 / ν` is injective on the positive half-line for nonzero `ν`. -/
+/-- The chart $`z \mapsto z^2 / \nu` is injective on the positive half-line for nonzero {lean}`ν`.
+-/
 lemma injOn_sq_div_const_Ioi {ν : α} (hν : ν ≠ 0) :
     InjOn (fun z : α => z ^ 2 / ν) (Ioi 0) := fun _ hz _ hw h =>
   (pow_left_strictMonoOn₀ two_ne_zero).injOn (mem_Ici.2 (le_of_lt hz)) (mem_Ici.2 (le_of_lt hw))
     ((div_left_inj₀ hν).1 h)
 
-/-- The derivative of the chart `z ↦ z ^ 2 / ν`. -/
+/-- The derivative of the chart $`z \mapsto z^2 / \nu`. -/
 lemma hasDerivAt_sq_div_const (ν z : 𝕜) :
     HasDerivAt (fun x : 𝕜 => x ^ 2 / ν) (2 * z / ν) z := by
   simpa using (hasDerivAt_pow 2 z).div_const ν
 
-/-! ### The chart `t ↦ c + p q / (t ^ 2 + p)` -/
+/-! ### The chart $`t \mapsto c + p q / (t^2 + p)` -/
 
-/-- For `0 < p` and `0 < q`, the chart `t ↦ c + p q / (t ^ 2 + p)` carries `(0, ∞)` onto
-`(c, c + q)`. -/
+/-- For $`0 < p` and $`0 < q`, the chart $`t \mapsto c + p q / (t^2 + p)` carries $`(0, \infty)`
+onto $`(c, c + q)`. -/
 lemma image_add_mul_div_sq_add_Ioi {c p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
     (fun t : ℝ ↦ c + p * q / (t ^ 2 + p)) '' Ioi 0 = Ioo c (c + q) := by
   have hsq := image_sq_div_const_Ioi one_pos (y := 0) le_rfl

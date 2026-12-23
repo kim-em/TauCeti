@@ -9,54 +9,63 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Fredholm
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import TauCeti.Analysis.Calculus.Morse.SumAddProd
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A saddle connection on the upright torus and its removal by tilting
 
-The torus of revolution `((2 + cos y) cos x, (2 + cos y) sin x, sin y)` standing upright has the
-height function `(2 + cos y) cos x`. Tilting the direction of measurement to `(1, 0, ε)` gives
+The torus of revolution $`((2 + \cos y) \cos x, (2 + \cos y) \sin x, \sin y)` standing upright has
+the height function $`(2 + \cos y) \cos x`. Tilting the direction of measurement to
+$`(1, 0, \varepsilon)` gives
 
-`f_ε(x, y) = (2 + cos y) cos x + ε sin y`
+$`f_{\varepsilon}(x, y) = (2 + \cos y) \cos x + \varepsilon \sin y`
 
-(`TauCeti.tiltedTorusHeight`), which we study on the Euclidean plane, the universal cover of the
-torus. Its gradient is globally Lipschitz. Its critical points are the points with `sin x = 0` and
-`sin y cos x = ε cos y`, all nondegenerate. Among them, those with `cos y < 0` are saddles, of
-Morse index `1`; the others are maxima, where `cos x = 1`, and minima, where `cos x = -1`.
+({forward}`TauCeti.tiltedTorusHeight`), which we study on the Euclidean plane, the universal cover
+of the torus. Its gradient is globally Lipschitz. Its critical points are the points with
+$`\sin x = 0` and $`\sin y \cos x = \varepsilon \cos y`, all nondegenerate. Among them, those with
+$`\cos y < 0` are saddles, of Morse index $`1`; the others are maxima, where $`\cos x = 1`, and
+minima, where $`\cos x = -1`.
 
-* **The upright torus is not Morse–Smale.** For `ε = 0` the line `y = π` is invariant, and on it the
-  flow is `x' = sin x`, solved by `x = 2 arctan eᵗ`. This trajectory runs from the saddle `(0, π)`
-  to the saddle `(π, π)`, of the same Morse index, so the flow is not Morse–Smale
-  (`TauCeti.not_isMorseSmale_tiltedTorusHeight_zero`).
-* **The tilted torus is Morse–Smale** for every `ε ≠ 0` (`TauCeti.isMorseSmale_tiltedTorusHeight`).
-  By `TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne` only trajectories between distinct
-  saddles need to be excluded. Along the flow `cos x` is nonincreasing, with derivative
-  `-(2 + cos y) sin² x`, and at a saddle `f_ε = (cos x) (2 - √(1 + ε²))` depends only on `cos x`.
-  Since `f_ε` strictly decreases along such a trajectory, it runs from a saddle with `cos x = 1` to
-  one with `cos x = -1`. These have `ε sin y < 0` and `ε sin y > 0` respectively, while along the
-  flow `ε sin y` can cross `0` only downwards: where `sin y = 0` its derivative is `-ε²`.
+* *The upright torus is not Morse–Smale.* For $`\varepsilon = 0` the line $`y = \pi` is invariant,
+  and on it the flow is $`x' = \sin x`, solved by $`x = 2 \arctan e^t`. This trajectory runs from
+  the saddle $`(0, \pi)` to the saddle $`(\pi, \pi)`, of the same Morse index, so the flow is not
+  Morse–Smale ({forward}`TauCeti.not_isMorseSmale_tiltedTorusHeight_zero`).
+* *The tilted torus is Morse–Smale* for every $`\varepsilon \ne 0`
+  ({forward}`TauCeti.isMorseSmale_tiltedTorusHeight`). By
+  {name}`TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne` only trajectories between distinct
+  saddles need to be excluded. Along the flow $`\cos x` is nonincreasing, with derivative
+  $`-(2 + \cos y) \sin^2 x`, and at a saddle
+  $`f_{\varepsilon} = (\cos x) (2 - \sqrt{1 + \varepsilon^2})` depends only on $`\cos x`. Since
+  $`f_{\varepsilon}` strictly decreases along such a trajectory, it runs from a saddle with
+  $`\cos x = 1` to one with $`\cos x = -1`. These have $`\varepsilon \sin y < 0` and
+  $`\varepsilon \sin y > 0` respectively, while along the flow $`\varepsilon \sin y` can cross $`0`
+  only downwards: where $`\sin y = 0` its derivative is $`-\varepsilon^2`.
 
 This is the classical picture of the nongeneric saddle connection of the upright torus and of its
 perturbation into a Morse–Smale flow.
 
 ## Main results
 
-* `TauCeti.lipschitzWith_gradient_tiltedTorusHeight`: the gradient is `(4 + |ε|)`-Lipschitz.
-* `TauCeti.fderiv_tiltedTorusHeight_eq_zero_iff`,
-  `TauCeti.isNondegenerateCriticalPoint_tiltedTorusHeight`,
-  `TauCeti.morseIndex_tiltedTorusHeight_of_cos_lt_zero`,
-  `TauCeti.morseIndex_tiltedTorusHeight_of_cos_eq_one_of_cos_pos`,
-  `TauCeti.morseIndex_tiltedTorusHeight_of_cos_eq_neg_one_of_cos_pos`: the critical points, their
-  nondegeneracy and their Morse indices.
-* `TauCeti.mem_unstableSet_inter_stableSet_tiltedTorusHeight_zero`: the saddle connection of the
-  upright torus.
-* `TauCeti.not_isMorseSmale_tiltedTorusHeight_zero`: the upright torus is not Morse–Smale.
-* `TauCeti.isMorseSmale_tiltedTorusHeight`: the tilted torus is Morse–Smale.
+* {forward}`TauCeti.lipschitzWith_gradient_tiltedTorusHeight`: the gradient is
+  $`(4 + |\varepsilon|)`-Lipschitz.
+* {forward}`TauCeti.fderiv_tiltedTorusHeight_eq_zero_iff`,
+  {forward}`TauCeti.isNondegenerateCriticalPoint_tiltedTorusHeight`,
+  {forward}`TauCeti.morseIndex_tiltedTorusHeight_of_cos_lt_zero`,
+  {forward}`TauCeti.morseIndex_tiltedTorusHeight_of_cos_eq_one_of_cos_pos`,
+  {forward}`TauCeti.morseIndex_tiltedTorusHeight_of_cos_eq_neg_one_of_cos_pos`: the critical points,
+  their nondegeneracy and their Morse indices.
+* {forward}`TauCeti.mem_unstableSet_inter_stableSet_tiltedTorusHeight_zero`: the saddle connection
+  of the upright torus.
+* {forward}`TauCeti.not_isMorseSmale_tiltedTorusHeight_zero`: the upright torus is not Morse–Smale.
+* {forward}`TauCeti.isMorseSmale_tiltedTorusHeight`: the tilted torus is Morse–Smale.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the upright torus and its tilt).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (the Morse–Smale condition).
 -/
 
@@ -67,9 +76,10 @@ open scoped Gradient NNReal RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The height `(2 + cos y) cos x + ε sin y` of the torus of revolution
-`((2 + cos y) cos x, (2 + cos y) sin x, sin y)` in the direction `(1, 0, ε)`, as a function on the
-Euclidean plane. For `ε = 0` it is the height function of the upright torus. -/
+/-- The height $`(2 + \cos y) \cos x + \varepsilon \sin y` of the torus of revolution
+$`((2 + \cos y) \cos x, (2 + \cos y) \sin x, \sin y)` in the direction $`(1, 0, \varepsilon)`, as a
+function on the Euclidean plane. For $`\varepsilon = 0` it is the height function of the upright
+torus. -/
 noncomputable def tiltedTorusHeight (ε : ℝ) (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (2 + Real.cos (z 1)) * Real.cos (z 0) + ε * Real.sin (z 1)
 
@@ -90,8 +100,8 @@ theorem contDiff_tiltedTorusHeight {n : WithTop ℕ∞} : ContDiff ℝ n (tilted
   exact ((contDiff_const.add (Real.contDiff_cos.comp h1)).mul (Real.contDiff_cos.comp h0)).add
     (contDiff_const.mul (Real.contDiff_sin.comp h1))
 
-/-- The tilted torus height is `A x + B y + C x * D y` for `A = 2 cos`, `B = ε sin` and
-`C = D = cos`. -/
+/-- The tilted torus height is $`A(x) + B(y) + C(x) \cdot D(y)` for $`A = 2 \cos`,
+$`B = \varepsilon \sin` and $`C = D = \cos`. -/
 private theorem tiltedTorusHeight_eq_sumAddProd (ε : ℝ) :
     tiltedTorusHeight ε =
       sumAddProd (fun x ↦ 2 * Real.cos x) (fun y ↦ ε * Real.sin y) Real.cos Real.cos := by
@@ -99,7 +109,7 @@ private theorem tiltedTorusHeight_eq_sumAddProd (ε : ℝ) :
   rw [tiltedTorusHeight_apply, sumAddProd_apply]
   ring
 
-/-- The first coordinate of the gradient is `-(2 + cos y) sin x`. -/
+/-- The first coordinate of the gradient is $`-(2 + \cos y) \sin x`. -/
 @[simp]
 theorem gradient_tiltedTorusHeight_apply_zero (z : EuclideanSpace ℝ (Fin 2)) :
     ∇ (tiltedTorusHeight ε) z 0 = -((2 + Real.cos (z 1)) * Real.sin (z 0)) := by
@@ -108,7 +118,7 @@ theorem gradient_tiltedTorusHeight_apply_zero (z : EuclideanSpace ℝ (Fin 2)) :
   simp only [deriv_const_mul_field', Real.deriv_cos']
   ring
 
-/-- The second coordinate of the gradient is `-sin y cos x + ε cos y`. -/
+/-- The second coordinate of the gradient is $`-\sin y \cos x + \varepsilon \cos y`. -/
 @[simp]
 theorem gradient_tiltedTorusHeight_apply_one (z : EuclideanSpace ℝ (Fin 2)) :
     ∇ (tiltedTorusHeight ε) z 1 = -(Real.sin (z 1) * Real.cos (z 0)) + ε * Real.cos (z 1) := by
@@ -117,8 +127,8 @@ theorem gradient_tiltedTorusHeight_apply_one (z : EuclideanSpace ℝ (Fin 2)) :
   simp only [deriv_const_mul_field', Real.deriv_sin, Real.deriv_cos']
   ring
 
-/-- The entries `a = -(2 + cos y) cos x`, `b = sin x sin y` and `d = -(cos y cos x + ε sin y)` of
-the Hessian matrix. -/
+/-- The entries $`a = -(2 + \cos y) \cos x`, $`b = \sin x \sin y` and
+$`d = -(\cos y \cos x + \varepsilon \sin y)` of the Hessian matrix. -/
 private noncomputable def hessA (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   -((2 + Real.cos (z 1)) * Real.cos (z 0))
 
@@ -163,7 +173,7 @@ private theorem abs_hessD_le (z : EuclideanSpace ℝ (Fin 2)) : |hessD ε z| ≤
   · rw [abs_mul]
     exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _)
 
-/-- **The gradient is `(4 + |ε|)`-Lipschitz.** -/
+/-- *The gradient is $`(4 + |\varepsilon|)`-Lipschitz.* -/
 theorem lipschitzWith_gradient_tiltedTorusHeight (ε : ℝ) :
     LipschitzWith (4 + ‖ε‖₊) (∇ (tiltedTorusHeight ε)) := by
   rw [tiltedTorusHeight_eq_sumAddProd]
@@ -187,8 +197,8 @@ theorem lipschitzWith_gradient_tiltedTorusHeight (ε : ℝ) :
 
 /-! ### Critical points and their Morse indices -/
 
-/-- The critical points of the tilted torus height are the points with `sin x = 0` and
-`sin y cos x = ε cos y`. -/
+/-- The critical points of the tilted torus height are the points with $`\sin x = 0` and
+$`\sin y \cos x = \varepsilon \cos y`. -/
 @[simp]
 theorem fderiv_tiltedTorusHeight_eq_zero_iff {z : EuclideanSpace ℝ (Fin 2)} :
     fderiv ℝ (tiltedTorusHeight ε) z = 0 ↔
@@ -202,13 +212,15 @@ theorem fderiv_tiltedTorusHeight_eq_zero_iff {z : EuclideanSpace ℝ (Fin 2)} :
 
 variable {z : EuclideanSpace ℝ (Fin 2)}
 
-/-- At a critical point `cos² x = 1`. -/
+/-- At a critical point $`\cos^2 x = 1`. -/
 private theorem cos_sq_eq_one_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     Real.cos (z 0) ^ 2 = 1 := by
   have := (fderiv_tiltedTorusHeight_eq_zero_iff.1 hz).1
   nlinarith [Real.sin_sq_add_cos_sq (z 0)]
 
-/-- At a critical point `cos y ≠ 0`: otherwise `sin y cos x = 0` would force `sin y = 0` too. -/
+/-- At a critical point $`\cos y \ne 0`: otherwise $`\sin y \cos x = 0` would force $`\sin y = 0`
+too.
+-/
 private theorem cos_ne_zero_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     Real.cos (z 1) ≠ 0 := by
   intro hc
@@ -219,8 +231,8 @@ private theorem cos_ne_zero_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeigh
     (mul_eq_zero.1 h1).resolve_right fun h ↦ by rw [h] at hx; norm_num at hx
   nlinarith [Real.sin_sq_add_cos_sq (z 1), hs]
 
-/-- At a critical point, `a cos x = -(2 + cos y)`, `b = 0` and `d cos x = -(1 + ε²) cos y` for the
-entries of the Hessian matrix. -/
+/-- At a critical point, $`a \cos x = -(2 + \cos y)`, $`b = 0` and
+$`d \cos x = -(1 + \varepsilon^2) \cos y` for the entries of the Hessian matrix. -/
 private theorem hess_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     hessA z * Real.cos (z 0) = -(2 + Real.cos (z 1)) ∧ hessB z = 0 ∧
       hessD ε z * Real.cos (z 0) = -((1 + ε ^ 2) * Real.cos (z 1)) := by
@@ -245,8 +257,8 @@ private theorem hessD_ne_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) : h
   exact cos_ne_zero_of_fderiv_eq_zero hz
     ((mul_eq_zero.1 this).resolve_left (by positivity))
 
-/-- At a critical point, the determinant of the Hessian of the `sumAddProd` form is
-`hessA z * hessD ε z`, since the off-diagonal entry vanishes. -/
+/-- At a critical point, the determinant of the Hessian of the {name}`sumAddProd` form is
+{lean}`hessA z * hessD ε z`, since the off-diagonal entry vanishes. -/
 private theorem hessDet_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     (deriv (deriv fun x ↦ 2 * Real.cos x) (z 0) + deriv (deriv Real.cos) (z 0) * Real.cos (z 1)) *
         (deriv (deriv fun y ↦ ε * Real.sin y) (z 1) +
@@ -255,7 +267,7 @@ private theorem hessDet_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight
   rw [(hessB_eq z).trans (hess_of_fderiv_eq_zero hz).2.1, hessA_eq, hessD_eq]
   ring
 
-/-- **The critical points are nondegenerate.** -/
+/-- *The critical points are nondegenerate.* -/
 theorem isNondegenerateCriticalPoint_tiltedTorusHeight
     (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     IsNondegenerateCriticalPoint (tiltedTorusHeight ε) z := by
@@ -267,13 +279,13 @@ theorem isNondegenerateCriticalPoint_tiltedTorusHeight
     ⟨hz, ?_⟩
   rwa [hdet]
 
-/-- **The tilted torus height is a Morse function**: every critical point is nondegenerate. -/
+/-- *The tilted torus height is a Morse function*: every critical point is nondegenerate. -/
 theorem hasNondegenerateCriticalPointsOn_tiltedTorusHeight :
     HasNondegenerateCriticalPointsOn (tiltedTorusHeight ε) univ :=
   hasNondegenerateCriticalPointsOn_iff.2 fun _ _ hz ↦
     isNondegenerateCriticalPoint_tiltedTorusHeight hz
 
-/-- **The saddles.** A critical point with `cos y < 0` has Morse index `1`. -/
+/-- *The saddles.* A critical point with $`\cos y < 0` has Morse index $`1`. -/
 theorem morseIndex_tiltedTorusHeight_of_cos_lt_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0)
     (hy : Real.cos (z 1) < 0) : morseIndex (tiltedTorusHeight ε) z = 1 := by
   obtain ⟨ha, -, hd⟩ := hess_of_fderiv_eq_zero hz
@@ -294,7 +306,7 @@ theorem morseIndex_tiltedTorusHeight_of_cos_lt_zero (hz : fderiv ℝ (tiltedToru
     (by fun_prop) Real.contDiff_cos.contDiffAt Real.contDiff_cos.contDiffAt
     (by rw [hessDet_eq_of_fderiv_eq_zero hz]; linarith)
 
-/-- **The maxima.** A critical point with `cos x = 1` and `cos y > 0` has Morse index `2`. -/
+/-- *The maxima.* A critical point with $`\cos x = 1` and $`\cos y > 0` has Morse index $`2`. -/
 theorem morseIndex_tiltedTorusHeight_of_cos_eq_one_of_cos_pos
     (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) (hx : Real.cos (z 0) = 1)
     (hy : 0 < Real.cos (z 1)) : morseIndex (tiltedTorusHeight ε) z = 2 := by
@@ -308,7 +320,7 @@ theorem morseIndex_tiltedTorusHeight_of_cos_eq_one_of_cos_pos
     (by rwa [hessA_eq])
     (by rw [hessDet_eq_of_fderiv_eq_zero hz]; nlinarith [mul_pos_of_neg_of_neg ha' hd'])
 
-/-- **The minima.** A critical point with `cos x = -1` and `cos y > 0` has Morse index `0`. -/
+/-- *The minima.* A critical point with $`\cos x = -1` and $`\cos y > 0` has Morse index $`0`. -/
 theorem morseIndex_tiltedTorusHeight_of_cos_eq_neg_one_of_cos_pos
     (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) (hx : Real.cos (z 0) = -1)
     (hy : 0 < Real.cos (z 1)) : morseIndex (tiltedTorusHeight ε) z = 0 := by
@@ -324,12 +336,12 @@ theorem morseIndex_tiltedTorusHeight_of_cos_eq_neg_one_of_cos_pos
 
 /-! ### The saddle connection of the upright torus -/
 
-/-- The point `(2 a, π)` of the line `y = π`. -/
+/-- The point $`(2 a, \pi)` of the line $`y = \pi`. -/
 private noncomputable def axisPoint (a : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (2 * a) • EuclideanSpace.single 0 1 + Real.pi • EuclideanSpace.single 1 1
 
-/-- The trajectory `(2 arctan eᵗ, π)` of the upright torus height, along the invariant line
-`y = π`. -/
+/-- The trajectory $`(2 \arctan e^t, \pi)` of the upright torus height, along the invariant line
+$`y = \pi`. -/
 private noncomputable def saddleConnection (t : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   axisPoint (Real.arctan (Real.exp t))
 
@@ -359,9 +371,9 @@ private theorem isIntegralCurve_saddleConnection :
   field_simp
   norm_num
 
-/-- **The saddle connection of the upright torus.** For the height function
-`(2 + cos y) cos x` of the upright torus, the point `(π / 2, π)` lies on the trajectory
-`(2 arctan eᵗ, π)` from the saddle `(0, π)` to the saddle `(π, π)`. -/
+/-- *The saddle connection of the upright torus.* For the height function
+$`(2 + \cos y) \cos x` of the upright torus, the point $`(\pi / 2, \pi)` lies on the trajectory
+$`(2 \arctan e^t, \pi)` from the saddle $`(0, \pi)` to the saddle $`(\pi, \pi)`. -/
 theorem mem_unstableSet_inter_stableSet_tiltedTorusHeight_zero :
     !₂[Real.pi / 2, Real.pi] ∈
       Flow.unstableSet (negativeGradientFlow (tiltedTorusHeight 0)
@@ -395,9 +407,9 @@ theorem mem_unstableSet_inter_stableSet_tiltedTorusHeight_zero :
     norm_num
     ring
 
-/-- **The upright torus is not Morse–Smale.** The negative gradient flow of the height function
-`(2 + cos y) cos x` has a trajectory between the saddles `(0, π)` and `(π, π)`, both of Morse
-index `1`. -/
+/-- *The upright torus is not Morse–Smale.* The negative gradient flow of the height function
+$`(2 + \cos y) \cos x` has a trajectory between the saddles $`(0, \pi)` and $`(\pi, \pi)`, both of
+Morse index $`1`. -/
 theorem not_isMorseSmale_tiltedTorusHeight_zero :
     ¬IsMorseSmale (tiltedTorusHeight 0) (lipschitzWith_gradient_tiltedTorusHeight 0) := by
   intro h
@@ -421,14 +433,14 @@ theorem not_isMorseSmale_tiltedTorusHeight_zero :
 
 /-! ### The tilted torus is Morse–Smale -/
 
-/-- At a critical point `sin y = ε cos x cos y`. -/
+/-- At a critical point $`\sin y = \varepsilon \cos x \cos y`. -/
 private theorem sin_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     Real.sin (z 1) = ε * Real.cos (z 0) * Real.cos (z 1) := by
   have h1 := (fderiv_tiltedTorusHeight_eq_zero_iff.1 hz).2
   have hx := cos_sq_eq_one_of_fderiv_eq_zero hz
   linear_combination Real.cos (z 0) * h1 - Real.sin (z 1) * hx
 
-/-- At a critical point `w = (1 + ε²) cos y` satisfies `w² = 1 + ε²`. -/
+/-- At a critical point $`w = (1 + \varepsilon^2) \cos y` satisfies $`w^2 = 1 + \varepsilon^2`. -/
 private theorem sq_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     ((1 + ε ^ 2) * Real.cos (z 1)) ^ 2 = 1 + ε ^ 2 := by
   have hs := sin_eq_of_fderiv_eq_zero hz
@@ -438,13 +450,13 @@ private theorem sq_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) 
     (1 + ε ^ 2) * (Real.sin (z 1) + ε * Real.cos (z 0) * Real.cos (z 1)) * hs -
     (1 + ε ^ 2) * ε ^ 2 * Real.cos (z 1) ^ 2 * hx
 
-/-- At a critical point the value is `cos x (2 + (1 + ε²) cos y)`. -/
+/-- At a critical point the value is $`\cos x (2 + (1 + \varepsilon^2) \cos y)`. -/
 private theorem tiltedTorusHeight_eq_of_fderiv_eq_zero (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0) :
     tiltedTorusHeight ε z = Real.cos (z 0) * (2 + (1 + ε ^ 2) * Real.cos (z 1)) := by
   rw [tiltedTorusHeight_apply, sin_eq_of_fderiv_eq_zero hz]
   ring
 
-/-- A critical point whose Morse index is neither `0` nor `2` has `cos y < 0`. -/
+/-- A critical point whose Morse index is neither $`0` nor $`2` has $`\cos y < 0`. -/
 private theorem cos_lt_zero_of_morseIndex_ne (hz : fderiv ℝ (tiltedTorusHeight ε) z = 0)
     (h0 : morseIndex (tiltedTorusHeight ε) z ≠ 0) (h2 : morseIndex (tiltedTorusHeight ε) z ≠ 2) :
     Real.cos (z 1) < 0 := by
@@ -455,10 +467,11 @@ private theorem cos_lt_zero_of_morseIndex_ne (hz : fderiv ℝ (tiltedTorusHeight
   · exact h2 (morseIndex_tiltedTorusHeight_of_cos_eq_one_of_cos_pos hz hx hy')
   · exact h0 (morseIndex_tiltedTorusHeight_of_cos_eq_neg_one_of_cos_pos hz hx hy')
 
-/-- **Comparing two saddles.** Both saddles have the value `cos x (2 + w)` with the same
-`w = (1 + ε²) cos y = -√(1 + ε²)`, so their values agree when their values of `cos x` do. Hence if
-`cos x` at `q` is at most that at `p` and the value at `q` is below that at `p`, then `cos x = 1` at
-`p` and `cos x = -1` at `q`. -/
+/-- *Comparing two saddles.* Both saddles have the value $`\cos(x, 2 + w)` with the same
+$`w = (1 + \varepsilon^2) \cos y = -\sqrt{1 + \varepsilon^2}`, so their values agree when their
+values of $`\cos x` do. Hence if $`\cos x` at {lean}`q` is at most that at {lean}`p` and the value
+at {lean}`q` is below that at {lean}`p`, then $`\cos x = 1` at {lean}`p` and $`\cos x = -1` at
+{lean}`q`. -/
 private theorem cos_eq_one_and_cos_eq_neg_one_of_lt {p q : EuclideanSpace ℝ (Fin 2)}
     (hpc : fderiv ℝ (tiltedTorusHeight ε) p = 0) (hqc : fderiv ℝ (tiltedTorusHeight ε) q = 0)
     (hpy : Real.cos (p 1) < 0) (hqy : Real.cos (q 1) < 0)
@@ -482,8 +495,8 @@ private theorem cos_eq_one_and_cos_eq_neg_one_of_lt {p q : EuclideanSpace ℝ (F
     · linarith [Real.cos_le_one (p 0)]
     · exact h
 
-/-- Along the negative gradient flow of `f_ε` the function `cos x` is antitone: its derivative is
-`-sin x · (2 + cos y) sin x = -(2 + cos y) sin² x`. -/
+/-- Along the negative gradient flow of $`f_{\varepsilon}` the function $`\cos x` is antitone: its
+derivative is $`-\sin x \cdot (2 + \cos y) \sin x = -(2 + \cos y) \sin^2 x`. -/
 private theorem antitone_cos_negativeGradientFlow (y : EuclideanSpace ℝ (Fin 2)) :
     Antitone fun t ↦ Real.cos (negativeGradientFlow (tiltedTorusHeight ε)
       (lipschitzWith_gradient_tiltedTorusHeight ε) t y 0) := by
@@ -497,9 +510,10 @@ private theorem antitone_cos_negativeGradientFlow (y : EuclideanSpace ℝ (Fin 2
   · rw [Pi.zero_apply]
     nlinarith [mul_nonneg (two_add_cos_pos (Φ s y 1)).le (sq_nonneg (Real.sin (Φ s y 0)))]
 
-/-- Along the negative gradient flow of `f_ε`, `ε ≠ 0`, the function `ε sin y` can cross `0` only
-downwards: once it is at most `0`, it stays at most `0`. Where `sin y = 0` its derivative is
-`ε cos y (sin y cos x - ε cos y) = -ε²`. -/
+/-- Along the negative gradient flow of $`f_{\varepsilon}`, $`\varepsilon \ne 0`, the function
+$`\varepsilon \sin y` can cross $`0` only downwards: once it is at most $`0`, it stays at most $`0`.
+Where $`\sin y = 0` its derivative is
+$`\varepsilon \cos y (\sin y \cos x - \varepsilon \cos y) = -\varepsilon^2`. -/
 private theorem mul_sin_negativeGradientFlow_nonpos (hε : ε ≠ 0) (y : EuclideanSpace ℝ (Fin 2))
     {t₀ t : ℝ} (ht : t₀ ≤ t)
     (h₀ : ε * Real.sin (negativeGradientFlow (tiltedTorusHeight ε)
@@ -525,12 +539,13 @@ private theorem mul_sin_negativeGradientFlow_nonpos (hε : ε ≠ 0) (y : Euclid
   rw [hsin]
   nlinarith [sq_pos_of_ne_zero hε]
 
-/-- **The tilted torus is Morse–Smale.** For `ε ≠ 0`, the negative gradient flow of
-`(2 + cos y) cos x + ε sin y` is Morse–Smale. Only trajectories between distinct saddles need to be
-excluded. Along the flow `cos x` does not increase, and at a saddle the value is
-`cos x (2 - √(1 + ε²))`, so as the value strictly decreases such a trajectory would run from a
-saddle with `cos x = 1`, where `ε sin y < 0`, to one with `cos x = -1`, where `ε sin y > 0`; but
-`ε sin y` crosses `0` only downwards. -/
+/-- *The tilted torus is Morse–Smale.* For $`\varepsilon \ne 0`, the negative gradient flow of
+$`(2 + \cos y) \cos x + \varepsilon \sin y` is Morse–Smale. Only trajectories between distinct
+saddles need to be excluded. Along the flow $`\cos x` does not increase, and at a saddle the value
+is $`\cos x (2 - \sqrt{1 + \varepsilon^2})`, so as the value strictly decreases such a trajectory
+would run from a saddle with $`\cos x = 1`, where $`\varepsilon \sin y < 0`, to one with
+$`\cos x = -1`, where $`\varepsilon \sin y > 0`; but $`\varepsilon \sin y` crosses $`0` only
+downwards. -/
 theorem isMorseSmale_tiltedTorusHeight (hε : ε ≠ 0) :
     IsMorseSmale (tiltedTorusHeight ε) (lipschitzWith_gradient_tiltedTorusHeight ε) := by
   refine IsMorseSmale.of_forall_ne_of_morseIndex_ne contDiff_tiltedTorusHeight

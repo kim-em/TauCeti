@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.LocalInvariantManifold
 public import TauCeti.Analysis.Calculus.ProjectionGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient charts for local Morse stable and unstable disks
 
-The local stable and unstable sets of a negative-gradient equation are `C¹` graphs over the
+The local stable and unstable sets of a negative-gradient equation are $`C^1` graphs over the
 positive and negative spectral subspaces of the Hessian. An explicit triangular change of
 ambient coordinates straightens each graph to its spectral subspace. The charts fix the
-critical displacement `0` and have identity derivative there, expressing tangency without a
+critical displacement $`0` and have identity derivative there, expressing tangency without a
 choice of basis.
 
-The source and target are open cylinders over the parameter disk. The projection cutoff is
-strict inside these cylinders, so the statements describe the interiors of the local disks,
-not their boundaries. These are embedded local submanifold normal forms; transporting them
-along the flow, `TauCeti.Analysis.Calculus.Morse.GlobalChart` shows that the entire global
-stable and unstable sets are embedded. Displacements are centered at the critical point, as in
-`IsNondegenerateCriticalPoint.localStableSet`. The confinement radius is also chosen so that
-confined trajectories converge to the critical point, so the local disks lie in the global
-stable and unstable sets.
+The source and target are open cylinders over the parameter disk. The projection cutoff is strict
+inside these cylinders, so the statements describe the interiors of the local disks, not their
+boundaries. These are embedded local submanifold normal forms; transporting them along the flow,
+{module -checked}`TauCeti.Analysis.Calculus.Morse.GlobalChart` shows that the entire global stable
+and unstable sets are embedded. Displacements are centered at the critical point, as in
+{name (full := TauCeti.IsNondegenerateCriticalPoint.localStableSet)}`IsNondegenerateCriticalPoint.localStableSet`.
+The confinement radius is also chosen so that confined trajectories converge to the critical point,
+so the local disks lie in the global stable and unstable sets.
 
 ## Main results
 
-* `IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt`: when `f` is `C^(n+1)`
-  at the critical point, a `C^n` ambient chart whose stable-set slice is exactly the stable
-  Hessian subspace.
-* `IsNondegenerateCriticalPoint.exists_localUnstableSet_chart_of_contDiffAt`: the backward-time
-  counterpart.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt)}`IsNondegenerateCriticalPoint.exists_localStableSet_chart_of_contDiffAt`:
+  when $`f` is $`C^{n+1}` at the critical point, a $`C^n` ambient chart whose stable-set slice is
+  exactly the stable Hessian subspace.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.exists_localUnstableSet_chart_of_contDiffAt)}`IsNondegenerateCriticalPoint.exists_localUnstableSet_chart_of_contDiffAt`:
+  the backward-time counterpart.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -51,11 +54,11 @@ namespace IsNondegenerateCriticalPoint
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {f : E → ℝ} {x : E}
 
-/-- If `f` is `C^(n+1)` at `x`, the interior of a local stable disk admits a `C^n` ambient
-straightening chart. The chart and its inverse are defined on the open cylinder over a
+/-- If {lean}`f` is $`C^{n+1}` at {lean}`x`, the interior of a local stable disk admits a $`C^n`
+ambient straightening chart. The chart and its inverse are defined on the open cylinder over a
 positive-radius disk in the stable spectral subspace; the chart fixes zero and has identity
-derivative there. The confinement radius `r` is small enough that every forward trajectory
-confined to `closedBall 0 r` tends to the critical point, so the disk consists of points of the
+derivative there. The confinement radius $`r` is small enough that every forward trajectory confined
+to {forward_lean}`closedBall 0 r` tends to the critical point, so the disk consists of points of the
 stable set. -/
 theorem exists_localStableSet_chart_of_contDiffAt (h : IsNondegenerateCriticalPoint f x)
     {n : ℕ} (hf : ContDiffAt ℝ (n + 1) f x) :
@@ -80,10 +83,10 @@ theorem exists_localStableSet_chart_of_contDiffAt (h : IsNondegenerateCriticalPo
   rw [hset, ← h.range_stableProjection]
   exact (hqP z hz).symm
 
-/-- If `f` is `C^(n+1)` at `x`, the interior of a local unstable disk admits a `C^n` ambient
-straightening chart onto the unstable Hessian subspace, fixing zero with identity derivative. Its
-parameter dimension is the Morse index. Every backward trajectory confined to `closedBall 0 r`
-tends to the critical point in backward time. -/
+/-- If {lean}`f` is $`C^{n+1}` at {lean}`x`, the interior of a local unstable disk admits a $`C^n`
+ambient straightening chart onto the unstable Hessian subspace, fixing zero with identity
+derivative. Its parameter dimension is the Morse index. Every backward trajectory confined to
+{forward_lean}`closedBall 0 r` tends to the critical point in backward time. -/
 theorem exists_localUnstableSet_chart_of_contDiffAt (h : IsNondegenerateCriticalPoint f x)
     {n : ℕ} (hf : ContDiffAt ℝ (n + 1) f x) :
     ∃ r > 0, ∃ ρ > 0, ∃ q : OpenPartialHomeomorph E E,

@@ -9,31 +9,36 @@ public import TauCeti.Analysis.Calculus.FDeriv.PullbackEnd
 public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 public import TauCeti.Analysis.Calculus.NormalExtension.Basic
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts given by a normal extension
 
-A normal extension `(x, w) ↦ γ x + A x w` of `TauCeti.normalExtension` inverts near `(x₀, 0)` as
-soon as its doubled frame `(v, w) ↦ Dγ x₀ v + A x₀ w` is invertible. This file packages the
-resulting chart as an `OpenPartialHomeomorph` whose underlying map is the normal extension, and
-gives the facts that hold for every such chart, whatever the frame `A`.
+A normal extension $`(x, w) \mapsto \gamma x + A x w` of {name}`TauCeti.normalExtension` inverts
+near $`(x_0, 0)` as soon as its doubled frame $`(v, w) \mapsto D\gamma(x_0)\,v + A(x_0)\,w` is
+invertible. This file packages the resulting chart as an {name}`OpenPartialHomeomorph` whose
+underlying map is the normal extension, and gives the facts that hold for every such chart, whatever
+the frame $`A`.
 
-Such a chart is affine in the normal variable: `e (x, w) - e (x, 0) = A x w`, and
-`De (x, w) - De (x, 0)` is `(v, w') ↦ (DA x v) w`. So for `C¹` data, a `C¹` inverse and a field
-`J` that is Lipschitz near the base point, the pulled-back field `e^* J` is Lipschitz in the
-normal variable near `(x₀, 0)`: `‖e^* J (x, w) - e^* J (x, 0)‖ ≤ C ‖w‖`. No derivative of `e^* J`
-along the zero section is needed.
+Such a chart is affine in the normal variable: $`e(x, w) - e(x, 0) = A(x)\,w`, and
+$`De(x, w) - De(x, 0)` is $`(v, w') \mapsto (DA(x)\,v)\,w`. So for $`C^1` data, a $`C^1` inverse and
+a field $`J` that is Lipschitz near the base point, the pulled-back field $`e^* J` is Lipschitz in
+the normal variable near $`(x_0, 0)`: $`\|e^* J(x, w) - e^* J(x, 0)\| \le C \|w\|`. No derivative of
+$`e^* J` along the zero section is needed.
 
 ## Main declarations
 
-* `TauCeti.exists_openPartialHomeomorph_normalExtension`: the inverse function theorem for a
-  `C^ℓ` normal extension whose derivative at `(x₀, 0)` is a continuous linear equivalence, shared
-  with the charts adapted to pseudoholomorphic discs.
-* `TauCeti.exists_normalExtensionChart`: the inverse function theorem for any normal extension
-  whose doubled frame is invertible, with a `C^ℓ` inverse on the whole target.
-* `OpenPartialHomeomorph.symm_apply_of_coe_eq_normalExtension`: a normal-extension chart inverts
-  the parametrization on the zero section.
-* `OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`:
+* {forward}`TauCeti.exists_openPartialHomeomorph_normalExtension`: the inverse function theorem for
+  a $`C^{\mathcal{l}}` normal extension whose derivative at $`(x_0, 0)` is a continuous linear
+  equivalence, shared with the charts adapted to pseudoholomorphic discs.
+* {forward}`TauCeti.exists_normalExtensionChart`: the inverse function theorem for any normal
+  extension whose doubled frame is invertible, with a $`C^{\mathcal{l}}` inverse on the whole
+  target.
+* {forward}`OpenPartialHomeomorph.symm_apply_of_coe_eq_normalExtension`: a normal-extension chart
+  inverts the parametrization on the zero section.
+* {forward}`OpenPartialHomeomorph.exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`:
   transverse Lipschitz control of the structure pulled back along any normal-extension chart.
 -/
 
@@ -50,11 +55,12 @@ variable {𝕜 V E W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {γ : V → W} {A : V → E →L[𝕜] W}
 
-/-- **Charts from a normal extension.** Let the normal extension `Φ (x, y) = γ x + A x y` be
-`C^ℓ` on `U × E` for an open `U`, with `1 ≤ ℓ`, and let its derivative at `(x₀, 0)` be a
-continuous linear equivalence, where `x₀ ∈ U` and `γ x₀` lies in an open `Ω`. Then `Φ`
-restricts to a partial homeomorphism around `(x₀, 0)` with source in `U × E`, target in `Ω`,
-and which is `C^ℓ` with `C^ℓ` inverse. -/
+/-- *Charts from a normal extension.* Let the normal extension $`\Phi (x, y) = \gamma x + A x y` be
+$`C^{\mathcal{l}}` on $`U \times E` for an open {lean}`U`, with $`1 \le \mathcal{l}`, and let its
+derivative at $`(x_0, 0)` be a continuous linear equivalence, where $`x_0 \in U` and {lean}`γ x₀`
+lies in an open {lean}`Ω`. Then $`\Phi` restricts to a partial homeomorphism around $`(x_0, 0)` with
+source in $`U \times E`, target in {lean}`Ω`, and which is $`C^{\mathcal{l}}` with
+$`C^{\mathcal{l}}` inverse. -/
 theorem exists_openPartialHomeomorph_normalExtension [CompleteSpace V] [CompleteSpace E]
     {U : Set V} {Ω : Set W} {x₀ : V} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₀ : x₀ ∈ U)
     (hγx₀ : γ x₀ ∈ Ω) (hℓ : 1 ≤ ℓ) (hΦ : ContDiffOn 𝕜 ℓ (normalExtension γ A) (U ×ˢ univ))
@@ -75,11 +81,12 @@ theorem exists_openPartialHomeomorph_normalExtension [CompleteSpace V] [Complete
   · rw [he]
     exact hΦ.mono fun p hp ↦ (hsub hp).1
 
-/-- **Normal-extension charts exist.** Let `γ` and the frame `A` be `C^ℓ` on an open `U`, with
-`1 ≤ ℓ`, and let `γ` map `U` into an open `Ω`. If at `x₀ ∈ U` the doubled frame
-`(v, w) ↦ Dγ v + A x₀ w` is invertible, the normal extension restricts to a partial
-homeomorphism around `(x₀, 0)` with source in `U × E`, target in `Ω`, and which is `C^ℓ` with
-`C^ℓ` inverse. -/
+/-- *Normal-extension charts exist.* Let {lean}`γ` and the frame {lean}`A` be $`C^{\mathcal{l}}` on
+an open {lean}`U`, with $`1 \le \mathcal{l}`, and let {lean}`γ` map {lean}`U` into an open
+{lean}`Ω`. If at $`x_0 \in U` the doubled frame $`(v, w) \mapsto D\gamma\,v + A(x_0)\,w` is
+invertible, the normal extension restricts to a partial homeomorphism around $`(x_0, 0)` with source
+in $`U \times E`, target in {lean}`Ω`, and which is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}`
+inverse. -/
 theorem exists_normalExtensionChart [CompleteSpace V] [CompleteSpace E] {U : Set V}
     {Ω : Set W} {x₀ : V} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₀ : x₀ ∈ U)
     (hℓ : 1 ≤ ℓ) (hγ : ContDiffOn 𝕜 ℓ γ U) (hA : ContDiffOn 𝕜 ℓ A U) (hγΩ : MapsTo γ U Ω)
@@ -114,9 +121,9 @@ variable {𝕜 V E W : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
 /-- The pointwise estimate behind
-`exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`: at `(x, w)` and `(x, 0)`,
-given bounds on the derivatives of the chart and its inverse, on `J` and on the frame, and a
-Lipschitz constant of `J` on a set containing both images. -/
+{forward}`exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension`: at $`(x, w)` and
+$`(x, 0)`, given bounds on the derivatives of the chart and its inverse, on {lean}`J` and on the
+frame, and a Lipschitz constant of {lean}`J` on a set containing both images. -/
 private theorem norm_pullbackEnd_sub_pullbackEnd_le {γ : V → W} {A : V → E →L[𝕜] W}
     {J : W → W →L[𝕜] W} {e : OpenPartialHomeomorph (V × E) W} {K : ℝ≥0} {t : Set W}
     {BA BD BM BG BJ : ℝ} (he : ⇑e = TauCeti.normalExtension γ A) (hK : LipschitzOnWith K J t)
@@ -158,8 +165,8 @@ private theorem norm_pullbackEnd_sub_pullbackEnd_le {γ : V → W} {A : V → E 
         gcongr
     _ = (BG * BD * BG * BJ * BM + BG * (K * BA) * BM + BG * BJ * BD) * ‖w‖ := by ring
 
-/-- Near `(x₀, 0)`, the hypotheses of `norm_pullbackEnd_sub_pullbackEnd_le` hold with bounds
-given by the values at `(x₀, 0)` plus one. -/
+/-- Near $`(x_0, 0)`, the hypotheses of {name}`norm_pullbackEnd_sub_pullbackEnd_le` hold with bounds
+given by the values at $`(x_0, 0)` plus one. -/
 private theorem eventually_normalExtension_chart_bounds {γ : V → W} {A : V → E →L[𝕜] W}
     {J : W → W →L[𝕜] W} {e : OpenPartialHomeomorph (V × E) W} {x₀ : V} {K : ℝ≥0} {t : Set W}
     (he : ⇑e = TauCeti.normalExtension γ A) (hx₀ : (x₀, 0) ∈ e.source)
@@ -197,11 +204,12 @@ private theorem eventually_normalExtension_chart_bounds {γ : V → W} {A : V �
     (hb ((TauCeti.contDiffAt_normalExtension hγ hA).continuousAt_fderiv
       one_ne_zero).norm.tendsto).and <| (hb hG).and (hb hJt)
 
-/-- **Transverse Lipschitz control along a normal-extension chart.** Let `e` be a chart whose
-underlying map is the normal extension `(x, w) ↦ γ x + A x w`, with `γ` and `A` of class `C¹`
-at `x₀` and a `C¹` inverse at `γ x₀`, and let `J` be Lipschitz on a neighbourhood of `γ x₀`.
-Then the pulled-back field `e^* J` is Lipschitz in the normal variable near `(x₀, 0)`:
-`‖e^* J (x, w) - e^* J (x, 0)‖ ≤ C ‖w‖`. No regularity of `e^* J` in `x` is claimed. -/
+/-- *Transverse Lipschitz control along a normal-extension chart.* Let {lean}`e` be a chart whose
+underlying map is the normal extension $`(x, w) \mapsto \gamma x + A x w`, with {lean}`γ` and
+{lean}`A` of class $`C^1` at {lean}`x₀` and a $`C^1` inverse at {lean}`γ x₀`, and let {lean}`J` be
+Lipschitz on a neighbourhood of {lean}`γ x₀`. Then the pulled-back field $`e^* J` is Lipschitz in
+the normal variable near $`(x_0, 0)`: $`\|e^* J(x, w) - e^* J(x, 0)\| \le C \|w\|`. No regularity of
+$`e^* J` in $`x` is claimed. -/
 theorem exists_norm_pullbackEnd_sub_pullbackEnd_le_of_coe_eq_normalExtension
     {γ : V → W} {A : V → E →L[𝕜] W} {J : W → W →L[𝕜] W} {e : OpenPartialHomeomorph (V × E) W}
     {x₀ : V} {K : ℝ≥0} {t : Set W} (he : ⇑e = TauCeti.normalExtension γ A)

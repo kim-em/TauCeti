@@ -12,35 +12,41 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Ball
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametric Morse lemma along the whole zero section
 
-The canonical parametric Morse coordinate `TauCeti.parametricMorseCoord F (b, v) = R (b, v) v` of
-`TauCeti.Analysis.Calculus.Morse.Parametric`, where `R (b, v)` is Palais's operator square root
-comparing the averaged vertical Hessian with the vertical Hessian at `(b, 0)`, is determined by the
-family `F` alone, with no choices. It also only depends on `F` along the segment from `(b, 0)` to
-`(b, v)` (`TauCeti.parametricMorseCoord_congr_of_eqOn`). So the local normal forms it gives near the
-points of the zero section glue: over an open set `U` of the base on which the zero section is
-critical and nondegenerate, `(b, v) ↦ (b, parametricMorseCoord F (b, v))` is a single `C^n` chart on
-a neighbourhood of the whole zero section over `U`, in which `F` is its vertical Hessian quadratic
-form (`TauCeti.exists_parametricMorseCoord_chart`). The family need only be `C^{n+2}` on an open set
-containing the zero section over `U`. The source of the chart is a union of products of open sets of
-the base with balls about `0`; over each base point these balls are nested, so the chart is
-injective (`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
+The canonical parametric Morse coordinate {name}`TauCeti.parametricMorseCoord`,
+$`\operatorname{parametricMorseCoord}(F, (b, v)) = R(b, v)(v)` of
+{module}`TauCeti.Analysis.Calculus.Morse.Parametric`, where $`R(b, v)` is Palais's operator square
+root comparing the averaged vertical Hessian with the vertical Hessian at $`(b, 0)`, is determined
+by the family $`F` alone, with no choices. It also only depends on $`F` along the segment from
+$`(b, 0)` to $`(b, v)` ({name}`TauCeti.parametricMorseCoord_congr_of_eqOn`). So the local normal
+forms it gives near the points of the zero section glue: over an open set $`U` of the base on which
+the zero section is critical and nondegenerate,
+$`(b, v) \mapsto (b, \operatorname{parametricMorseCoord}(F, (b, v)))` is a single $`C^n` chart on a
+neighbourhood of the whole zero section over $`U`, in which $`F` is its vertical Hessian quadratic
+form ({forward}`TauCeti.exists_parametricMorseCoord_chart`). The family need only be $`C^{n+2}` on
+an open set containing the zero section over $`U`. The source of the chart is a union of products of
+open sets of the base with balls about $`0`; over each base point these balls are nested, so the
+chart is injective ({name}`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
 
 ## Main declarations
 
-* `TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`: near a point of the zero
-  section, the canonical map is a partial diffeomorphism on a product of an open set with a ball.
-* `TauCeti.exists_parametricMorseCoord_chart`: the parametric Morse lemma along the whole zero
-  section over an open set of the base, in a single chart given by the canonical coordinate.
+* {forward}`TauCeti.exists_parametricMorseCoord_partialDiffeomorph_prod_ball`: near a point of the
+  zero section, the canonical map is a partial diffeomorphism on a product of an open set with a
+  ball.
+* {forward}`TauCeti.exists_parametricMorseCoord_chart`: the parametric Morse lemma along the whole
+  zero section over an open set of the base, in a single chart given by the canonical coordinate.
 
 ## References
 
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299--340, Section 2,
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299--340, Section 2,
   for the operator square root.
-* R. S. Palais, *The Morse lemma for Banach spaces*, Bull. Amer. Math. Soc. **75** (1969),
+* R. S. Palais, _The Morse lemma for Banach spaces_, Bull. Amer. Math. Soc. *75* (1969),
   968--971.
 -/
 
@@ -61,11 +67,12 @@ section Chart
 variable [FiniteDimensional ℝ P] [FiniteDimensional ℝ E] {F : P × E → ℝ} {W : Set (P × E)}
   {U : Set P} {n : ℕ∞}
 
-/-- **The local parametric Morse chart on a product with a ball.** Let `F (b, v)` be `C^{n+2}`,
-with `1 ≤ n ≤ ∞`, on a neighbourhood `W` of `(b₀, 0)`, with zero section critical near `b₀` and
-invertible vertical Hessian at `(b₀, 0)`. Then the canonical map
-`(b, v) ↦ (b, parametricMorseCoord F (b, v))` is a `C^n` partial diffeomorphism `Θ` on a source
-`U₀ ×ˢ ball 0 r ⊆ W`, with `U₀` an open neighbourhood of `b₀`, on which `F` is in normal form. -/
+/-- *The local parametric Morse chart on a product with a ball.* Let $`F(b, v)` be $`C^{n+2}`, with
+$`1 \le n \le \infty`, on a neighbourhood {lean}`W` of $`(b_0, 0)`, with zero section critical near
+{lean}`b₀` and invertible vertical Hessian at $`(b_0, 0)`. Then the canonical map
+$`(b, v) \mapsto (b, \operatorname{parametricMorseCoord}(F, (b, v)))` is a $`C^n` partial
+diffeomorphism $`\Theta` on a source $`U_0 \times \operatorname{ball}(0, r) \subseteq W`, with
+$`U_0` an open neighbourhood of {lean}`b₀`, on which {lean}`F` is in normal form. -/
 theorem exists_parametricMorseCoord_partialDiffeomorph_prod_ball {b₀ : P} (hW : W ∈ 𝓝 (b₀, 0))
     (hF : ContDiffOn ℝ (n + 2) F W)
     (hcrit : ∀ᶠ b in 𝓝 b₀, fderiv ℝ (fun v ↦ F (b, v)) 0 = 0)
@@ -96,14 +103,15 @@ theorem exists_parametricMorseCoord_partialDiffeomorph_prod_ball {b₀ : P} (hW 
     rw [hψeq z (hsub hz)] at h
     exact h
 
-/-- **The parametric Morse lemma along the whole zero section.** Let `F (b, v)` be `C^{n+2}`, with
-`1 ≤ n ≤ ∞`, on an open set `W` containing the zero section over an open set `U` of the base,
-with critical zero section and invertible vertical Hessian `H_b` at every `(b, 0)`, `b ∈ U`.
-Then there is a single chart `ψ`, `C^n` in both directions and with source in `W` containing the
-whole zero section over `U`, which is given on its source by the canonical parametric Morse
-coordinate, `ψ (b, v) = (b, parametricMorseCoord F (b, v))`, preserves the base in both
-directions, and puts `F` in normal form:
-`F (b, v) = F (b, 0) + ½ H_b (ψ (b, v)).2 (ψ (b, v)).2`. -/
+/-- *The parametric Morse lemma along the whole zero section.* Let $`F(b, v)` be $`C^{n+2}`, with
+$`1 \le n \le \infty`, on an open set {lean}`W` containing the zero section over an open set
+{lean}`U` of the base, with critical zero section and invertible vertical Hessian $`H_b` at every
+$`(b, 0)`, $`b \in U`. Then there is a single chart $`\psi`, $`C^n` in both directions and with
+source in {lean}`W` containing the whole zero section over {lean}`U`, which is given on its source
+by the canonical parametric Morse coordinate,
+$`\psi(b, v) = (b, \operatorname{parametricMorseCoord}(F, (b, v)))`, preserves the base in both
+directions, and puts {lean}`F` in normal form:
+$`F(b, v) = F(b, 0) + \tfrac{1}{2} H_b\big(\psi(b, v)_2, \psi(b, v)_2\big)`. -/
 theorem exists_parametricMorseCoord_chart (hW : IsOpen W) (hF : ContDiffOn ℝ (n + 2) F W)
     (hU : IsOpen U) (hUW : ∀ b ∈ U, (b, (0 : E)) ∈ W)
     (hcrit : ∀ b ∈ U, fderiv ℝ (fun v ↦ F (b, v)) 0 = 0)

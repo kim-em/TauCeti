@@ -8,35 +8,47 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal extensions for adapted coordinates
 
-The map `normalExtension γ A (x, y) = γ x + A x y` extends a parametrization by prescribed
-normal directions. Its derivative on the zero section requires only continuity of the normal
-frame, rather than differentiability of that frame.
+The map $`\operatorname{normalExtension}(\gamma, A, (x, y)) = \gamma(x) + A(x, y)` extends a
+parametrization by prescribed normal directions. Its derivative on the zero section requires only
+continuity of the normal frame, rather than differentiability of that frame.
 
-The adapted extension uses `A x = J (γ x) ∘ Dγ x`. If `γ` is `C^(n+1)` and `J` is `C^n`, this
-extension is `C^n`, including finite orders. The ambient almost complex field is given by its
-continuous-linear endomorphisms in coordinates. These extensions are candidate charts for
-coordinates adapted to a totally real submanifold.
+The adapted extension uses $`A(x) = J(\gamma(x)) \circ D\gamma(x)`. If $`\gamma` is $`C^{n+1}` and
+$`J` is $`C^n`, this extension is $`C^n`, including finite orders. The ambient almost complex field
+is given by its continuous-linear endomorphisms in coordinates. These extensions are candidate
+charts for coordinates adapted to a totally real submanifold.
 
 ## Main declarations
 
-* `normalExtension`: a parametrization extended by a prescribed normal frame.
-* `contDiffOn_normalExtension`: regularity on coordinate domains.
-* `hasFDerivAt_normalExtension_zero`: its first jet for merely continuous normal frames.
-* `hasFDerivAt_normalExtension`: its first jet off the zero section, for differentiable frames.
-* `norm_fderiv_normalExtension_sub_le`: that jet differs from the zero-section one by `O(‖y‖)`.
-* `adaptedNormalExtension`: the frame obtained by applying `J` to the tangential derivative.
-* `contDiffOn_adaptedNormalExtension`: finite regularity on open coordinate domains.
-* `fderiv_adaptedNormalExtension_intertwines`: complex linearity of the adapted first jet.
-* `tendstoContDiffAt_adaptedNormalExtension`: `C^ℓ` convergence of the adapted extensions for
-  structures converging in `C^ℓ`.
+* {forward (full := TauCeti.normalExtension)}`normalExtension`: a parametrization extended by a
+  prescribed normal frame.
+* {forward (full := TauCeti.contDiffOn_normalExtension)}`contDiffOn_normalExtension`: regularity on
+  coordinate domains.
+* {forward (full := TauCeti.hasFDerivAt_normalExtension_zero)}`hasFDerivAt_normalExtension_zero`:
+  its first jet for merely continuous normal frames.
+* {forward (full := TauCeti.hasFDerivAt_normalExtension)}`hasFDerivAt_normalExtension`: its first
+  jet off the zero section, for differentiable frames.
+* {forward (full := TauCeti.norm_fderiv_normalExtension_sub_le)}`norm_fderiv_normalExtension_sub_le`:
+  that jet differs from the zero-section one by $`O(\|y\|)`.
+* {forward (full := TauCeti.adaptedNormalExtension)}`adaptedNormalExtension`: the frame obtained by
+  applying $`J` to the tangential derivative.
+* {forward (full := TauCeti.contDiffOn_adaptedNormalExtension)}`contDiffOn_adaptedNormalExtension`:
+  finite regularity on open coordinate domains.
+* {forward (full := TauCeti.fderiv_adaptedNormalExtension_intertwines)}`fderiv_adaptedNormalExtension_intertwines`:
+  complex linearity of the adapted first jet.
+* {forward (full := TauCeti.tendstoContDiffAt_adaptedNormalExtension)}`tendstoContDiffAt_adaptedNormalExtension`:
+  $`C^{\mathcal{l}}` convergence of the adapted extensions for structures converging in
+  $`C^{\mathcal{l}}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -79,8 +91,8 @@ theorem contDiffAt_normalExtension {γ : V → W} {A : V → E →L[𝕜] W} {n 
   (hγ.comp (x, y) contDiffAt_fst).add
     ((hA.comp (x, y) contDiffAt_fst).clm_apply contDiffAt_snd)
 
-/-- The extension is `C^n` on `U ×ˢ univ` where its parametrization and its frame are `C^n` on
-`U`. -/
+/-- The extension is $`C^n` on $`U \times \operatorname{univ}` where its parametrization and its
+frame are $`C^n` on {lean}`U`. -/
 theorem contDiffOn_normalExtension {γ : V → W} {A : V → E →L[𝕜] W} {n : ℕ∞ω} {U : Set V}
     (hγ : ContDiffOn 𝕜 n γ U) (hA : ContDiffOn 𝕜 n A U) :
     ContDiffOn 𝕜 n (normalExtension γ A) (U ×ˢ Set.univ) := by
@@ -100,7 +112,7 @@ theorem hasFDerivAt_normalExtension_zero {γ : V → W} {A : V → E →L[𝕜] 
     (ContinuousLinearMap.ext fun p ↦ by simp [ContinuousLinearMap.coprod_apply])
 
 /-- Off the zero section the derivative of a normal extension also differentiates the frame:
-at `(x, y)` it is `(v, w) ↦ Dγ v + A x w + (DA v) y`. -/
+at $`(x, y)` it is $`(v, w) \mapsto D\gamma(v) + A(x, w) + DA(v)(y)`. -/
 theorem hasFDerivAt_normalExtension {γ : V → W} {A : V → E →L[𝕜] W} {x : V} {y : E}
     {D : V →L[𝕜] W} {DA : V →L[𝕜] E →L[𝕜] W} (hγ : HasFDerivAt γ D x) (hA : HasFDerivAt A DA x) :
     HasFDerivAt (normalExtension γ A)
@@ -109,8 +121,8 @@ theorem hasFDerivAt_normalExtension {γ : V → W} {A : V → E →L[𝕜] W} {x
     ((hA.comp (x, y) hasFDerivAt_fst).clm_apply hasFDerivAt_snd)).congr_fderiv
       (ContinuousLinearMap.ext fun p ↦ by simp [ContinuousLinearMap.coprod_apply, add_assoc])
 
-/-- The derivatives of a normal extension at `(x, y)` and at `(x, 0)` differ by `(DA ·) y`, so
-by at most `‖DA‖ ‖y‖`. -/
+/-- The derivatives of a normal extension at $`(x, y)` and at $`(x, 0)` differ by $`DA(\cdot)(y)`,
+so by at most $`\|DA\| \|y\|`. -/
 theorem norm_fderiv_normalExtension_sub_le {γ : V → W} {A : V → E →L[𝕜] W} {x : V} {y : E}
     (hγ : DifferentiableAt 𝕜 γ x) (hA : DifferentiableAt 𝕜 A x) :
     ‖fderiv 𝕜 (normalExtension γ A) (x, y) - fderiv 𝕜 (normalExtension γ A) (x, 0)‖ ≤
@@ -153,7 +165,7 @@ theorem adaptedNormalExtension_zero (γ : V → W) (J : W → W →L[𝕜] W) (x
     adaptedNormalExtension γ J (x, 0) = γ x := by
   simp [adaptedNormalExtension]
 
-/-- The adapted extension is `C^n` for a `C^(n+1)` parametrization and `C^n` structure.
+/-- The adapted extension is $`C^n` for a $`C^{n+1}` parametrization and $`C^n` structure.
 In particular a smooth parametrization costs no derivative of the almost complex field. -/
 theorem contDiff_adaptedNormalExtension {γ : V → W} {J : W → W →L[𝕜] W} {n : ℕ∞ω}
     (hγ : ContDiff 𝕜 (n + 1) γ) (hJ : ContDiff 𝕜 n J) :
@@ -169,8 +181,9 @@ theorem contDiffAt_adaptedNormalExtension {γ : V → W} {J : W → W →L[𝕜]
   exact contDiffAt_normalExtension hγn
     ((hJ.comp x hγn).clm_comp (hγ.fderiv_right le_rfl))
 
-/-- If `γ` is `C^(n+1)` on an open `U` and maps it into any set `Ω` on which `J` is `C^n`,
-the adapted extension is `C^n` on `U ×ˢ univ`. No openness of `Ω` is required. -/
+/-- If {lean}`γ` is $`C^{n+1}` on an open {lean}`U` and maps it into any set {lean}`Ω` on which
+{lean}`J` is $`C^n`, the adapted extension is $`C^n` on $`U \times \operatorname{univ}`. No openness
+of {lean}`Ω` is required. -/
 theorem contDiffOn_adaptedNormalExtension {γ : V → W} {J : W → W →L[𝕜] W} {n : ℕ∞ω}
     {U : Set V} {Ω : Set W} (hU : IsOpen U)
     (hγ : ContDiffOn 𝕜 (n + 1) γ U) (hJ : ContDiffOn 𝕜 n J Ω)
@@ -180,8 +193,8 @@ theorem contDiffOn_adaptedNormalExtension {γ : V → W} {J : W → W →L[𝕜]
   exact contDiffOn_normalExtension hγn
     ((hJ.comp hγn hγΩ).clm_comp (hγ.fderiv_of_isOpen hU le_rfl))
 
-/-- The adapted first jet requires only a `C^1` parametrization and a continuous structure
-at the base point. In particular it does not consume a derivative of `J`. -/
+/-- The adapted first jet requires only a $`C^1` parametrization and a continuous structure
+at the base point. In particular it does not consume a derivative of {lean}`J`. -/
 theorem hasFDerivAt_adaptedNormalExtension_zero {γ : V → W} {J : W → W →L[𝕜] W} {x : V}
     (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (γ x)) :
     HasFDerivAt (adaptedNormalExtension γ J)
@@ -189,8 +202,8 @@ theorem hasFDerivAt_adaptedNormalExtension_zero {γ : V → W} {J : W → W →L
   hasFDerivAt_normalExtension_zero (hγ.differentiableAt one_ne_zero).hasFDerivAt
     ((hJ.comp hγ.continuousAt).clm_comp (hγ.continuousAt_fderiv one_ne_zero))
 
-/-- Along the zero section, the tangential derivatives are `Dγ` and the normal derivatives
-are `J ∘ Dγ`. -/
+/-- Along the zero section, the tangential derivatives are $`D\gamma` and the normal derivatives
+are $`J \circ D\gamma`. -/
 theorem fderiv_adaptedNormalExtension_zero {γ : V → W} {J : W → W →L[𝕜] W} {x : V}
     (hγ : ContDiffAt 𝕜 1 γ x) (hJ : ContinuousAt J (γ x)) :
     fderiv 𝕜 (adaptedNormalExtension γ J) (x, 0) =
@@ -247,8 +260,8 @@ theorem norm_adaptedNormalExtension_sub_le (γ : V → W) (J K : W → W →L[�
     normalExtension_sub_normalExtension, ← ContinuousLinearMap.sub_comp]
   exact ContinuousLinearMap.le_of_opNorm_le _ (ContinuousLinearMap.opNorm_comp_le _ _) _
 
-/-- The first jet is Lipschitz in the value of the ambient structure along the submanifold.
-This is a quantitative comparison of actual derivatives, with no derivative assumption on `J`. -/
+/-- The first jet is Lipschitz in the value of the ambient structure along the submanifold. This is
+a quantitative comparison of actual derivatives, with no derivative assumption on {lean}`J`. -/
 theorem norm_fderiv_adaptedNormalExtension_sub_le {γ : V → W}
     {J K : W → W →L[𝕜] W} {x : V} (hγ : ContDiffAt 𝕜 1 γ x)
     (hJ : ContinuousAt J (γ x)) (hK : ContinuousAt K (γ x)) :
@@ -273,11 +286,12 @@ open Set Filter
 variable {ι : Type*} {l : Filter ι} {J : ι → W → W →L[𝕜] W} {J₀ : W → W →L[𝕜] W} {γ : V → W}
   {U : Set V} {Ω : Set W} {ℓ : ℕ∞}
 
-/-- **The adapted extensions converge in `C^ℓ`.** Let `ℓ : ℕ∞`, and let `γ` be `C^(ℓ+1)` on an
-open `U`, mapping it into an open `Ω` on which `J₀` and eventually all `J i` are `C^ℓ`. If
-`J i → J₀` in `C^ℓ` at `γ x` for some `x ∈ U`, then the adapted extensions
-`adaptedNormalExtension γ (J i)` converge in `C^ℓ` to `adaptedNormalExtension γ J₀` at every point
-`(x, y)`. -/
+/-- *The adapted extensions converge in $`C^{\mathcal{l}}`.* Let {lean}`ℓ : ℕ∞`, and let {lean}`γ`
+be $`C^{\mathcal{l}+1}` on an open {lean}`U`, mapping it into an open {lean}`Ω` on which {lean}`J₀`
+and eventually all $`J(i)` are $`C^{\mathcal{l}}`. If $`J i \to J_0` in $`C^{\mathcal{l}}` at
+$`\gamma x` for some $`x \in U`, then the adapted extensions
+{lean}`fun i ↦ adaptedNormalExtension γ (J i)` converge in $`C^{\mathcal{l}}` to
+{lean}`adaptedNormalExtension γ J₀` at every point $`(x, y)`. -/
 theorem tendstoContDiffAt_adaptedNormalExtension (hU : IsOpen U) (hΩ : IsOpen Ω)
     (hγ : ContDiffOn 𝕜 ((ℓ : ℕ∞ω) + 1) γ U) (hγΩ : MapsTo γ U Ω)
     (hJ : ∀ᶠ i in l, ContDiffOn 𝕜 ℓ (J i) Ω) (hJ₀ : ContDiffOn 𝕜 ℓ J₀ Ω) {p : V × V}

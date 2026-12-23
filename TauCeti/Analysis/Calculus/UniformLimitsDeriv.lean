@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.Calculus.ContDiff.ClosedInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed derivative graphs for bounded continuous functions
@@ -23,12 +26,12 @@ at both endpoints.
 
 On a convex set, which need not be open, a locally uniform limit of derivatives within the set is
 the derivative within the set of the pointwise limit
-(`Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`). This is the version of Mathlib's
-`hasFDerivAt_of_tendstoLocallyUniformlyOn` needed on closed half-spaces and orthants, where the
-mean value inequality along segments inside the set replaces the open balls of Mathlib's proof.
+({forward}`Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn`). This is the version of Mathlib's
+{name}`hasFDerivAt_of_tendstoLocallyUniformlyOn` needed on closed half-spaces and orthants, where
+the mean value inequality along segments inside the set replaces the open balls of Mathlib's proof.
 
-The proofs use Mathlib's `hasFDerivAt_of_tendstoUniformly` and
-`Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le`.
+The proofs use Mathlib's {name}`hasFDerivAt_of_tendstoUniformly` and
+{name}`Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le`.
 -/
 
 public section
@@ -40,10 +43,11 @@ open scoped BoundedContinuousFunction
 
 universe u v
 
-/-- **Uniform limits of derivatives on a convex set.** On a convex set `s`, if the derivatives
-within `s` of a family of functions converge locally uniformly on `s` and the functions converge
-pointwise on `s`, then the limit function has the limit derivative within `s` at every point of
-`s`. Unlike `hasFDerivAt_of_tendstoLocallyUniformlyOn`, the set need not be open. -/
+/-- *Uniform limits of derivatives on a convex set.* On a convex set {lean}`s`, if the derivatives
+within {lean}`s` of a family of functions converge locally uniformly on {lean}`s` and the functions
+converge pointwise on {lean}`s`, then the limit function has the limit derivative within {lean}`s`
+at every point of {lean}`s`. Unlike {name}`hasFDerivAt_of_tendstoLocallyUniformlyOn`, the set need
+not be open. -/
 theorem _root_.Convex.hasFDerivWithinAt_of_tendstoLocallyUniformlyOn {𝕜 E G ι : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
@@ -130,10 +134,10 @@ theorem isClosed_setOf_hasFDerivAt {𝕜 : Type*} {E : Type u} {Y : Type v}
       ∀ x, HasFDerivAt (J.1 : E → Y) (J.2 x) x} :=
   isClosed_setOf_hasFDerivAt_comp id uniformContinuous_id
 
-/-- On an open set `s`, the set of bounded continuous fields on `s` satisfying a Fréchet derivative
-identity at every point of `s` is closed. The value field is extended by zero outside `s`, which
-does not affect derivatives at points of the open set, and the derivative is read off the second
-field through a uniformly continuous map. -/
+/-- On an open set {lean}`s`, the set of bounded continuous fields on {lean}`s` satisfying a Fréchet
+derivative identity at every point of {lean}`s` is closed. The value field is extended by zero
+outside {lean}`s`, which does not affect derivatives at points of the open set, and the derivative
+is read off the second field through a uniformly continuous map. -/
 theorem isClosed_setOf_hasFDerivAt_extend_comp {𝕜 : Type*} {E : Type u} {Y Z : Type*}
     [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]

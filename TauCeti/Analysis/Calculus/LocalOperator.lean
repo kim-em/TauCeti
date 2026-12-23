@@ -18,78 +18,87 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Mul
 public import TauCeti.Analysis.Calculus.Jet.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peetre's theorem: local operators are differential operators of locally finite order
 
-Let `E` be a finite-dimensional real normed space and `P` a linear map from the smooth functions
-`E → F` to functions `E → G`. Suppose that on an open set `U` the operator `P` is *local*, that is
-`(P u) x = 0` whenever `u` vanishes on a neighbourhood of `x ∈ U`, and that every `P u` is
-continuous on `U`. No continuity of `P` itself is assumed. Peetre's theorem says that `P` then has
-locally finite order: for every compact `K ⊆ U` there is `r` such that `(P u) x = (P v) x`
-whenever `x ∈ K` and `u`, `v` have the same derivatives of order at most `r` at `x`
-(`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_eq`). The order need not be bounded on all
-of `U`: an operator `∑ₖ φₖ • u⁽ᵏ⁾` with smooth bumps `φₖ` supported near the integers `k` has
-order `k` near `k`.
+Let $`E` be a finite-dimensional real normed space and $`P` a linear map from the smooth functions
+$`E \to F` to functions $`E \to G`. Suppose that on an open set $`U` the operator $`P` is _local_,
+that is $`(P u)(x) = 0` whenever $`u` vanishes on a neighbourhood of $`x \in U`, and that every
+$`P u` is continuous on $`U`. No continuity of $`P` itself is assumed. Peetre's theorem says that
+$`P` then has locally finite order: for every compact $`K \subseteq U` there is $`r` such that
+$`(P u)(x) = (P v)(x)` whenever $`x \in K` and $`u`, $`v` have the same derivatives of order at most
+$`r` at $`x` ({forward}`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_eq`). The order need not
+be bounded on all of $`U`: an operator $`\sum_k \varphi_k \cdot u^{(k)}` with smooth bumps
+$`\varphi_k` supported near the integers $`k` has order $`k` near $`k`.
 
 The proof has three steps.
 
-* `LinearMap.exists_norm_apply_le_of_tsupport_subset`: near each `x₀ ∈ U` there are a radius `ρ`,
-  an order `r` and a constant `C` with `‖(P φ) y‖ ≤ C * M` for every smooth `φ` supported in the
-  punctured ball `ball x₀ ρ \ {x₀}` whose derivatives of order at most `r` are bounded by `M`.
-  Otherwise there are functions `ψₖ` supported in disjoint annuli shrinking to `x₀`, with
-  derivatives of order at most `k` bounded by `2⁻ᵏ` and `‖(P ψₖ) yₖ‖ > 2ᵏ`. Their sum `ψ` is smooth
-  and agrees with `ψₖ` near `yₖ`, so locality gives `‖(P ψ) yₖ‖ > 2ᵏ` while `yₖ → x₀`, contradicting
-  the continuity of `P ψ` at `x₀`.
-* `LinearMap.exists_forall_mem_ball_apply_eq_zero`: if the derivatives of `u` of order at most `r`
-  vanish at `y`, then `(P u) y` is unchanged by cutting `u` off to `closedBall y ε`, and these
-  cut-offs are `O(ε)` in `C^r` (`TauCeti.exists_norm_iteratedFDeriv_smul_le_mul`). By the first
-  step `(P u) y = 0` at every `y ≠ x₀` of the ball. At the centre `x₀` the same bound holds at
-  nearby points `y ≠ x₀`, and continuity at `x₀` gives `(P u) x₀ = 0`.
-* A finite cover of `K` by such balls gives the uniform order
-  (`LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`).
+* {forward}`LinearMap.exists_norm_apply_le_of_tsupport_subset`: near each $`x_0 \in U` there are a
+  radius $`\rho`, an order $`r` and a constant $`C` with $`\|(P \varphi)(y)\| \le C \cdot M` for
+  every smooth $`\varphi` supported in the punctured ball
+  $`\operatorname{ball}(x_0, \rho) \setminus \{x_0\}` whose derivatives of order at most $`r` are
+  bounded by $`M`. Otherwise there are functions $`\psi_k` supported in disjoint annuli shrinking to
+  $`x_0`, with derivatives of order at most $`k` bounded by $`2^{-k}` and
+  $`\|(P \psi_k) y_k\| > 2^k`. Their sum $`\psi` is smooth and agrees with $`\psi_k` near $`y_k`, so
+  locality gives $`\|(P \psi) y_k\| > 2^k` while $`y_k \to x_0`, contradicting the continuity of
+  $`P \psi` at $`x_0`.
+* {forward}`LinearMap.exists_forall_mem_ball_apply_eq_zero`: if the derivatives of $`u` of order at
+  most $`r` vanish at $`y`, then $`(P u)(y)` is unchanged by cutting $`u` off to
+  $`\operatorname{closedBall}(y, \varepsilon)`, and these cut-offs are $`O(\varepsilon)` in $`C^r`
+  ({name}`TauCeti.exists_norm_iteratedFDeriv_smul_le_mul`). By the first step $`(P u)(y) = 0` at
+  every $`y \ne x_0` of the ball. At the centre $`x_0` the same bound holds at nearby points
+  $`y \ne x_0`, and continuity at $`x_0` gives $`(P u) x_0 = 0`.
+* A finite cover of $`K` by such balls gives the uniform order
+  ({forward}`LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`).
 
 An operator of finite order is a differential operator with coefficients as regular as its values.
-The coefficient of order `k` at `x`, `LinearMap.jetCoeff P k x`, sends a continuous `k`-multilinear
-map `A` to `P` applied to the Taylor monomial `y ↦ A (y - x, …, y - x) / k!`
-(`TauCeti.taylorMonomial`), evaluated at `x`. If
-`(P u) x` only depends on the derivatives of `u` of order at most `r` at `x`, then Taylor's formula,
-whose remainder vanishes to order `r + 1` at `x`, gives
+The coefficient of order $`k` at $`x`, {forward}`LinearMap.jetCoeff` applied to $`P`, $`k` and $`x`,
+sends a continuous $`k`-multilinear map $`A` to $`P` applied to the Taylor monomial
+$`y \mapsto A (y - x, \ldots, y - x) / k!` ({name}`TauCeti.taylorMonomial`), evaluated at $`x`. If
+$`(P u)(x)` only depends on the derivatives of $`u` of order at most $`r` at $`x`, then Taylor's
+formula, whose remainder vanishes to order $`r + 1` at $`x`, gives
 
-`(P u) x = ∑_{k ≤ r} P.jetCoeff k x (D^k u(x))`
+$`(P u)(x) = \sum_{k \le r} \operatorname{jetCoeff}(P, k, x)(D^k u(x))`
 
-(`LinearMap.apply_eq_sum_jetCoeff`), and these are the only coefficients representing `P` at `x`
-on symmetric multilinear maps (`LinearMap.jetCoeff_eq_of_forall_apply_eq_sum`). Expanding `y - x`
-in a basis writes each Taylor monomial at `x` as a combination of fixed smooth functions with
-coefficients polynomial in `x`, so `x ↦ P.jetCoeff k x A` is `C^n` wherever all values of `P` are
-(`LinearMap.contDiffOn_jetCoeff_apply`). Together with the finite local order this is Peetre's
-theorem in its classical form: a local operator is, on each compact subset of `U`, a differential
-operator of finite order (`LinearMap.exists_forall_apply_eq_sum_jetCoeff`), whose coefficients are
-`C^n` wherever all values of `P` are (`LinearMap.contDiffOn_jetCoeff_apply`).
+({forward}`LinearMap.apply_eq_sum_jetCoeff`), and these are the only coefficients representing $`P`
+at $`x` on symmetric multilinear maps ({forward}`LinearMap.jetCoeff_eq_of_forall_apply_eq_sum`).
+Expanding $`y - x` in a basis writes each Taylor monomial at $`x` as a combination of fixed smooth
+functions with coefficients polynomial in $`x`, so $`x \mapsto \operatorname{jetCoeff}(P, k, x)(A)`
+is $`C^n` wherever all values of $`P` are ({forward}`LinearMap.contDiffOn_jetCoeff_apply`). Together
+with the finite local order this is Peetre's theorem in its classical form: a local operator is, on
+each compact subset of $`U`, a differential operator of finite order
+({forward}`LinearMap.exists_forall_apply_eq_sum_jetCoeff`), whose coefficients are $`C^n` wherever
+all values of $`P` are ({forward}`LinearMap.contDiffOn_jetCoeff_apply`).
 
 For operators between sections of vector bundles the hypotheses and the conclusion are local, so
 in charts and trivializations they reduce to this Euclidean form.
 
 ## Main declarations
 
-* `LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`,
-  `LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_eq`: **Peetre's theorem**.
-* `LinearMap.exists_forall_mem_ball_apply_eq_zero`: its local form near a point.
-* `LinearMap.exists_norm_apply_le_of_tsupport_subset`: the estimate on punctured balls.
-* `LinearMap.jetCoeff`: the coefficient of order `k` of an operator at a point, characterized by
-  `LinearMap.jetCoeff_apply`.
-* `LinearMap.apply_eq_sum_jetCoeff`, `LinearMap.jetCoeff_eq_of_forall_apply_eq_sum`: an operator of
-  finite order at a point is the sum of its coefficients on the derivatives there, and on symmetric
-  multilinear maps these are the only coefficients that represent it.
-* `LinearMap.contDiffOn_jetCoeff_apply`: the coefficients are as regular as the values of `P`.
-* `LinearMap.exists_forall_apply_eq_sum_jetCoeff`: **Peetre's theorem**, coefficient form.
+* {forward}`LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`,
+  {forward}`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_eq`: *Peetre's theorem*.
+* {forward}`LinearMap.exists_forall_mem_ball_apply_eq_zero`: its local form near a point.
+* {forward}`LinearMap.exists_norm_apply_le_of_tsupport_subset`: the estimate on punctured balls.
+* {forward}`LinearMap.jetCoeff`: the coefficient of order $`k` of an operator at a point,
+  characterized by {forward}`LinearMap.jetCoeff_apply`.
+* {forward}`LinearMap.apply_eq_sum_jetCoeff`,
+  {forward}`LinearMap.jetCoeff_eq_of_forall_apply_eq_sum`: an operator of finite order at a point is
+  the sum of its coefficients on the derivatives there, and on symmetric multilinear maps these are
+  the only coefficients that represent it.
+* {forward}`LinearMap.contDiffOn_jetCoeff_apply`: the coefficients are as regular as the values of
+  $`P`.
+* {forward}`LinearMap.exists_forall_apply_eq_sum_jetCoeff`: *Peetre's theorem*, coefficient form.
 
 ## References
 
 * J. Peetre, *Réctification à l'article « Une caractérisation abstraite des opérateurs
   différentiels »*, Math. Scand. 8 (1960), 116–120.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Theorem 19.1.
-* R. Narasimhan, *Analysis on Real and Complex Manifolds*, Theorem 3.3.3.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Theorem 19.1.
+* R. Narasimhan, _Analysis on Real and Complex Manifolds_, Theorem 3.3.3.
 -/
 
 public section
@@ -104,7 +113,7 @@ namespace LinearMap
 
 variable {U : Set E}
 
-/-- A local operator gives the same value at `x ∈ U` to functions that agree near `x`. -/
+/-- A local operator gives the same value at $`x \in U` to functions that agree near {lean}`x`. -/
 private theorem apply_eq_apply_of_eventuallyEq (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
     {x : E} (hx : x ∈ U) {u v : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯} (h : (u : E → F) =ᶠ[𝓝 x] v) :
@@ -116,9 +125,10 @@ private theorem apply_eq_apply_of_eventuallyEq (P : C^∞⟮𝓘(ℝ, E), E; �
 
 /-! ### The estimate on punctured balls -/
 
-/-- If the estimate fails on `ball x₀ ρ \ {x₀}`, then for every `k` there is a smooth `ψ` of size
-`2⁻ᵏ` in `C^k`, supported in an annulus `ball x₀ ρ \ closedBall x₀ ρ'`, with `‖(P ψ) y‖ > 2ᵏ` at a
-point `y ∈ U` of that annulus. -/
+/-- If the estimate fails on {lean}`ball x₀ ρ \ {x₀}`, then for every {lean}`k` there is a smooth
+$`\psi` of size $`2^{-k}` in $`C^k`, supported in an annulus
+$`\operatorname{ball}(x_0, \rho) \setminus \operatorname{closedBall}(x_0, \rho')`, with
+$`\|(P \psi) y\| > 2^k` at a point $`y \in U` of that annulus. -/
 private theorem exists_tsupport_subset_annulus (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
     {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -173,10 +183,10 @@ private theorem exists_tsupport_subset_annulus (P : C^∞⟮𝓘(ℝ, E), E; �
     rw [hloc ψ y hyU (notMem_tsupport_iff_eventuallyEq.mp hyn), norm_zero] at hyψ
     exact (pow_pos two_pos k).not_gt hyψ
 
-/-- Smooth functions `Ψ k` supported in pairwise disjoint open sets `A k ⊆ U`, of size `2⁻ᵏ` in
-`C^k`, cannot satisfy `‖(P (Ψ k)) (Y k)‖ > 2ᵏ` at points `Y k ∈ A k` converging to `x₀ ∈ U`:
-their sum `Ψs` is smooth and agrees with `Ψ k` near `Y k`, so `P Ψs` would be unbounded near
-`x₀`. -/
+/-- Smooth functions $`\Psi k` supported in pairwise disjoint open sets $`A k \subseteq U`, of size
+$`2^{-k}` in $`C^k`, cannot satisfy $`\|(P (\Psi k)) (Y k)\| > 2^k` at points $`Y k \in A k`
+converging to $`x_0 \in U`: their sum $`\Psi_s` is smooth and agrees with $`\Psi k` near $`Y k`, so
+$`P \Psi_s` would be unbounded near {lean}`x₀`. -/
 private theorem false_of_tendsto [CompleteSpace F]
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -211,10 +221,11 @@ private theorem false_of_tendsto [CompleteSpace F]
         (‖P Ψs x₀‖ + 1))).exists
   linarith [hPY' k]
 
-/-- **Peetre's estimate** on punctured balls. Let `P` be local on the open set `U` with `P u`
-continuous on `U` for every `u`. Then near each `x₀ ∈ U` there are `ρ > 0`, an order `r` and a
-constant `C` such that `‖(P φ) y‖ ≤ C * M` at every `y ∈ U`, for every smooth `φ` supported in
-`ball x₀ ρ \ {x₀}` whose derivatives of order at most `r` are bounded by `M`. -/
+/-- *Peetre's estimate* on punctured balls. Let {lean}`P` be local on the open set {lean}`U` with
+$`P u` continuous on {lean}`U` for every $`u`. Then near each $`x_0 \in U` there are $`\rho > 0`, an
+order $`r` and a constant $`C` such that $`\|(P \varphi)(y)\| \le C \cdot M` at every $`y \in U`,
+for every smooth $`\varphi` supported in $`\operatorname{ball}(x_0, \rho) \setminus \{x_0\}` whose
+derivatives of order at most $`r` are bounded by $`M`. -/
 theorem exists_norm_apply_le_of_tsupport_subset [CompleteSpace F]
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -275,15 +286,15 @@ section Cutoff
 
 variable [FiniteDimensional ℝ E]
 
-/-- A smooth bump equal to `1` on the closed ball of radius `1 / 2` and supported in the closed unit
-ball. -/
+/-- A smooth bump equal to $`1` on the closed ball of radius $`1 / 2` and supported in the closed
+unit ball. -/
 private noncomputable def unitBump : ContDiffBump (0 : E) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 private theorem unitBump_rIn : (unitBump : ContDiffBump (0 : E)).rIn = 1 / 2 := rfl
 
-/-- The smooth function `z ↦ χ (ε⁻¹ • (z - y)) • u z` localizing `u` to `closedBall y ε`, for the
-bump `χ = unitBump`. -/
+/-- The smooth function $`z \mapsto \chi (\varepsilon^{-1} \cdot (z - y)) \cdot u z` localizing
+{lean}`u` to {lean}`closedBall y ε`, for the bump $`\chi` = {name}`unitBump`. -/
 private noncomputable def cutoff (y : E) (ε : ℝ) (u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯) :
     C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ :=
   ⟨fun z ↦ (unitBump : ContDiffBump (0 : E)) (ε⁻¹ • (z - y)) • u z,
@@ -315,7 +326,8 @@ private theorem cutoff_eventuallyEq {y : E} {ε : ℝ} (hε : 0 < ε)
   rw [unitBump_rIn, TauCeti.inv_smul_sub_mem_closedBall_zero_iff hε]
   exact ball_subset_closedBall (by rwa [mul_one_div])
 
-/-- The cut-offs of a function that is flat to order `r` at `y` are `O(ε)` in `C^r`. -/
+/-- The cut-offs of a function that is flat to order {lean}`r` at {lean}`y` are $`O(\varepsilon)` in
+$`C^r`. -/
 private theorem exists_norm_iteratedFDeriv_cutoff_le {u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯} {y : E}
     {r : ℕ} (hflat : ∀ i ≤ r, iteratedFDeriv ℝ i u y = 0) :
     ∃ K, ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ i ≤ r, ∀ z,
@@ -323,17 +335,17 @@ private theorem exists_norm_iteratedFDeriv_cutoff_le {u : C^∞⟮𝓘(ℝ, E), 
   TauCeti.exists_norm_iteratedFDeriv_smul_le_mul unitBump.contDiff unitBump.tsupport_eq.subset
     (u.contMDiff.contDiff.of_le (by exact_mod_cast le_top)) hflat
 
-/-- Localizing `u` at `y ∈ U` does not change `(P u) y`. -/
+/-- Localizing {lean}`u` at $`y \in U` does not change {lean}`(P u) y`. -/
 private theorem apply_cutoff (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
     {y : E} (hy : y ∈ U) {ε : ℝ} (hε : 0 < ε) (u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯) :
     P (cutoff y ε u) y = P u y :=
   apply_eq_apply_of_eventuallyEq P hloc hy (cutoff_eventuallyEq hε u)
 
-/-- Given the estimate of `LinearMap.exists_norm_apply_le_of_tsupport_subset` on
-`ball x₀ ρ \ {x₀}`, it also holds at the points `y' ≠ x₀` of the ball for functions `w` supported in
-`ball x₀ ρ` that are flat to order `r` at `x₀`: cutting `w` off near `x₀` costs arbitrarily little
-in `C^r`. -/
+/-- Given the estimate of {name}`LinearMap.exists_norm_apply_le_of_tsupport_subset` on
+{lean}`ball x₀ ρ \ {x₀}`, it also holds at the points $`y' \ne x_0` of the ball for functions
+{lean}`w` supported in {lean}`ball x₀ ρ` that are flat to order {lean}`r` at {lean}`x₀`: cutting
+{lean}`w` off near {lean}`x₀` costs arbitrarily little in $`C^r`. -/
 private theorem norm_apply_le_of_iteratedFDeriv_eq_zero
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -379,10 +391,10 @@ private theorem norm_apply_le_of_iteratedFDeriv_eq_zero
 
 variable [CompleteSpace F]
 
-/-- **Peetre's theorem**, local form. Let `P` be local on the open set `U` with `P u` continuous on
-`U` for every `u`. Then each `x₀ ∈ U` has a ball `ball x₀ ρ ⊆ U` and an order `r` such that
-`(P u) y = 0` for every `y` in the ball and every smooth `u` whose derivatives of order at most `r`
-vanish at `y`. -/
+/-- *Peetre's theorem*, local form. Let {lean}`P` be local on the open set {lean}`U` with $`P u`
+continuous on {lean}`U` for every $`u`. Then each $`x_0 \in U` has a ball
+$`\operatorname{ball}(x_0, \rho) \subseteq U` and an order $`r` such that $`(P u)(y) = 0` for every
+$`y` in the ball and every smooth $`u` whose derivatives of order at most $`r` vanish at $`y`. -/
 theorem exists_forall_mem_ball_apply_eq_zero (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -447,11 +459,11 @@ theorem exists_forall_mem_ball_apply_eq_zero (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(
     calc ‖P (cutoff y ε u) y‖ ≤ C * (K * ε) := hC _ hws _ (hK ε hε hε1) y (hρU hy)
       _ = 0 + ε * (C * K) := by ring
 
-/-- **Peetre's theorem.** Let `P` be a linear map from smooth functions `E → F` to functions
-`E → G`, local on the open set `U` (`(P u) x = 0` whenever `u` vanishes near `x ∈ U`) and with
-`P u` continuous on `U` for every `u`. Then `P` has locally finite order: for every compact
-`K ⊆ U` there is `r` such that `(P u) x = 0` whenever `x ∈ K` and the derivatives of `u` of order at
-most `r` vanish at `x`. No continuity of `P` is assumed. -/
+/-- *Peetre's theorem.* Let {lean}`P` be a linear map from smooth functions $`E \to F` to functions
+$`E \to G`, local on the open set {lean}`U` ($`(P u)(x) = 0` whenever $`u` vanishes near $`x \in U`)
+and with $`P u` continuous on {lean}`U` for every $`u`. Then {lean}`P` has locally finite order: for
+every compact $`K \subseteq U` there is $`r` such that $`(P u)(x) = 0` whenever $`x \in K` and the
+derivatives of $`u` of order at most $`r` vanish at $`x`. No continuity of {lean}`P` is assumed. -/
 theorem exists_apply_eq_zero_of_iteratedFDeriv_eq_zero
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -466,9 +478,9 @@ theorem exists_apply_eq_zero_of_iteratedFDeriv_eq_zero
   obtain ⟨c, hct, hxc⟩ := mem_iUnion₂.mp (hKt hx)
   exact hr c (hKU (htK c hct)) x hxc u fun i hi ↦ hu i (hi.trans (Finset.le_sup hct))
 
-/-- **Peetre's theorem**, in jet form: for every compact `K ⊆ U` there is `r` such that
-`(P u) x = (P v) x` whenever `x ∈ K` and `u`, `v` have the same derivatives of order at most `r`
-at `x`. -/
+/-- *Peetre's theorem*, in jet form: for every compact $`K \subseteq U` there is $`r` such that
+$`(P u)(x) = (P v)(x)` whenever $`x \in K` and $`u`, $`v` have the same derivatives of order at most
+$`r` at $`x`. -/
 theorem exists_apply_eq_apply_of_iteratedFDeriv_eq
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)
@@ -489,7 +501,7 @@ section Coefficients
 
 open scoped Nat
 
-/-- The Taylor monomial `TauCeti.taylorMonomial k A x` as a smooth map. -/
+/-- The Taylor monomial {lean}`TauCeti.taylorMonomial k A x` as a smooth map. -/
 private noncomputable def smoothTaylorMonomial (x : E) (k : ℕ) (A : E [×k]→L[ℝ] F) :
     C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ :=
   ⟨TauCeti.taylorMonomial k A x, (TauCeti.contDiff_taylorMonomial k A x).contMDiff⟩
@@ -498,7 +510,7 @@ private theorem coe_smoothTaylorMonomial (x : E) (k : ℕ) (A : E [×k]→L[ℝ]
     ⇑(smoothTaylorMonomial x k A) = TauCeti.taylorMonomial k A x :=
   rfl
 
-/-- The smooth Taylor monomial is linear in the continuous `k`-multilinear map `A`. -/
+/-- The smooth Taylor monomial is linear in the continuous {lean}`k`-multilinear map $`A`. -/
 private noncomputable def smoothTaylorMonomialₗ (x : E) (k : ℕ) :
     (E [×k]→L[ℝ] F) →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ where
   toFun := smoothTaylorMonomial x k
@@ -511,20 +523,22 @@ private noncomputable def smoothTaylorMonomialₗ (x : E) (k : ℕ) :
     simp only [ContMDiffMap.coe_smul, Pi.smul_apply, coe_smoothTaylorMonomial,
       TauCeti.taylorMonomial_apply, smul_apply, RingHom.id_apply, smul_comm _ c]
 
-/-- The **coefficient of order `k`** at the point `x` of a linear operator `P` on smooth functions.
-It sends a continuous `k`-multilinear map `A` to the value at `x` of `P` applied to the normalized
-Taylor monomial `TauCeti.taylorMonomial k A x`, that is `y ↦ A (y - x, …, y - x) / k!`
-(`LinearMap.jetCoeff_apply`), whose derivative of order `k` at `x` is `A` when `A` is symmetric
-(`TauCeti.iteratedFDeriv_taylorMonomial_self`). If `(P u) x` only depends on the derivatives of `u`
-at `x` of order at most `r`, then `(P u) x` is the sum over `k ≤ r` of these coefficients evaluated
-on the derivatives of `u` at `x` (`LinearMap.apply_eq_sum_jetCoeff`). -/
+/-- The *coefficient of order {lean}`k`* at the point {lean}`x` of a linear operator {lean}`P` on
+smooth functions. It sends a continuous {lean}`k`-multilinear map $`A` to the value at {lean}`x` of
+{lean}`P` applied to the normalized Taylor monomial {name}`TauCeti.taylorMonomial` applied to
+{lean}`k`, $`A` and {lean}`x`, that is $`y \mapsto A (y - x, \ldots, y - x) / k!`
+({forward}`LinearMap.jetCoeff_apply`), whose derivative of order {lean}`k` at {lean}`x` is $`A` when
+$`A` is symmetric ({name}`TauCeti.iteratedFDeriv_taylorMonomial_self`). If $`(P u)(x)` only depends
+on the derivatives of $`u` at {lean}`x` of order at most $`r`, then $`(P u)(x)` is the sum over
+$`k \le r` of these coefficients evaluated on the derivatives of $`u` at {lean}`x`
+({forward}`LinearMap.apply_eq_sum_jetCoeff`). -/
 noncomputable def jetCoeff (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (k : ℕ) (x : E) :
     (E [×k]→L[ℝ] F) →ₗ[ℝ] G :=
   LinearMap.proj x ∘ₗ P ∘ₗ smoothTaylorMonomialₗ x k
 
-/-- The coefficient of order `k` at `x` evaluated on `A` is the value at `x` of `P` applied to the
-normalized Taylor monomial `TauCeti.taylorMonomial k A x`, that is `y ↦ A (y - x, …, y - x) / k!`,
-as a smooth map `u`. -/
+/-- The coefficient of order {lean}`k` at {lean}`x` evaluated on {lean}`A` is the value at {lean}`x`
+of {lean}`P` applied to the normalized Taylor monomial {lean}`TauCeti.taylorMonomial k A x`, that is
+$`y \mapsto A (y - x, \ldots, y - x) / k!`, as a smooth map {lean}`u`. -/
 theorem jetCoeff_apply (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) {k : ℕ} {x : E}
     (A : E [×k]→L[ℝ] F) {u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯}
     (hu : ⇑u = TauCeti.taylorMonomial k A x) :
@@ -533,12 +547,13 @@ theorem jetCoeff_apply (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[�
   obtain rfl : u = smoothTaylorMonomial x k A := ContMDiffMap.coe_injective hu
   rfl
 
-/-- **An operator of finite order at a point is a differential operator there.** If `(P v) x = 0`
-for every smooth `v` whose derivatives of order at most `r` vanish at `x`, then
+/-- *An operator of finite order at a point is a differential operator there.* If $`(P v)(x) = 0`
+for every smooth $`v` whose derivatives of order at most {lean}`r` vanish at {lean}`x`, then
 
-`(P u) x = ∑_{k ≤ r} c_k(x) (D^k u(x))`
+$`(P u) x = \sum_{k \le r} c_k(x) (D^k u(x))`
 
-for every smooth `u`, with the coefficients `c_k(x) = P.jetCoeff k x`. -/
+for every smooth {lean}`u`, with the coefficients $`c_k(x) = \operatorname{jetCoeff}(P, k, x)`
+({name}`LinearMap.jetCoeff`). -/
 theorem apply_eq_sum_jetCoeff [CompleteSpace F] (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     {x : E} {r : ℕ}
     (hr : ∀ v : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, (∀ i ≤ r, iteratedFDeriv ℝ i v x = 0) → P v x = 0)
@@ -566,9 +581,10 @@ theorem apply_eq_sum_jetCoeff [CompleteSpace F] (P : C^∞⟮𝓘(ℝ, E), E; �
   rw [h, map_sum, Finset.sum_apply]
   exact Finset.sum_congr rfl fun k _ ↦ (jetCoeff_apply P _ (coe_smoothTaylorMonomial ..)).symm
 
-/-- **The coefficients are unique on symmetric multilinear maps.** If `(P u) x` is given by
-`∑_{k ≤ r} c_k (D^k u(x))` for every smooth `u`, with any linear maps `c_k`, then for `k ≤ r` the
-coefficient `P.jetCoeff k x` agrees with `c_k` on every symmetric continuous `k`-multilinear map. -/
+/-- *The coefficients are unique on symmetric multilinear maps.* If $`(P u)(x)` is given by
+$`\sum_{k \le r} c_k (D^k u(x))` for every smooth $`u`, with any linear maps $`c_k`, then for
+$`k \le r` the coefficient {lean}`P.jetCoeff k x` agrees with $`c_k` on every symmetric continuous
+{lean}`k`-multilinear map. -/
 theorem jetCoeff_eq_of_forall_apply_eq_sum (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G)
     {x : E} {r : ℕ} (c : (k : ℕ) → (E [×k]→L[ℝ] F) →ₗ[ℝ] G)
     (hc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯,
@@ -586,8 +602,8 @@ theorem jetCoeff_eq_of_forall_apply_eq_sum (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(�
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The coefficients are as regular as the values.** If `P u` is `C^n` on a set `s` for every
-smooth `u`, then so is each coefficient `x ↦ P.jetCoeff k x A`. -/
+/-- *The coefficients are as regular as the values.* If $`P u` is $`C^n` on a set {lean}`s` for
+every smooth $`u`, then so is each coefficient $`x \mapsto \operatorname{jetCoeff}(P, k, x)(A)`. -/
 theorem contDiffOn_jetCoeff_apply {n : WithTop ℕ∞} {s : Set E}
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hP : ∀ u, ContDiffOn ℝ n (P u) s) (k : ℕ)
     (A : E [×k]→L[ℝ] F) :
@@ -629,11 +645,12 @@ theorem contDiffOn_jetCoeff_apply {n : WithTop ℕ∞} {s : Set E}
 
 end Coefficients
 
-/-- **Peetre's theorem**, coefficient form. Let `P` be local on the open set `U` with `P u`
-continuous on `U` for every `u`. Then on each compact `K ⊆ U` it is a differential operator of
-finite order: there is `r` such that `(P u) x = ∑_{k ≤ r} c_k(x) (D^k u(x))` for every `x ∈ K` and
-every smooth `u`, with the coefficients `c_k(x) = P.jetCoeff k x`. Their regularity is
-`LinearMap.contDiffOn_jetCoeff_apply`. -/
+/-- *Peetre's theorem*, coefficient form. Let {lean}`P` be local on the open set {lean}`U` with
+$`P u` continuous on {lean}`U` for every $`u`. Then on each compact $`K \subseteq U` it is a
+differential operator of finite order: there is $`r` such that
+$`(P u) x = \sum_{k \le r} c_k(x) (D^k u(x))` for every $`x \in K` and every smooth $`u`, with the
+coefficients $`c_k(x) = \operatorname{jetCoeff}(P, k, x)` ({name}`LinearMap.jetCoeff`). Their
+regularity is {name}`LinearMap.contDiffOn_jetCoeff_apply`. -/
 theorem exists_forall_apply_eq_sum_jetCoeff [FiniteDimensional ℝ E] [CompleteSpace F]
     (P : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ →ₗ[ℝ] E → G) (hU : IsOpen U)
     (hloc : ∀ u : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯, ∀ x ∈ U, (u : E → F) =ᶠ[𝓝 x] 0 → P u x = 0)

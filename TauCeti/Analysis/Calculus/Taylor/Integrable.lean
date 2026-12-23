@@ -9,11 +9,13 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.Analysis.Calculus.Taylor
 import TauCeti.Analysis.Calculus.Taylor.Lagrange
 
+set_option doc.verso true
+
 /-!
 # Integrability from a bounded higher derivative
 
-A real test function with bounded derivative of order `n + 1` has at most polynomial growth
-of that order. Thus a finite moment of order `n + 1` suffices to integrate the test function,
+A real test function with bounded derivative of order $`n + 1` has at most polynomial growth
+of that order. Thus a finite moment of order $`n + 1` suffices to integrate the test function,
 even when the highest derivative is discontinuous.
 -/
 
@@ -27,8 +29,8 @@ namespace MeasureTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   {X : Ω → ℝ} {n : ℕ}
 
-/-- A finite moment of order `n` suffices to integrate any Taylor polynomial of order `n`
-evaluated at the random variable. -/
+/-- A finite moment of order {lean}`n` suffices to integrate any Taylor polynomial of order
+{lean}`n` evaluated at the random variable. -/
 theorem MemLp.integrable_taylorWithinEval_comp (hX : MemLp X n μ) (f : ℝ → ℝ) (x₀ : ℝ) :
     Integrable (fun ω ↦ taylorWithinEval f n univ x₀ (X ω)) μ := by
   simp only [taylor_within_apply, smul_eq_mul]
@@ -42,7 +44,7 @@ theorem MemLp.integrable_taylorWithinEval_comp (hX : MemLp X n μ) (f : ℝ → 
     simpa only [norm_pow, Pi.sub_apply] using hsub.integrable_norm_pow'
   exact (hi'.const_mul _).mul_const _
 
-/-- A test function with bounded derivative of order `n + 1` is integrable when evaluated
+/-- A test function with bounded derivative of order $`n + 1` is integrable when evaluated
 at a real random variable with a finite moment of that order. -/
 theorem MemLp.integrable_comp_of_abs_iteratedDeriv_le
     (hX : MemLp X (↑(n + 1 : ℕ)) μ) {f : ℝ → ℝ}

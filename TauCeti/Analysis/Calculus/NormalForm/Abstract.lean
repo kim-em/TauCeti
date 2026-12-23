@@ -8,57 +8,69 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.Complemented
 public import TauCeti.Analysis.Normed.Operator.GeneralizedInverse.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abstract normal forms
 
-An *abstract normal form* is a map `x ↦ T x + s(x)` on an open neighbourhood of `0` in a normed
-space `E`, with values in a normed space `F`, where:
+An _abstract normal form_ is a map $`x \mapsto T x + s(x)` on an open neighbourhood of $`0` in a
+normed space $`E`, with values in a normed space $`F`, where:
 
-* `T : E →L[𝕜] F` is continuous linear, and `ker T ⊕ Coim = E` and `Coker ⊕ range T = F` are
-  chosen topological complements;
-* the *singular part* `s` is `C^n`, takes values in the cokernel `Coker`, vanishes on the coimage
-  `Coim` and has derivative `0` at `0`.
+* $`T \colon E \to F` is continuous linear, and $`\ker T \oplus \mathrm{Coim} = E` and
+  $`\mathrm{Coker} \oplus \operatorname{range} T = F` are chosen topological complements;
+* the _singular part_ $`s` is $`C^n`, takes values in the cokernel $`\mathrm{Coker}`, vanishes on
+  the coimage $`\mathrm{Coim}` and has derivative $`0` at $`0`.
 
-By convention `s` is `0` outside the neighbourhood, so it takes values in `Coker` and vanishes
-on `Coim` everywhere. The coimage and the cokernel are subspaces of `E` and `F`, not quotients.
-This is the shape that the normal form theorem of Diez and Rudolph gives a `C^n` map in suitable
-charts, when its derivative has a generalized inverse. The component of the map in the range of
-`T` is linear; all of its nonlinearity sits in the cokernel component, which is the singular part.
+By convention $`s` is $`0` outside the neighbourhood, so it takes values in $`\mathrm{Coker}` and
+vanishes on $`\mathrm{Coim}` everywhere. The coimage and the cokernel are subspaces of $`E` and
+$`F`, not quotients. This is the shape that the normal form theorem of Diez and Rudolph gives a
+$`C^n` map in suitable charts, when its derivative has a generalized inverse. The component of the
+map in the range of $`T` is linear; all of its nonlinearity sits in the cokernel component, which is
+the singular part.
 
 ## Main declarations
 
-* `TauCeti.AbstractNormalForm 𝕜 E F n`: the structure, with the map `A x = A.linear x +
-  A.singular x` as coercion to a function.
-* `TauCeti.AbstractNormalForm.hasFDerivAt_zero`: the derivative of `A` at `0` is `A.linear`.
-* `TauCeti.AbstractNormalForm.contDiffOn`: `A` is `C^n` on its source.
-* `TauCeti.AbstractNormalForm.projectionL_range_apply`: the range component of `A x` is
-  `A.linear x`.
-* `TauCeti.AbstractNormalForm.apply_eq_zero_iff`: `A x = 0` exactly when `x` lies in the kernel
-  of `A.linear` and `A.singular x = 0`.
-* `TauCeti.AbstractNormalForm.singular_eq_zero_of_ker_eq_bot` and
-  `TauCeti.AbstractNormalForm.singular_eq_zero_of_cokernel_eq_bot`: the singular part vanishes when
-  the linear part is injective, and when the cokernel is trivial.
-* `TauCeti.AbstractNormalForm.hasGeneralizedInverse_linear`: on Banach spaces, the linear part
-  has a generalized inverse.
-* `TauCeti.AbstractNormalForm.kuranishiMap`: the singular part on the kernel, as a map into the
-  cokernel. The zeros of `A` are the zeros of the Kuranishi map
-  (`TauCeti.AbstractNormalForm.apply_eq_zero_iff_exists_kuranishiMap_eq_zero`).
-* `TauCeti.AbstractNormalForm.immersionEquiv` and
-  `TauCeti.AbstractNormalForm.eqOn_immersionEquiv`: on Banach spaces, an abstract normal form with
-  injective linear part is `x ↦ (x, 0)` followed by the continuous linear equivalence
-  `(u, q) ↦ A.linear u + q` from `E × Coker` onto `F`.
-* `TauCeti.AbstractNormalForm.submersionEquiv` and
-  `TauCeti.AbstractNormalForm.eqOn_submersionEquiv`: on Banach spaces, an abstract normal form with
-  trivial cokernel is the continuous linear equivalence `u ↦ (A.linear u, pr_ker u)` from `E` onto
-  `F × ker A.linear` followed by the first projection.
+* {forward}`TauCeti.AbstractNormalForm`: the structure, over $`𝕜`, from $`E` to $`F`, of class
+  $`C^n`, with the map $`A(x)` equal to the sum of the linear part
+  {forward}`TauCeti.AbstractNormalForm.linear` and the singular part
+  {forward}`TauCeti.AbstractNormalForm.singular` at $`x` as coercion to a function.
+* {forward}`TauCeti.AbstractNormalForm.hasFDerivAt_zero`: the derivative of $`A` at $`0` is
+  {forward}`TauCeti.AbstractNormalForm.linear` of $`A`.
+* {forward}`TauCeti.AbstractNormalForm.contDiffOn`: $`A` is $`C^n` on its source.
+* {forward}`TauCeti.AbstractNormalForm.projectionL_range_apply`: the range component of $`A(x)` is
+  {forward}`TauCeti.AbstractNormalForm.linear` of $`A` applied to $`x`.
+* {forward}`TauCeti.AbstractNormalForm.apply_eq_zero_iff`: $`A(x) = 0` exactly when $`x` lies in the
+  kernel of {forward}`TauCeti.AbstractNormalForm.linear` of $`A` and
+  {forward}`TauCeti.AbstractNormalForm.singular` of $`A` vanishes at $`x`.
+* {forward}`TauCeti.AbstractNormalForm.singular_eq_zero_of_ker_eq_bot` and
+  {forward}`TauCeti.AbstractNormalForm.singular_eq_zero_of_cokernel_eq_bot`: the singular part
+  vanishes when the linear part is injective, and when the cokernel is trivial.
+* {forward}`TauCeti.AbstractNormalForm.hasGeneralizedInverse_linear`: on Banach spaces, the linear
+  part has a generalized inverse.
+* {forward}`TauCeti.AbstractNormalForm.kuranishiMap`: the singular part on the kernel, as a map into
+  the cokernel. The zeros of $`A` are the zeros of the Kuranishi map
+  ({forward}`TauCeti.AbstractNormalForm.apply_eq_zero_iff_exists_kuranishiMap_eq_zero`).
+* {forward}`TauCeti.AbstractNormalForm.immersionEquiv` and
+  {forward}`TauCeti.AbstractNormalForm.eqOn_immersionEquiv`: on Banach spaces, an abstract normal
+  form with injective linear part is $`x \mapsto (x, 0)` followed by the continuous linear
+  equivalence sending $`(u, q)` to {forward}`TauCeti.AbstractNormalForm.linear` of $`A` applied to
+  $`u`, plus $`q`, from $`E \times \mathrm{Coker}` onto $`F`.
+* {forward}`TauCeti.AbstractNormalForm.submersionEquiv` and
+  {forward}`TauCeti.AbstractNormalForm.eqOn_submersionEquiv`: on Banach spaces, an abstract normal
+  form with trivial cokernel is the continuous linear equivalence sending $`u` to the pair of
+  {forward}`TauCeti.AbstractNormalForm.linear` of $`A` applied to $`u` and $`\mathrm{pr}_{\ker}(u)`
+  from $`E` onto the product of $`F` and the kernel of {forward}`TauCeti.AbstractNormalForm.linear`
+  of $`A` followed by the first projection.
 
 The last two are the chart equations of Mathlib's chart-based immersions and submersions
-(`Manifold.IsImmersionAtOfComplement`, `Manifold.IsSubmersionAtOfComplement`).
+({name (scope := "Mathlib.Geometry.Manifold.Immersion")}`Manifold.IsImmersionAtOfComplement`,
+{name (scope := "Mathlib.Geometry.Manifold.Submersion")}`Manifold.IsSubmersionAtOfComplement`).
 
 ## References
 
-* T. Diez and G. Rudolph, *Normal form of equivariant maps in infinite dimensions*, Ann. Global
+* T. Diez and G. Rudolph, _Normal form of equivariant maps in infinite dimensions_, Ann. Global
   Anal. Geom. (2021), doi:10.1007/s10455-021-09777-2, Corollary 2.6, Definition 3.1, (3.2) and
   Proposition 3.3 (1), (2).
 -/
@@ -71,15 +83,22 @@ open Function Set Submodule
 
 namespace TauCeti
 
-/-- An *abstract normal form* `E → F` of class `C^n`: the map `x ↦ linear x + singular x` on an
-open neighbourhood `source` of `0`, where `linear` is continuous linear, `coimage` and `cokernel`
-are topological complements of its kernel and of its range, and the *singular part* `singular`
-is `C^n` on `source`, takes values in `cokernel` there, vanishes on `source ∩ coimage` and has
-derivative `0` at `0`.
+/-- An _abstract normal form_ $`E \to F` of class $`C^n`: the map
+$`x \mapsto \operatorname{linear}(x) + \operatorname{singular}(x)` on an open neighbourhood
+{forward (full := TauCeti.AbstractNormalForm.source)}`source` of $`0`, where
+{forward (full := TauCeti.AbstractNormalForm.linear)}`linear` is continuous linear,
+{forward (full := TauCeti.AbstractNormalForm.coimage)}`coimage` and
+{forward (full := TauCeti.AbstractNormalForm.cokernel)}`cokernel` are topological complements of its
+kernel and of its range, and the _singular part_
+{forward (full := TauCeti.AbstractNormalForm.singular)}`singular` is $`C^n` on
+{forward (full := TauCeti.AbstractNormalForm.source)}`source`, takes values in
+{forward (full := TauCeti.AbstractNormalForm.cokernel)}`cokernel` there, vanishes on
+$`\operatorname{source} \cap \operatorname{coimage}` and has derivative $`0` at $`0`.
 
-This is [Diez–Rudolph, Definition 3.1]. By convention the singular part is `0` outside `source`,
-so that an abstract normal form is determined by its linear part, its complements, its source and
-its singular part on the source (`TauCeti.AbstractNormalForm.ext`). -/
+This is \[Diez–Rudolph, Definition 3.1\]. By convention the singular part is $`0` outside
+{forward (full := TauCeti.AbstractNormalForm.source)}`source`, so that an abstract normal form is
+determined by its linear part, its complements, its source and its singular part on the source
+({forward}`TauCeti.AbstractNormalForm.ext`). -/
 structure AbstractNormalForm (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (n : WithTop ℕ∞) where
@@ -91,7 +110,7 @@ structure AbstractNormalForm (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : 
   cokernel : Submodule 𝕜 F
   isTopCompl_ker_coimage : linear.ker.IsTopCompl coimage
   isTopCompl_cokernel_range : cokernel.IsTopCompl linear.range
-  /-- The open neighbourhood of `0` on which the normal form is considered. -/
+  /-- The open neighbourhood of $`0` on which the normal form is considered. -/
   source : Set E
   isOpen_source : IsOpen source
   zero_mem_source : 0 ∈ source
@@ -110,8 +129,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
   (A : AbstractNormalForm 𝕜 E F n) {x : E}
 
-/-- The map `x ↦ A.linear x + A.singular x` of an abstract normal form, used as its coercion to a
-function. -/
+/-- The map {lean}`fun x ↦ A.linear x + A.singular x` of an abstract normal form, used as its
+coercion to a function. -/
 @[coe] def toFun : E → F := fun x ↦ A.linear x + A.singular x
 
 instance : CoeFun (AbstractNormalForm 𝕜 E F n) fun _ ↦ E → F :=
@@ -163,12 +182,12 @@ theorem singular_zero : A.singular 0 = 0 :=
 theorem apply_zero : A 0 = 0 := by
   rw [apply_def, map_zero, singular_zero, add_zero]
 
-/-- The derivative of an abstract normal form at `0` is its linear part. -/
+/-- The derivative of an abstract normal form at $`0` is its linear part. -/
 theorem hasFDerivAt_zero : HasFDerivAt A A.linear 0 := by
   have h := A.linear.hasFDerivAt.add A.hasFDerivAt_singular_zero
   rwa [add_zero, ← coe_def] at h
 
-/-- An abstract normal form is `C^n` on its source. -/
+/-- An abstract normal form is $`C^n` on its source. -/
 theorem contDiffOn : ContDiffOn 𝕜 n A A.source := by
   rw [coe_def]
   exact A.linear.contDiff.contDiffOn.add A.contDiffOn_singular
@@ -180,23 +199,24 @@ theorem isClosed_cokernel : IsClosed (A.cokernel : Set F) :=
 instance [CompleteSpace F] : CompleteSpace A.cokernel :=
   A.isClosed_cokernel.completeSpace_coe
 
-/-- The component of `A x` in the range of the linear part, along the cokernel, is
-`A.linear x`. -/
+/-- The component of {lean}`A x` in the range of the linear part, along the cokernel, is
+{lean}`A.linear x`. -/
 theorem projectionL_range_apply (x : E) :
     A.linear.range.projectionL A.cokernel A.isTopCompl_cokernel_range.symm (A x) = A.linear x := by
   have hx : A.linear x ∈ A.linear.range := LinearMap.mem_range_self _ x
   rw [apply_def, map_add, (projectionL_eq_self_iff _ _).2 hx,
     projectionL_apply_eq_zero_of_mem_right _ (A.singular_mem_cokernel x), add_zero]
 
-/-- The component of `A x` in the cokernel, along the range of the linear part, is
-`A.singular x`. -/
+/-- The component of {lean}`A x` in the cokernel, along the range of the linear part, is
+{lean}`A.singular x`. -/
 theorem projectionL_cokernel_apply (x : E) :
     A.cokernel.projectionL A.linear.range A.isTopCompl_cokernel_range (A x) = A.singular x := by
   have hx : A.linear x ∈ A.linear.range := LinearMap.mem_range_self _ x
   rw [apply_def, map_add, projectionL_apply_eq_zero_of_mem_right _ hx,
     (projectionL_eq_self_iff _ _).2 (A.singular_mem_cokernel x), zero_add]
 
-/-- `A x` lies in the range of the linear part exactly when the singular part vanishes at `x`. -/
+/-- {lean}`A x` lies in the range of the linear part exactly when the singular part vanishes at
+{lean}`x`. -/
 theorem apply_mem_range_iff (x : E) : A x ∈ A.linear.range ↔ A.singular x = 0 := by
   have hx : A.linear x ∈ A.linear.range := LinearMap.mem_range_self _ x
   rw [apply_def, Submodule.add_mem_iff_right _ hx]
@@ -204,8 +224,8 @@ theorem apply_mem_range_iff (x : E) : A x ∈ A.linear.range ↔ A.singular x = 
   exact (Submodule.disjoint_def.1 A.isTopCompl_cokernel_range.isCompl.disjoint) _
     (A.singular_mem_cokernel x) h
 
-/-- `A x = 0` exactly when `x` lies in the kernel of the linear part and the singular part
-vanishes at `x`. -/
+/-- {lean}`A x = 0` exactly when {lean}`x` lies in the kernel of the linear part and the singular
+part vanishes at {lean}`x`. -/
 theorem apply_eq_zero_iff (x : E) : A x = 0 ↔ x ∈ A.linear.ker ∧ A.singular x = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨hker, hs⟩ ↦ by rwa [apply_def, hs, add_zero]⟩
   have hs : A.singular x = 0 := (A.apply_mem_range_iff x).1 (h ▸ zero_mem _)
@@ -224,8 +244,8 @@ theorem singular_eq_zero_of_ker_eq_bot (h : A.linear.ker = ⊥) : A.singular = 0
 
 /-! ### The Kuranishi map -/
 
-/-- The *Kuranishi map* of an abstract normal form: the singular part on the kernel of the linear
-part, as a map into the cokernel (`TauCeti.AbstractNormalForm.coe_kuranishiMap_apply`). -/
+/-- The _Kuranishi map_ of an abstract normal form: the singular part on the kernel of the linear
+part, as a map into the cokernel ({forward}`TauCeti.AbstractNormalForm.coe_kuranishiMap_apply`). -/
 def kuranishiMap (u : A.linear.ker) : A.cokernel :=
   A.cokernel.projectionOntoL A.linear.range A.isTopCompl_cokernel_range (A.singular u)
 
@@ -257,13 +277,13 @@ theorem apply_eq_zero_iff_exists_kuranishiMap_eq_zero (x : E) :
   have h : x ∈ A.linear.ker := ((A.apply_eq_zero_iff x).1 h0).1
   exact ⟨h, (A.kuranishiMap_eq_zero_iff ⟨x, h⟩).2 h0⟩
 
-/-- The Kuranishi map is `C^n` on the part of the kernel that lies in the source. -/
+/-- The Kuranishi map is $`C^n` on the part of the kernel that lies in the source. -/
 theorem contDiffOn_kuranishiMap :
     ContDiffOn 𝕜 n A.kuranishiMap ((↑) ⁻¹' A.source : Set A.linear.ker) :=
   (A.cokernel.projectionOntoL _ A.isTopCompl_cokernel_range).contDiff.comp_contDiffOn <|
     A.contDiffOn_singular.comp A.linear.ker.subtypeL.contDiff.contDiffOn fun _ hu ↦ hu
 
-/-- The Kuranishi map has derivative `0` at `0`. -/
+/-- The Kuranishi map has derivative $`0` at $`0`. -/
 theorem hasFDerivAt_kuranishiMap_zero :
     HasFDerivAt A.kuranishiMap (0 : A.linear.ker →L[𝕜] A.cokernel) 0 := by
   have hs : HasFDerivAt (A.singular ∘ (↑)) (0 : A.linear.ker →L[𝕜] F) 0 := by
@@ -277,8 +297,8 @@ theorem hasFDerivAt_kuranishiMap_zero :
 variable [CompleteSpace E] [CompleteSpace F]
 
 /-- On Banach spaces, the linear part of an abstract normal form has a generalized inverse: its
-kernel and range are closed complemented, by the complements `A.coimage` and `A.cokernel`
-([Diez–Rudolph, Corollary 2.6]). -/
+kernel and range are closed complemented, by the complements {lean}`A.coimage` and
+{lean}`A.cokernel` (\[Diez–Rudolph, Corollary 2.6\]). -/
 theorem hasGeneralizedInverse_linear : A.linear.HasGeneralizedInverse :=
   ContinuousLinearMap.hasGeneralizedInverse_iff_closedComplemented.2
     ⟨A.isTopCompl_ker_coimage.closedComplemented,
@@ -286,10 +306,10 @@ theorem hasGeneralizedInverse_linear : A.linear.HasGeneralizedInverse :=
 
 /-! ### Immersion and submersion forms -/
 
-/-- The *immersion equivalence* of an abstract normal form with injective linear part: the
-continuous linear equivalence `(u, q) ↦ A.linear u + q` from `E × A.cokernel` onto `F`
-(`TauCeti.AbstractNormalForm.immersionEquiv_apply`). It is Mathlib's
-`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`. -/
+/-- The _immersion equivalence_ of an abstract normal form with injective linear part: the
+continuous linear equivalence {lean}`fun ((u, q) : E × A.cokernel) ↦ A.linear u + (q : F)` from
+{lean}`E × A.cokernel` onto {lean}`F` ({forward}`TauCeti.AbstractNormalForm.immersionEquiv_apply`).
+It is Mathlib's {name}`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`. -/
 def immersionEquiv (h : A.linear.ker = ⊥) : (E × A.cokernel) ≃L[𝕜] F :=
   A.linear.coprodSubtypeLEquivOfIsCompl A.isTopCompl_cokernel_range.isCompl.symm h
 
@@ -300,17 +320,19 @@ theorem immersionEquiv_apply (h : A.linear.ker = ⊥) (p : E × A.cokernel) :
     ContinuousLinearEquiv.coeFn_ofBijective, ContinuousLinearMap.coprod_apply,
     Submodule.subtypeL_apply]
 
-/-- An abstract normal form with injective linear part is `x ↦ (x, 0)` followed by its immersion
-equivalence. This holds on every set `s`, not only on the source, because the singular part
-vanishes identically; `Set.eqOn_univ` turns the case `s = univ` into an equality of functions. -/
+/-- An abstract normal form with injective linear part is $`x \mapsto (x, 0)` followed by its
+immersion equivalence. This holds on every set {lean}`s`, not only on the source, because the
+singular part vanishes identically; {name}`Set.eqOn_univ` turns the case {lean}`s = univ` into an
+equality of functions. -/
 theorem eqOn_immersionEquiv (h : A.linear.ker = ⊥) (s : Set E) :
     EqOn A (A.immersionEquiv h ∘ (·, 0)) s := fun x _ ↦ by
   simp [apply_def, A.singular_eq_zero_of_ker_eq_bot h]
 
-/-- The *submersion equivalence* of an abstract normal form with trivial cokernel: the continuous
-linear equivalence `u ↦ (A.linear u, pr_ker u)` from `E` onto `F × ker A.linear`, where `pr_ker`
-is the projection onto the kernel along the coimage
-(`TauCeti.AbstractNormalForm.submersionEquiv_apply`). -/
+/-- The _submersion equivalence_ of an abstract normal form with trivial cokernel: the continuous
+linear equivalence sending $`u` to the pair of {forward}`TauCeti.AbstractNormalForm.linear` of $`A`
+applied to $`u` and $`\mathrm{pr}_{\ker}(u)` from {lean}`E` onto {lean}`F × A.linear.ker`, where
+$`\mathrm{pr}_{\ker}` is the projection onto the kernel along the coimage
+({forward}`TauCeti.AbstractNormalForm.submersionEquiv_apply`). -/
 def submersionEquiv (h : A.cokernel = ⊥) : E ≃L[𝕜] F × A.linear.ker :=
   A.linear.equivProdOfSurjectiveOfIsCompl
     (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage)
@@ -324,8 +346,9 @@ theorem submersionEquiv_apply (h : A.cokernel = ⊥) (u : E) :
   rw [submersionEquiv, ContinuousLinearMap.equivProdOfSurjectiveOfIsCompl_apply]
 
 /-- An abstract normal form with trivial cokernel is its submersion equivalence followed by the
-first projection. This holds on every set `s`, not only on the source, because the singular part
-vanishes identically; `Set.eqOn_univ` turns the case `s = univ` into an equality of functions. -/
+first projection. This holds on every set {lean}`s`, not only on the source, because the singular
+part vanishes identically; {name}`Set.eqOn_univ` turns the case {lean}`s = univ` into an equality of
+functions. -/
 theorem eqOn_submersionEquiv (h : A.cokernel = ⊥) (s : Set E) :
     EqOn A (Prod.fst ∘ A.submersionEquiv h) s := fun x _ ↦ by
   simp [apply_def, A.singular_eq_zero_of_cokernel_eq_bot h]

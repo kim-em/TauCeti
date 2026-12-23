@@ -13,70 +13,79 @@ import TauCeti.Analysis.Calculus.Morse.Transversality
 import TauCeti.Analysis.Calculus.TangentCone.Chart
 import TauCeti.Analysis.ODE.EnergyEstimate.HalfLine
 import TauCeti.Dynamics.Flow.TangentCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized trajectory operator detects Morse–Smale transversality
 
-Let `f` be a `C²` function with globally Lipschitz gradient on a finite-dimensional real inner
-product space `E`, `φ` its negative-gradient flow, and `y` a point on a trajectory running from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. In
-Schwarz's functional-analytic construction of Morse homology, the trajectories from `p` to `q`
-are the zeros of a Fredholm section whose linearization along `s ↦ φ s y` is the trajectory
-operator
+Let $`f` be a $`C^2` function with globally Lipschitz gradient on a finite-dimensional real inner
+product space $`E`, $`\varphi` its negative-gradient flow, and $`y` a point on a trajectory running
+from a nondegenerate critical point $`p` at $`-\infty` to a nondegenerate critical point $`q` at
+$`+\infty`. In Schwarz's functional-analytic construction of Morse homology, the trajectories from
+$`p` to $`q` are the zeros of a Fredholm section whose linearization along $`s \mapsto \varphi s y`
+is the trajectory operator
 
-`D ξ = ξ' + Hess f(φ s y) ξ : W^{1,2}(ℝ, E) → L²(ℝ, E)`
+$`D\xi = \xi' + \operatorname{Hess} f(\varphi(s, y))\,\xi : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
 
-(`IsIntegralCurve.isFredholm_trajectoryOperator_hessianOperator`). This file shows that
-this realization agrees with the finite-dimensional one: the kernel of `D` is the intersection
-`T_y W^u(p) ∩ T_y W^s(q)` of the tangent spaces of the unstable and stable sets, and `D` is
-surjective exactly when `W^u(p)` and `W^s(q)` meet transversally at `y`. So the Morse–Smale
+({name}`IsIntegralCurve.isFredholm_trajectoryOperator_hessianOperator`). This file shows that
+this realization agrees with the finite-dimensional one: the kernel of $`D` is the intersection
+$`T_y W^u(p) \cap T_y W^s(q)` of the tangent spaces of the unstable and stable sets, and $`D` is
+surjective exactly when $`W^u(p)` and $`W^s(q)` meet transversally at $`y`. So the Morse–Smale
 condition, stated with tangent spaces, is the regularity of every trajectory in the sense of
 Fredholm theory.
 
-The bridge is the variational equation: for `v ∈ E`, `w(s) = Dφ_s(y) v` solves
-`w' = -Hess f(φ s y) w`. The tangent space of the stable set is carried along the trajectory by
-`Dφ_s(y)`, so we must show that `v ∈ T_y W^s(q)` exactly when `w` is square integrable on
-`[0, ∞)`.
+The bridge is the variational equation: for $`v \in E`, $`w(s) = D\varphi_s(y)\, v` solves
+$`w' = -\operatorname{Hess} f(\varphi(s, y))\, w`. The tangent space of the stable set is carried
+along the trajectory by $`D\varphi_s(y)`, so we must show that $`v \in T_y W^s(q)` exactly when $`w`
+is square integrable on $`[0, \infty)`.
 
-* Near `q` the stable set is straightened by a chart tangent to the identity at `q`
-  (`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id`), onto the
-  positive spectral subspace of `Hess f(q)`, on which the Hessian form is coercive. So for large
-  `s`, the tangent vector `w(s)` has `⟪w(s), Hess f(q) w(s)⟫ ≥ 0`, and the Lyapunov argument of
-  `TauCeti.memLp_restrict_Ici_of_eventually_inner_nonneg` makes `w` square integrable.
-* Conversely, at a late time `T` the square-integrable solutions miss the negative spectral
-  subspace of `Hess f(q)`, by `TauCeti.eventually_not_memLp_restrict_Ici_of_inner_neg`, so they
-  form a space of dimension at most `dim E - ind q`, the dimension of `T_y W^s(q)`.
+* Near $`q` the stable set is straightened by a chart tangent to the identity at $`q`
+  ({name}`TauCeti.IsNondegenerateCriticalPoint.exists_stableSet_chart_hasFDerivAt_id`), onto the
+  positive spectral subspace of $`\operatorname{Hess} f(q)`, on which the Hessian form is coercive.
+  So for large $`s`, the tangent vector $`w(s)` has
+  $`\langle w(s), \operatorname{Hess} f(q)\, w(s)\rangle \ge 0`, and the Lyapunov argument of
+  {name}`TauCeti.memLp_restrict_Ici_of_eventually_inner_nonneg` makes $`w` square integrable.
+* Conversely, at a late time $`T` the square-integrable solutions miss the negative spectral
+  subspace of $`\operatorname{Hess} f(q)`, by
+  {name}`TauCeti.eventually_not_memLp_restrict_Ici_of_inner_neg`, so they form a space of dimension
+  at most $`\dim E - \operatorname{ind}(q)`, the dimension of $`T_y W^s(q)`.
 
-The unstable set is treated in the same way at `-∞`. A square-integrable solution on the whole
-line is one that is square integrable on both half-lines, which identifies the kernel of `D`
-(`TauCeti.squareIntegrableSolutions`) with `T_y W^u(p) ∩ T_y W^s(q)`. Comparing dimensions with
-the index `ind p - ind q` of `D` gives the surjectivity criterion.
+The unstable set is treated in the same way at $`-\infty`. A square-integrable solution on the whole
+line is one that is square integrable on both half-lines, which identifies the kernel of $`D`
+({name}`TauCeti.squareIntegrableSolutions`) with $`T_y W^u(p) \cap T_y W^s(q)`. Comparing dimensions
+with the index $`\operatorname{ind}(p) - \operatorname{ind}(q)` of $`D` gives the surjectivity
+criterion.
 
 ## Main results
 
-* `TauCeti.IsNondegenerateCriticalPoint.mem_span_tangentConeAt_stableSet_iff_memLp` and
-  `TauCeti.IsNondegenerateCriticalPoint.mem_span_tangentConeAt_unstableSet_iff_memLp`: a vector is
-  tangent to the stable (unstable) set exactly when its image under the derivative of the flow is
-  square integrable in forward (backward) time.
-* `squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow` and
-  `squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow`, in the namespace
-  `TauCeti.IsNondegenerateCriticalPoint`: the initial values of the linearized solutions decaying
-  in forward (backward) time form the tangent space of the stable (unstable) set.
-* `TauCeti.squareIntegrableSolutions_hessianOperator_negativeGradientFlow`: the square-integrable
-  solutions of the linearized equation are the common tangent vectors of `W^u(p)` and `W^s(q)`.
-* `TauCeti.finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow`: the kernel of the
-  linearized operator has the dimension of `T_y W^u(p) ∩ T_y W^s(q)`.
-* `TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff`: the linearized
-  operator is surjective exactly when `W^u(p)` and `W^s(q)` are transverse at `y`.
-* `TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator_negativeGradientFlow`:
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.mem_span_tangentConeAt_stableSet_iff_memLp` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.mem_span_tangentConeAt_unstableSet_iff_memLp`: a
+  vector is tangent to the stable (unstable) set exactly when its image under the derivative of the
+  flow is square integrable in forward (backward) time.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow)}`squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow`
+  and
+  {forward (full := TauCeti.IsNondegenerateCriticalPoint.squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow)}`squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow`,
+  in the namespace {name}`TauCeti.IsNondegenerateCriticalPoint`: the initial values of the
+  linearized solutions decaying in forward (backward) time form the tangent space of the stable
+  (unstable) set.
+* {forward}`TauCeti.squareIntegrableSolutions_hessianOperator_negativeGradientFlow`: the
+  square-integrable solutions of the linearized equation are the common tangent vectors of $`W^u(p)`
+  and $`W^s(q)`.
+* {forward}`TauCeti.finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow`: the kernel
+  of the linearized operator has the dimension of $`T_y W^u(p) \cap T_y W^s(q)`.
+* {forward}`TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff`: the
+  linearized operator is surjective exactly when $`W^u(p)` and $`W^s(q)` are transverse at $`y`.
+* {forward}`TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator_negativeGradientFlow`:
   a function is Morse–Smale exactly when the linearized operator along each trajectory between
   nondegenerate critical points is surjective.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, §2.3 (regularity of the linearized operator
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, §2.3 (regularity of the linearized operator
   and transversality of unstable and stable manifolds).
-* D. Salamon, *Morse theory, the Conley index and Floer homology*, Bull. London Math. Soc. **22**
+* D. Salamon, _Morse theory, the Conley index and Floer homology_, Bull. London Math. Soc. *22*
   (1990), 113--140, §2.
 -/
 
@@ -90,8 +99,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {K : ℝ≥0} {p q y : E}
 
-/-- The variational equation applied to a vector: `s ↦ Dφ_s(y) v` solves
-`w' = -Hess f(φ s y) w`. -/
+/-- The variational equation applied to a vector: $`s \mapsto D\varphi_s(y)\, v` solves
+$`w' = -\operatorname{Hess} f(\varphi(s, y))\, w`. -/
 private theorem hasDerivAt_fderiv_negativeGradientFlow_apply (hf : LipschitzWith K (∇ f))
     (hfs : ContDiff ℝ 2 f) (y v : E) (s : ℝ) :
     HasDerivAt (fun s ↦ fderiv ℝ (negativeGradientFlow f hf s) y v)
@@ -101,7 +110,8 @@ private theorem hasDerivAt_fderiv_negativeGradientFlow_apply (hf : LipschitzWith
     (hasDerivAt_fderiv_negativeGradientFlow f hf hfs y s)
   simpa [fderiv_gradient, Function.comp_def] using h
 
-/-- The coefficient `s ↦ Hess f(φ s y)` of the linearized equation is continuous. -/
+/-- The coefficient $`s \mapsto \operatorname{Hess} f(\varphi(s, y))` of the linearized equation is
+continuous. -/
 theorem continuous_hessianOperator_negativeGradientFlow (hf : LipschitzWith K (∇ f))
     (hfs : ContDiff ℝ 2 f) (y : E) :
     Continuous fun s ↦ hessianOperator f (negativeGradientFlow f hf s y) :=
@@ -109,8 +119,9 @@ theorem continuous_hessianOperator_negativeGradientFlow (hf : LipschitzWith K (�
     ((contDiff_negativeGradientFlow f hf hfs).continuous.comp
       (continuous_id.prodMk continuous_const))
 
-/-- Along a trajectory leaving `p` in backward time, the coefficient `s ↦ Hess f(φ s y)` of the
-linearized equation tends to `Hess f(p)` as `s → -∞`. -/
+/-- Along a trajectory leaving {lean}`p` in backward time, the coefficient
+$`s \mapsto \operatorname{Hess} f(\varphi(s, y))` of the linearized equation tends to
+$`\operatorname{Hess} f(p)` as $`s \to -\infty`. -/
 theorem tendsto_hessianOperator_negativeGradientFlow_atBot (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hy : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p) :
     Tendsto (fun s ↦ hessianOperator f (negativeGradientFlow f hf s y)) atBot
@@ -118,8 +129,9 @@ theorem tendsto_hessianOperator_negativeGradientFlow_atBot (hfs : ContDiff ℝ 2
   ((hfs.contDiff_hessianOperator (m := 0) (by norm_num)).continuous.tendsto p).comp
     (Flow.mem_unstableSet.1 hy)
 
-/-- Along a trajectory converging to `q` in forward time, the coefficient `s ↦ Hess f(φ s y)` of
-the linearized equation tends to `Hess f(q)` as `s → ∞`. -/
+/-- Along a trajectory converging to {lean}`q` in forward time, the coefficient
+$`s \mapsto \operatorname{Hess} f(\varphi(s, y))` of the linearized equation tends to
+$`\operatorname{Hess} f(q)` as $`s \to \infty`. -/
 theorem tendsto_hessianOperator_negativeGradientFlow_atTop (hfs : ContDiff ℝ 2 f)
     (hf : LipschitzWith K (∇ f)) (hy : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
     Tendsto (fun s ↦ hessianOperator f (negativeGradientFlow f hf s y)) atTop
@@ -127,7 +139,7 @@ theorem tendsto_hessianOperator_negativeGradientFlow_atTop (hfs : ContDiff ℝ 2
   ((hfs.contDiff_hessianOperator (m := 0) (by norm_num)).continuous.tendsto q).comp
     (Flow.mem_stableSet.1 hy)
 
-/-- The initial values `v` for which `s ↦ Dφ_s(y) v` lies in `L²(μ)`. -/
+/-- The initial values $`v` for which $`s \mapsto D\varphi_s(y)\, v` lies in $`L^2(\mu)`. -/
 private def memLpSolutions (hf : LipschitzWith K (∇ f)) (y : E) (μ : Measure ℝ) :
     Submodule ℝ E where
   carrier := {v | MemLp (fun s ↦ fderiv ℝ (negativeGradientFlow f hf s) y v) 2 μ}
@@ -141,8 +153,8 @@ private theorem mem_memLpSolutions (hf : LipschitzWith K (∇ f)) {y : E} {μ : 
     v ∈ memLpSolutions hf y μ ↔ MemLp (fun s ↦ fderiv ℝ (negativeGradientFlow f hf s) y v) 2 μ :=
   Iff.rfl
 
-/-- A solution of the linearized equation is determined by its initial value `v`, so it lies in
-`L²(μ)` exactly when `s ↦ Dφ_s(y) v` does. -/
+/-- A solution of the linearized equation is determined by its initial value {lean}`v`, so it lies
+in $`L^2(\mu)` exactly when $`s \mapsto D\varphi_s(y)\, v` does. -/
 private theorem exists_hasDerivAt_memLp_iff (hf : LipschitzWith K (∇ f)) (hfs : ContDiff ℝ 2 f)
     (y v : E) (μ : Measure ℝ) :
     (∃ w : ℝ → E, w 0 = v ∧
@@ -157,11 +169,11 @@ private theorem exists_hasDerivAt_memLp_iff (hf : LipschitzWith K (∇ f)) (hfs 
       (t₀ := 0) hws (hasDerivAt_fderiv_negativeGradientFlow_apply hf hfs y (w 0)) (hw0 (w 0)).symm
   rwa [← hweq]
 
-/-- **The square-integrable solutions miss a subspace of the wrong sign.** Suppose that at a time
-`T` no solution of the linearized equation with `⟪w T, B (w T)⟫ < 0` lies in `L²(μ)`, and that
-the form of `B` is negative definite on `U`. Then `Dφ_T(y)` maps the initial values of the
-square-integrable solutions to a subspace disjoint from `U`, so their dimensions add up to at
-most `dim E`. -/
+/-- *The square-integrable solutions miss a subspace of the wrong sign.* Suppose that at a time
+{lean}`T` no solution of the linearized equation with $`\langle w(T), B(w(T))\rangle < 0` lies in
+$`L^2(\mu)`, and that the form of {lean}`B` is negative definite on {lean}`U`. Then $`D\varphi_T(y)`
+maps the initial values of the square-integrable solutions to a subspace disjoint from {lean}`U`, so
+their dimensions add up to at most $`\dim E`. -/
 private theorem finrank_memLpSolutions_add_finrank_le (hf : LipschitzWith K (∇ f))
     (hfs : ContDiff ℝ 2 f) (y : E) {μ : Measure ℝ} {B : E →L[ℝ] E} {U : Submodule ℝ E} {c : ℝ}
     (hc : 0 < c) (hU : ∀ u ∈ U, ⟪B u, u⟫ ≤ -(c * ‖u‖ ^ 2)) {T : ℝ}
@@ -191,19 +203,20 @@ private theorem finrank_memLpSolutions_add_finrank_le (hf : LipschitzWith K (∇
 
 namespace IsNondegenerateCriticalPoint
 
-/-- At a nondegenerate critical point `p`, the Hessian is symmetric and bounded below, so it has a
-Lyapunov form (`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`). -/
+/-- At a nondegenerate critical point {lean}`p`, the Hessian is symmetric and bounded below, so it
+has a Lyapunov form ({name}`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`). -/
 theorem hasLyapunovForm_hessianOperator (hp : IsNondegenerateCriticalPoint f p) :
     (hessianOperator f p).HasLyapunovForm := by
   obtain ⟨α, hα, hBα⟩ := hp.exists_pos_mul_norm_le_hessianOperator
   exact ContinuousLinearMap.hasLyapunovForm_of_isSymmetric
     hp.contDiffAt.isSelfAdjoint_hessianOperator.isSymmetric hα hBα
 
-/-- **Tangent vectors of a stable set decay along the flow.** Let `q` be a nondegenerate critical
-point of a `C²` function with globally Lipschitz gradient, and `y` a point of its stable set. A
-vector `v` is tangent to the stable set of `q` at `y` exactly when `s ↦ Dφ_s(y) v`, the solution
-of the linearized equation `w' = -Hess f(φ s y) w` with initial value `v`, is square integrable
-on `[0, ∞)`. -/
+/-- *Tangent vectors of a stable set decay along the flow.* Let {lean}`q` be a nondegenerate
+critical point of a $`C^2` function with globally Lipschitz gradient, and {lean}`y` a point of its
+stable set. A vector {lean}`v` is tangent to the stable set of {lean}`q` at {lean}`y` exactly when
+$`s \mapsto D\varphi_s(y)\, v`, the solution of the linearized equation
+$`w' = -\operatorname{Hess} f(\varphi(s, y))\, w` with initial value {lean}`v`, is square integrable
+on $`[0, \infty)`. -/
 theorem mem_span_tangentConeAt_stableSet_iff_memLp (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) {v : E} :
@@ -245,11 +258,12 @@ theorem mem_span_tangentConeAt_stableSet_iff_memLp (hq : IsNondegenerateCritical
     omega)
   rw [heq, mem_memLpSolutions]
 
-/-- **Tangent vectors of an unstable set decay along the flow in backward time.** Let `p` be a
-nondegenerate critical point of a `C²` function with globally Lipschitz gradient, and `y` a point
-of its unstable set. A vector `v` is tangent to the unstable set of `p` at `y` exactly when
-`s ↦ Dφ_s(y) v`, the solution of the linearized equation `w' = -Hess f(φ s y) w` with initial
-value `v`, is square integrable on `(-∞, 0]`. -/
+/-- *Tangent vectors of an unstable set decay along the flow in backward time.* Let {lean}`p` be a
+nondegenerate critical point of a $`C^2` function with globally Lipschitz gradient, and {lean}`y` a
+point of its unstable set. A vector {lean}`v` is tangent to the unstable set of {lean}`p` at
+{lean}`y` exactly when $`s \mapsto D\varphi_s(y)\, v`, the solution of the linearized equation
+$`w' = -\operatorname{Hess} f(\varphi(s, y))\, w` with initial value {lean}`v`, is square integrable
+on $`(-\infty, 0]`. -/
 theorem mem_span_tangentConeAt_unstableSet_iff_memLp (hp : IsNondegenerateCriticalPoint f p)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p) {v : E} :
@@ -299,11 +313,11 @@ theorem mem_span_tangentConeAt_unstableSet_iff_memLp (hp : IsNondegenerateCritic
     omega)
   rw [heq, mem_memLpSolutions]
 
-/-- **The solutions decaying in forward time are the tangent vectors of the stable set.** Let `q`
-be a nondegenerate critical point of a `C²` function with globally Lipschitz gradient, and `y` a
-point of its stable set. The initial values of the solutions of the linearized equation
-`w' = -Hess f(φ s y) w` that are square integrable on `(0, ∞)` are exactly the vectors tangent at
-`y` to the stable set of `q`. -/
+/-- *The solutions decaying in forward time are the tangent vectors of the stable set.* Let
+{lean}`q` be a nondegenerate critical point of a $`C^2` function with globally Lipschitz gradient,
+and {lean}`y` a point of its stable set. The initial values of the solutions of the linearized
+equation $`w' = -\operatorname{Hess} f(\varphi(s, y))\, w` that are square integrable on
+$`(0, \infty)` are exactly the vectors tangent at {lean}`y` to the stable set of {lean}`q`. -/
 theorem squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -315,11 +329,11 @@ theorem squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow
     Measure.restrict_congr_set Ioi_ae_eq_Ici]
   exact exists_hasDerivAt_memLp_iff hf hfs y v _
 
-/-- **The solutions decaying in backward time are the tangent vectors of the unstable set.** Let
-`p` be a nondegenerate critical point of a `C²` function with globally Lipschitz gradient, and `y`
-a point of its unstable set. The initial values of the solutions of the linearized equation
-`w' = -Hess f(φ s y) w` that are square integrable on `(-∞, 0)` are exactly the vectors tangent at
-`y` to the unstable set of `p`. -/
+/-- *The solutions decaying in backward time are the tangent vectors of the unstable set.* Let
+{lean}`p` be a nondegenerate critical point of a $`C^2` function with globally Lipschitz gradient,
+and {lean}`y` a point of its unstable set. The initial values of the solutions of the linearized
+equation $`w' = -\operatorname{Hess} f(\varphi(s, y))\, w` that are square integrable on
+$`(-\infty, 0)` are exactly the vectors tangent at {lean}`y` to the unstable set of {lean}`p`. -/
 theorem squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow
     (hp : IsNondegenerateCriticalPoint f p) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hy : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p) :
@@ -333,11 +347,11 @@ theorem squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow
 
 end IsNondegenerateCriticalPoint
 
-/-- **Square-integrable linearized solutions are common tangent vectors.** Let `y` lie on a
-trajectory from a nondegenerate critical point `p` to a nondegenerate critical point `q` of a
-`C²` function with globally Lipschitz gradient. The initial values of the square-integrable
-solutions of `w' = -Hess f(φ s y) w` are exactly the vectors tangent at `y` to both the unstable
-set of `p` and the stable set of `q`. -/
+/-- *Square-integrable linearized solutions are common tangent vectors.* Let {lean}`y` lie on a
+trajectory from a nondegenerate critical point {lean}`p` to a nondegenerate critical point {lean}`q`
+of a $`C^2` function with globally Lipschitz gradient. The initial values of the square-integrable
+solutions of $`w' = -\operatorname{Hess} f(\varphi(s, y))\, w` are exactly the vectors tangent at
+{lean}`y` to both the unstable set of {lean}`p` and the stable set of {lean}`q`. -/
 theorem squareIntegrableSolutions_hessianOperator_negativeGradientFlow
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -351,10 +365,11 @@ theorem squareIntegrableSolutions_hessianOperator_negativeGradientFlow
     hp.squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow hfs hf hyu,
     hq.squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow hfs hf hys]
 
-/-- **The kernel of the linearized operator.** Let `y` lie on a trajectory from a nondegenerate
-critical point `p` to a nondegenerate critical point `q` of a `C²` function with globally
-Lipschitz gradient. The kernel of `ξ ↦ ξ' + Hess f(φ s y) ξ` on `W^{1,2}(ℝ, E)` has the dimension
-of `T_y W^u(p) ∩ T_y W^s(q)`. -/
+/-- *The kernel of the linearized operator.* Let {lean}`y` lie on a trajectory from a nondegenerate
+critical point {lean}`p` to a nondegenerate critical point {lean}`q` of a $`C^2` function with
+globally Lipschitz gradient. The kernel of
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\varphi(s, y))\,\xi` on $`W^{1,2}(\mathbb{R}, E)` has the
+dimension of $`T_y W^u(p) \cap T_y W^s(q)`. -/
 theorem finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -372,12 +387,13 @@ theorem finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow
       (continuous_hessianOperator_negativeGradientFlow hf hfs y) AL hAL,
     squareIntegrableSolutions_hessianOperator_negativeGradientFlow hp hq hfs hf hyu hys]
 
-/-- **The linearized operator is onto exactly at transverse trajectories.** Let `f` be a `C²`
+/-- *The linearized operator is onto exactly at transverse trajectories.* Let {lean}`f` be a $`C^2`
 function with globally Lipschitz gradient on a finite-dimensional real inner product space, and
-`y` a point on a negative-gradient trajectory from a nondegenerate critical point `p` to a
-nondegenerate critical point `q`. The linearized operator `ξ ↦ ξ' + Hess f(φ s y) ξ` from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is surjective if and only if the unstable set of `p` and the stable
-set of `q` are transverse at `y`: their tangent spaces at `y` span `E`. -/
+{lean}`y` a point on a negative-gradient trajectory from a nondegenerate critical point {lean}`p` to
+a nondegenerate critical point {lean}`q`. The linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\varphi(s, y))\,\xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is surjective if and only if the unstable set of {lean}`p` and the stable set
+of {lean}`q` are transverse at {lean}`y`: their tangent spaces at {lean}`y` span {lean}`E`. -/
 theorem surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -413,11 +429,11 @@ theorem surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff
     omega
 
 
-/-- **Morse–Smale functions are those whose linearized operators are onto.** A `C²` function with
+/-- *Morse–Smale functions are those whose linearized operators are onto.* A $`C^2` function with
 globally Lipschitz gradient on a finite-dimensional real inner product space is Morse–Smale if and
 only if, along every trajectory of its negative-gradient flow joining two nondegenerate critical
-points, the linearized operator `ξ ↦ ξ' + Hess f(φ s y) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is
-surjective. -/
+points, the linearized operator $`\xi \mapsto \xi' + \operatorname{Hess} f(\varphi(s, y))\,\xi` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is surjective. -/
 theorem isMorseSmale_iff_forall_surjective_trajectoryOperator_negativeGradientFlow
     (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f)) :
     IsMorseSmale f hf ↔ ∀ ⦃p q y : E⦄, IsNondegenerateCriticalPoint f p →

@@ -9,49 +9,52 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Analysis.Calculus.Morse.ChartRescaling
 public import TauCeti.Analysis.InnerProductSpace.Indefinite
 public import TauCeti.Analysis.InnerProductSpace.Polar.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing small negative discs of two Morse coordinate systems
 
-Let `T : E × F → E × F` be a local change of coordinates fixing the origin and preserving the
-split quadratic form `Q(u, v) = -‖u‖² + ‖v‖²`, with derivative `A` at the origin. In Morse
-theory `T` is the transition `φ₀ ∘ φ₁⁻¹` between two Morse charts at the same critical point, and
-the negative discs `u ↦ (u, 0)` of the two charts are to be compared. The negative block
-`N u = (A (u, 0)).1` of the derivative expands norms
-(`ContinuousLinearMap.norm_le_norm_fst_of_norm_sq_sub`), so it is injective and has a polar
-decomposition `N = h P` with `h` a linear isometry (`ContinuousLinearMap.polarFactor`) and `P ≥ 1`.
-In finite dimension `h` is orthogonal (`LinearIsometry.toLinearIsometryEquiv`). Only completeness
-of `E` is assumed.
+Let $`T : E \times F \to E \times F` be a local change of coordinates fixing the origin and
+preserving the split quadratic form $`Q(u, v) = -\|u\|^2 + \|v\|^2`, with derivative $`A` at the
+origin. In Morse theory $`T` is the transition $`\varphi_0 \circ \varphi_1^{-1}` between two Morse
+charts at the same critical point, and the negative discs $`u \mapsto (u, 0)` of the two charts are
+to be compared. The negative block $`N(u) = (A(u, 0))_1` of the derivative expands norms
+({name}`ContinuousLinearMap.norm_le_norm_fst_of_norm_sq_sub`), so it is injective and has a polar
+decomposition $`N = h P` with $`h` a linear isometry ({name}`ContinuousLinearMap.polarFactor`) and
+$`P \ge 1`. In finite dimension $`h` is orthogonal ({name}`LinearIsometry.toLinearIsometryEquiv`).
+Only completeness of $`E` is assumed.
 
-This file shows that on every sufficiently small disc `‖u‖ ≤ δ` of `E`, the map `u ↦ T (u, 0)`
-is homotopic to the linear map `u ↦ (h u, 0)` through maps `g` which stay in a prescribed
-neighbourhood `V` of the origin and satisfy `Q (g u) ≤ -‖u‖²`
-(`HasFDerivAt.exists_negativeDisc_homotopy`). The homotopy passes through three stages:
+This file shows that on every sufficiently small disc $`\|u\| \le \delta` of $`E`, the map
+$`u \mapsto T (u, 0)` is homotopic to the linear map $`u \mapsto (h u, 0)` through maps $`g` which
+stay in a prescribed neighbourhood $`V` of the origin and satisfy $`Q(g(u)) \le -\|u\|^2`
+({forward}`HasFDerivAt.exists_negativeDisc_homotopy`). The homotopy passes through three stages:
 
-1. the rescaling `s ↦ T (s • (u, 0)) / s` from `T` to its derivative `A`, which keeps the exact
-   value `Q = -‖u‖²` (`HasFDerivAt.exists_small_disk_derivativeRescale`);
-2. the contraction `t ↦ ((A (u, 0)).1, (1 - t) • (A (u, 0)).2)` of the positive component, which
-   only lowers `Q`;
-3. the polar deformation `t ↦ (h P^(1-t) u, 0)` from `N` to `h`
-   (`ContinuousLinearMap.polarDeformation`), along which `‖h P^(1-t) u‖ ≥ ‖u‖`.
+1. the rescaling $`s \mapsto T (s \cdot (u, 0)) / s` from $`T` to its derivative $`A`, which keeps
+   the exact value $`Q = -\|u\|^2` ({name}`HasFDerivAt.exists_small_disk_derivativeRescale`);
+2. the contraction $`t \mapsto ((A(u, 0))_1, (1 - t) \cdot (A(u, 0))_2)` of the positive component,
+   which only lowers $`Q`;
+3. the polar deformation $`t \mapsto (h P^{1-t} u, 0)` from $`N` to $`h`
+   ({name}`ContinuousLinearMap.polarDeformation`), along which $`\|h P^{1-t} u\| \ge \|u\|`.
 
-In particular the boundary sphere `‖u‖ = δ` stays at `Q ≤ -δ²` throughout. Read through the inverse
-of the chart `φ₀`, this compares the small characteristic discs of two Morse charts without any
-assumption that their whole negative discs overlap.
+In particular the boundary sphere $`\|u\| = \delta` stays at $`Q \le -\delta^2` throughout. Read
+through the inverse of the chart $`\varphi_0`, this compares the small characteristic discs of two
+Morse charts without any assumption that their whole negative discs overlap.
 
 The same comparison works continuously in a parameter
-(`TauCeti.exists_negativeDisc_homotopy_family`). For a family `T p` over a compact space `P`,
-differentiable near the origin with derivatives jointly continuous in `p` and the point, the polar
-factors `h p` depend continuously on `p`
-(`ContinuousLinearMap.continuousOn_polarFactor`), and one radius `δ` and one homotopy,
-continuous in `p`, serve the whole family. The rescaling stage uses the joint continuity and the
-uniform linear bound of `TauCeti.continuousOn_derivativeRescale_family` and
-`TauCeti.exists_forall_norm_derivativeRescale_le_family`; the polar stage uses the joint
-continuity of the polar deformation (`ContinuousLinearMap.continuousOn_polarDeformation`).
+({forward}`TauCeti.exists_negativeDisc_homotopy_family`). For a family $`T(p)` over a compact space
+$`P`, differentiable near the origin with derivatives jointly continuous in $`p` and the point, the
+polar factors $`h(p)` depend continuously on $`p`
+({name}`ContinuousLinearMap.continuousOn_polarFactor`), and one radius $`\delta` and one homotopy,
+continuous in $`p`, serve the whole family. The rescaling stage uses the joint continuity and the
+uniform linear bound of {name}`TauCeti.continuousOn_derivativeRescale_family` and
+{name}`TauCeti.exists_forall_norm_derivativeRescale_le_family`; the polar stage uses the joint
+continuity of the polar deformation ({name}`ContinuousLinearMap.continuousOn_polarDeformation`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -66,10 +69,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Complet
 
 section Linear
 
-/-- The linear part of the comparison for a continuous family `C x` of negative columns over a
-space `X`: contract the positive components, then deform the negative blocks
-`N x = (C x ·).1` to their polar factors. Along the way the values are bounded by `‖C x u‖`
-and `Q` stays at most `-‖u‖²`. -/
+/-- The linear part of the comparison for a continuous family $`C(x)` of negative columns over a
+space {lean}`X`: contract the positive components, then deform the negative blocks
+$`N(x) = (C(x)(\cdot))_1` to their polar factors. Along the way the values are bounded by
+$`\|C x u\|` and $`Q` stays at most $`-\|u\|^2`. -/
 private noncomputable def negativeColumnHomotopy {X : Type*} [TopologicalSpace X]
     (C : X → E →L[ℝ] E × F) (hC : Continuous C)
     (hCQ : ∀ x u, ‖(C x u).1‖ ^ 2 - ‖(C x u).2‖ ^ 2 = ‖u‖ ^ 2)
@@ -116,8 +119,8 @@ end Linear
 variable {T : E × F → E × F} {A : (E × F) →L[ℝ] E × F} {U V : Set (E × F)}
 
 omit [CompleteSpace E] in
-/-- The negative column `u ↦ A (u, 0)` of the derivative of a `Q`-preserving change of
-coordinates pulls `Q` back to `-‖u‖²`. -/
+/-- The negative column $`u \mapsto A (u, 0)` of the derivative of a $`Q`-preserving change of
+coordinates pulls $`Q` back to $`-\|u\|^2`. -/
 private theorem norm_sq_sub_comp_inl (hT : HasFDerivAt T A 0) (hT0 : T 0 = 0)
     (hU : IsOpen U) (h0U : (0 : E × F) ∈ U)
     (hQ : ∀ y ∈ U, -‖(T y).1‖ ^ 2 + ‖(T y).2‖ ^ 2 = -‖y.1‖ ^ 2 + ‖y.2‖ ^ 2) (u : E) :
@@ -127,12 +130,13 @@ private theorem norm_sq_sub_comp_inl (hT : HasFDerivAt T A 0) (hT0 : T 0 = 0)
     eventually_of_mem (hU.mem_nhds h0U) fun z hz ↦ by linarith [hQ z hz]
   simpa [hT.fderiv] using hT.differentiableAt.norm_sq_sub_fderiv hT0 hQ' (u, 0)
 
-/-- **Small negative discs of two Morse coordinate systems.** Let `T` fix the origin, have
-derivative `A` there, and preserve `Q(u, v) = -‖u‖² + ‖v‖²` on an open neighbourhood `U` of the
-origin on which it is continuous. Let the linear isometry `h` be the polar factor of the negative
-block `u ↦ (A (u, 0)).1`. Then for every small `δ > 0`, the disc `‖u‖ ≤ δ` of `E` lies in `U`, and
-the map `u ↦ T (u, 0)` on it is homotopic to `u ↦ (h u, 0)` through maps `g` with values in the
-prescribed neighbourhood `V` of the origin and with `Q (g u) ≤ -‖u‖²`. -/
+/-- *Small negative discs of two Morse coordinate systems.* Let {lean}`T` fix the origin, have
+derivative {lean}`A` there, and preserve $`Q(u, v) = -\|u\|^2 + \|v\|^2` on an open neighbourhood
+{lean}`U` of the origin on which it is continuous. Let the linear isometry $`h` be the polar factor
+of the negative block $`u \mapsto (A(u, 0))_1`. Then for every small $`\delta > 0`, the disc
+$`\|u\| \le \delta` of {lean}`E` lies in {lean}`U`, and the map $`u \mapsto T (u, 0)` on it is
+homotopic to $`u \mapsto (h u, 0)` through maps $`g` with values in the prescribed neighbourhood
+{lean}`V` of the origin and with $`Q(g(u)) \le -\|u\|^2`. -/
 theorem _root_.HasFDerivAt.exists_negativeDisc_homotopy
     (hT : HasFDerivAt T A 0) (hT0 : T 0 = 0)
     (hU : IsOpen U) (h0U : (0 : E × F) ∈ U) (hc : ContinuousOn T U)
@@ -204,15 +208,16 @@ section Family
 variable {P : Type*} [TopologicalSpace P] [CompactSpace P] {T : P → E × F → E × F}
   {D : P → E × F → (E × F) →L[ℝ] E × F} {r : ℝ}
 
-/-- **Small negative discs of a compact family of Morse coordinate systems.** Let `T p` be a
-family of changes of coordinates over a compact parameter space `P`, each fixing the origin and
-preserving `Q(u, v) = -‖u‖² + ‖v‖²` on the ball of radius `r`, where it is differentiable with
-derivatives `D p y` jointly continuous in `p` and `y`.
-Write `N p u = (D p 0 (u, 0)).1` for the negative block of the derivative at the origin. Its polar
-factor depends continuously on `p`, and there is one `δ₀ > 0` such that for every `δ ≤ δ₀` the
-maps `u ↦ T p (u, 0)` on the disc `‖u‖ ≤ δ` of `E` are homotopic to `u ↦ ((N p).polarFactor u, 0)`
-by a single homotopy, continuous in `p`, through maps `g` with values in the prescribed
-neighbourhood `V` of the origin and with `Q (g u) ≤ -‖u‖²`. -/
+/-- *Small negative discs of a compact family of Morse coordinate systems.* Let $`T(p)` be a family
+of changes of coordinates over a compact parameter space {lean}`P`, each fixing the origin and
+preserving $`Q(u, v) = -\|u\|^2 + \|v\|^2` on the ball of radius {lean}`r`, where it is
+differentiable with derivatives $`D(p, y)` jointly continuous in $`p` and $`y`. Write
+$`N(p, u) = (D(p, 0)(u, 0))_1` for the negative block of the derivative at the origin. Its polar
+factor depends continuously on $`p`, and there is one $`\delta_0 > 0` such that for every
+$`\delta \le \delta_0` the maps $`u \mapsto T p (u, 0)` on the disc $`\|u\| \le \delta` of {lean}`E`
+are homotopic to $`u \mapsto (h_p(u), 0)` with $`h_p` the {name}`ContinuousLinearMap.polarFactor` of
+$`N(p)` by a single homotopy, continuous in $`p`, through maps $`g` with values in the prescribed
+neighbourhood {lean}`V` of the origin and with $`Q(g(u)) \le -\|u\|^2`. -/
 theorem exists_negativeDisc_homotopy_family (hr : 0 < r)
     (hT : ∀ p, ∀ y ∈ ball (0 : E × F) r, HasFDerivAt (T p) (D p y) y)
     (hD : ContinuousOn (Function.uncurry D) (univ ×ˢ ball 0 r)) (hT0 : ∀ p, T p 0 = 0)

@@ -14,84 +14,94 @@ import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local parametric transversality of gradient trajectories under potential and metric variations
 
-Let `f` be a function on a finite-dimensional real inner product space `E`, and `γ` a negative
-gradient trajectory, `γ' = -∇f(γ)`, from a nondegenerate critical point `p` at `-∞` to a
-nondegenerate critical point `q` at `+∞`. Perturbing `f` by finitely many functions `hᵢ` gives the
-family `TauCeti.perturb f h c = f + ∑ cᵢ hᵢ`, `c ∈ ℝᴺ`, whose negative gradients are
-`-∇f + ∑ cᵢ (-∇hᵢ)`. Around `γ` the trajectories of the whole family are the zeros of the
-parametric trajectory section `TauCeti.WeakDerivStep.parametricTrajectorySection` of `V = -∇f` and
-the variations `Yᵢ = -∇hᵢ`, from `W^{1,2}(ℝ, E) × ℝᴺ` to `L²(ℝ, E)`, and its derivative at `(0, 0)`
-is the universal linearization `(ξ, μ) ↦ D_γ ξ + ∑ μᵢ ∇hᵢ(γ)`, with `D_γ ξ = ξ' + Hess f(γ) ξ`.
+Let $`f` be a function on a finite-dimensional real inner product space $`E`, and $`\gamma` a
+negative gradient trajectory, $`\gamma' = -\nabla f(\gamma)`, from a nondegenerate critical point
+$`p` at $`-\infty` to a nondegenerate critical point $`q` at $`+\infty`. Perturbing $`f` by finitely
+many functions $`h_i` gives the family $`\operatorname{perturb}(f, h, c) = f + \sum_i c_i h_i`,
+$`c \in \mathbb{R}^N`, whose negative gradients are $`-\nabla f + \sum_i c_i (-\nabla h_i)`. Around
+$`\gamma` the trajectories of the whole family are the zeros of the parametric trajectory section
+{name}`TauCeti.WeakDerivStep.parametricTrajectorySection` of $`V = -\nabla f` and the variations
+$`Y_i = -\nabla h_i`, from $`W^{1,2}(\mathbb{R}, E) \times \mathbb{R}^N` to $`L^2(\mathbb{R}, E)`,
+and its derivative at $`(0, 0)` is the universal linearization
+$`(\xi, \mu) \mapsto D_{\gamma} \xi + \sum_i \mu_i \nabla h_i(\gamma)`, with
+$`D_{\gamma} \xi = \xi' + \operatorname{Hess} f(\gamma) \xi`.
 
 This file proves that suitable finitely many potential variations make this family transverse near
-`γ`, in the sense of local Sard–Smale
-(`IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`):
-if `f` is `C^{k+2}` with `ind p - ind q ≤ k`, and `U` is a neighbourhood of a point `γ s₀` that
-is not a critical point of `f`, then there are finitely many compactly supported `C^{k+2}`
-functions `hᵢ`, supported in `U` and vanishing on `γ`, a neighbourhood `Q` of `(0, 0)` and a
-nowhere dense set `B` of parameters, such that for `(ξ, c) ∈ Q` with `c ∉ B`, whenever `γ + ξ` is
-a negative gradient trajectory of `f + ∑ cᵢ hᵢ`, its linearized operator
-`ξ' + Hess (f + ∑ cᵢ hᵢ)(γ + ξ) ξ` is onto.
+$`\gamma`, in the sense of local Sard–Smale
+({forward}`IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`):
+if $`f` is $`C^{k+2}` with $`\operatorname{ind}(p) - \operatorname{ind}(q) \le k`, and $`U` is a
+neighbourhood of a point $`\gamma s_0` that is not a critical point of $`f`, then there are finitely
+many compactly supported $`C^{k+2}` functions $`h_i`, supported in $`U` and vanishing on $`\gamma`,
+a neighbourhood $`Q` of $`(0, 0)` and a nowhere dense set $`B` of parameters, such that for
+$`(\xi, c) \in Q` with $`c \notin B`, whenever $`\gamma + \xi` is a negative gradient trajectory of
+$`f + \sum_i c_i h_i`, its linearized operator
+$`\xi' + \operatorname{Hess}(f + \sum_i c_i h_i)(\gamma + \xi) \xi` is onto.
 
 Three inputs combine:
 
-* the potential variations localized in `U` and the range of `D_γ` span `L²(ℝ, E)`
-  (`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`), and since `D_γ` is
-  Fredholm (`IsIntegralCurve.isFredholm_trajectoryOperator_hessianOperator`) finitely many of
-  their generating paths `∇hᵢ(γ)` already do
-  (`IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`, in
-  `TauCeti.Analysis.Calculus.Morse.MorseSmale.PotentialVariation`);
-* the index of `D_γ` is `ind p - ind q`
-  (`IsIntegralCurve.index_trajectoryOperator_hessianOperator`), and the parametric section of
-  `C^{k+1}` fields is `C^{k+1}`, which is above Smale's threshold;
+* the potential variations localized in $`U` and the range of $`D_{\gamma}` span
+  $`L^2(\mathbb{R}, E)` ({name}`TauCeti.range_trajectoryOperator_sup_potentialVariations_eq_top`),
+  and since $`D_{\gamma}` is Fredholm
+  ({name}`IsIntegralCurve.isFredholm_trajectoryOperator_hessianOperator`) finitely many of their
+  generating paths $`\nabla h_i(\gamma)` already do
+  ({name}`IsIntegralCurve.exists_range_trajectoryOperator_sup_span_gradient_eq_top`, in
+  {module}`TauCeti.Analysis.Calculus.Morse.MorseSmale.PotentialVariation`);
+* the index of $`D_{\gamma}` is $`\operatorname{ind}(p) - \operatorname{ind}(q)`
+  ({name}`IsIntegralCurve.index_trajectoryOperator_hessianOperator`), and the parametric section of
+  $`C^{k+1}` fields is $`C^{k+1}`, which is above Smale's threshold;
 * local parametric transversality for the parametric section
-  (`exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator`, in the namespace
-  `TauCeti.WeakDerivStep`).
+  ({name (full := TauCeti.WeakDerivStep.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator)}`exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator`,
+  in the namespace {name}`TauCeti.WeakDerivStep`).
 
-The perturbations vanish on `γ` itself, so each `∇hᵢ(γ)` is orthogonal to `γ'` and the perturbations
-move `γ` only in normal directions. Passing from this neighbourhood of one trajectory to all
-trajectories between two critical points, and to residual sets of potentials, requires the
-compactness of broken trajectories and a countable cover, and is not asserted here.
+The perturbations vanish on $`\gamma` itself, so each $`\nabla h_i(\gamma)` is orthogonal to
+$`\gamma'` and the perturbations move $`\gamma` only in normal directions. Passing from this
+neighbourhood of one trajectory to all trajectories between two critical points, and to residual
+sets of potentials, requires the compactness of broken trajectories and a countable cover, and is
+not asserted here.
 
-**Metric variations.** The same holds when `f` is kept fixed and the metric varies. For finitely
-many smooth compactly supported fields `Hᵢ` of self-adjoint operators and `c ∈ ℝᴺ`, the operators
-`G_c x = (1 + ∑ cᵢ Hᵢ x)⁻¹` are, for all small `c`, self-adjoint with quadratic form at least
-`2 / 25 ‖v‖²` at every point (`TauCeti.eventually_forall_isInvertible_one_add_sum_smul`, in
-`TauCeti.Analysis.InnerProductSpace.Coercive`): they define uniformly coercive metrics
-`⟪G_c x u, v⟫`. The gradient of `f` for `G_c` is `(1 + ∑ cᵢ Hᵢ) ∇f`
-(`TauCeti.metricGradient_inverse`), so the negative gradients `-∇f + ∑ cᵢ (-Hᵢ ∇f)` of these
-metrics form the same kind of family, with the variations `Yᵢ = -Hᵢ ∇f`, whose paths
-`-Hᵢ(γ) ∇f(γ)` are minus the metric variations of
-`TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation`. These move the gradient along `γ`
-in every direction, tangential ones included: the metric variations localized in `U` and the range
-of `D_γ` span `L²(ℝ, E)` (`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`), so,
-`D_γ` being Fredholm, finitely many of them already do
-(`Submodule.exists_fin_sup_span_range_eq_top`). So for `(ξ, c) ∈ Q` with `c ∉ B`, whenever `γ + ξ`
-is a negative gradient trajectory of `f` for `G_c`, its linearized operator
-`ξ' + D(metricGradient G_c f)(γ + ξ) ξ` is onto
-(`exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient`, in the
-namespace `IsIntegralCurve`).
-This is the local transversality step of the genericity of Morse–Smale metrics for a fixed Morse
-function.
+*Metric variations.* The same holds when $`f` is kept fixed and the metric varies. For finitely many
+smooth compactly supported fields $`H_i` of self-adjoint operators and $`c \in \mathbb{R}^N`, the
+operators $`G_c(x) = (1 + \sum_i c_i H_i(x))^{-1}` are, for all small $`c`, self-adjoint with
+quadratic form at least $`\frac{2}{25} \|v\|^2` at every point
+({name}`TauCeti.eventually_forall_isInvertible_one_add_sum_smul`, in
+{module}`TauCeti.Analysis.InnerProductSpace.Coercive`): they define uniformly coercive metrics
+$`\langle G_c(x) u, v \rangle`. The gradient of $`f` for $`G_c` is $`(1 + \sum_i c_i H_i) \nabla f`
+({name}`TauCeti.metricGradient_inverse`), so the negative gradients
+$`-\nabla f + \sum_i c_i (-H_i \nabla f)` of these metrics form the same kind of family, with the
+variations $`Y_i = -H_i \nabla f`, whose paths $`-H_i(\gamma) \nabla f(\gamma)` are minus the metric
+variations of {module}`TauCeti.Analysis.Calculus.Morse.MorseSmale.MetricVariation`. These move the
+gradient along $`\gamma` in every direction, tangential ones included: the metric variations
+localized in $`U` and the range of $`D_{\gamma}` span $`L^2(\mathbb{R}, E)`
+({name}`TauCeti.range_trajectoryOperator_sup_metricVariations_eq_top`), so, $`D_{\gamma}` being
+Fredholm, finitely many of them already do ({name}`Submodule.exists_fin_sup_span_range_eq_top`). So
+for $`(\xi, c) \in Q` with $`c \notin B`, whenever $`\gamma + \xi` is a negative gradient trajectory
+of $`f` for $`G_c`, its linearized operator
+$`\xi' + D(\operatorname{metricGradient}(G_c, f))(\gamma + \xi) \xi` is onto
+({forward (full := IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient)}`exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient`,
+in the namespace {name}`IsIntegralCurve`). This is the local transversality step of the genericity
+of Morse–Smale metrics for a fixed Morse function.
 
 ## Main results
 
-* `IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`:
+* {forward}`IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb`:
   local parametric transversality near a gradient trajectory under finitely many potential
   variations.
-* `exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient`, in the
-  namespace `IsIntegralCurve`: local parametric transversality near a gradient trajectory under
-  finitely many metric variations.
+* {forward (full := IsIntegralCurve.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient)}`exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient`,
+  in the namespace {name}`IsIntegralCurve`: local parametric transversality near a gradient
+  trajectory under finitely many metric variations.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section through the cokernel of the linearized operator).
-* D. Salamon, *Morse theory, the Conley index and Floer homology*, Bull. London Math. Soc. **22**
+* D. Salamon, _Morse theory, the Conley index and Floer homology_, Bull. London Math. Soc. *22*
   (1990), 113--140 (genericity of Morse–Smale data by the Sard–Smale theorem, with the cokernel
   killed by variations of the metric).
 -/
@@ -108,11 +118,14 @@ namespace IsIntegralCurve
 
 open TauCeti TauCeti.WeakDerivStep
 
-/-- **Local parametric transversality under finitely many variations spanning the cokernel.** Let
-`γ` be a negative gradient trajectory of a `C^{k+2}` function `f` between nondegenerate critical
-points `p` and `q` with `ind p - ind q ≤ k`, and let `Yⱼ` be finitely many `C^{k+1}` fields whose
-paths, through classes `gⱼ = -Yⱼ(γ)`, together with the range of `D_γ` span `L²`. Then the fields
-`-∇f + ∑ cⱼ Yⱼ` are transverse near `γ` for all parameters `c` outside a nowhere dense set. -/
+/-- *Local parametric transversality under finitely many variations spanning the cokernel.* Let
+{lean}`γ` be a negative gradient trajectory of a $`C^{k+2}` function {lean}`f` between nondegenerate
+critical points {lean}`p` and {lean}`q` with $`\operatorname{ind}(p) - \operatorname{ind}(q) \le k`,
+and let $`Y_j` be finitely many $`C^{k+1}` fields whose paths, through classes
+$`g_j = -Y_j(\gamma)`, together with the range of $`D_{\gamma}` span $`L^2`. Then the fields
+$`-\nabla f + \sum_j c_j Y_j` are transverse near {lean}`γ` for all parameters $`c` outside a
+nowhere dense set.
+-/
 private theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_add_sum_smul
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {k : ℕ} (hf : ContDiff ℝ (k + 2) f)
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -153,16 +166,19 @@ private theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOpera
     (by rw [hγ.index_trajectoryOperator_hessianOperator hf2 hp hq hbot htop hAL, Int.toNat_sub]
         exact_mod_cast Nat.succ_le_succ hk)
 
-/-- **Local parametric transversality of gradient trajectories under potential variations.** Let
-`f` be a `C^{k+2}` function on a finite-dimensional real inner product space and `γ` a negative
-gradient trajectory from a nondegenerate critical point `p` at `-∞` to a nondegenerate critical
-point `q` at `+∞`, with `ind p - ind q ≤ k`. Let `U` be a neighbourhood of a point `γ s₀` of the
-trajectory that is not a critical point of `f`. Then there are finitely many compactly supported
-`C^{k+2}` functions `hᵢ` supported in `U` and vanishing on `γ`, a neighbourhood `Q` of `(0, 0)` in
-`W^{1,2}(ℝ, E) × ℝᴺ` and a nowhere dense set `B` of parameters with the following property: for
-`(ξ, c) ∈ Q` with `c ∉ B`, if `γ + ξ` is a negative gradient trajectory of the perturbation
-`TauCeti.perturb f h c = f + ∑ cᵢ hᵢ`, then its linearized operator
-`ξ ↦ ξ' + Hess (f + ∑ cᵢ hᵢ)(γ + ξ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is onto. -/
+/-- *Local parametric transversality of gradient trajectories under potential variations.* Let
+{lean}`f` be a $`C^{k+2}` function on a finite-dimensional real inner product space and {lean}`γ` a
+negative gradient trajectory from a nondegenerate critical point {lean}`p` at $`-\infty` to a
+nondegenerate critical point {lean}`q` at $`+\infty`, with
+$`\operatorname{ind}(p) - \operatorname{ind}(q) \le k`. Let {lean}`U` be a neighbourhood of a point
+{lean}`γ s₀` of the trajectory that is not a critical point of {lean}`f`. Then there are finitely
+many compactly supported $`C^{k+2}` functions $`h_i` supported in {lean}`U` and vanishing on
+{lean}`γ`, a neighbourhood $`Q` of $`(0, 0)` in $`W^{1,2}(\mathbb{R}, E) \times \mathbb{R}^N` and a
+nowhere dense set $`B` of parameters with the following property: for $`(\xi, c) \in Q` with
+$`c \notin B`, if $`\gamma + \xi` is a negative gradient trajectory of the perturbation
+$`\operatorname{perturb}(f, h, c) = f + \sum_i c_i h_i`, then its linearized operator
+$`\xi \mapsto \xi' + \operatorname{Hess}(f + \sum_i c_i h_i)(\gamma + \xi) \xi` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is onto. -/
 theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_perturb
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {k : ℕ} (hf : ContDiff ℝ (k + 2) f)
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)
@@ -214,17 +230,20 @@ theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_pert
     rw [hs, hessianOperator_perturb hf2.contDiffAt (fun j ↦ (hh2 j).contDiffAt)]
     simp only [hd hf2, fun j ↦ hd (hh2 j), smul_neg, Finset.sum_neg_distrib, neg_add, neg_neg]
 
-/-- **Local parametric transversality of gradient trajectories under metric variations.** Let `f`
-be a `C^{k+2}` function on a finite-dimensional real inner product space and `γ` a negative
-gradient trajectory from a nondegenerate critical point `p` at `-∞` to a nondegenerate critical
-point `q` at `+∞`, with `ind p - ind q ≤ k`. Let `U` be a neighbourhood of a point `γ s₀` of the
-trajectory that is not a critical point of `f`. Then there are finitely many smooth compactly
-supported fields `Hᵢ` of self-adjoint operators supported in `U`, a neighbourhood `Q` of `(0, 0)` in
-`W^{1,2}(ℝ, E) × ℝᴺ` and a nowhere dense set `B` of parameters with the following properties. For
-`(ξ, c) ∈ Q` the field `G_c x = (1 + ∑ cᵢ Hᵢ x)⁻¹` is a metric, self-adjoint and uniformly
-coercive. If moreover `c ∉ B` and `γ + ξ` is a negative gradient trajectory of `f` for `G_c`, then
-its linearized operator `ξ ↦ ξ' + D(metricGradient G_c f)(γ + ξ) ξ` from `W^{1,2}(ℝ, E)` to
-`L²(ℝ, E)` is onto. -/
+/-- *Local parametric transversality of gradient trajectories under metric variations.* Let
+{lean}`f` be a $`C^{k+2}` function on a finite-dimensional real inner product space and {lean}`γ` a
+negative gradient trajectory from a nondegenerate critical point {lean}`p` at $`-\infty` to a
+nondegenerate critical point {lean}`q` at $`+\infty`, with
+$`\operatorname{ind}(p) - \operatorname{ind}(q) \le k`. Let {lean}`U` be a neighbourhood of a point
+{lean}`γ s₀` of the trajectory that is not a critical point of {lean}`f`. Then there are finitely
+many smooth compactly supported fields $`H_i` of self-adjoint operators supported in {lean}`U`, a
+neighbourhood $`Q` of $`(0, 0)` in $`W^{1,2}(\mathbb{R}, E) \times \mathbb{R}^N` and a nowhere dense
+set $`B` of parameters with the following properties. For $`(\xi, c) \in Q` the field
+$`G_c(x) = (1 + \sum_i c_i H_i(x))^{-1}` is a metric, self-adjoint and uniformly coercive. If
+moreover $`c \notin B` and $`\gamma + \xi` is a negative gradient trajectory of {lean}`f` for
+$`G_c`, then its linearized operator
+$`\xi \mapsto \xi' + D(\operatorname{metricGradient}(G_c, f))(\gamma + \xi) \xi` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is onto. -/
 theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_metricGradient
     (hγ : IsIntegralCurve γ (fun _ x ↦ -∇ f x)) {k : ℕ} (hf : ContDiff ℝ (k + 2) f)
     (hp : IsNondegenerateCriticalPoint f p) (hq : IsNondegenerateCriticalPoint f q)

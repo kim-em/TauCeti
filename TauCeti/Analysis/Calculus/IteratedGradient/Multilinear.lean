@@ -23,7 +23,8 @@ agrees with left-to-right multilinear evaluation
 representation and left uncurrying assemble this evaluation into a linear isometric equivalence
 {forward}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ` between
 {name}`TauCeti.IteratedGradient` $`E` $`j` and the space $`E^{j + 1} \to_L \mathbb{R}` of scalar
-continuous multilinear maps ({name}`ContinuousMultilinearMap`), sending $`\operatorname{iteratedGradientChain}(f, j, x)` to
+continuous multilinear maps ({name}`ContinuousMultilinearMap`), sending
+$`\operatorname{iteratedGradientChain}(f, j, x)` to
 $`\operatorname{iteratedFDeriv}(\mathbb{R}, j + 1, f, x)` without any differentiability hypothesis.
 Consequently, $`\operatorname{iteratedGradientChain}(f, k, x)` and
 $`\operatorname{iteratedFDeriv}(\mathbb{R}, k + 1, f, x)` have the same norm

@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import TauCeti.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local minima of the maximum of two functions
@@ -22,10 +25,11 @@ and no finite-dimensionality assumption is needed for the bilinear-form result.
 
 ## Main results
 
-* `IsLocalMin.max_hasLineDerivAt_nonneg`: directional derivatives cannot both be negative.
-* `IsLocalMin.max_hasFDerivAt_nonneg`: the corresponding Fréchet derivative consequence.
-* `IsLocalMin.eq_neg_of_max_hasFDerivAt_bilin`: equal-length bilinear gradients are opposite.
-* `IsLocalMin.eq_neg_of_max_hasGradientAt`: the inner-product gradient formulation.
+* {forward}`IsLocalMin.max_hasLineDerivAt_nonneg`: directional derivatives cannot both be negative.
+* {forward}`IsLocalMin.max_hasFDerivAt_nonneg`: the corresponding Fréchet derivative consequence.
+* {forward}`IsLocalMin.eq_neg_of_max_hasFDerivAt_bilin`: equal-length bilinear gradients are
+  opposite.
+* {forward}`IsLocalMin.eq_neg_of_max_hasGradientAt`: the inner-product gradient formulation.
 
 Applied to two inverse exponential radius branches at a first minimal collision, the bilinear
 result would give the opposite terminal velocities used in Klingenberg's lemma. Constructing
@@ -33,7 +37,7 @@ those branches is a separate geometric step.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Theorem 1.36.
 * Related public formalizations:
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).

@@ -9,47 +9,52 @@ public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 public import TauCeti.Analysis.Calculus.TangentCone.Chart
 public import TauCeti.Analysis.Calculus.TangentCone.LevelSet
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse intersections of flattened sets
 
-Let `S₁` and `S₂` be subsets of a real or complex Banach space which are flattened, near a common
-point `y`, by forward `C^n` charts (`n ≥ 1`) whose inverses are differentiable at the images of
-`y`. They meet **transversally** at `y` when their tangent spaces at `y` span the whole space. The
-tangent spaces are taken intrinsically, as the spans of Mathlib's tangent cones `tangentConeAt`;
-by `TauCeti.IsSliceChart.span_tangentConeAt_eq_comap` this agrees with the tangent space read off
-either chart. The model subspaces and the intersection of the tangent spaces are assumed to be
-complemented. This last condition is the complemented-kernel hypothesis for the combined normal
-equation. All these complementation hypotheses are automatic in finite dimensions.
+Let $`S_1` and $`S_2` be subsets of a real or complex Banach space which are flattened, near a
+common point $`y`, by forward $`C^n` charts ($`n \ge 1`) whose inverses are differentiable at the
+images of $`y`. They meet *transversally* at $`y` when their tangent spaces at $`y` span the whole
+space. The tangent spaces are taken intrinsically, as the spans of Mathlib's tangent cones
+{name}`tangentConeAt`; by {name}`TauCeti.IsSliceChart.span_tangentConeAt_eq_comap` this agrees with
+the tangent space read off either chart. The model subspaces and the intersection of the tangent
+spaces are assumed to be complemented. This last condition is the complemented-kernel hypothesis for
+the combined normal equation. All these complementation hypotheses are automatic in finite
+dimensions.
 
-This file proves that a transverse intersection is again an embedded `C^n` submanifold near `y`,
-whose tangent space is the intersection of the two tangent spaces: there is a `C^n` chart with
-`C^n` inverse flattening `S₁ ∩ S₂` onto that intersection of subspaces, and the tangent cone of
-`S₁ ∩ S₂` at `y` already equals that intersection. In finite dimensions, its dimension is
-therefore `dim T₁ + dim T₂ - dim E`.
+This file proves that a transverse intersection is again an embedded $`C^n` submanifold near $`y`,
+whose tangent space is the intersection of the two tangent spaces: there is a $`C^n` chart with
+$`C^n` inverse flattening $`S_1 \cap S_2` onto that intersection of subspaces, and the tangent cone
+of $`S_1 \cap S_2` at $`y` already equals that intersection. In finite dimensions, its dimension is
+therefore $`\dim T_1 + \dim T_2 - \dim E`.
 
-The most common second set is a regular level set `g⁻¹ {0}`, whose tangent space is `ker g'`;
-cutting by it is transverse when the tangent space of the first set and `ker g'` span the whole
-space. The underlying regular-level tangent-cone calculation is
-`HasStrictFDerivAt.tangentConeAt_preimage_singleton`. The charts come from the complemented-kernel
-implicit function theorem, `HasStrictFDerivAt.exists_isSliceChart_preimage_zero`, applied to the
-pair of normal equations.
+The most common second set is a regular level set $`g^{-1}(\{0\})`, whose tangent space is
+$`\ker g'`; cutting by it is transverse when the tangent space of the first set and $`\ker g'` span
+the whole space. The underlying regular-level tangent-cone calculation is
+{name}`HasStrictFDerivAt.tangentConeAt_preimage_singleton`. The charts come from the
+complemented-kernel implicit function theorem,
+{name}`HasStrictFDerivAt.exists_isSliceChart_preimage_zero`, applied to the pair of normal
+equations.
 
 ## Main results
 
-* `TauCeti.exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top`: a transverse
+* {forward}`TauCeti.exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top`: a transverse
   intersection of two flattened sets is flattened onto the intersection of their tangent spaces.
-* `TauCeti.tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top` and its span form
-  `TauCeti.span_tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top`: the tangent cone of a
-  transverse intersection is the intersection of the two tangent spaces.
-* `TauCeti.exists_isSliceChart_inter_preimage_zero` and
-  `TauCeti.tangentConeAt_inter_preimage_zero`, with span form
-  `TauCeti.span_tangentConeAt_inter_preimage_zero`: the same statements for the cut of a flattened
-  set by a transverse regular level set with complemented derivative kernel.
+* {forward}`TauCeti.tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top` and its span form
+  {forward}`TauCeti.span_tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top`: the tangent cone of
+  a transverse intersection is the intersection of the two tangent spaces.
+* {forward}`TauCeti.exists_isSliceChart_inter_preimage_zero` and
+  {forward}`TauCeti.tangentConeAt_inter_preimage_zero`, with span form
+  {forward}`TauCeti.span_tangentConeAt_inter_preimage_zero`: the same statements for the cut of a
+  flattened set by a transverse regular level set with complemented derivative kernel.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §5.
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §5.
 -/
 
 public section
@@ -64,7 +69,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
 
 omit [CompleteSpace E] in
 /-- Composing a continuous linear equivalence with the projection onto a topological complement
-`C` along `L` gives a surjection whose kernel is the preimage of `L`. -/
+{lean}`C` along {lean}`L` gives a surjection whose kernel is the preimage of {lean}`L`. -/
 private theorem ker_range_projectionOntoL_comp {L C : Submodule 𝕜 E} (h : Submodule.IsTopCompl C L)
     (A : E ≃L[𝕜] E) :
     ((C.projectionOntoL L h).comp (A : E →L[𝕜] E)).ker = L.comap (A : E →ₗ[𝕜] E) ∧
@@ -75,8 +80,8 @@ private theorem ker_range_projectionOntoL_comp {L C : Submodule 𝕜 E} (h : Sub
   simp
 
 omit [CompleteSpace E] in
-/-- At a point of the chart's source outside `S`, a transverse intersection `S ∩ T` is flattened
-onto the zero subspace near that point by a `C^n` chart with `C^n` inverse. -/
+/-- At a point of the chart's source outside {lean}`S`, a transverse intersection $`S \cap T` is
+flattened onto the zero subspace near that point by a $`C^n` chart with $`C^n` inverse. -/
 private theorem exists_isSliceChart_inter_of_notMem {n : ℕ∞ω} {S T : Set E} {L : Submodule 𝕜 E}
     {e : OpenPartialHomeomorph E E} {y : E} (h : IsSliceChart e (L : Set E) S)
     (hL : IsClosed (L : Set E)) (hy : y ∈ e.source) (hyS : y ∉ S) :
@@ -166,12 +171,13 @@ private theorem exists_isSliceChart_inter_and_tangentConeAt {n : ℕ∞ω} (hn :
     rw [← tangentConeAt_inter_nhds hU, hsets, tangentConeAt_inter_nhds hU]
     simpa only [hgy, hker] using hg.tangentConeAt_preimage_singleton hrange hkerC
 
-/-- **A transverse intersection of embedded submanifolds is an embedded submanifold.** Let
-`C^n` charts `e₁` and `e₂` (`n ≠ 0`), with inverses differentiable at the images of `y`, flatten
-`S₁` and `S₂` onto linear subspaces near a common point `y`. If the tangent spaces of `S₁` and `S₂`
-at `y` span the whole space, then a `C^n` chart with `C^n` inverse flattens `S₁ ∩ S₂` near `y`
-onto the intersection of those tangent spaces. The model subspaces and the intersection of the
-tangent spaces must be complemented. -/
+/-- *A transverse intersection of embedded submanifolds is an embedded submanifold.* Let $`C^n`
+charts {lean}`e₁` and {lean}`e₂` ($`n \ne 0`), with inverses differentiable at the images of
+{lean}`y`, flatten {lean}`S₁` and {lean}`S₂` onto linear subspaces near a common point {lean}`y`. If
+the tangent spaces of {lean}`S₁` and {lean}`S₂` at {lean}`y` span the whole space, then a $`C^n`
+chart with $`C^n` inverse flattens $`S_1 \cap S_2` near {lean}`y` onto the intersection of those
+tangent spaces. The model subspaces and the intersection of the tangent spaces must be complemented.
+-/
 theorem exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top {n : ℕ∞ω} (hn : n ≠ 0)
     {S₁ S₂ : Set E} {L₁ L₂ : Submodule 𝕜 E} {e₁ e₂ : OpenPartialHomeomorph E E} {y : E}
     (h₁ : IsSliceChart e₁ (L₁ : Set E) S₁) (h₂ : IsSliceChart e₂ (L₂ : Set E) S₂)
@@ -221,10 +227,10 @@ theorem tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top {n : ℕ∞ω} (hn 
   (exists_isSliceChart_inter_and_tangentConeAt hn h₁ h₂ hy₁ hy₂ hyS₁ hyS₂ hc₁ hc₂ hs₁ hs₂
     htr hL₁ hL₂ hI).2
 
-/-- **The tangent space of a transverse intersection.** Under the hypotheses of
-`TauCeti.exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top`, the tangent space of
-`S₁ ∩ S₂` at `y`, taken intrinsically as the span of its tangent cone, is the intersection of the
-tangent spaces of `S₁` and `S₂` at `y`. -/
+/-- *The tangent space of a transverse intersection.* Under the hypotheses of
+{name}`TauCeti.exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top`, the tangent space of
+$`S_1 \cap S_2` at {lean}`y`, taken intrinsically as the span of its tangent cone, is the
+intersection of the tangent spaces of {lean}`S₁` and {lean}`S₂` at {lean}`y`. -/
 theorem span_tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top {n : ℕ∞ω} (hn : n ≠ 0)
     {S₁ S₂ : Set E} {L₁ L₂ : Submodule 𝕜 E} {e₁ e₂ : OpenPartialHomeomorph E E} {y : E}
     (h₁ : IsSliceChart e₁ (L₁ : Set E) S₁) (h₂ : IsSliceChart e₂ (L₂ : Set E) S₂)
@@ -252,12 +258,14 @@ theorem span_tangentConeAt_inter_of_span_tangentConeAt_sup_eq_top {n : ℕ∞ω}
     hs₁ hs₂ htr hL₁ hL₂ hI,
     Submodule.span_eq]
 
-/-- **Cutting by a transverse regular level set.** Let a `C^n` chart `e₁` (`n ≠ 0`), whose inverse
-is differentiable at `e₁ y`, flatten `S` onto a linear subspace near `y`, and let `g` be `C^n`
-on an open set around `y`, with `g y = 0` and surjective strict derivative `g'` at `y`. If the
-tangent space of `S` at `y` and `ker g'` span the whole space, then a `C^n` chart with `C^n` inverse
-flattens `S ∩ g⁻¹ {0}` near `y` onto the intersection of the tangent space of `S` with `ker g'`.
-The model subspace, the derivative kernel, and that intersection must be complemented. -/
+/-- *Cutting by a transverse regular level set.* Let a $`C^n` chart {lean}`e₁` ($`n \ne 0`), whose
+inverse is differentiable at {lean}`e₁ y`, flatten {lean}`S` onto a linear subspace near {lean}`y`,
+and let {lean}`g` be $`C^n` on an open set around {lean}`y`, with {lean}`g y = 0` and surjective
+strict derivative {lean}`g'` at {lean}`y`. If the tangent space of {lean}`S` at {lean}`y` and
+$`\ker g'` span the whole space, then a $`C^n` chart with $`C^n` inverse flattens
+$`S \cap g^{-1}(\{0\})` near {lean}`y` onto the intersection of the tangent space of {lean}`S` with
+$`\ker g'`. The model subspace, the derivative kernel, and that intersection must be complemented.
+-/
 theorem exists_isSliceChart_inter_preimage_zero {n : ℕ∞ω} (hn : n ≠ 0) {S : Set E}
     {L : Submodule 𝕜 E} {e₁ : OpenPartialHomeomorph E E} {y : E}
     (h₁ : IsSliceChart e₁ (L : Set E) S) (hy₁ : y ∈ e₁.source)

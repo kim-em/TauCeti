@@ -9,39 +9,44 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Manifold
 import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
 import TauCeti.Analysis.Calculus.Morse.MorseSmale.Fredholm
 import TauCeti.Analysis.Calculus.Morse.SumAddProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Morse–Smale function on the plane
 
-The function `f(x, y) = cos x + y² / 2` on `ℝ²` has globally Lipschitz gradient
-`∇f(x, y) = (-sin x, y)`. Its critical points are the points `(kπ, 0)`, `k ∈ ℤ`, all nondegenerate:
-saddles of Morse index `1` for even `k` and minima of Morse index `0` for odd `k`. Its
-negative-gradient flow is Morse–Smale. By `TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne`,
-only trajectories between distinct critical points neither of which is a minimum need to be
-examined; such points are saddles, all of value `1`, and there are no such trajectories, since a
-trajectory between distinct critical points lowers the value.
+The function $`f(x, y) = \cos x + y^2 / 2` on $`\mathbb{R}^2` has globally Lipschitz gradient
+$`\nabla f(x, y) = (-\sin x, y)`. Its critical points are the points $`(k\pi, 0)`,
+$`k \in \mathbb{Z}`, all nondegenerate: saddles of Morse index $`1` for even $`k` and minima of
+Morse index $`0` for odd $`k`. Its negative-gradient flow is Morse–Smale. By
+{name}`TauCeti.IsMorseSmale.of_forall_ne_of_morseIndex_ne`, only trajectories between distinct
+critical points neither of which is a minimum need to be examined; such points are saddles, all of
+value $`1`, and there are no such trajectories, since a trajectory between distinct critical points
+lowers the value.
 
-For a saddle `p` and a minimum `q` (for instance `(0, 0)` and `(π, 0)`), the set of points on
-trajectories from `p` to `q` is a manifold of dimension `1`, and its level slices are manifolds of
-dimension `0`.
+For a saddle $`p` and a minimum $`q` (for instance $`(0, 0)` and $`(\pi, 0)`), the set of points on
+trajectories from $`p` to $`q` is a manifold of dimension $`1`, and its level slices are manifolds
+of dimension $`0`.
 
 ## Main results
 
-* `TauCeti.lipschitzWith_gradient_cosAddHalfSq`: the gradient is `1`-Lipschitz.
-* `TauCeti.fderiv_cosAddHalfSq_eq_zero_iff`, `TauCeti.isNondegenerateCriticalPoint_cosAddHalfSq`,
-  `TauCeti.hasNondegenerateCriticalPointsOn_cosAddHalfSq`,
-  `TauCeti.morseIndex_cosAddHalfSq_of_cos_eq_one`,
-  `TauCeti.morseIndex_cosAddHalfSq_of_cos_eq_neg_one`: the critical points, their nondegeneracy
-  and their Morse indices.
-* `TauCeti.isMorseSmale_cosAddHalfSq`: the negative-gradient flow of `cosAddHalfSq` is
-  Morse–Smale.
-* `TauCeti.exists_isManifold_cosAddHalfSq_saddle_min` and
-  `TauCeti.exists_isManifold_cosAddHalfSq_saddle_min_level`: the dimension formulas for a saddle
-  and a minimum.
+* {forward}`TauCeti.lipschitzWith_gradient_cosAddHalfSq`: the gradient is $`1`-Lipschitz.
+* {forward}`TauCeti.fderiv_cosAddHalfSq_eq_zero_iff`,
+  {forward}`TauCeti.isNondegenerateCriticalPoint_cosAddHalfSq`,
+  {forward}`TauCeti.hasNondegenerateCriticalPointsOn_cosAddHalfSq`,
+  {forward}`TauCeti.morseIndex_cosAddHalfSq_of_cos_eq_one`,
+  {forward}`TauCeti.morseIndex_cosAddHalfSq_of_cos_eq_neg_one`: the critical points, their
+  nondegeneracy and their Morse indices.
+* {forward}`TauCeti.isMorseSmale_cosAddHalfSq`: the negative-gradient flow of
+  {forward (full := TauCeti.cosAddHalfSq)}`cosAddHalfSq` is Morse–Smale.
+* {forward}`TauCeti.exists_isManifold_cosAddHalfSq_saddle_min` and
+  {forward}`TauCeti.exists_isManifold_cosAddHalfSq_saddle_min_level`: the dimension formulas for a
+  saddle and a minimum.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014.
 -/
 
 public section
@@ -51,7 +56,7 @@ open scoped Gradient NNReal RealInnerProductSpace Manifold
 
 namespace TauCeti
 
-/-- The function `cos x + y² / 2` on the Euclidean plane. -/
+/-- The function $`\cos x + y^2 / 2` on the Euclidean plane. -/
 noncomputable def cosAddHalfSq (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   Real.cos (z 0) + z 1 ^ 2 / 2
 
@@ -60,19 +65,20 @@ theorem cosAddHalfSq_apply (z : EuclideanSpace ℝ (Fin 2)) :
     cosAddHalfSq z = Real.cos (z 0) + z 1 ^ 2 / 2 :=
   (rfl)
 
-/-- The function `cos x + y² / 2` is smooth: it is `C^n` for every differentiability order `n`. -/
+/-- The function $`\cos x + y^2 / 2` is smooth: it is $`C^n` for every differentiability order
+{lean}`n`. -/
 theorem contDiff_cosAddHalfSq {n : WithTop ℕ∞} : ContDiff ℝ n cosAddHalfSq :=
   (Real.contDiff_cos.comp (EuclideanSpace.proj (0 : Fin 2)).contDiff).add
     (((EuclideanSpace.proj (1 : Fin 2)).contDiff.pow 2).div_const 2)
 
-/-- The function `cos x + y² / 2` is `A x + B y + C x * D y` for `A = cos`, `B y = y² / 2` and
-`C = D = 0`. -/
+/-- The function $`\cos x + y^2 / 2` is $`A(x) + B(y) + C(x) \cdot D(y)` for $`A = \cos`,
+$`B y = y^2 / 2` and $`C = D = 0`. -/
 private theorem cosAddHalfSq_eq_sumAddProd :
     cosAddHalfSq = sumAddProd Real.cos (fun y ↦ y ^ 2 / 2) (fun _ ↦ 0) fun _ ↦ 0 := by
   funext z
   simp
 
-/-- The first coordinate of the gradient is `-sin x`. -/
+/-- The first coordinate of the gradient is $`-\sin x`. -/
 @[simp]
 theorem gradient_cosAddHalfSq_apply_zero (z : EuclideanSpace ℝ (Fin 2)) :
     ∇ cosAddHalfSq z 0 = -Real.sin (z 0) := by
@@ -80,7 +86,7 @@ theorem gradient_cosAddHalfSq_apply_zero (z : EuclideanSpace ℝ (Fin 2)) :
     (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)]
   simp
 
-/-- The second coordinate of the gradient is `y`. -/
+/-- The second coordinate of the gradient is $`y`. -/
 @[simp]
 theorem gradient_cosAddHalfSq_apply_one (z : EuclideanSpace ℝ (Fin 2)) :
     ∇ cosAddHalfSq z 1 = z 1 := by
@@ -88,7 +94,7 @@ theorem gradient_cosAddHalfSq_apply_one (z : EuclideanSpace ℝ (Fin 2)) :
     (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop), deriv_sq_div_two]
   simp
 
-/-- **The gradient is `1`-Lipschitz.** -/
+/-- *The gradient is $`1`-Lipschitz.* -/
 theorem lipschitzWith_gradient_cosAddHalfSq : LipschitzWith 1 (∇ cosAddHalfSq) := by
   rw [cosAddHalfSq_eq_sumAddProd]
   simpa using lipschitzWith_gradient_sumAddProd (Ma := 1) (Mb := 0) (Md := 1) Real.contDiff_cos
@@ -96,14 +102,14 @@ theorem lipschitzWith_gradient_cosAddHalfSq : LipschitzWith 1 (∇ cosAddHalfSq)
     (fun x _ ↦ by simpa using Real.abs_cos_le_one x) (fun _ _ ↦ by simp)
     (fun _ _ ↦ by simp [deriv_sq_div_two])
 
-/-- The value of the Hessian quadratic form: `-cos x · u₀² + u₁²`. -/
+/-- The value of the Hessian quadratic form: $`-\cos x \cdot u_0^2 + u_1^2`. -/
 theorem hessianQuadraticForm_cosAddHalfSq (z u : EuclideanSpace ℝ (Fin 2)) :
     hessianQuadraticForm cosAddHalfSq z u = -Real.cos (z 0) * u 0 ^ 2 + u 1 ^ 2 := by
   rw [cosAddHalfSq_eq_sumAddProd, hessianQuadraticForm_sumAddProd z Real.contDiff_cos.contDiffAt
     (by fun_prop) contDiff_const.contDiffAt contDiff_const.contDiffAt]
   simp [deriv_sq_div_two]
 
-/-- The critical points of `cos x + y² / 2` are the points with `sin x = 0` and `y = 0`. -/
+/-- The critical points of $`\cos x + y^2 / 2` are the points with $`\sin x = 0` and $`y = 0`. -/
 @[simp]
 theorem fderiv_cosAddHalfSq_eq_zero_iff {z : EuclideanSpace ℝ (Fin 2)} :
     fderiv ℝ cosAddHalfSq z = 0 ↔ Real.sin (z 0) = 0 ∧ z 1 = 0 := by
@@ -111,7 +117,7 @@ theorem fderiv_cosAddHalfSq_eq_zero_iff {z : EuclideanSpace ℝ (Fin 2)} :
     (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop), deriv_sq_div_two]
   simp
 
-/-- **The critical points are nondegenerate.** -/
+/-- *The critical points are nondegenerate.* -/
 theorem isNondegenerateCriticalPoint_cosAddHalfSq {z : EuclideanSpace ℝ (Fin 2)}
     (hz : fderiv ℝ cosAddHalfSq z = 0) : IsNondegenerateCriticalPoint cosAddHalfSq z := by
   have hc : Real.cos (z 0) ≠ 0 := by
@@ -122,12 +128,12 @@ theorem isNondegenerateCriticalPoint_cosAddHalfSq {z : EuclideanSpace ℝ (Fin 2
     (by fun_prop) contDiff_const.contDiffAt contDiff_const.contDiffAt).2
     ⟨hz, by simp [deriv_sq_div_two, hc]⟩
 
-/-- **`cos x + y² / 2` is a Morse function**: every critical point is nondegenerate. -/
+/-- *$`\cos x + y^2 / 2` is a Morse function*: every critical point is nondegenerate. -/
 theorem hasNondegenerateCriticalPointsOn_cosAddHalfSq :
     HasNondegenerateCriticalPointsOn cosAddHalfSq univ :=
   hasNondegenerateCriticalPointsOn_iff.2 fun _ _ hz ↦ isNondegenerateCriticalPoint_cosAddHalfSq hz
 
-/-- At a point with `cos x = -1`, a minimum when it is critical, the Morse index is `0`. -/
+/-- At a point with $`\cos x = -1`, a minimum when it is critical, the Morse index is $`0`. -/
 theorem morseIndex_cosAddHalfSq_of_cos_eq_neg_one {z : EuclideanSpace ℝ (Fin 2)}
     (hc : Real.cos (z 0) = -1) : morseIndex cosAddHalfSq z = 0 := by
   rw [cosAddHalfSq_eq_sumAddProd]
@@ -135,7 +141,7 @@ theorem morseIndex_cosAddHalfSq_of_cos_eq_neg_one {z : EuclideanSpace ℝ (Fin 2
       contDiff_const.contDiffAt
     contDiff_const.contDiffAt (by simp [hc]) (by simp [hc, deriv_sq_div_two])
 
-/-- At a point with `cos x = 1`, a saddle when it is critical, the Morse index is `1`. -/
+/-- At a point with $`\cos x = 1`, a saddle when it is critical, the Morse index is $`1`. -/
 theorem morseIndex_cosAddHalfSq_of_cos_eq_one {z : EuclideanSpace ℝ (Fin 2)}
     (hc : Real.cos (z 0) = 1) : morseIndex cosAddHalfSq z = 1 := by
   rw [cosAddHalfSq_eq_sumAddProd]
@@ -145,9 +151,9 @@ theorem morseIndex_cosAddHalfSq_of_cos_eq_one {z : EuclideanSpace ℝ (Fin 2)}
 /-- The negative-gradient flow of `cos x + y² / 2`. -/
 local notation "Φ" => negativeGradientFlow cosAddHalfSq lipschitzWith_gradient_cosAddHalfSq
 
-/-- **`cos x + y² / 2` is Morse–Smale.** For all critical points `p` and `q`, the unstable set of
-`p` and the stable set of `q` of its negative-gradient flow are transverse at every common
-point. -/
+/-- *$`\cos x + y^2 / 2` is Morse–Smale.* For all critical points {lean}`p` and {lean}`q`, the
+unstable set of {lean}`p` and the stable set of {lean}`q` of its negative-gradient flow are
+transverse at every common point. -/
 theorem isMorseSmale_cosAddHalfSq :
     IsMorseSmale cosAddHalfSq lipschitzWith_gradient_cosAddHalfSq := by
   refine .of_forall_ne_of_morseIndex_ne contDiff_cosAddHalfSq
@@ -169,11 +175,12 @@ theorem isMorseSmale_cosAddHalfSq :
 
 variable {p q : EuclideanSpace ℝ (Fin 2)}
 
-/-- **The connecting locus from a saddle to a minimum is a manifold of dimension `1`.** For a
-saddle `p` (`cos (p 0) = 1`) and a minimum `q` (`cos (q 0) = -1`), the set
-`W^u(p) ∩ W^s(q)` of points on trajectories from `p` to `q` is a `C¹` manifold of dimension
-`1 = morseIndex p - morseIndex q`, modelled on any one-dimensional subspace, with `C¹` inclusion
-into the plane; for example `p = (0, 0)` and `q = (π, 0)`. -/
+/-- *The connecting locus from a saddle to a minimum is a manifold of dimension $`1`.* For a saddle
+{lean}`p` ($`\cos(p(0)) = 1`) and a minimum {lean}`q` ($`\cos(q(0)) = -1`), the set
+$`W^u(p) \cap W^s(q)` of points on trajectories from {lean}`p` to {lean}`q` is a $`C^1` manifold of
+dimension $`1 = \operatorname{morseIndex}(p) - \operatorname{morseIndex}(q)`, modelled on any
+one-dimensional subspace, with $`C^1` inclusion into the plane; for example $`p = (0, 0)` and
+$`q = (\pi, 0)`. -/
 theorem exists_isManifold_cosAddHalfSq_saddle_min (hp : fderiv ℝ cosAddHalfSq p = 0)
     (hpc : Real.cos (p 0) = 1) (hq : fderiv ℝ cosAddHalfSq q = 0) (hqc : Real.cos (q 0) = -1)
     {L : Submodule ℝ (EuclideanSpace ℝ (Fin 2))} (hL : Module.finrank ℝ L = 1) :
@@ -188,10 +195,10 @@ theorem exists_isManifold_cosAddHalfSq_saddle_min (hp : fderiv ℝ cosAddHalfSq 
   rw [hL, morseIndex_cosAddHalfSq_of_cos_eq_one hpc,
     morseIndex_cosAddHalfSq_of_cos_eq_neg_one hqc]
 
-/-- **Level slices of the connecting locus from a saddle to a minimum are manifolds of dimension
-`0`.** For a saddle `p` and a minimum `q`, each level slice `W^u(p) ∩ W^s(q) ∩ {f = c}` is a
-`C¹` manifold of dimension `0`, modelled on any subspace of dimension `0`, and its inclusion into
-the plane is `C¹`. -/
+/-- *Level slices of the connecting locus from a saddle to a minimum are manifolds of dimension
+$`0`.* For a saddle {lean}`p` and a minimum {lean}`q`, each level slice
+$`W^u(p) \cap W^s(q) \cap \{f = c\}` is a $`C^1` manifold of dimension $`0`, modelled on any
+subspace of dimension $`0`, and its inclusion into the plane is $`C^1`. -/
 theorem exists_isManifold_cosAddHalfSq_saddle_min_level (hp : fderiv ℝ cosAddHalfSq p = 0)
     (hpc : Real.cos (p 0) = 1) (hq : fderiv ℝ cosAddHalfSq q = 0) (hqc : Real.cos (q 0) = -1)
     {L : Submodule ℝ (EuclideanSpace ℝ (Fin 2))} (hL : Module.finrank ℝ L = 0) (c : ℝ) :

@@ -18,80 +18,99 @@ import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Analysis.Calculus.Deriv.Growth
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.ODE.GlobalSolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Morse–Bott function `cos θ` on a torus with a sheared metric
+# The Morse–Bott function $`\cos \theta` on a torus with a sheared metric
 
-On the torus with angular coordinates `(θ, φ)`, both modulo `2π`, the critical set of the
-Morse–Bott function `f = cos θ` consists of two circles: the maximum circle `C₁ = {θ = 0}` and
-the minimum circle `C₀ = {θ = π}`. This file computes the negative gradient flow of `f` for the
-sheared metric
+On the torus with angular coordinates $`(\theta, \varphi)`, both modulo $`2\pi`, the critical set of
+the Morse–Bott function $`f = \cos \theta` consists of two circles: the maximum circle
+$`C_1 = \{\theta = 0\}` and the minimum circle $`C_0 = \{\theta = \pi\}`. This file computes the
+negative gradient flow of $`f` for the sheared metric
 
-`g = h(θ) dθ² + (dφ - a(θ) dθ)²` (`TauCeti.shearedTorusMetric`),
+$`g = h(\theta)\, d\theta^2 + (d\varphi - a(\theta)\, d\theta)^2`
+({forward}`TauCeti.shearedTorusMetric`),
 
-where `h` is positive and `a` is a shear profile. This is the standard example in which the two
-critical circles do not depend on the shear, but the endpoint maps of the trajectories between
-them do: the two families of trajectories are rotated by different amounts, `∫₀^π a` and
-`-∫_{-π}^0 a`, so for a shear supported in the upper semicircle only the upper family is rotated.
+where $`h` is positive and $`a` is a shear profile. This is the standard example in which the two
+critical circles do not depend on the shear, but the endpoint maps of the trajectories between them
+do: the two families of trajectories are rotated by different amounts, $`\int_0^\pi a` and
+$`-\int_{-\pi}^0 a`, so for a shear supported in the upper semicircle only the upper family is
+rotated.
 
-Everything is stated on the universal cover `ℝ × ℝ` of the torus, with `2π`-periodic data where
-needed. A point of the torus is represented by a pair `(θ, φ)` of real lifts, and the circle `C₀`
-appears both as `θ = π` and as `θ = -π`.
+Everything is stated on the universal cover $`\mathbb{R} \times \mathbb{R}` of the torus, with
+$`2\pi`-periodic data where needed. A point of the torus is represented by a pair
+$`(\theta, \varphi)` of real lifts, and the circle $`C_0` appears both as $`\theta = \pi` and as
+$`\theta = -\pi`.
 
-* **The negative gradient.** The metric `g` is positive definite where `h > 0`
-  (`TauCeti.shearedTorusMetric_self_pos`); its Gram determinant in the coordinates `(θ, φ)` is `h`
-  (`TauCeti.det_toMatrix_shearedTorusMetric`). The negative gradient of `cos θ` for `g` is
+* *The negative gradient.* The metric $`g` is positive definite where $`h > 0`
+  ({forward}`TauCeti.shearedTorusMetric_self_pos`); its Gram determinant in the coordinates
+  $`(\theta, \varphi)` is $`h` ({forward}`TauCeti.det_toMatrix_shearedTorusMetric`). The negative
+  gradient of $`\cos \theta` for $`g` is
 
-  `(sin θ / h θ) (∂_θ + a θ ∂_φ)` (`TauCeti.shearedTorusField`),
+  $`\frac{\sin \theta}{h(\theta)} (\partial_\theta + a(\theta) \partial_\varphi)`
+  ({forward}`TauCeti.shearedTorusField`),
 
-  that is, `g (V, w) = -d(cos θ)(w)` for every `w`, and `V` is the only vector with this property
-  (`TauCeti.shearedTorusMetric_shearedTorusField`, `TauCeti.eq_shearedTorusField_iff`).
-* **The complete flow.** When `h` is `C¹`, `2π`-periodic and positive and `a` is continuous,
+  that is, $`g (V, w) = -d(\cos \theta)(w)` for every $`w`, and $`V` is the only vector with this
+  property ({forward}`TauCeti.shearedTorusMetric_shearedTorusField`,
+  {forward}`TauCeti.eq_shearedTorusField_iff`).
+* *The complete flow.* When $`h` is $`C^1`, $`2\pi`-periodic and positive and $`a` is continuous,
   integral curves exist through every point for all times
-  (`TauCeti.exists_hasDerivAt_shearedTorusField`).
-* **A first integral.** Along an integral curve `dφ / dθ = a(θ)`, so `φ - ∫₀^θ a` is constant
-  (`TauCeti.snd_sub_intervalIntegral_eq_of_hasDerivAt_shearedTorusField`), and `φ` itself is
-  constant while the angle stays where `a` vanishes
-  (`TauCeti.snd_eq_of_hasDerivAt_shearedTorusField`).
-* **Confinement and limits.** The angle `θ` never crosses a zero of `sin`
-  (`TauCeti.fst_mem_Ioo_of_hasDerivAt_shearedTorusField`), so the integral curves through the
-  open upper half `0 < θ < π` and the open lower half `-π < θ < 0` form two families. A curve of
-  the upper family runs from `(0, c)` at `-∞` to `(π, c + ∫₀^π a)` at `+∞`, where `c` is its
-  value of `φ - ∫₀^θ a`. A curve of the lower family runs from `(0, c)` to
-  `(-π, c - ∫_{-π}^0 a)`. The lower family is the upper family for the reflected profiles
-  `θ ↦ h (-θ)` and `θ ↦ a (-θ)`, under the reflection `(θ, φ) ↦ (-θ, -φ)`
-  (`TauCeti.shearedTorusField_neg`). For an even `h` and an odd `a`, the map
-  `(θ, φ) ↦ (-θ, φ + c)` carries integral curves to integral curves of the same field
-  (`TauCeti.hasDerivAt_neg_fst_prodMk_snd_add_shearedTorusField`).
-* **Parametrization by the source angle.** In each family, an integral curve is determined up to
-  translation in time by its source angle `c`, and every `c` occurs. So each family is a copy of
-  the source circle, and its endpoint map sends `c` to `c + ∫₀^π a` for the upper family and to
-  `c - ∫_{-π}^0 a` for the lower one.
+  ({forward}`TauCeti.exists_hasDerivAt_shearedTorusField`).
+* *A first integral.* Along an integral curve $`d\varphi / d\theta = a(\theta)`, so
+  $`\varphi - \int_0^\theta a` is constant
+  ({forward}`TauCeti.snd_sub_intervalIntegral_eq_of_hasDerivAt_shearedTorusField`), and $`\varphi`
+  itself is constant while the angle stays where $`a` vanishes
+  ({forward}`TauCeti.snd_eq_of_hasDerivAt_shearedTorusField`).
+* *Confinement and limits.* The angle $`\theta` never crosses a zero of $`\sin`
+  ({forward}`TauCeti.fst_mem_Ioo_of_hasDerivAt_shearedTorusField`), so the integral curves through
+  the open upper half $`0 < \theta < \pi` and the open lower half $`-\pi < \theta < 0` form two
+  families. A curve of the upper family runs from $`(0, c)` at $`-\infty` to
+  $`(\pi, c + \int_0^\pi a)` at $`+\infty`, where $`c` is its value of $`\varphi - \int_0^\theta a`.
+  A curve of the lower family runs from $`(0, c)` to $`(-\pi, c - \int_{-\pi}^0 a)`. The lower
+  family is the upper family for the reflected profiles $`\theta \mapsto h (-\theta)` and
+  $`\theta \mapsto a (-\theta)`, under the reflection
+  $`(\theta, \varphi) \mapsto (-\theta, -\varphi)` ({forward}`TauCeti.shearedTorusField_neg`). For
+  an even $`h` and an odd $`a`, the map $`(\theta, \varphi) \mapsto (-\theta, \varphi + c)` carries
+  integral curves to integral curves of the same field
+  ({forward}`TauCeti.hasDerivAt_neg_fst_prodMk_snd_add_shearedTorusField`).
+* *Parametrization by the source angle.* In each family, an integral curve is determined up to
+  translation in time by its source angle $`c`, and every $`c` occurs. So each family is a copy of
+  the source circle, and its endpoint map sends $`c` to $`c + \int_0^\pi a` for the upper family and
+  to $`c - \int_{-\pi}^0 a` for the lower one.
 
-For a profile `a` supported in the upper semicircle, `∫_{-π}^0 a = 0`, and with `A = ∫₀^π a`
-the upper family ends at `φ + A` and the lower family at `φ`
-(`TauCeti.tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero_of_eqOn`). This is
-the pair of endpoint maps whose difference `R_A - id` is the Bott correspondence of the sheared
-torus. For `a = 0` the two families end at the same angle and the contributions cancel already on
-chains. Explicit profiles `h` and `a` for which `g` is standard in the Morse–Bott coordinates near
-the critical circles are constructed in `TauCeti.Analysis.Calculus.Morse.ShearedTorus.Standard`;
-the transversality of the stable and unstable manifolds is not treated here.
+For a profile $`a` supported in the upper semicircle, $`\int_{-\pi}^0 a = 0`, and with
+$`A = \int_0^\pi a` the upper family ends at $`\varphi + A` and the lower family at $`\varphi`
+({forward}`TauCeti.tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero_of_eqOn`).
+This is the pair of endpoint maps whose difference $`R_A - id` is the Bott correspondence of the
+sheared torus. For $`a = 0` the two families end at the same angle and the contributions cancel
+already on chains. Explicit profiles $`h` and $`a` for which $`g` is standard in the Morse–Bott
+coordinates near the critical circles are constructed in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.ShearedTorus.Standard`; the transversality of the
+stable and unstable manifolds is not treated here.
 
 ## Main declarations
 
-* `TauCeti.shearedTorusMetric`: the metric `h(θ) dθ² + (dφ - a(θ) dθ)²`.
-* `TauCeti.shearedTorusField`: its negative gradient of `cos θ`.
-* `TauCeti.det_toMatrix_shearedTorusMetric`: the Gram determinant of the metric is `h`.
-* `TauCeti.shearedTorusMetric_shearedTorusField`, `TauCeti.eq_shearedTorusField_iff`: the
-  negative gradient property and its uniqueness.
-* `TauCeti.exists_hasDerivAt_shearedTorusField`: the flow is complete.
-* `TauCeti.tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi`,
-  `TauCeti.tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi`: the limits of the
-  upper family, and their analogues `..._of_mem_Ioo_neg_pi_zero` for the lower family.
-* `TauCeti.exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi` and
-  `TauCeti.exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_zero_pi_and_tendsto_atBot`: the
-  upper family is parametrized by its source angle, and similarly `..._neg_pi_zero...` for the
+* {forward}`TauCeti.shearedTorusMetric`: the metric
+  $`h(\theta)\, d\theta^2 + (d\varphi - a(\theta)\, d\theta)^2`.
+* {forward}`TauCeti.shearedTorusField`: its negative gradient of $`\cos \theta`.
+* {forward}`TauCeti.det_toMatrix_shearedTorusMetric`: the Gram determinant of the metric is $`h`.
+* {forward}`TauCeti.shearedTorusMetric_shearedTorusField`,
+  {forward}`TauCeti.eq_shearedTorusField_iff`: the negative gradient property and its uniqueness.
+* {forward}`TauCeti.exists_hasDerivAt_shearedTorusField`: the flow is complete.
+* {forward}`TauCeti.tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi`,
+  {forward}`TauCeti.tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi`: the limits of
+  the upper family, and their analogues
+  {forward}`TauCeti.tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero` and
+  {forward}`TauCeti.tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero` for the
   lower family.
+* {forward}`TauCeti.exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi` and
+  {forward}`TauCeti.exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_zero_pi_and_tendsto_atBot`:
+  the upper family is parametrized by its source angle, and similarly
+  {forward}`TauCeti.exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero` and
+  {forward}`TauCeti.exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_neg_pi_zero_and_tendsto_atBot`
+  for the lower family.
 
 ## References
 
@@ -112,8 +131,9 @@ variable {h a : ℝ → ℝ}
 
 /-! ### The metric and its negative gradient -/
 
-/-- The sheared metric `h(θ) dθ² + (dφ - a(θ) dθ)²` on the `(θ, φ)`-plane at angle `θ`, as a
-bilinear form on tangent vectors `(dθ, dφ)`. -/
+/-- The sheared metric $`h(\theta)\, d\theta^2 + (d\varphi - a(\theta)\, d\theta)^2` on the
+$`(\theta, \varphi)`-plane at angle {lean}`θ`, as a bilinear form on tangent vectors
+$`(d\theta, d\varphi)`. -/
 def shearedTorusMetric (h a : ℝ → ℝ) (θ : ℝ) : LinearMap.BilinForm ℝ (ℝ × ℝ) :=
   LinearMap.mk₂ ℝ (fun v w ↦ h θ * v.1 * w.1 + (v.2 - a θ * v.1) * (w.2 - a θ * w.1))
     (fun _ _ _ ↦ by simp only [Prod.fst_add, Prod.snd_add]; ring)
@@ -130,7 +150,7 @@ theorem shearedTorusMetric_apply (θ : ℝ) (v w : ℝ × ℝ) :
 theorem isSymm_shearedTorusMetric (θ : ℝ) : (shearedTorusMetric h a θ).IsSymm :=
   LinearMap.BilinForm.isSymm_def.2 fun v w ↦ by simp only [shearedTorusMetric_apply]; ring
 
-/-- The sheared metric is positive definite where `h` is positive. -/
+/-- The sheared metric is positive definite where {lean}`h` is positive. -/
 theorem shearedTorusMetric_self_pos {θ : ℝ} (hθ : 0 < h θ) {v : ℝ × ℝ} (hv : v ≠ 0) :
     0 < shearedTorusMetric h a θ v v := by
   rw [shearedTorusMetric_apply]
@@ -143,15 +163,17 @@ theorem shearedTorusMetric_self_pos {θ : ℝ} (hθ : 0 < h θ) {v : ℝ × ℝ}
       exact mul_pos hθ (mul_self_pos.2 h1)
     linarith [mul_self_nonneg (v.2 - a θ * v.1)]
 
-/-- **The Gram determinant.** In the coordinate basis `(∂_θ, ∂_φ)` the Gram matrix of the sheared
-metric is `[[h θ + a θ ^ 2, -a θ], [-a θ, 1]]`, whose determinant is `h θ`. -/
+/-- *The Gram determinant.* In the coordinate basis $`(\partial_\theta, \partial_\varphi)` the Gram
+matrix of the sheared metric is {lean}`[[h θ + a θ ^ 2, -a θ], [-a θ, 1]]`, whose determinant is
+{lean}`h θ`. -/
 theorem det_toMatrix_shearedTorusMetric (θ : ℝ) :
     (LinearMap.BilinForm.toMatrix (Module.Basis.finTwoProd ℝ) (shearedTorusMetric h a θ)).det =
       h θ := by
   simp [Matrix.det_fin_two, LinearMap.BilinForm.toMatrix_apply]
 
-/-- The vector field `(sin θ / h θ) (∂_θ + a θ ∂_φ)`, the negative gradient of `cos θ` for the
-sheared metric. -/
+/-- The vector field
+$`\frac{\sin \theta}{h(\theta)} (\partial_\theta + a(\theta) \partial_\varphi)`, the negative
+gradient of $`\cos \theta` for the sheared metric. -/
 def shearedTorusField (h a : ℝ → ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   (sin x.1 / h x.1, a x.1 * (sin x.1 / h x.1))
 
@@ -165,8 +187,8 @@ private theorem fderiv_cos_fst_apply (x w : ℝ × ℝ) :
   rw [(hasFDerivAt_fst.cos (x := x)).fderiv]
   simp
 
-/-- **The negative gradient of `cos θ`.** For the sheared metric, `shearedTorusField h a x`
-represents minus the differential of `cos θ` at `x`. -/
+/-- *The negative gradient of $`\cos \theta`.* For the sheared metric,
+{lean}`shearedTorusField h a x` represents minus the differential of $`\cos \theta` at {lean}`x`. -/
 theorem shearedTorusMetric_shearedTorusField {x : ℝ × ℝ} (hx : h x.1 ≠ 0) (w : ℝ × ℝ) :
     shearedTorusMetric h a x.1 (shearedTorusField h a x) w =
       -fderiv ℝ (fun y : ℝ × ℝ ↦ cos y.1) x w := by
@@ -174,8 +196,9 @@ theorem shearedTorusMetric_shearedTorusField {x : ℝ × ℝ} (hx : h x.1 ≠ 0)
   field_simp
   ring
 
-/-- **Uniqueness of the negative gradient.** Where `h` is positive, `shearedTorusField h a x` is
-the only vector representing minus the differential of `cos θ` for the sheared metric. -/
+/-- *Uniqueness of the negative gradient.* Where {lean}`h` is positive,
+{lean}`shearedTorusField h a x` is the only vector representing minus the differential of
+$`\cos \theta` for the sheared metric. -/
 theorem eq_shearedTorusField_iff {x U : ℝ × ℝ} (hx : 0 < h x.1) :
     U = shearedTorusField h a x ↔
       ∀ w, shearedTorusMetric h a x.1 U w = -fderiv ℝ (fun y : ℝ × ℝ ↦ cos y.1) x w := by
@@ -185,8 +208,9 @@ theorem eq_shearedTorusField_iff {x U : ℝ × ℝ} (hx : 0 < h x.1) :
     rw [LinearMap.map_sub₂, hU, shearedTorusMetric_shearedTorusField hx.ne', sub_self]
   exact (shearedTorusMetric_self_pos (a := a) hx (sub_ne_zero.2 hne)).ne' (hzero _)
 
-/-- **Reflection of the field.** The reflection `(θ, φ) ↦ (-θ, -φ)` carries the field for the
-profiles `h` and `a` to the field for the reflected profiles `θ ↦ h (-θ)` and `θ ↦ a (-θ)`. -/
+/-- *Reflection of the field.* The reflection $`(\theta, \varphi) \mapsto (-\theta, -\varphi)`
+carries the field for the profiles {lean}`h` and {lean}`a` to the field for the reflected profiles
+$`\theta \mapsto h (-\theta)` and $`\theta \mapsto a (-\theta)`. -/
 theorem shearedTorusField_neg (x : ℝ × ℝ) :
     shearedTorusField (fun θ ↦ h (-θ)) (fun θ ↦ a (-θ)) (-x) = -shearedTorusField h a x := by
   simp [neg_div]
@@ -201,14 +225,14 @@ private theorem periodic_comp_neg (hhp : Periodic h (2 * π)) :
     Periodic (fun θ ↦ h (-θ)) (2 * π) := fun θ ↦ by
   simp only [neg_add', hhp.sub_eq]
 
-/-- The angular component `sin θ / h θ` of the field is Lipschitz. -/
+/-- The angular component $`\sin \theta / h \theta` of the field is Lipschitz. -/
 private theorem exists_lipschitzWith_sin_div (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) : ∃ K, LipschitzWith K fun θ ↦ sin θ / h θ :=
   (Real.sin_periodic.div hhp).exists_lipschitzWith two_pi_pos.ne' (contDiff_sin_div hh hpos)
 
-/-- **The flow is complete.** For a `C¹`, `2π`-periodic `h > 0` and a continuous `a`, through every
-point `x` there passes an integral curve `γ` of `shearedTorusField h a` defined for all times,
-with `γ 0 = x`. -/
+/-- *The flow is complete.* For a $`C^1`, $`2\pi`-periodic $`h > 0` and a continuous {lean}`a`,
+through every point {lean}`x` there passes an integral curve $`\gamma` of
+{lean}`shearedTorusField h a` defined for all times, with $`\gamma 0 = x`. -/
 theorem exists_hasDerivAt_shearedTorusField (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) (ha : Continuous a) (x : ℝ × ℝ) :
     ∃ γ : ℝ → ℝ × ℝ, γ 0 = x ∧ ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t := by
@@ -224,7 +248,7 @@ theorem exists_hasDerivAt_shearedTorusField (hh : ContDiff ℝ 1 h) (hhp : Perio
     rw [shearedTorusField_apply]
     exact hθ.prodMk ((hΦ.sub_const (∫ s in (0 : ℝ)..x.1, a s)).const_add x.2)
 
-/-- Two solutions of `θ' = sin θ / h θ` that agree at one time agree everywhere. -/
+/-- Two solutions of $`\theta' = \sin \theta / h \theta` that agree at one time agree everywhere. -/
 private theorem eq_of_hasDerivAt_sin_div (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) {f g : ℝ → ℝ} (hf : ∀ t, HasDerivAt f (sin (f t) / h (f t)) t)
     (hg : ∀ t, HasDerivAt g (sin (g t) / h (g t)) t) {t₀ : ℝ} (heq : f t₀ = g t₀) : f = g := by
@@ -234,7 +258,7 @@ private theorem eq_of_hasDerivAt_sin_div (hh : ContDiff ℝ 1 h) (hhp : Periodic
 
 variable {γ : ℝ → ℝ × ℝ}
 
-/-- Along an integral curve, the angle `θ` solves `θ' = sin θ / h θ`. -/
+/-- Along an integral curve, the angle $`\theta` solves $`\theta' = \sin \theta / h \theta`. -/
 theorem hasDerivAt_fst_of_hasDerivAt_shearedTorusField
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) (t : ℝ) :
     HasDerivAt (fun s ↦ (γ s).1) (sin (γ t).1 / h (γ t).1) t := by
@@ -253,17 +277,18 @@ private theorem hasDerivAt_snd_of_hasDerivAt_shearedTorusField
   simpa only [ContinuousLinearMap.coe_snd', shearedTorusField_apply, comp_def] using
     hasFDerivAt_snd.comp_hasDerivAt t (hγ t)
 
-/-- The reflection `(θ, φ) ↦ (-θ, -φ)` of an integral curve is an integral curve for the
-reflected profiles. -/
+/-- The reflection $`(\theta, \varphi) \mapsto (-\theta, -\varphi)` of an integral curve is an
+integral curve for the reflected profiles. -/
 private theorem hasDerivAt_neg_shearedTorusField
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) (t : ℝ) :
     HasDerivAt (fun s ↦ -γ s) (shearedTorusField (fun θ ↦ h (-θ)) (fun θ ↦ a (-θ)) (-γ t)) t := by
   rw [shearedTorusField_neg]
   exact (hγ t).neg
 
-/-- **The seam symmetry of the sheared field.** For an even coefficient `h` and an odd shear `a`,
-the map `(θ, φ) ↦ (-θ, φ + c)` carries integral curves of `TauCeti.shearedTorusField h a` to
-integral curves: it preserves the metric `h(θ) dθ² + (dφ - a(θ) dθ)²` and the function `cos θ`. -/
+/-- *The seam symmetry of the sheared field.* For an even coefficient {lean}`h` and an odd shear
+{lean}`a`, the map $`(\theta, \varphi) \mapsto (-\theta, \varphi + c)` carries integral curves of
+{lean}`TauCeti.shearedTorusField h a` to integral curves: it preserves the metric
+$`h(\theta)\, d\theta^2 + (d\varphi - a(\theta)\, d\theta)^2` and the function $`\cos \theta`. -/
 theorem hasDerivAt_neg_fst_prodMk_snd_add_shearedTorusField (heven : h.Even) (hodd : a.Odd)
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) (c t : ℝ) :
     HasDerivAt (fun s ↦ (-(γ s).1, (γ s).2 + c))
@@ -273,8 +298,8 @@ theorem hasDerivAt_neg_fst_prodMk_snd_add_shearedTorusField (heven : h.Even) (ho
     ((hasDerivAt_snd_of_hasDerivAt_shearedTorusField hγ t).add_const c)) ?_
   simp only [shearedTorusField_apply, sin_neg, heven _, hodd _, neg_div, neg_mul_neg]
 
-/-- **The first integral `φ - ∫₀^θ a`.** Along an integral curve `dφ / dθ = a(θ)`, so
-`φ - ∫₀^θ a` keeps its initial value. -/
+/-- *The first integral $`\varphi - \int_0^\theta a`.* Along an integral curve
+$`d\varphi / d\theta = a(\theta)`, so $`\varphi - \int_0^\theta a` keeps its initial value. -/
 theorem snd_sub_intervalIntegral_eq_of_hasDerivAt_shearedTorusField (ha : Continuous a)
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) (t : ℝ) :
     (γ t).2 - ∫ s in (0 : ℝ)..(γ t).1, a s = (γ 0).2 - ∫ s in (0 : ℝ)..(γ 0).1, a s := by
@@ -285,9 +310,9 @@ theorem snd_sub_intervalIntegral_eq_of_hasDerivAt_shearedTorusField (ha : Contin
       (hasDerivAt_snd_of_hasDerivAt_shearedTorusField hγ s).sub h₂
   exact is_const_of_deriv_eq_zero (fun s ↦ (hd s).differentiableAt) (fun s ↦ (hd s).deriv) t 0
 
-/-- **The circle coordinate is constant where the shear vanishes.** If `a` vanishes at the angle
-of an integral curve at all times between `0` and `t`, then `φ` takes the same value at the times
-`0` and `t`. -/
+/-- *The circle coordinate is constant where the shear vanishes.* If {lean}`a` vanishes at the angle
+of an integral curve at all times between $`0` and {lean}`t`, then $`\varphi` takes the same value
+at the times $`0` and {lean}`t`. -/
 theorem snd_eq_of_hasDerivAt_shearedTorusField
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) {t : ℝ}
     (ha0 : ∀ s ∈ uIcc 0 t, a (γ s).1 = 0) : (γ t).2 = (γ 0).2 := by
@@ -296,7 +321,7 @@ theorem snd_eq_of_hasDerivAt_shearedTorusField
     (fun s hs ↦ by simp [ha0 s hs]) left_mem_uIcc right_mem_uIcc
   rwa [zero_mul, norm_le_zero_iff, sub_eq_zero] at this
 
-/-- If the angle of an integral curve is a zero of `sin` at one time, it is constant. -/
+/-- If the angle of an integral curve is a zero of {name}`sin` at one time, it is constant. -/
 private theorem fst_eq_of_sin_eq_zero (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) {t₁ : ℝ}
     (h₁ : sin (γ t₁).1 = 0) (t : ℝ) : (γ t).1 = (γ t₁).1 := by
@@ -305,8 +330,8 @@ private theorem fst_eq_of_sin_eq_zero (hh : ContDiff ℝ 1 h) (hhp : Periodic h 
     (fun _ ↦ by simpa [h₁] using hasDerivAt_const _ (γ t₁).1) rfl
   exact congrFun heq t
 
-/-- **Confinement.** The angle of an integral curve never reaches a zero of `sin`: if it starts
-strictly between two zeros `α < β` of `sin`, it stays there for all times. -/
+/-- *Confinement.* The angle of an integral curve never reaches a zero of {name}`sin`: if it starts
+strictly between two zeros $`\alpha < \beta` of {name}`sin`, it stays there for all times. -/
 theorem fst_mem_Ioo_of_hasDerivAt_shearedTorusField (hh : ContDiff ℝ 1 h)
     (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) {α β : ℝ} (hα : sin α = 0)
@@ -323,8 +348,8 @@ theorem fst_mem_Ioo_of_hasDerivAt_shearedTorusField (hh : ContDiff ℝ 1 h)
 
 /-! ### Limits of the angle -/
 
-/-- The limits of the angle of an integral curve in the upper half `0 < θ < π`: it increases
-from `0` to `π`. -/
+/-- The limits of the angle of an integral curve in the upper half $`0 < \theta < \pi`: it increases
+from $`0` to $`\pi`. -/
 private theorem tendsto_fst_of_mem_Ioo_zero_pi (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t)
     (h0 : (γ 0).1 ∈ Ioo 0 π) :
@@ -367,7 +392,7 @@ private theorem tendsto_fst_of_mem_Ioo_zero_pi (hh : ContDiff ℝ 1 h) (hhp : Pe
 private theorem neg_mem_Ioo_zero_pi {θ : ℝ} (hθ : θ ∈ Ioo (-π) 0) : -θ ∈ Ioo 0 π :=
   ⟨neg_pos.2 hθ.2, neg_lt.1 hθ.1⟩
 
-/-- **An integral curve through the upper half reaches every angle in `(0, π)`.** -/
+/-- *An integral curve through the upper half reaches every angle in $`(0, \pi)`.* -/
 theorem exists_fst_eq_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi (hh : ContDiff ℝ 1 h)
     (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) (h0 : (γ 0).1 ∈ Ioo 0 π) {θ : ℝ}
@@ -379,8 +404,8 @@ theorem exists_fst_eq_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi (hh : C
 
 /-! ### Limits of the integral curves -/
 
-/-- An integral curve whose angle tends to `L` tends to `(L, c + ∫₀^L a)`, where `c` is its value
-of the first integral `φ - ∫₀^θ a`. -/
+/-- An integral curve whose angle tends to {lean}`L` tends to $`(L, c + \int_0^L a)`, where $`c` is
+its value of the first integral $`\varphi - \int_0^\theta a`. -/
 private theorem tendsto_of_tendsto_fst (ha : Continuous a)
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t) {l : Filter ℝ} {L : ℝ}
     (hL : Tendsto (fun t ↦ (γ t).1) l (𝓝 L)) :
@@ -405,24 +430,27 @@ variable (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 <
   (ha : Continuous a) (hγ : ∀ t, HasDerivAt γ (shearedTorusField h a (γ t)) t)
 include hh hhp hpos ha hγ
 
-/-- **The source of the upper family.** An integral curve through the upper half `0 < θ < π`
-comes from the point `(0, c)` of the maximum circle, where `c = φ - ∫₀^θ a` along the curve. -/
+/-- *The source of the upper family.* An integral curve through the upper half $`0 < \theta < \pi`
+comes from the point $`(0, c)` of the maximum circle, where $`c = \varphi - \int_0^\theta a` along
+the curve. -/
 theorem tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi
     (h0 : (γ 0).1 ∈ Ioo 0 π) :
     Tendsto γ atBot (𝓝 (0, (γ 0).2 - ∫ s in (0 : ℝ)..(γ 0).1, a s)) := by
   simpa using tendsto_of_tendsto_fst ha hγ (tendsto_fst_of_mem_Ioo_zero_pi hh hhp hpos hγ h0).1
 
-/-- **The target of the upper family.** An integral curve through the upper half `0 < θ < π`
-goes to the point `(π, c + ∫₀^π a)` of the minimum circle, where `c = φ - ∫₀^θ a` along the
-curve: the shear rotates its endpoint by `∫₀^π a`. -/
+/-- *The target of the upper family.* An integral curve through the upper half $`0 < \theta < \pi`
+goes to the point $`(\pi, c + \int_0^\pi a)` of the minimum circle, where
+$`c = \varphi - \int_0^\theta a` along the curve: the shear rotates its endpoint by $`\int_0^\pi a`.
+-/
 theorem tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi
     (h0 : (γ 0).1 ∈ Ioo 0 π) :
     Tendsto γ atTop
       (𝓝 (π, (γ 0).2 - (∫ s in (0 : ℝ)..(γ 0).1, a s) + ∫ s in (0 : ℝ)..π, a s)) :=
   tendsto_of_tendsto_fst ha hγ (tendsto_fst_of_mem_Ioo_zero_pi hh hhp hpos hγ h0).2
 
-/-- **The source of the lower family.** An integral curve through the lower half `-π < θ < 0`
-comes from the point `(0, c)` of the maximum circle, where `c = φ - ∫₀^θ a` along the curve. -/
+/-- *The source of the lower family.* An integral curve through the lower half $`-\pi < \theta < 0`
+comes from the point $`(0, c)` of the maximum circle, where $`c = \varphi - \int_0^\theta a` along
+the curve. -/
 theorem tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero
     (h0 : (γ 0).1 ∈ Ioo (-π) 0) :
     Tendsto γ atBot (𝓝 (0, (γ 0).2 - ∫ s in (0 : ℝ)..(γ 0).1, a s)) := by
@@ -435,9 +463,9 @@ theorem tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero
   congr 1
   ring
 
-/-- **The target of the lower family.** An integral curve through the lower half `-π < θ < 0`
-goes to the point `(-π, c - ∫_{-π}^0 a)` of the minimum circle, where `c = φ - ∫₀^θ a` along the
-curve. -/
+/-- *The target of the lower family.* An integral curve through the lower half $`-\pi < \theta < 0`
+goes to the point $`(-\pi, c - \int_{-\pi}^0 a)` of the minimum circle, where
+$`c = \varphi - \int_0^\theta a` along the curve. -/
 theorem tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero
     (h0 : (γ 0).1 ∈ Ioo (-π) 0) :
     Tendsto γ atTop
@@ -451,9 +479,9 @@ theorem tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero
   congr 1
   ring
 
-/-- **The lower family is not sheared.** If the shear profile `a` vanishes on the lower half
-`[-π, 0]`, an integral curve through the lower half goes from `(0, c)` to `(-π, c)`: its endpoint
-angle is its source angle. -/
+/-- *The lower family is not sheared.* If the shear profile {lean}`a` vanishes on the lower half
+$`[-\pi, 0]`, an integral curve through the lower half goes from $`(0, c)` to $`(-\pi, c)`: its
+endpoint angle is its source angle. -/
 theorem tendsto_atTop_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero_of_eqOn
     (ha0 : EqOn a 0 (Icc (-π) 0)) (h0 : (γ 0).1 ∈ Ioo (-π) 0) :
     Tendsto γ atTop (𝓝 (-π, (γ 0).2 - ∫ s in (0 : ℝ)..(γ 0).1, a s)) := by
@@ -470,8 +498,9 @@ end Limits
 
 /-! ### Parametrization of the two families by the source angle -/
 
-/-- Two integral curves with the same value of the first integral `φ - ∫₀^θ a`, whose angles
-agree at the times `τ` and `0`, differ by the translation of time by `τ`. -/
+/-- Two integral curves with the same value of the first integral $`\varphi - \int_0^\theta a`,
+whose angles agree at the times {lean}`τ` and $`0`, differ by the translation of time by {lean}`τ`.
+-/
 private theorem eq_comp_add_of_fst_eq (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π))
     (hpos : ∀ θ, 0 < h θ) (ha : Continuous a) {γ₁ γ₂ : ℝ → ℝ × ℝ}
     (hγ₁ : ∀ t, HasDerivAt γ₁ (shearedTorusField h a (γ₁ t)) t)
@@ -489,8 +518,8 @@ private theorem eq_comp_add_of_fst_eq (hh : ContDiff ℝ 1 h) (hhp : Periodic h 
   rw [← h1] at h₁
   exact Prod.ext h1 (by linarith)
 
-/-- **The upper family is parametrized by the source angle: uniqueness.** Two integral curves
-through the upper half `0 < θ < π` with the same source `(0, c)` on the maximum circle differ by a
+/-- *The upper family is parametrized by the source angle: uniqueness.* Two integral curves through
+the upper half $`0 < \theta < \pi` with the same source $`(0, c)` on the maximum circle differ by a
 translation of time. -/
 theorem exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi
     (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
@@ -510,8 +539,8 @@ theorem exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi
   exact ⟨τ, eq_comp_add_of_fst_eq hh hhp hpos ha hγ₁ hγ₂ hτ
     ((congrArg Prod.snd e₁).symm.trans (congrArg Prod.snd e₂))⟩
 
-/-- **The upper family is parametrized by the source angle: existence.** For every angle `c`,
-some integral curve through the upper half `0 < θ < π` comes from the point `(0, c)` of the
+/-- *The upper family is parametrized by the source angle: existence.* For every angle {lean}`c`,
+some integral curve through the upper half $`0 < \theta < \pi` comes from the point $`(0, c)` of the
 maximum circle. -/
 theorem exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_zero_pi_and_tendsto_atBot
     (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
@@ -527,9 +556,9 @@ theorem exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_zero_pi_and_tendsto_
   simpa [hγ0] using
     tendsto_atBot_of_hasDerivAt_shearedTorusField_of_mem_Ioo_zero_pi hh hhp hpos ha hγ h0
 
-/-- **The lower family is parametrized by the source angle: uniqueness.** Two integral curves
-through the lower half `-π < θ < 0` with the same source `(0, c)` on the maximum circle differ by
-a translation of time. -/
+/-- *The lower family is parametrized by the source angle: uniqueness.* Two integral curves through
+the lower half $`-\pi < \theta < 0` with the same source $`(0, c)` on the maximum circle differ by a
+translation of time. -/
 theorem exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zero
     (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
     (ha : Continuous a) {γ₁ γ₂ : ℝ → ℝ × ℝ}
@@ -544,9 +573,9 @@ theorem exists_eq_comp_add_of_hasDerivAt_shearedTorusField_of_mem_Ioo_neg_pi_zer
     (by simpa using hc₂.neg)
   exact ⟨τ, fun t ↦ neg_injective (hτ t)⟩
 
-/-- **The lower family is parametrized by the source angle: existence.** For every angle `c`,
-some integral curve through the lower half `-π < θ < 0` comes from the point `(0, c)` of the
-maximum circle. -/
+/-- *The lower family is parametrized by the source angle: existence.* For every angle {lean}`c`,
+some integral curve through the lower half $`-\pi < \theta < 0` comes from the point $`(0, c)` of
+the maximum circle. -/
 theorem exists_hasDerivAt_shearedTorusField_and_fst_mem_Ioo_neg_pi_zero_and_tendsto_atBot
     (hh : ContDiff ℝ 1 h) (hhp : Periodic h (2 * π)) (hpos : ∀ θ, 0 < h θ)
     (ha : Continuous a) (c : ℝ) :

@@ -20,65 +20,71 @@ import TauCeti.Analysis.Calculus.Gradient
 -- Private: the cost of crossing an annulus, in the energy-barrier argument.
 import TauCeti.Analysis.ODE.Barrier
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable sets of a negative gradient flow
 
 This file specializes stable and unstable sets to a flow whose trajectories solve the negative
 gradient equation.  Along such a flow the defining function is antitone.  Consequently, a point
-in the stable set of `q` has value at least `f q`, while a point in the unstable set of `p` has
-value at most `f p`.
+in the stable set of $`q` has value at least $`f(q)`, while a point in the unstable set of $`p` has
+value at most $`f(p)`.
 
-The intersection `unstableSet φ p ∩ stableSet φ q` is the set underlying the parametrized Morse
-trajectories from `p` to `q`.  It is empty unless `f q ≤ f p`; when `p ≠ q`, the inequality is
-strict.  In particular a negative gradient flow has no nonconstant homoclinic trajectories.
+The intersection $`\operatorname{unstableSet}(\varphi, p) \cap \operatorname{stableSet}(\varphi, q)`
+is the set underlying the parametrized Morse trajectories from $`p` to $`q`. It is empty unless
+$`f q \le f p`; when $`p \ne q`, the inequality is strict. In particular a negative gradient flow
+has no nonconstant homoclinic trajectories.
 
-Reversing time turns a negative gradient flow of `f` into one of `-f`, exchanging the stable and
-unstable sets.  An energy barrier confines trajectories: if `‖∇ f‖ ≥ c` on an annulus about `x`,
-a trajectory converging to `x` cannot cross the annulus unless it starts at least `c` times the
-width of the annulus above `f x`.  This is what makes the stable set agree, near a nondegenerate
-critical point, with the set of trajectories confined to a small ball, and hence what makes it an
-embedded submanifold (`TauCeti.Analysis.Calculus.Morse.GlobalChart`).  The barrier uses that `f`
-is nonincreasing along the whole orbit and decreases at a rate proportional to the speed on the
-annulus, so it holds for the flow of any vector field `V` with `df(V) ≤ 0` along the orbit and
-`c ‖V‖ ≤ -df(V)` on the annulus, such as the gradient of a variable metric
-(`TauCeti.Analysis.Calculus.Morse.MetricGradient.GlobalChart`).
-The same barrier confines a connecting trajectory from `p` to `q` to a ball about a point `x` near
-`p` whenever its energy `f p - f q` is less than `c` times the width of an annulus about `x` on
-which `‖∇ f‖ ≥ c`, whatever the gradient of `f` is outside that annulus.
+Reversing time turns a negative gradient flow of $`f` into one of $`-f`, exchanging the stable and
+unstable sets. An energy barrier confines trajectories: if $`\|\nabla f\| \ge c` on an annulus about
+$`x`, a trajectory converging to $`x` cannot cross the annulus unless it starts at least $`c` times
+the width of the annulus above $`f(x)`. This is what makes the stable set agree, near a
+nondegenerate critical point, with the set of trajectories confined to a small ball, and hence what
+makes it an embedded submanifold ({module -checked}`TauCeti.Analysis.Calculus.Morse.GlobalChart`).
+The barrier uses that $`f` is nonincreasing along the whole orbit and decreases at a rate
+proportional to the speed on the annulus, so it holds for the flow of any vector field $`V` with
+$`df(V) \le 0` along the orbit and $`c \|V\| \le -df(V)` on the annulus, such as the gradient of a
+variable metric ({module -checked}`TauCeti.Analysis.Calculus.Morse.MetricGradient.GlobalChart`). The
+same barrier confines a connecting trajectory from $`p` to $`q` to a ball about a point $`x` near
+$`p` whenever its energy $`f(p) - f(q)` is less than $`c` times the width of an annulus about $`x`
+on which $`\|\nabla f\| \ge c`, whatever the gradient of $`f` is outside that annulus.
 
 ## Main declarations
 
-* `Flow.IsNegativeGradient.value_le_of_mem_stableSet`: stable-set points lie above the
+* {forward}`Flow.IsNegativeGradient.value_le_of_mem_stableSet`: stable-set points lie above the
   limiting critical value.
-* `Flow.IsNegativeGradient.value_ge_of_mem_unstableSet`: unstable-set points lie below
+* {forward}`Flow.IsNegativeGradient.value_ge_of_mem_unstableSet`: unstable-set points lie below
   the limiting critical value.
-* `Flow.IsNegativeGradient.value_le_of_mem_closure_stableSet` and
-  `Flow.IsNegativeGradient.value_ge_of_mem_closure_unstableSet`: the same bounds on the closures,
-  for a differentiable `f`.
-* `Flow.IsNegativeGradient.value_le_of_mem_unstableSet_inter_stableSet`: a connecting
+* {forward}`Flow.IsNegativeGradient.value_le_of_mem_closure_stableSet` and
+  {forward}`Flow.IsNegativeGradient.value_ge_of_mem_closure_unstableSet`: the same bounds on the
+  closures, for a differentiable $`f`.
+* {forward}`Flow.IsNegativeGradient.value_le_of_mem_unstableSet_inter_stableSet`: a connecting
   trajectory goes from a weakly higher critical value to a lower one.
-* `Flow.IsNegativeGradient.value_lt_of_mem_unstableSet_inter_stableSet`: the inequality is
+* {forward}`Flow.IsNegativeGradient.value_lt_of_mem_unstableSet_inter_stableSet`: the inequality is
   strict for distinct endpoints.
-* `Flow.IsNegativeGradient.eq_of_mem_unstableSet_inter_stableSet`: there are no
+* {forward}`Flow.IsNegativeGradient.eq_of_mem_unstableSet_inter_stableSet`: there are no
   nonconstant homoclinic trajectories.
-* `Flow.IsNegativeGradient.mem_unstableSet_inter_stableSet_self_iff`: the unstable and stable sets
-  of a rest point meet only in that point.
-* `Flow.IsNegativeGradient.reverse`: the reversed flow is a negative gradient flow of `-f`.
-* `Flow.dist_le_of_mem_stableSet_of_isIntegralCurve` and
-  `Flow.dist_le_of_mem_unstableSet_of_isIntegralCurve`: the energy barrier for the trajectories of
-  a vector field along which `f` decreases at a rate proportional to the speed.
-* `IsIntegralCurve.dist_le_of_lt_add_mul`: the energy barrier for an integral curve along which
-  `f` is bounded below, from any time at which it is close to the centre at a low enough value.
-* `IsIntegralCurve.dist_le_of_sub_lt_mul`: the energy barrier for a negative gradient trajectory
-  from `p` to `q` whose energy `f p - f q` is small.
-* `Flow.IsNegativeGradient.dist_le_of_mem_stableSet` and
-  `Flow.IsNegativeGradient.dist_le_of_mem_unstableSet`: the energy barrier confining stable and
-  unstable trajectories that start low enough near their limit.
+* {forward}`Flow.IsNegativeGradient.mem_unstableSet_inter_stableSet_self_iff`: the unstable and
+  stable sets of a rest point meet only in that point.
+* {forward}`Flow.IsNegativeGradient.reverse`: the reversed flow is a negative gradient flow of
+  $`-f`.
+* {forward}`Flow.dist_le_of_mem_stableSet_of_isIntegralCurve` and
+  {forward}`Flow.dist_le_of_mem_unstableSet_of_isIntegralCurve`: the energy barrier for the
+  trajectories of a vector field along which $`f` decreases at a rate proportional to the speed.
+* {forward}`IsIntegralCurve.dist_le_of_lt_add_mul`: the energy barrier for an integral curve along
+  which $`f` is bounded below, from any time at which it is close to the centre at a low enough
+  value.
+* {forward}`IsIntegralCurve.dist_le_of_sub_lt_mul`: the energy barrier for a negative gradient
+  trajectory from $`p` to $`q` whose energy $`f(p) - f(q)` is small.
+* {forward}`Flow.IsNegativeGradient.dist_le_of_mem_stableSet` and
+  {forward}`Flow.IsNegativeGradient.dist_le_of_mem_unstableSet`: the energy barrier confining stable
+  and unstable trajectories that start low enough near their limit.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -92,8 +98,8 @@ namespace Flow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {φ : _root_.Flow ℝ E} {f : E → ℝ} {p q x : E}
 
-/-- A point in the stable set of `p` has value at least `f p`.  Only differentiability along the
-chosen orbit and continuity at its limiting point are required. -/
+/-- A point in the stable set of {lean}`p` has value at least {lean}`f p`. Only differentiability
+along the chosen orbit and continuity at its limiting point are required. -/
 theorem IsNegativeGradient.value_le_of_mem_stableSet (hφ : IsNegativeGradient φ f)
     (hx : x ∈ stableSet φ p) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) :
@@ -102,8 +108,8 @@ theorem IsNegativeGradient.value_le_of_mem_stableSet (hφ : IsNegativeGradient �
     hfp.tendsto.comp (mem_stableSet.mp hx)
   simpa only [_root_.Flow.map_zero_apply] using (hφ.orbit_antitone x hf).le_of_tendsto hlim 0
 
-/-- A point in the unstable set of `p` has value at most `f p`.  Only differentiability along the
-chosen orbit and continuity at its limiting point are required. -/
+/-- A point in the unstable set of {lean}`p` has value at most {lean}`f p`. Only differentiability
+along the chosen orbit and continuity at its limiting point are required. -/
 theorem IsNegativeGradient.value_ge_of_mem_unstableSet (hφ : IsNegativeGradient φ f)
     (hx : x ∈ unstableSet φ p) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) :
@@ -112,21 +118,22 @@ theorem IsNegativeGradient.value_ge_of_mem_unstableSet (hφ : IsNegativeGradient
     hfp.tendsto.comp (mem_unstableSet.mp hx)
   simpa only [_root_.Flow.map_zero_apply] using (hφ.orbit_antitone x hf).ge_of_tendsto hlim 0
 
-/-- A point in the closure of the unstable set of `p` has value at most `f p`, for a differentiable
-`f`. -/
+/-- A point in the closure of the unstable set of {lean}`p` has value at most {lean}`f p`, for a
+differentiable {lean}`f`. -/
 theorem IsNegativeGradient.value_ge_of_mem_closure_unstableSet (hφ : IsNegativeGradient φ f)
     (hf : Differentiable ℝ f) (hx : x ∈ closure (unstableSet φ p)) : f x ≤ f p :=
   le_of_mem_closure_unstableSet_of_antitone hf.continuous
     (fun z _ ↦ hφ.orbit_antitone z fun _ ↦ hf _) hx
 
-/-- A point in the closure of the stable set of `p` has value at least `f p`, for a differentiable
-`f`. -/
+/-- A point in the closure of the stable set of {lean}`p` has value at least {lean}`f p`, for a
+differentiable {lean}`f`. -/
 theorem IsNegativeGradient.value_le_of_mem_closure_stableSet (hφ : IsNegativeGradient φ f)
     (hf : Differentiable ℝ f) (hx : x ∈ closure (stableSet φ p)) : f p ≤ f x :=
   le_of_mem_closure_stableSet_of_antitone hf.continuous
     (fun z _ ↦ hφ.orbit_antitone z fun _ ↦ hf _) hx
 
-/-- If an orbit converges to `p` in backward time and to `q` in forward time, then `f q ≤ f p`. -/
+/-- If an orbit converges to {lean}`p` in backward time and to {lean}`q` in forward time, then
+{lean}`f q ≤ f p`. -/
 theorem IsNegativeGradient.value_le_of_mem_unstableSet_inter_stableSet
     (hφ : IsNegativeGradient φ f) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
@@ -135,7 +142,7 @@ theorem IsNegativeGradient.value_le_of_mem_unstableSet_inter_stableSet
   (hφ.value_le_of_mem_stableSet hx.2 hf hfq).trans
     (hφ.value_ge_of_mem_unstableSet hx.1 hf hfp)
 
-/-- An orbit on which `f` is constant is constant: any two of its points coincide. -/
+/-- An orbit on which {lean}`f` is constant is constant: any two of its points coincide. -/
 private theorem IsNegativeGradient.orbit_eq_of_const_value (hφ : IsNegativeGradient φ f)
     (hc : ∀ t, f (φ t x) = f x) (t u : ℝ) :
     φ t x = φ u x := by
@@ -165,7 +172,7 @@ private theorem IsNegativeGradient.orbit_eq_self_of_tendsto_const_value
     hφ.orbit_eq_of_const_value hvalue t 0
 
 /-- A connecting orbit whose two endpoint values agree lies on the constant orbit through the
-shared endpoint: `x = p` and `p = q`. -/
+shared endpoint: $`x = p` and $`p = q`. -/
 theorem IsNegativeGradient.eq_of_mem_unstableSet_inter_stableSet_of_value_eq
     (hφ : IsNegativeGradient φ f) (hf : ∀ t, DifferentiableAt ℝ f (φ t x))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
@@ -217,19 +224,21 @@ theorem IsNegativeGradient.mem_unstableSet_inter_stableSet_self_iff (hφ : IsNeg
 
 variable {z : E}
 
-/-- Reversing time turns a negative gradient flow of `f` into a negative gradient flow of `-f`. -/
+/-- Reversing time turns a negative gradient flow of {lean}`f` into a negative gradient flow of
+$`-f`. -/
 theorem IsNegativeGradient.reverse (hφ : IsNegativeGradient φ f) :
     IsNegativeGradient φ.reverse (-f) :=
   isNegativeGradient_iff.2 fun z ↦ by
     simpa only [_root_.Flow.reverse_apply] using (hφ.isIntegralCurve z).comp_neg_neg_gradient
 
 omit [CompleteSpace E] in
-/-- **An energy barrier confines the trajectories of a gradient-like field.** Let `γ` solve
-`γ' = V(γ)`, and let `f` be nonincreasing along it, bounded below there by `m`, and decreasing at
-the rate `c ‖V w‖ ≤ -df_w(V w)` on the open annulus `s < dist w x < r`. If `γ` is within distance
-`s` of `x` at the time `a`, at a value below `m + c * (r - s)`, then it stays in the closed ball of
-radius `r` about `x` at all later times: to cross the annulus it would have to lose at least
-`c * (r - s)` of `f`, more than it has to spare above `m`. -/
+/-- *An energy barrier confines the trajectories of a gradient-like field.* Let {lean}`γ` solve
+$`\gamma' = V(\gamma)`, and let {lean}`f` be nonincreasing along it, bounded below there by
+{lean}`m`, and decreasing at the rate $`c \|V w\| \le -df_w(V w)` on the open annulus
+$`s < \operatorname{dist}(w, x) < r`. If {lean}`γ` is within distance {lean}`s` of {lean}`x` at the
+time {lean}`a`, at a value below $`m + c \cdot (r - s)`, then it stays in the closed ball of radius
+{lean}`r` about {lean}`x` at all later times: to cross the annulus it would have to lose at least
+$`c \cdot (r - s)` of {lean}`f`, more than it has to spare above {lean}`m`. -/
 theorem _root_.IsIntegralCurve.dist_le_of_lt_add_mul {V : E → E} {γ : ℝ → E}
     (hγ : IsIntegralCurve γ (fun _ w ↦ V w)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
     (hdec : ∀ t, fderiv ℝ f (γ t) (V (γ t)) ≤ 0) {s r c m a : ℝ} (hc : 0 ≤ c)
@@ -259,12 +268,13 @@ theorem _root_.IsIntegralCurve.dist_le_of_lt_add_mul {V : E → E} {γ : ℝ →
   linarith [hm b]
 
 omit [CompleteSpace E] in
-/-- **An energy barrier confines stable trajectories of a gradient-like field.** Let the orbit of
-`z` under `φ` solve `γ' = V(γ)`, and let `f` be nonincreasing along it, decreasing at the rate
-`c ‖V w‖ ≤ -df_w(V w)` on the open annulus `s < dist w x < r`. If the orbit converges to `x`,
-starts within distance `s` of `x` and at a value below `f x + c * (r - s)`, then it never leaves
-the closed ball of radius `r` about `x`: to cross the annulus it would have to lose at least
-`c * (r - s)` of `f`, more than it has to spare above its limiting value. -/
+/-- *An energy barrier confines stable trajectories of a gradient-like field.* Let the orbit of
+{lean}`z` under {lean}`φ` solve $`\gamma' = V(\gamma)`, and let {lean}`f` be nonincreasing along it,
+decreasing at the rate $`c \|V w\| \le -df_w(V w)` on the open annulus
+$`s < \operatorname{dist}(w, x) < r`. If the orbit converges to {lean}`x`, starts within distance
+{lean}`s` of {lean}`x` and at a value below {lean}`f x + c * (r - s)`, then it never leaves the
+closed ball of radius {lean}`r` about {lean}`x`: to cross the annulus it would have to lose at least
+$`c \cdot (r - s)` of {lean}`f`, more than it has to spare above its limiting value. -/
 theorem dist_le_of_mem_stableSet_of_isIntegralCurve {V : E → E}
     (hφ : IsIntegralCurve (fun t ↦ φ t z) (fun _ w ↦ V w)) (hz : z ∈ stableSet φ x)
     (hf : ∀ t, DifferentiableAt ℝ f (φ t z)) (hfx : ContinuousAt f x)
@@ -280,12 +290,13 @@ theorem dist_le_of_mem_stableSet_of_isIntegralCurve {V : E → E}
     rwa [φ.map_zero_apply]
 
 omit [CompleteSpace E] in
-/-- **An energy barrier confines unstable trajectories of a gradient-like field.** The
-backward-time counterpart of `Flow.dist_le_of_mem_stableSet_of_isIntegralCurve`: if `f` is
-nonincreasing along the orbit of `z`, which solves `γ' = V(γ)`, and decreases at the rate
-`c ‖V w‖ ≤ -df_w(V w)` on the open annulus `s < dist w x < r`, an orbit converging to `x` in
-backward time that starts within distance `s` of `x` at a value above `f x - c * (r - s)` stays in
-the closed ball of radius `r` about `x` at all nonpositive times. -/
+/-- *An energy barrier confines unstable trajectories of a gradient-like field.* The backward-time
+counterpart of {name}`Flow.dist_le_of_mem_stableSet_of_isIntegralCurve`: if {lean}`f` is
+nonincreasing along the orbit of {lean}`z`, which solves $`\gamma' = V(\gamma)`, and decreases at
+the rate $`c \|V w\| \le -df_w(V w)` on the open annulus $`s < \operatorname{dist}(w, x) < r`, an
+orbit converging to {lean}`x` in backward time that starts within distance {lean}`s` of {lean}`x` at
+a value above {lean}`f x - c * (r - s)` stays in the closed ball of radius {lean}`r` about {lean}`x`
+at all nonpositive times. -/
 theorem dist_le_of_mem_unstableSet_of_isIntegralCurve {V : E → E}
     (hφ : IsIntegralCurve (fun t ↦ φ t z) (fun _ w ↦ V w)) (hz : z ∈ unstableSet φ x)
     (hf : ∀ t, DifferentiableAt ℝ f (φ t z)) (hfx : ContinuousAt f x)
@@ -308,11 +319,12 @@ theorem dist_le_of_mem_unstableSet_of_isIntegralCurve {V : E → E}
         exact hbar w h₁ h₂)
       hzs (by simp only [Pi.neg_apply]; linarith) (neg_nonneg.2 ht)
 
-/-- **An energy barrier confines stable trajectories.** Suppose that `‖∇ f‖ ≥ c` on the open
-annulus `s < dist w x < r`. A trajectory of a negative gradient flow converging to `x` that
-starts within distance `s` of `x` at a value below `f x + c * (r - s)` never leaves the closed
-ball of radius `r` about `x`: to cross the annulus it would have to lose at least `c * (r - s)` of
-`f`, more than it has to spare above its limiting value. -/
+/-- *An energy barrier confines stable trajectories.* Suppose that $`\|\nabla f\| \ge c` on the open
+annulus $`s < \operatorname{dist}(w, x) < r`. A trajectory of a negative gradient flow converging to
+{lean}`x` that starts within distance {lean}`s` of {lean}`x` at a value below
+{lean}`f x + c * (r - s)` never leaves the closed ball of radius {lean}`r` about {lean}`x`: to cross
+the annulus it would have to lose at least $`c \cdot (r - s)` of {lean}`f`, more than it has to
+spare above its limiting value. -/
 theorem IsNegativeGradient.dist_le_of_mem_stableSet (hφ : IsNegativeGradient φ f)
     (hz : z ∈ stableSet φ x) (hf : ∀ t, DifferentiableAt ℝ f (φ t z)) (hfx : ContinuousAt f x)
     {s r c : ℝ} (hc : 0 ≤ c) (hgrad : ∀ w, s < dist w x → dist w x < r → c ≤ ‖∇ f w‖)
@@ -322,11 +334,11 @@ theorem IsNegativeGradient.dist_le_of_mem_stableSet (hφ : IsNegativeGradient φ
     (fun _ ↦ TauCeti.fderiv_apply_neg_gradient_nonpos _ _) hc
     (fun w h₁ h₂ ↦ TauCeti.mul_norm_neg_gradient_le_neg_fderiv (hgrad w h₁ h₂)) hzs hfz ht
 
-/-- **An energy barrier confines unstable trajectories.** The backward-time counterpart of
-`Flow.IsNegativeGradient.dist_le_of_mem_stableSet`: if `‖∇ f‖ ≥ c` on the open annulus
-`s < dist w x < r`, a trajectory converging to `x` in backward time that starts within distance
-`s` of `x` at a value above `f x - c * (r - s)` stays in the closed ball of radius `r` about `x`
-at all nonpositive times. -/
+/-- *An energy barrier confines unstable trajectories.* The backward-time counterpart of
+{name}`Flow.IsNegativeGradient.dist_le_of_mem_stableSet`: if $`\|\nabla f\| \ge c` on the open
+annulus $`s < \operatorname{dist}(w, x) < r`, a trajectory converging to {lean}`x` in backward time
+that starts within distance {lean}`s` of {lean}`x` at a value above {lean}`f x - c * (r - s)` stays
+in the closed ball of radius {lean}`r` about {lean}`x` at all nonpositive times. -/
 theorem IsNegativeGradient.dist_le_of_mem_unstableSet (hφ : IsNegativeGradient φ f)
     (hz : z ∈ unstableSet φ x) (hf : ∀ t, DifferentiableAt ℝ f (φ t z)) (hfx : ContinuousAt f x)
     {s r c : ℝ} (hc : 0 ≤ c) (hgrad : ∀ w, s < dist w x → dist w x < r → c ≤ ‖∇ f w‖)
@@ -339,12 +351,13 @@ theorem IsNegativeGradient.dist_le_of_mem_unstableSet (hφ : IsNegativeGradient 
       (fun w h₁ h₂ ↦ by simpa only [hneg, norm_neg] using hgrad w h₁ h₂) hzs
       (by simp only [Pi.neg_apply]; linarith) (neg_nonneg.2 ht)
 
-/-- **An energy barrier confines connecting trajectories.** Let `γ` be a negative gradient
-trajectory of `f` from `p` to `q`, along which `f` is differentiable, with `f` continuous at `p`
-and `q`, and suppose that `‖∇ f‖ ≥ c` on the open annulus `s < dist w x < r`. If `p` lies within
-distance `s` of `x` and the energy `f p - f q` of `γ` is less than `c * (r - s)`, then `γ` stays in
-the closed ball of radius `r` about `x`: it starts in the ball of radius `s`, and leaving the ball
-of radius `r` would cost more energy than it has. -/
+/-- *An energy barrier confines connecting trajectories.* Let {lean}`γ` be a negative gradient
+trajectory of {lean}`f` from {lean}`p` to {lean}`q`, along which {lean}`f` is differentiable, with
+{lean}`f` continuous at {lean}`p` and {lean}`q`, and suppose that $`\|\nabla f\| \ge c` on the open
+annulus $`s < \operatorname{dist}(w, x) < r`. If {lean}`p` lies within distance {lean}`s` of
+{lean}`x` and the energy {lean}`f p - f q` of {lean}`γ` is less than $`c \cdot (r - s)`, then
+{lean}`γ` stays in the closed ball of radius {lean}`r` about {lean}`x`: it starts in the ball of
+radius {lean}`s`, and leaving the ball of radius {lean}`r` would cost more energy than it has. -/
 theorem _root_.IsIntegralCurve.dist_le_of_sub_lt_mul {γ : ℝ → E}
     (hγ : IsIntegralCurve γ (fun _ w ↦ -∇ f w)) (hf : ∀ t, DifferentiableAt ℝ f (γ t))
     (hfp : ContinuousAt f p) (hfq : ContinuousAt f q) (hp : Tendsto γ atBot (𝓝 p))

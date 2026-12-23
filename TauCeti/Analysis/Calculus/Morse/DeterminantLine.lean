@@ -9,70 +9,76 @@ public import TauCeti.Analysis.Calculus.Morse.LinearizedTransversality
 public import TauCeti.Analysis.ODE.TrajectoryOperator.DeterminantLine
 import TauCeti.Analysis.Calculus.Morse.RegularLevel
 import TauCeti.LinearAlgebra.LinearMap.DomRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of the linearized operator along a gradient trajectory
 
-Let `f` be a `C²` function with globally Lipschitz gradient on a finite-dimensional real inner
-product space `E`, `φ` its negative-gradient flow, and `y` a point on a trajectory running from a
-nondegenerate critical point `p` at `-∞` to a nondegenerate critical point `q` at `+∞`. Along
-`s ↦ φ s y` the linearized operator is the trajectory operator
+Let $`f` be a $`C^2` function with globally Lipschitz gradient on a finite-dimensional real inner
+product space $`E`, $`\varphi` its negative-gradient flow, and $`y` a point on a trajectory running
+from a nondegenerate critical point $`p` at $`-\infty` to a nondegenerate critical point $`q` at
+$`+\infty`. Along $`s \mapsto \varphi s y` the linearized operator is the trajectory operator
 
-`D ξ = ξ' + Hess f(φ s y) ξ : W^{1,2}(ℝ, E) → L²(ℝ, E)`,
+$`D \xi = \xi' + \operatorname{Hess} f(\varphi(s, y)) \xi : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`,
 
-whose determinant line `det (ker D) ⊗ (det (coker D))^*` carries the orientations of the
-functional-analytic construction of Morse homology. The finite-dimensional construction orients
-the trajectories instead through orientations of the unstable manifold `W^u(p)`, the stable
-manifold `W^s(q)` and `E`. This file identifies the two.
+whose determinant line $`\det(\ker D) \otimes (\det(\operatorname{coker} D))^*` carries the
+orientations of the functional-analytic construction of Morse homology. The finite-dimensional
+construction orients the trajectories instead through orientations of the unstable manifold
+$`W^u(p)`, the stable manifold $`W^s(q)` and $`E`. This file identifies the two.
 
-The general identification `TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv` expresses the
-determinant line of a trajectory operator through the initial values `U⁻` and `S⁺` of the
-solutions of `v' + A v = 0` decaying in backward and in forward time. For the linearization of the
-gradient flow these are the tangent spaces `T_y W^u(p)` and `T_y W^s(q)`
-(`squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow` and its forward-time
-analogue, in the namespace `TauCeti.IsNondegenerateCriticalPoint`), so that:
+The general identification {name}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv` expresses
+the determinant line of a trajectory operator through the initial values $`U^-` and $`S^+` of the
+solutions of $`v' + A v = 0` decaying in backward and in forward time. For the linearization of the
+gradient flow these are the tangent spaces $`T_y W^u(p)` and $`T_y W^s(q)`
+({name (full := TauCeti.IsNondegenerateCriticalPoint.squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow)}`squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow`
+and its forward-time analogue, in the namespace {name}`TauCeti.IsNondegenerateCriticalPoint`), so
+that:
 
-* evaluation at time `0` identifies `ker D` with `T_y W^u(p) ∩ T_y W^s(q)`
-  (`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`);
-* `det D ≃ det T_y W^u(p) ⊗ det T_y W^s(q) ⊗ (det E)^*`
-  (`TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv`);
-* where `W^u(p)` and `W^s(q)` are transverse at `y`, which makes `D` onto,
-  `det (ker D) ⊗ det E ≃ det T_y W^u(p) ⊗ det T_y W^s(q)`
-  (`TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv`).
+* evaluation at time $`0` identifies $`\ker D` with $`T_y W^u(p) \cap T_y W^s(q)`
+  ({forward}`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`);
+* $`\det D \simeq \det T_y W^u(p) \otimes \det T_y W^s(q) \otimes (\det E)^*`
+  ({forward}`TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv`);
+* where $`W^u(p)` and $`W^s(q)` are transverse at $`y`, which makes $`D` onto,
+  $`\det(\ker D) \otimes \det E \simeq \det T_y W^u(p) \otimes \det T_y W^s(q)`
+  ({forward}`TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv`).
 
-The kernel of `D` contains the infinitesimal translation of the trajectory, whose value at time
-`0` is the velocity `-∇f y`, so `ker D` is not yet the tangent space of the space of
-unparametrized trajectories. For `p ≠ q` the differential `df_y` does not vanish on the velocity,
-and the short exact sequence
+The kernel of $`D` contains the infinitesimal translation of the trajectory, whose value at time
+$`0` is the velocity $`-\nabla f y`, so $`\ker D` is not yet the tangent space of the space of
+unparametrized trajectories. For $`p \ne q` the differential $`df_y` does not vanish on the
+velocity, and the short exact sequence
 
-`0 → T_y W^u(p) ∩ T_y W^s(q) ∩ ker df_y → T_y W^u(p) ∩ T_y W^s(q) → ℝ → 0`
+$`0 \to T_y W^u(p) \cap T_y W^s(q) \cap \ker df_y \to T_y W^u(p) \cap T_y W^s(q) \to \mathbb{R} \to 0`
 
-with second map `df_y` splits off this translation factor:
-`det (T_y W^u(p) ∩ T_y W^s(q) ∩ ker df_y) ⊗ det ℝ ≃ det (T_y W^u(p) ∩ T_y W^s(q))`
-(`TauCeti.detLineUnstableSetInterStableSetLevelEquiv`), which `det (ker D)` is identified with
-through `TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`. Under transversality the first factor
-is the tangent space of the level slice `W^u(p) ∩ W^s(q) ∩ {f = f y}`
-(`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`),
-which is the space of unparametrized trajectories. The level factor comes first and the factor `ℝ`
-is read through `df_y`, so its positive direction is `∇f y`, opposite to the velocity
-(`TauCeti.coe_detLineUnstableSetInterStableSetLevelEquiv_tmul`). This is the order
-`T W^u(p) = T 𝓜(p, q) ⊕ ℝ (-X) ⊕ T W^u(q)`, with `X` the velocity of the flow, in which
-`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation` orients the spaces of trajectories on
-manifolds.
+with second map $`df_y` splits off this translation factor:
+$`\det (T_y W^u(p) \cap T_y W^s(q) \cap \ker df_y) \otimes \det \mathbb{R} \simeq \det (T_y W^u(p) \cap T_y W^s(q))`
+({forward}`TauCeti.detLineUnstableSetInterStableSetLevelEquiv`), which $`\det(\ker D)` is identified
+with through {forward}`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`. Under transversality the
+first factor is the tangent space of the level slice $`W^u(p) \cap W^s(q) \cap \{f = f(y)\}`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.TrajectorySpace")}`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`),
+which is the space of unparametrized trajectories. The level factor comes first and the factor
+$`\mathbb{R}` is read through $`df_y`, so its positive direction is $`\nabla f y`, opposite to the
+velocity ({forward}`TauCeti.coe_detLineUnstableSetInterStableSetLevelEquiv_tmul`). This is the order
+$`T W^u(p) = T \mathcal{M}(p, q) \oplus \mathbb{R} (-X) \oplus T W^u(q)`, with $`X` the velocity of
+the flow, in which
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.TrajectoryOrientation")}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`
+orients the spaces of trajectories on manifolds.
 
 ## Main definitions
 
-* `TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`: `ker D ≃ T_y W^u(p) ∩ T_y W^s(q)`.
-* `TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv`:
-  `det D ≃ det T_y W^u(p) ⊗ det T_y W^s(q) ⊗ (det E)^*`.
-* `TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv`: for transverse `W^u(p)` and
-  `W^s(q)`, `det (ker D) ⊗ det E ≃ det T_y W^u(p) ⊗ det T_y W^s(q)`.
-* `TauCeti.detLineUnstableSetInterStableSetLevelEquiv`: for `p ≠ q`,
-  `det (T_y W^u(p) ∩ T_y W^s(q) ∩ ker df_y) ⊗ det ℝ ≃ det (T_y W^u(p) ∩ T_y W^s(q))`.
+* {forward}`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv`:
+  $`\ker D \simeq T_y W^u(p) \cap T_y W^s(q)`.
+* {forward}`TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv`:
+  $`\det D \simeq \det T_y W^u(p) \otimes \det T_y W^s(q) \otimes (\det E)^*`.
+* {forward}`TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv`: for transverse $`W^u(p)` and
+  $`W^s(q)`, $`\det(\ker D) \otimes \det E \simeq \det T_y W^u(p) \otimes \det T_y W^s(q)`.
+* {forward}`TauCeti.detLineUnstableSetInterStableSetLevelEquiv`: for $`p \ne q`,
+  $`\det (T_y W^u(p) \cap T_y W^s(q) \cap \ker df_y) \otimes \det \mathbb{R} \simeq \det (T_y W^u(p) \cap T_y W^s(q))`.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the linearized operator along a
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the linearized operator along a
   gradient trajectory) and Section 3.1 (orientations through determinant lines).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.2 (the translation action and its quotient).
@@ -91,12 +97,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {f : E → ℝ} {K : ℝ≥0} {p q y : E}
   {AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- **The kernel of the linearized operator is the common tangent space.** Let `y` lie on a
-trajectory of the negative-gradient flow `φ` from a nondegenerate critical point `p` to a
-nondegenerate critical point `q` of a `C²` function with globally Lipschitz gradient. Evaluation at
-time `0` identifies the kernel of `ξ ↦ ξ' + Hess f(φ s y) ξ` on `W^{1,2}(ℝ, E)` with the
-intersection `T_y W^u(p) ∩ T_y W^s(q)` of the tangent spaces of the unstable set of `p` and the
-stable set of `q` (`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv_apply`). -/
+/-- *The kernel of the linearized operator is the common tangent space.* Let {lean}`y` lie on a
+trajectory of the negative-gradient flow $`\varphi` from a nondegenerate critical point {lean}`p` to
+a nondegenerate critical point {lean}`q` of a $`C^2` function with globally Lipschitz gradient.
+Evaluation at time $`0` identifies the kernel of
+$`\xi \mapsto \xi' + \operatorname{Hess} f(\varphi(s, y)) \xi` on $`W^{1,2}(\mathbb{R}, E)` with the
+intersection $`T_y W^u(p) \cap T_y W^s(q)` of the tangent spaces of the unstable set of {lean}`p`
+and the stable set of {lean}`q`
+({forward}`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv_apply`). -/
 def kerTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -112,7 +120,7 @@ def kerTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCriticalPoint
       rw [hp.squareIntegrableSolutionsOn_Iio_hessianOperator_negativeGradientFlow hfs hf hyu,
         hq.squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow hfs hf hys])
 
-/-- `TauCeti.kerTrajectoryOperatorHessianOperatorEquiv` evaluates at time `0` any continuous
+/-- {name}`TauCeti.kerTrajectoryOperatorHessianOperatorEquiv` evaluates at time $`0` any continuous
 representative of the value of a kernel element. -/
 theorem kerTrajectoryOperatorHessianOperatorEquiv_apply (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -127,13 +135,14 @@ theorem kerTrajectoryOperatorHessianOperatorEquiv_apply (hp : IsNondegenerateCri
     (kerTrajectoryOperatorHessianOperatorEquiv hp hq hfs hf hyu hys hAL u : E) = v 0 :=
   WeakDerivStep.kerTrajectoryOperatorInfEquiv_apply _ AL hAL u hv huv
 
-/-- **The determinant line of the linearized operator.** Let `y` lie on a trajectory from a
-nondegenerate critical point `p` to a nondegenerate critical point `q` of a `C²` function with
-globally Lipschitz gradient. The determinant line `det (ker D) ⊗ (det (coker D))^*` of the
-linearized operator `D ξ = ξ' + Hess f(φ s y) ξ` is identified with
-`det T_y W^u(p) ⊗ det T_y W^s(q) ⊗ (det E)^*`. This is
-`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`, whose spaces of decaying solutions are the
-tangent spaces of the unstable set of `p` and of the stable set of `q`. -/
+/-- *The determinant line of the linearized operator.* Let {lean}`y` lie on a trajectory from a
+nondegenerate critical point {lean}`p` to a nondegenerate critical point {lean}`q` of a $`C^2`
+function with globally Lipschitz gradient. The determinant line
+$`\det(\ker D) \otimes (\det(\operatorname{coker} D))^*` of the linearized operator
+$`D \xi = \xi' + \operatorname{Hess} f(\varphi(s, y)) \xi` is identified with
+$`\det T_y W^u(p) \otimes \det T_y W^s(q) \otimes (\det E)^*`. This is
+{name}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`, whose spaces of decaying solutions are
+the tangent spaces of the unstable set of {lean}`p` and of the stable set of {lean}`q`. -/
 def detLineTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -160,10 +169,10 @@ def detLineTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCriticalP
       (LinearEquiv.detLineCongr (LinearEquiv.ofEq _ _
         (hq.squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow hfs hf hys))))
 
-/-- `TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv` applies
-`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`, whose value on `x ⊗ φ` is
-`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv_tmul`, and then reads the spaces of decaying
-solutions as the tangent spaces `T_y W^u(p)` and `T_y W^s(q)`. -/
+/-- {name}`TauCeti.detLineTrajectoryOperatorHessianOperatorEquiv` applies
+{name}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`, whose value on $`x \otimes \varphi` is
+{name}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv_tmul`, and then reads the spaces of
+decaying solutions as the tangent spaces $`T_y W^u(p)` and $`T_y W^s(q)`. -/
 theorem detLineTrajectoryOperatorHessianOperatorEquiv_tmul (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -186,15 +195,16 @@ theorem detLineTrajectoryOperatorHessianOperatorEquiv_tmul (hp : IsNondegenerate
           (tendsto_hessianOperator_negativeGradientFlow_atTop hfs hf hys) AL hAL (x ⊗ₜ φ)) :=
   (rfl)
 
-/-- **The determinant line of a transverse linearized operator.** Let `y` lie on a trajectory from
-a nondegenerate critical point `p` to a nondegenerate critical point `q` of a `C²` function with
-globally Lipschitz gradient, at which the unstable set of `p` and the stable set of `q` are
-transverse, so that the linearized operator `D` is onto. Then `det (ker D) ⊗ det E` is identified
-with `det T_y W^u(p) ⊗ det T_y W^s(q)`. This is
-`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`, through the identification of `ker D`
-with the intersection of the spaces of decaying solutions and the short exact sequence
-`0 → T_y W^u(p) ∩ T_y W^s(q) → T_y W^u(p) × T_y W^s(q) → E → 0`, whose spaces of decaying
-solutions are the tangent spaces of the unstable set of `p` and of the stable set of `q`. -/
+/-- *The determinant line of a transverse linearized operator.* Let {lean}`y` lie on a trajectory
+from a nondegenerate critical point {lean}`p` to a nondegenerate critical point {lean}`q` of a
+$`C^2` function with globally Lipschitz gradient, at which the unstable set of {lean}`p` and the
+stable set of {lean}`q` are transverse, so that the linearized operator $`D` is onto. Then
+$`\det(\ker D) \otimes \det E` is identified with $`\det T_y W^u(p) \otimes \det T_y W^s(q)`. This
+is {name}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`, through the identification of
+$`\ker D` with the intersection of the spaces of decaying solutions and the short exact sequence
+$`0 \to T_y W^u(p) \cap T_y W^s(q) \to T_y W^u(p) \times T_y W^s(q) \to E \to 0`, whose spaces of
+decaying solutions are the tangent spaces of the unstable set of {lean}`p` and of the stable set of
+{lean}`q`. -/
 def detLineKerTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
@@ -218,10 +228,10 @@ def detLineKerTrajectoryOperatorHessianOperatorEquiv (hp : IsNondegenerateCritic
       (LinearEquiv.detLineCongr (LinearEquiv.ofEq _ _
         (hq.squareIntegrableSolutionsOn_Ioi_hessianOperator_negativeGradientFlow hfs hf hys)))
 
-/-- `TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv` applies
-`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`, whose value on `x ⊗ z` is
-`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv_tmul`, and then reads the spaces of
-decaying solutions as the tangent spaces `T_y W^u(p)` and `T_y W^s(q)`. -/
+/-- {name}`TauCeti.detLineKerTrajectoryOperatorHessianOperatorEquiv` applies
+{name}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`, whose value on $`x \otimes z` is
+{name}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv_tmul`, and then reads the spaces of
+decaying solutions as the tangent spaces $`T_y W^u(p)` and $`T_y W^s(q)`. -/
 theorem detLineKerTrajectoryOperatorHessianOperatorEquiv_tmul
     (hp : IsNondegenerateCriticalPoint f p)
     (hq : IsNondegenerateCriticalPoint f q) (hfs : ContDiff ℝ 2 f) (hf : LipschitzWith K (∇ f))
@@ -245,8 +255,9 @@ theorem detLineKerTrajectoryOperatorHessianOperatorEquiv_tmul
           (x ⊗ₜ z)) :=
   (rfl)
 
-/-- At a point `y` of a nonconstant connecting trajectory, `df_y` is onto on
-`T_y W^u(p) ∩ T_y W^s(q)`: the velocity `-∇f y` lies there and `df_y (-∇f y) = -‖∇f y‖² ≠ 0`. -/
+/-- At a point {lean}`y` of a nonconstant connecting trajectory, $`df_y` is onto on
+$`T_y W^u(p) \cap T_y W^s(q)`: the velocity $`-\nabla f y` lies there and
+$`df_y(-\nabla f(y)) = -\|\nabla f(y)\|^2 \ne 0`. -/
 private theorem surjective_domRestrict_fderiv (hf : LipschitzWith K (∇ f)) (hpq : p ≠ q)
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
     (hys : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -262,16 +273,18 @@ private theorem surjective_domRestrict_fderiv (hf : LipschitzWith K (∇ f)) (hp
     Submodule.subset_span (tangentConeAt_mono inter_subset_right hv)⟩
   simpa [← inner_gradient_left] using h0
 
-/-- **Splitting the translation direction off the common tangent space.** Let `y` lie on a
-trajectory from a nondegenerate critical point `p` to a different nondegenerate critical point `q`
-of a function with globally Lipschitz gradient. The short exact sequence
-`0 → T_y W^u(p) ∩ T_y W^s(q) ∩ ker df_y → T_y W^u(p) ∩ T_y W^s(q) → ℝ → 0`, whose second map is
-`df_y`, identifies `det (T_y W^u(p) ∩ T_y W^s(q) ∩ ker df_y) ⊗ det ℝ` with
-`det (T_y W^u(p) ∩ T_y W^s(q))` (`TauCeti.detLineShortExactEquiv`). The map `df_y` is onto because
-it does not vanish on the velocity `-∇f y`, which is tangent to `W^u(p) ∩ W^s(q)`. When `W^u(p)`
-and `W^s(q)` are transverse at `y`, the first factor is the tangent space of the level slice
-`W^u(p) ∩ W^s(q) ∩ {f = f y}`
-(`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`). -/
+/-- *Splitting the translation direction off the common tangent space.* Let {lean}`y` lie on a
+trajectory from a nondegenerate critical point {lean}`p` to a different nondegenerate critical point
+{lean}`q` of a function with globally Lipschitz gradient. The short exact sequence
+$`0 \to T_y W^u(p) \cap T_y W^s(q) \cap \ker df_y \to T_y W^u(p) \cap T_y W^s(q) \to \mathbb{R} \to 0`,
+whose second map is $`df_y`, identifies
+$`\det (T_y W^u(p) \cap T_y W^s(q) \cap \ker df_y) \otimes \det \mathbb{R}` with
+$`\det (T_y W^u(p) \cap T_y W^s(q))` ({name}`TauCeti.detLineShortExactEquiv`). The map $`df_y` is
+onto because it does not vanish on the velocity $`-\nabla f y`, which is tangent to
+$`W^u(p) \cap W^s(q)`. When $`W^u(p)` and $`W^s(q)` are transverse at {lean}`y`, the first factor is
+the tangent space of the level slice $`W^u(p) \cap W^s(q) \cap \{f = f(y)\}`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.TrajectorySpace")}`TauCeti.IsNondegenerateCriticalPoint.span_tangentConeAt_unstableSet_inter_stableSet_level`).
+-/
 def detLineUnstableSetInterStableSetLevelEquiv (hf : LipschitzWith K (∇ f)) (hpq : p ≠ q)
     (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
     (hys : y ∈ Flow.stableSet (negativeGradientFlow f hf) q) :
@@ -287,10 +300,11 @@ def detLineUnstableSetInterStableSetLevelEquiv (hf : LipschitzWith K (∇ f)) (h
       (LinearMap.exact_inclusion_inf_ker_domRestrict _ (fderiv ℝ f y : E →ₗ[ℝ] ℝ))
       (surjective_domRestrict_fderiv hf hpq hyu hys)
 
-/-- **The value of the translation splitting.** Let `w` be a vector of
-`T_y W^u(p) ∩ T_y W^s(q)` with `df_y w = 1`, such as `‖∇f y‖⁻² • ∇f y`, opposite to the velocity.
-Then `TauCeti.detLineUnstableSetInterStableSetLevelEquiv` sends `(u₁ ∧ ⋯ ∧ uₖ) ⊗ 1` to
-`u₁ ∧ ⋯ ∧ uₖ ∧ w`: the level factor first, then the translation direction, read through `df_y`. -/
+/-- *The value of the translation splitting.* Let {lean}`w` be a vector of
+$`T_y W^u(p) \cap T_y W^s(q)` with $`df_y w = 1`, such as $`\|\nabla f(y)\|^{-2} \cdot \nabla f(y)`,
+opposite to the velocity. Then {name}`TauCeti.detLineUnstableSetInterStableSetLevelEquiv` sends
+$`(u_1 \land \cdots \land u_k) \otimes 1` to $`u_1 \land \cdots \land u_k \land w`: the level factor
+first, then the translation direction, read through $`df_y`. -/
 theorem coe_detLineUnstableSetInterStableSetLevelEquiv_tmul (hf : LipschitzWith K (∇ f))
     (hpq : p ≠ q) (hyu : y ∈ Flow.unstableSet (negativeGradientFlow f hf) p)
     (hys : y ∈ Flow.stableSet (negativeGradientFlow f hf) q)

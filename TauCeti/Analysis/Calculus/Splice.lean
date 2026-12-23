@@ -10,42 +10,52 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 public import TauCeti.Analysis.Calculus.MeanValue
 public import TauCeti.Analysis.Convex.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splicing two maps with a cutoff along a linear functional
 
-Let `k l : X → Y` be maps between real normed spaces, `π : X →L[ℝ] ℝ` a continuous linear
-functional and `δ > 0` a scale. The splice `TauCeti.spliceAlong π k l δ` is the convex combination
-`x ↦ k x + χ (δ⁻¹ π x) • (l x - k x)`, where `χ = TauCeti.spliceCutoff` is a fixed smooth cutoff
-which is `1` on `[-1, 1]`, vanishes off `(-2, 2)` and takes values in `[0, 1]`. It is `l` where
-`|π x| ≤ δ` and `k` where `2 δ ≤ |π x|`, it stays in every convex set containing the values of `k`
-and `l`, and it is as smooth as `k` and `l`.
+Let $`k l : X \to Y` be maps between real normed spaces, $`\pi : X \to \mathbb{R}` a continuous
+linear functional and $`\delta > 0` a scale. The splice
+{forward_lean}`TauCeti.spliceAlong π k l δ` is the convex combination
+$`x \mapsto k x + \chi(\delta^{-1} \pi x) \cdot (l x - k x)`, where
+{forward_lean}`χ = TauCeti.spliceCutoff` is a fixed smooth cutoff which is $`1` on $`[-1, 1]`,
+vanishes off $`(-2, 2)` and takes values in $`[0, 1]`. It is $`l` where $`|\pi x| \le \delta` and
+$`k` where $`2 \delta \le |\pi x|`, it stays in every convex set containing the values of $`k` and
+$`l`, and it is as smooth as $`k` and $`l`.
 
-The derivative of the splice is controlled uniformly in the scale. Suppose `‖π‖ ≤ 1`. If the
-derivatives of `k` and `l` at `x` are within `ε` of a linear map `A`, and
-`‖l x - k x‖ ≤ 2 ε |π x|`, then the splice has derivative within `(3 + 4 B) ε` of `A` at `x`, where
-`B` bounds the derivative of the cutoff (`TauCeti.exists_hasFDerivAt_spliceAlong_sub_le`). The
-hypothesis on `l x - k x` holds by the mean value inequality when the two maps agree at a point `y`
-with `‖x - y‖ = |π x|` (`Convex.norm_sub_le_of_norm_hasFDerivWithin_sub_le` in
-`TauCeti.Analysis.Calculus.MeanValue`); the derivative `δ⁻¹ χ' (δ⁻¹ π x) • π` of the cutoff has
-norm at most `δ⁻¹ B ‖π‖ ≤ δ⁻¹ B`, but only meets `l x - k x` where `|π x| ≤ 2 δ`.
+The derivative of the splice is controlled uniformly in the scale. Suppose $`\|\pi\| \le 1`. If the
+derivatives of $`k` and $`l` at $`x` are within $`\varepsilon` of a linear map $`A`, and
+$`\|l x - k x\| \le 2 \varepsilon |\pi x|`, then the splice has derivative within
+$`(3 + 4 B) \varepsilon` of $`A` at $`x`, where $`B` bounds the derivative of the cutoff
+({forward}`TauCeti.exists_hasFDerivAt_spliceAlong_sub_le`). The hypothesis on $`l x - k x` holds by
+the mean value inequality when the two maps agree at a point $`y` with $`\|x - y\| = |\pi x|`
+({name}`Convex.norm_sub_le_of_norm_hasFDerivWithin_sub_le` in
+{module}`TauCeti.Analysis.Calculus.MeanValue`); the derivative
+$`\delta^{-1} \chi'(\delta^{-1} \pi x) \cdot \pi` of the cutoff has norm at most
+$`\delta^{-1} B \|\pi\| \le \delta^{-1} B`, but only meets $`l x - k x` where
+$`|\pi x| \le 2 \delta`.
 
 This is the device used to straighten an embedding near a point or a line: there the two maps are
 the embedding and a model agreeing with it to first order, read in a chart.
 
 ## Main definitions
 
-* `TauCeti.spliceCutoff`: the fixed smooth cutoff on the line.
-* `TauCeti.spliceAlong`: the splice of two maps along a linear functional at a given scale.
+* {forward}`TauCeti.spliceCutoff`: the fixed smooth cutoff on the line.
+* {forward}`TauCeti.spliceAlong`: the splice of two maps along a linear functional at a given scale.
 
 ## Main results
 
-* `TauCeti.spliceAlong_of_abs_le`, `TauCeti.spliceAlong_of_le_abs`: the splice is `l` near the
-  kernel of `π` and `k` away from it.
-* `TauCeti.spliceAlong_mem`, `TauCeti.contDiffOn_spliceAlong`: convexity and smoothness.
-* `TauCeti.exists_hasFDerivAt_spliceAlong_sub_le`: the uniform derivative estimate.
-* `TauCeti.injOn_and_injective_fderiv_spliceAlong_fst`: injectivity and injective derivative
-  for splices across a strip whose derivatives stay close to a linear map with a left inverse.
+* {forward}`TauCeti.spliceAlong_of_abs_le`, {forward}`TauCeti.spliceAlong_of_le_abs`: the splice is
+  $`l` near the kernel of $`\pi` and $`k` away from it.
+* {forward}`TauCeti.spliceAlong_mem`, {forward}`TauCeti.contDiffOn_spliceAlong`: convexity and
+  smoothness.
+* {forward}`TauCeti.exists_hasFDerivAt_spliceAlong_sub_le`: the uniform derivative estimate.
+* {forward}`TauCeti.injOn_and_injective_fderiv_spliceAlong_fst`: injectivity and injective
+  derivative for splices across a strip whose derivatives stay close to a linear map with a left
+  inverse.
 -/
 
 public section
@@ -59,27 +69,27 @@ namespace TauCeti
 
 /-! ### The cutoff -/
 
-/-- A fixed smooth cutoff on the line: it is `1` on `[-1, 1]`, vanishes off `(-2, 2)`, and takes
-values in `[0, 1]`. -/
+/-- A fixed smooth cutoff on the line: it is $`1` on $`[-1, 1]`, vanishes off $`(-2, 2)`, and takes
+values in $`[0, 1]`. -/
 def spliceCutoff : ℝ → ℝ :=
   (⟨1, 2, one_pos, one_lt_two⟩ : ContDiffBump (0 : ℝ))
 
-/-- The cutoff is `1` on `[-1, 1]`. -/
+/-- The cutoff is $`1` on $`[-1, 1]`. -/
 @[simp]
 theorem spliceCutoff_eq_one {x : ℝ} (hx : |x| ≤ 1) : spliceCutoff x = 1 :=
   ContDiffBump.one_of_mem_closedBall _ (by simpa [Real.dist_eq] using hx)
 
-/-- The cutoff vanishes off `(-2, 2)`. -/
+/-- The cutoff vanishes off $`(-2, 2)`. -/
 @[simp]
 theorem spliceCutoff_eq_zero {x : ℝ} (hx : 2 ≤ |x|) : spliceCutoff x = 0 :=
   ContDiffBump.zero_of_le_dist _ (by simpa [Real.dist_eq] using hx)
 
-/-- The cutoff is `1` at `y / ε` when `|y| ≤ ε`. -/
+/-- The cutoff is $`1` at $`y / \varepsilon` when $`|y| \le \varepsilon`. -/
 theorem spliceCutoff_div_eq_one {ε y : ℝ} (hε : 0 < ε) (hy : |y| ≤ ε) :
     spliceCutoff (y / ε) = 1 :=
   spliceCutoff_eq_one (by rwa [abs_div, abs_of_pos hε, div_le_one hε])
 
-/-- The cutoff vanishes at `y / ε` when `2 ε ≤ |y|`. -/
+/-- The cutoff vanishes at $`y / \varepsilon` when $`2 \varepsilon \le |y|`. -/
 theorem spliceCutoff_div_eq_zero {ε y : ℝ} (hε : 0 < ε) (hy : 2 * ε ≤ |y|) :
     spliceCutoff (y / ε) = 0 :=
   spliceCutoff_eq_zero (by rwa [abs_div, abs_of_pos hε, le_div_iff₀ hε])
@@ -87,10 +97,10 @@ theorem spliceCutoff_div_eq_zero {ε y : ℝ} (hε : 0 < ε) (hy : 2 * ε ≤ |y
 /-- The cutoff is nonnegative. -/
 theorem spliceCutoff_nonneg (x : ℝ) : 0 ≤ spliceCutoff x := ContDiffBump.nonneg _
 
-/-- The cutoff is at most `1`. -/
+/-- The cutoff is at most $`1`. -/
 theorem spliceCutoff_le_one (x : ℝ) : spliceCutoff x ≤ 1 := ContDiffBump.le_one _
 
-/-- The cutoff takes values in `[0, 1]`. -/
+/-- The cutoff takes values in $`[0, 1]`. -/
 theorem spliceCutoff_mem_Icc (x : ℝ) : spliceCutoff x ∈ Icc (0 : ℝ) 1 :=
   ⟨spliceCutoff_nonneg x, spliceCutoff_le_one x⟩
 
@@ -101,7 +111,7 @@ theorem contDiff_spliceCutoff {n : ℕ∞} : ContDiff ℝ n spliceCutoff := Cont
 theorem hasCompactSupport_spliceCutoff : HasCompactSupport spliceCutoff :=
   ContDiffBump.hasCompactSupport _
 
-/-- The derivative of the cutoff vanishes off `[-2, 2]`. -/
+/-- The derivative of the cutoff vanishes off $`[-2, 2]`. -/
 @[simp]
 theorem deriv_spliceCutoff_eq_zero {x : ℝ} (hx : 2 < |x|) : deriv spliceCutoff x = 0 := by
   have h : spliceCutoff =ᶠ[nhds x] fun _ => (0 : ℝ) := by
@@ -119,9 +129,10 @@ theorem exists_abs_deriv_spliceCutoff_le : ∃ B, ∀ x, |deriv spliceCutoff x| 
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y]
 
-/-- The map `k` with its values near the kernel of `π` replaced by those of `l`: the convex
-combination of `k x` and `l x` with weight the cutoff `spliceCutoff` at scale `δ` along `π`. It is
-`l` where `|π x| ≤ δ` and `k` where `2 δ ≤ |π x|`. -/
+/-- The map {lean}`k` with its values near the kernel of {lean}`π` replaced by those of {lean}`l`:
+the convex combination of {lean}`k x` and {lean}`l x` with weight the cutoff {name}`spliceCutoff` at
+scale {lean}`δ` along {lean}`π`. It is {lean}`l` where {lean}`|π x| ≤ δ` and {lean}`k` where
+$`2 \delta \le |\pi x|`. -/
 def spliceAlong (π : X →L[ℝ] ℝ) (k l : X → Y) (δ : ℝ) (x : X) : Y :=
   k x + spliceCutoff (δ⁻¹ * π x) • (l x - k x)
 
@@ -132,13 +143,13 @@ theorem spliceAlong_apply :
     spliceAlong π k l δ x = k x + spliceCutoff (δ⁻¹ * π x) • (l x - k x) := by
   rw [spliceAlong]
 
-/-- Where `2 δ ≤ |π x|`, the spliced map is `k`. -/
+/-- Where $`2 \delta \le |\pi x|`, the spliced map is {lean}`k`. -/
 @[simp]
 theorem spliceAlong_of_le_abs (hδ : 0 < δ) (hx : 2 * δ ≤ |π x|) : spliceAlong π k l δ x = k x := by
   rw [spliceAlong, spliceCutoff_eq_zero, zero_smul, add_zero]
   rwa [abs_mul, abs_inv, abs_of_pos hδ, le_inv_mul_iff₀ hδ, mul_comm]
 
-/-- Where `|π x| ≤ δ`, the spliced map is `l`. -/
+/-- Where {lean}`|π x| ≤ δ`, the spliced map is {lean}`l`. -/
 @[simp]
 theorem spliceAlong_of_abs_le (hx : |π x| ≤ δ) : spliceAlong π k l δ x = l x := by
   rw [spliceAlong, spliceCutoff_eq_one, one_smul, add_sub_cancel]
@@ -147,7 +158,7 @@ theorem spliceAlong_of_abs_le (hx : |π x| ≤ δ) : spliceAlong π k l δ x = l
     simp
   · rwa [abs_mul, abs_inv, abs_of_pos hδ, inv_mul_le_iff₀ hδ, mul_one]
 
-/-- Where `k` and `l` agree, the spliced map is their common value. -/
+/-- Where {lean}`k` and {lean}`l` agree, the spliced map is their common value. -/
 @[simp]
 theorem spliceAlong_of_eq (hx : k x = l x) : spliceAlong π k l δ x = k x := by
   rw [spliceAlong, hx, sub_self, smul_zero, add_zero]
@@ -179,11 +190,12 @@ theorem hasFDerivAt_spliceAlong {k' l' : X →L[ℝ] Y} (hk : HasFDerivAt k k' x
     rwa [smul_smul, mul_comm] at h
   exact hk.add (hc.smul (hl.sub hk))
 
-/-- **The derivative of a spliced map.** If the derivatives of `k` and `l` at `x` are within `ε` of
-a linear map `A`, `‖l x - k x‖ ≤ 2 ε |π x|` and `B` bounds the derivative of the cutoff, then at
-every scale `δ` the spliced map has derivative within `(3 + 4 B) ε` of `A` at `x`, for a
-functional `π` of norm at most `1`. The derivative `δ⁻¹ χ' (δ⁻¹ π x) • π` of the cutoff only
-meets `l x - k x` where `|π x| ≤ 2 |δ|`. -/
+/-- *The derivative of a spliced map.* If the derivatives of {lean}`k` and {lean}`l` at {lean}`x`
+are within {lean}`ε` of a linear map {lean}`A`, $`\|l x - k x\| \le 2 \varepsilon |\pi x|` and
+{lean}`B` bounds the derivative of the cutoff, then at every scale {lean}`δ` the spliced map has
+derivative within $`(3 + 4 B) \varepsilon` of {lean}`A` at {lean}`x`, for a functional {lean}`π` of
+norm at most $`1`. The derivative $`\delta^{-1} \chi'(\delta^{-1} \pi x) \cdot \pi` of the cutoff
+only meets {lean}`l x - k x` where $`|\pi x| \le 2 |\delta|`. -/
 theorem exists_hasFDerivAt_spliceAlong_sub_le {k' l' A : X →L[ℝ] Y} {ε B : ℝ}
     (hπ : ‖π‖ ≤ 1) (hB : ∀ x, |deriv spliceCutoff x| ≤ B) (hk : HasFDerivAt k k' x)
     (hl : HasFDerivAt l l' x) (hk' : ‖k' - A‖ ≤ ε) (hl' : ‖l' - A‖ ≤ ε)
@@ -230,7 +242,7 @@ theorem exists_hasFDerivAt_spliceAlong_sub_le {k' l' A : X →L[ℝ] Y} {ε B : 
 
 /-- A splice across a strip is injective with injective derivative when both maps agree on the
 central line and their derivatives stay close to a linear map with a left inverse. The bound on
-`ε` makes the splice composed with that left inverse approximate the identity. -/
+{lean}`ε` makes the splice composed with that left inverse approximate the identity. -/
 theorem injOn_and_injective_fderiv_spliceAlong_fst {k l : ℝ × ℝ → Y}
     {ρ δ ε B : ℝ} {A : ℝ × ℝ →L[ℝ] Y} {P : Y →L[ℝ] ℝ × ℝ}
     (hkC : ContDiffOn ℝ 1 k {u | |u.1| < ρ})

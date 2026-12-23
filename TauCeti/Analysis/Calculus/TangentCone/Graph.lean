@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Calculus.TangentCone.Embedding
 public import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Calculus.FDeriv.ImageCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent spaces of normal graphs
@@ -19,11 +22,11 @@ For a neighborhood of the parameter this image is the full linear graph. Thus th
 already a linear space, and its span has the dimension of the parameter space. No continuous
 derivative is needed.
 
-The parametrization is `TauCeti.normalGraphEmbedding` in the Euclidean product
-`WithLp 2 (ℝ × E)`. Its Jacobian is computed in `Analysis.Calculus.FDeriv.WithLp`; the results
-here identify the actual tangent space with the range used in that computation. Relative
-differentiability also gives local pointwise containment in every cone about that range,
-without finite-dimensionality or measure assumptions.
+The parametrization is {name}`TauCeti.normalGraphEmbedding` in the Euclidean product
+{forward_lean}`WithLp 2 (ℝ × E)`. Its Jacobian is computed in
+{module}`TauCeti.Analysis.Calculus.FDeriv.WithLp`; the results here identify the actual tangent
+space with the range used in that computation. Relative differentiability also gives local pointwise
+containment in every cone about that range, without finite-dimensionality or measure assumptions.
 -/
 
 public section
@@ -83,7 +86,7 @@ theorem span_tangentConeAt_normalGraphEmbedding_image (hφ : HasFDerivAt φ A x)
   rw [hφ.tangentConeAt_normalGraphEmbedding_image hs, Submodule.span_eq]
 
 /-- The tangent space of a differentiable normal graph has the dimension of its parameter
-space. In particular, a graph over a `k`-dimensional space has a classical tangent `k`-plane. -/
+space. In particular, a graph over a $`k`-dimensional space has a classical tangent $`k`-plane. -/
 theorem finrank_span_tangentConeAt_normalGraphEmbedding_image (hφ : HasFDerivAt φ A x)
     (hs : s ∈ 𝓝 x) :
     Module.finrank ℝ (Submodule.span ℝ

@@ -15,6 +15,9 @@ public import TauCeti.Analysis.InnerProductSpace.Symmetric.Signature
 -- projection; the public API exposes the resulting continuous linear map.
 import Mathlib.Analysis.Normed.Module.Complemented
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral splitting at a Morse critical point
@@ -25,63 +28,66 @@ direct-sum decomposition of the tangent space. For the negative-gradient vector 
 positive Hessian subspace is the stable linear subspace and the negative Hessian subspace is the
 unstable linear subspace.
 
-This file constructs those two subspaces, shows that both are invariant under the
-negative-gradient linearization, and identifies the dimension of the unstable subspace with the
-Morse index; the stable dimension and the Morse index therefore add up to the dimension of the
-ambient space. When the Hessian is injective, the projections of this splitting are the
-orthogonal spectral projections `cfc ((Ioi 0).indicator 1)` and `cfc ((Iio 0).indicator 1)` of
-the Hessian.
+This file constructs those two subspaces, shows that both are invariant under the negative-gradient
+linearization, and identifies the dimension of the unstable subspace with the Morse index; the
+stable dimension and the Morse index therefore add up to the dimension of the ambient space. When
+the Hessian is injective, the projections of this splitting are the orthogonal spectral projections
+$`\operatorname{cfc}(\mathbf{1}_{(0, \infty)})` and $`\operatorname{cfc}(\mathbf{1}_{(-\infty, 0)})`
+of the Hessian.
 
 These are the linear data used by the local stable- and unstable-manifold theorems. No local
 invariant manifold is asserted here: those theorems additionally have to control the nonlinear
 remainder of the negative-gradient field, supplied by
-`TauCeti.IsNondegenerateCriticalPoint.neg_gradient_sub_linearization_isLittleO`.
+{name}`TauCeti.IsNondegenerateCriticalPoint.neg_gradient_sub_linearization_isLittleO`.
 
 ## Main declarations
 
-* `ContDiffAt.stableLinearSubspace`: the positive spectral subspace of the Hessian.
-* `ContDiffAt.unstableLinearSubspace`: the negative spectral subspace of the Hessian.
-* `ContDiffAt.map_neg_hessianOperator_stableLinearSubspace_le` and
-  `ContDiffAt.map_neg_hessianOperator_unstableLinearSubspace_le`: both subspaces are invariant
-  under the negative-gradient linearization `-hessianOperator f x`.
-* `ContDiffAt.exists_pos_mul_norm_sq_le_inner_hessianOperator`: the Hessian form is coercive on
-  the stable subspace and anticoercive on the unstable subspace, with a common constant.
-* `ContDiffAt.isCompl_unstableLinearSubspace_stableLinearSubspace`: when the Hessian is injective
-  these subspaces are complementary, so the tangent space is their direct sum.
-* `ContDiffAt.finrank_unstableLinearSubspace`: the unstable dimension is the Morse index.
-* `ContDiffAt.finrank_stableLinearSubspace_add_morseIndex`: the stable dimension plus the Morse
-  index is the ambient dimension.
-* `ContDiffAt.unstableLinearSubspace_eq_pointSpectralSubspace`,
-  `ContDiffAt.stableLinearSubspace_eq_pointSpectralSubspace` and
-  `ContDiffAt.morseIndex_eq_finrank_pointSpectralSubspace`: the same subspaces and index read off
-  the point-spectral subspaces `Module.End.pointSpectralSubspace` of the Hessian.
-* `TauCeti.IsNondegenerateCriticalPoint.isCompl_unstableLinearSubspace_stableLinearSubspace` and
-  `TauCeti.IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex`: the same two
-  results stated for a nondegenerate critical point, which supplies the Hessian injectivity.
-* `IsNondegenerateCriticalPoint.finrank_unstableLinearSubspace_sub_sub_finrank_stableLinearSubspace`
+* {forward}`ContDiffAt.stableLinearSubspace`: the positive spectral subspace of the Hessian.
+* {forward}`ContDiffAt.unstableLinearSubspace`: the negative spectral subspace of the Hessian.
+* {forward}`ContDiffAt.map_neg_hessianOperator_stableLinearSubspace_le` and
+  {forward}`ContDiffAt.map_neg_hessianOperator_unstableLinearSubspace_le`: both subspaces are
+  invariant under the negative-gradient linearization $`-\operatorname{hessianOperator}(f, x)`.
+* {forward}`ContDiffAt.exists_pos_mul_norm_sq_le_inner_hessianOperator`: the Hessian form is
+  coercive on the stable subspace and anticoercive on the unstable subspace, with a common constant.
+* {forward}`ContDiffAt.isCompl_unstableLinearSubspace_stableLinearSubspace`: when the Hessian is
+  injective these subspaces are complementary, so the tangent space is their direct sum.
+* {forward}`ContDiffAt.finrank_unstableLinearSubspace`: the unstable dimension is the Morse index.
+* {forward}`ContDiffAt.finrank_stableLinearSubspace_add_morseIndex`: the stable dimension plus the
+  Morse index is the ambient dimension.
+* {forward}`ContDiffAt.unstableLinearSubspace_eq_pointSpectralSubspace`,
+  {forward}`ContDiffAt.stableLinearSubspace_eq_pointSpectralSubspace` and
+  {forward}`ContDiffAt.morseIndex_eq_finrank_pointSpectralSubspace`: the same subspaces and index
+  read off the point-spectral subspaces {name}`Module.End.pointSpectralSubspace` of the Hessian.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.isCompl_unstableLinearSubspace_stableLinearSubspace`
+  and {forward}`TauCeti.IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex`:
+  the same two results stated for a nondegenerate critical point, which supplies the Hessian
+  injectivity.
+* {forward (full := TauCeti.IsNondegenerateCriticalPoint.finrank_unstableLinearSubspace_sub_sub_finrank_stableLinearSubspace)}`IsNondegenerateCriticalPoint.finrank_unstableLinearSubspace_sub_sub_finrank_stableLinearSubspace`
   (the expected dimension of a transverse intersection): the dimension of the unstable linear
-  subspace at `x` minus the codimension of the stable linear subspace at `y` is `ind x - ind y`,
-  with truncated subtraction of natural numbers (so `0` when `ind x ≤ ind y`).
-* `ContDiffAt.stableProjection`: when the Hessian is injective, the continuous projection onto
-  the stable linear subspace along the unstable linear subspace.
-* `ContDiffAt.unstableProjection`: the complementary projection onto the unstable linear
+  subspace at $`x` minus the codimension of the stable linear subspace at $`y` is
+  $`\operatorname{ind}(x) - \operatorname{ind}(y)`, with truncated subtraction of natural numbers
+  (so $`0` when $`\operatorname{ind}(x) \le \operatorname{ind}(y)`).
+* {forward}`ContDiffAt.stableProjection`: when the Hessian is injective, the continuous projection
+  onto the stable linear subspace along the unstable linear subspace.
+* {forward}`ContDiffAt.unstableProjection`: the complementary projection onto the unstable linear
   subspace along the stable linear subspace.
-* `TauCeti.IsNondegenerateCriticalPoint.stableProjection` and
-  `TauCeti.IsNondegenerateCriticalPoint.unstableProjection`: the same two projections specialized
-  to a nondegenerate critical point, which supplies Hessian injectivity.
-* `ContDiffAt.stableProjection_eq_cfc_indicator_Ioi` and
-  `ContDiffAt.unstableProjection_eq_cfc_indicator_Iio`: when the Hessian is injective, the stable
-  and unstable projections are the orthogonal spectral projections
-  `cfc ((Ioi 0).indicator 1)` and `cfc ((Iio 0).indicator 1)` of the Hessian;
-  `TauCeti.IsNondegenerateCriticalPoint.stableProjection_eq_cfc_indicator_Ioi` and
-  `TauCeti.IsNondegenerateCriticalPoint.unstableProjection_eq_cfc_indicator_Iio` state the same
-  at a nondegenerate critical point.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.stableProjection` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.unstableProjection`: the same two projections
+  specialized to a nondegenerate critical point, which supplies Hessian injectivity.
+* {forward}`ContDiffAt.stableProjection_eq_cfc_indicator_Ioi` and
+  {forward}`ContDiffAt.unstableProjection_eq_cfc_indicator_Iio`: when the Hessian is injective, the
+  stable and unstable projections are the orthogonal spectral projections
+  $`\operatorname{cfc}(\mathbf{1}_{(0, \infty)})` and
+  $`\operatorname{cfc}(\mathbf{1}_{(-\infty, 0)})` of the Hessian;
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.stableProjection_eq_cfc_indicator_Ioi` and
+  {forward}`TauCeti.IsNondegenerateCriticalPoint.unstableProjection_eq_cfc_indicator_Iio` state the
+  same at a nondegenerate critical point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §2.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §2.
 -/
 
 public section
@@ -97,15 +103,15 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → ℝ} {x : E}
 
-/-- The stable linear subspace of the negative-gradient field at a `C²` point: the span of the
+/-- The stable linear subspace of the negative-gradient field at a $`C^2` point: the span of the
 Hessian eigenvectors with positive eigenvalues. The linear flow generated by
-`-hessianOperator f x` contracts these directions. -/
+{lean}`-hessianOperator f x` contracts these directions. -/
 noncomputable def stableLinearSubspace (hf : ContDiffAt ℝ 2 f x) : Submodule ℝ E :=
   hf.isSelfAdjoint_hessianOperator.isSymmetric.positiveSpectralSubspace rfl
 
-/-- The unstable linear subspace of the negative-gradient field at a `C²` point: the span of the
+/-- The unstable linear subspace of the negative-gradient field at a $`C^2` point: the span of the
 Hessian eigenvectors with negative eigenvalues. The linear flow generated by
-`-hessianOperator f x` expands these directions in forward time. -/
+{lean}`-hessianOperator f x` expands these directions in forward time. -/
 noncomputable def unstableLinearSubspace (hf : ContDiffAt ℝ 2 f x) : Submodule ℝ E :=
   hf.isSelfAdjoint_hessianOperator.isSymmetric.negativeSpectralSubspace rfl
 
@@ -146,8 +152,8 @@ theorem map_hessianOperator_unstableLinearSubspace_le (hf : ContDiffAt ℝ 2 f x
   exact hf.isSelfAdjoint_hessianOperator.isSymmetric.map_negativeSpectralSubspace_le rfl
 
 /-- The negative-gradient linearization preserves the stable linear subspace. It is
-`-hessianOperator f x`, the derivative of `-∇ f` at `x` by
-`ContDiffAt.hasFDerivAt_neg_gradient`. -/
+{lean}`-hessianOperator f x`, the derivative of $`-\nabla f` at {lean}`x` by
+{name}`ContDiffAt.hasFDerivAt_neg_gradient`. -/
 theorem map_neg_hessianOperator_stableLinearSubspace_le (hf : ContDiffAt ℝ 2 f x) :
     Submodule.map (-hessianOperator f x).toLinearMap hf.stableLinearSubspace ≤
       hf.stableLinearSubspace := by
@@ -155,15 +161,15 @@ theorem map_neg_hessianOperator_stableLinearSubspace_le (hf : ContDiffAt ℝ 2 f
   exact hf.map_hessianOperator_stableLinearSubspace_le
 
 /-- The negative-gradient linearization preserves the unstable linear subspace. It is
-`-hessianOperator f x`, the derivative of `-∇ f` at `x` by
-`ContDiffAt.hasFDerivAt_neg_gradient`. -/
+{lean}`-hessianOperator f x`, the derivative of $`-\nabla f` at {lean}`x` by
+{name}`ContDiffAt.hasFDerivAt_neg_gradient`. -/
 theorem map_neg_hessianOperator_unstableLinearSubspace_le (hf : ContDiffAt ℝ 2 f x) :
     Submodule.map (-hessianOperator f x).toLinearMap hf.unstableLinearSubspace ≤
       hf.unstableLinearSubspace := by
   rw [ContinuousLinearMap.toLinearMap_neg, Submodule.map_neg]
   exact hf.map_hessianOperator_unstableLinearSubspace_le
 
-/-- The stable and unstable linear subspaces at a `C²` point are disjoint. This does not require
+/-- The stable and unstable linear subspaces at a $`C^2` point are disjoint. This does not require
 nondegeneracy: the zero eigenspace belongs to neither subspace. -/
 theorem disjoint_unstableLinearSubspace_stableLinearSubspace (hf : ContDiffAt ℝ 2 f x) :
     Disjoint hf.unstableLinearSubspace hf.stableLinearSubspace := by
@@ -171,10 +177,11 @@ theorem disjoint_unstableLinearSubspace_stableLinearSubspace (hf : ContDiffAt �
   exact hf.isSelfAdjoint_hessianOperator.isSymmetric
     |>.disjoint_negativeSpectralSubspace_positiveSpectralSubspace rfl
 
-/-- **The Hessian form is coercive on the stable and anticoercive on the unstable subspace.** At a
-`C²` point there is `c > 0` with `c ‖u‖ ^ 2 ≤ ⟪Hess f(x) u, u⟫` on the stable linear subspace and
-`⟪Hess f(x) u, u⟫ ≤ -(c ‖u‖ ^ 2)` on the unstable linear subspace. This does not require
-nondegeneracy: the zero eigenspace belongs to neither subspace. -/
+/-- *The Hessian form is coercive on the stable and anticoercive on the unstable subspace.* At a
+$`C^2` point there is $`c > 0` with $`c \|u\|^2 \le \langle \operatorname{Hess} f(x)(u), u \rangle`
+on the stable linear subspace and $`\langle \operatorname{Hess} f(x)(u), u \rangle \le -(c \|u\|^2)`
+on the unstable linear subspace. This does not require nondegeneracy: the zero eigenspace belongs to
+neither subspace. -/
 theorem exists_pos_mul_norm_sq_le_inner_hessianOperator (hf : ContDiffAt ℝ 2 f x) :
     ∃ c > 0, (∀ u ∈ hf.stableLinearSubspace, c * ‖u‖ ^ 2 ≤ ⟪hessianOperator f x u, u⟫_ℝ) ∧
       ∀ u ∈ hf.unstableLinearSubspace, ⟪hessianOperator f x u, u⟫_ℝ ≤ -(c * ‖u‖ ^ 2) := by
@@ -196,7 +203,7 @@ theorem morseIndex_eq_ncard_hessianOperator_eigenvalues_neg (hf : ContDiffAt ℝ
     fun v ↦ by rw [hessianQuadraticForm_apply, ← inner_hessianOperator_left,
       ContinuousLinearMap.coe_coe]
 
-/-- The dimension of the unstable linear subspace at a `C²` point is its Morse index. -/
+/-- The dimension of the unstable linear subspace at a $`C^2` point is its Morse index. -/
 @[simp]
 theorem finrank_unstableLinearSubspace (hf : ContDiffAt ℝ 2 f x) :
     Module.finrank ℝ hf.unstableLinearSubspace = morseIndex f x := by
@@ -226,7 +233,7 @@ theorem stableLinearSubspace_eq_pointSpectralSubspace (hf : ContDiffAt ℝ 2 f x
     LinearMap.IsSymmetric.mem_eigenvectorSpan_iff]
   simp only [mem_Ioi, subset_def, Finset.mem_coe, mem_ofPred_eq]
 
-/-- The Morse index at a `C²` point is the dimension of the point-spectral subspace of the
+/-- The Morse index at a $`C^2` point is the dimension of the point-spectral subspace of the
 Hessian for the negative eigenvalues. -/
 theorem morseIndex_eq_finrank_pointSpectralSubspace (hf : ContDiffAt ℝ 2 f x) :
     morseIndex f x =
@@ -237,7 +244,7 @@ theorem morseIndex_eq_finrank_pointSpectralSubspace (hf : ContDiffAt ℝ 2 f x) 
 /-- When the Hessian is injective, the unstable and stable linear subspaces are complementary,
 so the tangent space is their direct sum. Injectivity excludes the zero eigenspace; at a
 nondegenerate critical point it comes from
-`TauCeti.IsNondegenerateCriticalPoint.isInvertible_hessianOperator`. -/
+{name}`TauCeti.IsNondegenerateCriticalPoint.isInvertible_hessianOperator`. -/
 theorem isCompl_unstableLinearSubspace_stableLinearSubspace (hf : ContDiffAt ℝ 2 f x)
     (hker : LinearMap.ker (hessianOperator f x).toLinearMap = ⊥) :
     IsCompl hf.unstableLinearSubspace hf.stableLinearSubspace := by
@@ -320,8 +327,8 @@ theorem commute_neg_hessianOperator_stableProjection (hf : ContDiffAt ℝ 2 f x)
   · intro v hv
     exact hf.map_neg_hessianOperator_unstableLinearSubspace_le ⟨v, hv, rfl⟩
 
-/-- When the Hessian is injective, the continuous projection onto the unstable linear subspace
-along the stable linear subspace: the projection complementary to `ContDiffAt.stableProjection`. -/
+/-- When the Hessian is injective, the continuous projection onto the unstable linear subspace along
+the stable linear subspace: the projection complementary to {name}`ContDiffAt.stableProjection`. -/
 noncomputable def unstableProjection (hf : ContDiffAt ℝ 2 f x)
     (hker : LinearMap.ker (hessianOperator f x).toLinearMap = ⊥) : E →L[ℝ] E :=
   ContinuousLinearMap.id ℝ E - hf.stableProjection hker
@@ -405,9 +412,11 @@ theorem commute_neg_hessianOperator_unstableProjection (hf : ContDiffAt ℝ 2 f 
   exact (Commute.one_right _).sub_right (hf.commute_neg_hessianOperator_stableProjection hker)
 
 /-- When the Hessian is injective, the stable projection is the orthogonal spectral projection
-`cfc ((Ioi 0).indicator 1)` of the Hessian onto its positive eigenvalues. In particular it is an
-orthogonal projection, and on the invertible Hessians it depends smoothly on the Hessian
-(`ContDiffOn.starProjection_pointSpectralSubspace_Ioi_zero`). -/
+$`\operatorname{cfc}(\mathbf{1}_{(0, \infty)})` of the Hessian onto its positive eigenvalues. In
+particular it is an orthogonal projection, and on the invertible Hessians it depends smoothly on the
+Hessian
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Spectral.Projection")}`ContDiffOn.starProjection_pointSpectralSubspace_Ioi_zero`).
+-/
 theorem stableProjection_eq_cfc_indicator_Ioi (hf : ContDiffAt ℝ 2 f x)
     (hker : LinearMap.ker (hessianOperator f x).toLinearMap = ⊥) :
     hf.stableProjection hker = cfc ((Ioi (0 : ℝ)).indicator 1) (hessianOperator f x) := by
@@ -426,7 +435,7 @@ theorem stableProjection_eq_cfc_indicator_Ioi (hf : ContDiffAt ℝ 2 f x)
   exact hf.unstableProjection_apply_mem hker v
 
 /-- When the Hessian is injective, the unstable projection is the orthogonal spectral projection
-`cfc ((Iio 0).indicator 1)` of the Hessian onto its negative eigenvalues. -/
+$`\operatorname{cfc}(\mathbf{1}_{(-\infty, 0)})` of the Hessian onto its negative eigenvalues. -/
 theorem unstableProjection_eq_cfc_indicator_Iio (hf : ContDiffAt ℝ 2 f x)
     (hker : LinearMap.ker (hessianOperator f x).toLinearMap = ⊥) :
     hf.unstableProjection hker = cfc ((Iio (0 : ℝ)).indicator 1) (hessianOperator f x) := by
@@ -463,10 +472,12 @@ theorem IsNondegenerateCriticalPoint.finrank_stableLinearSubspace_add_morseIndex
 
 namespace IsNondegenerateCriticalPoint
 
-/-- **The expected dimension of a transverse intersection.** For nondegenerate critical points `x`
-and `y`, the dimension of the unstable linear subspace at `x` minus the codimension of the stable
-linear subspace at `y` is `ind x - ind y`. Both subtractions are truncated subtractions of natural
-numbers, so the difference is `0` when `ind x ≤ ind y`. -/
+/-- *The expected dimension of a transverse intersection.* For nondegenerate critical points
+{lean}`x` and {lean}`y`, the dimension of the unstable linear subspace at {lean}`x` minus the
+codimension of the stable linear subspace at {lean}`y` is
+$`\operatorname{ind}(x) - \operatorname{ind}(y)`. Both subtractions are truncated subtractions of
+natural numbers, so the difference is $`0` when $`\operatorname{ind}(x) \le \operatorname{ind}(y)`.
+-/
 theorem finrank_unstableLinearSubspace_sub_sub_finrank_stableLinearSubspace
     {y : E} (hx : IsNondegenerateCriticalPoint f x) (hy : IsNondegenerateCriticalPoint f y) :
     Module.finrank ℝ hx.contDiffAt.unstableLinearSubspace -
@@ -483,7 +494,7 @@ noncomputable def stableProjection (h : IsNondegenerateCriticalPoint f x) : E �
     (LinearMap.ker_eq_bot.2 h.isInvertible_hessianOperator.injective)
 
 /-- The continuous projection onto the unstable linear subspace at a nondegenerate critical
-point, complementary to `stableProjection`. -/
+point, complementary to {name}`stableProjection`. -/
 noncomputable def unstableProjection (h : IsNondegenerateCriticalPoint f x) : E →L[ℝ] E :=
   ContinuousLinearMap.id ℝ E - h.stableProjection
 
@@ -607,14 +618,14 @@ theorem commute_neg_hessianOperator_unstableProjection (h : IsNondegenerateCriti
   exact h.contDiffAt.commute_neg_hessianOperator_unstableProjection _
 
 /-- The stable projection at a nondegenerate critical point is the orthogonal spectral projection
-`cfc ((Ioi 0).indicator 1)` of the Hessian onto its positive eigenvalues. -/
+$`\operatorname{cfc}(\mathbf{1}_{(0, \infty)})` of the Hessian onto its positive eigenvalues. -/
 theorem stableProjection_eq_cfc_indicator_Ioi (h : IsNondegenerateCriticalPoint f x) :
     h.stableProjection = cfc ((Ioi (0 : ℝ)).indicator 1) (hessianOperator f x) := by
   rw [h.stableProjection_eq_contDiffAt]
   exact h.contDiffAt.stableProjection_eq_cfc_indicator_Ioi _
 
-/-- The unstable projection at a nondegenerate critical point is the orthogonal spectral
-projection `cfc ((Iio 0).indicator 1)` of the Hessian onto its negative eigenvalues. -/
+/-- The unstable projection at a nondegenerate critical point is the orthogonal spectral projection
+$`\operatorname{cfc}(\mathbf{1}_{(-\infty, 0)})` of the Hessian onto its negative eigenvalues. -/
 theorem unstableProjection_eq_cfc_indicator_Iio (h : IsNondegenerateCriticalPoint f x) :
     h.unstableProjection = cfc ((Iio (0 : ℝ)).indicator 1) (hessianOperator f x) := by
   rw [h.unstableProjection_eq_contDiffAt]

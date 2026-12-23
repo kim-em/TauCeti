@@ -10,27 +10,29 @@ import TauCeti.Analysis.Calculus.Morse.Gluing.Bott
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Smooth gluing through a split hyperbolic box
 
-For smooth entrance and exit graphs, the equation `w = k (r • g (r • w))` has a smooth
-branch across `r = 0`, with `w 0 = k 0`. The derivative in `w` of its residual is the
+For smooth entrance and exit graphs, the equation $`w = k (r \cdot g (r \cdot w))` has a smooth
+branch across $`r = 0`, with $`w(0) = k(0)`. The derivative in $`w` of its residual is the
 identity there. The Banach implicit function theorem therefore also proves local
-exhaustiveness: every solution near `(0, k 0)` belongs to this branch.
+exhaustiveness: every solution near $`(0, k(0))` belongs to this branch.
 
 The entrance and exit pairs of this branch are smooth through the broken pair. The
-expanding entrance coordinate has derivative `k 0`, so the parameter is nondegenerate
+expanding entrance coordinate has derivative $`k(0)`, so the parameter is nondegenerate
 when the broken exit is nonzero. These are local assertions in the split box; no global
 trajectory compactification or compatibility between corner charts is asserted.
 
 The branch is the case of trivial parameter and centre spaces of the Morse–Bott gluing theorem
-`TauCeti.exists_contDiffOn_isBottGluing`, whose central analytic input is Mathlib's
-`ContDiffAt.implicitFunction`, together with `ContDiffOn.exists_isOpen_contDiffOn_implicitFunction`
-for one common smooth neighbourhood.
+{name}`TauCeti.exists_contDiffOn_isBottGluing`, whose central analytic input is Mathlib's
+{name}`ContDiffAt.implicitFunction`, together with
+{name}`ContDiffOn.exists_isOpen_contDiffOn_implicitFunction` for one common smooth neighbourhood.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing with a pseudo-gradient linear near critical points).
 -/
 
@@ -49,7 +51,7 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
 near the broken exit coordinate. Smoothness holds on one open neighbourhood, also at
 infinite regularity. Only the expanding factor needs to be complete. This is the case of
 trivial parameter and centre spaces of the Morse–Bott theorem
-`TauCeti.exists_contDiffOn_isBottGluing`. -/
+{name}`TauCeti.exists_contDiffOn_isBottGluing`. -/
 theorem exists_contDiffOn_splitGluing_fixedPoint
     (hg : ContDiffOn ℝ n g s) (hs : IsOpen s) (hₛ : (0 : Eᵤ) ∈ s)
     (hk : ContDiffOn ℝ n k t) (ht : IsOpen t) (hₜ : (0 : Eₛ) ∈ t) (hn : n ≠ 0) :
@@ -78,8 +80,8 @@ variable {ε r₀ : ℝ} {Kg Kk : ℝ≥0}
 
 /-- The exhaustive Lipschitz split-box gluing family has a smooth extension through its
 broken endpoint. On a smaller positive parameter interval its entrance/exit pairs are
-exactly `splitGluingPairs`. The extension is smooth on an open neighbourhood of zero,
-and its expanding entrance coordinate has the nonzero derivative `k 0`.
+exactly {name}`splitGluingPairs`. The extension is smooth on an open neighbourhood of zero,
+and its expanding entrance coordinate has the nonzero derivative {lean}`k 0`.
 
 The local smoothness assumptions concern the graph maps near zero; the Lipschitz and
 sphere assumptions are those of the existing exhaustive split-passage construction. -/

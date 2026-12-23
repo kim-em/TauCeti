@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.Morse.Stable
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Dynamics.Flow.LevelCrossing
 
+set_option doc.verso true
+
 /-!
 # Level slices of connecting gradient trajectories
 
@@ -23,7 +25,7 @@ plateau would force a stationary interval, and hence a periodic orbit, which is 
 nonconstant negative-gradient trajectory.
 
 The level-slice construction follows the trajectory-space viewpoint of Audin--Damian,
-*Morse Theory and Floer Homology*, Chapter 2.
+_Morse Theory and Floer Homology_, Chapter 2.
 -/
 
 public section

@@ -10,57 +10,61 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Persistence of nondegenerate critical points under small `C²` perturbations
+# Persistence of nondegenerate critical points under small $`C^2` perturbations
 
-A nondegenerate critical point `x` of `f` survives every sufficiently small `C²` perturbation:
-on each sufficiently small closed ball around `x` there is a threshold `δ > 0` such that every
-function `g` which is `C²` on the ball, whose differential at `x` has norm at most `δ`, and whose
-second derivative stays within `δ` of that of `f` on the ball, has exactly one critical point in
-the ball. That critical point is nondegenerate, its distance to `x` is linearly controlled by
-`‖fderiv ℝ g x‖`, and its critical value differs from `g x` by a quadratic amount in
-`‖fderiv ℝ g x‖`. In finite dimensions its Morse index is that of `x`.
+A nondegenerate critical point $`x` of $`f` survives every sufficiently small $`C^2` perturbation:
+on each sufficiently small closed ball around $`x` there is a threshold $`\delta > 0` such that
+every function $`g` which is $`C^2` on the ball, whose differential at $`x` has norm at most
+$`\delta`, and whose second derivative stays within $`\delta` of that of $`f` on the ball, has
+exactly one critical point in the ball. That critical point is nondegenerate, its distance to $`x`
+is linearly controlled by $`\|\operatorname{fderiv}(\mathbb{R}, g, x)\|`, and its critical value
+differs from $`g(x)` by a quadratic amount in $`\|\operatorname{fderiv}(\mathbb{R}, g, x)\|`. In
+finite dimensions its Morse index is that of $`x`.
 
 Unlike the continuation theorem
-`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`, no
-parametrised family is involved: the perturbation is an arbitrary function, and the size of the
-admissible perturbation is uniform on the chosen ball. A perturbation that is `C²`-close to `f`
-on the ball satisfies the hypotheses, since the differential of `f` vanishes at `x`.
+{name (scope := "TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation")}`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`,
+no parametrised family is involved: the perturbation is an arbitrary function, and the size of the
+admissible perturbation is uniform on the chosen ball. A perturbation that is $`C^2`-close to $`f`
+on the ball satisfies the hypotheses, since the differential of $`f` vanishes at $`x`.
 
 The existence and uniqueness of the perturbed critical point follow from
-`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, which rests on Mathlib's
-quantitative inverse function theorem: on the ball the differential of `g` approximates the
-invertible Hessian of `f` at `x`, so it is injective there and its image contains an explicit ball
-around `fderiv ℝ g x`. The Morse index is preserved because the negative index of a nondegenerate
-symmetric bilinear form is locally constant.
+{name}`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, which rests on Mathlib's
+quantitative inverse function theorem: on the ball the differential of $`g` approximates the
+invertible Hessian of $`f` at $`x`, so it is injective there and its image contains an explicit ball
+around $`\operatorname{fderiv}(\mathbb{R}, g, x)`. The Morse index is preserved because the negative
+index of a nondegenerate symmetric bilinear form is locally constant.
 
-Nondegeneracy of all critical points on a compact set `K` persists as well: there is
-`δ > 0` such that every function `g`, `C²` on `K`, whose first and second derivatives stay within
-`δ` of those of `f` on `K`, again has only nondegenerate critical points on `K`. At a point of `K`
-either the differential of `f` is far from zero, and then so is that of `g`, or the second
-derivative of `f` is far from the closed set of non-invertible operators, and then that of `g` is
+Nondegeneracy of all critical points on a compact set $`K` persists as well: there is $`\delta > 0`
+such that every function $`g`, $`C^2` on $`K`, whose first and second derivatives stay within
+$`\delta` of those of $`f` on $`K`, again has only nondegenerate critical points on $`K`. At a point
+of $`K` either the differential of $`f` is far from zero, and then so is that of $`g`, or the second
+derivative of $`f` is far from the closed set of non-invertible operators, and then that of $`g` is
 invertible. Compactness makes the two alternatives uniform.
 
 ## Main declarations
 
-* `TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation`: in a Banach space, a
-  small perturbation has a unique critical point near `x`; it is nondegenerate, with controlled
-  location and critical value.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_pos_forall_morseIndex_eq`: in finite dimensions,
-  a `C²` function whose Hessian at a point is close to the Hessian of `f` at `x` has the same Morse
-  index there.
-* `TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation_morseIndex_eq`: in
-  finite dimensions the perturbed critical point moreover has the Morse index of `x`.
-* `TauCeti.HasNondegenerateCriticalPointsOn.exists_pos_forall_hasNondegenerateCriticalPointsOn`:
-  in a Banach space, a function `C²`-close to `f` on a compact set on which `f` has only
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation`: in a Banach
+  space, a small perturbation has a unique critical point near $`x`; it is nondegenerate, with
+  controlled location and critical value.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_pos_forall_morseIndex_eq`: in finite
+  dimensions, a $`C^2` function whose Hessian at a point is close to the Hessian of $`f` at $`x` has
+  the same Morse index there.
+* {forward}`TauCeti.IsNondegenerateCriticalPoint.exists_criticalPoint_perturbation_morseIndex_eq`:
+  in finite dimensions the perturbed critical point moreover has the Morse index of $`x`.
+* {forward}`TauCeti.HasNondegenerateCriticalPointsOn.exists_pos_forall_hasNondegenerateCriticalPointsOn`:
+  in a Banach space, a function $`C^2`-close to $`f` on a compact set on which $`f` has only
   nondegenerate critical points has only nondegenerate critical points there.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, §2.
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, §2.
 -/
 
 public section
@@ -72,15 +76,17 @@ namespace TauCeti.IsNondegenerateCriticalPoint
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E}
 
-/-- **Persistence of a nondegenerate critical point under small `C²` perturbations.**
+/-- *Persistence of a nondegenerate critical point under small $`C^2` perturbations.*
 
-Let `x` be a nondegenerate critical point of `f` on a Banach space. For every sufficiently small
-radius `r` there is `δ > 0` with the following property. If `g` is `C²` at every point of the
-closed ball of radius `r` around `x`, the differential of `g` at `x` has norm at most `δ`, and the
-second derivatives of `g` and `f` differ by at most `δ` on that ball, then `g` has a critical point
-`y` in the ball, and it is the only one there. It is nondegenerate, lies within
-`K * ‖fderiv ℝ g x‖` of `x`, and its critical value differs from `g x` by at most
-`K * ‖fderiv ℝ g x‖ ^ 2`, for a constant `K` depending only on `f` and `x`. -/
+Let {lean}`x` be a nondegenerate critical point of {lean}`f` on a Banach space. For every
+sufficiently small radius $`r` there is $`\delta > 0` with the following property. If $`g` is $`C^2`
+at every point of the closed ball of radius $`r` around {lean}`x`, the differential of $`g` at
+{lean}`x` has norm at most $`\delta`, and the second derivatives of $`g` and {lean}`f` differ by at
+most $`\delta` on that ball, then $`g` has a critical point $`y` in the ball, and it is the only one
+there. It is nondegenerate, lies within $`K \cdot \|\operatorname{fderiv}(\mathbb{R}, g, x)\|` of
+{lean}`x`, and its critical value differs from $`g(x)` by at most
+$`K \cdot \|\operatorname{fderiv}(\mathbb{R}, g, x)\|^2`, for a constant $`K` depending only on
+{lean}`f` and {lean}`x`. -/
 theorem exists_criticalPoint_perturbation [CompleteSpace E]
     (h : IsNondegenerateCriticalPoint f x) :
     ∃ K : ℝ, ∀ᶠ r in 𝓝[>] 0, ∃ δ > 0, ∀ g : E → ℝ,
@@ -118,11 +124,12 @@ theorem exists_criticalPoint_perturbation [CompleteSpace E]
       _ ≤ (|K₀| + A / 2 * K₀ ^ 2) * n ^ 2 := by
         gcongr; exact le_add_of_nonneg_left (abs_nonneg K₀)
 
-/-- **The Morse index is stable under small changes of the Hessian.**
+/-- *The Morse index is stable under small changes of the Hessian.*
 
-In finite dimensions, there is `ε > 0` such that every function `g` which is `C²` at a point `y`
-and whose Hessian at `y` is within `ε` of the Hessian of `f` at the nondegenerate critical point
-`x` has the Morse index of `f` at `x`. The point `y` need not be critical. -/
+In finite dimensions, there is $`\varepsilon > 0` such that every function $`g` which is $`C^2` at a
+point $`y` and whose Hessian at $`y` is within $`\varepsilon` of the Hessian of {lean}`f` at the
+nondegenerate critical point {lean}`x` has the Morse index of {lean}`f` at {lean}`x`. The point $`y`
+need not be critical. -/
 theorem exists_pos_forall_morseIndex_eq [FiniteDimensional ℝ E]
     (h : IsNondegenerateCriticalPoint f x) :
     ∃ ε > 0, ∀ ⦃g : E → ℝ⦄ ⦃y : E⦄, ContDiffAt ℝ 2 g y →
@@ -149,10 +156,10 @@ theorem exists_pos_forall_morseIndex_eq [FiniteDimensional ℝ E]
   rw [Subtype.dist_eq]
   exact (dist_eq_norm (fderiv ℝ (fderiv ℝ g) y) (fderiv ℝ (fderiv ℝ f) x)).trans_lt hlt
 
-/-- **Persistence of a nondegenerate critical point with its Morse index.**
+/-- *Persistence of a nondegenerate critical point with its Morse index.*
 
-In finite dimensions, the unique critical point of a small `C²` perturbation provided by
-`exists_criticalPoint_perturbation` moreover has the Morse index of `f` at `x`. -/
+In finite dimensions, the unique critical point of a small $`C^2` perturbation provided by
+{name}`exists_criticalPoint_perturbation` moreover has the Morse index of {lean}`f` at {lean}`x`. -/
 theorem exists_criticalPoint_perturbation_morseIndex_eq [FiniteDimensional ℝ E]
     (h : IsNondegenerateCriticalPoint f x) :
     ∃ K : ℝ, ∀ᶠ r in 𝓝[>] 0, ∃ δ > 0, ∀ g : E → ℝ,
@@ -193,12 +200,13 @@ namespace TauCeti.HasNondegenerateCriticalPointsOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
 
-/-- **Nondegeneracy on a compact set persists under small `C²` perturbations.**
+/-- *Nondegeneracy on a compact set persists under small $`C^2` perturbations.*
 
-Let `f` have only nondegenerate critical points on a compact subset `K` of a Banach space, with
-first and second derivatives continuous on `K`. Then there is `δ > 0` such that every function `g`
-which is `C²` at each point of `K`, and whose first and second derivatives are within `δ` of those
-of `f` at each point of `K`, again has only nondegenerate critical points on `K`. -/
+Let {lean}`f` have only nondegenerate critical points on a compact subset {lean}`K` of a Banach
+space, with first and second derivatives continuous on {lean}`K`. Then there is $`\delta > 0` such
+that every function $`g` which is $`C^2` at each point of {lean}`K`, and whose first and second
+derivatives are within $`\delta` of those of {lean}`f` at each point of {lean}`K`, again has only
+nondegenerate critical points on {lean}`K`. -/
 theorem exists_pos_forall_hasNondegenerateCriticalPointsOn [CompleteSpace E] {K : Set E}
     (hK : IsCompact K) (hf₁ : ContinuousOn (fderiv ℝ f) K)
     (hf₂ : ContinuousOn (fderiv ℝ (fderiv ℝ f)) K) (hM : HasNondegenerateCriticalPointsOn f K) :
