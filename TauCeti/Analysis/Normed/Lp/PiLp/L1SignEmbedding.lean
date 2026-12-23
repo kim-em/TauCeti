@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry
 public import TauCeti.Data.Bool.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real ℓ¹ embeddings by sign grids
 
-The signed sums with the first sign fixed to one give a linear isometric embedding of
-real ℓ¹ of dimension `n + 1` into the supremum space on `Fin n → Bool`, which has `2 ^ n`
-coordinates. Thus uniform containment of finite real supremum spaces implies uniform
-containment of finite real ℓ¹ spaces with the same distortion.
+The signed sums with the first sign fixed to one give a linear isometric embedding of real ℓ¹ of
+dimension $`n + 1` into the supremum space on {forward_lean}`Fin n → Bool`, which has $`2^n`
+coordinates. Thus uniform containment of finite real supremum spaces implies uniform containment of
+finite real ℓ¹ spaces with the same distortion.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 60–61, and §7.3, pp. 96–98.
 -/
 
@@ -65,8 +68,8 @@ theorem pi_norm_signed_sum_eq_sum_abs {n : ℕ} (x : Fin (n + 1) → ℝ) :
     rw [abs_of_neg (lt_of_not_ge hx)]
     linarith
 
-/-- The real sign-grid embedding of ℓ¹ of dimension `n + 1` into a supremum space
-with `2 ^ n` coordinates. The first coefficient always has sign one. -/
+/-- The real sign-grid embedding of ℓ¹ of dimension $`n + 1` into a supremum space
+with $`2^n` coordinates. The first coefficient always has sign one. -/
 def l1SignEmbedding (n : ℕ) :
     PiLp 1 (fun _ : Fin (n + 1) ↦ ℝ) →ₗᵢ[ℝ] ((Fin n → Bool) → ℝ) where
   toFun x ε := x 0 + ∑ i, boolSign (ε i) * x i.succ
@@ -87,7 +90,7 @@ theorem l1SignEmbedding_apply (n : ℕ) (x : PiLp 1 (fun _ : Fin (n + 1) ↦ ℝ
     (ε : Fin n → Bool) :
     l1SignEmbedding n x ε = x 0 + ∑ i, boolSign (ε i) * x i.succ := (rfl)
 
-/-- Real ℓ¹ of dimension `n + 1` embeds isometrically into real ℓ∞ of dimension `2 ^ n`. -/
+/-- Real ℓ¹ of dimension $`n + 1` embeds isometrically into real ℓ∞ of dimension $`2^n`. -/
 theorem nonempty_linearIsometry_piLp_one_fin (n : ℕ) :
     Nonempty (PiLp 1 (fun _ : Fin (n + 1) ↦ ℝ) →ₗᵢ[ℝ] (Fin (2 ^ n) → ℝ)) := by
   let e : (Fin n → Bool) ≃ Fin (2 ^ n) := Fintype.equivOfCardEq (by simp)
@@ -95,8 +98,8 @@ theorem nonempty_linearIsometry_piLp_one_fin (n : ℕ) :
   have hR : Isometry R := (IsometryEquiv.piCongrLeft' e).isometry
   exact ⟨(R.toLinearIsometry hR).comp (l1SignEmbedding n)⟩
 
-/-- Containment of the real supremum space of dimension `2 ^ n` implies containment of
-real ℓ¹ of dimension `n + 1`, with the same distortion and positive lower scales. -/
+/-- Containment of the real supremum space of dimension $`2^n` implies containment of
+real ℓ¹ of dimension $`n + 1`, with the same distortion and positive lower scales. -/
 theorem exists_continuousLinearMap_piLp_one_of_fin_pi {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {D : ℝ} {n : ℕ}
     (h : ∃ b : ℝ, 0 < b ∧ ∃ T : (Fin (2 ^ n) → ℝ) →L[ℝ] E,

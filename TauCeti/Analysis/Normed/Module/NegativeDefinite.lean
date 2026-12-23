@@ -9,16 +9,19 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative definite subspaces through a dense map
 
-Let `Q` be a continuous bilinear form on a seminormed space `X`, and `ι : Y → X` a linear map with
-dense range. If `Q` is negative definite on a finite-dimensional subspace `W` of `X`, then `Y` has
-a subspace of the same dimension on whose image `Q` is negative definite
-(`ContinuousLinearMap.exists_finrank_eq_forall_apply_lt_zero_of_denseRange`).
-Negative definiteness on the span of a basis is an open condition on its matrix, so it survives
-approximating the basis vectors in the range of `ι`.
+Let $`Q` be a continuous bilinear form on a seminormed space $`X`, and $`\iota : Y \to X` a linear
+map with dense range. If $`Q` is negative definite on a finite-dimensional subspace $`W` of $`X`,
+then $`Y` has a subspace of the same dimension on whose image $`Q` is negative definite
+({forward}`ContinuousLinearMap.exists_finrank_eq_forall_apply_lt_zero_of_denseRange`). Negative
+definiteness on the span of a basis is an open condition on its matrix, so it survives approximating
+the basis vectors in the range of $`\iota`.
 
 This is how an index computed on a completion is attained on a dense space of smooth sections.
 -/
@@ -31,10 +34,10 @@ open scoped Matrix
 
 variable {X Y : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-/-- **Negative definite subspaces through a dense map.** If the continuous bilinear form `Q` on `X`
-is negative definite on a finite-dimensional subspace `W`, and `ι : Y → X` is linear with dense
-range, then some subspace of `Y` of dimension `finrank W` is mapped by `ι` to vectors on which `Q`
-is negative, except for `0`. -/
+/-- *Negative definite subspaces through a dense map.* If the continuous bilinear form {lean}`Q` on
+{lean}`X` is negative definite on a finite-dimensional subspace {lean}`W`, and $`\iota : Y \to X` is
+linear with dense range, then some subspace of {lean}`Y` of dimension {lean}`finrank W` is mapped by
+{lean}`ι` to vectors on which {lean}`Q` is negative, except for $`0`. -/
 theorem ContinuousLinearMap.exists_finrank_eq_forall_apply_lt_zero_of_denseRange
     (Q : X →L[ℝ] X →L[ℝ] ℝ)
     {ι : Y →ₗ[ℝ] X} (hι : DenseRange ι) (W : Submodule ℝ X) [FiniteDimensional ℝ W]

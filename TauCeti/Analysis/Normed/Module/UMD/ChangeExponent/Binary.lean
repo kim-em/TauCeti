@@ -12,14 +12,16 @@ import TauCeti.Probability.Martingale.Transform.Maximal.PredictableJumps
 import TauCeti.Probability.Martingale.Transform.Maximal.ConjugateFactor
 import TauCeti.Probability.Independence.FairBits
 
+set_option doc.verso true
+
 /-!
 # Binary comparison of UMD constants at different exponents
 
-For real or complex normed spaces and `p, q > 1`, the optimal UMD constants satisfy
-`βₚ ≤ 8(3e + 1)(p/q + p′/q′) βq`. Binary martingales have predictable jump norms,
-so extrapolation on the sign cube avoids the loss from a Davis decomposition.
-Duality gives a second estimate at the conjugate exponents. Taking the smaller
-of these two estimates gives the stated coefficient, without assuming reflexivity.
+For real or complex normed spaces and $`p, q > 1`, the optimal UMD constants satisfy
+$`\beta_p \le 8(3e + 1)\left(\frac{p}{q} + \frac{p'}{q'}\right) \beta_q`. Binary martingales have
+predictable jump norms, so extrapolation on the sign cube avoids the loss from a Davis
+decomposition. Duality gives a second estimate at the conjugate exponents. Taking the smaller of
+these two estimates gives the stated coefficient, without assuming reflexivity.
 
 The direct cube estimate also applies over an arbitrary normed scalar field and
 allows the source exponent to equal one. The final estimate includes infinite
@@ -27,7 +29,7 @@ optimal constants and the zero space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 3.5.4 and 4.2.7 and Lemma 3.5.15.
 -/
 
@@ -89,8 +91,8 @@ private theorem CubeBound.binary_process_bound
     (fun j _ ↦ .of_forall fun ω ↦ by simp [w, d, norm_smul, hc])
   simpa only [ENNReal.toReal_ofReal (zero_le_one.trans hq)] using ht
 
-/-- Binary extrapolation transports an admissible cube bound at `q ≥ 1` to `p > 1`.
-The direct coefficient includes Doob's factor `p / (p - 1)`. -/
+/-- Binary extrapolation transports an admissible cube bound at $`q \ge 1` to $`p > 1`.
+The direct coefficient includes Doob's factor $`p / (p - 1)`. -/
 theorem CubeBound.change_exponent_binary {q p : ℝ} (hC : CubeBound 𝕜 E (.ofReal q) C)
     (hq : 1 ≤ q) (hp : 1 < p) :
     CubeBound 𝕜 E (.ofReal p)
@@ -120,7 +122,7 @@ end Direct
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The quantitative UMD exponent comparison with coefficient `8(3e + 1)`.
+/-- The quantitative UMD exponent comparison with coefficient $`8(3e + 1)`.
 The conjugate exponents are written explicitly. No completeness or reflexivity is assumed. -/
 theorem beta_le_mul_exponent_ratio {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
     beta 𝕜 E (.ofReal p) ≤
@@ -152,8 +154,8 @@ theorem beta_le_mul_exponent_ratio {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
   exact hmin.trans (mul_le_mul'
     (ENNReal.ofReal_le_ofReal (min_binary_extrapolation_constants_le hp hq)) le_rfl)
 
-/-- An admissible cube bound at `q > 1` gives the exponent-ratio bound at `p > 1`,
-with the same constant `8(3e + 1)` as the optimal-constant comparison. -/
+/-- An admissible cube bound at $`q > 1` gives the exponent-ratio bound at $`p > 1`,
+with the same constant $`8(3e + 1)` as the optimal-constant comparison. -/
 theorem CubeBound.change_exponent_ratio {p q : ℝ} {C : ℝ≥0}
     (hC : CubeBound 𝕜 E (.ofReal q) C) (hp : 1 < p) (hq : 1 < q) :
     CubeBound 𝕜 E (.ofReal p)

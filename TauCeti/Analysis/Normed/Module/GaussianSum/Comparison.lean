@@ -16,6 +16,8 @@ import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 
+set_option doc.verso true
+
 /-!
 # Gaussian comparison under weak square domination
 
@@ -29,7 +31,7 @@ moment of a concatenated family is at most the sum of the two moments.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, Lemma 3.5, pp. 33–37.
 -/
 

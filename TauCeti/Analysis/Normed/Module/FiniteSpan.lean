@@ -9,13 +9,16 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+
 /-!
 # Distances to finite spans
 
-Distance to a span is the infimum of the errors of its finitely supported linear combinations.
-As the family and the point vary, this distance is upper semicontinuous, hence measurable.
-Continuity need not hold when the rank drops. For any finite linear combination, `‖c i‖` times
-the distance of `v i` from the span of the remaining vectors is bounded by `‖∑ j, c j • v j‖`.
+Distance to a span is the infimum of the errors of its finitely supported linear combinations. As
+the family and the point vary, this distance is upper semicontinuous, hence measurable. Continuity
+need not hold when the rank drops. For any finite linear combination, $`\|c i\|` times the distance
+of $`v(i)` from the span of the remaining vectors is bounded by
+$`\left\|\sum_j c(j) \cdot v(j)\right\|`.
 -/
 
 public section

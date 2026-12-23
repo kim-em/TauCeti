@@ -10,21 +10,23 @@ import TauCeti.Analysis.Normed.Lp.ProdLp.Exponent
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Data.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Upper bounds for Qiu's coordinate projection
 
-Qiu's two-point projection has norm one when the two mixed exponents agree. For `q ≤ p`
-its norm is at most `2 ^ (1 / q.toReal - 1 / p.toReal)`, including the infinite exponent.
-In either order, the bound is `2 ^ |1 / p.toReal - 1 / q.toReal|`.
+Qiu's two-point projection has norm one when the two mixed exponents agree. For $`q \le p`
+its norm is at most $`2^{1/q - 1/p}`, including the infinite exponent.
+In either order, the bound is $`2^{\left|1/p - 1/q\right|}`.
 The diagonal estimate and the dimension factor control the upper growth of iterated
 two-point mixed norms. Together with strict noncontractivity off the diagonal, the
 diagonal estimate characterizes exactly when this projection is contractive.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*, J. Funct. Anal.
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_, J. Funct. Anal.
   263 (2012), 2409–2429, §§2–3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 313–318.
 -/
 
@@ -73,8 +75,8 @@ theorem norm_qiuProjection_self : ‖qiuProjection p p 𝕜‖ = 1 := by
       simp [qiuProjection_apply, x]
     simpa only [hTx, hx, mul_one] using (qiuProjection p p 𝕜).le_opNorm x
 
-/-- For `q ≤ p`, Qiu's projection costs at most the dimension factor for changing each
-two-coordinate row from exponent `p` to exponent `q`. -/
+/-- For $`q \le p`, Qiu's projection costs at most the dimension factor for changing each
+two-coordinate row from exponent {lean}`p` to exponent {lean}`q`. -/
 theorem norm_qiuProjection_le_two_rpow (hqp : q ≤ p) :
     ‖qiuProjection p q 𝕜‖ ≤ 2 ^ (1 / q.toReal - 1 / p.toReal) := by
   have hq0 : q ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ q)).ne'

@@ -185,10 +185,10 @@ theorem exists_simpleFunc_inter_tendsto_norm_interFst_sub (hp₀ : p₀ ≠ ∞)
 /-- *A simple core for interpolation-type maps.* Consider a couple of Bochner spaces as in
 {name}`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub`, and an additive
 map {lean}`T` out of its endpoint intersection with dense range satisfying an interpolation
-inequality `‖T u‖ ≤ c ‖u‖_{X₀} ^ (1 - θ) ‖u‖_{X₁} ^ θ` with $`0 \le \theta < 1`. Then the images
-under {lean}`T` of the endpoint-intersection elements represented by finite-measure simple functions
-in the fibre intersection are dense. The simple approximants converge in the first endpoint with
-bounded errors in the second, which suffices by
+inequality $`\|T u\| \le c \, \|u\|_{X_0}^{1 - \theta} \, \|u\|_{X_1}^{\theta}` with
+$`0 \le \theta < 1`. Then the images under {lean}`T` of the endpoint-intersection elements
+represented by finite-measure simple functions in the fibre intersection are dense. The simple
+approximants converge in the first endpoint with bounded errors in the second, which suffices by
 {name}`TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`. -/
 theorem dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow {E F : Type*} [SeminormedAddCommGroup E]
     [FunLike F D.inter E] [AddMonoidHomClass F D.inter E] (T : F) (hT : DenseRange T)

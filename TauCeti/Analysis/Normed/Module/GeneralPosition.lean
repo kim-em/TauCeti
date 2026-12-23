@@ -12,20 +12,23 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.Analysis.Normed.Affine.Generic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points in general position are generic
 
-Finitely many points of a real normed space `E` can be moved, each within a prescribed nonempty
-open set, into general position: for `k ≤ dim E`, so that every `k` or fewer of them are linearly
-independent (`TauCeti.exists_forall_mem_and_linearIndepOn`). The points are chosen one at a time,
-each avoiding the spans of fewer than `k` of the points chosen before it. These spans are proper
-subspaces, and finitely many of them have open dense common complement
-(`AffineSubspace.exists_mem_open_genericLocus`). In particular, taking the open sets to be small
-balls, families in general position are dense.
+Finitely many points of a real normed space $`E` can be moved, each within a prescribed nonempty
+open set, into general position: for $`k \le \dim E`, so that every $`k` or fewer of them are
+linearly independent ({forward}`TauCeti.exists_forall_mem_and_linearIndepOn`). The points are chosen
+one at a time, each avoiding the spans of fewer than $`k` of the points chosen before it. These
+spans are proper subspaces, and finitely many of them have open dense common complement
+({name}`AffineSubspace.exists_mem_open_genericLocus`). In particular, taking the open sets to be
+small balls, families in general position are dense.
 
-This is the general-position step in approximating maps into `ℝⁿ` by maps missing `0`: a convex
-combination of at most `k` points, every `k` of which are linearly independent, is nonzero.
+This is the general-position step in approximating maps into $`\mathbb{R}^n` by maps missing $`0`: a
+convex combination of at most $`k` points, every $`k` of which are linearly independent, is nonzero.
 -/
 
 public section
@@ -36,10 +39,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The inductive step of `TauCeti.exists_forall_mem_and_linearIndepOn`: if every `k` or fewer of
-the points `y i`, `i ∈ t`, are linearly independent, and `z` lies outside the span of every fewer
-than `k` of them, then every `k` or fewer of the points of `update y a z` indexed by `insert a t`
-are linearly independent. -/
+/-- The inductive step of {forward}`TauCeti.exists_forall_mem_and_linearIndepOn`: if every {lean}`k`
+or fewer of the points $`y(i)`, $`i \in t`, are linearly independent, and {lean}`z` lies outside the
+span of every fewer than {lean}`k` of them, then every {lean}`k` or fewer of the points of
+{lean}`Function.update y a z` indexed by {lean}`insert a t` are linearly independent. -/
 private theorem linearIndepOn_update {ι : Type*} [DecidableEq ι] {k : ℕ} {y : ι → E} {t : Set ι}
     (hy : ∀ s ⊆ t, s.encard ≤ k → LinearIndepOn ℝ y s) {a : ι} {z : E}
     (hz : ∀ s ⊆ t, s.encard < k → z ∉ Submodule.span ℝ (y '' s)) {s : Set ι}
@@ -61,9 +64,9 @@ private theorem linearIndepOn_update {ι : Type*} [DecidableEq ι] {k : ℕ} {y 
   · exact (linearIndepOn_congr (hEq ha)).2
       (hy s (fun i hi ↦ (hs hi).resolve_left (ne_of_mem_of_not_mem hi ha)) hsk)
 
-/-- **Points in general position are generic.** Given nonempty open sets `O i` of a real normed
-space `E`, indexed by a finite type, and `k ≤ dim E`, there are points `y i ∈ O i` every `k` or
-fewer of which are linearly independent. -/
+/-- *Points in general position are generic.* Given nonempty open sets $`O(i)` of a real normed
+space {lean}`E`, indexed by a finite type, and $`k \le \dim E`, there are points $`y i \in O i`
+every {lean}`k` or fewer of which are linearly independent. -/
 theorem exists_forall_mem_and_linearIndepOn {ι : Type*} [Finite ι] {k : ℕ}
     (hk : k ≤ finrank ℝ E) {O : ι → Set E} (hO : ∀ i, IsOpen (O i)) (hne : ∀ i, (O i).Nonempty) :
     ∃ y : ι → E, (∀ i, y i ∈ O i) ∧ ∀ s : Set ι, s.encard ≤ k → LinearIndepOn ℝ y s := by

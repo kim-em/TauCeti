@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.ApproximationProperty.Basic
 public import Mathlib.Analysis.Normed.Module.Bases
 
+set_option doc.verso true
+
 /-!
 # Schauder bases give the bounded approximation property
 
@@ -21,12 +23,12 @@ convergence is not assumed. A basis whose relevant projections are contractions 
 metric approximation property.
 
 The finite projections, their ranges and their bounds come from Mathlib's
-`GeneralSchauderBasis` API.
+{name}`GeneralSchauderBasis` API.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Section 3.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Section 3.4.
 -/
 
 public section

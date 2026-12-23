@@ -12,50 +12,57 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 import TauCeti.Analysis.InnerProductSpace.JohnEllipsoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kadec–Snobar and Garling–Gordon projection theorems
 
-Over `ℝ` or `ℂ`, finite-dimensional subspaces of a normed space are complemented, and so are closed
-subspaces of finite codimension. This file bounds the norm of the projections by the square root
-of the dimension or codimension, independently of the ambient space:
+Over $`\mathbb{R}` or $`\mathbb{C}`, finite-dimensional subspaces of a normed space are
+complemented, and so are closed subspaces of finite codimension. This file bounds the norm of the
+projections by the square root of the dimension or codimension, independently of the ambient space:
 
-* **Kadec–Snobar:** an `n`-dimensional subspace `M` of a normed space `X` is the range of a
-  projection of norm at most `√n`. Equivalently, there is a continuous linear map `P : X → M`
-  restricting to the identity of `M` with `‖P‖ ≤ √n`.
-* **Garling–Gordon:** a closed subspace `M` of codimension `n` is, for every `ε > 0`, the kernel of
-  a projection of norm at most `√n + ε`.
+* *Kadec–Snobar:* an $`n`-dimensional subspace $`M` of a normed space $`X` is the range of a
+  projection of norm at most $`\sqrt{n}`. Equivalently, there is a continuous linear map
+  $`P : X \to M` restricting to the identity of $`M` with $`\|P\| \le \sqrt{n}`.
+* *Garling–Gordon:* a closed subspace $`M` of codimension $`n` is, for every $`\varepsilon > 0`, the
+  kernel of a projection of norm at most $`\sqrt{n} + \varepsilon`.
 
-Both come from John's theorem. For Kadec–Snobar, put `M` in John's position by a maximal-volume
-ellipsoid `T : ℓ²ₙ → M`, with contact points `uᵢ` and weights `cᵢ` decomposing the identity of
-`ℓ²ₙ` as `x = ∑ cᵢ ⟪uᵢ, x⟫ uᵢ`. The contact functionals `y ↦ ⟪uᵢ, T⁻¹ y⟫` have norm at most one
-on `M`; extend them to functionals `ψᵢ` on `X` of norm at most one by Hahn–Banach and set
-`P y = ∑ cᵢ ψᵢ(y) T uᵢ`. Then `P` is the identity on `M`, and since `T` is a contraction,
-`‖P y‖ ≤ ‖∑ cᵢ ψᵢ(y) uᵢ‖ ≤ (∑ cᵢ ‖ψᵢ(y)‖²)^(1/2) ≤ √n ‖y‖`.
+Both come from John's theorem. For Kadec–Snobar, put $`M` in John's position by a maximal-volume
+ellipsoid $`T : \mathcal{l}^2_n \to M`, with contact points $`u_i` and weights $`c_i` decomposing
+the identity of $`\mathcal{l}^2_n` as $`x = \sum_i c_i \langle u_i, x \rangle u_i`. The contact
+functionals $`y \mapsto \langle u_i, T^{-1}(y) \rangle` have norm at most one on $`M`; extend them
+to functionals $`\psi_i` on $`X` of norm at most one by Hahn–Banach and set
+$`P(y) = \sum_i c_i \psi_i(y) T(u_i)`. Then $`P` is the identity on $`M`, and since $`T` is a
+contraction,
+$`\|P(y)\| \le \|\sum_i c_i \psi_i(y) u_i\| \le (\sum_i c_i \|\psi_i(y)\|^2)^{1/2} \le \sqrt{n} \|y\|`.
 
-For Garling–Gordon, apply John's theorem to the dual `(X/M)*` instead
-(`TauCeti.exists_sum_smul_eq_of_finiteDimensional`), through a maximal-volume ellipsoid
-`S : ℓ²ₙ → (X/M)*`. The contact functionals on `(X/M)*` are evaluations at vectors `wᵢ ∈ X/M` of
-norm at most one, because `X/M` is finite-dimensional and hence reflexive; lift them
-to vectors `xᵢ ∈ X` of norm less than `1 + δ`. Then `P y = ∑ cᵢ (S uᵢ)(π y) xᵢ`, where
-`π : X → X/M` is the quotient map, satisfies `π ∘ P = π`, so `P` is a projection with kernel `M`.
-Pairing with a functional `g` on `X` gives
-`‖g (P y)‖ = ‖∑ cᵢ g(xᵢ) (S uᵢ)(π y)‖ ≤ ‖∑ cᵢ g(xᵢ) uᵢ‖ ‖π y‖ ≤ √n (1 + δ) ‖g‖ ‖y‖`. The lift of
-the quotient norm is the only source of `ε`.
+For Garling–Gordon, apply John's theorem to the dual $`(X/M)^*` instead
+({name}`TauCeti.exists_sum_smul_eq_of_finiteDimensional`), through a maximal-volume ellipsoid
+$`S : \mathcal{l}^2_n \to (X/M)^*`. The contact functionals on $`(X/M)^*` are evaluations at vectors
+$`w_i \in X/M` of norm at most one, because $`X/M` is finite-dimensional and hence reflexive; lift
+them to vectors $`x_i \in X` of norm less than $`1 + \delta`. Then
+$`P(y) = \sum_i c_i (S(u_i))(\pi(y)) x_i`, where $`\pi : X \to X/M` is the quotient map, satisfies
+$`\pi \circ P = \pi`, so $`P` is a projection with kernel $`M`. Pairing with a functional $`g` on
+$`X` gives
+$`\|g(P(y))\| = \|\sum_i c_i g(x_i) (S(u_i))(\pi(y))\| \le \|\sum_i c_i g(x_i) u_i\| \|\pi(y)\| \le \sqrt{n} (1 + \delta) \|g\| \|y\|`.
+The lift of the quotient norm is the only source of $`\varepsilon`.
 
 ## Main statements
 
-* `Submodule.exists_projection_norm_le_sqrt_finrank`: the Kadec–Snobar theorem.
-* `Submodule.exists_isIdempotentElem_ker_eq_norm_le_sqrt_finrank_add`: the Garling–Gordon theorem.
+* {forward}`Submodule.exists_projection_norm_le_sqrt_finrank`: the Kadec–Snobar theorem.
+* {forward}`Submodule.exists_isIdempotentElem_ker_eq_norm_le_sqrt_finrank_add`: the Garling–Gordon
+  theorem.
 
 ## References
 
-* M. I. Kadec and M. G. Snobar, *Certain functionals on the Minkowski compactum*, Mat. Zametki
-  **10** (1971), 453–457.
+* M. I. Kadec and M. G. Snobar, _Certain functionals on the Minkowski compactum_, Mat. Zametki
+  *10* (1971), 453–457.
 * D. J. H. Garling and Y. Gordon, *Relations between some constants associated with finite
-  dimensional Banach spaces*, Israel J. Math. **9** (1971), 346–361.
-* A. Pietsch, *Eigenvalues and s-Numbers*, 1.5.5 and 1.7.17.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 13.1.7.
+  dimensional Banach spaces*, Israel J. Math. *9* (1971), 346–361.
+* A. Pietsch, _Eigenvalues and s-Numbers_, 1.5.5 and 1.7.17.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 13.1.7.
 -/
 
 open Module
@@ -69,10 +76,11 @@ open TauCeti
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **The Kadec–Snobar theorem.** Over `ℝ` or `ℂ`, every finite-dimensional subspace `M` of a
-normed space is the range of a projection of norm at most `√(dim M)`: there is a continuous linear
-map `P : X → M` restricting to the identity of `M` with `‖P‖ ≤ √(dim M)`, so that
-`M.subtypeL ∘L P` is a projection of `X` onto `M` of the same norm. -/
+/-- *The Kadec–Snobar theorem.* Over $`\mathbb{R}` or $`\mathbb{C}`, every finite-dimensional
+subspace {lean}`M` of a normed space is the range of a projection of norm at most $`\sqrt{\dim M}`:
+there is a continuous linear map $`P : X \to M` restricting to the identity of {lean}`M` with
+$`\|P\| \le \sqrt{\dim M}`, so that composing $`P` with the inclusion {lean}`M.subtypeL` gives a
+projection of {lean}`X` onto {lean}`M` of the same norm. -/
 theorem exists_projection_norm_le_sqrt_finrank (M : Submodule 𝕜 X) [FiniteDimensional 𝕜 M] :
     ∃ P : X →L[𝕜] M, (∀ x : M, P x = x) ∧ ‖P‖ ≤ √(finrank 𝕜 M) := by
   set m := finrank 𝕜 M
@@ -102,9 +110,9 @@ theorem exists_projection_norm_le_sqrt_finrank (M : Submodule 𝕜 X) [FiniteDim
     exact mul_le_of_le_one_left (norm_nonneg _)
       (hT.norm_innerSL_comp_symm_le_one (hu i).1 (hu i).2)
 
-/-- **The Garling–Gordon theorem.** Over `ℝ` or `ℂ`, every closed subspace `M` of finite
-codimension in a normed space `X` is, for every `ε > 0`, the kernel of a projection of norm at
-most `√(dim (X ⧸ M)) + ε`. -/
+/-- *The Garling–Gordon theorem.* Over $`\mathbb{R}` or $`\mathbb{C}`, every closed subspace
+{lean}`M` of finite codimension in a normed space {lean}`X` is, for every $`\varepsilon > 0`, the
+kernel of a projection of norm at most $`\sqrt{\dim (X/M)} + \varepsilon`. -/
 theorem exists_isIdempotentElem_ker_eq_norm_le_sqrt_finrank_add (M : Submodule 𝕜 X)
     (hM : IsClosed (M : Set X)) [FiniteDimensional 𝕜 (X ⧸ M)] {ε : ℝ} (hε : 0 < ε) :
     ∃ P : X →L[𝕜] X, IsIdempotentElem P ∧ P.ker = M ∧ ‖P‖ ≤ √(finrank 𝕜 (X ⧸ M)) + ε := by

@@ -11,22 +11,32 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.LocallyConvex.Transpose
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular couples, regularization, and the dual couple
 
-A compatible couple `(X₀, X₁)` is *regular* if `X₀ ∩ X₁` is dense in both `X₀` and `X₁`, so
-restriction embeds `X₀*` and `X₁*` injectively into `(X₀ ∩ X₁)*` (`CompatibleCouple.dual`).
-Every couple has a *regularization* `(X₀°, X₁°)` (`regularize`) via the closures `fstClosure` and
-`sndClosure` of `X₀ ∩ X₁` in `X₀` and `X₁`. For a regular couple `C`, `sumDualEquivDualInter`
-gives `(X₀ + X₁)* ≃ₗᵢ[𝕜] X₀* ∩ X₁*` and `dualSumEquivInterDual` gives `X₀* + X₁* ≃ₗᵢ[𝕜] (X₀ ∩ X₁)*`
-over `RCLike`. See `TauCeti.Analysis.Normed.Interpolation.C0LpInfty` for a non-regular example.
+A compatible couple $`(X_0, X_1)` is _regular_ if $`X_0 \cap X_1` is dense in both $`X_0` and
+$`X_1`, so restriction embeds $`X_0^*` and $`X_1^*` injectively into $`(X_0 \cap X_1)^*`
+({forward (full := TauCeti.CompatibleCouple.dual)}`CompatibleCouple.dual`). Every couple has a
+_regularization_ $`(X_0^\circ, X_1^\circ)`
+({forward (full := TauCeti.CompatibleCouple.regularize)}`regularize`) via the closures
+{forward (full := TauCeti.CompatibleCouple.fstClosure)}`fstClosure` and
+{forward (full := TauCeti.CompatibleCouple.sndClosure)}`sndClosure` of $`X_0 \cap X_1` in $`X_0` and
+$`X_1`. For a regular couple $`C`,
+{forward (full := TauCeti.CompatibleCouple.sumDualEquivDualInter)}`sumDualEquivDualInter` gives an
+isometric $`\Bbbk`-linear equivalence $`(X_0 + X_1)^* \simeq X_0^* \cap X_1^*` and
+{forward (full := TauCeti.CompatibleCouple.dualSumEquivInterDual)}`dualSumEquivInterDual` gives an
+isometric $`\Bbbk`-linear equivalence $`X_0^* + X_1^* \simeq (X_0 \cap X_1)^*` over {name}`RCLike`.
+See {module -checked}`TauCeti.Analysis.Normed.Interpolation.C0LpInfty` for a non-regular example.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §2.7 (Theorem 2.7.1) and §4.2.
-* M. Cwikel, *Lecture Notes on Duality and Interpolation*, Definition 1.3 and Theorem 1.6.
+* M. Cwikel, _Lecture Notes on Duality and Interpolation_, Definition 1.3 and Theorem 1.6.
 -/
 
 public noncomputable section
@@ -40,8 +50,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [NormedAddCommGroup X₀] [NormedSpace 𝕜 X₀] [NormedAddCommGroup X₁] [NormedSpace 𝕜 X₁]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] (C : CompatibleCouple 𝕜 X₀ X₁ V)
 
-/-- A compatible couple is *regular* (or a *density couple*) if its intersection `X₀ ∩ X₁` is
-dense in both `X₀` and `X₁`. -/
+/-- A compatible couple is _regular_ (or a _density couple_) if its intersection $`X_0 \cap X_1` is
+dense in both {lean}`X₀` and {lean}`X₁`. -/
 structure IsRegular : Prop where
   /-- The intersection is dense in the first endpoint space. -/
   denseRange_interFst : DenseRange C.interFst
@@ -62,7 +72,7 @@ theorem IsRegular.swap (hC : C.IsRegular) : C.swap.IsRegular :=
 
 @[simp] theorem isRegular_swap_iff : C.swap.IsRegular ↔ C.IsRegular :=
   ⟨IsRegular.swap, IsRegular.swap⟩
-/-- The diagonal couple `(X, X)` is regular. -/
+/-- The diagonal couple $`(X, X)` is regular. -/
 @[simp] theorem isRegular_refl (𝕜 X : Type*) [NormedField 𝕜] [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] : (refl 𝕜 X).IsRegular :=
   ⟨Function.Surjective.denseRange fun x => ⟨⟨(x, x), by simp⟩, by simp⟩,
@@ -70,9 +80,9 @@ theorem IsRegular.swap (hC : C.IsRegular) : C.swap.IsRegular :=
 
 /-! ### Regularization -/
 
-/-- The norm closure `X₀°` of `X₀ ∩ X₁` inside `X₀`. -/
+/-- The norm closure $`X_0^\circ` of $`X_0 \cap X_1` inside {lean}`X₀`. -/
 def fstClosure : Submodule 𝕜 X₀ := C.interFst.range.topologicalClosure
-/-- The norm closure `X₁°` of `X₀ ∩ X₁` inside `X₁`. -/
+/-- The norm closure $`X_1^\circ` of $`X_0 \cap X_1` inside {lean}`X₁`. -/
 def sndClosure : Submodule 𝕜 X₁ := C.interSnd.range.topologicalClosure
 
 theorem fstClosure_def : C.fstClosure = C.interFst.range.topologicalClosure := (rfl)
@@ -105,14 +115,14 @@ theorem interFst_mem_fstClosure (x : C.inter) : C.interFst x ∈ C.fstClosure :=
 theorem interSnd_mem_sndClosure (x : C.inter) : C.interSnd x ∈ C.sndClosure :=
   C.interSnd.range.le_topologicalClosure ⟨x, rfl⟩
 
-/-- A compatible couple is regular if and only if both endpoint closures equal `⊤`. -/
+/-- A compatible couple is regular if and only if both endpoint closures equal $`\top`. -/
 theorem isRegular_iff_fstClosure_eq_top_and_sndClosure_eq_top :
     C.IsRegular ↔ C.fstClosure = ⊤ ∧ C.sndClosure = ⊤ := by
   simp only [isRegular_iff, fstClosure, sndClosure, ← Submodule.dense_iff_topologicalClosure_eq_top,
     LinearMap.coe_range, ContinuousLinearMap.coe_coe, DenseRange]
 
-/-- The *regularization* `(X₀°, X₁°)` of a compatible couple, replacing each endpoint by the norm
-closure of the intersection inside it. -/
+/-- The _regularization_ $`(X_0^\circ, X_1^\circ)` of a compatible couple, replacing each endpoint
+by the norm closure of the intersection inside it. -/
 def regularize : CompatibleCouple 𝕜 C.fstClosure C.sndClosure V :=
   ⟨C.embed₀.comp C.fstClosure.subtypeL, C.embed₁.comp C.sndClosure.subtypeL,
     C.embed₀_injective.comp Subtype.val_injective, C.embed₁_injective.comp Subtype.val_injective⟩
@@ -122,7 +132,8 @@ def regularize : CompatibleCouple 𝕜 C.fstClosure C.sndClosure V :=
 @[simp] theorem regularize_embed₁ :
     C.regularize.embed₁ = C.embed₁.comp C.sndClosure.subtypeL := (rfl)
 
-/-- Passing to the regularization preserves the intersection: `(X₀° ∩ X₁°) ≃ₗᵢ[𝕜] X₀ ∩ X₁`. -/
+/-- Passing to the regularization preserves the intersection: an isometric $`\Bbbk`-linear
+equivalence $`(X_0^\circ \cap X_1^\circ) \simeq X_0 \cap X_1`. -/
 def regularizeInterEquiv : C.regularize.inter ≃ₗᵢ[𝕜] C.inter where
   toFun y := ⟨(y.val.1.val, y.val.2.val),
     by simpa [C.mem_inter_iff] using C.regularize.mem_inter_iff.1 y.property⟩
@@ -166,7 +177,7 @@ theorem coe_interSnd_regularizeInterEquiv_symm (x : C.inter) :
 section RegularizeSum
 variable [ContinuousAdd V]
 
-/-- The two routes from `X₀° ∩ X₁°` into `X₀ + X₁` agree. -/
+/-- The two routes from $`X_0^\circ \cap X_1^\circ` into $`X_0 + X_1` agree. -/
 theorem fstToSum_subtypeL_regularize_interFst (y : C.regularize.inter) :
     C.fstToSum (C.fstClosure.subtypeL (C.regularize.interFst y)) =
       C.sndToSum (C.sndClosure.subtypeL (C.regularize.interSnd y)) := by
@@ -174,7 +185,7 @@ theorem fstToSum_subtypeL_regularize_interFst (y : C.regularize.inter) :
     ← C.interSnd_regularizeInterEquiv]
   exact C.fstToSum_interFst (C.regularizeInterEquiv y)
 
-/-- The canonical norm-nonincreasing injection from `X₀° + X₁°` into `X₀ + X₁`. -/
+/-- The canonical norm-nonincreasing injection from $`X_0^\circ + X_1^\circ` into $`X_0 + X_1`. -/
 def regularizeSumMap : C.regularize.SumSpace →L[𝕜] C.SumSpace :=
   C.regularize.sumLift (C.fstToSum.comp C.fstClosure.subtypeL)
     (C.sndToSum.comp C.sndClosure.subtypeL) C.fstToSum_subtypeL_regularize_interFst
@@ -211,8 +222,9 @@ variable {𝕜 X₀ X₁ V : Type*} [NontriviallyNormedField 𝕜]
 
 -- Explicit projections (defeq to `ContinuousLinearMap`'s direct instances) let `(C.dual hC)`
 -- dot-notation unify immediately under `module` without unfolding opaque `C.inter`.
-/-- **The dual couple of a regular couple.** Restriction to `X₀ ∩ X₁` embeds `StrongDual 𝕜 X₀` and
-`StrongDual 𝕜 X₁` injectively into `StrongDual 𝕜 C.inter`. -/
+/-- *The dual couple of a regular couple.* Restriction to $`X_0 \cap X_1` embeds
+{lean}`StrongDual 𝕜 X₀` and {lean}`StrongDual 𝕜 X₁` injectively into {lean}`StrongDual 𝕜 C.inter`.
+-/
 def dual (hC : C.IsRegular) :
     @CompatibleCouple 𝕜 _ (StrongDual 𝕜 X₀) (StrongDual 𝕜 X₁) (StrongDual 𝕜 C.inter)
       NormedAddCommGroup.toAddCommGroup.toAddCommMonoid NormedSpace.toModule
@@ -229,7 +241,8 @@ def dual (hC : C.IsRegular) :
 @[simp] theorem dual_embed₁ (hC : C.IsRegular) :
     (C.dual hC).embed₁ = ContinuousLinearMap.precomp 𝕜 C.interSnd := (rfl)
 
-/-- The ambient embedding `(X₀* + X₁*) → (X₀ ∩ X₁)*` of the dual couple is norm-nonincreasing. -/
+/-- The ambient embedding $`(X_0^* + X_1^*) \to (X_0 \cap X_1)^*` of the dual couple is
+norm-nonincreasing. -/
 theorem norm_dual_sumSpaceEmbed_le (hC : C.IsRegular) (u : (C.dual hC).SumSpace) :
     ‖(C.dual hC).sumSpaceEmbed u‖ ≤ ‖u‖ :=
   ((C.dual hC).le_norm_sumSpace_iff).2 fun f₀ f₁ h => by
@@ -240,17 +253,20 @@ theorem norm_dual_sumSpaceEmbed_le (hC : C.IsRegular) (u : (C.dual hC).SumSpace)
       ((mul_le_of_le_one_right (norm_nonneg _) C.inter.norm_subtypeL_le).trans
         (f₀.opNorm_coprod_le f₁))
 
-/-- The pairing of `v ∈ X₀* + X₁*` with `y ∈ X₀ ∩ X₁` is bounded by `‖v‖ ‖y‖`. -/
+/-- The pairing of $`v \in X_0^* + X_1^*` with $`y \in X_0 \cap X_1` is bounded by $`\|v\| \|y\|`.
+-/
 theorem norm_dual_sumSpaceEmbed_apply_le (hC : C.IsRegular) (v : (C.dual hC).SumSpace)
     (y : C.inter) : ‖(C.dual hC).sumSpaceEmbed v y‖ ≤ ‖v‖ * ‖y‖ :=
   ((C.dual hC).sumSpaceEmbed v).le_of_opNorm_le (C.norm_dual_sumSpaceEmbed_le hC v) y
 
 section SumDual
-/-- `(f₀, f₁) ∈ (C.dual hC).inter` if and only if `f₀` and `f₁` agree on `C.inter`. -/
+/-- $`(f_0, f_1)` lies in the intersection space of {lean}`C.dual hC` if and only if $`f_0` and
+$`f_1` agree on {lean}`C.inter`. -/
 theorem mem_dual_inter_iff (hC : C.IsRegular) {f : StrongDual 𝕜 X₀ × StrongDual 𝕜 X₁} :
     f ∈ (C.dual hC).inter ↔ ∀ x : C.inter, f.1 (C.interFst x) = f.2 (C.interSnd x) := by
   rw [(C.dual hC).mem_inter_iff, dual_embed₀, dual_embed₁, ContinuousLinearMap.ext_iff]; rfl
-/-- The two endpoint components of `f ∈ (C.dual hC).inter` agree on `C.inter`. -/
+/-- The two endpoint components of
+{lean}`(f : StrongDual 𝕜 X₀ × StrongDual 𝕜 X₁) ∈ (C.dual hC).inter` agree on {lean}`C.inter`. -/
 theorem dual_interFst_apply_interFst (hC : C.IsRegular) (f : (C.dual hC).inter) (x : C.inter) :
     ((C.dual hC).interFst f) (C.interFst x) = ((C.dual hC).interSnd f) (C.interSnd x) := by
   simpa using (C.mem_dual_inter_iff hC).1 f.property x
@@ -268,9 +284,9 @@ private theorem norm_sumDual_le (hC : C.IsRegular) (Λ : StrongDual 𝕜 C.SumSp
     (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg Λ) fun x₁ =>
       (Λ.le_opNorm _).trans (mul_le_mul_of_nonneg_left (C.norm_sndToSum_le x₁) (norm_nonneg Λ)))
 
-/-- **Duality of the sum space (Bergh–Löfström, Theorem 2.7.1).** For a regular couple `C`,
-restricting a continuous linear functional on `X₀ + X₁` to `X₀` and `X₁` identifies
-`StrongDual 𝕜 C.SumSpace` isometrically with `X₀* ∩ X₁*`. -/
+/-- *Duality of the sum space (Bergh–Löfström, Theorem 2.7.1).* For a regular couple {lean}`C`,
+restricting a continuous linear functional on $`X_0 + X_1` to {lean}`X₀` and {lean}`X₁` identifies
+{lean}`StrongDual 𝕜 C.SumSpace` isometrically with $`X_0^* \cap X_1^*`. -/
 def sumDualEquivDualInter (hC : C.IsRegular) :
     StrongDual 𝕜 C.SumSpace ≃ₗᵢ[𝕜] (C.dual hC).inter :=
   LinearIsometryEquiv.ofBounds
@@ -326,8 +342,9 @@ private theorem exists_dualSum_eq_and_norm_le (hC : C.IsRegular) (φ : StrongDua
   rw [map_add, sumSpaceEmbed_fstToSum, sumSpaceEmbed_sndToSum]; ext x
   simpa using (Ψ.comp_inl_add_comp_inr (x : X₀ × X₁)).trans (hΨ x)
 
-/-- **Duality of the intersection (Bergh–Löfström, Theorem 2.7.1).** For a regular couple `C` over
-`RCLike`, the ambient embedding `(X₀* + X₁*) → (X₀ ∩ X₁)*` is a surjective linear isometry. -/
+/-- *Duality of the intersection (Bergh–Löfström, Theorem 2.7.1).* For a regular couple {lean}`C`
+over {name}`RCLike`, the ambient embedding $`(X_0^* + X_1^*) \to (X_0 \cap X_1)^*` is a surjective
+linear isometry. -/
 def dualSumEquivInterDual (hC : C.IsRegular) :
     (C.dual hC).SumSpace ≃ₗᵢ[𝕜] StrongDual 𝕜 C.inter :=
   LinearIsometryEquiv.ofSurjective

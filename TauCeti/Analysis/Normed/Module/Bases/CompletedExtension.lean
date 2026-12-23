@@ -9,15 +9,18 @@ public import TauCeti.Analysis.Normed.Module.Bases.Splitting
 public import TauCeti.RingTheory.Huber.BanachModule.CompletedTensor
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # Completed tensoring of countable-type exact sequences
 
-A strict short exact sequence whose middle term is an ultrametric Banach space of countable
-type splits continuously. Tensoring its splitting and inverse therefore gives a product
-decomposition after separated completion. This file supplies that decomposition for the native
-`Huber.BanachModule.CompletedTensor`, with the original completed tensor maps as its inclusion
-and projection. In particular those maps form a strict short exact sequence: the inclusion is
-a closed embedding and the projection is an open surjection.
+A strict short exact sequence whose middle term is an ultrametric Banach space of countable type
+splits continuously. Tensoring its splitting and inverse therefore gives a product decomposition
+after separated completion. This file supplies that decomposition for the native
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor)}`Huber.BanachModule.CompletedTensor`,
+with the original completed tensor maps as its inclusion and projection. In particular those maps
+form a strict short exact sequence: the inclusion is a closed embedding and the projection is an
+open surjection.
 
 The other tensor factor may be any topological module. In particular it may be an isometric
 extension field, regarded as a module over the original field. All maps here are linear over
@@ -27,8 +30,8 @@ topology, not a separately chosen projective norm.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §2.7.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, Astérisque 371 (2015),
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §2.7.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, Astérisque 371 (2015),
   §2.2, Lemma 2.2.9.
 -/
 

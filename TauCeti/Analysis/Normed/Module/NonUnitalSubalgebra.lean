@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed-space structure on non-unital subalgebras
 
 Mathlib makes every subalgebra of a normed algebra a normed algebra
-(`SubalgebraClass.toNormedAlgebra`), with the norm of its seminormed ring structure. For a
-non-unital subalgebra `s` of a non-unital seminormed ring `E` that is a normed space over `𝕜`, the
-seminormed group structure found on `s` is that of its non-unital seminormed ring structure
-(`NonUnitalSubringClass.toNonUnitalSeminormedRing`), while the normed space structure of
-`SubmoduleClass.toNormedSpace` is stated for the seminormed group of an additive subgroup. The two
-agree only after unfolding, so bounded operators and functionals on `s` (for example
-`StrongDual 𝕜 s`) cannot find their norm. `NonUnitalSubalgebraClass.toNormedSpace` supplies the
-normed space structure over the ring norm, as `SubalgebraClass.toNormedAlgebra` does for unital
-subalgebras.
+({name}`SubalgebraClass.toNormedAlgebra`), with the norm of its seminormed ring structure. For a
+non-unital subalgebra $`s` of a non-unital seminormed ring $`E` that is a normed space over
+$`\mathbb{k}`, the seminormed group structure found on $`s` is that of its non-unital seminormed
+ring structure ({name}`NonUnitalSubringClass.toNonUnitalSeminormedRing`), while the normed space
+structure of {name}`SubmoduleClass.toNormedSpace` is stated for the seminormed group of an additive
+subgroup. The two agree only after unfolding, so bounded operators and functionals on $`s` (for
+example {name}`StrongDual` 𝕜 $`s`, the strong dual of $`s` over $`\mathbb{k}`) cannot find their
+norm. {forward}`NonUnitalSubalgebraClass.toNormedSpace` supplies the normed space structure over the
+ring norm, as {name}`SubalgebraClass.toNormedAlgebra` does for unital subalgebras.
 -/
 
 public section

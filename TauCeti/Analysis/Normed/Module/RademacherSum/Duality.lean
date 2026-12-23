@@ -13,6 +13,8 @@ import TauCeti.Analysis.Normed.Lp.Dual
 import Mathlib.Analysis.Normed.Lp.LpEquiv
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+
 /-!
 # Dual pairings of Rademacher sums
 
@@ -31,7 +33,7 @@ For a complex space one can apply the result to its underlying real space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 4.1, pp. 277–280, and §4.3, the dual type argument for finite
   cotype.
 -/
@@ -95,8 +97,8 @@ theorem norm_sum_apply_le_rademacherSecondMoment_mul
 
 variable [NormedSpace ℝ E]
 
-/-- If the real continuous dual has type `p`, then the original space has cotype at the
-Hölder conjugate exponent `q`, with the same constant. This includes `p = 1`, `q = ∞`. -/
+/-- If the real continuous dual has type {lean}`p`, then the original space has cotype at the Hölder
+conjugate exponent {lean}`q`, with the same constant. This includes $`p = 1`, $`q = \infty`. -/
 theorem HasType.hasCotype_of_dual {p q : ℝ≥0∞}
     [p.HolderConjugate q] {C : ℝ≥0} (h : HasType (StrongDual ℝ E) p C) :
     HasCotype E q C := by

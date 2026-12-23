@@ -7,20 +7,24 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the radial retraction
 
-If a radius `r` and a vector `f` depend strongly measurably, or almost everywhere strongly
-measurably, on a parameter, then so does the radial retraction
-`TauCeti.radialRetraction (r x) (f x)` of `f x` onto the closed ball of radius `r x`.
-No sign condition on the radius is needed. This truncates random vectors at a random radius,
-for instance at the running maximum of a process.
+If a radius $`r` and a vector $`f` depend strongly measurably, or almost everywhere strongly
+measurably, on a parameter, then so does the radial retraction {name}`TauCeti.radialRetraction`
+applied to $`r(x)` and $`f(x)` of $`f(x)` onto the closed ball of radius $`r(x)`. No sign condition
+on the radius is needed. This truncates random vectors at a random radius, for instance at the
+running maximum of a process.
 
 ## Main results
 
-* `MeasureTheory.StronglyMeasurable.radialRetraction`: strong measurability.
-* `MeasureTheory.AEStronglyMeasurable.radialRetraction`: almost everywhere strong measurability.
+* {forward}`MeasureTheory.StronglyMeasurable.radialRetraction`: strong measurability.
+* {forward}`MeasureTheory.AEStronglyMeasurable.radialRetraction`: almost everywhere strong
+  measurability.
 -/
 
 public section

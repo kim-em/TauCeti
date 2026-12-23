@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient bounds from a basis
 
@@ -20,7 +22,7 @@ public section
 
 namespace Module.Basis
 
-/-- A linear map whose basis-vector images have norm at most `C` is bounded by `C` times
+/-- A linear map whose basis-vector images have norm at most {lean}`C` is bounded by {lean}`C` times
 the coefficient norm sum. -/
 theorem norm_apply_le_mul_sum_norm_repr {𝕜 ι A E : Type*} [NormedField 𝕜]
     [AddCommMonoid A] [Module 𝕜 A] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]

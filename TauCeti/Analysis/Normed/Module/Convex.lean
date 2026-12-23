@@ -9,54 +9,68 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed convex hulls and convex sets containing a ball
 
 Taking the closed convex hull of a set in a real seminormed space preserves both boundedness and
-diameter. These are the closed-hull counterparts of `isBounded_convexHull` and `convexHull_diam`.
-A norm bound `‖T x‖ ≤ r` for a continuous linear map on a set extends to its closed real convex
-hull (`ContinuousLinearMap.norm_le_of_mem_closure_convexHull`).
-If a point `p` is within `δ` of a point `q` of a set `s`, the segment from `p` to `q` lies in the
-closed `δ`-thickening of `s` (`TauCeti.add_smul_sub_mem_cthickening`). For `|ρ| ≤ 1` the norm of
-`x + ρ • y` is at most the convex combination `(1 + ρ) / 2 * ‖x + y‖ + (1 - ρ) / 2 * ‖x - y‖`
-(`TauCeti.norm_add_smul_le_of_abs_le`).
+diameter. These are the closed-hull counterparts of {name}`isBounded_convexHull` and
+{name}`convexHull_diam`. A norm bound $`\|T x\| \le r` for a continuous linear map on a set extends
+to its closed real convex hull ({forward}`ContinuousLinearMap.norm_le_of_mem_closure_convexHull`).
+If a point $`p` is within $`\delta` of a point $`q` of a set $`s`, the segment from $`p` to $`q`
+lies in the closed $`\delta`-thickening of $`s` ({forward}`TauCeti.add_smul_sub_mem_cthickening`).
+For $`|\rho| \le 1` the norm of $`x + \rho \cdot y` is at most the convex combination
+$`(1 + \rho) / 2 \cdot \|x + y\| + (1 - \rho) / 2 \cdot \|x - y\|`
+({forward}`TauCeti.norm_add_smul_le_of_abs_le`).
 
 The image of a subset of a ball under a homothety centred in the same ball has a radius bound
-in terms of the original radius and the ratio (`AffineMap.image_homothety_subset_ball`).
+in terms of the original radius and the ratio ({forward}`AffineMap.image_homothety_subset_ball`).
 
-A set that is star-convex with respect to every point of `ball x r` sends every point `y` of its
-closure into its interior along the segment toward `x`: the ball of radius `(1 - t) * r` about
-`x + t • (y - x)` lies in `interior s` for every `0 ≤ t ≤ 1`
-(`TauCeti.ball_add_smul_sub_subset_interior_of_forall_starConvex`), and for `z` within `r / 2` of
-`y` the translated closed ball `closedBall (y + t • (x - z)) (t * (r / 2))` lies in `interior s`
-for `0 < t ≤ 1` (`TauCeti.closedBall_add_smul_sub_subset_interior_of_forall_starConvex`); when a
-set `K` has its closed `δ`-thickening inside `ball z (r / 2)` and `t * (dist x z + r / 2) ≤ δ`,
-that translated closed ball either lies in `interior s` or is disjoint from `K`
-(`TauCeti.closedBall_add_smul_sub_subset_interior_or_disjoint_of_forall_starConvex`). For a
-convex set containing `ball x r`, this yields `Convex.ball_add_smul_sub_subset`. A set star-convex
-at a single point `x` and containing `ball c r` contains the image of that ball under every
-homothety with centre `x` and ratio `0 ≤ t ≤ 1` (`StarConvex.ball_add_smul_sub_subset`). For a
-convex set `s` containing `ball z ρ` and a point `x ∈ closure s`, the homothety with centre `x`
-and ratio `r / R`, for `‖z - x‖ + ρ ≤ R` and `0 ≤ r ≤ R`, sends `ball z ρ` into
-`interior s ∩ ball x r` (`Convex.ball_add_smul_sub_subset_interior_inter_ball`), and when `x` is
-not interior the homothety with the opposite ratio sends it into `sᶜ ∩ ball x r`
-(`Convex.ball_sub_smul_sub_subset_compl_inter_ball`).
+A set that is star-convex with respect to every point of $`\operatorname{ball}(x, r)` sends every
+point $`y` of its closure into its interior along the segment toward $`x`: the ball of radius
+$`(1 - t) \cdot r` about $`x + t \cdot (y - x)` lies in $`\operatorname{interior}(s)` for every
+$`0 \le t \le 1` ({forward}`TauCeti.ball_add_smul_sub_subset_interior_of_forall_starConvex`), and
+for $`z` within $`r / 2` of $`y` the translated closed ball
+$`\operatorname{closedBall}(y + t \cdot (x - z), t \cdot (r / 2))` lies in
+$`\operatorname{interior}(s)` for $`0 < t \le 1`
+({forward}`TauCeti.closedBall_add_smul_sub_subset_interior_of_forall_starConvex`); when a set $`K`
+has its closed $`\delta`-thickening inside $`\operatorname{ball}(z, r / 2)` and
+$`t \cdot (\operatorname{dist}(x, z) + r / 2) \le \delta`, that translated closed ball either lies
+in $`\operatorname{interior}(s)` or is disjoint from $`K`
+({forward}`TauCeti.closedBall_add_smul_sub_subset_interior_or_disjoint_of_forall_starConvex`). For a
+convex set containing $`\operatorname{ball}(x, r)`, this yields
+{forward}`Convex.ball_add_smul_sub_subset`. A set star-convex at a single point $`x` and containing
+$`\operatorname{ball}(c, r)` contains the image of that ball under every homothety with centre $`x`
+and ratio $`0 \le t \le 1` ({forward}`StarConvex.ball_add_smul_sub_subset`). For a convex set $`s`
+containing $`\operatorname{ball}(z, \rho)` and a point $`x \in \operatorname{closure}(s)`, the
+homothety with centre $`x` and ratio $`r / R`, for $`\|z - x\| + \rho \le R` and $`0 \le r \le R`,
+sends $`\operatorname{ball}(z, \rho)` into
+$`\operatorname{interior}(s) \cap \operatorname{ball}(x, r)`
+({forward}`Convex.ball_add_smul_sub_subset_interior_inter_ball`), and when $`x` is not interior the
+homothety with the opposite ratio sends it into $`s^c \cap \operatorname{ball}(x, r)`
+({forward}`Convex.ball_sub_smul_sub_subset_compl_inter_ball`).
 
-Similarly, in a proper real normed space, if a set `Ω` is star-convex about every point of
-`Metric.ball x₀ ρ`, then for every strictly smaller radius `r < ρ` and every `x ∈ Ω`, the closed
-convex hull `closure (convexHull ℝ (insert x (Metric.closedBall x₀ r)))` is contained in `Ω`
-(`TauCeti.closure_convexHull_insert_closedBall_subset_of_forall_starConvex`).
+Similarly, in a proper real normed space, if a set $`\Omega` is star-convex about every point of
+$`\operatorname{ball}(x_0, \rho)`, then for every strictly smaller radius $`r < \rho` and every
+$`x \in \Omega`, the closed convex hull
+$`\overline{\operatorname{convexHull}_{\mathbb{R}}(\{x\} \cup \operatorname{closedBall}(x_0, r))}`
+is contained in $`\Omega`
+({forward}`TauCeti.closure_convexHull_insert_closedBall_subset_of_forall_starConvex`).
 
 A function compared at nearby points of a closed ball is compared at any two of its points: if
-`φ w ≤ C * φ w'` for `w, w' ∈ closedBall x₀ r` at distance at most `2 r / m`, then
-`φ z ≤ C ^ m * φ z'` for all `z, z' ∈ closedBall x₀ r`, by convexity of the ball
-(`TauCeti.le_pow_mul_of_forall_mem_closedBall`).
+$`\varphi(w) \le C \cdot \varphi(w')` for $`w, w' \in \operatorname{closedBall}(x_0, r)` at distance
+at most $`2 r / m`, then $`\varphi(z) \le C^m \cdot \varphi(z')` for all
+$`z, z' \in \operatorname{closedBall}(x_0, r)`, by convexity of the ball
+({forward}`TauCeti.le_pow_mul_of_forall_mem_closedBall`).
 
-In a nontrivial real seminormed space a punctured ball `ball c r \ {c}`, `r > 0`, is not convex
-(`TauCeti.not_convex_ball_sdiff_singleton`), so it is neither an open nor a closed ball
-(`TauCeti.ball_sdiff_singleton_ne_ball`, `TauCeti.ball_sdiff_singleton_ne_closedBall`), although it
-agrees with `ball c r` up to a null set for every measure without atoms.
+In a nontrivial real seminormed space a punctured ball $`\operatorname{ball}(c, r) \setminus \{c\}`,
+$`r > 0`, is not convex ({forward}`TauCeti.not_convex_ball_sdiff_singleton`), so it is neither an
+open nor a closed ball ({forward}`TauCeti.ball_sdiff_singleton_ne_ball`,
+{forward}`TauCeti.ball_sdiff_singleton_ne_closedBall`), although it agrees with
+$`\operatorname{ball}(c, r)` up to a null set for every measure without atoms.
 -/
 
 public section
@@ -77,8 +91,8 @@ theorem isBounded_closedConvexHull : IsBounded (closedConvexHull ℝ K) ↔ IsBo
 theorem diam_closedConvexHull : diam (closedConvexHull ℝ K) = diam K := by
   rw [closedConvexHull_eq_closure_convexHull, diam_closure, convexHull_diam]
 
-/-- A point of the segment from `p` towards a point `q` of `s` lies in the closed `δ`-thickening
-of `s` if `p` is within `δ` of `q`. -/
+/-- A point of the segment from {lean}`p` towards a point {lean}`q` of {lean}`s` lies in the closed
+{lean}`δ`-thickening of {lean}`s` if {lean}`p` is within {lean}`δ` of {lean}`q`. -/
 theorem add_smul_sub_mem_cthickening {s : Set E} {p q : E} {δ c : ℝ} (hq : q ∈ s)
     (hp : ‖p - q‖ ≤ δ) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) : p + c • (q - p) ∈ cthickening δ s := by
   refine mem_cthickening_of_dist_le _ q _ _ hq ?_
@@ -86,9 +100,9 @@ theorem add_smul_sub_mem_cthickening {s : Set E} {p q : E} {δ c : ℝ} (hq : q 
   rw [dist_eq_norm, this, norm_smul, Real.norm_of_nonneg (by linarith)]
   nlinarith [norm_nonneg (p - q)]
 
-/-- For `|ρ| ≤ 1` the vector `x + ρ • y` is the convex combination of `x + y` and `x - y` with
-weights `(1 + ρ) / 2` and `(1 - ρ) / 2`, so its norm is at most the same convex combination of
-their norms. Applied to `-ρ`, it bounds `‖x - ρ • y‖`. -/
+/-- For $`|\rho| \le 1` the vector $`x + \rho \cdot y` is the convex combination of $`x + y` and
+$`x - y` with weights $`(1 + \rho) / 2` and $`(1 - \rho) / 2`, so its norm is at most the same
+convex combination of their norms. Applied to $`-\rho`, it bounds $`\|x - \rho \cdot y\|`. -/
 theorem norm_add_smul_le_of_abs_le {ρ : ℝ} (hρ : |ρ| ≤ 1) (x y : E) :
     ‖x + ρ • y‖ ≤ (1 + ρ) / 2 * ‖x + y‖ + (1 - ρ) / 2 * ‖x - y‖ := by
   obtain ⟨hρ₁, hρ₂⟩ := abs_le.1 hρ
@@ -97,9 +111,9 @@ theorem norm_add_smul_le_of_abs_le {ρ : ℝ} (hρ : |ρ| ≤ 1) (x y : E) :
   exact convexOn_univ_norm.2 (Set.mem_univ _) (Set.mem_univ _) (by linarith) (by linarith)
     (by ring)
 
-/-- If `s` is star-convex with respect to every point of `ball x r`, then for every
-`y ∈ closure s` and `0 ≤ t ≤ 1` the ball of radius `(1 - t) * r` about `x + t • (y - x)` lies in
-`interior s`. -/
+/-- If {lean}`s` is star-convex with respect to every point of {lean}`ball x r`, then for every
+{lean}`y ∈ closure s` and $`0 \le t \le 1` the ball of radius $`(1 - t) \cdot r` about
+$`x + t \cdot (y - x)` lies in {lean}`interior s`. -/
 theorem ball_add_smul_sub_subset_interior_of_forall_starConvex {s : Set E} {x y : E} {r t : ℝ}
     (hs : ∀ w ∈ ball x r, StarConvex ℝ w s) (hy : y ∈ closure s) (ht₀ : 0 ≤ t) (ht : t ≤ 1) :
     ball (x + t • (y - x)) ((1 - t) * r) ⊆ interior s := by
@@ -131,9 +145,10 @@ theorem ball_add_smul_sub_subset_interior_of_forall_starConvex {s : Set E} {x y 
   rw [smul_add, smul_smul, mul_inv_cancel₀ h1t.ne', one_smul]
   module
 
-/-- If `s` is star-convex with respect to every point of `ball x r`, then for every
-`y ∈ closure s`, every `z` with `dist y z < r / 2`, and every `0 < t ≤ 1`, the translated closed
-ball `closedBall (y + t • (x - z)) (t * (r / 2))` lies in `interior s`. -/
+/-- If {lean}`s` is star-convex with respect to every point of {lean}`ball x r`, then for every
+{lean}`y ∈ closure s`, every {lean}`z` with {lean}`dist y z < r / 2`, and every $`0 < t \le 1`, the
+translated closed ball {lean}`closedBall (y + t • (x - z)) (t * (r / 2))` lies in
+{lean}`interior s`. -/
 theorem closedBall_add_smul_sub_subset_interior_of_forall_starConvex {s : Set E} {x y z : E}
     {r t : ℝ} (hs : ∀ w ∈ ball x r, StarConvex ℝ w s) (hy : y ∈ closure s)
     (hz : dist y z < r / 2) (ht₀ : 0 < t) (ht₁ : t ≤ 1) :
@@ -152,10 +167,11 @@ theorem closedBall_add_smul_sub_subset_interior_of_forall_starConvex {s : Set E}
         linarith [mul_lt_mul_of_pos_left hz ht₀]
     _ = (1 - (1 - t)) * r := by ring
 
-/-- If `s` is star-convex with respect to every point of `ball x r` and `cthickening δ K` lies in
-`ball z (r / 2)`, then for every `y ∈ closure s` and every `0 < t ≤ 1` with
-`t * (dist x z + r / 2) ≤ δ`, the translated closed ball
-`closedBall (y + t • (x - z)) (t * (r / 2))` either lies in `interior s` or is disjoint from `K`. -/
+/-- If {lean}`s` is star-convex with respect to every point of {lean}`ball x r` and
+{lean}`cthickening δ K` lies in {lean}`ball z (r / 2)`, then for every {lean}`y ∈ closure s` and
+every $`0 < t \le 1` with {lean}`t * (dist x z + r / 2) ≤ δ`, the translated closed ball
+{lean}`closedBall (y + t • (x - z)) (t * (r / 2))` either lies in {lean}`interior s` or is disjoint
+from {lean}`K`. -/
 theorem closedBall_add_smul_sub_subset_interior_or_disjoint_of_forall_starConvex {s : Set E}
     {x y z : E} {r δ t : ℝ} (hs : ∀ w ∈ ball x r, StarConvex ℝ w s)
     (hKB : cthickening δ K ⊆ ball z (r / 2)) (ht₀ : 0 < t) (ht₁ : t ≤ 1)
@@ -181,9 +197,9 @@ theorem closedBall_add_smul_sub_subset_interior_or_disjoint_of_forall_starConvex
   have hyz : dist y z < r / 2 := mem_ball.1 (hKB (mem_cthickening_of_dist_le y q δ K hqK hyq))
   exact closedBall_add_smul_sub_subset_interior_of_forall_starConvex hs hy hyz ht₀ ht₁
 
-/-- In a proper real normed space, if `Ω` is star-convex about every point of `Metric.ball x₀ ρ`,
-then for every `x ∈ Ω` and `r < ρ` the closed convex hull of
-`insert x (Metric.closedBall x₀ r)` is contained in `Ω`. -/
+/-- In a proper real normed space, if {lean}`Ω` is star-convex about every point of
+{lean}`Metric.ball x₀ ρ`, then for every $`x \in \Omega` and $`r < \rho` the closed convex hull of
+{lean}`insert x (Metric.closedBall x₀ r)` is contained in {lean}`Ω`. -/
 theorem closure_convexHull_insert_closedBall_subset_of_forall_starConvex
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
     {Ω : Set E} {x x₀ : E} {r ρ : ℝ} (hr : r < ρ) (hx : x ∈ Ω)
@@ -193,10 +209,11 @@ theorem closure_convexHull_insert_closedBall_subset_of_forall_starConvex
     |>.closure_convexHull_insert_subset_of_forall_starConvex (subset_convexHull ℝ _) hx
       fun y hy ↦ hstar y (closedBall_subset_ball hr hy)
 
-/-- **Chains of points in a ball.** In a real seminormed space, let `C ≥ 0` and `m > 0`, and
-suppose that `φ w ≤ C * φ w'` for all `w, w' ∈ closedBall x₀ r` at distance at most `2 r / m`.
-Then `φ z ≤ C ^ m * φ z'` for all `z, z' ∈ closedBall x₀ r`: the segment from `z` to `z'` is a
-chain of `m` steps of length at most `2 r / m`. -/
+/-- *Chains of points in a ball.* In a real seminormed space, let $`C \ge 0` and $`m > 0`, and
+suppose that $`\varphi(w) \le C \cdot \varphi(w')` for all
+$`w, w' \in \operatorname{closedBall}(x_0, r)` at distance at most $`2 r / m`. Then
+{lean}`φ z ≤ C ^ m * φ z'` for all $`z, z' \in \operatorname{closedBall}(x_0, r)`: the segment from
+{lean}`z` to {lean}`z'` is a chain of {lean}`m` steps of length at most $`2 r / m`. -/
 theorem le_pow_mul_of_forall_mem_closedBall {φ : E → ℝ} {x₀ : E} {r C : ℝ} {m : ℕ} (hC : 0 ≤ C)
     (hm : 0 < m)
     (h : ∀ w ∈ closedBall x₀ r, ∀ w' ∈ closedBall x₀ r, dist w w' ≤ 2 * r / m → φ w ≤ C * φ w')
@@ -232,8 +249,8 @@ theorem le_pow_mul_of_forall_mem_closedBall {φ : E → ℝ} {x₀ : E} {r C : �
 
 end TauCeti
 
-/-- A norm bound `‖T x‖ ≤ r` for a continuous linear map on a set `s` extends to the closed real
-convex hull `closure (convexHull ℝ s)`. -/
+/-- A norm bound {lean}`‖T x‖ ≤ r` for a continuous linear map on a set {lean}`s` extends to the
+closed real convex hull {lean}`closure (convexHull ℝ s)`. -/
 theorem ContinuousLinearMap.norm_le_of_mem_closure_convexHull
     {𝕜 E F : Type*} [Semiring 𝕜] [SMul ℝ 𝕜]
     [AddCommMonoid E] [TopologicalSpace E] [Module ℝ E] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E]
@@ -248,8 +265,9 @@ theorem ContinuousLinearMap.norm_le_of_mem_closure_convexHull
       (Metric.isClosed_closedBall.preimage T.continuous)
   simpa using hsub hx
 
-/-- If `S` and `z` lie in a ball of radius `ρ`, the homothetic image of `S` about `z` lies in any
-ball about `z` of radius greater than `‖t‖ * (2 * ρ)`, where `t` is the ratio. -/
+/-- If {lean}`S` and {lean}`z` lie in a ball of radius {lean}`ρ`, the homothetic image of {lean}`S`
+about {lean}`z` lies in any ball about {lean}`z` of radius greater than
+$`\|t\| \cdot (2 \cdot \rho)`, where {lean}`t` is the ratio. -/
 theorem _root_.AffineMap.image_homothety_subset_ball {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {S : Set E} {ξ z : E} {ρ δ t : ℝ} (hS : S ⊆ Metric.ball ξ ρ)
     (hz : z ∈ Metric.ball ξ ρ) (hr : ‖t‖ * (2 * ρ) < δ) :
@@ -262,17 +280,17 @@ theorem _root_.AffineMap.image_homothety_subset_ball {E : Type*} [SeminormedAddC
     linarith [Metric.mem_ball.1 (hS hy), Metric.mem_ball.1 hz]
   exact (mul_le_mul_of_nonneg_left hdist (norm_nonneg t)).trans_lt hr
 
-/-- A convex set containing the ball `ball x r` and a point `y` contains the ball of radius
-`(1 - t) * r` about `x + t • (y - x)` for every `0 ≤ t ≤ 1`. -/
+/-- A convex set containing the ball $`\operatorname{ball}(x, r)` and a point {lean}`y` contains the
+ball of radius $`(1 - t) \cdot r` about $`x + t \cdot (y - x)` for every $`0 \le t \le 1`. -/
 theorem Convex.ball_add_smul_sub_subset {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {s : Set E} (hs : Convex ℝ s) {x y : E} {r t : ℝ} (hball : Metric.ball x r ⊆ s) (hy : y ∈ s)
     (ht₀ : 0 ≤ t) (ht : t ≤ 1) : Metric.ball (x + t • (y - x)) ((1 - t) * r) ⊆ s :=
   (TauCeti.ball_add_smul_sub_subset_interior_of_forall_starConvex
     (fun _ hz => hs.starConvex (hball hz)) (subset_closure hy) ht₀ ht).trans interior_subset
 
-/-- A set star-convex at `x` and containing the ball `ball c r` contains the ball of radius
-`t * r` about `x + t • (c - x)` for every `0 ≤ t ≤ 1`, the image of `ball c r` under the homothety
-with centre `x` and ratio `t`. -/
+/-- A set star-convex at {lean}`x` and containing the ball $`\operatorname{ball}(c, r)` contains the
+ball of radius $`t \cdot r` about $`x + t \cdot (c - x)` for every $`0 \le t \le 1`, the image of
+$`\operatorname{ball}(c, r)` under the homothety with centre {lean}`x` and ratio {lean}`t`. -/
 theorem StarConvex.ball_add_smul_sub_subset {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set E} {x c : E} {r t : ℝ} (hs : StarConvex ℝ x s)
     (hball : Metric.ball c r ⊆ s) (ht₀ : 0 ≤ t) (ht : t ≤ 1) :
@@ -303,9 +321,10 @@ theorem Convex.smul_add_smul_mem_of_norm_sub_lt {E : Type*} [SeminormedAddCommGr
     module
   rwa [heq, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr ha₁)]
 
-/-- Let `s` be a convex set containing `ball z ρ`, and let `x ∈ closure s`. For
-`‖z - x‖ + ρ ≤ R` and `0 ≤ r ≤ R`, the image of `ball z ρ` under the homothety with centre `x` and
-ratio `r / R` is a ball in `interior s ∩ ball x r`. -/
+/-- Let {lean}`s` be a convex set containing $`\operatorname{ball}(z, \rho)`, and let
+{lean}`x ∈ closure s`. For $`\|z - x\| + \rho \le R` and $`0 \le r \le R`, the image of
+$`\operatorname{ball}(z, \rho)` under the homothety with centre {lean}`x` and ratio $`r / R` is a
+ball in $`\operatorname{interior}(s) \cap \operatorname{ball}(x, r)`. -/
 theorem Convex.ball_add_smul_sub_subset_interior_inter_ball {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) {x z : E}
     {ρ r R : ℝ} (hz : Metric.ball z ρ ⊆ s) (hx : x ∈ closure s)
@@ -330,10 +349,11 @@ theorem Convex.ball_add_smul_sub_subset_interior_inter_ball {E : Type*}
       _ ≤ r / R * R := by gcongr
       _ = r := div_mul_cancel₀ r hR₀.ne'
 
-/-- Let `s` be a convex set containing `ball z ρ`, and let `x ∈ closure s` not be an
-interior point. For `‖z - x‖ + ρ ≤ R` and `0 ≤ r ≤ R`, the image of `ball z ρ` under the homothety
-with centre `x` and ratio `-r / R` is a ball in `sᶜ ∩ ball x r`: the midpoint of a point of `s` and
-an interior point is interior. -/
+/-- Let {lean}`s` be a convex set containing $`\operatorname{ball}(z, \rho)`, and let
+{lean}`x ∈ closure s` not be an interior point. For $`\|z - x\| + \rho \le R` and $`0 \le r \le R`,
+the image of $`\operatorname{ball}(z, \rho)` under the homothety with centre {lean}`x` and ratio
+$`-r / R` is a ball in $`s^c \cap \operatorname{ball}(x, r)`: the midpoint of a point of {lean}`s`
+and an interior point is interior. -/
 theorem Convex.ball_sub_smul_sub_subset_compl_inter_ball {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) {x z : E}
     {ρ r R : ℝ} (hz : Metric.ball z ρ ⊆ s) (hx : x ∈ closure s)
@@ -362,7 +382,7 @@ open Metric Set
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {r : ℝ}
 
-/-- **A punctured ball is not convex.** In a nontrivial real seminormed space, a ball of positive
+/-- *A punctured ball is not convex.* In a nontrivial real seminormed space, a ball of positive
 radius with its centre removed is not convex: the centre is the midpoint of two of its points. -/
 theorem not_convex_ball_sdiff_singleton (c : E) (hr : 0 < r) : ¬Convex ℝ (ball c r \ {c}) := by
   -- For a small multiple `w ≠ 0` of a nonzero vector, the points `c ± w` lie in the punctured

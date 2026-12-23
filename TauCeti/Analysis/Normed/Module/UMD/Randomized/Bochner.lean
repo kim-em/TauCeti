@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.Difference.Bochner
 import TauCeti.MeasureTheory.Function.Lp.FiniteFamily
 import TauCeti.MeasureTheory.Function.Lp.DisjointIndicator
 
+set_option doc.verso true
+
 /-!
 # Randomized martingale bounds in Bochner spaces
 
@@ -24,7 +26,7 @@ and the local mean-zero equations of the differences hold almost everywhere in t
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 

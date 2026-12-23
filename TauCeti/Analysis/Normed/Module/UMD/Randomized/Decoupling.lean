@@ -8,24 +8,26 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Cube
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+
 /-!
 # Binary operator decoupling detects randomized UMD bounds
 
-Fix a vector `x` in an input space. Apply a predictable operator to successive fair signs
-times `x`, and compare their sum with the sum obtained by replacing each current sign by
+Fix a vector $`x` in an input space. Apply a predictable operator to successive fair signs
+times $`x`, and compare their sum with the sum obtained by replacing each current sign by
 an independent sign while keeping the operator unchanged. Either randomized cube bound
 of the output space gives the corresponding comparison with the same constant.
 
-Conversely, if `x` has nonzero seminorm, each operator comparison implies the corresponding
+Conversely, if $`x` has nonzero seminorm, each operator comparison implies the corresponding
 randomized cube bound of the output space, with no loss in the constant. Rank-one operators
-already suffice: a continuous functional taking value one on `x` realizes every predictable
+already suffice: a continuous functional taking value one on $`x` realizes every predictable
 output amplitude. Thus the input space needs no UMD assumption. The two directions of the
 randomized comparison remain separate. The independent signs are real for both real-linear
 and complex-linear coefficient operators.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 319–321.
 -/
 

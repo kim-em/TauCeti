@@ -8,40 +8,46 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.Action
 public import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit scalars acting on spheres
 
-Mathlib's `Analysis.Normed.Module.Ball.Action`, due to Yury Kudryashov and Heather Macbeth, lets
-the unit sphere of a normed field `𝕜` act on every sphere centred at zero in a normed `𝕜`-space.
-This file records that the underlying vector of this action is scalar multiplication, and that
-the action of the unit sphere on a sphere of nonzero radius is free.
+Mathlib's {module}`Mathlib.Analysis.Normed.Module.Ball.Action`, due to Yury Kudryashov and Heather
+Macbeth, lets the unit sphere of a normed field $`\mathbb{k}` act on every sphere centred at zero in
+a normed $`\mathbb{k}`-space. This file records that the underlying vector of this action is scalar
+multiplication, and that the action of the unit sphere on a sphere of nonzero radius is free.
 
-Mathlib's `Circle` is a type synonym for the unit sphere of `ℂ`, carrying the Lie group structure.
-Through it, the circle acts on every sphere centred at zero in a normed `ℂ`-space, continuously,
-and freely and properly on spheres of nonzero radius. On the unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` this is
-the action whose orbit space is complex projective space.
+Mathlib's {name}`Circle` is a type synonym for the unit sphere of $`\mathbb{C}`, carrying the Lie
+group structure. Through it, the circle acts on every sphere centred at zero in a normed
+$`\mathbb{C}`-space, continuously, and freely and properly on spheres of nonzero radius. On the unit
+sphere $`S^{2n+1}` of $`\mathbb{C}^{n+1}` this is the action whose orbit space is complex projective
+space.
 
 Over a noncommutative normed ring, such as the quaternions, the natural scalar action on a
-coordinate space is often on the right. A right action of `𝕜` on `F` is an action of `𝕜ᵐᵒᵖ`,
-and when it multiplies norms, right multiplication by unit scalars preserves every sphere centred
-at zero. This file packages it as an action of the opposite monoid `(sphere (0 : 𝕜) 1)ᵐᵒᵖ` on
-the sphere, the right-handed counterpart of Mathlib's action. The action on the sphere is
-continuous whenever the ambient action is, for example when `F` is a `𝕜ᵐᵒᵖ`-module.
+coordinate space is often on the right. A right action of $`\mathbb{k}` on $`F` is an action of
+$`\mathbb{k}^{mop}`, and when it multiplies norms, right multiplication by unit scalars preserves
+every sphere centred at zero. This file packages it as an action of the opposite monoid
+$`(\operatorname{sphere}(0, 1))^{mop}` on the sphere, the right-handed counterpart of Mathlib's
+action. The action on the sphere is continuous whenever the ambient action is, for example when $`F`
+is a $`\mathbb{k}^{mop}`-module.
 
 ## Main declarations
 
-* `TauCeti.Sphere.coe_sphere_smul`: Mathlib's action of unit scalars on a sphere is scalar
+* {forward}`TauCeti.Sphere.coe_sphere_smul`: Mathlib's action of unit scalars on a sphere is scalar
   multiplication.
-* `TauCeti.Sphere.instIsCancelSMul`: unit scalars act freely on a sphere of nonzero radius.
-* `TauCeti.Sphere.instMulActionMulOpposite`: unit scalars act on the right on a sphere centred at
-  zero, with `TauCeti.Sphere.coe_op_sphere_smul` computing the action.
-* `Circle.instMulActionSphere`, `Circle.instContinuousSMulSphere`, `Circle.instIsCancelSMulSphere`,
-  `Circle.instProperSMulSphere`: the circle acts continuously on every sphere centred at zero in a
-  normed `ℂ`-space, freely and properly when the radius is nonzero, with
-  `Circle.coe_smul_sphere` computing the action.
-* `TauCeti.stabilizer_circle_eq_bot_of_ne_zero`, `Circle.instProperSMul`: the circle acts freely
-  on the nonzero vectors of a complex vector space, and properly on every normed `ℂ`-space.
+* {forward}`TauCeti.Sphere.instIsCancelSMul`: unit scalars act freely on a sphere of nonzero radius.
+* {forward}`TauCeti.Sphere.instMulActionMulOpposite`: unit scalars act on the right on a sphere
+  centred at zero, with {forward}`TauCeti.Sphere.coe_op_sphere_smul` computing the action.
+* {forward}`Circle.instMulActionSphere`, {forward}`Circle.instContinuousSMulSphere`,
+  {forward}`Circle.instIsCancelSMulSphere`, {forward}`Circle.instProperSMulSphere`: the circle acts
+  continuously on every sphere centred at zero in a normed $`\mathbb{C}`-space, freely and properly
+  when the radius is nonzero, with {forward}`Circle.coe_smul_sphere` computing the action.
+* {forward}`TauCeti.stabilizer_circle_eq_bot_of_ne_zero`, {forward}`Circle.instProperSMul`: the
+  circle acts freely on the nonzero vectors of a complex vector space, and properly on every normed
+  $`\mathbb{C}`-space.
 -/
 
 public section
@@ -53,16 +59,16 @@ open scoped RightActions
 
 namespace Sphere
 
-/-- The coercion of Mathlib's action of the unit sphere of a normed field `𝕜` on a sphere of a
-normed `𝕜`-space is scalar multiplication in the ambient space. -/
+/-- The coercion of Mathlib's action of the unit sphere of a normed field {lean}`𝕜` on a sphere of a
+normed {lean}`𝕜`-space is scalar multiplication in the ambient space. -/
 @[simp]
 theorem coe_sphere_smul {𝕜 F : Type*} [NormedField 𝕜] [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] {r : ℝ} (c : sphere (0 : 𝕜) 1) (x : sphere (0 : F) r) :
     ((c • x : sphere (0 : F) r) : F) = (c : 𝕜) • (x : F) :=
   (rfl)
 
-/-- Unit scalars act freely on a sphere of nonzero radius centred at zero: `c • x = d • x` forces
-`c = d`, because `x ≠ 0`. -/
+/-- Unit scalars act freely on a sphere of nonzero radius centred at zero: $`c \cdot x = d \cdot x`
+forces $`c = d`, because $`x \ne 0`. -/
 instance instIsCancelSMul {𝕜 F : Type*} [NormedField 𝕜] [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] {r : ℝ} [NeZero r] :
     IsCancelSMul (sphere (0 : 𝕜) 1) (sphere (0 : F) r) where
@@ -109,8 +115,8 @@ end RightAction
 
 end Sphere
 
-/-- **The circle acts freely away from the origin.** In a complex vector space, a unit scalar
-fixing a nonzero vector is `1`. -/
+/-- *The circle acts freely away from the origin.* In a complex vector space, a unit scalar
+fixing a nonzero vector is $`1`. -/
 theorem stabilizer_circle_eq_bot_of_ne_zero {V : Type*} [AddCommGroup V] [Module ℂ V] {v : V}
     (hv : v ≠ 0) : MulAction.stabilizer Circle v = ⊥ := by
   refine (Subgroup.eq_bot_iff_forall _).2 fun g hg ↦ ?_
@@ -127,8 +133,8 @@ open Metric
 
 variable {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℂ F] {r : ℝ}
 
-/-- The circle acts on every sphere centred at zero in a normed `ℂ`-space by scalar
-multiplication, through its identification with the unit sphere of `ℂ`. -/
+/-- The circle acts on every sphere centred at zero in a normed $`\mathbb{C}`-space by scalar
+multiplication, through its identification with the unit sphere of $`\mathbb{C}`. -/
 noncomputable instance instMulActionSphere : MulAction Circle (sphere (0 : F) r) :=
   inferInstanceAs (MulAction (sphere (0 : ℂ) 1) (sphere (0 : F) r))
 
@@ -146,12 +152,13 @@ instance instContinuousSMulSphere : ContinuousSMul Circle (sphere (0 : F) r) :=
 instance instIsCancelSMulSphere [NeZero r] : IsCancelSMul Circle (sphere (0 : F) r) :=
   inferInstanceAs (IsCancelSMul (sphere (0 : ℂ) 1) (sphere (0 : F) r))
 
-/-- The compact circle acts properly on every sphere centred at zero in a normed `ℂ`-space. -/
+/-- The compact circle acts properly on every sphere centred at zero in a normed
+$`\mathbb{C}`-space. -/
 instance instProperSMulSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] :
     ProperSMul Circle (sphere (0 : E) r) :=
   TauCeti.properSMul_of_compactSpace _ _
 
-/-- The compact circle acts properly on every normed `ℂ`-space. -/
+/-- The compact circle acts properly on every normed $`\mathbb{C}`-space. -/
 instance instProperSMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] :
     ProperSMul Circle E :=
   TauCeti.properSMul_of_compactSpace _ _

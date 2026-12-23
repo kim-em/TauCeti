@@ -12,22 +12,26 @@ import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
 # The Grothendieck property
 
 A normed space is Grothendieck if every sequence in its continuous dual that converges in the
-weak-star topology also converges in the weak topology to the same limit. The property is
-equivalent to the corresponding assertion for null sequences. Reflexive spaces have the property.
-It passes to continuous linear retracts, including topologically complemented submodules. Over
-`ℝ` or `ℂ`, it also passes to open quotients and along surjective bounded linear maps between
+weak-star topology also converges in the weak topology to the same limit. The property is equivalent
+to the corresponding assertion for null sequences. Reflexive spaces have the property. It passes to
+continuous linear retracts, including topologically complemented submodules. Over $`\mathbb{R}` or
+$`\mathbb{C}`, it also passes to open quotients and along surjective bounded linear maps between
 Banach spaces.
 
 ## References
 
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `GM.IsGrothendieck`,
-  `GM.isGrothendieck_iff_convergent`, `GM.IsReflexive.isGrothendieck` and
-  `GM.IsGrothendieck.of_retract` and `GM.IsGrothendieck.of_surjective` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's definition GM.IsGrothendieck, the
+  source's lemma characterizing the Grothendieck property by convergent sequences, the source's
+  lemma GM.IsReflexive.isGrothendieck and the source's lemma that retracts of Grothendieck spaces
+  are Grothendieck and the source's lemma that surjective images of Grothendieck spaces are
+  Grothendieck (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`
 -/
 
 public section
@@ -40,9 +44,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGro
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 E) in
-/-- A space is Grothendieck if weak-star convergent sequences in its continuous dual also
-converge weakly to the same limit. Adapted from `GM.IsGrothendieck` in van den Bosch's
-*GrothendieckMarcinkiewicz* (Apache-2.0). -/
+/-- A space is Grothendieck if weak-star convergent sequences in its continuous dual also converge
+weakly to the same limit. Adapted from the source's definition GM.IsGrothendieck in van den Bosch's
+_GrothendieckMarcinkiewicz_ (Apache-2.0). -/
 def IsGrothendieck : Prop :=
   ∀ (u : ℕ → StrongDual 𝕜 E) (u₀ : StrongDual 𝕜 E),
     Tendsto (fun n ↦ StrongDual.toWeakDual (u n)) atTop (𝓝 (StrongDual.toWeakDual u₀)) →
@@ -65,8 +69,9 @@ theorem isGrothendieck_iff_forall_eval_tendsto :
   simp only [isGrothendieck_def, WeakDual.tendsto_iff_forall_eval_tendsto,
     StrongDual.toWeakDual_apply, tendsto_toWeakSpace_iff_forall_eval_tendsto]
 
-/-- It suffices to test the Grothendieck property on weak-star null sequences.
-Adapted from `GM.isGrothendieck_iff_convergent` in van den Bosch's formalization. -/
+/-- It suffices to test the Grothendieck property on weak-star null sequences. Adapted from the
+source's lemma characterizing the Grothendieck property by convergent sequences in van den Bosch's
+formalization. -/
 theorem isGrothendieck_iff_forall_eval_tendsto_zero :
     IsGrothendieck 𝕜 E ↔ ∀ u : ℕ → StrongDual 𝕜 E,
       (∀ x, Tendsto (fun n ↦ u n x) atTop (𝓝 0)) →
@@ -93,7 +98,7 @@ theorem isGrothendieck_iff_tendsto_zero :
     tendsto_toWeakSpace_iff_forall_eval_tendsto, map_zero]
 
 /-- Reflexive spaces are Grothendieck. This uses the bidual evaluation argument from
-`GM.IsReflexive.isGrothendieck` in van den Bosch's formalization. -/
+the source's lemma GM.IsReflexive.isGrothendieck in van den Bosch's formalization. -/
 theorem _root_.Function.Surjective.isGrothendieck_of_inclusionInDoubleDual
     (h : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E)) : IsGrothendieck 𝕜 E := by
   rw [isGrothendieck_iff_forall_eval_tendsto]
@@ -113,8 +118,8 @@ theorem IsGrothendieck.of_surjective_bidual (hE : IsGrothendieck 𝕜 E) (T : E 
   simpa only [ContinuousLinearMap.precomp_apply, ContinuousLinearMap.comp_apply] using
     hE (fun n ↦ (u n).comp T) (u₀.comp T) (fun x ↦ hu (T x)) ψ
 
-/-- A continuous linear retract of a Grothendieck space is Grothendieck.
-Adapted from `GM.IsGrothendieck.of_retract` in van den Bosch's formalization. -/
+/-- A continuous linear retract of a Grothendieck space is Grothendieck. Adapted from the source's
+lemma that retracts of Grothendieck spaces are Grothendieck in van den Bosch's formalization. -/
 theorem IsGrothendieck.of_retract (hE : IsGrothendieck 𝕜 E) (P : E →L[𝕜] F) (J : F →L[𝕜] E)
     (hPJ : Function.LeftInverse P J) : IsGrothendieck 𝕜 F :=
   hE.of_surjective_bidual P ((hPJ.precomp (G := 𝕜)).precomp (G := 𝕜)).surjective
@@ -133,8 +138,9 @@ theorem IsGrothendieck.of_closedComplemented (hE : IsGrothendieck 𝕜 E) {p : S
   exact hE.of_retract P p.subtypeL fun x ↦ by
     simpa only [Submodule.subtypeL_apply] using hP x
 
-/-- The Grothendieck property passes to open continuous linear quotients over `ℝ` or `ℂ`.
-Adapted from `GM.IsGrothendieck.of_surjective` in van den Bosch's formalization. -/
+/-- The Grothendieck property passes to open continuous linear quotients over $`\mathbb{R}` or
+$`\mathbb{C}`. Adapted from the source's lemma that surjective images of Grothendieck spaces are
+Grothendieck in van den Bosch's formalization. -/
 theorem IsGrothendieck.of_isOpenMap {𝕂 X Y : Type*}
     [NontriviallyNormedField 𝕂] [IsRCLikeNormedField 𝕂]
     [SeminormedAddCommGroup X] [NormedSpace 𝕂 X] [SeminormedAddCommGroup Y] [NormedSpace 𝕂 Y]
@@ -142,8 +148,8 @@ theorem IsGrothendieck.of_isOpenMap {𝕂 X Y : Type*}
     IsGrothendieck 𝕂 Y :=
   hX.of_surjective_bidual T (T.surjective_precomp_precomp_of_isOpenMap hT)
 
-/-- Over `ℝ` or `ℂ`, the Grothendieck property passes to surjective bounded linear images
-between Banach spaces. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the Grothendieck property passes to surjective bounded
+linear images between Banach spaces. -/
 theorem IsGrothendieck.of_surjective {𝕂 X Y : Type*}
     [NontriviallyNormedField 𝕂] [IsRCLikeNormedField 𝕂]
     [SeminormedAddCommGroup X] [NormedSpace 𝕂 X] [CompleteSpace X]

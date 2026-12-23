@@ -11,34 +11,40 @@ import Mathlib.Analysis.LocallyConvex.WeakSpace
 import TauCeti.Analysis.Normed.Module.Dual.Goldstine
 import TauCeti.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Normed.Module.WeakSpace.EberleinSmulian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexivity and weak compactness
 
-A real or complex seminormed space is reflexive if and only if its closed unit ball is
-weakly compact. More generally, every norm-closed bounded real-convex set in a reflexive space is
-weakly compact. This rests on `TauCeti.isCompact_closure_toWeakSpace_of_isBounded` from
-`TauCeti.Analysis.Normed.Module.DoubleDual`: over any proper nontrivially normed field, every
-bounded set in a reflexive space has weakly compact closure.
+A real or complex seminormed space is reflexive if and only if its closed unit ball is weakly
+compact. More generally, every norm-closed bounded real-convex set in a reflexive space is weakly
+compact. This rests on {name}`TauCeti.isCompact_closure_toWeakSpace_of_isBounded` from
+{module}`TauCeti.Analysis.Normed.Module.DoubleDual`: over any proper nontrivially normed field,
+every bounded set in a reflexive space has weakly compact closure.
 
-Reflexivity means surjectivity of `NormedSpace.inclusionInDoubleDual`. No completeness,
+Reflexivity means surjectivity of {name}`NormedSpace.inclusionInDoubleDual`. No completeness,
 separability or separation hypothesis is needed for the equivalence. Either condition also implies
-completeness (`TauCeti.completeSpace_of_surjective_inclusionInDoubleDual`). The topology changes
-are explicit, using `toWeakSpace` and `NormedSpace.inclusionInDoubleDualWeak`.
+completeness
+({name (scope := "TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic")}`TauCeti.completeSpace_of_surjective_inclusionInDoubleDual`).
+The topology changes are explicit, using {name}`toWeakSpace` and
+{name}`NormedSpace.inclusionInDoubleDualWeak`.
 
 The forward direction transports Banach–Alaoglu along the inducing bidual map;
 the reverse direction uses Goldstine's theorem.
 
-With Šmulian's theorem (`TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`), every bounded
-sequence in a reflexive real or complex normed space has a weakly convergent subsequence
-(`TauCeti.tendsto_subseq_toWeakSpace_of_isBounded`), and every norm-bounded, sequentially weakly
-closed subset is weakly compact (`TauCeti.isCompact_toWeakSpace_of_isBounded_of_isSeqClosed`).
-Consequently a bounded operator from a reflexive seminormed space into a normed space maps closed
-balls to norm-closed sets (`ContinuousLinearMap.isClosed_image_closedBall`).
+With Šmulian's theorem ({name}`TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`), every
+bounded sequence in a reflexive real or complex normed space has a weakly convergent subsequence
+({forward}`TauCeti.tendsto_subseq_toWeakSpace_of_isBounded`), and every norm-bounded, sequentially
+weakly closed subset is weakly compact
+({forward}`TauCeti.isCompact_toWeakSpace_of_isBounded_of_isSeqClosed`). Consequently a bounded
+operator from a reflexive seminormed space into a normed space maps closed balls to norm-closed sets
+({forward}`ContinuousLinearMap.isClosed_image_closedBall`).
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.6.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.6.
 -/
 
 public section
@@ -101,9 +107,9 @@ theorem surjective_inclusionInDoubleDual_iff_isCompact_toWeakSpace_closedBall :
   ⟨fun hE ↦ isCompact_toWeakSpace_closedBall hE 0 1,
     surjective_inclusionInDoubleDual_of_isCompact_toWeakSpace_closedBall⟩
 
-/-- **A bounded operator on a reflexive space maps closed balls to closed sets.** If `E` is a
-reflexive real or complex seminormed space and `T : E →L[𝕜] G` is bounded, with `G` normed, then
-`T '' closedBall x r` is closed in `G`. -/
+/-- *A bounded operator on a reflexive space maps closed balls to closed sets.* If {lean}`E` is a
+reflexive real or complex seminormed space and {lean}`T : E →L[𝕜] G` is bounded, with {lean}`G`
+normed, then {lean}`T '' closedBall x r` is closed in {lean}`G`. -/
 theorem _root_.ContinuousLinearMap.isClosed_image_closedBall
     (hE : Surjective (inclusionInDoubleDual 𝕜 E)) {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] (T : E →L[𝕜] G) (x : E) (r : ℝ) :

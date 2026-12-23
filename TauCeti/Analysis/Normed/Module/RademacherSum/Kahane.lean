@@ -8,48 +8,54 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype
 
 import TauCeti.Analysis.Normed.Module.RademacherSum.Levy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kahane's inequality for Rademacher sums
 
-In any real normed space `E`, **Kahane's inequality** states that all `p`-th moments (`0 < p < ∞`)
-of finite Rademacher sums are comparable up to universal constants depending only on the exponents:
-`K_q(x) ≤ kahaneConst p q * K_p(x)`.
+In any real normed space $`E`, *Kahane's inequality* states that all $`p`-th moments
+($`0 < p < \infty`) of finite Rademacher sums are comparable up to universal constants depending
+only on the exponents: $`K_q(x) \le \operatorname{kahaneConst}(p, q) \cdot K_p(x)`.
 
-When `q ≤ p` this holds with constant `1` by power-mean monotonicity. When `p < q`, Markov's
-inequality at `t₀ = (8 * 3 ^ q) ^ (1 / p) * K_p(x)` makes `4 P(t₀ < ‖S‖) ≤ (2 * 3 ^ q)⁻¹`; feeding
-this into the iterated Rademacher tail bound `4 P(3 ^ k * t₀ < ‖S‖) ≤ (4 P(t₀ < ‖S‖)) ^ (2 ^ k)`
-and summing over a finite triadic ladder cancels the `3 ^ (q (k + 1))` growth against a geometric
-series in `1 / 2`, yielding the explicit constant `2 ^ (1 / q) * (8 * 3 ^ q) ^ (1 / p)`.
+When $`q \le p` this holds with constant $`1` by power-mean monotonicity. When $`p < q`, Markov's
+inequality at $`t_0 = (8 \cdot 3^q)^{1 / p} \cdot K_p(x)` makes
+$`4 P(t_0 < \|S\|) \le (2 \cdot 3^q)^{-1}`; feeding this into the iterated Rademacher tail bound
+$`4 P(3^k \cdot t_0 < \|S\|) \le (4 P(t_0 < \|S\|))^{2^k}` and summing over a finite triadic ladder
+cancels the $`3^{q (k + 1)}` growth against a geometric series in $`1 / 2`, yielding the explicit
+constant $`2^{1 / q} \cdot (8 \cdot 3^q)^{1 / p}`.
 
 As immediate consequences:
 
-* every moment `K_q(x)` (`0 < q < ∞`) is equivalent to the Rademacher second moment `R₂(x)`;
-* Rademacher type `p` and cotype `q` of a real normed space may be tested using any `r`-th moment
-  (`0 < r < ∞`) in place of `R₂`;
-* for an arbitrary family `x : α → E`, boundedness of the finite truncations `s ↦ K_p(x|_s)` is
-  independent of `p ∈ (0, ∞)` and their suprema satisfy Kahane's bound.
+* every moment $`K_q(x)` ($`0 < q < \infty`) is equivalent to the Rademacher second moment
+  $`R_2(x)`;
+* Rademacher type $`p` and cotype $`q` of a real normed space may be tested using any $`r`-th moment
+  ($`0 < r < \infty`) in place of $`R_2`;
+* for an arbitrary family $`x : \alpha \to E`, boundedness of the finite truncations
+  $`s \mapsto K_p(x|_s)` is independent of $`p \in (0, \infty)` and their suprema satisfy Kahane's
+  bound.
 
 ## Main declarations
 
-* `TauCeti.kahaneConst`: explicit constant in Kahane's inequality.
-* `TauCeti.rademacherMoment_le_kahaneConst_mul`: **Kahane's inequality**
-  `K_q(x) ≤ kahaneConst p q * K_p(x)` for `0 < p` and `0 < q`.
-* `TauCeti.rademacherMoment_le_kahaneConst_mul_rademacherSecondMoment`,
-  `TauCeti.rademacherSecondMoment_le_kahaneConst_mul_rademacherMoment`: comparison between `K_p` and
-  `R₂`.
-* `TauCeti.HasType.rademacherMoment_le`, `TauCeti.hasType_of_rademacherMoment_le`,
-  `TauCeti.HasCotype.norm_toLp_le_mul_rademacherMoment`,
-  `TauCeti.hasCotype_of_norm_toLp_le_mul_rademacherMoment`: equivalence of type and cotype across
-  Rademacher moments.
-* `TauCeti.bddAbove_range_rademacherMoment_subtype_iff`,
-  `TauCeti.ciSup_rademacherMoment_subtype_le`: infinite-family truncation consequences.
+* {forward}`TauCeti.kahaneConst`: explicit constant in Kahane's inequality.
+* {forward}`TauCeti.rademacherMoment_le_kahaneConst_mul`: *Kahane's inequality*
+  $`K_q(x) \le \operatorname{kahaneConst}(p, q) \cdot K_p(x)` for $`0 < p` and $`0 < q`.
+* {forward}`TauCeti.rademacherMoment_le_kahaneConst_mul_rademacherSecondMoment`,
+  {forward}`TauCeti.rademacherSecondMoment_le_kahaneConst_mul_rademacherMoment`: comparison between
+  $`K_p` and $`R_2`.
+* {forward}`TauCeti.HasType.rademacherMoment_le`, {forward}`TauCeti.hasType_of_rademacherMoment_le`,
+  {forward}`TauCeti.HasCotype.norm_toLp_le_mul_rademacherMoment`,
+  {forward}`TauCeti.hasCotype_of_norm_toLp_le_mul_rademacherMoment`: equivalence of type and cotype
+  across Rademacher moments.
+* {forward}`TauCeti.bddAbove_range_rademacherMoment_subtype_iff`,
+  {forward}`TauCeti.ciSup_rademacherMoment_subtype_le`: infinite-family truncation consequences.
 
 ## References
 
-* J.-P. Kahane, *Some Random Series of Functions*, 2nd ed., Cambridge Univ. Press, 1985, §2.5.
-* M. Ledoux and M. Talagrand, *Probability in Banach Spaces*, Theorem 4.7.
-* G. Pisier and Q. Xu, *Non-commutative martingale inequalities*, Comm. Math. Phys. 189 (1997),
+* J.-P. Kahane, _Some Random Series of Functions_, 2nd ed., Cambridge Univ. Press, 1985, §2.5.
+* M. Ledoux and M. Talagrand, _Probability in Banach Spaces_, Theorem 4.7.
+* G. Pisier and Q. Xu, _Non-commutative martingale inequalities_, Comm. Math. Phys. 189 (1997),
   667–698, §2.
 -/
 
@@ -64,49 +70,51 @@ namespace TauCeti
 
 /-! ### Explicit Kahane constant -/
 
-/-- Explicit universal constant in Kahane's inequality `K_q(x) ≤ kahaneConst p q * K_p(x)`: equal to
-`1` when `q ≤ p`, and to `2 ^ (1 / q) * (8 * 3 ^ q) ^ (1 / p)` when `p < q`. -/
+/-- Explicit universal constant in Kahane's inequality
+$`K_q(x) \le \operatorname{kahaneConst}(p, q) \cdot K_p(x)`: equal to $`1` when $`q \le p`, and to
+$`2^{1 / q} \cdot (8 \cdot 3^q)^{1 / p}` when $`p < q`. -/
 def kahaneConst (p q : ℝ) : ℝ≥0 :=
   if q ≤ p then 1 else (2 : ℝ≥0) ^ (1 / q) * (8 * (3 : ℝ≥0) ^ q) ^ (1 / p)
 
-/-- Unfolding lemma for `kahaneConst` across module boundaries. -/
+/-- Unfolding lemma for {name}`kahaneConst` across module boundaries. -/
 theorem kahaneConst_def (p q : ℝ) :
     kahaneConst p q =
       if q ≤ p then 1 else (2 : ℝ≥0) ^ (1 / q) * (8 * (3 : ℝ≥0) ^ q) ^ (1 / p) :=
   (rfl)
 
-/-- For `q ≤ p`, `kahaneConst p q = 1`. -/
+/-- For $`q \le p`, {lean}`kahaneConst p q = 1`. -/
 theorem kahaneConst_of_le {p q : ℝ} (h : q ≤ p) : kahaneConst p q = 1 := by
   simp [kahaneConst, h]
 
-/-- For `p < q`, `kahaneConst p q = 2 ^ (1 / q) * (8 * 3 ^ q) ^ (1 / p)` in `ℝ≥0`. -/
+/-- For $`p < q`, {lean}`kahaneConst p q = 2 ^ (1 / q) * (8 * 3 ^ q) ^ (1 / p)` in
+$`\mathbb{R}\ge0`. -/
 theorem kahaneConst_of_lt {p q : ℝ} (h : p < q) :
     kahaneConst p q = (2 : ℝ≥0) ^ (1 / q) * (8 * (3 : ℝ≥0) ^ q) ^ (1 / p) := by
   simp [kahaneConst, not_le.2 h]
 
-/-- Coercion of `kahaneConst p q` to `ℝ` when `p < q`. -/
+/-- Coercion of {lean}`kahaneConst p q` to $`\mathbb{R}` when $`p < q`. -/
 theorem coe_kahaneConst_of_lt {p q : ℝ} (h : p < q) :
     (kahaneConst p q : ℝ) = 2 ^ (1 / q) * (8 * 3 ^ q) ^ (1 / p) := by
   simp [kahaneConst_of_lt h, NNReal.coe_rpow]
 
-/-- At equal exponents, `kahaneConst p p = 1`. -/
+/-- At equal exponents, {lean}`kahaneConst p p = 1`. -/
 @[simp]
 theorem kahaneConst_self (p : ℝ) : kahaneConst p p = 1 := by
   simp [kahaneConst]
 
-/-- `kahaneConst p q` is strictly positive for all real `p` and `q`. -/
+/-- {lean}`kahaneConst p q` is strictly positive for all real {lean}`p` and {lean}`q`. -/
 theorem kahaneConst_pos (p q : ℝ) : 0 < kahaneConst p q := by
   by_cases h : q ≤ p
   · simp [kahaneConst, h]
   · rw [← NNReal.coe_pos, coe_kahaneConst_of_lt (not_le.1 h)]
     positivity
 
-/-- `kahaneConst p q` is nonzero for all real `p` and `q`. -/
+/-- {lean}`kahaneConst p q` is nonzero for all real {lean}`p` and {lean}`q`. -/
 @[simp]
 theorem kahaneConst_ne_zero (p q : ℝ) : kahaneConst p q ≠ 0 :=
   (kahaneConst_pos p q).ne'
 
-/-- For `0 ≤ p`, `1 ≤ kahaneConst p q`. -/
+/-- For $`0 \le p`, {lean}`1 ≤ kahaneConst p q`. -/
 theorem one_le_kahaneConst {p q : ℝ} (hp : 0 ≤ p) : 1 ≤ kahaneConst p q := by
   by_cases h : q ≤ p
   · simp [kahaneConst, h]
@@ -125,8 +133,8 @@ section Finite
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E]
 
-/-- Expectation of an exceedance indicator over the sign cube equals the normalized `Set.ncard`
-probability. -/
+/-- Expectation of an exceedance indicator over the sign cube equals the normalized
+{name}`Set.ncard` probability. -/
 private theorem expect_ite_lt_norm_sum (x : ι → E) (r : ℝ) :
     (𝔼 ε : ι → ℤˣ, if r < ‖∑ i, ε i • x i‖ then (1 : ℝ) else 0) =
       ({ε : ι → ℤˣ | r < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι := by
@@ -137,7 +145,7 @@ private theorem expect_ite_lt_norm_sum (x : ι → E) (r : ℝ) :
   ext ε
   simp
 
-/-- Markov's inequality on the sign cube for `0 < p` and `0 < t`. -/
+/-- Markov's inequality on the sign cube for $`0 < p` and $`0 < t`. -/
 private theorem rademacher_tail_le_div_rpow {p : ℝ} (hp : 0 < p) {t : ℝ} (ht : 0 < t)
     (x : ι → E) :
     ({ε : ι → ℤˣ | t < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι ≤
@@ -151,9 +159,9 @@ private theorem rademacher_tail_le_div_rpow {p : ℝ} (hp : 0 < p) {t : ℝ} (ht
     exact Real.rpow_nonneg (norm_nonneg _) _
 
 omit [DecidableEq ι] in
-/-- Pointwise finite triadic bound for a signed sum: when `‖S(ε)‖ ≤ 3 ^ M * t₀`, `‖S(ε)‖ ^ q` is
-dominated by `t₀ ^ q` plus the finite sum of `(3 ^ (k + 1) * t₀) ^ q` over levels `k < M` with
-`3 ^ k * t₀ < ‖S(ε)‖`. -/
+/-- Pointwise finite triadic bound for a signed sum: when $`\|S(\varepsilon)\| \le 3^M \cdot t_0`,
+$`\|S(\varepsilon)\|^q` is dominated by $`t_0^q` plus the finite sum of $`(3^{k + 1} \cdot t_0)^q`
+over levels $`k < M` with $`3^k \cdot t_0 < \|S(\varepsilon)\|`. -/
 private theorem norm_sum_rpow_le_add_sum_three_pow_ite {q t₀ : ℝ} (hq : 0 < q) (ht₀ : 0 < t₀)
     (x : ι → E) (ε : ι → ℤˣ) {M : ℕ} (huM : ‖∑ i, ε i • x i‖ ≤ 3 ^ M * t₀) :
     ‖∑ i, ε i • x i‖ ^ q ≤
@@ -194,8 +202,8 @@ private theorem norm_sum_rpow_le_add_sum_three_pow_ite {q t₀ : ℝ} (hq : 0 < 
       (le_add_of_nonneg_left (by positivity))
 
 omit [DecidableEq ι] in
-/-- Single-shell estimate in the triadic ladder: once `4 P(t₀ < ‖S‖) ≤ (2 * 3 ^ q)⁻¹`, the `k`-th
-shell contribution is at most `t₀ ^ q * (1 / 2) ^ (k + 1)`. -/
+/-- Single-shell estimate in the triadic ladder: once $`4 P(t_0 < \|S\|) \le (2 \cdot 3^q)^{-1}`,
+the {lean}`k`-th shell contribution is at most $`t_0^q \cdot (1 / 2)^{k + 1}`. -/
 private theorem mul_rademacher_tail_three_pow_le [NormedSpace ℝ E] {q t₀ : ℝ} (hq : 0 < q)
     (ht₀ : 0 < t₀) {x : ι → E}
     (hbase : 4 * (({ε : ι → ℤˣ | t₀ < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι) ≤
@@ -235,8 +243,9 @@ private theorem mul_rademacher_tail_three_pow_le [NormedSpace ℝ E] {q t₀ : �
     _ = t₀ ^ q * (1 / 2 : ℝ) ^ (k + 1) := by
         rw [mul_assoc, ← mul_pow, ha]
 
-/-- Core moment estimate behind Kahane's inequality when `0 < rademacherMoment p x`: for
-`t₀ = (8 * 3 ^ q) ^ (1 / p) * K_p(x)`, the `q`-th power average is at most `2 * t₀ ^ q`. -/
+/-- Core moment estimate behind Kahane's inequality when {lean}`0 < rademacherMoment p x`: for
+$`t_0 = (8 \cdot 3^q)^{1 / p} \cdot K_p(x)`, the {lean}`q`-th power average is at most
+$`2 \cdot t_0^q`. -/
 private theorem expect_norm_sum_rpow_le_two_mul_rpow [NormedSpace ℝ E] {p q : ℝ} (hp : 0 < p)
     (hq : 0 < q) {x : ι → E} (hKp : 0 < rademacherMoment p x) :
     𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • x i‖ ^ q ≤
@@ -286,8 +295,8 @@ private theorem expect_norm_sum_rpow_le_two_mul_rpow [NormedSpace ℝ E] {p q : 
         rw [← mul_sum]
         nlinarith [Real.rpow_pos_of_pos ht₀ q]
 
-/-- **Kahane's inequality**: in any real normed space and for all `0 < p` and `0 < q`,
-`rademacherMoment q x ≤ kahaneConst p q * rademacherMoment p x`. -/
+/-- *Kahane's inequality*: in any real normed space and for all $`0 < p` and $`0 < q`,
+{lean}`rademacherMoment q x ≤ kahaneConst p q * rademacherMoment p x`. -/
 theorem rademacherMoment_le_kahaneConst_mul [NormedSpace ℝ E] {p q : ℝ} (hp : 0 < p) (hq : 0 < q)
     (x : ι → E) :
     rademacherMoment q x ≤ kahaneConst p q * rademacherMoment p x := by
@@ -306,13 +315,15 @@ theorem rademacherMoment_le_kahaneConst_mul [NormedSpace ℝ E] {p q : ℝ} (hp 
     rw [Real.mul_rpow (by positivity) (by positivity),
       ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2), one_div_mul_cancel hq.ne', Real.rpow_one]
 
-/-- Comparison of the `q`-th Rademacher moment (`0 < q`) against `rademacherSecondMoment`. -/
+/-- Comparison of the {lean}`q`-th Rademacher moment ($`0 < q`) against
+{name}`rademacherSecondMoment`. -/
 theorem rademacherMoment_le_kahaneConst_mul_rademacherSecondMoment [NormedSpace ℝ E] {q : ℝ}
     (hq : 0 < q) (x : ι → E) :
     rademacherMoment q x ≤ kahaneConst 2 q * rademacherSecondMoment x := by
   simpa [rademacherMoment_two] using rademacherMoment_le_kahaneConst_mul two_pos hq x
 
-/-- Comparison of `rademacherSecondMoment` against the `p`-th Rademacher moment (`0 < p`). -/
+/-- Comparison of {name}`rademacherSecondMoment` against the {lean}`p`-th Rademacher moment
+($`0 < p`). -/
 theorem rademacherSecondMoment_le_kahaneConst_mul_rademacherMoment [NormedSpace ℝ E] {p : ℝ}
     (hp : 0 < p) (x : ι → E) :
     rademacherSecondMoment x ≤ kahaneConst p 2 * rademacherMoment p x := by
@@ -320,8 +331,9 @@ theorem rademacherSecondMoment_le_kahaneConst_mul_rademacherMoment [NormedSpace 
 
 /-! ### Equivalence of Rademacher type and cotype across moments -/
 
-/-- If a real normed space `E` has Rademacher type `p` with constant `C`, then its `r`-th
-Rademacher moments (`0 < r`) satisfy the type `p` bound with constant `kahaneConst 2 r * C`. -/
+/-- If a real normed space {lean}`E` has Rademacher type {lean}`p` with constant {lean}`C`, then its
+{lean}`r`-th Rademacher moments ($`0 < r`) satisfy the type {lean}`p` bound with constant
+{lean}`kahaneConst 2 r * C`. -/
 theorem HasType.rademacherMoment_le [NormedSpace ℝ E] {p : ℝ≥0∞} {C : ℝ≥0} (h : HasType E p C)
     {r : ℝ} (hr : 0 < r) (y : ι → E) :
     rademacherMoment r y ≤ (kahaneConst 2 r * C : ℝ≥0) * ‖WithLp.toLp p y‖ := calc
@@ -332,8 +344,9 @@ theorem HasType.rademacherMoment_le [NormedSpace ℝ E] {p : ℝ≥0∞} {C : �
         gcongr; exact h.rademacherSecondMoment_le y
   _ = (kahaneConst 2 r * C : ℝ≥0) * ‖WithLp.toLp p y‖ := by push_cast; ring
 
-/-- If a real normed space `E` has Rademacher cotype `q` with constant `C`, then its `r`-th
-Rademacher moments (`0 < r`) satisfy the cotype `q` bound with constant `C * kahaneConst r 2`. -/
+/-- If a real normed space {lean}`E` has Rademacher cotype {lean}`q` with constant {lean}`C`, then
+its {lean}`r`-th Rademacher moments ($`0 < r`) satisfy the cotype {lean}`q` bound with constant
+{lean}`C * kahaneConst r 2`. -/
 theorem HasCotype.norm_toLp_le_mul_rademacherMoment [NormedSpace ℝ E] {q : ℝ≥0∞} {C : ℝ≥0}
     (h : HasCotype E q C) {r : ℝ} (hr : 0 < r) (y : ι → E) :
     ‖WithLp.toLp q y‖ ≤ (C * kahaneConst r 2 : ℝ≥0) * rademacherMoment r y := calc
@@ -349,8 +362,8 @@ section TypeCotype
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A real normed space has Rademacher type `p` as soon as the type `p` bound holds for some
-`r`-th Rademacher moment (`0 < r`). -/
+/-- A real normed space has Rademacher type {lean}`p` as soon as the type {lean}`p` bound holds for
+some {lean}`r`-th Rademacher moment ($`0 < r`). -/
 theorem hasType_of_rademacherMoment_le {p : ℝ≥0∞} {C : ℝ≥0} {r : ℝ} (hr : 0 < r)
     (h : ∀ (n : ℕ) (y : Fin n → E), rademacherMoment r y ≤ C * ‖WithLp.toLp p y‖) :
     HasType E p (kahaneConst r 2 * C) :=
@@ -361,8 +374,8 @@ theorem hasType_of_rademacherMoment_le {p : ℝ≥0∞} {C : ℝ≥0} {r : ℝ} 
     _ ≤ kahaneConst r 2 * (C * ‖WithLp.toLp p y‖) := by gcongr; exact h n y
     _ = (kahaneConst r 2 * C : ℝ≥0) * ‖WithLp.toLp p y‖ := by push_cast; ring
 
-/-- A real normed space has Rademacher cotype `q` as soon as the cotype `q` bound holds for some
-`r`-th Rademacher moment (`0 < r`). -/
+/-- A real normed space has Rademacher cotype {lean}`q` as soon as the cotype {lean}`q` bound holds
+for some {lean}`r`-th Rademacher moment ($`0 < r`). -/
 theorem hasCotype_of_norm_toLp_le_mul_rademacherMoment {q : ℝ≥0∞} {C : ℝ≥0} {r : ℝ} (hr : 0 < r)
     (h : ∀ (n : ℕ) (y : Fin n → E), ‖WithLp.toLp q y‖ ≤ C * rademacherMoment r y) :
     HasCotype E q (C * kahaneConst 2 r) :=
@@ -381,8 +394,8 @@ section Truncation
 
 variable {α E : Type*} [DecidableEq α] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Boundedness of the finite Rademacher moments `s ↦ K_p(x|_s)` is independent of the exponent
-`p ∈ (0, ∞)`. -/
+/-- Boundedness of the finite Rademacher moments $`s \mapsto K_p(x|_s)` is independent of the
+exponent $`p \in (0, \infty)`. -/
 theorem bddAbove_range_rademacherMoment_subtype_iff {p q : ℝ} (hp : 0 < p) (hq : 0 < q)
     (x : α → E) :
     BddAbove (Set.range fun s : Finset α ↦ rademacherMoment p (fun i : s ↦ x i)) ↔
@@ -397,8 +410,8 @@ theorem bddAbove_range_rademacherMoment_subtype_iff {p q : ℝ} (hp : 0 < p) (hq
       (mul_le_mul_of_nonneg_left (hB ⟨s, rfl⟩) (kahaneConst u v).val_nonneg)
   exact ⟨hdir hp hq, hdir hq hp⟩
 
-/-- Kahane's inequality for the supremum of finite truncations of an arbitrary family `x : α → E`
-and exponents `0 < p` and `0 < q`. -/
+/-- Kahane's inequality for the supremum of finite truncations of an arbitrary family
+$`x : \alpha \to E` and exponents $`0 < p` and $`0 < q`. -/
 theorem ciSup_rademacherMoment_subtype_le {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (x : α → E) :
     (⨆ s : Finset α, rademacherMoment q (fun i : s ↦ x i)) ≤
       kahaneConst p q * ⨆ s : Finset α, rademacherMoment p (fun i : s ↦ x i) := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite supremum spaces and finite representability
@@ -20,11 +23,11 @@ supremum space contains almost isometric copies of every finite-dimensional norm
 space. In the language of finite representability, every normed space is finitely
 representable in such a space.
 
-The finite supremum norm is the usual norm on `Fin n → 𝕜`.
+The finite supremum norm is the usual norm on {forward_lean}`Fin n → 𝕜`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.3, pp. 96–98.
 -/
 
@@ -35,7 +38,7 @@ namespace TauCeti
 variable (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- Every finite-dimensional real or complex normed space embeds contractively into
-a finite scalar supremum space, with inverse bound any `D > 1`. The zero space is allowed. -/
+a finite scalar supremum space, with inverse bound any $`D > 1`. The zero space is allowed. -/
 theorem exists_continuousLinearMap_fin_pi [FiniteDimensional 𝕜 E] {D : ℝ} (hD : 1 < D) :
     ∃ (n : ℕ) (T : E →L[𝕜] (Fin n → 𝕜)),
       ∀ x, ‖T x‖ ≤ ‖x‖ ∧ ‖x‖ ≤ D * ‖T x‖ := by
@@ -58,8 +61,8 @@ theorem exists_continuousLinearMap_fin_pi [FiniteDimensional 𝕜 E] {D : ℝ} (
 
 variable {𝕜 E}
 
-/-- If every finite scalar supremum space embeds into `F` with arbitrarily small
-distortion, every normed space over the same field is finitely representable in `F`.
+/-- If every finite scalar supremum space embeds into {lean}`F` with arbitrarily small
+distortion, every normed space over the same field is finitely representable in {lean}`F`.
 The maps in the hypothesis may use a different positive scale at each length and error. -/
 theorem finitelyRepresentable_of_forall_fin_pi {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (hF : ∀ (n : ℕ) (D : ℝ), 1 < D →

@@ -7,16 +7,22 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinatewise Lipschitz maps of finite `ℓ^p` products
+# Coordinatewise Lipschitz maps of finite $`\mathcal{l}^p` products
 
-For `1 ≤ p ≤ ∞` and a finite index type, the coordinatewise map `x ↦ (f i (x i))_i` of a family
-of `K`-Lipschitz maps `f i` is `K`-Lipschitz on the `ℓ^p` products `PiLp p α → PiLp p β`
-(`LipschitzWith.withLpPiMap`). This is the finite-product counterpart of
-`LipschitzWith.withLpProdMap`, and the `ℓ^p` counterpart of `LipschitzWith.piMap` for the sup
-metric. A typical instance is a coordinatewise activation `x ↦ (σ (x i))_i` of a neural network
-on `EuclideanSpace ℝ ι`, which is `K`-Lipschitz when the scalar function `σ` is.
+For $`1 \le p \le \infty` and a finite index type, the coordinatewise map $`x \mapsto (f_i(x_i))_i`
+of a family of $`K`-Lipschitz maps $`f_i` is $`K`-Lipschitz on the $`\mathcal{l}^p` products
+{forward_lean}`PiLp p α → PiLp p β` ({forward}`LipschitzWith.withLpPiMap`). This is the
+finite-product counterpart of
+{name (scope := "TauCeti.Analysis.Normed.Lp.ProdLp.Lipschitz")}`LipschitzWith.withLpProdMap`, and
+the $`\mathcal{l}^p` counterpart of {name}`LipschitzWith.piMap` for the sup metric. A typical
+instance is a coordinatewise activation $`x \mapsto (\sigma(x_i))_i` of a neural network on
+the Euclidean space $`\mathbb{R}^\iota`, which is $`K`-Lipschitz when the scalar function
+$`\sigma` is.
 -/
 
 public section
@@ -26,8 +32,8 @@ open scoped ENNReal NNReal
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Type*} [Fintype ι] {α β : ι → Type*}
   [∀ i, PseudoEMetricSpace (α i)] [∀ i, PseudoEMetricSpace (β i)]
 
-/-- The coordinatewise map `x ↦ (f i (x i))_i` of a family of `K`-Lipschitz maps is `K`-Lipschitz
-on the finite `ℓ^p` products, for `1 ≤ p`. -/
+/-- The coordinatewise map $`x \mapsto (f_i(x_i))_i` of a family of {lean}`K`-Lipschitz maps is
+{lean}`K`-Lipschitz on the finite $`\mathcal{l}^p` products, for $`1 \le p`. -/
 theorem LipschitzWith.withLpPiMap {K : ℝ≥0} {f : ∀ i, α i → β i}
     (hf : ∀ i, LipschitzWith K (f i)) :
     LipschitzWith K (WithLp.map p (Pi.map f) : PiLp p α → PiLp p β) := by

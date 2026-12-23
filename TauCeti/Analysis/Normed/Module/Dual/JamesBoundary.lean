@@ -11,39 +11,43 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import TauCeti.Analysis.Convex.Simons
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # James boundaries: Simons's inequality and the Rainwater–Simons theorem
 
-Let `Y` be a real or complex Banach space. A set `B` of functionals in the closed unit ball of
-the dual is a *James boundary* when every `y : Y` has some `b ∈ B` with `re (b y) = ‖y‖`.
-By Hahn–Banach the whole dual unit ball is a James boundary; when every functional on a normed
-space `E` attains its norm, the canonical image of the unit ball of `E` is a James boundary of
-`StrongDual 𝕜 E`. We state the boundary property as two hypotheses,
-`hB₁ : ∀ b ∈ B, ‖b‖ ≤ 1` and `hB : ∀ y, ∃ b ∈ B, re (b y) = ‖y‖`.
+Let $`Y` be a real or complex Banach space. A set $`B` of functionals in the closed unit ball of the
+dual is a _James boundary_ when every $`y : Y` has some $`b \in B` with $`re (b y) = \|y\|`. By
+Hahn–Banach the whole dual unit ball is a James boundary; when every functional on a normed space
+$`E` attains its norm, the canonical image of the unit ball of $`E` is a James boundary of
+{name}`StrongDual` 𝕜 E. We state the boundary property as two hypotheses, hB₁:
+$`\forall b \in B,\ \|b\| \le 1` and hB:
+$`\forall y,\ \exists b \in B,\ \operatorname{re}(b(y)) = \|y\|`.
 
-For a bounded sequence `u` in `Y` and a James boundary `B`, we prove:
+For a bounded sequence $`u` in $`Y` and a James boundary $`B`, we prove:
 
-* **Simons's inequality** (`TauCeti.exists_mem_frequently_lt_re_apply_of_forall_le_norm`): if every
-  finite convex combination of the `u n` has norm at least `r`, then for every `r' < r` some
-  `b ∈ B` has `r' < re (b (u n))` for infinitely many `n`. That is,
-  `sup_{b ∈ B} limsup_n re (b (u n)) ≥ inf {‖y‖ : y ∈ conv {u n}}`.
-* **The sup-limsup theorem**
-  (`TauCeti.exists_mem_frequently_lt_re_apply_of_frequently_lt_re_apply`):
-  `sup_{b ∈ B} limsup_n re (b (u n)) = sup_{‖φ‖ ≤ 1} limsup_n re (φ (u n))`.
-* **The Rainwater–Simons theorem** (`TauCeti.tendsto_toWeakSpace_of_forall_mem_tendsto`): if
-  `b (u n) → b y` for every `b ∈ B`, then `u n → y` weakly.
+* *Simons's inequality* ({forward}`TauCeti.exists_mem_frequently_lt_re_apply_of_forall_le_norm`): if
+  every finite convex combination of the $`u(n)` has norm at least $`r`, then for every $`r' < r`
+  some $`b \in B` has $`r' < \operatorname{re}(b(u(n)))` for infinitely many $`n`. That is,
+  $`\sup_{b \in B} \limsup_n \operatorname{re}(b(u(n))) \ge \inf \{\|y\| : y \in \operatorname{conv}\{u(n)\}\}`.
+* *The sup-limsup theorem*
+  ({forward}`TauCeti.exists_mem_frequently_lt_re_apply_of_frequently_lt_re_apply`):
+  $`\sup_{b \in B} \limsup_n \operatorname{re}(b(u(n))) = \sup_{\|\varphi\| \le 1} \limsup_n \operatorname{re}(\varphi(u(n)))`.
+* *The Rainwater–Simons theorem* ({forward}`TauCeti.tendsto_toWeakSpace_of_forall_mem_tendsto`): if
+  $`b(u(n)) \to b(y)` for every $`b \in B`, then $`u n \to y` weakly.
 
-Completeness of `Y` makes countable convex combinations of the bounded sequence converge, so that
-Simons's inequality `TauCeti.exists_frequently_sub_lt_of_isMaxOn_tsum` applies to the
-functions `b ↦ re (b (u n))` on `B`.
+Completeness of $`Y` makes countable convex combinations of the bounded sequence converge, so that
+Simons's inequality {name}`TauCeti.exists_frequently_sub_lt_of_isMaxOn_tsum` applies to the
+functions $`b \mapsto \operatorname{re}(b(u(n)))` on $`B`.
 
 ## References
 
-* J. Rainwater, *Weak convergence of bounded sequences*, Proc. Amer. Math. Soc. **14** (1963),
+* J. Rainwater, _Weak convergence of bounded sequences_, Proc. Amer. Math. Soc. *14* (1963),
   999.
-* S. Simons, *A convergence theorem with boundary*, Pacific J. Math. **40** (1972), 703–708.
-* M. Fabian, P. Habala, P. Hájek, V. Montesinos and V. Zizler, *Banach Space Theory*,
+* S. Simons, _A convergence theorem with boundary_, Pacific J. Math. *40* (1972), 703–708.
+* M. Fabian, P. Habala, P. Hájek, V. Montesinos and V. Zizler, _Banach Space Theory_,
   CMS Books in Mathematics, Springer (2011), Chapter 3.
 -/
 
@@ -83,10 +87,11 @@ theorem le_norm_tsum_ofReal_smul [CompleteSpace Y] {u : ℕ → Y} {C : ℝ} (hu
     simpa [abs_of_pos hN, le_inv_mul_iff₀' hN] using h
   simpa using le_of_tendsto_of_tendsto (hm.const_mul r) hs hle
 
-/-- **Simons's inequality** for a James boundary. Let `B` be a set of functionals of norm at most
-`1` on a Banach space `Y` such that every `y` has some `b ∈ B` with `re (b y) = ‖y‖`. If every
-finite convex combination of a bounded sequence `u` has norm at least `r`, then for every
-`r' < r` some `b ∈ B` has `r' < re (b (u n))` for infinitely many `n`. -/
+/-- *Simons's inequality* for a James boundary. Let {lean}`B` be a set of functionals of norm at
+most $`1` on a Banach space {lean}`Y` such that every $`y` has some $`b \in B` with
+$`re (b y) = \|y\|`. If every finite convex combination of a bounded sequence {lean}`u` has norm at
+least {lean}`r`, then for every $`r' < r` some $`b \in B` has $`r' < \operatorname{re}(b(u(n)))` for
+infinitely many $`n`. -/
 theorem exists_mem_frequently_lt_re_apply_of_forall_le_norm [CompleteSpace Y]
     {B : Set (StrongDual 𝕜 Y)} (hB₁ : ∀ b ∈ B, ‖b‖ ≤ 1) (hB : ∀ y, ∃ b ∈ B, re (b y) = ‖y‖)
     {u : ℕ → Y} (hu : IsBounded (range u)) {r r' : ℝ}
@@ -118,10 +123,12 @@ theorem exists_mem_frequently_lt_re_apply_of_forall_le_norm [CompleteSpace Y]
     (sub_pos.2 hr')
   exact ⟨b, hbB, by simpa using hb⟩
 
-/-- **The sup-limsup theorem.** For a James boundary `B` of a Banach space `Y` and a bounded
-sequence `u`, if some functional `φ` of norm at most `1` has `c < re (φ (u n))` for infinitely
-many `n`, then for every `c' < c` some `b ∈ B` has `c' < re (b (u n))` for infinitely many `n`.
-That is, `sup_{b ∈ B} limsup_n re (b (u n)) = sup_{‖φ‖ ≤ 1} limsup_n re (φ (u n))`. -/
+/-- *The sup-limsup theorem.* For a James boundary {lean}`B` of a Banach space {lean}`Y` and a
+bounded sequence {lean}`u`, if some functional {lean}`φ` of norm at most $`1` has
+$`c < \operatorname{re}(\varphi(u(n)))` for infinitely many $`n`, then for every $`c' < c` some
+$`b \in B` has $`c' < \operatorname{re}(b(u(n)))` for infinitely many $`n`. That is,
+$`\sup_{b \in B} \limsup_n \operatorname{re}(b(u(n))) = \sup_{\|\varphi\| \le 1} \limsup_n \operatorname{re}(\varphi(u(n)))`.
+-/
 theorem exists_mem_frequently_lt_re_apply_of_frequently_lt_re_apply [CompleteSpace Y]
     {B : Set (StrongDual 𝕜 Y)} (hB₁ : ∀ b ∈ B, ‖b‖ ≤ 1) (hB : ∀ y, ∃ b ∈ B, re (b y) = ‖y‖)
     {u : ℕ → Y} (hu : IsBounded (range u)) {φ : StrongDual 𝕜 Y} (hφ : ‖φ‖ ≤ 1) {c c' : ℝ}
@@ -141,8 +148,10 @@ theorem exists_mem_frequently_lt_re_apply_of_frequently_lt_re_apply [CompleteSpa
     (hu.subset (range_comp_subset_range σ u)) hr hc'
   exact ⟨b, hbB, hσ.tendsto_atTop.frequently hb⟩
 
-/-- **The Rainwater–Simons theorem.** Let `B` be a James boundary of a Banach space `Y`. A
-bounded sequence `u` with `b (u n) → b y` for every `b ∈ B` converges weakly to `y`. -/
+/-- *The Rainwater–Simons theorem.* Let {lean}`B` be a James boundary of a Banach space {lean}`Y`. A
+bounded sequence {lean}`u` with $`b(u(n)) \to b(y)` for every $`b \in B` converges weakly to
+{lean}`y`.
+-/
 theorem tendsto_toWeakSpace_of_forall_mem_tendsto [CompleteSpace Y]
     {B : Set (StrongDual 𝕜 Y)} (hB₁ : ∀ b ∈ B, ‖b‖ ≤ 1) (hB : ∀ y, ∃ b ∈ B, re (b y) = ‖y‖)
     {u : ℕ → Y} (hu : IsBounded (range u)) {y : Y}

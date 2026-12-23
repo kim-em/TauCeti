@@ -8,26 +8,33 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Topology.Metrizable.Basic
 public import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a bounded diagonal operator
 
-A bounded coefficient family `d` on a sequence space defines the diagonal operator
-`lp.diagonalCLM d` on `ℓ^p(ι, 𝕜)`. Its spectrum is the closure of the range of `d`: the
-spectral values of a diagonal operator are the coefficients themselves together with their
-limit points.
+A bounded coefficient family $`d` on a sequence space defines the diagonal operator
+{name}`lp.diagonalCLM` applied to $`d` on $`\mathcal{l}^p(\iota, \mathbb{k})`. Its spectrum is the
+closure of the range of $`d`: the spectral values of a diagonal operator are the coefficients
+themselves together with their limit points.
 
-Consequently every nonempty compact subset `K` of `ℂ` is the spectrum of a bounded operator on
-`ℓ²(ℕ, ℂ)`, namely the diagonal operator attached to a sequence dense in `K`.
+Consequently every nonempty compact subset $`K` of $`\mathbb{C}` is the spectrum of a bounded
+operator on $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`, namely the diagonal operator attached to a
+sequence dense in $`K`.
 
-* `lp.spectrum_diagonalCLM`: the spectrum of `lp.diagonalCLM d` is `closure (Set.range d)`.
-* `lp.mem_spectrum_diagonalCLM_iff`: the membership form of that statement.
-* `TauCeti.exists_spectrum_diagonalCLM_eq_of_isCompact`: every nonempty compact subset of `ℂ`
-  is the spectrum of a bounded diagonal operator on `ℓ²(ℕ, ℂ)`.
+* {forward}`lp.spectrum_diagonalCLM`: the spectrum of {name}`lp.diagonalCLM` applied to $`d` is
+  $`\overline{\operatorname{range}(d)}`.
+* {forward}`lp.mem_spectrum_diagonalCLM_iff`: the membership form of that statement.
+* {forward}`TauCeti.exists_spectrum_diagonalCLM_eq_of_isCompact`: every nonempty compact subset of
+  $`\mathbb{C}` is the spectrum of a bounded diagonal operator on
+  $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`.
 
 The resolvent coordinate formula
-`((algebraMap 𝕜 _ c - lp.diagonalCLM d) x) i = (c - d i) * x i` is
-`lp.algebraMap_sub_diagonalCLM_apply`, which lives in `TauCeti.Analysis.Normed.Lp.Diagonal.Basic`.
+$`((\operatorname{algebraMap}(\mathbb{k}, \_, c) - \operatorname{diagonalCLM}(d))(x))(i) = (c - d(i)) \cdot x(i)`
+is {name}`lp.algebraMap_sub_diagonalCLM_apply`, which lives in
+{module}`TauCeti.Analysis.Normed.Lp.Diagonal.Basic`.
 
 ## References
 
@@ -35,8 +42,8 @@ The resolvent coordinate formula
   outside the closure of the coefficient range the inverse is the diagonal operator of the
   reciprocal coefficients.
 * The compact-realisation step chooses its dense sequence with Mathlib's
-  `IsCompact.exists_countable_dense_subset`, and `Set.Countable.exists_eq_range` turns that
-  countable dense set into an `ℕ`-indexed sequence.
+  {name}`IsCompact.exists_countable_dense_subset`, and {name}`Set.Countable.exists_eq_range` turns
+  that countable dense set into an $`\mathbb{N}`-indexed sequence.
 -/
 
 public section
@@ -50,7 +57,7 @@ variable {ι 𝕜 : Type*} [NontriviallyNormedField 𝕜] {p : ℝ≥0∞} [Fact
 
 /-- A scalar outside the closure of the coefficient range has positive distance to it, so the
 reciprocal coefficients are bounded and give a two-sided inverse of
-`algebraMap 𝕜 _ c - diagonalCLM d`. -/
+{lean}`algebraMap 𝕜 _ c - diagonalCLM (p := p) d`. -/
 private lemma isUnit_algebraMap_sub_diagonalCLM (d : ℓ^∞(ι, 𝕜)) {c : 𝕜}
     (hc : c ∉ closure (Set.range d)) :
     IsUnit (algebraMap 𝕜 (ℓ^p(ι, 𝕜) →L[𝕜] ℓ^p(ι, 𝕜)) c - diagonalCLM (p := p) d) := by
@@ -80,10 +87,10 @@ private lemma isUnit_algebraMap_sub_diagonalCLM (d : ℓ^∞(ι, 𝕜)) {c : �
       diagonalCLM_apply, he j]
     rw [← mul_assoc, inv_mul_cancel₀ (hne j), one_mul]
 
-/-- A scalar in the closure of the coefficient range is not a unit of the algebra after
-subtracting the diagonal operator: the coordinate vectors at a sequence of coefficients tending
-to that scalar are unit approximate eigenvectors, so `algebraMap 𝕜 _ c - diagonalCLM d` has no
-left inverse. -/
+/-- A scalar in the closure of the coefficient range is not a unit of the algebra after subtracting
+the diagonal operator: the coordinate vectors at a sequence of coefficients tending to that scalar
+are unit approximate eigenvectors, so {lean}`algebraMap 𝕜 _ c - diagonalCLM (p := p) d` has no left
+inverse. -/
 private lemma not_isUnit_algebraMap_sub_diagonalCLM_of_mem_closure (d : ℓ^∞(ι, 𝕜)) {c : 𝕜}
     (hc : c ∈ closure (Set.range d)) :
     ¬ IsUnit (algebraMap 𝕜 (ℓ^p(ι, 𝕜) →L[𝕜] ℓ^p(ι, 𝕜)) c - diagonalCLM (p := p) d) := by
@@ -143,8 +150,8 @@ end lp
 
 namespace TauCeti
 
-/-- Every nonempty compact subset of `ℂ` is the spectrum of a bounded diagonal operator on
-`ℓ²(ℕ, ℂ)`. -/
+/-- Every nonempty compact subset of $`\mathbb{C}` is the spectrum of a bounded diagonal operator on
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`. -/
 theorem exists_spectrum_diagonalCLM_eq_of_isCompact {K : Set ℂ} (hK : IsCompact K)
     (hne : K.Nonempty) :
     ∃ d : ℓ^∞(ℕ, ℂ), spectrum ℂ (lp.diagonalCLM (p := 2) d) = K := by

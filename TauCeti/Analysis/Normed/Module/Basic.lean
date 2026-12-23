@@ -14,6 +14,9 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on normed scalar actions and modules
@@ -21,116 +24,132 @@ import TauCeti.Algebra.Module.Basic
 This file collects elementary facts about scalar actions on seminormed additive groups and real
 normed spaces:
 
-* `LinearMap.eq_zero_of_norm_apply_le`: a linear map with globally bounded values over a
+* {forward}`LinearMap.eq_zero_of_norm_apply_le`: a linear map with globally bounded values over a
   nontrivially normed field is zero.
-* `TauCeti.isOpen_exists_mem_norm_sum_lt`: existence of a small finite linear combination
+* {forward}`TauCeti.isOpen_exists_mem_norm_sum_lt`: existence of a small finite linear combination
   with coefficients in a fixed set is an open condition on a family of vectors.
-* `RingHomIsometric.intCastRingHom`: in a seminormed ring in which `ℤ` acts isometrically and
-  `‖1‖ = 1`, such as `ℝ` or `ℂ`, `Int.castRingHom R` preserves norms, making lemmas stated for a
-  `RingHomIsometric` ring homomorphism (such as `Polynomial.supNorm_map`) apply to integer
-  polynomials.
-* `TauCeti.norm_sum_smul_le_sum_div_mul`: when scalar coefficients satisfy `‖a i‖ * r i ≤ b`
-  against positive weights `r i`, the combination `∑ i ∈ s, a i • u i` has norm at most
-  `(∑ i ∈ s, ‖u i‖ / r i) * b`; in particular, strict-generator representations yield uniformly
-  norm-bounded preimages along linear maps.
-* `TauCeti.norm_sum_smul_le_sum_norm_mul` and `TauCeti.norm_sum_smul_sub_smul_le`: when vectors
-  satisfy `‖u i‖ ≤ C` (or perturbations satisfy `‖u i - v i‖ ≤ δ`) on `s`, the scalar-weighted sum
-  `∑ i ∈ s, a i • u i` (or difference `∑ i ∈ s, a i • u i - ∑ i ∈ s, a i • v i`) has norm at most
-  `(∑ i ∈ s, ‖a i‖) * C` (respectively `(∑ i ∈ s, ‖a i‖) * δ`).
-* `TauCeti.norm_sum_range_smul_le_of_bounded_prefix` bounds a weighted sum by the prefix bound
-  times the sum of the last weight's norm and the variation, using `Finset.sum_range_by_parts`.
-  The nonnegative decreasing case gives `TauCeti.norm_sum_range_smul_le_of_antitoneOn` and
-  the interval bound `TauCeti.norm_sum_Ioc_smul_le`.
-* `TauCeti.norm_sqrt_smul_sq`: scaling a vector by `√a`, `a ≥ 0`, multiplies its squared norm by
-  `a`.
-* `TauCeti.norm_inv_sqrt_smul_sq`: scaling a vector by `(√a)⁻¹`, `a ≥ 0`, divides its squared
-  norm by `a`.
-* `TauCeti.sum_norm_inv_sqrt_smul_sq_le`: replacing each vector of a finite family by `n` copies
-  scaled by `(√n)⁻¹` does not increase the sum of the squared norms.
-* `TauCeti.norm_inv_smul_le_of_le_mul_norm_smul`: for `t ≠ 0`, a bound
-  `‖v‖ ≤ C * ‖t • e‖` implies `‖t⁻¹ • v‖ ≤ C * ‖e‖`.
-* `TauCeti.norm_sum_choose_smul_le`: a binomially weighted sum `∑ j ≤ r, (r choose j) • w j` of
-  vectors of norm at most `c` has norm at most `2 ^ r * c`.
-* `TauCeti.norm_neg_one_pow_smul`: the sign `(-1) ^ n` does not change norms.
-* `TauCeti.eNorm_smul_sub_self_le`: `‖c • x - x‖ₑ ≤ (‖c‖ₑ + 1) ‖x‖ₑ`, the domination of the
-  error of a scalar multiplier by `x` itself.
-* `TauCeti.norm_smul_sq_div_add_norm_smul_sq`: the ratio `‖u‖² / (‖u‖² + ‖v‖²)` is unchanged when
-  `u` and `v` are scaled by the same nonzero scalar.
-* `TauCeti.norm_sq_add_norm_sq_ne_zero`: a nonzero pair `p` has `‖p.1‖² + ‖p.2‖² ≠ 0`.
-* `TauCeti.ne_zero_and_one_half_le_norm_fst_sq_div_or`: at a nonzero pair `p`, one of the
-  components is nonzero and its squared norm is at least half of `‖p.1‖² + ‖p.2‖²`.
-* `TauCeti.norm_smul_add_smul_sq_le`: the Cauchy–Schwarz bound
-  `‖a • v + b • w‖² ≤ (a² + b²) (‖v‖² + ‖w‖²)` for real scalars.
-* `TauCeti.norm_one_sub_smul_add_smul_le`: closed balls are convex, so `‖(1 - s) • x + s • y‖ ≤ C`
-  when `‖x‖ ≤ C`, `‖y‖ ≤ C` and `s ∈ [0, 1]`.
-* `TauCeti.mul_norm_le_two_mul_norm_of_norm_sub_smul_le`: a vector within `K * a ^ 2` of the real
-  multiple `a • v`, with `|a| * (2 * K) ≤ ‖v‖`, still has norm at least half of `|a| * ‖v‖`.
-* `TauCeti.norm_smul_le_mul_norm_of_support_subset`: a multiplier bounded by `K` on a set
-  containing the support of `f` gives `‖g • f‖ ≤ K ‖f‖` everywhere.
-* `TauCeti.norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq_le` and
-  `TauCeti.le_two_mul_norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq`: for the conformal
-  linear map `(1, 0) ↦ (a, b)`, `(0, 1) ↦ (-b, a)` of the plane, the sum `‖X‖² + ‖Y‖²` of the
-  squared norms of the values of a linear map on the coordinate vectors and the same sum
-  `‖a • X + b • Y‖² + ‖(-b) • X + a • Y‖²` after composing with the conformal map agree up to the
-  conformal factor `a² + b²` and a factor `2`. These compare `W^{1,2}` densities under a
-  holomorphic change of coordinates.
-* `TauCeti.edist_map_smul`: evaluating two linear maps at `r • a` scales their extended
-  distance by `‖r‖ₑ`.
-* `TauCeti.norm_div_norm_smul_le`: for a bounded real scalar action, rescaling a vector `y` by
-  `τ / ‖y‖` gives a vector of norm at most `‖τ‖`, for any real `τ` (exactly `‖τ‖` when `‖y‖ ≠ 0`
-  and the action preserves norms; `0` when `‖y‖ = 0`). In particular
-  `TauCeti.norm_inv_norm_smul_le_one`: normalizing `y` by its norm gives a vector of norm at
-  most `1`.
-* `Continuous.div_norm_smul`: for a continuous real scalar action and continuous `τ` and `y`, the
-  radial rescaling `p ↦ (τ p / ‖y p‖) • y p` is continuous as long as `τ` vanishes on the frontier
-  of the locus where `‖y‖` vanishes.
-* `TauCeti.norm_le_norm_inv_two_smul_add_add_norm_inv_two_smul_sub`: splitting `x` into the
-  midpoint `2⁻¹ • (x + y)` and the half difference `2⁻¹ • (x - y)` bounds `‖x‖` by the sum of
-  their norms, for instance `‖F‖ ≤ ‖F⁺‖ + ‖F⁻‖` for the self-dual and anti-self-dual parts.
-* `TauCeti.enorm_le_max_enorm_sub_enorm_neg_sub`: on a real seminormed space, a point `c` is at
-  extended distance at least `‖x‖ₑ` from `x` or from `-x`.
-* `TauCeti.exists_nsmul_eq_and_norm_eq_div`: on a real normed space every `x` is `n • y` with
-  `‖y‖ = ‖x‖ / n`, for `n ≠ 0`.
-* `TauCeti.nonneg_of_forall_norm_eq_abs_le`: a bound on the absolute values of a real function on
-  a sphere of nonnegative radius in a nontrivial real normed space is nonnegative.
-* `IsOpen.diam_pos`: a nonempty bounded open set in a nontrivial real normed space has positive
-  diameter.
-* `Metric.norm_inv_diam_smul_sub_le_one`: the difference of two points of a set, rescaled by its
-  diameter, has norm at most one.
-* `Units.norm_coe_zpow_smul`, `Units.exists_zpow_smul_mem_annulus`: on the nonzero vectors of a
-  normed space, the dilation by `cᵏ` for a unit `c` of the scalar field multiplies norms by
-  `‖c‖ ^ k`, so for `1 < ‖c‖` every orbit meets the annulus `1 ≤ ‖v‖ < ‖c‖`.
-* `Units.coe_zpow_smul_of_eq_algebraMap`: a unit that is the image of a real `r` acts on nonzero
-  vectors by powers of `r`.
-* `LipschitzWith.smul_const`: if a scalar function `f` is `K`-Lipschitz, then `y ↦ f y • c` is
-  `K ‖c‖`-Lipschitz.
-* `LinearMap.norm_apply_le_sum_norm_mul`: for a semilinear map `L : (ι → R) →ₛₗ[σ] F` on a
-  finite product over a semiring, into a seminormed group with a bounded scalar action of a
-  seminormed ring `S`, the values at the coordinate vectors bound every value:
-  `‖L v‖ ≤ ∑ j, ‖σ (v j)‖ * ‖L (Pi.single j 1)‖`. For the sup norm, `‖σ r‖ ≤ ‖r‖` and a bound `M`
-  on the values at the coordinate vectors this gives `‖L v‖ ≤ #ι * ‖v‖ * M`.
-* `LinearMap.norm_inv_smul_sub_apply`: for a semilinear map `L : E →ₛₗ[σ] F` from any module `E`
-  over a semiring, neither of which needs a norm, into a seminormed group with a bounded scalar
-  action of a normed division ring, and `σ t ≠ 0`, rescaling by `(σ t)⁻¹` turns the error at
-  `t • v` into the error at `v`: `‖(σ t)⁻¹ • w - L v‖ = ‖σ t‖⁻¹ * ‖w - L (t • v)‖`. No continuity
-  of `L` is needed.
-* `NormedSpace.Core.induced`: pulling back a `NormedSpace.Core` along an injective
+* {forward}`RingHomIsometric.intCastRingHom`: in a seminormed ring in which $`\mathbb{Z}` acts
+  isometrically and $`\|1\| = 1`, such as $`\mathbb{R}` or $`\mathbb{C}`, {name}`Int.castRingHom`
+  (for $`R`) preserves norms, making lemmas stated for a {name}`RingHomIsometric` ring homomorphism
+  (such as {name (scope := "TauCeti.Analysis.Polynomial.SupNorm.Basic")}`Polynomial.supNorm_map`)
+  apply to integer polynomials.
+* {forward}`TauCeti.norm_sum_smul_le_sum_div_mul`: when scalar coefficients satisfy
+  $`\|a(i)\| \cdot r(i) \le b` against positive weights $`r(i)`, the combination
+  $`\sum_{i \in s} a(i) \cdot u(i)` has norm at most
+  $`\left(\sum_{i \in s} \|u(i)\| / r(i)\right) \cdot b`; in particular, strict-generator
+  representations yield uniformly norm-bounded preimages along linear maps.
+* {forward}`TauCeti.norm_sum_smul_le_sum_norm_mul` and {forward}`TauCeti.norm_sum_smul_sub_smul_le`:
+  when vectors satisfy $`\|u i\| \le C` (or perturbations satisfy $`\|u i - v i\| \le \delta`) on
+  $`s`, the scalar-weighted sum $`\sum_{i \in s} a(i) \cdot u(i)` (or difference
+  $`\sum_{i \in s} a(i) \cdot u(i) - \sum_{i \in s} a(i) \cdot v(i)`) has norm at most
+  $`\left(\sum_{i \in s} \|a(i)\|\right) \cdot C` (respectively
+  $`\left(\sum_{i \in s} \|a(i)\|\right) \cdot \delta`).
+* {forward}`TauCeti.norm_sum_range_smul_le_of_bounded_prefix` bounds a weighted sum by the prefix
+  bound times the sum of the last weight's norm and the variation, using
+  {name}`Finset.sum_range_by_parts`. The nonnegative decreasing case gives
+  {forward}`TauCeti.norm_sum_range_smul_le_of_antitoneOn` and the interval bound
+  {forward}`TauCeti.norm_sum_Ioc_smul_le`.
+* {forward}`TauCeti.norm_sqrt_smul_sq`: scaling a vector by $`\sqrt{a}`, $`a \ge 0`, multiplies its
+  squared norm by $`a`.
+* {forward}`TauCeti.norm_inv_sqrt_smul_sq`: scaling a vector by $`(\sqrt{a})^{-1}`, $`a \ge 0`,
+  divides its squared norm by $`a`.
+* {forward}`TauCeti.sum_norm_inv_sqrt_smul_sq_le`: replacing each vector of a finite family by $`n`
+  copies scaled by $`(\sqrt{n})^{-1}` does not increase the sum of the squared norms.
+* {forward}`TauCeti.norm_inv_smul_le_of_le_mul_norm_smul`: for $`t \ne 0`, a bound
+  $`\|v\| \le C \cdot \|t \cdot e\|` implies $`\|t^{-1} \cdot v\| \le C \cdot \|e\|`.
+* {forward}`TauCeti.norm_sum_choose_smul_le`: a binomially weighted sum
+  $`\sum_{j \le r} \binom{r}{j} \cdot w(j)` of vectors of norm at most $`c` has norm at most
+  $`2^r \cdot c`.
+* {forward}`TauCeti.norm_neg_one_pow_smul`: the sign $`(-1)^n` does not change norms.
+* {forward}`TauCeti.eNorm_smul_sub_self_le`: $`\|c \cdot x - x\|_e \le (\|c\|_e + 1) \|x\|_e`, the
+  domination of the error of a scalar multiplier by $`x` itself.
+* {forward}`TauCeti.norm_smul_sq_div_add_norm_smul_sq`: the ratio $`\|u\|^2 / (\|u\|^2 + \|v\|^2)`
+  is unchanged when $`u` and $`v` are scaled by the same nonzero scalar.
+* {forward}`TauCeti.norm_sq_add_norm_sq_ne_zero`: a nonzero pair $`p` has
+  $`\|p_1\|^2 + \|p_2\|^2 \ne 0`.
+* {forward}`TauCeti.ne_zero_and_one_half_le_norm_fst_sq_div_or`: at a nonzero pair $`p`, one of the
+  components is nonzero and its squared norm is at least half of $`\|p_1\|^2 + \|p_2\|^2`.
+* {forward}`TauCeti.norm_smul_add_smul_sq_le`: the Cauchy–Schwarz bound
+  $`\|a \cdot v + b \cdot w\|^2 \le (a^2 + b^2)(\|v\|^2 + \|w\|^2)` for real scalars.
+* {forward}`TauCeti.norm_one_sub_smul_add_smul_le`: closed balls are convex, so
+  $`\|(1 - s) \cdot x + s \cdot y\| \le C` when $`\|x\| \le C`, $`\|y\| \le C` and $`s \in [0, 1]`.
+* {forward}`TauCeti.mul_norm_le_two_mul_norm_of_norm_sub_smul_le`: a vector within $`K \cdot a^2` of
+  the real multiple $`a \cdot v`, with $`|a| \cdot (2 \cdot K) \le \|v\|`, still has norm at least
+  half of $`|a| \cdot \|v\|`.
+* {forward}`TauCeti.norm_smul_le_mul_norm_of_support_subset`: a multiplier bounded by $`K` on a set
+  containing the support of $`f` gives $`\|g \cdot f\| \le K \|f\|` everywhere.
+* {forward}`TauCeti.norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq_le` and
+  {forward}`TauCeti.le_two_mul_norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq`: for the
+  conformal linear map $`(1, 0) \mapsto (a, b)`, $`(0, 1) \mapsto (-b, a)` of the plane, the sum
+  $`\|X\|^2 + \|Y\|^2` of the squared norms of the values of a linear map on the coordinate vectors
+  and the same sum $`\|a \cdot X + b \cdot Y\|^2 + \|(-b) \cdot X + a \cdot Y\|^2` after composing
+  with the conformal map agree up to the conformal factor $`a^2 + b^2` and a factor $`2`. These
+  compare $`W^{1,2}` densities under a holomorphic change of coordinates.
+* {forward}`TauCeti.edist_map_smul`: evaluating two linear maps at $`r \cdot a` scales their
+  extended distance by $`\|r\|_e`.
+* {forward}`TauCeti.norm_div_norm_smul_le`: for a bounded real scalar action, rescaling a vector
+  $`y` by $`\tau / \|y\|` gives a vector of norm at most $`\|\tau\|`, for any real $`\tau` (exactly
+  $`\|\tau\|` when $`\|y\| \ne 0` and the action preserves norms; $`0` when $`\|y\| = 0`). In
+  particular {forward}`TauCeti.norm_inv_norm_smul_le_one`: normalizing $`y` by its norm gives a
+  vector of norm at most $`1`.
+* {forward}`Continuous.div_norm_smul`: for a continuous real scalar action and continuous $`\tau`
+  and $`y`, the radial rescaling $`p \mapsto (\tau p / \|y p\|) \cdot y p` is continuous as long as
+  $`\tau` vanishes on the frontier of the locus where $`\|y\|` vanishes.
+* {forward}`TauCeti.norm_le_norm_inv_two_smul_add_add_norm_inv_two_smul_sub`: splitting $`x` into
+  the midpoint $`2^{-1} \cdot (x + y)` and the half difference $`2^{-1} \cdot (x - y)` bounds
+  $`\|x\|` by the sum of their norms, for instance $`\|F\| \le \|F^+\| + \|F^-\|` for the self-dual
+  and anti-self-dual parts.
+* {forward}`TauCeti.enorm_le_max_enorm_sub_enorm_neg_sub`: on a real seminormed space, a point $`c`
+  is at extended distance at least $`\|x\|_e` from $`x` or from $`-x`.
+* {forward}`TauCeti.exists_nsmul_eq_and_norm_eq_div`: on a real normed space every $`x` is
+  $`n \cdot y` with $`\|y\| = \|x\| / n`, for $`n \ne 0`.
+* {forward}`TauCeti.nonneg_of_forall_norm_eq_abs_le`: a bound on the absolute values of a real
+  function on a sphere of nonnegative radius in a nontrivial real normed space is nonnegative.
+* {forward}`IsOpen.diam_pos`: a nonempty bounded open set in a nontrivial real normed space has
+  positive diameter.
+* {forward}`Metric.norm_inv_diam_smul_sub_le_one`: the difference of two points of a set, rescaled
+  by its diameter, has norm at most one.
+* {forward}`Units.norm_coe_zpow_smul`, {forward}`Units.exists_zpow_smul_mem_annulus`: on the nonzero
+  vectors of a normed space, the dilation by $`c^k` for a unit $`c` of the scalar field multiplies
+  norms by $`\|c\|^k`, so for $`1 < \|c\|` every orbit meets the annulus $`1 \le \|v\| < \|c\|`.
+* {forward}`Units.coe_zpow_smul_of_eq_algebraMap`: a unit that is the image of a real $`r` acts on
+  nonzero vectors by powers of $`r`.
+* {forward}`LipschitzWith.smul_const`: if a scalar function $`f` is $`K`-Lipschitz, then
+  $`y \mapsto f y \cdot c` is $`K \|c\|`-Lipschitz.
+* {forward}`LinearMap.norm_apply_le_sum_norm_mul`: for a $`\sigma`-semilinear map
+  $`L : (\iota \to R) \to F` on a finite product over a semiring, into a seminormed group with a
+  bounded scalar action of a seminormed ring $`S`, the values at the coordinate vectors
+  $`e_j` ({name}`Pi.single` $`j` $`1`) bound every value:
+  $`\|L(v)\| \le \sum_j \|\sigma(v_j)\| \cdot \|L(e_j)\|`. For the sup norm,
+  $`\|\sigma r\| \le \|r\|` and a bound $`M` on the values at the coordinate vectors this gives
+  $`\|L(v)\| \le \#\iota \cdot \|v\| \cdot M`.
+* {forward}`LinearMap.norm_inv_smul_sub_apply`: for a $`\sigma`-semilinear map
+  $`L : E \to F` from any module $`E` over a semiring, neither of which needs a norm, into a
+  seminormed group with a bounded scalar action of a normed division ring, and $`\sigma t \ne 0`,
+  rescaling by $`(\sigma t)^{-1}` turns the error at $`t \cdot v` into the error at $`v`:
+  $`\|(\sigma(t))^{-1} \cdot w - L(v)\| = \|\sigma(t)\|^{-1} \cdot \|w - L(t \cdot v)\|`. No
+  continuity of $`L` is needed.
+* {forward}`NormedSpace.Core.induced`: pulling back a {name}`NormedSpace.Core` along an injective
   norm-preserving linear map.
-* `NormedAddCommGroup.ofCore_toPseudoMetricSpace`,
-  `NormedAddCommGroup.ofCore_toTopologicalSpace`, and
-  `NormedAddCommGroup.completeSpace_ofCore`: constructing a `NormedAddCommGroup` via `ofCore`
-  on a type already carrying a `SeminormedAddCommGroup` recovers the same pseudometric,
-  topological, and completeness structures.
+* {forward}`NormedAddCommGroup.ofCore_toPseudoMetricSpace`,
+  {forward}`NormedAddCommGroup.ofCore_toTopologicalSpace`, and
+  {forward}`NormedAddCommGroup.completeSpace_ofCore`: constructing a {name}`NormedAddCommGroup` via
+  {name (full := NormedAddCommGroup.ofCore)}`ofCore` on a type already carrying a
+  {name}`SeminormedAddCommGroup` recovers the same pseudometric, topological, and completeness
+  structures.
 
 The coordinate bound is adapted from [KLS](https://github.com/human-ai-mathematics/kls-lean),
-commit `65810c73f9dd7945fc646ab484cb19d673f5291d`,
-`formalization/FunctionalInequalities/Analysis/Sard/Disk.lean`.
+commit [65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/Disk.lean][Disk].
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
+[Disk]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/Disk.lean
 -/
 
 public section
 
-/-- The cast from `ℤ` is norm-preserving in a normed ring in which `ℤ` acts isometrically and
-`‖1‖ = 1`, such as `ℝ` or `ℂ`. -/
+/-- The cast from $`\mathbb{Z}` is norm-preserving in a normed ring in which $`\mathbb{Z}` acts
+isometrically and $`\|1\| = 1`, such as $`\mathbb{R}` or $`\mathbb{C}`. -/
 instance RingHomIsometric.intCastRingHom {R : Type*} [SeminormedRing R]
     [NormSMulClass ℤ R] [NormOneClass R] : RingHomIsometric (Int.castRingHom R) where
   norm_map {n} := by simp [norm_intCast_eq_abs_mul_norm_one, Int.norm_eq_abs]
@@ -156,8 +175,8 @@ theorem isOpen_exists_mem_norm_sum_lt {𝕜 E ι : Type*} [SeminormedAddCommGrou
   exact isOpen_biUnion fun c _ ↦ isOpen_lt (continuous_finsetSum _ fun i _ ↦
     (continuous_apply i).const_smul (c i)).norm continuous_const
 
-/-- If scalar coefficients `a i` satisfy `‖a i‖ * r i ≤ b` against positive weights `r i`, then
-`‖∑ i ∈ s, a i • u i‖ ≤ (∑ i ∈ s, ‖u i‖ / r i) * b`. -/
+/-- If scalar coefficients $`a(i)` satisfy $`\|a(i)\| \cdot r(i) \le b` against positive weights
+$`r(i)`, then {lean}`‖∑ i ∈ s, a i • u i‖ ≤ (∑ i ∈ s, ‖u i‖ / r i) * b`. -/
 theorem norm_sum_smul_le_sum_div_mul {ι A E : Type*} [SeminormedAddGroup A]
     [SeminormedAddCommGroup E] [SMulZeroClass A E] [IsBoundedSMul A E] {s : Finset ι}
     {r : ι → ℝ} (hr : ∀ i ∈ s, 0 < r i) {u : ι → E} {a : ι → A} {b : ℝ}
@@ -173,8 +192,8 @@ theorem norm_sum_smul_le_sum_div_mul {ι A E : Type*} [SeminormedAddGroup A]
           _ = ‖u i‖ / r i * b := by ring
     _ = (∑ i ∈ s, ‖u i‖ / r i) * b := (Finset.sum_mul s _ b).symm
 
-/-- If each vector `u i` on `s` has norm at most `C`, then
-`‖∑ i ∈ s, a i • u i‖ ≤ (∑ i ∈ s, ‖a i‖) * C`. -/
+/-- If each vector $`u(i)` on {lean}`s` has norm at most {lean}`C`, then
+{lean}`‖∑ i ∈ s, a i • u i‖ ≤ (∑ i ∈ s, ‖a i‖) * C`. -/
 theorem norm_sum_smul_le_sum_norm_mul {ι A E : Type*} [SeminormedAddGroup A]
     [SeminormedAddCommGroup E] [SMulZeroClass A E] [IsBoundedSMul A E] {s : Finset ι}
     {a : ι → A} {u : ι → E} {C : ℝ} (hu : ∀ i ∈ s, ‖u i‖ ≤ C) :
@@ -183,8 +202,8 @@ theorem norm_sum_smul_le_sum_norm_mul {ι A E : Type*} [SeminormedAddGroup A]
   exact norm_sum_le_of_le s fun i hi ↦
     (norm_smul_le (a i) (u i)).trans (mul_le_mul_of_nonneg_left (hu i hi) (norm_nonneg (a i)))
 
-/-- Perturbing each vector in `∑ i ∈ s, a i • u i` by at most `δ` in norm changes the sum by at
-most `(∑ i ∈ s, ‖a i‖) * δ`. -/
+/-- Perturbing each vector in {lean}`∑ i ∈ s, a i • u i` by at most {lean}`δ` in norm changes the
+sum by at most {lean}`(∑ i ∈ s, ‖a i‖) * δ`. -/
 theorem norm_sum_smul_sub_smul_le {ι A E : Type*} [SeminormedAddGroup A]
     [SeminormedAddCommGroup E] [DistribSMul A E] [IsBoundedSMul A E] {s : Finset ι}
     {a : ι → A} {u v : ι → E} {δ : ℝ} (huv : ∀ i ∈ s, ‖u i - v i‖ ≤ δ) :
@@ -196,8 +215,9 @@ section SummationByParts
 
 open Finset
 
-/-- If the prefix sums of `a` through length `n` have norm at most `B`, the weighted sum is
-bounded by `B` times the sum of `‖w (n - 1)‖` and the variation of the weights. -/
+/-- If the prefix sums of {lean}`a` through length {lean}`n` have norm at most {lean}`B`, the
+weighted sum is bounded by {lean}`B` times the sum of {lean}`‖w (n - 1)‖` and the variation of the
+weights. -/
 theorem norm_sum_range_smul_le_of_bounded_prefix {R E : Type*} [SeminormedRing R]
     [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E] {a : ℕ → E} {w : ℕ → R}
     {B : ℝ} {n : ℕ} (ha : ∀ k ≤ n, ‖∑ i ∈ range k, a i‖ ≤ B) :
@@ -210,9 +230,10 @@ theorem norm_sum_range_smul_le_of_bounded_prefix {R E : Type*} [SeminormedRing R
       have hi' := mem_range.mp hi
       lia)
 
-/-- **Abel's inequality** for a finite sum. If the prefix sums of `a` through length `n` have
-norm at most `B` and the weights are antitone on `Set.Iio n` with `0 ≤ w (n - 1)`, the
-weighted sum has norm at most `B * w 0`. For `n = 0`, the weight condition is `0 ≤ w 0`. -/
+/-- *Abel's inequality* for a finite sum. If the prefix sums of {lean}`a` through length {lean}`n`
+have norm at most {lean}`B` and the weights are antitone on {lean}`Set.Iio n` with
+{lean}`0 ≤ w (n - 1)`, the weighted sum has norm at most {lean}`B * w 0`. For $`n = 0`, the weight
+condition is {lean}`0 ≤ w 0`. -/
 theorem norm_sum_range_smul_le_of_antitoneOn {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E]
     [IsBoundedSMul ℝ E] {a : ℕ → E} {w : ℕ → ℝ} {B : ℝ} {n : ℕ}
     (ha : ∀ k ≤ n, ‖∑ i ∈ range k, a i‖ ≤ B)
@@ -230,12 +251,12 @@ theorem norm_sum_range_smul_le_of_antitoneOn {E : Type*} [SeminormedAddCommGroup
     ring
   simpa only [htotal] using norm_sum_range_smul_le_of_bounded_prefix (w := w) ha
 
-/-- **Abel's inequality** for a block of a series. If the partial sums `∑ k ∈ Icc 1 n, a k`
-for `K ≤ n ≤ max K M` have norm at most `B`, and the real weights are antitone on `(K, M]` with
-nonnegative last weight, then `‖∑ n ∈ Ioc K M, w n • a n‖ ≤ 2 * B * w (K + 1)`.
-For an empty block the weight condition is `0 ≤ w (K + 1)`. Mathlib's
-`Finset.abs_sum_mul_le_mul_of_abs_sum_range_le` is the corresponding inequality in a linearly
-ordered ring. -/
+/-- *Abel's inequality* for a block of a series. If the partial sums $`\sum_{k=1}^{n} a(k)` for
+$`K \le n \le \max K M` have norm at most {lean}`B`, and the real weights are antitone on $`(K, M]`
+with nonnegative last weight, then {lean}`‖∑ n ∈ Ioc K M, w n • a n‖ ≤ 2 * B * w (K + 1)`. For an
+empty block the weight condition is {lean}`0 ≤ w (K + 1)`. Mathlib's
+{name (scope := "Mathlib.Algebra.Order.Chebyshev")}`Finset.abs_sum_mul_le_mul_of_abs_sum_range_le`
+is the corresponding inequality in a linearly ordered ring. -/
 theorem norm_sum_Ioc_smul_le {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E]
     [IsBoundedSMul ℝ E] {a : ℕ → E} {w : ℕ → ℝ} {B : ℝ} {K M : ℕ}
     (hw : AntitoneOn w (Set.Ioc K M)) (hw₀ : 0 ≤ w (max (K + 1) M))
@@ -262,18 +283,20 @@ theorem norm_sum_Ioc_smul_le {E : Type*} [SeminormedAddCommGroup E] [Module ℝ 
 
 end SummationByParts
 
-/-- The squared norm of a vector scaled by the square root of `a ≥ 0` is multiplied by `a`. -/
+/-- The squared norm of a vector scaled by the square root of $`a \ge 0` is multiplied by {lean}`a`.
+-/
 theorem norm_sqrt_smul_sq {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {a : ℝ}
     (ha : 0 ≤ a) (x : E) : ‖√a • x‖ ^ 2 = a * ‖x‖ ^ 2 := by
   simp [norm_smul, mul_pow, Real.sq_sqrt ha]
 
-/-- The squared norm of a vector scaled by the inverse square root of `a ≥ 0` is divided by `a`. -/
+/-- The squared norm of a vector scaled by the inverse square root of $`a \ge 0` is divided by
+{lean}`a`. -/
 theorem norm_inv_sqrt_smul_sq {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {a : ℝ}
     (ha : 0 ≤ a) (x : E) : ‖(√a)⁻¹ • x‖ ^ 2 = ‖x‖ ^ 2 / a := by
   simp [norm_smul, mul_pow, Real.sq_sqrt ha, div_eq_inv_mul]
 
-/-- Replacing each vector of a finite family by `n` copies scaled by `(√n)⁻¹` does not increase
-the sum of the squared norms. -/
+/-- Replacing each vector of a finite family by {lean}`n` copies scaled by $`(\sqrt{n})^{-1}` does
+not increase the sum of the squared norms. -/
 theorem sum_norm_inv_sqrt_smul_sq_le {ι E : Type*} [Fintype ι] [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] (v : ι → E) (n : ℕ) :
     ∑ j : ι × Fin n, ‖(√(n : ℝ))⁻¹ • v j.1‖ ^ 2 ≤ ∑ i, ‖v i‖ ^ 2 := by
@@ -284,8 +307,8 @@ theorem sum_norm_inv_sqrt_smul_sq_le {ι E : Type*} [Fintype ι] [SeminormedAddC
   · simp
   · rw [mul_div_cancel₀ _ (by positivity)]
 
-/-- A binomially weighted sum `∑ j ≤ r, (r choose j) • w j` of vectors of norm at most `c` has norm
-at most `2 ^ r * c`. -/
+/-- A binomially weighted sum $`\sum_{j \le r} \binom{r}{j} \cdot w(j)` of vectors of norm at most
+{lean}`c` has norm at most $`2^r \cdot c`. -/
 theorem norm_sum_choose_smul_le {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     {r : ℕ} {w : ℕ → V} {c : ℝ} (hw : ∀ j ∈ Finset.range (r + 1), ‖w j‖ ≤ c) :
     ‖∑ j ∈ Finset.range (r + 1), (r.choose j : ℝ) • w j‖ ≤ 2 ^ r * c := by
@@ -293,14 +316,14 @@ theorem norm_sum_choose_smul_le {V : Type*} [SeminormedAddCommGroup V] [NormedSp
   simp only [Real.norm_natCast]
   rw [← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- The sign `(-1) ^ n` does not change norms. -/
+/-- The sign $`(-1)^n` does not change norms. -/
 @[simp]
 theorem norm_neg_one_pow_smul {R G : Type*} [SeminormedRing R] [NormOneClass R] [Norm G]
     [SMul R G] [NormSMulClass R G] (n : ℕ) (y : G) : ‖(-1 : R) ^ n • y‖ = ‖y‖ := by
   rcases neg_one_pow_eq_or R n with h | h <;> simp [h, norm_smul]
 
-/-- The ratio `‖u‖² / (‖u‖² + ‖v‖²)` is unchanged when `u` and `v` are scaled by the same nonzero
-scalar. -/
+/-- The ratio $`\|u\|^2 / (\|u\|^2 + \|v\|^2)` is unchanged when {lean}`u` and {lean}`v` are scaled
+by the same nonzero scalar. -/
 theorem norm_smul_sq_div_add_norm_smul_sq {𝕜 E F : Type*} [NormedDivisionRing 𝕜]
     [SeminormedAddCommGroup E] [Module 𝕜 E] [NormSMulClass 𝕜 E] [SeminormedAddCommGroup F]
     [Module 𝕜 F] [NormSMulClass 𝕜 F] (u : E) (v : F) {t : 𝕜} (ht : t ≠ 0) :
@@ -308,16 +331,17 @@ theorem norm_smul_sq_div_add_norm_smul_sq {𝕜 E F : Type*} [NormedDivisionRing
   simp only [norm_smul, mul_pow, ← mul_add]
   exact mul_div_mul_left _ _ (pow_ne_zero 2 (norm_ne_zero_iff.2 ht))
 
-/-- A nonzero pair has nonzero squared norm `‖p.1‖² + ‖p.2‖²`. -/
+/-- A nonzero pair has nonzero squared norm $`\|p_1\|^2 + \|p_2\|^2`. -/
 theorem norm_sq_add_norm_sq_ne_zero {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
     {p : E × F} (hp : p ≠ 0) : ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 ≠ 0 := by
   rcases not_and_or.1 (mt Prod.ext_iff.2 hp) with h | h
   · exact (add_pos_of_pos_of_nonneg (pow_pos (norm_pos_iff.2 h) 2) (sq_nonneg _)).ne'
   · exact (add_pos_of_nonneg_of_pos (sq_nonneg _) (pow_pos (norm_pos_iff.2 h) 2)).ne'
 
-/-- At a nonzero pair `p` one of the components is nonzero and carries at least half of the
-squared norm `‖p.1‖² + ‖p.2‖²`: either `p.1 ≠ 0` and `1 / 2 ≤ ‖p.1‖² / (‖p.1‖² + ‖p.2‖²)`, or
-`p.2 ≠ 0` and `1 / 2 ≤ ‖p.2‖² / (‖p.1‖² + ‖p.2‖²)`. -/
+/-- At a nonzero pair {lean}`p` one of the components is nonzero and carries at least half of the
+squared norm $`\|p_1\|^2 + \|p_2\|^2`: either {lean}`p.1 ≠ 0` and
+$`1 / 2 \le \|p_1\|^2 / (\|p_1\|^2 + \|p_2\|^2)`, or {lean}`p.2 ≠ 0` and
+$`1 / 2 \le \|p_2\|^2 / (\|p_1\|^2 + \|p_2\|^2)`. -/
 theorem ne_zero_and_one_half_le_norm_fst_sq_div_or {E F : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup F] {p : E × F} (hp : p ≠ 0) :
     (p.1 ≠ 0 ∧ 1 / 2 ≤ ‖p.1‖ ^ 2 / (‖p.1‖ ^ 2 + ‖p.2‖ ^ 2)) ∨
@@ -333,8 +357,8 @@ theorem ne_zero_and_one_half_le_norm_fst_sq_div_or {E F : Type*} [NormedAddCommG
     rw [h₂, norm_zero] at h hpos
     linarith
 
-/-- **Cauchy–Schwarz for a combination of two vectors.** For real scalars `a`, `b`,
-`‖a • v + b • w‖² ≤ (a² + b²) (‖v‖² + ‖w‖²)`. -/
+/-- *Cauchy–Schwarz for a combination of two vectors.* For real scalars {lean}`a`, {lean}`b`,
+$`\|a \cdot v + b \cdot w\|^2 \le (a^2 + b^2)(\|v\|^2 + \|w\|^2)`. -/
 theorem norm_smul_add_smul_sq_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (a b : ℝ) (v w : E) :
     ‖a • v + b • w‖ ^ 2 ≤ (a ^ 2 + b ^ 2) * (‖v‖ ^ 2 + ‖w‖ ^ 2) := by
@@ -344,9 +368,10 @@ theorem norm_smul_add_smul_sq_le {E : Type*} [SeminormedAddCommGroup E] [NormedS
     nlinarith [sq_nonneg (|a| * ‖w‖ - |b| * ‖v‖), sq_abs a, sq_abs b]
   exact (pow_le_pow_left₀ (norm_nonneg _) h 2).trans hab
 
-/-- **Closed balls in a real normed space are convex.** If `‖x‖ ≤ C` and `‖y‖ ≤ C`, then every
-point `(1 - s) • x + s • y`, `s ∈ [0, 1]`, of the segment between them has norm at most `C`.
-This is the convexity of the closed ball (`convex_closedBall`) in elementary form; applied in a
+/-- *Closed balls in a real normed space are convex.* If $`\|x\| \le C` and $`\|y\| \le C`, then
+every point $`(1 - s) \cdot x + s \cdot y`, $`s \in [0, 1]`, of the segment between them has norm at
+most {lean}`C`. This is the convexity of the closed ball
+({name (full := Seminorm.convex_closedBall)}`convex_closedBall`) in elementary form; applied in a
 space of operators, it bounds the operator norm along a segment of operators. -/
 theorem norm_one_sub_smul_add_smul_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {x y : E} {C : ℝ} (hx : ‖x‖ ≤ C) (hy : ‖y‖ ≤ C) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
@@ -357,9 +382,10 @@ theorem norm_one_sub_smul_add_smul_le {E : Type*} [SeminormedAddCommGroup E] [No
           ((norm_smul_of_nonneg hs.1 y).trans_le (mul_le_mul_of_nonneg_left hy hs.1))
     _ = C := by ring
 
-/-- **A quadratic error cannot swallow the linear term.** If `z` lies within `K * a ^ 2` of the
-real multiple `a • v`, and `a` is small enough that `|a| * (2 * K) ≤ ‖v‖`, then `z` still inherits
-half of the length `|a| * ‖v‖` of that multiple. -/
+/-- *A quadratic error cannot swallow the linear term.* If {lean}`z` lies within $`K \cdot a^2` of
+the real multiple $`a \cdot v`, and {lean}`a` is small enough that
+$`|a| \cdot (2 \cdot K) \le \|v\|`, then {lean}`z` still inherits half of the length
+$`|a| \cdot \|v\|` of that multiple. -/
 theorem mul_norm_le_two_mul_norm_of_norm_sub_smul_le {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {z v : E} {a K : ℝ} (hR : ‖z - a • v‖ ≤ K * a ^ 2)
     (ha : |a| * (2 * K) ≤ ‖v‖) :
@@ -371,8 +397,8 @@ theorem mul_norm_le_two_mul_norm_of_norm_sub_smul_le {E : Type*} [SeminormedAddC
   nlinarith [mul_le_mul_of_nonneg_left ha (abs_nonneg a),
     mul_nonneg (abs_nonneg a) (norm_nonneg v)]
 
-/-- A multiplier bounded by `K` on a set containing the support of `f` gives `‖g • f‖ ≤ K ‖f‖`
-everywhere. -/
+/-- A multiplier bounded by {lean}`K` on a set containing the support of {lean}`f` gives
+$`\|g \cdot f\| \le K \|f\|` everywhere. -/
 theorem norm_smul_le_mul_norm_of_support_subset {α A E : Type*} [SeminormedAddGroup A]
     [SeminormedAddCommGroup E] [SMulZeroClass A E] [IsBoundedSMul A E] {f : α → E} {g : α → A}
     {s : Set α} {K : ℝ} (hsupp : Function.support f ⊆ s) (hK : ∀ x ∈ s, ‖g x‖ ≤ K) (x : α) :
@@ -382,14 +408,14 @@ theorem norm_smul_le_mul_norm_of_support_subset {α A E : Type*} [SeminormedAddG
   · exact (norm_smul_le _ _).trans
       (mul_le_mul_of_nonneg_right (hK x (hsupp hx)) (norm_nonneg _))
 
-/-- Evaluating two linear maps at `r • a` scales their extended distance by `‖r‖ₑ`. -/
+/-- Evaluating two linear maps at $`r \cdot a` scales their extended distance by {lean}`‖r‖ₑ`. -/
 theorem edist_map_smul {𝕜 E G H : Type*} [SeminormedRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [SeminormedAddCommGroup G] [Module 𝕜 G] [NormSMulClass 𝕜 G] [FunLike H E G]
     [LinearMapClass H 𝕜 E G] (φ ψ : H) (r : 𝕜) (a : E) :
     edist (φ (r • a)) (ψ (r • a)) = ‖r‖ₑ * edist (φ a) (ψ a) := by
   rw [map_smul, map_smul, edist_smul₀, ENNReal.smul_def, smul_eq_mul, eNorm_eq_nnNorm]
 
-/-- The elementary inequality behind the comparison of `W^{1,2}` densities under conformal
+/-- The elementary inequality behind the comparison of $`W^{1,2}` densities under conformal
 changes of coordinates. -/
 private theorem add_sq_add_add_sq_le (a b x y : ℝ) :
     (|a| * x + |b| * y) ^ 2 + (|b| * x + |a| * y) ^ 2 ≤
@@ -397,18 +423,18 @@ private theorem add_sq_add_add_sq_le (a b x y : ℝ) :
   nlinarith [mul_nonneg (sq_nonneg (|a| - |b|)) (add_nonneg (sq_nonneg x) (sq_nonneg y)),
     mul_nonneg (mul_nonneg (abs_nonneg a) (abs_nonneg b)) (sq_nonneg (x - y)), sq_abs a, sq_abs b]
 
-/-- Under the conformal linear map `(1, 0) ↦ (a, b)`, `(0, 1) ↦ (-b, a)` of the plane, the sum of
-the squared norms of the two partial derivatives `X`, `Y` of a map grows at most by twice the
-conformal factor `a² + b²`. -/
+/-- Under the conformal linear map $`(1, 0) \mapsto (a, b)`, $`(0, 1) \mapsto (-b, a)` of the plane,
+the sum of the squared norms of the two partial derivatives {lean}`X`, {lean}`Y` of a map grows at
+most by twice the conformal factor $`a^2 + b^2`. -/
 theorem norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq_le {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a b : ℝ) (X Y : E) :
     ‖a • X + b • Y‖ ^ 2 + ‖(-b) • X + a • Y‖ ^ 2 ≤
       2 * ((a ^ 2 + b ^ 2) * (‖X‖ ^ 2 + ‖Y‖ ^ 2)) := by
   linarith [norm_smul_add_smul_sq_le a b X Y, norm_smul_add_smul_sq_le (-b) a X Y, neg_sq b]
 
-/-- Conversely, under the conformal linear map `(1, 0) ↦ (a, b)`, `(0, 1) ↦ (-b, a)`, the sum of
-the squared norms of the two partial derivatives of a map, times the conformal factor `a² + b²`, is
-at most twice the sum after the change of coordinates. -/
+/-- Conversely, under the conformal linear map $`(1, 0) \mapsto (a, b)`, $`(0, 1) \mapsto (-b, a)`,
+the sum of the squared norms of the two partial derivatives of a map, times the conformal factor
+$`a^2 + b^2`, is at most twice the sum after the change of coordinates. -/
 theorem le_two_mul_norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a b : ℝ) (X Y : E) :
     (a ^ 2 + b ^ 2) * (‖X‖ ^ 2 + ‖Y‖ ^ 2) ≤
@@ -437,30 +463,31 @@ theorem le_two_mul_norm_smul_add_smul_sq_add_norm_neg_smul_add_smul_sq {E : Type
   · refine le_of_mul_le_mul_left ?_ hpos
     nlinarith
 
-/-- For a bounded real scalar action, rescaling a vector `y` by `τ / ‖y‖` gives a vector of norm
-at most `‖τ‖`, for any real `τ`. -/
+/-- For a bounded real scalar action, rescaling a vector {lean}`y` by $`\tau / \|y\|` gives a vector
+of norm at most $`\|\tau\|`, for any real {lean}`τ`. -/
 theorem norm_div_norm_smul_le {F : Type*} [SeminormedAddGroup F] [SMulZeroClass ℝ F]
     [IsBoundedSMul ℝ F] (y : F) (τ : ℝ) : ‖(τ / ‖y‖) • y‖ ≤ ‖τ‖ :=
   (norm_smul_le _ _).trans <| by
     rw [norm_div, Real.norm_of_nonneg (norm_nonneg y), div_eq_mul_inv, mul_assoc]
     exact mul_le_of_le_one_right (norm_nonneg τ) inv_mul_le_one
 
-/-- For a bounded real scalar action, normalizing a vector `y` by its norm gives a vector of norm
-at most `1` (exactly `1` when `‖y‖ ≠ 0` and the action preserves norms; `0` when `‖y‖ = 0`). -/
+/-- For a bounded real scalar action, normalizing a vector {lean}`y` by its norm gives a vector of
+norm at most $`1` (exactly $`1` when $`\|y\| \ne 0` and the action preserves norms; $`0` when
+$`\|y\| = 0`). -/
 theorem norm_inv_norm_smul_le_one {F : Type*} [SeminormedAddGroup F] [SMulZeroClass ℝ F]
     [IsBoundedSMul ℝ F] (y : F) : ‖‖y‖⁻¹ • y‖ ≤ 1 := by
   simpa using norm_div_norm_smul_le y 1
 
-/-- The norm of `x` is at most the sum of the norms of the midpoint `2⁻¹ • (x + y)` and the half
-difference `2⁻¹ • (x - y)`, which add up to `x`
-(`TauCeti.inv_two_smul_add_add_inv_two_smul_sub`). -/
+/-- The norm of {lean}`x` is at most the sum of the norms of the midpoint $`2^{-1} \cdot (x + y)`
+and the half difference $`2^{-1} \cdot (x - y)`, which add up to {lean}`x`
+({name}`TauCeti.inv_two_smul_add_add_inv_two_smul_sub`). -/
 theorem norm_le_norm_inv_two_smul_add_add_norm_inv_two_smul_sub {R E : Type*}
     [DivisionSemiring R] [NeZero (2 : R)] [SeminormedAddCommGroup E] [Module R E] (x y : E) :
     ‖x‖ ≤ ‖(2⁻¹ : R) • (x + y)‖ + ‖(2⁻¹ : R) • (x - y)‖ :=
   (norm_add_le _ _).trans_eq' (by rw [inv_two_smul_add_add_inv_two_smul_sub])
 
-/-- The extended norm of `x` is at most the larger of those of `x - c` and `-x - c`, since the
-two differ by `2 • x`: a point `c` cannot be close to both `x` and `-x`. -/
+/-- The extended norm of {lean}`x` is at most the larger of those of $`x - c` and $`-x - c`, since
+the two differ by $`2 \cdot x`: a point {lean}`c` cannot be close to both {lean}`x` and $`-x`. -/
 theorem enorm_le_max_enorm_sub_enorm_neg_sub {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] (x c : E) : ‖x‖ₑ ≤ max ‖x - c‖ₑ ‖-x - c‖ₑ := by
   have h := norm_sub_le (x - c) (-x - c)
@@ -470,7 +497,7 @@ theorem enorm_le_max_enorm_sub_enorm_neg_sub {E : Type*} [SeminormedAddCommGroup
   exact ENNReal.ofReal_le_ofReal <| by
     linarith [le_max_left ‖x - c‖ ‖-x - c‖, le_max_right ‖x - c‖ ‖-x - c‖]
 
-/-- A bound on the absolute values of a real function on the sphere of radius `R ≥ 0` about the
+/-- A bound on the absolute values of a real function on the sphere of radius $`R \ge 0` about the
 origin of a nontrivial real normed space is nonnegative, since that sphere is nonempty. -/
 theorem nonneg_of_forall_norm_eq_abs_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] {f : E → ℝ} {R M : ℝ} (hR : 0 ≤ R) (hbd : ∀ z, ‖z‖ = R → |f z| ≤ M) :
@@ -479,8 +506,8 @@ theorem nonneg_of_forall_norm_eq_abs_le {E : Type*} [NormedAddCommGroup E] [Norm
   exact (abs_nonneg _).trans (hbd z (mem_sphere_zero_iff_norm.1 hz))
 
 
-/-- **Dividing out a positive scalar.** If `‖J • x - B • y‖ ≤ S` with `0 < J`, then
-`x - (B / J) • y` has norm at most `D * S` for every `D ≥ J⁻¹`. -/
+/-- *Dividing out a positive scalar.* If $`\|J \cdot x - B \cdot y\| \le S` with $`0 < J`, then
+$`x - (B / J) \cdot y` has norm at most $`D \cdot S` for every $`D \ge J^{-1}`. -/
 theorem norm_sub_div_smul_le_of_norm_smul_sub_smul_le {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] {J : ℝ} (hJ : 0 < J) {D S B : ℝ} {x y : V} (hD : J⁻¹ ≤ D) (hS : 0 ≤ S)
     (h : ‖J • x - B • y‖ ≤ S) : ‖x - (B / J) • y‖ ≤ D * S := by
@@ -491,8 +518,8 @@ theorem norm_sub_div_smul_le_of_norm_smul_sub_smul_le {V : Type*} [SeminormedAdd
   rw [← mul_assoc, inv_mul_cancel₀ hJ.ne', one_mul] at hh
   exact hh.trans (mul_le_mul_of_nonneg_right hD hS)
 
-/-- A scalar multiple `c • x` differs from `x` by at most `‖c‖ + 1` times `‖x‖`, in extended
-norms: `‖c • x - x‖ₑ ≤ (‖c‖ₑ + 1) ‖x‖ₑ`. -/
+/-- A scalar multiple $`c \cdot x` differs from {lean}`x` by at most $`\|c\| + 1` times $`\|x\|`, in
+extended norms: $`\|c \cdot x - x\|_e \le (\|c\|_e + 1) \|x\|_e`. -/
 theorem eNorm_smul_sub_self_le {R E : Type*} [SeminormedRing R] [NormOneClass R]
     [SeminormedAddCommGroup E] [Module R E] [NormSMulClass R E] (c : R) (x : E) :
     ‖c • x - x‖ₑ ≤ (‖c‖ₑ + 1) * ‖x‖ₑ := by
@@ -501,8 +528,8 @@ theorem eNorm_smul_sub_self_le {R E : Type*} [SeminormedRing R] [NormOneClass R]
       gcongr
       exact eNorm_sub_le.trans_eq (by rw [eNorm_one])
 
-/-- On a real normed space every `x` is `n` times `n⁻¹ • x`, a point of norm `‖x‖ / n`, for
-`n ≠ 0`. -/
+/-- On a real normed space every {lean}`x` is {lean}`n` times $`n^{-1} \cdot x`, a point of norm
+$`\|x\| / n`, for $`n \ne 0`. -/
 theorem exists_nsmul_eq_and_norm_eq_div {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (x : E) {n : ℕ} (hn : n ≠ 0) : ∃ y : E, n • y = x ∧ ‖y‖ = ‖x‖ / n :=
   ⟨(n : ℝ)⁻¹ • x, by simp [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, hn],
@@ -520,7 +547,7 @@ theorem IsOpen.diam_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
     _ ≤ Metric.diam s := Metric.diam_mono hball hb
 
 /-- The difference of two points of a set, rescaled by its diameter, has norm at most one. For an
-unbounded set the diameter is `0`, so the rescaled difference is `0`. -/
+unbounded set the diameter is $`0`, so the rescaled difference is $`0`. -/
 theorem Metric.norm_inv_diam_smul_sub_le_one {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set E} {x y : E} (hx : x ∈ s) (hy : y ∈ s) :
     ‖(diam s)⁻¹ • (x - y)‖ ≤ 1 := by
@@ -533,18 +560,18 @@ namespace Units
 
 section Norm
 
-/-! ### Norms of dilated nonzero vectors -/
+/-! ## Norms of dilated nonzero vectors -/
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- The dilation by `cᵏ` multiplies the norm of a nonzero vector by `‖c‖ ^ k`. -/
+/-- The dilation by $`c^k` multiplies the norm of a nonzero vector by $`\|c\|^k`. -/
 theorem norm_coe_zpow_smul (c : 𝕜ˣ) (k : ℤ) (v : {v : E // v ≠ 0}) :
     ‖((c ^ k • v : {v : E // v ≠ 0}) : E)‖ = ‖(c : 𝕜)‖ ^ k * ‖(v : E)‖ := by
   rw [Units.smul_coe, Units.smul_def, norm_smul, Units.val_zpow_eq_zpow_val, norm_zpow]
 
-/-- For `1 < ‖c‖` every nonzero vector has a multiple by a power of `c` in the annulus
-`1 ≤ ‖v‖ < ‖c‖`. -/
+/-- For $`1 < \|c\|` every nonzero vector has a multiple by a power of {lean}`c` in the annulus
+$`1 \le \|v\| < \|c\|`. -/
 theorem exists_zpow_smul_mem_annulus {c : 𝕜ˣ} (hc : 1 < ‖(c : 𝕜)‖) (v : {v : E // v ≠ 0}) :
     ∃ k : ℤ, 1 ≤ ‖((c ^ k • v : {v : E // v ≠ 0}) : E)‖ ∧
       ‖((c ^ k • v : {v : E // v ≠ 0}) : E)‖ < ‖(c : 𝕜)‖ := by
@@ -553,8 +580,8 @@ theorem exists_zpow_smul_mem_annulus {c : 𝕜ˣ} (hc : 1 < ‖(c : 𝕜)‖) (v
   refine ⟨k, ?_, ?_⟩ <;>
     rwa [Units.smul_coe, Units.smul_def, Units.val_zpow_eq_zpow_val]
 
-/-- A power of a unit of a normed `ℝ`-algebra `𝕜` that is the image of a real `r` acts on
-nonzero vectors as the real scalar `r ^ k`. -/
+/-- A power of a unit of a normed $`\mathbb{R}`-algebra {lean}`𝕜` that is the image of a real
+{lean}`r` acts on nonzero vectors as the real scalar $`r^k`. -/
 theorem coe_zpow_smul_of_eq_algebraMap [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ E]
     [IsScalarTower ℝ 𝕜 E] {c : 𝕜ˣ} {r : ℝ} (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r) (k : ℤ)
     (v : {v : E // v ≠ 0}) : ((c ^ k • v : {v : E // v ≠ 0}) : E) = (r ^ k) • (v : E) := by
@@ -564,7 +591,8 @@ theorem coe_zpow_smul_of_eq_algebraMap [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ
 end Norm
 
 end Units
-/-- If a scalar function `f` is `K`-Lipschitz, then `y ↦ f y • c` is `K ‖c‖`-Lipschitz. -/
+/-- If a scalar function {lean}`f` is {lean}`K`-Lipschitz, then $`y \mapsto f y \cdot c` is
+$`K \|c\|`-Lipschitz. -/
 theorem LipschitzWith.smul_const {α 𝕜 E : Type*} [PseudoEMetricSpace α] [SeminormedRing 𝕜]
     [SeminormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {K : NNReal} {f : α → 𝕜}
     (hf : LipschitzWith K f) (c : E) : LipschitzWith (K * ‖c‖₊) fun y ↦ f y • c := by
@@ -590,9 +618,10 @@ theorem eq_zero_of_norm_apply_le {𝕜 E F : Type*} [NontriviallyNormedField �
   rw [map_smul, norm_smul] at hax
   exact (not_lt_of_ge hax) ((div_lt_iff₀ hp).mp ha)
 
-/-- The value of a semilinear map `L : (ι → R) →ₛₗ[σ] F` on a finite product at a vector `v` is
-bounded by `∑ j, ‖σ (v j)‖ * ‖L (Pi.single j 1)‖`, its values at the coordinate vectors weighted
-by the coordinates of `v`, when `S` acts on `F` with bounded scalar action. -/
+/-- The value of a semilinear map {lean}`L : (ι → R) →ₛₗ[σ] F` on a finite product at a vector
+{lean}`v` is bounded by {lean}`∑ j, ‖σ (v j)‖ * ‖L (Pi.single j 1)‖`, its values at the coordinate
+vectors weighted by the coordinates of {lean}`v`, when {lean}`S` acts on {lean}`F` with bounded
+scalar action. -/
 theorem norm_apply_le_sum_norm_mul {ι R S F : Type*} [Fintype ι] [DecidableEq ι] [Semiring R]
     [SeminormedRing S] [SeminormedAddCommGroup F] [Module S F] [IsBoundedSMul S F] {σ : R →+* S}
     (L : (ι → R) →ₛₗ[σ] F) (v : ι → R) :
@@ -608,10 +637,10 @@ section Rescale
 variable {𝕜 𝕜₂ E F : Type*} [Semiring 𝕜] [NormedDivisionRing 𝕜₂] {σ : 𝕜 →+* 𝕜₂}
   [AddCommMonoid E] [Module 𝕜 E] [SeminormedAddCommGroup F] [Module 𝕜₂ F] [IsBoundedSMul 𝕜₂ F]
 
-/-- A first-order error at `t • v` rescales to one at `v`: for a semilinear map `L` into a
-seminormed group with a bounded scalar action of a normed division ring `𝕜₂`, and `σ t ≠ 0`, the
-distance from `(σ t)⁻¹ • w` to `L v` is `‖σ t‖⁻¹` times the distance from `w` to `L (t • v)`.
-Neither `E` nor `𝕜` needs a norm. -/
+/-- A first-order error at $`t \cdot v` rescales to one at {lean}`v`: for a semilinear map {lean}`L`
+into a seminormed group with a bounded scalar action of a normed division ring {lean}`𝕜₂`, and
+{lean}`σ t ≠ 0`, the distance from {lean}`(σ t)⁻¹ • w` to {lean}`L v` is {lean}`‖σ t‖⁻¹` times the
+distance from {lean}`w` to {lean}`L (t • v)`. Neither {lean}`E` nor {lean}`𝕜` needs a norm. -/
 theorem norm_inv_smul_sub_apply (L : E →ₛₗ[σ] F) {t : 𝕜} (ht : σ t ≠ 0) (w : F) (v : E) :
     ‖(σ t)⁻¹ • w - L v‖ = ‖σ t‖⁻¹ * ‖w - L (t • v)‖ := by
   have := NormedDivisionRing.toNormSMulClass (α := 𝕜₂) (β := F)
@@ -622,10 +651,11 @@ end Rescale
 end LinearMap
 
 open Filter Topology in
-/-- **Continuity of a radial rescaling.** If `τ` and `y` are continuous and `τ` vanishes on the
-frontier of the locus `{p | ‖y p‖ = 0}`, then `p ↦ (τ p / ‖y p‖) • y p` is continuous. The map
-vanishes on that locus, and it tends to `0` at a point of its frontier. Only continuity of the
-scalar action is assumed, not a bound on it. -/
+/-- *Continuity of a radial rescaling.* If {lean}`τ` and {lean}`y` are continuous and {lean}`τ`
+vanishes on the frontier of the locus {lean}`{p | ‖y p‖ = 0}`, then
+$`p \mapsto (\tau p / \|y p\|) \cdot y p` is continuous. The map vanishes on that locus, and it
+tends to $`0` at a point of its frontier. Only continuity of the scalar action is assumed, not a
+bound on it. -/
 theorem Continuous.div_norm_smul {X F : Type*} [TopologicalSpace X] [SeminormedAddCommGroup F]
     [Module ℝ F] [ContinuousSMul ℝ F] {τ : X → ℝ} {y : X → F} (hτ : Continuous τ)
     (hy : Continuous y) (hτ0 : ∀ p ∈ frontier {q | ‖y q‖ = 0}, τ p = 0) :
@@ -678,7 +708,7 @@ theorem Continuous.div_norm_smul {X F : Type*} [TopologicalSpace X] [SeminormedA
   simpa [hτ0 p hpf, hp] using
     ((hτ.norm.tendsto p).add (hy.norm.tendsto p)).add hfract.norm
 
-/-- Pull back a `NormedSpace.Core` along an injective norm-preserving linear map. -/
+/-- Pull back a {name}`NormedSpace.Core` along an injective norm-preserving linear map. -/
 theorem NormedSpace.Core.induced {𝕜 E F : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [Norm E]
     [AddCommGroup F] [Module 𝕜 F] [Norm F]
@@ -693,8 +723,9 @@ theorem NormedSpace.Core.induced {𝕜 E F : Type*} [NormedField 𝕜]
   norm_eq_zero_iff x := by
     rw [← hnorm x, core.norm_eq_zero_iff, map_eq_zero_iff f hf]
 
-/-- Constructing a `NormedAddCommGroup` via `ofCore` on a type that already carries a
-`SeminormedAddCommGroup` instance recovers the same underlying pseudometric space. -/
+/-- Constructing a {name}`NormedAddCommGroup` via {name (full := NormedAddCommGroup.ofCore)}`ofCore`
+on a type that already carries a {name}`SeminormedAddCommGroup` instance recovers the same
+underlying pseudometric space. -/
 theorem NormedAddCommGroup.ofCore_toPseudoMetricSpace {𝕜 E : Type*} [NormedField 𝕜]
     [hE : SeminormedAddCommGroup E] [Module 𝕜 E] (core : NormedSpace.Core 𝕜 E) :
     (NormedAddCommGroup.ofCore core).toPseudoMetricSpace = hE.toPseudoMetricSpace := by
@@ -703,8 +734,9 @@ theorem NormedAddCommGroup.ofCore_toPseudoMetricSpace {𝕜 E : Type*} [NormedFi
       (NormedAddCommGroup.ofCore core).toSeminormedAddCommGroup.toSeminormedAddGroup,
     norm_neg_add, dist_eq_norm]
 
-/-- Constructing a `NormedAddCommGroup` via `ofCore` on a type that already carries a
-`SeminormedAddCommGroup` instance recovers the same topology. -/
+/-- Constructing a {name}`NormedAddCommGroup` via {name (full := NormedAddCommGroup.ofCore)}`ofCore`
+on a type that already carries a {name}`SeminormedAddCommGroup` instance recovers the same topology.
+-/
 theorem NormedAddCommGroup.ofCore_toTopologicalSpace {𝕜 E : Type*} [NormedField 𝕜]
     [hE : SeminormedAddCommGroup E] [Module 𝕜 E] (core : NormedSpace.Core 𝕜 E) :
     (NormedAddCommGroup.ofCore core).toUniformSpace.toTopologicalSpace =
@@ -712,8 +744,9 @@ theorem NormedAddCommGroup.ofCore_toTopologicalSpace {𝕜 E : Type*} [NormedFie
   congrArg (fun m : PseudoMetricSpace E => m.toUniformSpace.toTopologicalSpace)
     (NormedAddCommGroup.ofCore_toPseudoMetricSpace core)
 
-/-- Constructing a `NormedAddCommGroup` via `ofCore` on a type that already carries a complete
-`SeminormedAddCommGroup` instance preserves completeness. -/
+/-- Constructing a {name}`NormedAddCommGroup` via {name (full := NormedAddCommGroup.ofCore)}`ofCore`
+on a type that already carries a complete {name}`SeminormedAddCommGroup` instance preserves
+completeness. -/
 theorem NormedAddCommGroup.completeSpace_ofCore {𝕜 E : Type*} [NormedField 𝕜]
     [hE : SeminormedAddCommGroup E] [Module 𝕜 E] [hc : CompleteSpace E]
     (core : NormedSpace.Core 𝕜 E) :

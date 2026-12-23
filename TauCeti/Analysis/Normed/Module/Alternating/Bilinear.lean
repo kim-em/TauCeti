@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternatization of a continuous bilinear map
 
-A continuous bilinear map `B : E →L[𝕜] E →L[𝕜] F` has the alternatization
-`(v₀, v₁) ↦ B v₀ v₁ - B v₁ v₀`, a continuous alternating map in two arguments. This file packages
-that operation as the continuous linear map `ContinuousAlternatingMap.alternatizeBilinCLM 𝕜 E F`
-from bilinear maps to alternating two-forms: `E →L[𝕜] F` is identified with the continuous
-alternating maps in one argument and Mathlib's `ContinuousAlternatingMap.alternatizeUncurryFinCLM`
-is applied. Being a continuous linear map, the operator transports smoothness, so a smooth family
-of bilinear maps has a smooth alternatization. As in Mathlib's `alternatizeUncurryFin`, no factor
-`2⁻¹` is built in, so the construction is available over every normed field.
+A continuous bilinear map $`B \colon E \to_{L[\Bbbk]} E \to_{L[\Bbbk]} F` has the alternatization
+$`(v_0, v_1) \mapsto B v_0 v_1 - B v_1 v_0`, a continuous alternating map in two arguments. This
+file packages that operation as the continuous linear map
+{forward}`TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM` applied to $`𝕜`, $`E` and $`F` from
+bilinear maps to alternating two-forms: the space of continuous $`\Bbbk`-linear maps from $`E` to
+$`F` is identified with the continuous alternating maps in one argument and Mathlib's
+{name}`ContinuousAlternatingMap.alternatizeUncurryFinCLM` is applied. Being a continuous linear map,
+the operator transports smoothness, so a smooth family of bilinear maps has a smooth
+alternatization. As in Mathlib's {name}`ContinuousAlternatingMap.alternatizeUncurryFin`, no factor
+$`2^{-1}` is built in, so the construction is available over every normed field.
 
 ## Main declarations
 
-* `TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM`: the alternatization of continuous
+* {forward}`TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM`: the alternatization of continuous
   bilinear maps, as a continuous linear map into the continuous alternating two-forms.
-* `TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM_apply`: it evaluates to
-  `B (v 0) (v 1) - B (v 1) (v 0)`.
-* `TauCeti.ContinuousAlternatingMap.norm_alternatizeBilinCLM_apply_le`: the alternatization of `B`
-  has norm at most `2 ‖B‖`.
-* `ContinuousAlternatingMap.compContinuousLinearMap_apply_vecCons_two`: the pullback of a
-  two-form along a continuous linear map, evaluated on `(u, w)`, is the form evaluated on
-  `(L u, L w)`.
-* `ContinuousAlternatingMap.nondegenerate_compContinuousLinearEquiv`: a two-form with trivial left
-  kernel keeps a trivial left kernel when pulled back along a continuous linear equivalence.
+* {forward}`TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM_apply`: it evaluates to
+  $`B(v(0))(v(1)) - B(v(1))(v(0))`.
+* {forward}`TauCeti.ContinuousAlternatingMap.norm_alternatizeBilinCLM_apply_le`: the alternatization
+  of $`B` has norm at most $`2 \|B\|`.
+* {forward}`ContinuousAlternatingMap.compContinuousLinearMap_apply_vecCons_two`: the pullback of a
+  two-form along a continuous linear map, evaluated on $`(u, w)`, is the form evaluated on
+  $`(L(u), L(w))`.
+* {forward}`ContinuousAlternatingMap.nondegenerate_compContinuousLinearEquiv`: a two-form with
+  trivial left kernel keeps a trivial left kernel when pulled back along a continuous linear
+  equivalence.
 -/
 
 public section
@@ -43,10 +49,11 @@ namespace ContinuousAlternatingMap
 variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The alternatization `B ↦ ((v₀, v₁) ↦ B v₀ v₁ - B v₁ v₀)` of a continuous bilinear map, as a
-continuous linear map into the continuous alternating two-forms. It is Mathlib's
-`ContinuousAlternatingMap.alternatizeUncurryFinCLM` in one alternating argument, precomposed with
-the identification of `E →L[𝕜] F` with the continuous alternating maps in one argument. -/
+/-- The alternatization $`B \mapsto ((v_0, v_1) \mapsto B v_0 v_1 - B v_1 v_0)` of a continuous
+bilinear map, as a continuous linear map into the continuous alternating two-forms. It is Mathlib's
+{name}`ContinuousAlternatingMap.alternatizeUncurryFinCLM` in one alternating argument, precomposed
+with the identification of {lean}`E →L[𝕜] F` with the continuous alternating maps in one argument.
+-/
 noncomputable def alternatizeBilinCLM : (E →L[𝕜] E →L[𝕜] F) →L[𝕜] E [⋀^Fin 2]→L[𝕜] F :=
   (ContinuousAlternatingMap.alternatizeUncurryFinCLM 𝕜 E F).comp
     (ContinuousLinearMap.compL 𝕜 E (E →L[𝕜] F) (E [⋀^Fin 1]→L[𝕜] F)
@@ -55,8 +62,8 @@ noncomputable def alternatizeBilinCLM : (E →L[𝕜] E →L[𝕜] F) →L[𝕜]
 
 variable {𝕜 E F}
 
-/-- The alternatization of a continuous bilinear map `B` evaluates on `v : Fin 2 → E` to
-`B (v 0) (v 1) - B (v 1) (v 0)`. -/
+/-- The alternatization of a continuous bilinear map {lean}`B` evaluates on {lean}`v : Fin 2 → E` to
+{lean}`B (v 0) (v 1) - B (v 1) (v 0)`. -/
 @[simp]
 lemma alternatizeBilinCLM_apply (B : E →L[𝕜] E →L[𝕜] F) (v : Fin 2 → E) :
     alternatizeBilinCLM 𝕜 E F B v = B (v 0) (v 1) - B (v 1) (v 0) := by
@@ -71,7 +78,7 @@ lemma alternatizeUncurryFin_ofSubsingletonLIE_comp (B : E →L[𝕜] E →L[𝕜
       alternatizeBilinCLM 𝕜 E F B := by
   rfl
 
-/-- The alternatization of a continuous bilinear map `B` has norm at most `2 ‖B‖`. -/
+/-- The alternatization of a continuous bilinear map {lean}`B` has norm at most $`2 \|B\|`. -/
 lemma norm_alternatizeBilinCLM_apply_le (B : E →L[𝕜] E →L[𝕜] F) :
     ‖alternatizeBilinCLM 𝕜 E F B‖ ≤ 2 * ‖B‖ := by
   rw [← alternatizeUncurryFin_ofSubsingletonLIE_comp]
@@ -90,8 +97,8 @@ variable {R M M' N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [Topolog
   [AddCommMonoid M'] [Module R M'] [TopologicalSpace M'] [AddCommMonoid N] [Module R N]
   [TopologicalSpace N]
 
-/-- The pullback of a two-form along a continuous linear map, evaluated on `(u, w)`, is the form
-evaluated on `(L u, L w)`. -/
+/-- The pullback of a two-form along a continuous linear map, evaluated on $`(u, w)`, is the form
+evaluated on {lean}`(L u, L w)`. -/
 theorem compContinuousLinearMap_apply_vecCons_two (a : M [⋀^Fin 2]→L[R] N) (L : M' →L[R] M)
     (u w : M') : a.compContinuousLinearMap L ![u, w] = a ![L u, L w] := by
   rw [compContinuousLinearMap_apply]

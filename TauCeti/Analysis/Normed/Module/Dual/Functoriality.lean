@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 
+set_option doc.verso true
+
 /-!
 # Functoriality of the continuous dual
 
-Precomposition by a continuous linear map `T : E →L[𝕜] F` gives its adjoint
-`ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`. The identity and
-composition laws, and the bound `‖T*‖ ≤ ‖T‖`, hold for precomposition into any target and are
-recorded in `TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp` and
-`TauCeti.Analysis.Normed.Operator.Basic`. For normed spaces, this file proves that taking the
-adjoint preserves the operator norm over `ℝ` or `ℂ`, packages this operation as a linear isometry
-between operator spaces, and proves the naturality of the canonical map into the bidual.
+Precomposition by a continuous $`𝕜`-linear map $`T` from $`E` to $`F` gives its adjoint
+{name}`ContinuousLinearMap.precomp`, a continuous $`𝕜`-linear map from the dual
+{name}`StrongDual` of $`F` to that of $`E`. The identity and
+composition laws, and the bound $`\|T\cdot\| \le \|T\|`, hold for precomposition into any target and
+are recorded in {module -checked}`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp` and
+{module -checked}`TauCeti.Analysis.Normed.Operator.Basic`. For normed spaces, this file proves that
+taking the adjoint preserves the operator norm over $`\mathbb{R}` or $`\mathbb{C}`, packages this
+operation as a linear isometry between operator spaces, and proves the naturality of the canonical
+map into the bidual.
 
-For normed spaces over `ℝ` or `ℂ`, the adjoint of `T : E →L[𝕜] F`, with its arguments exchanged,
-is the composition of `T` with Mathlib's canonical bidual isometry
-`NormedSpace.inclusionInDoubleDualLi`.
+For normed spaces over $`\mathbb{R}` or $`\mathbb{C}`, the adjoint of a continuous $`𝕜`-linear map
+$`T` from $`E` to $`F`, with its arguments exchanged, is the composition of $`T` with Mathlib's
+canonical bidual isometry {name}`NormedSpace.inclusionInDoubleDualLi`.
 
 These are the standard functorial properties of the continuous dual; see Rudin,
-*Functional Analysis*, Chapter 4.
+_Functional Analysis_, Chapter 4.
 -/
 
 public section
@@ -96,7 +100,8 @@ theorem precomp_precomp_comp_inclusionInDoubleDual (T : E →L[𝕜] F) :
   ext x f
   rfl
 
-/-- On the canonical image of `E` in the weak-star bidual, the bidual adjoint `T**` acts as `T`. -/
+/-- On the canonical image of {lean}`E` in the weak-star bidual, the bidual adjoint $`T\cdot\cdot`
+acts as {lean}`T`. -/
 theorem toWeakDual_precomp_precomp_inclusionInDoubleDualWeak (T : E →L[𝕜] F) (x : E) :
     StrongDual.toWeakDual (precomp 𝕜 (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E)
         (WeakDual.toStrongDual (NormedSpace.inclusionInDoubleDualWeak 𝕜 E (toWeakSpace 𝕜 E x)))) =

@@ -10,22 +10,24 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.LpSeminorm.Reflection
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 
+set_option doc.verso true
+
 /-!
 # Real and circular Gaussian sums
 
 In a complex normed space, the moment norms of sums with independent real standard Gaussian
 coefficients and independent standard circular Gaussian coefficients differ by at most a
-factor `√2`, for every exponent at least one. No completeness assumption is needed.
+factor $`\sqrt{2}`, for every exponent at least one. No completeness assumption is needed.
 
-The circular coefficients have second absolute moment one: they are `(g + i h) / √2`
-for independent real standard Gaussians `g` and `h`. The product representation is supplied by
-`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal`.
+The circular coefficients have second absolute moment one: they are $`(g + i h) / \sqrt{2}`
+for independent real standard Gaussians $`g` and $`h`. The product representation is supplied by
+{name}`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal`.
 The two bounds allow moment estimates
 for one Gaussian randomization to be transported to the other.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 12–14.
 -/
 
@@ -79,7 +81,7 @@ private theorem complexGaussian_eLpNorm_eq (x : ι → E) (p : ℝ≥0∞) :
   rw [hsum, eLpNorm_const_smul, ← ofReal_norm]
   simp [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg 2)]
 
-/-- Circular Gaussian sums are dominated by real Gaussian sums with factor `√2`,
+/-- Circular Gaussian sums are dominated by real Gaussian sums with factor $`\sqrt{2}`,
 for every exponent at least one, in an arbitrary complex normed space. -/
 theorem eLpNorm_complexGaussianSum_le_sqrt_two_mul (x : ι → E) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
@@ -112,7 +114,7 @@ theorem eLpNorm_complexGaussianSum_le_sqrt_two_mul (x : ι → E) {p : ℝ≥0�
       exact eLpNorm_add_le hp
     _ = _ := by rw [hf, hI, ← two_mul, ← mul_assoc, hconstant]
 
-/-- Real Gaussian sums are dominated by circular Gaussian sums with factor `√2`,
+/-- Real Gaussian sums are dominated by circular Gaussian sums with factor $`\sqrt{2}`,
 for every exponent at least one, in an arbitrary complex normed space. -/
 theorem eLpNorm_realGaussianSum_le_sqrt_two_mul (x : ι → E) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :

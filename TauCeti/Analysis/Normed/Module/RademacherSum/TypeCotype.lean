@@ -10,47 +10,56 @@ public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher type and cotype
 
-A seminormed group `E` has *(Rademacher) type `p` with constant `C`* if every finite family
-`y` in `E` satisfies `R₂(y) ≤ C ‖y‖ₚ`, and *cotype `q` with constant `C`* if
-`‖y‖_q ≤ C R₂(y)`, where `R₂(y) = (𝔼_ε ‖∑ i, εᵢ yᵢ‖²)^(1/2)` is the Rademacher second moment.
-The `ℓᵖ` norms of the family are written as norms of `WithLp.toLp p y`: for `0 < p < ∞` this is
-`(∑ i, ‖yᵢ‖ ^ p) ^ (1 / p)`, for `p = ∞` it is the maximum of the norms, and for `p = 0` it is
-the number of members of nonzero norm. Type and cotype measure how far
-the average of the signed sums of a family may stray from that of an orthogonal family: since
-distinct signs are orthogonal on average, inner product spaces have type `2` and cotype `2` with
-constant `1`. The
-interesting range is `1 ≤ p ≤ 2` and `2 ≤ q ≤ ∞`: every seminormed group has type `1` and every
-real normed space has cotype `∞`, with constant `1`, while no nonzero real normed space has type
-`p > 2` or cotype `q < 2`, whatever the constant.
+A seminormed group $`E` has _(Rademacher) type $`p` with constant $`C`_ if every finite family $`y`
+in $`E` satisfies $`R_2(y) \le C \|y\|_p`, and _cotype $`q` with constant $`C`_ if
+$`\|y\|_q \le C R_2(y)`, where
+$`R_2(y) = \left(\mathbb{E}_\varepsilon \left\|\sum_i \varepsilon_i y_i\right\|^2\right)^{1/2}` is
+the Rademacher second moment. The $`\mathcal{l}^p` norms of the family are written as norms of
+{forward_lean}`WithLp.toLp p y`: for $`0 < p < \infty` this is
+$`\left(\sum_i \|y_i\|^p\right)^{1/p}`, for $`p = \infty` it is the maximum of the norms, and for
+$`p = 0` it is the number of members of nonzero norm. Type and cotype measure how far the average of
+the signed sums of a family may stray from that of an orthogonal family: since distinct signs are
+orthogonal on average, inner product spaces have type $`2` and cotype $`2` with constant $`1`. The
+interesting range is $`1 \le p \le 2` and $`2 \le q \le \infty`: every seminormed group has type
+$`1` and every real normed space has cotype $`\infty`, with constant $`1`, while no nonzero real
+normed space has type $`p > 2` or cotype $`q < 2`, whatever the constant.
 
-Both notions pass to the domain of an additive map `f : E → F` with `‖x‖ ≤ K ‖f x‖` and
-`‖f x‖ ≤ M ‖x‖`, the constant being multiplied by `K M`. In particular they pass with the same
-constant along linear isometries, hence to subspaces, and along a bounded linear equivalence
-`U` with the constant multiplied by `‖U‖ ‖U⁻¹‖`.
+Both notions pass to the domain of an additive map $`f : E \to F` with $`\|x\| \le K \|f x\|` and
+$`\|f x\| \le M \|x\|`, the constant being multiplied by $`K M`. In particular they pass with the
+same constant along linear isometries, hence to subspaces, and along a bounded linear equivalence
+$`U` with the constant multiplied by $`\|U\| \|U^{-1}\|`.
 
 ## Main declarations
 
-* `TauCeti.HasType`, `TauCeti.HasCotype`: Rademacher type `p` and cotype `q` with constant `C`.
-* `TauCeti.HasType.rademacherSecondMoment_le`, `TauCeti.HasCotype.norm_toLp_le`: the defining
-  inequalities for families indexed by any finite type.
-* `TauCeti.HasType.of_map`, `TauCeti.HasCotype.of_map`: transport along bounded additive maps
-  with a lower bound; `of_linearIsometry` and `of_continuousLinearEquiv` specialise them, and
-  `TauCeti.HasType.separationQuotient`, `TauCeti.HasCotype.separationQuotient` transport type and
-  cotype to `SeparationQuotient`.
-* `TauCeti.hasType_one`, `TauCeti.hasCotype_top`: the trivial type and cotype.
-* `TauCeti.hasType_two_of_innerProductSpace`, `TauCeti.hasCotype_two_of_innerProductSpace`:
-  inner product spaces have type and cotype `2` with constant `1`.
-* `TauCeti.HasType.le_two`, `TauCeti.HasCotype.two_le`: a nonzero real normed space has no type
-  `p > 2` and no cotype `q < 2`.
+* {forward}`TauCeti.HasType`, {forward}`TauCeti.HasCotype`: Rademacher type $`p` and cotype $`q`
+  with constant $`C`.
+* {forward}`TauCeti.HasType.rademacherSecondMoment_le`, {forward}`TauCeti.HasCotype.norm_toLp_le`:
+  the defining inequalities for families indexed by any finite type.
+* {forward}`TauCeti.HasType.of_map`, {forward}`TauCeti.HasCotype.of_map`: transport along bounded
+  additive maps with a lower bound; {forward}`TauCeti.HasType.of_linearIsometry`,
+  {forward}`TauCeti.HasCotype.of_linearIsometry` and
+  {forward}`TauCeti.HasType.of_continuousLinearEquiv`,
+  {forward}`TauCeti.HasCotype.of_continuousLinearEquiv` specialise them, and
+  {forward}`TauCeti.HasType.separationQuotient`, {forward}`TauCeti.HasCotype.separationQuotient`
+  transport type and cotype to {name}`SeparationQuotient`.
+* {forward}`TauCeti.hasType_one`, {forward}`TauCeti.hasCotype_top`: the trivial type and cotype.
+* {forward}`TauCeti.hasType_two_of_innerProductSpace`,
+  {forward}`TauCeti.hasCotype_two_of_innerProductSpace`: inner product spaces have type and cotype
+  $`2` with constant $`1`.
+* {forward}`TauCeti.HasType.le_two`, {forward}`TauCeti.HasCotype.two_le`: a nonzero real normed
+  space has no type $`p > 2` and no cotype $`q < 2`.
 
 ## References
 
-* G. Pisier, *Grothendieck's theorem, past and present*, Bull. Amer. Math. Soc. 49 (2012), §9.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §6.2.
+* G. Pisier, _Grothendieck's theorem, past and present_, Bull. Amer. Math. Soc. 49 (2012), §9.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §6.2.
 -/
 
 public section
@@ -65,29 +74,33 @@ namespace TauCeti
 variable {E F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
 
 variable (E) in
-/-- `E` has *Rademacher type `p` with constant `C`* if every finite family `y` in `E` satisfies
-`R₂(y) ≤ C ‖y‖ₚ`, where `‖y‖ₚ = ‖WithLp.toLp p y‖` is the `ℓᵖ` norm of the family:
-`(∑ i, ‖yᵢ‖ ^ p) ^ (1 / p)` for `0 < p < ∞`, the largest `‖yᵢ‖` for `p = ∞`, and the number of
-`yᵢ` of nonzero norm for `p = 0`. -/
+/-- {lean}`E` has _Rademacher type {lean}`p` with constant {lean}`C`_ if every finite family $`y` in
+{lean}`E` satisfies $`R_2(y) \le C \|y\|_p`, where $`\|y\|_p`, the norm of {name}`WithLp.toLp`
+applied to $`p` and $`y`, is the $`\mathcal{l}^p` norm of the family:
+$`\left(\sum_i \|y_i\|^p\right)^{1/p}` for $`0 < p < \infty`, the largest $`\|y_i\|` for
+$`p = \infty`, and the number of $`y_i` of nonzero norm for $`p = 0`. -/
 def HasType (p : ℝ≥0∞) (C : ℝ≥0) : Prop :=
   ∀ (n : ℕ) (y : Fin n → E), rademacherSecondMoment y ≤ C * ‖WithLp.toLp p y‖
 
 variable (E) in
-/-- `E` has *Rademacher cotype `q` with constant `C`* if every finite family `y` in `E` satisfies
-`‖y‖_q ≤ C R₂(y)`, where `‖y‖_q = ‖WithLp.toLp q y‖` is the `ℓ^q` norm of the family:
-`(∑ i, ‖yᵢ‖ ^ q) ^ (1 / q)` for `0 < q < ∞`, the largest `‖yᵢ‖` for `q = ∞`, and the number of
-`yᵢ` of nonzero norm for `q = 0`. -/
+/-- {lean}`E` has _Rademacher cotype {lean}`q` with constant {lean}`C`_ if every finite family $`y`
+in {lean}`E` satisfies $`\|y\|_q \le C R_2(y)`, where $`\|y\|_q`, the norm of {name}`WithLp.toLp`
+applied to $`q` and $`y`, is the $`\mathcal{l}^q` norm of the family:
+$`\left(\sum_i \|y_i\|^q\right)^{1/q}` for $`0 < q < \infty`, the largest $`\|y_i\|` for
+$`q = \infty`, and the number of $`y_i` of nonzero norm for $`q = 0`. -/
 def HasCotype (q : ℝ≥0∞) (C : ℝ≥0) : Prop :=
   ∀ (n : ℕ) (y : Fin n → E), ‖WithLp.toLp q y‖ ≤ C * rademacherSecondMoment y
 
 variable {p q : ℝ≥0∞} {C C' : ℝ≥0}
 
-/-- The defining inequality of type `p` with constant `C`, for families indexed by `Fin n`. -/
+/-- The defining inequality of type {lean}`p` with constant {lean}`C`, for families indexed by
+{forward_lean}`Fin n`. -/
 theorem hasType_iff :
     HasType E p C ↔ ∀ (n : ℕ) (y : Fin n → E), rademacherSecondMoment y ≤ C * ‖WithLp.toLp p y‖ :=
   Iff.rfl
 
-/-- The defining inequality of cotype `q` with constant `C`, for families indexed by `Fin n`. -/
+/-- The defining inequality of cotype {lean}`q` with constant {lean}`C`, for families indexed by
+{forward_lean}`Fin n`. -/
 theorem hasCotype_iff :
     HasCotype E q C ↔
       ∀ (n : ℕ) (y : Fin n → E), ‖WithLp.toLp q y‖ ≤ C * rademacherSecondMoment y :=
@@ -128,8 +141,8 @@ section Transport
 
 variable {𝓕 : Type*} [FunLike 𝓕 E F] [AddMonoidHomClass 𝓕 E F] {K M : ℝ≥0}
 
-/-- Type passes to the domain of an additive map `f` with `‖x‖ ≤ K ‖f x‖` and
-`‖f x‖ ≤ M ‖x‖`, the constant being multiplied by `K M`. -/
+/-- Type passes to the domain of an additive map {lean}`f` with $`\|x\| \le K \|f x\|` and
+$`\|f x\| \le M \|x\|`, the constant being multiplied by $`K M`. -/
 theorem HasType.of_map [Fact (1 ≤ p)] (h : HasType F p C) (f : 𝓕) (hK : ∀ x, ‖x‖ ≤ K * ‖f x‖)
     (hM : ∀ x, ‖f x‖ ≤ M * ‖x‖) : HasType E p (K * C * M) := fun n y ↦ calc
   rademacherSecondMoment y ≤ K * rademacherSecondMoment (fun i ↦ f (y i)) :=
@@ -139,8 +152,8 @@ theorem HasType.of_map [Fact (1 ≤ p)] (h : HasType F p C) (f : 𝓕) (hK : ∀
     exact (h n _).trans (by gcongr; exact PiLp.norm_toLp_comp_le hM y)
   _ = (K * C * M : ℝ≥0) * ‖WithLp.toLp p y‖ := by push_cast; ring
 
-/-- Cotype passes to the domain of an additive map `f` with `‖x‖ ≤ K ‖f x‖` and
-`‖f x‖ ≤ M ‖x‖`, the constant being multiplied by `K M`. -/
+/-- Cotype passes to the domain of an additive map {lean}`f` with $`\|x\| \le K \|f x\|` and
+$`\|f x\| \le M \|x\|`, the constant being multiplied by $`K M`. -/
 theorem HasCotype.of_map [Fact (1 ≤ q)] (h : HasCotype F q C) (f : 𝓕)
     (hK : ∀ x, ‖x‖ ≤ K * ‖f x‖) (hM : ∀ x, ‖f x‖ ≤ M * ‖x‖) : HasCotype E q (K * C * M) :=
   fun n y ↦ calc
@@ -152,7 +165,7 @@ theorem HasCotype.of_map [Fact (1 ≤ q)] (h : HasCotype F q C) (f : 𝓕)
   _ = (K * C * M : ℝ≥0) * rademacherSecondMoment y := by push_cast; ring
 
 /-- Type passes along linear isometries with the same constant; in particular it passes to
-subspaces, through `Submodule.subtypeₗᵢ`. -/
+subspaces, through {name}`Submodule.subtypeₗᵢ`. -/
 theorem HasType.of_linearIsometry {R : Type*} [Semiring R] [Module R E] [Module R F]
     (h : HasType F p C) (f : E →ₗᵢ[R] F) : HasType E p C := fun n y ↦ by
   have hR := rademacherSecondMoment_le_mul_map f (K := 1) (fun x ↦ by simp) y
@@ -163,7 +176,7 @@ theorem HasType.of_linearIsometry {R : Type*} [Semiring R] [Module R E] [Module 
   exact hR.trans (h n _)
 
 /-- Cotype passes along linear isometries with the same constant; in particular it passes to
-subspaces, through `Submodule.subtypeₗᵢ`. -/
+subspaces, through {name}`Submodule.subtypeₗᵢ`. -/
 theorem HasCotype.of_linearIsometry {R : Type*} [Semiring R] [Module R E] [Module R F]
     (h : HasCotype F q C) (f : E →ₗᵢ[R] F) : HasCotype E q C := fun n y ↦ by
   have hR := rademacherSecondMoment_map_le f (M := 1) (fun x ↦ by simp) y
@@ -177,15 +190,15 @@ section ContinuousLinearEquiv
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F]
 
-/-- Type passes along a bounded linear equivalence `U`, the constant being multiplied by
-`‖U⁻¹‖ ‖U‖`. -/
+/-- Type passes along a bounded linear equivalence {lean}`U`, the constant being multiplied by
+$`\|U^{-1}\| \|U\|`. -/
 theorem HasType.of_continuousLinearEquiv [Fact (1 ≤ p)] (h : HasType F p C) (U : E ≃L[𝕜] F) :
     HasType E p (‖(U.symm : F →L[𝕜] E)‖₊ * C * ‖(U : E →L[𝕜] F)‖₊) :=
   h.of_map U (fun x ↦ by simpa using (U.symm : F →L[𝕜] E).le_opNorm (U x))
     fun x ↦ (U : E →L[𝕜] F).le_opNorm x
 
-/-- Cotype passes along a bounded linear equivalence `U`, the constant being multiplied by
-`‖U⁻¹‖ ‖U‖`. -/
+/-- Cotype passes along a bounded linear equivalence {lean}`U`, the constant being multiplied by
+$`\|U^{-1}\| \|U\|`. -/
 theorem HasCotype.of_continuousLinearEquiv [Fact (1 ≤ q)] (h : HasCotype F q C)
     (U : E ≃L[𝕜] F) : HasCotype E q (‖(U.symm : F →L[𝕜] E)‖₊ * C * ‖(U : E →L[𝕜] F)‖₊) :=
   h.of_map U (fun x ↦ by simpa using (U.symm : F →L[𝕜] E).le_opNorm (U x))
@@ -220,12 +233,12 @@ theorem HasCotype.separationQuotient (h : HasCotype E q C) :
 /-! ### Examples -/
 
 variable (E) in
-/-- Every seminormed group has type `1` with constant `1`. -/
+/-- Every seminormed group has type $`1` with constant $`1`. -/
 theorem hasType_one : HasType E 1 1 := fun n y ↦ by
   simpa [PiLp.norm_eq_of_L1] using rademacherSecondMoment_le_sum_norm y
 
 variable (E) in
-/-- Every real normed space has cotype `∞` with constant `1`. -/
+/-- Every real normed space has cotype $`\infty` with constant $`1`. -/
 theorem hasCotype_top [NormedSpace ℝ E] : HasCotype E ∞ 1 := fun n y ↦ by
   rw [PiLp.norm_eq_ciSup, NNReal.coe_one, one_mul]
   rcases isEmpty_or_nonempty (Fin n) with hn | hn
@@ -237,12 +250,12 @@ section InnerProductSpace
 variable (𝕜 H : Type*) [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
 include 𝕜 in
-/-- An inner product space has type `2` with constant `1`. -/
+/-- An inner product space has type $`2` with constant $`1`. -/
 theorem hasType_two_of_innerProductSpace : HasType H 2 1 := fun n y ↦ by
   rw [rademacherSecondMoment_eq_norm_toLp_two 𝕜, NNReal.coe_one, one_mul]
 
 include 𝕜 in
-/-- An inner product space has cotype `2` with constant `1`. -/
+/-- An inner product space has cotype $`2` with constant $`1`. -/
 theorem hasCotype_two_of_innerProductSpace : HasCotype H 2 1 := fun n y ↦ by
   rw [rademacherSecondMoment_eq_norm_toLp_two 𝕜, NNReal.coe_one, one_mul]
 
@@ -252,8 +265,8 @@ end InnerProductSpace
 
 variable [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- A nonzero real normed space has no Rademacher type `p > 2`: the family of `n` copies of a
-nonzero vector has `R₂ = √n ‖y‖` but `ℓᵖ` norm `n ^ (1 / p) ‖y‖`. -/
+/-- A nonzero real normed space has no Rademacher type $`p > 2`: the family of $`n` copies of a
+nonzero vector has $`R_2 = \sqrt{n} \|y\|` but $`\mathcal{l}^p` norm $`n^{1 / p} \|y\|`. -/
 theorem HasType.le_two {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [Nontrivial G]
     (h : HasType G p C) : p ≤ 2 := by
   obtain ⟨y, hy⟩ := exists_ne (0 : G)
@@ -269,8 +282,8 @@ theorem HasType.le_two {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [N
         rw [one_div, ENNReal.ofReal_inv_of_pos two_pos, ENNReal.ofReal_ofNat]
     _ ≤ ENNReal.ofReal (p⁻¹).toReal := ENNReal.ofReal_le_ofReal key
 
-/-- A nonzero real normed space has no Rademacher cotype `q < 2`: the family of `n` copies of a
-nonzero vector has `ℓ^q` norm `n ^ (1 / q) ‖y‖` but `R₂ = √n ‖y‖`. -/
+/-- A nonzero real normed space has no Rademacher cotype $`q < 2`: the family of $`n` copies of a
+nonzero vector has $`\mathcal{l}^q` norm $`n^{1 / q} \|y\|` but $`R_2 = \sqrt{n} \|y\|`. -/
 theorem HasCotype.two_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [Nontrivial G]
     (h : HasCotype G q C) : 2 ≤ q := by
   obtain ⟨y, hy⟩ := exists_ne (0 : G)

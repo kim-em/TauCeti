@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 
+set_option doc.verso true
+
 /-!
 # Finite sequence spaces over a normed field
 
-The canonical linear isometric equivalence between finite `lp` and `PiLp` spaces
-works over any normed field. Mathlib's `lpPiLpₗᵢ` currently requires a nontrivially
+The canonical linear isometric equivalence between finite {name}`lp` and {name}`PiLp` spaces
+works over any normed field. Mathlib's {name}`lpPiLpₗᵢ` currently requires a nontrivially
 normed field; here we bundle the same field-independent equivalence and norm identity.
 -/
 
@@ -25,7 +27,7 @@ variable {ι : Type*} [Fintype ι] (E : ι → Type*) [∀ i, NormedAddCommGroup
   (𝕜 : Type*) [NormedField 𝕜] [∀ i, NormedSpace 𝕜 (E i)]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The canonical linear isometric equivalence between finite `lp` and `PiLp` spaces,
+/-- The canonical linear isometric equivalence between finite {name}`lp` and {name}`PiLp` spaces,
 over an arbitrary normed field. -/
 def lpPiLpₗᵢ : lp E p ≃ₗᵢ[𝕜] PiLp p E :=
   { AddEquiv.lpPiLp with

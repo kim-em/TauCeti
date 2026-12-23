@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 public import TauCeti.MeasureTheory.Function.Lp.Linfty.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of complex interpolation norms to a support
@@ -16,19 +19,21 @@ endpoints.
 Consequently a supported element of the endpoint intersection has the same complex interpolation
 norm before and after restriction. This permits localization of interpolation identities to
 finite-measure supports, without a sigma-finiteness assumption on the original measure.
-The statements hold for every real `θ`; outside `[0, 1]` both interpolation spaces are zero.
+The statements hold for every real $`\theta`; outside $`[0, 1]` both interpolation spaces are zero.
 
 The results are independent of the ambient realization of the Bochner couples: their endpoint
-embeddings must agree exactly when the fibre embeddings agree almost everywhere. The upper
-endpoints may be submodules preserved by restriction and extension by zero. In particular,
-`norm_ofInter_eq_of_restrict_linftySigma` treats the support-restricted infinity endpoint.
+embeddings must agree exactly when the fibre embeddings agree almost everywhere. The upper endpoints
+may be submodules preserved by restriction and extension by zero. In particular,
+{forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_eq_of_restrict_linftySigma)}`norm_ofInter_eq_of_restrict_linftySigma`
+treats the support-restricted infinity endpoint.
 
-The proof uses the exact interpolation maps `ComplexMethodSpace.map` and the native restriction
-and zero-extension maps on `Lp`.
+The proof uses the exact interpolation maps
+{name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.map)}`ComplexMethodSpace.map` and the
+native restriction and zero-extension maps on {name (full := MeasureTheory.Lp)}`Lp`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976,
   §4.1 (exactness of the complex method).
 -/
 

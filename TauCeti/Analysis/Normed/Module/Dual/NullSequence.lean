@@ -11,24 +11,30 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Module.Annihilator
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating functionals through an injective operator along null sequences
 
-Let `J : Y →L[𝕜] E` be an injective operator out of a Banach space `Y` over `𝕜 = ℝ` or `ℂ`, and
-let `y` be a null sequence in `Y`. Every functional on `Y` agrees, up to any prescribed error and
-uniformly along `y`, with a functional of the form `ψ ∘ J`; the same holds for operators from `Y`
-into a finite-dimensional space.
+Let $`J : Y \to E`, a continuous $`\mathbb{k}`-linear map, be an injective operator out of a Banach
+space $`Y` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and let $`y` be a null sequence in
+$`Y`. Every functional on $`Y` agrees, up to any prescribed error and uniformly along $`y`, with a
+functional of the form $`\psi \circ J`; the same holds for operators from $`Y` into a
+finite-dimensional space.
 
-The proof is a Hahn–Banach argument in `c₀`: a functional on `c₀` annihilating the sequences
-`(ψ (J (y n)))ₙ` for all `ψ ∈ E*` is given by some `a ∈ ℓ¹`, and it annihilates `(φ (y n))ₙ` for
-every `φ ∈ Y*`, because `J (∑ aₙ • yₙ) = 0` and `J` is injective.
+The proof is a Hahn–Banach argument in $`c_0`: a functional on $`c_0` annihilating the sequences
+$`(\psi (J (y n)))_n` for all $`\psi \in E^*` is given by some $`a \in \mathcal{l}^1`, and it
+annihilates $`(\varphi (y n))_n` for every $`\varphi \in Y^*`, because
+$`J\left(\sum_n a_n \cdot y_n\right) = 0` and $`J` is injective.
 
 ## Main statements
 
-* `TauCeti.exists_dual_forall_norm_sub_lt`: for an injective operator `J` out of a Banach space,
-  every functional is approximated by functionals `ψ ∘ J` uniformly along each null sequence.
-* `TauCeti.exists_forall_norm_sub_lt_of_finiteDimensional`: the same for operators into a
+* {forward}`TauCeti.exists_dual_forall_norm_sub_lt`: for an injective operator $`J` out of a Banach
+  space, every functional is approximated by functionals $`\psi \circ J` uniformly along each null
+  sequence.
+* {forward}`TauCeti.exists_forall_norm_sub_lt_of_finiteDimensional`: the same for operators into a
   finite-dimensional space.
 -/
 
@@ -44,9 +50,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
 
 open ZeroAtInftyContinuousMap in
-/-- Let `J : Y →L[𝕜] E` be injective, with `Y` complete, and let `y` be a null sequence in `Y`.
-Every continuous functional `φ` on `Y` is approximated by functionals of the form `ψ ∘ J`,
-uniformly along `y`. -/
+/-- Let {lean}`J : Y →L[𝕜] E` be injective, with {lean}`Y` complete, and let {lean}`y` be a null
+sequence in {lean}`Y`. Every continuous functional {lean}`φ` on {lean}`Y` is approximated by
+functionals of the form $`\psi \circ J`, uniformly along {lean}`y`. -/
 theorem exists_dual_forall_norm_sub_lt {J : Y →L[𝕜] E} (hJ : Function.Injective J) {y : ℕ → Y}
     (hy : Tendsto y atTop (𝓝 0)) (φ : StrongDual 𝕜 Y) {δ : ℝ} (hδ : 0 < δ) :
     ∃ ψ : StrongDual 𝕜 E, ∀ n, ‖φ (y n) - ψ (J (y n))‖ < δ := by
@@ -84,9 +90,9 @@ theorem exists_dual_forall_norm_sub_lt {J : Y →L[𝕜] E} (hJ : Function.Injec
   refine ⟨ψ, fun n ↦ lt_of_le_of_lt ?_ hψ⟩
   simpa [L] using norm_coe_le_norm (mkOfDiscrete _ (hseq φ) - L ψ) n
 
-/-- Let `J : Y →L[𝕜] E` be injective, with `Y` complete, and let `y` be a null sequence in `Y`.
-Every operator `G` from `Y` into a finite-dimensional space `V` is approximated by operators of
-the form `S ∘ J`, uniformly along `y`. -/
+/-- Let {lean}`J : Y →L[𝕜] E` be injective, with {lean}`Y` complete, and let {lean}`y` be a null
+sequence in {lean}`Y`. Every operator {lean}`G` from {lean}`Y` into a finite-dimensional space
+{lean}`V` is approximated by operators of the form $`S \circ J`, uniformly along {lean}`y`. -/
 theorem exists_forall_norm_sub_lt_of_finiteDimensional {V : Type*} [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V] {J : Y →L[𝕜] E} (hJ : Function.Injective J)
     {y : ℕ → Y} (hy : Tendsto y atTop (𝓝 0)) (G : Y →L[𝕜] V) {δ : ℝ} (hδ : 0 < δ) :

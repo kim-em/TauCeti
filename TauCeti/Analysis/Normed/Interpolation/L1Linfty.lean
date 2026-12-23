@@ -10,55 +10,60 @@ public import TauCeti.Analysis.Normed.Interpolation.Lebesgue
 public import TauCeti.MeasureTheory.Function.DecreasingRearrangement
 public import TauCeti.MeasureTheory.Function.Lp.L1AddLinfty
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `K`-functional of the couple `(L¹, L^∞)`
+# The $`K`-functional of the couple $`(L^1, L^{\infty})`
 
-For the compatible couple `(L¹(μ; E), L^∞(μ; E))` (`TauCeti.CompatibleCouple.l1Linfty`) and
-`t ≥ 0`, Peetre's `K`-functional of an element `u` of `L¹ + L^∞` represented by a function `f` is
-the integral of the decreasing rearrangement of `‖f‖` over `(0, t]`:
+For the compatible couple $`(L^1(\mu; E), L^{\infty}(\mu; E))`
+({name}`TauCeti.CompatibleCouple.l1Linfty`) and $`t \ge 0`, Peetre's $`K`-functional of an element
+$`u` of $`L^1 + L^{\infty}` represented by a function $`f` is the integral of the decreasing
+rearrangement of $`\|f\|` over $`(0, t]`:
 
-`K(t, u) = ∫₀ᵗ ‖f‖*`
+$`K(t, u) = \int_0^t \|f\|^*`
 
-(`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty`,
-`TauCeti.CompatibleCouple.kFunctional_l1Linfty`). This is the formula
-`MeasureTheory.Measure.integratedDecreasingRearrangement_enorm_eq_iInf_eLpNorm`, which is stated
-for arbitrary splittings `f = f₀ + f₁` measured by `Lᵖ` seminorms, transported to the
-decompositions of `u` in the sum space of the couple. The integral `∫₀ᵗ ‖f‖*` is finite for every
-`f` in `L¹ + L^∞`; conversely, for `t > 0`, an almost everywhere strongly measurable function with
-`∫₀ᵗ ‖f‖* < ∞` represents an element of `L¹ + L^∞`
-(`TauCeti.L1AddLinfty.exists_toAEEqFun_ae_eq_iff_integratedDecreasingRearrangement_lt_top`).
+({forward}`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty`,
+{forward}`TauCeti.CompatibleCouple.kFunctional_l1Linfty`). This is the formula
+{name}`MeasureTheory.Measure.integratedDecreasingRearrangement_enorm_eq_iInf_eLpNorm`, which is
+stated for arbitrary splittings $`f = f_0 + f_1` measured by $`L^p` seminorms, transported to the
+decompositions of $`u` in the sum space of the couple. The integral $`\int_0^t \|f\|^*` is finite
+for every $`f` in $`L^1 + L^{\infty}`; conversely, for $`t > 0`, an almost everywhere strongly
+measurable function with $`\int_0^t \|f\|^* < \infty` represents an element of $`L^1 + L^{\infty}`
+({forward}`TauCeti.L1AddLinfty.exists_toAEEqFun_ae_eq_iff_integratedDecreasingRearrangement_lt_top`).
 
-The ambient space of `l1Linfty` carries the indiscrete topology, so the normed real interpolation
-spaces `(L¹, L^∞)_{θ,q}` are those of the Lebesgue couple `TauCeti.CompatibleCouple.lebesgue` at
-the exponents `1` and `∞`, whose ambient space is the normed space `L¹ + L^∞`. Both couples have
-the same decompositions, so the embedding of the sum space of the Lebesgue couple into `L¹ + L^∞`,
-a surjective isometry (`TauCeti.CompatibleCouple.norm_lebesgue_one_top_sumSpaceEmbed`), preserves
-the `K`-functional (`TauCeti.CompatibleCouple.kFunctional_l1Linfty_sumSpaceEmbed`). The formula
-holds for the Lebesgue couple as well
-(`TauCeti.CompatibleCouple.ofReal_kFunctional_lebesgue_one_top`,
-`TauCeti.CompatibleCouple.kFunctional_lebesgue_one_top`).
+The ambient space of {forward_lean (ns := TauCeti.CompatibleCouple)}`l1Linfty` carries the
+indiscrete topology, so the normed real interpolation spaces $`(L^1, L^{\infty})_{\theta,q}` are
+those of the Lebesgue couple {name}`TauCeti.CompatibleCouple.lebesgue` at the exponents $`1` and
+$`\infty`, whose ambient space is the normed space $`L^1 + L^{\infty}`. Both couples have the same
+decompositions, so the embedding of the sum space of the Lebesgue couple into $`L^1 + L^{\infty}`, a
+surjective isometry ({name}`TauCeti.CompatibleCouple.norm_lebesgue_one_top_sumSpaceEmbed`),
+preserves the $`K`-functional
+({forward}`TauCeti.CompatibleCouple.kFunctional_l1Linfty_sumSpaceEmbed`). The formula holds for the
+Lebesgue couple as well ({forward}`TauCeti.CompatibleCouple.ofReal_kFunctional_lebesgue_one_top`,
+{forward}`TauCeti.CompatibleCouple.kFunctional_lebesgue_one_top`).
 
-As a check, the `K`-functional of `c 1_A` is `‖c‖ min (t, μ A)`
-(`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty_indicator`): the decomposition
-`c 1_A = 0 + c 1_A` costs at most `t ‖c‖`, when `μ A < ∞` the decomposition `c 1_A = c 1_A + 0`
-costs `‖c‖ μ A`, and no decomposition does better.
+As a check, the $`K`-functional of $`c 1_A` is $`\|c\| \min (t, \mu A)`
+({forward}`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty_indicator`): the decomposition
+$`c 1_A = 0 + c 1_A` costs at most $`t \|c\|`, when $`\mu A < \infty` the decomposition
+$`c 1_A = c 1_A + 0` costs $`\|c\| \mu A`, and no decomposition does better.
 
 The radial retraction attaining the infimum in
-`MeasureTheory.Measure.integratedDecreasingRearrangement_enorm_eq_iInf_eLpNorm` scales vectors by
-real numbers, so for the exact formula `E` is assumed to be a real normed space in addition to a
-normed space over the scalar field `𝕜` of the couple. Without `NormedSpace ℝ E`, truncating `f` by
-the indicator of `{‖f‖ > ‖f‖* t}` still gives the two-sided comparison
-`∫₀ᵗ ‖f‖* ≤ K(t, u) ≤ 2 ∫₀ᵗ ‖f‖*`
-(`TauCeti.CompatibleCouple.integratedDecreasingRearrangement_le_ofReal_kFunctional_l1Linfty`,
-`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty_le_two_mul`).
+{name}`MeasureTheory.Measure.integratedDecreasingRearrangement_enorm_eq_iInf_eLpNorm` scales vectors
+by real numbers, so for the exact formula $`E` is assumed to be a real normed space in addition to a
+normed space over the scalar field $`\mathbb{k}` of the couple. Without a {name}`NormedSpace`
+structure over $`\mathbb{R}` on $`E`, truncating $`f` by the indicator of $`\{\|f\| > \|f\|^*(t)\}`
+still gives the two-sided comparison $`\int_0^t \|f\|^* \le K(t, u) \le 2 \int_0^t \|f\|^*`
+({forward}`TauCeti.CompatibleCouple.integratedDecreasingRearrangement_le_ofReal_kFunctional_l1Linfty`,
+{forward}`TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty_le_two_mul`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.2 (Theorem 5.2.1).
-* T. Fack and H. Kosaki, *Generalized s-numbers of τ-measurable operators*, Pacific J. Math.
-  **123** (1986), 269–300, the formula following Theorem 4.4.
+* T. Fack and H. Kosaki, _Generalized s-numbers of τ-measurable operators_, Pacific J. Math.
+  *123* (1986), 269–300, the formula following Theorem 4.4.
 -/
 
 public noncomputable section
@@ -71,8 +76,9 @@ namespace TauCeti.CompatibleCouple
 variable {𝕜 E : Type*} {α : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {t : ℝ}
 
-/-- The Lebesgue couple `(L¹, L^∞)` and `l1Linfty` have the same decompositions, hence the same
-`K`-functional, read through the embedding of the sum space of the former into `L¹ + L^∞`. -/
+/-- The Lebesgue couple $`(L^1, L^{\infty})` and {name}`l1Linfty` have the same decompositions,
+hence the same $`K`-functional, read through the embedding of the sum space of the former into
+$`L^1 + L^{\infty}`. -/
 theorem kFunctional_l1Linfty_sumSpaceEmbed (ht : 0 ≤ t) (v : (lebesgue 𝕜 E μ 1 ∞).SumSpace) :
     (l1Linfty 𝕜 E μ).kFunctional t ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v) =
       (lebesgue 𝕜 E μ 1 ∞).kFunctional t v := by
@@ -82,8 +88,8 @@ theorem kFunctional_l1Linfty_sumSpaceEmbed (ht : 0 ≤ t) (v : (lebesgue 𝕜 E 
   · rw [← hgh, lebesgue_one_top_sumSpaceEmbed_fstToSum_add_sndToSum]
   · rw [lebesgue_one_top_sumSpaceEmbed_fstToSum_add_sndToSum, hgh]
 
-/-- Any almost-everywhere splitting `f₀ + f₁ =ᵐ[μ] f` bounds `K(t, u)` (`t > 0`) by
-`‖f₀‖₁ + t ‖f₁‖_∞`. -/
+/-- Any almost-everywhere splitting {lean}`f₀ + f₁ =ᵐ[μ] f` bounds $`K(t, u)` ($`t > 0`) by
+$`\|f_0\|_1 + t \|f_1\|_\infty`. -/
 private theorem ofReal_kFunctional_l1Linfty_le_eLpNorm_add_mul {u : L1AddLinfty 𝕜 E μ}
     {f f₀ f₁ : α → E} (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (hsum : f₀ + f₁ =ᵐ[μ] f)
     (ht : 0 < t) :
@@ -93,8 +99,8 @@ private theorem ofReal_kFunctional_l1Linfty_le_eLpNorm_add_mul {u : L1AddLinfty 
   rw [kFunctional_l1Linfty_sumSpaceEmbed ht.le]
   exact ofReal_kFunctional_lebesgue_le_eLpNorm_add_mul hu hsum ht
 
-/-- Every decomposition `u = g + h` bounds `∫₀ᵗ ‖f‖*` by `‖g‖₁ + t ‖h‖_∞`, so `∫₀ᵗ ‖f‖*` is at most
-`K(t, u)`. No real normed space structure on `E` is needed. -/
+/-- Every decomposition $`u = g + h` bounds $`\int_0^t \|f\|^*` by $`\|g\|_1 + t \|h\|_\infty`, so
+$`\int_0^t \|f\|^*` is at most $`K(t, u)`. No real normed space structure on {lean}`E` is needed. -/
 theorem integratedDecreasingRearrangement_le_ofReal_kFunctional_l1Linfty
     {u : L1AddLinfty 𝕜 E μ} {f : α → E} (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 ≤ t) :
     μ.integratedDecreasingRearrangement (‖f ·‖ₑ) t ≤
@@ -122,8 +128,8 @@ theorem integratedDecreasingRearrangement_le_ofReal_kFunctional_l1Linfty
         rw [ENNReal.ofReal_add (kFunctional_nonneg ht) ε.coe_nonneg,
           ENNReal.ofReal_coe_nnreal]
 
-/-- Lower bound `∫₀ᵗ ‖f‖* ≤ K(t, v)` for the Lebesgue couple `(L¹, L^∞)`, without requiring a real
-normed space structure on `E`. -/
+/-- Lower bound $`\int_0^t \|f\|^* \le K(t, v)` for the Lebesgue couple $`(L^1, L^{\infty})`,
+without requiring a real normed space structure on {lean}`E`. -/
 theorem integratedDecreasingRearrangement_le_ofReal_kFunctional_lebesgue_one_top
     {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f)
@@ -133,8 +139,8 @@ theorem integratedDecreasingRearrangement_le_ofReal_kFunctional_lebesgue_one_top
   rw [← kFunctional_l1Linfty_sumSpaceEmbed ht]
   exact integratedDecreasingRearrangement_le_ofReal_kFunctional_l1Linfty hv ht
 
-/-- Indicator truncation at height `‖f‖* t` bounds `K(t, u)` by `2 ∫₀ᵗ ‖f‖*` for `t > 0`, without
-requiring a real normed space structure on `E`. -/
+/-- Indicator truncation at height $`\|f\|\cdot t` bounds $`K(t, u)` by $`2 \int_0^t \|f\|^*` for
+$`t > 0`, without requiring a real normed space structure on {lean}`E`. -/
 private theorem ofReal_kFunctional_l1Linfty_le_two_mul_of_pos {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 < t) :
     ENNReal.ofReal ((l1Linfty 𝕜 E μ).kFunctional t u) ≤
@@ -177,8 +183,8 @@ private theorem ofReal_kFunctional_l1Linfty_le_two_mul_of_pos {u : L1AddLinfty �
         exact (mul_le_mul_right hest₁ _).trans (hsub ▸ le_add_self)
     _ = 2 * μ.integratedDecreasingRearrangement (‖f ·‖ₑ) t := (two_mul _).symm
 
-/-- Indicator truncation bounds `K(t, u)` by `2 ∫₀ᵗ ‖f‖*` for `t ≥ 0`, over any normed field `𝕜`
-without requiring `NormedSpace ℝ E`. -/
+/-- Indicator truncation bounds $`K(t, u)` by $`2 \int_0^t \|f\|^*` for $`t \ge 0`, over any normed
+field {lean}`𝕜` without requiring {lean}`NormedSpace ℝ E`. -/
 theorem ofReal_kFunctional_l1Linfty_le_two_mul {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 ≤ t) :
     ENNReal.ofReal ((l1Linfty 𝕜 E μ).kFunctional t u) ≤
@@ -197,8 +203,8 @@ theorem ofReal_kFunctional_l1Linfty_le_two_mul {u : L1AddLinfty 𝕜 E μ} {f : 
       (ofReal_kFunctional_l1Linfty_le_two_mul_of_pos hu hs)
   · exact ofReal_kFunctional_l1Linfty_le_two_mul_of_pos hu ht
 
-/-- Upper bound `K(t, v) ≤ 2 ∫₀ᵗ ‖f‖*` for the Lebesgue couple `(L¹, L^∞)`, without requiring a
-real normed space structure on `E`. -/
+/-- Upper bound $`K(t, v) \le 2 \int_0^t \|f\|^*` for the Lebesgue couple $`(L^1, L^{\infty})`,
+without requiring a real normed space structure on {lean}`E`. -/
 theorem ofReal_kFunctional_lebesgue_one_top_le_two_mul {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace}
     {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f)
@@ -210,7 +216,7 @@ theorem ofReal_kFunctional_lebesgue_one_top_le_two_mul {v : (lebesgue 𝕜 E μ 
 
 variable [NormedSpace ℝ E]
 
-/-- The `K`-functional of `(L¹, L^∞)` for `t > 0`. -/
+/-- The $`K`-functional of $`(L^1, L^{\infty})` for $`t > 0`. -/
 private theorem ofReal_kFunctional_l1Linfty_of_pos {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 < t) :
     ENNReal.ofReal ((l1Linfty 𝕜 E μ).kFunctional t u) =
@@ -223,8 +229,8 @@ private theorem ofReal_kFunctional_l1Linfty_of_pos {u : L1AddLinfty 𝕜 E μ} {
   exact le_iInf fun f₀ => le_iInf fun f₁ => le_iInf fun hsum =>
     ofReal_kFunctional_l1Linfty_le_eLpNorm_add_mul hu (hsum ▸ EventuallyEq.rfl) ht
 
-/-- **The `K`-functional of `(L¹, L^∞)`.** For `t ≥ 0` and an element `u` of `L¹ + L^∞`
-represented by `f`, `K(t, u) = ∫₀ᵗ ‖f‖*`. -/
+/-- *The $`K`-functional of $`(L^1, L^{\infty})`.* For $`t \ge 0` and an element {lean}`u` of
+$`L^1 + L^{\infty}` represented by {lean}`f`, $`K(t, u) = \int_0^t \|f\|^*`. -/
 theorem ofReal_kFunctional_l1Linfty {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 ≤ t) :
     ENNReal.ofReal ((l1Linfty 𝕜 E μ).kFunctional t u) =
@@ -243,16 +249,16 @@ theorem ofReal_kFunctional_l1Linfty {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     exact ENNReal.ofReal_le_ofReal (kFunctional_mono le_rfl hs.le u)
   · exact ofReal_kFunctional_l1Linfty_of_pos hu ht
 
-/-- **The `K`-functional of `(L¹, L^∞)`**, real form: for `t ≥ 0` and an element `u` of
-`L¹ + L^∞` represented by `f`, `K(t, u) = ∫₀ᵗ ‖f‖*`. -/
+/-- *The $`K`-functional of $`(L^1, L^{\infty})`*, real form: for $`t \ge 0` and an element
+{lean}`u` of $`L^1 + L^{\infty}` represented by {lean}`f`, $`K(t, u) = \int_0^t \|f\|^*`. -/
 theorem kFunctional_l1Linfty {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) (ht : 0 ≤ t) :
     (l1Linfty 𝕜 E μ).kFunctional t u =
       (μ.integratedDecreasingRearrangement (‖f ·‖ₑ) t).toReal := by
   rw [← ofReal_kFunctional_l1Linfty hu ht, ENNReal.toReal_ofReal (kFunctional_nonneg ht)]
 
-/-- **The `K`-functional of the Lebesgue couple `(L¹, L^∞)`.** For `t ≥ 0` and an element `v` of
-its sum space represented by `f`, `K(t, v) = ∫₀ᵗ ‖f‖*`. -/
+/-- *The $`K`-functional of the Lebesgue couple $`(L^1, L^{\infty})`.* For $`t \ge 0` and an element
+{lean}`v` of its sum space represented by {lean}`f`, $`K(t, v) = \int_0^t \|f\|^*`. -/
 theorem ofReal_kFunctional_lebesgue_one_top {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f)
     (ht : 0 ≤ t) :
@@ -260,8 +266,8 @@ theorem ofReal_kFunctional_lebesgue_one_top {v : (lebesgue 𝕜 E μ 1 ∞).SumS
       μ.integratedDecreasingRearrangement (‖f ·‖ₑ) t := by
   rw [← kFunctional_l1Linfty_sumSpaceEmbed ht, ofReal_kFunctional_l1Linfty hv ht]
 
-/-- **The `K`-functional of the Lebesgue couple `(L¹, L^∞)`**, real form: for `t ≥ 0` and an
-element `v` of its sum space represented by `f`, `K(t, v) = ∫₀ᵗ ‖f‖*`. -/
+/-- *The $`K`-functional of the Lebesgue couple $`(L^1, L^{\infty})`*, real form: for $`t \ge 0` and
+an element {lean}`v` of its sum space represented by {lean}`f`, $`K(t, v) = \int_0^t \|f\|^*`. -/
 theorem kFunctional_lebesgue_one_top {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f)
     (ht : 0 ≤ t) :
@@ -269,7 +275,8 @@ theorem kFunctional_lebesgue_one_top {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {
       (μ.integratedDecreasingRearrangement (‖f ·‖ₑ) t).toReal := by
   rw [← kFunctional_l1Linfty_sumSpaceEmbed ht, kFunctional_l1Linfty hv ht]
 
-/-- The `K`-functional of `c 1_A` in `L¹ + L^∞` is `‖c‖ min (t, μ A)`, for `t ≥ 0`. -/
+/-- The $`K`-functional of $`c 1_A` in $`L^1 + L^{\infty}` is $`\|c\| \min (t, \mu A)`, for
+$`t \ge 0`. -/
 theorem ofReal_kFunctional_l1Linfty_indicator {u : L1AddLinfty 𝕜 E μ} {A : Set α}
     {c : E} (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] A.indicator fun _ => c)
     (ht : 0 ≤ t) :
@@ -285,8 +292,8 @@ namespace TauCeti.L1AddLinfty
 variable {𝕜 E : Type*} {α : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {t : ℝ}
 
-/-- For `t > 0`, a function represents an element of `L¹ + L^∞` exactly when it is almost
-everywhere strongly measurable and `∫₀ᵗ ‖f‖*` is finite. -/
+/-- For $`t > 0`, a function represents an element of $`L^1 + L^{\infty}` exactly when it is almost
+everywhere strongly measurable and $`\int_0^t \|f\|^*` is finite. -/
 theorem exists_toAEEqFun_ae_eq_iff_integratedDecreasingRearrangement_lt_top {f : α → E}
     (ht : 0 < t) :
     (∃ u : L1AddLinfty 𝕜 E μ, ⇑(toAEEqFun 𝕜 u) =ᵐ[μ] f) ↔

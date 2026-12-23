@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Bases.Dual.Basic
 
+set_option doc.verso true
+
 /-!
 # Shrinking bases and bounded completeness of the dual basic sequence
 
@@ -21,7 +23,7 @@ in particular it applies over both the real and complex numbers.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 3, duality of bases.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 3, duality of bases.
 -/
 
 public section

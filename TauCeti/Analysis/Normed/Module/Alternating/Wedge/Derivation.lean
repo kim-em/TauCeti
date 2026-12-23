@@ -6,35 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedging with a form along a derivation pairing
 
-Let `σ : 𝔨 → End G`, `σ₁ : 𝔨 → End F₁` and `σ₂ : 𝔨 → End F₂` be continuous bilinear actions of a
-coefficient space `𝔨`, and `μ : F₁ × F₂ → G` a continuous bilinear pairing for which every `σ a`
-acts as a derivation:
+Let $`\sigma : \mathfrak{k} \to \operatorname{End} G`,
+$`\sigma_1 : \mathfrak{k} \to \operatorname{End} F_1` and
+$`\sigma_2 : \mathfrak{k} \to \operatorname{End} F_2` be continuous bilinear actions of a
+coefficient space $`\mathfrak{k}`, and $`\mu : F_1 \times F_2 \to G` a continuous bilinear pairing
+for which every $`\sigma a` acts as a derivation:
 
-`σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w)`.
+$`\sigma(a)(\mu(u, w)) = \mu(\sigma_1(a)(u), w) + \mu(u, \sigma_2(a)(w))`.
 
-Then wedging with a `𝔨`-valued alternating map `α` of degree `j` acts as a derivation of degree
-`j` of the paired wedge (`ContinuousAlternatingMap.pairedWedge_pairedWedge_of_derivation`):
+Then wedging with a $`\mathfrak{k}`-valued alternating map $`\alpha` of degree $`j` acts as a
+derivation of degree $`j` of the paired wedge
+({forward}`ContinuousAlternatingMap.pairedWedge_pairedWedge_of_derivation`):
 
-`σ (α ∧ μ (φ ∧ ψ)) = μ (σ₁ (α ∧ φ) ∧ ψ) + (-1) ^ (j k) μ (φ ∧ σ₂ (α ∧ ψ))`
+$`\sigma (\alpha \land \mu (\varphi \land \psi)) = \mu (\sigma_1 (\alpha \land \varphi) \land \psi) + (-1)^{j k} \mu (\varphi \land \sigma_2 (\alpha \land \psi))`
 
-for a `k`-form `φ`, the three wedges being compared after reindexing their degrees
-`j + (k + l) = (j + k) + l = k + (j + l)`. For the adjoint action `σ = σ₁ = σ₂ = μ = [·, ·]` of a
-Lie algebra the hypothesis is the Jacobi identity, and for an `ad`-invariant real pairing `B` with
-`σ = 0` it is the invariance `B ([a, u], w) + B (u, [a, w]) = 0`. These are the bracket terms of
-the graded Leibniz rules of a covariant exterior derivative `d_A = d + [A ∧ ·]`.
+for a $`k`-form $`\varphi`, the three wedges being compared after reindexing their degrees
+$`j + (k + l) = (j + k) + l = k + (j + l)`. For the adjoint action
+$`\sigma = \sigma_1 = \sigma_2 = \mu = [\cdot, \cdot]` of a Lie algebra the hypothesis is the Jacobi
+identity, and for an $`\operatorname{ad}`-invariant real pairing $`B` with $`\sigma = 0` it is the
+invariance $`B([a, u], w) + B(u, [a, w]) = 0`. These are the bracket terms of the graded Leibniz
+rules of a covariant exterior derivative $`d_A = d + [A \land \cdot]`.
 
-The proof reassociates each of the three triple wedges into the form `(α ∧ φ) ∧ ψ`, along pairings
-with values in `F₂ →L[ℝ] G`, using `ContinuousAlternatingMap.pairedWedge_assoc`; the middle term
-first moves `α` past `φ` by the flip law. The derivation hypothesis then says that the three
-pairings of `α` and `φ` add up.
+The proof reassociates each of the three triple wedges into the form
+$`(\alpha \land \varphi) \land \psi`, along pairings with values in continuous $`\mathbb{R}`-linear
+maps from $`F_2` to $`G`, using {name}`ContinuousAlternatingMap.pairedWedge_assoc`; the middle term
+first moves $`\alpha` past $`\varphi` by the flip law. The derivation hypothesis then says that the
+three pairings of $`\alpha` and $`\varphi` add up.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer
   (1993), §11.13.
 -/
 
@@ -50,11 +58,13 @@ variable {E 𝔨 F₁ F₂ G : Type*} [AddCommGroup E] [Module ℝ E] [Topologic
   [SeminormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   [SeminormedAddCommGroup G] [NormedSpace ℝ G] {j k l : ℕ}
 
-/-- **Wedging along a derivation pairing is a graded derivation.** If every `σ a` acts on the
-pairing `μ` as a derivation, `σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w)`, then for alternating
-maps `α`, `φ`, `ψ` of degrees `j`, `k`, `l`,
-`σ (α ∧ μ (φ ∧ ψ)) = μ (σ₁ (α ∧ φ) ∧ ψ) + (-1) ^ (j k) μ (φ ∧ σ₂ (α ∧ ψ))`, the wedges on the right
-evaluated on the arguments reindexed to their degrees `(j + k) + l` and `k + (j + l)`. -/
+/-- *Wedging along a derivation pairing is a graded derivation.* If every $`\sigma a` acts on the
+pairing {lean}`μ` as a derivation,
+$`\sigma(a)(\mu(u, w)) = \mu(\sigma_1(a)(u), w) + \mu(u, \sigma_2(a)(w))`, then for alternating maps
+{lean}`α`, {lean}`φ`, {lean}`ψ` of degrees {lean}`j`, {lean}`k`, {lean}`l`,
+$`\sigma (\alpha \land \mu (\varphi \land \psi)) = \mu (\sigma_1 (\alpha \land \varphi) \land \psi) + (-1)^{j k} \mu (\varphi \land \sigma_2 (\alpha \land \psi))`,
+the wedges on the right evaluated on the arguments reindexed to their degrees $`(j + k) + l` and
+$`k + (j + l)`. -/
 theorem pairedWedge_pairedWedge_of_derivation (σ : 𝔨 →L[ℝ] G →L[ℝ] G)
     (σ₁ : 𝔨 →L[ℝ] F₁ →L[ℝ] F₁) (σ₂ : 𝔨 →L[ℝ] F₂ →L[ℝ] F₂) (μ : F₁ →L[ℝ] F₂ →L[ℝ] G)
     (h : ∀ a u w, σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w))

@@ -8,18 +8,22 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Cube
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
 import TauCeti.Probability.Martingale.PaleyWalsh.InitialValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Paley–Walsh bounds and their optimal constants
 
-`TauCeti.UMD.CubeBound 𝕜 E p C` says that every deterministic unimodular transform of a
-zero-start finite Paley–Walsh path has terminal Lᵖ seminorm at most `C` times that of the
-original path. The tests use uniform probability on finite Boolean cubes. Their least
-constant `beta` is an extended nonnegative real, equal to infinity if no finite bound exists.
-Every finite upper bound on `beta` is admissible, so a finite optimal constant is attained.
-These unimodular-phase finite-test constants are motivated by the UMD estimates of
-Hytönen–van Neerven–Veraar–Weis §4.2. The phases are ±1 over ℝ and all unit-modulus scalars
-over ℂ, and the definitions allow every extended nonnegative exponent.
+{forward}`TauCeti.UMD.CubeBound` applied to $`\Bbbk`, $`E`, $`p` and $`C` (𝕜 E p C) says that every
+deterministic unimodular transform of a zero-start finite Paley–Walsh path has terminal Lᵖ seminorm
+at most $`C` times that of the original path. The tests use uniform probability on finite Boolean
+cubes. Their least constant {forward (full := TauCeti.UMD.beta)}`beta` is an extended nonnegative
+real, equal to infinity if no finite bound exists. Every finite upper bound on
+{forward (full := TauCeti.UMD.beta)}`beta` is admissible, so a finite optimal constant is attained.
+These unimodular-phase finite-test constants are motivated by the UMD estimates of Hytönen–van
+Neerven–Veraar–Weis §4.2. The phases are ±1 over ℝ and all unit-modulus scalars over ℂ, and the
+definitions allow every extended nonnegative exponent.
 
 Linear maps with two-sided norm bounds pull cube bounds back with the product of the
 comparison constants. In particular, linear isometric embeddings pull bounds back to their
@@ -31,9 +35,9 @@ independent fair bits, without assuming completeness of the fibre.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 281–285.
-* The Tau Ceti contributors, [Finite Paley–Walsh cube formalization]
+* The Tau Ceti contributors, \[Finite Paley–Walsh cube formalization\]
   (https://github.com/TauCetiProject/TauCeti/pull/58452), source of the cube evaluation and
   finite-bound construction.
 -/
@@ -50,8 +54,8 @@ namespace TauCeti.UMD
 variable (𝕜 E : Type*) [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- A common terminal Lᵖ bound for all finite Paley–Walsh transforms by deterministic
-scalar phases. Both seminorms use uniform probability on the length-`n` Boolean cube.
-Only the first `n` amplitudes and coefficients enter each test. -/
+scalar phases. Both seminorms use uniform probability on the length-$`n` Boolean cube.
+Only the first $`n` amplitudes and coefficients enter each test. -/
 def CubeBound (p : ℝ≥0∞) (C : ℝ≥0) : Prop :=
   ∀ (n : ℕ) (v : (k : ℕ) → (Fin k → Bool) → E) (c : ℕ → 𝕜), (∀ k, ‖c k‖ = 1) →
     eLpNorm (paleyWalshCube 0 (fun k a ↦ c k • v k a) n) p (uniformOn Set.univ) ≤
@@ -294,8 +298,8 @@ theorem cubeBound_iff_paleyWalshProcess_transform_bound_zero_start_of_independen
     (map_bitPrefix_eq_uniformOn hr hind hfair)
 
 /-- On independent fair bits, transforming the initial value as well as the differences
-has the same finite cube bound. The initial coefficient is `c 0`, and difference `k` has
-coefficient `c (k + 1)`. -/
+has the same finite cube bound. The initial coefficient is $`c(0)`, and difference $`k` has
+coefficient $`c(k + 1)`. -/
 theorem cubeBound_iff_paleyWalshProcess_transform_bound_with_initial_value_of_independent
     {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {r : ℕ → Ω → Bool} (hr : ∀ i, Measurable (r i))

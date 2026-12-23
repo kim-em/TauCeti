@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Normed.Module.Bases.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import Mathlib.Analysis.Normed.Group.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder bases and reflexivity
@@ -21,18 +24,20 @@ All series here use initial segments, rather than unconditional summation.
 
 ## Main definitions
 
-* `SchauderBasis.IsShrinking`: the coordinate functionals span a norm-dense subspace of the dual.
-* `SchauderBasis.IsBoundedlyComplete`: bounded initial partial sums give a convergent expansion.
+* {forward}`SchauderBasis.IsShrinking`: the coordinate functionals span a norm-dense subspace of the
+  dual.
+* {forward}`SchauderBasis.IsBoundedlyComplete`: bounded initial partial sums give a convergent
+  expansion.
 
 ## Main results
 
-* `SchauderBasis.surjective_inclusionInDoubleDual_iff`: **James's basis criterion**, a real or
-  complex Banach space with a Schauder basis is reflexive if and only if the basis is shrinking and
-  boundedly complete.
+* {forward}`SchauderBasis.surjective_inclusionInDoubleDual_iff`: *James's basis criterion*, a real
+  or complex Banach space with a Schauder basis is reflexive if and only if the basis is shrinking
+  and boundedly complete.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §4.4, Theorem 4.4.15.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §4.4, Theorem 4.4.15.
 -/
 
 /-
@@ -180,7 +185,7 @@ theorem surjective_inclusionInDoubleDual_of_isShrinking_of_isBoundedlyComplete
   obtain ⟨x, hx⟩ := b.isBoundedlyComplete_iff.1 hc _ hbound
   exact ⟨x, hs.ext fun i ↦ by simpa only [dual_def] using hx i⟩
 
-/-- **James's basis criterion.** A Banach space with a Schauder basis is reflexive
+/-- *James's basis criterion.* A Banach space with a Schauder basis is reflexive
 if and only if that basis is shrinking and boundedly complete. -/
 theorem surjective_inclusionInDoubleDual_iff :
     Surjective (inclusionInDoubleDual 𝕜 E) ↔ b.IsShrinking ∧ b.IsBoundedlyComplete :=

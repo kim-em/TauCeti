@@ -13,29 +13,33 @@ import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 import TauCeti.LinearAlgebra.Basis.Exact
 import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous families of linear maps transport orientations alike
 
-Let `L x : E → F` be a family of continuous linear maps between real normed spaces, continuous at
-`x₀`, whose value at `x₀` is a linear equivalence `f₀`. Near `x₀`, every linear equivalence equal
-to `L x` transports an orientation of `E` as `f₀` does
-(`Orientation.eventually_map_eq_map_of_continuousAt`): relative to `f₀`, the determinant of `L x`
-is `1` at `x₀`, hence positive nearby.
+Let $`L x : E \to F` be a family of continuous linear maps between real normed spaces, continuous at
+$`x_0`, whose value at $`x_0` is a linear equivalence $`f_0`. Near $`x_0`, every linear equivalence
+equal to $`L(x)` transports an orientation of $`E` as $`f_0` does
+({forward}`Orientation.eventually_map_eq_map_of_continuousAt`): relative to $`f_0`, the determinant
+of $`L(x)` is $`1` at $`x_0`, hence positive nearby.
 
 This is the local constancy step behind continuous families of orientations, such as orientations
 of vector bundles transported along fibrewise isomorphisms.
 
-Likewise, bases converging to a basis `B₀` eventually have the orientation of `B₀`
-(`Module.Basis.eventually_orientation_eq_of_tendsto`), and the same holds for the orientations of
-kernels. Let `L x : E → F` be continuous linear maps out of a finite-dimensional space, tending
-along a filter to a surjection `L₀`. They are eventually surjective
-(`TauCeti.isOpen_setOf_surjective`), and orientations of `E` and `F` orient their kernels,
-subspace first (`Orientation.shortExactLeft`). Read on bases of the kernels converging to a basis
-of `ker L₀`, these orientations eventually agree with that of `ker L₀`
-(`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`): completing the kernel
-bases by a fixed family of lifts of a basis of `F` along `L₀` gives bases of `E` converging to a
-basis, which lift bases of `F` of constant orientation along `L x`.
+Likewise, bases converging to a basis $`B_0` eventually have the orientation of $`B_0`
+({forward}`Module.Basis.eventually_orientation_eq_of_tendsto`), and the same holds for the
+orientations of kernels. Let $`L x : E \to F` be continuous linear maps out of a finite-dimensional
+space, tending along a filter to a surjection $`L_0`. They are eventually surjective
+({name (scope := "TauCeti.Analysis.Normed.Operator.Surjective")}`TauCeti.isOpen_setOf_surjective`),
+and orientations of $`E` and $`F` orient their kernels, subspace first
+({name}`Orientation.shortExactLeft`). Read on bases of the kernels converging to a basis of
+$`\ker L_0`, these orientations eventually agree with that of $`\ker L_0`
+({forward}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`): completing the
+kernel bases by a fixed family of lifts of a basis of $`F` along $`L_0` gives bases of $`E`
+converging to a basis, which lift bases of $`F` of constant orientation along $`L(x)`.
 
 This is the input for orienting the spaces of trajectories of a Morse–Smale gradient flow
 coherently: the tangent space of a space of trajectories is the kernel of a surjective comparison
@@ -45,22 +49,23 @@ trajectories converging to a broken one, where the comparison maps tend to a map
 broken trajectory rather than to a point of the family.
 
 In a line, two vectors of the same norm giving the same orientation are equal
-(`TauCeti.eq_of_orientation_basisSingleton_eq`).
+({forward}`TauCeti.eq_of_orientation_basisSingleton_eq`).
 
 ## Main results
 
-* `Orientation.eventually_map_eq_map_of_continuousAt`: near `x₀`, the linear equivalences given by
-  a continuous family `L` transport an orientation as its value at `x₀` does.
-* `Module.Basis.eventually_orientation_eq_of_tendsto`: bases converging to a basis eventually have
-  its orientation.
-* `Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`: the orientations of the
-  kernels of a convergent family of surjections, read on convergent bases, are eventually those of
-  the limit.
-* `TauCeti.eq_of_orientation_basisSingleton_eq`: a unit vector of a line is determined by the
-  orientation it gives.
-* `TauCeti.eventually_exists_basis_orientation_eq_and_pos`: when the orientations of the
-  one-dimensional kernels are read off the signs of functions `ℓ n : V → ℝ` along convergent kernel
-  vectors, eventually some positive kernel vector of `ker (C n)` has `ℓ n` positive.
+* {forward}`Orientation.eventually_map_eq_map_of_continuousAt`: near $`x_0`, the linear equivalences
+  given by a continuous family $`L` transport an orientation as its value at $`x_0` does.
+* {forward}`Module.Basis.eventually_orientation_eq_of_tendsto`: bases converging to a basis
+  eventually have its orientation.
+* {forward}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`: the orientations
+  of the kernels of a convergent family of surjections, read on convergent bases, are eventually
+  those of the limit.
+* {forward}`TauCeti.eq_of_orientation_basisSingleton_eq`: a unit vector of a line is determined by
+  the orientation it gives.
+* {forward}`TauCeti.eventually_exists_basis_orientation_eq_and_pos`: when the orientations of the
+  one-dimensional kernels are read off the signs of functions $`\mathcal{l} n : V \to \mathbb{R}`
+  along convergent kernel vectors, eventually some positive kernel vector of $`\ker(C(n))` has
+  $`\mathcal{l} n` positive.
 -/
 
 public section
@@ -71,11 +76,12 @@ open scoped Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ι : Type*} [Fintype ι]
 
-/-- **Orientation transport is locally constant along a continuous family.** Let `L` be a family of
-continuous linear maps `E → F`, continuous at `x₀` with value the linear equivalence `f₀` there.
-Near `x₀`, every linear equivalence `f` equal to `L x` transports an orientation `c` of `E` as `f₀`
-does. Continuity of `L` is needed only when `E` is finite-dimensional: otherwise `ι` is empty, and
-any two linear equivalences transport `c` alike. -/
+/-- *Orientation transport is locally constant along a continuous family.* Let {lean}`L` be a family
+of continuous linear maps $`E \to F`, continuous at {lean}`x₀` with value the linear equivalence
+{lean}`f₀` there. Near {lean}`x₀`, every linear equivalence $`f` equal to $`L(x)` transports an
+orientation {lean}`c` of {lean}`E` as {lean}`f₀` does. Continuity of {lean}`L` is needed only when
+{lean}`E` is finite-dimensional: otherwise {lean}`ι` is empty, and any two linear equivalences
+transport {lean}`c` alike. -/
 theorem Orientation.eventually_map_eq_map_of_continuousAt {X : Type*} [TopologicalSpace X]
     {x₀ : X} (hι : Fintype.card ι = finrank ℝ E) (c : Orientation ℝ E ι) {f₀ : E ≃L[ℝ] F}
     {L : X → E →L[ℝ] F} (hL : FiniteDimensional ℝ E → ContinuousAt L x₀)
@@ -122,9 +128,10 @@ theorem TauCeti.eq_of_orientation_basisSingleton_eq {V ι : Type*} [NormedAddCom
 
 section Kernel
 
-/-- **Nearby bases have the same orientation.** If families of vectors `w x` tend along a filter to
-the vectors of a basis `B₀` of a real normed space, then eventually every basis with vectors `w x`
-has the orientation of `B₀`: relative to `B₀`, their determinant tends to `1`. -/
+/-- *Nearby bases have the same orientation.* If families of vectors $`w(x)` tend along a filter to
+the vectors of a basis {lean}`B₀` of a real normed space, then eventually every basis with vectors
+$`w(x)` has the orientation of {lean}`B₀`: relative to {lean}`B₀`, their determinant tends to $`1`.
+-/
 theorem Module.Basis.eventually_orientation_eq_of_tendsto [DecidableEq ι] {α : Type*}
     {l : Filter α} (B₀ : Basis ι ℝ E) {w : α → ι → E} (hw : Tendsto w l (𝓝 ⇑B₀)) :
     ∀ᶠ x in l, ∀ B : Basis ι ℝ E, ⇑B = w x → B.orientation = B₀.orientation := by
@@ -136,9 +143,9 @@ theorem Module.Basis.eventually_orientation_eq_of_tendsto [DecidableEq ι] {α :
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {a c : ℕ}
 
 /-- The orientation of the kernels of a convergent family of surjections, read on bases converging
-to a basis of the limiting kernel, measured against a fixed basis `e` of the target. This is the
-case of `Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto` with `p` the
-orientation of a basis, for every orientation of the source at once. -/
+to a basis of the limiting kernel, measured against a fixed basis {lean}`e` of the target. This is
+the case of {forward}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto` with $`p`
+the orientation of a basis, for every orientation of the source at once. -/
 private theorem eventually_orientation_eq_shortExactLeft_iff_of_tendsto_basis {α : Type*}
     {l : Filter α} {L : α → E →L[ℝ] F} {L₀ : E →L[ℝ] F} (hL : Tendsto L l (𝓝 L₀))
     (hL₀ : Function.Surjective L₀) (b₀ : Basis (Fin a) ℝ (LinearMap.ker L₀.toLinearMap))
@@ -201,21 +208,22 @@ private theorem eventually_orientation_eq_shortExactLeft_iff_of_tendsto_basis {�
   rw [eq_comm, Orientation.shortExactLeft_eq_iff, eq_comm (a := b₀.orientation),
     Orientation.shortExactLeft_eq_iff, hx', hx₀]
 
-/-- **The orientations of the kernels of a continuous family of surjections are locally
-constant.** Let `L x : E → F` be continuous linear maps between finite-dimensional real normed
-spaces, tending along a filter `l` to a surjection `L₀`, and orient each kernel from orientations
-`ov` of `E` and `p` of `F`, subspace first (`Orientation.shortExactLeft`): a basis of `ker (L x)`
-is positive when, followed by lifts of a `p`-positive basis of `F`, it is `ov`-positive. Let `v x`
-be families of vectors of `E` tending to a basis `b₀` of `ker L₀`. Then eventually along `l`, any
-basis `b` of `ker (L x)` with vectors `v x` is positive exactly when `b₀` is.
+/-- *The orientations of the kernels of a continuous family of surjections are locally constant.*
+Let $`L x : E \to F` be continuous linear maps between finite-dimensional real normed spaces,
+tending along a filter {lean}`l` to a surjection {lean}`L₀`, and orient each kernel from
+orientations {lean}`ov` of {lean}`E` and {lean}`p` of {lean}`F`, subspace first
+({name}`Orientation.shortExactLeft`): a basis of $`\ker(L(x))` is positive when, followed by lifts
+of a {lean}`p`-positive basis of {lean}`F`, it is {lean}`ov`-positive. Let $`v(x)` be families of
+vectors of {lean}`E` tending to a basis {lean}`b₀` of $`\ker L_0`. Then eventually along {lean}`l`,
+any basis $`b` of $`\ker(L(x))` with vectors $`v(x)` is positive exactly when {lean}`b₀` is.
 
-With `l` the neighbourhood filter of a point, this says that the kernel orientation of a continuous
-family of surjections is locally constant, read on any continuous family of kernel bases; with `l`
-along a sequence, it computes the limit of the kernel orientations from the limiting map `L₀`,
-which need not belong to the family. Eventually the maps `L x` are surjective
-(`TauCeti.isOpen_setOf_surjective`), so their kernels have the dimension `a`
-of `ker L₀`, and vectors `v x` lying in them are eventually linearly independent
-(`LinearIndependent.eventually`), hence form such bases. -/
+With {lean}`l` the neighbourhood filter of a point, this says that the kernel orientation of a
+continuous family of surjections is locally constant, read on any continuous family of kernel bases;
+with {lean}`l` along a sequence, it computes the limit of the kernel orientations from the limiting
+map {lean}`L₀`, which need not belong to the family. Eventually the maps $`L(x)` are surjective
+({name (scope := "TauCeti.Analysis.Normed.Operator.Surjective")}`TauCeti.isOpen_setOf_surjective`),
+so their kernels have the dimension {lean}`a` of $`\ker L_0`, and vectors $`v(x)` lying in them are
+eventually linearly independent ({name}`LinearIndependent.eventually`), hence form such bases. -/
 theorem Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto {α : Type*}
     {l : Filter α} {L : α → E →L[ℝ] F} {L₀ : E →L[ℝ] F} (hL : Tendsto L l (𝓝 L₀))
     (hL₀ : Function.Surjective L₀) (b₀ : Basis (Fin a) ℝ (LinearMap.ker L₀.toLinearMap))
@@ -244,12 +252,13 @@ end Kernel
 
 section KernelVectors
 
-/-- **A positive kernel vector on which a function is positive.** Let continuous linear maps `C n`
-between finite-dimensional spaces tend to a surjection `L` with one-dimensional kernel, and let
-`O n` orient the kernels of those `C n` which are onto, lines. Suppose that along any vectors `v n`
-tending to a vector spanning `ker L`, eventually `v n`, when it spans `ker (C n)`, is positive for
-`O n` exactly when `ℓ n (v n) > 0`, for functions `ℓ n : V → ℝ`. Then eventually some positive
-vector of `ker (C n)` has `ℓ n` positive. -/
+/-- *A positive kernel vector on which a function is positive.* Let continuous linear maps $`C(n)`
+between finite-dimensional spaces tend to a surjection {lean}`L` with one-dimensional kernel, and
+let $`O(n)` orient the kernels of those $`C(n)` which are onto, lines. Suppose that along any
+vectors $`v(n)` tending to a vector spanning $`\ker L`, eventually $`v(n)`, when it spans
+$`\ker(C(n))`, is positive for $`O(n)` exactly when $`\ell(n)(v(n)) > 0`, for functions
+$`\mathcal{l} n : V \to \mathbb{R}`. Then eventually some positive vector of $`\ker(C(n))` has
+$`\mathcal{l} n` positive. -/
 theorem TauCeti.eventually_exists_basis_orientation_eq_and_pos {V W : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] {ι : Type*} {l : Filter ι}

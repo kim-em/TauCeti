@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
-/-!
-# The module topology on finite `Lᵖ` products
+set_option doc.verso true
 
-The product topology carried by `PiLp` is the module topology whenever the index type is
+/-!
+# The module topology on finite $`L^p` products
+
+The product topology carried by {name}`PiLp` is the module topology whenever the index type is
 finite and each factor carries its module topology. This follows by transport along
-`PiLp.continuousLinearEquiv` from the module topology on the corresponding product.
+{name}`PiLp.continuousLinearEquiv` from the module topology on the corresponding product.
 -/
 
 public section
@@ -22,7 +24,7 @@ open scoped ENNReal
 
 namespace PiLp
 
-/-- A finite `Lᵖ` product of spaces with the module topology carries the module topology. -/
+/-- A finite $`L^p` product of spaces with the module topology carries the module topology. -/
 instance instIsModuleTopology {R ι : Type*} [Semiring R] [TopologicalSpace R] [Finite ι]
     {β : ι → Type*} [∀ i, AddCommGroup (β i)] [∀ i, Module R (β i)]
     [∀ i, TopologicalSpace (β i)] [∀ i, IsModuleTopology R (β i)] (p : ℝ≥0∞) :

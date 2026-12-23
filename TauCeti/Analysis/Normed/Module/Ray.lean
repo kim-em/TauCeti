@@ -9,12 +9,15 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Normed.Module.Ray
 public import TauCeti.LinearAlgebra.Ray
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates and partitions of rays
 
-`TauCeti.sameRay_of_partition` chains ray relations along a finite ordered partition of an
-interval in a linear order, provided a map `w` vanishes at a point of the interval only if it
+{name}`TauCeti.sameRay_of_partition` chains ray relations along a finite ordered partition of an
+interval in a linear order, provided a map $`w` vanishes at a point of the interval only if it
 vanishes at every earlier point. For a map into a normed additive group, this vanishing condition
 follows from monotonicity of the norm. No compatibility between the norm and scalar
 multiplication is needed.
@@ -23,16 +26,16 @@ For vectors on distinct rays, the norm of the difference of nonnegative multiple
 sum of the coefficients, with a constant depending only on the two vectors.
 
 In a real normed space, the segment between two points of a ray keeps any lower bound on the norm
-of its ends, since the norm is additive along a ray (`SameRay.norm_add`).
+of its ends, since the norm is additive along a ray ({name}`SameRay.norm_add`).
 
 ## Main results
 
-* `TauCeti.sameRay_of_partition_of_monotoneOn_norm`: rays chain through a partition when the norm
-  is nondecreasing.
-* `TauCeti.exists_mul_add_le_norm_sub_of_not_sameRay`: distinct rays have a uniform
+* {forward}`TauCeti.sameRay_of_partition_of_monotoneOn_norm`: rays chain through a partition when
+  the norm is nondecreasing.
+* {forward}`TauCeti.exists_mul_add_le_norm_sub_of_not_sameRay`: distinct rays have a uniform
   lower bound for differences of nonnegative multiples.
-* `SameRay.le_norm_smul_add_smul`: a convex combination of two points of a ray of norm at least
-  `r` has norm at least `r`.
+* {forward}`SameRay.le_norm_smul_add_smul`: a convex combination of two points of a ray of norm at
+  least $`r` has norm at least $`r`.
 -/
 
 public section
@@ -44,10 +47,10 @@ namespace TauCeti
 variable {R α F : Type*} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
   [LinearOrder α] [NormedAddCommGroup F] [Module R F] {w : α → F}
 
-/-- **Rays chain through a partition, normed form.** If a map `w` into a normed additive group with
-an ordered scalar module structure lies, on each piece of an ordered partition, on the ray of its
-value at the end of that piece, and its norm is nondecreasing, then every value lies on the ray of
-the final value. -/
+/-- *Rays chain through a partition, normed form.* If a map {lean}`w` into a normed additive group
+with an ordered scalar module structure lies, on each piece of an ordered partition, on the ray of
+its value at the end of that piece, and its norm is nondecreasing, then every value lies on the ray
+of the final value. -/
 theorem sameRay_of_partition_of_monotoneOn_norm {k : ℕ} (τ : Fin (k + 2) → α)
     (hτ : ∀ i : Fin (k + 1), τ i.castSucc ≤ τ i.succ)
     (hpiece : ∀ i : Fin (k + 1), ∀ t ∈ Icc (τ i.castSucc) (τ i.succ),
@@ -95,9 +98,9 @@ namespace SameRay
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {x y : E} {a b r : ℝ}
 
-/-- **The segment between two points of a ray keeps a lower bound on the norm.** If `x` and `y`
-lie on the same ray and both have norm at least `r`, then so does every convex combination
-`a • x + b • y`. -/
+/-- *The segment between two points of a ray keeps a lower bound on the norm.* If {lean}`x` and
+{lean}`y` lie on the same ray and both have norm at least {lean}`r`, then so does every convex
+combination $`a \cdot x + b \cdot y`. -/
 theorem le_norm_smul_add_smul (h : SameRay ℝ x y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
     (hx : r ≤ ‖x‖) (hy : r ≤ ‖y‖) : r ≤ ‖a • x + b • y‖ := by
   rw [((h.nonneg_smul_left ha).nonneg_smul_right hb).norm_add, norm_smul_of_nonneg ha,

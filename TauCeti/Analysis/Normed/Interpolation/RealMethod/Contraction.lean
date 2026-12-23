@@ -6,40 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Couples whose second space embeds contractively in the first
 
-Let `(X₀, X₁)` be a compatible couple, and suppose that `X₁` embeds in `X₀` without increasing
-norms: there is a map `ι : X₁ → X₀` with `embed₀ (ι x) = embed₁ x` and `‖ι x‖ ≤ ‖x‖`. Examples are
-the Bessel-potential couples `(H^{s₀,p}, H^{s₁,p})` with `s₀ ≤ s₁`, or the couple `(X, X)`.
+Let $`(X_0, X_1)` be a compatible couple, and suppose that $`X_1` embeds in $`X_0` without
+increasing norms: there is a map $`\iota : X_1 \to X_0` with
+$`\operatorname{embed}_0(\iota(x)) = \operatorname{embed}_1(x)` and $`\|\iota x\| \le \|x\|`.
+Examples are the Bessel-potential couples $`(H^{s_0,p}, H^{s_1,p})` with $`s_0 \le s_1`, or the
+couple $`(X, X)`.
 
-Then the sum `X₀ + X₁` is `X₀` with its own norm (`CompatibleCouple.norm_fstToSum_of_norm_le`):
-in a decomposition `x = y₀ + y₁`, the vector `x = y₀ + ι y₁` has norm at most `‖y₀‖ + ‖y₁‖`. For
-an element `x ∈ X₁` whose two norms agree, `‖ι x‖ = ‖x‖`, Peetre's `K`-functional is the same as
-for the couple `(X, X)`,
+Then the sum $`X_0 + X_1` is $`X_0` with its own norm
+({forward (full := TauCeti.CompatibleCouple.norm_fstToSum_of_norm_le)}`CompatibleCouple.norm_fstToSum_of_norm_le`):
+in a decomposition $`x = y_0 + y_1`, the vector $`x = y_0 + \iota y_1` has norm at most
+$`\|y_0\| + \|y_1\|`. For an element $`x \in X_1` whose two norms agree, $`\|\iota x\| = \|x\|`,
+Peetre's $`K`-functional is the same as for the couple $`(X, X)`,
 
-`K(t, x) = min 1 t * ‖x‖` (`CompatibleCouple.kFunctional_sndToSum_of_norm_le`),
+$`K(t, x) = \min(1, t) \cdot \|x\|`
+({forward (full := TauCeti.CompatibleCouple.kFunctional_sndToSum_of_norm_le)}`CompatibleCouple.kFunctional_sndToSum_of_norm_le`),
 
-since `x = x + 0 = 0 + x` gives the upper bound and the sum norm the lower bound. So its real
-interpolation norm is `c_{θ,q} ‖x‖`, where `c_{θ,q}` is `CompatibleCouple.kMethodConst`
-(`CompatibleCouple.kMethodENorm_sndToSum_of_norm_le`): `1` for `q = ∞` and `0 ≤ θ ≤ 1`
-(`CompatibleCouple.kMethodConst_top`), and `√2` for `θ = 1 / 2`, `q = 2`
-(`CompatibleCouple.kMethodConst_half_two`). The interpolation norm need not agree with the norms
-of `x` in `X₀` and `X₁`, even when these agree with each other, and it depends on `q`.
+since $`x = x + 0 = 0 + x` gives the upper bound and the sum norm the lower bound. So its real
+interpolation norm is $`c_{\theta,q} \|x\|`, where $`c_{\theta,q}` is
+{name (full := TauCeti.CompatibleCouple.kMethodConst)}`CompatibleCouple.kMethodConst`
+({forward (full := TauCeti.CompatibleCouple.kMethodENorm_sndToSum_of_norm_le)}`CompatibleCouple.kMethodENorm_sndToSum_of_norm_le`):
+$`1` for $`q = \infty` and $`0 \le \theta \le 1`
+({name (full := TauCeti.CompatibleCouple.kMethodConst_top)}`CompatibleCouple.kMethodConst_top`), and
+$`\sqrt{2}` for $`\theta = 1 / 2`, $`q = 2`
+({name (full := TauCeti.CompatibleCouple.kMethodConst_half_two)}`CompatibleCouple.kMethodConst_half_two`).
+The interpolation norm need not agree with the norms of $`x` in $`X_0` and $`X_1`, even when these
+agree with each other, and it depends on $`q`.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.norm_fstToSum_of_norm_le`: the sum norm on `X₀` is the norm of `X₀`.
-* `TauCeti.CompatibleCouple.kFunctional_fstToSum_eq_iInf`: for `x ∈ X₀`,
-  `K(t, x) = inf_y (‖x - ι y‖ + t ‖y‖)`.
-* `TauCeti.CompatibleCouple.kFunctional_sndToSum_of_norm_le`: `K(t, x) = min 1 t * ‖x‖` when the
-  two norms of `x` agree.
-* `TauCeti.CompatibleCouple.kMethodENorm_sndToSum_of_norm_le`: then `‖x‖_{θ,q} = c_{θ,q} ‖x‖`.
+* {forward}`TauCeti.CompatibleCouple.norm_fstToSum_of_norm_le`: the sum norm on $`X_0` is the norm
+  of $`X_0`.
+* {forward}`TauCeti.CompatibleCouple.kFunctional_fstToSum_eq_iInf`: for $`x \in X_0`,
+  $`K(t, x) = \inf_y (\|x - \iota y\| + t \|y\|)`.
+* {forward}`TauCeti.CompatibleCouple.kFunctional_sndToSum_of_norm_le`:
+  $`K(t, x) = \min(1, t) \cdot \|x\|` when the two norms of $`x` agree.
+* {forward}`TauCeti.CompatibleCouple.kMethodENorm_sndToSum_of_norm_le`: then
+  $`\|x\|_{\theta,q} = c_{\theta,q} \|x\|`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §3.1.
 -/
 
@@ -54,14 +67,14 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {ι : X₁ → X₀}
 
-/-- A map `ι : X₁ → X₀` compatible with the embeddings identifies `X₁` inside the sum space:
-`ι x` and `x` are the same element of `X₀ + X₁`. -/
+/-- A map $`\iota : X_1 \to X_0` compatible with the embeddings identifies {lean}`X₁` inside the sum
+space: {lean}`ι x` and {lean}`x` are the same element of $`X_0 + X_1`. -/
 theorem fstToSum_eq_sndToSum (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x) (x : X₁) :
     C.fstToSum (ι x) = C.sndToSum x :=
   C.sumSpace_ext (by rw [sumSpaceEmbed_fstToSum, sumSpaceEmbed_sndToSum, hι])
 
-/-- **The sum norm on `X₀`.** If `X₁` embeds in `X₀` without increasing norms, the norm of `x ∈ X₀`
-in the sum space `X₀ + X₁` is its norm in `X₀`. -/
+/-- *The sum norm on {lean}`X₀`.* If {lean}`X₁` embeds in {lean}`X₀` without increasing norms, the
+norm of $`x \in X_0` in the sum space $`X_0 + X_1` is its norm in {lean}`X₀`. -/
 theorem norm_fstToSum_of_norm_le (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x)
     (hιn : ∀ x, ‖ι x‖ ≤ ‖x‖) (x : X₀) : ‖C.fstToSum x‖ = ‖x‖ := by
   refine le_antisymm (C.norm_fstToSum_le x) ((C.le_norm_sumSpace_iff).2 fun y₀ y₁ hy ↦ ?_)
@@ -71,9 +84,9 @@ theorem norm_fstToSum_of_norm_le (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x)
   rw [hx]
   exact (norm_add_le _ _).trans (by gcongr; exact hιn y₁)
 
-/-- **The `K`-functional on `X₀`.** If `ι : X₁ → X₀` is compatible with the embeddings, then a
-decomposition of `x ∈ X₀` in the sum space is determined by its `X₁`-part `y`, and for `t ≥ 0`
-`K(t, x) = inf_y (‖x - ι y‖ + t ‖y‖)`. -/
+/-- *The $`K`-functional on {lean}`X₀`.* If $`\iota : X_1 \to X_0` is compatible with the
+embeddings, then a decomposition of $`x \in X_0` in the sum space is determined by its
+{lean}`X₁`-part $`y`, and for $`t \ge 0` $`K(t, x) = \inf_y (\|x - \iota y\| + t \|y\|)`. -/
 theorem kFunctional_fstToSum_eq_iInf (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x) {t : ℝ} (ht : 0 ≤ t)
     (x : X₀) : C.kFunctional t (C.fstToSum x) = ⨅ y : X₁, ‖x - ι y‖ + t * ‖y‖ := by
   refine le_antisymm (le_ciInf fun y ↦ C.kFunctional_le ht ?_) ((le_kFunctional_iff ht).2 ?_)
@@ -84,9 +97,10 @@ theorem kFunctional_fstToSum_eq_iInf (hι : ∀ x, C.embed₀ (ι x) = C.embed�
     rw [← hx]
     exact ciInf_le ⟨0, by rintro _ ⟨y, rfl⟩; positivity⟩ y
 
-/-- **The `K`-functional of an element with equal norms.** If `X₁` embeds in `X₀` without
-increasing norms and `x ∈ X₁` has the same norm in `X₀`, then `K(t, x) = min 1 t * ‖x‖`, as for the
-couple `(X, X)` (`TauCeti.CompatibleCouple.kFunctional_refl`). -/
+/-- *The $`K`-functional of an element with equal norms.* If {lean}`X₁` embeds in {lean}`X₀` without
+increasing norms and $`x \in X_1` has the same norm in {lean}`X₀`, then
+$`K(t, x) = \min(1, t) \cdot \|x\|`, as for the couple $`(X, X)`
+({name}`TauCeti.CompatibleCouple.kFunctional_refl`). -/
 theorem kFunctional_sndToSum_of_norm_le (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x)
     (hιn : ∀ x, ‖ι x‖ ≤ ‖x‖) {x : X₁} (hx : ‖ι x‖ = ‖x‖) {t : ℝ} (ht : 0 ≤ t) :
     C.kFunctional t (C.sndToSum x) = min 1 t * ‖x‖ := by
@@ -99,9 +113,10 @@ theorem kFunctional_sndToSum_of_norm_le (hι : ∀ x, C.embed₀ (ι x) = C.embe
       rw [← fstToSum_eq_sndToSum hι, norm_fstToSum_of_norm_le hι hιn, hx]
     simpa only [hnorm] using min_one_mul_norm_le_kFunctional ht (C.sndToSum x)
 
-/-- **The real interpolation norm of an element with equal norms.** If `X₁` embeds in `X₀` without
-increasing norms and `x ∈ X₁` has the same norm in `X₀`, then `‖x‖_{θ,q} = c_{θ,q} ‖x‖`, where
-`c_{θ,q}` is `TauCeti.CompatibleCouple.kMethodConst`. -/
+/-- *The real interpolation norm of an element with equal norms.* If {lean}`X₁` embeds in {lean}`X₀`
+without increasing norms and $`x \in X_1` has the same norm in {lean}`X₀`, then
+$`\|x\|_{\theta,q} = c_{\theta,q} \|x\|`, where $`c_{\theta,q}` is
+{name}`TauCeti.CompatibleCouple.kMethodConst`. -/
 theorem kMethodENorm_sndToSum_of_norm_le (hι : ∀ x, C.embed₀ (ι x) = C.embed₁ x)
     (hιn : ∀ x, ‖ι x‖ ≤ ‖x‖) {x : X₁} (hx : ‖ι x‖ = ‖x‖) (θ : ℝ) (q : ℝ≥0∞) :
     C.kMethodENorm θ q (C.sndToSum x) = kMethodConst θ q * ‖x‖ₑ := by

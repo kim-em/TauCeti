@@ -10,22 +10,27 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz radial maps
 
-A radial map `y ↦ (ρ ‖y‖ / ‖y‖) • y` keeps the direction of `y` and replaces its length by
-`|ρ ‖y‖|`. This file proves that it is Lipschitz on any normed space over `ℝ` or `ℂ` when its
-profile `ρ` is Lipschitz on `[0, ∞)` and grows at most linearly from `ρ 0 = 0`
-(`TauCeti.lipschitzWith_ofReal_div_norm_smul`).
+A radial map $`y \mapsto (\rho \|y\| / \|y\|) \cdot y` keeps the direction of $`y` and replaces its
+length by $`|\rho \|y\||`. This file proves that it is Lipschitz on any normed space over
+$`\mathbb{R}` or $`\mathbb{C}` when its profile $`\rho` is Lipschitz on $`[0, \infty)` and grows at
+most linearly from $`\rho 0 = 0` ({forward}`TauCeti.lipschitzWith_ofReal_div_norm_smul`).
 
-The main example is the truncated power `TauCeti.truncPow`, the radial map with profile
-`t ↦ min t N ^ s`, which is Lipschitz for `s ≥ 1` (`TauCeti.lipschitzWith_truncPow`). For `s = 1`
-the map truncates the length of `y` at `N`; for `s = q - 1` it is a truncation of the map
-`y ↦ ‖y‖ ^ (q - 2) • y`, whose pairing with `y` is `‖y‖ ^ q` (`TauCeti.inner_truncPow`).
-Composing a function in `Lᵖ` with these Lipschitz maps vanishing at `0` gives continuous maps of
-`Lᵖ` into itself (`LipschitzWith.compLp`), which is how truncated extremal functions for `L^q`
-norms are produced continuously from the function they norm.
+The main example is the truncated power {forward}`TauCeti.truncPow`, the radial map with profile
+$`t \mapsto \min t N^s`, which is Lipschitz for $`s \ge 1`
+({forward}`TauCeti.lipschitzWith_truncPow`). For $`s = 1` the map truncates the length of $`y` at
+$`N`; for $`s = q - 1` it is a truncation of the map $`y \mapsto \|y\|^{q - 2} \cdot y`, whose
+pairing with $`y` is $`\|y\|^q` ({forward}`TauCeti.inner_truncPow`). Composing a function in $`L^p`
+with these Lipschitz maps vanishing at $`0` gives continuous maps of $`L^p` into itself
+({name (scope := "Mathlib.MeasureTheory.Function.LpSpace.Basic")}`LipschitzWith.compLp`), which is
+how truncated extremal functions for $`L^q` norms are produced continuously from the function they
+norm.
 -/
 
 public section
@@ -39,9 +44,9 @@ section NormedSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A radial map `y ↦ (ρ ‖y‖ / ‖y‖) • y`, which keeps the direction of `y` and replaces its length
-by `|ρ ‖y‖|`, is Lipschitz with constant `2 c + L` when the profile `ρ` is `L`-Lipschitz on
-`[0, ∞)` and `|ρ t| ≤ c t` there. -/
+/-- A radial map $`y \mapsto (\rho \|y\| / \|y\|) \cdot y`, which keeps the direction of {lean}`y`
+and replaces its length by $`|\rho \|y\||`, is Lipschitz with constant {lean}`2 * c + L` when the
+profile {lean}`ρ` is {lean}`L`-Lipschitz on $`[0, \infty)` and $`|\rho t| \le c t` there. -/
 theorem lipschitzWith_ofReal_div_norm_smul {ρ : ℝ → ℝ} {L c : ℝ≥0}
     (hρ : LipschitzOnWith L ρ (Ici 0)) (hc : ∀ t, 0 ≤ t → |ρ t| ≤ c * t) :
     LipschitzWith (2 * c + L) fun y : E ↦ ((ρ ‖y‖ / ‖y‖ : ℝ) : 𝕜) • y := by
@@ -93,8 +98,8 @@ theorem lipschitzWith_ofReal_div_norm_smul {ρ : ℝ → ℝ} {L c : ℝ≥0}
     exact key y x h
 
 variable (𝕜) in
-/-- The truncated power `y ↦ (min ‖y‖ N ^ s / ‖y‖) • y`, which keeps the direction of `y` and
-replaces its length by `min ‖y‖ N ^ s` (`TauCeti.norm_truncPow`). -/
+/-- The truncated power $`y \mapsto (\min \|y\| N^s / \|y\|) \cdot y`, which keeps the direction of
+{lean}`y` and replaces its length by $`\min \|y\| N^s` ({forward}`TauCeti.norm_truncPow`). -/
 noncomputable def truncPow (N : ℝ≥0) (s : ℝ) (y : E) : E :=
   ((min ‖y‖ N ^ s / ‖y‖ : ℝ) : 𝕜) • y
 
@@ -104,12 +109,12 @@ theorem truncPow_def (N : ℝ≥0) (s : ℝ) (y : E) :
     truncPow 𝕜 N s y = ((min ‖y‖ N ^ s / ‖y‖ : ℝ) : 𝕜) • y :=
   (rfl)
 
-/-- The truncated power vanishes at `0`. -/
+/-- The truncated power vanishes at $`0`. -/
 @[simp]
 theorem truncPow_zero (N : ℝ≥0) (s : ℝ) : truncPow 𝕜 N s (0 : E) = 0 := by
   simp [truncPow_def]
 
-/-- For `s > 0` the truncated power has length `min ‖y‖ N ^ s`. -/
+/-- For $`s > 0` the truncated power has length $`\min \|y\| N^s`. -/
 theorem norm_truncPow (N : ℝ≥0) {s : ℝ} (hs : 0 < s) (y : E) :
     ‖truncPow 𝕜 N s y‖ = min ‖y‖ N ^ s := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -119,8 +124,8 @@ theorem norm_truncPow (N : ℝ≥0) {s : ℝ} (hs : 0 < s) (y : E) :
     rw [truncPow_def, norm_smul, RCLike.norm_ofReal, abs_of_nonneg (by positivity),
       div_mul_cancel₀ _ hy'.ne']
 
-/-- The truncated power `TauCeti.truncPow`, which replaces the length of `y` by `min ‖y‖ N ^ s`,
-is Lipschitz for `s ≥ 1`, with constant `(2 + s) N ^ (s - 1)`. -/
+/-- The truncated power {name}`TauCeti.truncPow`, which replaces the length of {lean}`y` by
+$`\min \|y\| N^s`, is Lipschitz for $`s \ge 1`, with constant $`(2 + s) N^{s - 1}`. -/
 theorem lipschitzWith_truncPow (N : ℝ≥0) {s : ℝ} (hs : 1 ≤ s) :
     LipschitzWith (2 * N ^ (s - 1) + s.toNNReal * N ^ (s - 1)) (truncPow 𝕜 N s : E → E) := by
   rw [show (truncPow 𝕜 N s : E → E) = fun y ↦ ((min ‖y‖ N ^ s / ‖y‖ : ℝ) : 𝕜) • y from
@@ -159,7 +164,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 open scoped InnerProductSpace
 
-/-- The pairing of `y` with its truncated power is `‖y‖ min ‖y‖ N ^ s`. -/
+/-- The pairing of {lean}`y` with its truncated power is $`\|y\| \min \|y\| N^s`. -/
 theorem inner_truncPow (N : ℝ≥0) (s : ℝ) (y : E) :
     ⟪y, truncPow 𝕜 N s y⟫_𝕜 = ((‖y‖ * min ‖y‖ N ^ s : ℝ) : 𝕜) := by
   rcases eq_or_ne y 0 with rfl | hy

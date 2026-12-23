@@ -13,6 +13,9 @@ import TauCeti.MeasureTheory.Integral.Hardy
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Cumulative
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar.PrefixIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From mean representations to the K-method
@@ -23,26 +26,28 @@ The weighted Hardy inequalities then control the K-method norm by the two weight
 of a representation with the same exponent. Taking the infimum over representations gives
 the continuous inclusion of the diagonal second mean domain into the K-method domain.
 
-For `0 < θ < 1`, the exponents `1 ≤ p₀ ≤ ∞` and `p₁ = ∞`, and `1 / p = (1 - θ) / p₀`, the
-`K`-method norm of `(X₀, X₁)_{θ,p}` is at most `2 max(θ⁻¹, (1 - θ)⁻¹)` times the second mean with
-exponents `p₀` and `∞` (`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_top`). For
-`p₀ = ∞` this is the diagonal case. For finite `p₀`, a representation `u` of `x` with
-`‖t ^ (1 - θ) u‖_{L^∞(X₁)} ≤ β` gives
-`‖x‖_{θ,p} ≤ 2 (β / (1 - θ)) ^ θ θ ^ (θ - 1) ‖t ^ (-θ) u‖_{L^{p₀}(X₀)} ^ (1 - θ)`
-(`TauCeti.CompatibleCouple.IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le`).
+For $`0 < \theta < 1`, the exponents $`1 \le p_0 \le \infty` and $`p_1 = \infty`, and
+$`1 / p = (1 - \theta) / p_0`, the $`K`-method norm of $`(X_0, X_1)_{\theta,p}` is at most
+$`2 \max(\theta^{-1}, (1 - \theta)^{-1})` times the second mean with exponents $`p_0` and $`\infty`
+({forward}`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_top`). For $`p_0 = \infty` this is
+the diagonal case. For finite $`p_0`, a representation $`u` of $`x` with
+$`\|t^{1 - \theta} u\|_{L^{\infty}(X_1)} \le \beta` gives
+$`\|x\|_{\theta,p} \le 2 (\beta / (1 - \theta))^{\theta} \theta^{\theta - 1} \|t^{-\theta} u\|_{L^{p_0}(X_0)}^{1 - \theta}`
+({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le`).
 
-The construction used here splits the representation at a point depending on `u` and `t`: with
-`a(s) = ∫₀ˢ ‖u(r)‖_{X₀} dr / r` and `c = β / (1 - θ)`, a split at any `s` with
-`s ^ (1 - θ) a(s) > c t` gives `K(t, x) ≤ 2 a(s)`. The power identity for prefix integrals
-(`TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`), an exchange of the integrals in `t` and `r`,
-Hölder's inequality and the prefix Hardy inequality
-(`TauCeti.lintegral_rpow_neg_mul_setLIntegral_Ioc_rpow_mul_le`) then bound `‖x‖_{θ,p} ^ p`.
+The construction used here splits the representation at a point depending on $`u` and $`t`: with
+$`a(s) = \int_0^s \|u(r)\|_{X_0} dr / r` and $`c = \beta / (1 - \theta)`, a split at any $`s` with
+$`s^{1 - \theta} a(s) > c t` gives $`K(t, x) \le 2 a(s)`. The power identity for prefix integrals
+({name}`TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`), an exchange of the integrals in $`t` and
+$`r`, Hölder's inequality and the prefix Hardy inequality
+({name}`TauCeti.lintegral_rpow_neg_mul_setLIntegral_Ioc_rpow_mul_le`) then bound
+$`\|x\|_{\theta,p}^p`.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3.
 -/
 
@@ -80,9 +85,9 @@ theorem IsMeanRepresentation.ofReal_kFunctional_le (hu : C.IsMeanRepresentation 
         exact ENNReal.ofReal_le_ofReal (kFunctional_le ht.le hx)
     _ ≤ _ := add_le_add h₀ (mul_le_mul_right h₁ _)
 
-/-- The K-functional at `t` is bounded by the prefix integral of the first endpoint norm up to
-any split point `s` plus `t` times the tail integral of the second endpoint norm from `s` on, for
-any mean representation. -/
+/-- The K-functional at {lean}`t` is bounded by the prefix integral of the first endpoint norm up to
+any split point {lean}`s` plus {lean}`t` times the tail integral of the second endpoint norm from
+{lean}`s` on, for any mean representation. -/
 theorem IsMeanRepresentation.ofReal_kFunctional_le_prefix_add_tail
     (hu : C.IsMeanRepresentation u x) {t : ℝ} (ht : 0 < t) (s : ℝ) :
     ENNReal.ofReal (C.kFunctional t x) ≤
@@ -99,9 +104,9 @@ theorem IsMeanRepresentation.ofReal_kFunctional_le_prefix_add_tail
       exact add_le_add le_rfl (mul_le_mul_right (lintegral_mono_set (μ := multHaar)
         (f := fun r ↦ ‖C.interSnd (u r)‖ₑ) Ioi_subset_Ici_self) _)
 
-/-- A mean representation with a common exponent `p ≥ 1` controls the K-method norm by
-`θ⁻¹` times its first weighted norm plus `(1 - θ)⁻¹` times its second weighted norm.
-This includes `p = ∞` and allows either weighted norm to be infinite. -/
+/-- A mean representation with a common exponent $`p \ge 1` controls the K-method norm by
+$`\theta^{-1}` times its first weighted norm plus $`(1 - \theta)^{-1}` times its second weighted
+norm. This includes $`p = \infty` and allows either weighted norm to be infinite. -/
 theorem IsMeanRepresentation.kMethodENorm_le (hu : C.IsMeanRepresentation u x)
     {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     C.kMethodENorm θ p x ≤ ENNReal.ofReal θ⁻¹ * C.meanENormFst θ p u +
@@ -134,7 +139,7 @@ theorem IsMeanRepresentation.kMethodENorm_le (hu : C.IsMeanRepresentation u x)
             (congrArg (ENNReal.ofReal (1 - θ)⁻¹ * ·) (meanENormSnd_eq_eLpNorm_eNorm θ p u).symm))
 
 /-- The K-method norm is controlled by the diagonal second mean, uniformly over all
-`1 ≤ p ≤ ∞`, with constant `θ⁻¹ + (1 - θ)⁻¹`. -/
+$`1 \le p \le \infty`, with constant $`\theta^{-1} + (1 - \theta)^{-1}`. -/
 theorem kMethodENorm_le_secondMean (hθ : θ ∈ Ioo 0 1) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (x : C.SumSpace) :
     C.kMethodENorm θ p x ≤ ENNReal.ofReal (θ⁻¹ + (1 - θ)⁻¹) * C.secondMean θ p p x := by
@@ -151,10 +156,10 @@ theorem kMethodENorm_le_secondMean (hθ : θ ∈ Ioo 0 1) {p : ℝ≥0∞} (hp :
 
 /-! ### An infinite second exponent -/
 
-/-- **Balancing the split.** Let `θ < 1` and `P > 1`, and let `a(s) = ∫₀ˢ ψ(r) dr / r` be finite
-for every `s` and nonzero for some `s`. If `k ≤ 2 a(s)` for every `s > 0` with
-`s ^ (1 - θ) a(s) > c t`, then `k ^ P ≤ 2 ^ P P ∫ a ^ (P - 1) ψ dr / r`, integrated over the
-`r > 0` with `r ^ (1 - θ) a(r) ≤ c t`. -/
+/-- *Balancing the split.* Let $`\theta < 1` and $`P > 1`, and let $`a(s) = \int_0^s \psi(r) dr / r`
+be finite for every $`s` and nonzero for some $`s`. If $`k \le 2 a(s)` for every $`s > 0` with
+$`s^{1 - \theta} a(s) > c t`, then $`k^P \le 2^P P \int a^{P - 1} \psi dr / r`, integrated over the
+$`r > 0` with $`r^{1 - \theta} a(r) \le c t`. -/
 private theorem rpow_le_setLIntegral_of_le_two_mul_of_lt {θ : ℝ} {ψ : ℝ → ℝ≥0∞}
     (hψ : AEMeasurable ψ multHaar) (hθ : θ < 1) {c P t : ℝ} (hP : 1 < P)
     (hfin : ∀ s, ∫⁻ r in Ioc 0 s, ψ r ∂multHaar ≠ ⊤)
@@ -205,9 +210,10 @@ private theorem rpow_le_setLIntegral_of_le_two_mul_of_lt {θ : ℝ} {ψ : ℝ �
         mul_le_mul_right (mul_le_mul_right (lintegral_mono_set hsub) _) _
     _ = _ := by ring
 
-/-- The pointwise identity behind the exchange of integrals: for `r > 0`, `P₀ = (1 - θ) P ≥ 1` and
-finite `y`, `y ^ (P - 1) z (r ^ (1 - θ) y) ^ (-θ P) ≤ (r ^ (-θ) y) ^ (P₀ - 1) r ^ (-θ) z`, with
-equality unless `y = 0`. -/
+/-- The pointwise identity behind the exchange of integrals: for $`r > 0`,
+$`P_0 = (1 - \theta) P \ge 1` and finite {lean}`y`,
+$`y^{P - 1} z (r^{1 - \theta} y)^{-\theta P} \le (r^{-\theta} y)^{P_0 - 1} r^{-\theta} z`, with
+equality unless $`y = 0`. -/
 private theorem rpow_sub_one_mul_mul_rpow_neg_le {θ r P P₀ : ℝ} (hr : 0 < r) (hP : 1 < P)
     (hP₀ : 1 ≤ P₀) (hP₀P : P₀ = (1 - θ) * P) {y : ℝ≥0∞} (hy : y ≠ ⊤) (z : ℝ≥0∞) :
     y ^ (P - 1) * z * (ENNReal.ofReal (r ^ (1 - θ)) * y) ^ (-(θ * P)) ≤
@@ -236,10 +242,10 @@ private theorem rpow_sub_one_mul_mul_rpow_neg_le {θ r P P₀ : ℝ} (hr : 0 < r
           ← Real.rpow_mul hr.le]
         ring
 
-/-- **Exchanging the integrals.** For `θ > 0`, `c > 0`, `P > 1` and `P₀ = (1 - θ) P ≥ 1`, the
-integral against `t ^ (-θ P) dt / t` of the integrals over the sets of
-`rpow_le_setLIntegral_of_le_two_mul_of_lt` is at most `c ^ (θ P) / (θ P)` times
-`∫ (r ^ (-θ) a(r)) ^ (P₀ - 1) r ^ (-θ) ψ(r) dr / r`. -/
+/-- *Exchanging the integrals.* For $`\theta > 0`, $`c > 0`, $`P > 1` and
+$`P_0 = (1 - \theta) P \ge 1`, the integral against $`t^{-\theta P} dt / t` of the integrals over
+the sets of {name}`rpow_le_setLIntegral_of_le_two_mul_of_lt` is at most $`c^{\theta P} / (\theta P)`
+times $`\int (r^{-\theta} a(r))^{P_0 - 1} r^{-\theta} \psi(r) dr / r`. -/
 private theorem lintegral_rpow_mul_setLIntegral_le {θ : ℝ} {ψ : ℝ → ℝ≥0∞}
     (hψ : AEMeasurable ψ multHaar) (hθ : 0 < θ) {c P P₀ : ℝ} (hc : 0 < c) (hP : 1 < P)
     (hP₀ : 1 ≤ P₀)
@@ -270,8 +276,8 @@ private theorem lintegral_rpow_mul_setLIntegral_le {θ : ℝ} {ψ : ℝ → ℝ�
   exact mul_le_mul_right ((mul_comm _ _).trans_le
     (rpow_sub_one_mul_mul_rpow_neg_le hr hP hP₀ hP₀P (hfin r) _)) _
 
-/-- The constant of `IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le`: with
-`P₀ = (1 - θ) P`, both sides are `2 ^ P c ^ (θ P) θ ^ (-P₀) α ^ P₀`. -/
+/-- The constant of {forward}`IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le`: with
+$`P_0 = (1 - \theta) P`, both sides are $`2^P c^{\theta P} \theta^{-P_0} \alpha^P_0`. -/
 private theorem two_rpow_mul_mul_eq_rpow {θ c α P P₀ : ℝ} (hθ : θ ∈ Ioo 0 1) (hc : 0 < c)
     (hα : 0 < α) (hP : 0 < P) (hP₀ : 1 ≤ P₀) (hP₀P : P₀ = (1 - θ) * P) :
     2 ^ P * ENNReal.ofReal P * (ENNReal.ofReal (c ^ (θ * P) / (θ * P)) *
@@ -303,8 +309,9 @@ private theorem two_rpow_mul_mul_eq_rpow {θ c α P P₀ : ℝ} (hθ : θ ∈ Io
         rw [hreal, ENNReal.ofReal_rpow_of_nonneg hα.le (by linarith),
           ← ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity) hP.le]
 
-/-- The exponent `p` with `1 / p = (1 - θ) / p₀`, for `0 < θ < 1` and `1 ≤ p₀ < ∞`, is finite and
-nonzero, and `p₀ = (1 - θ) p > 1 - θ` with `p > 1`. -/
+/-- The exponent {lean}`p` with $`1 / p = (1 - \theta) / p_0`, for $`0 < \theta < 1` and
+$`1 \le p_0 < \infty`, is finite and nonzero, and $`p_0 = (1 - \theta) p > 1 - \theta` with
+$`p > 1`. -/
 private theorem exponent_ne_zero_and_ne_top_and_toReal_eq_and_one_lt {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
     {p₀ p : ℝ≥0∞} (hp₀ : 1 ≤ p₀)
     (hp₀top : p₀ ≠ ⊤) (hp : (p⁻¹).toReal = (1 - θ) * (p₀⁻¹).toReal) :
@@ -322,10 +329,10 @@ private theorem exponent_ne_zero_and_ne_top_and_toReal_eq_and_one_lt {θ : ℝ} 
     linarith
   exact ⟨hp0, hptop, hP₀P, by nlinarith [hθ.1]⟩
 
-/-- **The balanced split.** With `‖t ^ (1 - θ) u‖_{L^∞(X₁)} ≤ β` and `c = β / (1 - θ)`, if the
-split point `s > 0` has `s ^ (1 - θ) a(s) > c t`, where `a(s) = ∫₀ˢ ‖u(r)‖_{X₀} dr / r`, then
-`K(t, x) ≤ 2 a(s)`: the tail term `t ∫_s^∞ ‖u(r)‖_{X₁} dr / r ≤ c t s ^ (θ - 1)` is at most
-`a(s)`. -/
+/-- *The balanced split.* With $`\|t^{1 - \theta} u\|_{L^{\infty}(X_1)} \le \beta` and
+$`c = \beta / (1 - \theta)`, if the split point $`s > 0` has $`s^{1 - \theta} a(s) > c t`, where
+$`a(s) = \int_0^s \|u(r)\|_{X_0} dr / r`, then $`K(t, x) \le 2 a(s)`: the tail term
+$`t \int_s^{\infty} \|u(r)\|_{X_1} dr / r \le c t s^{\theta - 1}` is at most $`a(s)`. -/
 private theorem IsMeanRepresentation.ofReal_kFunctional_le_two_mul
     (hu : C.IsMeanRepresentation u x) {θ : ℝ} (hθ : θ < 1) {β c : ℝ}
     (hB : C.meanENormSnd θ ⊤ u ≤ ENNReal.ofReal β) {t s : ℝ} (ht : 0 < t) (hs0 : 0 < s)
@@ -358,10 +365,12 @@ private theorem IsMeanRepresentation.ofReal_kFunctional_le_two_mul
         hu.ofReal_kFunctional_le_prefix_add_tail ht s
     _ ≤ _ := (add_le_add le_rfl htail).trans_eq (two_mul _).symm
 
-/-- **The K-method norm against a mean representation with second exponent `∞`.** Let
-`0 < θ < 1`, `1 ≤ p₀ < ∞` and `1 / p = (1 - θ) / p₀`. If `x = ∫ u(t) dt / t` with
-`‖t ^ (1 - θ) u‖_{L^∞(X₁)} ≤ β` for some `β ≥ 0`, then
-`‖x‖_{θ,p} ≤ 2 (β / (1 - θ)) ^ θ θ ^ (θ - 1) ‖t ^ (-θ) u‖_{L^{p₀}(X₀)} ^ (1 - θ)`. -/
+/-- *The K-method norm against a mean representation with second exponent $`\infty`.* Let
+$`0 < \theta < 1`, $`1 \le p_0 < \infty` and $`1 / p = (1 - \theta) / p_0`. If
+$`x = \int u(t) dt / t` with $`\|t^{1 - \theta} u\|_{L^{\infty}(X_1)} \le \beta` for some
+$`\beta \ge 0`, then
+$`\|x\|_{\theta,p} \le 2 (\beta / (1 - \theta))^{\theta} \theta^{\theta - 1} \|t^{-\theta} u\|_{L^{p_0}(X_0)}^{1 - \theta}`.
+-/
 theorem IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le
     (hu : C.IsMeanRepresentation u x) {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {p₀ p : ℝ≥0∞} (hp₀ : 1 ≤ p₀)
     (hp₀top : p₀ ≠ ⊤)
@@ -451,9 +460,10 @@ theorem IsMeanRepresentation.kMethodENorm_le_of_meanENormSnd_top_le
   rw [hAα]
   exact two_rpow_mul_mul_eq_rpow ⟨hθ0, hθ1⟩ hc hα hPpos hP₀ hP₀P
 
-/-- **The K-method norm is controlled by the second mean with second exponent `∞`.** For
-`0 < θ < 1`, `1 ≤ p₀ ≤ ∞` and `1 / p = (1 - θ) / p₀`, the `K`-method norm of `(X₀, X₁)_{θ,p}` is
-at most `2 max(θ⁻¹, (1 - θ)⁻¹)` times the second mean with exponents `p₀` and `∞`. -/
+/-- *The K-method norm is controlled by the second mean with second exponent $`\infty`.* For
+$`0 < \theta < 1`, $`1 \le p_0 \le \infty` and $`1 / p = (1 - \theta) / p_0`, the $`K`-method norm
+of $`(X_0, X_1)_{\theta,p}` is at most $`2 \max(\theta^{-1}, (1 - \theta)^{-1})` times the second
+mean with exponents {lean}`p₀` and $`\infty`. -/
 theorem kMethodENorm_le_secondMean_top {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {p₀ p : ℝ≥0∞} (hp₀ : 1 ≤ p₀)
     (hp : (p⁻¹).toReal = (1 - θ) * (p₀⁻¹).toReal) (x : C.SumSpace) :
     C.kMethodENorm θ p x ≤ ENNReal.ofReal (2 * max θ⁻¹ (1 - θ)⁻¹) * C.secondMean θ p₀ ⊤ x := by

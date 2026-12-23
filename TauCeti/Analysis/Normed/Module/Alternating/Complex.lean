@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 public import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.AlmostComplexType
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Uncurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex contractions and coefficients of real one-forms
 
-`ContinuousAlternatingMap.apply_const_complex` evaluates a real one-form on a complex vector
-using its coefficients on the real basis `(1, I)`. It identifies differential-form line
+{forward}`ContinuousAlternatingMap.apply_const_complex` evaluates a real one-form on a complex
+vector using its coefficients on the real basis $`(1, I)`. It identifies differential-form line
 integrands with their coordinate expressions.
 
-`ContinuousAlternatingMap.holCurry` is the output-scaled contraction `ι_v - I • ι_{I • v}`,
-bundled as a continuous complex-bilinear map in the vector and the form.
-`ContinuousAlternatingMap.alternatizeUncurryFin_holCurry_comp` gives its anticommutation
-with alternation of a conjugate-linear family.
+{forward}`ContinuousAlternatingMap.holCurry` is the output-scaled contraction
+$`\iota_v - I \cdot \iota_{I \cdot v}`, bundled as a continuous complex-bilinear map in the vector
+and the form. {forward}`ContinuousAlternatingMap.alternatizeUncurryFin_holCurry_comp` gives its
+anticommutation with alternation of a conjugate-linear family.
 
-`ContinuousAlternatingMap.IsOfType.holCurry` gives the type shift on each fibre, and
-`ContinuousAlternatingMap.IsOfType.sum_pairedWedge_holCurry_apply` is the coordinate Euler
+{forward}`ContinuousAlternatingMap.IsOfType.holCurry` gives the type shift on each fibre, and
+{forward}`ContinuousAlternatingMap.IsOfType.sum_pairedWedge_holCurry_apply` is the coordinate Euler
 identity.
 -/
 
@@ -31,7 +34,7 @@ public section
 namespace ContinuousAlternatingMap
 
 /-- A real one-form on the complex plane evaluates on a vector using its coefficients on
-the real basis `(1, I)`. -/
+the real basis $`(1, I)`. -/
 theorem apply_const_complex {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (α : ℂ [⋀^Fin 1]→L[ℝ] F) (v : ℂ) :
     α (fun _ ↦ v) = v.re • α (fun _ ↦ 1) + v.im • α (fun _ ↦ Complex.I) := by
@@ -47,8 +50,10 @@ open Complex
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] {k : ℕ}
 
-/-- The output-scaled contraction `φ ↦ ι_v φ - I • ι_{I • v} φ`, as a complex-linear map in the
-vector with values in real-linear maps of the form: twice the complex-linear part of currying. -/
+/-- The output-scaled contraction
+$`\varphi \mapsto \iota_v \varphi - I \cdot \iota_{I \cdot v} \varphi`, as a complex-linear map in
+the vector with values in real-linear maps of the form: twice the complex-linear part of currying.
+-/
 private noncomputable def holCurryAux :
     E →L[ℂ] (E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] E [⋀^Fin k]→L[ℝ] F :=
   (2 : ℝ) • ContinuousLinearMap.complexLinearPart (E := E)
@@ -59,7 +64,8 @@ private theorem holCurryAux_apply (v : E) (φ : E [⋀^Fin (k + 1)]→L[ℝ] F) 
     holCurryAux v φ = φ.curryLeft v - I • φ.curryLeft (I • v) := by
   simp [holCurryAux, smul_smul]
 
-/-- The output-scaled contraction `φ ↦ ι_v φ - I • ι_{I • v} φ`, as a continuous
+/-- The output-scaled contraction
+$`\varphi \mapsto \iota_v \varphi - I \cdot \iota_{I \cdot v} \varphi`, as a continuous
 complex-bilinear map in the vector and the form. -/
 noncomputable def holCurry :
     E →L[ℂ] (E [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℂ] E [⋀^Fin k]→L[ℝ] F where
@@ -81,7 +87,7 @@ noncomputable def holCurry :
       ContinuousLinearMap.restrictScalars_complexOfMapISmul] using
       (holCurryAux (E := E) (F := F) (k := k)).continuous
 
-/-- Evaluation of the holomorphic contraction, with `I` acting on the output. -/
+/-- Evaluation of the holomorphic contraction, with {name}`I` acting on the output. -/
 theorem holCurry_apply (v : E) (φ : E [⋀^Fin (k + 1)]→L[ℝ] F) :
     holCurry v φ = φ.curryLeft v - I • φ.curryLeft (I • v) := by
   rw [← holCurryAux_apply]
@@ -101,8 +107,8 @@ theorem IsOfType.holCurry {p q : ℕ} {φ : E [⋀^Fin (k + 1)]→L[ℝ] F}
   simpa only [_root_.smul_apply, ContinuousLinearMap.id_apply,
     ← curryLeft_eq_curryLeftTopological, ← holCurry_apply] using h
 
-/-- The coordinate wedges of the holomorphic contractions of a type `(p,q)` alternating map
-sum to `2 p` times that map. -/
+/-- The coordinate wedges of the holomorphic contractions of a type $`(p,q)` alternating map
+sum to {lean}`2 * p` times that map. -/
 theorem IsOfType.sum_pairedWedge_holCurry_apply {ι : Type*} [DecidableEq ι] [Fintype ι]
     {p q : ℕ} {φ : (ι → ℂ) [⋀^Fin (k + 1)]→L[ℝ] F}
     (hφ : φ.IsOfType (I • ContinuousLinearMap.id ℝ (ι → ℂ)) p q) :

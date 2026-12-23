@@ -10,47 +10,56 @@ public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.Normed.Interpolation.Rescale
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex method between the real methods of exponents `1` and `∞`
+# The complex method between the real methods of exponents $`1` and $`\infty`
 
-For a compatible couple `(X₀, X₁)` of complex normed spaces and `0 ≤ θ ≤ 1`, the complex
-interpolation space `[X₀, X₁]_θ` lies between the real interpolation spaces of the `K`-method with
-second exponents `1` and `∞`:
+For a compatible couple $`(X_0, X_1)` of complex normed spaces and $`0 \le \theta \le 1`, the
+complex interpolation space $`[X_0, X_1]_{\theta}` lies between the real interpolation spaces of the
+$`K`-method with second exponents $`1` and $`\infty`:
 
-`(X₀, X₁)_{θ,1} ⊆ [X₀, X₁]_θ ⊆ (X₀, X₁)_{θ,∞}`,
+$`(X_0, X_1)_{\theta,1} \subseteq [X_0, X_1]_{\theta} \subseteq (X_0, X_1)_{\theta,\infty}`,
 
-both inclusions being continuous and the identity on the underlying elements of `X₀ + X₁`. The
-first inclusion needs `X₀` and `X₁` to be complete. These are the inclusions of Peetre's
-comparison of the two methods for the Fourier type `1`, which every Banach space has; together
+both inclusions being continuous and the identity on the underlying elements of $`X_0 + X_1`. The
+first inclusion needs $`X_0` and $`X_1` to be complete. These are the inclusions of Peetre's
+comparison of the two methods for the Fourier type $`1`, which every Banach space has; together
 with reiteration they place the complex method among the real ones.
 
-* `ComplexMethodSpace.kFunctional_toSum_le`: `K(t, u) ≤ t ^ θ ‖u‖_θ` for `t > 0`. The
-  `K`-functional at `t` is the norm of the sum space of the rescaled couple `(X₀, t X₁)`, whose
-  complex interpolation norm is `t ^ θ` times that of `(X₀, X₁)`
-  (`ComplexMethodSpace.norm_rescaleEquiv`).
-* `ComplexMethodSpace.toKMethodSpaceTop`: the resulting contraction
-  `[X₀, X₁]_θ →L[ℂ] (X₀, X₁)_{θ,∞}`.
-* `KMethodSpace.toComplexMethodSpace`: for complete `X₀`, `X₁`, the continuous inclusion
-  `(X₀, X₁)_{θ,1} →L[ℂ] [X₀, X₁]_θ`, of norm at most `2 (1 + 2 ^ θ) 2 ^ θ / log 2`
-  (`KMethodSpace.norm_toComplexMethodSpace_le`).
+* {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.kFunctional_toSum_le)}`ComplexMethodSpace.kFunctional_toSum_le`:
+  $`K(t, u) \le t^{\theta} \|u\|_{\theta}` for $`t > 0`. The $`K`-functional at $`t` is the norm of
+  the sum space of the rescaled couple $`(X_0, t X_1)`, whose complex interpolation norm is
+  $`t^{\theta}` times that of $`(X_0, X_1)`
+  ({name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_rescaleEquiv)}`ComplexMethodSpace.norm_rescaleEquiv`).
+* {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toKMethodSpaceTop)}`ComplexMethodSpace.toKMethodSpaceTop`:
+  the resulting contraction $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}`, a continuous
+  $`\mathbb{C}`-linear map.
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace.toComplexMethodSpace)}`KMethodSpace.toComplexMethodSpace`:
+  for complete $`X_0`, $`X_1`, the continuous inclusion
+  $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}`, a continuous $`\mathbb{C}`-linear map, of norm
+  at most $`2 (1 + 2^{\theta}) 2^{\theta} / \log 2`
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_toComplexMethodSpace_le)}`KMethodSpace.norm_toComplexMethodSpace_le`).
 
-For the second map, write `x ∈ (X₀, X₁)_{θ,1}` as `x = a₀(s) + a₁(s)` with
-`‖a₀(s)‖ + s ‖a₁(s)‖ ≤ 2 K(s, x)` at the dyadic points `s = 2 ^ n`, `n ∈ ℤ`. The differences
-`d n = a₀(2 ^ (n + 1)) - a₀(2 ^ n) = a₁(2 ^ n) - a₁(2 ^ (n + 1))` lie in `X₀ ∩ X₁`, and the
-log-convexity `‖d‖_θ ≤ ‖d‖_{X₀} ^ (1 - θ) ‖d‖_{X₁} ^ θ`
-(`ComplexMethodSpace.norm_ofInter_le_rpow_mul_rpow`) bounds `‖d n‖_θ` by
-`2 ^ (-n θ) (2 K(2 ^ n, x) + 2 K(2 ^ (n + 1), x))`. On `[2 ^ n, 2 ^ (n + 1))` the integrand
-`t ^ (-θ) K(t, x)` of the `K`-method norm is at least `2 ^ (-θ) 2 ^ (-n θ) K(2 ^ n, x)`
-(`CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm`), so these bounds are summable, and the
-series `∑ₙ d n` converges in `[X₀, X₁]_θ`. Its image in `X₀ + X₁` telescopes to `x`, because
-`a₀(2 ^ n) → 0` as `n → -∞` and `a₁(2 ^ n) → 0` as `n → ∞`.
+For the second map, write $`x \in (X_0, X_1)_{\theta,1}` as $`x = a_0(s) + a_1(s)` with
+$`\|a_0(s)\| + s \|a_1(s)\| \le 2 K(s, x)` at the dyadic points $`s = 2^n`, $`n \in \mathbb{Z}`. The
+differences $`d n = a_0(2^{n + 1}) - a_0(2^n) = a_1(2^n) - a_1(2^{n + 1})` lie in $`X_0 \cap X_1`,
+and the log-convexity $`\|d\|_{\theta} \le \|d\|_{X_0}^{1 - \theta} \|d\|_{X_1}^{\theta}`
+({name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le_rpow_mul_rpow)}`ComplexMethodSpace.norm_ofInter_le_rpow_mul_rpow`)
+bounds $`\|d n\|_{\theta}` by $`2^{-n \theta} (2 K(2^n, x) + 2 K(2^{n + 1}, x))`. On
+$`[2^n, 2^{n + 1})` the integrand $`t^{-\theta} K(t, x)` of the $`K`-method norm is at least
+$`2^{-\theta} 2^{-n \theta} K(2^n, x)`
+({name (full := TauCeti.CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm)}`CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm`),
+so these bounds are summable, and the series $`\sum_n d n` converges in $`[X_0, X_1]_{\theta}`. Its
+image in $`X_0 + X_1` telescopes to $`x`, because $`a_0(2^n) \to 0` as $`n \to -\infty` and
+$`a_1(2^n) \to 0` as $`n \to \infty`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §4.7 (Theorem 4.7.1).
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*,
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_,
   Rend. Sem. Mat. Univ. Padova 42 (1969), 15–26.
 -/
 
@@ -68,12 +77,12 @@ variable {X₀ X₁ V : Type*}
   [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   {C : CompatibleCouple ℂ X₀ X₁ V} {θ : ℝ}
 
-/-! ### From the complex method to `(X₀, X₁)_{θ,∞}` -/
+/-! ### From the complex method to $`(X_0, X_1)_{\theta,\infty}` -/
 
 namespace ComplexMethodSpace
 
-/-- The `K`-functional of an element of `[X₀, X₁]_θ` satisfies `K(t, u) ≤ t ^ θ ‖u‖_θ` for
-`t > 0`. -/
+/-- The $`K`-functional of an element of $`[X_0, X_1]_{\theta}` satisfies
+$`K(t, u) \le t^{\theta} \|u\|_{\theta}` for $`t > 0`. -/
 theorem kFunctional_toSum_le {t : ℝ} (ht : 0 < t) (u : C.ComplexMethodSpace θ) :
     C.kFunctional t (toSum u) ≤ t ^ θ * ‖u‖ := by
   have hb : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 ht.ne'
@@ -88,8 +97,8 @@ theorem kFunctional_toSum_le {t : ℝ} (ht : 0 < t) (u : C.ComplexMethodSpace θ
         norm_toSum_le _
     _ = t ^ θ * ‖u‖ := by rw [norm_rescaleEquiv, hnorm, norm_one, Real.one_rpow, one_mul]
 
-/-- The `K`-method norm with second exponent `∞` is at most the complex interpolation norm:
-`‖u‖_{θ,∞} ≤ ‖u‖_θ`. -/
+/-- The $`K`-method norm with second exponent $`\infty` is at most the complex interpolation norm:
+$`\|u\|_{\theta,\infty} \le \|u\|_{\theta}`. -/
 theorem kMethodENorm_top_toSum_le (u : C.ComplexMethodSpace θ) :
     C.kMethodENorm θ ∞ (toSum u) ≤ ‖u‖ₑ := by
   refine (kMethodENorm_le_eLpNorm_of_le (g := fun _ => ‖u‖) fun t ht => ?_).trans ?_
@@ -101,19 +110,21 @@ theorem kMethodENorm_top_toSum_le (u : C.ComplexMethodSpace θ) :
     refine (eLpNormEssSup_le_of_ae_bound ?_).trans_eq (_root_.ofReal_norm u)
     exact Eventually.of_forall fun _ => (Real.norm_of_nonneg (norm_nonneg u)).le
 
-/-- Every element of `[X₀, X₁]_θ` lies in `(X₀, X₁)_{θ,∞}`. -/
+/-- Every element of $`[X_0, X_1]_{\theta}` lies in $`(X_0, X_1)_{\theta,\infty}`. -/
 theorem toSum_mem_kMethod_top (u : C.ComplexMethodSpace θ) : toSum u ∈ C.kMethod θ ∞ :=
   mem_kMethod_iff.2 ((kMethodENorm_top_toSum_le u).trans_lt eNorm_lt_top)
 
-/-- The real form of `ComplexMethodSpace.kMethodENorm_top_toSum_le`: `‖u‖_{θ,∞} ≤ ‖u‖_θ`. -/
+/-- The real form of {name}`ComplexMethodSpace.kMethodENorm_top_toSum_le`:
+$`\|u\|_{\theta,\infty} \le \|u\|_{\theta}`. -/
 private theorem toReal_kMethodENorm_top_toSum_le (u : C.ComplexMethodSpace θ) :
     (C.kMethodENorm θ ∞ (toSum u)).toReal ≤ ‖u‖ :=
   ENNReal.toReal_le_of_le_ofReal (norm_nonneg u)
     ((kMethodENorm_top_toSum_le u).trans_eq (_root_.ofReal_norm u).symm)
 
-/-- The inclusion `[X₀, X₁]_θ →L[ℂ] (X₀, X₁)_{θ,∞}`, the identity on the underlying elements of the
-sum space (`ComplexMethodSpace.toSumₗ_toKMethodSpaceTop`). It does not increase norms
-(`ComplexMethodSpace.norm_toKMethodSpaceTop_le`). -/
+/-- The inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}`, a continuous
+$`\mathbb{C}`-linear map, the identity on the underlying elements of the sum space
+({forward}`ComplexMethodSpace.toSumₗ_toKMethodSpaceTop`). It does not increase norms
+({forward}`ComplexMethodSpace.norm_toKMethodSpaceTop_le`). -/
 def toKMethodSpaceTop : C.ComplexMethodSpace θ →L[ℂ] C.KMethodSpace θ ∞ :=
   LinearMap.mkContinuous
     { toFun u := KMethodSpace.mk (toSum u) (toSum_mem_kMethod_top u)
@@ -123,32 +134,33 @@ def toKMethodSpaceTop : C.ComplexMethodSpace θ →L[ℂ] C.KMethodSpace θ ∞ 
       rw [one_mul, LinearMap.coe_mk, AddHom.coe_mk, KMethodSpace.norm_mk]
       exact toReal_kMethodENorm_top_toSum_le u
 
-/-- The inclusion `[X₀, X₁]_θ → (X₀, X₁)_{θ,∞}` is the identity on the sum space. -/
+/-- The inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}` is the identity on the sum
+space. -/
 @[simp]
 theorem toSumₗ_toKMethodSpaceTop (u : C.ComplexMethodSpace θ) :
     KMethodSpace.toSumₗ (toKMethodSpaceTop u) = toSum u := by
   simp [toKMethodSpaceTop]
 
-/-- The inclusion `[X₀, X₁]_θ → (X₀, X₁)_{θ,∞}` does not increase norms. -/
+/-- The inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}` does not increase norms. -/
 theorem norm_toKMethodSpaceTop_le (u : C.ComplexMethodSpace θ) : ‖toKMethodSpaceTop u‖ ≤ ‖u‖ := by
   rw [KMethodSpace.norm_def, toSumₗ_toKMethodSpaceTop]
   exact toReal_kMethodENorm_top_toSum_le u
 
-/-- The inclusion `[X₀, X₁]_θ → (X₀, X₁)_{θ,∞}` has norm at most `1`. -/
+/-- The inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}` has norm at most $`1`. -/
 theorem opNorm_toKMethodSpaceTop_le :
     ‖(toKMethodSpaceTop : C.ComplexMethodSpace θ →L[ℂ] C.KMethodSpace θ ∞)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
     rw [one_mul]
     exact norm_toKMethodSpaceTop_le u
 
-/-- The inclusion `[X₀, X₁]_θ → (X₀, X₁)_{θ,∞}` is injective. -/
+/-- The inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}` is injective. -/
 theorem toKMethodSpaceTop_injective :
     Function.Injective (toKMethodSpaceTop : C.ComplexMethodSpace θ → C.KMethodSpace θ ∞) :=
   fun u v h => toSum_injective <| by
     rw [← toSumₗ_toKMethodSpaceTop, h, toSumₗ_toKMethodSpaceTop]
 
-/-- On the intersection, the inclusion `[X₀, X₁]_θ → (X₀, X₁)_{θ,∞}` is compatible with the two
-embeddings of `X₀ ∩ X₁`. -/
+/-- On the intersection, the inclusion $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,\infty}` is
+compatible with the two embeddings of $`X_0 \cap X_1`. -/
 @[simp]
 theorem toKMethodSpaceTop_ofInter (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     toKMethodSpaceTop (ofInter θ x) = KMethodSpace.ofInter θ ∞ hθ x :=
@@ -158,16 +170,16 @@ theorem toKMethodSpaceTop_ofInter (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
 
 end ComplexMethodSpace
 
-/-! ### From `(X₀, X₁)_{θ,1}` to the complex method -/
+/-! ### From $`(X_0, X_1)_{\theta,1}` to the complex method -/
 
 variable (C) in
-/-- The dyadic samples `(2 ^ n) ^ (-θ) K(2 ^ n, x)` of the integrand of the `K`-method norm. -/
+/-- The dyadic samples $`(2^n)^{-\theta} K(2^n, x)` of the integrand of the $`K`-method norm. -/
 private def dyadicSample (θ : ℝ) (x : C.SumSpace) (n : ℤ) : ℝ :=
   ((2 : ℝ) ^ (n : ℝ)) ^ (-θ) * C.kFunctional (2 ^ (n : ℝ)) x
 
-/-- The differences of two near-optimal decompositions `x = a₀ + a₁ = b₀ + b₁` at `s` and `2 s`
-give an element `d = b₀ - a₀ = a₁ - b₁` of `X₀ ∩ X₁` with
-`‖d‖_θ ≤ s ^ (-θ) (2 K(s, x) + 2 K(2 s, x))`. -/
+/-- The differences of two near-optimal decompositions $`x = a_0 + a_1 = b_0 + b_1` at {lean}`s` and
+$`2 s` give an element $`d = b_0 - a_0 = a_1 - b_1` of $`X_0 \cap X_1` with
+$`\|d\|_{\theta} \le s^{-\theta} (2 K(s, x) + 2 K(2 s, x))`. -/
 private theorem norm_ofInter_le_of_decomposition (hθ : θ ∈ Icc 0 1) {s : ℝ} (hs : 0 < s)
     {x : C.SumSpace} {a₀ b₀ : X₀} {a₁ b₁ : X₁}
     (ha : ‖a₀‖ + s * ‖a₁‖ ≤ 2 * C.kFunctional s x)
@@ -201,9 +213,9 @@ private theorem norm_ofInter_le_of_decomposition (hθ : θ ∈ Icc 0 1) {s : ℝ
           ← Real.rpow_add' hB (by rw [sub_add_cancel]; exact one_ne_zero), sub_add_cancel,
           Real.rpow_one, div_eq_inv_mul]
 
-/-- For near-optimal decompositions `x = a₀(s) + a₁(s)` of `x ∈ (X₀, X₁)_{θ,1}`, the dyadic
-differences of `a₀` telescope to `x` in the sum space: `a₀(2 ^ n) → 0` as `n → -∞` and
-`a₀(2 ^ n) → x` as `n → ∞`. -/
+/-- For near-optimal decompositions $`x = a_0(s) + a_1(s)` of $`x \in (X_0, X_1)_{\theta,1}`, the
+dyadic differences of {lean}`a₀` telescope to {lean}`x` in the sum space: $`a_0(2^n) \to 0` as
+$`n \to -\infty` and $`a_0(2^n) \to x` as $`n \to \infty`. -/
 private theorem hasSum_fstToSum_sub (hθ : θ ∈ Icc 0 1) {x : C.SumSpace} {a₀ : ℝ → X₀}
     {a₁ : ℝ → X₁} (ha : ∀ s, 0 < s → C.fstToSum (a₀ s) + C.sndToSum (a₁ s) = x)
     (hale : ∀ s, 0 < s → ‖a₀ s‖ + s * ‖a₁ s‖ ≤ 2 * C.kFunctional s x)
@@ -251,10 +263,10 @@ private theorem hasSum_fstToSum_sub (hθ : θ ∈ Icc 0 1) {x : C.SumSpace} {a�
       _ = 2 * C.dyadicSample θ x n := by rw [dyadicSample]; ring
   simpa using hsum.hasSum_int_add_one_sub htop hbot
 
-/-- The dyadic differences `a₀(2 ^ (n + 1)) - a₀(2 ^ n) = a₁(2 ^ n) - a₁(2 ^ (n + 1))` of
-near-optimal decompositions `x = a₀(s) + a₁(s)` lie in `X₀ ∩ X₁`, and with the
-dyadic samples `w n = (2 ^ n) ^ (-θ) K(2 ^ n, x)` their complex interpolation norm is at most
-`2 w n + 2 * 2 ^ θ * w (n + 1)`. -/
+/-- The dyadic differences $`a_0(2^{n + 1}) - a_0(2^n) = a_1(2^n) - a_1(2^{n + 1})` of
+near-optimal decompositions $`x = a_0(s) + a_1(s)` lie in $`X_0 \cap X_1`, and with the
+dyadic samples $`w n = (2^n)^{-\theta} K(2^n, x)` their complex interpolation norm is at most
+$`2 w n + 2 \cdot 2^{\theta} \cdot w (n + 1)`. -/
 private theorem exists_inter_dyadic (hθ : θ ∈ Icc 0 1) {x : C.SumSpace} {a₀ : ℝ → X₀}
     {a₁ : ℝ → X₁} (ha : ∀ s, 0 < s → C.fstToSum (a₀ s) + C.sndToSum (a₁ s) = x)
     (hale : ∀ s, 0 < s → ‖a₀ s‖ + s * ‖a₁ s‖ ≤ 2 * C.kFunctional s x) (n : ℤ) :
@@ -285,9 +297,9 @@ private theorem exists_inter_dyadic (hθ : θ ∈ Icc 0 1) {x : C.SumSpace} {a�
     _ = 2 * (s ^ (-θ) * C.kFunctional s x) + 2 * (s ^ (-θ) * C.kFunctional (2 * s) x) := by ring
     _ = _ := by rw [h2]; ring
 
-/-- Every `x ∈ (X₀, X₁)_{θ,1}` is the value of an element of `[X₀, X₁]_θ` of norm at most
-`2 (1 + 2 ^ θ) 2 ^ θ / log 2 * ‖x‖_{θ,1}`: the sum of the dyadic differences of near-optimal
-decompositions of `x`. -/
+/-- Every $`x \in (X_0, X_1)_{\theta,1}` is the value of an element of $`[X_0, X_1]_{\theta}` of
+norm at most $`2 (1 + 2^{\theta}) 2^{\theta} / \log 2 \cdot \|x\|_{\theta,1}`: the sum of the dyadic
+differences of near-optimal decompositions of {lean}`x`. -/
 private theorem exists_toSum_eq_and_norm_le [CompleteSpace X₀] [CompleteSpace X₁]
     (hθ : θ ∈ Icc 0 1) {x : C.SumSpace} (hx : x ∈ C.kMethod θ 1) :
     ∃ v : C.ComplexMethodSpace θ, ComplexMethodSpace.toSum v = x ∧
@@ -334,7 +346,8 @@ private theorem exists_toSum_eq_and_norm_le' (hθ : θ ∈ Icc 0 1) (u : C.KMeth
       ‖v‖ ≤ 2 * (1 + 2 ^ θ) * 2 ^ θ / Real.log 2 * ‖u‖ :=
   exists_toSum_eq_and_norm_le hθ (toSumₗ_mem u)
 
-/-- The element of `[X₀, X₁]_θ` with the same value in the sum space as `u ∈ (X₀, X₁)_{θ,1}`. -/
+/-- The element of $`[X_0, X_1]_{\theta}` with the same value in the sum space as
+$`u \in (X_0, X_1)_{\theta,1}`. -/
 private def toComplexMethodSpaceFun (hθ : θ ∈ Icc 0 1) (u : C.KMethodSpace θ 1) :
     C.ComplexMethodSpace θ :=
   (exists_toSum_eq_and_norm_le' hθ u).choose
@@ -347,10 +360,11 @@ private theorem norm_toComplexMethodSpaceFun_le (hθ : θ ∈ Icc 0 1) (u : C.KM
     ‖toComplexMethodSpaceFun hθ u‖ ≤ 2 * (1 + 2 ^ θ) * 2 ^ θ / Real.log 2 * ‖u‖ :=
   (exists_toSum_eq_and_norm_le' hθ u).choose_spec.2
 
-/-- For complete `X₀` and `X₁` and `0 ≤ θ ≤ 1`, the inclusion
-`(X₀, X₁)_{θ,1} →L[ℂ] [X₀, X₁]_θ`, the identity on the underlying elements of the sum space
-(`KMethodSpace.toSum_toComplexMethodSpace`). Its norm is at most `2 (1 + 2 ^ θ) 2 ^ θ / log 2`
-(`KMethodSpace.norm_toComplexMethodSpace_le`). -/
+/-- For complete {lean}`X₀` and {lean}`X₁` and $`0 \le \theta \le 1`, the inclusion
+$`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}`, a continuous $`\mathbb{C}`-linear map, the
+identity on the underlying elements of the sum space
+({forward}`KMethodSpace.toSum_toComplexMethodSpace`). Its norm is at most
+$`2 (1 + 2^{\theta}) 2^{\theta} / \log 2` ({forward}`KMethodSpace.norm_toComplexMethodSpace_le`). -/
 def toComplexMethodSpace (hθ : θ ∈ Icc 0 1) : C.KMethodSpace θ 1 →L[ℂ] C.ComplexMethodSpace θ :=
   LinearMap.mkContinuous
     { toFun := toComplexMethodSpaceFun hθ
@@ -362,36 +376,37 @@ def toComplexMethodSpace (hθ : θ ∈ Icc 0 1) : C.KMethodSpace θ 1 →L[ℂ] 
           RingHom.id_apply, map_smul] }
     (2 * (1 + 2 ^ θ) * 2 ^ θ / Real.log 2) (norm_toComplexMethodSpaceFun_le hθ)
 
-/-- The inclusion `(X₀, X₁)_{θ,1} → [X₀, X₁]_θ` is the identity on the sum space. -/
+/-- The inclusion $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}` is the identity on the sum space.
+-/
 @[simp]
 theorem toSum_toComplexMethodSpace (hθ : θ ∈ Icc 0 1) (u : C.KMethodSpace θ 1) :
     ComplexMethodSpace.toSum (toComplexMethodSpace hθ u) = toSumₗ u := by
   rw [toComplexMethodSpace, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
   exact toSum_toComplexMethodSpaceFun hθ u
 
-/-- The inclusion `(X₀, X₁)_{θ,1} → [X₀, X₁]_θ` multiplies norms by at most
-`2 (1 + 2 ^ θ) 2 ^ θ / log 2`. -/
+/-- The inclusion $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}` multiplies norms by at most
+$`2 (1 + 2^{\theta}) 2^{\theta} / \log 2`. -/
 theorem norm_toComplexMethodSpace_le (hθ : θ ∈ Icc 0 1) (u : C.KMethodSpace θ 1) :
     ‖toComplexMethodSpace hθ u‖ ≤ 2 * (1 + 2 ^ θ) * 2 ^ θ / Real.log 2 * ‖u‖ := by
   rw [toComplexMethodSpace, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
   exact norm_toComplexMethodSpaceFun_le hθ u
 
-/-- The inclusion `(X₀, X₁)_{θ,1} → [X₀, X₁]_θ` has norm at most
-`2 (1 + 2 ^ θ) 2 ^ θ / log 2`. -/
+/-- The inclusion $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}` has norm at most
+$`2 (1 + 2^{\theta}) 2^{\theta} / \log 2`. -/
 theorem opNorm_toComplexMethodSpace_le (hθ : θ ∈ Icc 0 1) :
     ‖(toComplexMethodSpace hθ : C.KMethodSpace θ 1 →L[ℂ] C.ComplexMethodSpace θ)‖ ≤
       2 * (1 + 2 ^ θ) * 2 ^ θ / Real.log 2 :=
   ContinuousLinearMap.opNorm_le_bound _
     (div_nonneg (by positivity) (Real.log_nonneg one_le_two)) (norm_toComplexMethodSpace_le hθ)
 
-/-- The inclusion `(X₀, X₁)_{θ,1} → [X₀, X₁]_θ` is injective. -/
+/-- The inclusion $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}` is injective. -/
 theorem toComplexMethodSpace_injective (hθ : θ ∈ Icc 0 1) :
     Function.Injective (toComplexMethodSpace hθ : C.KMethodSpace θ 1 → C.ComplexMethodSpace θ) :=
   fun u v h => toSumₗ_injective <| by
     rw [← toSum_toComplexMethodSpace hθ, h, toSum_toComplexMethodSpace]
 
-/-- On the intersection, the inclusion `(X₀, X₁)_{θ,1} → [X₀, X₁]_θ` is compatible with the two
-embeddings of `X₀ ∩ X₁`. -/
+/-- On the intersection, the inclusion $`(X_0, X_1)_{\theta,1} \to [X_0, X_1]_{\theta}` is
+compatible with the two embeddings of $`X_0 \cap X_1`. -/
 @[simp]
 theorem toComplexMethodSpace_ofInter (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     toComplexMethodSpace (Ioo_subset_Icc_self hθ) (ofInter θ 1 hθ x) =

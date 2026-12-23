@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.SteinhausSum.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Iterated
 public import Mathlib.MeasureTheory.Group.Circle
 
+set_option doc.verso true
+
 /-!
 # Rademacher bounds on Bochner spaces
 
@@ -19,7 +21,7 @@ The phases may use any invariant probability measure on the unit circle.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Chapter 5 (operator-valued multiplier estimates).
 -/
 

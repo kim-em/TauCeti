@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Module.UMD.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal UMD constants of ℓᵖ direct sums
@@ -16,14 +19,14 @@ coordinate space admits that same bound. Consequently its optimal constant is th
 of the coordinate constants. The index set is arbitrary, including the empty set, and the
 supremum may be infinite. No completeness assumption on the coordinate spaces is required.
 
-These identities allow uniform component estimates to pass to an infinite direct sum and
-allow a family of unbounded component constants to obstruct unconditionality of the sum.
-The scalar phases are those of `CubeBound`, so the statements apply to both real signs and
-complex phases.
+These identities allow uniform component estimates to pass to an infinite direct sum and allow a
+family of unbounded component constants to obstruct unconditionality of the sum. The scalar phases
+are those of {forward_lean (ns := TauCeti.UMD)}`CubeBound`, so the statements apply to both real
+signs and complex phases.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 291–294.
 -/
 

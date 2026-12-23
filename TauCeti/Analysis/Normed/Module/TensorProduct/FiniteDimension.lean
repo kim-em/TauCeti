@@ -9,27 +9,34 @@ public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Approximable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional normed tensor products and dual-tensor operator equivalences
 
-Over a complete nontrivially normed field `𝕜`, finite dimensionality of `E` makes
-`TensorProduct.contractStrongDual 𝕜 E F` a linear equivalence onto `StrongDual 𝕜 E →L[𝕜] F`
-(`TensorProduct.contractStrongDualEquiv`), so both the injective and projective tensor seminorms on
-`E ⊗[𝕜] F` are definite norms, and `TauCeti.ProjectiveTensor.toOperator 𝕜 E F` upgrades to a
-continuous linear equivalence `TauCeti.ProjectiveTensor.toOperatorEquiv`.
+Over a complete nontrivially normed field $`\mathbb{k}`, finite dimensionality of $`E` makes
+{name}`TensorProduct.contractStrongDual` applied to 𝕜, E and F a linear equivalence onto the space
+of continuous $`\mathbb{k}`-linear maps from {name}`StrongDual` 𝕜 E to F
+({forward}`TensorProduct.contractStrongDualEquiv`), so both the injective and projective tensor
+seminorms on $`E \otimes_{\mathbb{k}} F` are definite norms, and
+{name}`TauCeti.ProjectiveTensor.toOperator` applied to 𝕜, E and F upgrades to a continuous linear
+equivalence {forward}`TauCeti.ProjectiveTensor.toOperatorEquiv`.
 
-When `E` and `F` are both finite-dimensional, the projective tensor product `E* ⊗ F` is the dual
-of `E ⊗ F*`: the pairing `⟨φ ⊗ w, v ⊗ ℓ⟩ = φ v * ℓ w` is a continuous linear equivalence
-(`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`).
+When $`E` and $`F` are both finite-dimensional, the projective tensor product $`E^* \otimes F` is
+the dual of $`E \otimes F^*`: the pairing
+$`\langle\varphi \otimes w, v \otimes \mathcal{l}\rangle = \varphi(v) \cdot \mathcal{l}(w)` is a
+continuous linear equivalence ({forward}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`).
 
-Bases `b` of `E` and `c` of `F` give the basis `b i ⊗ c j` of `ProjectiveTensor 𝕜 E F`
-(`TauCeti.ProjectiveTensor.basis`).
+Bases $`b` of $`E` and $`c` of $`F` give the basis $`b i \otimes c j` of
+{name (full := TauCeti.ProjectiveTensor)}`ProjectiveTensor` 𝕜 E F
+({forward}`TauCeti.ProjectiveTensor.basis`).
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, §§2.1, 3.1.
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967, §43.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, §§2.1, 3.1.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967, §43.
 -/
 
 public section
@@ -46,9 +53,10 @@ variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 E F) in
-/-- When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`, the contraction
-`contractStrongDual 𝕜 E F` is a linear equivalence `E ⊗[𝕜] F ≃ₗ[𝕜] StrongDual 𝕜 E →L[𝕜] F`,
-with no finite-dimensionality assumption on `F`. -/
+/-- When {lean}`E` is finite-dimensional over a complete nontrivially normed field {lean}`𝕜`, the
+contraction {lean}`contractStrongDual 𝕜 E F` is a linear equivalence
+{lean}`E ⊗[𝕜] F ≃ₗ[𝕜] StrongDual 𝕜 E →L[𝕜] F`, with no finite-dimensionality assumption on
+{lean}`F`. -/
 noncomputable def contractStrongDualEquiv : E ⊗[𝕜] F ≃ₗ[𝕜] StrongDual 𝕜 E →L[𝕜] F :=
   let c : Module.Dual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E := LinearMap.toContinuousLinearMap
   have : FiniteDimensional 𝕜 (StrongDual 𝕜 E) := LinearEquiv.finiteDimensional c
@@ -66,15 +74,15 @@ noncomputable def contractStrongDualEquiv : E ⊗[𝕜] F ≃ₗ[𝕜] StrongDua
     contractStrongDualEquiv 𝕜 E F u = contractStrongDual 𝕜 E F u :=
   LinearMap.congr_fun contractStrongDualEquiv_toLinearMap u
 
-/-- When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`,
-`contractStrongDual 𝕜 E F` is bijective. -/
+/-- When {lean}`E` is finite-dimensional over a complete nontrivially normed field {lean}`𝕜`,
+{lean}`contractStrongDual 𝕜 E F` is bijective. -/
 theorem contractStrongDual_bijective_of_finiteDimensional :
     Function.Bijective (contractStrongDual 𝕜 E F) :=
   contractStrongDualEquiv_toLinearMap (𝕜 := 𝕜) (E := E) (F := F) ▸
     (contractStrongDualEquiv 𝕜 E F).bijective
 
-/-- Under the finite-dimensional identification `Module.Dual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E`,
-`TensorProduct.toOperator` recovers the algebraic contraction `dualTensorHom 𝕜 E F`. -/
+/-- Under the finite-dimensional identification {lean}`Module.Dual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E`,
+{name}`TensorProduct.toOperator` recovers the algebraic contraction {lean}`dualTensorHom 𝕜 E F`. -/
 theorem toLinearMap_toOperator_congr (v : Module.Dual 𝕜 E ⊗[𝕜] F) :
     (toOperator (TensorProduct.congr
       (LinearMap.toContinuousLinearMap : Module.Dual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E)
@@ -89,16 +97,16 @@ section Normed
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`, the injective
-tensor seminorm on `E ⊗[𝕜] F` vanishes only at `0`. -/
+/-- When {lean}`E` is finite-dimensional over a complete nontrivially normed field {lean}`𝕜`, the
+injective tensor seminorm on $`E \otimes_{\mathbb{k}} F` vanishes only at $`0`. -/
 theorem injectiveSeminorm_eq_zero_iff_of_finiteDimensional_left [FiniteDimensional 𝕜 E]
     {u : E ⊗[𝕜] F} : injectiveSeminorm 𝕜 E F u = 0 ↔ u = 0 := by
   rw [injectiveSeminorm_apply, ContinuousLinearMap.opNorm_zero_iff]
   exact LinearMap.map_eq_zero_iff _
     (contractStrongDual_bijective_of_finiteDimensional (𝕜 := 𝕜) (E := E) (F := F)).injective
 
-/-- When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`, the projective
-tensor seminorm on `E ⊗[𝕜] F` vanishes only at `0`. -/
+/-- When {lean}`E` is finite-dimensional over a complete nontrivially normed field {lean}`𝕜`, the
+projective tensor seminorm on $`E \otimes_{\mathbb{k}} F` vanishes only at $`0`. -/
 theorem projectiveSeminorm_eq_zero_iff_of_finiteDimensional_left [FiniteDimensional 𝕜 E]
     {u : E ⊗[𝕜] F} : projectiveSeminorm 𝕜 E F u = 0 ↔ u = 0 :=
   ⟨fun hu ↦ injectiveSeminorm_eq_zero_iff_of_finiteDimensional_left.1 <|
@@ -111,7 +119,7 @@ end TensorProduct
 
 namespace TauCeti
 
-/-- The projective tensor product of finitely generated seminormed `𝕜`-modules is finitely
+/-- The projective tensor product of finitely generated seminormed {lean}`𝕜`-modules is finitely
 generated. -/
 instance ProjectiveTensor.instModuleFinite {𝕜 E F : Type*} [NormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [Module.Finite 𝕜 E]
@@ -124,21 +132,23 @@ section Basis
 variable {𝕜 E F ι κ : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The basis `(b i ⊗ c j)` of the projective tensor product of `E` and `F` built from a basis `b`
-of `E` and a basis `c` of `F`. -/
+/-- The basis $`(b i \otimes c j)` of the projective tensor product of {lean}`E` and {lean}`F` built
+from a basis {lean}`b` of {lean}`E` and a basis {lean}`c` of {lean}`F`. -/
 noncomputable def ProjectiveTensor.basis (b : Module.Basis ι 𝕜 E) (c : Module.Basis κ 𝕜 F) :
     Module.Basis (ι × κ) 𝕜 (ProjectiveTensor 𝕜 E F) :=
   (b.tensorProduct c).map (ProjectiveTensor.linearEquiv 𝕜 E F).symm
 
-/-- The vector of `ProjectiveTensor.basis b c` at `(i, j)` is the pure tensor `b i ⊗ c j`. -/
+/-- The vector of {lean}`ProjectiveTensor.basis b c` at $`(i, j)` is the pure tensor
+$`b i \otimes c j`. -/
 @[simp]
 theorem ProjectiveTensor.basis_apply (b : Module.Basis ι 𝕜 E) (c : Module.Basis κ 𝕜 F)
     (k : ι × κ) : ProjectiveTensor.basis b c k = ProjectiveTensor.mk (b k.1 ⊗ₜ[𝕜] c k.2) := by
   rw [ProjectiveTensor.basis, Module.Basis.map_apply, Module.Basis.tensorProduct_apply,
     ProjectiveTensor.linearEquiv_symm_apply]
 
-/-- The coordinate of a pure tensor `x ⊗ y` in `ProjectiveTensor.basis b c` at `(i, j)` is the
-product of the coordinates of `x` in `b` at `i` and of `y` in `c` at `j`. -/
+/-- The coordinate of a pure tensor $`x \otimes y` in {lean}`ProjectiveTensor.basis b c` at
+$`(i, j)` is the product of the coordinates of {lean}`x` in {lean}`b` at $`i` and of {lean}`y` in
+{lean}`c` at $`j`. -/
 @[simp]
 theorem ProjectiveTensor.basis_repr_mk_tmul (b : Module.Basis ι 𝕜 E) (c : Module.Basis κ 𝕜 F)
     (x : E) (y : F) (k : ι × κ) :
@@ -155,8 +165,9 @@ section NormedFiniteDimensional
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`, the projective
-tensor seminorm on `ProjectiveTensor 𝕜 E F` is definite, giving a `NormedAddCommGroup` structure. -/
+/-- When {lean}`E` is finite-dimensional over a complete nontrivially normed field {lean}`𝕜`, the
+projective tensor seminorm on {lean}`ProjectiveTensor 𝕜 E F` is definite, giving a
+{name}`NormedAddCommGroup` structure. -/
 noncomputable instance ProjectiveTensor.instNormedAddCommGroupOfFiniteDimensionalLeft
     [FiniteDimensional 𝕜 E] : NormedAddCommGroup (ProjectiveTensor 𝕜 E F) :=
   NormedAddCommGroup.ofSeparation fun _ hu ↦
@@ -191,9 +202,9 @@ private theorem toTensorProduct_toOperatorInvOfBasis {ι : Type*} [DecidableEq �
   rw [← linearEquiv_apply]; simp [toOperatorInvOfBasis, dualTensorHomEquivOfBasis]
 
 variable (𝕜 E F) in
-/-- When `E` is a finite-dimensional normed space over a complete nontrivially normed field `𝕜`,
-`ProjectiveTensor.toOperator 𝕜 E F` is a continuous linear equivalence onto `E →L[𝕜] F` for any
-seminormed `𝕜`-module `F`. -/
+/-- When {lean}`E` is a finite-dimensional normed space over a complete nontrivially normed field
+{lean}`𝕜`, {lean}`ProjectiveTensor.toOperator 𝕜 E F` is a continuous linear equivalence onto
+{lean}`E →L[𝕜] F` for any seminormed {lean}`𝕜`-module {lean}`F`. -/
 noncomputable def toOperatorEquiv : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) F ≃L[𝕜] E →L[𝕜] F :=
   let b := Module.Basis.ofVectorSpace 𝕜 E
   letI := FiniteDimensional.fintypeBasisIndex b
@@ -239,11 +250,12 @@ variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **The dual of `E ⊗ F*` is `E* ⊗ F`.** For finite-dimensional normed spaces, `φ ⊗ w` pairs
-with `v ⊗ ℓ` to `φ v * ℓ w`
-(`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual_tmul_tmul`). It is Mathlib's algebraic
-`TensorProduct.dualDistribEquiv`, `E* ⊗ F** ≃ (E ⊗ F*)*`, composed with the evaluation
-`F ≃ F**`, all of whose duals are continuous duals by finite-dimensionality. -/
+/-- *The dual of $`E \otimes F^*` is $`E^* \otimes F`.* For finite-dimensional normed spaces,
+$`\varphi \otimes w` pairs with $`v \otimes \mathcal{l}` to $`\varphi(v) \cdot \mathcal{l}(w)`
+({forward}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual_tmul_tmul`). It is Mathlib's
+algebraic {name}`TensorProduct.dualDistribEquiv`,
+$`E^* \otimes F\cdot\cdot \simeq (E \otimes F^*)^*`, composed with the evaluation
+$`F \simeq F\cdot\cdot`, all of whose duals are continuous duals by finite-dimensionality. -/
 noncomputable def dualTensorEquivDualTensorDual :
     ProjectiveTensor 𝕜 (StrongDual 𝕜 E) F ≃L[𝕜]
       StrongDual 𝕜 (ProjectiveTensor 𝕜 E (StrongDual 𝕜 F)) :=
@@ -260,7 +272,7 @@ noncomputable def dualTensorEquivDualTensorDual :
 
 variable {𝕜 E F}
 
-/-- The pairing of `φ ⊗ w` with `v ⊗ ℓ` is `φ v * ℓ w`. -/
+/-- The pairing of $`\varphi \otimes w` with $`v \otimes \mathcal{l}` is {lean}`φ v * ℓ w`. -/
 @[simp]
 theorem dualTensorEquivDualTensorDual_tmul_tmul (φ : StrongDual 𝕜 E) (w : F) (v : E)
     (ℓ : StrongDual 𝕜 F) :

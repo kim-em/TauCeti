@@ -7,44 +7,50 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Bases
 public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `t`-orthogonal families and bases of nonarchimedean normed modules
+# $`t`-orthogonal families and bases of nonarchimedean normed modules
 
-Let `R` be a normed ring, `M` a normed `R`-module and `t` a nonnegative real number. A family
-`e : I → M` is `t`-*orthogonal* (`TauCeti.IsTOrthogonalFamily R t e`) if every finite linear
-combination satisfies
+Let $`R` be a normed ring, $`M` a normed $`R`-module and $`t` a nonnegative real number. A family
+$`e : I \to M` is $`t`-_orthogonal_ ({forward}`TauCeti.IsTOrthogonalFamily` applied to $`R`, $`t`
+and $`e`) if every finite linear combination satisfies
 
-`t * max_{i ∈ s} ‖a i • e i‖ ≤ ‖∑ i ∈ s, a i • e i‖`,
+$`t \cdot \max_{i \in s} \|a(i) \cdot e(i)\| \le \left\|\sum_{i \in s} a(i) \cdot e(i)\right\|`,
 
-with the empty maximum zero. In an ultrametric module the reverse inequality with `t = 1` always
-holds, so `1`-orthogonality is the familiar condition that the norm of a combination is the
-largest norm of its terms (`TauCeti.isTOrthogonalFamily_one_iff`); an orthonormal family is
-`1`-orthogonal. For `0 < t < 1` the condition is the approximate orthogonality with which bases of
+with the empty maximum zero. In an ultrametric module the reverse inequality with $`t = 1` always
+holds, so $`1`-orthogonality is the familiar condition that the norm of a combination is the
+largest norm of its terms ({forward}`TauCeti.isTOrthogonalFamily_one_iff`); an orthonormal family is
+$`1`-orthogonal. For $`0 < t < 1` the condition is the approximate orthogonality with which bases of
 Banach spaces of countable type are built over an arbitrary complete nonarchimedean field, where
 exactly orthogonal bases need not exist.
 
-A `t`-*orthogonal basis* (`TauCeti.IsTOrthogonalBasis R t e`) is a `t`-orthogonal family of
-nonzero vectors with dense span. The main results are:
+A $`t`-_orthogonal basis_ ({forward}`TauCeti.IsTOrthogonalBasis` applied to $`R`, $`t` and $`e`) is
+a $`t`-orthogonal family of nonzero vectors with dense span. The main results are:
 
-* `TauCeti.IsTOrthogonalFamily.mul_iSup_norm_smul_le_of_hasSum`: `t`-orthogonality passes to
-  unconditional sums, `t * ⨆ i, ‖a i • e i‖ ≤ ‖∑' i, a i • e i‖`; together with the
-  ultrametric bound `IsUltrametricDist.norm_tsum_le` this pins the norm of an infinite
-  combination between `t` times the largest norm of its terms and that largest norm;
-* `TauCeti.IsTOrthogonalBasis.exists_hasSum` and `TauCeti.IsTOrthogonalBasis.eq_of_hasSum`:
-  for `t > 0`, over a complete normed ring acting norm-multiplicatively on an ultrametric
-  module, every vector is the unconditional sum of a unique family `a i • e i`;
-* `TauCeti.IsTOrthogonalBasis.toUnconditionalSchauderBasis`: over a complete nontrivially
-  normed field `K`, a `t`-orthogonal basis with `t > 0` is an unconditional Schauder basis in the
-  sense of Mathlib's `UnconditionalSchauderBasis`, whose coordinate functionals satisfy
-  `t * ‖coord i x‖ * ‖e i‖ ≤ ‖x‖` and `‖coord i x‖ * ‖e i‖ → 0` along the cofinite filter.
+* {forward}`TauCeti.IsTOrthogonalFamily.mul_iSup_norm_smul_le_of_hasSum`: $`t`-orthogonality passes
+  to unconditional sums,
+  $`t \cdot \sup_{i} \|a(i) \cdot e(i)\| \le \left\|\sum_{i} a(i) \cdot e(i)\right\|`; together with
+  the ultrametric bound {name}`IsUltrametricDist.norm_tsum_le` this pins the norm of an infinite
+  combination between $`t` times the largest norm of its terms and that largest norm;
+* {forward}`TauCeti.IsTOrthogonalBasis.exists_hasSum` and
+  {forward}`TauCeti.IsTOrthogonalBasis.eq_of_hasSum`: for $`t > 0`, over a complete normed ring
+  acting norm-multiplicatively on an ultrametric module, every vector is the unconditional sum of a
+  unique family $`a i \cdot e i`;
+* {forward}`TauCeti.IsTOrthogonalBasis.toUnconditionalSchauderBasis`: over a complete nontrivially
+  normed field $`K`, a $`t`-orthogonal basis with $`t > 0` is an unconditional Schauder basis in the
+  sense of Mathlib's {name}`UnconditionalSchauderBasis`, whose coordinate functionals satisfy
+  $`t \cdot \|\operatorname{coord}(i, x)\| \cdot \|e(i)\| \le \|x\|` and
+  $`\|\operatorname{coord}(i, x)\| \cdot \|e(i)\| \to 0` along the cofinite filter.
 
-Existence and uniqueness of expansions need neither completeness of `M` nor a discrete
-valuation. Completeness of `M` is used only in `TauCeti.IsTOrthogonalBasis.coord_tsum`, to sum an
-arbitrary family of coefficients with `‖a i‖ * ‖e i‖ → 0`, so that the coordinates identify `M`
-with such families.
-The comparison with Mathlib's Schauder bases lets the general projection theory of
-`GeneralSchauderBasis` apply to `t`-orthogonal bases without being duplicated here.
+Existence and uniqueness of expansions need neither completeness of $`M` nor a discrete valuation.
+Completeness of $`M` is used only in {forward}`TauCeti.IsTOrthogonalBasis.coord_tsum`, to sum an
+arbitrary family of coefficients with $`\|a(i)\| \cdot \|e(i)\| \to 0`, so that the coordinates
+identify $`M` with such families. The comparison with Mathlib's Schauder bases lets the general
+projection theory of {name}`GeneralSchauderBasis` apply to $`t`-orthogonal bases without being
+duplicated here.
 
 ## References
 
@@ -67,42 +73,43 @@ section Defs
 variable [SeminormedRing R] [SeminormedAddCommGroup M] [Module R M]
 
 variable (R) in
-/-- A family `e : I → M` is **`t`-orthogonal** if for every finite linear combination
-`∑ i ∈ s, a i • e i`, the product of `t` with the largest norm `s.sup fun i ↦ ‖a i • e i‖₊` of its
-terms (the empty maximum being zero) is at most the norm of the combination. -/
+/-- A family $`e : I \to M` is *{lean}`t`-orthogonal* if for every finite linear combination
+$`\sum_{i \in s} a(i) \cdot e(i)`, the product of {lean}`t` with the largest norm
+$`\sup_{i \in s} \|a(i) \cdot e(i)\|_{+}` of its terms (the empty maximum being zero) is at most the
+norm of the combination. -/
 def IsTOrthogonalFamily (t : ℝ≥0) (e : I → M) : Prop :=
   ∀ (s : Finset I) (a : I → R), t * (s.sup fun i ↦ ‖a i • e i‖₊) ≤ ‖∑ i ∈ s, a i • e i‖₊
 
-/-- A `t`-orthogonal family is characterized by the lower bound for every finite linear
-combination. This is the introduction and elimination interface for `IsTOrthogonalFamily`. -/
+/-- A {lean}`t`-orthogonal family is characterized by the lower bound for every finite linear
+combination. This is the introduction and elimination interface for {name}`IsTOrthogonalFamily`. -/
 theorem isTOrthogonalFamily_def {t : ℝ≥0} {e : I → M} :
     IsTOrthogonalFamily R t e ↔
       ∀ (s : Finset I) (a : I → R), t * (s.sup fun i ↦ ‖a i • e i‖₊) ≤ ‖∑ i ∈ s, a i • e i‖₊ :=
   Iff.rfl
 
 variable (R) in
-/-- A **`t`-orthogonal basis** of a seminormed module is a `t`-orthogonal family of nonzero
-vectors whose span is dense.
+/-- A *{lean}`t`-orthogonal basis* of a seminormed module is a {lean}`t`-orthogonal family of
+nonzero vectors whose span is dense.
 
-In a seminormed module that is not `T0Space`, nonzero vectors of seminorm zero can prevent
-`t`-orthogonality from implying linear independence (and the family may repeat such a vector).
-When `M` is normed (`NormedAddCommGroup M`), `0 < t`, and `R` acts without zero divisors
-(`[NoZeroSMulDivisors R M]`), linear independence follows from
-`IsTOrthogonalFamily.linearIndependent`. -/
+In a seminormed module that is not {name}`T0Space`, nonzero vectors of seminorm zero can prevent
+{lean}`t`-orthogonality from implying linear independence (and the family may repeat such a vector).
+When {lean}`M` is normed ({lean}`NormedAddCommGroup M`), $`0 < t`, and {lean}`R` acts without zero
+divisors ({lean}`[NoZeroSMulDivisors R M]`), linear independence follows from
+{forward}`IsTOrthogonalFamily.linearIndependent`. -/
 structure IsTOrthogonalBasis (t : ℝ≥0) (e : I → M) : Prop where
-  /-- A `t`-orthogonal basis is a `t`-orthogonal family. -/
+  /-- A {lean}`t`-orthogonal basis is a {lean}`t`-orthogonal family. -/
   isTOrthogonalFamily : IsTOrthogonalFamily R t e
-  /-- The vectors of a `t`-orthogonal basis are nonzero. -/
+  /-- The vectors of a {lean}`t`-orthogonal basis are nonzero. -/
   ne_zero : ∀ i, e i ≠ 0
-  /-- The span of a `t`-orthogonal basis is dense. -/
+  /-- The span of a {lean}`t`-orthogonal basis is dense. -/
   dense_span : Dense (Submodule.span R (Set.range e) : Set M)
 
-/-- Every family is `0`-orthogonal. -/
+/-- Every family is $`0`-orthogonal. -/
 @[simp]
 theorem isTOrthogonalFamily_zero (e : I → M) : IsTOrthogonalFamily R 0 e := fun s a ↦ by
   simp
 
-/-- In an ultrametric module a family is `1`-orthogonal exactly when the norm of every finite
+/-- In an ultrametric module a family is $`1`-orthogonal exactly when the norm of every finite
 linear combination is the largest norm of its terms. -/
 theorem isTOrthogonalFamily_one_iff [IsUltrametricDist M] {e : I → M} :
     IsTOrthogonalFamily R 1 e ↔
@@ -119,19 +126,19 @@ section Seminormed
 
 variable [SeminormedRing R] [SeminormedAddCommGroup M] [Module R M] {t t' : ℝ≥0} {e : I → M}
 
-/-- A `t`-orthogonal family is `t'`-orthogonal for every `t' ≤ t`. -/
+/-- A {lean}`t`-orthogonal family is {lean}`t'`-orthogonal for every $`t' \le t`. -/
 theorem mono (he : IsTOrthogonalFamily R t e) (h : t' ≤ t) : IsTOrthogonalFamily R t' e :=
   fun s a ↦ (mul_le_mul_left h _).trans (he s a)
 
-/-- In a finite linear combination of a `t`-orthogonal family, `t` times the norm of each term
-is at most the norm of the combination. -/
+/-- In a finite linear combination of a {lean}`t`-orthogonal family, {lean}`t` times the norm of
+each term is at most the norm of the combination. -/
 theorem mul_norm_smul_le (he : IsTOrthogonalFamily R t e) {s : Finset I} {i : I} (hi : i ∈ s)
     (a : I → R) : t * ‖a i • e i‖ ≤ ‖∑ j ∈ s, a j • e j‖ := by
   have := (mul_le_mul_right (Finset.le_sup (f := fun j ↦ ‖a j • e j‖₊) hi) t).trans (he s a)
   exact_mod_cast this
 
-/-- The finitely supported version of `IsTOrthogonalFamily.mul_norm_smul_le`: `t` times the norm
-of each term of a finitely supported combination is at most the norm of the combination. -/
+/-- The finitely supported version of {name}`IsTOrthogonalFamily.mul_norm_smul_le`: {lean}`t` times
+the norm of each term of a finitely supported combination is at most the norm of the combination. -/
 theorem mul_norm_smul_le_norm_linearCombination (he : IsTOrthogonalFamily R t e) (c : I →₀ R)
     (i : I) : t * ‖c i • e i‖ ≤ ‖Finsupp.linearCombination R e c‖ := by
   classical
@@ -140,15 +147,16 @@ theorem mul_norm_smul_le_norm_linearCombination (he : IsTOrthogonalFamily R t e)
       fun _ _ ↦ zero_smul R _]
   exact he.mul_norm_smul_le (Finset.mem_insert_self i _) c
 
-/-- Reindexing a `t`-orthogonal family along an injective map gives a `t`-orthogonal family. -/
+/-- Reindexing a {lean}`t`-orthogonal family along an injective map gives a {lean}`t`-orthogonal
+family. -/
 theorem comp (he : IsTOrthogonalFamily R t e) {f : J → I} (hf : Function.Injective f) :
     IsTOrthogonalFamily R t (e ∘ f) := fun s a ↦ by
   simpa [Finset.sum_map, Finset.sup_map, Function.comp_def, hf.extend_apply] using
     he (s.map ⟨f, hf⟩) (Function.extend f a 0)
 
-/-- If scalar multiplication by each fixed element of `R` is continuous
-(`[ContinuousConstSMul R M]`), `e ∘ f` is `t`-orthogonal, and `e` has zero seminorm outside the
-range of `f`, then `e` is `t`-orthogonal. -/
+/-- If scalar multiplication by each fixed element of {lean}`R` is continuous
+({lean}`[ContinuousConstSMul R M]`), $`e \circ f` is {lean}`t`-orthogonal, and {lean}`e` has zero
+seminorm outside the range of {lean}`f`, then {lean}`e` is {lean}`t`-orthogonal. -/
 theorem of_comp_of_norm_eq_zero [ContinuousConstSMul R M] {f : J → I}
     (he : IsTOrthogonalFamily R t (e ∘ f)) (h0 : ∀ i, i ∉ Set.range f → ‖e i‖ = 0) :
     IsTOrthogonalFamily R t e := by
@@ -187,15 +195,15 @@ theorem of_comp_of_norm_eq_zero [ContinuousConstSMul R M] {f : J → I}
     simpa only [add_zero] using ((Inseparable.refl _).add hsep).symm.nnNorm_eq_nnNorm
   exact ((mul_le_mul_right hsup t).trans (he s' (a ∘ f))).trans_eq hsum
 
-/-- The image of a `t`-orthogonal family under a linear isometry is `t`-orthogonal. -/
+/-- The image of a {lean}`t`-orthogonal family under a linear isometry is {lean}`t`-orthogonal. -/
 theorem map [SeminormedAddCommGroup N] [Module R N] (he : IsTOrthogonalFamily R t e)
     (u : M →ₗᵢ[R] N) : IsTOrthogonalFamily R t (u ∘ e) := fun s a ↦ by
   have hterm (i : I) : ‖a i • u (e i)‖₊ = ‖a i • e i‖₊ := by rw [← map_smul, u.nnNorm_map]
   simpa only [Function.comp_apply, hterm, ← map_smul, ← map_sum, u.nnNorm_map] using he s a
 
-/-- **`t`-orthogonality of unconditional sums**: if `x` is the unconditional sum of the
-`a i • e i` for a `t`-orthogonal family `e`, then `t` times the norm of each term is at most
-`‖x‖`. -/
+/-- *{lean}`t`-orthogonality of unconditional sums*: if {lean}`x` is the unconditional sum of the
+{lean}`a i • e i` for a {lean}`t`-orthogonal family {lean}`e`, then {lean}`t` times the norm of each
+term is at most $`\|x\|`. -/
 theorem mul_norm_smul_le_of_hasSum (he : IsTOrthogonalFamily R t e) {a : I → R} {x : M}
     (h : HasSum (fun i ↦ a i • e i) x) (i : I) : t * ‖a i • e i‖ ≤ ‖x‖ := by
   have hT : Tendsto (fun s : Finset I ↦ ‖∑ j ∈ s, a j • e j‖) atTop (𝓝 ‖x‖) := by
@@ -203,9 +211,10 @@ theorem mul_norm_smul_le_of_hasSum (he : IsTOrthogonalFamily R t e) {a : I → R
   exact ge_of_tendsto hT <| (eventually_ge_atTop {i}).mono fun s hs ↦
     he.mul_norm_smul_le (hs (Finset.mem_singleton_self i)) a
 
-/-- **`t`-orthogonality of unconditional sums**, supremum form: if `x` is the unconditional sum
-of the `a i • e i` for a `t`-orthogonal family `e`, then `t * ⨆ i, ‖a i • e i‖ ≤ ‖x‖`. The
-reverse ultrametric bound `‖x‖ ≤ ⨆ i, ‖a i • e i‖` is `IsUltrametricDist.norm_tsum_le`. -/
+/-- *{lean}`t`-orthogonality of unconditional sums*, supremum form: if {lean}`x` is the
+unconditional sum of the $`a i \cdot e i` for a {lean}`t`-orthogonal family {lean}`e`, then
+{lean}`t * ⨆ i, ‖a i • e i‖ ≤ ‖x‖`. The reverse ultrametric bound {lean}`‖x‖ ≤ ⨆ i, ‖a i • e i‖` is
+{name}`IsUltrametricDist.norm_tsum_le`. -/
 theorem mul_iSup_norm_smul_le_of_hasSum (he : IsTOrthogonalFamily R t e) {a : I → R} {x : M}
     (h : HasSum (fun i ↦ a i • e i) x) : t * ⨆ i, ‖a i • e i‖ ≤ ‖x‖ := by
   rcases eq_zero_or_pos t with rfl | ht
@@ -221,8 +230,8 @@ section Normed
 
 variable [SeminormedRing R] [NormedAddCommGroup M] [Module R M] {t : ℝ≥0} {e : I → M}
 
-/-- A `t`-orthogonal family of nonzero vectors with `t > 0` is linearly independent over a ring
-acting without zero divisors. -/
+/-- A {lean}`t`-orthogonal family of nonzero vectors with $`t > 0` is linearly independent over a
+ring acting without zero divisors. -/
 theorem linearIndependent [NoZeroSMulDivisors R M] (he : IsTOrthogonalFamily R t e) (ht : 0 < t)
     (h0 : ∀ i, e i ≠ 0) : LinearIndependent R e := by
   refine linearIndependent_iff'.2 fun s a h i hi ↦ ?_
@@ -231,9 +240,9 @@ theorem linearIndependent [NoZeroSMulDivisors R M] (he : IsTOrthogonalFamily R t
     norm_le_zero_iff.1 (nonpos_of_mul_nonpos_right hle (by exact_mod_cast ht))
   exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_right (h0 i)
 
-/-- **Uniqueness of terms of expansions**: for a `t`-orthogonal family with `t > 0`, two
-unconditional expansions `∑ a i • e i` and `∑ b i • e i` of the same vector have the same
-terms. -/
+/-- *Uniqueness of terms of expansions*: for a {lean}`t`-orthogonal family with $`t > 0`, two
+unconditional expansions {lean}`∑' i, a i • e i` and {lean}`∑' i, b i • e i` of the same vector have
+the same terms. -/
 theorem smul_eq_smul_of_hasSum (he : IsTOrthogonalFamily R t e) (ht : 0 < t) {a b : I → R}
     {x : M} (ha : HasSum (fun i ↦ a i • e i) x) (hb : HasSum (fun i ↦ b i • e i) x) (i : I) :
     a i • e i = b i • e i := by
@@ -248,7 +257,7 @@ end Normed
 
 end IsTOrthogonalFamily
 
-/-- An orthonormal family is `t`-orthogonal for every `t ≤ 1`. -/
+/-- An orthonormal family is {lean}`t`-orthogonal for every $`t \le 1`. -/
 theorem IsOrthonormalFamily.isTOrthogonalFamily [SeminormedRing R] [SeminormedAddCommGroup M]
     [Module R M] {e : I → M} (he : IsOrthonormalFamily R e) {t : ℝ≥0} (ht : t ≤ 1) :
     IsTOrthogonalFamily R t e := by
@@ -256,8 +265,8 @@ theorem IsOrthonormalFamily.isTOrthogonalFamily [SeminormedRing R] [SeminormedAd
   have hterm : ∀ i, ‖a i • e i‖₊ = ‖a i‖₊ := fun i ↦ NNReal.eq (he.norm_smul i (a i))
   simp only [hterm, one_mul, isOrthonormalFamily_def.1 he s a, le_refl]
 
-/-- Over a nontrivial normed ring, an orthonormal basis is a `t`-orthogonal basis for every
-`t ≤ 1`. -/
+/-- Over a nontrivial normed ring, an orthonormal basis is a {lean}`t`-orthogonal basis for every
+$`t \le 1`. -/
 theorem IsOrthonormalBasis.isTOrthogonalBasis [NormedRing R] [Nontrivial R]
     [SeminormedAddCommGroup M] [Module R M] {e : I → M} (he : IsOrthonormalBasis R e) {t : ℝ≥0}
     (ht : t ≤ 1) : IsTOrthogonalBasis R t e where
@@ -268,9 +277,10 @@ theorem IsOrthonormalBasis.isTOrthogonalBasis [NormedRing R] [Nontrivial R]
     exact one_ne_zero (norm_eq_zero.1 h1.symm)
   dense_span := he.dense_span
 
-/-- If `w` is `r`-orthogonal to a submodule `F` (that is, `r * ‖w‖ ≤ ‖w - z‖` for `z ∈ F`) with
-`r ≤ 1`, then in an ultrametric space `r * max ‖c • w‖ ‖z‖ ≤ ‖c • w + z‖` for every scalar `c` and
-every `z ∈ F`. -/
+/-- If {lean}`w` is {lean}`r`-orthogonal to a submodule {lean}`F` (that is,
+$`r \cdot \|w\| \le \|w - z\|` for $`z \in F`) with $`r \le 1`, then in an ultrametric space
+$`r \cdot \max \|c \cdot w\| \|z\| \le \|c \cdot w + z\|` for every scalar {lean}`c` and every
+$`z \in F`. -/
 theorem mul_max_nnnorm_le_nnnorm_smul_add [NormedField K] [SeminormedAddCommGroup M]
     [NormedSpace K M] [IsUltrametricDist M] {F : Submodule K M} {w : M} {r : ℝ≥0} (hr : r ≤ 1)
     (hw : ∀ z ∈ F, r * ‖w‖₊ ≤ ‖w - z‖₊) (c : K) {z : M} (hz : z ∈ F) :
@@ -324,9 +334,9 @@ theorem IsTOrthogonalFamily.finCons [NormedField K] [NormedAddCommGroup M]
       Finset.univ_inter] using h
   exact_mod_cast h'
 
-/-- If each `e N` is `T (N + 1) / T N`-orthogonal to the span of the previous vectors, for a
-non-increasing sequence `T` of positive constants at most one, then in an ultrametric space
-the vectors `e i` with `i < N` form a `T N`-orthogonal family. -/
+/-- If each {lean}`e N` is {lean}`T (N + 1) / T N`-orthogonal to the span of the previous vectors,
+for a non-increasing sequence {lean}`T` of positive constants at most one, then in an ultrametric
+space the vectors $`e(i)` with $`i < N` form a {lean}`T N`-orthogonal family. -/
 theorem isTOrthogonalFamily_Iio_of_mul_nnnorm_le_nnnorm_sub [NormedField K]
     [SeminormedAddCommGroup M] [NormedSpace K M] [IsUltrametricDist M] {e : ℕ → M} {T : ℕ → ℝ≥0}
     (hT : Antitone T) (hT' : ∀ n, 0 < T n ∧ T n ≤ 1)
@@ -375,7 +385,8 @@ theorem isTOrthogonalFamily_Iio_of_mul_nnnorm_le_nnnorm_sub [NormedField K]
 
 namespace IsTOrthogonalBasis
 
-/-- Reindexing a `t`-orthogonal basis along an equivalence gives a `t`-orthogonal basis. -/
+/-- Reindexing a {lean}`t`-orthogonal basis along an equivalence gives a {lean}`t`-orthogonal basis.
+-/
 theorem comp_equiv [SeminormedRing R] [SeminormedAddCommGroup M] [Module R M] {t : ℝ≥0}
     {e : I → M} (he : IsTOrthogonalBasis R t e) (σ : J ≃ I) : IsTOrthogonalBasis R t (e ∘ σ) where
   isTOrthogonalFamily := he.isTOrthogonalFamily.comp σ.injective
@@ -384,9 +395,9 @@ theorem comp_equiv [SeminormedRing R] [SeminormedAddCommGroup M] [Module R M] {t
     rw [σ.surjective.range_comp]
     exact he.dense_span
 
-/-- **Uniqueness of expansions in a `t`-orthogonal basis**: for `t > 0`, over a ring acting
-without zero divisors, two unconditional expansions `∑ a i • e i` and `∑ b i • e i` of the same
-vector have the same coefficients. -/
+/-- *Uniqueness of expansions in a {lean}`t`-orthogonal basis*: for $`t > 0`, over a ring acting
+without zero divisors, two unconditional expansions {lean}`∑' i, a i • e i` and
+{lean}`∑' i, b i • e i` of the same vector have the same coefficients. -/
 theorem eq_of_hasSum [SeminormedRing R] [NormedAddCommGroup M] [Module R M]
     [NoZeroSMulDivisors R M] {t : ℝ≥0} {e : I → M} (he : IsTOrthogonalBasis R t e) (ht : 0 < t)
     {a b : I → R} {x : M} (ha : HasSum (fun i ↦ a i • e i) x)
@@ -401,7 +412,7 @@ section Expansion
 variable [NormedRing R] [NormedAddCommGroup M] [Module R M] [NormSMulClass R M] {t : ℝ≥0}
   {e : I → M}
 
-/-- In a `t`-orthogonal basis with `t > 0`, the coefficient sequences of a Cauchy sequence of
+/-- In a {lean}`t`-orthogonal basis with $`t > 0`, the coefficient sequences of a Cauchy sequence of
 finite linear combinations are Cauchy. -/
 private theorem cauchySeq_apply_of_cauchySeq_linearCombination (he : IsTOrthogonalBasis R t e)
     (ht : 0 < t) {c : ℕ → I →₀ R} (hc : CauchySeq fun n ↦ Finsupp.linearCombination R e (c n))
@@ -418,9 +429,11 @@ private theorem cauchySeq_apply_of_cauchySeq_linearCombination (he : IsTOrthogon
   exact lt_of_mul_lt_mul_right this hei.le
 
 omit [NormSMulClass R M] in
-/-- In an ultrametric module, if `x` lies in the closure of the finite linear combinations of `e`
-and, for some `t > 0`, `t * ‖(a i - d i) • e i‖ ≤ ‖x - Finsupp.linearCombination R e d‖` for
-every finitely supported `d`, then `x` is the unconditional sum of the `a i • e i`. -/
+/-- In an ultrametric module, if {lean}`x` lies in the closure of the finite linear combinations of
+{lean}`e` and, for some $`t > 0`,
+{lean}`∀ (d : I →₀ R) (i : I), t * ‖(a i - d i) • e i‖ ≤ ‖x - Finsupp.linearCombination R e d‖` for
+every finitely supported $`d`, then {lean}`x` is the unconditional sum of the $`a i \cdot e i`.
+-/
 private theorem hasSum_of_forall_mul_norm_sub_smul_le [IsUltrametricDist M] (ht : 0 < t)
     {a : I → R} {x : M} (hx : x ∈ closure (Set.range (Finsupp.linearCombination R e)))
     (h : ∀ (d : I →₀ R) (i : I),
@@ -454,9 +467,9 @@ private theorem hasSum_of_forall_mul_norm_sub_smul_le [IsUltrametricDist M] (ht 
 
 variable [CompleteSpace R] [IsUltrametricDist M]
 
-/-- **Existence of expansions in a `t`-orthogonal basis**: for `t > 0`, over a complete normed
-ring acting norm-multiplicatively on an ultrametric module, every vector `x` is the unconditional
-sum of a family `a i • e i`. Completeness of the module is not needed. -/
+/-- *Existence of expansions in a {lean}`t`-orthogonal basis*: for $`t > 0`, over a complete normed
+ring acting norm-multiplicatively on an ultrametric module, every vector {lean}`x` is the
+unconditional sum of a family $`a i \cdot e i`. Completeness of the module is not needed. -/
 theorem exists_hasSum (he : IsTOrthogonalBasis R t e) (ht : 0 < t) (x : M) :
     ∃ a : I → R, HasSum (fun i ↦ a i • e i) x := by
   set L := Finsupp.linearCombination R e
@@ -477,9 +490,9 @@ theorem exists_hasSum (he : IsTOrthogonalBasis R t e) (ht : 0 < t) (x : M) :
   simpa [L, hc, map_sub] using
     he.isTOrthogonalFamily.mul_norm_smul_le_norm_linearCombination (c n - d) i
 
-/-- **Expansions in a `t`-orthogonal basis**: for `t > 0`, over a complete normed ring acting
+/-- *Expansions in a {lean}`t`-orthogonal basis*: for $`t > 0`, over a complete normed ring acting
 norm-multiplicatively on an ultrametric module, every vector is the unconditional sum of the
-`a i • e i` for exactly one family of coefficients `a`. -/
+$`a i \cdot e i` for exactly one family of coefficients $`a`. -/
 theorem existsUnique_hasSum (he : IsTOrthogonalBasis R t e) (ht : 0 < t) (x : M) :
     ∃! a : I → R, HasSum (fun i ↦ a i • e i) x := by
   have : NoZeroSMulDivisors R M := ⟨fun h ↦ by simpa [norm_smul] using congrArg norm h⟩
@@ -492,7 +505,7 @@ section Schauder
 variable [NontriviallyNormedField K] [CompleteSpace K] [NormedAddCommGroup M] [NormedSpace K M]
   [IsUltrametricDist M] {t : ℝ≥0} {e : I → M}
 
-/-- The coefficients of a vector in a `t`-orthogonal basis, as a linear map to families. -/
+/-- The coefficients of a vector in a {lean}`t`-orthogonal basis, as a linear map to families. -/
 private noncomputable def coeffs (he : IsTOrthogonalBasis K t e) (ht : 0 < t) :
     M →ₗ[K] I → K where
   toFun x := (he.exists_hasSum ht x).choose
@@ -517,10 +530,10 @@ private theorem norm_coeffs_le (he : IsTOrthogonalBasis K t e) (ht : 0 < t) (i :
   rw [← div_eq_inv_mul, le_div_iff₀' hei, mul_assoc, mul_comm ‖e i‖, ← norm_smul]
   exact he.isTOrthogonalFamily.mul_norm_smul_le_of_hasSum (he.hasSum_coeffs ht x) i
 
-/-- **A `t`-orthogonal basis is an unconditional Schauder basis**: for `t > 0`, a `t`-orthogonal
-basis `e` of an ultrametric normed space over a complete nontrivially normed field, with the
-coordinate functionals sending a vector to its coefficients in its unique unconditional
-expansion `∑ i, a i • e i`. -/
+/-- *A {lean}`t`-orthogonal basis is an unconditional Schauder basis*: for $`t > 0`, a
+{lean}`t`-orthogonal basis {lean}`e` of an ultrametric normed space over a complete nontrivially
+normed field, with the coordinate functionals sending a vector to its coefficients in its unique
+unconditional expansion $`\sum_{i} a(i) \cdot e(i)`. -/
 noncomputable def toUnconditionalSchauderBasis (he : IsTOrthogonalBasis K t e) (ht : 0 < t) :
     UnconditionalSchauderBasis I K M where
   basis := e
@@ -534,50 +547,54 @@ noncomputable def toUnconditionalSchauderBasis (he : IsTOrthogonalBasis K t e) (
     simp [he.coeffs_eq_of_hasSum ht h]
   expansion x := by simpa using he.hasSum_coeffs ht x
 
-/-- The coordinates of the Schauder basis attached to `e` are the expansion coefficients. -/
+/-- The coordinates of the Schauder basis attached to {lean}`e` are the expansion coefficients. -/
 private theorem coord_apply (he : IsTOrthogonalBasis K t e) (ht : 0 < t) (i : I) (x : M) :
     (he.toUnconditionalSchauderBasis ht).coord i x = he.coeffs ht x i :=
   rfl
 
-/-- The vectors of the Schauder basis attached to a `t`-orthogonal basis `e` are those of `e`. -/
+/-- The vectors of the Schauder basis attached to a {lean}`t`-orthogonal basis {lean}`e` are those
+of {lean}`e`. -/
 @[simp]
 theorem coe_toUnconditionalSchauderBasis (he : IsTOrthogonalBasis K t e) (ht : 0 < t) :
     ⇑(he.toUnconditionalSchauderBasis ht) = e :=
   (rfl)
 
-/-- **The coordinates of an expansion**: if `x` is the unconditional sum of the `a i • e i`, then
-the coordinates of `x` in the Schauder basis attached to the `t`-orthogonal basis `e` are the
-`a i`. -/
+/-- *The coordinates of an expansion*: if {lean}`x` is the unconditional sum of the
+{lean}`a i • e i`, then the coordinates of {lean}`x` in the Schauder basis attached to the
+{lean}`t`-orthogonal basis {lean}`e` are the {lean}`a i`. -/
 theorem coord_eq_of_hasSum (he : IsTOrthogonalBasis K t e)
     (ht : 0 < t) {a : I → K} {x : M} (h : HasSum (fun i ↦ a i • e i) x) (i : I) :
     (he.toUnconditionalSchauderBasis ht).coord i x = a i := by
   rw [coord_apply, he.coeffs_eq_of_hasSum ht h]
 
-/-- **Coordinate estimate**: the `i`-th coordinate of `x` in the Schauder basis attached to a
-`t`-orthogonal basis `e` satisfies `t * ‖coord i x‖ * ‖e i‖ ≤ ‖x‖`. -/
+/-- *Coordinate estimate*: the {lean}`i`-th coordinate of {lean}`x` in the Schauder basis attached
+to a {lean}`t`-orthogonal basis {lean}`e` satisfies
+$`t \cdot \|\operatorname{coord}(i, x)\| \cdot \|e(i)\| \le \|x\|`. -/
 theorem mul_norm_coord_mul_norm_le (he : IsTOrthogonalBasis K t e) (ht : 0 < t) (i : I)
     (x : M) : t * ‖(he.toUnconditionalSchauderBasis ht).coord i x‖ * ‖e i‖ ≤ ‖x‖ := by
   rw [mul_assoc, ← norm_smul]
   exact he.isTOrthogonalFamily.mul_norm_smul_le_of_hasSum
     ((he.toUnconditionalSchauderBasis ht).expansion x) i
 
-/-- The `i`-th coordinate functional of the Schauder basis attached to a `t`-orthogonal basis `e`
-has operator norm at most `(t * ‖e i‖)⁻¹`. -/
+/-- The {lean}`i`-th coordinate functional of the Schauder basis attached to a {lean}`t`-orthogonal
+basis {lean}`e` has operator norm at most {lean}`(t * ‖e i‖)⁻¹`. -/
 theorem norm_coord_le (he : IsTOrthogonalBasis K t e) (ht : 0 < t)
     (i : I) : ‖(he.toUnconditionalSchauderBasis ht).coord i‖ ≤ (t * ‖e i‖)⁻¹ :=
   LinearMap.mkContinuous_norm_le _ (by positivity) (he.norm_coeffs_le ht i)
 
-/-- **Decay of coordinates**: the coordinates of a vector in the Schauder basis attached to a
-`t`-orthogonal basis `e` satisfy `‖coord i x‖ * ‖e i‖ → 0` along the cofinite filter. -/
+/-- *Decay of coordinates*: the coordinates of a vector in the Schauder basis attached to a
+{lean}`t`-orthogonal basis {lean}`e` satisfy $`\|\operatorname{coord}(i, x)\| \cdot \|e(i)\| \to 0`
+along the cofinite filter. -/
 theorem tendsto_norm_coord_mul_norm (he : IsTOrthogonalBasis K t e) (ht : 0 < t) (x : M) :
     Tendsto (fun i ↦ ‖(he.toUnconditionalSchauderBasis ht).coord i x‖ * ‖e i‖) cofinite
       (𝓝 0) := by
   simpa [norm_smul] using
     ((he.toUnconditionalSchauderBasis ht).expansion x).summable.tendsto_cofinite_zero.norm
 
-/-- **Every null family of coefficients occurs**: in a complete space, if `‖a i‖ * ‖e i‖ → 0`
-along the cofinite filter, then the coordinates of `∑' i, a i • e i` in the Schauder basis
-attached to the `t`-orthogonal basis `e` are the `a i`. -/
+/-- *Every null family of coefficients occurs*: in a complete space, if
+$`\|a(i)\| \cdot \|e(i)\| \to 0` along the cofinite filter, then the coordinates of
+{lean}`∑' i, a i • e i` in the Schauder basis attached to the {lean}`t`-orthogonal basis {lean}`e`
+are the {lean}`a i`. -/
 theorem coord_tsum [CompleteSpace M] (he : IsTOrthogonalBasis K t e)
     (ht : 0 < t) {a : I → K} (ha : Tendsto (fun i ↦ ‖a i‖ * ‖e i‖) cofinite (𝓝 0)) (i : I) :
     (he.toUnconditionalSchauderBasis ht).coord i (∑' j, a j • e j) = a i := by

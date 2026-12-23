@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Multiplier
 
+set_option doc.verso true
+
 /-!
 # Projection decompositions on the closed span of their ranges
 
@@ -18,7 +20,7 @@ The implication from a phase bound to unconditionality does not need completenes
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 273–275.
 -/
 
@@ -175,8 +177,8 @@ section Multipliers
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   (D : ProjectionFamily ι 𝕜 E) [CompleteSpace D.closedSpan]
 
-/-- The multiplier on the closed span has norm at most `C` exactly when all finite ambient
-phase tests have bound `C`. Thus restriction to the closed span loses no constant. -/
+/-- The multiplier on the closed span has norm at most {lean}`C` exactly when all finite ambient
+phase tests have bound {lean}`C`. Thus restriction to the closed span loses no constant. -/
 theorem norm_multiplier_onClosedSpan_le_iff_phase_bound
     (hD : D.onClosedSpan.Unconditional) {C : ℝ≥0} :
     ‖hD.multiplier‖ ≤ C ↔

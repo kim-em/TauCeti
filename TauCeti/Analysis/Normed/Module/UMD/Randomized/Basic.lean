@@ -9,11 +9,14 @@ public import TauCeti.Probability.Martingale.Difference.Finite
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Lp
 import Mathlib.Analysis.LocallyConvex.HahnBanach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Randomized bounds on finite probability filtrations
 
-`TauCeti.UMD.RandomBound` tests either direction of the comparison between a finite
+{forward}`TauCeti.UMD.RandomBound` tests either direction of the comparison between a finite
 martingale difference sum and its independent real-sign randomization. The underlying finite
 probability space has arbitrary atom masses; these tests are distinct from the one-sided
 dyadic tests. Each bound passes separately to finitely representable spaces with exactly the
@@ -26,7 +29,7 @@ arbitrary filtrations is asserted here.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 282–286, and §4.3, pp. 307–309.
 -/
 
@@ -41,9 +44,9 @@ namespace TauCeti.UMD
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- An upper (`true`) or lower (`false`) randomized bound on a Banach space, tested on all finite
-probability filtrations with arbitrary atom masses. Randomization uses independent fair real
-signs. -/
+/-- An upper ({name}`true`) or lower ({name}`false`) randomized bound on a Banach space, tested on
+all finite probability filtrations with arbitrary atom masses. Randomization uses independent fair
+real signs. -/
 def RandomBound (upper : Bool) (p C : ℝ≥0∞) : Prop :=
   ∀ (N : ℕ) (μ : Measure (Fin N)) [IsProbabilityMeasure μ]
     (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N))) (n : ℕ)

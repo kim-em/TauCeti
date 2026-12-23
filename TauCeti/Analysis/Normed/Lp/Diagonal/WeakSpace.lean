@@ -10,18 +10,21 @@ public import TauCeti.Analysis.Normed.Module.WeakSpace.Sphere
 public import TauCeti.Analysis.Normed.Operator.Compact.WeakSpace
 import Mathlib.Analysis.RCLike.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Spheres of diagonal operators in the weak topology
 
-For a bounded scalar family `d` indexed by an infinite type, the diagonal operator
-`lp.diagonalCLM d` on `ℓ^p(ι, 𝕜)` is injective when no coefficient vanishes
-(`lp.injective_diagonalCLM_iff`), and compact when the coefficients tend to zero
-(`lp.isCompactOperator_diagonalCLM`), as for `d n = 1 / (n + 1)` on `ℓ²(ℕ)`. For such an operator
-the sphere `{u | ‖lp.diagonalCLM d u‖ = r}` of positive radius is weakly sequentially closed but
-not weakly closed. This is the concrete instance of the general facts on compact operators in the
-weak topology: the operator is continuous from the weak topology to the norm topology on bounded
-sets (`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`) but not on the whole
-space (`TauCeti.not_continuous_comp_toWeakSpace_symm`).
+For a bounded scalar family $`d` indexed by an infinite type, the diagonal operator
+{name}`lp.diagonalCLM` of $`d` on $`\mathcal{l}^p(\iota, \mathbb{k})` is injective when no
+coefficient vanishes ({name}`lp.injective_diagonalCLM_iff`), and compact when the coefficients tend
+to zero ({name}`lp.isCompactOperator_diagonalCLM`), as for $`d(n) = 1 / (n + 1)` on
+$`\mathcal{l}^2(\mathbb{N})`. For such an operator the sphere
+$`\{u \mid \|\operatorname{diagonalCLM}(d)(u)\| = r\}` of positive radius is weakly sequentially
+closed but not weakly closed. This is the concrete instance of the general facts on compact
+operators in the weak topology: the operator is continuous from the weak topology to the norm
+topology on bounded sets ({name}`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`)
+but not on the whole space ({name}`TauCeti.not_continuous_comp_toWeakSpace_symm`).
 -/
 
 public section

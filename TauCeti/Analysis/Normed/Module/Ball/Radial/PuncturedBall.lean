@@ -7,30 +7,36 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing a punctured ball onto its boundary sphere
 
-In a real normed space and for a radius `r`, the homotopy `TauCeti.puncturedBallPush r` moves
-every vector `y ≠ 0` of norm less than `r` along its ray, at time `t` scaling it by
-`1 - t + t r / ‖y‖`, so that at time one it reaches the sphere of radius `r`. Every vector of norm
-at least `r` stays fixed at all times, and so does `0`. Unlike `TauCeti.radialPush`, which moves
+In a real normed space and for a radius $`r`, the homotopy {forward}`TauCeti.puncturedBallPush`
+applied to $`r` moves every vector $`y \ne 0` of norm less than $`r` along its ray, at time $`t`
+scaling it by $`1 - t + t r / \|y\|`, so that at time one it reaches the sphere of radius $`r`.
+Every vector of norm at least $`r` stays fixed at all times, and so does $`0`. Unlike
+{name (scope := "TauCeti.Analysis.Normed.Module.Ball.Radial.Push")}`TauCeti.radialPush`, which moves
 every vector of the closed unit ball, this deformation is the identity outside the ball of radius
-`r`, so it can be glued with the identity outside a cell; it is continuous only off the origin.
+$`r`, so it can be glued with the identity outside a cell; it is continuous only off the origin.
 
 ## Main declarations
 
-* `TauCeti.puncturedBallPush`: the push of the punctured ball of radius `r` onto its boundary
-  sphere.
-* `TauCeti.puncturedBallPush_apply`: its value, as a multiple of the vector.
-* `TauCeti.puncturedBallPush_zero` and `TauCeti.puncturedBallPush_of_le_norm`: it starts at the
-  identity and fixes the complement of the ball of radius `r`.
-* `TauCeti.puncturedBallPush_zero_right`: it fixes the origin.
-* `TauCeti.norm_puncturedBallPush_le`: it does not leave the ball of radius `max ‖y‖ r`.
-* `TauCeti.le_norm_puncturedBallPush_one`: at the end it sends nonzero vectors outside the ball
-  of radius `r`.
-* `TauCeti.puncturedBallPush_ne_zero` and `TauCeti.continuousAt_puncturedBallPush`: it keeps
-  nonzero vectors nonzero and is continuous off the origin.
+* {forward}`TauCeti.puncturedBallPush`: the push of the punctured ball of radius $`r` onto its
+  boundary sphere.
+* {forward}`TauCeti.puncturedBallPush_apply`: its value, as a multiple of the vector.
+* {forward}`TauCeti.puncturedBallPush_zero` and {forward}`TauCeti.puncturedBallPush_of_le_norm`: it
+  starts at the identity and fixes the complement of the ball of radius $`r`.
+* {forward}`TauCeti.puncturedBallPush_zero_right`: it fixes the origin.
+* {forward}`TauCeti.norm_puncturedBallPush_le`: it does not leave the ball of radius
+  $`\max \|y\| r`.
+* {forward}`TauCeti.le_norm_puncturedBallPush_one`: at the end it sends nonzero vectors outside the
+  ball of radius $`r`.
+* {forward}`TauCeti.puncturedBallPush_ne_zero` and
+  {forward}`TauCeti.continuousAt_puncturedBallPush`: it keeps nonzero vectors nonzero and is
+  continuous off the origin.
 -/
 
 public section
@@ -41,12 +47,14 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {r : ℝ} {y : E}
 
-/-- The push of the punctured ball of radius `r` onto its boundary sphere: at time `t` the
-vector `y` is scaled by `max 1 (1 - t + t r / ‖y‖)`. Vectors of norm at least `r` are fixed. -/
+/-- The push of the punctured ball of radius {lean}`r` onto its boundary sphere: at time {lean}`t`
+the vector {lean}`y` is scaled by $`\max 1 (1 - t + t r / \|y\|)`. Vectors of norm at least
+{lean}`r` are fixed. -/
 noncomputable def puncturedBallPush (r : ℝ) (t : I) (y : E) : E :=
   max 1 (1 - (t : ℝ) + t * (r / ‖y‖)) • y
 
-/-- The value of the push: at time `t` it scales `y` by `max 1 (1 - t + t r / ‖y‖)`. -/
+/-- The value of the push: at time {lean}`t` it scales {lean}`y` by $`\max 1 (1 - t + t r / \|y\|)`.
+-/
 theorem puncturedBallPush_apply (r : ℝ) (t : I) (y : E) :
     puncturedBallPush r t y = max 1 (1 - (t : ℝ) + t * (r / ‖y‖)) • y := by
   rw [puncturedBallPush]
@@ -61,18 +69,18 @@ theorem puncturedBallPush_zero_right (r : ℝ) (t : I) : puncturedBallPush r t (
 theorem puncturedBallPush_zero (r : ℝ) (y : E) : puncturedBallPush r 0 y = y := by
   simp [puncturedBallPush]
 
-/-- The push fixes every vector of norm at least `r`. -/
+/-- The push fixes every vector of norm at least {lean}`r`. -/
 theorem puncturedBallPush_of_le_norm (t : I) (hy : r ≤ ‖y‖) : puncturedBallPush r t y = y := by
   have ht : (t : ℝ) * (r / ‖y‖) ≤ t :=
     mul_le_of_le_one_right t.property.1 (div_le_one_of_le₀ hy (norm_nonneg _))
   rw [puncturedBallPush, max_eq_left (by linarith), one_smul]
 
-/-- The norm along the push is the norm of `y` times the scaling factor. -/
+/-- The norm along the push is the norm of {lean}`y` times the scaling factor. -/
 theorem norm_puncturedBallPush (r : ℝ) (t : I) (y : E) :
     ‖puncturedBallPush r t y‖ = max 1 (1 - (t : ℝ) + t * (r / ‖y‖)) * ‖y‖ := by
   rw [puncturedBallPush, norm_smul, Real.norm_of_nonneg (zero_le_one.trans (le_max_left _ _))]
 
-/-- The push does not leave the closed ball of radius `max ‖y‖ r`. -/
+/-- The push does not leave the closed ball of radius $`\max \|y\| r`. -/
 theorem norm_puncturedBallPush_le (r : ℝ) (t : I) (y : E) :
     ‖puncturedBallPush r t y‖ ≤ max ‖y‖ r := by
   rw [norm_puncturedBallPush]
@@ -91,7 +99,7 @@ theorem norm_puncturedBallPush_le (r : ℝ) (t : I) (y : E) :
 theorem puncturedBallPush_ne_zero (r : ℝ) (t : I) (hy : y ≠ 0) : puncturedBallPush r t y ≠ 0 :=
   smul_ne_zero (zero_lt_one.trans_le (le_max_left _ _)).ne' hy
 
-/-- At the end, the push sends every nonzero vector outside the open ball of radius `r`. -/
+/-- At the end, the push sends every nonzero vector outside the open ball of radius {lean}`r`. -/
 theorem le_norm_puncturedBallPush_one (r : ℝ) (hy : y ≠ 0) : r ≤ ‖puncturedBallPush r 1 y‖ := by
   rw [norm_puncturedBallPush]
   have hpos : 0 < ‖y‖ := norm_pos_iff.2 hy

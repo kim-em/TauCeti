@@ -10,22 +10,25 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.Dual
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's theorem for ℓ¹
 
 Over real or complex scalars, a sequence in ℓ¹ that converges weakly converges in norm
-(`lp.tendsto_of_tendsto_toWeakSpace_one`). Thus weak and norm convergence agree for sequences
-in ℓ¹, and more generally along every countably generated filter
-(`lp.tendsto_toWeakSpace_iff_one`). This is the *Schur property* of ℓ¹: the basic example of a
-space in which weakly convergent sequences converge in norm. Through the duality `c₀* = ℓ¹` it is
-the input for the Dunford–Pettis property of `c₀`.
+({forward}`lp.tendsto_of_tendsto_toWeakSpace_one`). Thus weak and norm convergence agree for
+sequences in ℓ¹, and more generally along every countably generated filter
+({forward}`lp.tendsto_toWeakSpace_iff_one`). This is the _Schur property_ of ℓ¹: the basic example
+of a space in which weakly convergent sequences converge in norm. Through the duality
+$`c_0^* = \mathcal{l}^1` it is the input for the Dunford–Pettis property of $`c_0`.
 
 The index type is arbitrary, so the theorem covers ℓ¹ over uncountable index sets as well.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 2.3.6.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 2.3.6.
 -/
 
 public section
@@ -36,10 +39,11 @@ namespace lp
 
 variable {𝕜 ι : Type*} [RCLike 𝕜]
 
-/-- The gliding hump: if the mass of `x n` on every finite set of coordinates tends to zero while
-`ε ≤ ‖x n‖` for infinitely many `n`, then there are indices `m 0 < m 1 < ⋯` and finite sets
-`A 0 ⊆ A 1 ⊆ ⋯` such that `ε ≤ ‖x (m k)‖`, and `x (m k)` has mass less than `δ` on `A k` and more
-than `‖x (m k)‖ - δ` on `A (k + 1)`. -/
+/-- The gliding hump: if the mass of $`x(n)` on every finite set of coordinates tends to zero while
+$`\varepsilon \le \|x n\|` for infinitely many $`n`, then there are indices $`m 0 < m 1 < \cdots`
+and finite sets $`A 0 \subseteq A 1 \subseteq \cdots` such that $`\varepsilon \le \|x (m k)\|`, and
+$`x(m(k))` has mass less than {lean}`δ` on $`A(k)` and more than $`\|x (m k)\| - \delta` on
+$`A(k + 1)`. -/
 private theorem exists_strictMono_monotone_of_frequently_le {x : ℕ → lp (fun _ : ι ↦ 𝕜) 1}
     (hcoord : ∀ A : Finset ι, Tendsto (fun n ↦ ∑ i ∈ A, ‖x n i‖) atTop (𝓝 0))
     {ε δ : ℝ} (hδ : 0 < δ) (hlarge : ∃ᶠ n in atTop, ε ≤ ‖x n‖) :
@@ -74,8 +78,9 @@ private theorem exists_strictMono_monotone_of_frequently_le {x : ℕ → lp (fun
   · rw [hA_succ, hm]
     exact ⟨hn _ _, hnA _ _, hB _ _⟩
 
-/-- The block estimate: if `‖a i‖ ≤ 1` for all `i` and `a i * y i = ‖y i‖` on a finite set `D`,
-then `∑ i, a i * y i` has norm at least `2 * ∑ i ∈ D, ‖y i‖ - ‖y‖`. -/
+/-- The block estimate: if $`\|a i\| \le 1` for all $`i` and $`a(i) \cdot y(i) = \|y(i)\|` on a
+finite set {lean}`D`, then {lean}`∑' i, a i * y i` has norm at least
+{lean}`2 * ∑ i ∈ D, ‖y i‖ - ‖y‖`. -/
 private theorem two_mul_sum_norm_sub_norm_le_of_hasSum {y : lp (fun _ : ι ↦ 𝕜) 1} {a : ι → 𝕜}
     {s : 𝕜} {D : Finset ι} (ha : ∀ i, ‖a i‖ ≤ 1) (hD : ∀ i ∈ D, a i * y i = ‖y i‖)
     (hs : HasSum (fun i ↦ a i * y i) s) :
@@ -99,9 +104,10 @@ private theorem two_mul_sum_norm_sub_norm_le_of_hasSum {y : lp (fun _ : ι ↦ �
   rw [sub_sub_cancel, norm_sub_rev, hnorm_cast] at hlow
   linarith
 
-/-- The phase functional: for finite sets `A 0 ⊆ A 1 ⊆ ⋯` and vectors `y k` in ℓ¹, there is a
-continuous linear functional `F` on ℓ¹ that is the phase of `y k` on each block `A (k + 1) \ A k`,
-so that `‖F (y k)‖` is at least twice the mass of `y k` on that block minus `‖y k‖`. -/
+/-- The phase functional: for finite sets $`A 0 \subseteq A 1 \subseteq \cdots` and vectors $`y(k)`
+in ℓ¹, there is a continuous linear functional $`F` on ℓ¹ that is the phase of $`y(k)` on each block
+$`A(k + 1) \setminus A(k)`, so that $`\|F (y k)\|` is at least twice the mass of $`y(k)` on that
+block minus $`\|y k\|`. -/
 private theorem exists_strongDual_two_mul_sum_norm_sub_norm_le [DecidableEq ι]
     {A : ℕ → Finset ι} (hA : Monotone A) (y : ℕ → lp (fun _ : ι ↦ 𝕜) 1) :
     ∃ F : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) 1), ∀ k,
@@ -127,7 +133,7 @@ private theorem exists_strongDual_two_mul_sum_norm_sub_norm_le [DecidableEq ι]
   refine ⟨F, fun k ↦ two_mul_sum_norm_sub_norm_le_of_hasSum ha_norm (fun i hi ↦ ha_block k hi) ?_⟩
   simpa [F, mul_comm] using F.hasSum_smul_lp_single ENNReal.one_ne_top (y k)
 
-/-- **Schur's theorem**, in the weakly null sequential form: a sequence in ℓ¹ on which every
+/-- *Schur's theorem*, in the weakly null sequential form: a sequence in ℓ¹ on which every
 continuous linear functional tends to zero tends to zero in norm. -/
 private theorem tendsto_zero_of_forall_eval_tendsto {x : ℕ → lp (fun _ : ι ↦ 𝕜) 1}
     (hx : ∀ f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) 1), Tendsto (fun n ↦ f (x n)) atTop (𝓝 0)) :
@@ -161,7 +167,7 @@ private theorem tendsto_zero_of_forall_eval_tendsto {x : ℕ → lp (fun _ : ι 
   obtain ⟨k, hk⟩ := (hlim.eventually (gt_mem_nhds (half_pos hε))).exists
   exact (hF k).not_gt hk
 
-/-- **Schur's theorem**: along a countably generated filter, in particular for sequences, weak
+/-- *Schur's theorem*: along a countably generated filter, in particular for sequences, weak
 convergence in ℓ¹ implies norm convergence. -/
 theorem tendsto_of_tendsto_toWeakSpace_one {α : Type*} {l : Filter α} [l.IsCountablyGenerated]
     {x : α → lp (fun _ : ι ↦ 𝕜) 1} {y : lp (fun _ : ι ↦ 𝕜) 1}

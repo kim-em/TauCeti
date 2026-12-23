@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest points in finite-dimensional subspaces
@@ -17,26 +20,27 @@ and the distance from the point is a continuous function on it that tends to inf
 infinity, so it has a minimum.
 
 For best uniform approximation by polynomials this is the existence of a polynomial of best
-approximation of given degree. The analogue over a spherically complete nonarchimedean field,
-where bounded balls need not be compact, is
-`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`.
+approximation of given degree. The analogue over a spherically complete nonarchimedean field, where
+bounded balls need not be compact, is
+{name (scope := "TauCeti.Analysis.Normed.Module.Bases.Orthogonal")}`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`.
 
 ## Main results
 
-* `Submodule.exists_infDist_eq_dist_of_finiteDimensional`: a finite-dimensional subspace
-  contains a point at distance `Metric.infDist x F` from `x`.
+* {forward}`Submodule.exists_infDist_eq_dist_of_finiteDimensional`: a finite-dimensional subspace
+  contains a point at distance {name}`Metric.infDist` $`x` $`F` from $`x`.
 
 ## References
 
-* Qiyu Sun, *Elementary Approximation Theory*, lecture notes (2011), Theorem 5.2.3.
+* Qiyu Sun, _Elementary Approximation Theory_, lecture notes (2011), Theorem 5.2.3.
 -/
 
 public section
 
 open Filter Metric
 
-/-- A finite-dimensional subspace `F` of a normed space over a locally compact field contains a
-nearest point to every `x`: some `y ∈ F` has `dist x y = Metric.infDist x F`. -/
+/-- A finite-dimensional subspace {lean}`F` of a normed space over a locally compact field contains
+a nearest point to every {lean}`x`: some $`y \in F` has $`\operatorname{dist}(x, y) =`
+{lean}`Metric.infDist x F`. -/
 theorem Submodule.exists_infDist_eq_dist_of_finiteDimensional {𝕜 E : Type*}
     [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (F : Submodule 𝕜 E) [FiniteDimensional 𝕜 F] (x : E) :

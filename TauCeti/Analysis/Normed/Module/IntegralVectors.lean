@@ -11,10 +11,12 @@ public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 import TauCeti.Analysis.Normed.Group.Pi
 
+set_option doc.verso true
+
 /-!
 # Integer coordinates in a real vector space
 
-The coordinate projections specialize `Submodule.integralVectors` to real vectors.
+The coordinate projections specialize {name}`Submodule.integralVectors` to real vectors.
 For a finite coordinate set, the maximum norm of such a vector is a natural number.
 -/
 

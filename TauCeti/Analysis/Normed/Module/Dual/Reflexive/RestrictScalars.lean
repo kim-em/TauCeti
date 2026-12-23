@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.LocallyConvex.WeakSpace.RestrictScalars
 public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 
+set_option doc.verso true
+
 /-!
 # Reflexivity under real scalar restriction
 
 A real or complex seminormed space is reflexive over its scalar field exactly when its real
 restriction is reflexive. Reflexivity here means surjectivity of the continuous bidual
 inclusion. The characterization by weak compactness of the closed unit ball and the identity
-`WeakSpace.restrictScalars` give this without completeness or separation assumptions.
+{name}`WeakSpace.restrictScalars` give this without completeness or separation assumptions.
 
 Together with scalar independence of weak lower semicontinuity, this permits the real direct
 method to be applied on complex reflexive spaces without changing the admissible sets or energy.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.6 (reflexivity).
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.6 (reflexivity).
 -/
 
 public section

@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 public import TauCeti.Analysis.Normed.Interpolation.PiLp
 import TauCeti.MeasureTheory.Function.Lp.PiLp
 import TauCeti.Data.ENNReal.InterpolatedExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second mean of finite sums
@@ -18,20 +21,20 @@ Balancing the coordinate weights gives the contractive inclusion of the finite s
 second mean spaces into the second mean space of the endpoint sequence spaces. This is the finite
 sum estimate used to interpolate simple functions with values in a Banach couple.
 
-The main theorem is `TauCeti.CompatibleCouple.secondMean_sum_sumSingle_le`. It applies on the
-finite domain of each coordinate second mean and allows infinite endpoint exponents. The
-construction uses `MeasureTheory.Lp.piLpEquiv` to interchange the finite sequence norm and
-the corresponding integral norm, and `PiLp.norm_toLp_mul_div_rpow` for the coordinate weights.
-The coordinate representations are dilations balancing the two weighted norms against a
-prescribed bound (`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`),
-with the balancing ratios `p / p₀` and `p / p₁`
-(`TauCeti.one_sub_mul_toReal_div_add_mul_toReal_div_eq_one`).
+The main theorem is {forward}`TauCeti.CompatibleCouple.secondMean_sum_sumSingle_le`. It applies on
+the finite domain of each coordinate second mean and allows infinite endpoint exponents. The
+construction uses {name}`MeasureTheory.Lp.piLpEquiv` to interchange the finite sequence norm and the
+corresponding integral norm, and {name}`PiLp.norm_toLp_mul_div_rpow` for the coordinate weights. The
+coordinate representations are dilations balancing the two weighted norms against a prescribed bound
+({name}`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`), with the
+balancing ratios $`p / p_0` and $`p / p_1`
+({name}`TauCeti.one_sub_mul_toReal_div_add_mul_toReal_div_eq_one`).
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.2 and Appendix C.3.
 -/
 
@@ -182,9 +185,9 @@ private theorem secondMean_sum_sumSingle_le_of_lt [CompleteSpace X₀] [Complete
     (PiLp.norm_toLp_mul_div_rpow (hn p) hpt (hn p₀) (fun i => (hc i).le)).le
     (PiLp.norm_toLp_mul_div_rpow (hn p) hpt (hn p₁) (fun i => (hc i).le)).le
 
-/-- **The upper finite-sum inequality for the second mean.** If the coordinate second means
-are finite and `1/p = (1-θ)/p₀ + θ/p₁`, assembling the coordinates does not increase their
-`ℓᵖ` norm. Both endpoint exponents and the interpolated exponent may be infinite. -/
+/-- *The upper finite-sum inequality for the second mean.* If the coordinate second means are finite
+and $`1/p = (1-\theta)/p_0 + \theta/p_1`, assembling the coordinates does not increase their
+$`\mathcal{l}^p` norm. Both endpoint exponents and the interpolated exponent may be infinite. -/
 theorem secondMean_sum_sumSingle_le [CompleteSpace X₀] [CompleteSpace X₁] [DecidableEq ι]
     (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)

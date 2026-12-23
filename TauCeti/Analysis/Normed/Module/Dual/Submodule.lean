@@ -9,32 +9,37 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a submodule
 
-Restricting continuous linear functionals from `E` to a submodule `S` is precomposition with the
-inclusion `S.subtypeL`. Its kernel is the annihilator of `S`, and by the Hahn–Banach theorem it is
-surjective. Moreover, the quotient norm of a functional modulo the annihilator equals the norm of
-its restriction, since a norm-preserving extension of the restriction is a representative of the
-same class. Hence restriction descends to an isometric identification of the quotient of the
-continuous dual of `E` by the annihilator of `S` with the continuous dual of `S`. This is the
-counterpart of the identification of the dual of `E ⧸ S` with the annihilator of `S`.
+Restricting continuous linear functionals from $`E` to a submodule $`S` is precomposition with the
+inclusion {name}`Submodule.subtypeL` of $`S`. Its kernel is the annihilator of $`S`, and by the
+Hahn–Banach theorem it is surjective. Moreover, the quotient norm of a functional modulo the
+annihilator equals the norm of its restriction, since a norm-preserving extension of the restriction
+is a representative of the same class. Hence restriction descends to an isometric identification of
+the quotient of the continuous dual of $`E` by the annihilator of $`S` with the continuous dual of
+$`S`. This is the counterpart of the identification of the dual of $`E / S` with the annihilator of
+$`S`.
 
-The annihilator is Mathlib's `Submodule.orthogonalBilin` for `topDualPairing`, and the duals carry
-the topology of bounded convergence. The kernel computation holds over any normed field, for any
-topology on `E`. Surjectivity uses the Hahn–Banach theorem `StrongDual.exists_extension`, so it is
-stated for polynormable spaces (including all seminormed spaces) over fields satisfying
-`IsRCLikeNormedField`. The isometry is stated for seminormed spaces over such fields and uses the
-norm-preserving Hahn–Banach theorem `exists_extension_norm_eq`; no completeness or closedness
-assumption is needed. Over such fields, a vector outside a closed submodule of a seminormed space
-is also sent to `1` by a continuous linear functional vanishing on the submodule. For a proper
-closed submodule, `Submodule.exists_norm_eq_one_dual_forall_mem_eq_zero_eq_one` chooses such a
-vector of norm `1`.
+The annihilator is Mathlib's {name}`Submodule.orthogonalBilin` for {name}`topDualPairing`, and the
+duals carry the topology of bounded convergence. The kernel computation holds over any normed field,
+for any topology on $`E`. Surjectivity uses the Hahn–Banach theorem
+{name}`StrongDual.exists_extension`, so it is stated for polynormable spaces (including all
+seminormed spaces) over fields satisfying {name}`IsRCLikeNormedField`. The isometry is stated for
+seminormed spaces over such fields and uses the norm-preserving Hahn–Banach theorem
+{name}`exists_extension_norm_eq`; no completeness or closedness assumption is needed. Over such
+fields, a vector outside a closed submodule of a seminormed space is also sent to $`1` by a
+continuous linear functional vanishing on the submodule. For a proper closed submodule,
+{forward}`Submodule.exists_norm_eq_one_dual_forall_mem_eq_zero_eq_one` chooses such a vector of norm
+$`1`.
 
 This is the standard subspace-duality theorem; see Megginson, *An Introduction to Banach Space
 Theory*, §2.6. It is the continuous analogue of Mathlib's algebraic
-`Subspace.quotAnnihilatorEquiv`.
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`Subspace.quotAnnihilatorEquiv`.
 -/
 
 public section
@@ -74,7 +79,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A vector outside a closed submodule is sent to `1` by a continuous linear functional vanishing
+/-- A vector outside a closed submodule is sent to $`1` by a continuous linear functional vanishing
 on the submodule. -/
 theorem exists_dual_forall_mem_eq_zero_eq_one {S : Submodule 𝕜 E} (hS : IsClosed (S : Set E))
     {x : E} (hx : x ∉ S) : ∃ f : StrongDual 𝕜 E, (∀ y ∈ S, f y = 0) ∧ f x = 1 := by
@@ -87,7 +92,7 @@ theorem exists_dual_forall_mem_eq_zero_eq_one {S : Submodule 𝕜 E} (hS : IsClo
   rwa [ContinuousLinearMap.comp_apply, mkQL_apply, mkQ_apply]
 
 /-- A proper closed submodule admits a continuous linear functional that vanishes on the
-submodule and takes the value `1` at some unit vector. -/
+submodule and takes the value $`1` at some unit vector. -/
 theorem exists_norm_eq_one_dual_forall_mem_eq_zero_eq_one (S : Submodule 𝕜 E)
     (hS : IsClosed (S : Set E)) (hproper : S ≠ ⊤) :
     ∃ (x : E) (f : StrongDual 𝕜 E), ‖x‖ = 1 ∧ f x = 1 ∧ ∀ y ∈ S, f y = 0 := by
@@ -151,9 +156,10 @@ theorem quotientAnnihilatorEquivDual_symm_comp_subtypeL (S : Submodule 𝕜 E)
     S.quotientAnnihilatorEquivDual.symm (f.comp S.subtypeL) = Submodule.Quotient.mk f := by
   rw [LinearIsometryEquiv.symm_apply_eq, quotientAnnihilatorEquivDual_mk]
 
-/-- The identification of the dual of a submodule is natural under a commuting square of
-continuous linear maps. The square condition says that `Ts` is the restriction of `T` to maps
-from `S` to `R`; on representatives, the induced map of quotients is precomposition with `T`. -/
+/-- The identification of the dual of a submodule is natural under a commuting square of continuous
+linear maps. The square condition says that {lean}`Ts` is the restriction of {lean}`T` to maps from
+{lean}`S` to {lean}`R`; on representatives, the induced map of quotients is precomposition with
+{lean}`T`. -/
 theorem quotientAnnihilatorEquivDual_naturality (S : Submodule 𝕜 E) (R : Submodule 𝕜 F)
     (T : E →L[𝕜] F) (Ts : S →L[𝕜] R) (h : R.subtypeL.comp Ts = T.comp S.subtypeL)
     (f : StrongDual 𝕜 F) :

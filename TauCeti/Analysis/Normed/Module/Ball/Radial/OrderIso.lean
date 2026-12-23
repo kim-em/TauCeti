@@ -11,35 +11,42 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial homeomorphisms from order isomorphisms of the real line
 
-An order isomorphism `φ` of `ℝ` fixing `0` rescales the norm of every vector of a real normed space
-`E` while keeping its direction: `x ↦ (φ ‖x‖ / ‖x‖) • x`. This is a homeomorphism of `E`
-(`OrderIso.radialHomeomorph`) with inverse the rescaling by `φ.symm`, and it sends the norm `‖x‖`
-to `φ ‖x‖`.
+An order isomorphism $`\varphi` of $`\mathbb{R}` fixing $`0` rescales the norm of every vector of a
+real normed space $`E` while keeping its direction: $`x \mapsto (\varphi \|x\| / \|x\|) \cdot x`.
+This is a homeomorphism of $`E` ({forward}`OrderIso.radialHomeomorph`) with inverse the rescaling by
+$`\varphi^{-1}`, and it sends the norm $`\|x\|` to $`\varphi \|x\|`.
 
-The main use is a homeomorphism of `E` which squeezes a closed ball `closedBall 0 r` into an
-arbitrarily small closed ball `closedBall 0 δ` while fixing every point of norm at least `2 * r`
-(`TauCeti.exists_homeomorph_mapsTo_closedBall`). Read through an open embedding of `E` and extended
-by the identity, it shrinks a compact subset of a Euclidean open piece of a space by a homeomorphism
-supported in that piece; this is the basic move in the theory of cellular sets. A variant fixes a
-smaller closed ball `closedBall 0 t`, `t < δ`, pointwise
-(`TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`), so that the squeeze is the identity
-near the centre.
+The main use is a homeomorphism of $`E` which squeezes a closed ball
+$`\operatorname{closedBall}(0, r)` into an arbitrarily small closed ball
+$`\operatorname{closedBall}(0, \delta)` while fixing every point of norm at least $`2 \cdot r`
+({forward}`TauCeti.exists_homeomorph_mapsTo_closedBall`). Read through an open embedding of $`E` and
+extended by the identity, it shrinks a compact subset of a Euclidean open piece of a space by a
+homeomorphism supported in that piece; this is the basic move in the theory of cellular sets. A
+variant fixes a smaller closed ball $`\operatorname{closedBall}(0, t)`, $`t < \delta`, pointwise
+({forward}`TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`), so that the squeeze is the
+identity near the centre.
 
 ## Main definitions
 
-* `OrderIso.radialHomeomorph`: the radial homeomorphism of `E` rescaling norms by `φ`.
+* {forward}`OrderIso.radialHomeomorph`: the radial homeomorphism of $`E` rescaling norms by
+  $`\varphi`.
 
 ## Main results
 
-* `OrderIso.norm_radialHomeomorph`: it rescales norms by `φ`.
-* `TauCeti.exists_homeomorph_mapsTo_closedBall`: a homeomorphism of `E` fixing the points of norm
-  at least `2 * r` and mapping `closedBall 0 r` into `closedBall 0 δ`, for any `δ > 0`.
-* `TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`: a homeomorphism of `E` fixing
-  `closedBall 0 t` pointwise and mapping `closedBall 0 r` into `closedBall 0 δ`, for `0 ≤ t < δ`.
+* {forward}`OrderIso.norm_radialHomeomorph`: it rescales norms by $`\varphi`.
+* {forward}`TauCeti.exists_homeomorph_mapsTo_closedBall`: a homeomorphism of $`E` fixing the points
+  of norm at least $`2 \cdot r` and mapping $`\operatorname{closedBall}(0, r)` into
+  $`\operatorname{closedBall}(0, \delta)`, for any $`\delta > 0`.
+* {forward}`TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`: a homeomorphism of $`E`
+  fixing $`\operatorname{closedBall}(0, t)` pointwise and mapping $`\operatorname{closedBall}(0, r)`
+  into $`\operatorname{closedBall}(0, \delta)`, for $`0 \le t < \delta`.
 -/
 
 public section
@@ -52,7 +59,7 @@ namespace OrderIso
 
 variable (φ : ℝ ≃o ℝ)
 
-/-- The radial rescaling of `E` by `φ`, before it is bundled as a homeomorphism. -/
+/-- The radial rescaling of {lean}`E` by {lean}`φ`, before it is bundled as a homeomorphism. -/
 private noncomputable def radialFun (x : E) : E := (φ ‖x‖ / ‖x‖) • x
 
 private theorem norm_radialFun (hφ : φ 0 = 0) (x : E) : ‖radialFun φ x‖ = φ ‖x‖ := by
@@ -83,8 +90,9 @@ private theorem continuous_radialFun (hφ : φ 0 = 0) : Continuous (radialFun φ
   · exact (((φ.continuous.comp continuous_norm).continuousAt.div continuous_norm.continuousAt
       (norm_ne_zero_iff.2 hx)).smul continuousAt_id)
 
-/-- The **radial homeomorphism** of `E` defined by an order isomorphism `φ` of `ℝ` fixing `0`: it
-sends `x` to `(φ ‖x‖ / ‖x‖) • x`, the vector in the direction of `x` with norm `φ ‖x‖`. -/
+/-- The *radial homeomorphism* of {lean}`E` defined by an order isomorphism {lean}`φ` of
+$`\mathbb{R}` fixing $`0`: it sends $`x` to $`(\varphi \|x\| / \|x\|) \cdot x`, the vector in the
+direction of $`x` with norm $`\varphi \|x\|`. -/
 noncomputable def radialHomeomorph (hφ : φ 0 = 0) : E ≃ₜ E where
   toFun := radialFun φ
   invFun := radialFun φ.symm
@@ -109,7 +117,7 @@ theorem radialHomeomorph_symm (hφ : φ 0 = 0) :
       radialHomeomorph φ.symm (by rw [symm_apply_eq, hφ]) :=
   (rfl)
 
-/-- The radial homeomorphism fixes every vector whose norm `φ` fixes. -/
+/-- The radial homeomorphism fixes every vector whose norm {lean}`φ` fixes. -/
 theorem radialHomeomorph_eq_self (hφ : φ 0 = 0) {x : E} (hx : φ ‖x‖ = ‖x‖) :
     radialHomeomorph φ hφ x = x := by
   rcases eq_or_ne x 0 with rfl | hx0
@@ -120,8 +128,9 @@ end OrderIso
 
 namespace TauCeti
 
-/-- **Squeezing a closed ball.** For every `δ > 0` there is a homeomorphism of `E` which fixes every
-point of norm at least `2 * r` and maps the closed ball `closedBall 0 r` into `closedBall 0 δ`. -/
+/-- *Squeezing a closed ball.* For every $`\delta > 0` there is a homeomorphism of {lean}`E` which
+fixes every point of norm at least $`2 \cdot r` and maps the closed ball {lean}`closedBall 0 r` into
+{lean}`closedBall 0 δ`. -/
 theorem exists_homeomorph_mapsTo_closedBall {r δ : ℝ} (hδ : 0 < δ) :
     ∃ ρ : E ≃ₜ E, (∀ x, 2 * r ≤ ‖x‖ → ρ x = x) ∧
       MapsTo ρ (closedBall 0 r) (closedBall 0 δ) := by
@@ -154,9 +163,9 @@ theorem exists_homeomorph_mapsTo_closedBall {r δ : ℝ} (hδ : 0 < δ) :
     _ ≤ max (δ / r * r) (2 * r - 2 * r) := min_le_right _ _
     _ = δ := by rw [div_mul_cancel₀ _ hr.ne', sub_self, max_eq_left hδ.le]
 
-/-- **Squeezing a closed ball around a fixed core.** For `0 ≤ t < δ` there is a homeomorphism of
-`E` which fixes every point of `closedBall 0 t` and maps `closedBall 0 r` into
-`closedBall 0 δ`. -/
+/-- *Squeezing a closed ball around a fixed core.* For $`0 \le t < \delta` there is a homeomorphism
+of {lean}`E` which fixes every point of {lean}`closedBall 0 t` and maps {lean}`closedBall 0 r` into
+{lean}`closedBall 0 δ`. -/
 theorem exists_homeomorph_eqOn_closedBall_mapsTo_closedBall {t r δ : ℝ} (ht : 0 ≤ t)
     (htδ : t < δ) :
     ∃ ρ : E ≃ₜ E, EqOn ρ id (closedBall 0 t) ∧ MapsTo ρ (closedBall 0 r) (closedBall 0 δ) := by

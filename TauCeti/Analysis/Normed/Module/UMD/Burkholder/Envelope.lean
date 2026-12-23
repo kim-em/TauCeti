@@ -16,6 +16,9 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Algebra.BigOperators.Expect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-tree Burkholder envelope
@@ -26,17 +29,18 @@ It vanishes at the origin. Conversely, any zigzag-concave majorant nonpositive a
 the origin yields the cube bound, so existence of such a majorant characterizes
 admissibility with no loss in the constant.
 
-Two branches with different deterministic phases are spliced in successive time
-blocks. Attaching an arbitrary starting pair to a two-step tree from the origin
-bounds every terminal payoff above; finiteness is not an extra assumption. The
-construction uses `paleyWalshProcess_splice` and its finite-law and payoff identities;
-`TauCeti.concaveOn_univ_of_midpoint_of_locally_boundedBelow` supplies concavity from
-the midpoint inequality. The envelope is homogeneous and invariant under separate
-scalar phases, yielding `burkholder_certificate`.
+Two branches with different deterministic phases are spliced in successive time blocks. Attaching an
+arbitrary starting pair to a two-step tree from the origin bounds every terminal payoff above;
+finiteness is not an extra assumption. The construction uses
+{name (full := TauCeti.paleyWalshProcess_splice)}`paleyWalshProcess_splice` and its finite-law and
+payoff identities; {name}`TauCeti.concaveOn_univ_of_midpoint_of_locally_boundedBelow` supplies
+concavity from the midpoint inequality. The envelope is homogeneous and invariant under separate
+scalar phases, yielding
+{forward (full := TauCeti.UMD.burkholder_certificate)}`burkholder_certificate`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 4.5.6, pp. 332–336.
 -/
 
@@ -121,7 +125,7 @@ private theorem payoff_bddAbove [NormedSpace ℝ E] {V : E → E → ℝ}
 variable (𝕜) in
 /-- The supremum of expected terminal power differences over all finite binary trees
 with deterministic unimodular phases. Its finiteness and majorant properties are
-asserted under `CubeBound` below. -/
+asserted under {name}`CubeBound` below. -/
 def burkholderEnvelope (p : ℝ) (C : ℝ≥0) (x y : E) : ℝ :=
   sSup (payoffs (𝕜 := 𝕜) (fun x y ↦ ‖y‖ ^ p - (C : ℝ) ^ p * ‖x‖ ^ p) x y)
 
@@ -304,7 +308,7 @@ private theorem envelope_smul_le {p : ℝ} (hp : 0 < p) {C : ℝ≥0}
     _ ≤ _ := hpay
 
 /-- Scaling the two initial values by scalars of equal modulus scales the envelope
-by their common modulus to the power `p`, including when both scalars vanish. -/
+by their common modulus to the power {lean}`p`, including when both scalars vanish. -/
 theorem CubeBound.burkholderEnvelope_smul_of_norm_eq {p : ℝ} (hp : 0 < p) {C : ℝ≥0}
     (hC : CubeBound 𝕜 E (.ofReal p) C) {a b : 𝕜} (hba : ‖b‖ = ‖a‖)
     (x y : E) : burkholderEnvelope 𝕜 p C (a • x) (b • y) =
@@ -320,7 +324,7 @@ theorem CubeBound.burkholderEnvelope_smul_of_norm_eq {p : ℝ} (hp : 0 < p) {C :
   have hpos : 0 < ‖a‖ ^ p := Real.rpow_pos_of_pos (norm_pos_iff.mpr ha) p
   simpa only [mul_comm] using (le_div_iff₀ hpos).mp h
 
-/-- The envelope is homogeneous of degree `p` under simultaneous scalar multiplication,
+/-- The envelope is homogeneous of degree {lean}`p` under simultaneous scalar multiplication,
 including multiplication by zero. -/
 theorem CubeBound.burkholderEnvelope_smul {p : ℝ} (hp : 0 < p) {C : ℝ≥0}
     (hC : CubeBound 𝕜 E (.ofReal p) C) (a : 𝕜) (x y : E) :

@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Module.Bases.CountableType
 public import TauCeti.Analysis.Normed.Module.Bases.PotentiallyONable
 public import Mathlib.Analysis.Normed.Operator.Banach
 
-/-!
-# Model spaces from `t`-orthogonal bases
+set_option doc.verso true
 
-A `t`-orthogonal basis whose vector norms are bounded above and bounded away from zero gives
-continuous linear coordinates in `C₀(I, K)`. The inverse coordinate map is the unconditional
-sum against the chosen basis. Every `t`-orthogonal basis over a nontrivially normed field can be
+/-!
+# Model spaces from $`t`-orthogonal bases
+
+A $`t`-orthogonal basis whose vector norms are bounded above and bounded away from zero gives
+continuous linear coordinates in $`C_0(I, K)`. The inverse coordinate map is the unconditional
+sum against the chosen basis. Every $`t`-orthogonal basis over a nontrivially normed field can be
 rescaled to satisfy these bounds, using powers of a fixed scalar of norm strictly between zero
 and one.
 
-Consequently every complete ultrametric space of countable type over a complete nontrivially
-normed field is potentially orthonormalisable. In infinite dimension its model is `C₀(ℕ, K)`.
-No discreteness assumption on the value group is needed. These coordinates allow the lifting
-property of model spaces to be applied to spaces of countable type.
+Consequently every complete ultrametric space of countable type over a complete nontrivially normed
+field is potentially orthonormalisable. In infinite dimension its model is $`C_0(\mathbb{N}, K)`. No
+discreteness assumption on the value group is needed. These coordinates allow the lifting property
+of model spaces to be applied to spaces of countable type.
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §10.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §10.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem exists_zeroAtInfty_hasSum (x : E) :
 variable [CompleteSpace E]
 
 include he ht hδ hl in
-/-- The linear combination map of a bounded `t`-orthogonal basis bounded away from zero is
+/-- The linear combination map of a bounded {lean}`t`-orthogonal basis bounded away from zero is
 bijective. -/
 theorem linearCombination_bijective : Function.Bijective (linearCombination K ⟨e, hb⟩) := by
   constructor
@@ -83,7 +85,7 @@ theorem linearCombination_bijective : Function.Bijective (linearCombination K �
     obtain ⟨a, ha⟩ := he.exists_zeroAtInfty_hasSum ht hδ hl x
     exact ⟨a, (hasSum_linearCombination (R := K) ⟨e, hb⟩ a).unique ha⟩
 
-/-- Continuous linear coordinates for a bounded `t`-orthogonal basis whose vector norms are
+/-- Continuous linear coordinates for a bounded {lean}`t`-orthogonal basis whose vector norms are
 bounded away from zero. The inverse is summation against the specified basis. -/
 noncomputable def equivZeroAtInfty : E ≃L[K] C₀(I, K) :=
   (ContinuousLinearEquiv.ofBijective (linearCombination K ⟨e, hb⟩)
@@ -141,7 +143,7 @@ theorem equivZeroAtInfty_apply_eq_of_hasSum {a : I → K} {x : E}
 
 end Bounded
 
-/-- Every complete ultrametric space with a `t`-orthogonal basis, `t > 0`, is continuously
+/-- Every complete ultrametric space with a {lean}`t`-orthogonal basis, $`t > 0`, is continuously
 linearly equivalent to the model space with the same index type. -/
 theorem nonempty_equivZeroAtInfty [CompleteSpace E] [TopologicalSpace I] [DiscreteTopology I]
     (he : IsTOrthogonalBasis K t e) (ht : 0 < t) : Nonempty (E ≃L[K] C₀(I, K)) := by
@@ -166,7 +168,7 @@ end IsTOrthogonalBasis
 
 /-- An infinite-dimensional ultrametric Banach space of countable type (some sequence has dense
 span) over a complete nontrivially normed field is continuously linearly equivalent to
-`C₀(ℕ, K)`. -/
+$`C_0(\mathbb{N}, K)`. -/
 theorem nonempty_continuousLinearEquiv_zeroAtInfty_nat_of_dense_span [CompleteSpace E]
     (hE : ¬FiniteDimensional K E) {v : ℕ → E}
     (hv : Dense (Submodule.span K (Set.range v) : Set E)) : Nonempty (E ≃L[K] C₀(ℕ, K)) := by

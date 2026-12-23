@@ -13,15 +13,18 @@ import TauCeti.Analysis.Normed.Group.GlidingHump
 import TauCeti.Analysis.Normed.Group.InfiniteSum
 import TauCeti.Analysis.Normed.Module.Annihilator
 import TauCeti.Analysis.Normed.Module.WeakDual.SeqCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Orlicz–Pettis theorem
 
-A series `∑ xₙ` in a real or complex normed space is *weakly subseries summable* if for every set
-`A ⊆ ℕ` of indices there is a vector `y_A` such that, for every continuous linear functional `f`,
-the scalar series `∑_{n ∈ A} f (xₙ)` sums to `f (y_A)`. The **Orlicz–Pettis theorem** says that
-such a series converges unconditionally in norm, to its weak sum
-(`TauCeti.hasSum_of_forall_hasSum_strongDual_indicator`). The space need not be complete.
+A series $`\sum x_n` in a real or complex normed space is _weakly subseries summable_ if for every
+set $`A \subseteq \mathbb{N}` of indices there is a vector $`y_A` such that, for every continuous
+linear functional $`f`, the scalar series $`\sum_{n \in A} f (x_n)` sums to $`f (y_A)`. The
+*Orlicz–Pettis theorem* says that such a series converges unconditionally in norm, to its weak sum
+({forward}`TauCeti.hasSum_of_forall_hasSum_strongDual_indicator`). The space need not be complete.
 
 This is how weak countable additivity is upgraded to norm countable additivity: the values on a
 disjoint sequence of sets of a set function that is countably additive against every functional
@@ -30,30 +33,30 @@ Pettis integrable function.
 
 ## Proof
 
-Suppose first that the terms `uₖ` of a weakly subseries summable series do not tend to zero, say
-`‖uₖ‖ ≥ ε` along a subsequence, and choose functionals `gₖ` of norm at most one with
-`gₖ (uₖ) = ‖uₖ‖`. All weak subseries sums lie in the closed linear span `X₀` of the terms, which
-is separable, so by the sequential Banach–Alaoglu theorem the restrictions of the `gₖ` to `X₀`
-have a weak-star convergent subsequence. Subtracting a Hahn–Banach extension `W` of the limit gives
-functionals `zⱼ` that tend to zero on every weak subseries sum, while `zⱼ (uⱼ)` stays away from
-zero after re-indexing. The scalar matrix `zⱼ (uₖ)` then contradicts the gliding hump lemma
-`TauCeti.tendsto_diag_zero_of_forall_tendsto_tsum_indicator`. Hence the terms of every weakly
-subseries summable series tend to zero in norm.
+Suppose first that the terms $`u_k` of a weakly subseries summable series do not tend to zero, say
+$`\|u_k\| \ge \varepsilon` along a subsequence, and choose functionals $`g_k` of norm at most one
+with $`g_k (u_k) = \|u_k\|`. All weak subseries sums lie in the closed linear span $`X_0` of the
+terms, which is separable, so by the sequential Banach–Alaoglu theorem the restrictions of the
+$`g_k` to $`X_0` have a weak-star convergent subsequence. Subtracting a Hahn–Banach extension $`W`
+of the limit gives functionals $`z_j` that tend to zero on every weak subseries sum, while
+$`z_j (u_j)` stays away from zero after re-indexing. The scalar matrix $`z_j (u_k)` then contradicts
+the gliding hump lemma {name}`TauCeti.tendsto_diag_zero_of_forall_tendsto_tsum_indicator`. Hence the
+terms of every weakly subseries summable series tend to zero in norm.
 
 If a weakly subseries summable series were not unconditionally Cauchy, it would contain disjoint
-finite blocks whose sums have norm at least some `ε > 0`
-(`TauCeti.exists_pairwise_disjoint_le_norm_sum_of_not_cauchySeq`). These block sums again form a
-weakly subseries summable series, whose terms must tend to zero: a contradiction. Finally, an
-unconditionally Cauchy series converges in norm to its weak sum, because the norm of a vector is
-the supremum of its pairings with functionals of norm at most one.
+finite blocks whose sums have norm at least some $`\varepsilon > 0`
+({name}`TauCeti.exists_pairwise_disjoint_le_norm_sum_of_not_cauchySeq`). These block sums again form
+a weakly subseries summable series, whose terms must tend to zero: a contradiction. Finally, an
+unconditionally Cauchy series converges in norm to its weak sum, because the norm of a vector is the
+supremum of its pairings with functionals of norm at most one.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter I, §4, Corollary 4.
-* J. Diestel, *Sequences and Series in Banach Spaces*, Graduate Texts in Mathematics 92,
+* J. Diestel, _Sequences and Series in Banach Spaces_, Graduate Texts in Mathematics 92,
   Springer, 1984, Chapter IV (the Orlicz–Pettis theorem) and Chapter VII (the gliding hump).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §1.2.c.
 -/
 
@@ -113,8 +116,8 @@ private theorem exists_hasSum_indicator_sum {x : ℕ → X}
     simp only [U, mem_iUnion, Finset.mem_coe, not_exists]
     exact fun k' hk' hnk' ↦ hk (hunique hn hnk' ▸ hk')
 
-/-- If functionals `zⱼ` tend to zero on every weak subseries sum of a weakly subseries summable
-series `∑ uₖ`, then `zⱼ (uⱼ)` tends to zero. -/
+/-- If functionals $`z_j` tend to zero on every weak subseries sum of a weakly subseries summable
+series $`\sum u_k`, then $`z_j (u_j)` tends to zero. -/
 private theorem tendsto_apply_diag_zero {u : ℕ → X}
     (hu : ∀ A : Set ℕ, ∃ y : X, ∀ f : StrongDual 𝕜 X, HasSum (fun n ↦ f (A.indicator u n)) (f y))
     {z : ℕ → StrongDual 𝕜 X}
@@ -177,10 +180,10 @@ private theorem cauchySeq_finset_sum_of_forall_hasSum_indicator {x : ℕ → X}
   obtain ⟨k, hk⟩ := (h0.norm.eventually (gt_mem_nhds (by simpa using hε))).exists
   exact (hBε k).not_gt hk
 
-/-- **Orlicz–Pettis theorem.** In a real or complex normed space, a series every subseries of
-which is weakly summable converges unconditionally in norm to its weak sum: if for every set
-`A ⊆ ℕ` the series `∑_{n ∈ A} xₙ` has a weak sum, and `∑ₙ xₙ` has weak sum `y`, then `∑ₙ xₙ`
-converges to `y` in norm. -/
+/-- *Orlicz–Pettis theorem.* In a real or complex normed space, a series every subseries of which is
+weakly summable converges unconditionally in norm to its weak sum: if for every set
+$`A \subseteq \mathbb{N}` the series $`\sum_{n \in A} x_n` has a weak sum, and $`\sum_n x_n` has
+weak sum {lean}`y`, then $`\sum_n x_n` converges to {lean}`y` in norm. -/
 theorem hasSum_of_forall_hasSum_strongDual_indicator {x : ℕ → X}
     (hx : ∀ A : Set ℕ, ∃ y : X, ∀ f : StrongDual 𝕜 X, HasSum (fun n ↦ f (A.indicator x n)) (f y))
     {y : X} (hy : ∀ f : StrongDual 𝕜 X, HasSum (fun n ↦ f (x n)) (f y)) : HasSum x y := by
@@ -202,7 +205,7 @@ theorem hasSum_of_forall_hasSum_strongDual_indicator {x : ℕ → X}
   exact (f.le_opNorm _).trans (mul_le_mul_of_nonneg_left
     (hs _ (Finset.disjoint_of_subset_right hF sdiff_disjoint)).le (norm_nonneg f))
 
-/-- **Orlicz–Pettis theorem.** In a real or complex normed space, a series every subseries of
+/-- *Orlicz–Pettis theorem.* In a real or complex normed space, a series every subseries of
 which is weakly summable is unconditionally summable in norm. -/
 theorem summable_of_forall_hasSum_strongDual_indicator {x : ℕ → X}
     (hx : ∀ A : Set ℕ, ∃ y : X, ∀ f : StrongDual 𝕜 X, HasSum (fun n ↦ f (A.indicator x n)) (f y)) :

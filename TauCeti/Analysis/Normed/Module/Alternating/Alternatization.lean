@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bound of alternatization
 
-Mathlib's `ContinuousMultilinearMap.alternatization` is the signed permutation sum, bundled as a
-continuous linear map in `ContinuousMultilinearMap.alternatizationL`. Here it gets its factorial
-norm bound (`ContinuousMultilinearMap.norm_alternatization_le`). Dividing the alternatization
-of an alternating map's underlying multilinear map by the arity factorial recovers the original
-map when that factorial is nonzero in the scalar field
-(`ContinuousAlternatingMap.inv_factorial_smul_alternatization` in
-`TauCeti.Topology.Algebra.Module.Alternating.Basic`).
+Mathlib's {name}`ContinuousMultilinearMap.alternatization` is the signed permutation sum, bundled as
+a continuous linear map in {name}`ContinuousMultilinearMap.alternatizationL`. Here it gets its
+factorial norm bound ({forward}`ContinuousMultilinearMap.norm_alternatization_le`). Dividing the
+alternatization of an alternating map's underlying multilinear map by the arity factorial recovers
+the original map when that factorial is nonzero in the scalar field
+({name (scope := "TauCeti.Topology.Algebra.Module.Alternating.Basic")}`ContinuousAlternatingMap.inv_factorial_smul_alternatization`
+in {module -checked}`TauCeti.Topology.Algebra.Module.Alternating.Basic`).
 
 The bound is for Yury Kudryashov's alternatization in
-`Mathlib.Topology.Algebra.Module.Alternating.Basic`.
+{module}`Mathlib.Topology.Algebra.Module.Alternating.Basic`.
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [Fintype ι] [DecidableEq ι]
 
-/-- The norm of the signed permutation sum is at most the arity factorial times `‖f‖`. -/
+/-- The norm of the signed permutation sum is at most the arity factorial times $`\|f\|`. -/
 theorem norm_alternatization_le
     (f : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E) F) :
     ‖ContinuousMultilinearMap.alternatization f‖ ≤ (Fintype.card ι).factorial * ‖f‖ := by

@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 import TauCeti.Analysis.Normed.Operator.RingOpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates on quotient modules
@@ -20,25 +23,26 @@ Descending a continuous semilinear map through a submodule contained in its kern
 operator norm, so the map is bounded by its operator norm times the quotient norm. Equivalently,
 precomposition with the quotient projection preserves operator norms. These facts apply to
 seminormed spaces and arbitrary submodules, and supply the metric part of the duality between a
-quotient and the annihilator of its defining submodule.
-Likewise, descending a bounded semilinear map to `SeparationQuotient E` via
-`SeparationQuotient.liftCLM` preserves its operator norm (`SeparationQuotient.norm_liftCLM`).
-The quotient projection is moreover a normed quotient map on the underlying seminormed additive
-groups (`Submodule.isQuotient_toNormedAddGroupHom_mkQL`) and a metric surjection
-(`Submodule.isMetricSurjection_mkQL`). For isometric scalar homomorphisms, metric surjections are
-exactly the maps whose `toNormedAddGroupHom` is a normed quotient map
-(`ContinuousLinearMap.isMetricSurjection_iff_isQuotient`); precomposition with these maps preserves
-the operator norm (`ContinuousLinearMap.opNorm_comp_of_isQuotient`). Postcomposing a map
-with the quotient projection by a larger submodule does not increase its operator norm
-(`Submodule.norm_mkQL_comp_le_of_le`). A closed-subspace
-quotient has a chosen bounded nonlinear right inverse with public bound constant two
-(`Submodule.quotientRightInverse`, `Submodule.quotientRightInverse_nnnorm`).
+quotient and the annihilator of its defining submodule. Likewise, descending a bounded semilinear
+map to {name}`SeparationQuotient` $`E` via {name}`SeparationQuotient.liftCLM` preserves its operator
+norm ({forward}`SeparationQuotient.norm_liftCLM`). The quotient projection is moreover a normed
+quotient map on the underlying seminormed additive groups
+({forward}`Submodule.isQuotient_toNormedAddGroupHom_mkQL`) and a metric surjection
+({forward}`Submodule.isMetricSurjection_mkQL`). For isometric scalar homomorphisms, metric
+surjections are exactly the maps whose
+{name (full := ContinuousLinearMap.toNormedAddGroupHom)}`toNormedAddGroupHom` is a normed quotient
+map ({forward}`ContinuousLinearMap.isMetricSurjection_iff_isQuotient`); precomposition with these
+maps preserves the operator norm ({forward}`ContinuousLinearMap.opNorm_comp_of_isQuotient`).
+Postcomposing a map with the quotient projection by a larger submodule does not increase its
+operator norm ({forward}`Submodule.norm_mkQL_comp_le_of_le`). A closed-subspace quotient has a
+chosen bounded nonlinear right inverse with public bound constant two
+({forward}`Submodule.quotientRightInverse`, {forward}`Submodule.quotientRightInverse_nnnorm`).
 
-The quotient module also inherits a contractive action of a possibly noncommutative
-seminormed ring. In particular, this applies to quotients of a normed ring by left ideals.
-Over such a ring, every linear map out of a quotient of a finite free module with the maximum
-norm is bounded for the quotient norm (`LinearMap.exists_bound_of_pi_quotient`), by descending
-the coordinate bound `LinearMap.norm_pi_apply_le_sum`. The submodule need not be closed.
+The quotient module also inherits a contractive action of a possibly noncommutative seminormed ring.
+In particular, this applies to quotients of a normed ring by left ideals. Over such a ring, every
+linear map out of a quotient of a finite free module with the maximum norm is bounded for the
+quotient norm ({forward}`LinearMap.exists_bound_of_pi_quotient`), by descending the coordinate bound
+{name}`LinearMap.norm_pi_apply_le_sum`. The submodule need not be closed.
 
 The estimates reuse Mathlib's quotient norm and quotient lift for bounded additive homomorphisms.
 -/
@@ -95,8 +99,8 @@ theorem norm_liftQL (S : Submodule 𝕜 E) (f : E →SL[σ] F) (h : S ≤ f.ker)
   have heq : (S.liftQL f h).comp S.mkQL = f := by ext x; simp
   rw [← S.norm_comp_mkQL (S.liftQL f h), heq]
 
-/-- A continuous semilinear map vanishing on `S` is bounded by its operator norm times the quotient
-norm modulo `S`. -/
+/-- A continuous semilinear map vanishing on {lean}`S` is bounded by its operator norm times the
+quotient norm modulo {lean}`S`. -/
 theorem norm_apply_le_norm_mul_norm_quotientMk (S : Submodule 𝕜 E) (f : E →SL[σ] F)
     (h : S ≤ f.ker) (x : E) : ‖f x‖ ≤ ‖f‖ * ‖(Submodule.Quotient.mk x : E ⧸ S)‖ := by
   simpa [S.norm_liftQL f h] using (S.liftQL f h).le_opNorm (Submodule.Quotient.mk x)
@@ -152,8 +156,8 @@ theorem norm_mkQL (S : Submodule 𝕜 E) (hS : ¬ Dense (S : Set E)) : ‖S.mkQL
   apply dense_iff_closure_eq.mpr
   simpa only [AddSubgroup.topologicalClosure_coe, Submodule.coe_toAddSubgroup] using h
 
-/-- The quotient projection lifts every vector of norm less than `r` to a vector of norm less
-than `r`. With `Submodule.norm_mkQL_le`, this says that it is a metric quotient map. -/
+/-- The quotient projection lifts every vector of norm less than {lean}`r` to a vector of norm less
+than {lean}`r`. With {name}`Submodule.norm_mkQL_le`, this says that it is a metric quotient map. -/
 theorem ball_subset_image_mkQL_ball (S : Submodule 𝕜 E) (r : ℝ) :
     Metric.ball (0 : E ⧸ S) r ⊆ S.mkQL '' Metric.ball 0 r := by
   intro x hx
@@ -161,7 +165,7 @@ theorem ball_subset_image_mkQL_ball (S : Submodule 𝕜 E) (r : ℝ) :
   obtain ⟨m, rfl, hm⟩ := Submodule.Quotient.norm_mk_lt x (sub_pos.2 hx')
   exact ⟨m, mem_ball_zero_iff.2 (by linarith), by simp⟩
 
-/-- Forgetting scalar linearity sends `S.mkQL` to `S.toAddSubgroup.normedMk`. -/
+/-- Forgetting scalar linearity sends {lean}`S.mkQL` to {lean}`S.toAddSubgroup.normedMk`. -/
 @[simp]
 theorem toNormedAddGroupHom_mkQL (S : Submodule 𝕜 E) :
     S.mkQL.toNormedAddGroupHom = S.toAddSubgroup.normedMk :=
@@ -183,7 +187,7 @@ variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
   [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
   [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G]
   {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}
-/-- A map `q` is a metric surjection exactly when its underlying bounded additive map is a
+/-- A map {lean}`q` is a metric surjection exactly when its underlying bounded additive map is a
 normed quotient map. -/
 theorem isMetricSurjection_iff_isQuotient [RingHomIsometric σ₁₂] (q : E →SL[σ₁₂] F) :
     q.IsMetricSurjection ↔ q.toNormedAddGroupHom.IsQuotient := by
@@ -220,7 +224,7 @@ namespace Submodule
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The quotient projection `S.mkQL` by any submodule is a metric surjection. -/
+/-- The quotient projection {lean}`S.mkQL` by any submodule is a metric surjection. -/
 theorem isMetricSurjection_mkQL (S : Submodule 𝕜 E) : S.mkQL.IsMetricSurjection :=
   S.mkQL.isMetricSurjection_iff_isQuotient.mpr S.isQuotient_toNormedAddGroupHom_mkQL
 
@@ -297,7 +301,7 @@ namespace Submodule
 variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The quotient norm gives a right inverse of bound `2` for a closed-subspace quotient. -/
+/-- The quotient norm gives a right inverse of bound $`2` for a closed-subspace quotient. -/
 noncomputable def quotientRightInverse (W : Submodule 𝕜 F) [IsClosed (W : Set F)] :
     W.mkQL.NonlinearRightInverse := by
   classical

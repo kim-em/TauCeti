@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+
 /-!
 # Scalar and algebra-valued wedge products
 
@@ -17,8 +19,8 @@ normalization: the wedge of two one-forms evaluates as a two-term determinant. T
 product is graded commutative, while the algebra-valued product is graded commutative when
 the algebra is commutative.
 
-The convention follows John M. Lee, *Introduction to Smooth Manifolds*, second edition,
-Chapter 14. The underlying paired construction is `ContinuousAlternatingMap.pairedWedge`.
+The convention follows John M. Lee, _Introduction to Smooth Manifolds_, second edition,
+Chapter 14. The underlying paired construction is {name}`ContinuousAlternatingMap.pairedWedge`.
 -/
 
 public section

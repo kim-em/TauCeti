@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute summability from ℓᵖ summability
 
-`Summable.of_norm_rpow_of_le_one` applies the inclusion `Memℓp.of_exponent_ge` to a family
-of norms, with the exponent given as a real number.
+{forward}`Summable.of_norm_rpow_of_le_one` applies the inclusion {name}`Memℓp.of_exponent_ge` to a
+family of norms, with the exponent given as a real number.
 -/
 
 public section
 
-/-- For `0 ≤ p ≤ 1`, summability of the `p`-th powers of the norms implies absolute summability. -/
+/-- For $`0 \le p \le 1`, summability of the {lean}`p`-th powers of the norms implies absolute
+summability. -/
 theorem Summable.of_norm_rpow_of_le_one {ι : Type*} {E : ι → Type*}
     [∀ i, SeminormedAddCommGroup (E i)] {g : ∀ i, E i} {p : ℝ}
     (hg : Summable fun i ↦ ‖g i‖ ^ p) (hp : 0 ≤ p) (hp1 : p ≤ 1) :

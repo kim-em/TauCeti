@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Module.Submodule.InfDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances to a subspace enlarged by one vector
 
-In a normed space, adjoining one vector to a subspace `W` absorbs a deterministic shift: for every
-scalar `a`, `‖a‖ dist(y, W ⊔ span {a⁻¹ • u}) ≤ dist(u + a • y, W)`. For `a ≠ 0` the right side is
-`‖a‖ dist(y + a⁻¹ • u, W)`, because rescaling by `a⁻¹` maps `W` onto itself, and translating `W`
-by `-a⁻¹ • u` stays inside `W ⊔ span {a⁻¹ • u}`. For `a = 0` the left side vanishes.
+In a normed space, adjoining one vector to a subspace $`W` absorbs a deterministic shift: for every
+scalar $`a`,
+$`\|a\| \operatorname{dist}(y, W \sqcup \operatorname{span}\{a^{-1} \cdot u\}) \le \operatorname{dist}(u + a \cdot y, W)`.
+For $`a \ne 0` the right side is $`\|a\| \operatorname{dist}(y + a^{-1} \cdot u, W)`, because
+rescaling by $`a^{-1}` maps $`W` onto itself, and translating $`W` by $`-a^{-1} \cdot u` stays
+inside $`W \sqcup \operatorname{span}\{a^{-1} \cdot u\}`. For $`a = 0` the left side vanishes.
 
 ## Main results
 
-* `Submodule.norm_mul_infDist_sup_span_singleton_le_infDist_add_smul`: the distance from
-  `u + a • y` to `W` dominates `‖a‖` times the distance from `y` to `W ⊔ span {a⁻¹ • u}`.
+* {forward}`Submodule.norm_mul_infDist_sup_span_singleton_le_infDist_add_smul`: the distance from
+  $`u + a \cdot y` to $`W` dominates $`\|a\|` times the distance from $`y` to
+  $`W \sqcup \operatorname{span}\{a^{-1} \cdot u\}`.
 -/
 
 public section
@@ -30,7 +36,8 @@ open scoped Pointwise
 variable {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- Adjoining one vector to a subspace absorbs a deterministic shift: the distance from
-`u + a • y` to `W` is at least `‖a‖` times the distance from `y` to `W ⊔ span {a⁻¹ • u}`. -/
+$`u + a \cdot y` to {lean}`W` is at least $`\|a\|` times the distance from {lean}`y` to
+$`W \sqcup \operatorname{span}\{a^{-1} \cdot u\}`. -/
 theorem norm_mul_infDist_sup_span_singleton_le_infDist_add_smul (W : Submodule 𝕜 E)
     (u y : E) (a : 𝕜) :
     ‖a‖ * Metric.infDist y (W ⊔ span 𝕜 {a⁻¹ • u} : Submodule 𝕜 E) ≤

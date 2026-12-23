@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite matrix norms with a supremum coordinate
 

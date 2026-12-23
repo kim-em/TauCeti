@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Finite representability and Lᵖ comparisons
 
@@ -23,7 +25,7 @@ constant need be finite, and the endpoint exponents are allowed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, finite representability and martingale inequalities.
 -/
 
@@ -40,8 +42,8 @@ variable {𝕜 E F Ω Ω' : Type*} [NormedField 𝕜]
   [MeasurableSpace Ω] [MeasurableSpace Ω']
   {μ : Measure Ω} {ν : Measure Ω'} {p q C : ℝ≥0∞}
 
-/-- In a finite-dimensional space finitely representable in `F`, an Lᵖ comparison follows
-from the same comparison after every continuous linear map into `F`, with no change in
+/-- In a finite-dimensional space finitely representable in {lean}`F`, an Lᵖ comparison follows
+from the same comparison after every continuous linear map into {lean}`F`, with no change in
 the constant. The two functions may have different measure spaces and exponents. -/
 theorem FinitelyRepresentable.eLpNorm_le_of_forall_comp [FiniteDimensional 𝕜 E]
     (h : FinitelyRepresentable 𝕜 E F) {f : Ω → E} {g : Ω' → E}

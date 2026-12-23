@@ -9,27 +9,31 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
 public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso true
+
 /-!
 # Injective tensors and approximable operators
 
-The algebraic tensor product `E* ⊗ F` identifies with the finite-rank bounded operators
-`E →L[𝕜] F`, by sending `f ⊗ y` to `x ↦ f x • y`. Its injective norm is exactly the
-operator norm. Consequently, when `F` is complete, the completed injective tensor product
+The algebraic tensor product $`E^* \otimes F` identifies with the finite-rank bounded operators
+$`E \to F`, by sending $`f \otimes y` to $`x \mapsto f(x) \cdot y`. Its injective norm is exactly
+the operator norm. Consequently, when $`F` is complete, the completed injective tensor product
 identifies isometrically with the operator-norm closure of the finite-rank operators.
-Neither completeness nor reflexivity of `E` is needed.
+Neither completeness nor reflexivity of $`E` is needed.
 
-The map `TauCeti.InjectiveTensor.toOperator` gives the algebraic identification, and
-`TauCeti.CompletedInjectiveTensor.toOperator` is its isometric extension. The range
-statements characterize their images without introducing another operator carrier. Over `ℝ` or `ℂ`,
-`TauCeti.CompletedProjectiveTensor.toCompletedInjectiveTensor_strongDual_eq_zero_iff` characterizes
-the kernel of `E* ⊗̂π F → E* ⊗̂ε F`, without completeness or separation of `E` or `F`, by the
-vanishing of all weak*-rank-one forms `f ⊗ₜ y ↦ f x * g y` (`x ∈ E`, `g ∈ F*`). On the
-projective tensor product, `TauCeti.ProjectiveTensor.toOperator` gives the corresponding bounded
-contraction `E* ⊗π F →L[𝕜] E →L[𝕜] F` over any nontrivially normed field.
+The map {forward}`TauCeti.InjectiveTensor.toOperator` gives the algebraic identification, and
+{forward}`TauCeti.CompletedInjectiveTensor.toOperator` is its isometric extension. The range
+statements characterize their images without introducing another operator carrier. Over {lean}`ℝ`
+or $`\mathbb{C}`,
+{forward}`TauCeti.CompletedProjectiveTensor.toCompletedInjectiveTensor_strongDual_eq_zero_iff`
+characterizes the kernel of $`E^* \hat{\otimes}_\pi F \to E^* \hat{\otimes}_\varepsilon F`, without
+completeness or separation of $`E` or $`F`, by the vanishing of all weak\*-rank-one forms
+$`f \otimes y \mapsto f(x)\, g(y)` ($`x \in E`, $`g \in F^*`). On the projective tensor product,
+{forward}`TauCeti.ProjectiveTensor.toOperator` gives the corresponding bounded contraction
+$`E^* \otimes_\pi F \to \mathcal{L}(E, F)` over any nontrivially normed field.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, §3.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, §3.1.
 -/
 
 public section
@@ -45,7 +49,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A tensor in `E* ⊗ F` acts on `E` by evaluation in its first factor. -/
+/-- A tensor in $`E^* \otimes F` acts on {lean}`E` by evaluation in its first factor. -/
 noncomputable def toOperator : StrongDual 𝕜 E ⊗[𝕜] F →ₗ[𝕜] E →L[𝕜] F :=
   TensorProduct.lift (StrongDual.smulRightL 𝕜 E F).toLinearMap₁₂
 
@@ -55,7 +59,8 @@ theorem toOperator_tmul (f : StrongDual 𝕜 E) (y : F) :
     toOperator (f ⊗ₜ y) = f.smulRight y := by
   simp [toOperator]
 
-/-- The action on `E` is the restriction of contraction on `E**` to the canonical image of `E`. -/
+/-- The action on {lean}`E` is the restriction of contraction on $`E\cdot\cdot` to the canonical
+image of {lean}`E`. -/
 theorem toOperator_apply (u : StrongDual 𝕜 E ⊗[𝕜] F) (x : E) :
     toOperator u x = contractStrongDual 𝕜 (StrongDual 𝕜 E) F u
       (NormedSpace.inclusionInDoubleDual 𝕜 E x) := by
@@ -63,7 +68,8 @@ theorem toOperator_apply (u : StrongDual 𝕜 E ⊗[𝕜] F) (x : E) :
   | tmul f y => simp [NormedSpace.dual_def]
   | add u v hu hv => simp [hu, hv]
 
-/-- Pairing a contracted tensor with `g` is evaluation of the bidual vector on `g ∘ T`. -/
+/-- Pairing a contracted tensor with {lean}`g` is evaluation of the bidual vector on $`g \circ T`.
+-/
 theorem apply_contractStrongDual_eq_apply_comp_toOperator (u : StrongDual 𝕜 E ⊗[𝕜] F)
     (Φ : StrongDual 𝕜 (StrongDual 𝕜 E)) (g : StrongDual 𝕜 F) :
     g (contractStrongDual 𝕜 (StrongDual 𝕜 E) F u Φ) = Φ (g ∘L toOperator u) := by
@@ -79,7 +85,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The injective norm of a tensor in `E* ⊗ F` is the norm of its operator on `E`. -/
+/-- The injective norm of a tensor in $`E^* \otimes F` is the norm of its operator on {lean}`E`. -/
 @[simp]
 theorem injectiveSeminorm_eq_norm_toOperator (u : StrongDual 𝕜 E ⊗[𝕜] F) :
     injectiveSeminorm 𝕜 (StrongDual 𝕜 E) F u = ‖toOperator u‖ := by
@@ -110,7 +116,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 namespace InjectiveTensor
 
 variable (𝕜 E F) in
-/-- The canonical isometric embedding of `E* ⊗ε F` into the bounded operators `E →L[𝕜] F`. -/
+/-- The canonical isometric embedding of $`E^* \otimes\varepsilon F` into the bounded operators
+{lean}`E →L[𝕜] F`. -/
 noncomputable def toOperator : InjectiveTensor 𝕜 (StrongDual 𝕜 E) F →ₗᵢ[𝕜] E →L[𝕜] F where
   toLinearMap := TensorProduct.toOperator ∘ₗ (linearEquiv 𝕜 (StrongDual 𝕜 E) F).toLinearMap
   norm_map' u := by
@@ -124,8 +131,9 @@ theorem toOperator_mk (u : StrongDual 𝕜 E ⊗[𝕜] F) :
     toOperator 𝕜 E F ⟨u⟩ = TensorProduct.toOperator u := by
   simp [toOperator]
 
-/-- The injective norm of the swapped tensor `comm u ∈ F ⊗ E*` is the operator norm of the
-finite-rank operator `E →L[𝕜] F` represented by `u ∈ E* ⊗ F`. -/
+/-- The injective norm of the swapped tensor $`\operatorname{comm}(u) \in F \otimes E^*` is the
+operator norm of the finite-rank operator {lean}`E →L[𝕜] F` represented by $`u \in E^* \otimes F`.
+-/
 theorem norm_mk_comm (u : StrongDual 𝕜 E ⊗[𝕜] F) :
     ‖(⟨TensorProduct.comm 𝕜 (StrongDual 𝕜 E) F u⟩ : InjectiveTensor 𝕜 F (StrongDual 𝕜 E))‖ =
       ‖TensorProduct.toOperator u‖ := by
@@ -182,8 +190,8 @@ namespace CompletedInjectiveTensor
 variable [CompleteSpace F]
 
 variable (𝕜 E F) in
-/-- The canonical isometric embedding of `E* ⊗̂ε F` into bounded operators, obtained by
-extending the finite-rank tensor representation in operator norm. -/
+/-- The canonical isometric embedding of $`E^* \hat{\otimes}_\varepsilon F` into bounded operators,
+obtained by extending the finite-rank tensor representation in operator norm. -/
 noncomputable def toOperator :
     CompletedInjectiveTensor 𝕜 (StrongDual 𝕜 E) F →ₗᵢ[𝕜] E →L[𝕜] F :=
   (InjectiveTensor.toOperator 𝕜 E F).toLinearMap.extendOfIsometry
@@ -230,9 +238,10 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over `ℝ` and `ℂ`, an element `u` of `E* ⊗̂π F` has zero image in `E* ⊗̂ε F` iff all
-weak*-rank-one forms `f ⊗ₜ y ↦ f x * g y` (`x ∈ E`, `g ∈ F*`) vanish on `u`. Neither `E` nor `F`
-need be complete or separated. -/
+/-- Over {lean}`ℝ` and $`\mathbb{C}`, an element {lean}`u` of $`E^* \hat{\otimes}_\pi F` has zero
+image in $`E^* \hat{\otimes}_\varepsilon F` iff all weak\*-rank-one forms
+$`f \otimes y \mapsto f(x)\, g(y)` ($`x \in E`, $`g \in F^*`) vanish on {lean}`u`. Neither {lean}`E`
+nor {lean}`F` need be complete or separated. -/
 theorem CompletedProjectiveTensor.toCompletedInjectiveTensor_strongDual_eq_zero_iff
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) F} :
     CompletedProjectiveTensor.toCompletedInjectiveTensor 𝕜 (StrongDual 𝕜 E) F u = 0 ↔
@@ -287,23 +296,25 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 E F) in
-/-- Canonical contraction from the projective tensor product `StrongDual 𝕜 E ⊗π F` to bounded
-operators `E →L[𝕜] F`, sending `⟨f ⊗ₜ y⟩` to `x ↦ f x • y`. -/
+/-- Canonical contraction from the projective tensor product $`E^* \otimes_\pi F` to bounded
+operators {lean}`E →L[𝕜] F`, sending $`\langle f \otimes y \rangle` to $`x \mapsto f x \cdot y`. -/
 noncomputable def toOperator : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) F →L[𝕜] E →L[𝕜] F :=
   liftIsometry 𝕜 (StrongDual 𝕜 E) F (E →L[𝕜] F) (StrongDual.smulRightL 𝕜 E F)
 
-/-- On wrapped algebraic tensors, `ProjectiveTensor.toOperator` agrees with
-`TensorProduct.toOperator`. -/
+/-- On wrapped algebraic tensors, {name}`ProjectiveTensor.toOperator` agrees with
+{name}`TensorProduct.toOperator`. -/
 @[simp] theorem toOperator_mk (u : StrongDual 𝕜 E ⊗[𝕜] F) :
     toOperator 𝕜 E F ⟨u⟩ = TensorProduct.toOperator u := by
   rw [toOperator, liftIsometry_apply, TensorProduct.toOperator]
 
-/-- `ProjectiveTensor.toOperator` sends a pure tensor `⟨f ⊗ₜ y⟩` to the rank-one operator
-`f.smulRight y`. -/
+/-- {name}`ProjectiveTensor.toOperator` sends a pure tensor
+{lean}`(⟨f ⊗ₜ y⟩ : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) F)` to the rank-one operator
+{lean}`f.smulRight y`. -/
 theorem toOperator_tmul (f : StrongDual 𝕜 E) (y : F) :
     toOperator 𝕜 E F ⟨f ⊗ₜ y⟩ = f.smulRight y := by simp
 
-/-- The canonical operator `StrongDual 𝕜 E ⊗π F →L[𝕜] E →L[𝕜] F` is a contraction. -/
+/-- The canonical operator
+{lean}`ProjectiveTensor 𝕜 (StrongDual 𝕜 E) F →L[𝕜] E →L[𝕜] F` is a contraction. -/
 theorem norm_toOperator_le : ‖toOperator 𝕜 E F‖ ≤ 1 := by
   -- `ContinuousLinearMap.norm_smulRightL_le` assumes `NormedAddCommGroup`.
   rw [toOperator, LinearIsometryEquiv.norm_map]

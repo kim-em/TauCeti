@@ -10,25 +10,40 @@ public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 public import TauCeti.Analysis.Normed.Interpolation.Regular
 import Mathlib.Analysis.Normed.Group.Submodule
 import TauCeti.Analysis.Normed.Operator.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint identifications and regularization invariance in the complex method
 
-Using `CompatibleCouple.dense_elementaryStripTraces`, this file proves Bergh–Löfström,
-Theorem 4.2.2 (b)–(c) for any Banach couple `(X₀, X₁)`:
-* **Endpoint identifications (Theorem 4.2.2 (b)):** `ComplexMethodSpace.toFst` and
-  `ComplexMethodSpace.toSnd` upgrade to `[X₀, X₁]_0 ≃ₗᵢ[ℂ] X₀°` and `[X₀, X₁]_1 ≃ₗᵢ[ℂ] X₁°`
-  (`fstClosureEquiv`, `sndClosureEquiv`), giving `[X₀, X₁]_0 ≃ₗᵢ[ℂ] X₀` and `[X₀, X₁]_1 ≃ₗᵢ[ℂ] X₁`
-  when `(X₀, X₁)` is regular (`fstEquiv`, `sndEquiv`).
-* **Regularization invariance (Theorem 4.2.2 (c)):** passing to `(X₀°, X₁°)` identifies admissible
-  boundary traces (`regularizeStripTracesEquiv`) and gives `[X₀°, X₁°]_θ ≃ₗᵢ[ℂ] [X₀, X₁]_θ`
-  (`regularizeEquiv`), reducing general Banach couples to regular ones where `dual` applies.
+Using
+{name (full := TauCeti.CompatibleCouple.dense_elementaryStripTraces)}`CompatibleCouple.dense_elementaryStripTraces`,
+this file proves Bergh–Löfström, Theorem 4.2.2 (b)–(c) for any Banach couple $`(X_0, X_1)`:
+* *Endpoint identifications (Theorem 4.2.2 (b)):*
+  {name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toFst)}`ComplexMethodSpace.toFst` and
+  {name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toSnd)}`ComplexMethodSpace.toSnd`
+  upgrade to $`[X_0, X_1]_0 \simeq_{\ell i}[\mathbb{C}] X_0^\circ` and
+  $`[X_0, X_1]_1 \simeq_{\ell i}[\mathbb{C}] X_1^\circ`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.fstClosureEquiv)}`fstClosureEquiv`,
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.sndClosureEquiv)}`sndClosureEquiv`),
+  giving $`[X_0, X_1]_0 \simeq_{\ell i}[\mathbb{C}] X_0` and
+  $`[X_0, X_1]_1 \simeq_{\ell i}[\mathbb{C}] X_1` when $`(X_0, X_1)` is regular
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.fstEquiv)}`fstEquiv`,
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.sndEquiv)}`sndEquiv`).
+* *Regularization invariance (Theorem 4.2.2 (c)):* passing to $`(X_0^\circ, X_1^\circ)` identifies
+  admissible boundary traces
+  ({forward (full := TauCeti.CompatibleCouple.regularizeStripTracesEquiv)}`regularizeStripTracesEquiv`)
+  and gives $`[X_0^\circ, X_1^\circ]_\theta \simeq_{\ell i}[\mathbb{C}] [X_0, X_1]_\theta`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.regularizeEquiv)}`regularizeEquiv`),
+  reducing general Banach couples to regular ones where {name}`TauCeti.CompatibleCouple.dual`
+  applies.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190, §6.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.2.
 -/
 
 public noncomputable section
@@ -54,8 +69,8 @@ private theorem stripTraces_eval_mem_closure [CompleteSpace X₀] [CompleteSpace
     (SetLike.coe_subset_coe.2 <| C.elementaryStripTraces_le (S := S.comap ev.toLinearMap) helem)
     (C.dense_elementaryStripTraces g)
 
-/-- When `(X₀, X₁)` is a Banach couple, every admissible boundary trace takes values in
-`C.fstClosure` (`X₀°`) on `re z = 0`. -/
+/-- When $`(X_0, X_1)` is a Banach couple, every admissible boundary trace takes values in
+{lean}`C.fstClosure` ($`X_0^\circ`) on $`\operatorname{re} z = 0`. -/
 theorem stripTraces_fst_apply_mem_fstClosure [CompleteSpace X₀] [CompleteSpace X₁]
     (g : C.stripTraces) (t : ℝ) : (g : C₀(ℝ, X₀) × C₀(ℝ, X₁)).1 t ∈ C.fstClosure := by
   simpa [ZeroAtInftyContinuousMap.evalCLM_apply] using stripTraces_eval_mem_closure C C.fstClosure
@@ -64,8 +79,8 @@ theorem stripTraces_fst_apply_mem_fstClosure [CompleteSpace X₀] [CompleteSpace
     (fun _ _ x => by simpa [ZeroAtInftyContinuousMap.evalCLM_apply] using
       C.fstClosure.smul_mem _ (C.interFst_mem_fstClosure x)) g
 
-/-- When `(X₀, X₁)` is a Banach couple, every admissible boundary trace takes values in
-`C.sndClosure` (`X₁°`) on `re z = 1`. -/
+/-- When $`(X_0, X_1)` is a Banach couple, every admissible boundary trace takes values in
+{lean}`C.sndClosure` ($`X_1^\circ`) on $`\operatorname{re} z = 1`. -/
 theorem stripTraces_snd_apply_mem_sndClosure [CompleteSpace X₀] [CompleteSpace X₁]
     (g : C.stripTraces) (t : ℝ) : (g : C₀(ℝ, X₀) × C₀(ℝ, X₁)).2 t ∈ C.sndClosure := by
   simpa [ZeroAtInftyContinuousMap.evalCLM_apply] using stripTraces_eval_mem_closure C C.sndClosure
@@ -88,8 +103,10 @@ theorem toSnd_mem_sndClosure (u : C.ComplexMethodSpace 1) : toSnd u ∈ C.sndClo
   (denseRange_ofInter (C := C) 1).induction_on u
     (isClosed_eq (continuous_norm.comp (toSnd (C := C)).continuous) continuous_norm) (by simp)
 
-/-- **Endpoint identification at `0` (Bergh–Löfström, Theorem 4.2.2 (b)).** For any Banach couple,
-`ComplexMethodSpace.toFst` upgrades to a surjective linear isometry `[X₀, X₁]_0 ≃ₗᵢ[ℂ] X₀°`. -/
+/-- *Endpoint identification at $`0` (Bergh–Löfström, Theorem 4.2.2 (b)).* For any Banach couple,
+{name}`ComplexMethodSpace.toFst` upgrades to a surjective linear isometry
+$`[X_0, X_1]_0 \simeq_{\ell i}[\mathbb{C}] X_0^\circ`.
+-/
 def fstClosureEquiv (C : CompatibleCouple ℂ X₀ X₁ V) :
     C.ComplexMethodSpace 0 ≃ₗᵢ[ℂ] C.fstClosure :=
   (LinearIsometry.codRestrict ⟨toFst.toLinearMap, norm_toFst⟩ C.fstClosure
@@ -112,8 +129,10 @@ def fstClosureEquiv (C : CompatibleCouple ℂ X₀ X₁ V) :
     (fstClosureEquiv C).symm ⟨(x : X₀ × X₁).1, hx⟩ = ofInter 0 x :=
   (fstClosureEquiv C).injective (Subtype.ext (by simp))
 
-/-- **Endpoint identification at `1` (Bergh–Löfström, Theorem 4.2.2 (b)).** For any Banach couple,
-`ComplexMethodSpace.toSnd` upgrades to a surjective linear isometry `[X₀, X₁]_1 ≃ₗᵢ[ℂ] X₁°`. -/
+/-- *Endpoint identification at $`1` (Bergh–Löfström, Theorem 4.2.2 (b)).* For any Banach couple,
+{name}`ComplexMethodSpace.toSnd` upgrades to a surjective linear isometry
+$`[X_0, X_1]_1 \simeq_{\ell i}[\mathbb{C}] X_1^\circ`.
+-/
 def sndClosureEquiv (C : CompatibleCouple ℂ X₀ X₁ V) :
     C.ComplexMethodSpace 1 ≃ₗᵢ[ℂ] C.sndClosure :=
   (LinearIsometry.codRestrict ⟨toSnd.toLinearMap, norm_toSnd⟩ C.sndClosure
@@ -136,7 +155,7 @@ def sndClosureEquiv (C : CompatibleCouple ℂ X₀ X₁ V) :
     (sndClosureEquiv C).symm ⟨(x : X₀ × X₁).2, hx⟩ = ofInter 1 x :=
   (sndClosureEquiv C).injective (Subtype.ext (by simp))
 
-/-- **Endpoint identification at `0` for regular Banach couples (Theorem 4.2.2 (b)).** -/
+/-- *Endpoint identification at $`0` for regular Banach couples (Theorem 4.2.2 (b)).* -/
 def fstEquiv (hC : C.IsRegular) : C.ComplexMethodSpace 0 ≃ₗᵢ[ℂ] X₀ :=
   (fstClosureEquiv C).trans
     (.ofTop X₀ C.fstClosure (C.isRegular_iff_fstClosure_eq_top_and_sndClosure_eq_top.1 hC).1)
@@ -152,7 +171,7 @@ def fstEquiv (hC : C.IsRegular) : C.ComplexMethodSpace 0 ≃ₗᵢ[ℂ] X₀ :=
 @[simp] theorem fstEquiv_symm_coe_fst (hC : C.IsRegular) (x : C.inter) :
     (fstEquiv hC).symm (x : X₀ × X₁).1 = ofInter 0 x := (fstEquiv hC).injective (by simp)
 
-/-- **Endpoint identification at `1` for regular Banach couples (Theorem 4.2.2 (b)).** -/
+/-- *Endpoint identification at $`1` for regular Banach couples (Theorem 4.2.2 (b)).* -/
 def sndEquiv (hC : C.IsRegular) : C.ComplexMethodSpace 1 ≃ₗᵢ[ℂ] X₁ :=
   (sndClosureEquiv C).trans
     (.ofTop X₁ C.sndClosure (C.isRegular_iff_fstClosure_eq_top_and_sndClosure_eq_top.1 hC).2)
@@ -171,8 +190,8 @@ end ComplexMethodSpace
 
 /-! ### Regularization invariance (Bergh–Löfström, Theorem 4.2.2 (c)) -/
 
-/-- Inclusion of `(X₀°, X₁°)` into `(X₀, X₁)` embeds `C.regularize.stripTraces` isometrically
-into `C.stripTraces`. -/
+/-- Inclusion of $`(X_0^\circ, X_1^\circ)` into $`(X_0, X_1)` embeds
+{lean}`C.regularize.stripTraces` isometrically into {lean}`C.stripTraces`. -/
 def regularizeStripTracesIsometry : C.regularize.stripTraces →ₗᵢ[ℂ] C.stripTraces where
   toLinearMap := (stripTracesMap (D := C) C.fstClosure.subtypeL C.sndClosure.subtypeL
     C.fstToSum_subtypeL_regularize_interFst).toLinearMap
@@ -182,7 +201,7 @@ def regularizeStripTracesIsometry : C.regularize.stripTraces →ₗᵢ[ℂ] C.st
     congr 1 <;> rw [ZeroAtInftyContinuousMap.norm_eq_iSup_norm,
       ZeroAtInftyContinuousMap.norm_eq_iSup_norm] <;> simp
 
-/-- `C.regularizeStripTracesIsometry` acts as `CompatibleCouple.stripTracesMap`. -/
+/-- {lean}`C.regularizeStripTracesIsometry` acts as {name}`CompatibleCouple.stripTracesMap`. -/
 theorem regularizeStripTracesIsometry_apply (g : C.regularize.stripTraces) :
     C.regularizeStripTracesIsometry g = stripTracesMap (D := C) C.fstClosure.subtypeL
       C.sndClosure.subtypeL C.fstToSum_subtypeL_regularize_interFst g := (rfl)
@@ -200,8 +219,8 @@ theorem stripEval_regularizeStripTracesIsometry (z : ℂ) (g : C.regularize.stri
   rw [regularizeStripTracesIsometry_apply, stripEval_stripTracesMap,
     ← C.regularizeSumMap_eq_sumLift]
 
-/-- **Regularization invariance of admissible traces.** For a Banach couple `(X₀, X₁)`, admissible
-boundary traces for `(X₀°, X₁°)` and `(X₀, X₁)` correspond isometrically. -/
+/-- *Regularization invariance of admissible traces.* For a Banach couple $`(X_0, X_1)`, admissible
+boundary traces for $`(X_0^\circ, X_1^\circ)` and $`(X_0, X_1)` correspond isometrically. -/
 def regularizeStripTracesEquiv [CompleteSpace X₀] [CompleteSpace X₁] :
     C.regularize.stripTraces ≃ₗᵢ[ℂ] C.stripTraces :=
   C.regularizeStripTracesIsometry.equivOfDenseRange <| C.dense_elementaryStripTraces.mono <| by
@@ -258,8 +277,9 @@ private theorem regularizeInvMap_norm_le (θ : ℝ) (u : C.ComplexMethodSpace θ
     obtain ⟨g, rfl, hg⟩ := norm_lt_iff.1 hr; rw [regularizeInvMap_mk]
     exact (norm_mk_le _).trans_lt ((C.regularizeStripTracesEquiv.symm.norm_map g).trans_lt hg)
 
-/-- **Regularization invariance (Bergh–Löfström, Theorem 4.2.2 (c)).** For any Banach couple
-`(X₀, X₁)` and `θ : ℝ`, `[X₀°, X₁°]_θ ≃ₗᵢ[ℂ] [X₀, X₁]_θ`. -/
+/-- *Regularization invariance (Bergh–Löfström, Theorem 4.2.2 (c)).* For any Banach couple
+$`(X_0, X_1)` and $`\theta : \mathbb{R}`,
+$`[X_0^\circ, X_1^\circ]_\theta \simeq_{\ell i}[\mathbb{C}] [X_0, X_1]_\theta`. -/
 def regularizeEquiv (C : CompatibleCouple ℂ X₀ X₁ V) (θ : ℝ) :
     C.regularize.ComplexMethodSpace θ ≃ₗᵢ[ℂ] C.ComplexMethodSpace θ :=
   LinearIsometryEquiv.ofBounds
@@ -275,7 +295,8 @@ def regularizeEquiv (C : CompatibleCouple ℂ X₀ X₁ V) (θ : ℝ) :
       (fun x => (Submodule.norm_coe x).le) (fun x => (Submodule.norm_coe x).le))
     (regularizeInvMap_norm_le θ)
 
-/-- `ComplexMethodSpace.regularizeEquiv` acts as `ComplexMethodSpace.map` along the inclusions. -/
+/-- {name}`ComplexMethodSpace.regularizeEquiv` acts as {name}`ComplexMethodSpace.map` along the
+inclusions. -/
 theorem regularizeEquiv_apply (θ : ℝ) (u : C.regularize.ComplexMethodSpace θ) :
     regularizeEquiv C θ u = map θ C.fstClosure.subtypeL C.sndClosure.subtypeL
       C.fstToSum_subtypeL_regularize_interFst u := (rfl)

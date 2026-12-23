@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.UMD.Randomized.RademacherProjection
 import TauCeti.Analysis.Fourier.BooleanCube.Observation
 import Mathlib.MeasureTheory.Function.FactorsThrough
 
+set_option doc.verso true
+
 /-!
 # Rademacher projection bounds on arbitrary probability spaces
 
@@ -17,14 +19,14 @@ any finite family of independent fair signs on any probability space, with the s
 constant. Inputs need not be functions of the signs: conditioning on their joint
 observation preserves every first-order coefficient and decreases the input norm.
 
-Signs take values in `ℤˣ`, the existing two-element sign type used for Rademacher sums.
+Signs take values in $`\mathbb{Z}^x`, the existing two-element sign type used for Rademacher sums.
 The observation formulation also accepts a measure-preserving map to a Boolean cube directly.
 The estimates include the endpoint exponent one, require only integrability of the input,
 and use no lower randomized bound.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 309–311.
 -/
 

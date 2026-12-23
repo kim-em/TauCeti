@@ -9,28 +9,38 @@ public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.LinearAlgebra.Complex.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology and norm on the complex conjugate of a complex vector space
 
-The conjugate `TauCeti.Conjugate V` of a complex module `V`
-(`TauCeti.LinearAlgebra.Complex.Conjugate`) carries the topology and (semi)norm of `V`; with the
-conjugated complex action it is again a topological vector space and a normed space. The identity
-`V → Conjugate V` is a continuous conjugate-linear equivalence (`TauCeti.Conjugate.toConjL`),
-conjugating twice gives back `V`, and conjugation commutes with products.
+The conjugate {forward_lean}`TauCeti.Conjugate V` of a complex module $`V`
+({module}`TauCeti.LinearAlgebra.Complex.Conjugate`) carries the topology and (semi)norm of $`V`;
+with the conjugated complex action it is again a topological vector space and a normed space. The
+identity {forward_lean (ns := TauCeti.Conjugate)}`V → Conjugate V` is a continuous conjugate-linear
+equivalence ({forward}`TauCeti.Conjugate.toConjL`), conjugating twice gives back $`V`, and
+conjugation commutes with products.
 
 ## Main declarations
 
-* `TauCeti.Conjugate.toConjL`: the identity as a continuous conjugate-linear equivalence;
-  `TauCeti.Conjugate.toConjL'` is the identity as a continuous real-linear one.
-* `ContinuousLinearMap.conjugate`: the conjugate of a continuous complex-linear map, an isometry;
-  `ContinuousLinearEquiv.conjugate` is the conjugate of a continuous linear equivalence.
-* `ContinuousLinearMap.toConjugate`: continuous conjugate-linear maps `V → W` are equivalent to
-  continuous complex-linear maps `V → Conjugate W`.
-* `TauCeti.Conjugate.doubleConjugateL`: `Conjugate (Conjugate V) ≃L[ℂ] V`.
-* `TauCeti.Conjugate.prodL`: `Conjugate (V × W) ≃L[ℂ] Conjugate V × Conjugate W`.
-* `TauCeti.Conjugate.complexConjL`: complex conjugation is a complex-linear isomorphism
-  `ℂ ≃L[ℂ] Conjugate ℂ`; it agrees with the identity exactly on the real line.
+* {forward}`TauCeti.Conjugate.toConjL`: the identity as a continuous conjugate-linear equivalence;
+  {forward}`TauCeti.Conjugate.toConjL'` is the identity as a continuous real-linear one.
+* {forward}`ContinuousLinearMap.conjugate`: the conjugate of a continuous complex-linear map, an
+  isometry; {forward}`ContinuousLinearEquiv.conjugate` is the conjugate of a continuous linear
+  equivalence.
+* {forward}`ContinuousLinearMap.toConjugate`: continuous conjugate-linear maps $`V \to W` are
+  equivalent to continuous complex-linear maps
+  {forward_lean (ns := TauCeti.Conjugate)}`V → Conjugate W`.
+* {forward}`TauCeti.Conjugate.doubleConjugateL`: a continuous $`\mathbb{C}`-linear equivalence
+  between $`\operatorname{Conjugate}(\operatorname{Conjugate}(V))` and $`V`.
+* {forward}`TauCeti.Conjugate.prodL`: a continuous $`\mathbb{C}`-linear equivalence between
+  $`\operatorname{Conjugate}(V \times W)` and
+  $`\operatorname{Conjugate}(V) \times \operatorname{Conjugate}(W)`.
+* {forward}`TauCeti.Conjugate.complexConjL`: complex conjugation is a complex-linear isomorphism
+  {forward_lean (ns := TauCeti.Conjugate)}`ℂ ≃L[ℂ] Conjugate ℂ`; it agrees with the identity exactly
+  on the real line.
 -/
 
 public section
@@ -50,7 +60,7 @@ variable {V W : Type*}
 instance instTopologicalSpace [TopologicalSpace V] : TopologicalSpace (Conjugate V) :=
   ‹TopologicalSpace V›
 
-/-- The identity map `V → Conjugate V` as a homeomorphism. -/
+/-- The identity map {lean}`V → Conjugate V` as a homeomorphism. -/
 def toConjHomeomorph [TopologicalSpace V] : V ≃ₜ Conjugate V where
   __ := toConj
   continuous_toFun := continuous_id
@@ -90,9 +100,9 @@ instance instContinuousConstSMulComplex [AddCommGroup V] [Module ℂ V] [Topolog
 
 instance instT2Space [TopologicalSpace V] [T2Space V] : T2Space (Conjugate V) := ‹T2Space V›
 
-/-- The seminorm of the conjugate is that of `V`. It is built field by field, rather than as the
-instance of `V` itself, so that `instNormedAddCommGroup` restricts to it up to instance
-reducibility and the normed-space instances below apply to normed `V`. -/
+/-- The seminorm of the conjugate is that of {lean}`V`. It is built field by field, rather than as
+the instance of {lean}`V` itself, so that {forward}`instNormedAddCommGroup` restricts to it up to
+instance reducibility and the normed-space instances below apply to normed {lean}`V`. -/
 instance instSeminormedAddCommGroup [h : SeminormedAddCommGroup V] :
     SeminormedAddCommGroup (Conjugate V) where
   toNorm := h.toNorm
@@ -100,7 +110,7 @@ instance instSeminormedAddCommGroup [h : SeminormedAddCommGroup V] :
   toPseudoMetricSpace := h.toPseudoMetricSpace
   dist_eq := h.dist_eq
 
-/-- The norm of the conjugate is that of `V`, extending `instSeminormedAddCommGroup`. -/
+/-- The norm of the conjugate is that of {lean}`V`, extending {name}`instSeminormedAddCommGroup`. -/
 instance instNormedAddCommGroup [NormedAddCommGroup V] : NormedAddCommGroup (Conjugate V) where
   __ := instSeminormedAddCommGroup
   eq_of_dist_eq_zero := eq_of_dist_eq_zero (γ := V)
@@ -126,7 +136,7 @@ section TopologicalModule
 
 variable [AddCommGroup V] [TopologicalSpace V]
 
-/-- The identity map `V → Conjugate V` as a continuous conjugate-linear equivalence. -/
+/-- The identity map {lean}`V → Conjugate V` as a continuous conjugate-linear equivalence. -/
 def toConjL [Module ℂ V] : V ≃L⋆[ℂ] Conjugate V where
   __ := toConj
   map_add' _ _ := rfl
@@ -138,7 +148,7 @@ def toConjL [Module ℂ V] : V ≃L⋆[ℂ] Conjugate V where
 @[simp] theorem coe_toConjL_symm [Module ℂ V] :
     ⇑(toConjL : V ≃L⋆[ℂ] Conjugate V).symm = ofConj := (rfl)
 
-/-- The identity map `V → Conjugate V` as a continuous real-linear equivalence. -/
+/-- The identity map {lean}`V → Conjugate V` as a continuous real-linear equivalence. -/
 def toConjL' [Module ℝ V] : V ≃L[ℝ] Conjugate V where
   __ := toConj
   map_add' _ _ := rfl
@@ -211,8 +221,8 @@ theorem conjugate_injective :
   fun _ _ h ↦ coe_injective (LinearMap.conjugateMap_injective
     (congrArg ContinuousLinearMap.toLinearMap h))
 
-/-- Continuous conjugate-linear maps `V → W` are the continuous complex-linear maps
-`V → Conjugate W`. -/
+/-- Continuous conjugate-linear maps $`V \to W` are the continuous complex-linear maps
+{lean}`V → Conjugate W`. -/
 def toConjugate : (V →L⋆[ℂ] W) ≃ (V →L[ℂ] Conjugate W) where
   toFun f :=
     { toFun v := toConj (f v)
@@ -317,7 +327,7 @@ def doubleConjugateL : Conjugate (Conjugate V) ≃L[ℂ] V where
     (doubleConjugateL : Conjugate (Conjugate V) ≃L[ℂ] V).symm v = toConj (toConj v) :=
   doubleConjugateLinearEquiv_symm_apply v
 
-/-- Conjugating a map twice gives back the map, up to `doubleConjugateL`. -/
+/-- Conjugating a map twice gives back the map, up to {name}`doubleConjugateL`. -/
 theorem _root_.ContinuousLinearMap.conjugate_conjugate (f : V →L[ℂ] W) :
     f.conjugate.conjugate = ((doubleConjugateL : Conjugate (Conjugate W) ≃L[ℂ] W).symm :
       W →L[ℂ] Conjugate (Conjugate W)) ∘L f ∘L
@@ -344,11 +354,11 @@ def prodL : Conjugate (V × W) ≃L[ℂ] Conjugate V × Conjugate W where
 
 end TauCeti.Conjugate
 
-/-! ### Check: the conjugate of `ℂ` -/
+/-! ### Check: the conjugate of $`\mathbb{C}` -/
 
 namespace TauCeti.Conjugate
 
-/-- Complex conjugation `ℂ → Conjugate ℂ` is complex-linear for the conjugated action. -/
+/-- Complex conjugation {lean}`ℂ → Conjugate ℂ` is complex-linear for the conjugated action. -/
 def complexConjL : ℂ ≃L[ℂ] Conjugate ℂ where
   toFun z := toConj (conj z)
   invFun z := conj (ofConj z)
@@ -361,8 +371,8 @@ def complexConjL : ℂ ≃L[ℂ] Conjugate ℂ where
 
 @[simp] theorem complexConjL_apply (z : ℂ) : complexConjL z = toConj (conj z) := (rfl)
 
-/-- The complex-linear isomorphism `complexConjL` agrees with the identity `ℂ → Conjugate ℂ`
-exactly on the real line, the fixed set of complex conjugation. -/
+/-- The complex-linear isomorphism {name}`complexConjL` agrees with the identity
+{lean}`ℂ → Conjugate ℂ` exactly on the real line, the fixed set of complex conjugation. -/
 theorem complexConjL_eq_toConj_iff (z : ℂ) : complexConjL z = toConj z ↔ ∃ r : ℝ, z = r := by
   rw [complexConjL_apply, toConj_inj, Complex.conj_eq_iff_real]
 

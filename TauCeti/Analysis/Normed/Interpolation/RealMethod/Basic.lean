@@ -10,75 +10,112 @@ public import TauCeti.Analysis.Normed.Interpolation.KFunctional
 public import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real interpolation method
 
-For a compatible couple `(X₀, X₁)`, a real `θ` and `q ∈ [1, ∞]`, the real interpolation space
-`(X₀, X₁)_{θ,q}` of the `K`-method consists of the elements `u` of the sum space `X₀ + X₁` for
-which `t ↦ t ^ (-θ) K(t, u)` lies in `L^q(dt / t)` on `(0, ∞)`, with the norm
+For a compatible couple $`(X_0, X_1)`, a real $`\theta` and $`q \in [1, \infty]`, the real
+interpolation space $`(X_0, X_1)_{\theta,q}` of the $`K`-method consists of the elements $`u` of the
+sum space $`X_0 + X_1` for which $`t \mapsto t^{-\theta} K(t, u)` lies in $`L^q(dt / t)` on
+$`(0, \infty)`, with the norm
 
-`‖u‖_{θ,q} = ‖t ↦ t ^ (-θ) K(t, u)‖_{L^q(dt / t)}`.
+$`\|u\|_{\theta,q} = \|t \mapsto t^{-\theta} K(t, u)\|_{L^q(dt / t)}`.
 
-Here `K` is Peetre's `K`-functional `CompatibleCouple.kFunctional` and `dt / t` is
-`TauCeti.multHaar`. The case `q = ∞`, where the norm is the essential supremum of
-`t ^ (-θ) K(t, u)`, is included. The interesting range is `0 < θ < 1`, where the intersection
-`X₀ ∩ X₁` embeds into `(X₀, X₁)_{θ,q}`; the other constructions need no condition on `θ`.
+Here $`K` is Peetre's $`K`-functional
+{name (full := TauCeti.CompatibleCouple.kFunctional)}`CompatibleCouple.kFunctional` and $`dt / t` is
+{name}`TauCeti.multHaar`. The case $`q = \infty`, where the norm is the essential supremum of
+$`t^{-\theta} K(t, u)`, is included. The interesting range is $`0 < \theta < 1`, where the
+intersection $`X_0 \cap X_1` embeds into $`(X_0, X_1)_{\theta,q}`; the other constructions need no
+condition on $`\theta`.
 
 ## Main declarations
 
-* `CompatibleCouple.kMethodENorm θ q u`: the norm `‖t ^ (-θ) K(t, u)‖_{L^q(dt / t)}` in `[0, ∞]`
-  of an element of the sum space. For finite `q ≠ 0`, its `q`-th power is the Lebesgue integral
-  of `(e ^ (-θ v) K(e ^ v, u)) ^ q` (`CompatibleCouple.kMethodENorm_rpow_eq_lintegral`).
-* `CompatibleCouple.kMethod θ q`: the space `(X₀, X₁)_{θ,q}` as a submodule of the sum space.
-* `CompatibleCouple.KMethodSpace θ q`: the same space as a type, normed by `‖·‖_{θ,q}`. It is a
-  normed space for `1 ≤ q` and a `T₁` ambient space, and a Banach space when `X₀` and `X₁` are.
-* `KMethodSpace.toSum`: the continuous inclusion into the sum space, with
-  `‖u‖ ≤ c_{θ,q}⁻¹ ‖u‖_{θ,q}` (`KMethodSpace.norm_toSumₗ_le`), from the lower bound
-  `c_{θ,q} ‖u‖ ≤ ‖u‖_{θ,q}` (`CompatibleCouple.kMethodConst_mul_enorm_le_kMethodENorm`).
-* `KMethodSpace.ofInter`: for `0 < θ < 1`, the continuous inclusion of the intersection, with
-  `‖x‖_{θ,q} ≤ c_{θ,q} ‖x‖`, where `c_{θ,q} = ‖t ^ (-θ) min 1 t‖_{L^q(dt / t)}` is
-  `CompatibleCouple.kMethodConst θ q`.
-* `CompatibleCouple.kMethodENorm_fstToSum_le_rpow_mul_rpow`: the interpolation inequality
-  `‖x‖_{θ,q} ≤ c_{θ,q} ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ` for `x ∈ X₀ ∩ X₁`
-  (`KMethodSpace.norm_ofInter_le_rpow_mul_rpow` in `KMethodSpace`).
-* `KMethodSpace.map`: over a nontrivially normed field, a linear map `T` of sum spaces
-  restricting to continuous linear maps `X₀ →L[𝕜] Y₀` and `X₁ →L[𝕜] Y₁` induces a continuous
-  linear map of the real interpolation spaces. For any endpoint bounds `M₀`, `M₁` it multiplies
-  the norm by at most `M₀ ^ (1 - θ) * M₁ ^ θ` (`KMethodSpace.norm_map_le`,
-  `KMethodSpace.opNorm_map_le`; the underlying estimate `CompatibleCouple.kMethodENorm_map_le`
-  holds over any normed field, and for additive maps between couples over different fields, such
-  as real-linear maps between a real and a complex couple). It respects identities and composition
-  (`KMethodSpace.map_id`, `KMethodSpace.map_comp`). Thus the real method is an exact
-  interpolation functor of exponent `θ`. Endpoint contractions induce a contraction
-  (`KMethodSpace.norm_map_le_of_norm_le`).
-* `CompatibleCouple.kMethod_eq_comap_of_leftInverse`,
-  `CompatibleCouple.kMethod_eq_map_of_leftInverse`: if `(X₀, X₁)` is a retract of `(Y₀, Y₁)`,
-  with morphisms of couples `I` and `P` such that `P ∘ I = id`, then `u ∈ (X₀, X₁)_{θ,q}` exactly
-  when `I u ∈ (Y₀, Y₁)_{θ,q}`, and `(X₀, X₁)_{θ,q} = P ((Y₀, Y₁)_{θ,q})`. The norms of `u` and
-  `I u` are equivalent (`CompatibleCouple.kMethodENorm_le_of_leftInverse`,
-  `KMethodSpace.norm_le_mul_norm_map_of_leftInverse`), and the induced map of `P` is a left
-  inverse of that of `I` (`KMethodSpace.leftInverse_map`).
-* `KMethodSpace.mapEquiv`: isomorphisms of the endpoints, compatible on the sum spaces, induce an
-  isomorphism of the real interpolation spaces, isometric when the endpoint isomorphisms are
-  (`KMethodSpace.norm_mapEquiv`).
-* `CompatibleCouple.kMethodConst_eq`: `c_{θ,q} = (θ (1 - θ) q) ^ (-1 / q)` for `0 < θ < 1` and
-  finite `q ≠ 0`, and `c_{θ,∞} = 1` for `0 ≤ θ ≤ 1` (`CompatibleCouple.kMethodConst_top`); by
-  `CompatibleCouple.kMethodENorm_refl`, for the couple `(X, X)` the norm is
-  `‖u‖_{θ,q} = c_{θ,q} ‖u‖`, and more generally `‖u‖_{θ,q} = c_{θ,q} ‖a‖` whenever
-  `K(t, u) = min 1 t * a` (`CompatibleCouple.kMethodENorm_eq_of_kFunctional_eq`). For
-  instance `c_{1/2,2} = √2` (`CompatibleCouple.kMethodConst_half_two`) and `c_{1/2,∞} = 1`.
-* `CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm`: dyadic discretization of the norm
-  `‖x‖_{θ,1}`, `log 2 * 2 ^ (-θ) * ∑ₙ (2 ^ n) ^ (-θ) K(2 ^ n, x) ≤ ‖x‖_{θ,1}` for `0 ≤ θ`; for
-  `x ∈ (X₀, X₁)_{θ,1}` the dyadic samples are summable
-  (`CompatibleCouple.summable_rpow_neg_mul_kFunctional`,
-  `CompatibleCouple.mul_tsum_rpow_neg_mul_kFunctional_le`).
-* `CompatibleCouple.lintegral_rpow_neg_mul_min`: by dilation,
-  `∫ t ^ (-θ) min A (t B) dt / t = A ^ (1 - θ) B ^ θ c_{θ,1}` for `A, B > 0`.
+* {forward (full := TauCeti.CompatibleCouple.kMethodENorm)}`CompatibleCouple.kMethodENorm` at
+  $`\theta`, $`q`, $`u`: the norm $`\|t^{-\theta} K(t, u)\|_{L^q(dt / t)}` in
+  $`[0, \infty]` of an element of the sum space. For finite $`q \ne 0`, its $`q`-th power is the
+  Lebesgue integral of $`(e^{-\theta v} K(e^v, u))^q`
+  ({forward (full := TauCeti.CompatibleCouple.kMethodENorm_rpow_eq_lintegral)}`CompatibleCouple.kMethodENorm_rpow_eq_lintegral`).
+* {forward (full := TauCeti.CompatibleCouple.kMethod)}`CompatibleCouple.kMethod` at $`\theta`,
+  $`q`: the space $`(X_0, X_1)_{\theta,q}` as a submodule of the sum
+  space.
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace)}`CompatibleCouple.KMethodSpace` at
+  $`\theta`, $`q`: the same space as a type, normed by $`\|\cdot\|_{\theta,q}`.
+  It is a normed space for $`1 \le q` and a $`T_1` ambient space, and a Banach space when $`X_0` and
+  $`X_1` are.
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace.toSum)}`KMethodSpace.toSum`: the
+  continuous inclusion into the sum space, with $`\|u\| \le c_{\theta,q}^{-1} \|u\|_{\theta,q}`
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_toSumₗ_le)}`KMethodSpace.norm_toSumₗ_le`),
+  from the lower bound $`c_{\theta,q} \|u\| \le \|u\|_{\theta,q}`
+  ({forward (full := TauCeti.CompatibleCouple.kMethodConst_mul_enorm_le_kMethodENorm)}`CompatibleCouple.kMethodConst_mul_enorm_le_kMethodENorm`).
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace.ofInter)}`KMethodSpace.ofInter`: for
+  $`0 < \theta < 1`, the continuous inclusion of the intersection, with
+  $`\|x\|_{\theta,q} \le c_{\theta,q} \|x\|`, where
+  $`c_{\theta,q} = \|t^{-\theta} \min 1 t\|_{L^q(dt / t)}` is
+  {forward_lean (ns := TauCeti.CompatibleCouple.KMethodSpace)}`CompatibleCouple.kMethodConst θ q`.
+* {forward (full := TauCeti.CompatibleCouple.kMethodENorm_fstToSum_le_rpow_mul_rpow)}`CompatibleCouple.kMethodENorm_fstToSum_le_rpow_mul_rpow`:
+  the interpolation inequality
+  $`\|x\|_{\theta,q} \le c_{\theta,q} \|x\|_{X_0}^{1 - \theta} \|x\|_{X_1}^{\theta}` for
+  $`x \in X_0 \cap X_1`
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_ofInter_le_rpow_mul_rpow)}`KMethodSpace.norm_ofInter_le_rpow_mul_rpow`
+  in {forward (full := TauCeti.CompatibleCouple.KMethodSpace)}`KMethodSpace`).
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace.map)}`KMethodSpace.map`: over a
+  nontrivially normed field, a linear map $`T` of sum spaces restricting to continuous linear maps
+  over $`\Bbbk` from $`X_0` to $`Y_0` and from $`X_1` to $`Y_1` induces a continuous linear map of
+  the real interpolation spaces. For any endpoint bounds $`M_0`, $`M_1` it multiplies the norm by at
+  most $`M_0^{1 - \theta} \cdot M_1^{\theta}`
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_map_le)}`KMethodSpace.norm_map_le`,
+  {forward (full := TauCeti.CompatibleCouple.KMethodSpace.opNorm_map_le)}`KMethodSpace.opNorm_map_le`;
+  the underlying estimate
+  {forward (full := TauCeti.CompatibleCouple.kMethodENorm_map_le)}`CompatibleCouple.kMethodENorm_map_le`
+  holds over any normed field, and for additive maps between couples over different fields, such as
+  real-linear maps between a real and a complex couple). It respects identities and composition
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.map_id)}`KMethodSpace.map_id`,
+  {forward (full := TauCeti.CompatibleCouple.KMethodSpace.map_comp)}`KMethodSpace.map_comp`). Thus
+  the real method is an exact interpolation functor of exponent $`\theta`. Endpoint contractions
+  induce a contraction
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_map_le_of_norm_le)}`KMethodSpace.norm_map_le_of_norm_le`).
+* {forward (full := TauCeti.CompatibleCouple.kMethod_eq_comap_of_leftInverse)}`CompatibleCouple.kMethod_eq_comap_of_leftInverse`,
+  {forward (full := TauCeti.CompatibleCouple.kMethod_eq_map_of_leftInverse)}`CompatibleCouple.kMethod_eq_map_of_leftInverse`:
+  if $`(X_0, X_1)` is a retract of $`(Y_0, Y_1)`, with morphisms of couples $`I` and $`P` such that
+  $`P \circ I = id`, then $`u \in (X_0, X_1)_{\theta,q}` exactly when
+  $`I u \in (Y_0, Y_1)_{\theta,q}`, and $`(X_0, X_1)_{\theta,q} = P ((Y_0, Y_1)_{\theta,q})`. The
+  norms of $`u` and $`I u` are equivalent
+  ({forward (full := TauCeti.CompatibleCouple.kMethodENorm_le_of_leftInverse)}`CompatibleCouple.kMethodENorm_le_of_leftInverse`,
+  {forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_le_mul_norm_map_of_leftInverse)}`KMethodSpace.norm_le_mul_norm_map_of_leftInverse`),
+  and the induced map of $`P` is a left inverse of that of $`I`
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.leftInverse_map)}`KMethodSpace.leftInverse_map`).
+* {forward (full := TauCeti.CompatibleCouple.KMethodSpace.mapEquiv)}`KMethodSpace.mapEquiv`:
+  isomorphisms of the endpoints, compatible on the sum spaces, induce an isomorphism of the real
+  interpolation spaces, isometric when the endpoint isomorphisms are
+  ({forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_mapEquiv)}`KMethodSpace.norm_mapEquiv`).
+* {forward (full := TauCeti.CompatibleCouple.kMethodConst_eq)}`CompatibleCouple.kMethodConst_eq`:
+  $`c_{\theta,q} = (\theta (1 - \theta) q)^{-1 / q}` for $`0 < \theta < 1` and finite $`q \ne 0`,
+  and $`c_{\theta,\infty} = 1` for $`0 \le \theta \le 1`
+  ({forward (full := TauCeti.CompatibleCouple.kMethodConst_top)}`CompatibleCouple.kMethodConst_top`);
+  by
+  {forward (full := TauCeti.CompatibleCouple.kMethodENorm_refl)}`CompatibleCouple.kMethodENorm_refl`,
+  for the couple $`(X, X)` the norm is $`\|u\|_{\theta,q} = c_{\theta,q} \|u\|`, and more generally
+  $`\|u\|_{\theta,q} = c_{\theta,q} \|a\|` whenever $`K(t, u) = \min(1, t) \cdot a`
+  ({forward (full := TauCeti.CompatibleCouple.kMethodENorm_eq_of_kFunctional_eq)}`CompatibleCouple.kMethodENorm_eq_of_kFunctional_eq`).
+  For instance $`c_{1/2,2} = \sqrt{2}`
+  ({forward (full := TauCeti.CompatibleCouple.kMethodConst_half_two)}`CompatibleCouple.kMethodConst_half_two`)
+  and $`c_{1/2,\infty} = 1`.
+* {forward (full := TauCeti.CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm)}`CompatibleCouple.ofReal_mul_tsum_le_kMethodENorm`:
+  dyadic discretization of the norm $`\|x\|_{\theta,1}`,
+  $`\log 2 \cdot 2^{-\theta} \cdot \sum_n (2^n)^{-\theta} K(2^n, x) \le \|x\|_{\theta,1}` for
+  $`0 \le \theta`; for $`x \in (X_0, X_1)_{\theta,1}` the dyadic samples are summable
+  ({forward (full := TauCeti.CompatibleCouple.summable_rpow_neg_mul_kFunctional)}`CompatibleCouple.summable_rpow_neg_mul_kFunctional`,
+  {forward (full := TauCeti.CompatibleCouple.mul_tsum_rpow_neg_mul_kFunctional_le)}`CompatibleCouple.mul_tsum_rpow_neg_mul_kFunctional_le`).
+* {forward (full := TauCeti.CompatibleCouple.lintegral_rpow_neg_mul_min)}`CompatibleCouple.lintegral_rpow_neg_mul_min`:
+  by dilation, $`\int t^{-\theta} \min(A, t B) \, dt / t = A^{1 - \theta} B^{\theta} c_{\theta,1}`
+  for $`A, B > 0`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §3.1 (Theorem 3.1.2), §3.4 (Theorem 3.4.2(a)) and, for retracts, §6.4
   (Theorem 6.4.2).
 -/
@@ -92,13 +129,14 @@ namespace TauCeti
 
 namespace CompatibleCouple
 
-/-! ### The constant `c_{θ,q}` -/
+/-! ### The constant $`c_{\theta,q}` -/
 
-/-- The constant `c_{θ,q} = ‖t ↦ t ^ (-θ) min 1 t‖_{L^q(dt / t)}`. It is the `K`-method norm of a
-unit vector for the couple `(X, X)` (`kMethodENorm_refl`), and bounds the norm of the inclusion
-of the intersection into the real interpolation space. It is finite for `0 < θ < 1`
-(`kMethodConst_lt_top`), with the value `(θ (1 - θ) q) ^ (-1 / q)` for finite `q ≠ 0`
-(`kMethodConst_eq`) and the value `1` for `q = ∞` (`kMethodConst_top`). -/
+/-- The constant $`c_{\theta,q} = \|t \mapsto t^{-\theta} \min 1 t\|_{L^q(dt / t)}`. It is the
+$`K`-method norm of a unit vector for the couple $`(X, X)` ({forward}`kMethodENorm_refl`), and
+bounds the norm of the inclusion of the intersection into the real interpolation space. It is finite
+for $`0 < \theta < 1` ({forward}`kMethodConst_lt_top`), with the value
+$`(\theta (1 - \theta) q)^{-1 / q}` for finite $`q \ne 0` ({forward}`kMethodConst_eq`) and the value
+$`1` for $`q = \infty` ({forward}`kMethodConst_top`). -/
 def kMethodConst (θ : ℝ) (q : ℝ≥0∞) : ℝ≥0∞ :=
   eLpNorm (fun t : ℝ => t ^ (-θ) * min 1 t) q multHaar
 
@@ -106,8 +144,8 @@ theorem kMethodConst_def (θ : ℝ) (q : ℝ≥0∞) :
     kMethodConst θ q = eLpNorm (fun t : ℝ => t ^ (-θ) * min 1 t) q multHaar :=
   (rfl)
 
-/-- `c_{θ,1}` is invariant under dilation: `∫ (t ρ) ^ (-θ) min 1 (t ρ) dt / t = c_{θ,1}` for
-`ρ > 0`. -/
+/-- $`c_{\theta,1}` is invariant under dilation:
+$`\int (t \rho)^{-\theta} \min(1, t \rho) \, dt / t = c_{\theta,1}` for $`\rho > 0`. -/
 theorem lintegral_mul_rpow_neg_mul_min_one_mul (θ : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     ∫⁻ t, ENNReal.ofReal ((t * ρ) ^ (-θ) * min 1 (t * ρ)) ∂multHaar = kMethodConst θ 1 := by
   have hmp : MeasurePreserving (ρ * ·) multHaar multHaar :=
@@ -120,8 +158,9 @@ theorem lintegral_mul_rpow_neg_mul_min_one_mul (θ : ℝ) {ρ : ℝ} (hρ : 0 < 
   filter_upwards [ae_pos_multHaar] with t ht
   rw [Real.eNorm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (le_min zero_le_one ht.le))]
 
-/-- For `A, B > 0`, `∫ t ^ (-θ) min A (t B) dt / t = A ^ (1 - θ) B ^ θ c_{θ,1}`, by the dilation
-`t ↦ (B / A) t`. -/
+/-- For $`A, B > 0`,
+$`\int t^{-\theta} \min(A, t B) \, dt / t = A^{1 - \theta} B^{\theta} c_{\theta,1}`, by the dilation
+$`t \mapsto (B / A) t`. -/
 theorem lintegral_rpow_neg_mul_min (θ : ℝ) {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
     ∫⁻ t, ENNReal.ofReal (t ^ (-θ) * min A (t * B)) ∂multHaar =
       ENNReal.ofReal (A ^ (1 - θ) * B ^ θ) * kMethodConst θ 1 := by
@@ -136,7 +175,7 @@ private theorem continuousOn_rpow_neg_mul_min (θ : ℝ) :
   (continuousOn_id.rpow_const fun _ ht => Or.inl (ne_of_gt ht)).mul
     (continuous_const.min continuous_id).continuousOn
 
-/-- The integrand of `c_{θ,q} ^ q` in the variable `t = e^s`. -/
+/-- The integrand of $`c_{\theta,q}^q` in the variable $`t = e^s`. -/
 private theorem enorm_rpow_neg_mul_min_exp_rpow (θ : ℝ) {r : ℝ} (hr : 0 ≤ r) (s : ℝ) :
     ‖Real.exp s ^ (-θ) * min 1 (Real.exp s)‖ₑ ^ r =
       (Iic 0).indicator (fun s => ENNReal.ofReal (Real.exp ((1 - θ) * r * s))) s +
@@ -152,7 +191,8 @@ private theorem enorm_rpow_neg_mul_min_exp_rpow (θ : ℝ) {r : ℝ} (hr : 0 ≤
     simp only [← Real.exp_mul]
     ring_nf
 
-/-- For finite `q ≠ 0` and `0 < θ < 1`, `c_{θ,q} = (θ (1 - θ) q) ^ (-1 / q)`. -/
+/-- For finite $`q \ne 0` and $`0 < \theta < 1`, $`c_{\theta,q} = (\theta (1 - \theta) q)^{-1 / q}`.
+-/
 theorem kMethodConst_eq {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) :
     kMethodConst θ q = ENNReal.ofReal ((θ * (1 - θ) * q.toReal) ^ (-q.toReal⁻¹)) := by
   obtain ⟨hθ0, hθ1⟩ := hθ
@@ -178,7 +218,7 @@ theorem kMethodConst_eq {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {q : ℝ≥0∞} (hq0 
     ring
   rw [hsum, Real.inv_rpow (by positivity), Real.rpow_neg (by positivity), one_div]
 
-/-- `c_{θ,q}` is nonzero for `q ≠ 0`. -/
+/-- $`c_{\theta,q}` is nonzero for $`q \ne 0`. -/
 theorem kMethodConst_ne_zero (θ : ℝ) {q : ℝ≥0∞} (hq : q ≠ 0) : kMethodConst θ q ≠ 0 := by
   rw [kMethodConst, Ne, eLpNorm_eq_zero_iff hq]
   intro h
@@ -187,8 +227,8 @@ theorem kMethodConst_ne_zero (θ : ℝ) {q : ℝ≥0∞} (hq : q ≠ 0) : kMetho
   obtain ⟨t, ht, hft⟩ := (ae_pos_multHaar.and h).exists
   exact (mul_pos (Real.rpow_pos_of_pos ht _) (lt_min one_pos ht)).ne' hft
 
-/-- For `0 ≤ θ ≤ 1`, `c_{θ,∞} = 1`, so for the couple `(X, X)` the `K`-method norm with
-`q = ∞` is the norm of `X` (`kMethodENorm_refl`). -/
+/-- For $`0 \le \theta \le 1`, $`c_{\theta,\infty} = 1`, so for the couple $`(X, X)` the $`K`-method
+norm with $`q = \infty` is the norm of $`X` ({forward}`kMethodENorm_refl`). -/
 theorem kMethodConst_top {θ : ℝ} (hθ : θ ∈ Icc 0 1) : kMethodConst θ ∞ = 1 := by
   have hg : AEStronglyMeasurable (fun t : ℝ => t ^ (-θ) * min 1 t) (volume.map Real.exp) :=
     map_volume_exp ▸ (continuousOn_rpow_neg_mul_min θ).aestronglyMeasurable_multHaar
@@ -208,15 +248,15 @@ theorem kMethodConst_top {θ : ℝ} (hθ : θ ∈ Icc 0 1) : kMethodConst θ ∞
   · rw [min_eq_left h, mul_one]
     exact Real.rpow_le_one_of_one_le_of_nonpos h (by linarith [hθ.1])
 
-/-- `c_{1/2,2} = √2`, so for the couple `(X, X)` the `K`-method norm with `θ = 1 / 2` and `q = 2`
-is `√2` times the norm of `X` (`kMethodENorm_refl`). -/
+/-- $`c_{1/2,2} = \sqrt{2}`, so for the couple $`(X, X)` the $`K`-method norm with $`\theta = 1 / 2`
+and $`q = 2` is $`\sqrt{2}` times the norm of $`X` ({forward}`kMethodENorm_refl`). -/
 theorem kMethodConst_half_two : kMethodConst (1 / 2) 2 = ENNReal.ofReal √2 := by
   rw [kMethodConst_eq (by norm_num) (by norm_num) (by norm_num), ENNReal.toReal_ofNat,
     Real.sqrt_eq_rpow, show (1 / 2 : ℝ) * (1 - 1 / 2) * 2 = 2⁻¹ by norm_num,
     Real.inv_rpow (by norm_num), Real.rpow_neg (by norm_num), inv_inv]
   norm_num
 
-/-- `c_{θ,q}` is finite for `0 < θ < 1`, so the intersection embeds into the real
+/-- $`c_{\theta,q}` is finite for $`0 < \theta < 1`, so the intersection embeds into the real
 interpolation space. -/
 theorem kMethodConst_lt_top {θ : ℝ} (hθ : θ ∈ Ioo 0 1) (q : ℝ≥0∞) : kMethodConst θ q < ∞ := by
   rcases eq_or_ne q 0 with rfl | hq0
@@ -234,10 +274,10 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
   (C : CompatibleCouple 𝕜 X₀ X₁ V)
 
-/-! ### The `K`-method norm on the sum space -/
+/-! ### The $`K`-method norm on the sum space -/
 
-/-- The `K`-method norm `‖t ↦ t ^ (-θ) K(t, u)‖_{L^q(dt / t)}` of an element `u` of the sum space,
-with values in `[0, ∞]`. -/
+/-- The $`K`-method norm $`\|t \mapsto t^{-\theta} K(t, u)\|_{L^q(dt / t)}` of an element {lean}`u`
+of the sum space, with values in $`[0, \infty]`. -/
 def kMethodENorm (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpace) : ℝ≥0∞ :=
   eLpNorm (fun t => t ^ (-θ) * C.kFunctional t u) q multHaar
 
@@ -247,8 +287,8 @@ theorem kMethodENorm_def (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpace) :
 
 variable {C} {θ : ℝ} {q : ℝ≥0∞}
 
-/-- The integrand `t ↦ t ^ (-θ) K(t, u)` of the `K`-method norm is continuous on `(0, ∞)`, hence
-almost everywhere strongly measurable for `dt / t`. -/
+/-- The integrand $`t \mapsto t^{-\theta} K(t, u)` of the $`K`-method norm is continuous on
+$`(0, \infty)`, hence almost everywhere strongly measurable for $`dt / t`. -/
 theorem aestronglyMeasurable_rpow_neg_mul_kFunctional (θ : ℝ) (u : C.SumSpace) :
     AEStronglyMeasurable (fun t => t ^ (-θ) * C.kFunctional t u) multHaar :=
   ContinuousOn.aestronglyMeasurable_multHaar <|
@@ -260,8 +300,8 @@ theorem kMethodENorm_zero : C.kMethodENorm θ q 0 = 0 := by
   filter_upwards [ae_pos_multHaar] with t ht
   simp [kFunctional_zero ht.le]
 
-/-- A pointwise bound `t ^ (-θ) K(t, u) ≤ g t` for `t > 0` bounds the `K`-method norm of `u` by the
-`L^q(dt / t)` norm of `g`. -/
+/-- A pointwise bound $`t^{-\theta} K(t, u) \le g t` for $`t > 0` bounds the $`K`-method norm of
+{lean}`u` by the $`L^q(dt / t)` norm of {lean}`g`. -/
 theorem kMethodENorm_le_eLpNorm_of_le {u : C.SumSpace} {g : ℝ → ℝ}
     (h : ∀ t > 0, t ^ (-θ) * C.kFunctional t u ≤ g t) :
     C.kMethodENorm θ q u ≤ eLpNorm g q multHaar := by
@@ -270,8 +310,8 @@ theorem kMethodENorm_le_eLpNorm_of_le {u : C.SumSpace} {g : ℝ → ℝ}
   rw [Real.norm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le))]
   exact h t ht
 
-/-- For a finite nonzero exponent `q`, the `q`-th power of the `K`-method norm in logarithmic
-variables `t = e ^ v`: `‖u‖_{θ,q} ^ q = ∫ (e ^ (-θ v) K(e ^ v, u)) ^ q dv`. -/
+/-- For a finite nonzero exponent {lean}`q`, the {lean}`q`-th power of the $`K`-method norm in
+logarithmic variables $`t = e^v`: $`\|u\|_{\theta,q}^q = \int (e^{-\theta v} K(e^v, u))^q \, dv`. -/
 theorem kMethodENorm_rpow_eq_lintegral (hq0 : q ≠ 0) (hq : q ≠ ∞) (u : C.SumSpace) :
     C.kMethodENorm θ q u ^ q.toReal =
       ∫⁻ v, ENNReal.ofReal ((Real.exp v ^ (-θ) * C.kFunctional (Real.exp v) u) ^ q.toReal) := by
@@ -292,12 +332,13 @@ private theorem kMethodENorm_add_le_eLpNorm (u v : C.SumSpace) :
     rw [Pi.add_apply, ← mul_add]
     exact mul_le_mul_of_nonneg_left (kFunctional_add_le ht.le u v) (Real.rpow_nonneg ht.le _)
 
-/-- For `1 ≤ q` the `K`-method norm satisfies the triangle inequality. -/
+/-- For $`1 \le q` the $`K`-method norm satisfies the triangle inequality. -/
 theorem kMethodENorm_add_le (hq : 1 ≤ q) (u v : C.SumSpace) :
     C.kMethodENorm θ q (u + v) ≤ C.kMethodENorm θ q u + C.kMethodENorm θ q v :=
   (kMethodENorm_add_le_eLpNorm u v).trans (eLpNorm_add_le hq)
 
-/-- The `K`-method norm is absolutely homogeneous: `‖c • u‖_{θ,q} = ‖c‖ ‖u‖_{θ,q}`. -/
+/-- The $`K`-method norm is absolutely homogeneous:
+$`\|c \cdot u\|_{\theta,q} = \|c\| \|u\|_{\theta,q}`. -/
 theorem kMethodENorm_smul (c : 𝕜) (u : C.SumSpace) :
     C.kMethodENorm θ q (c • u) = ‖c‖ₑ * C.kMethodENorm θ q u := by
   have h : (fun t => t ^ (-θ) * C.kFunctional t (c • u)) =ᵐ[multHaar]
@@ -311,8 +352,8 @@ theorem kMethodENorm_smul (c : 𝕜) (u : C.SumSpace) :
 theorem kMethodENorm_neg (u : C.SumSpace) : C.kMethodENorm θ q (-u) = C.kMethodENorm θ q u := by
   rw [← neg_one_smul 𝕜 u, kMethodENorm_smul, eNorm_neg, eNorm_one, one_mul]
 
-/-- The `K`-method norm dominates the sum norm: `c_{θ,q} ‖u‖ ≤ ‖u‖_{θ,q}`, with equality for the
-couple `(X, X)` (`kMethodENorm_refl`). -/
+/-- The $`K`-method norm dominates the sum norm: $`c_{\theta,q} \|u\| \le \|u\|_{\theta,q}`, with
+equality for the couple $`(X, X)` ({forward}`kMethodENorm_refl`). -/
 theorem kMethodConst_mul_enorm_le_kMethodENorm (u : C.SumSpace) :
     kMethodConst θ q * ‖u‖ₑ ≤ C.kMethodENorm θ q u := by
   calc kMethodConst θ q * ‖u‖ₑ = eLpNorm (‖u‖ • fun t : ℝ => t ^ (-θ) * min 1 t) q multHaar := by
@@ -329,8 +370,8 @@ theorem kMethodConst_mul_enorm_le_kMethodENorm (u : C.SumSpace) :
               gcongr
               exact min_one_mul_norm_le_kFunctional ht.le u
 
-/-- For `q ≠ 0` and a `T₁` ambient space, the `K`-method norm is definite: `‖u‖_{θ,q} = 0` only
-for `u = 0`. -/
+/-- For $`q \ne 0` and a $`T_1` ambient space, the $`K`-method norm is definite:
+$`\|u\|_{\theta,q} = 0` only for $`u = 0`. -/
 theorem kMethodENorm_eq_zero_iff [T1Space V] (hq : q ≠ 0) {u : C.SumSpace} :
     C.kMethodENorm θ q u = 0 ↔ u = 0 := by
   refine ⟨fun h => ?_, fun h => h ▸ kMethodENorm_zero⟩
@@ -338,7 +379,8 @@ theorem kMethodENorm_eq_zero_iff [T1Space V] (hq : q ≠ 0) {u : C.SumSpace} :
   rw [h, nonpos_iff_eq_zero, mul_eq_zero, or_iff_right (kMethodConst_ne_zero θ hq)] at h'
   exact norm_eq_zero.1 (by rw [← toReal_eNorm, h', ENNReal.toReal_zero])
 
-/-- Exchanging the endpoints and replacing `θ` by `1 - θ` preserves the `K`-method norm. -/
+/-- Exchanging the endpoints and replacing {lean}`θ` by $`1 - \theta` preserves the $`K`-method
+norm. -/
 @[simp]
 theorem kMethodENorm_swap [T1Space V] (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpace) :
     C.swap.kMethodENorm (1 - θ) q (C.sumSwap u) = C.kMethodENorm θ q u := by
@@ -349,7 +391,7 @@ theorem kMethodENorm_swap [T1Space V] (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpac
   rw [kFunctional_swap ht, ← mul_assoc, ← Real.rpow_add_one ht.ne']
   ring_nf
 
-/-- On the intersection, `‖x‖_{θ,q} ≤ c_{θ,q} ‖x‖`. -/
+/-- On the intersection, $`\|x\|_{\theta,q} \le c_{\theta,q} \|x\|`. -/
 theorem kMethodENorm_fstToSum_interFst_le (x : C.inter) :
     C.kMethodENorm θ q (C.fstToSum (C.interFst x)) ≤ kMethodConst θ q * ‖x‖ₑ := by
   calc C.kMethodENorm θ q (C.fstToSum (C.interFst x)) ≤
@@ -364,8 +406,8 @@ theorem kMethodENorm_fstToSum_interFst_le (x : C.inter) :
     _ = kMethodConst θ q * ‖x‖ₑ := by
         rw [eLpNorm_const_smul, eNorm_norm, mul_comm, kMethodConst]
 
-/-- **The interpolation inequality.** If `x₀ ∈ X₀` and `x₁ ∈ X₁` are the same element of the sum
-space, then `‖x₀‖_{θ,q} ≤ c_{θ,q} ‖x₀‖ ^ (1 - θ) ‖x₁‖ ^ θ`. -/
+/-- *The interpolation inequality.* If $`x_0 \in X_0` and $`x_1 \in X_1` are the same element of the
+sum space, then $`\|x_0\|_{\theta,q} \le c_{\theta,q} \|x_0\|^{1 - \theta} \|x_1\|^{\theta}`. -/
 theorem kMethodENorm_fstToSum_le_rpow_mul_rpow {x₀ : X₀} {x₁ : X₁}
     (h : C.fstToSum x₀ = C.sndToSum x₁) :
     C.kMethodENorm θ q (C.fstToSum x₀) ≤
@@ -394,8 +436,8 @@ theorem kMethodENorm_fstToSum_le_rpow_mul_rpow {x₀ : X₀} {x₁ : X₁}
           (continuousOn_rpow_neg_mul_min θ).aestronglyMeasurable_multHaar hmp,
           ← kMethodConst_def, Real.eNorm_of_nonneg (by positivity), mul_comm]
 
-/-- If `K(t, u) = min 1 t * a` for all `t > 0`, as for the couple `(X, X)`, then
-`‖u‖_{θ,q} = c_{θ,q} ‖a‖`. -/
+/-- If $`K(t, u) = \min(1, t) \cdot a` for all $`t > 0`, as for the couple $`(X, X)`, then
+$`\|u\|_{\theta,q} = c_{\theta,q} \|a\|`. -/
 theorem kMethodENorm_eq_of_kFunctional_eq {u : C.SumSpace} {a : ℝ}
     (hK : ∀ t, 0 < t → C.kFunctional t u = min 1 t * a) :
     C.kMethodENorm θ q u = kMethodConst θ q * ‖a‖ₑ := by
@@ -406,7 +448,7 @@ theorem kMethodENorm_eq_of_kFunctional_eq {u : C.SumSpace} {a : ℝ}
     ring
   rw [kMethodENorm, eLpNorm_congr_ae h, eLpNorm_const_smul, mul_comm, kMethodConst]
 
-/-- For the couple `(X, X)`, `‖u‖_{θ,q} = c_{θ,q} ‖u‖`. -/
+/-- For the couple $`(X, X)`, $`\|u\|_{\theta,q} = c_{\theta,q} \|u\|`. -/
 theorem kMethodENorm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (u : (refl 𝕜 X).SumSpace) : (refl 𝕜 X).kMethodENorm θ q u = kMethodConst θ q * ‖u‖ₑ := by
   rw [kMethodENorm_eq_of_kFunctional_eq fun t ht => kFunctional_refl ht.le u, eNorm_norm]
@@ -414,8 +456,8 @@ theorem kMethodENorm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X
 /-! ### The real interpolation space -/
 
 variable (C) in
-/-- The real interpolation space `(X₀, X₁)_{θ,q}` of the `K`-method, as a submodule of the sum
-space: the `u` for which `t ↦ t ^ (-θ) K(t, u)` lies in `L^q(dt / t)`. -/
+/-- The real interpolation space $`(X_0, X_1)_{\theta,q}` of the $`K`-method, as a submodule of the
+sum space: the $`u` for which $`t \mapsto t^{-\theta} K(t, u)` lies in $`L^q(dt / t)`. -/
 def kMethod (θ : ℝ) (q : ℝ≥0∞) : Submodule 𝕜 C.SumSpace where
   carrier := {u | C.kMethodENorm θ q u < ∞}
   zero_mem' := by simp
@@ -432,13 +474,14 @@ theorem mem_kMethod_iff_memLp {u : C.SumSpace} (hq : q ≠ 0) :
     u ∈ C.kMethod θ q ↔ MemLp (fun t => t ^ (-θ) * C.kFunctional t u) q multHaar := by
   rw [mem_kMethod_iff, kMethodENorm_def, memLp_iff_eLpNorm_of_ne_zero hq]
 
-/-- For `0 < θ < 1` the intersection lies in the real interpolation space. -/
+/-- For $`0 < \theta < 1` the intersection lies in the real interpolation space. -/
 theorem fstToSum_interFst_mem_kMethod (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     C.fstToSum (C.interFst x) ∈ C.kMethod θ q :=
   (kMethodENorm_fstToSum_interFst_le x).trans_lt
     (ENNReal.mul_lt_top (kMethodConst_lt_top hθ q) eNorm_lt_top)
 
-/-- For `0 < θ < 1`, the real interpolation space of the couple `(X, X)` is all of `X`. -/
+/-- For $`0 < \theta < 1`, the real interpolation space of the couple $`(X, X)` is all of {lean}`X`.
+-/
 theorem kMethod_refl_eq_top {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (hθ : θ ∈ Ioo 0 1) : (refl 𝕜 X).kMethod θ q = ⊤ :=
   Submodule.eq_top_iff'.2 fun u => by
@@ -446,10 +489,11 @@ theorem kMethod_refl_eq_top {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜
     exact ENNReal.mul_lt_top (kMethodConst_lt_top hθ q) eNorm_lt_top
 
 variable (C) in
-/-- The real interpolation space `(X₀, X₁)_{θ,q}` of the `K`-method, as a type: the elements of
-`C.kMethod θ q`, normed by the `K`-method norm `‖u‖_{θ,q} = ‖t ↦ t ^ (-θ) K(t, u)‖_{L^q(dt / t)}`
-instead of the sum norm. It is a normed space for `1 ≤ q` and a `T₁` ambient space, and a Banach
-space when `X₀` and `X₁` are. -/
+/-- The real interpolation space $`(X_0, X_1)_{\theta,q}` of the $`K`-method, as a type: the
+elements of {lean}`C.kMethod θ q`, normed by the $`K`-method norm
+$`\|u\|_{\theta,q} = \|t \mapsto t^{-\theta} K(t, u)\|_{L^q(dt / t)}` instead of the sum norm. It is
+a normed space for $`1 \le q` and a $`T_1` ambient space, and a Banach space when {lean}`X₀` and
+{lean}`X₁` are. -/
 def KMethodSpace (θ : ℝ) (q : ℝ≥0∞) : Type _ :=
   ↥(C.kMethod θ q)
 
@@ -462,12 +506,12 @@ instance : Module 𝕜 (C.KMethodSpace θ q) :=
   inferInstanceAs (Module 𝕜 (C.kMethod θ q))
 
 /-- The element of the real interpolation space given by an element of the sum space with
-finite `K`-method norm. -/
+finite $`K`-method norm. -/
 def mk (u : C.SumSpace) (hu : u ∈ C.kMethod θ q) : C.KMethodSpace θ q :=
   (⟨u, hu⟩ : ↥(C.kMethod θ q))
 
-/-- The inclusion of the real interpolation space into the sum space, as a linear map. `toSum` is
-its continuous version. -/
+/-- The inclusion of the real interpolation space into the sum space, as a linear map.
+{forward}`toSum` is its continuous version. -/
 def toSumₗ : C.KMethodSpace θ q →ₗ[𝕜] C.SumSpace :=
   (C.kMethod θ q).subtype
 
@@ -534,7 +578,7 @@ instance : NormedSpace 𝕜 (C.KMethodSpace θ q) where
   norm_smul_le c u := by
     rw [norm_def, norm_def, map_smul, kMethodENorm_smul, ENNReal.toReal_mul, toReal_eNorm]
 
-/-- The inclusion into the sum space is bounded: `‖u‖ ≤ c_{θ,q}⁻¹ ‖u‖_{θ,q}`. -/
+/-- The inclusion into the sum space is bounded: $`\|u\| \le c_{\theta,q}^{-1} \|u\|_{\theta,q}`. -/
 theorem norm_toSumₗ_le (u : C.KMethodSpace θ q) :
     ‖toSumₗ u‖ ≤ (kMethodConst θ q).toReal⁻¹ * ‖u‖ := by
   have h := kMethodConst_mul_enorm_le_kMethodENorm (θ := θ) (q := q) (toSumₗ u)
@@ -603,8 +647,8 @@ private theorem norm_mk_fstToSum_interFst_le (hθ : θ ∈ Ioo 0 1) (x : C.inter
     (kMethodENorm_fstToSum_interFst_le x)
 
 variable (θ q) in
-/-- For `0 < θ < 1`, the continuous inclusion `X₀ ∩ X₁ → (X₀, X₁)_{θ,q}`, of norm at most
-`c_{θ,q}`. -/
+/-- For $`0 < \theta < 1`, the continuous inclusion $`X_0 \cap X_1 \to (X_0, X_1)_{\theta,q}`, of
+norm at most $`c_{\theta,q}`. -/
 def ofInter (hθ : θ ∈ Ioo 0 1) : C.inter →L[𝕜] C.KMethodSpace θ q :=
   LinearMap.mkContinuous
     { toFun x := mk (C.fstToSum (C.interFst x)) (fstToSum_interFst_mem_kMethod hθ x)
@@ -617,13 +661,15 @@ theorem toSumₗ_ofInter (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     toSumₗ (ofInter θ q hθ x) = C.fstToSum (C.interFst x) :=
   (rfl)
 
-/-- The norm of `x ∈ X₀ ∩ X₁` in the real interpolation space is at most `c_{θ,q} ‖x‖`. -/
+/-- The norm of $`x \in X_0 \cap X_1` in the real interpolation space is at most
+$`c_{\theta,q} \|x\|`. -/
 theorem norm_ofInter_le (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     ‖ofInter θ q hθ x‖ ≤ (kMethodConst θ q).toReal * ‖x‖ :=
   norm_mk_fstToSum_interFst_le hθ x
 
-/-- **The interpolation inequality on the intersection.** The norm of `x ∈ X₀ ∩ X₁` in the real
-interpolation space is at most `c_{θ,q} ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ`. -/
+/-- *The interpolation inequality on the intersection.* The norm of $`x \in X_0 \cap X_1` in the
+real interpolation space is at most $`c_{\theta,q} \|x\|_{X_0}^{1 - \theta} \|x\|_{X_1}^{\theta}`.
+-/
 theorem norm_ofInter_le_rpow_mul_rpow (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     ‖ofInter θ q hθ x‖ ≤
       (kMethodConst θ q).toReal * (‖C.interFst x‖ ^ (1 - θ) * ‖C.interSnd x‖ ^ θ) := by
@@ -633,7 +679,7 @@ theorem norm_ofInter_le_rpow_mul_rpow (hθ : θ ∈ Ioo 0 1) (x : C.inter) :
     (ENNReal.mul_ne_top (kMethodConst_lt_top hθ q).ne ENNReal.ofReal_ne_top)
     (kMethodENorm_fstToSum_le_rpow_mul_rpow (C.fstToSum_interFst x))
 
-/-- For the couple `(X, X)`, `‖u‖_{θ,q} = c_{θ,q} ‖u‖`. -/
+/-- For the couple $`(X, X)`, $`\|u\|_{\theta,q} = c_{\theta,q} \|u\|`. -/
 theorem norm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (u : (refl 𝕜 X).KMethodSpace θ q) : ‖u‖ = (kMethodConst θ q).toReal * ‖toSumₗ u‖ := by
   rw [norm_def, kMethodENorm_refl, ENNReal.toReal_mul, toReal_eNorm]
@@ -648,10 +694,10 @@ variable {𝕜' Y₀ Y₁ W : Type*} [NormedField 𝕜'] [NormedAddCommGroup Y�
   [NormedAddCommGroup Y₁] [NormedSpace 𝕜' Y₁] [AddCommGroup W] [Module 𝕜' W] [TopologicalSpace W]
   [ContinuousAdd W] {D : CompatibleCouple 𝕜' Y₀ Y₁ W}
 
-/-- An additive map `T` between the sum spaces of two couples, possibly over different scalar
-fields, that restricts to maps `T₀ : X₀ → Y₀` and `T₁ : X₁ → Y₁` with `‖T₀ x‖ ≤ M₀ ‖x‖` and
-`‖T₁ x‖ ≤ M₁ ‖x‖`, where `M₀`, `M₁` are positive, multiplies the `K`-method norm by at most
-`M₀ ^ (1 - θ) * M₁ ^ θ`. -/
+/-- An additive map {lean}`T` between the sum spaces of two couples, possibly over different scalar
+fields, that restricts to maps $`T_0 : X_0 \to Y_0` and $`T_1 : X_1 \to Y_1` with
+$`\|T_0 x\| \le M_0 \|x\|` and $`\|T_1 x\| \le M_1 \|x\|`, where {lean}`M₀`, {lean}`M₁` are
+positive, multiplies the $`K`-method norm by at most $`M_0^{1 - \theta} \cdot M_1^{\theta}`. -/
 theorem kMethodENorm_map_le (T : C.SumSpace →+ D.SumSpace) {T₀ : X₀ → Y₀} {T₁ : X₁ → Y₁}
     (hT₀ : ∀ x, T (C.fstToSum x) = D.fstToSum (T₀ x))
     (hT₁ : ∀ x, T (C.sndToSum x) = D.sndToSum (T₁ x)) {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
@@ -687,11 +733,13 @@ theorem kMethodENorm_map_le (T : C.SumSpace →+ D.SumSpace) {T₀ : X₀ → Y�
           (aestronglyMeasurable_rpow_neg_mul_kFunctional θ u) hmp,
           Real.eNorm_of_nonneg (by positivity), kMethodENorm]
 
-/-- **Retracts.** Let `P` be an additive map of sum spaces restricting to maps `P₀ : Y₀ → X₀` and
-`P₁ : Y₁ → X₁` with `‖P₀ y‖ ≤ N₀ ‖y‖` and `‖P₁ y‖ ≤ N₁ ‖y‖`, where `N₀`, `N₁` are positive. If `P`
-is a left inverse of an additive map `I` of sum spaces, then the `K`-method norm of `u` is at most
-`N₀ ^ (1 - θ) * N₁ ^ θ` times that of `I u`. When `I` is a morphism of couples as well,
-`kMethodENorm_map_le` gives the reverse estimate, so the two norms are equivalent. -/
+/-- *Retracts.* Let {lean}`P` be an additive map of sum spaces restricting to maps
+$`P_0 : Y_0 \to X_0` and $`P_1 : Y_1 \to X_1` with $`\|P_0 y\| \le N_0 \|y\|` and
+$`\|P_1 y\| \le N_1 \|y\|`, where {lean}`N₀`, {lean}`N₁` are positive. If {lean}`P` is a left
+inverse of an additive map {lean}`I` of sum spaces, then the $`K`-method norm of {lean}`u` is at
+most $`N_0^{1 - \theta} \cdot N_1^{\theta}` times that of {lean}`I u`. When {lean}`I` is a morphism
+of couples as well, {name}`kMethodENorm_map_le` gives the reverse estimate, so the two norms are
+equivalent. -/
 theorem kMethodENorm_le_of_leftInverse {I : C.SumSpace →+ D.SumSpace}
     (P : D.SumSpace →+ C.SumSpace) {P₀ : Y₀ → X₀} {P₁ : Y₁ → X₁}
     (hP₀ : ∀ y, P (D.fstToSum y) = C.fstToSum (P₀ y))
@@ -704,17 +752,17 @@ theorem kMethodENorm_le_of_leftInverse {I : C.SumSpace →+ D.SumSpace}
 
 end Map
 
-/-! ### Dyadic discretization of the norm `‖·‖_{θ,1}` -/
+/-! ### Dyadic discretization of the norm $`\|\cdot\|_{\theta,1}` -/
 
-/-- The dyadic samples `(2 ^ n) ^ (-θ) K(2 ^ n, x)` are nonnegative. -/
+/-- The dyadic samples $`(2^n)^{-\theta} K(2^n, x)` are nonnegative. -/
 private theorem rpow_neg_mul_kFunctional_two_rpow_nonneg (θ : ℝ) (x : C.SumSpace) (n : ℤ) :
     0 ≤ ((2 : ℝ) ^ (n : ℝ)) ^ (-θ) * C.kFunctional (2 ^ (n : ℝ)) x :=
   mul_nonneg (Real.rpow_nonneg (Real.rpow_nonneg zero_le_two _) _)
     (kFunctional_nonneg (Real.rpow_nonneg zero_le_two _))
 
-/-- Discretization of the `K`-method norm with second exponent `1` at the dyadic points: on
-`[2 ^ n, 2 ^ (n + 1))`, which has `dt / t`-measure `log 2`, the integrand `t ^ (-θ) K(t, x)` is at
-least `2 ^ (-θ) (2 ^ n) ^ (-θ) K(2 ^ n, x)`. -/
+/-- Discretization of the $`K`-method norm with second exponent $`1` at the dyadic points: on
+$`[2^n, 2^{n + 1})`, which has $`dt / t`-measure $`\log 2`, the integrand $`t^{-\theta} K(t, x)` is
+at least $`2^{-\theta} (2^n)^{-\theta} K(2^n, x)`. -/
 theorem ofReal_mul_tsum_le_kMethodENorm (hθ : 0 ≤ θ) (x : C.SumSpace) :
     ENNReal.ofReal (Real.log 2 * 2 ^ (-θ)) *
         ∑' n : ℤ, ENNReal.ofReal (((2 : ℝ) ^ (n : ℝ)) ^ (-θ) * C.kFunctional (2 ^ (n : ℝ)) x) ≤
@@ -741,8 +789,8 @@ theorem ofReal_mul_tsum_le_kMethodENorm (hθ : 0 ≤ θ) (x : C.SumSpace) :
     (Real.rpow_le_rpow_of_nonpos hr0 hr2 (neg_nonpos.2 hθ)) (kFunctional_mono hs.le hr.1 x)
     (kFunctional_nonneg hs.le) (Real.rpow_nonneg hr0.le _))
 
-/-- For `x ∈ (X₀, X₁)_{θ,1}`, the dyadic samples `(2 ^ n) ^ (-θ) K(2 ^ n, x)` are summable over
-`n ∈ ℤ`. -/
+/-- For $`x \in (X_0, X_1)_{\theta,1}`, the dyadic samples $`(2^n)^{-\theta} K(2^n, x)` are summable
+over $`n \in \mathbb{Z}`. -/
 theorem summable_rpow_neg_mul_kFunctional (hθ : 0 ≤ θ) {x : C.SumSpace}
     (hx : x ∈ C.kMethod θ 1) :
     Summable fun n : ℤ => ((2 : ℝ) ^ (n : ℝ)) ^ (-θ) * C.kFunctional (2 ^ (n : ℝ)) x := by
@@ -753,8 +801,8 @@ theorem summable_rpow_neg_mul_kFunctional (hθ : 0 ≤ θ) {x : C.SumSpace}
   rw [h, ENNReal.mul_top (ENNReal.ofReal_pos.2 hc).ne'] at hle
   exact (mem_kMethod_iff.1 hx).ne (top_le_iff.1 hle)
 
-/-- For `x ∈ (X₀, X₁)_{θ,1}`, `log 2 * 2 ^ (-θ)` times the sum of the dyadic samples
-`(2 ^ n) ^ (-θ) K(2 ^ n, x)` over `n ∈ ℤ` is at most `‖x‖_{θ,1}`. -/
+/-- For $`x \in (X_0, X_1)_{\theta,1}`, $`\log 2 \cdot 2^{-\theta}` times the sum of the dyadic
+samples $`(2^n)^{-\theta} K(2^n, x)` over $`n \in \mathbb{Z}` is at most $`\|x\|_{\theta,1}`. -/
 theorem mul_tsum_rpow_neg_mul_kFunctional_le (hθ : 0 ≤ θ) {x : C.SumSpace}
     (hx : x ∈ C.kMethod θ 1) :
     Real.log 2 * 2 ^ (-θ) *
@@ -781,8 +829,9 @@ variable {𝕜 X₀ X₁ V Y₀ Y₁ W : Type*} [NontriviallyNormedField 𝕜]
   [Fact (1 ≤ q)]
 
 omit [T1Space V] [T1Space W] [Fact (1 ≤ q)] in
-/-- A linear map `T` of sum spaces that restricts to continuous linear maps `T₀ : X₀ →L[𝕜] Y₀`
-and `T₁ : X₁ →L[𝕜] Y₁` maps `(X₀, X₁)_{θ,q}` into `(Y₀, Y₁)_{θ,q}`. -/
+/-- A linear map {lean}`T` of sum spaces that restricts to continuous linear maps
+{lean}`T₀ : X₀ →L[𝕜] Y₀` and {lean}`T₁ : X₁ →L[𝕜] Y₁` maps $`(X_0, X_1)_{\theta,q}` into
+$`(Y_0, Y_1)_{\theta,q}`. -/
 theorem map_mem_kMethod (T : C.SumSpace →ₗ[𝕜] D.SumSpace) {T₀ : X₀ →L[𝕜] Y₀}
     {T₁ : X₁ →L[𝕜] Y₁} (hT₀ : ∀ x, T (C.fstToSum x) = D.fstToSum (T₀ x))
     (hT₁ : ∀ x, T (C.sndToSum x) = D.sndToSum (T₁ x)) {u : C.SumSpace}
@@ -794,12 +843,12 @@ theorem map_mem_kMethod (T : C.SumSpace →ₗ[𝕜] D.SumSpace) {T₀ : X₀ �
 
 namespace KMethodSpace
 
-/-- The inclusion into the sum space has norm at most `c_{θ,q}⁻¹`. -/
+/-- The inclusion into the sum space has norm at most $`c_{\theta,q}^{-1}`. -/
 theorem opNorm_toSum_le :
     ‖(toSum : C.KMethodSpace θ q →L[𝕜] C.SumSpace)‖ ≤ (kMethodConst θ q).toReal⁻¹ :=
   LinearMap.mkContinuous_norm_le _ (inv_nonneg.2 ENNReal.toReal_nonneg) _
 
-/-- For `0 < θ < 1`, the inclusion of the intersection has norm at most `c_{θ,q}`. -/
+/-- For $`0 < \theta < 1`, the inclusion of the intersection has norm at most $`c_{\theta,q}`. -/
 theorem opNorm_ofInter_le (hθ : θ ∈ Ioo 0 1) :
     ‖ofInter (C := C) θ q hθ‖ ≤ (kMethodConst θ q).toReal :=
   LinearMap.mkContinuous_norm_le _ ENNReal.toReal_nonneg _
@@ -823,10 +872,11 @@ private theorem norm_mk_map_toSumₗ_le {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM
     (kMethodENorm_toSumₗ_lt_top u).ne)
     (kMethodENorm_map_le T.toAddMonoidHom hT₀ hT₁ hM₀ hM₁ h₀ h₁ _)
 
-/-- The continuous linear map `(X₀, X₁)_{θ,q} → (Y₀, Y₁)_{θ,q}` induced by a linear map `T` of
-sum spaces that restricts to continuous linear maps `T₀ : X₀ →L[𝕜] Y₀` and
-`T₁ : X₁ →L[𝕜] Y₁`. If `‖T₀ x‖ ≤ M₀ ‖x‖` and `‖T₁ x‖ ≤ M₁ ‖x‖` for positive `M₀`, `M₁`, it
-multiplies the norm by at most `M₀ ^ (1 - θ) * M₁ ^ θ` (`KMethodSpace.norm_map_le`). -/
+/-- The continuous linear map $`(X_0, X_1)_{\theta,q} \to (Y_0, Y_1)_{\theta,q}` induced by a linear
+map {lean}`T` of sum spaces that restricts to continuous linear maps {lean}`T₀ : X₀ →L[𝕜] Y₀` and
+{lean}`T₁ : X₁ →L[𝕜] Y₁`. If $`\|T_0 x\| \le M_0 \|x\|` and $`\|T_1 x\| \le M_1 \|x\|` for positive
+$`M_0`, $`M_1`, it multiplies the norm by at most $`M_0^{1 - \theta} \cdot M_1^{\theta}`
+({forward}`KMethodSpace.norm_map_le`). -/
 def map : C.KMethodSpace θ q →L[𝕜] D.KMethodSpace θ q :=
   LinearMap.mkContinuous
     { toFun u := mk (T (toSumₗ u)) (map_mem_kMethod T hT₀ hT₁ (toSumₗ_mem u))
@@ -840,22 +890,24 @@ def map : C.KMethodSpace θ q →L[𝕜] D.KMethodSpace θ q :=
 theorem toSumₗ_map (u : C.KMethodSpace θ q) : toSumₗ (map T hT₀ hT₁ u) = T (toSumₗ u) :=
   (rfl)
 
-/-- **Exactness of the real method.** If `‖T₀ x‖ ≤ M₀ ‖x‖` and `‖T₁ x‖ ≤ M₁ ‖x‖` for positive
-`M₀`, `M₁`, the induced map multiplies the norm by at most `M₀ ^ (1 - θ) * M₁ ^ θ`. -/
+/-- *Exactness of the real method.* If $`\|T_0 x\| \le M_0 \|x\|` and $`\|T_1 x\| \le M_1 \|x\|` for
+positive {lean}`M₀`, {lean}`M₁`, the induced map multiplies the norm by at most
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`. -/
 theorem norm_map_le {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁) (h₀ : ∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖)
     (h₁ : ∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖) (u : C.KMethodSpace θ q) :
     ‖map T hT₀ hT₁ u‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖ :=
   norm_mk_map_toSumₗ_le T hT₀ hT₁ hM₀ hM₁ h₀ h₁ u
 
-/-- **Exactness of the real method.** If `‖T₀ x‖ ≤ M₀ ‖x‖` and `‖T₁ x‖ ≤ M₁ ‖x‖` for positive
-`M₀`, `M₁`, the induced map has norm at most `M₀ ^ (1 - θ) * M₁ ^ θ`. -/
+/-- *Exactness of the real method.* If $`\|T_0 x\| \le M_0 \|x\|` and $`\|T_1 x\| \le M_1 \|x\|` for
+positive {lean}`M₀`, {lean}`M₁`, the induced map has norm at most
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`. -/
 theorem opNorm_map_le {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁) (h₀ : ∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖)
     (h₁ : ∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖) :
     ‖(map T hT₀ hT₁ : C.KMethodSpace θ q →L[𝕜] D.KMethodSpace θ q)‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_map_le T hT₀ hT₁ hM₀ hM₁ h₀ h₁)
 
-/-- **Exactness of the real method** for contractions: if `T₀` and `T₁` do not increase norms,
-neither does the induced map. -/
+/-- *Exactness of the real method* for contractions: if {lean}`T₀` and {lean}`T₁` do not increase
+norms, neither does the induced map. -/
 theorem norm_map_le_of_norm_le (h₀ : ∀ x, ‖T₀ x‖ ≤ ‖x‖) (h₁ : ∀ x, ‖T₁ x‖ ≤ ‖x‖)
     (u : C.KMethodSpace θ q) : ‖map T hT₀ hT₁ u‖ ≤ ‖u‖ := by
   simpa using norm_map_le T hT₀ hT₁ one_pos one_pos (fun x => by simpa using h₀ x)
@@ -903,9 +955,9 @@ variable (I : C.SumSpace →ₗ[𝕜] D.SumSpace) {I₀ : X₀ →L[𝕜] Y₀} 
 
 omit [T1Space V] [T1Space W] [Fact (1 ≤ q)] in
 include hI₀ hI₁ hP₀ hP₁ in
-/-- **Retracts.** If `(X₀, X₁)` is a retract of `(Y₀, Y₁)`, that is, a morphism of couples `P`
-is a left inverse of a morphism of couples `I`, then `u` lies in `(X₀, X₁)_{θ,q}` exactly when
-`I u` lies in `(Y₀, Y₁)_{θ,q}`. -/
+/-- *Retracts.* If $`(X_0, X_1)` is a retract of $`(Y_0, Y_1)`, that is, a morphism of couples
+{lean}`P` is a left inverse of a morphism of couples {lean}`I`, then $`u` lies in
+$`(X_0, X_1)_{\theta,q}` exactly when $`I u` lies in $`(Y_0, Y_1)_{\theta,q}`. -/
 theorem kMethod_eq_comap_of_leftInverse (hPI : Function.LeftInverse P I) :
     C.kMethod θ q = (D.kMethod θ q).comap I := by
   ext u
@@ -915,8 +967,9 @@ theorem kMethod_eq_comap_of_leftInverse (hPI : Function.LeftInverse P I) :
 
 omit [T1Space V] [T1Space W] [Fact (1 ≤ q)] in
 include hI₀ hI₁ hP₀ hP₁ in
-/-- **Retracts.** If a morphism of couples `P` is a left inverse of a morphism of couples `I`,
-then `(X₀, X₁)_{θ,q}` is the image of `(Y₀, Y₁)_{θ,q}` under `P`. -/
+/-- *Retracts.* If a morphism of couples {lean}`P` is a left inverse of a morphism of couples
+{lean}`I`, then $`(X_0, X_1)_{\theta,q}` is the image of $`(Y_0, Y_1)_{\theta,q}` under {lean}`P`.
+-/
 theorem kMethod_eq_map_of_leftInverse (hPI : Function.LeftInverse P I) :
     C.kMethod θ q = (D.kMethod θ q).map P := by
   ext u
@@ -926,8 +979,8 @@ theorem kMethod_eq_map_of_leftInverse (hPI : Function.LeftInverse P I) :
 
 namespace KMethodSpace
 
-/-- **Retracts.** If a morphism of couples `P` is a left inverse of a morphism of couples `I`,
-then the induced map of `P` is a left inverse of the induced map of `I`. -/
+/-- *Retracts.* If a morphism of couples {lean}`P` is a left inverse of a morphism of couples
+{lean}`I`, then the induced map of {lean}`P` is a left inverse of the induced map of {lean}`I`. -/
 theorem leftInverse_map (hPI : Function.LeftInverse P I) :
     Function.LeftInverse (map P hP₀ hP₁ : D.KMethodSpace θ q →L[𝕜] C.KMethodSpace θ q)
       (map I hI₀ hI₁) := fun u => by
@@ -936,10 +989,12 @@ theorem leftInverse_map (hPI : Function.LeftInverse P I) :
   exact hPI _
 
 include hP₀ hP₁ in
-/-- **Retracts.** If a morphism of couples `P` is a left inverse of a morphism of couples `I`, and
-`‖P₀ y‖ ≤ N₀ ‖y‖`, `‖P₁ y‖ ≤ N₁ ‖y‖` for positive `N₀`, `N₁`, then
-`‖u‖_{θ,q} ≤ N₀ ^ (1 - θ) * N₁ ^ θ * ‖I u‖_{θ,q}`. With `norm_map_le` for `I`, the norm of the
-retract `(X₀, X₁)_{θ,q}` is equivalent to the norm of its image in `(Y₀, Y₁)_{θ,q}`. -/
+/-- *Retracts.* If a morphism of couples {lean}`P` is a left inverse of a morphism of couples
+{lean}`I`, and $`\|P_0 y\| \le N_0 \|y\|`, $`\|P_1 y\| \le N_1 \|y\|` for positive {lean}`N₀`,
+{lean}`N₁`, then
+$`\|u\|_{\theta,q} \le N_0^{1 - \theta} \cdot N_1^{\theta} \cdot \|I u\|_{\theta,q}`. With
+{name}`norm_map_le` for {lean}`I`, the norm of the retract $`(X_0, X_1)_{\theta,q}` is equivalent to
+the norm of its image in $`(Y_0, Y_1)_{\theta,q}`. -/
 theorem norm_le_mul_norm_map_of_leftInverse (hPI : Function.LeftInverse P I) {N₀ N₁ : ℝ}
     (hN₀ : 0 < N₀) (hN₁ : 0 < N₁) (h₀ : ∀ y, ‖P₀ y‖ ≤ N₀ * ‖y‖) (h₁ : ∀ y, ‖P₁ y‖ ≤ N₁ * ‖y‖)
     (u : C.KMethodSpace θ q) : ‖u‖ ≤ N₀ ^ (1 - θ) * N₁ ^ θ * ‖map I hI₀ hI₁ u‖ := by
@@ -961,11 +1016,13 @@ namespace KMethodSpace
 variable (he₀ : ∀ x, e (C.fstToSum x) = D.fstToSum (e₀ x))
   (he₁ : ∀ x, e (C.sndToSum x) = D.sndToSum (e₁ x))
 
-/-- **Invariance under endpoint isomorphisms.** A linear equivalence `e` of sum spaces that
-restricts to isomorphisms `e₀ : X₀ ≃L[𝕜] Y₀` and `e₁ : X₁ ≃L[𝕜] Y₁` induces an isomorphism
-`(X₀, X₁)_{θ,q} ≃L[𝕜] (Y₀, Y₁)_{θ,q}`, acting as `e` on the sum spaces (`toSumₗ_mapEquiv`). The
-norms of the endpoint isomorphisms and of their inverses bound its norm and the norm of its
-inverse by `norm_map_le`; if `e₀` and `e₁` preserve norms, so does it (`norm_mapEquiv`). -/
+/-- *Invariance under endpoint isomorphisms.* A linear equivalence {lean}`e` of sum spaces that
+restricts to isomorphisms {lean}`e₀ : X₀ ≃L[𝕜] Y₀` and {lean}`e₁ : X₁ ≃L[𝕜] Y₁` induces an
+isomorphism between $`(X_0, X_1)_{\theta,q}` and $`(Y_0, Y_1)_{\theta,q}` (a continuous
+$`\Bbbk`-linear equivalence), acting as {lean}`e` on the sum spaces ({forward}`toSumₗ_mapEquiv`).
+The norms of the endpoint isomorphisms and of their inverses bound its norm and the norm of its
+inverse by {name}`norm_map_le`; if {lean}`e₀` and {lean}`e₁` preserve norms, so does it
+({forward}`norm_mapEquiv`). -/
 def mapEquiv : C.KMethodSpace θ q ≃L[𝕜] D.KMethodSpace θ q :=
   ContinuousLinearEquiv.ofContinuousLinearMap
     (map e.toLinearMap (T₀ := e₀.toContinuousLinearMap) (T₁ := e₁.toContinuousLinearMap) he₀ he₁)
@@ -999,7 +1056,7 @@ theorem toSumₗ_mapEquiv_symm (v : D.KMethodSpace θ q) :
     toSumₗ ((mapEquiv e he₀ he₁).symm v) = e.symm (toSumₗ v) :=
   (rfl)
 
-/-- If the endpoint isomorphisms `e₀` and `e₁` preserve norms, then so does the induced
+/-- If the endpoint isomorphisms {lean}`e₀` and {lean}`e₁` preserve norms, then so does the induced
 isomorphism of real interpolation spaces. -/
 theorem norm_mapEquiv (h₀ : ∀ x, ‖e₀ x‖ = ‖x‖) (h₁ : ∀ x, ‖e₁ x‖ = ‖x‖)
     (u : C.KMethodSpace θ q) : ‖mapEquiv e he₀ he₁ u‖ = ‖u‖ := by

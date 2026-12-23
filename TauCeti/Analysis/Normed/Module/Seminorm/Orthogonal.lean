@@ -9,26 +9,30 @@ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal families for a nonarchimedean seminorm
 
-A family `v : ι → V` is orthogonal on `A ⊆ ι` for a seminorm `q` if every finite linear
-combination `∑ aᵢ • v i` of terms indexed by `A` has seminorm at least each `‖aᵢ‖ * q (v i)`.
-For a nonarchimedean seminorm, a vector `w` that is at least as close to `0` as to every point of
-a submodule `F` is orthogonal to `F`, and adjoining such a vector to an orthogonal family keeps it
-orthogonal.
+A family $`v : \iota \to V` is orthogonal on $`A \subseteq \iota` for a seminorm $`q` if every
+finite linear combination $`\sum a_i \cdot v(i)` of terms indexed by $`A` has seminorm at least each
+$`\|a_i\| \cdot q(v(i))`. For a nonarchimedean seminorm, a vector $`w` that is at least as close to
+$`0` as to every point of a submodule $`F` is orthogonal to $`F`, and adjoining such a vector to an
+orthogonal family keeps it orthogonal.
 
 ## Main definitions and results
 
-* `Seminorm.IsOrthogonalOn`: orthogonality of a family on a set of indices for a seminorm.
-* `Seminorm.isOrthogonalOn_def`: the defining lower bound for finite linear combinations.
-* `Seminorm.isOrthogonalOn_empty`, `Seminorm.IsOrthogonalOn.mono`,
-  `Seminorm.isOrthogonalOn_iUnion_of_directed`: orthogonality on the empty set, on subsets, and
-  on directed unions.
-* `Seminorm.max_le_apply_smul_add_of_isNonarchimedean`: the one-step orthogonality inequality.
-* `Seminorm.IsOrthogonalOn.insert`: adjoining a vector orthogonal to the span keeps a family
-  orthogonal.
+* {forward}`Seminorm.IsOrthogonalOn`: orthogonality of a family on a set of indices for a seminorm.
+* {forward}`Seminorm.isOrthogonalOn_def`: the defining lower bound for finite linear combinations.
+* {forward}`Seminorm.isOrthogonalOn_empty`, {forward}`Seminorm.IsOrthogonalOn.mono`,
+  {forward}`Seminorm.isOrthogonalOn_iUnion_of_directed`: orthogonality on the empty set, on subsets,
+  and on directed unions.
+* {forward}`Seminorm.max_le_apply_smul_add_of_isNonarchimedean`: the one-step orthogonality
+  inequality.
+* {forward}`Seminorm.IsOrthogonalOn.insert`: adjoining a vector orthogonal to the span keeps a
+  family orthogonal.
 
 ## References
 
@@ -46,15 +50,15 @@ section Definition
 
 variable {K V ι : Type*} [SeminormedRing K] [AddCommGroup V] [Module K V]
 
-/-- A family `v` is *orthogonal on `A`* for a seminorm `q` if every finite linear combination of
-terms indexed by `A` has seminorm at least `‖l i‖ * q (v i)` for each of its coefficients
-`l i`. -/
+/-- A family {lean}`v` is _orthogonal on {lean}`A`_ for a seminorm {lean}`q` if every finite linear
+combination of terms indexed by {lean}`A` has seminorm at least $`\|l(i)\| \cdot q(v(i))` for each
+of its coefficients $`l(i)`. -/
 def IsOrthogonalOn (q : Seminorm K V) (v : ι → V) (A : Set ι) : Prop :=
   ∀ l ∈ Finsupp.supported K K A, ∀ i, ‖l i‖ * q (v i) ≤ q (Finsupp.linearCombination K v l)
 
-/-- Orthogonality on `A` is characterized by the lower bound for every finite linear combination
-of terms indexed by `A`. This is the introduction and elimination interface for
-`Seminorm.IsOrthogonalOn`. -/
+/-- Orthogonality on {lean}`A` is characterized by the lower bound for every finite linear
+combination of terms indexed by {lean}`A`. This is the introduction and elimination interface for
+{name}`Seminorm.IsOrthogonalOn`. -/
 theorem isOrthogonalOn_def {q : Seminorm K V} {v : ι → V} {A : Set ι} :
     q.IsOrthogonalOn v A ↔
       ∀ l ∈ Finsupp.supported K K A, ∀ i, ‖l i‖ * q (v i) ≤ q (Finsupp.linearCombination K v l) :=
@@ -68,7 +72,7 @@ theorem isOrthogonalOn_empty : q.IsOrthogonalOn v ∅ := fun l hl i ↦ by
   rw [Finsupp.supported_empty, Submodule.mem_bot] at hl
   simp [hl]
 
-/-- Orthogonality on `A` restricts to orthogonality on every subset of `A`. -/
+/-- Orthogonality on {lean}`A` restricts to orthogonality on every subset of {lean}`A`. -/
 theorem IsOrthogonalOn.mono {A B : Set ι} (hA : q.IsOrthogonalOn v A) (hBA : B ⊆ A) :
     q.IsOrthogonalOn v B :=
   fun l hl ↦ hA l (Finsupp.supported_mono hBA hl)
@@ -90,8 +94,9 @@ end Definition
 
 variable {K V ι : Type*} [NormedField K] [AddCommGroup V] [Module K V] {q : Seminorm K V}
 
-/-- If `w` is at least as close to `0` as to every point of a submodule `F` for a nonarchimedean
-seminorm `q`, then adding a multiple of `w` to a point `z` of `F` decreases neither seminorm. -/
+/-- If {lean}`w` is at least as close to $`0` as to every point of a submodule {lean}`F` for a
+nonarchimedean seminorm {lean}`q`, then adding a multiple of {lean}`w` to a point {lean}`z` of
+{lean}`F` decreases neither seminorm. -/
 theorem max_le_apply_smul_add_of_isNonarchimedean (hq : IsNonarchimedean q) {F : Submodule K V}
     {w : V} (hw : ∀ z ∈ F, q w ≤ q (w - z)) (a : K) {z : V} (hz : z ∈ F) :
     max (‖a‖ * q w) (q z) ≤ q (a • w + z) := by
@@ -107,8 +112,9 @@ theorem max_le_apply_smul_add_of_isNonarchimedean (hq : IsNonarchimedean q) {F :
     _ = max (q (a • w + z)) (‖a‖ * q w) := by rw [map_neg_eq_map, map_smul_eq_mul]
     _ ≤ q (a • w + z) := max_le le_rfl h₁
 
-/-- Adjoining to a `q`-orthogonal family `v` on `A` a vector `v n` at least as close to `0` as to
-every point of the span of the family keeps it orthogonal, for a nonarchimedean seminorm `q`. -/
+/-- Adjoining to a {lean}`q`-orthogonal family {lean}`v` on {lean}`A` a vector {lean}`v n` at least
+as close to $`0` as to every point of the span of the family keeps it orthogonal, for a
+nonarchimedean seminorm {lean}`q`. -/
 theorem IsOrthogonalOn.insert (hq : IsNonarchimedean q) {v : ι → V} {A : Set ι}
     (hA : q.IsOrthogonalOn v A) {n : ι} (hn : ∀ z ∈ span K (v '' A), q (v n) ≤ q (v n - z)) :
     q.IsOrthogonalOn v (insert n A) := by

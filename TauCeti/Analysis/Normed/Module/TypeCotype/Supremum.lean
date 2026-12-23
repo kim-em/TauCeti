@@ -12,18 +12,20 @@ import TauCeti.Analysis.Normed.Lp.PiLp.ExponentComparison
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Probability.Distributions.Steinhaus.Moment
 
+set_option doc.verso true
+
 /-!
 # Sharp cotype estimates for finite supremum-norm spaces
 
-For a scalar space with `N ≥ 1` coordinates and the supremum norm, the optimal
-cotype `q` multiplier at every finite random moment `s ≥ 2` is `N ^ (1 / q)`
-when `2 ≤ q ≤ ∞`. The coordinate unit vectors attain the bound. The finite-tuple
+For a scalar space with $`N \ge 1` coordinates and the supremum norm, the optimal
+cotype $`q` multiplier at every finite random moment $`s \ge 2` is $`N^{1 / q}`
+when $`2 \le q \le \infty`. The coordinate unit vectors attain the bound. The finite-tuple
 characterization describes every admissible multiplier without introducing
 another definition of an optimal constant.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 59–62.
 -/
 
@@ -131,7 +133,7 @@ theorem forall_norm_toLp_pi_le_mul_rademacherMoment_iff {C : ℝ} :
       (mul_le_mul_of_nonneg_right h (rademacherMoment_nonneg _ _))
 
 /-- Randomizing the coordinate unit vectors in a nonempty finite complex
-supremum-norm space, enumerated by `Fintype.equivFin`, has Steinhaus moment one
+supremum-norm space, enumerated by {name}`Fintype.equivFin`, has Steinhaus moment one
 at every positive moment. -/
 @[simp]
 theorem steinhausMoment_pi_single_one {s : ℝ} (hs : 0 < s) :

@@ -8,32 +8,46 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Upper.StripFunction
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Normed.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calderón's upper complex interpolation space
 
-For a compatible couple `(X₀, X₁)` of complex normed spaces and `0 < θ < 1`, Calderón's *upper*
-complex interpolation space `[X₀, X₁]^θ` consists of the complex derivatives `deriv G θ` of upper
-strip functions `G` (`CompatibleCouple.IsUpperStripFunction`), normed by `inf ‖q‖` over all `G`
-with `deriv G θ = u`. Whereas `[X₀, X₁]_θ` (`CompatibleCouple.ComplexMethodSpace`) uses bounded
-strip functions vanishing at infinity, `[X₀, X₁]^θ` allows Lipschitz boundary antiderivatives and
-serves as the target of Calderón's duality theorem `([X₀, X₁]_θ)* = [X₀*, X₁*]^θ`.
+For a compatible couple $`(X_0, X_1)` of complex normed spaces and $`0 < \theta < 1`, Calderón's
+_upper_ complex interpolation space $`[X_0, X_1]^{\theta}` consists of the complex derivatives
+$`\operatorname{deriv}(G, \theta)` of upper strip functions $`G`
+({name (full := TauCeti.CompatibleCouple.IsUpperStripFunction)}`CompatibleCouple.IsUpperStripFunction`),
+normed by $`\inf \|q\|` over all $`G` with $`\operatorname{deriv}(G, \theta) = u`. Whereas
+$`[X_0, X_1]_{\theta}`
+({name (scope := "TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic")}`TauCeti.CompatibleCouple.ComplexMethodSpace`)
+uses bounded strip functions vanishing at infinity, $`[X_0, X_1]^{\theta}` allows Lipschitz boundary
+antiderivatives and serves as the target of Calderón's duality theorem
+$`([X_0, X_1]_{\theta})^* = [X_0^*, X_1^*]^{\theta}`.
 
-Following `TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic`, we realise upper strip
-functions modulo constants by their boundary difference quotients:
-`CompatibleCouple.upperStripTraces` is closed and complete when `X₀, X₁` are complete
-(`CompatibleCouple.isClosed_upperStripTraces`), `CompatibleCouple.upperStripDerivEval z` evaluates
-`deriv G z` with norm `≤ 1`, and `CompatibleCouple.UpperComplexMethodSpace θ` is the quotient by its
-kernel at `θ`, with contractive injective inclusion `UpperComplexMethodSpace.toSum`, intersection
-inclusion `UpperComplexMethodSpace.ofInter`, and diagonal norm identity
-`UpperComplexMethodSpace.norm_refl`.
+Following {module -checked}`TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic`, we realise
+upper strip functions modulo constants by their boundary difference quotients:
+{forward (full := TauCeti.CompatibleCouple.upperStripTraces)}`CompatibleCouple.upperStripTraces` is
+closed and complete when $`X_0, X_1` are complete
+({forward (full := TauCeti.CompatibleCouple.isClosed_upperStripTraces)}`CompatibleCouple.isClosed_upperStripTraces`),
+{forward (full := TauCeti.CompatibleCouple.upperStripDerivEval)}`CompatibleCouple.upperStripDerivEval`
+$`z` evaluates $`\operatorname{deriv}(G, z)` with norm $`\le 1`, and
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace)}`CompatibleCouple.UpperComplexMethodSpace`
+$`\theta` is the quotient by its kernel at $`\theta`, with
+contractive injective inclusion
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.toSum)}`UpperComplexMethodSpace.toSum`,
+intersection inclusion
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.ofInter)}`UpperComplexMethodSpace.ofInter`,
+and diagonal norm identity
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_refl)}`UpperComplexMethodSpace.norm_refl`.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190, §§5–6.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §§4.1–4.2.
-* M. Cwikel, *Lecture notes on duality and interpolation spaces*, arXiv:0803.3558 (2008), §2.4.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §§4.1–4.2.
+* M. Cwikel, _Lecture notes on duality and interpolation spaces_, arXiv:0803.3558 (2008), §2.4.
 -/
 
 public noncomputable section
@@ -51,8 +65,9 @@ variable {X₀ X₁ V : Type*}
 
 /-! ### The space of upper boundary traces -/
 
-/-- The boundary difference quotients `(q₀, q₁)` of upper strip functions of `(X₀, X₁)`, a
-submodule of `(offDiag univ →ᵇ X₀) × (offDiag univ →ᵇ X₁)` normed by `max ‖q₀‖ ‖q₁‖`. -/
+/-- The boundary difference quotients $`(q_0, q_1)` of upper strip functions of $`(X_0, X_1)`, a
+submodule of {lean}`(offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)` normed by
+$`\max \|q_0\| \|q_1\|`. -/
 def upperStripTraces :
     Submodule ℂ ((offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)) where
   carrier := {q | ∃ G, C.IsUpperStripFunction G q}
@@ -64,8 +79,8 @@ theorem mem_upperStripTraces_iff {C : CompatibleCouple ℂ X₀ X₁ V}
     {q : (offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)} :
     q ∈ C.upperStripTraces ↔ ∃ G, C.IsUpperStripFunction G q := Iff.rfl
 
-/-- The canonical upper strip function with boundary difference quotients `g`, normalized by
-`G 0 = 0` on the closed strip and extended by zero outside `verticalClosedStrip 0 1`. -/
+/-- The canonical upper strip function with boundary difference quotients {lean}`g`, normalized by
+$`G(0) = 0` on the closed strip and extended by zero outside {lean}`verticalClosedStrip 0 1`. -/
 def upperStripFunction (g : C.upperStripTraces) : ℂ → C.SumSpace :=
   (verticalClosedStrip 0 1).indicator fun z =>
     (mem_upperStripTraces_iff.1 g.property).choose z -
@@ -118,8 +133,9 @@ theorem norm_upperStripFunction_le (g : C.upperStripTraces) (z : ℂ) :
   · simpa using (C.isUpperStripFunction_upperStripFunction g).norm_sub_apply_zero_le hz
   · rw [C.upperStripFunction_apply_of_notMem g hz, norm_zero]; positivity
 
-/-- Complex derivative evaluation `g ↦ deriv G z` on `upperStripTraces` for `z ∈ verticalStrip 0 1`
-(extended by zero outside the open strip), a continuous linear map of norm at most one. -/
+/-- Complex derivative evaluation $`g \mapsto \operatorname{deriv}(G, z)` on
+{name}`upperStripTraces` for {lean}`z ∈ verticalStrip 0 1` (extended by zero outside the open
+strip), a continuous linear map of norm at most one. -/
 def upperStripDerivEval (z : ℂ) : C.upperStripTraces →L[ℂ] C.SumSpace :=
   open Classical in
   if hz : z ∈ verticalStrip 0 1 then
@@ -200,8 +216,8 @@ private theorem sub_lim_eq_smul_of_tendsto {C : CompatibleCouple ℂ X₀ X₁ V
   simp_rw [hsub]
   exact ((continuous_const_smul (t - s : ℂ)).tendsto _).comp ((ι.continuous.tendsto _).comp hp)
 
-/-- When `X₀` and `X₁` are complete, `upperStripTraces` is a closed subspace of
-`(offDiag univ →ᵇ X₀) × (offDiag univ →ᵇ X₁)`. -/
+/-- When {lean}`X₀` and {lean}`X₁` are complete, {name}`upperStripTraces` is a closed subspace of
+{lean}`(offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)`. -/
 theorem isClosed_upperStripTraces [CompleteSpace X₀] [CompleteSpace X₁] :
     IsClosed (C.upperStripTraces :
       Set ((offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁))) := by
@@ -231,13 +247,15 @@ instance (z : ℂ) : IsClosed ((C.upperStripDerivEval z).ker : Set C.upperStripT
 
 /-! ### Calderón's upper complex interpolation space -/
 
-/-- Calderón's upper complex interpolation space `[X₀, X₁]^θ`, for `0 < θ < 1`: the quotient of
-`upperStripTraces` by the kernel of `upperStripDerivEval θ`, with quotient norm
-`‖u‖^[θ] = inf {‖q‖ | deriv G θ = u for an upper strip function G with difference quotients q}`
-(`UpperComplexMethodSpace.norm_lt_iff`). It is a Banach space when `X₀` and `X₁` are complete, and
-embeds contractively and injectively into the sum space via `UpperComplexMethodSpace.toSum`. For
-`θ ∉ Ioo 0 1`, `upperStripDerivEval θ = 0`, so the space is zero
-(`UpperComplexMethodSpace.eq_zero_of_notMem`). -/
+/-- Calderón's upper complex interpolation space $`[X_0, X_1]^{\theta}`, for $`0 < \theta < 1`: the
+quotient of {name}`upperStripTraces` by the kernel of {lean}`upperStripDerivEval (C := C) θ`, with
+quotient norm
+$`\|u\|^{[\theta]} = \inf \{\|q\| \mid \operatorname{deriv}(G, \theta) = u \text{ for an upper strip function } G \text{ with difference quotients } q\}`
+({forward}`UpperComplexMethodSpace.norm_lt_iff`). It is a Banach space when {lean}`X₀` and
+{lean}`X₁` are complete, and embeds contractively and injectively into the sum space via
+{forward}`UpperComplexMethodSpace.toSum`. For {lean}`θ ∉ Ioo 0 1`,
+{lean}`upperStripDerivEval (C := C) θ = 0`, so the space is zero
+({forward}`UpperComplexMethodSpace.eq_zero_of_notMem`). -/
 def UpperComplexMethodSpace (θ : ℝ) : Type _ := C.upperStripTraces ⧸ (C.upperStripDerivEval θ).ker
 
 namespace UpperComplexMethodSpace
@@ -254,7 +272,8 @@ instance [CompleteSpace X₀] [CompleteSpace X₁] : CompleteSpace (C.UpperCompl
   inferInstanceAs (CompleteSpace (C.upperStripTraces ⧸ (C.upperStripDerivEval θ).ker))
 
 variable (θ) in
-/-- The class in `[X₀, X₁]^θ` of the upper strip function with boundary difference quotients `g`. -/
+/-- The class in $`[X_0, X_1]^{\theta}` of the upper strip function with boundary difference
+quotients $`g`. -/
 def mk : C.upperStripTraces →L[ℂ] C.UpperComplexMethodSpace θ := (C.upperStripDerivEval θ).ker.mkQL
 
 theorem mk_surjective :
@@ -266,8 +285,8 @@ theorem mk_eq_mk_iff {g h : C.upperStripTraces} :
   rw [← sub_eq_zero, ← map_sub, ← sub_eq_zero (a := C.upperStripDerivEval θ g), ← map_sub]
   exact Submodule.Quotient.mk_eq_zero _
 
-/-- The quotient norm of `[X₀, X₁]^θ`: `‖u‖ < r` if and only if `u` is represented by boundary
-difference quotients of norm strictly less than `r`. -/
+/-- The quotient norm of $`[X_0, X_1]^{\theta}`: $`\|u\| < r` if and only if {lean}`u` is
+represented by boundary difference quotients of norm strictly less than {lean}`r`. -/
 theorem norm_lt_iff {u : C.UpperComplexMethodSpace θ} {r : ℝ} :
     ‖u‖ < r ↔ ∃ g, mk θ g = u ∧ ‖g‖ < r := QuotientAddGroup.norm_lt_iff
 
@@ -285,8 +304,8 @@ section Lift
 
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E]
 
-/-- A continuous linear map on `upperStripTraces` descends to `[X₀, X₁]^θ` when it vanishes on
-traces whose derivative at `θ` is zero. -/
+/-- A continuous linear map on {name}`upperStripTraces` descends to $`[X_0, X_1]^{\theta}` when it
+vanishes on traces whose derivative at {lean}`θ` is zero. -/
 def lift (A : C.upperStripTraces →L[ℂ] E) (hA : ∀ g, C.upperStripDerivEval θ g = 0 → A g = 0) :
     C.UpperComplexMethodSpace θ →L[ℂ] E := (C.upperStripDerivEval θ).ker.liftQL A hA
 
@@ -305,7 +324,8 @@ end Lift
     (A : C.upperStripTraces →L[ℂ] E) (hA : ∀ g, C.upperStripDerivEval θ g = 0 → A g = 0) :
     ‖lift A hA‖ = ‖A‖ := (C.upperStripDerivEval θ).ker.norm_liftQL A hA
 
-/-- The contractive injective inclusion `[X₀, X₁]^θ → X₀ + X₁`, sending `G` to `deriv G θ`. -/
+/-- The contractive injective inclusion $`[X_0, X_1]^{\theta} \to X_0 + X_1`, sending $`G` to
+$`\operatorname{deriv}(G, \theta)`. -/
 def toSum : C.UpperComplexMethodSpace θ →L[ℂ] C.SumSpace :=
   lift (C.upperStripDerivEval θ) fun _ => id
 
@@ -317,11 +337,11 @@ theorem toSum_injective :
   intro u v huv; obtain ⟨g, rfl⟩ := mk_surjective u; obtain ⟨h, rfl⟩ := mk_surjective v
   exact mk_eq_mk_iff.2 (by simpa using huv)
 
-/-- Elements of `[X₀, X₁]^θ` are determined by their images in the sum space. -/
+/-- Elements of $`[X_0, X_1]^{\theta}` are determined by their images in the sum space. -/
 @[ext] theorem ext {u v : C.UpperComplexMethodSpace θ} (h : toSum u = toSum v) : u = v :=
   toSum_injective h
 
-/-- For `θ` outside `(0, 1)`, the space `[X₀, X₁]^θ` is zero. -/
+/-- For {lean}`θ` outside $`(0, 1)`, the space $`[X_0, X_1]^{\theta}` is zero. -/
 theorem eq_zero_of_notMem (hθ : θ ∉ Ioo 0 1) (u : C.UpperComplexMethodSpace θ) : u = 0 := by
   ext; obtain ⟨g, rfl⟩ := mk_surjective u
   rw [toSum_mk, C.upperStripDerivEval_eq_zero (by simpa using hθ), map_zero, zero_apply]
@@ -329,12 +349,12 @@ theorem eq_zero_of_notMem (hθ : θ ∉ Ioo 0 1) (u : C.UpperComplexMethodSpace 
 theorem opNorm_toSum_le : ‖(toSum : C.UpperComplexMethodSpace θ →L[ℂ] C.SumSpace)‖ ≤ 1 :=
   (norm_lift _ _).trans_le (C.norm_upperStripDerivEval_le θ)
 
-/-- The inclusion of `[X₀, X₁]^θ` into the sum space does not increase norms. -/
+/-- The inclusion of $`[X_0, X_1]^{\theta}` into the sum space does not increase norms. -/
 theorem norm_toSum_le (u : C.UpperComplexMethodSpace θ) : ‖toSum u‖ ≤ ‖u‖ := by
   simpa using (toSum (C := C) (θ := θ)).le_of_opNorm_le opNorm_toSum_le u
 
-/-- For `0 < θ < 1`, an element of the sum space lies in `[X₀, X₁]^θ` if and only if it is the
-derivative at `θ` of an upper strip function. -/
+/-- For $`0 < \theta < 1`, an element of the sum space lies in $`[X_0, X_1]^{\theta}` if and only if
+it is the derivative at {lean}`θ` of an upper strip function. -/
 theorem exists_toSum_eq_iff (hθ : θ ∈ Ioo 0 1) {u : C.SumSpace} :
     (∃ v : C.UpperComplexMethodSpace θ, toSum v = u) ↔
       ∃ G q, C.IsUpperStripFunction G q ∧ deriv G θ = u := by
@@ -345,8 +365,9 @@ theorem exists_toSum_eq_iff (hθ : θ ∈ Ioo 0 1) {u : C.SumSpace} :
   exact ⟨_, g, C.isUpperStripFunction_upperStripFunction g,
     (C.upperStripDerivEval_apply hθ' g).symm.trans hv⟩
 
-/-- An upper strip function `G` with boundary difference quotients `q` and `deriv G θ = toSum u`
-bounds `‖u‖` by `‖q‖` (and trivially so outside `(0, 1)`, where `u = 0`). -/
+/-- An upper strip function {lean}`G` with boundary difference quotients {lean}`q` and
+{lean}`deriv G θ = toSum u` bounds $`\|u\|` by $`\|q\|` (and trivially so outside $`(0, 1)`, where
+$`u = 0`). -/
 theorem norm_le_of_toSum_eq {u : C.UpperComplexMethodSpace θ} {G : ℂ → C.SumSpace}
     {q : (offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)}
     (hG : C.IsUpperStripFunction G q) (hu : toSum u = deriv G θ) : ‖u‖ ≤ ‖q‖ := by
@@ -356,8 +377,8 @@ theorem norm_le_of_toSum_eq {u : C.UpperComplexMethodSpace θ} {G : ℂ → C.Su
     exact this ▸ norm_mk_le _
   · simp [eq_zero_of_notMem hθ u]
 
-/-- Norm bound in `[X₀, X₁]^θ` from Lipschitz boundary curves `g₀ : ℝ → X₀`, `g₁ : ℝ → X₁` of `G`
-and finite-order strip growth. -/
+/-- Norm bound in $`[X_0, X_1]^{\theta}` from Lipschitz boundary curves $`g_0 : \mathbb{R} \to X_0`,
+$`g_1 : \mathbb{R} \to X_1` of {lean}`G` and finite-order strip growth. -/
 theorem norm_le_of_lipschitz {u : C.UpperComplexMethodSpace θ} {G : ℂ → C.SumSpace}
     (hd : DiffContOnCl ℂ G (verticalStrip 0 1))
     (hgrowth : ∃ A B : ℝ, G =O[cobounded ℂ ⊓ 𝓟 (verticalStrip 0 1)] fun w => Real.exp (B * ‖w‖ ^ A))
@@ -425,8 +446,8 @@ namespace UpperComplexMethodSpace
 
 variable {C}
 
-/-- The contractive inclusion `X₀ ∩ X₁ → [X₀, X₁]^θ`, sending `x` to the class of `z ↦ z • x`.
-No completeness assumption on the endpoints is needed. -/
+/-- The contractive inclusion $`X_0 \cap X_1 \to [X_0, X_1]^{\theta}`, sending $`x` to the class of
+$`z \mapsto z \cdot x`. No completeness assumption on the endpoints is needed. -/
 def ofInter (θ : ℝ) : C.inter →L[ℂ] C.UpperComplexMethodSpace θ :=
   (mk θ).comp C.linearUpperTraceMap
 
@@ -439,8 +460,8 @@ private theorem ofInter_apply (θ : ℝ) (x : C.inter) :
     upperStripDerivEval_eq_deriv (by simpa using hθ) (C.isUpperStripFunction_linearUpperTraceMap x)]
   simpa using ((hasDerivAt_id (θ : ℂ)).smul_const (C.fstToSum (C.interFst x))).deriv
 
-/-- The intersection embeds into `[X₀, X₁]^θ` without increasing norms:
-`‖ofInter θ x‖ ≤ max ‖x‖_{X₀} ‖x‖_{X₁}`. -/
+/-- The intersection embeds into $`[X_0, X_1]^{\theta}` without increasing norms:
+$`\|\operatorname{ofInter}(\theta, x)\| \le \max(\|x\|_{X_0}, \|x\|_{X_1})`. -/
 theorem norm_ofInter_le (θ : ℝ) (x : C.inter) : ‖ofInter θ x‖ ≤ ‖x‖ := by
   rw [ofInter_apply]; refine (norm_mk_le _).trans ?_
   rw [← Submodule.norm_coe, coe_linearUpperTraceMap]; exact C.norm_linearUpperTrace_le x
@@ -448,8 +469,8 @@ theorem norm_ofInter_le (θ : ℝ) (x : C.inter) : ‖ofInter θ x‖ ≤ ‖x�
 theorem opNorm_ofInter_le (θ : ℝ) : ‖(ofInter θ : C.inter →L[ℂ] C.UpperComplexMethodSpace θ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by simpa using norm_ofInter_le θ x
 
-/-- For the diagonal couple `(X, X)`, the upper complex method recovers the norm of `X` for every
-`0 < θ < 1` (and is zero outside `(0, 1)`). -/
+/-- For the diagonal couple $`(X, X)`, the upper complex method recovers the norm of {lean}`X` for
+every $`0 < \theta < 1` (and is zero outside $`(0, 1)`). -/
 theorem norm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : ℝ}
     (u : (refl ℂ X).UpperComplexMethodSpace θ) : ‖u‖ = ‖toSum u‖ := by
   by_cases hθ : θ ∈ Ioo 0 1

@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.Normed.Lp.Basic
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+
 /-!
 # Evaluation on the dual unit ball
 
-The map sending `x` to the bounded family `(φ x)` indexed by the closed unit ball of the
+The map sending $`x` to the bounded family $`(\varphi x)` indexed by the closed unit ball of the
 continuous dual preserves norms, by Hahn–Banach. Bundling it as a linear isometry gives a
-canonical realization of a normed space inside a scalar-valued `ℓ∞` space. In particular,
+canonical realization of a normed space inside a scalar-valued $`\ell^\infty` space. In particular,
 scalar-valued extension theorems can be applied coordinatewise in this larger space.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
 -/
 
 public section
@@ -29,7 +31,7 @@ namespace TauCeti
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The canonical norm-preserving evaluation map into `ℓ∞` of the dual unit ball. -/
+/-- The canonical norm-preserving evaluation map into $`\ell^\infty` of the dual unit ball. -/
 noncomputable def dualBallEmbedding :
     E →ₗᵢ[𝕜] lp (fun _ : Metric.closedBall (0 : StrongDual 𝕜 E) 1 ↦ 𝕜) ∞ := by
   let f (φ : Metric.closedBall (0 : StrongDual 𝕜 E) 1) : E →L[𝕜] 𝕜 := φ.val

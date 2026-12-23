@@ -11,48 +11,57 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kahane–Khintchine contraction principle and finite truncations
 
-For a real normed space `E`, real scalars `α : ι → ℝ` bounded in absolute value by `M`, and any
-convex nondecreasing function `Φ : ℝ → ℝ` on `[0, ∞)`, the expected value of
-`Φ ‖∑ i, εᵢ (αᵢ xᵢ)‖` over the sign cube is at most that of `Φ (M ‖∑ i, εᵢ xᵢ‖)`. Writing each
-coordinate `t ∈ [-1, 1]` as the convex combination `((1 - t) / 2) (-1) + ((1 + t) / 2) 1` and
-flipping the sign `εᵢ` on the `-1` endpoint replaces the coefficients by `1` one coordinate at a
-time without branching on a maximizing corner.
+For a real normed space $`E`, real scalars $`\alpha : \iota \to \mathbb{R}` bounded in absolute
+value by $`M`, and any convex nondecreasing function $`\Phi : \mathbb{R} \to \mathbb{R}` on
+$`[0, \infty)`, the expected value of $`\Phi(\|\sum_i \varepsilon_i (\alpha_i x_i)\|)` over the sign
+cube is at most that of $`\Phi(M \|\sum_i \varepsilon_i x_i\|)`. Writing each coordinate
+$`t \in [-1, 1]` as the convex combination $`\frac{1 - t}{2} \cdot (-1) + \frac{1 + t}{2} \cdot 1`
+and flipping the sign $`\varepsilon_i` on the $`-1` endpoint replaces the coefficients by $`1` one
+coordinate at a time without branching on a maximizing corner.
 
-Specializing `Φ` to `id` and to `t ↦ t ^ p` (`1 ≤ p`) gives the `L¹`, `K_p`, and `R₂` contraction
-principles with sharp constant `1`, both for an explicit bound `∀ i, |α i| ≤ M` and in terms of
-`‖WithLp.toLp ∞ α‖`. For coefficients `c : ι → 𝕜` in an `RCLike` field with `‖cᵢ‖ ≤ M`, still
-with real signs, splitting each `cᵢ` into its real and imaginary parts and applying the real
-`K_p` contraction principle to each part gives `K_p(cᵢ • xᵢ) ≤ 2 * M * K_p(x)` for `1 ≤ p`.
-Specializing `α` to `{0, 1}` indicator functions shows that zeroing out coordinates not satisfying
-a predicate can only decrease `K_p` for `1 ≤ p`; consequently, for an arbitrary index type `α` and
-`1 ≤ p`, the finite truncations `s ↦ K_p(x|_s)` on `Finset α` are monotone and converge along
-`Filter.atTop` whenever they are bounded above (in particular whenever `∑' i, ‖xᵢ‖ < ∞`).
+Specializing $`\Phi` to {name}`id` and to $`t \mapsto t^p` ($`1 \le p`) gives the $`L^1`, $`K_p`,
+and $`R_2` contraction principles with sharp constant $`1`, both for an explicit bound
+$`\forall i, |\alpha_i| \le M` and in terms of $`\|\alpha\|_\infty`. For coefficients
+$`c : \iota \to \mathbb{k}` in an {name}`RCLike` field with $`\|c_i\| \le M`, still with real signs,
+splitting each $`c_i` into its real and imaginary parts and applying the real $`K_p` contraction
+principle to each part gives $`K_p(c_i \cdot x_i) \le 2 \cdot M \cdot K_p(x)` for $`1 \le p`.
+Specializing $`\alpha` to $`\{0, 1\}` indicator functions shows that zeroing out coordinates not
+satisfying a predicate can only decrease $`K_p` for $`1 \le p`; consequently, for an arbitrary index
+type $`\alpha` and $`1 \le p`, the finite truncations $`s \mapsto K_p(x|_s)` on
+{forward_lean}`Finset α` are monotone and converge along {name}`Filter.atTop` whenever they are
+bounded above (in particular whenever $`\sum_i \|x_i\| < \infty`).
 
 ## Main declarations
 
-* `ConvexOn.expect_map_norm_sum_smul_le`: convex contraction principle on `[0, ∞)`.
-* `TauCeti.expect_norm_sum_smul_le`, `TauCeti.expect_norm_sum_smul_le_norm_toLp_top`: `L¹`
-  contraction principle.
-* `TauCeti.rademacherMoment_smul_le`, `TauCeti.rademacherMoment_smul_le_norm_toLp_top`: `K_p`
-  contraction principle for `1 ≤ p`.
-* `TauCeti.rademacherMoment_smul_le_two_mul`: `K_p` contraction principle for `RCLike`
-  coefficients with constant `2`, from the real/imaginary split.
-* `TauCeti.rademacherSecondMoment_smul_le`, `TauCeti.rademacherSecondMoment_smul_le_norm_toLp_top`:
-  `R₂` contraction principle.
-* `TauCeti.rademacherMoment_ite_zero_le`: indicator-masking bound on a finite index type.
-* `TauCeti.rademacherMoment_subtype_monotone`, `TauCeti.rademacherMoment_subtype_le`,
-  `TauCeti.ciSup_rademacherMoment_subtype_eq`, `TauCeti.abs_rademacherMoment_subtype_sub_le`,
-  `TauCeti.tendsto_rademacherMoment_subtype_atTop_ciSup`: monotonicity, finite-type supremum,
-  Cauchy bound, and convergence of finite truncations.
+* {forward}`ConvexOn.expect_map_norm_sum_smul_le`: convex contraction principle on $`[0, \infty)`.
+* {forward}`TauCeti.expect_norm_sum_smul_le`,
+  {forward}`TauCeti.expect_norm_sum_smul_le_norm_toLp_top`: $`L^1` contraction principle.
+* {forward}`TauCeti.rademacherMoment_smul_le`,
+  {forward}`TauCeti.rademacherMoment_smul_le_norm_toLp_top`: $`K_p` contraction principle for
+  $`1 \le p`.
+* {forward}`TauCeti.rademacherMoment_smul_le_two_mul`: $`K_p` contraction principle for
+  {name}`RCLike` coefficients with constant $`2`, from the real/imaginary split.
+* {forward}`TauCeti.rademacherSecondMoment_smul_le`,
+  {forward}`TauCeti.rademacherSecondMoment_smul_le_norm_toLp_top`: $`R_2` contraction principle.
+* {forward}`TauCeti.rademacherMoment_ite_zero_le`: indicator-masking bound on a finite index type.
+* {forward}`TauCeti.rademacherMoment_subtype_monotone`,
+  {forward}`TauCeti.rademacherMoment_subtype_le`,
+  {forward}`TauCeti.ciSup_rademacherMoment_subtype_eq`,
+  {forward}`TauCeti.abs_rademacherMoment_subtype_sub_le`,
+  {forward}`TauCeti.tendsto_rademacherMoment_subtype_atTop_ciSup`: monotonicity, finite-type
+  supremum, Cauchy bound, and convergence of finite truncations.
 
 ## References
 
-* M. Ledoux and M. Talagrand, *Probability in Banach Spaces*, Theorem 4.4.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §6.2.
+* M. Ledoux and M. Talagrand, _Probability in Banach Spaces_, Theorem 4.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §6.2.
 -/
 
 public section
@@ -68,8 +77,9 @@ section Contraction
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E]
 
-/-- Replacing a single real coefficient `α i₀ ∈ [-1, 1]` by `1` does not decrease
-`𝔼_ε Φ ‖∑ i, εᵢ (αᵢ xᵢ)‖` when `Φ` is convex and monotone on `[0, ∞)`. -/
+/-- Replacing a single real coefficient {lean}`α i₀ ∈ [-1, 1]` by $`1` does not decrease
+$`\mathbb{E}_\varepsilon \Phi(\|\sum_i \varepsilon_i (\alpha_i x_i)\|)` when {lean}`Φ` is convex and
+monotone on $`[0, \infty)`. -/
 private theorem expect_map_norm_sum_smul_le_update_one [NormedSpace ℝ E] {Φ : ℝ → ℝ}
     (hΦ_conv : ConvexOn ℝ (Set.Ici 0) Φ) (hΦ_mono : MonotoneOn Φ (Set.Ici 0))
     (α : ι → ℝ) {i₀ : ι} (hi₀ : |α i₀| ≤ 1) (x : ι → E) :
@@ -116,8 +126,9 @@ private theorem expect_map_norm_sum_smul_le_update_one [NormedSpace ℝ E] {Φ :
     _ = 𝔼 ε : ι → ℤˣ, Φ ‖u ε + v ε‖ := by
         rw [expect_add_distrib, ← mul_expect, ← mul_expect, hflip, ← add_mul, hab, one_mul]
 
-/-- Unit-interval form of convex contraction: if `∀ i, |α i| ≤ 1`, replacing every `α i` by `1`
-does not decrease `𝔼_ε Φ ‖∑ i, εᵢ (αᵢ xᵢ)‖`. -/
+/-- Unit-interval form of convex contraction: if {lean}`∀ i, |α i| ≤ 1`, replacing every $`\alpha i`
+by $`1` does not decrease $`\mathbb{E}_\varepsilon \Phi(\|\sum_i \varepsilon_i (\alpha_i x_i)\|)`.
+-/
 private theorem expect_map_norm_sum_smul_le_of_abs_le_one [NormedSpace ℝ E] {Φ : ℝ → ℝ}
     (hΦ_conv : ConvexOn ℝ (Set.Ici 0) Φ) (hΦ_mono : MonotoneOn Φ (Set.Ici 0))
     {α : ι → ℝ} (hα : ∀ i, |α i| ≤ 1) (x : ι → E) :
@@ -141,9 +152,10 @@ private theorem expect_map_norm_sum_smul_le_of_abs_le_one [NormedSpace ℝ E] {�
       · subst hi; simp [hi₀]
       · simp [hi]
 
-/-- **Convex Rademacher contraction principle.** For any convex nondecreasing function `Φ` on
-`[0, ∞)` and real coefficients satisfying `∀ i, |α i| ≤ M`, the average of
-`Φ ‖∑ i, εᵢ (αᵢ xᵢ)‖` is at most that of `Φ (M * ‖∑ i, εᵢ xᵢ‖)`. -/
+/-- *Convex Rademacher contraction principle.* For any convex nondecreasing function {lean}`Φ` on
+$`[0, \infty)` and real coefficients satisfying {lean}`∀ i, |α i| ≤ M`, the average of
+$`\Phi(\|\sum_i \varepsilon_i (\alpha_i x_i)\|)` is at most that of
+$`\Phi(M \cdot \|\sum_i \varepsilon_i x_i\|)`. -/
 theorem _root_.ConvexOn.expect_map_norm_sum_smul_le [NormedSpace ℝ E] {Φ : ℝ → ℝ}
     (hΦ_conv : ConvexOn ℝ (Set.Ici 0) Φ) (hΦ_mono : MonotoneOn Φ (Set.Ici 0))
     {α : ι → ℝ} {M : ℝ} (hα : ∀ i, |α i| ≤ M) (x : ι → E) :
@@ -178,22 +190,24 @@ theorem _root_.ConvexOn.expect_map_norm_sum_smul_le [NormedSpace ℝ E] {Φ : �
     refine sum_congr rfl fun i _ ↦ ?_
     rw [smul_comm M (ε i), smul_smul, mul_div_cancel₀ _ hMpos.ne']
 
-/-- **Kahane–Khintchine contraction principle** in `L¹`: if `∀ i, |α i| ≤ M`, then
-`𝔼_ε ‖∑ i, εᵢ (αᵢ xᵢ)‖ ≤ M * 𝔼_ε ‖∑ i, εᵢ xᵢ‖`. -/
+/-- *Kahane–Khintchine contraction principle* in $`L^1`: if {lean}`∀ i, |α i| ≤ M`, then
+$`\mathbb{E}_\varepsilon \|\sum_i \varepsilon_i (\alpha_i x_i)\| \le M \cdot \mathbb{E}_\varepsilon \|\sum_i \varepsilon_i x_i\|`.
+-/
 theorem expect_norm_sum_smul_le [NormedSpace ℝ E] {α : ι → ℝ} {M : ℝ} (hα : ∀ i, |α i| ≤ M)
     (x : ι → E) :
     𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • (α i • x i)‖ ≤ M * 𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • x i‖ := by
   simpa [mul_expect] using
     (convexOn_id (convex_Ici 0)).expect_map_norm_sum_smul_le monotoneOn_id hα x
 
-/-- **`L¹` contraction principle** written with the `ℓ^∞` norm `‖WithLp.toLp ∞ α‖`. -/
+/-- *$`L^1` contraction principle* written with the $`\mathcal{l}^{\infty}` norm
+{lean}`‖WithLp.toLp ∞ α‖`. -/
 theorem expect_norm_sum_smul_le_norm_toLp_top [NormedSpace ℝ E] (α : ι → ℝ) (x : ι → E) :
     𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • (α i • x i)‖ ≤
       ‖WithLp.toLp ∞ α‖ * 𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • x i‖ :=
   expect_norm_sum_smul_le (fun i ↦ PiLp.norm_apply_le (WithLp.toLp ∞ α) i) x
 
-/-- **Kahane–Khintchine contraction principle** for `K_p` (`1 ≤ p`): if `∀ i, |α i| ≤ M`, then
-`K_p(αᵢ • xᵢ) ≤ M * K_p(x)`. -/
+/-- *Kahane–Khintchine contraction principle* for $`K_p` ($`1 \le p`): if {lean}`∀ i, |α i| ≤ M`,
+then $`K_p(\alpha_i \cdot x_i) \le M \cdot K_p(x)`. -/
 theorem rademacherMoment_smul_le [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p) {α : ι → ℝ} {M : ℝ}
     (hα : ∀ i, |α i| ≤ M) (x : ι → E) :
     rademacherMoment p (fun i ↦ α i • x i) ≤ M * rademacherMoment p x := by
@@ -209,27 +223,28 @@ theorem rademacherMoment_smul_le [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p) {�
   simp_rw [Real.mul_rpow hM (norm_nonneg _), ← mul_expect, ← rademacherMoment_rpow]
   rw [← Real.mul_rpow hM (rademacherMoment_nonneg p x)]
 
-/-- **`K_p` contraction principle** (`1 ≤ p`) written with `‖WithLp.toLp ∞ α‖`. -/
+/-- *$`K_p` contraction principle* ($`1 \le p`) written with {lean}`‖WithLp.toLp ∞ α‖`. -/
 theorem rademacherMoment_smul_le_norm_toLp_top [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p)
     (α : ι → ℝ) (x : ι → E) :
     rademacherMoment p (fun i ↦ α i • x i) ≤ ‖WithLp.toLp ∞ α‖ * rademacherMoment p x :=
   rademacherMoment_smul_le hp (fun i ↦ PiLp.norm_apply_le (WithLp.toLp ∞ α) i) x
 
-/-- **Contraction principle for `rademacherSecondMoment`**: if `∀ i, |α i| ≤ M`, then
-`R₂(αᵢ • xᵢ) ≤ M * R₂(x)`. -/
+/-- *Contraction principle for {name}`rademacherSecondMoment`*: if {lean}`∀ i, |α i| ≤ M`, then
+$`R_2(\alpha_i \cdot x_i) \le M \cdot R_2(x)`. -/
 theorem rademacherSecondMoment_smul_le [NormedSpace ℝ E] {α : ι → ℝ} {M : ℝ}
     (hα : ∀ i, |α i| ≤ M) (x : ι → E) :
     rademacherSecondMoment (fun i ↦ α i • x i) ≤ M * rademacherSecondMoment x := by
   simpa [rademacherMoment_two] using rademacherMoment_smul_le one_le_two hα x
 
-/-- **Contraction principle for `rademacherSecondMoment`** written with `‖WithLp.toLp ∞ α‖`. -/
+/-- *Contraction principle for {name}`rademacherSecondMoment`* written with
+{lean}`‖WithLp.toLp ∞ α‖`. -/
 theorem rademacherSecondMoment_smul_le_norm_toLp_top [NormedSpace ℝ E] (α : ι → ℝ) (x : ι → E) :
     rademacherSecondMoment (fun i ↦ α i • x i) ≤
       ‖WithLp.toLp ∞ α‖ * rademacherSecondMoment x :=
   rademacherSecondMoment_smul_le (fun i ↦ PiLp.norm_apply_le (WithLp.toLp ∞ α) i) x
 
-/-- Setting coordinates not satisfying `P` to zero does not increase `rademacherMoment p` for
-`1 ≤ p` in a real normed space. -/
+/-- Setting coordinates not satisfying {lean}`P` to zero does not increase
+$`\operatorname{rademacherMoment}(p)` for $`1 \le p` in a real normed space. -/
 theorem rademacherMoment_ite_zero_le [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p) (P : ι → Prop)
     [DecidablePred P] (x : ι → E) :
     rademacherMoment p (fun i ↦ if P i then x i else 0) ≤ rademacherMoment p x := by
@@ -237,10 +252,10 @@ theorem rademacherMoment_ite_zero_le [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p
     (fun i ↦ by split_ifs <;> norm_num) x
   simpa [ite_smul] using h
 
-/-- **Deleting terms at a positive exponent.** For every `0 < p` in a real normed space, setting
-the coordinates not satisfying `P` to zero at most doubles the `p`-th power of
-`rademacherMoment p`. For `1 ≤ p` the factor `2` can be dropped
-(`TauCeti.rademacherMoment_ite_zero_le`). -/
+/-- *Deleting terms at a positive exponent.* For every $`0 < p` in a real normed space, setting
+the coordinates not satisfying {lean}`P` to zero at most doubles the {lean}`p`-th power of
+$`\operatorname{rademacherMoment}(p)`. For $`1 \le p` the factor $`2` can be dropped
+({name}`TauCeti.rademacherMoment_ite_zero_le`). -/
 theorem rademacherMoment_ite_zero_rpow_le_two_mul [NormedSpace ℝ E] {p : ℝ} (hp : 0 < p)
     (P : ι → Prop) [DecidablePred P] (x : ι → E) :
     rademacherMoment p (fun i ↦ if P i then x i else 0) ^ p ≤ 2 * rademacherMoment p x ^ p := by
@@ -275,8 +290,9 @@ theorem rademacherMoment_ite_zero_rpow_le_two_mul [NormedSpace ℝ E] {p : ℝ} 
   rw [rademacherMoment_rpow, ← expect_add_distrib]
   exact expect_le_expect fun ε _ ↦ hpt ε
 
-/-- **Contraction principle for `RCLike` coefficients** (`1 ≤ p`): for real signs and
-coefficients `c i` in an `RCLike` field with `‖c i‖ ≤ M`, `K_p(cᵢ • xᵢ) ≤ 2 * M * K_p(x)`. -/
+/-- *Contraction principle for {name}`RCLike` coefficients* ($`1 \le p`): for real signs and
+coefficients {lean}`fun i ↦ c i` in an {name}`RCLike` field with $`\|c i\| \le M`,
+$`K_p(c_i \cdot x_i) \le 2 \cdot M \cdot K_p(x)`. -/
 theorem rademacherMoment_smul_le_two_mul {𝕜 : Type*} [RCLike 𝕜] [NormedSpace ℝ E]
     [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E] {p : ℝ} (hp : 1 ≤ p) {c : ι → 𝕜} {M : ℝ}
     (hc : ∀ i, ‖c i‖ ≤ M) (x : ι → E) :
@@ -312,33 +328,34 @@ section Truncation
 
 variable {α E : Type*} [DecidableEq α] [SeminormedAddCommGroup E]
 
-/-- For `1 ≤ p` in a real normed space, the Rademacher `p`-th moment of the finite truncations
-`s ↦ K_p(x|_s)` is monotone with respect to inclusion `s ⊆ t`. -/
+/-- For $`1 \le p` in a real normed space, the Rademacher {lean}`p`-th moment of the finite
+truncations $`s \mapsto K_p(x|_s)` is monotone with respect to inclusion $`s \subseteq t`. -/
 theorem rademacherMoment_subtype_monotone [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p) (x : α → E) :
     Monotone (fun s : Finset α ↦ rademacherMoment p (fun i : s ↦ x i)) := fun s t hst ↦ by
   dsimp only
   rw [rademacherMoment_subtype_eq_ite hst p x]
   exact rademacherMoment_ite_zero_le hp (fun j : t ↦ (j : α) ∈ s) (fun j : t ↦ x j)
 
-/-- For `0 < p` in a real normed space and `s ⊆ t`, restricting a family from `t` to `s` at most
-doubles the `p`-th power of `rademacherMoment p`. For `1 ≤ p` the restriction does not increase
-it (`TauCeti.rademacherMoment_subtype_monotone`). -/
+/-- For $`0 < p` in a real normed space and $`s \subseteq t`, restricting a family from {lean}`t` to
+{lean}`s` at most doubles the {lean}`p`-th power of $`\operatorname{rademacherMoment}(p)`. For
+$`1 \le p` the restriction does not increase it ({name}`TauCeti.rademacherMoment_subtype_monotone`).
+-/
 theorem rademacherMoment_subtype_rpow_le_two_mul [NormedSpace ℝ E] {p : ℝ} (hp : 0 < p)
     {s t : Finset α} (hst : s ⊆ t) (x : α → E) :
     rademacherMoment p (fun i : s ↦ x i) ^ p ≤ 2 * rademacherMoment p (fun i : t ↦ x i) ^ p := by
   rw [rademacherMoment_subtype_eq_ite hst p x]
   exact rademacherMoment_ite_zero_rpow_le_two_mul hp (fun j : t ↦ (j : α) ∈ s) (fun j : t ↦ x j)
 
-/-- On a finite index type, restricting to `s : Finset α` does not increase `rademacherMoment p`
-when `1 ≤ p` in a real normed space. -/
+/-- On a finite index type, restricting to {lean}`s : Finset α` does not increase
+$`\operatorname{rademacherMoment}(p)` when $`1 \le p` in a real normed space. -/
 theorem rademacherMoment_subtype_le [Fintype α] [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p)
     (s : Finset α) (x : α → E) :
     rademacherMoment p (fun i : s ↦ x i) ≤ rademacherMoment p x :=
   (rademacherMoment_subtype_monotone hp x (subset_univ s)).trans_eq
     (rademacherMoment_subtype_univ p x)
 
-/-- On a finite index type and for `1 ≤ p` in a real normed space, the supremum of the finite
-truncations `s ↦ K_p(x|_s)` equals `rademacherMoment p x`. -/
+/-- On a finite index type and for $`1 \le p` in a real normed space, the supremum of the finite
+truncations $`s \mapsto K_p(x|_s)` equals {lean}`rademacherMoment p x`. -/
 theorem ciSup_rademacherMoment_subtype_eq [Fintype α] [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p)
     (x : α → E) :
     (⨆ s : Finset α, rademacherMoment p (fun i : s ↦ x i)) = rademacherMoment p x :=
@@ -347,8 +364,8 @@ theorem ciSup_rademacherMoment_subtype_eq [Fintype α] [NormedSpace ℝ E] {p : 
       (le_ciSup (f := fun s : Finset α ↦ rademacherMoment p (fun i : s ↦ x i))
         (Set.toFinite _).bddAbove (univ : Finset α)))
 
-/-- For `1 ≤ p` and `s ⊆ t`, the difference between the Rademacher `p`-th moments on `t` and `s`
-is bounded by the Rademacher `p`-th moment on `t \ s`. -/
+/-- For $`1 \le p` and $`s \subseteq t`, the difference between the Rademacher {lean}`p`-th moments
+on {lean}`t` and {lean}`s` is bounded by the Rademacher {lean}`p`-th moment on {lean}`t \ s`. -/
 theorem abs_rademacherMoment_subtype_sub_le {p : ℝ} (hp : 1 ≤ p) {s t : Finset α} (hst : s ⊆ t)
     (x : α → E) :
     |rademacherMoment p (fun i : t ↦ x i) - rademacherMoment p (fun i : s ↦ x i)| ≤
@@ -359,8 +376,8 @@ theorem abs_rademacherMoment_subtype_sub_le {p : ℝ} (hp : 1 ≤ p) {s t : Fins
   congr 1; ext j
   by_cases hj : (j : α) ∈ s <;> simp [hj, j.property]
 
-/-- If the finite truncations `s ↦ K_p(x|_s)` (`1 ≤ p`) are bounded above in a real normed space,
-they converge along `Filter.atTop` to their supremum. -/
+/-- If the finite truncations $`s \mapsto K_p(x|_s)` ($`1 \le p`) are bounded above in a real normed
+space, they converge along {name}`Filter.atTop` to their supremum. -/
 theorem tendsto_rademacherMoment_subtype_atTop_ciSup [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p)
     (x : α → E)
     (hbdd : BddAbove (Set.range fun s : Finset α ↦ rademacherMoment p (fun i : s ↦ x i))) :
@@ -368,8 +385,8 @@ theorem tendsto_rademacherMoment_subtype_atTop_ciSup [NormedSpace ℝ E] {p : �
       (𝓝 (⨆ s : Finset α, rademacherMoment p (fun i : s ↦ x i))) :=
   tendsto_atTop_ciSup (rademacherMoment_subtype_monotone hp x) hbdd
 
-/-- If `∑' i, ‖x i‖` converges, the finite truncations `s ↦ K_p(x|_s)` (`1 ≤ p`) converge along
-`Filter.atTop` to their supremum in any real normed space. -/
+/-- If {lean}`∑' i, ‖x i‖` converges, the finite truncations $`s \mapsto K_p(x|_s)` ($`1 \le p`)
+converge along {name}`Filter.atTop` to their supremum in any real normed space. -/
 theorem tendsto_rademacherMoment_subtype_of_summable_norm [NormedSpace ℝ E] {p : ℝ} (hp : 1 ≤ p)
     {x : α → E} (hx : Summable fun i ↦ ‖x i‖) :
     Tendsto (fun s : Finset α ↦ rademacherMoment p (fun i : s ↦ x i)) atTop

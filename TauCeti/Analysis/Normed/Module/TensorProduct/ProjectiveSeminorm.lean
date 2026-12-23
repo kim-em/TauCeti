@@ -9,54 +9,67 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Basic.Real.Pointwise
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective seminorm on a binary tensor product
 
-For seminormed spaces `E` and `F` over a normed field `𝕜`, the projective seminorm of
-`u : E ⊗[𝕜] F` is the infimum of `∑ i, ‖x i‖ * ‖y i‖` over all finite decompositions
-`u = ∑ i, x i ⊗ₜ y i`. It is the largest seminorm on `E ⊗[𝕜] F` that is bounded on pure tensors
-by the product of the norms of the factors. Over a nontrivially normed field, every bounded
-bilinear map out of `E × F` induces a linear map on `E ⊗[𝕜] F` bounded by its operator norm for
-this seminorm. On `TauCeti.ProjectiveTensor 𝕜 E F` this gives the norm-preserving universal
-property on algebraic tensors: bounded bilinear maps `E →L[𝕜] F →L[𝕜] G` correspond
-isometrically to bounded operators `ProjectiveTensor 𝕜 E F →L[𝕜] G`.
+
+For seminormed spaces $`E` and $`F` over a normed field $`\mathbb{k}`, the projective seminorm of
+$`u : E \otimes_{\mathbb{k}} F` is the infimum of $`\sum_i \|x(i)\| \cdot \|y(i)\|` over all finite
+decompositions $`u = \sum_i x(i) \otimes y(i)`. It is the largest seminorm on $`E
+\otimes_{\mathbb{k}} F` that is bounded on pure tensors by the product of the norms of the factors.
+Over a nontrivially normed field, every bounded bilinear map out of $`E \times F` induces a linear
+map on $`E \otimes_{\mathbb{k}} F` bounded by its operator norm for this seminorm. On
+{forward}`TauCeti.ProjectiveTensor` of $`\mathbb{k}`, $`E`, $`F` this gives the norm-preserving
+universal property on algebraic tensors: bounded bilinear maps $`\mathcal{L}_{\mathbb{k}}(E,
+\mathcal{L}_{\mathbb{k}}(F, G))` correspond isometrically to bounded operators (continuous
+$`\mathbb{k}`-linear maps from {forward}`TauCeti.ProjectiveTensor` of $`\mathbb{k}`, $`E`, $`F` to
+$`G`).
 
 Mathlib's binary tensor product carries no norm of its own for general normed spaces, while for
-inner product spaces it carries the Hilbert-space norm. The type `TauCeti.ProjectiveTensor 𝕜 E F`
-is therefore a separate copy of `E ⊗[𝕜] F` carrying the projective seminorm; its completion is
-the completed projective tensor product. That the projective seminorm is a norm over `ℝ` and `ℂ`
-is proved with the injective seminorm in
-`TauCeti.Analysis.Normed.Module.TensorProduct.InjectiveSeminorm`.
+inner product spaces it carries the Hilbert-space norm. The type {forward}`TauCeti.ProjectiveTensor`
+of $`\mathbb{k}`, $`E`, $`F` is therefore a separate copy of $`E \otimes_{\mathbb{k}} F` carrying the
+projective seminorm; its completion is the completed projective tensor product. That the projective seminorm is a norm over
+$`\mathbb{R}` and $`\mathbb{C}` is proved with the injective seminorm in
+{module -checked}`TauCeti.Analysis.Normed.Module.TensorProduct.InjectiveSeminorm`.
 
-The finite-family analogue is Mathlib's `PiTensorProduct.projectiveSeminorm`, whose arguments
-this file adapts to two factors indexed by `Fin n` decompositions. The construction of
-`TauCeti.ProjectiveTensor.liftIsometry` follows Mathlib's `PiTensorProduct.liftIsometry`.
+The finite-family analogue is Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm")}`PiTensorProduct.projectiveSeminorm`,
+whose arguments this file adapts to two factors indexed by {forward_lean}`Fin n` decompositions. The
+construction of {forward}`TauCeti.ProjectiveTensor.liftIsometry` follows Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm")}`PiTensorProduct.liftIsometry`.
 
 ## Main definitions
 
-* `TensorProduct.projectiveSeminorm 𝕜 E F`: the projective seminorm on `E ⊗[𝕜] F`.
-* `TauCeti.ProjectiveTensor 𝕜 E F`: the algebraic tensor product with the projective seminorm.
-* `TauCeti.ProjectiveTensor.tmulL`: the bounded bilinear map `(x, y) ↦ x ⊗ₜ y`.
-* `TauCeti.ProjectiveTensor.liftIsometry`: the isometric universal property of the projective
-  tensor product.
+* {forward}`TensorProduct.projectiveSeminorm`: the projective seminorm on
+  $`E \otimes_{\mathbb{k}} F`.
+* {forward}`TauCeti.ProjectiveTensor`: the algebraic tensor product with the projective seminorm.
+* {forward}`TauCeti.ProjectiveTensor.tmulL`: the bounded bilinear map $`(x, y) \mapsto x \otimes y`.
+* {forward}`TauCeti.ProjectiveTensor.liftIsometry`: the isometric universal property of the
+  projective tensor product.
 
 ## Main results
 
-* `TensorProduct.projectiveSeminorm_sum_tmul_le` and
-  `TensorProduct.exists_sum_tmul_eq_of_projectiveSeminorm_lt`: the projective seminorm is
+* {forward}`TensorProduct.projectiveSeminorm_sum_tmul_le` and
+  {forward}`TensorProduct.exists_sum_tmul_eq_of_projectiveSeminorm_lt`: the projective seminorm is
   the infimum of the costs of finite decompositions.
-* `TensorProduct.apply_le_mul_projectiveSeminorm`: a seminorm bounded by `C ‖x‖ ‖y‖` on
-  pure tensors is bounded by `C` times the projective seminorm.
-* `TensorProduct.norm_lift_le_projectiveSeminorm`: over a nontrivially normed field, the linear
-  map induced by a bounded bilinear map `B` is bounded by `‖B‖` times the projective seminorm.
-* `TensorProduct.projectiveSeminorm_comm`, `TensorProduct.projectiveSeminorm_eq_norm_lid` and
-  `TensorProduct.projectiveSeminorm_eq_norm_rid`: the projective seminorm is preserved by
-  `TensorProduct.comm`, and on `𝕜 ⊗[𝕜] E` and `E ⊗[𝕜] 𝕜` it is the norm of the image in `E`.
+* {forward}`TensorProduct.apply_le_mul_projectiveSeminorm`: a seminorm bounded by $`C \|x\| \|y\|`
+  on pure tensors is bounded by $`C` times the projective seminorm.
+* {forward}`TensorProduct.norm_lift_le_projectiveSeminorm`: over a nontrivially normed field, the
+  linear map induced by a bounded bilinear map $`B` is bounded by $`\|B\|` times the projective
+  seminorm.
+* {forward}`TensorProduct.projectiveSeminorm_comm`,
+  {forward}`TensorProduct.projectiveSeminorm_eq_norm_lid` and
+  {forward}`TensorProduct.projectiveSeminorm_eq_norm_rid`: the projective seminorm is preserved by
+  {name}`TensorProduct.comm`, and on $`\mathbb{k} \otimes_{\mathbb{k}} E` and
+  $`E \otimes_{\mathbb{k}} \mathbb{k}` it is the norm of the image in $`E`.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, §2.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, §2.1.
 -/
 
 public section
@@ -70,7 +83,8 @@ section NormedField
 variable (𝕜 E F : Type*) [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The costs `∑ i, ‖x i‖ * ‖y i‖` of the finite decompositions `u = ∑ i, x i ⊗ₜ y i`. -/
+/-- The costs $`\sum_i \|x(i)\| \cdot \|y(i)\|` of the finite decompositions
+$`u = \sum_i x(i) \otimes y(i)`. -/
 private def costs (u : E ⊗[𝕜] F) : Set ℝ :=
   {c | ∃ (n : ℕ) (x : Fin n → E) (y : Fin n → F),
     ∑ i, x i ⊗ₜ[𝕜] y i = u ∧ ∑ i, ‖x i‖ * ‖y i‖ = c}
@@ -118,8 +132,8 @@ private theorem sInf_costs_smul_le (a : 𝕜) (u : E ⊗[𝕜] F) :
   · simp [norm_smul, Finset.mul_sum, mul_assoc]
 
 variable (𝕜 E F) in
-/-- The **projective seminorm** on `E ⊗[𝕜] F`: the infimum of `∑ i, ‖x i‖ * ‖y i‖` over all
-finite decompositions `u = ∑ i, x i ⊗ₜ y i`. -/
+/-- The *projective seminorm* on $`E \otimes_{\mathbb{k}} F`: the infimum of
+$`\sum_i \|x(i)\| \cdot \|y(i)\|` over all finite decompositions $`u = \sum_i x(i) \otimes y(i)`. -/
 noncomputable def projectiveSeminorm : Seminorm 𝕜 (E ⊗[𝕜] F) :=
   .ofSMulLE (fun u ↦ sInf (costs 𝕜 E F u)) sInf_costs_zero sInf_costs_add_le sInf_costs_smul_le
 
@@ -152,8 +166,8 @@ theorem projectiveSeminorm_tmul_le (x : E) (y : F) :
     projectiveSeminorm 𝕜 E F (x ⊗ₜ y) ≤ ‖x‖ * ‖y‖ := by
   simpa using projectiveSeminorm_sum_tmul_le {()} (fun _ ↦ x) (fun _ ↦ y)
 
-/-- A seminorm bounded on the images of pure tensors by `C * (‖x‖ * ‖y‖)` is bounded on the
-image of every tensor by `C` times the projective seminorm. -/
+/-- A seminorm bounded on the images of pure tensors by $`C \cdot (\|x\| \cdot \|y\|)` is bounded on
+the image of every tensor by {lean}`C` times the projective seminorm. -/
 theorem apply_le_mul_projectiveSeminorm {G : Type*} [AddCommGroup G] [Module 𝕜 G]
     {p : Seminorm 𝕜 G} {f : E ⊗[𝕜] F →ₗ[𝕜] G} {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x y, p (f (x ⊗ₜ y)) ≤ C * (‖x‖ * ‖y‖)) (u : E ⊗[𝕜] F) :
@@ -166,8 +180,8 @@ theorem apply_le_mul_projectiveSeminorm {G : Type*} [AddCommGroup G] [Module �
     _ ≤ ∑ i, C * (‖x i‖ * ‖y i‖) := Finset.sum_le_sum fun i _ ↦ h (x i) (y i)
     _ = C • ∑ i, ‖x i‖ * ‖y i‖ := by rw [smul_eq_mul, Finset.mul_sum]
 
-/-- The projective seminorm is the largest seminorm on `E ⊗[𝕜] F` bounded on pure tensors by
-the product of the norms. -/
+/-- The projective seminorm is the largest seminorm on $`E \otimes_{\mathbb{k}} F` bounded on pure
+tensors by the product of the norms. -/
 theorem le_projectiveSeminorm {p : Seminorm 𝕜 (E ⊗[𝕜] F)}
     (h : ∀ x y, p (x ⊗ₜ y) ≤ ‖x‖ * ‖y‖) : p ≤ projectiveSeminorm 𝕜 E F := fun u ↦ by
   simpa using apply_le_mul_projectiveSeminorm (p := p) (f := LinearMap.id) zero_le_one
@@ -186,7 +200,8 @@ theorem projectiveSeminorm_comm (u : E ⊗[𝕜] F) :
   (projectiveSeminorm_comm_le u).antisymm <| by
     simpa using projectiveSeminorm_comm_le (TensorProduct.comm 𝕜 E F u)
 
-/-- On `𝕜 ⊗[𝕜] E`, the projective seminorm is the norm of the image under `a ⊗ₜ x ↦ a • x`. -/
+/-- On $`\mathbb{k} \otimes_{\mathbb{k}} E`, the projective seminorm is the norm of the image under
+$`a \otimes x \mapsto a \cdot x`. -/
 theorem projectiveSeminorm_eq_norm_lid (u : 𝕜 ⊗[𝕜] E) :
     projectiveSeminorm 𝕜 𝕜 E u = ‖TensorProduct.lid 𝕜 E u‖ := by
   refine le_antisymm ?_ ?_
@@ -199,7 +214,8 @@ theorem projectiveSeminorm_eq_norm_lid (u : 𝕜 ⊗[𝕜] E) :
       (f := (TensorProduct.lid 𝕜 E).toLinearMap) zero_le_one
       (fun a x ↦ by simp [norm_smul]) u
 
-/-- On `E ⊗[𝕜] 𝕜`, the projective seminorm is the norm of the image under `x ⊗ₜ a ↦ a • x`. -/
+/-- On $`E \otimes_{\mathbb{k}} \mathbb{k}`, the projective seminorm is the norm of the image under
+$`x \otimes a \mapsto a \cdot x`. -/
 theorem projectiveSeminorm_eq_norm_rid (u : E ⊗[𝕜] 𝕜) :
     projectiveSeminorm 𝕜 E 𝕜 u = ‖TensorProduct.rid 𝕜 E u‖ := by
   rw [← projectiveSeminorm_comm, projectiveSeminorm_eq_norm_lid, ← comm_trans_lid,
@@ -213,8 +229,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommG
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup G]
   [NormedSpace 𝕜 G]
 
-/-- The linear map on `E ⊗[𝕜] F` induced by a bounded bilinear map `B` is bounded by
-`‖B‖` times the projective seminorm. -/
+/-- The linear map on $`E \otimes_{\mathbb{k}} F` induced by a bounded bilinear map {lean}`B` is
+bounded by $`\|B\|` times the projective seminorm. -/
 theorem norm_lift_le_projectiveSeminorm (B : E →L[𝕜] F →L[𝕜] G) (u : E ⊗[𝕜] F) :
     ‖_root_.TensorProduct.lift (B.toLinearMap₁₂) u‖ ≤ ‖B‖ * projectiveSeminorm 𝕜 E F u :=
   apply_le_mul_projectiveSeminorm (p := normSeminorm 𝕜 G) (norm_nonneg B)
@@ -229,7 +245,7 @@ namespace TauCeti
 variable (𝕜 E F : Type*) [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The algebraic tensor product `E ⊗[𝕜] F` carrying the projective seminorm.
+/-- The algebraic tensor product $`E \otimes_{\mathbb{k}} F` carrying the projective seminorm.
 
 This wrapper distinguishes the projective seminorm from other norms on the same algebraic tensor
 product, such as the injective norm or the Hilbert-space norm of inner product spaces. -/
@@ -262,7 +278,7 @@ def linearEquiv : ProjectiveTensor 𝕜 E F ≃ₗ[𝕜] E ⊗[𝕜] F where
 
 variable {𝕜 E F}
 
-/-- The equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem equiv_apply (u : ProjectiveTensor 𝕜 E F) : equiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -272,7 +288,7 @@ theorem equiv_apply (u : ProjectiveTensor 𝕜 E F) : equiv 𝕜 E F u = u.toTen
 theorem equiv_symm_apply (u : E ⊗[𝕜] F) : (equiv 𝕜 E F).symm u = mk u :=
   (rfl)
 
-/-- The additive equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The additive equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem addEquiv_apply (u : ProjectiveTensor 𝕜 E F) : addEquiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -282,7 +298,7 @@ theorem addEquiv_apply (u : ProjectiveTensor 𝕜 E F) : addEquiv 𝕜 E F u = u
 theorem addEquiv_symm_apply (u : E ⊗[𝕜] F) : (addEquiv 𝕜 E F).symm u = mk u :=
   (rfl)
 
-/-- The linear equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The linear equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem linearEquiv_apply (u : ProjectiveTensor 𝕜 E F) : linearEquiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -292,7 +308,7 @@ theorem linearEquiv_apply (u : ProjectiveTensor 𝕜 E F) : linearEquiv 𝕜 E F
 theorem linearEquiv_symm_apply (u : E ⊗[𝕜] F) : (linearEquiv 𝕜 E F).symm u = ⟨u⟩ :=
   (rfl)
 
-/-- The underlying tensor of `0` is `0`. -/
+/-- The underlying tensor of $`0` is $`0`. -/
 @[simp]
 theorem toTensorProduct_zero : (0 : ProjectiveTensor 𝕜 E F).toTensorProduct = 0 :=
   (rfl)
@@ -322,7 +338,7 @@ theorem toTensorProduct_smul (a : 𝕜) (u : ProjectiveTensor 𝕜 E F) :
     (a • u).toTensorProduct = a • u.toTensorProduct :=
   (rfl)
 
-/-- Wrapping `0` gives `0`. -/
+/-- Wrapping $`0` gives $`0`. -/
 @[simp]
 theorem mk_zero : (mk 0 : ProjectiveTensor 𝕜 E F) = 0 :=
   (rfl)
@@ -390,13 +406,14 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommG
   [NormedSpace 𝕜 G]
 
 variable (𝕜 E F) in
-/-- The canonical bounded bilinear map `(x, y) ↦ x ⊗ₜ y` into the projective tensor product. -/
+/-- The canonical bounded bilinear map $`(x, y) \mapsto x \otimes y` into the projective tensor
+product. -/
 noncomputable def tmulL : E →L[𝕜] F →L[𝕜] ProjectiveTensor 𝕜 E F :=
   LinearMap.mkContinuous₂ ((_root_.TensorProduct.mk 𝕜 E F).compr₂
     (linearEquiv 𝕜 E F).symm.toLinearMap) 1 fun x y ↦ by
       simpa [norm_def, mul_assoc] using TensorProduct.projectiveSeminorm_tmul_le x y
 
-/-- The canonical bilinear map sends `(x, y)` to the pure tensor `x ⊗ₜ y`. -/
+/-- The canonical bilinear map sends $`(x, y)` to the pure tensor $`x \otimes y`. -/
 @[simp]
 theorem tmulL_apply (x : E) (y : F) : tmulL 𝕜 E F x y = ⟨x ⊗ₜ y⟩ := by
   simp [tmulL]
@@ -406,9 +423,9 @@ theorem norm_tmulL_le : ‖tmulL 𝕜 E F‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
 variable (𝕜 E F G) in
-/-- The **universal property** of the projective tensor product: bounded bilinear maps
-`E →L[𝕜] F →L[𝕜] G` correspond isometrically to bounded operators on `ProjectiveTensor 𝕜 E F`.
-The operator induced by `B` sends `x ⊗ₜ y` to `B x y`. -/
+/-- The *universal property* of the projective tensor product: bounded bilinear maps
+{lean}`E →L[𝕜] F →L[𝕜] G` correspond isometrically to bounded operators on
+{lean}`ProjectiveTensor 𝕜 E F`. The operator induced by $`B` sends $`x \otimes y` to $`B(x, y)`. -/
 noncomputable def liftIsometry :
     (E →L[𝕜] F →L[𝕜] G) ≃ₗᵢ[𝕜] (ProjectiveTensor 𝕜 E F →L[𝕜] G) :=
   LinearIsometryEquiv.ofBounds
@@ -432,19 +449,20 @@ noncomputable def liftIsometry :
         _ = ‖l‖ := mul_one _)
 
 /-- The operator induced by a bounded bilinear map acts on the underlying tensor by
-`TensorProduct.lift`. -/
+{name}`TensorProduct.lift`. -/
 theorem liftIsometry_apply (B : E →L[𝕜] F →L[𝕜] G) (u : ProjectiveTensor 𝕜 E F) :
     liftIsometry 𝕜 E F G B u = _root_.TensorProduct.lift B.toLinearMap₁₂ u.toTensorProduct := by
   simp [liftIsometry, LinearIsometryEquiv.ofBounds]
 
-/-- The operator induced by a bounded bilinear map `B` sends `x ⊗ₜ y` to `B x y`. -/
+/-- The operator induced by a bounded bilinear map {lean}`B` sends $`x \otimes y` to {lean}`B x y`.
+-/
 @[simp]
 theorem liftIsometry_apply_tmul (B : E →L[𝕜] F →L[𝕜] G) (x : E) (y : F) :
     liftIsometry 𝕜 E F G B ⟨x ⊗ₜ y⟩ = B x y := by
   simp [liftIsometry_apply]
 
-/-- The bilinear map corresponding to an operator `l` on the projective tensor product is
-`(x, y) ↦ l (x ⊗ₜ y)`. -/
+/-- The bilinear map corresponding to an operator {lean}`l` on the projective tensor product is
+$`(x, y) \mapsto l(x \otimes y)`. -/
 @[simp]
 theorem liftIsometry_symm_apply_apply (l : ProjectiveTensor 𝕜 E F →L[𝕜] G) (x : E) (y : F) :
     (liftIsometry 𝕜 E F G).symm l x y = l ⟨x ⊗ₜ y⟩ :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.GaussianSum.ComplexCovariance
 public import TauCeti.Analysis.Matrix.L2OpNorm
 
+set_option doc.verso true
+
 /-!
 # Matrices acting on circular Gaussian sums
 
@@ -17,13 +19,13 @@ is at most the Euclidean operator norm of the matrix times the original moment n
 This holds for every finite exponent, including positive exponents below one, in arbitrary
 complex normed spaces.
 
-The scalar square-sum estimate `Matrix.sum_norm_sq_mulVec_le` supplies the covariance
-domination required by `TauCeti.eLpNorm_complexGaussianSum_le_of_weakTwo_le`.
+The scalar square-sum estimate {name}`Matrix.sum_norm_sq_mulVec_le` supplies the covariance
+domination required by {name}`TauCeti.eLpNorm_complexGaussianSum_le_of_weakTwo_le`.
 The circular coefficients are normalized to have second absolute moment one.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 14–16.
 -/
 

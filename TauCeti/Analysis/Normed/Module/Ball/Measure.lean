@@ -9,13 +9,16 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import TauCeti.Analysis.Normed.Module.Ball.Opens
 
+set_option doc.verso true
+
 /-!
 # Measures restricted to the open unit ball
 
 A measure that is finite on compact sets restricts to a finite measure on the open unit ball of a
 proper normed group, and a measure that is positive on open sets restricts to a nonzero measure
-there. Both are instances, so Sobolev and `Lᵖ` arguments on `unitBallOpens F` (for example the
-complex unit disc `unitBallOpens ℂ`) find them automatically.
+there. Both are instances, so Sobolev and $`L^p` arguments on $`\operatorname{unitBallOpens}(F)`
+(for example the complex unit disc $`\operatorname{unitBallOpens}(\mathbb{C})`) find them
+automatically.
 -/
 
 public section

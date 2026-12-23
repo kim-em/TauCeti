@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence of norms on a finite-dimensional subspace
 
 On a finite-dimensional normed space all norms are equivalent, and every linear map out of it is
-continuous (`LinearMap.toContinuousLinearMap`). This file records the form of that fact used for
-subspaces of spaces that carry no norm of their own, such as spaces of smooth sections or of
-polynomial functions: over a complete nontrivially normed field, let `S` be a finite-dimensional
-subspace of a vector space `X`, and `D : X → Y` a linear map into a normed space, so that `‖D ·‖`
-is a seminorm on `S`. Then every linear map `L : X → Z` into a seminormed space that vanishes on
-the vectors of `S` killed by `D` is bounded on `S` for that seminorm: `‖L w‖ ≤ C ‖D w‖` for
-`w ∈ S` (`LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`). When `D` is injective on `S`, `‖D ·‖`
-is a norm and the kernel condition is automatic: a finite-dimensional space of smooth functions
-lying in two Sobolev spaces is bounded in either Sobolev norm by the other. When `D` is a
-lower-order derivative and `L` a higher-order one, the statement is an inverse inequality: on a
+continuous ({name}`LinearMap.toContinuousLinearMap`). This file records the form of that fact used
+for subspaces of spaces that carry no norm of their own, such as spaces of smooth sections or of
+polynomial functions: over a complete nontrivially normed field, let $`S` be a finite-dimensional
+subspace of a vector space $`X`, and $`D : X \to Y` a linear map into a normed space, so that
+$`\|D \cdot\|` is a seminorm on $`S`. Then every linear map $`L : X \to Z` into a seminormed space
+that vanishes on the vectors of $`S` killed by $`D` is bounded on $`S` for that seminorm:
+$`\|L w\| \le C \|D w\|` for $`w \in S`
+({forward}`LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`). When $`D` is injective on $`S`,
+$`\|D \cdot\|` is a norm and the kernel condition is automatic: a finite-dimensional space of smooth
+functions lying in two Sobolev spaces is bounded in either Sobolev norm by the other. When $`D` is a
+lower-order derivative and $`L` a higher-order one, the statement is an inverse inequality: on a
 finite-dimensional space of polynomials, a lower derivative bounds a higher one.
 
 ## Main results
 
-* `LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`: on a finite-dimensional subspace, a linear map
-  into a normed space dominates every linear map into a seminormed space that vanishes on its
-  kernel there.
+* {forward}`LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`: on a finite-dimensional subspace, a
+  linear map into a normed space dominates every linear map into a seminormed space that vanishes on
+  its kernel there.
 -/
 
 public section
 
 namespace LinearMap
 
-/-- **Seminorms on a finite-dimensional subspace.** Over a complete nontrivially normed field, let
-`S` be a finite-dimensional subspace of a vector space `X`, `D : X → Y` a linear map into a normed
-space, and `L : X → Z` a linear map into a seminormed space that vanishes on every vector of `S`
-killed by `D`. Then `D` dominates `L` on `S`: there is `C` with `‖L w‖ ≤ C ‖D w‖` for every
-`w ∈ S`. -/
+/-- *Seminorms on a finite-dimensional subspace.* Over a complete nontrivially normed field, let
+{lean}`S` be a finite-dimensional subspace of a vector space {lean}`X`, $`D : X \to Y` a linear map
+into a normed space, and $`L : X \to Z` a linear map into a seminormed space that vanishes on every
+vector of {lean}`S` killed by {lean}`D`. Then {lean}`D` dominates {lean}`L` on {lean}`S`: there is
+$`C` with $`\|L w\| \le C \|D w\|` for every $`w \in S`. -/
 theorem exists_norm_le_mul_norm_of_inf_ker_le {𝕜 X Y Z : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [AddCommGroup X] [Module 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
     [SeminormedAddCommGroup Z] [NormedSpace 𝕜 Z] (L : X →ₗ[𝕜] Z) {D : X →ₗ[𝕜] Y}

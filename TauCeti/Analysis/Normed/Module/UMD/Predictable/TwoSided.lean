@@ -10,19 +10,21 @@ public import TauCeti.Probability.Martingale.Transform.OperatorField.LpExtension
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Topology.Instances.RealVectorSpace
 
+set_option doc.verso true
+
 /-!
 # Two-sided predictable scalar transforms on UMD spaces
 
 A UMD cube bound controls predictable scalar contractions on every finite integer-time
 window, including a separately specified initial coefficient. For a generating filtration
-and `1 < p < ∞`, the transforms extend uniquely to bounded operators on Bochner Lᵖ with
+and $`1 < p < \infty`, the transforms extend uniquely to bounded operators on Bochner Lᵖ with
 the same bound. The two cutoffs tend independently to minus and plus infinity. The
 initial coefficient acts on the backward limit, so the tail contribution is retained.
 
 The finite-window argument uses the time shift of
-`CubeBound.eLpNorm_add_sum_Ioc_smul_le`. The extension uses
-`TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq` with scalar multiplication viewed
-as a continuous real-linear operator.
+{name (scope := "TauCeti.Analysis.Normed.Module.UMD.Martingale")}`TauCeti.CubeBound.eLpNorm_add_sum_Ioc_smul_le`.
+The extension uses {name}`TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq` with scalar
+multiplication viewed as a continuous real-linear operator.
 
 Coefficients may be real or complex, and the measure may be infinite. The finite-window
 estimate needs sigma-finiteness only at its initial conditioning level; the extension
@@ -30,7 +32,7 @@ uses sigma-finiteness at every level. No separability or reflexivity is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§3.5 and 4.2, especially pp. 300–301.
 -/
 

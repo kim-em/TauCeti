@@ -9,43 +9,54 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import TauCeti.Analysis.Normed.Module.Seminorm.Word
 public import TauCeti.Data.List.MonomialWord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev seminorms along a family of operators
 
-Let `f : M →ₗ[𝕜] F` be a linear map from a module `M` to a normed space `F`, and let
-`D₁, …, D_m` be operators on `M`. For an exponent vector `α : Fin m → ℕ` write
-`D^α = D₁^{α₁} ∘ ⋯ ∘ D_m^{α_m}` for the ordered monomial. The *Sobolev seminorm* of order `k` is
+Let $`f` (a $`\Bbbk`-linear map, from $`M` to $`F`) be a linear map from a module $`M` to a normed
+space $`F`, and let $`D_1, \ldots, D_m` be operators on $`M`. For an exponent vector
+$`\alpha \colon \operatorname{Fin}(m) \to \mathbb{N}` write
+$`D^{\alpha} = D_1^{\alpha_1} \circ \cdots \circ D_m^{\alpha_m}` for the ordered monomial. The
+_Sobolev seminorm_ of order $`k` is
 
-`Q^D_k(x) = (∑_{|α| ≤ k} ‖f(D^α x)‖²)^{1/2}`,
+$`Q^D_k(x) = \Big(\sum_{|\alpha| \le k} \|f(D^{\alpha} x)\|^2\Big)^{1/2}`,
 
-summed over the ordered monomials of degree at most `k`. Every ordered monomial is a word, and the
-`ℓ²` norm of a finite family is at most its `ℓ¹` norm, so `Q^D_k` is bounded by the word seminorm
-`P^D_k(x) = ∑_{|w| ≤ k} ‖f(D_w x)‖` of `Seminorm.endWordSeminorm`. Conversely, if the operator
-`D_w` of every word of length at most `k` is a `𝕜`-combination of the ordered monomials `D^α` of
-degree at most `k`, then `P^D_k ≤ C_k Q^D_k` by the triangle inequality.
+summed over the ordered monomials of degree at most $`k`. Every ordered monomial is a word, and the
+$`\mathcal{l}^2` norm of a finite family is at most its $`\mathcal{l}^1` norm, so $`Q^D_k` is
+bounded by the word seminorm $`P^D_k(x) = \sum_{|w| \le k} \|f(D_w x)\|` of
+{name}`Seminorm.endWordSeminorm`. Conversely, if the operator $`D_w` of every word of length at most
+$`k` is a $`\mathbb{k}`-combination of the ordered monomials $`D^{\alpha}` of degree at most $`k`,
+then $`P^D_k \le C_k Q^D_k` by the triangle inequality.
 
-For the smooth vectors of a Lie group representation and `D i = dπ(X_i)` these are the Sobolev
-seminorms `ContRepresentation.sobolevSeminorm` of Bernstein–Krötz, and the spanning hypothesis is
-the spanning half of the Poincaré–Birkhoff–Witt theorem.
+For the smooth vectors of a Lie group representation and $`D(i) = d\pi(X_i)` these are the Sobolev
+seminorms
+{name (scope := "TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm")}`TauCeti.ContRepresentation.sobolevSeminorm`
+of Bernstein–Krötz, and the spanning hypothesis is the spanning half of the Poincaré–Birkhoff–Witt
+theorem.
 
 ## Main definitions
 
-* `TauCeti.SobolevIndex.toBoundedWord`: the ordered monomial word of an index in
-  `TauCeti.SobolevIndex m k`, as a word of length at most `k`.
-* `LinearMap.endSobolevSeminorm f D k`: the Sobolev seminorm `Q^D_k`.
+* {forward}`TauCeti.SobolevIndex.toBoundedWord`: the ordered monomial word of an index in
+  {forward_lean}`TauCeti.SobolevIndex m k`, as a word of length at most $`k`.
+* {forward}`LinearMap.endSobolevSeminorm` applied to $`f`, $`D` and $`k`: the Sobolev seminorm
+  $`Q^D_k`.
 
 ## Main results
 
-* `LinearMap.endSobolevSeminorm_apply`: the Sobolev seminorm as a square root of a sum of squares.
-* `LinearMap.norm_apply_le_endSobolevSeminorm`: `‖f(D^α x)‖ ≤ Q^D_k(x)` for `|α| ≤ k`.
-* `LinearMap.endSobolevSeminorm_le_endWordSeminorm`: `Q^D_k ≤ P^D_k`.
-* `LinearMap.exists_endWordSeminorm_le_mul_endSobolevSeminorm`: `P^D_k ≤ C_k Q^D_k` when the
-  operators of words of length at most `k` lie in the span of the ordered monomials.
+* {forward}`LinearMap.endSobolevSeminorm_apply`: the Sobolev seminorm as a square root of a sum of
+  squares.
+* {forward}`LinearMap.norm_apply_le_endSobolevSeminorm`: $`\|f(D^{\alpha} x)\| \le Q^D_k(x)` for
+  $`|\alpha| \le k`.
+* {forward}`LinearMap.endSobolevSeminorm_le_endWordSeminorm`: $`Q^D_k \le P^D_k`.
+* {forward}`LinearMap.exists_endWordSeminorm_le_mul_endSobolevSeminorm`: $`P^D_k \le C_k Q^D_k` when
+  the operators of words of length at most $`k` lie in the span of the ordered monomials.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -59,15 +70,15 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- The ordered monomial word of an index in `SobolevIndex m k`, as a word of length at most
-`k`. -/
+/-- The ordered monomial word of an index in {lean}`SobolevIndex m k`, as a word of length at most
+{lean}`k`. -/
 def SobolevIndex.toBoundedWord {k : ℕ} (α : SobolevIndex m k) : BoundedWord (Fin m) k :=
   ⟨⟨(monomialWord α.exponent).length, by
       simpa only [length_monomialWord, SobolevIndex.exponent_apply] using
         Nat.lt_succ_of_le α.property⟩,
     (monomialWord α.exponent).get⟩
 
-/-- The word `SobolevIndex.toBoundedWord α` spells the ordered monomial word of `α`. -/
+/-- The word {lean}`SobolevIndex.toBoundedWord α` spells the ordered monomial word of {lean}`α`. -/
 @[simp]
 theorem SobolevIndex.ofFn_toBoundedWord {k : ℕ} (α : SobolevIndex m k) :
     List.ofFn α.toBoundedWord.2 = monomialWord α.exponent :=
@@ -91,17 +102,20 @@ open TauCeti
 variable {𝕜 M F : Type*} [NormedField 𝕜] [AddCommGroup M] [Module 𝕜 M]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {m : ℕ}
 
-/-- The Sobolev seminorm `Q^D_k(x) = (∑_{|α| ≤ k} ‖f(D^α x)‖²)^{1/2}` along a family `D` of
-operators, summed over the ordered monomials `D^α = D₁^{α₁} ∘ ⋯ ∘ D_m^{α_m}` of degree at most
-`k`: the norm of the vector `(f(D^α x))_{|α| ≤ k}` in the `ℓ²` product. For the smooth vectors and
-`D i = dπ(X_i)` this is `ContRepresentation.sobolevSeminorm`. -/
+/-- The Sobolev seminorm $`Q^D_k(x) = \Big(\sum_{|\alpha| \le k} \|f(D^{\alpha} x)\|^2\Big)^{1/2}`
+along a family {lean}`D` of operators, summed over the ordered monomials
+$`D^{\alpha} = D_1^{\alpha_1} \circ \cdots \circ D_m^{\alpha_m}` of degree at most {lean}`k`: the
+norm of the vector $`(f(D^{\alpha} x))_{|\alpha| \le k}` in the $`\mathcal{l}^2` product. For the
+smooth vectors and $`D(i) = d\pi(X_i)` this is
+{name (scope := "TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm")}`TauCeti.ContRepresentation.sobolevSeminorm`.
+-/
 def endSobolevSeminorm (f : M →ₗ[𝕜] F) (D : Fin m → Module.End 𝕜 M) (k : ℕ) : Seminorm 𝕜 M :=
   (normSeminorm 𝕜 (PiLp 2 fun _ : SobolevIndex m k ↦ F)).comp
     ((WithLp.linearEquiv 2 𝕜 _).symm.toLinearMap ∘ₗ
       LinearMap.pi fun α ↦ f ∘ₗ ((monomialWord α.exponent).map D).prod)
 
-/-- The Sobolev seminorm along a family of operators is the `ℓ²` norm of the vector
-`(f(D^α x))_{|α| ≤ k}`. -/
+/-- The Sobolev seminorm along a family of operators is the $`\mathcal{l}^2` norm of the vector
+$`(f(D^{\alpha} x))_{|\alpha| \le k}`. -/
 theorem endSobolevSeminorm_eq_norm (f : M →ₗ[𝕜] F) (D : Fin m → Module.End 𝕜 M) (k : ℕ)
     (x : M) :
     endSobolevSeminorm f D k x =
@@ -118,14 +132,15 @@ theorem endSobolevSeminorm_apply (f : M →ₗ[𝕜] F) (D : Fin m → Module.En
   simp [endSobolevSeminorm_eq_norm, PiLp.norm_eq_of_L2]
 
 /-- The term of an ordered monomial is bounded by the Sobolev seminorm:
-`‖f(D^α x)‖ ≤ Q^D_k(x)` for `|α| ≤ k`. -/
+$`\|f(D^{\alpha} x)\| \le Q^D_k(x)` for $`|\alpha| \le k`. -/
 theorem norm_apply_le_endSobolevSeminorm (f : M →ₗ[𝕜] F) (D : Fin m → Module.End 𝕜 M) {k : ℕ}
     (α : SobolevIndex m k) (x : M) :
     ‖f (((monomialWord α.exponent).map D).prod x)‖ ≤ endSobolevSeminorm f D k x :=
   (PiLp.norm_apply_le _ α).trans_eq (endSobolevSeminorm_eq_norm f D k x).symm
 
-/-- **The Sobolev seminorm is bounded by the word seminorm**, `Q^D_k ≤ P^D_k`: every ordered
-monomial is a word, and the `ℓ²` norm of a finite family is at most its `ℓ¹` norm. -/
+/-- *The Sobolev seminorm is bounded by the word seminorm*, $`Q^D_k \le P^D_k`: every ordered
+monomial is a word, and the $`\mathcal{l}^2` norm of a finite family is at most its $`\mathcal{l}^1`
+norm. -/
 theorem endSobolevSeminorm_le_endWordSeminorm (f : M →ₗ[𝕜] F) (D : Fin m → Module.End 𝕜 M)
     (k : ℕ) (x : M) :
     endSobolevSeminorm f D k x ≤ ((normSeminorm 𝕜 F).comp f).endWordSeminorm D k x := by
@@ -146,9 +161,9 @@ theorem endSobolevSeminorm_le_endWordSeminorm (f : M →ₗ[𝕜] F) (D : Fin m 
         Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ ↦ norm_nonneg _
     _ ≤ (∑ w, b w) ^ 2 := pow_le_pow_left₀ (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _) hsum 2
 
-/-- **The word seminorm is bounded by a multiple of the Sobolev seminorm.** If the operator
-`D_w` of every word `w` of length at most `k` is a `𝕜`-combination of the ordered monomials `D^α`
-of degree at most `k`, then there is `C_k` with `P^D_k ≤ C_k Q^D_k`. -/
+/-- *The word seminorm is bounded by a multiple of the Sobolev seminorm.* If the operator $`D_w` of
+every word $`w` of length at most {lean}`k` is a {lean}`𝕜`-combination of the ordered monomials
+$`D^{\alpha}` of degree at most {lean}`k`, then there is $`C_k` with $`P^D_k \le C_k Q^D_k`. -/
 theorem exists_endWordSeminorm_le_mul_endSobolevSeminorm (f : M →ₗ[𝕜] F)
     (D : Fin m → Module.End 𝕜 M) {k : ℕ}
     (hD : ∀ w : List (Fin m), w.length ≤ k → (w.map D).prod ∈ Submodule.span 𝕜

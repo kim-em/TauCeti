@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Normed.Module.TypeCotype.Basic
 public import TauCeti.Probability.RandomSums.Norm.Index
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 
+set_option doc.verso true
+
 /-!
 # Index invariance and length monotonicity of optimal type and cotype constants
 
-The constants at length `Fintype.card ι` characterize tests indexed by any finite type `ι`.
-For probability coefficient laws, both fixed-length constants increase with the length:
-a shorter tuple embeds into a longer one by zero padding. This works at every random moment,
-without a finite-moment assumption, because the comparison uses the defining ratios.
+The constants at length $`\operatorname{card}(\iota)` characterize tests indexed by any finite type
+$`\iota`. For probability coefficient laws, both fixed-length constants increase with the length: a
+shorter tuple embeds into a longer one by zero padding. This works at every random moment, without a
+finite-moment assumption, because the comparison uses the defining ratios.
 
 At every positive length and nonzero sequence exponent, a nonzero space therefore
 has type constant at least the scalar moment and cotype constant at least its reciprocal.
@@ -23,7 +25,7 @@ Length monotonicity allows bounds at block lengths to control all smaller length
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §§7.1 and 7.3, pp. 54–56 and 100–103.
 -/
 

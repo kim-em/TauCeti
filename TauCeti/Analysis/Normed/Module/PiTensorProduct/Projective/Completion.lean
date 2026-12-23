@@ -9,6 +9,8 @@ public import TauCeti.Analysis.LocallyConvex.WithSeminorms
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Topology
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Completed projective tensor products
 
@@ -17,8 +19,8 @@ seminorm-bounded multilinear maps to it.  The resulting map is characterized by 
 pure tensors.  Tensor products of seminorm-bounded linear maps extend functorially to the
 completions.
 
-The completion is Mathlib's `UniformSpace.Completion`, applied to the canonical uniformity of the
-projective topological additive group.  Consequently it simultaneously identifies points that no
+The completion is Mathlib's {name}`UniformSpace.Completion`, applied to the canonical uniformity of
+the projective topological additive group. Consequently it simultaneously identifies points that no
 defining seminorm separates and completes the resulting Hausdorff space.
 -/
 

@@ -10,25 +10,27 @@ public import TauCeti.Analysis.Normed.Interpolation.PiLp
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.Lp.PiLp
 
+set_option doc.verso true
+
 /-!
 # The second mean and finite sums
 
-For a compatible Banach couple `(X₀, X₁)`, a finite index set `ι`, `0 < θ < 1`,
-`1 ≤ p₀, p₁ ≤ ∞`, and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, the coordinate map from the second mean space of
-`(ℓ^{p₀}(ι; X₀), ℓ^{p₁}(ι; X₁))` to the `ℓᵖ` sum of the fibre second mean spaces is contractive.
-This is the lower norm inequality in the finite-sum form of real interpolation of Bochner
-spaces. Both endpoint exponents may be infinite.
+For a compatible Banach couple $`(X_0, X_1)`, a finite index set $`\iota`, $`0 < \theta < 1`,
+$`1 \le p_0, p_1 \le \infty`, and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, the coordinate map
+from the second mean space of $`(\ell^{p_0}(\iota; X_0), \ell^{p_1}(\iota; X_1))` to the
+$`\mathcal{l}^p` sum of the fibre second mean spaces is contractive. This is the lower norm
+inequality in the finite-sum form of real interpolation of Bochner spaces. Both endpoint exponents
+may be infinite.
 
 A mean representation projects to one for each coordinate. Its two endpoint norms commute
 with the corresponding finite sums. The product formula for the second mean and Hölder's
-inequality then control the joint `ℓᵖ` norm, with constant one.
+inequality then control the joint $`\mathcal{l}^p` norm, with constant one.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.2 and Appendix C.3.
 -/
 
@@ -49,8 +51,8 @@ variable {𝕜 X₀ X₁ V ι : Type*} [NormedField 𝕜]
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- The first weighted norm of a finite-sum representation is the `ℓ^{p₀}` norm of the first
-weighted norms of its coordinates. -/
+/-- The first weighted norm of a finite-sum representation is the $`\mathcal{l}^{p_0}` norm of the
+first weighted norms of its coordinates. -/
 theorem eLpNorm_meanENormFst_piLpInterProj {u : ℝ → (C.piLp ι p₀ p₁).inter}
     (hu : AEStronglyMeasurable u multHaar) (θ : ℝ) :
     eLpNorm (fun i ↦ C.meanENormFst θ p₀ (fun t ↦ C.piLpInterProj p₀ p₁ i (u t)))
@@ -60,8 +62,8 @@ theorem eLpNorm_meanENormFst_piLpInterProj {u : ℝ → (C.piLp ι p₀ p₁).in
     ((C.piLp ι p₀ p₁).interFst.continuous.comp_aestronglyMeasurable hu)
     (measurable_id.pow_const _).aestronglyMeasurable
 
-/-- The second weighted norm of a finite-sum representation is the `ℓ^{p₁}` norm of the second
-weighted norms of its coordinates. -/
+/-- The second weighted norm of a finite-sum representation is the $`\mathcal{l}^{p_1}` norm of the
+second weighted norms of its coordinates. -/
 theorem eLpNorm_meanENormSnd_piLpInterProj {u : ℝ → (C.piLp ι p₀ p₁).inter}
     (hu : AEStronglyMeasurable u multHaar) (θ : ℝ) :
     eLpNorm (fun i ↦ C.meanENormSnd θ p₁ (fun t ↦ C.piLpInterProj p₀ p₁ i (u t)))
@@ -95,9 +97,9 @@ theorem IsMeanRepresentation.piLpInterProj {u : ℝ → (C.piLp ι p₀ p₁).in
     exact (((C.sumProj p₀ p₁ i).restrictScalars ℝ).integral_comp_comm hu.integrable).trans
       (congrArg (C.sumProj p₀ p₁ i) hu.integral_eq)
 
-/-- The coordinate map from the second mean space of a finite sum couple to the `ℓᵖ` sum of
-the fibre second mean spaces is contractive, with the interpolated exponent `p`.
-Both endpoint exponents may be infinite. -/
+/-- The coordinate map from the second mean space of a finite sum couple to the $`\mathcal{l}^p` sum
+of the fibre second mean spaces is contractive, with the interpolated exponent {lean}`p`. Both
+endpoint exponents may be infinite. -/
 theorem eLpNorm_secondMean_sumProj_le {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {p : ℝ≥0∞}
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
     (x : (C.piLp ι p₀ p₁).SumSpace) :

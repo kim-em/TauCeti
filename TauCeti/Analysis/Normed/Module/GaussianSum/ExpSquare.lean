@@ -8,36 +8,41 @@ module
 public import TauCeti.Analysis.Normed.Lp.Weak.Basic
 public import TauCeti.Analysis.Normed.Module.GaussianSum.ComplexCovariance
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential square integrability of finite Gaussian sums
 
-For a finite family `x` in a normed space and `δ : ℝ`, the function `exp (δ * ‖S‖ ^ 2)` of the
-Gaussian sum `S = ∑ i, gᵢ • xᵢ` is integrable exactly below a threshold set by the largest
-scalar variance of `S`. That variance is the square of the weak `L²` norm
-`σ = weakLpNorm 2 x`, the supremum of `(∑ i, |f (x i)| ^ 2) ^ (1 / 2)` over functionals of norm at
-most one. For independent real standard Gaussian coefficients the condition is
-`2 * δ * σ ^ 2 < 1`, and for independent standard circular Gaussian coefficients, with second
-absolute moment one, it is `δ * σ ^ 2 < 1`.
+For a finite family $`x` in a normed space and $`\delta : \mathbb{R}`, the function
+$`\exp (\delta \cdot \|S\|^2)` of the Gaussian sum $`S = \sum_i g_i \cdot x_i` is integrable exactly
+below a threshold set by the largest scalar variance of $`S`. That variance is the square of the
+weak $`L^2` norm $`\sigma = \operatorname{weakLpNorm}(2, x)`, the supremum of
+$`\left(\sum_i |f(x_i)|^2\right)^{1/2}` over functionals of norm at most one. For independent real
+standard Gaussian coefficients the condition is $`2 \cdot \delta \cdot \sigma^2 < 1`, and for
+independent standard circular Gaussian coefficients, with second absolute moment one, it is
+$`\delta \cdot \sigma^2 < 1`.
 
-Sufficiency follows from the Cauchy–Schwarz bound `‖S‖ ≤ σ * ‖g‖₂` and the exponential moments
-of a sum of independent squared Gaussians. For necessity, the weak norm is attained by a
-functional `f` of norm at most one, and `exp (δ * f(S) ^ 2)`, respectively the same with the
-real part of `f(S)`, is the exponential of a scaled square of a one-dimensional Gaussian. The
-circular case uses the existing real Gaussian representation and its weak-norm identity. No
-completeness of the normed space is needed, and the family may be empty.
+Sufficiency follows from the Cauchy–Schwarz bound $`\|S\| \le \sigma \cdot \|g\|_2` and the
+exponential moments of a sum of independent squared Gaussians. For necessity, the weak norm is
+attained by a functional $`f` of norm at most one, and $`\exp (\delta \cdot f(S)^2)`, respectively
+the same with the real part of $`f(S)`, is the exponential of a scaled square of a one-dimensional
+Gaussian. The circular case uses the existing real Gaussian representation and its weak-norm
+identity. No completeness of the normed space is needed, and the family may be empty.
 
 These are the finite-sum cases of the exact exponential integrability of Gaussian series; for a
 convergent series the integrability of its finite head is controlled by them.
 
 ## Main results
 
-* `TauCeti.integrable_exp_mul_norm_sq_gaussianSumCLM_iff`: real Gaussian coefficients.
-* `TauCeti.integrable_exp_mul_norm_sq_complexGaussianSum_iff`: circular Gaussian coefficients.
+* {forward}`TauCeti.integrable_exp_mul_norm_sq_gaussianSumCLM_iff`: real Gaussian coefficients.
+* {forward}`TauCeti.integrable_exp_mul_norm_sq_complexGaussianSum_iff`: circular Gaussian
+  coefficients.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.4, pp. 34–37. The exact threshold refines the exponential integrability
   of Gaussian sums proved there.
 -/
@@ -54,9 +59,10 @@ section Real
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Exponential square integrability of real Gaussian sums.** For a finite family `x` and
-independent real standard Gaussian coefficients, `exp (δ * ‖∑ i, gᵢ • xᵢ‖ ^ 2)` is integrable
-exactly when `2 * δ * σ ^ 2 < 1`, where `σ` is the weak `L²` norm of `x`. -/
+/-- *Exponential square integrability of real Gaussian sums.* For a finite family {lean}`x` and
+independent real standard Gaussian coefficients, $`\exp (\delta \cdot \|\sum_i g_i \cdot x_i\|^2)`
+is integrable exactly when $`2 \cdot \delta \cdot \sigma^2 < 1`, where $`\sigma` is the weak $`L^2`
+norm of {lean}`x`. -/
 theorem integrable_exp_mul_norm_sq_gaussianSumCLM_iff (x : ι → Y) (δ : ℝ) :
     Integrable (fun g ↦ exp (δ * ‖gaussianSumCLM x g‖ ^ 2)) (stdGaussian (EuclideanSpace ℝ ι)) ↔
       2 * δ * weakLpNorm (𝕜 := ℝ) 2 x ^ 2 < 1 := by
@@ -90,9 +96,10 @@ section Complex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Exponential square integrability of circular Gaussian sums.** For a finite family `x` and
-independent standard circular Gaussian coefficients, `exp (δ * ‖∑ i, zᵢ • xᵢ‖ ^ 2)` is
-integrable exactly when `δ * σ ^ 2 < 1`, where `σ` is the complex weak `L²` norm of `x`. -/
+/-- *Exponential square integrability of circular Gaussian sums.* For a finite family {lean}`x` and
+independent standard circular Gaussian coefficients,
+$`\exp (\delta \cdot \|\sum_i z_i \cdot x_i\|^2)` is integrable exactly when
+$`\delta \cdot \sigma^2 < 1`, where $`\sigma` is the complex weak $`L^2` norm of {lean}`x`. -/
 theorem integrable_exp_mul_norm_sq_complexGaussianSum_iff (x : ι → E) (δ : ℝ) :
     Integrable (fun z : ι → ℂ ↦ exp (δ * ‖∑ i, z i • x i‖ ^ 2))
         (Measure.pi fun _ ↦ Probability.properComplexGaussianScalar) ↔

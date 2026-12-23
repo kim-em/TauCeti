@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Probability.RandomSums.Norm
 public import TauCeti.Analysis.Normed.Lp.PiLp.ExponentComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal type and cotype constants at a prescribed moment
 
-For a coefficient law `ν`, `TypeCotype.typeAt E ν p s n` and
-`TypeCotype.cotypeAt E ν q s n` are the best constants in the type and cotype
-inequalities for `n` vectors. Their suprema over lengths are `TypeCotype.tau` and
-`TypeCotype.cot`. The sequence exponent and the probability moment are independent;
-in particular the moment may be infinity.
+For a coefficient law $`\nu`, `TypeCotype.typeAt E ν p s n` and `TypeCotype.cotypeAt E ν q s n` are
+the best constants in the type and cotype inequalities for $`n` vectors. Their suprema over lengths
+are {forward (full := TauCeti.TypeCotype.tau)}`TypeCotype.tau` and
+{forward (full := TauCeti.TypeCotype.cot)}`TypeCotype.cot`. The sequence exponent and the
+probability moment are independent; in particular the moment may be infinity.
 
-The type constants satisfy their defining inequalities even when infinite.
-For cotype, finiteness of the scalar moment is essential: a zero constant cannot
-serve as an admissible multiplier for an infinite random norm. Under `MemLp id s ν`
-every finite optimal cotype constant is admissible too. Neither completeness of `E` nor
-symmetry of the coefficient law is needed. At length one, on a nonzero space and for a positive
-sequence exponent, the constants are the scalar moment `eLpNorm id s ν` and its reciprocal, for
-every coefficient law; this gives the trivial lower bounds in the same generality.
+The type constants satisfy their defining inequalities even when infinite. For cotype, finiteness of
+the scalar moment is essential: a zero constant cannot serve as an admissible multiplier for an
+infinite random norm. Under $`\operatorname{id} \in L^s(\nu)` every finite optimal cotype constant
+is admissible too. Neither completeness of $`E` nor symmetry of the coefficient law is needed. At
+length one, on a nonzero space and for a positive sequence exponent, the constants are the scalar
+moment $`\|\operatorname{id}\|_{L^s(\nu)}` and its reciprocal, for every coefficient law; this gives
+the trivial lower bounds in the same generality.
 
 At matching sequence and random exponents, decreasing the type exponent or increasing the
 cotype exponent cannot increase the optimal constant. A uniform comparison of random moments
 transports optimal type and cotype constants with the same multiplier, in opposite directions.
 
-The supremum-of-ratios construction parallels `ContinuousLinearMap.summingENorm` for absolutely
-summing operators. The definitions and their finite-test API adapt an earlier formalization by
-Emiel Lorist in Tau Ceti pull request 61691.
+The supremum-of-ratios construction parallels
+{name (scope := "TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Basic")}`ContinuousLinearMap.summingENorm`
+for absolutely summing operators. The definitions and their finite-test API adapt an earlier
+formalization by Emiel Lorist in Tau Ceti pull request 61691.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 54–56.
 -/
 
@@ -49,11 +53,13 @@ namespace TauCeti.TypeCotype
 variable {𝕜 : Type*} [NormedField 𝕜] [MeasurableSpace 𝕜]
   (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The best type constant for `n` vectors, with sequence exponent `p` and moment `s`. -/
+/-- The best type constant for {lean}`n` vectors, with sequence exponent {lean}`p` and moment
+{lean}`s`. -/
 def typeAt (ν : Measure 𝕜) (p s : ℝ≥0∞) (n : ℕ) : ℝ≥0∞ :=
   ⨆ x : Fin n → E, lawNorm ν s x / ENNReal.ofReal ‖WithLp.toLp p x‖
 
-/-- The best cotype constant for `n` vectors, with sequence exponent `q` and moment `s`. -/
+/-- The best cotype constant for {lean}`n` vectors, with sequence exponent {lean}`q` and moment
+{lean}`s`. -/
 def cotypeAt (ν : Measure 𝕜) (q s : ℝ≥0∞) (n : ℕ) : ℝ≥0∞ :=
   ⨆ x : Fin n → E, ENNReal.ofReal ‖WithLp.toLp q x‖ / lawNorm ν s x
 
@@ -349,13 +355,13 @@ theorem cotypeAt_one [Nontrivial E] (hq : q ≠ 0) :
     exact (key x hb).symm.le.trans
       (le_iSup (fun y : E ↦ ‖y‖ₑ / (eLpNorm id s ν * ‖y‖ₑ)) x)
 
-/-- On a nonzero space with positive sequence exponent, the scalar moment `eLpNorm id s ν` is a
-lower bound for the uniform type constant. -/
+/-- On a nonzero space with positive sequence exponent, the scalar moment {lean}`eLpNorm id s ν` is
+a lower bound for the uniform type constant. -/
 theorem eLpNorm_le_tau [Nontrivial E] (hp : p ≠ 0) : eLpNorm id s ν ≤ tau E ν p s := by
   simpa [typeAt_one hp] using typeAt_le_tau (E := E) (ν := ν) (p := p) (s := s) 1
 
 /-- On a nonzero space with positive sequence exponent, the reciprocal scalar moment
-`(eLpNorm id s ν)⁻¹` is a lower bound for the uniform cotype constant. -/
+{lean}`(eLpNorm id s ν)⁻¹` is a lower bound for the uniform cotype constant. -/
 theorem inv_eLpNorm_le_cot [Nontrivial E] (hq : q ≠ 0) : (eLpNorm id s ν)⁻¹ ≤ cot E ν q s := by
   simpa [cotypeAt_one hq] using cotypeAt_le_cot (E := E) (ν := ν) (q := q) (s := s) 1
 

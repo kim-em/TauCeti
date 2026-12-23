@@ -10,25 +10,27 @@ public import TauCeti.Analysis.Normed.Module.Bases.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 
+set_option doc.verso true
+
 /-!
 # Small perturbations in an ambient Banach space
 
-Let `b` be a Schauder basis of a Banach space `E`, embedded isometrically into an ambient
-Banach space `F` by `j`.
-If the weighted error `θ = ∑' i, ‖b.coord i‖ * ‖c i - j (b i)‖` is summable and less
-than one, the map sending `b i` to `c i` is an isomorphism from `E` onto the closed
-span of `c`. Its norm is at most `1 + θ`, and its inverse has norm at most `(1 - θ)⁻¹`.
-In particular, `c` is a basis of its closed span, even when its vectors do not lie
-in the range of `j`.
+Let $`b` be a Schauder basis of a Banach space $`E`, embedded isometrically into an ambient Banach
+space $`F` by $`j`. If the weighted error
+$`\theta = \sum_i \|\operatorname{coord}_b(i)\| \cdot \|c(i) - j(b(i))\|` is summable and less than
+one, the map sending $`b(i)` to $`c(i)` is an isomorphism from $`E` onto the closed span of $`c`.
+Its norm is at most $`1 + \theta`, and its inverse has norm at most $`(1 - \theta)^{-1}`. In
+particular, $`c` is a basis of its closed span, even when its vectors do not lie in the range of
+$`j`.
 
 The perturbing map is the inclusion plus a norm-convergent series of rank-one maps.
 Only this error series is summed unconditionally: the transported basis retains its
-original summation filter. Taking `E` to be the closed span of a basic sequence and
-`j` its inclusion gives the ambient basic-sequence perturbation theorem.
+original summation filter. Taking $`E` to be the closed span of a basic sequence and
+$`j` its inclusion gives the ambient basic-sequence perturbation theorem.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1,
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1,
   the principle of small perturbations.
 -/
 
@@ -46,7 +48,7 @@ variable {β 𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   {L : SummationFilter β} (b : GeneralSchauderBasis β 𝕜 E L)
   (j : E →ₗᵢ[𝕜] F) (c : β → F)
 
-/-- The inclusion plus the series of rank-one errors sending `b i` to `c i`.
+/-- The inclusion plus the series of rank-one errors sending $`b(i)` to $`c(i)`.
 The evaluation laws require summability of the error series. -/
 def ambientPerturbationMap : E →L[𝕜] F :=
   j.toContinuousLinearMap + ∑' i, (b.coord i).smulRight (c i - j (b i))
@@ -135,7 +137,7 @@ theorem range_ambientPerturbationMap
     rintro _ ⟨i, rfl⟩
     exact ⟨b i, b.ambientPerturbationMap_apply_basis j c hs' i⟩
 
-/-- **Ambient small perturbation theorem.** A small summable perturbation of an isometrically
+/-- *Ambient small perturbation theorem.* A small summable perturbation of an isometrically
 embedded basis gives an isomorphism onto its new closed span, with quantitative norm bounds. -/
 def ambientSmallPerturbationEquiv
     (hs : Summable (fun i ↦ ‖b.coord i‖ * ‖c i - j (b i)‖))

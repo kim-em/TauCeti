@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.DirectSum
 
+set_option doc.verso true
+
 /-!
 # Randomized martingale bounds on ℓᵖ direct sums
 
@@ -23,7 +25,7 @@ applies to the underlying real spaces of complex Banach fibres.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 

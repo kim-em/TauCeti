@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.ApproximationProperty.Basic
 public import TauCeti.Analysis.Normed.Module.Complexification
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Approximation properties and complexification
 
@@ -23,10 +25,10 @@ reverse direction uses the finite degree of the scalar extension ℂ/ℝ.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 
 The complexification and its exact operator-norm comparison are those of
-`TauCeti.Complexification` and `ContinuousLinearMap.norm_complexify`.
+{name}`TauCeti.Complexification` and {name}`ContinuousLinearMap.norm_complexify`.
 -/
 
 public section

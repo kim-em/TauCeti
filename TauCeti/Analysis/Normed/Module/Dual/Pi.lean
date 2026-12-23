@@ -9,22 +9,28 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Analysis.Normed.Operator.RingOpNorm
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals on sup-normed coordinate spaces
 
-The dual norm of the sup norm on a finite coordinate space `ι → 𝕜` is the `ℓ¹` norm: a continuous
-linear functional `f` has operator norm `∑ i, ‖f (Pi.single i 1)‖`, the `ℓ¹` norm of its values on
-the standard basis vectors. The upper bound is `LinearMap.norm_pi_apply_le_sum`; the lower bound
-evaluates `f` at a vector of sup norm at most `1` whose coordinates rotate each value
-`f (Pi.single i 1)` to its norm. This is the finite-dimensional case of the duality between
-`ℓ^∞` and `ℓ¹`, and computes, for instance, the dual norm of a row of a matrix acting on
+The dual norm of the sup norm on a finite coordinate space $`\iota \to \mathbb{k}` is the
+$`\mathcal{l}^1` norm: a continuous linear functional $`f` has operator norm
+$`\sum_i \|f(e_i)\|`, the $`\mathcal{l}^1` norm of its values on the standard basis vectors
+$`e_i` ({name}`Pi.single` $`i` $`1`). The upper bound is {name}`LinearMap.norm_pi_apply_le_sum`;
+the lower bound evaluates $`f` at a vector of sup norm at most $`1` whose coordinates rotate each
+value $`f(e_i)` to its norm.
+This is the finite-dimensional case of the duality between $`\mathcal{l}^{\infty}` and
+$`\mathcal{l}^1`, and computes, for instance, the dual norm of a row of a matrix acting on
 sup-normed vectors.
 
 ## Main results
 
-* `StrongDual.norm_eq_sum_norm_apply_single`: on the sup-normed space `ι → 𝕜`, the operator norm
-  of a functional is the `ℓ¹` norm of its values on the standard basis vectors.
+* {forward}`StrongDual.norm_eq_sum_norm_apply_single`: on the sup-normed space
+  $`\iota \to \mathbb{k}`, the operator norm of a functional is the $`\mathcal{l}^1` norm of its
+  values on the standard basis vectors.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace StrongDual
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- On the coordinate space `ι → 𝕜` with its sup norm, the operator norm of a functional is the
-`ℓ¹` norm of its values on the standard basis vectors. -/
+/-- On the coordinate space $`\iota \to \mathbb{k}` with its sup norm, the operator norm of a
+functional is the $`\mathcal{l}^1` norm of its values on the standard basis vectors. -/
 theorem norm_eq_sum_norm_apply_single (f : StrongDual 𝕜 (ι → 𝕜)) :
     ‖f‖ = ∑ i, ‖f (Pi.single i 1)‖ := by
   refine le_antisymm (f.opNorm_le_bound (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)

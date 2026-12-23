@@ -14,6 +14,9 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import TauCeti.Analysis.Convex.TotallyBounded
 import TauCeti.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation properties of normed spaces
@@ -28,24 +31,25 @@ bounded approximation property. The compact-uniform convergence needed here foll
 Mathlib's equicontinuity criterion for bounded families of operators and its Ascoli theorem.
 This criterion applies to finite projections of Schauder bases.
 
-Evaluating bounded operators along a null sequence `x` gives a linear map
-`TauCeti.evalNullSeq` into `C₀(ℕ, F)`. If the identity lies in the closure of the evaluations of a
-family of operators, then members of the family approximate the identity uniformly along `x`
-(`TauCeti.exists_mem_forall_norm_sub_lt_of_mem_closure`).
+Evaluating bounded operators along a null sequence $`x` gives a linear map
+{forward}`TauCeti.evalNullSeq` into $`C_0(\mathbb{N}, F)`. If the identity lies in the closure of
+the evaluations of a family of operators, then members of the family approximate the identity
+uniformly along $`x` ({forward}`TauCeti.exists_mem_forall_norm_sub_lt_of_mem_closure`).
 
-Over `ℝ` or `ℂ`, the finite-rank operators of norm at most `r` form a real-convex set
-(`TauCeti.convex_setOf_hasFiniteRange_norm_le`). By Grothendieck's compactness lemma, every totally
-bounded set lies in the closed convex hull of a null sequence, so approximating the identity
-uniformly along null sequences by operators from any family approximates it on totally bounded
-sets (`TauCeti.exists_mem_forall_norm_sub_lt_of_forall_tendsto_zero`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, the finite-rank operators of norm at most $`r` form a
+real-convex set ({forward}`TauCeti.convex_setOf_hasFiniteRange_norm_le`). By Grothendieck's
+compactness lemma, every totally bounded set lies in the closed convex hull of a null sequence, so
+approximating the identity uniformly along null sequences by operators from any family approximates
+it on totally bounded sets
+({forward}`TauCeti.exists_mem_forall_norm_sub_lt_of_forall_tendsto_zero`).
 
-Finite rank is Mathlib's `LinearMap.HasFiniteRange`, meaning finitely generated range, which
+Finite rank is Mathlib's {name}`LinearMap.HasFiniteRange`, meaning finitely generated range, which
 over a field is equivalent to finite-dimensional range.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Section 3.4.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Section 3.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section
@@ -64,7 +68,7 @@ def HasApproximationProperty : Prop :=
   ∀ K : Set E, IsCompact K → ∀ ε > (0 : ℝ), ∃ T : E →L[𝕜] E,
     T.toLinearMap.HasFiniteRange ∧ ∀ x ∈ K, ‖T x - x‖ < ε
 
-/-- The approximation property with the common operator norm bound `C`. -/
+/-- The approximation property with the common operator norm bound {lean}`C`. -/
 def HasBoundedApproximationPropertyWith (C : ℝ≥0) : Prop :=
   ∀ K : Set E, IsCompact K → ∀ ε > (0 : ℝ), ∃ T : E →L[𝕜] E,
     T.toLinearMap.HasFiniteRange ∧ ‖T‖ ≤ C ∧ ∀ x ∈ K, ‖T x - x‖ < ε
@@ -164,8 +168,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : ℕ → E}
 
 variable (𝕜 F) in
-/-- Evaluation of bounded operators `E →L[𝕜] F` along a null sequence `x`, as a linear map
-`(E →L[𝕜] F) →ₗ[𝕜] C₀(ℕ, F)`. -/
+/-- Evaluation of bounded operators {lean}`E →L[𝕜] F` along a null sequence {lean}`x`, as a linear
+map {lean}`(E →L[𝕜] F) →ₗ[𝕜] C₀(ℕ, F)`. -/
 noncomputable def evalNullSeq (hx : Tendsto x atTop (𝓝 0)) : (E →L[𝕜] F) →ₗ[𝕜] C₀(ℕ, F) where
   toFun T := ZeroAtInftyContinuousMap.mkOfDiscrete (fun n ↦ T (x n)) <| by
     rw [Nat.cofinite_eq_atTop, ← map_zero T]
@@ -178,9 +182,9 @@ theorem evalNullSeq_apply (hx : Tendsto x atTop (𝓝 0)) (T : E →L[𝕜] F) (
     evalNullSeq 𝕜 F hx T n = T (x n) := by
   simp [evalNullSeq]
 
-/-- If the identity, evaluated along a null sequence `x`, lies in the closure of the evaluations
-of a set `P` of operators, then for every `δ > 0` some `R ∈ P` is within `δ` of the identity
-uniformly along `x`. -/
+/-- If the identity, evaluated along a null sequence {lean}`x`, lies in the closure of the
+evaluations of a set {lean}`P` of operators, then for every $`\delta > 0` some $`R \in P` is within
+{lean}`δ` of the identity uniformly along {lean}`x`. -/
 theorem exists_mem_forall_norm_sub_lt_of_mem_closure (hx : Tendsto x atTop (𝓝 0))
     {P : Set (E →L[𝕜] E)}
     (h : evalNullSeq 𝕜 E hx (ContinuousLinearMap.id 𝕜 E) ∈ closure (evalNullSeq 𝕜 E hx '' P))
@@ -199,7 +203,7 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The finite-rank operators of norm at most `r` form a real-convex set. -/
+/-- The finite-rank operators of norm at most {lean}`r` form a real-convex set. -/
 theorem convex_setOf_hasFiniteRange_norm_le [NormedSpace ℝ F] [IsScalarTower ℝ 𝕜 F] (r : ℝ) :
     Convex ℝ {T : E →L[𝕜] F | T.toLinearMap.HasFiniteRange ∧ ‖T‖ ≤ r} := by
   rintro T ⟨hT, hTr⟩ S ⟨hS, hSr⟩ a b ha hb hab
@@ -214,10 +218,10 @@ theorem convex_setOf_hasFiniteRange_norm_le [NormedSpace ℝ F] [IsScalarTower �
       _ ≤ a * r + b * r := by gcongr
       _ = r := by rw [← add_mul, hab, one_mul]
 
-/-- If every null sequence `x` admits, for each `δ > 0`, an operator `R ∈ P` within `δ` of the
-identity uniformly along `x`, then for every totally bounded set `K` and `ε > 0` some `R ∈ P` is
-within `ε` of the identity uniformly on `K`. By Grothendieck's compactness lemma, `K` lies in the
-closed convex hull of a null sequence. -/
+/-- If every null sequence $`x` admits, for each $`\delta > 0`, an operator $`R \in P` within
+$`\delta` of the identity uniformly along $`x`, then for every totally bounded set {lean}`K` and
+$`\varepsilon > 0` some $`R \in P` is within {lean}`ε` of the identity uniformly on {lean}`K`. By
+Grothendieck's compactness lemma, {lean}`K` lies in the closed convex hull of a null sequence. -/
 theorem exists_mem_forall_norm_sub_lt_of_forall_tendsto_zero {P : Set (E →L[𝕜] E)}
     (h : ∀ x : ℕ → E, Tendsto x atTop (𝓝 0) → ∀ δ > (0 : ℝ),
       ∃ R ∈ P, ∀ n, ‖R (x n) - x n‖ < δ)

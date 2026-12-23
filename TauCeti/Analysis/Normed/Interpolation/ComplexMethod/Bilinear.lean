@@ -8,55 +8,65 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.InterValued
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear complex interpolation
 
-Let `(X₀, X₁)`, `(Y₀, Y₁)` and `(Z₀, Z₁)` be Banach couples and `0 ≤ θ ≤ 1`. Calderón's bilinear
-interpolation theorem (Bergh–Löfström, Theorem 4.4.1) says that a bounded bilinear map
-`T : (X₀ ∩ X₁) × (Y₀ ∩ Y₁) → Z₀ ∩ Z₁` of the intersections with the two endpoint bounds
+Let $`(X_0, X_1)`, $`(Y_0, Y_1)` and $`(Z_0, Z_1)` be Banach couples and $`0 \le \theta \le 1`.
+Calderón's bilinear interpolation theorem (Bergh–Löfström, Theorem 4.4.1) says that a bounded
+bilinear map $`T : (X_0 \cap X_1) \times (Y_0 \cap Y_1) \to Z_0 \cap Z_1` of the intersections with
+the two endpoint bounds
 
-`‖T x y‖_{Z₀} ≤ M₀ ‖x‖_{X₀} ‖y‖_{Y₀}`, `‖T x y‖_{Z₁} ≤ M₁ ‖x‖_{X₁} ‖y‖_{Y₁}`
+$`\|T x y\|_{Z_0} \le M_0 \|x\|_{X_0} \|y\|_{Y_0}`,
+$`\|T x y\|_{Z_1} \le M_1 \|x\|_{X_1} \|y\|_{Y_1}`
 
-extends to a bounded bilinear map `[X₀, X₁]_θ × [Y₀, Y₁]_θ → [Z₀, Z₁]_θ` of norm at most
-`M₀ ^ (1 - θ) * M₁ ^ θ`. The extension is `TauCeti.CompatibleCouple.ComplexMethodSpace.bilin θ T`.
+extends to a bounded bilinear map
+$`[X_0, X_1]_{\theta} \times [Y_0, Y_1]_{\theta} \to [Z_0, Z_1]_{\theta}` of norm at most
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`. The extension is
+$`\operatorname{bilin}(\theta, T)`.
 
 The typical application is to pointwise products. Pointwise multiplication is bounded
-`H^{k,p} × H^{k,p} → H^{k,p}` on the Bessel-potential spaces of integer order `k` with `k p > n`;
-interpolating two such endpoints `(k₀, p₀)` and `(k₁, p₁)` through the identification
-`[H^{k₀,p₀}, H^{k₁,p₁}]_θ = H^{s,p}` gives the product on the spaces `H^{s,p}` of fractional order
-in between.
+$`H^{k,p} \times H^{k,p} \to H^{k,p}` on the Bessel-potential spaces of integer order $`k` with
+$`k p > n`; interpolating two such endpoints $`(k_0, p_0)` and $`(k_1, p_1)` through the
+identification $`[H^{k_0,p_0}, H^{k_1,p_1}]_{\theta} = H^{s,p}` gives the product on the spaces
+$`H^{s,p}` of fractional order in between.
 
 ## Main results
 
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.bilin`: the bilinear map of complex interpolation
-  spaces induced by a bilinear map of the intersections.
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.bilin_ofInter_ofInter`: it extends the bilinear map
-  of the intersections.
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.opNorm_bilin_le`: **Calderón's bilinear
-  interpolation theorem**, the norm bound `M₀ ^ (1 - θ) * M₁ ^ θ`.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.bilin`: the bilinear map of complex
+  interpolation spaces induced by a bilinear map of the intersections.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.bilin_ofInter_ofInter`: it extends the
+  bilinear map of the intersections.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.opNorm_bilin_le`: *Calderón's bilinear
+  interpolation theorem*, the norm bound $`M_0^{1 - \theta} \cdot M_1^{\theta}`.
 
 ## The argument
 
-The key estimate is `‖T x y‖_θ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖x‖_θ * ‖y‖_θ` on the intersections. At
-`θ = 0` and `θ = 1` it is an endpoint bound, since there the `θ` norm of an element of the
-intersection is its `X₀` or `X₁` norm. For `0 < θ < 1`, by
-`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`, `x` and `y` are the
-values at `θ` of bounded holomorphic functions `Φ` and `Χ` on the strip, with values in the
-intersections and boundary values of norm less than `r > ‖x‖_θ` and `s > ‖y‖_θ`. Then
-`z ↦ T (Φ z) (Χ z)` is an admissible function of `(Z₀, Z₁)`, and on the boundary line `re z = j`
-its norm in `Z_j` is at most `M_j r s`. After multiplication by the scalar function
-`TauCeti.Complex.HadamardThreeLines.scaleFactor M₀ M₁`, of modulus `M_j⁻¹` on the line `re z = j`,
-both boundary bounds become `r s`, and the value at `θ` gives the estimate. Since the intersection
-is dense in each complex interpolation space
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.denseRange_ofInter`), the estimate extends `T` one
-variable at a time.
+The key estimate is
+$`\|T(x, y)\|_{\theta} \le M_0^{1 - \theta} \cdot M_1^{\theta} \cdot \|x\|_{\theta} \cdot \|y\|_{\theta}`
+on the intersections. At $`\theta = 0` and $`\theta = 1` it is an endpoint bound, since there the
+$`\theta` norm of an element of the intersection is its $`X_0` or $`X_1` norm. For
+$`0 < \theta < 1`, by
+{name}`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`, $`x` and $`y`
+are the values at $`\theta` of bounded holomorphic functions $`\Phi` and {forward_lean}`Χ` on the
+strip, with values in the intersections and boundary values of norm less than $`r > \|x\|_{\theta}`
+and $`s > \|y\|_{\theta}`. Then $`z \mapsto T(\Phi(z), \mathrm{X}(z))` is an admissible function of
+$`(Z_0, Z_1)`, and on the boundary line $`\operatorname{re} z = j` its norm in $`Z_j` is at most
+$`M_j r s`. After multiplication by the scalar function
+{forward_lean}`TauCeti.Complex.HadamardThreeLines.scaleFactor M₀ M₁`, of modulus $`M_j^{-1}` on the
+line $`\operatorname{re} z = j`, both boundary bounds become $`r s`, and the value at $`\theta`
+gives the estimate. Since the intersection is dense in each complex interpolation space
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.denseRange_ofInter`), the estimate extends $`T`
+one variable at a time.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190 (multilinear interpolation).
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 4.4.1.
 -/
 
@@ -80,11 +90,11 @@ variable {X₀ X₁ V Y₀ Y₁ W Z₀ Z₁ U : Type*}
 
 namespace ComplexMethodSpace
 
-/-- **The strip function of a product.** Let `T` be a bilinear map of the intersections with
-endpoint bounds `M₀, M₁ > 0`, and let `Φ` and `Χ` be bounded holomorphic functions on the strip
-with values in the intersections, whose boundary values have norm at most `r` and `s`. Then
-`z ↦ scaleFactor M₀ M₁ z • T (Φ z) (Χ z)` is a bounded-boundary strip function of `(Z₀, Z₁)` whose
-traces have norm at most `r * s`. -/
+/-- *The strip function of a product.* Let {lean}`T` be a bilinear map of the intersections with
+endpoint bounds $`M_0, M_1 > 0`, and let {lean}`Φ` and {lean}`Χ` be bounded holomorphic functions on
+the strip with values in the intersections, whose boundary values have norm at most {lean}`r` and
+{lean}`s`. Then {lean}`fun z => scaleFactor M₀ M₁ z • T (Φ z) (Χ z)` is a bounded-boundary strip
+function of $`(Z_0, Z_1)` whose traces have norm at most $`r \cdot s`. -/
 private theorem exists_isBoundedStripFunction_scaleFactor_smul_apply
     (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter) {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))
@@ -149,8 +159,9 @@ private theorem exists_isBoundedStripFunction_scaleFactor_smul_apply
 variable [ContinuousAdd V] [T1Space V] [ContinuousAdd W] [T1Space W]
   [CompleteSpace X₀] [CompleteSpace X₁] [CompleteSpace Y₀] [CompleteSpace Y₁]
 
-/-- The estimate `‖T x y‖_θ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖x‖_θ * ‖y‖_θ` for `0 < θ < 1` and strictly
-positive bounds. -/
+/-- The estimate
+$`\|T(x, y)\|_{\theta} \le M_0^{1 - \theta} \cdot M_1^{\theta} \cdot \|x\|_{\theta} \cdot \|y\|_{\theta}`
+for $`0 < \theta < 1` and strictly positive bounds. -/
 private theorem norm_ofInter_apply_le_of_pos {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
     (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter) {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))
@@ -184,7 +195,9 @@ private theorem norm_ofInter_apply_le_of_pos {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
         nhdsWithin_le_nhds
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall key)
 
-/-- The estimate `‖T x y‖_θ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖x‖_θ * ‖y‖_θ` on the intersections. -/
+/-- The estimate
+$`\|T(x, y)\|_{\theta} \le M_0^{1 - \theta} \cdot M_1^{\theta} \cdot \|x\|_{\theta} \cdot \|y\|_{\theta}`
+on the intersections. -/
 private theorem norm_ofInter_apply_le {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter) {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))
@@ -205,7 +218,8 @@ private theorem norm_ofInter_apply_le {θ : ℝ} (hθ : θ ∈ Icc 0 1)
 variable [CompleteSpace Z₀] [CompleteSpace Z₁]
 
 omit [CompleteSpace X₀] [CompleteSpace X₁] [CompleteSpace Y₀] [CompleteSpace Y₁] in
-/-- For fixed `x ∈ X₀ ∩ X₁`, the extension of `y ↦ T x y` from `Y₀ ∩ Y₁` to `[Y₀, Y₁]_θ`. -/
+/-- For fixed $`x \in X_0 \cap X_1`, the extension of $`y \mapsto T x y` from $`Y_0 \cap Y_1` to
+$`[Y_0, Y_1]_{\theta}`. -/
 private def bilinRight (θ : ℝ) (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter) (x : C.inter) :
     D.ComplexMethodSpace θ →L[ℂ] E.ComplexMethodSpace θ :=
   (ofInter θ ∘L T x).toLinearMap.extendOfNorm (ofInter θ).toLinearMap
@@ -217,8 +231,8 @@ private theorem bilinRight_ofInter {θ : ℝ} {T : C.inter →L[ℂ] D.inter →
   LinearMap.extendOfNorm_eq (denseRange_ofInter (C := D) θ) ⟨_, hK x⟩ y
 
 omit [CompleteSpace X₀] [CompleteSpace X₁] in
-/-- Under a bound `‖T x y‖_θ ≤ K ‖x‖_θ ‖y‖_θ` on the intersections, `x ↦ bilinRight θ T x` is
-linear. -/
+/-- Under a bound $`\|T x y\|_{\theta} \le K \|x\|_{\theta} \|y\|_{\theta}` on the intersections,
+{lean}`fun x => bilinRight θ T x` is linear. -/
 private def bilinLeft {θ : ℝ} (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter)
     (hT : ∃ K, ∀ x y, ‖ofInter θ (T x y)‖ ≤ K * ‖ofInter θ x‖ * ‖ofInter θ y‖) :
     C.inter →ₗ[ℂ] D.ComplexMethodSpace θ →L[ℂ] E.ComplexMethodSpace θ where
@@ -230,22 +244,24 @@ private def bilinLeft {θ : ℝ} (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inte
 
 omit [CompleteSpace X₀] [CompleteSpace X₁] in
 open scoped Classical in
-/-- **The bilinear map of complex interpolation spaces induced by a bilinear map of the
-intersections.** For a bilinear map `T : (X₀ ∩ X₁) × (Y₀ ∩ Y₁) → Z₀ ∩ Z₁`, this is the bounded
-bilinear map `[X₀, X₁]_θ × [Y₀, Y₁]_θ → [Z₀, Z₁]_θ` extending `T` from the dense intersections,
-one variable at a time. When `T` has the endpoint bounds
-`‖T x y‖_{Z₀} ≤ M₀ ‖x‖_{X₀} ‖y‖_{Y₀}` and `‖T x y‖_{Z₁} ≤ M₁ ‖x‖_{X₁} ‖y‖_{Y₁}` and `0 ≤ θ ≤ 1`, it
-agrees with `T` on the intersections (`ComplexMethodSpace.bilin_ofInter_ofInter`) and has norm at
-most `M₀ ^ (1 - θ) * M₁ ^ θ` (`ComplexMethodSpace.opNorm_bilin_le`). If `T` is not bounded for the
-`θ` norms of the intersections, it is `0`. -/
+/-- *The bilinear map of complex interpolation spaces induced by a bilinear map of the
+intersections.* For a bilinear map $`T : (X_0 \cap X_1) \times (Y_0 \cap Y_1) \to Z_0 \cap Z_1`,
+this is the bounded bilinear map
+$`[X_0, X_1]_{\theta} \times [Y_0, Y_1]_{\theta} \to [Z_0, Z_1]_{\theta}` extending {lean}`T` from
+the dense intersections, one variable at a time. When {lean}`T` has the endpoint bounds
+$`\|T x y\|_{Z_0} \le M_0 \|x\|_{X_0} \|y\|_{Y_0}` and
+$`\|T x y\|_{Z_1} \le M_1 \|x\|_{X_1} \|y\|_{Y_1}` and $`0 \le \theta \le 1`, it agrees with
+{lean}`T` on the intersections ({forward}`ComplexMethodSpace.bilin_ofInter_ofInter`) and has norm at
+most $`M_0^{1 - \theta} \cdot M_1^{\theta}` ({forward}`ComplexMethodSpace.opNorm_bilin_le`). If
+{lean}`T` is not bounded for the {lean}`θ` norms of the intersections, it is $`0`. -/
 def bilin (θ : ℝ) (T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter) :
     C.ComplexMethodSpace θ →L[ℂ] D.ComplexMethodSpace θ →L[ℂ] E.ComplexMethodSpace θ :=
   if hT : ∃ K, ∀ x y, ‖ofInter θ (T x y)‖ ≤ K * ‖ofInter θ x‖ * ‖ofInter θ y‖ then
     (bilinLeft T hT).extendOfNorm (ofInter θ).toLinearMap
   else 0
 
-/-- Under a bound `‖T x y‖_θ ≤ K ‖x‖_θ ‖y‖_θ` on the intersections with `K ≥ 0`, `bilin θ T`
-extends `T` and has norm at most `K`. -/
+/-- Under a bound $`\|T x y\|_{\theta} \le K \|x\|_{\theta} \|y\|_{\theta}` on the intersections
+with $`K \ge 0`, {lean}`bilin θ T` extends {lean}`T` and has norm at most {lean}`K`. -/
 private theorem bilin_ofInter_ofInter_and_opNorm_le {θ : ℝ}
     {T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter} {K : ℝ} (hK₀ : 0 ≤ K)
     (hK : ∀ x y, ‖ofInter θ (T x y)‖ ≤ K * ‖ofInter θ x‖ * ‖ofInter θ y‖) :
@@ -263,8 +279,9 @@ private theorem bilin_ofInter_ofInter_and_opNorm_le {θ : ℝ}
     rw [hx, bilinRight_ofInter hK]
   · exact LinearMap.opNorm_extendOfNorm_le (denseRange_ofInter (C := C) θ) hK₀ hn
 
-/-- The estimate `‖T x y‖_θ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖x‖_θ * ‖y‖_θ` on the intersections, in the
-form used by `ComplexMethodSpace.bilin`. -/
+/-- The estimate
+$`\|T(x, y)\|_{\theta} \le M_0^{1 - \theta} \cdot M_1^{\theta} \cdot \|x\|_{\theta} \cdot \|y\|_{\theta}`
+on the intersections, in the form used by {name}`ComplexMethodSpace.bilin`. -/
 private theorem bilin_bound {θ : ℝ} (hθ : θ ∈ Icc 0 1) {T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter}
     {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))
@@ -274,9 +291,10 @@ private theorem bilin_bound {θ : ℝ} (hθ : θ ∈ Icc 0 1) {T : C.inter →L[
   bilin_ofInter_ofInter_and_opNorm_le (by positivity) fun x y ↦ by
     rw [mul_assoc]; exact norm_ofInter_apply_le hθ T hM₀ hM₁ h₀ h₁ x y
 
-/-- For `0 ≤ θ ≤ 1` and a bilinear map `T` of the intersections with the endpoint bounds
-`‖T x y‖_{Z₀} ≤ M₀ ‖x‖_{X₀} ‖y‖_{Y₀}` and `‖T x y‖_{Z₁} ≤ M₁ ‖x‖_{X₁} ‖y‖_{Y₁}`, the induced
-bilinear map `bilin θ T` extends `T`. -/
+/-- For $`0 \le \theta \le 1` and a bilinear map {lean}`T` of the intersections with the endpoint
+bounds $`\|T x y\|_{Z_0} \le M_0 \|x\|_{X_0} \|y\|_{Y_0}` and
+$`\|T x y\|_{Z_1} \le M_1 \|x\|_{X_1} \|y\|_{Y_1}`, the induced bilinear map {lean}`bilin θ T`
+extends {lean}`T`. -/
 theorem bilin_ofInter_ofInter {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     {T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter} {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))
@@ -285,14 +303,17 @@ theorem bilin_ofInter_ofInter {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     bilin θ T (ofInter θ x) (ofInter θ y) = ofInter θ (T x y) :=
   (bilin_bound hθ hM₀ hM₁ h₀ h₁).1 x y
 
-/-- **Calderón's bilinear interpolation theorem** (Bergh–Löfström, Theorem 4.4.1). Let
-`(X₀, X₁)`, `(Y₀, Y₁)` and `(Z₀, Z₁)` be Banach couples and `0 ≤ θ ≤ 1`. Let
-`T : (X₀ ∩ X₁) × (Y₀ ∩ Y₁) → Z₀ ∩ Z₁` be a bounded bilinear map with
+/-- *Calderón's bilinear interpolation theorem* (Bergh–Löfström, Theorem 4.4.1). Let
+$`(X_0, X_1)`, $`(Y_0, Y_1)` and $`(Z_0, Z_1)` be Banach couples and $`0 \le \theta \le 1`. Let
+$`T : (X_0 \cap X_1) \times (Y_0 \cap Y_1) \to Z_0 \cap Z_1` be a bounded bilinear map with
 
-`‖T x y‖_{Z₀} ≤ M₀ ‖x‖_{X₀} ‖y‖_{Y₀}` and `‖T x y‖_{Z₁} ≤ M₁ ‖x‖_{X₁} ‖y‖_{Y₁}`.
+$`\|T x y\|_{Z_0} \le M_0 \|x\|_{X_0} \|y\|_{Y_0}` and
+$`\|T x y\|_{Z_1} \le M_1 \|x\|_{X_1} \|y\|_{Y_1}`.
 
-Then its extension `bilin θ T : [X₀, X₁]_θ × [Y₀, Y₁]_θ → [Z₀, Z₁]_θ`
-(`ComplexMethodSpace.bilin_ofInter_ofInter`) has norm at most `M₀ ^ (1 - θ) * M₁ ^ θ`. -/
+Then its extension
+$`\operatorname{bilin}(\theta, T) : [X_0, X_1]_{\theta} \times [Y_0, Y_1]_{\theta} \to [Z_0, Z_1]_{\theta}`
+({name}`ComplexMethodSpace.bilin_ofInter_ofInter`) has norm at most
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`. -/
 theorem opNorm_bilin_le {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     {T : C.inter →L[ℂ] D.inter →L[ℂ] E.inter} {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ x y, ‖E.interFst (T x y)‖ ≤ M₀ * (‖C.interFst x‖ * ‖D.interFst y‖))

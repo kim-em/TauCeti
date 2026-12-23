@@ -10,28 +10,31 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.Sets.Opens
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open domains defined by the norm
 
-The open unit ball `Metric.ball 0 1` of a normed space `F`, bundled as an element of
-`TopologicalSpace.Opens F` (`TauCeti.unitBallOpens`), so that it can serve as the domain of
-function spaces indexed by open sets. For a real normed space it is convex, and its closure is the
-closed unit ball. The exterior of a closed ball about the origin and the punctured space are
-also bundled as open subsets.
+The open unit ball {lean}`Metric.ball 0 1` of a normed space $`F`, bundled as an element of
+{name}`TopologicalSpace.Opens` $`F` ({forward}`TauCeti.unitBallOpens`), so that it can serve as the
+domain of function spaces indexed by open sets. For a real normed space it is convex, and its
+closure is the closed unit ball. The exterior of a closed ball about the origin and the punctured
+space are also bundled as open subsets.
 
 ## Main declarations
 
-* `TauCeti.unitBallOpens`: the open unit ball, as an open subset.
-* `TauCeti.normExterior`: the complement of a closed ball about the origin.
-* `TauCeti.puncturedSpace`: the complement of the origin.
-* `TauCeti.sphereWithoutPoles`: the unit sphere with an antipodal pair removed.
-* `TauCeti.isBounded_unitBallOpens`, `TauCeti.unitBallOpens_subset_closedBall`,
-  `TauCeti.measure_unitBallOpens_ne_zero`: it is bounded, contained in the closed unit ball, and
-  has positive measure for any measure positive on open sets.
-* `TauCeti.convex_unitBallOpens`, `TauCeti.closure_unitBallOpens`,
-  `TauCeti.frontier_unitBallOpens`: in a real normed space it is convex, with closure the closed
-  unit ball (`TauCeti.mem_closure_unitBallOpens`) and frontier the unit sphere.
+* {forward}`TauCeti.unitBallOpens`: the open unit ball, as an open subset.
+* {forward}`TauCeti.normExterior`: the complement of a closed ball about the origin.
+* {forward}`TauCeti.puncturedSpace`: the complement of the origin.
+* {forward}`TauCeti.sphereWithoutPoles`: the unit sphere with an antipodal pair removed.
+* {forward}`TauCeti.isBounded_unitBallOpens`, {forward}`TauCeti.unitBallOpens_subset_closedBall`,
+  {forward}`TauCeti.measure_unitBallOpens_ne_zero`: it is bounded, contained in the closed unit
+  ball, and has positive measure for any measure positive on open sets.
+* {forward}`TauCeti.convex_unitBallOpens`, {forward}`TauCeti.closure_unitBallOpens`,
+  {forward}`TauCeti.frontier_unitBallOpens`: in a real normed space it is convex, with closure the
+  closed unit ball ({forward}`TauCeti.mem_closure_unitBallOpens`) and frontier the unit sphere.
 -/
 
 public section
@@ -44,7 +47,7 @@ section Punctured
 
 variable (F : Type*) [TopologicalSpace F] [T1Space F] [Zero F]
 
-/-- The punctured space `F ∖ {0}`, as an open subset of `F`. -/
+/-- The punctured space $`F \setminus \{0\}`, as an open subset of {lean}`F`. -/
 def puncturedSpace : Opens F :=
   ⟨{0}ᶜ, isOpen_compl_singleton⟩
 
@@ -93,7 +96,7 @@ end SphereWithoutPoles
 
 variable (F : Type*) [NormedAddCommGroup F]
 
-/-- The exterior of the closed ball of radius `R` about the origin. -/
+/-- The exterior of the closed ball of radius {lean}`R` about the origin. -/
 def normExterior (R : ℝ) : Opens F :=
   ⟨(closedBall (0 : F) R)ᶜ, isClosed_closedBall.isOpen_compl⟩
 
@@ -131,13 +134,14 @@ theorem coe_unitBallOpens : (unitBallOpens F : Set F) = ball 0 1 := by
   rw [unitBallOpens, Opens.coe_mk]
 
 variable {F} in
-/-- A point lies in the open unit ball exactly when its norm is less than `1`. -/
+/-- A point lies in the open unit ball exactly when its norm is less than $`1`. -/
 @[simp]
 theorem mem_unitBallOpens {v : F} : v ∈ unitBallOpens F ↔ ‖v‖ < 1 := by
   rw [← SetLike.mem_coe, coe_unitBallOpens, mem_ball_zero_iff]
 
 variable {F} in
-/-- A point lies in the open unit ball, as an open subset, exactly when it lies in `ball 0 1`. -/
+/-- A point lies in the open unit ball, as an open subset, exactly when it lies in {lean}`ball 0 1`.
+-/
 theorem mem_unitBallOpens_iff_mem_ball {v : F} : v ∈ unitBallOpens F ↔ v ∈ ball 0 1 := by
   rw [← SetLike.mem_coe, coe_unitBallOpens]
 
@@ -177,7 +181,7 @@ theorem frontier_unitBallOpens : frontier (unitBallOpens F : Set F) = sphere 0 1
 
 variable {F} in
 /-- A point of a real normed space lies in the closure of the open unit ball exactly when its norm
-is at most `1`. -/
+is at most $`1`. -/
 theorem mem_closure_unitBallOpens {v : F} : v ∈ closure (unitBallOpens F : Set F) ↔ ‖v‖ ≤ 1 := by
   rw [closure_unitBallOpens, mem_closedBall_zero_iff]
 

@@ -12,33 +12,38 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.PSeries.Tail
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums weighted by `(1 + ‖x‖) ^ s`
+# Sums weighted by $`(1 + \|x\|)^s`
 
-On a seminormed additive group, the weights `(1 + ‖x‖) ^ s` define the weighted `ℓ²` spaces.
-On the circle these correspond, through Fourier coefficients, to the Sobolev spaces `H^s`. This
-file records bounds for unconditional sums in `ℝ≥0∞`, including tail bounds on `ℤ` for weights
-that are powers of `|k|`.
+On a seminormed additive group, the weights $`(1 + \|x\|)^s` define the weighted $`\mathcal{l}^2`
+spaces. On the circle these correspond, through Fourier coefficients, to the Sobolev spaces $`H^s`.
+This file records bounds for unconditional sums in $`\mathbb{R}\ge0\infty`, including tail bounds on
+$`\mathbb{Z}` for weights that are powers of $`|k|`.
 
 ## Main statements
 
-* `TauCeti.sq_tsum_le_tsum_one_add_norm_rpow_mul`: by the Cauchy–Schwarz inequality, a weighted
-  `ℓ²` family is summable whenever the weights `(1 + ‖x‖) ^ (-2 s)` are:
-  `(∑' x, h x) ^ 2 ≤ (∑' x, (1 + ‖x‖) ^ (-2 s)) * ∑' x, ((1 + ‖x‖) ^ s * h x) ^ 2`.
-* `TauCeti.ofReal_sq_one_add_abs_rpow_mul_norm`: on `ℤ`, the real weighted square
-  `((1 + |n|) ^ s * ‖v‖) ^ 2` in `ℝ≥0∞` is `((1 + ‖n‖) ^ s * ‖v‖ₑ) ^ 2`. This converts between
-  real weighted sums on `ℤ` and the `ℝ≥0∞` sums used here.
-* `TauCeti.sq_tsum_compl_Icc_le`: with the weights `|k| ^ (2 m)` instead, for `m > 1 / 2` and
-  `N ≥ 1`, the square of the sum of an `ℝ≥0∞`-valued family over the integers outside `[-N, N]`
-  is at most `2 / (2 m - 1) * N ^ (1 - 2 m)` times its weighted sum of squares over the
-  same omitted frequencies.
-* `TauCeti.tsum_compl_Icc_le_mul_tsum_abs_int_rpow`: the sum of a family over `|k| > N`
-  is at most `N ^ (-s)` times its full sum weighted by `|k| ^ s`, for `s ≥ 0` and `N ≥ 1`.
-* `TauCeti.summable_of_tsum_abs_int_rpow_mul_sq_ne_top`: for `m > 1 / 2`, a family in `ℝ≥0` on
-  the integers with finite weighted sum of squares `∑ |k| ^ (2 m) a k ^ 2` is summable.
-* `TauCeti.exists_sq_tsum_ite_abs_ge_add_mul_le`: over one residue class modulo `2N`, the
-  corresponding bound for terms with absolute index at least `N` has rate `N ^ (-2 m)`.
+* {forward}`TauCeti.sq_tsum_le_tsum_one_add_norm_rpow_mul`: by the Cauchy–Schwarz inequality, a
+  weighted $`\mathcal{l}^2` family is summable whenever the weights $`(1 + \|x\|)^{-2 s}` are:
+  $`\left(\sum_x h(x)\right)^2 \le \left(\sum_x (1 + \|x\|)^{-2 s}\right) \cdot \sum_x \left((1 + \|x\|)^s \cdot h(x)\right)^2`.
+* {forward}`TauCeti.ofReal_sq_one_add_abs_rpow_mul_norm`: on $`\mathbb{Z}`, the real weighted square
+  $`((1 + |n|)^s \cdot \|v\|)^2` in $`\mathbb{R}\ge0\infty` is $`((1 + \|n\|)^s \cdot \|v\|_e)^2`.
+  This converts between real weighted sums on $`\mathbb{Z}` and the $`\mathbb{R}\ge0\infty` sums
+  used here.
+* {forward}`TauCeti.sq_tsum_compl_Icc_le`: with the weights $`|k|^{2 m}` instead, for $`m > 1 / 2`
+  and $`N \ge 1`, the square of the sum of an $`\mathbb{R}\ge0\infty`-valued family over the
+  integers outside $`[-N, N]` is at most $`\frac{2}{2 m - 1} \cdot N^{1 - 2 m}` times its weighted
+  sum of squares over the same omitted frequencies.
+* {forward}`TauCeti.tsum_compl_Icc_le_mul_tsum_abs_int_rpow`: the sum of a family over $`|k| > N`
+  is at most $`N^{-s}` times its full sum weighted by $`|k|^s`, for $`s \ge 0` and $`N \ge 1`.
+* {forward}`TauCeti.summable_of_tsum_abs_int_rpow_mul_sq_ne_top`: for $`m > 1 / 2`, a family in
+  $`\mathbb{R}\ge0` on the integers with finite weighted sum of squares $`\sum_k |k|^{2 m} a(k)^2`
+  is summable.
+* {forward}`TauCeti.exists_sq_tsum_ite_abs_ge_add_mul_le`: over one residue class modulo $`2N`, the
+  corresponding bound for terms with absolute index at least $`N` has rate $`N^{-2 m}`.
 -/
 
 public section
@@ -47,10 +52,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Weighted `ℓ²` bounds `ℓ¹`.** By the Cauchy–Schwarz inequality,
-`(∑' x, h x) ^ 2 ≤ (∑' x, (1 + ‖x‖) ^ (-2 s)) * ∑' x, ((1 + ‖x‖) ^ s * h x) ^ 2`
-for every family `h` in `ℝ≥0∞`. On `ℤ` the first factor is finite for `s > 1 / 2`
-(`TauCeti.summable_one_add_abs_int_rpow`). -/
+/-- *Weighted $`\mathcal{l}^2` bounds $`\mathcal{l}^1`.* By the Cauchy–Schwarz inequality,
+$`\left(\sum_x h(x)\right)^2 \le \left(\sum_x (1 + \|x\|)^{-2 s}\right) \cdot \sum_x \left((1 + \|x\|)^s \cdot h(x)\right)^2`
+for every family {lean}`h` in $`\mathbb{R}\ge0\infty`. On $`\mathbb{Z}` the first factor is finite
+for $`s > 1 / 2` ({name}`TauCeti.summable_one_add_abs_int_rpow`). -/
 theorem sq_tsum_le_tsum_one_add_norm_rpow_mul {G : Type*} [SeminormedAddGroup G] (s : ℝ)
     (h : G → ℝ≥0∞) :
     (∑' x, h x) ^ 2 ≤ (∑' x : G, ENNReal.ofReal ((1 + ‖x‖) ^ (-2 * s))) *
@@ -69,8 +74,8 @@ theorem sq_tsum_le_tsum_one_add_norm_rpow_mul {G : Type*} [SeminormedAddGroup G]
     (fun x ↦ (ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos (hw x) _)).ne')
     fun _ ↦ ENNReal.ofReal_ne_top
 
-/-- On `ℤ`, the real weighted square `((1 + |n|) ^ s * ‖v‖) ^ 2`, viewed in `ℝ≥0∞`, is
-`((1 + ‖n‖) ^ s * ‖v‖ₑ) ^ 2`. -/
+/-- On $`\mathbb{Z}`, the real weighted square $`((1 + |n|)^s \cdot \|v\|)^2`, viewed in
+$`\mathbb{R}\ge0\infty`, is $`((1 + \|n\|)^s \cdot \|v\|_e)^2`. -/
 theorem ofReal_sq_one_add_abs_rpow_mul_norm {X : Type*} [SeminormedAddGroup X] (s : ℝ) (n : ℤ)
     (v : X) :
     ENNReal.ofReal (((1 + |(n : ℝ)|) ^ s * ‖v‖) ^ 2) =
@@ -78,11 +83,11 @@ theorem ofReal_sq_one_add_abs_rpow_mul_norm {X : Type*} [SeminormedAddGroup X] (
   rw [Int.norm_eq_abs, ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_mul (by positivity),
     ofReal_norm]
 
-/-- The square of a sum over the integers outside `[-N, N]` is bounded by the weighted sum of
-squares over the same omitted frequencies with the weights `|k| ^ (2 m)`, multiplied by
-`2 / (2 * m - 1) * N ^ (1 - 2 * m)`, for `m > 1 / 2` and `N ≥ 1`. This follows from the
-Cauchy–Schwarz inequality and the tail bound
-`∑_{|k| > N} |k| ^ (-2 m) ≤ 2 N ^ (1 - 2 m) / (2 m - 1)`. -/
+/-- The square of a sum over the integers outside $`[-N, N]` is bounded by the weighted sum of
+squares over the same omitted frequencies with the weights $`|k|^{2 m}`, multiplied by
+$`2 / (2 \cdot m - 1) \cdot N^{1 - 2 \cdot m}`, for $`m > 1 / 2` and $`N \ge 1`. This follows from
+the Cauchy–Schwarz inequality and the tail bound
+$`\sum_{|k| > N} |k|^{-2 m} \le 2 N^{1 - 2 m} / (2 m - 1)`. -/
 theorem sq_tsum_compl_Icc_le (a : ℤ → ℝ≥0∞) {m : ℝ} (hm : 1 / 2 < m) {N : ℕ}
     (hN : 1 ≤ N) :
     (∑' k : {k : ℤ // k ∉ Finset.Icc (-(N : ℤ)) N}, a k) ^ 2 ≤
@@ -113,8 +118,8 @@ theorem sq_tsum_compl_Icc_le (a : ℤ → ℝ≥0∞) {m : ℝ} (hm : 1 / 2 < m)
         ((tsum_compl_Icc_abs_int_rpow_neg_le (by linarith) hN).trans_eq ?_)
       ring
 
-/-- For `s ≥ 0` and `N > 0`, the sum of an `ℝ≥0∞`-valued family over the integers outside
-`[-N, N]` is at most `N ^ (-s)` times its full sum weighted by `|k| ^ s`. -/
+/-- For $`s \ge 0` and $`N > 0`, the sum of an $`\mathbb{R}\ge0\infty`-valued family over the
+integers outside $`[-N, N]` is at most $`N^{-s}` times its full sum weighted by $`|k|^s`. -/
 theorem tsum_compl_Icc_le_mul_tsum_abs_int_rpow (a : ℤ → ℝ≥0∞) {s : ℝ} (hs : 0 ≤ s)
     {N : ℕ} (hN : 0 < N) :
     ∑' k : {k : ℤ // k ∉ Finset.Icc (-(N : ℤ)) N}, a k ≤
@@ -139,8 +144,8 @@ theorem tsum_compl_Icc_le_mul_tsum_abs_int_rpow (a : ℤ → ℝ≥0∞) {s : �
       rw [ENNReal.tsum_mul_left]
       exact mul_le_mul_right (tsum_comp_le_tsum_of_injective Subtype.val_injective w) D
 
-/-- An integer-indexed family in `ℝ≥0` is summable if its sum of squares weighted by
-`|k| ^ (2 m)` is finite for `m > 1 / 2`. -/
+/-- An integer-indexed family in $`\mathbb{R}\ge0` is summable if its sum of squares weighted by
+$`|k|^{2 m}` is finite for $`m > 1 / 2`. -/
 theorem summable_of_tsum_abs_int_rpow_mul_sq_ne_top (a : ℤ → ℝ≥0) {m : ℝ} (hm : 1 / 2 < m)
     (ha : (∑' k : ℤ, ENNReal.ofReal (|(k : ℝ)| ^ (2 * m)) * (a k : ℝ≥0∞) ^ 2) ≠ ∞) :
     Summable a := by
@@ -198,10 +203,10 @@ private theorem exists_sq_tsum_ite_abs_ge_add_mul_le_of_abs_le {m : ℝ} (hm : 1
       mul_le_mul_right (tsum_le_tsum hw) _
     _ = _ := by rw [ENNReal.tsum_mul_left, ← mul_assoc, hscale]
 
-/-- For `m > 1 / 2`, the square of the sum of a nonnegative family over the indices
-`k + l * (2N)` of absolute value at least `N` is bounded by its weighted sum of squares
-over that residue class times `C N ^ (-2 m)`. The weights are `|j| ^ (2 m)` and the grid
-parameter `N` is positive. -/
+/-- For $`m > 1 / 2`, the square of the sum of a nonnegative family over the indices
+$`k + l \cdot (2N)` of absolute value at least $`N` is bounded by its weighted sum of squares
+over that residue class times $`C N^{-2 m}`. The weights are $`|j|^{2 m}` and the grid
+parameter $`N` is positive. -/
 theorem exists_sq_tsum_ite_abs_ge_add_mul_le {m : ℝ} (hm : 1 / 2 < m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : ℤ → ℝ≥0∞) {N : ℕ}, 0 < N → ∀ k : ℤ,
       (∑' l : ℤ, if (N : ℤ) ≤ |k + l * (2 * N)| then a (k + l * (2 * N)) else 0) ^ 2 ≤

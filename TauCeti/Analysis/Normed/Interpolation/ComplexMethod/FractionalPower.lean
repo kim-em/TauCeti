@@ -13,76 +13,93 @@ import TauCeti.Analysis.Fourier.RiemannLebesgue
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of the domains of the powers of a positive operator
 
-Let `A` be a strictly positive self-adjoint operator with compact resolvent on a complex Hilbert
-space `H` (`0 ≤ re ⟪A u, u⟫` and `ker A = 0`), with spectral powers `A^{-s}`
-(`LinearPMap.negPow`) and `A^s` (`LinearPMap.posPow`). The domain of `A`, normed by `‖A u‖`, and
-`H` form a compatible couple inside `H` (`LinearPMap.domainCouple`). This file proves that its
-complex interpolation spaces are the domains of the fractional powers of `A`: for `0 ≤ θ ≤ 1`,
+Let $`A` be a strictly positive self-adjoint operator with compact resolvent on a complex Hilbert
+space $`H` ($`0 \le \operatorname{re} \langle A u, u \rangle` and $`\ker A = 0`), with spectral
+powers $`A^{-s}` ({name}`LinearPMap.negPow`) and $`A^s` ({name}`LinearPMap.posPow`). The domain of
+$`A`, normed by $`\|A u\|`, and $`H` form a compatible couple inside $`H`
+({forward}`LinearPMap.domainCouple`). This file proves that its complex interpolation spaces are the
+domains of the fractional powers of $`A`: for $`0 \le \theta \le 1`,
 
-`[H, dom A]_θ = dom A^θ`, with norm `‖A^θ u‖`,
+$`[H, \operatorname{dom}(A)]_{\theta} = \operatorname{dom}(A^{\theta})`, with norm
+$`\|A^{\theta} u\|`,
 
-isometrically (`LinearPMap.domainCoupleComplexMethodEquiv`). Concretely, an element of
-`H + dom A` lies in `[H, dom A]_θ` exactly when it lies in the domain of `A^θ`
-(`LinearPMap.exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow`), and then its
-interpolation norm is the norm of its image under `A^θ` (`LinearPMap.posPow_sumSpaceEmbed_toSum`).
-This is how fractional Sobolev spaces arise as domains of fractional powers: when `A` is an
-elliptic operator of order `m` whose domain is the Sobolev space `H^m`, it identifies `dom A^θ`
-with `[L², H^m]_θ`, which complex interpolation of Sobolev spaces identifies with `H^{θ m}`.
+isometrically ({forward}`LinearPMap.domainCoupleComplexMethodEquiv`). Concretely, an element of
+$`H + \operatorname{dom}(A)` lies in $`[H, \operatorname{dom}(A)]_{\theta}` exactly when it lies in
+the domain of $`A^{\theta}`
+({forward}`LinearPMap.exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow`), and then its
+interpolation norm is the norm of its image under $`A^{\theta}`
+({forward}`LinearPMap.posPow_sumSpaceEmbed_toSum`). This is how fractional Sobolev spaces arise as
+domains of fractional powers: when $`A` is an elliptic operator of order $`m` whose domain is the
+Sobolev space $`H^m`, it identifies $`\operatorname{dom}(A)^{\theta}` with $`[L^2, H^m]_{\theta}`,
+which complex interpolation of Sobolev spaces identifies with $`H^{\theta m}`.
 
-In the couple, `dom A` is realised as a second copy of `H` embedded by the Green operator
-`A^{-1}`: an element `x` of the second space stands for `A^{-1} x ∈ dom A`, of norm `‖x‖`.
+In the couple, $`\operatorname{dom}(A)` is realised as a second copy of $`H` embedded by the Green
+operator $`A^{-1}`: an element $`x` of the second space stands for
+$`A^{-1} x \in \operatorname{dom}(A)`, of norm $`\|x\|`.
 
 ## The argument
 
 The proof follows the Euclidean identification of the complex interpolation spaces of Bessel
-potential spaces, `TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`
-(`TauCeti/Analysis/Sobolev/BesselPotential/ComplexMethod/Basic.lean`), with the eigenbasis of `A` in
-place of the Fourier transform.
+potential spaces,
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.ComplexMethod.Basic")}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`
+({module -checked}`TauCeti.Analysis.Sobolev.BesselPotential.ComplexMethod.Basic`), with the
+eigenbasis of $`A` in place of the Fourier transform.
 
-`A` has a Hilbert basis `bₖ` of eigenvectors, `A bₖ = λₖ bₖ` with `λₖ > 0`
-(`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`), on which
-`A^{-s}` acts by `λₖ ^ (-s)`.
+$`A` has a Hilbert basis $`b_k` of eigenvectors, $`A b_k = \lambda_k b_k` with $`\lambda_k > 0`
+({name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`), on which
+$`A^{-s}` acts by $`\lambda_k^{-s}`.
 
-* `dom A^θ ⊆ [H, dom A]_θ`. For a finite combination `y = ∑ cₖ bₖ`, the function
-  `z ↦ ∑ cₖ λₖ ^ (-z) bₖ` is entire. On the line `re z = 0` its values have norm `‖y‖`, since
-  `|λₖ ^ (-i t)| = 1`; on the line `re z = 1` they are `A^{-1}` applied to its values on the first
-  line, so they have norm `‖y‖` in the second space. At `θ` it takes the value `A^{-θ} y`, so the
-  interpolation norm of `A^{-θ} y` is at most `‖y‖`. Finite combinations are dense in `H`.
-* `[H, dom A]_θ ⊆ dom A^θ`. Let `F` be an admissible function with boundary traces `g` and value
-  `a` at `θ`, and `vₖ = λₖ ^ θ ⟪bₖ, a⟫`. For a finite set `s` of indices, the pairing
-  `z ↦ ∑_{k ∈ s} conj vₖ λₖ ^ z ⟪bₖ, F z⟫` is holomorphic on the strip, bounded by
-  `‖v|_s‖ ‖g‖` on both boundary lines, and equal to `‖v|_s‖²` at `θ`. By Hadamard's three-lines
-  theorem `‖v|_s‖ ≤ ‖g‖`, so `v` is square-summable with norm at most the interpolation norm of
-  `a`, and `a = A^{-θ} y` for the vector `y` with coordinates `vₖ`.
+* $`\operatorname{dom}(A^{\theta}) \subseteq [H, \operatorname{dom}(A)]_{\theta}`. For a finite
+  combination $`y = \sum_k c_k b_k`, the function $`z \mapsto \sum_k c_k \lambda_k^{-z} b_k` is
+  entire. On the line $`\operatorname{re} z = 0` its values have norm $`\|y\|`, since
+  $`|\lambda_k^{-i t}| = 1`; on the line $`\operatorname{re} z = 1` they are $`A^{-1}` applied to
+  its values on the first line, so they have norm $`\|y\|` in the second space. At $`\theta` it
+  takes the value $`A^{-\theta} y`, so the interpolation norm of $`A^{-\theta} y` is at most
+  $`\|y\|`. Finite combinations are dense in $`H`.
+* $`[H, \operatorname{dom}(A)]_{\theta} \subseteq \operatorname{dom}(A^{\theta})`. Let $`F` be an
+  admissible function with boundary traces $`g` and value $`a` at $`\theta`, and
+  $`v_k = \lambda_k^{\theta} \langle b_k, a \rangle`. For a finite set $`s` of indices, the pairing
+  $`z \mapsto \sum_{k \in s} \overline{v_k} \lambda_k^{z} \langle b_k, F(z) \rangle` is holomorphic
+  on the strip, bounded by $`\|v|_s\| \|g\|` on both boundary lines, and equal to $`\|v|_s\|^2` at
+  $`\theta`. By Hadamard's three-lines theorem $`\|v|_s\| \le \|g\|`, so $`v` is square-summable
+  with norm at most the interpolation norm of $`a`, and $`a = A^{-\theta} y` for the vector $`y`
+  with coordinates $`v_k`.
 
 ## Main definitions
 
-* `LinearPMap.domainCouple`: the compatible couple `(H, dom A)`.
-* `LinearPMap.domainCoupleComplexMethodEquiv`: the isometry `[H, dom A]_θ ≃ H`, `u ↦ A^θ u`,
-  with inverse `y ↦ A^{-θ} y`.
+* {forward}`LinearPMap.domainCouple`: the compatible couple $`(H, \operatorname{dom}(A))`.
+* {forward}`LinearPMap.domainCoupleComplexMethodEquiv`: the isometry
+  $`[H, \operatorname{dom}(A)]_{\theta} \simeq H`, $`u \mapsto A^{\theta} u`, with inverse
+  $`y \mapsto A^{-\theta} y`.
 
 ## Main results
 
-* `LinearPMap.negPow_domainCoupleComplexMethodEquiv_apply`: `A^{-θ}` maps the image of
-  `u ∈ [H, dom A]_θ` to the element `u` of `H + dom A`.
-* `LinearPMap.exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow`:
-  `[H, dom A]_θ = dom A^θ` as subspaces of `H + dom A`.
-* `LinearPMap.sumSpaceEmbed_toSum_mem_domain_posPow`: every element of `[H, dom A]_θ` lies in
-  `dom A^θ`.
-* `LinearPMap.posPow_sumSpaceEmbed_toSum`: on `[H, dom A]_θ` the isometry is `A^θ`.
-* `LinearPMap.exists_continuousLinearEquiv_complexMethodSpace_eq_negPow`: for a couple
-  `(X₀, X₁)` identified with `(H, dom A)` by isomorphisms `H ≃ X₀` and `A^{-1} : H ≃ X₁`, `A^{-θ}`
-  is an isomorphism of `H` onto `[X₀, X₁]_θ`.
+* {forward}`LinearPMap.negPow_domainCoupleComplexMethodEquiv_apply`: $`A^{-\theta}` maps the image
+  of $`u \in [H, \operatorname{dom}(A)]_{\theta}` to the element $`u` of
+  $`H + \operatorname{dom}(A)`.
+* {forward}`LinearPMap.exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow`:
+  $`[H, \operatorname{dom}(A)]_{\theta} = \operatorname{dom}(A^{\theta})` as subspaces of
+  $`H + \operatorname{dom}(A)`.
+* {forward}`LinearPMap.sumSpaceEmbed_toSum_mem_domain_posPow`: every element of
+  $`[H, \operatorname{dom}(A)]_{\theta}` lies in $`\operatorname{dom}(A)^{\theta}`.
+* {forward}`LinearPMap.posPow_sumSpaceEmbed_toSum`: on $`[H, \operatorname{dom}(A)]_{\theta}` the
+  isometry is $`A^{\theta}`.
+* {forward}`LinearPMap.exists_continuousLinearEquiv_complexMethodSpace_eq_negPow`: for a couple
+  $`(X_0, X_1)` identified with $`(H, \operatorname{dom}(A))` by isomorphisms $`H \simeq X_0` and
+  $`A^{-1} : H \simeq X_1`, $`A^{-\theta}` is an isomorphism of $`H` onto $`[X_0, X_1]_{\theta}`.
 
 ## References
 
-* H. Triebel, *Interpolation Theory, Function Spaces, Differential Operators*, North-Holland,
+* H. Triebel, _Interpolation Theory, Function Spaces, Differential Operators_, North-Holland,
   1978, §1.18.10.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.1.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.1.
 -/
 
 public section
@@ -99,12 +116,12 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A) (h : A.HasCompactResolvent)
   (hpos : ∀ u : A.domain, 0 ≤ RCLike.re ⟪A u, (u : H)⟫_ℂ) (hker : A.ker = ⊥)
 
-/-! ### The couple `(H, dom A)` -/
+/-! ### The couple $`(H, \operatorname{dom}(A))` -/
 
-/-- The compatible couple `(H, dom A)` of a strictly positive self-adjoint operator `A` with
-compact resolvent, inside `H`. The domain of `A` with the norm `‖A u‖` is realised as a second
-copy of `H`, embedded by the Green operator `A^{-1}`: an element `x` of the second space stands
-for `A^{-1} x ∈ dom A`. -/
+/-- The compatible couple $`(H, \operatorname{dom}(A))` of a strictly positive self-adjoint operator
+{lean}`A` with compact resolvent, inside {lean}`H`. The domain of {lean}`A` with the norm $`\|A u\|`
+is realised as a second copy of {lean}`H`, embedded by the Green operator $`A^{-1}`: an element $`x`
+of the second space stands for $`A^{-1} x \in \operatorname{dom}(A)`. -/
 def domainCouple : CompatibleCouple ℂ H H H where
   embed₀ := ContinuousLinearMap.id ℂ H
   embed₁ := A.negPow hA h 1
@@ -132,12 +149,13 @@ private theorem mem_Icc_coe {θ : ℝ≥0} (hθ : θ ≤ 1) : (θ : ℝ) ∈ Icc
 variable (b : HilbertBasis κ ℂ H)
 
 omit [CompleteSpace H] in
-/-- For an orthonormal basis, `‖∑_{k ∈ s} aₖ bₖ‖² = ∑_{k ∈ s} ‖aₖ‖²`. -/
+/-- For an orthonormal basis, $`\|\sum_{k \in s} a_k b_k\|^2 = \sum_{k \in s} \|a_k\|^2`. -/
 private theorem norm_sum_smul_sq (s : Finset κ) (a : κ → ℂ) :
     ‖∑ k ∈ s, a k • b k‖ ^ 2 = ∑ k ∈ s, ‖a k‖ ^ 2 := by
   simpa using b.orthonormal.orthogonalFamily.norm_sum a s
 
-/-- The finite combination `∑ cₖ λₖ ^ (-z) bₖ` of a finitely supported family of coefficients. -/
+/-- The finite combination $`\sum_k c_k \lambda_k^{-z} b_k` of a finitely supported family of
+coefficients. -/
 private def powSum (lam : κ → ℝ) (c : κ →₀ ℂ) (z : ℂ) : H :=
   ∑ k ∈ c.support, (c k * (lam k : ℂ) ^ (-z)) • b k
 
@@ -159,7 +177,7 @@ private theorem norm_powSum_le (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) {z 
     (norm_nonneg _)
 
 omit [CompleteSpace H] in
-/-- On the imaginary axis the finite combination has the norm of `∑ cₖ bₖ`. -/
+/-- On the imaginary axis the finite combination has the norm of $`\sum_k c_k b_k`. -/
 private theorem norm_powSum_mul_I (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) (t : ℝ) :
     ‖powSum b lam c ((t : ℂ) * I)‖ = ‖Finsupp.linearCombination ℂ b c‖ := by
   rw [Finsupp.linearCombination_apply, Finsupp.sum, ← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _),
@@ -182,13 +200,14 @@ variable {b}
 variable (hb : ∀ (k : κ) (s : ℝ≥0), A.negPow hA h s (b k) = ((lam k ^ (-(s : ℝ)) : ℝ) : ℂ) • b k)
 include hb
 
-/-- In eigen-coordinates `A^{-s}` multiplies by `λₖ ^ (-s)`. -/
+/-- In eigen-coordinates $`A^{-s}` multiplies by $`\lambda_k^{-s}`. -/
 private theorem inner_negPow (k : κ) (s : ℝ≥0) (x : H) :
     ⟪b k, A.negPow hA h s x⟫_ℂ = ((lam k ^ (-(s : ℝ)) : ℝ) : ℂ) * ⟪b k, x⟫_ℂ := by
   rw [← (isSelfAdjoint_negPow s).adjoint_eq, ContinuousLinearMap.adjoint_inner_right, hb,
     inner_smul_left, conj_ofReal]
 
-/-- The negative power `A^{-s}` maps `∑ cₖ λₖ ^ (-z) bₖ` to `∑ cₖ λₖ ^ (-(z + s)) bₖ`. -/
+/-- The negative power $`A^{-s}` maps $`\sum_k c_k \lambda_k^{-z} b_k` to
+$`\sum_k c_k \lambda_k^{-(z + s)} b_k`. -/
 private theorem negPow_powSum (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) (s : ℝ≥0) (z : ℂ) :
     A.negPow hA h s (powSum b lam c z) = powSum b lam c (s + z) := by
   simp only [powSum, map_sum]
@@ -200,15 +219,15 @@ private theorem negPow_powSum (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) (s :
   push_cast
   ring
 
-/-- At a real point `s ≥ 0`, the finite combination is `A^{-s} (∑ cₖ bₖ)`. -/
+/-- At a real point $`s \ge 0`, the finite combination is $`A^{-s} (\sum_k c_k b_k)`. -/
 private theorem powSum_ofReal (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) (s : ℝ≥0) :
     powSum b lam c s = A.negPow hA h s (Finsupp.linearCombination ℂ b c) := by
   have h0 : powSum b lam c 0 = Finsupp.linearCombination ℂ b c := by
     simp [powSum, Finsupp.linearCombination_apply, Finsupp.sum]
   rw [← h0, negPow_powSum hA h hb hlam, add_zero]
 
-/-- The finite combination is a bounded-boundary strip function of the couple `(H, dom A)`, with
-both traces equal to its values on the imaginary axis. -/
+/-- The finite combination is a bounded-boundary strip function of the couple
+$`(H, \operatorname{dom}(A))`, with both traces equal to its values on the imaginary axis. -/
 private theorem isBoundedStripFunction_powSum (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) :
     (A.domainCouple hA h hpos hker).IsBoundedStripFunction
       (fun z ↦ (A.domainCouple hA h hpos hker).fstToSum (powSum b lam c z))
@@ -226,12 +245,14 @@ private theorem isBoundedStripFunction_powSum (hlam : ∀ k, 0 < lam k) (c : κ 
       BoundedContinuousFunction.coe_ofNormedAddCommGroup, negPow_powSum hA h hb hlam]
     norm_num
 
-/-! ### The inclusion `dom A^θ ⊆ [H, dom A]_θ` -/
+/-! ### The inclusion
+$`\operatorname{dom}(A^{\theta}) \subseteq [H, \operatorname{dom}(A)]_{\theta}` -/
 
 variable (θ : ℝ≥0)
 
-/-- A finite combination `y` of eigenvectors gives the element `A^{-θ} y` of `[H, dom A]_θ`,
-through the admissible function `exp ((z - θ)²) ∑ cₖ λₖ ^ (-z) bₖ`. -/
+/-- A finite combination $`y` of eigenvectors gives the element $`A^{-\theta} y` of
+$`[H, \operatorname{dom}(A)]_{\theta}`, through the admissible function
+$`\exp((z - \theta)^2) \sum_k c_k \lambda_k^{-z} b_k`. -/
 private def powSumElt (hlam : ∀ k, 0 < lam k) (c : κ →₀ ℂ) :
     (A.domainCouple hA h hpos hker).ComplexMethodSpace θ :=
   have hF := isBoundedStripFunction_powSum hA h hpos hker hb hlam c
@@ -247,7 +268,8 @@ private theorem toSum_powSumElt (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k) (c : 
   exact stripEval_stripGaussianSMul one_pos (mem_Icc_coe hθ) hF.diffContOnCl hF.isBounded
     hF.apply_mul_I hF.apply_one_add_mul_I
 
-/-- `c ↦ A^{-θ} (∑ cₖ bₖ)` as a linear map into `[H, dom A]_θ`. -/
+/-- $`c \mapsto A^{-\theta} (\sum_k c_k b_k)` as a linear map into
+$`[H, \operatorname{dom}(A)]_{\theta}`. -/
 private def finsuppToComplexMethod (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k) :
     (κ →₀ ℂ) →ₗ[ℂ] (A.domainCouple hA h hpos hker).ComplexMethodSpace θ where
   toFun := powSumElt hA h hpos hker hb θ hlam
@@ -278,7 +300,8 @@ private theorem norm_finsuppToComplexMethod_le (hθ : θ ≤ 1) (hlam : ∀ k, 0
   · rw [toSum_finsuppToComplexMethod, powSum_ofReal hA h hb hlam]
   · exact norm_prod_le_iff.2 ⟨norm_powTrace_le b hlam c, norm_powTrace_le b hlam c⟩
 
-/-- The inclusion `dom A^θ ⊆ [H, dom A]_θ`, read through `A^{-θ} : H → dom A^θ`. -/
+/-- The inclusion $`\operatorname{dom}(A^{\theta}) \subseteq [H, \operatorname{dom}(A)]_{\theta}`,
+read through $`A^{-\theta} : H \to \operatorname{dom}(A)^{\theta}`. -/
 private def toComplexMethod (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k) :
     H →L[ℂ] (A.domainCouple hA h hpos hker).ComplexMethodSpace θ :=
   (finsuppToComplexMethod hA h hpos hker hb θ hθ hlam).extendOfNorm
@@ -303,18 +326,20 @@ private theorem sumSpaceEmbed_toSum_toComplexMethod (hθ : θ ≤ 1) (hlam : ∀
     toSum_finsuppToComplexMethod, sumSpaceEmbed_fstToSum, domainCouple_embed₀,
     ContinuousLinearMap.id_apply]
 
-/-! ### The inclusion `[H, dom A]_θ ⊆ dom A^θ` -/
+/-! ### The inclusion
+$`[H, \operatorname{dom}(A)]_{\theta} \subseteq \operatorname{dom}(A^{\theta})` -/
 
 omit hb in
-/-- The pairing `z ↦ ∑_{k ∈ s} conj vₖ λₖ ^ z ⟪bₖ, F z⟫` of a function `F` on the strip with
-values in `H + dom A`, read in `H`. -/
+/-- The pairing $`z \mapsto \sum_{k \in s} \overline{v_k} \lambda_k^{z} \langle b_k, F(z) \rangle`
+of a function {name}`F` on the strip with values in $`H + \operatorname{dom}(A)`, read in {lean}`H`.
+-/
 private def stripPairing (s : Finset κ) (v : κ → ℂ)
     (F : ℂ → (A.domainCouple hA h hpos hker).SumSpace) (z : ℂ) : ℂ :=
   ∑ k ∈ s, conj (v k) * (lam k : ℂ) ^ z *
     ⟪b k, (A.domainCouple hA h hpos hker).sumSpaceEmbed (F z)⟫_ℂ
 
 omit hb [CompleteSpace H] in
-/-- On the imaginary axis the pairing is bounded by `‖v|_s‖ ‖x‖`. -/
+/-- On the imaginary axis the pairing is bounded by $`\|v|_s\| \|x\|`. -/
 private theorem norm_sum_mul_cpow_mul_inner_le (hlam : ∀ k, 0 < lam k) (s : Finset κ)
     (v : κ → ℂ) (t : ℝ) (x : H) :
     ‖∑ k ∈ s, conj (v k) * (lam k : ℂ) ^ ((t : ℂ) * I) * ⟪b k, x⟫_ℂ‖ ≤
@@ -367,8 +392,8 @@ private theorem bddAbove_stripPairing (s : Finset κ) (v : κ → ℂ)
   rw [b.orthonormal.norm_eq_one, one_mul]
   exact (E.le_opNorm _).trans (mul_le_mul_of_nonneg_left (hK z hz) (norm_nonneg _))
 
-/-- **The three-lines step.** For an admissible function `F` with traces `g`, the pairing at `θ`
-is bounded by `‖v|_s‖ ‖g‖`. -/
+/-- *The three-lines step.* For an admissible function {name}`F` with traces {lean}`g`, the pairing
+at {lean}`θ` is bounded by $`\|v|_s\| \|g\|`. -/
 private theorem norm_stripPairing_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k) (s : Finset κ)
     (v : κ → ℂ) {F : ℂ → (A.domainCouple hA h hpos hker).SumSpace} {g : C₀(ℝ, H) × C₀(ℝ, H)}
     (hF : (A.domainCouple hA h hpos hker).IsStripFunction F g) :
@@ -410,8 +435,9 @@ private theorem norm_stripPairing_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k) 
   refine h3.trans_eq ?_
   rw [ofReal_re, ← Real.rpow_add' (by positivity) (by norm_num), sub_add_cancel, Real.rpow_one]
 
-/-- The coordinates `λₖ ^ θ ⟪bₖ, a⟫` of an element `a` of `[H, dom A]_θ` are square-summable,
-with `ℓ²` norm at most its interpolation norm. -/
+/-- The coordinates $`\lambda_k^{\theta} \langle b_k, a \rangle` of an element $`a` of
+$`[H, \operatorname{dom}(A)]_{\theta}` are square-summable, with $`\mathcal{l}^2` norm at most its
+interpolation norm. -/
 private theorem sum_norm_sq_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k)
     (u : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ) (s : Finset κ) :
     ∑ k ∈ s, ‖(lam k : ℂ) ^ (θ : ℂ) * ⟪b k, (A.domainCouple hA h hpos hker).sumSpaceEmbed
@@ -447,7 +473,8 @@ private theorem sum_norm_sq_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k)
   calc S = √S ^ 2 := (Real.sq_sqrt hS).symm
     _ ≤ ‖u‖ ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hle 2
 
-/-- Every element of `[H, dom A]_θ` is `A^{-θ} y` for some `y` with `‖y‖ ≤ ‖u‖`. -/
+/-- Every element of $`[H, \operatorname{dom}(A)]_{\theta}` is $`A^{-\theta} y` for some $`y` with
+$`\|y\| \le \|u\|`. -/
 private theorem exists_negPow_eq_and_norm_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 < lam k)
     (u : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ) :
     ∃ y : H, A.negPow hA h θ y =
@@ -474,12 +501,14 @@ private theorem exists_negPow_eq_and_norm_le (hθ : θ ≤ 1) (hlam : ∀ k, 0 <
 
 end Eigen
 
-/-! ### The identification `[H, dom A]_θ = dom A^θ` -/
+/-! ### The identification $`[H, \operatorname{dom}(A)]_{\theta} = \operatorname{dom}(A^{\theta})`
+-/
 
 variable (θ : ℝ≥0)
 
-/-- An isometry `[H, dom A]_θ ≃ H` whose composition with `A^{-θ}` is the inclusion of
-`[H, dom A]_θ` into `H + dom A`, read in `H`. -/
+/-- An isometry $`[H, \operatorname{dom}(A)]_{\theta} \simeq H` whose composition with
+$`A^{-\theta}` is the inclusion of $`[H, \operatorname{dom}(A)]_{\theta}` into
+$`H + \operatorname{dom}(A)`, read in {lean}`H`. -/
 private theorem exists_linearIsometryEquiv (hθ : θ ≤ 1) :
     ∃ e : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ ≃ₗᵢ[ℂ] H,
       ∀ u, A.negPow hA h θ (e u) =
@@ -509,17 +538,19 @@ private theorem exists_linearIsometryEquiv (hθ : θ ≤ 1) :
   conv_rhs => rw [← e₀.apply_symm_apply u]
   exact (hT _).symm
 
-/-- **Complex interpolation of the domains of the powers of a positive operator.** For a strictly
-positive self-adjoint operator `A` with compact resolvent and `0 ≤ θ ≤ 1`, the complex
-interpolation space `[H, dom A]_θ` of the couple `(H, dom A)` is the domain of `A^θ`, with the
-norm `‖A^θ u‖`: this isometry `[H, dom A]_θ ≃ H` sends `u` to `A^θ u`
-(`LinearPMap.posPow_sumSpaceEmbed_toSum`), and its inverse sends `y` to `A^{-θ} y`
-(`LinearPMap.sumSpaceEmbed_toSum_domainCoupleComplexMethodEquiv_symm_apply`). -/
+/-- *Complex interpolation of the domains of the powers of a positive operator.* For a strictly
+positive self-adjoint operator {lean}`A` with compact resolvent and $`0 \le \theta \le 1`, the
+complex interpolation space $`[H, \operatorname{dom}(A)]_{\theta}` of the couple
+$`(H, \operatorname{dom}(A))` is the domain of $`A^{\theta}`, with the norm $`\|A^{\theta} u\|`:
+this isometry $`[H, \operatorname{dom}(A)]_{\theta} \simeq H` sends $`u` to $`A^{\theta} u`
+({forward}`LinearPMap.posPow_sumSpaceEmbed_toSum`), and its inverse sends $`y` to $`A^{-\theta} y`
+({forward}`LinearPMap.sumSpaceEmbed_toSum_domainCoupleComplexMethodEquiv_symm_apply`). -/
 def domainCoupleComplexMethodEquiv (hθ : θ ≤ 1) :
     (A.domainCouple hA h hpos hker).ComplexMethodSpace θ ≃ₗᵢ[ℂ] H :=
   (exists_linearIsometryEquiv hA h hpos hker θ hθ).choose
 
-/-- `A^{-θ}` maps the image of `u ∈ [H, dom A]_θ` under the isometry back to `u`. -/
+/-- $`A^{-\theta}` maps the image of $`u \in [H, \operatorname{dom}(A)]_{\theta}` under the isometry
+back to {lean}`u`. -/
 @[simp]
 theorem negPow_domainCoupleComplexMethodEquiv_apply (hθ : θ ≤ 1)
     (u : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ) :
@@ -527,7 +558,8 @@ theorem negPow_domainCoupleComplexMethodEquiv_apply (hθ : θ ≤ 1)
       (A.domainCouple hA h hpos hker).sumSpaceEmbed (ComplexMethodSpace.toSum u) :=
   (exists_linearIsometryEquiv hA h hpos hker θ hθ).choose_spec u
 
-/-- The inverse of the isometry `[H, dom A]_θ ≃ H` is `A^{-θ}`. -/
+/-- The inverse of the isometry $`[H, \operatorname{dom}(A)]_{\theta} \simeq H` is $`A^{-\theta}`.
+-/
 @[simp]
 theorem sumSpaceEmbed_toSum_domainCoupleComplexMethodEquiv_symm_apply (hθ : θ ≤ 1) (y : H) :
     (A.domainCouple hA h hpos hker).sumSpaceEmbed
@@ -537,8 +569,9 @@ theorem sumSpaceEmbed_toSum_domainCoupleComplexMethodEquiv_symm_apply (hθ : θ 
   rw [← negPow_domainCoupleComplexMethodEquiv_apply hA h hpos hker θ hθ,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- **`[H, dom A]_θ = dom A^θ`.** An element of the sum `H + dom A` lies in the complex
-interpolation space `[H, dom A]_θ` exactly when it lies in the domain of `A^θ`. -/
+/-- *$`[H, \operatorname{dom}(A)]_{\theta} = \operatorname{dom}(A^{\theta})`.* An element of the sum
+$`H + \operatorname{dom}(A)` lies in the complex interpolation space
+$`[H, \operatorname{dom}(A)]_{\theta}` exactly when it lies in the domain of $`A^{\theta}`. -/
 theorem exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow (hθ : θ ≤ 1)
     {w : (A.domainCouple hA h hpos hker).SumSpace} :
     (∃ v : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ,
@@ -554,15 +587,17 @@ theorem exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow (hθ : θ ≤ 1
     rw [sumSpaceEmbed_toSum_domainCoupleComplexMethodEquiv_symm_apply]
     exact hy
 
-/-- Every element of `[H, dom A]_θ`, read in `H`, lies in the domain of `A^θ`. -/
+/-- Every element of $`[H, \operatorname{dom}(A)]_{\theta}`, read in {lean}`H`, lies in the domain
+of $`A^{\theta}`. -/
 theorem sumSpaceEmbed_toSum_mem_domain_posPow (hθ : θ ≤ 1)
     (u : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ) :
     (A.domainCouple hA h hpos hker).sumSpaceEmbed (ComplexMethodSpace.toSum u) ∈
       (A.posPow hA h θ).domain :=
   (exists_complexMethodSpace_toSum_eq_iff_mem_domain_posPow hA h hpos hker θ hθ).1 ⟨u, rfl⟩
 
-/-- On `[H, dom A]_θ`, the isometry `[H, dom A]_θ ≃ H` is `A^θ`. In particular the interpolation
-norm of `u` is `‖A^θ u‖`. -/
+/-- On $`[H, \operatorname{dom}(A)]_{\theta}`, the isometry
+$`[H, \operatorname{dom}(A)]_{\theta} \simeq H` is $`A^{\theta}`. In particular the interpolation
+norm of {lean}`u` is $`\|A^{\theta} u\|`. -/
 theorem posPow_sumSpaceEmbed_toSum (hθ : θ ≤ 1)
     (u : (A.domainCouple hA h hpos hker).ComplexMethodSpace θ) :
     A.posPow hA h θ ⟨_, A.sumSpaceEmbed_toSum_mem_domain_posPow hA h hpos hker θ hθ u⟩ =
@@ -570,7 +605,7 @@ theorem posPow_sumSpaceEmbed_toSum (hθ : θ ≤ 1)
   (posPow_apply_eq_iff hpos hker θ _ _).2
     (negPow_domainCoupleComplexMethodEquiv_apply hA h hpos hker θ hθ u).symm
 
-/-! ### Couples identified with `(H, dom A)` -/
+/-! ### Couples identified with $`(H, \operatorname{dom}(A))` -/
 
 section Couple
 
@@ -581,13 +616,14 @@ variable {X₀ X₁ V : Type*} [NormedAddCommGroup X₀] [NormedSpace ℂ X₀] 
 variable {θ}
 
 include hpos hker in
-/-- **Interpolation spaces of a couple identified with `(H, dom A)`.** Let `(X₀, X₁)` be a
-compatible couple in `V`, read in `H` through an injective linear map `j : V → H`, and let
-`e₀ : H ≃ X₀` and `e₁ : H ≃ X₁` be isomorphisms through which `X₀` reads as `H`,
-`j (e₀ f) = f`, and `X₁` as `dom A`, `j (e₁ f) = A^{-1} f`. Then for `0 ≤ θ ≤ 1`, `A^{-θ}` is an
-isomorphism of `H` onto `[X₀, X₁]_θ`, read in `H` through `j`. For an elliptic operator of order
-`m` whose domain is `H^m`, with `(X₀, X₁) = (H⁰, H^m)`, this identifies the domain of `A^θ` with
-`[H⁰, H^m]_θ`. -/
+/-- *Interpolation spaces of a couple identified with $`(H, \operatorname{dom}(A))`.* Let
+$`(X_0, X_1)` be a compatible couple in {lean}`V`, read in {lean}`H` through an injective linear map
+$`j : V \to H`, and let $`e_0 : H \simeq X_0` and $`e_1 : H \simeq X_1` be isomorphisms through
+which {lean}`X₀` reads as {lean}`H`, $`j(e_0(f)) = f`, and {lean}`X₁` as $`\operatorname{dom}(A)`,
+$`j(e_1(f)) = A^{-1} f`. Then for $`0 \le \theta \le 1`, $`A^{-\theta}` is an isomorphism of
+{lean}`H` onto $`[X_0, X_1]_{\theta}`, read in {lean}`H` through {lean}`j`. For an elliptic operator
+of order $`m` whose domain is $`H^m`, with $`(X_0, X_1) = (H^0, H^m)`, this identifies the domain of
+$`A^{\theta}` with $`[H^0, H^m]_{\theta}`. -/
 theorem exists_continuousLinearEquiv_complexMethodSpace_eq_negPow
     (S : CompatibleCouple ℂ X₀ X₁ V) {j : V →ₗ[ℂ] H} (hj : Function.Injective j)
     (e₀ : H ≃L[ℂ] X₀) (e₁ : H ≃L[ℂ] X₁) (h₀ : ∀ f, j (S.embed₀ (e₀ f)) = f)

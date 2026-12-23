@@ -9,22 +9,27 @@ public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps invariant under a translation or a contraction
 
-Let `u : V → X` be a map from a normed space to a Hausdorff space. Two kinds of invariance force
-`u` to be constant.
+Let $`u : V \to X` be a map from a normed space to a Hausdorff space. Two kinds of invariance force
+$`u` to be constant.
 
-* **Translations** (`Function.Periodic.apply_eq_of_tendsto`). If `u (z + t) = u z` for a nonzero `t`
-  and `u` has a limit `y` at infinity, then `u` is constantly `y`: the points
-  `z + n t` tend to infinity, and `u` is constant along them.
-* **Contractions** (`TauCeti.apply_eq_of_forall_apply_add_smul_sub_eq`). If
-  `u (c + a • (z - c)) = u z` for a scalar `a` with `‖a‖ < 1` and `u` is continuous at the fixed
-  point `c`, then `u` is constantly `u c`: the iterates `c + aⁿ • (z - c)` tend to `c`.
+* *Translations* ({forward}`Function.Periodic.apply_eq_of_tendsto`). If $`u(z + t) = u(z)` for a
+  nonzero $`t` and $`u` has a limit $`y` at infinity, then $`u` is constantly $`y`: the points
+  $`z + n t` tend to infinity, and $`u` is constant along them.
+* *Contractions* ({forward}`TauCeti.apply_eq_of_forall_apply_add_smul_sub_eq`). If
+  $`u (c + a \cdot (z - c)) = u z` for a scalar $`a` with $`\|a\| < 1` and $`u` is continuous at the
+  fixed point $`c`, then $`u` is constantly $`u(c)`: the iterates $`c + a^n \cdot (z - c)` tend to
+  $`c`.
 
-For maps of the Riemann sphere `OnePoint ℂ` fixing `∞` these exclude translations and scalings of
-modulus other than `1` from the reparametrizations that fix a nonconstant map.
+For maps of the Riemann sphere $`\mathbb{C} \cup \{\infty\}` (the one-point compactification of
+$`\mathbb{C}`) fixing $`\infty` these exclude translations and scalings of modulus
+other than $`1` from the reparametrizations that fix a nonconstant map.
 -/
 
 public section
@@ -35,9 +40,9 @@ variable {V X : Type*} [NormedAddCommGroup V] [TopologicalSpace X] [T2Space X] {
 
 namespace Function.Periodic
 
-/-- **A periodic map with a limit at infinity is constant.** If `u` is periodic with a nonzero
-period `t`, that is `u (z + t) = u z`, and `u` tends to `y` along the filter of complements of
-bounded sets, then `u` is constantly `y`. -/
+/-- *A periodic map with a limit at infinity is constant.* If {lean}`u` is periodic with a nonzero
+period {lean}`t`, that is {lean}`u (z + t) = u z`, and {lean}`u` tends to {lean}`y` along the filter
+of complements of bounded sets, then {lean}`u` is constantly {lean}`y`. -/
 theorem apply_eq_of_tendsto [NormedSpace ℝ V] {t : V} (hu : Function.Periodic u t) (ht : t ≠ 0)
     {y : X} (hy : Tendsto u (Bornology.cobounded V) (𝓝 y)) (z : V) : u z = y := by
   have hn : ∀ n : ℕ, u (z + (n : ℝ) • t) = u z := fun n ↦ by
@@ -59,8 +64,9 @@ end Function.Periodic
 
 namespace TauCeti
 
-/-- **A self-similar map is constant.** If `u (c + a • (z - c)) = u z` for all `z`, with
-`‖a‖ < 1`, and `u` is continuous at the fixed point `c`, then `u` is constantly `u c`. -/
+/-- *A self-similar map is constant.* If {lean}`u (c + a • (z - c)) = u z` for all {lean}`z`, with
+$`\|a\| < 1`, and {lean}`u` is continuous at the fixed point {lean}`c`, then {lean}`u` is constantly
+{lean}`u c`. -/
 theorem apply_eq_of_forall_apply_add_smul_sub_eq {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 V]
     {c : V} {a : 𝕜} (ha : ‖a‖ < 1) (hu : ∀ z, u (c + a • (z - c)) = u z)
     (huc : ContinuousAt u c) (z : V) : u z = u c := by

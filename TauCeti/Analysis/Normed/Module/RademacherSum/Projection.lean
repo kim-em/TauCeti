@@ -12,11 +12,13 @@ import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 
+set_option doc.verso true
+
 /-!
 # Change of exponent for bounded Rademacher projections
 
 Uniform boundedness of the first-order Rademacher projections on finite cubes is independent
-of the exponent in `(1, ∞)`. This is the exponent independence in the definition of
+of the exponent in $`(1, \infty)`. This is the exponent independence in the definition of
 K-convexity. Kahane's inequality compares the moments of the output, which is a Rademacher
 sum. Transposition under the integral pairing transfers a bound to the real continuous dual
 at the conjugate exponent, without identifying the full dual of a Bochner space.
@@ -26,7 +28,7 @@ restriction of scalars. Neither completeness nor reflexivity of the fibre is req
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 309–311.
 -/
 
@@ -133,7 +135,7 @@ theorem eLpNorm_rademacherProjection_le_of_exponent_le
           (eLpNorm_le_eLpNorm_of_exponent_le (f := f) (μ := uniformOn Set.univ) hpq)))
 
 /-- Uniform boundedness of the Rademacher projections is independent of the exponent in
-`(1, ∞)`. Thus K-convexity can be tested at any one exponent in this interval. -/
+$`(1, \infty)`. Thus K-convexity can be tested at any one exponent in this interval. -/
 theorem exists_uniform_rademacherProjection_bound_iff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p q : ℝ≥0∞}
     (hp : 1 < p) (hq : 1 < q) (hptop : p ≠ ∞) (hqtop : q ≠ ∞) :

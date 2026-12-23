@@ -10,6 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 
+set_option doc.verso true
+
 /-!
 # Matrix bounds for real Gaussian sums
 
@@ -23,7 +25,7 @@ where a triangle-inequality argument would not apply.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, Gaussian matrix comparison.
 -/
 

@@ -15,52 +15,57 @@ import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Normed.Module.Dual.NullSequence
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.NullSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The approximation property and approximation of compact operators
 
-Grothendieck's characterization of the approximation property: a Banach space `E` over `ℝ` or
-`ℂ` has the approximation property exactly when every compact operator `T : F →L[𝕜] E` from a
-Banach space `F` is an operator-norm limit of bounded finite-rank operators.
+Grothendieck's characterization of the approximation property: a Banach space $`E` over
+$`\mathbb{R}` or $`\mathbb{C}` has the approximation property exactly when every compact operator
+$`T \colon F \to E` from a Banach space $`F` is an operator-norm limit of bounded
+finite-rank operators.
 
-The forward implication holds for every source space: approximating the identity of `E` on the
-compact closure of the image of the unit ball by a finite-rank operator `S` makes `S ∘ T`
-uniformly close to `T`.
+The forward implication holds for every source space: approximating the identity of $`E` on the
+compact closure of the image of the unit ball by a finite-rank operator $`S` makes $`S \circ T`
+uniformly close to $`T`.
 
-For the converse, let `K ⊆ E` be compact. By Grothendieck's compactness lemma
-(`TotallyBounded.exists_tendsto_zero_subset_closure_convexHull`), `K` lies in the closed convex
-hull of a null sequence `x`. Factoring `x n = r n • s n • v n` with three null factors, the
-operator `T : a ↦ ∑ aₙ sₙ vₙ` on `ℓ¹` is compact and sends the null sequence `r n • eₙ` to `x`.
-It induces an injective compact operator `J` on the Banach space `Y = ℓ¹ ⧸ ker T`, the
-compact-disk space of the construction, and `x = J ∘ y` for a null sequence `y` in `Y`. If `J` is
-a limit of finite-rank operators `G`, it remains to replace `G` by an operator of the form
-`S ∘ J`, uniformly along `y`. This is a duality argument in `c₀`: a functional on `c₀`
-annihilating the sequences `(ψ (J (y n)))ₙ` for all `ψ ∈ E*` is given by some `a ∈ ℓ¹`, and it
-annihilates `(φ (y n))ₙ` for every `φ ∈ Y*`, because `J (∑ aₙ • yₙ) = 0` and `J` is injective.
-Convexity then carries the estimates from `y` to its closed convex hull, hence to `K`. Indexing
-`ℓ¹` by `ULift ℕ` places `Y` in the universe of the source spaces.
+For the converse, let $`K \subseteq E` be compact. By Grothendieck's compactness lemma
+({name}`TotallyBounded.exists_tendsto_zero_subset_closure_convexHull`), $`K` lies in the closed
+convex hull of a null sequence $`x`. Factoring $`x n = r n \cdot s n \cdot v n` with three null
+factors, the operator $`T : a \mapsto \sum a_n s_n v_n` on $`\mathcal{l}^1` is compact and sends the
+null sequence $`r n \cdot e_n` to $`x`. It induces an injective compact operator $`J` on the Banach
+space $`Y = \mathcal{l}^1 / \ker T`, the compact-disk space of the construction, and
+$`x = J \circ y` for a null sequence $`y` in $`Y`. If $`J` is a limit of finite-rank operators $`G`,
+it remains to replace $`G` by an operator of the form $`S \circ J`, uniformly along $`y`. This is a
+duality argument in $`c_0`: a functional on $`c_0` annihilating the sequences $`(\psi (J (y n)))_n`
+for all $`\psi \in E^*` is given by some $`a \in \mathcal{l}^1`, and it annihilates
+$`(\varphi (y n))_n` for every $`\varphi \in Y^*`, because $`J(\sum a_n \cdot y_n) = 0` and $`J` is
+injective. Convexity then carries the estimates from $`y` to its closed convex hull, hence to $`K`.
+Indexing $`\mathcal{l}^1` by {lean}`ULift ℕ` places $`Y` in the universe of the source spaces.
 
-The compact operator on `ℓ¹` is `TauCeti.exists_isCompactOperator_apply_eq`, and the duality
-step is `TauCeti.exists_forall_norm_sub_lt_of_finiteDimensional`; both live in general modules
-below approximation-property theory.
+The compact operator on $`\mathcal{l}^1` is {name}`TauCeti.exists_isCompactOperator_apply_eq`, and
+the duality step is {name}`TauCeti.exists_forall_norm_sub_lt_of_finiteDimensional`; both live in
+general modules below approximation-property theory.
 
 ## Main statements
 
-* `TauCeti.HasApproximationProperty.mem_closure_setOf_hasFiniteRange`: on a space with the
+* {forward}`TauCeti.HasApproximationProperty.mem_closure_setOf_hasFiniteRange`: on a space with the
   approximation property, every compact operator into it is a limit of finite-rank operators.
-* `TauCeti.exists_hasFiniteRange_forall_norm_sub_lt_of_mem_closure`: if an injective operator
-  `J` out of a Banach space is a limit of finite-rank operators, the identity is approximated by
-  finite-rank operators uniformly on the closed convex hull of `J ∘ y` for each null sequence
-  `y`.
-* `TauCeti.hasApproximationProperty_iff_forall_isCompactOperator`: Grothendieck's
+* {forward}`TauCeti.exists_hasFiniteRange_forall_norm_sub_lt_of_mem_closure`: if an injective
+  operator $`J` out of a Banach space is a limit of finite-rank operators, the identity is
+  approximated by finite-rank operators uniformly on the closed convex hull of $`J \circ y` for each
+  null sequence $`y`.
+* {forward}`TauCeti.hasApproximationProperty_iff_forall_isCompactOperator`: Grothendieck's
   characterization of the approximation property by compact operators.
 
 ## References
 
-* A. Grothendieck, *Produits tensoriels topologiques et espaces nucléaires*, Mem. Amer. Math.
-  Soc. **16** (1955).
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Theorem 3.4.32.
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces I*, Theorem 1.e.4.
+* A. Grothendieck, _Produits tensoriels topologiques et espaces nucléaires_, Mem. Amer. Math.
+  Soc. *16* (1955).
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Theorem 3.4.32.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces I_, Theorem 1.e.4.
 -/
 
 public section
@@ -105,9 +110,10 @@ section RCLike
 variable {𝕜 E Y : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
 
-/-- Let `J : Y →L[𝕜] E` be injective, with `Y` complete, and an operator-norm limit of bounded
-finite-rank operators. For every null sequence `y` in `Y`, the identity of `E` is approximated
-by bounded finite-rank operators uniformly on the closed convex hull of `J ∘ y`. -/
+/-- Let {lean}`J : Y →L[𝕜] E` be injective, with {lean}`Y` complete, and an operator-norm limit of
+bounded finite-rank operators. For every null sequence {lean}`y` in {lean}`Y`, the identity of
+{lean}`E` is approximated by bounded finite-rank operators uniformly on the closed convex hull of
+$`J \circ y`. -/
 theorem exists_hasFiniteRange_forall_norm_sub_lt_of_mem_closure [NormedSpace ℝ E]
     [IsScalarTower ℝ 𝕜 E] {J : Y →L[𝕜] E} (hJ : Function.Injective J)
     (hJc : J ∈ closure {R : Y →L[𝕜] E | (R : Y →ₗ[𝕜] E).HasFiniteRange}) {y : ℕ → Y}
@@ -161,13 +167,13 @@ end RCLike
 
 universe u v w
 
-/-- **Grothendieck's characterization of the approximation property.** A Banach space `E` over
-`ℝ` or `ℂ` has the approximation property exactly when every compact operator into `E` from a
-Banach space is an operator-norm limit of bounded finite-rank operators.
+/-- *Grothendieck's characterization of the approximation property.* A Banach space {lean}`E` over
+$`\mathbb{R}` or $`\mathbb{C}` has the approximation property exactly when every compact operator
+into {lean}`E` from a Banach space is an operator-norm limit of bounded finite-rank operators.
 
 The source spaces range over any universe containing that of the scalar field. For the forward
 implication with an arbitrary source space, see
-`HasApproximationProperty.mem_closure_setOf_hasFiniteRange`. -/
+{name}`HasApproximationProperty.mem_closure_setOf_hasFiniteRange`. -/
 theorem hasApproximationProperty_iff_forall_isCompactOperator {𝕜 : Type u} {E : Type v}
     [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] :
     HasApproximationProperty 𝕜 E ↔

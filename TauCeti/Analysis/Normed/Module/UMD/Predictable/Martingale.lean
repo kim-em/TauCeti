@@ -15,13 +15,15 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Basic.ENNReal.Approximation
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable contractions on general martingales
 
-For `1 ≤ p < ∞`, a UMD cube bound controls predictable scalar contractions with the same constant,
-including a coefficient measurable at the initial level acting on the initial value.
-The path may be a martingale on a cover, the measure may be infinite, and only the
-initial conditioning measure must be sigma-finite. No terminal Lᵖ assumption is needed.
+For $`1 \le p < \infty`, a UMD cube bound controls predictable scalar contractions with the same
+constant, including a coefficient measurable at the initial level acting on the initial value. The
+path may be a martingale on a cover, the measure may be infinite, and only the initial conditioning
+measure must be sigma-finite. No terminal Lᵖ assumption is needed.
 
 Finite-range predictable phase estimates extend to contractions by grouping the
 increments according to the finitely many values of their coefficients. Joint simple
@@ -29,7 +31,7 @@ approximation of the path and its multiplied increments then preserves the const
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2 and 4.4, pp. 300–301 and 324–328.
 -/
 
@@ -83,11 +85,11 @@ private theorem CubeBound.eLpNorm_scalarTransform_predictable_le_add_error
       _ = _ := by simp [add_mul, add_comm]
   exact (eLpNorm_le_mul_add_of_approx hp (hfg n le_rfl).le herr htest).trans_eq (by ring)
 
-/-- For `1 ≤ p < ∞`, a UMD cube bound controls every predictable scalar contraction with the same
-constant, including its initial coefficient. The path may be a martingale on a cover
-on an infinite measure space; only the initial conditioning measure must be sigma-finite.
-No Lᵖ membership assumption is needed. Almost-everywhere predictability and essential
-coefficient bounds are required only through the terminal time. -/
+/-- For $`1 \le p < \infty`, a UMD cube bound controls every predictable scalar contraction with the
+same constant, including its initial coefficient. The path may be a martingale on a cover on an
+infinite measure space; only the initial conditioning measure must be sigma-finite. No Lᵖ membership
+assumption is needed. Almost-everywhere predictability and essential coefficient bounds are required
+only through the terminal time. -/
 theorem CubeBound.eLpNorm_scalarTransform_predictable_le_of_martingaleOnCover
     [SigmaFinite (μ.trim (F.le 0))] (hC : CubeBound 𝕜 E p C)
     (hf : MartingaleOnCover f F μ) (hp : 1 ≤ p) (hptop : p ≠ ∞)

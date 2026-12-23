@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.Multiplier.DoubleCentralizer
 
+set_option doc.verso true
+
 /-!
 # Extending essential Banach modules to multipliers
 
-A bounded multiplicative action `π : A →L[𝕜] (E →L[𝕜] E)` whose ranges span a dense
-subspace extends uniquely to a unital bounded representation of `𝓜(𝕜, A)`, provided
-`A` has a bounded left approximate identity. The action need not be contractive,
-and `E` need not be a Hilbert space. The extension satisfies
-`π'(m) (π(a) x) = π(m.fst a) x` and `‖π'(m)‖ ≤ C * ‖π‖ * ‖m‖`.
+A bounded multiplicative action $`\pi`, a continuous $`\mathbb{k}`-linear map from $`A` to the
+continuous $`\mathbb{k}`-linear operators on $`E`, whose ranges span a dense subspace extends
+uniquely to a unital bounded representation of $`\mathcal{M}(\mathbb{k}, A)`, provided $`A` has a
+bounded left approximate identity. The action need not be contractive, and $`E` need not be a
+Hilbert space. The extension satisfies $`\pi'(m)(\pi(a)(x)) = \pi(m_1(a))(x)`, where $`m_1` is the
+first component ({name}`Prod.fst`) of $`m`, and $`\|\pi'(m)\| \le C \cdot \|\pi\| \cdot \|m\|`.
 These identities also show that bounded intertwiners extend to the multiplier actions.
 
-The construction uses `DoubleCentralizer.exists_clm_tendsto_fst`. Its algebraic
-assembly generalizes the Hilbert-space construction in
-`NonUnitalStarAlgHom.multiplierExtension`.
+The construction uses {name}`DoubleCentralizer.exists_clm_tendsto_fst`. Its algebraic assembly
+generalizes the Hilbert-space construction in
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate")}`NonUnitalStarAlgHom.multiplierExtension`.
 
 ## References
 
-* M. A. Rieffel, *C⋆-algebras*, Math 208 lectures, UC Berkeley, Spring 2008,
+* M. A. Rieffel, _C⋆-algebras_, Math 208 lectures, UC Berkeley, Spring 2008,
   notes by T. Johnson-Freyd, p. 38.
 -/
 
@@ -113,7 +116,7 @@ theorem tendsto_multiplierExtension_apply (m : 𝓜(𝕜, A)) (x : E) :
       (𝓝 (π.multiplierExtension hmul hdense hC hl m x)) :=
   (multiplierOp_spec π hmul hdense hC hl m).2 x
 
-/-- The extension has norm bound `C * ‖π‖`; no contractivity of the action is assumed. -/
+/-- The extension has norm bound $`C \cdot \|\pi\|`; no contractivity of the action is assumed. -/
 theorem norm_multiplierExtension_le (m : 𝓜(𝕜, A)) :
     ‖π.multiplierExtension hmul hdense hC hl m‖ ≤ C * ‖π‖ * ‖m‖ := by
   have hC0 : 0 ≤ C := (norm_nonneg hC.exists.choose).trans hC.exists.choose_spec

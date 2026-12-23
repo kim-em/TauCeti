@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Basic
 public import TauCeti.Probability.Martingale.PaleyWalsh.FiniteRepresentability
 
+set_option doc.verso true
+
 /-!
 # Optimal UMD bounds and finite representability
 
 Every admissible finite Paley–Walsh phase bound passes to a finitely representable space
 without changing the constant. Consequently finite representability decreases the optimal
-constant `TauCeti.UMD.beta`. This is the local stability principle used when testing UMD
+constant {name}`TauCeti.UMD.beta`. This is the local stability principle used when testing UMD
 against finite-dimensional subspaces.
 
 A dense linear isometric embedding preserves the optimal constant, even when its source is
@@ -24,7 +26,7 @@ nontrivially normed scalar field.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 307–309.
 -/
 

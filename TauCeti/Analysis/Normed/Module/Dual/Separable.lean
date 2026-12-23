@@ -10,26 +10,29 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Topology.Algebra.Module.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
 import TauCeti.Analysis.Normed.Operator.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces with a separable dual
 
 A real or complex normed space whose dual is separable is itself separable. The converse fails:
-`ℓ¹` is separable while its dual `ℓ^∞` is not. For Hilbert spaces the converse holds, by the Riesz
-isometry (`TauCeti.separableSpace_strongDual`).
+$`\mathcal{l}^1` is separable while its dual $`\mathcal{l}^{\infty}` is not. For Hilbert spaces the
+converse holds, by the Riesz isometry ({forward}`TauCeti.separableSpace_strongDual`).
 
 Separability of the dual is the hypothesis of the theorem that separable dual spaces have the
 Radon–Nikodým property. Its proof tests dual-valued functions against a countable dense subset of
 the predual, whose existence is the theorem proved here.
 
-A separable dual has a countable norming set `t` in the closed unit ball of the predual
-(`TopologicalSpace.IsSeparable.exists_countable_norming`). A functional vanishing on the closed
-span of `t` therefore has norm zero; by the Hahn–Banach theorem this closed span is the whole
-space.
+A separable dual has a countable norming set $`t` in the closed unit ball of the predual
+({name}`TopologicalSpace.IsSeparable.exists_countable_norming`). A functional vanishing on the
+closed span of $`t` therefore has norm zero; by the Hahn–Banach theorem this closed span is the
+whole space.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
   2011, Theorem 3.26.
 -/
 

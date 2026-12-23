@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Group.Seminorm
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Short generators of an image of a product of differences
 
-Let `L` be the additive subgroup of integral vectors and let a family of additive seminorms
-measure their sizes. A list of endomorphisms preserving `L` and contracting these seminorms up to
-reindexing gives a product of difference operators `1 - T`. Each difference at most doubles a
+Let $`L` be the additive subgroup of integral vectors and let a family of additive seminorms
+measure their sizes. A list of endomorphisms preserving $`L` and contracting these seminorms up to
+reindexing gives a product of difference operators $`1 - T`. Each difference at most doubles a
 uniform seminorm bound, so the image of the product has short integral generators with a factor
 of four per operator in squared size. Additive seminorms allow observations obtained by conjugating
 coordinates by a field automorphism, without assuming they are continuous or complex-linear.
 
-This is the quantitative step in `New.Data.isShort_ramifyingOp` and
-`New.Data.span_isShort_ramifiedSourceForms_eq_top` in `New/UpperBound/Size/ShortColumns.lean`
-of lsernau/grh-lean at `72fead1`, where the endomorphisms are right translations.
+This is the quantitative step in the source's lemma that the ramifying operator is short and the
+source's lemma that the short ramified source forms span the whole space in
+[New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/UpperBound/Size/ShortColumns.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), where the
+endomorphisms are right translations.
 -/
 
 public section
@@ -59,8 +63,8 @@ theorem AddSubgroup.mem_and_seminorm_list_prod_one_sub_le {R V ι : Type*} [Semi
 
 namespace TauCeti
 
-/-- Apply a product of `1 - T` to short integral generators. Its range is spanned by integral
-vectors whose squared seminorms are bounded by the original bound times `4 ^ l.length`.
+/-- Apply a product of $`1 - T` to short integral generators. Its range is spanned by integral
+vectors whose squared seminorms are bounded by the original bound times {lean}`4 ^ l.length`.
 The product is ordered; no commutativity or finite-order condition is needed. -/
 theorem span_short_list_prod_one_sub_eq_range {R V ι : Type*} [Semiring R] [AddCommGroup V]
     [Module R V] {L : AddSubgroup V} {p : ι → AddGroupSeminorm V} {l : List (Module.End R V)}

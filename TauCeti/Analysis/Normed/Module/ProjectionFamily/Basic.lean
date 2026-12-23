@@ -9,22 +9,26 @@ public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.Analysis.Normed.Group.InfiniteSum
 public import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unconditional decompositions by projections
 
-A `TauCeti.ProjectionFamily` consists of pairwise annihilating continuous linear projections,
-with no restriction on the dimensions of their ranges. Its finite sums satisfy the intersection
-law. The family is unconditional when these sums converge to the identity at every vector.
+A {forward}`TauCeti.ProjectionFamily` consists of pairwise annihilating continuous linear
+projections, with no restriction on the dimensions of their ranges. Its finite sums satisfy the
+intersection law. The family is unconditional when these sums converge to the identity at every
+vector.
 
-`TauCeti.ProjectionFamily.unconditional_iff_dense_and_bounded` characterizes this property by
-density of the finite sums of ranges and a uniform bound on the finite projections. This is the
+{forward}`TauCeti.ProjectionFamily.unconditional_iff_dense_and_bounded` characterizes this property
+by density of the finite sums of ranges and a uniform bound on the finite projections. This is the
 operator form of the unconditional decomposition criterion, used to construct multipliers of
 decompositions such as the Banach-valued Haar decomposition.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 273–275.
 -/
 

@@ -11,35 +11,41 @@ public import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import TauCeti.Analysis.Normed.Module.Alternating.Basic
 import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternatization of wedges with a linear family of forms
 
-For a continuous linear family `f` of `k`-forms, a fixed `l`-form `ψ` and a fixed continuous
-bilinear pairing `μ`, alternatizing the family `v ↦ f v ∧ ψ` gives `alternatizeUncurryFin f ∧ ψ`,
-and alternatizing `v ↦ φ ∧ g v` for a fixed `k`-form `φ` gives
-`(-1) ^ k • φ ∧ alternatizeUncurryFin g`. Applied to the derivatives of two families of forms,
-these are the two terms of the Leibniz rule `d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for the
-exterior derivative. The degrees `k + 1 + l` and `k + (l + 1)` are identified with `k + l + 1`
-by `Fin.cast`.
+For a continuous linear family $`f` of $`k`-forms, a fixed $`l`-form $`\psi` and a fixed continuous
+bilinear pairing $`\mu`, alternatizing the family $`v \mapsto f v \land \psi` gives
+$`\operatorname{alternatizeUncurryFin}(f) \land \psi`, and alternatizing
+$`v \mapsto \varphi \land g v` for a fixed $`k`-form $`\varphi` gives
+$`(-1)^k \cdot \varphi \land \operatorname{alternatizeUncurryFin}(g)`. Applied to the derivatives of
+two families of forms, these are the two terms of the Leibniz rule
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \cdot \varphi \land d\psi` for the exterior
+derivative. The degrees $`k + 1 + l` and $`k + (l + 1)` are identified with $`k + l + 1` by
+{name}`Fin.cast`.
 
-Both sides are expanded as signed sums over permutations. The alternatization of `f` is itself
-such a sum (`ContinuousAlternatingMap.factorial_smul_alternatizeUncurryFin_apply`), and the nested
+Both sides are expanded as signed sums over permutations. The alternatization of $`f` is itself such
+a sum ({name}`ContinuousAlternatingMap.factorial_smul_alternatizeUncurryFin_apply`), and the nested
 alternatization is absorbed into the outer one
-(`TauCeti.sum_sign_smul_sum_sign_smul_eq_card_nsmul`). The wedge normalization follows John M. Lee,
-*Introduction to Smooth Manifolds*, second edition, Chapter 14.
+({name}`TauCeti.sum_sign_smul_sum_sign_smul_eq_card_nsmul`). The wedge normalization follows John M.
+Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 14.
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.alternatizeUncurryFin_pairedWedgeCLM_flip_comp_apply`: the identity
-  for `v ↦ f v ∧ ψ`.
-* `ContinuousAlternatingMap.alternatizeUncurryFin_pairedWedgeCLM_comp_apply`: the identity for
-  `v ↦ φ ∧ g v`.
-* `ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply`: alternatizing `v ↦ a v • ψ`
-  for a covector `a` valued in a seminormed real algebra gives the wedge `a ∧ ψ`, paired through
-  the bounded coefficient action compatible with the real module structures.
-* `ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply_eq_wedge`: the same identity
-  for a real-valued form `ψ`, stated with the real wedge.
+* {forward}`ContinuousAlternatingMap.alternatizeUncurryFin_pairedWedgeCLM_flip_comp_apply`: the
+  identity for $`v \mapsto f v \land \psi`.
+* {forward}`ContinuousAlternatingMap.alternatizeUncurryFin_pairedWedgeCLM_comp_apply`: the identity
+  for $`v \mapsto \varphi \land g v`.
+* {forward}`ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply`: alternatizing
+  $`v \mapsto a v \cdot \psi` for a covector $`a` valued in a seminormed real algebra gives the
+  wedge $`a \land \psi`, paired through the bounded coefficient action compatible with the real
+  module structures.
+* {forward}`ContinuousAlternatingMap.alternatizeUncurryFin_smulRight_apply_eq_wedge`: the same
+  identity for a real-valued form $`\psi`, stated with the real wedge.
 -/
 
 public section
@@ -84,9 +90,10 @@ private theorem pairedWedge_alternatizeUncurryFin_left_apply (μ : F₁ →L[ℝ
   push_cast
   field_simp
 
-/-- Alternatizing the linear family `v ↦ f v ∧ ψ` gives the wedge of the alternatization of `f`
-with `ψ`. This is the algebraic identity behind the first term of the Leibniz rule
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ`. -/
+/-- Alternatizing the linear family $`v \mapsto f v \land \psi` gives the wedge of the
+alternatization of {lean}`f` with {lean}`ψ`. This is the algebraic identity behind the first term of
+the Leibniz rule $`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \cdot \varphi \land d\psi`.
+-/
 theorem alternatizeUncurryFin_pairedWedgeCLM_flip_comp_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (f : E →L[ℝ] E [⋀^Fin k]→L[ℝ] F₁) (ψ : E [⋀^Fin l]→L[ℝ] F₂) (v : Fin (k + l + 1) → E) :
     alternatizeUncurryFin (((pairedWedgeCLM μ).flip ψ).comp f) v =
@@ -140,9 +147,10 @@ private theorem pairedWedge_alternatizeUncurryFin_right_apply (μ : F₁ →L[�
   push_cast
   field_simp
 
-/-- Alternatizing the linear family `v ↦ φ ∧ g v` gives `(-1) ^ k` times the wedge of `φ` with the
-alternatization of `g`, for a `k`-form `φ`. This is the algebraic identity behind the second term
-of the Leibniz rule `d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ`. -/
+/-- Alternatizing the linear family $`v \mapsto \varphi \land g v` gives $`(-1)^k` times the wedge
+of {lean}`φ` with the alternatization of {lean}`g`, for a {lean}`k`-form {lean}`φ`. This is the
+algebraic identity behind the second term of the Leibniz rule
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \cdot \varphi \land d\psi`. -/
 theorem alternatizeUncurryFin_pairedWedgeCLM_comp_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (φ : E [⋀^Fin k]→L[ℝ] F₁) (g : E →L[ℝ] E [⋀^Fin l]→L[ℝ] F₂) (v : Fin (k + l + 1) → E) :
     alternatizeUncurryFin ((pairedWedgeCLM μ φ).comp g) v =
@@ -183,12 +191,16 @@ theorem alternatizeUncurryFin_pairedWedgeCLM_comp_apply (μ : F₁ →L[ℝ] F�
   congr 4 <;> funext i <;> congr 2
   exacts [(hcast₁ i).symm, (hcast₂ i).symm]
 
-/-- Alternatizing the linear family `v ↦ a v • ψ` for a covector `a` with values in a seminormed
-algebra `𝕜` over `ℝ` with a bounded action on the coefficients of `ψ` gives the wedge `a ∧ ψ` of
-`a`, regarded as a one-form, with `ψ`, paired by scalar multiplication. For `𝕜 = ℝ` this identifies
-the term `dc ∧ ω` in the Leibniz rule `TauCeti.extDerivWithin_function_smul` with the paired wedge;
-for `𝕜 = ℂ` it covers complex covectors such as the coordinate forms `dz_j` acting on
-complex-valued forms. The degree `1 + l` is identified with `l + 1` by `Fin.cast`. -/
+/-- Alternatizing the linear family $`v \mapsto a v \cdot \psi` for a covector {lean}`a` with values
+in a seminormed algebra {lean}`𝕜` over $`\mathbb{R}` with a bounded action on the coefficients of
+{lean}`ψ` gives the wedge $`a \land \psi` of {lean}`a`, regarded as a one-form, with {lean}`ψ`,
+paired by scalar multiplication. For $`\mathbb{k} = \mathbb{R}` this identifies the term
+$`dc \land \omega` in the Leibniz rule
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.Basic")}`TauCeti.extDerivWithin_function_smul`
+with the paired wedge; for $`\mathbb{k} = \mathbb{C}` it covers complex covectors such as the
+coordinate forms $`dz_j` acting on complex-valued forms. The degree $`1 + l` is identified with
+$`l + 1` by {name}`Fin.cast`.
+-/
 theorem alternatizeUncurryFin_smulRight_apply {𝕜 : Type*} [SeminormedRing 𝕜] [NormedAlgebra ℝ 𝕜]
     [Module 𝕜 F₂] [IsBoundedSMul 𝕜 F₂] [IsScalarTower ℝ 𝕜 F₂]
     (a : E →L[ℝ] 𝕜) (ψ : E [⋀^Fin l]→L[ℝ] F₂)
@@ -207,9 +219,9 @@ theorem alternatizeUncurryFin_smulRight_apply {𝕜 : Type*} [SeminormedRing �
     Fin.ext (by simp)
   simp [h₀, h₁, Perm.sign_permCongr]
 
-/-- Alternatizing the linear family `v ↦ a v • ψ` of real-valued forms, for a covector `a`, gives
-the real wedge `a ∧ ψ` of `a`, regarded as a one-form, with `ψ`. The degree `1 + l` is identified
-with `l + 1` by `Fin.cast`. -/
+/-- Alternatizing the linear family $`v \mapsto a v \cdot \psi` of real-valued forms, for a covector
+{lean}`a`, gives the real wedge $`a \land \psi` of {lean}`a`, regarded as a one-form, with
+{lean}`ψ`. The degree $`1 + l` is identified with $`l + 1` by {name}`Fin.cast`. -/
 theorem alternatizeUncurryFin_smulRight_apply_eq_wedge (a : E →L[ℝ] ℝ) (ψ : E [⋀^Fin l]→L[ℝ] ℝ)
     (v : Fin (l + 1) → E) :
     alternatizeUncurryFin (a.smulRight ψ) v =

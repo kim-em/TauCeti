@@ -10,38 +10,42 @@ public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 import TauCeti.Analysis.LocallyConvex.Mazur
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coercivity of a positive quadratic form from weak compactness
 
-Let `B` be a bounded bilinear form on a reflexive real normed space `X`, and `V` a closed subspace
-of `X`. Suppose that the quadratic form `p ↦ B p p`
+Let $`B` be a bounded bilinear form on a reflexive real normed space $`X`, and $`V` a closed
+subspace of $`X`. Suppose that the quadratic form $`p \mapsto B p p`
 
-* is positive at every nonzero `p ∈ V`;
-* is weakly sequentially lower semicontinuous along sequences in `V`;
-* keeps a positive `liminf` along every sequence of unit vectors of `V` that tends weakly to `0`.
+* is positive at every nonzero $`p \in V`;
+* is weakly sequentially lower semicontinuous along sequences in $`V`;
+* keeps a positive $`\liminf` along every sequence of unit vectors of $`V` that tends weakly to
+  $`0`.
 
-Then `B` is coercive on `V`: there is `c > 0` with `c ‖p‖ ^ 2 ≤ B p p` for every `p ∈ V`
-(`TauCeti.exists_pos_mul_norm_sq_le_apply_self`).
+Then $`B` is coercive on $`V`: there is $`c > 0` with $`c \|p\|^2 \le B p p` for every $`p \in V`
+({forward}`TauCeti.exists_pos_mul_norm_sq_le_apply_self`).
 
 The two semicontinuity conditions are designed for forms such as the second variation
-`‖∇p‖₂² + ω ‖p‖₂² - ∫ W p²`, with `ω > 0`, of the action of a nonlinear Schrödinger equation at a
-profile, where the potential `W` tends to `0` at infinity: the last term is weakly sequentially
-continuous on `H¹`, and the rest is weakly lower semicontinuous and bounded below by a positive
-multiple of the squared `H¹` norm. They are assumption (B3) of the abstract stability theory of
-Grillakis, Shatah and Strauss in the form given by Ohta, where this lemma turns strict positivity of
-the second variation under constraints into coercivity.
+$`\|\nabla p\|_2^2 + \omega \|p\|_2^2 - \int W p^2`, with $`\omega > 0`, of the action of a
+nonlinear Schrödinger equation at a profile, where the potential $`W` tends to $`0` at infinity: the
+last term is weakly sequentially continuous on $`H^1`, and the rest is weakly lower semicontinuous
+and bounded below by a positive multiple of the squared $`H^1` norm. They are assumption (B3) of the
+abstract stability theory of Grillakis, Shatah and Strauss in the form given by Ohta, where this
+lemma turns strict positivity of the second variation under constraints into coercivity.
 
-The proof is by contradiction: unit vectors `p_n ∈ V` with `B p_n p_n < 1 / (n + 1)` have a weakly
-convergent subsequence, by reflexivity. A zero weak limit contradicts the third condition, and a
-nonzero one, which lies in `V` because closed subspaces are weakly closed, contradicts the first
-two.
+The proof is by contradiction: unit vectors $`p_n \in V` with $`B p_n p_n < 1 / (n + 1)` have a
+weakly convergent subsequence, by reflexivity. A zero weak limit contradicts the third condition,
+and a nonzero one, which lies in $`V` because closed subspaces are weakly closed, contradicts the
+first two.
 
 ## References
 
-* M. Ohta, *Instability of bound states for abstract nonlinear Schrödinger equations*,
+* M. Ohta, _Instability of bound states for abstract nonlinear Schrödinger equations_,
   J. Funct. Anal. 261 (2011), 90–110, assumption (B3).
-* M. I. Weinstein, *Modulational stability of ground states of nonlinear Schrödinger equations*,
+* M. I. Weinstein, _Modulational stability of ground states of nonlinear Schrödinger equations_,
   SIAM J. Math. Anal. 16 (1985), 472–491, Proposition 2.7.
 -/
 
@@ -53,8 +57,8 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The `liminf` of a sequence `B (u n) (u n)` of unit vectors with `B (u n) (u n) < 1 / (n + 1)`
-along a subsequence is nonpositive. -/
+/-- The {name}`liminf` of a sequence {lean}`fun n ↦ B (u n) (u n)` of unit vectors with
+{lean}`∀ n : ℕ, B (u n) (u n) < 1 / (n + 1)` along a subsequence is nonpositive. -/
 private theorem liminf_apply_self_nonpos {B : X →L[ℝ] X →L[ℝ] ℝ} {u : ℕ → X}
     (hu : ∀ n, ‖u n‖ = 1) (hB : ∀ n, B (u n) (u n) < 1 / (n + 1)) {σ : ℕ → ℕ}
     (hσ : StrictMono σ) :
@@ -72,11 +76,12 @@ private theorem liminf_apply_self_nonpos {B : X →L[ℝ] X →L[ℝ] ℝ} {u : 
   refine (hB (σ n)).le.trans ((one_div_le_one_div_of_le (by positivity) ?_).trans hN.le)
   exact_mod_cast Nat.succ_le_succ (hn.trans (hσ.id_le n))
 
-/-- **Coercivity from strict positivity and weak compactness.** Let `B` be a bounded bilinear form
-on a reflexive real normed space and `V` a closed subspace. If `B p p > 0` for every nonzero
-`p ∈ V`, if `p ↦ B p p` is weakly sequentially lower semicontinuous along sequences in `V`, and if
-`liminf B (u n) (u n) > 0` for every sequence of unit vectors `u n ∈ V` tending weakly to `0`,
-then there is `c > 0` with `c ‖p‖ ^ 2 ≤ B p p` for every `p ∈ V`. -/
+/-- *Coercivity from strict positivity and weak compactness.* Let {lean}`B` be a bounded bilinear
+form on a reflexive real normed space and {lean}`V` a closed subspace. If $`B(p, p) > 0` for every
+nonzero $`p \in V`, if $`p \mapsto B p p` is weakly sequentially lower semicontinuous along
+sequences in {lean}`V`, and if $`\liminf(B, u(n), u(n)) > 0` for every sequence of unit vectors
+$`u n \in V` tending weakly to $`0`, then there is $`c > 0` with $`c \|p\|^2 \le B p p` for every
+$`p \in V`. -/
 theorem exists_pos_mul_norm_sq_le_apply_self
     (hX : Surjective (inclusionInDoubleDual ℝ X)) {B : X →L[ℝ] X →L[ℝ] ℝ} {V : Submodule ℝ X}
     (hV : IsClosed (V : Set X)) (hpos : ∀ p ∈ V, p ≠ 0 → 0 < B p p)

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Topology.Semicontinuity.Lindelof
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Normed.Operator.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norming subsets of the continuous dual
@@ -16,27 +19,27 @@ import TauCeti.Analysis.Normed.Operator.Norming
 On a separable subset of a seminormed space, any prescribed family of continuous linear
 functionals recovering the norm has a countable subfamily with the same property.
 The family need not be norm separable, and the space need not be complete.
-The extraction uses Mathlib's `exists_countable_lowerSemicontinuous_isLUB`.
+The extraction uses Mathlib's {name}`exists_countable_lowerSemicontinuous_isLUB`.
 This is useful for reducing scalar measurability tests to countably many functions.
 Applied to the differences of points of a separable set in a real or complex normed space, it
 gives a sequence of functionals of norm at most one separating the points of that set
-(`TopologicalSpace.IsSeparable.exists_seq_dual_injOn`).
+({forward}`TopologicalSpace.IsSeparable.exists_seq_dual_injOn`).
 
 On a compact set, finitely many functionals detect all vectors outside a given norm ball
-(`IsCompact.exists_finset_dual_detect_norm`). This allows scalar convergence tests to control
-norm tails when the laws are uniformly tight.
+({forward}`IsCompact.exists_finset_dual_detect_norm`). This allows scalar convergence tests to
+control norm tails when the laws are uniformly tight.
 
 A finite-dimensional subspace of a real or complex normed space has a finite norming set of
-functionals in the dual unit ball, with any prescribed loss `A > 1`
-(`Submodule.exists_finset_strongDual_norming`). This is the dual form of the operator statement
-`Submodule.exists_finset_norming`, applied in the bidual.
+functionals in the dual unit ball, with any prescribed loss $`A > 1`
+({forward}`Submodule.exists_finset_strongDual_norming`). This is the dual form of the operator
+statement {name}`Submodule.exists_finset_norming`, applied in the bidual.
 
-A norming subspace of the dual also admits, for each `t < 1`, a choice of norm-one-bounded
-functionals almost attaining the norm at every point (`TauCeti.exists_norming_selection`).
+A norming subspace of the dual also admits, for each $`t < 1`, a choice of norm-one-bounded
+functionals almost attaining the norm at every point ({forward}`TauCeti.exists_norming_selection`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, especially Corollary 1.1.10.
 -/
 
@@ -127,7 +130,7 @@ theorem TopologicalSpace.IsSeparable.exists_seq_dual_injOn {F : Type*} [NormedAd
 
 variable (𝕜) in
 /-- On a compact set, finitely many functionals from the dual unit ball detect every vector
-whose norm is at least `ε`, with any threshold `c < ε`. -/
+whose norm is at least {lean}`ε`, with any threshold $`c < \varepsilon`. -/
 theorem IsCompact.exists_finset_dual_detect_norm {K : Set E} (hK : IsCompact K)
     {c ε : ℝ} (hc : c < ε) :
     ∃ s : Finset (StrongDual 𝕜 E), (∀ φ ∈ s, ‖φ‖ ≤ 1) ∧
@@ -160,7 +163,7 @@ section Finite
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- A finite-dimensional subspace of a normed space has a finite norming set of functionals in
-the dual unit ball, with any loss `A > 1`. This also covers the zero subspace. -/
+the dual unit ball, with any loss $`A > 1`. This also covers the zero subspace. -/
 theorem Submodule.exists_finset_strongDual_norming (F : Submodule 𝕜 E) [FiniteDimensional 𝕜 F]
     {A : ℝ} (hA : 1 < A) :
     ∃ t : Finset (StrongDual 𝕜 E), (∀ g ∈ t, ‖g‖ ≤ 1) ∧ ∀ x ∈ F, ∃ g ∈ t, ‖x‖ ≤ A * ‖g x‖ := by
@@ -182,8 +185,8 @@ namespace TauCeti
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
   {Y : Submodule 𝕜 (StrongDual 𝕜 X)}
 
-/-- A norming subspace `Y` admits, for each `t < 1`, a choice of functionals `ψ c ∈ Y` of norm
-at most one with `t ‖c‖ ≤ ‖ψ c c‖`, and `ψ 0 = 0`. -/
+/-- A norming subspace {lean}`Y` admits, for each $`t < 1`, a choice of functionals $`\psi c \in Y`
+of norm at most one with $`t \|c\| \le \|\psi c c\|`, and $`\psi 0 = 0`. -/
 theorem exists_norming_selection
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {t : ℝ} (ht : t < 1) :
     ∃ ψ : X → StrongDual 𝕜 X, ψ 0 = 0 ∧ ∀ c, ψ c ∈ Y ∧ ‖ψ c‖ ≤ 1 ∧ t * ‖c‖ ≤ ‖ψ c c‖ := by

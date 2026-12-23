@@ -14,12 +14,14 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.SeqCompact
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import Mathlib.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso true
+
 /-!
 # Triangular sequences and nonreflexivity
 
-A nonreflexive Banach space admits sequences `x n` and `f n` in the closed unit balls
-of the space and its continuous dual, and a real number `θ > 0`, such that
-`f i (x j) = θ` for `i ≤ j` and `f i (x j) = 0` for `j < i`.
+A nonreflexive Banach space admits sequences $`x_n` and $`f_n` in the closed unit balls
+of the space and its continuous dual, and a real number $`\theta > 0`, such that
+$`f_i(x_j) = \theta` for $`i \le j` and $`f_i(x_j) = 0` for $`j < i`.
 These exact triangular arrays provide a countable obstruction to weak compactness,
 as used in the proof of James's compactness theorem. They do not by themselves
 assert the existence of a functional which fails to attain its norm.
@@ -35,7 +37,7 @@ then Helly's finite interpolation lemma, first in the dual and then in the space
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.9
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.9
   (triangular sequences in the proof of James's theorem).
 -/
 
@@ -183,7 +185,7 @@ theorem not_surjective_inclusionInDoubleDual_of_exists_seq_dual_triangular
       (fun n ↦ mem_image_of_mem _ (mem_closedBall_zero_iff.2 (hx n)))
   exact not_tendsto_subseq_toWeakSpace_of_dual_triangular hθ hf hdiag hzero hσ y hlim
 
-/-- **Triangular sequence criterion for nonreflexivity.** A Banach space is nonreflexive
+/-- *Triangular sequence criterion for nonreflexivity.* A Banach space is nonreflexive
 if and only if its unit ball and dual unit ball admit an exact triangular evaluation
 array with a fixed positive entry. -/
 theorem not_surjective_inclusionInDoubleDual_iff_exists_seq_dual_triangular [CompleteSpace E] :
@@ -197,7 +199,7 @@ theorem not_surjective_inclusionInDoubleDual_iff_exists_seq_dual_triangular [Com
   exact not_surjective_inclusionInDoubleDual_of_exists_seq_dual_triangular
     (by exact_mod_cast hθ.ne' : (θ : 𝕜) ≠ 0) ⟨1, hx⟩ ⟨1, hf⟩ hdiag hzero
 
-/-- **Separable reduction of nonreflexivity.** Every nonreflexive Banach space contains
+/-- *Separable reduction of nonreflexivity.* Every nonreflexive Banach space contains
 a closed separable subspace which is itself nonreflexive. -/
 theorem exists_isClosed_isSeparable_not_surjective_inclusionInDoubleDual [CompleteSpace E]
     (hE : ¬ Surjective (inclusionInDoubleDual 𝕜 E)) :

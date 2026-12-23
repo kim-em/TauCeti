@@ -11,19 +11,21 @@ public import TauCeti.Data.Fin.Basic
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
+set_option doc.verso true
+
 /-!
 # Norm estimates and interior products of paired wedges
 
-The paired wedge is `ContinuousAlternatingMap.pairedWedge`. This file proves its binomial
+The paired wedge is {name}`ContinuousAlternatingMap.pairedWedge`. This file proves its binomial
 operator-norm bound on real seminormed spaces and its interior-product antiderivation rule on
-normed spaces, using Mathlib's `ContinuousAlternatingMap.curryLeft`.
+normed spaces, using Mathlib's {name}`ContinuousAlternatingMap.curryLeft`.
 
 The normalization is the signed-permutation sum divided by the two input factorials, so the
 interior-product rule has unit constants.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Lemma 14.13.
 -/
 
@@ -90,7 +92,7 @@ private lemma norm_pairedWedge_apply_le {k l : ℕ} (mu : F₁ →L[ℝ] F₂ �
       rw [← hchoose]
       ring
 
-/-- The norm of the paired wedge is bounded by the number of `(k, l)`-shuffles times the norms of
+/-- The norm of the paired wedge is bounded by the number of $`(k, l)`-shuffles times the norms of
 the pairing and the two forms. -/
 theorem norm_pairedWedge_le {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (phi : E [⋀^Fin k]→L[ℝ] F₁) (psi : E [⋀^Fin l]→L[ℝ] F₂) :
@@ -108,11 +110,13 @@ variable {E F₁ F₂ F₃ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F₃] [NormedSpace ℝ F₃]
   {k l : ℕ}
 
-/-- The interior product is an antiderivation of degree `-1` for the paired wedge:
-`ι_v (φ ∧ ψ) = ι_v φ ∧ ψ + (-1) ^ (k + 1) φ ∧ ι_v ψ` for a `(k + 1)`-form `φ`, where the interior
-product `ι_v` is `ContinuousAlternatingMap.curryLeft`. The degree `k + (l + 1)` of the first term
-is identified with `k + 1 + l` by `Fin.cast`. The coefficient spaces are normed because Mathlib's
-`curryLeft` requires a normed target, both for the input forms and for their paired wedge. -/
+/-- The interior product is an antiderivation of degree $`-1` for the paired wedge:
+$`\iota_v (\varphi \land \psi) = \iota_v \varphi \land \psi + (-1)^{k + 1} \varphi \land \iota_v \psi`
+for a $`(k + 1)`-form $`\varphi`, where the interior product $`\iota_v` is
+{name}`ContinuousAlternatingMap.curryLeft`. The degree $`k + (l + 1)` of the first term is
+identified with $`k + 1 + l` by {name}`Fin.cast`. The coefficient spaces are normed because
+Mathlib's {name}`curryLeft` requires a normed target, both for the input forms and for their paired
+wedge. -/
 theorem curryLeft_pairedWedge (mu : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (phi : E [⋀^Fin (k + 1)]→L[ℝ] F₁) (psi : E [⋀^Fin (l + 1)]→L[ℝ] F₂) (v : E)
     (w : Fin (k + 1 + l) → E) :

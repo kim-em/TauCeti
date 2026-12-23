@@ -9,50 +9,56 @@ public import Mathlib.Analysis.Normed.Lp.lpHolder
 import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuous dual of `ℓᵖ`
+# The continuous dual of $`\mathcal{l}^p`
 
-Let `p` and `q` be Hölder conjugate exponents with `q < ∞`. Over real or complex scalars, the
-pairing `∑' i, a i * x i` identifies `ℓᵖ` with the continuous dual of `ℓ^q`, isometrically. The
-inverse records the values of a functional on the unit coordinate vectors. This covers both the
-identification `(ℓ¹)* = ℓ∞` (for `q = 1`) and the reflexive range `(ℓ^q)* = ℓᵖ` for
-`1 < q < ∞`. The index type is arbitrary, including empty and uncountable types; no enumeration
-is chosen.
+Let $`p` and $`q` be Hölder conjugate exponents with $`q < \infty`. Over real or complex scalars,
+the pairing $`\sum_i a_i x_i` identifies $`\mathcal{l}^p` with the continuous dual of
+$`\mathcal{l}^q`, isometrically. The inverse records the values of a functional on the unit
+coordinate vectors. This covers both the identification $`(\mathcal{l}^1)^* = \mathcal{l}^\infty`
+(for $`q = 1`) and the reflexive range $`(\mathcal{l}^q)^* = \mathcal{l}^p` for $`1 < q < \infty`.
+The index type is arbitrary, including empty and uncountable types; no enumeration is chosen.
 
-`lp.dualEquiv` uses Mathlib's `lp.dualPairing` for the pairing, whose norm bound is Hölder's
-inequality, and the coordinate expansion `ContinuousLinearMap.hasSum_smul_lp_single` of
-continuous linear maps on `ℓ^q`. The pairing is bilinear, including over complex scalars: the
-coefficients of a functional are its values on coordinate vectors, without conjugation.
+{forward}`lp.dualEquiv` uses Mathlib's {name}`lp.dualPairing` for the pairing, whose norm bound is
+Hölder's inequality, and the coordinate expansion {name}`ContinuousLinearMap.hasSum_smul_lp_single`
+of continuous linear maps on $`\mathcal{l}^q`. The pairing is bilinear, including over complex
+scalars: the coefficients of a functional are its values on coordinate vectors, without conjugation.
 
-This identification describes the dual of the sequence spaces `ℓ^q` and makes its norm and the
-action of its functionals accessible through coordinates. For `q = 1` the norm of a functional,
-and more generally of any continuous linear map from ℓ¹ to a normed space, is the supremum of the
-norms of its values on the unit coordinate vectors
-(`ContinuousLinearMap.norm_eq_ciSup_norm_lp_single`, in `TauCeti.Analysis.Normed.Lp.Basic`).
+This identification describes the dual of the sequence spaces $`\mathcal{l}^q` and makes its norm
+and the action of its functionals accessible through coordinates. For $`q = 1` the norm of a
+functional, and more generally of any continuous linear map from ℓ¹ to a normed space, is the
+supremum of the norms of its values on the unit coordinate vectors
+({name}`ContinuousLinearMap.norm_eq_ciSup_norm_lp_single`, in
+{module}`TauCeti.Analysis.Normed.Lp.Basic`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.sum_norm_lp_single_rpow_le`: for `p < ∞`, the coordinate values of a
-  functional on `ℓ^q` have finite partial sums of `p`-th powers of norms bounded by the `p`-th
-  power of its norm.
-* `ContinuousLinearMap.memℓp_lp_single`: the coordinate values of a functional on `ℓ^q` form an
-  `ℓᵖ` family.
-* `ContinuousLinearMap.norm_le_opNorm_of_forall_eq_lp_single`: an `ℓᵖ` family of coordinate
-  values of a functional on `ℓ^q` has norm at most the norm of the functional.
-* `lp.sum_norm_rpow_le_of_forall_norm_sum_mul_le`: for `p < ∞`, finitely many coefficients
-  `zᵢ` whose pairing `c ↦ ∑ cᵢ zᵢ` is bounded by `B ‖c‖_q` on `ℓ^q` have
-  `∑ ‖zᵢ‖ ^ p ≤ B ^ p`.
-* `lp.exists_memℓp_and_norm_le_of_forall_norm_sum_mul_le`: a real family dominated by such
-  coefficients, `‖xᵢ‖ ≤ A ‖zᵢ‖`, lies in `ℓᵖ` with norm at most `A B`, also for `p = ∞`.
-* `lp.dualEquiv`: the isometric equivalence `ℓᵖ ≃ₗᵢ (ℓ^q)*`.
-* `ContinuousLinearMap.norm_rpow_eq_tsum_norm_lp_single_rpow`: for `1 < q < ∞`, the `p`-th
-  power of the norm of a functional on `ℓ^q` is the sum of the `p`-th powers of the norms of its
-  coordinate values.
+* {forward}`ContinuousLinearMap.sum_norm_lp_single_rpow_le`: for $`p < \infty`, the coordinate
+  values of a functional on $`\mathcal{l}^q` have finite partial sums of $`p`-th powers of norms
+  bounded by the $`p`-th power of its norm.
+* {forward}`ContinuousLinearMap.memℓp_lp_single`: the coordinate values of a functional on
+  $`\mathcal{l}^q` form an $`\mathcal{l}^p` family.
+* {forward}`ContinuousLinearMap.norm_le_opNorm_of_forall_eq_lp_single`: an $`\mathcal{l}^p` family
+  of coordinate values of a functional on $`\mathcal{l}^q` has norm at most the norm of the
+  functional.
+* {forward}`lp.sum_norm_rpow_le_of_forall_norm_sum_mul_le`: for $`p < \infty`, finitely many
+  coefficients $`z_i` whose pairing $`c \mapsto \sum c_i z_i` is bounded by $`B \|c\|_q` on
+  $`\mathcal{l}^q` have $`\sum \|z_i\|^p \le B^p`.
+* {forward}`lp.exists_memℓp_and_norm_le_of_forall_norm_sum_mul_le`: a real family dominated by such
+  coefficients, $`\|x_i\| \le A \|z_i\|`, lies in $`\mathcal{l}^p` with norm at most $`A B`, also
+  for $`p = \infty`.
+* {forward}`lp.dualEquiv`: the isometric equivalence $`\mathcal{l}^p \simeq_{li} (\mathcal{l}^q)^*`.
+* {forward}`ContinuousLinearMap.norm_rpow_eq_tsum_norm_lp_single_rpow`: for $`1 < q < \infty`, the
+  $`p`-th power of the norm of a functional on $`\mathcal{l}^q` is the sum of the $`p`-th powers of
+  the norms of its coordinate values.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section
@@ -66,9 +72,10 @@ namespace ContinuousLinearMap
 variable {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq ι] {p q : ℝ≥0∞} [Fact (1 ≤ q)]
   [p.HolderConjugate q]
 
-/-- For `q = ∞` the coordinate values of a continuous linear functional `f` on `ℓ∞` at the unit
-coordinate vectors `eᵢ` satisfy `∑ i ∈ s, ‖f eᵢ‖ ≤ ‖f‖` on every finite set `s`: restrict `f` to
-`c₀(ι)`. -/
+/-- For $`q = \infty` the coordinate values of a continuous linear functional {lean}`f` on
+$`\mathcal{l}^\infty` at the unit coordinate vectors $`e_i` satisfy
+$`\sum_{i \in s} \|f(e_i)\| \le \|f\|` on every finite set {lean}`s`: restrict {lean}`f` to
+$`c_0(\iota)`. -/
 private theorem sum_norm_lp_single_top_le (f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) ∞))
     (s : Finset ι) : ∑ i ∈ s, ‖f (lp.single ∞ i 1)‖ ≤ ‖f‖ := by
   let _ : TopologicalSpace ι := ⊥
@@ -87,9 +94,9 @@ private theorem sum_norm_lp_single_top_le (f : StrongDual 𝕜 (lp (fun _ : ι �
     (f.opNorm_comp_le J).trans (mul_le_of_le_one_right (norm_nonneg f) hJ1)
   exact h.trans h2
 
-/-- For Hölder conjugate exponents `p` and `q` with `p < ∞`, the values of a continuous linear
-functional `f` on `ℓ^q` at the unit coordinate vectors `eᵢ` satisfy
-`∑ i ∈ s, ‖f eᵢ‖ ^ p ≤ ‖f‖ ^ p` on every finite set `s`. -/
+/-- For Hölder conjugate exponents {lean}`p` and {lean}`q` with $`p < \infty`, the values of a
+continuous linear functional {lean}`f` on $`\mathcal{l}^q` at the unit coordinate vectors $`e_i`
+satisfy $`\sum_{i \in s} \|f(e_i)\|^p \le \|f\|^p` on every finite set {lean}`s`. -/
 theorem sum_norm_lp_single_rpow_le (hp : p ≠ ∞) (f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) q))
     (s : Finset ι) :
     ∑ i ∈ s, ‖f (lp.single q i 1)‖ ^ p.toReal ≤ ‖f‖ ^ p.toReal := by
@@ -143,16 +150,17 @@ theorem sum_norm_lp_single_rpow_le (hp : p ≠ ∞) (f : StrongDual 𝕜 (lp (fu
         rw [← Real.rpow_mul hv₀.le, h.symm.sub_one_mul_conj, hv]
     _ ≤ ‖f‖ ^ p.toReal := Real.rpow_le_rpow (by positivity) hle hp₀.le
 
-/-- For Hölder conjugate exponents `p` and `q`, the coordinate values `f eᵢ` of a continuous linear
-functional `f` on `ℓ^q` form an `ℓᵖ` family. -/
+/-- For Hölder conjugate exponents {lean}`p` and {lean}`q`, the coordinate values $`f e_i` of a
+continuous linear functional {lean}`f` on $`\mathcal{l}^q` form an $`\mathcal{l}^p` family. -/
 theorem memℓp_lp_single (f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) q)) :
     Memℓp (fun i ↦ f (lp.single q i 1)) p := by
   rcases eq_or_ne p ∞ with rfl | hp
   · exact memℓp_infty f.bddAbove_range_norm_apply_lp_single
   · exact memℓp_gen' (f.sum_norm_lp_single_rpow_le hp)
 
-/-- For Hölder conjugate exponents `p` and `q`, an `ℓᵖ` family `a` whose entries are the coordinate
-values `f eᵢ` of a continuous linear functional `f` on `ℓ^q` has norm at most `‖f‖`. -/
+/-- For Hölder conjugate exponents {lean}`p` and {lean}`q`, an $`\mathcal{l}^p` family {lean}`a`
+whose entries are the coordinate values $`f e_i` of a continuous linear functional {lean}`f` on
+$`\mathcal{l}^q` has norm at most $`\|f\|`. -/
 theorem norm_le_opNorm_of_forall_eq_lp_single (f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) q))
     (a : lp (fun _ : ι ↦ 𝕜) p) (ha : ∀ i, a i = f (lp.single q i 1)) : ‖a‖ ≤ ‖f‖ := by
   rcases eq_or_ne p ∞ with rfl | hp
@@ -169,9 +177,10 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fa
   [p.HolderConjugate q]
 
 omit [Fact (1 ≤ p)] in
-/-- **Finite sums of coefficients bounded by duality.** For Hölder conjugate exponents `p` and
-`q` with `p < ∞`, if the pairing `c ↦ ∑ i ∈ s, cᵢ zᵢ` with finitely many coefficients `zᵢ`
-satisfies `‖∑ i ∈ s, cᵢ zᵢ‖ ≤ B ‖c‖_q` for every `c ∈ ℓ^q`, then `∑ i ∈ s, ‖zᵢ‖ ^ p ≤ B ^ p`. -/
+/-- *Finite sums of coefficients bounded by duality.* For Hölder conjugate exponents {lean}`p` and
+{lean}`q` with $`p < \infty`, if the pairing $`c \mapsto \sum_{i \in s} c_i z_i` with finitely many
+coefficients $`z_i` satisfies $`\left\|\sum_{i \in s} c_i z_i\right\| \le B \|c\|_q` for every
+$`c \in \mathcal{l}^q`, then $`\sum_{i \in s} \|z_i\|^p \le B^p`. -/
 theorem sum_norm_rpow_le_of_forall_norm_sum_mul_le (hp : p ≠ ∞) (s : Finset ι)
     (z : ι → 𝕜) {B : ℝ} (hB : 0 ≤ B)
     (h : ∀ c : lp (fun _ : ι ↦ 𝕜) q, ‖∑ i ∈ s, c i * z i‖ ≤ B * ‖c‖) :
@@ -195,9 +204,10 @@ theorem sum_norm_rpow_le_of_forall_norm_sum_mul_le (hp : p ≠ ∞) (s : Finset 
         exact LinearMap.mkContinuous_norm_le _ hB _
 
 omit [Fact (1 ≤ p)] in
-/-- **Coordinates controlled by a bounded pairing.** For Hölder conjugate exponents `p` and `q`,
-let `zᵢ` be coefficients whose finite pairings `c ↦ ∑ i ∈ s, cᵢ zᵢ` are bounded by `B ‖c‖_q` on
-`ℓ^q`. Then every real family `x` with `‖xᵢ‖ ≤ A ‖zᵢ‖` lies in `ℓᵖ`, with norm at most `A B`. -/
+/-- *Coordinates controlled by a bounded pairing.* For Hölder conjugate exponents {lean}`p` and
+{lean}`q`, let $`z_i` be coefficients whose finite pairings $`c \mapsto \sum_{i \in s} c_i z_i` are
+bounded by $`B \|c\|_q` on $`\mathcal{l}^q`. Then every real family {lean}`x` with
+$`\|x_i\| \le A \|z_i\|` lies in $`\mathcal{l}^p`, with norm at most $`A B`. -/
 theorem exists_memℓp_and_norm_le_of_forall_norm_sum_mul_le {x : ι → ℝ} (z : ι → 𝕜) {A B : ℝ}
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hxz : ∀ i, ‖x i‖ ≤ A * ‖z i‖)
     (h : ∀ (s : Finset ι) (c : lp (fun _ : ι ↦ 𝕜) q), ‖∑ i ∈ s, c i * z i‖ ≤ B * ‖c‖) :
@@ -226,8 +236,9 @@ theorem exists_memℓp_and_norm_le_of_forall_norm_sum_mul_le {x : ι → ℝ} (z
 
 variable (𝕜 ι p q)
 
-/-- The isometric duality between `ℓᵖ` and the continuous dual of `ℓ^q`, for Hölder conjugate
-exponents `p` and `q` with `q < ∞`. It sends `a` to the functional `x ↦ ∑' i, a i * x i`. -/
+/-- The isometric duality between $`\mathcal{l}^p` and the continuous dual of $`\mathcal{l}^q`, for
+Hölder conjugate exponents {lean}`p` and {lean}`q` with $`q < \infty`. It sends $`a` to the
+functional $`x \mapsto \sum_i a_i x_i`. -/
 def dualEquiv (hq : q ≠ ∞) :
     lp (fun _ : ι ↦ 𝕜) p ≃ₗᵢ[𝕜] StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) q) := by
   classical
@@ -259,7 +270,7 @@ theorem dualEquiv_apply (hq : q ≠ ∞) (a : lp (fun _ : ι ↦ 𝕜) p) (x : l
 
 variable [DecidableEq ι]
 
-/-- On a coordinate vector, the functional of an `ℓᵖ` family is multiplication by that
+/-- On a coordinate vector, the functional of an $`\mathcal{l}^p` family is multiplication by that
 coordinate. -/
 @[simp]
 theorem dualEquiv_apply_single (hq : q ≠ ∞) (a : lp (fun _ : ι ↦ 𝕜) p) (i : ι) (z : 𝕜) :
@@ -281,8 +292,9 @@ namespace ContinuousLinearMap
 variable {𝕜 ι : Type*} [RCLike 𝕜] [DecidableEq ι] {p q : ℝ≥0∞} [Fact (1 ≤ q)]
   [p.HolderConjugate q]
 
-/-- For Hölder conjugate exponents `1 < p, q < ∞`, the `p`-th power of the norm of a functional
-on `ℓ^q` is the sum of the `p`-th powers of the norms of its coordinate values. -/
+/-- For Hölder conjugate exponents $`1 < p, q < \infty`, the {lean}`p`-th power of the norm of a
+functional on $`\mathcal{l}^q` is the sum of the {lean}`p`-th powers of the norms of its coordinate
+values. -/
 theorem norm_rpow_eq_tsum_norm_lp_single_rpow (hp : p ≠ ∞) (hq : q ≠ ∞)
     (f : StrongDual 𝕜 (lp (fun _ : ι ↦ 𝕜) q)) :
     ‖f‖ ^ p.toReal = ∑' i, ‖f (lp.single q i 1)‖ ^ p.toReal := by

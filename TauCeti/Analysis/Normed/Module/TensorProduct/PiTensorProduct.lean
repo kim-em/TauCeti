@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Normed
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary and finite-family projective tensor products
 
-The projective tensor product of a family indexed by `Unit ⊕ Unit` is isometrically the binary
-projective tensor product of its two factors. Combining this identification with the norm
-comparison identifies the locally convex completed construction on two normed factors with
-`CompletedProjectiveTensor`. The comparison preserves pure tensors, including after completion.
+The projective tensor product of a family indexed by {lean}`Unit ⊕ Unit` is isometrically the binary
+projective tensor product of its two factors. Combining this identification with the norm comparison
+identifies the locally convex completed construction on two normed factors with
+{forward_lean (ns := TauCeti.ProjectiveTensor)}`CompletedProjectiveTensor`. The comparison preserves
+pure tensors, including after completion.
 
-The algebraic identification uses Mathlib's `PiTensorProduct.tmulEquivDep` and
-`PiTensorProduct.subsingletonEquiv`. The seminorm bounds come from the maximality of the two
+The algebraic identification uses Mathlib's {name}`PiTensorProduct.tmulEquivDep` and
+{name}`PiTensorProduct.subsingletonEquiv`. The seminorm bounds come from the maximality of the two
 projective seminorms; no separation or completeness hypothesis on the factors is needed.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, §2.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, §2.1.
 -/
 
 public section

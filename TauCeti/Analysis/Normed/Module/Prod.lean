@@ -14,29 +14,35 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Round balls and linear maps on a product of normed spaces
 
-The norm of a product `E × F` of seminormed groups is the maximum of the coordinate norms, whose
-balls are boxes. Coordinates `z = (q, p)` of `ℂⁿ = ℝⁿ × ℝⁿ`, as in symplectic normal forms, call
-instead for the round balls `‖q‖² + ‖p‖² < r²`. This file records that these sets are convex, so
-in particular preconnected. That they form a basis of neighbourhoods of the origin is
-`TauCeti.exists_setOf_norm_fst_sq_add_norm_snd_sq_lt_subset` in
-`TauCeti.Analysis.Normed.Group.Prod`, as it needs no module structure.
+The norm of a product $`E \times F` of seminormed groups is the maximum of the coordinate norms,
+whose balls are boxes. Coordinates $`z = (q, p)` of
+$`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n`, as in symplectic normal forms, call instead for
+the round balls $`\|q\|^2 + \|p\|^2 < r^2`. This file records that these sets are convex, so in
+particular preconnected. That they form a basis of neighbourhoods of the origin is
+{name (scope := "TauCeti.Analysis.Normed.Group.Prod")}`TauCeti.exists_setOf_norm_fst_sq_add_norm_snd_sq_lt_subset`
+in {module -checked}`TauCeti.Analysis.Normed.Group.Prod`, as it needs no module structure.
 
-A continuous linear map `A : 𝕜 × E → C` onto a finite-dimensional space, injective on `𝕜 × W₀`,
-does not vanish on the direction `(1, 0)`. A continuous linear form `ℓ` normalizing `A (1, 0)`
-eliminates the first coordinate, and a continuous projection `Q` onto a complement of the line of
-`A (1, 0)` then leaves an onto map `E → C'` whose kernel meets `W₀` only in `0`. This is the linear
-algebra of solving `ℓ ∘ H = 0` for a scalar parameter and cutting the solutions by `Q ∘ H = 0`.
+A continuous linear map $`A : \mathbb{k} \times E \to C` onto a finite-dimensional space, injective
+on $`\mathbb{k} \times W_0`, does not vanish on the direction $`(1, 0)`. A continuous linear form
+$`\mathcal{l}` normalizing $`A(1, 0)` eliminates the first coordinate, and a continuous projection
+$`Q` onto a complement of the line of $`A(1, 0)` then leaves an onto map $`E \to C'` whose kernel
+meets $`W_0` only in $`0`. This is the linear algebra of solving $`\mathcal{l} \circ H = 0` for a
+scalar parameter and cutting the solutions by $`Q \circ H = 0`.
 
 ## Main results
 
-* `TauCeti.convex_setOf_norm_fst_sq_add_norm_snd_sq_lt`: the set `‖z.1‖² + ‖z.2‖² < c` is
-  convex.
-* `ContinuousLinearMap.exists_range_comp_prod_eq_top_and_disjoint_ker`: the normalizing form and
-  the projection eliminating the first coordinate of an onto map `𝕜 × E → C`.
+* {forward}`TauCeti.convex_setOf_norm_fst_sq_add_norm_snd_sq_lt`: the set
+  $`\|z_1\|^2 + \|z_2\|^2 < c` is convex.
+* {forward}`ContinuousLinearMap.exists_range_comp_prod_eq_top_and_disjoint_ker`: the normalizing
+  form and the projection eliminating the first coordinate of an onto map
+  $`\mathbb{k} \times E \to C`.
 -/
 
 public section
@@ -45,7 +51,7 @@ namespace TauCeti
 
 open Set
 
-/-- The round ball `‖z.1‖² + ‖z.2‖² < c` of a product of real normed spaces is convex. -/
+/-- The round ball $`\|z_1\|^2 + \|z_2\|^2 < c` of a product of real normed spaces is convex. -/
 theorem convex_setOf_norm_fst_sq_add_norm_snd_sq_lt {E F : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] [SeminormedAddCommGroup F] [NormedSpace ℝ F] (c : ℝ) :
     Convex ℝ {z : E × F | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < c} := by
@@ -60,12 +66,13 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- **Projecting away the first coordinate.** Let `A : 𝕜 × E → C` be onto, and injective on
-`𝕜 × W₀`. Normalize the direction `A (1, 0)` by a linear form `ℓ`, project it away by a map `Q`
-onto a complement `C'` of its line, and let `D v = -ℓ (A (0, v))`, the derivative of the first
-coordinate along the zero set of `ℓ ∘ A`. Then `v ↦ Q (A (D v, v))` is onto `C'`, so its kernel
-has dimension `dim E + 1 - dim C`, and its kernel meets `W₀` only in `0`; moreover `Q` and `ℓ`
-vanish together only at `0`. -/
+/-- *Projecting away the first coordinate.* Let $`A : \mathbb{k} \times E \to C` be onto, and
+injective on $`\mathbb{k} \times W_0`. Normalize the direction {lean}`A (1, 0)` by a linear form
+$`\mathcal{l}`, project it away by a map $`Q` onto a complement $`C'` of its line, and let
+$`D v = -\mathcal{l} (A (0, v))`, the derivative of the first coordinate along the zero set of
+$`\mathcal{l} \circ A`. Then $`v \mapsto Q(A(D(v), v))` is onto $`C'`, so its kernel has dimension
+$`\dim E + 1 - \dim C`, and its kernel meets {lean}`W₀` only in $`0`; moreover $`Q` and
+$`\mathcal{l}` vanish together only at $`0`. -/
 theorem exists_range_comp_prod_eq_top_and_disjoint_ker {𝕜 E C : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [FiniteDimensional 𝕜 E] [NormedAddCommGroup C] [NormedSpace 𝕜 C] [FiniteDimensional 𝕜 C]

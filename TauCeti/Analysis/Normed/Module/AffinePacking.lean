@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 
+set_option doc.verso true
+
 /-!
 # Packing in an affine translate
 
@@ -23,8 +25,8 @@ namespace Submodule
 
 open Metric Set
 
-/-- A set of diameter at most `R` whose distinct points are at distance at least `δ > 0` is
-finite if all differences lie in `V`. The exponent in the packing bound is `dim V`. -/
+/-- A set of diameter at most {lean}`R` whose distinct points are at distance at least $`\delta > 0`
+is finite if all differences lie in {lean}`V`. The exponent in the packing bound is $`\dim V`. -/
 theorem finite_and_ncard_le_of_dist_bounds {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] (V : Submodule ℝ E) [FiniteDimensional ℝ V]
     {S : Set E} {R : NNReal} {δ : ℝ} (hδ : 0 < δ)

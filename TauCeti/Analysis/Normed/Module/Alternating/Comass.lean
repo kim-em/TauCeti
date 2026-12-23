@@ -8,20 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame comass of alternating forms
 
-The seminorm `ContinuousLinearEquiv.frameComass` measures the operator norm of the pullback of a
-real `k`-form along a continuous linear equivalence. The identity frame recovers the reference
-norm, and a change of frame distorts this seminorm by at most the `k`-th power of its operator norm.
-When the reference norm comes from a real inner product, this pulled-back operator norm is
-Federer's comass for the transported Euclidean norm. No such identification is asserted for
-an arbitrary normed space.
+The seminorm {forward}`ContinuousLinearEquiv.frameComass` measures the operator norm of the pullback
+of a real $`k`-form along a continuous linear equivalence. The identity frame recovers the reference
+norm, and a change of frame distorts this seminorm by at most the $`k`-th power of its operator
+norm. When the reference norm comes from a real inner product, this pulled-back operator norm is
+Federer's comass for the transported Euclidean norm. No such identification is asserted for an
+arbitrary normed space.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §1.8.1 (comass).
+* H. Federer, _Geometric Measure Theory_, §1.8.1 (comass).
 -/
 
 public section
@@ -35,9 +38,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ}
 
 local notation "Form" => E [⋀^Fin k]→L[ℝ] ℝ
 
-/-- The pullback operator norm `φ ↦ ‖φ ∘ A‖` as a seminorm on alternating forms.
-If the reference norm is Euclidean and `A` identifies its unit ball with the unit ball of a
-new norm, this is Federer's comass for that transported Euclidean norm. For a general normed
+/-- The pullback operator norm $`\varphi \mapsto \|\varphi \circ A\|` as a seminorm on alternating
+forms. If the reference norm is Euclidean and {lean}`A` identifies its unit ball with the unit ball
+of a new norm, this is Federer's comass for that transported Euclidean norm. For a general normed
 space it is only the pulled-back operator norm. -/
 def frameComass (A : E ≃L[ℝ] E) : Seminorm ℝ Form :=
   (normSeminorm ℝ Form).comp (compContinuousLinearMapCLM A.toContinuousLinearMap).toLinearMap
@@ -51,8 +54,8 @@ def frameComass (A : E ≃L[ℝ] E) : Seminorm ℝ Form :=
   ext φ
   simp
 
-/-- The operator norm of the change of frame controls its action on the comass of `k`-forms
-by its `k`-th power. -/
+/-- The operator norm of the change of frame controls its action on the comass of {lean}`k`-forms
+by its {lean}`k`-th power. -/
 theorem frameComass_le_mul_of_norm_comp_le (A B : E ≃L[ℝ] E) (φ : Form)
     {c : ℝ} (h : ‖A.symm.toContinuousLinearMap.comp B.toContinuousLinearMap‖ ≤ c) :
     frameComass B φ ≤ c ^ k * frameComass A φ := by

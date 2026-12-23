@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 
+set_option doc.verso true
+
 /-!
 # Reversing the endpoints of the Lions–Peetre second mean
 
-The second mean is unchanged when the two endpoints and their exponents are exchanged and
-`θ` is replaced by `1 - θ`. The corresponding mean representation is obtained by inverting
-the positive integration variable and exchanging the two coordinates of the intersection.
-Invariance of `dt / t` under inversion exchanges the weighted norms exactly.
+The second mean is unchanged when the two endpoints and their exponents are exchanged and $`\theta`
+is replaced by $`1 - \theta`. The corresponding mean representation is obtained by inverting the
+positive integration variable and exchanging the two coordinates of the intersection. Invariance of
+$`dt / t` under inversion exchanges the weighted norms exactly.
 
 This symmetry lets interpolation estimates stated with ordered endpoint exponents be used
 in either order, in particular when interpolating Fourier bounds.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3.
 -/
 
@@ -38,14 +40,14 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] (C : CompatibleCouple 𝕜 X₀ X₁ V)
 
 /-- Inverting the variable and exchanging coordinates turns the first weighted norm at
-`1 - θ` into the second weighted norm at `θ`. -/
+$`1 - \theta` into the second weighted norm at {lean}`θ`. -/
 theorem meanENormFst_interSwap_comp_inv (θ : ℝ) (p : ℝ≥0∞) (u : ℝ → C.inter) :
     C.swap.meanENormFst (1 - θ) p (fun t ↦ C.interSwap (u t⁻¹)) = C.meanENormSnd θ p u := by
   simp only [meanENormFst_def, meanENormSnd_def, interFst_interSwap]
   rw [eLpNorm_rpow_mul_comp_inv_multHaar (fun t ↦ ‖C.interSnd (u t)‖), neg_neg]
 
 /-- Inverting the variable and exchanging coordinates turns the second weighted norm at
-`1 - θ` into the first weighted norm at `θ`. -/
+$`1 - \theta` into the first weighted norm at {lean}`θ`. -/
 theorem meanENormSnd_interSwap_comp_inv (θ : ℝ) (p : ℝ≥0∞) (u : ℝ → C.inter) :
     C.swap.meanENormSnd (1 - θ) p (fun t ↦ C.interSwap (u t⁻¹)) = C.meanENormFst θ p u := by
   simp only [meanENormFst_def, meanENormSnd_def, interSnd_interSwap]
@@ -55,7 +57,7 @@ variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜
   [NormedSpace ℝ X₁] [IsScalarTower ℝ 𝕜 X₁] [ContinuousAdd V] [T1Space V]
   {C} {u : ℝ → C.inter} {x : C.SumSpace}
 
-/-- Reversing endpoints and inverting the variable carries a mean representation of `x`
+/-- Reversing endpoints and inverting the variable carries a mean representation of {lean}`x`
 to a mean representation of the same ambient element in the reversed sum space. -/
 theorem IsMeanRepresentation.interSwap_comp_inv (hu : C.IsMeanRepresentation u x) :
     C.swap.IsMeanRepresentation (fun t ↦ C.interSwap (u t⁻¹)) (C.sumSwap x) := by
@@ -89,7 +91,7 @@ private theorem secondMean_swap_le (θ : ℝ) (p₀ p₁ : ℝ≥0∞) (x : C.Su
   simpa only [meanENormFst_interSwap_comp_inv, meanENormSnd_interSwap_comp_inv, max_comm] using
     secondMean_le (θ := 1 - θ) (p₀ := p₁) (p₁ := p₀) hu.interSwap_comp_inv
 
-/-- Reversing the endpoints, exchanging the two exponents and replacing `θ` by `1 - θ`
+/-- Reversing the endpoints, exchanging the two exponents and replacing {lean}`θ` by $`1 - \theta`
 preserves the second mean exactly. No restriction on the parameters is needed. -/
 @[simp]
 theorem secondMean_swap (θ : ℝ) (p₀ p₁ : ℝ≥0∞) (x : C.SumSpace) :

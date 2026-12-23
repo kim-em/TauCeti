@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Normed.Module.Dual.Submodule
 public import TauCeti.Analysis.Normed.Module.Dual.Quotient
 public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexivity of subspaces and quotients
@@ -26,14 +29,14 @@ Hahn–Banach extension from that annihilator.
 The latter proof also applies to the seminormed quotient by a nonclosed submodule.
 
 A Banach space that embeds into a reflexive space by an antilipschitz bounded linear map is
-reflexive (`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`), since the map
-is an isomorphism onto its range, a closed subspace. Unlike uniform convexity, reflexivity is
-invariant under linear isomorphisms and so does not depend on the choice of equivalent norm; this
+reflexive ({forward}`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`), since
+the map is an isomorphism onto its range, a closed subspace. Unlike uniform convexity, reflexivity
+is invariant under linear isomorphisms and so does not depend on the choice of equivalent norm; this
 transfers it to spaces such as Sobolev spaces whose natural norm is not uniformly convex.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.6.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.6.
 -/
 
 public section

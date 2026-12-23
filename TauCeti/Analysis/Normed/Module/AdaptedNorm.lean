@@ -8,21 +8,28 @@ module
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.MulAction
 public import TauCeti.Analysis.Normed.Group.CompatibleNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making bounded scalar actions contractive
 
-For a module with an explicit action bound `‖a • x‖ ≤ C * ‖a‖ * ‖x‖`, the adapted norm
-is `sup_a ‖a • x‖ / ‖a‖`. The zero scalar contributes zero, so this is also the supremum
-over nonzero scalars. Over a norm-one ring it lies between the original norm and `C` times
-that norm, and scalar multiplication is contractive for the adapted norm. Ultrametricity
-of the original module norm is preserved. No multiplicativity of the scalar norm is needed.
+For a module with an explicit action bound $`\|a \cdot x\| \le C \cdot \|a\| \cdot \|x\|`, the
+adapted norm is $`\sup_a \|a \cdot x\| / \|a\|`. The zero scalar contributes zero, so this is also
+the supremum over nonzero scalars. Over a norm-one ring it lies between the original norm and $`C`
+times that norm, and scalar multiplication is contractive for the adapted norm. Ultrametricity of
+the original module norm is preserved. No multiplicativity of the scalar norm is needed.
 
-`adaptedAddGroupNorm` bundles this construction using the native additive norm interface.
-`adaptedNormedAddCommGroup` retains the original uniformity and topology definitionally, so
-completeness, continuity, and potential orthonormalisability transport without new instances.
-Install its contractive-action and ultrametric structures explicitly using
-`isBoundedSMul_adaptedNormedAddCommGroup` and `isUltrametricDist_adaptedNormedAddCommGroup`.
+{forward (full := TauCeti.adaptedAddGroupNorm)}`adaptedAddGroupNorm` bundles this construction using
+the native additive norm interface.
+{forward (full := TauCeti.adaptedNormedAddCommGroup)}`adaptedNormedAddCommGroup` retains the
+original uniformity and topology definitionally, so completeness, continuity, and potential
+orthonormalisability transport without new instances. Install its contractive-action and ultrametric
+structures explicitly using
+{forward (full := TauCeti.isBoundedSMul_adaptedNormedAddCommGroup)}`isBoundedSMul_adaptedNormedAddCommGroup`
+and
+{forward (full := TauCeti.isUltrametricDist_adaptedNormedAddCommGroup)}`isUltrametricDist_adaptedNormedAddCommGroup`.
 The construction applies to the zero module as well, and does not require completeness.
 -/
 

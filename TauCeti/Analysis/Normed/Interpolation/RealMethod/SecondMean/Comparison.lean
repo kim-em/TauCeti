@@ -12,43 +12,51 @@ import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.KDecompositio
 import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.KMethod
 import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.PowerFunctional
 import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The second mean and the `K`-method norm for all exponents
+# The second mean and the $`K`-method norm for all exponents
 
-Let `(X₀, X₁)` be a compatible couple of Banach spaces, `0 < θ < 1`, `1 ≤ p₀, p₁ ≤ ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`. The Lions–Peetre second mean `M(x)` with representation
-exponents `p₀`, `p₁` and the `K`-method norm `K(x) = ‖x‖_{θ,p}` satisfy
+Let $`(X_0, X_1)` be a compatible couple of Banach spaces, $`0 < \theta < 1`,
+$`1 \le p_0, p_1 \le \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. The Lions–Peetre
+second mean $`M(x)` with representation exponents $`p_0`, $`p_1` and the $`K`-method norm
+$`K(x) = \|x\|_{\theta,p}` satisfy
 
-`M(x) ≤ 12 K(x)` and `K(x) ≤ 4 max(1 / θ, 1 / (1 - θ)) M(x)`
+$`M(x) \le 12 K(x)` and $`K(x) \le 4 \max(1 / \theta, 1 / (1 - \theta)) M(x)`
 
-for every `x` in the sum space (`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm`,
-`TauCeti.CompatibleCouple.kMethodENorm_le_four_mul_max_inv_mul_secondMean`; Hytönen, van Neerven,
-Veraar and Weis, Theorem C.3.14). Hence the domain of the second mean is the real interpolation
-space `(X₀, X₁)_{θ,p}` (`TauCeti.CompatibleCouple.secondMeanDomain_eq_kMethod`), and the identity of
-the sum space is a continuous linear isomorphism between the second mean space and `(X₀, X₁)_{θ,p}`
-(`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`).
+for every $`x` in the sum space
+({forward}`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm`,
+{forward}`TauCeti.CompatibleCouple.kMethodENorm_le_four_mul_max_inv_mul_secondMean`; Hytönen, van
+Neerven, Veraar and Weis, Theorem C.3.14). Hence the domain of the second mean is the real
+interpolation space $`(X_0, X_1)_{\theta,p}`
+({forward}`TauCeti.CompatibleCouple.secondMeanDomain_eq_kMethod`), and the identity of the sum space
+is a continuous linear isomorphism between the second mean space and $`(X_0, X_1)_{\theta,p}`
+({forward}`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`).
 
-The cases were proved separately. For finite exponents, `M ≤ 12 K` is
-`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm_of_ne_top`, and
-`K ≤ 4 max(1 / θ, 1 / (1 - θ)) M` is `TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_of_le`
-when `p₀ ≤ p₁`. For `p₁ = ∞` the sharper bounds `M ≤ 4 e K`
-(`TauCeti.CompatibleCouple.secondMean_top_le_four_mul_exp_one_mul_kMethodENorm`) and
-`K ≤ 2 max(1 / θ, 1 / (1 - θ)) M` (`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_top`)
-hold. The remaining cases, `p₀ = ∞` with finite `p₁` and `p₁ < p₀`, follow by exchanging the
-endpoints: this replaces `θ` by `1 - θ` and exchanges the exponents, and it preserves both the
-second mean (`TauCeti.CompatibleCouple.secondMean_swap`) and the `K`-method norm
-(`TauCeti.CompatibleCouple.kMethodENorm_swap`), while the two constants are unchanged.
+The cases were proved separately. For finite exponents, $`M \le 12 K` is
+{name}`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm_of_ne_top`, and
+$`K \le 4 \max(1 / \theta, 1 / (1 - \theta)) M` is
+{name}`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_of_le` when $`p_0 \le p_1`. For
+$`p_1 = \infty` the sharper bounds $`M \le 4 e K`
+({name}`TauCeti.CompatibleCouple.secondMean_top_le_four_mul_exp_one_mul_kMethodENorm`) and
+$`K \le 2 \max(1 / \theta, 1 / (1 - \theta)) M`
+({name}`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_top`) hold. The remaining cases,
+$`p_0 = \infty` with finite $`p_1` and $`p_1 < p_0`, follow by exchanging the endpoints: this
+replaces $`\theta` by $`1 - \theta` and exchanges the exponents, and it preserves both the second
+mean ({name}`TauCeti.CompatibleCouple.secondMean_swap`) and the $`K`-method norm
+({name}`TauCeti.CompatibleCouple.kMethodENorm_swap`), while the two constants are unchanged.
 
-For `p₀ = p₁` the equivalence has the sharper bounds `1 / θ + 1 / (1 - θ)`
-(`TauCeti.CompatibleCouple.MeanSpace.norm_equivKMethodSpace_le_inv_add_inv`) and `1 + e`
-(`TauCeti.CompatibleCouple.MeanSpace.norm_equivKMethodSpace_symm_le_one_add_exp_one`).
+For $`p_0 = p_1` the equivalence has the sharper bounds $`1 / \theta + 1 / (1 - \theta)`
+({forward}`TauCeti.CompatibleCouple.MeanSpace.norm_equivKMethodSpace_le_inv_add_inv`) and $`1 + e`
+({forward}`TauCeti.CompatibleCouple.MeanSpace.norm_equivKMethodSpace_symm_le_one_add_exp_one`).
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3 (Theorem C.3.14).
 -/
 
@@ -65,17 +73,18 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {θ : ℝ} {p₀ p₁ p : ℝ≥0∞}
 
-/-- Exchanging the endpoints replaces `θ` by `1 - θ` and exchanges the two exponents in the
-relation `1 / p = (1 - θ) / p₀ + θ / p₁`. -/
+/-- Exchanging the endpoints replaces {lean}`θ` by $`1 - \theta` and exchanges the two exponents in
+the relation $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. -/
 private theorem inv_eq_swap (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
     p⁻¹ = ENNReal.ofReal (1 - (1 - θ)) * p₁⁻¹ + ENNReal.ofReal (1 - θ) * p₀⁻¹ := by
   rw [sub_sub_cancel, add_comm, hp]
 
-/-- **The second mean is dominated by the `K`-method norm** (Lions–Peetre; Hytönen, van Neerven,
-Veraar and Weis, Theorem C.3.14). For a compatible couple with complete sum space, `0 < θ < 1`,
-exponents `1 ≤ p₀, p₁ ≤ ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`, every element `x` of the sum
-space satisfies `secondMean θ p₀ p₁ x ≤ 12 ‖x‖_{θ,p}`; the right side is infinite unless
-`x ∈ (X₀, X₁)_{θ,p}`. -/
+/-- *The second mean is dominated by the $`K`-method norm* (Lions–Peetre; Hytönen, van Neerven,
+Veraar and Weis, Theorem C.3.14). For a compatible couple with complete sum space,
+$`0 < \theta < 1`, exponents $`1 \le p_0, p_1 \le \infty` and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, every element {lean}`x` of the sum space satisfies
+$`\operatorname{secondMean}(\theta, p_0, p_1, x) \le 12 \|x\|_{\theta,p}`; the right side is
+infinite unless $`x \in (X_0, X_1)_{\theta,p}`. -/
 theorem secondMean_le_twelve_mul_kMethodENorm [CompleteSpace C.SumSpace] (hθ : θ ∈ Ioo 0 1)
     (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (x : C.SumSpace) :
@@ -99,8 +108,8 @@ theorem secondMean_le_twelve_mul_kMethodENorm [CompleteSpace C.SumSpace] (hθ : 
 
 variable [CompleteSpace X₀] [CompleteSpace X₁]
 
-/-- The comparison `kMethodENorm_le_four_mul_max_inv_mul_secondMean` for ordered exponents
-`p₀ ≤ p₁`. -/
+/-- The comparison {forward}`kMethodENorm_le_four_mul_max_inv_mul_secondMean` for ordered exponents
+$`p_0 \le p_1`. -/
 private theorem kMethodENorm_le_four_mul_max_inv_mul_secondMean_of_le (hθ : θ ∈ Ioo 0 1)
     (hp₀ : 1 ≤ p₀) (hle : p₀ ≤ p₁)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -115,10 +124,12 @@ private theorem kMethodENorm_le_four_mul_max_inv_mul_secondMean_of_le (hθ : θ 
       (mul_le_mul' (ENNReal.ofReal_le_ofReal (by linarith)) le_rfl)
   exact kMethodENorm_le_secondMean_of_le hθ hp₀ hle hp₁_top hp x
 
-/-- **The `K`-method norm is dominated by the second mean** (Lions–Peetre; Hytönen, van Neerven,
-Veraar and Weis, Theorem C.3.14). For a compatible couple of Banach spaces, `0 < θ < 1`,
-exponents `1 ≤ p₀, p₁ ≤ ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`, every element `x` of the sum
-space satisfies `‖x‖_{θ,p} ≤ 4 max(1 / θ, 1 / (1 - θ)) secondMean θ p₀ p₁ x`. -/
+/-- *The $`K`-method norm is dominated by the second mean* (Lions–Peetre; Hytönen, van Neerven,
+Veraar and Weis, Theorem C.3.14). For a compatible couple of Banach spaces, $`0 < \theta < 1`,
+exponents $`1 \le p_0, p_1 \le \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, every
+element {lean}`x` of the sum space satisfies
+$`\|x\|_{\theta,p} \le 4 \max(1 / \theta, 1 / (1 - \theta)) \operatorname{secondMean}(\theta, p_0, p_1, x)`.
+-/
 theorem kMethodENorm_le_four_mul_max_inv_mul_secondMean (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀)
     (hp₁ : 1 ≤ p₁)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (x : C.SumSpace) :
@@ -130,9 +141,10 @@ theorem kMethodENorm_le_four_mul_max_inv_mul_secondMean (hθ : θ ∈ Ioo 0 1) (
   simpa only [sub_sub_cancel, max_comm] using kMethodENorm_le_four_mul_max_inv_mul_secondMean_of_le
     ⟨sub_pos.2 hθ.2, sub_lt_self 1 hθ.1⟩ hp₁ hle (inv_eq_swap hp) (C.sumSwap x)
 
-/-- For a compatible couple of Banach spaces, `0 < θ < 1`, exponents `1 ≤ p₀, p₁ ≤ ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, an element of the sum space has finite second mean exactly when
-it lies in the real interpolation space `(X₀, X₁)_{θ,p}`. -/
+/-- For a compatible couple of Banach spaces, $`0 < \theta < 1`, exponents
+$`1 \le p_0, p_1 \le \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, an element of the sum
+space has finite second mean exactly when it lies in the real interpolation space
+$`(X_0, X_1)_{\theta,p}`. -/
 theorem secondMean_lt_top_iff_mem_kMethod (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {x : C.SumSpace} :
     C.secondMean θ p₀ p₁ x < ∞ ↔ x ∈ C.kMethod θ p := by
@@ -143,9 +155,10 @@ theorem secondMean_lt_top_iff_mem_kMethod (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ 
     (ENNReal.mul_lt_top (by norm_num) hx)
 
 variable (C) in
-/-- For a compatible couple of Banach spaces, `0 < θ < 1`, exponents `1 ≤ p₀, p₁ ≤ ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, the domain of the second mean with representation exponents
-`p₀`, `p₁` is the real interpolation space `(X₀, X₁)_{θ,p}`. -/
+/-- For a compatible couple of Banach spaces, $`0 < \theta < 1`, exponents
+$`1 \le p_0, p_1 \le \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, the domain of the
+second mean with representation exponents {lean}`p₀`, {lean}`p₁` is the real interpolation space
+$`(X_0, X_1)_{\theta,p}`. -/
 theorem secondMeanDomain_eq_kMethod (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
     C.secondMeanDomain θ p₀ p₁ = C.kMethod θ p :=
@@ -159,7 +172,8 @@ variable [hp₀ : Fact (1 ≤ p₀)] [hp₁ : Fact (1 ≤ p₁)] [Fact (1 ≤ p)
 
 omit [Fact (1 ≤ p)] in
 include hp in
-/-- The bound `‖y‖_{θ,p} ≤ 4 max(1 / θ, 1 / (1 - θ)) ‖y‖` on the second mean space. -/
+/-- The bound $`\|y\|_{\theta,p} \le 4 \max(1 / \theta, 1 / (1 - \theta)) \|y\|` on the second mean
+space. -/
 private theorem toReal_kMethodENorm_toSumₗ_le (y : C.MeanSpace θ p₀ p₁) :
     (C.kMethodENorm θ p (toSumₗ y)).toReal ≤ 4 * max θ⁻¹ (1 - θ)⁻¹ * ‖y‖ := by
   rw [norm_def, ← ENNReal.toReal_ofReal
@@ -169,7 +183,8 @@ private theorem toReal_kMethodENorm_toSumₗ_le (y : C.MeanSpace θ p₀ p₁) :
     (kMethodENorm_le_four_mul_max_inv_mul_secondMean hθ.out hp₀.out hp₁.out hp _)
 
 include hp in
-/-- The bound `secondMean θ p₀ p₁ z ≤ 12 ‖z‖_{θ,p}` on the real interpolation space. -/
+/-- The bound $`\operatorname{secondMean}(\theta, p_0, p_1, z) \le 12 \|z\|_{\theta,p}` on the real
+interpolation space. -/
 private theorem toReal_secondMean_toSumₗ_le (z : C.KMethodSpace θ p) :
     (C.secondMean θ p₀ p₁ (KMethodSpace.toSumₗ z)).toReal ≤ 12 * ‖z‖ := by
   rw [KMethodSpace.norm_def, ← ENNReal.toReal_ofNat, ← ENNReal.toReal_mul]
@@ -178,11 +193,12 @@ private theorem toReal_secondMean_toSumₗ_le (z : C.KMethodSpace θ p) :
     (secondMean_le_twelve_mul_kMethodENorm hθ.out hp₀.out hp₁.out hp _)
 
 variable (C θ) in
-/-- The second mean space `MeanSpace θ p₀ p₁` and the real interpolation space `(X₀, X₁)_{θ,p}`,
-`1 / p = (1 - θ) / p₀ + θ / p₁`, are the same subspace of the sum space, with equivalent norms:
-the identity of the sum space is a continuous linear isomorphism between them, of norm at most
-`4 max(1 / θ, 1 / (1 - θ))` (`norm_equivKMethodSpace_le`) with inverse of norm at most
-`12` (`norm_equivKMethodSpace_symm_le`). -/
+/-- The second mean space {lean}`C.MeanSpace θ p₀ p₁` and the real interpolation space
+$`(X_0, X_1)_{\theta,p}`, $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, are the same subspace of the
+sum space, with equivalent norms: the identity of the sum space is a continuous linear isomorphism
+between them, of norm at most $`4 \max(1 / \theta, 1 / (1 - \theta))`
+({forward}`norm_equivKMethodSpace_le`) with inverse of norm at most $`12`
+({forward}`norm_equivKMethodSpace_symm_le`). -/
 def equivKMethodSpace : C.MeanSpace θ p₀ p₁ ≃L[𝕜] C.KMethodSpace θ p :=
   have hdom := secondMeanDomain_eq_kMethod C hθ.out hp₀.out hp₁.out hp
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -206,20 +222,21 @@ theorem toSumₗ_equivKMethodSpace_symm (z : C.KMethodSpace θ p) :
     toSumₗ ((equivKMethodSpace C θ hp).symm z) = KMethodSpace.toSumₗ z :=
   toSumₗ_mk (KMethodSpace.toSumₗ z) _
 
-/-- The norm of `(X₀, X₁)_{θ,p}` is at most `4 max(1 / θ, 1 / (1 - θ))` times the second mean. -/
+/-- The norm of $`(X_0, X_1)_{\theta,p}` is at most $`4 \max(1 / \theta, 1 / (1 - \theta))` times
+the second mean. -/
 theorem norm_equivKMethodSpace_le (y : C.MeanSpace θ p₀ p₁) :
     ‖equivKMethodSpace C θ hp y‖ ≤ 4 * max θ⁻¹ (1 - θ)⁻¹ * ‖y‖ := by
   rw [KMethodSpace.norm_def, toSumₗ_equivKMethodSpace]
   exact toReal_kMethodENorm_toSumₗ_le hp y
 
-/-- The second mean is at most `12` times the norm of `(X₀, X₁)_{θ,p}`. -/
+/-- The second mean is at most $`12` times the norm of $`(X_0, X_1)_{\theta,p}`. -/
 theorem norm_equivKMethodSpace_symm_le (z : C.KMethodSpace θ p) :
     ‖(equivKMethodSpace C θ hp).symm z‖ ≤ 12 * ‖z‖ := by
   rw [norm_def, toSumₗ_equivKMethodSpace_symm]
   exact toReal_secondMean_toSumₗ_le hp z
 
-/-- The inverse of the isomorphism between the second mean space and `(X₀, X₁)_{θ,p}` is
-antilipschitz with constant `4 max(1 / θ, 1 / (1 - θ))`. -/
+/-- The inverse of the isomorphism between the second mean space and $`(X_0, X_1)_{\theta,p}` is
+antilipschitz with constant $`4 \max(1 / \theta, 1 / (1 - \theta))`. -/
 theorem antilipschitz_equivKMethodSpace_symm :
     AntilipschitzWith (4 * (max θ⁻¹ (1 - θ)⁻¹).toNNReal) (equivKMethodSpace C θ hp).symm := by
   have hM : 0 ≤ max θ⁻¹ (1 - θ)⁻¹ := le_max_of_le_left (inv_pos.2 hθ.out.1).le
@@ -230,8 +247,8 @@ theorem antilipschitz_equivKMethodSpace_symm :
   simpa [Real.coe_toNNReal _ hM] using h
 
 omit [hp₀ : Fact (1 ≤ p₀)] [hp₁ : Fact (1 ≤ p₁)] in
-/-- On the diagonal `p₀ = p₁ = p`, the norm of `(X₀, X₁)_{θ,p}` is at most `1 / θ + 1 / (1 - θ)`
-times the second mean. -/
+/-- On the diagonal $`p_0 = p_1 = p`, the norm of $`(X_0, X_1)_{\theta,p}` is at most
+$`1 / \theta + 1 / (1 - \theta)` times the second mean. -/
 theorem norm_equivKMethodSpace_le_inv_add_inv
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p⁻¹ + ENNReal.ofReal θ * p⁻¹) (y : C.MeanSpace θ p p) :
     ‖equivKMethodSpace C θ hp y‖ ≤ (θ⁻¹ + (1 - θ)⁻¹) * ‖y‖ := by
@@ -244,8 +261,8 @@ theorem norm_equivKMethodSpace_le_inv_add_inv
     (kMethodENorm_le_secondMean hθ.out Fact.out _)
 
 omit [hp₀ : Fact (1 ≤ p₀)] [hp₁ : Fact (1 ≤ p₁)] in
-/-- On the diagonal `p₀ = p₁ = p`, the second mean is at most `1 + e` times the norm of
-`(X₀, X₁)_{θ,p}`. -/
+/-- On the diagonal $`p_0 = p_1 = p`, the second mean is at most $`1 + e` times the norm of
+$`(X_0, X_1)_{\theta,p}`. -/
 theorem norm_equivKMethodSpace_symm_le_one_add_exp_one
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p⁻¹ + ENNReal.ofReal θ * p⁻¹) (z : C.KMethodSpace θ p) :
     ‖(equivKMethodSpace C θ hp).symm z‖ ≤ (1 + Real.exp 1) * ‖z‖ := by

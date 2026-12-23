@@ -10,38 +10,46 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Normed.Group.Lipschitz
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Lipschitz estimate for the radial map onto the unit ball
 
-Mathlib's `OpenPartialHomeomorph.univUnitBall` sends a vector `x` of a real seminormed space to
-`(√(1 + ‖x‖²))⁻¹ • x`, a point of the open unit ball. This file proves that it is Lipschitz with a
-constant that improves far from the origin:
+Mathlib's {name}`OpenPartialHomeomorph.univUnitBall` sends a vector $`x` of a real seminormed space
+to $`(\sqrt{1 + \|x\|^2})^{-1} x`, a point of the open unit ball. This file proves that it is
+Lipschitz with a constant that improves far from the origin:
 
-`‖univUnitBall x - univUnitBall y‖ ≤ 2 ‖x - y‖ / √(1 + ‖x‖²)`
+$`\|\operatorname{univUnitBall}(x) - \operatorname{univUnitBall}(y)\| \le 2 \|x - y\| / \sqrt{1 + \|x\|^2}`
 
-(`OpenPartialHomeomorph.norm_univUnitBall_sub_le`). The gain `1 / √(1 + ‖x‖²)` is what makes the
-map useful for comparing functions with polynomial growth: if `‖f - g‖ ≤ δ (1 + ‖g‖)` everywhere,
-then `univUnitBall ∘ f` and `univUnitBall ∘ g` are uniformly within `4 δ`
-(`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le`). Both follow from an estimate
-on `‖A⁻¹ a' - B⁻¹ b'‖`, with `A = √(1 + ‖a‖²)` and `B = √(1 + ‖b‖²)`
-(`TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le`), which also compares rescalings of vectors
-`a'`, `b'` other than `a`, `b` (`TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le_of_norm_sub_le`).
-The estimate rests on the fact that `x ↦ √(1 + ‖x‖²)` is `1`-Lipschitz
-(`TauCeti.lipschitzWith_sqrt_one_add_norm_sq`).
+({forward}`OpenPartialHomeomorph.norm_univUnitBall_sub_le`). The gain $`1 / \sqrt{1 + \|x\|^2}` is
+what makes the map useful for comparing functions with polynomial growth: if
+$`\|f - g\| \le \delta (1 + \|g\|)` everywhere, then $`\operatorname{univUnitBall} \circ f` and
+$`\operatorname{univUnitBall} \circ g` are uniformly within $`4 \delta`
+({forward}`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le`). Both follow from an
+estimate on $`\|A^{-1} a' - B^{-1} b'\|`, with $`A = \sqrt{1 + \|a\|^2}` and
+$`B = \sqrt{1 + \|b\|^2}` ({forward}`TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le`), which also
+compares rescalings of vectors $`a'`, $`b'` other than $`a`, $`b`
+({forward}`TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le_of_norm_sub_le`). The estimate rests on
+the fact that $`x \mapsto \sqrt{1 + \|x\|^2}` is $`1`-Lipschitz
+({name}`TauCeti.lipschitzWith_sqrt_one_add_norm_sq`).
 
-In a real inner product space, `⟪univUnitBall a, (√(1 + ‖a‖²))⁻¹ • x⟫ = (1 + ‖a‖²)⁻¹ ⟪a, x⟫`
-(`OpenPartialHomeomorph.inner_univUnitBall_inv_sqrt_smul`), which writes
-`(1 + ‖a‖²)⁻¹ ⟪a, x⟫` through `univUnitBall a` and a rescaling to which the estimates above apply.
-Under the hypotheses of the uniform closeness of rescalings, `(1 + ‖a‖²)⁻¹ ⟪a, a'⟫` and
-`(1 + ‖b‖²)⁻¹ ⟪b, b'⟫` are within `(24 C + 12) δ`
-(`TauCeti.abs_inv_one_add_norm_sq_mul_inner_sub_le`).
+In a real inner product space,
+$`\langle \operatorname{univUnitBall}(a), (\sqrt{1 + \|a\|^2})^{-1} x \rangle = (1 + \|a\|^2)^{-1} \langle a, x \rangle`
+({forward}`OpenPartialHomeomorph.inner_univUnitBall_inv_sqrt_smul`), which writes
+$`(1 + \|a\|^2)^{-1} \langle a, x \rangle` through $`\operatorname{univUnitBall}(a)` and a rescaling
+to which the estimates above apply. Under the hypotheses of the uniform closeness of rescalings,
+$`(1 + \|a\|^2)^{-1} \langle a, a' \rangle` and $`(1 + \|b\|^2)^{-1} \langle b, b' \rangle` are
+within $`(24 C + 12) \delta` ({forward}`TauCeti.abs_inv_one_add_norm_sq_mul_inner_sub_le`).
 
-Since it only rescales by a function of the norm, `univUnitBall` commutes with linear isometries
-(`OpenPartialHomeomorph.univUnitBall_linearIsometry_apply`).
+Since it only rescales by a function of the norm, {name}`OpenPartialHomeomorph.univUnitBall`
+commutes with linear isometries
+({forward}`OpenPartialHomeomorph.univUnitBall_linearIsometry_apply`).
 
-For `f` a complex polynomial, `univUnitBall ∘ f` is the section `exp(u₀) f` of the background
-amplitude `u₀ = -log (1 + ‖f‖²) / 2` used to construct plane vortices with prescribed zeros.
+For $`f` a complex polynomial, $`\operatorname{univUnitBall} \circ f` is the section $`\exp(u_0) f`
+of the background amplitude $`u_0 = -\log(1 + \|f\|^2) / 2` used to construct plane vortices with
+prescribed zeros.
 -/
 
 public section
@@ -50,7 +58,8 @@ open Metric InnerProductSpace
 
 namespace TauCeti
 
-/-- If `‖a - b‖ ≤ δ (1 + ‖b‖)` with `δ ≤ 1 / 2`, then `(1 + ‖b‖) / 4 ≤ √(1 + ‖a‖²)`. -/
+/-- If $`\|a - b\| \le \delta (1 + \|b\|)` with $`\delta \le 1 / 2`, then
+$`(1 + \|b\|) / 4 \le \sqrt{1 + \|a\|^2}`. -/
 theorem one_add_norm_div_four_le_sqrt_one_add_norm_sq {E : Type*} [SeminormedAddGroup E]
     {a b : E} {δ : ℝ} (hδ : δ ≤ 1 / 2) (h : ‖a - b‖ ≤ δ * (1 + ‖b‖)) :
     (1 + ‖b‖) / 4 ≤ √(1 + ‖a‖ ^ 2) := by
@@ -60,9 +69,9 @@ theorem one_add_norm_div_four_le_sqrt_one_add_norm_sq {E : Type*} [SeminormedAdd
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Comparing two radial rescalings.** With `A = √(1 + ‖a‖²)` and `B = √(1 + ‖b‖²)`,
-`‖A⁻¹ a' - B⁻¹ b'‖ ≤ ‖a' - b'‖ / A + ‖a - b‖ ‖b'‖ / (A B)`. For `a' = a` and `b' = b` this compares
-`univUnitBall a` with `univUnitBall b`. -/
+/-- *Comparing two radial rescalings.* With $`A = \sqrt{1 + \|a\|^2}` and $`B = \sqrt{1 + \|b\|^2}`,
+$`\|A^{-1} a' - B^{-1} b'\| \le \|a' - b'\| / A + \|a - b\| \|b'\| / (A B)`. For $`a' = a` and
+$`b' = b` this compares $`\operatorname{univUnitBall}(a)` with $`\operatorname{univUnitBall}(b)`. -/
 theorem norm_inv_sqrt_smul_sub_inv_sqrt_smul_le (a b a' b' : E) :
     ‖(√(1 + ‖a‖ ^ 2))⁻¹ • a' - (√(1 + ‖b‖ ^ 2))⁻¹ • b'‖ ≤
       ‖a' - b'‖ / √(1 + ‖a‖ ^ 2) + ‖a - b‖ * ‖b'‖ / (√(1 + ‖a‖ ^ 2) * √(1 + ‖b‖ ^ 2)) := by
@@ -81,11 +90,12 @@ theorem norm_inv_sqrt_smul_sub_inv_sqrt_smul_le (a b a' b' : E) :
       abs_of_pos (mul_pos hA hB), div_mul_eq_mul_div]
     gcongr
 
-/-- **Uniform closeness of radial rescalings.** With `A = √(1 + ‖a‖²)` and `B = √(1 + ‖b‖²)`: if
-`‖a - b‖ ≤ δ (1 + ‖b‖)`, `‖a' - b'‖ ≤ δ (1 + ‖b‖)` and `‖b'‖ ≤ C (1 + ‖b‖)`, with
-`δ ≤ 1 / 2`, then `‖A⁻¹ a' - B⁻¹ b'‖ ≤ (4 + 8 C) δ`. This is the companion of
-`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le` for vectors `a'`, `b'`, such as
-derivatives, of at most the size of `b`. -/
+/-- *Uniform closeness of radial rescalings.* With $`A = \sqrt{1 + \|a\|^2}` and
+$`B = \sqrt{1 + \|b\|^2}`: if $`\|a - b\| \le \delta (1 + \|b\|)`,
+$`\|a' - b'\| \le \delta (1 + \|b\|)` and $`\|b'\| \le C (1 + \|b\|)`, with $`\delta \le 1 / 2`,
+then $`\|A^{-1} a' - B^{-1} b'\| \le (4 + 8 C) \delta`. This is the companion of
+{forward}`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le` for vectors {lean}`a'`,
+{lean}`b'`, such as derivatives, of at most the size of {lean}`b`. -/
 theorem norm_inv_sqrt_smul_sub_inv_sqrt_smul_le_of_norm_sub_le {a b a' b' : E} {δ C : ℝ}
     (hδ : δ ≤ 1 / 2) (ha : ‖a - b‖ ≤ δ * (1 + ‖b‖)) (ha' : ‖a' - b'‖ ≤ δ * (1 + ‖b‖))
     (hb' : ‖b'‖ ≤ C * (1 + ‖b‖)) :
@@ -116,20 +126,21 @@ namespace OpenPartialHomeomorph
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `univUnitBall` takes values in the closed unit ball. -/
+/-- {name}`univUnitBall` takes values in the closed unit ball. -/
 theorem norm_univUnitBall_le (x : E) : ‖univUnitBall x‖ ≤ 1 :=
   (mem_ball_zero_iff.1 (univUnitBall.map_source (Set.mem_univ x))).le
 
-/-- `univUnitBall` commutes with linear isometries, since it only rescales by a function of the
-norm. -/
+/-- {name}`univUnitBall` commutes with linear isometries, since it only rescales by a function of
+the norm. -/
 theorem univUnitBall_linearIsometry_apply {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     (T : E →ₗᵢ[ℝ] F) (x : E) :
     univUnitBall (T x) = T (univUnitBall x) := by
   simp [univUnitBall_apply]
 
-/-- **A Lipschitz estimate for `univUnitBall`.** The radial map
-`x ↦ (√(1 + ‖x‖²))⁻¹ • x` onto the open unit ball satisfies
-`‖univUnitBall x - univUnitBall y‖ ≤ 2 ‖x - y‖ / √(1 + ‖x‖²)`. -/
+/-- *A Lipschitz estimate for {name}`univUnitBall`.* The radial map
+$`x \mapsto (\sqrt{1 + \|x\|^2})^{-1} x` onto the open unit ball satisfies
+$`\|\operatorname{univUnitBall}(x) - \operatorname{univUnitBall}(y)\| \le 2 \|x - y\| / \sqrt{1 + \|x\|^2}`.
+-/
 theorem norm_univUnitBall_sub_le (x y : E) :
     ‖univUnitBall x - univUnitBall y‖ ≤ 2 * ‖x - y‖ / √(1 + ‖x‖ ^ 2) := by
   have hB : 0 < √(1 + ‖y‖ ^ 2) := Real.sqrt_pos.2 (by positivity)
@@ -143,9 +154,9 @@ theorem norm_univUnitBall_sub_le (x y : E) :
     _ ≤ ‖x - y‖ / √(1 + ‖x‖ ^ 2) + ‖x - y‖ / √(1 + ‖x‖ ^ 2) := add_le_add_right hcoef _
     _ = 2 * ‖x - y‖ / √(1 + ‖x‖ ^ 2) := by ring
 
-/-- **Uniform closeness under `univUnitBall`.** If `‖x - y‖ ≤ δ (1 + ‖y‖)`, then
-`‖univUnitBall x - univUnitBall y‖ ≤ 4 δ`: an error that grows at most like `y` becomes uniformly
-small after the radial map onto the unit ball. -/
+/-- *Uniform closeness under {name}`univUnitBall`.* If $`\|x - y\| \le \delta (1 + \|y\|)`, then
+{lean}`‖univUnitBall x - univUnitBall y‖ ≤ 4 * δ`: an error that grows at most like {lean}`y`
+becomes uniformly small after the radial map onto the unit ball. -/
 theorem norm_univUnitBall_sub_le_of_norm_sub_le {x y : E} {δ : ℝ}
     (h : ‖x - y‖ ≤ δ * (1 + ‖y‖)) : ‖univUnitBall x - univUnitBall y‖ ≤ 4 * δ := by
   have hB : 0 < √(1 + ‖y‖ ^ 2) := Real.sqrt_pos.2 (by positivity)
@@ -156,8 +167,9 @@ theorem norm_univUnitBall_sub_le_of_norm_sub_le {x y : E} {δ : ℝ}
   rw [div_le_iff₀ hB, norm_sub_rev]
   nlinarith
 
-/-- Pairing with `univUnitBall a` and rescaling the second vector by the same factor
-`(√(1 + ‖a‖²))⁻¹` turns the inner product with `a` into `(1 + ‖a‖²)⁻¹ ⟪a, x⟫`. -/
+/-- Pairing with {lean}`univUnitBall a` and rescaling the second vector by the same factor
+$`(\sqrt{1 + \|a\|^2})^{-1}` turns the inner product with {lean}`a` into
+$`(1 + \|a\|^2)^{-1} \langle a, x \rangle`. -/
 theorem inner_univUnitBall_inv_sqrt_smul {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] (a x : F) :
     ⟪univUnitBall a, (√(1 + ‖a‖ ^ 2))⁻¹ • x⟫_ℝ = (1 + ‖a‖ ^ 2)⁻¹ * ⟪a, x⟫_ℝ := by
@@ -170,10 +182,11 @@ namespace TauCeti
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Uniform closeness of normalized inner products.** If `‖a - b‖ ≤ δ (1 + ‖b‖)`,
-`‖a' - b'‖ ≤ δ (1 + ‖b‖)` and `‖b'‖ ≤ C (1 + ‖b‖)`, with `δ ≤ 1 / 2`, then
-`(1 + ‖a‖²)⁻¹ ⟪a, a'⟫` and `(1 + ‖b‖²)⁻¹ ⟪b, b'⟫` differ by at most `(24 C + 12) δ`. This is the
-inner-product companion of `TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le_of_norm_sub_le`. -/
+/-- *Uniform closeness of normalized inner products.* If $`\|a - b\| \le \delta (1 + \|b\|)`,
+$`\|a' - b'\| \le \delta (1 + \|b\|)` and $`\|b'\| \le C (1 + \|b\|)`, with $`\delta \le 1 / 2`,
+then $`(1 + \|a\|^2)^{-1} \langle a, a' \rangle` and $`(1 + \|b\|^2)^{-1} \langle b, b' \rangle`
+differ by at most $`(24 C + 12) \delta`. This is the inner-product companion of
+{name}`TauCeti.norm_inv_sqrt_smul_sub_inv_sqrt_smul_le_of_norm_sub_le`. -/
 theorem abs_inv_one_add_norm_sq_mul_inner_sub_le {a b a' b' : F} {δ C : ℝ}
     (hδ : δ ≤ 1 / 2) (ha : ‖a - b‖ ≤ δ * (1 + ‖b‖)) (ha' : ‖a' - b'‖ ≤ δ * (1 + ‖b‖))
     (hb' : ‖b'‖ ≤ C * (1 + ‖b‖)) :

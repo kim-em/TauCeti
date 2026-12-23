@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.FiniteType
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Basic
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+
 /-!
 # Almost isometric ℓ¹ blocks from extremal Rademacher type constants
 
-If the length-`n` Rademacher type-two constant equals `√n`, the real space contains
-almost isometric copies of real `ℓ¹` of dimension `n`. Consequently, excluding such
+If the length-$`n` Rademacher type-two constant equals $`\sqrt{n}`, the real space contains
+almost isometric copies of real $`\mathcal{l}^1` of dimension $`n`. Consequently, excluding such
 copies forces a strict gain in the finite type constant. This is the geometric input
 for obtaining nontrivial type from the exclusion of finite ℓ¹ blocks.
 
@@ -23,7 +25,7 @@ sum then gives simultaneous lower bounds on all signed coordinate evaluations.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti
 
 variable {ι E : Type*} [Fintype ι] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If every signed sum is within `δ` of its triangle bound, a real linear
-combination loses at most `δ` times the sum of the absolute coefficients from its
+/-- If every signed sum is within {lean}`δ` of its triangle bound, a real linear
+combination loses at most {lean}`δ` times the sum of the absolute coefficients from its
 weighted triangle bound. -/
 theorem sum_abs_mul_norm_sub_le_norm_sum_smul (x : ι → E) {δ : ℝ}
     (hx : ∀ ε : ι → ℤˣ, (∑ i, ‖x i‖) - δ ≤ ‖∑ i, ε i • x i‖) (a : ι → ℝ) :
@@ -225,8 +227,8 @@ private theorem l1_combination_bounds {n : ℕ} (y : Fin n → E) {ε : ℝ}
         mul_le_mul_of_nonneg_left (hy i).2 (abs_nonneg _)
       _ = (1 + ε) * ‖a‖ := by rw [← sum_mul, ha]; ring
 
-/-- An extremal length-`n` type-two constant gives real linear maps from ℓ¹ of that
-dimension with norm bounds `1 ± ε`. The target may be seminormed and incomplete. -/
+/-- An extremal length-{lean}`n` type-two constant gives real linear maps from ℓ¹ of that
+dimension with norm bounds $`1 \pm \varepsilon`. The target may be seminormed and incomplete. -/
 theorem exists_piLp_one_map_of_rademacherTypeConstant_eq_sqrt {n : ℕ}
     (h : rademacherTypeConstant E n = √n) {ε : ℝ} (hε : 0 < ε) :
     ∃ T : PiLp 1 (fun _ : Fin n ↦ ℝ) →L[ℝ] E,
@@ -263,8 +265,8 @@ theorem finitelyRepresentable_piLp_one_of_rademacherTypeConstant_eq_sqrt {n : �
   simpa only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, Submodule.norm_coe]
     using hT a
 
-/-- Excluding almost isometric real ℓ¹ blocks of length `n` forces a strict gain
-in the length-`n` Rademacher type-two constant. -/
+/-- Excluding almost isometric real ℓ¹ blocks of length {lean}`n` forces a strict gain
+in the length-{lean}`n` Rademacher type-two constant. -/
 theorem rademacherTypeConstant_lt_sqrt_of_not_finitelyRepresentable {n : ℕ}
     (h : ¬ FinitelyRepresentable ℝ (PiLp 1 (fun _ : Fin n ↦ ℝ)) E) :
     rademacherTypeConstant E n < √n := by

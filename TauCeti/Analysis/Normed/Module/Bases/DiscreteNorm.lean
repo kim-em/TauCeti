@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.Normed.Module.Bases.ResidueBasis
 public import TauCeti.Analysis.Normed.Module.Bases.PotentiallyONable
 
+set_option doc.verso true
+
 /-!
 # Banach modules over discretely normed rings
 
-Let `R` be a complete ultrametric norm-one commutative ring with field residue ring and a
-multiplicative pseudo-uniformiser `ϖ` whose norm generates the nonzero scalar norms. Every
-complete ultrametric normed `R`-module with contractive scalar action is potentially
+Let $`R` be a complete ultrametric norm-one commutative ring with field residue ring and a
+multiplicative pseudo-uniformiser $`\varpi` whose norm generates the nonzero scalar norms. Every
+complete ultrametric normed $`R`-module with contractive scalar action is potentially
 orthonormalisable, without a countable-type hypothesis. It is isometrically orthonormalisable
-precisely when its norms also lie in `‖ϖ‖ ^ ℤ ∪ {0}`. In particular, both statements apply to
-complete discretely normed fields.
+precisely when its norms also lie in $`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`. In particular, both
+statements apply to complete discretely normed fields.
 
 The isometric statement is Serre's residue-basis criterion: over the field residue ring every
 residue module is free. For potential orthonormalisability, round the module norm upwards to
@@ -26,7 +28,7 @@ performed.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §1.
 -/
 
@@ -39,10 +41,10 @@ variable {R : Type*} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
   {M : Type*} [NormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   [IsUltrametricDist M] [CompleteSpace M]
 
-/-- Over a complete discretely normed ultrametric norm-one commutative ring with field residue
-ring, a Banach module is isometrically orthonormalisable exactly when its norms lie in the
-scalar value group (or are zero). The fixed-point condition for `zpowCeil` expresses membership
-in `‖ϖ‖ ^ ℤ ∪ {0}`. -/
+/-- Over a complete discretely normed ultrametric norm-one commutative ring with field residue ring,
+a Banach module is isometrically orthonormalisable exactly when its norms lie in the scalar value
+group (or are zero). The fixed-point condition for {name}`zpowCeil` expresses membership in
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`. -/
 theorem isONable_iff_discrete_norm (ϖ : NormedRing.PseudoUniformizer R)
     (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ ‖a‖ = ‖a‖) :
     IsONable R M ↔ ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖ := by
@@ -60,9 +62,9 @@ theorem isONable_iff_discrete_norm (ϖ : NormedRing.PseudoUniformizer R)
     let := Ideal.Quotient.field (unitBallIdeal R)
     exact (isONable_iff_free_residueModule ϖ hR hM).2 inferInstance
 
-/-- **Serre's potential orthonormalisation theorem.** Every Banach module over a complete
+/-- *Serre's potential orthonormalisation theorem.* Every Banach module over a complete
 ultrametric norm-one commutative ring with discrete scalar norms and field residue ring is
-continuously linearly equivalent to a native model space `C₀(I, R)`. In particular this applies
+continuously linearly equivalent to a native model space $`C_0(I, R)`. In particular this applies
 to complete discretely normed fields. The index type need not be countable. -/
 theorem isPotentiallyONable_of_discrete_norm {R : Type*} [NormedCommRing R] [NormOneClass R]
     [IsUltrametricDist R] [CompleteSpace R] [(unitBallIdeal R).IsMaximal]

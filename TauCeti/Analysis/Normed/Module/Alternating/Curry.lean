@@ -9,29 +9,34 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.Topology.Algebra.Module.Alternating.Curry
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing normed and topological interior products
 
-The normed `ContinuousAlternatingMap.curryLeft` agrees pointwise with the norm-free
-`ContinuousAlternatingMap.curryLeftTopological`. This comparison lets normed applications use
-the topological interior-product API without importing wedge constructions. Currying commutes
-with subtraction (`ContinuousAlternatingMap.curryLeft_sub`), and the difference of two curried maps
-`f(u, ·)` and `g(v, ·)` is bounded by `‖f - g‖ ‖u‖ + ‖g‖ ‖u - v‖`
-(`ContinuousAlternatingMap.norm_curryLeft_sub_curryLeft_le`). Iterating `curryLeft` inserts a
-family `u` of `N` vectors in the first `N` slots (`ContinuousAlternatingMap.curryLeftVec`), which
-evaluates as the map on `u` followed by the arguments
-(`ContinuousAlternatingMap.curryLeftVec_apply`) and depends continuously on the map and on `u`
-(`Continuous.curryLeftVec`).
+The normed {name}`ContinuousAlternatingMap.curryLeft` agrees pointwise with the norm-free
+{name}`ContinuousAlternatingMap.curryLeftTopological`. This comparison lets normed applications use
+the topological interior-product API without importing wedge constructions. Currying commutes with
+subtraction ({forward}`ContinuousAlternatingMap.curryLeft_sub`), and the difference of two curried
+maps $`f(u, \cdot)` and $`g(v, \cdot)` is bounded by $`\|f - g\| \|u\| + \|g\| \|u - v\|`
+({forward}`ContinuousAlternatingMap.norm_curryLeft_sub_curryLeft_le`). Iterating
+{name (full := ContinuousAlternatingMap.curryLeft)}`curryLeft` inserts a family $`u` of $`N` vectors
+in the first $`N` slots ({forward}`ContinuousAlternatingMap.curryLeftVec`), which evaluates as the
+map on $`u` followed by the arguments ({forward}`ContinuousAlternatingMap.curryLeftVec_apply`) and
+depends continuously on the map and on $`u` ({forward}`Continuous.curryLeftVec`).
 
 A continuous alternating map of one vector is read as a continuous linear functional by
-`ContinuousAlternatingMap.toDual`. Currying a continuous alternating map of two vectors in its
-first slot and reading the result as a linear map gives its **flat map** `f ↦ (v ↦ f(v, ·))`, a
-continuous linear map `ContinuousAlternatingMap.flatL`, an alternating bilinear map
-(`ContinuousAlternatingMap.isAlt_toLinearMap₁₂_flatL`).
+{forward}`ContinuousAlternatingMap.toDual`. Currying a continuous alternating map of two vectors in
+its first slot and reading the result as a linear map gives its *flat map*
+$`f \mapsto (v \mapsto f(v, \cdot))`, a continuous linear map
+{forward}`ContinuousAlternatingMap.flatL`, an alternating bilinear map
+({forward}`ContinuousAlternatingMap.isAlt_toLinearMap₁₂_flatL`).
 
-The interior product `f ↦ f.curryLeft x` with a fixed vector `x`, as a continuous linear map
-depending linearly on `x`, is `ContinuousAlternatingMap.curryLeftFlipL`, of norm at most `‖x‖`.
+The interior product $`f \mapsto \operatorname{curryLeft}(f, x)` with a fixed vector $`x`, as a
+continuous linear map depending linearly on $`x`, is
+{forward}`ContinuousAlternatingMap.curryLeftFlipL`, of norm at most $`\|x\|`.
 -/
 
 public section
@@ -60,8 +65,8 @@ theorem curryLeft_sub {n : ℕ} (f g : E [⋀^Fin (n + 1)]→L[𝕜] F) :
     (f - g).curryLeft = f.curryLeft - g.curryLeft := by
   simpa using (curryLeftLI (𝕜 := 𝕜) (E := E) (F := F) (n := n)).map_sub f g
 
-/-- The difference of the curried maps `f(u, ·)` and `g(v, ·)` is bounded by
-`‖f - g‖ ‖u‖ + ‖g‖ ‖u - v‖`. -/
+/-- The difference of the curried maps $`f(u, \cdot)` and $`g(v, \cdot)` is bounded by
+$`\|f - g\| \|u\| + \|g\| \|u - v\|`. -/
 theorem norm_curryLeft_sub_curryLeft_le {n : ℕ} (f g : E [⋀^Fin (n + 1)]→L[𝕜] F) (u v : E) :
     ‖f.curryLeft u - g.curryLeft v‖ ≤ ‖f - g‖ * ‖u‖ + ‖g‖ * ‖u - v‖ := by
   have hsplit : f.curryLeft u - g.curryLeft v = (f - g).curryLeft u + g.curryLeft (u - v) := by
@@ -80,14 +85,14 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {m : ℕ}
 
 /-- The iterated interior product of a continuous alternating map with the vectors
-`u 0, …, u (N - 1)`, inserted in its first `N` slots by `N` successive applications of
-`ContinuousAlternatingMap.curryLeft`. -/
+$`u 0, \ldots, u (N - 1)`, inserted in its first {lean}`N` slots by {lean}`N` successive
+applications of {name}`ContinuousAlternatingMap.curryLeft`. -/
 noncomputable def curryLeftVec :
     {N : ℕ} → (E [⋀^Fin (m + N)]→L[𝕜] F) → (Fin N → E) → E [⋀^Fin m]→L[𝕜] F
   | 0, f, _ => f
   | N + 1, f, u => curryLeftVec (curryLeft (n := m + N) f (u 0)) (Fin.tail u)
 
-/-- The iterated interior product evaluates the map on the vectors `u` followed by the
+/-- The iterated interior product evaluates the map on the vectors {lean}`u` followed by the
 arguments. -/
 @[simp]
 theorem curryLeftVec_apply :
@@ -154,16 +159,17 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 E F) in
-/-- The **flat map** of continuous alternating maps of two vectors, `f ↦ (v ↦ f(v, ·))`: currying
-in the first slot, then reading the resulting alternating map of one vector as a linear map. -/
+/-- The *flat map* of continuous alternating maps of two vectors,
+$`f \mapsto (v \mapsto f(v, \cdot))`: currying in the first slot, then reading the resulting
+alternating map of one vector as a linear map. -/
 noncomputable def flatL : (E [⋀^Fin 2]→L[𝕜] F) →L[𝕜] E →L[𝕜] E →L[𝕜] F :=
   ContinuousLinearMap.compL 𝕜 E (E [⋀^Fin 1]→L[𝕜] F) (E →L[𝕜] F)
       (ofSubsingletonLIE (𝕜 := 𝕜) (E := E) (F := F) (ι := Fin 1)
         0).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
     (curryLeftLI (𝕜 := 𝕜) (E := E) (F := F) (n := 1)).toContinuousLinearMap
 
-/-- The flat map of `f` at `v`, read back as an alternating map of one vector, is the curried
-map `f(v, ·)`. -/
+/-- The flat map of {lean}`f` at {lean}`v`, read back as an alternating map of one vector, is the
+curried map $`f(v, \cdot)`. -/
 @[simp]
 theorem ofSubsingleton_flatL_apply (f : E [⋀^Fin 2]→L[𝕜] F) (v : E) :
     ofSubsingleton 𝕜 E F (0 : Fin 1) (flatL 𝕜 E F f v) = f.curryLeft v :=
@@ -187,9 +193,9 @@ section curryLeftFlipL
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ}
 
-/-- The interior product `f ↦ f.curryLeft x` of continuous alternating maps of `n + 1` vectors with
-a fixed vector `x`, as a continuous linear map depending linearly on `x`: the flip of
-`ContinuousAlternatingMap.curryLeftLI`. -/
+/-- The interior product $`f \mapsto \operatorname{curryLeft}(f, x)` of continuous alternating maps
+of $`n + 1` vectors with a fixed vector $`x`, as a continuous linear map depending linearly on $`x`:
+the flip of {name}`ContinuousAlternatingMap.curryLeftLI`. -/
 noncomputable def curryLeftFlipL :
     E →L[𝕜] (E [⋀^Fin (n + 1)]→L[𝕜] F) →L[𝕜] E [⋀^Fin n]→L[𝕜] F :=
   (curryLeftLI (𝕜 := 𝕜) (E := E) (F := F) (n := n)).toContinuousLinearMap.flip
@@ -199,7 +205,7 @@ theorem curryLeftFlipL_apply_apply (x : E) (f : E [⋀^Fin (n + 1)]→L[𝕜] F)
     curryLeftFlipL x f = f.curryLeft x :=
   (rfl)
 
-/-- The interior product with `x` has norm at most `‖x‖`. -/
+/-- The interior product with {lean}`x` has norm at most $`\|x\|`. -/
 theorem norm_curryLeftFlipL_apply_le (x : E) :
     ‖(curryLeftFlipL x : (E [⋀^Fin (n + 1)]→L[𝕜] F) →L[𝕜] E [⋀^Fin n]→L[𝕜] F)‖ ≤ ‖x‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun f ↦ by

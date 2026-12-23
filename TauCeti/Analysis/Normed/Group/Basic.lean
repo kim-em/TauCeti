@@ -25,8 +25,9 @@ their squared distances to any third point: the triangle inequality through $`c`
 $`(x + y)^2 \le 2 (x^2 + y^2)`; likewise the squared norm of a sum of three vectors is at most three
 times the sum of their squared norms. The extended norm satisfies the triangle inequality
 $`\|u - w\|_e \le \|u - v\|_e + \|v - w\|_e`, membership in an open ball of extended radius is an
-extended-norm bound, and {lean}`‖x‖ₑ < ENNReal.ofReal r` exactly when $`\|x\| < r`. For $`g > 0`, a
-radius $`r \ge 0` is at most {lean}`ENNReal.ofReal g / ‖ψ‖ₑ` exactly when $`r \cdot \|\psi\| \le g`, and a
+extended-norm bound, and $`\|x\|_e < \operatorname{ENNReal.ofReal}(r)` exactly when
+$`\|x\| < r`. For $`g > 0`, a radius $`r \ge 0` is at most
+$`\operatorname{ENNReal.ofReal}(g) / \|\psi\|_e` exactly when $`r \cdot \|\psi\| \le g`, and a
 product of extended norms is at most a finite bound exactly when the product of the norms is. A
 product $`a \cdot \|x\|_+^2` formed in $`\mathbb{R}\ge0\infty` is the image of the real one
 ({forward}`TauCeti.coe_mul_nnnorm_sq`). Through the point $`b`, a bound $`c \|a - b\|^2 \le r` with
@@ -96,9 +97,10 @@ into a normed additive group attains a peak ({forward}`TauCeti.exists_isPeak`).
   extended norm.
 * {forward}`TauCeti.mem_eball_iff_eNorm` --
   $`b \in \operatorname{eball}(a, r) \iff \|b - a\|_e < r`.
-* {forward}`TauCeti.eNorm_lt_ofReal_iff` -- {lean}`‖x‖ₑ < ENNReal.ofReal r ↔ ‖x‖ < r`.
+* {forward}`TauCeti.eNorm_lt_ofReal_iff` --
+  $`\|x\|_e < \operatorname{ENNReal.ofReal}(r) \iff \|x\| < r`.
 * {forward}`TauCeti.coe_le_ofReal_div_enorm_iff` --
-  {lean}`r ≤ ENNReal.ofReal g / ‖ψ‖ₑ ↔ r * ‖ψ‖ ≤ g` for $`g > 0`.
+  $`r \le \operatorname{ENNReal.ofReal}(g) / \|\psi\|_e \iff r \cdot \|\psi\| \le g` for $`g > 0`.
 * {forward}`TauCeti.enorm_mul_enorm_le_coe_iff` --
   $`\|a\|_e \cdot \|b\|_e \le C \iff \|a\| \cdot \|b\| \le C` for $`C : \mathbb{R}\ge0`.
 * {forward}`TauCeti.norm_sq_le_of_mul_norm_sub_sq_le` -- $`c \|a - b\|^2 \le r` with $`c > 0` bounds

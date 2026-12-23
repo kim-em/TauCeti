@@ -11,41 +11,49 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Algebra.Order.Group.Unbundled.Int
 import TauCeti.Analysis.Normed.Module.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine lattices spanned by a finite family
 
-For a base point `a` and a finite family `b : ι → E` in an additive group, the affine lattice
-`TauCeti.affineSpectralLattice a b` is the set of points `a + ∑ i, m i • b i` with integer
-coordinates `m : ι → ℤ`. Such lattices are the shifted spectral lattices of Beuzart-Plessis, Liu,
-Zhang and Zhu: entire functions vanishing on one of them outside a finite set are the building
-blocks of symbols which vanish on all but finitely many translates of a real-form lattice.
+For a base point $`a` and a finite family $`b : \iota \to E` in an additive group, the affine
+lattice {forward}`TauCeti.affineSpectralLattice` applied to $`a` and $`b` is the set of points
+$`a + \sum_i m(i) \cdot b(i)` with integer coordinates $`m : \iota \to \mathbb{Z}`. Such lattices
+are the shifted spectral lattices of Beuzart-Plessis, Liu, Zhang and Zhu: entire functions vanishing
+on one of them outside a finite set are the building blocks of symbols which vanish on all but
+finitely many translates of a real-form lattice.
 
-The lattice is the translate of the `ℤ`-span of the family
-(`TauCeti.affineSpectralLattice_eq_vadd_span`). When the family is `ℤ`-linearly independent the
-integer coordinates of a lattice point are unique
-(`LinearIndependent.injective_add_sum_zsmul`). In a real normed space, `ℝ`-linear independence
-makes the lattice uniformly discrete: distinct lattice points are at distance at least a fixed
-`ε > 0` (`LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice`), so the lattice
-is closed and discrete.
+The lattice is the translate of the $`\mathbb{Z}`-span of the family
+({forward}`TauCeti.affineSpectralLattice_eq_vadd_span`). When the family is $`\mathbb{Z}`-linearly
+independent the integer coordinates of a lattice point are unique
+({forward}`LinearIndependent.injective_add_sum_zsmul`). In a real normed space, $`\mathbb{R}`-linear
+independence makes the lattice uniformly discrete: distinct lattice points are at distance at least
+a fixed $`\varepsilon > 0`
+({forward}`LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice`), so the lattice is
+closed and discrete.
 
 ## Main definitions
 
-* `TauCeti.affineSpectralLattice a b`: the affine lattice `a + ∑ i, ℤ • b i`.
+* {forward}`TauCeti.affineSpectralLattice` applied to $`a` and $`b`: the affine lattice
+  $`a + \sum_i \mathbb{Z} \cdot b(i)`.
 
 ## Main results
 
-* `TauCeti.affineSpectralLattice_eq_vadd_span`: the lattice is `a +ᵥ span ℤ (range b)`.
-* `LinearIndependent.injective_add_sum_zsmul`: independence makes integer coordinates unique.
-* `LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice`: for an `ℝ`-linearly
-  independent family the lattice is uniformly discrete.
-* `LinearIndependent.isClosed_affineSpectralLattice`,
-  `LinearIndependent.discreteTopology_affineSpectralLattice`: it is closed and discrete.
+* {forward}`TauCeti.affineSpectralLattice_eq_vadd_span`: the lattice is
+  $`a + \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))`.
+* {forward}`LinearIndependent.injective_add_sum_zsmul`: independence makes integer coordinates
+  unique.
+* {forward}`LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice`: for an
+  $`\mathbb{R}`-linearly independent family the lattice is uniformly discrete.
+* {forward}`LinearIndependent.isClosed_affineSpectralLattice`,
+  {forward}`LinearIndependent.discreteTopology_affineSpectralLattice`: it is closed and discrete.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Corollary 2.6.
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Corollary 2.6.
 -/
 
 public section
@@ -62,8 +70,9 @@ section AddCommGroup
 
 variable [AddCommGroup E]
 
-/-- The *affine lattice* `a + ∑ i, ℤ • b i` spanned by a finite family `b` and translated by the
-base point `a`: the points `a + ∑ i, m i • b i` with integer coordinates `m : ι → ℤ`. -/
+/-- The _affine lattice_ $`a + \sum_i \mathbb{Z} \cdot b(i)` spanned by a finite family {lean}`b`
+and translated by the base point {lean}`a`: the points $`a + \sum_i m(i) \cdot b(i)` with integer
+coordinates $`m : \iota \to \mathbb{Z}`. -/
 def affineSpectralLattice (a : E) (b : ι → E) : Set E :=
   range fun m : ι → ℤ ↦ a + ∑ i, m i • b i
 
@@ -82,7 +91,8 @@ theorem add_sum_zsmul_mem_affineSpectralLattice (a : E) (b : ι → E) (m : ι �
 theorem self_mem_affineSpectralLattice (a : E) (b : ι → E) : a ∈ affineSpectralLattice a b :=
   ⟨0, by simp⟩
 
-/-- The affine lattice is the translate by its base point of the `ℤ`-span of the family. -/
+/-- The affine lattice is the translate by its base point of the $`\mathbb{Z}`-span of the family.
+-/
 theorem affineSpectralLattice_eq_vadd_span (a : E) (b : ι → E) :
     affineSpectralLattice a b = a +ᵥ (span ℤ (range b) : Set E) := by
   ext x
@@ -104,9 +114,9 @@ section AddCommGroup
 
 variable {ι E : Type*} [Fintype ι] [AddCommGroup E] {b : ι → E}
 
-/-- **Uniqueness of lattice coordinates.** For a `ℤ`-linearly independent family `b`, the integer
-coordinates `m` of a point `a + ∑ i, m i • b i` of `TauCeti.affineSpectralLattice a b` are
-unique. -/
+/-- *Uniqueness of lattice coordinates.* For a $`\mathbb{Z}`-linearly independent family {lean}`b`,
+the integer coordinates $`m` of a point $`a + \sum_i m(i) \cdot b(i)` of
+{lean}`TauCeti.affineSpectralLattice a b` are unique. -/
 theorem LinearIndependent.injective_add_sum_zsmul (hb : LinearIndependent ℤ b) (a : E) :
     Function.Injective fun m : ι → ℤ ↦ a + ∑ i, m i • b i := by
   intro m n h
@@ -119,9 +129,9 @@ section Normed
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] {b : ι → E}
 
-/-- **Uniform discreteness of an affine lattice.** For an `ℝ`-linearly independent finite family
-`b`, distinct points of `TauCeti.affineSpectralLattice a b` are at distance at least some fixed
-`ε > 0`. -/
+/-- *Uniform discreteness of an affine lattice.* For an $`\mathbb{R}`-linearly independent finite
+family {lean}`b`, distinct points of {lean}`TauCeti.affineSpectralLattice a b` are at distance at
+least some fixed $`\varepsilon > 0`. -/
 theorem LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice
     (hb : LinearIndependent ℝ b) (a : E) :
     ∃ ε > 0, (affineSpectralLattice a b).Pairwise fun x y ↦ ε ≤ dist x y := by
@@ -145,13 +155,13 @@ theorem LinearIndependent.exists_pos_pairwise_le_dist_affineSpectralLattice
   rw [inv_le_iff_one_le_mul₀ (by positivity)]
   nlinarith [dist_nonneg (x := a + ∑ i, m i • b i) (y := a + ∑ i, n i • b i)]
 
-/-- For an `ℝ`-linearly independent finite family, the affine lattice is closed. -/
+/-- For an $`\mathbb{R}`-linearly independent finite family, the affine lattice is closed. -/
 theorem LinearIndependent.isClosed_affineSpectralLattice (hb : LinearIndependent ℝ b) (a : E) :
     IsClosed (affineSpectralLattice a b) :=
   let ⟨_, hε, h⟩ := hb.exists_pos_pairwise_le_dist_affineSpectralLattice a
   Metric.isClosed_of_pairwise_le_dist hε h
 
-/-- For an `ℝ`-linearly independent finite family, the affine lattice is discrete. -/
+/-- For an $`\mathbb{R}`-linearly independent finite family, the affine lattice is discrete. -/
 theorem LinearIndependent.discreteTopology_affineSpectralLattice (hb : LinearIndependent ℝ b)
     (a : E) : DiscreteTopology (affineSpectralLattice a b) :=
   let ⟨_, hε, h⟩ := hb.exists_pos_pairwise_le_dist_affineSpectralLattice a

@@ -24,7 +24,7 @@ For a compatible couple $`(X_0, X_1)` of complex normed spaces and $`0 \le \thet
 complex interpolation space $`[X_0, X_1]_{\theta}` consists of the values $`F \theta` of the
 _admissible_ functions $`F`: bounded continuous functions on the closed strip $`0 \le re z \le 1`
 with values in the sum $`X_0 + X_1`, holomorphic in the open strip, whose restrictions
-`t ↦ F (j + i t)` to the two boundary lines are continuous functions into $`X_j` vanishing at
+$`t \mapsto F(j + i t)` to the two boundary lines are continuous functions into $`X_j` vanishing at
 infinity. The norm of $`u \in [X_0, X_1]_{\theta}` is the infimum of
 $`\max_j \sup_t \|F (j + i t)\|_{X_j}` over the admissible $`F` with $`F \theta = u`.
 
@@ -34,10 +34,13 @@ function is determined on the closed strip by its two boundary traces, and it is
 bounded there in the sum norm by their sup norms. We therefore realise the Banach space of
 admissible functions through their boundary traces:
 
-* `CompatibleCouple.IsBoundedStripFunction F g` and `CompatibleCouple.IsStripFunction F g`:
-  holomorphic bounded strip functions with bounded continuous boundary traces $`g` (respectively,
-  boundary traces in $`C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)`). Both satisfy the
-  three-lines bound `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z`
+* {forward (full := TauCeti.CompatibleCouple.IsBoundedStripFunction)}`CompatibleCouple.IsBoundedStripFunction`
+  $`F` $`g` and
+  {forward (full := TauCeti.CompatibleCouple.IsStripFunction)}`CompatibleCouple.IsStripFunction`
+  $`F` $`g`: holomorphic bounded strip functions with bounded continuous boundary traces $`g`
+  (respectively, boundary traces in $`C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)`). Both
+  satisfy the three-lines bound
+  $`\|F(z)\| \le \|g_0\|^{1 - \operatorname{re} z} \cdot \|g_1\|^{\operatorname{re} z}`
   ({forward (full := TauCeti.CompatibleCouple.IsBoundedStripFunction.norm_le_rpow_mul_rpow)}`IsBoundedStripFunction.norm_le_rpow_mul_rpow`,
   {forward (full := TauCeti.CompatibleCouple.IsStripFunction.norm_le_rpow_mul_rpow)}`IsStripFunction.norm_le_rpow_mul_rpow`).
   The values of an admissible function on the boundary lines vanish at infinity
@@ -53,13 +56,14 @@ admissible functions through their boundary traces:
   complete
   ({forward (full := TauCeti.CompatibleCouple.isClosed_stripTraces)}`CompatibleCouple.isClosed_stripTraces`),
   hence then a Banach space;
-* `CompatibleCouple.stripFunction g`: the admissible function with traces $`g`, extended by zero
-  off the closed strip, and `CompatibleCouple.stripEval z`, the continuous linear evaluation
-  $`g \mapsto F z`, of norm at most one;
-* `CompatibleCouple.ComplexMethodSpace θ`: the quotient of
+* {forward (full := TauCeti.CompatibleCouple.stripFunction)}`CompatibleCouple.stripFunction` $`g`:
+  the admissible function with traces $`g`, extended by zero off the closed strip, and
+  {forward (full := TauCeti.CompatibleCouple.stripEval)}`CompatibleCouple.stripEval` $`z`, the
+  continuous linear evaluation $`g \mapsto F z`, of norm at most one;
+* {forward_lean (ns := TauCeti)}`CompatibleCouple.ComplexMethodSpace C θ`: the quotient of
   {forward (full := TauCeti.CompatibleCouple.stripTraces)}`stripTraces` by the kernel of
-  `stripEval θ`, with its quotient (infimum) norm, a Banach space when $`X_0` and $`X_1` are. The
-  map
+  {forward_lean (ns := TauCeti)}`CompatibleCouple.stripEval C θ`, with its quotient (infimum) norm,
+  a Banach space when $`X_0` and $`X_1` are. The map
   {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toSum)}`ComplexMethodSpace.toSum`
   embeds it injectively into the sum space without increasing norms, with image the values
   $`F \theta` of admissible functions
@@ -89,8 +93,9 @@ admissible functions through their boundary traces:
   ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le)}`ComplexMethodSpace.norm_ofInter_le`),
   using the admissible functions $`\exp (\delta (z - \theta)^2) x` with $`\delta \to 0`
   ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_of_isBoundedStripFunction)}`ComplexMethodSpace.norm_le_of_isBoundedStripFunction`),
-  and at $`\theta = 0, 1` evaluating the boundary traces $`g_0, g_1` at $`t = 0` (recovering `F 0`
-  and `F 1`) gives contractive injections `[X₀, X₁]_0 →L[ℂ] X₀` and `[X₀, X₁]_1 →L[ℂ] X₁`;
+  and at $`\theta = 0, 1` evaluating the boundary traces $`g_0, g_1` at $`t = 0` (recovering $`F(0)`
+  and $`F(1)`) gives contractive injections $`[X_0, X_1]_0 \to X_0` (continuous $`\mathbb{C}`-linear
+  maps) and $`[X_0, X_1]_1 \to X_1` (continuous $`\mathbb{C}`-linear maps);
 * {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl)}`ComplexMethodSpace.norm_refl`:
   for the couple $`(X, X)`, the complex method gives back the norm of $`X`.
 
@@ -125,7 +130,7 @@ variable {X₀ X₁ V : Type*}
 /-! ### Admissible functions on the strip -/
 
 /-- {name}`F` is a _bounded-boundary strip function_ for {lean}`C`, with bounded continuous boundary
-traces `g = (g₀, g₁) : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)` on {forward_lean}`re z = 0` and
+traces $`g = (g_0, g_1)` of type {lean}`(ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)` on {forward_lean}`re z = 0` and
 {forward_lean}`re z = 1`. -/
 structure IsBoundedStripFunction (F : ℂ → C.SumSpace) (g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)) : Prop where
   /-- {name}`F` is holomorphic on the open strip and continuous on its closure. -/
@@ -266,7 +271,8 @@ theorem sub (hF : C.IsStripFunction F g) (hG : C.IsStripFunction G h) :
   simpa [sub_eq_add_neg] using hF.add (hG.const_smul (-1))
 
 /-- *Three-lines bound.* On the closed strip, an admissible function with boundary traces
-$`(g_0, g_1)` satisfies `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z`. -/
+$`(g_0, g_1)` satisfies
+$`\|F(z)\| \le \|g_0\|^{1 - \operatorname{re} z} \cdot \|g_1\|^{\operatorname{re} z}`. -/
 theorem norm_le_rpow_mul_rpow (hF : C.IsStripFunction F g) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : ‖F z‖ ≤ ‖g.1‖ ^ (1 - z.re) * ‖g.2‖ ^ z.re := by
   simpa [ZeroAtInftyContinuousMap.norm_toBCF_eq_norm] using
@@ -560,10 +566,10 @@ instance (z : ℂ) : IsClosed ((C.stripEval z).ker : Set C.stripTraces) :=
 /-- The complex interpolation space $`[X_0, X_1]_{\theta}` of the couple, for $`0 \le \theta \le 1`:
 the quotient of the space of admissible functions (realised by their boundary traces,
 {name}`stripTraces`) by those vanishing at {lean}`θ`, with the quotient norm
-`‖u‖_θ = inf {‖g‖ | F θ = u for the admissible function F with traces g}`
+$`\|u\|_{\theta} = \inf \{\|g\| \mid F(\theta) = u \text{ for the admissible function } F \text{ with traces } g\}`
 ({forward}`ComplexMethodSpace.norm_lt_iff`). It is a Banach space when {lean}`X₀` and {lean}`X₁`
 are, and it embeds injectively into the sum space by {forward}`ComplexMethodSpace.toSum`. For
-{lean}`θ` outside $`[0, 1]` the evaluation `stripEval θ` vanishes, so the space is zero
+{lean}`θ` outside $`[0, 1]` the evaluation {lean}`C.stripEval θ` vanishes, so the space is zero
 ({forward}`ComplexMethodSpace.eq_zero_of_notMem`). -/
 def ComplexMethodSpace (θ : ℝ) : Type _ :=
   C.stripTraces ⧸ (C.stripEval θ).ker
@@ -826,7 +832,8 @@ theorem opNorm_ofInter_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) :
     ‖(ofInter θ : C.inter →L[ℂ] C.ComplexMethodSpace θ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by simpa using norm_ofInter_le hθ x
 
-/-- The contractive injection `[X₀, X₁]_0 →L[ℂ] X₀`, sending the class of $`g` to $`g_0 0`. -/
+/-- The contractive injection $`[X_0, X_1]_0 \to X_0` (continuous $`\mathbb{C}`-linear maps),
+sending the class of $`g` to $`g_0 0`. -/
 def toFst : C.ComplexMethodSpace 0 →L[ℂ] X₀ :=
   lift ((ZeroAtInftyContinuousMap.evalCLM ℂ 0).comp
       ((ContinuousLinearMap.fst ℂ C₀(ℝ, X₀) C₀(ℝ, X₁)).comp C.stripTraces.subtypeL))
@@ -846,7 +853,8 @@ theorem norm_toFst_le (u : C.ComplexMethodSpace 0) : ‖toFst u‖ ≤ ‖u‖ :
 @[simp] theorem toFst_ofInter (x : C.inter) : toFst (ofInter 0 x) = C.interFst x :=
   C.fstToSum_injective <| by rw [fstToSum_toFst, toSum_ofInter ⟨le_rfl, zero_le_one⟩]
 
-/-- The contractive injection `[X₀, X₁]_1 →L[ℂ] X₁`, sending the class of $`g` to $`g_1 0`. -/
+/-- The contractive injection $`[X_0, X_1]_1 \to X_1` (continuous $`\mathbb{C}`-linear maps),
+sending the class of $`g` to $`g_1 0`. -/
 def toSnd : C.ComplexMethodSpace 1 →L[ℂ] X₁ :=
   lift ((ZeroAtInftyContinuousMap.evalCLM ℂ 0).comp
       ((ContinuousLinearMap.snd ℂ C₀(ℝ, X₀) C₀(ℝ, X₁)).comp C.stripTraces.subtypeL))
@@ -884,8 +892,9 @@ theorem norm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : �
   · simp [eq_zero_of_notMem hθ u]
 
 /-- For $`0 \le \theta \le 1`, the complex interpolation space of the couple $`(X, X)` is {lean}`X`
-itself: `[X, X]_θ ≃ₗᵢ[ℂ] X`, sending $`u` to the element of {lean}`X` that it represents
-({forward}`ComplexMethodSpace.reflEquiv_apply`). -/
+itself: $`[X, X]_{\theta}` is linearly isometrically equivalent over $`\mathbb{C}` to $`X`, sending
+$`u` to the element of {lean}`X` that it represents ({forward}`ComplexMethodSpace.reflEquiv_apply`).
+-/
 def reflEquiv {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : ℝ}
     (hθ : θ ∈ Icc 0 1) : (refl ℂ X).ComplexMethodSpace θ ≃ₗᵢ[ℂ] X :=
   LinearIsometryEquiv.ofSurjective

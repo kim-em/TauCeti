@@ -9,22 +9,25 @@ public import TauCeti.Analysis.Normed.Module.Bases.Perturbation.Ambient
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 
+set_option doc.verso true
+
 /-!
 # Small perturbations of Schauder bases
 
-If `b` is a generalized Schauder basis of a Banach space and
-`δ = ∑' i, ‖b.coord i‖ * ‖b i - c i‖ < 1`, with the series summable, then a bounded
-linear equivalence sends `b i` to `c i`. Its norm is at most `1 + δ`, and its inverse
-has norm at most `(1 - δ)⁻¹`. Transporting `b` gives a basis with vectors `c`, retaining
-the original summation filter; no unconditional convergence of the basis expansion is assumed.
+If $`b` is a generalized Schauder basis of a Banach space and
+$`\delta = \sum'_i \|\operatorname{coord}_b(i)\| \cdot \|b(i) - c(i)\| < 1`, with the series
+summable, then a bounded linear equivalence sends $`b(i)` to $`c(i)`. Its norm is at most
+$`1 + \delta`, and its inverse has norm at most $`(1 - \delta)^{-1}`. Transporting $`b` gives a
+basis with vectors $`c`, retaining the original summation filter; no unconditional convergence of
+the basis expansion is assumed.
 
 The error operator is the norm-convergent sum of the rank-one operators
-`x ↦ b.coord i x • (b i - c i)`. Mathlib's `Units.oneSub` makes `1 - error`
-invertible by the Neumann series.
+$`x \mapsto \operatorname{coord}_b(i)(x) \cdot (b(i) - c(i))`. Mathlib's {name}`Units.oneSub` makes
+$`1 - \operatorname{error}` invertible by the Neumann series.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1,
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1,
   the principle of small perturbations.
 -/
 

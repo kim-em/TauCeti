@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Lp.ProdLp.QiuProjection.Basic
 import TauCeti.Analysis.Normed.Lp.ProdLp
 
+set_option doc.verso true
+
 /-!
 # Nonnegative real tests for Qiu's projection
 
@@ -21,9 +23,9 @@ reduces the computation of the mixed-norm obstruction to a real optimization pro
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, §§2–3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 313–318.
 -/
 

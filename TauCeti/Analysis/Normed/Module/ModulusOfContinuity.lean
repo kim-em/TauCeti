@@ -11,43 +11,49 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 
 import Mathlib.Analysis.Normed.Affine.AddTorsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of continuity
 
-The modulus of continuity of a map `f` between pseudometric spaces is
-`ω(f, δ) = sup {dist (f x) (f y) | dist x y ≤ δ}`, a real number for a continuous map on a compact
-space. It measures uniform continuity quantitatively, and is the scale in which the rates of
-polynomial approximation (Jackson's theorem, the rate of the Bernstein polynomials) are stated.
-For a continuous map on a compact convex subset of a real normed space it grows at most
-linearly: `ω(f, l δ) ≤ (1 + l) ω(f, δ)` for `l ≥ 0`.
+The modulus of continuity of a map $`f` between pseudometric spaces is
+$`\omega(f, \delta) = \sup \{\operatorname{dist}(f(x), f(y)) \mid \operatorname{dist}(x, y) \le \delta\}`,
+a real number for a continuous map on a compact space. It measures uniform continuity
+quantitatively, and is the scale in which the rates of polynomial approximation (Jackson's theorem,
+the rate of the Bernstein polynomials) are stated. For a continuous map on a compact convex subset
+of a real normed space it grows at most linearly:
+$`\omega(f, l \delta) \le (1 + l) \omega(f, \delta)` for $`l \ge 0`.
 
-The file also bounds the oscillation of a bounded function in terms of a pair `δ`, `η` as in
-the definition of uniform continuity. Let `g` be a function from a pseudometric space to a
-normed group, bounded in norm by `M`, which moves by less than `η` over distances less than `δ`
-(the shape of `Metric.uniformContinuous_iff`). Then
-`‖g a - g b‖ ≤ η + 2 M min(1, dist a b / δ)` for all `a` and `b`. The second term is a
-continuous function of `dist a b` vanishing at `0`, which makes this the standard pointwise
-input of approximate-identity arguments: integrating it against a kernel concentrating at the
-origin leaves only `η`.
+The file also bounds the oscillation of a bounded function in terms of a pair $`\delta`, $`\eta` as
+in the definition of uniform continuity. Let $`g` be a function from a pseudometric space to a
+normed group, bounded in norm by $`M`, which moves by less than $`\eta` over distances less than
+$`\delta` (the shape of {name}`Metric.uniformContinuous_iff`). Then
+$`\|g a - g b\| \le \eta + 2 M \min(1, \operatorname{dist} a b / \delta)` for all $`a` and $`b`. The
+second term is a continuous function of $`\operatorname{dist}(a, b)` vanishing at $`0`, which makes
+this the standard pointwise input of approximate-identity arguments: integrating it against a kernel
+concentrating at the origin leaves only $`\eta`.
 
-The weighted variant bounds `‖c • g a - g b‖` for a real scalar `|c| ≤ H`, adding the cost
-`M |c - 1|` of the weight differing from one.
+The weighted variant bounds $`\|c \cdot g a - g b\|` for a real scalar $`|c| \le H`, adding the cost
+$`M |c - 1|` of the weight differing from one.
 
 ## Main declarations
 
-* `TauCeti.modulusOfContinuity`: the modulus of continuity `ω(f, δ)`.
-* `TauCeti.dist_le_modulusOfContinuity`, `TauCeti.modulusOfContinuity_le_iff`: its defining
-  property for a continuous map on a compact space.
-* `TauCeti.modulusOfContinuity_natCast_mul_le`, `TauCeti.modulusOfContinuity_mul_le`: the bounds
-  `ω(f, m δ) ≤ m ω(f, δ)` and `ω(f, l δ) ≤ (1 + l) ω(f, δ)` on a compact convex domain.
-* `TauCeti.norm_sub_le_add_mul_min_dist_div`: the oscillation bound from a uniform-continuity
-  pair `δ`, `η`.
-* `TauCeti.norm_smul_sub_le_add_mul_min_dist_div`: its weighted variant.
+* {forward}`TauCeti.modulusOfContinuity`: the modulus of continuity $`\omega(f, \delta)`.
+* {forward}`TauCeti.dist_le_modulusOfContinuity`, {forward}`TauCeti.modulusOfContinuity_le_iff`: its
+  defining property for a continuous map on a compact space.
+* {forward}`TauCeti.modulusOfContinuity_natCast_mul_le`,
+  {forward}`TauCeti.modulusOfContinuity_mul_le`: the bounds
+  $`\omega(f, m \delta) \le m \omega(f, \delta)` and
+  $`\omega(f, l \delta) \le (1 + l) \omega(f, \delta)` on a compact convex domain.
+* {forward}`TauCeti.norm_sub_le_add_mul_min_dist_div`: the oscillation bound from a
+  uniform-continuity pair $`\delta`, $`\eta`.
+* {forward}`TauCeti.norm_smul_sub_le_add_mul_min_dist_div`: its weighted variant.
 
 ## References
 
-* Qiyu Sun, *Elementary Approximation Theory*, lecture notes (2011), §2.1.3 and Theorem 2.1.2.
+* Qiyu Sun, _Elementary Approximation Theory_, lecture notes (2011), §2.1.3 and Theorem 2.1.2.
 -/
 
 public section
@@ -56,8 +62,9 @@ namespace TauCeti
 
 variable {X E : Type*} [PseudoMetricSpace X]
 
-/-- A function bounded in norm by `M` which moves by less than `η` over distances less than `δ`
-satisfies `‖g a - g b‖ ≤ η + 2 M min(1, dist a b / δ)` for all `a` and `b`. -/
+/-- A function bounded in norm by {lean}`M` which moves by less than {lean}`η` over distances less
+than {lean}`δ` satisfies $`\|g a - g b\| \le \eta + 2 M \min(1, \operatorname{dist} a b / \delta)`
+for all {lean}`a` and {lean}`b`. -/
 theorem norm_sub_le_add_mul_min_dist_div [SeminormedAddCommGroup E] {g : X → E} {M : ℝ}
     (hgM : ∀ x, ‖g x‖ ≤ M) {δ η : ℝ} (hδ : 0 < δ)
     (hgδ : ∀ ⦃a b : X⦄, dist a b < δ → dist (g a) (g b) < η) (a b : X) :
@@ -73,8 +80,10 @@ theorem norm_sub_le_add_mul_min_dist_div [SeminormedAddCommGroup E] {g : X → E
     have hη : 0 < η := by simpa using hgδ (a := b) (b := b) (by simpa using hδ)
     linarith [norm_sub_le (g a) (g b), hgM a, hgM b]
 
-/-- The weighted form of `norm_sub_le_add_mul_min_dist_div`: for a real scalar `c` with
-`|c| ≤ H`, `‖c • g a - g b‖ ≤ H η + (2 H M min(1, dist a b / δ) + M |c - 1|)`. -/
+/-- The weighted form of {name}`norm_sub_le_add_mul_min_dist_div`: for a real scalar {lean}`c` with
+$`|c| \le H`,
+$`\|c \cdot g a - g b\| \le H \eta + (2 H M \min(1, \operatorname{dist} a b / \delta) + M |c - 1|)`.
+-/
 theorem norm_smul_sub_le_add_mul_min_dist_div [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {g : X → E} {M : ℝ} (hgM : ∀ x, ‖g x‖ ≤ M) {δ η : ℝ} (hδ : 0 < δ)
     (hgδ : ∀ ⦃a b : X⦄, dist a b < δ → dist (g a) (g b) < η) {c H : ℝ} (hcH : |c| ≤ H)
@@ -100,11 +109,12 @@ section Modulus
 
 variable {Y : Type*} [PseudoMetricSpace Y]
 
-/-- The modulus of continuity `ω(f, δ)` of a map between pseudometric spaces: the supremum of
-`dist (f x) (f y)` over the pairs of points with `dist x y ≤ δ`. For a continuous map on a compact
-space this set of reals is bounded (`TauCeti.dist_le_modulusOfContinuity`); for `δ < 0` it is
-empty and `ω(f, δ) = 0`. If the set is unbounded (for instance for a map on a noncompact space
-that is not uniformly continuous), `sSup` takes the junk value `0`, so the API is meaningful for
+/-- The modulus of continuity $`\omega(f, \delta)` of a map between pseudometric spaces: the
+supremum of $`\operatorname{dist}(f(x), f(y))` over the pairs of points with
+$`\operatorname{dist} x y \le \delta`. For a continuous map on a compact space this set of reals is
+bounded ({forward}`TauCeti.dist_le_modulusOfContinuity`); for $`\delta < 0` it is empty and
+$`\omega(f, \delta) = 0`. If the set is unbounded (for instance for a map on a noncompact space that
+is not uniformly continuous), {name}`sSup` takes the junk value $`0`, so the API is meaningful for
 continuous maps on compact spaces. -/
 noncomputable def modulusOfContinuity (f : X → Y) (δ : ℝ) : ℝ :=
   sSup {d | ∃ x y, dist x y ≤ δ ∧ d = dist (f x) (f y)}
@@ -116,8 +126,8 @@ theorem modulusOfContinuity_def (f : X → Y) (δ : ℝ) :
 theorem modulusOfContinuity_nonneg (f : X → Y) (δ : ℝ) : 0 ≤ modulusOfContinuity f δ :=
   Real.sSup_nonneg (by rintro _ ⟨x, y, -, rfl⟩; exact dist_nonneg)
 
-/-- A nonnegative bound on `dist (f x) (f y)` for all pairs with `dist x y ≤ δ` bounds
-`ω(f, δ)`. -/
+/-- A nonnegative bound on $`\operatorname{dist}(f(x), f(y))` for all pairs with
+$`\operatorname{dist} x y \le \delta` bounds $`\omega(f, \delta)`. -/
 theorem modulusOfContinuity_le {f : X → Y} {δ C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x y, dist x y ≤ δ → dist (f x) (f y) ≤ C) : modulusOfContinuity f δ ≤ C :=
   Real.sSup_le (by rintro _ ⟨x, y, hxy, rfl⟩; exact h x y hxy) hC
@@ -127,22 +137,23 @@ theorem modulusOfContinuity_of_neg (f : X → Y) {δ : ℝ} (hδ : δ < 0) :
   (modulusOfContinuity_le le_rfl fun _ _ hxy ↦
     absurd (hδ.trans_le dist_nonneg) hxy.not_gt).antisymm (modulusOfContinuity_nonneg f δ)
 
-/-- A continuous map sends points at distance `0` to points at distance `0`, so `ω(f, 0) = 0`. -/
+/-- A continuous map sends points at distance $`0` to points at distance $`0`, so
+$`\omega(f, 0) = 0`. -/
 @[simp]
 theorem modulusOfContinuity_zero (f : C(X, Y)) : modulusOfContinuity f 0 = 0 :=
   (modulusOfContinuity_le le_rfl fun _ _ hxy ↦
     (Metric.inseparable_iff.1 ((Metric.inseparable_iff.2 (hxy.antisymm dist_nonneg)).map
       f.continuous)).le).antisymm (modulusOfContinuity_nonneg f 0)
 
-/-- For a continuous map on a compact space, `dist (f x) (f y) ≤ ω(f, δ)` whenever
-`dist x y ≤ δ`. -/
+/-- For a continuous map on a compact space,
+$`\operatorname{dist}(f(x), f(y)) \le \omega(f, \delta)` whenever {lean}`dist x y ≤ δ`. -/
 theorem dist_le_modulusOfContinuity [CompactSpace X] (f : C(X, Y)) {x y : X} {δ : ℝ}
     (h : dist x y ≤ δ) : dist (f x) (f y) ≤ modulusOfContinuity f δ := by
   obtain ⟨C, hC⟩ := Metric.isBounded_iff.1 (isCompact_range f.continuous).isBounded
   exact le_csSup ⟨C, by rintro _ ⟨x, y, -, rfl⟩; exact hC ⟨x, rfl⟩ ⟨y, rfl⟩⟩ ⟨x, y, h, rfl⟩
 
-/-- For a continuous map on a compact space and `0 ≤ C`, `ω(f, δ) ≤ C` if and only if
-`dist (f x) (f y) ≤ C` whenever `dist x y ≤ δ`. -/
+/-- For a continuous map on a compact space and $`0 \le C`, $`\omega(f, \delta) \le C` if and only
+if $`\operatorname{dist}(f(x), f(y)) \le C` whenever $`\operatorname{dist} x y \le \delta`. -/
 theorem modulusOfContinuity_le_iff [CompactSpace X] (f : C(X, Y)) {δ C : ℝ} (hC : 0 ≤ C) :
     modulusOfContinuity f δ ≤ C ↔ ∀ x y, dist x y ≤ δ → dist (f x) (f y) ≤ C :=
   ⟨fun h _ _ hxy ↦ (dist_le_modulusOfContinuity f hxy).trans h, modulusOfContinuity_le hC⟩
@@ -154,8 +165,9 @@ theorem modulusOfContinuity_mono [CompactSpace X] (f : C(X, Y)) :
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E}
 
-/-- On a compact convex domain, `ω(f, m δ) ≤ m ω(f, δ)` for every natural number `m`: a segment of
-length at most `m δ` splits into `m` segments of length at most `δ`. -/
+/-- On a compact convex domain, $`\omega(f, m \delta) \le m \omega(f, \delta)` for every natural
+number {lean}`m`: a segment of length at most $`m \delta` splits into {lean}`m` segments of length
+at most {lean}`δ`. -/
 theorem modulusOfContinuity_natCast_mul_le (hs : Convex ℝ s) [CompactSpace s] (f : C(s, Y))
     (m : ℕ) (δ : ℝ) : modulusOfContinuity f (m * δ) ≤ m * modulusOfContinuity f δ := by
   refine modulusOfContinuity_le (by have := modulusOfContinuity_nonneg f δ; positivity)
@@ -192,7 +204,8 @@ theorem modulusOfContinuity_natCast_mul_le (hs : Convex ℝ s) [CompactSpace s] 
         dist_le_modulusOfContinuity f (hstep k (Finset.mem_range.1 hk))
     _ = m * modulusOfContinuity f δ := by simp
 
-/-- On a compact convex domain, `ω(f, l δ) ≤ (1 + l) ω(f, δ)` for every `l ≥ 0`. -/
+/-- On a compact convex domain, $`\omega(f, l \delta) \le (1 + l) \omega(f, \delta)` for every
+$`l \ge 0`. -/
 theorem modulusOfContinuity_mul_le (hs : Convex ℝ s) [CompactSpace s] (f : C(s, Y)) {l : ℝ}
     (hl : 0 ≤ l) (δ : ℝ) : modulusOfContinuity f (l * δ) ≤ (1 + l) * modulusOfContinuity f δ := by
   have hω := modulusOfContinuity_nonneg f δ

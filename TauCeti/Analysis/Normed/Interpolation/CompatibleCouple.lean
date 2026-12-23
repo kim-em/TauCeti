@@ -31,10 +31,11 @@ We realise both spaces without choosing a norm on $`V`:
   $`\max \|x_0\| \|x_1\|`;
 * the sum {forward (full := TauCeti.CompatibleCouple.SumSpace)}`CompatibleCouple.SumSpace` is the
   quotient of the $`\mathcal{l}^1` product {forward_lean}`WithLp 1 (X₀ × X₁)` by the closed kernel
-  of $`(x_0, x_1) \mapsto x_0 + x_1`, so its norm is `‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}`. It
-  embeds injectively into $`V` by
+  of $`(x_0, x_1) \mapsto x_0 + x_1`, so its norm is
+  $`\|u\| = \inf \{\|x_0\| + \|x_1\| \mid u = x_0 + x_1\}`. It embeds injectively into $`V` by
   {forward (full := TauCeti.CompatibleCouple.sumSpaceEmbed)}`CompatibleCouple.sumSpaceEmbed`, with
-  range `range embed₀ ⊔ range embed₁`.
+  range
+  $`\operatorname{range}(\operatorname{embed}_0) \sqcup \operatorname{range}(\operatorname{embed}_1)`.
 
 ## Main declarations
 
@@ -43,8 +44,9 @@ We realise both spaces without choosing a norm on $`V`:
   inclusions {forward (full := TauCeti.CompatibleCouple.interFst)}`interFst`,
   {forward (full := TauCeti.CompatibleCouple.interSnd)}`interSnd`.
 * {forward}`TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`: for an additive map $`T` out
-  of the intersection with `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ` and $`0 \le \theta < 1`,
-  convergence in $`X_0` with bounded errors in $`X_1` gives convergence of the images.
+  of the intersection with $`\|T(x)\| \le c \|x\|_{X_0}^{1 - \theta} \|x\|_{X_1}^{\theta}` and
+  $`0 \le \theta < 1`, convergence in $`X_0` with bounded errors in $`X_1` gives convergence of the
+  images.
 * {forward}`TauCeti.CompatibleCouple.SumSpace`: the sum, with its norm-nonincreasing inclusions
   {forward (full := TauCeti.CompatibleCouple.fstToSum)}`fstToSum`,
   {forward (full := TauCeti.CompatibleCouple.sndToSum)}`sndToSum` and the injective map
@@ -185,10 +187,11 @@ theorem norm_interSnd_le (x : C.inter) : ‖C.interSnd x‖ ≤ ‖x‖ :=
 
 open Filter Topology in
 /-- *Convergence criterion for interpolation-type maps.* Let {lean}`T` be an additive map out of
-$`X_0 \cap X_1` satisfying an interpolation inequality `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ`
-with $`0 \le \theta < 1`. Then convergence in {lean}`X₀` together with eventually bounded errors in
-{lean}`X₁` gives convergence of the images under {lean}`T`: the norm of the error is at most
-`|c| ‖x i - y‖_{X₀} ^ (1 - θ) M ^ θ`. -/
+$`X_0 \cap X_1` satisfying an interpolation inequality
+$`\|T(x)\| \le c \|x\|_{X_0}^{1 - \theta} \|x\|_{X_1}^{\theta}` with $`0 \le \theta < 1`. Then
+convergence in {lean}`X₀` together with eventually bounded errors in {lean}`X₁` gives convergence of
+the images under {lean}`T`: the norm of the error is at most
+$`|c| \|x(i) - y\|_{X_0}^{1 - \theta} M^{\theta}`. -/
 theorem tendsto_of_norm_le_rpow_mul_rpow {E F : Type*} [SeminormedAddCommGroup E]
     [FunLike F C.inter E] [AddMonoidHomClass F C.inter E] (T : F) {θ c : ℝ}
     (hθ : θ ∈ Set.Ico 0 1)
@@ -250,7 +253,7 @@ instance [T1Space V] : IsClosed (C.sumKer : Set (WithLp 1 (X₀ × X₁))) :=
 
 /-- The sum $`X_0 + X_1` of a compatible couple: the quotient of the $`\mathcal{l}^1` product of
 {lean}`X₀` and {lean}`X₁` by the pairs adding to zero. Its norm is
-`‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}` ({forward}`norm_sumSpace_lt_iff`,
+$`\|u\| = \inf \{\|x_0\| + \|x_1\| \mid u = x_0 + x_1\}` ({forward}`norm_sumSpace_lt_iff`,
 {forward}`le_norm_sumSpace_iff`). It is a normed space when {lean}`V` is $`T_1` (for instance
 Hausdorff), and complete when {lean}`X₀` and {lean}`X₁` are. -/
 abbrev SumSpace : Type _ :=
@@ -376,9 +379,9 @@ section ToSum
 
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- A linear map $`T : X \to V` whose values `T x` are images of elements of the sum space of norm
+/-- A linear map $`T : X \to V` whose values $`T(x)` are images of elements of the sum space of norm
 at most $`c \|x\|` factors through the sum space: this is the continuous linear map
-$`X \to X_0 + X_1` sending $`x` to the unique $`u` with `sumSpaceEmbed u = T x`
+$`X \to X_0 + X_1` sending $`x` to the unique $`u` with $`\operatorname{sumSpaceEmbed}(u) = T(x)`
 ({forward}`sumSpaceEmbed_toSum`), of norm at most {lean}`c` ({forward}`norm_toSum_le`). -/
 def toSum (T : X →ₗ[𝕜] V) (c : ℝ) (hT : ∀ x, ∃ u, C.sumSpaceEmbed u = T x ∧ ‖u‖ ≤ c * ‖x‖) :
     X →L[𝕜] C.SumSpace :=
@@ -459,7 +462,7 @@ theorem sumLift_comp_fstToSum : (C.sumLift T₀ T₁ h).comp C.fstToSum = T₀ :
 theorem sumLift_comp_sndToSum : (C.sumLift T₀ T₁ h).comp C.sndToSum = T₁ :=
   ContinuousLinearMap.ext <| C.sumLift_sndToSum T₀ T₁ h
 
-/-- `sumLift T₀ T₁ h` is the only continuous linear map out of the sum space restricting to
+/-- {lean}`C.sumLift T₀ T₁ h` is the only continuous linear map out of the sum space restricting to
 {lean}`T₀` on {lean}`X₀` and to {lean}`T₁` on {lean}`X₁`. -/
 theorem sumLift_unique {f : C.SumSpace →L[𝕜] W} (h₀ : f.comp C.fstToSum = T₀)
     (h₁ : f.comp C.sndToSum = T₁) : f = C.sumLift T₀ T₁ h :=
@@ -467,7 +470,7 @@ theorem sumLift_unique {f : C.SumSpace →L[𝕜] W} (h₀ : f.comp C.fstToSum =
 
 end Lift
 
-/-- `sumLift T₀ T₁ h` has operator norm at most $`\max \|T_0\| \|T_1\|`. -/
+/-- {lean}`C.sumLift T₀ T₁ h` has operator norm at most $`\max \|T_0\| \|T_1\|`. -/
 theorem norm_sumLift_le {𝕜 X₀ X₁ V W : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup X₀] [NormedSpace 𝕜 X₀] [NormedAddCommGroup X₁] [NormedSpace 𝕜 X₁]
     [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
@@ -643,8 +646,9 @@ section Rescale
 variable {a b : 𝕜} (ha : a ≠ 0) (hb : b ≠ 0)
 
 /-- The couple $`(a X_0, b X_1)` for nonzero scalars {lean}`a`, {lean}`b`: the endpoints are
-{lean}`X₀` and {lean}`X₁`, embedded by `x ↦ C.embed₀ (a⁻¹ • x)` and `x ↦ C.embed₁ (b⁻¹ • x)`. An
-element `C.embed₀ x` of the ambient space is thus `(C.rescale ha hb).embed₀ (a • x)`, of norm
+{lean}`X₀` and {lean}`X₁`, embedded by {lean}`fun x ↦ C.embed₀ (a⁻¹ • x)` and
+{lean}`fun x ↦ C.embed₁ (b⁻¹ • x)`. An element $`\operatorname{embed}_0(x)` of the ambient space is
+thus $`\operatorname{embed}_0(a x)` in {forward}`TauCeti.CompatibleCouple.rescale`, of norm
 $`\|a\| \|x\|`: the first endpoint norm is multiplied by $`\|a\|`, and the second by $`\|b\|`. -/
 def rescale : CompatibleCouple 𝕜 X₀ X₁ V where
   embed₀ := C.embed₀.comp (a⁻¹ • ContinuousLinearMap.id 𝕜 X₀)
@@ -812,10 +816,11 @@ end Refl
 section SMulSnd
 
 /-- The couple $`(X_0, X_1)` with the norm of the second endpoint multiplied by $`\|c\|`, for a unit
-{lean}`c` of {lean}`𝕜`. Its second embedding is `x ↦ C.embed₁ (c⁻¹ • x)`, so the element
-`C.embed₁ x` of the ambient space is represented in the second endpoint by $`c \cdot x`, of norm
-$`\|c\| \cdot \|x\|`. For instance, with $`c = 2`, {forward_lean}`(refl ℂ ℂ).smulSnd c` is the
-couple $`(\mathbb{C}, \mathbb{C})` whose second endpoint norm is `2 |z|`. -/
+{lean}`c` of {lean}`𝕜`. Its second embedding is {lean}`fun x ↦ C.embed₁ (c⁻¹ • x)`, so the element
+$`\operatorname{embed}_1(x)` of the ambient space is represented in the second endpoint by
+$`c \cdot x`, of norm $`\|c\| \cdot \|x\|`. For instance, with $`c = 2`,
+{forward_lean}`(refl ℂ ℂ).smulSnd c` is the couple $`(\mathbb{C}, \mathbb{C})` whose second endpoint
+norm is $`2 |z|`. -/
 def smulSnd (c : 𝕜ˣ) : CompatibleCouple 𝕜 X₀ X₁ V where
   embed₀ := C.embed₀
   embed₁ := C.embed₁.comp ((ContinuousLinearEquiv.smulLeft c⁻¹ : X₁ ≃L[𝕜] X₁) : X₁ →L[𝕜] X₁)

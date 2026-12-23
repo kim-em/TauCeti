@@ -12,55 +12,61 @@ import TauCeti.MeasureTheory.Function.Jacobian.OneDim
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.Hardy
 import TauCeti.MeasureTheory.Integral.Lebesgue.MonotoneDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `K`-method norm is dominated by the second mean
+# The $`K`-method norm is dominated by the second mean
 
-For a compatible couple `(X₀, X₁)` of Banach spaces, `0 < θ < 1`, exponents `1 ≤ p₀ ≤ p₁ < ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, this file proves the bound
+For a compatible couple $`(X_0, X_1)` of Banach spaces, $`0 < \theta < 1`, exponents
+$`1 \le p_0 \le p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, this file proves the
+bound
 
-`‖x‖_{θ,p} ≤ 4 max(1 / θ, 1 / (1 - θ)) secondMean θ p₀ p₁ x`
+$`\|x\|_{\theta,p} \le 4 \max(1 / \theta, 1 / (1 - \theta)) \operatorname{secondMean}(\theta, p_0, p_1, x)`
 
 between the real interpolation norm and the Lions–Peetre second mean
-(`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_of_le`). It is one of the two
+({forward}`TauCeti.CompatibleCouple.kMethodENorm_le_secondMean_of_le`). It is one of the two
 inequalities identifying the domain of the second mean with the real interpolation space
-`(X₀, X₁)_{θ,p}` (`TauCeti.CompatibleCouple.secondMeanDomain_eq_kMethod`).
+$`(X_0, X_1)_{\theta,p}`
+({name (scope := "TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Comparison")}`TauCeti.CompatibleCouple.secondMeanDomain_eq_kMethod`).
 
-When `p₀ < p₁` the exponent `p` lies strictly between them, and the prefix and tail Hardy
-inequalities, which preserve the exponent, cannot be applied to a representation directly. The
-proof passes through the *power functional*
-`E(t, x) = inf {‖x₀‖ ^ p₀ + t ‖x₁‖ ^ p₁ | x = x₀ + x₁}`, which increases with `t` while
-`E(t, x) / t` decreases:
+When $`p_0 < p_1` the exponent $`p` lies strictly between them, and the prefix and tail Hardy
+inequalities, which preserve the exponent, cannot be applied to a representation directly. The proof
+passes through the _power functional_
+$`E(t, x) = \inf \{\|x_0\|^{p_0} + t \|x_1\|^{p_1} \mid x = x_0 + x_1\}`, which increases with $`t`
+while $`E(t, x) / t` decreases:
 
-* a decomposition `x = x₀ + x₁` of cost `e = ‖x₀‖ ^ p₀ + t ‖x₁‖ ^ p₁` gives
-  `K(s, x) ≤ e ^ (1 / p₀) + s (e / t) ^ (1 / p₁)`; the right side is continuous and increasing
-  in `e`, so passing to the infimum over decompositions gives
-  `K(s, x) ≤ E(t, x) ^ (1 / p₀) + s (E(t, x) / t) ^ (1 / p₁)`;
-* for `x = 0` the bound on `‖x‖_{θ,p}` is immediate. For `x ≠ 0` the power functional is
-  positive, and the substitution `s = t ^ (1 / p₁) E(t, x) ^ (1 / p₀ - 1 / p₁)` makes both terms
+* a decomposition $`x = x_0 + x_1` of cost $`e = \|x_0\|^{p_0} + t \|x_1\|^{p_1}` gives
+  $`K(s, x) \le e^{1 / p_0} + s (e / t)^{1 / p_1}`; the right side is continuous and increasing
+  in $`e`, so passing to the infimum over decompositions gives
+  $`K(s, x) \le E(t, x)^{1 / p_0} + s (E(t, x) / t)^{1 / p_1}`;
+* for $`x = 0` the bound on $`\|x\|_{\theta,p}` is immediate. For $`x \ne 0` the power functional is
+  positive, and the substitution $`s = t^{1 / p_1} E(t, x)^{1 / p_0 - 1 / p_1}` makes both terms
   of the previous bound equal. It is monotone, Lipschitz and onto in logarithmic variables
-  `t = e ^ u`, `s = e ^ v`, so the change of variables
-  `MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone` applies; followed by an
-  integration by parts for the increasing function `E(·, x)`
-  (`Monotone.lintegral_exp_mul_deriv_le`), it bounds `‖x‖_{θ,p} ^ p` by a multiple of
-  `∫ t ^ (-θ p / p₁) E(t, x) dt / t`;
-* splitting a mean representation `u` of `x` at `τ = t ^ (p / (p₀ p₁))` and applying the Hardy
-  inequalities with the exponents `p₀` and `p₁` separately bounds this integral by the weighted
-  norms of `u`.
+  $`t = e^u`, $`s = e^v`, so the change of variables
+  {name}`MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone` applies; followed by an
+  integration by parts for the increasing function $`E(\cdot, x)`
+  ({name}`Monotone.lintegral_exp_mul_deriv_le`), it bounds $`\|x\|_{\theta,p}^p` by a multiple of
+  $`\int t^{-\theta p / p_1} E(t, x) \, dt / t`;
+* splitting a mean representation $`u` of $`x` at $`\tau = t^{p / (p_0 p_1)}` and applying the Hardy
+  inequalities with the exponents $`p_0` and $`p_1` separately bounds this integral by the weighted
+  norms of $`u`.
 
 The constants combine exactly into
-`‖x‖_{θ,p} ^ p ≤ 2 ^ p ((A₀ / θ) ^ p₀ + (A₁ / (1 - θ)) ^ p₁)` for the two weighted norms `A₀`,
-`A₁` of `u` (`TauCeti.CompatibleCouple.IsMeanRepresentation.kMethodENorm_rpow_le`), and rescaling
-`x` gives the comparison with constant `4 max(1 / θ, 1 / (1 - θ))`. This is one half of
-Holmstedt's power theorem for the couple `(X₀ ^ p₀, X₁ ^ p₁)`.
+$`\|x\|_{\theta,p}^p \le 2^p ((A_0 / \theta)^{p_0} + (A_1 / (1 - \theta))^{p_1})` for the two
+weighted norms $`A_0`, $`A_1` of $`u`
+({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.kMethodENorm_rpow_le`), and rescaling $`x`
+gives the comparison with constant $`4 \max(1 / \theta, 1 / (1 - \theta))`. This is one half of
+Holmstedt's power theorem for the couple $`(X_0^{p_0}, X_1^{p_1})`.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3 (Theorem C.3.14).
-* T. Holmstedt, *Interpolation of quasi-normed spaces*, Math. Scand. 26 (1970), 177–199.
+* T. Holmstedt, _Interpolation of quasi-normed spaces_, Math. Scand. 26 (1970), 177–199.
 -/
 
 public noncomputable section
@@ -76,7 +82,7 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [NormedAddCommGroup X₀] [NormedSpace 𝕜 X₀] [NormedAddCommGroup X₁] [NormedSpace 𝕜 X₁]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
 
-/-- The power functional `E(t, x) = inf {‖x₀‖ ^ a + t ‖x₁‖ ^ b | x = x₀ + x₁}`. -/
+/-- The power functional $`E(t, x) = \inf \{\|x_0\|^a + t \|x_1\|^b \mid x = x_0 + x_1\}`. -/
 private def powerK (C : CompatibleCouple 𝕜 X₀ X₁ V) (a b t : ℝ) (x : C.SumSpace) : ℝ :=
   ⨅ d : {d : X₀ × X₁ // C.fstToSum d.1 + C.sndToSum d.2 = x}, ‖d.val.1‖ ^ a + t * ‖d.val.2‖ ^ b
 
@@ -102,7 +108,7 @@ private theorem powerK_mono (ht : 0 ≤ t) {t' : ℝ} (htt' : t ≤ t') :
     C.powerK a b t x ≤ C.powerK a b t' x :=
   ciInf_mono (bddBelow_powerK ht) fun _ ↦ by gcongr
 
-/-- `t ↦ E(t, x) / t` is antitone. -/
+/-- $`t \mapsto E(t, x) / t` is antitone. -/
 private theorem powerK_le_div_mul (ht : 0 < t) {t' : ℝ} (htt' : t ≤ t') :
     C.powerK a b t' x ≤ t' / t * C.powerK a b t x := by
   have h1 : 1 ≤ t' / t := (one_le_div ht).2 htt'
@@ -112,10 +118,10 @@ private theorem powerK_le_div_mul (ht : 0 < t) {t' : ℝ} (htt' : t ≤ t') :
   gcongr
   exact le_mul_of_one_le_left (by positivity) h1
 
-/-- The `K`-functional is controlled by the power functional:
-`K(s, x) ≤ E(t, x) ^ (1 / a) + s (E(t, x) / t) ^ (1 / b)`. A decomposition of cost `e` gives
-`K(s, x) ≤ e ^ (1 / a) + s (e / t) ^ (1 / b)`, and the right side is continuous and increasing in
-`e ≥ 0`, so it passes to the infimum `E(t, x)` of the costs. -/
+/-- The $`K`-functional is controlled by the power functional:
+$`K(s, x) \le E(t, x)^{1 / a} + s (E(t, x) / t)^{1 / b}`. A decomposition of cost $`e` gives
+$`K(s, x) \le e^{1 / a} + s (e / t)^{1 / b}`, and the right side is continuous and increasing in
+$`e \ge 0`, so it passes to the infimum $`E(t, x)` of the costs. -/
 private theorem kFunctional_le_powerK (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (ht : 0 < t) :
     C.kFunctional s x ≤
       C.powerK a b t x ^ a⁻¹ + s * (C.powerK a b t x / t) ^ b⁻¹ := by
@@ -150,7 +156,7 @@ private theorem kFunctional_le_powerK (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (
   rintro _ ⟨_, ⟨d, rfl⟩, rfl⟩
   exact hdec d
 
-/-- If `x ≠ 0`, the power functional is positive. -/
+/-- If $`x \ne 0`, the power functional is positive. -/
 private theorem powerK_pos [T1Space V] (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (hx : x ≠ 0) :
     0 < C.powerK a b t x := by
   refine (powerK_nonneg ht.le).lt_of_ne fun h ↦ hx ?_
@@ -159,15 +165,16 @@ private theorem powerK_pos [T1Space V] (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (h
     mul_zero, add_zero, kFunctional_one] at this
   exact norm_le_zero_iff.1 this
 
-/-! ### From the `K`-functional to the power functional -/
+/-! ### From the $`K`-functional to the power functional -/
 
-/-- The exponent relation `1 / P = (1 - θ) / P₀ + θ / P₁` in the normalized form
-`P ((1 - θ) / P₀ + θ / P₁) = 1`. -/
+/-- The exponent relation $`1 / P = (1 - \theta) / P_0 + \theta / P_1` in the normalized form
+$`P ((1 - \theta) / P_0 + \theta / P_1) = 1`. -/
 private theorem mul_inv_add_eq_one {θ P₀ P₁ P : ℝ} (hP0 : P ≠ 0)
     (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) : P * ((1 - θ) * P₀⁻¹ + θ * P₁⁻¹) = 1 := by
   rw [← hP, mul_inv_cancel₀ hP0]
 
-/-- The splitting exponent `κ = P / (P₀ P₁)` satisfies `κ (1 - θ) P₁ = 1 - θ P / P₁`. -/
+/-- The splitting exponent $`\kappa = P / (P_0 P_1)` satisfies
+$`\kappa (1 - \theta) P_1 = 1 - \theta P / P_1`. -/
 private theorem splitting_exponent_eq {θ P₀ P₁ P : ℝ} (hP₀ : P₀ ≠ 0) (hP₁ : P₁ ≠ 0)
     (hP0 : P ≠ 0) (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) :
     P / (P₀ * P₁) * (1 - θ) * P₁ = -(θ * P / P₁) + 1 := by
@@ -177,7 +184,7 @@ private theorem splitting_exponent_eq {θ P₀ P₁ P : ℝ} (hP₀ : P₀ ≠ 0
   linear_combination key
 
 /-- The constants of the change of variables and of the Hardy step multiply to one:
-`(1 / P₁ + (1 / P₀ - 1 / P₁) θ P / P₁) · P₀ P₁ / P = 1`. -/
+$`(1 / P_1 + (1 / P_0 - 1 / P_1) \theta P / P_1) \cdot P_0 P_1 / P = 1`. -/
 private theorem const_mul_const_eq_one {θ P₀ P₁ P : ℝ} (hP₀ : P₀ ≠ 0) (hP₁ : P₁ ≠ 0)
     (hP0 : P ≠ 0) (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) :
     (P₁⁻¹ + (P₀⁻¹ - P₁⁻¹) * (θ * P / P₁)) * (P₀ * P₁ / P) = 1 := by
@@ -186,9 +193,10 @@ private theorem const_mul_const_eq_one {θ P₀ P₁ P : ℝ} (hP₀ : P₀ ≠ 
   field_simp at key
   linear_combination -key
 
-/-- **Balancing the two terms.** With `δ = 1 / P₀ - 1 / P₁` and `1 / P = (1 - θ) / P₀ + θ / P₁`,
-put `s = t ^ (1 / P₁) E(t, x) ^ δ`. Then the two terms of `kFunctional_le_powerK` agree, and
-`(s ^ (-θ) K(s, x)) ^ P ≤ 2 ^ P t ^ (-θ P / P₁) E(t, x)`; here `t = e ^ u` and `s = e ^ v`. -/
+/-- *Balancing the two terms.* With $`\delta = 1 / P_0 - 1 / P_1` and
+$`1 / P = (1 - \theta) / P_0 + \theta / P_1`, put $`s = t^{1 / P_1} E(t, x)^{\delta}`. Then the two
+terms of {name}`kFunctional_le_powerK` agree, and
+$`(s^{-\theta} K(s, x))^P \le 2^P t^{-\theta P / P_1} E(t, x)`; here $`t = e^u` and $`s = e^v`. -/
 private theorem rpow_kFunctional_exp_le {θ P₀ P₁ P : ℝ} (hP₀ : 0 < P₀) (hP₁ : 0 < P₁)
     (hP0 : 0 < P) (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) {u : ℝ}
     (hE : 0 < C.powerK P₀ P₁ (Real.exp u) x) :
@@ -220,11 +228,12 @@ private theorem rpow_kFunctional_exp_le {θ P₀ P₁ P : ℝ} (hP₀ : 0 < P₀
         simp only [v]
         linear_combination Real.log E * mul_inv_add_eq_one hP0.ne' hP
 
-/-- **Change of variables.** Let `x ≠ 0`, `θ > 0`, `0 < P₀ ≤ P₁` and
-`1 / P = (1 - θ) / P₀ + θ / P₁`, and put `δ = 1 / P₀ - 1 / P₁`, `η = θ P / P₁`. In logarithmic
-variables, `∫ (s ^ (-θ) K(s, x)) ^ P ds / s ≤ 2 ^ P (1 / P₁ + δ η) ∫ t ^ (-η) E(t, x) dt / t`: the
-substitution `s = t ^ (1 / P₁) E(t, x) ^ δ` has `ds / s = (1 / P₁) dt / t + δ dE / E`, and the
-second part integrates by parts. -/
+/-- *Change of variables.* Let $`x \ne 0`, $`\theta > 0`, $`0 < P_0 \le P_1` and
+$`1 / P = (1 - \theta) / P_0 + \theta / P_1`, and put $`\delta = 1 / P_0 - 1 / P_1`,
+$`\eta = \theta P / P_1`. In logarithmic variables,
+$`\int (s^{-\theta} K(s, x))^P \, ds / s \le 2^P (1 / P_1 + \delta \eta) \int t^{-\eta} E(t, x) \, dt / t`:
+the substitution $`s = t^{1 / P_1} E(t, x)^{\delta}` has
+$`ds / s = (1 / P_1) \, dt / t + \delta \, dE / E`, and the second part integrates by parts. -/
 private theorem lintegral_kFunctional_rpow_le [T1Space V] (hx : x ≠ 0) {θ P₀ P₁ P : ℝ}
     (hθ : 0 < θ) (hP₀ : 0 < P₀) (hle : P₀ ≤ P₁) (hP0 : 0 < P)
     (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) :
@@ -288,8 +297,9 @@ section Representation
 variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [T1Space V] [CompleteSpace X₀] [CompleteSpace X₁] {u : ℝ → C.inter}
 
-/-- `E(t, x) ≤ (∫₀^τ ‖u‖_{X₀} dr / r) ^ P₀ + t (∫_τ^∞ ‖u‖_{X₁} dr / r) ^ P₁` for every mean
-representation `u` of `x` and every `τ`. -/
+/-- $`E(t, x) \le \left(\int_0^\tau \|u\|_{X_0} \, dr / r\right)^{P_0} +
+t \left(\int_\tau^\infty \|u\|_{X_1} \, dr / r\right)^{P_1}` for every mean
+representation {lean}`u` of {lean}`x` and every {lean}`τ`. -/
 private theorem IsMeanRepresentation.ofReal_powerK_le (hu : C.IsMeanRepresentation u x)
     {P₀ P₁ t : ℝ} (hP₀ : 0 < P₀) (hP₁ : 0 < P₁) (ht : 0 < t) (τ : ℝ) :
     ENNReal.ofReal (C.powerK P₀ P₁ t x) ≤
@@ -321,9 +331,11 @@ private theorem IsMeanRepresentation.ofReal_powerK_le (hu : C.IsMeanRepresentati
         gcongr
         exact hx₁.trans hB
 
-/-- The pointwise form of `lintegral_powerK_le`: splitting a mean representation at `τ = t ^ κ`
-bounds `t ^ (-η) E(t, x)` by `(τ ^ (-θ) ∫₀^τ ‖u‖_{X₀}) ^ P₀ + (τ ^ (1 - θ) ∫_τ^∞ ‖u‖_{X₁}) ^ P₁`
-when `κ θ P₀ = η` and `κ (1 - θ) P₁ = 1 - η`. -/
+/-- The pointwise form of
+{forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.lintegral_powerK_le`: splitting a mean
+representation at $`\tau = t^{\kappa}` bounds $`t^{-\eta} E(t, x)` by
+$`\left(\tau^{-\theta} \int_0^\tau \|u\|_{X_0}\right)^{P_0} + \left(\tau^{1 - \theta} \int_\tau^\infty \|u\|_{X_1}\right)^{P_1}`
+when $`\kappa \theta P_0 = \eta` and $`\kappa (1 - \theta) P_1 = 1 - \eta`. -/
 private theorem IsMeanRepresentation.ofReal_rpow_mul_powerK_le (hu : C.IsMeanRepresentation u x)
     {θ P₀ P₁ κ η t : ℝ} (hP₀ : 0 < P₀) (hP₁ : 0 < P₁) (ht : 0 < t)
     (hκ₀ : κ * (-θ) * P₀ = -η) (hκ₁ : κ * (1 - θ) * P₁ = -η + 1) :
@@ -344,10 +356,11 @@ private theorem IsMeanRepresentation.ofReal_rpow_mul_powerK_le (hu : C.IsMeanRep
     ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg htκ.le _) hP₁.le, e₀, e₁,
     ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _), mul_add, mul_assoc]
 
-/-- **Integrating the power functional.** With `κ = P / (P₀ P₁)` and `η = θ P / P₁`, splitting
-a mean representation at `τ = t ^ κ` and the prefix and tail Hardy inequalities give
-`∫ t ^ (-η) E(t, x) dt / t ≤ (P₀ P₁ / P) ((A₀ / θ) ^ P₀ + (A₁ / (1 - θ)) ^ P₁)`, where `A₀` and
-`A₁` are the two weighted norms of the representation. -/
+/-- *Integrating the power functional.* With $`\kappa = P / (P_0 P_1)` and $`\eta = \theta P / P_1`,
+splitting a mean representation at $`\tau = t^{\kappa}` and the prefix and tail Hardy inequalities
+give
+$`\int t^{-\eta} E(t, x) \, dt / t \le (P_0 P_1 / P) ((A_0 / \theta)^{P_0} + (A_1 / (1 - \theta))^{P_1})`,
+where $`A_0` and $`A_1` are the two weighted norms of the representation. -/
 private theorem IsMeanRepresentation.lintegral_powerK_le (hu : C.IsMeanRepresentation u x)
     {θ P₀ P₁ P : ℝ} (hθ : θ ∈ Ioo 0 1) (hP₀ : 1 ≤ P₀) (hP₁ : 1 ≤ P₁) (hP0 : 0 < P)
     (hP : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹) :
@@ -398,14 +411,16 @@ private theorem IsMeanRepresentation.lintegral_powerK_le (hu : C.IsMeanRepresent
             (ENNReal.one_le_ofReal.2 hP₁)
             (C.interSnd.continuous.comp_aestronglyMeasurable hmeas).eNorm
 
-/-! ### The `K`-method norm is dominated by the second mean -/
+/-! ### The $`K`-method norm is dominated by the second mean -/
 
 variable {θ : ℝ} {p₀ p₁ p : ℝ≥0∞}
 
-/-- **Representations bound the `K`-method norm.** For `0 < θ < 1`, exponents
-`1 ≤ p₀ ≤ p₁ < ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`, every mean representation `u` of `x`
-satisfies `‖x‖_{θ,p} ^ p ≤ 2 ^ p ((A₀ / θ) ^ p₀ + (A₁ / (1 - θ)) ^ p₁)`, where
-`A₀ = ‖t ^ (-θ) u‖_{L^{p₀}(dt / t; X₀)}` and `A₁ = ‖t ^ (1 - θ) u‖_{L^{p₁}(dt / t; X₁)}`. -/
+/-- *Representations bound the $`K`-method norm.* For $`0 < \theta < 1`, exponents
+$`1 \le p_0 \le p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, every mean
+representation {lean}`u` of {lean}`x` satisfies
+$`\|x\|_{\theta,p}^p \le 2^p ((A_0 / \theta)^{p_0} + (A_1 / (1 - \theta))^{p_1})`, where
+$`A_0 = \|t^{-\theta} u\|_{L^{p_0}(dt / t; X_0)}` and
+$`A_1 = \|t^{1 - \theta} u\|_{L^{p_1}(dt / t; X_1)}`. -/
 theorem IsMeanRepresentation.kMethodENorm_rpow_le (hu : C.IsMeanRepresentation u x)
     (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hle : p₀ ≤ p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
@@ -456,8 +471,8 @@ theorem IsMeanRepresentation.kMethodENorm_rpow_le (hu : C.IsMeanRepresentation u
           (add_nonneg (by positivity) (mul_nonneg hδ (by positivity)))), hconst,
           ← ENNReal.ofReal_rpow_of_pos two_pos, ENNReal.ofReal_ofNat]
 
-/-- A mean representation whose two weighted norms are at most `θ` and `1 - θ` represents an
-element of `K`-method norm at most `4`. -/
+/-- A mean representation whose two weighted norms are at most {lean}`θ` and $`1 - \theta`
+represents an element of $`K`-method norm at most $`4`. -/
 private theorem IsMeanRepresentation.kMethodENorm_le_four (hu : C.IsMeanRepresentation u x)
     (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hle : p₀ ≤ p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -482,10 +497,11 @@ private theorem IsMeanRepresentation.kMethodENorm_le_four (hu : C.IsMeanRepresen
         · exact inv_le_one_of_one_le₀ hP
     _ = 4 := by norm_num
 
-/-- **The `K`-method norm is dominated by the second mean** (Lions–Peetre; Hytönen, van Neerven,
-Veraar and Weis, Theorem C.3.14). For `0 < θ < 1`, exponents `1 ≤ p₀ ≤ p₁ < ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, `‖x‖_{θ,p} ≤ 4 max(1 / θ, 1 / (1 - θ)) secondMean θ p₀ p₁ x` for
-every element `x` of the sum space. -/
+/-- *The $`K`-method norm is dominated by the second mean* (Lions–Peetre; Hytönen, van Neerven,
+Veraar and Weis, Theorem C.3.14). For $`0 < \theta < 1`, exponents $`1 \le p_0 \le p_1 < \infty` and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+$`\|x\|_{\theta,p} \le 4 \max(1 / \theta, 1 / (1 - \theta)) \operatorname{secondMean}(\theta, p_0, p_1, x)`
+for every element {lean}`x` of the sum space. -/
 theorem kMethodENorm_le_secondMean_of_le (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hle : p₀ ≤ p₁)
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
     (x : C.SumSpace) :

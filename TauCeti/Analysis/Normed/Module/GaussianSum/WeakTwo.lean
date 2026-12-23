@@ -12,26 +12,32 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Analysis.Normed.Module.RCLike.Extend
 import TauCeti.Analysis.InnerProductSpace.Gram.Factor
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring finite families under weak quadratic domination
 
-If every continuous linear functional has smaller squared coefficient sum on `x` than on `y`,
-the coefficient map for `x` factors through that for `y` by a Euclidean contraction. Taking
+If every continuous linear functional has smaller squared coefficient sum on $`x` than on $`y`,
+the coefficient map for $`x` factors through that for $`y` by a Euclidean contraction. Taking
 the adjoint gives the corresponding identity between vector-valued finite sums. This is the
 finite-dimensional factorization used in Gaussian comparison.
 
-We also record `ContinuousLinearMap.weakTwo_dom_of_orthonormalBasis`, which dominates the weak-`ℓ²`
-evaluations of `U ∘ x` under a bounded operator `U : E →L[𝕜] Y` from a finite-dimensional inner
-product space by the scaled basis images `(W • U (b i), W • (I • U (b i)))ᵢ`.
+We also record {forward}`ContinuousLinearMap.weakTwo_dom_of_orthonormalBasis`, which dominates the
+weak-$`\mathcal{l}^2` evaluations of $`U \circ x` under a bounded $`𝕜`-linear operator
+$`U : E \to Y` from a finite-dimensional inner product space by the scaled basis images
+$`(W \cdot U (b i), W \cdot (I \cdot U (b i)))_i`.
 
-The lemma `sum_norm_sq_le_of_forall_sum_re_sq_le` shows that domination of squared real
-parts of every functional over an `RCLike` field implies domination of squared norms.
-The shared identity `StrongDual.sum_sq_apply_sum_elim_smul` computes the weak quadratic sum
-of a scaled family and its imaginary rotation using the extended functional.
+The lemma
+{forward (full := TauCeti.sum_norm_sq_le_of_forall_sum_re_sq_le)}`sum_norm_sq_le_of_forall_sum_re_sq_le`
+shows that domination of squared real parts of every functional over an {name}`RCLike` field implies
+domination of squared norms. The shared identity {forward}`StrongDual.sum_sq_apply_sum_elim_smul`
+computes the weak quadratic sum of a scaled family and its imaginary rotation using the extended
+functional.
 
 The argument follows G. Pisier, *Factorization of Linear Operators and Geometry of Banach
-Spaces*, §3, Lemma 3.5, using `ContinuousLinearMap.factorThru` for the contraction.
+Spaces*, §3, Lemma 3.5, using {name}`ContinuousLinearMap.factorThru` for the contraction.
 -/
 
 public section
@@ -46,8 +52,8 @@ variable {ι κ Y : Type*} [Fintype ι] [Fintype κ]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 /-- Weak quadratic domination of finite families gives a Euclidean contraction whose adjoint
-transports the synthesis map for `y` to the synthesis map for `x`. No completeness assumption
-on the ambient normed space is needed. -/
+transports the synthesis map for {lean}`y` to the synthesis map for {lean}`x`. No completeness
+assumption on the ambient normed space is needed. -/
 theorem exists_contraction_of_weakTwo_le (x : ι → Y) (y : κ → Y)
     (h : ∀ f : StrongDual ℝ Y, ∑ i, |f (x i)| ^ 2 ≤ ∑ j, |f (y j)| ^ 2) :
     ∃ D : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ ι, ‖D‖ ≤ 1 ∧
@@ -72,7 +78,7 @@ theorem exists_contraction_of_weakTwo_le (x : ι → Y) (y : κ → Y)
   simpa [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, T, A, map_sum,
     mul_comm] using hadj.symm
 
-/-- Domination of the sums of squared real parts for every functional over an `RCLike`
+/-- Domination of the sums of squared real parts for every functional over an {name}`RCLike`
 field implies domination of the sums of squared norms. -/
 theorem sum_norm_sq_le_of_forall_sum_re_sq_le {𝕜 E : Type*} [RCLike 𝕜]
     [TopologicalSpace E] [AddCommMonoid E] [Module 𝕜 E] (x : ι → E) (y : κ → E)
@@ -112,8 +118,9 @@ namespace ContinuousLinearMap
 
 open TauCeti
 
-/-- Every real continuous linear functional on `Y` is weakly square-dominated on `U ∘ x` by the
-scaled basis image `(W • U (b i), W • (I • U (b i)))ᵢ`, where `W = weakLpNorm 2 x`. -/
+/-- Every real continuous linear functional on {lean}`Y` is weakly square-dominated on $`U \circ x`
+by the scaled basis image $`(W \cdot U (b i), W \cdot (I \cdot U (b i)))_i`, where
+$`W = \operatorname{weakLpNorm}(2, x)`. -/
 theorem weakTwo_dom_of_orthonormalBasis {𝕜 ι κ E Y : Type*} [RCLike 𝕜] [Fintype ι] [Fintype κ]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [NormedSpace ℝ Y]

@@ -10,44 +10,51 @@ public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import TauCeti.Analysis.Complex.VerticalStrip.Disk
 import TauCeti.Analysis.Complex.VerticalStrip.HarmonicMajorant
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic majorants bound the complex interpolation norm
 
-Let `(X₀, X₁)` be a compatible couple of complex normed spaces, `0 < θ < 1`, and let `F` be a
-bounded-boundary strip function with boundary traces `g = (g₀, g₁)` and `F θ = u`. The
-three-lines bound `‖u‖_θ ≤ max ‖g₀‖ ‖g₁‖` uses only the suprema of the boundary norms. The bound
-proved here lets the boundary bounds vary along the two lines. Transport the lines to the unit
-circle by the map `TauCeti.Complex.HadamardThreeLines.stripToDisk θ`, which sends `θ` to the
-centre. If `φ` is a continuous function on the circle with
+Let $`(X_0, X_1)` be a compatible couple of complex normed spaces, $`0 < \theta < 1`, and let $`F`
+be a bounded-boundary strip function with boundary traces $`g = (g_0, g_1)` and $`F \theta = u`. The
+three-lines bound $`\|u\|_{\theta} \le \max \|g_0\| \|g_1\|` uses only the suprema of the boundary
+norms. The bound proved here lets the boundary bounds vary along the two lines. Transport the lines
+to the unit circle by the map {forward_lean}`TauCeti.Complex.HadamardThreeLines.stripToDisk θ`,
+which sends $`\theta` to the centre. If $`\varphi` is a continuous function on the circle with
 
-`‖g₀ t‖ ≤ exp (φ (stripToDisk θ (t i)))` and `‖g₁ t‖ ≤ exp (φ (stripToDisk θ (1 + t i)))`
+$`\|g_0(t)\| \le \exp(\varphi(\operatorname{stripToDisk}(\theta, t i)))` and
+$`\|g_1(t)\| \le \exp(\varphi(\operatorname{stripToDisk}(\theta, 1 + t i)))`
 
-for all real `t`, then `‖u‖_θ ≤ exp (⨍ φ)`, where `⨍ φ` is the average of `φ` over the unit
-circle (`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_exp_circleAverage`). Since the
-average over the circle is the harmonic measure of the strip seen from `θ`, the continuous
-majorant `φ` of the logarithmic boundary norms is averaged against that harmonic measure.
+for all real $`t`, then $`\|u\|_\theta \le \exp(\mathop{\rlap{\hspace{0.15em}-}\int} \varphi)`,
+where $`\mathop{\rlap{\hspace{0.15em}-}\int} \varphi` is the average of $`\varphi` over the unit
+circle ({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_exp_circleAverage`). Since the
+average over the circle is the harmonic measure of the strip seen from $`\theta`, the continuous
+majorant $`\varphi` of the logarithmic boundary norms is averaged against that harmonic measure.
 
-Taking the infimum over such majorants bounds `log ‖u‖_θ` by the integrals of the logarithms of
-the boundary norms against the Poisson kernels of the strip. That is the estimate which compares
-complex interpolation of vector-valued `ℓ^q` sums with the `ℓ^q` sums of the interpolation spaces
-of the coordinates.
+Taking the infimum over such majorants bounds $`\log \|u\|_{\theta}` by the integrals of the
+logarithms of the boundary norms against the Poisson kernels of the strip. That is the estimate
+which compares complex interpolation of vector-valued $`\mathcal{l}^q` sums with the
+$`\mathcal{l}^q` sums of the interpolation spaces of the coordinates.
 
 ## The argument
 
-For `η > 0`, multiply `F` by a bounded holomorphic function `m` on the strip with
-`‖m‖ ≤ exp (η - φ ∘ stripToDisk θ)` on both boundary lines and `‖m θ‖ = exp (-⨍ φ)`
-(`TauCeti.Complex.HadamardThreeLines.exists_diffContOnCl_norm_le_exp_sub_stripToDisk`). The
-product has boundary traces of norm at most `exp η` and value `m θ • u` at `θ`, so
-`exp (-⨍ φ) ‖u‖_θ ≤ exp η`. Let `η → 0`.
+For $`\eta > 0`, multiply $`F` by a bounded holomorphic function $`m` on the strip with
+$`\|m\| \le \exp(\eta - \varphi \circ \operatorname{stripToDisk}(\theta))` on both boundary lines
+and $`\|m(\theta)\| = \exp(-\mathop{\rlap{\hspace{0.15em}-}\int} \varphi)`
+({name}`TauCeti.Complex.HadamardThreeLines.exists_diffContOnCl_norm_le_exp_sub_stripToDisk`). The
+product has boundary traces of norm at most $`\exp \eta` and value $`m \theta \cdot u` at $`\theta`,
+so $`\exp(-\mathop{\rlap{\hspace{0.15em}-}\int} \varphi)\,\|u\|_\theta \le \exp(\eta)`. Let
+$`\eta \to 0`.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, Lemma 4.3.2 and §5.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Lemma C.2.10.
 -/
 
@@ -65,10 +72,12 @@ variable {X₀ X₁ V : Type*}
   [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   {C : CompatibleCouple ℂ X₀ X₁ V} {θ : ℝ}
 
-/-- **Harmonic majorant bound.** Let `0 < θ < 1` and let `F` be a bounded-boundary strip function
-with traces `g` and `F θ = u`. Let `φ` be continuous on the unit circle with
-`‖g₀ t‖ ≤ exp (φ (stripToDisk θ (t i)))` and `‖g₁ t‖ ≤ exp (φ (stripToDisk θ (1 + t i)))` for all
-real `t`. Then `‖u‖_θ ≤ exp (⨍ φ)`, where `⨍ φ` is the average of `φ` over the unit circle. -/
+/-- *Harmonic majorant bound.* Let $`0 < \theta < 1` and let {name}`F` be a bounded-boundary strip
+function with traces {lean}`g` and $`F \theta = u`. Let {lean}`φ` be continuous on the unit circle
+with $`\|g_0(t)\| \le \exp(\varphi(\operatorname{stripToDisk}(\theta, t i)))` and
+$`\|g_1(t)\| \le \exp(\varphi(\operatorname{stripToDisk}(\theta, 1 + t i)))` for all real $`t`. Then
+$`\|u\|_\theta \le \exp(\mathop{\rlap{\hspace{0.15em}-}\int} \varphi)`, where
+$`\mathop{\rlap{\hspace{0.15em}-}\int} \varphi` is the average of {lean}`φ` over the unit circle. -/
 theorem norm_le_exp_circleAverage (hθ : θ ∈ Ioo 0 1) {u : C.ComplexMethodSpace θ}
     {F : ℂ → C.SumSpace} {g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)} (hF : C.IsBoundedStripFunction F g)
     (hu : toSum u = F θ) {φ : ℂ → ℝ} (hφ : ContinuousOn φ (sphere 0 1))

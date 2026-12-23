@@ -9,43 +9,52 @@ public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Topology.Algebra.Module.Equiv.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of a compatible couple with rescaled endpoints
 
-For a compatible couple `(X₀, X₁)` and nonzero scalars `a`, `b`, the couple `(a X₀, b X₁)`
-(`TauCeti.CompatibleCouple.rescale`, defined with its sum-space identification
-`CompatibleCouple.rescaleSumEquiv` in `TauCeti.Analysis.Normed.Interpolation.CompatibleCouple`)
-has the same endpoint spaces and the same ambient space, but endpoint norms multiplied by `‖a‖`
-and `‖b‖`. Its `K`-functional satisfies `K_{(a X₀, b X₁)}(t, u) = ‖a‖ K_{(X₀, X₁)}(t ‖b‖ / ‖a‖, u)`
-for `t ≥ 0` (`CompatibleCouple.kFunctional_rescale`). This file shows that both interpolation
-methods are homogeneous of the expected degrees in `(a, b)`:
+For a compatible couple $`(X_0, X_1)` and nonzero scalars $`a`, $`b`, the couple $`(a X_0, b X_1)`
+({name}`TauCeti.CompatibleCouple.rescale`, defined with its sum-space identification
+{name (full := TauCeti.CompatibleCouple.rescaleSumEquiv)}`CompatibleCouple.rescaleSumEquiv` in
+{module}`TauCeti.Analysis.Normed.Interpolation.CompatibleCouple`) has the same endpoint spaces and
+the same ambient space, but endpoint norms multiplied by $`\|a\|` and $`\|b\|`. Its $`K`-functional
+satisfies $`K_{(a X_0, b X_1)}(t, u) = \|a\| K_{(X_0, X_1)}(t \|b\| / \|a\|, u)` for $`t \ge 0`
+({name (full := TauCeti.CompatibleCouple.kFunctional_rescale)}`CompatibleCouple.kFunctional_rescale`).
+This file shows that both interpolation methods are homogeneous of the expected degrees in
+$`(a, b)`:
 
-* the complex and the real interpolation norms are multiplied by `‖a‖ ^ (1 - θ) * ‖b‖ ^ θ`
-  (`CompatibleCouple.ComplexMethodSpace.norm_rescaleEquiv`,
-  `CompatibleCouple.kMethodENorm_rescale`, `CompatibleCouple.KMethodSpace.norm_rescaleEquiv`).
+* the complex and the real interpolation norms are multiplied by
+  $`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_rescaleEquiv)}`CompatibleCouple.ComplexMethodSpace.norm_rescaleEquiv`,
+  {forward (full := TauCeti.CompatibleCouple.kMethodENorm_rescale)}`CompatibleCouple.kMethodENorm_rescale`,
+  {forward (full := TauCeti.CompatibleCouple.KMethodSpace.norm_rescaleEquiv)}`CompatibleCouple.KMethodSpace.norm_rescaleEquiv`).
 
-For the couple `(X, X)` the complex method returns the norm of `X`, so an element of `[X, b X]_θ`
-has norm `‖b‖ ^ θ` times the norm of its image in `X`
-(`CompatibleCouple.ComplexMethodSpace.norm_rescale_refl`).
-Doubling the norm of the second endpoint thus multiplies the interpolation norm by `2 ^ θ`, the
-exponent being the weight `θ` of the second endpoint; the real method has the same factor in front
-of `c_{θ,q}` (`CompatibleCouple.kMethodENorm_rescale_refl`).
+For the couple $`(X, X)` the complex method returns the norm of $`X`, so an element of
+$`[X, b X]_{\theta}` has norm $`\|b\|^{\theta}` times the norm of its image in $`X`
+({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_rescale_refl)}`CompatibleCouple.ComplexMethodSpace.norm_rescale_refl`).
+Doubling the norm of the second endpoint thus multiplies the interpolation norm by $`2^{\theta}`,
+the exponent being the weight $`\theta` of the second endpoint; the real method has the same factor
+in front of $`c_{\theta,q}`
+({forward (full := TauCeti.CompatibleCouple.kMethodENorm_rescale_refl)}`CompatibleCouple.kMethodENorm_rescale_refl`).
 
-The two bounds come from exact interpolation (`ComplexMethodSpace.norm_map_le`,
-`CompatibleCouple.kMethodENorm_map_le`), applied to multiplication by `a`, `b` and to
-multiplication by their inverses.
+The two bounds come from exact interpolation
+({name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_map_le)}`ComplexMethodSpace.norm_map_le`,
+{name (full := TauCeti.CompatibleCouple.kMethodENorm_map_le)}`CompatibleCouple.kMethodENorm_map_le`),
+applied to multiplication by $`a`, $`b` and to multiplication by their inverses.
 
 ## Main definitions
 
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.rescaleEquiv`,
-  `TauCeti.CompatibleCouple.KMethodSpace.rescaleEquiv`: the induced identifications of the
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.rescaleEquiv`,
+  {forward}`TauCeti.CompatibleCouple.KMethodSpace.rescaleEquiv`: the induced identifications of the
   interpolation spaces.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
-  Springer, 1976, §3.1 (the `K`-functional) and §4.1 (the complex method).
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
+  Springer, 1976, §3.1 (the $`K`-functional) and §4.1 (the complex method).
 -/
 
 public noncomputable section
@@ -66,8 +75,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
 
 /-! ### The real method -/
 
-/-- The real interpolation norm of `(a X₀, b X₁)` is `‖a‖ ^ (1 - θ) * ‖b‖ ^ θ` times that of
-`(X₀, X₁)`. -/
+/-- The real interpolation norm of $`(a X_0, b X_1)` is $`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`
+times that of $`(X_0, X_1)`. -/
 theorem kMethodENorm_rescale (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpace) :
     (C.rescale ha hb).kMethodENorm θ q (C.rescaleSumEquiv ha hb u) =
       ENNReal.ofReal (‖a‖ ^ (1 - θ) * ‖b‖ ^ θ) * C.kMethodENorm θ q u := by
@@ -95,8 +104,8 @@ theorem kMethodENorm_rescale (θ : ℝ) (q : ℝ≥0∞) (u : C.SumSpace) :
         rw [← mul_assoc, ← ENNReal.ofReal_mul hA.le, mul_inv_cancel₀ hA.ne', ENNReal.ofReal_one,
           one_mul]
 
-/-- `u` lies in the real interpolation space of `(X₀, X₁)` exactly when its image lies in that of
-`(a X₀, b X₁)`. -/
+/-- {lean}`u` lies in the real interpolation space of $`(X_0, X_1)` exactly when its image lies in
+that of $`(a X_0, b X_1)`. -/
 @[simp]
 theorem rescaleSumEquiv_mem_kMethod_iff {θ : ℝ} {q : ℝ≥0∞} {u : C.SumSpace} :
     C.rescaleSumEquiv ha hb u ∈ (C.rescale ha hb).kMethod θ q ↔ u ∈ C.kMethod θ q := by
@@ -107,8 +116,8 @@ theorem rescaleSumEquiv_mem_kMethod_iff {θ : ℝ} {q : ℝ≥0∞} {u : C.SumSp
   simp [mem_kMethod_iff, kMethodENorm_rescale, lt_top_iff_ne_top, ENNReal.mul_eq_top,
     (ENNReal.ofReal_pos.2 hA).ne']
 
-/-- For the couple `(X, X)`, the real interpolation norm of `(a X, b X)` is
-`‖a‖ ^ (1 - θ) * ‖b‖ ^ θ * c_{θ,q}` times the norm of `X`. -/
+/-- For the couple $`(X, X)`, the real interpolation norm of $`(a X, b X)` is
+$`\|a\|^{1 - \theta} \cdot \|b\|^{\theta} \cdot c_{\theta,q}` times the norm of {lean}`X`. -/
 theorem kMethodENorm_rescale_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (θ : ℝ) (q : ℝ≥0∞) (u : ((refl 𝕜 X).rescale ha hb).SumSpace) :
     ((refl 𝕜 X).rescale ha hb).kMethodENorm θ q u =
@@ -130,8 +139,10 @@ variable {𝕜 X₀ X₁ V : Type*} [NontriviallyNormedField 𝕜]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {a b : 𝕜} (ha : a ≠ 0) (hb : b ≠ 0) {θ : ℝ} {q : ℝ≥0∞}
   [Fact (1 ≤ q)]
 
-/-- The isomorphism `(X₀, X₁)_{θ,q} ≃L[𝕜] (a X₀, b X₁)_{θ,q}`, acting as `rescaleSumEquiv` on the
-sum spaces. It multiplies norms by `‖a‖ ^ (1 - θ) * ‖b‖ ^ θ` (`norm_rescaleEquiv`). -/
+/-- The continuous $`\Bbbk`-linear isomorphism
+$`(X_0, X_1)_{\theta,q} \cong (a X_0, b X_1)_{\theta,q}`, acting as {name}`rescaleSumEquiv` on the
+sum spaces. It multiplies norms by $`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`
+({forward}`norm_rescaleEquiv`). -/
 def rescaleEquiv : C.KMethodSpace θ q ≃L[𝕜] (C.rescale ha hb).KMethodSpace θ q :=
   mapEquiv (C.rescaleSumEquiv ha hb).toLinearEquiv
     (e₀ := ContinuousLinearEquiv.smulLeft (Units.mk0 a ha))
@@ -148,8 +159,9 @@ theorem toSumₗ_rescaleEquiv_symm (v : (C.rescale ha hb).KMethodSpace θ q) :
     toSumₗ ((rescaleEquiv ha hb).symm v) = (C.rescaleSumEquiv ha hb).symm (toSumₗ v) := by
   simp [rescaleEquiv]
 
-/-- The isomorphism `(X₀, X₁)_{θ,q} ≃L[𝕜] (a X₀, b X₁)_{θ,q}` multiplies norms by
-`‖a‖ ^ (1 - θ) * ‖b‖ ^ θ`. -/
+/-- The continuous $`\Bbbk`-linear isomorphism
+$`(X_0, X_1)_{\theta,q} \cong (a X_0, b X_1)_{\theta,q}` multiplies norms by
+$`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`. -/
 theorem norm_rescaleEquiv (u : C.KMethodSpace θ q) :
     ‖rescaleEquiv ha hb u‖ = ‖a‖ ^ (1 - θ) * ‖b‖ ^ θ * ‖u‖ := by
   have hA : 0 ≤ ‖a‖ ^ (1 - θ) * ‖b‖ ^ θ := by positivity
@@ -167,9 +179,10 @@ variable {X₀ X₁ V : Type*}
 
 variable (θ : ℝ)
 
-/-- The isomorphism `[X₀, X₁]_θ ≃L[ℂ] [a X₀, b X₁]_θ`, lying over `rescaleSumEquiv`
-(`toSum_rescaleEquiv`). It multiplies norms by `‖a‖ ^ (1 - θ) * ‖b‖ ^ θ`
-(`norm_rescaleEquiv`). -/
+/-- The continuous $`\mathbb{C}`-linear isomorphism
+$`[X_0, X_1]_\theta \cong [a X_0, b X_1]_\theta`, lying over {name}`rescaleSumEquiv`
+({forward}`toSum_rescaleEquiv`). It multiplies norms by $`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`
+({forward}`norm_rescaleEquiv`). -/
 def rescaleEquiv : C.ComplexMethodSpace θ ≃L[ℂ] (C.rescale ha hb).ComplexMethodSpace θ :=
   mapEquiv θ (ContinuousLinearEquiv.smulLeft (Units.mk0 a ha))
     (ContinuousLinearEquiv.smulLeft (Units.mk0 b hb))
@@ -198,8 +211,8 @@ theorem toSum_rescaleEquiv_symm (v : (C.rescale ha hb).ComplexMethodSpace θ) :
     (ContinuousLinearMap.ext fun x => by simp [Units.smul_def])
     (ContinuousLinearMap.ext fun x => by simp [Units.smul_def])).symm (toSum v)
 
-/-- The isomorphism `[X₀, X₁]_θ ≃L[ℂ] [a X₀, b X₁]_θ` multiplies norms by
-`‖a‖ ^ (1 - θ) * ‖b‖ ^ θ`. -/
+/-- The continuous $`\mathbb{C}`-linear isomorphism $`[X_0, X_1]_\theta \cong [a X_0, b X_1]_\theta`
+multiplies norms by $`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}`. -/
 theorem norm_rescaleEquiv (u : C.ComplexMethodSpace θ) :
     ‖rescaleEquiv ha hb θ u‖ = ‖a‖ ^ (1 - θ) * ‖b‖ ^ θ * ‖u‖ := by
   by_cases hθ : θ ∈ Icc 0 1
@@ -225,9 +238,10 @@ theorem norm_rescaleEquiv (u : C.ComplexMethodSpace θ) :
           ((‖a‖ ^ (1 - θ) * ‖b‖ ^ θ)⁻¹ * ‖rescaleEquiv ha hb θ u‖) := by gcongr
     _ = ‖rescaleEquiv ha hb θ u‖ := by rw [← mul_assoc, mul_inv_cancel₀ hA.ne', one_mul]
 
-/-- For the couple `(X, X)`, every element `u` of `[a X, b X]_θ` has norm `‖a‖ ^ (1 - θ) * ‖b‖ ^ θ`
-times the norm of its image in `X`. For example, the norm of `u` in `[X, 2 X]_θ` is `2 ^ θ` times
-the norm of its image in `X`. -/
+/-- For the couple $`(X, X)`, every element {lean}`u` of $`[a X, b X]_{\theta}` has norm
+$`\|a\|^{1 - \theta} \cdot \|b\|^{\theta}` times the norm of its image in {lean}`X`. For example,
+the norm of {lean}`u` in $`[X, 2 X]_{\theta}` is $`2^{\theta}` times the norm of its image in
+{lean}`X`. -/
 theorem norm_rescale_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
     (u : ((refl ℂ X).rescale ha hb).ComplexMethodSpace θ) :
     ‖u‖ = ‖a‖ ^ (1 - θ) * ‖b‖ ^ θ * ‖((refl ℂ X).rescale ha hb).sumSpaceEmbed (toSum u)‖ := by

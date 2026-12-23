@@ -9,25 +9,27 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Kahane
 import Mathlib.Analysis.Normed.Module.Shrink
 import Mathlib.Topology.Order.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal universal Rademacher moment constants
 
-`bestSignConstant q p` is the least nonnegative multiplier comparing the `q`-th moment
-of every finite real Rademacher sum with its `p`-th moment. It is defined using
-finite-dimensional real spaces in the smallest universe. Passing to the span of a finite
-family shows that these tests give the same estimate in every real seminormed space, in any
-universe.
+{forward_lean (ns := TauCeti)}`bestSignConstant q p` is the least nonnegative multiplier comparing
+the $`q`-th moment of every finite real Rademacher sum with its $`p`-th moment. It is defined using
+finite-dimensional real spaces in the smallest universe. Passing to the span of a finite family
+shows that these tests give the same estimate in every real seminormed space, in any universe.
 
-For positive exponents the infimum is attained and is bounded above by `kahaneConst p q`.
-A single nonzero coefficient gives the lower bound one. Consequently the optimal constant
-is exactly one when `q ≤ p`. The finite-dimensional characterization permits sharp upper
-bounds and examples approaching a sharp lower bound to be combined without choosing an
-ambient Banach space.
+For positive exponents the infimum is attained and is bounded above by
+{forward_lean (ns := TauCeti)}`kahaneConst p q`. A single nonzero coefficient gives the lower bound
+one. Consequently the optimal constant is exactly one when $`q \le p`. The finite-dimensional
+characterization permits sharp upper bounds and examples approaching a sharp lower bound to be
+combined without choosing an ambient Banach space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.2 and Notes to §6.2, pp. 18–26 and 48–49.
 -/
 
@@ -37,9 +39,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The least universal multiplier from the `p`-th to the `q`-th Rademacher moment.
+/-- The least universal multiplier from the {lean}`p`-th to the {lean}`q`-th Rademacher moment.
 The output exponent is the first argument. Finite-dimensional real spaces suffice to test
-all finite families. Its interpretation as an attained least constant requires `p, q > 0`. -/
+all finite families. Its interpretation as an attained least constant requires $`p, q > 0`. -/
 def bestSignConstant (q p : ℝ) : ℝ≥0 :=
   sInf {C : ℝ≥0 | ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (n : ℕ) (x : Fin n → E),

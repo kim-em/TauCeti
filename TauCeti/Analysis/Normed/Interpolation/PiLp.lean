@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite `ℓ^q` sums of a compatible couple
+# Finite $`\mathcal{l}^q` sums of a compatible couple
 
-For a compatible couple `(X₀, X₁)` in an ambient space `V`, a finite index type `ι` and exponents
-`1 ≤ q₀, q₁ ≤ ∞`, the spaces `ℓ^{q₀}(ι; X₀) = PiLp q₀ (fun _ : ι => X₀)` and
-`ℓ^{q₁}(ι; X₁) = PiLp q₁ (fun _ : ι => X₁)` form a compatible couple
-`TauCeti.CompatibleCouple.piLp C ι q₀ q₁` in the ambient space `ι → V`, embedded coordinatewise.
-Its intersection consists of the families whose coordinates lie in `X₀ ∩ X₁`
-(`TauCeti.CompatibleCouple.mem_piLp_inter_iff`).
+For a compatible couple $`(X_0, X_1)` in an ambient space $`V`, a finite index type $`\iota` and
+exponents $`1 \le q_0, q_1 \le \infty`, the spaces $`\ell^{q_0}(\iota; X_0) =`
+{forward_lean (ns := TauCeti)}`PiLp q₀ (fun _ : ι => X₀)` and $`\ell^{q_1}(\iota; X_1) =`
+{forward_lean (ns := TauCeti)}`PiLp q₁ (fun _ : ι => X₁)` form a compatible couple
+{forward}`TauCeti.CompatibleCouple.piLp` applied to C, ι, q₀ and q₁ in the ambient space
+$`\iota \to V`, embedded coordinatewise. Its intersection consists of the families whose coordinates
+lie in $`X_0 \cap X_1` ({forward}`TauCeti.CompatibleCouple.mem_piLp_inter_iff`).
 
-Its sum space is the finite product of copies of `X₀ + X₁`: the coordinate inclusions
-`TauCeti.CompatibleCouple.sumSingle` and projections `TauCeti.CompatibleCouple.sumProj` of the sum
-spaces satisfy `sumProj k (sumSingle j u) = Pi.single j u k`
-(`TauCeti.CompatibleCouple.sumProj_sumSingle`) and `∑ k, sumSingle k (sumProj k u) = u`
-(`TauCeti.CompatibleCouple.sum_sumSingle_sumProj`), and both lie over the coordinate maps of
-`ι → V`.
+Its sum space is the finite product of copies of $`X_0 + X_1`: the coordinate inclusions
+{forward}`TauCeti.CompatibleCouple.sumSingle` and projections
+{forward}`TauCeti.CompatibleCouple.sumProj` of the sum spaces satisfy
+$`\operatorname{sumProj}(k, \operatorname{sumSingle}(j, u)) = \operatorname{Pi.single}(j, u)(k)`
+({forward}`TauCeti.CompatibleCouple.sumProj_sumSingle`) and
+$`\sum_k \operatorname{sumSingle}(k, \operatorname{sumProj}(k, u)) = u`
+({forward}`TauCeti.CompatibleCouple.sum_sumSingle_sumProj`), and both lie over the coordinate maps
+of $`\iota \to V`.
 
-These couples are the vector-valued sequence spaces of interpolation theory: Bergh–Löfström,
-Theorem 5.1.2, computes their complex interpolation spaces as
-`[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ = ℓ^q([X₀, X₁]_θ)` with `1 / q = (1 - θ) / q₀ + θ / q₁`, which for two
-coordinates interpolates two-term maps such as `(x, y) ↦ (x + y, x - y)` in Clarkson's
-inequalities.
+These couples are the vector-valued sequence spaces of interpolation theory: Bergh–Löfström, Theorem
+5.1.2, computes their complex interpolation spaces as
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta} = \mathcal{l}^q([X_0, X_1]_{\theta})`
+with $`1 / q = (1 - \theta) / q_0 + \theta / q_1`, which for two coordinates interpolates two-term
+maps such as $`(x, y) \mapsto (x + y, x - y)` in Clarkson's inequalities.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.1 (Theorem 5.1.2).
 -/
 
@@ -49,8 +55,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   (C : CompatibleCouple 𝕜 X₀ X₁ V) (ι : Type*) [Fintype ι] (q₀ q₁ : ℝ≥0∞)
   [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
 
-/-- The couple `(ℓ^{q₀}(ι; X₀), ℓ^{q₁}(ι; X₁))` of finite `ℓ^q` sums of the spaces of a compatible
-couple `(X₀, X₁)`, embedded coordinatewise into `ι → V`. -/
+/-- The couple $`(\ell^{q_0}(\iota; X_0), \ell^{q_1}(\iota; X_1))` of finite $`\mathcal{l}^q` sums
+of the spaces of a compatible couple $`(X_0, X_1)`, embedded coordinatewise into $`\iota \to V`. -/
 def piLp : CompatibleCouple 𝕜 (PiLp q₀ fun _ : ι => X₀) (PiLp q₁ fun _ : ι => X₁) (ι → V) where
   embed₀ := .pi fun k => C.embed₀.comp (PiLp.proj q₀ (fun _ : ι => X₀) k)
   embed₁ := .pi fun k => C.embed₁.comp (PiLp.proj q₁ (fun _ : ι => X₁) k)
@@ -73,8 +79,9 @@ theorem piLp_embed₁_apply (x : PiLp q₁ fun _ : ι => X₁) (k : ι) :
     (C.piLp ι q₀ q₁).embed₁ x k = C.embed₁ (x k) :=
   (rfl)
 
-/-- A pair of families lies in the intersection `ℓ^{q₀}(X₀) ∩ ℓ^{q₁}(X₁)` exactly when each pair
-of coordinates lies in `X₀ ∩ X₁`. -/
+/-- A pair of families lies in the intersection
+$`\mathcal{l}^{q_0}(X_0) \cap \mathcal{l}^{q_1}(X_1)` exactly when each pair of coordinates lies in
+$`X_0 \cap X_1`. -/
 theorem mem_piLp_inter_iff {x : (PiLp q₀ fun _ : ι => X₀) × PiLp q₁ fun _ : ι => X₁} :
     x ∈ (C.piLp ι q₀ q₁).inter ↔ ∀ k, (x.1 k, x.2 k) ∈ C.inter := by
   simp [funext_iff]
@@ -121,7 +128,8 @@ theorem coe_piLpInterProj_snd (k : ι) (x : (C.piLp ι q₀ q₁).inter) :
   simp [piLpInterProj, interSnd_apply]
 
 omit [Fintype ι] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] in
-/-- The family `(C.embed₀ (Pi.single k x j))_j` is `Pi.single k (C.embed₀ x)`. -/
+/-- The family {lean}`fun j => C.embed₀ (Pi.single (M := fun _ => X₀) k x j)` is
+{lean}`(Pi.single k (C.embed₀ x) : ι → V)`. -/
 private theorem embed₀_single [DecidableEq ι] (k : ι) (x : X₀) :
     (C.piLp ι q₀ q₁).embed₀ (PiLp.single q₀ k x) = Pi.single k (C.embed₀ x) := by
   ext j
@@ -137,8 +145,10 @@ variable [ContinuousAdd V]
 
 
 variable (C q₀ q₁) in
-/-- The inclusion `X₀ + X₁ → ℓ^{q₀}(X₀) + ℓ^{q₁}(X₁)` of the `k`-th coordinate of the sum spaces:
-`x₀ + x₁ ↦ single k x₀ + single k x₁`. It lies over `Pi.single k` (`sumSpaceEmbed_sumSingle`). -/
+/-- The inclusion $`X_0 + X_1 \to \mathcal{l}^{q_0}(X_0) + \mathcal{l}^{q_1}(X_1)` of the
+{lean}`k`-th coordinate of the sum spaces:
+$`x_0 + x_1 \mapsto \operatorname{single}(k, x_0) + \operatorname{single}(k, x_1)`. It lies over
+{name}`Pi.single` at $`k` ({forward}`sumSpaceEmbed_sumSingle`). -/
 def sumSingle [DecidableEq ι] (k : ι) : C.SumSpace →L[𝕜] (C.piLp ι q₀ q₁).SumSpace :=
   C.sumLift ((C.piLp ι q₀ q₁).fstToSum.comp (PiLp.singleCLM q₀ 𝕜 (fun _ : ι => X₀) k))
     ((C.piLp ι q₀ q₁).sndToSum.comp (PiLp.singleCLM q₁ 𝕜 (fun _ : ι => X₁) k)) fun x =>
@@ -157,7 +167,8 @@ theorem sumSingle_sndToSum [DecidableEq ι] (k : ι) (x : X₁) :
     C.sumSingle q₀ q₁ k (C.sndToSum x) = (C.piLp ι q₀ q₁).sndToSum (PiLp.single q₁ k x) := by
   simp [sumSingle]
 
-/-- The coordinate inclusion of the sum spaces lies over `Pi.single k : V → (ι → V)`. -/
+/-- The coordinate inclusion of the sum spaces lies over
+{lean}`(Pi.single (M := fun _ : ι => V) k : V → (ι → V))`. -/
 @[simp]
 theorem sumSpaceEmbed_sumSingle [DecidableEq ι] (k : ι) (u : C.SumSpace) :
     (C.piLp ι q₀ q₁).sumSpaceEmbed (C.sumSingle q₀ q₁ k u) = Pi.single k (C.sumSpaceEmbed u) := by
@@ -165,8 +176,9 @@ theorem sumSpaceEmbed_sumSingle [DecidableEq ι] (k : ι) (u : C.SumSpace) :
   simp [embed₀_single, embed₁_single, Pi.single_add]
 
 variable (C q₀ q₁) in
-/-- The projection `ℓ^{q₀}(X₀) + ℓ^{q₁}(X₁) → X₀ + X₁` onto the `k`-th coordinate of the sum
-spaces: `x₀ + x₁ ↦ x₀ k + x₁ k`. It lies over the evaluation at `k` (`sumSpaceEmbed_sumProj`). -/
+/-- The projection $`\mathcal{l}^{q_0}(X_0) + \mathcal{l}^{q_1}(X_1) \to X_0 + X_1` onto the
+{lean}`k`-th coordinate of the sum spaces: $`x_0 + x_1 \mapsto x_0 k + x_1 k`. It lies over the
+evaluation at {lean}`k` ({forward}`sumSpaceEmbed_sumProj`). -/
 def sumProj (k : ι) : (C.piLp ι q₀ q₁).SumSpace →L[𝕜] C.SumSpace :=
   (C.piLp ι q₀ q₁).sumLift (C.fstToSum.comp (PiLp.proj q₀ (fun _ : ι => X₀) k))
     (C.sndToSum.comp (PiLp.proj q₁ (fun _ : ι => X₁) k)) fun x =>
@@ -182,7 +194,7 @@ theorem sumProj_sndToSum (k : ι) (x : PiLp q₁ fun _ : ι => X₁) :
     C.sumProj q₀ q₁ k ((C.piLp ι q₀ q₁).sndToSum x) = C.sndToSum (x k) := by
   simp [sumProj]
 
-/-- The coordinate projection of the sum spaces lies over the evaluation at `k`. -/
+/-- The coordinate projection of the sum spaces lies over the evaluation at {lean}`k`. -/
 @[simp]
 theorem sumSpaceEmbed_sumProj (k : ι) (u : (C.piLp ι q₀ q₁).SumSpace) :
     C.sumSpaceEmbed (C.sumProj q₀ q₁ k u) = (C.piLp ι q₀ q₁).sumSpaceEmbed u k := by
@@ -195,8 +207,9 @@ theorem sumProj_sumSingle [DecidableEq ι] (k j : ι) (u : C.SumSpace) :
   refine sumSpace_ext _ ?_
   rcases eq_or_ne k j with rfl | hk <;> simp [*]
 
-/-- The sum space of `(ℓ^{q₀}(X₀), ℓ^{q₁}(X₁))` is the product of copies of `X₀ + X₁`: every
-element is the sum of the coordinate inclusions of its coordinate projections. -/
+/-- The sum space of $`(\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1))` is the product of copies of
+$`X_0 + X_1`: every element is the sum of the coordinate inclusions of its coordinate projections.
+-/
 theorem sum_sumSingle_sumProj [DecidableEq ι] (u : (C.piLp ι q₀ q₁).SumSpace) :
     ∑ k, C.sumSingle q₀ q₁ k (C.sumProj q₀ q₁ k u) = u := by
   refine sumSpace_ext _ ?_

@@ -10,35 +10,39 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Normed.Operator.Prod
 import TauCeti.LinearAlgebra.Orientation.Breaking
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of a continuous family of lines of kernels, read by a linear form
 
-Let `L x : E → F` be continuous linear maps between finite-dimensional real normed spaces,
-continuous in `x` at `x₀`, with `L x₀` onto with a one-dimensional kernel. Orientations of `E` and
-`F` orient the kernels of the surjections `L x`, subspace first (`Orientation.shortExactLeft`).
-A linear form `l x : E → ℝ`, depending continuously on `x` and positive on a positive vector of
-`ker (L x₀)`, reads these orientations near `x₀`: a vector spanning `ker (L x)` is positive exactly
-when `l x` is positive on it
-(`Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`). Indeed `(l x, L x)` is an
-isomorphism `E ≃ ℝ × F` at `x₀`, so near `x₀` it transports the orientation of `E` as it does at
-`x₀` (`Orientation.eventually_map_eq_map_of_continuousAt`), and the sign of `l x` on the kernel
+Let $`L x : E \to F` be continuous linear maps between finite-dimensional real normed spaces,
+continuous in $`x` at $`x_0`, with $`L x_0` onto with a one-dimensional kernel. Orientations of $`E`
+and $`F` orient the kernels of the surjections $`L(x)`, subspace first
+({name}`Orientation.shortExactLeft`). A linear form $`l x : E \to \mathbb{R}`, depending
+continuously on $`x` and positive on a positive vector of $`\ker(L(x_0))`, reads these orientations
+near $`x_0`: a vector spanning $`\ker(L(x))` is positive exactly when $`l(x)` is positive on it
+({forward}`Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`). Indeed
+$`(l(x), L(x))` is an isomorphism $`E \simeq \mathbb{R} \times F` at $`x_0`, so near $`x_0` it
+transports the orientation of $`E` as it does at $`x_0`
+({name}`Orientation.eventually_map_eq_map_of_continuousAt`), and the sign of $`l(x)` on the kernel
 compares the two orientations
-(`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`).
+({name}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`).
 
 This is how a one-dimensional space oriented pointwise, through the kernels of a continuous family
-of surjections, is oriented by local coordinates: a function whose derivative is positive along
-the orientation at one point increases along the orientation near that point. The spaces of
-index-two trajectories of a Morse–Smale gradient flow are oriented this way, and so are the
-one-dimensional intersections of a Morse–Smale pair
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates`), whose argument this lemma
-generalises.
+of surjections, is oriented by local coordinates: a function whose derivative is positive along the
+orientation at one point increases along the orientation near that point. The spaces of index-two
+trajectories of a Morse–Smale gradient flow are oriented this way, and so are the one-dimensional
+intersections of a Morse–Smale pair
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates`), whose
+argument this lemma generalises.
 
 ## Main results
 
-* `Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`: the orientations of the
-  kernels of a continuous family of surjections with one-dimensional kernels are read by the sign
-  of a continuous family of linear forms.
+* {forward}`Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`: the orientations of
+  the kernels of a continuous family of surjections with one-dimensional kernels are read by the
+  sign of a continuous family of linear forms.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {c : ℕ}
 
 
-/-- An isomorphism `T = (l, L) : E ≃ ℝ × F`, completing a surjection `L` by a linear form `l`,
-which carries `oE` to `u` times the orientation `[ℝ][oF]`, orients the line `ker L` by the sign of
-`u l`. -/
+/-- An isomorphism $`T = (l, L) : E \simeq \mathbb{R} \times F`, completing a surjection {lean}`L`
+by a linear form {lean}`l`, which carries {lean}`oE` to {lean}`u` times the orientation
+$`[\mathbb{R}][oF]`, orients the line $`\ker L` by the sign of $`u\,l`. -/
 private theorem basis_orientation_eq_shortExactLeft_iff_of_coe_eq {L : E →L[ℝ] F}
     {l : E →L[ℝ] ℝ} (hg : Function.Surjective L) (hk : finrank ℝ (LinearMap.ker L.toLinearMap) = 1)
     (hc : finrank ℝ F = c) (oE : Orientation ℝ E (Fin (1 + c))) (oF : Orientation ℝ F (Fin c))
@@ -67,13 +71,13 @@ private theorem basis_orientation_eq_shortExactLeft_iff_of_coe_eq {L : E →L[�
     (G := L.toLinearMap) (fun v ↦ by simp [hTv]) hg hk hc oE oF hu b]
   simp [hTv]
 
-/-- **The orientations of a continuous family of lines of kernels are read by a linear form.** Let
-`L x : E → F` and `l x : E → ℝ` be continuous linear maps, continuous in `x` at `x₀`, with `L x₀`
-onto with a one-dimensional kernel. Orient the kernels of the surjections `L x` with
-one-dimensional kernel by orientations `oE` of `E` and `oF` of `F`, subspace first
-(`Orientation.shortExactLeft`). If `l x₀` is positive on a positive vector `b₀ 0` of `ker (L x₀)`,
-then near `x₀` a vector `b 0` spanning `ker (L x)` is positive exactly when `l x` is positive on
-it. -/
+/-- *The orientations of a continuous family of lines of kernels are read by a linear form.* Let
+$`L x : E \to F` and $`l x : E \to \mathbb{R}` be continuous linear maps, continuous in $`x` at
+{lean}`x₀`, with {lean}`L x₀` onto with a one-dimensional kernel. Orient the kernels of the
+surjections $`L(x)` with one-dimensional kernel by orientations {lean}`oE` of {lean}`E` and
+{lean}`oF` of {lean}`F`, subspace first ({name}`Orientation.shortExactLeft`). If {lean}`l x₀` is
+positive on a positive vector {lean}`b₀ 0` of $`\ker(L(x_0))`, then near {lean}`x₀` a vector $`b(0)`
+spanning $`\ker(L(x))` is positive exactly when $`l(x)` is positive on it. -/
 theorem Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos {X : Type*}
     [TopologicalSpace X] {x₀ : X} {L : X → E →L[ℝ] F} {l : X → E →L[ℝ] ℝ}
     (hL : ContinuousAt L x₀) (hl : ContinuousAt l x₀) (hL₀ : Function.Surjective (L x₀))

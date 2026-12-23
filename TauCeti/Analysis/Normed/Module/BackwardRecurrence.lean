@@ -8,12 +8,14 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.MetricSpace.Contracting
 
+set_option doc.verso true
+
 /-!
 # Bounded backward recurrences
 
-Over a nontrivially normed field, the recurrence `x n = q ^ n • B (x (n + d)) + b n`
-has a unique bounded solution in a complete normed space if `‖q‖ < 1`, the delay `d`
-is positive, `B` is continuous linear and the forcing term `b` is bounded.
+Over a nontrivially normed field, the recurrence $`x n = q^n \cdot B (x (n + d)) + b n`
+has a unique bounded solution in a complete normed space if $`\|q\| < 1`, the delay $`d`
+is positive, $`B` is continuous linear and the forcing term $`b` is bounded.
 -/
 
 public noncomputable section

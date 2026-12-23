@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Analysis.Normed.Module.Ball.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer-unit action on real spheres
@@ -18,17 +21,18 @@ its basic coercion rules and continuity, and shows that the action on every nonz
 is free. The quotient of such a sphere by this action is a two-sheeted quotient covering map, in
 every real seminormed space, finite-dimensional or not.
 
-The scalar action on spheres and `ne_neg_of_mem_sphere` are from Mathlib's
-`Analysis.Normed.Module.Ball.Action`, due to Yury Kudryashov and Heather Macbeth.
+The scalar action on spheres and {name}`ne_neg_of_mem_sphere` are from
+{module}`Mathlib.Analysis.Normed.Module.Ball.Action`, due to Yury Kudryashov and Heather Macbeth.
 
 ## Main declarations
 
-* `TauCeti.Sphere.instMulActionIntUnitsSphere`: the action of `ℤˣ` on a real sphere.
-* `TauCeti.Sphere.mem_orbit_intUnits_iff`: the orbits are the antipodal pairs `{x, -x}`.
-* `TauCeti.Sphere.instContinuousConstSMulIntUnitsSphere`: continuity of the action.
-* `TauCeti.Sphere.instIsCancelSMulIntUnitsSphere`: freeness on every nonzero-radius sphere.
-* `TauCeti.Sphere.isQuotientCoveringMap_quotientMk`: the antipodal quotient of a nonzero-radius
-  sphere is a quotient covering map.
+* {forward}`TauCeti.Sphere.instMulActionIntUnitsSphere`: the action of $`\mathbb{Z}^x` on a real
+  sphere.
+* {forward}`TauCeti.Sphere.mem_orbit_intUnits_iff`: the orbits are the antipodal pairs $`\{x, -x\}`.
+* {forward}`TauCeti.Sphere.instContinuousConstSMulIntUnitsSphere`: continuity of the action.
+* {forward}`TauCeti.Sphere.instIsCancelSMulIntUnitsSphere`: freeness on every nonzero-radius sphere.
+* {forward}`TauCeti.Sphere.isQuotientCoveringMap_quotientMk`: the antipodal quotient of a
+  nonzero-radius sphere is a quotient covering map.
 -/
 
 public section
@@ -118,10 +122,10 @@ instance instIsCancelSMulIntUnitsSphere {r : ℝ} [NeZero r] :
       exact (ne_neg_of_mem_sphere ℝ (NeZero.ne r) x) (by simpa using h.symm)
     · rfl
 
-/-- **The antipodal quotient of a sphere is a quotient covering map**, for a sphere of nonzero
-radius `r` in any real seminormed space. Unlike Mathlib's
-`isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul`, this needs no local compactness, so
-it applies to the spheres of infinite-dimensional spaces. -/
+/-- *The antipodal quotient of a sphere is a quotient covering map*, for a sphere of nonzero radius
+{lean}`r` in any real seminormed space. Unlike Mathlib's
+{name}`isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul`, this needs no local
+compactness, so it applies to the spheres of infinite-dimensional spaces. -/
 theorem isQuotientCoveringMap_quotientMk {r : ℝ} [NeZero r] :
     IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel ℤˣ (sphere (0 : E) r))) ℤˣ where
   __ := isQuotientMap_quotient_mk'

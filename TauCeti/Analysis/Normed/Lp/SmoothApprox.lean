@@ -21,40 +21,45 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Exhaustion
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 import TauCeti.Geometry.Manifold.SmoothApprox.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth approximation in `Lᵖ` with control of the support
+# Smooth approximation in $`L^p` with control of the support
 
-Mathlib's `MeasureTheory.MemLp.exist_eLpNorm_sub_le` approximates a function in `Lᵖ`, `p < ∞`, by
-smooth compactly supported functions, with no control on where the approximants live. If the
-function vanishes off a closed set `s`, the approximants can be taken to be supported in any
-neighbourhood `t` of `s`, for example a closed thickening `Metric.cthickening δ s` with `δ > 0`.
-This is the case of the model space `𝓘(ℝ, E)` of the manifold statement
-`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`.
+Mathlib's {name}`MeasureTheory.MemLp.exist_eLpNorm_sub_le` approximates a function in $`L^p`,
+$`p < \infty`, by smooth compactly supported functions, with no control on where the approximants
+live. If the function vanishes off a closed set $`s`, the approximants can be taken to be supported
+in any neighbourhood $`t` of $`s`, for example a closed thickening
+$`\operatorname{cthickening}(\delta, s)` with $`\delta > 0`. This is the case of the model space
+$`\mathcal{I}(\mathbb{R}, E)` of the manifold statement
+{name}`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`.
 
 Such support control is what is needed to pass a statement about an operator off the support of
-its argument from smooth functions to all of `Lᵖ`.
+its argument from smooth functions to all of $`L^p`.
 
-The approximants can moreover be taken to be smooth *tensors*: finite sums
-`x ↦ ∑ j, ψ j x • v j` of smooth compactly supported real functions `ψ j` times vectors `v j` of
-the target space. A bounded operator on scalar functions acts on such sums through its action on
-each `ψ j`, so these sums are the natural core on which a scalar operator is compared with its
-extension to Banach-valued functions. Since all the approximants of a function cut off to a ball
-can be supported in one larger ball, where the `Lᵇ` norm controls every smaller `Lᵃ` norm by
-Hölder's inequality, a single sequence of smooth tensors approximates a function in `Lᵃ ∩ Lᵇ` in
-both norms at once.
+The approximants can moreover be taken to be smooth _tensors_: finite sums
+$`x \mapsto \sum_j \psi_j(x) \cdot v_j` of smooth compactly supported real functions $`\psi j` times
+vectors $`v_j` of the target space. A bounded operator on scalar functions acts on such sums through
+its action on each $`\psi j`, so these sums are the natural core on which a scalar operator is
+compared with its extension to Banach-valued functions. Since all the approximants of a function cut
+off to a ball can be supported in one larger ball, where the $`L^b` norm controls every smaller
+$`L^a` norm by Hölder's inequality, a single sequence of smooth tensors approximates a function in
+$`L^a \cap L^b` in both norms at once.
 
 ## Main results
 
-* `MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`: smooth approximation in
-  `Lᵖ` with support in a prescribed neighbourhood.
-* `MeasureTheory.MemLp.exists_sum_smul_tsupport_subset_eLpNorm_sub_lt`: the same with smooth
-  tensors.
-* `MeasureTheory.MemLp.exists_sum_smul_tsupport_subset_eLpNorm_sub_lt_of_le`: for a neighbourhood
-  of finite measure and any given `a ≤ b`, the approximants can also be taken small in `Lᵃ`.
-* `MeasureTheory.MemLp.exists_sum_smul_eLpNorm_sub_lt_of_memLp` and its sequential form
-  `MeasureTheory.MemLp.exists_seq_sum_smul_tendsto_eLpNorm_sub_of_memLp`: simultaneous
-  approximation in `Lᵃ` and `Lᵇ`, `a ≤ b`, `1 ≤ b < ∞`, by smooth tensors.
+* {forward}`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`: smooth approximation
+  in $`L^p` with support in a prescribed neighbourhood.
+* {forward}`MeasureTheory.MemLp.exists_sum_smul_tsupport_subset_eLpNorm_sub_lt`: the same with
+  smooth tensors.
+* {forward}`MeasureTheory.MemLp.exists_sum_smul_tsupport_subset_eLpNorm_sub_lt_of_le`: for a
+  neighbourhood of finite measure and any given $`a \le b`, the approximants can also be taken small
+  in $`L^a`.
+* {forward}`MeasureTheory.MemLp.exists_sum_smul_eLpNorm_sub_lt_of_memLp` and its sequential form
+  {forward}`MeasureTheory.MemLp.exists_seq_sum_smul_tendsto_eLpNorm_sub_of_memLp`: simultaneous
+  approximation in $`L^a` and $`L^b`, $`a \le b`, $`1 \le b < \infty`, by smooth tensors.
 -/
 
 public section
@@ -68,9 +73,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
 
-/-- A function in `Lᵖ`, `1 ≤ p < ∞`, vanishing almost everywhere off a closed set `s` is the
-`Lᵖ` limit of smooth compactly supported functions supported in `t`, for any neighbourhood `t`
-of `s`. -/
+/-- A function in $`L^p`, $`1 \le p < \infty`, vanishing almost everywhere off a closed set
+{lean}`s` is the $`L^p` limit of smooth compactly supported functions supported in {lean}`t`, for
+any neighbourhood {lean}`t` of {lean}`s`. -/
 theorem exist_contDiff_tsupport_subset_eLpNorm_sub_le {p : ENNReal} (hp : p ≠ ⊤) (hp₁ : 1 ≤ p)
     {f : E → F} (hf : MemLp f p μ) {s t : Set E} (hs : IsClosed s) (ht : t ∈ 𝓝ˢ s)
     (hfs : ∀ᵐ y ∂μ, y ∉ s → f y = 0) {ε : ℝ} (hε : 0 < ε) :
@@ -80,8 +85,9 @@ theorem exist_contDiff_tsupport_subset_eLpNorm_sub_le {p : ENNReal} (hp : p ≠ 
     hs ht hfs (ENNReal.ofReal_pos.2 hε).ne'
   exact ⟨g, hgc, contMDiff_iff_contDiff.1 g.contMDiff, hgt, hfg⟩
 
-/-- The indicator `x ↦ 1_A(x) c` of a set `A ⊆ s` of finite measure is approximated in `Lᵇ` by a
-single tensor `x ↦ ψ x • c`, with `ψ` smooth and supported in a neighbourhood `t` of `s`. -/
+/-- The indicator $`x \mapsto 1_A(x) c` of a set $`A \subseteq s` of finite measure is approximated
+in $`L^b` by a single tensor $`x \mapsto \psi x \cdot c`, with $`\psi` smooth and supported in a
+neighbourhood {lean}`t` of {lean}`s`. -/
 private theorem exists_contDiff_smul_eLpNorm_indicator_sub_lt {b : ℝ≥0∞} (hb : 1 ≤ b)
     (hb_top : b ≠ ⊤) {s t A : Set E} (hs : IsClosed s) (ht : t ∈ 𝓝ˢ s) (hA : MeasurableSet A)
     (hμA : μ A ≠ ⊤) (hAs : A ⊆ s) (c : F) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -107,9 +113,9 @@ private theorem exists_contDiff_smul_eLpNorm_indicator_sub_lt {b : ℝ≥0∞} (
     _ < ε / ‖c‖ₑ * ‖c‖ₑ := ENNReal.mul_lt_mul_left (eNorm_ne_zero.2 hc) eNorm_ne_top hr
     _ = ε := ENNReal.div_mul_cancel (eNorm_ne_zero.2 hc) eNorm_ne_top
 
-/-- The restriction to a closed set `s` of a simple function in `Lᵇ` is approximated in `Lᵇ` by
-finite sums of tensors `x ↦ ψ x • v` with `ψ` smooth and supported in a neighbourhood `t` of
-`s`. -/
+/-- The restriction to a closed set {lean}`s` of a simple function in $`L^b` is approximated in
+$`L^b` by finite sums of tensors $`x \mapsto \psi x \cdot v` with $`\psi` smooth and supported in a
+neighbourhood {lean}`t` of {lean}`s`. -/
 private theorem exists_sum_smul_eLpNorm_indicator_simpleFunc_sub_lt {b : ℝ≥0∞} (hb : 1 ≤ b)
     (hb_top : b ≠ ⊤) {s t : Set E} (hs : IsClosed s) (ht : t ∈ 𝓝ˢ s) (g : SimpleFunc E F)
     (hg : MemLp g b μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -148,10 +154,10 @@ private theorem exists_sum_smul_eLpNorm_indicator_simpleFunc_sub_lt {b : ℝ≥0
       _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hf hg'
       _ = ε := ENNReal.add_halves ε
 
-/-- A function in `Lᵇ`, `1 ≤ b < ∞`, vanishing almost everywhere off a closed set `s` is
-approximated in `Lᵇ` by finite sums `x ↦ ∑ j, ψ j x • v j` of smooth compactly supported real
-functions `ψ j` times vectors `v j`, where every `ψ j` is supported in a prescribed neighbourhood
-`t` of `s`. -/
+/-- A function in $`L^b`, $`1 \le b < \infty`, vanishing almost everywhere off a closed set
+{lean}`s` is approximated in $`L^b` by finite sums $`x \mapsto \sum_j \psi_j(x) \cdot v_j` of smooth
+compactly supported real functions $`\psi j` times vectors $`v_j`, where every $`\psi j` is
+supported in a prescribed neighbourhood {lean}`t` of {lean}`s`. -/
 theorem exists_sum_smul_tsupport_subset_eLpNorm_sub_lt {b : ℝ≥0∞} (hb : 1 ≤ b) (hb_top : b ≠ ⊤)
     {f : E → F} (hf : MemLp f b μ) {s t : Set E} (hs : IsClosed s) (ht : t ∈ 𝓝ˢ s)
     (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -172,10 +178,11 @@ theorem exists_sum_smul_tsupport_subset_eLpNorm_sub_lt {b : ℝ≥0∞} (hb : 1 
       ((MeasureTheory.eLpNorm_indicator_le _ hs.measurableSet.nullMeasurableSet).trans_lt hfg) hgu
     _ = ε := ENNReal.add_halves ε
 
-/-- A function in `Lᵇ`, `1 ≤ b < ∞`, vanishing almost everywhere off a closed set `s` is
-approximated simultaneously in `Lᵃ`, for any `a ≤ b`, and in `Lᵇ` by finite sums
-`x ↦ ∑ j, ψ j x • v j` of smooth compactly supported real functions `ψ j` times vectors `v j`,
-where every `ψ j` is supported in a prescribed neighbourhood `t` of `s` of finite measure. -/
+/-- A function in $`L^b`, $`1 \le b < \infty`, vanishing almost everywhere off a closed set
+{lean}`s` is approximated simultaneously in $`L^a`, for any $`a \le b`, and in $`L^b` by finite sums
+$`x \mapsto \sum_j \psi_j(x) \cdot v_j` of smooth compactly supported real functions $`\psi j` times
+vectors $`v_j`, where every $`\psi j` is supported in a prescribed neighbourhood {lean}`t` of
+{lean}`s` of finite measure. -/
 theorem exists_sum_smul_tsupport_subset_eLpNorm_sub_lt_of_le {a b : ℝ≥0∞} (hab : a ≤ b)
     (hb : 1 ≤ b) (hb_top : b ≠ ⊤) {f : E → F} (hf : MemLp f b μ) {s t : Set E} (hs : IsClosed s)
     (ht : t ∈ 𝓝ˢ s) (hμt : μ t ≠ ⊤) (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) {ε : ℝ≥0∞}
@@ -213,10 +220,10 @@ theorem exists_sum_smul_tsupport_subset_eLpNorm_sub_lt_of_le {a b : ℝ≥0∞} 
         exact hu.le.trans (min_le_left _ _)
     _ < ε := hδC
 
-/-- **Simultaneous approximation in two `Lᵖ` norms by smooth tensors.** Let `a ≤ b` with
-`1 ≤ b < ∞`. A function `f ∈ Lᵃ ∩ Lᵇ` is approximated simultaneously in `Lᵃ` and in `Lᵇ` by finite
-sums `x ↦ ∑ j, ψ j x • v j` of smooth compactly supported real functions `ψ j` times vectors
-`v j`. -/
+/-- *Simultaneous approximation in two $`L^p` norms by smooth tensors.* Let $`a \le b` with
+$`1 \le b < \infty`. A function $`f \in L^a \cap L^b` is approximated simultaneously in $`L^a` and
+in $`L^b` by finite sums $`x \mapsto \sum_j \psi_j(x) \cdot v_j` of smooth compactly supported real
+functions $`\psi j` times vectors $`v_j`. -/
 theorem exists_sum_smul_eLpNorm_sub_lt_of_memLp {a b : ℝ≥0∞} (hab : a ≤ b) (hb : 1 ≤ b)
     (hb_top : b ≠ ⊤) {f : E → F} (hfa : MemLp f a μ) (hfb : MemLp f b μ) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) :
@@ -250,10 +257,10 @@ theorem exists_sum_smul_eLpNorm_sub_lt_of_memLp {a b : ℝ≥0∞} (hab : a ≤ 
   · rw [eLpNorm_sub_comm]
     exact hkb.le.trans (min_le_right _ _)
 
-/-- **Simultaneous approximation in two `Lᵖ` norms by smooth tensors, sequential form.** Let
-`a ≤ b` with `1 ≤ b < ∞`. A function `f ∈ Lᵃ ∩ Lᵇ` is the limit, both in `Lᵃ` and in `Lᵇ`, of a
-sequence of finite sums `x ↦ ∑ j, ψ j x • v j` of smooth compactly supported real functions `ψ j`
-times vectors `v j`. -/
+/-- *Simultaneous approximation in two $`L^p` norms by smooth tensors, sequential form.* Let
+$`a \le b` with $`1 \le b < \infty`. A function $`f \in L^a \cap L^b` is the limit, both in $`L^a`
+and in $`L^b`, of a sequence of finite sums $`x \mapsto \sum_j \psi_j(x) \cdot v_j` of smooth
+compactly supported real functions $`\psi j` times vectors $`v_j`. -/
 theorem exists_seq_sum_smul_tendsto_eLpNorm_sub_of_memLp {a b : ℝ≥0∞} (hab : a ≤ b) (hb : 1 ≤ b)
     (hb_top : b ≠ ⊤) {f : E → F} (hfa : MemLp f a μ) (hfb : MemLp f b μ) :
     ∃ u : ℕ → E → F, (∀ k, ∃ (n : ℕ) (ψ : Fin n → E → ℝ) (v : Fin n → F),
@@ -300,7 +307,8 @@ private theorem contDiff_endpointCutoff (a b : ℝ) (n : ℕ) :
   unfold endpointCutoff
   fun_prop
 
-/-- Smooth functions vanishing at both endpoints are dense in real-interval `Lᵖ` for `1 ≤ p < ∞`. -/
+/-- Smooth functions vanishing at both endpoints are dense in real-interval $`L^p` for
+$`1 \le p < \infty`. -/
 theorem dense_contDiff_eq_zero_endpoints_Ioc {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {p : ENNReal} [Fact (1 ≤ p)] (hp : p ≠ ⊤) (a b : ℝ) :
     Dense {f : Lp F p (volume.restrict (Ioc a b)) |

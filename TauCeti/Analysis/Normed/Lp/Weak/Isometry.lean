@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Normed.Lp.Weak.Basic
 import TauCeti.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+
 /-!
 # Isometric invariance of weak finite-family norms
 
-The weak `Lᵖ` norm of a finite family is unchanged by a linear isometric embedding.
+The weak $`L^p` norm of a finite family is unchanged by a linear isometric embedding.
 Consequently weak norms computed in a subspace agree with those in the ambient space,
 without a closedness or completeness assumption. This allows finite-family tests for
 absolutely summing operators to be computed in any isometric representation of their domain.
 
 The reverse inequality uses the norm-preserving Hahn–Banach extension, in the form
-`LinearMap.exists_comp_eq_of_norm_le`.
+{name}`LinearMap.exists_comp_eq_of_norm_le`.
 -/
 
 public noncomputable section
@@ -30,8 +32,8 @@ variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedFie
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [Fintype ι]
 
-/-- Linear isometric embeddings preserve the weak `Lᵖ` norm of every finite family,
-including the exponent `∞`. The image need not be closed. -/
+/-- Linear isometric embeddings preserve the weak $`L^p` norm of every finite family,
+including the exponent $`\infty`. The image need not be closed. -/
 @[simp]
 theorem weakLpNorm_comp (f : E →ₗᵢ[𝕜] F) (p : ℝ≥0∞) [Fact (1 ≤ p)] (x : ι → E) :
     TauCeti.weakLpNorm (𝕜 := 𝕜) p (f ∘ x) = TauCeti.weakLpNorm (𝕜 := 𝕜) p x := by

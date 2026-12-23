@@ -13,22 +13,28 @@ import TauCeti.Analysis.Normed.Module.RademacherSum.Contraction
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Probability.Distributions.Gaussian.CoordinateTails
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated Gaussian sums and Rademacher comparison
 
-Splitting each standard Gaussian coordinate `gᵢ` at a threshold `t` decomposes a Gaussian sum
-into a coordinatewise truncation `EuclideanSpace.truncVec t g` and a tail
-`EuclideanSpace.tailVec t g`. Without any cotype assumption on the target normed space `Y`, the
-`L²` Minkowski inequality gives `G₂(y) ≤ ‖trunc‖₂ + ‖tail‖₂`, and sign-flip invariance together
-with Rademacher contraction bounds the truncated term by `t * R₂(y)` whenever `0 ≤ t`.
+Splitting each standard Gaussian coordinate $`g_i` at a threshold $`t` decomposes a Gaussian sum
+into a coordinatewise truncation {forward_lean}`EuclideanSpace.truncVec t g` and a tail
+{forward_lean}`EuclideanSpace.tailVec t g`. Without any cotype assumption on the target normed space
+$`Y`, the $`L^2` Minkowski inequality gives
+$`G_2(y) \le \|\operatorname{trunc}\|_2 + \|\operatorname{tail}\|_2`, and sign-flip invariance
+together with Rademacher contraction bounds the truncated term by $`t \cdot R_2(y)` whenever
+$`0 \le t`.
 
 ## Main declarations
 
-* `TauCeti.integral_norm_sq_truncVec_le`: `𝔼[‖∑ i, truncVec t g i • y i‖²] ≤ (t * R₂(y))²`
-  for `0 ≤ t`.
-* `TauCeti.gaussianSecondMoment_le_truncVec_add_tailVec`: splits `G₂(y)` into its truncated and tail
-  `L²` norms.
+* {forward}`TauCeti.integral_norm_sq_truncVec_le`:
+  $`\mathbb{E}\left[\left\|\sum_i \operatorname{truncVec}(t, g, i) \cdot y_i\right\|^2\right] \le (t \cdot R_2(y))^2`
+  for $`0 \le t`.
+* {forward}`TauCeti.gaussianSecondMoment_le_truncVec_add_tailVec`: splits $`G_2(y)` into its
+  truncated and tail $`L^2` norms.
 -/
 
 public section
@@ -43,7 +49,7 @@ namespace TauCeti
 variable {ι Y : Type*} [Fintype ι] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 /-- Sign-flip invariance and Rademacher contraction bound the truncated Gaussian sum by
-`t * R₂(y)`. -/
+$`t \cdot R_2(y)`. -/
 theorem integral_norm_sq_truncVec_le [DecidableEq ι] (y : ι → Y) {t : ℝ} (ht : 0 ≤ t) :
     ∫ g, ‖∑ i, EuclideanSpace.truncVec t g i • y i‖ ^ 2 ∂stdGaussian (EuclideanSpace ℝ ι) ≤
       (t * rademacherSecondMoment y) ^ 2 := by
@@ -64,7 +70,7 @@ theorem integral_norm_sq_truncVec_le [DecidableEq ι] (y : ι → Y) {t : ℝ} (
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Probability.truncVec_sign, smul_assoc]
 
-/-- The `L²` Minkowski triangle inequality splits `G₂(y)` into its truncated and tail parts. -/
+/-- The $`L^2` Minkowski triangle inequality splits $`G_2(y)` into its truncated and tail parts. -/
 theorem gaussianSecondMoment_le_truncVec_add_tailVec (y : ι → Y) (t : ℝ) :
     gaussianSecondMoment y ≤
       √(∫ g, ‖∑ i, EuclideanSpace.truncVec t g i • y i‖ ^ 2

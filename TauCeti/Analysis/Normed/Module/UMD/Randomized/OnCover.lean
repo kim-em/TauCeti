@@ -10,11 +10,13 @@ public import TauCeti.Probability.Martingale.Difference.OnCover
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.OnCover.SimpleApproximation
 
+set_option doc.verso true
+
 /-!
 # Randomized martingale bounds on general filtrations
 
 Each finite-probability randomized bound transfers, with the same constant, to martingales
-on a cover whose terminal value belongs to Lᵖ, for `1 ≤ p < ∞`. Only the
+on a cover whose terminal value belongs to Lᵖ, for $`1 \le p < \infty`. Only the
 initial filtration level needs to be sigma-finite; the ambient measure may be infinite.
 The unrandomized quantity is the terminal value minus the initial value. The estimate
 also applies directly to finite Lᵖ difference sequences defined by local centering.
@@ -23,11 +25,11 @@ The upper and lower bounds transfer separately. No identification of either one-
 weighted bound with a dyadic bound is used. Finite-range paths factor through finite
 probability laws; simple approximation then controls the randomized error by the sum of
 the errors of the increments. The localization and finite-law argument follow
-`TauCeti.Probability.Martingale.TypeCotype.OnCover`.
+{module -checked}`TauCeti.Probability.Martingale.TypeCotype.OnCover`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 282–286.
 -/
 
@@ -159,8 +161,8 @@ private theorem RandomBound.approx_norms [SigmaFinite (μ.trim (F.le 0))]
     rw [eLpNorm_sub_comm]; exact (hfg j hj).le)
   exact ⟨_, _, htest, hD, hD', hR, hR'⟩
 
-/-- A finite-probability randomized bound holds, with the same constant and independently
-of the opposite bound, for martingales on a cover with terminal value in Lᵖ, `1 ≤ p < ∞`, when the
+/-- A finite-probability randomized bound holds, with the same constant and independently of the
+opposite bound, for martingales on a cover with terminal value in Lᵖ, $`1 \le p < \infty`, when the
 initial filtration level is sigma-finite. The unrandomized norm excludes the initial value. -/
 theorem RandomBound.le_of_martingaleOnCover [SigmaFinite (μ.trim (F.le 0))]
     (h : RandomBound E upper p C) (hf : MartingaleOnCover f F μ)
@@ -208,7 +210,7 @@ theorem RandomBound.le_of_martingaleOnCover [SigmaFinite (μ.trim (F.le 0))]
       _ ≤ _ := add_le_add le_rfl hbudget.1
 
 /-- Each randomized bound on finite probability filtrations holds with the same constant
-for every finite Lᵖ difference sequence on a sigma-finite filtration, `1 ≤ p < ∞`.
+for every finite Lᵖ difference sequence on a sigma-finite filtration, $`1 \le p < \infty`.
 The differences need not be globally integrable and the ambient measure may be infinite. -/
 theorem RandomBound.le_of_lpDifferences {d : Fin n → Ω → E}
     (h : RandomBound E upper p C) (hd : LpDifferences μ F p d)

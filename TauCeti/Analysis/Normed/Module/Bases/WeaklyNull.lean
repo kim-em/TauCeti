@@ -10,39 +10,46 @@ public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.Algebra.Order.Field.RatioMonotone
 import TauCeti.Analysis.Normed.Module.Dual.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic subsequences of weakly null sequences
 
-Let `u` be a sequence in a real or complex normed space which is weakly null, meaning that
-`f (u k) → 0` for every continuous linear functional `f`, but which is not norm null: for some
-`ε > 0`, `ε ≤ ‖u k‖` for infinitely many `k`. Then for every `B > 1`, `u` has a subsequence `v`,
-all of whose terms have norm at least `ε`, which is a *basic sequence with basis constant at most
-`B`*: initial segments of finite combinations are dominated by the whole combination,
+Let $`u` be a sequence in a real or complex normed space which is weakly null, meaning that
+$`f(u(k)) \to 0` for every continuous linear functional $`f`, but which is not norm null: for some
+$`\varepsilon > 0`, $`\varepsilon \le \|u k\|` for infinitely many $`k`. Then for every $`B > 1`,
+$`u` has a subsequence $`v`, all of whose terms have norm at least $`\varepsilon`, which is a *basic
+sequence with basis constant at most $`B`*: initial segments of finite combinations are dominated by
+the whole combination,
 
-`‖∑ i ∈ range m, a i • v i‖ ≤ B * ‖∑ i ∈ range n, a i • v i‖` for `m ≤ n`
+$`\left\|\sum_{i \in \operatorname{range}(m)} a_i \cdot v_i\right\| \le B \cdot \left\|\sum_{i \in \operatorname{range}(n)} a_i \cdot v_i\right\|`
+for $`m \le n`
 
-(`TauCeti.exists_strictMono_norm_sum_range_le_mul`).
+({forward}`TauCeti.exists_strictMono_norm_sum_range_le_mul`).
 
-The selection rests on **Mazur's lemma** (`TauCeti.exists_ge_norm_le_mul_norm_add_smul`): for
-`ε > 0`, a finite-dimensional subspace `F`, a loss `A > 1` and any cutoff `N`, there is a term
-`u k` with `k ≥ N` and norm at least `ε` such that `‖y‖ ≤ A * ‖y + c • u k‖` for all `y ∈ F` and
-scalars `c`. Indeed `F` is normed, up to a small loss, by finitely many functionals
-(`Submodule.exists_finset_strongDual_norming`), and these are almost zero at late terms. Choosing
-the losses `Aⱼ = bⱼ / bⱼ₊₁` with `bⱼ = 1 + (B - 1) * (1 / 2) ^ j` makes
-`‖∑ i ∈ range n, a i • v i‖ / bₙ` increasing in `n`
-(`TauCeti.le_div_mul_of_forall_le_div_mul_succ`), which gives the constant `b₀ / 1 = B`.
+The selection rests on *Mazur's lemma* ({forward}`TauCeti.exists_ge_norm_le_mul_norm_add_smul`): for
+$`\varepsilon > 0`, a finite-dimensional subspace $`F`, a loss $`A > 1` and any cutoff $`N`, there
+is a term $`u(k)` with $`k \ge N` and norm at least $`\varepsilon` such that
+$`\|y\| \le A \cdot \|y + c \cdot u(k)\|` for all $`y \in F` and scalars $`c`. Indeed $`F` is
+normed, up to a small loss, by finitely many functionals
+({name}`Submodule.exists_finset_strongDual_norming`), and these are almost zero at late terms.
+Choosing the losses $`A_j = b_j / b_{j+1}` with $`b_j = 1 + (B - 1) \cdot (1 / 2)^j` makes
+$`\left\|\sum_{i \in \operatorname{range}(n)} a_i \cdot v_i\right\| / b_n` increasing in $`n`
+({name}`TauCeti.le_div_mul_of_forall_le_div_mul_succ`), which gives the constant $`b_0 / 1 = B`.
 
 If moreover the ambient space is complete and the finite subsums of the selected subsequence are
-uniformly bounded, its closed linear span is isomorphic to `c₀`
-(`ZeroAtInftyContinuousMap.antilipschitzWith_linearCombinationOfBoundedSubsums`); this is the
-Bessaga–Pełczyński argument of `TauCeti.summable_of_forall_not_antilipschitzWith`.
+uniformly bounded, its closed linear span is isomorphic to $`c_0`
+({name (scope := "TauCeti.Topology.ContinuousMap.ZeroAtInfty.LinearCombination")}`ZeroAtInftyContinuousMap.antilipschitzWith_linearCombinationOfBoundedSubsums`);
+this is the Bessaga–Pełczyński argument of
+{name (scope := "TauCeti.Analysis.Normed.Module.WeaklyUnconditionallyCauchy")}`TauCeti.summable_of_forall_not_antilipschitzWith`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 1.5.6 (Mazur's
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 1.5.6 (Mazur's
   construction of basic sequences) and Proposition 1.5.4.
-* J. Diestel, *Sequences and Series in Banach Spaces*, Chapter V.
+* J. Diestel, _Sequences and Series in Banach Spaces_, Chapter V.
 -/
 
 public section
@@ -53,10 +60,10 @@ namespace TauCeti
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Mazur's lemma.** Let `u` be a weakly null sequence with `ε ≤ ‖u k‖` for infinitely many `k`,
-where `ε > 0`. For a finite-dimensional subspace `F` and a loss `B > 1`, beyond any index `N` there
-is a term `u k` with `ε ≤ ‖u k‖` such that `‖y‖ ≤ B * ‖y + c • u k‖` for all `y ∈ F` and all
-scalars `c`. -/
+/-- *Mazur's lemma.* Let {lean}`u` be a weakly null sequence with $`\varepsilon \le \|u k\|` for
+infinitely many $`k`, where $`\varepsilon > 0`. For a finite-dimensional subspace {lean}`F` and a
+loss $`B > 1`, beyond any index {lean}`N` there is a term $`u(k)` with $`\varepsilon \le \|u k\|`
+such that $`\|y\| \le B \cdot \|y + c \cdot u(k)\|` for all $`y \in F` and all scalars $`c`. -/
 theorem exists_ge_norm_le_mul_norm_add_smul {u : ℕ → X}
     (hu : ∀ f : StrongDual 𝕜 X, Tendsto (fun k ↦ f (u k)) atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε)
     (huε : ∃ᶠ k in atTop, ε ≤ ‖u k‖) (F : Submodule 𝕜 X) [FiniteDimensional 𝕜 F] {B : ℝ}
@@ -100,11 +107,13 @@ theorem exists_ge_norm_le_mul_norm_add_smul {u : ℕ → X}
     rw [div_mul_eq_mul_div, div_le_iff₀ hB0] at key
     nlinarith
 
-/-- **Basic subsequences of weakly null sequences.** Let `u` be a weakly null sequence with
-`ε ≤ ‖u k‖` for infinitely many `k`, where `ε > 0`. For every `B > 1`, `u` has a subsequence
-`u ∘ φ`, all of whose terms have norm at least `ε`, which is a basic sequence with basis constant
-at most `B`: for all scalars `a` and `m ≤ n`,
-`‖∑ i ∈ range m, a i • u (φ i)‖ ≤ B * ‖∑ i ∈ range n, a i • u (φ i)‖`. -/
+/-- *Basic subsequences of weakly null sequences.* Let {lean}`u` be a weakly null sequence with
+$`\varepsilon \le \|u k\|` for infinitely many $`k`, where $`\varepsilon > 0`. For every $`B > 1`,
+{lean}`u` has a subsequence $`u \circ \varphi`, all of whose terms have norm at least {lean}`ε`,
+which is a basic sequence with basis constant at most {lean}`B`: for all scalars $`a` and
+$`m \le n`,
+{lean}`∀ (a : ℕ → 𝕜) (φ : ℕ → ℕ) (m n : ℕ), ‖∑ i ∈ range m, a i • u (φ i)‖ ≤ B * ‖∑ i ∈ range n, a i • u (φ i)‖`.
+-/
 theorem exists_strictMono_norm_sum_range_le_mul {u : ℕ → X}
     (hu : ∀ f : StrongDual 𝕜 X, Tendsto (fun k ↦ f (u k)) atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε)
     (huε : ∃ᶠ k in atTop, ε ≤ ‖u k‖) {B : ℝ} (hB : 1 < B) :

@@ -12,82 +12,92 @@ public import TauCeti.MeasureTheory.Covering.PackingNumber
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 import TauCeti.Analysis.Normed.Group.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volumetric bounds on covering and packing numbers
 
-In a real seminormed space `E` of finite dimension `n`, a set of points of a closed ball of radius
-`r` any two of which are more than `ε > 0` apart has at most `(1 + 2 r / ε) ^ n` elements. Indeed,
-passing to the separation quotient of `E`, a normed space of dimension at most `n`, we may assume
-that `E` is normed. The closed balls of radius `ε / 2` around these points are then pairwise
-disjoint and lie in the closed ball of radius `r + ε / 2` around the centre
-(`Metric.IsSeparated.card_mul_le_measure_cthickening`), and a Haar measure scales the volume of a
-ball of radius `ρ` by `ρ ^ n`. Hence the packing number, and with it the covering number, of a
-subset of a ball is at most `(1 + 2 r / ε) ^ n`. The volumetric lower bounds on covers of a closed
-ball need a norm: for the zero seminorm every ball is covered by a single point.
+In a real seminormed space $`E` of finite dimension $`n`, a set of points of a closed ball of radius
+$`r` any two of which are more than $`\varepsilon > 0` apart has at most
+$`(1 + 2 r / \varepsilon)^n` elements. Indeed, passing to the separation quotient of $`E`, a normed
+space of dimension at most $`n`, we may assume that $`E` is normed. The closed balls of radius
+$`\varepsilon / 2` around these points are then pairwise disjoint and lie in the closed ball of
+radius $`r + \varepsilon / 2` around the centre
+({name}`Metric.IsSeparated.card_mul_le_measure_cthickening`), and a Haar measure scales the volume
+of a ball of radius $`\rho` by $`\rho^n`. Hence the packing number, and with it the covering number,
+of a subset of a ball is at most $`(1 + 2 r / \varepsilon)^n`. The volumetric lower bounds on covers
+of a closed ball need a norm: for the zero seminorm every ball is covered by a single point.
 
-In particular the unit sphere of `E` has an `η`-net of at most `(1 + 2 / η) ^ n` points, for every
-`η > 0`. Adding the negatives of its points gives a net closed under negation. Nets of this size
-on the Euclidean sphere `Sⁿ⁻¹` drive the passage from concentration of
-measure at single points to uniform estimates on whole subspaces, as in the proof of Dvoretzky's
-theorem on almost Euclidean sections of finite-dimensional normed spaces.
+In particular the unit sphere of $`E` has an $`\eta`-net of at most $`(1 + 2 / \eta)^n` points, for
+every $`\eta > 0`. Adding the negatives of its points gives a net closed under negation. Nets of
+this size on the Euclidean sphere $`S^{n-1}` drive the passage from concentration of measure at
+single points to uniform estimates on whole subspaces, as in the proof of Dvoretzky's theorem on
+almost Euclidean sections of finite-dimensional normed spaces.
 
-The same bound holds for the image of an abelian group of rank at most `r` under an additive map
-`f` to a real vector space with a seminorm `p`, with `r` in place of the dimension: if
-`p (f x) ≤ C` for `x ∈ s` and `p (f x - f y) ≥ δ > 0` for distinct `x, y ∈ s`, then `s` has at
-most `(1 + 2 C / δ) ^ r` elements. Indeed the real span of the image of `f` has dimension at most
-`r`, and `p` makes it a seminormed space. The group need not be finitely generated, `p` need not
-be a norm, and the separation `δ` may be attained. A typical instance is a multiplicative group
-of finite rank whose logarithmic height is a seminorm of its logarithms.
+The same bound holds for the image of an abelian group of rank at most $`r` under an additive map
+$`f` to a real vector space with a seminorm $`p`, with $`r` in place of the dimension: if
+$`p(f(x)) \le C` for $`x \in s` and $`p(f(x) - f(y)) \ge \delta > 0` for distinct $`x, y \in s`,
+then $`s` has at most $`(1 + 2 C / \delta)^r` elements. Indeed the real span of the image of $`f`
+has dimension at most $`r`, and $`p` makes it a seminormed space. The group need not be finitely
+generated, $`p` need not be a norm, and the separation $`\delta` may be attained. A typical instance
+is a multiplicative group of finite rank whose logarithmic height is a seminorm of its logarithms.
 
 ## Main results
 
-* `TauCeti.card_le_of_isSeparated_of_subset_closedBall`: an `ε`-separated finite subset of a closed
-  ball of radius `r` has at most `(1 + 2 r / ε) ^ n` elements.
-* `TauCeti.card_le_of_le_dist_of_subset_closedBall`: the same bound when distinct points are at
-  distance at least `ε`.
-* `TauCeti.encard_le_of_le_dist_of_subset_closedBall`: extended-cardinality version for an arbitrary
-  indexed family whose image lies in a closed ball of radius `R` and is pairwise at distance at
-  least `m > 0`.
-* `TauCeti.packingNumber_le_of_subset_closedBall`,
-  `TauCeti.coveringNumber_le_of_subset_closedBall`: the corresponding bounds on the packing and
-  covering numbers of a subset of a closed ball.
-* `TauCeti.exists_finset_isCover_of_subset_closedBall`: a subset of a closed ball of radius `r`
-  has an `ε`-net consisting of at most `(1 + 2 r / ε) ^ n` of its points.
-* `TauCeti.exists_finset_subset_closedBall_forall_dist_le`: the same for a closed ball with real
-  radii, stated with distances.
-* `TauCeti.exists_finset_isCover_sphere`: the unit sphere has an `η`-net consisting of at most
-  `(1 + 2 / η) ^ n` of its points.
-* `Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall`: the pigeonhole principle for
-  differences in finite dimension. A finite set `A` in a closed ball of radius `R` has at most
-  `(1 + 2 R / r) ^ n` times as many elements as `A - A` has elements of norm at most `2 r`. In the
-  plane this bounds the points of a progression in a disc of radius `l R₀` by `O(l²)` times its
+* {forward}`TauCeti.card_le_of_isSeparated_of_subset_closedBall`: an $`\varepsilon`-separated finite
+  subset of a closed ball of radius $`r` has at most $`(1 + 2 r / \varepsilon)^n` elements.
+* {forward}`TauCeti.card_le_of_le_dist_of_subset_closedBall`: the same bound when distinct points
+  are at distance at least $`\varepsilon`.
+* {forward}`TauCeti.encard_le_of_le_dist_of_subset_closedBall`: extended-cardinality version for an
+  arbitrary indexed family whose image lies in a closed ball of radius $`R` and is pairwise at
+  distance at least $`m > 0`.
+* {forward}`TauCeti.packingNumber_le_of_subset_closedBall`,
+  {forward}`TauCeti.coveringNumber_le_of_subset_closedBall`: the corresponding bounds on the packing
+  and covering numbers of a subset of a closed ball.
+* {forward}`TauCeti.exists_finset_isCover_of_subset_closedBall`: a subset of a closed ball of radius
+  $`r` has an $`\varepsilon`-net consisting of at most $`(1 + 2 r / \varepsilon)^n` of its points.
+* {forward}`TauCeti.exists_finset_subset_closedBall_forall_dist_le`: the same for a closed ball with
+  real radii, stated with distances.
+* {forward}`TauCeti.exists_finset_isCover_sphere`: the unit sphere has an $`\eta`-net consisting of
+  at most $`(1 + 2 / \eta)^n` of its points.
+* {forward}`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall`: the pigeonhole principle
+  for differences in finite dimension. A finite set $`A` in a closed ball of radius $`R` has at most
+  $`(1 + 2 R / r)^n` times as many elements as $`A - A` has elements of norm at most $`2 r`. In the
+  plane this bounds the points of a progression in a disc of radius $`l R_0` by $`O(l^2)` times its
   short differences, the last step of Tao and Vu's bound on weak elements (Lemma 9.1).
-* `Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_submodule`: the same
-  bound for a finite set in a finite-dimensional subspace `V` of a possibly infinite-dimensional
-  space, with the dimension of `V` in the exponent.
-* `TauCeti.pow_finrank_le_card_mul_pow_of_isCover_closedBall` and
-  `TauCeti.div_pow_finrank_le_externalCoveringNumber_closedBall`: volumetric lower bounds
-  `r ^ n ≤ N.card * ε ^ n` and `(r / ε) ^ n ≤ externalCoveringNumber ε (closedBall x r)` on covers
-  of a closed ball.
-* `Seminorm.card_le_of_rank_le`: a finite subset of an abelian group of rank at most `r`, whose
-  image under `f` lies in the `p`-ball of radius `C` and is `δ`-separated for `p`, has at most
-  `(1 + 2 C / δ) ^ r` elements.
-* `Seminorm.exists_finset_card_le_of_rank_le`: a subset of such a group whose image lies in the
-  `p`-ball of radius `C` contains at most `(1 + 2 C / δ) ^ r` points such that every point of the
-  subset lies at `p`-distance less than `δ` from one of them.
+* {forward}`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_submodule`: the
+  same bound for a finite set in a finite-dimensional subspace $`V` of a possibly
+  infinite-dimensional space, with the dimension of $`V` in the exponent.
+* {forward}`TauCeti.pow_finrank_le_card_mul_pow_of_isCover_closedBall` and
+  {forward}`TauCeti.div_pow_finrank_le_externalCoveringNumber_closedBall`: volumetric lower bounds
+  $`r^n \le \operatorname{card}(N) \cdot \varepsilon^n` and
+  $`(r / \varepsilon)^n \le \operatorname{externalCoveringNumber}(\varepsilon, \operatorname{closedBall}(x, r))`
+  on covers of a closed ball.
+* {forward}`Seminorm.card_le_of_rank_le`: a finite subset of an abelian group of rank at most $`r`,
+  whose image under $`f` lies in the $`p`-ball of radius $`C` and is $`\delta`-separated for $`p`,
+  has at most $`(1 + 2 C / \delta)^r` elements.
+* {forward}`Seminorm.exists_finset_card_le_of_rank_le`: a subset of such a group whose image lies in
+  the $`p`-ball of radius $`C` contains at most $`(1 + 2 C / \delta)^r` points such that every point
+  of the subset lies at $`p`-distance less than $`\delta` from one of them.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, §4.2, Proposition 4.2.12 and Corollary 4.2.13.
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* R. Vershynin, _High-Dimensional Probability_, §4.2, Proposition 4.2.12 and Corollary 4.2.13.
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895, Lemma 9.1.
-* The volume argument follows Mathlib's `Besicovitch.card_le_of_separated`, which treats
-  `1`-separated subsets of the ball of radius `2`.
-* `TauCeti.encard_le_of_le_dist_of_subset_closedBall` is adapted from `New.encard_le_of_separated`
-  in `src/Lib/General/Analysis/PackingAndSobolev.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-  PBC).
+* The volume argument follows Mathlib's
+  {name (scope := "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace")}`Besicovitch.card_le_of_separated`,
+  which treats $`1`-separated subsets of the ball of radius $`2`.
+* {forward}`TauCeti.encard_le_of_le_dist_of_subset_closedBall` is adapted from
+  the source's lemma on separated sets in
+  [src/Lib/General/Analysis/PackingAndSobolev.lean][PackingAndSobolev] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+  2026 Anthropic, PBC).
+
+[PackingAndSobolev]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/PackingAndSobolev.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -97,8 +107,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The volumetric packing bound `card_le_of_isSeparated_of_subset_closedBall` in a normed
-space, where a Haar measure scales the volume of a ball of radius `ρ` by `ρ ^ dim E`. -/
+/-- The volumetric packing bound {forward}`card_le_of_isSeparated_of_subset_closedBall` in a normed
+space, where a Haar measure scales the volume of a ball of radius $`\rho` by $`\rho^{\dim E}`. -/
 private theorem card_le_of_isSeparated_of_subset_closedBall_of_normed {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {x : E} {r ε : ℝ≥0}
     {s : Finset E} (hε : ε ≠ 0) (hs : IsSeparated ε (s : Set E))
@@ -143,9 +153,9 @@ section Seminormed
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {A : Set E} {x : E} {r ε : ℝ≥0}
 
-/-- **Volumetric packing bound.** In a finite-dimensional real seminormed space, a finite subset
-of a closed ball of radius `r` whose points are pairwise more than `ε > 0` apart has at most
-`(1 + 2 r / ε) ^ dim E` elements. -/
+/-- *Volumetric packing bound.* In a finite-dimensional real seminormed space, a finite subset of a
+closed ball of radius {lean}`r` whose points are pairwise more than $`\varepsilon > 0` apart has at
+most $`(1 + 2 r / \varepsilon)^{\dim E}` elements. -/
 theorem card_le_of_isSeparated_of_subset_closedBall {s : Finset E} (hε : ε ≠ 0)
     (hs : IsSeparated ε (s : Set E)) (hsx : (s : Set E) ⊆ closedBall x r) :
     (s.card : ℝ) ≤ (1 + 2 * r / ε) ^ finrank ℝ E := by
@@ -178,9 +188,9 @@ theorem card_le_of_isSeparated_of_subset_closedBall {s : Finset E} (hε : ε ≠
   exact (card_le_of_isSeparated_of_subset_closedBall_of_normed hε ht hty).trans
     (pow_le_pow_right₀ (le_add_of_nonneg_right (by positivity)) hQ)
 
-/-- **Volumetric packing bound, attained separation.** In a finite-dimensional real seminormed
-space, a finite subset of a closed ball of radius `C ≥ 0` whose distinct points are at distance at
-least `δ > 0` has at most `(1 + 2 C / δ) ^ dim E` elements. -/
+/-- *Volumetric packing bound, attained separation.* In a finite-dimensional real seminormed space,
+a finite subset of a closed ball of radius $`C \ge 0` whose distinct points are at distance at least
+$`\delta > 0` has at most $`(1 + 2 C / \delta)^{\dim E}` elements. -/
 theorem card_le_of_le_dist_of_subset_closedBall {s : Finset E} {C δ : ℝ} (hC : 0 ≤ C)
     (hδ : 0 < δ) (hs : ∀ y ∈ s, ∀ z ∈ s, y ≠ z → δ ≤ dist y z)
     (hsx : (s : Set E) ⊆ closedBall x C) :
@@ -200,10 +210,10 @@ theorem card_le_of_le_dist_of_subset_closedBall {s : Finset E} {C δ : ℝ} (hC 
   · filter_upwards [Ioo_mem_nhdsLT hδ] with ε hε using
       hcard ⟨ε, hε.1.le⟩ (fun h ↦ hε.1.ne' (congrArg NNReal.toReal h)) hε.2
 
-/-- **Volumetric packing bound for indexed families.** In a finite-dimensional real seminormed
-space `E`, any subset `S : Set I` whose image under `f : I → E` lies in `Metric.closedBall x R`
-and is pairwise at distance at least `m > 0` has extended cardinality at most
-`ENNReal.ofReal ((1 + 2 * R / m) ^ Module.finrank ℝ E)`. -/
+/-- *Volumetric packing bound for indexed families.* In a finite-dimensional real seminormed space
+{lean}`E`, any subset {lean}`S : Set I` whose image under $`f : I \to E` lies in
+{lean}`Metric.closedBall x R` and is pairwise at distance at least $`m > 0` has extended cardinality
+at most {lean}`ENNReal.ofReal ((1 + 2 * R / m) ^ Module.finrank ℝ E)`. -/
 theorem encard_le_of_le_dist_of_subset_closedBall {I : Type*} {f : I → E} {m R : ℝ} (hm : 0 < m)
     {S : Set I} (hf : S.Pairwise fun i j ↦ m ≤ dist (f i) (f j))
     (hball : ∀ i ∈ S, f i ∈ closedBall x R) :
@@ -241,9 +251,9 @@ theorem encard_le_of_le_dist_of_subset_closedBall {I : Type*} {f : I → E} {m R
     ← ENNReal.ofReal_natCast]
   exact ENNReal.ofReal_le_ofReal (hfinset hfin.toFinset (by simp))
 
-/-- The packing number at scale `ε` of a subset of a closed ball of radius `r` in a
-finite-dimensional real seminormed space is at most `(1 + 2 r / ε) ^ dim E`. At scale `ε = 0`
-the bound is `∞` unless `r = 0` or `dim E = 0`. -/
+/-- The packing number at scale {lean}`ε` of a subset of a closed ball of radius {lean}`r` in a
+finite-dimensional real seminormed space is at most $`(1 + 2 r / \varepsilon)^{\dim E}`. At scale
+$`\varepsilon = 0` the bound is $`\infty` unless $`r = 0` or $`\dim E = 0`. -/
 theorem packingNumber_le_of_subset_closedBall (hA : A ⊆ closedBall x r) :
     (packingNumber ε A : ℝ≥0∞) ≤ (1 + 2 * r / ε) ^ finrank ℝ E := by
   rcases eq_or_ne ε 0 with rfl | hε
@@ -280,16 +290,17 @@ theorem packingNumber_le_of_subset_closedBall (hA : A ⊆ closedBall x r) :
   exact ENNReal.ofReal_le_ofReal
     (card_le_of_isSeparated_of_subset_closedBall hε hs (hsA.trans hA))
 
-/-- The covering number at scale `ε` of a subset of a closed ball of radius `r` in a
-finite-dimensional real seminormed space is at most `(1 + 2 r / ε) ^ dim E`. At scale `ε = 0`
-the bound is `∞` unless `r = 0` or `dim E = 0`. -/
+/-- The covering number at scale {lean}`ε` of a subset of a closed ball of radius {lean}`r` in a
+finite-dimensional real seminormed space is at most $`(1 + 2 r / \varepsilon)^{\dim E}`. At scale
+$`\varepsilon = 0` the bound is $`\infty` unless $`r = 0` or $`\dim E = 0`. -/
 theorem coveringNumber_le_of_subset_closedBall (hA : A ⊆ closedBall x r) :
     (coveringNumber ε A : ℝ≥0∞) ≤ (1 + 2 * r / ε) ^ finrank ℝ E :=
   (ENat.toENNReal_le.2 (coveringNumber_le_packingNumber ε A)).trans
     (packingNumber_le_of_subset_closedBall hA)
 
-/-- A subset `A` of a closed ball of radius `r` in a finite-dimensional real seminormed space has
-an `ε`-net, for `ε > 0`, consisting of at most `(1 + 2 r / ε) ^ dim E` points of `A`. -/
+/-- A subset {lean}`A` of a closed ball of radius {lean}`r` in a finite-dimensional real seminormed
+space has an {lean}`ε`-net, for $`\varepsilon > 0`, consisting of at most
+$`(1 + 2 r / \varepsilon)^{\dim E}` points of {lean}`A`. -/
 theorem exists_finset_isCover_of_subset_closedBall (hε : ε ≠ 0) (hA : A ⊆ closedBall x r) :
     ∃ N : Finset E, (N : Set E) ⊆ A ∧ IsCover ε A N ∧
       (N.card : ℝ) ≤ (1 + 2 * r / ε) ^ finrank ℝ E := by
@@ -300,10 +311,10 @@ theorem exists_finset_isCover_of_subset_closedBall (hε : ε ≠ 0) (hA : A ⊆ 
   obtain ⟨N, hNA, hN, hsep, -⟩ := exists_finset_isCover_isSeparated_card_eq_packingNumber hA_top
   exact ⟨N, hNA, hN, card_le_of_isSeparated_of_subset_closedBall hε hsep (hNA.trans hA)⟩
 
-/-- For real radii `R ≥ 0` and `δ > 0`, the closed ball of radius `R` about `y` in a
-finite-dimensional real seminormed space contains at most `(1 + 2 R / δ) ^ dim E` points such that
-every point of the ball lies within distance `δ` of one of them. This is
-`TauCeti.exists_finset_isCover_of_subset_closedBall` for the ball itself, with real radii and
+/-- For real radii $`R \ge 0` and $`\delta > 0`, the closed ball of radius {lean}`R` about {lean}`y`
+in a finite-dimensional real seminormed space contains at most $`(1 + 2 R / \delta)^{\dim E}` points
+such that every point of the ball lies within distance {lean}`δ` of one of them. This is
+{name}`TauCeti.exists_finset_isCover_of_subset_closedBall` for the ball itself, with real radii and
 distances. -/
 theorem exists_finset_subset_closedBall_forall_dist_le {y : E} {R δ : ℝ} (hR : 0 ≤ R)
     (hδ : 0 < δ) :
@@ -320,17 +331,17 @@ theorem exists_finset_subset_closedBall_forall_dist_le {y : E} {R δ : ℝ} (hR 
   rw [← edist_dist]
   exact hzw
 
-/-- The unit sphere of a finite-dimensional real seminormed space `E` has an `η`-net, for `η > 0`,
-consisting of at most `(1 + 2 / η) ^ dim E` points of the sphere. -/
+/-- The unit sphere of a finite-dimensional real seminormed space {lean}`E` has an {lean}`η`-net,
+for $`\eta > 0`, consisting of at most $`(1 + 2 / \eta)^{\dim E}` points of the sphere. -/
 theorem exists_finset_isCover_sphere {η : ℝ≥0} (hη : η ≠ 0) :
     ∃ N : Finset E, (N : Set E) ⊆ sphere 0 1 ∧ IsCover η (sphere (0 : E) 1) N ∧
       (N.card : ℝ) ≤ (1 + 2 / η) ^ finrank ℝ E := by
   simpa using exists_finset_isCover_of_subset_closedBall (r := 1) hη
     (sphere_subset_closedBall (x := (0 : E)))
 
-/-- The unit sphere of a finite-dimensional real seminormed space `E` has a finite `η`-net, for
-`η > 0`, consisting of points of the sphere and closed under negation. Over a symmetric net,
-the maximum of a linear functional is the maximum of its absolute value. -/
+/-- The unit sphere of a finite-dimensional real seminormed space {lean}`E` has a finite
+{lean}`η`-net, for $`\eta > 0`, consisting of points of the sphere and closed under negation. Over a
+symmetric net, the maximum of a linear functional is the maximum of its absolute value. -/
 theorem exists_finset_isCover_sphere_neg_mem {η : ℝ≥0} (hη : η ≠ 0) :
     ∃ N : Finset E, (N : Set E) ⊆ sphere 0 1 ∧ IsCover η (sphere (0 : E) 1) N ∧
       ∀ w ∈ N, -w ∈ N := by
@@ -353,8 +364,9 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {x : E} {r ε : ℝ≥0}
 
-/-- **Volumetric covering lower bound.** If a closed ball of radius `r` in a finite-dimensional
-real normed space is covered by a finite `ε`-net `N`, then `r ^ dim E ≤ N.card * ε ^ dim E`. -/
+/-- *Volumetric covering lower bound.* If a closed ball of radius {lean}`r` in a finite-dimensional
+real normed space is covered by a finite {lean}`ε`-net {lean}`N`, then
+$`r^{\dim E} \le \operatorname{card}(N) \cdot \varepsilon^{\dim E}`. -/
 theorem pow_finrank_le_card_mul_pow_of_isCover_closedBall {N : Finset E}
     (hcov : IsCover ε (closedBall x r) N) :
     (r : ℝ) ^ finrank ℝ E ≤ N.card * (ε : ℝ) ^ finrank ℝ E := by
@@ -376,9 +388,9 @@ theorem pow_finrank_le_card_mul_pow_of_isCover_closedBall {N : Finset E}
       measure_ball_lt_top.ne).1 key)
   rwa [ENNReal.toReal_ofReal (by positivity)] at h
 
-/-- **Volumetric external covering lower bound.** At scale `ε`, the external covering number of a
-closed ball of radius `r` in a finite-dimensional real normed space is at least
-`(r / ε) ^ dim E`. -/
+/-- *Volumetric external covering lower bound.* At scale {lean}`ε`, the external covering number of
+a closed ball of radius {lean}`r` in a finite-dimensional real normed space is at least
+$`(r / \varepsilon)^{\dim E}`. -/
 theorem div_pow_finrank_le_externalCoveringNumber_closedBall (x : E) (r ε : ℝ≥0) :
     ((r : ℝ≥0∞) / ε) ^ finrank ℝ E ≤ externalCoveringNumber ε (closedBall x r) := by
   rcases eq_top_or_lt_top (externalCoveringNumber ε (closedBall x r)) with htop | hlt
@@ -409,11 +421,11 @@ end Normed
 end TauCeti
 
 open scoped Finset Pointwise in
-/-- **Pigeonhole principle for differences in a finite-dimensional subspace.** A finite set `A` in
-a finite-dimensional subspace `V` of a real seminormed space, lying in a closed ball of radius `R`
-whose centre is in `V`, has at most `(1 + 2 R / r) ^ dim V` times as many elements as there are
-elements of `A - A` of norm at most `2 r`, for `r > 0`. The ambient space may have infinite
-dimension. -/
+/-- *Pigeonhole principle for differences in a finite-dimensional subspace.* A finite set {lean}`A`
+in a finite-dimensional subspace {lean}`V` of a real seminormed space, lying in a closed ball of
+radius {lean}`R` whose centre is in {lean}`V`, has at most $`(1 + 2 R / r)^{\dim V}` times as many
+elements as there are elements of $`A - A` of norm at most $`2 r`, for $`r > 0`. The ambient space
+may have infinite dimension. -/
 theorem Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_submodule
     {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
     {V : Submodule ℝ E} [FiniteDimensional ℝ V] {A : Finset E} {x : E} {R r : ℝ≥0} (hr : r ≠ 0)
@@ -435,9 +447,10 @@ theorem Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_su
     _ = _ := mul_comm _ _
 
 open scoped Finset Pointwise in
-/-- **Pigeonhole principle for differences in finite dimension.** A finite set `A` in a closed ball
-of radius `R` of a finite-dimensional real seminormed space has at most `(1 + 2 R / r) ^ dim E`
-times as many elements as there are elements of `A - A` of norm at most `2 r`, for `r > 0`. -/
+/-- *Pigeonhole principle for differences in finite dimension.* A finite set {lean}`A` in a closed
+ball of radius {lean}`R` of a finite-dimensional real seminormed space has at most
+$`(1 + 2 R / r)^{\dim E}` times as many elements as there are elements of $`A - A` of norm at most
+$`2 r`, for $`r > 0`. -/
 theorem Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DecidableEq E]
     {A : Finset E} {x : E} {R r : ℝ≥0} (hr : r ≠ 0) (hA : (A : Set E) ⊆ closedBall x R) :
@@ -450,10 +463,11 @@ namespace Seminorm
 
 variable {M E : Type*} [AddCommGroup M] [AddCommGroup E] [Module ℝ E]
 
-/-- **Packing in an abelian group of finite rank.** Let `f` be an additive map from an abelian
-group `M` of rank at most `r` to a real vector space with a seminorm `p`. A finite subset of `M`
-whose image lies in the `p`-ball of radius `C ≥ 0` and whose distinct points have images at
-`p`-distance at least `δ > 0` has at most `(1 + 2 C / δ) ^ r` elements. -/
+/-- *Packing in an abelian group of finite rank.* Let {lean}`f` be an additive map from an abelian
+group {lean}`M` of rank at most {lean}`r` to a real vector space with a seminorm {lean}`p`. A finite
+subset of {lean}`M` whose image lies in the {lean}`p`-ball of radius $`C \ge 0` and whose distinct
+points have images at {lean}`p`-distance at least $`\delta > 0` has at most $`(1 + 2 C / \delta)^r`
+elements. -/
 theorem card_le_of_rank_le (p : Seminorm ℝ E) (f : M →+ E) {r : ℕ} (hr : Module.rank ℤ M ≤ r)
     {s : Finset M} {C δ : ℝ} (hC : 0 ≤ C) (hδ : 0 < δ) (hsC : ∀ x ∈ s, p (f x) ≤ C)
     (hsδ : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → δ ≤ p (f x - f y)) :
@@ -495,11 +509,11 @@ theorem card_le_of_rank_le (p : Seminorm ℝ E) (f : M →+ E) {r : ℕ} (hr : M
   have := div_nonneg (mul_nonneg zero_le_two hC) hδ.le
   linarith
 
-/-- **Centres in an abelian group of finite rank.** Let `f` be an additive map from an abelian
-group `M` of rank at most `r` to a real vector space with a seminorm `p`. If the image of
-`A ⊆ M` lies in the `p`-ball of radius `C ≥ 0`, then for every `δ > 0` there are at most
-`(1 + 2 C / δ) ^ r` points of `A` such that every point of `A` has image at `p`-distance less
-than `δ` from the image of one of them. -/
+/-- *Centres in an abelian group of finite rank.* Let {lean}`f` be an additive map from an abelian
+group {lean}`M` of rank at most {lean}`r` to a real vector space with a seminorm {lean}`p`. If the
+image of $`A \subseteq M` lies in the {lean}`p`-ball of radius $`C \ge 0`, then for every
+$`\delta > 0` there are at most $`(1 + 2 C / \delta)^r` points of {lean}`A` such that every point of
+{lean}`A` has image at {lean}`p`-distance less than {lean}`δ` from the image of one of them. -/
 theorem exists_finset_card_le_of_rank_le (p : Seminorm ℝ E) (f : M →+ E) {r : ℕ}
     (hr : Module.rank ℤ M ≤ r) {A : Set M} {C δ : ℝ} (hC : 0 ≤ C) (hδ : 0 < δ)
     (hAC : ∀ x ∈ A, p (f x) ≤ C) :

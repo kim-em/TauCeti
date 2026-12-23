@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of finite cotype-two estimates
 
-If the cotype-two inequalities at lengths `m` and `n` hold with constants `A` and `B`,
-the inequality at length `m * n` holds with constant `A * B`. Iterating gives the
-constant `C ^ k` at length `n ^ k` from a bound `C` at length `n`.
+If the cotype-two inequalities at lengths $`m` and $`n` hold with constants $`A` and $`B`,
+the inequality at length $`m \cdot n` holds with constant $`A \cdot B`. Iterating gives the
+constant $`C^k` at length $`n^k` from a bound $`C` at length $`n`.
 These are the block estimates used to propagate a strict finite cotype gain to larger
 lengths. Padding with zero vectors transfers a cotype-two inequality to families indexed
 by any finite type embedding into the original one, in particular to shorter lengths.
@@ -26,7 +28,7 @@ have the same second moment as independent signs on all entries.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.3, pp. 100–103 (finite block estimates).
 -/
 
@@ -75,8 +77,8 @@ theorem norm_toLp_two_prod_le_mul_rademacherSecondMoment {A B : ℝ}
       rw [← mul_expect, ← rademacherSecondMoment_prod_sq]
       ring
 
-/-- A cotype-two estimate at length `n` propagates to its powers, with the corresponding
-power of the constant. This includes `n = 0`, `k = 0` and spaces with zero seminorm. -/
+/-- A cotype-two estimate at length {lean}`n` propagates to its powers, with the corresponding
+power of the constant. This includes $`n = 0`, $`k = 0` and spaces with zero seminorm. -/
 theorem norm_toLp_two_le_pow_mul_rademacherSecondMoment {n : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x : Fin n → E, ‖WithLp.toLp 2 x‖ ≤ C * rademacherSecondMoment x)
     (k : ℕ) : ∀ x : Fin (n ^ k) → E,
@@ -98,8 +100,8 @@ theorem norm_toLp_two_le_pow_mul_rademacherSecondMoment {n : ℕ} {C : ℝ} (hC 
     simpa only [rademacherSecondMoment_comp_equiv, PiLp.norm_toLp_comp_equiv,
       pow_succ] using hprod
 
-/-- A cotype-two estimate for families indexed by `ι` also holds for families indexed
-by any `κ` embedding into `ι`, with the same constant: pad the family with zero vectors. -/
+/-- A cotype-two estimate for families indexed by {lean}`ι` also holds for families indexed by any
+{lean}`κ` embedding into {lean}`ι`, with the same constant: pad the family with zero vectors. -/
 theorem norm_toLp_two_le_mul_rademacherSecondMoment_of_embedding {C : ℝ} (f : κ ↪ ι)
     (h : ∀ x : ι → E, ‖WithLp.toLp 2 x‖ ≤ C * rademacherSecondMoment x) (x : κ → E) :
     ‖WithLp.toLp 2 x‖ ≤ C * rademacherSecondMoment x := by

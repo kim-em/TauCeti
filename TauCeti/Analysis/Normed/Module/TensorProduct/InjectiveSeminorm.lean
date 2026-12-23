@@ -9,61 +9,71 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.Normed.Module.TensorProduct.ProjectiveSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The injective seminorm on a binary tensor product
 
-A tensor `u : E ⊗[𝕜] F` defines a bounded operator `StrongDual 𝕜 E →L[𝕜] F`, sending `f` to
-`∑ i, f (x i) • y i` for any decomposition `u = ∑ i, x i ⊗ₜ y i`. The injective seminorm of `u`
-is the operator norm of this map. Over `ℝ` and `ℂ` it is the supremum of
-`‖∑ i, f (x i) * g (y i)‖` over continuous linear functionals `f` on `E` and `g` on `F` of norm
-at most one, which is the classical definition of the injective norm.
+A tensor $`u : E \otimes_{\mathbb{k}} F` defines a bounded operator from the strong dual of $`E` to
+$`F`, continuous and $`\mathbb{k}`-linear,, sending $`f` to $`\sum_i f(x(i)) \cdot y(i)` for any
+decomposition $`u = \sum_i x(i) \otimes y(i)`. The injective seminorm of $`u` is the operator norm
+of this map. Over $`\mathbb{R}` and $`\mathbb{C}` it is the supremum of
+$`\left\|\sum_i f(x(i)) \cdot g(y(i))\right\|` over continuous linear functionals $`f` on $`E` and
+$`g` on $`F` of norm at most one, which is the classical definition of the injective norm.
 
-This file proves that the injective seminorm is bounded by the projective seminorm. Over `ℝ`
-and `ℂ`, both agree with `‖x‖ * ‖y‖` on a pure tensor `x ⊗ₜ y` and are norms when `E` and `F`
-are normed spaces. Definiteness follows, via Hahn–Banach, from the injectivity of the map from
-tensors to operators on the dual.
+This file proves that the injective seminorm is bounded by the projective seminorm. Over
+$`\mathbb{R}` and $`\mathbb{C}`, both agree with $`\|x\| \cdot \|y\|` on a pure tensor
+$`x \otimes y` and are norms when $`E` and $`F` are normed spaces. Definiteness follows, via
+Hahn–Banach, from the injectivity of the map from tensors to operators on the dual.
 
-The type `TauCeti.InjectiveTensor 𝕜 E F` is a copy of `E ⊗[𝕜] F` carrying the injective
-seminorm, and the identity of the underlying tensors is a contraction from
-`TauCeti.ProjectiveTensor 𝕜 E F` to it.
+The type {forward_lean}`TauCeti.InjectiveTensor 𝕜 E F` is a copy of $`E \otimes_{\mathbb{k}} F`
+carrying the injective seminorm, and the identity of the underlying tensors is a contraction from
+{forward_lean}`TauCeti.ProjectiveTensor 𝕜 E F` to it.
 
-Mathlib's `PiTensorProduct.injectiveSeminorm` is a different seminorm on finite
-families of factors, defined by duality against all normed target spaces rather than against the
-scalar field; it is not the classical injective norm used here.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.PiTensorProduct.InjectiveSeminorm")}`PiTensorProduct.injectiveSeminorm`
+is a different seminorm on finite families of factors, defined by duality against all normed
+target spaces rather than against the scalar field; it is not the classical injective norm used
+here.
 
 ## Main definitions
 
-* `TensorProduct.contractStrongDual 𝕜 E F`: the bounded operator on the dual of `E` induced by
-  a tensor.
-* `TensorProduct.injectiveSeminorm 𝕜 E F`: the injective seminorm on `E ⊗[𝕜] F`.
-* `TauCeti.InjectiveTensor 𝕜 E F`: the algebraic tensor product with the injective seminorm.
-* `TauCeti.ProjectiveTensor.toInjectiveTensor`: the contraction from the projective to the
+* {forward_lean}`TensorProduct.contractStrongDual 𝕜 E F`: the bounded operator on the dual of
+  $`E` induced by a tensor.
+* {forward_lean}`TensorProduct.injectiveSeminorm 𝕜 E F`: the injective seminorm on
+  $`E \otimes_{\mathbb{k}} F`.
+* {forward_lean}`TauCeti.InjectiveTensor 𝕜 E F`: the algebraic tensor product with the injective
+  seminorm.
+* {forward}`TauCeti.ProjectiveTensor.toInjectiveTensor`: the contraction from the projective to the
   injective tensor product.
 
 ## Main results
 
-* `TensorProduct.injectiveSeminorm_le_projectiveSeminorm`: `ε ≤ π`.
-* `TensorProduct.injectiveSeminorm_le_iff_forall_norm_le_one`: the classical
-  description of the injective seminorm over `ℝ` and `ℂ`.
-* `TensorProduct.injectiveSeminorm_le_iff_forall_norm_contractStrongDual_le`: over `ℝ` and `ℂ`,
-  the injective seminorm is the supremum of `‖contractStrongDual 𝕜 E F u f‖` over the closed unit
-  ball of the dual of `E`.
-* `TensorProduct.injectiveSeminorm_tmul` and
-  `TensorProduct.projectiveSeminorm_tmul`: both seminorms are cross norms.
-* `TensorProduct.injectiveSeminorm_eq_norm_lid`: on `𝕜 ⊗[𝕜] E`, the injective seminorm is the
-  norm of the image in `E`, over any nontrivially normed field.
-* `TensorProduct.injectiveSeminorm_comm` and `TensorProduct.injectiveSeminorm_eq_norm_rid`: over
-  `ℝ` and `ℂ`, the injective seminorm is preserved by `TensorProduct.comm`, and on `E ⊗[𝕜] 𝕜` it
-  is the norm of the image in `E`.
-* `TensorProduct.contractStrongDual_injective`: over `ℝ` and `ℂ`, a tensor is determined by the
-  operator it induces on the dual of a normed left factor.
-* `TensorProduct.injectiveSeminorm_eq_zero_iff` and
-  `TensorProduct.projectiveSeminorm_eq_zero_iff`: both seminorms are definite.
+* {forward}`TensorProduct.injectiveSeminorm_le_projectiveSeminorm`: $`\varepsilon \le \pi`.
+* {forward}`TensorProduct.injectiveSeminorm_le_iff_forall_norm_le_one`: the classical
+  description of the injective seminorm over $`\mathbb{R}` and $`\mathbb{C}`.
+* {forward}`TensorProduct.injectiveSeminorm_le_iff_forall_norm_contractStrongDual_le`: over
+  $`\mathbb{R}` and $`\mathbb{C}`, the injective seminorm is the supremum of
+  $`\|\operatorname{contractStrongDual}(\mathbb{k}, E, F, u, f)\|` over the closed unit ball of the
+  dual of $`E`.
+* {forward}`TensorProduct.injectiveSeminorm_tmul` and
+  {forward}`TensorProduct.projectiveSeminorm_tmul`: both seminorms are cross norms.
+* {forward}`TensorProduct.injectiveSeminorm_eq_norm_lid`: on $`\mathbb{k} \otimes_{\mathbb{k}} E`,
+  the injective seminorm is the norm of the image in $`E`, over any nontrivially normed field.
+* {forward}`TensorProduct.injectiveSeminorm_comm` and
+  {forward}`TensorProduct.injectiveSeminorm_eq_norm_rid`: over $`\mathbb{R}` and $`\mathbb{C}`, the
+  injective seminorm is preserved by {name}`TensorProduct.comm`, and on
+  $`E \otimes_{\mathbb{k}} \mathbb{k}` it is the norm of the image in $`E`.
+* {forward}`TensorProduct.contractStrongDual_injective`: over $`\mathbb{R}` and $`\mathbb{C}`, a
+  tensor is determined by the operator it induces on the dual of a normed left factor.
+* {forward}`TensorProduct.injectiveSeminorm_eq_zero_iff` and
+  {forward}`TensorProduct.projectiveSeminorm_eq_zero_iff`: both seminorms are definite.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, §§2.1, 3.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, §§2.1, 3.1.
 -/
 
 public section
@@ -77,8 +87,8 @@ section NontriviallyNormedField
 variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E]
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The bounded operator `StrongDual 𝕜 E →L[𝕜] F` induced by a tensor in `E ⊗[𝕜] F`: the pure
-tensor `x ⊗ₜ y` gives `f ↦ f x • y`. -/
+/-- The bounded operator {lean}`StrongDual 𝕜 E →L[𝕜] F` induced by a tensor in
+$`E \otimes_{\mathbb{k}} F`: the pure tensor $`x \otimes y` gives $`f \mapsto f x \cdot y`. -/
 noncomputable def contractStrongDual : E ⊗[𝕜] F →ₗ[𝕜] StrongDual 𝕜 E →L[𝕜] F :=
   _root_.TensorProduct.lift
     (LinearMap.mk₂ 𝕜 (fun x y ↦ (NormedSpace.inclusionInDoubleDual 𝕜 E x).smulRight y)
@@ -87,14 +97,14 @@ noncomputable def contractStrongDual : E ⊗[𝕜] F →ₗ[𝕜] StrongDual �
 
 variable {𝕜 E F}
 
-/-- The operator induced by `x ⊗ₜ y` sends `f` to `f x • y`. -/
+/-- The operator induced by $`x \otimes y` sends {lean}`f` to {lean}`f x • y`. -/
 @[simp]
 theorem contractStrongDual_tmul (x : E) (y : F) (f : StrongDual 𝕜 E) :
     contractStrongDual 𝕜 E F (x ⊗ₜ y) f = f x • y := by
   simp [contractStrongDual]
 
-/-- The operator induced by a tensor sends `f` to the image of the tensor under `f ⊗ id`,
-followed by `𝕜 ⊗[𝕜] F ≃ F`. -/
+/-- The operator induced by a tensor sends {lean}`f` to the image of the tensor under
+$`f \otimes id`, followed by $`\mathbb{k} \otimes_{\mathbb{k}} F \simeq F`. -/
 theorem contractStrongDual_apply (u : E ⊗[𝕜] F) (f : StrongDual 𝕜 E) :
     contractStrongDual 𝕜 E F u f =
       _root_.TensorProduct.lid 𝕜 F ((f : E →ₗ[𝕜] 𝕜).rTensor F u) := by
@@ -103,10 +113,11 @@ theorem contractStrongDual_apply (u : E ⊗[𝕜] F) (f : StrongDual 𝕜 E) :
   | add u v hu hv => simp [hu, hv]
 
 variable (𝕜 E F) in
-/-- The **injective seminorm** on `E ⊗[𝕜] F`: the operator norm of the operator on the dual of
-`E` induced by a tensor. Over `ℝ` and `ℂ` it is the supremum of `‖∑ i, f (x i) * g (y i)‖` over
-continuous linear functionals `f` and `g` of norm at most one, for any decomposition
-`u = ∑ i, x i ⊗ₜ y i`; see `injectiveSeminorm_le_iff_forall_norm_le_one`. -/
+/-- The *injective seminorm* on $`E \otimes_{\mathbb{k}} F`: the operator norm of the operator on
+the dual of {lean}`E` induced by a tensor. Over $`\mathbb{R}` and $`\mathbb{C}` it is the supremum
+of $`\left\|\sum_i f(x(i)) \cdot g(y(i))\right\|` over continuous linear functionals $`f` and $`g`
+of norm at most one, for any decomposition $`u = \sum_i x(i) \otimes y(i)`; see
+{forward}`injectiveSeminorm_le_iff_forall_norm_le_one`. -/
 noncomputable def injectiveSeminorm : Seminorm 𝕜 (E ⊗[𝕜] F) :=
   (normSeminorm 𝕜 (StrongDual 𝕜 E →L[𝕜] F)).comp (contractStrongDual 𝕜 E F)
 
@@ -120,8 +131,9 @@ theorem norm_contractStrongDual_apply_le (u : E ⊗[𝕜] F) (f : StrongDual �
     ‖contractStrongDual 𝕜 E F u f‖ ≤ injectiveSeminorm 𝕜 E F u * ‖f‖ :=
   (contractStrongDual 𝕜 E F u).le_opNorm f
 
-/-- The linear map induced on algebraic tensors by the bilinear map `(x, y) ↦ f x • g y` sends a
-tensor `u` to `g` applied to the operator induced by `u` on the dual of `E`, evaluated at `f`. -/
+/-- The linear map induced on algebraic tensors by the bilinear map $`(x, y) \mapsto f x \cdot g y`
+sends a tensor {lean}`u` to {lean}`g` applied to the operator induced by {lean}`u` on the dual of
+{lean}`E`, evaluated at {lean}`f`. -/
 theorem lift_smulRight {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
     (f : StrongDual 𝕜 E) (g : F →L[𝕜] G) (u : E ⊗[𝕜] F) :
     _root_.TensorProduct.lift (f.smulRight g).toLinearMap₁₂ u =
@@ -130,8 +142,8 @@ theorem lift_smulRight {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 
   | tmul x y => simp
   | add u v hu hv => simp [hu, hv]
 
-/-- On a pure tensor `x ⊗ₜ y`, the injective seminorm is the norm of `x` in the double dual
-times the norm of `y`. -/
+/-- On a pure tensor $`x \otimes y`, the injective seminorm is the norm of {lean}`x` in the double
+dual times the norm of {lean}`y`. -/
 private theorem injectiveSeminorm_tmul_eq (x : E) (y : F) :
     injectiveSeminorm 𝕜 E F (x ⊗ₜ y) = ‖NormedSpace.inclusionInDoubleDual 𝕜 E x‖ * ‖y‖ := by
   rw [injectiveSeminorm_apply]
@@ -153,15 +165,16 @@ theorem injectiveSeminorm_le_projectiveSeminorm :
     injectiveSeminorm 𝕜 E F ≤ projectiveSeminorm 𝕜 E F :=
   le_projectiveSeminorm injectiveSeminorm_tmul_le
 
-/-- Evaluating the operator induced by `u : 𝕜 ⊗[𝕜] E` at the identity functional of `𝕜` gives
-the image of `u` under `a ⊗ₜ x ↦ a • x`. -/
+/-- Evaluating the operator induced by $`u : \mathbb{k} \otimes_{\mathbb{k}} E` at the identity
+functional of {lean}`𝕜` gives the image of {lean}`u` under $`a \otimes x \mapsto a \cdot x`. -/
 theorem contractStrongDual_id (u : 𝕜 ⊗[𝕜] E) :
     contractStrongDual 𝕜 𝕜 E u (ContinuousLinearMap.id 𝕜 𝕜) = TensorProduct.lid 𝕜 E u := by
   induction u with
   | tmul a x => simp
   | add u v hu hv => simp [hu, hv]
 
-/-- On `𝕜 ⊗[𝕜] E`, the injective seminorm is the norm of the image under `a ⊗ₜ x ↦ a • x`. -/
+/-- On $`\mathbb{k} \otimes_{\mathbb{k}} E`, the injective seminorm is the norm of the image under
+$`a \otimes x \mapsto a \cdot x`. -/
 theorem injectiveSeminorm_eq_norm_lid (u : 𝕜 ⊗[𝕜] E) :
     injectiveSeminorm 𝕜 𝕜 E u = ‖TensorProduct.lid 𝕜 E u‖ := by
   refine le_antisymm ?_ ?_
@@ -176,9 +189,9 @@ theorem injectiveSeminorm_eq_norm_lid (u : 𝕜 ⊗[𝕜] E) :
           exact ContinuousLinearMap.norm_id_le
       _ = injectiveSeminorm 𝕜 𝕜 E u := mul_one _
 
-/-- The operators induced by `u` and by its swap `TensorProduct.comm 𝕜 E F u` pair the same way
-with functionals on both factors: both values are `∑ i, f (x i) * g (y i)` for any decomposition
-`u = ∑ i, x i ⊗ₜ y i`. -/
+/-- The operators induced by {lean}`u` and by its swap {lean}`TensorProduct.comm 𝕜 E F u` pair the
+same way with functionals on both factors: both values are $`\sum_i f(x(i)) \cdot g(y(i))` for any
+decomposition $`u = \sum_i x(i) \otimes y(i)`. -/
 theorem apply_contractStrongDual_comm (u : E ⊗[𝕜] F) (f : StrongDual 𝕜 E)
     (g : StrongDual 𝕜 F) :
     f (contractStrongDual 𝕜 F E (TensorProduct.comm 𝕜 E F u) g) =
@@ -198,9 +211,9 @@ section Seminormed
 variable [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F]
   [NormedSpace 𝕜 F]
 
-/-- Over `ℝ` and `ℂ`, the injective seminorm is the supremum of
-`‖g (contractStrongDual 𝕜 E F u f)‖ = ‖∑ i, f (x i) * g (y i)‖` over the closed unit balls of
-the duals of `E` and `F`. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the injective seminorm is the supremum of
+$`\|g(\operatorname{contractStrongDual}(\mathbb{k}, E, F, u, f))\| = \left\|\sum_i f(x(i)) \cdot g(y(i))\right\|`
+over the closed unit balls of the duals of {lean}`E` and {lean}`F`. -/
 theorem injectiveSeminorm_le_iff_forall_norm_le_one {u : E ⊗[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     injectiveSeminorm 𝕜 E F u ≤ C ↔
       ∀ (f : StrongDual 𝕜 E) (g : StrongDual 𝕜 F), ‖f‖ ≤ 1 → ‖g‖ ≤ 1 →
@@ -219,8 +232,8 @@ theorem injectiveSeminorm_le_iff_forall_norm_le_one {u : E ⊗[𝕜] F} {C : ℝ
     refine NormedSpace.norm_le_dual_bound 𝕜 _ hC fun g ↦ ?_
     simpa only [NormedSpace.dual_def] using ContinuousLinearMap.le_of_opNorm_le _ hev g
 
-/-- The injective seminorm is at most `C` iff the operator induced on the dual of the left factor
-maps the closed unit ball into the closed ball of radius `C`. -/
+/-- The injective seminorm is at most {lean}`C` iff the operator induced on the dual of the left
+factor maps the closed unit ball into the closed ball of radius {lean}`C`. -/
 theorem injectiveSeminorm_le_iff_forall_norm_contractStrongDual_le {u : E ⊗[𝕜] F} {C : ℝ}
     (hC : 0 ≤ C) :
     injectiveSeminorm 𝕜 E F u ≤ C ↔
@@ -233,7 +246,7 @@ theorem injectiveSeminorm_le_iff_forall_norm_contractStrongDual_le {u : E ⊗[�
   · rw [injectiveSeminorm_apply]
     exact ContinuousLinearMap.opNorm_le_of_unit_norm hC fun f hf ↦ h f hf.le
 
-/-- The injective seminorm is a cross norm: its value on `x ⊗ₜ y` is `‖x‖ * ‖y‖`. -/
+/-- The injective seminorm is a cross norm: its value on $`x \otimes y` is $`\|x\| \cdot \|y\|`. -/
 @[simp]
 theorem injectiveSeminorm_tmul (x : E) (y : F) :
     injectiveSeminorm 𝕜 E F (x ⊗ₜ y) = ‖x‖ * ‖y‖ := by
@@ -241,7 +254,7 @@ theorem injectiveSeminorm_tmul (x : E) (y : F) :
   rw [injectiveSeminorm_tmul_eq]
   exact congrArg (· * ‖y‖) ((NormedSpace.inclusionInDoubleDualLi 𝕜).norm_map x)
 
-/-- The projective seminorm is a cross norm: its value on `x ⊗ₜ y` is `‖x‖ * ‖y‖`. -/
+/-- The projective seminorm is a cross norm: its value on $`x \otimes y` is $`\|x\| \cdot \|y\|`. -/
 @[simp]
 theorem projectiveSeminorm_tmul (x : E) (y : F) :
     projectiveSeminorm 𝕜 E F (x ⊗ₜ y) = ‖x‖ * ‖y‖ :=
@@ -254,15 +267,16 @@ private theorem injectiveSeminorm_comm_le (u : E ⊗[𝕜] F) :
     rw [apply_contractStrongDual_comm]
     exact (injectiveSeminorm_le_iff_forall_norm_le_one (apply_nonneg _ u)).1 le_rfl f g hf hg
 
-/-- Over `ℝ` and `ℂ`, the injective seminorm is symmetric: swapping the factors preserves it. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the injective seminorm is symmetric: swapping the factors
+preserves it. -/
 @[simp]
 theorem injectiveSeminorm_comm (u : E ⊗[𝕜] F) :
     injectiveSeminorm 𝕜 F E (TensorProduct.comm 𝕜 E F u) = injectiveSeminorm 𝕜 E F u :=
   (injectiveSeminorm_comm_le u).antisymm <| by
     simpa using injectiveSeminorm_comm_le (TensorProduct.comm 𝕜 E F u)
 
-/-- Over `ℝ` and `ℂ`, on `E ⊗[𝕜] 𝕜` the injective seminorm is the norm of the image under
-`x ⊗ₜ a ↦ a • x`. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, on $`E \otimes_{\mathbb{k}} \mathbb{k}` the injective
+seminorm is the norm of the image under $`x \otimes a \mapsto a \cdot x`. -/
 theorem injectiveSeminorm_eq_norm_rid (u : E ⊗[𝕜] 𝕜) :
     injectiveSeminorm 𝕜 E 𝕜 u = ‖TensorProduct.rid 𝕜 E u‖ := by
   rw [← injectiveSeminorm_comm, injectiveSeminorm_eq_norm_lid, ← comm_trans_lid,
@@ -270,8 +284,8 @@ theorem injectiveSeminorm_eq_norm_rid (u : E ⊗[𝕜] 𝕜) :
 
 end Seminormed
 
-/-- Over `ℝ` and `ℂ`, a tensor whose left factor is a normed space is determined by the operator
-it induces on the dual of that factor. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, a tensor whose left factor is a normed space is determined
+by the operator it induces on the dual of that factor. -/
 theorem contractStrongDual_injective [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] :
     Function.Injective (contractStrongDual 𝕜 E F) := by
@@ -297,14 +311,15 @@ section Normed
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over `ℝ` and `ℂ`, the injective seminorm on a tensor product of normed spaces is definite. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the injective seminorm on a tensor product of normed
+spaces is definite. -/
 @[simp]
 theorem injectiveSeminorm_eq_zero_iff {u : E ⊗[𝕜] F} : injectiveSeminorm 𝕜 E F u = 0 ↔ u = 0 := by
   rw [injectiveSeminorm_apply, ContinuousLinearMap.opNorm_zero_iff,
     contractStrongDual_injective.eq_iff' (map_zero _)]
 
-/-- Over `ℝ` and `ℂ`, the projective seminorm on a tensor product of normed spaces is
-definite. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the projective seminorm on a tensor product of normed
+spaces is definite. -/
 @[simp]
 theorem projectiveSeminorm_eq_zero_iff {u : E ⊗[𝕜] F} :
     projectiveSeminorm 𝕜 E F u = 0 ↔ u = 0 := by
@@ -324,7 +339,7 @@ section InjectiveTensor
 variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E]
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The algebraic tensor product `E ⊗[𝕜] F` carrying the injective seminorm.
+/-- The algebraic tensor product $`E \otimes_{\mathbb{k}} F` carrying the injective seminorm.
 
 This wrapper distinguishes the injective seminorm from other norms on the same algebraic tensor
 product, such as the projective norm or the Hilbert-space norm of inner product spaces. -/
@@ -357,7 +372,7 @@ def linearEquiv : InjectiveTensor 𝕜 E F ≃ₗ[𝕜] E ⊗[𝕜] F where
 
 variable {𝕜 E F}
 
-/-- The equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem equiv_apply (u : InjectiveTensor 𝕜 E F) : equiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -367,7 +382,7 @@ theorem equiv_apply (u : InjectiveTensor 𝕜 E F) : equiv 𝕜 E F u = u.toTens
 theorem equiv_symm_apply (u : E ⊗[𝕜] F) : (equiv 𝕜 E F).symm u = mk u :=
   (rfl)
 
-/-- The additive equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The additive equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem addEquiv_apply (u : InjectiveTensor 𝕜 E F) : addEquiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -377,7 +392,7 @@ theorem addEquiv_apply (u : InjectiveTensor 𝕜 E F) : addEquiv 𝕜 E F u = u.
 theorem addEquiv_symm_apply (u : E ⊗[𝕜] F) : (addEquiv 𝕜 E F).symm u = mk u :=
   (rfl)
 
-/-- The linear equivalence with `E ⊗[𝕜] F` forgets the wrapper. -/
+/-- The linear equivalence with $`E \otimes_{\mathbb{k}} F` forgets the wrapper. -/
 @[simp]
 theorem linearEquiv_apply (u : InjectiveTensor 𝕜 E F) : linearEquiv 𝕜 E F u = u.toTensorProduct :=
   (rfl)
@@ -387,7 +402,7 @@ theorem linearEquiv_apply (u : InjectiveTensor 𝕜 E F) : linearEquiv 𝕜 E F 
 theorem linearEquiv_symm_apply (u : E ⊗[𝕜] F) : (linearEquiv 𝕜 E F).symm u = ⟨u⟩ :=
   (rfl)
 
-/-- The underlying tensor of `0` is `0`. -/
+/-- The underlying tensor of $`0` is $`0`. -/
 @[simp]
 theorem toTensorProduct_zero : (0 : InjectiveTensor 𝕜 E F).toTensorProduct = 0 :=
   (rfl)
@@ -417,7 +432,7 @@ theorem toTensorProduct_smul (a : 𝕜) (u : InjectiveTensor 𝕜 E F) :
     (a • u).toTensorProduct = a • u.toTensorProduct :=
   (rfl)
 
-/-- Wrapping `0` gives `0`. -/
+/-- Wrapping $`0` gives $`0`. -/
 @[simp]
 theorem mk_zero : (mk 0 : InjectiveTensor 𝕜 E F) = 0 :=
   (rfl)
@@ -511,21 +526,22 @@ noncomputable instance : NormedAddCommGroup (ProjectiveTensor 𝕜 E F) :=
     (ProjectiveTensor.linearEquiv 𝕜 E F).map_eq_zero_iff.1 <|
       TensorProduct.projectiveSeminorm_eq_zero_iff.1 hu
 
-/-- The norm of `ProjectiveTensor 𝕜 E (F →L[𝕜] G)`, the instance above for the operator space
-`F →L[𝕜] G`, registered directly. Instance search for the total space of a Hom bundle with this
-model fibre does not reach the instance above: there it must find the normed-space structure of
-`F →L[𝕜] G` with a scalar ring homomorphism still being unified, which fails. -/
+/-- The norm of {lean}`ProjectiveTensor 𝕜 E (F →L[𝕜] G)`, the instance above for the operator space
+{lean}`F →L[𝕜] G`, registered directly. Instance search for the total space of a Hom bundle with
+this model fibre does not reach the instance above: there it must find the normed-space structure of
+{lean}`F →L[𝕜] G` with a scalar ring homomorphism still being unified, which fails. -/
 noncomputable instance ProjectiveTensor.instNormedAddCommGroupContinuousLinearMap
     {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] :
     NormedAddCommGroup (ProjectiveTensor 𝕜 E (F →L[𝕜] G)) :=
   inferInstance
 
-/-- The norm of `ProjectiveTensor 𝕜 (F →L[𝕜] G) E`, with the operator space as the first factor,
-registered directly for the same reason as
-`TauCeti.ProjectiveTensor.instNormedAddCommGroupContinuousLinearMap`. Without it, instance search
-does not find the norm of `ProjectiveTensor 𝕜 ((F →L[𝕜] 𝕜) →L[𝕜] 𝕜) (G →L[𝕜] 𝕜)`, the model fibre
-of the external tensor product of a double dual-density bundle `Hom(Hom(W, |Λ|), |Λ|)` with a
-dual-density bundle `Hom(V, |Λ|)`. -/
+/-- The norm of {lean}`ProjectiveTensor 𝕜 (F →L[𝕜] G) E`, with the operator space as the first
+factor, registered directly for the same reason as
+{name}`TauCeti.ProjectiveTensor.instNormedAddCommGroupContinuousLinearMap`. Without it, instance
+search does not find the norm of {lean}`ProjectiveTensor 𝕜 ((F →L[𝕜] 𝕜) →L[𝕜] 𝕜) (G →L[𝕜] 𝕜)`, the
+model fibre of the external tensor product of a double dual-density bundle
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|), |\Lambda|)` with a dual-density bundle
+$`\operatorname{Hom}(V, |\Lambda|)`. -/
 noncomputable instance ProjectiveTensor.instNormedAddCommGroupContinuousLinearMapLeft
     {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] :
     NormedAddCommGroup (ProjectiveTensor 𝕜 (F →L[𝕜] G) E) :=
@@ -543,13 +559,15 @@ section RCLikeSeminormed
 variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over `ℝ` and `ℂ`, the norm of a pure projective tensor is the product of the norms. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the norm of a pure projective tensor is the product of the
+norms. -/
 @[simp]
 theorem ProjectiveTensor.norm_mk_tmul (x : E) (y : F) :
     ‖(⟨x ⊗ₜ y⟩ : ProjectiveTensor 𝕜 E F)‖ = ‖x‖ * ‖y‖ :=
   (ProjectiveTensor.norm_def _).trans (TensorProduct.projectiveSeminorm_tmul x y)
 
-/-- Over `ℝ` and `ℂ`, the norm of a pure injective tensor is the product of the norms. -/
+/-- Over $`\mathbb{R}` and $`\mathbb{C}`, the norm of a pure injective tensor is the product of the
+norms. -/
 @[simp]
 theorem InjectiveTensor.norm_mk_tmul (x : E) (y : F) :
     ‖(⟨x ⊗ₜ y⟩ : InjectiveTensor 𝕜 E F)‖ = ‖x‖ * ‖y‖ :=

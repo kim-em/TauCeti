@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Basic
 
+set_option doc.verso true
+
 /-!
 # Optimal randomized constants on finite probability filtrations
 
@@ -17,7 +19,7 @@ optimal constant is attained. Each constant decreases under finite representabil
 two one-sided estimates can be transported independently.
 
 The infimum and attainment construction follows the deterministic cube-constant API in
-`TauCeti.Analysis.Normed.Module.UMD.Basic`.
+{module -checked}`TauCeti.Analysis.Normed.Module.UMD.Basic`.
 
 The constants are infinity if no finite bound exists and zero at exponent zero or on the zero
 space. On a nonzero space they are at least one at every nonzero exponent. No identification
@@ -25,7 +27,7 @@ with a one-sided dyadic constant is asserted.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 282–286, and §4.3, pp. 307–309.
 -/
 
@@ -40,8 +42,8 @@ namespace TauCeti.UMD
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- The least finite upper (`true`) or lower (`false`) randomized bound, tested on all finite
-probability filtrations with arbitrary atom masses. The value is infinity if no finite bound
+/-- The least finite upper ({name}`true`) or lower ({name}`false`) randomized bound, tested on all
+finite probability filtrations with arbitrary atom masses. The value is infinity if no finite bound
 exists. -/
 def betaRandom (upper : Bool) (p : ℝ≥0∞) : ℝ≥0∞ :=
   ⨅ C : {C : ℝ≥0 // RandomBound E upper p C}, (C.val : ℝ≥0∞)

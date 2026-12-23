@@ -12,31 +12,40 @@ import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Gaussian
 import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Pietsch
 import TauCeti.Probability.Distributions.Gaussian.CoordinateTails
 import TauCeti.Probability.Distributions.Gaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian-to-Rademacher comparison in cotype-2 spaces
 
-In a real normed space `Y` of Gaussian cotype `2` with constant `C`, the Gaussian second moment of
-every finite family `y` in `Y` is dominated by its Rademacher second moment. Applying the real
-`2`-summing bound (`ContinuousLinearMap.summingENorm_two_le_of_hasGaussianCotype`) and integrated
-Pietsch domination (`ContinuousLinearMap.integral_norm_apply_rpow_le_of_summingENorm_le`) to the
-canonical operator `gaussianSumCLM y : EuclideanSpace ℝ ι →L[ℝ] Y`, and splitting each standard
-Gaussian coordinate at a threshold `t` with `C * (𝔼[g² 1_{|g| > t}])^(1/2) ≤ 1 / 2`, bounds the
-truncated sum by `t * R₂(y)` (`TauCeti.integral_norm_sq_truncVec_le`) and the tail sum by
-`(1 / 2) * G₂(y)`. Absorption yields `G₂(y) ≤ 2 * t * R₂(y)` (Pisier, Lemma 3.8). We also
-record the tail threshold certificate `TauCeti.mul_sqrt_setIntegral_sq_tail_gaussianReal_le`
-derived from `TauCeti.Probability.sqrt_setIntegral_sq_tail_gaussianReal_le`.
+In a real normed space $`Y` of Gaussian cotype $`2` with constant $`C`, the Gaussian second moment
+of every finite family $`y` in $`Y` is dominated by its Rademacher second moment. Applying the real
+$`2`-summing bound ({name}`ContinuousLinearMap.summingENorm_two_le_of_hasGaussianCotype`) and
+integrated Pietsch domination
+({name}`ContinuousLinearMap.integral_norm_apply_rpow_le_of_summingENorm_le`) to the canonical
+operator {name (full := TauCeti.gaussianSumCLM)}`gaussianSumCLM` $`y`, a continuous real-linear map
+from $`\operatorname{EuclideanSpace}(\mathbb{R}, \iota)` to $`Y`, and splitting each standard
+Gaussian coordinate at a threshold $`t` with
+$`C \cdot (\mathbb{E}[g^2 1_{|g| > t}])^{1/2} \le 1 / 2`, bounds the truncated sum by
+$`t \cdot R_2(y)` ({name}`TauCeti.integral_norm_sq_truncVec_le`) and the tail sum by
+$`(1 / 2) \cdot G_2(y)`. Absorption yields $`G_2(y) \le 2 \cdot t \cdot R_2(y)` (Pisier, Lemma 3.8).
+We also record the tail threshold certificate
+{forward}`TauCeti.mul_sqrt_setIntegral_sq_tail_gaussianReal_le` derived from
+{name}`TauCeti.Probability.sqrt_setIntegral_sq_tail_gaussianReal_le`.
 
 ## Main declarations
 
-* `TauCeti.mul_sqrt_setIntegral_sq_tail_gaussianReal_le`:
-  `C * √(∫_{|r| > t} r² dγ₁) ≤ 1 / 2` whenever `0 < t` and `C * √3 / t ≤ 1 / 2`.
-* `TauCeti.gaussianSecondMoment_le_two_mul_rademacherSecondMoment`:
-  `G₂(y) ≤ 2 * t * R₂(y)` when `C * √(∫_{|r| > t} r² dγ₁) ≤ 1 / 2`.
+* {forward}`TauCeti.mul_sqrt_setIntegral_sq_tail_gaussianReal_le`:
+  $`C \cdot \sqrt{\int_{|r| > t} r^2 \, d\gamma_1} \le 1 / 2` whenever $`0 < t` and
+  $`C \cdot \sqrt{3} / t \le 1 / 2`.
+* {forward}`TauCeti.gaussianSecondMoment_le_two_mul_rademacherSecondMoment`:
+  $`G_2(y) \le 2 \cdot t \cdot R_2(y)` when
+  $`C \cdot \sqrt{\int_{|r| > t} r^2 \, d\gamma_1} \le 1 / 2`.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, Lemma 3.8, pp. 34–36.
 -/
 
@@ -49,8 +58,9 @@ open scoped BigOperators NNReal
 
 namespace TauCeti
 
-/-- Tail threshold certificate for Pisier's Gaussian–Rademacher comparison: if `0 < t` and
-`C * √3 / t ≤ 1 / 2`, then `C * √(∫_{|r| > t} r² dγ₁) ≤ 1 / 2`. -/
+/-- Tail threshold certificate for Pisier's Gaussian–Rademacher comparison: if $`0 < t` and
+$`C \cdot \sqrt{3} / t \le 1 / 2`, then $`C \cdot \sqrt{\int_{|r| > t} r^2 \, d\gamma_1} \le 1 / 2`.
+-/
 theorem mul_sqrt_setIntegral_sq_tail_gaussianReal_le {C : ℝ≥0} {t : ℝ} (ht : 0 < t)
     (hCt : (C : ℝ) * √3 / t ≤ 1 / 2) :
     (C : ℝ) * √(∫ r in {r : ℝ | t < |r|}, r ^ 2 ∂gaussianReal 0 1) ≤ 1 / 2 :=
@@ -85,9 +95,10 @@ private theorem integral_norm_sq_tailVec_le {ι Y : Type*} [Fintype ι]
         (by nlinarith [norm_nonneg f])
   simpa only [gaussianSumCLM_apply, ENNReal.toReal_ofNat, Real.rpow_two] using hpietsch
 
-/-- **Pisier's Gaussian-to-Rademacher comparison (threshold form).** If `Y` has Gaussian cotype `2`
-with constant `C` and `t` satisfies `C * √(∫_{|r| > t} r² dγ₁) ≤ 1 / 2`, then every finite family
-`y` in `Y` satisfies `G₂(y) ≤ 2 * t * R₂(y)`. -/
+/-- *Pisier's Gaussian-to-Rademacher comparison (threshold form).* If {lean}`Y` has Gaussian cotype
+$`2` with constant {lean}`C` and {lean}`t` satisfies
+$`C \cdot \sqrt{\int_{|r| > t} r^2 \, d\gamma_1} \le 1 / 2`, then every finite family {lean}`y` in
+{lean}`Y` satisfies $`G_2(y) \le 2 \cdot t \cdot R_2(y)`. -/
 theorem gaussianSecondMoment_le_two_mul_rademacherSecondMoment
     {ι Y : Type*} [Fintype ι] [DecidableEq ι]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]

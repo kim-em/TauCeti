@@ -8,54 +8,66 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import TauCeti.Analysis.Normed.Module.Quotient
 import TauCeti.Analysis.LocallyConvex.NullSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Summation operators out of scalar `ℓ¹` and `ℓ^q` spaces
+# Summation operators out of scalar $`\mathcal{l}^1` and $`\mathcal{l}^q` spaces
 
-Given a complete normed space `E` and any family `v : ι → E` whose norms are bounded above,
-`TauCeti.lpOneSummation 𝕜 v hv : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E` sums `α ↦ ∑' i, α i • v i`
-as the normed case of the `ℓ¹` sum map `WithSeminorms.lpOneTsumCLM` of a bounded family in a
-complete space defined by seminorms. It is the unique bounded linear map sending each unit
-coordinate vector `lp.single 1 i 1` to `v i` (`ContinuousLinearMap.eq_lpOneSummation_iff`), and by
-the `ℓ¹` operator-norm formulas in `TauCeti.Analysis.Normed.Lp.Basic` its operator norm is
-`⨆ i, ‖v i‖` (`TauCeti.norm_lpOneSummation`).
+Given a complete normed space $`E` and any family $`v : \iota \to E` whose norms are bounded above,
+the continuous $`\mathbb{k}`-linear map {forward}`TauCeti.lpOneSummation` from
+$`\mathcal{l}^1(\iota, \mathbb{k})` to $`E`, built from $`v` and the bound $`hv`, sums
+$`\alpha \mapsto \sum'_{i} \alpha(i) \cdot v(i)` as the normed case of the $`\mathcal{l}^1` sum map
+{name}`WithSeminorms.lpOneTsumCLM` of a bounded family in a complete space defined by seminorms. It
+is the unique bounded linear map sending each unit coordinate vector {name}`lp.single` (exponent
+$`1`, index $`i`, value $`1`) to $`v(i)` ({forward}`ContinuousLinearMap.eq_lpOneSummation_iff`), and
+by the $`\mathcal{l}^1` operator-norm formulas in {module}`TauCeti.Analysis.Normed.Lp.Basic` its
+operator norm is $`\sup_{i} \|v(i)\|` ({forward}`TauCeti.norm_lpOneSummation`).
 
-Specializing `v` to the inclusion of the closed unit ball `Metric.closedBall (0 : E) 1` of a
-complete normed space `E` produces the canonical summation surjection
-`TauCeti.unitBallSummation 𝕜 E : lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1 →L[𝕜] E`,
-characterized by its values on unit coordinate vectors
-(`ContinuousLinearMap.eq_unitBallSummation_iff`). Over a densely normed field `𝕜`, its underlying
-bounded additive homomorphism is a normed quotient map
-(`TauCeti.isQuotient_toNormedAddGroupHom_unitBallSummation`).
+Specializing $`v` to the inclusion of the closed unit ball {name}`Metric.closedBall` with center
+$`0` in $`E` and radius $`1` of a complete normed space $`E` produces the canonical summation
+surjection the continuous $`\mathbb{k}`-linear map {forward}`TauCeti.unitBallSummation` from
+$`\mathcal{l}^1` on the closed unit ball of $`E` to $`E`, characterized by its values on unit
+coordinate vectors ({forward}`ContinuousLinearMap.eq_unitBallSummation_iff`). Over a densely normed
+field $`\mathbb{k}`, its underlying bounded additive homomorphism is a normed quotient map
+({forward}`TauCeti.isQuotient_toNormedAddGroupHom_unitBallSummation`).
 
-On scalar `ℓ^q`, `1 ≤ q < ∞`, summation is isometric for families that behave like the unit
-vector basis of `ℓ^q`: if every finite combination `∑ i ∈ s, a i • v i` in a complete normed
-space has norm `(∑ i ∈ s, ‖a i‖ ^ q) ^ (1 / q)`, then `TauCeti.lpSummation 𝕜 q v hv` is a linear
-isometry `ℓ^q(ι, 𝕜) →ₗᵢ[𝕜] E` sending `α` to `∑' i, α i • v i`, and over a complete scalar field
-its range is the closed linear span of `v` (`TauCeti.range_lpSummation`). After normalization,
-independent standard Gaussians in an `Lᵖ` space form such a family for `q = 2`, and, for
-`1 ≤ p < q < 2`, independent symmetric `q`-stable variables form one in `Lᵖ`.
+On scalar $`\mathcal{l}^q`, $`1 \le q < \infty`, summation is isometric for families that behave
+like the unit vector basis of $`\mathcal{l}^q`: if every finite combination
+$`\sum_{i \in s} a(i) \cdot v(i)` in a complete normed space has norm
+$`\left(\sum_{i \in s} \|a(i)\|^q\right)^{1/q}`, then the map {forward}`TauCeti.lpSummation` built
+from $`\mathbb{k}`, $`q`, $`v` and the norm hypothesis $`hv` is a linear isometry
+($`\mathbb{k}`-linear) from $`\mathcal{l}^q(\iota, \mathbb{k})` to $`E` sending $`\alpha` to
+$`\sum'_{i} \alpha(i) \cdot v(i)`, and over a complete scalar field its range is the closed linear
+span of $`v` ({forward}`TauCeti.range_lpSummation`). After normalization, independent standard
+Gaussians in an $`L^p` space form such a family for $`q = 2`, and, for $`1 \le p < q < 2`,
+independent symmetric $`q`-stable variables form one in $`L^p`.
 
 ## Main definitions and results
 
-* `TauCeti.lpOneSummation`: bounded summation operator `α ↦ ∑' i, α i • v i` on `ℓ¹(ι, 𝕜)`.
-* `ContinuousLinearMap.eq_lpOneSummation_iff` and `TauCeti.norm_lpOneSummation`: universal property
-  and exact operator norm of `TauCeti.lpOneSummation`.
-* `TauCeti.unitBallSummation` and `ContinuousLinearMap.eq_unitBallSummation_iff`: canonical
-  summation map from `ℓ¹` on the closed unit ball of `E` and its universal property.
-* `TauCeti.isQuotient_toNormedAddGroupHom_unitBallSummation`: `TauCeti.unitBallSummation 𝕜 E` is a
-  normed quotient map (`NormedAddGroupHom.IsQuotient`) over any densely normed field `𝕜`.
-* `TauCeti.lpSummation`, `LinearIsometry.eq_lpSummation_iff` and
-  `TauCeti.range_lpSummation`: isometric summation on scalar `ℓ^q`, its universal property and
-  its range, with `TauCeti.lpSummation_inj` and `LinearIsometry.comp_lpSummation`;
-  `TauCeti.exists_linearIsometry_lp_of_norm_sum_smul` normalizes a family whose finite
-  combinations have norm `c * (∑ i ∈ s, ‖a i‖ ^ q) ^ (1 / q)`.
+* {forward}`TauCeti.lpOneSummation`: bounded summation operator
+  $`\alpha \mapsto \sum'_{i} \alpha(i) \cdot v(i)` on $`\mathcal{l}^1(\iota, \mathbb{k})`.
+* {forward}`ContinuousLinearMap.eq_lpOneSummation_iff` and {forward}`TauCeti.norm_lpOneSummation`:
+  universal property and exact operator norm of {forward}`TauCeti.lpOneSummation`.
+* {forward}`TauCeti.unitBallSummation` and {forward}`ContinuousLinearMap.eq_unitBallSummation_iff`:
+  canonical summation map from $`\mathcal{l}^1` on the closed unit ball of $`E` and its universal
+  property.
+* {forward}`TauCeti.isQuotient_toNormedAddGroupHom_unitBallSummation`: the map
+  {forward}`TauCeti.unitBallSummation` for $`\mathbb{k}` and $`E` is a normed quotient map
+  ({name}`NormedAddGroupHom.IsQuotient`) over any densely normed field $`\mathbb{k}`.
+* {forward}`TauCeti.lpSummation`, {forward}`LinearIsometry.eq_lpSummation_iff` and
+  {forward}`TauCeti.range_lpSummation`: isometric summation on scalar $`\mathcal{l}^q`, its
+  universal property and its range, with {forward}`TauCeti.lpSummation_inj` and
+  {forward}`LinearIsometry.comp_lpSummation`;
+  {forward}`TauCeti.exists_linearIsometry_lp_of_norm_sum_smul` normalizes a family whose finite
+  combinations have norm $`c \cdot \left(\sum_{i \in s} \|a(i)\|^q\right)^{1/q}`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §4.
-* A. Pietsch, *Operator Ideals*, North-Holland (1980), §C.3.2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.2 and §2.4.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §4.
+* A. Pietsch, _Operator Ideals_, North-Holland (1980), §C.3.2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.2 and §2.4.
 -/
 
 public section
@@ -66,9 +78,10 @@ namespace TauCeti
 
 section LpOneSummation
 
-/-- **Bounded summation on scalar `ℓ¹`.** For any norm-bounded family `v : ι → E` in a complete
-normed space, `lpOneSummation 𝕜 v hv : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E` sends `α` to
-`∑' i, α i • v i`. It depends on the bound only through the proposition `hv`. -/
+/-- *Bounded summation on scalar $`\mathcal{l}^1`.* For any norm-bounded family $`v : \iota \to E`
+in a complete normed space, {lean}`lpOneSummation 𝕜 v hv : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E` sends
+$`\alpha` to $`\sum'_{i} \alpha(i) \cdot v(i)`. It depends on the bound only through the proposition
+{lean}`hv`. -/
 noncomputable def lpOneSummation (𝕜 : Type*) {ι E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) :
@@ -80,37 +93,40 @@ noncomputable def lpOneSummation (𝕜 : Type*) {ι E : Type*} [NontriviallyNorm
 variable {𝕜 ι E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- Evaluating `lpOneSummation 𝕜 v hv` at `α` computes the series `∑' i, α i • v i`. -/
+/-- Evaluating {lean}`lpOneSummation 𝕜 v hv` at {lean}`α` computes the series
+{lean}`∑' i, α i • v i`. -/
 @[simp]
 theorem lpOneSummation_apply (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖))
     (α : lp (fun _ : ι ↦ 𝕜) 1) :
     lpOneSummation 𝕜 v hv α = ∑' i : ι, α i • v i :=
   WithSeminorms.lpOneTsumCLM_apply _ _ α
 
-/-- On a coordinate vector `lp.single 1 i c`, `lpOneSummation 𝕜 v hv` evaluates to `c • v i`. -/
+/-- On a coordinate vector {lean}`(lp.single 1 i c : lp (fun _ : ι ↦ 𝕜) 1)`,
+{lean}`lpOneSummation 𝕜 v hv` evaluates to {lean}`c • v i`. -/
 @[simp high] -- Apply before `lpOneSummation_apply` expands the evaluation into a `tsum`.
 theorem lpOneSummation_single [DecidableEq ι] (v : ι → E)
     (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) (i : ι) (c : 𝕜) :
     lpOneSummation 𝕜 v hv (lp.single 1 i c) = c • v i :=
   WithSeminorms.lpOneTsumCLM_single _ _ i c
 
-/-- For every `α : lp (fun _ : ι ↦ 𝕜) 1`, the family `i ↦ α i • v i` is unconditionally summable to
-`lpOneSummation 𝕜 v hv α`. -/
+/-- For every {lean}`α : lp (fun _ : ι ↦ 𝕜) 1`, the family $`i \mapsto \alpha i \cdot v i` is
+unconditionally summable to {lean}`lpOneSummation 𝕜 v hv α`. -/
 theorem hasSum_lpOneSummation (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖))
     (α : lp (fun _ : ι ↦ 𝕜) 1) :
     HasSum (fun i ↦ α i • v i) (lpOneSummation 𝕜 v hv α) :=
   WithSeminorms.hasSum_lpOneTsumCLM _ _ α
 
-/-- **Universal property of `TauCeti.lpOneSummation`.** A bounded linear map out of scalar `ℓ¹`
-equals `TauCeti.lpOneSummation 𝕜 v hv` if and only if it maps each unit coordinate vector
-`lp.single 1 i 1` to `v i`. -/
+/-- *Universal property of {name}`TauCeti.lpOneSummation`.* A bounded linear map out of scalar
+$`\mathcal{l}^1` equals {lean}`TauCeti.lpOneSummation 𝕜 v hv` if and only if it maps each unit
+coordinate vector {name}`lp.single` (exponent $`1`, index $`i`, value $`1`) to $`v(i)`. -/
 theorem _root_.ContinuousLinearMap.eq_lpOneSummation_iff [DecidableEq ι]
     (U : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E) (v : ι → E)
     (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) :
     U = lpOneSummation 𝕜 v hv ↔ ∀ i : ι, U (lp.single 1 i 1) = v i :=
   U.eq_lpOneTsumCLM_iff _ _
 
-/-- Two summation operators on scalar `ℓ¹` agree if and only if their underlying families agree. -/
+/-- Two summation operators on scalar $`\mathcal{l}^1` agree if and only if their underlying
+families agree. -/
 theorem lpOneSummation_inj {v w : ι → E} (hv : BddAbove (Set.range fun i ↦ ‖v i‖))
     (hw : BddAbove (Set.range fun i ↦ ‖w i‖)) :
     lpOneSummation 𝕜 v hv = lpOneSummation 𝕜 w hw ↔ v = w := by
@@ -118,8 +134,8 @@ theorem lpOneSummation_inj {v w : ι → E} (hv : BddAbove (Set.range fun i ↦ 
   rw [(lpOneSummation 𝕜 v hv).eq_lpOneSummation_iff, funext_iff]
   simp
 
-/-- Postcomposing `TauCeti.lpOneSummation 𝕜 v hv` with a bounded linear operator `T` into a
-complete normed space gives `TauCeti.lpOneSummation 𝕜 (fun i ↦ T (v i)) _`. -/
+/-- Postcomposing {lean}`TauCeti.lpOneSummation 𝕜 v hv` with a bounded linear operator {lean}`T`
+into a complete normed space gives {lean}`TauCeti.lpOneSummation 𝕜 (fun i ↦ T (v i)) _`. -/
 theorem _root_.ContinuousLinearMap.comp_lpOneSummation
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
     (T : E →L[𝕜] F) (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖))
@@ -131,21 +147,21 @@ theorem _root_.ContinuousLinearMap.comp_lpOneSummation
   simp
 
 variable (𝕜) in
-/-- The operator norm of `lpOneSummation 𝕜 v hv` is the supremum `⨆ i, ‖v i‖`. -/
+/-- The operator norm of {lean}`lpOneSummation 𝕜 v hv` is the supremum {lean}`⨆ i, ‖v i‖`. -/
 theorem norm_lpOneSummation (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) :
     ‖lpOneSummation 𝕜 v hv‖ = ⨆ i : ι, ‖v i‖ := by
   classical
   simpa using (lpOneSummation 𝕜 v hv).norm_eq_ciSup_norm_lp_single
 
 variable (𝕜) in
-/-- The nonnegative operator norm of `lpOneSummation 𝕜 v hv` is `⨆ i, ‖v i‖₊`. -/
+/-- The nonnegative operator norm of {lean}`lpOneSummation 𝕜 v hv` is {lean}`⨆ i, ‖v i‖₊`. -/
 theorem nnnorm_lpOneSummation (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) :
     ‖lpOneSummation 𝕜 v hv‖₊ = ⨆ i : ι, ‖v i‖₊ := by
   classical
   simpa using (lpOneSummation 𝕜 v hv).nnnorm_eq_ciSup_nnnorm_lp_single
 
 variable (𝕜) in
-/-- A uniform bound `0 ≤ C` on `‖v i‖` bounds `‖lpOneSummation 𝕜 v hv‖` by `C`. -/
+/-- A uniform bound $`0 \le C` on $`\|v i\|` bounds {lean}`‖lpOneSummation 𝕜 v hv‖` by {lean}`C`. -/
 theorem norm_lpOneSummation_le (v : ι → E) (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) {C : ℝ}
     (hC : 0 ≤ C) (hvC : ∀ i : ι, ‖v i‖ ≤ C) :
     ‖lpOneSummation 𝕜 v hv‖ ≤ C := by
@@ -160,8 +176,8 @@ variable {𝕜 ι E : Type*} [NormedField 𝕜] [NormedAddCommGroup E] [NormedSp
   [CompleteSpace E] {q : ℝ≥0∞}
 
 omit [CompleteSpace E] in
-/-- The hypothesis of `TauCeti.lpSummation` forces a finite exponent: for `q = ∞` it would give
-the empty combination norm `0 ^ 0 = 1`. -/
+/-- The hypothesis of {forward}`TauCeti.lpSummation` forces a finite exponent: for $`q = \infty` it
+would give the empty combination norm $`0^0 = 1`. -/
 private theorem toReal_pos_of_norm_sum_smul_eq [Fact (1 ≤ q)] (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
       ‖∑ i ∈ s, a i • v i‖ = (∑ i ∈ s, ‖a i‖ ^ q.toReal) ^ (1 / q.toReal)) :
@@ -169,8 +185,10 @@ private theorem toReal_pos_of_norm_sum_smul_eq [Fact (1 ≤ q)] (v : ι → E)
   refine ENNReal.toReal_pos (zero_lt_one.trans_le Fact.out).ne' fun hq ↦ ?_
   simpa [hq] using hv ∅ 0
 
-/-- If every finite combination `∑ i ∈ s, a i • v i` has norm `(∑ i ∈ s, ‖a i‖ ^ q) ^ (1 / q)`,
-then `i ↦ α i • v i` is summable for every `α : ℓ^q(ι, 𝕜)`. -/
+/-- If every finite combination $`\sum_{i \in s} a(i) \cdot v(i)` has norm
+$`\left(\sum_{i \in s} \|a(i)\|^q\right)^{1/q}`, then $`i \mapsto \alpha i \cdot v i` is summable
+for every $`\alpha : \mathcal{l}^q(\iota, \mathbb{k})`.
+-/
 theorem summable_smul_of_norm_sum_smul_eq [Fact (1 ≤ q)] (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
       ‖∑ i ∈ s, a i • v i‖ = (∑ i ∈ s, ‖a i‖ ^ q.toReal) ^ (1 / q.toReal))
@@ -187,12 +205,14 @@ theorem summable_smul_of_norm_sum_smul_eq [Fact (1 ≤ q)] (v : ι → E)
   rw [hv t α, ← Real.rpow_rpow_inv hε.le hq.ne', one_div]
   exact Real.rpow_lt_rpow h0 h (inv_pos.2 hq)
 
-/-- **Isometric summation on scalar `ℓ^q`.** If every finite combination `∑ i ∈ s, a i • v i`
-of a family `v` in a complete normed space has norm `(∑ i ∈ s, ‖a i‖ ^ q) ^ (1 / q)`, then
-`α ↦ ∑' i, α i • v i` is a linear isometry from `ℓ^q(ι, 𝕜)` into `E`. The hypothesis forces
-`q < ∞`. The family `v` need not be the unit vector basis of a sequence space: for `q = 2` it
-can consist of normalized independent standard Gaussians in an `Lᵖ` space, and, for
-`1 ≤ p < q < 2`, of normalized independent symmetric `q`-stable variables in `Lᵖ`. -/
+/-- *Isometric summation on scalar $`\mathcal{l}^q`.* If every finite combination
+$`\sum_{i \in s} a(i) \cdot v(i)` of a family {lean}`v` in a complete normed space has norm
+$`\left(\sum_{i \in s} \|a(i)\|^q\right)^{1/q}`, then
+$`\alpha \mapsto \sum'_{i} \alpha(i) \cdot v(i)` is a linear isometry from
+$`\mathcal{l}^q(\iota, \mathbb{k})` into {lean}`E`. The hypothesis forces $`q < \infty`. The family
+{lean}`v` need not be the unit vector basis of a sequence space: for $`q = 2` it can consist of
+normalized independent standard Gaussians in an $`L^p` space, and, for $`1 \le p < q < 2`, of
+normalized independent symmetric {lean}`q`-stable variables in $`L^p`. -/
 noncomputable def lpSummation (𝕜 : Type*) {ι E : Type*} [NormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] (q : ℝ≥0∞) [Fact (1 ≤ q)]
     (v : ι → E)
@@ -218,8 +238,8 @@ noncomputable def lpSummation (𝕜 : Type*) {ι E : Type*} [NormedField 𝕜]
 
 variable [Fact (1 ≤ q)]
 
-/-- For every `α : ℓ^q(ι, 𝕜)`, the family `i ↦ α i • v i` sums unconditionally to
-`lpSummation 𝕜 q v hv α`. -/
+/-- For every $`\alpha : \mathcal{l}^q(\iota, \mathbb{k})`, the family
+$`i \mapsto \alpha i \cdot v i` sums unconditionally to {lean}`lpSummation 𝕜 q v hv α`. -/
 theorem hasSum_lpSummation (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
       ‖∑ i ∈ s, a i • v i‖ = (∑ i ∈ s, ‖a i‖ ^ q.toReal) ^ (1 / q.toReal))
@@ -227,7 +247,8 @@ theorem hasSum_lpSummation (v : ι → E)
     HasSum (fun i ↦ α i • v i) (lpSummation 𝕜 q v hv α) :=
   (summable_smul_of_norm_sum_smul_eq v hv α).hasSum
 
-/-- Evaluating `lpSummation 𝕜 q v hv` at `α` computes the series `∑' i, α i • v i`. -/
+/-- Evaluating {lean}`lpSummation 𝕜 q v hv` at {lean}`α` computes the series
+{lean}`∑' i, α i • v i`. -/
 @[simp]
 theorem lpSummation_apply (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -236,7 +257,8 @@ theorem lpSummation_apply (v : ι → E)
     lpSummation 𝕜 q v hv α = ∑' i, α i • v i :=
   (rfl)
 
-/-- On a coordinate vector `lp.single q i c`, `lpSummation 𝕜 q v hv` evaluates to `c • v i`. -/
+/-- On a coordinate vector {lean}`(lp.single q i c : lp (fun _ : ι ↦ 𝕜) q)`,
+{lean}`lpSummation 𝕜 q v hv` evaluates to {lean}`c • v i`. -/
 @[simp high] -- Apply before `lpSummation_apply` expands the evaluation into a `tsum`.
 theorem lpSummation_single [DecidableEq ι] (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -248,9 +270,9 @@ theorem lpSummation_single [DecidableEq ι] (v : ι → E)
   · intro j hj
     simp [hj]
 
-/-- **Universal property of `TauCeti.lpSummation`.** A linear isometry out of scalar `ℓ^q`
-equals `TauCeti.lpSummation 𝕜 q v hv` if and only if it maps each unit coordinate vector
-`lp.single q i 1` to `v i`. -/
+/-- *Universal property of {name}`TauCeti.lpSummation`.* A linear isometry out of scalar
+$`\mathcal{l}^q` equals {lean}`TauCeti.lpSummation 𝕜 q v hv` if and only if it maps each unit
+coordinate vector {name}`lp.single` (exponent $`q`, index $`i`, value $`1`) to $`v(i)`. -/
 theorem _root_.LinearIsometry.eq_lpSummation_iff [DecidableEq ι]
     (U : lp (fun _ : ι ↦ 𝕜) q →ₗᵢ[𝕜] E) (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -260,7 +282,7 @@ theorem _root_.LinearIsometry.eq_lpSummation_iff [DecidableEq ι]
   have hq := (ENNReal.toReal_pos_iff.1 (toReal_pos_of_norm_sum_smul_eq v hv)).2.ne
   exact ContinuousLinearMap.ext_lp_of_ne_top hq fun i ↦ by simp [h i]
 
-/-- `TauCeti.lpSummation` determines its family: two summation maps agree if and only if
+/-- {name}`TauCeti.lpSummation` determines its family: two summation maps agree if and only if
 their families agree. -/
 theorem lpSummation_inj {v w : ι → E}
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -272,9 +294,9 @@ theorem lpSummation_inj {v w : ι → E}
   rw [(lpSummation 𝕜 q v hv).eq_lpSummation_iff, funext_iff]
   simp
 
-/-- Postcomposing `TauCeti.lpSummation 𝕜 q v hv` with a linear isometry `T` into a complete
-normed space gives `TauCeti.lpSummation 𝕜 q (fun i ↦ T (v i)) _`; the hypothesis on finite
-combinations transports along `T` because `T` preserves norms. -/
+/-- Postcomposing {lean}`TauCeti.lpSummation 𝕜 q v hv` with a linear isometry {lean}`T` into a
+complete normed space gives {lean}`TauCeti.lpSummation 𝕜 q (fun i ↦ T (v i)) _`; the hypothesis on
+finite combinations transports along {lean}`T` because {lean}`T` preserves norms. -/
 theorem _root_.LinearIsometry.comp_lpSummation {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [CompleteSpace F] (T : E →ₗᵢ[𝕜] F) (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -287,8 +309,8 @@ theorem _root_.LinearIsometry.comp_lpSummation {F : Type*} [NormedAddCommGroup F
   intro i
   simp
 
-/-- Over a complete scalar field, the range of `lpSummation 𝕜 q v hv` is the closed linear span
-of `v`. -/
+/-- Over a complete scalar field, the range of {lean}`lpSummation 𝕜 q v hv` is the closed linear
+span of {lean}`v`. -/
 theorem range_lpSummation [CompleteSpace 𝕜] (v : ι → E)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
       ‖∑ i ∈ s, a i • v i‖ = (∑ i ∈ s, ‖a i‖ ^ q.toReal) ^ (1 / q.toReal)) :
@@ -315,10 +337,12 @@ section RCLike
 variable {𝕜 ι E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **Scaled `ℓ^q` families span `ℓ^q`.** Over `ℝ` or `ℂ`, if every finite combination
-`∑ i ∈ s, a i • v i` has norm `c * (∑ i ∈ s, ‖a i‖ ^ q) ^ (1 / q)` with `0 < c`, then sending the
-unit vector `lp.single q i 1` to `c⁻¹ • v i` extends to a linear isometry from `ℓ^q(ι, 𝕜)` onto
-the closed linear span of `v`. The isometry is `lpSummation` applied to `c⁻¹ • v`. -/
+/-- *Scaled $`\mathcal{l}^q` families span $`\mathcal{l}^q`.* Over $`\mathbb{R}` or $`\mathbb{C}`,
+if every finite combination $`\sum_{i \in s} a(i) \cdot v(i)` has norm
+$`c \cdot \left(\sum_{i \in s} \|a(i)\|^q\right)^{1/q}` with $`0 < c`, then sending the unit vector
+{name}`lp.single` (exponent $`q`, index $`i`, value $`1`) to $`c^{-1} \cdot v i` extends to a linear
+isometry from $`\mathcal{l}^q(\iota, \mathbb{k})` onto the closed linear span of {lean}`v`. The
+isometry is {name}`lpSummation` applied to $`c^{-1} \cdot v`. -/
 theorem exists_linearIsometry_lp_of_norm_sum_smul [DecidableEq ι] (v : ι → E) {c : ℝ}
     (hc : 0 < c)
     (hv : ∀ (s : Finset ι) (a : ι → 𝕜),
@@ -339,9 +363,10 @@ end RCLike
 
 section UnitBallSummation
 
-/-- **Canonical unit-ball summation.** For a complete normed space `E` over `𝕜`,
-`unitBallSummation 𝕜 E` sums `ℓ¹` families indexed by the closed unit ball `Metric.closedBall 0 1`
-in `E` via `α ↦ ∑' x, α x • (x : E)`. -/
+/-- *Canonical unit-ball summation.* For a complete normed space {lean}`E` over {lean}`𝕜`,
+{lean}`unitBallSummation 𝕜 E` sums $`\mathcal{l}^1` families indexed by the closed unit ball
+{lean}`Metric.closedBall 0 1` in {lean}`E` via
+{lean}`fun α : lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1 ↦ ∑' x, α x • (x : E)`. -/
 noncomputable def unitBallSummation (𝕜 E : Type*) [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] :
     lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1 →L[𝕜] E :=
@@ -354,22 +379,24 @@ section NontriviallyNormedField
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- Evaluating `unitBallSummation 𝕜 E` at `α` computes `∑' x, α x • (x : E)`. -/
+/-- Evaluating {lean}`unitBallSummation 𝕜 E` at {lean}`α` computes {lean}`∑' x, α x • (x : E)`. -/
 @[simp]
 theorem unitBallSummation_apply (α : lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1) :
     unitBallSummation 𝕜 E α = ∑' x : Metric.closedBall (0 : E) 1, α x • (x : E) :=
   lpOneSummation_apply _ _ α
 
-/-- Evaluating `unitBallSummation 𝕜 E` on a coordinate vector `lp.single 1 x c` gives `c • x`. -/
+/-- Evaluating {lean}`unitBallSummation 𝕜 E` on a coordinate vector
+{lean}`(lp.single 1 x c : lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1)` gives $`c \cdot x`. -/
 @[simp high] -- Apply before `unitBallSummation_apply` expands the evaluation into a `tsum`.
 theorem unitBallSummation_single [DecidableEq (Metric.closedBall (0 : E) 1)]
     (x : Metric.closedBall (0 : E) 1) (c : 𝕜) :
     unitBallSummation 𝕜 E (lp.single 1 x c) = c • (x : E) :=
   lpOneSummation_single _ _ x c
 
-/-- **Universal property of `TauCeti.unitBallSummation`.** A bounded linear map from `ℓ¹` on the
-closed unit ball of `E` into `E` equals `TauCeti.unitBallSummation 𝕜 E` if and only if it maps each
-unit coordinate vector `lp.single 1 x 1` to `(x : E)`. -/
+/-- *Universal property of {name}`TauCeti.unitBallSummation`.* A bounded linear map from
+$`\mathcal{l}^1` on the closed unit ball of {lean}`E` into {lean}`E` equals
+{lean}`TauCeti.unitBallSummation 𝕜 E` if and only if it maps each unit coordinate vector
+{name}`lp.single` (exponent $`1`, index $`x`, value $`1`) to $`(x : E)`. -/
 theorem _root_.ContinuousLinearMap.eq_unitBallSummation_iff
     [DecidableEq (Metric.closedBall (0 : E) 1)]
     (U : lp (fun _ : Metric.closedBall (0 : E) 1 ↦ 𝕜) 1 →L[𝕜] E) :
@@ -378,13 +405,14 @@ theorem _root_.ContinuousLinearMap.eq_unitBallSummation_iff
   U.eq_lpOneSummation_iff _ _
 
 variable (𝕜 E) in
-/-- `unitBallSummation 𝕜 E` has operator norm at most `1` over every nontrivially normed field. -/
+/-- {lean}`unitBallSummation 𝕜 E` has operator norm at most $`1` over every nontrivially normed
+field. -/
 theorem norm_unitBallSummation_le : ‖unitBallSummation 𝕜 E‖ ≤ 1 :=
   norm_lpOneSummation_le 𝕜 (Subtype.val : Metric.closedBall (0 : E) 1 → E) _ zero_le_one
     fun x ↦ mem_closedBall_zero_iff.mp x.property
 
 variable (𝕜 E) in
-/-- `unitBallSummation 𝕜 E` is surjective over every nontrivially normed field. -/
+/-- {lean}`unitBallSummation 𝕜 E` is surjective over every nontrivially normed field. -/
 theorem surjective_unitBallSummation : Function.Surjective (unitBallSummation 𝕜 E) := fun y ↦ by
   classical
   obtain ⟨c, hc⟩ := NormedField.exists_lt_norm 𝕜 ‖y‖
@@ -402,7 +430,7 @@ variable (𝕜 E : Type*) [DenselyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
 /-- Over a densely normed field, the bounded additive homomorphism underlying
-`unitBallSummation 𝕜 E` is a normed quotient map. -/
+{lean}`unitBallSummation 𝕜 E` is a normed quotient map. -/
 theorem isQuotient_toNormedAddGroupHom_unitBallSummation :
     (unitBallSummation 𝕜 E).toNormedAddGroupHom.IsQuotient := by
   refine .of_norm_lift (by simpa using norm_unitBallSummation_le 𝕜 E) fun {ε} hε y ↦ ?_
@@ -416,13 +444,14 @@ theorem isQuotient_toNormedAddGroupHom_unitBallSummation :
   refine ⟨lp.single 1 ⟨c⁻¹ • y, hz⟩ c, by simp [smul_inv_smul₀ hc0], ?_⟩
   simpa [lp.norm_single zero_lt_one] using hclt
 
-/-- Over a densely normed field and on a nontrivial space, `unitBallSummation 𝕜 E` has norm `1`. -/
+/-- Over a densely normed field and on a nontrivial space, {lean}`unitBallSummation 𝕜 E` has norm
+$`1`. -/
 @[simp]
 theorem norm_unitBallSummation [Nontrivial E] : ‖unitBallSummation 𝕜 E‖ = 1 := by
   simpa using (isQuotient_toNormedAddGroupHom_unitBallSummation 𝕜 E).norm_eq_one
 
-/-- Over a densely normed field and on a nontrivial space, `unitBallSummation 𝕜 E` has nonnegative
-operator norm `1`. -/
+/-- Over a densely normed field and on a nontrivial space, {lean}`unitBallSummation 𝕜 E` has
+nonnegative operator norm $`1`. -/
 @[simp]
 theorem nnnorm_unitBallSummation [Nontrivial E] : ‖unitBallSummation 𝕜 E‖₊ = 1 := by
   simpa using (isQuotient_toNormedAddGroupHom_unitBallSummation 𝕜 E).nnnorm_eq_one
@@ -439,13 +468,14 @@ variable {𝕜 E F : Type*} [DenselyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Precomposing with `TauCeti.unitBallSummation 𝕜 E` preserves the operator norm. -/
+/-- Precomposing with {lean}`TauCeti.unitBallSummation 𝕜 E` preserves the operator norm. -/
 @[simp]
 theorem opNorm_comp_unitBallSummation (T : E →L[𝕜] F) :
     ‖T ∘L TauCeti.unitBallSummation 𝕜 E‖ = ‖T‖ :=
   T.opNorm_comp_of_isQuotient (TauCeti.isQuotient_toNormedAddGroupHom_unitBallSummation 𝕜 E)
 
-/-- Precomposing with `TauCeti.unitBallSummation 𝕜 E` preserves the nonnegative operator norm. -/
+/-- Precomposing with {lean}`TauCeti.unitBallSummation 𝕜 E` preserves the nonnegative operator norm.
+-/
 @[simp]
 theorem opNNNorm_comp_unitBallSummation (T : E →L[𝕜] F) :
     ‖T ∘L TauCeti.unitBallSummation 𝕜 E‖₊ = ‖T‖₊ :=

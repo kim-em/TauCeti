@@ -8,47 +8,54 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.Analysis.Normed.Module.Bases.Basic
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rearrangements and coordinate multipliers of unconditional bases
 
 An unconditional basis stays a basis under every rearrangement of its index type:
-`UnconditionalSchauderBasis.reindex` transports it along an equivalence, keeping its finite
-projections and its basis constant `nnNormProjBound`. For an unconditional basis indexed by `ℕ`
-and a permutation `π` of `ℕ`, `(b.reindex π).toSchauderBasis` is the rearranged classical
-Schauder basis.
+{forward}`UnconditionalSchauderBasis.reindex` transports it along an equivalence, keeping its finite
+projections and its basis constant
+{name (full := UnconditionalSchauderBasis.nnNormProjBound)}`nnNormProjBound`. For an unconditional
+basis indexed by $`\mathbb{N}` and a permutation $`\pi` of $`\mathbb{N}`, the classical Schauder
+basis underlying $`b` reindexed by $`\pi` is the rearranged classical Schauder basis.
 
 Over real or complex scalars, a uniform bound on the projections of a basis onto all finite sets
-controls all bounded coordinate multipliers. If every such projection has norm at most `C`, the
-multiplier `x ↦ ∑ i ∈ A, a i • b.coord i x • b i` has norm at most `2 * t * C` for real
-coefficients and `4 * t * C` for scalar coefficients of norm at most `t`. Conversely, a bound `K`
-on signed coordinate multipliers over a finite set `B` bounds every sub-projection `A ⊆ B` by
-`(1 + K) / 2` times the projection onto `B`
-(`GeneralSchauderBasis.norm_proj_apply_le_of_sign_bound`). In particular a uniform bound on finite
-coordinate projections is equivalent to one on signed coordinate multipliers
-(`GeneralSchauderBasis.exists_forall_norm_proj_le_iff`), and in a Banach space either bound
-characterizes when a generalized Schauder basis with nontrivial summation filter has
-unconditionally convergent expansions. For an `ℕ`-indexed generalized Schauder basis, a bound `C` on
-signed coordinate multipliers over initial segments `Finset.range N` extends with the same
-constant `C` to all finite index sets and all finite coordinate projections, while a bound `K`
-relative to `‖b.proj (Finset.range N) x‖` together with `‖b.proj (Finset.range N)‖ ≤ M` gives
-`‖b.proj A‖ ≤ (1 + K) / 2 * M` (`GeneralSchauderBasis.norm_proj_le_of_range_sign_bound`).
-These finite estimates hold for any summation filter; for an unconditional basis of a Banach space
-the bound `C` is supplied by `UnconditionalSchauderBasis.nnNormProjBound`.
+controls all bounded coordinate multipliers. If every such projection has norm at most $`C`, the
+multiplier $`x \mapsto \sum_{i \in A} a(i) \cdot \operatorname{coord}_b(i, x) \cdot b(i)` has norm
+at most $`2 \cdot t \cdot C` for real coefficients and $`4 \cdot t \cdot C` for scalar coefficients
+of norm at most $`t`. Conversely, a bound $`K` on signed coordinate multipliers over a finite set
+$`B` bounds every sub-projection $`A \subseteq B` by $`(1 + K) / 2` times the projection onto $`B`
+({forward}`GeneralSchauderBasis.norm_proj_apply_le_of_sign_bound`). In particular a uniform bound on
+finite coordinate projections is equivalent to one on signed coordinate multipliers
+({forward}`GeneralSchauderBasis.exists_forall_norm_proj_le_iff`), and in a Banach space either bound
+characterizes when a generalized Schauder basis with nontrivial summation filter has unconditionally
+convergent expansions. For an $`\mathbb{N}`-indexed generalized Schauder basis, a bound $`C` on
+signed coordinate multipliers over initial segments {forward_lean}`Finset.range N` extends with the
+same constant $`C` to all finite index sets and all finite coordinate projections, while a bound
+$`K` relative to $`\|\operatorname{proj}_b(\operatorname{range}(N))(x)\|` together with
+$`\|\operatorname{proj}_b(\operatorname{range}(N))\| \le M` gives
+$`\|\operatorname{proj}_b(A)\| \le (1 + K) / 2 \cdot M`
+({forward}`GeneralSchauderBasis.norm_proj_le_of_range_sign_bound`). These finite estimates hold for
+any summation filter; for an unconditional basis of a Banach space the bound $`C` is supplied by
+{name}`UnconditionalSchauderBasis.nnNormProjBound`.
 
-In a Banach space every bounded scalar family `a ∈ ℓ^∞(β, 𝕜)` then defines the multiplier
-`x ↦ ∑' i, a i • b.coord i x • b i`, whose series converges unconditionally
-via `UnconditionalSchauderBasis.unconditional_toProjectionFamily` and
-`TauCeti.ProjectionFamily.Unconditional.hasSum_multiplier`. The resulting continuous bilinear map
-`TauCeti.ProjectionFamily.Unconditional.multiplier` has norm at most `4 * b.nnNormProjBound`
-(and at most `C` over `ℝ` or `2 * C` over `𝕜` from initial-segment sign bounds `C`);
-it acts on each basis vector
-by its coefficient and is multiplicative, sending `1` to the identity.
+In a Banach space every bounded scalar family $`a \in \mathcal{l}^{\infty}(\beta, \mathbb{k})` then
+defines the multiplier $`x \mapsto \sum_{i} a(i) \cdot \operatorname{coord}_b(i, x) \cdot b(i)`,
+whose series converges unconditionally via
+{forward}`UnconditionalSchauderBasis.unconditional_toProjectionFamily` and
+{name}`TauCeti.ProjectionFamily.Unconditional.hasSum_multiplier`. The resulting continuous bilinear
+map {name}`TauCeti.ProjectionFamily.Unconditional.multiplier` has norm at most $`4` times
+{name}`UnconditionalSchauderBasis.nnNormProjBound` of $`b` (and at most $`C` over $`\mathbb{R}` or
+$`2 \cdot C` over $`\mathbb{k}` from initial-segment sign bounds $`C`); it acts on each basis vector
+by its coefficient and is multiplicative, sending $`1` to the identity.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Section 3.1.
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces I*, Section 1.c.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Section 3.1.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces I_, Section 1.c.
 -/
 
 public section
@@ -128,7 +135,8 @@ theorem coe_reindex (e : β ≃ γ) : ⇑(b.reindex e) = b ∘ e.symm :=
 theorem coord_reindex (e : β ≃ γ) : (b.reindex e).coord = b.coord ∘ e.symm :=
   (rfl)
 
-/-- The projection of a rearranged basis onto `A` is the projection onto the image of `A`. -/
+/-- The projection of a rearranged basis onto {lean}`A` is the projection onto the image of
+{lean}`A`. -/
 @[simp]
 theorem proj_reindex (e : β ≃ γ) (A : Finset γ) :
     (b.reindex e).proj A = b.proj (A.map e.symm.toEmbedding) := by
@@ -153,8 +161,8 @@ section
 variable {β 𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {L : SummationFilter β} (b : GeneralSchauderBasis β 𝕜 X L)
 
-/-- If every finite coordinate projection has norm at most `C`, then the coordinate multiplier
-with real coefficients of absolute value at most `t` has norm at most `2 * t * C`. -/
+/-- If every finite coordinate projection has norm at most {lean}`C`, then the coordinate multiplier
+with real coefficients of absolute value at most {lean}`t` has norm at most $`2 \cdot t \cdot C`. -/
 theorem norm_sum_ofReal_smul_coord_smul_le {C : ℝ} (hC : ∀ A : Finset β, ‖b.proj A‖ ≤ C)
     (A : Finset β) {a : β → ℝ} {t : ℝ} (ht : 0 ≤ t) (ha : ∀ i ∈ A, |a i| ≤ t) (x : X) :
     ‖∑ i ∈ A, (a i : 𝕜) • b.coord i x • b i‖ ≤ 2 * t * C * ‖x‖ := by
@@ -162,8 +170,8 @@ theorem norm_sum_ofReal_smul_coord_smul_le {C : ℝ} (hC : ∀ A : Finset β, �
   refine TauCeti.norm_sum_ofReal_smul_le_two_mul (fun u _ ↦ ?_) ht ha
   simpa using (b.proj u).le_of_opNorm_le (hC u) x
 
-/-- If every finite coordinate projection has norm at most `C`, then the coordinate multiplier
-with scalar coefficients of norm at most `t` has norm at most `4 * t * C`. -/
+/-- If every finite coordinate projection has norm at most {lean}`C`, then the coordinate multiplier
+with scalar coefficients of norm at most {lean}`t` has norm at most $`4 \cdot t \cdot C`. -/
 theorem norm_sum_smul_coord_smul_le {C : ℝ} (hC : ∀ A : Finset β, ‖b.proj A‖ ≤ C)
     (A : Finset β) {a : β → 𝕜} {t : ℝ} (ht : 0 ≤ t) (ha : ∀ i ∈ A, ‖a i‖ ≤ t) (x : X) :
     ‖∑ i ∈ A, a i • b.coord i x • b i‖ ≤ 4 * t * C * ‖x‖ := by
@@ -171,10 +179,10 @@ theorem norm_sum_smul_coord_smul_le {C : ℝ} (hC : ∀ A : Finset β, ‖b.proj
     b.toProjectionFamily.norm_sum_smul_le_of_partialSum_bound
       (by simpa only [b.toProjectionFamily_partialSum] using hC) A ht ha x
 
-/-- If signed coordinate multipliers of a generalized Schauder basis over a finite set `B` satisfy
-`‖∑ i ∈ B, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj B x‖` for all `ε : β → ℝ` with
-`ε i = ±1`, then every sub-projection `A ⊆ B` satisfies
-`‖b.proj A x‖ ≤ (1 + K) / 2 * ‖b.proj B x‖`. -/
+/-- If signed coordinate multipliers of a generalized Schauder basis over a finite set {lean}`B`
+satisfy {lean}`∀ ε : β → ℝ, ‖∑ i ∈ B, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj B x‖` for all
+$`\varepsilon : \beta \to \mathbb{R}` with $`\varepsilon i = \pm1`, then every sub-projection
+$`A \subseteq B` satisfies {lean}`‖b.proj A x‖ ≤ (1 + K) / 2 * ‖b.proj B x‖`. -/
 theorem norm_proj_apply_le_of_sign_bound {A B : Finset β} (hAB : A ⊆ B) {K : ℝ} {x : X}
     (hK : ∀ ε : β → ℝ, (∀ i, ε i = 1 ∨ ε i = -1) →
       ‖∑ i ∈ B, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj B x‖) :
@@ -184,9 +192,10 @@ theorem norm_proj_apply_le_of_sign_bound {A B : Finset β} (hAB : A ⊆ B) {K : 
   rw [← b.proj_apply B, ← b.proj_apply A] at h
   linarith
 
-/-- The finite coordinate projections of a generalized Schauder basis are uniformly bounded if
-and only if its signed coordinate multipliers `x ↦ ∑ i ∈ A, ε i • b.coord i x • b i`, with
-`ε i = ±1`, are uniformly bounded. -/
+/-- The finite coordinate projections of a generalized Schauder basis are uniformly bounded if and
+only if its signed coordinate multipliers
+{lean}`fun (A : Finset β) (ε : β → ℝ) (x : X) => ∑ i ∈ A, (ε i : 𝕜) • b.coord i x • b i`, with
+$`\varepsilon i = \pm1`, are uniformly bounded. -/
 theorem exists_forall_norm_proj_le_iff :
     (∃ C, ∀ A : Finset β, ‖b.proj A‖ ≤ C) ↔
       ∃ C, ∀ (A : Finset β) (ε : β → ℝ), (∀ i, ε i = 1 ∨ ε i = -1) →
@@ -227,9 +236,9 @@ private theorem nonneg_of_forall_range_abs_eq_one {C : ℝ}
   nonneg_of_mul_nonneg_left (by simpa using hC 0 1 (fun _ ↦ by simp) (b 0))
     (norm_pos_iff.2 (b.linearIndependent.ne_zero 0))
 
-/-- For an `ℕ`-indexed generalized Schauder basis, a bound `C` on signed coordinate multipliers
-over initial segments `Finset.range N` extends with the same constant `C` to every finite index
-set `A`. -/
+/-- For an $`\mathbb{N}`-indexed generalized Schauder basis, a bound {lean}`C` on signed coordinate
+multipliers over initial segments {forward_lean}`Finset.range N` extends with the same constant
+{lean}`C` to every finite index set {lean}`A`. -/
 theorem norm_sum_signed_coord_smul_le_of_range {C : ℝ}
     (hC : ∀ (N : ℕ) (ε : ℕ → ℝ), (∀ i, |ε i| = 1) →
       ∀ x, ‖∑ i ∈ Finset.range N, (ε i : 𝕜) • b.coord i x • b i‖ ≤ C * ‖x‖)
@@ -263,9 +272,9 @@ theorem norm_sum_signed_coord_smul_le_of_range {C : ℝ}
       _ = 2 * (C * ‖x‖) := (two_mul _).symm
   linarith
 
-/-- If every signed coordinate multiplier of an `ℕ`-indexed generalized Schauder basis over initial
-segments has norm at most `C`, then every finite coordinate projection `b.proj A` also has
-operator norm at most `C`. -/
+/-- If every signed coordinate multiplier of an $`\mathbb{N}`-indexed generalized Schauder basis
+over initial segments has norm at most {lean}`C`, then every finite coordinate projection
+{lean}`b.proj A` also has operator norm at most {lean}`C`. -/
 theorem norm_proj_finset_le_of_range_signed {C : ℝ}
     (hC : ∀ (N : ℕ) (ε : ℕ → ℝ), (∀ i, |ε i| = 1) →
       ∀ x, ‖∑ i ∈ Finset.range N, (ε i : 𝕜) • b.coord i x • b i‖ ≤ C * ‖x‖)
@@ -276,9 +285,9 @@ theorem norm_proj_finset_le_of_range_signed {C : ℝ}
     b.norm_sum_signed_coord_smul_le_of_range hC A (ε := 1) (fun _ ↦ by simp) x
 
 /-- If signed coordinate multipliers on initial segments satisfy a uniform bound
-`‖∑ i ∈ Finset.range N, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj (Finset.range N) x‖` and
-the initial projections have norm at most `M`, then every finite coordinate projection has norm at
-most `(1 + K) / 2 * M`. -/
+{lean}`∀ (N : ℕ) (ε : ℕ → ℝ) (x : X), ‖∑ i ∈ Finset.range N, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj (Finset.range N) x‖`
+and the initial projections have norm at most {lean}`M`, then every finite coordinate projection has
+norm at most $`(1 + K) / 2 \cdot M`. -/
 theorem norm_proj_le_of_range_sign_bound {K M : ℝ}
     (hK : ∀ (N : ℕ) (ε : ℕ → ℝ), (∀ i, ε i = 1 ∨ ε i = -1) → ∀ x,
       ‖∑ i ∈ Finset.range N, (ε i : 𝕜) • b.coord i x • b i‖ ≤ K * ‖b.proj (Finset.range N) x‖)
@@ -313,14 +322,14 @@ section Multiplier
 variable {β 𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [CompleteSpace X] (b : UnconditionalSchauderBasis β 𝕜 X)
 
-/-- The coordinate multiplier has norm at most `4` times the basis constant and the norm of the
+/-- The coordinate multiplier has norm at most $`4` times the basis constant and the norm of the
 coefficient family. -/
 theorem norm_multiplier_le (a : ℓ^∞(β, 𝕜)) :
     ‖b.unconditional_toProjectionFamily.multiplier a‖ ≤ 4 * b.nnNormProjBound * ‖a‖ :=
   b.unconditional_toProjectionFamily.norm_multiplier_le_of_partialSum_bound
     (by simpa only [b.toProjectionFamily_partialSum] using b.norm_proj_le_nnNormProjBound) a
 
-/-- The coordinate multiplier map has norm at most `4` times the basis constant. -/
+/-- The coordinate multiplier map has norm at most $`4` times the basis constant. -/
 theorem norm_multiplier_le' :
     ‖b.unconditional_toProjectionFamily.multiplier‖ ≤ 4 * b.nnNormProjBound :=
   b.unconditional_toProjectionFamily.multiplier.opNorm_le_bound (by positivity) b.norm_multiplier_le
@@ -340,7 +349,7 @@ theorem multiplier_apply_basis (a : ℓ^∞(β, 𝕜)) (i : β) :
   simpa only [b.toProjectionFamily_component_apply, b.ortho, Pi.single_eq_same, one_smul] using
     b.unconditional_toProjectionFamily.multiplier_component a i (b i)
 
-/-- A bounded operator is the coordinate multiplier of `a` exactly when it acts on each basis
+/-- A bounded operator is the coordinate multiplier of {lean}`a` exactly when it acts on each basis
 vector by the corresponding coefficient. -/
 theorem multiplier_eq_iff {a : ℓ^∞(β, 𝕜)} {T : X →L[𝕜] X} :
     b.unconditional_toProjectionFamily.multiplier a = T ↔ ∀ i, T (b i) = a i • b i := by
@@ -353,9 +362,9 @@ end Multiplier
 
 section NatMultiplier
 
-/-- Over `ℝ`, if every `±1`-signed coordinate multiplier along an initial segment `Finset.range N`
-has operator norm at most `C`, then the coordinate multiplier of `a` has operator norm at most
-`C * ‖a‖`. -/
+/-- Over $`\mathbb{R}`, if every $`\pm1`-signed coordinate multiplier along an initial segment
+{forward_lean}`Finset.range N` has operator norm at most {lean}`C`, then the coordinate multiplier
+of {lean}`a` has operator norm at most $`C \cdot \|a\|`. -/
 theorem norm_multiplier_le_of_forall_range_abs_eq_one
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     (b : UnconditionalSchauderBasis ℕ ℝ X) {C : ℝ}
@@ -375,9 +384,9 @@ theorem norm_multiplier_le_of_forall_range_abs_eq_one
   have heq : ‖a‖ * (C * ‖x‖) = C * ‖a‖ * ‖x‖ := by ring
   simpa only [RCLike.ofReal_real_eq_id, id_eq, smul_smul] using h.trans_eq heq
 
-/-- If every `±1`-signed coordinate multiplier along an initial segment `Finset.range N` has
-operator norm at most `C`, then the coordinate multiplier of `a` has operator norm at most
-`2 * C * ‖a‖`. -/
+/-- If every $`\pm1`-signed coordinate multiplier along an initial segment
+{forward_lean}`Finset.range N` has operator norm at most {lean}`C`, then the coordinate multiplier
+of {lean}`a` has operator norm at most $`2 \cdot C \cdot \|a\|`. -/
 theorem norm_multiplier_le_two_mul_of_forall_range_abs_eq_one
     {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
     (b : UnconditionalSchauderBasis ℕ 𝕜 X) {C : ℝ}

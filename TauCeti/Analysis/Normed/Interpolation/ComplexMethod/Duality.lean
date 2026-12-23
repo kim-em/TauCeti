@@ -9,56 +9,68 @@ public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.InterValued
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Upper.Basic
 public import TauCeti.Analysis.Normed.Interpolation.Regular
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper space of the dual couple embeds in the dual of the complex method
 
-Let `(X₀, X₁)` be a regular couple of complex Banach spaces and `0 < θ < 1`. The dual couple
-`(X₀*, X₁*)` (`CompatibleCouple.dual`) lives in `(X₀ ∩ X₁)*`, so every element `u` of its sum
-space pairs with every `x ∈ X₀ ∩ X₁`. Calderón's duality theorem identifies the dual of the
-complex interpolation space `[X₀, X₁]_θ` isometrically with the upper complex interpolation space
-`[X₀*, X₁*]^θ` of the dual couple. This file proves one of its two inequalities: the pairing
-satisfies
+Let $`(X_0, X_1)` be a regular couple of complex Banach spaces and $`0 < \theta < 1`. The dual
+couple $`(X_0^*, X_1^*)` ({name (full := TauCeti.CompatibleCouple.dual)}`CompatibleCouple.dual`)
+lives in $`(X_0 \cap X_1)^*`, so every element $`u` of its sum space pairs with every
+$`x \in X_0 \cap X_1`. Calderón's duality theorem identifies the dual of the complex interpolation
+space $`[X_0, X_1]_{\theta}` isometrically with the upper complex interpolation space
+$`[X_0^*, X_1^*]^{\theta}` of the dual couple. This file proves one of its two inequalities: the
+pairing satisfies
 
-`|⟨u, x⟩| ≤ ‖u‖^[θ] ‖x‖_θ` for `u ∈ [X₀*, X₁*]^θ` and `x ∈ X₀ ∩ X₁`,
+$`|\langle u, x\rangle| \le \|u\|^{[\theta]} \|x\|_{\theta}` for $`u \in [X_0^*, X_1^*]^{\theta}`
+and $`x \in X_0 \cap X_1`,
 
-so, `X₀ ∩ X₁` being dense in `[X₀, X₁]_θ`, each `u` extends to a continuous functional on
-`[X₀, X₁]_θ` of norm at most `‖u‖^[θ]`. The resulting map
-`UpperComplexMethodSpace.toStrongDual : [X₀*, X₁*]^θ →L[ℂ] ([X₀, X₁]_θ)*` is injective and does
-not increase norms. Its surjectivity and the reverse inequality `‖u‖^[θ] ≤ ‖⟨u, ·⟩‖`, which
-make it an isometric isomorphism, are not proved here.
+so, $`X_0 \cap X_1` being dense in $`[X_0, X_1]_{\theta}`, each $`u` extends to a continuous
+functional on $`[X_0, X_1]_{\theta}` of norm at most $`\|u\|^{[\theta]}`. The resulting map
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.toStrongDual)}`UpperComplexMethodSpace.toStrongDual`
+$`: [X_0^*, X_1^*]^{\theta} \to_{L[\mathbb{C}]} ([X_0, X_1]_{\theta})^*` is injective and does not
+increase norms. Its surjectivity and the reverse inequality
+$`\|u\|^{[\theta]} \le \|\langle u, \cdot\rangle\|`, which make it an isometric isomorphism, are not
+proved here.
 
 ## The argument
 
-Let `G` be an upper strip function of the dual couple with `deriv G θ = u` and boundary
-difference quotients `q`. For a function `Φ` with values in `X₀ ∩ X₁`, holomorphic on the open
-strip and continuous and bounded on the closed strip, and real `h ≠ 0`, the scalar function
-`z ↦ ⟨(h i)⁻¹ (G (z + h i) - G z), Φ z⟩` is holomorphic and bounded on the strip, and on the line
-`re z = j` it pairs a difference quotient of `G` in `Xⱼ*` with `Φ z ∈ Xⱼ`. The maximum principle
-bounds its value at `θ` by `‖q‖` times the boundary norms of `Φ`, and letting `h → 0` gives
-`|⟨u, Φ θ⟩| ≤ ‖q‖ sup_j sup_t ‖Φ (j + i t)‖_j`
-(`IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le`).
+Let $`G` be an upper strip function of the dual couple with $`\operatorname{deriv}(G, \theta) = u`
+and boundary difference quotients $`q`. For a function $`\Phi` with values in $`X_0 \cap X_1`,
+holomorphic on the open strip and continuous and bounded on the closed strip, and real $`h \ne 0`,
+the scalar function $`z \mapsto \langle (h i)^{-1} (G(z + h i) - G(z)), \Phi(z)\rangle` is
+holomorphic and bounded on the strip, and on the line $`\operatorname{re} z = j` it pairs a
+difference quotient of $`G` in $`X_j^*` with $`\Phi z \in X_j`. The maximum principle bounds its
+value at $`\theta` by $`\|q\|` times the boundary norms of $`\Phi`, and letting $`h \to 0` gives
+$`|\langle u, \Phi \theta\rangle| \le \|q\| \sup_j \sup_t \|\Phi (j + i t)\|_j`
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le)}`IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le`).
 
-These intersection-valued functions are enough to approach `‖x‖_θ`
-(`ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`, in `ComplexMethod/InterValued.lean`), which
-gives the duality estimate.
+These intersection-valued functions are enough to approach $`\|x\|_{\theta}`
+({name (full := TauCeti.CompatibleCouple.ComplexMethodSpace.exists_inter_of_norm_ofInter_lt)}`ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`,
+in {module}`TauCeti.Analysis.Normed.Interpolation.ComplexMethod.InterValued`), which gives the
+duality estimate.
 
 ## Main declarations
 
-* `IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le`: the pairing estimate for an upper
-  strip function of the dual couple and an intersection-valued function, holomorphic on the open
-  strip and continuous and bounded on the closed strip.
-* `UpperComplexMethodSpace.norm_sumSpaceEmbed_toSum_apply_le`: `|⟨u, x⟩| ≤ ‖u‖^[θ] ‖x‖_θ`.
-* `UpperComplexMethodSpace.toStrongDual`: the injective contraction
-  `[X₀*, X₁*]^θ →L[ℂ] ([X₀, X₁]_θ)*`, characterized by `toStrongDual_apply_ofInter`.
+* {forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le)}`IsUpperStripFunction.norm_sumSpaceEmbed_deriv_apply_le`:
+  the pairing estimate for an upper strip function of the dual couple and an intersection-valued
+  function, holomorphic on the open strip and continuous and bounded on the closed strip.
+* {forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_sumSpaceEmbed_toSum_apply_le)}`UpperComplexMethodSpace.norm_sumSpaceEmbed_toSum_apply_le`:
+  $`|\langle u, x\rangle| \le \|u\|^{[\theta]} \|x\|_{\theta}`.
+* {forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.toStrongDual)}`UpperComplexMethodSpace.toStrongDual`:
+  the injective contraction from $`[X_0^*, X_1^*]^{\theta}` to $`([X_0, X_1]_{\theta})^*`, a
+  continuous $`\mathbb{C}`-linear map, characterized by
+  {forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.toStrongDual_apply_ofInter)}`toStrongDual_apply_ofInter`.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.5
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.5
   (Theorem 4.5.1).
-* M. Cwikel, *Lecture notes on duality and interpolation spaces*, arXiv:0803.3558 (2008), §2
+* M. Cwikel, _Lecture notes on duality and interpolation spaces_, arXiv:0803.3558 (2008), §2
   (Theorem 2.2).
 -/
 
@@ -90,8 +102,9 @@ variable {G : ℂ → (C.dual hC).SumSpace}
 
 -- The instance arguments are given explicitly: `IsUpperStripFunction` sees the sum space of the
 -- dual couple through its quotient instances, the calculus lemmas through its normed ones.
-/-- Paired with a fixed `y ∈ X₀ ∩ X₁`, an upper strip function of the dual couple has derivative
-`⟨deriv G z, y⟩` at every point `z` of the open strip. -/
+/-- Paired with a fixed $`y \in X_0 \cap X_1`, an upper strip function of the dual couple has
+derivative $`\langle\operatorname{deriv}(G, z), y\rangle` at every point {lean}`z` of the open
+strip. -/
 private theorem hasDerivAt_sumSpaceEmbed_apply (hG : (C.dual hC).IsUpperStripFunction G q)
     (y : C.inter) {z : ℂ} (hz : z ∈ verticalStrip 0 1) :
     HasDerivAt (fun w => (C.dual hC).sumSpaceEmbed (G w) y)
@@ -101,8 +114,8 @@ private theorem hasDerivAt_sumSpaceEmbed_apply (hG : (C.dual hC).IsUpperStripFun
       ((ContinuousLinearMap.apply ℂ ℂ y).comp (C.dual hC).sumSpaceEmbed))
     (DifferentiableAt.hasDerivAt (𝕜 := ℂ) (F := (C.dual hC).SumSpace) (hG.differentiableAt hz))
 
-/-- On the closed strip, the vertical difference quotients of `G` pair with `y` to at most
-`‖q‖ ‖y‖`. -/
+/-- On the closed strip, the vertical difference quotients of {lean}`G` pair with {lean}`y` to at
+most $`\|q\| \|y\|`. -/
 private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_le
     (hG : (C.dual hC).IsUpperStripFunction G q) {h : ℝ} (hh : h ≠ 0) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) (y : C.inter) :
@@ -120,8 +133,8 @@ private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_le
         simp
         field_simp
 
-/-- On the line `re z = 0` the difference quotients of `G` lie in `X₀*`, so their pairing with
-`y` is at most `‖q‖ ‖y‖_{X₀}`. -/
+/-- On the line {forward_lean}`re z = 0` the difference quotients of {lean}`G` lie in $`X_0^*`, so
+their pairing with {lean}`y` is at most $`\|q\| \|y\|_{X_0}`. -/
 private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_mul_I_le
     (hG : (C.dual hC).IsUpperStripFunction G q) {h : ℝ} (hh : h ≠ 0) (t : ℝ) (y : C.inter) :
     ‖((h : ℂ) * I)⁻¹ * (C.dual hC).sumSpaceEmbed (G (t * I + h * I) - G (t * I)) y‖ ≤
@@ -134,8 +147,8 @@ private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_mul_I_le
     _ ≤ ‖q‖ * ‖C.interFst y‖ := ((q.1 _).le_opNorm _).trans (mul_le_mul_of_nonneg_right
         ((BoundedContinuousFunction.norm_coe_le_norm _ _).trans (norm_fst_le q)) (norm_nonneg _))
 
-/-- On the line `re z = 1` the difference quotients of `G` lie in `X₁*`, so their pairing with
-`y` is at most `‖q‖ ‖y‖_{X₁}`. -/
+/-- On the line {forward_lean}`re z = 1` the difference quotients of {lean}`G` lie in $`X_1^*`, so
+their pairing with {lean}`y` is at most $`\|q\| \|y\|_{X_1}`. -/
 private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_one_add_mul_I_le
     (hG : (C.dual hC).IsUpperStripFunction G q) {h : ℝ} (hh : h ≠ 0) (t : ℝ) (y : C.inter) :
     ‖((h : ℂ) * I)⁻¹ * (C.dual hC).sumSpaceEmbed (G (1 + t * I + h * I) - G (1 + t * I)) y‖ ≤
@@ -148,8 +161,9 @@ private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_one_add_mul_I_le
     _ ≤ ‖q‖ * ‖C.interSnd y‖ := ((q.2 _).le_opNorm _).trans (mul_le_mul_of_nonneg_right
         ((BoundedContinuousFunction.norm_coe_le_norm _ _).trans (norm_snd_le q)) (norm_nonneg _))
 
-/-- For `h ≠ 0`, the vertical difference quotient `z ↦ (h i)⁻¹ ⟨G (z + h i) - G z, Φ z⟩` of
-`G` paired with `Φ` is holomorphic on the open strip and continuous on its closure. -/
+/-- For $`h \ne 0`, the vertical difference quotient
+$`z \mapsto (h i)^{-1} \langle G(z + h i) - G(z), \Phi(z)\rangle` of {lean}`G` paired with {lean}`Φ`
+is holomorphic on the open strip and continuous on its closure. -/
 private theorem diffContOnCl_inv_mul_sumSpaceEmbed_sub_apply
     (hG : (C.dual hC).IsUpperStripFunction G q) {Φ : ℂ → C.inter}
     (hΦ : DiffContOnCl ℂ Φ (verticalStrip 0 1)) (h : ℝ) :
@@ -166,9 +180,9 @@ private theorem diffContOnCl_inv_mul_sumSpaceEmbed_sub_apply
   exact ⟨(hP.differentiableOn.clm_apply hΦ.differentiableOn).const_mul _,
     (hP.continuousOn.clm_apply hΦ.continuousOn).const_mul _⟩
 
-/-- **The three-lines step.** For fixed `h ≠ 0`, the vertical difference quotient
-`(h i)⁻¹ ⟨G (θ + h i) - G θ, Φ θ⟩` is at most `‖q‖ M` when the boundary values of `Φ` are
-bounded by `M`. -/
+/-- *The three-lines step.* For fixed $`h \ne 0`, the vertical difference quotient
+$`(h i)^{-1} \langle G (\theta + h i) - G \theta, \Phi \theta\rangle` is at most $`\|q\| M` when the
+boundary values of {lean}`Φ` are bounded by {lean}`M`. -/
 private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_le_of_boundary
     (hG : (C.dual hC).IsUpperStripFunction G q) {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {Φ : ℂ → C.inter}
     (hΦ : DiffContOnCl ℂ Φ (verticalStrip 0 1)) (hΦb : IsBounded (Φ '' verticalClosedStrip 0 1))
@@ -194,11 +208,12 @@ private theorem norm_inv_mul_sumSpaceEmbed_sub_apply_le_of_boundary
     (z := (θ : ℂ)) (by simpa using Ioo_subset_Icc_self hθ)
     (diffContOnCl_inv_mul_sumSpaceEmbed_sub_apply hG hΦ h) hB ha hb
 
-/-- **The pairing estimate.** Let `(X₀, X₁)` be a regular couple and `0 < θ < 1`. Let `G` be an
-upper strip function of the dual couple `(X₀*, X₁*)` with boundary difference quotients `q`, and
-let `Φ` be a function with values in `X₀ ∩ X₁`, holomorphic on the open strip and continuous and
-bounded on the closed strip, whose boundary values are bounded by `M` in `X₀` on `re z = 0` and in
-`X₁` on `re z = 1`. Then `|⟨deriv G θ, Φ θ⟩| ≤ ‖q‖ M`. -/
+/-- *The pairing estimate.* Let $`(X_0, X_1)` be a regular couple and $`0 < \theta < 1`. Let
+{lean}`G` be an upper strip function of the dual couple $`(X_0^*, X_1^*)` with boundary difference
+quotients {lean}`q`, and let {lean}`Φ` be a function with values in $`X_0 \cap X_1`, holomorphic on
+the open strip and continuous and bounded on the closed strip, whose boundary values are bounded by
+{lean}`M` in {lean}`X₀` on {forward_lean}`re z = 0` and in {lean}`X₁` on {forward_lean}`re z = 1`.
+Then $`|\langle \operatorname{deriv}(G, \theta), \Phi(\theta)\rangle| \le \|q\| M`. -/
 theorem norm_sumSpaceEmbed_deriv_apply_le (hG : (C.dual hC).IsUpperStripFunction G q) {θ : ℝ}
     (hθ : θ ∈ Ioo 0 1) {Φ : ℂ → C.inter} (hΦ : DiffContOnCl ℂ Φ (verticalStrip 0 1))
     (hΦb : IsBounded (Φ '' verticalClosedStrip 0 1)) {M : ℝ}
@@ -231,8 +246,9 @@ namespace UpperComplexMethodSpace
 
 variable {C} [CompleteSpace X₀] [CompleteSpace X₁] {hC : C.IsRegular} {θ : ℝ}
 
-/-- **Calderón's duality estimate.** For a regular Banach couple `(X₀, X₁)`, the pairing of
-`u ∈ [X₀*, X₁*]^θ` with `x ∈ X₀ ∩ X₁` satisfies `|⟨u, x⟩| ≤ ‖u‖^[θ] ‖x‖_θ`. -/
+/-- *Calderón's duality estimate.* For a regular Banach couple $`(X_0, X_1)`, the pairing of
+$`u \in [X_0^*, X_1^*]^{\theta}` with $`x \in X_0 \cap X_1` satisfies
+$`|\langle u, x\rangle| \le \|u\|^{[\theta]} \|x\|_{\theta}`. -/
 theorem norm_sumSpaceEmbed_toSum_apply_le (u : (C.dual hC).UpperComplexMethodSpace θ)
     (x : C.inter) :
     ‖(C.dual hC).sumSpaceEmbed (toSum u) x‖ ≤ ‖u‖ * ‖ComplexMethodSpace.ofInter θ x‖ := by
@@ -259,7 +275,8 @@ theorem norm_sumSpaceEmbed_toSum_apply_le (u : (C.dual hC).UpperComplexMethodSpa
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun ε hε => key ε hε)
 
 variable (hC θ) in
-/-- The extension of `x ↦ ⟨u, x⟩` from `X₀ ∩ X₁` to `[X₀, X₁]_θ`. -/
+/-- The extension of $`x \mapsto \langle u, x\rangle` from $`X_0 \cap X_1` to
+$`[X_0, X_1]_{\theta}`. -/
 private def pairingExtension (u : (C.dual hC).UpperComplexMethodSpace θ) :
     StrongDual ℂ (C.ComplexMethodSpace θ) :=
   LinearMap.extendOfNorm ((C.dual hC).sumSpaceEmbed (toSum u)).toLinearMap
@@ -273,11 +290,12 @@ private theorem pairingExtension_apply_ofInter (u : (C.dual hC).UpperComplexMeth
     ⟨_, norm_sumSpaceEmbed_toSum_apply_le u⟩ x
 
 variable (hC θ) in
-/-- **The upper space of the dual couple in the dual of the complex method (Calderón).** For a
-regular Banach couple `(X₀, X₁)`, each `u ∈ [X₀*, X₁*]^θ` defines the continuous functional on
-`[X₀, X₁]_θ` extending `x ↦ ⟨u, x⟩` from the dense subspace `X₀ ∩ X₁`
-(`toStrongDual_apply_ofInter`). The map `u ↦ ⟨u, ·⟩` is injective (`toStrongDual_injective`) and
-does not increase norms (`norm_toStrongDual_le`). -/
+/-- *The upper space of the dual couple in the dual of the complex method (Calderón).* For a regular
+Banach couple $`(X_0, X_1)`, each $`u \in [X_0^*, X_1^*]^{\theta}` defines the continuous functional
+on $`[X_0, X_1]_{\theta}` extending $`x \mapsto \langle u, x\rangle` from the dense subspace
+$`X_0 \cap X_1` ({forward}`toStrongDual_apply_ofInter`). The map
+$`u \mapsto \langle u, \cdot\rangle` is injective ({forward}`toStrongDual_injective`) and does not
+increase norms ({forward}`norm_toStrongDual_le`). -/
 def toStrongDual :
     (C.dual hC).UpperComplexMethodSpace θ →L[ℂ] StrongDual ℂ (C.ComplexMethodSpace θ) :=
   LinearMap.mkContinuous
@@ -291,15 +309,15 @@ def toStrongDual :
       exact LinearMap.opNorm_extendOfNorm_le (ComplexMethodSpace.denseRange_ofInter θ)
         (norm_nonneg u) (norm_sumSpaceEmbed_toSum_apply_le u)
 
-/-- On `X₀ ∩ X₁`, the functional `toStrongDual hC θ u` is the pairing with `u`. -/
+/-- On $`X_0 \cap X_1`, the functional {lean}`toStrongDual hC θ u` is the pairing with {lean}`u`. -/
 @[simp] theorem toStrongDual_apply_ofInter (u : (C.dual hC).UpperComplexMethodSpace θ)
     (x : C.inter) :
     toStrongDual hC θ u (ComplexMethodSpace.ofInter θ x) =
       (C.dual hC).sumSpaceEmbed (toSum u) x :=
   pairingExtension_apply_ofInter u x
 
-/-- `toStrongDual hC θ u` is the only continuous functional on `[X₀, X₁]_θ` that pairs with
-`X₀ ∩ X₁` as `u` does. -/
+/-- {lean}`toStrongDual hC θ u` is the only continuous functional on $`[X_0, X_1]_{\theta}` that
+pairs with $`X_0 \cap X_1` as {lean}`u` does. -/
 theorem eq_toStrongDual_iff {u : (C.dual hC).UpperComplexMethodSpace θ}
     {f : StrongDual ℂ (C.ComplexMethodSpace θ)} :
     f = toStrongDual hC θ u ↔
@@ -307,7 +325,7 @@ theorem eq_toStrongDual_iff {u : (C.dual hC).UpperComplexMethodSpace θ}
   ⟨fun h x => h ▸ toStrongDual_apply_ofInter u x, fun h =>
     ComplexMethodSpace.ext_ofInter fun x => by rw [h, toStrongDual_apply_ofInter]⟩
 
-/-- `toStrongDual` does not increase norms. -/
+/-- {name}`toStrongDual` does not increase norms. -/
 theorem norm_toStrongDual_le (u : (C.dual hC).UpperComplexMethodSpace θ) :
     ‖toStrongDual hC θ u‖ ≤ ‖u‖ :=
   LinearMap.opNorm_extendOfNorm_le (ComplexMethodSpace.denseRange_ofInter θ) (norm_nonneg u)
@@ -317,8 +335,8 @@ theorem opNorm_toStrongDual_le : ‖toStrongDual (C := C) hC θ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
     simpa using norm_toStrongDual_le u
 
-/-- `toStrongDual` is injective: an element of `[X₀*, X₁*]^θ` is determined by its pairing with
-`X₀ ∩ X₁`. -/
+/-- {name}`toStrongDual` is injective: an element of $`[X_0^*, X_1^*]^{\theta}` is determined by its
+pairing with $`X_0 \cap X_1`. -/
 theorem toStrongDual_injective : Function.Injective (toStrongDual (C := C) hC θ) := by
   refine (injective_iff_map_eq_zero _).2 fun u hu => toSum_injective ?_
   refine (C.dual hC).sumSpaceEmbed_injective ?_

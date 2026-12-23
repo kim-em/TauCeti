@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-coordinate sequences and binary ℓᵖ products
 
-The norm identity `lp.norm_finTwo` identifies the two-coordinate sequence norm with
-the binary product norm. The linear isometry `lp.finTwoLinearIsometryEquiv` transports
-between `lp E p` and `WithLp p (E 0 × E 1)`, allowing results about sequence spaces to
-be used for binary products. It is built from Mathlib's `lpPiLpₗᵢ` and `LinearEquiv.piFinTwo`.
+The norm identity {forward}`lp.norm_finTwo` identifies the two-coordinate sequence norm with the
+binary product norm. The linear isometry {forward}`lp.finTwoLinearIsometryEquiv` transports between
+$`\operatorname{lp}(E, p)` and $`\operatorname{WithLp}(p, E(0) \times E(1))`, allowing results about
+sequence spaces to be used for binary products. It is built from Mathlib's {name}`lpPiLpₗᵢ` and
+{name}`LinearEquiv.piFinTwo`.
 -/
 
 public section

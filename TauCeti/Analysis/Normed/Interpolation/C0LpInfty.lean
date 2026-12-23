@@ -14,13 +14,15 @@ set_option doc.verso true
 /-!
 # The non-regular couple $`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))`
 
-`CompatibleCouple.c0LpInfty 𝕜 E` embeds $`C_0(\mathbb{N}, E)` and
-$`\mathcal{l}^{\infty}(\mathbb{N}, E)` into $`\mathcal{l}^{\infty}(\mathbb{N}, E)`. Its first
-projection `interFst` is surjective onto $`C_0(\mathbb{N}, E)`, whereas `interSnd` is not dense in
-$`\mathcal{l}^{\infty}(\mathbb{N}, E)` when $`E` is nontrivial. Thus one-sided density suffices
-neither for {name (full := TauCeti.CompatibleCouple.IsRegular)}`CompatibleCouple.IsRegular` nor for
-injectivity of dual restriction on the other endpoint, motivating the two-sided density hypothesis
-in {name (full := TauCeti.CompatibleCouple.dual)}`CompatibleCouple.dual`.
+{forward (full := TauCeti.CompatibleCouple.c0LpInfty)}`CompatibleCouple.c0LpInfty` embeds
+$`C_0(\mathbb{N}, E)` and $`\mathcal{l}^{\infty}(\mathbb{N}, E)` into
+$`\mathcal{l}^{\infty}(\mathbb{N}, E)`. Its first projection
+{name (full := TauCeti.CompatibleCouple.interFst)}`interFst` is surjective onto
+$`C_0(\mathbb{N}, E)`, whereas {name (full := TauCeti.CompatibleCouple.interSnd)}`interSnd` is not
+dense in $`\mathcal{l}^{\infty}(\mathbb{N}, E)` when $`E` is nontrivial. Thus one-sided density
+suffices neither for {name (full := TauCeti.CompatibleCouple.IsRegular)}`CompatibleCouple.IsRegular`
+nor for injectivity of dual restriction on the other endpoint, motivating the two-sided density
+hypothesis in {name (full := TauCeti.CompatibleCouple.dual)}`CompatibleCouple.dual`.
 
 ## References
 

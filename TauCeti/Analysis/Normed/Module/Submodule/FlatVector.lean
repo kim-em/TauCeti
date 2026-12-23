@@ -11,27 +11,31 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flat vectors in subspaces of `𝕜^ι`
+# Flat vectors in subspaces of $`\mathbb{k}^{\iota}`
 
-Every subspace `M` of `ι → 𝕜`, over `ℝ` or `ℂ` and for a finite index type `ι`, contains a
-*flat* vector: one whose coordinates all have modulus at most `1` and at least `dim M` of which
-have modulus exactly `1` (`Submodule.exists_mem_forall_norm_le_one_and_finrank_le_card`).
+Every subspace $`M` of $`\iota \to \mathbb{k}`, over $`\mathbb{R}` or $`\mathbb{C}` and for a finite
+index type $`\iota`, contains a _flat_ vector: one whose coordinates all have modulus at most $`1`
+and at least $`\dim M` of which have modulus exactly $`1`
+({forward}`Submodule.exists_mem_forall_norm_le_one_and_finrank_le_card`).
 
-Comparing the sup norm of such a vector with any other norm of `𝕜^ι` bounds the gain of the
-identity map on `M`. This is how the Bernstein numbers of the identity from `ℓ₂^N` to `ℓ∞^N` are
-estimated, and how the approximation numbers of diagonal operators from `ℓ_q^m` to `ℓ_p^m` are
-bounded from below.
+Comparing the sup norm of such a vector with any other norm of $`\mathbb{k}^{\iota}` bounds the gain
+of the identity map on $`M`. This is how the Bernstein numbers of the identity from
+$`\mathcal{l}_2^N` to $`\mathcal{l}_\infty^N` are estimated, and how the approximation numbers of
+diagonal operators from $`\mathcal{l}_q^m` to $`\mathcal{l}_p^m` are bounded from below.
 
-The proof enlarges the set `J` of coordinates of modulus `1` one step at a time. If `x ∈ M` is
-flat with `|J| < dim M`, then some nonzero `y ∈ M` vanishes on `J`. Along the ray `x + t y`,
-`t ≥ 0`, the coordinates in `J` do not move, and by the intermediate value theorem there is a
-first `t` at which a coordinate outside `J` reaches modulus `1`.
+The proof enlarges the set $`J` of coordinates of modulus $`1` one step at a time. If $`x \in M` is
+flat with $`|J| < \dim M`, then some nonzero $`y \in M` vanishes on $`J`. Along the ray $`x + t y`,
+$`t \ge 0`, the coordinates in $`J` do not move, and by the intermediate value theorem there is a
+first $`t` at which a coordinate outside $`J` reaches modulus $`1`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Lemma 7.1.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Lemma 7.1.
 -/
 
 public section
@@ -44,8 +48,8 @@ variable {𝕜 ι : Type*} [RCLike 𝕜]
 
 variable [Fintype ι]
 
-/-- One step of the construction: a flat vector of `M` with fewer than `dim M` coordinates of
-modulus `1` can be replaced by a flat vector of `M` with more of them. -/
+/-- One step of the construction: a flat vector of {lean}`M` with fewer than $`\dim M` coordinates
+of modulus $`1` can be replaced by a flat vector of {lean}`M` with more of them. -/
 private theorem exists_mem_card_lt (M : Submodule 𝕜 (ι → 𝕜)) {x : ι → 𝕜} (hxM : x ∈ M)
     (hx : ∀ i, ‖x i‖ ≤ 1) (hcard : #{i | ‖x i‖ = 1} < finrank 𝕜 M) :
     ∃ z ∈ M, (∀ i, ‖z i‖ ≤ 1) ∧ #{i | ‖x i‖ = 1} < #{i | ‖z i‖ = 1} := by
@@ -98,8 +102,9 @@ private theorem exists_mem_card_lt (M : Submodule 𝕜 (ι → 𝕜)) {x : ι �
     · simp only [mem_filter, mem_univ, true_and, hz, hi₀J, ite_false]
       exact hi₀.trans ht
 
-/-- **Flat vectors.** Every subspace `M` of `ι → 𝕜` contains a vector whose coordinates all have
-modulus at most `1`, at least `finrank 𝕜 M` of which have modulus exactly `1`. -/
+/-- *Flat vectors.* Every subspace {lean}`M` of $`\iota \to \mathbb{k}` contains a vector whose
+coordinates all have modulus at most $`1`, at least {lean}`finrank 𝕜 M` of which have modulus
+exactly $`1`. -/
 theorem exists_mem_forall_norm_le_one_and_finrank_le_card (M : Submodule 𝕜 (ι → 𝕜)) :
     ∃ x ∈ M, (∀ i, ‖x i‖ ≤ 1) ∧ finrank 𝕜 M ≤ #{i | ‖x i‖ = 1} := by
   suffices h : ∀ k ≤ finrank 𝕜 M, ∃ x ∈ M, (∀ i, ‖x i‖ ≤ 1) ∧ k ≤ #{i | ‖x i‖ = 1} from

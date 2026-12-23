@@ -8,25 +8,27 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Fourth moments and sharpness of Rademacher comparison
 
-The fourth power of the fourth moment of a real scalar Rademacher sum with coefficients
-`aᵢ` is `3 (∑ aᵢ²)² - 2 ∑ aᵢ⁴`, that is, three times the fourth power of its second
-moment minus twice the sum of the fourth powers of its coefficients.
-For `n > 0` equal scalar coefficients normalized by the square root of their number,
-this gives fourth power of the fourth moment `3 - 2 / n` and second moment one.
+The fourth power of the fourth moment of a real scalar Rademacher sum with coefficients $`a_i` is
+$`3 \left(\sum_i a_i^2\right)^2 - 2 \sum_i a_i^4`, that is, three times the fourth power of its
+second moment minus twice the sum of the fourth powers of its coefficients. For $`n > 0` equal
+scalar coefficients normalized by the square root of their number, this gives fourth power of the
+fourth moment $`3 - 2 / n` and second moment one.
 
 Consequently every uniform fourth-to-second Rademacher moment multiplier, even on
 one fixed real seminormed space with nontrivial topology, has fourth power at least
 three. These examples supply the lower bound in the sharp fourth-to-second comparison.
 
 The scalar calculation reuses the noncommutative pairing expansion
-`TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`.
+{name}`TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Notes to §6.2, pp. 48–49.
 -/
 
@@ -66,8 +68,8 @@ theorem rademacherMoment_four_const_pow {ι E : Type*} [Fintype ι] [DecidableEq
   rw [h, mul_pow, rademacherMoment_four_pow]
   simp
 
-/-- The fourth power of the fourth moment of `n` equal coefficients divided by `√n` is `3 - 2/n`,
-multiplied by the fourth power of the vector's norm. -/
+/-- The fourth power of the fourth moment of {lean}`n` equal coefficients divided by $`\sqrt{n}` is
+$`3 - 2/n`, multiplied by the fourth power of the vector's norm. -/
 theorem rademacherMoment_four_inv_sqrt_smul_const_pow {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (x : E) {n : ℕ} (hn : 0 < n) :
     rademacherMoment 4 (fun _ : Fin n ↦ (Real.sqrt n)⁻¹ • x) ^ 4 =
@@ -83,7 +85,7 @@ theorem rademacherMoment_four_inv_sqrt_smul_const_pow {E : Type*}
   rw [hs4]
   field_simp [hn']
 
-/-- The second moment of `n` equal coefficients divided by `√n` is the norm of the
+/-- The second moment of {lean}`n` equal coefficients divided by $`\sqrt{n}` is the norm of the
 common vector. -/
 theorem rademacherMoment_two_inv_sqrt_smul_const {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (x : E) {n : ℕ} (hn : 0 < n) :

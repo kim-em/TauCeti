@@ -15,69 +15,78 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` inside the real interpolation spaces of the Lebesgue couple
+# $`L^p` inside the real interpolation spaces of the Lebesgue couple
 
-Let `1 ≤ p₀ < p < p₁ < ∞` and `0 < θ < 1` with `1 / p = (1 - θ) / p₀ + θ / p₁`. This file proves
-that `Lᵖ(μ; E)` embeds continuously in the real interpolation space `(L^{p₀}, L^{p₁})_{θ,q}` of the
-Lebesgue couple for every secondary exponent `p₁ ≤ q ≤ ∞`, with the explicit bound
+Let $`1 \le p_0 < p < p_1 < \infty` and $`0 < \theta < 1` with
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`. This file proves that $`L^p(\mu; E)` embeds
+continuously in the real interpolation space $`(L^{p_0}, L^{p_1})_{\theta,q}` of the Lebesgue couple
+for every secondary exponent $`p_1 \le q \le \infty`, with the explicit bound
 
-`‖f‖_{θ,q} ≤ 2 c_{θ,q} ‖f‖_p`,
+$`\|f\|_{\theta,q} \le 2 c_{\theta,q} \|f\|_p`,
 
-where `c_{θ,q} = (θ (1 - θ) q) ^ (-1 / q)` is `TauCeti.CompatibleCouple.kMethodConst θ q`
-(`TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst`,
-`TauCeti.CompatibleCouple.lpToLebesgueKMethod`). The measure is arbitrary.
+where $`c_{\theta,q} = (\theta (1 - \theta) q)^{-1 / q}` is
+{forward_lean}`TauCeti.CompatibleCouple.kMethodConst θ q`
+({forward}`TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst`,
+{forward}`TauCeti.CompatibleCouple.lpToLebesgueKMethod`). The measure is arbitrary.
 
-This is half of the identification `(L^{p₀}, L^{p₁})_{θ,q} = L^{p,q}` with the Lorentz space
-(Bergh–Löfström, Theorem 5.3.1), in the range `q ≥ p₁` where it has an elementary proof by
-truncation. That range contains the exponent `q = 2 ≥ p₁` of Keel and Tao's proof of the endpoint
-Strichartz estimate, where `L^{r'}` with `r' < 2` has to be placed in the real interpolation space
-of two nearby Lebesgue spaces before the bilinear interpolation theorem
-`TauCeti.CompatibleCouple.kMethodENorm_apply_apply_le` applies. The couple `(L¹, L^∞)`, where the
-identification is complete, is treated with decreasing rearrangements in
-`TauCeti.Analysis.Normed.Interpolation.Lorentz`. For general Lebesgue couples,
-`TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le` covers the wider range `q ≥ p` with
-the constant `(1 - 2^{-θδ})⁻¹ + (1 - 2^{-(1 - θ)δ})⁻¹`, `δ = 1 / p₀ - 1 / p₁`, which blows up as
-`p₀` and `p₁` approach `p`; the constant `2 c_{θ,q}` here does not depend on `p₀` and `p₁`.
+This is half of the identification $`(L^{p_0}, L^{p_1})_{\theta,q} = L^{p,q}` with the Lorentz space
+(Bergh–Löfström, Theorem 5.3.1), in the range $`q \ge p_1` where it has an elementary proof by
+truncation. That range contains the exponent $`q = 2 \ge p_1` of Keel and Tao's proof of the
+endpoint Strichartz estimate, where $`L^{r'}` with $`r' < 2` has to be placed in the real
+interpolation space of two nearby Lebesgue spaces before the bilinear interpolation theorem
+{name (scope := "TauCeti.Analysis.Normed.Interpolation.Bilinear")}`TauCeti.CompatibleCouple.kMethodENorm_apply_apply_le`
+applies. The couple $`(L^1, L^{\infty})`, where the identification is complete, is treated with
+decreasing rearrangements in {module}`TauCeti.Analysis.Normed.Interpolation.Lorentz`. For general
+Lebesgue couples, {name}`TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le` covers the wider
+range $`q \ge p` with the constant
+$`(1 - 2^{-\theta\delta})^{-1} + (1 - 2^{-(1 - \theta)\delta})^{-1}`, $`\delta = 1 / p_0 - 1 / p_1`,
+which blows up as $`p_0` and $`p_1` approach $`p`; the constant $`2 c_{\theta,q}` here does not
+depend on $`p_0` and $`p_1`.
 
 ## The argument
 
-Let `N = ‖f‖_p` and `γ = -θ p₀ / (p - p₀) < 0`. For `t > 0`, split `f` at the height `N t ^ γ`:
-`f = f₀ + f₁`, where `f₀` is the part of `f` where `‖f‖ > N t ^ γ` and `f₁` the rest. Then `f₀`
-lies in `L^{p₀}` because `p₀ < p`, `f₁` lies in `L^{p₁}` because `p < p₁`, and
+Let $`N = \|f\|_p` and $`\gamma = -\theta p_0 / (p - p_0) < 0`. For $`t > 0`, split $`f` at the
+height $`N t^{\gamma}`: $`f = f_0 + f_1`, where $`f_0` is the part of $`f` where
+$`\|f\| > N t^{\gamma}` and $`f_1` the rest. Then $`f_0` lies in $`L^{p_0}` because $`p_0 < p`,
+$`f_1` lies in $`L^{p_1}` because $`p < p_1`, and
 
-`K(t, f) ≤ (∫_{‖f‖ > N t ^ γ} ‖f‖ ^ p₀) ^ (1 / p₀) + t (∫_{‖f‖ ≤ N t ^ γ} ‖f‖ ^ p₁) ^ (1 / p₁)`.
+$`K(t, f) \le \left(\int_{\|f\| > N t^{\gamma}} \|f\|^{p_0}\right)^{1 / p_0} + t \left(\int_{\|f\| \le N t^{\gamma}} \|f\|^{p_1}\right)^{1 / p_1}`.
 
-Integrating the `q`-th power against `t ^ (-q θ) dt / t`, Minkowski's integral inequality, in the
-form `TauCeti.lintegral_mul_setLIntegral_rpow_le_of_le`, moves the powers `q / p₀ ≥ 1` and
-`q / p₁ ≥ 1` inside the integrals over the space, and for a fixed point `x` the integrals in `t`
-are elementary (`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le`,
-`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`); together these are the endpoint estimates
-`TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le` and
-`TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`. The exponent `γ` is the one that turns
-both terms into multiples of `∫ ‖f‖ ^ p`: the interpolation relation gives
-`γ = -θ p₀ / (p - p₀) = (1 - θ) p₁ / (p - p₁)`, and the two terms contribute
-`N ^ q / (q θ)` and `N ^ q / (q (1 - θ))`. Since `(x + y) ^ q ≤ 2 ^ (q - 1) (x ^ q + y ^ q)`,
+Integrating the $`q`-th power against $`t^{-q \theta} dt / t`, Minkowski's integral inequality, in
+the form {name}`TauCeti.lintegral_mul_setLIntegral_rpow_le_of_le`, moves the powers $`q / p_0 \ge 1`
+and $`q / p_1 \ge 1` inside the integrals over the space, and for a fixed point $`x` the integrals
+in $`t` are elementary ({name}`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le`,
+{name}`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`); together these are the endpoint
+estimates {name}`TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le` and
+{name}`TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`. The exponent $`\gamma` is the one
+that turns both terms into multiples of $`\int \|f\|^p`: the interpolation relation gives
+$`\gamma = -\theta p_0 / (p - p_0) = (1 - \theta) p_1 / (p - p_1)`, and the two terms contribute
+$`N^q / (q \theta)` and $`N^q / (q (1 - \theta))`. Since $`(x + y)^q \le 2^{q - 1} (x^q + y^q)`,
 
-`‖f‖_{θ,q} ^ q ≤ 2 ^ (q - 1) N ^ q / (q θ (1 - θ)) ≤ 2 ^ q c_{θ,q} ^ q N ^ q`.
+$`\|f\|_{\theta,q}^q \le 2^{q - 1} N^q / (q \theta (1 - \theta)) \le 2^q c_{\theta,q}^q N^q`.
 
-For `q = ∞` the same splitting bounds each term by `N t ^ θ` pointwise. Minkowski's inequality is
-where `q ≥ p₁` enters; it needs an s-finite measure, and since `f` lies in `Lᵖ` the measure
-restricted to `{f ≠ 0}` is σ-finite (`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`).
+For $`q = \infty` the same splitting bounds each term by $`N t^{\theta}` pointwise. Minkowski's
+inequality is where $`q \ge p_1` enters; it needs an s-finite measure, and since $`f` lies in $`L^p`
+the measure restricted to $`\{f \ne 0\}` is σ-finite
+({name}`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`).
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst`:
-  `‖f‖_{θ,q} ≤ 2 c_{θ,q} ‖f‖_p`.
-* `TauCeti.CompatibleCouple.lpToLebesgueKMethod`: the continuous inclusion
-  `Lᵖ → (L^{p₀}, L^{p₁})_{θ,q}`, of norm at most `2 c_{θ,q}`.
+* {forward}`TauCeti.CompatibleCouple.kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst`:
+  $`\|f\|_{\theta,q} \le 2 c_{\theta,q} \|f\|_p`.
+* {forward}`TauCeti.CompatibleCouple.lpToLebesgueKMethod`: the continuous inclusion
+  $`L^p \to (L^{p_0}, L^{p_1})_{\theta,q}`, of norm at most $`2 c_{\theta,q}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.3 (Theorem 5.3.1).
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. **120** (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. *120* (1998), 955–980,
   §6.
 -/
 
@@ -98,19 +107,20 @@ section Split
 
 variable (f : Lp E p μ)
 
-/-- For `f ∈ Lᵖ` with `1 ≤ p < ∞`, `∫ ‖f‖ ^ p = ‖f‖_p ^ p`, with `‖f‖_p` written as `ofReal` of
-its real value. -/
+/-- For $`f \in L^p` with $`1 \le p < \infty`, $`\int \|f\|^p = \|f\|_p^p`, with $`\|f\|_p` written
+as {name}`ENNReal.ofReal` of its real value. -/
 private theorem lintegral_enorm_rpow_eq_ofReal [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     ∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂μ = ENNReal.ofReal (eLpNorm f p μ).toReal ^ p.toReal := by
   rw [ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top f)]
   exact lintegral_rpow_enorm_eq_eLpNorm_rpow (zero_lt_one.trans_le Fact.out).ne' hp
     (Lp.aestronglyMeasurable f)
 
-/-- **The `K`-functional of a split.** For `p₀ < p < p₁ < ∞` and a height `0 < h < ∞`, splitting
-`f ∈ Lᵖ` into its parts above and below `h` bounds the `K`-functional of `f` in
-`L^{p₀} + L^{p₁}`:
+/-- *The $`K`-functional of a split.* For $`p_0 < p < p_1 < \infty` and a height $`0 < h < \infty`,
+splitting $`f \in L^p` into its parts above and below {lean}`h` bounds the $`K`-functional of
+{lean}`f` in $`L^{p_0} + L^{p_1}`:
 
-`K(t, f) ≤ (∫_{‖f‖ > h} ‖f‖ ^ p₀) ^ (1 / p₀) + t (∫_{‖f‖ ≤ h} ‖f‖ ^ p₁) ^ (1 / p₁)`. -/
+$`K(t, f) \le \left(\int_{\|f\| > h} \|f\|^{p_0}\right)^{1 / p_0} + t \left(\int_{\|f\| \le h} \|f\|^{p_1}\right)^{1 / p_1}`.
+-/
 private theorem ofReal_kFunctional_lpToLebesgueSum_le [Fact (1 ≤ p)] (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞) {t : ℝ} (ht : 0 ≤ t) {h : ℝ≥0∞} (hh : h ≠ 0) (hh' : h ≠ ∞) :
     ENNReal.ofReal ((lebesgue 𝕜 E μ p₀ p₁).kFunctional t (lpToLebesgueSum h₀.le h₁.le f)) ≤
@@ -163,8 +173,8 @@ private theorem ofReal_kFunctional_lpToLebesgueSum_le [Fact (1 ≤ p)] (h₀ : p
 
 end Split
 
-/-- The integrand of the `q`-th power of the `K`-method norm against `dt / t`, bounded by the two
-truncated integrals of a split at the height `h`, with `Q = q.toReal ≥ 1`. -/
+/-- The integrand of the $`q`-th power of the $`K`-method norm against $`dt / t`, bounded by the two
+truncated integrals of a split at the height {lean}`h`, with $`Q = q \ge 1` (as a real number). -/
 private theorem ofReal_inv_mul_enorm_rpow_le [Fact (1 ≤ p)] (f : Lp E p μ) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞) {Q : ℝ} (hQ : 1 ≤ Q) {t : ℝ} (ht : 0 < t) {h : ℝ≥0∞} (hh : h ≠ 0)
     (hh' : h ≠ ∞) :
@@ -223,8 +233,9 @@ private theorem ofReal_inv_mul_enorm_rpow_le [Fact (1 ≤ p)] (f : Lp E p μ) (h
 
 /-! ### The exponents -/
 
-/-- The height exponent `γ = -θ a / (r - a)` satisfies `γ (a - r) / a = θ` and, by the
-interpolation relation `1 / r = (1 - θ) / a + θ / b`, also `γ (b - r) / b = θ - 1`. -/
+/-- The height exponent $`\gamma = -\theta a / (r - a)` satisfies $`\gamma (a - r) / a = \theta`
+and, by the interpolation relation $`1 / r = (1 - \theta) / a + \theta / b`, also
+$`\gamma (b - r) / b = \theta - 1`. -/
 private theorem height_exponent_spec {a r b : ℝ} (ha : 0 < a) (har : a < r) (hrb : r < b)
     (hrel : r⁻¹ = (1 - θ) * a⁻¹ + θ * b⁻¹) :
     -(θ * a) / (r - a) * (a - r) / a = θ ∧ -(θ * a) / (r - a) * (b - r) / b = θ - 1 := by
@@ -240,10 +251,11 @@ private theorem height_exponent_spec {a r b : ℝ} (ha : 0 < a) (har : a < r) (h
   · field_simp
     linear_combination -hab
 
-/-- The data of the split of `f ∈ Lᵖ` at the height `‖f‖_p t ^ γ`, for `1 ≤ p₀ < p < p₁ < ∞` with
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `γ = -θ p₀ / (p - p₀)`: the real exponents are positive and in
-order, `γ` satisfies the two relations of `height_exponent_spec`, and `c = ‖f‖_p` is positive with
-`∫ ‖f‖ ^ p = c ^ p`. -/
+/-- The data of the split of $`f \in L^p` at the height $`\|f\|_p t^{\gamma}`, for
+$`1 \le p_0 < p < p_1 < \infty` with $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`\gamma = -\theta p_0 / (p - p_0)`: the real exponents are positive and in order, $`\gamma`
+satisfies the two relations of {name}`height_exponent_spec`, and $`c = \|f\|_p` is positive with
+$`\int \|f\|^p = c^p`. -/
 private theorem toReal_exponents_and_norm [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (f : Lp E p μ)
@@ -266,8 +278,8 @@ private theorem toReal_exponents_and_norm [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1
 /-! ### The estimate -/
 
 /-- The constant of the two endpoints together: since
-`c ^ (Q (e - r) / e) (c ^ r) ^ (Q / e) = c ^ Q` for `e = a, b`, the two terms add up to
-`2 ^ (Q - 1) c ^ Q / (Q θ (1 - θ))`. -/
+$`c^{Q (e - r) / e} (c^r)^{Q / e} = c^Q` for $`e = a, b`, the two terms add up to
+$`2^{Q - 1} c^Q / (Q \theta (1 - \theta))`. -/
 private theorem two_rpow_mul_add_eq {c a r b Q : ℝ} (hc : 0 < c) (ha : a ≠ 0) (hb : b ≠ 0)
     (hQ : 0 < Q) (hθ : θ ∈ Ioo 0 1) :
     2 ^ (Q - 1) * (ENNReal.ofReal (c ^ (Q * (a - r) / a) / (Q * θ)) *
@@ -304,11 +316,12 @@ private theorem two_rpow_mul_add_eq {c a r b Q : ℝ} (hc : 0 < c) (ha : a ≠ 0
         rw [ENNReal.ofReal_mul (div_nonneg (by positivity) (mul_pos hD₀ (sub_pos.2 hθ.2)).le),
           ENNReal.ofReal_rpow_of_pos hc]
 
-/-- **The `K`-method integral against `dt / t` of a split.** If `g` has `∫ g ^ r = c ^ r`, then the
-two weighted truncated integrals of `g` at the height `c t ^ γ` add up to at most
-`2 ^ (Q - 1) c ^ Q / (Q θ (1 - θ))`. Each is bounded by Minkowski's integral inequality and the
-elementary integral in `t` (`TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le`,
-`TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`). -/
+/-- *The $`K`-method integral against $`dt / t` of a split.* If {lean}`g` has $`\int g^r = c^r`,
+then the two weighted truncated integrals of {lean}`g` at the height $`c t^{\gamma}` add up to at
+most $`2^{Q - 1} c^Q / (Q \theta (1 - \theta))`. Each is bounded by Minkowski's integral inequality
+and the elementary integral in $`t`
+({name}`TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le`,
+{name}`TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`). -/
 private theorem setLIntegral_Ioi_two_mul_add_le {ν : Measure α} [SFinite ν] {g : α → ℝ≥0∞}
     (hg : Measurable g) {a r b Q γ c : ℝ} (ha : 0 < a) (har : a < r) (hrb : r < b) (hbQ : b ≤ Q)
     (hθ : θ ∈ Ioo 0 1) (hγa : γ * (a - r) / a = θ) (hγb : γ * (b - r) / b = θ - 1) (hc : 0 < c)
@@ -345,9 +358,10 @@ private theorem setLIntegral_Ioi_two_mul_add_le {ν : Measure α} [SFinite ν] {
     ← two_rpow_mul_add_eq hc ha.ne' hb.ne' hQ hθ]
   gcongr
 
-/-- **The `K`-method integral of `f ∈ Lᵖ`.** For `p₁ ≤ Q < ∞`,
-`∫ (t ^ (-θ) K(t, f)) ^ Q dt / t ≤ 2 ^ (Q - 1) ‖f‖_p ^ Q / (Q θ (1 - θ))`. The measure is reduced
-to its σ-finite part `μ'` carrying `f`, where Minkowski's inequality applies. -/
+/-- *The $`K`-method integral of $`f \in L^p`.* For $`p_1 \le Q < \infty`,
+$`\int (t^{-\theta} K(t, f))^Q \, dt / t \le 2^{Q - 1} \|f\|_p^Q / (Q \theta (1 - \theta))`. The
+measure is reduced to its σ-finite part $`\mu'` carrying {lean}`f`, where Minkowski's inequality
+applies. -/
 private theorem lintegral_multHaar_enorm_rpow_le [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {Q : ℝ}
@@ -375,8 +389,8 @@ private theorem lintegral_multHaar_enorm_rpow_le [Fact (1 ≤ p)] (hθ : θ ∈ 
     ofReal_inv_mul_enorm_rpow_le f h₀ h₁ hp₁ hQ1 ht
       (ENNReal.ofReal_pos.2 (mul_pos hc (Real.rpow_pos_of_pos ht _))).ne' ENNReal.ofReal_ne_top
 
-/-- The height `c t ^ γ` raised to the power `(s - r) / s` and multiplied by `c ^ (r / s)`:
-`((c t ^ γ) ^ (s - r) c ^ r) ^ (1 / s) = c t ^ (γ (s - r) / s)`. -/
+/-- The height $`c t^{\gamma}` raised to the power $`(s - r) / s` and multiplied by $`c^{r / s}`:
+$`((c t^{\gamma})^{s - r} c^r)^{1 / s} = c t^{\gamma (s - r) / s}`. -/
 private theorem rpow_sub_mul_rpow_rpow_eq {c t : ℝ} (hc : 0 < c) (ht : 0 < t) (γ r : ℝ) {s : ℝ}
     (hs : s ≠ 0) :
     ((c * t ^ γ) ^ (s - r) * c ^ r) ^ (1 / s) = c * t ^ (γ * (s - r) / s) := by
@@ -389,8 +403,8 @@ private theorem rpow_sub_mul_rpow_rpow_eq {c t : ℝ} (hc : 0 < c) (ht : 0 < t) 
   rw [hc', ht', ← Real.mul_rpow hc.le (by positivity), one_div,
     Real.rpow_rpow_inv (by positivity) hs]
 
-/-- Each part of the split of `f ∈ Lᵖ` at the height `c t ^ γ`, with `c = ‖f‖_p`, has norm at
-most `c t ^ (γ (s - p) / s)` in `Lˢ`. -/
+/-- Each part of the split of $`f \in L^p` at the height $`c t^{\gamma}`, with $`c = \|f\|_p`, has
+norm at most $`c t^{\gamma (s - p) / s}` in $`L^s`. -/
 private theorem setLIntegral_rpow_rpow_le {c t γ s : ℝ} (hc : 0 < c) (ht : 0 < t) (hs : 0 < s)
     {I : ℝ≥0∞}
     (hI : I ≤ ENNReal.ofReal (c * t ^ γ) ^ (s - p.toReal) * ENNReal.ofReal c ^ p.toReal) :
@@ -401,7 +415,8 @@ private theorem setLIntegral_rpow_rpow_le {c t γ s : ℝ} (hc : 0 < c) (ht : 0 
     ← ENNReal.ofReal_rpow_of_pos hh, ← ENNReal.ofReal_rpow_of_pos hc]
   gcongr
 
-/-- **The pointwise bound behind `q = ∞`.** For `t > 0`, `t ^ (-θ) K(t, f) ≤ 2 ‖f‖_p`. -/
+/-- *The pointwise bound behind $`q = \infty`.* For $`t > 0`, $`t^{-\theta} K(t, f) \le 2 \|f\|_p`.
+-/
 private theorem rpow_neg_mul_kFunctional_le [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (f : Lp E p μ)
@@ -442,13 +457,14 @@ private theorem rpow_neg_mul_kFunctional_le [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0
 
 /-! ### The embedding -/
 
-/-- **`Lᵖ` lies in the real interpolation spaces of `(L^{p₀}, L^{p₁})`.** For
-`1 ≤ p₀ < p < p₁ < ∞` and `0 < θ < 1` with `1 / p = (1 - θ) / p₀ + θ / p₁`, and every secondary
-exponent `p₁ ≤ q ≤ ∞`,
+/-- *$`L^p` lies in the real interpolation spaces of $`(L^{p_0}, L^{p_1})`.* For
+$`1 \le p_0 < p < p_1 < \infty` and $`0 < \theta < 1` with
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, and every secondary exponent $`p_1 \le q \le \infty`,
 
-`‖f‖_{(L^{p₀}, L^{p₁})_{θ,q}} ≤ 2 c_{θ,q} ‖f‖_p`,
+$`\|f\|_{(L^{p_0}, L^{p_1})_{\theta,q}} \le 2 c_{\theta,q} \|f\|_p`,
 
-where `c_{θ,q} = (θ (1 - θ) q) ^ (-1 / q)` is `TauCeti.CompatibleCouple.kMethodConst θ q`. -/
+where $`c_{\theta,q} = (\theta (1 - \theta) q)^{-1 / q}` is
+{lean}`TauCeti.CompatibleCouple.kMethodConst θ q`. -/
 theorem kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1)
     (h₀ : p₀ < p) (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {q : ℝ≥0∞}
@@ -508,9 +524,10 @@ private theorem norm_mk_lpToLebesgueSum_le [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 
     (kMethodENorm_lpToLebesgueSum_le_two_mul_kMethodConst hθ h₀ h₁ hp₁ hp hq f)
 
 variable (𝕜 E μ θ) in
-/-- For `1 ≤ p₀ < p < p₁ < ∞`, `0 < θ < 1` with `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`p₁ ≤ q ≤ ∞`, the continuous inclusion `Lᵖ → (L^{p₀}, L^{p₁})_{θ,q}`, of norm at most
-`2 c_{θ,q}` (`TauCeti.CompatibleCouple.norm_lpToLebesgueKMethod_le`). -/
+/-- For $`1 \le p_0 < p < p_1 < \infty`, $`0 < \theta < 1` with
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`p_1 \le q \le \infty`, the continuous inclusion
+$`L^p \to (L^{p_0}, L^{p_1})_{\theta,q}`, of norm at most $`2 c_{\theta,q}`
+({forward}`TauCeti.CompatibleCouple.norm_lpToLebesgueKMethod_le`). -/
 noncomputable def lpToLebesgueKMethod [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (q : ℝ≥0∞)
@@ -532,7 +549,8 @@ theorem toSumₗ_lpToLebesgueKMethod [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h�
       lpToLebesgueSum h₀.le h₁.le f :=
   KMethodSpace.toSumₗ_mk _ _
 
-/-- The norm of `f ∈ Lᵖ` in `(L^{p₀}, L^{p₁})_{θ,q}` is at most `2 c_{θ,q} ‖f‖_p`. -/
+/-- The norm of $`f \in L^p` in $`(L^{p_0}, L^{p_1})_{\theta,q}` is at most
+$`2 c_{\theta,q} \|f\|_p`. -/
 theorem norm_lpToLebesgueKMethod_le [Fact (1 ≤ p)] (hθ : θ ∈ Ioo 0 1) (h₀ : p₀ < p)
     (h₁ : p < p₁) (hp₁ : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {q : ℝ≥0∞}

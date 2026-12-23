@@ -12,6 +12,8 @@ import TauCeti.Probability.Martingale.Difference.Lp.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.PhaseContraction
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable phase bounds for finite-range martingales
 
@@ -26,13 +28,13 @@ sigma-finite. Adaptation, local centering, finite ranges and coefficient conditi
 are required only through the terminal time; global integrability is unnecessary.
 The phase exponent may be any finite extended exponent, including zero. For real or complex
 scalars, the finite-measure contraction estimate also permits coefficients in the closed unit
-disk, for `1 ≤ p < ∞`.
+disk, for $`1 \le p < \infty`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2 and 4.5, pp. 300–301 and 329–336.
-* The Tau Ceti contributors, [General-filtration deterministic transfer]
+* The Tau Ceti contributors, \[General-filtration deterministic transfer\]
   (https://github.com/TauCetiProject/TauCeti/pull/59912), source of the finite-range
   envelope argument generalized here to predictable coefficients.
 -/
@@ -86,7 +88,7 @@ theorem CubeBound.eLpNorm_predictableTransform_phase_le [SigmaFinite (μ.trim (F
 /-- A cube bound controls finite-range predictable phase transforms of adapted finite-range
 paths with locally centered increments, including a measurable initial phase. The initial
 conditioning measure is sigma-finite; the ambient measure need not be finite. All path and
-coefficient conditions apply only through `n`, and phases need only hold almost everywhere. -/
+coefficient conditions apply only through {lean}`n`, and phases need only hold almost everywhere. -/
 theorem CubeBound.eLpNorm_scalarTransform_predictable_phase_le_of_finite_range
     [SigmaFinite (μ.trim (F.le 0))]
     (hC : CubeBound 𝕜 E p C) {f : ℕ → Ω → E}
@@ -159,7 +161,7 @@ private theorem CubeBound.eLpNorm_scalarTransform_predictable_phase_map_le_of_fi
     (fun j hj ↦ heq j hj ▸ @SimpleFunc.finite_range Ω 𝕜 (F (j - 1)) (w j hj))
     (fun j hj ↦ .of_forall fun ω ↦ hb j hj (v j ω))
 
-/-- For `1 ≤ p < ∞`, a cube bound controls predictable scalar contractions of finite-range
+/-- For $`1 \le p < \infty`, a cube bound controls predictable scalar contractions of finite-range
 martingales on a finite measure space. Both path and coefficient ranges need only be finite
 through the horizon, and the initial coefficient is measurable at time zero. -/
 theorem CubeBound.eLpNorm_scalarTransform_predictable_le_of_finite_range [IsFiniteMeasure μ]

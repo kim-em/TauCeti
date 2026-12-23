@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.Analysis.Normed.Group.Ultra
 
+set_option doc.verso true
+
 /-!
 # Detecting strict bounds by finitely many evaluations
 

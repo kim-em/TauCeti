@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Analysis.Normed.Module.RieszLemma
 
+set_option doc.verso true
+
 /-!
 # Riesz's lemma relative to a larger subspace
 
-Mathlib's `riesz_lemma_of_norm_lt` finds, outside a proper closed subspace `F` of a normed space,
-a vector of controlled norm at distance at least `1` from `F`. This file records the relative
-form, for seminormed spaces: when `F` is a proper subspace of a subspace `G` and is closed in `G`,
-and `c` is a scalar with `1 < ‖c‖ < R`, the vector can be chosen in `G` with norm at most `R`.
-This is the form used to build separated sequences along strictly decreasing chains of closed
-subspaces, as in the Riesz theory of compact operators.
+Mathlib's {name}`riesz_lemma_of_norm_lt` finds, outside a proper closed subspace $`F` of a normed
+space, a vector of controlled norm at distance at least $`1` from $`F`. This file records the
+relative form, for seminormed spaces: when $`F` is a proper subspace of a subspace $`G` and is
+closed in $`G`, and $`c` is a scalar with $`1 < \|c\| < R`, the vector can be chosen in $`G` with
+norm at most $`R`. This is the form used to build separated sequences along strictly decreasing
+chains of closed subspaces, as in the Riesz theory of compact operators.
 
-The translated form `TauCeti.riesz_lemma_translate`, which needs no scalars, is in
-`TauCeti.Analysis.Normed.Group.RieszLemma`.
+The translated form
+{name (scope := "TauCeti.Analysis.Normed.Group.RieszLemma")}`TauCeti.riesz_lemma_translate`, which
+needs no scalars, is in {module -checked}`TauCeti.Analysis.Normed.Group.RieszLemma`.
 -/
 
 public section
@@ -26,10 +29,11 @@ public section
 namespace TauCeti
 
 open SeparationQuotient in
-/-- **Riesz's lemma** relative to a larger subspace: if a subspace `F` of a seminormed space is
-properly contained in a subspace `G` and is closed in `G`, and `c` is a scalar with
-`1 < ‖c‖ < R`, then `G` contains a vector of norm at most `R` at distance at least `1` from `F`.
-If `hF : IsClosed (F : Set E)`, then `hF.preimage continuous_subtypeVal` supplies `hFc`. -/
+/-- *Riesz's lemma* relative to a larger subspace: if a subspace {lean}`F` of a seminormed space is
+properly contained in a subspace {lean}`G` and is closed in {lean}`G`, and {lean}`c` is a scalar
+with $`1 < \|c\| < R`, then {lean}`G` contains a vector of norm at most {lean}`R` at distance at
+least $`1` from {lean}`F`. If hF is a proof of {lean}`IsClosed (F : Set E)`, then
+{name}`IsClosed.preimage` applied to hF and {name}`continuous_subtypeVal` supplies {lean}`hFc`. -/
 theorem riesz_lemma_of_norm_lt_of_lt {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] {c : 𝕜} (hc : 1 < ‖c‖) {R : ℝ} (hR : ‖c‖ < R) {F G : Submodule 𝕜 E}
     (hFc : IsClosed (((↑) : G → E) ⁻¹' F)) (hFG : F < G) :

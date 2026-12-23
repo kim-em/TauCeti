@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.NonUMD
 public import TauCeti.MeasureTheory.Function.Lp.DisjointIndicator
 
+set_option doc.verso true
+
 /-!
 # Infinite-dimensional L¹ spaces fail UMD
 
@@ -21,7 +23,7 @@ scalar L¹ space. Its infinite cube constant therefore transfers without loss.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, Theorem 4.2.19 and Remark 4.2.4.
 -/
 

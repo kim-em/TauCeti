@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge
 import TauCeti.GroupTheory.Perm.Inversion
 
+set_option doc.verso true
+
 /-!
 # Bracket wedges of continuous alternating maps
 
@@ -16,14 +18,14 @@ bracket-valued product, its graded skew-symmetry when the bracket is skew-symmet
 graded Jacobi identity, the algebraic laws of Lie-algebra-valued differential forms.
 
 The bracket wedge is neither associative nor graded commutative. Its graded Jacobi identity
-`(-1)^{km} [[φ ∧ ψ] ∧ χ] + (-1)^{kl} [[ψ ∧ χ] ∧ φ] + (-1)^{lm} [[χ ∧ φ] ∧ ψ] = 0`
+$`(-1)^{km} [[\varphi \land \psi] \land \chi] + (-1)^{kl} [[\psi \land \chi] \land \varphi] + (-1)^{lm} [[\chi \land \varphi] \land \psi] = 0`
 holds whenever the bracket satisfies the cyclic Jacobi identity
-`[[a, b], c] + [[b, c], a] + [[c, a], b] = 0`, which is its degree-zero case; no skew-symmetry is
+$`[[a, b], c] + [[b, c], a] + [[c, a], b] = 0`, which is its degree-zero case; no skew-symmetry is
 needed.
 
 ## References
 
-* Loring W. Tu, *Differential Geometry: Connections, Curvature, and Characteristic Classes*,
+* Loring W. Tu, _Differential Geometry: Connections, Curvature, and Characteristic Classes_,
   Graduate Texts in Mathematics 275, Springer, 2017, §21.
 -/
 
@@ -37,8 +39,8 @@ variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
   [SeminormedAddCommGroup F] [NormedSpace ℝ F]
   {k l : ℕ}
 
-/-- The bracket wedge of forms with values in `F`, obtained by applying the continuous bilinear
-bracket `β` through the paired wedge. -/
+/-- The bracket wedge of forms with values in {lean}`F`, obtained by applying the continuous
+bilinear bracket {lean}`β` through the paired wedge. -/
 noncomputable def bracketWedge (β : F →L[ℝ] F →L[ℝ] F)
     (φ : E [⋀^Fin k]→L[ℝ] F) (ψ : E [⋀^Fin l]→L[ℝ] F) :
     E [⋀^Fin (k + l)]→L[ℝ] F :=
@@ -55,7 +57,7 @@ theorem bracketWedge_def (β : F →L[ℝ] F →L[ℝ] F)
     bracketWedge β φ ψ = pairedWedge β β.continuous₂ φ ψ := bracketWedge_def_aux β φ ψ
 
 /-- The bracket wedge is given by the signed permutation formula for
-`ContinuousAlternatingMap.pairedWedge`. -/
+{name}`ContinuousAlternatingMap.pairedWedge`. -/
 theorem bracketWedge_apply (β : F →L[ℝ] F →L[ℝ] F)
     (φ : E [⋀^Fin k]→L[ℝ] F) (ψ : E [⋀^Fin l]→L[ℝ] F)
     (v : Fin (k + l) → E) :
@@ -116,11 +118,12 @@ theorem bracketWedge_skew {β : F →L[ℝ] F →L[ℝ] F} (hβ : ∀ a b, β a 
       -((-1 : ℝ) ^ (k * l) • bracketWedge β ψ φ (v ∘ Fin.cast (Nat.add_comm l k))) := by
   simpa only [bracketWedge_def] using pairedWedge_anticomm β.continuous₂ hβ φ ψ v
 
-/-- The graded Jacobi identity of the bracket wedge of a `k`-form `φ`, an `l`-form `ψ` and an
-`m`-form `χ`: `(-1)^{km} [[φ ∧ ψ] ∧ χ] + (-1)^{kl} [[ψ ∧ χ] ∧ φ] + (-1)^{lm} [[χ ∧ φ] ∧ ψ] = 0`,
-the three terms being identified in degree `k + l + m` by `Fin.cast`. The only hypothesis is the
-cyclic Jacobi identity of the bracket, which is the case of three `0`-forms; for a skew-symmetric
-bracket it is the usual Jacobi identity. -/
+/-- The graded Jacobi identity of the bracket wedge of a {lean}`k`-form {lean}`φ`, an {lean}`l`-form
+{lean}`ψ` and an {lean}`m`-form {lean}`χ`:
+$`(-1)^{km} [[\varphi \land \psi] \land \chi] + (-1)^{kl} [[\psi \land \chi] \land \varphi] + (-1)^{lm} [[\chi \land \varphi] \land \psi] = 0`,
+the three terms being identified in degree $`k + l + m` by {name}`Fin.cast`. The only hypothesis is
+the cyclic Jacobi identity of the bracket, which is the case of three $`0`-forms; for a
+skew-symmetric bracket it is the usual Jacobi identity. -/
 theorem bracketWedge_jacobi {m : ℕ} {β : F →L[ℝ] F →L[ℝ] F}
     (hβ : ∀ a b c, β (β a b) c + β (β b c) a + β (β c a) b = 0)
     (φ : E [⋀^Fin k]→L[ℝ] F) (ψ : E [⋀^Fin l]→L[ℝ] F) (χ : E [⋀^Fin m]→L[ℝ] F)

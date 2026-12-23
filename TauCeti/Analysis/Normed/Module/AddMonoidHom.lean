@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discontinuous additive homomorphisms
 
 An additive homomorphism from a seminormed group to a real normed space that is bounded on some
-neighbourhood of `0` is continuous (`AddMonoidHom.continuous_of_isBounded_nhds_zero`). Conversely,
-a discontinuous one takes arbitrarily large values on every ball around `0`
-(`AddMonoidHom.exists_norm_lt_lt_norm_of_not_continuous`).
+neighbourhood of $`0` is continuous ({name}`AddMonoidHom.continuous_of_isBounded_nhds_zero`).
+Conversely, a discontinuous one takes arbitrarily large values on every ball around $`0`
+({forward}`AddMonoidHom.exists_norm_lt_lt_norm_of_not_continuous`).
 -/
 
 public section
@@ -25,7 +28,7 @@ namespace AddMonoidHom
 variable {G H : Type*} [SeminormedAddCommGroup G] [SeminormedAddCommGroup H] [NormedSpace ℝ H]
 
 /-- A discontinuous additive homomorphism from a seminormed group to a real normed space takes
-arbitrarily large values on every ball around `0`. -/
+arbitrarily large values on every ball around $`0`. -/
 theorem exists_norm_lt_lt_norm_of_not_continuous (f : G →+ H) (hf : ¬Continuous f) {δ : ℝ}
     (hδ : 0 < δ) (M : ℝ) : ∃ z : G, ‖z‖ < δ ∧ M < ‖f z‖ := by
   by_contra! h

@@ -9,23 +9,25 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Qiu's two-point coordinate projection
 
-On two rows `(a, b)` and `(c, d)`, the coordinate projection replaces the first column by
-its average and leaves the second column unchanged. Equip the rows with the ℓ^q norm and
-the pair of rows with the ℓᵖ norm. This is the two-point model of the operator `(f,g) ↦ (Ef,g)`
-used to detect growth of martingale constants in iterated mixed norms. Normalizing the outer
-counting measure to a probability measure does not change the operator norm.
+On two rows $`(a, b)` and $`(c, d)`, the coordinate projection replaces the first column by its
+average and leaves the second column unchanged. Equip the rows with the ℓ^q norm and the pair of
+rows with the ℓᵖ norm. This is the two-point model of the operator $`(f, g) \mapsto (Ef, g)` used to
+detect growth of martingale constants in iterated mixed norms. Normalizing the outer counting
+measure to a probability measure does not change the operator norm.
 
 This file constructs the projection for all normed mixed exponents and computes its norm as
-`3 / 2` at `(p,q) = (∞,1)` and `(1,∞)`, over both the real and complex scalar fields.
+$`3 / 2` at $`(p,q) = (\infty,1)` and $`(1,\infty)`, over both the real and complex scalar fields.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 313–318.
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*, J. Funct. Anal.
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_, J. Funct. Anal.
   263 (2012), 2409–2429, §§2–3.
 -/
 
@@ -119,7 +121,7 @@ theorem qiuProjection_eq_self_iff
 
 variable {𝕜}
 
-/-- The endpoint estimate on ℓ∞₂(ℓ¹₂), with the sharp factor `3 / 2`. -/
+/-- The endpoint estimate on ℓ∞₂(ℓ¹₂), with the sharp factor $`3 / 2`. -/
 private theorem norm_qiuProjection_top_one_le
     (x : WithLp ∞ (WithLp 1 (𝕜 × 𝕜) × WithLp 1 (𝕜 × 𝕜))) :
     ‖qiuProjection ∞ 1 𝕜 x‖ ≤ (3 / 2 : ℝ) * ‖x‖ := by
@@ -133,7 +135,7 @@ private theorem norm_qiuProjection_top_one_le
     norm_nonneg x.fst.fst, norm_nonneg x.fst.snd,
     norm_nonneg x.snd.fst, norm_nonneg x.snd.snd]
 
-/-- The endpoint estimate on ℓ¹₂(ℓ∞₂), with the sharp factor `3 / 2`. -/
+/-- The endpoint estimate on ℓ¹₂(ℓ∞₂), with the sharp factor $`3 / 2`. -/
 private theorem norm_qiuProjection_one_top_le
     (x : WithLp 1 (WithLp ∞ (𝕜 × 𝕜) × WithLp ∞ (𝕜 × 𝕜))) :
     ‖qiuProjection 1 ∞ 𝕜 x‖ ≤ (3 / 2 : ℝ) * ‖x‖ := by
@@ -149,8 +151,8 @@ private theorem norm_qiuProjection_one_top_le
     linarith [norm_add_le x.fst.fst x.snd.fst, norm_nonneg x.fst.fst, norm_nonneg x.fst.snd,
       norm_nonneg x.snd.fst, norm_nonneg x.snd.snd]
 
-/-- Qiu's projection has norm `3 / 2` on ℓ∞₂(ℓ¹₂), over ℝ or ℂ.
-The rows `(1,0)` and `(0,1)` attain this norm. -/
+/-- Qiu's projection has norm $`3 / 2` on ℓ∞₂(ℓ¹₂), over ℝ or ℂ.
+The rows $`(1,0)` and $`(0,1)` attain this norm. -/
 @[simp]
 theorem norm_qiuProjection_top_one : ‖qiuProjection ∞ 1 𝕜‖ = (3 / 2 : ℝ) := by
   apply le_antisymm
@@ -163,8 +165,8 @@ theorem norm_qiuProjection_top_one : ‖qiuProjection ∞ 1 𝕜‖ = (3 / 2 : �
       norm_num [qiuProjection_apply, x, prod_norm_eq_of_L1, prod_norm_eq_sup, norm_div]
     simpa only [hx, hTx, mul_one] using (qiuProjection ∞ 1 𝕜).le_opNorm x
 
-/-- Qiu's projection has norm `3 / 2` on ℓ¹₂(ℓ∞₂), over ℝ or ℂ.
-The rows `(1,1)` and `(0,0)` attain this norm. -/
+/-- Qiu's projection has norm $`3 / 2` on ℓ¹₂(ℓ∞₂), over ℝ or ℂ.
+The rows $`(1,1)` and $`(0,0)` attain this norm. -/
 @[simp]
 theorem norm_qiuProjection_one_top : ‖qiuProjection 1 ∞ 𝕜‖ = (3 / 2 : ℝ) := by
   apply le_antisymm

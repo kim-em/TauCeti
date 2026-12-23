@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of linear actions on finite-dimensional normed spaces
 
-Let `G` act on a finite-dimensional normed space `M` over a complete nontrivially normed field
-`𝕜`, by additive maps commuting with the scalars. Each `g` then acts by a continuous linear
-operator `T g`, and on a finite-dimensional space a family of operators is continuous in the
-operator norm as soon as each of its applications is (Mathlib's `continuous_clm_apply`). So if every
-orbit map `g ↦ g • v` is continuous, `g ↦ T g` is continuous, and the action `(g, v) ↦ T g v` is
-jointly continuous.
+Let $`G` act on a finite-dimensional normed space $`M` over a complete nontrivially normed field
+$`\mathbb{k}`, by additive maps commuting with the scalars. Each $`g` then acts by a continuous
+linear operator $`T g`, and on a finite-dimensional space a family of operators is continuous in the
+operator norm as soon as each of its applications is (Mathlib's {name}`continuous_clm_apply`). So if
+every orbit map $`g \mapsto g \cdot v` is continuous, $`g \mapsto T g` is continuous, and the action
+$`(g, v) \mapsto T g v` is jointly continuous.
 
 ## Main results
 
-* `TauCeti.continuousSMul_of_continuous_smul_apply`: a linear action on a finite-dimensional
-  normed space with continuous orbit maps is jointly continuous.
+* {forward}`TauCeti.continuousSMul_of_continuous_smul_apply`: a linear action on a
+  finite-dimensional normed space with continuous orbit maps is jointly continuous.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **A linear action on a finite-dimensional normed space with continuous orbit maps is jointly
-continuous**: if `g ↦ g • v` is continuous for every `v`, then so is `(g, v) ↦ g • v`. -/
+/-- *A linear action on a finite-dimensional normed space with continuous orbit maps is jointly
+continuous*: if $`g \mapsto g \cdot v` is continuous for every $`v`, then so is
+$`(g, v) \mapsto g \cdot v`. -/
 theorem continuousSMul_of_continuous_smul_apply (𝕜 : Type*) {G M : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [TopologicalSpace G] [NormedAddCommGroup M]
     [NormedSpace 𝕜 M] [FiniteDimensional 𝕜 M] [DistribSMul G M] [SMulCommClass G 𝕜 M]

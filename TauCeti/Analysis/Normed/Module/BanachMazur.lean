@@ -9,45 +9,51 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach–Mazur distance
 
-The Banach–Mazur distance between two normed spaces `E` and `F` is
-`d(E, F) = inf ‖T‖ ‖T⁻¹‖`, the infimum over continuous linear equivalences `T : E ≃L[𝕜] F`.
-It measures how far `E` and `F` are from being isometric, and is the distance used to compare
-finite-dimensional spaces with Euclidean spaces in the local theory of Banach spaces.
+The Banach–Mazur distance between two normed spaces $`E` and $`F` is
+$`d(E, F) = \inf \|T\| \|T^{-1}\|`, the infimum over continuous linear equivalences $`T` from $`E`
+to $`F` over $`\Bbbk`. It measures how far $`E` and $`F` are from being isometric, and is the
+distance used to compare finite-dimensional spaces with Euclidean spaces in the local theory of
+Banach spaces.
 
-The definition and basic properties also apply to seminormed spaces. Lower bounds by `1`
+The definition and basic properties also apply to seminormed spaces. Lower bounds by $`1`
 require a nontrivial topology, since a nonzero space can have an identically zero seminorm.
 
-`TauCeti.banachMazurDist 𝕜 E F` is this infimum, as a real number. When `E` and `F` are not
-isomorphic the infimum is over the empty set and its value is the junk value `0`; two
-finite-dimensional normed spaces over a complete field are isomorphic exactly when they have the
-same dimension (`FiniteDimensional.nonempty_continuousLinearEquiv_iff_finrank_eq`).
+{forward}`TauCeti.banachMazurDist` applied to 𝕜, $`E` and $`F` is this infimum, as a real number.
+When $`E` and $`F` are not isomorphic the infimum is over the empty set and its value is the junk
+value $`0`; two finite-dimensional normed spaces over a complete field are isomorphic exactly when
+they have the same dimension
+({name}`FiniteDimensional.nonempty_continuousLinearEquiv_iff_finrank_eq`).
 
 ## Main results
 
-* `TauCeti.banachMazurDist_comm`: the distance is symmetric.
-* `TauCeti.banachMazurDist_triangle`: the multiplicative triangle inequality
-  `d(E, G) ≤ d(E, F) d(F, G)`, when `E` and `F` are isomorphic.
-* `TauCeti.one_le_banachMazurDist`: between isomorphic spaces with nontrivial topology the
-  distance is at least `1`.
-* `LinearIsometryEquiv.banachMazurDist_congr_left` and
-  `LinearIsometryEquiv.banachMazurDist_congr_right`: the distance is invariant under replacing
-  either space by an isometric copy.
-* `TauCeti.exists_norm_mul_norm_symm_eq_banachMazurDist`: over a locally compact field, the
+* {forward}`TauCeti.banachMazurDist_comm`: the distance is symmetric.
+* {forward}`TauCeti.banachMazurDist_triangle`: the multiplicative triangle inequality
+  $`d(E, G) \le d(E, F) d(F, G)`, when $`E` and $`F` are isomorphic.
+* {forward}`TauCeti.one_le_banachMazurDist`: between isomorphic spaces with nontrivial topology the
+  distance is at least $`1`.
+* {forward}`LinearIsometryEquiv.banachMazurDist_congr_left` and
+  {forward}`LinearIsometryEquiv.banachMazurDist_congr_right`: the distance is invariant under
+  replacing either space by an isometric copy.
+* {forward}`TauCeti.exists_norm_mul_norm_symm_eq_banachMazurDist`: over a locally compact field, the
   infimum is attained between isomorphic finite-dimensional normed spaces.
-* `TauCeti.banachMazurDist_eq_one_iff`: over `ℝ` or `ℂ`, two nonzero finite-dimensional spaces
-  are at distance one exactly when they are isometric.
+* {forward}`TauCeti.banachMazurDist_eq_one_iff`: over $`\mathbb{R}` or $`\mathbb{C}`, two nonzero
+  finite-dimensional spaces are at distance one exactly when they are isometric.
 
-Over a general locally compact field the last statement fails, since the norms of scalars need
-not fill out the positive reals: rescaling the norm of a field such as `ℚ_[p]` by a factor that is
-not the norm of a scalar gives a space at distance one from `ℚ_[p]` but not isometric to it.
+Over a general locally compact field the last statement fails, since the norms of scalars need not
+fill out the positive reals: rescaling the norm of a field such as $`\mathbb{Q}_p` by a factor that
+is not the norm of a scalar gives a space at distance one from $`\mathbb{Q}_p` but not isometric to
+it.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 12.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 12.
 -/
 
 public section
@@ -63,13 +69,13 @@ section Definition
 variable [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The **Banach–Mazur distance** between seminormed spaces `E` and `F`: the infimum of
-`‖T‖ * ‖T⁻¹‖` over all continuous linear equivalences `T : E ≃L[𝕜] F`. It takes the junk value
-`0` when there is no such equivalence. -/
+/-- The *Banach–Mazur distance* between seminormed spaces {lean}`E` and {lean}`F`: the infimum of
+$`\|T\| \cdot \|T^{-1}\|` over all continuous linear equivalences $`T` from $`E` to $`F` over
+$`\Bbbk`. It takes the junk value $`0` when there is no such equivalence. -/
 noncomputable def banachMazurDist : ℝ :=
   ⨅ T : E ≃L[𝕜] F, ‖(T : E →L[𝕜] F)‖ * ‖(T.symm : F →L[𝕜] E)‖
 
-/-- The defining formula of `banachMazurDist`, as an infimum over continuous linear
+/-- The defining formula of {name}`banachMazurDist`, as an infimum over continuous linear
 equivalences. -/
 theorem banachMazurDist_def :
     banachMazurDist 𝕜 E F = ⨅ T : E ≃L[𝕜] F, ‖(T : E →L[𝕜] F)‖ * ‖(T.symm : F →L[𝕜] E)‖ :=
@@ -92,7 +98,7 @@ private theorem bddBelow_range_norm_mul_norm_symm :
 theorem banachMazurDist_nonneg : 0 ≤ banachMazurDist 𝕜 E F :=
   Real.iInf_nonneg fun _ ↦ by positivity
 
-/-- Without continuous linear equivalences, the Banach–Mazur distance takes the junk value `0`. -/
+/-- Without continuous linear equivalences, the Banach–Mazur distance takes the junk value $`0`. -/
 theorem banachMazurDist_of_isEmpty [IsEmpty (E ≃L[𝕜] F)] : banachMazurDist 𝕜 E F = 0 :=
   Real.iInf_of_isEmpty _
 
@@ -102,14 +108,14 @@ theorem banachMazurDist_le (T : E ≃L[𝕜] F) :
   ciInf_le bddBelow_range_norm_mul_norm_symm T
 
 /-- Lower bounds for the Banach–Mazur distance between isomorphic spaces are the common lower
-bounds of `‖T‖ * ‖T⁻¹‖`. -/
+bounds of $`\|T\| \cdot \|T^{-1}\|`. -/
 theorem le_banachMazurDist_iff [Nonempty (E ≃L[𝕜] F)] {r : ℝ} :
     r ≤ banachMazurDist 𝕜 E F ↔
       ∀ T : E ≃L[𝕜] F, r ≤ ‖(T : E →L[𝕜] F)‖ * ‖(T.symm : F →L[𝕜] E)‖ :=
   le_ciInf_iff bddBelow_range_norm_mul_norm_symm
 
-/-- The Banach–Mazur distance between isomorphic spaces is less than `r` exactly when some
-continuous linear equivalence has `‖T‖ * ‖T⁻¹‖ < r`. -/
+/-- The Banach–Mazur distance between isomorphic spaces is less than {lean}`r` exactly when some
+continuous linear equivalence has $`\|T\| \cdot \|T^{-1}\| < r`. -/
 theorem banachMazurDist_lt_iff [Nonempty (E ≃L[𝕜] F)] {r : ℝ} :
     banachMazurDist 𝕜 E F < r ↔
       ∃ T : E ≃L[𝕜] F, ‖(T : E →L[𝕜] F)‖ * ‖(T.symm : F →L[𝕜] E)‖ < r :=
@@ -121,8 +127,8 @@ theorem banachMazurDist_comm : banachMazurDist 𝕜 E F = banachMazurDist 𝕜 F
     ContinuousLinearEquiv.symm_symm, ContinuousLinearEquiv.symm_symm⟩ fun T ↦ by
       simp [mul_comm]
 
-/-- The **multiplicative triangle inequality** for the Banach–Mazur distance when `E` and `F`
-are isomorphic. If `F` and `G` are not isomorphic, both sides vanish. -/
+/-- The *multiplicative triangle inequality* for the Banach–Mazur distance when {lean}`E` and
+{lean}`F` are isomorphic. If {lean}`F` and {lean}`G` are not isomorphic, both sides vanish. -/
 theorem banachMazurDist_triangle (h : Nonempty (E ≃L[𝕜] F)) :
     banachMazurDist 𝕜 E G ≤ banachMazurDist 𝕜 E F * banachMazurDist 𝕜 F G := by
   rcases isEmpty_or_nonempty (F ≃L[𝕜] G) with hFG | hFG
@@ -145,14 +151,14 @@ theorem banachMazurDist_triangle (h : Nonempty (E ≃L[𝕜] F)) :
     _ = _ := by ring
 
 /-- Between isomorphic spaces with nontrivial topology, the Banach–Mazur distance is at
-least `1`. -/
+least $`1`. -/
 theorem one_le_banachMazurDist [NontrivialTopology E] (h : Nonempty (E ≃L[𝕜] F)) :
     1 ≤ banachMazurDist 𝕜 E F := by
   refine le_banachMazurDist_iff.2 fun T ↦ ?_
   calc (1 : ℝ) = ‖(T.symm : F →L[𝕜] E).comp (T : E →L[𝕜] F)‖ := by simp
     _ ≤ _ := (ContinuousLinearMap.opNorm_comp_le _ _).trans_eq (mul_comm _ _)
 
-/-- A space with nontrivial topology is at Banach–Mazur distance `1` from itself. -/
+/-- A space with nontrivial topology is at Banach–Mazur distance $`1` from itself. -/
 @[simp]
 theorem banachMazurDist_self [NontrivialTopology E] : banachMazurDist 𝕜 E E = 1 :=
   le_antisymm ((banachMazurDist_le (ContinuousLinearEquiv.refl 𝕜 E)).trans_eq (by simp))
@@ -170,14 +176,14 @@ variable {𝕜 E F : Type*} {E' : Type*} [NontriviallyNormedField 𝕜] [Seminor
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup E']
   [NormedSpace 𝕜 E']
 
-/-- Isometric spaces are at Banach–Mazur distance at most `1`. -/
+/-- Isometric spaces are at Banach–Mazur distance at most $`1`. -/
 theorem banachMazurDist_le_one (e : E ≃ₗᵢ[𝕜] F) : banachMazurDist 𝕜 E F ≤ 1 :=
   (banachMazurDist_le e.toContinuousLinearEquiv).trans <|
     (mul_le_mul e.toLinearIsometry.norm_toContinuousLinearMap_le
       e.symm.toLinearIsometry.norm_toContinuousLinearMap_le (norm_nonneg _) zero_le_one).trans_eq
       (one_mul 1)
 
-/-- Isometric spaces with nontrivial topology are at Banach–Mazur distance `1`. -/
+/-- Isometric spaces with nontrivial topology are at Banach–Mazur distance $`1`. -/
 theorem banachMazurDist_eq_one [NontrivialTopology E] (e : E ≃ₗᵢ[𝕜] F) :
     banachMazurDist 𝕜 E F = 1 :=
   le_antisymm e.banachMazurDist_le_one (one_le_banachMazurDist ⟨e.toContinuousLinearEquiv⟩)
@@ -208,8 +214,8 @@ section Attained
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The set of mutually inverse pairs `(A, B)` with `‖A‖ ≤ 1` and `‖B‖ ≤ r` is compact when
-`E →L[𝕜] F` and `F →L[𝕜] E` are proper spaces. -/
+/-- The set of mutually inverse pairs $`(A, B)` with $`\|A\| \le 1` and $`\|B\| \le r` is compact
+when {lean}`E →L[𝕜] F` and {lean}`F →L[𝕜] E` are proper spaces. -/
 private theorem isCompact_inverse_pairs [ProperSpace (E →L[𝕜] F)] [ProperSpace (F →L[𝕜] E)]
     (r : ℝ) : IsCompact ((Metric.closedBall (0 : E →L[𝕜] F) 1 ×ˢ
         Metric.closedBall (0 : F →L[𝕜] E) r) ∩
@@ -218,8 +224,9 @@ private theorem isCompact_inverse_pairs [ProperSpace (E →L[𝕜] F)] [ProperSp
   exact (isClosed_eq (continuous_fst.clm_comp continuous_snd) continuous_const).inter
     (isClosed_eq (continuous_snd.clm_comp continuous_fst) continuous_const)
 
-/-- If `1 < ‖c‖` and the equivalence `T` satisfies `‖T‖ * ‖T⁻¹‖ ≤ P`, then there is a mutually
-inverse pair `(A, B)` with `‖A‖ ≤ 1`, `‖B‖ ≤ ‖c‖ * P` and `‖A‖ * ‖B‖ = ‖T‖ * ‖T⁻¹‖`. -/
+/-- If $`1 < \|c\|` and the equivalence {lean}`T` satisfies $`\|T\| \cdot \|T^{-1}\| \le P`, then
+there is a mutually inverse pair $`(A, B)` with $`\|A\| \le 1`, $`\|B\| \le \|c\| \cdot P` and
+$`\|A\| \cdot \|B\| = \|T\| \cdot \|T^{-1}\|`. -/
 private theorem exists_mem_inverse_pairs_of_norm_mul_norm_symm_le {c : 𝕜} (hc : 1 < ‖c‖)
     {P : ℝ} (T : E ≃L[𝕜] F) (hT : ‖(T : E →L[𝕜] F)‖ * ‖(T.symm : F →L[𝕜] E)‖ ≤ P) :
     ∃ p ∈ ((Metric.closedBall (0 : E →L[𝕜] F) 1 ×ˢ
@@ -277,7 +284,7 @@ section RCLike
 variable [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F]
 
-/-- Two nonzero finite-dimensional real or complex normed spaces are at Banach–Mazur distance `1`
+/-- Two nonzero finite-dimensional real or complex normed spaces are at Banach–Mazur distance $`1`
 if and only if they are isometric. -/
 theorem banachMazurDist_eq_one_iff [FiniteDimensional 𝕜 E] [Nontrivial E] :
     banachMazurDist 𝕜 E F = 1 ↔ Nonempty (E ≃ₗᵢ[𝕜] F) := by

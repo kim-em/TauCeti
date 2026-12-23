@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factoring a null family over `ℝ` or `ℂ`
+# Factoring a null family over $`\mathbb{R}` or $`\mathbb{C}`
 
-A family tending to zero in a normed space over `𝕜 = ℝ` or `ℂ` is the product of a scalar family
-and a vector family that both tend to zero. Taking square roots of the norms splits the decay
-evenly between the two factors.
+A family tending to zero in a normed space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is the
+product of a scalar family and a vector family that both tend to zero. Taking square roots of the
+norms splits the decay evenly between the two factors.
 
 ## Main statements
 
-* `TauCeti.exists_smul_eq_of_tendsto_zero`: a null family is a null scalar family times a null
-  vector family.
+* {forward}`TauCeti.exists_smul_eq_of_tendsto_zero`: a null family is a null scalar family times a
+  null vector family.
 -/
 
 public section

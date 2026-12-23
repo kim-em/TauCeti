@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.Bases
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about generalized Schauder bases
@@ -22,18 +25,20 @@ index, not only along the filter of the basis. Precomposing a continuous functio
 projection, or with an initial projection of a classical Schauder basis, gives a finite linear
 combination of coordinate functionals.
 
-An unconditional basis indexed by `ℕ` is also a classical Schauder basis: convergence along the
-net of all finite sets implies convergence along initial segments. Conversely, any generalized
-Schauder basis whose expansion converges unconditionally defines an unconditional basis; a uniform
-bound on finite coordinate projections suffices for unconditional convergence whenever the summation
-filter is nontrivial, and characterizes it in a Banach space
-(`GeneralSchauderBasis.forall_hasSum_iff_exists_forall_norm_proj_le`). The conversions
-`UnconditionalSchauderBasis.toSchauderBasis` and
-`GeneralSchauderBasis.toUnconditionalSchauderBasis` keep the basis vectors and coordinate
+An unconditional basis indexed by $`\mathbb{N}` is also a classical Schauder basis: convergence
+along the net of all finite sets implies convergence along initial segments. Conversely, any
+generalized Schauder basis whose expansion converges unconditionally defines an unconditional basis;
+a uniform bound on finite coordinate projections suffices for unconditional convergence whenever the
+summation filter is nontrivial, and characterizes it in a Banach space
+({forward}`GeneralSchauderBasis.forall_hasSum_iff_exists_forall_norm_proj_le`). The conversions
+{forward}`UnconditionalSchauderBasis.toSchauderBasis` and
+{forward}`GeneralSchauderBasis.toUnconditionalSchauderBasis` keep the basis vectors and coordinate
 functionals, so the classical theory of shrinking and boundedly complete bases applies to
-unconditional bases such as the coordinate bases of `c₀` and `ℓᵖ` and the Haar basis of `Lᵖ`.
+unconditional bases such as the coordinate bases of $`c_0` and $`\mathcal{l}^p` and the Haar basis
+of $`L^p`.
 
-The conversion follows Mathlib's `HilbertBasis.toSchauderBasis`.
+The conversion follows Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.l2Space")}`HilbertBasis.toSchauderBasis`.
 -/
 
 public section
@@ -84,21 +89,25 @@ protected def toUnconditionalSchauderBasis
   ortho := b.ortho
   expansion := hexp
 
-/-- The basis vectors of `toUnconditionalSchauderBasis` are the original basis vectors. -/
+/-- The basis vectors of
+{name (full := GeneralSchauderBasis.toUnconditionalSchauderBasis)}`toUnconditionalSchauderBasis` are
+the original basis vectors. -/
 @[simp]
 theorem coe_toUnconditionalSchauderBasis (hexp : ∀ x, HasSum (fun i ↦ b.coord i x • b i) x) :
     ⇑(b.toUnconditionalSchauderBasis hexp) = ⇑b :=
   (rfl)
 
-/-- The coordinate functionals of `toUnconditionalSchauderBasis` are the original coordinate
-functionals. -/
+/-- The coordinate functionals of
+{name (full := GeneralSchauderBasis.toUnconditionalSchauderBasis)}`toUnconditionalSchauderBasis` are
+the original coordinate functionals. -/
 @[simp]
 theorem toUnconditionalSchauderBasis_coord (hexp : ∀ x, HasSum (fun i ↦ b.coord i x • b i) x) :
     (b.toUnconditionalSchauderBasis hexp).coord = b.coord :=
   (rfl)
 
-/-- The finite coordinate projections of `toUnconditionalSchauderBasis` are the original finite
-coordinate projections. -/
+/-- The finite coordinate projections of
+{name (full := GeneralSchauderBasis.toUnconditionalSchauderBasis)}`toUnconditionalSchauderBasis` are
+the original finite coordinate projections. -/
 @[simp]
 theorem toUnconditionalSchauderBasis_proj (hexp : ∀ x, HasSum (fun i ↦ b.coord i x • b i) x)
     (A : Finset β) :
@@ -113,7 +122,8 @@ theorem forall_hasSum_iff_exists_forall_norm_proj_le [L.NeBot] [CompleteSpace X]
   ⟨fun h ↦ by simpa using (b.toUnconditionalSchauderBasis h).exists_norm_proj_le,
     fun ⟨_, hC⟩ ↦ b.hasSum_of_forall_norm_proj_le hC⟩
 
-/-- A coordinate of a finite sum over a set containing `i` is the prescribed coefficient of `i`. -/
+/-- A coordinate of a finite sum over a set containing {lean}`i` is the prescribed coefficient of
+{lean}`i`. -/
 -- Normalize before the generic map-of-sum simp lemma expands the coordinate application.
 @[simp 1100]
 theorem coord_sum (a : β → 𝕜) {i : β} {s : Finset β} (hi : i ∈ s) :
@@ -127,10 +137,11 @@ theorem comp_proj_eq_sum (f : StrongDual 𝕜 X) (A : Finset β) :
   ext x
   simp [proj_apply, mul_comm]
 
-/-- The `i`-th coordinate of a convergent basis series is its `i`-th coefficient. The series may
-converge along any nontrivial summation filter `L'` whose partial sums eventually contain `i`
-(that is, `i ∈ L'.support`), which need not be the filter `L` of the basis. For `L'` below `atTop`,
-such as `SummationFilter.conditional`, every index lies in the support by `simp`. -/
+/-- The {lean}`i`-th coordinate of a convergent basis series is its {lean}`i`-th coefficient. The
+series may converge along any nontrivial summation filter {lean}`L'` whose partial sums eventually
+contain {lean}`i` (that is, {lean}`i ∈ L'.support`), which need not be the filter {lean}`L` of the
+basis. For {lean}`L'` below {name}`atTop`, such as {name}`SummationFilter.conditional`, every index
+lies in the support by {tactic}`simp`. -/
 theorem coord_eq_of_hasSum {L' : SummationFilter β} [L'.NeBot] {a : β → 𝕜} {x : X}
     (h : HasSum (fun i ↦ a i • b i) x L') (i : β) (hi : i ∈ L'.support) :
     b.coord i x = a i :=
@@ -195,8 +206,8 @@ end General
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   (b : UnconditionalSchauderBasis ℕ 𝕜 X)
 
-/-- An unconditional basis indexed by `ℕ` is a classical Schauder basis, with the same basis
-vectors and coordinate functionals. -/
+/-- An unconditional basis indexed by $`\mathbb{N}` is a classical Schauder basis, with the same
+basis vectors and coordinate functionals. -/
 protected def toSchauderBasis : SchauderBasis 𝕜 X where
   basis := b
   coord := b.coord
@@ -227,8 +238,8 @@ theorem proj_toSchauderBasis (A : Finset ℕ) :
     GeneralSchauderBasis.proj b.toSchauderBasis A = b.proj A :=
   (rfl)
 
-/-- Converting an `ℕ`-indexed unconditional basis to a classical Schauder basis and back recovers
-the unconditional basis. -/
+/-- Converting an $`\mathbb{N}`-indexed unconditional basis to a classical Schauder basis and back
+recovers the unconditional basis. -/
 @[simp]
 theorem toUnconditionalSchauderBasis_toSchauderBasis
     (hexp : ∀ x, HasSum (fun i ↦ b.toSchauderBasis.coord i x • b.toSchauderBasis i) x) :

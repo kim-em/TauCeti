@@ -9,36 +9,41 @@ public import TauCeti.Analysis.Normed.Module.Bases.ModelSpace
 public import TauCeti.Topology.Algebra.Module.Span
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Topology.Algebra.Module.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous splitting for Banach spaces of countable type
 
-Let `K` be a complete nontrivially normed field and `E` an ultrametric Banach space over `K` of
-countable type, that is, some sequence `v : ℕ → E` has dense span. Then every closed subspace of
-`E` has a closed complement, and short exact sequences out of `E` split continuously:
+Let $`K` be a complete nontrivially normed field and $`E` an ultrametric Banach space over $`K` of
+countable type, that is, some sequence $`v : \mathbb{N} \to E` has dense span. Then every closed
+subspace of $`E` has a closed complement, and short exact sequences out of $`E` split continuously:
 
-* `ContinuousLinearMap.HasRightInverse.of_surjective_of_dense_span`: every continuous linear
-  surjection `q : E →L[K] N` onto a Banach space has a continuous linear section, in the sense of
-  Mathlib's `ContinuousLinearMap.HasRightInverse`.
-* `Submodule.closedComplemented_of_isClosed_of_dense_span`: every closed subspace of `E` is
-  continuously complemented, in the sense of Mathlib's `Submodule.ClosedComplemented`.
-* `TauCeti.exists_continuousLinearEquiv_prod_of_countableType`: for an embedding `i : M →L[K] E`
-  and a surjection `q : E →L[K] N` onto a Banach space with `range i = ker q`, there is a continuous
-  linear equivalence `d : E ≃L[K] M × N` with `d (i m) = (m, 0)` and `(d x).2 = q x`.
+* {forward}`ContinuousLinearMap.HasRightInverse.of_surjective_of_dense_span`: every continuous
+  linear surjection $`q`, a continuous $`K`-linear map from $`E` to $`N`, onto a Banach space has a
+  continuous linear section, in the sense of Mathlib's {name}`ContinuousLinearMap.HasRightInverse`.
+* {forward}`Submodule.closedComplemented_of_isClosed_of_dense_span`: every closed subspace of $`E`
+  is continuously complemented, in the sense of Mathlib's {name}`Submodule.ClosedComplemented`.
+* {forward}`TauCeti.exists_continuousLinearEquiv_prod_of_countableType`: for an embedding $`i`, a
+  continuous $`K`-linear map from $`M` to $`E`, and a surjection $`q`, a continuous $`K`-linear map
+  from $`E` to $`N`, onto a Banach space with $`\operatorname{range}(i) = \ker(q)`, there is a
+  continuous linear equivalence $`d` over $`K` from $`E` to $`M \times N` with $`d(i(m)) = (m, 0)`
+  and $`(d(x))_2 = q(x)`.
 
-The quotient `E ⧸ ker q` is again an ultrametric Banach space of countable type, hence potentially
-orthonormalisable (`TauCeti.isPotentiallyONable_of_dense_span`). By the bounded inverse theorem it
-is continuously linearly equivalent to `N`, and the lifting property of modules with property (Pr)
-(`TauCeti.HasPr.lifting_property`) turns that equivalence into a section of `q`. Neither a discrete
-valuation on `K` nor an ultrametric norm on `N` is needed, and `M` may be any topological
-`K`-module.
+The quotient $`E / \ker q` is again an ultrametric Banach space of countable type, hence potentially
+orthonormalisable ({name}`TauCeti.isPotentiallyONable_of_dense_span`). By the bounded inverse
+theorem it is continuously linearly equivalent to $`N`, and the lifting property of modules with
+property (Pr) ({name}`TauCeti.HasPr.lifting_property`) turns that equivalence into a section of
+$`q`. Neither a discrete valuation on $`K` nor an ultrametric norm on $`N` is needed, and $`M` may
+be any topological $`K`-module.
 
 ## References
 
 * C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued
   Fields*, Cambridge Studies in Advanced Mathematics 119, Cambridge University Press, 2010,
   Chapter 2.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §2.7.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §2.7.
 -/
 
 public section
@@ -49,8 +54,8 @@ variable {K E N : Type*} [NontriviallyNormedField K] [CompleteSpace K]
   [NormedAddCommGroup E] [NormedSpace K E] [IsUltrametricDist E] [CompleteSpace E]
   [NormedAddCommGroup N] [NormedSpace K N] [CompleteSpace N]
 
-/-- **Continuous sections over spaces of countable type**: over a complete nontrivially normed
-field, every continuous linear surjection `q : E →L[K] N` from an ultrametric Banach space of
+/-- *Continuous sections over spaces of countable type*: over a complete nontrivially normed
+field, every continuous linear surjection {lean}`q : E →L[K] N` from an ultrametric Banach space of
 countable type onto a Banach space has a continuous linear right inverse. -/
 theorem ContinuousLinearMap.HasRightInverse.of_surjective_of_dense_span {q : E →L[K] N}
     (hq : Function.Surjective q) {v : ℕ → E} (hv : Dense (span K (range v) : Set E)) :
@@ -67,9 +72,9 @@ theorem ContinuousLinearMap.HasRightInverse.of_surjective_of_dense_span {q : E �
   obtain ⟨g, hg⟩ := hpr.lifting_property q φ hq
   exact ⟨g.comp (φ.symm : N →L[K] E ⧸ q.ker), fun y ↦ by simpa using congr($hg (φ.symm y))⟩
 
-/-- **Closed subspaces of spaces of countable type are complemented**: over a complete nontrivially
-normed field, every closed subspace `D` of an ultrametric Banach space of countable type has a
-closed complement, that is, there is a continuous linear projection of the space onto `D`. -/
+/-- *Closed subspaces of spaces of countable type are complemented*: over a complete nontrivially
+normed field, every closed subspace {lean}`D` of an ultrametric Banach space of countable type has a
+closed complement, that is, there is a continuous linear projection of the space onto {lean}`D`. -/
 theorem Submodule.closedComplemented_of_isClosed_of_dense_span (D : Submodule K E)
     (hD : IsClosed (D : Set E)) {v : ℕ → E} (hv : Dense (span K (range v) : Set E)) :
     D.ClosedComplemented := by
@@ -79,11 +84,11 @@ theorem Submodule.closedComplemented_of_isClosed_of_dense_span (D : Submodule K 
 
 namespace TauCeti
 
-/-- **Strict short exact sequences out of a space of countable type split**: over a complete
-nontrivially normed field, let `E` be an ultrametric Banach space of countable type, let
-`i : M →L[K] E` be an embedding and `q : E →L[K] N` a surjection onto a Banach space with
-`range i = ker q`. Then there is a continuous linear equivalence `d : E ≃L[K] M × N` with
-`d (i m) = (m, 0)` and `(d x).2 = q x`. -/
+/-- *Strict short exact sequences out of a space of countable type split*: over a complete
+nontrivially normed field, let {lean}`E` be an ultrametric Banach space of countable type, let
+{lean}`i : M →L[K] E` be an embedding and {lean}`q : E →L[K] N` a surjection onto a Banach space
+with $`\operatorname{range}(i) = \ker(q)`. Then there is a continuous linear equivalence $`d` over
+$`K` from $`E` to $`M \times N` with $`d(i(m)) = (m, 0)` and $`(d(x))_2 = q(x)`. -/
 theorem exists_continuousLinearEquiv_prod_of_countableType {M : Type*} [AddCommGroup M]
     [Module K M] [TopologicalSpace M] {v : ℕ → E} (hv : Dense (span K (range v) : Set E))
     (i : M →L[K] E) (q : E →L[K] N) (hi : IsEmbedding i) (hq : Function.Surjective q)

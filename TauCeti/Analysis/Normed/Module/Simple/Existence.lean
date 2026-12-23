@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.Analysis.Normed.Module.Quotient
 
+set_option doc.verso true
+
 /-!
 # Banach norms on algebraic simple modules
 
@@ -24,9 +26,9 @@ annihilators. The construction retains the given scalar and algebra actions.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5 and §2.6.
-* The algebraic realization is Mathlib's `isSimpleModule_iff_quot_maximal`;
-  closedness is `Ideal.IsMaximal.isClosed`.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5 and §2.6.
+* The algebraic realization is Mathlib's {name}`isSimpleModule_iff_quot_maximal`;
+  closedness is {name}`Ideal.IsMaximal.isClosed`.
 -/
 
 public section

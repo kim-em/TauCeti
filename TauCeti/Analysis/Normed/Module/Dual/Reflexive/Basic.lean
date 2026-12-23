@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 import TauCeti.Analysis.LocallyConvex.Transpose
 import TauCeti.Analysis.Normed.Module.Annihilator
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexivity and the continuous dual
@@ -18,39 +21,40 @@ A normed space is reflexive when its canonical map into the continuous bidual is
 surjective. This file proves that finite-dimensional spaces are reflexive, that reflexivity
 passes to the continuous dual, that the converse holds for Banach spaces, and that bounded
 linear equivalences preserve reflexivity. Reflexivity is expressed directly as surjectivity of
-`NormedSpace.inclusionInDoubleDual`.
+{name}`NormedSpace.inclusionInDoubleDual`.
 
 The forward implication needs no completeness. Reflexivity itself implies completeness
 over real or complex scalars. Completeness is essential in the reverse implication:
 a proper dense subspace of a Hilbert space can have a reflexive continuous dual.
 
-The converse uses `ContinuousLinearMap.surjective_of_norm_le_norm_comp`, the
-surjectivity criterion for an operator whose adjoint is bounded below. The bidual
-isometry is Mathlib's `NormedSpace.inclusionInDoubleDualLi`. Through it, every bounded bilinear
-form on `E* × E` over a reflexive space `E` is `(f, x) ↦ f (T x)` for an operator `T` of no larger
-norm (`TauCeti.exists_apply_eq_and_norm_le_of_surjective_inclusionInDoubleDual`). Hahn–Banach
-and the same isometry give the lifting used for saddle-point problems: if the transpose of a
-bounded bilinear form `B : E →L[𝕜] F⋆` on a reflexive space `E` satisfies the inf-sup condition
-`β ‖q‖ ≤ ‖B.flip q‖`, then `B` is onto `F⋆` with `β ‖u‖ ≤ ‖B u‖` for a suitable preimage `u`
-(`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`). Its converse, that a form
-on a Banach space that is onto `F⋆` satisfies an inf-sup condition, needs no reflexivity and is
-`ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective` in
-`TauCeti.Analysis.Normed.Module.Dual.Adjoint`. Dually, when that
-transpose has closed range, its range is exactly the annihilator of `ker B`
-(`TauCeti.range_flip_eq_orthogonalBilin_ker`). With the roles of the spaces exchanged, when `E` is
-complete, `B` has closed range and `F` is reflexive, the closed-range theorem shows that every
-functional on `E` vanishing on `ker B` is `B (·) q` for some `q ∈ F`
-(`ContinuousLinearMap.exists_flip_eq_of_isClosed_range`); in particular, this holds when `B` is
-surjective (`ContinuousLinearMap.exists_flip_eq_of_surjective`).
+The converse uses {name}`ContinuousLinearMap.surjective_of_norm_le_norm_comp`, the surjectivity
+criterion for an operator whose adjoint is bounded below. The bidual isometry is Mathlib's
+{name}`NormedSpace.inclusionInDoubleDualLi`. Through it, every bounded bilinear form on
+$`E^* \times E` over a reflexive space $`E` is $`(f, x) \mapsto f(T(x))` for an operator $`T` of no
+larger norm ({forward}`TauCeti.exists_apply_eq_and_norm_le_of_surjective_inclusionInDoubleDual`).
+Hahn–Banach and the same isometry give the lifting used for saddle-point problems: if the transpose
+of a bounded bilinear form $`B`, a continuous $`\Bbbk`-linear map from $`E` to $`F^\star`, on a
+reflexive space $`E` satisfies the inf-sup condition $`\beta \|q\| \le \|B(\cdot)\, q\|`, then $`B`
+is onto $`F^\star` with $`\beta \|u\| \le \|B u\|` for a suitable preimage $`u`
+({forward}`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`). Its converse, that a
+form on a Banach space that is onto $`F^\star` satisfies an inf-sup condition, needs no reflexivity
+and is {name}`ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective` in
+{module}`TauCeti.Analysis.Normed.Module.Dual.Adjoint`. Dually, when that transpose has closed range,
+its range is exactly the annihilator of $`\ker B`
+({forward}`TauCeti.range_flip_eq_orthogonalBilin_ker`). With the roles of the spaces exchanged, when
+$`E` is complete, $`B` has closed range and $`F` is reflexive, the closed-range theorem shows that
+every functional on $`E` vanishing on $`\ker B` is $`B (\cdot) q` for some $`q \in F`
+({forward}`ContinuousLinearMap.exists_flip_eq_of_isClosed_range`); in particular, this holds when
+$`B` is surjective ({forward}`ContinuousLinearMap.exists_flip_eq_of_surjective`).
 
-Finally, `LinearIsometry.surjective_of_surjective_inclusionInDoubleDual` is the standard
+Finally, {forward}`LinearIsometry.surjective_of_surjective_inclusionInDoubleDual` is the standard
 surjectivity criterion for representing the dual of a reflexive space: a linear isometry from a
 Banach space into the continuous dual of a reflexive space is onto when its functionals separate
 points.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.6.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.6.
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021, Lemmas C.40 and C.42 (the lifting under an inf-sup condition).
 -/
@@ -85,7 +89,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
 /-- A finite-dimensional normed space is reflexive: every functional on the continuous dual is a
-functional on the algebraic dual, which is evaluation at a point (`Module.bijective_dual_eval`). -/
+functional on the algebraic dual, which is evaluation at a point
+({name}`Module.bijective_dual_eval`). -/
 theorem surjective_inclusionInDoubleDual_of_finiteDimensional :
     Surjective (inclusionInDoubleDual 𝕜 E) := by
   intro χ
@@ -97,28 +102,29 @@ theorem surjective_inclusionInDoubleDual_of_finiteDimensional :
 
 variable (𝕜 E) in
 /-- Evaluation identifies a finite-dimensional normed space with its continuous double dual, as a
-topological linear isomorphism (`TauCeti.inclusionInDoubleDualEquiv_apply`). -/
+topological linear isomorphism ({forward}`TauCeti.inclusionInDoubleDualEquiv_apply`). -/
 noncomputable def inclusionInDoubleDualEquiv : E ≃L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E) :=
   let c : Module.Dual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E := LinearMap.toContinuousLinearMap
   LinearEquiv.toContinuousLinearEquiv (𝕜 := 𝕜) (E := E) (F := StrongDual 𝕜 (StrongDual 𝕜 E))
     ((Module.evalEquiv 𝕜 E).trans
       ((c.arrowCongr (LinearEquiv.refl 𝕜 𝕜)).trans LinearMap.toContinuousLinearMap))
 
-/-- The finite-dimensional double-dual equivalence is `NormedSpace.inclusionInDoubleDual`. -/
+/-- The finite-dimensional double-dual equivalence is {name}`NormedSpace.inclusionInDoubleDual`. -/
 @[simp]
 theorem inclusionInDoubleDualEquiv_apply (x : E) :
     inclusionInDoubleDualEquiv 𝕜 E x = inclusionInDoubleDual 𝕜 E x := by
   ext f
   simp [inclusionInDoubleDualEquiv, dual_def]
 
-/-- The finite-dimensional double-dual equivalence extends `NormedSpace.inclusionInDoubleDual`. -/
+/-- The finite-dimensional double-dual equivalence extends
+{name}`NormedSpace.inclusionInDoubleDual`. -/
 @[simp]
 theorem toContinuousLinearMap_inclusionInDoubleDualEquiv :
     (inclusionInDoubleDualEquiv 𝕜 E).toContinuousLinearMap = inclusionInDoubleDual 𝕜 E :=
   ContinuousLinearMap.ext inclusionInDoubleDualEquiv_apply
 
-/-- The inverse of the finite-dimensional double-dual equivalence sends a functional `Φ` on the
-dual to the point at which every functional `f` takes the value `Φ f`. -/
+/-- The inverse of the finite-dimensional double-dual equivalence sends a functional {lean}`Φ` on
+the dual to the point at which every functional {lean}`f` takes the value {lean}`Φ f`. -/
 @[simp]
 theorem apply_inclusionInDoubleDualEquiv_symm (Φ : StrongDual 𝕜 (StrongDual 𝕜 E))
     (f : StrongDual 𝕜 E) : f ((inclusionInDoubleDualEquiv 𝕜 E).symm Φ) = Φ f := by
@@ -144,9 +150,9 @@ section Bilinear
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- On a reflexive space `E`, every bounded bilinear form `B` on `E* × E` has the form
-`(f, x) ↦ f (T x)` for an operator `T` on `E` with `‖T‖ ≤ ‖B‖`: `T x` is the vector whose
-evaluation map is `B (·) x`. -/
+/-- On a reflexive space {lean}`E`, every bounded bilinear form {lean}`B` on $`E^* \times E` has the
+form $`(f, x) \mapsto f(T(x))` for an operator $`T` on {lean}`E` with $`\|T\| \le \|B\|`: $`T(x)` is
+the vector whose evaluation map is $`B (\cdot) x`. -/
 theorem exists_apply_eq_and_norm_le_of_surjective_inclusionInDoubleDual
     (hE : Surjective (inclusionInDoubleDual 𝕜 E)) (B : StrongDual 𝕜 E →L[𝕜] E →L[𝕜] 𝕜) :
     ∃ T : E →L[𝕜] E, (∀ f x, f (T x) = B f x) ∧ ‖T‖ ≤ ‖B‖ := by
@@ -165,10 +171,11 @@ theorem exists_apply_eq_and_norm_le_of_surjective_inclusionInDoubleDual
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Lifting under an inf-sup condition.** Let `B : E →L[𝕜] F⋆` be a bounded bilinear form on a
-reflexive space `E` whose transpose `q ↦ B (·) q` is bounded below, `β ‖q‖ ≤ ‖B.flip q‖` with
-`0 < β`. Then every `g ∈ F⋆` is `B u` for some `u` with `β ‖u‖ ≤ ‖g‖`. Only `E` need be
-reflexive, and no completeness is assumed. -/
+/-- *Lifting under an inf-sup condition.* Let $`B`, a continuous $`\Bbbk`-linear map from $`E` to
+$`F^\star`, be a bounded bilinear form on a reflexive space {lean}`E` whose transpose
+$`q \mapsto B (\cdot) q` is bounded below, $`\beta \|q\| \le \|B(\cdot)\, q\|` with $`0 < \beta`.
+Then every $`g \in F^\star` is $`B(u)` for some $`u` with $`\beta \|u\| \le \|g\|`. Only {lean}`E`
+need be reflexive, and no completeness is assumed. -/
 theorem exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip
     (hE : Surjective (inclusionInDoubleDual 𝕜 E)) (B : E →L[𝕜] StrongDual 𝕜 F) {β : ℝ}
     (hβ : 0 < β) (hB : ∀ q, β * ‖q‖ ≤ ‖B.flip q‖) (g : StrongDual 𝕜 F) :
@@ -196,11 +203,11 @@ theorem exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip
   · rw [← le_div_iff₀' hβ, ← (inclusionInDoubleDualLi 𝕜 (E := E)).norm_map u]
     exact hΦn.trans_le (LinearMap.mkContinuous_norm_le _ (by positivity) _)
 
-/-- **Range of the transpose of a bilinear form.** Let `B : E →L[𝕜] F⋆` be a bounded bilinear
-form on a reflexive space `E` whose transpose `q ↦ B (·) q` has closed range. Then that range is
-the annihilator of `ker B`: a functional on `E` is `B (·) q` for some `q` exactly when it vanishes
-on `ker B`. Closed range holds, for instance, when `F` is complete and the transpose is bounded
-below. -/
+/-- *Range of the transpose of a bilinear form.* Let $`B`, a continuous $`\Bbbk`-linear map from
+$`E` to $`F^\star`, be a bounded bilinear form on a reflexive space {lean}`E` whose transpose
+$`q \mapsto B (\cdot) q` has closed range. Then that range is the annihilator of $`\ker B`: a
+functional on {lean}`E` is $`B (\cdot) q` for some $`q` exactly when it vanishes on $`\ker B`.
+Closed range holds, for instance, when {lean}`F` is complete and the transpose is bounded below. -/
 theorem range_flip_eq_orthogonalBilin_ker (hE : Surjective (inclusionInDoubleDual 𝕜 E))
     (B : E →L[𝕜] StrongDual 𝕜 F) (hB : IsClosed (B.flip.range : Set (StrongDual 𝕜 E))) :
     B.flip.range = B.ker.orthogonalBilin (topDualPairing 𝕜 E).flip := by
@@ -281,9 +288,10 @@ namespace LinearIsometry
 variable {𝕜 X Y : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- A linear isometry `T` from a Banach space into the continuous dual of a reflexive space `Y` is
-onto when the functionals `T x` separate the points of `Y`: a functional on `Y⋆` annihilating the
-closed range of `T` is evaluation at some `y ∈ Y`, which must vanish. -/
+/-- A linear isometry {lean}`T` from a Banach space into the continuous dual of a reflexive space
+{lean}`Y` is onto when the functionals $`T(x)` separate the points of {lean}`Y`: a functional on
+$`Y^\star` annihilating the closed range of {lean}`T` is evaluation at some $`y \in Y`, which must
+vanish. -/
 theorem surjective_of_surjective_inclusionInDoubleDual (T : X →ₗᵢ[𝕜] StrongDual 𝕜 Y)
     (hY : Surjective (inclusionInDoubleDual 𝕜 Y)) (h : ∀ y, (∀ x, T x y = 0) → y = 0) :
     Surjective T := by
@@ -308,9 +316,10 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Closed-range theorem for a bilinear form.** Let `B : E →L[𝕜] F⋆` have closed range, with
-`E` a Banach space and `F` reflexive. Then every functional on `E` that vanishes on the kernel
-of `B` is `B (·) q` for some `q ∈ F`. -/
+/-- *Closed-range theorem for a bilinear form.* Let $`B`, a continuous $`\Bbbk`-linear map from $`E`
+to $`F^\star`, have closed range, with {lean}`E` a Banach space and {lean}`F` reflexive. Then every
+functional on {lean}`E` that vanishes on the kernel of {lean}`B` is $`B (\cdot) q` for some
+$`q \in F`. -/
 theorem exists_flip_eq_of_isClosed_range [CompleteSpace E]
     (hF : Surjective (inclusionInDoubleDual 𝕜 F)) {B : E →L[𝕜] StrongDual 𝕜 F}
     (hB : IsClosed (B.range : Set (StrongDual 𝕜 F))) {ℓ : StrongDual 𝕜 E}
@@ -324,8 +333,9 @@ theorem exists_flip_eq_of_isClosed_range [CompleteSpace E]
   obtain ⟨q, rfl⟩ := hF ψ
   exact ⟨q, ContinuousLinearMap.ext fun v ↦ by simp⟩
 
-/-- If `B : E →L[𝕜] F⋆` is surjective, `E` is a Banach space and `F` is reflexive, every
-functional on `E` vanishing on `ker B` is `B (·) q` for some `q ∈ F`. -/
+/-- If $`B`, a continuous $`\Bbbk`-linear map from $`E` to $`F^\star`, is surjective, {lean}`E` is a
+Banach space and {lean}`F` is reflexive, every functional on {lean}`E` vanishing on $`\ker B` is
+$`B (\cdot) q` for some $`q \in F`. -/
 theorem exists_flip_eq_of_surjective [CompleteSpace E]
     (hF : Surjective (inclusionInDoubleDual 𝕜 F)) {B : E →L[𝕜] StrongDual 𝕜 F}
     (hB : Surjective B) {ℓ : StrongDual 𝕜 E} (hℓ : ∀ v ∈ B.ker, ℓ v = 0) :

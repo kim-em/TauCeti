@@ -8,27 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed spaces locally inverted into a locally compact space
 
-A real normed space `V` is finite-dimensional as soon as a neighbourhood of `0` in it is mapped
-into a locally compact space `X` by a map with a continuous left inverse: maps `ψ : V → X`,
-continuous at `0`, and `φ : X → V`, continuous near `ψ 0`, with `φ (ψ p) = p` for `p` near `0`.
-No algebraic structure on `X` is used. This is how a chart of a locally compact space with values
-in `V` bounds the dimension of `V`.
+A real normed space $`V` is finite-dimensional as soon as a neighbourhood of $`0` in it is mapped
+into a locally compact space $`X` by a map with a continuous left inverse: maps $`\psi : V \to X`,
+continuous at $`0`, and $`\varphi : X \to V`, continuous near $`\psi 0`, with
+$`\varphi(\psi(p)) = p` for $`p` near $`0`. No algebraic structure on $`X` is used. This is how a
+chart of a locally compact space with values in $`V` bounds the dimension of $`V`.
 
-A compact neighbourhood `K` of `ψ 0` on which `φ` is continuous has a compact image, and
-`φ '' K` contains every small `p = φ (ψ p)`. So `V` is locally compact, hence finite-dimensional
-by Riesz's theorem.
+A compact neighbourhood $`K` of $`\psi 0` on which $`\varphi` is continuous has a compact image, and
+$`\varphi '' K` contains every small $`p = \varphi(\psi(p))`. So $`V` is locally compact, hence
+finite-dimensional by Riesz's theorem.
 
 ## Main results
 
-* `TauCeti.finiteDimensional_of_eventually_leftInverse`: the criterion above.
+* {forward}`TauCeti.finiteDimensional_of_eventually_leftInverse`: the criterion above.
 
 ## References
 
-* The last step is Riesz's theorem, `FiniteDimensional.of_locallyCompactSpace` in Mathlib.
+* The last step is Riesz's theorem, {name}`FiniteDimensional.of_locallyCompactSpace` in Mathlib.
 -/
 
 public section
@@ -37,10 +40,10 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- **A real normed space that is, near `0`, continuously inverted into a locally compact space
-is finite-dimensional.** If `ψ : V → X` is continuous at `0`, `φ : X → V` is continuous near
-`ψ 0`, and `φ (ψ p) = p` for `p` near `0`, with `X` locally compact, then `V` is
-finite-dimensional. -/
+/-- *A real normed space that is, near $`0`, continuously inverted into a locally compact space is
+finite-dimensional.* If $`\psi : V \to X` is continuous at $`0`, $`\varphi : X \to V` is continuous
+near {lean}`ψ 0`, and $`\varphi(\psi(p)) = p` for $`p` near $`0`, with {lean}`X` locally compact,
+then {lean}`V` is finite-dimensional. -/
 theorem finiteDimensional_of_eventually_leftInverse {X V : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V] {φ : X → V} {ψ : V → X}
     (hψ : ContinuousAt ψ 0) (hφ : ∀ᶠ x in 𝓝 (ψ 0), ContinuousAt φ x)

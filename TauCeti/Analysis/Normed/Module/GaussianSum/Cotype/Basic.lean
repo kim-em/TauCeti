@@ -12,47 +12,53 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Normed.Module.GaussianSum.Comparison
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Probability.Distributions.Gaussian.MixedMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian cotype
 
-A real normed space `Y` has *Gaussian cotype `q` with constant `C`* if every finite family `y`
-in `Y` satisfies `‖y‖_q ≤ C G₂(y)`, where `G₂(y) = (𝔼_g ‖∑ i, gᵢ yᵢ‖²)^(1/2)` is the Gaussian
-second moment, the `gᵢ` being independent real standard Gaussians. This is Rademacher cotype
-with the random signs replaced by Gaussian coefficients.
+A real normed space $`Y` has _Gaussian cotype $`q` with constant $`C`_ if every finite family $`y`
+in $`Y` satisfies $`\|y\|_q \le C G_2(y)`, where
+$`G_2(y) = (\mathbb{E}_g \|\sum_i g_i y_i\|^2)^{1/2}` is the Gaussian second moment, the $`g_i`
+being independent real standard Gaussians. This is Rademacher cotype with the random signs replaced
+by Gaussian coefficients.
 
 Gaussian cotype passes along bounded additive maps with a lower bound (in particular along linear
-isometries with the same constant, and along bounded linear equivalences `U` with constant
-multiplied by `‖U⁻¹‖ ‖U‖`). No nontrivial real normed space has Gaussian cotype with constant
-`C < 1` or exponent `q < 2`.
+isometries with the same constant, and along bounded linear equivalences $`U` with constant
+multiplied by $`\|U^{-1}\| \|U\|`). No nontrivial real normed space has Gaussian cotype with
+constant $`C < 1` or exponent $`q < 2`.
 
-Rademacher cotype `2` with constant `C` implies Gaussian cotype `2` with the same constant:
-apply the cotype inequality to the family `(gᵢ yᵢ)ᵢ` for each value of the Gaussian vector `g`
-and integrate. Since every coefficient has second moment `1`, the left side integrates to
-`‖y‖₂²`, and since the Gaussian law is invariant under sign changes, the right side integrates
-to `C² G₂(y)²`.
+Rademacher cotype $`2` with constant $`C` implies Gaussian cotype $`2` with the same constant:
+apply the cotype inequality to the family $`(g_i y_i)_i` for each value of the Gaussian vector $`g`
+and integrate. Since every coefficient has second moment $`1`, the left side integrates to
+$`\|y\|_2^2`, and since the Gaussian law is invariant under sign changes, the right side integrates
+to $`C^2 G_2(y)^2`.
 
 ## Main declarations
 
-* `TauCeti.HasGaussianCotype`: Gaussian cotype `q` with constant `C`.
-* `TauCeti.HasGaussianCotype.norm_toLp_le`: the defining inequality for families indexed by any
-  finite type.
-* `TauCeti.HasGaussianCotype.subsingleton_of_lt_one`: a space with Gaussian cotype constant `< 1`
-  is a subsingleton.
-* `TauCeti.HasGaussianCotype.two_le`: a nonzero real normed space has no Gaussian cotype `q < 2`.
-* `TauCeti.HasGaussianCotype.of_map`, `TauCeti.HasGaussianCotype.of_linearIsometry`,
-  `TauCeti.HasGaussianCotype.of_continuousLinearEquiv`: transport of Gaussian cotype.
-* `TauCeti.HasCotype.hasGaussianCotype_two`: Rademacher cotype `2` implies Gaussian cotype `2`
-  with the same constant.
-* `TauCeti.hasGaussianCotype_two_of_innerProductSpace`: inner product spaces have Gaussian cotype
-  `2` with constant `1`.
+* {forward}`TauCeti.HasGaussianCotype`: Gaussian cotype $`q` with constant $`C`.
+* {forward}`TauCeti.HasGaussianCotype.norm_toLp_le`: the defining inequality for families indexed by
+  any finite type.
+* {forward}`TauCeti.HasGaussianCotype.subsingleton_of_lt_one`: a space with Gaussian cotype constant
+  $`< 1` is a subsingleton.
+* {forward}`TauCeti.HasGaussianCotype.two_le`: a nonzero real normed space has no Gaussian cotype
+  $`q < 2`.
+* {forward}`TauCeti.HasGaussianCotype.of_map`,
+  {forward}`TauCeti.HasGaussianCotype.of_linearIsometry`,
+  {forward}`TauCeti.HasGaussianCotype.of_continuousLinearEquiv`: transport of Gaussian cotype.
+* {forward}`TauCeti.HasCotype.hasGaussianCotype_two`: Rademacher cotype $`2` implies Gaussian cotype
+  $`2` with the same constant.
+* {forward}`TauCeti.hasGaussianCotype_two_of_innerProductSpace`: inner product spaces have Gaussian
+  cotype $`2` with constant $`1`.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*, CBMS Regional
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_, CBMS Regional
   Conference Series in Mathematics 60, AMS, 1986, §3, pp. 33–37.
-* G. Pisier, *Grothendieck's theorem, past and present*, Bull. Amer. Math. Soc. 49 (2012), §9.
-* M. Ledoux and M. Talagrand, *Probability in Banach Spaces*, §9.2.
+* G. Pisier, _Grothendieck's theorem, past and present_, Bull. Amer. Math. Soc. 49 (2012), §9.
+* M. Ledoux and M. Talagrand, _Probability in Banach Spaces_, §9.2.
 -/
 
 public section
@@ -67,17 +73,18 @@ namespace TauCeti
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 variable (Y) in
-/-- `Y` has *Gaussian cotype `q` with constant `C`* if every finite family `y` in `Y` satisfies
-`‖y‖_q ≤ C G₂(y)`, where `‖y‖_q = ‖WithLp.toLp q y‖` is the `ℓ^q` norm of the family and
-`G₂(y) = (𝔼_g ‖∑ i, gᵢ yᵢ‖²)^(1/2)` is its Gaussian second moment, with independent real standard
-Gaussian coefficients `gᵢ`. -/
+/-- {lean}`Y` has _Gaussian cotype {lean}`q` with constant {lean}`C`_ if every finite family $`y` in
+{lean}`Y` satisfies $`\|y\|_q \le C G_2(y)`, where $`\|y\|_q = \|\operatorname{toLp}(q, y)\|` (with
+{name}`WithLp.toLp`) is the $`\mathcal{l}^q` norm of the family and
+$`G_2(y) = (\mathbb{E}_g \|\sum_i g_i y_i\|^2)^{1/2}` is its Gaussian second moment, with
+independent real standard Gaussian coefficients $`g_i`. -/
 def HasGaussianCotype (q : ℝ≥0∞) (C : ℝ≥0) : Prop :=
   ∀ (n : ℕ) (y : Fin n → Y), ‖WithLp.toLp q y‖ ≤ C * gaussianSecondMoment y
 
 variable {q : ℝ≥0∞} {C C' : ℝ≥0}
 
-/-- The defining inequality of Gaussian cotype `q` with constant `C`, for families indexed by
-`Fin n`. -/
+/-- The defining inequality of Gaussian cotype {lean}`q` with constant {lean}`C`, for families
+indexed by {forward_lean}`Fin n`. -/
 theorem hasGaussianCotype_iff :
     HasGaussianCotype Y q C ↔
       ∀ (n : ℕ) (y : Fin n → Y), ‖WithLp.toLp q y‖ ≤ C * gaussianSecondMoment y :=
@@ -98,7 +105,7 @@ theorem HasGaussianCotype.norm_toLp_le {ι : Type*} [Fintype ι] (h : HasGaussia
 
 /-! ### Degeneracy and exponent bounds -/
 
-/-- A real normed space with Gaussian cotype constant strictly smaller than `1` is a
+/-- A real normed space with Gaussian cotype constant strictly smaller than $`1` is a
 subsingleton. -/
 theorem HasGaussianCotype.subsingleton_of_lt_one (h : HasGaussianCotype Y q C) (hC : C < 1) :
     Subsingleton Y := by
@@ -124,8 +131,9 @@ theorem HasGaussianCotype.subsingleton_of_lt_one (h : HasGaussianCotype Y q C) (
     rw [hnorm] at h1
     nlinarith
 
-/-- A nonzero real normed space has no Gaussian cotype `q < 2`: the family of `n` copies of a
-nonzero vector has `ℓ^q` norm `n ^ (1 / q) ‖y‖` (or `n` for `q = 0`) while `G₂ = √n ‖y‖`. -/
+/-- A nonzero real normed space has no Gaussian cotype $`q < 2`: the family of $`n` copies of a
+nonzero vector has $`\mathcal{l}^q` norm $`n^{1 / q} \|y\|` (or $`n` for $`q = 0`) while
+$`G_2 = \sqrt{n} \|y\|`. -/
 theorem HasGaussianCotype.two_le [Nontrivial Y] (h : HasGaussianCotype Y q C) : 2 ≤ q := by
   obtain ⟨y, hy⟩ := exists_ne (0 : Y)
   have hy' : 0 < ‖y‖ := norm_pos_iff.2 hy
@@ -163,8 +171,8 @@ section Transport
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {𝓕 : Type*} [FunLike 𝓕 Y F] [AddMonoidHomClass 𝓕 Y F] {K M : ℝ≥0}
 
-/-- Gaussian cotype passes to the domain of an additive map `f` with `‖x‖ ≤ K ‖f x‖` and
-`‖f x‖ ≤ M ‖x‖`, the constant being multiplied by `K M`. -/
+/-- Gaussian cotype passes to the domain of an additive map {lean}`f` with $`\|x\| \le K \|f x\|`
+and $`\|f x\| \le M \|x\|`, the constant being multiplied by {lean}`K * M`. -/
 theorem HasGaussianCotype.of_map (h : HasGaussianCotype F q C) (f : 𝓕)
     (hK : ∀ x, ‖x‖ ≤ K * ‖f x‖) (hM : ∀ x, ‖f x‖ ≤ M * ‖x‖) :
     HasGaussianCotype Y q (K * C * M) := by
@@ -184,14 +192,14 @@ theorem HasGaussianCotype.of_map (h : HasGaussianCotype F q C) (f : 𝓕)
       _ = (K * C * M : ℝ≥0) * gaussianSecondMoment y := by push_cast; ring
 
 /-- Gaussian cotype passes along linear isometries with the same constant; in particular it passes
-to subspaces, through `Submodule.subtypeₗᵢ`. -/
+to subspaces, through {name}`Submodule.subtypeₗᵢ`. -/
 theorem HasGaussianCotype.of_linearIsometry {R : Type*} [Semiring R] [Module R Y] [Module R F]
     (h : HasGaussianCotype F q C) (f : Y →ₗᵢ[R] F) : HasGaussianCotype Y q C := by
   simpa only [one_mul, mul_one] using
     h.of_map f (K := 1) (M := 1) (fun x ↦ by simp [f.norm_map]) (fun x ↦ by simp [f.norm_map])
 
-/-- Gaussian cotype passes along a bounded linear equivalence `U`, the constant being multiplied by
-`‖U⁻¹‖ ‖U‖`. -/
+/-- Gaussian cotype passes along a bounded linear equivalence {lean}`U`, the constant being
+multiplied by $`\|U^{-1}\| \|U\|`. -/
 theorem HasGaussianCotype.of_continuousLinearEquiv {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 Y] [NormedSpace 𝕜 F] (h : HasGaussianCotype F q C) (U : Y ≃L[𝕜] F) :
     HasGaussianCotype Y q (‖(U.symm : F →L[𝕜] Y)‖₊ * C * ‖(U : Y →L[𝕜] F)‖₊) :=
@@ -200,10 +208,10 @@ theorem HasGaussianCotype.of_continuousLinearEquiv {𝕜 : Type*} [NontriviallyN
 
 end Transport
 
-/-! ### Comparison from Rademacher cotype `2` -/
+/-! ### Comparison from Rademacher cotype $`2` -/
 
-/-- **Gaussian cotype from Rademacher cotype.** Rademacher cotype `2` with constant `C` implies
-Gaussian cotype `2` with the same constant. -/
+/-- *Gaussian cotype from Rademacher cotype.* Rademacher cotype $`2` with constant {lean}`C` implies
+Gaussian cotype $`2` with the same constant. -/
 theorem HasCotype.hasGaussianCotype_two (h : HasCotype Y 2 C) : HasGaussianCotype Y 2 C := by
   intro n y
   refine (sq_le_sq₀ (by positivity)
@@ -253,7 +261,7 @@ section InnerProductSpace
 variable (𝕜 H : Type*) [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [NormedSpace ℝ H]
 
 include 𝕜 in
-/-- An inner product space has Gaussian cotype `2` with constant `1`. -/
+/-- An inner product space has Gaussian cotype $`2` with constant $`1`. -/
 theorem hasGaussianCotype_two_of_innerProductSpace : HasGaussianCotype H 2 1 :=
   (hasCotype_two_of_innerProductSpace 𝕜 H).hasGaussianCotype_two
 

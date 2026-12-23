@@ -9,17 +9,19 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.Analysis.Normed.Lp.Finsupp
 public import TauCeti.Analysis.Normed.Module.Dual.Submodule
 
+set_option doc.verso true
+
 /-!
 # An incomplete-domain counterexample to the closed-range theorem
 
-`lp.finiteSupport 𝕜 ℕ 𝕜 2` is the submodule of finitely supported sequences in native `lp` at
-exponent two. Its subtype norm is the inherited ℓ² norm, rather than the usual ℓ¹ norm on
-`Finsupp`. Its inclusion has dense range (`lp.dense_finiteSupport`), while the geometric sequence
-with coordinates `2⁻ⁿ` lies outside that range. The submodule is consequently neither closed nor
-complete.
+{name}`lp.finiteSupport` (with scalars 𝕜, index type ℕ, coordinates in 𝕜 and exponent $`2`) is the
+submodule of finitely supported sequences in native {name}`lp` at exponent two. Its subtype norm is
+the inherited ℓ² norm, rather than the usual ℓ¹ norm on {name}`Finsupp`. Its inclusion has dense
+range ({name}`lp.dense_finiteSupport`), while the geometric sequence with coordinates $`2^{-n}` lies
+outside that range. The submodule is consequently neither closed nor complete.
 
 The adjoint of the inclusion is nevertheless surjective: this is the existing restriction
-theorem `Submodule.surjective_precomp_subtypeL`. Thus completeness of the domain is necessary
+theorem {name}`Submodule.surjective_precomp_subtypeL`. Thus completeness of the domain is necessary
 for the implication from closed adjoint range to closed operator range.
 
 The dual restriction result uses the Hahn–Banach extension theorem.
@@ -34,7 +36,7 @@ namespace TauCeti
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The geometric sequence `2⁻ⁿ`, considered as an element of `ℓ²`. -/
+/-- The geometric sequence $`2^{-n}`, considered as an element of $`\mathcal{l}^2`. -/
 private noncomputable def geometricL2 : lp (fun _ : ℕ ↦ 𝕜) 2 :=
   ⟨fun n ↦ ((2 : 𝕜)⁻¹) ^ n, by
     apply Memℓp.of_exponent_ge (q := 1) _ (by norm_num)
@@ -46,7 +48,7 @@ private theorem geometricL2_not_mem_finiteSupport : geometricL2 𝕜 ∉ lp.fini
   rw [lp.mem_finiteSupport]
   simpa [HasFiniteSupport, support, geometricL2] using (Set.infinite_univ (α := ℕ))
 
-/-- The finite-support submodule of `ℓ²` is not closed. -/
+/-- The finite-support submodule of $`\mathcal{l}^2` is not closed. -/
 theorem not_isClosed_finiteSupport_two :
     ¬ IsClosed (lp.finiteSupport 𝕜 ℕ 𝕜 2 : Set (lp (fun _ : ℕ ↦ 𝕜) 2)) := by
   intro h

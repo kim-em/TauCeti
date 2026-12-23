@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Seminorm
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 
+set_option doc.verso true
+
 /-!
 # The cross property of projective tensor seminorms
 
@@ -17,16 +19,16 @@ be separated or carry any topology. In particular, zero seminorms are allowed, a
 family gives the scalar field with its usual norm.
 
 The lower bound follows by taking the product of Hahn–Banach norming functionals for the
-factors, and applying `PiTensorProduct.seminorm_lift_le` to its tensor lift. This is the
+factors, and applying {name}`PiTensorProduct.seminorm_lift_le` to its tensor lift. This is the
 finite-family version of the usual cross-norm argument, using Mathlib's
-`exists_dual_vector''`. Specializing to the norm seminorms gives the cross property for
+{name}`exists_dual_vector''`. Specializing to the norm seminorms gives the cross property for
 Mathlib's projective tensor seminorm on seminormed spaces.
 
 ## References
 
 * A. Grothendieck, *Résumé des résultats essentiels dans la théorie des produits tensoriels
   topologiques et des espaces nucléaires*, Ann. Inst. Fourier 4 (1952), Chapter I, n° 1.
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, §2.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, §2.1.
 -/
 
 public section

@@ -8,32 +8,36 @@ module
 public import TauCeti.Analysis.Fourier.BooleanCube.Norm
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Moment
 import TauCeti.Analysis.Fourier.BooleanCube.Noise.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypercontractive moment comparison for Rademacher sums
 
-For `1 < p ≤ q` and a finite family `y` in a real seminormed space,
-`K_q(y) ≤ √((q - 1) / (p - 1)) K_p(y)`, where `K_p` is the Rademacher moment
-`TauCeti.rademacherMoment`. The constant depends only on the exponents, not on the space, on the
-family, or on its length.
+For $`1 < p \le q` and a finite family $`y` in a real seminormed space,
+$`K_q(y) \le \sqrt{(q - 1) / (p - 1)}\, K_p(y)`, where $`K_p` is the Rademacher moment
+{name}`TauCeti.rademacherMoment`. The constant depends only on the exponents, not on the space, on
+the family, or on its length.
 
-Read on the Boolean cube, the random sum `∑ i, εᵢ yᵢ` is the function
-`x ↦ ∑ i, walsh {i} x • y i` of Walsh degree one, and `K_p(y)` is the uniform `Lᵖ` norm of its
-norm (`TauCeti.cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment`). Vector
-noise with parameter `ρ` multiplies this function by `ρ`. For `ρ = √((p - 1) / (q - 1))`
-hypercontractivity of vector noise (`TauCeti.cubeNorm_norm_cubeNoise_le_of_sq_mul_le`) gives
-`ρ K_q(y) ≤ K_p(y)`.
+Read on the Boolean cube, the random sum $`\sum_i \varepsilon_i y_i` is the function
+$`x \mapsto \sum_i \operatorname{walsh}(\{i\}, x) \cdot y_i` of Walsh degree one, and $`K_p(y)` is
+the uniform $`L^p` norm of its norm
+({forward}`TauCeti.cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment`). Vector noise with
+parameter $`\rho` multiplies this function by $`\rho`. For {forward_lean}`ρ = √((p - 1) / (q - 1))`
+hypercontractivity of vector noise ({name}`TauCeti.cubeNorm_norm_cubeNoise_le_of_sq_mul_le`) gives
+$`\rho K_q(y) \le K_p(y)`.
 
 ## Main results
 
-* `TauCeti.cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment`: `K_p(y)` as a cube
+* {forward}`TauCeti.cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment`: $`K_p(y)` as a cube
   norm of a sum of degree one.
-* `TauCeti.rademacherMoment_le_sqrt_mul`: `K_q(y) ≤ √((q - 1) / (p - 1)) K_p(y)` for
-  `1 < p ≤ q`.
+* {forward}`TauCeti.rademacherMoment_le_sqrt_mul`: $`K_q(y) \le \sqrt{(q - 1) / (p - 1)}\, K_p(y)`
+  for $`1 < p \le q`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.2, 6.2.4, pp. 21–22.
 -/
 
@@ -46,8 +50,8 @@ namespace TauCeti
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E]
 
-/-- The Rademacher `p`-th moment of `y` is the uniform cube `Lᵖ` norm of the norm of the sum
-`x ↦ ∑ i, walsh {i} x • y i` of Walsh degree one. -/
+/-- The Rademacher {lean}`p`-th moment of {lean}`y` is the uniform cube $`L^p` norm of the norm of
+the sum {lean}`fun x ↦ ∑ i, walsh {i} x • y i` of Walsh degree one. -/
 theorem cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment [Module ℝ E] (p : ℝ)
     (y : ι → E) :
     cubeNorm p (fun x ↦ ‖∑ i, walsh {i} x • y i‖) = rademacherMoment p y := by
@@ -57,9 +61,9 @@ theorem cubeNorm_norm_sum_walsh_singleton_smul_eq_rademacherMoment [Module ℝ E
     (fun x ↦ |‖∑ i, walsh {i} x • y i‖| ^ p) fun ε ↦ ?_).symm
   simp [Units.smul_def, Int.cast_smul_eq_zsmul]
 
-/-- **Hypercontractive moment comparison for Rademacher sums.** For `1 < p ≤ q`, the
+/-- *Hypercontractive moment comparison for Rademacher sums.* For $`1 < p \le q`, the
 Rademacher moments of every finite family in a real seminormed space satisfy
-`K_q(y) ≤ √((q - 1) / (p - 1)) K_p(y)`. -/
+$`K_q(y) \le \sqrt{(q - 1) / (p - 1)}\, K_p(y)`. -/
 theorem rademacherMoment_le_sqrt_mul [NormedSpace ℝ E] {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q)
     (y : ι → E) :
     rademacherMoment q y ≤ √((q - 1) / (p - 1)) * rademacherMoment p y := by

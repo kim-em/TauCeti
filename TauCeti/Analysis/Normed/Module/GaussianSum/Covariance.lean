@@ -10,6 +10,8 @@ import TauCeti.Analysis.Normed.Module.GaussianSum.WeakTwo
 import TauCeti.Probability.Distributions.Gaussian.Contraction
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 
+set_option doc.verso true
+
 /-!
 # Gaussian covariance comparison for symmetric convex sets
 
@@ -20,16 +22,16 @@ The ambient real normed space need not be complete or separable. Singular covari
 and empty coefficient families are allowed.
 
 The proof factors the smaller synthesis map through a Euclidean contraction using
-`exists_contraction_of_weakTwo_le`, then applies
-`ContinuousLinearMap.stdGaussian_le_preimage_of_norm_le_one`. Layer-cake integration yields
-the moment estimate even below exponent one.
+{name (full := TauCeti.exists_contraction_of_weakTwo_le)}`exists_contraction_of_weakTwo_le`, then
+applies {name}`ContinuousLinearMap.stdGaussian_le_preimage_of_norm_le_one`. Layer-cake integration
+yields the moment estimate even below exponent one.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   §6.1, Gaussian covariance comparison.
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set
-  and some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176.
+  and some probability inequalities*, Proc. Amer. Math. Soc. *6* (1955), 170–176.
 -/
 
 public section

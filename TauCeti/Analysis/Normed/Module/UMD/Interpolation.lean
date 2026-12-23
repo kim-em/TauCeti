@@ -11,6 +11,8 @@ import TauCeti.Analysis.Normed.Module.UMD.Dyadic
 import TauCeti.Probability.Martingale.PaleyWalsh.FiniteFiltration
 import TauCeti.Probability.Martingale.Transform.Interpolation
 
+set_option doc.verso true
+
 /-!
 # UMD bounds on the second mean space
 
@@ -20,13 +22,13 @@ endpoints on each finite uniform cube. Taking the attained endpoint constants gi
 log-convexity of the optimal cube bound, including infinite constants and zero fibres.
 
 The finite-transform interpolation theorem used here is
-`MeasureTheory.Filtration.eLpNorm_scalarTransform_meanSpace_le`.
+{name}`MeasureTheory.Filtration.eLpNorm_scalarTransform_meanSpace_le`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 292–294.
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*,
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_,
   Publ. Math. IHÉS 19 (1964), Chapter I.
 -/
 

@@ -14,55 +14,59 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Topology.Order.IntermediateValue
 import TauCeti.Analysis.SpecialFunctions.Log.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The second mean is bounded by the `K`-method norm: equal exponents and an infinite exponent
+# The second mean is bounded by the $`K`-method norm: equal exponents and an infinite exponent
 
-Let `(X₀, X₁)` be a compatible couple of normed spaces in a T₁ ambient space `V` whose sum space
-`X₀ + X₁` is complete (for instance when `X₀` and `X₁` are Banach spaces), and let `0 < θ < 1`
-and `1 ≤ p ≤ ∞`. Every element `x` of the real interpolation space `(X₀, X₁)_{θ,p}` has a mean
-representation `x = ∫₀^∞ u(t) dt / t` whose two weighted norms with the common exponent `p` are
-controlled by its `K`-method norm. Consequently
+Let $`(X_0, X_1)` be a compatible couple of normed spaces in a T₁ ambient space $`V` whose sum space
+$`X_0 + X_1` is complete (for instance when $`X_0` and $`X_1` are Banach spaces), and let
+$`0 < \theta < 1` and $`1 \le p \le \infty`. Every element $`x` of the real interpolation space
+$`(X_0, X_1)_{\theta,p}` has a mean representation $`x = \int_0^\infty u(t) \, dt / t` whose two
+weighted norms with the common exponent $`p` are controlled by its $`K`-method norm. Consequently
 
-`secondMean θ p p x ≤ (1 + e) ‖x‖_{θ,p}`
+$`\operatorname{secondMean}(\theta, p, p, x) \le (1 + e) \|x\|_{\theta,p}`
 
-(`TauCeti.CompatibleCouple.secondMean_le_one_add_exp_one_mul_kMethodENorm`), so every element of
-`(X₀, X₁)_{θ,p}` has finite diagonal second mean. This is one half of the equivalence of the
-second mean with the `K`-method norm
-(`TauCeti.CompatibleCouple.secondMean_lt_top_iff_mem_kMethod`).
+({forward}`TauCeti.CompatibleCouple.secondMean_le_one_add_exp_one_mul_kMethodENorm`), so every
+element of $`(X_0, X_1)_{\theta,p}` has finite diagonal second mean. This is one half of the
+equivalence of the second mean with the $`K`-method norm
+({name (scope := "TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Comparison")}`TauCeti.CompatibleCouple.secondMean_lt_top_iff_mem_kMethod`).
 
-The representation is piecewise constant on the intervals `[e ^ n, e ^ (n + 1))`, `n ∈ ℤ`, which
-have mass one for `dt / t`. If `x = aₙ + bₙ` is a near-optimal decomposition for `K(e ^ n, x)`,
-then `aₙ₊₁ - aₙ = bₙ - bₙ₊₁` lies in the intersection, and these differences telescope to `x`
-in the sum space. Indeed, finiteness of the `K`-method norm gives `K(t, x) ≤ M t ^ θ`
-(`TauCeti.CompatibleCouple.KMethodSpace.kFunctional_le_rpow_mul`), so with `0 < θ < 1` the bounds
-`‖aₙ‖ ≤ c K(e ^ n, x)` and `‖bₙ‖ ≤ c e ^ (-n) K(e ^ n, x)` give `aₙ → 0` in the sum space as
-`n → -∞` and `bₙ → 0` in `X₁`, hence `aₙ → x` in the sum space, as `n → ∞`.
+The representation is piecewise constant on the intervals $`[e^n, e^{n + 1})`, $`n \in \mathbb{Z}`,
+which have mass one for $`dt / t`. If $`x = a_n + b_n` is a near-optimal decomposition for
+$`K(e^n, x)`, then $`a_{n+1} - a_n = b_n - b_{n+1}` lies in the intersection, and these differences
+telescope to $`x` in the sum space. Indeed, finiteness of the $`K`-method norm gives
+$`K(t, x) \le M t^{\theta}` ({name}`TauCeti.CompatibleCouple.KMethodSpace.kFunctional_le_rpow_mul`),
+so with $`0 < \theta < 1` the bounds $`\|a_n\| \le c K(e^n, x)` and
+$`\|b_n\| \le c e^{-n} K(e^n, x)` give $`a_n \to 0` in the sum space as $`n \to -\infty` and
+$`b_n \to 0` in $`X_1`, hence $`a_n \to x` in the sum space, as $`n \to \infty`.
 
-The same partition handles the exponents `p₀` and `p₁ = ∞`. Let `1 ≤ p₀ ≤ ∞` and
-`1 / p = (1 - θ) / p₀`. Then
+The same partition handles the exponents $`p_0` and $`p_1 = \infty`. Let $`1 \le p_0 \le \infty` and
+$`1 / p = (1 - \theta) / p_0`. Then
 
-`secondMean θ p₀ ∞ x ≤ 4 e ‖x‖_{θ,p}`
+$`\operatorname{secondMean}(\theta, p_0, \infty, x) \le 4 e \|x\|_{\theta,p}`
 
-(`TauCeti.CompatibleCouple.secondMean_top_le_four_mul_exp_one_mul_kMethodENorm`), and since
-`4 e < 12` this is the bound `M(x) ≤ 12 K(x)` of Lions and Peetre for these exponents. For
-`p₀ = ∞` this is the diagonal case. For `p₀ < ∞` the decompositions are taken at level points
-`t n` of the antitone function `t ↦ K(t, x) / t`, where it equals `l e ^ (-n (1 - θ))`, rather
-than at `e ^ n`. This makes the second weighted norm, an essential supremum, at most
-`c l (e ^ (1 - θ) + 1)` on every piece. The first weighted norm reduces to
-`∑ₙ (t n e ^ (-n)) ^ p₀`. Writing `t n ^ p₀` as an integral over `(0, t n]` and summing, at
-each `t`, the geometric series of the levels at or below `K(t, x) / t` bounds this sum by
-`2 ^ p₀`, uniformly in `θ`, once `l` is the `K`-method norm
-(`TauCeti.tsum_ofReal_mul_exp_rpow_le`; the level points come from
-`ContinuousOn.exists_monotone_eq_of_antitoneOn`). When `K(t, x) / t` stays bounded as `t → 0`
-the large levels are not attained, so the construction is applied to `K(t, x) + κ t ψ(t)` for a
-fixed weight `ψ`, and `κ → 0`.
+({forward}`TauCeti.CompatibleCouple.secondMean_top_le_four_mul_exp_one_mul_kMethodENorm`), and since
+$`4 e < 12` this is the bound $`M(x) \le 12 K(x)` of Lions and Peetre for these exponents. For
+$`p_0 = \infty` this is the diagonal case. For $`p_0 < \infty` the decompositions are taken at level
+points $`t(n)` of the antitone function $`t \mapsto K(t, x) / t`, where it equals
+$`l e^{-n (1 - \theta)}`, rather than at $`e^n`. This makes the second weighted norm, an essential
+supremum, at most $`c l (e^{1 - \theta} + 1)` on every piece. The first weighted norm reduces to
+$`\sum_n (t(n) e^{-n})^{p_0}`. Writing $`t n^p_0` as an integral over $`(0, t(n)]` and summing, at
+each $`t`, the geometric series of the levels at or below $`K(t, x) / t` bounds this sum by
+$`2^p_0`, uniformly in $`\theta`, once $`l` is the $`K`-method norm
+({name}`TauCeti.tsum_ofReal_mul_exp_rpow_le`; the level points come from
+{name}`ContinuousOn.exists_monotone_eq_of_antitoneOn`). When $`K(t, x) / t` stays bounded as
+$`t \to 0` the large levels are not attained, so the construction is applied to
+$`K(t, x) + \kappa t \psi(t)` for a fixed weight $`\psi`, and $`\kappa \to 0`.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3 (Theorem C.3.14).
 -/
 
@@ -78,8 +82,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {θ : ℝ} {p : ℝ≥0∞} {x : C.SumSpace}
 
-/-- The pointwise bounds on one piece `aₙ₊₁ - aₙ = bₙ - bₙ₊₁`, at a point `t` of
-`[e ^ n, e ^ (n + 1))`. -/
+/-- The pointwise bounds on one piece $`a_{n+1} - a_n = b_n - b_{n+1}`, at a point {lean}`t` of
+$`[e^n, e^{n + 1})`. -/
 private theorem norm_sub_le_of_mem_Ico {c s t : ℝ} (hc : 0 ≤ c) (hs : 0 < s)
     (ht : t ∈ Ico s (Real.exp 1 * s)) {a₀ a₁ : X₀} {b₀ b₁ : X₁}
     (h₀ : ‖a₀‖ + s * ‖b₀‖ ≤ c * C.kFunctional s x)
@@ -115,7 +119,7 @@ private theorem norm_sub_le_of_mem_Ico {c s t : ℝ} (hc : 0 ≤ c) (hs : 0 < s)
       _ ≤ Real.exp 1 * (c * C.kFunctional t x) + c * C.kFunctional t x := add_le_add hb₀' hb₁'
       _ = c * (1 + Real.exp 1) * C.kFunctional t x := by ring
 
-/-- The pointwise bounds on the piece with index `n = ⌊log t⌋` at a point `t > 0`. -/
+/-- The pointwise bounds on the piece with index $`n = \lfloor\log t\rfloor` at a point $`t > 0`. -/
 private theorem norm_sub_le_of_floor_log {c : ℝ} (hc : 0 ≤ c) {a : ℤ → X₀} {b : ℤ → X₁}
     (hle : ∀ n : ℤ, ‖a n‖ + Real.exp n * ‖b n‖ ≤ c * C.kFunctional (Real.exp n) x)
     {t : ℝ} (ht : 0 < t) :
@@ -128,8 +132,8 @@ private theorem norm_sub_le_of_floor_log {c : ℝ} (hc : 0 ≤ c) {a : ℤ → X
   rw [Real.exp_add, mul_comm (Real.exp (⌊Real.log t⌋ : ℝ)) (Real.exp 1)] at h₁
   exact norm_sub_le_of_mem_Ico hc (Real.exp_pos _) hI (hle ⌊Real.log t⌋) h₁
 
-/-- A pointwise bound by a multiple of `t ^ (-θ) K(t, x)` bounds an `L^p(dt / t)` norm by the same
-multiple of the `K`-method norm. -/
+/-- A pointwise bound by a multiple of $`t^{-\theta} K(t, x)` bounds an $`L^p(dt / t)` norm by the
+same multiple of the $`K`-method norm. -/
 private theorem eLpNorm_le_ofReal_mul_kMethodENorm {f : ℝ → ℝ}
     (hf : AEStronglyMeasurable f multHaar) {M : ℝ}
     (h : ∀ t > 0, ‖f t‖ ≤ M * (t ^ (-θ) * C.kFunctional t x)) :
@@ -146,7 +150,7 @@ section InfiniteExponent
 variable {p₀ : ℝ≥0∞} {k : ℝ → ℝ} {c l : ℝ} {t : ℤ → ℝ} {a : ℤ → X₀} {b : ℤ → X₁}
 
 /-- At a level point, the second part of a decomposition satisfies
-`‖b n‖ ≤ c l e ^ (-n (1 - θ))`. -/
+$`\|b n\| \le c l e^{-n (1 - \theta)}`. -/
 private theorem norm_le_of_levels (hc : 0 ≤ c) (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s)
     (ht : ∀ n, 0 < t n) (hkt : ∀ n, k (t n) / t n = l * Real.exp (-(n * (1 - θ))))
     (hle : ∀ n, ‖a n‖ + t n * ‖b n‖ ≤ c * C.kFunctional (t n) x) (n : ℤ) :
@@ -154,7 +158,7 @@ private theorem norm_le_of_levels (hc : 0 ≤ c) (hkK : ∀ s, 0 < s → C.kFunc
   rw [← hkt n, mul_div_assoc', le_div_iff₀ (ht n)]
   nlinarith [hle n, norm_nonneg (a n), mul_le_mul_of_nonneg_left (hkK _ (ht n)) hc]
 
-/-- The first weighted norm of the piece `a (n + 1) - a n` at a point `s ≥ e ^ n`. -/
+/-- The first weighted norm of the piece {lean}`a (n + 1) - a n` at a point $`s \ge e^n`. -/
 private theorem rpow_neg_mul_norm_sub_le (hθ : 0 ≤ θ) (hc : 0 ≤ c)
     (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s) (ht : ∀ n, 0 < t n)
     (hkt : ∀ n, k (t n) / t n = l * Real.exp (-(n * (1 - θ)))) (htmono : ∀ n, t n ≤ t (n + 1))
@@ -189,7 +193,8 @@ private theorem rpow_neg_mul_norm_sub_le (hθ : 0 ≤ θ) (hc : 0 ≤ c)
         rw [hk]
         linear_combination (2 * c * l * t (n + 1)) * hexp
 
-/-- The second weighted norm of the piece `b n - b (n + 1)` at a point of `[e ^ n, e ^ (n + 1))`. -/
+/-- The second weighted norm of the piece {lean}`b n - b (n + 1)` at a point of $`[e^n, e^{n + 1})`.
+-/
 private theorem rpow_one_sub_mul_norm_sub_le (hθ : θ ≤ 1) (hc : 0 ≤ c)
     (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s) (ht : ∀ n, 0 < t n)
     (hkt : ∀ n, k (t n) / t n = l * Real.exp (-(n * (1 - θ))))
@@ -215,8 +220,9 @@ private theorem rpow_one_sub_mul_norm_sub_le (hθ : θ ≤ 1) (hc : 0 ≤ c)
           (norm_nonneg _) (Real.exp_pos _).le
     _ = _ := by linear_combination (c * l) * hexp₀ + (c * l) * hexp₁
 
-/-- The decompositions at the level points telescope: `aₙ → x` in the sum space as `n → ∞`, since
-`bₙ → 0` in `X₁`, and `aₙ → 0` as `n → -∞`, since then `t n → 0` and `k (t n) → 0`. -/
+/-- The decompositions at the level points telescope: $`a_n \to x` in the sum space as
+$`n \to \infty`, since $`b_n \to 0` in {lean}`X₁`, and $`a_n \to 0` as $`n \to -\infty`, since then
+$`t n \to 0` and $`k(t(n)) \to 0`. -/
 private theorem tendsto_fstToSum_of_levels (hθ : θ < 1) (hc : 0 ≤ c) (hl : 0 < l)
     (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s) (hanti : AntitoneOn (fun s ↦ k s / s) (Ioi 0))
     (hk0 : Tendsto k (𝓝[>] 0) (𝓝 0)) (ht : ∀ n, 0 < t n)
@@ -257,8 +263,8 @@ private theorem tendsto_fstToSum_of_levels (hθ : θ < 1) (hc : 0 ≤ c) (hl : 0
     · simpa using (hk0.comp htend).const_mul c
 
 omit [ContinuousAdd V] in
-/-- A first weighted norm bounded at each `s > 0` by `B τ(⌊log s⌋ + 1)` is at most `2 B` when
-`∑ τ ^ p₀ ≤ 2 ^ p₀`. -/
+/-- A first weighted norm bounded at each $`s > 0` by $`B \tau(\lfloor\log s\rfloor + 1)` is at most
+{lean}`2 * B` when $`\sum \tau^{p_0} \le 2^{p_0}`. -/
 private theorem meanENormFst_le_of_le_floor_log (hp₀0 : p₀ ≠ 0) (hp₀_top : p₀ ≠ ∞)
     {u : ℝ → C.inter} (hmeas : AEStronglyMeasurable u multHaar) {τ : ℤ → ℝ} {B : ℝ} (hB : 0 ≤ B)
     (hu : ∀ s, 0 < s → s ^ (-θ) * ‖C.interFst (u s)‖ ≤ B * τ (⌊Real.log s⌋ + 1))
@@ -283,10 +289,11 @@ private theorem meanENormFst_le_of_le_floor_log (hp₀0 : p₀ ≠ 0) (hp₀_top
         rw [← ENNReal.ofReal_rpow_of_nonneg zero_le_two hP.le, one_div,
           ENNReal.rpow_rpow_inv hP.ne', ← ENNReal.ofReal_mul hB, mul_comm]
 
-/-- The weight `ψ(t) = (t ^ (θ - 1) min t⁻¹ 1) ^ (1 / 2)`. It is antitone on `(0, ∞)`, tends to
-`∞` at `0` and to `0` at `∞`, and `t ^ (-θ) t ψ(t) = (t ^ (-θ) min 1 t) ^ (1 / 2)` lies in every
-`L^p(dt / t)`. Adding a small multiple of `t ψ(t)` to the `K`-functional makes `k t / t` take
-every positive value. -/
+/-- The weight $`\psi(t) = (t^{\theta - 1} \min t^{-1} 1)^{1 / 2}`. It is antitone on
+$`(0, \infty)`, tends to $`\infty` at $`0` and to $`0` at $`\infty`, and
+$`t^{-\theta} t \psi(t) = (t^{-\theta} \min 1 t)^{1 / 2}` lies in every $`L^p(dt / t)`. Adding a
+small multiple of $`t \psi(t)` to the $`K`-functional makes $`k(t) / t` take every positive value.
+-/
 private def levelWeight (θ t : ℝ) : ℝ :=
   (t ^ (θ - 1) * min t⁻¹ 1) ^ (2⁻¹ : ℝ)
 
@@ -348,7 +355,7 @@ private theorem tendsto_mul_levelWeight_nhdsGT_zero (hθ : 0 < θ) :
         rw [← Real.rpow_add ht]
         ring_nf
 
-/-- `t ^ (-θ) (t ψ(t)) = (t ^ (-θ) min 1 t) ^ (1 / 2)` for `t > 0`. -/
+/-- $`t^{-\theta} (t \psi(t)) = (t^{-\theta} \min 1 t)^{1 / 2}` for $`t > 0`. -/
 private theorem rpow_neg_mul_mul_levelWeight {t : ℝ} (ht : 0 < t) :
     t ^ (-θ) * (t * levelWeight θ t) = (t ^ (-θ) * min 1 t) ^ (2⁻¹ : ℝ) := by
   have key (y z : ℝ) (hy : 0 ≤ y) (hz : 0 ≤ z) :
@@ -379,7 +386,7 @@ private theorem eLpNorm_rpow_neg_mul_mul_levelWeight_lt_top (hθ : θ ∈ Ioo 0 
   rw [eLpNorm_congr_ae hae, eLpNorm_norm_rpow _ hf (by norm_num), ← kMethodConst_def]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) (kMethodConst_lt_top hθ _).ne
 
-/-- Minkowski's inequality for the majorant `K(t, x) + κ t ψ(t)` of the `K`-functional. -/
+/-- Minkowski's inequality for the majorant $`K(t, x) + \kappa t \psi(t)` of the $`K`-functional. -/
 private theorem eLpNorm_rpow_neg_mul_add_le (hθ : θ ∈ Ioo 0 1) (hp1 : 1 ≤ p)
     (hx : C.kMethodENorm θ p x ≠ ⊤) {κ : ℝ} (hκ : 0 ≤ κ) :
     eLpNorm (fun s ↦ s ^ (-θ) * (C.kFunctional s x + κ * (s * levelWeight θ s))) p multHaar ≤
@@ -402,10 +409,10 @@ end InfiniteExponent
 variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [T1Space V]
 
-/-- **The partition construction.** Let `x = aₙ + bₙ` be decompositions with `aₙ → x` as
-`n → ∞` and `aₙ → 0` as `n → -∞` in the sum space. The representation equal to
-`(aₙ₊₁ - aₙ, bₙ - bₙ₊₁)` on `[e ^ n, e ^ (n + 1))` bounds the second mean by every finite common
-bound `B` of its two weighted norms. -/
+/-- *The partition construction.* Let $`x = a_n + b_n` be decompositions with $`a_n \to x` as
+$`n \to \infty` and $`a_n \to 0` as $`n \to -\infty` in the sum space. The representation equal to
+$`(a_{n+1} - a_n, b_n - b_{n+1})` on $`[e^n, e^{n + 1})` bounds the second mean by every finite
+common bound {lean}`B` of its two weighted norms. -/
 private theorem secondMean_le_of_telescopingPiece [CompleteSpace C.SumSpace] (hθ : θ ∈ Ioo 0 1)
     {p₀ p₁ : ℝ≥0∞} (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁) {a : ℤ → X₀} {b : ℤ → X₁}
     (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x)
@@ -422,7 +429,8 @@ private theorem secondMean_le_of_telescopingPiece [CompleteSpace C.SumSpace] (h�
         (h₁.trans_lt hB))
   exact (secondMean_le hrep).trans (max_le h₀ h₁)
 
-/-- The bound `secondMean θ p p x ≤ c (1 + e) ‖x‖_{θ,p}` for every `c > 1`. -/
+/-- The bound $`\operatorname{secondMean}(\theta, p, p, x) \le c (1 + e) \|x\|_{\theta,p}` for every
+$`c > 1`. -/
 private theorem secondMean_le_mul_kMethodENorm_of_one_lt [CompleteSpace C.SumSpace]
     (hθ : θ ∈ Ioo 0 1) (hp : 1 ≤ p) (hx : C.kMethodENorm θ p x < ⊤) {c : ℝ} (hc : 1 < c) :
     C.secondMean θ p p x ≤ ENNReal.ofReal (c * (1 + Real.exp 1)) * C.kMethodENorm θ p x := by
@@ -464,10 +472,10 @@ private theorem secondMean_le_mul_kMethodENorm_of_one_lt [CompleteSpace C.SumSpa
 
 variable [CompleteSpace C.SumSpace]
 
-/-- **The diagonal second mean is dominated by the `K`-method norm.** For a compatible couple in
-a T₁ ambient space with complete sum space, `0 < θ < 1` and `1 ≤ p ≤ ∞`,
-`secondMean θ p p x ≤ (1 + e) ‖x‖_{θ,p}` for every element `x` of the sum space; the right side
-is infinite unless `x ∈ (X₀, X₁)_{θ,p}`. -/
+/-- *The diagonal second mean is dominated by the $`K`-method norm.* For a compatible couple in a T₁
+ambient space with complete sum space, $`0 < \theta < 1` and $`1 \le p \le \infty`,
+$`\operatorname{secondMean}(\theta, p, p, x) \le (1 + e) \|x\|_{\theta,p}` for every element
+{lean}`x` of the sum space; the right side is infinite unless $`x \in (X_0, X_1)_{\theta,p}`. -/
 theorem secondMean_le_one_add_exp_one_mul_kMethodENorm (hθ : θ ∈ Ioo 0 1) (hp : 1 ≤ p)
     (x : C.SumSpace) :
     C.secondMean θ p p x ≤ ENNReal.ofReal (1 + Real.exp 1) * C.kMethodENorm θ p x := by
@@ -488,9 +496,9 @@ section InfiniteExponent
 
 variable {p₀ : ℝ≥0∞} {k : ℝ → ℝ} {c l : ℝ} {t : ℤ → ℝ} {a : ℤ → X₀} {b : ℤ → X₁}
 
-/-- **The construction.** Near-optimal decompositions at level points of `k t / t` give a mean
-representation, piecewise constant on the intervals `[e ^ n, e ^ (n + 1))`, whose weighted norms
-with the exponents `p₀` and `∞` are at most `4 e c l`. -/
+/-- *The construction.* Near-optimal decompositions at level points of $`k(t) / t` give a mean
+representation, piecewise constant on the intervals $`[e^n, e^{n + 1})`, whose weighted norms
+with the exponents {lean}`p₀` and $`\infty` are at most $`4 e c l`. -/
 private theorem secondMean_top_le_of_levels (hθ : θ ∈ Ioo 0 1)
     (hp₀ : 1 ≤ p₀) (hp₀_top : p₀ ≠ ∞) (hc : 0 ≤ c) (hl : 0 < l)
     (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s) (hanti : AntitoneOn (fun s ↦ k s / s) (Ioi 0))
@@ -537,10 +545,11 @@ private theorem secondMean_top_le_of_levels (hθ : θ ∈ Ioo 0 1)
   exact secondMean_le_of_telescopingPiece hθ hp₀ le_top hab hdecay₀ hdecay₁ ENNReal.ofReal_lt_top
     h₀ h₁
 
-/-- **The bound for a majorant of the `K`-functional.** Let `k ≥ K(·, x)` on `(0, ∞)`, with `k`
-continuous there and tending to `0` at `0`, and with `k t / t` antitone, tending to `∞` at `0` and
-to `0` at `∞`. Then `secondMean θ p₀ ∞ x ≤ 4 e c l` for every `c > 1` and every `l > 0` above the
-`L^p(dt / t)` norm of `t ^ (-θ) k t`. -/
+/-- *The bound for a majorant of the $`K`-functional.* Let $`k \ge K(\cdot, x)` on $`(0, \infty)`,
+with {lean}`k` continuous there and tending to $`0` at $`0`, and with $`k(t) / t` antitone, tending
+to $`\infty` at $`0` and to $`0` at $`\infty`. Then
+$`\operatorname{secondMean}(\theta, p_0, \infty, x) \le 4 e c l` for every $`c > 1` and every
+$`l > 0` above the $`L^p(dt / t)` norm of $`t^{-\theta} k t`. -/
 private theorem secondMean_top_le_of_kFunctional_le (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀)
     (hp₀_top : p₀ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹)
     (hkK : ∀ s, 0 < s → C.kFunctional s x ≤ k s) (hcont : ContinuousOn k (Ioi 0))
@@ -583,9 +592,9 @@ private theorem secondMean_top_le_of_kFunctional_le (hθ : θ ∈ Ioo 0 1) (hp�
     ht hkt (fun n ↦ htmono (Int.le_add_one le_rfl)) (a := fun n ↦ a₀ (t n))
     (b := fun n ↦ a₁ (t n)) (fun n ↦ ha _ (ht n)) fun n ↦ hle _ (ht n)
 
-/-- For `κ > 0`, the majorant `K(t, x) + κ t ψ(t)` of the `K`-functional gives
-`secondMean θ p₀ ∞ x ≤ 4 e (1 + κ) (‖x‖_{θ,p} + κ G + κ)`, where `G` is the norm of
-`t ^ (-θ) t ψ(t)`. -/
+/-- For $`\kappa > 0`, the majorant $`K(t, x) + \kappa t \psi(t)` of the $`K`-functional gives
+$`\operatorname{secondMean}(\theta, p_0, \infty, x) \le 4 e (1 + \kappa) (\|x\|_{\theta,p} + \kappa G + \kappa)`,
+where $`G` is the norm of $`t^{-\theta} t \psi(t)`. -/
 private theorem secondMean_top_le_add_mul (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₀_top : p₀ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹) (hx : C.kMethodENorm θ p x ≠ ⊤) {κ : ℝ}
     (hκ : 0 < κ) :
@@ -640,11 +649,12 @@ private theorem secondMean_top_le_add_mul (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ 
     simpa using ((hθ0.mul h0).congr' hK).add
       ((tendsto_mul_levelWeight_nhdsGT_zero hθ.1).const_mul κ)
 
-/-- **The second mean with an infinite second exponent is bounded by the `K`-method norm.** For a
-compatible couple in a T₁ ambient space with complete sum space, `0 < θ < 1`, `1 ≤ p₀ ≤ ∞` and
-`1 / p = (1 - θ) / p₀`, every element `x` of the sum space satisfies
-`secondMean θ p₀ ∞ x ≤ 4 e ‖x‖_{θ,p}`; the right side is infinite unless `x ∈ (X₀, X₁)_{θ,p}`.
-Since `4 e < 12`, this is the bound `M(x) ≤ 12 K(x)` of Lions and Peetre for these exponents. -/
+/-- *The second mean with an infinite second exponent is bounded by the $`K`-method norm.* For a
+compatible couple in a T₁ ambient space with complete sum space, $`0 < \theta < 1`,
+$`1 \le p_0 \le \infty` and $`1 / p = (1 - \theta) / p_0`, every element {lean}`x` of the sum space
+satisfies $`\operatorname{secondMean}(\theta, p_0, \infty, x) \le 4 e \|x\|_{\theta,p}`; the right
+side is infinite unless $`x \in (X_0, X_1)_{\theta,p}`. Since $`4 e < 12`, this is the bound
+$`M(x) \le 12 K(x)` of Lions and Peetre for these exponents. -/
 theorem secondMean_top_le_four_mul_exp_one_mul_kMethodENorm (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹) (x : C.SumSpace) :
     C.secondMean θ p₀ ∞ x ≤ ENNReal.ofReal (4 * Real.exp 1) * C.kMethodENorm θ p x := by

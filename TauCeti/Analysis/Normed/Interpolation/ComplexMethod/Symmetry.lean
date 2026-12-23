@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of complex interpolation
 
-Reversing the endpoints of a compatible couple and replacing `θ` by `1 - θ` gives the
+Reversing the endpoints of a compatible couple and replacing $`\theta` by $`1 - \theta` gives the
 same complex interpolation space, with equal norms. The isometry
-`CompatibleCouple.ComplexMethodSpace.swap` lies over the canonical identification of
-the sum spaces, so it preserves the element in the common ambient space.
+{forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.swap)}`CompatibleCouple.ComplexMethodSpace.swap`
+lies over the canonical identification of the sum spaces, so it preserves the element in the common
+ambient space.
 
-Reflection of an admissible function is `z ↦ F (1 - z)`. Its boundary traces are the original
+Reflection of an admissible function is $`z \mapsto F (1 - z)`. Its boundary traces are the original
 traces exchanged and precomposed with negation. This preserves their maximum norm and
 therefore the quotient norm, without completeness or regularity assumptions.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976,
   §4.2 (symmetry of the complex method).
 -/
 
@@ -67,7 +71,7 @@ theorem IsStripFunction.reflect {F : ℂ → C.SumSpace}
 variable (C)
 
 /-- The isometric reversal of admissible boundary traces: exchange the two traces and
-precompose each with negation on `ℝ`. -/
+precompose each with negation on $`\mathbb{R}`. -/
 def stripTracesSwap : C.stripTraces ≃ₗᵢ[ℂ] C.swap.stripTraces where
   toFun g := ⟨((g : C₀(ℝ, X₀) × C₀(ℝ, X₁)).2.comp (Homeomorph.neg ℝ).toCocompactMap,
     (g : C₀(ℝ, X₀) × C₀(ℝ, X₁)).1.comp (Homeomorph.neg ℝ).toCocompactMap),
@@ -97,7 +101,7 @@ theorem stripTracesSwap_apply_snd (g : C.stripTraces) (t : ℝ) :
 @[simp]
 theorem stripTracesSwap_symm : C.stripTracesSwap.symm = C.swap.stripTracesSwap := (rfl)
 
-/-- Evaluation of reversed traces at `z` is evaluation of the original function at `1 - z`,
+/-- Evaluation of reversed traces at {lean}`z` is evaluation of the original function at $`1 - z`,
 under the canonical identification of sum spaces. -/
 theorem stripEval_stripTracesSwap (z : ℂ) (g : C.stripTraces) :
     C.swap.stripEval z (C.stripTracesSwap g) = C.sumSwap (C.stripEval (1 - z) g) := by
@@ -155,8 +159,8 @@ private theorem reflectionMap_reflectionMap (h : θ + η = 1)
   apply toSum_injective
   simp [toSum_reflectionMap, ← sumSwap_symm]
 
-/-- **Symmetry of complex interpolation:** exchanging the endpoints and replacing `θ` by
-`1 - θ` preserves the interpolation norm. The isometry identifies the same element of the
+/-- *Symmetry of complex interpolation:* exchanging the endpoints and replacing {lean}`θ` by
+$`1 - \theta` preserves the interpolation norm. The isometry identifies the same element of the
 ambient space; no regularity or completeness hypothesis on the endpoints is needed. -/
 def swap (C : TauCeti.CompatibleCouple ℂ X₀ X₁ V) (θ : ℝ) :
     C.ComplexMethodSpace θ ≃ₗᵢ[ℂ] C.swap.ComplexMethodSpace (1 - θ) :=

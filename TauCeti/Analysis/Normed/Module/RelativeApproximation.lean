@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Analysis.Normed.Group.RelativeApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps within relative error of a linear map on a finite-dimensional space
 
-On a finite-dimensional normed space over a complete nontrivially normed field, an injective
-linear map is antilipschitz. Hence, by the explicit bound `AntilipschitzWith.domRestrict_of_approx`
-for antilipschitz additive maps, a map within relative error `δ < 1` of an injective linear map
-on a set `p` is antilipschitz on `p` (`TauCeti.exists_antilipschitzWith_domRestrict_of_approx`).
-This is the lower bi-Lipschitz bound on the pieces of the decomposition of a differentiable map
-with injective derivative.
+On a finite-dimensional normed space over a complete nontrivially normed field, an injective linear
+map is antilipschitz. Hence, by the explicit bound {name}`AntilipschitzWith.domRestrict_of_approx`
+for antilipschitz additive maps, a map within relative error $`\delta < 1` of an injective linear
+map on a set $`p` is antilipschitz on $`p`
+({forward}`TauCeti.exists_antilipschitzWith_domRestrict_of_approx`). This is the lower bi-Lipschitz
+bound on the pieces of the decomposition of a differentiable map with injective derivative.
 -/
 
 public section
@@ -26,8 +29,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- A map within relative error `δ < 1` of an injective linear map on `p` has a Lipschitz inverse
-on `p`. -/
+/-- A map within relative error $`\delta < 1` of an injective linear map on {lean}`p` has a
+Lipschitz inverse on {lean}`p`. -/
 theorem exists_antilipschitzWith_domRestrict_of_approx {𝕜 U V 𝓕 : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup U] [NormedSpace 𝕜 U]
     [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FunLike 𝓕 U V]

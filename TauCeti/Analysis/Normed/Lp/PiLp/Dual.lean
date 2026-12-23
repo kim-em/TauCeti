@@ -7,47 +7,61 @@ module
 
 public import TauCeti.Analysis.Normed.Lp.BoundedContinuous
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate dual representation for finite `Lᵖ` products of `ℓ¹` spaces
+# Coordinate dual representation for finite $`L^p` products of $`\mathcal{l}^1` spaces
 
-Pulling back a continuous linear functional `Λ` on a product
-`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` along the coordinate inclusions `PiLp.singleCLM`
-produces coordinate bounded continuous functions `Λ.piLpCoordBCF i : α i →ᵇ 𝕜` whenever each
-coordinate space `α i` carries the discrete topology and `𝕜` is a complete nontrivially normed
-field.
+Pulling back a continuous linear functional $`\Lambda` on a product
+$`\operatorname{PiLp}(p, i \mapsto \ell^1(\alpha i, \mathbb{k}))` along the coordinate inclusions
+{name}`PiLp.singleCLM` produces coordinate bounded continuous functions
+$`\operatorname{piLpCoordBCF}(\Lambda, i) : \alpha i \to^{b} \mathbb{k}` whenever each
+coordinate space $`\alpha i` carries the discrete topology and $`\mathbb{k}` is a complete
+nontrivially normed field.
 
-When the index type `ι` is finite, `Λ` is recovered as the sum of the `ℓ¹`-pairings
-`lp.bcfPairing 𝕜 (α i) 𝕜 (v i) (Λ.piLpCoordBCF i)` (`StrongDual.apply_eq_sum_bcfPairing`).
-Conversely, on arbitrary topological coordinate spaces `α i` over a complete nontrivially normed
-field `𝕜`, `StrongDual.ofPiLpCoordBCF` assembles a continuous linear functional from any family of
-bounded continuous coordinate functions by summing the coordinate pairings composed with
-`PiLp.proj`. For discrete coordinate spaces over a complete nontrivially normed field, these two
-constructions form the linear equivalence `StrongDual.piLpCoordBCFEquiv`.
+When the index type $`\iota` is finite, $`\Lambda` is recovered as the sum of the
+$`\mathcal{l}^1`-pairings {name}`lp.bcfPairing` of $`v(i)` with
+$`\operatorname{piLpCoordBCF}(\Lambda, i)` ({forward}`StrongDual.apply_eq_sum_bcfPairing`).
+Conversely, on arbitrary topological coordinate spaces $`\alpha i` over a complete
+nontrivially normed field $`\mathbb{k}`, {forward}`StrongDual.ofPiLpCoordBCF` assembles a
+continuous linear functional from any family of bounded continuous coordinate functions by
+summing the coordinate pairings composed with {name}`PiLp.proj`. For discrete coordinate spaces
+over a complete nontrivially normed field, these two constructions form the
+linear equivalence {forward}`StrongDual.piLpCoordBCFEquiv`.
 
 ## Main definitions
 
-* `StrongDual.piLpCoordBCF`: for discrete coordinate spaces `α i` over a complete nontrivially
-  normed field `𝕜`, the coordinate bounded functions `y ↦ Λ (PiLp.single p i (lp.single 1 y 1))`
-  associated to `Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))`.
-* `StrongDual.ofPiLpCoordBCF`: for finite `ι`, assemble a continuous linear functional on
-  `PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` from a family `f : ∀ i, α i →ᵇ 𝕜`.
-* `StrongDual.piLpCoordBCFEquiv`: for finite `ι` and discrete coordinate spaces `α i` over a
-  complete nontrivially normed field `𝕜`, the linear equivalence
-  `StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)) ≃ₗ[𝕜] (∀ i, α i →ᵇ 𝕜)`.
+* {forward}`StrongDual.piLpCoordBCF`: for discrete coordinate spaces $`\alpha i` over a complete
+  nontrivially normed field $`\mathbb{k}`, the coordinate bounded functions
+  $`y \mapsto \Lambda(\operatorname{PiLp.single}(p, i, \operatorname{lp.single}(1, y, 1)))`
+  associated to
+  $`\Lambda \in \operatorname{StrongDual}(\mathbb{k}, \operatorname{PiLp}(p, i \mapsto \ell^1(\alpha i, \mathbb{k})))`.
+* {forward}`StrongDual.ofPiLpCoordBCF`: for finite $`\iota`, assemble a continuous linear functional
+  on $`\operatorname{PiLp}(p, i \mapsto \ell^1(\alpha i, \mathbb{k}))` from a family $`f`, with each
+  $`f(i)` a bounded continuous function $`\alpha i \to \mathbb{k}`.
+* {forward}`StrongDual.piLpCoordBCFEquiv`: for finite $`\iota` and discrete coordinate spaces
+  $`\alpha i` over a complete nontrivially normed field $`\mathbb{k}`, the linear equivalence
+  ($`\mathbb{k}`-linear) between
+  $`\operatorname{StrongDual}(\mathbb{k}, \operatorname{PiLp}(p, i \mapsto \ell^1(\alpha i, \mathbb{k})))`
+  and the families, indexed by $`i`, of bounded continuous functions $`\alpha i \to \mathbb{k}`.
 
 ## Main results
 
-* `StrongDual.apply_piLpSingle_eq_bcfPairing`: single-coordinate pairing formula on
-  `PiLp.single p i u` for discrete coordinate spaces over a complete nontrivially normed field `𝕜`.
-* `StrongDual.norm_piLpCoordBCF_le`: `‖Λ.piLpCoordBCF i‖ ≤ ‖Λ‖` when `ι` is finite and `1 ≤ p`.
-* `StrongDual.apply_eq_sum_bcfPairing`: finite-product coordinate pairing decomposition for discrete
-  coordinate spaces over a complete nontrivially normed field `𝕜`.
-* `StrongDual.ofPiLpCoordBCF_piLpSingle`: single-coordinate pairing formula for
-  `StrongDual.ofPiLpCoordBCF` on arbitrary topological coordinate spaces.
-* `StrongDual.piLpCoordBCF_ofPiLpCoordBCF`, `StrongDual.piLpCoordBCF_injective`,
-  `StrongDual.ext_piLpCoordBCF`: coordinate recovery, uniqueness, and extensionality for
-  `StrongDual.piLpCoordBCF`.
+* {forward}`StrongDual.apply_piLpSingle_eq_bcfPairing`: single-coordinate pairing formula on
+  $`\operatorname{PiLp.single}(p, i, u)` for discrete coordinate spaces over a complete
+  nontrivially normed field $`\mathbb{k}`.
+* {forward}`StrongDual.norm_piLpCoordBCF_le`:
+  $`\|\operatorname{piLpCoordBCF}(\Lambda, i)\| \le \|\Lambda\|` when $`\iota` is finite and
+  $`1 \le p`.
+* {forward}`StrongDual.apply_eq_sum_bcfPairing`: finite-product coordinate pairing decomposition for
+  discrete coordinate spaces over a complete nontrivially normed field $`\mathbb{k}`.
+* {forward}`StrongDual.ofPiLpCoordBCF_piLpSingle`: single-coordinate pairing formula for
+  {forward}`StrongDual.ofPiLpCoordBCF` on arbitrary topological coordinate spaces.
+* {forward}`StrongDual.piLpCoordBCF_ofPiLpCoordBCF`, {forward}`StrongDual.piLpCoordBCF_injective`,
+  {forward}`StrongDual.ext_piLpCoordBCF`: coordinate recovery, uniqueness, and extensionality for
+  {forward}`StrongDual.piLpCoordBCF`.
 -/
 
 public section
@@ -64,18 +78,20 @@ variable {ι : Type*} {α : ι → Type*} {𝕜 : Type*}
   [∀ i, TopologicalSpace (α i)] [∀ i, DiscreteTopology (α i)]
   [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {p : ℝ≥0∞}
 
-/-- For discrete coordinate spaces `α i` over a complete nontrivially normed field `𝕜`, the `i`-th
-coordinate bounded function `y ↦ Λ (PiLp.single p i (lp.single 1 y 1))` of a continuous linear
-functional `Λ` on `PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)`. -/
+/-- For discrete coordinate spaces {lean}`α i` over a complete nontrivially normed field {lean}`𝕜`,
+the {lean}`i`-th coordinate bounded function
+$`y \mapsto \Lambda(\operatorname{PiLp.single}(p, i, \operatorname{lp.single}(1, y, 1)))` of a
+continuous linear functional {lean}`Λ` on {lean}`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)`. -/
 def piLpCoordBCF (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))) (i : ι) :
     α i →ᵇ 𝕜 :=
   letI := Classical.decEq ι
   (lp.bcfDualEquiv 𝕜 (α i)).symm
     (Λ.comp (PiLp.singleCLM p 𝕜 (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1) i))
 
-/-- For discrete coordinate spaces `α i` over a complete nontrivially normed field `𝕜`, evaluating
-`Λ` on a single coordinate vector `PiLp.single p i u` agrees with the `ℓ¹`-pairing of `u` against
-`Λ.piLpCoordBCF i`. -/
+/-- For discrete coordinate spaces {lean}`α i` over a complete nontrivially normed field {lean}`𝕜`,
+evaluating {lean}`Λ` on a single coordinate
+vector {lean}`PiLp.single (β := fun i ↦ lp (fun _ : α i ↦ 𝕜) 1) p i u` agrees with
+the $`\mathcal{l}^1`-pairing of {lean}`u` against {lean}`Λ.piLpCoordBCF i`. -/
 theorem apply_piLpSingle_eq_bcfPairing [inst : DecidableEq ι]
     (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))) (i : ι)
     (u : lp (fun _ : α i ↦ 𝕜) 1) :
@@ -84,8 +100,8 @@ theorem apply_piLpSingle_eq_bcfPairing [inst : DecidableEq ι]
     PiLp.singleCLM_apply]
   rw [Subsingleton.elim inst (Classical.decEq ι)]
 
-/-- The `i`-th coordinate bounded function of `Λ` evaluates at `y` to
-`Λ (PiLp.single p i (lp.single 1 y 1))`. -/
+/-- The {lean}`i`-th coordinate bounded function of {lean}`Λ` evaluates at {lean}`y` to
+{lean}`Λ (PiLp.single p i (lp.single 1 y 1))`. -/
 @[simp]
 theorem piLpCoordBCF_apply [DecidableEq ι]
     (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))) (i : ι)
@@ -132,8 +148,8 @@ theorem piLpCoordBCF_smul (c : 𝕜)
   ext i y
   simp [piLpCoordBCF_apply]
 
-/-- When the coordinate index type `ι` is finite and `1 ≤ p`, each coordinate bounded function of
-`Λ` has supremum norm at most `‖Λ‖`. -/
+/-- When the coordinate index type {lean}`ι` is finite and $`1 \le p`, each coordinate bounded
+function of {lean}`Λ` has supremum norm at most $`\|\Lambda\|`. -/
 theorem norm_piLpCoordBCF_le [Fintype ι] [Fact (1 ≤ p)]
     (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))) (i : ι) :
     ‖Λ.piLpCoordBCF i‖ ≤ ‖Λ‖ := by
@@ -142,10 +158,10 @@ theorem norm_piLpCoordBCF_le [Fintype ι] [Fact (1 ≤ p)]
   exact (Λ.opNorm_comp_le _).trans
     (mul_le_of_le_one_right (norm_nonneg Λ) (PiLp.norm_singleCLM_le i))
 
-/-- When `ι` is finite and each coordinate space `α i` is discrete over a complete nontrivially
-normed field `𝕜`, a continuous linear functional `Λ` on `PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)`
-is the sum over `i` of the `ℓ¹`-pairings with its coordinate bounded functions
-`Λ.piLpCoordBCF i`. -/
+/-- When {lean}`ι` is finite and each coordinate space $`\alpha i` is discrete over a complete
+nontrivially normed field {lean}`𝕜`, a continuous linear functional {lean}`Λ` on
+{lean}`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` is the sum over $`i` of the
+$`\mathcal{l}^1`-pairings with its coordinate bounded functions {lean}`fun i ↦ Λ.piLpCoordBCF i`. -/
 theorem apply_eq_sum_bcfPairing [Fintype ι]
     (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)))
     (v : PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)) :
@@ -163,17 +179,17 @@ section OfPiLpCoordBCF
 variable {ι : Type*} [Fintype ι] {α : ι → Type*} {𝕜 : Type*}
   [∀ i, TopologicalSpace (α i)] [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
-/-- Assemble a continuous linear functional on the finite `Lᵖ` product
-`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` from a family of bounded continuous coordinate functions
-`f : ∀ i, α i →ᵇ 𝕜`, by summing the coordinate `ℓ¹`-pairings composed with the projections
-`PiLp.proj`. -/
+/-- Assemble a continuous linear functional on the finite $`L^p` product
+{lean}`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` from a family of bounded continuous coordinate
+functions {lean}`f : ∀ i, α i →ᵇ 𝕜`, by summing the coordinate $`\mathcal{l}^1`-pairings composed
+with the projections {name}`PiLp.proj`. -/
 def ofPiLpCoordBCF (p : ℝ≥0∞) (f : ∀ i, α i →ᵇ 𝕜) :
     StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)) :=
   ∑ i : ι, ((lp.bcfPairing 𝕜 (α i) 𝕜).flip (f i)).comp
     (PiLp.proj p (fun j ↦ lp (fun _ : α j ↦ 𝕜) 1) i)
 
-/-- Evaluating `ofPiLpCoordBCF p f` at `v` equals the sum of the `ℓ¹`-pairings of `v i` with
-`f i`. -/
+/-- Evaluating {lean}`ofPiLpCoordBCF p f` at {lean}`v` equals the sum of the
+$`\mathcal{l}^1`-pairings of $`v(i)` with $`f(i)`. -/
 @[simp]
 theorem ofPiLpCoordBCF_apply (p : ℝ≥0∞) (f : ∀ i, α i →ᵇ 𝕜)
     (v : PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)) :
@@ -210,8 +226,9 @@ theorem ofPiLpCoordBCF_smul (p : ℝ≥0∞) (c : 𝕜) (f : ∀ i, α i →ᵇ 
   ext v
   simp [Finset.mul_sum]
 
-/-- Evaluating `ofPiLpCoordBCF p f` on a single coordinate vector `PiLp.single p i u` yields the
-`ℓ¹`-pairing of `u` with `f i`. -/
+/-- Evaluating {lean}`ofPiLpCoordBCF p f` on a single coordinate vector
+{lean}`PiLp.single (β := fun i ↦ lp (fun _ : α i ↦ 𝕜) 1) p i u` yields
+the $`\mathcal{l}^1`-pairing of {lean}`u` with {lean}`f i`. -/
 @[simp high]
 theorem ofPiLpCoordBCF_piLpSingle [DecidableEq ι] (p : ℝ≥0∞) (f : ∀ i, α i →ᵇ 𝕜)
     (i : ι) (u : lp (fun _ : α i ↦ 𝕜) 1) :
@@ -229,8 +246,8 @@ variable {ι : Type*} {α : ι → Type*} {𝕜 : Type*}
   [∀ i, TopologicalSpace (α i)] [∀ i, DiscreteTopology (α i)]
   [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
-/-- For discrete coordinate spaces `α i` over a complete nontrivially normed field `𝕜`, extracting
-the coordinate bounded functions of `ofPiLpCoordBCF p f` recovers `f`. -/
+/-- For discrete coordinate spaces {lean}`α i` over a complete nontrivially normed field {lean}`𝕜`,
+extracting the coordinate bounded functions of {lean}`ofPiLpCoordBCF p f` recovers {lean}`f`. -/
 @[simp]
 theorem piLpCoordBCF_ofPiLpCoordBCF [Fintype ι] {p : ℝ≥0∞} (f : ∀ i, α i →ᵇ 𝕜) (i : ι) :
     (ofPiLpCoordBCF p f).piLpCoordBCF i = f i := by
@@ -238,8 +255,9 @@ theorem piLpCoordBCF_ofPiLpCoordBCF [Fintype ι] {p : ℝ≥0∞} (f : ∀ i, α
   ext y
   simp
 
-/-- For discrete coordinate spaces `α i` over a complete nontrivially normed field `𝕜`,
-reassembling a continuous linear functional `Λ` from `Λ.piLpCoordBCF` recovers `Λ`. -/
+/-- For discrete coordinate spaces $`\alpha i` over a complete nontrivially normed field {lean}`𝕜`,
+reassembling a continuous linear functional {lean}`Λ` from {lean}`Λ.piLpCoordBCF` recovers
+{lean}`Λ`. -/
 @[simp]
 theorem ofPiLpCoordBCF_piLpCoordBCF [Fintype ι] {p : ℝ≥0∞}
     (Λ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))) :
@@ -247,18 +265,20 @@ theorem ofPiLpCoordBCF_piLpCoordBCF [Fintype ι] {p : ℝ≥0∞}
   ext v
   rw [ofPiLpCoordBCF_apply, ← Λ.apply_eq_sum_bcfPairing]
 
-/-- For finite `ι` and discrete coordinate spaces `α i` over a complete nontrivially normed field
-`𝕜`, a continuous linear functional on `PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` is uniquely
-determined by its coordinate bounded functions `StrongDual.piLpCoordBCF`. -/
+/-- For finite {lean}`ι` and discrete coordinate spaces $`\alpha i` over a complete nontrivially
+normed field {lean}`𝕜`, a continuous linear functional on
+{lean}`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` is uniquely determined by its coordinate bounded
+functions {name}`StrongDual.piLpCoordBCF`. -/
 theorem piLpCoordBCF_injective [Finite ι] {p : ℝ≥0∞} :
     Function.Injective (piLpCoordBCF (ι := ι) (α := α) (𝕜 := 𝕜) (p := p)) := by
   have := Fintype.ofFinite ι
   intro Λ₁ Λ₂ h
   rw [← ofPiLpCoordBCF_piLpCoordBCF Λ₁, ← ofPiLpCoordBCF_piLpCoordBCF Λ₂, h]
 
-/-- For finite `ι` and discrete coordinate spaces `α i` over a complete nontrivially normed field
-`𝕜`, two continuous linear functionals on `PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` are equal if
-all their coordinate bounded functions `StrongDual.piLpCoordBCF` are equal. -/
+/-- For finite {lean}`ι` and discrete coordinate spaces $`\alpha i` over a complete nontrivially
+normed field {lean}`𝕜`, two continuous linear functionals on
+{lean}`PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1)` are equal if all their coordinate bounded functions
+{name}`StrongDual.piLpCoordBCF` are equal. -/
 @[ext]
 theorem ext_piLpCoordBCF [Finite ι] {p : ℝ≥0∞}
     {Λ₁ Λ₂ : StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))}
@@ -269,10 +289,10 @@ end PiLpCoordBCFEquiv
 
 section Equiv
 
-/-- For finite `ι` and discrete coordinate spaces `α i` over a complete nontrivially normed field
-`𝕜`, the linear equivalence identifying `StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))`
-with families of bounded continuous functions `(i : ι) → (α i →ᵇ 𝕜)` via
-`StrongDual.piLpCoordBCF`. -/
+/-- For finite {lean}`ι` and discrete coordinate spaces $`\alpha i` over a complete nontrivially
+normed field {lean}`𝕜`, the linear equivalence identifying
+{lean}`StrongDual 𝕜 (PiLp p (fun i ↦ lp (fun _ : α i ↦ 𝕜) 1))` with families of bounded continuous
+functions {lean}`(i : ι) → (α i →ᵇ 𝕜)` via {name}`StrongDual.piLpCoordBCF`. -/
 def piLpCoordBCFEquiv (p : ℝ≥0∞) (𝕜 : Type*) {ι : Type*} (α : ι → Type*)
     [Fintype ι] [∀ i, TopologicalSpace (α i)] [∀ i, DiscreteTopology (α i)]
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] :

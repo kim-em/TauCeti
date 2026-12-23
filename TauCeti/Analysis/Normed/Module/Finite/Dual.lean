@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Normed.Field.Ultra
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 
+set_option doc.verso true
+
 /-!
 # Sup norms on the dual of a finite module
 
-If the image of `R` in an ultrametric normed field `C` lies in the closed unit ball,
-the values of a linear map from a finite `R`-module to `C` are bounded. Their supremum
+If the image of $`R` in an ultrametric normed field $`C` lies in the closed unit ball,
+the values of a linear map from a finite $`R`-module to $`C` are bounded. Their supremum
 is a norm, computed on any finite generating set. No norm on the source module is needed.
 The construction is a real-valued function and introduces no norm instances.
 

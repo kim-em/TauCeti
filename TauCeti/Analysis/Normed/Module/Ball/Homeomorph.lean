@@ -10,50 +10,56 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms onto the unit balls of normed spaces
 
-A continuous linear equivalence `L : E ≃L[ℝ] F` of real normed spaces carries the closed unit ball
-of `E` onto a convex body of `F`, which is usually not the closed unit ball of `F`.  Rescaling
-each ray through the origin by the ratio of the gauges of the two convex bodies, which is Mathlib's
-`gaugeRescaleHomeomorph`, corrects this: the result
-`ContinuousLinearEquiv.unitBallHomeomorph L : E ≃ₜ F` is a homeomorphism carrying the open unit
-ball, the closed unit ball and the unit sphere of `E` onto those of `F`.
+A continuous linear equivalence $`L` from $`E` to $`F` of real normed spaces carries the closed unit
+ball of $`E` onto a convex body of $`F`, which is usually not the closed unit ball of $`F`.
+Rescaling each ray through the origin by the ratio of the gauges of the two convex bodies, which is
+Mathlib's {name}`gaugeRescaleHomeomorph`, corrects this: the result
+{forward}`ContinuousLinearEquiv.unitBallHomeomorph` applied to $`L` is a homeomorphism from $`E`
+to $`F` carrying the open unit ball, the closed unit ball and the unit sphere of $`E` onto those of
+$`F`.
 
-The typical use compares the closed unit ball of the sup norm on `Fin n → ℝ`, which is the domain
-of the characteristic maps of a CW complex, with the Euclidean unit disk.
+The typical use compares the closed unit ball of the sup norm on {forward_lean}`Fin n → ℝ`, which is
+the domain of the characteristic maps of a CW complex, with the Euclidean unit disk.
 
-Mathlib's radial homeomorphism `Homeomorph.unitBall : E ≃ₜ ball 0 1` of a real seminormed space onto
-its open unit ball, followed by the inclusion of the open unit ball in the closed unit ball, is an
-open embedding of `E` into the closed unit ball. It lets a chart valued in `E` be read as a chart
-valued in the closed unit ball.
+Mathlib's radial homeomorphism {name}`Homeomorph.unitBall` of a real seminormed space $`E` onto
+its open unit ball (the ball of radius $`1` about $`0`), followed by the inclusion of the open unit
+ball in the closed unit ball, is an open embedding of $`E` into the closed unit ball. It lets a
+chart valued in $`E` be read as a chart valued in the closed unit ball.
 
 ## Main declarations
 
-* `ContinuousLinearEquiv.unitBallHomeomorph`: the rescaled homeomorphism.
-* `ContinuousLinearEquiv.unitBallHomeomorph_apply_of_norm_map`: for a norm-preserving `L` it is `L`
-  itself.
-* `ContinuousLinearEquiv.image_unitBallHomeomorph_closedBall`,
-  `ContinuousLinearEquiv.image_unitBallHomeomorph_ball` and
-  `ContinuousLinearEquiv.image_unitBallHomeomorph_sphere`: it matches the closed unit balls, the
-  open unit balls and the unit spheres.
-* `ContinuousLinearEquiv.norm_unitBallHomeomorph_le_one_iff` and its variants: the same
+* {forward}`ContinuousLinearEquiv.unitBallHomeomorph`: the rescaled homeomorphism.
+* {forward}`ContinuousLinearEquiv.unitBallHomeomorph_apply_of_norm_map`: for a norm-preserving $`L`
+  it is $`L` itself.
+* {forward}`ContinuousLinearEquiv.image_unitBallHomeomorph_closedBall`,
+  {forward}`ContinuousLinearEquiv.image_unitBallHomeomorph_ball` and
+  {forward}`ContinuousLinearEquiv.image_unitBallHomeomorph_sphere`: it matches the closed unit
+  balls, the open unit balls and the unit spheres.
+* {forward}`ContinuousLinearEquiv.norm_unitBallHomeomorph_le_one_iff` and its variants: the same
   statements read pointwise on norms, for the homeomorphism and its inverse.
-* `TauCeti.isOpenEmbedding_inclusion_comp_unitBall`: `E` embeds openly in its closed unit ball.
-* `Homeomorph.unitBall_symm_apply_coe`: the inverse radial map in explicit coordinates.
-* `OpenPartialHomeomorph.univBall_apply` and `OpenPartialHomeomorph.univBall_symm_apply`: the
-  radial map onto a ball and its inverse, in explicit coordinates.
-* `TauCeti.cubeHomeomorphClosedBall`: the cube `I^N` is the closed unit ball of the sup norm on
-  `N → ℝ`, through `t ↦ 2 * t - 1` in every coordinate.
-* `TauCeti.nonempty_homeomorph_cube_closedBall`: the closed unit ball of a real normed space of
-  finite dimension `k` is homeomorphic to the cube `Iᵏ`.
-* `TauCeti.sphereHomeomorphOfFinrankEq` and `TauCeti.closedBallHomeomorphOfFinrankEq`: the unit
-  spheres, and the closed unit balls, of two finite-dimensional real normed spaces of the same
-  dimension are homeomorphic.
-* `TauCeti.nonempty_homeomorph_closedBall_of_convex`: a compact convex set with nonempty interior
-  is homeomorphic to a closed ball of the same dimension.
-* `TauCeti.nonempty_homeomorph_Icc_prod_closedBall`: a nondegenerate closed rectangle is
+* {forward}`TauCeti.isOpenEmbedding_inclusion_comp_unitBall`: $`E` embeds openly in its closed unit
+  ball.
+* {forward}`Homeomorph.unitBall_symm_apply_coe`: the inverse radial map in explicit coordinates.
+* {forward}`OpenPartialHomeomorph.univBall_apply` and
+  {forward}`OpenPartialHomeomorph.univBall_symm_apply`: the radial map onto a ball and its inverse,
+  in explicit coordinates.
+* {forward}`TauCeti.cubeHomeomorphClosedBall`: the cube $`I^N` is the closed unit ball of the sup
+  norm on $`N \to \mathbb{R}`, through $`t \mapsto 2 \cdot t - 1` in every coordinate.
+* {forward}`TauCeti.nonempty_homeomorph_cube_closedBall`: the closed unit ball of a real normed
+  space of finite dimension $`k` is homeomorphic to the cube $`I^k`.
+* {forward}`TauCeti.sphereHomeomorphOfFinrankEq` and
+  {forward}`TauCeti.closedBallHomeomorphOfFinrankEq`: the unit spheres, and the closed unit balls,
+  of two finite-dimensional real normed spaces of the same dimension are homeomorphic.
+* {forward}`TauCeti.nonempty_homeomorph_closedBall_of_convex`: a compact convex set with nonempty
+  interior is homeomorphic to a closed ball of the same dimension.
+* {forward}`TauCeti.nonempty_homeomorph_Icc_prod_closedBall`: a nondegenerate closed rectangle is
   homeomorphic to the closed unit ball of any two-dimensional real normed space.
 -/
 
@@ -65,7 +71,7 @@ open Metric Set Topology
 
 variable {W : Type*} [SeminormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The inverse of `unitBall` in explicit radial coordinates. -/
+/-- The inverse of {name}`Homeomorph.unitBall` in explicit radial coordinates. -/
 theorem Homeomorph.unitBall_symm_apply_coe (y : ball (0 : W) 1) :
     (Homeomorph.unitBall.symm y : W) = (Real.sqrt (1 - ‖y.val‖ ^ 2))⁻¹ • y.val :=
   -- Compose the explicit formulas as terms: the intermediate subtypes are the source and target
@@ -77,8 +83,9 @@ theorem Homeomorph.unitBall_symm_apply_coe (y : ball (0 : W) 1) :
 
 variable {P : Type*} [PseudoMetricSpace P] [NormedAddTorsor W P]
 
-/-- Mathlib's radial map `OpenPartialHomeomorph.univBall c r` of `W` onto the ball of radius
-`r > 0` about `c`, in explicit coordinates: `x ↦ r x / √(1 + ‖x‖²) +ᵥ c`. -/
+/-- Mathlib's radial map {lean}`OpenPartialHomeomorph.univBall c r` of {lean}`W` onto the ball of
+radius $`r > 0` about {lean}`c`, in explicit coordinates:
+$`x \mapsto r x / \sqrt{1 + \|x\|^2} \mathbin{+_v} c`. -/
 theorem OpenPartialHomeomorph.univBall_apply {r : ℝ} (hr : 0 < r) (c : P) (x : W) :
     univBall c r x = (r / √(1 + ‖x‖ ^ 2)) • x +ᵥ c := by
   rw [univBall, dite_eq_left_of_eq_true (eq_true hr)]
@@ -86,8 +93,9 @@ theorem OpenPartialHomeomorph.univBall_apply {r : ℝ} (hr : 0 < r) (c : P) (x :
   change unitBallBall c r hr (univUnitBall x) = _
   rw [unitBallBall_apply, univUnitBall_apply, smul_smul, div_eq_mul_inv]
 
-/-- The inverse of the radial map `OpenPartialHomeomorph.univBall c r` onto the ball of radius
-`r > 0` about `c`, in explicit coordinates: `y ↦ (y -ᵥ c) / √(r² - dist y c ²)`. -/
+/-- The inverse of the radial map {lean}`OpenPartialHomeomorph.univBall c r` onto the ball of radius
+$`r > 0` about {lean}`c`, in explicit coordinates:
+$`y \mapsto (y \mathbin{-_v} c) / \sqrt{r^2 - \operatorname{dist}(y, c)^2}`. -/
 theorem OpenPartialHomeomorph.univBall_symm_apply {r : ℝ} (hr : 0 < r) (c y : P) :
     (univBall c r).symm y = (√(r ^ 2 - dist y c ^ 2))⁻¹ • (y -ᵥ c) := by
   rw [univBall, dite_eq_left_of_eq_true (eq_true hr)]
@@ -106,9 +114,10 @@ namespace ContinuousLinearEquiv
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] (L : E ≃L[ℝ] F)
 
-/-- The homeomorphism `E ≃ₜ F` obtained from a continuous linear equivalence `L : E ≃L[ℝ] F` by
-rescaling each ray through the origin so that the image `L '' closedBall 0 1` of the closed unit
-ball of `E` lands on the closed unit ball of `F` (`gaugeRescaleHomeomorph`). -/
+/-- The homeomorphism {lean}`E ≃ₜ F` obtained from a continuous linear equivalence
+{lean}`L : E ≃L[ℝ] F` by rescaling each ray through the origin so that the image
+{lean}`L '' closedBall 0 1` of the closed unit ball of {lean}`E` lands on the closed unit ball of
+{lean}`F` ({name}`gaugeRescaleHomeomorph`). -/
 def unitBallHomeomorph : E ≃ₜ F :=
   L.toHomeomorph.trans <| gaugeRescaleHomeomorph (L '' closedBall 0 1) (closedBall 0 1)
     ((convex_closedBall 0 1).linear_image L.toLinearMap)
@@ -122,8 +131,9 @@ lemma unitBallHomeomorph_apply (x : E) :
     L.unitBallHomeomorph x = gaugeRescale (L '' closedBall 0 1) (closedBall 0 1) (L x) :=
   (rfl)
 
-/-- If `L` preserves norms, it already carries the closed unit ball onto the closed unit ball, so no
-rescaling is needed: `ContinuousLinearEquiv.unitBallHomeomorph L` is `L` itself. -/
+/-- If {lean}`L` preserves norms, it already carries the closed unit ball onto the closed unit ball,
+so no rescaling is needed: {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` is {lean}`L` itself.
+-/
 theorem unitBallHomeomorph_apply_of_norm_map (hL : ∀ x, ‖L x‖ = ‖x‖) (x : E) :
     L.unitBallHomeomorph x = L x := by
   have himage : L '' closedBall 0 1 = closedBall 0 1 := by
@@ -132,8 +142,8 @@ theorem unitBallHomeomorph_apply_of_norm_map (hL : ∀ x, ‖L x‖ = ‖x‖) (
     gaugeRescale_self_apply (absorbent_nhds_zero (closedBall_mem_nhds 0 one_pos))
       (NormedSpace.isVonNBounded_closedBall ℝ _ 1)]
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` carries the closed unit ball onto the closed unit
-ball. -/
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` carries the closed unit ball onto the closed
+unit ball. -/
 @[simp]
 theorem image_unitBallHomeomorph_closedBall :
     L.unitBallHomeomorph '' closedBall 0 1 = closedBall 0 1 := by
@@ -152,7 +162,7 @@ theorem image_unitBallHomeomorph_closedBall :
   -- `unitBallHomeomorph L` is by definition `L` followed by the gauge rescaling.
   rfl
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` carries the open unit ball onto the open unit
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` carries the open unit ball onto the open unit
 ball. -/
 @[simp]
 theorem image_unitBallHomeomorph_ball :
@@ -160,50 +170,51 @@ theorem image_unitBallHomeomorph_ball :
   simpa only [interior_closedBall _ one_ne_zero, image_unitBallHomeomorph_closedBall] using
     L.unitBallHomeomorph.image_interior (closedBall 0 1)
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` carries the unit sphere onto the unit sphere. -/
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` carries the unit sphere onto the unit sphere.
+-/
 @[simp]
 theorem image_unitBallHomeomorph_sphere :
     L.unitBallHomeomorph '' sphere 0 1 = sphere 0 1 := by
   simpa only [frontier_closedBall _ one_ne_zero, image_unitBallHomeomorph_closedBall] using
     L.unitBallHomeomorph.image_frontier (closedBall 0 1)
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition `‖x‖ ≤ 1`. -/
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition $`\|x\| \le 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_le_one_iff {x : E} :
     ‖L.unitBallHomeomorph x‖ ≤ 1 ↔ ‖x‖ ≤ 1 := by
   simpa using (L.unitBallHomeomorph.injective.mem_set_image.symm.trans
     (Set.ext_iff.1 L.image_unitBallHomeomorph_closedBall (L.unitBallHomeomorph x))).symm
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition `‖x‖ < 1`. -/
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition $`\|x\| < 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_lt_one_iff {x : E} :
     ‖L.unitBallHomeomorph x‖ < 1 ↔ ‖x‖ < 1 := by
   simpa using (L.unitBallHomeomorph.injective.mem_set_image.symm.trans
     (Set.ext_iff.1 L.image_unitBallHomeomorph_ball (L.unitBallHomeomorph x))).symm
 
-/-- `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition `‖x‖ = 1`. -/
+/-- {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition $`\|x\| = 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_eq_one_iff {x : E} :
     ‖L.unitBallHomeomorph x‖ = 1 ↔ ‖x‖ = 1 := by
   simpa using (L.unitBallHomeomorph.injective.mem_set_image.symm.trans
     (Set.ext_iff.1 L.image_unitBallHomeomorph_sphere (L.unitBallHomeomorph x))).symm
 
-/-- The inverse of `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
-`‖y‖ ≤ 1`. -/
+/-- The inverse of {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
+$`\|y\| \le 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_symm_le_one_iff {y : F} :
     ‖L.unitBallHomeomorph.symm y‖ ≤ 1 ↔ ‖y‖ ≤ 1 := by
   simpa using (L.norm_unitBallHomeomorph_le_one_iff (x := L.unitBallHomeomorph.symm y)).symm
 
-/-- The inverse of `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
-`‖y‖ < 1`. -/
+/-- The inverse of {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
+$`\|y\| < 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_symm_lt_one_iff {y : F} :
     ‖L.unitBallHomeomorph.symm y‖ < 1 ↔ ‖y‖ < 1 := by
   simpa using (L.norm_unitBallHomeomorph_lt_one_iff (x := L.unitBallHomeomorph.symm y)).symm
 
-/-- The inverse of `ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
-`‖y‖ = 1`. -/
+/-- The inverse of {lean}`ContinuousLinearEquiv.unitBallHomeomorph L` preserves the condition
+$`\|y\| = 1`. -/
 @[simp]
 theorem norm_unitBallHomeomorph_symm_eq_one_iff {y : F} :
     ‖L.unitBallHomeomorph.symm y‖ = 1 ↔ ‖y‖ = 1 := by
@@ -215,9 +226,9 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The radial homeomorphism `Homeomorph.unitBall` of `E` onto its open unit ball, followed by the
-inclusion of the open unit ball in the closed unit ball, is an open embedding of `E` into the
-closed unit ball. -/
+/-- The radial homeomorphism {name}`Homeomorph.unitBall` of {lean}`E` onto its open unit ball,
+followed by the inclusion of the open unit ball in the closed unit ball, is an open embedding of
+{lean}`E` into the closed unit ball. -/
 theorem isOpenEmbedding_inclusion_comp_unitBall :
     IsOpenEmbedding (inclusion (ball_subset_closedBall (x := (0 : E)) (ε := 1)) ∘
       Homeomorph.unitBall) :=
@@ -230,9 +241,9 @@ open unitInterval
 
 variable (N : Type*) [Fintype N]
 
-/-- The cube `I^N` is the closed unit ball of the sup norm on `N → ℝ`, through the affine
-homeomorphism `t ↦ 2 * t - 1` of `I` onto `[-1, 1]` in every coordinate
-(`TauCeti.coe_cubeHomeomorphClosedBall_apply`). -/
+/-- The cube $`I^N` is the closed unit ball of the sup norm on $`N \to \mathbb{R}`, through the
+affine homeomorphism $`t \mapsto 2 \cdot t - 1` of $`I` onto $`[-1, 1]` in every coordinate
+({forward}`TauCeti.coe_cubeHomeomorphClosedBall_apply`). -/
 def cubeHomeomorphClosedBall : (N → I) ≃ₜ closedBall (0 : N → ℝ) 1 :=
   -- Apply the affine interval homeomorphism coordinatewise, then identify the product of
   -- intervals with the closed unit ball of the sup norm.
@@ -267,8 +278,8 @@ theorem coe_cubeHomeomorphClosedBall_symm_apply (z : closedBall (0 : N → ℝ) 
   rw [Homeomorph.apply_symm_apply] at h
   linarith
 
-/-- **The closed unit ball of a finite-dimensional real normed space is a cube.** The closed unit
-ball of a real normed space of finite dimension `k` is homeomorphic to the cube `Iᵏ`. -/
+/-- *The closed unit ball of a finite-dimensional real normed space is a cube.* The closed unit
+ball of a real normed space of finite dimension $`k` is homeomorphic to the cube $`I^k`. -/
 theorem nonempty_homeomorph_cube_closedBall (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] :
     Nonempty ((Fin (Module.finrank ℝ F) → I) ≃ₜ closedBall (0 : F) 1) := by
@@ -285,15 +296,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 /-- The unit spheres of two finite-dimensional real normed spaces of the same dimension are
-homeomorphic, through `ContinuousLinearEquiv.unitBallHomeomorph` applied to
-`ContinuousLinearEquiv.ofFinrankEq`. -/
+homeomorphic, through {name}`ContinuousLinearEquiv.unitBallHomeomorph` applied to
+{name}`ContinuousLinearEquiv.ofFinrankEq`. -/
 def sphereHomeomorphOfFinrankEq (hEF : Module.finrank ℝ E = Module.finrank ℝ F) :
     sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1 :=
   let L : E ≃L[ℝ] F := ContinuousLinearEquiv.ofFinrankEq hEF
   (L.unitBallHomeomorph.image _).trans (Homeomorph.setCongr L.image_unitBallHomeomorph_sphere)
 
-/-- `TauCeti.sphereHomeomorphOfFinrankEq` is the restriction of
-`ContinuousLinearEquiv.unitBallHomeomorph` to the unit sphere. -/
+/-- {name}`TauCeti.sphereHomeomorphOfFinrankEq` is the restriction of
+{name}`ContinuousLinearEquiv.unitBallHomeomorph` to the unit sphere. -/
 @[simp]
 theorem coe_sphereHomeomorphOfFinrankEq_apply (hEF : Module.finrank ℝ E = Module.finrank ℝ F)
     (x : sphere (0 : E) 1) :
@@ -302,15 +313,15 @@ theorem coe_sphereHomeomorphOfFinrankEq_apply (hEF : Module.finrank ℝ E = Modu
   (rfl)
 
 /-- The closed unit balls of two finite-dimensional real normed spaces of the same dimension are
-homeomorphic, through `ContinuousLinearEquiv.unitBallHomeomorph` applied to
-`ContinuousLinearEquiv.ofFinrankEq`. -/
+homeomorphic, through {name}`ContinuousLinearEquiv.unitBallHomeomorph` applied to
+{name}`ContinuousLinearEquiv.ofFinrankEq`. -/
 def closedBallHomeomorphOfFinrankEq (hEF : Module.finrank ℝ E = Module.finrank ℝ F) :
     closedBall (0 : E) 1 ≃ₜ closedBall (0 : F) 1 :=
   let L : E ≃L[ℝ] F := ContinuousLinearEquiv.ofFinrankEq hEF
   (L.unitBallHomeomorph.image _).trans (Homeomorph.setCongr L.image_unitBallHomeomorph_closedBall)
 
-/-- `TauCeti.closedBallHomeomorphOfFinrankEq` is the restriction of
-`ContinuousLinearEquiv.unitBallHomeomorph` to the closed unit ball. -/
+/-- {name}`TauCeti.closedBallHomeomorphOfFinrankEq` is the restriction of
+{name}`ContinuousLinearEquiv.unitBallHomeomorph` to the closed unit ball. -/
 @[simp]
 theorem coe_closedBallHomeomorphOfFinrankEq_apply
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F) (x : closedBall (0 : E) 1) :
@@ -318,7 +329,7 @@ theorem coe_closedBallHomeomorphOfFinrankEq_apply
       (ContinuousLinearEquiv.ofFinrankEq hEF).unitBallHomeomorph x :=
   (rfl)
 
-/-- `TauCeti.closedBallHomeomorphOfFinrankEq` preserves the unit sphere. -/
+/-- {name}`TauCeti.closedBallHomeomorphOfFinrankEq` preserves the unit sphere. -/
 theorem norm_closedBallHomeomorphOfFinrankEq_eq_one_iff
     (hEF : Module.finrank ℝ E = Module.finrank ℝ F) (x : closedBall (0 : E) 1) :
     ‖(closedBallHomeomorphOfFinrankEq hEF x : F)‖ = 1 ↔ ‖(x : E)‖ = 1 := by
@@ -326,7 +337,7 @@ theorem norm_closedBallHomeomorphOfFinrankEq_eq_one_iff
     ContinuousLinearEquiv.norm_unitBallHomeomorph_eq_one_iff]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Convex bodies are balls.** A compact convex set with nonempty interior in a real normed space
+/-- *Convex bodies are balls.* A compact convex set with nonempty interior in a real normed space
 (which is then finite-dimensional, by Riesz's theorem) is homeomorphic to the closed unit ball of
 any finite-dimensional real normed space of the same dimension. -/
 theorem nonempty_homeomorph_closedBall_of_convex {s : Set E} (hc : Convex ℝ s)

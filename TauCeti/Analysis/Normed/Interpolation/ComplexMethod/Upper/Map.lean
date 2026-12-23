@@ -8,29 +8,39 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Upper.Basic
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and exact interpolation for Calderón's upper complex method
 
-Compatible continuous linear endpoint maps `T₀ : X₀ →L[ℂ] Y₀` and `T₁ : X₁ →L[ℂ] Y₁` induce
-`UpperComplexMethodSpace.map θ T₀ T₁ h : [X₀, X₁]^θ →L[ℂ] [Y₀, Y₁]^θ` lying over the sum-space lift
-`x₀ + x₁ ↦ T₀ x₀ + T₁ x₁` (`UpperComplexMethodSpace.toSum_map`).
+Compatible continuous linear endpoint maps $`T_0 : X_0 \to Y_0` and $`T_1 : X_1 \to Y_1` induce
+$`\operatorname{map}(\theta, T_0, T_1, h) : [X_0, X_1]^{\theta} \to [Y_0, Y_1]^{\theta}` lying over
+the sum-space lift $`x_0 + x_1 \mapsto T_0 x_0 + T_1 x_1`
+({forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.toSum_map)}`UpperComplexMethodSpace.toSum_map`).
 
-When `Y₀` and `Y₁` are complete, Calderón's upper method is an exact interpolation functor of
-exponent `θ` (Bergh–Löfström, Theorem 4.1.4): `‖map θ T₀ T₁ h u‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖`
-(`UpperComplexMethodSpace.norm_map_le`), proved by integrating the exponential gauge weight
-`scaleFactor M₀ M₁` against `deriv H` by parts via `Complex.wedgeIntegral`. Functoriality also gives
-retracts (`UpperComplexMethodSpace.leftInverse_map`,
-`UpperComplexMethodSpace.norm_le_mul_norm_map_of_leftInverse`), endpoint continuous linear
-equivalences (`UpperComplexMethodSpace.mapEquiv`), and completeness-free contractivity/isometry
-(`UpperComplexMethodSpace.norm_map_le_of_norm_le`, `UpperComplexMethodSpace.norm_mapEquiv`).
+When $`Y_0` and $`Y_1` are complete, Calderón's upper method is an exact interpolation functor of
+exponent $`\theta` (Bergh–Löfström, Theorem 4.1.4):
+$`\|\operatorname{map}(\theta, T_0, T_1, h)(u)\| \le M_0^{1 - \theta} M_1^{\theta} \|u\|`
+({forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_map_le)}`UpperComplexMethodSpace.norm_map_le`),
+proved by integrating the exponential gauge weight $`\operatorname{scaleFactor}(M_0, M_1)` against
+$`\operatorname{deriv}(H)` by parts via {name}`Complex.wedgeIntegral`. Functoriality also gives
+retracts
+({forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.leftInverse_map)}`UpperComplexMethodSpace.leftInverse_map`,
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_le_mul_norm_map_of_leftInverse)}`UpperComplexMethodSpace.norm_le_mul_norm_map_of_leftInverse`),
+endpoint continuous linear equivalences
+({forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.mapEquiv)}`UpperComplexMethodSpace.mapEquiv`),
+and completeness-free contractivity/isometry
+({forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_map_le_of_norm_le)}`UpperComplexMethodSpace.norm_map_le_of_norm_le`,
+{forward (full := TauCeti.CompatibleCouple.UpperComplexMethodSpace.norm_mapEquiv)}`UpperComplexMethodSpace.norm_mapEquiv`).
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190, §§5–6.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.1.
-* M. Cwikel, *Lecture notes on duality and interpolation spaces*, arXiv:0803.3558 (2008), §2.4.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.1.
+* M. Cwikel, _Lecture notes on duality and interpolation spaces_, arXiv:0803.3558 (2008), §2.4.
 -/
 
 public noncomputable section
@@ -56,7 +66,7 @@ section Map
 variable (T₀ : X₀ →L[ℂ] Y₀) (T₁ : X₁ →L[ℂ] Y₁)
   (h : ∀ x : C.inter, D.fstToSum (T₀ (C.interFst x)) = D.sndToSum (T₁ (C.interSnd x)))
 
-/-- Postcomposition with endpoint operators `(T₀, T₁)` preserves upper strip functions. -/
+/-- Postcomposition with endpoint operators $`(T_0, T_1)` preserves upper strip functions. -/
 theorem IsUpperStripFunction.map {G : ℂ → C.SumSpace}
     {q : (offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)}
     (hG : C.IsUpperStripFunction G q) :
@@ -78,8 +88,9 @@ theorem IsUpperStripFunction.map {G : ℂ → C.SumSpace}
     rw [← map_sub, hG.sub_one_add_mul_I hne, map_smul]
     exact congrArg (_ • ·) (C.sumLift_sndToSum _ _ h _)
 
-/-- The map of upper boundary difference quotients `(q₀, q₁) ↦ (T₀ ∘ q₀, T₁ ∘ q₁)` induced by
-compatible endpoint maps `T₀` and `T₁`. -/
+/-- The map of upper boundary difference quotients
+$`(q_0, q_1) \mapsto (T_0 \circ q_0, T_1 \circ q_1)` induced by compatible endpoint maps {lean}`T₀`
+and {lean}`T₁`. -/
 def upperStripTracesMap : C.upperStripTraces →L[ℂ] D.upperStripTraces :=
   (((T₀.compLeftContinuousBounded _).prodMap (T₁.compLeftContinuousBounded _)).domRestrict
     C.upperStripTraces).codRestrict D.upperStripTraces fun g =>
@@ -148,7 +159,7 @@ theorem opNorm_upperStripTracesMap_le {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM
   ContinuousLinearMap.opNorm_le_bound _ (hM₀.trans (le_max_left _ _))
     (norm_upperStripTracesMap_le T₀ T₁ h hM₀ hM₁ h₀ h₁)
 
-/-- Complex derivative evaluation commutes with `upperStripTracesMap`. -/
+/-- Complex derivative evaluation commutes with {name}`upperStripTracesMap`. -/
 theorem upperStripDerivEval_upperStripTracesMap (z : ℂ) (g : C.upperStripTraces) :
     D.upperStripDerivEval z (upperStripTracesMap T₀ T₁ h g) =
       C.sumLift (D.fstToSum.comp T₀) (D.sndToSum.comp T₁) h (C.upperStripDerivEval z g) := by
@@ -159,9 +170,9 @@ theorem upperStripDerivEval_upperStripTracesMap (z : ℂ) (g : C.upperStripTrace
       ((C.isUpperStripFunction_upperStripFunction g).differentiableAt hz).hasDerivAt).deriv
   · simp [D.upperStripDerivEval_eq_zero hz, C.upperStripDerivEval_eq_zero hz]
 
-/-! ### Boundary integration by parts against `scaleFactor` -/
+/-! ### Boundary integration by parts against {name}`scaleFactor` -/
 
-/-- Integrated-by-parts boundary curve along the vertical line `re z = c`. -/
+/-- Integrated-by-parts boundary curve along the vertical line {forward_lean}`re z = c`. -/
 private def ibpCurve {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (M₀ M₁ c : ℝ)
     (y : ℝ → E) (t : ℝ) : E :=
   scaleFactor M₀ M₁ (c + t * I) • y t -
@@ -216,7 +227,7 @@ private theorem map_ibpCurve {E F : Type*}
   dsimp only [ibpCurve, Function.comp_apply]; simp_rw [← map_smul]
   rw [ι.intervalIntegral_comp_comm (hsy.intervalIntegrable _ _), ← map_smul, ← map_sub]
 
-/-- One-step quadratic-remainder bound on increments of `ibpCurve`. -/
+/-- One-step quadratic-remainder bound on increments of {name}`ibpCurve`. -/
 private theorem norm_ibpCurve_sub_le_quad {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {M₀ M₁ c M : ℝ} (hM : 0 < M) {L : ℝ≥0}
     (hs_norm : ∀ t : ℝ, ‖scaleFactor M₀ M₁ (c + t * I)‖ = M⁻¹) {y : ℝ → E}
@@ -246,7 +257,8 @@ private theorem norm_ibpCurve_sub_le_quad {E : Type*} [NormedAddCommGroup E] [No
   rw [norm_smul, norm_mul, norm_I, mul_one]
   exact (mul_le_mul_of_nonneg_left hint_le (norm_nonneg _)).trans_eq (by ring)
 
-/-- `N`-step subdivision upgrades `norm_ibpCurve_sub_le_quad` to exact `L`-Lipschitz continuity. -/
+/-- $`N`-step subdivision upgrades {name}`norm_ibpCurve_sub_le_quad` to exact {lean}`L`-Lipschitz
+continuity. -/
 private theorem lipschitzWith_ibpCurve {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {M₀ M₁ c M : ℝ} (hM : 0 < M) {L : ℝ≥0}
     (hs_norm : ∀ t : ℝ, ‖scaleFactor M₀ M₁ (c + t * I)‖ = M⁻¹) {y : ℝ → E}
@@ -274,14 +286,14 @@ private theorem lipschitzWith_ibpCurve {E : Type*} [NormedAddCommGroup E] [Norme
     ‖a‖ * L * |t - t₀| ^ 2 < ε * N)]
 
 /-- The integrated-by-parts upper strip function
-`z ↦ scaleFactor M₀ M₁ z • H z - (log M₀ - log M₁) • wedgeIntegral θ z (scaleFactor M₀ M₁ • H)`,
-whose complex derivative at `θ` is `scaleFactor M₀ M₁ θ • deriv H θ`. -/
+{lean}`fun z : ℂ => scaleFactor M₀ M₁ z • H z - (log M₀ - log M₁) • wedgeIntegral θ z (scaleFactor M₀ M₁ • H)`,
+whose complex derivative at {lean}`θ` is {lean}`scaleFactor M₀ M₁ θ • deriv H θ`. -/
 private def ibpStripFunction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     (θ M₀ M₁ : ℝ) (H : ℂ → F) (z : ℂ) : F :=
   scaleFactor M₀ M₁ z • H z -
     (Real.log M₀ - Real.log M₁ : ℂ) • wedgeIntegral θ z fun w => scaleFactor M₀ M₁ w • H w
 
-/-- Sum-space boundary increment identity for `ibpStripFunction`. -/
+/-- Sum-space boundary increment identity for {name}`ibpStripFunction`. -/
 private theorem ibpStripFunction_sub_eq {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
@@ -314,8 +326,8 @@ private theorem ibpStripFunction_sub_eq {E F : Type*}
 namespace UpperComplexMethodSpace
 
 variable (θ) in
-/-- The continuous linear map `[X₀, X₁]^θ →L[ℂ] [Y₀, Y₁]^θ` induced by continuous linear maps
-`T₀ : X₀ →L[ℂ] Y₀` and `T₁ : X₁ →L[ℂ] Y₁` agreeing on `X₀ ∩ X₁`. -/
+/-- The continuous linear map $`[X_0, X_1]^{\theta} \to [Y_0, Y_1]^{\theta}` induced by continuous
+linear maps {lean}`T₀ : X₀ →L[ℂ] Y₀` and {lean}`T₁ : X₁ →L[ℂ] Y₁` agreeing on $`X_0 \cap X_1`. -/
 def map : C.UpperComplexMethodSpace θ →L[ℂ] D.UpperComplexMethodSpace θ :=
   lift ((mk θ).comp (upperStripTracesMap T₀ T₁ h)) fun g hg => by
     rw [ContinuousLinearMap.comp_apply, ← map_zero (mk (C := D) θ), mk_eq_mk_iff,
@@ -324,7 +336,7 @@ def map : C.UpperComplexMethodSpace θ →L[ℂ] D.UpperComplexMethodSpace θ :=
 @[simp] theorem map_mk (g : C.upperStripTraces) :
     map θ T₀ T₁ h (mk θ g) = mk θ (upperStripTracesMap T₀ T₁ h g) := by simp [map]
 
-/-- The induced map lies over `x₀ + x₁ ↦ T₀ x₀ + T₁ x₁` on the sum spaces. -/
+/-- The induced map lies over $`x_0 + x_1 \mapsto T_0 x_0 + T_1 x_1` on the sum spaces. -/
 @[simp] theorem toSum_map (u : C.UpperComplexMethodSpace θ) :
     toSum (map θ T₀ T₁ h u) = C.sumLift (D.fstToSum.comp T₀) (D.sndToSum.comp T₁) h (toSum u) := by
   obtain ⟨g, rfl⟩ := mk_surjective u
@@ -369,7 +381,7 @@ end Comp
 
 namespace UpperComplexMethodSpace
 
-/-- `UpperComplexMethodSpace.map` commutes with the inclusions of the intersections. -/
+/-- {name}`UpperComplexMethodSpace.map` commutes with the inclusions of the intersections. -/
 theorem map_ofInter {x : C.inter} {y : D.inter} (hy : D.interFst y = T₀ (C.interFst x)) :
     map θ T₀ T₁ h (ofInter θ x) = ofInter θ y := by
   by_cases hθ : θ ∈ Ioo 0 1
@@ -382,22 +394,23 @@ theorem opNorm_map_le_max {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ 
   rw [map, norm_lift]
   exact (norm_mk_comp_le _).trans (opNorm_upperStripTracesMap_le T₀ T₁ h hM₀ hM₁ h₀ h₁)
 
-/-- Without completeness hypotheses, `UpperComplexMethodSpace.map` is bounded by `max M₀ M₁`. -/
+/-- Without completeness hypotheses, {name}`UpperComplexMethodSpace.map` is bounded by
+{lean}`max M₀ M₁`. -/
 theorem norm_map_le_max {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖) (h₁ : ∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖)
     (u : C.UpperComplexMethodSpace θ) : ‖map θ T₀ T₁ h u‖ ≤ max M₀ M₁ * ‖u‖ :=
   (map θ T₀ T₁ h).le_of_opNorm_le (opNorm_map_le_max T₀ T₁ h hM₀ hM₁ h₀ h₁) u
 
-/-- Contractive endpoint maps induce a contractive map on `[X₀, X₁]^θ`, without completeness
-assumptions. -/
+/-- Contractive endpoint maps induce a contractive map on $`[X_0, X_1]^{\theta}`, without
+completeness assumptions. -/
 theorem norm_map_le_of_norm_le (h₀ : ∀ x, ‖T₀ x‖ ≤ ‖x‖) (h₁ : ∀ x, ‖T₁ x‖ ≤ ‖x‖)
     (u : C.UpperComplexMethodSpace θ) : ‖map θ T₀ T₁ h u‖ ≤ ‖u‖ := by
   simpa using norm_map_le_max T₀ T₁ h zero_le_one zero_le_one
     (fun x => by simpa using h₀ x) (fun x => by simpa using h₁ x) u
 
-/-! ### Exact interpolation of exponent `θ` (Bergh–Löfström Theorem 4.1.4) -/
+/-! ### Exact interpolation of exponent $`\theta` (Bergh–Löfström Theorem 4.1.4) -/
 
-/-- Finite-order exponential growth of `ibpStripFunction` on the open strip. -/
+/-- Finite-order exponential growth of {name}`ibpStripFunction` on the open strip. -/
 private theorem exists_isBigO_ibpStripFunction_exp_rpow (hθ : θ ∈ Ioo 0 1) (M₀ M₁ : ℝ)
     (qY : D.upperStripTraces) :
     ∃ A B : ℝ, ibpStripFunction θ M₀ M₁ (D.upperStripFunction qY)
@@ -487,10 +500,11 @@ private theorem norm_map_le_of_pos [CompleteSpace Y₀] [CompleteSpace Y₁] (h�
     _ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖ :=
         mul_le_mul_of_nonneg_left (by simpa using S.le_of_opNorm_le hS u) (by positivity)
 
-/-- **Bergh–Löfström Theorem 4.1.4 (exact interpolation for Calderón's upper method).** When `Y₀`
-and `Y₁` are complete, if `‖T₀ x‖ ≤ M₀ * ‖x‖` and `‖T₁ x‖ ≤ M₁ * ‖x‖` with `M₀, M₁ ≥ 0`, then the
-induced map `[X₀, X₁]^θ → [Y₀, Y₁]^θ` satisfies
-`‖map θ T₀ T₁ h u‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖`. -/
+/-- *Bergh–Löfström Theorem 4.1.4 (exact interpolation for Calderón's upper method).* When
+{lean}`Y₀` and {lean}`Y₁` are complete, if {lean}`∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖` and
+{lean}`∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖` with $`M_0, M_1 \ge 0`, then the induced map
+$`[X_0, X_1]^{\theta} \to [Y_0, Y_1]^{\theta}` satisfies
+{lean}`‖map θ T₀ T₁ h u‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖`. -/
 theorem norm_map_le [CompleteSpace Y₀] [CompleteSpace Y₁] {M₀ M₁ : ℝ}
     (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁) (h₀ : ∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖) (h₁ : ∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖)
     (u : C.UpperComplexMethodSpace θ) : ‖map θ T₀ T₁ h u‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖u‖ := by
@@ -501,14 +515,14 @@ theorem norm_map_le [CompleteSpace Y₀] [CompleteSpace Y₁] {M₀ M₁ : ℝ}
         (fun x => (h₁ x).trans (by gcongr; linarith)) u
   · simp [eq_zero_of_notMem hθ u]
 
-/-- Operator-norm form of `UpperComplexMethodSpace.norm_map_le`. -/
+/-- Operator-norm form of {name}`UpperComplexMethodSpace.norm_map_le`. -/
 theorem opNorm_map_le [CompleteSpace Y₀] [CompleteSpace Y₁] {M₀ M₁ : ℝ}
     (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁) (h₀ : ∀ x, ‖T₀ x‖ ≤ M₀ * ‖x‖) (h₁ : ∀ x, ‖T₁ x‖ ≤ M₁ * ‖x‖) :
     ‖map θ T₀ T₁ h‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_map_le T₀ T₁ h hM₀ hM₁ h₀ h₁)
 
-/-- Exact interpolation of exponent `θ` in terms of endpoint operator norms:
-`‖map θ T₀ T₁ h‖ ≤ ‖T₀‖ ^ (1 - θ) * ‖T₁‖ ^ θ`. -/
+/-- Exact interpolation of exponent {lean}`θ` in terms of endpoint operator norms:
+{lean}`‖map θ T₀ T₁ h‖ ≤ ‖T₀‖ ^ (1 - θ) * ‖T₁‖ ^ θ`. -/
 theorem opNorm_map_le_opNorm [CompleteSpace Y₀] [CompleteSpace Y₁] :
     ‖map θ T₀ T₁ h‖ ≤ ‖T₀‖ ^ (1 - θ) * ‖T₁‖ ^ θ :=
   opNorm_map_le T₀ T₁ h (norm_nonneg _) (norm_nonneg _) T₀.le_opNorm T₁.le_opNorm
@@ -528,15 +542,15 @@ variable (I₀ : X₀ →L[ℂ] Y₀) (I₁ : X₁ →L[ℂ] Y₁)
   (P₀ : Y₀ →L[ℂ] X₀) (P₁ : Y₁ →L[ℂ] X₁)
   (hP : ∀ y : D.inter, C.fstToSum (P₀ (D.interFst y)) = C.sndToSum (P₁ (D.interSnd y)))
 
-/-- **Retracts.** Left-inverse endpoint operators induce a left inverse on `[X₀, X₁]^θ`. -/
+/-- *Retracts.* Left-inverse endpoint operators induce a left inverse on $`[X_0, X_1]^{\theta}`. -/
 theorem leftInverse_map (hPI₀ : Function.LeftInverse P₀ I₀) (hPI₁ : Function.LeftInverse P₁ I₁) :
     Function.LeftInverse (map θ P₀ P₁ hP) (map θ I₀ I₁ hI) := fun u => by
   ext; rw [toSum_map, toSum_map]; exact leftInverse_sumLift I₀ I₁ hI P₀ P₁ hP hPI₀ hPI₁ _
 
 include hP in
-/-- **Retract norm bound.** When `X₀` and `X₁` are complete, if `(P₀, P₁)` is a left inverse to
-`(I₀, I₁)` with `‖P₀ y‖ ≤ N₀ * ‖y‖` and `‖P₁ y‖ ≤ N₁ * ‖y‖`, then
-`‖u‖ ≤ N₀ ^ (1 - θ) * N₁ ^ θ * ‖map θ I₀ I₁ hI u‖`. -/
+/-- *Retract norm bound.* When {lean}`X₀` and {lean}`X₁` are complete, if $`(P_0, P_1)` is a left
+inverse to $`(I_0, I_1)` with {lean}`∀ y, ‖P₀ y‖ ≤ N₀ * ‖y‖` and {lean}`∀ y, ‖P₁ y‖ ≤ N₁ * ‖y‖`,
+then {lean}`‖u‖ ≤ N₀ ^ (1 - θ) * N₁ ^ θ * ‖map θ I₀ I₁ hI u‖`. -/
 theorem norm_le_mul_norm_map_of_leftInverse [CompleteSpace X₀] [CompleteSpace X₁]
     (hPI₀ : Function.LeftInverse P₀ I₀) (hPI₁ : Function.LeftInverse P₁ I₁) {N₀ N₁ : ℝ}
     (hN₀ : 0 ≤ N₀) (hN₁ : 0 ≤ N₁) (h₀ : ∀ y, ‖P₀ y‖ ≤ N₀ * ‖y‖) (h₁ : ∀ y, ‖P₁ y‖ ≤ N₁ * ‖y‖)
@@ -554,9 +568,9 @@ variable (e₀ : X₀ ≃L[ℂ] Y₀) (e₁ : X₁ ≃L[ℂ] Y₁)
     C.fstToSum (e₀.symm (D.interFst y)) = C.sndToSum (e₁.symm (D.interSnd y)))
 
 variable (θ) in
-/-- **Invariance under endpoint isomorphisms.** Compatible continuous linear equivalences of the
-endpoints induce a continuous linear equivalence `[X₀, X₁]^θ ≃L[ℂ] [Y₀, Y₁]^θ` lying over the
-sum-space lift. -/
+/-- *Invariance under endpoint isomorphisms.* Compatible continuous linear equivalences of the
+endpoints induce a continuous linear equivalence $`[X_0, X_1]^{\theta} \simeq [Y_0, Y_1]^{\theta}`
+lying over the sum-space lift. -/
 def mapEquiv : C.UpperComplexMethodSpace θ ≃L[ℂ] D.UpperComplexMethodSpace θ :=
   ContinuousLinearEquiv.ofContinuousLinearMap (map θ e₀ e₁ h) (map θ e₀.symm e₁.symm hsymm)
     (ContinuousLinearMap.ext fun v ↦
@@ -582,8 +596,8 @@ theorem mapEquiv_symm_apply (v : D.UpperComplexMethodSpace θ) :
       D.sumLift (C.fstToSum.comp (e₀.symm : Y₀ →L[ℂ] X₀))
         (C.sndToSum.comp (e₁.symm : Y₁ →L[ℂ] X₁)) hsymm (toSum v) := toSum_map _ _ hsymm v
 
-/-- Isometric endpoint equivalences induce an isometry `[X₀, X₁]^θ ≃ [Y₀, Y₁]^θ`, without
-completeness assumptions. -/
+/-- Isometric endpoint equivalences induce an isometry
+$`[X_0, X_1]^{\theta} \simeq [Y_0, Y_1]^{\theta}`, without completeness assumptions. -/
 theorem norm_mapEquiv (h₀ : ∀ x, ‖e₀ x‖ = ‖x‖) (h₁ : ∀ x, ‖e₁ x‖ = ‖x‖)
     (u : C.UpperComplexMethodSpace θ) : ‖mapEquiv θ e₀ e₁ h hsymm u‖ = ‖u‖ := by
   refine le_antisymm (norm_map_le_of_norm_le _ _ h (fun x => (h₀ x).le) (fun x => (h₁ x).le) u) ?_

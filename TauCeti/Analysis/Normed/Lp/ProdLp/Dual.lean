@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Normed.Lp.Dual.Family
 public import TauCeti.Analysis.Normed.Lp.ProdLp.FinTwo
 
+set_option doc.verso true
+
 /-!
 # Dual pairing for binary ℓᵖ products
 
 The coordinate evaluation pairing embeds a binary ℓᵖ product of continuous duals
-isometrically into the dual of the binary `ℓ^q` product, for conjugate exponents.
+isometrically into the dual of the binary $`\mathcal{l}^q` product, for conjugate exponents.
 Both endpoints are included. This permits transposition of operators on iterated
 binary mixed norms without choosing norming vectors.
 
-The norm calculation uses `lp.strongDualPairing`, the isometric sequence dual pairing
-built from Mathlib's `lp.dualPairing` and coordinate-restriction estimates. The
-two-coordinate identification `lp.finTwoLinearIsometryEquiv` and norm identity
-`lp.norm_finTwo` are provided by `TauCeti.Analysis.Normed.Lp.ProdLp.FinTwo`.
+The norm calculation uses {name}`lp.strongDualPairing`, the isometric sequence dual pairing
+built from Mathlib's {name}`lp.dualPairing` and coordinate-restriction estimates. The
+two-coordinate identification {name}`lp.finTwoLinearIsometryEquiv` and norm identity
+{name}`lp.norm_finTwo` are provided by {module}`TauCeti.Analysis.Normed.Lp.ProdLp.FinTwo`.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace WithLp
 universe u v
 
 /-- The product pairing preserves the norm when both factors lie in one universe,
-so they can form the fibres of a single `lp` family. -/
+so they can form the fibres of a single {name}`lp` family. -/
 private theorem norm_prodDualPairing_sameUniverse
     (𝕜 : Type*) (E F : Type u) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -69,7 +71,7 @@ variable (𝕜 : Type*) (E : Type u) (F : Type v)
   (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q]
 
 /-- Evaluation on the two coordinates is an isometry from the ℓᵖ product of duals
-into the dual of the `ℓ^q` product, including `p = 1` or `q = 1`. -/
+into the dual of the $`\mathcal{l}^q` product, including $`p = 1` or $`q = 1`. -/
 def prodDualPairing :
     WithLp p (StrongDual 𝕜 E × StrongDual 𝕜 F) →ₗᵢ[𝕜]
       StrongDual 𝕜 (WithLp q (E × F)) where

@@ -12,35 +12,38 @@ public import TauCeti.Topology.Algebra.QuadraticForm.Continuity
 import Mathlib.Analysis.Normed.Field.ProperSpace
 import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anisotropic quadratic maps over normed fields are coercive
 
-Let `Q` be a continuous anisotropic quadratic map on a proper normed space `V` over a nontrivially
-normed field. Then `Q` is bounded below by a multiple of the squared norm: there is `c > 0` with
-`c * ‖x‖ ^ 2 ≤ ‖Q x‖` for every `x`. The constant is the minimum of `‖Q‖` on a compact shell
-`‖k‖⁻¹ ≤ ‖x‖ ≤ 1`, where `‖k‖ > 1`, into which every nonzero vector rescales. A shell is used
-rather than the unit sphere because over a general nontrivially normed field (for instance a
-nonarchimedean one) a nonzero vector need not have a scalar multiple of norm exactly `1`, whereas
-`rescale_to_shell` always rescales it into the shell.
+Let $`Q` be a continuous anisotropic quadratic map on a proper normed space $`V` over a nontrivially
+normed field. Then $`Q` is bounded below by a multiple of the squared norm: there is $`c > 0` with
+$`c \|x\|^2 \le \|Q(x)\|` for every $`x`. The constant is the minimum of $`\|Q\|` on a compact shell
+$`\|k\|^{-1} \le \|x\| \le 1`, where $`\|k\| > 1`, into which every nonzero vector rescales. A shell
+is used rather than the unit sphere because over a general nontrivially normed field (for instance a
+nonarchimedean one) a nonzero vector need not have a scalar multiple of norm exactly $`1`, whereas
+{name}`rescale_to_shell` always rescales it into the shell.
 
-Consequently the sublevel sets `{x | ‖Q x‖ ≤ r}` of `Q` are compact. In particular, for an
-anisotropic quadratic form on a finite-dimensional space over a locally compact nontrivially normed
-field such as `ℝ` or `ℚ_p`, every sublevel set is compact for the module topology. This is the
-input that makes the orthogonal group of an anisotropic form compact: an isometry carries each
-vector into a level set of `Q`.
+Consequently the sublevel sets $`\{x \mid \|Q(x)\| \le r\}` of $`Q` are compact. In particular, for
+an anisotropic quadratic form on a finite-dimensional space over a locally compact nontrivially
+normed field such as $`\mathbb{R}` or $`\mathbb{Q}_p`, every sublevel set is compact for the module
+topology. This is the input that makes the orthogonal group of an anisotropic form compact: an
+isometry carries each vector into a level set of $`Q`.
 
 ## Main results
 
-* `QuadraticMap.Anisotropic.exists_pos_mul_norm_sq_le`: an anisotropic quadratic map on a proper
-  normed space is bounded below by a positive multiple of the squared norm.
-* `QuadraticMap.Anisotropic.isCompact_setOf_norm_apply_le_of_continuous`: the sublevel sets of
-  the norm of a continuous anisotropic quadratic map on a proper normed space are compact.
-* `QuadraticMap.Anisotropic.isCompact_setOf_norm_apply_le`: the sublevel sets of the norm of an
-  anisotropic quadratic form on a finite-dimensional space over a locally compact field are
+* {forward}`QuadraticMap.Anisotropic.exists_pos_mul_norm_sq_le`: an anisotropic quadratic map on a
+  proper normed space is bounded below by a positive multiple of the squared norm.
+* {forward}`QuadraticMap.Anisotropic.isCompact_setOf_norm_apply_le_of_continuous`: the sublevel sets
+  of the norm of a continuous anisotropic quadratic map on a proper normed space are compact.
+* {forward}`QuadraticMap.Anisotropic.isCompact_setOf_norm_apply_le`: the sublevel sets of the norm
+  of an anisotropic quadratic form on a finite-dimensional space over a locally compact field are
   compact.
-* `QuadraticForm.nondegenerate_of_eq_neg_norm_sq`: a real quadratic form equal to `-‖v‖²` on a
-  normed space is nondegenerate.
+* {forward}`QuadraticForm.nondegenerate_of_eq_neg_norm_sq`: a real quadratic form equal to
+  $`-\|v\|^2` on a normed space is nondegenerate.
 -/
 
 public section
@@ -52,7 +55,7 @@ section Normed
 variable {K V N : Type*} [NontriviallyNormedField K] [NormedAddCommGroup V] [NormedSpace K V]
   [ProperSpace V] [NormedAddCommGroup N] [NormedSpace K N]
 
-/-- **Anisotropic quadratic maps are coercive.** A continuous anisotropic quadratic map on a proper
+/-- *Anisotropic quadratic maps are coercive.* A continuous anisotropic quadratic map on a proper
 normed space over a nontrivially normed field is bounded below by a positive multiple of the
 squared norm. -/
 theorem Anisotropic.exists_pos_mul_norm_sq_le {Q : QuadraticMap K V N} (hQ : Q.Anisotropic)
@@ -87,7 +90,7 @@ theorem Anisotropic.exists_pos_mul_norm_sq_le {Q : QuadraticMap K V N} (hQ : Q.A
     _ ≤ 1 * ‖Q x‖ := by gcongr; exact pow_le_one₀ (by positivity) hdx
     _ = ‖Q x‖ := one_mul _
 
-/-- The sublevel sets `{x | ‖Q x‖ ≤ r}` of a continuous anisotropic quadratic map on a proper
+/-- The sublevel sets {lean}`{x | ‖Q x‖ ≤ r}` of a continuous anisotropic quadratic map on a proper
 normed space over a nontrivially normed field are compact. -/
 theorem Anisotropic.isCompact_setOf_norm_apply_le_of_continuous {Q : QuadraticMap K V N}
     (hQ : Q.Anisotropic) (hcont : Continuous Q) (r : ℝ) : IsCompact {x | ‖Q x‖ ≤ r} := by
@@ -106,9 +109,9 @@ variable {K V : Type*} [NontriviallyNormedField K] [WeaklyLocallyCompactSpace K]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V] [TopologicalSpace V]
   [IsModuleTopology K V]
 
-/-- The sublevel sets `{x | ‖Q x‖ ≤ r}` of an anisotropic quadratic form on a finite-dimensional
-space over a locally compact nontrivially normed field, such as `ℝ` or `ℚ_p`, are compact for the
-module topology. -/
+/-- The sublevel sets {lean}`{x | ‖Q x‖ ≤ r}` of an anisotropic quadratic form on a
+finite-dimensional space over a locally compact nontrivially normed field, such as $`\mathbb{R}` or
+$`\mathbb{Q}_p`, are compact for the module topology. -/
 theorem Anisotropic.isCompact_setOf_norm_apply_le {Q : QuadraticForm K V} (hQ : Q.Anisotropic)
     (r : ℝ) : IsCompact {x | ‖Q x‖ ≤ r} := by
   have : ProperSpace K := .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace K
@@ -131,7 +134,7 @@ section Nondegenerate
 
 variable {V : Type*} [NormedAddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}
 
-/-- A real quadratic form equal to the negated squared norm `Q v = -‖v‖²` is nondegenerate. -/
+/-- A real quadratic form equal to the negated squared norm $`Q(v) = -\|v\|^2` is nondegenerate. -/
 theorem _root_.QuadraticForm.nondegenerate_of_eq_neg_norm_sq (hQ : ∀ v, Q v = -‖v‖ ^ 2) :
     Q.Nondegenerate :=
   QuadraticMap.Anisotropic.nondegenerate fun v hv ↦ by simpa [hQ] using hv

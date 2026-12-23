@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Normed.Lp.C0Ideal
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Normed.Module.Dual.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A norm-one functional annihilating the `c₀` ideal
+# A norm-one functional annihilating the $`c_0` ideal
 
-`lp.exists_dual_infty_annihilates_c0Ideal` gives a normalized functional on bounded scalar
+{forward}`lp.exists_dual_infty_annihilates_c0Ideal` gives a normalized functional on bounded scalar
 families that vanishes on families vanishing at infinity. It uses Mathlib's
-`exists_dual_vector` and Tau Ceti's `lp.norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one` and
-`Submodule.quotientDualEquivAnnihilator`.
+{name}`exists_dual_vector` and Tau Ceti's {name}`lp.norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one`
+and {name}`Submodule.quotientDualEquivAnnihilator`.
 
 This functional can be used to produce a nonzero rank-one operator on bounded sequences
 that kills every finitely supported sequence.
 
 ## References
 
-* J. van Neerven, *Functional Analysis*, §4.2, for Hahn–Banach.
+* J. van Neerven, _Functional Analysis_, §4.2, for Hahn–Banach.
 -/
 
 public section
@@ -33,8 +36,8 @@ open scoped ENNReal
 namespace lp
 
 /-- On bounded real or complex families indexed by an infinite type, there is a continuous
-linear functional of norm one that sends the constant family `1` to `1` and vanishes on
-`lp.c0Ideal`. This is an application of Hahn–Banach (van Neerven, *Functional Analysis*, §4.2)
+linear functional of norm one that sends the constant family $`1` to $`1` and vanishes on
+{name}`lp.c0Ideal`. This is an application of Hahn–Banach (van Neerven, _Functional Analysis_, §4.2)
 to the class of the constant family in the quotient. -/
 theorem exists_dual_infty_annihilates_c0Ideal (𝕜 : Type*) [RCLike 𝕜]
     (ι : Type*) [Infinite ι] :

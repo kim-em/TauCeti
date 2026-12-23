@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Analysis.Normed.Module.ApproximationProperty.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of approximation properties
 
-Approximation properties pass to bounded linear retracts. If `i : F →L[𝕜] E` and
-`p : E →L[𝕜] F` satisfy `p ∘ i = id`, an approximating operator `T` on `E` gives
-the finite-rank approximant `p ∘ T ∘ i` on `F`. A bound `C` becomes
-`C * ‖p‖₊ * ‖i‖₊`.
+Approximation properties pass to bounded linear retracts. If a continuous $`\Bbbk`-linear map $`i`
+from $`F` to $`E` and a continuous $`\Bbbk`-linear map $`p` from $`E` to $`F` satisfy
+$`p \circ i = id`, an approximating operator $`T` on $`E` gives the finite-rank approximant
+$`p \circ T \circ i` on $`F`. A bound $`C` becomes $`C \cdot \|p\|_+ \cdot \|i\|_+`.
 
 Consequently AP and BAP are invariant under continuous linear equivalence, and a
-projection onto a subspace transfers a BAP bound `C` to `C * ‖p‖₊`. Linear
+projection onto a subspace transfers a BAP bound $`C` to $`C \cdot \|p\|_+`. Linear
 isometric equivalences preserve the bound and hence MAP; contractive projections
 also preserve MAP. These results do not require completeness or a nonzero space.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Section 3.4.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Section 3.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section

@@ -6,39 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial projection to the unit sphere
 
 This file proves that normalization is continuous away from the origin, in the form
-`Filter.Tendsto.normalize`, and packages pointwise normalization of a continuous nowhere-zero
-map as a continuous map to the unit sphere. It also defines the direction map
-`sphereDirection e`, which sends a nonzero vector `x` to `‖x‖⁻¹ • x` and the origin to an assigned
-point `e` of the unit sphere. Normalization at most doubles distances to points of the unit
-sphere, which moves nets built from arbitrary approximants onto the sphere.
+{forward}`Filter.Tendsto.normalize`, and packages pointwise normalization of a continuous
+nowhere-zero map as a continuous map to the unit sphere. It also defines the direction map
+{forward}`TauCeti.sphereDirection` $`e`, which sends a nonzero vector $`x` to $`\|x\|^{-1} \cdot x`
+and the origin to an assigned point $`e` of the unit sphere. Normalization at most doubles distances
+to points of the unit sphere, which moves nets built from arbitrary approximants onto the sphere.
 
 ## Main results
 
-* `Filter.Tendsto.normalize`: normalization preserves limits with a nonzero limit.
-* `NormedSpace.isClosed_setOf_eq_zero_or_normalize_mem`: the cone `{0} ∪ {x ≠ 0 | x / ‖x‖ ∈ S}`
-  over a closed set `S` of directions is closed.
-* `NormedSpace.normalize_apply_normalize`: a map commuting with nonnegative dilations commutes
-  with normalization up to normalization.
-* `NormedSpace.eq_normalize_iff_of_apply_pos`: a positive functional selects the unique unit
-  vector in an oriented line.
-* `NormedSpace.normalize_eq_div_norm`: in a normed field over `ℝ`, such as `ℂ`, normalization is
-  division by the norm.
-* `NormedSpace.dist_normalize_le_two_mul_dist`: `dist x (normalize y) ≤ 2 * dist x y` for a unit
-  vector `x`.
-* `TauCeti.continuousAt_sphereDirection`: the direction map is continuous away from the origin.
-* `TauCeti.norm_mul_dist_sphereDirection_le`: `‖y‖ dist (x / ‖x‖, y / ‖y‖) ≤ 2 ‖x - y‖`.
-* `NormedSpace.tendsto_normalize_sub_normalize_sub_cobounded`: far out, translating by a fixed
-  vector barely changes the direction.
+* {forward}`Filter.Tendsto.normalize`: normalization preserves limits with a nonzero limit.
+* {forward}`NormedSpace.isClosed_setOf_eq_zero_or_normalize_mem`: the cone
+  $`\{0\} \cup \{x \ne 0 \mid x / \|x\| \in S\}` over a closed set $`S` of directions is closed.
+* {forward}`NormedSpace.normalize_apply_normalize`: a map commuting with nonnegative dilations
+  commutes with normalization up to normalization.
+* {forward}`NormedSpace.eq_normalize_iff_of_apply_pos`: a positive functional selects the unique
+  unit vector in an oriented line.
+* {forward}`NormedSpace.normalize_eq_div_norm`: in a normed field over $`\mathbb{R}`, such as
+  $`\mathbb{C}`, normalization is division by the norm.
+* {forward}`NormedSpace.dist_normalize_le_two_mul_dist`:
+  $`\operatorname{dist}(x, \operatorname{normalize}(y)) \le 2 \cdot \operatorname{dist}(x, y)` for a
+  unit vector $`x`.
+* {forward}`TauCeti.continuousAt_sphereDirection`: the direction map is continuous away from the
+  origin.
+* {forward}`TauCeti.norm_mul_dist_sphereDirection_le`:
+  $`\|y\| \operatorname{dist} (x / \|x\|, y / \|y\|) \le 2 \|x - y\|`.
+* {forward}`NormedSpace.tendsto_normalize_sub_normalize_sub_cobounded`: far out, translating by a
+  fixed vector barely changes the direction.
 
 ## Main definitions
 
-* `TauCeti.normalizeToSphere`: radial projection of a continuous nowhere-zero map.
-* `TauCeti.sphereDirection`: the direction of a vector, with an assigned value at the origin.
+* {forward}`TauCeti.normalizeToSphere`: radial projection of a continuous nowhere-zero map.
+* {forward}`TauCeti.sphereDirection`: the direction of a vector, with an assigned value at the
+  origin.
 -/
 
 public section
@@ -51,16 +58,16 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If `f` tends to a nonzero vector `x`, then the normalization of `f` tends to the normalization
-of `x`. -/
+/-- If {lean}`f` tends to a nonzero vector {lean}`x`, then the normalization of {lean}`f` tends to
+the normalization of {lean}`x`. -/
 theorem _root_.Filter.Tendsto.normalize {α : Type*} {l : Filter α} {f : α → E} {x : E}
     (hf : Tendsto f l (𝓝 x)) (hx : x ≠ 0) :
     Tendsto (fun a => NormedSpace.normalize (f a)) l (𝓝 (NormedSpace.normalize x)) := by
   simp only [NormedSpace.normalize]
   exact (hf.norm.inv₀ (norm_ne_zero_iff.mpr hx)).smul hf
 
-/-- The cone over a closed set `S` of directions, the set of vectors that are zero or whose
-normalization lies in `S`, is closed. -/
+/-- The cone over a closed set {lean}`S` of directions, the set of vectors that are zero or whose
+normalization lies in {lean}`S`, is closed. -/
 theorem _root_.NormedSpace.isClosed_setOf_eq_zero_or_normalize_mem {S : Set E} (hS : IsClosed S) :
     IsClosed {x : E | x = 0 ∨ normalize x ∈ S} := by
   have : {x : E | x = 0 ∨ normalize x ∈ S}ᶜ = {x | x ≠ 0} ∩ normalize ⁻¹' Sᶜ := by
@@ -72,7 +79,7 @@ theorem _root_.NormedSpace.isClosed_setOf_eq_zero_or_normalize_mem {S : Set E} (
     hS.isOpen_compl
 
 /-- A map commuting with dilations by nonnegative scalars commutes with normalization up to
-normalization: `normalize (g (normalize z)) = normalize (g z)`. -/
+normalization: {lean}`normalize (g (normalize z)) = normalize (g z)`. -/
 theorem _root_.NormedSpace.normalize_apply_normalize {g : E → E}
     (hg : ∀ c : ℝ, 0 ≤ c → ∀ y, g (c • y) = c • g y) (z : E) :
     normalize (g (normalize z)) = normalize (g z) := by
@@ -83,8 +90,8 @@ theorem _root_.NormedSpace.normalize_apply_normalize {g : E → E}
   rw [hz', hg _ (inv_nonneg.2 (norm_nonneg z)),
     normalize_smul_of_pos (inv_pos.2 (norm_pos_iff.2 hz))]
 
-/-- In a normed field that is a normed algebra over `ℝ`, such as `ℂ`, normalization is division by
-the norm. -/
+/-- In a normed field that is a normed algebra over $`\mathbb{R}`, such as $`\mathbb{C}`,
+normalization is division by the norm. -/
 theorem _root_.NormedSpace.normalize_eq_div_norm {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     (x : 𝕜) : normalize x = x / algebraMap ℝ 𝕜 ‖x‖ := by
   rw [normalize, Algebra.smul_def, map_inv₀, div_eq_inv_mul]
@@ -101,8 +108,8 @@ theorem _root_.NormedSpace.norm_normalize_le_one (x : E) : ‖normalize x‖ ≤
   rw [norm_normalize_eq_ite]
   split <;> norm_num
 
-/-- Normalizing `y` at most doubles its distance to a unit vector `x`. This includes `y = 0`,
-whose normalization is `0`. -/
+/-- Normalizing {lean}`y` at most doubles its distance to a unit vector {lean}`x`. This includes
+$`y = 0`, whose normalization is $`0`. -/
 theorem _root_.NormedSpace.dist_normalize_le_two_mul_dist {x : E} (hx : ‖x‖ = 1) (y : E) :
     dist x (normalize y) ≤ 2 * dist x y := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -126,7 +133,8 @@ noncomputable def normalizeToSphere {Y : Type*} [TopologicalSpace Y] (f : Y → 
   continuous_toFun :=
     (continuous_iff_continuousAt.2 fun y => (hf.tendsto y).normalize (h0 y)).subtype_mk _
 
-/-- The underlying vector of `normalizeToSphere f hf h0 y` is the normalization of `f y`. -/
+/-- The underlying vector of {lean}`normalizeToSphere f hf h0 y` is the normalization of
+{lean}`f y`. -/
 @[simp]
 theorem coe_normalizeToSphere_apply {Y : Type*} [TopologicalSpace Y] (f : Y → E)
     (hf : Continuous f) (h0 : ∀ y, f y ≠ 0) (y : Y) :
@@ -136,8 +144,8 @@ theorem coe_normalizeToSphere_apply {Y : Type*} [TopologicalSpace Y] (f : Y → 
 section Direction
 
 open Classical in
-/-- The direction of a vector on the unit sphere: `‖x‖⁻¹ • x` for a nonzero vector `x`, and the
-assigned point `e` of the sphere at the origin. -/
+/-- The direction of a vector on the unit sphere: {lean}`‖x‖⁻¹ • x` for a nonzero vector {lean}`x`,
+and the assigned point {lean}`e` of the sphere at the origin. -/
 def sphereDirection (e : sphere (0 : E) 1) (x : E) : sphere (0 : E) 1 :=
   ⟨if x = 0 then e else normalize x, by
     split_ifs with hx
@@ -183,8 +191,9 @@ theorem continuousAt_sphereDirection (hx : x ≠ 0) : ContinuousAt (sphereDirect
   exact (tendsto_id.normalize hx).congr' <| Filter.mem_of_superset (isOpen_ne.mem_nhds hx)
     fun y hy ↦ (coe_sphereDirection_of_ne_zero e hy).symm
 
-/-- Directions of two vectors are at distance at most `2 ‖x - y‖ / ‖y‖`, in the multiplied-out
-form `‖y‖ dist (x / ‖x‖, y / ‖y‖) ≤ 2 ‖x - y‖`, which also holds when either vector vanishes. -/
+/-- Directions of two vectors are at distance at most $`2 \|x - y\| / \|y\|`, in the multiplied-out
+form $`\|y\| \operatorname{dist} (x / \|x\|, y / \|y\|) \le 2 \|x - y\|`, which also holds when
+either vector vanishes. -/
 theorem norm_mul_dist_sphereDirection_le (x y : E) :
     ‖y‖ * dist (sphereDirection e x) (sphereDirection e y) ≤ 2 * ‖x - y‖ := by
   set u : E := (sphereDirection e x : E)
@@ -201,8 +210,8 @@ theorem norm_mul_dist_sphereDirection_le (x y : E) :
     _ ≤ 2 * ‖x - y‖ := by
         linarith [abs_norm_sub_norm_le y x, norm_sub_rev y x]
 
-/-- Far out, translating by a fixed vector `c` barely changes the direction: the directions of `x`
-and `x - c` differ by at most `2 ‖c‖ / ‖x‖`, which vanishes as `‖x‖ → ∞`. -/
+/-- Far out, translating by a fixed vector {lean}`c` barely changes the direction: the directions of
+$`x` and $`x - c` differ by at most $`2 \|c\| / \|x\|`, which vanishes as $`\|x\| \to \infty`. -/
 theorem _root_.NormedSpace.tendsto_normalize_sub_normalize_sub_cobounded (c : E) :
     Tendsto (fun x ↦ normalize x - normalize (x - c)) (Bornology.cobounded E) (𝓝 0) := by
   have h : Tendsto (fun x : E ↦ 2 * ‖c‖ / ‖x‖) (Bornology.cobounded E) (𝓝 0) :=
@@ -219,8 +228,8 @@ theorem _root_.NormedSpace.tendsto_normalize_sub_normalize_sub_cobounded (c : E)
 
 end Direction
 
-/-- A functional positive on `u` characterizes its normalization by unit length, membership
-in the line spanned by `u`, and positive functional value. -/
+/-- A functional positive on {lean}`u` characterizes its normalization by unit length, membership
+in the line spanned by {lean}`u`, and positive functional value. -/
 theorem _root_.NormedSpace.eq_normalize_iff_of_apply_pos {u v : E} {ℓ : E →ₗ[ℝ] ℝ} (hℓ : 0 < ℓ u) :
     v = normalize u ↔ ‖v‖ = 1 ∧ v ∈ ℝ ∙ u ∧ 0 < ℓ v := by
   have hu : u ≠ 0 := by

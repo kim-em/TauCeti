@@ -10,6 +10,8 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 import TauCeti.Topology.MetricSpace.Ultra.SeparationQuotient
 
+set_option doc.verso true
+
 /-!
 # Best approximation and orthogonal bases
 
@@ -25,7 +27,7 @@ norm is needed.
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §§3–4, §9.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §§3–4, §9.
 * C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued
   Fields*, Cambridge University Press, 2010, Chapter 2.
 -/

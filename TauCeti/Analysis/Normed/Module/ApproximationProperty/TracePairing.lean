@@ -14,56 +14,64 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.Analysis.Normed.Module.TensorProduct.Series
 import TauCeti.Analysis.Normed.Operator.Completion
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace pairing and the metric approximation property
 
-For a normed space `E` over `ℝ` or `ℂ`, the **trace pairing**
-`Θ_E : E* ⊗̂π E →L[𝕜] (E ⊗̂ε E*)*` is the contraction determined on pure tensors by
-`Θ_E (f ⊗ x) (y ⊗ g) = f y * g x`. Under the isometric identification of `E* ⊗ε E` with the
-finite-rank operators on `E`, an algebraic tensor `w ∈ E ⊗ E*` corresponds to the finite-rank
-operator `T_w`, and `Θ_E u w` is the trace `tr ((1 ⊗ T_w) u)` of `u` composed with `T_w`.
-Thus `‖Θ_E u‖` is the supremum of `|tr ((1 ⊗ T) u)|` over the finite-rank contractions `T`.
+For a normed space $`E` over $`\mathbb{R}` or $`\mathbb{C}`, the *trace pairing* $`\Theta_E`, a
+continuous $`\Bbbk`-linear map from $`E^* \hat{\otimes}_\pi E` to
+$`(E \hat{\otimes}_\varepsilon E^*)^*`, is the contraction determined on pure tensors by
+$`\Theta_E(f \otimes x, y \otimes g) = f(y) \cdot g(x)`. Under the isometric identification of
+$`E^* \otimes\varepsilon E` with the finite-rank operators on $`E`, an algebraic tensor
+$`w \in E \otimes E^*` corresponds to the finite-rank operator $`T_w`, and $`\Theta_E u w` is the
+trace $`tr ((1 \otimes T_w) u)` of $`u` composed with $`T_w`. Thus $`\|\Theta_E u\|` is the supremum
+of $`|tr ((1 \otimes T) u)|` over the finite-rank contractions $`T`.
 
-This file proves Grothendieck's metric criterion for the metric approximation property (MAP):
-`E` has the MAP iff `|tr u| ≤ ‖Θ_E u‖` for every `u ∈ E* ⊗̂π E`. In particular, if `Θ_E` is an
-isometry, then `E` has the MAP. Conversely, when `E` is reflexive, the MAP makes `Θ_E` an
-isometry: the dual of `E* ⊗̂π E` consists of the bounded bilinear forms on `E* × E`, which for
-reflexive `E` are all of the form `(f, x) ↦ f (T x)` with `‖T‖` equal to the norm of the form.
+This file proves Grothendieck's metric criterion for the metric approximation property (MAP): $`E`
+has the MAP iff $`|tr u| \le \|\Theta_E u\|` for every $`u \in E^* \hat{\otimes}_\pi E`. In
+particular, if $`\Theta_E` is an isometry, then $`E` has the MAP. Conversely, when $`E` is
+reflexive, the MAP makes $`\Theta_E` an isometry: the dual of $`E^* \hat{\otimes}_\pi E` consists of
+the bounded bilinear forms on $`E^* \times E`, which for reflexive $`E` are all of the form
+$`(f, x) \mapsto f(T(x))` with $`\|T\|` equal to the norm of the form.
 
-The forward implication approximates `u = ∑ n, f n ⊗ x n`, with `∑ n, ‖f n‖ < ∞` and `x n → 0`,
-by `(1 ⊗ R) u` for a finite-rank contraction `R` close to the identity on `{x n}`. For the
-converse, Grothendieck's compactness lemma places any compact set in the closed convex hull of a
-null sequence `x`. If the identity is not a limit of finite-rank contractions uniformly along `x`,
-then Hahn–Banach separation in `C₀(ℕ, E)`, whose dual is `ℓ¹(ℕ, E*)`, produces
-`u = ∑ n, f n ⊗ x n` with `‖Θ_E u‖ < re (tr u)`.
+The forward implication approximates $`u = \sum_n f(n) \otimes x(n)`, with
+$`\sum_n \|f(n)\| < \infty` and $`x n \to 0`, by $`(1 \otimes R) u` for a finite-rank contraction
+$`R` close to the identity on $`\{x(n)\}`. For the converse, Grothendieck's compactness lemma places
+any compact set in the closed convex hull of a null sequence $`x`. If the identity is not a limit of
+finite-rank contractions uniformly along $`x`, then Hahn–Banach separation in $`C_0(\mathbb{N}, E)`,
+whose dual is $`\mathcal{l}^1(\mathbb{N}, E^*)`, produces $`u = \sum_n f(n) \otimes x(n)` with
+$`\|\Theta_E u\| < re (tr u)`.
 
 ## Main definitions
 
-* `TauCeti.CompletedProjectiveTensor.tracePairing 𝕜 E`: the trace pairing
-  `E* ⊗̂π E →L[𝕜] (E ⊗̂ε E*)*`.
+* {forward}`TauCeti.CompletedProjectiveTensor.tracePairing` (applied to $`\Bbbk` and $`E`): the
+  trace pairing a continuous $`\Bbbk`-linear map from
+  $`E^* \hat{\otimes}_\pi E` to $`(E \hat{\otimes}_\varepsilon E^*)^*`.
 
 ## Main results
 
-* `TauCeti.CompletedProjectiveTensor.tracePairing_coe_tmul_coe_tmul`: the defining formula
-  `Θ_E (f ⊗ x) (y ⊗ g) = f y * g x`.
-* `TauCeti.CompletedProjectiveTensor.norm_tracePairing_le`: `Θ_E` is a contraction.
-* `TauCeti.CompletedProjectiveTensor.tracePairing_apply_coe_comm`: on algebraic tensors, `Θ_E u` is
-  the trace of `u` composed with the corresponding finite-rank operator.
-* `TauCeti.hasMetricApproximationProperty_iff_norm_trace_le`: the MAP holds iff
-  `‖tr u‖ ≤ ‖Θ_E u‖` for every `u`.
-* `TauCeti.hasMetricApproximationProperty_of_norm_le_norm_tracePairing`: if `Θ_E` is isometric,
-  then `E` has the MAP.
-* `TauCeti.HasMetricApproximationProperty.norm_tracePairing_eq`: for reflexive `E`, the MAP makes
-  `Θ_E` isometric.
-* `TauCeti.hasMetricApproximationProperty_iff_norm_tracePairing_eq`: for reflexive `E`, the MAP
-  holds iff `Θ_E` is isometric.
+* {forward}`TauCeti.CompletedProjectiveTensor.tracePairing_coe_tmul_coe_tmul`: the defining formula
+  $`\Theta_E(f \otimes x, y \otimes g) = f(y) \cdot g(x)`.
+* {forward}`TauCeti.CompletedProjectiveTensor.norm_tracePairing_le`: $`\Theta_E` is a contraction.
+* {forward}`TauCeti.CompletedProjectiveTensor.tracePairing_apply_coe_comm`: on algebraic tensors,
+  $`\Theta_E u` is the trace of $`u` composed with the corresponding finite-rank operator.
+* {forward}`TauCeti.hasMetricApproximationProperty_iff_norm_trace_le`: the MAP holds iff
+  $`\|tr u\| \le \|\Theta_E u\|` for every $`u`.
+* {forward}`TauCeti.hasMetricApproximationProperty_of_norm_le_norm_tracePairing`: if $`\Theta_E` is
+  isometric, then $`E` has the MAP.
+* {forward}`TauCeti.HasMetricApproximationProperty.norm_tracePairing_eq`: for reflexive $`E`, the
+  MAP makes $`\Theta_E` isometric.
+* {forward}`TauCeti.hasMetricApproximationProperty_iff_norm_tracePairing_eq`: for reflexive $`E`,
+  the MAP holds iff $`\Theta_E` is isometric.
 
 ## References
 
-* A. Grothendieck, *Produits tensoriels topologiques et espaces nucléaires*, Mem. Amer. Math.
-  Soc. **16** (1955), Chap. I, §5.
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Chapter 4.
+* A. Grothendieck, _Produits tensoriels topologiques et espaces nucléaires_, Mem. Amer. Math.
+  Soc. *16* (1955), Chap. I, §5.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Chapter 4.
 -/
 
 public section
@@ -75,8 +83,8 @@ namespace TauCeti.CompletedProjectiveTensor
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The functional on `E ⊗̂ε E*` induced by the rank-one integral form
-`(y, g) ↦ f y * g x`. -/
+/-- The functional on $`E \hat{\otimes}_\varepsilon E^*` induced by the rank-one integral form
+$`(y, g) \mapsto f(y) \cdot g(x)`. -/
 private noncomputable def tracePairingAux (f : StrongDual 𝕜 E) (x : E) :
     StrongDual 𝕜 (CompletedInjectiveTensor 𝕜 E (StrongDual 𝕜 E)) :=
   (IntegralBilinearForm.liftIsometry 𝕜 E (StrongDual 𝕜 E)
@@ -95,7 +103,8 @@ private theorem norm_tracePairingAux_le (f : StrongDual 𝕜 E) (x : E) :
   gcongr
   exact NormedSpace.double_dual_bound 𝕜 E x
 
-/-- The bounded bilinear map `(f, x) ↦ (y ⊗ g ↦ f y * g x)` inducing the trace pairing. -/
+/-- The bounded bilinear map $`(f, x) \mapsto (y \otimes g \mapsto f(y) \cdot g(x))` inducing the
+trace pairing. -/
 private noncomputable def tracePairingBilin :
     StrongDual 𝕜 E →L[𝕜] E →L[𝕜] StrongDual 𝕜 (CompletedInjectiveTensor 𝕜 E (StrongDual 𝕜 E)) :=
   LinearMap.mkContinuous₂
@@ -111,14 +120,16 @@ private noncomputable def tracePairingBilin :
     1 fun f x ↦ by simpa using norm_tracePairingAux_le f x
 
 variable (𝕜 E) in
-/-- **The trace pairing** `Θ_E : E* ⊗̂π E →L[𝕜] (E ⊗̂ε E*)*`, the contraction determined by
-`Θ_E (f ⊗ x) (y ⊗ g) = f y * g x`. -/
+/-- *The trace pairing* $`\Theta_E`, a continuous $`\Bbbk`-linear map from
+$`E^* \hat{\otimes}_\pi E` to $`(E \hat{\otimes}_\varepsilon E^*)^*`,, the contraction determined by
+$`\Theta_E(f \otimes x, y \otimes g) = f(y) \cdot g(x)`. -/
 noncomputable def tracePairing :
     CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E →L[𝕜]
       StrongDual 𝕜 (CompletedInjectiveTensor 𝕜 E (StrongDual 𝕜 E)) :=
   liftIsometry 𝕜 (StrongDual 𝕜 E) E _ tracePairingBilin
 
-/-- The defining formula of the trace pairing: `Θ_E (f ⊗ x) (y ⊗ g) = f y * g x`. -/
+/-- The defining formula of the trace pairing:
+$`\Theta_E(f \otimes x, y \otimes g) = f(y) \cdot g(x)`. -/
 @[simp]
 theorem tracePairing_coe_tmul_coe_tmul (f : StrongDual 𝕜 E) (x y : E) (g : StrongDual 𝕜 E) :
     tracePairing 𝕜 E (⟨f ⊗ₜ x⟩ : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) E)
@@ -130,9 +141,10 @@ theorem norm_tracePairing_le : ‖tracePairing 𝕜 E‖ ≤ 1 := by
   rw [tracePairing, LinearIsometryEquiv.norm_map]
   exact LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
-/-- On the algebraic tensor `comm v ∈ E ⊗ E*`, the trace pairing evaluates the trace of `u`
-composed with the finite-rank operator `T_v : x ↦ ∑ fᵢ x • yᵢ` represented by
-`v = ∑ fᵢ ⊗ yᵢ ∈ E* ⊗ E`. -/
+/-- On the algebraic tensor $`\operatorname{comm}(v) \in E \otimes E^*`, the trace pairing evaluates
+the trace of {lean}`u` composed with the finite-rank operator
+$`T_v : x \mapsto \sum f_i(x) \cdot y_i` represented by
+$`v = \sum f_i \otimes y_i \in E^* \otimes E`. -/
 theorem tracePairing_apply_coe_comm (u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E)
     (v : StrongDual 𝕜 E ⊗[𝕜] E) :
     tracePairing 𝕜 E u
@@ -152,7 +164,8 @@ theorem tracePairing_apply_coe_comm (u : CompletedProjectiveTensor 𝕜 (StrongD
         _root_.add_apply, hv, hv']
   exact congr($h u)
 
-/-- The trace of `u` composed with a finite-rank operator `T` is bounded by `‖Θ_E u‖ * ‖T‖`. -/
+/-- The trace of {lean}`u` composed with a finite-rank operator {lean}`T` is bounded by
+$`\|\Theta_E u\| \cdot \|T\|`. -/
 theorem norm_trace_mapL_le_of_hasFiniteRange
     (u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E) {T : E →L[𝕜] E}
     (hT : T.toLinearMap.HasFiniteRange) :
@@ -164,8 +177,8 @@ theorem norm_trace_mapL_le_of_hasFiniteRange
   exact ((tracePairing 𝕜 E u).le_opNorm _).trans_eq
     (by rw [UniformSpace.Completion.norm_coe, InjectiveTensor.norm_mk_comm])
 
-/-- A bound `C` on the real part of the trace of `u` composed with every finite-rank contraction is
-nonnegative, since the zero operator is one. -/
+/-- A bound {lean}`C` on the real part of the trace of {lean}`u` composed with every finite-rank
+contraction is nonnegative, since the zero operator is one. -/
 private theorem nonneg_of_forall_re_trace_mapL_le
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E} {C : ℝ}
     (h : ∀ T : E →L[𝕜] E, T.toLinearMap.HasFiniteRange → ‖T‖ ≤ 1 →
@@ -173,8 +186,10 @@ private theorem nonneg_of_forall_re_trace_mapL_le
     0 ≤ C := by
   simpa using h 0 LinearMap.HasFiniteRange.zero (by simp)
 
-/-- Rescaling: if the real part of the trace of `u` composed with every finite-rank contraction
-is at most `C`, then `|tr ((1 ⊗ T) u)| ≤ C * ‖T‖` for every finite-rank `T`. -/
+/-- Rescaling: if the real part of the trace of {lean}`u` composed with every finite-rank
+contraction is at most {lean}`C`, then $`|tr ((1 \otimes T) u)| \le C \cdot \|T\|` for every
+finite-rank {lean}`T`.
+-/
 private theorem norm_trace_mapL_le_of_forall_re_le
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E} {C : ℝ}
     (h : ∀ T : E →L[𝕜] E, T.toLinearMap.HasFiniteRange → ‖T‖ ≤ 1 →
@@ -203,8 +218,8 @@ private theorem norm_trace_mapL_le_of_forall_re_le
     RCLike.ofReal_re] at hS
   rwa [div_le_iff₀ hTn] at hS
 
-/-- If the real part of the trace of `u` composed with every finite-rank contraction is at most
-`C`, then `‖Θ_E u‖ ≤ C`. -/
+/-- If the real part of the trace of {lean}`u` composed with every finite-rank contraction is at
+most {lean}`C`, then $`\|\Theta_E u\| \le C`. -/
 theorem norm_tracePairing_le_of_forall_re_le
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E} {C : ℝ}
     (h : ∀ T : E →L[𝕜] E, T.toLinearMap.HasFiniteRange → ‖T‖ ≤ 1 →
@@ -233,9 +248,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
 
 open CompletedProjectiveTensor
 
-/-- Under the metric approximation property, the trace of `u` composed with any bounded operator
-`T` is bounded by `‖Θ_E u‖ * ‖T‖`; without it, this holds for finite-rank `T`
-(`CompletedProjectiveTensor.norm_trace_mapL_le_of_hasFiniteRange`). -/
+/-- Under the metric approximation property, the trace of {lean}`u` composed with any bounded
+operator {lean}`T` is bounded by $`\|\Theta_E u\| \cdot \|T\|`; without it, this holds for
+finite-rank {lean}`T` ({name}`CompletedProjectiveTensor.norm_trace_mapL_le_of_hasFiniteRange`). -/
 theorem HasMetricApproximationProperty.norm_trace_mapL_le
     (hE : HasMetricApproximationProperty 𝕜 E)
     (u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E) (T : E →L[𝕜] E) :
@@ -278,9 +293,10 @@ theorem HasMetricApproximationProperty.norm_trace_mapL_le
         norm_le_insert' _ _
     _ < ‖tracePairing 𝕜 E u‖ * ‖T‖ + ε := add_lt_add_of_le_of_lt hRT (hdiff.trans_lt hδS)
 
-/-- Along a null sequence `x`, every functional `Λ` on `C₀(ℕ, E)` is a trace functional: there is
-`u ∈ E* ⊗̂π E` with `tr ((1 ⊗ T) u) = Λ (T ∘ x)` for every operator `T`. Here `u = ∑ n, fₙ ⊗ x n`
-for the coordinate functionals `fₙ` of `Λ`. -/
+/-- Along a null sequence {lean}`x`, every functional {lean}`Λ` on $`C_0(\mathbb{N}, E)` is a trace
+functional: there is $`u \in E^* \hat{\otimes}_\pi E` with
+$`tr ((1 \otimes T) u) = \Lambda (T \circ x)` for every operator $`T`. Here
+$`u = \sum_n f_n \otimes x(n)` for the coordinate functionals $`f_n` of {lean}`Λ`. -/
 private theorem exists_trace_mapL_eq_of_tendsto_zero {x : ℕ → E} (hx : Tendsto x atTop (𝓝 0))
     (Λ : StrongDual 𝕜 C₀(ℕ, E)) :
     ∃ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E, ∀ T : E →L[𝕜] E,
@@ -289,8 +305,9 @@ private theorem exists_trace_mapL_eq_of_tendsto_zero {x : ℕ → E} (hx : Tends
   refine ⟨u, fun T ↦ (hasSum_trace_mapL hu T).unique ?_⟩
   simpa using ZeroAtInftyContinuousMap.hasSum_comp_singleCLM Λ (evalNullSeq 𝕜 E hx T)
 
-/-- If the tensor trace is dominated by the trace pairing, `‖tr u‖ ≤ ‖Θ_E u‖`, then the identity
-of `E` can be approximated uniformly along any null sequence by finite-rank contractions. -/
+/-- If the tensor trace is dominated by the trace pairing, $`\|tr u\| \le \|\Theta_E u\|`, then the
+identity of {lean}`E` can be approximated uniformly along any null sequence by finite-rank
+contractions. -/
 private theorem exists_hasFiniteRange_norm_le_one_forall_norm_sub_lt
     (htrace : ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
       ‖trace 𝕜 E u‖ ≤ ‖tracePairing 𝕜 E u‖)
@@ -318,9 +335,9 @@ private theorem exists_hasFiniteRange_norm_le_one_forall_norm_sub_lt
   rw [htr] at this
   exact (hΛid.trans_le ((RCLike.re_le_norm _).trans this)).false
 
-/-- **Grothendieck's metric criterion.** A normed space `E` over `ℝ` or `ℂ` has the metric
-approximation property iff the tensor trace is dominated by the trace pairing:
-`‖tr u‖ ≤ ‖Θ_E u‖` for every `u ∈ E* ⊗̂π E`. -/
+/-- *Grothendieck's metric criterion.* A normed space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}`
+has the metric approximation property iff the tensor trace is dominated by the trace pairing:
+$`\|tr u\| \le \|\Theta_E u\|` for every $`u \in E^* \hat{\otimes}_\pi E`. -/
 theorem hasMetricApproximationProperty_iff_norm_trace_le :
     HasMetricApproximationProperty 𝕜 E ↔
       ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
@@ -336,17 +353,18 @@ theorem hasMetricApproximationProperty_iff_norm_trace_le :
     hK.totallyBounded hε
   exact ⟨R, hR, by simpa using hR1, hRK⟩
 
-/-- If the trace pairing `Θ_E : E* ⊗̂π E → (E ⊗̂ε E*)*` is isometric, then `E` has the metric
-approximation property. Since `Θ_E` is a contraction, it suffices that `‖u‖ ≤ ‖Θ_E u‖` for
-every `u`. -/
+/-- If the trace pairing
+$`\Theta_E : E^* \hat{\otimes}_\pi E \to (E \hat{\otimes}_\varepsilon E^*)^*` is isometric, then
+{lean}`E` has the metric approximation property. Since $`\Theta_E` is a contraction, it suffices
+that $`\|u\| \le \|\Theta_E u\|` for every $`u`. -/
 theorem hasMetricApproximationProperty_of_norm_le_norm_tracePairing
     (h : ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E, ‖u‖ ≤ ‖tracePairing 𝕜 E u‖) :
     HasMetricApproximationProperty 𝕜 E :=
   hasMetricApproximationProperty_iff_norm_trace_le.2 fun u ↦
     ((trace 𝕜 E).le_of_opNorm_le norm_trace_le u).trans (by rw [one_mul]; exact h u)
 
-/-- For a reflexive space `E`, the metric approximation property makes the trace pairing
-`Θ_E : E* ⊗̂π E → (E ⊗̂ε E*)*` isometric. -/
+/-- For a reflexive space {lean}`E`, the metric approximation property makes the trace pairing
+$`\Theta_E : E^* \hat{\otimes}_\pi E \to (E \hat{\otimes}_\varepsilon E^*)^*` isometric. -/
 theorem HasMetricApproximationProperty.norm_tracePairing_eq
     (hJ : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E))
     (hE : HasMetricApproximationProperty 𝕜 E)
@@ -367,9 +385,9 @@ theorem HasMetricApproximationProperty.norm_tracePairing_eq
   rwa [← ContinuousLinearMap.comp_apply, ← hφ, hφu, RCLike.norm_ofReal,
     abs_of_nonneg (norm_nonneg u)] at h
 
-/-- **Grothendieck's metric criterion for reflexive spaces.** A reflexive normed space `E` over
-`ℝ` or `ℂ` has the metric approximation property iff the trace pairing
-`Θ_E : E* ⊗̂π E → (E ⊗̂ε E*)*` is isometric. -/
+/-- *Grothendieck's metric criterion for reflexive spaces.* A reflexive normed space {lean}`E` over
+$`\mathbb{R}` or $`\mathbb{C}` has the metric approximation property iff the trace pairing
+$`\Theta_E : E^* \hat{\otimes}_\pi E \to (E \hat{\otimes}_\varepsilon E^*)^*` is isometric. -/
 theorem hasMetricApproximationProperty_iff_norm_tracePairing_eq
     (hJ : Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E)) :
     HasMetricApproximationProperty 𝕜 E ↔

@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Multiplier
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Randomized tests for unconditional decompositions
 
-For a family of pairwise annihilating projections, compare the norm of a vector with the
-supremum of the Rademacher moments of its finite component sums. If the component ranges
-span densely, upper and lower bounds for this randomized quantity characterize unconditional
-convergence on a complete real or complex seminormed space
-(`unconditional_iff_dense_and_rademacherMoment_bounds`). Without completeness the bounds
-still imply unconditional convergence (`unconditional_of_dense_of_rademacherMoment_bounds`).
+For a family of pairwise annihilating projections, compare the norm of a vector with the supremum of
+the Rademacher moments of its finite component sums. If the component ranges span densely, upper and
+lower bounds for this randomized quantity characterize unconditional convergence on a complete real
+or complex seminormed space
+({forward (full := TauCeti.ProjectionFamily.unconditional_iff_dense_and_rademacherMoment_bounds)}`unconditional_iff_dense_and_rademacherMoment_bounds`).
+Without completeness the bounds still imply unconditional convergence
+({forward (full := TauCeti.ProjectionFamily.unconditional_of_dense_of_rademacherMoment_bounds)}`unconditional_of_dense_of_rademacherMoment_bounds`).
 The projections may have arbitrary rank and the index set need not be countable.
 
 The quantitative converse bounds every finite projection by the product of the two
@@ -25,7 +29,7 @@ restricts its randomized components to the intersection of the two finite index 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 277–280.
 -/
 

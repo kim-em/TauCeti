@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.Analysis.Normed.Lp.Dual.Family
 import Mathlib.Analysis.RCLike.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Optimal dual cotype bounds
 
@@ -20,14 +22,15 @@ are independent with a centered law of second absolute moment one, and their con
 are used on the dual side. For a conjugation-invariant law this is the same coefficient
 law on both sides. The exponents one and infinity are included.
 
-The finite-length and uniform statements use extended constants and remain valid when
-the primal type constant is infinite. No completeness or reflexivity is required.
-The sequence-duality step is `PiLp.ofReal_norm_toLp_le_of_enorm_sum_apply_le`, shared with
-`TauCeti.norm_toLp_dual_le_mul_rademacherMoment` for real signs.
+The finite-length and uniform statements use extended constants and remain valid when the primal
+type constant is infinite. No completeness or reflexivity is required. The sequence-duality step is
+{name}`PiLp.ofReal_norm_toLp_le_of_enorm_sum_apply_le`, shared with
+{name (scope := "TauCeti.Analysis.Normed.Module.RademacherSum.DualCotype")}`TauCeti.norm_toLp_dual_le_mul_rademacherMoment`
+for real signs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, p. 56, dual cotype inequality.
 -/
 

@@ -10,33 +10,45 @@ public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
 import TauCeti.Analysis.Complex.PhragmenLindelof.VerticalStrip
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper strip functions for Calderón's upper complex interpolation method
 
-For a compatible couple `(X₀, X₁)` of complex normed spaces, Calderón's upper complex interpolation
-method `[X₀, X₁]^θ` is built from *upper strip functions* `G : ℂ → X₀ + X₁` on `0 ≤ re z ≤ 1`:
-functions continuous on the closed strip, holomorphic on `0 < re z < 1`, of at most linear growth
-`‖G z‖ ≤ K * (1 + |im z|)`, whose boundary increments on `re z = 0` and `re z = 1` have bounded
-continuous difference quotients `q = (q₀, q₁)` in `(offDiag univ →ᵇ X₀) × (offDiag univ →ᵇ X₁)`.
+For a compatible couple $`(X_0, X_1)` of complex normed spaces, Calderón's upper complex
+interpolation method $`[X_0, X_1]^{\theta}` is built from _upper strip functions_
+$`G : \mathbb{C} \to X_0 + X_1` on $`0 \le re z \le 1`: functions continuous on the closed strip,
+holomorphic on $`0 < \operatorname{re} z < 1`, of at most linear growth
+$`\|G(z)\| \le K (1 + |\operatorname{im} z|)`, whose boundary increments on
+$`\operatorname{re} z = 0` and $`\operatorname{re} z = 1` have bounded continuous difference
+quotients $`q = (q_0, q_1)` in
+$`(\operatorname{offDiag}(\mathbb{R}) \to^{b} X_0) \times (\operatorname{offDiag}(\mathbb{R}) \to^{b} X_1)`.
 
-Injectivity of `X₀, X₁ → X₀ + X₁` makes `q` unique (`IsUpperStripFunction.trace_unique`); pinning
-at `0` via `BoundedContinuousFunction.pinnedCurve` recovers Lipschitz boundary curves
-(`IsUpperStripFunction.fstToSum_pinnedCurve`, `IsUpperStripFunction.sndToSum_pinnedCurve`), and
-conversely Lipschitz boundary curves under finite-order strip growth yield an upper strip function
-via `LipschitzWith.offDiagSlope` (`IsUpperStripFunction.of_lipschitz`). We prove Bergh–Löfström
-Lemma 4.1.3: three-lines bounds on vertical increments
-(`IsUpperStripFunction.norm_add_mul_I_sub_le_abs_mul_rpow_mul_rpow`) and complex derivatives
-(`IsUpperStripFunction.norm_deriv_le_rpow_mul_rpow`), and `‖q‖`-Lipschitz continuity on the closed
-strip (`IsUpperStripFunction.lipschitzOnWith`), determining `G` up to `G 0`
-(`IsUpperStripFunction.eqOn_sub_apply_zero`).
+Injectivity of $`X_0, X_1 \to X_0 + X_1` makes $`q` unique
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.trace_unique)}`IsUpperStripFunction.trace_unique`);
+pinning at $`0` via {name}`BoundedContinuousFunction.pinnedCurve` recovers Lipschitz boundary curves
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.fstToSum_pinnedCurve)}`IsUpperStripFunction.fstToSum_pinnedCurve`,
+{forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.sndToSum_pinnedCurve)}`IsUpperStripFunction.sndToSum_pinnedCurve`),
+and conversely Lipschitz boundary curves under finite-order strip growth yield an upper strip
+function via {name}`LipschitzWith.offDiagSlope`
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.of_lipschitz)}`IsUpperStripFunction.of_lipschitz`).
+We prove Bergh–Löfström Lemma 4.1.3: three-lines bounds on vertical increments
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.norm_add_mul_I_sub_le_abs_mul_rpow_mul_rpow)}`IsUpperStripFunction.norm_add_mul_I_sub_le_abs_mul_rpow_mul_rpow`)
+and complex derivatives
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.norm_deriv_le_rpow_mul_rpow)}`IsUpperStripFunction.norm_deriv_le_rpow_mul_rpow`),
+and $`\|q\|`-Lipschitz continuity on the closed strip
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.lipschitzOnWith)}`IsUpperStripFunction.lipschitzOnWith`),
+determining $`G` up to $`G(0)`
+({forward (full := TauCeti.CompatibleCouple.IsUpperStripFunction.eqOn_sub_apply_zero)}`IsUpperStripFunction.eqOn_sub_apply_zero`).
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190, §§5–6.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.1.
-* M. Cwikel, *Lecture notes on duality and interpolation spaces*, arXiv:0803.3558 (2008), §2.4.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.1.
+* M. Cwikel, _Lecture notes on duality and interpolation spaces_, arXiv:0803.3558 (2008), §2.4.
 -/
 
 public noncomputable section
@@ -52,22 +64,25 @@ variable {X₀ X₁ V : Type*}
   [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   (C : CompatibleCouple ℂ X₀ X₁ V)
 
-/-- `G` is an *upper strip function* for Calderón's upper complex method `[X₀, X₁]^θ`, with
-boundary difference quotients `q = (q₀, q₁)` on `offDiag (univ : Set ℝ)`: it is holomorphic on the
-open strip `0 < re z < 1` and continuous up to its boundary, grows at most linearly on the closed
-strip `0 ≤ re z ≤ 1`, and its boundary increments on `re z = 0` and `re z = 1` satisfy
-`G (t * I) - G (s * I) = (t - s) • q₀ (t, s)` in `X₀` and
-`G (1 + t * I) - G (1 + s * I) = (t - s) • q₁ (t, s)` in `X₁` for `t ≠ s`. -/
+/-- {lean}`G` is an _upper strip function_ for Calderón's upper complex method
+$`[X_0, X_1]^{\theta}`, with boundary difference quotients $`q = (q_0, q_1)` on
+{lean}`offDiag (univ : Set ℝ)`: it is holomorphic on the open strip $`0 < \operatorname{re} z < 1`
+and continuous up to its boundary, grows at most linearly on the closed strip $`0 \le re z \le 1`,
+and its boundary increments on {forward_lean}`re z = 0` and {forward_lean}`re z = 1` satisfy
+$`G(t \cdot I) - G(s \cdot I) = (t - s) \cdot q_0(t, s)` in {lean}`X₀` and
+$`G(1 + t \cdot I) - G(1 + s \cdot I) = (t - s) \cdot q_1(t, s)` in {lean}`X₁` for $`t \ne s`. -/
 structure IsUpperStripFunction (G : ℂ → C.SumSpace)
     (q : (offDiag (univ : Set ℝ) →ᵇ X₀) × (offDiag (univ : Set ℝ) →ᵇ X₁)) : Prop where
-  /-- `G` is holomorphic on the open strip and continuous on the closed strip. -/
+  /-- {lean}`G` is holomorphic on the open strip and continuous on the closed strip. -/
   diffContOnCl : DiffContOnCl ℂ G (verticalStrip 0 1)
-  /-- `G` grows at most linearly along the closed strip. -/
+  /-- {lean}`G` grows at most linearly along the closed strip. -/
   exists_norm_le : ∃ K, ∀ z ∈ verticalClosedStrip 0 1, ‖G z‖ ≤ K * (1 + |z.im|)
-  /-- On `re z = 0`, increments of `G` have difference quotient `q₀` in `X₀`. -/
+  /-- On {forward_lean}`re z = 0`, increments of {lean}`G` have difference quotient $`q_0` in
+  {lean}`X₀`. -/
   sub_mul_I {t s : ℝ} (h : t ≠ s) :
     G (t * I) - G (s * I) = (t - s : ℂ) • C.fstToSum (q.1 ⟨(t, s), ⟨trivial, trivial, h⟩⟩)
-  /-- On `re z = 1`, increments of `G` have difference quotient `q₁` in `X₁`. -/
+  /-- On {forward_lean}`re z = 1`, increments of {lean}`G` have difference quotient $`q_1` in
+  {lean}`X₁`. -/
   sub_one_add_mul_I {t s : ℝ} (h : t ≠ s) :
     G (1 + t * I) - G (1 + s * I) =
       (t - s : ℂ) • C.sndToSum (q.2 ⟨(t, s), ⟨trivial, trivial, h⟩⟩)
@@ -132,8 +147,8 @@ theorem congr {G' : ℂ → C.SumSpace} (hG : C.IsUpperStripFunction G q)
   sub_mul_I hne := by rw [← hEq (by simp), ← hEq (by simp)]; exact hG.sub_mul_I hne
   sub_one_add_mul_I hne := by rw [← hEq (by simp), ← hEq (by simp)]; exact hG.sub_one_add_mul_I hne
 
-/-- The boundary difference quotients `q` are uniquely determined by the upper strip function
-`G`. -/
+/-- The boundary difference quotients {lean}`q` are uniquely determined by the upper strip function
+{lean}`G`. -/
 theorem trace_unique (hG : C.IsUpperStripFunction G q) (hG' : C.IsUpperStripFunction G r) : q = r :=
   Prod.ext
     (BoundedContinuousFunction.ext fun ⟨_, hp⟩ => C.fstToSum_injective <| smul_right_injective _
@@ -190,13 +205,15 @@ theorem pinnedCurve_snd_sub_eq_smul (hG : C.IsUpperStripFunction G q) {t s : ℝ
     q.2.pinnedCurve t - q.2.pinnedCurve s = (t - s : ℂ) • q.2 ⟨(t, s), ⟨trivial, trivial, h⟩⟩ :=
   C.sndToSum_injective <| by rw [hG.sndToSum_pinnedCurve_sub, hG.sub_one_add_mul_I h, map_smul]
 
-/-- The left boundary curve `q.1.pinnedCurve` of an upper strip function is `‖q₀‖`-Lipschitz. -/
+/-- The left boundary curve {lean}`q.1.pinnedCurve` of an upper strip function is
+$`\|q_0\|`-Lipschitz. -/
 theorem lipschitzWith_pinnedCurve_fst (hG : C.IsUpperStripFunction G q) :
     LipschitzWith ‖q.1‖₊ q.1.pinnedCurve :=
   BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul fun h => by
     simpa [← ofReal_sub, coe_smul] using hG.pinnedCurve_fst_sub_eq_smul h
 
-/-- The right boundary curve `q.2.pinnedCurve` of an upper strip function is `‖q₁‖`-Lipschitz. -/
+/-- The right boundary curve {lean}`q.2.pinnedCurve` of an upper strip function is
+$`\|q_1\|`-Lipschitz. -/
 theorem lipschitzWith_pinnedCurve_snd (hG : C.IsUpperStripFunction G q) :
     LipschitzWith ‖q.2‖₊ q.2.pinnedCurve :=
   BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul fun h => by
@@ -280,18 +297,20 @@ theorem of_isBigO_exp_rpow (hd : DiffContOnCl ℂ G (verticalStrip 0 1))
   sub_mul_I := h₀
   sub_one_add_mul_I := h₁
 
-/-- **Bergh–Löfström Lemma 4.1.3 (difference quotients).** Vertical increments of an upper strip
+/-- *Bergh–Löfström Lemma 4.1.3 (difference quotients).* Vertical increments of an upper strip
 function satisfy the three-lines estimate
-`‖G (z + h * I) - G z‖ ≤ |h| * ‖q₀‖ ^ (1 - re z) * ‖q₁‖ ^ re z` across the closed strip. -/
+$`\|G(z + h I) - G(z)\| \le |h| \cdot \|q_0\|^{1 - \operatorname{re} z} \cdot \|q_1\|^{\operatorname{re} z}`
+across the closed strip. -/
 theorem norm_add_mul_I_sub_le_abs_mul_rpow_mul_rpow (hG : C.IsUpperStripFunction G q) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) (h : ℝ) :
     ‖G (z + h * I) - G z‖ ≤ |h| * (‖q.1‖ ^ (1 - z.re) * ‖q.2‖ ^ z.re) :=
   norm_add_mul_I_sub_le_abs_mul_rpow_mul_rpow_of_isBigO hG.diffContOnCl hG.exists_isBigO_exp_rpow
     hG.sub_mul_I hG.sub_one_add_mul_I hz h
 
-/-- **Bergh–Löfström Lemma 4.1.3 (three-lines derivative bound).** On the open strip `0 < re z < 1`,
-the complex derivative of an upper strip function satisfies
-`‖deriv G z‖ ≤ ‖q₀‖ ^ (1 - re z) * ‖q₁‖ ^ re z`. -/
+/-- *Bergh–Löfström Lemma 4.1.3 (three-lines derivative bound).* On the open strip
+$`0 < \operatorname{re} z < 1`, the complex derivative of an upper strip function satisfies
+$`\|\operatorname{deriv} G(z)\| \le \|q_0\|^{1 - \operatorname{re} z} \cdot \|q_1\|^{\operatorname{re} z}`.
+-/
 theorem norm_deriv_le_rpow_mul_rpow (hG : C.IsUpperStripFunction G q) {z : ℂ}
     (hz : z ∈ verticalStrip 0 1) : ‖deriv G z‖ ≤ ‖q.1‖ ^ (1 - z.re) * ‖q.2‖ ^ z.re := by
   have hGz : HasDerivAt G (deriv G z) (z + ((0 : ℝ) : ℂ) * I) := by
@@ -309,8 +328,9 @@ theorem norm_deriv_le (hG : C.IsUpperStripFunction G q) {z : ℂ} (hz : z ∈ ve
   (hG.norm_deriv_le_rpow_mul_rpow hz).trans
     (q.norm_fst_rpow_mul_norm_snd_rpow_le (verticalStrip_subset_verticalClosedStrip 0 1 hz))
 
-/-- **Bergh–Löfström Lemma 4.1.3 (strip Lipschitz bound).** Every upper strip function with
-boundary difference quotients `q` is `‖q‖`-Lipschitz on the entire closed strip `0 ≤ re z ≤ 1`. -/
+/-- *Bergh–Löfström Lemma 4.1.3 (strip Lipschitz bound).* Every upper strip function with boundary
+difference quotients {lean}`q` is $`\|q\|`-Lipschitz on the entire closed strip $`0 \le re z \le 1`.
+-/
 theorem lipschitzOnWith (hG : C.IsUpperStripFunction G q) :
     LipschitzOnWith ‖q‖₊ G (verticalClosedStrip 0 1) :=
   closure_verticalStrip zero_lt_one ▸
@@ -328,7 +348,7 @@ theorem norm_sub_apply_zero_le (hG : C.IsUpperStripFunction G q) {z : ℂ}
   simpa using hG.norm_sub_le hz (by simp : (0 : ℂ) ∈ verticalClosedStrip 0 1)
 
 /-- Two upper strip functions with the same boundary difference quotients differ by a constant on
-the closed strip: `G z - G 0 = H z - H 0`. -/
+the closed strip: {lean}`∀ z ∈ verticalClosedStrip 0 1, G z - G 0 = H z - H 0`. -/
 theorem eqOn_sub_apply_zero (hG : C.IsUpperStripFunction G q) (hH : C.IsUpperStripFunction H q) :
     EqOn (fun z => G z - G 0) (fun z => H z - H 0) (verticalClosedStrip 0 1) := fun z hz => by
   have h0 := (hG.sub hH).norm_sub_apply_zero_le hz
@@ -345,8 +365,9 @@ theorem deriv_eq (hG : C.IsUpperStripFunction G q) (hH : C.IsUpperStripFunction 
       (verticalStrip_subset_verticalClosedStrip 0 1 hw)), sub_add_eq_add_sub, add_sub_assoc]
   rw [heq.deriv_eq, deriv_add_const]
 
-/-- Construct `IsUpperStripFunction` from Lipschitz boundary curves `g₀ : ℝ → X₀`, `g₁ : ℝ → X₁`
-representing the boundary increments of `G` in `X₀ + X₁`, under finite-order strip growth. -/
+/-- Construct {name}`IsUpperStripFunction` from Lipschitz boundary curves
+$`g_0 : \mathbb{R} \to X_0`, $`g_1 : \mathbb{R} \to X_1` representing the boundary increments of
+{lean}`G` in $`X_0 + X_1`, under finite-order strip growth. -/
 theorem of_lipschitz (hd : DiffContOnCl ℂ G (verticalStrip 0 1))
     (hgrowth : ∃ A B : ℝ, G =O[cobounded ℂ ⊓ 𝓟 (verticalStrip 0 1)] fun w => Real.exp (B * ‖w‖ ^ A))
     {g₀ : ℝ → X₀} {g₁ : ℝ → X₁} {K₀ K₁ : ℝ≥0}

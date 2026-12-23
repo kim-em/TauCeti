@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 
+set_option doc.verso true
+
 /-!
 # Weak-star cluster points and limits in dual spaces
 
 Banach–Alaoglu gives a weak-star cluster point in the dual space (and in particular a weak-star
 limit along any ultrafilter) for any eventually norm-bounded family of continuous linear
-functionals, retaining the norm bound. Applied to `NormedSpace.inclusionInDoubleDual`, this yields
-weak-star cluster points in the bidual for any eventually bounded proper filter on a seminormed
-space. Evaluation of such a cluster point agrees with any limit of the corresponding continuous
-linear functional. These facts let one transfer approximate identity laws to identities for the
-Arens products and to innerness reductions for derivations.
+functionals, retaining the norm bound. Applied to {name}`NormedSpace.inclusionInDoubleDual`, this
+yields weak-star cluster points in the bidual for any eventually bounded proper filter on a
+seminormed space. Evaluation of such a cluster point agrees with any limit of the corresponding
+continuous linear functional. These facts let one transfer approximate identity laws to identities
+for the Arens products and to innerness reductions for derivations.
 -/
 
 public section

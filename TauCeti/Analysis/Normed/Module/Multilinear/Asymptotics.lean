@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic bounds for homogeneous polynomials
 
-A continuous multilinear map `q` in `k` variables defines the homogeneous polynomial
-`y ↦ q (y, …, y)` of degree `k`. Mathlib bounds it pointwise by `‖q‖ * ‖y‖ ^ k`
-(`ContinuousMultilinearMap.le_opNorm`); this file records the asymptotic forms of this bound.
+A continuous multilinear map $`q` in $`k` variables defines the homogeneous polynomial
+$`y \mapsto q (y, \ldots, y)` of degree $`k`. Mathlib bounds it pointwise by $`\|q\| \cdot \|y\|^k`
+({name}`ContinuousMultilinearMap.le_opNorm`); this file records the asymptotic forms of this bound.
 
 ## Main results
 
-* `ContinuousMultilinearMap.isBigO_apply_const`: `q (y, …, y) = O(‖y‖ ^ k)` along any filter.
-* `ContinuousMultilinearMap.isBigO_apply_const_sub`: for `k ≥ 2` and `w y = y + O(‖y‖ ^ k)` near
-  `0`, `q (w y, …, w y) - q (y, …, y) = O(‖y‖ ^ (k + 1))`.
-* `ContinuousMultilinearMap.isBigO_of_isBigO_sub_smul_apply_const`: if
-  `g y = c • q (y, …, y) + O(‖y‖ ^ (k + 1))` near `0`, then `g y = O(‖y‖ ^ k)`.
+* {forward}`ContinuousMultilinearMap.isBigO_apply_const`: $`q (y, \ldots, y) = O(\|y\|^k)` along any
+  filter.
+* {forward}`ContinuousMultilinearMap.isBigO_apply_const_sub`: for $`k \ge 2` and
+  $`w y = y + O(\|y\|^k)` near $`0`, $`q (w y, \ldots, w y) - q (y, \ldots, y) = O(\|y\|^{k + 1})`.
+* {forward}`ContinuousMultilinearMap.isBigO_of_isBigO_sub_smul_apply_const`: if
+  $`g y = c \cdot q (y, \ldots, y) + O(\|y\|^{k + 1})` near $`0`, then $`g y = O(\|y\|^k)`.
 -/
 
 public section
@@ -35,14 +39,14 @@ namespace ContinuousMultilinearMap
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {k : ℕ}
 
-/-- A homogeneous polynomial `y ↦ q (y, …, y)` of degree `k` is `O(‖y‖ ^ k)`. -/
+/-- A homogeneous polynomial $`y \mapsto q (y, \ldots, y)` of degree {lean}`k` is $`O(\|y\|^k)`. -/
 theorem isBigO_apply_const (q : ContinuousMultilinearMap 𝕜 (fun _ : Fin k => E) F)
     (l : Filter E) : (fun y : E => q fun _ => y) =O[l] fun y => ‖y‖ ^ k :=
   IsBigO.of_bound ‖q‖ (Eventually.of_forall fun y => by
     simpa [abs_of_nonneg (pow_nonneg (norm_nonneg y) k)] using q.le_opNorm fun _ => y)
 
-/-- For a homogeneous polynomial `P` of degree `k ≥ 2` and `w y = y + O(‖y‖ ^ k)` near `0`,
-`P (w y) - P y = O(‖y‖ ^ (k + 1))`. -/
+/-- For a homogeneous polynomial $`P` of degree $`k \ge 2` and $`w y = y + O(\|y\|^k)` near $`0`,
+$`P (w y) - P y = O(\|y\|^{k + 1})`. -/
 theorem isBigO_apply_const_sub (hk : 2 ≤ k)
     (q : ContinuousMultilinearMap 𝕜 (fun _ : Fin k => E) F) {w : E → E}
     (hwy : (fun y => w y - y) =O[𝓝 0] fun y => ‖y‖ ^ k) :
@@ -66,8 +70,8 @@ theorem isBigO_apply_const_sub (hk : 2 ≤ k)
       isBigO_norm_pow_norm_pow_nhds_zero_of_le (E := E) (by omega : k + 1 ≤ k - 1 + k)
   exact h1.trans (h2.trans h3)
 
-/-- If `g y = c • P y + O(‖y‖ ^ (k + 1))` near `0` for a homogeneous polynomial `P` of degree `k`,
-then `g y = O(‖y‖ ^ k)`. -/
+/-- If $`g y = c \cdot P y + O(\|y\|^{k + 1})` near $`0` for a homogeneous polynomial $`P` of degree
+{lean}`k`, then $`g y = O(\|y\|^k)`. -/
 theorem isBigO_of_isBigO_sub_smul_apply_const
     (q : ContinuousMultilinearMap 𝕜 (fun _ : Fin k => E) F) {g : E → F} {c : 𝕜}
     (hg : (fun y => g y - c • q fun _ => y) =O[𝓝 0] fun y => ‖y‖ ^ (k + 1)) :

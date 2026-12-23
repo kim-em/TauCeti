@@ -12,60 +12,68 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.Normed.Operator.NNNorm
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds and real parts of continuous linear functionals
 
-For a continuous linear functional `f` on a seminormed space over `RCLike` scalars and a radius
-`0 ≤ r`, the upper bounds of `re ∘ f` on `closedBall x r` are exactly the reals that are at least
-`re (f x) + r * ‖f‖`. Hahn–Banach separation arguments use this to turn a separating real-part
-bound on a ball into a bound on the norm of the separating functional. On an open ball of positive
-radius the strict bound `re ∘ f < u` holds exactly when `re (f x) < u` and
-`re (f x) + r * ‖f‖ ≤ u`. Similarly, for `0 ≤ r`
-the real part of `f` exceeds `r * ‖x‖` at some point `x` if and only if `r < ‖f‖`; hence below
-`‖f‖` the real part of `f` exceeds any given value on the closed unit ball, and vectors of the
-unit ball that almost norm the terms of a family `fᵢ → f`, with errors tending to `0`, almost
-norm `f`. Applying `re_apply_add_mul_norm_le_iff` on unit balls of two factors gives the `ℓ¹`
-norm identity `‖Ψ ∘ inl‖ + ‖Ψ ∘ inr‖ = ‖Ψ‖` on `ℓ^∞` products `E × F`.
+For a continuous linear functional $`f` on a seminormed space over {name}`RCLike` scalars and a
+radius $`0 \le r`, the upper bounds of $`re \circ f` on $`\operatorname{closedBall}(x, r)` are
+exactly the reals that are at least $`\operatorname{re}(f(x)) + r \cdot \|f\|`. Hahn–Banach
+separation arguments use this to turn a separating real-part bound on a ball into a bound on the
+norm of the separating functional. On an open ball of positive radius the strict bound
+$`re \circ f < u` holds exactly when $`\operatorname{re}(f(x)) < u` and
+$`\operatorname{re}(f(x)) + r \cdot \|f\| \le u`. Similarly, for $`0 \le r` the real part of $`f`
+exceeds $`r \cdot \|x\|` at some point $`x` if and only if $`r < \|f\|`; hence below $`\|f\|` the
+real part of $`f` exceeds any given value on the closed unit ball, and vectors of the unit ball that
+almost norm the terms of a family $`f_i \to f`, with errors tending to $`0`, almost norm $`f`.
+Applying {forward (full := StrongDual.re_apply_add_mul_norm_le_iff)}`re_apply_add_mul_norm_le_iff`
+on unit balls of two factors gives the $`\mathcal{l}^1` norm identity
+$`\|\Psi \circ \operatorname{inl}\| + \|\Psi \circ \operatorname{inr}\| = \|\Psi\|` on
+$`\mathcal{l}^{\infty}` products $`E \times F`.
 
-Rotating a vector by a unit scalar turns `f x` into the nonnegative real `‖f x‖`. So a
+Rotating a vector by a unit scalar turns $`f(x)` into the nonnegative real $`\|f x\|`. So a
 functional attains its norm on the closed unit ball exactly when its real part takes the value
-`‖f‖` there, and exactly when its real part has a maximum there. Real parts of functionals also
+$`\|f\|` there, and exactly when its real part has a maximum there. Real parts of functionals also
 commute with real-weighted series of a bounded family.
 
-For `0 < c`, the scaled Fenchel–Young inequality `2 re (f x) ≤ ‖f‖ ^ 2 / c + c ‖x‖ ^ 2` bounds the
-real part of `f` at every point, and it determines the dual norm: `‖f‖ ^ 2 / c` is the supremum of
-`2 re (f x) - c ‖x‖ ^ 2` over all `x`.
+For $`0 < c`, the scaled Fenchel–Young inequality $`2 re (f x) \le \|f\|^2 / c + c \|x\|^2` bounds
+the real part of $`f` at every point, and it determines the dual norm: $`\|f\|^2 / c` is the
+supremum of $`2 re (f x) - c \|x\|^2` over all $`x`.
 
 A real functional with a quadratic lower bound at a vector gives the corresponding lower
-bound on its dual norm (`ContinuousLinearMap.mul_norm_le_norm_of_mul_sq_le`).
+bound on its dual norm ({forward}`ContinuousLinearMap.mul_norm_le_norm_of_mul_sq_le`).
 
 ## Main results
 
-* `StrongDual.re_apply_add_mul_norm_le_iff`: for `0 ≤ r`, the real part of a functional is at
-  most `u` on `closedBall x r` if and only if its value at the centre plus the radius times its
-  norm is at most `u`.
-* `StrongDual.re_apply_lt_and_add_mul_norm_le_iff`: for `0 < r`, the real part of a functional is
-  less than `u` on `ball x r` if and only if `re (f x) < u` and `re (f x) + r * ‖f‖ ≤ u`.
-* `StrongDual.exists_mul_norm_lt_re_apply_iff`: for `0 ≤ r`, the real part of `f` exceeds
-  `r * ‖x‖` at some point `x` if and only if `r < ‖f‖`.
-* `StrongDual.exists_norm_le_one_lt_re_apply`: below the norm of a functional, its real part
-  exceeds any given value somewhere on the closed unit ball.
-* `StrongDual.tendsto_re_apply_of_tendsto`: if `fᵢ → f` along a filter and unit vectors `xᵢ`
-  almost norm `fᵢ` with errors tending to `0`, then `re (f xᵢ) → ‖f‖`.
-* `StrongDual.norm_apply_le_of_norm_le_one`, `StrongDual.re_apply_le_norm_of_norm_le_one`: a
-  functional of norm at most `1` bounds its values, and their real parts, by the norm.
-* `StrongDual.norm_comp_inl_add_norm_comp_inr`: on `E × F` over `RCLike` scalars, the operator
-  norm of `Ψ` equals the sum of the norms of its restrictions `Ψ.comp (.inl 𝕜 E F)` and
-  `Ψ.comp (.inr 𝕜 E F)`.
-* `StrongDual.exists_norm_le_one_re_apply_eq_norm_iff`,
-  `StrongDual.exists_isMaxOn_re_apply_closedBall_iff`: a functional attains its norm on the
-  closed unit ball exactly when its real part takes the value `‖f‖`, or has a maximum, there.
-* `StrongDual.hasSum_mul_re_apply`: the real part of a functional applied to a real-weighted
-  series of a bounded family.
-* `StrongDual.two_mul_re_apply_le`: the scaled Fenchel–Young inequality.
-* `StrongDual.sq_norm_div_le_of_forall`: an upper bound on `2 re (f x) - c ‖x‖ ^ 2` for all `x`
-  bounds `‖f‖ ^ 2 / c`.
+* {forward}`StrongDual.re_apply_add_mul_norm_le_iff`: for $`0 \le r`, the real part of a functional
+  is at most $`u` on $`\operatorname{closedBall}(x, r)` if and only if its value at the centre plus
+  the radius times its norm is at most $`u`.
+* {forward}`StrongDual.re_apply_lt_and_add_mul_norm_le_iff`: for $`0 < r`, the real part of a
+  functional is less than $`u` on $`\operatorname{ball}(x, r)` if and only if
+  $`\operatorname{re}(f(x)) < u` and $`\operatorname{re}(f(x)) + r \cdot \|f\| \le u`.
+* {forward}`StrongDual.exists_mul_norm_lt_re_apply_iff`: for $`0 \le r`, the real part of $`f`
+  exceeds $`r \cdot \|x\|` at some point $`x` if and only if $`r < \|f\|`.
+* {forward}`StrongDual.exists_norm_le_one_lt_re_apply`: below the norm of a functional, its real
+  part exceeds any given value somewhere on the closed unit ball.
+* {forward}`StrongDual.tendsto_re_apply_of_tendsto`: if $`f_i \to f` along a filter and unit vectors
+  $`x_i` almost norm $`f_i` with errors tending to $`0`, then $`re (f x_i) \to \|f\|`.
+* {forward}`StrongDual.norm_apply_le_of_norm_le_one`,
+  {forward}`StrongDual.re_apply_le_norm_of_norm_le_one`: a functional of norm at most $`1` bounds
+  its values, and their real parts, by the norm.
+* {forward}`StrongDual.norm_comp_inl_add_norm_comp_inr`: on $`E \times F` over {name}`RCLike`
+  scalars, the operator norm of $`\Psi` equals the sum of the norms of its restrictions
+  $`\Psi \circ \operatorname{inl}` and $`\Psi \circ \operatorname{inr}`.
+* {forward}`StrongDual.exists_norm_le_one_re_apply_eq_norm_iff`,
+  {forward}`StrongDual.exists_isMaxOn_re_apply_closedBall_iff`: a functional attains its norm on the
+  closed unit ball exactly when its real part takes the value $`\|f\|`, or has a maximum, there.
+* {forward}`StrongDual.hasSum_mul_re_apply`: the real part of a functional applied to a
+  real-weighted series of a bounded family.
+* {forward}`StrongDual.two_mul_re_apply_le`: the scaled Fenchel–Young inequality.
+* {forward}`StrongDual.sq_norm_div_le_of_forall`: an upper bound on $`2 re (f x) - c \|x\|^2` for
+  all $`x` bounds $`\|f\|^2 / c`.
 -/
 
 public section
@@ -79,9 +87,9 @@ namespace StrongDual
 
 variable [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The real part of a continuous linear functional `f` is at most `u` on the closed ball of
-radius `r ≥ 0` about `x` if and only if `re (f x) + r * ‖f‖ ≤ u`. Thus `re (f x) + r * ‖f‖` is
-the least upper bound of `re ∘ f` on that ball. -/
+/-- The real part of a continuous linear functional {lean}`f` is at most {lean}`u` on the closed
+ball of radius $`r \ge 0` about {lean}`x` if and only if {lean}`re (f x) + r * ‖f‖ ≤ u`. Thus
+{lean}`re (f x) + r * ‖f‖` is the least upper bound of $`re \circ f` on that ball. -/
 theorem re_apply_add_mul_norm_le_iff {f : StrongDual 𝕜 E} {x : E} {r u : ℝ} (hr : 0 ≤ r) :
     re (f x) + r * ‖f‖ ≤ u ↔ ∀ y ∈ closedBall x r, re (f y) ≤ u := by
   refine ⟨fun hu y hy ↦ ?_, fun h ↦ ?_⟩
@@ -108,9 +116,9 @@ theorem re_apply_add_mul_norm_le_iff {f : StrongDual 𝕜 E} {x : E} {r u : ℝ}
   field_simp at hy
   nlinarith
 
-/-- The real part of a continuous linear functional `f` is less than `u` on the open ball of
-radius `r > 0` about `x` if and only if `re (f x) < u` and `re (f x) + r * ‖f‖ ≤ u`. The first
-condition is needed when `f = 0`. -/
+/-- The real part of a continuous linear functional {lean}`f` is less than {lean}`u` on the open
+ball of radius $`r > 0` about {lean}`x` if and only if {lean}`re (f x) < u` and
+{lean}`re (f x) + r * ‖f‖ ≤ u`. The first condition is needed when $`f = 0`. -/
 theorem re_apply_lt_and_add_mul_norm_le_iff {f : StrongDual 𝕜 E} {x : E} {r u : ℝ} (hr : 0 < r) :
     re (f x) < u ∧ re (f x) + r * ‖f‖ ≤ u ↔ ∀ y ∈ ball x r, re (f y) < u := by
   refine ⟨fun hxu y hy ↦ ?_, fun h ↦ ⟨h x (mem_ball_self hr), ?_⟩⟩
@@ -140,8 +148,8 @@ theorem re_apply_lt_and_add_mul_norm_le_iff {f : StrongDual 𝕜 E} {x : E} {r u
   have hmul : r₀ * ‖f‖ = u - re (f x) := div_mul_cancel₀ _ hf.ne'
   nlinarith
 
-/-- For `0 ≤ r`, the real part of `f` exceeds `r * ‖x‖` at some point `x` if and only if
-`r < ‖f‖`. -/
+/-- For $`0 \le r`, the real part of {lean}`f` exceeds $`r \cdot \|x\|` at some point $`x` if and
+only if $`r < \|f\|`. -/
 theorem exists_mul_norm_lt_re_apply_iff (f : StrongDual 𝕜 E) {r : ℝ} (hr₀ : 0 ≤ r) :
     (∃ x, r * ‖x‖ < re (f x)) ↔ r < ‖f‖ := by
   refine ⟨fun ⟨x, hx⟩ ↦ ?_, fun hr ↦ ?_⟩
@@ -171,18 +179,18 @@ theorem exists_norm_le_one_lt_re_apply (f : StrongDual 𝕜 E) {r : ℝ} (hr : r
   · rw [map_smul, smul_eq_mul, re_ofReal_mul, lt_inv_mul_iff₀ hxpos, mul_comm]
     exact hx
 
-/-- A functional of norm at most `1` does not increase norms. -/
+/-- A functional of norm at most $`1` does not increase norms. -/
 theorem norm_apply_le_of_norm_le_one {f : StrongDual 𝕜 E} (hf : ‖f‖ ≤ 1) (x : E) :
     ‖f x‖ ≤ ‖x‖ :=
   (f.le_of_opNorm_le hf x).trans_eq (one_mul _)
 
-/-- The real part of a functional of norm at most `1` is bounded by the norm. -/
+/-- The real part of a functional of norm at most $`1` is bounded by the norm. -/
 theorem re_apply_le_norm_of_norm_le_one {f : StrongDual 𝕜 E} (hf : ‖f‖ ≤ 1) (x : E) :
     re (f x) ≤ ‖x‖ :=
   (re_le_norm _).trans (norm_apply_le_of_norm_le_one hf x)
 
-/-- On an `ℓ^∞`-normed product `E × F` over `RCLike` scalars, the operator norm of `Ψ` equals the
-sum of the norms of its restrictions to the two factors. -/
+/-- On an $`\mathcal{l}^{\infty}`-normed product $`E \times F` over {name}`RCLike` scalars, the
+operator norm of {lean}`Ψ` equals the sum of the norms of its restrictions to the two factors. -/
 theorem norm_comp_inl_add_norm_comp_inr [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     (Ψ : StrongDual 𝕜 (E × F)) :
     ‖Ψ.comp (ContinuousLinearMap.inl 𝕜 E F)‖ + ‖Ψ.comp (ContinuousLinearMap.inr 𝕜 E F)‖ = ‖Ψ‖ := by
@@ -203,15 +211,15 @@ theorem norm_comp_inl_add_norm_comp_inr [SeminormedAddCommGroup F] [NormedSpace 
   have h0 := (re_apply_add_mul_norm_le_iff (f := f₁) (x := 0) zero_le_one).2 h₁
   rw [map_zero, map_zero, zero_add, one_mul] at h0; linarith
 
-/-- A rotation `y` of `x`, of the same norm, on which `f` takes the nonnegative real value
-`‖f x‖`. -/
+/-- A rotation $`y` of {lean}`x`, of the same norm, on which {lean}`f` takes the nonnegative real
+value {lean}`‖f x‖`. -/
 theorem exists_norm_eq_apply_eq_norm_apply (f : StrongDual 𝕜 E) (x : E) :
     ∃ y : E, ‖y‖ = ‖x‖ ∧ f y = ‖f x‖ := by
   obtain ⟨a, ha, hax⟩ := exists_norm_eq_mul_self (f x)
   exact ⟨a • x, by rw [norm_smul, ha, one_mul], by rw [map_smul, smul_eq_mul, hax]⟩
 
 /-- A functional attains its norm on the closed unit ball exactly when its real part takes the
-value `‖f‖` there. -/
+value $`\|f\|` there. -/
 theorem exists_norm_le_one_re_apply_eq_norm_iff {f : StrongDual 𝕜 E} :
     (∃ x : E, ‖x‖ ≤ 1 ∧ re (f x) = ‖f‖) ↔ ∃ x : E, ‖x‖ ≤ 1 ∧ ‖f x‖ = ‖f‖ := by
   refine ⟨fun ⟨x, hx, h⟩ ↦ ⟨x, hx, (f.unit_le_opNorm x hx).antisymm
@@ -233,8 +241,8 @@ theorem exists_isMaxOn_re_apply_closedBall_iff {f : StrongDual 𝕜 E} :
   simpa using (re_apply_add_mul_norm_le_iff (f := f) (x := 0) zero_le_one).2
     fun y hy ↦ isMaxOn_iff.1 hmax y hy
 
-/-- The real part of a functional `L` commutes with a real-weighted series `∑' i, w i • h i` of a
-bounded family `h`. -/
+/-- The real part of a functional {lean}`L` commutes with a real-weighted series
+{lean}`∑' i, (w i : 𝕜) • h i` of a bounded family {lean}`h`. -/
 theorem hasSum_mul_re_apply {ι : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] (L : StrongDual 𝕜 F) {w : ι → ℝ} (hw : Summable w) {h : ι → F} {C : ℝ}
     (hC : ∀ i, ‖h i‖ ≤ C) :
@@ -246,7 +254,7 @@ theorem hasSum_mul_re_apply {ι : Type*} [SeminormedAddCommGroup F] [NormedSpace
   simpa only [map_smul, smul_eq_mul, reCLM_apply, re_ofReal_mul] using
     reCLM.hasSum (L.hasSum hs.hasSum)
 
-/-- The scaled Fenchel–Young inequality `2 re (f x) ≤ ‖f‖ ^ 2 / c + c ‖x‖ ^ 2` for `0 < c`. -/
+/-- The scaled Fenchel–Young inequality $`2 re (f x) \le \|f\|^2 / c + c \|x\|^2` for $`0 < c`. -/
 theorem two_mul_re_apply_le (f : StrongDual 𝕜 E) (x : E) {c : ℝ} (hc : 0 < c) :
     2 * re (f x) ≤ ‖f‖ ^ 2 / c + c * ‖x‖ ^ 2 := by
   have h₁ : re (f x) ≤ ‖f‖ * ‖x‖ := (re_le_norm _).trans (f.le_opNorm x)
@@ -255,7 +263,7 @@ theorem two_mul_re_apply_le (f : StrongDual 𝕜 E) (x : E) {c : ℝ} (hc : 0 < 
   linarith
 
 /-- The scaled Fenchel–Young inequality determines the dual norm: if
-`2 re (f x) - c ‖x‖ ^ 2 ≤ B` for every `x`, then `‖f‖ ^ 2 / c ≤ B`. -/
+$`2 re (f x) - c \|x\|^2 \le B` for every $`x`, then $`\|f\|^2 / c \le B`. -/
 theorem sq_norm_div_le_of_forall {f : StrongDual 𝕜 E} {c B : ℝ} (hc : 0 < c)
     (h : ∀ x, 2 * re (f x) - c * ‖x‖ ^ 2 ≤ B) : ‖f‖ ^ 2 / c ≤ B := by
   have hB : 0 ≤ B := by simpa using h 0
@@ -290,8 +298,9 @@ theorem sq_norm_div_le_of_forall {f : StrongDual 𝕜 E} {c B : ℝ} (hc : 0 < c
   rw [mul_pow, Real.sq_sqrt (by positivity)] at h₁
   nlinarith
 
-/-- If `fᵢ → f` along a filter `l` and each `xᵢ` lies in the closed unit ball with
-`‖fᵢ‖ - εᵢ < re (fᵢ xᵢ)` for errors `εᵢ → 0`, then `re (f xᵢ) → ‖f‖`. -/
+/-- If $`f_i \to f` along a filter {lean}`l` and each $`x_i` lies in the closed unit ball with
+$`\|f_i\| - \varepsilon_i < re (f_i x_i)` for errors $`\varepsilon_i \to 0`, then
+$`re (f x_i) \to \|f\|`. -/
 theorem tendsto_re_apply_of_tendsto {ι : Type*} {l : Filter ι} {f : StrongDual 𝕜 E}
     {fn : ι → StrongDual 𝕜 E} {xn : ι → E} {ε : ι → ℝ} (hf : Tendsto fn l (𝓝 f))
     (hε : Tendsto ε l (𝓝 0)) (hx₁ : ∀ i, ‖xn i‖ ≤ 1)
@@ -318,7 +327,7 @@ namespace ContinuousLinearMap
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A functional `f` with `α ‖v‖ ^ 2 ≤ f v` has `α ‖v‖ ≤ ‖f‖`. -/
+/-- A functional {lean}`f` with $`\alpha \|v\|^2 \le f v` has $`\alpha \|v\| \le \|f\|`. -/
 theorem mul_norm_le_norm_of_mul_sq_le {α : ℝ} {f : StrongDual ℝ V} {v : V}
     (h : α * ‖v‖ ^ 2 ≤ f v) : α * ‖v‖ ≤ ‖f‖ := by
   rcases (norm_nonneg v).eq_or_lt' with hv | hv

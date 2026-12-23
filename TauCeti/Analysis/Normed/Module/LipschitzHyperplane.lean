@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps vanishing on a hyperplane
 
-A Lipschitz map that vanishes on the affine hyperplane `{f = a}` of a real normed space is bounded
-by a multiple of `|f x - a|`: moving from `x` along a vector `v` with `f v = 1` reaches the
-hyperplane after a displacement of norm `|f x - a| ‖v‖`. The functional `f` only needs to be
-linear, not continuous.
+A Lipschitz map that vanishes on the affine hyperplane $`\{f = a\}` of a real normed space is
+bounded by a multiple of $`|f(x) - a|`: moving from $`x` along a vector $`v` with $`f(v) = 1`
+reaches the hyperplane after a displacement of norm $`|f x - a| \|v\|`. The functional $`f` only
+needs to be linear, not continuous.
 
 ## Main results
 
-* `LipschitzWith.norm_le_mul_abs_sub_of_eq_zero`: if `g` is `K`-Lipschitz, vanishes on
-  `{f = a}`, and `f v = 1`, then `‖g x‖ ≤ K ‖v‖ |f x - a|`.
+* {forward}`LipschitzWith.norm_le_mul_abs_sub_of_eq_zero`: if $`g` is $`K`-Lipschitz, vanishes on
+  $`\{f = a\}`, and $`f(v) = 1`, then $`\|g x\| \le K \|v\| |f x - a|`.
 -/
 
 public section
@@ -28,9 +31,9 @@ open scoped NNReal
 
 variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [SeminormedAddCommGroup F]
 
-/-- **A Lipschitz map vanishing on a hyperplane is `O (|f x - a|)`.** If `g` is `K`-Lipschitz and
-vanishes on the hyperplane `{f = a}` of a linear functional `f`, then `‖g x‖ ≤ K ‖v‖ |f x - a|`
-for every `v` with `f v = 1`. -/
+/-- *A Lipschitz map vanishing on a hyperplane is $`O(|f(x) - a|)`.* If {lean}`g` is
+{lean}`K`-Lipschitz and vanishes on the hyperplane $`\{f = a\}` of a linear functional {lean}`f`,
+then $`\|g x\| \le K \|v\| |f x - a|` for every {lean}`v` with {lean}`f v = 1`. -/
 theorem LipschitzWith.norm_le_mul_abs_sub_of_eq_zero {K : ℝ≥0} {g : E → F}
     (hg : LipschitzWith K g) {f : E →ₗ[ℝ] ℝ} {v : E} (hv : f v = 1) {a : ℝ}
     (hg0 : ∀ x, f x = a → g x = 0) (x : E) : ‖g x‖ ≤ K * ‖v‖ * |f x - a| := by

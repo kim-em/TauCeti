@@ -10,13 +10,15 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso true
+
 /-!
 # Stability of maximal totally real subspaces
 
-If `range A` is maximal totally real and both `A` and `J ∘ A` are injective, the doubled
-frame `(x, y) ↦ A x + J (A y)` is invertible. Openness of invertible operators makes maximal total
-reality stable under simultaneous operator-norm perturbations of `A` and `J`. Compact
-families admit a single positive perturbation radius.
+If $`\operatorname{range} A` is maximal totally real and both $`A` and $`J \circ A` are injective,
+the doubled frame $`(x, y) \mapsto A(x) + J(A(y))` is invertible. Openness of invertible operators
+makes maximal total reality stable under simultaneous operator-norm perturbations of $`A` and $`J`.
+Compact families admit a single positive perturbation radius.
 
 The frame formulation allows the tangent image of an embedding to vary with the base point.
 In particular it applies to derivatives of embeddings in local trivializations, and hence
@@ -24,7 +26,7 @@ to the stability of totally real boundary conditions. The perturbed endomorphism
 square to minus the identity; only the original doubled frames must be invertible.
 
 The doubled-frame argument is also the linear step in the adapted-coordinate construction
-of McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+of McDuff–Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
 Exercise B.4.10.
 -/
 
@@ -72,8 +74,8 @@ theorem exists_pos_isMaximalTotallyReal_range_of_isCompact
   have hi : (D (B, K)).IsInvertible := he (Metric.mem_thickening_iff.mpr ⟨p, hp, hd⟩)
   exact isMaximalTotallyReal_range_of_bijective_coprod hi.bijective
 
-/-- Along a continuous family of injective frames `A x` with maximal totally real image and
-injective `J x ∘ A x` on a compact parameter set, one radius works at every parameter.
+/-- Along a continuous family of injective frames $`A(x)` with maximal totally real image and
+injective $`J x \circ A x` on a compact parameter set, one radius works at every parameter.
 No continuity of the perturbed family is required. -/
 theorem exists_pos_isMaximalTotallyReal_range_of_continuousOn
     {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsCompact s)
@@ -92,8 +94,8 @@ theorem exists_pos_isMaximalTotallyReal_range_of_continuousOn
     (by rintro _ ⟨x, hx, rfl⟩; exact hL x hx)
   exact ⟨ε, hε, fun x hx => he (A x, J x) ⟨x, hx, rfl⟩⟩
 
-/-- A fixed maximal totally real subspace remains so under small perturbations of `J`.
-Only injectivity of `J` on the subspace is needed, rather than a complex-structure identity. -/
+/-- A fixed maximal totally real subspace remains so under small perturbations of {lean}`J`. Only
+injectivity of {lean}`J` on the subspace is needed, rather than a complex-structure identity. -/
 theorem IsMaximalTotallyReal.exists_pos_of_injective_domRestrict
     [FiniteDimensional 𝕜 E] {J : E →L[𝕜] E} {L : Submodule 𝕜 E}
     (hL : IsMaximalTotallyReal J.toLinearMap L)

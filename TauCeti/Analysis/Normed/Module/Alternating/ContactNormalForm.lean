@@ -9,26 +9,30 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import TauCeti.LinearAlgebra.BilinearForm.Contact.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear normal form of a contact covector on a normed space
 
-Let `a` be a continuous covector and `ω` a continuous alternating two-form on a
-finite-dimensional real normed space `V`, with `a` contact for `ω`: `a ≠ 0` and `ω` is
-nondegenerate on `ker a`. Then there is a continuous linear equivalence
-`e : V ≃ ℝⁿ × ℝⁿ × ℝ` in which `a` is the standard covector `dz` and `ω` is the standard form
-`Σᵢ dqᵢ ∧ dpᵢ` (`ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`). The factors
-`ℝⁿ` are Euclidean spaces, the model of the standard contact form
-`TauCeti.innerProductContactForm`.
+Let $`a` be a continuous covector and $`\omega` a continuous alternating two-form on a
+finite-dimensional real normed space $`V`, with $`a` contact for $`\omega`: $`a \ne 0` and $`\omega`
+is nondegenerate on $`\ker a`. Then there is a continuous linear equivalence
+$`e : V \simeq \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` in which $`a` is the standard
+covector $`dz` and $`\omega` is the standard form $`\Sigma_i dq_i \land dp_i`
+({forward}`ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`). The factors
+$`\mathbb{R}^n` are Euclidean spaces, the model of the standard contact form
+{name (scope := "TauCeti.Geometry.Contact.Standard")}`TauCeti.innerProductContactForm`.
 
-This is the linear normal form `Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`, restated
-for forms given as continuous alternating maps, as they are in the exterior calculus on normed
-spaces.
+This is the linear normal form {name}`Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`,
+restated for forms given as continuous alternating maps, as they are in the exterior calculus on
+normed spaces.
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`: a contact covector and its
-  two-form are standard in suitable continuous linear coordinates.
+* {forward}`ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`: a contact covector
+  and its two-form are standard in suitable continuous linear coordinates.
 -/
 
 public section
@@ -39,8 +43,9 @@ namespace ContinuousAlternatingMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A covector `a` which is contact for an alternating form `ω` is the standard covector `dz`, and
-`ω` the standard form `Σᵢ dqᵢ ∧ dpᵢ`, in suitable linear coordinates `V ≃ ℝⁿ × ℝⁿ × ℝ`. -/
+/-- A covector {lean}`a` which is contact for an alternating form {lean}`ω` is the standard covector
+$`dz`, and {lean}`ω` the standard form $`\Sigma_i dq_i \land dp_i`, in suitable linear coordinates
+$`V \simeq \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`. -/
 theorem exists_continuousLinearEquiv_stdContact {a : V [⋀^Fin 1]→L[ℝ] ℝ}
     {ω : V [⋀^Fin 2]→L[ℝ] ℝ} (hne : a ≠ 0)
     (hnd : ∀ v, a ![v] = 0 → (∀ w, a ![w] = 0 → ω ![v, w] = 0) → v = 0) :

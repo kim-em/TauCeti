@@ -6,11 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance to a submodule
 
-Over a normed division ring, this distance is absolutely homogeneous (`Submodule.infDist_smul`).
+Over a normed division ring, this distance is absolutely homogeneous
+({forward}`Submodule.infDist_smul`).
 -/
 
 public section
@@ -22,8 +26,8 @@ open scoped Pointwise
 
 variable {𝕜 E : Type*} [SeminormedAddCommGroup E]
 
-/-- The distance to a submodule is absolutely homogeneous: the distance from `c • x` to `W` is
-`‖c‖` times the distance from `x` to `W`. -/
+/-- The distance to a submodule is absolutely homogeneous: the distance from $`c \cdot x` to
+{lean}`W` is $`\|c\|` times the distance from {lean}`x` to {lean}`W`. -/
 theorem infDist_smul [NormedDivisionRing 𝕜] [Module 𝕜 E] [NormSMulClass 𝕜 E]
     (W : Submodule 𝕜 E) (c : 𝕜) (x : E) :
     infDist (c • x) (W : Set E) = ‖c‖ * infDist x (W : Set E) := by

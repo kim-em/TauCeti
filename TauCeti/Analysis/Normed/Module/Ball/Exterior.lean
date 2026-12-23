@@ -12,43 +12,46 @@ import TauCeti.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Topology.Homotopy.StarConvexComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path-connected and simply connected exteriors of closed balls and of unions of convex sets
 
 In a real normed space of dimension at least two the complement of a closed ball is path-connected:
-it is the image of the product of the unit sphere with the ray `(r, ∞)` of radii exceeding the
-ball's under the polar-coordinate map `(u, t) ↦ x + t • u`. In dimension at least three it is
-moreover simply connected, since it deformation retracts radially onto a sphere, which is then
-simply connected. By Hahn–Banach separation, every point
-outside the union of two bounded closed convex sets can be pushed along a ray staying in two
-closed half-spaces avoiding both sets into the exterior of a larger ball containing them, so the
-complement of their union (and in particular of the union of two closed balls) is also
-path-connected.
+it is the image of the product of the unit sphere with the ray $`(r, \infty)` of radii exceeding the
+ball's under the polar-coordinate map $`(u, t) \mapsto x + t \cdot u`. In dimension at least three
+it is moreover simply connected, since it deformation retracts radially onto a sphere, which is then
+simply connected. By Hahn–Banach separation, every point outside the union of two bounded closed
+convex sets can be pushed along a ray staying in two closed half-spaces avoiding both sets into the
+exterior of a larger ball containing them, so the complement of their union (and in particular of
+the union of two closed balls) is also path-connected.
 
 Every unbounded complementary component of a bounded set meets the exterior of any closed ball
 containing that set. Connectedness of the exterior therefore forces all such components to
 coincide. This uniqueness result and the corresponding filled-hull alternative are proved in
-`TauCeti/Analysis/Normed/Module/FilledHull.lean`.
+{module -checked}`TauCeti.Analysis.Normed.Module.FilledHull`.
 
 ## Main results
 
-* `TauCeti.isPathConnected_ball_sdiff_closedBall` — an open annulus with positive outer radius
-  larger than its inner radius is path-connected in a real normed space of dimension at least two.
-* `TauCeti.isPathConnected_compl_closedBall` — the exterior of a closed ball is path-connected in
-  a real normed space of dimension at least two, and so preconnected
-  (`TauCeti.isPreconnected_compl_closedBall`).
-* `TauCeti.simplyConnectedSpace_compl_closedBall` — the exterior of a closed ball is simply
+* {forward}`TauCeti.isPathConnected_ball_sdiff_closedBall` — an open annulus with positive outer
+  radius larger than its inner radius is path-connected in a real normed space of dimension at least
+  two.
+* {forward}`TauCeti.isPathConnected_compl_closedBall` — the exterior of a closed ball is
+  path-connected in a real normed space of dimension at least two, and so preconnected
+  ({forward}`TauCeti.isPreconnected_compl_closedBall`).
+* {forward}`TauCeti.simplyConnectedSpace_compl_closedBall` — the exterior of a closed ball is simply
   connected in a real normed space of dimension at least three.
-* `TauCeti.isPathConnected_compl_union_of_convex_of_isClosed_of_isBounded` — the exterior of a
-  union of two bounded closed convex sets is path-connected in a real normed space of dimension at
-  least two.
-* `TauCeti.isPathConnected_compl_union_closedBall` — the exterior of a union of two closed balls
-  is path-connected in a real normed space of dimension at least two.
+* {forward}`TauCeti.isPathConnected_compl_union_of_convex_of_isClosed_of_isBounded` — the exterior
+  of a union of two bounded closed convex sets is path-connected in a real normed space of dimension
+  at least two.
+* {forward}`TauCeti.isPathConnected_compl_union_closedBall` — the exterior of a union of two closed
+  balls is path-connected in a real normed space of dimension at least two.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
 -/
 
 public section
@@ -88,7 +91,7 @@ theorem isPathConnected_ball_sdiff_closedBall (h : 1 < Module.rank ℝ E) (x : E
   ext w
   simp [dist_eq_norm, and_comm]
 
-/-- **The exterior of a closed ball is path-connected** in a real normed space of dimension at
+/-- *The exterior of a closed ball is path-connected* in a real normed space of dimension at
 least two. -/
 theorem isPathConnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r : ℝ) :
     IsPathConnected (closedBall x r)ᶜ := by
@@ -105,7 +108,7 @@ theorem isPreconnected_compl_closedBall (h : 1 < Module.rank ℝ E) (x : E) (r :
     IsPreconnected (closedBall x r)ᶜ :=
   (isPathConnected_compl_closedBall h x r).isConnected.isPreconnected
 
-/-- **The exterior of a closed ball is simply connected** in a real normed space of dimension at
+/-- *The exterior of a closed ball is simply connected* in a real normed space of dimension at
 least three: it deformation retracts radially onto a sphere. -/
 theorem simplyConnectedSpace_compl_closedBall (h : 2 < Module.rank ℝ E) (x : E) (r : ℝ) :
     SimplyConnectedSpace ↥(closedBall x r)ᶜ := by
@@ -116,7 +119,7 @@ theorem simplyConnectedSpace_compl_closedBall (h : 2 < Module.rank ℝ E) (x : E
     (mem_closedBall_self hr) (closedBall_subset_ball (lt_add_one r))).symm
     |>.simplyConnectedSpace_of_sphere h (by linarith)
 
-/-- **The exterior of a union of two bounded closed convex sets is path-connected** in a real
+/-- *The exterior of a union of two bounded closed convex sets is path-connected* in a real
 normed space of dimension at least two. -/
 theorem isPathConnected_compl_union_of_convex_of_isClosed_of_isBounded
     (h : 1 < Module.rank ℝ E) {s t : Set E} (hs : Convex ℝ s) (hs_closed : IsClosed s)
@@ -157,7 +160,7 @@ theorem isPathConnected_compl_union_of_convex_of_isClosed_of_isBounded
   exact ((hjoin_ray.trans ((isPathConnected_compl_closedBall h 0 R).joinedIn
     (z + T • v) hzT_R _ hp₀R |>.mono hRU)).symm)
 
-/-- **The exterior of a union of two closed balls is path-connected** in a real normed space of
+/-- *The exterior of a union of two closed balls is path-connected* in a real normed space of
 dimension at least two. -/
 theorem isPathConnected_compl_union_closedBall (h : 1 < Module.rank ℝ E) (x₁ x₂ : E) (r₁ r₂ : ℝ) :
     IsPathConnected (closedBall x₁ r₁ ∪ closedBall x₂ r₂)ᶜ :=

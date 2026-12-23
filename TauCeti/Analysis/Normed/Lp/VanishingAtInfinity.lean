@@ -9,15 +9,18 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Order.Filter.Cofinite
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.Normed.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing at infinity in `ℓ∞`
+# Vanishing at infinity in $`\ell^\infty`
 
-`lp.isClosed_setOf_tendsto_norm` shows that the families whose coordinate norms tend to zero
-along a filter form a closed subset of `ℓ∞`. For the cofinite filter,
-`TauCeti.closure_finite_support_eq_tendsto_cofinite` identifies this subset as the closure of
-the finitely supported families. For `ℕ`-indexed sequences this describes the classical space
-`c₀` inside `ℓ∞`.
+{forward}`lp.isClosed_setOf_tendsto_norm` shows that the families whose coordinate norms tend to
+zero along a filter form a closed subset of $`\ell^\infty`. For the cofinite filter,
+{forward}`TauCeti.closure_finite_support_eq_tendsto_cofinite` identifies this subset as the closure
+of the finitely supported families. For $`\mathbb{N}`-indexed sequences this describes the classical
+space $`c_0` inside $`\ell^\infty`.
 -/
 
 public section
@@ -27,8 +30,8 @@ open scoped ENNReal Topology
 
 namespace lp
 
-/-- The bounded families whose coordinate norms tend to zero along a filter `l` form a closed
-subset of `lp E ∞`. -/
+/-- The bounded families whose coordinate norms tend to zero along a filter {lean}`l` form a closed
+subset of {lean}`lp E ∞`. -/
 theorem isClosed_setOf_tendsto_norm {ι : Type*} {E : ι → Type*}
     [∀ i, NormedAddCommGroup (E i)] (l : Filter ι) :
     IsClosed {a : lp E ∞ | Tendsto (fun i ↦ ‖a i‖) l (𝓝 0)} := by
@@ -42,10 +45,10 @@ end lp
 
 namespace TauCeti
 
-/-- In the bounded product `lp E ∞` of a family of normed additive commutative groups, the
-closure of the finitely supported families consists of the families whose coordinate norms tend
-to `0` along `Filter.cofinite`. For sequences indexed by `ℕ`, this is the usual `c₀`
-condition of tending to `0` as the index tends to infinity. -/
+/-- In the bounded product {lean}`lp E ∞` of a family of normed additive commutative groups, the
+closure of the finitely supported families consists of the families whose coordinate norms tend to
+$`0` along {name}`Filter.cofinite`. For sequences indexed by $`\mathbb{N}`, this is the usual $`c_0`
+condition of tending to $`0` as the index tends to infinity. -/
 theorem closure_finite_support_eq_tendsto_cofinite {ι : Type*} {E : ι → Type*}
     [∀ i, NormedAddCommGroup (E i)] :
     closure {a : lp E ∞ | Set.Finite {i | a i ≠ 0}} =

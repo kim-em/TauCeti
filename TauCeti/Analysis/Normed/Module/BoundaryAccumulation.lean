@@ -9,33 +9,38 @@ public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Analysis.Normed.Module.Exhaustion
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively discrete sets accumulating in every boundary branch
 
-Let `Ω` be an open subset of a proper normed group. This file constructs a set `E ⊆ Ω` which is
-closed and discrete relative to `Ω` (`Eᶜ ∈ codiscreteWithin Ω`) and yet comes close to every point
-of `Ω` at the scale of its distance to the complement: every `x ∈ Ω` has a point `y ∈ E` with
-`dist x y < dist x ξ` for all `ξ ∉ Ω`
-(`IsOpen.exists_compl_mem_codiscreteWithin_forall_exists_dist_lt`). The construction covers the
-shells of the filled exhaustion `TauCeti.filledExhaustion Ω n` by finite nets whose mesh
-`(n + 1)⁻¹` is at most the distance of the `n`th stage to `Ωᶜ`.
+Let $`\Omega` be an open subset of a proper normed group. This file constructs a set
+$`E \subseteq \Omega` which is closed and discrete relative to $`\Omega`
+($`E^c \in \operatorname{codiscreteWithin}(\Omega)`) and yet comes close to every point of $`\Omega`
+at the scale of its distance to the complement: every $`x \in \Omega` has a point $`y \in E` with
+$`\operatorname{dist} x y < \operatorname{dist} x \xi` for all $`\xi \notin \Omega`
+({forward}`IsOpen.exists_compl_mem_codiscreteWithin_forall_exists_dist_lt`). The construction covers
+the shells of the filled exhaustion {name}`TauCeti.filledExhaustion` applied to Ω and n by finite
+nets whose mesh $`(n + 1)^{-1}` is at most the distance of the $`n`th stage to $`\Omega^c`.
 
-In a real normed space, such a set accumulates at every point `ξ ∉ Ω` from within every local
-branch of `Ω` at `ξ`: if `U` is a neighbourhood of `ξ` and `ξ` lies in the closure of a connected
-component `C` of `U ∩ Ω`, then points of `E ∩ C` accumulate at `ξ`
-(`TauCeti.frequently_mem_inter_connectedComponentIn_of_forall_exists_dist_lt`).
+In a real normed space, such a set accumulates at every point $`\xi \notin \Omega` from within every
+local branch of $`\Omega` at $`\xi`: if $`U` is a neighbourhood of $`\xi` and $`\xi` lies in the
+closure of a connected component $`C` of $`U \cap \Omega`, then points of $`E \cap C` accumulate at
+$`\xi` ({forward}`TauCeti.frequently_mem_inter_connectedComponentIn_of_forall_exists_dist_lt`).
 
-Such a set is the zero set used to build, on an open `Ω ⊆ ℂ`, a holomorphic function admitting no
-meromorphic continuation across any local boundary branch: a continuation would have zeros
-accumulating at an interior point of its domain. For a connected open `D` meeting both `Ω`
-and its complement, `IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdiff` supplies a
-point of `D \ Ω` in the closure of any given component of `D ∩ Ω`, to which the accumulation
-statement applies with `U = D`.
+Such a set is the zero set used to build, on an open $`\Omega \subseteq \mathbb{C}`, a holomorphic
+function admitting no meromorphic continuation across any local boundary branch: a continuation
+would have zeros accumulating at an interior point of its domain. For a connected open $`D` meeting
+both $`\Omega` and its complement,
+{name (scope := "TauCeti.Topology.ConnectedComponents")}`IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdiff`
+supplies a point of $`D \setminus \Omega` in the closure of any given component of $`D \cap \Omega`,
+to which the accumulation statement applies with $`U = D`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 15.5.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 15.5.
 -/
 
 public section
@@ -43,9 +48,9 @@ public section
 open Filter Metric Set Topology
 
 open TauCeti in
-/-- **A relatively discrete net at the scale of the boundary distance.** An open set `Ω` in a
-proper normed group contains a set `E`, closed and discrete relative to `Ω`, such that every
-`x ∈ Ω` has a point `y ∈ E` closer to `x` than every point outside `Ω`. -/
+/-- *A relatively discrete net at the scale of the boundary distance.* An open set {lean}`Ω` in a
+proper normed group contains a set $`E`, closed and discrete relative to {lean}`Ω`, such that every
+$`x \in \Omega` has a point $`y \in E` closer to $`x` than every point outside {lean}`Ω`. -/
 theorem IsOpen.exists_compl_mem_codiscreteWithin_forall_exists_dist_lt {V : Type*}
     [NormedAddCommGroup V] [ProperSpace V] {Ω : Set V} (hΩ : IsOpen Ω) :
     ∃ E ⊆ Ω, Eᶜ ∈ codiscreteWithin Ω ∧ ∀ x ∈ Ω, ∃ y ∈ E, ∀ ξ ∉ Ω, dist x y < dist x ξ := by
@@ -86,9 +91,10 @@ namespace TauCeti
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Accumulation in every boundary branch.** Let `E` come closer to each point `x ∈ Ω` than every
-point outside `Ω` does. If `ξ ∉ Ω` lies in the closure of a connected component `C` of `U ∩ Ω`,
-where `U` is a neighbourhood of `ξ`, then points of `E ∩ C` accumulate at `ξ`. -/
+/-- *Accumulation in every boundary branch.* Let {lean}`E` come closer to each point $`x \in \Omega`
+than every point outside {lean}`Ω` does. If $`\xi \notin \Omega` lies in the closure of a connected
+component $`C` of $`U \cap \Omega`, where {lean}`U` is a neighbourhood of {lean}`ξ`, then points of
+$`E \cap C` accumulate at {lean}`ξ`. -/
 theorem frequently_mem_inter_connectedComponentIn_of_forall_exists_dist_lt {Ω E U : Set V}
     (hE : ∀ x ∈ Ω, ∃ y ∈ E, ∀ ξ ∉ Ω, dist x y < dist x ξ) {ξ z : V} (hξ : ξ ∉ Ω) (hU : U ∈ 𝓝 ξ)
     (hz : ξ ∈ closure (connectedComponentIn (U ∩ Ω) z)) :

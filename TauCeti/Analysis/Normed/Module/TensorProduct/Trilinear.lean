@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Trilinear
 
+set_option doc.verso true
+
 /-!
 # Tensor linearization of continuous trilinear maps
 

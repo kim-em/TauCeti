@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.Refinement
 import TauCeti.Probability.Martingale.PaleyWalsh.FiniteModel
 import TauCeti.Probability.Independence.FairBits
 
+set_option doc.verso true
+
 /-!
 # Cube bounds on finite binary models and dyadic filtrations
 
@@ -26,7 +28,7 @@ estimate itself does not require completeness as a separate assumption.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 281–285.
 -/
 
@@ -121,7 +123,7 @@ theorem CubeBound.eLpNorm_scalarTransform_le_of_binaryModel
 /-- A cube bound controls deterministic phase transforms on every probability filtration
 whose levels through the terminal time are dyadic. The terminal transform norm is bounded
 by the terminal process norm with the same constant, including the initial term multiplied
-by `c 0`. Coefficients must have unit modulus only through the terminal time `n`. -/
+by {lean}`c 0`. Coefficients must have unit modulus only through the terminal time {lean}`n`. -/
 theorem CubeBound.eLpNorm_scalarTransform_le_of_dyadic [CompleteSpace E]
     (hC : CubeBound 𝕜 E p C)
     {F : Filtration ℕ ‹MeasurableSpace Ω›} {f : ℕ → Ω → E}

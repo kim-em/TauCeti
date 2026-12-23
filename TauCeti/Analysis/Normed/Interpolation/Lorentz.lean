@@ -10,37 +10,46 @@ public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
 public import TauCeti.MeasureTheory.Function.Lorentz
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.MeasureTheory.Integral.Hardy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real interpolation of `(L¹, L^∞)` and Lorentz classes
+# Real interpolation of $`(L^1, L^{\infty})` and Lorentz classes
 
-For `0 < θ < 1`, `1 / p = 1 - θ`, and `1 ≤ q ≤ ∞`, Peetre's `K`-method applied to the Lebesgue
-couple `(L¹(μ; E), L^∞(μ; E))` (`TauCeti.CompatibleCouple.lebesgue`) coincides with the Lorentz
-class `L^{p, q}(μ; E)` (`TauCeti.MemLorentz`), with equivalent norms:
+For $`0 < \theta < 1`, $`1 / p = 1 - \theta`, and $`1 \le q \le \infty`, Peetre's $`K`-method
+applied to the Lebesgue couple $`(L^1(\mu; E), L^{\infty}(\mu; E))`
+({name}`TauCeti.CompatibleCouple.lebesgue`) coincides with the Lorentz class $`L^{p, q}(\mu; E)`
+({name}`TauCeti.MemLorentz`), with equivalent norms:
 
-* **Lower bound (constant `1`):** `t ‖f‖*(t) ≤ ∫₀ᵗ ‖f‖* ≤ K(t, v)`, giving `‖f‖_{p, q} ≤ ‖v‖_{θ, q}`
-  for all `q ∈ [0, ∞]` over any normed field `𝕜`
-  (`TauCeti.CompatibleCouple.eLorentzNorm_le_kMethodENorm_lebesgue_one_top`).
-* **Upper bounds:** when `E` is also a real normed space, `K(t, v) = ∫₀ᵗ ‖f‖*` and the prefix Hardy
-  bound (`TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le`) gives `‖v‖_{θ, q} ≤ θ⁻¹ ‖f‖_{p, q}`
-  (`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_le_eLorentzNorm`); without
-  `NormedSpace ℝ E`, indicator truncation gives `‖v‖_{θ, q} ≤ 2 θ⁻¹ ‖f‖_{p, q}`
-  (`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_le_two_mul_eLorentzNorm`).
-* **Embedding into `L¹ + L^∞` and characterization:** every `f ∈ L^{p, q}` (`q ≠ 0`) has
-  `∫₀ᵗ ‖f‖* < ∞` (`TauCeti.MemLorentz.integratedDecreasingRearrangement_lt_top`), hence
-  represents an element of `L¹ + L^∞` (`TauCeti.MemLorentz.exists_l1AddLinfty`), and for `1 ≤ q ≤ ∞`
-  `(L¹, L^∞)_{θ, q}` represents precisely `L^{p, q}`
-  (`TauCeti.CompatibleCouple.exists_mem_kMethod_lebesgue_one_top_iff_memLorentz`).
-* **Diagonal isomorphism and sharpness:** `(L¹, L^∞)_{θ, p} ≃L[𝕜] L^p(μ; E)`
-  (`TauCeti.CompatibleCouple.lebesgueOneTopKMethodEquivLp`), and `t ↦ t ^ (θ - 1)` on `(0, ∞)`
-  attains `‖v‖_{θ, ∞} = θ⁻¹ ‖f‖_{p, ∞}`
-  (`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_rpow_sub_one`).
+* *Lower bound (constant $`1`):* $`t \|f\|^*(t) \le \int_0^t \|f\|^* \le K(t, v)`, giving
+  $`\|f\|_{p, q} \le \|v\|_{\theta, q}` for all $`q \in [0, \infty]` over any normed field
+  $`\mathbb{k}` ({forward}`TauCeti.CompatibleCouple.eLorentzNorm_le_kMethodENorm_lebesgue_one_top`).
+* *Upper bounds:* when $`E` is also a real normed space, $`K(t, v) = \int_0^t \|f\|^*` and the
+  prefix Hardy bound ({name}`TauCeti.eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le`) gives
+  $`\|v\|_{\theta, q} \le \theta^{-1} \|f\|_{p, q}`
+  ({forward}`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_le_eLorentzNorm`); without
+  {name}`NormedSpace` ℝ $`E`, indicator truncation gives
+  $`\|v\|_{\theta, q} \le 2 \theta^{-1} \|f\|_{p, q}`
+  ({forward}`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_le_two_mul_eLorentzNorm`).
+* *Embedding into $`L^1 + L^{\infty}` and characterization:* every $`f \in L^{p, q}` ($`q \ne 0`)
+  has $`\int_0^t \|f\|^* < \infty`
+  ({forward}`TauCeti.MemLorentz.integratedDecreasingRearrangement_lt_top`), hence represents an
+  element of $`L^1 + L^{\infty}` ({forward}`TauCeti.MemLorentz.exists_l1AddLinfty`), and for
+  $`1 \le q \le \infty` $`(L^1, L^{\infty})_{\theta, q}` represents precisely $`L^{p, q}`
+  ({forward}`TauCeti.CompatibleCouple.exists_mem_kMethod_lebesgue_one_top_iff_memLorentz`).
+* *Diagonal isomorphism and sharpness:* $`(L^1, L^{\infty})_{\theta, p}` isomorphic to
+  $`L^p(\mu; E)` as normed spaces over $`\mathbb{k}`
+  ({forward}`TauCeti.CompatibleCouple.lebesgueOneTopKMethodEquivLp`), and
+  $`t \mapsto t^{\theta - 1}` on $`(0, \infty)` attains
+  $`\|v\|_{\theta, \infty} = \theta^{-1} \|f\|_{p, \infty}`
+  ({forward}`TauCeti.CompatibleCouple.kMethodENorm_lebesgue_one_top_rpow_sub_one`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.2–§5.3 (Theorems 5.2.1 and 5.3.1).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., GTM 249, Springer, 2014, §1.4.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., GTM 249, Springer, 2014, §1.4.
 -/
 
 public noncomputable section
@@ -75,8 +84,8 @@ section EmbeddingIntoSum
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α} {θ : ℝ} {p q : ℝ≥0∞}
 
-/-- Quantitative bound `∫₀ᵗ ‖f‖* ≤ ‖f‖_{p, ∞} * (t ^ θ / θ)` for `0 < θ < 1`, `1 / p = 1 - θ`, and
-`t ≥ 0`. -/
+/-- Quantitative bound $`\int_0^t \|f\|^* \le \|f\|_{p, \infty} \cdot (t^{\theta} / \theta)` for
+$`0 < \theta < 1`, $`1 / p = 1 - \theta`, and $`t \ge 0`. -/
 theorem integratedDecreasingRearrangement_le_eLorentzNorm_top {ε : Type*} [TopologicalSpace ε]
     [ENorm ε] {f : α → ε} (hf : AEStronglyMeasurable f μ) (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) {t : ℝ} (ht : 0 ≤ t) :
@@ -109,8 +118,8 @@ theorem integratedDecreasingRearrangement_le_eLorentzNorm_top {ε : Type*} [Topo
     _ = eLorentzNorm f p ∞ μ * ENNReal.ofReal (t ^ θ / θ) := by
         rw [lintegral_ofReal_rpow_Ioo (by linarith [hθ.1]) ht0.le, sub_add_cancel]
 
-/-- Every function in `L^{p, q}` with `1 < p < ∞` (`1 / p = 1 - θ`, `0 < θ < 1`) and `q ≠ 0` has
-finite rearrangement integral `∫₀ᵗ ‖f‖*` on bounded intervals. -/
+/-- Every function in $`L^{p, q}` with $`1 < p < \infty` ($`1 / p = 1 - \theta`, $`0 < \theta < 1`)
+and $`q \ne 0` has finite rearrangement integral $`\int_0^t \|f\|^*` on bounded intervals. -/
 theorem MemLorentz.integratedDecreasingRearrangement_lt_top {ε : Type*} [TopologicalSpace ε]
     [ENorm ε] {f : α → ε} (hf : MemLorentz f p q μ) (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : q ≠ 0) {t : ℝ} (ht : 0 ≤ t) :
@@ -120,8 +129,9 @@ theorem MemLorentz.integratedDecreasingRearrangement_lt_top {ε : Type*} [Topolo
       (hf.mono_exponent (exp_ne_zero_of_inv_eq hp) (exp_ne_top_of_inv_eq hθ hp) hq
         le_top).eLorentzNorm_lt_top ENNReal.ofReal_lt_top
 
-/-- Every function in `L^{p, q}(μ; E)` (`0 < θ < 1`, `1 / p = 1 - θ`, `q ≠ 0`) represents an element
-of `L¹(μ; E) + L^∞(μ; E)`. No real normed space structure on `E` is needed. -/
+/-- Every function in $`L^{p, q}(\mu; E)` ($`0 < \theta < 1`, $`1 / p = 1 - \theta`, $`q \ne 0`)
+represents an element of $`L^1(\mu; E) + L^{\infty}(\mu; E)`. No real normed space structure on
+{lean}`E` is needed. -/
 theorem MemLorentz.exists_l1AddLinfty {𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {f : α → E} (hf : MemLorentz f p q μ) (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : q ≠ 0) :
@@ -136,10 +146,11 @@ namespace CompatibleCouple
 variable {𝕜 E α : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {θ : ℝ} {p q : ℝ≥0∞}
 
-/-! ### Compatibility between `l1Linfty` and `lebesgue 𝕜 E μ 1 ∞` -/
+/-! ### Compatibility between {name}`l1Linfty` and
+$`\operatorname{lebesgue}(\mathbb{k}, E, \mu, 1, \infty)` -/
 
-/-- The embedding of the sum space of `lebesgue 𝕜 E μ 1 ∞` into `L¹ + L^∞` preserves the `K`-method
-norm. -/
+/-- The embedding of the sum space of {lean}`lebesgue 𝕜 E μ 1 ∞` into $`L^1 + L^{\infty}` preserves
+the $`K`-method norm. -/
 theorem kMethodENorm_l1Linfty_sumSpaceEmbed (θ : ℝ) (q : ℝ≥0∞)
     (v : (lebesgue 𝕜 E μ 1 ∞).SumSpace) :
     (l1Linfty 𝕜 E μ).kMethodENorm θ q ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v) =
@@ -148,14 +159,14 @@ theorem kMethodENorm_l1Linfty_sumSpaceEmbed (θ : ℝ) (q : ℝ≥0∞)
   exact eLpNorm_congr_ae (ae_pos_multHaar.mono fun t ht ↦ by
     dsimp only; rw [kFunctional_l1Linfty_sumSpaceEmbed ht.le])
 
-/-- The embedding `sumSpaceEmbed` preserves `K`-method membership between the sum space of
-`lebesgue 𝕜 E μ 1 ∞` and `L¹(μ; E) + L^∞(μ; E)`. -/
+/-- The embedding {name}`sumSpaceEmbed` preserves $`K`-method membership between the sum space of
+{lean}`lebesgue 𝕜 E μ 1 ∞` and $`L^1(\mu; E) + L^{\infty}(\mu; E)`. -/
 theorem mem_kMethod_lebesgue_one_top_iff_l1Linfty {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} :
     v ∈ (lebesgue 𝕜 E μ 1 ∞).kMethod θ q ↔
       (lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v ∈ (l1Linfty 𝕜 E μ).kMethod θ q := by
   rw [mem_kMethod_iff, mem_kMethod_iff, kMethodENorm_l1Linfty_sumSpaceEmbed]
 
-/-- The `q = ∞` interpolation norm of `L¹ + L^∞` is the supremum of the weighted
+/-- The $`q = \infty` interpolation norm of $`L^1 + L^{\infty}` is the supremum of the weighted
 integrals of the decreasing rearrangement. -/
 theorem kMethodENorm_l1Linfty_top_eq_iSup [NormedSpace ℝ E] (θ : ℝ)
     {u : L1AddLinfty 𝕜 E μ} {f : α → E}
@@ -174,7 +185,7 @@ theorem kMethodENorm_l1Linfty_top_eq_iSup [NormedSpace ℝ E] (θ : ℝ)
   rw [Real.eNorm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le)),
     ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _), ofReal_kFunctional_l1Linfty hu ht.le]
 
-/-- The `q = ∞` norm formula for the Lebesgue couple `(L¹, L^∞)`. -/
+/-- The $`q = \infty` norm formula for the Lebesgue couple $`(L^1, L^{\infty})`. -/
 theorem kMethodENorm_lebesgue_one_top_top_eq_iSup [NormedSpace ℝ E] (θ : ℝ)
     {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f) :
@@ -183,10 +194,11 @@ theorem kMethodENorm_lebesgue_one_top_top_eq_iSup [NormedSpace ℝ E] (θ : ℝ)
   rw [← kMethodENorm_l1Linfty_sumSpaceEmbed]
   exact kMethodENorm_l1Linfty_top_eq_iSup θ hv
 
-/-! ### Equivalence of the `K`-method norm and the Lorentz gauge -/
+/-! ### Equivalence of the $`K`-method norm and the Lorentz gauge -/
 
-/-- **Lower bound (`‖f‖_{p, q} ≤ ‖u‖_{θ, q}`).** For `0 < θ < 1`, `1 / p = 1 - θ`, and any
-`q ∈ [0, ∞]`, the Lorentz gauge is bounded by the `K`-method norm of `(L¹, L^∞)`. -/
+/-- *Lower bound ($`\|f\|_{p, q} \le \|u\|_{\theta, q}`).* For $`0 < \theta < 1`,
+$`1 / p = 1 - \theta`, and any $`q \in [0, \infty]`, the Lorentz gauge is bounded by the $`K`-method
+norm of $`(L^1, L^{\infty})`. -/
 theorem eLorentzNorm_le_kMethodENorm_l1Linfty (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) :
@@ -209,16 +221,18 @@ theorem eLorentzNorm_le_kMethodENorm_l1Linfty (hθ : θ ∈ Ioo 0 1)
         rw [← ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _),
           Real.eNorm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le))]
 
-/-- **Lower bound (`‖f‖_{p, q} ≤ ‖v‖_{θ, q}`)** for the Lebesgue couple `(L¹, L^∞)`. -/
+/-- *Lower bound ($`\|f\|_{p, q} \le \|v\|_{\theta, q}`)* for the Lebesgue couple
+$`(L^1, L^{\infty})`. -/
 theorem eLorentzNorm_le_kMethodENorm_lebesgue_one_top (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace} {f : α → E}
     (hv : ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed v)) =ᵐ[μ] f) :
     eLorentzNorm f p q μ ≤ (lebesgue 𝕜 E μ 1 ∞).kMethodENorm θ q v :=
   kMethodENorm_l1Linfty_sumSpaceEmbed θ q v ▸ eLorentzNorm_le_kMethodENorm_l1Linfty hθ hp hv
 
-/-- **General upper bound (`‖u‖_{θ, q} ≤ 2 θ⁻¹ ‖f‖_{p, q}`).** Over any normed field `𝕜` (without
-requiring `NormedSpace ℝ E`), indicator truncation and the prefix Hardy inequality bound the
-`K`-method norm of `(L¹, L^∞)` by `2 θ⁻¹` times the Lorentz gauge for `1 ≤ q ≤ ∞`. -/
+/-- *General upper bound ($`\|u\|_{\theta, q} \le 2 \theta^{-1} \|f\|_{p, q}`).* Over any normed
+field {lean}`𝕜` (without requiring {lean}`NormedSpace ℝ E`), indicator truncation and the prefix
+Hardy inequality bound the $`K`-method norm of $`(L^1, L^{\infty})` by $`2 \theta^{-1}` times the
+Lorentz gauge for $`1 \le q \le \infty`. -/
 theorem kMethodENorm_l1Linfty_le_two_mul_eLorentzNorm (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) :
@@ -242,8 +256,8 @@ theorem kMethodENorm_l1Linfty_le_two_mul_eLorentzNorm (hθ : θ ∈ Ioo 0 1)
       exact (mul_le_mul_right (eLpNorm_rpow_neg_mul_setLIntegral_Ioc_le hθ.1 hq
         (μ.measurable_decreasingRearrangement _).aemeasurable) 2).trans_eq (mul_assoc _ _ _).symm
 
-/-- **General upper bound (`‖v‖_{θ, q} ≤ 2 θ⁻¹ ‖f‖_{p, q}`)** for the Lebesgue couple `(L¹, L^∞)`,
-without requiring `NormedSpace ℝ E`. -/
+/-- *General upper bound ($`\|v\|_{\theta, q} \le 2 \theta^{-1} \|f\|_{p, q}`)* for the Lebesgue
+couple $`(L^1, L^{\infty})`, without requiring {lean}`NormedSpace ℝ E`. -/
 theorem kMethodENorm_lebesgue_one_top_le_two_mul_eLorentzNorm (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace}
     {f : α → E}
@@ -252,9 +266,10 @@ theorem kMethodENorm_lebesgue_one_top_le_two_mul_eLorentzNorm (hθ : θ ∈ Ioo 
   kMethodENorm_l1Linfty_sumSpaceEmbed θ q v ▸
     kMethodENorm_l1Linfty_le_two_mul_eLorentzNorm hθ hp hq hv
 
-/-- **Sharp Hardy upper bound (`‖u‖_{θ, q} ≤ θ⁻¹ ‖f‖_{p, q}`)** when `E` is also a real normed
-space: combining `K(t, u) = ∫₀ᵗ ‖f‖*` with the prefix Hardy inequality gives the sharp constant
-`θ⁻¹` for `0 < θ < 1`, `1 / p = 1 - θ`, and `1 ≤ q ≤ ∞`. -/
+/-- *Sharp Hardy upper bound ($`\|u\|_{\theta, q} \le \theta^{-1} \|f\|_{p, q}`)* when {lean}`E` is
+also a real normed space: combining $`K(t, u) = \int_0^t \|f\|^*` with the prefix Hardy inequality
+gives the sharp constant $`\theta^{-1}` for $`0 < \theta < 1`, $`1 / p = 1 - \theta`, and
+$`1 \le q \le \infty`. -/
 theorem kMethodENorm_l1Linfty_le_eLorentzNorm [NormedSpace ℝ E] (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) :
@@ -269,8 +284,8 @@ theorem kMethodENorm_l1Linfty_le_eLorentzNorm [NormedSpace ℝ E] (hθ : θ ∈ 
     eNorm_eq_self, ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _),
     ofReal_kFunctional_l1Linfty hu ht.le, μ.integratedDecreasingRearrangement_apply]
 
-/-- **Sharp Hardy upper bound (`‖v‖_{θ, q} ≤ θ⁻¹ ‖f‖_{p, q}`)** for the Lebesgue couple `(L¹, L^∞)`
-when `E` is also a real normed space. -/
+/-- *Sharp Hardy upper bound ($`\|v\|_{\theta, q} \le \theta^{-1} \|f\|_{p, q}`)* for the Lebesgue
+couple $`(L^1, L^{\infty})` when {lean}`E` is also a real normed space. -/
 theorem kMethodENorm_lebesgue_one_top_le_eLorentzNorm [NormedSpace ℝ E] (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace}
     {f : α → E}
@@ -278,10 +293,11 @@ theorem kMethodENorm_lebesgue_one_top_le_eLorentzNorm [NormedSpace ℝ E] (hθ :
     (lebesgue 𝕜 E μ 1 ∞).kMethodENorm θ q v ≤ ENNReal.ofReal θ⁻¹ * eLorentzNorm f p q μ :=
   kMethodENorm_l1Linfty_sumSpaceEmbed θ q v ▸ kMethodENorm_l1Linfty_le_eLorentzNorm hθ hp hq hv
 
-/-! ### Membership characterization `(L¹, L^∞)_{θ, q} = L^{p, q}` -/
+/-! ### Membership characterization $`(L^1, L^{\infty})_{\theta, q} = L^{p, q}` -/
 
-/-- An element `u` of `L¹ + L^∞` represented by `f` lies in `(L¹, L^∞)_{θ, q}` (`0 < θ < 1`,
-`1 / p = 1 - θ`, `1 ≤ q ≤ ∞`) if and only if `f ∈ L^{p, q}(μ; E)`. -/
+/-- An element {lean}`u` of $`L^1 + L^{\infty}` represented by {lean}`f` lies in
+$`(L^1, L^{\infty})_{\theta, q}` ($`0 < \theta < 1`, $`1 / p = 1 - \theta`, $`1 \le q \le \infty`)
+if and only if $`f \in L^{p, q}(\mu; E)`. -/
 theorem mem_kMethod_l1Linfty_iff_memLorentz (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {u : L1AddLinfty 𝕜 E μ} {f : α → E}
     (hu : ⇑(L1AddLinfty.toAEEqFun 𝕜 u) =ᵐ[μ] f) :
@@ -291,9 +307,9 @@ theorem mem_kMethod_l1Linfty_iff_memLorentz (hθ : θ ∈ Ioo 0 1)
     fun h ↦ (kMethodENorm_l1Linfty_le_two_mul_eLorentzNorm hθ hp hq hu).trans_lt
       (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofNat_lt_top ENNReal.ofReal_lt_top) h)⟩
 
-/-- An element `v` of the sum space of `lebesgue 𝕜 E μ 1 ∞` represented by `f` lies in
-`(L¹, L^∞)_{θ, q}` (`0 < θ < 1`, `1 / p = 1 - θ`, `1 ≤ q ≤ ∞`) if and only if
-`f ∈ L^{p, q}(μ; E)`. -/
+/-- An element {lean}`v` of the sum space of {lean}`lebesgue 𝕜 E μ 1 ∞` represented by {lean}`f`
+lies in $`(L^1, L^{\infty})_{\theta, q}` ($`0 < \theta < 1`, $`1 / p = 1 - \theta`,
+$`1 \le q \le \infty`) if and only if $`f \in L^{p, q}(\mu; E)`. -/
 theorem mem_kMethod_lebesgue_one_top_iff_memLorentz (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {v : (lebesgue 𝕜 E μ 1 ∞).SumSpace}
     {f : α → E}
@@ -301,9 +317,10 @@ theorem mem_kMethod_lebesgue_one_top_iff_memLorentz (hθ : θ ∈ Ioo 0 1)
     v ∈ (lebesgue 𝕜 E μ 1 ∞).kMethod θ q ↔ MemLorentz f p q μ :=
   mem_kMethod_lebesgue_one_top_iff_l1Linfty.trans (mem_kMethod_l1Linfty_iff_memLorentz hθ hp hq hv)
 
-/-- **Real interpolation of `(L¹, L^∞)` at function level:** for `0 < θ < 1`, `1 / p = 1 - θ`, and
-`1 ≤ q ≤ ∞`, a function `f : α → E` is represented by an element of `(L¹, L^∞)_{θ, q}` if and only
-if `f` belongs to the Lorentz class `L^{p, q}(μ; E)`. -/
+/-- *Real interpolation of $`(L^1, L^{\infty})` at function level:* for $`0 < \theta < 1`,
+$`1 / p = 1 - \theta`, and $`1 \le q \le \infty`, a function $`f : \alpha \to E` is represented by
+an element of $`(L^1, L^{\infty})_{\theta, q}` if and only if {lean}`f` belongs to the Lorentz class
+$`L^{p, q}(\mu; E)`. -/
 theorem exists_mem_kMethod_lebesgue_one_top_iff_memLorentz (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (hq : 1 ≤ q) {f : α → E} :
     (∃ v ∈ (lebesgue 𝕜 E μ 1 ∞).kMethod θ q,
@@ -315,7 +332,8 @@ theorem exists_mem_kMethod_lebesgue_one_top_iff_memLorentz (hθ : θ ∈ Ioo 0 1
   obtain ⟨v, rfl⟩ := lebesgue_one_top_sumSpaceEmbed_surjective u
   exact ⟨v, (mem_kMethod_lebesgue_one_top_iff_memLorentz hθ hp hq hu).2 hf, hu⟩
 
-/-! ### Diagonal normed-space isomorphism `(L¹, L^∞)_{θ, p} ≃L[𝕜] L^p` -/
+/-! ### Diagonal normed-space isomorphism $`(L^1, L^{\infty})_{\theta, p}` isomorphic to $`L^p` as
+normed spaces over $`\mathbb{k}` -/
 
 section Diagonal
 
@@ -386,10 +404,10 @@ private def lpToLebesgueOneTopKMethod (hθ : θ ∈ Ioo 0 1) (hp : p⁻¹ = ENNR
 
 end
 
-/-- **Diagonal real interpolation isomorphism:** for `0 < θ < 1` and `1 / p = 1 - θ`, the real
-interpolation space `(L¹(μ; E), L^∞(μ; E))_{θ, p}` is isomorphic as a normed space over `𝕜` to
-`L^p(μ; E)`, with forward norm at most `1` and inverse norm at most `2 θ⁻¹` (and at most `θ⁻¹` when
-`E` is also a real normed space). -/
+/-- *Diagonal real interpolation isomorphism:* for $`0 < \theta < 1` and $`1 / p = 1 - \theta`, the
+real interpolation space $`(L^1(\mu; E), L^{\infty}(\mu; E))_{\theta, p}` is isomorphic as a normed
+space over {lean}`𝕜` to $`L^p(\mu; E)`, with forward norm at most $`1` and inverse norm at most
+$`2 \theta^{-1}` (and at most $`\theta^{-1}` when {lean}`E` is also a real normed space). -/
 def lebesgueOneTopKMethodEquivLp (hθ : θ ∈ Ioo 0 1) (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) :
     letI : Fact (1 ≤ p) :=
       ⟨ENNReal.inv_le_one.1 (hp.trans_le (ENNReal.ofReal_le_one.2 (sub_le_self 1 hθ.1.le)))⟩
@@ -415,16 +433,17 @@ def lebesgueOneTopKMethodEquivLp (hθ : θ ∈ Ioo 0 1) (hp : p⁻¹ = ENNReal.o
           sumSpaceEmbed_lpToLebesgueSum, L1AddLinfty.toAEEqFun_ofLp]
         exact MemLp.coeFn_toLp _)
 
-/-- The diagonal isomorphism `(L¹, L^∞)_{θ, p} ≃L[𝕜] L^p(μ; E)` sends `u` to an `L^p` element
-representing the same function almost everywhere as `u` in `L¹ + L^∞`. -/
+/-- The diagonal isomorphism $`(L^1, L^{\infty})_{\theta, p}` isomorphic to $`L^p(\mu; E)` as normed
+spaces over $`\mathbb{k}` sends {lean}`u` to an $`L^p` element representing the same function almost
+everywhere as {lean}`u` in $`L^1 + L^{\infty}`. -/
 theorem coeFn_lebesgueOneTopKMethodEquivLp (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (u : (lebesgue 𝕜 E μ 1 ∞).KMethodSpace θ p) :
     ⇑(lebesgueOneTopKMethodEquivLp hθ hp u) =ᵐ[μ]
       ⇑(L1AddLinfty.toAEEqFun 𝕜 ((lebesgue 𝕜 E μ 1 ∞).sumSpaceEmbed (KMethodSpace.toSumₗ u))) :=
   (memLp_toAEEqFun_kMethodSpace hθ hp u).coeFn_toLp
 
-/-- In the ambient sum space of `(L¹, L^∞)`, the inverse isomorphism
-`L^p(μ; E) → (L¹, L^∞)_{θ, p}` agrees with `lpToLebesgueSum`. -/
+/-- In the ambient sum space of $`(L^1, L^{\infty})`, the inverse isomorphism
+$`L^p(\mu; E) \to (L^1, L^{\infty})_{\theta, p}` agrees with {name}`lpToLebesgueSum`. -/
 @[simp]
 theorem toSumₗ_lebesgueOneTopKMethodEquivLp_symm (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (g : Lp E p μ) :
@@ -435,8 +454,8 @@ theorem toSumₗ_lebesgueOneTopKMethodEquivLp_symm (hθ : θ ∈ Ioo 0 1)
   have : Fact (1 ≤ p) := ⟨one_le_of_inv_eq hθ hp⟩
   simp [lebesgueOneTopKMethodEquivLp, lpToLebesgueOneTopKMethod]
 
-/-- The forward isomorphism `(L¹, L^∞)_{θ, p} → L^p(μ; E)` is norm-nonincreasing
-(`‖·‖_p ≤ ‖·‖_{θ, p}`). -/
+/-- The forward isomorphism $`(L^1, L^{\infty})_{\theta, p} \to L^p(\mu; E)` is norm-nonincreasing
+($`\|\cdot\|_p \le \|\cdot\|_{\theta, p}`). -/
 theorem norm_lebesgueOneTopKMethodEquivLp_le (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (u : (lebesgue 𝕜 E μ 1 ∞).KMethodSpace θ p) :
     letI : Fact (1 ≤ p) :=
@@ -445,8 +464,9 @@ theorem norm_lebesgueOneTopKMethodEquivLp_le (hθ : θ ∈ Ioo 0 1)
   have : Fact (1 ≤ p) := ⟨one_le_of_inv_eq hθ hp⟩
   exact norm_toLp_kMethodSpace_le hθ hp u
 
-/-- Over any normed field `𝕜` (without requiring `NormedSpace ℝ E`), the inverse isomorphism
-`L^p(μ; E) → (L¹, L^∞)_{θ, p}` satisfies `‖·‖_{θ, p} ≤ 2 θ⁻¹ ‖·‖_p`. -/
+/-- Over any normed field {lean}`𝕜` (without requiring {lean}`NormedSpace ℝ E`), the inverse
+isomorphism $`L^p(\mu; E) \to (L^1, L^{\infty})_{\theta, p}` satisfies
+$`\|\cdot\|_{\theta, p} \le 2 \theta^{-1} \|\cdot\|_p`. -/
 theorem norm_lebesgueOneTopKMethodEquivLp_symm_le (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (g : Lp E p μ) :
     letI : Fact (1 ≤ p) :=
@@ -455,8 +475,9 @@ theorem norm_lebesgueOneTopKMethodEquivLp_symm_le (hθ : θ ∈ Ioo 0 1)
   have : Fact (1 ≤ p) := ⟨one_le_of_inv_eq hθ hp⟩
   exact norm_lpToLebesgueOneTopKMethod_le hθ hp g
 
-/-- When `E` is also a real normed space, the inverse isomorphism
-`L^p(μ; E) → (L¹, L^∞)_{θ, p}` has norm bounded by the sharp Hardy constant `θ⁻¹`. -/
+/-- When {lean}`E` is also a real normed space, the inverse isomorphism
+$`L^p(\mu; E) \to (L^1, L^{\infty})_{\theta, p}` has norm bounded by the sharp Hardy constant
+$`\theta^{-1}`. -/
 theorem norm_lebesgueOneTopKMethodEquivLp_symm_le_of_normedSpace_real [NormedSpace ℝ E]
     (hθ : θ ∈ Ioo 0 1) (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) (g : Lp E p μ) :
     letI : Fact (1 ≤ p) :=
@@ -474,8 +495,8 @@ section OpNorm
 
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' E]
 
-/-- Over a nontrivially normed field, the forward isomorphism `(L¹, L^∞)_{θ, p} →L[𝕜'] L^p(μ; E)`
-has operator norm at most `1`. -/
+/-- Over a nontrivially normed field, the forward isomorphism (a continuous $`\mathbb{k}'`-linear
+map from $`(L^1, L^{\infty})_{\theta, p}` to $`L^p(\mu; E)`) has operator norm at most $`1`. -/
 theorem opNorm_lebesgueOneTopKMethodEquivLp_le (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) :
     letI : Fact (1 ≤ p) :=
@@ -486,8 +507,9 @@ theorem opNorm_lebesgueOneTopKMethodEquivLp_le (hθ : θ ∈ Ioo 0 1)
   exact ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u ↦ by
     simpa using norm_lebesgueOneTopKMethodEquivLp_le hθ hp u
 
-/-- Over any nontrivially normed field (without requiring `NormedSpace ℝ E`), the inverse
-isomorphism `L^p(μ; E) →L[𝕜'] (L¹, L^∞)_{θ, p}` has operator norm at most `2 θ⁻¹`. -/
+/-- Over any nontrivially normed field (without requiring {lean}`NormedSpace ℝ E`), the inverse
+isomorphism (a continuous $`\mathbb{k}'`-linear map from $`L^p(\mu; E)` to
+$`(L^1, L^{\infty})_{\theta, p}`) has operator norm at most $`2 \theta^{-1}`. -/
 theorem opNorm_lebesgueOneTopKMethodEquivLp_symm_le (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) :
     letI : Fact (1 ≤ p) :=
@@ -498,9 +520,9 @@ theorem opNorm_lebesgueOneTopKMethodEquivLp_symm_le (hθ : θ ∈ Ioo 0 1)
   exact ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg zero_le_two (inv_nonneg.2 hθ.1.le))
     (norm_lebesgueOneTopKMethodEquivLp_symm_le hθ hp)
 
-/-- When `E` is also a real normed space, the inverse isomorphism
-`L^p(μ; E) →L[𝕜'] (L¹, L^∞)_{θ, p}` has operator norm bounded by the sharp Hardy constant
-`θ⁻¹`. -/
+/-- When {lean}`E` is also a real normed space, the inverse isomorphism (a continuous
+$`\mathbb{k}'`-linear map from $`L^p(\mu; E)` to $`(L^1, L^{\infty})_{\theta, p}`) has operator norm
+bounded by the sharp Hardy constant $`\theta^{-1}`. -/
 theorem opNorm_lebesgueOneTopKMethodEquivLp_symm_le_of_normedSpace_real [NormedSpace ℝ E]
     (hθ : θ ∈ Ioo 0 1) (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) :
     letI : Fact (1 ≤ p) :=
@@ -515,7 +537,7 @@ end OpNorm
 
 end Diagonal
 
-/-! ### Sharpness of the Hardy constant `θ⁻¹` -/
+/-! ### Sharpness of the Hardy constant $`\theta^{-1}` -/
 
 section Sharpness
 
@@ -526,9 +548,10 @@ private theorem eLorentzNorm_rpow_sub_one_Ioi (hθ : θ ∈ Ioo 0 1)
     ext t; rw [toReal_inv_eq_one_sub hθ hp, neg_sub]
   exact hpow ▸ eLorentzNorm_rpow_neg_inv_Ioi (exp_ne_zero_of_inv_eq hp) (exp_ne_top_of_inv_eq hθ hp)
 
-/-- **Sharpness of `θ⁻¹`:** on `(0, ∞)` with Lebesgue measure, any element `v` of `L¹ + L^∞`
-representing `t ↦ t ^ (θ - 1)` (`0 < θ < 1`) has `(L¹, L^∞)_{θ, ∞}` norm equal to `θ⁻¹`, whereas
-`‖t ↦ t ^ (θ - 1)‖_{p, ∞} = 1` (`1 / p = 1 - θ`). -/
+/-- *Sharpness of $`\theta^{-1}`:* on $`(0, \infty)` with Lebesgue measure, any element {lean}`v` of
+$`L^1 + L^{\infty}` representing $`t \mapsto t^{\theta - 1}` ($`0 < \theta < 1`) has
+$`(L^1, L^{\infty})_{\theta, \infty}` norm equal to $`\theta^{-1}`, whereas
+$`\|t \mapsto t^{\theta - 1}\|_{p, \infty} = 1` ($`1 / p = 1 - \theta`). -/
 theorem kMethodENorm_lebesgue_one_top_rpow_sub_one (hθ : θ ∈ Ioo 0 1)
     {v : (lebesgue ℝ ℝ (volume.restrict (Ioi 0)) 1 ∞).SumSpace}
     (hv : ⇑(L1AddLinfty.toAEEqFun ℝ
@@ -565,8 +588,9 @@ theorem kMethodENorm_lebesgue_one_top_rpow_sub_one (hθ : θ ∈ Ioo 0 1)
         rw [← ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _),
           Real.eNorm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le))]
 
-/-- On `(0, ∞)`, `t ↦ t ^ (θ - 1)` (`0 < θ < 1`, `1 / p = 1 - θ`) represents an element of
-`(L¹, L^∞)_{θ, ∞}` that attains the upper bound `‖v‖_{θ, ∞} = θ⁻¹ ‖f‖_{p, ∞}` with nonzero norm. -/
+/-- On $`(0, \infty)`, $`t \mapsto t^{\theta - 1}` ($`0 < \theta < 1`, $`1 / p = 1 - \theta`)
+represents an element of $`(L^1, L^{\infty})_{\theta, \infty}` that attains the upper bound
+$`\|v\|_{\theta, \infty} = \theta^{-1} \|f\|_{p, \infty}` with nonzero norm. -/
 theorem exists_kMethod_lebesgue_one_top_rpow_sub_one (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ)) :
     ∃ v ∈ (lebesgue ℝ ℝ (volume.restrict (Ioi 0)) 1 ∞).kMethod θ ∞,

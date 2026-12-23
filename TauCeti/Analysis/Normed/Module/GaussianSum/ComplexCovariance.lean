@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Normed.Module.GaussianSum.Covariance
 public import TauCeti.Analysis.Normed.Module.GaussianSum.WeakTwo
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance domination of circular Gaussian sums
@@ -19,19 +22,22 @@ one. The ambient complex normed space may be incomplete and need not be separabl
 
 The comparison uses the real Gaussian covariance theorem and the normalized real-coordinate
 representation in
-`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal`.
-Each real functional extends to a complex functional; its circular variance is half the sum
-of the squared moduli of the complex evaluations. The real-part hypothesis of
-`TauCeti.sum_norm_sq_le_of_forall_sum_re_sq_le` in `GaussianSum.WeakTwo` also supplies the
-covariance hypothesis. The normalized `circularRealFamily` represents the same law, and
-`weakLpNorm_circularRealFamily_sq` computes its weak quadratic norm.
+{name}`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal`. Each real
+functional extends to a complex functional; its circular variance is half the sum of the squared
+moduli of the complex evaluations. The real-part hypothesis of
+{name}`TauCeti.sum_norm_sq_le_of_forall_sum_re_sq_le` in
+{module}`TauCeti.Analysis.Normed.Module.GaussianSum.WeakTwo` also supplies the covariance
+hypothesis. The normalized {forward (full := TauCeti.circularRealFamily)}`circularRealFamily`
+represents the same law, and
+{forward (full := TauCeti.weakLpNorm_circularRealFamily_sq)}`weakLpNorm_circularRealFamily_sq`
+computes its weak quadratic norm.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 14–16.
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set
-  and some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176.
+  and some probability inequalities*, Proc. Amer. Math. Soc. *6* (1955), 170–176.
 -/
 
 public section
@@ -50,7 +56,7 @@ section Seminormed
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- The real coefficient family representing a standard circular Gaussian sum: each vector
-and its imaginary rotation are scaled by `1 / √2`. -/
+and its imaginary rotation are scaled by $`1 / \sqrt{2}`. -/
 def circularRealFamily (x : ι → E) : ι ⊕ ι → E :=
   Sum.elim (fun i ↦ (Real.sqrt 2)⁻¹ • x i)
     (fun i ↦ (Real.sqrt 2)⁻¹ • (Complex.I • x i))
@@ -65,8 +71,8 @@ omit [Fintype ι] in
 theorem circularRealFamily_apply_inr (x : ι → E) (i : ι) :
     circularRealFamily x (.inr i) = (Real.sqrt 2)⁻¹ • (Complex.I • x i) := (rfl)
 
-/-- The squared real weak `L²` norm of the circular real coefficient family is half the
-squared complex weak `L²` norm of the original family. -/
+/-- The squared real weak $`L^2` norm of the circular real coefficient family is half the
+squared complex weak $`L^2` norm of the original family. -/
 theorem weakLpNorm_circularRealFamily_sq (x : ι → E) :
     weakLpNorm (𝕜 := ℝ) 2 (circularRealFamily x) ^ 2 =
       weakLpNorm (𝕜 := ℂ) 2 x ^ 2 / 2 := by

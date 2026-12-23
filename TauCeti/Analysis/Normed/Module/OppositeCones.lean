@@ -9,45 +9,52 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed cones without opposite directions
 
-Let `Γ₁` and `Γ₂` be closed subsets of a proper real normed space, both closed under
-multiplication by positive reals, such that no nonzero `ξ ∈ Γ₁` has `-ξ ∈ Γ₂`. Then the summands
-of `a + b`, for `a ∈ Γ₁` and `b ∈ Γ₂`, are controlled by the sum: for some `κ > 0`,
+Let $`\Gamma_1` and $`\Gamma_2` be closed subsets of a proper real normed space, both closed under
+multiplication by positive reals, such that no nonzero $`\xi \in \Gamma_1` has $`-\xi \in \Gamma_2`.
+Then the summands of $`a + b`, for $`a \in \Gamma_1` and $`b \in \Gamma_2`, are controlled by the
+sum: for some $`\kappa > 0`,
 
-`κ (‖a‖ + ‖b‖) ≤ ‖a + b‖`.
+$`\kappa (\|a\| + \|b\|) \le \|a + b\|`.
 
-On the compact set of pairs `(a, b) ∈ Γ₁ × Γ₂` with `‖a‖ + ‖b‖ = 1` the continuous function
-`‖a + b‖` does not vanish, so it is bounded below by some `κ > 0`, and both sides of the inequality
-are homogeneous. Consequently the sum `Γ₁ + Γ₂` is closed: near a point it is the image of a
-compact set of pairs.
+On the compact set of pairs $`(a, b) \in \Gamma_1 \times \Gamma_2` with $`\|a\| + \|b\| = 1` the
+continuous function $`\|a + b\|` does not vanish, so it is bounded below by some $`\kappa > 0`, and
+both sides of the inequality are homogeneous. Consequently the sum $`\Gamma_1 + \Gamma_2` is closed:
+near a point it is the image of a compact set of pairs.
 
-Thickening `Γ₁` and `Γ₂` to the open sets `U₁` and `U₂` of vectors `η` within `ε ‖η‖` of them, for
-a small `ε > 0`, preserves this geometry near a frequency `ζ₀ ∉ Γ₁ + Γ₂`: on an open cone around
-`ζ₀`, no `ζ` splits as `η + (ζ - η)` with `η ∈ U₁` and `ζ - η ∈ U₂`, and a summand in one of the
-thickenings leaves the other summand comparable to `ζ`.
+Thickening $`\Gamma_1` and $`\Gamma_2` to the open sets $`U_1` and $`U_2` of vectors $`\eta` within
+$`\varepsilon \|\eta\|` of them, for a small $`\varepsilon > 0`, preserves this geometry near a
+frequency $`\zeta_0 \notin \Gamma_1 + \Gamma_2`: on an open cone around $`\zeta_0`, no $`\zeta`
+splits as $`\eta + (\zeta - \eta)` with $`\eta \in U_1` and $`\zeta - \eta \in U_2`, and a summand
+in one of the thickenings leaves the other summand comparable to $`\zeta`.
 
-This is the geometry behind the wave front set of a product of distributions, where `Γ₁` and `Γ₂`
-contain the frequencies of the wave front sets of the factors and those of the product lie in
-`Γ₁ + Γ₂`.
+This is the geometry behind the wave front set of a product of distributions, where $`\Gamma_1` and
+$`\Gamma_2` contain the frequencies of the wave front sets of the factors and those of the product
+lie in $`\Gamma_1 + \Gamma_2`.
 
 ## Main results
 
-* `TauCeti.exists_mul_norm_add_norm_le_norm_add`: `κ (‖a‖ + ‖b‖) ≤ ‖a + b‖` for some `κ > 0`.
-* `TauCeti.isClosed_add_of_forall_neg_mem_imp_eq_zero`: the sum `Γ₁ + Γ₂` is closed.
-* `TauCeti.exists_isOpen_forall_exists_norm_sub_lt`: the open thickening of a cone by vectors
-  within `ε ‖η‖` of it.
-* `TauCeti.exists_cones_of_notMem_add`: thickenings of `Γ₁` and `Γ₂`, and an open cone around a
-  frequency off `Γ₁ + Γ₂`, on which a summand in one thickening leaves the other summand
-  comparable to the sum.
-* `TauCeti.forall_neg_mem_insert_zero_imp_eq_zero`: adjoining `0` to the cones creates no
+* {forward}`TauCeti.exists_mul_norm_add_norm_le_norm_add`: $`\kappa (\|a\| + \|b\|) \le \|a + b\|`
+  for some $`\kappa > 0`.
+* {forward}`TauCeti.isClosed_add_of_forall_neg_mem_imp_eq_zero`: the sum $`\Gamma_1 + \Gamma_2` is
+  closed.
+* {forward}`TauCeti.exists_isOpen_forall_exists_norm_sub_lt`: the open thickening of a cone by
+  vectors within $`\varepsilon \|\eta\|` of it.
+* {forward}`TauCeti.exists_cones_of_notMem_add`: thickenings of $`\Gamma_1` and $`\Gamma_2`, and an
+  open cone around a frequency off $`\Gamma_1 + \Gamma_2`, on which a summand in one thickening
+  leaves the other summand comparable to the sum.
+* {forward}`TauCeti.forall_neg_mem_insert_zero_imp_eq_zero`: adjoining $`0` to the cones creates no
   opposite nonzero vectors.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Theorem 8.2.10 (the cone geometry for the product of distributions).
 -/
 
@@ -61,7 +68,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Γ₁ Γ₂ : Set E}
 
 omit [NormedSpace ℝ E] in
-/-- Adjoining `0` to `Γ₁` and `Γ₂` creates no opposite nonzero vectors. -/
+/-- Adjoining $`0` to {lean}`Γ₁` and {lean}`Γ₂` creates no opposite nonzero vectors. -/
 theorem forall_neg_mem_insert_zero_imp_eq_zero (hopp : ∀ ξ ∈ Γ₁, -ξ ∈ Γ₂ → ξ = 0) :
     ∀ ξ ∈ insert (0 : E) Γ₁, -ξ ∈ insert 0 Γ₂ → ξ = 0 := by
   rintro ξ (rfl | hξ) (hξ' | hξ')
@@ -71,7 +78,7 @@ theorem forall_neg_mem_insert_zero_imp_eq_zero (hopp : ∀ ξ ∈ Γ₁, -ξ ∈
   · exact hopp ξ hξ hξ'
 
 omit [NormedSpace ℝ E] in
-/-- The pairs in `Γ₁ × Γ₂` with `‖a‖ + ‖b‖ ≤ R` form a compact set. -/
+/-- The pairs in $`\Gamma_1 \times \Gamma_2` with $`\|a\| + \|b\| \le R` form a compact set. -/
 private theorem isCompact_prod_inter_norm_add_norm_le [ProperSpace E] (h₁ : IsClosed Γ₁)
     (h₂ : IsClosed Γ₂) (R : ℝ) : IsCompact (Γ₁ ×ˢ Γ₂ ∩ {p : E × E | ‖p.1‖ + ‖p.2‖ ≤ R}) := by
   refine isCompact_of_isClosed_isBounded
@@ -81,9 +88,10 @@ private theorem isCompact_prod_inter_norm_add_norm_le [ProperSpace E] (h₁ : Is
   rw [mem_closedBall_zero_iff, Prod.norm_def]
   exact max_le (by linarith [norm_nonneg p.2]) (by linarith [norm_nonneg p.1])
 
-/-- **The summands are controlled by the sum.** If `Γ₁` and `Γ₂` are closed, closed under
-multiplication by positive reals, and no nonzero `ξ ∈ Γ₁` has `-ξ ∈ Γ₂`, then for some `κ > 0`
-every `a ∈ Γ₁` and `b ∈ Γ₂` satisfy `κ (‖a‖ + ‖b‖) ≤ ‖a + b‖`. -/
+/-- *The summands are controlled by the sum.* If {lean}`Γ₁` and {lean}`Γ₂` are closed, closed under
+multiplication by positive reals, and no nonzero $`\xi \in \Gamma_1` has $`-\xi \in \Gamma_2`, then
+for some $`\kappa > 0` every $`a \in \Gamma_1` and $`b \in \Gamma_2` satisfy
+$`\kappa (\|a\| + \|b\|) \le \|a + b\|`. -/
 theorem exists_mul_norm_add_norm_le_norm_add [ProperSpace E] (h₁ : IsClosed Γ₁) (h₂ : IsClosed Γ₂)
     (hc₁ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₁, t • ξ ∈ Γ₁) (hc₂ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₂, t • ξ ∈ Γ₂)
     (hopp : ∀ ξ ∈ Γ₁, -ξ ∈ Γ₂ → ξ = 0) :
@@ -113,9 +121,9 @@ theorem exists_mul_norm_add_norm_le_norm_add [ProperSpace E] (h₁ : IsClosed Γ
   rw [← smul_add, norm_smul, Real.norm_of_nonneg hs'.le, le_inv_mul_iff₀ hs] at h
   rwa [mul_comm]
 
-/-- **The sum of closed cones without opposite directions is closed.** If `Γ₁` and `Γ₂` are closed,
-closed under multiplication by positive reals, and no nonzero `ξ ∈ Γ₁` has `-ξ ∈ Γ₂`, then
-`Γ₁ + Γ₂` is closed. -/
+/-- *The sum of closed cones without opposite directions is closed.* If {lean}`Γ₁` and {lean}`Γ₂`
+are closed, closed under multiplication by positive reals, and no nonzero $`\xi \in \Gamma_1` has
+$`-\xi \in \Gamma_2`, then $`\Gamma_1 + \Gamma_2` is closed. -/
 theorem isClosed_add_of_forall_neg_mem_imp_eq_zero [ProperSpace E] (h₁ : IsClosed Γ₁)
     (h₂ : IsClosed Γ₂) (hc₁ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₁, t • ξ ∈ Γ₁)
     (hc₂ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₂, t • ξ ∈ Γ₂) (hopp : ∀ ξ ∈ Γ₁, -ξ ∈ Γ₂ → ξ = 0) :
@@ -142,9 +150,9 @@ theorem isClosed_add_of_forall_neg_mem_imp_eq_zero [ProperSpace E] (h₁ : IsClo
   rw [le_div_iff₀ hκ, mul_comm]
   exact (hκab a ha b hb).trans hab
 
-/-- The vectors `η` within `ε ‖η‖` of a set `Γ'` closed under multiplication by positive reals
-form an open set containing `Γ' \ {0}`, whose complement is again closed under multiplication by
-positive reals. -/
+/-- The vectors $`\eta` within $`\varepsilon \|\eta\|` of a set {lean}`Γ'` closed under
+multiplication by positive reals form an open set containing {lean}`Γ' \ {0}`, whose complement is
+again closed under multiplication by positive reals. -/
 theorem exists_isOpen_forall_exists_norm_sub_lt {Γ' : Set E}
     (hc : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ', t • ξ ∈ Γ') {ε : ℝ} (hε : 0 < ε) :
     ∃ U : Set E, IsOpen U ∧ Γ' \ {0} ⊆ U ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Uᶜ, t • η ∈ Uᶜ) ∧
@@ -161,8 +169,9 @@ theorem exists_isOpen_forall_exists_norm_sub_lt {Γ' : Set E}
   exact mul_lt_mul_of_pos_left hηξ ht
 
 omit [NormedSpace ℝ E] in
-/-- If `ζ` is at distance at least `α ‖ζ‖` from `ξ` and `ξ` is within `ε ‖u‖` of `u`, with
-`ε ≤ min (1 / 2) (α / 2)`, then `ζ - u` has norm at least `α ‖ζ‖ / 4`. -/
+/-- If {lean}`ζ` is at distance at least $`\alpha \|\zeta\|` from {lean}`ξ` and {lean}`ξ` is within
+$`\varepsilon \|u\|` of {lean}`u`, with {lean}`ε ≤ min (1 / 2) (α / 2)`, then $`\zeta - u` has norm
+at least $`\alpha \|\zeta\| / 4`. -/
 private theorem mul_norm_le_norm_of_norm_sub_lt {α ε : ℝ} (hε : 0 ≤ ε) (hε₁ : ε ≤ 1 / 2)
     (hε₂ : ε ≤ α / 2) {ζ u v ξ : E} (huv : u + v = ζ) (hu : ‖u - ξ‖ < ε * ‖u‖)
     (hα : α * ‖ζ‖ ≤ ‖ζ - ξ‖) : α / 4 * ‖ζ‖ ≤ ‖v‖ := by
@@ -179,9 +188,10 @@ private theorem mul_norm_le_norm_of_norm_sub_lt {α ε : ℝ} (hε : 0 ≤ ε) (
   nlinarith [norm_nonneg ζ, norm_nonneg v]
 
 omit [NormedSpace ℝ E] in
-/-- If `ξ₁` is within `ε ‖η‖` of `η` and `ξ₂` within `ε ‖ζ - η‖` of `ζ - η`, the summands control
-the sum, `κ (‖ξ₁‖ + ‖ξ₂‖) ≤ ‖ξ₁ + ξ₂‖`, and `ε` is small, then `ζ` is within `α ‖ζ‖` of
-`ξ₁ + ξ₂`. -/
+/-- If {lean}`ξ₁` is within $`\varepsilon \|\eta\|` of {lean}`η` and {lean}`ξ₂` within
+$`\varepsilon \|\zeta - \eta\|` of $`\zeta - \eta`, the summands control the sum,
+$`\kappa (\|\xi_1\| + \|\xi_2\|) \le \|\xi_1 + \xi_2\|`, and {lean}`ε` is small, then {lean}`ζ` is
+within $`\alpha \|\zeta\|` of $`\xi_1 + \xi_2`. -/
 private theorem norm_sub_add_lt_mul_norm {κ α ε : ℝ} (hκ : 0 < κ) (hα : 0 ≤ α)
     (hε₃ : ε ≤ κ / (4 * (1 + κ))) (hε₄ : ε ≤ α * κ / 4) {ζ η ξ₁ ξ₂ : E}
     (he₁ : ‖η - ξ₁‖ < ε * ‖η‖) (he₂ : ‖ζ - η - ξ₂‖ < ε * ‖ζ - η‖)
@@ -210,13 +220,15 @@ private theorem norm_sub_add_lt_mul_norm {κ α ε : ℝ} (hκ : 0 < κ) (hα : 
       _ = α / 3 * ‖ζ‖ := by ring
   nlinarith [norm_nonneg ζ, norm_nonneg (ζ - (ξ₁ + ξ₂))]
 
-/-- **Conic neighbourhoods for the frequencies of a product.** Let `Γ₁` and `Γ₂` be closed sets
-containing `0`, closed under multiplication by positive reals, without opposite nonzero vectors,
-and let `ζ₀ ∉ Γ₁ + Γ₂`. Then there are open neighbourhoods `U₁ ⊇ Γ₁ \ {0}` and `U₂ ⊇ Γ₂ \ {0}`
-whose complements are again closed under multiplication by positive reals, an open cone `Γ`
-containing `ζ₀` and `c > 0` such that, for `ζ ∈ Γ`: if `η ∈ U₁`, then `ζ - η ∉ U₂` and
-`c ‖ζ‖ ≤ ‖ζ - η‖`; and if `ζ - η ∈ U₂`, then `c ‖ζ‖ ≤ ‖η‖`. The sets `Uᵢ` are the vectors `η` within
-`ε ‖η‖` of `Γᵢ` for a small `ε > 0`. -/
+/-- *Conic neighbourhoods for the frequencies of a product.* Let {lean}`Γ₁` and {lean}`Γ₂` be closed
+sets containing $`0`, closed under multiplication by positive reals, without opposite nonzero
+vectors, and let $`\zeta_0 \notin \Gamma_1 + \Gamma_2`. Then there are open neighbourhoods
+$`U_1 \supseteq \Gamma_1 \setminus \{0\}` and $`U_2 \supseteq \Gamma_2 \setminus \{0\}` whose
+complements are again closed under multiplication by positive reals, an open cone $`\Gamma`
+containing {lean}`ζ₀` and $`c > 0` such that, for $`\zeta \in \Gamma`: if $`\eta \in U_1`, then
+$`\zeta - \eta \notin U_2` and $`c \|\zeta\| \le \|\zeta - \eta\|`; and if $`\zeta - \eta \in U_2`,
+then $`c \|\zeta\| \le \|\eta\|`. The sets $`U_i` are the vectors $`\eta` within
+$`\varepsilon \|\eta\|` of $`\Gamma_i` for a small $`\varepsilon > 0`. -/
 theorem exists_cones_of_notMem_add [ProperSpace E] (h₁ : IsClosed Γ₁) (h₂ : IsClosed Γ₂)
     (h0₁ : (0 : E) ∈ Γ₁) (h0₂ : (0 : E) ∈ Γ₂)
     (hc₁ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₁, t • ξ ∈ Γ₁) (hc₂ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₂, t • ξ ∈ Γ₂)

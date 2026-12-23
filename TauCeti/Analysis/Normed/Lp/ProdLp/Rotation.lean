@@ -8,22 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rotations of the Euclidean plane `WithLp 2 (ℝ × ℝ)` in coordinates
+# Rotations of the Euclidean plane {lean}`WithLp 2 (ℝ × ℝ)` in coordinates
 
-For real numbers `α` and `β` with `α ^ 2 + β ^ 2 = 1`, `TauCeti.prodRotation α β h` is the linear
-isometry of `WithLp 2 (ℝ × ℝ)` with matrix `!![α, β; -β, α]`, and
-`TauCeti.prodRecentredRotation α β h p` is the rigid motion `x ↦ prodRotation α β h (x - p)`,
-which moves `p` to the origin. Mathlib's `Orientation.rotation` and `rotation` describe plane
-rotations of an oriented two-dimensional inner product space and of `ℂ` by an angle or a unit
-complex number; the definitions here record the explicit coordinates on the `L²` product, as
-needed to write boundary charts of planar domains.
+For real numbers $`\alpha` and $`\beta` with $`\alpha^2 + \beta^2 = 1`,
+{forward_lean}`TauCeti.prodRotation α β h` is the linear isometry of {lean}`WithLp 2 (ℝ × ℝ)` with
+matrix {forward_lean}`!![α, β; -β, α]`, and {forward_lean}`TauCeti.prodRecentredRotation α β h p` is
+the rigid motion {forward_lean (ns := TauCeti)}`fun x ↦ prodRotation α β h (x - p)`, which moves
+$`p` to the origin. Mathlib's
+{name (scope := "Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation")}`Orientation.rotation` and
+{name (scope := "Mathlib.Analysis.Complex.Isometry")}`rotation` describe plane rotations of an
+oriented two-dimensional inner product space and of $`\mathbb{C}` by an angle or a unit complex
+number; the definitions here record the explicit coordinates on the $`L^2` product, as needed to
+write boundary charts of planar domains.
 
 ## Main definitions
 
-* `TauCeti.prodRotation α β h`: the rotation of `WithLp 2 (ℝ × ℝ)` with first row `(α, β)`.
-* `TauCeti.prodRecentredRotation α β h p`: the rigid motion `x ↦ prodRotation α β h (x - p)`.
+* {forward_lean}`TauCeti.prodRotation α β h`: the rotation of {lean}`WithLp 2 (ℝ × ℝ)` with first
+  row $`(\alpha, \beta)`.
+* {forward_lean}`TauCeti.prodRecentredRotation α β h p`: the rigid motion
+  {forward_lean (ns := TauCeti)}`fun x ↦ prodRotation α β h (x - p)`.
 -/
 
 public section
@@ -32,8 +40,8 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The rotation of `WithLp 2 (ℝ × ℝ)` with first row `(α, β)`, that is with matrix
-`!![α, β; -β, α]`. -/
+/-- The rotation of {lean}`WithLp 2 (ℝ × ℝ)` with first row $`(\alpha, \beta)`, that is with matrix
+{lean}`!![α, β; -β, α]`. -/
 def prodRotation (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) :
     WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] WithLp 2 (ℝ × ℝ) where
   toFun x := WithLp.toLp 2 (α * x.fst + β * x.snd, -β * x.fst + α * x.snd)
@@ -50,77 +58,80 @@ def prodRotation (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) :
     congr 1
     linear_combination (x.fst ^ 2 + x.snd ^ 2) * h
 
-/-- The first coordinate of `TauCeti.prodRotation α β h x` is `α x₁ + β x₂`. -/
+/-- The first coordinate of {lean}`TauCeti.prodRotation α β h x` is $`\alpha x_1 + \beta x_2`. -/
 @[simp]
 theorem prodRotation_apply_fst (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (x : WithLp 2 (ℝ × ℝ)) :
     (prodRotation α β h x).fst = α * x.fst + β * x.snd :=
   (rfl)
 
-/-- The second coordinate of `TauCeti.prodRotation α β h x` is `-β x₁ + α x₂`. -/
+/-- The second coordinate of {lean}`TauCeti.prodRotation α β h x` is $`-\beta x_1 + \alpha x_2`. -/
 @[simp]
 theorem prodRotation_apply_snd (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (x : WithLp 2 (ℝ × ℝ)) :
     (prodRotation α β h x).snd = -β * x.fst + α * x.snd :=
   (rfl)
 
-/-- The first coordinate of the inverse rotation applied to `z` is `α z₁ - β z₂`. -/
+/-- The first coordinate of the inverse rotation applied to {lean}`z` is $`\alpha z_1 - \beta z_2`.
+-/
 @[simp]
 theorem prodRotation_symm_apply_fst (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (z : WithLp 2 (ℝ × ℝ)) :
     ((prodRotation α β h).symm z).fst = α * z.fst - β * z.snd :=
   (rfl)
 
-/-- The second coordinate of the inverse rotation applied to `z` is `β z₁ + α z₂`. -/
+/-- The second coordinate of the inverse rotation applied to {lean}`z` is $`\beta z_1 + \alpha z_2`.
+-/
 @[simp]
 theorem prodRotation_symm_apply_snd (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (z : WithLp 2 (ℝ × ℝ)) :
     ((prodRotation α β h).symm z).snd = β * z.fst + α * z.snd :=
   (rfl)
 
-/-- The rigid motion `x ↦ prodRotation α β h (x - p)` of `WithLp 2 (ℝ × ℝ)`, which moves `p` to the
-origin and then rotates. -/
+/-- The rigid motion {forward_lean (ns := TauCeti)}`fun x ↦ prodRotation α β h (x - p)` of
+{lean}`WithLp 2 (ℝ × ℝ)`, which moves {lean}`p` to the origin and then rotates. -/
 def prodRecentredRotation (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (p : WithLp 2 (ℝ × ℝ)) :
     WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ) :=
   (AffineIsometryEquiv.constVAdd ℝ _ (-p)).trans (prodRotation α β h).toAffineIsometryEquiv
 
-/-- `TauCeti.prodRecentredRotation α β h p` translates `p` to the origin and then rotates. -/
+/-- {lean}`TauCeti.prodRecentredRotation α β h p` translates {lean}`p` to the origin and then
+rotates. -/
 theorem prodRecentredRotation_apply (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) (p x : WithLp 2 (ℝ × ℝ)) :
     prodRecentredRotation α β h p x = prodRotation α β h (x - p) := by
   simp [prodRecentredRotation, sub_eq_neg_add]
 
-/-- `TauCeti.prodRecentredRotation α β h p` moves `p` to the origin. -/
+/-- {lean}`TauCeti.prodRecentredRotation α β h p` moves {lean}`p` to the origin. -/
 @[simp]
 theorem prodRecentredRotation_apply_self (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p : WithLp 2 (ℝ × ℝ)) : prodRecentredRotation α β h p p = 0 := by
   simp [prodRecentredRotation_apply]
 
-/-- The first coordinate of `TauCeti.prodRecentredRotation α β h p x`. -/
+/-- The first coordinate of {lean}`TauCeti.prodRecentredRotation α β h p x`. -/
 @[simp]
 theorem prodRecentredRotation_apply_fst (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p x : WithLp 2 (ℝ × ℝ)) :
     (prodRecentredRotation α β h p x).fst = α * (x.fst - p.fst) + β * (x.snd - p.snd) := by
   rw [prodRecentredRotation_apply, prodRotation_apply_fst, WithLp.sub_fst, WithLp.sub_snd]
 
-/-- The second coordinate of `TauCeti.prodRecentredRotation α β h p x`. -/
+/-- The second coordinate of {lean}`TauCeti.prodRecentredRotation α β h p x`. -/
 @[simp]
 theorem prodRecentredRotation_apply_snd (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p x : WithLp 2 (ℝ × ℝ)) :
     (prodRecentredRotation α β h p x).snd = -β * (x.fst - p.fst) + α * (x.snd - p.snd) := by
   rw [prodRecentredRotation_apply, prodRotation_apply_snd, WithLp.sub_fst, WithLp.sub_snd]
 
-/-- The inverse of `TauCeti.prodRecentredRotation α β h p` rotates back and then translates the
-origin to `p`. -/
+/-- The inverse of {lean}`TauCeti.prodRecentredRotation α β h p` rotates back and then translates
+the origin to {lean}`p`. -/
 theorem prodRecentredRotation_symm_apply (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p z : WithLp 2 (ℝ × ℝ)) :
     (prodRecentredRotation α β h p).symm z = p + (prodRotation α β h).symm z := by
   rw [AffineIsometryEquiv.symm_apply_eq, prodRecentredRotation_apply, add_sub_cancel_left,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- The first coordinate of the inverse of `TauCeti.prodRecentredRotation α β h p`. -/
+/-- The first coordinate of the inverse of {lean}`TauCeti.prodRecentredRotation α β h p`. -/
 @[simp]
 theorem prodRecentredRotation_symm_apply_fst (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p z : WithLp 2 (ℝ × ℝ)) :
     ((prodRecentredRotation α β h p).symm z).fst = p.fst + (α * z.fst - β * z.snd) := by
   simp [prodRecentredRotation_symm_apply]
 
-/-- The second coordinate of the inverse of `TauCeti.prodRecentredRotation α β h p`. -/
+/-- The second coordinate of the inverse of {lean}`TauCeti.prodRecentredRotation α β h p`. -/
 @[simp]
 theorem prodRecentredRotation_symm_apply_snd (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1)
     (p z : WithLp 2 (ℝ × ℝ)) :

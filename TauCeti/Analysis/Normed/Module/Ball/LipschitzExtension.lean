@@ -8,14 +8,17 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 
+set_option doc.verso true
+
 /-!
 # Lipschitz extensions with values in a closed ball
 
-A Lipschitz map from a subset into a closed ball in a finite-dimensional real normed space
-has a global Lipschitz extension with values in the same ball. This combines
-`LipschitzOnWith.extend_finite_dimension` with `TauCeti.lipschitzWith_centeredRadialRetraction`,
-at the cost of a factor of two in the extension constant. It allows extending partial selections
-while retaining a uniform bound on their values.
+A Lipschitz map from a subset into a closed ball in a finite-dimensional real normed space has a
+global Lipschitz extension with values in the same ball. This combines
+{name}`LipschitzOnWith.extend_finite_dimension` with
+{name}`TauCeti.lipschitzWith_centeredRadialRetraction`, at the cost of a factor of two in the
+extension constant. It allows extending partial selections while retaining a uniform bound on their
+values.
 -/
 
 public noncomputable section

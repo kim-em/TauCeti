@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Module.UMD.ChangeExponent.Basic
 public import TauCeti.Analysis.Normed.Module.UMD.Duality
 public import TauCeti.Analysis.Normed.Module.UMD.Predictable.Martingale
 
+set_option doc.verso true
+
 /-!
 # Uniform comparison of UMD constants at different exponents
 
-For real or complex Banach spaces and `1 < p, q < ∞`, the optimal UMD constants satisfy
-`βₚ ≤ 226 p p′ βq`, where `p′ = p / (p - 1)`. The coefficient is independent of the
-source exponent `q`. The estimate includes infinite constants and the zero space.
-It also controls predictable scalar contractions on general filtrations, including the
-initial value, without requiring global integrability of the martingale.
+For real or complex Banach spaces and $`1 < p, q < \infty`, the optimal UMD constants satisfy
+$`\beta_p \le 226\, p\, p' \beta_q`, where $`p' = p / (p - 1)`. The coefficient is independent of
+the source exponent $`q`. The estimate includes infinite constants and the zero space. It also
+controls predictable scalar contractions on general filtrations, including the initial value,
+without requiring global integrability of the martingale.
 
-The general transform estimate in `TauCeti.Analysis.Normed.Module.UMD.ChangeExponent.Basic`
-gives the comparison directly when `p ≤ q`. In the opposite order, apply that estimate
+The general transform estimate in {module}`TauCeti.Analysis.Normed.Module.UMD.ChangeExponent.Basic`
+gives the comparison directly when $`p \le q`. In the opposite order, apply that estimate
 to the dual space at the conjugate exponents and use equality of the primal and dual
 UMD constants. No reflexivity is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 3.5.4 and 4.2.7, and Proposition 4.2.17.
 -/
 
@@ -62,8 +64,8 @@ end OrderedExponents
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
 
-/-- The optimal UMD constant at exponent `p > 1` is at most `226 p p′` times its value
-at any exponent `q > 1`. The coefficient is independent of `q`, and both infinite
+/-- The optimal UMD constant at exponent $`p > 1` is at most $`226 p p'` times its value
+at any exponent $`q > 1`. The coefficient is independent of {lean}`q`, and both infinite
 constants and zero spaces are included. No reflexivity is assumed. -/
 theorem beta_le_mul_conjExponent {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
     beta 𝕜 E (.ofReal p) ≤
@@ -83,8 +85,8 @@ theorem beta_le_mul_conjExponent {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
     rw [beta_dual (p := .ofReal p), beta_dual (p := .ofReal q)] at h
     simpa only [hpc.symm.conjExponent_eq, mul_right_comm] using h
 
-/-- An admissible cube bound at any exponent `q > 1` gives a bound at `p > 1`
-with loss `226 p p′`, independently of `q`. -/
+/-- An admissible cube bound at any exponent $`q > 1` gives a bound at $`p > 1`
+with loss $`226 p p'`, independently of {lean}`q`. -/
 theorem CubeBound.change_exponent_uniform {p q : ℝ} {C : ℝ≥0}
     (hC : CubeBound 𝕜 E (.ofReal q) C) (hp : 1 < p) (hq : 1 < q) :
     CubeBound 𝕜 E (.ofReal p) ((226 * p * Real.conjExponent p).toNNReal * C) := by
@@ -93,8 +95,8 @@ theorem CubeBound.change_exponent_uniform {p q : ℝ} {C : ℝ≥0}
     (beta_le_mul_conjExponent (𝕜 := 𝕜) (E := E) hp hq).trans
       (mul_le_mul' le_rfl hC.beta_le)
 
-/-- At every exponent `p > 1`, a cube bound at `q > 1` controls predictable scalar
-contractions with loss `226 p p′`, independently of `q`. Only the initial conditioning
+/-- At every exponent $`p > 1`, a cube bound at $`q > 1` controls predictable scalar
+contractions with loss $`226 p p'`, independently of {lean}`q`. Only the initial conditioning
 level must be sigma-finite. Coefficients and their bounds are required only through the
 terminal time, including the initial coefficient; no terminal Lᵖ assumption is needed. -/
 theorem CubeBound.eLpNorm_scalarTransform_predictable_le_mul_conjExponent

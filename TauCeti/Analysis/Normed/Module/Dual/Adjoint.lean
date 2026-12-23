@@ -20,71 +20,82 @@ import TauCeti.Analysis.Normed.Module.Annihilator
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and ranges of adjoints, and the closed-range theorem
 
-The adjoint of a continuous linear map `T : E →L[𝕜] F` between topological modules over a
-normed field is precomposition
-`ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`. Annihilators are
-Mathlib's `Submodule.orthogonalBilin` for the canonical pairing `topDualPairing`: for `S ≤ E`,
-`S.orthogonalBilin (topDualPairing 𝕜 E).flip` is the annihilator of `S` in the dual, and for
-`G ≤ StrongDual 𝕜 E`, `G.orthogonalBilin (topDualPairing 𝕜 E)` is the preannihilator of `G`
-in `E`.
+The adjoint of a continuous linear map $`T : E \to_{L[\mathbb{k}]} F` between topological
+modules over a normed field is precomposition {name}`ContinuousLinearMap.precomp`,
+$`T^* : \operatorname{StrongDual}(\mathbb{k}, F) \to_{L[\mathbb{k}]} \operatorname{StrongDual}(\mathbb{k}, E)`.
+Annihilators are Mathlib's {name}`Submodule.orthogonalBilin` for the canonical pairing
+{name}`topDualPairing`: for $`S \le E`, the orthogonal of $`S` for the flipped pairing
+({name}`LinearMap.flip` of {name}`topDualPairing`) is the annihilator of $`S` in the dual, and for
+$`G \le \operatorname{StrongDual}(\mathbb{k}, E)`, the orthogonal of $`G` for
+{name}`topDualPairing` itself is the preannihilator of $`G` in $`E`.
 
-This file proves `ker T* = (range T)ᗮ` and, when functionals separate points of `F`,
-`ker T = (range T*)_⊥`. The transpose range identity for maps with closed range comes from
-`TauCeti.Analysis.LocallyConvex.Transpose`.
-For a bounded operator between Banach spaces it then proves the **closed-range theorem**:
-`range T` is closed iff `range T*` is closed, in which case `range T* = (ker T)ᗮ`.
-It also proves that a bounded map between Banach spaces is bijective iff its transpose is.
+This file proves $`\ker T^* = (\operatorname{range} T)^{\perp}` and, when functionals separate
+points of $`F`, $`\ker T = (\operatorname{range} T^*)_{\perp}`. The transpose range identity for
+maps with closed range comes from {module}`TauCeti.Analysis.LocallyConvex.Transpose`. For a bounded
+operator between Banach spaces it then proves the *closed-range theorem*: $`\operatorname{range} T`
+is closed iff $`\operatorname{range} T^*` is closed, in which case
+$`\operatorname{range} T^* = (\ker T)^{\perp}`. It also proves that a bounded map between Banach
+spaces is bijective iff its transpose is.
 
-If `T` has closed range of finite codimension, every functional vanishing on `range T` is
-continuous, so the kernel of the transpose agrees with the kernel of the algebraic dual map
-`T^*` (`ContinuousLinearMap.kerPrecompEquivKerDualMap`); both are the dual of the cokernel of `T`.
+If $`T` has closed range of finite codimension, every functional vanishing on
+$`\operatorname{range} T` is continuous, so the kernel of the transpose agrees with the kernel of
+the algebraic dual map $`T^*` ({forward}`ContinuousLinearMap.kerPrecompEquivKerDualMap`); both are
+the dual of the cokernel of $`T`.
 
 The reverse implication only needs the domain to be complete. It goes through the criterion
 that a map whose adjoint is bounded below is surjective: geometric Hahn–Banach shows that the
 closure of the image of a ball contains a ball, and Banach's lemma
-`ContinuousLinearMap.exists_preimage_norm_le_of_mem_closure` upgrades this to surjectivity.
+{name}`ContinuousLinearMap.exists_preimage_norm_le_of_mem_closure` upgrades this to surjectivity.
 Completeness of the domain cannot be dropped: the inclusion of finitely supported sequences
-into `ℓ²` has dense proper range, while its adjoint is surjective.
+into $`\mathcal{l}^2` has dense proper range, while its adjoint is surjective.
 
 Dually, a map that is bounded below has a surjective adjoint, with quantitative control: if
-`‖x‖ ≤ K ‖T x‖`, the Hahn–Banach theorem extends `ψ (T x) = φ x` from the range of `T` to a
-functional `ψ` with `‖ψ‖ ≤ K ‖φ‖`. Norming functionals give the converse, so `δ ‖x‖ ≤ ‖T x‖`
-holds for all `x` exactly when the adjoint maps the closed unit ball of the dual of the codomain
-onto a set containing the closed ball of radius `δ` in the dual of the domain. Neither space
-needs to be complete.
+$`\|x\| \le K \|T x\|`, the Hahn–Banach theorem extends $`\psi(T(x)) = \varphi(x)` from the range of
+$`T` to a functional $`\psi` with $`\|\psi\| \le K \|\varphi\|`. Norming functionals give the
+converse, so $`\delta \|x\| \le \|T x\|` holds for all $`x` exactly when the adjoint maps the closed
+unit ball of the dual of the codomain onto a set containing the closed ball of radius $`\delta` in
+the dual of the domain. Neither space needs to be complete.
 
 ## Main declarations
 
-* `ContinuousLinearMap.ker_precomp_eq_orthogonalBilin_range`: `ker T* = (range T)ᗮ`.
-* `ContinuousLinearMap.topologicalClosure_range_eq_orthogonalBilin_ker_precomp`: over real or
-  complex scalars, the closure of `range T` in a polynormable codomain is `(ker T*)_⊥`.
-* `ContinuousLinearMap.injective_precomp_iff_denseRange`: `T*` is injective iff `T` has dense
-  range.
-* `ContinuousLinearMap.ker_eq_orthogonalBilin_range_precomp`: `ker T = (range T*)_⊥`.
-* `ContinuousLinearMap.exists_norm_le_mul_norm_precomp_of_isOpenMap`: the adjoint of an open
-  continuous linear map is bounded below.
-* `ContinuousLinearMap.surjective_of_norm_le_norm_comp`: a map whose adjoint is bounded below
-  is surjective.
-* `ContinuousLinearMap.exists_comp_eq_of_norm_le_mul_norm`: along a map that is bounded below,
-  every functional lifts with control of its norm.
-* `ContinuousLinearMap.surjective_precomp_of_norm_le_mul_norm`: a map that is bounded below has
-  surjective adjoint.
-* `ContinuousLinearMap.closedBall_subset_image_precomp_closedBall_iff`: a map is bounded below
-  by `δ` iff its adjoint maps the dual unit ball onto a set containing the `δ`-ball.
-* `ContinuousLinearMap.isClosed_range_precomp_iff`: the closed-range theorem.
-* `ContinuousLinearMap.bijective_precomp_iff`: a map is bijective iff its transpose is.
-* `ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective`: a bounded bilinear form
-  `B : E →L[𝕜] F⋆` on a Banach space that is onto `F⋆` satisfies the inf-sup condition.
-* `ContinuousLinearMap.kerPrecompEquivKerDualMap`: for closed range of finite codimension, the
-  kernel of the transpose is the kernel of the algebraic dual map.
+* {forward}`ContinuousLinearMap.ker_precomp_eq_orthogonalBilin_range`:
+  $`\ker T^* = (\operatorname{range} T)^{\perp}`.
+* {forward}`ContinuousLinearMap.topologicalClosure_range_eq_orthogonalBilin_ker_precomp`: over real
+  or complex scalars, the closure of $`\operatorname{range} T` in a polynormable codomain is
+  $`(\ker T^*)_{\perp}`.
+* {forward}`ContinuousLinearMap.injective_precomp_iff_denseRange`: $`T^*` is injective iff $`T` has
+  dense range.
+* {forward}`ContinuousLinearMap.ker_eq_orthogonalBilin_range_precomp`:
+  $`\ker T = (\operatorname{range} T^*)_{\perp}`.
+* {forward}`ContinuousLinearMap.exists_norm_le_mul_norm_precomp_of_isOpenMap`: the adjoint of an
+  open continuous linear map is bounded below.
+* {forward}`ContinuousLinearMap.surjective_of_norm_le_norm_comp`: a map whose adjoint is bounded
+  below is surjective.
+* {forward}`ContinuousLinearMap.exists_comp_eq_of_norm_le_mul_norm`: along a map that is bounded
+  below, every functional lifts with control of its norm.
+* {forward}`ContinuousLinearMap.surjective_precomp_of_norm_le_mul_norm`: a map that is bounded below
+  has surjective adjoint.
+* {forward}`ContinuousLinearMap.closedBall_subset_image_precomp_closedBall_iff`: a map is bounded
+  below by $`\delta` iff its adjoint maps the dual unit ball onto a set containing the
+  $`\delta`-ball.
+* {forward}`ContinuousLinearMap.isClosed_range_precomp_iff`: the closed-range theorem.
+* {forward}`ContinuousLinearMap.bijective_precomp_iff`: a map is bijective iff its transpose is.
+* {forward}`ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective`: a bounded bilinear
+  form $`B`, a continuous 𝕜-linear map from $`E` to $`F^\star`, on a Banach space that is onto
+  $`F^\star` satisfies the inf-sup condition.
+* {forward}`ContinuousLinearMap.kerPrecompEquivKerDualMap`: for closed range of finite codimension,
+  the kernel of the transpose is the kernel of the algebraic dual map.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., Theorems 4.12, 4.14 and 4.15.
+* W. Rudin, _Functional Analysis_, 2nd ed., Theorems 4.12, 4.14 and 4.15.
 -/
 
 public section
@@ -109,7 +120,7 @@ theorem ker_precomp_eq_orthogonalBilin_range (T : E →L[𝕜] F) :
   simp only [mem_ker_precomp_iff, Submodule.mem_orthogonalBilin_range,
     LinearMap.flip_apply, topDualPairing_apply, coe_coe]
 
-/-- When continuous functionals separate the points of `F`, the kernel of a map is the
+/-- When continuous functionals separate the points of {lean}`F`, the kernel of a map is the
 preannihilator of the range of its adjoint. -/
 theorem ker_eq_orthogonalBilin_range_precomp [SeparatingDual 𝕜 F] (T : E →L[𝕜] F) :
     T.ker = (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).range.orthogonalBilin
@@ -121,8 +132,8 @@ theorem ker_eq_orthogonalBilin_range_precomp [SeparatingDual 𝕜 F] (T : E →L
 
 end Algebraic
 
-/-- Over real or complex scalars, the closure of the range of `T` in a polynormable codomain
-is the preannihilator of the kernel of its transpose `precomp 𝕜 T`. -/
+/-- Over real or complex scalars, the closure of the range of {lean}`T` in a polynormable codomain
+is the preannihilator of the kernel of its transpose $`\operatorname{precomp}(\mathbb{k}, T)`. -/
 theorem topologicalClosure_range_eq_orthogonalBilin_ker_precomp
     [NormedField 𝕜] [IsRCLikeNormedField 𝕜]
     [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
@@ -194,10 +205,11 @@ section BoundedBelow
 variable [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [SeminormedAddCommGroup E]
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Lifting functionals along a map that is bounded below.** If `‖x‖ ≤ K * ‖T x‖` for all `x`,
-then every continuous functional `φ` on `E` factors as `ψ ∘ T` through a continuous functional
-`ψ` on `F` with `‖ψ‖ ≤ K * ‖φ‖`. Thus the adjoint `precomp 𝕜 T` is onto, and every functional
-has a preimage of norm at most `K` times its own. -/
+/-- *Lifting functionals along a map that is bounded below.* If $`\|x\| \le K \cdot \|T(x)\|` for
+all $`x`, then every continuous functional {lean}`φ` on {lean}`E` factors as $`\psi \circ T` through
+a continuous functional $`\psi` on {lean}`F` with $`\|\psi\| \le K \cdot \|\varphi\|`. Thus the
+adjoint $`\operatorname{precomp}(\mathbb{k}, T)` is onto, and every functional has a preimage of
+norm at most {lean}`K` times its own. -/
 theorem exists_comp_eq_of_norm_le_mul_norm (T : E →L[𝕜] F) {K : ℝ≥0}
     (hT : ∀ x, ‖x‖ ≤ K * ‖T x‖) (φ : StrongDual 𝕜 E) :
     ∃ ψ : StrongDual 𝕜 F, ψ.comp T = φ ∧ ‖ψ‖ ≤ K * ‖φ‖ := by
@@ -208,7 +220,8 @@ theorem exists_comp_eq_of_norm_le_mul_norm (T : E →L[𝕜] F) {K : ℝ≥0}
         _ = K * ‖φ‖ * ‖T x‖ := by ring
   exact ⟨ψ, ext fun x ↦ LinearMap.congr_fun hψ x, hnorm⟩
 
-/-- A map that is bounded below, `‖x‖ ≤ K * ‖T x‖` for all `x`, has surjective adjoint. -/
+/-- A map that is bounded below, $`\|x\| \le K \cdot \|T(x)\|` for all $`x`, has surjective adjoint.
+-/
 theorem surjective_precomp_of_norm_le_mul_norm (T : E →L[𝕜] F) {K : ℝ≥0}
     (hT : ∀ x, ‖x‖ ≤ K * ‖T x‖) :
     Surjective (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E) := fun φ ↦
@@ -221,8 +234,8 @@ section RCLike
 
 variable [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- If the adjoint of `S` is bounded below with constant `K`, then every `y` lies in the closure
-of the image of the closed ball of radius `K * ‖y‖`. -/
+/-- If the adjoint of {lean}`S` is bounded below with constant {lean}`K`, then every {lean}`y` lies
+in the closure of the image of the closed ball of radius $`K \cdot \|y\|`. -/
 theorem mem_closure_image_closedBall_of_norm_le_norm_comp
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] (S : E →L[𝕜] F) {K : ℝ≥0}
     (hK : ∀ g : StrongDual 𝕜 F, ‖g‖ ≤ K * ‖g.comp S‖) (y : F) :
@@ -259,11 +272,12 @@ theorem surjective_of_norm_le_norm_comp [CompleteSpace E]
     (S.mem_closure_image_closedBall_of_norm_le_norm_comp hK) (lt_add_one _) y
   ⟨x, hx⟩
 
-/-- **Lifting the dual ball along a map that is bounded below.** For real `δ`, the map `T`
-satisfies `δ * ‖x‖ ≤ ‖T x‖` for all `x` if and only if its adjoint `precomp 𝕜 T` maps the closed
-unit ball of the dual of `F` onto a set containing the closed ball of radius `δ` in the dual of
-`E`. That is, every functional `φ` on `E` with `‖φ‖ ≤ δ` is `ψ ∘ T` for a functional `ψ` on `F`
-with `‖ψ‖ ≤ 1`. -/
+/-- *Lifting the dual ball along a map that is bounded below.* For real {lean}`δ`, the map {lean}`T`
+satisfies $`\delta \cdot \|x\| \le \|T(x)\|` for all $`x` if and only if its adjoint
+$`\operatorname{precomp}(\mathbb{k}, T)` maps the closed unit ball of the dual of {lean}`F` onto a
+set containing the closed ball of radius {lean}`δ` in the dual of {lean}`E`. That is, every
+functional $`\varphi` on {lean}`E` with $`\|\varphi\| \le \delta` is $`\psi \circ T` for a
+functional $`\psi` on {lean}`F` with $`\|\psi\| \le 1`. -/
 theorem closedBall_subset_image_precomp_closedBall_iff [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] (T : E →L[𝕜] F) (δ : ℝ) :
     closedBall (0 : StrongDual 𝕜 E) δ ⊆
@@ -297,7 +311,7 @@ theorem closedBall_subset_image_precomp_closedBall_iff [SeminormedAddCommGroup F
       _ ≤ δ⁻¹ * δ := by gcongr
       _ = 1 := inv_mul_cancel₀ hδ.ne'
 
-/-- **Closed-range theorem, reverse implication.** If the adjoint of a bounded operator on a
+/-- *Closed-range theorem, reverse implication.* If the adjoint of a bounded operator on a
 complete seminormed space has closed range, then the operator has closed range. The codomain
 need not be complete. -/
 theorem isClosed_range_of_isClosed_range_precomp [CompleteSpace E]
@@ -342,8 +356,8 @@ theorem isClosed_range_of_isClosed_range_precomp [CompleteSpace E]
 
 end RCLike
 
-/-- Over `ℝ` or `ℂ`, the transpose `precomp 𝕜 T` on strong duals is injective if and only if `T`
-has dense range. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the transpose $`\operatorname{precomp}(\mathbb{k}, T)` on
+strong duals is injective if and only if {lean}`T` has dense range. -/
 @[simp]
 theorem injective_precomp_iff_denseRange [RCLike 𝕜] [AddCommGroup E] [TopologicalSpace E]
     [Module 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] (T : E →L[𝕜] F) :
@@ -357,7 +371,7 @@ section Complete
 variable [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Closed-range theorem.** A bounded operator between Banach spaces has closed range if and
+/-- *Closed-range theorem.* A bounded operator between Banach spaces has closed range if and
 only if its adjoint has closed range. -/
 theorem isClosed_range_precomp_iff [CompleteSpace F] (T : E →L[𝕜] F) :
     IsClosed ((precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).range :
@@ -390,10 +404,12 @@ theorem bijective_precomp_iff [CompleteSpace F] (T : E →L[𝕜] F) :
       exact DFunLike.congr_fun hfg x
     · exact ⟨f.comp e.symm.toContinuousLinearMap, ext fun x ↦ by simp [e]⟩
 
-/-- **Inf-sup condition from surjectivity.** If a bounded bilinear form `B : E →L[𝕜] F⋆` on a
-Banach space `E` is onto `F⋆`, then its transpose is bounded below: `β ‖q‖ ≤ ‖B.flip q‖` for some
-`β > 0`. This is the converse of
-`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`, and needs no reflexivity. -/
+/-- *Inf-sup condition from surjectivity.* If a bounded bilinear form $`B`, a continuous 𝕜-linear
+map from $`E` to $`F^\star`, on a Banach space {lean}`E` is onto $`F^\star`, then its transpose is
+bounded below: $`\beta \|q\| \le \|\operatorname{flip}(B)(q)\|` for some $`\beta > 0`. This is the
+converse of
+{name (scope := "TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic")}`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`,
+and needs no reflexivity. -/
 theorem exists_pos_mul_norm_le_norm_flip_of_surjective
     (B : E →L[𝕜] StrongDual 𝕜 F) (hB : Surjective B) :
     ∃ β > 0, ∀ q, β * ‖q‖ ≤ ‖B.flip q‖ := by
@@ -420,10 +436,11 @@ variable [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [AddCommGroup E] [M
   [ContinuousSMul 𝕜 F]
   (T : E →L[𝕜] F) (hT : IsClosed (T.range : Set F)) [FiniteDimensional 𝕜 (F ⧸ T.range)]
 
-/-- **The kernel of the transpose.** If `T` has closed range of finite codimension, every
-functional vanishing on the range of `T` is continuous, so the inclusion of continuous functionals
-into all functionals identifies the kernel of the transpose `T'` with the kernel of the algebraic
-dual map `T^*`. Both are the dual of the cokernel of `T` (`LinearMap.kerDualMapEquiv`). -/
+/-- *The kernel of the transpose.* If {lean}`T` has closed range of finite codimension, every
+functional vanishing on the range of {lean}`T` is continuous, so the inclusion of continuous
+functionals into all functionals identifies the kernel of the transpose $`T'` with the kernel of the
+algebraic dual map $`T^*`. Both are the dual of the cokernel of {lean}`T`
+({name}`LinearMap.kerDualMapEquiv`). -/
 noncomputable def kerPrecompEquivKerDualMap :
     (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).ker ≃ₗ[𝕜]
       LinearMap.ker (T : E →ₗ[𝕜] F).dualMap :=
@@ -456,7 +473,7 @@ theorem coe_kerPrecompEquivKerDualMap_symm_apply (ψ : LinearMap.ker (T : E →�
   rw [← coe_kerPrecompEquivKerDualMap_apply T hT, LinearEquiv.apply_symm_apply]
 
 include hT in
-/-- The kernel of the transpose has the dimension of the cokernel of `T`. -/
+/-- The kernel of the transpose has the dimension of the cokernel of {lean}`T`. -/
 theorem finrank_ker_precomp_eq_finrank_quotient_range :
     finrank 𝕜 (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).ker =
       finrank 𝕜 (F ⧸ T.range) :=

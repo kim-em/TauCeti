@@ -10,14 +10,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 
+set_option doc.verso true
+
 /-!
 # Inverse powers of distances to separated points
 
-In a finite-dimensional real normed space, volumetric packing bounds the number of separated
-points in each dyadic annulus. If the separation scale `δ` is positive and every point is at least
-`δ` from the centre, inverse powers above the dimension are summable, with a bound depending
-only on the dimension, exponent and `δ`. For natural exponents `p` the bound simplifies to
-`(5 / δ)^p`.
+In a finite-dimensional real normed space, volumetric packing bounds the number of separated points
+in each dyadic annulus. If the separation scale $`\delta` is positive and every point is at least
+$`\delta` from the centre, inverse powers above the dimension are summable, with a bound depending
+only on the dimension, exponent and $`\delta`. For natural exponents $`p` the bound simplifies to
+$`(5 / \delta)^p`.
 -/
 
 open Finset Metric Module
@@ -28,9 +30,10 @@ variable {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 
 public section
 
-/-- For `δ > 0` and nonnegative real `p`, the sum of inverse powers of distances to `x`
-over a `δ`-separated family indexed by `s`, at distances in `[δ * 2^k, δ * 2^(k+1)]`, is at
-most `5^D / δ^p` times the `k`th power of `(1/2)^(p - D)`, where `D` is the real dimension. -/
+/-- For $`\delta > 0` and nonnegative real {lean}`p`, the sum of inverse powers of distances to
+{lean}`x` over a {lean}`δ`-separated family indexed by {lean}`s`, at distances in
+$`[\delta \cdot 2^k, \delta \cdot 2^{k+1}]`, is at most $`5^D / \delta^p` times the {lean}`k`th
+power of $`(1/2)^{p - D}`, where $`D` is the real dimension. -/
 theorem sum_dist_rpow_neg_le_of_dyadic_annulus {v : ι → E} {x : E} {δ : ℝ}
     (hδ : 0 < δ) (s : Finset ι) (hsep : (s : Set ι).Pairwise fun i j ↦ δ ≤ dist (v i) (v j))
     {p : ℝ} (hp : 0 ≤ p) (k : ℕ)
@@ -77,10 +80,10 @@ theorem sum_dist_rpow_neg_le_of_dyadic_annulus {v : ι → E} {x : E} {δ : ℝ}
       rw [sub_eq_add_neg, Real.rpow_pow_comm (by norm_num : (0 : ℝ) ≤ 2)]
     _ = _ := by rw [one_div, ← Real.rpow_neg_eq_inv_rpow, neg_sub]
 
-/-- For `δ > 0`, a `δ`-separated family outside the open ball of radius `δ` about `x` has a
-summable inverse-power distance function for real `p` greater than the real dimension `D`.
-The bound is `5^D / δ^p` times the sum of the geometric series with ratio `(1/2)^(p - D)`.
-The points need not belong to a lattice. -/
+/-- For $`\delta > 0`, a {lean}`δ`-separated family outside the open ball of radius {lean}`δ` about
+{lean}`x` has a summable inverse-power distance function for real {lean}`p` greater than the real
+dimension $`D`. The bound is $`5^D / \delta^p` times the sum of the geometric series with ratio
+$`(1/2)^{p - D}`. The points need not belong to a lattice. -/
 theorem summable_and_tsum_dist_rpow_neg_le_of_separated {v : ι → E} {x : E} {δ : ℝ}
     (hδ : 0 < δ) (hsep : Pairwise fun i j ↦ δ ≤ dist (v i) (v j))
     (hr : ∀ i, δ ≤ dist (v i) x) {p : ℝ} (hp : (finrank ℝ E : ℝ) < p) :
@@ -110,9 +113,9 @@ theorem summable_and_tsum_dist_rpow_neg_le_of_separated {v : ι → E} {x : E} {
   have hs := summable_of_sum_le (fun _ ↦ by positivity) hbound
   exact ⟨hs, hs.tsum_le_of_sum_le hbound⟩
 
-/-- For `δ > 0`, a `δ`-separated family at distance at least `δ` from `x` has a summable
-inverse-power distance function for natural `p` above the real dimension. The unit gap
-above the dimension allows the packing bound to be simplified to `(5 / δ)^p`. -/
+/-- For $`\delta > 0`, a {lean}`δ`-separated family at distance at least {lean}`δ` from {lean}`x`
+has a summable inverse-power distance function for natural {lean}`p` above the real dimension. The
+unit gap above the dimension allows the packing bound to be simplified to $`(5 / \delta)^p`. -/
 theorem summable_and_tsum_inv_dist_pow_le_of_separated {v : ι → E} {x : E} {δ : ℝ}
     (hδ : 0 < δ) (hsep : Pairwise fun i j ↦ δ ≤ dist (v i) (v j))
     (hr : ∀ i, δ ≤ dist (v i) x) {p : ℕ} (hp : finrank ℝ E < p) :

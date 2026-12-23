@@ -11,70 +11,82 @@ import TauCeti.Algebra.BigOperators.Group.Finset.Indicator
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reindexing sequences in `ℓᵖ`
+# Reindexing sequences in $`\mathcal{l}^p`
 
-Let `f : ι → G` be a sequence in `ℓᵖ` and let `g : ι' → ι` be injective on a set `s ⊆ ι'`. The
-sequence `s.indicator (f ∘ g)`, which reads `f` along `g` on `s` and vanishes off `s`, takes each
-value of `f` at most once, so it again lies in `ℓᵖ`, with no larger norm
-(`Memℓp.indicator_comp`, `lp.norm_le_of_forall_eq_indicator_comp`). For a bijection `e : ι ≃ ι'`,
-reindexing yields a norm-preserving additive equivalence between `ℓᵖ(ι, G)` and `ℓᵖ(ι', G)`
-(`Memℓp.comp_equiv`, `AddEquiv.lpCongrLeft`), and a linear isometry equivalence for `1 ≤ p`
-(`LinearIsometryEquiv.lpCongrLeft`). Shifts of a sequence indexed
-by `ℕ` are the basic examples: `j ↦ f (j + d)` and, on `{j | d ≤ j}`, `j ↦ f (j - d)`. In
-particular a sequence indexed by `ℕ` lies in `ℓᵖ` exactly when its tail `j ↦ f (j + d)` does
-(`TauCeti.memℓp_nat_add_iff`), with no larger norm (`lp.norm_le_of_forall_eq_nat_add`). Two
-sequences indexed by `ℕ` in `ℓᵖ` can be interleaved into a single one, `f 0, g 0, f 1, g 1, …`
-(`Memℓp.interleave`).
+Let $`f : \iota \to G` be a sequence in $`\mathcal{l}^p` and let $`g : \iota' \to \iota` be
+injective on a set $`s \subseteq \iota'`. The sequence $`\operatorname{indicator}_s(f \circ g)`,
+which reads $`f` along $`g` on $`s` and vanishes off $`s`, takes each value of $`f` at most once, so
+it again lies in $`\mathcal{l}^p`, with no larger norm ({forward}`Memℓp.indicator_comp`,
+{forward}`lp.norm_le_of_forall_eq_indicator_comp`). For a bijection $`e : \iota \simeq \iota'`,
+reindexing yields a norm-preserving additive equivalence between $`\mathcal{l}^p(\iota, G)` and
+$`\mathcal{l}^p(\iota', G)` ({forward}`Memℓp.comp_equiv`, {forward}`AddEquiv.lpCongrLeft`), and a
+linear isometry equivalence for $`1 \le p` ({forward}`LinearIsometryEquiv.lpCongrLeft`). Shifts of a
+sequence indexed by $`\mathbb{N}` are the basic examples: $`j \mapsto f (j + d)` and, on
+$`\{j \mid d \le j\}`, $`j \mapsto f (j - d)`. In particular a sequence indexed by $`\mathbb{N}`
+lies in $`\mathcal{l}^p` exactly when its tail $`j \mapsto f (j + d)` does
+({forward}`TauCeti.memℓp_nat_add_iff`), with no larger norm
+({forward}`lp.norm_le_of_forall_eq_nat_add`). Two sequences indexed by $`\mathbb{N}` in
+$`\mathcal{l}^p` can be interleaved into a single one, $`f 0, g 0, f 1, g 1, \ldots`
+({forward}`Memℓp.interleave`).
 
-Consequently the **window sums** `j ↦ ∑_{j - L ≤ k < j + L} f k` of a sequence indexed by `ℕ`,
-a sum of `2 L` shifts, lie in `ℓᵖ`, and for `1 ≤ p` their norm is at most `2 L ‖f‖`
-(`Memℓp.sum_Ico_sub_add`, `lp.norm_le_of_forall_eq_sum_Ico_sub_add`); together, for `f ∈ ℓᵖ`
-they give an element of `ℓᵖ` with these entries and norm bound
-(`lp.exists_eq_sum_Ico_sub_add_and_norm_le`). Over an additive group the sums
-`j ↦ ∑_{i ∈ S} f (j + i)` of finitely many shifts satisfy the bound `#S ‖f‖`
-(`lp.exists_eq_sum_add_and_norm_le`), so over `ℤ` the window sums `j ↦ ∑_{-L ≤ i < L} f (j + i)`
-satisfy the same bound `2 L ‖f‖` (`lp.exists_eq_sum_Ico_add_and_norm_le`).
-Such sums arise when a
-sequence of dyadic pieces is replaced by another one in which each piece only interacts with the
-pieces of nearby index, as for two Littlewood–Paley decompositions of the same function.
+Consequently the *window sums* $`j \mapsto \sum_{j - L \le k < j + L} f k` of a sequence indexed by
+$`\mathbb{N}`, a sum of $`2 L` shifts, lie in $`\mathcal{l}^p`, and for $`1 \le p` their norm is at
+most $`2 L \|f\|` ({forward}`Memℓp.sum_Ico_sub_add`,
+{forward}`lp.norm_le_of_forall_eq_sum_Ico_sub_add`); together, for $`f \in \mathcal{l}^p` they give
+an element of $`\mathcal{l}^p` with these entries and norm bound
+({forward}`lp.exists_eq_sum_Ico_sub_add_and_norm_le`). Over an additive group the sums
+$`j \mapsto \sum_{i \in S} f (j + i)` of finitely many shifts satisfy the bound $`\#S \|f\|`
+({forward}`lp.exists_eq_sum_add_and_norm_le`), so over $`\mathbb{Z}` the window sums
+$`j \mapsto \sum_{-L \le i < L} f (j + i)` satisfy the same bound $`2 L \|f\|`
+({forward}`lp.exists_eq_sum_Ico_add_and_norm_le`). Such sums arise when a sequence of dyadic pieces
+is replaced by another one in which each piece only interacts with the pieces of nearby index, as
+for two Littlewood–Paley decompositions of the same function.
 
-More generally, a matrix `w j k` dominated by a summable kernel `a : ℤ → ℝ` of the offset,
-`‖w j k‖ ≤ c a(k - j) ‖x k‖`, has row sums `∑ₖ w j k` forming a sequence in `ℓᵖ` of norm at most
-`c (∑_{d ∈ ℤ} a d) ‖x‖`: it is a sum over the offsets `d = k - j` of shifts weighted by `a d`
-(`lp.exists_hasSum_and_norm_le_of_summable`). With the geometric kernel `a d = r^{|d|}`, `r < 1`,
-this is how an operator that moves the Littlewood–Paley blocks of a function to blocks of nearby
-index, with geometric decay in the distance, is bounded on dyadic sequence spaces.
+More generally, a matrix $`w(j, k)` dominated by a summable kernel $`a : \mathbb{Z} \to \mathbb{R}`
+of the offset, $`\|w j k\| \le c a(k - j) \|x k\|`, has row sums $`\sum_k w(j, k)` forming a
+sequence in $`\mathcal{l}^p` of norm at most $`c (\sum_{d \in \mathbb{Z}} a(d)) \|x\|`: it is a sum
+over the offsets $`d = k - j` of shifts weighted by $`a(d)`
+({forward}`lp.exists_hasSum_and_norm_le_of_summable`). With the geometric kernel $`a d = r^{|d|}`,
+$`r < 1`, this is how an operator that moves the Littlewood–Paley blocks of a function to blocks of
+nearby index, with geometric decay in the distance, is bounded on dyadic sequence spaces.
 
-Similarly, for `0 ≤ r < 1` the **geometric tail sums** `j ↦ ∑_{d ≥ 0} r ^ d f (j + d)` and
-**geometric prefix sums** `m ↦ ∑_{k < m} r ^ (m - k) f k` of a sequence in `ℓᵖ`, `1 ≤ p`, form
-sequences in `ℓᵖ` of norm at most `(1 - r)⁻¹ ‖f‖` and `r (1 - r)⁻¹ ‖f‖`
-(`lp.exists_forall_hasSum_pow_smul_add_and_norm_le`,
-`lp.exists_forall_eq_sum_pow_smul_and_norm_le`): both are absolutely convergent series of shifts,
-arising when each dyadic piece interacts with all pieces of higher or lower index with
+Similarly, for $`0 \le r < 1` the *geometric tail sums* $`j \mapsto \sum_{d \ge 0} r^d f (j + d)`
+and *geometric prefix sums* $`m \mapsto \sum_{k < m} r^{m - k} f k` of a sequence in
+$`\mathcal{l}^p`, $`1 \le p`, form sequences in $`\mathcal{l}^p` of norm at most
+$`(1 - r)^{-1} \|f\|` and $`r (1 - r)^{-1} \|f\|`
+({forward}`lp.exists_forall_hasSum_pow_smul_add_and_norm_le`,
+{forward}`lp.exists_forall_eq_sum_pow_smul_and_norm_le`): both are absolutely convergent series of
+shifts, arising when each dyadic piece interacts with all pieces of higher or lower index with
 geometrically decaying weights.
 
-When `g : ι' → ι` is injective, precomposing a (possibly dependent) family on `ι` with `g`
-preserves `ℓᵖ` membership without increasing the norm (`Memℓp.comp_injective`,
-`lp.norm_le_of_forall_norm_eq_comp`, `lp.norm_le_of_forall_eq_comp`); for `1 ≤ p < ∞` the sum
-of the `p`-th powers of the extended norms of the precomposed family is at most `‖f‖ₑ ^ p`,
-even when that family is not given as an element of `ℓᵖ` (`lp.tsum_enorm_rpow_comp_le`).
-Extending a sequence by zero along any map also preserves `ℓᵖ` membership
-(`Memℓp.extend_zero`), with the converse for injective maps
-(`Function.Injective.memℓp_extend_zero_iff`). For an injection, extension by zero preserves
-the norm (`lp.norm_extend_zero`) and gives the linear isometric embedding
-`LinearIsometry.lpExtendByZero` when `1 ≤ p`. In particular, when
-`e : ι' ≃ ι` is a bijection between index types (possibly in different universes), precomposing a
-family on `ι` with `e` preserves `ℓᵖ` membership (`Memℓp.comp_equiv`, `Equiv.memℓp_apply_iff`,
-`Equiv.memℓp_comp_iff`) and the `ℓᵖ` norm (`lp.norm_eq_of_forall_norm_eq_comp_equiv`,
-`lp.norm_eq_of_forall_eq_comp_equiv`), and for `e : ι ≃ ι'` and `1 ≤ p` induces the linear
-isometric equivalence `LinearIsometryEquiv.lpCongrLeft` between `ℓᵖ(ι, G)` and `ℓᵖ(ι', G)`.
+When $`g : \iota' \to \iota` is injective, precomposing a (possibly dependent) family on $`\iota`
+with $`g` preserves $`\mathcal{l}^p` membership without increasing the norm
+({forward}`Memℓp.comp_injective`, {forward}`lp.norm_le_of_forall_norm_eq_comp`,
+{forward}`lp.norm_le_of_forall_eq_comp`); for $`1 \le p < \infty` the sum of the $`p`-th powers of
+the extended norms of the precomposed family is at most $`\|f\|_e^p`, even when that family is not
+given as an element of $`\mathcal{l}^p` ({forward}`lp.tsum_enorm_rpow_comp_le`). Extending a
+sequence by zero along any map also preserves $`\mathcal{l}^p` membership
+({forward}`Memℓp.extend_zero`), with the converse for injective maps
+({forward}`Function.Injective.memℓp_extend_zero_iff`). For an injection, extension by zero preserves
+the norm ({forward}`lp.norm_extend_zero`) and gives the linear isometric embedding
+{forward}`LinearIsometry.lpExtendByZero` when $`1 \le p`. In particular, when
+$`e : \iota' \simeq \iota` is a bijection between index types (possibly in different universes),
+precomposing a family on $`\iota` with $`e` preserves $`\mathcal{l}^p` membership
+({forward}`Memℓp.comp_equiv`, {forward}`Equiv.memℓp_apply_iff`, {forward}`Equiv.memℓp_comp_iff`) and
+the $`\mathcal{l}^p` norm ({forward}`lp.norm_eq_of_forall_norm_eq_comp_equiv`,
+{forward}`lp.norm_eq_of_forall_eq_comp_equiv`), and for $`e : \iota \simeq \iota'` and $`1 \le p`
+induces the linear isometric equivalence {forward}`LinearIsometryEquiv.lpCongrLeft` between
+$`\mathcal{l}^p(\iota, G)` and $`\mathcal{l}^p(\iota', G)`.
 
-Reading a sequence `b ∈ ℓᵖ(ℤ)` along `k ↦ -k` and weighting it by `2^{(e - s) (-k)}` gives a
-summable series over `k : ℕ` when `s < e`, or `s = e` and `p ≤ 1`
-(`Memℓp.summable_two_rpow_mul_neg`). This is the summability of the low-frequency
-Littlewood–Paley blocks below the critical regularity.
+Reading a sequence $`b \in \mathcal{l}^p(\mathbb{Z})` along $`k \mapsto -k` and weighting it by
+$`2^{(e - s) (-k)}` gives a summable series over $`k : \mathbb{N}` when $`s < e`, or $`s = e` and
+$`p \le 1` ({forward}`Memℓp.summable_two_rpow_mul_neg`). This is the summability of the
+low-frequency Littlewood–Paley blocks below the critical regularity.
 -/
 
 public section
@@ -83,8 +95,9 @@ open scoped ENNReal
 
 variable {ι ι' ι'' G : Type*} [NormedAddCommGroup G] {p : ℝ≥0∞}
 
-/-- **Reindexing in `ℓᵖ`.** If `f ∈ ℓᵖ` and `g` is injective on `s`, then the sequence that reads
-`f` along `g` on `s` and vanishes off `s` lies in `ℓᵖ`. -/
+/-- *Reindexing in $`\mathcal{l}^p`.* If $`f \in \mathcal{l}^p` and {lean}`g` is injective on
+{lean}`s`, then the sequence that reads {lean}`f` along {lean}`g` on {lean}`s` and vanishes off
+{lean}`s` lies in $`\mathcal{l}^p`. -/
 theorem Memℓp.indicator_comp {f : ι → G} (hf : Memℓp f p) {g : ι' → ι} {s : Set ι'}
     (hg : s.InjOn g) : Memℓp (s.indicator (f ∘ g)) p := by
   rcases p.trichotomy with rfl | rfl | hp
@@ -109,8 +122,9 @@ theorem Memℓp.indicator_comp {f : ι → G} (hf : Memℓp f p) {g : ι' → ι
       ((hf.summable hp).sum_le_tsum _ fun k _ ↦ by positivity)
 
 
-/-- **Reindexing in `ℓᵖ` does not increase the norm.** If `g` is injective on `s` and `f'` reads
-`f` along `g` on `s` and vanishes off `s`, then `‖f'‖ ≤ ‖f‖`. -/
+/-- *Reindexing in $`\mathcal{l}^p` does not increase the norm.* If {lean}`g` is injective on
+{lean}`s` and {lean}`f'` reads {lean}`f` along {lean}`g` on {lean}`s` and vanishes off {lean}`s`,
+then $`\|f'\| \le \|f\|`. -/
 theorem lp.norm_le_of_forall_eq_indicator_comp {f : lp (fun _ : ι ↦ G) p}
     {f' : lp (fun _ : ι' ↦ G) p} {g : ι' → ι} {s : Set ι'} (hg : s.InjOn g)
     (h : ∀ j, f' j = s.indicator (f ∘ g) j) : ‖f'‖ ≤ ‖f‖ := by
@@ -132,8 +146,8 @@ theorem lp.norm_le_of_forall_eq_indicator_comp {f : lp (fun _ : ι ↦ G) p}
     exact (Finset.sum_apply_indicator_comp_eq_sum_image (h := fun x : G ↦ ‖x‖ ^ p.toReal)
       (by simp [Real.zero_rpow hp'.ne']) hg t).trans_le (lp.sum_rpow_le_norm_rpow hp' f _)
 
-/-- **Interleaving in `ℓᵖ`.** The sequence `f 0, g 0, f 1, g 1, …` alternating the terms of two
-sequences in `ℓᵖ` lies in `ℓᵖ`. -/
+/-- *Interleaving in $`\mathcal{l}^p`.* The sequence $`f 0, g 0, f 1, g 1, \ldots` alternating the
+terms of two sequences in $`\mathcal{l}^p` lies in $`\mathcal{l}^p`. -/
 theorem Memℓp.interleave {f g : ℕ → G} (hf : Memℓp f p) (hg : Memℓp g p) :
     Memℓp (fun n ↦ if Even n then f (n / 2) else g (n / 2)) p := by
   -- the even and the odd terms are reindexings of `f` and `g` along `n ↦ n / 2`
@@ -153,8 +167,8 @@ theorem Memℓp.interleave {f g : ℕ → G} (hf : Memℓp f p) (hg : Memℓp g 
 
 namespace TauCeti
 
-/-- **Dropping the first terms.** A sequence indexed by `ℕ` lies in `ℓᵖ` exactly when its tail
-`j ↦ f (j + d)` does. -/
+/-- *Dropping the first terms.* A sequence indexed by $`\mathbb{N}` lies in $`\mathcal{l}^p` exactly
+when its tail $`j \mapsto f (j + d)` does. -/
 theorem memℓp_nat_add_iff {f : ℕ → G} (d : ℕ) : Memℓp (fun j ↦ f (j + d)) p ↔ Memℓp f p := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ ?_⟩
   · -- `f` is its first `d` terms plus its tail shifted back by `d`.
@@ -174,22 +188,23 @@ theorem memℓp_nat_add_iff {f : ℕ → G} (d : ℕ) : Memℓp (fun j ↦ f (j 
 
 end TauCeti
 
-/-- **Dropping the first terms does not increase the norm.** A sequence in `ℓᵖ` that reads `f`
-shifted by `d` has norm at most `‖f‖`. -/
+/-- *Dropping the first terms does not increase the norm.* A sequence in $`\mathcal{l}^p` that reads
+{lean}`f` shifted by {lean}`d` has norm at most $`\|f\|`. -/
 theorem lp.norm_le_of_forall_eq_nat_add {f f' : lp (fun _ : ℕ ↦ G) p} (d : ℕ)
     (h : ∀ j, f' j = f (j + d)) : ‖f'‖ ≤ ‖f‖ :=
   lp.norm_le_of_forall_eq_indicator_comp (g := fun j ↦ j + d) (s := Set.univ)
     (fun _ _ _ _ hab ↦ Nat.add_right_cancel hab) fun j ↦ by simp [h j]
 
-/-- **Window sums in `ℓᵖ`.** If `f ∈ ℓᵖ`, then so is `j ↦ ∑_{j - L ≤ k < j + L} f k`. -/
+/-- *Window sums in $`\mathcal{l}^p`.* If $`f \in \mathcal{l}^p`, then so is
+$`j \mapsto \sum_{j - L \le k < j + L} f k`. -/
 theorem Memℓp.sum_Ico_sub_add {f : ℕ → G} (hf : Memℓp f p) (L : ℕ) :
     Memℓp (fun j ↦ ∑ k ∈ Finset.Ico (j - L) (j + L), f k) p := by
   simp_rw [Finset.sum_Ico_sub_add_eq_sum_range_indicator]
   exact Memℓp.finsetSum _ fun d _ ↦
     hf.indicator_comp fun _ hi _ hi' h ↦ add_right_cancel (tsub_inj_left hi hi' h)
 
-/-- **The norm of window sums.** For `1 ≤ p`, the sequence `j ↦ ∑_{j - L ≤ k < j + L} f k` has
-`ℓᵖ` norm at most `2 L ‖f‖`. -/
+/-- *The norm of window sums.* For $`1 \le p`, the sequence
+$`j \mapsto \sum_{j - L \le k < j + L} f k` has $`\mathcal{l}^p` norm at most $`2 L \|f\|`. -/
 theorem lp.norm_le_of_forall_eq_sum_Ico_sub_add [Fact (1 ≤ p)] {f f' : lp (fun _ : ℕ ↦ G) p}
     (L : ℕ) (h : ∀ j, f' j = ∑ k ∈ Finset.Ico (j - L) (j + L), f k) : ‖f'‖ ≤ 2 * L * ‖f‖ := by
   have hg : ∀ d, {i | L ≤ i + d}.InjOn fun i ↦ i + d - L :=
@@ -207,9 +222,9 @@ theorem lp.norm_le_of_forall_eq_sum_Ico_sub_add [Fact (1 ≤ p)] {f f' : lp (fun
     _ ≤ ∑ _d ∈ Finset.range (2 * L), ‖f‖ := Finset.sum_le_sum fun d _ ↦ hT d
     _ = 2 * L * ‖f‖ := by simp
 
-/-- **Window sums as an element of `ℓᵖ`.** For `1 ≤ p` and `f ∈ ℓᵖ`, the window sums
-`j ↦ ∑_{j - L ≤ k < j + L} f k` are the entries of an element of `ℓᵖ` of norm at most
-`2 L ‖f‖`. -/
+/-- *Window sums as an element of $`\mathcal{l}^p`.* For $`1 \le p` and $`f \in \mathcal{l}^p`, the
+window sums $`j \mapsto \sum_{j - L \le k < j + L} f k` are the entries of an element of
+$`\mathcal{l}^p` of norm at most $`2 L \|f\|`. -/
 theorem lp.exists_eq_sum_Ico_sub_add_and_norm_le [Fact (1 ≤ p)] (f : lp (fun _ : ℕ ↦ G) p)
     (L : ℕ) : ∃ f' : lp (fun _ : ℕ ↦ G) p,
       (∀ j, f' j = ∑ k ∈ Finset.Ico (j - L) (j + L), f k) ∧ ‖f'‖ ≤ 2 * L * ‖f‖ := by
@@ -218,11 +233,12 @@ theorem lp.exists_eq_sum_Ico_sub_add_and_norm_le [Fact (1 ≤ p)] (f : lp (fun _
   have h (j : ℕ) : f' j = ∑ k ∈ Finset.Ico (j - L) (j + L), f k := by simp [f']
   exact ⟨f', h, lp.norm_le_of_forall_eq_sum_Ico_sub_add L h⟩
 
-/-- **Interactions dominated by a summable kernel in `ℓᵖ`.** Let `1 ≤ p`, `0 ≤ c`,
-`x ∈ ℓᵖ(ℕ, G)` with `G` complete, and `a : ℤ → ℝ` nonnegative and summable. If
-`‖w j k‖ ≤ c a(k - j) ‖x k‖` for all `j, k`, then for every `j` the series `∑ₖ w j k` converges,
-and its sums form a sequence `y ∈ ℓᵖ` with `‖y‖ ≤ c (∑_{d ∈ ℤ} a d) ‖x‖`. This is Young's
-inequality for the convolution of a sequence in `ℓᵖ` with the summable kernel `a`, for a matrix
+/-- *Interactions dominated by a summable kernel in $`\mathcal{l}^p`.* Let $`1 \le p`, $`0 \le c`,
+$`x \in \mathcal{l}^p(\mathbb{N}, G)` with {lean}`G` complete, and $`a : \mathbb{Z} \to \mathbb{R}`
+nonnegative and summable. If $`\|w j k\| \le c a(k - j) \|x k\|` for all $`j, k`, then for every
+$`j` the series $`\sum_k w(j, k)` converges, and its sums form a sequence $`y \in \mathcal{l}^p`
+with $`\|y\| \le c (\sum_{d \in \mathbb{Z}} a(d)) \|x\|`. This is Young's inequality for the
+convolution of a sequence in $`\mathcal{l}^p` with the summable kernel {lean}`a`, for a matrix
 dominated by it. -/
 theorem lp.exists_hasSum_and_norm_le_of_summable [Fact (1 ≤ p)] [CompleteSpace G]
     (x : lp (fun _ : ℕ ↦ G) p) {a : ℤ → ℝ} (ha0 : ∀ d, 0 ≤ a d) (ha : Summable a) {c : ℝ}
@@ -283,9 +299,9 @@ theorem lp.exists_hasSum_and_norm_le_of_summable [Fact (1 ≤ p)] [CompleteSpace
   · calc ‖∑' d, T d‖ ≤ c * ‖x‖ * ∑' d, a d := tsum_of_norm_bounded (ha.hasSum.mul_left _) hT
       _ = _ := by ring
 
-/-- **Geometric tail sums in `ℓᵖ`.** For `1 ≤ p` and `0 ≤ r < 1`, the tail sums
-`j ↦ ∑_{d ≥ 0} r ^ d f (d + j)` of a sequence `f ∈ ℓᵖ` converge and form a sequence in `ℓᵖ` of norm
-at most `(1 - r)⁻¹ ‖f‖`. -/
+/-- *Geometric tail sums in $`\mathcal{l}^p`.* For $`1 \le p` and $`0 \le r < 1`, the tail sums
+$`j \mapsto \sum_{d \ge 0} r^d f (d + j)` of a sequence $`f \in \mathcal{l}^p` converge and form a
+sequence in $`\mathcal{l}^p` of norm at most $`(1 - r)^{-1} \|f\|`. -/
 theorem lp.exists_forall_hasSum_pow_smul_add_and_norm_le [Fact (1 ≤ p)] [NormedSpace ℝ G]
     [CompleteSpace G] (f : lp (fun _ : ℕ ↦ G) p) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     ∃ g : lp (fun _ : ℕ ↦ G) p, (∀ j, HasSum (fun d ↦ r ^ d • f (d + j)) (g j)) ∧
@@ -310,9 +326,9 @@ theorem lp.exists_forall_hasSum_pow_smul_add_and_norm_le [Fact (1 ≤ p)] [Norme
   · calc ‖∑' d, r ^ d • T d‖ ≤ ∑' d, ‖f‖ * r ^ d := tsum_of_norm_bounded hgeom.hasSum hbound
       _ = (1 - r)⁻¹ * ‖f‖ := by rw [tsum_mul_left, tsum_geometric_of_lt_one hr0 hr1, mul_comm]
 
-/-- **Geometric prefix sums in `ℓᵖ`.** For `1 ≤ p` and `0 ≤ r < 1`, the prefix sums
-`m ↦ ∑_{k < m} r ^ (m - k) • f k` of a sequence `f ∈ ℓᵖ` form a sequence in `ℓᵖ` of norm at most
-`r (1 - r)⁻¹ ‖f‖`. -/
+/-- *Geometric prefix sums in $`\mathcal{l}^p`.* For $`1 \le p` and $`0 \le r < 1`, the prefix sums
+$`m \mapsto \sum_{k < m} r^{m - k} \cdot f k` of a sequence $`f \in \mathcal{l}^p` form a sequence
+in $`\mathcal{l}^p` of norm at most $`r (1 - r)^{-1} \|f\|`. -/
 theorem lp.exists_forall_eq_sum_pow_smul_and_norm_le [Fact (1 ≤ p)] [NormedSpace ℝ G]
     (f : lp (fun _ : ℕ ↦ G) p) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     ∃ g : lp (fun _ : ℕ ↦ G) p, (∀ m, g m = ∑ k ∈ Finset.range m, r ^ (m - k) • f k) ∧
@@ -353,17 +369,17 @@ theorem lp.exists_forall_eq_sum_pow_smul_and_norm_le [Fact (1 ≤ p)] [NormedSpa
 
 section Equiv
 
-/-- Precomposing a (possibly dependent) sequence in `ℓᵖ` with an injective map between index types
-(possibly in different universes) preserves membership in `ℓᵖ`. -/
+/-- Precomposing a (possibly dependent) sequence in $`\mathcal{l}^p` with an injective map between
+index types (possibly in different universes) preserves membership in $`\mathcal{l}^p`. -/
 theorem Memℓp.comp_injective {α : Type*} {β : Type*} {E : β → Type*}
     [∀ j, NormedAddCommGroup (E j)] {q : ℝ≥0∞} {f : ∀ j, E j} (hf : Memℓp f q) {g : α → β}
     (hg : Function.Injective g) : Memℓp (fun i ↦ f (g i)) q := by
   rw [← memℓp_norm_iff]
   simpa [Function.comp_def] using hf.norm.indicator_comp (s := Set.univ) hg.injOn
 
-/-- Extending a sequence in `ℓᵖ` by zero along a map (possibly between different universes)
-preserves membership in `ℓᵖ`: the extension takes the value at a chosen preimage on the range of
-`e`, and `0` off it. -/
+/-- Extending a sequence in $`\mathcal{l}^p` by zero along a map (possibly between different
+universes) preserves membership in $`\mathcal{l}^p`: the extension takes the value at a chosen
+preimage on the range of {lean}`e`, and $`0` off it. -/
 theorem Memℓp.extend_zero {α : Type*} {β : Type*} {H : Type*} [NormedAddCommGroup H] {q : ℝ≥0∞}
     {f : α → H} (hf : Memℓp f q) {e : α → β} : Memℓp (Function.extend e f 0) q := by
   classical
@@ -378,7 +394,8 @@ theorem Memℓp.extend_zero {α : Type*} {β : Type*} {H : Type*} [NormedAddComm
       · simp [h, Function.extend_apply' _ _ _ h]
     rw [heq]; exact hf.indicator_comp hinv
 
-/-- Extending a sequence by zero along an injective map lies in `ℓᵖ` iff the original does. -/
+/-- Extending a sequence by zero along an injective map lies in $`\mathcal{l}^p` iff the original
+does. -/
 @[simp]
 theorem Function.Injective.memℓp_extend_zero_iff {α : Type*} {β : Type*} {H : Type*}
     [NormedAddCommGroup H] {q : ℝ≥0∞} {f : α → H} {e : α → β} (he : Function.Injective e) :
@@ -386,15 +403,15 @@ theorem Function.Injective.memℓp_extend_zero_iff {α : Type*} {β : Type*} {H 
   ⟨fun h ↦ by simpa [he.extend_apply] using h.comp_injective he,
    fun h ↦ h.extend_zero⟩
 
-/-- Precomposing a (possibly dependent) sequence in `ℓᵖ` with an equivalence of index types
-(possibly in different universes) preserves membership in `ℓᵖ`. -/
+/-- Precomposing a (possibly dependent) sequence in $`\mathcal{l}^p` with an equivalence of index
+types (possibly in different universes) preserves membership in $`\mathcal{l}^p`. -/
 theorem Memℓp.comp_equiv {α : Type*} {β : Type*} {E : β → Type*}
     [∀ j, NormedAddCommGroup (E j)] {q : ℝ≥0∞} {f : ∀ j, E j} (hf : Memℓp f q) (e : α ≃ β) :
     Memℓp (fun i ↦ f (e i)) q :=
   hf.comp_injective e.injective
 
-/-- Precomposing a dependent family with an equivalence of index types preserves `ℓᵖ` membership in
-both directions. -/
+/-- Precomposing a dependent family with an equivalence of index types preserves $`\mathcal{l}^p`
+membership in both directions. -/
 @[simp]
 theorem Equiv.memℓp_apply_iff {α : Type*} {β : Type*} {E : β → Type*}
     [∀ j, NormedAddCommGroup (E j)] {q : ℝ≥0∞} {f : ∀ j, E j} (e : α ≃ β) :
@@ -405,15 +422,15 @@ theorem Equiv.memℓp_apply_iff {α : Type*} {β : Type*} {E : β → Type*}
   rw [← memℓp_norm_iff] at hf ⊢
   simpa only [hsymm] using hf.comp_equiv e.symm
 
-/-- Composing a non-dependent sequence with an equivalence of index types preserves `ℓᵖ` membership
-in both directions. -/
+/-- Composing a non-dependent sequence with an equivalence of index types preserves $`\mathcal{l}^p`
+membership in both directions. -/
 @[simp]
 theorem Equiv.memℓp_comp_iff {α : Type*} {β : Type*} {H : Type*} [NormedAddCommGroup H]
     {q : ℝ≥0∞} {f : β → H} (e : α ≃ β) : Memℓp (f ∘ e) q ↔ Memℓp f q :=
   e.memℓp_apply_iff
 
-/-- Reindexing coordinate norms along an injective map between dependent `ℓᵖ` spaces does not
-increase the `ℓᵖ` norm, at every exponent `0 ≤ q ≤ ∞`. -/
+/-- Reindexing coordinate norms along an injective map between dependent $`\mathcal{l}^p` spaces
+does not increase the $`\mathcal{l}^p` norm, at every exponent $`0 \le q \le \infty`. -/
 theorem lp.norm_le_of_forall_norm_eq_comp {α : Type*} {β : Type*}
     {E : β → Type*} {E' : α → Type*}
     [∀ j, NormedAddCommGroup (E j)] [∀ i, NormedAddCommGroup (E' i)] {q : ℝ≥0∞}
@@ -423,7 +440,8 @@ theorem lp.norm_le_of_forall_norm_eq_comp {α : Type*} {β : Type*}
   exact lp.norm_le_of_forall_eq_indicator_comp (s := Set.univ) he.injOn fun i ↦ by
     simpa using h i
 
-/-- Reindexing a sequence in `ℓᵖ` along an injective map does not increase the `ℓᵖ` norm. -/
+/-- Reindexing a sequence in $`\mathcal{l}^p` along an injective map does not increase the
+$`\mathcal{l}^p` norm. -/
 theorem lp.norm_le_of_forall_eq_comp {α : Type*} {β : Type*} {H : Type*}
     [NormedAddCommGroup H] {q : ℝ≥0∞} {f : lp (fun _ : β ↦ H) q}
     {g : lp (fun _ : α ↦ H) q} {e : α → β} (he : Function.Injective e) (h : ∀ i, g i = f (e i)) :
@@ -472,7 +490,7 @@ noncomputable def lpExtendByZero (e : α ↪ β) :
       map_smul' c x := lp.ext ((Function.ExtendByZero.linearMap 𝕜 E e).map_smul c x) }
   norm_map' x := lp.norm_extend_zero x e
 
-/-- The coordinate function of extension by zero is `Function.extend` with zero fallback. -/
+/-- The coordinate function of extension by zero is {name}`Function.extend` with zero fallback. -/
 @[simp] theorem coe_lpExtendByZero (e : α ↪ β) (x : lp (fun _ : α ↦ E) p) :
     ⇑(lpExtendByZero p 𝕜 E e x) = Function.extend e x 0 := (rfl)
 
@@ -490,9 +508,9 @@ noncomputable def lpExtendByZero (e : α ↪ β) :
 
 end LinearIsometry
 
-/-- Reading a sequence in `ℓᵖ` along an injective map, for `1 ≤ p < ∞`, gives a family whose sum
-of `p`-th powers of extended norms is at most the `p`-th power of the extended `ℓᵖ` norm. The
-family need not itself be an element of an `ℓᵖ` space. -/
+/-- Reading a sequence in $`\mathcal{l}^p` along an injective map, for $`1 \le p < \infty`, gives a
+family whose sum of $`p`-th powers of extended norms is at most the $`p`-th power of the extended
+$`\mathcal{l}^p` norm. The family need not itself be an element of an $`\mathcal{l}^p` space. -/
 theorem lp.tsum_enorm_rpow_comp_le {α : Type*} {β : Type*} {E : β → Type*}
     [∀ j, NormedAddCommGroup (E j)] {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 0 < q.toReal) (f : lp E q)
     {e : α → β} (he : Function.Injective e) :
@@ -500,8 +518,9 @@ theorem lp.tsum_enorm_rpow_comp_le {α : Type*} {β : Type*} {E : β → Type*}
   rw [lp.enorm_rpow_eq_tsum hq]
   exact tsum_comp_le_tsum_of_injective he fun j ↦ ‖f j‖ₑ ^ q.toReal
 
-/-- **Equivalence invariance of the `ℓᵖ` norm.** Two dependent sequences in `ℓᵖ` whose pointwise
-norms match along an equivalence of index types have equal norm at every exponent `0 ≤ q ≤ ∞`. -/
+/-- *Equivalence invariance of the $`\mathcal{l}^p` norm.* Two dependent sequences in
+$`\mathcal{l}^p` whose pointwise norms match along an equivalence of index types have equal norm at
+every exponent $`0 \le q \le \infty`. -/
 theorem lp.norm_eq_of_forall_norm_eq_comp_equiv {α : Type*} {β : Type*}
     {E : β → Type*} {E' : α → Type*}
     [∀ j, NormedAddCommGroup (E j)] [∀ i, NormedAddCommGroup (E' i)] {q : ℝ≥0∞}
@@ -510,7 +529,8 @@ theorem lp.norm_eq_of_forall_norm_eq_comp_equiv {α : Type*} {β : Type*}
     (lp.norm_le_of_forall_norm_eq_comp e.symm.injective fun j ↦
       (congrArg (fun k ↦ ‖f k‖) (e.apply_symm_apply j)).symm.trans (h (e.symm j)).symm)
 
-/-- Reindexing a sequence in `ℓᵖ` along an equivalence preserves the `ℓᵖ` norm. -/
+/-- Reindexing a sequence in $`\mathcal{l}^p` along an equivalence preserves the $`\mathcal{l}^p`
+norm. -/
 theorem lp.norm_eq_of_forall_eq_comp_equiv {α : Type*} {β : Type*} {H : Type*}
     [NormedAddCommGroup H] {q : ℝ≥0∞} {f : lp (fun _ : β ↦ H) q}
     {g : lp (fun _ : α ↦ H) q} (e : α ≃ β) (h : ∀ i, g i = f (e i)) : ‖g‖ = ‖f‖ :=
@@ -518,9 +538,10 @@ theorem lp.norm_eq_of_forall_eq_comp_equiv {α : Type*} {β : Type*} {H : Type*}
 
 namespace AddEquiv
 
-/-- Reindexing `ℓᵖ` along an equivalence `e : ι ≃ ι'` as an additive equivalence, for every
-exponent `p`, sending `f` to `j ↦ f (e.symm j)` so that `lp.single p i v` goes to
-`lp.single p (e i) v`. -/
+/-- Reindexing $`\mathcal{l}^p` along an equivalence $`e : \iota \simeq \iota'` as an additive
+equivalence, for every exponent {lean}`p`, sending $`f` to $`j \mapsto f(e^{-1}(j))` so that
+{name}`lp.single` applied to $`p`, $`i` and $`v` goes to {name}`lp.single` applied to $`p`,
+$`e(i)` and $`v`. -/
 def lpCongrLeft (p : ℝ≥0∞) (G : Type*) [NormedAddCommGroup G] (e : ι ≃ ι') :
     lp (fun _ : ι ↦ G) p ≃+ lp (fun _ : ι' ↦ G) p where
   toFun f := ⟨f ∘ e.symm, (lp.memℓp f).comp_equiv e.symm⟩
@@ -529,12 +550,13 @@ def lpCongrLeft (p : ℝ≥0∞) (G : Type*) [NormedAddCommGroup G] (e : ι ≃ 
   right_inv g := lp.ext (funext fun j ↦ by simp)
   map_add' _ _ := rfl
 
-/-- Function-coercion form of `AddEquiv.lpCongrLeft_apply`. -/
+/-- Function-coercion form of {forward}`AddEquiv.lpCongrLeft_apply`. -/
 theorem coeFn_lpCongrLeft (e : ι ≃ ι') (f : lp (fun _ : ι ↦ G) p) :
     ⇑(lpCongrLeft p G e f) = f ∘ e.symm := by
   rfl
 
-/-- Evaluating `AddEquiv.lpCongrLeft` at an index `j` reads `f` at `e.symm j`. -/
+/-- Evaluating {name}`AddEquiv.lpCongrLeft` at an index {lean}`j` reads {lean}`f` at
+{lean}`e.symm j`. -/
 @[simp]
 theorem lpCongrLeft_apply (e : ι ≃ ι') (f : lp (fun _ : ι ↦ G) p) (j : ι') :
     lpCongrLeft p G e f j = f (e.symm j) := by
@@ -546,7 +568,7 @@ theorem lpCongrLeft_refl : lpCongrLeft p G (Equiv.refl ι) = AddEquiv.refl _ := 
   ext f i
   rfl
 
-/-- The inverse of `AddEquiv.lpCongrLeft` is induced by the inverse equivalence. -/
+/-- The inverse of {name}`AddEquiv.lpCongrLeft` is induced by the inverse equivalence. -/
 @[simp]
 theorem lpCongrLeft_symm (e : ι ≃ ι') :
     (lpCongrLeft p G e).symm = lpCongrLeft p G e.symm := by
@@ -560,14 +582,15 @@ theorem lpCongrLeft_trans (e₁ : ι ≃ ι') (e₂ : ι' ≃ ι'') :
   ext f k
   rfl
 
-/-- `AddEquiv.lpCongrLeft` transports single-coordinate vectors along `e`. -/
+/-- {name}`AddEquiv.lpCongrLeft` transports single-coordinate vectors along {lean}`e`. -/
 @[simp]
 theorem lpCongrLeft_single [DecidableEq ι] [DecidableEq ι'] (e : ι ≃ ι') (i : ι) (v : G) :
     lpCongrLeft p G e (lp.single p i v) = lp.single p (e i) v := by
   ext j
   simp [lp.single_apply, Pi.single_apply, Equiv.symm_apply_eq]
 
-/-- Reindexing `ℓᵖ` along an equivalence preserves the `ℓᵖ` norm for every exponent `p`. -/
+/-- Reindexing $`\mathcal{l}^p` along an equivalence preserves the $`\mathcal{l}^p` norm for every
+exponent {lean}`p`. -/
 @[simp]
 theorem norm_lpCongrLeft (e : ι ≃ ι') (f : lp (fun _ : ι ↦ G) p) :
     ‖lpCongrLeft p G e f‖ = ‖f‖ :=
@@ -575,10 +598,11 @@ theorem norm_lpCongrLeft (e : ι ≃ ι') (f : lp (fun _ : ι ↦ G) p) :
 
 end AddEquiv
 
-/-- **Finite sums of shifts as an element of `ℓᵖ`.** For `1 ≤ p`, `f ∈ ℓᵖ` over an additive group
-`α` and a finite set `S ⊆ α` of shifts, the sums `j ↦ ∑_{i ∈ S} f (j + i)` are the entries of an
-element of `ℓᵖ` of norm at most `#S ‖f‖`: every shift `j ↦ f (j + i)` is a reindexing along an
-equivalence, so it has the norm of `f`. -/
+/-- *Finite sums of shifts as an element of $`\mathcal{l}^p`.* For $`1 \le p`,
+$`f \in \mathcal{l}^p` over an additive group {lean}`α` and a finite set $`S \subseteq \alpha` of
+shifts, the sums $`j \mapsto \sum_{i \in S} f (j + i)` are the entries of an element of
+$`\mathcal{l}^p` of norm at most $`\#S \|f\|`: every shift $`j \mapsto f (j + i)` is a reindexing
+along an equivalence, so it has the norm of {lean}`f`. -/
 theorem lp.exists_eq_sum_add_and_norm_le {α : Type*} [AddGroup α] [Fact (1 ≤ p)]
     (f : lp (fun _ : α ↦ G) p) (S : Finset α) : ∃ f' : lp (fun _ : α ↦ G) p,
       (∀ j, f' j = ∑ i ∈ S, f (j + i)) ∧ ‖f'‖ ≤ S.card * ‖f‖ := by
@@ -589,10 +613,11 @@ theorem lp.exists_eq_sum_add_and_norm_le {α : Type*} [AddGroup α] [Fact (1 ≤
           ≤ ∑ i ∈ S, ‖AddEquiv.lpCongrLeft p G (Equiv.subRight i) f‖ := norm_sum_le _ _
       _ = S.card * ‖f‖ := by simp
 
-/-- **Window sums over `ℤ` as an element of `ℓᵖ`.** For `1 ≤ p` and `f ∈ ℓᵖ(ℤ)`, the window sums
-`j ↦ ∑_{-L ≤ i < L} f (j + i)` are the entries of an element of `ℓᵖ(ℤ)` of norm at most
-`2 L ‖f‖`. This is the `ℤ`-indexed form of `lp.exists_eq_sum_Ico_sub_add_and_norm_le`, and the
-window case of `lp.exists_eq_sum_add_and_norm_le`. -/
+/-- *Window sums over $`\mathbb{Z}` as an element of $`\mathcal{l}^p`.* For $`1 \le p` and
+$`f \in \mathcal{l}^p(\mathbb{Z})`, the window sums $`j \mapsto \sum_{-L \le i < L} f (j + i)` are
+the entries of an element of $`\mathcal{l}^p(\mathbb{Z})` of norm at most $`2 L \|f\|`. This is the
+$`\mathbb{Z}`-indexed form of {name}`lp.exists_eq_sum_Ico_sub_add_and_norm_le`, and the window case
+of {name}`lp.exists_eq_sum_add_and_norm_le`. -/
 theorem lp.exists_eq_sum_Ico_add_and_norm_le [Fact (1 ≤ p)] (f : lp (fun _ : ℤ ↦ G) p)
     (L : ℕ) : ∃ f' : lp (fun _ : ℤ ↦ G) p,
       (∀ j, f' j = ∑ i ∈ Finset.Ico (-(L : ℤ)) L, f (j + i)) ∧ ‖f'‖ ≤ 2 * L * ‖f‖ := by
@@ -609,9 +634,11 @@ variable (q : ℝ≥0∞) (𝕜 : Type*) (H : Type*) [NormedRing 𝕜] [NormedAd
   {α : Type*} {β : Type*} {γ : Type*}
 
 /-- An equivalence of index types (possibly in different universes) induces a linear isometric
-equivalence between the `ℓᵖ` spaces `lp (fun _ : α ↦ H) q` and `lp (fun _ : β ↦ H) q`.
+equivalence between the $`\mathcal{l}^p` spaces {lean}`lp (fun _ : α ↦ H) q` and
+{lean}`lp (fun _ : β ↦ H) q`.
 
-This is the `lp` counterpart of `LinearIsometryEquiv.piLpCongrLeft`. -/
+This is the {name}`lp` counterpart of
+{name (scope := "Mathlib.Analysis.Normed.Lp.PiLp")}`LinearIsometryEquiv.piLpCongrLeft`. -/
 def lpCongrLeft (e : α ≃ β) : lp (fun _ : α ↦ H) q ≃ₗᵢ[𝕜] lp (fun _ : β ↦ H) q where
   toFun v := ⟨v ∘ e.symm, (lp.memℓp v).comp_equiv e.symm⟩
   invFun w := ⟨w ∘ e, (lp.memℓp w).comp_equiv e⟩
@@ -626,18 +653,19 @@ def lpCongrLeft (e : α ≃ β) : lp (fun _ : α ↦ H) q ≃ₗᵢ[𝕜] lp (fu
 
 variable {q 𝕜 H}
 
-/-- Evaluating `LinearIsometryEquiv.lpCongrLeft` at an index `j` reads `v` at `e.symm j`. -/
+/-- Evaluating {name}`LinearIsometryEquiv.lpCongrLeft` at an index {lean}`j` reads {lean}`v` at
+{lean}`e.symm j`. -/
 @[simp]
 theorem lpCongrLeft_apply (e : α ≃ β) (v : lp (fun _ : α ↦ H) q) (j : β) :
     lpCongrLeft q 𝕜 H e v j = v (e.symm j) :=
   (rfl)
 
-/-- Function-coercion form of `LinearIsometryEquiv.lpCongrLeft_apply`. -/
+/-- Function-coercion form of {name}`LinearIsometryEquiv.lpCongrLeft_apply`. -/
 theorem coeFn_lpCongrLeft (e : α ≃ β) (v : lp (fun _ : α ↦ H) q) :
     ⇑(lpCongrLeft q 𝕜 H e v) = v ∘ e.symm :=
   (rfl)
 
-/-- The inverse of `LinearIsometryEquiv.lpCongrLeft` is induced by the inverse equivalence. -/
+/-- The inverse of {name}`LinearIsometryEquiv.lpCongrLeft` is induced by the inverse equivalence. -/
 @[simp]
 theorem lpCongrLeft_symm (e : α ≃ β) :
     (lpCongrLeft q 𝕜 H e).symm = lpCongrLeft q 𝕜 H e.symm := by
@@ -661,29 +689,29 @@ theorem lpCongrLeft_trans (e₁ : α ≃ β) (e₂ : β ≃ γ) :
   ext v k
   simp
 
-/-- Applying two `LinearIsometryEquiv.lpCongrLeft` equivalences in succession reindexes along the
-composed equivalence. -/
+/-- Applying two {name}`LinearIsometryEquiv.lpCongrLeft` equivalences in succession reindexes along
+the composed equivalence. -/
 @[simp]
 theorem lpCongrLeft_trans_apply (e₁ : α ≃ β) (e₂ : β ≃ γ) (v : lp (fun _ : α ↦ H) q) :
     lpCongrLeft q 𝕜 H e₂ (lpCongrLeft q 𝕜 H e₁ v) = lpCongrLeft q 𝕜 H (e₁.trans e₂) v := by
   rw [← LinearIsometryEquiv.trans_apply, lpCongrLeft_trans]
 
-/-- `LinearIsometryEquiv.lpCongrLeft` transports single-coordinate vectors along `e`. -/
+/-- {name}`LinearIsometryEquiv.lpCongrLeft` transports single-coordinate vectors along {lean}`e`. -/
 @[simp high]
 theorem lpCongrLeft_single [DecidableEq α] [DecidableEq β] (e : α ≃ β) (i : α) (v : H) :
     lpCongrLeft q 𝕜 H e (lp.single q i v) = lp.single q (e i) v := by
   ext j
   simp [lp.single_apply, Pi.single_apply, e.symm_apply_eq]
 
-/-- The additive equivalence underlying `LinearIsometryEquiv.lpCongrLeft` is
-`AddEquiv.lpCongrLeft`. -/
+/-- The additive equivalence underlying {name}`LinearIsometryEquiv.lpCongrLeft` is
+{name}`AddEquiv.lpCongrLeft`. -/
 @[simp]
 theorem toAddEquiv_lpCongrLeft (e : α ≃ β) :
     (lpCongrLeft q 𝕜 H e).toLinearEquiv.toAddEquiv = AddEquiv.lpCongrLeft q H e := by
   ext f i
   simp
 
-/-- As a function, `LinearIsometryEquiv.lpCongrLeft` is `AddEquiv.lpCongrLeft`. -/
+/-- As a function, {name}`LinearIsometryEquiv.lpCongrLeft` is {name}`AddEquiv.lpCongrLeft`. -/
 theorem coe_lpCongrLeft (e : α ≃ β) :
     ⇑(lpCongrLeft q 𝕜 H e) = AddEquiv.lpCongrLeft q H e := by
   ext f i
@@ -693,10 +721,10 @@ end LinearIsometryEquiv
 
 end Equiv
 
-/-- **Weighted summability over the nonpositive integers.** Let `bⱼ`, `j ∈ ℤ`, be a real
-sequence in `ℓᵖ`. If `s < e`, or `s = e` and `p ≤ 1`, then `2^{(e - s) j} bⱼ` is summable over the
-nonpositive indices `j = -k`: the weights decay geometrically as `j → -∞` when `s < e`, and
-otherwise `b` itself is summable. -/
+/-- *Weighted summability over the nonpositive integers.* Let $`b_j`, $`j \in \mathbb{Z}`, be a real
+sequence in $`\mathcal{l}^p`. If $`s < e`, or $`s = e` and $`p \le 1`, then $`2^{(e - s) j} b_j` is
+summable over the nonpositive indices $`j = -k`: the weights decay geometrically as $`j \to -\infty`
+when $`s < e`, and otherwise {lean}`b` itself is summable. -/
 theorem Memℓp.summable_two_rpow_mul_neg {b : ℤ → ℝ} (hb : Memℓp b p) {s e : ℝ}
     (hs : s < e ∨ (s = e ∧ p ≤ 1)) :
     Summable fun k : ℕ ↦ (2 : ℝ) ^ ((e - s) * ((-k : ℤ) : ℝ)) * b (-k) := by

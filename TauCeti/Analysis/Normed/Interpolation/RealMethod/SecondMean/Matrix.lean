@@ -11,31 +11,36 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.LpSeminorm.DisjointSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar matrices on finite `Lᵖ` spaces of the second mean space
+# Scalar matrices on finite $`L^p` spaces of the second mean space
 
-Let `(X₀, X₁)` be a compatible couple, `0 < θ < 1`, `1 ≤ p₀, p₁ ≤ ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, and write `S(X₀, X₁)` for the Lions–Peetre second mean space
-`TauCeti.CompatibleCouple.MeanSpace θ p₀ p₁`. Let `ρ` and `σ` be measures on finite discrete
-spaces `ι` and `κ`, with `ρ` finite, and let `k : κ → ι → 𝕜` be a scalar matrix, acting on
-functions by `x ↦ (∑ i, k j i • x i)ⱼ`. If this matrix is bounded from `L^{p₀}(ρ; X₀)` to
-`L^{p₀}(σ; X₀)` with constant `C₀` and from `L^{p₁}(ρ; X₁)` to `L^{p₁}(σ; X₁)` with constant
-`C₁`, then it is bounded from `Lᵖ(ρ; S(X₀, X₁))` to `Lᵖ(σ; S(X₀, X₁))` with constant
-`C₀ ^ (1 - θ) C₁ ^ θ` (`TauCeti.CompatibleCouple.MeanSpace.eLpNorm_sum_smul_le`).
+Let $`(X_0, X_1)` be a compatible couple, $`0 < \theta < 1`, $`1 \le p_0, p_1 \le \infty` and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, and write $`S(X_0, X_1)` for the Lions–Peetre second
+mean space {name}`TauCeti.CompatibleCouple.MeanSpace` with parameters θ, p₀ and p₁. Let $`\rho` and
+$`\sigma` be measures on finite discrete spaces $`\iota` and $`\kappa`, with $`\rho` finite, and let
+$`k : \kappa \to \iota \to \mathbb{k}` be a scalar matrix, acting on functions by
+$`x \mapsto \left(\sum_i k(j, i) \cdot x(i)\right)_j`. If this matrix is bounded from
+$`L^{p_0}(\rho; X_0)` to $`L^{p_0}(\sigma; X_0)` with constant $`C_0` and from $`L^{p_1}(\rho; X_1)`
+to $`L^{p_1}(\sigma; X_1)` with constant $`C_1`, then it is bounded from $`L^p(\rho; S(X_0, X_1))`
+to $`L^p(\sigma; S(X_0, X_1))` with constant $`C_0^{1 - \theta} C_1^{\theta}`
+({forward}`TauCeti.CompatibleCouple.MeanSpace.eLpNorm_sum_smul_le`).
 
 Since the endpoint exponents differ, the endpoint operators are not the restrictions of one map of
 couples, and the statement is not a case of exact interpolation of maps of couples
-(`TauCeti.CompatibleCouple.secondMean_sumLift_le`). It is proved, as Lions and Peetre's identity
-for Bochner spaces, by working with mean representations directly. Represent each value `y i` by
-a mean representation `u i`, dilated so that its weighted norms are balanced against a nearly
-optimal bound for `‖y i‖`
-(`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`).
-The matrix applied to the `u i` represents the values of the image. Its two weighted norms are
-mixed `L^{pⱼ}` norms over `κ` and the variable `t > 0` of the representation, in which the order
-of integration can be exchanged (`TauCeti.eLpNorm_eLpNorm_sum_smul_le`), so the endpoint bounds
-apply for each `t`. Hölder's inequality over `κ` then bounds the `Lᵖ(σ)` norm of the image by the
-geometric mean of the two mixed norms.
+({name (scope := "TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Map")}`TauCeti.CompatibleCouple.secondMean_sumLift_le`).
+It is proved, as Lions and Peetre's identity for Bochner spaces, by working with mean
+representations directly. Represent each value $`y(i)` by a mean representation $`u(i)`, dilated so
+that its weighted norms are balanced against a nearly optimal bound for $`\|y i\|`
+({name}`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`). The matrix
+applied to the $`u(i)` represents the values of the image. Its two weighted norms are mixed
+$`L^{p_j}` norms over $`\kappa` and the variable $`t > 0` of the representation, in which the order
+of integration can be exchanged ({name}`TauCeti.eLpNorm_eLpNorm_sum_smul_le`), so the endpoint
+bounds apply for each $`t`. Hölder's inequality over $`\kappa` then bounds the $`L^p(\sigma)` norm
+of the image by the geometric mean of the two mixed norms.
 
 The result applies to every operator built from conditional expectations on finite probability
 spaces, which act on functions with values in every Banach space by one scalar matrix. This is how
@@ -43,9 +48,9 @@ martingale type and cotype pass to the second mean space.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.2 and Appendix C.3.
 -/
 
@@ -65,15 +70,15 @@ variable {𝕜 X₀ X₁ V ι κ : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 
   [Finite κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
   {ρ : Measure ι} {σ : Measure κ}
 
-/-- An exponent `r ≥ 1` is nonzero. -/
+/-- An exponent $`r \ge 1` is nonzero. -/
 private theorem exponent_ne_zero (r : ℝ≥0∞) [Fact (1 ≤ r)] : r ≠ 0 :=
   (zero_lt_one.trans_le Fact.out).ne'
 
 variable [hp₀ : Fact (1 ≤ p₀)] [hp₁ : Fact (1 ≤ p₁)] [hθ : Fact (θ ∈ Ioo 0 1)]
 
-/-- Given mean representations `u i` of the values `y i`, the image of `y` under the scalar matrix
-has `Lᵖ(σ)` seminorm at most the geometric mean of the endpoint constants times the `L^{p₀}(ρ)` and
-`L^{p₁}(ρ)` seminorms of the two weighted norms of the `u i`. -/
+/-- Given mean representations $`u(i)` of the values $`y(i)`, the image of {lean}`y` under the
+scalar matrix has $`L^p(\sigma)` seminorm at most the geometric mean of the endpoint constants times
+the $`L^{p_0}(\rho)` and $`L^{p_1}(\rho)` seminorms of the two weighted norms of the $`u(i)`. -/
 private theorem eLpNorm_sum_smul_le_of_isMeanRepresentation [SFinite ρ] [SFinite σ]
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (k : κ → ι → 𝕜)
     {C₀ C₁ : ℝ≥0∞}
@@ -118,8 +123,8 @@ private theorem eLpNorm_sum_smul_le_of_isMeanRepresentation [SFinite ρ] [SFinit
   · linarith [hθ.out.2]
   · exact hθ.out.1.le
 
-/-- The scalar matrix bound with strict bounds `‖y i‖ < c i`, for any `N` dominating the `Lᵖ(ρ)`
-seminorm of `c`. -/
+/-- The scalar matrix bound with strict bounds $`\|y i\| < c i`, for any {lean}`N` dominating the
+$`L^p(\rho)` seminorm of {lean}`c`. -/
 private theorem eLpNorm_sum_smul_le_of_lt [SFinite ρ] [SFinite σ]
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (k : κ → ι → 𝕜)
     {C₀ C₁ : ℝ≥0}
@@ -151,12 +156,14 @@ private theorem eLpNorm_sum_smul_le_of_lt [SFinite ρ] [SFinite σ]
       · exact hθ.out.1.le
     _ = _ := ENNReal.mul_rpow_one_sub_mul_mul_rpow hθ.out.1.le hθ.out.2.le _ _ _
 
-/-- **Scalar matrices on `Lᵖ` of the second mean space.** Let `0 < θ < 1`, `1 ≤ p₀, p₁ ≤ ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, and let `ρ` and `σ` be measures on finite discrete spaces `ι` and
-`κ`, with `ρ` finite. If the scalar matrix `k`, acting by `x ↦ (∑ i, k j i • x i)ⱼ`, maps
-`L^{p₀}(ρ; X₀)` to `L^{p₀}(σ; X₀)` with constant `C₀` and `L^{p₁}(ρ; X₁)` to `L^{p₁}(σ; X₁)` with
-constant `C₁`, then it maps `Lᵖ(ρ; S(X₀, X₁))` to `Lᵖ(σ; S(X₀, X₁))` with constant
-`C₀ ^ (1 - θ) C₁ ^ θ`, where `S(X₀, X₁)` is the second mean space. -/
+/-- *Scalar matrices on $`L^p` of the second mean space.* Let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 \le \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, and let {lean}`ρ` and
+{lean}`σ` be measures on finite discrete spaces {lean}`ι` and {lean}`κ`, with {lean}`ρ` finite. If
+the scalar matrix {lean}`k`, acting by $`x \mapsto \left(\sum_i k(j, i) \cdot x(i)\right)_j`, maps
+$`L^{p_0}(\rho; X_0)` to $`L^{p_0}(\sigma; X_0)` with constant {lean}`C₀` and $`L^{p_1}(\rho; X_1)`
+to $`L^{p_1}(\sigma; X_1)` with constant {lean}`C₁`, then it maps $`L^p(\rho; S(X_0, X_1))` to
+$`L^p(\sigma; S(X_0, X_1))` with constant $`C_0^{1 - \theta} C_1^{\theta}`, where $`S(X_0, X_1)` is
+the second mean space. -/
 theorem MeanSpace.eLpNorm_sum_smul_le [IsFiniteMeasure ρ] [SFinite σ]
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (k : κ → ι → 𝕜)
     {C₀ C₁ : ℝ≥0}

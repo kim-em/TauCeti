@@ -10,14 +10,16 @@ public import TauCeti.Probability.RandomSums.Norm.Map
 
 import TauCeti.Data.ENNReal.Mul
 
+set_option doc.verso true
+
 /-!
 # Transport of optimal type and cotype constants
 
-A linear embedding with bounds `‖v‖ ≤ K * ‖f v‖` and `‖f v‖ ≤ M * ‖v‖` transports
-both optimal constants from its range to its domain with loss at most `K * M`.
-The sequence exponent and random moment are independent, and either may be infinity.
-The coefficient law need not be symmetric, bounded, or have a finite moment.
-In particular, isometric embeddings preserve upper bounds on these constants.
+A linear embedding with bounds $`\|v\| \le K \cdot \|f(v)\|` and $`\|f(v)\| \le M \cdot \|v\|`
+transports both optimal constants from its range to its domain with loss at most $`K \cdot M`. The
+sequence exponent and random moment are independent, and either may be infinity. The coefficient law
+need not be symmetric, bounded, or have a finite moment. In particular, isometric embeddings
+preserve upper bounds on these constants.
 
 The cotype estimates use the defining ratios rather than admissibility of the optimal
 multiplier: for unbounded laws at infinite moment the optimal constant may vanish
@@ -25,11 +27,14 @@ without satisfying the finite-tuple inequality.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 54–56.
 
 The transport argument extends the real second-moment transport in
-`TauCeti.HasType.of_map` and `TauCeti.HasCotype.of_map` to the optimal constants.
+{name (scope := "TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype")}`TauCeti.HasType.of_map`
+and
+{name (scope := "TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype")}`TauCeti.HasCotype.of_map`
+to the optimal constants.
 -/
 
 public section
@@ -118,8 +123,8 @@ theorem cot_le [Fact (1 ≤ q)] (f : E →ₗ[𝕜] F)
   exact iSup_le fun n ↦ (cotypeAt_le f hK hM).trans
     (by gcongr; exact cotypeAt_le_cot n)
 
-/-- An embedding with a common positive lower scale and upper scale `D` times as large
-transports the uniform type constant with loss at most `D`. -/
+/-- An embedding with a common positive lower scale and upper scale {lean}`D` times as large
+transports the uniform type constant with loss at most {lean}`D`. -/
 theorem tau_le_of_distortion [Fact (1 ≤ p)] (f : E →ₗ[𝕜] F)
     {b D : ℝ≥0} (hb : 0 < b) (hlo : ∀ v, b * ‖v‖ ≤ ‖f v‖)
     (hhi : ∀ v, ‖f v‖ ≤ (D * b : ℝ≥0) * ‖v‖) :
@@ -129,8 +134,8 @@ theorem tau_le_of_distortion [Fact (1 ≤ p)] (f : E →ₗ[𝕜] F)
     exact hlo v
   exact (f.tau_le hK hhi).trans_eq (ENNReal.coe_inv_mul_mul_coe_mul hb.ne' D _)
 
-/-- An embedding with a common positive lower scale and upper scale `D` times as large
-transports the uniform cotype constant with loss at most `D`. -/
+/-- An embedding with a common positive lower scale and upper scale {lean}`D` times as large
+transports the uniform cotype constant with loss at most {lean}`D`. -/
 theorem cot_le_of_distortion [Fact (1 ≤ q)] (f : E →ₗ[𝕜] F)
     {b D : ℝ≥0} (hb : 0 < b) (hlo : ∀ v, b * ‖v‖ ≤ ‖f v‖)
     (hhi : ∀ v, ‖f v‖ ≤ (D * b : ℝ≥0) * ‖v‖) :

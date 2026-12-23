@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Spectrum of the Banach transpose
 
 The Banach transpose of a bounded operator is precomposition on the continuous dual.
-On a Banach space over `ℝ` or `ℂ`, an operator and its transpose are invertible
+On a Banach space over $`\mathbb{R}` or $`\mathbb{C}`, an operator and its transpose are invertible
 simultaneously and have the same spectrum. In particular, there is no complex
 conjugation in this comparison: the Banach transpose is not the Hilbert adjoint.
 
-The invertibility comparison uses `ContinuousLinearMap.bijective_precomp_iff`,
+The invertibility comparison uses {name}`ContinuousLinearMap.bijective_precomp_iff`,
 which combines the open mapping theorem with Hahn–Banach.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., Chapter 4.
+* W. Rudin, _Functional Analysis_, 2nd ed., Chapter 4.
 -/
 
 public section

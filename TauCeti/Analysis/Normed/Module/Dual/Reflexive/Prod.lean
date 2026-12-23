@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexivity of a product
 
-The product `E × F` of two reflexive normed spaces is reflexive
-(`TauCeti.surjective_inclusionInDoubleDual_prod`). A functional `Φ` on the dual of `E × F`
-restricts, through the precompositions with the two projections, to functionals on the duals of
-`E` and `F`. These are evaluations at some `x ∈ E` and `y ∈ F`. Since every functional `ℓ` on
-`E × F` splits as `ℓ = ℓ ∘ inl ∘ fst + ℓ ∘ inr ∘ snd`, `Φ` is evaluation at `(x, y)`.
+The product $`E \times F` of two reflexive normed spaces is reflexive
+({forward}`TauCeti.surjective_inclusionInDoubleDual_prod`). A functional $`\Phi` on the dual of
+$`E \times F` restricts, through the precompositions with the two projections, to functionals on the
+duals of $`E` and $`F`. These are evaluations at some $`x \in E` and $`y \in F`. Since every
+functional $`\mathcal{l}` on $`E \times F` splits as
+$`\ell = \ell \circ \operatorname{inl} \circ \operatorname{fst} + \ell \circ \operatorname{inr} \circ \operatorname{snd}`,
+$`\Phi` is evaluation at $`(x, y)`.
 
 Together with the transfer of reflexivity along antilipschitz embeddings
-(`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`), this shows that a space
-embedded in a finite product of reflexive spaces with closed range, such as a Sobolev space
-embedded in a product of `Lᵖ` spaces, is reflexive.
+({name (scope := "TauCeti.Analysis.Normed.Module.Dual.Reflexive.Submodule")}`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`),
+this shows that a space embedded in a finite product of reflexive spaces with closed range, such as
+a Sobolev space embedded in a product of $`L^p` spaces, is reflexive.
 -/
 
 public section

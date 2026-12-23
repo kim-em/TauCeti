@@ -8,15 +8,17 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
-/-!
-# Strong continuity of coordinatewise operators on `lp`
+set_option doc.verso true
 
-A uniformly bounded family of coordinatewise operators is strongly continuous on `lp`, for
+/-!
+# Strong continuity of coordinatewise operators on {name}`lp`
+
+A uniformly bounded family of coordinatewise operators is strongly continuous on {name}`lp`, for
 finite exponent, whenever it is strongly continuous on each coordinate. Finite coordinate
 truncations approximate each orbit uniformly. This allows strongly continuous representations
 to be assembled on infinite direct sums, without countability assumptions on the index set.
 
-The operator itself is Mathlib's `lp.mapCLM`.
+The operator itself is Mathlib's {name}`lp.mapCLM`.
 -/
 
 public section
@@ -31,8 +33,8 @@ variable {ι 𝕜 X : Type*} {E F : ι → Type*} [NontriviallyNormedField 𝕜]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace 𝕜 (F i)]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A uniformly bounded coordinatewise operator family is strongly continuous on `lp` at finite
-exponent if each coordinate family is strongly continuous. -/
+/-- A uniformly bounded coordinatewise operator family is strongly continuous on {name}`lp` at
+finite exponent if each coordinate family is strongly continuous. -/
 theorem continuous_mapCLM_apply (hp : p ≠ ∞) (T : X → ∀ i, E i →L[𝕜] F i)
     {K : ℝ} (hK : 0 ≤ K) (hT : ∀ t i, ‖T t i‖ ≤ K)
     (hcont : ∀ i v, Continuous fun t => T t i v) (x : lp E p) :

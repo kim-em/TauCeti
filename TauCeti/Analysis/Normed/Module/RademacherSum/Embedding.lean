@@ -12,22 +12,24 @@ public import Mathlib.Probability.UniformOn
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Embedding finite supremum spaces by randomization
 
-The Rademacher synthesis operator sends real coefficients `a` to the random sum
-`∑ i, ε i • (a i • x i)` in Bochner `Lᵖ` on the uniform sign cube. For finite `p ≥ 1`,
-its operator norm is exactly the Rademacher `p`-th moment of `x`. If every `x i` has
-norm at least `θ > 0`, synthesis is bounded below by `θ` times the supremum norm.
+The Rademacher synthesis operator sends real coefficients $`a` to the random sum
+$`\sum_i \varepsilon_i \cdot (a_i \cdot x_i)` in Bochner $`L^p` on the uniform sign cube. For finite
+$`p \ge 1`, its operator norm is exactly the Rademacher $`p`-th moment of $`x`. If every $`x_i` has
+norm at least $`\theta > 0`, synthesis is bounded below by $`\theta` times the supremum norm.
 
-In particular one can take the vectors `x i` themselves in a Bochner space. Applied
+In particular one can take the vectors $`x_i` themselves in a Bochner space. Applied
 to martingale jumps, these estimates construct finite supremum spaces inside a
 randomized Bochner space, with distortion controlled by the randomized terminal
 norm divided by a common lower bound on the jump norms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, proof of Theorem 4.3.3, pp. 306–307, and the authors' errata, p. 307.
 -/
 
@@ -69,7 +71,7 @@ private theorem coeFn_rademacherSummand (x : ι → E) (i : ι) :
   MemLp.coeFn_toLp _
 
 /-- The Rademacher synthesis operator from the finite real supremum space to Bochner
-`Lᵖ` on the uniform sign cube. The construction also makes sense at `p = ∞`. -/
+$`L^p` on the uniform sign cube. The construction also makes sense at $`p = \infty`. -/
 def rademacherSynthesis (p : ℝ≥0∞) [Fact (1 ≤ p)] (x : ι → E) :
     PiLp ∞ (fun _ : ι ↦ ℝ) →L[ℝ]
       Lp E p (uniformOn (Set.univ : Set (ι → ℤˣ))) :=
@@ -158,7 +160,7 @@ theorem mul_norm_le_norm_rademacherSynthesis_apply (hp : p ≠ ∞) (x : ι → 
 
 omit [DecidableEq ι] in
 /-- A positive lower bound on the vectors gives a quantitative linear embedding into
-the randomized Bochner space. Combined with `norm_rademacherSynthesis`, its distortion
+the randomized Bochner space. Combined with {name}`norm_rademacherSynthesis`, its distortion
 is at most the Rademacher moment divided by the lower bound. -/
 theorem antilipschitzWith_rademacherSynthesis (hp : p ≠ ∞) (x : ι → E)
     {θ : ℝ≥0} (hθ : 0 < θ) (hx : ∀ i, (θ : ℝ) ≤ ‖x i‖) :

@@ -12,21 +12,26 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Normed.Lp.Dual
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder's inequality and its norming form for finite `Lᵖ` sums
+# Hölder's inequality and its norming form for finite $`L^p` sums
 
-For Hölder conjugate exponents `p` and `q` and finitely many scalars, the pairing
-`∑ i, x i * y i` of `x : PiLp p` and `y : PiLp q` is bounded by `‖x‖ * ‖y‖`
-(`PiLp.norm_sum_mul_le`). Conversely the unit ball of `PiLp q` norms `PiLp p`: every `x` is
-paired to its norm by some `y` of norm at most one (`PiLp.exists_sum_mul_eq_norm`). Both
-statements include the endpoint exponents `1` and `∞`.
+For Hölder conjugate exponents $`p` and $`q` and finitely many scalars, the pairing
+$`\sum_i x(i) \cdot y(i)` of {forward_lean}`(x : PiLp p (fun _ : ι => 𝕜))` and
+{forward_lean}`(y : PiLp q (fun _ : ι => 𝕜))` is bounded by $`\|x\| \cdot \|y\|`
+({forward}`PiLp.norm_sum_mul_le`). Conversely the unit ball of {forward_lean}`PiLp q` norms
+{forward_lean}`PiLp p`: every $`x` is paired to its norm by some $`y` of norm at most one
+({forward}`PiLp.exists_sum_mul_eq_norm`). Both statements include the endpoint exponents $`1` and
+$`\infty`.
 
-These are the finite forms of the isometric duality between sequence spaces. The proofs
-transfer to `lp` along `lpPiLpₗᵢ`: the bound is the finite Hölder inequality
-`lp.sum_norm_mul_norm_le` for `lp`, and the norming statement combines the Hahn–Banach theorem
-with the bound `ContinuousLinearMap.norm_le_opNorm_of_forall_eq_lp_single` on the coordinates of
-a functional on `lp`.
+These are the finite forms of the isometric duality between sequence spaces. The proofs transfer to
+{name}`lp` along {name}`lpPiLpₗᵢ`: the bound is the finite Hölder inequality
+{name}`lp.sum_norm_mul_norm_le` for {name}`lp`, and the norming statement combines the Hahn–Banach
+theorem with the bound {name}`ContinuousLinearMap.norm_le_opNorm_of_forall_eq_lp_single` on the
+coordinates of a functional on {name}`lp`.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace PiLp
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] {p q : ℝ≥0∞} [hpq : p.HolderConjugate q]
 
-/-- **Hölder's inequality** for finite sums of scalars, at Hölder conjugate exponents `p` and
-`q`, including `p = 1` and `p = ∞`. -/
+/-- *Hölder's inequality* for finite sums of scalars, at Hölder conjugate exponents {lean}`p` and
+{lean}`q`, including $`p = 1` and $`p = \infty`. -/
 theorem norm_sum_mul_le (x : PiLp p fun _ : ι ↦ 𝕜) (y : PiLp q fun _ : ι ↦ 𝕜) :
     ‖∑ i, x i * y i‖ ≤ ‖x‖ * ‖y‖ := by
   have : Fact (1 ≤ p) := ⟨ENNReal.HolderConjugate.one_le p q⟩
@@ -51,8 +56,8 @@ theorem norm_sum_mul_le (x : PiLp p fun _ : ι ↦ 𝕜) (y : PiLp q fun _ : ι 
   calc ‖∑ i, x i * y i‖ ≤ ∑ i, ‖x i‖ * ‖y i‖ := (norm_sum_le _ _).trans_eq (by simp_rw [norm_mul])
     _ ≤ ‖x‖ * ‖y‖ := h
 
-/-- The unit ball of `PiLp q` norms `PiLp p` for Hölder conjugate exponents `p` and `q`:
-every `x` is paired to its norm by some `y` of norm at most one. -/
+/-- The unit ball of {lean}`PiLp q` norms {lean}`PiLp p` for Hölder conjugate exponents {lean}`p`
+and {lean}`q`: every {lean}`x` is paired to its norm by some $`y` of norm at most one. -/
 theorem exists_sum_mul_eq_norm (x : PiLp p fun _ : ι ↦ 𝕜) :
     ∃ y : PiLp q (fun _ : ι ↦ 𝕜), ‖y‖ ≤ 1 ∧ ∑ i, x i * y i = (‖x‖ : 𝕜) := by
   classical

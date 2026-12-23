@@ -8,63 +8,71 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.Exponent
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of the intersection in the real interpolation spaces
 
-Let `(X₀, X₁)` be a compatible couple and `0 < θ < 1`. The intersection `X₀ ∩ X₁` embeds into the
-real interpolation space `(X₀, X₁)_{θ,q}` of the `K`-method
-(`TauCeti.CompatibleCouple.KMethodSpace.ofInter`). This file describes the closure of its image
-(Bergh–Löfström, Theorem 3.4.2(b) and (c)):
+Let $`(X_0, X_1)` be a compatible couple and $`0 < \theta < 1`. The intersection $`X_0 \cap X_1`
+embeds into the real interpolation space $`(X_0, X_1)_{\theta,q}` of the $`K`-method
+({name}`TauCeti.CompatibleCouple.KMethodSpace.ofInter`). This file describes the closure of its
+image (Bergh–Löfström, Theorem 3.4.2(b) and (c)):
 
-* for `q < ∞`, `X₀ ∩ X₁` is dense in `(X₀, X₁)_{θ,q}`
-  (`TauCeti.CompatibleCouple.KMethodSpace.denseRange_ofInter`);
-* for `q = ∞`, the closure of `X₀ ∩ X₁` in `(X₀, X₁)_{θ,∞}` consists of the `u` with
-  `t ^ (-θ) K(t, u) → 0` both as `t → 0` and as `t → ∞`
-  (`TauCeti.CompatibleCouple.KMethodSpace.mem_closure_range_ofInter_top_iff`).
+* for $`q < \infty`, $`X_0 \cap X_1` is dense in $`(X_0, X_1)_{\theta,q}`
+  ({forward}`TauCeti.CompatibleCouple.KMethodSpace.denseRange_ofInter`);
+* for $`q = \infty`, the closure of $`X_0 \cap X_1` in $`(X_0, X_1)_{\theta,\infty}` consists of the
+  $`u` with $`t^{-\theta} K(t, u) \to 0` both as $`t \to 0` and as $`t \to \infty`
+  ({forward}`TauCeti.CompatibleCouple.KMethodSpace.mem_closure_range_ofInter_top_iff`).
 
-For `q < ∞` both limits hold for every element
-(`TauCeti.CompatibleCouple.KMethodSpace.tendsto_rpow_neg_mul_kFunctional_nhdsGT_zero`,
-`TauCeti.CompatibleCouple.KMethodSpace.tendsto_rpow_neg_mul_kFunctional_atTop`).
+For $`q < \infty` both limits hold for every element
+({forward}`TauCeti.CompatibleCouple.KMethodSpace.tendsto_rpow_neg_mul_kFunctional_nhdsGT_zero`,
+{forward}`TauCeti.CompatibleCouple.KMethodSpace.tendsto_rpow_neg_mul_kFunctional_atTop`).
 
 ## The approximation
 
-Let `u` lie in `(X₀, X₁)_{θ,q}`, and for `s > 0` decompose `u = a₀(s) + a₁(s)` with
-`‖a₀(s)‖ + s ‖a₁(s)‖ ≤ 2 K(s, u)`. Since `K(·, u)` is increasing and `K(t, u) / t` is decreasing,
-both parts are dominated by `u`:
+Let $`u` lie in $`(X_0, X_1)_{\theta,q}`, and for $`s > 0` decompose $`u = a_0(s) + a_1(s)` with
+$`\|a_0(s)\| + s \|a_1(s)\| \le 2 K(s, u)`. Since $`K(\cdot, u)` is increasing and $`K(t, u) / t` is
+decreasing, both parts are dominated by $`u`:
 
-`K(t, a₀(s)) ≤ 3 K(t, u)`, `K(t, a₁(s)) ≤ 3 K(t, u)` for all `t > 0`,
+$`K(t, a_0(s)) \le 3 K(t, u)`, $`K(t, a_1(s)) \le 3 K(t, u)` for all $`t > 0`,
 
-while `K(t, a₀(s)) ≤ ‖a₀(s)‖ ≤ 2 K(s, u)` and `K(t, a₁(s)) ≤ t ‖a₁(s)‖ ≤ 2 (t / s) K(s, u)`. For
-`ε, R > 0` the element `a₁(ε) - a₁(R) = a₀(R) - a₀(ε)` lies in `X₀ ∩ X₁`, and
-`u - (a₁(ε) - a₁(R)) = a₀(ε) + a₁(R)`. As `ε → 0` and `R → ∞`, the bound
-`t ^ (-θ) K(t, u) ≤ c_{θ,q}⁻¹ ‖u‖_{θ,q}` (`KMethodSpace.rpow_mul_kFunctional_le_norm`) gives
-`K(ε, u) → 0` and `K(R, u) / R → 0`, so `K(t, a₀(ε)) → 0` and `K(t, a₁(R)) → 0` for every `t`.
+while $`K(t, a_0(s)) \le \|a_0(s)\| \le 2 K(s, u)` and
+$`K(t, a_1(s)) \le t \|a_1(s)\| \le 2 (t / s) K(s, u)`. For $`\varepsilon, R > 0` the element
+$`a_1(\varepsilon) - a_1(R) = a_0(R) - a_0(\varepsilon)` lies in $`X_0 \cap X_1`, and
+$`u - (a_1(\varepsilon) - a_1(R)) = a_0(\varepsilon) + a_1(R)`. As $`\varepsilon \to 0` and
+$`R \to \infty`, the bound $`t^{-\theta} K(t, u) \le c_{\theta,q}^{-1} \|u\|_{\theta,q}`
+({name (full := TauCeti.CompatibleCouple.KMethodSpace.rpow_mul_kFunctional_le_norm)}`KMethodSpace.rpow_mul_kFunctional_le_norm`)
+gives $`K(\varepsilon, u) \to 0` and $`K(R, u) / R \to 0`, so $`K(t, a_0(\varepsilon)) \to 0` and
+$`K(t, a_1(R)) \to 0` for every $`t`.
 
-* For `q < ∞`, dominated convergence (`tendsto_kMethodENorm_of_kFunctional_le`, from
-  `TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`) turns this into
-  `‖a₀(ε)‖_{θ,q} → 0` and `‖a₁(R)‖_{θ,q} → 0`.
-* For `q = ∞`, the two bounds give
-  `sup_t t ^ (-θ) K(t, a₀(ε)) ≤ 3 sup_{t < ε'} t ^ (-θ) K(t, u)` for `ε < ε'` and
-  `sup_t t ^ (-θ) K(t, a₁(R)) ≤ 3 sup_{t ≥ R} t ^ (-θ) K(t, u)`, which tend to `0` under the two
-  limit conditions. Conversely the elements of `X₀ ∩ X₁` satisfy them, since
-  `K(t, x) ≤ min 1 t ‖x‖`, and the conditions pass to limits because
-  `|t ^ (-θ) K(t, u) - t ^ (-θ) K(t, v)| ≤ ‖u - v‖_{θ,∞}`.
+* For $`q < \infty`, dominated convergence
+  ({forward (full := TauCeti.CompatibleCouple.tendsto_kMethodENorm_of_kFunctional_le)}`tendsto_kMethodENorm_of_kFunctional_le`,
+  from {name}`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`) turns this into
+  $`\|a_0(\varepsilon)\|_{\theta,q} \to 0` and $`\|a_1(R)\|_{\theta,q} \to 0`.
+* For $`q = \infty`, the two bounds give
+  $`\sup_t t^{-\theta} K(t, a_0(\varepsilon)) \le 3 \sup_{t < \varepsilon'} t^{-\theta} K(t, u)` for
+  $`\varepsilon < \varepsilon'` and
+  $`\sup_t t^{-\theta} K(t, a_1(R)) \le 3 \sup_{t \ge R} t^{-\theta} K(t, u)`, which tend to $`0`
+  under the two limit conditions. Conversely the elements of $`X_0 \cap X_1` satisfy them, since
+  $`K(t, x) \le \min 1 t \|x\|`, and the conditions pass to limits because
+  $`|t^{-\theta} K(t, u) - t^{-\theta} K(t, v)| \le \|u - v\|_{\theta,\infty}`.
 
 ## Main results
 
-* `TauCeti.CompatibleCouple.tendsto_kMethodENorm_of_kFunctional_le`: dominated convergence for
-  the `K`-method norm, for finite `q`.
-* `TauCeti.CompatibleCouple.KMethodSpace.denseRange_ofInter`: for `q < ∞`, `X₀ ∩ X₁` is dense in
-  `(X₀, X₁)_{θ,q}`.
-* `TauCeti.CompatibleCouple.KMethodSpace.tendsto_of_mem_closure_range_ofInter`: the limit
-  conditions hold on the closure of `X₀ ∩ X₁`, for every `q`.
-* `TauCeti.CompatibleCouple.KMethodSpace.mem_closure_range_ofInter_top_iff`: for `q = ∞`, they
-  characterize this closure.
+* {forward}`TauCeti.CompatibleCouple.tendsto_kMethodENorm_of_kFunctional_le`: dominated convergence
+  for the $`K`-method norm, for finite $`q`.
+* {forward}`TauCeti.CompatibleCouple.KMethodSpace.denseRange_ofInter`: for $`q < \infty`,
+  $`X_0 \cap X_1` is dense in $`(X_0, X_1)_{\theta,q}`.
+* {forward}`TauCeti.CompatibleCouple.KMethodSpace.tendsto_of_mem_closure_range_ofInter`: the limit
+  conditions hold on the closure of $`X_0 \cap X_1`, for every $`q`.
+* {forward}`TauCeti.CompatibleCouple.KMethodSpace.mem_closure_range_ofInter_top_iff`: for
+  $`q = \infty`, they characterize this closure.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §3.4, Theorem 3.4.2(b) and (c).
 -/
 
@@ -82,8 +90,9 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
 
 /-! ### Near-optimal decompositions -/
 
-/-- The `X₀`-part of a decomposition `u = x₀ + x₁` with `‖x₀‖ + s ‖x₁‖ ≤ 2 K(s, u)` is dominated
-by `u`: `K(t, x₀) ≤ 3 K(t, u)` for every `t > 0`. -/
+/-- The {lean}`X₀`-part of a decomposition $`u = x_0 + x_1` with
+$`\|x_0\| + s \|x_1\| \le 2 K(s, u)` is dominated by {lean}`u`: $`K(t, x_0) \le 3 K(t, u)` for every
+$`t > 0`. -/
 private theorem kFunctional_fstToSum_le_three_mul (ht : 0 < t) (hs : 0 < s)
     (h : C.fstToSum x₀ + C.sndToSum x₁ = u) (hx : ‖x₀‖ + s * ‖x₁‖ ≤ 2 * C.kFunctional s u) :
     C.kFunctional t (C.fstToSum x₀) ≤ 3 * C.kFunctional t u := by
@@ -100,8 +109,9 @@ private theorem kFunctional_fstToSum_le_three_mul (ht : 0 < t) (hs : 0 < s)
     linarith [kFunctional_add_le ht.le u (C.sndToSum (-x₁)),
       mul_norm_le_mul_kFunctional zero_le_two ht hts hx]
 
-/-- The `X₁`-part of a decomposition `u = x₀ + x₁` with `‖x₀‖ + s ‖x₁‖ ≤ 2 K(s, u)` is dominated
-by `u`: `K(t, x₁) ≤ 3 K(t, u)` for every `t > 0`. -/
+/-- The {lean}`X₁`-part of a decomposition $`u = x_0 + x_1` with
+$`\|x_0\| + s \|x_1\| \le 2 K(s, u)` is dominated by {lean}`u`: $`K(t, x_1) \le 3 K(t, u)` for every
+$`t > 0`. -/
 private theorem kFunctional_sndToSum_le_three_mul (ht : 0 < t) (hs : 0 < s)
     (h : C.fstToSum x₀ + C.sndToSum x₁ = u) (hx : ‖x₀‖ + s * ‖x₁‖ ≤ 2 * C.kFunctional s u) :
     C.kFunctional t (C.sndToSum x₁) ≤ 3 * C.kFunctional t u := by
@@ -118,16 +128,16 @@ private theorem kFunctional_sndToSum_le_three_mul (ht : 0 < t) (hs : 0 < s)
     linarith [kFunctional_add_le ht.le u (C.fstToSum (-x₀)), kFunctional_mono hs.le hst u,
       mul_nonneg hs.le (norm_nonneg x₁)]
 
-/-- The `X₁`-part of a decomposition `u = x₀ + x₁` with `‖x₀‖ + s ‖x₁‖ ≤ 2 K(s, u)` satisfies
-`s K(t, x₁) ≤ 2 t K(s, u)`. -/
+/-- The {lean}`X₁`-part of a decomposition $`u = x_0 + x_1` with
+$`\|x_0\| + s \|x_1\| \le 2 K(s, u)` satisfies $`s K(t, x_1) \le 2 t K(s, u)`. -/
 private theorem mul_kFunctional_sndToSum_le (ht : 0 < t) (hs : 0 < s)
     (hx : ‖x₀‖ + s * ‖x₁‖ ≤ 2 * C.kFunctional s u) :
     s * C.kFunctional t (C.sndToSum x₁) ≤ 2 * t * C.kFunctional s u := by
   nlinarith [mul_le_mul_of_nonneg_left (C.kFunctional_sndToSum_le ht.le x₁) hs.le,
     mul_le_mul_of_nonneg_left hx ht.le, mul_nonneg ht.le (norm_nonneg x₀)]
 
-/-- Two decompositions `u = a₀ + a₁ = b₀ + b₁` give the element `a₁ - b₁ = b₀ - a₀` of the
-intersection, and `u - (b₀ - a₀) = a₀ + b₁`. -/
+/-- Two decompositions $`u = a_0 + a_1 = b_0 + b_1` give the element $`a_1 - b_1 = b_0 - a_0` of the
+intersection, and $`u - (b_0 - a_0) = a_0 + b_1`. -/
 private theorem exists_inter_sub_eq {a₀ b₀ : X₀} {a₁ b₁ : X₁}
     (ha : C.fstToSum a₀ + C.sndToSum a₁ = u) (hb : C.fstToSum b₀ + C.sndToSum b₁ = u) :
     ∃ w : C.inter, u - C.fstToSum (C.interFst w) = C.fstToSum a₀ + C.sndToSum b₁ := by
@@ -139,9 +149,9 @@ private theorem exists_inter_sub_eq {a₀ b₀ : X₀} {a₁ b₁ : X₁}
   rw [interFst_apply, map_sub, ← hb]
   abel
 
-/-- If `t ^ (-θ) K(t, u) ≤ η` for `0 < t ≤ s`, then the `X₀`-part of a decomposition
-`u = x₀ + x₁` with `‖x₀‖ + s ‖x₁‖ ≤ 2 K(s, u)` satisfies `t ^ (-θ) K(t, x₀) ≤ 3 η` for all
-`t > 0`. -/
+/-- If $`t^{-\theta} K(t, u) \le \eta` for $`0 < t \le s`, then the {lean}`X₀`-part of a
+decomposition $`u = x_0 + x_1` with $`\|x_0\| + s \|x_1\| \le 2 K(s, u)` satisfies
+$`t^{-\theta} K(t, x_0) \le 3 \eta` for all $`t > 0`. -/
 private theorem rpow_mul_kFunctional_fstToSum_le (hθ : 0 ≤ θ) (hs : 0 < s) {η : ℝ}
     (h : C.fstToSum x₀ + C.sndToSum x₁ = u) (hx : ‖x₀‖ + s * ‖x₁‖ ≤ 2 * C.kFunctional s u)
     (hη : ∀ t, 0 < t → t ≤ s → t ^ (-θ) * C.kFunctional t u ≤ η) (ht : 0 < t) :
@@ -158,8 +168,9 @@ private theorem rpow_mul_kFunctional_fstToSum_le (hθ : 0 ≤ θ) (hs : 0 < s) {
     linarith [hη s hs le_rfl, mul_nonneg (Real.rpow_nonneg hs.le (-θ))
       (kFunctional_nonneg (C := C) hs.le (u := u))]
 
-/-- If `t ^ (-θ) K(t, u) ≤ η` for `t ≥ s`, then the `X₁`-part of a decomposition `u = x₀ + x₁`
-with `‖x₀‖ + s ‖x₁‖ ≤ 2 K(s, u)` satisfies `t ^ (-θ) K(t, x₁) ≤ 3 η` for all `t > 0`. -/
+/-- If $`t^{-\theta} K(t, u) \le \eta` for $`t \ge s`, then the {lean}`X₁`-part of a decomposition
+$`u = x_0 + x_1` with $`\|x_0\| + s \|x_1\| \le 2 K(s, u)` satisfies
+$`t^{-\theta} K(t, x_1) \le 3 \eta` for all $`t > 0`. -/
 private theorem rpow_mul_kFunctional_sndToSum_le (hθ : θ ≤ 1) (hs : 0 < s) {η : ℝ}
     (h : C.fstToSum x₀ + C.sndToSum x₁ = u) (hx : ‖x₀‖ + s * ‖x₁‖ ≤ 2 * C.kFunctional s u)
     (hη : ∀ t, s ≤ t → t ^ (-θ) * C.kFunctional t u ≤ η) (ht : 0 < t) :
@@ -187,9 +198,9 @@ private theorem rpow_mul_kFunctional_sndToSum_le (hθ : θ ≤ 1) (hs : 0 < s) {
 
 /-! ### Dominated convergence -/
 
-/-- **Dominated convergence for the `K`-method norm.** For finite `q`, if the `K`-functionals of a
-family `v i` are dominated by a constant multiple of that of an element `u` of `(X₀, X₁)_{θ,q}`,
-and tend to `0` for every `t > 0`, then `‖v i‖_{θ,q} → 0`. -/
+/-- *Dominated convergence for the $`K`-method norm.* For finite {lean}`q`, if the $`K`-functionals
+of a family $`v(i)` are dominated by a constant multiple of that of an element {lean}`u` of
+$`(X_0, X_1)_{\theta,q}`, and tend to $`0` for every $`t > 0`, then $`\|v i\|_{\theta,q} \to 0`. -/
 theorem tendsto_kMethodENorm_of_kFunctional_le {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {v : ι → C.SumSpace} {c : ℝ} (hq : q ≠ ∞)
     (hu : C.kMethodENorm θ q u ≠ ∞)
@@ -221,9 +232,9 @@ theorem tendsto_kMethodENorm_of_kFunctional_le {ι : Type*} {l : Filter ι}
   · filter_upwards [ae_pos_multHaar] with t ht
     simpa only [mul_zero, Pi.zero_apply] using (hlim t ht).const_mul (t ^ (-θ))
 
-/-! ### The limits at `0` and `∞` on the intersection -/
+/-! ### The limits at $`0` and $`\infty` on the intersection -/
 
-/-- For `x ∈ X₀ ∩ X₁` and `θ < 1`, `t ^ (-θ) K(t, x) → 0` as `t → 0`. -/
+/-- For $`x \in X_0 \cap X_1` and $`\theta < 1`, $`t^{-\theta} K(t, x) \to 0` as $`t \to 0`. -/
 private theorem tendsto_rpow_neg_mul_kFunctional_interFst_nhdsGT_zero (hθ : θ < 1)
     (x : C.inter) :
     Tendsto (fun t => t ^ (-θ) * C.kFunctional t (C.fstToSum (C.interFst x))) (𝓝[>] 0)
@@ -241,7 +252,7 @@ private theorem tendsto_rpow_neg_mul_kFunctional_interFst_nhdsGT_zero (hθ : θ 
       _ ≤ t ^ (-θ) * (t * ‖x‖) := by gcongr; exact min_le_right _ _
       _ = t ^ (1 - θ) * ‖x‖ := by rw [← neg_add_eq_sub, Real.rpow_add_one ht.ne', mul_assoc]
 
-/-- For `x ∈ X₀ ∩ X₁` and `θ > 0`, `t ^ (-θ) K(t, x) → 0` as `t → ∞`. -/
+/-- For $`x \in X_0 \cap X_1` and $`\theta > 0`, $`t^{-\theta} K(t, x) \to 0` as $`t \to \infty`. -/
 private theorem tendsto_rpow_neg_mul_kFunctional_interFst_atTop (hθ : 0 < θ) (x : C.inter) :
     Tendsto (fun t => t ^ (-θ) * C.kFunctional t (C.fstToSum (C.interFst x))) atTop (𝓝 0) := by
   have h' := (tendsto_rpow_neg_atTop hθ).mul_const ‖x‖
@@ -261,8 +272,8 @@ namespace KMethodSpace
 
 variable [T1Space V] [Fact (1 ≤ q)]
 
-/-- Comparison of the weighted `K`-functionals of two elements:
-`t ^ (-θ) K(t, u) ≤ t ^ (-θ) K(t, v) + c_{θ,q}⁻¹ ‖u - v‖_{θ,q}`. -/
+/-- Comparison of the weighted $`K`-functionals of two elements:
+$`t^{-\theta} K(t, u) \le t^{-\theta} K(t, v) + c_{\theta,q}^{-1} \|u - v\|_{\theta,q}`. -/
 private theorem rpow_mul_kFunctional_le_add (u v : C.KMethodSpace θ q) (ht : 0 < t) :
     t ^ (-θ) * C.kFunctional t (toSumₗ u) ≤
       t ^ (-θ) * C.kFunctional t (toSumₗ v) + (kMethodConst θ q).toReal⁻¹ * ‖u - v‖ := by
@@ -273,8 +284,9 @@ private theorem rpow_mul_kFunctional_le_add (u v : C.KMethodSpace θ q) (ht : 0 
   have := mul_le_mul_of_nonneg_left h₁ (Real.rpow_nonneg ht.le (-θ))
   linarith
 
-/-- A limit condition `t ^ (-θ) K(t, x) → 0` along a filter of positive parameters, satisfied by
-the elements of `X₀ ∩ X₁`, passes to the closure of `X₀ ∩ X₁` in `(X₀, X₁)_{θ,q}`. -/
+/-- A limit condition $`t^{-\theta} K(t, x) \to 0` along a filter of positive parameters, satisfied
+by the elements of $`X_0 \cap X_1`, passes to the closure of $`X_0 \cap X_1` in
+$`(X_0, X_1)_{\theta,q}`. -/
 private theorem tendsto_of_mem_closure {l : Filter ℝ} (hl : ∀ᶠ t in l, 0 < t)
     (hθ : θ ∈ Ioo 0 1) {u : C.KMethodSpace θ q}
     (hu : u ∈ closure (range (ofInter θ q hθ)))
@@ -297,10 +309,10 @@ private theorem tendsto_of_mem_closure {l : Filter ℝ} (hl : ∀ᶠ t in l, 0 <
   rw [abs_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le))]
   linarith [(abs_lt.1 hxt).2]
 
-/-- On the closure of `X₀ ∩ X₁` in `(X₀, X₁)_{θ,q}`, `t ^ (-θ) K(t, u) → 0` both as `t → 0` and
-as `t → ∞`. For `q = ∞` these conditions characterize the closure
-(`mem_closure_range_ofInter_top_iff`); for `q < ∞` the closure is the whole space
-(`denseRange_ofInter`). -/
+/-- On the closure of $`X_0 \cap X_1` in $`(X_0, X_1)_{\theta,q}`, $`t^{-\theta} K(t, u) \to 0` both
+as $`t \to 0` and as $`t \to \infty`. For $`q = \infty` these conditions characterize the closure
+({forward}`mem_closure_range_ofInter_top_iff`); for $`q < \infty` the closure is the whole space
+({forward}`denseRange_ofInter`). -/
 theorem tendsto_of_mem_closure_range_ofInter (hθ : θ ∈ Ioo 0 1) {u : C.KMethodSpace θ q}
     (hu : u ∈ closure (range (ofInter θ q hθ))) :
     Tendsto (fun t => t ^ (-θ) * C.kFunctional t (toSumₗ u)) (𝓝[>] 0) (𝓝 0) ∧
@@ -310,8 +322,8 @@ theorem tendsto_of_mem_closure_range_ofInter (hθ : θ ∈ Ioo 0 1) {u : C.KMeth
     tendsto_of_mem_closure (eventually_gt_atTop 0) hθ hu
       (tendsto_rpow_neg_mul_kFunctional_interFst_atTop hθ.1)⟩
 
-/-- For finite `q`, the `X₀`-parts of near-optimal decompositions of `u` at `s` tend to `0` in
-`(X₀, X₁)_{θ,q}` as `s → 0`. -/
+/-- For finite {lean}`q`, the {lean}`X₀`-parts of near-optimal decompositions of {lean}`u` at $`s`
+tend to $`0` in $`(X_0, X_1)_{\theta,q}` as $`s \to 0`. -/
 private theorem tendsto_kMethodENorm_fstToSum_nhdsGT_zero (hθ : 0 < θ) (hq : q ≠ ∞)
     (u : C.KMethodSpace θ q) {a₀ : ℝ → X₀} {a₁ : ℝ → X₁}
     (ha : ∀ s, 0 < s → C.fstToSum (a₀ s) + C.sndToSum (a₁ s) = toSumₗ u)
@@ -330,8 +342,8 @@ private theorem tendsto_kMethodENorm_fstToSum_nhdsGT_zero (hθ : 0 < θ) (hq : q
     linarith [C.kFunctional_fstToSum_le ht.le (a₀ s), kFunctional_le_rpow_mul u hs,
       hle s hs, mul_nonneg hs.le (norm_nonneg (a₁ s))]
 
-/-- For finite `q`, the `X₁`-parts of near-optimal decompositions of `u` at `s` tend to `0` in
-`(X₀, X₁)_{θ,q}` as `s → ∞`. -/
+/-- For finite {lean}`q`, the {lean}`X₁`-parts of near-optimal decompositions of {lean}`u` at $`s`
+tend to $`0` in $`(X_0, X_1)_{\theta,q}` as $`s \to \infty`. -/
 private theorem tendsto_kMethodENorm_sndToSum_atTop (hθ : θ < 1) (hq : q ≠ ∞)
     (u : C.KMethodSpace θ q) {a₀ : ℝ → X₀} {a₁ : ℝ → X₁}
     (ha : ∀ s, 0 < s → C.fstToSum (a₀ s) + C.sndToSum (a₁ s) = toSumₗ u)
@@ -357,8 +369,8 @@ private theorem tendsto_kMethodENorm_sndToSum_atTop (hθ : θ < 1) (hq : q ≠ �
           mul_le_mul_of_nonneg_left (kFunctional_le_rpow_mul u hs) (by positivity)
       _ = s * (2 * t * (s ^ (-(1 - θ)) * M)) := by rw [hsθ]; ring
 
-/-- **Density of the intersection** (Bergh–Löfström, Theorem 3.4.2(b)). For `0 < θ < 1` and
-`q < ∞`, `X₀ ∩ X₁` is dense in the real interpolation space `(X₀, X₁)_{θ,q}`. -/
+/-- *Density of the intersection* (Bergh–Löfström, Theorem 3.4.2(b)). For $`0 < \theta < 1` and
+$`q < \infty`, $`X_0 \cap X_1` is dense in the real interpolation space $`(X_0, X_1)_{\theta,q}`. -/
 theorem denseRange_ofInter (hθ : θ ∈ Ioo 0 1) (hq : q ≠ ∞) :
     DenseRange (ofInter θ q hθ : C.inter → C.KMethodSpace θ q) := by
   intro u
@@ -381,9 +393,10 @@ theorem denseRange_ofInter (hθ : θ ∈ Ioo 0 1) (hq : q ≠ ∞) :
     _ = ENNReal.ofReal δ := by
         rw [← ENNReal.ofReal_add (half_pos hδ).le (half_pos hδ).le, add_halves]
 
-/-- **The closure of the intersection for `q = ∞`** (Bergh–Löfström, Theorem 3.4.2(c)). For
-`0 < θ < 1`, an element `u` of `(X₀, X₁)_{θ,∞}` lies in the closure of `X₀ ∩ X₁` exactly when
-`t ^ (-θ) K(t, u) → 0` both as `t → 0` and as `t → ∞`. -/
+/-- *The closure of the intersection for $`q = \infty`* (Bergh–Löfström, Theorem 3.4.2(c)). For
+$`0 < \theta < 1`, an element {lean}`u` of $`(X_0, X_1)_{\theta,\infty}` lies in the closure of
+$`X_0 \cap X_1` exactly when $`t^{-\theta} K(t, u) \to 0` both as $`t \to 0` and as $`t \to \infty`.
+-/
 theorem mem_closure_range_ofInter_top_iff (hθ : θ ∈ Ioo 0 1) {u : C.KMethodSpace θ ∞} :
     u ∈ closure (range (ofInter θ ∞ hθ)) ↔
       Tendsto (fun t => t ^ (-θ) * C.kFunctional t (toSumₗ u)) (𝓝[>] 0) (𝓝 0) ∧
@@ -423,15 +436,15 @@ theorem mem_closure_range_ofInter_top_iff (hθ : θ ∈ Ioo 0 1) {u : C.KMethodS
       rpow_mul_kFunctional_sndToSum_le hθ.2.le hR (ha _ hR) (hle _ hR) hf₁ ht]
   exact (ENNReal.toReal_le_of_le_ofReal (by positivity) hbound).trans_lt (by linarith)
 
-/-- For `0 < θ < 1` and `q < ∞`, every `u ∈ (X₀, X₁)_{θ,q}` satisfies `t ^ (-θ) K(t, u) → 0` as
-`t → 0`. -/
+/-- For $`0 < \theta < 1` and $`q < \infty`, every $`u \in (X_0, X_1)_{\theta,q}` satisfies
+$`t^{-\theta} K(t, u) \to 0` as $`t \to 0`. -/
 theorem tendsto_rpow_neg_mul_kFunctional_nhdsGT_zero (hθ : θ ∈ Ioo 0 1) (hq : q ≠ ∞)
     (u : C.KMethodSpace θ q) :
     Tendsto (fun t => t ^ (-θ) * C.kFunctional t (toSumₗ u)) (𝓝[>] 0) (𝓝 0) :=
   (tendsto_of_mem_closure_range_ofInter hθ (denseRange_ofInter hθ hq u)).1
 
-/-- For `0 < θ < 1` and `q < ∞`, every `u ∈ (X₀, X₁)_{θ,q}` satisfies `t ^ (-θ) K(t, u) → 0` as
-`t → ∞`. -/
+/-- For $`0 < \theta < 1` and $`q < \infty`, every $`u \in (X_0, X_1)_{\theta,q}` satisfies
+$`t^{-\theta} K(t, u) \to 0` as $`t \to \infty`. -/
 theorem tendsto_rpow_neg_mul_kFunctional_atTop (hθ : θ ∈ Ioo 0 1) (hq : q ≠ ∞)
     (u : C.KMethodSpace θ q) :
     Tendsto (fun t => t ^ (-θ) * C.kFunctional t (toSumₗ u)) atTop (𝓝 0) :=

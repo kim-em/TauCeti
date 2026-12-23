@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import TauCeti.Analysis.Normed.Lp.Basic
 public import TauCeti.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hahn–Banach extension along linear isometries and seminorm norming functionals
@@ -16,11 +19,11 @@ A continuous functional extends along a linear isometric embedding without chang
 This form of Hahn–Banach allows the embedded space to be given by a map rather than a submodule,
 for example when comparing injective tensor norms in different ambient spaces.
 
-The construction applies Mathlib's `exists_extension_norm_eq` to the range of the embedding.
+The construction applies Mathlib's {name}`exists_extension_norm_eq` to the range of the embedding.
 Applying the scalar extension theorem coordinatewise also extends operators into scalar-valued
-`ℓ∞` without increasing their norm. For any `RCLike` seminorm `p`, equipping the space with the
-induced seminormed structure yields a linear functional attaining `p a` and dominated by `p`
-(`Seminorm.exists_dual_apply_eq_and_norm_le`).
+$`\ell^\infty` without increasing their norm. For any {name}`RCLike` seminorm $`p`, equipping the
+space with the induced seminormed structure yields a linear functional attaining $`p(a)` and
+dominated by $`p` ({forward}`Seminorm.exists_dual_apply_eq_and_norm_le`).
 -/
 
 public section
@@ -32,7 +35,7 @@ namespace Submodule
 variable {𝕜 X ι : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
   [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- An operator into scalar-valued `ℓ∞` extends from any subspace with the same norm. -/
+/-- An operator into scalar-valued $`\ell^\infty` extends from any subspace with the same norm. -/
 theorem exists_extension_lpInfty (M : Submodule 𝕜 X)
     (f : M →L[𝕜] lp (fun _ : ι ↦ 𝕜) ∞) :
     ∃ g : X →L[𝕜] lp (fun _ : ι ↦ 𝕜) ∞,
@@ -101,9 +104,9 @@ end LinearIsometry
 
 namespace Seminorm
 
-/-- **Hahn–Banach norming functional for a seminorm.** For any `RCLike` seminorm `p` on a vector
-space `E` and any `a : E`, there exists a linear functional `g : Module.Dual 𝕜 E` such that
-`g a = p a` and `‖g y‖ ≤ p y` for all `y : E`. -/
+/-- *Hahn–Banach norming functional for a seminorm.* For any {name}`RCLike` seminorm {lean}`p` on a
+vector space {lean}`E` and any $`a : E`, there exists a linear functional $`g` in
+{lean}`Module.Dual 𝕜 E` such that $`g(a) = p(a)` and $`\|g y\| \le p y` for all $`y : E`. -/
 theorem exists_dual_apply_eq_and_norm_le {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
     (p : Seminorm 𝕜 E) (a : E) :
     ∃ g : Module.Dual 𝕜 E, g a = (p a : 𝕜) ∧ ∀ y, ‖g y‖ ≤ p y := by

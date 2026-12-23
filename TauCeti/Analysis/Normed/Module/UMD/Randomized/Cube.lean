@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Basic
 public import TauCeti.Probability.Martingale.PaleyWalsh.Randomized
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal randomized bounds on finite sign cubes
 
-`TauCeti.UMD.CubeRandomBound` tests either direction of the comparison between a
-Paley–Walsh sum and its independent real-sign randomization on the uniform finite cube.
-The two optimal constants `betaCubeRandom E true p` and `betaCubeRandom E false p`
-are kept separate. These are dyadic constants; no equality with the individual
-weighted finite-probability constants is asserted.
+{forward}`TauCeti.UMD.CubeRandomBound` tests either direction of the comparison between a
+Paley–Walsh sum and its independent real-sign randomization on the uniform finite cube. The two
+optimal constants $`\operatorname{betaCubeRandom}(E, \mathrm{true}, p)` and
+$`\operatorname{betaCubeRandom}(E, \mathrm{false}, p)` are kept separate. These are dyadic
+constants; no equality with the individual weighted finite-probability constants is asserted.
 
 Every finite upper bound on either optimal constant is admissible. Each randomized
 constant is bounded by the deterministic phase constant over any normed scalar field. The
@@ -26,12 +29,12 @@ additive seminormed space, so the real-sign converse on complex spaces uses rest
 real scalars.
 
 The optimal-constant construction and finite-attainment proof are adapted from
-`TauCeti.UMD.beta` and `TauCeti.UMD.cubeBound_iff_beta_le` in
-`TauCeti.Analysis.Normed.Module.UMD.Basic`.
+{name}`TauCeti.UMD.beta` and {name}`TauCeti.UMD.cubeBound_iff_beta_le` in
+{module}`TauCeti.Analysis.Normed.Module.UMD.Basic`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 282–286.
 -/
 
@@ -46,7 +49,7 @@ namespace TauCeti.UMD
 
 variable (E : Type*) [SeminormedAddCommGroup E]
 
-/-- An upper (`true`) or lower (`false`) randomized bound, tested on all zero-start
+/-- An upper ({name}`true`) or lower ({name}`false`) randomized bound, tested on all zero-start
 Paley–Walsh paths on uniform finite cubes. The auxiliary randomization always uses real signs,
 including when the fibre is complex. -/
 def CubeRandomBound (upper : Bool) (p : ℝ≥0∞) (C : ℝ≥0) : Prop :=

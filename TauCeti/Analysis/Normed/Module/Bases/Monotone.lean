@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Bases.Map
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone renorming of a Schauder basis
 
-The norm `x ↦ sup n, ‖b.proj n x‖` is equivalent to the original norm of a Banach
-space with Schauder basis `b`. In this norm the initial basis projections are
-contractions, so the norms of the initial partial sums of each expansion increase
-monotonically to the norm of its sum.
+The norm $`x \mapsto \sup_n \|\operatorname{proj}_n(b)(x)\|` is equivalent to the original norm of a
+Banach space with Schauder basis $`b`. In this norm the initial basis projections are contractions,
+so the norms of the initial partial sums of each expansion increase monotonically to the norm of its
+sum.
 
-`SchauderBasis.MonotoneRenorm` carries this norm, and `monotoneRenormEquiv` identifies
-it with the original space by a bounded linear equivalence. The transported basis
-`monotoneBasis` retains the original coordinates and conditional summation filter.
-The norm comparison loses at most the original basis constant.
+{forward}`SchauderBasis.MonotoneRenorm` carries this norm, and
+{forward (full := SchauderBasis.monotoneRenormEquiv)}`monotoneRenormEquiv` identifies it with the
+original space by a bounded linear equivalence. The transported basis
+{forward (full := SchauderBasis.monotoneBasis)}`monotoneBasis` retains the original coordinates and
+conditional summation filter. The norm comparison loses at most the original basis constant.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section

@@ -10,20 +10,24 @@ public import Mathlib.Analysis.RCLike.Basic
 
 import Mathlib.Topology.Algebra.Module.Star
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint elements of a ball in the closure of a star-closed submodule
 
-In a normed space over `ℝ` or `ℂ` with a continuous involution, the self-adjoint elements of norm
-at most `r` of the norm closure of a star-closed submodule `s`, such as a star subalgebra, are
-exactly the norm limits of self-adjoint elements of norm at most `r` of `s`
-(`TauCeti.closure_inter_selfAdjoint_inter_closedBall`). The continuous map taking the real part
-`selfAdjointPart ℝ a` of `a` and then the radial retraction `TauCeti.radialRetraction r` onto the
-closed ball of radius `r` sends `s` into its self-adjoint elements of norm at most `r` and fixes
-every self-adjoint element of norm at most `r`.
+In a normed space over $`\mathbb{R}` or $`\mathbb{C}` with a continuous involution, the self-adjoint
+elements of norm at most $`r` of the norm closure of a star-closed submodule $`s`, such as a star
+subalgebra, are exactly the norm limits of self-adjoint elements of norm at most $`r` of $`s`
+({forward}`TauCeti.closure_inter_selfAdjoint_inter_closedBall`). The continuous map taking the real
+part $`\operatorname{selfAdjointPart}(\mathbb{R}, a)` of $`a` and then the radial retraction
+{name}`TauCeti.radialRetraction` applied to $`r` onto the closed ball of radius $`r` sends $`s` into
+its self-adjoint elements of norm at most $`r` and fixes every self-adjoint element of norm at most
+$`r`.
 
-This lets an approximation by elements of the norm closure of a star subalgebra `S`, such as the
-continuous functional calculus of elements of `S`, be replaced by one through elements of `S`
+This lets an approximation by elements of the norm closure of a star subalgebra $`S`, such as the
+continuous functional calculus of elements of $`S`, be replaced by one through elements of $`S`
 itself without losing self-adjointness or the norm bound; the Kaplansky density theorem uses it
 this way.
 -/
@@ -40,8 +44,9 @@ variable {𝕜 A S : Type*} [RCLike 𝕜] [NormedAddCommGroup A] [StarAddMonoid 
 
 variable (𝕜) in
 include 𝕜 in
-/-- The closure of the self-adjoint elements of norm at most `r` of a star-closed `𝕜`-submodule
-`s` is the set of self-adjoint elements of norm at most `r` of the closure of `s`. -/
+/-- The closure of the self-adjoint elements of norm at most {lean}`r` of a star-closed
+{lean}`𝕜`-submodule {lean}`s` is the set of self-adjoint elements of norm at most {lean}`r` of the
+closure of {lean}`s`. -/
 theorem closure_inter_selfAdjoint_inter_closedBall (s : S) (r : ℝ) :
     closure ((s : Set A) ∩ selfAdjoint A ∩ closedBall 0 r) =
       closure (s : Set A) ∩ selfAdjoint A ∩ closedBall 0 r := by

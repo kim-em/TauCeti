@@ -7,23 +7,28 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Secondary-exponent embeddings for the real method
 
 The real interpolation spaces increase with their secondary exponent:
-`(X₀, X₁)_{θ,p} ⊆ (X₀, X₁)_{θ,q}` when `1 ≤ p ≤ q`, including `q = ∞`.
-Unlike the usual finite-measure comparison, this holds for the infinite measure `dt / t`.
-The decisive estimate bounds every value of `t ^ (-θ) K(t,u)` by the interpolation norm.
+$`(X_0, X_1)_{\theta,p} \subseteq (X_0, X_1)_{\theta,q}` when $`1 \le p \le q`, including
+$`q = \infty`. Unlike the usual finite-measure comparison, this holds for the infinite measure
+$`dt / t`. The decisive estimate bounds every value of $`t^{-\theta} K(t,u)` by the interpolation
+norm.
 
-`KMethodSpace.inclusion` is the continuous linear inclusion, with a bound independent of the
-couple and the target exponent. It preserves the underlying element of the sum space. On the sum
-space itself the same bound reads `‖u‖_{θ,q} ≤ max 1 c_{θ,p}⁻¹ ‖u‖_{θ,p}`
-(`kMethodENorm_le_ofReal_mul_kMethodENorm`).
+{forward (full := TauCeti.CompatibleCouple.KMethodSpace.inclusion)}`KMethodSpace.inclusion` is the
+continuous linear inclusion, with a bound independent of the couple and the target exponent. It
+preserves the underlying element of the sum space. On the sum space itself the same bound reads
+$`\|u\|_{\theta,q} \le \max 1 c_{\theta,p}^{-1} \|u\|_{\theta,p}`
+({forward (full := TauCeti.CompatibleCouple.kMethodENorm_le_ofReal_mul_kMethodENorm)}`kMethodENorm_le_ofReal_mul_kMethodENorm`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976,
   §3.4, Theorem 3.4.1.
 -/
 
@@ -39,8 +44,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {θ t : ℝ} {p q : ℝ≥0∞}
 
-/-- Every weighted value of the `K`-functional is bounded by its real-method norm divided by
-`c_{θ,p}`. This is the pointwise estimate behind secondary-exponent embeddings. -/
+/-- Every weighted value of the $`K`-functional is bounded by its real-method norm divided by
+$`c_{\theta,p}`. This is the pointwise estimate behind secondary-exponent embeddings. -/
 theorem kMethodConst_mul_ofReal_rpow_kFunctional_le (ht : 0 < t) (u : C.SumSpace) :
     kMethodConst θ p * ENNReal.ofReal (t ^ (-θ) * C.kFunctional t u) ≤
       C.kMethodENorm θ p u := by
@@ -78,8 +83,8 @@ namespace KMethodSpace
 
 variable [T1Space V] [Fact (1 ≤ p)]
 
-/-- The weighted `K`-functional of an interpolation-space element is bounded everywhere on
-`(0,∞)`, not merely almost everywhere. -/
+/-- The weighted $`K`-functional of an interpolation-space element is bounded everywhere on
+$`(0,\infty)`, not merely almost everywhere. -/
 theorem rpow_mul_kFunctional_le_norm (u : C.KMethodSpace θ p) (ht : 0 < t) :
     t ^ (-θ) * C.kFunctional t (toSumₗ u) ≤ (kMethodConst θ p).toReal⁻¹ * ‖u‖ := by
   have hp : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
@@ -96,15 +101,15 @@ theorem rpow_mul_kFunctional_le_norm (u : C.KMethodSpace θ p) (ht : 0 < t) :
     simpa [ENNReal.toReal_mul, ENNReal.toReal_ofReal
       (mul_nonneg (Real.rpow_nonneg ht.le _) (kFunctional_nonneg ht.le))] using this
 
-/-- The `K`-functional of an interpolation-space element grows at most like `t ^ θ`:
-`K(t, u) ≤ t ^ θ c_{θ,p}⁻¹ ‖u‖_{θ,p}` for every `t > 0`. -/
+/-- The $`K`-functional of an interpolation-space element grows at most like $`t^{\theta}`:
+$`K(t, u) \le t^{\theta} c_{\theta,p}^{-1} \|u\|_{\theta,p}` for every $`t > 0`. -/
 theorem kFunctional_le_rpow_mul (u : C.KMethodSpace θ p) (ht : 0 < t) :
     C.kFunctional t (toSumₗ u) ≤ t ^ θ * ((kMethodConst θ p).toReal⁻¹ * ‖u‖) := by
   have h := rpow_mul_kFunctional_le_norm u ht
   rwa [Real.rpow_neg ht.le, inv_mul_le_iff₀ (Real.rpow_pos_of_pos ht θ)] at h
 
 /-- Increasing the secondary exponent multiplies the real-method norm by at most
-`max 1 c_{θ,p}⁻¹`. The constant is independent of the target exponent and the couple. -/
+$`\max 1 c_{\theta,p}^{-1}`. The constant is independent of the target exponent and the couple. -/
 theorem kMethodENorm_toSum_le (hpq : p ≤ q) (u : C.KMethodSpace θ p) :
     C.kMethodENorm θ q (toSumₗ u) ≤
       ENNReal.ofReal (max 1 (kMethodConst θ p).toReal⁻¹ * ‖u‖) := by
@@ -152,7 +157,7 @@ theorem inclusion_injective [Fact (1 ≤ q)] (hpq : p ≤ q) :
   simpa using congrArg toSumₗ h
 
 /-- The secondary-exponent inclusion has the couple-independent norm bound
-`max 1 c_{θ,p}⁻¹`. -/
+$`\max 1 c_{\theta,p}^{-1}`. -/
 theorem norm_inclusion_le [Fact (1 ≤ q)] (hpq : p ≤ q) (u : C.KMethodSpace θ p) :
     ‖inclusion hpq u‖ ≤ max 1 (kMethodConst θ p).toReal⁻¹ * ‖u‖ := by
   rw [norm_def, toSumₗ_inclusion]
@@ -174,9 +179,9 @@ theorem inclusion_comp {r : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ r)]
 
 end KMethodSpace
 
-/-- Increasing the secondary exponent multiplies the `K`-method norm of an element of the sum
-space by at most `max 1 c_{θ,p}⁻¹`; this is `KMethodSpace.kMethodENorm_toSum_le` stated on the
-sum space, where an element of infinite norm makes the bound trivial. -/
+/-- Increasing the secondary exponent multiplies the $`K`-method norm of an element of the sum space
+by at most $`\max 1 c_{\theta,p}^{-1}`; this is {name}`KMethodSpace.kMethodENorm_toSum_le` stated on
+the sum space, where an element of infinite norm makes the bound trivial. -/
 theorem kMethodENorm_le_ofReal_mul_kMethodENorm [T1Space V] [Fact (1 ≤ p)] (hpq : p ≤ q)
     (u : C.SumSpace) :
     C.kMethodENorm θ q u ≤

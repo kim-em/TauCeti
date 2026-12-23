@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform ultrametric bounds on tensor products
 

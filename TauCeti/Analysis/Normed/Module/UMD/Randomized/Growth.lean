@@ -11,30 +11,32 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.Kahane
 import TauCeti.Probability.Martingale.PaleyWalsh.SupNorm
 import Mathlib.Analysis.Normed.Lp.PiLp
 
+set_option doc.verso true
+
 /-!
 # Growth of randomized bounds on finite supremum-norm spaces
 
-The optimal upper dyadic randomized constant of the real supremum-norm space with `N`
-coordinates is at least `√(⌊log₂ N⌋ / 2) / 2`, for every exponent at least one, including
+The optimal upper dyadic randomized constant of the real supremum-norm space with $`N` coordinates
+is at least $`\sqrt{\lfloor\log_2 N\rfloor / 2} / 2`, for every exponent at least one, including
 infinity. The lower constant is at least
-`√⌊log₂ N⌋ / (2^(1/p) kahaneConst 2 p + 1)` at every finite exponent `p ≥ 1`.
-Both families of constants are unbounded with the dimension. These obstructions are useful
-when finite supremum-norm blocks are embedded into a space with a purported uniform
+$`\sqrt{\lfloor\log_2 N\rfloor} / (2^{1/p} \operatorname{kahaneConst}(2, p) + 1)` at every finite
+exponent $`p \ge 1`. Both families of constants are unbounded with the dimension. These obstructions
+are useful when finite supremum-norm blocks are embedded into a space with a purported uniform
 randomized bound.
 
-The binary witness from `TauCeti.Probability.Martingale.PaleyWalsh.SupNorm` has terminal norm
-at most two. Its independent randomization has a scalar random walk on the diagonal, whose
-mean absolute value is at least `√(n / 2)`. Padding with zero coordinates passes from binary
-leaf counts to arbitrary finite dimensions. For the lower randomized constant, use the
-alternating witness with terminal norm at least the depth. Its randomized norm grows at most
-as the square root of the depth: Lévy's inequality controls the scalar partial sums and
-Kahane's inequality compares their moments. Thus the lower constants also grow at least as the
-square root of the logarithm at every finite exponent at least one. No identification of individual
-dyadic and weighted finite-probability constants is used.
+The binary witness from {module}`TauCeti.Probability.Martingale.PaleyWalsh.SupNorm` has terminal
+norm at most two. Its independent randomization has a scalar random walk on the diagonal, whose mean
+absolute value is at least $`\sqrt{n / 2}`. Padding with zero coordinates passes from binary leaf
+counts to arbitrary finite dimensions. For the lower randomized constant, use the alternating
+witness with terminal norm at least the depth. Its randomized norm grows at most as the square root
+of the depth: Lévy's inequality controls the scalar partial sums and Kahane's inequality compares
+their moments. Thus the lower constants also grow at least as the square root of the logarithm at
+every finite exponent at least one. No identification of individual dyadic and weighted
+finite-probability constants is used.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2–4.3, pp. 294–309.
 -/
 
@@ -47,8 +49,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.UMD
 
-/-- On the real supremum-norm space with `2 ^ n` coordinates, every upper dyadic randomized
-bound at exponent at least one is at least `√(n / 2) / 2`. -/
+/-- On the real supremum-norm space with $`2^n` coordinates, every upper dyadic randomized
+bound at exponent at least one is at least $`\sqrt{n / 2} / 2`. -/
 theorem CubeRandomBound.sqrt_le_of_sup {n : ℕ} {p : ℝ≥0∞} {C : ℝ≥0}
     (h : CubeRandomBound ((Fin n → Bool) → ℝ) true p C) (hp : 1 ≤ p) :
     Real.sqrt (n / 2) / 2 ≤ C := by
@@ -111,7 +113,7 @@ theorem iSup_betaCubeRandom_sup_eq_top {p : ℝ≥0∞} (hp : 1 ≤ p) :
   have := Real.sq_sqrt (by positivity : 0 ≤ (n : ℝ) / 2)
   nlinarith [Real.sqrt_nonneg (n / 2)]
 
-/-- Every lower dyadic randomized bound on the real supremum-norm space with `2 ^ n`
+/-- Every lower dyadic randomized bound on the real supremum-norm space with $`2^n`
 coordinates grows at least as the square root of the depth, at every finite exponent
 at least one. The coefficient is explicit and depends only on the exponent. -/
 theorem CubeRandomBound.sqrt_le_mul_of_sup {n : ℕ} {p : ℝ} {C : ℝ≥0}

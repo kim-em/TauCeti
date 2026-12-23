@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.Difference.Lp.Decomposition
 public import TauCeti.Analysis.Normed.Module.UMD.Predictable.Martingale
 
+set_option doc.verso true
+
 /-!
 # The unconditional projection decomposition of a UMD martingale
 
@@ -19,11 +21,11 @@ infinite provided it is sigma-finite on the levels of the filtration.
 
 The subspace is represented by the closed span of the projection ranges; its identification
 with terminal-measurable functions is
-`MeasureTheory.Filtration.conditionalDifferenceProjectionFamily_closedSpan`.
+{name}`MeasureTheory.Filtration.conditionalDifferenceProjectionFamily_closedSpan`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.1–4.2, pp. 273–290.
 -/
 

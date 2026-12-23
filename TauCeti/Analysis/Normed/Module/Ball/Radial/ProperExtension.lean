@@ -12,44 +12,50 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper radial extension of a map from a closed ball
 
-Let `E` be a proper real seminormed space, `F` a real normed space, and `f : E → F` a map
-continuous on the closed ball of radius `r ≥ 0` about `x₀`. Suppose that on the sphere of radius
-`r` about `x₀` it stays at distance at least `δ > 0` from a point `y₀ : F`. Extending `f` radially
-about `y₀`, linearly in the distance from `x₀` along each ray,
+Let $`E` be a proper real seminormed space, $`F` a real normed space, and $`f : E \to F` a map
+continuous on the closed ball of radius $`r \ge 0` about $`x_0`. Suppose that on the sphere of
+radius $`r` about $`x_0` it stays at distance at least $`\delta > 0` from a point $`y_0 : F`.
+Extending $`f` radially about $`y_0`, linearly in the distance from $`x_0` along each ray,
 
-`g x = y₀ + (dist x x₀ - r + 1) • (f y - y₀)` for `dist x x₀ ≥ r`,
+$`g x = y_0 + (\operatorname{dist} x x_0 - r + 1) \cdot (f y - y_0)` for
+$`\operatorname{dist} x x_0 \ge r`,
 
-where `y = TauCeti.centeredRadialRetraction x₀ r x` is the point of the sphere chosen by the radial
-retraction: the point of the sphere on the ray from `x₀` through `x` when `dist x x₀ > 0`, and `x₀`
-when `dist x x₀ = 0` (which here forces `r = 0`). This gives a proper map `g : E → F` which
-agrees with `f` on the closed ball and stays at distance at least `δ` from `y₀` outside the open
-ball. The growth of `g` along the rays makes it proper.
-For `r = 0` the closed ball and the sphere both consist of the points at distance zero from `x₀`
-(just `{x₀}` when `E` is normed), `y` is always `x₀`, and
-`g x = y₀ + (dist x x₀ + 1) • (f x₀ - y₀)` runs out along the ray from `y₀` through `f x₀`.
+where $`y = ` {name}`TauCeti.centeredRadialRetraction` $`(x_0, r, x)` is the point of the sphere
+chosen by the radial retraction: the point of the sphere on the ray from $`x_0` through $`x` when
+$`\operatorname{dist} x x_0 > 0`, and $`x_0` when $`\operatorname{dist} x x_0 = 0` (which here
+forces $`r = 0`). This gives a proper map $`g : E \to F` which agrees with $`f` on the closed ball
+and stays at distance at least $`\delta` from $`y_0` outside the open ball. The growth of $`g` along
+the rays makes it proper. For $`r = 0` the closed ball and the sphere both consist of the points at
+distance zero from $`x_0` (just $`\{x_0\}` when $`E` is normed), $`y` is always $`x_0`, and
+$`g x = y_0 + (\operatorname{dist} x x_0 + 1) \cdot (f x_0 - y_0)` runs out along the ray from
+$`y_0` through $`f x_0`.
 
-For `r > 0` the closed ball is a neighbourhood of `x₀`, so `g` agrees with `f` near `x₀`. This is
-how a map defined near a point is replaced by a proper map with the same local behaviour there:
-when `E` and `F` are normed, oriented and of the same finite dimension, the proper map `g` has a
-degree, which can be computed by summing local indices over any finite fibre. For `r = 0` the
-theorem only says that `g` agrees with `f` at the points at distance zero from `x₀`.
+For $`r > 0` the closed ball is a neighbourhood of $`x_0`, so $`g` agrees with $`f` near $`x_0`.
+This is how a map defined near a point is replaced by a proper map with the same local behaviour
+there: when $`E` and $`F` are normed, oriented and of the same finite dimension, the proper map $`g`
+has a degree, which can be computed by summing local indices over any finite fibre. For $`r = 0` the
+theorem only says that $`g` agrees with $`f` at the points at distance zero from $`x_0`.
 
-When `x` is isolated in its fibre `f⁻¹(f x)` under a continuous map `f`, a small sphere about `x`
-stays at positive distance from `f x`, and the extension from the closed ball it bounds is a proper
-map agreeing with `f` near `x` whose fibre over `f x` is `{x}`
-(`ContinuousMap.exists_isProperMap_eventuallyEq_preimage_eq`).
+When $`x` is isolated in its fibre $`f^{-1}(f x)` under a continuous map $`f`, a small sphere about
+$`x` stays at positive distance from $`f(x)`, and the extension from the closed ball it bounds is a
+proper map agreeing with $`f` near $`x` whose fibre over $`f(x)` is $`\{x\}`
+({forward}`ContinuousMap.exists_isProperMap_eventuallyEq_preimage_eq`).
 
 ## Main results
 
-* `ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`: the proper radial extension.
-* `Set.EqOn.preimage_singleton_eq_of_le_norm_sub`: its fibre over a point within `δ` of `y₀` is the
-  set of solutions in the open ball.
-* `ContinuousMap.exists_isProperMap_eventuallyEq_preimage_eq`: a map with `x` isolated in its fibre
-  agrees near `x` with a proper map whose fibre over `f x` is `{x}`.
+* {forward}`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`: the proper radial
+  extension.
+* {forward}`Set.EqOn.preimage_singleton_eq_of_le_norm_sub`: its fibre over a point within $`\delta`
+  of $`y_0` is the set of solutions in the open ball.
+* {forward}`ContinuousMap.exists_isProperMap_eventuallyEq_preimage_eq`: a map with $`x` isolated in
+  its fibre agrees near $`x` with a proper map whose fibre over $`f(x)` is $`\{x\}`.
 -/
 
 public section
@@ -59,10 +65,10 @@ open Metric Set TauCeti
 variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Proper radial extension.** If `f` is continuous on the closed ball of radius `r ≥ 0` about
-`x₀` and stays at distance at least `δ > 0` from `y₀` on the sphere of radius `r` about `x₀`, then
-`f` agrees on the closed ball with a proper continuous map `g` which stays at distance at least `δ`
-from `y₀` outside the open ball. -/
+/-- *Proper radial extension.* If {lean}`f` is continuous on the closed ball of radius $`r \ge 0`
+about {lean}`x₀` and stays at distance at least $`\delta > 0` from {lean}`y₀` on the sphere of
+radius {lean}`r` about {lean}`x₀`, then {lean}`f` agrees on the closed ball with a proper continuous
+map $`g` which stays at distance at least {lean}`δ` from {lean}`y₀` outside the open ball. -/
 theorem ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub {f : E → F} {x₀ : E}
     {y₀ : F} {r δ : ℝ} (hf : ContinuousOn f (closedBall x₀ r)) (hr : 0 ≤ r) (hδ : 0 < δ)
     (hfδ : ∀ x ∈ sphere x₀ r, δ ≤ ‖f x - y₀‖) :
@@ -119,9 +125,10 @@ theorem ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub {f : E �
     · rw [centeredRadialRetraction_of_dist_pos_of_dist_le hpos (mem_closedBall.1 hx)]
 
 omit [NormedSpace ℝ E] [ProperSpace E] [NormedSpace ℝ F] in
-/-- **Fibres of an extension from a closed ball.** If `g` agrees with `f` on the closed ball of
-radius `r` about `x₀` and stays at distance at least `δ` from `y₀` outside the open ball, then its
-fibre over a point `y` within `δ` of `y₀` is the set of solutions of `f x = y` in the open ball. -/
+/-- *Fibres of an extension from a closed ball.* If {lean}`g` agrees with {lean}`f` on the closed
+ball of radius {lean}`r` about {lean}`x₀` and stays at distance at least {lean}`δ` from {lean}`y₀`
+outside the open ball, then its fibre over a point {lean}`y` within {lean}`δ` of {lean}`y₀` is the
+set of solutions of $`f(x) = y` in the open ball. -/
 theorem Set.EqOn.preimage_singleton_eq_of_le_norm_sub {f g : E → F} {x₀ : E} {y₀ y : F} {r δ : ℝ}
     (hgf : EqOn g f (closedBall x₀ r)) (hgout : ∀ x, r ≤ dist x x₀ → δ ≤ ‖g x - y₀‖)
     (hy : ‖y - y₀‖ < δ) : g ⁻¹' {y} = {x ∈ ball x₀ r | f x = y} := by
@@ -132,9 +139,9 @@ theorem Set.EqOn.preimage_singleton_eq_of_le_norm_sub {f g : E → F} {x₀ : E}
   exact ⟨hxb, (hgf (ball_subset_closedBall hxb)).symm.trans hx⟩
 
 open Filter Topology in
-/-- **Proper extension at an isolated point of a fibre.** If `x` is isolated in its fibre
-`f⁻¹(f x)` under a continuous map `f : E → F`, then `f` agrees near `x` with a proper continuous
-map `g : E → F` whose fibre over `f x` is `{x}`. -/
+/-- *Proper extension at an isolated point of a fibre.* If {lean}`x` is isolated in its fibre
+$`f^{-1}(f x)` under a continuous map $`f : E \to F`, then {lean}`f` agrees near {lean}`x` with a
+proper continuous map $`g : E \to F` whose fibre over {lean}`f x` is $`\{x\}`. -/
 theorem ContinuousMap.exists_isProperMap_eventuallyEq_preimage_eq {f : C(E, F)} {x : E}
     (hx : ∀ᶠ z in 𝓝[≠] x, f z ≠ f x) :
     ∃ g : C(E, F), IsProperMap g ∧ g =ᶠ[𝓝 x] f ∧ g ⁻¹' {f x} = {x} := by

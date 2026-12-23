@@ -13,78 +13,96 @@ import TauCeti.Analysis.Normed.Module.TensorProduct.Associator
 import TauCeti.Analysis.Normed.Module.TensorProduct.IntegralBilinearForm
 import TauCeti.Analysis.Normed.Module.TensorProduct.Series
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The approximation property and completed tensor products
 
-Let `E` and `F` be normed spaces over `ℝ` or `ℂ`. The elementary functionals
-`x ⊗ₜ y ↦ f x * g y`, for `f ∈ E*` and `g ∈ F*`, are bounded for the injective norm, so they
-factor through the contraction `E ⊗̂π F → E ⊗̂ε F`. This file proves Grothendieck's equivalences
-between the approximation property and the injectivity of this contraction:
+Let $`E` and $`F` be normed spaces over $`\mathbb{R}` or $`\mathbb{C}`. The elementary functionals
+$`x \otimes y \mapsto f(x) \cdot g(y)`, for $`f \in E^*` and $`g \in F^*`, are bounded for the
+injective norm, so they factor through the contraction
+$`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F`. This file proves Grothendieck's
+equivalences between the approximation property and the injectivity of this contraction:
 
-* if `E` or `F` has the approximation property, the elementary functionals separate the points of
-  `E ⊗̂π F`, so the contraction `E ⊗̂π F → E ⊗̂ε F` is injective;
-* conversely, a normed space `E` has the approximation property as soon as the tensor trace
-  `E* ⊗̂π E → 𝕜` vanishes on the kernel of `E* ⊗̂π E → E* ⊗̂ε E`, and in particular as soon as
-  `F ⊗̂π E → F ⊗̂ε E` is injective for `F = E*` (hence iff it is injective for every Banach space
-  `F`);
-* when `E` is a Banach space, `E` has the approximation property iff the canonical operator
-  `E* ⊗̂π E → (E →L[𝕜] E)` is injective, iff the tensor trace vanishes on its kernel (supplying
-  the hypothesis for `TauCeti.NuclearOperator.trace`), and iff every nuclear representation
-  `∑ n, f n v • x n = 0` (`∑ n, ‖f n‖ * ‖x n‖ < ∞`) of the zero operator has scalar trace
-  `∑ n, f n (x n) = 0`.
+* if $`E` or $`F` has the approximation property, the elementary functionals separate the points of
+  $`E \hat{\otimes}_\pi F`, so the contraction
+  $`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F` is injective;
+* conversely, a normed space $`E` has the approximation property as soon as the tensor trace
+  $`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of
+  $`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`, and in particular as soon as
+  $`F \hat{\otimes}_\pi E \to F \hat{\otimes}_\varepsilon E` is injective for $`F = E^*` (hence iff
+  it is injective for every Banach space $`F`);
+* when $`E` is a Banach space, $`E` has the approximation property iff the canonical operator from
+  $`E^* \hat{\otimes}_\pi E` to the space of continuous $`\mathbb{k}`-linear maps $`E \to E` is
+  injective, iff the tensor trace vanishes on its kernel (supplying the hypothesis for
+  {name}`TauCeti.NuclearOperator.trace`), and iff every nuclear representation
+  $`\sum_n f(n)(v) \cdot x(n) = 0` ($`\sum_n \|f(n)\| \cdot \|x(n)\| < \infty`) of the zero operator
+  has scalar trace $`\sum_n f(n)(x(n)) = 0`.
 
-For the forward implication, write `u = ∑ n, x n ⊗ₜ y n` with `∑ n, ‖x n‖` finite and `y n → 0`,
-and let `B` be a bounded bilinear form on `E × F`. If `F` has the approximation property, there is
-a finite-rank operator `R` on `F` within `δ` of the identity on the compact set `{y n} ∪ {0}`. The
-form `(x, y) ↦ B x (R y)` is a finite sum of elementary forms, so it vanishes on `u` when all
-elementary functionals do, while it differs from `B` on `u` by at most `‖B‖ * δ * ∑ n, ‖x n‖`.
+For the forward implication, write $`u = \sum_n x(n) \otimes y(n)` with $`\sum_n \|x(n)\|` finite
+and $`y n \to 0`, and let $`B` be a bounded bilinear form on $`E \times F`. If $`F` has the
+approximation property, there is a finite-rank operator $`R` on $`F` within $`\delta` of the
+identity on the compact set $`\{y(n)\} \cup \{0\}`. The form $`(x, y) \mapsto B(x)(R(y))` is a
+finite sum of elementary forms, so it vanishes on $`u` when all elementary functionals do, while it
+differs from $`B` on $`u` by at most $`\|B\| \cdot \delta \cdot \sum_n \|x(n)\|`.
 
-For the converse, Grothendieck's compactness lemma places any compact subset `K ⊆ E` inside the
-closed convex hull of a null sequence `x : ℕ → E`. Evaluating bounded endomorphisms of `E` along
-`x` maps `E →L[𝕜] E` into `C₀(ℕ, E)`, whose continuous dual is `ℓ¹(ℕ, E*)`. A functional `Λ` on
-`C₀(ℕ, E)` vanishing on the images of all finite-rank operators has summable coordinate
-functionals `f n = Λ ∘ singleCLM 𝕜 n`, so `u = ∑ n, f n ⊗ₜ x n` defines an element of `E* ⊗̂π E`
-annihilated by all rank-one forms `f ⊗ₜ y ↦ f v * g y` (`v ∈ E`, `g ∈ E*`), hence in the kernel
-of `E* ⊗̂π E → E* ⊗̂ε E`. Vanishing of the trace gives `Λ x = ∑ n, f n (x n) = 0`, and Hahn–Banach
-in `C₀(ℕ, E)` produces a finite-rank operator approximating the identity uniformly along `x`,
-hence on `K`. Neither completeness of `E` nor any choice of basis is used in the tensor
-characterizations.
+For the converse, Grothendieck's compactness lemma places any compact subset $`K \subseteq E` inside
+the closed convex hull of a null sequence $`x : \mathbb{N} \to E`. Evaluating bounded endomorphisms
+of $`E` along $`x` maps the space of continuous $`\mathbb{k}`-linear maps $`E \to E` into
+$`C_0(\mathbb{N}, E)`, whose continuous dual is $`\mathcal{l}^1(\mathbb{N}, E^*)`. A functional
+$`\Lambda` on $`C_0(\mathbb{N}, E)` vanishing on the images of all finite-rank operators has
+summable coordinate functionals $`f(n) = \Lambda \circ \operatorname{singleCLM}(\mathbb{k}, n)`,
+so $`u = \sum_n f(n) \otimes x(n)` defines an element of
+$`E^* \hat{\otimes}_\pi E` annihilated by all rank-one forms $`f \otimes y \mapsto f(v) \cdot g(y)`
+($`v \in E`, $`g \in E^*`), hence in the kernel of
+$`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`. Vanishing of the trace gives
+$`\Lambda(x) = \sum_n f(n)(x(n)) = 0`, and Hahn–Banach in $`C_0(\mathbb{N}, E)` produces a
+finite-rank operator approximating the identity uniformly along $`x`, hence on $`K`. Neither
+completeness of $`E` nor any choice of basis is used in the tensor characterizations.
 
 ## Main results
 
-* `TauCeti.CompletedProjectiveTensor.eq_zero_of_hasApproximationProperty_right` and `_left`: if
-  `F`, or `E`, has the approximation property, an element of `E ⊗̂π F` on which every elementary
-  functional vanishes is zero.
-* `CompletedProjectiveTensor.injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right`
-  and `_left`: the contraction `E ⊗̂π F → E ⊗̂ε F` is injective when `F` or `E` has the
+* {forward}`TauCeti.CompletedProjectiveTensor.eq_zero_of_hasApproximationProperty_right` and its
+  left-hand counterpart: if $`F`, or $`E`, has the approximation property, an element of
+  $`E \hat{\otimes}_\pi F` on which every elementary functional vanishes is zero.
+* {forward (full := TauCeti.CompletedProjectiveTensor.injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right)}`CompletedProjectiveTensor.injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right`
+  and its left-hand counterpart: the contraction
+  $`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F` is injective when $`F` or $`E` has the
   approximation property.
-* `TauCeti.CompletedProjectiveTensor.injective_toContinuousLinearMap_of_hasApproximationProperty`
-  and `_strongDual`: the canonical operator `E* ⊗̂π F → (E →L[𝕜] F)` is injective when `F` or `E*`
-  has the approximation property.
-* `TauCeti.hasApproximationProperty_of_trace_eq_zero` and
-  `TauCeti.hasApproximationProperty_iff_trace_eq_zero`: `E` has the approximation property iff the
-  tensor trace `E* ⊗̂π E → 𝕜` vanishes on the kernel of `E* ⊗̂π E → E* ⊗̂ε E`.
-* `TauCeti.hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual` and
-  `TauCeti.hasApproximationProperty_iff_forall_injective_toCompletedInjectiveTensor`: `E` has the
-  approximation property iff `E* ⊗̂π E → E* ⊗̂ε E` is injective, iff `F ⊗̂π E → F ⊗̂ε E` is
-  injective for every Banach space `F` (and symmetrically `E ⊗̂π F → E ⊗̂ε F`); consequently
-  `TauCeti.HasApproximationProperty.of_strongDual` transfers the approximation property from `E*`
-  to `E`.
-* `TauCeti.hasApproximationProperty_iff_injective_toContinuousLinearMap`,
-  `TauCeti.hasApproximationProperty_iff_trace_eq_zero_of_toContinuousLinearMap_eq_zero`, and
-  `TauCeti.hasApproximationProperty_iff_tsum_apply_eq_zero`: for a Banach space `E`, the
-  canonical-operator, nuclear-trace, and nuclear-series characterizations of the approximation
+* {forward}`TauCeti.CompletedProjectiveTensor.injective_toContinuousLinearMap_of_hasApproximationProperty`
+  and
+  {forward}`TauCeti.CompletedProjectiveTensor.injective_toContinuousLinearMap_of_hasApproximationProperty_strongDual`:
+  the canonical operator from $`E^* \hat{\otimes}_\pi F` to the space of
+  continuous $`\mathbb{k}`-linear maps $`E \to F` is injective when $`F` or $`E^*` has the
+  approximation property.
+* {forward}`TauCeti.hasApproximationProperty_of_trace_eq_zero` and
+  {forward}`TauCeti.hasApproximationProperty_iff_trace_eq_zero`: $`E` has the approximation property
+  iff the tensor trace $`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of
+  $`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`.
+* {forward}`TauCeti.hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual`
+  and {forward}`TauCeti.hasApproximationProperty_iff_forall_injective_toCompletedInjectiveTensor`:
+  $`E` has the approximation property iff
+  $`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E` is injective, iff
+  $`F \hat{\otimes}_\pi E \to F \hat{\otimes}_\varepsilon E` is injective for every Banach space
+  $`F` (and symmetrically $`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F`); consequently
+  {forward}`TauCeti.HasApproximationProperty.of_strongDual` transfers the approximation property
+  from $`E^*` to $`E`.
+* {forward}`TauCeti.hasApproximationProperty_iff_injective_toContinuousLinearMap`,
+  {forward}`TauCeti.hasApproximationProperty_iff_trace_eq_zero_of_toContinuousLinearMap_eq_zero`,
+  and {forward}`TauCeti.hasApproximationProperty_iff_tsum_apply_eq_zero`: for a Banach space $`E`,
+  the canonical-operator, nuclear-trace, and nuclear-series characterizations of the approximation
   property.
-* `TauCeti.CompletedProjectiveTensor.summable_coe_comp_singleCLM_tmul`: for a null sequence `x`,
-  the summable series `∑ n, fₙ ⊗ x n` built from the coordinate functionals `fₙ` of a functional on
-  `C₀(ℕ, E)`.
+* {forward}`TauCeti.CompletedProjectiveTensor.summable_coe_comp_singleCLM_tmul`: for a null sequence
+  $`x`, the summable series $`\sum_n f_n \otimes x(n)` built from the coordinate functionals $`f_n`
+  of a functional on $`C_0(\mathbb{N}, E)`.
 
 ## References
 
-* A. Grothendieck, *Produits tensoriels topologiques et espaces nucléaires*, Mem. Amer. Math.
-  Soc. **16** (1955), Chap. I, §5, Théorème 6.
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Theorem 4.3.
+* A. Grothendieck, _Produits tensoriels topologiques et espaces nucléaires_, Mem. Amer. Math.
+  Soc. *16* (1955), Chap. I, §5, Théorème 6.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Theorem 4.3.
 -/
 
 public section
@@ -97,9 +115,9 @@ namespace TauCeti.CompletedProjectiveTensor
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If every elementary functional vanishes on `u`, then so does the functional induced by
-`(x, y) ↦ B x (R y)` for a finite-rank operator `R`, which is a finite sum of elementary
-functionals. -/
+/-- If every elementary functional vanishes on {lean}`u`, then so does the functional induced by
+$`(x, y) \mapsto B(x)(R(y))` for a finite-rank operator {lean}`R`, which is a finite sum of
+elementary functionals. -/
 private theorem liftIsometry_bilinearComp_eq_zero {u : CompletedProjectiveTensor 𝕜 E F}
     (hu : ∀ (f : StrongDual 𝕜 E) (g : StrongDual 𝕜 F),
       liftIsometry 𝕜 E F 𝕜 (f.smulRight g) u = 0)
@@ -125,9 +143,9 @@ private theorem liftIsometry_bilinearComp_eq_zero {u : CompletedProjectiveTensor
     rw [this, map_add]
     simp [hw, hw']
 
-/-- **Elementary functionals separate points under the approximation property.** If `F` has the
-approximation property, an element of `E ⊗̂π F` on which every functional
-`x ⊗ₜ y ↦ f x * g y` vanishes is zero. -/
+/-- *Elementary functionals separate points under the approximation property.* If {lean}`F` has the
+approximation property, an element of $`E \hat{\otimes}_\pi F` on which every functional
+$`x \otimes y \mapsto f(x) \cdot g(y)` vanishes is zero. -/
 theorem eq_zero_of_hasApproximationProperty_right (hF : HasApproximationProperty 𝕜 F)
     {u : CompletedProjectiveTensor 𝕜 E F}
     (hu : ∀ (f : StrongDual 𝕜 E) (g : StrongDual 𝕜 F),
@@ -163,8 +181,8 @@ theorem eq_zero_of_hasApproximationProperty_right (hF : HasApproximationProperty
     _ ≤ δ * ((‖B‖ + 1) * (S + 1)) := by gcongr <;> linarith
     _ = 0 + ε := by rw [hδ_def, div_mul_cancel₀ _ (by positivity), zero_add]
 
-/-- If `E` has the approximation property, an element of `E ⊗̂π F` on which every functional
-`x ⊗ₜ y ↦ f x * g y` vanishes is zero. -/
+/-- If {lean}`E` has the approximation property, an element of $`E \hat{\otimes}_\pi F` on which
+every functional $`x \otimes y \mapsto f(x) \cdot g(y)` vanishes is zero. -/
 theorem eq_zero_of_hasApproximationProperty_left (hE : HasApproximationProperty 𝕜 E)
     {u : CompletedProjectiveTensor 𝕜 E F}
     (hu : ∀ (f : StrongDual 𝕜 E) (g : StrongDual 𝕜 F),
@@ -182,7 +200,9 @@ theorem eq_zero_of_hasApproximationProperty_left (hE : HasApproximationProperty 
     fun g f ↦ (hcomm f g).trans (hu f g)
   rwa [LinearIsometryEquiv.map_eq_zero_iff] at h
 
-/-- If `F` has the approximation property, the contraction `E ⊗̂π F → E ⊗̂ε F` is injective. -/
+/-- If {lean}`F` has the approximation property, the contraction
+$`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F` is injective.
+-/
 theorem injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right
     (hF : HasApproximationProperty 𝕜 F) :
     Function.Injective (toCompletedInjectiveTensor 𝕜 E F) :=
@@ -190,7 +210,9 @@ theorem injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right
     eq_zero_of_hasApproximationProperty_right hF
       (liftIsometry_smulRight_eq_zero_of_toCompletedInjectiveTensor_eq_zero hu)
 
-/-- If `E` has the approximation property, the contraction `E ⊗̂π F → E ⊗̂ε F` is injective. -/
+/-- If {lean}`E` has the approximation property, the contraction
+$`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F` is injective.
+-/
 theorem injective_toCompletedInjectiveTensor_of_hasApproximationProperty_left
     (hE : HasApproximationProperty 𝕜 E) :
     Function.Injective (toCompletedInjectiveTensor 𝕜 E F) :=
@@ -202,18 +224,18 @@ section Operator
 
 variable [CompleteSpace F]
 
-/-- If the Banach space `F` has the approximation property, the canonical operator
-`E* ⊗̂π F → (E →L[𝕜] F)` is injective: every nuclear operator `E → F` has a unique representing
-tensor. -/
+/-- If the Banach space {lean}`F` has the approximation property, the canonical operator from
+$`E^* \hat{\otimes}_\pi F` to the space of continuous $`\mathbb{k}`-linear maps $`E \to F` is
+injective: every nuclear operator $`E \to F` has a unique representing tensor. -/
 theorem injective_toContinuousLinearMap_of_hasApproximationProperty
     (hF : HasApproximationProperty 𝕜 F) :
     Function.Injective (toContinuousLinearMap 𝕜 E F) :=
   injective_toContinuousLinearMap_iff.2
     (injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right hF)
 
-/-- If the dual `E*` has the approximation property, the canonical operator
-`E* ⊗̂π F → (E →L[𝕜] F)` is injective: every nuclear operator `E → F` has a unique representing
-tensor. -/
+/-- If the dual $`E^*` has the approximation property, the canonical operator from
+$`E^* \hat{\otimes}_\pi F` to the space of continuous $`\mathbb{k}`-linear maps $`E \to F` is
+injective: every nuclear operator $`E \to F` has a unique representing tensor. -/
 theorem injective_toContinuousLinearMap_of_hasApproximationProperty_strongDual
     (hE : HasApproximationProperty 𝕜 (StrongDual 𝕜 E)) :
     Function.Injective (toContinuousLinearMap 𝕜 E F) :=
@@ -233,9 +255,10 @@ section Normed
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 open ZeroAtInftyContinuousMap in
-/-- For a null sequence `x` and a functional `Λ` on `C₀(ℕ, E)`, the series `∑ n, fₙ ⊗ x n` of the
-coordinate functionals `fₙ = Λ ∘ singleCLM 𝕜 n` is summable in `E* ⊗̂π E`, since
-`C₀(ℕ, E)* = ℓ¹(ℕ, E*)`. -/
+/-- For a null sequence {lean}`x` and a functional {lean}`Λ` on $`C_0(\mathbb{N}, E)`, the series
+$`\sum_n f_n \otimes x(n)` of the coordinate functionals
+$`f_n = \Lambda \circ \operatorname{singleCLM}(\mathbb{k}, n)` is summable in
+$`E^* \hat{\otimes}_\pi E`, since $`C_0(\mathbb{N}, E)^* = \mathcal{l}^1(\mathbb{N}, E^*)`. -/
 theorem CompletedProjectiveTensor.summable_coe_comp_singleCLM_tmul {x : ℕ → E}
     (hx : Tendsto x atTop (𝓝 0)) (Λ : StrongDual 𝕜 C₀(ℕ, E)) :
     Summable fun n ↦
@@ -247,9 +270,10 @@ theorem CompletedProjectiveTensor.summable_coe_comp_singleCLM_tmul {x : ℕ → 
     ((summable_norm_comp_singleCLM Λ).mul_right C)
 
 open CompletedProjectiveTensor ZeroAtInftyContinuousMap in
-/-- If the tensor trace `E* ⊗̂π E → 𝕜` vanishes on the kernel of `E* ⊗̂π E → E* ⊗̂ε E`, then the
-identity of `E` can be approximated uniformly along any null sequence `x : ℕ → E` by bounded
-finite-rank endomorphisms. -/
+/-- If the tensor trace $`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of
+$`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`, then the identity of {lean}`E` can
+be approximated uniformly along any null sequence $`x : \mathbb{N} \to E` by bounded finite-rank
+endomorphisms. -/
 private theorem exists_hasFiniteRange_forall_norm_sub_lt_of_trace_eq_zero
     (htrace : ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
       toCompletedInjectiveTensor 𝕜 (StrongDual 𝕜 E) E u = 0 → trace 𝕜 E u = 0)
@@ -284,8 +308,9 @@ private theorem exists_hasFiniteRange_forall_norm_sub_lt_of_trace_eq_zero
   obtain ⟨R, hR, hRx⟩ := exists_mem_forall_norm_sub_lt_of_mem_closure hx hmem hδ
   exact ⟨R, (InjectiveTensor.mem_range_toOperator_iff R).1 hR, hRx⟩
 
-/-- If the tensor trace `E* ⊗̂π E → 𝕜` vanishes on the kernel of the contraction
-`E* ⊗̂π E → E* ⊗̂ε E`, then `E` has the approximation property. -/
+/-- If the tensor trace $`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of the
+contraction $`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`, then {lean}`E` has the
+approximation property. -/
 theorem hasApproximationProperty_of_trace_eq_zero
     (htrace : ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
       CompletedProjectiveTensor.toCompletedInjectiveTensor 𝕜 (StrongDual 𝕜 E) E u = 0 →
@@ -297,9 +322,10 @@ theorem hasApproximationProperty_of_trace_eq_zero
       hK.totallyBounded hε
 
 open CompletedProjectiveTensor in
-/-- **Grothendieck's trace criterion for the approximation property.** A normed space `E` over `ℝ`
-or `ℂ` has the approximation property iff the tensor trace `E* ⊗̂π E → 𝕜` vanishes on the kernel of
-the contraction `E* ⊗̂π E → E* ⊗̂ε E`. -/
+/-- *Grothendieck's trace criterion for the approximation property.* A normed space {lean}`E` over
+$`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff the tensor trace
+$`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of the contraction
+$`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E`. -/
 theorem hasApproximationProperty_iff_trace_eq_zero :
     HasApproximationProperty 𝕜 E ↔
       ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
@@ -309,8 +335,8 @@ theorem hasApproximationProperty_iff_trace_eq_zero :
       (hu.trans (map_zero _).symm), map_zero],
     hasApproximationProperty_of_trace_eq_zero⟩
 
-/-- A normed space `E` over `ℝ` or `ℂ` has the approximation property iff the contraction
-`E* ⊗̂π E → E* ⊗̂ε E` is injective. -/
+/-- A normed space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff
+the contraction $`E^* \hat{\otimes}_\pi E \to E^* \hat{\otimes}_\varepsilon E` is injective. -/
 theorem hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual :
     HasApproximationProperty 𝕜 E ↔
       Function.Injective
@@ -319,8 +345,9 @@ theorem hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strong
     fun hinj ↦ hasApproximationProperty_of_trace_eq_zero fun _ hu ↦ by
       rw [hinj (hu.trans (map_zero _).symm), map_zero]⟩
 
-/-- Symmetric dual-tensor criterion: a normed space `E` over `ℝ` or `ℂ` has the approximation
-property iff the contraction `E ⊗̂π E* → E ⊗̂ε E*` is injective. -/
+/-- Symmetric dual-tensor criterion: a normed space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}`
+has the approximation property iff the contraction
+$`E \hat{\otimes}_\pi E^* \to E \hat{\otimes}_\varepsilon E^*` is injective. -/
 theorem hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual_right :
     HasApproximationProperty 𝕜 E ↔
       Function.Injective
@@ -328,9 +355,9 @@ theorem hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strong
   hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual.trans
     CompletedProjectiveTensor.injective_toCompletedInjectiveTensor_comm
 
-/-- **Grothendieck's dual approximation property theorem.** If the strong dual `E*` of a normed
-space `E` over `ℝ` or `ℂ` has the approximation property, then `E` itself has the approximation
-property. -/
+/-- *Grothendieck's dual approximation property theorem.* If the strong dual $`E^*` of a normed
+space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property, then {lean}`E`
+itself has the approximation property. -/
 theorem HasApproximationProperty.of_strongDual
     (h : HasApproximationProperty 𝕜 (StrongDual 𝕜 E)) : HasApproximationProperty 𝕜 E :=
   hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual.2
@@ -344,15 +371,15 @@ section UniversalTensor
 universe u v w
 
 open CompletedProjectiveTensor in
-/-- **Grothendieck's tensor-product characterization of the approximation property.** A normed
-space `E` over `ℝ` or `ℂ` has the approximation property iff for every Banach space `F` the
-contraction `F ⊗̂π E → F ⊗̂ε E` from the completed projective to the completed injective tensor
-product is injective.
+/-- *Grothendieck's tensor-product characterization of the approximation property.* A normed space
+{lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff for every Banach
+space $`F` the contraction $`F \hat{\otimes}_\pi E \to F \hat{\otimes}_\varepsilon E` from the
+completed projective to the completed injective tensor product is injective.
 
-The Banach spaces `F` range over any universe containing those of `𝕜` and `E` (in particular the
-same universe when `w = 0`); for the forward implication without completeness or universe
-restrictions on `F`, see
-`injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right`. -/
+The Banach spaces $`F` range over any universe containing those of {lean}`𝕜` and {lean}`E` (in
+particular the same universe when $`w = 0`); for the forward implication without completeness or
+universe restrictions on $`F`, see
+{name}`injective_toCompletedInjectiveTensor_of_hasApproximationProperty_right`. -/
 theorem hasApproximationProperty_iff_forall_injective_toCompletedInjectiveTensor
     {𝕜 : Type u} {E : Type v} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
     HasApproximationProperty 𝕜 E ↔
@@ -366,9 +393,9 @@ theorem hasApproximationProperty_iff_forall_injective_toCompletedInjectiveTensor
     (i := e.symm.toContinuousLinearMap) (r := e.toContinuousLinearMap) e.apply_symm_apply
     (h (ULift.{w} (StrongDual 𝕜 E)))
 
-/-- Symmetric tensor-product characterization: a normed space `E` over `ℝ` or `ℂ` has the
-approximation property iff for every Banach space `F` the contraction `E ⊗̂π F → E ⊗̂ε F` is
-injective. -/
+/-- Symmetric tensor-product characterization: a normed space {lean}`E` over $`\mathbb{R}` or
+$`\mathbb{C}` has the approximation property iff for every Banach space $`F` the contraction
+$`E \hat{\otimes}_\pi F \to E \hat{\otimes}_\varepsilon F` is injective. -/
 theorem hasApproximationProperty_iff_forall_injective_toCompletedInjectiveTensor_left
     {𝕜 : Type u} {E : Type v} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
     HasApproximationProperty 𝕜 E ↔
@@ -384,17 +411,19 @@ section Banach
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- A Banach space `E` over `ℝ` or `ℂ` has the approximation property iff the canonical operator
-`E* ⊗̂π E → (E →L[𝕜] E)` is injective. -/
+/-- A Banach space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff
+the canonical operator from $`E^* \hat{\otimes}_\pi E` to the space of continuous
+$`\mathbb{k}`-linear maps $`E \to E` is injective. -/
 theorem hasApproximationProperty_iff_injective_toContinuousLinearMap :
     HasApproximationProperty 𝕜 E ↔
       Function.Injective (CompletedProjectiveTensor.toContinuousLinearMap 𝕜 E E) :=
   hasApproximationProperty_iff_injective_toCompletedInjectiveTensor_strongDual.trans
     CompletedProjectiveTensor.injective_toContinuousLinearMap_iff.symm
 
-/-- A Banach space `E` over `ℝ` or `ℂ` has the approximation property iff the tensor trace
-`E* ⊗̂π E → 𝕜` vanishes on the kernel of the canonical operator `E* ⊗̂π E → (E →L[𝕜] E)`, that is,
-iff the nuclear trace is well-defined on `nuclearOperators 𝕜 E E`. -/
+/-- A Banach space {lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff
+the tensor trace $`E^* \hat{\otimes}_\pi E \to \mathbb{k}` vanishes on the kernel of the canonical
+operator from $`E^* \hat{\otimes}_\pi E` to the space of continuous $`\mathbb{k}`-linear maps
+$`E \to E`, that is, iff the nuclear trace is well-defined on {lean}`nuclearOperators 𝕜 E E`. -/
 theorem hasApproximationProperty_iff_trace_eq_zero_of_toContinuousLinearMap_eq_zero :
     HasApproximationProperty 𝕜 E ↔
       ∀ u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E,
@@ -406,10 +435,11 @@ theorem hasApproximationProperty_iff_trace_eq_zero_of_toContinuousLinearMap_eq_z
     ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
     map_eq_zero_iff _ (CompletedInjectiveTensor.toOperator 𝕜 E E).injective]
 
-/-- **Grothendieck's nuclear-series criterion for the approximation property.** A Banach space `E`
-over `ℝ` or `ℂ` has the approximation property iff for every sequence of functionals
-`f : ℕ → StrongDual 𝕜 E` and vectors `x : ℕ → E` with `∑ n, ‖f n‖ * ‖x n‖ < ∞` such that
-`∑' n, f n v • x n = 0` for every `v : E`, one has `∑' n, f n (x n) = 0`. -/
+/-- *Grothendieck's nuclear-series criterion for the approximation property.* A Banach space
+{lean}`E` over $`\mathbb{R}` or $`\mathbb{C}` has the approximation property iff for every sequence
+of functionals $`f : \mathbb{N} \to` {lean}`StrongDual 𝕜 E` and vectors $`x : \mathbb{N} \to E` with
+$`\sum_n \|f(n)\| \cdot \|x(n)\| < \infty` such that $`\sum_n f(n)(v) \cdot x(n) = 0` for every
+$`v : E`, one has $`\sum_n f(n)(x(n)) = 0`. -/
 theorem hasApproximationProperty_iff_tsum_apply_eq_zero :
     HasApproximationProperty 𝕜 E ↔
       ∀ (f : ℕ → StrongDual 𝕜 E) (x : ℕ → E),

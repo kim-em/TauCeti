@@ -12,6 +12,8 @@ import TauCeti.Probability.Martingale.PaleyWalsh.FiniteFiltration
 import TauCeti.Probability.Martingale.PaleyWalsh.InitialValue
 import TauCeti.Probability.Independence.FairBits
 
+set_option doc.verso true
+
 /-!
 # Predictable contractions on finite Paley–Walsh paths
 
@@ -30,7 +32,7 @@ uniform prefix law.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2 and 4.5, pp. 281–285, 300–301, 332–336.
 -/
 

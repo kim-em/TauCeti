@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp.QiuProjection.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+
 /-!
 # Qiu's projection is not contractive off the diagonal
 
-For every pair of distinct exponents `1 ≤ p, q ≤ ∞`, Qiu's two-point coordinate
+For every pair of distinct exponents $`1 \le p, q \le \infty`, Qiu's two-point coordinate
 projection has operator norm strictly greater than one, over either ℝ or ℂ.
 This strict lower bound supplies the base of exponential growth when mixed-norm
 blocks are iterated.
 
-For finite exponents, perturb the first column of the rows `(1,1)` and `(1,0)`
+For finite exponents, perturb the first column of the rows $`(1,1)` and $`(1,0)`
 by opposite amounts. The image under the projection stays fixed. Contractivity
 would therefore force a local minimum of the input norm. Differentiating its
-`p`th power gives `p * (2 ^ (p / q - 1) - 1) = 0`, which forces `p = q`.
+$`p`th power gives $`p \cdot (2^{p / q - 1} - 1) = 0`, which forces $`p = q`.
 If one exponent is infinite, explicit nonnegative two-row tests suffice.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, Proposition 2.3.
   The finite-exponent argument here uses a local perturbation of a fixed vector.
 -/
@@ -134,9 +136,10 @@ private theorem one_lt_norm_qiuProjection_top_right (hp : p ≠ ∞) :
       (one_div_pos.mpr hp0)
   exact lt_of_lt_of_le hTx (by simpa only [hx, mul_one] using (qiuProjection p ∞ 𝕜).le_opNorm x)
 
-/-- **Qiu's noncontractivity theorem.** On the two-row mixed space `ℓ^p_2(ℓ^q_2)`,
-the coordinate projection averaging the first column has norm strictly greater than one
-whenever `p ≠ q`. Both exponents can be endpoints, and the scalar field is ℝ or ℂ. -/
+/-- *Qiu's noncontractivity theorem.* On the two-row mixed space
+$`\mathcal{l}^p_2(\mathcal{l}^q_2)`, the coordinate projection averaging the first column has norm
+strictly greater than one whenever $`p \ne q`. Both exponents can be endpoints, and the scalar field
+is ℝ or ℂ. -/
 theorem one_lt_norm_qiuProjection (hpq : p ≠ q) : 1 < ‖qiuProjection p q 𝕜‖ := by
   by_cases hp : p = ∞
   · subst p

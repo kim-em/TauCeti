@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for Plücker coordinates
 

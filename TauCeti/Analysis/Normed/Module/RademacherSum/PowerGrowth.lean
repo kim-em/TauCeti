@@ -11,28 +11,30 @@ import TauCeti.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.Field.GeomSum
 
+set_option doc.verso true
+
 /-!
 # Rademacher type and cotype from power growth
 
-A dimension bound `R₂(x) ≤ C n^γ` for unit-ball vectors implies type `s` whenever
-`0 ≤ γ`, `1 < s` and `s γ < 1`. The type constant is independent of the number of vectors.
-No completeness assumption is needed.
+A dimension bound $`R_2(x) \le C n^{\gamma}` for unit-ball vectors implies type $`s` whenever
+$`0 \le \gamma`, $`1 < s` and $`s \gamma < 1`. The type constant is independent of the number of
+vectors. No completeness assumption is needed.
 
-Decomposing a family of unit `ℓ^s` norm into dyadic norm bands bounds the size of
-band `k` by `2 ^ ((k + 1) s)`. Its Rademacher second moment is therefore at most
-`C 2 ^ (s γ) (2 ^ (s γ - 1)) ^ k`. The geometric series converges precisely when
-`s γ < 1`. This converts an improvement of the unit-ball growth exponent below one
-into nontrivial Rademacher type when `0 ≤ γ`.
+Decomposing a family of unit $`\mathcal{l}^s` norm into dyadic norm bands bounds the size of
+band $`k` by $`2^{(k + 1) s}`. Its Rademacher second moment is therefore at most
+$`C 2^{s \gamma} (2^{s \gamma - 1})^k`. The geometric series converges precisely when
+$`s \gamma < 1`. This converts an improvement of the unit-ball growth exponent below one
+into nontrivial Rademacher type when $`0 \le \gamma`.
 
-Dually, a bound `‖x‖₂ ≤ C n ^ (1 / 2 - δ) R₂(x)` for families of `n` vectors, with `0 < δ`,
-implies cotype `q` whenever `1 < q δ`. In a family with `R₂(x) ≤ 1`, every vector has norm at
-most one. The vectors with norm in `(2 ^ -(k + 1), 2 ^ -k]` form a subfamily of Rademacher
-second moment at most one, so the bound limits their number to `(2 C 2 ^ k) ^ (1 / δ)`.
-Their `q`-th powers therefore sum to a geometric term with ratio `2 ^ (1 / δ - q) < 1`.
+Dually, a bound $`\|x\|_2 \le C n^{1/2 - \delta} R_2(x)` for families of $`n` vectors, with
+$`0 < \delta`, implies cotype $`q` whenever $`1 < q \delta`. In a family with $`R_2(x) \le 1`, every
+vector has norm at most one. The vectors with norm in $`(2^{-(k + 1)}, 2^{-k}]` form a subfamily of
+Rademacher second moment at most one, so the bound limits their number to $`(2 C 2^k)^{1 / \delta}`.
+Their $`q`-th powers therefore sum to a geometric term with ratio $`2^{1 / \delta - q} < 1`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8 and §7.3, Theorems 7.3.19–7.3.20.
 -/
 
@@ -211,9 +213,9 @@ end Normed
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
   {C γ s : ℝ}
 
-/-- A power-growth bound for Rademacher sums of unit-ball vectors gives type `s` whenever
-`0 ≤ γ`, `1 < s` and `s γ < 1`. The resulting constant is uniform over all finite families.
-The space need not be complete or separated. -/
+/-- A power-growth bound for Rademacher sums of unit-ball vectors gives type {lean}`s` whenever
+$`0 \le \gamma`, $`1 < s` and $`s \gamma < 1`. The resulting constant is uniform over all finite
+families. The space need not be complete or separated. -/
 theorem exists_hasType_of_power_growth (hγ : 0 ≤ γ) (hs : 1 < s) (hγs : s * γ < 1)
     (h : ∀ (n : ℕ) (x : Fin n → E), (∀ i, ‖x i‖ ≤ 1) →
       rademacherSecondMoment x ≤ C * (n : ℝ) ^ γ) :
@@ -230,7 +232,7 @@ theorem exists_hasType_of_power_growth (hγ : 0 ≤ γ) (hs : 1 < s) (hγs : s *
   rwa [rademacherSecondMoment_comp_separationQuotient,
     PiLp.norm_toLp_comp_separationQuotient] at ht
 
-/-- Unit-ball Rademacher sums growing with an exponent `0 ≤ γ < 1` force
+/-- Unit-ball Rademacher sums growing with an exponent $`0 \le \gamma < 1` force
 Rademacher type strictly above one, with type exponent at most two. This includes
 zero-seminorm spaces and does not assume completeness. -/
 theorem exists_nontrivialType_of_power_growth (hγ : 0 ≤ γ) (hγ1 : γ < 1)
@@ -260,8 +262,8 @@ private theorem cotypeGrowth_fintype
   have hx := h _ (x ∘ (Fintype.equivFin ι).symm)
   rwa [rademacherSecondMoment_comp_equiv, PiLp.norm_toLp_comp_equiv] at hx
 
-/-- A band of vectors with norms above `2 ^ -(k + 1)` in a family of Rademacher second moment
-at most one has at most `(2 C) ^ δ⁻¹ (2 ^ δ⁻¹) ^ k` members. -/
+/-- A band of vectors with norms above $`2^{-(k + 1)}` in a family of Rademacher second moment
+at most one has at most $`(2 C)^{\delta^{-1}} (2^{\delta^{-1}})^k` members. -/
 private theorem cotypeGrowth_card_le (hC : 0 ≤ C) (hδ : 0 < δ)
     (h : ∀ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp 2 x‖ ≤ C * (n : ℝ) ^ (1 / 2 - δ) * rademacherSecondMoment x)
@@ -313,7 +315,7 @@ private theorem cotypeGrowth_card_le (hC : 0 ≤ C) (hδ : 0 < δ)
     _ = (2 * C) ^ δ⁻¹ * ((2 : ℝ) ^ δ⁻¹) ^ k := by
       rw [Real.mul_rpow (by positivity) (by positivity), Real.rpow_pow_comm zero_le_two]
 
-/-- The `q`-th powers of the norms in one band sum to at most a geometric term. -/
+/-- The {lean}`q`-th powers of the norms in one band sum to at most a geometric term. -/
 private theorem cotypeGrowth_band_le (hC : 0 ≤ C) (hδ : 0 < δ) (hq : 0 < q)
     (h : ∀ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp 2 x‖ ≤ C * (n : ℝ) ^ (1 / 2 - δ) * rademacherSecondMoment x)
@@ -331,7 +333,7 @@ private theorem cotypeGrowth_band_le (hC : 0 ≤ C) (hδ : 0 < δ) (hq : 0 < q)
       exact cotypeGrowth_card_le hC hδ h y hy t k hlo
     _ = _ := by rw [mul_pow, mul_assoc]
 
-/-- Summing the bands bounds the `q`-th powers of the norms of a family of Rademacher second
+/-- Summing the bands bounds the {lean}`q`-th powers of the norms of a family of Rademacher second
 moment at most one. -/
 private theorem cotypeGrowth_sum_le (hC : 0 ≤ C) (hδ : 0 < δ) (hq : 0 < q)
     (hr : (2 : ℝ) ^ δ⁻¹ * (1 / 2 : ℝ) ^ q < 1)
@@ -376,9 +378,9 @@ private theorem cotypeGrowth_sum_le (hC : 0 ≤ C) (hδ : 0 < δ) (hq : 0 < q)
       exact mul_le_mul_of_nonneg_left (by simpa only [one_div] using hg) (by positivity)
     _ = _ := (div_eq_mul_inv _ _).symm
 
-/-- A power-growth bound `‖x‖₂ ≤ C n ^ (1 / 2 - δ) R₂(x)` for all families of `n` vectors,
-with `0 < δ`, gives Rademacher cotype `q` for every `q` with `1 < q δ`. The resulting
-constant is uniform over all finite families, and the space need not be complete or
+/-- A power-growth bound $`\|x\|_2 \le C n^{1/2 - \delta} R_2(x)` for all families of $`n` vectors,
+with $`0 < \delta`, gives Rademacher cotype {lean}`q` for every {lean}`q` with $`1 < q \delta`. The
+resulting constant is uniform over all finite families, and the space need not be complete or
 separated. -/
 theorem exists_hasCotype_of_power_growth (hδ : 0 < δ) (hqδ : 1 < q * δ)
     (h : ∀ (n : ℕ) (x : Fin n → E),

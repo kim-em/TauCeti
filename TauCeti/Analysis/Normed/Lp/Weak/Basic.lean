@@ -18,43 +18,45 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak `Lᵖ` norms of finite families
+# Weak $`L^p` norms of finite families
 
-For a finite family `x : ι → E` over real or complex scalars, its weak `Lᵖ` norm is
-the supremum of the `Lᵖ` norms of `(f (x i))ᵢ` over the closed unit ball of the continuous dual.
-It is the operator norm of the dual-evaluation map into `PiLp`, so it is
-finite without completeness or finite dimensionality assumptions on `E`.
+For a finite family $`x : \iota \to E` over real or complex scalars, its weak $`L^p` norm is
+the supremum of the $`L^p` norms of $`(f (x i))_i` over the closed unit ball of the continuous dual.
+It is the operator norm of the dual-evaluation map into {name}`PiLp`, so it is
+finite without completeness or finite dimensionality assumptions on $`E`.
 
-`weakLpNorm` is bundled as a `Seminorm`, providing homogeneity and the triangle
-inequality through the existing seminorm API. Over real or complex scalars it
-dominates each coordinate norm, and is therefore a norm on finite families in a
-normed space. We prove the bound on sums of `p`-th powers of scalar evaluations, the strong `Lᵖ`
-bound, invariance under reindexing, the
-bounded-operator estimate, the exact value on scalar multiples of one vector, its agreement
-with the strong norm at exponent `∞`, and Hölder's inequality for scalar weights:
-the weak `p`-norm of `(cᵢ xᵢ)ᵢ` is at most `‖c‖ₛ` times the weak `q`-norm of `x` when
-`1 / p = 1 / s + 1 / q`. Dually, `‖∑ i, c i • x i‖` is at most the weak `L^q` norm of `x` times
-the `Lᵖ` norm of `c` for conjugate exponents `p` and `q`. Over real or complex scalars the
-supremum defining the weak norm is attained, since the dual unit ball is weak-star compact.
-These are the finite-family estimates used for absolutely summing operators.
+{forward (full := TauCeti.weakLpNorm)}`weakLpNorm` is bundled as a {name}`Seminorm`, providing
+homogeneity and the triangle inequality through the existing seminorm API. Over real or complex
+scalars it dominates each coordinate norm, and is therefore a norm on finite families in a normed
+space. We prove the bound on sums of $`p`-th powers of scalar evaluations, the strong $`L^p` bound,
+invariance under reindexing, the bounded-operator estimate, the exact value on scalar multiples of
+one vector, its agreement with the strong norm at exponent $`\infty`, and Hölder's inequality for
+scalar weights: the weak $`p`-norm of $`(c_i x_i)_i` is at most $`\|c\|_s` times the weak $`q`-norm
+of $`x` when $`1 / p = 1 / s + 1 / q`. Dually, $`\left\|\sum_i c_i \cdot x_i\right\|` is at most the
+weak $`L^q` norm of $`x` times the $`L^p` norm of $`c` for conjugate exponents $`p` and $`q`. Over
+real or complex scalars the supremum defining the weak norm is attained, since the dual unit ball is
+weak-star compact. These are the finite-family estimates used for absolutely summing operators.
 
-The weak norm is continuous, being dominated by the strong norm. At exponent `1` it is the least
-upper bound for the norms `‖∑ i, c i • x i‖` over scalar coefficients of norm at most one, and it
-controls unconditional summability. The finite subfamilies of an
-unconditionally summable family have uniformly bounded weak `L¹` norms, by the uniform boundedness
-principle on the complete dual. Conversely, in a complete space, finite blocks whose weak `L¹`
-norms are summable assemble into an unconditionally summable family; in any space, these blocks,
-each followed by its negative, form a family summing to zero.
+The weak norm is continuous, being dominated by the strong norm. At exponent $`1` it is the least
+upper bound for the norms $`\left\|\sum_i c_i \cdot x_i\right\|` over scalar coefficients of norm at
+most one, and it controls unconditional summability. The finite subfamilies of an unconditionally
+summable family have uniformly bounded weak $`L^1` norms, by the uniform boundedness principle on
+the complete dual. Conversely, in a complete space, finite blocks whose weak $`L^1` norms are
+summable assemble into an unconditionally summable family; in any space, these blocks, each followed
+by its negative, form a family summing to zero.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 8.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 8.
 
-The construction uses Mathlib's `inclusionInDoubleDual` and `PiLp`; the supremum
-formula uses `ContinuousLinearMap.sSup_unitClosedBall_eq_norm`, and the uniform bound for
-summable families uses `banach_steinhaus`.
+The construction uses Mathlib's {name}`NormedSpace.inclusionInDoubleDual` and {name}`PiLp`; the
+supremum formula uses {name}`ContinuousLinearMap.sSup_unitClosedBall_eq_norm`, and the uniform bound
+for summable families uses {name}`banach_steinhaus`.
 -/
 
 public section
@@ -73,33 +75,33 @@ variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [Fintype ι] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- Send a finite vector family to its dual-evaluation operator with `Lᵖ` target norm. -/
+/-- Send a finite vector family to its dual-evaluation operator with $`L^p` target norm. -/
 def dualEvalLp : (ι → E) →ₗ[𝕜] (StrongDual 𝕜 E →L[𝕜] PiLp p (fun _ : ι ↦ 𝕜)) where
   toFun x := (PiLp.continuousLinearEquiv p 𝕜 (fun _ : ι ↦ 𝕜)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i ↦ inclusionInDoubleDual 𝕜 E (x i))
   map_add' x y := by ext f i; simp
   map_smul' c x := by ext f i; simp
 
-/-- Dual evaluation is the family of scalar evaluations, viewed in `PiLp`. -/
+/-- Dual evaluation is the family of scalar evaluations, viewed in {name}`PiLp`. -/
 @[simp]
 theorem dualEvalLp_apply (x : ι → E) (f : StrongDual 𝕜 E) :
     dualEvalLp (𝕜 := 𝕜) p x f = WithLp.toLp p (fun i ↦ f (x i)) := (rfl)
 
-/-- The weak `Lᵖ` seminorm of a finite family is the norm of its dual-evaluation operator. -/
+/-- The weak $`L^p` seminorm of a finite family is the norm of its dual-evaluation operator. -/
 def weakLpNorm : Seminorm 𝕜 (ι → E) :=
   (normSeminorm 𝕜 (StrongDual 𝕜 E →L[𝕜] PiLp p (fun _ : ι ↦ 𝕜))).comp
     (dualEvalLp (𝕜 := 𝕜) p)
 
-/-- The operator-norm characterization of the weak `Lᵖ` seminorm. -/
+/-- The operator-norm characterization of the weak $`L^p` seminorm. -/
 theorem weakLpNorm_apply (x : ι → E) : weakLpNorm (𝕜 := 𝕜) p x = ‖dualEvalLp (𝕜 := 𝕜) p x‖ := (rfl)
 
-/-- Scalar evaluations are bounded by the weak `Lᵖ` norm times the functional norm. -/
+/-- Scalar evaluations are bounded by the weak $`L^p` norm times the functional norm. -/
 theorem norm_eval_le_weakLpNorm (x : ι → E) (f : StrongDual 𝕜 E) :
     ‖WithLp.toLp p (fun i ↦ f (x i))‖ ≤ weakLpNorm (𝕜 := 𝕜) p x * ‖f‖ := by
   simpa only [dualEvalLp_apply, weakLpNorm_apply] using (dualEvalLp (𝕜 := 𝕜) p x).le_opNorm f
 
-/-- For finite `p`, the `p`-th powers of scalar evaluations sum to at most the `p`-th power of
-the weak `Lᵖ` norm times the functional norm. -/
+/-- For finite {lean}`p`, the {lean}`p`-th powers of scalar evaluations sum to at most the
+{lean}`p`-th power of the weak $`L^p` norm times the functional norm. -/
 theorem sum_norm_eval_rpow_le_weakLpNorm (hp : p ≠ ∞) (x : ι → E) (f : StrongDual 𝕜 E) :
     ∑ i, ‖f (x i)‖ ^ p.toReal ≤ (weakLpNorm (𝕜 := 𝕜) p x * ‖f‖) ^ p.toReal := by
   have hq : 0 < p.toReal := ENNReal.toReal_pos (one_pos.trans_le Fact.out).ne' hp
@@ -114,7 +116,7 @@ theorem weakLpNorm_le_iff (x : ι → E) {C : ℝ} (hC : 0 ≤ C) :
       ∀ f : StrongDual 𝕜 E, ‖WithLp.toLp p (fun i ↦ f (x i))‖ ≤ C * ‖f‖ := by
   simp only [weakLpNorm_apply, ContinuousLinearMap.opNorm_le_iff hC, dualEvalLp_apply]
 
-/-- The weak `Lᵖ` norm is at most the strong `Lᵖ` norm of the vector family. -/
+/-- The weak $`L^p` norm is at most the strong $`L^p` norm of the vector family. -/
 theorem weakLpNorm_le_norm (x : ι → E) :
     weakLpNorm (𝕜 := 𝕜) p x ≤ ‖WithLp.toLp p x‖ := by
   apply (weakLpNorm_le_iff p x (norm_nonneg _)).2
@@ -136,7 +138,7 @@ theorem weakLpNorm_comp_le (T : E →L[𝕜] F) (x : ι → E) :
       exact ContinuousLinearMap.opNorm_comp_le f T
     _ = (‖T‖ * weakLpNorm (𝕜 := 𝕜) p x) * ‖f‖ := by ring
 
-/-- Reindexing a finite family by an equivalence preserves its weak `Lᵖ` norm. -/
+/-- Reindexing a finite family by an equivalence preserves its weak $`L^p` norm. -/
 theorem weakLpNorm_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (x : ι → E) :
     weakLpNorm (𝕜 := 𝕜) p (x ∘ e) = weakLpNorm (𝕜 := 𝕜) p x := by
   have hn (f : StrongDual 𝕜 E) :
@@ -149,7 +151,7 @@ theorem weakLpNorm_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (x : ι 
   · exact (weakLpNorm_le_iff p _ (apply_nonneg _ _)).2 fun f ↦
       (hn f).symm.trans_le (norm_eval_le_weakLpNorm p (x ∘ e) f)
 
-/-- The weak `Lᵖ` norm is continuous, being dominated by the strong `Lᵖ` norm. -/
+/-- The weak $`L^p` norm is continuous, being dominated by the strong $`L^p` norm. -/
 theorem continuous_weakLpNorm : Continuous (weakLpNorm (𝕜 := 𝕜) (ι := ι) (E := E) p) := by
   -- The strong `Lᵖ` norm `x ↦ ‖WithLp.toLp p x‖`, as a seminorm on `ι → E`.
   set q := (normSeminorm 𝕜 (PiLp p fun _ : ι ↦ E)).comp
@@ -159,9 +161,9 @@ theorem continuous_weakLpNorm : Continuous (weakLpNorm (𝕜 := 𝕜) (ι := ι)
     (weakLpNorm_le_norm p x).trans_eq (hq x).symm
   simpa only [funext hq] using (PiLp.continuous_toLp p _).norm
 
-/-- **Hölder's inequality for weak norms.** Multiplying a finite family by scalar weights `c`
-multiplies its weak norm by at most the `ℓˢ` norm of the weights, when `1 / p = 1 / s + 1 / q`
-with finite `p` and `q`. -/
+/-- *Hölder's inequality for weak norms.* Multiplying a finite family by scalar weights {lean}`c`
+multiplies its weak norm by at most the $`\mathcal{l}^s` norm of the weights, when
+$`1 / p = 1 / s + 1 / q` with finite {lean}`p` and {lean}`q`. -/
 theorem weakLpNorm_smul_le {q : ℝ≥0∞} [Fact (1 ≤ q)] {s : ℝ}
     (hspq : s.HolderTriple q.toReal p.toReal) (c : ι → 𝕜) (x : ι → E) :
     weakLpNorm (𝕜 := 𝕜) p (fun i ↦ c i • x i) ≤
@@ -201,7 +203,7 @@ variable {𝕜 E ι : Type*} [DenselyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [Fintype ι]
   (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The weak `Lᵖ` norm is the supremum of scalar `Lᵖ` evaluations over the dual unit ball. -/
+/-- The weak $`L^p` norm is the supremum of scalar $`L^p` evaluations over the dual unit ball. -/
 theorem weakLpNorm_eq_sSup (x : ι → E) :
     weakLpNorm (𝕜 := 𝕜) p x =
       sSup ((fun f : StrongDual 𝕜 E ↦ ‖WithLp.toLp p (fun i ↦ f (x i))‖) ''
@@ -238,7 +240,7 @@ theorem norm_le_weakLpNorm (x : ι → E) (i : ι) : ‖x i‖ ≤ weakLpNorm (�
   exact (PiLp.norm_apply_le (WithLp.toLp p (fun j ↦ f (x j))) i).trans
     (norm_eval_le_weakLpNorm p x f)
 
-/-- A family of multiples of one vector has weak norm equal to its scalar `Lᵖ` norm
+/-- A family of multiples of one vector has weak norm equal to its scalar $`L^p` norm
 times the vector norm. This includes the one-coordinate normalization. -/
 theorem weakLpNorm_smul_const (a : ι → 𝕜) (v : E) :
     weakLpNorm (𝕜 := 𝕜) p (fun i ↦ a i • v) = ‖WithLp.toLp p a‖ * ‖v‖ := by
@@ -260,7 +262,7 @@ theorem weakLpNorm_single [DecidableEq ι] (i : ι) (v : E) :
   simpa only [he, PiLp.toLp_single, PiLp.norm_single, norm_one, one_mul] using
     weakLpNorm_smul_const p (Pi.single i (1 : 𝕜)) v
 
-/-- At exponent `∞` the weak norm of a finite family is its strong norm, the largest norm of
+/-- At exponent $`\infty` the weak norm of a finite family is its strong norm, the largest norm of
 its members. -/
 @[simp]
 theorem weakLpNorm_top (x : ι → E) :
@@ -268,8 +270,8 @@ theorem weakLpNorm_top (x : ι → E) :
   le_antisymm (weakLpNorm_le_norm ∞ x)
     (Real.iSup_le (norm_le_weakLpNorm ∞ x) (apply_nonneg _ _))
 
-/-- **Hölder duality for weak norms.** A combination of a finite family has norm at most
-its weak `L^q` norm times the `Lᵖ` norm of the coefficients, for conjugate exponents. -/
+/-- *Hölder duality for weak norms.* A combination of a finite family has norm at most
+its weak $`L^q` norm times the $`L^p` norm of the coefficients, for conjugate exponents. -/
 theorem norm_sum_smul_le_weakLpNorm_mul {p q : ℝ≥0∞} [Fact (1 ≤ q)]
     [p.HolderConjugate q] (x : ι → E) (c : ι → 𝕜) :
     ‖∑ i, c i • x i‖ ≤ weakLpNorm (𝕜 := 𝕜) q x * ‖WithLp.toLp p c‖ := by
@@ -290,7 +292,7 @@ theorem norm_sum_smul_le_weakLpNorm_mul {p q : ℝ≥0∞} [Fact (1 ≤ q)]
     _ = weakLpNorm (𝕜 := 𝕜) q x * ‖WithLp.toLp p c‖ * ‖f‖ := by ring
 
 /-- A combination of a finite family with scalar coefficients of norm at most one has norm at
-most the weak `L¹` norm of the family. -/
+most the weak $`L^1` norm of the family. -/
 theorem norm_sum_smul_le_weakLpNorm_one (x : ι → E) {c : ι → 𝕜} (hc : ∀ i, ‖c i‖ ≤ 1) :
     ‖∑ i, c i • x i‖ ≤ weakLpNorm (𝕜 := 𝕜) 1 x := by
   refine (norm_sum_smul_le_weakLpNorm_mul (p := ∞) (q := 1) x c).trans
@@ -298,7 +300,7 @@ theorem norm_sum_smul_le_weakLpNorm_one (x : ι → E) {c : ι → 𝕜} (hc : �
   rw [PiLp.norm_eq_ciSup]
   exact Real.iSup_le hc zero_le_one
 
-/-- **The weak `L¹` norm by bounded coefficients.** The weak `L¹` norm of a finite family is the
+/-- *The weak $`L^1` norm by bounded coefficients.* The weak $`L^1` norm of a finite family is the
 least upper bound for the norms of its combinations with scalar coefficients of norm at most one. -/
 theorem weakLpNorm_one_le_iff (x : ι → E) {C : ℝ} :
     weakLpNorm (𝕜 := 𝕜) 1 x ≤ C ↔ ∀ c : ι → 𝕜, (∀ i, ‖c i‖ ≤ 1) → ‖∑ i, c i • x i‖ ≤ C := by
@@ -316,7 +318,7 @@ section Summable
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The finite subfamilies of an unconditionally summable family have uniformly bounded weak `L¹`
+/-- The finite subfamilies of an unconditionally summable family have uniformly bounded weak $`L^1`
 norms. -/
 theorem _root_.Summable.exists_forall_weakLpNorm_one_le {x : ι → E} (hx : Summable x) :
     ∃ C, ∀ s : Finset ι, weakLpNorm (𝕜 := 𝕜) 1 (fun i : s ↦ x i) ≤ C := by
@@ -336,7 +338,7 @@ theorem _root_.Summable.exists_forall_weakLpNorm_one_le {x : ι → E} (hx : Sum
   simp only [Finset.sum_coe_sort s fun i ↦ ‖f (x i)‖, ← hg]
   exact ((g s).le_opNorm f).trans (by gcongr; exact (hC s).trans (le_max_left _ _))
 
-/-- In a complete space, finite blocks whose weak `L¹` norms are summable assemble into an
+/-- In a complete space, finite blocks whose weak $`L^1` norms are summable assemble into an
 unconditionally summable family. -/
 theorem summable_sigma_of_summable_weakLpNorm [CompleteSpace E] {κ : Type*} {β : κ → Type*}
     [∀ k, Fintype (β k)] {y : (k : κ) → β k → E}
@@ -370,8 +372,8 @@ theorem summable_sigma_of_summable_weakLpNorm [CompleteSpace E] {κ : Type*} {β
       _ = _ := (Finset.sum_mul _ _ _).symm
   exact hle.trans_lt ((le_abs_self _).trans_lt (Real.norm_eq_abs _ ▸ hs _ hu))
 
-/-- Finite blocks whose weak `L¹` norms are summable, each followed by its negative, form a family
-summing to zero, even when `E` is not complete. -/
+/-- Finite blocks whose weak $`L^1` norms are summable, each followed by its negative, form a family
+summing to zero, even when {lean}`E` is not complete. -/
 theorem hasSum_elim_neg_zero_of_summable_weakLpNorm {κ : Type*} {β : κ → Type*}
     [∀ k, Fintype (β k)] {y : (k : κ) → β k → E}
     (hy : Summable fun k ↦ weakLpNorm (𝕜 := 𝕜) 1 (y k)) :
@@ -390,9 +392,9 @@ theorem hasSum_elim_neg_zero_of_summable_weakLpNorm {κ : Type*} {β : κ → Ty
 
 end Summable
 
-/-- **The weak `Lᵖ` norm is attained.** In a seminormed space over real or complex scalars, some
-functional in the closed dual unit ball has scalar evaluations on a finite family whose `Lᵖ`
-norm equals the weak `Lᵖ` norm of the family. -/
+/-- *The weak $`L^p` norm is attained.* In a seminormed space over real or complex scalars, some
+functional in the closed dual unit ball has scalar evaluations on a finite family whose $`L^p`
+norm equals the weak $`L^p` norm of the family. -/
 theorem exists_norm_le_one_norm_eval_eq_weakLpNorm {𝕜 E ι : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [Fintype ι]
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (x : ι → E) :
@@ -413,7 +415,7 @@ theorem exists_norm_le_one_norm_eval_eq_weakLpNorm {𝕜 E ι : Type*} [RCLike �
     -- `toWeakDual_apply` and `toStrongDual_apply` identify both evaluations with `Ψ`.
     simpa [Ψ] using hmax (a := StrongDual.toWeakDual f) (by simpa using hf)
 
-/-- The weak `Lᵖ` seminorm separates finite families over real or complex scalars. -/
+/-- The weak $`L^p` seminorm separates finite families over real or complex scalars. -/
 @[simp]
 theorem weakLpNorm_eq_zero_iff {𝕜 E ι : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Fintype ι]

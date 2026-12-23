@@ -12,6 +12,8 @@ import TauCeti.Analysis.LocallyConvex.Mazur
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.James
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 
+set_option doc.verso true
+
 /-!
 # Nonreflexivity and separated convex hulls
 
@@ -22,7 +24,7 @@ binary trees with uniformly separated child averages, the geometric obstruction 
 martingale proofs of reflexivity.
 
 The forward implication uses the exact triangular arrays of
-`TauCeti.exists_seq_dual_triangular_of_not_surjective_inclusionInDoubleDual`: the functional
+{name}`TauCeti.exists_seq_dual_triangular_of_not_surjective_inclusionInDoubleDual`: the functional
 after each cut vanishes on the initial hull and is constant on the tail hull. For the converse,
 Mazur's lemma puts convex combinations from two separated blocks arbitrarily close to any
 putative weak subsequential limit. Thus a separated-hull sequence has no weakly convergent
@@ -30,9 +32,9 @@ subsequence, even without completeness or boundedness.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 302–307.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §§2.5–2.9.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §§2.5–2.9.
 -/
 
 public section
@@ -127,7 +129,7 @@ theorem not_surjective_inclusionInDoubleDual_of_seq_separated_convexHulls
   obtain ⟨z, σ, hσ, hlim⟩ := tendsto_subseq_toWeakSpace_of_isBounded hE hb
   exact not_tendsto_subseq_toWeakSpace_of_separated_convexHulls hδ hsep hσ z hlim
 
-/-- **Separated convex hull criterion for nonreflexivity.** A real or complex Banach space
+/-- *Separated convex hull criterion for nonreflexivity.* A real or complex Banach space
 is nonreflexive exactly when its closed unit ball contains a sequence whose initial and tail
 real convex hulls have a common positive lower bound on their distances. -/
 theorem not_surjective_inclusionInDoubleDual_iff_exists_seq_separated_convexHulls

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of radial projection
 
-This file proves that normalization `x ↦ ‖x‖⁻¹ • x` and the direction map
-`TauCeti.sphereDirection e` to the unit sphere are measurable.
+This file proves that normalization $`x \mapsto \|x\|^{-1} \cdot x` and the direction map
+$`\operatorname{sphereDirection}(e)` to the unit sphere are measurable.
 
 ## Main results
 
-* `TauCeti.measurable_normalize`: normalization is measurable.
-* `TauCeti.measurable_sphereDirection`: the direction map is measurable.
+* {forward}`TauCeti.measurable_normalize`: normalization is measurable.
+* {forward}`TauCeti.measurable_sphereDirection`: the direction map is measurable.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Normalization `x ↦ ‖x‖⁻¹ • x` is measurable. -/
+/-- Normalization {lean}`fun (x : E) ↦ ‖x‖⁻¹ • x` is measurable. -/
 @[fun_prop]
 theorem measurable_normalize : Measurable (NormedSpace.normalize : E → E) := by
   unfold NormedSpace.normalize

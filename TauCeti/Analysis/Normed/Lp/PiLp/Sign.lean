@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
-# Coordinate signs on finite `ℓᵖ` products
+# Coordinate signs on finite $`\mathcal{l}^p` products
 
 Multiplication by independent signs is an involutive linear isometry. In Euclidean coordinates
 it lets one absorb the diagonal of a signed pairing into one of its arguments without changing
@@ -27,7 +29,7 @@ variable {ι 𝕜 : Type*} [Fintype ι] [Semiring 𝕜]
   {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)] [∀ i, Module 𝕜 (E i)]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The linear isometry changing the signs of coordinates as specified by `s`. -/
+/-- The linear isometry changing the signs of coordinates as specified by {lean}`s`. -/
 noncomputable def sign (s : ι → ℤˣ) : PiLp p E ≃ₗᵢ[𝕜] PiLp p E :=
   LinearIsometryEquiv.piLpCongrRight p fun i ↦
     if s i = 1 then .refl 𝕜 (E i) else .neg 𝕜

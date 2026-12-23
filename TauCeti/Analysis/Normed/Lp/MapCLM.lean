@@ -7,51 +7,63 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import TauCeti.Analysis.Normed.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Direct sums of uniformly bounded operator families on `lp`
+# Direct sums of uniformly bounded operator families on {name}`lp`
 
-A family of bounded operators `T i : E i →L[𝕜] F i` with `‖T i‖ ≤ K` for every `i` acts
-coordinatewise on `lp E p`, giving the direct sum `⊕ T i : lp E p →L[𝕜] lp F p`. Mathlib constructs
-this operator as `lp.mapCLM p T hK hTK`, together with the bound `‖⊕ T i‖ ≤ K`. This file supplies
-its characterizing API, at every exponent `1 ≤ p ≤ ∞` and over every nontrivially normed field:
+A family of bounded operators $`T(i)`, a continuous $`\Bbbk`-linear map from $`E(i)` to $`F(i)`,
+with $`\|T i\| \le K` for every $`i` acts coordinatewise on $`\operatorname{lp}(E, p)`, giving the
+direct sum $`\oplus T i`, a continuous $`\Bbbk`-linear map from $`\operatorname{lp}(E, p)` to
+$`\operatorname{lp}(F, p)`. Mathlib constructs this operator as {name}`lp.mapCLM` applied to $`p`,
+$`T`, $`hK` and $`hTK`, together with the bound $`\|\oplus T i\| \le K`. This file supplies its
+characterizing API, at every exponent $`1 \le p \le \infty` and over every nontrivially normed
+field:
 
-* the direct sum is characterized by its coordinates: an operator `A` equals `⊕ T i` exactly when
-  `evalCLM i ∘ A = T i ∘ evalCLM i` for every `i` (`lp.eq_mapCLM_iff`), and it sends the
-  coordinate vector `single i x` to `single i (T i x)`;
+* the direct sum is characterized by its coordinates: an operator $`A` equals $`\oplus T i` exactly
+  when $`\operatorname{evalCLM}(i) \circ A = T(i) \circ \operatorname{evalCLM}(i)` for every $`i`
+  ({forward}`lp.eq_mapCLM_iff`), and it sends the coordinate vector $`\operatorname{single}(i, x)`
+  to $`\operatorname{single}(i, T(i)(x))`;
 * it depends only on the family, not on the chosen bound, and determines the family;
 * it is additive, homogeneous and multiplicative in the family: identities give the identity, and
   composing coordinatewise composes the direct sums;
-* its operator norm is exactly the supremum `⨆ i, ‖T i‖` (`lp.norm_mapCLM`).
+* its operator norm is exactly the supremum $`\sup_{i} \|T(i)\|` ({forward}`lp.norm_mapCLM`).
 
-Taking the same operator `T : X →L[𝕜] Y` in every coordinate gives its ampliation
-`lp.ampliation ι p T = ⊕_{i : ι} T : ℓ^p(ι, X) →L[𝕜] ℓ^p(ι, Y)`, bundled as a bounded linear map
-of `T`. It has the same norm as `T` for nonempty `ι`, so it is injective, and it is compatible
-with composition. For `p ≠ ∞`, coordinate vectors span a dense subspace, so an operator on
-`ℓ^p(ι, X)` commutes with the ampliation of a set `s` of endomorphisms of `X` precisely when each
-of its `(i, j)` coordinate blocks lies in `s.centralizer`, and the ampliation maps `s''` into
-`(⊕ s)''` (`lp.ampliation_mem_centralizer_centralizer`). On `ℓ²(ℕ, H)` it is the device that
-defines the ultrastrong and ultraweak operator topologies from the strong and weak ones.
+Taking the same operator $`T`, a continuous $`\Bbbk`-linear map from $`X` to $`Y`, in every
+coordinate gives its ampliation {forward}`lp.ampliation`, the operator
+$`\oplus_{i \in \iota} T` from $`\mathcal{l}^p(\iota, X)` to $`\mathcal{l}^p(\iota, Y)`, bundled as
+a bounded linear map of $`T`. It has the same norm as $`T` for nonempty $`\iota`, so it
+is injective, and it is compatible with composition. For $`p \ne \infty`, coordinate vectors span a
+dense subspace, so an operator on $`\mathcal{l}^p(\iota, X)` commutes with the ampliation of a set
+$`s` of endomorphisms of $`X` precisely when each of its $`(i, j)` coordinate blocks lies in
+{name}`Set.centralizer` of $`s`, and the ampliation maps $`s''` into $`(\oplus s)''`
+({forward}`lp.ampliation_mem_centralizer_centralizer`). On $`\mathcal{l}^2(\mathbb{N}, H)` it is the
+device that defines the ultrastrong and ultraweak operator topologies from the strong and weak ones.
 
-On Hilbert spaces and `p = 2` the direct sum is moreover compatible with adjoints, so these laws
+On Hilbert spaces and $`p = 2` the direct sum is moreover compatible with adjoints, so these laws
 let representations of an algebra on the summands be assembled into one on the direct sum; the
-adjoint law is in `TauCeti.Analysis.InnerProductSpace.HilbertSum`.
+adjoint law is in {module -checked}`TauCeti.Analysis.InnerProductSpace.HilbertSum`.
 
 ## Main results
 
-* `lp.eq_mapCLM_iff`: the coordinatewise characterization of the direct sum.
-* `lp.mapCLM_single`: the direct sum on coordinate vectors.
-* `lp.mapCLM_inj`: the direct sum determines the family.
-* `lp.mapCLM_add`, `lp.mapCLM_smul`, `lp.mapCLM_id`, `lp.mapCLM_comp`: the algebraic laws.
-* `lp.norm_mapCLM`: `‖⊕ T i‖ = ⨆ i, ‖T i‖`.
-* `lp.ampliation`, `lp.norm_ampliation`, `lp.ampliation_comp`: the ampliation of one operator.
-* `lp.mem_centralizer_image_ampliation_iff`, `lp.ampliation_mem_centralizer_centralizer`: the
-  commutant and double commutant under ampliation for `p ≠ ∞`.
+* {forward}`lp.eq_mapCLM_iff`: the coordinatewise characterization of the direct sum.
+* {forward}`lp.mapCLM_single`: the direct sum on coordinate vectors.
+* {forward}`lp.mapCLM_inj`: the direct sum determines the family.
+* {forward}`lp.mapCLM_add`, {forward}`lp.mapCLM_smul`, {forward}`lp.mapCLM_id`,
+  {forward}`lp.mapCLM_comp`: the algebraic laws.
+* {forward}`lp.norm_mapCLM`: $`\|\oplus T i\| = \sup_{i} \|T(i)\|`.
+* {forward}`lp.ampliation`, {forward}`lp.norm_ampliation`, {forward}`lp.ampliation_comp`: the
+  ampliation of one operator.
+* {forward}`lp.mem_centralizer_image_ampliation_iff`,
+  {forward}`lp.ampliation_mem_centralizer_centralizer`: the commutant and double commutant under
+  ampliation for $`p \ne \infty`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer GTM 96, 1990, §II.1.
-* J. Dixmier, *Von Neumann Algebras*, North-Holland, 1981, Part I, Chapter 2, §1.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer GTM 96, 1990, §II.1.
+* J. Dixmier, _Von Neumann Algebras_, North-Holland, 1981, Part I, Chapter 2, §1.
 -/
 
 public section
@@ -66,8 +78,8 @@ variable {ι 𝕜 : Type*} {E F G : ι → Type*} [NontriviallyNormedField 𝕜]
   [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace 𝕜 (G i)]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Coordinatewise characterization.** An operator equals the direct sum `⊕ T i` exactly when
-its `i`-th coordinate is `T i` applied to the `i`-th coordinate, for every `i`. -/
+/-- *Coordinatewise characterization.* An operator equals the direct sum $`\oplus T i` exactly when
+its $`i`-th coordinate is $`T(i)` applied to the $`i`-th coordinate, for every $`i`. -/
 theorem eq_mapCLM_iff (A : lp E p →L[𝕜] lp F p) (T : ∀ i, E i →L[𝕜] F i) {K : ℝ}
     (hK : 0 ≤ K) (hTK : ∀ i, ‖T i‖ ≤ K) :
     A = mapCLM p T hK hTK ↔ ∀ i, evalCLM 𝕜 F p i ∘L A = T i ∘L evalCLM 𝕜 E p i := by
@@ -78,14 +90,15 @@ theorem eq_mapCLM_iff (A : lp E p →L[𝕜] lp F p) (T : ∀ i, E i →L[𝕜] 
   · ext x i
     simpa using congr($(h i) x)
 
-/-- Coordinate evaluation intertwines the direct sum with its `i`-th summand. -/
+/-- Coordinate evaluation intertwines the direct sum with its {lean}`i`-th summand. -/
 @[simp]
 theorem evalCLM_comp_mapCLM (T : ∀ i, E i →L[𝕜] F i) {K : ℝ} (hK : 0 ≤ K)
     (hTK : ∀ i, ‖T i‖ ≤ K) (i : ι) :
     evalCLM 𝕜 F p i ∘L mapCLM p T hK hTK = T i ∘L evalCLM 𝕜 E p i :=
   (eq_mapCLM_iff _ T hK hTK).1 rfl i
 
-/-- The direct sum `⊕ T i` maps the `i`-th coordinate vector `single i x` to `single i (T i x)`. -/
+/-- The direct sum $`\oplus T i` maps the {lean}`i`-th coordinate vector
+$`\operatorname{single}(i, x)` to $`\operatorname{single}(i, T(i)(x))`. -/
 @[simp]
 theorem mapCLM_single [DecidableEq ι] (T : ∀ i, E i →L[𝕜] F i) {K : ℝ} (hK : 0 ≤ K)
     (hTK : ∀ i, ‖T i‖ ≤ K) (i : ι) (x : E i) :
@@ -164,7 +177,7 @@ theorem mapCLM_comp (T : ∀ i, F i →L[𝕜] G i) (S : ∀ i, E i →L[𝕜] F
   ext x i
   simp
 
-/-- Each summand is bounded by the direct sum: `‖T i‖ ≤ ‖⊕ T j‖`. -/
+/-- Each summand is bounded by the direct sum: $`\|T i\| \le \|\oplus T j\|`. -/
 theorem norm_le_norm_mapCLM (T : ∀ i, E i →L[𝕜] F i) {K : ℝ} (hK : 0 ≤ K)
     (hTK : ∀ i, ‖T i‖ ≤ K) (i : ι) :
     ‖T i‖ ≤ ‖mapCLM p T hK hTK‖ := by
@@ -173,8 +186,8 @@ theorem norm_le_norm_mapCLM (T : ∀ i, E i →L[𝕜] F i) {K : ℝ} (hK : 0 �
   refine (T i).opNorm_le_bound (norm_nonneg _) fun x ↦ ?_
   simpa [lp.norm_single hp] using (mapCLM p T hK hTK).le_opNorm (lp.single p i x)
 
-/-- **Norm of a direct sum.** The operator norm of `⊕ T i` is the supremum of the operator norms
-of its summands, `0` for an empty family. -/
+/-- *Norm of a direct sum.* The operator norm of $`\oplus T i` is the supremum of the operator norms
+of its summands, $`0` for an empty family. -/
 theorem norm_mapCLM (T : ∀ i, E i →L[𝕜] F i) {K : ℝ} (hK : 0 ≤ K) (hTK : ∀ i, ‖T i‖ ≤ K) :
     ‖mapCLM p T hK hTK‖ = ⨆ i, ‖T i‖ := by
   have hbdd : BddAbove (Set.range fun i ↦ ‖T i‖) := ⟨K, by simpa [upperBounds] using hTK⟩
@@ -189,8 +202,9 @@ variable (ι p) {X Y Z : Type*}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- The **ampliation** `T ↦ ⊕_{i : ι} T` of an operator to `ℓ^p(ι, X) →L[𝕜] ℓ^p(ι, Y)`, acting by
-`T` in every coordinate, as a bounded linear map of `T`. -/
+/-- The *ampliation* $`T \mapsto \oplus_{i : \iota} T` of an operator to
+{lean}`ℓ^p(ι, X) →L[𝕜] ℓ^p(ι, Y)`, acting by $`T` in every coordinate, as a bounded linear map of
+$`T`. -/
 noncomputable def ampliation : (X →L[𝕜] Y) →L[𝕜] (ℓ^p(ι, X) →L[𝕜] ℓ^p(ι, Y)) :=
   LinearMap.mkContinuous
     { toFun T := mapCLM p (fun _ ↦ T) (norm_nonneg T) fun _ ↦ le_rfl
@@ -209,7 +223,8 @@ theorem ampliation_apply_apply (T : X →L[𝕜] Y) (x : ℓ^p(ι, X)) (i : ι) 
     ampliation ι p T x i = T (x i) := by
   simp [ampliation_eq_mapCLM]
 
-/-- The ampliation maps the coordinate vector `single i x` to `single i (T x)`. -/
+/-- The ampliation maps the coordinate vector $`\operatorname{single}(i, x)` to
+$`\operatorname{single}(i, T(x))`. -/
 @[simp]
 theorem ampliation_single [DecidableEq ι] (T : X →L[𝕜] Y) (i : ι) (x : X) :
     ampliation ι p T (lp.single p i x) = lp.single p i (T x) := by
@@ -252,23 +267,25 @@ theorem ampliation_mul (T S : X →L[𝕜] X) :
     ampliation ι p (T * S) = ampliation ι p T * ampliation ι p S :=
   ampliation_comp T S
 
-/-- The ampliation of an operator in the commutant of `s` commutes with the ampliation of `s`. -/
+/-- The ampliation of an operator in the commutant of {lean}`s` commutes with the ampliation of
+{lean}`s`. -/
 theorem ampliation_mem_centralizer_image {s : Set (X →L[𝕜] X)} {y : X →L[𝕜] X}
     (hy : y ∈ s.centralizer) :
     ampliation ι p y ∈ (ampliation ι p '' s).centralizer := by
   rintro _ ⟨a, ha, rfl⟩
   simp [← ampliation_mul, hy a ha]
 
-/-- Over a nonempty index type, the ampliation of `y` commutes with the ampliation of `s` if and
-only if `y` commutes with `s`. -/
+/-- Over a nonempty index type, the ampliation of {lean}`y` commutes with the ampliation of
+{lean}`s` if and only if {lean}`y` commutes with {lean}`s`. -/
 theorem ampliation_mem_centralizer_image_iff [Nonempty ι] {s : Set (X →L[𝕜] X)} {y : X →L[𝕜] X} :
     ampliation ι p y ∈ (ampliation ι p '' s).centralizer ↔ y ∈ s.centralizer := by
   refine ⟨fun h a ha ↦ ampliation_injective (ι := ι) (p := p) ?_, ampliation_mem_centralizer_image⟩
   simpa only [ampliation_mul] using h (ampliation ι p a) ⟨a, ha, rfl⟩
 
-/-- **Coordinate blocks of the commutant of an ampliation.** For `p ≠ ∞`, an operator `T` on
-`ℓ^p(ι, X)` commutes with the ampliation of a set `s` of endomorphisms of `X` if and only if each
-of its `(i, j)` coordinate blocks commutes with `s`. -/
+/-- *Coordinate blocks of the commutant of an ampliation.* For $`p \ne \infty`, an operator
+{lean}`T` on $`\mathcal{l}^p(\iota, X)` commutes with the ampliation of a set {lean}`s` of
+endomorphisms of {lean}`X` if and only if each of its $`(i, j)` coordinate blocks commutes with
+{lean}`s`. -/
 theorem mem_centralizer_image_ampliation_iff [DecidableEq ι] (hp : p ≠ ∞) {s : Set (X →L[𝕜] X)}
     {T : ℓ^p(ι, X) →L[𝕜] ℓ^p(ι, X)} :
     T ∈ (ampliation ι p '' s).centralizer ↔ ∀ i j : ι,
@@ -283,8 +300,8 @@ theorem mem_centralizer_image_ampliation_iff [DecidableEq ι] (hp : p ≠ ∞) {
     ext x i
     simpa [ContinuousLinearMap.mul_def] using congr($(hblock i j a ha) x)
 
-/-- **Double commutant under ampliation.** For `p ≠ ∞`, the ampliation maps the double commutant
-`s''` into the double commutant of the ampliation of `s`. -/
+/-- *Double commutant under ampliation.* For $`p \ne \infty`, the ampliation maps the double
+commutant $`s''` into the double commutant of the ampliation of {lean}`s`. -/
 theorem ampliation_mem_centralizer_centralizer (hp : p ≠ ∞) {s : Set (X →L[𝕜] X)} {x : X →L[𝕜] X}
     (hx : x ∈ s.centralizer.centralizer) :
     ampliation ι p x ∈ (ampliation ι p '' s).centralizer.centralizer := by
@@ -298,8 +315,8 @@ theorem ampliation_mem_centralizer_centralizer (hp : p ≠ ∞) {s : Set (X →L
       exact (hx _ (hT i j)).symm
   exact (hxT (ampliation ι p x) ⟨x, rfl, rfl⟩).symm
 
-/-- Over a nonempty index type and for `p ≠ ∞`, an operator lies in the double commutant `s''` if
-and only if its ampliation lies in the double commutant of the ampliation of `s`. -/
+/-- Over a nonempty index type and for $`p \ne \infty`, an operator lies in the double commutant
+$`s''` if and only if its ampliation lies in the double commutant of the ampliation of {lean}`s`. -/
 theorem ampliation_mem_centralizer_centralizer_iff [Nonempty ι] (hp : p ≠ ∞) {s : Set (X →L[𝕜] X)}
     {x : X →L[𝕜] X} :
     ampliation ι p x ∈ (ampliation ι p '' s).centralizer.centralizer ↔

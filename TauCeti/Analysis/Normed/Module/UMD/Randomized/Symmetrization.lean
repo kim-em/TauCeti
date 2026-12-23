@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.OnCover
 public import TauCeti.Probability.Martingale.Symmetrization
 
+set_option doc.verso true
+
 /-!
 # Randomized martingale bounds including the initial value
 
@@ -24,7 +26,7 @@ estimated pointwise before applying Fubini.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2–4.3, pp. 281–286, 311–313.
 -/
 

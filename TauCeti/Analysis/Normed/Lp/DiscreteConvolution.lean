@@ -14,76 +14,83 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.Normed.Lp.WeightedSum
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Young's inequality and weighted `ℓ²` estimates for discrete convolution
+# Young's inequality and weighted $`\mathcal{l}^2` estimates for discrete convolution
 
-This file proves the basic `ℓᵖ` estimates for Mathlib's discrete convolution
-`DiscreteConvolution.addConvolution`, and the resulting **bilinear
-convolution estimate for weighted `ℓ²` spaces**: for `s > 1 / 2`, convolution through a continuous
-bilinear map `L : E →L E' →L F` sends a pair of sequences `a : ℤ → E`, `b : ℤ → E'` with
-`∑ₙ ((1 + |n|) ^ s ‖a n‖)² < ∞` and `∑ₙ ((1 + |n|) ^ s ‖b n‖)² < ∞` to a sequence `ℤ → F` with
-the same property, with an explicit bound. Through Fourier coefficients these are the Sobolev
-spaces `H^s` of the circle, and convolution of coefficients is multiplication of functions, so
-taking `E = E' = F` and `L` the multiplication gives the coefficient form of the statement that
-`H^s` of the circle is an algebra for `s > 1 / 2`.
+This file proves the basic $`\mathcal{l}^p` estimates for Mathlib's discrete convolution
+{name}`DiscreteConvolution.addConvolution`, and the resulting *bilinear convolution estimate for
+weighted $`\mathcal{l}^2` spaces*: for $`s > 1 / 2`, convolution through a continuous bilinear map
+$`L : E \to L E' \to L F` sends a pair of sequences $`a : \mathbb{Z} \to E`,
+$`b : \mathbb{Z} \to E'` with $`\sum_n \left((1 + |n|)^s \|a(n)\|\right)^2 < \infty` and
+$`\sum_n \left((1 + |n|)^s \|b(n)\|\right)^2 < \infty` to a sequence $`\mathbb{Z} \to F` with the
+same property, with an explicit bound. Through Fourier coefficients these are the Sobolev spaces
+$`H^s` of the circle, and convolution of coefficients is multiplication of functions, so taking
+$`E = E' = F` and $`L` the multiplication gives the coefficient form of the statement that $`H^s` of
+the circle is an algebra for $`s > 1 / 2`.
 
-All estimates are first proved for unconditional sums in `ℝ≥0∞`, where they need no summability
-hypotheses, and then transferred to real sums.
+All estimates are first proved for unconditional sums in $`\mathbb{R}\ge0\infty`, where they need no
+summability hypotheses, and then transferred to real sums.
 
 ## Main statements
 
-* `DiscreteConvolution.convolutionExists_of_memℓp`: on a right-cancellative monoid, the
+* {forward}`DiscreteConvolution.convolutionExists_of_memℓp`: on a right-cancellative monoid, the
   convolution of a bounded family with a summable one exists; and
-  `DiscreteConvolution.convolutionExists_of_memℓp'`: on a left-cancellative one, the convolution
-  of a summable family with a bounded one exists. The additive versions are
-  `DiscreteConvolution.addConvolutionExists_of_memℓp` and
-  `DiscreteConvolution.addConvolutionExists_of_memℓp'`.
-* `DiscreteConvolution.enorm_addConvolution_le`: on an additive monoid,
-  `‖(f ⋆ g) x‖ₑ ≤ ‖L‖ₑ (‖f‖ₑ ⋆ ‖g‖ₑ) x`.
-* `DiscreteConvolution.tsum_ringConvolution_sq_le` and
-  `DiscreteConvolution.tsum_ringConvolution_sq_le'`, with additive versions
-  `DiscreteConvolution.tsum_addRingConvolution_sq_le` and
-  `DiscreteConvolution.tsum_addRingConvolution_sq_le'`: **Young's inequality**
-  `‖f ⋆ g‖₂ ≤ ‖g‖₁ ‖f‖₂` and `‖f ⋆ g‖₂ ≤ ‖f‖₁ ‖g‖₂` for `ℝ≥0∞`-valued families on a group, in
-  squared form, and `DiscreteConvolution.tsum_addRingConvolution_sq_rpow_le'`, the second with
-  square roots.
-* `DiscreteConvolution.convolutionExists_of_summable_of_summable_sq`: on a left-cancellative
-  monoid, the convolution of a summable real family with a square-summable one exists.
-* `DiscreteConvolution.summable_ringConvolution_sq`,
-  `DiscreteConvolution.tsum_ringConvolution_sq_le_real` and
-  `DiscreteConvolution.l2Norm_ringConvolution_le`: for real families on a group, with `μ`
-  summable and `f` square summable, `μ ⋆ᵣ f` is square summable and
-  `‖μ ⋆ᵣ f‖₂ ≤ (∑' s, |μ s|) ‖f‖₂`; `DiscreteConvolution.l2Norm_ringConvolution_le_of_nonneg`
-  is the case of nonnegative `μ` with sum `m`;
-  `DiscreteConvolution.l2Norm_ringConvolution_le_of_summable_right` is the other orientation,
-  `‖f ⋆ᵣ μ‖₂ ≤ (∑' s, |μ s|) ‖f‖₂`.
-* `DiscreteConvolution.l2Norm_ringConvolution_le_of_forall_finsupp`: a bound
-  `‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` on the finitely supported `f` extends to every square-summable `f`.
-* `DiscreteConvolution.tsum_ringConvolution_mul_eq_tsum_mul_tsum`: for summable `μ` and
-  square-summable `f` and `h`, `∑' x, (μ ⋆ᵣ f) x * h x = ∑' s, μ s * ∑' x, f (s⁻¹ * x) * h x`.
-* `DiscreteConvolution.tsum_ringConvolution_mul_eq_tsum_mul_ringConvolution`: for summable
-  symmetric `μ` (`μ g⁻¹ = μ g`), convolution by `μ` is symmetric for the `ℓ²` pairing,
-  `∑' x, (μ ⋆ᵣ f) x * h x = ∑' x, f x * (μ ⋆ᵣ h) x`.
-* `DiscreteConvolution.mul_sum_le_addRingConvolution`: a weighted sum of almost orthogonal pieces
-  is dominated by a convolution with a kernel supported near the origin.
-* `DiscreteConvolution.tsum_sq_mul_addRingConvolution_le`: the weighted (tame) estimate
-  `‖ω (f ⋆ g)‖₂² ≤ 2 c² (‖g‖₁² ‖ω f‖₂² + ‖f‖₁² ‖ω g‖₂²)` for a weight with
-  `ω (x + y) ≤ c (ω x + ω y)`.
-* `DiscreteConvolution.tsum_sq_one_add_norm_rpow_mul_enorm_addConvolution_le`: the weighted `ℓ²`
-  bilinear convolution estimate with weights `(1 + ‖x‖) ^ s`, in `ℝ≥0∞`.
-* `DiscreteConvolution.tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le` and
-  `addConvolutionExists_and_summable_sq_one_add_abs_rpow_mul_norm_addConvolution`: for `s > 1 / 2`
-  and a complete target, convolution maps the weighted `ℓ²` spaces of `E` and `E'` on `ℤ` into
-  that of `F`: the convolution `a ⋆ b` exists, and
-  `‖(1 + |n|) ^ s (a ⋆ b)‖₂² ≤ 4 ^ (s + 1) ‖L‖² (∑ₙ (1 + |n|) ^ (-2 s)) ‖(1 + |n|) ^ s a‖₂²
-  ‖(1 + |n|) ^ s b‖₂²`.
+  {forward}`DiscreteConvolution.convolutionExists_of_memℓp'`: on a left-cancellative one, the
+  convolution of a summable family with a bounded one exists. The additive versions are
+  {forward}`DiscreteConvolution.addConvolutionExists_of_memℓp` and
+  {forward}`DiscreteConvolution.addConvolutionExists_of_memℓp'`.
+* {forward}`DiscreteConvolution.enorm_addConvolution_le`: on an additive monoid,
+  $`\|(f \star g)(x)\|_e \le \|L\|_e (\|f\|_e \star \|g\|_e)(x)`.
+* {forward}`DiscreteConvolution.tsum_ringConvolution_sq_le` and
+  {forward}`DiscreteConvolution.tsum_ringConvolution_sq_le'`, with additive versions
+  {forward}`DiscreteConvolution.tsum_addRingConvolution_sq_le` and
+  {forward}`DiscreteConvolution.tsum_addRingConvolution_sq_le'`: *Young's inequality*
+  $`\|f \star g\|_2 \le \|g\|_1 \|f\|_2` and $`\|f \star g\|_2 \le \|f\|_1 \|g\|_2` for
+  $`\mathbb{R}\ge0\infty`-valued families on a group, in squared form, and
+  {forward}`DiscreteConvolution.tsum_addRingConvolution_sq_rpow_le'`, the second with square roots.
+* {forward}`DiscreteConvolution.convolutionExists_of_summable_of_summable_sq`: on a
+  left-cancellative monoid, the convolution of a summable real family with a square-summable one
+  exists.
+* {forward}`DiscreteConvolution.summable_ringConvolution_sq`,
+  {forward}`DiscreteConvolution.tsum_ringConvolution_sq_le_real` and
+  {forward}`DiscreteConvolution.l2Norm_ringConvolution_le`: for real families on a group, with
+  $`\mu` summable and $`f` square summable, $`\mu \star_r f` is square summable and
+  $`\|\mu \star_r f\|_2 \le \left(\sum_s |\mu(s)|\right) \|f\|_2`;
+  {forward}`DiscreteConvolution.l2Norm_ringConvolution_le_of_nonneg` is the case of nonnegative
+  $`\mu` with sum $`m`; {forward}`DiscreteConvolution.l2Norm_ringConvolution_le_of_summable_right`
+  is the other orientation, $`\|f \star_r \mu\|_2 \le \left(\sum_s |\mu(s)|\right) \|f\|_2`.
+* {forward}`DiscreteConvolution.l2Norm_ringConvolution_le_of_forall_finsupp`: a bound
+  $`\|\mu \star_r f\|_2 \le r \|f\|_2` on the finitely supported $`f` extends to every
+  square-summable $`f`.
+* {forward}`DiscreteConvolution.tsum_ringConvolution_mul_eq_tsum_mul_tsum`: for summable $`\mu` and
+  square-summable $`f` and $`h`,
+  $`\sum_x (\mu \star_r f)(x) h(x) = \sum_s \mu(s) \sum_x f(s^{-1} x) h(x)`.
+* {forward}`DiscreteConvolution.tsum_ringConvolution_mul_eq_tsum_mul_ringConvolution`: for summable
+  symmetric $`\mu` ($`\mu g^{-1} = \mu g`), convolution by $`\mu` is symmetric for the
+  $`\mathcal{l}^2` pairing, $`\sum_x (\mu \star_r f)(x) h(x) = \sum_x f(x) (\mu \star_r h)(x)`.
+* {forward}`DiscreteConvolution.mul_sum_le_addRingConvolution`: a weighted sum of almost orthogonal
+  pieces is dominated by a convolution with a kernel supported near the origin.
+* {forward}`DiscreteConvolution.tsum_sq_mul_addRingConvolution_le`: the weighted (tame) estimate
+  $`\|\omega (f \star g)\|_2^2 \le 2 c^2 (\|g\|_1^2 \|\omega f\|_2^2 + \|f\|_1^2 \|\omega g\|_2^2)`
+  for a weight with $`\omega(x + y) \le c (\omega(x) + \omega(y))`.
+* {forward}`DiscreteConvolution.tsum_sq_one_add_norm_rpow_mul_enorm_addConvolution_le`: the weighted
+  $`\mathcal{l}^2` bilinear convolution estimate with weights $`(1 + \|x\|)^s`, in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`DiscreteConvolution.tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le` and
+  {forward (full := DiscreteConvolution.addConvolutionExists_and_summable_sq_one_add_abs_rpow_mul_norm_addConvolution)}`addConvolutionExists_and_summable_sq_one_add_abs_rpow_mul_norm_addConvolution`:
+  for $`s > 1 / 2` and a complete target, convolution maps the weighted $`\mathcal{l}^2` spaces of
+  $`E` and $`E'` on $`\mathbb{Z}` into that of $`F`: the convolution $`a \star b` exists, and
+  $`\|(1 + |n|)^s (a \star b)\|_2^2 \le 4^{s + 1} \|L\|^2 \left(\sum_n (1 + |n|)^{-2 s}\right) \|(1 + |n|)^s a\|_2^2 \|(1 + |n|)^s b\|_2^2`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, Section 3 (Sobolev spaces as
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, Section 3 (Sobolev spaces as
   algebras, and the tame product estimate).
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Proposition 8.9 (Young's inequality).
 -/
 
@@ -157,10 +164,10 @@ section ENNReal
 
 variable {G : Type*}
 
-/-- **Young's inequality** `‖f ⋆ g‖₂ ≤ ‖g‖₁ ‖f‖₂` for families in `ℝ≥0∞` on a group, in squared
-form. No summability hypotheses are needed. -/
+/-- *Young's inequality* $`\|f \star g\|_2 \le \|g\|_1 \|f\|_2` for families in
+$`\mathbb{R}\ge0\infty` on a group, in squared form. No summability hypotheses are needed. -/
 @[to_additive tsum_addRingConvolution_sq_le
-  /-- **Young's inequality** `‖f ⋆ g‖₂ ≤ ‖g‖₁ ‖f‖₂` for families in `ℝ≥0∞` on an additive group,
+  /-- *Young's inequality* `‖f ⋆ g‖₂ ≤ ‖g‖₁ ‖f‖₂` for families in `ℝ≥0∞` on an additive group,
   in squared form. No summability hypotheses are needed. -/]
 theorem tsum_ringConvolution_sq_le [Group G] (f g : G → ℝ≥0∞) :
     ∑' x, (f ⋆ᵣ g) x ^ 2 ≤ (∑' x, g x) ^ 2 * ∑' x, f x ^ 2 := by
@@ -190,11 +197,12 @@ theorem tsum_ringConvolution_sq_le [Group G] (f g : G → ℝ≥0∞) :
     _ = (∑' x, g x) ^ 2 * ∑' x, f x ^ 2 := by
         simp only [ENNReal.tsum_mul_right, ENNReal.tsum_mul_left, sq]
 
-/-- **Young's inequality** in the other orientation, `‖f ⋆ g‖₂ ≤ ‖f‖₁ ‖g‖₂`, for families in
-`ℝ≥0∞` on a group, in squared form. On a noncommutative group it does not follow from
-`tsum_ringConvolution_sq_le` by commutativity; it is that inequality on the opposite group. -/
+/-- *Young's inequality* in the other orientation, $`\|f \star g\|_2 \le \|f\|_1 \|g\|_2`, for
+families in $`\mathbb{R}\ge0\infty` on a group, in squared form. On a noncommutative group it does
+not follow from {name}`tsum_ringConvolution_sq_le` by commutativity; it is that inequality on the
+opposite group. -/
 @[to_additive tsum_addRingConvolution_sq_le'
-  /-- **Young's inequality** in the other orientation, `‖f ⋆ g‖₂ ≤ ‖f‖₁ ‖g‖₂`, for families in
+  /-- *Young's inequality* in the other orientation, `‖f ⋆ g‖₂ ≤ ‖f‖₁ ‖g‖₂`, for families in
   `ℝ≥0∞` on an additive group, in squared form. On a noncommutative group it does not follow from
   `tsum_addRingConvolution_sq_le` by commutativity; it is that inequality on the opposite
   group. -/]
@@ -216,8 +224,9 @@ theorem tsum_ringConvolution_sq_le' [Group G] (f g : G → ℝ≥0∞) :
         rw [← MulOpposite.opEquiv.symm.tsum_eq f, ← MulOpposite.opEquiv.symm.tsum_eq (g · ^ 2)]
         simp only [MulOpposite.opEquiv_symm_apply, Function.comp_apply]
 
-/-- **Young's inequality** `‖f ⋆ g‖₂ ≤ ‖f‖₁ ‖g‖₂` for families in `ℝ≥0∞` on an additive group,
-with the `ℓ²` norms written as square roots of sums of squares. -/
+/-- *Young's inequality* $`\|f \star g\|_2 \le \|f\|_1 \|g\|_2` for families in
+$`\mathbb{R}\ge0\infty` on an additive group, with the $`\mathcal{l}^2` norms written as square
+roots of sums of squares. -/
 theorem tsum_addRingConvolution_sq_rpow_le' [AddGroup G] (f g : G → ℝ≥0∞) :
     (∑' x, (f ⋆ᵣ₊ g) x ^ 2) ^ (2⁻¹ : ℝ) ≤ (∑' x, f x) * (∑' x, g x ^ 2) ^ (2⁻¹ : ℝ) := by
   refine (ENNReal.rpow_le_rpow (tsum_addRingConvolution_sq_le' f g) (by norm_num)).trans_eq ?_
@@ -225,11 +234,12 @@ theorem tsum_addRingConvolution_sq_rpow_le' [AddGroup G] (f g : G → ℝ≥0∞
   congr 1
   exact_mod_cast ENNReal.pow_rpow_inv_natCast two_ne_zero _
 
-/-- **Almost orthogonal sums are dominated by a convolution.** Let `t ⊆ A` be a finite set of
-indices and let `N j` vanish unless `k - j ∈ S`, and be at most `K n j` when `k - j ∈ S`. If the
-weight `w` splits as `w k ≤ w (k - j) w j` for those `j`, then `w k ∑_{j ∈ t} N j` is at most the
-convolution at `k` of the kernel `K w` on `S` with the weighted family `w n` on `A`. This is how
-the weighted blocks of a sum of almost orthogonal pieces are bounded before Young's inequality. -/
+/-- *Almost orthogonal sums are dominated by a convolution.* Let $`t \subseteq A` be a finite set of
+indices and let $`N(j)` vanish unless $`k - j \in S`, and be at most $`K n(j)` when $`k - j \in S`.
+If the weight {lean}`w` splits as $`w k \le w (k - j) w j` for those $`j`, then
+$`w k \sum_{j \in t} N j` is at most the convolution at {lean}`k` of the kernel $`K w` on {lean}`S`
+with the weighted family $`w n` on {lean}`A`. This is how the weighted blocks of a sum of almost
+orthogonal pieces are bounded before Young's inequality. -/
 theorem mul_sum_le_addRingConvolution [AddGroup G] {S A : Set G} {w N n : G → ℝ≥0∞} {K : ℝ≥0∞}
     {k : G} {t : Finset G} (htA : (t : Set G) ⊆ A)
     (hw : ∀ j ∈ t, k - j ∈ S → w k ≤ w (k - j) * w j)
@@ -249,9 +259,10 @@ theorem mul_sum_le_addRingConvolution [AddGroup G] {S A : Set G} {w N n : G → 
   · rw [Set.indicator_of_notMem (by exact_mod_cast hj)]
     exact zero_le
 
-/-- **The weighted (tame) convolution estimate.** If the weight `ω` satisfies
-`ω (x + y) ≤ c (ω x + ω y)`, then
-`‖ω (f ⋆ g)‖₂² ≤ 2 c² (‖g‖₁² ‖ω f‖₂² + ‖f‖₁² ‖ω g‖₂²)`. -/
+/-- *The weighted (tame) convolution estimate.* If the weight {lean}`ω` satisfies
+$`\omega(x + y) \le c (\omega(x) + \omega(y))`, then
+$`\|\omega (f \star g)\|_2^2 \le 2 c^2 (\|g\|_1^2 \|\omega f\|_2^2 + \|f\|_1^2 \|\omega g\|_2^2)`.
+-/
 theorem tsum_sq_mul_addRingConvolution_le [AddGroup G] {ω : G → ℝ≥0∞} {c : ℝ≥0∞}
     (hω : ∀ x y, ω (x + y) ≤ c * (ω x + ω y)) (f g : G → ℝ≥0∞) :
     ∑' x, (ω x * (f ⋆ᵣ₊ g) x) ^ 2 ≤
@@ -292,7 +303,7 @@ open TauCeti
 
 variable {G : Type*} [Group G] {μ f h : G → ℝ}
 
-/-- Pointwise, `(μ ⋆ᵣ f)(x)²` is at most the square of the convolution of the norms. -/
+/-- Pointwise, $`(\mu \star_r f)(x)^2` is at most the square of the convolution of the norms. -/
 private theorem ofReal_ringConvolution_sq_le (μ f : G → ℝ) (x : G) :
     ENNReal.ofReal ((μ ⋆ᵣ f) x ^ 2) ≤ ((fun s ↦ ‖μ s‖ₑ) ⋆ᵣ fun s ↦ ‖f s‖ₑ) x ^ 2 := by
   rw [← sq_abs, ENNReal.ofReal_pow (abs_nonneg _), ← Real.eNorm_eq_ofReal_abs]
@@ -301,8 +312,8 @@ private theorem ofReal_ringConvolution_sq_le (μ f : G → ℝ) (x : G) :
   exact eNorm_tsum_le_tsum_eNorm.trans_eq (tsum_congr fun s ↦ eNorm_mul _ _)
 
 omit [Group G] in
-/-- For summable `μ` and square-summable `f`, `‖μ‖₁² ‖f‖₂²` computed in `ℝ≥0∞` is the real
-`(∑' s, |μ s|)² ∑' x, f x²`. -/
+/-- For summable {lean}`μ` and square-summable {lean}`f`, $`\|\mu\|_1^2 \|f\|_2^2` computed in
+$`\mathbb{R}\ge0\infty` is the real $`\left(\sum_s |\mu(s)|\right)^2 \sum_x f(x)^2`. -/
 private theorem tsum_enorm_sq_mul_tsum_enorm_sq (hμ : Summable μ)
     (hf : Summable fun x ↦ f x ^ 2) :
     (∑' s, ‖μ s‖ₑ) ^ 2 * ∑' x, ‖f x‖ₑ ^ 2 = ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2) := by
@@ -317,8 +328,9 @@ private theorem tsum_enorm_sq_mul_tsum_enorm_sq (hμ : Summable μ)
     ← ENNReal.ofReal_mul (sq_nonneg _)]
 
 omit [Group G] in
-/-- The `ℝ≥0∞` form `∑' x, ofReal (u x ^ 2) ≤ ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)` of
-Young's inequality gives square-summability of `u` and the same bound in `ℝ`. -/
+/-- The $`\mathbb{R}\ge0\infty` form
+{lean}`∑' x, ENNReal.ofReal (u x ^ 2) ≤ ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)` of
+Young's inequality gives square-summability of {lean}`u` and the same bound in $`\mathbb{R}`. -/
 private theorem summable_sq_and_tsum_sq_le_of_tsum_ofReal_le {u : G → ℝ}
     (h : ∑' x, ENNReal.ofReal (u x ^ 2) ≤ ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)) :
     (Summable fun x ↦ u x ^ 2) ∧ ∑' x, u x ^ 2 ≤ (∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2 := by
@@ -330,8 +342,9 @@ private theorem summable_sq_and_tsum_sq_le_of_tsum_ofReal_le {u : G → ℝ}
     (mul_nonneg (sq_nonneg _) (tsum_nonneg fun _ ↦ sq_nonneg _))] at h
 
 omit [Group G] in
-/-- The `ℝ≥0∞` form `∑' x, ofReal (u x ^ 2) ≤ ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)` of
-Young's inequality gives `‖u‖₂ ≤ (∑' s, |μ s|) ‖f‖₂`. -/
+/-- The $`\mathbb{R}\ge0\infty` form
+{lean}`∑' x, ENNReal.ofReal (u x ^ 2) ≤ ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)` of
+Young's inequality gives $`\|u\|_2 \le \left(\sum_s |\mu(s)|\right) \|f\|_2`. -/
 private theorem l2Norm_le_of_tsum_ofReal_le {u : G → ℝ}
     (h : ∑' x, ENNReal.ofReal (u x ^ 2) ≤ ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)) :
     l2Norm u ≤ (∑' s, |μ s|) * l2Norm f := by
@@ -339,9 +352,10 @@ private theorem l2Norm_le_of_tsum_ofReal_le {u : G → ℝ}
     ← Real.sqrt_mul (sq_nonneg _)]
   exact Real.sqrt_le_sqrt (summable_sq_and_tsum_sq_le_of_tsum_ofReal_le h).2
 
-/-- **Young's inequality** `‖μ ⋆ f‖₂ ≤ ‖μ‖₁ ‖f‖₂` for real families on a group, in squared form
-and in `ℝ≥0∞`: for summable `μ` and square-summable `f`,
-`∑' x, ofReal ((μ ⋆ᵣ f) x ^ 2) ≤ ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)`. -/
+/-- *Young's inequality* $`\|\mu \star f\|_2 \le \|\mu\|_1 \|f\|_2` for real families on a group, in
+squared form and in $`\mathbb{R}\ge0\infty`: for summable {lean}`μ` and square-summable {lean}`f`,
+{lean}`∑' x, ENNReal.ofReal ((μ ⋆ᵣ f) x ^ 2) ≤ ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2)`.
+-/
 theorem tsum_ofReal_ringConvolution_sq_le (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2) :
     ∑' x, ENNReal.ofReal ((μ ⋆ᵣ f) x ^ 2) ≤
       ENNReal.ofReal ((∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2) :=
@@ -351,14 +365,14 @@ theorem tsum_ofReal_ringConvolution_sq_le (hμ : Summable μ) (hf : Summable fun
     _ ≤ (∑' s, ‖μ s‖ₑ) ^ 2 * ∑' x, ‖f x‖ₑ ^ 2 := tsum_ringConvolution_sq_le' _ _
     _ = _ := tsum_enorm_sq_mul_tsum_enorm_sq hμ hf
 
-/-- For summable `μ` on a group, convolution by `μ` maps square-summable real functions to
-square-summable functions. -/
+/-- For summable {lean}`μ` on a group, convolution by {lean}`μ` maps square-summable real functions
+to square-summable functions. -/
 theorem summable_ringConvolution_sq (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2) :
     Summable fun x ↦ (μ ⋆ᵣ f) x ^ 2 :=
   (summable_sq_and_tsum_sq_le_of_tsum_ofReal_le (tsum_ofReal_ringConvolution_sq_le hμ hf)).1
 
-/-- On a left-cancellative monoid, the convolution `μ ⋆ᵣ φ` of a summable real family `μ` with a
-square-summable one `φ` exists. -/
+/-- On a left-cancellative monoid, the convolution {lean}`μ ⋆ᵣ φ` of a summable real family
+{lean}`μ` with a square-summable one {lean}`φ` exists. -/
 theorem convolutionExists_of_summable_of_summable_sq {M : Type*} [LeftCancelMonoid M]
     {μ φ : M → ℝ} (hμ : Summable μ) (hφ : Summable fun x ↦ φ x ^ 2) :
     ConvolutionExists (.mul ℕ ℝ) μ φ := by
@@ -370,28 +384,29 @@ theorem convolutionExists_of_summable_of_summable_sq {M : Type*} [LeftCancelMono
   unfold ConvolutionExists ConvolutionExistsAt at h ⊢
   exact fun x ↦ (h x).congr fun ab ↦ by simp
 
-/-- **Young's inequality** `‖μ ⋆ f‖₂ ≤ ‖μ‖₁ ‖f‖₂` for real families on a group, in squared form:
-for summable `μ` and square-summable `f`,
-`∑' x, (μ ⋆ᵣ f) x ^ 2 ≤ (∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2`. -/
+/-- *Young's inequality* $`\|\mu \star f\|_2 \le \|\mu\|_1 \|f\|_2` for real families on a group, in
+squared form: for summable {lean}`μ` and square-summable {lean}`f`,
+{lean}`∑' x, (μ ⋆ᵣ f) x ^ 2 ≤ (∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2`. -/
 theorem tsum_ringConvolution_sq_le_real (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2) :
     ∑' x, (μ ⋆ᵣ f) x ^ 2 ≤ (∑' s, |μ s|) ^ 2 * ∑' x, f x ^ 2 :=
   (summable_sq_and_tsum_sq_le_of_tsum_ofReal_le (tsum_ofReal_ringConvolution_sq_le hμ hf)).2
 
-/-- **Young's inequality** for real families on a group: for summable `μ` and square-summable
-`f`, `‖μ ⋆ᵣ f‖₂ ≤ (∑' s, |μ s|) ‖f‖₂`. -/
+/-- *Young's inequality* for real families on a group: for summable {lean}`μ` and square-summable
+{lean}`f`, $`\|\mu \star_r f\|_2 \le \left(\sum_s |\mu(s)|\right) \|f\|_2`. -/
 theorem l2Norm_ringConvolution_le (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2) :
     l2Norm (μ ⋆ᵣ f) ≤ (∑' s, |μ s|) * l2Norm f :=
   l2Norm_le_of_tsum_ofReal_le (tsum_ofReal_ringConvolution_sq_le hμ hf)
 
-/-- For nonnegative `μ` with sum `m` on a group and square-summable `f`,
-`‖μ ⋆ᵣ f‖₂ ≤ m ‖f‖₂`. -/
+/-- For nonnegative {lean}`μ` with sum {lean}`m` on a group and square-summable {lean}`f`,
+$`\|\mu \star_r f\|_2 \le m \|f\|_2`. -/
 theorem l2Norm_ringConvolution_le_of_nonneg {m : ℝ} (h0 : ∀ g, 0 ≤ μ g) (hμ : HasSum μ m)
     (hf : Summable fun x ↦ f x ^ 2) : l2Norm (μ ⋆ᵣ f) ≤ m * l2Norm f := by
   have habs : (fun s ↦ |μ s|) = μ := funext fun s ↦ abs_of_nonneg (h0 s)
   simpa only [habs, hμ.tsum_eq] using l2Norm_ringConvolution_le hμ.summable hf
 
-/-- **Young's inequality** in the other orientation, `‖f ⋆ μ‖₂ ≤ ‖μ‖₁ ‖f‖₂`, for real families on
-a group: for square-summable `f` and summable `μ`, `‖f ⋆ᵣ μ‖₂ ≤ (∑' s, |μ s|) ‖f‖₂`. -/
+/-- *Young's inequality* in the other orientation, $`\|f \star \mu\|_2 \le \|\mu\|_1 \|f\|_2`, for
+real families on a group: for square-summable {lean}`f` and summable {lean}`μ`,
+$`\|f \star_r \mu\|_2 \le \left(\sum_s |\mu(s)|\right) \|f\|_2`. -/
 theorem l2Norm_ringConvolution_le_of_summable_right (hf : Summable fun x ↦ f x ^ 2)
     (hμ : Summable μ) :
     l2Norm (f ⋆ᵣ μ) ≤ (∑' s, |μ s|) * l2Norm f :=
@@ -402,16 +417,17 @@ theorem l2Norm_ringConvolution_le_of_summable_right (hf : Summable fun x ↦ f x
       _ ≤ (∑' s, ‖μ s‖ₑ) ^ 2 * ∑' x, ‖f x‖ₑ ^ 2 := tsum_ringConvolution_sq_le _ _
       _ = _ := tsum_enorm_sq_mul_tsum_enorm_sq hμ hf
 
-/-- A bound `‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` for every finitely supported `f` forces `0 ≤ r`. -/
+/-- A bound $`\|\mu \star_r f\|_2 \le r \|f\|_2` for every finitely supported $`f` forces
+$`0 \le r`. -/
 theorem nonneg_of_forall_l2Norm_ringConvolution_le {M : Type*} [Monoid M] {μ : M → ℝ} {r : ℝ}
     (hr : ∀ f : M →₀ ℝ, l2Norm (μ ⋆ᵣ ⇑f) ≤ r * l2Norm ⇑f) : 0 ≤ r := by
   classical
   have h1 := (l2Norm_nonneg _).trans (hr (Finsupp.single 1 1))
   rwa [Finsupp.coe_single, l2Norm_pi_single, abs_one, mul_one] at h1
 
-/-- **Bounds on finitely supported functions extend to `ℓ²`.** If convolution by a summable `μ`
-on a group satisfies `‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` for every finitely supported `f`, then it does so for
-every square-summable `g`. -/
+/-- *Bounds on finitely supported functions extend to $`\mathcal{l}^2`.* If convolution by a
+summable {lean}`μ` on a group satisfies $`\|\mu \star_r f\|_2 \le r \|f\|_2` for every finitely
+supported $`f`, then it does so for every square-summable {lean}`g`. -/
 theorem l2Norm_ringConvolution_le_of_forall_finsupp {r : ℝ} (hμ : Summable μ)
     (hr : ∀ f : G →₀ ℝ, l2Norm (μ ⋆ᵣ ⇑f) ≤ r * l2Norm ⇑f) {g : G → ℝ}
     (hg : Summable fun x ↦ g x ^ 2) : l2Norm (μ ⋆ᵣ g) ≤ r * l2Norm g := by
@@ -456,8 +472,8 @@ theorem l2Norm_ringConvolution_le_of_forall_finsupp {r : ℝ} (hμ : Summable μ
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- For summable `μ` and square-summable `f`, the double family
-`(x, s) ↦ |μ s| * f (s⁻¹ * x) ^ 2` is summable. -/
+/-- For summable {lean}`μ` and square-summable {lean}`f`, the double family
+{lean}`fun (x, s) ↦ |μ s| * f (s⁻¹ * x) ^ 2` is summable. -/
 private theorem summable_abs_mul_sq_inv_mul (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2) :
     Summable fun p : G × G ↦ |μ p.2| * f (p.2⁻¹ * p.1) ^ 2 := by
   have hrow (s : G) : Summable fun x ↦ |μ s| * f (s⁻¹ * x) ^ 2 :=
@@ -470,9 +486,9 @@ private theorem summable_abs_mul_sq_inv_mul (hμ : Summable μ) (hf : Summable f
     (summable_prod_of_nonneg fun q ↦ mul_nonneg (abs_nonneg _) (sq_nonneg _)).2 ⟨hrow, hcol⟩
   exact hA.prod_symm
 
-/-- For summable `μ` and square-summable `f` and `h` on a group, the double family
-`(x, s) ↦ μ s * f (s⁻¹ * x) * h x`, whose iterated sum over `s` and then `x` is the pairing
-`∑' x, (μ ⋆ᵣ f) x * h x`, is summable. -/
+/-- For summable {lean}`μ` and square-summable {lean}`f` and {lean}`h` on a group, the double family
+{lean}`fun (x, s) ↦ μ s * f (s⁻¹ * x) * h x`, whose iterated sum over $`s` and then $`x` is the
+pairing {lean}`∑' x, (μ ⋆ᵣ f) x * h x`, is summable. -/
 theorem summable_mul_inv_mul_mul (hμ : Summable μ) (hf : Summable fun x ↦ f x ^ 2)
     (hh : Summable fun x ↦ h x ^ 2) :
     Summable fun p : G × G ↦ μ p.2 * f (p.2⁻¹ * p.1) * h p.1 := by
@@ -485,9 +501,9 @@ theorem summable_mul_inv_mul_mul (hμ : Summable μ) (hf : Summable fun x ↦ f 
     mul_nonneg (abs_nonneg (μ p.2)) (sq_nonneg (|f (p.2⁻¹ * p.1)| - |h p.1|)),
     sq_abs (f (p.2⁻¹ * p.1)), sq_abs (h p.1)]
 
-/-- The `ℓ²` pairing with a convolution, summed over the steps first: for summable `μ` and
-square-summable `f` and `h` on a group,
-`∑' x, (μ ⋆ᵣ f) x * h x = ∑' s, μ s * ∑' x, f (s⁻¹ * x) * h x`. -/
+/-- The $`\mathcal{l}^2` pairing with a convolution, summed over the steps first: for summable
+{lean}`μ` and square-summable {lean}`f` and {lean}`h` on a group,
+{lean}`∑' x, (μ ⋆ᵣ f) x * h x = ∑' s, μ s * ∑' x, f (s⁻¹ * x) * h x`. -/
 theorem tsum_ringConvolution_mul_eq_tsum_mul_tsum (hμ : Summable μ)
     (hf : Summable fun x ↦ f x ^ 2) (hh : Summable fun x ↦ h x ^ 2) :
     ∑' x, (μ ⋆ᵣ f) x * h x = ∑' s, μ s * ∑' x, f (s⁻¹ * x) * h x := by
@@ -502,8 +518,9 @@ theorem tsum_ringConvolution_mul_eq_tsum_mul_tsum (hμ : Summable μ)
         rw [← tsum_mul_left]
         exact tsum_congr fun x ↦ mul_assoc _ _ _
 
-/-- For summable symmetric `μ` (`μ g⁻¹ = μ g`) on a group, convolution by `μ` is symmetric for
-the `ℓ²` pairing of square-summable real functions: `⟨μ ⋆ᵣ f, h⟩ = ⟨f, μ ⋆ᵣ h⟩`. -/
+/-- For summable symmetric {lean}`μ` ($`\mu g^{-1} = \mu g`) on a group, convolution by {lean}`μ` is
+symmetric for the $`\mathcal{l}^2` pairing of square-summable real functions:
+$`\langle \mu \star_r f, h\rangle = \langle f, \mu \star_r h\rangle`. -/
 theorem tsum_ringConvolution_mul_eq_tsum_mul_ringConvolution (hμ : Summable μ)
     (hs : ∀ g, μ g⁻¹ = μ g) (hf : Summable fun x ↦ f x ^ 2) (hh : Summable fun x ↦ h x ^ 2) :
     ∑' x, (μ ⋆ᵣ f) x * h x = ∑' x, f x * (μ ⋆ᵣ h) x := by
@@ -536,8 +553,8 @@ variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- On an additive monoid, the norm of a convolution is bounded by `‖L‖ₑ` times the convolution
-of the norms. -/
+/-- On an additive monoid, the norm of a convolution is bounded by {lean}`‖L‖ₑ` times the
+convolution of the norms. -/
 theorem enorm_addConvolution_le (L : E →L[𝕜] E' →L[𝕜] F) {M : Type*} [AddMonoid M] (f : M → E)
     (g : M → E') (x : M) :
     ‖(f ⋆₊[L.toLinearMap₁₂] g) x‖ₑ ≤ ‖L‖ₑ * ((‖f ·‖ₑ) ⋆ᵣ₊ (‖g ·‖ₑ)) x := by
@@ -546,13 +563,13 @@ theorem enorm_addConvolution_le (L : E →L[𝕜] E' →L[𝕜] F) {M : Type*} [
   rw [← mul_assoc]
   exact L.le_opENorm₂ _ _
 
-/-- **The weighted `ℓ²` convolution estimate.** For `s ≥ 0`, convolution through a continuous
-bilinear map `L` satisfies, with the weights `(1 + ‖x‖) ^ s`,
-`‖(1 + ‖x‖) ^ s (a ⋆ b)‖₂² ≤ 4 ^ (s + 1) ‖L‖² (∑' x, (1 + ‖x‖) ^ (-2 s)) ‖(1 + ‖x‖) ^ s a‖₂²
-‖(1 + ‖x‖) ^ s b‖₂²`.
-The sums are unconditional sums in `ℝ≥0∞`. On `ℤ`, the inverse-weight sum
-`∑' x, (1 + ‖x‖) ^ (-2 s)` is finite when `s > 1 / 2` (`TauCeti.summable_one_add_abs_int_rpow`),
-so the bound is finite whenever the weighted square sums of `a` and `b` are also finite. -/
+/-- *The weighted $`\mathcal{l}^2` convolution estimate.* For $`s \ge 0`, convolution through a
+continuous bilinear map {lean}`L` satisfies, with the weights $`(1 + \|x\|)^s`,
+$`\|(1 + \|x\|)^s (a \star b)\|_2^2 \le 4^{s + 1} \|L\|^2 \left(\sum_x (1 + \|x\|)^{-2 s}\right) \|(1 + \|x\|)^s a\|_2^2 \|(1 + \|x\|)^s b\|_2^2`.
+The sums are unconditional sums in $`\mathbb{R}\ge0\infty`. On $`\mathbb{Z}`, the inverse-weight sum
+{lean}`∑' x : G, (1 + ‖x‖) ^ (-2 * s)` is finite when $`s > 1 / 2`
+({name}`TauCeti.summable_one_add_abs_int_rpow`), so the bound is finite whenever the weighted square
+sums of {lean}`a` and {lean}`b` are also finite. -/
 theorem tsum_sq_one_add_norm_rpow_mul_enorm_addConvolution_le {G : Type*}
     [SeminormedAddGroup G] (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 0 ≤ s) (a : G → E)
     (b : G → E') :
@@ -598,7 +615,8 @@ theorem tsum_sq_one_add_norm_rpow_mul_enorm_addConvolution_le {G : Type*}
         · exact TauCeti.sq_tsum_le_tsum_one_add_norm_rpow_mul s α
     _ = _ := by simp only [hω_def, hα, hβ]; rw [← hc]; ring
 
-/-- The weighted `ℓ²` convolution estimate on `ℤ`, as an inequality in `ℝ≥0∞` between real sums. -/
+/-- The weighted $`\mathcal{l}^2` convolution estimate on $`\mathbb{Z}`, as an inequality in
+$`\mathbb{R}\ge0\infty` between real sums. -/
 private theorem ofReal_tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le
     (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 1 / 2 < s) {a : ℤ → E} {b : ℤ → E'}
     (ha : Summable fun n : ℤ ↦ ((1 + |(n : ℝ)|) ^ s * ‖a n‖) ^ 2)
@@ -618,8 +636,8 @@ private theorem ofReal_tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le
   simp only [← Int.norm_eq_abs]
   exact tsum_sq_one_add_norm_rpow_mul_enorm_addConvolution_le L (by linarith) a b
 
-/-- For `s > 1 / 2` and a complete target, the convolution of two weighted `ℓ²` sequences on `ℤ`
-exists. -/
+/-- For $`s > 1 / 2` and a complete target, the convolution of two weighted $`\mathcal{l}^2`
+sequences on $`\mathbb{Z}` exists. -/
 private theorem addConvolutionExists_of_summable_sq_one_add_abs_rpow_mul_norm [CompleteSpace F]
     (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 1 / 2 < s) {a : ℤ → E} {b : ℤ → E'}
     (ha : Summable fun n : ℤ ↦ ((1 + |(n : ℝ)|) ^ s * ‖a n‖) ^ 2)
@@ -656,8 +674,8 @@ private theorem addConvolutionExists_of_summable_sq_one_add_abs_rpow_mul_norm [C
         rw [_root_.tsum_prod (f := fun m n ↦ ‖L‖ₑ * ‖a m‖ₑ * ‖b n‖ₑ)]
         simp only [ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, mul_assoc]
 
-/-- The total convolution of two weighted square-summable sequences on `ℤ` is weighted
-square-summable for `s > 1 / 2`, without requiring completeness of its target. -/
+/-- The total convolution of two weighted square-summable sequences on $`\mathbb{Z}` is weighted
+square-summable for $`s > 1 / 2`, without requiring completeness of its target. -/
 theorem summable_sq_one_add_abs_rpow_mul_norm_addConvolution
     (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 1 / 2 < s) {a : ℤ → E} {b : ℤ → E'}
     (ha : Summable fun n : ℤ ↦ ((1 + |(n : ℝ)|) ^ s * ‖a n‖) ^ 2)
@@ -667,10 +685,10 @@ theorem summable_sq_one_add_abs_rpow_mul_norm_addConvolution
     (ofReal_tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le L hs ha hb))).congr
     fun _ ↦ ENNReal.toReal_ofReal (sq_nonneg _)
 
-/-- **Convolution of weighted `ℓ²` sequences on `ℤ` is weighted `ℓ²`.** For `s > 1 / 2` and a
-complete target, if `(1 + |n|) ^ s ‖a n‖` and `(1 + |n|) ^ s ‖b n‖` are square-summable, then the
-convolution `a ⋆ b` exists, so it is the pointwise convolution sum, and
-`(1 + |n|) ^ s ‖(a ⋆ b) n‖` is square-summable. -/
+/-- *Convolution of weighted $`\mathcal{l}^2` sequences on $`\mathbb{Z}` is weighted
+$`\mathcal{l}^2`.* For $`s > 1 / 2` and a complete target, if $`(1 + |n|)^s \|a n\|` and
+$`(1 + |n|)^s \|b n\|` are square-summable, then the convolution $`a \star b` exists, so it is the
+pointwise convolution sum, and $`(1 + |n|)^s \|(a \star b)(n)\|` is square-summable. -/
 theorem addConvolutionExists_and_summable_sq_one_add_abs_rpow_mul_norm_addConvolution
     [CompleteSpace F] (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 1 / 2 < s) {a : ℤ → E} {b : ℤ → E'}
     (ha : Summable fun n : ℤ ↦ ((1 + |(n : ℝ)|) ^ s * ‖a n‖) ^ 2)
@@ -680,9 +698,9 @@ theorem addConvolutionExists_and_summable_sq_one_add_abs_rpow_mul_norm_addConvol
   ⟨addConvolutionExists_of_summable_sq_one_add_abs_rpow_mul_norm L hs ha hb,
     summable_sq_one_add_abs_rpow_mul_norm_addConvolution L hs ha hb⟩
 
-/-- **The weighted `ℓ²` convolution estimate on `ℤ`.** For `s > 1 / 2`,
-`∑ₙ ((1 + |n|) ^ s ‖(a ⋆ b) n‖)² ≤ 4 ^ (s + 1) ‖L‖² (∑ₙ (1 + |n|) ^ (-2 s))
-(∑ₙ ((1 + |n|) ^ s ‖a n‖)²) (∑ₙ ((1 + |n|) ^ s ‖b n‖)²)`. -/
+/-- *The weighted $`\mathcal{l}^2` convolution estimate on $`\mathbb{Z}`.* For $`s > 1 / 2`,
+$`\sum_n \left((1 + |n|)^s \|(a \star b)(n)\|\right)^2 \le 4^{s + 1} \|L\|^2 \left(\sum_n (1 + |n|)^{-2 s}\right) \left(\sum_n \left((1 + |n|)^s \|a(n)\|\right)^2\right) \left(\sum_n \left((1 + |n|)^s \|b(n)\|\right)^2\right)`.
+-/
 theorem tsum_sq_one_add_abs_rpow_mul_norm_addConvolution_le
     (L : E →L[𝕜] E' →L[𝕜] F) {s : ℝ} (hs : 1 / 2 < s) {a : ℤ → E} {b : ℤ → E'}
     (ha : Summable fun n : ℤ ↦ ((1 + |(n : ℝ)|) ^ s * ‖a n‖) ^ 2)

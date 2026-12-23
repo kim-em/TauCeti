@@ -6,40 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial normalization of positively homogeneous maps
 
-Let `L : E → F` be a continuous, positively homogeneous map (`L (c • v) = c • L v` for `c ≥ 0`)
-out of a finite-dimensional real normed space, vanishing only at the origin; injective positively
-homogeneous maps are the main example. Such a map is the cone on its restriction
-to the unit sphere, but that restriction need not land in the unit sphere of `F`: along each ray
-`L` stretches norms by a factor `‖L u‖ > 0` depending on the direction `u`. This file removes that
-stretching by a homeomorphism of the source. The radial rescaling `v ↦ (‖L v‖ / ‖v‖) • v` moves
-every point along its own ray, commutes with nonnegative scalars and turns `‖v‖` into `‖L v‖`, and
-it is a homeomorphism of `E` (`Continuous.exists_homeomorph_norm_eq`). Composed with its inverse,
-`L` becomes positively homogeneous and norm-preserving, that is, the cone `w ↦ ‖w‖ • γ (‖w‖⁻¹ • w)`
-over a map `γ` from the unit sphere of `E` to the unit sphere of `F`, the *link* of `L`.
+Let $`L : E \to F` be a continuous, positively homogeneous map ($`L (c \cdot v) = c \cdot L v` for
+$`c \ge 0`) out of a finite-dimensional real normed space, vanishing only at the origin; injective
+positively homogeneous maps are the main example. Such a map is the cone on its restriction to the
+unit sphere, but that restriction need not land in the unit sphere of $`F`: along each ray $`L`
+stretches norms by a factor $`\|L u\| > 0` depending on the direction $`u`. This file removes that
+stretching by a homeomorphism of the source. The radial rescaling
+$`v \mapsto (\|L v\| / \|v\|) \cdot v` moves every point along its own ray, commutes with
+nonnegative scalars and turns $`\|v\|` into $`\|L v\|`, and it is a homeomorphism of $`E`
+({forward}`Continuous.exists_homeomorph_norm_eq`). Composed with its inverse, $`L` becomes
+positively homogeneous and norm-preserving, that is, the cone
+$`w \mapsto \|w\| \cdot \gamma(\|w\|^{-1} \cdot w)` over a map $`\gamma` from the unit sphere of
+$`E` to the unit sphere of $`F`, the _link_ of $`L`.
 
-Mathlib's `gaugeRescaleHomeomorph` rescales rays in the same way by the ratio of the gauges of two
-convex bodies. It does not apply here: `‖L v‖` is the gauge of `{v | ‖L v‖ ≤ 1}`, which need not be
-convex when `L` is only piecewise linear.
+Mathlib's {name (scope := "Mathlib.Analysis.Convex.GaugeRescale")}`gaugeRescaleHomeomorph` rescales
+rays in the same way by the ratio of the gauges of two convex bodies. It does not apply here:
+$`\|L v\|` is the gauge of $`\{v \mid \|L v\| \le 1\}`, which need not be convex when $`L` is only
+piecewise linear.
 
-Continuity of the inverse at the origin is where finite dimension enters: on the compact unit
-sphere `‖L u‖` is bounded below by a positive constant, so `‖L v‖` is at least a positive multiple
-of `‖v‖` (`Continuous.exists_pos_mul_norm_le`).
+Continuity of the inverse at the origin is where finite dimension enters: on the compact unit sphere
+$`\|L u\|` is bounded below by a positive constant, so $`\|L v\|` is at least a positive multiple of
+$`\|v\|` ({forward}`Continuous.exists_pos_mul_norm_le`).
 
 The positively homogeneous injective maps of interest are the conical germs of piecewise-linear
-embeddings (`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`): after the normalization
-here, such a germ is the cone over its link, and questions such as local flatness at a point are
-questions about that cone.
+embeddings
+({name (scope := "TauCeti.Topology.PL.Germ")}`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`):
+after the normalization here, such a germ is the cone over its link, and questions such as local
+flatness at a point are questions about that cone.
 
 ## Main results
 
-* `Continuous.exists_pos_mul_norm_le`: such a map stretches norms by at least a positive factor.
-* `Continuous.exists_homeomorph_norm_eq`: such a map `L` admits a homeomorphism `σ` of the source
-  which commutes with nonnegative scalars, maps every vector into its own ray, and satisfies
-  `‖σ v‖ = ‖L v‖`.
+* {forward}`Continuous.exists_pos_mul_norm_le`: such a map stretches norms by at least a positive
+  factor.
+* {forward}`Continuous.exists_homeomorph_norm_eq`: such a map $`L` admits a homeomorphism $`\sigma`
+  of the source which commutes with nonnegative scalars, maps every vector into its own ray, and
+  satisfies $`\|\sigma v\| = \|L v\|`.
 -/
 
 public section
@@ -53,7 +61,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-- A continuous positively homogeneous map out of a finite-dimensional real normed space,
 vanishing only at the origin, stretches norms by at least a fixed positive factor: the minimum
-of `‖L u‖` over the compact unit sphere. -/
+of $`\|L u\|` over the compact unit sphere. -/
 theorem exists_pos_mul_norm_le (hL : Continuous L) (hne : ∀ v, v ≠ 0 → L v ≠ 0)
     (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v) :
     ∃ m > 0, ∀ v, m * ‖v‖ ≤ ‖L v‖ := by
@@ -81,14 +89,14 @@ theorem exists_pos_mul_norm_le (hL : Continuous L) (hne : ∀ v, v ≠ 0 → L v
   exact mul_le_mul_of_nonneg_left (hmin hu) (norm_nonneg v)
 
 omit [FiniteDimensional ℝ E] in
-/-- The ratio `‖L v‖ / ‖v‖` is constant along open rays. -/
+/-- The ratio {lean}`‖L v‖ / ‖v‖` is constant along open rays. -/
 private theorem norm_map_div_norm_smul (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v)
     {a : ℝ} (ha : 0 < a) (v : E) : ‖L (a • v)‖ / ‖a • v‖ = ‖L v‖ / ‖v‖ := by
   rw [hhom a ha.le, norm_smul, norm_smul, Real.norm_of_nonneg ha.le, mul_div_mul_left _ _ ha.ne']
 
 omit [FiniteDimensional ℝ E] in
-/-- The radial rescaling `σ v = (‖L v‖ / ‖v‖) • v` and `τ w = (‖w‖ / ‖L w‖) • w` are inverse to
-each other. -/
+/-- The radial rescaling $`\sigma v = (\|L v\| / \|v\|) \cdot v` and
+$`\tau w = (\|w\| / \|L w\|) \cdot w` are inverse to each other. -/
 private theorem radial_leftInverse_rightInverse (hne : ∀ v, v ≠ 0 → L v ≠ 0)
     (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v) {σ τ : E → E}
     (hσ : ∀ v, σ v = (‖L v‖ / ‖v‖) • v) (hτ : ∀ w, τ w = (‖w‖ / ‖L w‖) • w) :
@@ -114,7 +122,7 @@ private theorem radial_leftInverse_rightInverse (hne : ∀ v, v ≠ 0 → L v �
       one_smul]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- The radial rescaling `σ v = (‖L v‖ / ‖v‖) • v` turns `‖v‖` into `‖L v‖`. -/
+/-- The radial rescaling {lean}`σ v = (‖L v‖ / ‖v‖) • v` turns $`\|v\|` into {lean}`‖L v‖`. -/
 private theorem norm_radial (hL0 : L 0 = 0) {σ : E → E}
     (hσ : ∀ v, σ v = (‖L v‖ / ‖v‖) • v) (v : E) : ‖σ v‖ = ‖L v‖ := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -123,7 +131,7 @@ private theorem norm_radial (hL0 : L 0 = 0) {σ : E → E}
     div_mul_cancel₀ _ (norm_ne_zero_iff.2 hv)]
 
 omit [FiniteDimensional ℝ E] in
-/-- The radial rescaling `σ v = (‖L v‖ / ‖v‖) • v` commutes with nonnegative scalars. -/
+/-- The radial rescaling {lean}`σ v = (‖L v‖ / ‖v‖) • v` commutes with nonnegative scalars. -/
 private theorem radial_smul (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v) {σ : E → E}
     (hσ : ∀ v, σ v = (‖L v‖ / ‖v‖) • v) (c : ℝ) (hc : 0 ≤ c) (v : E) :
     σ (c • v) = c • σ v := by
@@ -132,8 +140,8 @@ private theorem radial_smul (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) 
   rw [hσ, hσ, norm_map_div_norm_smul hhom hc, smul_comm]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- The radial rescaling `σ v = (‖L v‖ / ‖v‖) • v` is continuous when `L` is continuous with
-`L 0 = 0`. -/
+/-- The radial rescaling $`\sigma v = (\|L v\| / \|v\|) \cdot v` is continuous when {lean}`L` is
+continuous with {lean}`L 0 = 0`. -/
 private theorem continuous_radial (hL : Continuous L) (hL0 : L 0 = 0) {σ : E → E}
     (hσ : ∀ v, σ v = (‖L v‖ / ‖v‖) • v) : Continuous σ := by
   refine continuous_iff_continuousAt.2 fun v => ?_
@@ -148,8 +156,8 @@ private theorem continuous_radial (hL : Continuous L) (hL0 : L 0 = 0) {σ : E �
       (norm_ne_zero_iff.2 hv)).smul continuousAt_id
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- The map `τ w = (‖w‖ / ‖L w‖) • w` is continuous when `L` is continuous and satisfies a
-positive lower bound `‖L w‖ ≥ m * ‖w‖`. -/
+/-- The map $`\tau w = (\|w\| / \|L w\|) \cdot w` is continuous when {lean}`L` is continuous and
+satisfies a positive lower bound {lean}`∀ w, ‖L w‖ ≥ m * ‖w‖`. -/
 private theorem continuous_radial_inv (hL : Continuous L) {m : ℝ}
     (hm : 0 < m) (hmL : ∀ w, m * ‖w‖ ≤ ‖L w‖) {τ : E → E}
     (hτ : ∀ w, τ w = (‖w‖ / ‖L w‖) • w) : Continuous τ := by
@@ -173,11 +181,12 @@ private theorem continuous_radial_inv (hL : Continuous L) {m : ℝ}
     exact (continuous_norm.continuousAt.div hL.norm.continuousAt (hpos hw).ne').smul
       continuousAt_id
 
-/-- **Radial normalization.** Let `L : E → F` be continuous and positively homogeneous, vanishing
-only at the origin, with `E` a finite-dimensional real normed space. Then some homeomorphism `σ`
-of `E` commutes with nonnegative scalars, moves every vector `v` along its ray (`σ v = a • v` with
-`a > 0`), and satisfies `‖σ v‖ = ‖L v‖`. Consequently `L ∘ σ.symm` is positively homogeneous and
-preserves norms: it is the cone over a map from the unit sphere of `E` to the unit sphere of `F`. -/
+/-- *Radial normalization.* Let $`L : E \to F` be continuous and positively homogeneous, vanishing
+only at the origin, with {lean}`E` a finite-dimensional real normed space. Then some homeomorphism
+$`\sigma` of {lean}`E` commutes with nonnegative scalars, moves every vector $`v` along its ray
+($`\sigma v = a \cdot v` with $`a > 0`), and satisfies $`\|\sigma v\| = \|L v\|`. Consequently
+$`L \circ \sigma^{-1}` is positively homogeneous and preserves norms: it is the cone over a map from
+the unit sphere of {lean}`E` to the unit sphere of {lean}`F`. -/
 theorem exists_homeomorph_norm_eq (hL : Continuous L) (hne : ∀ v, v ≠ 0 → L v ≠ 0)
     (hhom : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v) :
     ∃ σ : E ≃ₜ E, (∀ c : ℝ, 0 ≤ c → ∀ v, σ (c • v) = c • σ v) ∧

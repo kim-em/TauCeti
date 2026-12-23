@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Normed.Module.Complexification
 public import Mathlib.Analysis.Normed.Module.RCLike.Extend
 public import Mathlib.Analysis.Normed.Module.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous dual of a complexification
@@ -15,18 +18,18 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 The complex continuous dual of the Taylor-norm complexification of a real seminormed
 space is complex-linearly equivalent to the complexification of its real continuous
 dual. The inverse reads the real and imaginary parts of the functional on real
-vectors. The forward map sends `g + i h` to the functional
-`x + i y ↦ g x - h y + i (h x + g y)`.
+vectors. The forward map sends $`g + i h` to the functional
+$`x + i y \mapsto g(x) - h(y) + i (h(x) + g(y))`.
 
-`TauCeti.Complexification.strongDualEquiv` gives this comparison with forward norm at
-most two and inverse norm at most one. These are bounds, not an isometry assertion:
-the Taylor norm on the complexified dual need not equal the dual Taylor norm.
-No completeness assumption is needed. `strongBidualEquiv` intertwines the canonical
-bidual embeddings. Consequently a real seminormed space is reflexive if and only if
-its complexification is reflexive, where reflexivity means surjectivity of the
-canonical continuous bidual embedding.
+{forward}`TauCeti.Complexification.strongDualEquiv` gives this comparison with forward norm at most
+two and inverse norm at most one. These are bounds, not an isometry assertion: the Taylor norm on
+the complexified dual need not equal the dual Taylor norm. No completeness assumption is needed.
+{forward (full := TauCeti.Complexification.strongBidualEquiv)}`strongBidualEquiv` intertwines the
+canonical bidual embeddings. Consequently a real seminormed space is reflexive if and only if its
+complexification is reflexive, where reflexivity means surjectivity of the canonical continuous
+bidual embedding.
 
-The construction reuses Mathlib's norm-preserving `StrongDual.extendRCLike`.
+The construction reuses Mathlib's norm-preserving {name}`StrongDual.extendRCLike`.
 
 ## References
 

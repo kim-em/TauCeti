@@ -11,63 +11,73 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real interpolation of weighted sequence spaces
 
-For a normed space `A`, a real weight `s` and `1 ≤ q ≤ ∞`, the weighted sequence space `ℓ^q_s(A)`
-consists of the sequences `a : ℕ → A` for which `(2 ^ (s j) a j)_j` lies in `ℓ^q(A)`, normed by
-`‖(2 ^ (s j) ‖a j‖)_j‖_{ℓ^q}`. Through `b ↦ (2 ^ (-s j) b j)_j` it is a copy of `ℓ^q(A)` inside the
-space `ℕ → A` of all sequences. Two such spaces form the compatible couple
-`TauCeti.CompatibleCouple.weightedLp 𝕜 A q₀ q₁ s₀ s₁`, with ambient space `ℕ → A`.
+For a normed space $`A`, a real weight $`s` and $`1 \le q \le \infty`, the weighted sequence space
+$`\mathcal{l}^q_s(A)` consists of the sequences $`a : \mathbb{N} \to A` for which $`(2^{s j} a j)_j`
+lies in $`\mathcal{l}^q(A)`, normed by $`\|(2^{s j} \|a j\|)_j\|_{\mathcal{l}^q}`. Through
+$`b \mapsto (2^{-s j} b j)_j` it is a copy of $`\mathcal{l}^q(A)` inside the space
+$`\mathbb{N} \to A` of all sequences. Two such spaces form the compatible couple
+{forward}`TauCeti.CompatibleCouple.weightedLp` applied to 𝕜, A, q₀, q₁, s₀, s₁, with ambient space
+$`\mathbb{N} \to A`.
 
-The main result is the **interpolation formula for weighted sequence spaces**: for distinct
-weights `s₀ ≠ s₁`, `0 < θ < 1` and any `1 ≤ q₀, q₁, q ≤ ∞`,
+The main result is the *interpolation formula for weighted sequence spaces*: for distinct
+weights $`s_0 \ne s_1`, $`0 < \theta < 1` and any $`1 \le q_0, q_1, q \le \infty`,
 
-`(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))_{θ,q} = ℓ^q_{s_θ}(A)`, where `s_θ = (1 - θ) s₀ + θ s₁`,
+$`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))_{\theta,q} = \mathcal{l}^q_{s_{\theta}}(A)`,
+where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
 
-with equivalent norms. The exponents `q₀`, `q₁` of the couple do not matter, only the weights do.
-Weighted sequence spaces are the discrete model of Besov spaces: the dyadic Littlewood–Paley
-blocks `(Δⱼ u)_j` of a distribution `u` form a sequence, with values in `L^p`, whose weighted
-`ℓ^q` norm is the Besov norm of `u`. This formula is the sequence-space step in identifying real
-interpolation spaces of Bessel potential spaces with Besov spaces.
+with equivalent norms. The exponents $`q_0`, $`q_1` of the couple do not matter, only the weights
+do. Weighted sequence spaces are the discrete model of Besov spaces: the dyadic Littlewood–Paley
+blocks $`(\Delta_j u)_j` of a distribution $`u` form a sequence, with values in $`L^p`, whose
+weighted $`\mathcal{l}^q` norm is the Besov norm of $`u`. This formula is the sequence-space step in
+identifying real interpolation spaces of Bessel potential spaces with Besov spaces.
 
 ## Main results
 
-* `CompatibleCouple.ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp`: the lower bound
-  `c ‖(2 ^ (s_θ j) a j)_j‖_{ℓ^q} ≤ ‖a‖_{θ,q}` for every element `a` of the sum space.
-* `CompatibleCouple.kMethodENorm_weightedLp_le`: the upper bound
-  `‖a‖_{θ,q} ≤ C ‖(2 ^ (s_θ j) a j)_j‖_{ℓ^q}`.
-* `CompatibleCouple.mem_range_sumSpaceEmbed_weightedLp`: every sequence with finite weighted
-  `ℓ^q` norm lies in the sum space.
-* `CompatibleCouple.mem_kMethod_weightedLp_iff`: membership in the real interpolation space is
-  membership of the weighted sequence in `ℓ^q`.
-* `CompatibleCouple.weightedLpKMethodEquiv`: the resulting isomorphism of the real interpolation
-  space with `ℓ^q(A)`, sending `a` to `(2 ^ (s_θ j) a j)_j`.
-* `CompatibleCouple.min_mul_norm_sumSpaceEmbed_le_kFunctional`: each coordinate bounds the
-  `K`-functional, `min (2 ^ (s₀ j)) (t 2 ^ (s₁ j)) ‖a j‖ ≤ K(t, a)`.
-* `CompatibleCouple.kFunctional_weightedLp_of_sumSpaceEmbed_eq_single`,
-  `CompatibleCouple.kMethodENorm_weightedLp_of_sumSpaceEmbed_eq_single`: for a sequence with a
-  single nonzero coordinate `v` at `j`, the bound is an equality,
-  `K(t, a) = min (2 ^ (s₀ j)) (t 2 ^ (s₁ j)) ‖v‖`, and `‖a‖_{θ,q} = c_{θ,q} 2 ^ (s_θ j) ‖v‖`
-  exactly, for every `θ` and `q`.
+* {forward (full := TauCeti.CompatibleCouple.ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp)}`CompatibleCouple.ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp`:
+  the lower bound $`c \|(2^{s_{\theta} j} a j)_j\|_{\mathcal{l}^q} \le \|a\|_{\theta,q}` for every
+  element $`a` of the sum space.
+* {forward (full := TauCeti.CompatibleCouple.kMethodENorm_weightedLp_le)}`CompatibleCouple.kMethodENorm_weightedLp_le`:
+  the upper bound $`\|a\|_{\theta,q} \le C \|(2^{s_{\theta} j} a j)_j\|_{\mathcal{l}^q}`.
+* {forward (full := TauCeti.CompatibleCouple.mem_range_sumSpaceEmbed_weightedLp)}`CompatibleCouple.mem_range_sumSpaceEmbed_weightedLp`:
+  every sequence with finite weighted $`\mathcal{l}^q` norm lies in the sum space.
+* {forward (full := TauCeti.CompatibleCouple.mem_kMethod_weightedLp_iff)}`CompatibleCouple.mem_kMethod_weightedLp_iff`:
+  membership in the real interpolation space is membership of the weighted sequence in
+  $`\mathcal{l}^q`.
+* {forward (full := TauCeti.CompatibleCouple.weightedLpKMethodEquiv)}`CompatibleCouple.weightedLpKMethodEquiv`:
+  the resulting isomorphism of the real interpolation space with $`\mathcal{l}^q(A)`, sending $`a`
+  to $`(2^{s_{\theta} j} a j)_j`.
+* {forward (full := TauCeti.CompatibleCouple.min_mul_norm_sumSpaceEmbed_le_kFunctional)}`CompatibleCouple.min_mul_norm_sumSpaceEmbed_le_kFunctional`:
+  each coordinate bounds the $`K`-functional, $`\min (2^{s_0 j}) (t 2^{s_1 j}) \|a j\| \le K(t, a)`.
+* {forward (full := TauCeti.CompatibleCouple.kFunctional_weightedLp_of_sumSpaceEmbed_eq_single)}`CompatibleCouple.kFunctional_weightedLp_of_sumSpaceEmbed_eq_single`,
+  {forward (full := TauCeti.CompatibleCouple.kMethodENorm_weightedLp_of_sumSpaceEmbed_eq_single)}`CompatibleCouple.kMethodENorm_weightedLp_of_sumSpaceEmbed_eq_single`:
+  for a sequence with a single nonzero coordinate $`v` at $`j`, the bound is an equality,
+  $`K(t, a) = \min (2^{s_0 j}) (t 2^{s_1 j}) \|v\|`, and
+  $`\|a\|_{\theta,q} = c_{\theta,q} 2^{s_{\theta} j} \|v\|` exactly, for every $`\theta` and $`q`.
 
 ## Implementation notes
 
-Both bounds compare `t ^ (-θ) K(t, a)` with the functions `φ(t 2 ^ ((s₁ - s₀) j))`, where
-`φ(r) = r ^ (-θ) min 1 r` is the function whose `L^q(dt / t)` norm is `kMethodConst θ q`. Splitting
-each coordinate of `a` into the cheaper of the two endpoint spaces gives
-`t ^ (-θ) K(t, a) ≤ ∑ j, 2 ^ (s_θ j) ‖a j‖ φ(t 2 ^ ((s₁ - s₀) j))`, and evaluating `K` on a single
-coordinate gives the reverse inequality termwise. Schur's test
-(`TauCeti.eLpNorm_lintegral_mul_le`) turns the first bound into the upper estimate. The second,
-integrated over the disjoint intervals on which `φ(t 2 ^ ((s₁ - s₀) j))` is comparable to `1`
-(`TauCeti.ofReal_rpow_mul_eLpNorm_count_le_eLpNorm_multHaar`), gives the lower estimate. Sequence
-norms are written as `L^q` seminorms for the counting measure; `lp.eLpNorm_count` identifies them
-with the norm of `lp`.
+Both bounds compare $`t^{-\theta} K(t, a)` with the functions $`\varphi(t 2^{(s_1 - s_0) j})`, where
+$`\varphi(r) = r^{-\theta} \min 1 r` is the function whose $`L^q(dt / t)` norm is
+{forward_lean (ns := TauCeti.CompatibleCouple)}`kMethodConst θ q`. Splitting each coordinate of $`a`
+into the cheaper of the two endpoint spaces gives
+$`t^{-\theta} K(t, a) \le \sum_j 2^{s_{\theta} j} \|a j\| \varphi(t 2^{(s_1 - s_0) j})`, and
+evaluating $`K` on a single coordinate gives the reverse inequality termwise. Schur's test
+({name}`TauCeti.eLpNorm_lintegral_mul_le`) turns the first bound into the upper estimate. The
+second, integrated over the disjoint intervals on which $`\varphi(t 2^{(s_1 - s_0) j})` is
+comparable to $`1` ({name}`TauCeti.ofReal_rpow_mul_eLpNorm_count_le_eLpNorm_multHaar`), gives the
+lower estimate. Sequence norms are written as $`L^q` seminorms for the counting measure;
+{name}`lp.eLpNorm_count` identifies them with the norm of {name}`lp`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.6 (Theorem 5.6.1).
 -/
 
@@ -85,10 +95,10 @@ variable (𝕜 A : Type*) [RCLike 𝕜] [NormedAddCommGroup A] [NormedSpace 𝕜
 private theorem weight_ne_zero {𝕜 : Type*} [RCLike 𝕜] (x : ℝ) : (((2 : ℝ) ^ x : ℝ) : 𝕜) ≠ 0 :=
   RCLike.ofReal_ne_zero.2 (by positivity)
 
-/-- The compatible couple `(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))` of weighted sequence spaces. Both
-endpoints are `ℓ^q(A)`, embedded into the space `ℕ → A` of all sequences by
-`b ↦ (2 ^ (-s j) b j)_j`, so that the norm of a sequence `a` in the `i`-th endpoint is
-`‖(2 ^ (sᵢ j) a j)_j‖_{ℓ^{qᵢ}}`. -/
+/-- The compatible couple $`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))` of weighted
+sequence spaces. Both endpoints are $`\mathcal{l}^q(A)`, embedded into the space $`\mathbb{N} \to A`
+of all sequences by $`b \mapsto (2^{-s j} b j)_j`, so that the norm of a sequence $`a` in the
+$`i`-th endpoint is $`\|(2^{s_i j} a j)_j\|_{\mathcal{l}^{q_i}}`. -/
 def weightedLp (q₀ q₁ : ℝ≥0∞) [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] (s₀ s₁ : ℝ) :
     CompatibleCouple 𝕜 (lp (fun _ : ℕ ↦ A) q₀) (lp (fun _ : ℕ ↦ A) q₁) (ℕ → A) where
   embed₀ := ContinuousLinearMap.pi fun j ↦
@@ -118,10 +128,11 @@ theorem weightedLp_embed₁_apply (b : lp (fun _ : ℕ ↦ A) q₁) (j : ℕ) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).embed₁ b j = (((2 : ℝ) ^ (s₁ * j) : ℝ) : 𝕜)⁻¹ • b j :=
   (rfl)
 
-/-! ### Coordinates and the `K`-functional -/
+/-! ### Coordinates and the $`K`-functional -/
 
-/-- The sequence with the single nonzero coordinate `v` at `j` is the image of
-`lp.single q₀ j (2 ^ (s₀ j) v)` in the first endpoint. -/
+/-- The sequence with the single nonzero coordinate {lean}`v` at {lean}`j` is the image of
+{lean}`lp.single (E := fun _ : ℕ ↦ A) q₀ j ((((2 : ℝ) ^ (s₀ * j) : ℝ) : 𝕜) • v)`
+in the first endpoint. -/
 theorem weightedLp_embed₀_single (j : ℕ) (v : A) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).embed₀ (lp.single q₀ j ((((2 : ℝ) ^ (s₀ * j) : ℝ) : 𝕜) • v)) =
       Pi.single j v := by
@@ -130,8 +141,9 @@ theorem weightedLp_embed₀_single (j : ℕ) (v : A) :
   · simpa using inv_smul_smul₀ (weight_ne_zero (𝕜 := 𝕜) (s₀ * i)) v
   · simp [Pi.single_eq_of_ne hij]
 
-/-- The sequence with the single nonzero coordinate `v` at `j` is the image of
-`lp.single q₁ j (2 ^ (s₁ j) v)` in the second endpoint. -/
+/-- The sequence with the single nonzero coordinate {lean}`v` at {lean}`j` is the image of
+{lean}`lp.single (E := fun _ : ℕ ↦ A) q₁ j ((((2 : ℝ) ^ (s₁ * j) : ℝ) : 𝕜) • v)`
+in the second endpoint. -/
 theorem weightedLp_embed₁_single (j : ℕ) (v : A) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).embed₁ (lp.single q₁ j ((((2 : ℝ) ^ (s₁ * j) : ℝ) : 𝕜) • v)) =
       Pi.single j v := by
@@ -140,9 +152,9 @@ theorem weightedLp_embed₁_single (j : ℕ) (v : A) :
   · simpa using inv_smul_smul₀ (weight_ne_zero (𝕜 := 𝕜) (s₁ * i)) v
   · simp [Pi.single_eq_of_ne hij]
 
-/-- **The `K`-functional bounds each coordinate.** A coordinate `a j` of an element `a` of the sum
+/-- *The $`K`-functional bounds each coordinate.* A coordinate $`a j` of an element $`a` of the sum
 space costs at least as much as putting it into the cheaper endpoint:
-`min (2 ^ (s₀ j)) (t 2 ^ (s₁ j)) ‖a j‖ ≤ K(t, a)`. -/
+$`\min (2^{s_0 j}) (t 2^{s_1 j}) \|a j\| \le K(t, a)`. -/
 theorem min_mul_norm_sumSpaceEmbed_le_kFunctional {t : ℝ} (ht : 0 ≤ t)
     (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) (j : ℕ) :
     min ((2 : ℝ) ^ (s₀ * j)) (t * 2 ^ (s₁ * j)) *
@@ -180,9 +192,9 @@ theorem min_mul_norm_sumSpaceEmbed_le_kFunctional {t : ℝ} (ht : 0 ≤ t)
         · exact lp.norm_apply_le_norm hq₁ x₁ j
     _ = ‖x₀‖ + t * ‖x₁‖ := by ring
 
-/-- **The `K`-functional of a single coordinate.** If `a` is the sequence with the single nonzero
-coordinate `v` at `j`, then `K(t, a) = min (2 ^ (s₀ j)) (t 2 ^ (s₁ j)) ‖v‖`: the cheapest
-decomposition of `a` puts `v` entirely into one of the two endpoints. -/
+/-- *The $`K`-functional of a single coordinate.* If $`a` is the sequence with the single nonzero
+coordinate {lean}`v` at {lean}`j`, then $`K(t, a) = \min (2^{s_0 j}) (t 2^{s_1 j}) \|v\|`: the
+cheapest decomposition of $`a` puts {lean}`v` entirely into one of the two endpoints. -/
 theorem kFunctional_weightedLp_of_sumSpaceEmbed_eq_single {t : ℝ} (ht : 0 ≤ t)
     {u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace} {j : ℕ} {v : A}
     (hu : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).sumSpaceEmbed u = Pi.single j v) :
@@ -209,9 +221,10 @@ theorem kFunctional_weightedLp_of_sumSpaceEmbed_eq_single {t : ℝ} (ht : 0 ≤ 
           min_eq_right h, mul_assoc]
   · simpa only [hu, Pi.single_eq_same] using min_mul_norm_sumSpaceEmbed_le_kFunctional ht u j
 
-/-! ### Pointwise bounds for the `K`-functional -/
+/-! ### Pointwise bounds for the $`K`-functional -/
 
-/-- The function `φ(r) = r ^ (-θ) min 1 r`, whose `L^q(dt / t)` norm is `kMethodConst θ q`. -/
+/-- The function $`\varphi(r) = r^{-\theta} \min 1 r`, whose $`L^q(dt / t)` norm is
+{forward_lean}`kMethodConst θ q`. -/
 private def phi (θ r : ℝ) : ℝ := r ^ (-θ) * min 1 r
 
 private theorem phi_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ phi θ r :=
@@ -220,11 +233,11 @@ private theorem phi_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ phi θ r :=
 private theorem measurable_phi : Measurable (phi θ) :=
   (measurable_id.pow_const _).mul (measurable_const.min measurable_id)
 
-/-- The `L^q(dt / t)` norm of `φ` is `kMethodConst θ q`, by unfolding `φ`. -/
+/-- The $`L^q(dt / t)` norm of $`\varphi` is {lean}`kMethodConst θ q`, by unfolding $`\varphi`. -/
 private theorem eLpNorm_phi : eLpNorm (phi θ) q multHaar = kMethodConst θ q := by
   rw [kMethodConst_def, phi.eq_unfold]
 
-/-- `φ` changes by at most the factor `R ^ θ` on an interval `[x, x R]`. -/
+/-- $`\varphi` changes by at most the factor $`R^{\theta}` on an interval $`[x, x R]`. -/
 private theorem rpow_neg_mul_phi_le (hθ : 0 ≤ θ) {x r R : ℝ} (hx : 0 < x) (hxr : x ≤ r)
     (hrR : r ≤ x * R) : R ^ (-θ) * phi θ x ≤ phi θ r := by
   have hR : 0 < R := pos_of_mul_pos_right (hx.trans_le (hxr.trans hrR)) hx.le
@@ -232,7 +245,7 @@ private theorem rpow_neg_mul_phi_le (hθ : 0 ≤ θ) {x r R : ℝ} (hx : 0 < x) 
   exact mul_le_mul (Real.rpow_le_rpow_of_nonpos (hx.trans_le hxr) hrR (neg_nonpos.2 hθ))
     (min_le_min_left 1 hxr) (le_min zero_le_one hx.le) (Real.rpow_nonneg (hx.trans_le hxr).le _)
 
-/-- The cost `min (2 ^ (s₀ j)) (t 2 ^ (s₁ j))` of the cheaper endpoint, in terms of `φ`. -/
+/-- The cost $`\min (2^{s_0 j}) (t 2^{s_1 j})` of the cheaper endpoint, in terms of $`\varphi`. -/
 private theorem min_rpow_eq (hs : s = (1 - θ) * s₀ + θ * s₁) {t : ℝ} (ht : 0 < t) (j : ℕ) :
     min ((2 : ℝ) ^ (s₀ * j)) (t * 2 ^ (s₁ * j)) =
       t ^ θ * ((2 : ℝ) ^ (s * j) * phi θ (t * 2 ^ ((s₁ - s₀) * j))) := by
@@ -254,8 +267,8 @@ private theorem min_rpow_eq (hs : s = (1 - θ) * s₀ + θ * s₁) {t : ℝ} (ht
   rw [h₁, h, phi, ← mul_assoc t, mul_comm t x, mul_assoc x, hmin]
   linear_combination (-(x * min 1 (t * ρ))) * htρ
 
-/-- **Termwise lower bound.** Restricting a decomposition to the `j`-th coordinate bounds
-`2 ^ (s j) ‖a j‖ φ(t 2 ^ ((s₁ - s₀) j))` by `t ^ (-θ) K(t, a)`. -/
+/-- *Termwise lower bound.* Restricting a decomposition to the {lean}`j`-th coordinate bounds
+$`2^{s j} \|a j\| \varphi(t 2^{(s_1 - s_0) j})` by $`t^{-\theta} K(t, a)`. -/
 private theorem mul_phi_le_kFunctional (hs : s = (1 - θ) * s₀ + θ * s₁) {t : ℝ} (ht : 0 < t)
     (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) (j : ℕ) :
     (2 : ℝ) ^ (s * j) * ‖(weightedLp 𝕜 A q₀ q₁ s₀ s₁).sumSpaceEmbed u j‖ *
@@ -269,10 +282,11 @@ private theorem mul_phi_le_kFunctional (hs : s = (1 - θ) * s₀ + θ * s₁) {t
   refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg ht.le _)
   exact hm_def ▸ min_mul_norm_sumSpaceEmbed_le_kFunctional ht.le u j
 
-/-- **Splitting into the cheaper endpoint.** Putting each coordinate of `a` into the endpoint
-with the smaller weight `min (2 ^ (s₀ j)) (t 2 ^ (s₁ j))` gives a decomposition of `a` whose cost
-`‖x₀‖ + t ‖x₁‖` is at most `t ^ θ ∑ j, 2 ^ (s j) ‖a j‖ φ(t 2 ^ ((s₁ - s₀) j))`, provided the
-weighted coordinates are bounded and the `φ`-sum converges. -/
+/-- *Splitting into the cheaper endpoint.* Putting each coordinate of {lean}`a` into the endpoint
+with the smaller weight $`\min (2^{s_0 j}) (t 2^{s_1 j})` gives a decomposition of {lean}`a` whose
+cost $`\|x_0\| + t \|x_1\|` is at most
+$`t^{\theta} \sum_j 2^{s j} \|a j\| \varphi(t 2^{(s_1 - s_0) j})`, provided the weighted coordinates
+are bounded and the $`\varphi`-sum converges. -/
 private theorem exists_decomposition (hs : s = (1 - θ) * s₀ + θ * s₁) {t : ℝ} (ht : 0 < t)
     (a : ℕ → A) {B : ℝ} (hB : ∀ j : ℕ, (2 : ℝ) ^ (s * j) * ‖a j‖ ≤ B)
     (hφ : Summable fun j : ℕ ↦ phi θ (t * 2 ^ ((s₁ - s₀) * j))) :
@@ -335,15 +349,15 @@ private theorem exists_decomposition (hs : s = (1 - θ) * s₀ + θ * s₁) {t :
           rw [← tsum_mul_left]
           exact tsum_congr hc
 
-/-! ### The row and column integrals of the kernel `φ(t 2 ^ ((s₁ - s₀) j))` -/
+/-! ### The row and column integrals of the kernel $`\varphi(t 2^{(s_1 - s_0) j})` -/
 
-/-- The integral of `φ` against `dt / t` is `kMethodConst θ 1`. -/
+/-- The integral of $`\varphi` against $`dt / t` is {lean}`kMethodConst θ 1`. -/
 private theorem lintegral_ofReal_phi :
     ∫⁻ r, ENNReal.ofReal (phi θ r) ∂multHaar = kMethodConst θ 1 := by
   simpa only [phi, mul_one] using lintegral_mul_rpow_neg_mul_min_one_mul θ one_pos
 
 /-- The row sums of the kernel are bounded:
-`|μ| log 2 ∑ j, φ(t 2 ^ (μ j)) ≤ 2 ^ (θ |μ|) c_{θ,1}`. -/
+$`|\mu| \log 2 \sum_j \varphi(t 2^{\mu j}) \le 2^{\theta |\mu|} c_{\theta,1}`. -/
 private theorem ofReal_mul_tsum_ofReal_phi_le (hθ : 0 ≤ θ) {μ : ℝ} {t : ℝ}
     (ht : 0 < t) :
     ENNReal.ofReal (|μ| * Real.log 2) * ∑' j : ℕ, ENNReal.ofReal (phi θ (t * 2 ^ (μ * j))) ≤
@@ -372,7 +386,8 @@ private theorem ofReal_mul_tsum_ofReal_phi_le (hθ : 0 ≤ θ) {μ : ℝ} {t : �
         refine rpow_neg_mul_phi_le hθ (by positivity) hr.1 (hr.2.le.trans_eq ?_)
         rw [Real.rpow_add two_pos, mul_assoc]
 
-/-- The row sums of the kernel: `∑ j, φ(t 2 ^ (μ j)) ≤ 2 ^ (θ |μ|) / (|μ| log 2) c_{θ,1}`. -/
+/-- The row sums of the kernel:
+$`\sum_j \varphi(t 2^{\mu j}) \le 2^{\theta |\mu|} / (|\mu| \log 2) \, c_{\theta,1}`. -/
 private theorem tsum_ofReal_phi_le (hθ : 0 ≤ θ) {μ : ℝ} (hμ : μ ≠ 0) {t : ℝ} (ht : 0 < t) :
     ∑' j : ℕ, ENNReal.ofReal (phi θ (t * 2 ^ (μ * j))) ≤
       ENNReal.ofReal (2 ^ (θ * |μ|) / (|μ| * Real.log 2)) * kMethodConst θ 1 := by
@@ -401,7 +416,7 @@ private theorem norm_weight_smul (s : ℝ) (j : ℕ) (v : A) :
     ‖(((2 : ℝ) ^ (s * j) : ℝ) : 𝕜) • v‖ = (2 : ℝ) ^ (s * j) * ‖v‖ := by
   rw [norm_smul, RCLike.norm_ofReal, abs_of_pos (by positivity)]
 
-/-- Finiteness of the weighted `ℓ^q` norm bounds the weighted coordinates. -/
+/-- Finiteness of the weighted $`\mathcal{l}^q` norm bounds the weighted coordinates. -/
 private theorem rpow_mul_norm_le_toReal (hq : q ≠ 0) {a : ℕ → A}
     (ha : eLpNorm (fun j : ℕ ↦ (((2 : ℝ) ^ (s * j) : ℝ) : 𝕜) • a j) q Measure.count < ∞)
     (j : ℕ) :
@@ -411,9 +426,9 @@ private theorem rpow_mul_norm_le_toReal (hq : q ≠ 0) {a : ℕ → A}
   exact ENNReal.toReal_mono ha.ne
     (eNorm_le_eLpNorm_count (fun j : ℕ ↦ (((2 : ℝ) ^ (s * j) : ℝ) : 𝕜) • a j) j hq)
 
-/-- On the interval `[2 ^ (-μ j), 2 ^ (-μ j + |μ|))`, with `μ = s₁ - s₀`, the function
-`t ↦ φ(t 2 ^ (μ j))` is at least `2 ^ (-θ |μ|)`, so `t ^ (-θ) K(t, a)` dominates
-`2 ^ (-θ |μ|) 2 ^ (s j) ‖a j‖`. -/
+/-- On the interval $`[2^{-\mu j}, 2^{-\mu j + |\mu|})`, with $`\mu = s_1 - s_0`, the function
+$`t \mapsto \varphi(t 2^{\mu j})` is at least $`2^{-\theta |\mu|}`, so $`t^{-\theta} K(t, a)`
+dominates $`2^{-\theta |\mu|} 2^{s j} \|a j\|`. -/
 private theorem rpow_mul_le_rpow_neg_mul_kFunctional (hs : s = (1 - θ) * s₀ + θ * s₁)
     (hθ : 0 ≤ θ) (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) (j : ℕ) {t : ℝ}
     (ht : t ∈ Ico (1 * 2 ^ (-(s₁ - s₀) * j)) (1 * 2 ^ (-(s₁ - s₀) * j + |-(s₁ - s₀)|))) :
@@ -442,8 +457,9 @@ private theorem rpow_mul_le_rpow_neg_mul_kFunctional (hs : s = (1 - θ) * s₀ +
     _ ≤ t ^ (-θ) * (weightedLp 𝕜 A q₀ q₁ s₀ s₁).kFunctional t u :=
         mul_phi_le_kFunctional hs ht0 u j
 
-/-- **The pointwise upper bound.** If the weighted coordinates `2 ^ (s j) ‖a j‖` are bounded,
-then `t ^ (-θ) K(t, a) ≤ ∑ j, 2 ^ (s j) ‖a j‖ φ(t 2 ^ ((s₁ - s₀) j))`, a convergent series. -/
+/-- *The pointwise upper bound.* If the weighted coordinates $`2^{s j} \|a j\|` are bounded, then
+$`t^{-\theta} K(t, a) \le \sum_j 2^{s j} \|a j\| \varphi(t 2^{(s_1 - s_0) j})`, a convergent series.
+-/
 private theorem rpow_neg_mul_kFunctional_le_tsum (hs : s = (1 - θ) * s₀ + θ * s₁)
     (hs₀₁ : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) {B : ℝ}
     (hB : ∀ j : ℕ, (2 : ℝ) ^ (s * j) * ‖(weightedLp 𝕜 A q₀ q₁ s₀ s₁).sumSpaceEmbed u j‖ ≤ B)
@@ -472,11 +488,12 @@ private theorem rpow_neg_mul_kFunctional_le_tsum (hs : s = (1 - θ) * s₀ + θ 
 
 /-! ### The interpolation formula -/
 
-/-- **Lower bound of the weighted interpolation formula.** For distinct weights `s₀ ≠ s₁`, every
-element `a` of the sum space of `(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))` satisfies
-`c ‖(2 ^ (s_θ j) a j)_j‖_{ℓ^q} ≤ ‖a‖_{θ,q}`, where `s_θ = (1 - θ) s₀ + θ s₁` and
-`c = (|s₁ - s₀| log 2) ^ (1 / q) 2 ^ (-θ |s₁ - s₀|)`. The `ℓ^q` norm is written as the `L^q`
-seminorm for the counting measure (see `lp.eLpNorm_count`). -/
+/-- *Lower bound of the weighted interpolation formula.* For distinct weights $`s_0 \ne s_1`, every
+element $`a` of the sum space of $`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))`
+satisfies $`c \|(2^{s_{\theta} j} a j)_j\|_{\mathcal{l}^q} \le \|a\|_{\theta,q}`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`c = (|s_1 - s_0| \log 2)^{1 / q} 2^{-\theta |s_1 - s_0|}`. The $`\mathcal{l}^q` norm is written as
+the $`L^q` seminorm for the counting measure (see {name}`lp.eLpNorm_count`). -/
 theorem ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp (hs : s₀ ≠ s₁) (hθ : 0 ≤ θ)
     (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) :
     ENNReal.ofReal ((|s₁ - s₀| * Real.log 2) ^ q.toReal⁻¹ * 2 ^ (-(θ * |s₁ - s₀|))) *
@@ -508,11 +525,13 @@ theorem ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp (hs : s₀ ≠ s₁) (hθ 
     ← ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity), mul_assoc]
   exact key
 
-/-- **Upper bound of the weighted interpolation formula.** For distinct weights `s₀ ≠ s₁`,
-`0 < θ < 1` and `1 ≤ q`, every element `a` of the sum space of
-`(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))` satisfies `‖a‖_{θ,q} ≤ C ‖(2 ^ (s_θ j) a j)_j‖_{ℓ^q}`, where
-`s_θ = (1 - θ) s₀ + θ s₁` and `C = (2 ^ (θ |s₁ - s₀|) / (|s₁ - s₀| log 2)) ^ (1 - 1 / q) c_{θ,1}`,
-with `c_{θ,1} = kMethodConst θ 1 = (θ (1 - θ))⁻¹`. -/
+/-- *Upper bound of the weighted interpolation formula.* For distinct weights $`s_0 \ne s_1`,
+$`0 < \theta < 1` and $`1 \le q`, every element $`a` of the sum space of
+$`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))` satisfies
+$`\|a\|_{\theta,q} \le C \|(2^{s_{\theta} j} a j)_j\|_{\mathcal{l}^q}`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`C = (2^{\theta |s_1 - s_0|} / (|s_1 - s_0| \log 2))^{1 - 1 / q} c_{\theta,1}`, with
+$`c_{\theta,1}` = {lean}`kMethodConst θ 1` = $`(\theta (1 - \theta))^{-1}`. -/
 theorem kMethodENorm_weightedLp_le (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (hq : 1 ≤ q)
     (u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).kMethodENorm θ q u ≤
@@ -570,9 +589,9 @@ theorem kMethodENorm_weightedLp_le (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (
           ← ENNReal.rpow_add _ _ hK0 (kMethodConst_lt_top hθ 1).ne, sub_add_cancel,
           ENNReal.rpow_one]
 
-/-- Every sequence whose weighted sequence `(2 ^ (s_θ j) a j)_j` has finite `ℓ^q` norm lies in the
-sum space of `(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))`, for distinct weights `s₀ ≠ s₁` and
-`0 < θ < 1`. -/
+/-- Every sequence whose weighted sequence $`(2^{s_{\theta} j} a j)_j` has finite $`\mathcal{l}^q`
+norm lies in the sum space of $`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))`, for
+distinct weights $`s_0 \ne s_1` and $`0 < \theta < 1`. -/
 theorem mem_range_sumSpaceEmbed_weightedLp (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (hq : q ≠ 0)
     {a : ℕ → A}
     (ha : eLpNorm (fun j : ℕ ↦ (((2 : ℝ) ^ (((1 - θ) * s₀ + θ * s₁) * j) : ℝ) : 𝕜) • a j) q
@@ -583,10 +602,11 @@ theorem mem_range_sumSpaceEmbed_weightedLp (hs : s₀ ≠ s₁) (hθ : θ ∈ Io
   exact ⟨(weightedLp 𝕜 A q₀ q₁ s₀ s₁).fstToSum x₀ + (weightedLp 𝕜 A q₀ q₁ s₀ s₁).sndToSum x₁,
     by rw [map_add, sumSpaceEmbed_fstToSum, sumSpaceEmbed_sndToSum, hx]⟩
 
-/-- **The weighted interpolation formula**, membership form: for distinct weights `s₀ ≠ s₁`,
-`0 < θ < 1` and `1 ≤ q`, an element `a` of the sum space of `(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))`
-lies in the real interpolation space exactly when `(2 ^ (s_θ j) a j)_j ∈ ℓ^q(A)`, where
-`s_θ = (1 - θ) s₀ + θ s₁`. -/
+/-- *The weighted interpolation formula*, membership form: for distinct weights $`s_0 \ne s_1`,
+$`0 < \theta < 1` and $`1 \le q`, an element $`a` of the sum space of
+$`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))` lies in the real interpolation space
+exactly when $`(2^{s_{\theta} j} a j)_j \in \mathcal{l}^q(A)`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`. -/
 theorem mem_kMethod_weightedLp_iff (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (hq : 1 ≤ q)
     {u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace} :
     u ∈ (weightedLp 𝕜 A q₀ q₁ s₀ s₁).kMethod θ q ↔
@@ -604,10 +624,11 @@ theorem mem_kMethod_weightedLp_iff (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (
         (by simpa only [one_div] using ENNReal.one_sub_one_div_toReal_nonneg hq)
         ENNReal.ofReal_ne_top) (kMethodConst_lt_top hθ 1)) h)
 
-/-- **The interpolation norm of a single coordinate.** If `a` is the sequence with the single
-nonzero coordinate `v` at `j`, then `‖a‖_{θ,q} = c_{θ,q} 2 ^ (s_θ j) ‖v‖` exactly, where
-`s_θ = (1 - θ) s₀ + θ s₁` and `c_{θ,q} = kMethodConst θ q`: a single dyadic block carries the weight
-of the interpolated order `s_θ`. -/
+/-- *The interpolation norm of a single coordinate.* If $`a` is the sequence with the single nonzero
+coordinate {lean}`v` at {lean}`j`, then $`\|a\|_{\theta,q} = c_{\theta,q} 2^{s_{\theta} j} \|v\|`
+exactly, where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`c_{\theta,q} = \operatorname{kMethodConst}(\theta, q)`: a single dyadic block carries the weight
+of the interpolated order $`s_{\theta}`. -/
 theorem kMethodENorm_weightedLp_of_sumSpaceEmbed_eq_single
     {u : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).SumSpace} {j : ℕ} {v : A}
     (hu : (weightedLp 𝕜 A q₀ q₁ s₀ s₁).sumSpaceEmbed u = Pi.single j v) :
@@ -627,7 +648,7 @@ theorem kMethodENorm_weightedLp_of_sumSpaceEmbed_eq_single
   rw [kMethodENorm_def, eLpNorm_congr_ae h, eLpNorm_const_smul,
     eLpNorm_comp_mul_left_multHaar (phi θ) hρ, Real.eNorm_of_nonneg (by positivity), eLpNorm_phi]
 
-/-! ### The isomorphism with `ℓ^q` -/
+/-! ### The isomorphism with $`\mathcal{l}^q` -/
 
 section Equiv
 
@@ -635,8 +656,8 @@ variable [Fact (1 ≤ q)]
 
 open KMethodSpace
 
-/-- The weighted sequence `(2 ^ (s_θ j) a j)_j` of an element of the real interpolation space, as
-an element of `ℓ^q(A)`. -/
+/-- The weighted sequence $`(2^{s_{\theta} j} a j)_j` of an element of the real interpolation space,
+as an element of $`\mathcal{l}^q(A)`. -/
 private def toWeightedLp (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).KMethodSpace θ q →ₗ[𝕜] lp (fun _ : ℕ ↦ A) q where
   toFun u := ⟨fun j ↦ (((2 : ℝ) ^ (((1 - θ) * s₀ + θ * s₁) * j) : ℝ) : 𝕜) •
@@ -688,11 +709,12 @@ private def toWeightedLpEquiv (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).KMethodSpace θ q ≃ₗ[𝕜] lp (fun _ : ℕ ↦ A) q :=
   LinearEquiv.ofBijective (toWeightedLp hs hθ) (toWeightedLp_bijective hs hθ)
 
-/-- **The weighted interpolation formula.** For distinct weights `s₀ ≠ s₁` and `0 < θ < 1`, the
-real interpolation space `(ℓ^{q₀}_{s₀}(A), ℓ^{q₁}_{s₁}(A))_{θ,q}` is isomorphic to `ℓ^q(A)` by
-`a ↦ (2 ^ (s_θ j) a j)_j`, where `s_θ = (1 - θ) s₀ + θ s₁`; that is, it is `ℓ^q_{s_θ}(A)` with an
-equivalent norm. The norm bounds of the two directions are
-`ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp` and `kMethodENorm_weightedLp_le`. -/
+/-- *The weighted interpolation formula.* For distinct weights $`s_0 \ne s_1` and $`0 < \theta < 1`,
+the real interpolation space $`(\mathcal{l}^{q_0}_{s_0}(A), \mathcal{l}^{q_1}_{s_1}(A))_{\theta,q}`
+is isomorphic to $`\mathcal{l}^q(A)` by $`a \mapsto (2^{s_{\theta} j} a j)_j`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`; that is, it is $`\mathcal{l}^q_{s_{\theta}}(A)` with
+an equivalent norm. The norm bounds of the two directions are
+{name}`ofReal_mul_eLpNorm_le_kMethodENorm_weightedLp` and {name}`kMethodENorm_weightedLp_le`. -/
 def weightedLpKMethodEquiv (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (weightedLp 𝕜 A q₀ q₁ s₀ s₁).KMethodSpace θ q ≃L[𝕜] lp (fun _ : ℕ ↦ A) q :=
   (toWeightedLpEquiv hs hθ).toContinuousLinearEquivOfBounds
@@ -731,8 +753,8 @@ theorem weightedLpKMethodEquiv_apply (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1)
       (weightedLp 𝕜 A q₀ q₁ s₀ s₁).sumSpaceEmbed (toSumₗ u) j :=
   (rfl)
 
-/-- The inverse of `weightedLpKMethodEquiv` sends `c ∈ ℓ^q(A)` to the sequence
-`(2 ^ (-s_θ j) c j)_j`. -/
+/-- The inverse of {name}`weightedLpKMethodEquiv` sends $`c \in \mathcal{l}^q(A)` to the sequence
+$`(2^{-s_{\theta} j} c j)_j`. -/
 @[simp]
 theorem sumSpaceEmbed_toSumₗ_weightedLpKMethodEquiv_symm_apply (hs : s₀ ≠ s₁)
     (hθ : θ ∈ Ioo 0 1) (c : lp (fun _ : ℕ ↦ A) q) (j : ℕ) :

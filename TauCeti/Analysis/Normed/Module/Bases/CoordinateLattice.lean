@@ -10,28 +10,32 @@ public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.Analysis.Normed.Module.Bases.Auerbach
 public import TauCeti.Analysis.Normed.Ring.CoordinateIntegral
 import TauCeti.Analysis.Matrix.Ultra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate lattices and Auerbach bases
 
-The existing `TauCeti.IsCoordinateIntegralAt` predicate describes vectors whose coordinate images
-have norm at most one. For a finite-dimensional subspace, an Auerbach basis makes the coordinate
-functionals of a suitable subset dual to this basis, with all its vectors coordinate-integral.
-Over an ultrametric normed field, a subspace endomorphism preserving the existing
-`TauCeti.coordinateIntegralLattice` has determinant norm at most one.
+The existing {name}`TauCeti.IsCoordinateIntegralAt` predicate describes vectors whose coordinate
+images have norm at most one. For a finite-dimensional subspace, an Auerbach basis makes the
+coordinate functionals of a suitable subset dual to this basis, with all its vectors
+coordinate-integral. Over an ultrametric normed field, a subspace endomorphism preserving the
+existing {name}`TauCeti.coordinateIntegralLattice` has determinant norm at most one.
 
 ## Main results
 
-* `RingHom.exists_auerbachBasis_submodule_coord`: a basis and dual coordinate functionals on a
-  subspace.
-* `RingHom.norm_det_le_one_of_preserves_coordinateIntegralLattice`: determinant bound for a map
-  that preserves the lattice on the subspace.
-* `RingHom.norm_det_le_inv_of_comp_preserves_coordinateIntegralLattice`: determinant bound when
-  composition with an auxiliary endomorphism preserves the lattice.
+* {forward}`RingHom.exists_auerbachBasis_submodule_coord`: a basis and dual coordinate functionals
+  on a subspace.
+* {forward}`RingHom.norm_det_le_one_of_preserves_coordinateIntegralLattice`: determinant bound for a
+  map that preserves the lattice on the subspace.
+* {forward}`RingHom.norm_det_le_inv_of_comp_preserves_coordinateIntegralLattice`: determinant bound
+  when composition with an auxiliary endomorphism preserves the lattice.
 
 ## References
 
-* L. Sernau, `lsernau/grh-lean` at commit `72fead1`, `New/OneLift/LiftVolumeHeight.lean`.
+* L. Sernau, [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit 72fead1,
+  [New/OneLift/LiftVolumeHeight.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/OneLift/LiftVolumeHeight.lean).
 -/
 
 public section
@@ -43,7 +47,7 @@ universe u v w
 open TauCeti
 
 /-- A finite family of restricted coordinate functionals has an Auerbach basis whose vectors are
-coordinate-integral at `place`. -/
+coordinate-integral at {lean}`place`. -/
 theorem exists_auerbachBasis_submodule_coord {ι : Type u} {𝕜 : Type*} {E : Type v} {K : Type w}
     [Field 𝕜] [AddCommGroup E] [Module 𝕜 E] [FiniteDimensional 𝕜 E] [NormedField K]
     (place : 𝕜 →+* K) (b : Module.Basis ι 𝕜 E) (Z : Submodule 𝕜 E) :
@@ -96,8 +100,8 @@ theorem norm_det_le_one_of_preserves_coordinateIntegralLattice {ι : Type u} {�
   simpa only [Finset.prod_const_one] using
     Matrix.norm_det_le_prod_of_norm_le (c := fun _ ↦ 1) hM
 
-/-- If an auxiliary operator `Λ` with determinant norm at least `c > 0` clears `T` into the
-local coordinate lattice on `Z`, then `‖place (det T)‖ ≤ c⁻¹`. -/
+/-- If an auxiliary operator {lean}`Λ` with determinant norm at least $`c > 0` clears {lean}`T` into
+the local coordinate lattice on {lean}`Z`, then {lean}`‖place (LinearMap.det T)‖ ≤ c⁻¹`. -/
 theorem norm_det_le_inv_of_comp_preserves_coordinateIntegralLattice {ι : Type u} {𝕜 : Type*}
     {E : Type v} {K : Type w} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [FiniteDimensional 𝕜 E] [NormedField K] [IsUltrametricDist K]

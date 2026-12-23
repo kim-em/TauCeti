@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial coordinates in a seminormed space
@@ -17,19 +20,22 @@ The positive-norm locus of a real seminormed space is homeomorphic to any sphere
 times the positive real numbers. The inverse map is scalar multiplication, so these coordinates give
 product neighbourhoods of the sphere even when the seminorm has a nonzero kernel.
 
-`TauCeti.homeomorphSphereProdOfNormPos` and its unit-sphere specialization
-`TauCeti.homeomorphUnitSphereProdOfNormPos` generalize Mathlib's `homeomorphSphereProd` and
-`homeomorphUnitSphereProd`: the positive-norm locus replaces the complement of the origin. The
-construction follows those homeomorphisms, with the domain and the proof that the inverse lands in
-it adapted to seminorms.
+{forward}`TauCeti.homeomorphSphereProdOfNormPos` and its unit-sphere specialization
+{forward}`TauCeti.homeomorphUnitSphereProdOfNormPos` generalize Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv")}`homeomorphSphereProd` and
+{name (scope := "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv")}`homeomorphUnitSphereProd`: the
+positive-norm locus replaces the complement of the origin. The construction follows those
+homeomorphisms, with the domain and the proof that the inverse lands in it adapted to seminorms.
 
-Reparametrizing the radius by an open embedding `ρ : Y → ℝ` with positive values gives an open
-embedding `(u, y) ↦ ρ y • u` of `sphere (0 : E) 1 × Y` into `E`
-(`Topology.IsOpenEmbedding.smul_coe_sphere`). With `Y = ℝ` and `ρ` an increasing homeomorphism
-onto an interval of radii, such as `t ↦ r * exp t` or the logistic sigmoid, this is a product
-neighbourhood of a round sphere: a bicollar whose zero slice is the sphere of radius `ρ 0`.
-`TauCeti.polar` uses the exponential radius `exp (t - 1)`, so that time `1` corresponds to the
-unit sphere and times at most `1` parametrize the punctured closed unit ball.
+Reparametrizing the radius by an open embedding $`\rho : Y \to \mathbb{R}` with positive values
+gives an open embedding $`(u, y) \mapsto \rho y \cdot u` of
+$`\operatorname{sphere}(0 : E, 1) \times Y` into $`E`
+({forward}`Topology.IsOpenEmbedding.smul_coe_sphere`). With $`Y = \mathbb{R}` and $`\rho` an
+increasing homeomorphism onto an interval of radii, such as $`t \mapsto r \cdot \exp t` or the
+logistic sigmoid, this is a product neighbourhood of a round sphere: a bicollar whose zero slice is
+the sphere of radius $`\rho 0`. {forward}`TauCeti.polar` uses the exponential radius
+$`\exp (t - 1)`, so that time $`1` corresponds to the unit sphere and times at most $`1` parametrize
+the punctured closed unit ball.
 -/
 
 public section
@@ -40,9 +46,9 @@ open Metric Set Topology
 
 variable (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Radial coordinates on the positive-norm locus of a real seminormed space, using the sphere
-of radius `r > 0`. The forward map sends `x` to `(r • ‖x‖⁻¹ • x, ‖x‖ / r)` and the inverse
-sends `(u, d)` to `d • u`. -/
+/-- Radial coordinates on the positive-norm locus of a real seminormed space, using the sphere of
+radius $`r > 0`. The forward map sends $`x` to $`(r \cdot \|x\|^{-1} \cdot x, \|x\| / r)` and the
+inverse sends $`(u, d)` to $`d \cdot u`. -/
 noncomputable def homeomorphSphereProdOfNormPos (r : ℝ) (hr : 0 < r) :
     {x : E | 0 < ‖x‖} ≃ₜ (sphere (0 : E) r × Ioi (0 : ℝ)) where
   toFun x :=
@@ -90,9 +96,9 @@ theorem homeomorphSphereProdOfNormPos_symm_apply_coe (r : ℝ) (hr : 0 < r)
     ((homeomorphSphereProdOfNormPos E r hr).symm p : E) = (p.2 : ℝ) • (p.1 : E) :=
   (rfl)
 
-/-- Radial coordinates on the positive-norm locus of a real seminormed space, using the unit
-sphere. The forward map sends `x` to `(‖x‖⁻¹ • x, ‖x‖)` and the inverse sends `(u, r)` to
-`r • u`. -/
+/-- Radial coordinates on the positive-norm locus of a real seminormed space, using the unit sphere.
+The forward map sends $`x` to $`(\|x\|^{-1} \cdot x, \|x\|)` and the inverse sends $`(u, r)` to
+$`r \cdot u`. -/
 noncomputable def homeomorphUnitSphereProdOfNormPos :
     {x : E | 0 < ‖x‖} ≃ₜ (sphere (0 : E) 1 × Ioi (0 : ℝ)) :=
   homeomorphSphereProdOfNormPos E 1 one_pos
@@ -114,9 +120,10 @@ theorem homeomorphUnitSphereProdOfNormPos_symm_apply_coe
   simp [homeomorphUnitSphereProdOfNormPos]
 
 variable {E} in
-/-- **Polar coordinates with a reparametrized radius.** If `ρ : Y → ℝ` is an open embedding with
-positive values, then `(u, y) ↦ ρ y • u` is an open embedding of `sphere (0 : E) 1 × Y` into
-`E`, onto the vectors whose norm lies in the range of `ρ`. -/
+/-- *Polar coordinates with a reparametrized radius.* If $`\rho : Y \to \mathbb{R}` is an open
+embedding with positive values, then $`(u, y) \mapsto \rho y \cdot u` is an open embedding of
+{lean}`sphere (0 : E) 1 × Y` into {lean}`E`, onto the vectors whose norm lies in the range of
+{lean}`ρ`. -/
 theorem _root_.Topology.IsOpenEmbedding.smul_coe_sphere {Y : Type*} [TopologicalSpace Y]
     {ρ : Y → ℝ} (hρ : Topology.IsOpenEmbedding ρ) (hpos : ∀ y, 0 < ρ y) :
     Topology.IsOpenEmbedding fun q : sphere (0 : E) 1 × Y => ρ q.2 • (q.1 : E) := by
@@ -125,15 +132,15 @@ theorem _root_.Topology.IsOpenEmbedding.smul_coe_sphere {Y : Type*} [Topological
     ((homeomorphUnitSphereProdOfNormPos E).symm.isOpenEmbedding.comp
       (Topology.IsOpenEmbedding.id.prodMap hρ'))
 
-/-! ### Exponential polar coordinates -/
+/-! ## Exponential polar coordinates -/
 
 section Exponential
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Polar coordinates on the complement of the origin, with time `t` on the sphere of radius
-`exp (t - 1)`: time `1` is the unit sphere, and the times `t ≤ 1` fill the punctured closed unit
-ball. -/
+/-- Polar coordinates on the complement of the origin, with time $`t` on the sphere of radius
+$`\exp (t - 1)`: time $`1` is the unit sphere, and the times $`t \le 1` fill the punctured closed
+unit ball. -/
 noncomputable def polar (q : sphere (0 : V) 1 × ℝ) : V :=
   Real.exp (q.2 - 1) • (q.1 : V)
 

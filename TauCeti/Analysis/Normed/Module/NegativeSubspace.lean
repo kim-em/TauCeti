@@ -9,51 +9,56 @@ public import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Topology.Instances.Sign
 public import TauCeti.LinearAlgebra.Prod.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph coordinates for negative subspaces
 
-For the normalized quadratic form `Q(u,v) = -‖u‖² + ‖v‖²`, strict negativity at every
-nonzero vector of a subspace is equivalent to `‖v‖ < ‖u‖`; such a subspace is called
-*split-negative* (`Submodule.IsSplitNegative`). It projects
+For the normalized quadratic form $`Q(u,v) = -\|u\|^2 + \|v\|^2`, strict negativity at every
+nonzero vector of a subspace is equivalent to $`\|v\| < \|u\|`; such a subspace is called
+_split-negative_ ({forward}`Submodule.IsSplitNegative`). It projects
 injectively to the first factor. When its dimension equals that of the first factor,
-it is the graph of a unique continuous linear map `A` with `‖A‖ < 1`.
+it is the graph of a unique continuous linear map $`A` with $`\|A\| < 1`.
 
 These are the graph coordinates used to compare negative spaces in Morse charts. Their
 parameter domain is the open operator-norm unit ball, rather than the closed ball: a
 map of norm one can have a null vector in its graph. The classification also applies
 to a real normed first factor and a real seminormed second factor; only in inner product
-spaces is `Q` a quadratic form. Only the first factor needs to be finite dimensional.
+spaces is $`Q` a quadratic form. Only the first factor needs to be finite dimensional.
 
-The main result is
-`Submodule.existsUnique_eq_graph_iff_finrank_eq_and_isSplitNegative`. The preceding dimension
-bound and the final maximality theorem explain why subspaces of this dimension are
-maximal among negative subspaces. The statements include a zero-dimensional first factor.
-In these graph coordinates the space of maximal negative subspaces is the open unit ball of
-`E →L[ℝ] F`, which is contractible (`Metric.contractibleSpace_ball`) by the straight-line
-contraction `A ↦ t • A`.
+The main result is {forward}`Submodule.existsUnique_eq_graph_iff_finrank_eq_and_isSplitNegative`.
+The preceding dimension bound and the final maximality theorem explain why subspaces of this
+dimension are maximal among negative subspaces. The statements include a zero-dimensional first
+factor. In these graph coordinates the space of maximal negative subspaces is the open unit ball of
+the space of continuous $`\mathbb{R}`-linear maps from $`E` to $`F`, which is contractible
+({name (scope := "Mathlib.Analysis.Normed.Module.Connected")}`Metric.contractibleSpace_ball`) by the
+straight-line contraction $`A \mapsto t \cdot A`.
 
-Graph coordinates also compare orientations of different negative subspaces. A frame of a
-negative subspace is an operator `L : E →L[ℝ] E × F` whose nonzero values lie in the negative
-cone; its negative block `fst ∘ L` is then invertible, and the sign of its determinant records
-the orientation of the frame relative to `E`. Along a continuous family of such frames over a
-preconnected parameter space this sign is constant
-(`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`), so it is the orientation transported
-through the space of negative subspaces. The straight-line contraction acts on frames as
-`ContinuousLinearMap.negativeContraction`, `u ↦ ((L u).1, t • (L u).2)`: if the image of `L` is
-the graph of `A`, the image of its contraction at time `t` is the graph of `t • A`
-(`ContinuousLinearMap.range_negativeContraction`). It stays negative for `|t| ≤ 1`
-(`ContinuousLinearMap.norm_snd_negativeContraction_lt`) and joins `L` to the frame
-`inl ∘ fst ∘ L` of `E × 0`. Hence `det (fst ∘ L) > 0` exactly when `L` can be moved through
-negative frames to a positively oriented frame of `E × 0`
-(`ContinuousLinearMap.det_fst_comp_pos_iff_exists_path_of_norm_snd_lt`).
+Graph coordinates also compare orientations of different negative subspaces. A frame of a negative
+subspace is an operator $`L`, a continuous $`\mathbb{R}`-linear map from $`E` to $`E \times F`,
+whose nonzero values lie in the negative cone; its negative block $`\operatorname{fst} \circ L` is
+then invertible, and the sign of its determinant records the orientation of the frame relative to
+$`E`. Along a continuous family of such frames over a preconnected parameter space this sign is
+constant ({forward}`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`), so it is the
+orientation transported through the space of negative subspaces. The straight-line contraction acts
+on frames as {forward}`ContinuousLinearMap.negativeContraction`,
+$`u \mapsto (L(u)_1, t \cdot L(u)_2)`: if the image of $`L` is the graph of $`A`, the image of its
+contraction at time $`t` is the graph of $`t \cdot A`
+({forward}`ContinuousLinearMap.range_negativeContraction`). It stays negative for $`|t| \le 1`
+({forward}`ContinuousLinearMap.norm_snd_negativeContraction_lt`) and joins $`L` to the frame
+$`\operatorname{inl} \circ \operatorname{fst} \circ L` of $`E \times 0`. Hence
+$`\det(\operatorname{fst} \circ L) > 0` exactly when $`L` can be moved through negative frames to a
+positively oriented frame of $`E \times 0`
+({forward}`ContinuousLinearMap.det_fst_comp_pos_iff_exists_path_of_norm_snd_lt`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3, change of negative spaces
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3, change of negative spaces
   in the comparison of Morse coordinates.
 
-The graph construction uses Mathlib's `Submodule.exists_eq_graph` (the vertical line test).
+The graph construction uses Mathlib's {name}`Submodule.exists_eq_graph` (the vertical line test).
 -/
 
 public section
@@ -85,7 +90,7 @@ theorem det_fst_comp_ne_zero_of_norm_snd_lt [FiniteDimensional ℝ E] (L : E →
     LinearMap.ker_eq_bot]
   exact L.injective_fst_comp_of_norm_snd_lt hL
 
-/-- **Orientation transport through negative subspaces.** Along a continuous family of frames
+/-- *Orientation transport through negative subspaces.* Along a continuous family of frames
 whose nonzero values lie strictly inside the negative cone, parametrized by a preconnected space,
 the sign of the determinant of the negative block is constant. -/
 theorem det_fst_comp_pos_iff_of_norm_snd_lt [FiniteDimensional ℝ E] {X : Type*}
@@ -97,8 +102,10 @@ theorem det_fst_comp_pos_iff_of_norm_snd_lt [FiniteDimensional ℝ E] {X : Type*
       (continuous_det.comp ((compL ℝ E (E × F) E (fst ℝ E F)).continuous.comp hcont)).continuousOn
       (fun z _ ↦ (L z).det_fst_comp_ne_zero_of_norm_snd_lt (hL z)) trivial trivial]
 
-/-- The straight-line contraction of a frame `L` in graph coordinates: the frame
-`u ↦ ((L u).1, t • (L u).2)`. It is `L` at `t = 1` and a frame of `E × 0` at `t = 0`. -/
+/-- The straight-line contraction of a frame {lean}`L` in graph coordinates: the frame
+$`u \mapsto (L(u)_1, t \cdot L(u)_2)`. It is {lean}`L` at $`t = 1` and a frame of $`E \times 0` at
+$`t = 0`.
+-/
 noncomputable def negativeContraction (L : E →L[ℝ] E × F) (t : ℝ) : E →L[ℝ] E × F :=
   inl ℝ E F ∘L fst ℝ E F ∘L L + t • (inr ℝ E F ∘L snd ℝ E F ∘L L)
 
@@ -121,9 +128,9 @@ theorem continuous_negativeContraction (L : E →L[ℝ] E × F) :
     Continuous L.negativeContraction :=
   continuous_const.add (continuous_id.smul continuous_const)
 
-/-- The straight-line contraction of a frame is the contraction of its graph coordinate: if
-the image of `L` is the graph of `A`, the image of `L.negativeContraction t` is the graph of
-`t • A`. -/
+/-- The straight-line contraction of a frame is the contraction of its graph coordinate: if the
+image of {lean}`L` is the graph of {lean}`A`, the image of {lean}`L.negativeContraction t` is the
+graph of $`t \cdot A`. -/
 theorem range_negativeContraction {L : E →L[ℝ] E × F} {A : E →L[ℝ] F}
     (hA : LinearMap.range (L : E →ₗ[ℝ] E × F) = A.toLinearMap.graph) (t : ℝ) :
     LinearMap.range (L.negativeContraction t : E →ₗ[ℝ] E × F) = (t • A).toLinearMap.graph := by
@@ -141,17 +148,17 @@ theorem range_negativeContraction {L : E →L[ℝ] E × F} {A : E →L[ℝ] F}
     rw [coe_coe] at hu
     exact ⟨u, Prod.ext (by simp [hu]) (by simp [hu, hz])⟩
 
-/-- The straight-line contraction keeps a negative frame negative for `|t| ≤ 1`. -/
+/-- The straight-line contraction keeps a negative frame negative for $`|t| \le 1`. -/
 theorem norm_snd_negativeContraction_lt (L : E →L[ℝ] E × F)
     (hL : ∀ u, u ≠ 0 → ‖(L u).2‖ < ‖(L u).1‖) {t : ℝ} (ht : |t| ≤ 1) {u : E} (hu : u ≠ 0) :
     ‖(L.negativeContraction t u).2‖ < ‖(L.negativeContraction t u).1‖ := by
   rw [negativeContraction_apply, norm_smul, Real.norm_eq_abs]
   exact (mul_le_of_le_one_left (norm_nonneg _) ht).trans_lt (hL u hu)
 
-/-- **Orientation of a negative frame.** A frame `L₀` whose nonzero values lie strictly inside
-the negative cone has negative block of positive determinant exactly when it can be moved,
-through such frames, to a frame `inl ∘ B` of `E × 0` with `det B > 0`. The straight-line
-contraction gives such a path, with `B = fst ∘ L₀`. -/
+/-- *Orientation of a negative frame.* A frame {lean}`L₀` whose nonzero values lie strictly inside
+the negative cone has negative block of positive determinant exactly when it can be moved, through
+such frames, to a frame $`\operatorname{inl} \circ B` of $`E \times 0` with $`\det B > 0`. The
+straight-line contraction gives such a path, with $`B = \operatorname{fst} \circ L_0`. -/
 theorem det_fst_comp_pos_iff_exists_path_of_norm_snd_lt [FiniteDimensional ℝ E]
     (L₀ : E →L[ℝ] E × F) (hL₀ : ∀ u, u ≠ 0 → ‖(L₀ u).2‖ < ‖(L₀ u).1‖) :
     0 < ((fst ℝ E F).comp L₀).det ↔
@@ -168,7 +175,7 @@ theorem det_fst_comp_pos_iff_exists_path_of_norm_snd_lt [FiniteDimensional ℝ E
     rwa [← h₀, det_fst_comp_pos_iff_of_norm_snd_lt L.continuous hL 0 1, h₁, ← comp_assoc,
       fst_comp_inl, id_comp]
 
-/-- An operator preserving `‖u‖² - ‖v‖²` maps the open negative cone `‖v‖ < ‖u‖` into
+/-- An operator preserving $`\|u\|^2 - \|v\|^2` maps the open negative cone $`\|v\| < \|u\|` into
 itself. -/
 theorem norm_snd_apply_lt_norm_fst_apply_of_norm_sq_sub (A : E × F →L[ℝ] E × F)
     (hA : ∀ z : E × F, ‖(A z).1‖ ^ 2 - ‖(A z).2‖ ^ 2 = ‖z.1‖ ^ 2 - ‖z.2‖ ^ 2) {z : E × F}
@@ -176,12 +183,13 @@ theorem norm_snd_apply_lt_norm_fst_apply_of_norm_sq_sub (A : E × F →L[ℝ] E 
   have hz2 : ‖z.2‖ ^ 2 < ‖z.1‖ ^ 2 := pow_lt_pow_left₀ hz (norm_nonneg _) two_ne_zero
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) (by linarith [hA z])
 
-/-- **Orientations of negative frames multiply.** Let `A` map the open negative cone
-`‖v‖ < ‖u‖` into itself and let `L` be a frame whose nonzero values lie in that cone. Then the
-orientation of the frame `A ∘ L` relative to `E` is the product of the orientations of `A ∘ inl`
-and of `L`: the sign of the determinant of the negative block of `A ∘ L` is the product of those
-of `A ∘ inl` and of `L`. Only the negative block of `A ∘ inl` enters, although the negative block
-of `A ∘ L` also involves the block of `A` from `F` to `E`. -/
+/-- *Orientations of negative frames multiply.* Let {lean}`A` map the open negative cone
+$`\|v\| < \|u\|` into itself and let {lean}`L` be a frame whose nonzero values lie in that cone.
+Then the orientation of the frame $`A \circ L` relative to {lean}`E` is the product of the
+orientations of {lean}`A ∘L inl ℝ E F` and of {lean}`L`: the sign of the determinant of the negative
+block of $`A \circ L` is the product of those of {lean}`A ∘L inl ℝ E F` and of {lean}`L`. Only the
+negative block of {lean}`A ∘L inl ℝ E F` enters, although the negative block of $`A \circ L` also
+involves the block of {lean}`A` from {lean}`F` to {lean}`E`. -/
 theorem sign_det_fst_comp_comp_of_norm_snd_lt [FiniteDimensional ℝ E] (A : E × F →L[ℝ] E × F)
     (hA : ∀ z : E × F, ‖z.2‖ < ‖z.1‖ → ‖(A z).2‖ < ‖(A z).1‖) (L : E →L[ℝ] E × F)
     (hL : ∀ u, u ≠ 0 → ‖(L u).2‖ < ‖(L u).1‖) :
@@ -223,9 +231,9 @@ namespace Submodule
 
 variable {W W' : Submodule ℝ (E × F)}
 
-/-- A submodule `W` of `E × F` is *split-negative* if the split indefinite form
-`Q(u, v) = -‖u‖² + ‖v‖²` is negative on every nonzero vector of `W`: `‖v‖ < ‖u‖` for every
-nonzero `(u, v) ∈ W`. -/
+/-- A submodule {lean}`W` of $`E \times F` is _split-negative_ if the split indefinite form
+$`Q(u, v) = -\|u\|^2 + \|v\|^2` is negative on every nonzero vector of {lean}`W`: $`\|v\| < \|u\|`
+for every nonzero $`(u, v) \in W`. -/
 def IsSplitNegative (W : Submodule ℝ (E × F)) : Prop :=
   ∀ w ∈ W, w ≠ 0 → ‖w.2‖ < ‖w.1‖
 
@@ -249,7 +257,7 @@ theorem IsSplitNegative.fst_ne_zero (hW : W.IsSplitNegative) {w : E × F} (hw : 
   rw [h, norm_zero] at this
   exact (norm_nonneg _).not_gt this
 
-/-- A split-negative subspace meets the positive factor `0 × F` only in `0`. -/
+/-- A split-negative subspace meets the positive factor $`0 \times F` only in $`0`. -/
 theorem IsSplitNegative.disjoint_ker_fst (hW : W.IsSplitNegative) :
     Disjoint W (LinearMap.ker (LinearMap.fst ℝ E F)) := by
   rw [disjoint_def]
@@ -257,8 +265,8 @@ theorem IsSplitNegative.disjoint_ker_fst (hW : W.IsSplitNegative) :
   by_contra hw0
   exact hW.fst_ne_zero hw hw0 hw'
 
-/-- The graph of a linear map `T : E → F` is split-negative exactly when `T` strictly decreases
-the norm of every nonzero vector. -/
+/-- The graph of a linear map $`T : E \to F` is split-negative exactly when {lean}`T` strictly
+decreases the norm of every nonzero vector. -/
 theorem isSplitNegative_graph_iff (T : E →ₗ[ℝ] F) :
     (LinearMap.graph T).IsSplitNegative ↔ ∀ u, u ≠ 0 → ‖T u‖ < ‖u‖ := by
   refine ⟨fun h u hu ↦ h (u, T u) rfl fun h0 ↦ hu congr(($h0).1), fun h w hw hw0 ↦ ?_⟩
@@ -278,7 +286,7 @@ end Submodule
 
 namespace ContinuousLinearMap
 
-/-- A graph is strictly negative for `-‖u‖² + ‖v‖²` exactly when its operator has norm
+/-- A graph is strictly negative for $`-\|u\|^2 + \|v\|^2` exactly when its operator has norm
 strictly less than one. Finite-dimensionality is essential for the reverse implication. -/
 theorem opNorm_lt_one_iff_isSplitNegative_graph [FiniteDimensional ℝ E] (A : E →L[ℝ] F) :
     ‖A‖ < 1 ↔ A.toLinearMap.graph.IsSplitNegative := by

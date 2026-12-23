@@ -10,19 +10,23 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 import TauCeti.Analysis.Normed.Ring.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms of combinations with coefficients in `[0, 1]`
+# Norms of combinations with coefficients in $`[0, 1]`
 
-For `x, y ∈ [0, 1]` and vectors `a`, `b` in a real normed space,
-`‖x • b + y • a‖ + ‖(1 - y) • a + (1 - x) • b‖ ≤ ‖a‖ + ‖b‖`. The two vectors on the left are the
-derivatives of the product `u v` and of `u + v - u v` at a point where `u = x`, `v = y`, `Du = a`
-and `Dv = b`, so this is the pointwise inequality behind the submodularity of the perimeter.
+For $`x, y \in [0, 1]` and vectors $`a`, $`b` in a real normed space,
+$`\|x \cdot b + y \cdot a\| + \|(1 - y) \cdot a + (1 - x) \cdot b\| \le \|a\| + \|b\|`. The two
+vectors on the left are the derivatives of the product $`u v` and of $`u + v - u v` at a point where
+$`u = x`, $`v = y`, $`Du = a` and $`Dv = b`, so this is the pointwise inequality behind the
+submodularity of the perimeter.
 
-Replacing the factors `a` and `b` of the inclusion-exclusion expression `a + b - a b` by `a'` and
-`b'` changes it by at most the sum of the two changes when `a'` and `b` lie in `[0, 1]`
-(`TauCeti.enorm_add_sub_mul_sub_le_of_mem_Icc`). The corresponding bound for the product `a b`
-holds in any seminormed ring: it is `TauCeti.eNorm_mul_sub_mul_le`.
+Replacing the factors $`a` and $`b` of the inclusion-exclusion expression $`a + b - a b` by $`a'`
+and $`b'` changes it by at most the sum of the two changes when $`a'` and $`b` lie in $`[0, 1]`
+({forward}`TauCeti.enorm_add_sub_mul_sub_le_of_mem_Icc`). The corresponding bound for the product
+$`a b` holds in any seminormed ring: it is {name}`TauCeti.eNorm_mul_sub_mul_le`.
 
 Half the difference of two vectors has at most half their distance as its norm.
 -/
@@ -35,14 +39,14 @@ open Set
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Half the difference of two points at distance at most `d` has norm at most `d / 2`. -/
+/-- Half the difference of two points at distance at most {lean}`d` has norm at most $`d / 2`. -/
 theorem norm_half_smul_sub_le {a b : E} {d : ℝ} (h : ‖a - b‖ ≤ d) :
     ‖(1 / 2 : ℝ) • (a - b)‖ ≤ d / 2 := by
   rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
   linarith
 
-/-- For `x, y ∈ [0, 1]`, the vectors `x • b + y • a` and `(1 - y) • a + (1 - x) • b` have total
-norm at most `‖a‖ + ‖b‖`. -/
+/-- For $`x, y \in [0, 1]`, the vectors $`x \cdot b + y \cdot a` and
+$`(1 - y) \cdot a + (1 - x) \cdot b` have total norm at most $`\|a\| + \|b\|`. -/
 theorem norm_smul_add_add_norm_smul_add_le {x y : ℝ} (hx : x ∈ Icc (0 : ℝ) 1)
     (hy : y ∈ Icc (0 : ℝ) 1) (a b : E) :
     ‖x • b + y • a‖ + ‖(1 - y) • a + (1 - x) • b‖ ≤ ‖a‖ + ‖b‖ := by
@@ -52,8 +56,9 @@ theorem norm_smul_add_add_norm_smul_add_le {x y : ℝ} (hx : x ∈ Icc (0 : ℝ)
   rw [norm_smul_of_nonneg (sub_nonneg.2 hy.2), norm_smul_of_nonneg (sub_nonneg.2 hx.2)] at h₂
   linarith
 
-/-- For `a'` and `b` in `[0, 1]`, replacing the factors `a` and `b` of the inclusion-exclusion
-expression `a + b - a b` by `a'` and `b'` changes it by at most the sum of the two changes. -/
+/-- For {lean}`a'` and {lean}`b` in $`[0, 1]`, replacing the factors {lean}`a` and {lean}`b` of the
+inclusion-exclusion expression $`a + b - a b` by {lean}`a'` and {lean}`b'` changes it by at most the
+sum of the two changes. -/
 theorem enorm_add_sub_mul_sub_le_of_mem_Icc {a a' b b' : ℝ} (ha' : a' ∈ Icc (0 : ℝ) 1)
     (hb : b ∈ Icc (0 : ℝ) 1) :
     ‖(a' + b' - a' * b') - (a + b - a * b)‖ₑ ≤ ‖a' - a‖ₑ + ‖b' - b‖ₑ := by

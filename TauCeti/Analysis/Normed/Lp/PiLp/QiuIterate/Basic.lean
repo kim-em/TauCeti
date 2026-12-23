@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Lp.PiLp.ExponentComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated binary mixed norms
 
-Starting with a normed space `E`, `QiuIterate p q E n` applies the operation
-`X ↦ ℓ^p_2(ℓ^q_2(X))` exactly `n` times. Changing each inner exponent to `p` identifies
-this space with a finite ℓᵖ sum, for norm exponents at least one, with distortion at most
-`2 ^ (n * |1 / p.toReal - 1 / q.toReal|)`.
+Starting with a normed space $`E`, {forward_lean (ns := TauCeti.QiuIterate)}`QiuIterate p q E n`
+applies the operation $`X \mapsto \mathcal{l}^p_2(\mathcal{l}^q_2(X))` exactly $`n` times. Changing
+each inner exponent to $`p` identifies this space with a finite ℓᵖ sum, for norm exponents at least
+one, with distortion at most $`2^{n \cdot \left|1/p - 1/q\right|}`.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, Proposition 3.11.
 -/
 
@@ -29,7 +32,8 @@ universe u
 
 namespace TauCeti
 
-/-- The `n`-fold iteration of the binary mixed sum `X ↦ ℓ^p_2(ℓ^q_2(X))`. -/
+/-- The $`n`-fold iteration of the binary mixed sum
+$`X \mapsto \mathcal{l}^p_2(\mathcal{l}^q_2(X))`. -/
 abbrev QiuIterate (p q : ℝ≥0∞) (E : Type u) : ℕ → Type u
   | 0 => E
   | n + 1 => PiLp p fun _ : Fin 2 ↦ PiLp q fun _ : Fin 2 ↦ QiuIterate p q E n
@@ -77,7 +81,7 @@ instance instModuleFinite {𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGrou
     inferInstanceAs (Module.Finite 𝕜
       (PiLp p fun _ : Fin 2 ↦ PiLp q fun _ : Fin 2 ↦ QiuIterate p q E n))
 
-/-- The four-branch coordinate tree of depth `n`. -/
+/-- The four-branch coordinate tree of depth $`n`. -/
 abbrev Index : ℕ → Type
   | 0 => PUnit
   | n + 1 => Σ _ : Fin 2, Σ _ : Fin 2, Index n
@@ -89,7 +93,7 @@ instance (n : ℕ) : Fintype (Index n) := by
     letI := ih
     exact inferInstanceAs (Fintype (Σ _ : Fin 2, Σ _ : Fin 2, Index n))
 
-/-- The depth-`n` coordinate tree has exactly `4 ^ n` leaves. -/
+/-- The depth-{lean}`n` coordinate tree has exactly $`4^n` leaves. -/
 @[simp] theorem card_index (n : ℕ) : Fintype.card (Index n) = 4 ^ n := by
   induction n with
   | zero => simp [Index]
@@ -99,7 +103,7 @@ variable [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   (𝕜 : Type*) [NormedField 𝕜] (E : Type u)
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The coordinate identification with the iteration having both exponents equal to `p`.
+/-- The coordinate identification with the iteration having both exponents equal to {lean}`p`.
 The map preserves every scalar coordinate; its norm comparison is given below. -/
 def diagonalEquiv : (n : ℕ) → QiuIterate p q E n ≃ₗ[𝕜] QiuIterate p p E n
   | 0 => LinearEquiv.refl 𝕜 E
@@ -121,7 +125,7 @@ def diagonalEquiv : (n : ℕ) → QiuIterate p q E n ≃ₗ[𝕜] QiuIterate p p
     (i j : Fin 2) : diagonalEquiv (p := p) (q := q) 𝕜 E (n + 1) x i j =
       diagonalEquiv (p := p) (q := q) 𝕜 E n (x i j) := (rfl)
 
-/-- Each inner block of the coordinate identification changes its exponent to `p`
+/-- Each inner block of the coordinate identification changes its exponent to {lean}`p`
 after recursively identifying its two entries. -/
 @[simp] theorem diagonalEquiv_succ_apply_eq (n : ℕ) (x : QiuIterate p q E (n + 1))
     (i : Fin 2) : diagonalEquiv (p := p) (q := q) 𝕜 E (n + 1) x i =
@@ -184,7 +188,7 @@ theorem norm_le_mul_norm_diagonalEquiv (n : ℕ) (x : QiuIterate p q E n) :
       _ = _ := by rw [pow_succ]; ring
 
 /-- When both exponents coincide, flattening the coordinate tree is an isometry onto
-an ℓᵖ sum of `4 ^ n` copies of the original fibre. -/
+an ℓᵖ sum of $`4^n` copies of the original fibre. -/
 def diagonalIsometry : (n : ℕ) →
     QiuIterate p p E n ≃ₗᵢ[𝕜] PiLp p (fun _ : Index n ↦ E)
   | 0 =>

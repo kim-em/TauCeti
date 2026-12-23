@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype
 public import TauCeti.Probability.Martingale.TypeCotype.OnCover
 import TauCeti.Probability.Distributions.Rademacher.Moment
 
+set_option doc.verso true
+
 /-!
 # Martingale type and cotype from randomized bounds
 
@@ -20,10 +22,10 @@ constant is exactly the product of the two constants. The inner exponent measuri
 the sizes of the individual differences may differ from this outer moment.
 
 The initial value is included among the differences. Thus the conclusions are the
-existing `TauCeti.MartingaleTypeBound` and `TauCeti.MartingaleCotypeBound`, with no
-zero-start restriction. For the second-moment predicates `TauCeti.HasType` and
-`TauCeti.HasCotype`, monotonicity of Rademacher moments preserves the same product
-constant for outer moments `1 ≤ r ≤ 2` in the type case and `2 ≤ r` in the
+existing {name}`TauCeti.MartingaleTypeBound` and {name}`TauCeti.MartingaleCotypeBound`, with no
+zero-start restriction. For the second-moment predicates {name}`TauCeti.HasType` and
+{name}`TauCeti.HasCotype`, monotonicity of Rademacher moments preserves the same product
+constant for outer moments $`1 \le r \le 2` in the type case and $`2 \le r` in the
 cotype case, independently of the positive inner exponent.
 
 The randomized input is the bound on finite probability filtrations with arbitrary
@@ -31,7 +33,7 @@ atom masses; no identification with a one-sided dyadic constant is used.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.3.12–4.3.13, pp. 311–313.
 -/
 
@@ -101,8 +103,9 @@ theorem RandomBound.martingaleCotypeBound_of_norm_toLp_le_mul_rademacherMoment
     _ ≤ T * (A * eLpNorm (f n) (.ofReal r) μ) := mul_le_mul' le_rfl ht
     _ = _ := by simp [mul_assoc]
 
-/-- Rademacher type `s > 0` gives martingale type `s` at any outer moment `1 ≤ r ≤ 2`
-under the lower randomized bound at `r`, with no moment-comparison loss in the product constant. -/
+/-- Rademacher type $`s > 0` gives martingale type {lean}`s` at any outer moment $`1 \le r \le 2`
+under the lower randomized bound at {lean}`r`, with no moment-comparison loss in the product
+constant. -/
 theorem RandomBound.martingaleTypeBound (hA : RandomBound E false (.ofReal r) A)
     (hs : 0 < s) (hr : 1 ≤ r) (hr2 : r ≤ 2) (hT : HasType E (.ofReal s) T) :
     MartingaleTypeBound E s r (A * T) := by
@@ -111,8 +114,9 @@ theorem RandomBound.martingaleTypeBound (hA : RandomBound E false (.ofReal r) A)
   exact (rademacherMoment_mono_exponent (lt_of_lt_of_le zero_lt_one hr) hr2 y).trans
     (by simpa only [rademacherMoment_two] using hT.rademacherSecondMoment_le y)
 
-/-- Rademacher cotype `s > 0` gives martingale cotype `s` at any outer moment `r ≥ 2`
-under the upper randomized bound at `r`, with no moment-comparison loss in the product constant. -/
+/-- Rademacher cotype $`s > 0` gives martingale cotype {lean}`s` at any outer moment $`r \ge 2`
+under the upper randomized bound at {lean}`r`, with no moment-comparison loss in the product
+constant. -/
 theorem RandomBound.martingaleCotypeBound (hA : RandomBound E true (.ofReal r) A)
     (hs : 0 < s) (hr : 2 ≤ r) (hT : HasCotype E (.ofReal s) T) :
     MartingaleCotypeBound E s r (T * A) := by

@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
 public import TauCeti.Analysis.Normed.Module.Residue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre's theorem: orthonormal bases are lifts of residue bases
 
-Let `R` be an ultrametric seminormed commutative ring with a multiplicative pseudo-uniformiser
-`ϖ`, and let `M` be an ultrametric seminormed `R`-module with contractive scalar action. Suppose
-that the norms of `R` and of `M` take their values in `‖ϖ‖ ^ ℤ ∪ {0}`; this is the condition
-`zpowCeil ‖ϖ‖ ‖x‖ = ‖x‖` of `TauCeti.zpowCeil`. When the norm of `R` satisfies it, rounding the
-norm of a module up (`TauCeti.zpowCeilAddGroupNorm`) gives a bounded-equivalent norm satisfying it
-as well. Write `R⁰` and `M⁰` for the closed unit balls, `R~ = R⁰ ⧸ R⁰⁰` for the residue ring and
-`M~ = TauCeti.ResidueModule R M` for the residue module. Under the condition on the norms,
-`R⁰⁰ • M⁰ = ϖM⁰` is the open unit ball of `M` (`TauCeti.mem_unitBallIdeal_smul_top_iff`), and
-likewise `R⁰⁰ = ϖR⁰`, so that `R~ = R⁰ ⧸ ϖR⁰` and `M~ = M⁰ ⧸ ϖM⁰`.
+Let $`R` be an ultrametric seminormed commutative ring with a multiplicative pseudo-uniformiser
+$`\varpi`, and let $`M` be an ultrametric seminormed $`R`-module with contractive scalar action.
+Suppose that the norms of $`R` and of $`M` take their values in
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`; this is the condition
+$`\operatorname{zpowCeil}(\|\varpi\|, \|x\|) = \|x\|` of {name}`TauCeti.zpowCeil`. When the norm of
+$`R` satisfies it, rounding the norm of a module up ({name}`TauCeti.zpowCeilAddGroupNorm`) gives a
+bounded-equivalent norm satisfying it as well. Write $`R^0` and $`M^0` for the closed unit balls,
+$`\widetilde{R} = R^0 / R^{00}` for the residue ring and
+$`\widetilde{M} = \operatorname{ResidueModule}(R, M)` ({name}`TauCeti.ResidueModule`) for the
+residue module. Under the condition on the norms, $`R^{00} \cdot M^0 = \varpi M^0` is the open unit
+ball of $`M` ({name}`TauCeti.mem_unitBallIdeal_smul_top_iff`), and likewise $`R^{00} = \varpi R^0`,
+so that $`\widetilde{R} = R^0 / \varpi R^0` and $`\widetilde{M} = M^0 / \varpi M^0`.
 
-Serre's theorem compares orthonormal families of `M` with bases of `M~`. For a family
-`e : I → M⁰` with residues `ē i = ResidueModule.mk (e i)`:
+Serre's theorem compares orthonormal families of $`M` with bases of $`\widetilde{M}`. For a family
+$`e : I \to M^0` with residues $`\bar{e}(i) = ` {name}`TauCeti.ResidueModule.mk` $`(e(i))`:
 
-* `e` is orthonormal exactly when the residues `ē` are linearly independent over `R~`
-  (`TauCeti.ResidueModule.linearIndependent_mk_iff`). Orthonormal families always have
-  independent residues, without the condition on the norms.
-* if the residues span `M~`, then `e` has dense span
-  (`TauCeti.ResidueModule.dense_span_of_span_mk_eq_top`). The proof is successive
-  approximation: a vector of `M⁰` agrees with a combination of the `e i` modulo `ϖM⁰`, the error
-  is `ϖ` times a vector of `M⁰`, and iterating approximates the vector modulo `ϖ ^ k M⁰` for
-  every `k`. For an orthonormal family the converse holds, without the
-  condition on the norms (`TauCeti.ResidueModule.span_mk_eq_top_of_isOrthonormalFamily`), so
-  that the two are equivalent (`TauCeti.ResidueModule.span_mk_eq_top_iff`).
+* $`e` is orthonormal exactly when the residues {forward_lean}`ē` are linearly independent over
+  $`\widetilde{R}` ({forward}`TauCeti.ResidueModule.linearIndependent_mk_iff`). Orthonormal families
+  always have independent residues, without the condition on the norms.
+* if the residues span $`\widetilde{M}`, then $`e` has dense span
+  ({forward}`TauCeti.ResidueModule.dense_span_of_span_mk_eq_top`). The proof is successive
+  approximation: a vector of $`M^0` agrees with a combination of the $`e(i)` modulo $`\varpi M^0`,
+  the error is $`\varpi` times a vector of $`M^0`, and iterating approximates the vector modulo
+  $`\varpi^k M^0` for every $`k`. For an orthonormal family the converse holds, without the
+  condition on the norms ({forward}`TauCeti.ResidueModule.span_mk_eq_top_of_isOrthonormalFamily`),
+  so that the two are equivalent ({forward}`TauCeti.ResidueModule.span_mk_eq_top_iff`).
 
-Thus `e` is an orthonormal basis exactly when `ē` is a basis of `M~`
-(`TauCeti.ResidueModule.isOrthonormalBasis_iff`); the residues of an orthonormal basis form a
-basis without the condition on the norms
-(`TauCeti.ResidueModule.linearIndependent_mk_and_span_mk_eq_top`), and in particular any lift
-of a basis of `M~` to `M⁰` is an orthonormal basis of `M`
-(`TauCeti.ResidueModule.isOrthonormalBasis_of_basis`). No completeness is needed for these
-statements. Over a complete ring and for a complete module, where
-orthonormal bases are the same as linear isometries with model spaces `C₀(I, R)`, this shows that
-`M` is orthonormalisable exactly when its residue module is free
-(`TauCeti.isONable_iff_free_residueModule`).
+Thus $`e` is an orthonormal basis exactly when {forward_lean}`ē` is a basis of $`\widetilde{M}`
+({forward}`TauCeti.ResidueModule.isOrthonormalBasis_iff`); the residues of an orthonormal basis form
+a basis without the condition on the norms
+({forward}`TauCeti.ResidueModule.linearIndependent_mk_and_span_mk_eq_top`), and in particular any
+lift of a basis of $`\widetilde{M}` to $`M^0` is an orthonormal basis of $`M`
+({forward}`TauCeti.ResidueModule.isOrthonormalBasis_of_basis`). No completeness is needed for these
+statements. Over a complete ring and for a complete module, where orthonormal bases are the same as
+linear isometries with model spaces $`C_0(I, R)`, this shows that $`M` is orthonormalisable exactly
+when its residue module is free ({forward}`TauCeti.isONable_iff_free_residueModule`).
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §1.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §2.
 -/
 
@@ -60,7 +65,7 @@ public section
 
 namespace TauCeti
 
-/-- Scaling by `u ^ n` and then by `u ^ m` cancels when `m + n = 0`. -/
+/-- Scaling by $`u^n` and then by $`u^m` cancels when $`m + n = 0`. -/
 private theorem zpow_smul_zpow_smul_of_add_eq_zero {R M : Type*} [Monoid R] [MulAction R M]
     (u : Rˣ) {m n : ℤ} (hmn : m + n = 0) (x : M) :
     ((u ^ m : Rˣ) : R) • ((u ^ n : Rˣ) : R) • x = x := by
@@ -72,13 +77,13 @@ variable {R M I : Type*} [SeminormedCommRing R] [IsUltrametricDist R] [NormOneCl
 namespace ResidueModule
 
 /-- The residue of a finite combination of vectors of the closed unit ball with coefficients in
-the closed unit ball of `R` is the combination of their residues. -/
+the closed unit ball of {lean}`R` is the combination of their residues. -/
 private theorem mk_sum_smul (e : I → unitClosedBallSubmodule R M) (s : Finset I)
     (a : I → Subring.unitClosedBall R) :
     mk (∑ i ∈ s, a i • e i) = ∑ i ∈ s, Ideal.Quotient.mk (unitBallIdeal R) (a i) • mk (e i) := by
   simp [map_sum]
 
-/-- **Orthonormal families have independent residues.** -/
+/-- *Orthonormal families have independent residues.* -/
 theorem linearIndependent_mk_of_isOrthonormalFamily {e : I → unitClosedBallSubmodule R M}
     (he : IsOrthonormalFamily R fun i ↦ (e i : M)) :
     LinearIndependent (Subring.unitClosedBall R ⧸ unitBallIdeal R) (mk ∘ e) := by
@@ -95,8 +100,8 @@ theorem linearIndependent_mk_of_isOrthonormalFamily {e : I → unitClosedBallSub
 
 variable (ϖ : NormedRing.PseudoUniformizer R)
 
-/-- If the residues of a family of the closed unit ball are independent, then a combination of
-the family with coefficients in the closed unit ball of `R`, one of norm one, has norm at least
+/-- If the residues of a family of the closed unit ball are independent, then a combination of the
+family with coefficients in the closed unit ball of {lean}`R`, one of norm one, has norm at least
 one. -/
 private theorem one_le_norm_sum_smul (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖)
     {e : I → unitClosedBallSubmodule R M}
@@ -113,9 +118,9 @@ private theorem one_le_norm_sum_smul (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)�
   rw [Ideal.Quotient.eq_zero_iff_mem, mem_unitBallIdeal, hbj] at this
   exact lt_irrefl _ this
 
-/-- **Serre: orthonormality is independence of the residues.** For norms with values in
-`‖ϖ‖ ^ ℤ ∪ {0}`, a family of the closed unit ball is orthonormal exactly when its residues are
-linearly independent over the residue ring. -/
+/-- *Serre: orthonormality is independence of the residues.* For norms with values in
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, a family of the closed unit ball is orthonormal exactly when
+its residues are linearly independent over the residue ring. -/
 theorem linearIndependent_mk_iff (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ ‖a‖ = ‖a‖)
     (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖) {e : I → unitClosedBallSubmodule R M} :
     LinearIndependent (Subring.unitClosedBall R ⧸ unitBallIdeal R) (mk ∘ e) ↔
@@ -165,9 +170,9 @@ theorem linearIndependent_mk_iff (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ �
   rw [hsum, ϖ.norm_zpow_smul, hn]
   exact le_mul_of_one_le_right (norm_nonneg _) hx
 
-/-- **Successive approximation.** If the residues of a family of the closed unit ball span the
+/-- *Successive approximation.* If the residues of a family of the closed unit ball span the
 residue module, then every vector of the closed unit ball is approximated by combinations of the
-family to within `‖ϖ‖ ^ k`, for every `k`. -/
+family to within $`\|\varpi\|^k`, for every {lean}`k`. -/
 private theorem exists_mem_span_norm_sub_le (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖)
     {e : I → unitClosedBallSubmodule R M}
     (hspan : Submodule.span (Subring.unitClosedBall R ⧸ unitBallIdeal R) (Set.range (mk ∘ e)) = ⊤)
@@ -209,9 +214,9 @@ private theorem exists_mem_span_norm_sub_le (hM : ∀ m : M, zpowCeil ‖(ϖ.uni
     rw [hxst, ϖ.norm_zpow_smul, zpow_natCast, pow_succ]
     exact mul_le_mul_of_nonneg_left hyt (pow_nonneg ϖ.norm_pos.le k)
 
-/-- **Lifts of a spanning family of residues have dense span.** If the residues of a family of
-the closed unit ball span the residue module, for a norm with values in `‖ϖ‖ ^ ℤ ∪ {0}`, then the
-family spans a dense submodule. -/
+/-- *Lifts of a spanning family of residues have dense span.* If the residues of a family of the
+closed unit ball span the residue module, for a norm with values in
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, then the family spans a dense submodule. -/
 theorem dense_span_of_span_mk_eq_top (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖)
     {e : I → unitClosedBallSubmodule R M}
     (hspan : Submodule.span (Subring.unitClosedBall R ⧸ unitBallIdeal R) (Set.range (mk ∘ e)) = ⊤) :
@@ -238,9 +243,9 @@ theorem dense_span_of_span_mk_eq_top (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)�
   rwa [zpow_smul_zpow_smul_of_add_eq_zero ϖ.unit (neg_add_cancel (k : ℤ))] at this
 
 include ϖ in
-/-- **Orthonormal families with dense span have spanning residues.** If an orthonormal family of
+/-- *Orthonormal families with dense span have spanning residues.* If an orthonormal family of
 the closed unit ball has dense span, then its residues span the residue module. This needs only a
-multiplicative pseudo-uniformiser `ϖ`, with no condition on the values of the norms. -/
+multiplicative pseudo-uniformiser {lean}`ϖ`, with no condition on the values of the norms. -/
 theorem span_mk_eq_top_of_isOrthonormalFamily {e : I → unitClosedBallSubmodule R M}
     (he : IsOrthonormalFamily R fun i ↦ (e i : M))
     (hdense : Dense (Submodule.span R (Set.range fun i ↦ (e i : M)) : Set M)) :
@@ -274,9 +279,9 @@ theorem span_mk_eq_top_of_isOrthonormalFamily {e : I → unitClosedBallSubmodule
   rw [hxy, mk_sum_smul]
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- **Serre: dense span is spanning residues.** An orthonormal family of the closed unit ball has
+/-- *Serre: dense span is spanning residues.* An orthonormal family of the closed unit ball has
 dense span exactly when its residues span the residue module, for a norm with values in
-`‖ϖ‖ ^ ℤ ∪ {0}`. -/
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`. -/
 theorem span_mk_eq_top_iff (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖)
     {e : I → unitClosedBallSubmodule R M} (he : IsOrthonormalFamily R fun i ↦ (e i : M)) :
     Submodule.span (Subring.unitClosedBall R ⧸ unitBallIdeal R) (Set.range (mk ∘ e)) = ⊤ ↔
@@ -284,9 +289,9 @@ theorem span_mk_eq_top_iff (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖
   ⟨dense_span_of_span_mk_eq_top ϖ hM, span_mk_eq_top_of_isOrthonormalFamily ϖ he⟩
 
 include ϖ in
-/-- **Orthonormal bases have residues forming a basis.** The residues of an orthonormal basis of
-the closed unit ball are linearly independent over the residue ring and span the residue module.
-This needs only a multiplicative pseudo-uniformiser `ϖ`, with no condition on the values of the
+/-- *Orthonormal bases have residues forming a basis.* The residues of an orthonormal basis of the
+closed unit ball are linearly independent over the residue ring and span the residue module. This
+needs only a multiplicative pseudo-uniformiser {lean}`ϖ`, with no condition on the values of the
 norms. -/
 theorem linearIndependent_mk_and_span_mk_eq_top {e : I → unitClosedBallSubmodule R M}
     (he : IsOrthonormalBasis R fun i ↦ (e i : M)) :
@@ -295,9 +300,9 @@ theorem linearIndependent_mk_and_span_mk_eq_top {e : I → unitClosedBallSubmodu
   ⟨linearIndependent_mk_of_isOrthonormalFamily he.isOrthonormalFamily,
     span_mk_eq_top_of_isOrthonormalFamily ϖ he.isOrthonormalFamily he.dense_span⟩
 
-/-- **Serre's theorem.** For norms with values in `‖ϖ‖ ^ ℤ ∪ {0}`, a family of the closed unit
-ball is an orthonormal basis exactly when its residues are a basis of the residue module: they are
-linearly independent over the residue ring and span. -/
+/-- *Serre's theorem.* For norms with values in $`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, a family of
+the closed unit ball is an orthonormal basis exactly when its residues are a basis of the residue
+module: they are linearly independent over the residue ring and span. -/
 theorem isOrthonormalBasis_iff (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ ‖a‖ = ‖a‖)
     (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖) {e : I → unitClosedBallSubmodule R M} :
     IsOrthonormalBasis R (fun i ↦ (e i : M)) ↔
@@ -306,9 +311,9 @@ theorem isOrthonormalBasis_iff (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ ‖
   ⟨linearIndependent_mk_and_span_mk_eq_top ϖ, fun ⟨hli, hspan⟩ ↦
     ⟨(linearIndependent_mk_iff ϖ hR hM).1 hli, dense_span_of_span_mk_eq_top ϖ hM hspan⟩⟩
 
-/-- **Lifts of a residue basis are an orthonormal basis.** For norms with values in
-`‖ϖ‖ ^ ℤ ∪ {0}`, any family of the closed unit ball whose residues form a basis `b` of the residue
-module is an orthonormal basis. -/
+/-- *Lifts of a residue basis are an orthonormal basis.* For norms with values in
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, any family of the closed unit ball whose residues form a
+basis {lean}`b` of the residue module is an orthonormal basis. -/
 theorem isOrthonormalBasis_of_basis (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)‖ ‖a‖ = ‖a‖)
     (hM : ∀ m : M, zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ = ‖m‖)
     (b : Module.Basis I (Subring.unitClosedBall R ⧸ unitBallIdeal R) (ResidueModule R M))
@@ -319,11 +324,11 @@ theorem isOrthonormalBasis_of_basis (hR : ∀ a : R, zpowCeil ‖(ϖ.unit : R)�
 
 end ResidueModule
 
-/-- **Serre's criterion for orthonormalisability.** Over a complete ultrametric normed
-commutative ring with a multiplicative pseudo-uniformiser `ϖ`, let `M` be a complete ultrametric
-module with contractive scalar action. If the norms of the ring and of `M` take their values in
-`‖ϖ‖ ^ ℤ ∪ {0}`, then `M` is orthonormalisable exactly when its residue module is free over the
-residue ring. -/
+/-- *Serre's criterion for orthonormalisability.* Over a complete ultrametric normed commutative
+ring with a multiplicative pseudo-uniformiser {lean}`ϖ`, let {lean}`M` be a complete ultrametric
+module with contractive scalar action. If the norms of the ring and of {lean}`M` take their values
+in $`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, then {lean}`M` is orthonormalisable exactly when its
+residue module is free over the residue ring. -/
 theorem isONable_iff_free_residueModule {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
     [NormOneClass R] [CompleteSpace R] {M : Type u} [NormedAddCommGroup M] [IsUltrametricDist M]
     [Module R M] [IsBoundedSMul R M] [CompleteSpace M] (ϖ : NormedRing.PseudoUniformizer R)

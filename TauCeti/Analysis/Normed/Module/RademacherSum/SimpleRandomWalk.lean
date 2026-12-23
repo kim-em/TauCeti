@@ -12,48 +12,54 @@ import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.Algebra.BigOperators.Ring.Int
 import TauCeti.Algebra.Order.Ring.Int.Basic
 import TauCeti.Data.Nat.Choose.Central
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean absolute value of a sum of signs
 
-For a finite type `ι` with `n` elements, the sum `S ε = ∑ i, εᵢ` of a sign vector `ε : ι → ℤˣ`
-is the position after `n` steps of the simple random walk. This file computes the law of `S` and
-the exact average of `|S|` over the sign cube, and deduces the sharp lower bound
+For a finite type $`\iota` with $`n` elements, the sum $`S(\varepsilon) = \sum_i \varepsilon_i` of a
+sign vector $`\varepsilon : \iota \to \mathbb{Z}^x` is the position after $`n` steps of the simple
+random walk. This file computes the law of $`S` and the exact average of $`|S|` over the sign cube,
+and deduces the sharp lower bound
 
-`√(n / 2) ≤ 𝔼_ε |∑ i, εᵢ|`,
+$`\sqrt{n / 2} \le \mathbb{E}_\varepsilon \left|\sum_i \varepsilon_i\right|`,
 
-the case of equal coefficients of Khintchine's inequality for `p = 1` with Szarek's constant
-`1 / √2`. Equality holds for `n = 2`. This lower bound is the probabilistic input of the lower
-bound `L ‖v - w‖ √(T / 8)` on the regret of online linear optimization.
+the case of equal coefficients of Khintchine's inequality for $`p = 1` with Szarek's constant
+$`1 / \sqrt{2}`. Equality holds for $`n = 2`. This lower bound is the probabilistic input of the
+lower bound $`L \|v - w\| \sqrt{T / 8}` on the regret of online linear optimization.
 
-Exactly `C(n, k)` sign vectors have `k` coordinates equal to `-1`, that is, sum `n - 2k`; in
-particular `C(2m, m)` of the `4 ^ m` sign vectors on `2m` coordinates sum to `0`. Since
-`(|s + 1| + |s - 1|) / 2 = |s| + [s = 0]` for an integer `s`, adding one sign raises the average
-of `|S|` by the proportion of sign vectors with `S = 0`. Hence
+Exactly $`C(n, k)` sign vectors have $`k` coordinates equal to $`-1`, that is, sum $`n - 2k`; in
+particular $`C(2m, m)` of the $`4^m` sign vectors on $`2m` coordinates sum to $`0`. Since
+$`(|s + 1| + |s - 1|) / 2 = |s| + [s = 0]` for an integer $`s`, adding one sign raises the average
+of $`|S|` by the proportion of sign vectors with $`S = 0`. Hence
 
-* `𝔼_ε |S| = 2m C(2m, m) / 4 ^ m` when `n = 2m`, and
-* `𝔼_ε |S| = (2m + 1) C(2m, m) / 4 ^ m` when `n = 2m + 1`,
+* $`\mathbb{E}_{\varepsilon} |S| = 2m C(2m, m) / 4^m` when $`n = 2m`, and
+* $`\mathbb{E}_{\varepsilon} |S| = (2m + 1) C(2m, m) / 4^m` when $`n = 2m + 1`,
 
-and the lower bound follows from `(4 ^ m) ^ 2 ≤ 4m C(2m, m) ^ 2`, that is
-`4 ^ m ≤ 2 √m C(2m, m)` (`Nat.four_pow_sq_le_four_mul_self_mul_centralBinom_sq`).
+and the lower bound follows from $`(4^m)^2 \le 4m C(2m, m)^2`, that is
+$`4^m \le 2 \sqrt{m} C(2m, m)` ({name}`Nat.four_pow_sq_le_four_mul_self_mul_centralBinom_sq`).
 
 ## Main declarations
 
-* `TauCeti.card_filter_sum_units_eq_card_sub_two_mul_eq_choose`: exactly `C(n, k)` sign vectors
-  have sum `n - 2k`.
-* `TauCeti.sum_fin_succ_units_comp_sum` and `TauCeti.expect_fin_succ_units_comp_sum`: summing or
-  averaging a function of the sum of `n + 1` signs splits off the first sign.
-* `TauCeti.expect_abs_sum_units_of_card_eq_two_mul` and
-  `TauCeti.expect_abs_sum_units_of_card_eq_two_mul_add_one`: the exact average of `|S|`.
-* `TauCeti.sqrt_card_div_two_le_expect_abs_sum_units`: `√(n / 2) ≤ 𝔼_ε |∑ i, εᵢ|`.
+* {forward}`TauCeti.card_filter_sum_units_eq_card_sub_two_mul_eq_choose`: exactly $`C(n, k)` sign
+  vectors have sum $`n - 2k`.
+* {forward}`TauCeti.sum_fin_succ_units_comp_sum` and
+  {forward}`TauCeti.expect_fin_succ_units_comp_sum`: summing or averaging a function of the sum of
+  $`n + 1` signs splits off the first sign.
+* {forward}`TauCeti.expect_abs_sum_units_of_card_eq_two_mul` and
+  {forward}`TauCeti.expect_abs_sum_units_of_card_eq_two_mul_add_one`: the exact average of $`|S|`.
+* {forward}`TauCeti.sqrt_card_div_two_le_expect_abs_sum_units`:
+  $`\sqrt{n / 2} \le \mathbb{E}_\varepsilon \left|\sum_i \varepsilon_i\right|`.
 
 ## References
 
-* S. J. Szarek, *On the best constants in the Khinchin inequality*, Studia Math. 58 (1976),
+* S. J. Szarek, _On the best constants in the Khinchin inequality_, Studia Math. 58 (1976),
   197–208.
-* U. Haagerup, *The best constants in the Khintchine inequality*, Studia Math. 70 (1981),
+* U. Haagerup, _The best constants in the Khintchine inequality_, Studia Math. 70 (1981),
   231–283.
-* F. Orabona, *Online Learning: A Modern Introduction Using Convex Optimization*,
+* F. Orabona, _Online Learning: A Modern Introduction Using Convex Optimization_,
   arXiv:1912.13213, Theorem A.14.
 -/
 
@@ -68,8 +74,8 @@ section Count
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Exactly `C(n, k)` sign vectors on a type with `n` elements have sum `n - 2k`: those with `k`
-coordinates equal to `-1`. -/
+/-- Exactly $`C(n, k)` sign vectors on a type with $`n` elements have sum $`n - 2k`: those with
+{lean}`k` coordinates equal to $`-1`. -/
 theorem card_filter_sum_units_eq_card_sub_two_mul_eq_choose (k : ℕ) :
     #{ε : ι → ℤˣ | ∑ i, (ε i : ℤ) = Fintype.card ι - 2 * k} = (Fintype.card ι).choose k := by
   have hcard := card_powersetCard k (univ : Finset ι)
@@ -99,8 +105,8 @@ theorem card_filter_sum_units_eq_card_sub_two_mul_eq_choose (k : ℕ) :
 
 end Count
 
-/-- Summing a function of the sum of `n + 1` signs over the sign cube splits off the first sign,
-which shifts the sum of the remaining `n` signs by `1` or by `-1`. -/
+/-- Summing a function of the sum of $`n + 1` signs over the sign cube splits off the first sign,
+which shifts the sum of the remaining {lean}`n` signs by $`1` or by $`-1`. -/
 theorem sum_fin_succ_units_comp_sum {M : Type*} [AddCommMonoid M] (n : ℕ) (φ : ℤ → M) :
     ∑ ε : Fin (n + 1) → ℤˣ, φ (∑ i, (ε i : ℤ)) =
       ∑ ε : Fin n → ℤˣ, (φ (∑ i, (ε i : ℤ) + 1) + φ (∑ i, (ε i : ℤ) - 1)) := by
@@ -108,9 +114,9 @@ theorem sum_fin_succ_units_comp_sum {M : Type*} [AddCommMonoid M] (n : ℕ) (φ 
     sum_pair (by decide), ← sum_add_distrib]
   simp [Fin.sum_univ_succ, add_comm, sub_eq_add_neg]
 
-/-- Averaging a function of the sum of `n + 1` signs over the sign cube splits off the first sign:
-the average is the mean of the averages over the `n` remaining signs of the sum shifted by `1` and
-by `-1`. -/
+/-- Averaging a function of the sum of $`n + 1` signs over the sign cube splits off the first sign:
+the average is the mean of the averages over the {lean}`n` remaining signs of the sum shifted by
+$`1` and by $`-1`. -/
 theorem expect_fin_succ_units_comp_sum (n : ℕ) (φ : ℝ → ℝ) :
     𝔼 ε : Fin (n + 1) → ℤˣ, φ (∑ i, ((ε i : ℤ) : ℝ)) =
       (𝔼 ε : Fin n → ℤˣ, φ (∑ i, ((ε i : ℤ) : ℝ) + 1) +
@@ -123,8 +129,8 @@ theorem expect_fin_succ_units_comp_sum (n : ℕ) (φ : ℝ → ℝ) :
   push_cast
   ring
 
-/-- Adding a sign raises the sum of `|S|` over the sign cube by the number of sign vectors with
-`S = 0`, counted twice for the two values of the new sign. -/
+/-- Adding a sign raises the sum of $`|S|` over the sign cube by the number of sign vectors with
+$`S = 0`, counted twice for the two values of the new sign. -/
 private theorem sum_abs_sum_fin_succ_units (n : ℕ) :
     ∑ ε : Fin (n + 1) → ℤˣ, |∑ i, (ε i : ℤ)| =
       2 * ∑ ε : Fin n → ℤˣ, |∑ i, (ε i : ℤ)| + 2 * #{ε : Fin n → ℤˣ | ∑ i, (ε i : ℤ) = 0} := by
@@ -144,7 +150,7 @@ private theorem card_filter_sum_fin_two_mul_add_one_units_eq_zero (m : ℕ) :
   rw [Int.sum_units_eq_card_sub_two_mul_card_filter, card_univ, Fintype.card_fin] at h
   omega
 
-/-- The sum of `|S|` over the sign cube on `2m` and on `2m + 1` coordinates. -/
+/-- The sum of $`|S|` over the sign cube on $`2m` and on $`2m + 1` coordinates. -/
 private theorem sum_abs_sum_fin_units (m : ℕ) :
     ∑ ε : Fin (2 * m) → ℤˣ, |∑ i, (ε i : ℤ)| = 2 * m * m.centralBinom ∧
       ∑ ε : Fin (2 * m + 1) → ℤˣ, |∑ i, (ε i : ℤ)| = 2 * (2 * m + 1) * m.centralBinom := by
@@ -181,15 +187,15 @@ private theorem expect_abs_sum_units_eq_sum_fin {n : ℕ} (hι : Fintype.card ι
   rw [← h, Fintype.expect_eq_sum_div_card]
   simp
 
-/-- On `2m` coordinates, the average of `|∑ i, εᵢ|` over the sign cube is
-`2m C(2m, m) / 4 ^ m`. -/
+/-- On $`2m` coordinates, the average of $`\left|\sum_i \varepsilon_i\right|` over the sign cube is
+$`2m C(2m, m) / 4^m`. -/
 theorem expect_abs_sum_units_of_card_eq_two_mul {m : ℕ} (hι : Fintype.card ι = 2 * m) :
     𝔼 ε : ι → ℤˣ, |∑ i, ((ε i : ℤ) : ℝ)| = 2 * m * m.centralBinom / 4 ^ m := by
   rw [expect_abs_sum_units_eq_sum_fin hι, (sum_abs_sum_fin_units m).1, pow_mul]
   norm_num
 
-/-- On `2m + 1` coordinates, the average of `|∑ i, εᵢ|` over the sign cube is
-`(2m + 1) C(2m, m) / 4 ^ m`, the same as on `2m + 2` coordinates. -/
+/-- On $`2m + 1` coordinates, the average of $`\left|\sum_i \varepsilon_i\right|` over the sign cube
+is $`(2m + 1) C(2m, m) / 4^m`, the same as on $`2m + 2` coordinates. -/
 theorem expect_abs_sum_units_of_card_eq_two_mul_add_one {m : ℕ}
     (hι : Fintype.card ι = 2 * m + 1) :
     𝔼 ε : ι → ℤˣ, |∑ i, ((ε i : ℤ) : ℝ)| = (2 * m + 1) * m.centralBinom / 4 ^ m := by
@@ -198,9 +204,9 @@ theorem expect_abs_sum_units_of_card_eq_two_mul_add_one {m : ℕ}
   field_simp
   ring
 
-/-- **Khintchine's inequality for `p = 1` with equal coefficients and Szarek's constant.** The
-average of `|ε₁ + ⋯ + εₙ|` over the `2 ^ n` sign vectors is at least `√(n / 2)`, with equality
-for `n = 2`. -/
+/-- *Khintchine's inequality for $`p = 1` with equal coefficients and Szarek's constant.* The
+average of $`|\varepsilon_1 + \cdots + \varepsilon_n|` over the $`2^n` sign vectors is at least
+$`\sqrt{n / 2}`, with equality for $`n = 2`. -/
 theorem sqrt_card_div_two_le_expect_abs_sum_units :
     √(Fintype.card ι / 2 : ℝ) ≤ 𝔼 ε : ι → ℤˣ, |∑ i, ((ε i : ℤ) : ℝ)| := by
   refine Real.sqrt_le_iff.2 ⟨expect_nonneg fun _ _ ↦ abs_nonneg _, ?_⟩

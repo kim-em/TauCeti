@@ -12,66 +12,85 @@ public import TauCeti.Analysis.Normed.Lp.Dual
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse
 import TauCeti.Analysis.Normed.Lp.Reindex
 import TauCeti.Analysis.Normed.Module.Dual.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unilateral shifts on `ℓᵖ`
+# Unilateral shifts on $`\mathcal{l}^p`
 
-For `1 ≤ p ≤ ∞` and a normed space `E`, the **unilateral right shift** on `ℓ^p(ℕ, E)` inserts `0`
-in coordinate `0` and advances each entry by one index, `(x₀, x₁, …) ↦ (0, x₀, x₁, …)`. The
-**unilateral left shift** drops coordinate `0`, `(x₀, x₁, x₂, …) ↦ (x₁, x₂, …)`.
+For $`1 \le p \le \infty` and a normed space $`E`, the *unilateral right shift* on
+$`\mathcal{l}^p(\mathbb{N}, E)` inserts $`0` in coordinate $`0` and advances each entry by one
+index, $`(x_0, x_1, \ldots) \mapsto (0, x_0, x_1, \ldots)`. The *unilateral left shift* drops
+coordinate $`0`, $`(x_0, x_1, x_2, \ldots) \mapsto (x_1, x_2, \ldots)`.
 
-The right shift is a linear isometry (`lp.rightShiftₗᵢ`, bundled as `lp.rightShift`), while the
-left shift (`lp.leftShift`) is a contraction satisfying `leftShift ∘ rightShift = id` and
-`id - rightShift ∘ leftShift = single 0 ∘ eval 0`. Consequently:
+The right shift is a linear isometry ({forward}`lp.rightShiftₗᵢ`, bundled as
+{forward}`lp.rightShift`), while the left shift ({forward}`lp.leftShift`) is a contraction
+satisfying $`\operatorname{leftShift} \circ \operatorname{rightShift} = \operatorname{id}` and
+$`\operatorname{id} - \operatorname{rightShift} \circ \operatorname{leftShift} = \operatorname{single}(0) \circ \operatorname{eval}(0)`.
+Consequently:
 
-* `rightShift` is a closed isometric embedding with trivial kernel and range `{f | f 0 = 0}`, so
-  its cokernel is linearly isomorphic to `E` (`lp.cokerRightShiftEquiv`, and
-  `lp.cokerRightShiftPowEquiv` identifying the cokernel of `rightShift ^ m` with `Fin m → E`);
-* `leftShift` is a quotient map with complemented kernel `{single 0 x | x ∈ E}`, linearly
-  isomorphic to `E` (`lp.kerLeftShiftEquiv`, and `lp.kerLeftShiftPowEquiv` identifying the kernel
-  of `leftShift ^ m` with `Fin m → E`);
-* `leftShift` is a reflexive generalized inverse of `rightShift`: `R ∘ L ∘ R = R` and
-  `L ∘ R ∘ L = L` for `R = rightShift` and `L = leftShift` (`lp.hasGeneralizedInverse_rightShift`);
-* on `ℓ²(ℕ, E)` for a Hilbert space `E`, `rightShift` and `leftShift` are Hilbert-space adjoints
-  (`lp.adjoint_rightShift`, `lp.adjoint_leftShift`, `lp.star_rightShift`, `lp.star_leftShift`).
+* {forward (full := lp.rightShift)}`rightShift` is a closed isometric embedding with trivial kernel
+  and range $`\{f \mid f(0) = 0\}`, so its cokernel is linearly isomorphic to $`E`
+  ({forward}`lp.cokerRightShiftEquiv`, and {forward}`lp.cokerRightShiftPowEquiv` identifying the
+  cokernel of $`\operatorname{rightShift}^m` with {forward_lean}`Fin m → E`);
+* {forward (full := lp.leftShift)}`leftShift` is a quotient map with complemented kernel
+  $`\{\operatorname{single}(0, x) \mid x \in E\}`, linearly isomorphic to $`E`
+  ({forward}`lp.kerLeftShiftEquiv`, and {forward}`lp.kerLeftShiftPowEquiv` identifying the kernel of
+  $`\operatorname{leftShift}^m` with {forward_lean}`Fin m → E`);
+* {forward (full := lp.leftShift)}`leftShift` is a reflexive generalized inverse of
+  {forward (full := lp.rightShift)}`rightShift`: $`R \circ L \circ R = R` and
+  $`L \circ R \circ L = L` for {forward_lean (ns := lp)}`R = rightShift` and
+  {forward_lean (ns := lp)}`L = leftShift` ({forward}`lp.hasGeneralizedInverse_rightShift`);
+* on $`\mathcal{l}^2(\mathbb{N}, E)` for a Hilbert space $`E`,
+  {forward (full := lp.rightShift)}`rightShift` and {forward (full := lp.leftShift)}`leftShift` are
+  Hilbert-space adjoints ({forward}`lp.adjoint_rightShift`, {forward}`lp.adjoint_leftShift`,
+  {forward}`lp.star_rightShift`, {forward}`lp.star_leftShift`).
 
-For scalar sequences and Hölder conjugate exponents `p` and `q` with `1 ≤ p < ∞`, the Banach
-transposes of the shifts are computed under the series duality `ℓ^q ≃ (ℓ^p)*` of `lp.dualEquiv`,
-which is bilinear, without complex conjugation: the transpose of the right shift on `ℓ^p` is the
-left shift on `ℓ^q`, and the transpose of the left shift on `ℓ^p` is the right shift on `ℓ^q`.
-This includes `p = 1`, where `q = ∞`. Since the Banach transpose preserves the spectrum, the left
-shift on `ℓ^q` and the right shift on `ℓ^p` have the same spectrum, and likewise the right shift on
-`ℓ^q` and the left shift on `ℓ^p`.
+For scalar sequences and Hölder conjugate exponents $`p` and $`q` with $`1 \le p < \infty`, the
+Banach transposes of the shifts are computed under the series duality
+$`\mathcal{l}^q \simeq (\mathcal{l}^p)^*` of {name}`lp.dualEquiv`, which is bilinear, without
+complex conjugation: the transpose of the right shift on $`\mathcal{l}^p` is the left shift on
+$`\mathcal{l}^q`, and the transpose of the left shift on $`\mathcal{l}^p` is the right shift on
+$`\mathcal{l}^q`. This includes $`p = 1`, where $`q = \infty`. Since the Banach transpose preserves
+the spectrum, the left shift on $`\mathcal{l}^q` and the right shift on $`\mathcal{l}^p` have the
+same spectrum, and likewise the right shift on $`\mathcal{l}^q` and the left shift on
+$`\mathcal{l}^p`.
 
 Fredholmness and index formulas for the unilateral shifts and their powers live in
-`TauCeti.Analysis.Fredholm.Shift`.
+{module -checked}`TauCeti.Analysis.Fredholm.Shift`.
 
 ## Main declarations
 
-* `lp.rightShiftₗᵢ`, `lp.rightShift`: the unilateral right shift on `ℓ^p(ℕ, E)` as a linear
-  isometry and as a continuous linear map.
-* `lp.leftShift`: the unilateral left shift on `ℓ^p(ℕ, E)`.
-* `lp.kerLeftShiftEquiv`, `lp.cokerRightShiftEquiv`, `lp.kerLeftShiftPowEquiv`,
-  `lp.cokerRightShiftPowEquiv`: linear equivalences identifying `ker (leftShift ^ m)` and
-  `coker (rightShift ^ m)` with `E` (for `m = 1`) and `Fin m → E`.
-* `lp.rightShift_comp_leftShift_comp_rightShift`, `lp.leftShift_comp_rightShift_comp_leftShift`,
-  `lp.hasGeneralizedInverse_rightShift`: the left shift is a reflexive generalized inverse of the
-  right shift.
-* `lp.isClosedEmbedding_rightShift`, `lp.isQuotientMap_leftShift`: topological embedding and
-  quotient properties of the shifts and their powers.
-* `lp.adjoint_rightShift`, `lp.adjoint_leftShift`: adjointness of the unilateral shifts on
-  `ℓ²(ℕ, E)`.
-* `lp.precomp_rightShift_eq_conjContinuousAlgEquiv_leftShift`,
-  `lp.precomp_leftShift_eq_conjContinuousAlgEquiv_rightShift`: the Banach transposes of the shifts
-  on `ℓ^p`, `1 ≤ p < ∞`, are the opposite shifts on `ℓ^q` under `lp.dualEquiv`.
-* `lp.spectrum_leftShift_eq_spectrum_rightShift`, `lp.spectrum_rightShift_eq_spectrum_leftShift`:
-  the resulting equalities of spectra between `ℓ^q` and `ℓ^p`.
+* {forward}`lp.rightShiftₗᵢ`, {forward}`lp.rightShift`: the unilateral right shift on
+  $`\mathcal{l}^p(\mathbb{N}, E)` as a linear isometry and as a continuous linear map.
+* {forward}`lp.leftShift`: the unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)`.
+* {forward}`lp.kerLeftShiftEquiv`, {forward}`lp.cokerRightShiftEquiv`,
+  {forward}`lp.kerLeftShiftPowEquiv`, {forward}`lp.cokerRightShiftPowEquiv`: linear equivalences
+  identifying $`\ker(\operatorname{leftShift}^m)` and
+  $`\operatorname{coker}(\operatorname{rightShift}^m)` with $`E` (for $`m = 1`) and
+  {forward_lean}`Fin m → E`.
+* {forward}`lp.rightShift_comp_leftShift_comp_rightShift`,
+  {forward}`lp.leftShift_comp_rightShift_comp_leftShift`,
+  {forward}`lp.hasGeneralizedInverse_rightShift`: the left shift is a reflexive generalized inverse
+  of the right shift.
+* {forward}`lp.isClosedEmbedding_rightShift`, {forward}`lp.isQuotientMap_leftShift`: topological
+  embedding and quotient properties of the shifts and their powers.
+* {forward}`lp.adjoint_rightShift`, {forward}`lp.adjoint_leftShift`: adjointness of the unilateral
+  shifts on $`\mathcal{l}^2(\mathbb{N}, E)`.
+* {forward}`lp.precomp_rightShift_eq_conjContinuousAlgEquiv_leftShift`,
+  {forward}`lp.precomp_leftShift_eq_conjContinuousAlgEquiv_rightShift`: the Banach transposes of the
+  shifts on $`\mathcal{l}^p`, $`1 \le p < \infty`, are the opposite shifts on $`\mathcal{l}^q` under
+  {name}`lp.dualEquiv`.
+* {forward}`lp.spectrum_leftShift_eq_spectrum_rightShift`,
+  {forward}`lp.spectrum_rightShift_eq_spectrum_leftShift`: the resulting equalities of spectra
+  between $`\mathcal{l}^q` and $`\mathcal{l}^p`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer, 1990, Chapter II, §2,
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer, 1990, Chapter II, §2,
   Examples 2.10–2.11.
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, §7, Example 7.5.
 -/
 
@@ -104,8 +123,8 @@ private theorem memℓp_rightShiftSeq {f : ℕ → E} (hf : Memℓp f p) :
 
 variable (p) [Fact (1 ≤ p)]
 
-/-- The **unilateral right shift** on `ℓ^p(ℕ, E)`, sending `(x₀, x₁, …)` to `(0, x₀, x₁, …)`,
-bundled as a linear isometry. -/
+/-- The *unilateral right shift* on $`\mathcal{l}^p(\mathbb{N}, E)`, sending $`(x_0, x_1, \ldots)`
+to $`(0, x_0, x_1, \ldots)`, bundled as a linear isometry. -/
 noncomputable def rightShiftₗᵢ : ℓ^p(ℕ, E) →ₗᵢ[𝕜] ℓ^p(ℕ, E) where
   toFun f := ⟨rightShiftSeq E f, memℓp_rightShiftSeq E (lp.memℓp f)⟩
   map_add' _ _ := by
@@ -125,13 +144,13 @@ noncomputable def rightShiftₗᵢ : ℓ^p(ℕ, E) →ₗᵢ[𝕜] ℓ^p(ℕ, E)
         fun j ↦ congrFun (rightShiftSeq_eq_indicator E f) j
     · exact lp.norm_le_of_forall_eq_nat_add (f' := f) (f := g) 1 fun _ ↦ rfl
 
-/-- The **unilateral right shift** on `ℓ^p(ℕ, E)`, sending `(x₀, x₁, …)` to `(0, x₀, x₁, …)`, as a
-continuous linear map. -/
+/-- The *unilateral right shift* on $`\mathcal{l}^p(\mathbb{N}, E)`, sending $`(x_0, x_1, \ldots)`
+to $`(0, x_0, x_1, \ldots)`, as a continuous linear map. -/
 noncomputable def rightShift : ℓ^p(ℕ, E) →L[𝕜] ℓ^p(ℕ, E) :=
   (rightShiftₗᵢ 𝕜 E p).toContinuousLinearMap
 
-/-- The **unilateral left shift** on `ℓ^p(ℕ, E)`, sending `(x₀, x₁, x₂, …)` to `(x₁, x₂, …)`, as a
-continuous linear map. -/
+/-- The *unilateral left shift* on $`\mathcal{l}^p(\mathbb{N}, E)`, sending
+$`(x_0, x_1, x_2, \ldots)` to $`(x_1, x_2, \ldots)`, as a continuous linear map. -/
 noncomputable def leftShift : ℓ^p(ℕ, E) →L[𝕜] ℓ^p(ℕ, E) :=
   LinearMap.mkContinuous
     { toFun := fun f ↦ ⟨fun n ↦ f (n + 1), (TauCeti.memℓp_nat_add_iff 1).2 (lp.memℓp f)⟩
@@ -177,12 +196,12 @@ theorem leftShift_apply (f : ℓ^p(ℕ, E)) (n : ℕ) :
 theorem norm_rightShift_apply (f : ℓ^p(ℕ, E)) : ‖rightShift 𝕜 E p f‖ = ‖f‖ := by
   rw [← rightShiftₗᵢ_apply, (rightShiftₗᵢ 𝕜 E p).norm_map]
 
-/-- The unilateral right shift on `ℓ^p(ℕ, E)` is an isometry. -/
+/-- The unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` is an isometry. -/
 theorem isometry_rightShift : Isometry (rightShift 𝕜 E p) := by
   rw [← coe_rightShiftₗᵢ]
   exact (rightShiftₗᵢ 𝕜 E p).isometry
 
-/-- The unilateral left shift on `ℓ^p(ℕ, E)` is a contraction. -/
+/-- The unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` is a contraction. -/
 theorem norm_leftShift_apply_le (f : ℓ^p(ℕ, E)) : ‖leftShift 𝕜 E p f‖ ≤ ‖f‖ :=
   lp.norm_le_of_forall_eq_nat_add 1 fun j ↦ leftShift_apply 𝕜 E p f j
 
@@ -218,45 +237,48 @@ theorem leftShift_comp_rightShift :
   ext f n
   simp
 
-/-- Endomorphism-ring form of `lp.leftShift_comp_rightShift`. -/
+/-- Endomorphism-ring form of {name}`lp.leftShift_comp_rightShift`. -/
 @[simp]
 theorem leftShift_mul_rightShift :
     leftShift 𝕜 E p * rightShift 𝕜 E p = 1 := by
   rw [ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def, leftShift_comp_rightShift]
 
-/-- For every `m : ℕ`, `leftShift ^ m` is a left inverse to `rightShift ^ m` in the endomorphism
-ring. -/
+/-- For every $`m : \mathbb{N}`, $`\operatorname{leftShift}^m` is a left inverse to
+$`\operatorname{rightShift}^m` in the endomorphism ring. -/
 @[simp]
 theorem leftShift_pow_mul_rightShift_pow (m : ℕ) :
     leftShift 𝕜 E p ^ m * rightShift 𝕜 E p ^ m = 1 :=
   pow_mul_pow_eq_one m (leftShift_mul_rightShift 𝕜 E p)
 
-/-- Operator-composition form of `lp.leftShift_pow_mul_rightShift_pow`. -/
+/-- Operator-composition form of {name}`lp.leftShift_pow_mul_rightShift_pow`. -/
 @[simp]
 theorem leftShift_pow_comp_rightShift_pow (m : ℕ) :
     (leftShift 𝕜 E p ^ m).comp (rightShift 𝕜 E p ^ m) = ContinuousLinearMap.id 𝕜 ℓ^p(ℕ, E) := by
   rw [← ContinuousLinearMap.mul_def, ← ContinuousLinearMap.one_def,
     leftShift_pow_mul_rightShift_pow]
 
-/-- Pointwise left-inverse identity `leftShift (rightShift f) = f`. -/
+/-- Pointwise left-inverse identity $`\operatorname{leftShift}(\operatorname{rightShift}(f)) = f`.
+-/
 theorem leftInverse_leftShift_rightShift :
     Function.LeftInverse (leftShift 𝕜 E p) (rightShift 𝕜 E p) :=
   leftShift_rightShift 𝕜 E p
 
-/-- Pointwise left-inverse identity `(leftShift ^ m) ((rightShift ^ m) f) = f`. -/
+/-- Pointwise left-inverse identity
+$`(\operatorname{leftShift}^m)((\operatorname{rightShift}^m)(f)) = f`. -/
 theorem leftInverse_leftShift_pow_rightShift_pow (m : ℕ) :
     Function.LeftInverse ⇑(leftShift 𝕜 E p ^ m) ⇑(rightShift 𝕜 E p ^ m) := fun f ↦ by
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
     congr($(leftShift_pow_comp_rightShift_pow 𝕜 E p m) f)
 
-/-- The left shift is a generalized inverse of the right shift: `R ∘ L ∘ R = R` for
-`R = rightShift` and `L = leftShift`. -/
+/-- The left shift is a generalized inverse of the right shift: $`R \circ L \circ R = R` for
+{forward_lean}`R = rightShift` and {forward_lean}`L = leftShift`. -/
 theorem rightShift_comp_leftShift_comp_rightShift :
     rightShift 𝕜 E p ∘L leftShift 𝕜 E p ∘L rightShift 𝕜 E p = rightShift 𝕜 E p := by
   rw [leftShift_comp_rightShift, ContinuousLinearMap.comp_id]
 
 /-- The left shift is a reflexive generalized inverse of the right shift: besides
-`R ∘ L ∘ R = R`, also `L ∘ R ∘ L = L` for `R = rightShift` and `L = leftShift`. -/
+$`R \circ L \circ R = R`, also $`L \circ R \circ L = L` for {forward_lean}`R = rightShift` and
+{forward_lean}`L = leftShift`. -/
 theorem leftShift_comp_rightShift_comp_leftShift :
     leftShift 𝕜 E p ∘L rightShift 𝕜 E p ∘L leftShift 𝕜 E p = leftShift 𝕜 E p := by
   rw [← ContinuousLinearMap.comp_assoc, leftShift_comp_rightShift, ContinuousLinearMap.id_comp]
@@ -265,14 +287,14 @@ theorem leftShift_comp_rightShift_comp_leftShift :
 theorem hasGeneralizedInverse_rightShift : (rightShift 𝕜 E p).HasGeneralizedInverse :=
   ⟨leftShift 𝕜 E p, rightShift_comp_leftShift_comp_rightShift 𝕜 E p⟩
 
-/-- Applying `leftShift` followed by `rightShift` zeroes out the `0`-th coordinate. -/
+/-- Applying {name}`leftShift` followed by {name}`rightShift` zeroes out the $`0`-th coordinate. -/
 theorem rightShift_leftShift (f : ℓ^p(ℕ, E)) :
     rightShift 𝕜 E p (leftShift 𝕜 E p f) = f - lp.single p 0 (f 0) := by
   ext (_ | n)
   · simp [lp.single_apply]
   · simp [lp.single_apply]
 
-/-- The `m`-th power of `leftShift` advances coordinates by `m`. -/
+/-- The {lean}`m`-th power of {name}`leftShift` advances coordinates by {lean}`m`. -/
 @[simp]
 theorem leftShift_pow_apply (m : ℕ) (f : ℓ^p(ℕ, E)) (n : ℕ) :
     (leftShift 𝕜 E p ^ m) f n = f (n + m) := by
@@ -281,7 +303,7 @@ theorem leftShift_pow_apply (m : ℕ) (f : ℓ^p(ℕ, E)) (n : ℕ) :
   | succ m ih =>
     rw [pow_succ', mul_apply_eq_comp, leftShift_apply, ih, Nat.add_right_comm, Nat.add_assoc]
 
-/-- The `m`-th power of `rightShift` vanishes in coordinates `< m`. -/
+/-- The {lean}`m`-th power of {name}`rightShift` vanishes in coordinates $`< m`. -/
 theorem rightShift_pow_apply_of_lt {m k : ℕ} (hk : k < m) (f : ℓ^p(ℕ, E)) :
     (rightShift 𝕜 E p ^ m) f k = 0 := by
   induction m generalizing k with
@@ -294,7 +316,7 @@ theorem rightShift_pow_apply_of_lt {m k : ℕ} (hk : k < m) (f : ℓ^p(ℕ, E)) 
       rw [rightShift_apply_succ]
       exact ih (Nat.lt_of_succ_lt_succ hk)
 
-/-- The `m`-th power of `rightShift` shifts coordinate `n` to `n + m`. -/
+/-- The {lean}`m`-th power of {name}`rightShift` shifts coordinate {lean}`n` to $`n + m`. -/
 @[simp]
 theorem rightShift_pow_apply_add (m n : ℕ) (f : ℓ^p(ℕ, E)) :
     (rightShift 𝕜 E p ^ m) f (n + m) = f n := by
@@ -303,7 +325,8 @@ theorem rightShift_pow_apply_add (m n : ℕ) (f : ℓ^p(ℕ, E)) :
   | succ m ih =>
     rw [pow_succ', mul_apply_eq_comp, ← Nat.add_assoc, rightShift_apply_succ, ih]
 
-/-- Applying `leftShift ^ m` followed by `rightShift ^ m` zeroes out the first `m` coordinates. -/
+/-- Applying $`\operatorname{leftShift}^m` followed by $`\operatorname{rightShift}^m` zeroes out the
+first {lean}`m` coordinates. -/
 theorem rightShift_pow_leftShift_pow (m : ℕ) (f : ℓ^p(ℕ, E)) :
     (rightShift 𝕜 E p ^ m) ((leftShift 𝕜 E p ^ m) f) =
       f - ∑ i : Fin m, lp.single p (i : ℕ) (f i) := by
@@ -319,7 +342,8 @@ theorem rightShift_pow_leftShift_pow (m : ℕ) (f : ℓ^p(ℕ, E)) :
         (fun (i : Fin m) _ ↦ (i.isLt.trans_le hkm).ne'),
       sub_zero, ← Nat.sub_add_cancel hkm, rightShift_pow_apply_add, leftShift_pow_apply]
 
-/-- The defect `id - rightShift ∘ leftShift` is the coordinate projection onto coordinate `0`. -/
+/-- The defect $`\operatorname{id} - \operatorname{rightShift} \circ \operatorname{leftShift}` is
+the coordinate projection onto coordinate $`0`. -/
 theorem id_sub_rightShift_comp_leftShift :
     ContinuousLinearMap.id 𝕜 ℓ^p(ℕ, E) - (rightShift 𝕜 E p).comp (leftShift 𝕜 E p) =
       (singleContinuousLinearMap 𝕜 (fun _ : ℕ ↦ E) p 0).comp
@@ -327,7 +351,7 @@ theorem id_sub_rightShift_comp_leftShift :
   ext f n
   simp [rightShift_leftShift, sub_sub_cancel]
 
-/-- Endomorphism-ring form of `lp.id_sub_rightShift_comp_leftShift`. -/
+/-- Endomorphism-ring form of {name}`lp.id_sub_rightShift_comp_leftShift`. -/
 theorem one_sub_rightShift_mul_leftShift :
     1 - rightShift 𝕜 E p * leftShift 𝕜 E p =
       (singleContinuousLinearMap 𝕜 (fun _ : ℕ ↦ E) p 0).comp
@@ -374,19 +398,21 @@ theorem leftShift_comp_singleContinuousLinearMap_succ (n : ℕ) :
   ext x m
   simp
 
-/-- The unilateral right shift on `ℓ^p(ℕ, E)` is injective. -/
+/-- The unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` is injective. -/
 theorem rightShift_injective : Function.Injective (rightShift 𝕜 E p) :=
   (leftInverse_leftShift_rightShift 𝕜 E p).injective
 
-/-- Every natural-number power of `rightShift` on `ℓ^p(ℕ, E)` is injective. -/
+/-- Every natural-number power of {name}`rightShift` on $`\mathcal{l}^p(\mathbb{N}, E)` is
+injective. -/
 theorem rightShift_pow_injective (m : ℕ) : Function.Injective ⇑(rightShift 𝕜 E p ^ m) :=
   (leftInverse_leftShift_pow_rightShift_pow 𝕜 E p m).injective
 
-/-- The unilateral left shift on `ℓ^p(ℕ, E)` is surjective. -/
+/-- The unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` is surjective. -/
 theorem leftShift_surjective : Function.Surjective (leftShift 𝕜 E p) :=
   (leftInverse_leftShift_rightShift 𝕜 E p).surjective
 
-/-- Every natural-number power of `leftShift` on `ℓ^p(ℕ, E)` is surjective. -/
+/-- Every natural-number power of {name}`leftShift` on $`\mathcal{l}^p(\mathbb{N}, E)` is
+surjective. -/
 theorem leftShift_pow_surjective (m : ℕ) : Function.Surjective ⇑(leftShift 𝕜 E p ^ m) :=
   (leftInverse_leftShift_pow_rightShift_pow 𝕜 E p m).surjective
 
@@ -400,7 +426,7 @@ theorem range_leftShift :
     LinearMap.range (leftShift 𝕜 E p).toLinearMap = ⊤ :=
   LinearMap.range_eq_top.2 (leftShift_surjective 𝕜 E p)
 
-/-- The range of the unilateral right shift consists of those sequences vanishing at `0`. -/
+/-- The range of the unilateral right shift consists of those sequences vanishing at $`0`. -/
 theorem range_rightShift :
     LinearMap.range (rightShift 𝕜 E p).toLinearMap =
       LinearMap.ker (evalCLM 𝕜 (fun _ : ℕ ↦ E) p 0).toLinearMap := by
@@ -417,7 +443,7 @@ private theorem eq_single_zero_of_leftShift_eq_zero {f : ℓ^p(ℕ, E)}
   rw [hf, map_zero, eq_comm, sub_eq_zero] at h
   exact h
 
-/-- The kernel of the unilateral left shift is the image of the `0`-th coordinate inclusion. -/
+/-- The kernel of the unilateral left shift is the image of the $`0`-th coordinate inclusion. -/
 theorem ker_leftShift :
     LinearMap.ker (leftShift 𝕜 E p).toLinearMap =
       LinearMap.range (singleContinuousLinearMap 𝕜 (fun _ : ℕ ↦ E) p 0).toLinearMap := by
@@ -428,7 +454,8 @@ theorem ker_leftShift :
   rintro ⟨x, rfl⟩
   exact leftShift_single_zero 𝕜 E p x
 
-/-- The kernel of `leftShift` is linearly isomorphic to the fiber `E` via evaluation at `0`. -/
+/-- The kernel of {name}`leftShift` is linearly isomorphic to the fiber {lean}`E` via evaluation at
+$`0`. -/
 noncomputable def kerLeftShiftEquiv :
     LinearMap.ker (leftShift 𝕜 E p).toLinearMap ≃ₗ[𝕜] E :=
   (LinearEquiv.ofEq _ _ (ker_leftShift 𝕜 E p)).trans
@@ -448,7 +475,8 @@ theorem coe_kerLeftShiftEquiv_symm_apply (x : E) :
     ((kerLeftShiftEquiv 𝕜 E p).symm x : ℓ^p(ℕ, E)) = lp.single p 0 x := by
   simp [kerLeftShiftEquiv]
 
-/-- The cokernel of `rightShift` is linearly isomorphic to `E` via evaluation at `0`. -/
+/-- The cokernel of {name}`rightShift` is linearly isomorphic to {lean}`E` via evaluation at $`0`.
+-/
 noncomputable def cokerRightShiftEquiv :
     (ℓ^p(ℕ, E) ⧸ LinearMap.range (rightShift 𝕜 E p).toLinearMap) ≃ₗ[𝕜] E :=
   (Submodule.quotEquivOfEq _ _ (range_rightShift 𝕜 E p)).trans <|
@@ -468,8 +496,8 @@ theorem cokerRightShiftEquiv_symm_apply (x : E) :
   apply (cokerRightShiftEquiv 𝕜 E p).injective
   simp
 
-/-- The range of `rightShift ^ m` consists of those sequences vanishing in the first `m`
-coordinates. -/
+/-- The range of $`\operatorname{rightShift}^m` consists of those sequences vanishing in the first
+{lean}`m` coordinates. -/
 theorem range_rightShift_pow (m : ℕ) :
     LinearMap.range (rightShift 𝕜 E p ^ m).toLinearMap =
       LinearMap.ker (LinearMap.pi fun i : Fin m ↦ (evalCLM 𝕜 (fun _ : ℕ ↦ E) p i).toLinearMap) := by
@@ -482,8 +510,8 @@ theorem range_rightShift_pow (m : ℕ) :
   · rw [rightShift_pow_leftShift_pow,
       Finset.sum_eq_zero fun i _ ↦ by rw [hg i, lp.single_zero], sub_zero]
 
-/-- The kernel of `leftShift ^ m` is linearly isomorphic to `Fin m → E` via evaluation at the first
-`m` coordinates. -/
+/-- The kernel of $`\operatorname{leftShift}^m` is linearly isomorphic to {lean}`Fin m → E` via
+evaluation at the first {lean}`m` coordinates. -/
 noncomputable def kerLeftShiftPowEquiv (m : ℕ) :
     LinearMap.ker (leftShift 𝕜 E p ^ m).toLinearMap ≃ₗ[𝕜] (Fin m → E) where
   toFun f i := (f : ℓ^p(ℕ, E)) i
@@ -518,8 +546,8 @@ theorem coe_kerLeftShiftPowEquiv_symm_apply (m : ℕ) (v : Fin m → E) :
       ∑ i : Fin m, lp.single p (i : ℕ) (v i) := by
   simp [kerLeftShiftPowEquiv]
 
-/-- The cokernel of `rightShift ^ m` is linearly isomorphic to `Fin m → E` via evaluation at the
-first `m` coordinates. -/
+/-- The cokernel of $`\operatorname{rightShift}^m` is linearly isomorphic to {lean}`Fin m → E` via
+evaluation at the first {lean}`m` coordinates. -/
 noncomputable def cokerRightShiftPowEquiv (m : ℕ) :
     (ℓ^p(ℕ, E) ⧸ LinearMap.range (rightShift 𝕜 E p ^ m).toLinearMap) ≃ₗ[𝕜] (Fin m → E) :=
   (Submodule.quotEquivOfEq _ _ (range_rightShift_pow 𝕜 E p m)).trans <|
@@ -546,23 +574,25 @@ theorem cokerRightShiftPowEquiv_symm_apply (m : ℕ) (v : Fin m → E) :
   symm
   exact lp.sum_single_apply_of_injOn_of_mem Fin.val_injective.injOn (Finset.mem_univ j)
 
-/-- The unilateral right shift on `ℓ^p(ℕ, E)` is a closed topological embedding. -/
+/-- The unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` is a closed topological embedding.
+-/
 theorem isClosedEmbedding_rightShift : IsClosedEmbedding (rightShift 𝕜 E p) :=
   (leftInverse_leftShift_rightShift 𝕜 E p).isClosedEmbedding
     (leftShift 𝕜 E p).continuous (rightShift 𝕜 E p).continuous
 
-/-- Every natural-number power of the unilateral right shift on `ℓ^p(ℕ, E)` is a closed topological
-embedding. -/
+/-- Every natural-number power of the unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` is a
+closed topological embedding. -/
 theorem isClosedEmbedding_rightShift_pow (m : ℕ) : IsClosedEmbedding ⇑(rightShift 𝕜 E p ^ m) :=
   (leftInverse_leftShift_pow_rightShift_pow 𝕜 E p m).isClosedEmbedding
     (leftShift 𝕜 E p ^ m).continuous (rightShift 𝕜 E p ^ m).continuous
 
-/-- The unilateral left shift on `ℓ^p(ℕ, E)` is a quotient map. -/
+/-- The unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` is a quotient map. -/
 theorem isQuotientMap_leftShift : IsQuotientMap (leftShift 𝕜 E p) :=
   IsQuotientMap.of_inverse (rightShift 𝕜 E p).continuous (leftShift 𝕜 E p).continuous
     (leftInverse_leftShift_rightShift 𝕜 E p)
 
-/-- Every natural-number power of the unilateral left shift on `ℓ^p(ℕ, E)` is a quotient map. -/
+/-- Every natural-number power of the unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` is a
+quotient map. -/
 theorem isQuotientMap_leftShift_pow (m : ℕ) : IsQuotientMap ⇑(leftShift 𝕜 E p ^ m) :=
   IsQuotientMap.of_inverse (rightShift 𝕜 E p ^ m).continuous (leftShift 𝕜 E p ^ m).continuous
     (leftInverse_leftShift_pow_rightShift_pow 𝕜 E p m)
@@ -574,12 +604,13 @@ section OpNorm
 variable (𝕜 E : Type*) (p : ℝ≥0∞) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [Fact (1 ≤ p)]
 
-/-- The operator norm of `leftShift` on `ℓ^p(ℕ, E)` is at most `1`. -/
+/-- The operator norm of {name}`leftShift` on $`\mathcal{l}^p(\mathbb{N}, E)` is at most $`1`. -/
 theorem norm_leftShift_le : ‖leftShift 𝕜 E p‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
     simpa only [one_mul] using norm_leftShift_apply_le 𝕜 E p f
 
-/-- For nontrivial `E`, the unilateral right shift on `ℓ^p(ℕ, E)` has operator norm `1`. -/
+/-- For nontrivial {lean}`E`, the unilateral right shift on $`\mathcal{l}^p(\mathbb{N}, E)` has
+operator norm $`1`. -/
 @[simp]
 theorem norm_rightShift [Nontrivial E] : ‖rightShift 𝕜 E p‖ = 1 := by
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
@@ -587,7 +618,8 @@ theorem norm_rightShift [Nontrivial E] : ‖rightShift 𝕜 E p‖ = 1 := by
   rw [← toContinuousLinearMap_rightShiftₗᵢ]
   exact (rightShiftₗᵢ 𝕜 E p).norm_toContinuousLinearMap
 
-/-- For nontrivial `E`, the unilateral left shift on `ℓ^p(ℕ, E)` has operator norm `1`. -/
+/-- For nontrivial {lean}`E`, the unilateral left shift on $`\mathcal{l}^p(\mathbb{N}, E)` has
+operator norm $`1`. -/
 @[simp]
 theorem norm_leftShift [Nontrivial E] : ‖leftShift 𝕜 E p‖ = 1 := by
   have hp : 0 < p := zero_lt_one.trans_le Fact.out
@@ -603,8 +635,8 @@ section Adjoint
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- On `ℓ²(ℕ, E)`, `rightShift` and `leftShift` are formal adjoints with respect to the inner
-product. -/
+/-- On $`\mathcal{l}^2(\mathbb{N}, E)`, {name}`rightShift` and {name}`leftShift` are formal adjoints
+with respect to the inner product. -/
 theorem inner_rightShift_left (f g : ℓ²(ℕ, E)) :
     ⟪rightShift 𝕜 E 2 f, g⟫_𝕜 = ⟪f, leftShift 𝕜 E 2 g⟫_𝕜 := by
   have h₁ := (hasSum_nat_add_iff' 1).2 (lp.hasSum_inner (𝕜 := 𝕜) (rightShift 𝕜 E 2 f) g)
@@ -613,14 +645,14 @@ theorem inner_rightShift_left (f g : ℓ²(ℕ, E)) :
   exact h₁.unique
     (by simpa only [leftShift_apply] using lp.hasSum_inner (𝕜 := 𝕜) f (leftShift 𝕜 E 2 g))
 
-/-- On `ℓ²(ℕ, E)`, `leftShift` and `rightShift` are formal adjoints with respect to the inner
-product. -/
+/-- On $`\mathcal{l}^2(\mathbb{N}, E)`, {name}`leftShift` and {name}`rightShift` are formal adjoints
+with respect to the inner product. -/
 theorem inner_leftShift_left (f g : ℓ²(ℕ, E)) :
     ⟪leftShift 𝕜 E 2 f, g⟫_𝕜 = ⟪f, rightShift 𝕜 E 2 g⟫_𝕜 := by
   rw [← inner_conj_symm, ← inner_rightShift_left, inner_conj_symm]
 
-/-- On `ℓ²(ℕ, E)` for a Hilbert space `E`, the Hilbert-space adjoint of `rightShift` is
-`leftShift`. -/
+/-- On $`\mathcal{l}^2(\mathbb{N}, E)` for a Hilbert space {lean}`E`, the Hilbert-space adjoint of
+{name}`rightShift` is {name}`leftShift`. -/
 @[simp]
 theorem adjoint_rightShift [CompleteSpace E] :
     ContinuousLinearMap.adjoint (rightShift 𝕜 E 2) = leftShift 𝕜 E 2 := by
@@ -629,20 +661,20 @@ theorem adjoint_rightShift [CompleteSpace E] :
   intro f g
   exact inner_leftShift_left 𝕜 E f g
 
-/-- On `ℓ²(ℕ, E)` for a Hilbert space `E`, the Hilbert-space adjoint of `leftShift` is
-`rightShift`. -/
+/-- On $`\mathcal{l}^2(\mathbb{N}, E)` for a Hilbert space {lean}`E`, the Hilbert-space adjoint of
+{name}`leftShift` is {name}`rightShift`. -/
 @[simp]
 theorem adjoint_leftShift [CompleteSpace E] :
     ContinuousLinearMap.adjoint (leftShift 𝕜 E 2) = rightShift 𝕜 E 2 := by
   rw [← adjoint_rightShift, ContinuousLinearMap.adjoint_adjoint]
 
-/-- C*-algebra star form of `lp.adjoint_rightShift`. -/
+/-- $`C^*`-algebra star form of {name}`lp.adjoint_rightShift`. -/
 @[simp]
 theorem star_rightShift [CompleteSpace E] :
     star (rightShift 𝕜 E 2) = leftShift 𝕜 E 2 := by
   rw [ContinuousLinearMap.star_eq_adjoint, adjoint_rightShift]
 
-/-- C*-algebra star form of `lp.adjoint_leftShift`. -/
+/-- $`C^*`-algebra star form of {name}`lp.adjoint_leftShift`. -/
 @[simp]
 theorem star_leftShift [CompleteSpace E] :
     star (leftShift 𝕜 E 2) = rightShift 𝕜 E 2 := by
@@ -657,9 +689,10 @@ open ContinuousLinearMap
 variable {𝕜 : Type*} [RCLike 𝕜] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [q.HolderConjugate p]
 
-/-- Under the duality `ℓ^q ≃ (ℓ^p)*` of `lp.dualEquiv`, `1 ≤ p < ∞`, precomposing the functional
-of `a` with the right shift on `ℓ^p` gives the functional of the left-shifted sequence:
-`∑ i, a i * (R x) i = ∑ i, (L a) i * x i`. -/
+/-- Under the duality $`\mathcal{l}^q \simeq (\mathcal{l}^p)^*` of {name}`lp.dualEquiv`,
+$`1 \le p < \infty`, precomposing the functional of {lean}`a` with the right shift on
+$`\mathcal{l}^p` gives the functional of the left-shifted sequence:
+$`\sum_i a(i) \cdot R(x)(i) = \sum_i L(a)(i) \cdot x(i)`. -/
 @[simp]
 theorem dualEquiv_comp_rightShift (hp : p ≠ ∞) (a : ℓ^q(ℕ, 𝕜)) :
     (dualEquiv 𝕜 ℕ q p hp a).comp (rightShift 𝕜 𝕜 p) =
@@ -667,9 +700,10 @@ theorem dualEquiv_comp_rightShift (hp : p ≠ ∞) (a : ℓ^q(ℕ, 𝕜)) :
   refine ext_lp_of_ne_top hp fun i ↦ ?_
   simp
 
-/-- Under the duality `ℓ^q ≃ (ℓ^p)*` of `lp.dualEquiv`, `1 ≤ p < ∞`, precomposing the functional
-of `a` with the left shift on `ℓ^p` gives the functional of the right-shifted sequence:
-`∑ i, a i * (L x) i = ∑ i, (R a) i * x i`. -/
+/-- Under the duality $`\mathcal{l}^q \simeq (\mathcal{l}^p)^*` of {name}`lp.dualEquiv`,
+$`1 \le p < \infty`, precomposing the functional of {lean}`a` with the left shift on
+$`\mathcal{l}^p` gives the functional of the right-shifted sequence:
+$`\sum_i a(i) \cdot L(x)(i) = \sum_i R(a)(i) \cdot x(i)`. -/
 @[simp]
 theorem dualEquiv_comp_leftShift (hp : p ≠ ∞) (a : ℓ^q(ℕ, 𝕜)) :
     (dualEquiv 𝕜 ℕ q p hp a).comp (leftShift 𝕜 𝕜 p) =
@@ -677,8 +711,9 @@ theorem dualEquiv_comp_leftShift (hp : p ≠ ∞) (a : ℓ^q(ℕ, 𝕜)) :
   refine ext_lp_of_ne_top hp fun i ↦ ?_
   cases i <;> simp
 
-/-- The Banach transpose of the right shift on `ℓ^p`, `1 ≤ p < ∞`, is the left shift on `ℓ^q`
-transported along the duality `ℓ^q ≃ (ℓ^p)*` of `lp.dualEquiv`. -/
+/-- The Banach transpose of the right shift on $`\mathcal{l}^p`, $`1 \le p < \infty`, is the left
+shift on $`\mathcal{l}^q` transported along the duality $`\mathcal{l}^q \simeq (\mathcal{l}^p)^*` of
+{name}`lp.dualEquiv`. -/
 theorem precomp_rightShift_eq_conjContinuousAlgEquiv_leftShift (hp : p ≠ ∞) :
     precomp 𝕜 (rightShift 𝕜 𝕜 p) =
       (dualEquiv 𝕜 ℕ q p hp).toContinuousLinearEquiv.conjContinuousAlgEquiv
@@ -687,8 +722,9 @@ theorem precomp_rightShift_eq_conjContinuousAlgEquiv_leftShift (hp : p ≠ ∞) 
   obtain ⟨a, rfl⟩ := (dualEquiv 𝕜 ℕ q p hp).surjective f
   simp [ContinuousLinearEquiv.conjContinuousAlgEquiv_apply]
 
-/-- The Banach transpose of the left shift on `ℓ^p`, `1 ≤ p < ∞`, is the right shift on `ℓ^q`
-transported along the duality `ℓ^q ≃ (ℓ^p)*` of `lp.dualEquiv`. -/
+/-- The Banach transpose of the left shift on $`\mathcal{l}^p`, $`1 \le p < \infty`, is the right
+shift on $`\mathcal{l}^q` transported along the duality $`\mathcal{l}^q \simeq (\mathcal{l}^p)^*` of
+{name}`lp.dualEquiv`. -/
 theorem precomp_leftShift_eq_conjContinuousAlgEquiv_rightShift (hp : p ≠ ∞) :
     precomp 𝕜 (leftShift 𝕜 𝕜 p) =
       (dualEquiv 𝕜 ℕ q p hp).toContinuousLinearEquiv.conjContinuousAlgEquiv
@@ -697,15 +733,17 @@ theorem precomp_leftShift_eq_conjContinuousAlgEquiv_rightShift (hp : p ≠ ∞) 
   obtain ⟨a, rfl⟩ := (dualEquiv 𝕜 ℕ q p hp).surjective f
   simp [ContinuousLinearEquiv.conjContinuousAlgEquiv_apply]
 
-/-- For Hölder conjugate exponents with `1 ≤ p < ∞`, the left shift on `ℓ^q` has the same spectrum
-as the right shift on `ℓ^p`, since it is the Banach transpose of the latter. -/
+/-- For Hölder conjugate exponents with $`1 \le p < \infty`, the left shift on $`\mathcal{l}^q` has
+the same spectrum as the right shift on $`\mathcal{l}^p`, since it is the Banach transpose of the
+latter. -/
 theorem spectrum_leftShift_eq_spectrum_rightShift (hp : p ≠ ∞) :
     spectrum 𝕜 (leftShift 𝕜 𝕜 q) = spectrum 𝕜 (rightShift 𝕜 𝕜 p) := by
   rw [← spectrum_precomp (rightShift 𝕜 𝕜 p),
     precomp_rightShift_eq_conjContinuousAlgEquiv_leftShift (q := q) hp, AlgEquiv.spectrum_eq]
 
-/-- For Hölder conjugate exponents with `1 ≤ p < ∞`, the right shift on `ℓ^q` has the same
-spectrum as the left shift on `ℓ^p`, since it is the Banach transpose of the latter. -/
+/-- For Hölder conjugate exponents with $`1 \le p < \infty`, the right shift on $`\mathcal{l}^q` has
+the same spectrum as the left shift on $`\mathcal{l}^p`, since it is the Banach transpose of the
+latter. -/
 theorem spectrum_rightShift_eq_spectrum_leftShift (hp : p ≠ ∞) :
     spectrum 𝕜 (rightShift 𝕜 𝕜 q) = spectrum 𝕜 (leftShift 𝕜 𝕜 p) := by
   rw [← spectrum_precomp (leftShift 𝕜 𝕜 p),

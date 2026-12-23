@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Normed.Group.Quotient
 public import TauCeti.Analysis.Normed.Module.Quotient
 public import TauCeti.RingTheory.Huber.ClosedSubmodule
 public import Mathlib.Topology.MetricSpace.Ultra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient norms on finite modules
@@ -16,23 +19,23 @@ public import Mathlib.Topology.MetricSpace.Ultra.Pi
 A finite presentation of a module over a complete noetherian ultrametric normed ring whose
 norm topology is Tate gives it a complete, contractive ultrametric norm. This is the infimum of
 the maximum norms of its lifts,
-not a choice of a least-norm representative. Its topology is the native `moduleTopology`, so
+not a choice of a least-norm representative. Its topology is the native {name}`moduleTopology`, so
 changing the finite presentation does not change the topology.
 
-`LinearMap.finiteQuotientNorm` constructs this norm from any finite free surjection.
-`TauCeti.exists_complete_norm_of_module_finite` supplies a norm without choosing generators at
-the call site. The constructions retain the original additive group and scalar action and install
-no global norm instance on an algebraic finite module. Only the ultrametricity assertion needs
-the ring norm to be ultrametric; the other constructions apply to any normed ring with these
-topological Tate, completeness and noetherian hypotheses.
+{forward}`LinearMap.finiteQuotientNorm` constructs this norm from any finite free surjection.
+{forward}`TauCeti.exists_complete_norm_of_module_finite` supplies a norm without choosing generators
+at the call site. The constructions retain the original additive group and scalar action and install
+no global norm instance on an algebraic finite module. Only the ultrametricity assertion needs the
+ring norm to be ultrametric; the other constructions apply to any normed ring with these topological
+Tate, completeness and noetherian hypotheses.
 
-The closedness input is `TauCeti.Huber.isClosed_of_isNoetherian`; the norm and completeness come
-from Mathlib's native normed quotient and the first isomorphism theorem.
+The closedness input is {name}`TauCeti.Huber.isClosed_of_isNoetherian`; the norm and completeness
+come from Mathlib's native normed quotient and the first isomorphism theorem.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §3.7.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §3.7.
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -90,7 +93,7 @@ theorem finiteQuotientNorm_apply_le (x : ι → R) :
   rw [finiteQuotientNorm_apply, quotKerEquivOfSurjective_symm_apply]
   exact Submodule.Quotient.norm_mk_le f.ker x
 
-/-- A quotient norm is less than `r` exactly when there is a lift of norm less than `r`.
+/-- A quotient norm is less than {lean}`r` exactly when there is a lift of norm less than {lean}`r`.
 This also characterises the norm when the infimum is not attained. -/
 theorem finiteQuotientNorm_lt_iff (m : M) (r : ℝ) :
     f.finiteQuotientNorm hf m < r ↔ ∃ x : ι → R, f x = m ∧ ‖x‖ < r := by

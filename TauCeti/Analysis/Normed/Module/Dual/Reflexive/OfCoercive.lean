@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Variational.QuadraticEnergy
 
+set_option doc.verso true
+
 /-!
 # Reflexivity from a coercive bilinear form
 
@@ -16,8 +18,9 @@ The symmetric part of the form is onto by the quadratic energy minimization prin
 
 ## References
 
-Adapted from `NASC/Galerkin/VariationalAndMixed.lean` of the project
-https://github.com/bjbraams/lean-NASC.
+Adapted from
+[NASC/Galerkin/VariationalAndMixed.lean](https://github.com/bjbraams/lean-NASC/blob/HEAD/NASC/Galerkin/VariationalAndMixed.lean)
+of the project https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Coercive forms force reflexivity.** A real Banach space carrying a bounded form with
-`α ‖v‖ ^ 2 ≤ B v v` and `α > 0` is reflexive. -/
+/-- *Coercive forms force reflexivity.* A real Banach space carrying a bounded form with
+$`\alpha \|v\|^2 \le B v v` and $`\alpha > 0` is reflexive. -/
 theorem surjective_inclusionInDoubleDual_of_coercive [CompleteSpace V]
     (B : V →L[ℝ] StrongDual ℝ V) {α : ℝ} (hα : 0 < α) (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) :
     Surjective (inclusionInDoubleDual ℝ V) := by

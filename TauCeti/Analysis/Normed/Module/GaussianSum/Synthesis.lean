@@ -14,23 +14,25 @@ import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Pietsch
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 
+set_option doc.verso true
+
 /-!
 # Gaussian cotype bounds for scalar synthesis
 
 Suppose a finite family of real square-integrable functions defines a scalar
-synthesis operator of norm at most `A` from Euclidean space into `L²(μ)`.
-In a space of Gaussian cotype two with constant `C`, the same synthesis applied
-to vectors `x i` has `L²` norm at most `C * A * gaussianSecondMoment x`.
+synthesis operator of norm at most $`A` from Euclidean space into $`L^2(\mu)`.
+In a space of Gaussian cotype two with constant $`C`, the same synthesis applied
+to vectors $`x_i` has $`L^2` norm at most $`C \cdot A \cdot \operatorname{gaussianSecondMoment}(x)`.
 The measure is arbitrary, and the vector space need not be complete.
 
 The proof uses the Gaussian cotype bound for the absolutely two-summing norm
-of `gaussianSumCLM x`, followed by integrated Pietsch domination. Restricting
+of $`\operatorname{gaussianSumCLM}(x)`, followed by integrated Pietsch domination. Restricting
 to a sigma-finite support of the coefficient vector removes any finiteness
 assumption on the original measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 69–71.
 -/
 
@@ -78,7 +80,7 @@ private theorem integral_norm_sq_synthesis_le [SFinite μ]
     (gaussianSumCLM x).integral_norm_apply_rpow_le_of_summingENorm_le (p := 2)
       (by simp) (mul_nonneg C.coe_nonneg (gaussianSecondMoment_nonneg x)) hsum hF hscalar
 
-/-- A scalar `L²` synthesis bound gives the corresponding vector-valued bound
+/-- A scalar $`L^2` synthesis bound gives the corresponding vector-valued bound
 in a space of Gaussian cotype two. The measure can be arbitrary, the index type
 can be empty, and completeness of the vector space is not required. -/
 theorem HasGaussianCotype.lpNorm_sum_smul_le (hE : HasGaussianCotype E 2 C)

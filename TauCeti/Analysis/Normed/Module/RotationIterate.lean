@@ -7,15 +7,20 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterates of a linear map acting by a rotation
 
-Let `L` be a real-linear map and `u`, `v` vectors on which `L` acts by the rotation by `θ`:
-`L u = cos θ • u - sin θ • v` and `L v = sin θ • u + cos θ • v`. On the complexification this says
-`L (u + i v) = e^{iθ} (u + i v)`. Then the iterate `Lⁿ` acts on `u`, `v` by the rotation by `nθ`
-(`TauCeti.iterate_apply_eq_rotation`), so in a seminormed space the orbits of `u` and `v` have
-norm at most `‖u‖ + ‖v‖` (`TauCeti.norm_iterate_le_of_apply_eq_rotation`).
+Let $`L` be a real-linear map and $`u`, $`v` vectors on which $`L` acts by the rotation by
+$`\theta`: $`L u = \cos \theta \cdot u - \sin \theta \cdot v` and
+$`L v = \sin \theta \cdot u + \cos \theta \cdot v`. On the complexification this says
+$`L(u + i v) = e^{i\theta} (u + i v)`. Then the iterate $`L^n` acts on $`u`, $`v` by the rotation by
+$`n\theta` ({forward}`TauCeti.iterate_apply_eq_rotation`), so in a seminormed space the orbits of
+$`u` and $`v` have norm at most $`\|u\| + \|v\|`
+({forward}`TauCeti.norm_iterate_le_of_apply_eq_rotation`).
 -/
 
 public section
@@ -26,8 +31,8 @@ open Function
 
 variable {G M : Type*}
 
-/-- **Iterates of a rotation.** If a linear map `L` acts on `u`, `v` by the rotation by `θ`, then
-its `n`-th iterate acts on them by the rotation by `nθ`. -/
+/-- *Iterates of a rotation.* If a linear map {lean}`L` acts on {lean}`u`, {lean}`v` by the rotation
+by {lean}`θ`, then its {lean}`n`-th iterate acts on them by the rotation by $`n\theta`. -/
 theorem iterate_apply_eq_rotation [AddCommGroup M] [Module ℝ M] [FunLike G M M]
     [LinearMapClass G ℝ M M] (L : G) {u v : M} {θ : ℝ}
     (hu : L u = Real.cos θ • u - Real.sin θ • v) (hv : L v = Real.sin θ • u + Real.cos θ • v)
@@ -42,8 +47,9 @@ theorem iterate_apply_eq_rotation [AddCommGroup M] [Module ℝ M] [FunLike G M M
     simp only [Nat.cast_succ, add_mul, one_mul, Real.cos_add, Real.sin_add]
     constructor <;> module
 
-/-- **Orbits under a rotation are bounded.** If a linear map `L` acts on `u`, `v` by the rotation
-by `θ`, then every iterate of `L` maps `u` and `v` to vectors of norm at most `‖u‖ + ‖v‖`. -/
+/-- *Orbits under a rotation are bounded.* If a linear map {lean}`L` acts on {lean}`u`, {lean}`v` by
+the rotation by {lean}`θ`, then every iterate of {lean}`L` maps {lean}`u` and {lean}`v` to vectors
+of norm at most $`\|u\| + \|v\|`. -/
 theorem norm_iterate_le_of_apply_eq_rotation [SeminormedAddCommGroup M] [NormedSpace ℝ M]
     [FunLike G M M] [LinearMapClass G ℝ M M] (L : G) {u v : M} {θ : ℝ}
     (hu : L u = Real.cos θ • u - Real.sin θ • v) (hv : L v = Real.sin θ • u + Real.cos θ • v)

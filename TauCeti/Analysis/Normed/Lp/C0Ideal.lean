@@ -9,36 +9,44 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Order.Filter.Cofinite
 public import TauCeti.Analysis.Normed.Ring.TwoSidedIdeal
 import TauCeti.Analysis.Normed.Lp.VanishingAtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `c₀` ideal of a bounded product
+# The $`c_0` ideal of a bounded product
 
-For a family of normed rings `A i`, the bounded product is `lp A ∞`. Its `c₀` ideal
-`lp.c0Ideal A` consists of the bounded families whose coordinate norms tend to `0` along the
-cofinite filter. It is a closed two-sided ideal, closed under `star` when the factors are normed
-star rings, so for C⋆-algebras `A i` the quotient `lp A ∞ ⧸ lp.c0Ideal A` is a C⋆-algebra by
-`TwoSidedIdeal.Quotient.nonUnitalCStarAlgebra` (unital when the factors are nonzero unital
-C⋆-algebras, by `lp.inftyCStarAlgebra` and `TwoSidedIdeal.Quotient.cstarAlgebra`).
+For a family of normed rings $`A(i)`, the bounded product is $`lp A \infty`. Its $`c_0` ideal
+{forward}`lp.c0Ideal` of $`A` consists of the bounded families whose coordinate norms tend to $`0`
+along the cofinite filter. It is a closed two-sided ideal, closed under {name}`star` when the
+factors are normed star rings, so for C⋆-algebras $`A(i)` the quotient of $`lp A \infty` by
+{forward}`lp.c0Ideal` of $`A` is a C⋆-algebra by
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Quotient")}`TwoSidedIdeal.Quotient.nonUnitalCStarAlgebra`
+(unital when the factors are nonzero unital C⋆-algebras, by
+{name (scope := "TauCeti.Analysis.CStarAlgebra.BoundedProduct")}`lp.inftyCStarAlgebra` and
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Quotient")}`TwoSidedIdeal.Quotient.cstarAlgebra`).
 
-The quotient norm of the class of `a` is `limsup_i ‖a i‖` along the cofinite filter,
-`lp.norm_mk_c0Ideal`. For instance, in `∏ₙ Mₙ / ⊕ₙ Mₙ`, a family of norm-one elements has
-quotient norm `1`, and the family `(aₙ / n)` has quotient norm `0`.
+The quotient norm of the class of $`a` is $`\limsup_i \|a i\|` along the cofinite filter,
+{forward}`lp.norm_mk_c0Ideal`. For instance, in $`\prod_n M_n / \bigoplus_n M_n`, a family of
+norm-one elements has quotient norm $`1`, and the family $`(a_n / n)` has quotient norm $`0`.
 
 ## Main declarations
 
-* `lp.c0Ideal`: the families in `lp A ∞` whose coordinate norms tend to `0` along `cofinite`.
-* `lp.isClosed_c0Ideal`: the `c₀` ideal is closed.
-* `lp.star_mem_c0Ideal`: the `c₀` ideal is closed under `star`.
-* `lp.norm_mk_c0Ideal`: the quotient norm is the limit superior of the coordinate norms.
-* `lp.norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one`: a family of norm-one elements has quotient
-  norm `1`.
-* `lp.normOneClass_quotient_c0Ideal`: in particular, the unit of the quotient has norm `1`.
-* `lp.nontrivial_quotient_c0Ideal`: over an infinite index type the quotient by the `c₀` ideal of
-  a bounded product of normed rings with `‖1‖ = 1` is nonzero.
+* {forward}`lp.c0Ideal`: the families in $`lp A \infty` whose coordinate norms tend to $`0` along
+  {name (full := Filter.cofinite)}`cofinite`.
+* {forward}`lp.isClosed_c0Ideal`: the $`c_0` ideal is closed.
+* {forward}`lp.star_mem_c0Ideal`: the $`c_0` ideal is closed under {name}`star`.
+* {forward}`lp.norm_mk_c0Ideal`: the quotient norm is the limit superior of the coordinate norms.
+* {forward}`lp.norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one`: a family of norm-one elements has
+  quotient norm $`1`.
+* {forward}`lp.normOneClass_quotient_c0Ideal`: in particular, the unit of the quotient has norm
+  $`1`.
+* {forward}`lp.nontrivial_quotient_c0Ideal`: over an infinite index type the quotient by the $`c_0`
+  ideal of a bounded product of normed rings with $`\|1\| = 1` is nonzero.
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, II.8.1.
+* B. Blackadar, _Operator Algebras_, II.8.1.
 -/
 
 public section
@@ -52,8 +60,8 @@ namespace lp
 
 variable {ι : Type*} (A : ι → Type*) [∀ i, NonUnitalNormedRing (A i)]
 
-/-- The `c₀` ideal of the bounded product `lp A ∞`: the bounded families whose coordinate norms
-tend to `0` along the cofinite filter. -/
+/-- The $`c_0` ideal of the bounded product {lean}`lp A ∞`: the bounded families whose coordinate
+norms tend to $`0` along the cofinite filter. -/
 def c0Ideal : TwoSidedIdeal (lp A ∞) :=
   .mk' {a | Tendsto (fun i ↦ ‖a i‖) cofinite (𝓝 0)}
     (by simpa using tendsto_const_nhds)
@@ -73,7 +81,7 @@ def c0Ideal : TwoSidedIdeal (lp A ∞) :=
 
 variable {A}
 
-/-- A bounded family lies in the `c₀` ideal when its coordinate norms tend to `0` along the
+/-- A bounded family lies in the $`c_0` ideal when its coordinate norms tend to $`0` along the
 cofinite filter. -/
 @[simp]
 theorem mem_c0Ideal {a : lp A ∞} :
@@ -81,25 +89,25 @@ theorem mem_c0Ideal {a : lp A ∞} :
   TwoSidedIdeal.mem_mk' _ _ _ _ _ _ a
 
 variable (A) in
-/-- The `c₀` ideal is closed in the bounded product: a uniform limit of families vanishing at
+/-- The $`c_0` ideal is closed in the bounded product: a uniform limit of families vanishing at
 infinity vanishes at infinity. -/
 theorem isClosed_c0Ideal : IsClosed (c0Ideal A : Set (lp A ∞)) := by
   simpa only [← mem_c0Ideal, SetLike.setOfPred_mem_eq] using
     (isClosed_setOf_tendsto_norm (E := A) cofinite)
 
-/-- The closedness of the `c₀` ideal as an instance, so that the quotient
-`lp A ∞ ⧸ c0Ideal A` is a normed ring, and a C⋆-algebra when the factors are. -/
+/-- The closedness of the $`c_0` ideal as an instance, so that the quotient
+{lean}`lp A ∞ ⧸ c0Ideal A` is a normed ring, and a C⋆-algebra when the factors are. -/
 instance : IsClosed (c0Ideal A : Set (lp A ∞)) :=
   isClosed_c0Ideal A
 
-/-- The `c₀` ideal is closed under `star`. -/
+/-- The $`c_0` ideal is closed under {name}`star`. -/
 theorem star_mem_c0Ideal [∀ i, StarRing (A i)] [∀ i, NormedStarGroup (A i)] {a : lp A ∞}
     (ha : a ∈ c0Ideal A) : star a ∈ c0Ideal A :=
   mem_c0Ideal.2 (by simpa [lp.star_apply] using mem_c0Ideal.1 ha)
 
-/-- Over a finite index type both sides of `lp.norm_mk_c0Ideal` are `0`: every family lies in the
-`c₀` ideal, and the cofinite filter is `⊥`, so the limit superior is `sInf` of all of `ℝ`, which
-is `0` by `Real.sInf_of_not_bddBelow`. -/
+/-- Over a finite index type both sides of {forward}`lp.norm_mk_c0Ideal` are $`0`: every family lies
+in the $`c_0` ideal, and the cofinite filter is {lean}`(⊥ : Filter ι)`, so the limit superior is
+{name}`sInf` of all of $`\mathbb{R}`, which is $`0` by {name}`Real.sInf_of_not_bddBelow`. -/
 private theorem norm_mk_c0Ideal_of_finite [Finite ι] (a : lp A ∞) :
     ‖TwoSidedIdeal.Quotient.mk (c0Ideal A) a‖ = limsup (fun i ↦ ‖a i‖) cofinite := by
   rw [TwoSidedIdeal.Quotient.eq_zero_iff_mem.2 (mem_c0Ideal.2 (by simp [cofinite_eq_bot])),
@@ -107,8 +115,8 @@ private theorem norm_mk_c0Ideal_of_finite [Finite ι] (a : lp A ∞) :
   simp only [eventually_bot, Set.ofPred_true]
   exact (Real.sInf_of_not_bddBelow not_bddBelow_univ).symm
 
-/-- **The quotient norm of the bounded product by the `c₀` ideal** is the limit superior of the
-coordinate norms along the cofinite filter. For a finite index type both sides are `0`. -/
+/-- *The quotient norm of the bounded product by the $`c_0` ideal* is the limit superior of the
+coordinate norms along the cofinite filter. For a finite index type both sides are $`0`. -/
 theorem norm_mk_c0Ideal (a : lp A ∞) :
     ‖TwoSidedIdeal.Quotient.mk (c0Ideal A) a‖ = limsup (fun i ↦ ‖a i‖) cofinite := by
   rcases finite_or_infinite ι with hι | hι
@@ -162,7 +170,7 @@ theorem norm_mk_c0Ideal (a : lp A ∞) :
     calc ‖a i‖ ≤ ‖a i + z i‖ + ‖z i‖ := by simpa using norm_sub_le (a i + z i) (z i)
       _ ≤ ‖a + z‖ + ε := add_le_add (by simpa using h) hi.le
 
-/-- A bounded family of norm-one elements has quotient norm one modulo the `c₀` ideal. -/
+/-- A bounded family of norm-one elements has quotient norm one modulo the $`c_0` ideal. -/
 theorem norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one [Infinite ι] (a : lp A ∞)
     (ha : ∀ i, ‖a i‖ = 1) : ‖TwoSidedIdeal.Quotient.mk (c0Ideal A) a‖ = 1 := by
   simp [norm_mk_c0Ideal, ha]
@@ -175,12 +183,12 @@ variable {ι : Type*} {A : ι → Type*} [∀ i, NormedRing (A i)] [∀ i, NormO
   [Infinite ι]
 
 /-- Over an infinite index type, the unit of the quotient of a bounded product of normed rings
-with `‖1‖ = 1` by the `c₀` ideal has norm one. -/
+with $`\|1\| = 1` by the $`c_0` ideal has norm one. -/
 instance normOneClass_quotient_c0Ideal : NormOneClass (lp A ∞ ⧸ c0Ideal A) :=
   ⟨by simpa using norm_mk_c0Ideal_eq_one_of_forall_norm_eq_one (A := A) 1 fun _ ↦ by simp⟩
 
-/-- The quotient of a bounded product of normed rings with `‖1‖ = 1`, over an infinite index type,
-by the `c₀` ideal is nonzero. -/
+/-- The quotient of a bounded product of normed rings with $`\|1\| = 1`, over an infinite index
+type, by the $`c_0` ideal is nonzero. -/
 instance nontrivial_quotient_c0Ideal : Nontrivial (lp A ∞ ⧸ c0Ideal A) :=
   NormOneClass.nontrivial
 

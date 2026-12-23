@@ -11,49 +11,55 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm.OpenMapping
 import Mathlib.Topology.MetricSpace.Ultra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potentially orthonormalisable modules and property (Pr)
 
-Let `R` be a normed ring. Besides the orthonormalisable modules `TauCeti.IsONable R M`, linearly
-isometric to a model space `C₀(I, R)`, nonarchimedean functional analysis uses two weaker
-conditions which only see the topology of `M`:
+Let $`R` be a normed ring. Besides the orthonormalisable modules {name}`TauCeti.IsONable` $`R` $`M`,
+linearly isometric to a model space $`C_0(I, R)`, nonarchimedean functional analysis uses two weaker
+conditions which only see the topology of $`M`:
 
-* `TauCeti.IsPotentiallyONable R M`: `M` is continuously linearly equivalent to some `C₀(I, R)`;
-* `TauCeti.HasPr R M` (*property (Pr)*): `M` is a continuous linear retract of some `C₀(I, R)`,
-  that is, there are continuous linear maps `i : M →L[R] C₀(I, R)` and `r : C₀(I, R) →L[R] M`
-  with `r ∘ i = id`. Then `C₀(I, R)` is the topological direct sum of the range of `i` and the
-  kernel of `r`, so this is the condition that `M` is a topological direct summand of a model
-  space; Buzzard defines property (Pr) equivalently by a direct sum `M × Q` being potentially
+* {forward}`TauCeti.IsPotentiallyONable` $`R` $`M`: $`M` is continuously linearly equivalent to some
+  $`C_0(I, R)`;
+* {forward}`TauCeti.HasPr` $`R` $`M` (_property (Pr)_): $`M` is a continuous linear retract of some
+  $`C_0(I, R)`, that is, there are continuous linear maps $`i`, a continuous $`R`-linear map from
+  $`M` to $`C_0(I, R)`, and $`r`, a continuous $`R`-linear map from $`C_0(I, R)` to $`M`, with
+  $`r \circ i = id`. Then $`C_0(I, R)` is the topological direct sum of the range of $`i` and the
+  kernel of $`r`, so this is the condition that $`M` is a topological direct summand of a model
+  space; Buzzard defines property (Pr) equivalently by a direct sum $`M \times Q` being potentially
   orthonormalisable.
 
-Then `IsONable R M → IsPotentiallyONable R M → HasPr R M`. Both new conditions are invariant
-under continuous linear equivalence, stable under finite products (using
-`C₀(I ⊕ J, R) ≃ C₀(I, R) × C₀(J, R)`), and (Pr) passes to continuous linear retracts and
-topologically complemented submodules (`TauCeti.HasPr.of_isTopCompl`).
+Then {name}`TauCeti.IsONable` $`R` $`M` implies {forward}`TauCeti.IsPotentiallyONable` $`R` $`M`,
+which implies {forward}`TauCeti.HasPr` $`R` $`M`. Both new conditions are invariant under continuous
+linear equivalence, stable under finite products (using
+$`C_0(I \oplus J, R) \simeq C_0(I, R) \times C_0(J, R)`), and (Pr) passes to continuous linear
+retracts and topologically complemented submodules ({forward}`TauCeti.HasPr.of_isTopCompl`).
 
-Over a ring with a multiplicative pseudo-uniformiser (`TauCeti.NormedRing.IsTate R`), property
-(Pr) is the analytic analogue of projectivity:
+Over a ring with a multiplicative pseudo-uniformiser ({name}`TauCeti.NormedRing.IsTate` $`R`),
+property (Pr) is the analytic analogue of projectivity:
 
-* `TauCeti.HasPr.lifting_property`: every continuous linear map `f : M →L[R] F` out of a module
-  with (Pr) lifts through every continuous linear surjection `q : E →L[R] F` from a complete
-  ultrametric module onto a complete module. The lift is built from bounded lifts of the images
-  of the coordinate vectors, which exist by the quantitative open mapping theorem.
-* `TauCeti.hasPr_iff_forall_exists_comp_eq_id`: over a complete ultrametric such ring, a complete
-  ultrametric module has (Pr) exactly when every continuous linear surjection onto it from a
-  complete ultrametric module in `Type (max u v)` has a continuous linear section. For the
-  converse, the vectors of norm at most one are the coordinate images of a surjection from a model
-  space onto `M`.
-* `TauCeti.HasPr.projective`: a finitely generated module with (Pr) is a continuous linear retract
-  of some `R ^ n` (`TauCeti.HasPr.exists_comp_eq_id_of_finite`), so it is projective. It is complete
-  by `TauCeti.HasPr.completeSpace`, since over a complete ring a retract of `C₀(I, R)` is
-  complete.
+* {forward}`TauCeti.HasPr.lifting_property`: every continuous linear map $`f \colon M \to F` out
+  of a module with (Pr) lifts through every continuous linear surjection $`q \colon E \to F` from a
+  complete ultrametric module onto a complete module. The lift is built from bounded lifts of the
+  images of the coordinate vectors, which exist by the quantitative open mapping theorem.
+* {forward}`TauCeti.hasPr_iff_forall_exists_comp_eq_id`: over a complete ultrametric such ring, a
+  complete ultrametric module has (Pr) exactly when every continuous linear surjection onto it from
+  a complete ultrametric module in {forward_lean}`Type (max u v)` has a continuous linear section.
+  For the converse, the vectors of norm at most one are the coordinate images of a surjection from a
+  model space onto $`M`.
+* {forward}`TauCeti.HasPr.projective`: a finitely generated module with (Pr) is a continuous linear
+  retract of some $`R^n` ({forward}`TauCeti.HasPr.exists_comp_eq_id_of_finite`), so it is
+  projective. It is complete by {forward}`TauCeti.HasPr.completeSpace`, since over a complete ring a
+  retract of $`C_0(I, R)` is complete.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §2.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §1.
 -/
 
@@ -70,30 +76,32 @@ section Defs
 
 variable (R : Type*) [SeminormedRing R]
 
-/-- A normed module is **potentially orthonormalisable** if it is continuously linearly
-equivalent to a model space `C₀(I, R)` of families on a discrete index type tending to zero along
+/-- A normed module is *potentially orthonormalisable* if it is continuously linearly
+equivalent to a model space $`C_0(I, R)` of families on a discrete index type tending to zero along
 the cofinite filter. -/
 def IsPotentiallyONable (M : Type u) [SeminormedAddCommGroup M] [Module R M] : Prop :=
   ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I), Nonempty (M ≃L[R] C₀(I, R))
 
 /-- A module is potentially orthonormalisable exactly when it is continuously linearly
-equivalent to `C₀(I, R)` for some discrete index type `I`. This is the introduction and
-elimination interface for `IsPotentiallyONable`. -/
+equivalent to $`C_0(I, R)` for some discrete index type $`I`. This is the introduction and
+elimination interface for {name}`IsPotentiallyONable`. -/
 theorem isPotentiallyONable_def (M : Type u) [SeminormedAddCommGroup M] [Module R M] :
     IsPotentiallyONable R M ↔
       ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I),
         Nonempty (M ≃L[R] C₀(I, R)) :=
   Iff.rfl
 
-/-- A normed module has **property (Pr)** if it is a continuous linear retract of a model space
-`C₀(I, R)`: there are continuous linear maps `i : M →L[R] C₀(I, R)` and `r : C₀(I, R) →L[R] M`
-with `r ∘ i = id`. -/
+/-- A normed module has *property (Pr)* if it is a continuous linear retract of a model space
+$`C_0(I, R)`: there are continuous linear maps $`i`, a continuous $`R`-linear map from $`M` to
+$`C_0(I, R)`, and $`r`, a continuous $`R`-linear map from $`C_0(I, R)` to $`M`, with
+$`r \circ i = id`. -/
 def HasPr (M : Type u) [SeminormedAddCommGroup M] [Module R M] : Prop :=
   ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I)
     (i : M →L[R] C₀(I, R)) (r : C₀(I, R) →L[R] M), r.comp i = .id R M
 
-/-- A module has property (Pr) exactly when it is a continuous linear retract of `C₀(I, R)` for
-some discrete index type `I`. This is the introduction and elimination interface for `HasPr`. -/
+/-- A module has property (Pr) exactly when it is a continuous linear retract of $`C_0(I, R)` for
+some discrete index type $`I`. This is the introduction and elimination interface for {name}`HasPr`.
+-/
 theorem hasPr_def (M : Type u) [SeminormedAddCommGroup M] [Module R M] :
     HasPr R M ↔
       ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I)
@@ -132,7 +140,8 @@ theorem HasPr.of_retract (h : HasPr R N) (i : M →L[R] N) (r : N →L[R] M)
   refine ⟨I, _, hI, j.comp i, r.comp s, ?_⟩
   rw [ContinuousLinearMap.comp_assoc, ← s.comp_assoc, hsj, ContinuousLinearMap.id_comp, hri]
 
-/-- A topologically complemented submodule of a module with property `(Pr)` has property `(Pr)`. -/
+/-- A topologically complemented submodule of a module with property $`(\Pr)` has property $`(\Pr)`.
+-/
 theorem HasPr.of_isTopCompl (hM : HasPr R M) {p q : Submodule R M} (h : p.IsTopCompl q) :
     HasPr R p :=
   hM.of_retract p.subtypeL (p.projectionOntoL q h)
@@ -161,8 +170,8 @@ theorem HasPr.prod (hM : HasPr R M) (hN : HasPr R N) : HasPr R (M × N) := by
     (r.prodMap s).comp (e : _ →L[R] _), ?_⟩
   ext x <;> simp [hri', hsj']
 
-/-- Over a complete ring, a module with property (Pr) is complete: a Cauchy filter on `M` maps
-to a Cauchy filter on the complete model space `C₀(I, R)`, whose limit the retraction sends to a
+/-- Over a complete ring, a module with property (Pr) is complete: a Cauchy filter on {lean}`M` maps
+to a Cauchy filter on the complete model space $`C_0(I, R)`, whose limit the retraction sends to a
 limit of the original filter. -/
 theorem HasPr.completeSpace [CompleteSpace R] (h : HasPr R M) : CompleteSpace M := by
   obtain ⟨I, _, _, i, r, hri⟩ := h
@@ -178,17 +187,17 @@ section Normed
 
 variable [NormedRing R] {M : Type u} [SeminormedAddCommGroup M] [Module R M]
 
-/-- Over a normed ring, a seminormed module with property `(Pr)` is separated (`T0Space`), since
-any retract `r ∘ i = id` makes `i` a continuous injection into the separated model space
-`C₀(I, R)`. -/
+/-- Over a normed ring, a seminormed module with property $`(\Pr)` is separated ({name}`T0Space`),
+since any retract $`r \circ i = id` makes $`i` a continuous injection into the separated model space
+$`C_0(I, R)`. -/
 theorem HasPr.t0Space (h : HasPr R M) : T0Space M := by
   obtain ⟨I, _, _, i, r, hri⟩ := h
   refine t0Space_of_injective_of_continuous (fun x y hxy ↦ ?_) i.continuous
   simpa using (DFunLike.congr_fun hri x).symm.trans
     ((congrArg r hxy).trans (DFunLike.congr_fun hri y))
 
-/-- Over a normed ring, a seminormed module with property `(Pr)` has definite seminorm:
-`‖x‖ = 0 → x = 0`. -/
+/-- Over a normed ring, a seminormed module with property $`(\Pr)` has definite seminorm:
+$`\|x\| = 0 \to x = 0`. -/
 theorem HasPr.eq_zero_of_norm_eq_zero (h : HasPr R M) {x : M} (hx : ‖x‖ = 0) : x = 0 := by
   have := h.t0Space
   exact (Metric.inseparable_iff.2 (dist_zero_right x ▸ hx)).eq
@@ -200,10 +209,11 @@ section Lifting
 variable [SeminormedRing R] [NormedRing.IsTate R] {M : Type u} [SeminormedAddCommGroup M]
   [Module R M]
 
-/-- **Lifting property of (Pr) modules**: over a ring with a multiplicative pseudo-uniformiser,
-every continuous linear map `f : M →L[R] F` out of a module with property (Pr) lifts through
-every continuous linear surjection `q : E →L[R] F` from a complete ultrametric module onto a
-complete module: there is `g : M →L[R] E` with `q ∘ g = f`. -/
+/-- *Lifting property of (Pr) modules*: over a ring with a multiplicative pseudo-uniformiser, every
+continuous linear map {lean}`f : M →L[R] F` out of a module with property (Pr) lifts through every
+continuous linear surjection {lean}`q : E →L[R] F` from a complete ultrametric module onto a
+complete module: there is $`g`, a continuous $`R`-linear map from $`M` to $`E`, with
+$`q \circ g = f`. -/
 theorem HasPr.lifting_property {E F : Type*} [NormedAddCommGroup E] [Module R E]
     [IsBoundedSMul R E] [IsUltrametricDist E] [CompleteSpace E] [NormedAddCommGroup F]
     [Module R F] [IsBoundedSMul R F] [CompleteSpace F] (h : HasPr R M) (q : E →L[R] F)
@@ -231,12 +241,12 @@ section Splitting
 variable [NormedRing R] [NormedRing.IsTate R] [IsUltrametricDist R] [CompleteSpace R]
   {M : Type u} [NormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
 
-/-- **Property (Pr) is the splitting of surjections**: over a complete ultrametric ring with a
-multiplicative pseudo-uniformiser, a complete ultrametric module `M` has property (Pr) exactly
-when every continuous linear surjection `q : E →L[R] M` from a complete ultrametric module `E` in
-`Type (max u v)` has a continuous linear section. This universe suffices because the converse only
-uses the model space `C₀({x : M // ‖x‖ ≤ 1}, R)`; for sources in arbitrary universes, the forward
-direction is `HasPr.lifting_property`. -/
+/-- *Property (Pr) is the splitting of surjections*: over a complete ultrametric ring with a
+multiplicative pseudo-uniformiser, a complete ultrametric module {lean}`M` has property (Pr) exactly
+when every continuous linear surjection $`q \colon E \to M` from a complete ultrametric module $`E`
+in {lean}`Type (max u v)` has a continuous linear section. This universe suffices because the
+converse only uses the model space {lean}`C₀({x : M // ‖x‖ ≤ 1}, R)`; for sources in arbitrary
+universes, the forward direction is {name}`HasPr.lifting_property`. -/
 theorem hasPr_iff_forall_exists_comp_eq_id [CompleteSpace M] [IsUltrametricDist M] :
     HasPr R M ↔ ∀ (E : Type max u v) [NormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
       [IsUltrametricDist E] [CompleteSpace E] (q : E →L[R] M), Surjective q →
@@ -268,9 +278,9 @@ section Finite
 variable [NormedRing R] [NormedRing.IsTate R] [IsUltrametricDist R] [CompleteSpace R]
   {M : Type u} [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
 
-/-- **Finite (Pr) modules are retracts of finite free modules**: over a complete ultrametric ring
-with a multiplicative pseudo-uniformiser, a finitely generated module `M` with property (Pr) is a
-continuous linear retract `r ∘ i = id` of `R ^ n` for some `n`. -/
+/-- *Finite (Pr) modules are retracts of finite free modules*: over a complete ultrametric ring with
+a multiplicative pseudo-uniformiser, a finitely generated module {lean}`M` with property (Pr) is a
+continuous linear retract $`r \circ i = id` of $`R^n` for some $`n`. -/
 theorem HasPr.exists_comp_eq_id_of_finite [Module.Finite R M] (h : HasPr R M) :
     ∃ (n : ℕ) (i : M →L[R] (Fin n → R)) (r : (Fin n → R) →L[R] M), r.comp i = .id R M := by
   let : NormedAddCommGroup M := NormedAddCommGroup.ofSeparation fun _ ↦ h.eq_zero_of_norm_eq_zero
@@ -283,7 +293,7 @@ theorem HasPr.exists_comp_eq_id_of_finite [Module.Finite R M] (h : HasPr R M) :
   obtain ⟨s, hs⟩ := h.lifting_property q (.id R M) hq
   exact ⟨n, s, q, hs⟩
 
-/-- **Finite (Pr) modules are projective**: over a complete ultrametric ring with a
+/-- *Finite (Pr) modules are projective*: over a complete ultrametric ring with a
 multiplicative pseudo-uniformiser, a finitely generated module with property (Pr) is a projective
 module. -/
 theorem HasPr.projective [Module.Finite R M] (h : HasPr R M) : Module.Projective R M := by

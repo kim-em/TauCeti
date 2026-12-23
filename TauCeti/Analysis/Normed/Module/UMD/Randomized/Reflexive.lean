@@ -13,6 +13,8 @@ import TauCeti.Analysis.Normed.Module.UMD.Randomized.Growth
 import TauCeti.Analysis.Normed.Module.RademacherSum.Embedding
 import TauCeti.Probability.Martingale.TreeAverage.SeparatedHulls
 
+set_option doc.verso true
+
 /-!
 # Reflexivity from an upper randomized martingale bound
 
@@ -29,7 +31,7 @@ constants of finite supremum spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.3.3 and 4.3.8, pp. 306–309, and the authors' errata, p. 307.
 -/
 

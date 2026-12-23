@@ -7,50 +7,58 @@ module
 
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rademacher maximal norm of a finite family
 
-For a finite family `x : ι → E` in a normed space over a normed field `𝕜`, the Rademacher maximal
-norm is
-`R(x) = sup { R₂(a₀ x₀, …, aₙ xₙ) : ∑ i, ‖aᵢ‖² ≤ 1 }`,
-where `R₂ = TauCeti.rademacherSecondMoment` is the quadratic mean of the norms of the signed sums
-and the coefficients `a` range over the closed unit ball of `ℓ²(ι; 𝕜)`. Equivalently, `R(x)` is the
-operator norm of the column map `a ↦ ∑ i, εᵢ aᵢ xᵢ` from `ℓ²(ι; 𝕜)` into the quadratic mean over
-the real sign cube. The signs are real even when `𝕜 = ℂ`; only the coefficients are scalars of `𝕜`.
+For a finite family $`x : \iota \to E` in a normed space over a normed field $`\mathbb{k}`, the
+Rademacher maximal norm is
+$`R(x) = \sup \{ R_2(a_0 x_0, \ldots, a_n x_n) : \sum_i \|a_i\|^2 \le 1 \}`, where $`R_2` =
+{forward}`TauCeti.rademacherSecondMoment` is the quadratic mean of the norms of the signed sums and
+the coefficients $`a` range over the closed unit ball of $`\ell^2(\iota; \mathbb{k})`. Equivalently,
+$`R(x)` is the operator norm of the column map $`a \mapsto \sum_i \varepsilon_i a_i x_i` from
+$`\ell^2(\iota; \mathbb{k})` into the quadratic mean over the real sign cube. The signs are real
+even when $`\mathbb{k} = \mathbb{C}`; only the coefficients are scalars of $`\mathbb{k}`.
 
-Evaluated along the path `(f₀(ω), …, f_N(ω))` of a martingale, `R` is the Rademacher maximal
-function of Hytönen, McIntosh and Portal, studied further by Kemppainen. It lies between the two
-classical maximal quantities: every member satisfies `‖xᵢ‖ ≤ R(x)`, while Cauchy–Schwarz gives
-`R(x) ≤ (∑ i, ‖xᵢ‖²)^(1/2)`. In an inner product space the lower bound is attained,
-`R(x) = ⨆ i, ‖xᵢ‖`, because distinct signs are orthogonal on average.
+Evaluated along the path $`(f_0(\omega), \ldots, f_N(\omega))` of a martingale, $`R` is the
+Rademacher maximal function of Hytönen, McIntosh and Portal, studied further by Kemppainen. It lies
+between the two classical maximal quantities: every member satisfies $`\|x_i\| \le R(x)`, while
+Cauchy–Schwarz gives $`R(x) \le (\sum_i \|x_i\|^2)^{1/2}`. In an inner product space the lower bound
+is attained, $`R(x) = \sup_i \|x_i\|`, because distinct signs are orthogonal on average.
 
 ## Main declarations
 
-* `TauCeti.rademacherMaximalNorm`: the Rademacher maximal norm `R(x)`.
-* `TauCeti.rademacherSecondMoment_smul_le_rademacherMaximalNorm` and
-  `TauCeti.rademacherMaximalNorm_le_iff`: `R(x)` is the least upper bound of the tested second
-  moments.
-* `TauCeti.norm_le_rademacherMaximalNorm`, `TauCeti.iSup_norm_le_rademacherMaximalNorm` and
-  `TauCeti.rademacherMaximalNorm_le_sqrt_sum_norm_sq`: the comparison with the maximum and with the
-  `ℓ²` norm of the members.
-* `TauCeti.rademacherMaximalNorm_add_le`, `TauCeti.rademacherMaximalNorm_smul` and
-  `TauCeti.continuous_rademacherMaximalNorm`: `R` is a continuous seminorm on `ι → E`.
-* `Function.Injective.rademacherMaximalNorm_comp_le` and
-  `TauCeti.rademacherMaximalNorm_comp_equiv`: passing to a subfamily can only decrease `R`, and
-  reindexing preserves it.
-* `TauCeti.rademacherSecondMoment_smul_le_sqrt_mul_rademacherMaximalNorm`: `R₂(a₀ x₀, …, aₙ xₙ)` is
-  at most `‖a‖₂ R(x)` over `ℝ` or `ℂ`.
-* `TauCeti.rademacherMaximalNorm_comp_le`: over `ℝ` or `ℂ`, `R(x ∘ e) ≤ R(x)` for every map `e`,
-  not necessarily injective, so repeating or dropping members does not increase `R`.
-* `TauCeti.rademacherMaximalNorm_eq_iSup_norm`: in an inner product space `R(x) = ⨆ i, ‖xᵢ‖`.
+* {forward}`TauCeti.rademacherMaximalNorm`: the Rademacher maximal norm $`R(x)`.
+* {forward}`TauCeti.rademacherSecondMoment_smul_le_rademacherMaximalNorm` and
+  {forward}`TauCeti.rademacherMaximalNorm_le_iff`: $`R(x)` is the least upper bound of the tested
+  second moments.
+* {forward}`TauCeti.norm_le_rademacherMaximalNorm`,
+  {forward}`TauCeti.iSup_norm_le_rademacherMaximalNorm` and
+  {forward}`TauCeti.rademacherMaximalNorm_le_sqrt_sum_norm_sq`: the comparison with the maximum and
+  with the $`\mathcal{l}^2` norm of the members.
+* {forward}`TauCeti.rademacherMaximalNorm_add_le`, {forward}`TauCeti.rademacherMaximalNorm_smul` and
+  {forward}`TauCeti.continuous_rademacherMaximalNorm`: $`R` is a continuous seminorm on
+  $`\iota \to E`.
+* {forward}`Function.Injective.rademacherMaximalNorm_comp_le` and
+  {forward}`TauCeti.rademacherMaximalNorm_comp_equiv`: passing to a subfamily can only decrease
+  $`R`, and reindexing preserves it.
+* {forward}`TauCeti.rademacherSecondMoment_smul_le_sqrt_mul_rademacherMaximalNorm`:
+  $`R_2(a_0 x_0, \ldots, a_n x_n)` is at most $`\|a\|_2 R(x)` over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.rademacherMaximalNorm_comp_le`: over $`\mathbb{R}` or $`\mathbb{C}`,
+  $`R(x \circ e) \le R(x)` for every map $`e`, not necessarily injective, so repeating or dropping
+  members does not increase $`R`.
+* {forward}`TauCeti.rademacherMaximalNorm_eq_iSup_norm`: in an inner product space
+  $`R(x) = \sup_i \|x_i\|`.
 
 ## References
 
-* T. Hytönen, A. McIntosh and P. Portal, *Kato's square root problem in Banach spaces*,
+* T. Hytönen, A. McIntosh and P. Portal, _Kato's square root problem in Banach spaces_,
   J. Funct. Anal. 254 (2008), 675–726.
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer, 2016,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer, 2016,
   §3.6.b.
 -/
 
@@ -70,9 +78,9 @@ section NormedSpace
 variable {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 variable (𝕜) in
-/-- The Rademacher maximal norm `R(x) = sup ‖a‖₂ ≤ 1, R₂(a₀ x₀, …, aₙ xₙ)` of a finite family: the
-largest Rademacher second moment of the family with coefficients from the closed unit ball of
-`ℓ²(ι; 𝕜)`. -/
+/-- The Rademacher maximal norm $`R(x) = \sup_{\|a\|_2 \le 1} R_2(a_0 x_0, \ldots, a_n x_n)` of a
+finite family: the largest Rademacher second moment of the family with coefficients from the closed
+unit ball of $`\ell^2(\iota; \mathbb{k})`. -/
 def rademacherMaximalNorm (x : ι → E) : ℝ :=
   ⨆ a : {a : ι → 𝕜 // ∑ i, ‖a i‖ ^ 2 ≤ 1}, rademacherSecondMoment fun i ↦ a.val i • x i
 
@@ -83,7 +91,8 @@ theorem rademacherMaximalNorm_def (x : ι → E) :
       ⨆ a : {a : ι → 𝕜 // ∑ i, ‖a i‖ ^ 2 ≤ 1}, rademacherSecondMoment fun i ↦ a.val i • x i :=
   (rfl)
 
-/-- Every tested second moment is at most the `ℓ²` norm of the members, by Cauchy–Schwarz. -/
+/-- Every tested second moment is at most the $`\mathcal{l}^2` norm of the members, by
+Cauchy–Schwarz. -/
 private theorem rademacherSecondMoment_smul_le_sqrt {a : ι → 𝕜} (ha : ∑ i, ‖a i‖ ^ 2 ≤ 1)
     (x : ι → E) : rademacherSecondMoment (fun i ↦ a i • x i) ≤ √(∑ i, ‖x i‖ ^ 2) := by
   refine (rademacherSecondMoment_le_sum_norm _).trans ?_
@@ -96,16 +105,16 @@ private theorem bddAbove_rademacherSecondMoment_smul (x : ι → E) :
       rademacherSecondMoment fun i ↦ a.val i • x i) :=
   ⟨_, Set.forall_mem_range.2 fun a ↦ rademacherSecondMoment_smul_le_sqrt a.property x⟩
 
-/-- Each Rademacher second moment with coefficients in the closed unit ball of `ℓ²(ι; 𝕜)` is at
-most the Rademacher maximal norm. -/
+/-- Each Rademacher second moment with coefficients in the closed unit ball of
+$`\ell^2(\iota; \mathbb{k})` is at most the Rademacher maximal norm. -/
 theorem rademacherSecondMoment_smul_le_rademacherMaximalNorm (x : ι → E) {a : ι → 𝕜}
     (ha : ∑ i, ‖a i‖ ^ 2 ≤ 1) :
     rademacherSecondMoment (fun i ↦ a i • x i) ≤ rademacherMaximalNorm 𝕜 x :=
   le_ciSup (f := fun a : {a : ι → 𝕜 // ∑ i, ‖a i‖ ^ 2 ≤ 1} ↦
     rademacherSecondMoment fun i ↦ a.val i • x i) (bddAbove_rademacherSecondMoment_smul x) ⟨a, ha⟩
 
-/-- The Rademacher maximal norm is at most `c` exactly when every Rademacher second moment with
-coefficients in the closed unit ball of `ℓ²(ι; 𝕜)` is at most `c`. -/
+/-- The Rademacher maximal norm is at most {lean}`c` exactly when every Rademacher second moment
+with coefficients in the closed unit ball of $`\ell^2(\iota; \mathbb{k})` is at most {lean}`c`. -/
 theorem rademacherMaximalNorm_le_iff {x : ι → E} {c : ℝ} :
     rademacherMaximalNorm 𝕜 x ≤ c ↔
       ∀ a : ι → 𝕜, ∑ i, ‖a i‖ ^ 2 ≤ 1 → rademacherSecondMoment (fun i ↦ a i • x i) ≤ c := by
@@ -118,7 +127,7 @@ theorem rademacherMaximalNorm_nonneg (x : ι → E) : 0 ≤ rademacherMaximalNor
   (rademacherSecondMoment_nonneg _).trans
     (rademacherSecondMoment_smul_le_rademacherMaximalNorm x (a := 0) (by simp))
 
-/-- **Cauchy–Schwarz bound**: the Rademacher maximal norm is at most the `ℓ²` norm of the
+/-- *Cauchy–Schwarz bound*: the Rademacher maximal norm is at most the $`\mathcal{l}^2` norm of the
 members. -/
 theorem rademacherMaximalNorm_le_sqrt_sum_norm_sq (x : ι → E) :
     rademacherMaximalNorm 𝕜 x ≤ √(∑ i, ‖x i‖ ^ 2) :=
@@ -131,7 +140,8 @@ theorem rademacherMaximalNorm_le_sum_norm (x : ι → E) :
     (Real.sqrt_le_left (sum_nonneg fun i _ ↦ norm_nonneg (x i))).2 <|
     sum_sq_le_sq_sum_of_nonneg fun i _ ↦ norm_nonneg (x i)
 
-/-- The Rademacher maximal norm is at most `√(card ι)` times the supremum norm of the family. -/
+/-- The Rademacher maximal norm is at most $`\sqrt{\operatorname{card} \iota}` times the supremum
+norm of the family. -/
 theorem rademacherMaximalNorm_le_sqrt_card_mul_norm (x : ι → E) :
     rademacherMaximalNorm 𝕜 x ≤ √(Fintype.card ι) * ‖x‖ := by
   refine (rademacherMaximalNorm_le_sqrt_sum_norm_sq x).trans ?_
@@ -209,7 +219,7 @@ theorem abs_rademacherMaximalNorm_sub_le (x y : ι → E) :
 
 variable (𝕜) in
 /-- The Rademacher maximal norm is Lipschitz for the supremum norm on families, with constant
-`√(card ι)`. -/
+$`\sqrt{\operatorname{card} \iota}`. -/
 theorem lipschitzWith_rademacherMaximalNorm :
     LipschitzWith (NNReal.sqrt (Fintype.card ι)) (rademacherMaximalNorm 𝕜 : (ι → E) → ℝ) := by
   refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
@@ -225,7 +235,8 @@ theorem continuous_rademacherMaximalNorm :
   (lipschitzWith_rademacherMaximalNorm 𝕜).continuous
 
 /-- Passing to a subfamily along an injection does not increase the Rademacher maximal norm. Over
-`ℝ` and `ℂ` injectivity is not needed: see `TauCeti.rademacherMaximalNorm_comp_le`. -/
+$`\mathbb{R}` and $`\mathbb{C}` injectivity is not needed: see
+{forward}`TauCeti.rademacherMaximalNorm_comp_le`. -/
 theorem _root_.Function.Injective.rademacherMaximalNorm_comp_le {e : κ → ι}
     (he : Function.Injective e) (x : ι → E) :
     rademacherMaximalNorm 𝕜 (x ∘ e) ≤ rademacherMaximalNorm 𝕜 x := by
@@ -261,8 +272,8 @@ section RCLike
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The Rademacher second moment of `(a₀ x₀, …, aₙ xₙ)` is at most the `ℓ²` norm of the
-coefficients times the Rademacher maximal norm of `x`. -/
+/-- The Rademacher second moment of $`(a_0 x_0, \ldots, a_n x_n)` is at most the $`\mathcal{l}^2`
+norm of the coefficients times the Rademacher maximal norm of {lean}`x`. -/
 theorem rademacherSecondMoment_smul_le_sqrt_mul_rademacherMaximalNorm (a : ι → 𝕜) (x : ι → E) :
     rademacherSecondMoment (fun i ↦ a i • x i) ≤
       √(∑ i, ‖a i‖ ^ 2) * rademacherMaximalNorm 𝕜 x := by
@@ -282,10 +293,10 @@ theorem rademacherSecondMoment_smul_le_sqrt_mul_rademacherMaximalNorm (a : ι �
   exact mul_le_mul_of_nonneg_left (rademacherSecondMoment_smul_le_rademacherMaximalNorm x hb)
     (norm_nonneg v)
 
-/-- **Repeating members does not increase the Rademacher maximal norm.** For every map
-`e : κ → ι`, not necessarily injective, the family `x ∘ e` has Rademacher maximal norm at most
-that of `x`. For instance, listing a member of a family twice does not increase `R`, although
-two copies of a vector `y` have Rademacher second moment `√2 ‖y‖`. -/
+/-- *Repeating members does not increase the Rademacher maximal norm.* For every map
+$`e : \kappa \to \iota`, not necessarily injective, the family $`x \circ e` has Rademacher maximal
+norm at most that of {lean}`x`. For instance, listing a member of a family twice does not increase
+$`R`, although two copies of a vector $`y` have Rademacher second moment $`\sqrt{2} \|y\|`. -/
 theorem rademacherMaximalNorm_comp_le (e : κ → ι) (x : ι → E) :
     rademacherMaximalNorm 𝕜 (x ∘ e) ≤ rademacherMaximalNorm 𝕜 x := by
   refine rademacherMaximalNorm_le_iff.2 fun a ha ↦

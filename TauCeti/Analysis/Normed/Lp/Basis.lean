@@ -9,25 +9,29 @@ public import TauCeti.Analysis.Normed.Lp.Basic
 public import Mathlib.Analysis.Normed.Module.Bases
 public import TauCeti.Analysis.Normed.Module.Bases.Basic
 public import TauCeti.Analysis.Normed.Module.Bases.Reflexive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate basis of `lp`
+# The coordinate basis of {name}`lp`
 
-For `1 ≤ p < ∞`, the unit coordinate vectors form an unconditional Schauder basis of
-`ℓ^p(ι, 𝕜)`. Its coordinate functionals are evaluation, and its finite projections retain
-exactly the selected coordinates. All these projections are contractions. In particular,
-they supply finite-rank contractive approximations of the identity.
+For $`1 \le p < \infty`, the unit coordinate vectors form an unconditional Schauder basis of
+$`\mathcal{l}^p(\iota, \mathbb{k})`. Its coordinate functionals are evaluation, and its finite
+projections retain exactly the selected coordinates. All these projections are contractions. In
+particular, they supply finite-rank contractive approximations of the identity.
 
-For `ι = ℕ` the coordinate basis is boundedly complete as a classical Schauder basis
-(`lp.isBoundedlyComplete_toSchauderBasis_unconditionalBasis`): bounded partial sums
-`∑ i < n, a i • eᵢ` bound the partial sums of `‖a i‖ ^ p`, so `a` lies in `ℓᵖ`.
+For $`\iota = \mathbb{N}` the coordinate basis is boundedly complete as a classical Schauder basis
+({forward}`lp.isBoundedlyComplete_toSchauderBasis_unconditionalBasis`): bounded partial sums
+$`\sum_{i < n} a(i) \cdot e_i` bound the partial sums of $`\|a i\|^p`, so $`a` lies in
+$`\mathcal{l}^p`.
 
-The construction uses Mathlib's `lp.hasSum_single` and `lp.evalCLM`. Neither completeness of
-the scalar field nor countability of the index type is needed.
+The construction uses Mathlib's {name}`lp.hasSum_single` and {name}`lp.evalCLM`. Neither
+completeness of the scalar field nor countability of the index type is needed.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section
@@ -39,7 +43,7 @@ namespace lp
 variable {ι 𝕜 : Type*} [DecidableEq ι] [NontriviallyNormedField 𝕜]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The unit coordinate vectors are an unconditional Schauder basis of `lp` at finite
+/-- The unit coordinate vectors are an unconditional Schauder basis of {name}`lp` at finite
 exponents. -/
 noncomputable def unconditionalBasis (hp : p ≠ ⊤) :
     UnconditionalSchauderBasis ι 𝕜 ℓ^p(ι, 𝕜) where
@@ -70,7 +74,7 @@ theorem unconditionalBasis_proj_apply (hp : p ≠ ⊤) (s : Finset ι)
     GeneralSchauderBasis.proj_apply, map_sum]
   simp [unconditionalBasis_coord, lp.single_apply, Pi.single_apply]
 
-/-- All finite coordinate projections of `lp` are contractions. -/
+/-- All finite coordinate projections of {name}`lp` are contractions. -/
 theorem norm_unconditionalBasis_proj_le (hp : p ≠ ⊤) (s : Finset ι) :
     ‖(unconditionalBasis (ι := ι) (𝕜 := 𝕜) hp).proj s‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ ?_
@@ -80,7 +84,7 @@ theorem norm_unconditionalBasis_proj_le (hp : p ≠ ⊤) (s : Finset ι) :
   rw [unconditionalBasis_proj_apply]
   split_ifs <;> simp
 
-/-- For `1 ≤ p < ∞`, the coordinate basis of `ℓᵖ` is boundedly complete. -/
+/-- For $`1 \le p < \infty`, the coordinate basis of $`\mathcal{l}^p` is boundedly complete. -/
 theorem isBoundedlyComplete_toSchauderBasis_unconditionalBasis (hp : p ≠ ⊤) :
     (unconditionalBasis (ι := ℕ) (𝕜 := 𝕜) hp).toSchauderBasis.IsBoundedlyComplete := by
   have hp₀ : 0 < p.toReal :=

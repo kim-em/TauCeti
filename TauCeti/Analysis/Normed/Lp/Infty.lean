@@ -6,47 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded real functions and Blackwell's sufficient conditions
 
-The Banach space `TauCeti.BoundedFn ι` of bounded real functions on `ι` with the sup norm is
-Mathlib's `lp (fun _ : ι ↦ ℝ) ∞`. Adding `c • 1` to such a function raises each of its values by
-the constant `c` (`lp.infty_coeFn_add_smul_one`). The absolute value of each value is at most the
-sup norm (`lp.infty_abs_apply_le_norm`), so the values are bounded above
-(`lp.infty_bddAbove_range`). A separable subset of `TauCeti.BoundedFn T` is normed by countably
-many coordinates (`TauCeti.BoundedFn.exists_countable_norm_sub_le_of_isSeparable`): on it the
-supremum norm of a difference is the supremum of `|z t - w t|` over a fixed countable set of
-coordinates, and the extended norm of each element is the supremum of `‖z t‖ₑ` over such a set
-(`TauCeti.BoundedFn.exists_countable_eNorm_eq_iSup_of_isSeparable`).
+The Banach space {forward_lean}`TauCeti.BoundedFn ι` of bounded real functions on $`\iota` with the
+sup norm is Mathlib's $`\operatorname{lp}(\iota \mapsto \mathbb{R}, \infty)`. Adding $`c \cdot 1` to
+such a function raises each of its values by the constant $`c`
+({forward}`lp.infty_coeFn_add_smul_one`). The absolute value of each value is at most the sup norm
+({forward}`lp.infty_abs_apply_le_norm`), so the values are bounded above
+({forward}`lp.infty_bddAbove_range`). A separable subset of {forward_lean}`TauCeti.BoundedFn T` is
+normed by countably many coordinates
+({forward}`TauCeti.BoundedFn.exists_countable_norm_sub_le_of_isSeparable`): on it the supremum norm
+of a difference is the supremum of $`|z(t) - w(t)|` over a fixed countable set of coordinates, and
+the extended norm of each element is the supremum of $`\|z(t)\|_{e}` over such a set
+({forward}`TauCeti.BoundedFn.exists_countable_eNorm_eq_iSup_of_isSeparable`).
 
-This file proves Blackwell's sufficient conditions (`lp.lipschitzWith_of_mono_of_le_add_const`):
-an operator on `lp (fun _ : ι ↦ ℝ) ∞` that is monotone and raises by at most `γ c` when its
-argument is raised by a constant `c ≥ 0` is `γ`-Lipschitz. The Bellman operators of a discounted
-Markov decision process are contractions for this reason. A function at most its image under
-a monotone operator lies below every limit of the operator's iterates from it
-(`lp.infty_le_of_le_map_of_tendsto_iterate`), and dually a function at least its image lies above
-every such limit (`lp.infty_ge_of_map_le_of_tendsto_iterate`). Evaluation is jointly continuous at
-points of continuity: if `hₙ → v` in the sup norm, `v` is continuous at `ξ` and `aₙ → ξ`, then
-`hₙ(aₙ) → v(ξ)` (`lp.infty_tendsto_apply`).
+This file proves Blackwell's sufficient conditions
+({forward}`lp.lipschitzWith_of_mono_of_le_add_const`): an operator on
+$`\operatorname{lp}(\iota \mapsto \mathbb{R}, \infty)` that is monotone and raises by at most
+$`\gamma c` when its argument is raised by a constant $`c \ge 0` is $`\gamma`-Lipschitz. The Bellman
+operators of a discounted Markov decision process are contractions for this reason. A function at
+most its image under a monotone operator lies below every limit of the operator's iterates from it
+({forward}`lp.infty_le_of_le_map_of_tendsto_iterate`), and dually a function at least its image lies
+above every such limit ({forward}`lp.infty_ge_of_map_le_of_tendsto_iterate`). Evaluation is jointly
+continuous at points of continuity: if $`h_n \to v` in the sup norm, $`v` is continuous at $`\xi`
+and $`a_n \to \xi`, then $`h_n(a_n) \to v(\xi)` ({forward}`lp.infty_tendsto_apply`).
 
-The coordinatewise supremum of absolute values `TauCeti.BoundedFn.iSupAbs x`, with value
-`⨆ k, |x k i|` at `i`, is again a bounded real function when the family `x` has bounded norms,
-and its norm is `⨆ k, ‖x k‖` (`TauCeti.BoundedFn.norm_iSupAbs`, and
-`TauCeti.BoundedFn.eNorm_iSupAbs` for extended norms). It is `1`-Lipschitz on finite families
-(`TauCeti.BoundedFn.lipschitzWith_iSupAbs`), and for a totally bounded family it is the norm
-limit of the suprema over finite subfamilies
-(`TauCeti.BoundedFn.tendsto_iSupAbs_finset_of_totallyBounded`). These facts give the strong
-measurability of coordinatewise running maxima of `ℓ^∞`-valued processes.
+The coordinatewise supremum of absolute values {forward_lean}`TauCeti.BoundedFn.iSupAbs x`, with
+value $`\sup_k |x(k, i)|` at $`i`, is again a bounded real function when the family $`x` has bounded
+norms, and its norm is $`\sup_k \|x(k)\|` ({forward}`TauCeti.BoundedFn.norm_iSupAbs`, and
+{forward}`TauCeti.BoundedFn.eNorm_iSupAbs` for extended norms). It is $`1`-Lipschitz on finite
+families ({forward}`TauCeti.BoundedFn.lipschitzWith_iSupAbs`), and for a totally bounded family it
+is the norm limit of the suprema over finite subfamilies
+({forward}`TauCeti.BoundedFn.tendsto_iSupAbs_finset_of_totallyBounded`). These facts give the strong
+measurability of coordinatewise running maxima of $`\mathcal{l}^{\infty}`-valued processes.
 
-An arbitrary real function `g` on `ι` enters `TauCeti.BoundedFn ι` through
-`TauCeti.BoundedFn.lift g`, which is `g` itself when `g` is bounded
-(`TauCeti.BoundedFn.coe_lift`) and `0` otherwise. Processes such as the empirical process of a
-class of functions are defined pathwise as real functions and lifted in this way.
+An arbitrary real function $`g` on $`\iota` enters {forward_lean}`TauCeti.BoundedFn ι` through
+{forward_lean}`TauCeti.BoundedFn.lift g`, which is $`g` itself when $`g` is bounded
+({forward}`TauCeti.BoundedFn.coe_lift`) and $`0` otherwise. Processes such as the empirical process
+of a class of functions are defined pathwise as real functions and lifted in this way.
 
 ## References
 
-* D. Blackwell, *Discounted dynamic programming*, Ann. Math. Statist. **36** (1965), 226–235,
+* D. Blackwell, _Discounted dynamic programming_, Ann. Math. Statist. *36* (1965), 226–235,
   Theorem 5.
 -/
 
@@ -56,8 +62,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The Banach space of bounded real functions on `ι` with the sup norm: Mathlib's `lp` space of
-real families with exponent `∞`. -/
+/-- The Banach space of bounded real functions on {lean}`ι` with the sup norm: Mathlib's {name}`lp`
+space of real families with exponent $`\infty`. -/
 abbrev BoundedFn (ι : Type*) : Type _ := lp (fun _ : ι ↦ ℝ) ∞
 
 end TauCeti
@@ -66,7 +72,8 @@ namespace lp
 
 variable {ι : Type*}
 
-/-- Adding `c • 1` to a bounded real function raises each of its values by the constant `c`. -/
+/-- Adding $`c \cdot 1` to a bounded real function raises each of its values by the constant
+{lean}`c`. -/
 theorem infty_coeFn_add_smul_one (v : lp (fun _ : ι ↦ ℝ) ∞) (c : ℝ) :
     ⇑(v + c • 1) = fun i ↦ v i + c := by
   ext i
@@ -89,14 +96,14 @@ theorem infty_abs_apply_sub_le_norm (v w : lp (fun _ : ι ↦ ℝ) ∞) (i : ι)
     |v i - w i| ≤ ‖v - w‖ := by
   simpa using infty_abs_apply_le_norm (v - w) i
 
-/-- The values of a bounded real function along a map `f` are bounded above. -/
+/-- The values of a bounded real function along a map {lean}`f` are bounded above. -/
 theorem infty_bddAbove_range_comp {κ : Type*} (v : lp (fun _ : ι ↦ ℝ) ∞) (f : κ → ι) :
     BddAbove (Set.range fun k ↦ v (f k)) :=
   (infty_bddAbove_range v).mono (Set.range_comp_subset_range f v)
 
-/-- **Blackwell's sufficient conditions.** An operator on the bounded real functions that is
-monotone and raises by at most `γ * c` when its argument is raised by the constant `c ≥ 0` is
-`γ`-Lipschitz for the sup norm. -/
+/-- *Blackwell's sufficient conditions.* An operator on the bounded real functions that is monotone
+and raises by at most $`\gamma \cdot c` when its argument is raised by the constant $`c \ge 0` is
+{lean}`γ`-Lipschitz for the sup norm. -/
 theorem lipschitzWith_of_mono_of_le_add_const {γ : ℝ≥0}
     {T : lp (fun _ : ι ↦ ℝ) ∞ → lp (fun _ : ι ↦ ℝ) ∞}
     (mono : ∀ ⦃v w : lp (fun _ : ι ↦ ℝ) ∞⦄, (∀ i, v i ≤ w i) → ∀ i, T v i ≤ T w i)
@@ -117,8 +124,9 @@ theorem lipschitzWith_of_mono_of_le_add_const {γ : ℝ≥0}
   exact ⟨key v w i, norm_sub_rev v w ▸ key w v i⟩
 
 open Filter Topology in
-/-- A bounded real function `v` that is at most its image `T v` under a monotone operator `T` on
-the bounded real functions is at most every limit of the iterates of `T` from `v`. -/
+/-- A bounded real function {lean}`v` that is at most its image {lean}`T v` under a monotone
+operator {lean}`T` on the bounded real functions is at most every limit of the iterates of {lean}`T`
+from {lean}`v`. -/
 theorem infty_le_of_le_map_of_tendsto_iterate
     {T : lp (fun _ : ι ↦ ℝ) ∞ → lp (fun _ : ι ↦ ℝ) ∞}
     (mono : ∀ ⦃v w : lp (fun _ : ι ↦ ℝ) ∞⦄, (∀ i, v i ≤ w i) → ∀ i, T v i ≤ T w i)
@@ -131,8 +139,9 @@ theorem infty_le_of_le_map_of_tendsto_iterate
     fun k ↦ hm.monotone_iterate_of_le_map hv (Nat.zero_le k) i
 
 open Filter Topology in
-/-- A bounded real function `v` that is at least its image `T v` under a monotone operator `T` on
-the bounded real functions is at least every limit of the iterates of `T` from `v`. -/
+/-- A bounded real function {lean}`v` that is at least its image {lean}`T v` under a monotone
+operator {lean}`T` on the bounded real functions is at least every limit of the iterates of
+{lean}`T` from {lean}`v`. -/
 theorem infty_ge_of_map_le_of_tendsto_iterate
     {T : lp (fun _ : ι ↦ ℝ) ∞ → lp (fun _ : ι ↦ ℝ) ∞}
     (mono : ∀ ⦃v w : lp (fun _ : ι ↦ ℝ) ∞⦄, (∀ i, v i ≤ w i) → ∀ i, T v i ≤ T w i)
@@ -145,8 +154,8 @@ theorem infty_ge_of_map_le_of_tendsto_iterate
     fun k ↦ hm.antitone_iterate_of_map_le hv (Nat.zero_le k) i
 
 open Filter Topology in
-/-- If bounded functions `hₙ` converge to `v` in the sup norm, `v` is continuous at `ξ` and
-`aₙ → ξ`, then `hₙ(aₙ) → v(ξ)`. -/
+/-- If bounded functions $`h_n` converge to {lean}`v` in the sup norm, {lean}`v` is continuous at
+{lean}`ξ` and $`a_n \to \xi`, then $`h_n(a_n) \to v(\xi)`. -/
 theorem infty_tendsto_apply {E : Type*} [NormedAddCommGroup E] [TopologicalSpace ι] {α : Type*}
     {l : Filter α} {h : α → lp (fun _ : ι ↦ E) ∞} {v : lp (fun _ : ι ↦ E) ∞} {a : α → ι}
     {ξ : ι} (hv : Tendsto h l (𝓝 v)) (hξ : ContinuousAt v ξ) (ha : Tendsto a l (𝓝 ξ)) :
@@ -167,9 +176,9 @@ open Set TopologicalSpace
 
 variable {T : Type*}
 
-/-- **A separable subset of `ℓ^∞(T)` is normed by countably many coordinates.** For a separable
-`S ⊆ ℓ^∞(T)` there is a countable `T₀ ⊆ T` such that, for `z, w ∈ S`, a bound on `|z t - w t|`
-over `t ∈ T₀` bounds `‖z - w‖`. -/
+/-- *A separable subset of $`\mathcal{l}^{\infty}(T)` is normed by countably many coordinates.* For
+a separable $`S \subseteq \mathcal{l}^{\infty}(T)` there is a countable $`T_0 \subseteq T` such
+that, for $`z, w \in S`, a bound on $`|z(t) - w(t)|` over $`t \in T_0` bounds $`\|z - w\|`. -/
 theorem exists_countable_norm_sub_le_of_isSeparable {S : Set (BoundedFn T)} (hS : IsSeparable S) :
     ∃ T₀ : Set T, T₀.Countable ∧ ∀ z ∈ S, ∀ w ∈ S, ∀ c : ℝ, 0 ≤ c →
       (∀ t ∈ T₀, |z t - w t| ≤ c) → ‖z - w‖ ≤ c := by
@@ -218,9 +227,9 @@ theorem exists_countable_norm_sub_le_of_isSeparable {S : Set (BoundedFn T)} (hS 
       linarith
     linarith
 
-/-- **A separable subset of `ℓ^∞(T)` is normed by countably many coordinates.** For a separable
-`S ⊆ ℓ^∞(T)` there is a countable `T₀ ⊆ T` such that the extended norm of every `z ∈ S` is the
-supremum of `‖z t‖ₑ` over `t ∈ T₀`. -/
+/-- *A separable subset of $`\mathcal{l}^{\infty}(T)` is normed by countably many coordinates.* For
+a separable $`S \subseteq \mathcal{l}^{\infty}(T)` there is a countable $`T_0 \subseteq T` such that
+the extended norm of every $`z \in S` is the supremum of $`\|z(t)\|_{e}` over $`t \in T_0`. -/
 theorem exists_countable_eNorm_eq_iSup_of_isSeparable {S : Set (BoundedFn T)}
     (hS : IsSeparable S) :
     ∃ T₀ : Set T, T₀.Countable ∧ ∀ z ∈ S, ‖z‖ₑ = ⨆ t : T₀, ‖z t‖ₑ := by
@@ -262,21 +271,21 @@ private theorem memℓp_iSup_abs {x : κ → BoundedFn ι} (hx : BddAbove (range
     ((hC ⟨k, rfl⟩).trans (le_max_left _ _))) (le_max_right _ _)
 
 /-- The coordinatewise supremum of the absolute values of a family of bounded real functions.
-For a family with bounded norms its value at `i` is `⨆ k, |x k i|`
-(`TauCeti.BoundedFn.iSupAbs_apply`), and its norm is `⨆ k, ‖x k‖`
-(`TauCeti.BoundedFn.norm_iSupAbs`). A family with unbounded norms is sent to `0`. -/
+For a family with bounded norms its value at $`i` is $`\sup_k |x(k, i)|`
+({forward}`TauCeti.BoundedFn.iSupAbs_apply`), and its norm is {lean}`⨆ k, ‖x k‖`
+({forward}`TauCeti.BoundedFn.norm_iSupAbs`). A family with unbounded norms is sent to $`0`. -/
 noncomputable def iSupAbs (x : κ → BoundedFn ι) : BoundedFn ι :=
   open scoped Classical in
   if hx : BddAbove (range fun k ↦ ‖x k‖) then ⟨fun i ↦ ⨆ k, |x k i|, memℓp_iSup_abs hx⟩ else 0
 
-/-- For a family with bounded norms, the coordinatewise supremum of absolute values at `i` is
-`⨆ k, |x k i|`. -/
+/-- For a family with bounded norms, the coordinatewise supremum of absolute values at {lean}`i` is
+{lean}`⨆ k, |x k i|`. -/
 @[simp]
 theorem iSupAbs_apply {x : κ → BoundedFn ι} (hx : BddAbove (range fun k ↦ ‖x k‖)) (i : ι) :
     iSupAbs x i = ⨆ k, |x k i| := by
   simp only [iSupAbs, hx, ↓reduceDIte, lp.coe_mk]
 
-/-- A family with unbounded norms has coordinatewise supremum of absolute values `0`. -/
+/-- A family with unbounded norms has coordinatewise supremum of absolute values $`0`. -/
 theorem iSupAbs_of_not_bddAbove {x : κ → BoundedFn ι} (hx : ¬BddAbove (range fun k ↦ ‖x k‖)) :
     iSupAbs x = 0 := by
   simp only [iSupAbs, hx, ↓reduceDIte]
@@ -288,8 +297,8 @@ theorem iSupAbs_apply_nonneg (x : κ → BoundedFn ι) (i : ι) : 0 ≤ iSupAbs 
     exact Real.iSup_nonneg fun k ↦ abs_nonneg _
   · simp [iSupAbs_of_not_bddAbove hx]
 
-/-- For a family with bounded norms, each `|x k i|` is at most the coordinatewise supremum of
-absolute values at `i`. -/
+/-- For a family with bounded norms, each {lean}`|x k i|` is at most the coordinatewise supremum of
+absolute values at {lean}`i`. -/
 theorem abs_apply_le_iSupAbs_apply {x : κ → BoundedFn ι} (hx : BddAbove (range fun k ↦ ‖x k‖))
     (k : κ) (i : ι) : |x k i| ≤ iSupAbs x i := by
   rw [iSupAbs_apply hx]
@@ -298,8 +307,8 @@ theorem abs_apply_le_iSupAbs_apply {x : κ → BoundedFn ι} (hx : BddAbove (ran
   rintro _ ⟨j, rfl⟩
   exact (lp.infty_abs_apply_le_norm _ _).trans (hC ⟨j, rfl⟩)
 
-/-- A nonnegative bound on all `|x k i|` bounds the coordinatewise supremum of absolute values
-at `i`. -/
+/-- A nonnegative bound on all $`|x(k, i)|` bounds the coordinatewise supremum of absolute values
+at {lean}`i`. -/
 theorem iSupAbs_apply_le {x : κ → BoundedFn ι} {i : ι} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ k, |x k i| ≤ c) : iSupAbs x i ≤ c := by
   by_cases hx : BddAbove (range fun k ↦ ‖x k‖)
@@ -307,8 +316,8 @@ theorem iSupAbs_apply_le {x : κ → BoundedFn ι} {i : ι} {c : ℝ} (hc : 0 �
     exact Real.iSup_le h hc
   · simpa [iSupAbs_of_not_bddAbove hx] using hc
 
-/-- For a family with bounded norms, a nonnegative `c` bounds the coordinatewise supremum of
-absolute values at `i` exactly when it bounds every `|x k i|`. -/
+/-- For a family with bounded norms, a nonnegative {lean}`c` bounds the coordinatewise supremum of
+absolute values at {lean}`i` exactly when it bounds every $`|x(k, i)|`. -/
 theorem iSupAbs_apply_le_iff {x : κ → BoundedFn ι} (hx : BddAbove (range fun k ↦ ‖x k‖))
     {i : ι} {c : ℝ} (hc : 0 ≤ c) : iSupAbs x i ≤ c ↔ ∀ k, |x k i| ≤ c :=
   ⟨fun h k ↦ (abs_apply_le_iSupAbs_apply hx k i).trans h, iSupAbs_apply_le hc⟩
@@ -344,8 +353,8 @@ theorem iSupAbs_comp_apply_le {κ' : Type*} {x : κ → BoundedFn ι}
     iSupAbs (x ∘ e) i ≤ iSupAbs x i :=
   iSupAbs_apply_le (iSupAbs_apply_nonneg x i) fun k ↦ abs_apply_le_iSupAbs_apply hx (e k) i
 
-/-- If two families are uniformly within `c` of each other and one of them has bounded norms,
-then their coordinatewise suprema of absolute values are within `c` of each other. -/
+/-- If two families are uniformly within {lean}`c` of each other and one of them has bounded norms,
+then their coordinatewise suprema of absolute values are within {lean}`c` of each other. -/
 theorem norm_iSupAbs_sub_iSupAbs_le {x y : κ → BoundedFn ι}
     (hy : BddAbove (range fun k ↦ ‖y k‖)) {c : ℝ} (hc : 0 ≤ c) (h : ∀ k, ‖x k - y k‖ ≤ c) :
     ‖iSupAbs x - iSupAbs y‖ ≤ c := by
@@ -370,7 +379,7 @@ theorem bddAbove_range_norm_of_totallyBounded {x : κ → BoundedFn ι}
   rw [range_comp']
   exact hx.isBounded.bddAbove_norm
 
-/-- On finite families, the coordinatewise supremum of absolute values is `1`-Lipschitz for the
+/-- On finite families, the coordinatewise supremum of absolute values is $`1`-Lipschitz for the
 supremum norm of the family. -/
 theorem lipschitzWith_iSupAbs [Fintype κ] :
     LipschitzWith 1 (iSupAbs : (κ → BoundedFn ι) → BoundedFn ι) := by
@@ -379,7 +388,7 @@ theorem lipschitzWith_iSupAbs [Fintype κ] :
   exact norm_iSupAbs_sub_iSupAbs_le (finite_range _).bddAbove (norm_nonneg _)
     fun k ↦ norm_le_pi_norm (x - y) k
 
-/-- **Finite windows approximate the coordinatewise supremum.** For a totally bounded family of
+/-- *Finite windows approximate the coordinatewise supremum.* For a totally bounded family of
 bounded real functions, the coordinatewise suprema of absolute values over finite subfamilies
 converge in norm to the coordinatewise supremum over the whole family, along the directed set of
 finite subfamilies. -/
@@ -415,9 +424,9 @@ section lift
 
 variable {ι : Type*}
 
-/-- A real function on `ι` as an element of `ℓ^∞(ι)`: the function itself when it is bounded
-(`TauCeti.BoundedFn.coe_lift`), and the junk value `0` otherwise
-(`TauCeti.BoundedFn.lift_of_not_memℓp`). -/
+/-- A real function on {lean}`ι` as an element of $`\mathcal{l}^{\infty}(\iota)`: the function
+itself when it is bounded ({forward}`TauCeti.BoundedFn.coe_lift`), and the junk value $`0` otherwise
+({forward}`TauCeti.BoundedFn.lift_of_not_memℓp`). -/
 noncomputable def lift (g : ι → ℝ) : BoundedFn ι :=
   open scoped Classical in
   if hg : Memℓp g ∞ then ⟨g, hg⟩ else 0
@@ -427,12 +436,12 @@ noncomputable def lift (g : ι → ℝ) : BoundedFn ι :=
 theorem coe_lift {g : ι → ℝ} (hg : Memℓp g ∞) : ⇑(lift g) = g := by
   simp only [lift, hg, ↓reduceDIte, lp.coe_mk]
 
-/-- An unbounded real function lifts to `0`. -/
+/-- An unbounded real function lifts to $`0`. -/
 @[simp]
 theorem lift_of_not_memℓp {g : ι → ℝ} (hg : ¬Memℓp g ∞) : lift g = 0 := by
   simp only [lift, hg, ↓reduceDIte]
 
-/-- An element of `ℓ^∞(ι)` is the lift of its own values. -/
+/-- An element of $`\mathcal{l}^{\infty}(\iota)` is the lift of its own values. -/
 @[simp]
 theorem lift_coe (z : BoundedFn ι) : lift ⇑z = z :=
   lp.ext (coe_lift (lp.memℓp z))

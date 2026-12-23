@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Tangent
 public import TauCeti.Probability.IdentDistrib.Independent
 
+set_option doc.verso true
+
 /-!
 # UMD comparison for conditionally independent tangent martingales
 
@@ -23,7 +25,7 @@ needed. Complex Banach spaces use their underlying real spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.9–4.4.14, pp. 324–328.
 -/
 

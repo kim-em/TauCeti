@@ -8,26 +8,31 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 import TauCeti.Analysis.Normed.Interpolation.Exponent
 import TauCeti.Analysis.SpecialFunctions.Log.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Telescoping mean representations
 
-A sequence `v n` of elements of the intersection `X₀ ∩ X₁` whose images in the sum space telescope,
-`v n = A (n + 1) - A n` with `A n → x` at `+∞` and `A n → 0` at `-∞`, gives a mean representation
-of `x` equal to `v n` on `[e ^ n, e ^ (n + 1))`, provided it is integrable
-(`TauCeti.CompatibleCouple.isMeanRepresentation_comp_floor_log`). This is how decompositions of
-`x` along a sequence of parameters produce mean representations, and hence bounds on the second
-mean.
+A sequence $`v(n)` of elements of the intersection $`X_0 \cap X_1` whose images in the sum space
+telescope, $`v(n) = A(n + 1) - A(n)` with $`A n \to x` at $`+\infty` and $`A n \to 0` at $`-\infty`,
+gives a mean representation of $`x` equal to $`v(n)` on $`[e^n, e^{n + 1})`, provided it is
+integrable ({forward}`TauCeti.CompatibleCouple.isMeanRepresentation_comp_floor_log`). This is how
+decompositions of $`x` along a sequence of parameters produce mean representations, and hence bounds
+on the second mean.
 
 ## Main definitions and results
 
-* `TauCeti.CompatibleCouple.telescopingPiece`: the increments `(aₙ₊₁ - aₙ, bₙ - bₙ₊₁)` of
-  decompositions `x = aₙ + bₙ`, as elements of the intersection.
-* `TauCeti.CompatibleCouple.tendsto_fstToSum_of_norm_add_exp_mul_norm_le`: for `0 < θ < 1` and
-  `x` of finite `K`-method norm, decompositions controlled by the `K`-functional at parameters
-  `e ^ sₙ` with `sₙ → ±∞` as `n → ±∞` satisfy `aₙ → x` as `n → ∞` and `aₙ → 0` as `n → -∞`.
-* `TauCeti.CompatibleCouple.isMeanRepresentation_comp_floor_log`: telescoping sequences give mean
-  representations.
+* {forward}`TauCeti.CompatibleCouple.telescopingPiece`: the increments
+  $`(a_{n+1} - a_n, b_n - b_{n+1})` of decompositions $`x = a_n + b_n`, as elements of the
+  intersection.
+* {forward}`TauCeti.CompatibleCouple.tendsto_fstToSum_of_norm_add_exp_mul_norm_le`: for
+  $`0 < \theta < 1` and $`x` of finite $`K`-method norm, decompositions controlled by the
+  $`K`-functional at parameters $`e^s_n` with $`s_n \to \pm\infty` as $`n \to \pm\infty` satisfy
+  $`a_n \to x` as $`n \to \infty` and $`a_n \to 0` as $`n \to -\infty`.
+* {forward}`TauCeti.CompatibleCouple.isMeanRepresentation_comp_floor_log`: telescoping sequences
+  give mean representations.
 -/
 
 public noncomputable section
@@ -46,8 +51,8 @@ section Decompositions
 
 variable {a : ℤ → X₀} {b : ℤ → X₁}
 
-/-- The increments `(aₙ₊₁ - aₙ, bₙ - bₙ₊₁)` of decompositions `x = aₙ + bₙ`, as elements of the
-intersection: `aₙ₊₁ - aₙ = bₙ - bₙ₊₁` in the sum space. -/
+/-- The increments $`(a_{n+1} - a_n, b_n - b_{n+1})` of decompositions $`x = a_n + b_n`, as elements
+of the intersection: $`a_{n+1} - a_n = b_n - b_{n+1}` in the sum space. -/
 def telescopingPiece (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x) (n : ℤ) : C.inter :=
   ⟨(a (n + 1) - a n, b n - b (n + 1)), by
     have h (m : ℤ) : C.embed₀ (a m) = C.sumSpaceEmbed x - C.embed₁ (b m) := by
@@ -55,27 +60,28 @@ def telescopingPiece (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x) (n :
     simp only [mem_inter_iff, map_sub, h]
     abel⟩
 
-/-- A telescoping piece, as a pair, is `(aₙ₊₁ - aₙ, bₙ - bₙ₊₁)`. This is the `simp` form; the
-coordinate projections `interFst` and `interSnd` simplify to the components of the pair. -/
+/-- A telescoping piece, as a pair, is $`(a_{n+1} - a_n, b_n - b_{n+1})`. This is the {tactic}`simp`
+form; the coordinate projections {name}`interFst` and {name}`interSnd` simplify to the components of
+the pair. -/
 @[simp]
 theorem coe_telescopingPiece (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x) (n : ℤ) :
     (telescopingPiece hab n : X₀ × X₁) = (a (n + 1) - a n, b n - b (n + 1)) :=
   (rfl)
 
-/-- The `X₀`-coordinate of a telescoping piece is `aₙ₊₁ - aₙ`. -/
+/-- The {lean}`X₀`-coordinate of a telescoping piece is $`a_{n+1} - a_n`. -/
 theorem interFst_telescopingPiece (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x)
     (n : ℤ) : C.interFst (telescopingPiece hab n) = a (n + 1) - a n :=
   C.interFst_apply _
 
-/-- The `X₁`-coordinate of a telescoping piece is `bₙ - bₙ₊₁`. -/
+/-- The {lean}`X₁`-coordinate of a telescoping piece is $`b_n - b_{n+1}`. -/
 theorem interSnd_telescopingPiece (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x)
     (n : ℤ) : C.interSnd (telescopingPiece hab n) = b n - b (n + 1) :=
   C.interSnd_apply _
 
-/-- For `0 < θ < 1`, `x` of finite `K`-method norm and parameters `e ^ sₙ` with `sₙ → ±∞` as
-`n → ±∞`, decompositions `x = aₙ + bₙ` with
-`‖aₙ‖ + e ^ sₙ ‖bₙ‖ ≤ c K(e ^ sₙ, x)` satisfy `aₙ → x` as `n → ∞` (since `bₙ → 0` in `X₁`) and
-`aₙ → 0` as `n → -∞` in the sum space. -/
+/-- For $`0 < \theta < 1`, {lean}`x` of finite $`K`-method norm and parameters $`e^s_n` with
+$`s_n \to \pm\infty` as $`n \to \pm\infty`, decompositions $`x = a_n + b_n` with
+$`\|a_n\| + e^s_n \|b_n\| \le c K(e^s_n, x)` satisfy $`a_n \to x` as $`n \to \infty` (since
+$`b_n \to 0` in {lean}`X₁`) and $`a_n \to 0` as $`n \to -\infty` in the sum space. -/
 theorem tendsto_fstToSum_of_norm_add_exp_mul_norm_le [T1Space V] {θ : ℝ} {p : ℝ≥0∞}
     (hθ : θ ∈ Ioo 0 1) (hp : 1 ≤ p) (hx : C.kMethodENorm θ p x < ⊤) {c : ℝ} (hc : 0 ≤ c)
     {s : ℤ → ℝ} (hs_top : Tendsto s atTop atTop) (hs_bot : Tendsto s atBot atBot)
@@ -122,10 +128,10 @@ end Decompositions
 variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [T1Space V]
 
-/-- **Telescoping mean representations.** If the values `v n` of an intersection-valued sequence
-are the increments `A (n + 1) - A n` of a sequence in the sum space tending to `x` at `+∞` and to
-`0` at `-∞`, then the function equal to `v n` on `[e ^ n, e ^ (n + 1))` represents `x`, provided it
-is integrable in the sum space. -/
+/-- *Telescoping mean representations.* If the values $`v(n)` of an intersection-valued sequence are
+the increments $`A(n + 1) - A(n)` of a sequence in the sum space tending to {lean}`x` at $`+\infty`
+and to $`0` at $`-\infty`, then the function equal to $`v(n)` on $`[e^n, e^{n + 1})` represents
+{lean}`x`, provided it is integrable in the sum space. -/
 theorem isMeanRepresentation_comp_floor_log [CompleteSpace C.SumSpace]
     {v : ℤ → C.inter} {A : ℤ → C.SumSpace}
     (hv : ∀ n, C.fstToSum (C.interFst (v n)) = A (n + 1) - A n)

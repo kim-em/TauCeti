@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.Bochner
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 
+set_option doc.verso true
+
 /-!
 # Optimal UMD cube constants of Bochner spaces
 
@@ -24,7 +26,7 @@ estimate, since their common norm factor cancels.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 

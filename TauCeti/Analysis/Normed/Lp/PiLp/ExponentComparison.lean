@@ -10,6 +10,8 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import Mathlib.Analysis.Normed.Lp.LpEquiv
 import TauCeti.Data.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Finite-product norms at two exponents
 

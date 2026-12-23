@@ -17,127 +17,145 @@ import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Topology.Algebra.Module.Cone
 import TauCeti.Topology.MetricSpace.CoboundedImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid decay in conic neighbourhoods
 
-Let `Γ` be an open subset of a real normed space which is closed under multiplication by positive
-reals, such as an open cone of frequencies in microlocal analysis. Every `ξ ∈ Γ` lies in a smaller
-open cone `Γ'` which stays inside `Γ` after perturbations proportional to the size of the
-frequency: for some `c > 0`, the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`.
-Take `Γ'` to be the cone over a small ball about `ξ`. Such a `Γ'` can also be chosen inside a
-closed cone `F` whose nonzero elements lie in `Γ`: the cones over a small open and the
-concentric closed ball of directions.
+Let $`\Gamma` be an open subset of a real normed space which is closed under multiplication by
+positive reals, such as an open cone of frequencies in microlocal analysis. Every $`\xi \in \Gamma`
+lies in a smaller open cone $`\Gamma'` which stays inside $`\Gamma` after perturbations proportional
+to the size of the frequency: for some $`c > 0`, the closed ball of radius $`c \|\eta\|` about every
+$`\eta \in \Gamma'` lies in $`\Gamma`. Take $`\Gamma'` to be the cone over a small ball about
+$`\xi`. Such a $`\Gamma'` can also be chosen inside a closed cone $`F` whose nonzero elements lie in
+$`\Gamma`: the cones over a small open and the concentric closed ball of directions.
 
-This is the geometric input to the localization of rapid decay in cones. If `F` grows at most
-polynomially and decays rapidly on `Γ`, and the coefficients `a i` decay rapidly in `‖v i‖`, then
-the superposition `∑ i, a i • F (η - v i)` decays rapidly on `Γ'`: the shifts with
-`‖v i‖ ≤ c ‖η‖` evaluate `F` at points of `Γ` of size comparable to `‖η‖`, and the remaining
-shifts have `‖v i‖` comparable to `‖η‖`, where the decay of the coefficients wins. Applied to the
-Fourier coefficients of a smooth function, this shows that rapid decay of a localized Fourier
-transform in a cone survives multiplication of the cutoff by a smooth function.
+This is the geometric input to the localization of rapid decay in cones. If $`F` grows at most
+polynomially and decays rapidly on $`\Gamma`, and the coefficients $`a(i)` decay rapidly in
+$`\|v i\|`, then the superposition $`\sum_i a(i) \cdot F(\eta - v(i))` decays rapidly on $`\Gamma'`:
+the shifts with $`\|v i\| \le c \|\eta\|` evaluate $`F` at points of $`\Gamma` of size comparable to
+$`\|\eta\|`, and the remaining shifts have $`\|v i\|` comparable to $`\|\eta\|`, where the decay of
+the coefficients wins. Applied to the Fourier coefficients of a smooth function, this shows that
+rapid decay of a localized Fourier transform in a cone survives multiplication of the cutoff by a
+smooth function.
 
 Rapid decay in a cone also survives multiplication by a function of polynomial growth in other
-variables: if `g` decays rapidly on a cone around `a ζ₀ ≠ 0`, then `g (a ζ) h (b ζ)` decays rapidly
-on the cone of those `ζ` with `a ζ` in that cone and `‖b ζ‖ < c ‖a ζ‖`. This is how the localized
-Fourier transform of a tensor product inherits the decay of one of its factors.
+variables: if $`g` decays rapidly on a cone around $`a \zeta_0 \ne 0`, then
+$`g(a \zeta) \, h(b \zeta)` decays rapidly on the cone of those $`\zeta` with $`a \zeta` in that
+cone and $`\|b \zeta\| < c \|a \zeta\|`. This is how the localized Fourier transform of a tensor
+product inherits the decay of one of its factors.
 
 In a proper space, if every unit vector of a closed cone lies in an open cone, finitely many of
-these cones cover the nonzero vectors of the closed cone, by compactness of the unit sphere. This
-is how conditions imposed direction by direction combine into one condition on a whole closed
-cone of frequencies. By the same compactness, a continuous linear map `L` with no zeros on the
-nonzero vectors of a closed cone `V` is bounded below there, `‖η‖ ≤ c ‖L η‖`, and maps `V` to a
-closed cone. This is how a closed cone of frequencies is transported along the transpose of a
+these cones cover the nonzero vectors of the closed cone, by compactness of the unit sphere. This is
+how conditions imposed direction by direction combine into one condition on a whole closed cone of
+frequencies. By the same compactness, a continuous linear map $`L` with no zeros on the nonzero
+vectors of a closed cone $`V` is bounded below there, $`\|\eta\| \le c \|L \eta\|`, and maps $`V` to
+a closed cone. This is how a closed cone of frequencies is transported along the transpose of a
 linear map.
 
-Applying a linear automorphism `B`, the image of a smaller cone also separates: there are an open
-cone `Γ'` around `B η₀` and `c > 0` such that `B ζ` is at distance at least `c (‖ξ‖ + ‖ζ‖)` from
-every `ξ ∈ Γ'` whenever `ζ ∉ Γ` or `‖ζ‖ < c ‖ξ‖`. This is how a cone in which a localized Fourier
-transform decays is transported along the transposed derivative of a change of variables.
+Applying a linear automorphism $`B`, the image of a smaller cone also separates: there are an open
+cone $`\Gamma'` around $`B \eta_0` and $`c > 0` such that $`B \zeta` is at distance at least
+$`c (\|\xi\| + \|\zeta\|)` from every $`\xi \in \Gamma'` whenever $`\zeta \notin \Gamma` or
+$`\|\zeta\| < c \|\xi\|`. This is how a cone in which a localized Fourier transform decays is
+transported along the transposed derivative of a change of variables.
 
-Similarly, for a continuous linear map `p` on a proper space and an open cone `Γ` containing the
-nonzero vectors that `p` maps to the ray through `ξ₀ ≠ 0`, the image `p ζ` of every `ζ ∉ Γ` stays at
-distance at least `c (‖ξ‖ + ‖ζ‖)` from every `ξ` in an open cone `Γ'` around `ξ₀`. Then if `F`
-decays rapidly on `Γ` and `g` decays rapidly everywhere, `g (ξ - p ζ) F ζ` decays rapidly in
-`ξ ∈ Γ'` and `ζ` jointly. This is how a cone in which a localized Fourier transform decays is
-transported along the transpose of an injective linear map, such as the inclusion `x ↦ (x, 0)`.
+Similarly, for a continuous linear map $`p` on a proper space and an open cone $`\Gamma` containing
+the nonzero vectors that $`p` maps to the ray through $`\xi_0 \ne 0`, the image $`p \zeta` of every
+$`\zeta \notin \Gamma` stays at distance at least $`c (\|\xi\| + \|\zeta\|)` from every $`\xi` in an
+open cone $`\Gamma'` around $`\xi_0`. Then if $`F` decays rapidly on $`\Gamma` and $`g` decays
+rapidly everywhere, $`g(\xi - p \zeta) \, F(\zeta)` decays rapidly in $`\xi \in \Gamma'` and
+$`\zeta` jointly. This is how a cone in which a localized Fourier transform decays is transported
+along the transpose of an injective linear map, such as the inclusion $`x \mapsto (x, 0)`.
 
-For a cone `Γ ⊆ E × E` of directions over an open set `Ω`, closed in `Ω × (E \ {0})`, a closed
-cone of directions avoiding the directions of `Γ` at a point `x₀ ∈ Ω` still avoids them over a
-neighbourhood of `x₀`, again by compactness of the unit sphere. This is how a cone in which a
-localized Fourier transform decays is chosen uniformly near a point.
+For a cone $`\Gamma \subseteq E \times E` of directions over an open set $`\Omega`, closed in
+$`\Omega \times (E \setminus \{0\})`, a closed cone of directions avoiding the directions of
+$`\Gamma` at a point $`x_0 \in \Omega` still avoids them over a neighbourhood of $`x_0`, again by
+compactness of the unit sphere. This is how a cone in which a localized Fourier transform decays is
+chosen uniformly near a point.
 
-Conversely, decay forbids constancy: a function with `(1 + ‖η‖) ‖g η‖` bounded on an open cone
-around `ξ ≠ 0` vanishes wherever it is constant along a line `t ↦ t • ξ + w`, since the line
-eventually lies in the cone. This is how lower bounds on wave front sets are proved.
+Conversely, decay forbids constancy: a function with $`(1 + \|\eta\|) \|g \eta\|` bounded on an open
+cone around $`\xi \ne 0` vanishes wherever it is constant along a line $`t \mapsto t \cdot \xi + w`,
+since the line eventually lies in the cone. This is how lower bounds on wave front sets are proved.
 
 ## Main results
 
-* `IsOpen.exists_cone_exists_smul_mem`: the open cone over an open set containing `ξ`.
-* `IsOpen.exists_cone_closedBall_subset`: an open cone `Γ` containing `ξ` contains a smaller open
-  cone `Γ'` containing `ξ` such that `closedBall η (c * ‖η‖) ⊆ Γ` for every `η ∈ Γ'`.
-* `IsOpen.exists_isOpen_cone_subset_isClosed_cone`: an open cone `Γ` containing `ξ` contains the
-  nonzero elements of a closed cone `F` which contains an open cone `Γ'` containing `ξ`.
-* `IsOpen.eq_zero_of_forall_smul_add_eq`: a function with `(1 + ‖η‖) ‖g η‖` bounded on an open
-  cone around `ξ ≠ 0` vanishes wherever it is constant along a line `t ↦ t • ξ + w`.
-* `IsOpen.exists_pos_setOf_norm_fst_lt_subset`: an open cone of `E × D` containing the nonzero
-  vectors of `{0} × D` contains a cone `‖ζ.1‖ < c ‖ζ.2‖` around them.
-* `IsOpen.exists_cone_mul_add_le_norm_sub`: for a linear automorphism `B`, an open cone `Γ'`
-  around `B η₀` with `c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖` for `ξ ∈ Γ'` and `ζ ∉ Γ` or `‖ζ‖ < c ‖ξ‖`.
-* `IsOpen.exists_pos_forall_mul_norm_le_norm_apply_sub_smul`,
-  `IsOpen.exists_cone_mul_add_le_norm_apply_sub`: for an open cone `Γ` containing the nonzero
-  vectors that `p` maps to the ray through `ξ₀`, `p ζ` stays at distance at least `ε ‖ζ‖` from the
-  ray for `ζ ∉ Γ`, and at distance at least `c (‖ξ‖ + ‖ζ‖)` from an open cone `Γ'` around `ξ₀`.
-* `TauCeti.exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le`: the joint rapid decay
-  of `g (ξ - p ζ) F ζ` in `ξ ∈ Γ'` and `ζ`.
-* `TauCeti.mem_of_mem_closure_of_forall_closedBall_subset`: the nonzero points of the closure of
-  such a `Γ'` still lie in `Γ`.
-* `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum`: decay of order `N` on `Γ'` of a
-  superposition of translates of a function decaying at order `N` on `Γ`, with rapidly decreasing
-  coefficients, bounded by a weighted `ℓ¹` norm of the coefficients.
-* `TauCeti.one_add_norm_pow_mul_norm_le_of_hasSum`: the same decay at a single `η`, for
-  coefficients that may depend on `η`, from bounds on the coefficients at large shifts.
-* `TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le`,
-  `TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm`: the bounds on a single translate
-  `F (η - v)` with a small or a large shift `v`.
-* `TauCeti.exists_one_add_norm_pow_mul_norm_apply_sub_le`: the pointwise bound behind
-  `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum` and its integral form: for `η ∈ Γ'`
-  and every shift `θ`, `(1 + ‖η‖) ^ N (1 + ‖η - θ‖) ^ M ‖F (η - θ)‖` is at most a constant times a
-  power of `1 + ‖θ‖`.
-* `TauCeti.exists_cone_decay_mul`: if `g` decays rapidly on an open cone around `a ζ₀ ≠ 0` and `h`
-  grows at most polynomially, then `ζ ↦ g (a ζ) * h (b ζ)` decays rapidly on an open cone around
-  `ζ₀`, provided `‖ζ‖ ≤ ‖a ζ‖ + ‖b ζ‖`.
-* `TauCeti.exists_finset_diff_singleton_subset_biUnion`: if every unit vector of a closed cone `V`
-  lies in an open cone, finitely many of these cones cover the nonzero vectors of `V`;
-  `TauCeti.exists_finset_compl_singleton_subset_biUnion` is the case `V = E`.
-* `ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`,
-  `ContinuousLinearMap.isClosed_image_of_isClosed_cone_of_apply_eq_zero_imp`: a continuous linear
-  map without zeros on the nonzero vectors of a closed cone is bounded below on it and maps it to
-  a closed set.
-* `TauCeti.exists_forall_le_of_diff_singleton_subset_biUnion`: bounds on finitely many sets
-  covering the nonzero elements of `V` combine into one bound on `V`.
-* `TauCeti.exists_finset_subset_biUnion_interior_and_isOpen_cone`: finitely many of given
+* {forward}`IsOpen.exists_cone_exists_smul_mem`: the open cone over an open set containing $`\xi`.
+* {forward}`IsOpen.exists_cone_closedBall_subset`: an open cone $`\Gamma` containing $`\xi` contains
+  a smaller open cone $`\Gamma'` containing $`\xi` such that
+  $`\operatorname{closedBall}(\eta, c \|\eta\|) \subseteq \Gamma` for every $`\eta \in \Gamma'`.
+* {forward}`IsOpen.exists_isOpen_cone_subset_isClosed_cone`: an open cone $`\Gamma` containing
+  $`\xi` contains the nonzero elements of a closed cone $`F` which contains an open cone $`\Gamma'`
+  containing $`\xi`.
+* {forward}`IsOpen.eq_zero_of_forall_smul_add_eq`: a function with $`(1 + \|\eta\|) \|g \eta\|`
+  bounded on an open cone around $`\xi \ne 0` vanishes wherever it is constant along a line
+  $`t \mapsto t \cdot \xi + w`.
+* {forward}`IsOpen.exists_pos_setOf_norm_fst_lt_subset`: an open cone of $`E \times D` containing
+  the nonzero vectors of $`\{0\} \times D` contains a cone $`\|\zeta_1\| < c \|\zeta_2\|` around
+  them.
+* {forward}`IsOpen.exists_cone_mul_add_le_norm_sub`: for a linear automorphism $`B`, an open cone
+  $`\Gamma'` around $`B \eta_0` with $`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|` for
+  $`\xi \in \Gamma'` and $`\zeta \notin \Gamma` or $`\|\zeta\| < c \|\xi\|`.
+* {forward}`IsOpen.exists_pos_forall_mul_norm_le_norm_apply_sub_smul`,
+  {forward}`IsOpen.exists_cone_mul_add_le_norm_apply_sub`: for an open cone $`\Gamma` containing the
+  nonzero vectors that $`p` maps to the ray through $`\xi_0`, $`p \zeta` stays at distance at least
+  $`\varepsilon \|\zeta\|` from the ray for $`\zeta \notin \Gamma`, and at distance at least
+  $`c (\|\xi\| + \|\zeta\|)` from an open cone $`\Gamma'` around $`\xi_0`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le`: the joint rapid
+  decay of $`g(\xi - p \zeta) \, F(\zeta)` in $`\xi \in \Gamma'` and $`\zeta`.
+* {forward}`TauCeti.mem_of_mem_closure_of_forall_closedBall_subset`: the nonzero points of the
+  closure of such a $`\Gamma'` still lie in $`\Gamma`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum`: decay of order $`N` on
+  $`\Gamma'` of a superposition of translates of a function decaying at order $`N` on $`\Gamma`,
+  with rapidly decreasing coefficients, bounded by a weighted $`\mathcal{l}^1` norm of the
+  coefficients.
+* {forward}`TauCeti.one_add_norm_pow_mul_norm_le_of_hasSum`: the same decay at a single $`\eta`, for
+  coefficients that may depend on $`\eta`, from bounds on the coefficients at large shifts.
+* {forward}`TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le`,
+  {forward}`TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm`: the bounds on a single
+  translate $`F (\eta - v)` with a small or a large shift $`v`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_apply_sub_le`: the pointwise bound behind
+  {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum` and its integral form: for
+  $`\eta \in \Gamma'` and every shift $`\theta`,
+  $`(1 + \|\eta\|)^N (1 + \|\eta - \theta\|)^M \|F (\eta - \theta)\|` is at most a constant times a
+  power of $`1 + \|\theta\|`.
+* {forward}`TauCeti.exists_cone_decay_mul`: if $`g` decays rapidly on an open cone around
+  $`a \zeta_0 \ne 0` and $`h` grows at most polynomially, then
+  $`\zeta \mapsto g(a \zeta) \, h(b \zeta)` decays rapidly on an open cone around $`\zeta_0`,
+  provided $`\|\zeta\| \le \|a \zeta\| + \|b \zeta\|`.
+* {forward}`TauCeti.exists_finset_diff_singleton_subset_biUnion`: if every unit vector of a closed
+  cone $`V` lies in an open cone, finitely many of these cones cover the nonzero vectors of $`V`;
+  {forward}`TauCeti.exists_finset_compl_singleton_subset_biUnion` is the case $`V = E`.
+* {forward}`ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`,
+  {forward}`ContinuousLinearMap.isClosed_image_of_isClosed_cone_of_apply_eq_zero_imp`: a continuous
+  linear map without zeros on the nonzero vectors of a closed cone is bounded below on it and maps
+  it to a closed set.
+* {forward}`TauCeti.exists_forall_le_of_diff_singleton_subset_biUnion`: bounds on finitely many sets
+  covering the nonzero elements of $`V` combine into one bound on $`V`.
+* {forward}`TauCeti.exists_finset_subset_biUnion_interior_and_isOpen_cone`: finitely many of given
   neighbourhoods of the points of a compact set cover it, and the corresponding open cones
   intersect in an open cone.
-* `IsOpen.isClosed_insert_zero_setOf_mem`, `IsOpen.exists_mem_nhds_disjoint_prod`,
-  `IsOpen.exists_mem_nhds_cone_disjoint_prod_infDist_lt`: for a cone `Γ ⊆ E × E` closed in
-  `Ω × (E \ {0})`, the directions of `Γ` at `x₀ ∈ Ω` with `0` form a closed set, a closed cone of
-  directions avoiding `Γ` at `x₀` avoids it over a neighbourhood of `x₀`, and the directions far
-  from those of `Γ` at `x₀` form such a cone.
-* `IsClosed.zero_mem_of_smul_mem`: a nonempty closed set closed under multiplication by positive
-  reals contains `0`.
-* `TauCeti.forall_smul_mem_neg`, `TauCeti.forall_smul_mem_compl`, `TauCeti.forall_smul_mem_add`,
-  `TauCeti.forall_smul_mem_insert_zero`: the negative and the complement of a set closed under
-  multiplication by positive reals, the sum of two such sets, and such a set with `0` adjoined, are
-  closed under multiplication by positive reals; so is `{0}`
-  (`TauCeti.forall_smul_mem_singleton_zero`).
-* `TauCeti.exists_nhds_cone_le_norm_of_continuous_of_homogeneous`: a continuous function
-  `f (y, η)`, positively homogeneous of degree `N` in `η` and nonzero at `(x, ξ)`, is bounded
-  below by `c₀ ‖η‖ ^ N` for `y` near `x` and `η` in an open cone around `ξ`.
+* {forward}`IsOpen.isClosed_insert_zero_setOf_mem`, {forward}`IsOpen.exists_mem_nhds_disjoint_prod`,
+  {forward}`IsOpen.exists_mem_nhds_cone_disjoint_prod_infDist_lt`: for a cone
+  $`\Gamma \subseteq E \times E` closed in $`\Omega \times (E \setminus \{0\})`, the directions of
+  $`\Gamma` at $`x_0 \in \Omega` with $`0` form a closed set, a closed cone of directions avoiding
+  $`\Gamma` at $`x_0` avoids it over a neighbourhood of $`x_0`, and the directions far from those of
+  $`\Gamma` at $`x_0` form such a cone.
+* {forward}`IsClosed.zero_mem_of_smul_mem`: a nonempty closed set closed under multiplication by
+  positive reals contains $`0`.
+* {forward}`TauCeti.forall_smul_mem_neg`, {forward}`TauCeti.forall_smul_mem_compl`,
+  {forward}`TauCeti.forall_smul_mem_add`, {forward}`TauCeti.forall_smul_mem_insert_zero`: the
+  negative and the complement of a set closed under multiplication by positive reals, the sum of two
+  such sets, and such a set with $`0` adjoined, are closed under multiplication by positive reals;
+  so is $`\{0\}` ({forward}`TauCeti.forall_smul_mem_singleton_zero`).
+* {forward}`TauCeti.exists_nhds_cone_le_norm_of_continuous_of_homogeneous`: a continuous function
+  $`f (y, \eta)`, positively homogeneous of degree $`N` in $`\eta` and nonzero at $`(x, \xi)`, is
+  bounded below by $`c_0 \|\eta\|^N` for $`y` near $`x` and $`\eta` in an open cone around $`\xi`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, proof of Lemma 8.1.1.
 -/
 
@@ -149,9 +167,9 @@ namespace IsOpen
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The cone over an open set: if `V` is open and contains `ξ`, there is an open set `Γ`
-containing `ξ` and closed under multiplication by positive reals, every element of which is
-rescaled by some `t > 0` into `V`. -/
+/-- The cone over an open set: if {lean}`V` is open and contains {lean}`ξ`, there is an open set
+$`\Gamma` containing {lean}`ξ` and closed under multiplication by positive reals, every element of
+which is rescaled by some $`t > 0` into {lean}`V`. -/
 theorem exists_cone_exists_smul_mem {V : Set E} (hV : IsOpen V) {ξ : E} (hξ : ξ ∈ V) :
     ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
       ∀ η ∈ Γ, ∃ t : ℝ, 0 < t ∧ t • η ∈ V := by
@@ -162,9 +180,10 @@ theorem exists_cone_exists_smul_mem {V : Set E} (hV : IsOpen V) {ξ : E} (hξ : 
   obtain ⟨t, ht, htη⟩ := hmem.1 hη
   exact hmem.2 ⟨t / s, div_pos ht hs, by rwa [smul_smul, div_mul_cancel₀ _ hs.ne']⟩
 
-/-- An open set `Γ` closed under multiplication by positive reals contains, around each of its
-points `ξ`, a smaller open set `Γ'` closed under multiplication by positive reals such that, for
-some `c > 0`, the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`. -/
+/-- An open set {lean}`Γ` closed under multiplication by positive reals contains, around each of its
+points {lean}`ξ`, a smaller open set $`\Gamma'` closed under multiplication by positive reals such
+that, for some $`c > 0`, the closed ball of radius $`c \|\eta\|` about every $`\eta \in \Gamma'`
+lies in {lean}`Γ`. -/
 theorem exists_cone_closedBall_subset {Γ : Set E} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {ξ : E} (hξ : ξ ∈ Γ) :
     ∃ Γ' : Set E, IsOpen Γ' ∧ ξ ∈ Γ' ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ', t • η ∈ Γ') ∧
@@ -199,10 +218,11 @@ theorem exists_cone_closedBall_subset {Γ : Set E} (hΓ : IsOpen Γ)
       _ = r := add_halves r
   simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using hcone t⁻¹ (inv_pos.2 ht) _ htζ
 
-/-- **A closed cone between two open cones.** If `Γ` is open, closed under multiplication by
-positive reals and contains `ξ`, there are a closed cone `F`, whose nonzero elements lie in `Γ`,
-and an open cone `Γ' ⊆ F` containing `ξ`. For `ξ ≠ 0` these are the cones over the closed and the
-open ball of directions of a small radius about the direction of `ξ`. -/
+/-- *A closed cone between two open cones.* If {lean}`Γ` is open, closed under multiplication by
+positive reals and contains {lean}`ξ`, there are a closed cone $`F`, whose nonzero elements lie in
+{lean}`Γ`, and an open cone $`\Gamma' \subseteq F` containing {lean}`ξ`. For $`\xi \ne 0` these are
+the cones over the closed and the open ball of directions of a small radius about the direction of
+{lean}`ξ`. -/
 theorem exists_isOpen_cone_subset_isClosed_cone {Γ : Set E} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {ξ : E} (hξ : ξ ∈ Γ) :
     ∃ F Γ' : Set E, IsClosed F ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ F, t • η ∈ F) ∧
@@ -238,8 +258,8 @@ theorem exists_isOpen_cone_subset_isClosed_cone {Γ : Set E} (hΓ : IsOpen Γ)
   · rw [mem_preimage, NormedSpace.normalize_smul_of_pos ht]
     exact hη.2
 
-/-- If `ζ` is at distance more than `c₂ ‖ν‖` from `ν`, with `0 < c₂ ≤ 1`, then `B ζ` is at
-distance at least a fixed multiple of `‖B ν‖ + ‖ζ‖` from `B ν`. -/
+/-- If {lean}`ζ` is at distance more than $`c_2 \|\nu\|` from {lean}`ν`, with $`0 < c_2 \le 1`, then
+{lean}`B ζ` is at distance at least a fixed multiple of {lean}`‖B ν‖ + ‖ζ‖` from {lean}`B ν`. -/
 private theorem mul_add_le_norm_sub_of_mul_lt_norm_sub (B : E ≃L[ℝ] E) {c₂ : ℝ} (hc₂ : 0 < c₂)
     (hc₂1 : c₂ ≤ 1) {ν ζ : E} (hfar : c₂ * ‖ν‖ < ‖ζ - ν‖) :
     c₂ / (3 * (1 + ‖(B : E →L[ℝ] E)‖) * (1 + ‖(B.symm : E →L[ℝ] E)‖)) * (‖B ν‖ + ‖ζ‖) ≤
@@ -270,8 +290,8 @@ private theorem mul_add_le_norm_sub_of_mul_lt_norm_sub (B : E ≃L[ℝ] E) {c₂
         rw [div_le_iff₀ (by positivity)]
         nlinarith [norm_nonneg (B ζ - B ν)]
 
-/-- If `ζ` is small compared with `ξ`, `‖ζ‖ < c ‖ξ‖` with `4 c (1 + ‖B‖) ≤ 1`, then
-`c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖`. -/
+/-- If {lean}`ζ` is small compared with {lean}`ξ`, $`\|\zeta\| < c \|\xi\|` with
+$`4 c (1 + \|B\|) \le 1`, then $`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|`. -/
 private theorem mul_add_le_norm_sub_of_norm_lt (B : E →L[ℝ] E) {c : ℝ} (hc : 0 < c)
     (hcB : c * (4 * (1 + ‖B‖)) ≤ 1) {ξ ζ : E} (hζ : ‖ζ‖ < c * ‖ξ‖) :
     c * (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖ := by
@@ -288,11 +308,13 @@ private theorem mul_add_le_norm_sub_of_norm_lt (B : E →L[ℝ] E) {c : ℝ} (hc
     simpa using mul_le_mul_of_nonneg_right hcoef (norm_nonneg ξ)
   nlinarith [h1, h2, hX, htri, hBζ]
 
-/-- **Separation from a cone.** Let `Γ` be an open set closed under multiplication by positive
-reals, `η₀ ∈ Γ`, and `B` a continuous linear automorphism. There are an open set `Γ'` closed under
-multiplication by positive reals with `B η₀ ∈ Γ'` and `c > 0` such that for every `ξ ∈ Γ'` and
-every `ζ` which lies outside `Γ`, or is small compared with `ξ`, the vector `B ζ` is far from `ξ`:
-`c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖` whenever `ζ ∉ Γ` or `‖ζ‖ < c ‖ξ‖`. -/
+/-- *Separation from a cone.* Let {lean}`Γ` be an open set closed under multiplication by positive
+reals, $`\eta_0 \in \Gamma`, and {lean}`B` a continuous linear automorphism. There are an open set
+$`\Gamma'` closed under multiplication by positive reals with $`B \eta_0 \in \Gamma'` and $`c > 0`
+such that for every $`\xi \in \Gamma'` and every $`\zeta` which lies outside {lean}`Γ`, or is small
+compared with $`\xi`, the vector $`B \zeta` is far from $`\xi`:
+$`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|` whenever $`\zeta \notin \Gamma` or
+$`\|\zeta\| < c \|\xi\|`. -/
 theorem exists_cone_mul_add_le_norm_sub {Γ : Set E} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {η₀ : E} (hη₀ : η₀ ∈ Γ) (B : E ≃L[ℝ] E) :
     ∃ Γ' : Set E, IsOpen Γ' ∧ B η₀ ∈ Γ' ∧ (∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ', t • ξ ∈ Γ') ∧
@@ -318,8 +340,8 @@ theorem exists_cone_mul_add_le_norm_sub {Γ : Set E} (hΓ : IsOpen Γ)
   · have hcB : c ≤ 1 / (4 * (1 + M)) := min_le_right _ _
     exact mul_add_le_norm_sub_of_norm_lt _ hc ((le_div_iff₀ (by positivity)).1 hcB) hζ
 
-/-- An open cone of `E × D` containing the nonzero vectors of `{0} × D` contains a cone
-`‖ζ.1‖ < c ‖ζ.2‖` around them, by compactness of the unit sphere of `D`. -/
+/-- An open cone of $`E \times D` containing the nonzero vectors of $`\{0\} \times D` contains a
+cone $`\|\zeta_1\| < c \|\zeta_2\|` around them, by compactness of the unit sphere of {lean}`D`. -/
 theorem exists_pos_setOf_norm_fst_lt_subset {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     [ProperSpace D] {Γ : Set (E × D)} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ ζ ∈ Γ, t • ζ ∈ Γ) (hD : ∀ b : D, b ≠ 0 → ((0 : E), b) ∈ Γ) :
@@ -342,10 +364,11 @@ theorem exists_pos_setOf_norm_fst_lt_subset {D : Type*} [NormedAddCommGroup D] [
       exact le_of_lt hζ
   simpa [smul_smul, mul_inv_cancel₀ hs.ne'] using hcone s hs _ hmem
 
-/-- **Distance from a ray outside a cone.** Let `p` be a continuous linear map from a proper real
-normed space `X`, and let `Γ` be an open subset of `X` closed under multiplication by positive
-reals containing every nonzero `ζ` with `p ζ` on the ray `{s • ξ₀ | s ≥ 0}`. Then `p ζ` is at
-distance at least `ε ‖ζ‖` from the ray for every `ζ ∉ Γ`, for some `ε > 0`. -/
+/-- *Distance from a ray outside a cone.* Let {lean}`p` be a continuous linear map from a proper
+real normed space {lean}`X`, and let {lean}`Γ` be an open subset of {lean}`X` closed under
+multiplication by positive reals containing every nonzero $`\zeta` with $`p \zeta` on the ray
+{lean}`{s • ξ₀ | s ≥ 0}`. Then $`p \zeta` is at distance at least $`\varepsilon \|\zeta\|` from the
+ray for every $`\zeta \notin \Gamma`, for some $`\varepsilon > 0`. -/
 theorem exists_pos_forall_mul_norm_le_norm_apply_sub_smul {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [ProperSpace X] {Γ : Set X} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ ζ ∈ Γ, t • ζ ∈ Γ) (p : X →L[ℝ] E) {ξ₀ : E}
@@ -379,12 +402,13 @@ theorem exists_pos_forall_mul_norm_le_norm_apply_sub_smul {X : Type*} [NormedAdd
   have h := (hεS _ hu).trans hdist
   rwa [inv_mul_eq_div, le_div_iff₀ hpos] at h
 
-/-- **Separation from a cone around the preimage of a ray.** Let `p` be a continuous linear map
-from a proper real normed space `X`, let `ξ₀ ≠ 0`, and let `Γ` be an open subset of `X` closed
-under multiplication by positive reals containing every nonzero `ζ` with `p ζ` on the ray
-`{s • ξ₀ | s ≥ 0}`. There are an open set `Γ'` closed under multiplication by positive reals with
-`ξ₀ ∈ Γ'` and `c > 0` such that `p ζ` is at distance at least `c (‖ξ‖ + ‖ζ‖)` from every
-`ξ ∈ Γ'` whenever `ζ ∉ Γ`. -/
+/-- *Separation from a cone around the preimage of a ray.* Let {lean}`p` be a continuous linear map
+from a proper real normed space {lean}`X`, let $`\xi_0 \ne 0`, and let {lean}`Γ` be an open subset
+of {lean}`X` closed under multiplication by positive reals containing every nonzero $`\zeta` with
+$`p \zeta` on the ray {lean}`{s • ξ₀ | s ≥ 0}`. There are an open set $`\Gamma'` closed under
+multiplication by positive reals with $`\xi_0 \in \Gamma'` and $`c > 0` such that $`p \zeta` is at
+distance at least $`c (\|\xi\| + \|\zeta\|)` from every $`\xi \in \Gamma'` whenever
+$`\zeta \notin \Gamma`. -/
 theorem exists_cone_mul_add_le_norm_apply_sub {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [ProperSpace X] {Γ : Set X} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ ζ ∈ Γ, t • ζ ∈ Γ) (p : X →L[ℝ] E) {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0)
@@ -432,11 +456,12 @@ theorem exists_cone_mul_add_le_norm_apply_sub {X : Type*} [NormedAddCommGroup X]
 
 
 open Filter in
-/-- **Decay in a cone forces vanishing along lines.** Let `Γ` be an open cone containing a nonzero
-`ξ`, and let `(1 + ‖η‖) ‖g η‖` be bounded on `Γ`. If `g` is constant along the line
-`t ↦ t • ξ + w`, then the constant is zero: the line eventually lies in `Γ`, where
-`‖g (t • ξ + w)‖ ≤ C / (1 + ‖t • ξ + w‖)` tends to `0`. Applied to a localized Fourier transform,
-this shows that a distribution is not microlocally smooth. -/
+/-- *Decay in a cone forces vanishing along lines.* Let {lean}`Γ` be an open cone containing a
+nonzero {lean}`ξ`, and let $`(1 + \|\eta\|) \|g \eta\|` be bounded on {lean}`Γ`. If {lean}`g` is
+constant along the line $`t \mapsto t \cdot \xi + w`, then the constant is zero: the line eventually
+lies in {lean}`Γ`, where $`\|g (t \cdot \xi + w)\| \le C / (1 + \|t \cdot \xi + w\|)` tends to $`0`.
+Applied to a localized Fourier transform, this shows that a distribution is not microlocally smooth.
+-/
 theorem eq_zero_of_forall_smul_add_eq {F : Type*} [NormedAddCommGroup F] {g : E → F} {Γ : Set E}
     (hΓ : IsOpen Γ) {ξ : E} (hξΓ : ξ ∈ Γ) (hξ : ξ ≠ 0)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {C : ℝ}
@@ -461,7 +486,7 @@ end IsOpen
 
 namespace IsClosed
 
-/-- A closed set closed under multiplication by positive reals contains `0` as soon as it is
+/-- A closed set closed under multiplication by positive reals contains $`0` as soon as it is
 nonempty. -/
 theorem zero_mem_of_smul_mem {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [ContinuousSMul ℝ E] {V : Set E} (hV : IsClosed V)
@@ -477,10 +502,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- If the closed ball of radius `c ‖η‖` about every point `η` of `Γ'` lies in `Γ`, then so does
-every nonzero point of the closure of `Γ'`. For an open cone `Γ'` as in
-`IsOpen.exists_cone_closedBall_subset`, the closure of `Γ'` is a closed cone whose nonzero points
-lie in `Γ`. -/
+/-- If the closed ball of radius $`c \|\eta\|` about every point $`\eta` of {lean}`Γ'` lies in
+{lean}`Γ`, then so does every nonzero point of the closure of {lean}`Γ'`. For an open cone
+{lean}`Γ'` as in {name}`IsOpen.exists_cone_closedBall_subset`, the closure of {lean}`Γ'` is a closed
+cone whose nonzero points lie in {lean}`Γ`. -/
 theorem mem_of_mem_closure_of_forall_closedBall_subset {Γ Γ' : Set E} {c : ℝ} (hc : 0 < c)
     (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ) {ξ : E} (hξ : ξ ∈ closure Γ') (hξ0 : ξ ≠ 0) :
     ξ ∈ Γ := by
@@ -493,9 +518,10 @@ theorem mem_of_mem_closure_of_forall_closedBall_subset {Γ Γ' : Set E} {c : ℝ
   rw [lt_div_iff₀ (by positivity)] at hξη
   nlinarith
 
-/-- **A translate by a small shift.** If `‖v‖ ≤ c ‖η‖` with `c ≤ 1 / 2` and the closed ball of
-radius `c ‖η‖` about `η` lies in a set `Γ` on which `(1 + ‖ζ‖) ^ n ‖F ζ‖ ≤ C₁`, then
-`(1 + ‖η‖) ^ n ‖F (η - v)‖ ≤ 2 ^ n C₁`, since `‖η - v‖ ≥ ‖η‖ / 2`. -/
+/-- *A translate by a small shift.* If $`\|v\| \le c \|\eta\|` with $`c \le 1 / 2` and the closed
+ball of radius $`c \|\eta\|` about {lean}`η` lies in a set {lean}`Γ` on which
+$`(1 + \|\zeta\|)^n \|F \zeta\| \le C_1`, then $`(1 + \|\eta\|)^n \|F (\eta - v)\| \le 2^n C_1`,
+since $`\|\eta - v\| \ge \|\eta\| / 2`. -/
 theorem one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le {G : Type*} [NormedAddCommGroup G]
     {F : E → G} {Γ : Set E} {n : ℕ} {C₁ : ℝ} (hdecay : ∀ ζ ∈ Γ, (1 + ‖ζ‖) ^ n * ‖F ζ‖ ≤ C₁) {c : ℝ}
     (hc1 : c ≤ 1 / 2) {η v : E} (hη : closedBall η (c * ‖η‖) ⊆ Γ) (hv : ‖v‖ ≤ c * ‖η‖) :
@@ -509,9 +535,9 @@ theorem one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le {G : Type*} [NormedAdd
     _ = 2 ^ n * ((1 + ‖η - v‖) ^ n * ‖F (η - v)‖) := by rw [mul_pow]; ring
     _ ≤ 2 ^ n * C₁ := by gcongr; exact hdecay _ hmem
 
-/-- **A translate by a large shift.** If `F` grows at most like `(1 + ‖ζ‖) ^ k` and
-`c ‖η‖ < ‖v‖` with `0 < c ≤ 1`, then `(1 + ‖η‖) ^ N ‖F (η - v)‖` is bounded by
-`C₀ c⁻¹ ^ (N + k) (1 + ‖v‖) ^ (N + 2 k)`, since `1 + ‖η‖ ≤ c⁻¹ (1 + ‖v‖)`. -/
+/-- *A translate by a large shift.* If {lean}`F` grows at most like $`(1 + \|\zeta\|)^k` and
+$`c \|\eta\| < \|v\|` with $`0 < c \le 1`, then $`(1 + \|\eta\|)^N \|F (\eta - v)\|` is bounded by
+$`C_0 {c^{-1}}^{N + k} (1 + \|v\|)^{N + 2 k}`, since $`1 + \|\eta\| \le c^{-1} (1 + \|v\|)`. -/
 theorem one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm {G : Type*} [NormedAddCommGroup G]
     {F : E → G} {C₀ : ℝ} {k : ℕ} (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) (N : ℕ) {c : ℝ} (hc : 0 < c)
     (hc1 : c ≤ 1) {η v : E} (hv : c * ‖η‖ < ‖v‖) :
@@ -531,12 +557,14 @@ theorem one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm {G : Type*} [NormedAdd
     _ ≤ C₀ * ((c⁻¹ * (1 + ‖v‖)) ^ (N + k) * (1 + ‖v‖) ^ k) := by gcongr
     _ = C₀ * c⁻¹ ^ (N + k) * (1 + ‖v‖) ^ (N + 2 * k) := by rw [mul_pow]; ring
 
-/-- **The pointwise bound behind rapid decay on a smaller cone.** Let `F` grow at most polynomially
-and let `(1 + ‖η‖) ^ (N + M) ‖F η‖` be bounded on a set `Γ`. If the closed ball of radius `c ‖η‖`
-about every `η ∈ Γ'` lies in `Γ`, then `(1 + ‖η‖) ^ N (1 + ‖η - θ‖) ^ M ‖F (η - θ)‖` is at most a
-constant times `(1 + ‖θ‖) ^ (N + 2 (M + k))`, for `η ∈ Γ'` and every shift `θ`. Shifts with
-`‖θ‖ ≤ c ‖η‖` evaluate `F` at points of `Γ` of size comparable to `‖η‖`, and the remaining shifts
-have `1 + ‖η‖` and `1 + ‖η - θ‖` controlled by powers of `1 + ‖θ‖`. -/
+/-- *The pointwise bound behind rapid decay on a smaller cone.* Let {lean}`F` grow at most
+polynomially and let $`(1 + \|\eta\|)^{N + M} \|F \eta\|` be bounded on a set {lean}`Γ`. If the
+closed ball of radius $`c \|\eta\|` about every $`\eta \in \Gamma'` lies in {lean}`Γ`, then
+$`(1 + \|\eta\|)^N (1 + \|\eta - \theta\|)^M \|F (\eta - \theta)\|` is at most a constant times
+$`(1 + \|\theta\|)^{N + 2 (M + k)}`, for $`\eta \in \Gamma'` and every shift $`\theta`. Shifts with
+$`\|\theta\| \le c \|\eta\|` evaluate {lean}`F` at points of {lean}`Γ` of size comparable to
+$`\|\eta\|`, and the remaining shifts have $`1 + \|\eta\|` and $`1 + \|\eta - \theta\|` controlled
+by powers of $`1 + \|\theta\|`. -/
 theorem exists_one_add_norm_pow_mul_norm_apply_sub_le {G : Type*} [SeminormedAddGroup G]
     {F : E → G} {C₀ : ℝ} {k : ℕ} (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ Γ' : Set E} {c : ℝ}
     (hc : 0 < c) (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ) {N M : ℕ}
@@ -586,13 +614,16 @@ theorem exists_one_add_norm_pow_mul_norm_apply_sub_le {G : Type*} [SeminormedAdd
           rw [mul_pow, mul_pow, ← pow_mul]; ring
       _ ≤ D * (1 + ‖θ‖) ^ (N + 2 * (M + k)) := by gcongr; exact le_max_right _ _
 
-/-- **Rapid decay of a discrete convolution on a smaller cone.** A superposition
-`∑ i, a i • F (η - v i)` of translates of a function `F` of polynomial growth, with coefficients
-`a i` rapidly decreasing in `‖v i‖`, decays on every set `Γ'` whose conic neighbourhoods
-`closedBall η (c ‖η‖)`, `c > 0`, lie in a set `Γ`, at every order `N` at which `F` decays on `Γ`:
-if `F` grows at most like `(1 + ‖ζ‖) ^ k` and `(1 + ‖η‖) ^ N ‖F η‖` is bounded on `Γ`, then
-`(1 + ‖η‖) ^ N ‖∑ i, a i • F (η - v i)‖` is bounded on `Γ'` by
-`D ∑ i, (1 + ‖v i‖) ^ (N + 2 k) ‖a i‖`, with a constant `D ≥ 0` independent of the coefficients. -/
+/-- *Rapid decay of a discrete convolution on a smaller cone.* A superposition
+$`\sum_i a(i) \cdot F(\eta - v(i))` of translates of a function {lean}`F` of polynomial growth, with
+coefficients $`a(i)` rapidly decreasing in $`\|v i\|`, decays on every set {lean}`Γ'` whose conic
+neighbourhoods $`\operatorname{closedBall}(\eta, c \|\eta\|)`, $`c > 0`, lie in a set {lean}`Γ`, at
+every order {lean}`N` at which {lean}`F` decays on {lean}`Γ`: if {lean}`F` grows at most like
+$`(1 + \|\zeta\|)^k` and $`(1 + \|\eta\|)^N \|F \eta\|` is bounded on {lean}`Γ`, then
+$`(1 + \|\eta\|)^N \left\|\sum_i a(i) \cdot F(\eta - v(i))\right\|` is bounded on {lean}`Γ'` by
+$`D \sum_i (1 + \|v(i)\|)^{N + 2 k} \|a(i)\|`, with a constant $`D \ge 0` independent of the
+coefficients.
+-/
 theorem exists_one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [NormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] (v : ι → E) {F : E → G} {C₀ : ℝ} {k : ℕ}
     (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ Γ' : Set E} {c : ℝ} (hc : 0 < c)
@@ -632,13 +663,13 @@ theorem exists_one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [Norme
   rw [le_div_iff₀ hp] at hbound
   linarith
 
-/-- **Decay of a discrete convolution with frequency-dependent coefficients.** Let `F` grow at
-most like `(1 + ‖ζ‖) ^ k` and satisfy `(1 + ‖ζ‖) ^ (N + q) ‖F ζ‖ ≤ C₁` on a set `Γ` containing the
-closed ball of radius `c ‖η‖` about `η`, with `0 < c ≤ 1 / 2`. If the coefficients `a i`, which may
-depend on `η`, are bounded by `A₀`, and those with `‖v i‖ > c ‖η‖` satisfy
-`‖v i‖ ^ (N + 2 k + q) ‖a i‖ ≤ A₁`, then the sum `s = ∑ i, a i • F (η - v i)` has
-`(1 + ‖η‖) ^ N ‖s‖` bounded by a constant depending only on these data, times
-`∑ i, (1 + ‖v i‖) ^ (-q)`. -/
+/-- *Decay of a discrete convolution with frequency-dependent coefficients.* Let {lean}`F` grow at
+most like $`(1 + \|\zeta\|)^k` and satisfy $`(1 + \|\zeta\|)^{N + q} \|F \zeta\| \le C_1` on a set
+{lean}`Γ` containing the closed ball of radius $`c \|\eta\|` about {lean}`η`, with
+$`0 < c \le 1 / 2`. If the coefficients $`a(i)`, which may depend on {lean}`η`, are bounded by
+{lean}`A₀`, and those with $`\|v i\| > c \|\eta\|` satisfy $`\|v i\|^{N + 2 k + q} \|a i\| \le A_1`,
+then the sum $`s = \sum_i a(i) \cdot F(\eta - v(i))` has $`(1 + \|\eta\|)^N \|s\|` bounded by a
+constant depending only on these data, times $`\sum_i (1 + \|v(i)\|)^{-q}`. -/
 theorem one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [NormedField 𝕜]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] (v : ι → E) {q : ℕ}
     (hv : Summable fun i ↦ ((1 + ‖v i‖) ^ q)⁻¹) {F : E → G} {C₀ : ℝ} {k : ℕ}
@@ -693,10 +724,12 @@ theorem one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [NormedField 
   rw [le_div_iff₀ hp] at hbound
   linarith
 
-/-- **Rapid decay of a product on a cone.** If `g` decays rapidly on an open cone `Γ` containing
-`a ζ₀ ≠ 0` and `h` grows at most polynomially, then `ζ ↦ g (a ζ) * h (b ζ)` decays rapidly on an
-open cone containing `ζ₀`, provided `‖ζ‖ ≤ ‖a ζ‖ + ‖b ζ‖`. The cone is that of the `ζ` with
-`a ζ ∈ Γ` and `‖b ζ‖ < c ‖a ζ‖`, on which `‖ζ‖` and `‖b ζ‖` are at most `(1 + c) ‖a ζ‖`. -/
+/-- *Rapid decay of a product on a cone.* If {lean}`g` decays rapidly on an open cone {lean}`Γ`
+containing {lean}`a ζ₀ ≠ 0` and {lean}`h` grows at most polynomially, then
+$`\zeta \mapsto g(a \zeta) \, h(b \zeta)` decays rapidly on an open cone containing {lean}`ζ₀`,
+provided $`\|\zeta\| \le \|a \zeta\| + \|b \zeta\|`. The cone is that of the $`\zeta` with
+$`a \zeta \in \Gamma` and $`\|b \zeta\| < c \|a \zeta\|`, on which $`\|\zeta\|` and $`\|b \zeta\|`
+are at most $`(1 + c) \|a \zeta\|`. -/
 theorem exists_cone_decay_mul {X A B 𝕜 : Type*} [NormedField 𝕜] [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B]
     [NormedSpace ℝ B]
@@ -741,12 +774,13 @@ theorem exists_cone_decay_mul {X A B 𝕜 : Type*} [NormedField 𝕜] [NormedAdd
           ring
       _ ≤ (1 + c) ^ (N + k) * C₀ * C := by gcongr; exact hC _ h₁
 
-/-- **Joint rapid decay of a product separated by a cone.** Let `p : X →L[ℝ] E` and suppose that
-`p ζ` is at distance at least `c (‖ξ‖ + ‖ζ‖)` from every `ξ ∈ Γ'` whenever `ζ ∉ Γ`, as in
-`IsOpen.exists_cone_mul_add_le_norm_apply_sub`. If `F` grows at most polynomially and decays
-rapidly on `Γ`, and `g` decays rapidly, then `g (ξ - p ζ) F ζ` decays rapidly in `ξ ∈ Γ'` and in
-`ζ` jointly: for `ζ ∈ Γ` both factors contribute, and for `ζ ∉ Γ` the argument of `g` is
-comparable to `‖ξ‖ + ‖ζ‖`. -/
+/-- *Joint rapid decay of a product separated by a cone.* Let {lean}`p : X →L[ℝ] E` and suppose that
+$`p \zeta` is at distance at least $`c (\|\xi\| + \|\zeta\|)` from every $`\xi \in \Gamma'` whenever
+$`\zeta \notin \Gamma`, as in {name}`IsOpen.exists_cone_mul_add_le_norm_apply_sub`. If {lean}`F`
+grows at most polynomially and decays rapidly on {lean}`Γ`, and {lean}`g` decays rapidly, then
+$`g(\xi - p \zeta) \, F(\zeta)` decays rapidly in $`\xi \in \Gamma'` and in $`\zeta` jointly: for
+$`\zeta \in \Gamma` both factors contribute, and for $`\zeta \notin \Gamma` the argument of
+{lean}`g` is comparable to $`\|\xi\| + \|\zeta\|`. -/
 theorem exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le {X 𝕜 : Type*}
     [NormedSpace ℝ E] [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X] (p : X →L[ℝ] E)
     {Γ : Set X} {Γ' : Set E} {c : ℝ} (hc : 0 < c)
@@ -801,10 +835,11 @@ theorem exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le {X 𝕜 : T
       _ ≤ _ := le_max_right _ _
 
 
-/-- **Finitely many open cones cover a closed cone.** Let `V` be a closed subset of a proper real
-normed space closed under multiplication by positive reals. If every unit vector `ξ` of `V` lies
-in an open set `Γ ξ` closed under multiplication by positive reals, then finitely many of these
-cones cover every nonzero vector of `V`: the unit vectors of `V` form a compact set. -/
+/-- *Finitely many open cones cover a closed cone.* Let {lean}`V` be a closed subset of a proper
+real normed space closed under multiplication by positive reals. If every unit vector $`\xi` of
+{lean}`V` lies in an open set $`\Gamma \xi` closed under multiplication by positive reals, then
+finitely many of these cones cover every nonzero vector of {lean}`V`: the unit vectors of {lean}`V`
+form a compact set. -/
 theorem exists_finset_diff_singleton_subset_biUnion [NormedSpace ℝ E] [ProperSpace E] {V : Set E}
     (hV : IsClosed V) (hVcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V)
     {Γ : sphere (0 : E) 1 → Set E} (hΓ : ∀ ξ, IsOpen (Γ ξ))
@@ -821,9 +856,9 @@ theorem exists_finset_diff_singleton_subset_biUnion [NormedSpace ℝ E] [ProperS
   exact mem_iUnion₂.2 ⟨ξ, hξt, by
     simpa [smul_smul, mul_inv_cancel₀ hη'.ne'] using hcone ξ ‖η‖ hη' _ hηξ⟩
 
-/-- **Finitely many open cones cover the nonzero vectors.** If every unit vector `ξ` of a proper
-real normed space lies in an open set `Γ ξ` closed under multiplication by positive reals, then
-finitely many of these cones cover every nonzero vector: the unit sphere is compact. -/
+/-- *Finitely many open cones cover the nonzero vectors.* If every unit vector $`\xi` of a proper
+real normed space lies in an open set $`\Gamma \xi` closed under multiplication by positive reals,
+then finitely many of these cones cover every nonzero vector: the unit sphere is compact. -/
 theorem exists_finset_compl_singleton_subset_biUnion [NormedSpace ℝ E] [ProperSpace E]
     {Γ : sphere (0 : E) 1 → Set E} (hΓ : ∀ ξ, IsOpen (Γ ξ)) (hξΓ : ∀ ξ, (ξ : E) ∈ Γ ξ)
     (hcone : ∀ ξ, ∀ t : ℝ, 0 < t → ∀ η ∈ Γ ξ, t • η ∈ Γ ξ) :
@@ -831,10 +866,11 @@ theorem exists_finset_compl_singleton_subset_biUnion [NormedSpace ℝ E] [Proper
   simpa [compl_eq_univ_sdiff] using exists_finset_diff_singleton_subset_biUnion isClosed_univ
     (fun _ _ _ _ ↦ mem_univ _) hΓ (fun ξ _ ↦ hξΓ ξ) hcone
 
-/-- **A uniform bound from a finite cover.** If finitely many sets `Γ ξ` cover the nonzero
-elements of `V` and `f` is bounded by `C ξ` on each `Γ ξ`, then `f` is bounded on all of `V` by a
-nonnegative constant. Combined with `TauCeti.exists_finset_diff_singleton_subset_biUnion`, this
-turns estimates on open cones around each direction into one estimate on a closed cone. -/
+/-- *A uniform bound from a finite cover.* If finitely many sets $`\Gamma \xi` cover the nonzero
+elements of {lean}`V` and {lean}`f` is bounded by $`C \xi` on each $`\Gamma \xi`, then {lean}`f` is
+bounded on all of {lean}`V` by a nonnegative constant. Combined with
+{name}`TauCeti.exists_finset_diff_singleton_subset_biUnion`, this turns estimates on open cones
+around each direction into one estimate on a closed cone. -/
 theorem exists_forall_le_of_diff_singleton_subset_biUnion {X ι : Type*} [Zero X] {V : Set X}
     {t : Finset ι} {Γ : ι → Set X} (ht : V \ {0} ⊆ ⋃ ξ ∈ t, Γ ξ) {f : X → ℝ} {C : ι → ℝ}
     (hC : ∀ ξ ∈ t, ∀ η ∈ Γ ξ, f η ≤ C ξ) : ∃ C, 0 ≤ C ∧ ∀ η ∈ V, f η ≤ C := by
@@ -848,11 +884,11 @@ theorem exists_forall_le_of_diff_singleton_subset_biUnion {X ι : Type*} [Zero X
     _ ≤ ∑ ξ ∈ t, |C ξ| := Finset.single_le_sum (f := fun ξ ↦ |C ξ|) (fun _ _ ↦ abs_nonneg _) hξt
     _ ≤ |f 0| + ∑ ξ ∈ t, |C ξ| := le_add_of_nonneg_left (abs_nonneg _)
 
-/-- **Finitely many neighbourhoods and cones over a compact set.** Given at each point `x` of a
-compact set `K` a neighbourhood `U x` and an open set `Γ x`, in a possibly different space,
-containing `ξ` and closed under multiplication by positive reals, finitely many of the interiors
-of the `U x` cover `K`, and the intersection of the corresponding sets `Γ x` is again open,
-contains `ξ` and is closed under multiplication by positive reals. -/
+/-- *Finitely many neighbourhoods and cones over a compact set.* Given at each point $`x` of a
+compact set {lean}`K` a neighbourhood $`U(x)` and an open set $`\Gamma x`, in a possibly different
+space, containing {lean}`ξ` and closed under multiplication by positive reals, finitely many of the
+interiors of the $`U(x)` cover {lean}`K`, and the intersection of the corresponding sets $`\Gamma x`
+is again open, contains {lean}`ξ` and is closed under multiplication by positive reals. -/
 theorem exists_finset_subset_biUnion_interior_and_isOpen_cone {X F : Type*}
     [TopologicalSpace X] [TopologicalSpace F] [SMul ℝ F] {K : Set X} {ξ : F} (hK : IsCompact K)
     {U : K → Set X} {Γ : K → Set F} (hU : ∀ x : K, U x ∈ nhds (x : X))
@@ -867,8 +903,8 @@ theorem exists_finset_subset_biUnion_interior_and_isOpen_cone {X F : Type*}
     fun c hc η hη ↦ mem_iInter₂.2 fun x hx ↦ hcone x c hc η (mem_iInter₂.1 hη x hx)⟩
 
 open Pointwise in
-/-- The negative `-Γ` of a set closed under multiplication by positive reals is again closed under
-multiplication by positive reals. -/
+/-- The negative $`-\Gamma` of a set closed under multiplication by positive reals is again closed
+under multiplication by positive reals. -/
 theorem forall_smul_mem_neg [Module ℝ E] {Γ : Set E}
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) :
     ∀ t : ℝ, 0 < t → ∀ η ∈ -Γ, t • η ∈ -Γ := fun t ht η hη ↦ by
@@ -883,15 +919,15 @@ theorem forall_smul_mem_compl [Module ℝ E] {Γ : Set E}
   hη (by simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using hcone t⁻¹ (inv_pos.2 ht) _ htη)
 
 open Pointwise in
-/-- The sum `Γ₁ + Γ₂` of two sets closed under multiplication by positive reals is again closed
-under multiplication by positive reals. -/
+/-- The sum $`\Gamma_1 + \Gamma_2` of two sets closed under multiplication by positive reals is
+again closed under multiplication by positive reals. -/
 theorem forall_smul_mem_add [Module ℝ E] {Γ₁ Γ₂ : Set E}
     (hc₁ : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ₁, t • η ∈ Γ₁) (hc₂ : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ₂, t • η ∈ Γ₂) :
     ∀ t : ℝ, 0 < t → ∀ η ∈ Γ₁ + Γ₂, t • η ∈ Γ₁ + Γ₂ := by
   rintro t ht _ ⟨a, ha, b, hb, rfl⟩
   exact ⟨t • a, hc₁ t ht a ha, t • b, hc₂ t ht b hb, (smul_add t a b).symm⟩
 
-/-- Adjoining `0` to a set closed under multiplication by positive reals keeps it closed under
+/-- Adjoining $`0` to a set closed under multiplication by positive reals keeps it closed under
 multiplication by positive reals. -/
 theorem forall_smul_mem_insert_zero [Module ℝ E] {Γ : Set E}
     (hc : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ, t • ξ ∈ Γ) :
@@ -900,7 +936,7 @@ theorem forall_smul_mem_insert_zero [Module ℝ E] {Γ : Set E}
   · simp
   · exact Set.mem_insert_of_mem _ (hc t ht ξ hξ)
 
-/-- The set `{0}` is closed under multiplication by positive reals. -/
+/-- The set $`\{0\}` is closed under multiplication by positive reals. -/
 theorem forall_smul_mem_singleton_zero [Module ℝ E] :
     ∀ t : ℝ, 0 < t → ∀ ξ ∈ ({0} : Set E), t • ξ ∈ ({0} : Set E) := by
   rintro t - ξ rfl
@@ -911,10 +947,10 @@ section NormedSpace
 variable [NormedSpace ℝ E]
 
 open Topology in
-/-- **An elliptic cone for a homogeneous function, uniformly near a point.** Let `f (y, η)` be
-continuous and positively homogeneous of degree `N` in `η`. If `f (x, ξ) ≠ 0`, then there are a
-neighbourhood `U` of `x`, an open cone `Γ` around `ξ` and `c₀ > 0` such that
-`c₀ ‖η‖ ^ N ≤ ‖f (y, η)‖` for every `y ∈ U` and `η ∈ Γ`. -/
+/-- *An elliptic cone for a homogeneous function, uniformly near a point.* Let $`f (y, \eta)` be
+continuous and positively homogeneous of degree {lean}`N` in $`\eta`. If {lean}`f (x, ξ) ≠ 0`, then
+there are a neighbourhood $`U` of {lean}`x`, an open cone $`\Gamma` around {lean}`ξ` and $`c_0 > 0`
+such that $`c_0 \|\eta\|^N \le \|f (y, \eta)\|` for every $`y \in U` and $`\eta \in \Gamma`. -/
 theorem exists_nhds_cone_le_norm_of_continuous_of_homogeneous {f : E × E → ℂ}
     (hf : Continuous f) {N : ℕ}
     (hhom : ∀ y η : E, ∀ t : ℝ, 0 < t → f (y, t • η) = (t : ℂ) ^ N * f (y, η)) {x ξ : E}
@@ -962,8 +998,9 @@ namespace IsOpen
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-/-- **The directions of a cone at a point.** If `Γ ⊆ E × E` is closed in `Ω × (E \ {0})`, then
-for `x ∈ Ω` the directions `ξ` with `(x, ξ) ∈ Γ`, together with `0`, form a closed set. -/
+/-- *The directions of a cone at a point.* If $`\Gamma \subseteq E \times E` is closed in
+$`\Omega \times (E \setminus \{0\})`, then for $`x \in \Omega` the directions $`\xi` with
+$`(x, \xi) \in \Gamma`, together with $`0`, form a closed set. -/
 theorem isClosed_insert_zero_setOf_mem {Ω : Set E} {Γ : Set (E × E)}
     (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ)) {x : E} (hx : x ∈ Ω) :
     IsClosed (insert 0 {ξ | (x, ξ) ∈ Γ}) := by
@@ -974,10 +1011,11 @@ theorem isClosed_insert_zero_setOf_mem {Ω : Set E} {Γ : Set (E × E)}
   rw [h]
   exact hΓ.preimage (by fun_prop)
 
-/-- **A cone of directions avoiding `Γ` at a point avoids it nearby.** Let `Γ ⊆ E × E` be closed
-in `Ω × (E \ {0})`, closed under positive scaling of the second component, with nonzero second
-components. If no nonzero direction of the closed cone `A` is a direction of `Γ` at `x₀ ∈ Ω`, then
-`U × A` is disjoint from `Γ` for a neighbourhood `U` of `x₀`. -/
+/-- *A cone of directions avoiding {lean}`Γ` at a point avoids it nearby.* Let
+$`\Gamma \subseteq E \times E` be closed in $`\Omega \times (E \setminus \{0\})`, closed under
+positive scaling of the second component, with nonzero second components. If no nonzero direction of
+the closed cone {lean}`A` is a direction of {lean}`Γ` at $`x_0 \in \Omega`, then $`U \times A` is
+disjoint from {lean}`Γ` for a neighbourhood $`U` of {lean}`x₀`. -/
 theorem exists_mem_nhds_disjoint_prod [ProperSpace E] {Ω : Set E} {Γ : Set (E × E)}
     (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ)) (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ)
     (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {x₀ : E} (hx₀ : x₀ ∈ Ω) {A : Set E} (hA : IsClosed A)
@@ -1003,11 +1041,12 @@ theorem exists_mem_nhds_disjoint_prod [ProperSpace E] {Ω : Set E} {Γ : Set (E 
       exact mem_ball.1 hx
   exact (hδsub hmem).2 (hcone _ hxa _ (inv_pos.2 hna))
 
-/-- **A cone of directions far from `Γ` at a point.** Let `Γ ⊆ E × E` be as in
-`IsOpen.exists_mem_nhds_disjoint_prod`. For `θ > 0`, the directions `a` at distance at least
-`θ ‖a‖` from the directions of `Γ` at `x₀ ∈ Ω` (with `0` adjoined) form a closed cone `A` such
-that `U × A` is disjoint from `Γ` for a neighbourhood `U` of `x₀`; the directions outside `A` are
-within `θ ‖a‖` of those of `Γ` at `x₀`. -/
+/-- *A cone of directions far from {lean}`Γ` at a point.* Let $`\Gamma \subseteq E \times E` be as
+in {name}`IsOpen.exists_mem_nhds_disjoint_prod`. For $`\theta > 0`, the directions $`a` at distance
+at least $`\theta \|a\|` from the directions of {lean}`Γ` at $`x_0 \in \Omega` (with $`0` adjoined)
+form a closed cone $`A` such that $`U \times A` is disjoint from {lean}`Γ` for a neighbourhood $`U`
+of {lean}`x₀`; the directions outside $`A` are within $`\theta \|a\|` of those of {lean}`Γ` at
+{lean}`x₀`. -/
 theorem exists_mem_nhds_cone_disjoint_prod_infDist_lt [ProperSpace E] {Ω : Set E}
     {Γ : Set (E × E)} (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {x₀ : E}
@@ -1040,10 +1079,11 @@ open Filter
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] {F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {V : Set E}
 
-/-- **A linear map is bounded below on a closed cone where it has no zeros.** Let `V` be a closed
-subset of a proper real normed space closed under multiplication by positive reals. If a
-continuous linear map `L` vanishes on no nonzero vector of `V`, then `‖η‖ ≤ c ‖L η‖` on `V` for
-some `c ≥ 0`: the norm of `L` has a positive minimum on the compact set of unit vectors of `V`. -/
+/-- *A linear map is bounded below on a closed cone where it has no zeros.* Let {lean}`V` be a
+closed subset of a proper real normed space closed under multiplication by positive reals. If a
+continuous linear map {lean}`L` vanishes on no nonzero vector of {lean}`V`, then
+$`\|\eta\| \le c \|L \eta\|` on {lean}`V` for some $`c \ge 0`: the norm of {lean}`L` has a positive
+minimum on the compact set of unit vectors of {lean}`V`. -/
 theorem exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp (L : E →L[ℝ] F)
     (hV : IsClosed V) (hVcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V)
     (hL : ∀ η ∈ V, L η = 0 → η = 0) : ∃ c, 0 ≤ c ∧ ∀ η ∈ V, ‖η‖ ≤ c * ‖L η‖ := by
@@ -1071,12 +1111,12 @@ theorem exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp (L :
   rw [inv_mul_eq_div, le_div_iff₀ hm, mul_comm]
   exact h
 
-/-- **Having no zeros on a closed cone is an open condition.** Let `V` be a closed subset of a
+/-- *Having no zeros on a closed cone is an open condition.* Let {lean}`V` be a closed subset of a
 proper real normed space closed under multiplication by positive reals. The continuous linear maps
-that vanish on no nonzero vector of `V` form an open set: such a map `L₀` satisfies
-`‖η‖ ≤ c ‖L₀ η‖` on `V`
-(`ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`), and
-every `L` with `c ‖L - L₀‖ < 1` still has no zeros there. -/
+that vanish on no nonzero vector of {lean}`V` form an open set: such a map $`L_0` satisfies
+$`\|\eta\| \le c \|L_0 \eta\|` on {lean}`V`
+({name}`ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`),
+and every $`L` with $`c \|L - L_0\| < 1` still has no zeros there. -/
 theorem isOpen_setOf_forall_mem_apply_eq_zero_imp (hV : IsClosed V)
     (hVcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V) :
     IsOpen {L : E →L[ℝ] F | ∀ η ∈ V, L η = 0 → η = 0} := by
@@ -1095,11 +1135,11 @@ theorem isOpen_setOf_forall_mem_apply_eq_zero_imp (hV : IsClosed V)
       mul_le_mul_of_nonneg_left hnorm hc]
   · exact norm_nonneg η
 
-/-- **The image of a closed cone under a linear map without zeros on it is closed.** If a
-continuous linear map `L` on a proper real normed space vanishes on no nonzero vector of a closed
-cone `V`, then `L '' V` is closed: `L` is bounded below on `V`
-(`ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`), so
-it tends to infinity along `V` (`TauCeti.isClosed_image_of_tendsto_cobounded`). -/
+/-- *The image of a closed cone under a linear map without zeros on it is closed.* If a continuous
+linear map {lean}`L` on a proper real normed space vanishes on no nonzero vector of a closed cone
+{lean}`V`, then $`L '' V` is closed: {lean}`L` is bounded below on {lean}`V`
+({name}`ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`),
+so it tends to infinity along {lean}`V` ({name}`TauCeti.isClosed_image_of_tendsto_cobounded`). -/
 theorem isClosed_image_of_isClosed_cone_of_apply_eq_zero_imp (L : E →L[ℝ] F) (hV : IsClosed V)
     (hVcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V) (hL : ∀ η ∈ V, L η = 0 → η = 0) :
     IsClosed (L '' V) := by

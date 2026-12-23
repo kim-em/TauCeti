@@ -10,18 +10,20 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.Kahane
 public import TauCeti.Probability.Distributions.Rademacher.Realization
 import TauCeti.Data.ENNReal.Mul
 
+set_option doc.verso true
+
 /-!
 # Changing the random moment of real-sign type and cotype constants
 
-The moment transport of `Basic.lean` moves optimal type and cotype constants along a
-uniform comparison of random moments, in opposite directions. For real signs, Kahane's
-inequality therefore compares any two positive finite random moments, without changing the
-sequence exponent. Finiteness of the uniform type or cotype constant is independent of that
-moment.
+The moment transport of {module}`TauCeti.Analysis.Normed.Module.TypeCotype.Basic` moves optimal type
+and cotype constants along a uniform comparison of random moments, in opposite directions. For real
+signs, Kahane's inequality therefore compares any two positive finite random moments, without
+changing the sequence exponent. Finiteness of the uniform type or cotype constant is independent of
+that moment.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 54–56.
 -/
 

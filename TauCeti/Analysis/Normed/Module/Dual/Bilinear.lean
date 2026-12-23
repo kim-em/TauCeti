@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes and bidual extensions of bounded bilinear maps
 
-`ContinuousLinearMap.bilinearTranspose` transposes a bounded bilinear map
-`B : E →L[𝕜] F →L[𝕜] G` to the map `(f, x, y) ↦ f (B x y)`.
-Three successive transposes give `ContinuousLinearMap.arensExtension`, the extension to
+{forward}`ContinuousLinearMap.bilinearTranspose` transposes a bounded bilinear map
+$`B \colon E \to_{L[\Bbbk]} F \to_{L[\Bbbk]} G` to the map $`(f, x, y) \mapsto f(B(x, y))`.
+Three successive transposes give {forward}`ContinuousLinearMap.arensExtension`, the extension to
 the biduals with the first variable evaluated last. Flipping before and after this
 construction gives the other order of evaluation. These constructions underlie the
 two Arens products of a normed algebra.
 
 The construction uses Mathlib's bounded composition and precomposition maps.
-See H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.6.
+See H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.6.
 -/
 
 public noncomputable section

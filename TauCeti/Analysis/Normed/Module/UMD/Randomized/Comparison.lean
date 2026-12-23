@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Cube
 import TauCeti.Analysis.Normed.Module.UMD.Martingale
 import TauCeti.Probability.Martingale.PaleyWalsh.FiniteFiltration
 
+set_option doc.verso true
+
 /-!
 # Comparing deterministic, weighted randomized and dyadic randomized UMD constants
 
@@ -27,7 +29,7 @@ extended exponent. All comparisons include the zero space and infinite optimal c
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 282–286.
 -/
 
@@ -132,7 +134,7 @@ theorem beta_ne_top_of_betaRandom_ne_top {p : ℝ≥0∞}
     beta ℝ E p ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.mul_ne_top hlower hupper) (beta_le_betaRandom_mul p)
 
-/-- At every finite exponent at least one, the real-sign cube constant `beta ℝ E p`
+/-- At every finite exponent at least one, the real-sign cube constant {lean}`beta ℝ E p`
 is finite if and only if both weighted randomized constants are finite.
 Neither one-sided bound is assumed to imply the other. -/
 theorem beta_ne_top_iff_betaRandom_ne_top {p : ℝ≥0∞} (hp : 1 ≤ p) (hptop : p ≠ ∞) :

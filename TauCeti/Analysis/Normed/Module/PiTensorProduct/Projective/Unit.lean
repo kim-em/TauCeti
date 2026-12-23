@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Completion
 
+set_option doc.verso true
+
 /-!
 # Scalar units for locally convex projective tensor products
 
 The projective tensor product of the scalar field with a space defined by seminorms is
 continuously linearly equivalent to that space. For a complete Hausdorff space the same holds
 for the separated completed projective tensor product. Both equivalences send the pure tensor
-of a scalar and a vector to their scalar product, and their inverses insert the scalar `1`.
+of a scalar and a vector to their scalar product, and their inverses insert the scalar $`1`.
 
-The factors use the native finite-family construction, indexed by `Fin 2`. They have a common
-universe because `PiTensorProduct` takes a family of types in one universe. The completed
+The factors use the native finite-family construction, indexed by {lean}`Fin 2`. They have a common
+universe because {name}`PiTensorProduct` takes a family of types in one universe. The completed
 identification preserves the caller's compatible additive uniformity on the target. The algebraic
-construction uses `ProjectiveTensorProduct.lift` with a constant-one seminorm bound, and the
-completed construction extends this continuous linear equivalence through
-`ContinuousLinearMap.fromCompletion`.
+construction uses
+{name (full := TauCeti.ProjectiveTensorProduct.lift)}`ProjectiveTensorProduct.lift` with a
+constant-one seminorm bound, and the completed construction extends this continuous linear
+equivalence through {name}`ContinuousLinearMap.fromCompletion`.
 
 ## References
 
@@ -194,7 +197,7 @@ noncomputable def lid : ProjectiveTensorProduct (scalarUnitSeminorms p) ≃L[�
   rw [ContinuousLinearEquiv.coe_ofContinuousLinearMap]
   simpa only [tprod_apply] using scalarUnitProj_tprod p hp x
 
-/-- The inverse scalar-unit equivalence inserts the scalar `1`. -/
+/-- The inverse scalar-unit equivalence inserts the scalar $`1`. -/
 @[simp] theorem lid_symm_apply (x : E) :
     (lid p hp).symm x =
       (⟨⨂ₜ[𝕜] i, Fin.cons 1 (fun _ => x) i⟩ :
@@ -329,7 +332,7 @@ theorem lid_tprod (x : ∀ i, ScalarUnitFactors 𝕜 E i) :
   simpa only [tprod_apply, lid_coe, ProjectiveTensorProduct.tprod_apply] using
     ProjectiveTensorProduct.lid_tprod p hp x
 
-/-- The inverse completed scalar-unit equivalence inserts the scalar `1`. -/
+/-- The inverse completed scalar-unit equivalence inserts the scalar $`1`. -/
 @[simp] theorem lid_symm_apply (x : E) :
     (lid p hp).symm x =
       ((⟨⨂ₜ[𝕜] i, Fin.cons 1 (fun _ => x) i⟩ :

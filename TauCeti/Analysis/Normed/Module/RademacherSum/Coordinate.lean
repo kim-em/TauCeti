@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Embedding
 public import Mathlib.Probability.Independence.InfinitePi
 
+set_option doc.verso true
+
 /-!
 # Rademacher coordinates in Bochner spaces
 
@@ -37,7 +39,7 @@ theorem memLp_rademacherCoordinate (p : ℝ≥0∞) (n : ι) :
   exact .of_forall fun ε ↦ by
     simp only [Real.norm_eq_abs, abs_unit_intCast, le_refl]
 
-/-- The `n`-th real coordinate sign, as a scalar Bochner class on the
+/-- The {lean}`n`-th real coordinate sign, as a scalar Bochner class on the
 product of uniform sign spaces. -/
 def rademacherCoordinateLp (p : ℝ≥0∞) (n : ι) :
     Lp ℝ p (Measure.infinitePi fun _ : ι ↦ uniformOn (Set.univ : Set ℤˣ)) :=

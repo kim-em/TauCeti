@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.BooleanCube.MartingaleDecomposition
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.InitialValue
 import Mathlib.Logic.Equiv.Bool
 
+set_option doc.verso true
+
 /-!
 # Randomized UMD bounds for the Rademacher projection
 
@@ -19,13 +21,13 @@ randomized initial term retains the full terminal norm in the denominator.
 
 The Walsh differences grouped by their greatest coordinate are represented as
 Paley–Walsh increments. The randomized extraction inequality from
-`TauCeti.Analysis.Fourier.BooleanCube.MartingaleDecomposition` then gives the estimate.
+{module}`TauCeti.Analysis.Fourier.BooleanCube.MartingaleDecomposition` then gives the estimate.
 The optimal upper dyadic randomized constant also bounds the projection, including
 when that constant is infinite. This is the finite-cube estimate underlying K-convexity.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 309–311.
 -/
 

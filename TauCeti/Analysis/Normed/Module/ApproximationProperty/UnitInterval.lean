@@ -8,31 +8,35 @@ module
 public import TauCeti.Analysis.Normed.Module.ApproximationProperty.Basic
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.CondexpLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Metric approximation of `Lᵖ([0, 1])`
+# Metric approximation of $`L^p([0, 1])`
 
-For `1 ≤ p < ∞`, the space `Lᵖ([0, 1])` of real or complex functions on the unit interval has the
-metric approximation property. The approximating operators are the dyadic averaging projections:
-the conditional expectations with respect to the steps `dyadicFiltration N` of the Haar-ordered
-dyadic filtration. Each is a contraction of `Lᵖ` with finite-dimensional range, since its values
-are constant on the dyadic cells of level `N`, and they converge pointwise to the identity because
-the dyadic cells generate the σ-algebra of `[0, 1]`.
+For $`1 \le p < \infty`, the space $`L^p([0, 1])` of real or complex functions on the unit interval
+has the metric approximation property. The approximating operators are the dyadic averaging
+projections: the conditional expectations with respect to the steps
+{forward_lean (ns := TauCeti.unitInterval)}`dyadicFiltration N` of the Haar-ordered dyadic
+filtration. Each is a contraction of $`L^p` with finite-dimensional range, since its values are
+constant on the dyadic cells of level $`N`, and they converge pointwise to the identity because the
+dyadic cells generate the σ-algebra of $`[0, 1]`.
 
 ## Main results
 
-* `TauCeti.unitInterval.hasFiniteRange_condExpLpCLM_dyadicFiltration`: the dyadic conditional
-  expectations have finite rank.
-* `TauCeti.unitInterval.tendsto_condExpLpCLM_dyadicFiltration`: they converge to the identity
-  pointwise on `Lᵖ`.
-* `TauCeti.unitInterval.hasMetricApproximationProperty_Lp`: `Lᵖ([0, 1])` has the metric
+* {forward}`TauCeti.unitInterval.hasFiniteRange_condExpLpCLM_dyadicFiltration`: the dyadic
+  conditional expectations have finite rank.
+* {forward}`TauCeti.unitInterval.tendsto_condExpLpCLM_dyadicFiltration`: they converge to the
+  identity pointwise on $`L^p`.
+* {forward}`TauCeti.unitInterval.hasMetricApproximationProperty_Lp`: $`L^p([0, 1])` has the metric
   approximation property.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, 2nd ed., Graduate Texts in
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, 2nd ed., Graduate Texts in
   Mathematics 233, Springer (2016), §6.1.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Section 3.4.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Section 3.4.
 -/
 
 public section
@@ -45,7 +49,7 @@ namespace TauCeti.unitInterval
 
 variable {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The conditional expectation on `Lᵖ([0, 1])` with respect to the dyadic filtration has finite
+/-- The conditional expectation on $`L^p([0, 1])` with respect to the dyadic filtration has finite
 rank: its values are constant on the dyadic cells of a fixed level. -/
 theorem hasFiniteRange_condExpLpCLM_dyadicFiltration (N : ℕ) :
     (condExpLpCLM 𝕜 p (dyadicFiltration N) volume :
@@ -64,8 +68,8 @@ theorem hasFiniteRange_condExpLpCLM_dyadicFiltration (N : ℕ) :
         rw [← MeasurableSpace.comap_comp]
         exact MeasurableSpace.comap_mono le_top
 
-/-- The dyadic conditional expectations converge to the identity pointwise on `Lᵖ([0, 1])` for
-`1 ≤ p < ∞`. -/
+/-- The dyadic conditional expectations converge to the identity pointwise on $`L^p([0, 1])` for
+$`1 \le p < \infty`. -/
 theorem tendsto_condExpLpCLM_dyadicFiltration (hp : p ≠ ∞) (f : Lp 𝕜 p (volume : Measure I)) :
     Tendsto (fun N => condExpLpCLM 𝕜 p (dyadicFiltration N) volume f) atTop (𝓝 f) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -78,8 +82,8 @@ theorem tendsto_condExpLpCLM_dyadicFiltration (hp : p ≠ ∞) (f : Lp 𝕜 p (v
     coeFn_condExpLpCLM (𝕜 := 𝕜) (m := dyadicFiltration N) f] with x hx hx'
   rw [hx, Pi.sub_apply, Pi.sub_apply, hx']
 
-/-- **The metric approximation property of `Lᵖ([0, 1])`.** For `1 ≤ p < ∞`, the identity of
-`Lᵖ([0, 1])` is approximated uniformly on compact sets by the dyadic conditional expectations,
+/-- *The metric approximation property of $`L^p([0, 1])`.* For $`1 \le p < \infty`, the identity of
+$`L^p([0, 1])` is approximated uniformly on compact sets by the dyadic conditional expectations,
 which are finite-rank contractions. -/
 theorem hasMetricApproximationProperty_Lp (hp : p ≠ ∞) :
     HasMetricApproximationProperty 𝕜 (Lp 𝕜 p (volume : Measure I)) :=

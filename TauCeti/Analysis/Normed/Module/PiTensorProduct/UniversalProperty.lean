@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Completion
 public import TauCeti.Analysis.LocallyConvex.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous universal properties of projective tensor products
 
-The algebraic tensor lift is continuous if and only if its multilinear map is continuous,
-when the factors and target carry topologies defined by seminorm families. Thus continuous
-multilinear maps correspond linearly to continuous linear maps out of the projective tensor
-product. This statement concerns the algebraic tensor product with its projective topology;
-no completeness or Hausdorffness is required for the algebraic tensor product. For a complete
-Hausdorff target, `CompletedProjectiveTensorProduct.liftEquiv` extends this correspondence to
-the separated completion, without requiring the caller to supply seminorm bounds.
+The algebraic tensor lift is continuous if and only if its multilinear map is continuous, when the
+factors and target carry topologies defined by seminorm families. Thus continuous multilinear maps
+correspond linearly to continuous linear maps out of the projective tensor product. This statement
+concerns the algebraic tensor product with its projective topology; no completeness or Hausdorffness
+is required for the algebraic tensor product. For a complete Hausdorff target,
+{forward (full := TauCeti.CompletedProjectiveTensorProduct.liftEquiv)}`CompletedProjectiveTensorProduct.liftEquiv`
+extends this correspondence to the separated completion, without requiring the caller to supply
+seminorm bounds.
 
 The continuity-to-bound implication is supplied by
-`exists_multilinearMap_seminorm_bound`. The algebraic construction and uniqueness are those
-of `ProjectiveTensorProduct.lift`.
+{name (full := TauCeti.exists_multilinearMap_seminorm_bound)}`exists_multilinearMap_seminorm_bound`.
+The algebraic construction and uniqueness are those of
+{name (full := TauCeti.ProjectiveTensorProduct.lift)}`ProjectiveTensorProduct.lift`.
 -/
 
 public section
@@ -117,8 +122,8 @@ variable {τ : Type*} (q : SeminormFamily 𝕜 F τ) (hq : WithSeminorms q)
 continuous linear maps from the completed projective tensor product. The inverse restricts
 to pure tensors. The target retains its given compatible additive uniformity.
 
-This extends `ProjectiveTensorProduct.liftEquiv` using
-`ContinuousLinearMap.fromCompletion`; continuity supplies all required seminorm bounds. -/
+This extends {name}`ProjectiveTensorProduct.liftEquiv` using
+{name}`ContinuousLinearMap.fromCompletion`; continuity supplies all required seminorm bounds. -/
 noncomputable def liftEquiv :
     ContinuousMultilinearMap 𝕜 E F ≃ₗ[𝕜] (CompletedProjectiveTensorProduct p →L[𝕜] F) where
   toFun f := (ProjectiveTensorProduct.liftEquiv p hp q hq f).fromCompletion

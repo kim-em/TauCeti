@@ -12,29 +12,31 @@ import TauCeti.Analysis.Normed.Lp.PiLp.LpEquiv
 import TauCeti.Analysis.Normed.Module.UMD.ChangeExponent.Binary
 import Mathlib.Analysis.Complex.ExponentialBounds
 
+set_option doc.verso true
+
 /-!
 # Upper UMD bounds for finite supremum-norm products
 
-At a finite exponent `p ≥ 1`, common cube bounds on the coordinate spaces give a cube
-bound on their supremum-norm product with loss at most `N ^ (1 / p.toReal)`, where `N`
+At a finite exponent $`p \ge 1`, common cube bounds on the coordinate spaces give a cube
+bound on their supremum-norm product with loss at most `N ^ (1 / p.toReal)`, where $`N`
 is the number of coordinates. The estimate follows by changing the fibre norm to the
 matching ℓᵖ norm and applying the direct-sum theorem. It includes the empty product and
 zero coordinate spaces, and requires no completeness.
 
-For real or complex scalar coordinates and `p > 1`, the sharp scalar Hilbert bound gives
+For real or complex scalar coordinates and $`p > 1`, the sharp scalar Hilbert bound gives
 `βₚ(ℓ∞ᴺ) ≤ N ^ (1 / p) * (max p (Real.conjExponent p) - 1)`.
 
-The constant also grows at most logarithmically: with `M = ⌈log₂ N⌉` and
-`p★ = max p (Real.conjExponent p)`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`. For `M ≥ 2` the identity
-into `ℓᴹ` on the same coordinates has distortion at most two, the scalar constant at the
-exponent `M` is `M - 1`, and the comparison of UMD constants at the exponents `M` and `p` has
-a factor linear in `M`. Together with the lower estimates in
-`TauCeti.Analysis.Normed.Module.UMD.NonUMD`, this determines the growth of the UMD constants of
-`ℓ∞ᴺ`, and by duality of `ℓ¹ᴺ`, up to a factor depending only on `p`.
+The constant also grows at most logarithmically: with $`M = \lceil\log_2 N\rceil` and
+`p★ = max p (Real.conjExponent p)`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`. For $`M \ge 2` the identity into
+`ℓᴹ` on the same coordinates has distortion at most two, the scalar constant at the exponent $`M` is
+$`M - 1`, and the comparison of UMD constants at the exponents $`M` and $`p` has a factor linear in
+$`M`. Together with the lower estimates in
+{module -checked}`TauCeti.Analysis.Normed.Module.UMD.NonUMD`, this determines the growth of the UMD
+constants of `ℓ∞ᴺ`, and by duality of `ℓ¹ᴺ`, up to a factor depending only on $`p`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.2.7 and 4.2.19, pp. 283–286 and 294–296.
 -/
 
@@ -51,7 +53,7 @@ variable {𝕜 ι : Type*} [NormedField 𝕜] [Fintype ι] {E : ι → Type*}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- Common coordinate cube bounds give a bound for the finite supremum-norm product,
-with loss at most the number of coordinates to the power `1 / p.toReal`. The exponent
+with loss at most the number of coordinates to the power {lean}`1 / p.toReal`. The exponent
 is finite; the index type may be empty. -/
 theorem CubeBound.pi {C : ℝ≥0} (h : ∀ i, CubeBound 𝕜 (E i) p C) (hp : p ≠ ∞) :
     CubeBound 𝕜 (∀ i, E i) p (C * (Fintype.card ι : ℝ≥0) ^ (1 / p.toReal)) := by
@@ -98,7 +100,7 @@ theorem beta_pi_le_card_rpow_mul (hp : p ≠ ∞) :
     ENNReal.coe_natCast, ENNReal.coe_toNNReal ht, mul_comm] using hb
 
 /-- The dimension-dependent upper bound for the UMD constant of a finite real or
-complex scalar supremum-norm space, at every real exponent `p > 1`. -/
+complex scalar supremum-norm space, at every real exponent $`p > 1`. -/
 theorem beta_pi_scalar_le {𝕜 : Type*} [RCLike 𝕜] (ι : Type*) [Fintype ι]
     {p : ℝ} (hp : 1 < p) :
     beta 𝕜 (ι → 𝕜) (.ofReal p) ≤
@@ -113,8 +115,8 @@ theorem beta_pi_scalar_le {𝕜 : Type*} [RCLike 𝕜] (ι : Type*) [Fintype ι]
       gcongr
       exact iSup_le fun _ ↦ beta_hilbert_le hp
 
-/-- The factor of the exponent comparison from `m ≥ 2` to `p > 1`, applied to the bound
-`2 (m - 1)` at the exponent `m`, is at most `200 p★ m`. -/
+/-- The factor of the exponent comparison from $`m \ge 2` to $`p > 1`, applied to the bound
+`2 (m - 1)` at the exponent {lean}`m`, is at most `200 p★ m`. -/
 private theorem exponent_ratio_mul_le {p m : ℝ} (hp : 1 < p) (hm : 2 ≤ m) :
     8 * (3 * Real.exp 1 + 1) * (p / m + p / (p - 1) / (m / (m - 1))) * (2 * (m - 1)) ≤
       200 * max p (Real.conjExponent p) * m := by
@@ -141,10 +143,10 @@ private theorem exponent_ratio_mul_le {p m : ℝ} (hp : 1 < p) (hm : 2 ≤ m) :
     _ = 200 * ps * m := by ring
 
 /-- The logarithmic upper bound for the UMD constant of a finite real or complex scalar
-supremum-norm space: with `N` coordinates and `M = ⌈log₂ N⌉`, at every real exponent
-`p > 1`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`, where `p★ = max p (Real.conjExponent p)`.
-For large `N` this improves the bound `N ^ (1 / p) (p★ - 1)` of
-`TauCeti.UMD.beta_pi_scalar_le`. -/
+supremum-norm space: with $`N` coordinates and $`M = \lceil\log_2 N\rceil`, at every real exponent
+$`p > 1`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`, where `p★ = max p (Real.conjExponent p)`.
+For large $`N` this improves the bound `N ^ (1 / p) (p★ - 1)` of
+{name}`TauCeti.UMD.beta_pi_scalar_le`. -/
 theorem beta_pi_scalar_le_clog {𝕜 : Type*} [RCLike 𝕜] (ι : Type*) [Fintype ι]
     {p : ℝ} (hp : 1 < p) :
     beta 𝕜 (ι → 𝕜) (.ofReal p) ≤ .ofReal (200 * max p (Real.conjExponent p) *

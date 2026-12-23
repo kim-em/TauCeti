@@ -10,51 +10,63 @@ public import TauCeti.Analysis.Normed.Interpolation.PiLp
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Density
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Data.ENNReal.InterpolatedExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex interpolation of finite `ℓ^q` sums: `ℓ^q([X₀, X₁]_θ) ⊆ [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ`
+# Complex interpolation of finite $`\mathcal{l}^q` sums:
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \subseteq [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
 
-Let `(X₀, X₁)` be a compatible couple of complex normed spaces, `ι` a finite index type,
-`1 ≤ q₀, q₁ ≤ ∞`, `0 ≤ θ ≤ 1` and `1 / q = (1 - θ) / q₀ + θ / q₁`, with `q < ∞` unless
-`q₀ = q₁ = ∞`. Every finite family `u` of
-elements of `[X₀, X₁]_θ` is an element of the complex interpolation space of the couple
-`(ℓ^{q₀}(ι; X₀), ℓ^{q₁}(ι; X₁))` (`TauCeti.CompatibleCouple.piLp`), with
+Let $`(X_0, X_1)` be a compatible couple of complex normed spaces, $`\iota` a finite index type,
+$`1 \le q_0, q_1 \le \infty`, $`0 \le \theta \le 1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`, with $`q < \infty` unless $`q_0 = q_1 = \infty`. Every
+finite family $`u` of elements of $`[X_0, X_1]_{\theta}` is an element of the complex interpolation
+space of the couple $`(\ell^{q_0}(\iota; X_0), \ell^{q_1}(\iota; X_1))`
+({name}`TauCeti.CompatibleCouple.piLp`), with
 
-`‖u‖_{[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ} ≤ ‖(‖u k‖_θ)_k‖_{ℓ^q}`.
+$`\|u\|_{[\ell^{q_0}(X_0), \ell^{q_1}(X_1)]_{\theta}} \le \|(\|u(k)\|_{\theta})_k\|_{\ell^q}`.
 
-This is one of the two inclusions of the identity `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ = ℓ^q([X₀, X₁]_θ)`
-with equal norms (Bergh–Löfström, Theorem 5.1.2, for finite sequences). Conversely, every element
-of `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` has its coordinates in `[X₀, X₁]_θ`, each of norm at most its own
-norm (`TauCeti.CompatibleCouple.ComplexMethodSpace.piLpProj`); the reverse norm inequality for the
-whole family is not proved here.
+This is one of the two inclusions of the identity
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta} = \mathcal{l}^q([X_0, X_1]_{\theta})`
+with equal norms (Bergh–Löfström, Theorem 5.1.2, for finite sequences). Conversely, every element of
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}` has its coordinates in
+$`[X_0, X_1]_{\theta}`, each of norm at most its own norm
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.piLpProj`); the reverse norm inequality for
+the whole family is not proved here.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.ofPiLp`: the inclusion
-  `ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ`, a continuous linear map of norm at most one
-  (`norm_ofPiLp_le`) lying over the identity of `ι → V`
-  (`sumSpaceEmbed_toSum_ofPiLp`).
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.piLpProj`: the coordinate projections
-  `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ → [X₀, X₁]_θ`, of norm at most one, which are left inverse to
-  `ofPiLp` (`piLpProj_ofPiLp`).
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.ofPiLp`: the inclusion
+  $`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`,
+  a continuous linear map of norm at most one
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofPiLp_le)}`norm_ofPiLp_le`)
+  lying over the identity of $`\iota \to V`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.sumSpaceEmbed_toSum_ofPiLp)}`sumSpaceEmbed_toSum_ofPiLp`).
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.piLpProj`: the coordinate projections
+  $`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta} \to [X_0, X_1]_{\theta}`, of norm at
+  most one, which are left inverse to
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.ofPiLp)}`ofPiLp`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.piLpProj_ofPiLp)}`piLpProj_ofPiLp`).
 
 ## The argument
 
-Normalize so that `N = ‖(c k)_k‖_{ℓ^q}` with `c k > ‖u k‖_θ`, and pick bounded-boundary strip
-functions `F k` with `F k θ = u k` and boundary traces of norm less than `c k`. Put `b k = c k / N`
-and `r_j = q / q_j` (with `q / ∞ = 0`; `r_j = 1` when `q = ∞`), so that `(1 - θ) r₀ + θ r₁ = 1`.
-The family
+Normalize so that $`N = \|(c k)_k\|_{\mathcal{l}^q}` with $`c k > \|u k\|_{\theta}`, and pick
+bounded-boundary strip functions $`F(k)` with $`F k \theta = u k` and boundary traces of norm less
+than $`c(k)`. Put $`b(k) = c(k) / N` and $`r_j = q / q_j` (with $`q / \infty = 0`; $`r_j = 1` when
+$`q = \infty`), so that $`(1 - \theta) r_0 + \theta r_1 = 1`. The family
 
-`z ↦ (b k ^ ((z - θ) (r₁ - r₀)) F k z)_k`
+$`z \mapsto (b k^{(z - \theta) (r_1 - r_0)} F k z)_k`
 
-is a bounded-boundary strip function for the couple of `ℓ^q` sums with value `u` at `θ`. On the
-line `re z = j` its `k`-th coordinate has norm at most `b k ^ ((j - θ) (r₁ - r₀)) c k =
-N b k ^ r_j`, and `‖(N b k ^ r_j)_k‖_{ℓ^{q_j}} = N (∑ₖ b k ^ q) ^ (1 / q_j) = N`. Letting
-`c k ↓ ‖u k‖_θ` gives the bound.
+is a bounded-boundary strip function for the couple of $`\mathcal{l}^q` sums with value $`u` at
+$`\theta`. On the line $`\operatorname{re} z = j` its $`k`-th coordinate has norm at most
+$`b(k)^{(j - \theta)(r_1 - r_0)} c(k) = N b(k)^{r_j}`, and
+$`\|(N b(k)^{r_j})_k\|_{\ell^{q_j}} = N \left(\sum_k b(k)^q\right)^{1 / q_j} = N`. Letting
+$`c(k) \downarrow \|u(k)\|_{\theta}` gives the bound.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.1 (Theorem 5.1.2).
 -/
 
@@ -71,12 +83,13 @@ variable {X₀ X₁ V : Type*}
   {C : CompatibleCouple ℂ X₀ X₁ V} {ι : Type*} [Fintype ι]
   {q₀ q₁ q : ℝ≥0∞} [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] {θ : ℝ}
 
-/-! ### The scalar multipliers `b ^ ((z - θ) s)` -/
+/-! ### The scalar multipliers $`b^{(z - \theta) s}` -/
 
 section Coefficient
 
-/-- On a boundary line `re w = j`, the multiplier `b ^ ((w - θ) s)` turns a bound `‖x‖ ≤ c` with
-`c = N b` into `‖b ^ ((w - θ) s) • x‖ ≤ N b ^ r` for the exponent `r = (j - θ) s + 1`. -/
+/-- On a boundary line {lean}`re w = j`, the multiplier $`b^{(w - \theta) s}` turns a bound
+$`\|x\| \le c` with {lean}`c = N * b` into $`\|b^{(w - \theta) s} \cdot x\| \le N b^r` for the
+exponent $`r = (j - \theta) s + 1`. -/
 private theorem norm_cpow_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {b N c : ℝ} (hb : 0 < b) (hc : c = N * b) {w : ℂ} {j s r : ℝ} (hw : w.re = j)
     (hr : (j - θ) * s + 1 = r) {x : E} (hx : ‖x‖ ≤ c) :
@@ -91,13 +104,16 @@ private theorem norm_cpow_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpac
 
 end Coefficient
 
-/-! ### The inclusion `ℓ^q([X₀, X₁]_θ) ⊆ [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` -/
+/-! ### The inclusion
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \subseteq [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
+-/
 
 section Inclusion
 
-/-- Coordinatewise bounded-boundary strip functions `F k`, multiplied by entire scalars `m k`
-bounded on the strip, assemble into a bounded-boundary strip function `z ↦ (m k z • F k z)_k` of
-the couple `(ℓ^{q₀}(X₀), ℓ^{q₁}(X₁))`. -/
+/-- Coordinatewise bounded-boundary strip functions $`F(k)`, multiplied by entire scalars $`m(k)`
+bounded on the strip, assemble into a bounded-boundary strip function
+$`z \mapsto (m k z \cdot F k z)_k` of the couple
+$`(\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1))`. -/
 private theorem isBoundedStripFunction_sum_sumSingle_smul [DecidableEq ι]
     {F : ι → ℂ → C.SumSpace}
     {g : ι → BoundedContinuousFunction ℝ X₀ × BoundedContinuousFunction ℝ X₁}
@@ -128,9 +144,10 @@ private theorem isBoundedStripFunction_sum_sumSingle_smul [DecidableEq ι]
   · conv_rhs => rw [← PiLp.univ_sum_single (G.2 t)]
     simp [hG₁, map_sum, (hF _).apply_one_add_mul_I]
 
-/-- The core estimate: if `c k > ‖u k‖_θ` and the families `(N (c k / N) ^ r_j)_k` have
-`ℓ^{q_j}` norm at most `N`, for exponents with `(1 - θ) r₀ + θ r₁ = 1`, then `u` is an element of
-`[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` of norm at most `N`. -/
+/-- The core estimate: if $`c k > \|u k\|_{\theta}` and the families $`(N (c k / N)^r_j)_k` have
+$`\mathcal{l}^{q_j}` norm at most {lean}`N`, for exponents with
+$`(1 - \theta) r_0 + \theta r_1 = 1`, then {lean}`u` is an element of
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}` of norm at most {lean}`N`. -/
 private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_of_lt (hθ : θ ∈ Icc 0 1) {r₀ r₁ : ℝ}
     (hr : (1 - θ) * r₀ + θ * r₁ = 1) (u : ι → C.ComplexMethodSpace θ) {c : ι → ℝ}
     (hc : ∀ k, ‖u k‖ < c k) {N : ℝ} (hN : 0 < N)
@@ -183,8 +200,10 @@ private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_of_lt (hθ : θ ∈ Ic
 
 variable [Fact (1 ≤ q)]
 
-/-- For every family `c` strictly dominating the coordinate norms of `u ∈ ℓ^q([X₀, X₁]_θ)`, `u` is
-an element of `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` of norm at most `‖c‖_{ℓ^q}`. -/
+/-- For every family {lean}`c` strictly dominating the coordinate norms of
+$`u \in \mathcal{l}^q([X_0, X_1]_{\theta})`, {lean}`u` is an element of
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}` of norm at most
+$`\|c\|_{\mathcal{l}^q}`. -/
 private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_norm_toLp [Nonempty ι]
     (hθ : θ ∈ Icc 0 1) (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * q₀⁻¹ + ENNReal.ofReal θ * q₁⁻¹)
     (hq_top : q = ∞ → q₀ = ∞ ∧ q₁ = ∞) (u : PiLp q fun _ : ι => C.ComplexMethodSpace θ)
@@ -212,8 +231,8 @@ private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_norm_toLp [Nonempty ι
     (PiLp.norm_toLp_mul_div_rpow (hne q) hqt (hne q₀) (fun k ↦ (hc₀ k).le)).le
     (PiLp.norm_toLp_mul_div_rpow (hne q) hqt (hne q₁) (fun k ↦ (hc₀ k).le)).le
 
-/-- Every family `u ∈ ℓ^q([X₀, X₁]_θ)` is an element of `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` of norm at
-most `‖u‖`. -/
+/-- Every family $`u \in \mathcal{l}^q([X_0, X_1]_{\theta})` is an element of
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}` of norm at most $`\|u\|`. -/
 private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le (hθ : θ ∈ Icc 0 1)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * q₀⁻¹ + ENNReal.ofReal θ * q₁⁻¹)
     (hq_top : q = ∞ → q₀ = ∞ ∧ q₁ = ∞) (u : PiLp q fun _ : ι => C.ComplexMethodSpace θ) :
@@ -257,11 +276,15 @@ private theorem sumSpaceEmbed_toSum_choose (u : PiLp q fun _ : ι => C.ComplexMe
 
 namespace ComplexMethodSpace
 
-/-- **Complex interpolation of finite `ℓ^q` sums, `ℓ^q([X₀, X₁]_θ) ⊆ [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ`.**
-For `0 ≤ θ ≤ 1` and `1 / q = (1 - θ) / q₀ + θ / q₁` (with `q < ∞` unless `q₀ = q₁ = ∞`), the
-inclusion of the finite families of elements of `[X₀, X₁]_θ`, normed in `ℓ^q`, into the complex
-interpolation space of the couple `(ℓ^{q₀}(ι; X₀), ℓ^{q₁}(ι; X₁))`. It lies over the identity of
-`ι → V` (`sumSpaceEmbed_toSum_ofPiLp`) and has norm at most one (`norm_ofPiLp_le`). -/
+/-- *Complex interpolation of finite $`\mathcal{l}^q` sums,
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \subseteq
+[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`.*
+For $`0 \le \theta \le 1` and $`1 / q = (1 - \theta) / q_0 + \theta / q_1` (with $`q < \infty`
+unless $`q_0 = q_1 = \infty`), the inclusion of the finite families of elements of
+$`[X_0, X_1]_{\theta}`, normed in $`\mathcal{l}^q`, into the complex interpolation space of the
+couple $`(\ell^{q_0}(\iota; X_0), \ell^{q_1}(\iota; X_1))`. It lies over the identity of
+$`\iota \to V` ({forward}`sumSpaceEmbed_toSum_ofPiLp`) and has norm at most one
+({forward}`norm_ofPiLp_le`). -/
 def ofPiLp : (PiLp q fun _ : ι => C.ComplexMethodSpace θ) →L[ℂ]
     (C.piLp ι q₀ q₁).ComplexMethodSpace θ :=
   LinearMap.mkContinuous
@@ -277,21 +300,26 @@ def ofPiLp : (PiLp q fun _ : ι => C.ComplexMethodSpace θ) →L[ℂ]
     1 fun u => by
       simpa using (exists_sumSpaceEmbed_toSum_eq_and_norm_le hθ hq hq_top u).choose_spec.2
 
-/-- The inclusion `ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` lies over the identity of
-`ι → V`: the element it produces has coordinates `u k`. -/
+/-- The inclusion
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
+lies over the identity of $`\iota \to V`: the element it produces has coordinates $`u(k)`. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_ofPiLp (u : PiLp q fun _ : ι => C.ComplexMethodSpace θ) :
     (C.piLp ι q₀ q₁).sumSpaceEmbed (toSum (ofPiLp hθ hq hq_top u)) =
       fun k => C.sumSpaceEmbed (toSum (u k)) :=
   (exists_sumSpaceEmbed_toSum_eq_and_norm_le hθ hq hq_top u).choose_spec.1
 
-/-- The inclusion `ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` does not increase norms:
-`‖u‖_{[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ} ≤ ‖(‖u k‖_θ)_k‖_{ℓ^q}`. -/
+/-- The inclusion
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
+does not increase norms:
+$`\|u\|_{[\ell^{q_0}(X_0), \ell^{q_1}(X_1)]_{\theta}} \le \|(\|u(k)\|_{\theta})_k\|_{\ell^q}`. -/
 theorem norm_ofPiLp_le (u : PiLp q fun _ : ι => C.ComplexMethodSpace θ) :
     ‖ofPiLp hθ hq hq_top u‖ ≤ ‖u‖ :=
   (exists_sumSpaceEmbed_toSum_eq_and_norm_le hθ hq hq_top u).choose_spec.2
 
-/-- The inclusion `ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` has operator norm at most one. -/
+/-- The inclusion
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
+has operator norm at most one. -/
 theorem opNorm_ofPiLp_le :
     ‖(ofPiLp hθ hq hq_top : (PiLp q fun _ : ι => C.ComplexMethodSpace θ) →L[ℂ]
       (C.piLp ι q₀ q₁).ComplexMethodSpace θ)‖ ≤ 1 :=
@@ -299,10 +327,11 @@ theorem opNorm_ofPiLp_le :
     simpa using norm_ofPiLp_le hθ hq hq_top u
 
 variable (q₀ q₁) in
-/-- The projection `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ → [X₀, X₁]_θ` onto the `k`-th coordinate, induced
-by the coordinate projections of `ℓ^{q₀}(X₀)` and `ℓ^{q₁}(X₁)`. It lies over the coordinate
-projection of the sum spaces (`toSum_piLpProj`) and does not increase norms
-(`norm_piLpProj_le`). -/
+/-- The projection
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta} \to [X_0, X_1]_{\theta}` onto the
+{lean}`k`-th coordinate, induced by the coordinate projections of $`\mathcal{l}^{q_0}(X_0)` and
+$`\mathcal{l}^{q_1}(X_1)`. It lies over the coordinate projection of the sum spaces
+({forward}`toSum_piLpProj`) and does not increase norms ({forward}`norm_piLpProj_le`). -/
 def piLpProj (k : ι) : (C.piLp ι q₀ q₁).ComplexMethodSpace θ →L[ℂ] C.ComplexMethodSpace θ :=
   map θ (PiLp.proj q₀ (fun _ : ι => X₀) k) (PiLp.proj q₁ (fun _ : ι => X₁) k) fun x =>
     sumSpace_ext _ <| by simpa using congrFun ((C.piLp ι q₀ q₁).embed₀_interFst x) k
@@ -316,19 +345,24 @@ theorem toSum_piLpProj (k : ι) (v : (C.piLp ι q₀ q₁).ComplexMethodSpace θ
   exact DFunLike.congr_fun ((C.piLp ι q₀ q₁).sumLift_unique _ _ _
     (by ext; simp) (by ext; simp)).symm (toSum v)
 
-/-- The coordinate projection `[ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ → [X₀, X₁]_θ` does not increase norms. -/
+/-- The coordinate projection
+$`[\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta} \to [X_0, X_1]_{\theta}` does not
+increase norms. -/
 theorem norm_piLpProj_le (k : ι) (v : (C.piLp ι q₀ q₁).ComplexMethodSpace θ) :
     ‖piLpProj q₀ q₁ k v‖ ≤ ‖v‖ :=
   norm_map_le_of_norm_le _ _ _ (fun x => PiLp.norm_apply_le x k) (fun x => PiLp.norm_apply_le x k) v
 
 /-- The coordinate projections are left inverse to the inclusion
-`ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ`. -/
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`.
+-/
 @[simp]
 theorem piLpProj_ofPiLp (k : ι) (u : PiLp q fun _ : ι => C.ComplexMethodSpace θ) :
     piLpProj q₀ q₁ k (ofPiLp hθ hq hq_top u) = u k :=
   ext <| sumSpace_ext _ <| by simp
 
-/-- The inclusion `ℓ^q([X₀, X₁]_θ) → [ℓ^{q₀}(X₀), ℓ^{q₁}(X₁)]_θ` is injective. -/
+/-- The inclusion
+$`\mathcal{l}^q([X_0, X_1]_{\theta}) \to [\mathcal{l}^{q_0}(X_0), \mathcal{l}^{q_1}(X_1)]_{\theta}`
+is injective. -/
 theorem ofPiLp_injective :
     Function.Injective (ofPiLp hθ hq hq_top :
       (PiLp q fun _ : ι => C.ComplexMethodSpace θ) → (C.piLp ι q₀ q₁).ComplexMethodSpace θ) :=

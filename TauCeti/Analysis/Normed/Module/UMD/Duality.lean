@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.Transform.Duality
 import TauCeti.Probability.Martingale.PaleyWalsh.Transform
 import Mathlib.Probability.HasLawExists
 
+set_option doc.verso true
+
 /-!
 # Duality of the optimal UMD cube constant
 
@@ -19,12 +21,12 @@ Reflexivity is unnecessary, and the endpoints are included.
 
 The operator characterization tests finite conditional-expectation transforms on any
 realization of independent fair bits. It includes a phase on the initial expectation.
-Transposition then uses `MeasureTheory.Filtration.norm_scalarTransformLpCLM_dual`, whose
+Transposition then uses {name}`MeasureTheory.Filtration.norm_scalarTransformLpCLM_dual`, whose
 norming argument does not identify the full dual of a Bochner space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
 -/
 

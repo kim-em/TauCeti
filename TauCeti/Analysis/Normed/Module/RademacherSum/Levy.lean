@@ -11,46 +11,50 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy's reflection inequality and Rademacher tail iteration
 
-For a finite sequence `x : Fin n → E` in a real normed space, **Lévy's reflection inequality**
-bounds the upper tail of the maximal partial signed sum by twice the upper tail of the full signed
-sum:
-`P(∃ k : Fin n, t < ‖∑ j ≤ k, εⱼ xⱼ‖) ≤ 2 P(t < ‖∑ j, εⱼ xⱼ‖)`.
-The sign cube is partitioned according to the first index `k` at which `‖S_k(ε)‖ > t`; reflecting
-all signs strictly after `k` preserves that first-passage event and adds to `S_n(ε)` to produce
-`2 S_k(ε)`, forcing at least one of the two sign patterns into `{t < ‖S_n‖}`.
+For a finite sequence $`x : \operatorname{Fin}(n) \to E` in a real normed space, *Lévy's reflection
+inequality* bounds the upper tail of the maximal partial signed sum by twice the upper tail of the
+full signed sum:
+$`P(\exists k \in \operatorname{Fin}(n),\ t < \|\sum_{j \le k} \varepsilon_j x_j\|) \le 2 P(t < \|\sum_j \varepsilon_j x_j\|)`.
+The sign cube is partitioned according to the first index $`k` at which $`\|S_k(\varepsilon)\| > t`;
+reflecting all signs strictly after $`k` preserves that first-passage event and adds to
+$`S_n(\varepsilon)` to produce $`2 S_k(\varepsilon)`, forcing at least one of the two sign patterns
+into $`\{t < \|S_n\|\}`.
 
 Combining Lévy's reflection inequality with the independence of prefix and suffix signs yields the
-Hoffmann–Jørgensen bound on the sign cube
-`P(2 t + ‖x‖_∞ < ‖S‖) ≤ 4 P(t < ‖S‖)²` and the unconditional **Rademacher tail iteration**
-`P(3 t < ‖S‖) ≤ 4 P(t < ‖S‖)²`, which iterates to doubly-exponential tail decay at thresholds
-`3 ^ k * t`.
+Hoffmann–Jørgensen bound on the sign cube $`P(2 t + \|x\|_{\infty} < \|S\|) \le 4 P(t < \|S\|)^2`
+and the unconditional *Rademacher tail iteration* $`P(3 t < \|S\|) \le 4 P(t < \|S\|)^2`, which
+iterates to doubly-exponential tail decay at thresholds $`3^k \cdot t`.
 
-All statements are proved without measure-theoretic machinery as exact `Set.ncard` bounds on the
-sign cube, together with their normalized probability forms.
+All statements are proved without measure-theoretic machinery as exact {name}`Set.ncard` bounds on
+the sign cube, together with their normalized probability forms.
 
 ## Main declarations
 
-* `TauCeti.ncard_exists_lt_norm_sum_Iic_le`, `TauCeti.ncard_exists_lt_norm_sum_Iic_div_le`:
-  Lévy's reflection inequality on `Fin n → ℤˣ` in counting and probability forms.
-* `TauCeti.two_pow_card_mul_ncard_two_mul_add_norm_toLp_top_lt_norm_sum_le`,
-  `TauCeti.ncard_two_mul_add_norm_toLp_top_lt_norm_sum_div_le`: Hoffmann–Jørgensen tail bound on
-  `ι → ℤˣ`.
-* `TauCeti.two_pow_card_mul_ncard_three_mul_lt_norm_sum_le`,
-  `TauCeti.ncard_three_mul_lt_norm_sum_div_le`: unconditional Rademacher tail iteration
-  `P(3 t < ‖S‖) ≤ 4 P(t < ‖S‖)²`.
-* `TauCeti.four_mul_ncard_three_pow_mul_lt_norm_sum_div_le`: iterated doubly-exponential bound
-  `4 P(3 ^ k * t < ‖S‖) ≤ (4 P(t < ‖S‖)) ^ (2 ^ k)`.
+* {forward}`TauCeti.ncard_exists_lt_norm_sum_Iic_le`,
+  {forward}`TauCeti.ncard_exists_lt_norm_sum_Iic_div_le`: Lévy's reflection inequality on
+  {forward_lean}`Fin n → ℤˣ` in counting and probability forms.
+* {forward}`TauCeti.two_pow_card_mul_ncard_two_mul_add_norm_toLp_top_lt_norm_sum_le`,
+  {forward}`TauCeti.ncard_two_mul_add_norm_toLp_top_lt_norm_sum_div_le`: Hoffmann–Jørgensen tail
+  bound on $`\iota \to \mathbb{Z}^x`.
+* {forward}`TauCeti.two_pow_card_mul_ncard_three_mul_lt_norm_sum_le`,
+  {forward}`TauCeti.ncard_three_mul_lt_norm_sum_div_le`: unconditional Rademacher tail iteration
+  $`P(3 t < \|S\|) \le 4 P(t < \|S\|)^2`.
+* {forward}`TauCeti.four_mul_ncard_three_pow_mul_lt_norm_sum_div_le`: iterated doubly-exponential
+  bound $`4 P(3^k t < \|S\|) \le (4 P(t < \|S\|))^{2^k}`.
 
 ## References
 
-* P. Lévy, *Théorie de l'addition des variables aléatoires*, Gauthier-Villars, 1937.
-* J. Hoffmann-Jørgensen, *Sums of independent Banach space valued random variables*, Studia Math.
+* P. Lévy, _Théorie de l'addition des variables aléatoires_, Gauthier-Villars, 1937.
+* J. Hoffmann-Jørgensen, _Sums of independent Banach space valued random variables_, Studia Math.
   52 (1974), 159–186.
-* M. Ledoux and M. Talagrand, *Probability in Banach Spaces*, Proposition 2.3 and Lemma 4.6.
+* M. Ledoux and M. Talagrand, _Probability in Banach Spaces_, Proposition 2.3 and Lemma 4.6.
 -/
 
 public section
@@ -83,8 +87,8 @@ section Reflection
 
 variable {ι : Type*}
 
-/-- Sign reflection outside `s : Finset ι`, leaving coordinates in `s` unchanged and negating
-coordinates outside `s`. -/
+/-- Sign reflection outside {lean}`s : Finset ι`, leaving coordinates in {lean}`s` unchanged and
+negating coordinates outside {lean}`s`. -/
 private def signFlipCompl (s : Finset ι) : (ι → ℤˣ) ≃ (ι → ℤˣ) :=
   open Classical in Equiv.mulLeft (fun j ↦ if j ∈ s then 1 else -1)
 
@@ -120,8 +124,9 @@ private theorem sum_add_sum_signFlipCompl [NormedSpace ℝ E] (x : ι → E) (s 
   rw [hmem, hnot, two_smul]
   abel
 
-/-- Any `signFlipCompl s`-invariant set `A` on which `t < ‖∑ j ∈ s, ε j • x j‖` has cardinality at
-most twice the cardinality of `A ∩ {ε | t < ‖∑ j, ε j • x j‖}`. -/
+/-- Any {lean}`signFlipCompl s`-invariant set {lean}`A` on which
+{lean}`∀ ε ∈ A, t < ‖∑ j ∈ s, ε j • x j‖` has cardinality at most twice the cardinality of
+{lean}`A ∩ {ε | t < ‖∑ j, ε j • x j‖}`. -/
 private theorem ncard_le_two_mul_ncard_inter_of_signFlipCompl [NormedSpace ℝ E] (x : ι → E)
     (s : Finset ι) (t : ℝ) {A : Set (ι → ℤˣ)} (hA_inv : ∀ ε ∈ A, signFlipCompl s ε ∈ A)
     (hA_lt : ∀ ε ∈ A, t < ‖∑ j ∈ s, ε j • x j‖) :
@@ -135,8 +140,8 @@ private theorem ncard_le_two_mul_ncard_inter_of_signFlipCompl [NormedSpace ℝ E
     rw [sum_add_sum_signFlipCompl, norm_smul, Real.norm_ofNat] at hnorm
     linarith [hA_lt ε hε, not_lt.1 hB]
 
-/-- Reflecting coordinates outside `s : Finset ι` bounds the upper tail of the sub-sum over `s` by
-twice the upper tail of the full signed sum. -/
+/-- Reflecting coordinates outside {lean}`s : Finset ι` bounds the upper tail of the sub-sum over
+{lean}`s` by twice the upper tail of the full signed sum. -/
 private theorem ncard_lt_norm_sum_finset_le [NormedSpace ℝ E] (x : ι → E) (s : Finset ι) (t : ℝ) :
     {ε : ι → ℤˣ | t < ‖∑ j ∈ s, ε j • x j‖}.ncard ≤
       2 * {ε : ι → ℤˣ | t < ‖∑ j, ε j • x j‖}.ncard := by
@@ -152,7 +157,8 @@ section Fin
 
 variable {n : ℕ} {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The first-passage event at `k : Fin n`: `‖S_k(ε)‖ > t` while `‖S_m(ε)‖ ≤ t` for all `m < k`. -/
+/-- The first-passage event at {lean}`k : Fin n`: $`\|S_k(\varepsilon)\| > t` while
+$`\|S_m(\varepsilon)\| \le t` for all $`m < k`. -/
 private def firstExceedance (x : Fin n → E) (t : ℝ) (k : Fin n) : Set (Fin n → ℤˣ) :=
   {ε | t < ‖∑ j ∈ Iic k, ε j • x j‖ ∧ ∀ m < k, ‖∑ j ∈ Iic m, ε j • x j‖ ≤ t}
 
@@ -181,9 +187,9 @@ private theorem iUnion_firstExceedance (x : Fin n → E) (t : ℝ) :
     by_contra hlt
     exact not_lt_of_ge (min'_le S m (mem_filter.2 ⟨mem_univ m, not_le.1 hlt⟩)) hm
 
-/-- **Lévy's reflection inequality** on the sign cube (counting form): the number of sign patterns
-for which some partial sum `∑ j ≤ k, εⱼ xⱼ` exceeds `t` in norm is at most twice the number of sign
-patterns for which the full sum exceeds `t` in norm. -/
+/-- *Lévy's reflection inequality* on the sign cube (counting form): the number of sign patterns for
+which some partial sum $`\sum_{j \le k} \varepsilon_j x_j` exceeds {lean}`t` in norm is at most
+twice the number of sign patterns for which the full sum exceeds {lean}`t` in norm. -/
 theorem ncard_exists_lt_norm_sum_Iic_le [NormedSpace ℝ E] (x : Fin n → E) (t : ℝ) :
     {ε : Fin n → ℤˣ | ∃ k : Fin n, t < ‖∑ j ∈ Iic k, ε j • x j‖}.ncard ≤
       2 * {ε : Fin n → ℤˣ | t < ‖∑ j, ε j • x j‖}.ncard := by
@@ -211,7 +217,7 @@ theorem ncard_exists_lt_norm_sum_Iic_le [NormedSpace ℝ E] (x : Fin n → E) (t
         Nat.mul_le_mul_left 2
           (Set.ncard_le_ncard (Set.iUnion_subset fun _ ↦ Set.inter_subset_right))
 
-/-- **Lévy's reflection inequality** on the sign cube (probability form). -/
+/-- *Lévy's reflection inequality* on the sign cube (probability form). -/
 theorem ncard_exists_lt_norm_sum_Iic_div_le [NormedSpace ℝ E] (x : Fin n → E) (t : ℝ) :
     ({ε : Fin n → ℤˣ | ∃ k : Fin n, t < ‖∑ j ∈ Iic k, ε j • x j‖}.ncard : ℝ) / 2 ^ n ≤
       2 * (({ε : Fin n → ℤˣ | t < ‖∑ j, ε j • x j‖}.ncard : ℝ) / 2 ^ n) := by
@@ -221,8 +227,8 @@ theorem ncard_exists_lt_norm_sum_Iic_div_le [NormedSpace ℝ E] (x : Fin n → E
 
 /-! ### Independence of prefix and suffix events and Hoffmann–Jørgensen -/
 
-/-- Product cardinality identity for `firstExceedance x t k` (depending only on `j ≤ k`) and a
-tail event depending only on `j > k`. -/
+/-- Product cardinality identity for {lean}`firstExceedance x t k` (depending only on $`j \le k`)
+and a tail event depending only on $`j > k`. -/
 private theorem two_pow_mul_ncard_firstExceedance_inter (x : Fin n → E) (t : ℝ) (k : Fin n) :
     let D : Set (Fin n → ℤˣ) :=
       {ε | t < ‖∑ j ∈ univ.filter (fun j : Fin n ↦ ¬ j ≤ k), ε j • x j‖}
@@ -266,9 +272,10 @@ private theorem two_pow_mul_ncard_firstExceedance_inter (x : Fin n → E) (t : �
   rw [hprod_univ, nA, nD, nAD]
   ring
 
-/-- Deterministic inclusion behind Hoffmann–Jørgensen: if `0 ≤ s`, `0 ≤ t`, and every summand has
-norm at most `s`, then `2 * t + s < ‖S_n(ε)‖` forces `t < ‖S_n(ε) - S_k(ε)‖` at the first index `k`
-where `t < ‖S_k(ε)‖`. -/
+/-- Deterministic inclusion behind Hoffmann–Jørgensen: if $`0 \le s`, $`0 \le t`, and every summand
+has norm at most {lean}`s`, then $`2 \cdot t + s < \|S_n(\varepsilon)\|` forces
+$`t < \|S_n(\varepsilon) - S_k(\varepsilon)\|` at the first index $`k` where
+$`t < \|S_k(\varepsilon)\|`. -/
 private theorem subset_iUnion_firstExceedance_inter (x : Fin n → E) {s : ℝ} (hs₀ : 0 ≤ s)
     (hs : ∀ j, ‖x j‖ ≤ s) {t : ℝ} (ht : 0 ≤ t) :
     {ε : Fin n → ℤˣ | 2 * t + s < ‖∑ j, ε j • x j‖} ⊆
@@ -307,7 +314,8 @@ private theorem subset_iUnion_firstExceedance_inter (x : Fin n → E) {s : ℝ} 
   rw [Set.mem_ofPred_eq]
   linarith
 
-/-- Hoffmann–Jørgensen bound on `Fin n → ℤˣ` when `0 ≤ s` and every summand has norm at most `s`. -/
+/-- Hoffmann–Jørgensen bound on {lean}`Fin n → ℤˣ` when $`0 \le s` and every summand has norm at
+most {lean}`s`. -/
 private theorem two_pow_mul_ncard_two_mul_add_lt_norm_sum_le_fin [NormedSpace ℝ E] (x : Fin n → E)
     {s : ℝ} (hs₀ : 0 ≤ s) (hs : ∀ j, ‖x j‖ ≤ s) (t : ℝ) :
     2 ^ n * {ε : Fin n → ℤˣ | 2 * t + s < ‖∑ j, ε j • x j‖}.ncard ≤
@@ -349,7 +357,7 @@ private theorem two_pow_mul_ncard_two_mul_add_lt_norm_sum_le_fin [NormedSpace �
 
 end Fin
 
-/-! ### General finite index types and `3 ^ k` tail iteration -/
+/-! ### General finite index types and $`3^k` tail iteration -/
 
 section Fintype
 
@@ -368,9 +376,9 @@ theorem ncard_lt_norm_sum_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (
     simp [φ]
   rw [← himg, Set.ncard_image_of_injective _ φ.injective]
 
-/-- **Hoffmann–Jørgensen inequality** for Rademacher sums (counting form): on the sign cube
-`ι → ℤˣ`, the exceedance count above `2 * t + ‖WithLp.toLp ∞ x‖` is bounded quadratically by the
-exceedance count above `t`. -/
+/-- *Hoffmann–Jørgensen inequality* for Rademacher sums (counting form): on the sign cube
+$`\iota \to \mathbb{Z}^x`, the exceedance count above {lean}`2 * t + ‖WithLp.toLp ∞ x‖` is bounded
+quadratically by the exceedance count above {lean}`t`. -/
 theorem two_pow_card_mul_ncard_two_mul_add_norm_toLp_top_lt_norm_sum_le [NormedSpace ℝ E]
     (x : ι → E) (t : ℝ) :
     2 ^ Fintype.card ι *
@@ -382,7 +390,7 @@ theorem two_pow_card_mul_ncard_two_mul_add_norm_toLp_top_lt_norm_sum_le [NormedS
   exact two_pow_mul_ncard_two_mul_add_lt_norm_sum_le_fin (x ∘ e) (norm_nonneg _)
     (fun j ↦ PiLp.norm_apply_le (WithLp.toLp ∞ x) (e j)) t
 
-/-- **Hoffmann–Jørgensen inequality** for Rademacher sums (probability form). -/
+/-- *Hoffmann–Jørgensen inequality* for Rademacher sums (probability form). -/
 theorem ncard_two_mul_add_norm_toLp_top_lt_norm_sum_div_le [NormedSpace ℝ E] (x : ι → E)
     (t : ℝ) :
     ({ε : ι → ℤˣ | 2 * t + ‖WithLp.toLp ∞ x‖ < ‖∑ i, ε i • x i‖}.ncard : ℝ) /
@@ -390,8 +398,8 @@ theorem ncard_two_mul_add_norm_toLp_top_lt_norm_sum_div_le [NormedSpace ℝ E] (
       4 * (({ε : ι → ℤˣ | t < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι) ^ 2 :=
   div_two_pow_le_four_mul_sq (two_pow_card_mul_ncard_two_mul_add_norm_toLp_top_lt_norm_sum_le x t)
 
-/-- **Rademacher tail iteration** (counting form): unconditionally in any real normed space,
-`2 ^ card ι * #{3 * t < ‖S‖} ≤ 4 * #{t < ‖S‖} ^ 2`. -/
+/-- *Rademacher tail iteration* (counting form): unconditionally in any real normed space,
+$`2^{\operatorname{card}(\iota)} \cdot \#\{3 t < \|S\|\} \le 4 \cdot \#\{t < \|S\|\}^2`. -/
 theorem two_pow_card_mul_ncard_three_mul_lt_norm_sum_le [NormedSpace ℝ E] (x : ι → E) (t : ℝ) :
     2 ^ Fintype.card ι * {ε : ι → ℤˣ | 3 * t < ‖∑ i, ε i • x i‖}.ncard ≤
       4 * {ε : ι → ℤˣ | t < ‖∑ i, ε i • x i‖}.ncard ^ 2 := by
@@ -417,15 +425,15 @@ theorem two_pow_card_mul_ncard_three_mul_lt_norm_sum_le [NormedSpace ℝ E] (x :
       simpa [norm_units_zsmul, hi₀, B] using ncard_lt_norm_sum_finset_le x ({i₀} : Finset ι) t
     nlinarith
 
-/-- **Rademacher tail iteration** (probability form):
-`P(3 * t < ‖S‖) ≤ 4 * P(t < ‖S‖) ^ 2`. -/
+/-- *Rademacher tail iteration* (probability form):
+$`P(3 \cdot t < \|S\|) \le 4 \cdot P(t < \|S\|)^2`. -/
 theorem ncard_three_mul_lt_norm_sum_div_le [NormedSpace ℝ E] (x : ι → E) (t : ℝ) :
     ({ε : ι → ℤˣ | 3 * t < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι ≤
       4 * (({ε : ι → ℤˣ | t < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι) ^ 2 :=
   div_two_pow_le_four_mul_sq (two_pow_card_mul_ncard_three_mul_lt_norm_sum_le x t)
 
-/-- **Iterated doubly-exponential Rademacher tail bound**: for every `k : ℕ`,
-`4 * P(3 ^ k * t < ‖S‖) ≤ (4 * P(t < ‖S‖)) ^ (2 ^ k)`. -/
+/-- *Iterated doubly-exponential Rademacher tail bound*: for every $`k : \mathbb{N}`,
+$`4 \cdot P(3^k \cdot t < \|S\|) \le (4 \cdot P(t < \|S\|))^{2^k}`. -/
 theorem four_mul_ncard_three_pow_mul_lt_norm_sum_div_le [NormedSpace ℝ E] (x : ι → E) (t : ℝ)
     (k : ℕ) :
     4 * (({ε : ι → ℤˣ | 3 ^ k * t < ‖∑ i, ε i • x i‖}.ncard : ℝ) / 2 ^ Fintype.card ι) ≤

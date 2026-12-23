@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.Difference.OperatorField
 public import TauCeti.Probability.IdentDistrib.Independent
 import TauCeti.Probability.IdentDistrib.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Decoupling with predictable operator coefficients
 
@@ -27,7 +29,7 @@ infinite ambient measures on sigma-finite filtrations.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.4.1 and 4.4.12, pp. 319–328.
 -/
 

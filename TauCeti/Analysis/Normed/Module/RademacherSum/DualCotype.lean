@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Duality
 import TauCeti.Analysis.Normed.Lp.Dual.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual cotype from primal type
@@ -16,18 +19,19 @@ families in the continuous dual, with the same constant. The sequence exponents
 and the random-moment exponents can be chosen independently, in conjugate pairs.
 The randomization uses real signs, also when the scalar field is complex.
 
-`norm_toLp_dual_le_mul_rademacherMoment` is the finite-length version, so it can
-be used with optimal constants without assuming an estimate at every length.
-`HasType.hasCotype_dual` gives the uniform second-moment implication, including
-type one and cotype infinity. Neither completeness nor reflexivity is required.
+{forward (full := TauCeti.norm_toLp_dual_le_mul_rademacherMoment)}`norm_toLp_dual_le_mul_rademacherMoment`
+is the finite-length version, so it can be used with optimal constants without assuming an estimate
+at every length. {forward (full := TauCeti.HasType.hasCotype_dual)}`HasType.hasCotype_dual` gives
+the uniform second-moment implication, including type one and cotype infinity. Neither completeness
+nor reflexivity is required.
 
-The proof uses the sequence-duality bound `PiLp.norm_toLp_le_of_norm_sum_apply_le` and the
-Rademacher pairing estimate from `TauCeti.Analysis.Normed.Module.RademacherSum.Duality`.
+The proof uses the sequence-duality bound {name}`PiLp.norm_toLp_le_of_norm_sum_apply_le` and the
+Rademacher pairing estimate from {module}`TauCeti.Analysis.Normed.Module.RademacherSum.Duality`.
 In particular, it does not require the dual functionals to attain their norms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, p. 56, dual cotype inequality.
 -/
 
@@ -43,8 +47,8 @@ variable {ι 𝕜 E : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {p q : ℝ≥0∞} [p.HolderConjugate q]
 
-/-- A type bound at one finite length implies the dual cotype bound at that length.
-The sequence exponents `p`, `q` and moment exponents `r`, `s` are separately conjugate.
+/-- A type bound at one finite length implies the dual cotype bound at that length. The sequence
+exponents {lean}`p`, {lean}`q` and moment exponents {lean}`r`, {lean}`s` are separately conjugate.
 Real signs are used for both real and complex scalar fields. -/
 theorem norm_toLp_dual_le_mul_rademacherMoment {r s C : ℝ}
     (hrs : r.HolderConjugate s) (hC : 0 ≤ C)
@@ -61,8 +65,8 @@ theorem norm_toLp_dual_le_mul_rademacherMoment {r s C : ℝ}
     _ = (C * rademacherMoment s f) * ‖WithLp.toLp p x‖ := by ring
 
 /-- Type of a normed space implies cotype of its continuous dual at the conjugate
-sequence exponent, with the same second-moment constant. The endpoint `p = 1`,
-`q = ∞` is included, over either real or complex scalars. -/
+sequence exponent, with the same second-moment constant. The endpoint $`p = 1`,
+$`q = \infty` is included, over either real or complex scalars. -/
 theorem HasType.hasCotype_dual {C : ℝ≥0} (h : HasType E p C) :
     HasCotype (StrongDual 𝕜 E) q C := by
   apply hasCotype_iff.mpr

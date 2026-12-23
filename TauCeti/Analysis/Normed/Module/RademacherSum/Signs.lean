@@ -12,59 +12,75 @@ public import Mathlib.Data.Fintype.Pi
 public import TauCeti.Algebra.Ring.Int.Units
 
 import Mathlib.Algebra.Star.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sign-cube averages, orthogonality, and Rademacher Fourier coefficients
 
-This file develops the finite algebraic infrastructure over the sign cube `ι → ℤˣ` before
-introducing normed-group moments or inner product spaces:
+This file develops the finite algebraic infrastructure over the sign cube $`\iota \to \mathbb{Z}^x`
+before introducing normed-group moments or inner product spaces:
 
-* **Sign-cube expectation invariances**: reindexing along an equivalence, coordinatewise sign flips,
-  zero-padding (`Sum.elim`), zero-extension (`Function.extend`), and single-element evaluation for
-  even functions (`TauCeti.expect_sum_units_smul_comp_equiv`,
-  `TauCeti.expect_sum_units_smul_units_smul`, `TauCeti.expect_sum_units_smul_sumElim_zero`,
-  `TauCeti.expect_sum_units_smul_extend_zero`, `TauCeti.expect_sum_units_smul_unique`).
-* **Sign-cube orthogonality and fourth-power pairing**: flipping a single sign
-  (`TauCeti.sum_eq_zero_of_mulSingle_neg`) yields `TauCeti.sum_units_smul_units_smul`; two signs
-  average to `1` on the diagonal and `0` off it; four signs average to the pairing count corrected
-  when all four indices agree, giving the pairing expansion of the fourth power of a Rademacher sum
-  in a non-unital ring (`TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`), and of the second
-  moment `(∑ i, εᵢ xᵢ)⋆ (∑ i, εᵢ xᵢ)` in a non-unital star ring
-  (`TauCeti.sum_star_sum_units_smul_mul_sum_units_smul`).
-* **First Rademacher Fourier coefficients**: `TauCeti.rademacherCoeff` sends `Φ : (ι → ℤˣ) → M`
-  to `k ↦ |ι → ℤˣ|⁻¹ • ∑ ε, ε k • Φ ε`, recovers `x` from `ε ↦ ∑ j, ε j • x j` over a
+* *Sign-cube expectation invariances*: reindexing along an equivalence, coordinatewise sign flips,
+  zero-padding ({name}`Sum.elim`), zero-extension ({name}`Function.extend`), and single-element
+  evaluation for even functions ({forward}`TauCeti.expect_sum_units_smul_comp_equiv`,
+  {forward}`TauCeti.expect_sum_units_smul_units_smul`,
+  {forward}`TauCeti.expect_sum_units_smul_sumElim_zero`,
+  {forward}`TauCeti.expect_sum_units_smul_extend_zero`,
+  {forward}`TauCeti.expect_sum_units_smul_unique`).
+* *Sign-cube orthogonality and fourth-power pairing*: flipping a single sign
+  ({forward}`TauCeti.sum_eq_zero_of_mulSingle_neg`) yields
+  {forward}`TauCeti.sum_units_smul_units_smul`; two signs average to $`1` on the diagonal and $`0`
+  off it; four signs average to the pairing count corrected when all four indices agree, giving the
+  pairing expansion of the fourth power of a Rademacher sum in a non-unital ring
+  ({forward}`TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`), and of the second moment
+  $`\left(\sum_i \varepsilon_i x_i\right)^\star \left(\sum_i \varepsilon_i x_i\right)` in a
+  non-unital star ring ({forward}`TauCeti.sum_star_sum_units_smul_mul_sum_units_smul`).
+* *First Rademacher Fourier coefficients*: {forward}`TauCeti.rademacherCoeff` sends
+  $`\Phi : (\iota \to \mathbb{Z}^x) \to M` to
+  $`k \mapsto |\iota \to \mathbb{Z}^\times|^{-1} \cdot \sum_{\varepsilon} \varepsilon(k) \cdot \Phi(\varepsilon)`,
+  recovers $`x` from $`\varepsilon \mapsto \sum_j \varepsilon(j) \cdot x(j)` over a
   characteristic-zero division semiring, commutes with linear maps and (under compatible
-  `StarAddMonoid`/`StarModule` structures over a trivially starred division semiring) with `star`,
-  and satisfies the bilinear coefficient transfer identities
-  (`TauCeti.sum_bilinear_rademacherCoeff`, `TauCeti.sum_bilinear_rademacherCoeff_eq_expect`).
+  {name}`StarAddMonoid`/{name}`StarModule` structures over a trivially starred division semiring)
+  with {name}`star`, and satisfies the bilinear coefficient transfer identities
+  ({forward}`TauCeti.sum_bilinear_rademacherCoeff`,
+  {forward}`TauCeti.sum_bilinear_rademacherCoeff_eq_expect`).
 
 ## Main declarations
 
-* `TauCeti.expect_sum_units_smul_comp_equiv`, `TauCeti.expect_sum_units_smul_units_smul`,
-  `TauCeti.expect_sum_units_smul_sumElim_zero`, `TauCeti.expect_sum_units_smul_extend_zero`,
-  `TauCeti.expect_sum_units_smul_unique`: sign-cube average invariances.
-* `TauCeti.expect_sum_units_smul_row` and `TauCeti.expect_sum_units_smul_prod`:
+* {forward}`TauCeti.expect_sum_units_smul_comp_equiv`,
+  {forward}`TauCeti.expect_sum_units_smul_units_smul`,
+  {forward}`TauCeti.expect_sum_units_smul_sumElim_zero`,
+  {forward}`TauCeti.expect_sum_units_smul_extend_zero`,
+  {forward}`TauCeti.expect_sum_units_smul_unique`: sign-cube average invariances.
+* {forward}`TauCeti.expect_sum_units_smul_row` and {forward}`TauCeti.expect_sum_units_smul_prod`:
   row averaging and independent block randomization.
-* `TauCeti.sum_units_smul_units_smul` and `TauCeti.sum_units_smul_sum_units_smul`: sign-cube
-  orthogonality for module actions.
-* `TauCeti.expect_units_apply_mul_apply` and
-  `TauCeti.expect_units_apply_mul_apply_mul_apply_mul_apply`: the sign-cube averages of products
-  of two and of four Rademacher signs; `TauCeti.sum_units_apply_mul_apply_mul_apply_mul_apply`
-  is the integer sum form of the latter.
-* `TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`: in a non-unital ring, the pairing expansion
-  of the fourth power of a Rademacher sum, summed over the sign cube.
-* `TauCeti.sum_star_sum_units_smul_mul_sum_units_smul`: in a non-unital star ring, the sign-cube
-  sum of `(∑ i, εᵢ xᵢ)⋆ (∑ i, εᵢ xᵢ)` is the number of sign patterns times `∑ i, xᵢ⋆ xᵢ`.
-* `TauCeti.rademacherCoeff` and `TauCeti.rademacherCoeff_sum_units_smul`: the first Rademacher
-  Fourier coefficient linear map and recovery of coefficients from a Rademacher sum.
-* `TauCeti.sum_bilinear_rademacherCoeff` and `TauCeti.sum_bilinear_rademacherCoeff_eq_expect`:
-  bilinear coefficient transfer over the sign cube.
+* {forward}`TauCeti.sum_units_smul_units_smul` and {forward}`TauCeti.sum_units_smul_sum_units_smul`:
+  sign-cube orthogonality for module actions.
+* {forward}`TauCeti.expect_units_apply_mul_apply` and
+  {forward}`TauCeti.expect_units_apply_mul_apply_mul_apply_mul_apply`: the sign-cube averages of
+  products of two and of four Rademacher signs;
+  {forward}`TauCeti.sum_units_apply_mul_apply_mul_apply_mul_apply` is the integer sum form of the
+  latter.
+* {forward}`TauCeti.sum_sum_units_smul_mul_self_mul_mul_self`: in a non-unital ring, the pairing
+  expansion of the fourth power of a Rademacher sum, summed over the sign cube.
+* {forward}`TauCeti.sum_star_sum_units_smul_mul_sum_units_smul`: in a non-unital star ring, the
+  sign-cube sum of
+  $`\left(\sum_i \varepsilon_i x_i\right)^\star \left(\sum_i \varepsilon_i x_i\right)` is the number
+  of sign patterns times $`\sum_i x_i^\star x_i`.
+* {forward}`TauCeti.rademacherCoeff` and {forward}`TauCeti.rademacherCoeff_sum_units_smul`: the
+  first Rademacher Fourier coefficient linear map and recovery of coefficients from a Rademacher
+  sum.
+* {forward}`TauCeti.sum_bilinear_rademacherCoeff` and
+  {forward}`TauCeti.sum_bilinear_rademacherCoeff_eq_expect`: bilinear coefficient transfer over the
+  sign cube.
 
 ## References
 
-* G. Pisier, *Grothendieck's theorem, past and present*, Bull. Amer. Math. Soc. 49 (2012), §9.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §6.2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* G. Pisier, _Grothendieck's theorem, past and present_, Bull. Amer. Math. Soc. 49 (2012), §9.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §6.2.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8 (block randomization).
 -/
 
@@ -88,8 +104,8 @@ theorem expect_sum_units_smul_comp_equiv {ι κ M : Type*} [Fintype ι] [Decidab
   rw [← e.sum_comp]
   simp
 
-/-- Flipping signs of a family by `δ : ι → ℤˣ` preserves sign-cube averages of functions of its
-signed sums. -/
+/-- Flipping signs of a family by $`\delta : \iota \to \mathbb{Z}^x` preserves sign-cube averages of
+functions of its signed sums. -/
 theorem expect_sum_units_smul_units_smul {ι M : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup M] (δ : ι → ℤˣ) (g : M → ℝ) (y : ι → M) :
     𝔼 ε : ι → ℤˣ, g (∑ i, ε i • δ i • y i) = 𝔼 ε : ι → ℤˣ, g (∑ i, ε i • y i) :=
@@ -161,8 +177,8 @@ theorem expect_sum_units_smul_prod {ι κ M : Type*} [Fintype ι] [DecidableEq �
     rw [smul_comm]
   simp_rw [hsum, h, Fintype.expect_const]
 
-/-- On a single-element index type, the sign-cube average of an even function `g` evaluated at
-the signed sum equals `g (y default)`. -/
+/-- On a single-element index type, the sign-cube average of an even function {lean}`g` evaluated at
+the signed sum equals {lean}`g (y default)`. -/
 theorem expect_sum_units_smul_unique {ι M : Type*} [Fintype ι] [DecidableEq ι] [Unique ι]
     [AddCommGroup M] {g : M → ℝ} (hg : ∀ x, g (-x) = g x) (y : ι → M) :
     𝔼 ε : ι → ℤˣ, g (∑ i, ε i • y i) = g (y default) := by
@@ -177,8 +193,8 @@ section Signs
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Over the sign cube, summing a function that negates when flipping the `i`-th sign gives
-`0`. -/
+/-- Over the sign cube, summing a function that negates when flipping the {lean}`i`-th sign gives
+$`0`. -/
 theorem sum_eq_zero_of_mulSingle_neg {M : Type*} [AddCommGroup M] (i : ι)
     (f : (ι → ℤˣ) → M) (hf : ∀ ε, f (Pi.mulSingle i (-1) * ε) = -f ε) :
     ∑ ε : ι → ℤˣ, f ε = 0 :=
@@ -188,8 +204,8 @@ theorem sum_eq_zero_of_mulSingle_neg {M : Type*} [AddCommGroup M] (i : ι)
     (fun _ _ ↦ Finset.mem_univ _)
     fun ε _ ↦ funext fun k ↦ by by_cases hk : k = i <;> simp [hk]
 
-/-- Over the sign cube, summing `ε i • (ε j • m)` gives `card (ι → ℤˣ) • m` on the diagonal and
-`0` off it. -/
+/-- Over the sign cube, summing $`\varepsilon i \cdot (\varepsilon j \cdot m)` gives
+$`\operatorname{card} (\iota \to \mathbb{Z}^x) \cdot m` on the diagonal and $`0` off it. -/
 theorem sum_units_smul_units_smul {M : Type*} [AddCommGroup M] (i j : ι) (m : M) :
     ∑ ε : ι → ℤˣ, ε i • (ε j • m) = if i = j then Fintype.card (ι → ℤˣ) • m else 0 := by
   split_ifs with hij
@@ -197,13 +213,14 @@ theorem sum_units_smul_units_smul {M : Type*} [AddCommGroup M] (i j : ι) (m : M
   · exact sum_eq_zero_of_mulSingle_neg i (fun ε ↦ ε i • (ε j • m)) fun ε ↦ by
       simp [Ne.symm hij, ← mul_smul]
 
-/-- Summing `ε i • ∑ j, ε j • x j` over the sign cube recovers `card (ι → ℤˣ) • x i`. -/
+/-- Summing $`\varepsilon(i) \cdot \sum_j \varepsilon(j) \cdot x(j)` over the sign cube recovers
+$`\operatorname{card} (\iota \to \mathbb{Z}^x) \cdot x i`. -/
 theorem sum_units_smul_sum_units_smul {M : Type*} [AddCommGroup M] (x : ι → M)
     (i : ι) : ∑ ε : ι → ℤˣ, ε i • ∑ j, ε j • x j = Fintype.card (ι → ℤˣ) • x i := by
   simp_rw [Finset.smul_sum]; rw [Finset.sum_comm]; simp [sum_units_smul_units_smul]
 
-/-- If `g` does not change when the `i`-th sign is flipped, then `εᵢ g(ε)` averages to zero over
-the sign cube. -/
+/-- If {lean}`g` does not change when the {lean}`i`-th sign is flipped, then
+$`\varepsilon_i g(\varepsilon)` averages to zero over the sign cube. -/
 theorem expect_units_apply_mul_eq_zero (i : ι) {g : (ι → ℤˣ) → ℝ}
     (hg : ∀ ε, g (Pi.mulSingle i (-1) * ε) = g ε) :
     𝔼 ε : ι → ℤˣ, ((ε i : ℤ) : ℝ) * g ε = 0 := by
@@ -214,7 +231,7 @@ theorem expect_units_apply_mul_eq_zero (i : ι) {g : (ι → ℤˣ) → ℝ}
   rw [expect_neg_distrib] at h
   linarith
 
-/-- Averaged over the sign cube, the product of two signs is `1` on the diagonal and `0` off it:
+/-- Averaged over the sign cube, the product of two signs is $`1` on the diagonal and $`0` off it:
 distinct Rademacher signs are orthogonal. -/
 theorem expect_units_apply_mul_apply (i j : ι) :
     𝔼 ε : ι → ℤˣ, ((ε i : ℤ) : ℝ) * (ε j : ℤ) = if i = j then 1 else 0 := by
@@ -223,9 +240,9 @@ theorem expect_units_apply_mul_apply (i j : ι) :
     simp [← sq]
   · exact expect_units_apply_mul_eq_zero i fun ε ↦ by simp [Ne.symm hij]
 
-/-- Averaged over the sign cube, a product of four signs is `1` when its indices match in pairs
-and `0` otherwise: the three pairings `i = j, k = l`, `i = k, j = l` and `i = l, j = k` each
-contribute `1`, and the correction `-2` undoes the triple count when all four indices agree. -/
+/-- Averaged over the sign cube, a product of four signs is $`1` when its indices match in pairs
+and $`0` otherwise: the three pairings $`i = j, k = l`, $`i = k, j = l` and $`i = l, j = k` each
+contribute $`1`, and the correction $`-2` undoes the triple count when all four indices agree. -/
 theorem expect_units_apply_mul_apply_mul_apply_mul_apply (i j k l : ι) :
     𝔼 ε : ι → ℤˣ, ((ε i : ℤ) : ℝ) * (ε j : ℤ) * (ε k : ℤ) * (ε l : ℤ) =
       (if i = j ∧ k = l then 1 else 0) + (if i = k ∧ j = l then 1 else 0) +
@@ -254,7 +271,8 @@ theorem expect_units_apply_mul_apply_mul_apply_mul_apply (i j k l : ι) :
   simp [hij, hik, hil]
 
 /-- The sign-cube sum of a product of four signs, in integers: the average of
-`expect_units_apply_mul_apply_mul_apply_mul_apply` multiplied by the number of sign patterns. -/
+{name}`expect_units_apply_mul_apply_mul_apply_mul_apply` multiplied by the number of sign patterns.
+-/
 theorem sum_units_apply_mul_apply_mul_apply_mul_apply (i j k l : ι) :
     ∑ ε : ι → ℤˣ, (ε i : ℤ) * (ε j : ℤ) * (ε k : ℤ) * (ε l : ℤ) =
       Fintype.card (ι → ℤˣ) * ((if i = j ∧ k = l then 1 else 0) +
@@ -265,8 +283,9 @@ theorem sum_units_apply_mul_apply_mul_apply_mul_apply (i j k l : ι) :
   exact_mod_cast h.trans (mul_comm _ _)
 
 /-- The pairing expansion of the fourth power of a Rademacher sum in a non-unital ring: summed over
-the sign cube, `(∑ i, εᵢ xᵢ)⁴` is the number of sign patterns times
-`(∑ xᵢ²)² + ∑ i, xᵢ (∑ j, xⱼ²) xᵢ + ∑ i, ∑ j, xᵢ xⱼ xᵢ xⱼ - 2 ∑ i, xᵢ⁴`. -/
+the sign cube, $`\left(\sum_i \varepsilon_i x_i\right)^4` is the number of sign patterns times
+$`\left(\sum x_i^2\right)^2 + \sum_i x_i \left(\sum_j x_j^2\right) x_i + \sum_i \sum_j x_i x_j x_i x_j - 2 \sum_i x_i^4`.
+-/
 theorem sum_sum_units_smul_mul_self_mul_mul_self {A : Type*} [NonUnitalRing A] (x : ι → A) :
     ∑ ε : ι → ℤˣ,
         (∑ i, ε i • x i) * (∑ i, ε i • x i) * ((∑ i, ε i • x i) * (∑ i, ε i • x i)) =
@@ -310,8 +329,8 @@ theorem sum_sum_units_smul_mul_self_mul_mul_self {A : Type*} [NonUnitalRing A] (
   abel
 
 /-- The second moment of a Rademacher sum in a non-unital star ring: summed over the sign cube,
-`(∑ i, εᵢ xᵢ)⋆ (∑ i, εᵢ xᵢ)` is the number of sign patterns times `∑ i, xᵢ⋆ xᵢ`, since the cross
-terms of distinct signs cancel. -/
+$`\left(\sum_i \varepsilon_i x_i\right)^\star \left(\sum_i \varepsilon_i x_i\right)` is the number
+of sign patterns times $`\sum_i x_i^\star x_i`, since the cross terms of distinct signs cancel. -/
 theorem sum_star_sum_units_smul_mul_sum_units_smul {A : Type*} [NonUnitalRing A] [StarRing A]
     (x : ι → A) :
     ∑ ε : ι → ℤˣ, star (∑ i, ε i • x i) * ∑ i, ε i • x i =
@@ -322,8 +341,10 @@ theorem sum_star_sum_units_smul_mul_sum_units_smul {A : Type*} [NonUnitalRing A]
   rw [sum_comm]
   simp_rw [sum_units_smul_sum_units_smul, ← smul_sum]
 
-/-- The first Rademacher Fourier coefficient linear map sending `Φ : (ι → ℤˣ) → M` to the
-family `k ↦ |ι → ℤˣ|⁻¹ • ∑ ε, ε k • Φ ε`. -/
+/-- The first Rademacher Fourier coefficient linear map sending
+$`\Phi : (\iota \to \mathbb{Z}^x) \to M` to the family
+$`k \mapsto |\iota \to \mathbb{Z}^\times|^{-1} \cdot \sum_{\varepsilon} \varepsilon(k) \cdot \Phi(\varepsilon)`.
+-/
 def rademacherCoeff (𝕜 : Type*) {M : Type*} [DivisionSemiring 𝕜]
     [AddCommGroup M] [Module 𝕜 M] : ((ι → ℤˣ) → M) →ₗ[𝕜] (ι → M) where
   toFun Φ k := (Fintype.card (ι → ℤˣ) : 𝕜)⁻¹ • ∑ ε : ι → ℤˣ, ε k • Φ ε
@@ -338,14 +359,15 @@ def rademacherCoeff (𝕜 : Type*) {M : Type*} [DivisionSemiring 𝕜]
     rw [← smul_assoc, ← smul_assoc, smul_eq_mul, smul_eq_mul,
       (Nat.cast_commute (Fintype.card (ι → ℤˣ)) c).inv_left₀.eq]
 
-/-- Evaluating the `k`-th Rademacher Fourier coefficient of `Φ`. -/
+/-- Evaluating the {lean}`k`-th Rademacher Fourier coefficient of {lean}`Φ`. -/
 theorem rademacherCoeff_apply (𝕜 : Type*) {M : Type*} [DivisionSemiring 𝕜]
     [AddCommGroup M] [Module 𝕜 M] (Φ : (ι → ℤˣ) → M) (k : ι) :
     rademacherCoeff 𝕜 Φ k = (Fintype.card (ι → ℤˣ) : 𝕜)⁻¹ • ∑ ε : ι → ℤˣ, ε k • Φ ε :=
   (rfl)
 
-/-- Extracting the Rademacher coefficients of a Rademacher sum `ε ↦ ∑ j, ε j • x j` recovers
-`x` in any module over a characteristic-zero division semiring. -/
+/-- Extracting the Rademacher coefficients of a Rademacher sum
+$`\varepsilon \mapsto \sum_j \varepsilon(j) \cdot x(j)` recovers {lean}`x` in any module over a
+characteristic-zero division semiring. -/
 @[simp]
 theorem rademacherCoeff_sum_units_smul {𝕜 M : Type*} [DivisionSemiring 𝕜]
     [CharZero 𝕜] [AddCommGroup M] [Module 𝕜 M] (x : ι → M) :
@@ -354,15 +376,15 @@ theorem rademacherCoeff_sum_units_smul {𝕜 M : Type*} [DivisionSemiring 𝕜]
   rw [rademacherCoeff_apply, sum_units_smul_sum_units_smul, ← Nat.cast_smul_eq_nsmul 𝕜,
     inv_smul_smul₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)]
 
-/-- A `𝕜`-linear map commutes with taking Rademacher Fourier coefficients. -/
+/-- A {lean}`𝕜`-linear map commutes with taking Rademacher Fourier coefficients. -/
 theorem map_rademacherCoeff {𝕜 M N F : Type*} [DivisionSemiring 𝕜]
     [AddCommGroup M] [Module 𝕜 M] [AddCommGroup N] [Module 𝕜 N] [FunLike F M N]
     [LinearMapClass F 𝕜 M N] (f : F) (Φ : (ι → ℤˣ) → M) (k : ι) :
     f (rademacherCoeff 𝕜 Φ k) = rademacherCoeff 𝕜 (fun ε ↦ f (Φ ε)) k := by
   simp [rademacherCoeff_apply, map_smul, map_sum, Units.smul_def]
 
-/-- Taking `star` commutes with taking Rademacher Fourier coefficients over a trivially starred
-division semiring. -/
+/-- Taking {name}`star` commutes with taking Rademacher Fourier coefficients over a trivially
+starred division semiring. -/
 @[simp]
 theorem star_rademacherCoeff {𝕜 M : Type*} [DivisionSemiring 𝕜] [Star 𝕜]
     [TrivialStar 𝕜] [AddCommGroup M] [Module 𝕜 M] [StarAddMonoid M] [StarModule 𝕜 M]
@@ -379,8 +401,8 @@ theorem isSelfAdjoint_rademacherCoeff {𝕜 M : Type*} [DivisionSemiring 𝕜] [
   exact congrArg (rademacherCoeff 𝕜 · k) (funext fun ε ↦ (hΦ ε).star_eq)
 
 /-- Sign-cube coefficient transfer for a bilinear pairing: pairing the Rademacher Fourier
-coefficients `rademacherCoeff 𝕜 Φ k` with `b k` and summing over `k` equals averaging
-`B (Φ ε) (∑ k, ε k • b k)` over the sign cube. -/
+coefficients {lean}`rademacherCoeff 𝕜 Φ` evaluated at $`k` with $`b(k)` and summing over $`k` equals
+averaging {lean}`fun ε : ι → ℤˣ => B (Φ ε) (∑ k, ε k • b k)` over the sign cube. -/
 theorem sum_bilinear_rademacherCoeff {𝕜 M N P : Type*} [Semifield 𝕜]
     [AddCommGroup M] [Module 𝕜 M] [AddCommGroup N] [Module 𝕜 N] [AddCommGroup P] [Module 𝕜 P]
     (B : M →ₗ[𝕜] N →ₗ[𝕜] P) (Φ : (ι → ℤˣ) → M) (b : ι → N) :
@@ -390,8 +412,8 @@ theorem sum_bilinear_rademacherCoeff {𝕜 M N P : Type*} [Semifield 𝕜]
     Units.smul_def, map_zsmul, LinearMap.smul_apply, ← Finset.smul_sum]
   rw [Finset.sum_comm]
 
-/-- Sign-cube coefficient transfer for an `ℝ`-bilinear pairing into an `RCLike` scalar field,
-expressed as an expectation `𝔼` over the sign cube. -/
+/-- Sign-cube coefficient transfer for an $`\mathbb{R}`-bilinear pairing into an {name}`RCLike`
+scalar field, expressed as an expectation $`\mathbb{E}` over the sign cube. -/
 theorem sum_bilinear_rademacherCoeff_eq_expect {𝕜 M N : Type*} [RCLike 𝕜]
     [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N] (B : M →ₗ[ℝ] N →ₗ[ℝ] 𝕜)
     (Φ : (ι → ℤˣ) → M) (b : ι → N) :

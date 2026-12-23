@@ -11,6 +11,8 @@ import TauCeti.Analysis.Normed.Module.Dual.Goldstine
 import Mathlib.Tactic.Positivity
 import TauCeti.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+
 /-!
 # A sequential locality criterion for Grothendieck spaces
 
@@ -22,7 +24,7 @@ bidual evaluations gives the corresponding test in the subspace's bidual.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Lemma 1.30.
 -/
 

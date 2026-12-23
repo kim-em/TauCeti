@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial extension of a homeomorphism between unit spheres
 
-A homeomorphism `h` from the unit sphere of a real normed space `E` to the unit sphere of a real
-normed space `F` extends radially to a homeomorphism `E ≃ₜ F`, the cone on `h`:
+A homeomorphism $`h` from the unit sphere of a real normed space $`E` to the unit sphere of a real
+normed space $`F` extends radially to a homeomorphism from $`E` to $`F`, the cone on $`h`:
 
-`x ↦ ‖x‖ • h (‖x‖⁻¹ • x)` for `x ≠ 0`, and `0 ↦ 0`.
+$`x \mapsto \|x\| \cdot h(\|x\|^{-1} \cdot x)` for $`x \ne 0`, and $`0 \mapsto 0`.
 
 It preserves norms, so it restricts to a homeomorphism between the closed balls of each radius
-about the origin which is `h` on the unit sphere. This is how a gluing of two closed discs along a
+about the origin which is $`h` on the unit sphere. This is how a gluing of two closed discs along a
 homeomorphism of their boundary spheres is compared with the standard sphere, and more generally
 how a homeomorphism of the boundary sphere of a disc is extended over the disc.
 
-Away from the origin the extension is `h × id` in the polar coordinates
-`homeomorphUnitSphereProd`; continuity at the origin follows from the preservation of norms.
+Away from the origin the extension is $`h \times id` in the polar coordinates
+{name}`homeomorphUnitSphereProd`; continuity at the origin follows from the preservation of norms.
 
 ## Main definitions
 
-* `Homeomorph.radialExtension`: the radial extension of a homeomorphism between unit spheres.
+* {forward}`Homeomorph.radialExtension`: the radial extension of a homeomorphism between unit
+  spheres.
 
 ## Main results
 
-* `Homeomorph.radialExtension_smul`: the formula `t • u ↦ t • h u` for `t ≥ 0` and `u` on the
-  unit sphere.
-* `Homeomorph.norm_radialExtension`: the radial extension preserves norms.
-* `Homeomorph.radialExtension_symm`: its inverse is the radial extension of `h.symm`.
-* `Homeomorph.exists_norm_eq_of_closedBall_glue`: two closed balls glued along their boundary
-  spheres are compared by a norm-preserving homeomorphism, the radial extension of the gluing.
+* {forward}`Homeomorph.radialExtension_smul`: the formula $`t \cdot u \mapsto t \cdot h u` for
+  $`t \ge 0` and $`u` on the unit sphere.
+* {forward}`Homeomorph.norm_radialExtension`: the radial extension preserves norms.
+* {forward}`Homeomorph.radialExtension_symm`: its inverse is the radial extension of the inverse
+  $`h^{-1}`.
+* {forward}`Homeomorph.exists_norm_eq_of_closedBall_glue`: two closed balls glued along their
+  boundary spheres are compared by a norm-preserving homeomorphism, the radial extension of the
+  gluing.
 -/
 
 public section
@@ -48,14 +54,14 @@ namespace Homeomorph
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The homeomorphism `h × id` of the complement of the origin, in the polar coordinates
-`homeomorphUnitSphereProd`. -/
+/-- The homeomorphism $`h \times id` of the complement of the origin, in the polar coordinates
+{name}`homeomorphUnitSphereProd`. -/
 private def polarCongr (h : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) :
     ({0}ᶜ : Set E) ≃ₜ ({0}ᶜ : Set F) :=
   (homeomorphUnitSphereProd E).trans
     ((h.prodCongr (Homeomorph.refl _)).trans (homeomorphUnitSphereProd F).symm)
 
-/-- In polar coordinates, `polarCongr h` is `h × id`. -/
+/-- In polar coordinates, {lean}`polarCongr h` is $`h \times id`. -/
 private theorem polarCongr_symm_apply (h : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
     (q : sphere (0 : E) 1 × Ioi (0 : ℝ)) :
     polarCongr h ((homeomorphUnitSphereProd E).symm q) =
@@ -116,11 +122,12 @@ private theorem continuous_radialExtensionFun (h : sphere (0 : E) 1 ≃ₜ spher
       exact continuous_subtypeVal.comp (polarCongr h).continuous
     exact hon.continuousAt (isOpen_compl_singleton.mem_nhds hx)
 
-/-- The **radial extension** of a homeomorphism `h` from the unit sphere of a real normed space `E`
-to the unit sphere of a real normed space `F`: the homeomorphism `E ≃ₜ F` sending `t • u` to
-`t • h u` for `t ≥ 0` and `u` on the unit sphere (`Homeomorph.radialExtension_smul`). It preserves
-norms (`Homeomorph.norm_radialExtension`) and its inverse is the radial extension of `h.symm`
-(`Homeomorph.radialExtension_symm`). -/
+/-- The *radial extension* of a homeomorphism {lean}`h` from the unit sphere of a real normed space
+{lean}`E` to the unit sphere of a real normed space {lean}`F`: the homeomorphism {lean}`E ≃ₜ F`
+sending $`t \cdot u` to $`t \cdot h u` for $`t \ge 0` and $`u` on the unit sphere
+({forward}`Homeomorph.radialExtension_smul`). It preserves norms
+({forward}`Homeomorph.norm_radialExtension`) and its inverse is the radial extension of
+{lean}`h.symm` ({forward}`Homeomorph.radialExtension_symm`). -/
 def radialExtension (h : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) : E ≃ₜ F where
   toFun := radialExtensionFun h
   invFun := radialExtensionFun h.symm
@@ -139,7 +146,7 @@ private theorem coe_radialExtension : ⇑(radialExtension h) = radialExtensionFu
 theorem norm_radialExtension (x : E) : ‖radialExtension h x‖ = ‖x‖ :=
   norm_radialExtensionFun h x
 
-/-- The inverse of the radial extension of `h` is the radial extension of `h.symm`. -/
+/-- The inverse of the radial extension of {lean}`h` is the radial extension of {lean}`h.symm`. -/
 @[simp]
 theorem radialExtension_symm : (radialExtension h).symm = radialExtension h.symm :=
   (rfl)
@@ -149,8 +156,8 @@ theorem radialExtension_symm : (radialExtension h).symm = radialExtension h.symm
 theorem radialExtension_zero : radialExtension h 0 = 0 :=
   radialExtensionFun_zero h
 
-/-- **The radial extension in polar coordinates.** For `t ≥ 0` and `u` on the unit sphere, the
-radial extension of `h` sends `t • u` to `t • h u`. -/
+/-- *The radial extension in polar coordinates.* For $`t \ge 0` and {lean}`u` on the unit sphere,
+the radial extension of {lean}`h` sends $`t \cdot u` to $`t \cdot h u`. -/
 theorem radialExtension_smul (u : sphere (0 : E) 1) {t : ℝ} (ht : 0 ≤ t) :
     radialExtension h (t • (u : E)) = t • (h u : F) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -163,16 +170,17 @@ theorem radialExtension_smul (u : sphere (0 : E) 1) {t : ℝ} (ht : 0 ≤ t) :
       ⟨_, smul_ne_zero ht.ne' (ne_zero_of_mem_unit_sphere u)⟩, hpolar, polarCongr_symm_apply,
     homeomorphUnitSphereProd_symm_apply_coe]
 
-/-- On the unit sphere, the radial extension of `h` is `h`. -/
+/-- On the unit sphere, the radial extension of {lean}`h` is {lean}`h`. -/
 @[simp]
 theorem radialExtension_coe_sphere (u : sphere (0 : E) 1) :
     radialExtension h (u : E) = h u := by
   simpa using radialExtension_smul h u zero_le_one
 
-/-- **Radial extension of the gluing of two closed balls.** If `A` and `B` in `X` are identified
-with the closed unit ball of `W` by `eA` and `eB`, each meeting the other exactly along its
-boundary sphere, there is a norm-preserving homeomorphism of `W` carrying `eB x` to `eA x` for
-`x ∈ A ∩ B`: the radial extension of the boundary gluing. -/
+/-- *Radial extension of the gluing of two closed balls.* If {lean}`A` and {lean}`B` in {lean}`X`
+are identified with the closed unit ball of {lean}`W` by {lean}`eA` and {lean}`eB`, each meeting the
+other exactly along its boundary sphere, there is a norm-preserving homeomorphism of {lean}`W`
+carrying $`\operatorname{eB}(x)` to $`\operatorname{eA}(x)` for $`x \in A \cap B`: the radial
+extension of the boundary gluing. -/
 theorem exists_norm_eq_of_closedBall_glue {X W : Type*} [TopologicalSpace X] {A B : Set X}
     [NormedAddCommGroup W] [NormedSpace ℝ W] (eA : A ≃ₜ closedBall (0 : W) 1)
     (eB : B ≃ₜ closedBall (0 : W) 1)

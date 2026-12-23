@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Componentwise Lipschitz maps of `ℓ^p` products
+# Componentwise Lipschitz maps of $`\mathcal{l}^p` products
 
-For `1 ≤ p ≤ ∞`, the componentwise map `(x, y) ↦ (f x, g y)` of a `K₁`-Lipschitz map `f` and a
-`K₂`-Lipschitz map `g` is `max K₁ K₂`-Lipschitz on the `ℓ^p` products `WithLp p (α × β)`
-(`LipschitzWith.withLpProdMap`). This is the Lipschitz counterpart of Mathlib's
-`Isometry.withLpProdMap`. A typical instance is a map of `WithLp 2 (ℝ × E)` that keeps the first
-coordinate and moves the second by a Lipschitz map of `E`, with constant `max 1 K`.
+For $`1 \le p \le \infty`, the componentwise map $`(x, y) \mapsto (f x, g y)` of a $`K_1`-Lipschitz
+map $`f` and a $`K_2`-Lipschitz map $`g` is $`\max K_1 K_2`-Lipschitz on the $`\mathcal{l}^p`
+products {forward_lean}`WithLp p (α × β)` ({forward}`LipschitzWith.withLpProdMap`). This is the
+Lipschitz counterpart of Mathlib's {name}`Isometry.withLpProdMap`. A typical instance is a map of
+{forward_lean}`WithLp 2 (ℝ × E)` that keeps the first coordinate and moves the second by a Lipschitz
+map of $`E`, with constant {forward_lean}`max 1 K`.
 
-The two coordinate projections of `WithLp p (α × β)` are `1`-Lipschitz
-(`WithLp.prod_lipschitzWith_fst`, `WithLp.prod_lipschitzWith_snd`), the projection counterparts of
-Mathlib's `WithLp.prod_lipschitzWith_ofLp`.
+The two coordinate projections of {forward_lean}`WithLp p (α × β)` are $`1`-Lipschitz
+({forward}`WithLp.prod_lipschitzWith_fst`, {forward}`WithLp.prod_lipschitzWith_snd`), the projection
+counterparts of Mathlib's {name}`WithLp.prod_lipschitzWith_ofLp`.
 -/
 
 public section
@@ -28,16 +32,17 @@ open scoped ENNReal NNReal
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {α β α' β' : Type*} [PseudoEMetricSpace α]
   [PseudoEMetricSpace β] [PseudoEMetricSpace α'] [PseudoEMetricSpace β']
 
-/-- The projection of `WithLp p (α × β)` onto its first factor is `1`-Lipschitz. -/
+/-- The projection of {lean}`WithLp p (α × β)` onto its first factor is $`1`-Lipschitz. -/
 theorem WithLp.prod_lipschitzWith_fst : LipschitzWith 1 (WithLp.fst : WithLp p (α × β) → α) :=
   LipschitzWith.of_edist_le WithLp.edist_fst_le
 
-/-- The projection of `WithLp p (α × β)` onto its second factor is `1`-Lipschitz. -/
+/-- The projection of {lean}`WithLp p (α × β)` onto its second factor is $`1`-Lipschitz. -/
 theorem WithLp.prod_lipschitzWith_snd : LipschitzWith 1 (WithLp.snd : WithLp p (α × β) → β) :=
   LipschitzWith.of_edist_le WithLp.edist_snd_le
 
-/-- The componentwise map `(x, y) ↦ (f x, g y)` of a `K₁`-Lipschitz map `f` and a `K₂`-Lipschitz
-map `g` is `max K₁ K₂`-Lipschitz on the `ℓ^p` products. -/
+/-- The componentwise map $`(x, y) \mapsto (f x, g y)` of a {lean}`K₁`-Lipschitz map {lean}`f` and a
+{lean}`K₂`-Lipschitz map {lean}`g` is {lean}`max K₁ K₂`-Lipschitz on the $`\mathcal{l}^p` products.
+-/
 theorem LipschitzWith.withLpProdMap {K₁ K₂ : ℝ≥0} {f : α → α'} {g : β → β'}
     (hf : LipschitzWith K₁ f) (hg : LipschitzWith K₂ g) :
     LipschitzWith (max K₁ K₂) (WithLp.map p (Prod.map f g)) := by

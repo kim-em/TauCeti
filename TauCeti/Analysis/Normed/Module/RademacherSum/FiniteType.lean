@@ -8,27 +8,28 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype
 import TauCeti.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite Rademacher type constants
 
-The constant `rademacherTypeConstant E n` is the supremum of the second moments of
-families of `n` vectors whose sum of squared norms is at most one. For seminormed
-additive groups, these constants are monotone in the length and bounded above by its
-square root.
+The constant {forward}`rademacherTypeConstant` of $`E` and $`n` is the supremum of the second
+moments of families of $`n` vectors whose sum of squared norms is at most one. For seminormed
+additive groups, these constants are monotone in the length and bounded above by its square root.
 
 For real seminormed spaces, the constant is also the least nonnegative constant in
-the homogeneous type-two inequality restricted to families of length `n`. These
-constants are submultiplicative: `a (m * n) ≤ a m * a n`. The block argument uses
+the homogeneous type-two inequality restricted to families of length $`n`. These
+constants are submultiplicative: $`a(m \cdot n) \le a(m) \cdot a(n)`. The block argument uses
 independent signs within every block and then independent signs on the blocks.
 Multiplying all signs in one block by its outer sign preserves the uniform law of
-the full sign cube. Submultiplicativity propagates any strict bound `a m < √m` to
-positive powers of `m`.
+the full sign cube. Submultiplicativity propagates any strict bound $`a m < \sqrt{m}` to
+positive powers of $`m`.
 This is the finite-dimensional input for deriving nontrivial type from the exclusion
 of almost isometric finite ℓ¹ blocks. No completeness is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8.
 -/
 
@@ -74,7 +75,7 @@ theorem rademacherSecondMoment_prod_le {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
       simp only [Fintype.sum_prod_type, ← mul_sum, mul_assoc]
 
 variable (E) in
-/-- The finite type-two constant: the supremum of second moments of `n` vectors
+/-- The finite type-two constant: the supremum of second moments of {lean}`n` vectors
 with ℓ² norm at most one. It is zero at length zero and on spaces with zero seminorm. -/
 def rademacherTypeConstant (n : ℕ) : ℝ :=
   ⨆ x : {x : PiLp 2 (fun _ : Fin n ↦ E) // ‖x‖ ≤ 1}, rademacherSecondMoment (WithLp.ofLp x.val)
@@ -183,7 +184,7 @@ theorem rademacherSecondMoment_le_typeConstant_mul {n : ℕ} (x : Fin n → E) :
     rademacherSecondMoment x ≤ rademacherTypeConstant E n * ‖WithLp.toLp 2 x‖ :=
   (rademacherTypeConstant_le_iff (rademacherTypeConstant_nonneg n)).mp le_rfl x
 
-/-- Type two with constant `C` is equivalent to a common bound `C` on all the finite
+/-- Type two with constant {lean}`C` is equivalent to a common bound {lean}`C` on all the finite
 type-two constants. -/
 theorem hasType_two_iff_forall_typeConstant_le {C : ℝ≥0} :
     HasType E 2 C ↔ ∀ n, rademacherTypeConstant E n ≤ C := by

@@ -9,20 +9,25 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-power radius-to-diameter bounds on bounded open sets
 
-Converts chunkiness bounds `Metric.diam s ≤ γ * ρ` (`0 < ρ`) on nonempty bounded open subsets of a
-real normed space into negative-power inequalities `ρ ^ (-α) ≤ γ ^ α * (Metric.diam s) ^ (-α)` for
-`0 ≤ α` (`IsOpen.rpow_neg_le_mul_rpow_diam`, `IsOpen.rpow_neg_finrank_mul_le`), expressing
-ball-cutoff integral estimates in terms of `Metric.diam s`.
+Converts chunkiness bounds $`\operatorname{diam}(s) \le \gamma \rho` ($`0 < \rho`) on nonempty
+bounded open subsets of a real normed space into negative-power inequalities
+$`\rho^{-\alpha} \le \gamma^{\alpha} \operatorname{diam}(s)^{-\alpha}` for $`0 \le \alpha`
+({forward}`IsOpen.rpow_neg_le_mul_rpow_diam`, {forward}`IsOpen.rpow_neg_finrank_mul_le`), expressing
+ball-cutoff integral estimates in terms of $`\operatorname{diam}(s)`.
 -/
 
 public section
 
-/-- On a nonempty bounded open subset `s` of a nontrivial real normed space, `Metric.diam s ≤ γ * ρ`
-(`0 < ρ`) implies `ρ ^ (-α) ≤ γ ^ α * (Metric.diam s) ^ (-α)` for every `0 ≤ α`. -/
+/-- On a nonempty bounded open subset {lean}`s` of a nontrivial real normed space,
+{lean}`Metric.diam s ≤ γ * ρ` ($`0 < \rho`) implies
+{lean}`ρ ^ (-α) ≤ γ ^ α * (Metric.diam s) ^ (-α)` for every $`0 \le \alpha`. -/
 theorem IsOpen.rpow_neg_le_mul_rpow_diam {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] {s : Set E} (hs : IsOpen s) (hb : Bornology.IsBounded s) (hne : s.Nonempty)
     {ρ γ α : ℝ} (hρ : 0 < ρ) (hdiam : Metric.diam s ≤ γ * ρ) (hα : 0 ≤ α) :
@@ -38,8 +43,8 @@ theorem IsOpen.rpow_neg_le_mul_rpow_diam {E : Type*} [NormedAddCommGroup E] [Nor
         rw [div_eq_mul_inv, Real.mul_rpow hγ.le (by positivity), Real.inv_rpow hd.le,
           ← Real.rpow_neg hd.le]
 
-/-- Dimension-weighted form of `IsOpen.rpow_neg_le_mul_rpow_diam`, valid without
-`[Nontrivial E]`. -/
+/-- Dimension-weighted form of {name}`IsOpen.rpow_neg_le_mul_rpow_diam`, valid without
+{lean}`[Nontrivial E]`. -/
 theorem IsOpen.rpow_neg_finrank_mul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {s : Set E} (hs : IsOpen s) (hb : Bornology.IsBounded s) (hne : s.Nonempty)
     {ρ γ α : ℝ} (hρ : 0 < ρ) (hdiam : Metric.diam s ≤ γ * ρ) (hα : 0 ≤ α) :

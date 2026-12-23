@@ -15,88 +15,97 @@ import TauCeti.MeasureTheory.Function.Lp.Complete
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lions–Peetre second mean norm
 
-For a compatible couple `(X₀, X₁)` of Banach spaces, `θ ∈ (0, 1)` and exponents `p₀, p₁`, the
-*second mean* of an element `x` of the sum space `X₀ + X₁` is the infimum, over all
-representations
+For a compatible couple $`(X_0, X_1)` of Banach spaces, $`\theta \in (0, 1)` and exponents
+$`p_0, p_1`, the _second mean_ of an element $`x` of the sum space $`X_0 + X_1` is the infimum, over
+all representations
 
-`x = ∫₀^∞ u(t) dt / t`
+$`x = \int_0^\infty u(t) \, dt / t`
 
-by a strongly measurable function `u` with values in the intersection `X₀ ∩ X₁` (the integral
+by a strongly measurable function $`u` with values in the intersection $`X_0 \cap X_1` (the integral
 being a Bochner integral in the sum space), of
 
-`max ‖t ↦ t ^ (-θ) u(t)‖_{L^{p₀}(dt / t; X₀)} ‖t ↦ t ^ (1 - θ) u(t)‖_{L^{p₁}(dt / t; X₁)}`.
+$`\max(\|t \mapsto t^{-\theta} u(t)\|_{L^{p_0}(dt / t; X_0)}, \|t \mapsto t^{1 - \theta} u(t)\|_{L^{p_1}(dt / t; X_1)})`.
 
-It is Lions and Peetre's norm on the *espace de moyennes* `S(p₀, -θ, X₀; p₁, 1 - θ, X₁)`, one of
-the equivalent descriptions of the real interpolation space `(X₀, X₁)_{θ,p}` with
-`1 / p = (1 - θ) / p₀ + θ / p₁`. Unlike the `K`-method norm it is built from two exponents, which
-makes it convenient for vector-valued interpolation: the two endpoint norms can be computed
-separately on a single representing function.
+It is Lions and Peetre's norm on the _espace de moyennes_
+$`S(p_0, -\theta, X_0; p_1, 1 - \theta, X_1)`, one of the equivalent descriptions of the real
+interpolation space $`(X_0, X_1)_{\theta,p}` with $`1 / p = (1 - \theta) / p_0 + \theta / p_1`.
+Unlike the $`K`-method norm it is built from two exponents, which makes it convenient for
+vector-valued interpolation: the two endpoint norms can be computed separately on a single
+representing function.
 
 This file sets up the second mean and its basic properties.
 
-* Dilating a representation, `u ↦ u(c ·)` for `c > 0`, multiplies the two weighted norms by
-  `c ^ θ` and `c ^ (θ - 1)`. Balancing them shows that the second mean is also the infimum of the
-  geometric means `‖t ^ (-θ) u‖_{p₀} ^ (1 - θ) ‖t ^ (1 - θ) u‖_{p₁} ^ θ`
-  (`TauCeti.CompatibleCouple.secondMean_eq_iInf_mul`), and that the weighted norms of a nearly
-  optimal representation can be brought below `N (c / N) ^ r₀` and `N (c / N) ^ r₁` whenever
-  `(1 - θ) r₀ + θ r₁ = 1`
-  (`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`).
-* For `1 ≤ p₀, p₁` it is a seminorm in `[0, ∞]`: it vanishes at zero, is absolutely homogeneous
-  and subadditive.
-* For `1 ≤ p₀, p₁`, any strongly measurable `u` with finite weighted norms is Bochner integrable
-  in the sum space, by Hölder's inequality on `(0, 1)` and on `(1, ∞)`
-  (`TauCeti.CompatibleCouple.integrable_fstToSum_of_meanENorm_lt_top`), and the sum norm is
-  dominated by the second mean (`TauCeti.CompatibleCouple.eNorm_le_secondMean`). In particular
-  the second mean is definite (`TauCeti.CompatibleCouple.secondMean_eq_zero_iff`).
-* A mean representation `u` of `x` splits along a measurable set `s` into a decomposition
-  `x = x₀ + x₁` with `‖x₀‖ ≤ ∫_s ‖u‖_{X₀} dt / t` and `‖x₁‖ ≤ ∫_{sᶜ} ‖u‖_{X₁} dt / t`
-  (`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_decomposition_le`).
-* Every element of the intersection has finite second mean, at most `e` times its norm
-  (`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le`), and at most
-  `e ^ θ ‖v‖_{X₀} ^ (1 - θ) ‖v‖_{X₁} ^ θ` for `0 < θ < 1`
-  (`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le_rpow_mul_rpow`).
-* For `0 < θ < 1`, `1 ≤ p₀, p₁` and at least one finite exponent, the intersection is dense for
-  the second mean (`TauCeti.CompatibleCouple.exists_secondMean_sub_fstToSum_interFst_lt`).
-  Truncating a mean representation `u` of `x` to `[1 / (n + 1), n + 1]` gives elements of
-  `X₀ ∩ X₁`, since there `u` is Bochner integrable in both endpoint spaces, and they converge to
-  `x` in the second mean
-  (`TauCeti.CompatibleCouple.IsMeanRepresentation.tendsto_secondMean_sub_setIntegral_Icc`): the
-  weighted norm with finite exponent of the discarded part tends to zero, the other one stays
+* Dilating a representation, $`u \mapsto u(c \cdot)` for $`c > 0`, multiplies the two weighted norms
+  by $`c^{\theta}` and $`c^{\theta - 1}`. Balancing them shows that the second mean is also the
+  infimum of the geometric means
+  $`\|t^{-\theta} u\|_{p_0}^{1 - \theta} \|t^{1 - \theta} u\|_{p_1}^{\theta}`
+  ({forward}`TauCeti.CompatibleCouple.secondMean_eq_iInf_mul`), and that the weighted norms of a
+  nearly optimal representation can be brought below $`N (c / N)^r_0` and $`N (c / N)^r_1` whenever
+  $`(1 - \theta) r_0 + \theta r_1 = 1`
+  ({forward}`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_mul_div_rpow`).
+* For $`1 \le p_0, p_1` it is a seminorm in $`[0, \infty]`: it vanishes at zero, is absolutely
+  homogeneous and subadditive.
+* For $`1 \le p_0, p_1`, any strongly measurable $`u` with finite weighted norms is Bochner
+  integrable in the sum space, by Hölder's inequality on $`(0, 1)` and on $`(1, \infty)`
+  ({forward}`TauCeti.CompatibleCouple.integrable_fstToSum_of_meanENorm_lt_top`), and the sum norm is
+  dominated by the second mean ({forward}`TauCeti.CompatibleCouple.eNorm_le_secondMean`). In
+  particular the second mean is definite
+  ({forward}`TauCeti.CompatibleCouple.secondMean_eq_zero_iff`).
+* A mean representation $`u` of $`x` splits along a measurable set $`s` into a decomposition
+  $`x = x_0 + x_1` with $`\|x_0\| \le \int_s \|u\|_{X_0} dt / t` and
+  $`\|x_1\| \le \int_{s^c} \|u\|_{X_1} dt / t`
+  ({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_decomposition_le`).
+* Every element of the intersection has finite second mean, at most $`e` times its norm
+  ({forward}`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le`), and at most
+  $`e^{\theta} \|v\|_{X_0}^{1 - \theta} \|v\|_{X_1}^{\theta}` for $`0 < \theta < 1`
+  ({forward}`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le_rpow_mul_rpow`).
+* For $`0 < \theta < 1`, $`1 \le p_0, p_1` and at least one finite exponent, the intersection is
+  dense for the second mean
+  ({forward}`TauCeti.CompatibleCouple.exists_secondMean_sub_fstToSum_interFst_lt`). Truncating a
+  mean representation $`u` of $`x` to $`[1 / (n + 1), n + 1]` gives elements of $`X_0 \cap X_1`,
+  since there $`u` is Bochner integrable in both endpoint spaces, and they converge to $`x` in the
+  second mean
+  ({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.tendsto_secondMean_sub_setIntegral_Icc`):
+  the weighted norm with finite exponent of the discarded part tends to zero, the other one stays
   bounded, and the second mean is at most their geometric mean.
-* For `1 ≤ p₀, p₁` the weighted norms satisfy Minkowski's inequality for series
-  (`TauCeti.CompatibleCouple.meanENormFst_tsum_le`). For Banach endpoints, mean representations
-  whose weighted norms have finite sums add up almost everywhere to a mean representation of the
-  sum (`TauCeti.CompatibleCouple.IsMeanRepresentation.tsum`), so the second mean is countably
-  subadditive (`TauCeti.CompatibleCouple.secondMean_tsum_le`).
-* The elements of finite second mean form the space `TauCeti.CompatibleCouple.MeanSpace θ p₀ p₁`,
-  normed by the second mean for `0 < θ < 1` and `1 ≤ p₀, p₁`. It embeds continuously in the sum
-  space, contains the intersection, densely when one exponent is finite
-  (`TauCeti.CompatibleCouple.MeanSpace.denseRange_ofInter`), and it is a Banach space when `X₀`
-  and `X₁` are: by countable subadditivity, absolutely convergent series converge.
+* For $`1 \le p_0, p_1` the weighted norms satisfy Minkowski's inequality for series
+  ({forward}`TauCeti.CompatibleCouple.meanENormFst_tsum_le`). For Banach endpoints, mean
+  representations whose weighted norms have finite sums add up almost everywhere to a mean
+  representation of the sum ({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.tsum`), so the
+  second mean is countably subadditive ({forward}`TauCeti.CompatibleCouple.secondMean_tsum_le`).
+* The elements of finite second mean form the space {forward}`TauCeti.CompatibleCouple.MeanSpace` θ
+  p₀ p₁, normed by the second mean for $`0 < \theta < 1` and $`1 \le p_0, p_1`. It embeds
+  continuously in the sum space, contains the intersection, densely when one exponent is finite
+  ({forward}`TauCeti.CompatibleCouple.MeanSpace.denseRange_ofInter`), and it is a Banach space when
+  $`X_0` and $`X_1` are: by countable subadditivity, absolutely convergent series converge.
 
 ## Main definitions
 
-* `TauCeti.CompatibleCouple.IsMeanRepresentation u x`: `u` is a strongly measurable
-  intersection-valued function with `x = ∫ u(t) dt / t` in the sum space.
-* `TauCeti.CompatibleCouple.meanENormFst θ p₀ u`, `TauCeti.CompatibleCouple.meanENormSnd θ p₁ u`:
-  the weighted norms `‖t ^ (-θ) u‖_{L^{p₀}(dt / t; X₀)}` and `‖t ^ (1 - θ) u‖_{L^{p₁}(dt / t; X₁)}`.
-* `TauCeti.CompatibleCouple.secondMean θ p₀ p₁ x`: the second mean, in `[0, ∞]`.
-* `TauCeti.CompatibleCouple.secondMeanDomain θ p₀ p₁`: the elements of finite second mean, as a
-  submodule of the sum space.
-* `TauCeti.CompatibleCouple.MeanSpace θ p₀ p₁`: the same space as a type normed by the second
-  mean, Lions and Peetre's *espace de moyennes*, with the continuous inclusions
-  `TauCeti.CompatibleCouple.MeanSpace.toSum` into the sum space and
-  `TauCeti.CompatibleCouple.MeanSpace.ofInter` of the intersection.
+* {forward}`TauCeti.CompatibleCouple.IsMeanRepresentation` u x: $`u` is a strongly measurable
+  intersection-valued function with $`x = \int u(t) \, dt / t` in the sum space.
+* {forward}`TauCeti.CompatibleCouple.meanENormFst` θ p₀ u,
+  {forward}`TauCeti.CompatibleCouple.meanENormSnd` θ p₁ u: the weighted norms
+  $`\|t^{-\theta} u\|_{L^{p_0}(dt / t; X_0)}` and $`\|t^{1 - \theta} u\|_{L^{p_1}(dt / t; X_1)}`.
+* {forward}`TauCeti.CompatibleCouple.secondMean` θ p₀ p₁ x: the second mean, in $`[0, \infty]`.
+* {forward}`TauCeti.CompatibleCouple.secondMeanDomain` θ p₀ p₁: the elements of finite second mean,
+  as a submodule of the sum space.
+* {forward}`TauCeti.CompatibleCouple.MeanSpace` θ p₀ p₁: the same space as a type normed by the
+  second mean, Lions and Peetre's _espace de moyennes_, with the continuous inclusions
+  {forward}`TauCeti.CompatibleCouple.MeanSpace.toSum` into the sum space and
+  {forward}`TauCeti.CompatibleCouple.MeanSpace.ofInter` of the intersection.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3.
 -/
 
@@ -117,13 +126,13 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
 
 section MeanENorm
 
-/-- The first weighted norm `‖t ↦ t ^ (-θ) u(t)‖_{L^{p₀}(dt / t; X₀)}` of a function with values in
-the intersection. -/
+/-- The first weighted norm $`\|t \mapsto t^{-\theta} u(t)\|_{L^{p_0}(dt / t; X_0)}` of a function
+with values in the intersection. -/
 def meanENormFst (θ : ℝ) (p₀ : ℝ≥0∞) (u : ℝ → C.inter) : ℝ≥0∞ :=
   eLpNorm (fun t ↦ t ^ (-θ) * ‖C.interFst (u t)‖) p₀ multHaar
 
-/-- The second weighted norm `‖t ↦ t ^ (1 - θ) u(t)‖_{L^{p₁}(dt / t; X₁)}` of a function with
-values in the intersection. -/
+/-- The second weighted norm $`\|t \mapsto t^{1 - \theta} u(t)\|_{L^{p_1}(dt / t; X_1)}` of a
+function with values in the intersection. -/
 def meanENormSnd (θ : ℝ) (p₁ : ℝ≥0∞) (u : ℝ → C.inter) : ℝ≥0∞ :=
   eLpNorm (fun t ↦ t ^ (1 - θ) * ‖C.interSnd (u t)‖) p₁ multHaar
 
@@ -157,9 +166,10 @@ theorem meanENormSnd_eq_eLpNorm_eNorm (θ : ℝ) (p₁ : ℝ≥0∞) (u : ℝ �
   exact eLpNorm_ofReal (fun t ↦ t ^ (1 - θ) * ‖C.interSnd (u t)‖)
     (ae_pos_multHaar.mono fun t ht ↦ by positivity)
 
-/-- For `θ < 1` and `s > 0`, with the second exponent `∞`, the tail integrals of the second
-endpoint norm of `u` decay like `s ^ (θ - 1)`:
-`∫_s^∞ ‖u(r)‖_{X₁} dr / r ≤ s ^ (θ - 1) / (1 - θ) ‖t ^ (1 - θ) u‖_{L^∞(X₁)}`. -/
+/-- For $`\theta < 1` and $`s > 0`, with the second exponent $`\infty`, the tail integrals of the
+second endpoint norm of {lean}`u` decay like $`s^{\theta - 1}`:
+$`\int_s^{\infty} \|u(r)\|_{X_1} dr / r \le s^{\theta - 1} / (1 - \theta) \|t^{1 - \theta} u\|_{L^{\infty}(X_1)}`.
+-/
 theorem setLIntegral_Ici_eNorm_interSnd_le {θ : ℝ} (hθ : θ < 1) (u : ℝ → C.inter) {s : ℝ}
     (hs : 0 < s) :
     ∫⁻ r in Ici s, ‖C.interSnd (u r)‖ₑ ∂multHaar ≤
@@ -221,7 +231,7 @@ theorem meanENormSnd_smul (c : 𝕜) (u : ℝ → C.inter) :
   simpa only [meanENormSnd_def, Pi.smul_apply, map_smul] using
     eLpNorm_rpow_mul_norm_smul_multHaar c fun t ↦ C.interSnd (u t)
 
-/-- The first weighted norm satisfies the triangle inequality for `1 ≤ p₀`. -/
+/-- The first weighted norm satisfies the triangle inequality for $`1 \le p_0`. -/
 theorem meanENormFst_add_le (hp₀ : 1 ≤ p₀) (hu : AEStronglyMeasurable u multHaar)
     (hv : AEStronglyMeasurable v multHaar) :
     C.meanENormFst θ p₀ (u + v) ≤ C.meanENormFst θ p₀ u + C.meanENormFst θ p₀ v := by
@@ -230,7 +240,7 @@ theorem meanENormFst_add_le (hp₀ : 1 ≤ p₀) (hu : AEStronglyMeasurable u mu
       (C.interFst.continuous.comp_aestronglyMeasurable hu)
       (C.interFst.continuous.comp_aestronglyMeasurable hv)
 
-/-- The second weighted norm satisfies the triangle inequality for `1 ≤ p₁`. -/
+/-- The second weighted norm satisfies the triangle inequality for $`1 \le p_1`. -/
 theorem meanENormSnd_add_le (hp₁ : 1 ≤ p₁) (hu : AEStronglyMeasurable u multHaar)
     (hv : AEStronglyMeasurable v multHaar) :
     C.meanENormSnd θ p₁ (u + v) ≤ C.meanENormSnd θ p₁ u + C.meanENormSnd θ p₁ v := by
@@ -239,36 +249,36 @@ theorem meanENormSnd_add_le (hp₁ : 1 ≤ p₁) (hu : AEStronglyMeasurable u mu
       (C.interSnd.continuous.comp_aestronglyMeasurable hu)
       (C.interSnd.continuous.comp_aestronglyMeasurable hv)
 
-/-- Dilating `u` by `c > 0` multiplies the first weighted norm by `c ^ θ`. -/
+/-- Dilating {lean}`u` by $`c > 0` multiplies the first weighted norm by $`c^{\theta}`. -/
 theorem meanENormFst_comp_mul_left (u : ℝ → C.inter) {c : ℝ} (hc : 0 < c) :
     C.meanENormFst θ p₀ (fun t ↦ u (c * t)) = ENNReal.ofReal (c ^ θ) * C.meanENormFst θ p₀ u := by
   rw [meanENormFst_def, meanENormFst_def,
     eLpNorm_rpow_mul_comp_mul_left_multHaar (fun s ↦ ‖C.interFst (u s)‖) hc, neg_neg]
 
-/-- Dilating `u` by `c > 0` multiplies the second weighted norm by `c ^ (θ - 1)`. -/
+/-- Dilating {lean}`u` by $`c > 0` multiplies the second weighted norm by $`c^{\theta - 1}`. -/
 theorem meanENormSnd_comp_mul_left (u : ℝ → C.inter) {c : ℝ} (hc : 0 < c) :
     C.meanENormSnd θ p₁ (fun t ↦ u (c * t)) =
       ENNReal.ofReal (c ^ (θ - 1)) * C.meanENormSnd θ p₁ u := by
   rw [meanENormSnd_def, meanENormSnd_def,
     eLpNorm_rpow_mul_comp_mul_left_multHaar (fun s ↦ ‖C.interSnd (u s)‖) hc, neg_sub]
 
-/-- For `p₀ ≠ 0`, the first weighted norm of a function vanishes exactly when
+/-- For $`p_0 \ne 0`, the first weighted norm of a function vanishes exactly when
 the function vanishes almost everywhere. -/
 theorem meanENormFst_eq_zero_iff (hp₀ : p₀ ≠ 0) :
     C.meanENormFst θ p₀ u = 0 ↔ u =ᵐ[multHaar] 0 := by
   rw [meanENormFst_def, eLpNorm_rpow_mul_norm_eq_zero_iff_multHaar hp₀]
   exact eventually_congr (.of_forall fun t ↦ map_eq_zero_iff _ C.interFst_injective)
 
-/-- For `p₁ ≠ 0`, the second weighted norm of a function vanishes exactly when
+/-- For $`p_1 \ne 0`, the second weighted norm of a function vanishes exactly when
 the function vanishes almost everywhere. -/
 theorem meanENormSnd_eq_zero_iff (hp₁ : p₁ ≠ 0) :
     C.meanENormSnd θ p₁ u = 0 ↔ u =ᵐ[multHaar] 0 := by
   rw [meanENormSnd_def, eLpNorm_rpow_mul_norm_eq_zero_iff_multHaar hp₁]
   exact eventually_congr (.of_forall fun t ↦ map_eq_zero_iff _ C.interSnd_injective)
 
-/-- For `t > 0`, the weight `t ^ a` and a continuous linear map `L` pass through a pointwise series:
-`‖t ^ a ‖L (∑' n, f n)‖‖ₑ ≤ ∑' n, ‖t ^ a ‖L (f n)‖‖ₑ`, also where the series diverges and its
-sum is zero. -/
+/-- For $`t > 0`, the weight $`t^a` and a continuous linear map {lean}`L` pass through a pointwise
+series: {lean}`‖t ^ a * ‖L (∑' n, f n)‖‖ₑ ≤ ∑' n, ‖t ^ a * ‖L (f n)‖‖ₑ`, also where the series
+diverges and its sum is zero. -/
 private theorem eNorm_rpow_mul_norm_tsum_le {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {t : ℝ} (ht : 0 < t) (a : ℝ) (L : C.inter →L[𝕜] E) (f : ℕ → C.inter) :
     ‖t ^ a * ‖L (∑' n, f n)‖‖ₑ ≤ ∑' n, ‖t ^ a * ‖L (f n)‖‖ₑ := by
@@ -281,8 +291,9 @@ private theorem eNorm_rpow_mul_norm_tsum_le {E : Type*} [NormedAddCommGroup E] [
     exact eNorm_tsum_le_tsum_eNorm
   · simp [tsum_eq_zero_of_not_summable hf]
 
-/-- **Minkowski's inequality for series** for `1 ≤ p`: the `Lᵖ(dt / t)` norm of
-`t ↦ t ^ a ‖L (∑' n, u n t)‖` is at most the sum of those of the `t ↦ t ^ a ‖L (u n t)‖`. -/
+/-- *Minkowski's inequality for series* for $`1 \le p`: the $`L^p(dt / t)` norm of
+{lean}`fun t ↦ t ^ a * ‖L (∑' n, u n t)‖` is at most the sum of those of the
+$`t \mapsto t^a \|L(u(n, t))\|`. -/
 private theorem eLpNorm_rpow_mul_norm_tsum_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {p : ℝ≥0∞} (hp : 1 ≤ p) (a : ℝ) (L : C.inter →L[𝕜] E)
     {u : ℕ → ℝ → C.inter} (hu : ∀ n, AEStronglyMeasurable (u n) multHaar)
@@ -299,26 +310,26 @@ private theorem eLpNorm_rpow_mul_norm_tsum_le {E : Type*} [NormedAddCommGroup E]
     _ = ∑' n, eLpNorm (fun t ↦ t ^ a * ‖L (u n t)‖) p multHaar := by
         simp only [eLpNorm_eNorm _ (aestronglyMeasurable_rpow_mul_norm L (hu _) _)]
 
-/-- **Minkowski's inequality for series** in the first weighted norm: for `1 ≤ p₀`, the first
-weighted norm of the pointwise sum `t ↦ ∑' n, u n t` is at most the sum of the first weighted norms
-of the `u n`. -/
+/-- *Minkowski's inequality for series* in the first weighted norm: for $`1 \le p_0`, the first
+weighted norm of the pointwise sum {lean}`fun t ↦ ∑' n, u n t` is at most the sum of the first
+weighted norms of the $`u(n)`. -/
 theorem meanENormFst_tsum_le (hp₀ : 1 ≤ p₀) {u : ℕ → ℝ → C.inter}
     (hu : ∀ n, AEStronglyMeasurable (u n) multHaar)
     (hs : AEStronglyMeasurable (fun t ↦ ∑' n, u n t) multHaar) :
     C.meanENormFst θ p₀ (fun t ↦ ∑' n, u n t) ≤ ∑' n, C.meanENormFst θ p₀ (u n) := by
   simpa only [meanENormFst_def] using eLpNorm_rpow_mul_norm_tsum_le hp₀ (-θ) C.interFst hu hs
 
-/-- **Minkowski's inequality for series** in the second weighted norm: for `1 ≤ p₁`, the second
-weighted norm of the pointwise sum `t ↦ ∑' n, u n t` is at most the sum of the second weighted
-norms of the `u n`. -/
+/-- *Minkowski's inequality for series* in the second weighted norm: for $`1 \le p_1`, the second
+weighted norm of the pointwise sum {lean}`fun t ↦ ∑' n, u n t` is at most the sum of the second
+weighted norms of the $`u(n)`. -/
 theorem meanENormSnd_tsum_le (hp₁ : 1 ≤ p₁) {u : ℕ → ℝ → C.inter}
     (hu : ∀ n, AEStronglyMeasurable (u n) multHaar)
     (hs : AEStronglyMeasurable (fun t ↦ ∑' n, u n t) multHaar) :
     C.meanENormSnd θ p₁ (fun t ↦ ∑' n, u n t) ≤ ∑' n, C.meanENormSnd θ p₁ (u n) := by
   simpa only [meanENormSnd_def] using eLpNorm_rpow_mul_norm_tsum_le hp₁ (1 - θ) C.interSnd hu hs
 
-/-- For `t ↦ t ^ a ‖L (u t)‖` and `t ↦ t ^ a ‖L (v t)‖` of finite `Lᵖ(dt / t)` norm, so is
-`t ↦ t ^ a ‖L (u t + v t)‖`, for every exponent `p`. -/
+/-- For {lean}`fun t ↦ t ^ a * ‖L (u t)‖` and {lean}`fun t ↦ t ^ a * ‖L (v t)‖` of finite
+$`L^p(dt / t)` norm, so is {lean}`fun t ↦ t ^ a * ‖L (u t + v t)‖`, for every exponent {lean}`p`. -/
 private theorem eLpNorm_rpow_mul_norm_add_lt_top {E : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {p : ℝ≥0∞} (a : ℝ) (L : C.inter →L[𝕜] E) {u v : ℝ → C.inter}
     (hu : AEStronglyMeasurable u multHaar) (hv : AEStronglyMeasurable v multHaar)
@@ -341,9 +352,9 @@ section Integrability
 
 variable [ContinuousAdd V] {C} {θ : ℝ} {p₀ p₁ : ℝ≥0∞} {u : ℝ → C.inter}
 
-/-- For `t > 0`, the sum norm of `x ∈ X₀ ∩ X₁` is at most `w(t) t ^ (-θ) ‖x‖_{X₀}` plus
-`w(t) t ^ (1 - θ) ‖x‖_{X₁}`, where `w(t) = t ^ (θ - 1) min 1 t`: for `t ≤ 1` the first term is
-`‖x‖_{X₀}`, and for `t ≥ 1` the second is `‖x‖_{X₁}`. -/
+/-- For $`t > 0`, the sum norm of $`x \in X_0 \cap X_1` is at most $`w(t) t^{-\theta} \|x\|_{X_0}`
+plus $`w(t) t^{1 - \theta} \|x\|_{X_1}`, where $`w(t) = t^{\theta - 1} \min 1 t`: for $`t \le 1` the
+first term is $`\|x\|_{X_0}`, and for $`t \ge 1` the second is $`\|x\|_{X_1}`. -/
 private theorem norm_fstToSum_interFst_le_add {t : ℝ} (ht : 0 < t) (θ : ℝ) (x : C.inter) :
     ‖C.fstToSum (C.interFst x)‖ ≤ t ^ (-(1 - θ)) * min 1 t * (t ^ (-θ) * ‖C.interFst x‖) +
       t ^ (-(1 - θ)) * min 1 t * (t ^ (1 - θ) * ‖C.interSnd x‖) := by
@@ -369,12 +380,14 @@ private theorem norm_fstToSum_interFst_le_add {t : ℝ} (ht : 0 < t) (θ : ℝ) 
     exact (C.norm_sndToSum_le _).trans (le_add_of_nonneg_left
       (mul_nonneg hw0 (mul_nonneg (Real.rpow_nonneg ht.le _) (norm_nonneg _))))
 
-/-- **Absolute integrability.** For conjugate pairs `(p₀, q₀)`, `(p₁, q₁)`, the integral of the
-sum norm of a strongly measurable intersection-valued function `u` against `dt / t` is at most
-`c_{1-θ,q₀} ‖t ^ (-θ) u‖_{L^{p₀}(X₀)} + c_{1-θ,q₁} ‖t ^ (1 - θ) u‖_{L^{p₁}(X₁)}`, where
-`c_{1-θ,q} = ‖t ^ (θ - 1) min 1 t‖_{L^q(dt / t)}` is `TauCeti.CompatibleCouple.kMethodConst`. The
-sum norm of `u(t)` is bounded by its `X₀`-norm for `t ≤ 1` and by its `X₁`-norm for `t ≥ 1`, and
-Hölder's inequality is applied to each part. -/
+/-- *Absolute integrability.* For conjugate pairs $`(p_0, q_0)`, $`(p_1, q_1)`, the integral of the
+sum norm of a strongly measurable intersection-valued function {lean}`u` against $`dt / t` is at
+most
+$`c_{1-\theta,q_0} \|t^{-\theta} u\|_{L^{p_0}(X_0)} + c_{1-\theta,q_1} \|t^{1 - \theta} u\|_{L^{p_1}(X_1)}`,
+where $`c_{1-\theta,q} = \|t^{\theta - 1} \min 1 t\|_{L^q(dt / t)}` is
+{name}`TauCeti.CompatibleCouple.kMethodConst`. The sum norm of $`u(t)` is bounded by its
+{lean}`X₀`-norm for $`t \le 1` and by its {lean}`X₁`-norm for $`t \ge 1`, and Hölder's inequality is
+applied to each part. -/
 theorem lintegral_eNorm_fstToSum_interFst_le {q₀ q₁ : ℝ≥0∞}
     [p₀.HolderConjugate q₀] [p₁.HolderConjugate q₁] (hu : AEStronglyMeasurable u multHaar) :
     ∫⁻ t, ‖C.fstToSum (C.interFst (u t))‖ₑ ∂multHaar ≤
@@ -410,15 +423,15 @@ theorem lintegral_eNorm_fstToSum_interFst_le {q₀ q₁ : ℝ≥0∞}
     _ = _ := by
         simp only [w, g₀, g₁, kMethodConst_def, meanENormFst_def, meanENormSnd_def]
 
-/-- For `0 < θ < 1`, the constants `c_{1-θ,q₀}` and `c_{1-θ,q₁}` of
-`TauCeti.CompatibleCouple.lintegral_eNorm_fstToSum_interFst_le` have a finite sum. -/
+/-- For $`0 < \theta < 1`, the constants $`c_{1-\theta,q_0}` and $`c_{1-\theta,q_1}` of
+{name}`TauCeti.CompatibleCouple.lintegral_eNorm_fstToSum_interFst_le` have a finite sum. -/
 private theorem kMethodConst_one_sub_add_ne_top (hθ : θ ∈ Ioo 0 1) (q₀ q₁ : ℝ≥0∞) :
     kMethodConst (1 - θ) q₀ + kMethodConst (1 - θ) q₁ ≠ ⊤ := by
   have hθ' : 1 - θ ∈ Ioo 0 1 := ⟨by linarith [hθ.2], by linarith [hθ.1]⟩
   exact ENNReal.add_ne_top.2 ⟨(kMethodConst_lt_top hθ' _).ne, (kMethodConst_lt_top hθ' _).ne⟩
 
-/-- For `0 < θ < 1` and `1 ≤ p₀, p₁`, a strongly measurable intersection-valued function with
-finite weighted norms is Bochner integrable in the sum space for `dt / t`. -/
+/-- For $`0 < \theta < 1` and $`1 \le p_0, p_1`, a strongly measurable intersection-valued function
+with finite weighted norms is Bochner integrable in the sum space for $`dt / t`. -/
 theorem integrable_fstToSum_of_meanENorm_lt_top (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (hu : AEStronglyMeasurable u multHaar) (h₀ : C.meanENormFst θ p₀ u < ⊤)
     (h₁ : C.meanENormSnd θ p₁ u < ⊤) :
@@ -440,8 +453,8 @@ section Truncation
 
 variable {C} {θ : ℝ} {p₀ p₁ : ℝ≥0∞} {u : ℝ → C.inter}
 
-/-- The first weighted norm of the restriction of `u` to a measurable set `s` is the weighted
-`L^{p₀}` norm of `u` for `dt / t` restricted to `s`. -/
+/-- The first weighted norm of the restriction of {lean}`u` to a measurable set {lean}`s` is the
+weighted $`L^{p_0}` norm of {lean}`u` for $`dt / t` restricted to {lean}`s`. -/
 theorem meanENormFst_indicator {s : Set ℝ} (hs : MeasurableSet s) (u : ℝ → C.inter) :
     C.meanENormFst θ p₀ (s.indicator u) =
       eLpNorm (fun t ↦ t ^ (-θ) * ‖C.interFst (u t)‖) p₀ (multHaar.restrict s) := by
@@ -449,8 +462,8 @@ theorem meanENormFst_indicator {s : Set ℝ} (hs : MeasurableSet s) (u : ℝ →
   congr 1 with t
   by_cases ht : t ∈ s <;> simp [ht]
 
-/-- The second weighted norm of the restriction of `u` to a measurable set `s` is the weighted
-`L^{p₁}` norm of `u` for `dt / t` restricted to `s`. -/
+/-- The second weighted norm of the restriction of {lean}`u` to a measurable set {lean}`s` is the
+weighted $`L^{p_1}` norm of {lean}`u` for $`dt / t` restricted to {lean}`s`. -/
 theorem meanENormSnd_indicator {s : Set ℝ} (hs : MeasurableSet s) (u : ℝ → C.inter) :
     C.meanENormSnd θ p₁ (s.indicator u) =
       eLpNorm (fun t ↦ t ^ (1 - θ) * ‖C.interSnd (u t)‖) p₁ (multHaar.restrict s) := by
@@ -458,8 +471,8 @@ theorem meanENormSnd_indicator {s : Set ℝ} (hs : MeasurableSet s) (u : ℝ →
   congr 1 with t
   by_cases ht : t ∈ s <;> simp [ht]
 
-/-- For a finite exponent `p₀`, the first weighted norm of the part of `u` outside
-`[1 / (n + 1), n + 1]` tends to zero as `n → ∞`. -/
+/-- For a finite exponent {lean}`p₀`, the first weighted norm of the part of {lean}`u` outside
+$`[1 / (n + 1), n + 1]` tends to zero as $`n \to \infty`. -/
 private theorem tendsto_meanENormFst_indicator_compl_Icc (hp₀ : p₀ ≠ ⊤)
     (h₀ : C.meanENormFst θ p₀ u < ⊤) :
     Tendsto (fun n : ℕ ↦ C.meanENormFst θ p₀
@@ -475,8 +488,8 @@ private theorem tendsto_meanENormFst_indicator_compl_Icc (hp₀ : p₀ ≠ ⊤)
     (ae_eventually_mem_Icc_inv_natCast_add_one_multHaar.mono fun _ ht ↦
       ht.mono fun _ h ↦ notMem_compl_iff.2 h)
 
-/-- For a finite exponent `p₁`, the second weighted norm of the part of `u` outside
-`[1 / (n + 1), n + 1]` tends to zero as `n → ∞`. -/
+/-- For a finite exponent {lean}`p₁`, the second weighted norm of the part of {lean}`u` outside
+$`[1 / (n + 1), n + 1]` tends to zero as $`n \to \infty`. -/
 private theorem tendsto_meanENormSnd_indicator_compl_Icc (hp₁ : p₁ ≠ ⊤)
     (h₁ : C.meanENormSnd θ p₁ u < ⊤) :
     Tendsto (fun n : ℕ ↦ C.meanENormSnd θ p₁
@@ -500,9 +513,9 @@ section Summable
 
 variable {C} [CompleteSpace C.inter] {θ : ℝ} {p₀ p₁ : ℝ≥0∞}
 
-/-- For `1 ≤ p₀, p₁` and a complete intersection, if the two weighted norms of strongly measurable
-intersection-valued functions `u n` have finite sums, then the series `∑ n, u n t` converges in
-`X₀ ∩ X₁` for almost every `t`. -/
+/-- For $`1 \le p_0, p_1` and a complete intersection, if the two weighted norms of strongly
+measurable intersection-valued functions $`u(n)` have finite sums, then the series $`\sum_n u(n, t)`
+converges in $`X_0 \cap X_1` for almost every $`t`. -/
 theorem ae_summable_of_tsum_meanENorm_ne_top (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     {u : ℕ → ℝ → C.inter} (hu : ∀ n, AEStronglyMeasurable (u n) multHaar)
     (h₀ : ∑' n, C.meanENormFst θ p₀ (u n) ≠ ⊤) (h₁ : ∑' n, C.meanENormSnd θ p₁ (u n) ≠ ⊤) :
@@ -538,15 +551,16 @@ end Summable
 variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [ContinuousAdd V] [T1Space V]
 
-/-- A function `u : ℝ → X₀ ∩ X₁` is a **mean representation** of `x ∈ X₀ + X₁` if it is strongly
-measurable for `dt / t` and `x = ∫ u(t) dt / t` as a Bochner integral in the sum space. -/
+/-- A function $`u : \mathbb{R} \to X_0 \cap X_1` is a *mean representation* of $`x \in X_0 + X_1`
+if it is strongly measurable for $`dt / t` and $`x = \int u(t) \, dt / t` as a Bochner integral in
+the sum space. -/
 def IsMeanRepresentation (u : ℝ → C.inter) (x : C.SumSpace) : Prop :=
   AEStronglyMeasurable u multHaar ∧ Integrable (fun t ↦ C.fstToSum (C.interFst (u t))) multHaar ∧
     ∫ t, C.fstToSum (C.interFst (u t)) ∂multHaar = x
 
-/-- The **Lions–Peetre second mean** of `x ∈ X₀ + X₁`: the infimum, over all mean representations
-`x = ∫ u(t) dt / t`, of the larger of the two weighted norms `‖t ^ (-θ) u‖_{L^{p₀}(dt / t; X₀)}` and
-`‖t ^ (1 - θ) u‖_{L^{p₁}(dt / t; X₁)}`. -/
+/-- The *Lions–Peetre second mean* of $`x \in X_0 + X_1`: the infimum, over all mean representations
+$`x = \int u(t) \, dt / t`, of the larger of the two weighted norms
+$`\|t^{-\theta} u\|_{L^{p_0}(dt / t; X_0)}` and $`\|t^{1 - \theta} u\|_{L^{p_1}(dt / t; X_1)}`. -/
 def secondMean (θ : ℝ) (p₀ p₁ : ℝ≥0∞) (x : C.SumSpace) : ℝ≥0∞ :=
   ⨅ (u : ℝ → C.inter) (_ : C.IsMeanRepresentation u x),
     max (C.meanENormFst θ p₀ u) (C.meanENormSnd θ p₁ u)
@@ -610,8 +624,8 @@ theorem smul (hu : C.IsMeanRepresentation u x) (c : 𝕜) :
 theorem neg (hu : C.IsMeanRepresentation u x) : C.IsMeanRepresentation (-u) (-x) := by
   convert hu.smul (-1 : 𝕜) using 1 <;> exact (neg_one_smul 𝕜 _).symm
 
-/-- Dilation: if `u` represents `x`, so does `t ↦ u (c * t)` for every `c > 0`, since `dt / t` is
-invariant under `t ↦ c * t`. -/
+/-- Dilation: if {lean}`u` represents {lean}`x`, so does {lean}`fun t ↦ u (c * t)` for every
+$`c > 0`, since $`dt / t` is invariant under $`t \mapsto c \cdot t`. -/
 theorem comp_mul_left (hu : C.IsMeanRepresentation u x) {c : ℝ} (hc : 0 < c) :
     C.IsMeanRepresentation (fun t ↦ u (c * t)) x := by
   have hmp : MeasurePreserving (c * ·) multHaar multHaar :=
@@ -621,8 +635,8 @@ theorem comp_mul_left (hu : C.IsMeanRepresentation u x) {c : ℝ} (hc : 0 < c) :
     (hmp.integrable_comp_emb hemb).2 hu.integrable, ?_⟩
   rw [hmp.integral_comp hemb (fun s ↦ C.fstToSum (C.interFst (u s))), hu.integral_eq]
 
-/-- The restriction of a mean representation to a measurable set `s` represents the integral of
-the representation over `s`. -/
+/-- The restriction of a mean representation to a measurable set {lean}`s` represents the integral
+of the representation over {lean}`s`. -/
 theorem indicator (hu : C.IsMeanRepresentation u x) {s : Set ℝ}
     (hs : MeasurableSet s) :
     C.IsMeanRepresentation (s.indicator u)
@@ -634,9 +648,9 @@ theorem indicator (hu : C.IsMeanRepresentation u x) {s : Set ℝ}
   refine ⟨hu.aestronglyMeasurable.indicator hs, h ▸ hu.integrable.indicator hs, ?_⟩
   rw [h, integral_indicator hs]
 
-/-- **Splitting a mean representation.** If `u` represents `x` and `s` is measurable, then
-`x = x₀ + x₁` with `‖x₀‖_{X₀} ≤ ∫_s ‖u‖_{X₀} dt / t` and `‖x₁‖_{X₁} ≤ ∫_{sᶜ} ‖u‖_{X₁} dt / t`,
-provided both integrals are finite. -/
+/-- *Splitting a mean representation.* If {lean}`u` represents {lean}`x` and {lean}`s` is
+measurable, then $`x = x_0 + x_1` with $`\|x_0\|_{X_0} \le \int_s \|u\|_{X_0} dt / t` and
+$`\|x_1\|_{X_1} \le \int_{s^c} \|u\|_{X_1} dt / t`, provided both integrals are finite. -/
 theorem exists_decomposition_le [CompleteSpace X₀] [CompleteSpace X₁]
     (hu : C.IsMeanRepresentation u x) {s : Set ℝ} (hs : MeasurableSet s)
     (h₀ : ∫⁻ r in s, ‖C.interFst (u r)‖ₑ ∂multHaar ≠ ∞)
@@ -684,8 +698,8 @@ theorem le_secondMean {c : ℝ≥0∞}
     c ≤ C.secondMean θ p₀ p₁ x :=
   le_iInf₂ h
 
-/-- If the second mean of `x` is less than `c`, then `x` has a mean representation whose two
-weighted norms are less than `c`. -/
+/-- If the second mean of {lean}`x` is less than {lean}`c`, then {lean}`x` has a mean representation
+whose two weighted norms are less than {lean}`c`. -/
 theorem exists_isMeanRepresentation_max_lt {c : ℝ≥0∞} (h : C.secondMean θ p₀ p₁ x < c) :
     ∃ u, C.IsMeanRepresentation u x ∧ max (C.meanENormFst θ p₀ u) (C.meanENormSnd θ p₁ u) < c := by
   rw [secondMean_def] at h
@@ -693,9 +707,10 @@ theorem exists_isMeanRepresentation_max_lt {c : ℝ≥0∞} (h : C.secondMean θ
   obtain ⟨hu, hlt⟩ := iInf_lt_iff.1 hu
   exact ⟨u, hu, hlt⟩
 
-/-- **Balanced representations.** If the second mean of `x` is less than `c > 0`, then for every
-`N > 0` and all `r₀, r₁` with `(1 - θ) r₀ + θ r₁ = 1`, a dilation of a nearly optimal
-representation of `x` has weighted norms at most `N (c / N) ^ r₀` and `N (c / N) ^ r₁`. -/
+/-- *Balanced representations.* If the second mean of {lean}`x` is less than $`c > 0`, then for
+every $`N > 0` and all $`r_0, r_1` with $`(1 - \theta) r_0 + \theta r_1 = 1`, a dilation of a nearly
+optimal representation of {lean}`x` has weighted norms at most $`N (c / N)^r_0` and
+$`N (c / N)^r_1`. -/
 theorem exists_isMeanRepresentation_meanENorm_le_mul_div_rpow {c N r₀ r₁ : ℝ}
     (hc : 0 < c) (hN : 0 < N) (hr : (1 - θ) * r₀ + θ * r₁ = 1)
     (hx : C.secondMean θ p₀ p₁ x < ENNReal.ofReal c) :
@@ -752,7 +767,7 @@ theorem secondMean_smul (c : 𝕜) (x : C.SumSpace) :
 theorem secondMean_neg (x : C.SumSpace) : C.secondMean θ p₀ p₁ (-x) = C.secondMean θ p₀ p₁ x := by
   simpa using secondMean_smul (θ := θ) (p₀ := p₀) (p₁ := p₁) (-1 : 𝕜) x
 
-/-- The second mean is subadditive for `1 ≤ p₀, p₁`. -/
+/-- The second mean is subadditive for $`1 \le p_0, p_1`. -/
 theorem secondMean_add_le (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁) (x y : C.SumSpace) :
     C.secondMean θ p₀ p₁ (x + y) ≤ C.secondMean θ p₀ p₁ x + C.secondMean θ p₀ p₁ y := by
   refine ENNReal.le_iInf_add_iInf fun u v ↦ ?_
@@ -767,10 +782,11 @@ theorem secondMean_add_le (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁) (x y : C.Sum
 
 /-! ### Balancing the two weighted norms -/
 
-/-- **Balancing by dilation.** For `0 < θ < 1` and nonzero exponents, the second mean of `x` is
-at most the geometric mean `‖t ^ (-θ) u‖_{p₀} ^ (1 - θ) ‖t ^ (1 - θ) u‖_{p₁} ^ θ` of the weighted
-norms of any mean representation `u` of `x`: dilating `u` by `c > 0` multiplies the two weighted
-norms by `c ^ θ` and `c ^ (θ - 1)`, and a suitable `c` makes them equal. -/
+/-- *Balancing by dilation.* For $`0 < \theta < 1` and nonzero exponents, the second mean of
+{lean}`x` is at most the geometric mean
+$`\|t^{-\theta} u\|_{p_0}^{1 - \theta} \|t^{1 - \theta} u\|_{p_1}^{\theta}` of the weighted norms of
+any mean representation {lean}`u` of {lean}`x`: dilating {lean}`u` by $`c > 0` multiplies the two
+weighted norms by $`c^{\theta}` and $`c^{\theta - 1}`, and a suitable $`c` makes them equal. -/
 theorem secondMean_le_rpow_mul_rpow (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     (hu : C.IsMeanRepresentation u x) :
     C.secondMean θ p₀ p₁ x ≤ C.meanENormFst θ p₀ u ^ (1 - θ) * C.meanENormSnd θ p₁ u ^ θ := by
@@ -819,9 +835,10 @@ theorem secondMean_le_rpow_mul_rpow (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0) 
           ENNReal.ofReal_rpow_of_nonneg ha.le (by linarith),
           ENNReal.ofReal_rpow_of_nonneg hb.le hθ0.le]
 
-/-- For `0 < θ < 1` and nonzero exponents, the second mean is also the infimum over mean
-representations of the geometric means `‖t ^ (-θ) u‖_{p₀} ^ (1 - θ) ‖t ^ (1 - θ) u‖_{p₁} ^ θ`
-of the two weighted norms. -/
+/-- For $`0 < \theta < 1` and nonzero exponents, the second mean is also the infimum over mean
+representations of the geometric means
+$`\|t^{-\theta} u\|_{p_0}^{1 - \theta} \|t^{1 - \theta} u\|_{p_1}^{\theta}` of the two weighted
+norms. -/
 theorem secondMean_eq_iInf_mul (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     (x : C.SumSpace) :
     C.secondMean θ p₀ p₁ x = ⨅ (u : ℝ → C.inter) (_ : C.IsMeanRepresentation u x),
@@ -837,11 +854,12 @@ theorem secondMean_eq_iInf_mul (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0) (hp�
         rw [← ENNReal.rpow_add_of_nonneg _ _ (by linarith [hθ.2]) hθ.1.le, sub_add_cancel,
           ENNReal.rpow_one]
 
-/-- **Representations with prescribed weighted norms.** Let `0 < θ < 1`, let the exponents be
-nonzero, and let `r₀, r₁ > 0` with `(1 - θ) r₀ + θ r₁ = 1`. If the second mean of `x` is less than
-`s`, then `x` has a mean representation whose weighted norms are at most `s ^ r₀` and `s ^ r₁`.
-Dilating a representation leaves the geometric mean of its weighted norms unchanged and moves the
-ratio between them freely; for `r₀ = r₁ = 1` this is the defining property of the infimum. -/
+/-- *Representations with prescribed weighted norms.* Let $`0 < \theta < 1`, let the exponents be
+nonzero, and let $`r_0, r_1 > 0` with $`(1 - \theta) r_0 + \theta r_1 = 1`. If the second mean of
+{lean}`x` is less than {lean}`s`, then {lean}`x` has a mean representation whose weighted norms are
+at most $`s^r_0` and $`s^r_1`. Dilating a representation leaves the geometric mean of its weighted
+norms unchanged and moves the ratio between them freely; for $`r_0 = r_1 = 1` this is the defining
+property of the infimum. -/
 theorem exists_isMeanRepresentation_meanENorm_le_rpow (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0)
     (hp₁ : p₁ ≠ 0) {r₀ r₁ : ℝ} (hr₀ : 0 < r₀) (hr₁ : 0 < r₁)
     (hr : (1 - θ) * r₀ + θ * r₁ = 1) {s : ℝ≥0∞} (hs : C.secondMean θ p₀ p₁ x < s) :
@@ -887,8 +905,8 @@ theorem exists_isMeanRepresentation_meanENorm_le_rpow (hθ : θ ∈ Ioo 0 1) (hp
 
 /-! ### Comparison with the sum norm -/
 
-/-- The sum norm of an element is at most `c_{1-θ,q₀}` times the first plus `c_{1-θ,q₁}` times the
-second weighted norm of any of its mean representations. -/
+/-- The sum norm of an element is at most $`c_{1-\theta,q_0}` times the first plus
+$`c_{1-\theta,q_1}` times the second weighted norm of any of its mean representations. -/
 theorem eNorm_le_of_isMeanRepresentation {q₀ q₁ : ℝ≥0∞}
     [p₀.HolderConjugate q₀] [p₁.HolderConjugate q₁] (hu : C.IsMeanRepresentation u x) :
     ‖x‖ₑ ≤ kMethodConst (1 - θ) q₀ * C.meanENormFst θ p₀ u +
@@ -896,8 +914,8 @@ theorem eNorm_le_of_isMeanRepresentation {q₀ q₁ : ℝ≥0∞}
   rw [← hu.integral_eq]
   exact (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_eNorm_fstToSum_interFst_le hu.1)
 
-/-- **The sum norm is dominated by the second mean**: for `0 < θ < 1` and conjugate pairs
-`(p₀, q₀)`, `(p₁, q₁)`, `‖x‖ ≤ (c_{1-θ,q₀} + c_{1-θ,q₁}) S(x)`. -/
+/-- *The sum norm is dominated by the second mean*: for $`0 < \theta < 1` and conjugate pairs
+$`(p_0, q_0)`, $`(p_1, q_1)`, $`\|x\| \le (c_{1-\theta,q_0} + c_{1-\theta,q_1}) S(x)`. -/
 theorem eNorm_le_secondMean (hθ : θ ∈ Ioo 0 1) {q₀ q₁ : ℝ≥0∞} [p₀.HolderConjugate q₀]
     [p₁.HolderConjugate q₁] (x : C.SumSpace) :
     ‖x‖ₑ ≤ (kMethodConst (1 - θ) q₀ + kMethodConst (1 - θ) q₁) * C.secondMean θ p₀ p₁ x := by
@@ -912,7 +930,7 @@ theorem eNorm_le_secondMean (hθ : θ ∈ Ioo 0 1) {q₀ q₁ : ℝ≥0∞} [p�
     hu).trans (add_le_add ?_ ?_) <;> gcongr
   exacts [le_max_left _ _, le_max_right _ _]
 
-/-- For `0 < θ < 1` and `1 ≤ p₀, p₁`, the second mean is definite. -/
+/-- For $`0 < \theta < 1` and $`1 \le p_0, p_1`, the second mean is definite. -/
 @[simp]
 theorem secondMean_eq_zero_iff (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     {x : C.SumSpace} : C.secondMean θ p₀ p₁ x = 0 ↔ x = 0 := by
@@ -926,8 +944,8 @@ theorem secondMean_eq_zero_iff (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp�
 
 /-! ### Elements of the intersection -/
 
-/-- An element `v` of the intersection, viewed in the sum space, is represented by `v` times the
-indicator of any measurable set of measure one for `dt / t`. -/
+/-- An element {lean}`v` of the intersection, viewed in the sum space, is represented by {lean}`v`
+times the indicator of any measurable set of measure one for $`dt / t`. -/
 theorem isMeanRepresentation_indicator [CompleteSpace X₀] [CompleteSpace X₁] {s : Set ℝ}
     (hs : MeasurableSet s) (hμs : multHaar s = 1) (v : C.inter) :
     C.IsMeanRepresentation (s.indicator fun _ ↦ v) (C.fstToSum (C.interFst v)) := by
@@ -943,8 +961,8 @@ theorem isMeanRepresentation_indicator [CompleteSpace X₀] [CompleteSpace X₁]
 
 omit [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [ContinuousAdd V] [T1Space V] in
-/-- The first weighted norm of `v` times the indicator of `[1, e]` is at most `‖v‖_{X₀}` for
-`θ ≥ 0`, since `t ^ (-θ) ≤ 1` on that interval. -/
+/-- The first weighted norm of {lean}`v` times the indicator of $`[1, e]` is at most $`\|v\|_{X_0}`
+for $`\theta \ge 0`, since $`t^{-\theta} \le 1` on that interval. -/
 private theorem meanENormFst_indicator_Icc_exp_le (hθ : 0 ≤ θ) (v : C.inter) :
     C.meanENormFst θ p₀ ((Icc (1 : ℝ) (Real.exp 1)).indicator fun _ ↦ v) ≤ ‖C.interFst v‖ₑ := by
   refine (eLpNorm_mono_ae_real (g := (Icc (1 : ℝ) (Real.exp 1)).indicator fun _ ↦ ‖C.interFst v‖)
@@ -962,8 +980,8 @@ private theorem meanENormFst_indicator_Icc_exp_le (hθ : 0 ≤ θ) (v : C.inter)
 
 omit [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜 X₀] [NormedSpace ℝ X₁]
   [IsScalarTower ℝ 𝕜 X₁] [ContinuousAdd V] [T1Space V] in
-/-- The second weighted norm of `v` times the indicator of `[1, e]` is at most `e ‖v‖_{X₁}` for
-`θ ≥ 0`, since `t ^ (1 - θ) ≤ e` on that interval. -/
+/-- The second weighted norm of {lean}`v` times the indicator of $`[1, e]` is at most
+$`e \|v\|_{X_1}` for $`\theta \ge 0`, since $`t^{1 - \theta} \le e` on that interval. -/
 private theorem meanENormSnd_indicator_Icc_exp_le (hθ : 0 ≤ θ) (v : C.inter) :
     C.meanENormSnd θ p₁ ((Icc (1 : ℝ) (Real.exp 1)).indicator fun _ ↦ v) ≤
       ENNReal.ofReal (Real.exp 1) * ‖C.interSnd v‖ₑ := by
@@ -983,10 +1001,10 @@ private theorem meanENormSnd_indicator_Icc_exp_le (hθ : 0 ≤ θ) (v : C.inter)
     exact mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
   · simp [ht]
 
-/-- Every element `v` of the intersection, viewed in the sum space, has second mean at most
-`e ‖v‖` for `0 ≤ θ ≤ 1`: it is represented by `v` times the indicator of `[1, e]`, an interval
-of measure one for `dt / t`, on which the weights `t ^ (-θ)` and `t ^ (1 - θ)` are at most `1`
-and `e`. -/
+/-- Every element {lean}`v` of the intersection, viewed in the sum space, has second mean at most
+$`e \|v\|` for $`0 \le \theta \le 1`: it is represented by {lean}`v` times the indicator of
+$`[1, e]`, an interval of measure one for $`dt / t`, on which the weights $`t^{-\theta}` and
+$`t^{1 - \theta}` are at most $`1` and $`e`. -/
 theorem secondMean_fstToSum_interFst_le [CompleteSpace X₀] [CompleteSpace X₁] (hθ : θ ∈ Icc 0 1)
     (v : C.inter) :
     C.secondMean θ p₀ p₁ (C.fstToSum (C.interFst v)) ≤ ENNReal.ofReal (Real.exp 1) * ‖v‖ₑ := by
@@ -1002,9 +1020,9 @@ theorem secondMean_fstToSum_interFst_le [CompleteSpace X₀] [CompleteSpace X₁
   · gcongr
     simpa only [← ofReal_norm] using ENNReal.ofReal_le_ofReal (C.norm_interSnd_le v)
 
-/-- **The interpolation inequality for the second mean.** For `0 < θ < 1` and nonzero exponents,
-every element `v` of the intersection, viewed in the sum space, has second mean at most
-`e ^ θ ‖v‖_{X₀} ^ (1 - θ) ‖v‖_{X₁} ^ θ`. -/
+/-- *The interpolation inequality for the second mean.* For $`0 < \theta < 1` and nonzero exponents,
+every element {lean}`v` of the intersection, viewed in the sum space, has second mean at most
+$`e^{\theta} \|v\|_{X_0}^{1 - \theta} \|v\|_{X_1}^{\theta}`. -/
 theorem secondMean_fstToSum_interFst_le_rpow_mul_rpow [CompleteSpace X₀] [CompleteSpace X₁]
     (hθ : θ ∈ Ioo 0 1) (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0) (v : C.inter) :
     C.secondMean θ p₀ p₁ (C.fstToSum (C.interFst v)) ≤
@@ -1023,8 +1041,9 @@ theorem secondMean_fstToSum_interFst_le_rpow_mul_rpow [CompleteSpace X₀] [Comp
           ENNReal.ofReal_rpow_of_nonneg (Real.exp_pos 1).le hθ.1.le, Real.exp_one_rpow]
         ring
 
-/-- For `0 ≤ θ ≤ 1` and `1 ≤ p₀, p₁`, the second mean is continuous on the intersection: it is
-subadditive and at most `e` times the norm of `X₀ ∩ X₁`, so it is `e`-Lipschitz there. -/
+/-- For $`0 \le \theta \le 1` and $`1 \le p_0, p_1`, the second mean is continuous on the
+intersection: it is subadditive and at most $`e` times the norm of $`X_0 \cap X_1`, so it is
+$`e`-Lipschitz there. -/
 theorem continuous_secondMean_fstToSum_interFst [CompleteSpace X₀] [CompleteSpace X₁]
     (hθ : θ ∈ Icc 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁) :
     Continuous fun v : C.inter ↦ C.secondMean θ p₀ p₁ (C.fstToSum (C.interFst v)) := by
@@ -1046,9 +1065,9 @@ theorem continuous_secondMean_fstToSum_interFst [CompleteSpace X₀] [CompleteSp
 
 section Density
 
-/-- **Truncation of a mean representation.** For `0 < θ < 1` and nonzero `p₀, p₁`, at least one
-of them finite, and a mean representation `u` of `x` with finite weighted norms, the integrals
-`∫_{1 / (n + 1)}^{n + 1} u(t) dt / t` converge to `x` in the second mean. -/
+/-- *Truncation of a mean representation.* For $`0 < \theta < 1` and nonzero $`p_0, p_1`, at least
+one of them finite, and a mean representation {lean}`u` of {lean}`x` with finite weighted norms, the
+integrals $`\int_{1 / (n + 1)}^{n + 1} u(t) dt / t` converge to {lean}`x` in the second mean. -/
 theorem IsMeanRepresentation.tendsto_secondMean_sub_setIntegral_Icc (hθ : θ ∈ Ioo 0 1)
     (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0) (hp : p₀ ≠ ⊤ ∨ p₁ ≠ ⊤) (hu : C.IsMeanRepresentation u x)
     (h₀ : C.meanENormFst θ p₀ u < ⊤) (h₁ : C.meanENormSnd θ p₁ u < ⊤) :
@@ -1082,10 +1101,10 @@ theorem IsMeanRepresentation.tendsto_secondMean_sub_setIntegral_Icc (hθ : θ �
         fun n ↦ mul_comm _ _
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ ↦ zero_le) hbound
 
-/-- **Density of the intersection for the second mean** (Hytönen, van Neerven, Veraar and Weis,
-Volume I, C.3.12). For `0 < θ < 1` and `1 ≤ p₀, p₁` with at least one exponent finite, every `x`
-of finite second mean is approximated arbitrarily well in the second mean by elements of
-`X₀ ∩ X₁`. -/
+/-- *Density of the intersection for the second mean* (Hytönen, van Neerven, Veraar and Weis, Volume
+I, C.3.12). For $`0 < \theta < 1` and $`1 \le p_0, p_1` with at least one exponent finite, every
+{lean}`x` of finite second mean is approximated arbitrarily well in the second mean by elements of
+$`X_0 \cap X_1`. -/
 theorem exists_secondMean_sub_fstToSum_interFst_lt [CompleteSpace X₀] [CompleteSpace X₁]
     (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁) (hp : p₀ ≠ ⊤ ∨ p₁ ≠ ⊤)
     (hx : C.secondMean θ p₀ p₁ x < ⊤) {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -1116,12 +1135,13 @@ section Tsum
 
 variable [CompleteSpace X₀] [CompleteSpace X₁]
 
-/-- **Summing mean representations.** For `0 < θ < 1` and `1 ≤ p₀, p₁`, let each `u n` be a mean
-representation of `x n`, and let the two weighted norms of the `u n` have finite sums. Then the
-pointwise sum `t ↦ ∑' n, u n t` is a mean representation of `∑' n, x n`; the series converges
-for almost every `t` (`TauCeti.CompatibleCouple.ae_summable_of_tsum_meanENorm_ne_top`), and the
-weighted norms of the sum are bounded by `TauCeti.CompatibleCouple.meanENormFst_tsum_le` and
-`TauCeti.CompatibleCouple.meanENormSnd_tsum_le`. -/
+/-- *Summing mean representations.* For $`0 < \theta < 1` and $`1 \le p_0, p_1`, let each $`u(n)` be
+a mean representation of $`x(n)`, and let the two weighted norms of the $`u(n)` have finite sums.
+Then the pointwise sum {lean}`fun t ↦ ∑' n, u n t` is a mean representation of {lean}`∑' n, x n`;
+the series converges for almost every $`t`
+({name}`TauCeti.CompatibleCouple.ae_summable_of_tsum_meanENorm_ne_top`), and the weighted norms of
+the sum are bounded by {name}`TauCeti.CompatibleCouple.meanENormFst_tsum_le` and
+{name}`TauCeti.CompatibleCouple.meanENormSnd_tsum_le`. -/
 theorem IsMeanRepresentation.tsum (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     {u : ℕ → ℝ → C.inter} {x : ℕ → C.SumSpace} (hu : ∀ n, C.IsMeanRepresentation (u n) (x n))
     (h₀ : ∑' n, C.meanENormFst θ p₀ (u n) ≠ ⊤) (h₁ : ∑' n, C.meanENormSnd θ p₁ (u n) ≠ ⊤) :
@@ -1153,9 +1173,11 @@ theorem IsMeanRepresentation.tsum (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (h
         integral_tsum (fun n ↦ (hu n).integrable.1) hlin
     _ = ∑' n, x n := tsum_congr fun n ↦ (hu n).integral_eq
 
-/-- **Countable subadditivity of the second mean.** For `0 < θ < 1` and `1 ≤ p₀, p₁`, the second
-mean of `∑' n, x n` is at most `∑' n, S(x n)`. When the right side is finite the series converges
-in the sum space (`TauCeti.CompatibleCouple.summable_of_tsum_secondMean_ne_top`). -/
+/-- *Countable subadditivity of the second mean.* For $`0 < \theta < 1` and $`1 \le p_0, p_1`, the
+second mean of {lean}`∑' n, x n` is at most $`\sum_n S(x(n))`. When the right side is finite the
+series converges in the sum space
+({forward}`TauCeti.CompatibleCouple.summable_of_tsum_secondMean_ne_top`).
+-/
 theorem secondMean_tsum_le (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (x : ℕ → C.SumSpace) :
     C.secondMean θ p₀ p₁ (∑' n, x n) ≤ ∑' n, C.secondMean θ p₀ p₁ (x n) := by
@@ -1181,8 +1203,8 @@ theorem secondMean_tsum_le (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 
     ((meanENormFst_tsum_le hp₀ (fun n ↦ (hu n).1) hrep.1).trans h₀)
     ((meanENormSnd_tsum_le hp₁ (fun n ↦ (hu n).1) hrep.1).trans h₁))
 
-/-- For `0 < θ < 1` and `1 ≤ p₀, p₁`, a series in the sum space whose second means have a finite
-sum converges in the sum space. -/
+/-- For $`0 < \theta < 1` and $`1 \le p_0, p_1`, a series in the sum space whose second means have a
+finite sum converges in the sum space. -/
 theorem summable_of_tsum_secondMean_ne_top (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     {x : ℕ → C.SumSpace} (hx : ∑' n, C.secondMean θ p₀ p₁ (x n) ≠ ⊤) : Summable x := by
   have := ENNReal.HolderConjugate.conjExponent hp₀
@@ -1213,8 +1235,8 @@ private theorem secondMean_add_lt_top (hx : C.secondMean θ p₀ p₁ x < ⊤)
       ((le_max_right _ _).trans_lt hu') ((le_max_right _ _).trans_lt hv')
 
 variable (C) in
-/-- The domain of the second mean: the elements of the sum space `X₀ + X₁` of finite second mean,
-as a submodule. Normed by the second mean, it is `TauCeti.CompatibleCouple.MeanSpace`. -/
+/-- The domain of the second mean: the elements of the sum space $`X_0 + X_1` of finite second mean,
+as a submodule. Normed by the second mean, it is {forward}`TauCeti.CompatibleCouple.MeanSpace`. -/
 def secondMeanDomain (θ : ℝ) (p₀ p₁ : ℝ≥0∞) : Submodule 𝕜 C.SumSpace where
   carrier := {x | C.secondMean θ p₀ p₁ x < ⊤}
   zero_mem' := by simp
@@ -1226,18 +1248,18 @@ def secondMeanDomain (θ : ℝ) (p₀ p₁ : ℝ≥0∞) : Submodule 𝕜 C.SumS
 theorem mem_secondMeanDomain_iff : x ∈ C.secondMeanDomain θ p₀ p₁ ↔ C.secondMean θ p₀ p₁ x < ⊤ :=
   Iff.rfl
 
-/-- For `0 ≤ θ ≤ 1` the intersection lies in the domain of the second mean. -/
+/-- For $`0 \le \theta \le 1` the intersection lies in the domain of the second mean. -/
 theorem fstToSum_interFst_mem_secondMeanDomain [CompleteSpace X₀] [CompleteSpace X₁]
     (hθ : θ ∈ Icc 0 1) (v : C.inter) : C.fstToSum (C.interFst v) ∈ C.secondMeanDomain θ p₀ p₁ :=
   (secondMean_fstToSum_interFst_le hθ v).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top)
 
 variable (C) in
-/-- Lions and Peetre's *espace de moyennes* `S(p₀, -θ, X₀; p₁, 1 - θ, X₁)`: the elements of
-`X₀ + X₁` of finite second mean, as a type normed by the second mean. The norm is defined for
-`0 < θ < 1` and `1 ≤ p₀, p₁`, given as `Fact` instances, where the second mean is a norm
-(`TauCeti.CompatibleCouple.secondMean_eq_zero_iff`). The space is then a normed space, and a
-Banach space when `X₀` and `X₁` are. -/
+/-- Lions and Peetre's _espace de moyennes_ $`S(p_0, -\theta, X_0; p_1, 1 - \theta, X_1)`: the
+elements of $`X_0 + X_1` of finite second mean, as a type normed by the second mean. The norm is
+defined for $`0 < \theta < 1` and $`1 \le p_0, p_1`, given as {name}`Fact` instances, where the
+second mean is a norm ({name}`TauCeti.CompatibleCouple.secondMean_eq_zero_iff`). The space is then a
+normed space, and a Banach space when {lean}`X₀` and {lean}`X₁` are. -/
 def MeanSpace (θ : ℝ) (p₀ p₁ : ℝ≥0∞) : Type _ :=
   ↥(C.secondMeanDomain θ p₀ p₁)
 
@@ -1254,8 +1276,8 @@ mean. -/
 def mk (x : C.SumSpace) (hx : x ∈ C.secondMeanDomain θ p₀ p₁) : C.MeanSpace θ p₀ p₁ :=
   (⟨x, hx⟩ : ↥(C.secondMeanDomain θ p₀ p₁))
 
-/-- The inclusion of the second mean space into the sum space, as a linear map. `toSum` is its
-continuous version. -/
+/-- The inclusion of the second mean space into the sum space, as a linear map. {forward}`toSum` is
+its continuous version. -/
 def toSumₗ : C.MeanSpace θ p₀ p₁ →ₗ[𝕜] C.SumSpace :=
   (C.secondMeanDomain θ p₀ p₁).subtype
 
@@ -1323,8 +1345,9 @@ instance : NormedSpace 𝕜 (C.MeanSpace θ p₀ p₁) where
   norm_smul_le c x := by
     rw [norm_def, norm_def, map_smul, secondMean_smul, ENNReal.toReal_mul, toReal_eNorm]
 
-/-- The inclusion into the sum space is bounded: `‖x‖ ≤ (c_{1-θ,p₀'} + c_{1-θ,p₁'}) S(x)`, where
-`p₀'`, `p₁'` are the conjugate exponents and `c` is `TauCeti.CompatibleCouple.kMethodConst`. -/
+/-- The inclusion into the sum space is bounded:
+$`\|x\| \le (c_{1-\theta,p_0'} + c_{1-\theta,p_1'}) S(x)`, where $`p_0'`, $`p_1'` are the conjugate
+exponents and $`c` is {name}`TauCeti.CompatibleCouple.kMethodConst`. -/
 theorem norm_toSumₗ_le (x : C.MeanSpace θ p₀ p₁) :
     ‖toSumₗ x‖ ≤ (kMethodConst (1 - θ) p₀.conjExponent +
       kMethodConst (1 - θ) p₁.conjExponent).toReal * ‖x‖ := by
@@ -1350,9 +1373,9 @@ theorem toSum_apply (x : C.MeanSpace θ p₀ p₁) : toSum x = toSumₗ x :=
 theorem toSum_injective : Function.Injective (toSum : C.MeanSpace θ p₀ p₁ → C.SumSpace) :=
   toSumₗ_injective
 
-/-- **The second mean space of a couple of Banach spaces is a Banach space.** An absolutely
+/-- *The second mean space of a couple of Banach spaces is a Banach space.* An absolutely
 convergent series converges in the sum space, and by countable subadditivity of the second mean
-(`TauCeti.CompatibleCouple.secondMean_tsum_le`) its tails tend to zero in the second mean. -/
+({name}`TauCeti.CompatibleCouple.secondMean_tsum_le`) its tails tend to zero in the second mean. -/
 instance [CompleteSpace X₀] [CompleteSpace X₁] : CompleteSpace (C.MeanSpace θ p₀ p₁) := by
   refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun y hy ↦ ?_
   set S : ℕ → ℝ≥0∞ := fun n ↦ C.secondMean θ p₀ p₁ (toSumₗ (y n))
@@ -1391,7 +1414,8 @@ private theorem norm_mk_fstToSum_interFst_le (v : C.inter) :
     (secondMean_fstToSum_interFst_le (Ioo_subset_Icc_self hθ.out) v)
 
 variable (θ p₀ p₁) in
-/-- The continuous inclusion `X₀ ∩ X₁ → S(p₀, -θ, X₀; p₁, 1 - θ, X₁)`, of norm at most `e`. -/
+/-- The continuous inclusion $`X_0 \cap X_1 \to S(p_0, -\theta, X_0; p_1, 1 - \theta, X_1)`, of norm
+at most $`e`. -/
 def ofInter : C.inter →L[𝕜] C.MeanSpace θ p₀ p₁ :=
   LinearMap.mkContinuous
     { toFun v := mk (C.fstToSum (C.interFst v))
@@ -1408,9 +1432,9 @@ theorem toSumₗ_ofInter (v : C.inter) :
 theorem norm_ofInter_le (v : C.inter) : ‖ofInter θ p₀ p₁ v‖ ≤ Real.exp 1 * ‖v‖ :=
   norm_mk_fstToSum_interFst_le v
 
-/-- **The interpolation inequality on the intersection**, for extended norms. The second mean
-norm of `v ∈ X₀ ∩ X₁` is at most `e ^ θ ‖v‖_{X₀} ^ (1 - θ) ‖v‖_{X₁} ^ θ`
-(`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le_rpow_mul_rpow`). -/
+/-- *The interpolation inequality on the intersection*, for extended norms. The second mean
+norm of $`v \in X_0 \cap X_1` is at most $`e^{\theta} \|v\|_{X_0}^{1 - \theta} \|v\|_{X_1}^{\theta}`
+({name}`TauCeti.CompatibleCouple.secondMean_fstToSum_interFst_le_rpow_mul_rpow`). -/
 theorem enorm_ofInter_le_rpow_mul_rpow (v : C.inter) :
     ‖ofInter θ p₀ p₁ v‖ₑ ≤
       ENNReal.ofReal (Real.exp θ) * (‖C.interFst v‖ₑ ^ (1 - θ) * ‖C.interSnd v‖ₑ ^ θ) := by
@@ -1418,17 +1442,17 @@ theorem enorm_ofInter_le_rpow_mul_rpow (v : C.inter) :
   exact secondMean_fstToSum_interFst_le_rpow_mul_rpow hθ.out (one_pos.trans_le hp₀.out).ne'
     (one_pos.trans_le hp₁.out).ne' v
 
-/-- **The interpolation inequality on the intersection.** The second mean norm of
-`v ∈ X₀ ∩ X₁` is at most `e ^ θ ‖v‖_{X₀} ^ (1 - θ) ‖v‖_{X₁} ^ θ`
-(`TauCeti.CompatibleCouple.MeanSpace.enorm_ofInter_le_rpow_mul_rpow`). -/
+/-- *The interpolation inequality on the intersection.* The second mean norm of
+$`v \in X_0 \cap X_1` is at most $`e^{\theta} \|v\|_{X_0}^{1 - \theta} \|v\|_{X_1}^{\theta}`
+({name}`TauCeti.CompatibleCouple.MeanSpace.enorm_ofInter_le_rpow_mul_rpow`). -/
 theorem norm_ofInter_le_rpow_mul_rpow (v : C.inter) :
     ‖ofInter θ p₀ p₁ v‖ ≤
       Real.exp θ * (‖C.interFst v‖ ^ (1 - θ) * ‖C.interSnd v‖ ^ θ) :=
   (enorm_le_ofReal_mul_rpow_mul_rpow_iff (Real.exp_pos θ).le (Ioo_subset_Icc_self hθ.out)).1
     (enorm_ofInter_le_rpow_mul_rpow v)
 
-/-- **Density of the intersection** in the second mean space, when at least one exponent is
-finite (`TauCeti.CompatibleCouple.exists_secondMean_sub_fstToSum_interFst_lt`). -/
+/-- *Density of the intersection* in the second mean space, when at least one exponent is
+finite ({name}`TauCeti.CompatibleCouple.exists_secondMean_sub_fstToSum_interFst_lt`). -/
 theorem denseRange_ofInter (hp : p₀ ≠ ⊤ ∨ p₁ ≠ ⊤) : DenseRange (ofInter (C := C) θ p₀ p₁) := by
   refine Metric.denseRange_iff.2 fun x ε hε ↦ ?_
   obtain ⟨v, hv⟩ := exists_secondMean_sub_fstToSum_interFst_lt hθ.out hp₀.out hp₁.out hp

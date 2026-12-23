@@ -11,25 +11,26 @@ import TauCeti.Analysis.Normed.Module.Alternating.Wedge.ContinuousLinearMap
 import TauCeti.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.Matrix.Normed
 
+set_option doc.verso true
+
 /-!
 # Commutator wedges and curvature normalization
 
-For forms with values in a normed real algebra, the wedge paired with the commutator is
-exactly the graded commutator of the multiplication wedges. In particular, for an
-algebra-valued one-form `A`, half of its bracket wedge with itself is `A ∧ A`.
-This identifies the quadratic terms in the curvature conventions
-`F = dA + A ∧ A` and `F = dA + ½[A ∧ A]`, including noncommutative coefficients.
-Multiplication of endomorphisms means composition in the order appropriate to column
-section coefficients.
+For forms with values in a normed real algebra, the wedge paired with the commutator is exactly the
+graded commutator of the multiplication wedges. In particular, for an algebra-valued one-form $`A`,
+half of its bracket wedge with itself is $`A \land A`. This identifies the quadratic terms in the
+curvature conventions $`F = dA + A \land A` and $`F = dA + \tfrac{1}{2}[A \land A]`, including
+noncommutative coefficients. Multiplication of endomorphisms means composition in the order
+appropriate to column section coefficients.
 
-The products are the existing `TauCeti.bracketWedge` and
-`ContinuousAlternatingMap.wedgeMul`; no additional product or form carrier is introduced.
+The products are the existing {name}`TauCeti.bracketWedge` and
+{name}`ContinuousAlternatingMap.wedgeMul`; no additional product or form carrier is introduced.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I,
   Chapter II (structure equation and Lie-algebra-valued forms).
-* Loring W. Tu, *Differential Geometry: Connections, Curvature, and Characteristic Classes*,
+* Loring W. Tu, _Differential Geometry: Connections, Curvature, and Characteristic Classes_,
   Graduate Texts in Mathematics 275, Springer, 2017, §21.
 -/
 
@@ -94,7 +95,7 @@ variable {ι : Type*} [Fintype ι]
 
 open Classical in
 /-- Half the bracket square of a matrix-valued one-form has the entrywise matrix-wedge
-formula. The order `i,t` followed by `t,j` is the convention for column section coefficients. -/
+formula. The order $`i,t` followed by $`t,j` is the convention for column section coefficients. -/
 theorem half_bracketWedge_commutator_matrix_apply
     (φ : E [⋀^Fin 1]→L[ℝ] Matrix ι ι A) (v w : E) (i j : ι) :
     ((2 : ℝ)⁻¹ • bracketWedge

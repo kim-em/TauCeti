@@ -8,14 +8,17 @@ module
 public import TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Data.Fintype.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antiholomorphic coefficients of alternating maps
 
-`ContinuousAlternatingMap.conjCoeff` evaluates an alternating map on an increasing tuple of
-coordinate vectors. For maps of type `(0,k)`, these evaluations determine the map.
-`TauCeti.conjCoeffForm` assembles such a map from its coefficients; coefficient extraction and
-assembly are inverse on the relevant cardinality and type. Assembly preserves regularity for
+{forward}`ContinuousAlternatingMap.conjCoeff` evaluates an alternating map on an increasing tuple of
+coordinate vectors. For maps of type $`(0,k)`, these evaluations determine the map.
+{forward}`TauCeti.conjCoeffForm` assembles such a map from its coefficients; coefficient extraction
+and assembly are inverse on the relevant cardinality and type. Assembly preserves regularity for
 coefficients on any real normed parameter space.
 -/
 
@@ -30,8 +33,8 @@ section Evaluation
 variable {ι : Type*} [LinearOrder ι] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- Evaluation of an alternating map on the increasing coordinate tuple indexed by `J`;
-sets of the wrong cardinality give zero. For type `(0,k)` this is its coframe coefficient. -/
+/-- Evaluation of an alternating map on the increasing coordinate tuple indexed by {lean}`J`;
+sets of the wrong cardinality give zero. For type $`(0,k)` this is its coframe coefficient. -/
 noncomputable def conjCoeff {k : ℕ}
     (φ : (ι → ℂ) [⋀^Fin k]→L[ℝ] F) (J : Finset ι) : F :=
   if h : #J = k then φ fun i ↦ Pi.single (J.orderEmbOfFin h i) 1 else 0
@@ -53,7 +56,7 @@ end Evaluation
 variable {ι : Type*} [LinearOrder ι] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℂ F]
 
-/-- Alternating maps of type `(0,k)` agree when their coordinate coefficients agree. -/
+/-- Alternating maps of type $`(0,k)` agree when their coordinate coefficients agree. -/
 theorem IsOfType.eq_of_conjCoeff_eq [Finite ι] {k : ℕ}
     {φ ψ : (ι → ℂ) [⋀^Fin k]→L[ℝ] F}
     (hφ : φ.IsOfType (I • ContinuousLinearMap.id ℝ (ι → ℂ)) 0 k)
@@ -71,25 +74,26 @@ namespace TauCeti
 variable {ι : Type*} [LinearOrder ι] [Fintype ι] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℂ F] {k : ℕ}
 
-/-- The alternating map `∑_J a_J d(conj z)_J` on `ι → ℂ`, summed over the sets `J` with `k`
-elements, with coefficients `a_J ∈ F`; the entries of `a` at other sets are ignored. It has type
-`(0,k)` (`TauCeti.isOfType_conjCoeffForm`) and takes the value `a_J` on the coordinate vectors
-indexed by `J` (`TauCeti.conjCoeffForm_apply_orderEmbOfFin`). -/
+/-- The alternating map $`\sum_J a_J \, d(\overline{z})_J` on $`\iota \to \mathbb{C}`, summed over
+the sets $`J` with {lean}`k` elements, with coefficients $`a_J \in F`; the entries of {lean}`a` at
+other sets are ignored. It has type $`(0,k)` ({forward}`TauCeti.isOfType_conjCoeffForm`) and takes
+the value $`a_J` on the coordinate vectors indexed by $`J`
+({forward}`TauCeti.conjCoeffForm_apply_orderEmbOfFin`). -/
 noncomputable def conjCoeffForm (k : ℕ) (a : Finset ι → F) : (ι → ℂ) [⋀^Fin k]→L[ℝ] F :=
   ∑ J : ((Finset.univ : Finset ι).powersetCard k),
     ((ContinuousLinearMap.lsmul ℝ ℂ).flip (a J)).compContinuousAlternatingMap
       (ContinuousAlternatingMap.conjCoordForm
         (J.val.orderEmbOfFin (Finset.mem_powersetCard_univ.1 J.property)))
 
-/-- The alternating map `∑_J a_J d(conj z)_J` has type `(0,k)`. -/
+/-- The alternating map $`\sum_J a_J \, d(\overline{z})_J` has type $`(0,k)`. -/
 theorem isOfType_conjCoeffForm (a : Finset ι → F) :
     (conjCoeffForm k a).IsOfType (I • ContinuousLinearMap.id ℝ (ι → ℂ)) 0 k := by
   refine ContinuousAlternatingMap.IsOfType.sum (zero_add k) fun J _ ↦ ?_
   exact (ContinuousAlternatingMap.isOfType_conjCoordForm _).compContinuousAlternatingMap
     fun c x ↦ by simp [smul_smul]
 
-/-- The alternating map `∑_J a_J d(conj z)_J` takes the value `a_J` on the coordinate vectors
-indexed by a set `J` with `k` elements, in increasing order. -/
+/-- The alternating map $`\sum_J a_J \, d(\overline{z})_J` takes the value $`a_J` on the coordinate
+vectors indexed by a set {lean}`J` with {lean}`k` elements, in increasing order. -/
 @[simp]
 theorem conjCoeffForm_apply_orderEmbOfFin (a : Finset ι → F) {J : Finset ι} (hJ : #J = k) :
     conjCoeffForm k a (fun i ↦ Pi.single (J.orderEmbOfFin hJ i) 1) = a J := by
@@ -118,15 +122,15 @@ theorem conjCoeff_conjCoeffForm (a : Finset ι → F) {J : Finset ι} (hJ : #J =
     (conjCoeffForm k a).conjCoeff J = a J := by
   rw [ContinuousAlternatingMap.conjCoeff_of_card_eq _ hJ, conjCoeffForm_apply_orderEmbOfFin]
 
-/-- A form of type `(0,k)` is reconstructed from its antiholomorphic coefficients. -/
+/-- A form of type $`(0,k)` is reconstructed from its antiholomorphic coefficients. -/
 theorem conjCoeffForm_conjCoeff {φ : (ι → ℂ) [⋀^Fin k]→L[ℝ] F}
     (hφ : φ.IsOfType (I • ContinuousLinearMap.id ℝ (ι → ℂ)) 0 k) :
     conjCoeffForm k φ.conjCoeff = φ := by
   exact (isOfType_conjCoeffForm _).eq_of_conjCoeff_eq hφ
     fun J hJ ↦ conjCoeff_conjCoeffForm _ hJ
 
-/-- Assembling coefficients `u_J` that are `C^n` on a set in any real normed parameter space
-into `∑_J u_J d(conj z)_J` gives a field of alternating maps that is `C^n` there. -/
+/-- Assembling coefficients $`u_J` that are $`C^n` on a set in any real normed parameter space
+into $`\sum_J u_J \, d(\overline{z})_J` gives a field of alternating maps that is $`C^n` there. -/
 theorem contDiffOn_conjCoeffForm {n : WithTop ℕ∞} {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {u : Finset ι → X → F} {s : Set X}
     (hu : ∀ J, #J = k → ContDiffOn ℝ n (u J) s) :

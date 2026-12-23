@@ -21,47 +21,54 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Order.Compact
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auerbach's lemma for a compact family of linear forms
 
-Let `U` be a finite-dimensional vector space over a field `K`, `𝒜` a compact topological space,
-`(ℓ_a)_{a ∈ 𝒜}` a family of linear forms on `U` whose only common zero is `0`, and `φ : K →+* L`
-a ring homomorphism into a normed field `L` such that `a ↦ φ (ℓ a v)` is continuous for every
-`v : U`. Then there exist `a : Fin (finrank K U) → 𝒜` and a basis
-`z : Module.Basis (Fin (finrank K U)) K U` such that `ℓ (a i) (z j) = δ_{ij}` and
-`‖φ (ℓ x (z k))‖ ≤ 1` for all `x : 𝒜` and all `k`.
+Let $`U` be a finite-dimensional vector space over a field $`K`, $`\mathcal{A}` a compact
+topological space, $`(\mathcal{l}_a)_{a \in \mathcal{A}}` a family of linear forms on $`U` whose
+only common zero is $`0`, and $`\varphi : K \to L` a ring homomorphism into a normed field $`L` such
+that $`a \mapsto \varphi(\mathcal{l}(a, v))` is continuous for every $`v : U`. Then there exist
+$`a : \operatorname{Fin}(\operatorname{finrank}(K, U)) \to \mathcal{A}` and a basis
+$`z` of $`U` indexed by $`\operatorname{Fin}(\operatorname{finrank}(K, U))` such that
+$`\mathcal{l}(a(i), z(j)) = \delta_{ij}` and
+$`\|\varphi (\mathcal{l} x (z k))\| \le 1` for all $`x : \mathcal{A}` and all $`k`.
 
-For `K = L = ℝ` or `ℂ` and the closed unit ball of the dual of a normed space, this recovers the
-classical Auerbach basis.
+For $`K = L = \mathbb{R}` or $`\mathbb{C}` and the closed unit ball of the dual of a normed space,
+this recovers the classical Auerbach basis.
 
 ## Main statements
 
-* `RingHom.exists_auerbachBasis`: existence of an Auerbach basis for a compact separating family
-  of linear forms measured through a ring homomorphism into a normed field.
-* `TauCeti.exists_basis_norm_eq_one_and_norm_coord_eq_one`: Auerbach's lemma for a
-  finite-dimensional normed space over `ℝ` or `ℂ`.
-* `TauCeti.exists_continuousLinearEquiv_pi_norm_le_one_and_norm_symm_le`: Auerbach coordinates
-  identify an `n`-dimensional normed space with `𝕜ⁿ` under the sup norm, with `‖e‖ ≤ 1` and
-  `‖e⁻¹‖ ≤ n`.
-* `MonoidHom.exists_norm_conj_apply_le_one`: a continuous representation of a compact monoid by
-  matrices over a normed field is conjugate to one whose entries have norm at most `1`.
+* {forward}`RingHom.exists_auerbachBasis`: existence of an Auerbach basis for a compact separating
+  family of linear forms measured through a ring homomorphism into a normed field.
+* {forward}`TauCeti.exists_basis_norm_eq_one_and_norm_coord_eq_one`: Auerbach's lemma for a
+  finite-dimensional normed space over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.exists_continuousLinearEquiv_pi_norm_le_one_and_norm_symm_le`: Auerbach
+  coordinates identify an $`n`-dimensional normed space with $`\mathbb{k}^n` under the sup norm,
+  with $`\|e\| \le 1` and $`\|e^{-1}\| \le n`.
+* {forward}`MonoidHom.exists_norm_conj_apply_le_one`: a continuous representation of a compact
+  monoid by matrices over a normed field is conjugate to one whose entries have norm at most $`1`.
 
 ## References
 
-* A. E. Taylor, *A geometric theorem and its application to biorthogonal systems*,
+* A. E. Taylor, _A geometric theorem and its application to biorthogonal systems_,
   Bull. Amer. Math. Soc. 53 (1947), 614--616 (the maximal-determinant proof).
-* S. Banach, *Théorie des opérations linéaires*, Monografie Matematyczne 1, Warszawa, 1932
+* S. Banach, _Théorie des opérations linéaires_, Monografie Matematyczne 1, Warszawa, 1932
   (where the lemma is attributed to H. Auerbach, c. 1930).
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces I*, Springer, 1977, Prop. 1.c.3.
-* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  `New.exists_auerbach` in `src/Lib/General/LinearAlgebra/MatrixNormBounds.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
-  `RingHom.exists_auerbachBasis` generalizes that lemma.
-* L. Sernau, grh-lean, <https://github.com/lsernau/grh-lean> at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0): `MonoidHom.exists_norm_conj_apply_le_one`
-  isolates a step of the proof of `New.eventually_exists_isLatticeIn` in
-  `grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces I_, Springer, 1977, Prop. 1.c.3.
+* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions, the source's
+  Auerbach lemma in
+  [src/Lib/General/LinearAlgebra/MatrixNormBounds.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf7/src/Lib/General/LinearAlgebra/MatrixNormBounds.lean),
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+  {forward}`RingHom.exists_auerbachBasis` generalizes that lemma.
+* L. Sernau, grh-lean, {url}`https://github.com/lsernau/grh-lean` at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0):
+  {forward}`MonoidHom.exists_norm_conj_apply_le_one` isolates a step of the proof of the source's
+  lattice-existence lemma in
+  [grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean).
 -/
 
 public section
@@ -70,7 +77,8 @@ namespace TauCeti
 
 variable {K U 𝒜 : Type*} [Field K] [AddCommGroup U] [Module K U] {n : ℕ}
 
-/-- The matrix `(ℓ (f i) (b j))_{i,j}` of the forms `ℓ ∘ f` evaluated at the vectors `b`. -/
+/-- The matrix $`(\mathcal{l} (f i) (b j))_{i,j}` of the forms $`\mathcal{l} \circ f` evaluated at
+the vectors {lean}`b`. -/
 private def evalMatrix (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U) (f : Fin n → 𝒜) :
     Matrix (Fin n) (Fin n) K :=
   Matrix.of fun i j => ℓ (f i) (b j)
@@ -80,21 +88,24 @@ private lemma evalMatrix_apply (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U
     (i j : Fin n) : evalMatrix ℓ b f i j = ℓ (f i) (b j) :=
   rfl
 
-/-- Right multiplication by `N` replaces the vectors `b` by the combinations `∑ j, N j k • b j`. -/
+/-- Right multiplication by {lean}`N` replaces the vectors {lean}`b` by the combinations
+{lean}`fun k => ∑ j, N j k • b j`. -/
 private lemma evalMatrix_mul (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U) (f : Fin n → 𝒜)
     (N : Matrix (Fin n) (Fin n) K) :
     evalMatrix ℓ b f * N = evalMatrix ℓ (fun k => ∑ j, N j k • b j) f := by
   ext i k
   simp [Matrix.mul_apply, map_sum, mul_comm]
 
-/-- If `evalMatrix ℓ b a` is invertible, the vectors `∑ j, (evalMatrix ℓ b a)⁻¹ j k • b j` are
-dual to the forms `ℓ ∘ a`. -/
+/-- If {lean}`evalMatrix ℓ b a` is invertible, the vectors
+{lean}`fun k => ∑ j, (evalMatrix ℓ b a)⁻¹ j k • b j` are dual to the forms $`\mathcal{l} \circ a`.
+-/
 private lemma evalMatrix_inv_eq_one (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U) (a : Fin n → 𝒜)
     (ha : (evalMatrix ℓ b a).det ≠ 0) :
     evalMatrix ℓ (fun k => ∑ j, (evalMatrix ℓ b a)⁻¹ j k • b j) a = 1 := by
   rw [← evalMatrix_mul, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr ha)]
 
-/-- Replacing the form in row `k` by `ℓ x` replaces row `k` of the evaluation matrix. -/
+/-- Replacing the form in row {lean}`k` by {lean}`ℓ x` replaces row {lean}`k` of the evaluation
+matrix. -/
 private lemma evalMatrix_update (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U) (a : Fin n → 𝒜)
     (k : Fin n) (x : 𝒜) :
     evalMatrix ℓ b (Function.update a k x) =
@@ -121,8 +132,8 @@ private lemma exists_evalMatrix_det_ne_zero [FiniteDimensional K U] (ℓ : 𝒜 
   rw [hmat] at hunit
   exact ⟨f, hunit.ne_zero⟩
 
-/-- If `a` maximizes `‖φ (det (evalMatrix ℓ b ·))‖`, then every `ℓ x` has image norm at most `1`
-on the vectors `∑ j, (evalMatrix ℓ b a)⁻¹ j k • b j`. -/
+/-- If {lean}`a` maximizes {lean}`fun f => ‖φ (evalMatrix ℓ b f).det‖`, then every {lean}`ℓ x` has
+image norm at most $`1` on the vectors {lean}`∑ j, (evalMatrix ℓ b a)⁻¹ j k • b j`. -/
 private lemma _root_.RingHom.norm_eval_le_one_of_isMaxOn {L : Type*} [NormedField L] (φ : K →+* L)
     (ℓ : 𝒜 → Module.Dual K U) (b : Fin n → U) (a : Fin n → 𝒜)
     (ha_max : ∀ f : Fin n → 𝒜, ‖φ (evalMatrix ℓ b f).det‖ ≤ ‖φ (evalMatrix ℓ b a).det‖)
@@ -141,13 +152,15 @@ private lemma _root_.RingHom.norm_eval_le_one_of_isMaxOn {L : Type*} [NormedFiel
   rw [hdet, map_div₀, norm_div]
   exact div_le_one_of_le₀ (ha_max _) (norm_nonneg _)
 
-/-- **Auerbach's lemma for a compact family of linear forms.**
-Let `U` be a finite-dimensional vector space over a field `K`, `𝒜` a compact topological space,
-`(ℓ_a)_{a ∈ 𝒜}` a family of linear forms on `U` whose only common zero is `0`, and `φ : K →+* L`
-a ring homomorphism into a normed field `L` such that `a ↦ φ (ℓ a v)` is continuous for every
-`v : U`. Then there exist `a : Fin (finrank K U) → 𝒜` and a basis
-`z : Module.Basis (Fin (finrank K U)) K U` such that `ℓ (a i) (z j) = if i = j then 1 else 0`
-and `‖φ (ℓ x (z k))‖ ≤ 1` for all `x : 𝒜` and all `k`. -/
+/-- *Auerbach's lemma for a compact family of linear forms.* Let {lean}`U` be a finite-dimensional
+vector space over a field {lean}`K`, {lean}`𝒜` a compact topological space,
+$`(\mathcal{l}_a)_{a \in \mathcal{A}}` a family of linear forms on {lean}`U` whose only common zero
+is $`0`, and {lean}`φ : K →+* L` a ring homomorphism into a normed field {lean}`L` such that
+$`a \mapsto \varphi(\mathcal{l}(a, v))` is continuous for every $`v : U`. Then there exist
+$`a : \operatorname{Fin}(\operatorname{finrank}(K, U)) \to \mathcal{A}` and a basis
+$`z` of type {lean}`Module.Basis (Fin (Module.finrank K U)) K U` such that
+$`\mathcal{l}(a(i), z(j)) = \text{if } i = j \text{ then } 1 \text{ else } 0` and
+$`\|\varphi (\mathcal{l} x (z k))\| \le 1` for all $`x : \mathcal{A}` and all $`k`. -/
 theorem _root_.RingHom.exists_auerbachBasis {L : Type*} [FiniteDimensional K U] [TopologicalSpace 𝒜]
     [CompactSpace 𝒜] [NormedField L] (φ : K →+* L) (ℓ : 𝒜 → Module.Dual K U)
     (hcont : ∀ v : U, Continuous fun a : 𝒜 => φ (ℓ a v))
@@ -189,8 +202,8 @@ theorem _root_.RingHom.exists_auerbachBasis {L : Type*} [FiniteDimensional K U] 
   rw [hz_apply]
   exact φ.norm_eval_le_one_of_isMaxOn ℓ b a (fun f => ha_max (Set.mem_univ f)) x k
 
-/-- **Auerbach's lemma.** A finite-dimensional normed space over `ℝ` or `ℂ` has a basis of unit
-vectors whose coordinate functionals have operator norm one. -/
+/-- *Auerbach's lemma.* A finite-dimensional normed space over $`\mathbb{R}` or $`\mathbb{C}` has a
+basis of unit vectors whose coordinate functionals have operator norm one. -/
 theorem exists_basis_norm_eq_one_and_norm_coord_eq_one {ι 𝕜 E : Type*} [Fintype ι] [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     (hι : Fintype.card ι = Module.finrank 𝕜 E) :
@@ -239,12 +252,13 @@ theorem exists_basis_norm_eq_one_and_norm_coord_eq_one {ι 𝕜 E : Type*} [Fint
   · rw [hak k]
     exact le_antisymm (hball _) (by nlinarith [hmul k, hz k, norm_nonneg (a k : StrongDual 𝕜 E)])
 
-/-- **Auerbach coordinates.** An `n`-dimensional normed space `E` over `ℝ` or `ℂ` is isomorphic to
-`ι → 𝕜` with the sup norm, for any `ι` with `n` elements, by a continuous linear equivalence `e`
-with `‖e‖ ≤ 1` and `‖e⁻¹‖ ≤ n`; so the Banach–Mazur distance from `E` to `ℓ^∞` in dimension `n` is
-at most `n`. The map `e` takes coordinates in an Auerbach basis
-(`TauCeti.exists_basis_norm_eq_one_and_norm_coord_eq_one`): each coordinate functional has norm
-one, and `e⁻¹ c = ∑ₖ cₖ zₖ` is a sum of `n` terms of norm at most `‖c‖`. -/
+/-- *Auerbach coordinates.* An $`n`-dimensional normed space {lean}`E` over $`\mathbb{R}` or
+$`\mathbb{C}` is isomorphic to $`\iota \to \mathbb{k}` with the sup norm, for any {lean}`ι` with
+$`n` elements, by a continuous linear equivalence $`e` with $`\|e\| \le 1` and $`\|e^{-1}\| \le n`;
+so the Banach–Mazur distance from {lean}`E` to $`\mathcal{l}^{\infty}` in dimension $`n` is at most
+$`n`. The map $`e` takes coordinates in an Auerbach basis
+({name}`TauCeti.exists_basis_norm_eq_one_and_norm_coord_eq_one`): each coordinate functional has
+norm one, and $`e^{-1}(c) = \sum_k c_k z_k` is a sum of $`n` terms of norm at most $`\|c\|`. -/
 theorem exists_continuousLinearEquiv_pi_norm_le_one_and_norm_symm_le {ι 𝕜 E : Type*} [Fintype ι]
     [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     (hι : Fintype.card ι = Module.finrank 𝕜 E) :
@@ -265,9 +279,9 @@ theorem exists_continuousLinearEquiv_pi_norm_le_one_and_norm_symm_le {ι 𝕜 E 
       _ = Fintype.card ι * ‖c‖ := by simp
 
 open Matrix in
-/-- **Auerbach's lemma for representations.** A continuous representation `r` of a compact monoid
-by matrices over a normed field is conjugate to a representation whose entries all have norm at
-most `1`. -/
+/-- *Auerbach's lemma for representations.* A continuous representation {lean}`r` of a compact
+monoid by matrices over a normed field is conjugate to a representation whose entries all have norm
+at most $`1`. -/
 theorem _root_.MonoidHom.exists_norm_conj_apply_le_one {G n K : Type*} [Monoid G]
     [TopologicalSpace G] [CompactSpace G] [Fintype n] [DecidableEq n] [NormedField K]
     (r : G →* Matrix n n K) (hr : Continuous r) :

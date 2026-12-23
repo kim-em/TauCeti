@@ -8,44 +8,58 @@ module
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit sphere of an `L²` product as a union of two solid pieces
+# The unit sphere of an $`L^2` product as a union of two solid pieces
 
-Let `F` and `G` be real seminormed spaces. A point `x` of the unit sphere of the `L²` product
-`WithLp 2 (F × G)` satisfies `‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2 = 1`, so the sphere is the union of the two
-closed pieces `‖x.fst‖ ≤ ‖x.snd‖` and `‖x.snd‖ ≤ ‖x.fst‖`, which meet in the common frontier
-`‖x.fst‖ = ‖x.snd‖`. The first piece is homeomorphic to the product of the closed unit ball of
-`F` with the unit sphere of `G`, through `x ↦ (x.fst / ‖x.snd‖, x.snd / ‖x.snd‖)`, whose inverse
-sends `(u, v)` to `(u, v) / √(1 + ‖u‖ ^ 2)`; symmetrically, the second piece is homeomorphic to the
-product of the unit sphere of `F` with the closed unit ball of `G`.
+Let $`F` and $`G` be real seminormed spaces. A point $`x` of the unit sphere of the $`L^2` product
+{forward_lean}`WithLp 2 (F × G)` satisfies
+$`\|\operatorname{fst}(x)\|^2 + \|\operatorname{snd}(x)\|^2 = 1`, so the sphere is the union of the
+two closed pieces $`\|\operatorname{fst}(x)\| \le \|\operatorname{snd}(x)\|` and
+$`\|\operatorname{snd}(x)\| \le \|\operatorname{fst}(x)\|`, which meet in the common frontier
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|`. The first piece is homeomorphic to the
+product of the closed unit ball of $`F` with the unit sphere of $`G`, through
+$`x \mapsto (\operatorname{fst}(x) / \|\operatorname{snd}(x)\|, \operatorname{snd}(x) / \|\operatorname{snd}(x)\|)`,
+whose inverse sends $`(u, v)` to $`(u, v) / \sqrt{1 + \|u\|^2}`; symmetrically, the second piece is
+homeomorphic to the product of the unit sphere of $`F` with the closed unit ball of $`G`.
 
-This is the decomposition of the join `S(F) * S(G) = S(F ⊕ G)` into the two mapping cylinders.
-For `F = G = ℂ` it writes the `3`-sphere as the union of two solid tori `D² × S¹` and `S¹ × D²`
-glued along the torus `‖x.fst‖ = ‖x.snd‖`, the genus-one Heegaard splitting of the `3`-sphere.
+This is the decomposition of the join $`S(F) \cdot S(G) = S(F \oplus G)` into the two mapping
+cylinders. For $`F = G = \mathbb{C}` it writes the $`3`-sphere as the union of two solid tori
+$`D^2 \times S^1` and $`S^1 \times D^2` glued along the torus
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|`, the genus-one Heegaard splitting of the
+$`3`-sphere.
 
 ## Main definitions
 
-* `TauCeti.sphereProdFstLeHomeomorph F G`: the piece `‖x.fst‖ ≤ ‖x.snd‖` of the unit sphere of
-  `WithLp 2 (F × G)` is homeomorphic to `closedBall (0 : F) 1 × sphere (0 : G) 1`.
-* `TauCeti.sphereProdSndLeHomeomorph F G`: the piece `‖x.snd‖ ≤ ‖x.fst‖` is homeomorphic to
-  `sphere (0 : F) 1 × closedBall (0 : G) 1`.
+* {forward}`TauCeti.sphereProdFstLeHomeomorph` applied to $`F` and $`G`: the piece
+  $`\|\operatorname{fst}(x)\| \le \|\operatorname{snd}(x)\|` of the unit sphere of
+  {forward_lean}`WithLp 2 (F × G)` is homeomorphic to
+  $`\operatorname{closedBall}(0 : F, 1) \times \operatorname{sphere}(0 : G, 1)`.
+* {forward}`TauCeti.sphereProdSndLeHomeomorph` applied to $`F` and $`G`: the piece
+  $`\|\operatorname{snd}(x)\| \le \|\operatorname{fst}(x)\|` is homeomorphic to
+  $`\operatorname{sphere}(0 : F, 1) \times \operatorname{closedBall}(0 : G, 1)`.
 
 ## Main results
 
-* `TauCeti.sq_norm_fst_add_sq_norm_snd_eq_one`: a unit vector `x` of `WithLp 2 (F × G)` has
-  `‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2 = 1`; in particular `‖x.snd‖ ^ 2` lies in the unit interval
-  (`TauCeti.sq_norm_snd_mem_unitInterval`).
-* `TauCeti.frontier_setOf_norm_fst_le_norm_snd` and `TauCeti.frontier_setOf_norm_snd_le_norm_fst`:
-  the frontier of each piece in the unit sphere is the set where `‖x.fst‖ = ‖x.snd‖`.
-* `TauCeti.norm_sphereProdFstLeHomeomorph_fst_eq_one_iff` and
-  `TauCeti.norm_sphereProdSndLeHomeomorph_snd_eq_one_iff`: each homeomorphism carries this common
-  frontier onto the product of the two unit spheres.
+* {forward}`TauCeti.sq_norm_fst_add_sq_norm_snd_eq_one`: a unit vector $`x` of
+  {forward_lean}`WithLp 2 (F × G)` has
+  $`\|\operatorname{fst}(x)\|^2 + \|\operatorname{snd}(x)\|^2 = 1`; in particular
+  $`\|\operatorname{snd}(x)\|^2` lies in the unit interval
+  ({forward}`TauCeti.sq_norm_snd_mem_unitInterval`).
+* {forward}`TauCeti.frontier_setOf_norm_fst_le_norm_snd` and
+  {forward}`TauCeti.frontier_setOf_norm_snd_le_norm_fst`: the frontier of each piece in the unit
+  sphere is the set where $`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|`.
+* {forward}`TauCeti.norm_sphereProdFstLeHomeomorph_fst_eq_one_iff` and
+  {forward}`TauCeti.norm_sphereProdSndLeHomeomorph_snd_eq_one_iff`: each homeomorphism carries this
+  common frontier onto the product of the two unit spheres.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 (joins; the
-  decomposition of `S³` into two solid tori).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 (joins; the
+  decomposition of $`S^3` into two solid tori).
 -/
 
 public section
@@ -58,19 +72,20 @@ namespace TauCeti
 
 variable {F G : Type*} [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
 
-/-- The squared norms of the two components of a unit vector of the `L²` product add up to `1`. -/
+/-- The squared norms of the two components of a unit vector of the $`L^2` product add up to $`1`.
+-/
 theorem sq_norm_fst_add_sq_norm_snd_eq_one (p : sphere (0 : WithLp 2 (F × G)) 1) :
     ‖(p : WithLp 2 (F × G)).fst‖ ^ 2 + ‖(p : WithLp 2 (F × G)).snd‖ ^ 2 = 1 := by
   rw [← WithLp.prod_norm_sq_eq_of_L2, norm_eq_of_mem_sphere, one_pow]
 
-/-- The squared norm of the second component of a unit vector of the `L²` product lies in the unit
+/-- The squared norm of the second component of a unit vector of the $`L^2` product lies in the unit
 interval. -/
 theorem sq_norm_snd_mem_unitInterval (p : sphere (0 : WithLp 2 (F × G)) 1) :
     ‖(p : WithLp 2 (F × G)).snd‖ ^ 2 ∈ unitInterval := by
   have hn := sq_norm_fst_add_sq_norm_snd_eq_one p
   exact ⟨by positivity, by nlinarith [sq_nonneg ‖(p : WithLp 2 (F × G)).fst‖]⟩
 
-/-- On the piece `‖x.fst‖ ≤ ‖x.snd‖` of the unit sphere, the second component is nonzero. -/
+/-- On the piece {lean}`‖x.fst‖ ≤ ‖x.snd‖` of the unit sphere, the second component is nonzero. -/
 private theorem norm_snd_pos {x : WithLp 2 (F × G)} (hx : x ∈ sphere 0 1)
     (hle : ‖x.fst‖ ≤ ‖x.snd‖) : 0 < ‖x.snd‖ := by
   have h := sq_norm_fst_add_sq_norm_snd_eq_one ⟨_, hx⟩
@@ -78,8 +93,8 @@ private theorem norm_snd_pos {x : WithLp 2 (F × G)} (hx : x ∈ sphere 0 1)
   -- If `‖x.snd‖ = 0`, then also `‖x.fst‖ = 0`, contradicting `‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2 = 1`.
   simp [h0, (norm_nonneg _).antisymm' (h0 ▸ hle)] at h
 
-/-- The positive scalar `1 / √(1 + r ^ 2)`; it normalizes `(u, v)` when `‖u‖ = r` and `v` is a
-unit vector. -/
+/-- The positive scalar $`1 / \sqrt{1 + r^2}`; it normalizes $`(u, v)` when $`\|u\| = r` and $`v` is
+a unit vector. -/
 private def normalizer (r : ℝ) : ℝ := (√(1 + r ^ 2))⁻¹
 
 private theorem normalizer_pos (r : ℝ) : 0 < normalizer r :=
@@ -88,7 +103,7 @@ private theorem normalizer_pos (r : ℝ) : 0 < normalizer r :=
 private theorem normalizer_sq (r : ℝ) : normalizer r ^ 2 * (1 + r ^ 2) = 1 := by
   rw [normalizer, inv_pow, Real.sq_sqrt (by positivity), inv_mul_cancel₀ (by positivity)]
 
-/-- Exchanging the two factors of `WithLp 2 (F × G)` restricts to a homeomorphism of unit
+/-- Exchanging the two factors of {lean}`WithLp 2 (F × G)` restricts to a homeomorphism of unit
 spheres. -/
 private def sphereProdComm : sphere (0 : WithLp 2 (F × G)) 1 ≃ₜ sphere (0 : WithLp 2 (G × F)) 1 :=
   (IsometryEquiv.withLpProdComm 2 F G).toHomeomorph.subtype fun x ↦ by
@@ -107,8 +122,9 @@ private theorem coe_sphereProdComm_symm_apply (y : sphere (0 : WithLp 2 (G × F)
 
 variable [NormedSpace ℝ F] [NormedSpace ℝ G]
 
-/-- The inverse of `TauCeti.sphereProdFstLeHomeomorph`: the unit vector `(u, v) / √(1 + ‖u‖ ^ 2)`
-for `u` in the closed unit ball of `F` and `v` in the unit sphere of `G`. -/
+/-- The inverse of {forward}`TauCeti.sphereProdFstLeHomeomorph`: the unit vector
+$`(u, v) / \sqrt{1 + \|u\|^2}` for $`u` in the closed unit ball of {lean}`F` and $`v` in the unit
+sphere of {lean}`G`. -/
 private def sphereProdFstLeInv (p : closedBall (0 : F) 1 × sphere (0 : G) 1) :
     WithLp 2 (F × G) :=
   WithLp.toLp 2 (normalizer ‖(p.1 : F)‖ • (p.1 : F), normalizer ‖(p.1 : F)‖ • (p.2 : G))
@@ -134,9 +150,11 @@ private theorem norm_fst_le_norm_snd_sphereProdFstLeInv
   exact mul_le_of_le_one_right (normalizer_pos _).le (mem_closedBall_zero_iff.1 p.1.property)
 
 variable (F G) in
-/-- The piece `‖x.fst‖ ≤ ‖x.snd‖` of the unit sphere of `WithLp 2 (F × G)` is homeomorphic to the
-product of the closed unit ball of `F` with the unit sphere of `G`, through
-`x ↦ (x.fst / ‖x.snd‖, x.snd / ‖x.snd‖)`, with inverse `(u, v) ↦ (u, v) / √(1 + ‖u‖ ^ 2)`. -/
+/-- The piece $`\|\operatorname{fst}(x)\| \le \|\operatorname{snd}(x)\|` of the unit sphere of
+{lean}`WithLp 2 (F × G)` is homeomorphic to the product of the closed unit ball of {lean}`F` with
+the unit sphere of {lean}`G`, through
+$`x \mapsto (\operatorname{fst}(x) / \|\operatorname{snd}(x)\|, \operatorname{snd}(x) / \|\operatorname{snd}(x)\|)`,
+with inverse $`(u, v) \mapsto (u, v) / \sqrt{1 + \|u\|^2}`. -/
 def sphereProdFstLeHomeomorph :
     {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).fst‖ ≤
         ‖(x : WithLp 2 (F × G)).snd‖} ≃ₜ
@@ -201,8 +219,10 @@ theorem coe_sphereProdFstLeHomeomorph_symm_apply (p : closedBall (0 : F) 1 × sp
         (√(1 + ‖(p.1 : F)‖ ^ 2))⁻¹ • (p.2 : G)) :=
   (rfl)
 
-/-- `TauCeti.sphereProdFstLeHomeomorph` carries the common frontier `‖x.fst‖ = ‖x.snd‖` onto
-`sphere (0 : F) 1 × sphere (0 : G) 1`, the boundary of `closedBall (0 : F) 1 × sphere (0 : G) 1`. -/
+/-- {name}`TauCeti.sphereProdFstLeHomeomorph` carries the common frontier
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|` onto
+{lean}`sphere (0 : F) 1 × sphere (0 : G) 1`, the boundary of
+{lean}`closedBall (0 : F) 1 × sphere (0 : G) 1`. -/
 theorem norm_sphereProdFstLeHomeomorph_fst_eq_one_iff
     (x : {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).fst‖ ≤
         ‖(x : WithLp 2 (F × G)).snd‖}) :
@@ -211,8 +231,9 @@ theorem norm_sphereProdFstLeHomeomorph_fst_eq_one_iff
   rw [coe_sphereProdFstLeHomeomorph_apply_fst, norm_smul, norm_inv, norm_norm,
     inv_mul_eq_one₀ (norm_snd_pos x.val.property x.property).ne', eq_comm]
 
-/-- The frontier of the piece `‖x.fst‖ ≤ ‖x.snd‖` of the unit sphere of `WithLp 2 (F × G)` is the
-set where `‖x.fst‖ = ‖x.snd‖`. -/
+/-- The frontier of the piece $`\|\operatorname{fst}(x)\| \le \|\operatorname{snd}(x)\|` of the unit
+sphere of {lean}`WithLp 2 (F × G)` is the set where
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|`. -/
 theorem frontier_setOf_norm_fst_le_norm_snd :
     frontier {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).fst‖ ≤
         ‖(x : WithLp 2 (F × G)).snd‖} =
@@ -245,9 +266,11 @@ theorem frontier_setOf_norm_fst_le_norm_snd :
 /-! ### The second piece -/
 
 variable (F G) in
-/-- The piece `‖x.snd‖ ≤ ‖x.fst‖` of the unit sphere of `WithLp 2 (F × G)` is homeomorphic to the
-product of the unit sphere of `F` with the closed unit ball of `G`, through
-`x ↦ (x.fst / ‖x.fst‖, x.snd / ‖x.fst‖)`, with inverse `(u, v) ↦ (u, v) / √(1 + ‖v‖ ^ 2)`. -/
+/-- The piece $`\|\operatorname{snd}(x)\| \le \|\operatorname{fst}(x)\|` of the unit sphere of
+{lean}`WithLp 2 (F × G)` is homeomorphic to the product of the unit sphere of {lean}`F` with the
+closed unit ball of {lean}`G`, through
+$`x \mapsto (\operatorname{fst}(x) / \|\operatorname{fst}(x)\|, \operatorname{snd}(x) / \|\operatorname{fst}(x)\|)`,
+with inverse $`(u, v) \mapsto (u, v) / \sqrt{1 + \|v\|^2}`. -/
 def sphereProdSndLeHomeomorph :
     {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).snd‖ ≤
         ‖(x : WithLp 2 (F × G)).fst‖} ≃ₜ
@@ -255,11 +278,11 @@ def sphereProdSndLeHomeomorph :
   (sphereProdComm.subtype fun x ↦ by simp [coe_sphereProdComm_apply]).trans <|
     (sphereProdFstLeHomeomorph G F).trans (Homeomorph.prodComm _ _)
 
-/-- `TauCeti.sphereProdSndLeHomeomorph` is `TauCeti.sphereProdFstLeHomeomorph` after the coordinate
-swap. Unfolding the definition directly leaves the domain of `TauCeti.sphereProdFstLeHomeomorph`
-in the form produced by `Homeomorph.subtype`, on which `simp` does not apply the simp lemmas of
-`TauCeti.sphereProdFstLeHomeomorph`; this lemma restates the composite with the domain written as
-in those simp lemmas. -/
+/-- {name}`TauCeti.sphereProdSndLeHomeomorph` is {name}`TauCeti.sphereProdFstLeHomeomorph` after the
+coordinate swap. Unfolding the definition directly leaves the domain of
+{name}`TauCeti.sphereProdFstLeHomeomorph` in the form produced by {name}`Homeomorph.subtype`, on
+which {tactic}`simp` does not apply the simp lemmas of {name}`TauCeti.sphereProdFstLeHomeomorph`;
+this lemma restates the composite with the domain written as in those simp lemmas. -/
 private theorem sphereProdSndLeHomeomorph_apply
     (x : {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).snd‖ ≤
         ‖(x : WithLp 2 (F × G)).fst‖}) :
@@ -269,8 +292,8 @@ private theorem sphereProdSndLeHomeomorph_apply
         exact x.property⟩).swap :=
   rfl
 
-/-- The inverse of `TauCeti.sphereProdSndLeHomeomorph` through the coordinate swap, for the same
-reason as `TauCeti.sphereProdSndLeHomeomorph_apply`. -/
+/-- The inverse of {name}`TauCeti.sphereProdSndLeHomeomorph` through the coordinate swap, for the
+same reason as {name}`TauCeti.sphereProdSndLeHomeomorph_apply`. -/
 private theorem coe_sphereProdSndLeHomeomorph_symm_apply_eq
     (p : sphere (0 : F) 1 × closedBall (0 : G) 1) :
     ((sphereProdSndLeHomeomorph F G).symm p : sphere (0 : WithLp 2 (F × G)) 1) =
@@ -301,8 +324,10 @@ theorem coe_sphereProdSndLeHomeomorph_symm_apply (p : sphere (0 : F) 1 × closed
         (√(1 + ‖(p.2 : G)‖ ^ 2))⁻¹ • (p.2 : G)) := by
   simp [coe_sphereProdSndLeHomeomorph_symm_apply_eq, coe_sphereProdComm_symm_apply]
 
-/-- `TauCeti.sphereProdSndLeHomeomorph` carries the common frontier `‖x.fst‖ = ‖x.snd‖` onto
-`sphere (0 : F) 1 × sphere (0 : G) 1`, the boundary of `sphere (0 : F) 1 × closedBall (0 : G) 1`. -/
+/-- {name}`TauCeti.sphereProdSndLeHomeomorph` carries the common frontier
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|` onto
+{lean}`sphere (0 : F) 1 × sphere (0 : G) 1`, the boundary of
+{lean}`sphere (0 : F) 1 × closedBall (0 : G) 1`. -/
 theorem norm_sphereProdSndLeHomeomorph_snd_eq_one_iff
     (x : {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).snd‖ ≤
         ‖(x : WithLp 2 (F × G)).fst‖}) :
@@ -312,8 +337,9 @@ theorem norm_sphereProdSndLeHomeomorph_snd_eq_one_iff
     norm_sphereProdFstLeHomeomorph_fst_eq_one_iff]
   simp [coe_sphereProdComm_apply, eq_comm]
 
-/-- The frontier of the piece `‖x.snd‖ ≤ ‖x.fst‖` of the unit sphere of `WithLp 2 (F × G)` is the
-set where `‖x.fst‖ = ‖x.snd‖`. -/
+/-- The frontier of the piece $`\|\operatorname{snd}(x)\| \le \|\operatorname{fst}(x)\|` of the unit
+sphere of {lean}`WithLp 2 (F × G)` is the set where
+$`\|\operatorname{fst}(x)\| = \|\operatorname{snd}(x)\|`. -/
 theorem frontier_setOf_norm_snd_le_norm_fst :
     frontier {x : sphere (0 : WithLp 2 (F × G)) 1 | ‖(x : WithLp 2 (F × G)).snd‖ ≤
         ‖(x : WithLp 2 (F × G)).fst‖} =

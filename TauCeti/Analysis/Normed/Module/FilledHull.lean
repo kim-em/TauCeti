@@ -13,61 +13,69 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Normed.Operator.NNNorm
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Topology.Bornology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness and diameter of filled hulls
 
-The filled hull `TauCeti.filledHull K` is `K` together with the bounded connected components of
-its complement. Its topological API is in `TauCeti/Topology/FilledHull.lean`. In a real seminormed
-space, filling preserves boundedness and diameter: for nonempty `K`, the filled hull lies in
-`closedConvexHull ℝ K`, which has the same diameter as `K`.
+The filled hull {name}`TauCeti.filledHull` of $`K` is $`K` together with the bounded connected
+components of its complement. Its topological API is in {module}`TauCeti.Topology.FilledHull`. In a
+real seminormed space, filling preserves boundedness and diameter: for nonempty $`K`, the filled
+hull lies in $`\operatorname{closedConvexHull}(\mathbb{R}, K)`, which has the same diameter as $`K`.
 
 The containment uses the geometric Hahn–Banach separation theorem
-(`geometric_hahn_banach_point_closed`). A point outside the closed convex hull lies in an open
-half-space disjoint from `K`. This half-space is preconnected and unbounded, so the point's
-component in `Kᶜ` is unbounded. In a seminormed space, the continuous separating functional sends
+({name}`geometric_hahn_banach_point_closed`). A point outside the closed convex hull lies in an open
+half-space disjoint from $`K`. This half-space is preconnected and unbounded, so the point's
+component in $`K^c` is unbounded. In a seminormed space, the continuous separating functional sends
 bounded sets to bounded sets, while its image of this half-space contains every real number below
 the separating level.
 
-Nonemptiness is essential for the convex-hull containment: with the zero seminorm, the filled
-hull of `∅` is the whole space, whereas its convex hull is empty. The diameter results need no
+Nonemptiness is essential for the convex-hull containment: with the zero seminorm, the filled hull
+of $`\emptyset` is the whole space, whereas its convex hull is empty. The diameter results need no
 nonemptiness assumption because the empty hull lies in a radius-zero ball. As usual for
-`Metric.diam`, an unbounded set has diameter `0`.
+{name}`Metric.diam`, an unbounded set has diameter $`0`.
 
-These bounds apply to sets enclosed by a boundary: `IsPreconnected.subset_filledHull` places a
-preconnected set disjoint from `K` inside the filled hull as soon as it meets it. Thus a
-preconnected set cut off from infinity by a bounded `K` has diameter at most `diam K`, without
-regularity assumptions on `K`. The related frontier bound in
-`TauCeti/Analysis/Normed/Module/DiamFrontier.lean` requires the whole frontier to lie in `K`;
-`TauCeti.subset_filledHull_of_frontier_subset` connects the two forms of enclosure.
+These bounds apply to sets enclosed by a boundary: {name}`IsPreconnected.subset_filledHull` places a
+preconnected set disjoint from $`K` inside the filled hull as soon as it meets it. Thus a
+preconnected set cut off from infinity by a bounded $`K` has diameter at most
+$`\operatorname{diam} K`, without regularity assumptions on $`K`. The related frontier bound in
+{module -checked}`TauCeti.Analysis.Normed.Module.DiamFrontier` requires the whole frontier to lie in
+$`K`; {name}`TauCeti.subset_filledHull_of_frontier_subset` connects the two forms of enclosure.
 
 ## Main results
 
-* `TauCeti.filledHull_sphere` — filling a sphere gives the closed ball.
-* `TauCeti.range_smul_coe_sphere_subset_filledHull_sdiff` — scaling the unit sphere by `r`
-  places its image strictly inside the sphere of radius `R` whenever `‖r‖ < R`.
-* `TauCeti.filledHull_subset_closedConvexHull` — the filled hull of a nonempty set lies in its
-  closed convex hull.
-* `TauCeti.isBounded_filledHull` and `TauCeti.diam_filledHull` — filling preserves boundedness
-  and diameter.
-* `TauCeti.diam_le_diam_of_subset_filledHull` and
-  `IsPreconnected.diam_le_diam_of_disjoint` — sets enclosed by a bounded `K` are no wider than `K`.
-* `TauCeti.filledHull_empty` — the empty hull is empty in a nontrivial real normed space.
-* `TauCeti.connectedComponentIn_compl_eq_of_unbounded_component` — the unbounded complementary
-  component of a bounded set is unique in dimension at least two.
-* `TauCeti.mem_filledHull_or_mem_filledHull_of_notMem_connectedComponentIn` — of two points in
-  different complementary components, at least one lies in the filled hull, in dimension at
-  least two.
-* `TauCeti.compl_filledHull_eq_connectedComponentIn`, `TauCeti.isConnected_compl_filledHull`, and
-  `TauCeti.filledHull_eq_self_iff_isConnected_compl`: outside its filled hull, the complement of a
-  bounded set is a single component in dimension at least two, so a bounded set equals its filled
-  hull exactly when its complement is connected.
-* `TauCeti.filledHull_subset_interior_filledHull`: in dimension at least two, any subset of the
-  interior of `filledHull K` (for bounded `K`) has its entire filled hull inside that interior.
-* `IsCompact.filledHull_subset_ball`: if a compact set lies inside an open ball, so does its
-  filled hull.
-* `IsCompact.filledHull_eq_Icc_sInf_sSup` and `TauCeti.filledHull_pair`: in `ℝ`, the filled hull
-  of a nonempty compact set is `[sInf K, sSup K]`, and the filled hull of `{a, b}` is `uIcc a b`.
+* {forward}`TauCeti.filledHull_sphere` — filling a sphere gives the closed ball.
+* {forward}`TauCeti.range_smul_coe_sphere_subset_filledHull_sdiff` — scaling the unit sphere by $`r`
+  places its image strictly inside the sphere of radius $`R` whenever $`\|r\| < R`.
+* {forward}`TauCeti.filledHull_subset_closedConvexHull` — the filled hull of a nonempty set lies in
+  its closed convex hull.
+* {forward}`TauCeti.isBounded_filledHull` and {forward}`TauCeti.diam_filledHull` — filling preserves
+  boundedness and diameter.
+* {forward}`TauCeti.diam_le_diam_of_subset_filledHull` and
+  {forward}`IsPreconnected.diam_le_diam_of_disjoint` — sets enclosed by a bounded $`K` are no wider
+  than $`K`.
+* {forward}`TauCeti.filledHull_empty` — the empty hull is empty in a nontrivial real normed space.
+* {forward}`TauCeti.connectedComponentIn_compl_eq_of_unbounded_component` — the unbounded
+  complementary component of a bounded set is unique in dimension at least two.
+* {forward}`TauCeti.mem_filledHull_or_mem_filledHull_of_notMem_connectedComponentIn` — of two points
+  in different complementary components, at least one lies in the filled hull, in dimension at least
+  two.
+* {forward}`TauCeti.compl_filledHull_eq_connectedComponentIn`,
+  {forward}`TauCeti.isConnected_compl_filledHull`, and
+  {forward}`TauCeti.filledHull_eq_self_iff_isConnected_compl`: outside its filled hull, the
+  complement of a bounded set is a single component in dimension at least two, so a bounded set
+  equals its filled hull exactly when its complement is connected.
+* {forward}`TauCeti.filledHull_subset_interior_filledHull`: in dimension at least two, any subset of
+  the interior of $`\operatorname{filledHull}(K)` (for bounded $`K`) has its entire filled hull
+  inside that interior.
+* {forward}`IsCompact.filledHull_subset_ball`: if a compact set lies inside an open ball, so does
+  its filled hull.
+* {forward}`IsCompact.filledHull_eq_Icc_sInf_sSup` and {forward}`TauCeti.filledHull_pair`: in
+  $`\mathbb{R}`, the filled hull of a nonempty compact set is
+  $`[\operatorname{sInf}(K), \operatorname{sSup}(K)]`, and the filled hull of $`\{a, b\}` is
+  $`\operatorname{uIcc}(a, b)`.
 -/
 
 public section
@@ -109,9 +117,9 @@ theorem filledHull_sphere (x : E) {r : ℝ} (hr : 0 ≤ r) :
     · exact subset_filledHull_of_frontier_subset isBounded_ball frontier_ball_subset_sphere
         (mem_ball.mpr h)
 
-/-- Scaling the unit sphere by any real `r` of norm less than `R` places its image in the
-filled hull of the sphere of radius `R`, away from that sphere. This includes zero and negative
-scales and requires no separation assumption on the ambient seminormed space. -/
+/-- Scaling the unit sphere by any real {lean}`r` of norm less than {lean}`R` places its image in
+the filled hull of the sphere of radius {lean}`R`, away from that sphere. This includes zero and
+negative scales and requires no separation assumption on the ambient seminormed space. -/
 theorem range_smul_coe_sphere_subset_filledHull_sdiff {r R : ℝ} (hrR : ‖r‖ < R) :
     range (fun u : sphere (0 : E) 1 => r • (u : E)) ⊆
       filledHull (range fun u : sphere (0 : E) 1 => R • (u : E)) \
@@ -122,7 +130,8 @@ theorem range_smul_coe_sphere_subset_filledHull_sdiff {r R : ℝ} (hrR : ‖r‖
   simpa [norm_smul, norm_eq_of_mem_sphere u] using hrR
 
 /-- The filled hull of a nonempty set lies in its closed convex hull. Nonemptiness is essential:
-with the zero seminorm, `filledHull ∅ = univ`, while `closedConvexHull ℝ ∅ = ∅`. -/
+with the zero seminorm, {lean}`filledHull (∅ : Set E) = univ`, while
+$`\operatorname{closedConvexHull}(\mathbb{R}) \emptyset = \emptyset`. -/
 theorem filledHull_subset_closedConvexHull (hK : K.Nonempty) :
     filledHull K ⊆ closedConvexHull ℝ K := by
   intro x hx
@@ -181,13 +190,13 @@ theorem diam_filledHull : diam (filledHull K) = diam K := by
       _ = diam K := diam_closedConvexHull
   · rw [diam_eq_zero_of_unbounded (mt isBounded_filledHull.mp hKb), diam_eq_zero_of_unbounded hKb]
 
-/-- A set inside the filled hull of a bounded `K` has diameter at most `diam K`. -/
+/-- A set inside the filled hull of a bounded {lean}`K` has diameter at most {lean}`diam K`. -/
 theorem diam_le_diam_of_subset_filledHull (hK : IsBounded K) (h : S ⊆ filledHull K) :
     diam S ≤ diam K :=
   (diam_mono h (isBounded_filledHull.mpr hK)).trans_eq diam_filledHull
 
-/-- A preconnected set disjoint from a bounded `K` that meets its filled hull has diameter at most
-`diam K`. No regularity is required of `K`. -/
+/-- A preconnected set disjoint from a bounded {lean}`K` that meets its filled hull has diameter at
+most {lean}`diam K`. No regularity is required of {lean}`K`. -/
 theorem _root_.IsPreconnected.diam_le_diam_of_disjoint (hS : IsPreconnected S) (hSK : Disjoint S K)
     (hne : (S ∩ filledHull K).Nonempty) (hK : IsBounded K) : diam S ≤ diam K :=
   diam_le_diam_of_subset_filledHull hK (hS.subset_filledHull hSK hne)
@@ -206,7 +215,7 @@ theorem filledHull_empty [Nontrivial E] : filledHull (∅ : Set E) = ∅ := by
 
 variable {x y : E}
 
-/-- **The unbounded component of the complement of a bounded set is unique** in a real normed space
+/-- *The unbounded component of the complement of a bounded set is unique* in a real normed space
 of dimension at least two. -/
 theorem connectedComponentIn_compl_eq_of_unbounded_component (h : 1 < Module.rank ℝ E)
     (hK : IsBounded K) (hx : ¬ IsBounded (connectedComponentIn Kᶜ x))
@@ -224,8 +233,8 @@ theorem connectedComponentIn_compl_eq_of_unbounded_component (h : 1 < Module.ran
       hx'R hext hy'R
   rw [connectedComponentIn_eq hx'c, connectedComponentIn_eq h1, ← connectedComponentIn_eq hy'c]
 
-/-- **Two points in different components of the complement of a bounded set cannot both lie outside
-the filled hull** in a real normed space of dimension at least two. -/
+/-- *Two points in different components of the complement of a bounded set cannot both lie outside
+the filled hull* in a real normed space of dimension at least two. -/
 theorem mem_filledHull_or_mem_filledHull_of_notMem_connectedComponentIn (h : 1 < Module.rank ℝ E)
     (hK : IsBounded K) (hxy : y ∉ connectedComponentIn Kᶜ x) :
     x ∈ filledHull K ∨ y ∈ filledHull K := by
@@ -237,8 +246,8 @@ theorem mem_filledHull_or_mem_filledHull_of_notMem_connectedComponentIn (h : 1 <
     exact hxy ((connectedComponentIn_compl_eq_of_unbounded_component h hK hcon.1 hcon.2).symm ▸
       mem_connectedComponentIn (mem_compl hy))
 
-/-- **The complement of the filled hull of a bounded set is its unbounded complementary
-component** in a real normed space of dimension at least two: it is the component of `Kᶜ` through
+/-- *The complement of the filled hull of a bounded set is its unbounded complementary
+component* in a real normed space of dimension at least two: it is the component of $`K^c` through
 any point outside the filled hull. -/
 theorem compl_filledHull_eq_connectedComponentIn (h : 1 < Module.rank ℝ E) (hK : IsBounded K)
     (hx : x ∉ filledHull K) : (filledHull K)ᶜ = connectedComponentIn Kᶜ x := by
@@ -271,9 +280,9 @@ theorem filledHull_eq_self_iff_isConnected_compl (h : 1 < Module.rank ℝ E) (hK
   exact filledHull_eq_self hc.isPreconnected fun hbd ↦
     NormedSpace.unbounded_univ ℝ E ((hK.union hbd).subset (by simp))
 
-/-- If a set `L` lies in the interior of the filled hull of a bounded set `K` in a real normed
-space of dimension at least two, then its whole filled hull `filledHull L` lies in
-`interior (filledHull K)`. -/
+/-- If a set {lean}`L` lies in the interior of the filled hull of a bounded set {lean}`K` in a real
+normed space of dimension at least two, then its whole filled hull {lean}`filledHull L` lies in
+{lean}`interior (filledHull K)`. -/
 theorem filledHull_subset_interior_filledHull (h : 1 < Module.rank ℝ E) (hK : IsBounded K)
     {L : Set E} (hL : L ⊆ interior (filledHull K)) :
     filledHull L ⊆ interior (filledHull K) := by

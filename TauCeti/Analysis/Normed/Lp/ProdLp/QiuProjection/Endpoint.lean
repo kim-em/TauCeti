@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp.QiuProjection.Basic
 import TauCeti.Analysis.MeanInequalities.SharpAverage
 import TauCeti.Analysis.Normed.Lp.ProdLp.QiuProjection.ScalarField
 
+set_option doc.verso true
+
 /-!
 # The exact endpoint norm of Qiu's projection
 
 On the two-row mixed space with outer exponent infinity and inner exponent
-`1 < q < ∞`, the projection averaging the first column has norm
-`(1 + (2 ^ (q / (q - 1)) - 1) ^ (1 - q)) ^ (1 / q)`.
+$`1 < q < \infty`, the projection averaging the first column has norm
+$`(1 + (2^{q / (q - 1)} - 1)^{1 - q})^{1 / q}`.
 The formula holds over both the real and complex scalar fields.
 
 Weighted convexity of the scalar power function gives the upper estimate. The
-rows `(t, (1 - t ^ q) ^ (1 / q))` and `(1, 0)`, where
-`t = 1 / (2 ^ (q / (q - 1)) - 1)`, attain it.
+rows $`(t, (1 - t^q)^{1 / q})` and $`(1, 0)`, where
+$`t = 1 / (2^{q / (q - 1)} - 1)`, attain it.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, §§2–3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 313–318.
 -/
 

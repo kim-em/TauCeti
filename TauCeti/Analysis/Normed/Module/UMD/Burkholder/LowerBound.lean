@@ -8,22 +8,25 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Burkholder.Envelope
 public import TauCeti.Analysis.Normed.Module.UMD.Duality
 import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.LowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp universal lower bound for UMD constants
 
 Every nonzero real or complex normed space has optimal cube constant at least
-`max p (Real.conjExponent p) - 1`, for `p > 1`. The result also applies to seminormed
+{forward_lean}`max p (Real.conjExponent p) - 1`, for $`p > 1`. The result also applies to seminormed
 spaces with nonzero seminorm and requires no completeness.
 
-The homogeneous zigzag-concave Burkholder envelope gives the lower bound `p - 1`.
+The homogeneous zigzag-concave Burkholder envelope gives the lower bound $`p - 1`.
 Conjugate-exponent duality on the scalar field supplies the other bound, and an isometric
 scalar line transfers both to every space with nonzero seminorm. Together with Hilbert
 subordination this identifies the optimal Hilbert-space constant.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.5.7 and 4.5.10, pp. 337–343.
 * D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale
   transforms*, Ann. Probab. 12 (1984), §§14–15.
@@ -38,7 +41,7 @@ open scoped ENNReal NNReal
 namespace TauCeti.UMD
 
 /-- Every admissible cube constant on a real or complex seminormed space with nonzero
-seminorm is at least `p - 1` at exponent `p > 1`. Completeness is unnecessary. -/
+seminorm is at least $`p - 1` at exponent $`p > 1`. Completeness is unnecessary. -/
 theorem CubeBound.sub_one_le {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NontrivialTopology E] {p : ℝ} {C : ℝ≥0}
     (hC : CubeBound 𝕜 E (.ofReal p) C) (hp : 1 < p) : p - 1 ≤ C := by
@@ -56,7 +59,7 @@ theorem CubeBound.sub_one_le {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGr
       hphase (-1) 1 (by simp) (by simp) x y
 
 /-- Every cube bound on a real or complex seminormed space with nonzero seminorm is at
-least the larger conjugate exponent minus one, for `p > 1`. -/
+least the larger conjugate exponent minus one, for $`p > 1`. -/
 theorem CubeBound.max_conjExponent_sub_one_le {𝕜 E : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NontrivialTopology E]
     {p : ℝ} {C : ℝ≥0} (hC : CubeBound 𝕜 E (.ofReal p) C) (hp : 1 < p) :

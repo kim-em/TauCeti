@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Bases
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 
+set_option doc.verso true
+
 /-!
 # Transport of Schauder bases
 

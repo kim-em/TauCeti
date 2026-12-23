@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ^p` product distance as a measurable function
+# The $`\mathcal{l}^p` product distance as a measurable function
 
-For a positive finite exponent `p` the extended distance on `WithLp p (X × Y)` is the
-`ℓ^p` combination `(d₁ ^ p + d₂ ^ p) ^ (1 / p)` of the two factor distances. This file records
-the two facts that make that distance usable as the ground distance of a measure-theoretic
-construction on the product: raising it to the power `p` makes it additive in the two factors,
-and it is jointly measurable for every exponent, including `0` and `∞`, as soon as the two factor
+For a positive finite exponent $`p` the extended distance on {forward_lean}`WithLp p (X × Y)` is the
+$`\mathcal{l}^p` combination $`(d_1^p + d_2^p)^{1 / p}` of the two factor distances. This file
+records the two facts that make that distance usable as the ground distance of a measure-theoretic
+construction on the product: raising it to the power $`p` makes it additive in the two factors, and
+it is jointly measurable for every exponent, including $`0` and $`\infty`, as soon as the two factor
 distances are.
 
-The measurable structure of `WithLp p (X × Y)` is the one pulled back from `X × Y`, so
-measurability is a statement about the product measurable space and only the distance changes
-along the type synonym.
+The measurable structure of {forward_lean}`WithLp p (X × Y)` is the one pulled back from
+$`X \times Y`, so measurability is a statement about the product measurable space and only the
+distance changes along the type synonym.
 
-We also record measurability facts about the coordinates of `PiLp`: a coordinate box with
-measurable sides is measurable, the inclusion `PiLp.single` of one coordinate is measurable, and
-coordinatewise masking of a `PiLp` vector onto a measurable set is measurable.
+We also record measurability facts about the coordinates of {name}`PiLp`: a coordinate box with
+measurable sides is measurable, the inclusion {name}`PiLp.single` of one coordinate is measurable,
+and coordinatewise masking of a {name}`PiLp` vector onto a measurable set is measurable.
 
 ## Main statements
 
-* `TauCeti.edist_toLp_rpow` — the `p`-th power of the `ℓ^p` product distance is the sum of the
-  `p`-th powers of the two factor distances;
-* `TauCeti.measurable_edist_withLp_prod` — joint measurability of the `ℓ^p` product distance;
-* `PiLp.measurableSet_setOf_forall_mem` — a coordinate box with measurable sides is measurable;
-* `PiLp.measurable_single` — the inclusion of one coordinate is measurable;
-* `PiLp.measurable_coordIndicator` — measurability of coordinatewise masking.
+* {forward}`TauCeti.edist_toLp_rpow` — the $`p`-th power of the $`\mathcal{l}^p` product distance is
+  the sum of the $`p`-th powers of the two factor distances;
+* {forward}`TauCeti.measurable_edist_withLp_prod` — joint measurability of the $`\mathcal{l}^p`
+  product distance;
+* {forward}`PiLp.measurableSet_setOf_forall_mem` — a coordinate box with measurable sides is
+  measurable;
+* {forward}`PiLp.measurable_single` — the inclusion of one coordinate is measurable;
+* {forward}`PiLp.measurable_coordIndicator` — measurability of coordinatewise masking.
 -/
 
 public section
@@ -49,7 +54,8 @@ universe u v
 
 variable {p : ℝ≥0∞} {X : Type u} {Y : Type v} [EDist X] [EDist Y]
 
-/-- Raising the `ℓ^p` product distance to the power `p` makes it additive in the two factors. -/
+/-- Raising the $`\mathcal{l}^p` product distance to the power {lean}`p` makes it additive in the
+two factors. -/
 theorem edist_toLp_rpow (hp : 0 < p.toReal) (z w : X × Y) :
     edist (WithLp.toLp p z) (WithLp.toLp p w) ^ p.toReal
       = edist z.1 w.1 ^ p.toReal + edist z.2 w.2 ^ p.toReal := by
@@ -57,8 +63,8 @@ theorem edist_toLp_rpow (hp : 0 < p.toReal) (z w : X × Y) :
 
 variable [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- The `ℓ^p` product distance is jointly measurable for every exponent, including `0` and `∞`,
-as soon as the two factor distances are. -/
+/-- The $`\mathcal{l}^p` product distance is jointly measurable for every exponent, including $`0`
+and $`\infty`, as soon as the two factor distances are. -/
 theorem measurable_edist_withLp_prod
     (hdX : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hdY : Measurable fun z : Y × Y ↦ edist z.1 z.2) :
@@ -86,13 +92,14 @@ section Coordinates
 
 variable {p : ℝ≥0∞} {ι : Type*} {β : ι → Type*} [∀ i, MeasurableSpace (β i)]
 
-/-- A coordinate box `{x | ∀ i, x i ∈ s i}` with measurable sides `s i` is measurable. -/
+/-- A coordinate box {lean}`{x : PiLp p β | ∀ i, x i ∈ s i}` with measurable sides $`s(i)` is
+measurable. -/
 theorem measurableSet_setOf_forall_mem [Countable ι] {s : ∀ i, Set (β i)}
     (hs : ∀ i, MeasurableSet (s i)) : MeasurableSet {x : PiLp p β | ∀ i, x i ∈ s i} := by
   rw [Set.ofPred_forall]
   exact .iInter fun i ↦ (hs i).preimage ((measurable_pi_apply i).comp (WithLp.measurable_ofLp p _))
 
-/-- The inclusion `PiLp.single p i` of the `i`-th coordinate is measurable. -/
+/-- The inclusion {lean}`PiLp.single p (β := β) i` of the {lean}`i`-th coordinate is measurable. -/
 @[fun_prop]
 theorem measurable_single [DecidableEq ι] [∀ i, Zero (β i)] (i : ι) :
     Measurable (single p (β := β) i) := by

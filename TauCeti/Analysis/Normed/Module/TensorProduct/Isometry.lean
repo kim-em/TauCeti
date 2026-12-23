@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import TauCeti.Analysis.Normed.Module.HahnBanach.Basic
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
 
+set_option doc.verso true
+
 /-!
 # Isometric embeddings of injective tensor products
 
@@ -18,13 +20,14 @@ The same holds for the completed injective tensor products, without completeness
 on the factors. These embeddings allow injective tensors of subspaces to be viewed inside the
 tensor product of the ambient spaces.
 
-The underlying bounded map is the existing `InjectiveTensor.mapL`; its norm preservation follows
+The underlying bounded map is the existing
+{name (full := TauCeti.InjectiveTensor.mapL)}`InjectiveTensor.mapL`; its norm preservation follows
 from Hahn–Banach extension of functionals on the left factor. On completions we use Mathlib's
 completion of a linear isometry.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, §3.1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, §3.1.
 -/
 
 public section

@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations preserving nonarchimedean seminorms
 
 Basic algebraic and lattice operations on seminorms that preserve the ultrametric inequality
-`p (x + y) ≤ max (p x) (p y)`.
+$`p(x + y) \le \max(p(x), p(y))`.
 
 ## Main results
 
-* `IsNonarchimedean.smul_seminorm`: nonnegative scalar multiples of a nonarchimedean seminorm are
+* {forward}`IsNonarchimedean.smul_seminorm`: nonnegative scalar multiples of a nonarchimedean
+  seminorm are nonarchimedean.
+* {forward}`IsNonarchimedean.sup_seminorm`: binary suprema of nonarchimedean seminorms are
   nonarchimedean.
-* `IsNonarchimedean.sup_seminorm`: binary suprema of nonarchimedean seminorms are nonarchimedean.
-* `TauCeti.isNonarchimedean_finsetSup`: finite suprema of nonarchimedean seminorms are
+* {forward}`TauCeti.isNonarchimedean_finsetSup`: finite suprema of nonarchimedean seminorms are
   nonarchimedean.
 -/
 

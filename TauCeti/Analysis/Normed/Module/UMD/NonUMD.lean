@@ -18,32 +18,34 @@ import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
 import Mathlib.Data.Nat.Log
 import Mathlib.Analysis.Normed.Lp.LpEquiv
 
+set_option doc.verso true
+
 /-!
 # Supremum-norm blocks obstruct unconditional martingale differences
 
-The optimal cube constant of a finite real or complex scalar supremum-norm space with `N`
-coordinates is at least `⌊log₂ N⌋ / 2`, at every nonzero exponent. On a finite index, scalar
-`ℓ¹` has the same constant at the conjugate exponent. Consequently a seminormed space containing
-all finite real supremum-norm spaces with uniformly bounded distortion has infinite cube
-constant. Completeness of the ambient space is unnecessary.
+The optimal cube constant of a finite real or complex scalar supremum-norm space with $`N`
+coordinates is at least $`\lfloor\log_2 N\rfloor / 2`, at every nonzero exponent. On a finite index,
+scalar $`\mathcal{l}^1` has the same constant at the conjugate exponent. Consequently a seminormed
+space containing all finite real supremum-norm spaces with uniformly bounded distortion has infinite
+cube constant. Completeness of the ambient space is unnecessary.
 
-On an infinite discrete index, the spaces `c₀`, `ℓ∞` and `ℓ¹` over either ℝ or ℂ therefore
-fail UMD. The first two contain the finite supremum-norm blocks isometrically; conjugate
-exponent duality gives the last assertion. For `c₀` and `ℓ∞` the result holds at every
-nonzero exponent, while the duality argument for `ℓ¹` includes every exponent from one
-through infinity.
+On an infinite discrete index, the spaces $`c_0`, $`\ell^\infty` and $`\mathcal{l}^1` over either ℝ
+or ℂ therefore fail UMD. The first two contain the finite supremum-norm blocks isometrically;
+conjugate exponent duality gives the last assertion. For $`c_0` and $`\ell^\infty` the result holds
+at every nonzero exponent, while the duality argument for $`\mathcal{l}^1` includes every exponent
+from one through infinity.
 
-The same duality bounds the cube constant of any space in which scalar `ℓ¹` of a finite
+The same duality bounds the cube constant of any space in which scalar $`\mathcal{l}^1` of a finite
 dimension is finitely representable. Hence a finite cube constant at an exponent at least one
-excludes almost isometric copies of `ℓ¹` of some finite dimension greater than one. This is
-the input for nontrivial Rademacher type of UMD spaces.
+excludes almost isometric copies of $`\mathcal{l}^1` of some finite dimension greater than one. This
+is the input for nontrivial Rademacher type of UMD spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 4.2.19, pp. 294–296.
 
-The finite binary witnesses are those of `TauCeti.paleyWalshSupAmplitudes`.
+The finite binary witnesses are those of {name}`TauCeti.paleyWalshSupAmplitudes`.
 -/
 
 public noncomputable section
@@ -53,8 +55,8 @@ open scoped ENNReal NNReal ZeroAtInfty
 
 namespace TauCeti.UMD
 
-/-- A real-sign cube bound on a finite supremum-norm space with at least `2 ^ n`
-coordinates is at least `n / 2`, at every nonzero exponent. -/
+/-- A real-sign cube bound on a finite supremum-norm space with at least $`2^n`
+coordinates is at least $`n / 2`, at every nonzero exponent. -/
 theorem CubeBound.div_two_le_of_pow_le_card {ι : Type*} [Fintype ι]
     {p : ℝ≥0∞} {C : ℝ≥0} (h : CubeBound ℝ (ι → ℝ) p C) (hp : p ≠ 0)
     {n : ℕ} (hn : 2 ^ n ≤ Fintype.card ι) : (n : ℝ) / 2 ≤ C := by
@@ -89,7 +91,7 @@ theorem log_div_two_le_beta_pi {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] {p :
 
 /-- A seminormed real space containing every finite supremum-norm space with a uniformly
 bounded distortion has no finite cube bound. The embeddings are normalized to be expansive;
-`D` bounds their norms independently of the dimension. -/
+{lean}`D` bounds their norms independently of the dimension. -/
 theorem beta_eq_top_of_linfty_blocks {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {p : ℝ≥0∞} (hp : p ≠ 0) (D : ℝ≥0)
     (h : ∀ n : ℕ, ∃ T : (Fin n → ℝ) →ₗ[ℝ] E,
@@ -105,7 +107,7 @@ theorem beta_eq_top_of_linfty_blocks {E : Type*} [SeminormedAddCommGroup E] [Nor
   simp only [NNReal.coe_mul] at hlow
   linarith
 
-/-- On any infinite discrete index, scalar `c₀` has infinite cube constant at every nonzero
+/-- On any infinite discrete index, scalar $`c_0` has infinite cube constant at every nonzero
 exponent, over either real or complex scalars. -/
 @[simp] theorem beta_zeroAtInfty_eq_top {𝕜 ι : Type*} [RCLike 𝕜] [TopologicalSpace ι]
     [DiscreteTopology ι] [Infinite ι] {p : ℝ≥0∞} (hp : p ≠ 0) :
@@ -133,8 +135,8 @@ nonzero exponent, over either real or complex scalars. -/
   exact top_unique ((beta_zeroAtInfty_eq_top (𝕜 := 𝕜) (ι := ι) hp).symm.trans_le
     ((ZeroAtInftyContinuousMap.toLpInfty 𝕜).beta_le p))
 
-/-- On a finite index, scalar `ℓ¹` and the scalar supremum-norm space have the same optimal
-cube constant at conjugate exponents, over either real or complex scalars. -/
+/-- On a finite index, scalar $`\mathcal{l}^1` and the scalar supremum-norm space have the same
+optimal cube constant at conjugate exponents, over either real or complex scalars. -/
 theorem beta_lp_one_eq_beta_pi {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] {p q : ℝ≥0∞}
     [p.HolderConjugate q] : beta 𝕜 (lp (fun _ : ι ↦ 𝕜) 1) q = beta 𝕜 (ι → 𝕜) p := by
   rw [← beta_dual (q := p), ← (lp.dualEquiv 𝕜 ι ∞ 1 (by simp)).beta_eq p]
@@ -151,9 +153,9 @@ for every exponent from one through infinity, over either real or complex scalar
   rw [← beta_dual (q := q), ← (lp.dualEquiv 𝕜 ι ∞ 1 (by simp)).beta_eq q]
   exact beta_lp_top_eq_top hq
 
-/-- If scalar `ℓ¹` on a finite index is finitely representable in a normed space, then at
-every exponent from one through infinity the optimal cube constant of the space is at least
-half the integer part of the binary logarithm (`Nat.log 2`) of the number of coordinates, over
+/-- If scalar $`\mathcal{l}^1` on a finite index is finitely representable in a normed space, then
+at every exponent from one through infinity the optimal cube constant of the space is at least half
+the integer part of the binary logarithm ({lean}`Nat.log 2`) of the number of coordinates, over
 either real or complex scalars. -/
 theorem _root_.TauCeti.FinitelyRepresentable.log_div_two_le_beta {𝕜 ι E : Type*} [RCLike 𝕜]
     [Fintype ι] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -169,7 +171,7 @@ theorem _root_.TauCeti.FinitelyRepresentable.log_div_two_le_beta {𝕜 ι E : Ty
     _ ≤ beta 𝕜 E p := h.beta_le p
 
 /-- A finite cube constant at an exponent from one through infinity excludes almost isometric
-copies of scalar `ℓ¹` of some finite dimension greater than one. -/
+copies of scalar $`\mathcal{l}^1` of some finite dimension greater than one. -/
 theorem exists_not_finitelyRepresentable_piLp_one {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} (hp : 1 ≤ p) (h : beta 𝕜 E p ≠ ∞) :
     ∃ n : ℕ, 1 < n ∧ ¬ FinitelyRepresentable 𝕜 (PiLp 1 (fun _ : Fin n ↦ 𝕜)) E := by

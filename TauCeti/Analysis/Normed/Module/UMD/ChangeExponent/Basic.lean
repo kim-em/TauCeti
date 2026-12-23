@@ -11,27 +11,29 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Probability.Martingale.PaleyWalsh.Transform
 import TauCeti.Probability.Independence.FairBits
 
+set_option doc.verso true
+
 /-!
 # Independence of the exponent in the UMD property
 
-A finite UMD cube bound at one exponent in `(1, ∞)` gives a finite bound at every
-other exponent in that interval. More quantitatively, a bound `C` at exponent `q ≥ 1`
-gives the bound `113 * p * (1 + p / q) * (p / (p - 1)) * C` at exponent `p > 1`.
+A finite UMD cube bound at one exponent in $`(1, \infty)` gives a finite bound at every
+other exponent in that interval. More quantitatively, a bound $`C` at exponent $`q \ge 1`
+gives the bound $`113 \cdot p \cdot (1 + p / q) \cdot (p / (p - 1)) \cdot C` at exponent $`p > 1`.
 The coefficient comes from general martingale transform extrapolation.
 
 First the cube bound is applied to a finite integer-time window by shifting its
 initial time to zero. This supplies the weak Hardy-space hypothesis of the transform
 extrapolation theorem
-`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`. Applying that theorem to
+{name}`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`. Applying that theorem to
 stopped Paley–Walsh paths then gives the new cube bound, uniformly in the depth and the
 deterministic scalar phases.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 3.5.4 and §4.2, especially Theorem 4.2.7.
 * The stopped-path extrapolation follows the construction in
-  `TauCeti.Probability.Martingale.RademacherMaximalFunction.ChangeExponent`.
+  {module -checked}`TauCeti.Probability.Martingale.RademacherMaximalFunction.ChangeExponent`.
 -/
 
 public section
@@ -75,8 +77,8 @@ theorem CubeBound.eLorentzNorm_sum_Ioc_smul_le {F : Filtration ℤ m} {a b : ℤ
   exact eLpNorm_le_eLpNorm_runningMax le_rfl
     ((hu.stronglyAdapted b).mono (F.le b)).aestronglyMeasurable
 
-/-- A bound at exponent `q ≥ 1` controls finite deterministic phase transforms at every
-exponent `p > 1`. The measure may be infinite; only the initial conditioning level must
+/-- A bound at exponent $`q \ge 1` controls finite deterministic phase transforms at every
+exponent $`p > 1`. The measure may be infinite; only the initial conditioning level must
 be sigma-finite. The coefficient is the general transform extrapolation constant. -/
 theorem CubeBound.eLpNorm_scalarTransform_le_of_exponent
     {F : Filtration ℕ m} [SigmaFinite (μ.trim (F.le 0))]
@@ -127,8 +129,8 @@ theorem CubeBound.eLpNorm_scalarTransform_le_of_exponent
     simp [hjn, min_eq_left hjn.le]
   simpa only [id_eq, heq, Int.toNat_natCast, min_self] using ht
 
-/-- A finite cube bound at exponent `q ≥ 1` yields a finite cube bound at every
-exponent `p > 1`, with the general transform extrapolation coefficient. -/
+/-- A finite cube bound at exponent $`q \ge 1` yields a finite cube bound at every
+exponent $`p > 1`, with the general transform extrapolation coefficient. -/
 theorem CubeBound.change_exponent {q p : ℝ} (hC : CubeBound 𝕜 E (.ofReal q) C)
     (hq : 1 ≤ q) (hp : 1 < p) :
     CubeBound 𝕜 E (.ofReal p)
@@ -155,14 +157,14 @@ theorem beta_le_mul_of_exponent {q p : ℝ} (hq : 1 ≤ q) (hp : 1 < p) :
     rw [ENNReal.coe_mul, ENNReal.coe_toNNReal h] at ht
     simpa only [ENNReal.ofReal] using ht
 
-/-- Finiteness of the UMD cube constant at one exponent in `(1, ∞)` implies
+/-- Finiteness of the UMD cube constant at one exponent in $`(1, \infty)` implies
 finiteness at every other exponent in that interval. The source exponent may equal one. -/
 theorem beta_ne_top_of_exponent {q p : ℝ} (hq : 1 ≤ q) (hp : 1 < p)
     (h : beta 𝕜 E (.ofReal q) ≠ ∞) : beta 𝕜 E (.ofReal p) ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top h)
     (beta_le_mul_of_exponent hq hp)
 
-/-- Having unconditional martingale differences is independent of the exponent in `(1, ∞)`. -/
+/-- Having unconditional martingale differences is independent of the exponent in $`(1, \infty)`. -/
 theorem beta_ne_top_iff_exponent {q p : ℝ} (hq : 1 < q) (hp : 1 < p) :
     beta 𝕜 E (.ofReal p) ≠ ∞ ↔ beta 𝕜 E (.ofReal q) ≠ ∞ :=
   ⟨beta_ne_top_of_exponent hp.le hq, beta_ne_top_of_exponent hq.le hp⟩

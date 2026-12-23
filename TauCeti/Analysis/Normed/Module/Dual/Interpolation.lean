@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functionals with prescribed values
 
-Let `v i` be a family of vectors of a normed space, indexed by an arbitrary type, and let `c i` be
-scalars. A continuous linear functional of norm at most `M` with the value `c i` at every `v i`
-exists if and only if `‖∑ aᵢ cᵢ‖ ≤ M ‖∑ aᵢ vᵢ‖` for every finite linear combination
-(`TauCeti.exists_strongDual_norm_le_and_forall_apply_eq_iff`). The dual problem, a vector with
-prescribed values under finitely many functionals, is Helly's lemma, in
-`TauCeti.Analysis.Normed.Module.Dual.Helly`.
+Let $`v(i)` be a family of vectors of a normed space, indexed by an arbitrary type, and let $`c(i)`
+be scalars. A continuous linear functional of norm at most $`M` with the value $`c(i)` at every
+$`v(i)` exists if and only if $`\|\sum a_i c_i\| \le M \|\sum a_i v_i\|` for every finite linear
+combination ({forward}`TauCeti.exists_strongDual_norm_le_and_forall_apply_eq_iff`). The dual
+problem, a vector with prescribed values under finitely many functionals, is Helly's lemma, in
+{module -checked}`TauCeti.Analysis.Normed.Module.Dual.Helly`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Universitext, Springer, 2011, §1.1 (the Hahn–Banach theorem).
 -/
 
@@ -32,10 +35,11 @@ namespace TauCeti
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **Functionals with prescribed values.** For vectors `v i` of a normed space, scalars `c i` and
-`0 ≤ M`, some continuous linear functional `φ` with `‖φ‖ ≤ M` satisfies `φ (v i) = c i` for every
-`i` if and only if `‖∑ i, a i * c i‖ ≤ M * ‖∑ i, a i • v i‖` for all finitely supported scalars
-`a`. The index type is arbitrary. -/
+/-- *Functionals with prescribed values.* For vectors $`v(i)` of a normed space, scalars $`c(i)` and
+$`0 \le M`, some continuous linear functional $`\varphi` with $`\|\varphi\| \le M` satisfies
+$`\varphi(v(i)) = c(i)` for every $`i` if and only if
+$`\|\sum_i a(i) c(i)\| \le M \|\sum_i a(i) \cdot v(i)\|` for all finitely supported scalars $`a`.
+The index type is arbitrary. -/
 theorem exists_strongDual_norm_le_and_forall_apply_eq_iff (v : ι → E) (c : ι → 𝕜) {M : ℝ}
     (hM : 0 ≤ M) :
     (∃ φ : StrongDual 𝕜 E, ‖φ‖ ≤ M ∧ ∀ i, φ (v i) = c i) ↔

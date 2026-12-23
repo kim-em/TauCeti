@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity from global reflection equations with a power factor
 
-If `f : 𝕜 → E` satisfies a global reflection equation `f (-z) = δ • f z` and factors as
-`f z = z ^ m • g z` with `g` continuous and nonzero at the origin, then `δ = (-1) ^ m` and `g` is
-even (`TauCeti.eq_neg_one_pow_and_even_of_eq_pow_smul`).
+If $`f : \mathbb{k} \to E` satisfies a global reflection equation $`f (-z) = \delta \cdot f z` and
+factors as $`f z = z^m \cdot g z` with $`g` continuous and nonzero at the origin, then
+$`\delta = (-1)^m` and $`g` is even ({forward}`TauCeti.eq_neg_one_pow_and_even_of_eq_pow_smul`).
 
 ## Main results
 
-* `TauCeti.eq_neg_one_pow_and_even_of_eq_pow_smul`: recovers `δ = (-1) ^ m` and evenness of the
-  cofactor `g` from continuity and nonvanishing at `0`.
+* {forward}`TauCeti.eq_neg_one_pow_and_even_of_eq_pow_smul`: recovers $`\delta = (-1)^m` and
+  evenness of the cofactor $`g` from continuity and nonvanishing at $`0`.
 -/
 
 public section
@@ -28,8 +31,8 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- If `f z = z ^ m • g z` globally with `g` continuous and nonzero at `0`, and `f (-z) = δ • f z`
-for all `z`, then `δ = (-1) ^ m` and `g` is even. -/
+/-- If $`f z = z^m \cdot g z` globally with {lean}`g` continuous and nonzero at $`0`, and
+$`f (-z) = \delta \cdot f z` for all $`z`, then $`\delta = (-1)^m` and {lean}`g` is even. -/
 theorem eq_neg_one_pow_and_even_of_eq_pow_smul {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f g : 𝕜 → E} {δ : 𝕜} {m : ℕ}
     (hfg : ∀ z, f z = z ^ m • g z) (hparity : ∀ z, f (-z) = δ • f z)

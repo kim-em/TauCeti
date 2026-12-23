@@ -7,41 +7,49 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-spaces, epigraphs, and graphs in an ℓ² product
 
 This file defines the open normal half-space and the open region above the graph of a continuous
-function in `WithLp 2 (ℝ × E)`. These are the model domains used by graph flattening and Sobolev
-trace theory. It also defines the normal graph parametrization `y ↦ (φ y, y)` and records its
-elementary metric properties, and the graph map `v ↦ (v, A v)` of a continuous linear map
-`A : E →L[ℝ] F` into `WithLp 2 (E × F)`.
+function in {forward_lean}`WithLp 2 (ℝ × E)`. These are the model domains used by graph flattening
+and Sobolev trace theory. It also defines the normal graph parametrization
+$`y \mapsto (\varphi y, y)` and records its elementary metric properties, and the graph map
+$`v \mapsto (v, A v)` of a continuous linear map $`A \colon E \to F` into
+{forward_lean}`WithLp 2 (E × F)`.
 
 ## Main declarations
 
-* `TauCeti.normalHalfSpace`: the region above a constant normal coordinate.
-* `TauCeti.preimage_withLpMap_prodMap_id_normalHalfSpace`: maps keeping the normal coordinate
-  preserve each half-space.
-* `TauCeti.normalEpigraph`: the region above the graph of a continuous function.
-* `TauCeti.normalGraphEmbedding`: the normal graph parametrization `y ↦ (φ y, y)`.
-* `TauCeti.frontier_setOf_lt_fst`: the frontier of a continuous epigraph is its graph.
-* `TauCeti.closure_setOfPred_apply_fst_lt_snd`, `TauCeti.closure_setOfPred_snd_lt_apply_fst`: the
-  closures of the strict epigraph and hypograph of a continuous function on `E`, in
-  `WithLp 2 (E × ℝ)`.
-* `LipschitzWith.normalGraphEmbedding`: a `K`-Lipschitz function has a `(K + 1)`-Lipschitz
-  graph parametrization.
-* `ContinuousLinearMap.normalGraphL`: the continuous linear graph map `x ↦ (A x, x)`.
-* `ContinuousLinearMap.injective_normalGraphL`: the linear graph map is injective.
-* `ContinuousLinearMap.range_normalGraphL`: its range is the linear graph of `A`.
-* `LipschitzOnWith.graph`, `LipschitzWith.graph`: a map `K`-Lipschitz on a set, or on the whole
-  space, has a graph parametrization `x ↦ (x, f x)` that is `(K + 1)`-Lipschitz there.
-* `TauCeti.antilipschitzWith_graph`: the graph parametrization `x ↦ (x, f x)` is
-  `1`-antilipschitz.
-* `ContinuousLinearMap.graphL`: the continuous linear graph map `v ↦ (v, A v)` of
-  `A : E →L[ℝ] F`, in every codimension.
-* `ContinuousLinearMap.injective_graphL`, `ContinuousLinearMap.range_graphL`: it is injective,
-  with range the graph `LinearMap.graph A`.
-* `ContinuousLinearMap.mem_range_graphL`: `z` is in that range exactly when `z.snd = A z.fst`.
+* {forward}`TauCeti.normalHalfSpace`: the region above a constant normal coordinate.
+* {forward}`TauCeti.preimage_withLpMap_prodMap_id_normalHalfSpace`: maps keeping the normal
+  coordinate preserve each half-space.
+* {forward}`TauCeti.normalEpigraph`: the region above the graph of a continuous function.
+* {forward}`TauCeti.normalGraphEmbedding`: the normal graph parametrization
+  $`y \mapsto (\varphi y, y)`.
+* {forward}`TauCeti.frontier_setOf_lt_fst`: the frontier of a continuous epigraph is its graph.
+* {forward}`TauCeti.closure_setOfPred_apply_fst_lt_snd`,
+  {forward}`TauCeti.closure_setOfPred_snd_lt_apply_fst`: the closures of the strict epigraph and
+  hypograph of a continuous function on $`E`, in {forward_lean}`WithLp 2 (E × ℝ)`.
+* {forward}`LipschitzWith.normalGraphEmbedding`: a $`K`-Lipschitz function has a
+  $`(K + 1)`-Lipschitz graph parametrization.
+* {forward}`ContinuousLinearMap.normalGraphL`: the continuous linear graph map
+  $`x \mapsto (A x, x)`.
+* {forward}`ContinuousLinearMap.injective_normalGraphL`: the linear graph map is injective.
+* {forward}`ContinuousLinearMap.range_normalGraphL`: its range is the linear graph of $`A`.
+* {forward}`LipschitzOnWith.graph`, {forward}`LipschitzWith.graph`: a map $`K`-Lipschitz on a set,
+  or on the whole space, has a graph parametrization $`x \mapsto (x, f x)` that is
+  $`(K + 1)`-Lipschitz there.
+* {forward}`TauCeti.antilipschitzWith_graph`: the graph parametrization $`x \mapsto (x, f x)` is
+  $`1`-antilipschitz.
+* {forward}`ContinuousLinearMap.graphL`: the continuous linear graph map $`v \mapsto (v, A v)` of
+  a continuous $`\mathbb{R}`-linear map $`A` from $`E` to $`F`, in every codimension.
+* {forward}`ContinuousLinearMap.injective_graphL`, {forward}`ContinuousLinearMap.range_graphL`: it
+  is injective, with range the graph {name}`LinearMap.graph` of $`A`.
+* {forward}`ContinuousLinearMap.mem_range_graphL`: $`z` is in that range exactly when
+  the second component of $`z` equals $`A` applied to its first component.
 -/
 
 public section
@@ -57,7 +65,8 @@ section
 
 variable [TopologicalSpace E]
 
-/-- The open half-space to the right of the normal coordinate `a` in the ℓ² product `ℝ × E`. -/
+/-- The open half-space to the right of the normal coordinate {lean}`a` in the ℓ² product
+$`\mathbb{R} \times E`. -/
 def normalHalfSpace (a : ℝ) : Opens (WithLp 2 (ℝ × E)) :=
   ⟨{x | a < x.fst}, isOpen_lt continuous_const (by fun_prop)⟩
 
@@ -66,12 +75,13 @@ def normalHalfSpace (a : ℝ) : Opens (WithLp 2 (ℝ × E)) :=
 theorem mem_normalHalfSpace (a : ℝ) (x : WithLp 2 (ℝ × E)) :
     x ∈ normalHalfSpace (E := E) a ↔ a < x.fst := Iff.rfl
 
-/-- As a set, the right normal half-space is `{x | a < x.fst}`. -/
+/-- As a set, the right normal half-space is {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}`. -/
 theorem coe_normalHalfSpace (a : ℝ) :
     (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))) = {x | a < x.fst} :=
   Set.ext (mem_normalHalfSpace a)
 
-/-- A map of `ℝ × E` that keeps the normal coordinate preserves each half-space `{a < t}`. -/
+/-- A map of $`\mathbb{R} \times E` that keeps the normal coordinate preserves each half-space
+$`\{a < t\}`. -/
 @[simp]
 theorem preimage_withLpMap_prodMap_id_normalHalfSpace (ψ : E → E) (a : ℝ) :
     WithLp.map 2 (Prod.map (id : ℝ → ℝ) ψ) ⁻¹'
@@ -80,8 +90,8 @@ theorem preimage_withLpMap_prodMap_id_normalHalfSpace (ψ : E → E) (a : ℝ) :
   ext x
   simp
 
-/-- The open region `{x | φ x.snd < x.fst}` above the graph of a continuous function
-`φ : E → ℝ` in the ℓ² product `ℝ × E`. -/
+/-- The open region {lean}`{x : WithLp 2 (ℝ × E) | φ x.snd < x.fst}` above the graph of a continuous
+function $`\varphi : E \to \mathbb{R}` in the ℓ² product $`\mathbb{R} \times E`. -/
 def normalEpigraph (φ : C(E, ℝ)) : Opens (WithLp 2 (ℝ × E)) :=
   ⟨{x | φ x.snd < x.fst}, isOpen_lt (by fun_prop) (by fun_prop)⟩
 
@@ -91,25 +101,25 @@ theorem mem_normalEpigraph (φ : C(E, ℝ)) (x : WithLp 2 (ℝ × E)) :
     x ∈ normalEpigraph φ ↔ φ x.snd < x.fst :=
   Iff.rfl
 
-/-- As a set, the region above the graph is `{x | φ x.snd < x.fst}`. -/
+/-- As a set, the region above the graph is {lean}`{x : WithLp 2 (ℝ × E) | φ x.snd < x.fst}`. -/
 theorem coe_normalEpigraph (φ : C(E, ℝ)) :
     (normalEpigraph φ : Set (WithLp 2 (ℝ × E))) = {x | φ x.snd < x.fst} :=
   Set.ext (mem_normalEpigraph φ)
 
-/-- The region above the graph of a constant function `a` is the half-space `{a < t}`. -/
+/-- The region above the graph of a constant function {lean}`a` is the half-space $`\{a < t\}`. -/
 @[simp]
 theorem normalEpigraph_const (a : ℝ) : normalEpigraph (.const E a) = normalHalfSpace a := by
   ext x
   simp
 
-/-- The region above the graph of `0` is the half-space `{0 < t}`. -/
+/-- The region above the graph of $`0` is the half-space $`\{0 < t\}`. -/
 @[simp]
 theorem normalEpigraph_zero : normalEpigraph (0 : C(E, ℝ)) = normalHalfSpace 0 := by
   rw [← ContinuousMap.const_zero, normalEpigraph_const]
 
 end
 
-/-- The normal graph parametrization `y ↦ (φ y, y)` in `WithLp 2 (ℝ × E)`. -/
+/-- The normal graph parametrization $`y \mapsto (\varphi y, y)` in {lean}`WithLp 2 (ℝ × E)`. -/
 def normalGraphEmbedding (φ : E → ℝ) (y : E) : WithLp 2 (ℝ × E) :=
   WithLp.toLp 2 (φ y, y)
 
@@ -118,7 +128,7 @@ theorem normalGraphEmbedding_apply (φ : E → ℝ) (y : E) :
     normalGraphEmbedding φ y = WithLp.toLp 2 (φ y, y) :=
   (rfl)
 
-/-- The underlying pair of the normal graph parametrization is `(φ y, y)`. -/
+/-- The underlying pair of the normal graph parametrization is {lean}`(φ y, y)`. -/
 @[simp]
 theorem ofLp_normalGraphEmbedding (φ : E → ℝ) (y : E) :
     WithLp.ofLp (normalGraphEmbedding φ y) = (φ y, y) :=
@@ -141,7 +151,7 @@ theorem injective_normalGraphEmbedding (φ : E → ℝ) :
     Function.Injective (normalGraphEmbedding φ) := fun _ _ h ↦ by
   simpa using congrArg WithLp.snd h
 
-/-- The range of the normal graph parametrization is the graph equation `t = φ y`. -/
+/-- The range of the normal graph parametrization is the graph equation $`t = \varphi y`. -/
 theorem range_normalGraphEmbedding (φ : E → ℝ) :
     range (normalGraphEmbedding φ) = {x | x.fst = φ x.snd} := by
   ext x
@@ -150,14 +160,14 @@ theorem range_normalGraphEmbedding (φ : E → ℝ) :
     simp
   · simp [WithLp.ext_iff, Prod.ext_iff, hx.symm]
 
-/-- The normal graph parametrization is `1`-antilipschitz. -/
+/-- The normal graph parametrization is $`1`-antilipschitz. -/
 theorem antilipschitzWith_normalGraphEmbedding [PseudoEMetricSpace E] (φ : E → ℝ) :
     AntilipschitzWith 1 (normalGraphEmbedding φ) := fun x y ↦ by
   simpa only [ENNReal.coe_one, one_mul, normalGraphEmbedding_snd] using
     WithLp.edist_snd_le (normalGraphEmbedding φ x) (normalGraphEmbedding φ y)
 
-/-- A map that is `K`-Lipschitz on a set `s` has a graph parametrization `x ↦ (x, f x)` into the
-`L²` product that is `(K + 1)`-Lipschitz on `s`. -/
+/-- A map that is {lean}`K`-Lipschitz on a set {lean}`s` has a graph parametrization
+$`x \mapsto (x, f x)` into the $`L^2` product that is $`(K + 1)`-Lipschitz on {lean}`s`. -/
 theorem _root_.LipschitzOnWith.graph {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
     {K : ℝ≥0} {f : α → β} {s : Set α} (hf : LipschitzOnWith K f s) :
     LipschitzOnWith (K + 1) (fun x ↦ WithLp.toLp 2 (x, f x)) s := fun x hx y hy ↦ by
@@ -177,19 +187,20 @@ theorem _root_.LipschitzOnWith.graph {α β : Type*} [PseudoEMetricSpace α] [Ps
     _ ≤ K * b + b := add_le_add (hf hx hy) le_rfl
     _ = (K + 1) * b := by rw [add_mul, one_mul]
 
-/-- The graph parametrization `x ↦ (x, f x)` into the `L²` product is `1`-antilipschitz. -/
+/-- The graph parametrization $`x \mapsto (x, f x)` into the $`L^2` product is $`1`-antilipschitz.
+-/
 theorem antilipschitzWith_graph {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
     (f : α → β) : AntilipschitzWith 1 (fun x ↦ WithLp.toLp 2 (x, f x)) := fun x y ↦ by
   simpa using WithLp.edist_fst_le (WithLp.toLp 2 (x, f x)) (WithLp.toLp 2 (y, f y))
 
-/-- A `K`-Lipschitz map has a `(K + 1)`-Lipschitz graph parametrization `x ↦ (x, f x)` into the
-`L²` product. -/
+/-- A {lean}`K`-Lipschitz map has a $`(K + 1)`-Lipschitz graph parametrization $`x \mapsto (x, f x)`
+into the $`L^2` product. -/
 theorem _root_.LipschitzWith.graph {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
     {K : ℝ≥0} {f : α → β} (hf : LipschitzWith K f) :
     LipschitzWith (K + 1) (fun x ↦ WithLp.toLp 2 (x, f x)) :=
   lipschitzOnWith_univ.1 (lipschitzOnWith_univ.2 hf).graph
 
-/-- A `K`-Lipschitz function has a `(K + 1)`-Lipschitz normal graph parametrization. -/
+/-- A {lean}`K`-Lipschitz function has a $`(K + 1)`-Lipschitz normal graph parametrization. -/
 theorem _root_.LipschitzWith.normalGraphEmbedding [PseudoEMetricSpace E] {K : ℝ≥0}
     {φ : E → ℝ} (hφ : LipschitzWith K φ) :
     LipschitzWith (K + 1) (TauCeti.normalGraphEmbedding φ) := by
@@ -208,7 +219,8 @@ theorem _root_.Continuous.normalGraphEmbedding {φ : E → ℝ} (hφ : Continuou
     Continuous (TauCeti.normalGraphEmbedding φ) :=
   (WithLp.prod_continuous_toLp 2 ℝ E).comp (hφ.prodMk continuous_id)
 
-/-- A continuous normal graph is closed in the product `ℝ × E`, represented by `WithLp 2`. -/
+/-- A continuous normal graph is closed in the product $`\mathbb{R} \times E`, represented by
+{lean}`WithLp 2`. -/
 theorem _root_.Continuous.isClosed_range_normalGraphEmbedding {φ : E → ℝ} (hφ : Continuous φ) :
     IsClosed (range (TauCeti.normalGraphEmbedding φ)) := by
   rw [range_normalGraphEmbedding]
@@ -226,8 +238,8 @@ theorem frontier_setOf_lt_fst {γ : E → ℝ} (hγ : Continuous γ) :
   simpa [frontier_Ioi, preimage, sub_pos, sub_eq_zero] using
     (hf.preimage_frontier_eq_frontier_preimage (by fun_prop) (Ioi 0)).symm
 
-/-- The closure of the strict epigraph `{(s, t) | f s < t}` of a continuous function `f` is the
-epigraph `{(s, t) | f s ≤ t}`. -/
+/-- The closure of the strict epigraph {lean}`{(s, t) | f s < t}` of a continuous function {lean}`f`
+is the epigraph {lean}`{(s, t) | f s ≤ t}`. -/
 theorem closure_setOfPred_apply_fst_lt_snd {f : E → ℝ} (hf : Continuous f) :
     closure {x : WithLp 2 (E × ℝ) | f x.fst < x.snd} = {x | f x.fst ≤ x.snd} := by
   refine Subset.antisymm (closure_lt_subset_le (by fun_prop) (by fun_prop)) fun x hx => ?_
@@ -238,8 +250,8 @@ theorem closure_setOfPred_apply_fst_lt_snd {f : E → ℝ} (hf : Continuous f) :
       (by simp [WithLp.ext_iff, Prod.ext_iff])).mono_left nhdsWithin_le_nhds
   · exact (lt_add_of_le_of_pos hx ht :)
 
-/-- The closure of the strict hypograph `{(s, t) | t < f s}` of a continuous function `f` is the
-hypograph `{(s, t) | t ≤ f s}`. -/
+/-- The closure of the strict hypograph $`\{(s, t) \mid t < f(s)\}` of a continuous function
+{lean}`f` is the hypograph $`\{(s, t) \mid t \le f(s)\}`. -/
 theorem closure_setOfPred_snd_lt_apply_fst {f : E → ℝ} (hf : Continuous f) :
     closure {x : WithLp 2 (E × ℝ) | x.snd < f x.fst} = {x | x.snd ≤ f x.fst} := by
   refine Subset.antisymm (closure_lt_subset_le (by fun_prop) (by fun_prop)) fun x hx => ?_
@@ -256,18 +268,19 @@ section Linear
 
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
 
-/-- The continuous linear graph map `x ↦ (A x, x)` associated to `A : E →L[ℝ] ℝ`. -/
+/-- The continuous linear graph map $`x \mapsto (A x, x)` associated to {lean}`A : E →L[ℝ] ℝ`. -/
 def _root_.ContinuousLinearMap.normalGraphL (A : E →L[ℝ] ℝ) :
     E →L[ℝ] WithLp 2 (ℝ × E) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ E).symm.toContinuousLinearMap ∘L
     A.prod (ContinuousLinearMap.id ℝ E)
 
-/-- The continuous linear graph map is the normal graph parametrization of `A`. -/
+/-- The continuous linear graph map is the normal graph parametrization of {lean}`A`. -/
 theorem _root_.ContinuousLinearMap.normalGraphL_apply (A : E →L[ℝ] ℝ) (x : E) :
     A.normalGraphL x = normalGraphEmbedding A x := by
   simp [ContinuousLinearMap.normalGraphL, normalGraphEmbedding_apply]
 
-/-- As a function, the continuous linear graph map is the normal graph parametrization of `A`. -/
+/-- As a function, the continuous linear graph map is the normal graph parametrization of {lean}`A`.
+-/
 @[simp]
 theorem _root_.ContinuousLinearMap.coe_normalGraphL (A : E →L[ℝ] ℝ) :
     ⇑A.normalGraphL = normalGraphEmbedding A :=
@@ -288,8 +301,8 @@ theorem _root_.ContinuousLinearMap.range_normalGraphL (A : E →L[ℝ] ℝ) :
 
 variable {F : Type*} [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
 
-/-- The continuous linear graph map `v ↦ (v, A v)` of `A : E →L[ℝ] F`, into the Euclidean
-product `WithLp 2 (E × F)`. -/
+/-- The continuous linear graph map $`v \mapsto (v, A v)` of {lean}`A : E →L[ℝ] F`, into the
+Euclidean product {lean}`WithLp 2 (E × F)`. -/
 def _root_.ContinuousLinearMap.graphL (A : E →L[ℝ] F) : E →L[ℝ] WithLp 2 (E × F) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ E F).symm.toContinuousLinearMap ∘L
     (ContinuousLinearMap.id ℝ E).prod A
@@ -304,7 +317,7 @@ theorem _root_.ContinuousLinearMap.injective_graphL (A : E →L[ℝ] F) :
     Function.Injective A.graphL := fun _ _ h ↦ by
   simpa using congrArg WithLp.fst h
 
-/-- The range of the continuous linear graph map is the graph of `A`, transported to the
+/-- The range of the continuous linear graph map is the graph of {lean}`A`, transported to the
 Euclidean product. -/
 theorem _root_.ContinuousLinearMap.range_graphL (A : E →L[ℝ] F) :
     LinearMap.range A.graphL.toLinearMap =
@@ -313,7 +326,7 @@ theorem _root_.ContinuousLinearMap.range_graphL (A : E →L[ℝ] F) :
   simp [LinearMap.mem_graph_iff, WithLp.ext_iff, Prod.ext_iff, eq_comm]
 
 /-- A point of the Euclidean product lies in the range of the continuous linear graph map exactly
-when its second coordinate is `A` of its first. -/
+when its second coordinate is {lean}`A` of its first. -/
 theorem _root_.ContinuousLinearMap.mem_range_graphL (A : E →L[ℝ] F) {z : WithLp 2 (E × F)} :
     z ∈ LinearMap.range A.graphL.toLinearMap ↔ z.snd = A z.fst := by
   simp [A.range_graphL, LinearMap.mem_graph_iff]

@@ -7,49 +7,55 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Topology.Algebra.Module.Equiv.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the endpoint norms of a complex interpolation couple
 
-The complex method is an exact interpolation functor of exponent `θ`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_map_le`). Consequently, if isomorphisms `e₀`,
-`e₁` of the endpoints multiply norms by constants `a, b > 0`, the induced isomorphism of the
-complex interpolation spaces multiplies norms by exactly `a ^ (1 - θ) * b ^ θ`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv_eq_mul`): exactness gives the upper
-bound for the isomorphism and, applied to its inverse, the lower bound. The case `a = b = 1` is
-`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv`.
+The complex method is an exact interpolation functor of exponent $`\theta`
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_map_le`). Consequently, if isomorphisms
+$`e_0`, $`e_1` of the endpoints multiply norms by constants $`a, b > 0`, the induced isomorphism of
+the complex interpolation spaces multiplies norms by exactly $`a^{1 - \theta} \cdot b^{\theta}`
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv_eq_mul`): exactness gives the
+upper bound for the isomorphism and, applied to its inverse, the lower bound. The case $`a = b = 1`
+is {name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv`.
 
-Applied to the identity of `X₀` and to multiplication by a unit `c` on `X₁`, this compares a couple
-`C` with the couple `C.smulSnd c`, whose second endpoint norm is multiplied by `‖c‖`
-(`TauCeti.CompatibleCouple.smulSnd`). The isomorphism
-`TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv` of their complex interpolation spaces
-fixes every element of the common ambient space
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.sumSpaceEmbed_toSum_smulSndEquiv`), and multiplies
-the interpolation norm by `‖c‖ ^ θ`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_smulSndEquiv`).
+Applied to the identity of $`X_0` and to multiplication by a unit $`c` on $`X_1`, this compares a
+couple $`C` with the couple {name}`TauCeti.CompatibleCouple.smulSnd` of $`C` and $`c`, whose second
+endpoint norm is multiplied by $`\|c\|` ({name}`TauCeti.CompatibleCouple.smulSnd`). The isomorphism
+{forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv` of their complex interpolation
+spaces fixes every element of the common ambient space
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.sumSpaceEmbed_toSum_smulSndEquiv`), and
+multiplies the interpolation norm by $`\|c\|^{\theta}`
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_smulSndEquiv`).
 
-For the couple `(X, X)`, whose interpolation norm is the norm of `X`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl`), rescaling the second endpoint norm by
-`‖c‖` therefore gives the interpolation norm `‖c‖ ^ θ ‖z‖`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`). Doubling the second endpoint
-norm of `(ℂ, ℂ)` gives `2 ^ θ |z|`, not `2 ^ (1 - θ) |z|`: the weight of the second endpoint
-is `θ`.
+For the couple $`(X, X)`, whose interpolation norm is the norm of $`X`
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl`), rescaling the second endpoint norm
+by $`\|c\|` therefore gives the interpolation norm $`\|c\|^{\theta} \|z\|`
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`). Doubling the second
+endpoint norm of $`(\mathbb{C}, \mathbb{C})` gives $`2^{\theta} |z|`, not $`2^{1 - \theta} |z|`: the
+weight of the second endpoint is $`\theta`.
 
 ## Main results
 
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv_eq_mul`: endpoint isomorphisms
-  multiplying norms by `a` and `b` induce an isomorphism multiplying norms by `a ^ (1 - θ) * b ^ θ`.
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv`: the isomorphism
-  `[X₀, X₁]_θ ≃ [X₀, c X₁]_θ`, with `norm_smulSndEquiv` and
-  `sumSpaceEmbed_toSum_smulSndEquiv`.
-* `TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`: the interpolation norm of the
-  couple `(X, X)` with second endpoint norm multiplied by `‖c‖` is `‖c‖ ^ θ` times the norm of
-  `X`.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_mapEquiv_eq_mul`: endpoint isomorphisms
+  multiplying norms by $`a` and $`b` induce an isomorphism multiplying norms by
+  $`a^{1 - \theta} \cdot b^{\theta}`.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv`: the isomorphism
+  $`[X_0, X_1]_{\theta} \simeq [X_0, c X_1]_{\theta}`, with
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_smulSndEquiv)}`norm_smulSndEquiv`
+  and
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.sumSpaceEmbed_toSum_smulSndEquiv)}`sumSpaceEmbed_toSum_smulSndEquiv`.
+* {forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`: the interpolation norm
+  of the couple $`(X, X)` with second endpoint norm multiplied by $`\|c\|` is $`\|c\|^{\theta}`
+  times the norm of $`X`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
-  Springer, 1976, §4.1 (Theorem 4.1.2: the complex method is exact of exponent `θ`).
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
+  Springer, 1976, §4.1 (Theorem 4.1.2: the complex method is exact of exponent $`\theta`).
 -/
 
 public noncomputable section
@@ -74,9 +80,10 @@ variable {Y₀ Y₁ W : Type*} [NormedAddCommGroup Y₀] [NormedSpace ℂ Y₀] 
   {hsymm : ∀ y : D.inter,
     C.fstToSum (e₀.symm (D.interFst y)) = C.sndToSum (e₁.symm (D.interSnd y))}
 
-/-- **Endpoint isomorphisms that rescale norms.** If the endpoint isomorphisms satisfy
-`‖e₀ x‖ = a ‖x‖` and `‖e₁ x‖ = b ‖x‖` with `a, b > 0`, the induced isomorphism of complex
-interpolation spaces satisfies `‖e u‖_θ = a ^ (1 - θ) * b ^ θ * ‖u‖_θ`. -/
+/-- *Endpoint isomorphisms that rescale norms.* If the endpoint isomorphisms satisfy
+$`\|e_0 x\| = a \|x\|` and $`\|e_1 x\| = b \|x\|` with $`a, b > 0`, the induced isomorphism of
+complex interpolation spaces satisfies $`\|e(u)\|_\theta = a^{1 - \theta} b^{\theta} \|u\|_\theta`.
+-/
 theorem norm_mapEquiv_eq_mul {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h₀ : ∀ x, ‖e₀ x‖ = a * ‖x‖)
     (h₁ : ∀ x, ‖e₁ x‖ = b * ‖x‖) (u : C.ComplexMethodSpace θ) :
     ‖mapEquiv θ e₀ e₁ h hsymm u‖ = a ^ (1 - θ) * b ^ θ * ‖u‖ := by
@@ -122,17 +129,20 @@ private theorem smulSnd_compat_symm (y : (C.smulSnd c).inter) :
 
 variable (θ : ℝ)
 
-/-- The isomorphism `[X₀, X₁]_θ ≃L[ℂ] [X₀, c X₁]_θ` of the complex interpolation spaces of a
-couple `C` and of the couple `C.smulSnd c`, whose second endpoint norm is multiplied by `‖c‖`. It
-is induced by the identity of `X₀` and multiplication by `c` on `X₁`, so it fixes the element of
-the ambient space (`sumSpaceEmbed_toSum_smulSndEquiv`), and it multiplies the interpolation norm by
-`‖c‖ ^ θ` (`norm_smulSndEquiv`). -/
+/-- The isomorphism
+{lean}`C.ComplexMethodSpace θ ≃L[ℂ] (C.smulSnd c).ComplexMethodSpace θ`
+(that is, $`[X_0, X_1]_\theta \simeq_{L[\mathbb{C}]} [X_0, c X_1]_\theta`) of the complex
+interpolation spaces of a couple {lean}`C` and of the couple {lean}`C.smulSnd c`, whose second
+endpoint norm is multiplied by $`\|c\|`. It is induced by the identity of {lean}`X₀` and
+multiplication by {lean}`c` on {lean}`X₁`, so it fixes the element of the ambient space
+({forward}`sumSpaceEmbed_toSum_smulSndEquiv`), and it multiplies the
+interpolation norm by $`\|c\|^{\theta}` ({forward}`norm_smulSndEquiv`). -/
 def smulSndEquiv : C.ComplexMethodSpace θ ≃L[ℂ] (C.smulSnd c).ComplexMethodSpace θ :=
   mapEquiv θ (.refl ℂ X₀) (.smulLeft c) (smulSnd_compat C c) (smulSnd_compat_symm C c)
 
 variable {θ}
 
-/-- The isomorphism `smulSndEquiv` fixes the element of the common ambient space. -/
+/-- The isomorphism {name}`smulSndEquiv` fixes the element of the common ambient space. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_smulSndEquiv (u : C.ComplexMethodSpace θ) :
     (C.smulSnd c).sumSpaceEmbed (toSum (smulSndEquiv C c θ u)) = C.sumSpaceEmbed (toSum u) := by
@@ -141,7 +151,7 @@ theorem sumSpaceEmbed_toSum_smulSndEquiv (u : C.ComplexMethodSpace θ) :
   rw [← hx]
   simp
 
-/-- The inverse of `smulSndEquiv` fixes the element of the common ambient space. -/
+/-- The inverse of {name}`smulSndEquiv` fixes the element of the common ambient space. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_smulSndEquiv_symm (v : (C.smulSnd c).ComplexMethodSpace θ) :
     C.sumSpaceEmbed (toSum ((smulSndEquiv C c θ).symm v)) =
@@ -149,8 +159,8 @@ theorem sumSpaceEmbed_toSum_smulSndEquiv_symm (v : (C.smulSnd c).ComplexMethodSp
   conv_rhs => rw [← (smulSndEquiv C c θ).apply_symm_apply v]
   rw [sumSpaceEmbed_toSum_smulSndEquiv]
 
-/-- **Rescaling the second endpoint norm.** Multiplying the norm of the second endpoint by `‖c‖`
-multiplies the interpolation norm of exponent `θ` by `‖c‖ ^ θ`. -/
+/-- *Rescaling the second endpoint norm.* Multiplying the norm of the second endpoint by $`\|c\|`
+multiplies the interpolation norm of exponent {lean}`θ` by $`\|c\|^{\theta}`. -/
 theorem norm_smulSndEquiv (u : C.ComplexMethodSpace θ) :
     ‖smulSndEquiv C c θ u‖ = ‖(c : ℂ)‖ ^ θ * ‖u‖ := by
   rw [smulSndEquiv]
@@ -158,10 +168,10 @@ theorem norm_smulSndEquiv (u : C.ComplexMethodSpace θ) :
     one_pos (norm_pos_iff.2 c.ne_zero) (fun x => by simp)
     (fun x => by simp [Units.smul_def, norm_smul]) u
 
-/-- **The diagonal couple with a rescaled second endpoint.** For the couple `(X, X)` with the norm
-of the second endpoint multiplied by `‖c‖`, the interpolation norm of exponent `θ` of an element
-`z` of `X` is `‖c‖ ^ θ * ‖z‖`. For instance, doubling the second endpoint norm of `(ℂ, ℂ)` gives
-`2 ^ θ |z|`. -/
+/-- *The diagonal couple with a rescaled second endpoint.* For the couple $`(X, X)` with the norm of
+the second endpoint multiplied by $`\|c\|`, the interpolation norm of exponent {lean}`θ` of an
+element $`z` of {lean}`X` is $`\|c\|^{\theta} \cdot \|z\|`. For instance, doubling the second
+endpoint norm of $`(\mathbb{C}, \mathbb{C})` gives $`2^{\theta} |z|`. -/
 theorem norm_refl_smulSnd {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
     (u : ((refl ℂ X).smulSnd c).ComplexMethodSpace θ) :
     ‖u‖ = ‖(c : ℂ)‖ ^ θ * ‖((refl ℂ X).smulSnd c).sumSpaceEmbed (toSum u)‖ := by

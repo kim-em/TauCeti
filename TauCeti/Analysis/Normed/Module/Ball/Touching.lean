@@ -9,26 +9,29 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.LocalExtr
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls touching a level set at a local maximum
 
-Near a local maximum `x` of a function `u : E → ℝ` that is continuous near `x` but not constant
-near `x`, some closed ball lies in any prescribed neighbourhood of `x`, has `u` strictly below
-`u x` in its interior, and touches the level set `{u = u x}` at a point `x₀` of its sphere that
-is again a local maximum. The ball is the largest one, about a point `x₂` near `x` with
-`u x₂ ≠ u x`, whose interior misses the level set. A strong maximum principle follows once a
-boundary-point lemma rules out such a touching ball
-(`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`).
+Near a local maximum $`x` of a function $`u : E \to \mathbb{R}` that is continuous near $`x` but not
+constant near $`x`, some closed ball lies in any prescribed neighbourhood of $`x`, has $`u` strictly
+below $`u(x)` in its interior, and touches the level set $`\{u = u(x)\}` at a point $`x_0` of its
+sphere that is again a local maximum. The ball is the largest one, about a point $`x_2` near $`x`
+with $`u x_2 \ne u x`, whose interior misses the level set. A strong maximum principle follows once
+a boundary-point lemma rules out such a touching ball
+({forward}`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`).
 
 ## Main declarations
 
-* `TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`: a function continuous near a local
-  maximum, which admits no touching ball as above, is constant near the maximum.
+* {forward}`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`: a function continuous near a
+  local maximum, which admits no touching ball as above, is constant near the maximum.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   proof of Theorem 3.5.
 -/
 
@@ -40,10 +43,11 @@ open Filter Metric Set Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
 
-/-- **Touching balls at a local maximum.** Let `u` be continuous near a local maximum `x`, and let
-`s` be a neighbourhood of `x`. Suppose that no closed ball `closedBall y R ⊆ s` with `0 < R` has
-`u < u x₀` on `ball y R` for a point `x₀ = y + R • e` of its sphere at which `u` has a local
-maximum with value `u x`. Then `u` is constant near `x`. -/
+/-- *Touching balls at a local maximum.* Let {lean}`u` be continuous near a local maximum {lean}`x`,
+and let {lean}`s` be a neighbourhood of {lean}`x`. Suppose that no closed ball
+$`\operatorname{closedBall}(y, R) \subseteq s` with $`0 < R` has $`u < u x_0` on
+$`\operatorname{ball}(y, R)` for a point $`x_0 = y + R \cdot e` of its sphere at which {lean}`u` has
+a local maximum with value {lean}`u x`. Then {lean}`u` is constant near {lean}`x`. -/
 theorem eventually_eq_of_isLocalMax_of_forall_not_lt_ball {u : E → ℝ} {x : E} {s : Set E}
     (hs : s ∈ 𝓝 x) (hcont : ∀ᶠ y in 𝓝 x, ContinuousAt u y) (hmax : IsLocalMax u x)
     (H : ∀ (y e : E) (R : ℝ), 0 < R → ‖e‖ = 1 → closedBall y R ⊆ s →

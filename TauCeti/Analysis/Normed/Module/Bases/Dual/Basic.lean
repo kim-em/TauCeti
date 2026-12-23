@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.Bases.Reflexive
 public import TauCeti.Analysis.Normed.Module.Bases.Map
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
+set_option doc.verso true
+
 /-!
 # The dual basic sequence of a Schauder basis
 
@@ -28,7 +30,7 @@ be real or complex.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 3, duality of bases.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 3, duality of bases.
 -/
 
 public section

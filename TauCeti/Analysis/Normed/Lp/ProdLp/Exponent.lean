@@ -9,11 +9,13 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso true
+
 /-!
 # Changing the exponent of a two-factor product
 
 The counting-measure product norm decreases as the exponent increases. In the reverse
-direction the change costs at most `2 ^ (1 / p.toReal - 1 / q.toReal)` for `p ≤ q`.
+direction the change costs at most $`2^{1/p - 1/q}` for $`p \le q`.
 These comparisons include the infinite exponent, whose reciprocal is zero, and apply to
 products of two different seminormed groups, even for positive exponents below one.
 They give the distortion estimates used when comparing mixed product norms.
@@ -51,7 +53,7 @@ theorem prod_norm_toLp_ofLp_le (hp : p ≠ 0) (hpq : p ≤ q) (x : WithLp p (E �
 
 /-- Decreasing the exponent of a two-factor product costs at most the dimension factor.
 The reciprocal of the infinite exponent is interpreted as zero. The statement and proof follow
-the indexed-product comparison `PiLp.norm_toLp_ofLp_le_card_rpow_mul_norm`. -/
+the indexed-product comparison {name}`PiLp.norm_toLp_ofLp_le_card_rpow_mul_norm`. -/
 theorem prod_norm_toLp_ofLp_le_two_rpow_mul_norm (hp : p ≠ 0) (hpq : p ≤ q)
     (x : WithLp q (E × F)) :
     ‖toLp p (ofLp x)‖ ≤ 2 ^ (1 / p.toReal - 1 / q.toReal) * ‖x‖ := by

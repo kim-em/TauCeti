@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous algebraic operations on `Lᵖ` products for every exponent
+# Continuous algebraic operations on $`L^p` products for every exponent
 
-For every exponent `p`, including `p < 1` where `PiLp p β` carries no normed structure, the
-topology, the additive group and the scalar actions of `PiLp p β` are those of `Π i, β i`. So
-`PiLp p β` has continuous addition, negation, subtraction or scalar multiplication (jointly
-or for a fixed scalar), and is a topological additive group, as soon as every factor does or is.
-The instances are pulled back along `PiLp.homeomorph p β`, or along
-`PiLp.continuousLinearEquiv p ℤ β`, a continuous additive
-equivalence with `Π i, β i`. Continuous subtraction is checked coordinatewise instead, since
-Mathlib has no `ContinuousSub` instance on `Π i, β i`.
+For every exponent $`p`, including $`p < 1` where {forward_lean}`PiLp p β` carries no normed
+structure, the topology, the additive group and the scalar actions of {forward_lean}`PiLp p β` are
+those of $`\Pi i, \beta i`. So {forward_lean}`PiLp p β` has continuous addition, negation,
+subtraction or scalar multiplication (jointly or for a fixed scalar), and is a topological additive
+group, as soon as every factor does or is. The instances are pulled back along
+{name}`PiLp.homeomorph` for $`p` and $`β`, or along
+{forward_lean}`PiLp.continuousLinearEquiv p ℤ β`, a continuous additive equivalence with
+$`\Pi i, \beta i`. Continuous subtraction is checked coordinatewise
+instead, since Mathlib has no {name}`ContinuousSub` instance on $`\Pi i, \beta i`.
 
-All these classes are propositions, so for `1 ≤ p` and normed factors these instances form no
-diamond with the ones coming from the normed structure on `PiLp p β`.
+All these classes are propositions, so for $`1 \le p` and normed factors these instances form no
+diamond with the ones coming from the normed structure on {forward_lean}`PiLp p β`.
 -/
 
 public section
@@ -35,26 +39,26 @@ section AddCommGroup
 
 variable [∀ i, AddCommGroup (β i)]
 
-/-- For every exponent, a product `PiLp p β` of spaces with continuous addition has continuous
+/-- For every exponent, a product {lean}`PiLp p β` of spaces with continuous addition has continuous
 addition. -/
 instance instContinuousAdd [∀ i, ContinuousAdd (β i)] : ContinuousAdd (PiLp p β) :=
   (PiLp.continuousLinearEquiv p ℤ β).toHomeomorph.isInducing.continuousAdd
     (PiLp.continuousLinearEquiv p ℤ β)
 
-/-- For every exponent, a product `PiLp p β` of spaces with continuous negation has continuous
+/-- For every exponent, a product {lean}`PiLp p β` of spaces with continuous negation has continuous
 negation. -/
 instance instContinuousNeg [∀ i, ContinuousNeg (β i)] : ContinuousNeg (PiLp p β) :=
   (PiLp.homeomorph p β).isInducing.continuousNeg fun x ↦ WithLp.ofLp_neg p x
 
-/-- For every exponent, a product `PiLp p β` of spaces with continuous subtraction has continuous
-subtraction. -/
+/-- For every exponent, a product {lean}`PiLp p β` of spaces with continuous subtraction has
+continuous subtraction. -/
 instance instContinuousSub [∀ i, ContinuousSub (β i)] : ContinuousSub (PiLp p β) where
   continuous_sub := continuous_induced_rng.2 <| continuous_pi fun i ↦ by
     simpa only [Function.comp_apply, WithLp.ofLp_sub, Pi.sub_apply, Pi.sub_def] using
       ((PiLp.continuous_apply p β i).comp continuous_fst).sub
         ((PiLp.continuous_apply p β i).comp continuous_snd)
 
-/-- For every exponent, a product `PiLp p β` of topological additive groups is a topological
+/-- For every exponent, a product {lean}`PiLp p β` of topological additive groups is a topological
 additive group. -/
 instance instIsTopologicalAddGroup [∀ i, IsTopologicalAddGroup (β i)] :
     IsTopologicalAddGroup (PiLp p β) :=
@@ -63,13 +67,13 @@ instance instIsTopologicalAddGroup [∀ i, IsTopologicalAddGroup (β i)] :
 
 end AddCommGroup
 
-/-- For every exponent, a product `PiLp p β` of spaces on which `R` acts by continuous maps is a
-space on which `R` acts by continuous maps. -/
+/-- For every exponent, a product {lean}`PiLp p β` of spaces on which {lean}`R` acts by continuous
+maps is a space on which {lean}`R` acts by continuous maps. -/
 instance instContinuousConstSMul {R : Type*} [∀ i, SMul R (β i)]
     [∀ i, ContinuousConstSMul R (β i)] : ContinuousConstSMul R (PiLp p β) :=
   (PiLp.homeomorph p β).isInducing.continuousConstSMul id fun {c x} ↦ WithLp.ofLp_smul p c x
 
-/-- For every exponent, scalar multiplication on `PiLp p β` is jointly continuous when it
+/-- For every exponent, scalar multiplication on {lean}`PiLp p β` is jointly continuous when it
 is jointly continuous on each factor. -/
 instance instContinuousSMul {R : Type*} [TopologicalSpace R] [∀ i, SMul R (β i)]
     [∀ i, ContinuousSMul R (β i)] : ContinuousSMul R (PiLp p β) :=

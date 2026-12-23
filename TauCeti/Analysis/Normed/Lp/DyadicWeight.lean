@@ -8,27 +8,31 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monotonicity of dyadically weighted `ℓ^q` sequences
+# Monotonicity of dyadically weighted $`\mathcal{l}^q` sequences
 
-This file records monotonicity of `Memℓp` for real sequences weighted by powers `2 ^ (s * j)` of
-dyadic scales.
+This file records monotonicity of {name}`Memℓp` for real sequences weighted by powers
+$`2^{s \cdot j}` of dyadic scales.
 
 ## Main declarations
 
-* `Memℓp.two_rpow_mul_mono` and `Memℓp.two_rpow_mul_of_lt`: for a real sequence `a`,
-  `(2^{js} aⱼ)ⱼ ∈ ℓ^q` implies `(2^{js'} aⱼ)ⱼ ∈ ℓ^{q'}` when `s' ≤ s` and `q ≤ q'`, or when
-  `s' < s` and `q' ≠ 0`; the monotonicity of the Besov scale, both on Euclidean space and on the
-  torus, is this statement for `aⱼ = ‖Δⱼ u‖_p`.
+* {forward}`Memℓp.two_rpow_mul_mono` and {forward}`Memℓp.two_rpow_mul_of_lt`: for a real sequence
+  $`a`, $`(2^{js} a_j)_j \in \mathcal{l}^q` implies $`(2^{js'} a_j)_j \in \mathcal{l}^{q'}` when
+  $`s' \le s` and $`q \le q'`, or when $`s' < s` and $`q' \ne 0`; the monotonicity of the Besov
+  scale, both on Euclidean space and on the torus, is this statement for $`a_j = \|\Delta_j u\|_p`.
 -/
 
 public section
 
 open scoped ENNReal
 
-/-- **Monotonicity of dyadically weighted sequences.** If `(2^{js} aⱼ)ⱼ ∈ ℓ^q` for a real sequence
-`a`, then `(2^{js'} aⱼ)ⱼ ∈ ℓ^{q'}` for `s' ≤ s` and `q ≤ q'`. -/
+/-- *Monotonicity of dyadically weighted sequences.* If $`(2^{js} a_j)_j \in \mathcal{l}^q` for a
+real sequence {lean}`a`, then $`(2^{js'} a_j)_j \in \mathcal{l}^{q'}` for $`s' \le s` and
+$`q \le q'`. -/
 theorem Memℓp.two_rpow_mul_mono {a : ℕ → ℝ} {s s' : ℝ} {q q' : ℝ≥0∞}
     (h : Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * a j) q) (hs : s' ≤ s) (hq : q ≤ q') :
     Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s' * j) * a j) q' := by
@@ -38,9 +42,9 @@ theorem Memℓp.two_rpow_mul_mono {a : ℕ → ℝ} {s s' : ℝ} {q q' : ℝ≥0
   gcongr
   exact one_le_two
 
-/-- **Strict monotonicity of dyadically weighted sequences.** If `(2^{js} aⱼ)ⱼ ∈ ℓ^q` for a real
-sequence `a`, then `(2^{js'} aⱼ)ⱼ ∈ ℓ^{q'}` for `s' < s`, every `q` and every `q' ≠ 0`: the
-weighted sequence for `s'` decays geometrically. -/
+/-- *Strict monotonicity of dyadically weighted sequences.* If $`(2^{js} a_j)_j \in \mathcal{l}^q`
+for a real sequence {lean}`a`, then $`(2^{js'} a_j)_j \in \mathcal{l}^{q'}` for $`s' < s`, every
+{lean}`q` and every $`q' \ne 0`: the weighted sequence for {lean}`s'` decays geometrically. -/
 theorem Memℓp.two_rpow_mul_of_lt {a : ℕ → ℝ} {s s' : ℝ} {q q' : ℝ≥0∞}
     (h : Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * a j) q) (hs : s' < s) (hq' : q' ≠ 0) :
     Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (s' * j) * a j) q' := by

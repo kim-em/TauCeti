@@ -12,30 +12,39 @@ import Mathlib.Analysis.Normed.Group.Submodule
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded boundary traces and Calderón's density lemma in the complex method
 
-This file proves Bergh–Löfström §4.2 (Lemmas 4.2.1 and 4.2.3, Theorem 4.2.2 (a)) for `[X₀, X₁]_θ`:
-* **Bounded-boundary formulation:** relaxing `C₀(ℝ, X_j)` boundary decay to `ℝ →ᵇ X_j`
-  (`CompatibleCouple.IsBoundedStripFunction`) leaves `[X₀, X₁]_θ` and its quotient norm unchanged.
-* **Calderón's density lemma:** for a Banach couple `(X₀, X₁)`, `elementaryStripTraces` (the span
-  of `z ↦ exp (δ z² + ω z) x`, `δ > 0`, `ω : ℝ`, `x ∈ X₀ ∩ X₁`) is dense in `stripTraces`, so
-  `X₀ ∩ X₁` is dense in `[X₀, X₁]_θ`, feeding endpoint identifications and regularization.
-* **Maps from elementary traces:** a continuous linear map `L` of the ambient spaces restricts to
-  a map `[X₀, X₁]_θ → [Y₀, Y₁]_θ` of norm at most `K` as soon as every elementary admissible
-  function `G` is matched by a bounded-boundary strip function with value `L (G θ)` at `θ` and
-  traces of norm at most `K ‖G‖`
-  (`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_map_of_forall_elementaryStripTraces`). This
-  is the density and extension step of Stein's interpolation theorem for analytic families defined
-  on `X₀ ∩ X₁`: it reduces the theorem to elementary admissible functions, for which the caller
-  constructs and bounds the strip functions.
+This file proves Bergh–Löfström §4.2 (Lemmas 4.2.1 and 4.2.3, Theorem 4.2.2 (a)) for
+$`[X_0, X_1]_{\theta}`:
+* *Bounded-boundary formulation:* relaxing $`C_0(\mathbb{R}, X_j)` boundary decay to bounded
+  continuous functions $`\mathbb{R} \to X_j`
+  ({name (full := TauCeti.CompatibleCouple.IsBoundedStripFunction)}`CompatibleCouple.IsBoundedStripFunction`)
+  leaves $`[X_0, X_1]_{\theta}` and its quotient norm unchanged.
+* *Calderón's density lemma:* for a Banach couple $`(X_0, X_1)`,
+  {forward (full := TauCeti.CompatibleCouple.elementaryStripTraces)}`elementaryStripTraces` (the
+  span of $`z \mapsto \exp(\delta z^2 + \omega z)\, x`, $`\delta > 0`, $`\omega : \mathbb{R}`,
+  $`x \in X_0 \cap X_1`) is dense in
+  {name (full := TauCeti.CompatibleCouple.stripTraces)}`stripTraces`, so $`X_0 \cap X_1` is dense in
+  $`[X_0, X_1]_{\theta}`, feeding endpoint identifications and regularization.
+* *Maps from elementary traces:* a continuous linear map $`L` of the ambient spaces restricts to a
+  map $`[X_0, X_1]_{\theta} \to [Y_0, Y_1]_{\theta}` of norm at most $`K` as soon as every
+  elementary admissible function $`G` is matched by a bounded-boundary strip function with value
+  $`L(G(\theta))` at $`\theta` and traces of norm at most $`K \|G\|`
+  ({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.exists_map_of_forall_elementaryStripTraces`).
+  This is the density and extension step of Stein's interpolation theorem for analytic families
+  defined on $`X_0 \cap X_1`: it reduces the theorem to elementary admissible functions, for which
+  the caller constructs and bounds the strip functions.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190, §§3–6.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.2.
 -/
 
 public noncomputable section
@@ -56,8 +65,8 @@ variable {X₀ X₁ V : Type*}
 namespace ComplexMethodSpace
 variable {C} {θ : ℝ}
 
-/-- **Bergh–Löfström, Lemma 4.2.1.** An element of `X₀ + X₁` belongs to `[X₀, X₁]_θ` (`0 ≤ θ ≤ 1`)
-iff it is `F θ` for a bounded-boundary strip function `F`. -/
+/-- *Bergh–Löfström, Lemma 4.2.1.* An element of $`X_0 + X_1` belongs to $`[X_0, X_1]_{\theta}`
+($`0 \le \theta \le 1`) iff it is $`F \theta` for a bounded-boundary strip function {name}`F`. -/
 theorem exists_toSum_eq_iff_isBoundedStripFunction (hθ : θ ∈ Icc 0 1) {u : C.SumSpace} :
     (∃ v : C.ComplexMethodSpace θ, toSum v = u) ↔
       ∃ F g, C.IsBoundedStripFunction F g ∧ F θ = u := by
@@ -67,8 +76,8 @@ theorem exists_toSum_eq_iff_isBoundedStripFunction (hθ : θ ∈ Icc 0 1) {u : C
   obtain ⟨g', hg', -⟩ := hF.exists_isStripFunction_stripGaussian_smul_and_norm_le one_pos θ
   exact ⟨_, g', hg', by simp⟩
 
-/-- **Bergh–Löfström, Lemma 4.2.1.** For `0 ≤ θ ≤ 1`, the quotient norm on `[X₀, X₁]_θ` coincides
-with the infimum over bounded-boundary strip functions. -/
+/-- *Bergh–Löfström, Lemma 4.2.1.* For $`0 \le \theta \le 1`, the quotient norm on
+$`[X_0, X_1]_{\theta}` coincides with the infimum over bounded-boundary strip functions. -/
 theorem norm_lt_iff_exists_isBoundedStripFunction (hθ : θ ∈ Icc 0 1) {u : C.ComplexMethodSpace θ}
     {r : ℝ} : ‖u‖ < r ↔ ∃ F g, C.IsBoundedStripFunction F g ∧ toSum u = F θ ∧ ‖g‖ < r := by
   refine ⟨fun hr => ?_, fun ⟨_, _, hF, hu, hg⟩ =>
@@ -83,8 +92,8 @@ end ComplexMethodSpace
 /-! ### Calderón's density lemma (Bergh–Löfström, Lemma 4.2.3) -/
 
 section ElementaryTraces
-/-- The continuous linear map sending `x ∈ X₀ ∩ X₁` to the admissible boundary trace of
-`z ↦ exp (δ z² + ω z) x` (`δ > 0`, `ω : ℝ`). -/
+/-- The continuous linear map sending $`x \in X_0 \cap X_1` to the admissible boundary trace of
+$`z \mapsto \exp(\delta z^2 + \omega z)\, x` ($`\delta > 0`, $`\omega : \mathbb{R}`). -/
 def expGaussianTrace {δ : ℝ} (hδ : 0 < δ) (ω : ℝ) : C.inter →L[ℂ] C.stripTraces :=
   exp (-((ω : ℂ) ^ 2 / (4 * δ))) • C.gaussianTrace hδ (-ω / (2 * δ))
 
@@ -99,7 +108,7 @@ def expGaussianTrace {δ : ℝ} (hδ : 0 < δ) (ω : ℝ) : C.inter →L[ℂ] C.
   simp [expGaussianTrace, smul_smul, exp_mul_sq_add_mul (ofReal_ne_zero.2 hδ.ne'),
     neg_div, sub_neg_eq_add]
 
-/-- Sharp boundary-trace norm bound on `C.expGaussianTrace hδ ω x`. -/
+/-- Sharp boundary-trace norm bound on {lean}`C.expGaussianTrace hδ ω x`. -/
 theorem norm_expGaussianTrace_le {δ : ℝ} (hδ : 0 < δ) (ω : ℝ) (x : C.inter) :
     ‖C.expGaussianTrace hδ ω x‖ ≤ max ‖C.interFst x‖ (Real.exp (δ + ω) * ‖C.interSnd x‖) := by
   rw [← Submodule.norm_coe]
@@ -127,8 +136,9 @@ theorem stripEval_expGaussianTrace {δ : ℝ} (hδ : 0 < δ) (ω : ℝ) (x : C.i
       map_smul, ComplexMethodSpace.toSum_ofInter hθ]
   · simp [ComplexMethodSpace.eq_zero_of_notMem hθ]
 
-/-- The submodule of `C.stripTraces` spanned over `ℂ` by `C.expGaussianTrace hδ ω x`
-(`δ > 0`, `ω : ℝ`, `x : C.inter`). -/
+/-- The submodule of {lean}`C.stripTraces` spanned over $`\mathbb{C}` by
+{lean}`fun (δ : ℝ) (hδ : 0 < δ) (ω : ℝ) (x : C.inter) => C.expGaussianTrace hδ ω x` ($`\delta > 0`,
+$`\omega : \mathbb{R}`, $`x` in {lean}`C.inter`). -/
 def elementaryStripTraces : Submodule ℂ C.stripTraces := Submodule.span ℂ
   {g | ∃ (δ : ℝ) (hδ : 0 < δ) (ω : ℝ) (x : C.inter), C.expGaussianTrace hδ ω x = g}
 theorem elementaryStripTraces_def : C.elementaryStripTraces = Submodule.span ℂ
@@ -140,7 +150,7 @@ theorem elementaryStripTraces_le {S : Submodule ℂ C.stripTraces}
     C.elementaryStripTraces ≤ S := Submodule.span_le.2 fun _ ⟨_, hδ, ω, x, heq⟩ => heq ▸ h hδ ω x
 
 variable {C} in
-/-- Induction principle for `C.elementaryStripTraces`. -/
+/-- Induction principle for {lean}`C.elementaryStripTraces`. -/
 @[elab_as_elim] theorem elementaryStripTraces_induction
     {p : (g : C.stripTraces) → g ∈ C.elementaryStripTraces → Prop}
     (expGaussian : ∀ {δ : ℝ} (hδ : 0 < δ) (ω : ℝ) (x : C.inter),
@@ -369,8 +379,8 @@ private theorem norm_damped_conv_sub_le {E : Type*} [NormedAddCommGroup E] [Norm
       (dampedConv a δ Q (periodic_periodizeTrace a δ T f).lift t) d (f t),
     norm_sub_le_norm_sub_add_norm_sub d (exp (((2 * δ : ℝ) : ℂ) * (a + t * I) ^ 2) • f t) (f t)]
 
-/-- **Calderón's density lemma (Bergh–Löfström, Lemma 4.2.3).** When `X₀` and `X₁` are Banach
-spaces, `C.elementaryStripTraces` is dense in `C.stripTraces`. -/
+/-- *Calderón's density lemma (Bergh–Löfström, Lemma 4.2.3).* When {lean}`X₀` and {lean}`X₁` are
+Banach spaces, {lean}`C.elementaryStripTraces` is dense in {lean}`C.stripTraces`. -/
 theorem dense_elementaryStripTraces [CompleteSpace X₀] [CompleteSpace X₁] :
     Dense (C.elementaryStripTraces : Set C.stripTraces) := by
   refine Metric.dense_iff.2 fun g ε hε => ?_
@@ -434,8 +444,9 @@ end ElementaryTraces
 namespace ComplexMethodSpace
 variable {C}
 
-/-- **Density of the intersection (Bergh–Löfström, Theorem 4.2.2 (a)).** When `X₀` and `X₁` are
-Banach spaces, `X₀ ∩ X₁` is dense in `[X₀, X₁]_θ` for every `θ : ℝ`. -/
+/-- *Density of the intersection (Bergh–Löfström, Theorem 4.2.2 (a)).* When {lean}`X₀` and
+{lean}`X₁` are Banach spaces, $`X_0 \cap X_1` is dense in $`[X_0, X_1]_{\theta}` for every
+$`\theta : \mathbb{R}`. -/
 theorem denseRange_ofInter [CompleteSpace X₀] [CompleteSpace X₁] (θ : ℝ) :
     DenseRange (ofInter (C := C) θ) := by
   have hle := C.elementaryStripTraces_le
@@ -447,8 +458,8 @@ theorem denseRange_ofInter [CompleteSpace X₀] [CompleteSpace X₁] (θ : ℝ) 
   rintro _ ⟨g, hg, rfl⟩
   exact Set.mem_range.2 (by simpa [ContinuousLinearMap.coe_coe] using hle hg)
 
-/-- Continuous linear maps out of `[X₀, X₁]_θ` that agree on the dense subspace `X₀ ∩ X₁` are
-equal. -/
+/-- Continuous linear maps out of $`[X_0, X_1]_{\theta}` that agree on the dense subspace
+$`X_0 \cap X_1` are equal. -/
 theorem ext_ofInter [CompleteSpace X₀] [CompleteSpace X₁] {θ : ℝ} {E : Type*}
     [AddCommMonoid E] [Module ℂ E] [TopologicalSpace E] [T2Space E]
     {f g : C.ComplexMethodSpace θ →L[ℂ] E} (h : ∀ x : C.inter, f (ofInter θ x) = g (ofInter θ x)) :
@@ -463,18 +474,19 @@ variable {Y₀ Y₁ W : Type*} [NormedAddCommGroup Y₀] [NormedSpace ℂ Y₀] 
   [NormedSpace ℂ Y₁] [AddCommGroup W] [Module ℂ W] [TopologicalSpace W] [ContinuousAdd W]
   [T2Space W] {D : CompatibleCouple ℂ Y₀ Y₁ W}
 
-/-- **Maps of complex interpolation spaces defined by elementary traces.** Let `(X₀, X₁)` and
-`(Y₀, Y₁)` be Banach couples in Hausdorff ambient spaces `V` and `W`, let `L : V →L[ℂ] W` and
-`0 ≤ θ ≤ 1`. Suppose that every elementary admissible function `G` of `(X₀, X₁)`
-(`CompatibleCouple.elementaryStripTraces`) is matched by a bounded-boundary strip function `Ψ` of
-`(Y₀, Y₁)` with `Ψ θ = L (G θ)` in `W`, whose boundary traces have norm at most `K` times those of
-`G`. Then `L` restricts to a map `[X₀, X₁]_θ → [Y₀, Y₁]_θ` of norm at most `K`.
+/-- *Maps of complex interpolation spaces defined by elementary traces.* Let $`(X_0, X_1)` and
+$`(Y_0, Y_1)` be Banach couples in Hausdorff ambient spaces {lean}`V` and {lean}`W`, let
+{lean}`L : V →L[ℂ] W` and $`0 \le \theta \le 1`. Suppose that every elementary admissible function
+$`G` of $`(X_0, X_1)` ({name}`CompatibleCouple.elementaryStripTraces`) is matched by a
+bounded-boundary strip function $`\Psi` of $`(Y_0, Y_1)` with $`\Psi(\theta) = L(G(\theta))` in
+{lean}`W`, whose boundary traces have norm at most {lean}`K` times those of $`G`. Then {lean}`L`
+restricts to a map $`[X_0, X_1]_{\theta} \to [Y_0, Y_1]_{\theta}` of norm at most {lean}`K`.
 
 This is the density and extension step of Stein's interpolation theorem for analytic families
-`z ↦ T z` defined only on `X₀ ∩ X₁`. It does not construct the strip functions: the caller
-supplies, for each elementary admissible function `G`, a strip function `Ψ`, typically
-`z ↦ T z (G z)`, and bounds its traces. Calderón's density lemma
-(`CompatibleCouple.dense_elementaryStripTraces`) then extends the estimate to all admissible
+$`z \mapsto T z` defined only on $`X_0 \cap X_1`. It does not construct the strip functions: the
+caller supplies, for each elementary admissible function $`G`, a strip function $`\Psi`, typically
+$`z \mapsto T(z)(G(z))`, and bounds its traces. Calderón's density lemma
+({name}`CompatibleCouple.dense_elementaryStripTraces`) then extends the estimate to all admissible
 functions. -/
 theorem exists_map_of_forall_elementaryStripTraces [CompleteSpace X₀]
     [CompleteSpace X₁] [CompleteSpace Y₀] [CompleteSpace Y₁] {θ : ℝ} (hθ : θ ∈ Icc 0 1)

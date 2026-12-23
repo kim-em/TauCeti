@@ -8,54 +8,64 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.SeparationQuotient
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Moment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of finite Rademacher sums
 
-The Rademacher second moment `R₂(y) = (𝔼_ε ‖∑ i, εᵢ yᵢ‖²)^(1/2)` of a finite family `y` in a
-seminormed group is the quadratic mean of the norms of its signed sums, the signs `ε : ι → ℤˣ`
-being averaged uniformly over the finite sign cube. It agrees with `TauCeti.rademacherMoment 2 y`
-and is the quantity in which Rademacher type and cotype are defined. Being a finite average, it
-needs neither completeness, nor scalars, nor a measure space.
+The Rademacher second moment
+$`R_2(y) = \left(\mathbb{E}_\varepsilon \left\|\sum_i \varepsilon_i y_i\right\|^2\right)^{1/2}` of a
+finite family $`y` in a seminormed group is the quadratic mean of the norms of its signed sums, the
+signs $`\varepsilon : \iota \to \mathbb{Z}^x` being averaged uniformly over the finite sign cube. It
+agrees with $`\operatorname{rademacherMoment}(2, y)` and is the quantity in which Rademacher type
+and cotype are defined. Being a finite average, it needs neither completeness, nor scalars, nor a
+measure space.
 
-Sign-cube orthogonality and the Rademacher Fourier coefficient map `TauCeti.rademacherCoeff` live
-in `TauCeti.Analysis.Normed.Module.RademacherSum.Signs`, and the general `p`-th moment `K_p(y)`
-lives in `TauCeti.Analysis.Normed.Module.RademacherSum.Moment`.
+Sign-cube orthogonality and the Rademacher Fourier coefficient map {name}`TauCeti.rademacherCoeff`
+live in {module}`TauCeti.Analysis.Normed.Module.RademacherSum.Signs`, and the general $`p`-th moment
+$`K_p(y)` lives in {module}`TauCeti.Analysis.Normed.Module.RademacherSum.Moment`.
 
-Here we record the specialization of the general moment API to `R₂` — absolute homogeneity,
+Here we record the specialization of the general moment API to $`R_2` — absolute homogeneity,
 invariance under reindexing, zero-padding and zero extension, comparison along bounded additive
-maps, the value on `Pi.single i x`, and the summand bounds `‖yᵢ‖ ≤ R₂(y) ≤ ∑ i, ‖yᵢ‖` — and evaluate
-`R₂` in inner product spaces. Independent signs within blocks and independent signs on
-the blocks recover the second moment of the full family (`rademacherSecondMoment_prod_sq`).
-Because distinct signs are orthogonal on average, in an inner product
-space `R₂(y)` is the `ℓ²` norm `(∑ i, ‖yᵢ‖²)^(1/2)` of the family; in particular `n` copies of a
-vector `y` of a real normed space have `R₂ = √n ‖y‖`. In an inner product space, a uniform bound on
-the norms of signed sums also bounds the sum of squared norms.
+maps, the value on {name}`Pi.single` at $`i` with value $`x`, and the summand bounds
+$`\|y_i\| \le R_2(y) \le \sum_i \|y_i\|` — and evaluate $`R_2` in inner product spaces. Independent
+signs within blocks and independent signs on the blocks recover the second moment of the full family
+({forward (full := TauCeti.rademacherSecondMoment_prod_sq)}`rademacherSecondMoment_prod_sq`).
+Because distinct signs are orthogonal on average, in an inner product space $`R_2(y)` is the
+$`\mathcal{l}^2` norm $`\left(\sum_i \|y_i\|^2\right)^{1/2}` of the family; in particular $`n`
+copies of a vector $`y` of a real normed space have $`R_2 = \sqrt{n} \|y\|`. In an inner product
+space, a uniform bound on the norms of signed sums also bounds the sum of squared norms.
 
 ## Main declarations
 
-* `TauCeti.rademacherSecondMoment`: the Rademacher second moment `R₂(y)`.
-* `TauCeti.rademacherMoment_two`: `rademacherMoment 2 y = rademacherSecondMoment y`.
-* `TauCeti.rademacherSecondMoment_comp_equiv`: invariance under reindexing.
-* `TauCeti.rademacherSecondMoment_sumElim_zero` and `TauCeti.rademacherSecondMoment_extend_zero`:
-  invariance under padding with zeros and under zero extension along an injection.
-* `TauCeti.rademacherSecondMoment_single`: `R₂(Pi.single i x) = ‖x‖`.
-* `TauCeti.rademacherSecondMoment_comp_separationQuotient`: invariance under passing to the
+* {forward}`TauCeti.rademacherSecondMoment`: the Rademacher second moment $`R_2(y)`.
+* {forward}`TauCeti.rademacherMoment_two`:
+  $`\operatorname{rademacherMoment}(2, y) = \operatorname{rademacherSecondMoment}(y)`.
+* {forward}`TauCeti.rademacherSecondMoment_comp_equiv`: invariance under reindexing.
+* {forward}`TauCeti.rademacherSecondMoment_sumElim_zero` and
+  {forward}`TauCeti.rademacherSecondMoment_extend_zero`: invariance under padding with zeros and
+  under zero extension along an injection.
+* {forward}`TauCeti.rademacherSecondMoment_single`: $`R_2(\operatorname{Pi.single}(i, x)) = \|x\|`.
+* {forward}`TauCeti.rademacherSecondMoment_comp_separationQuotient`: invariance under passing to the
   separation quotient.
-* `TauCeti.rademacherSecondMoment_smul_const`: `R₂(aᵢ • y) = R₂(a) ‖y‖`.
-* `TauCeti.norm_le_rademacherSecondMoment` and `TauCeti.rademacherSecondMoment_le_sum_norm`:
-  `‖yᵢ‖ ≤ R₂(y) ≤ ∑ i, ‖yᵢ‖`, the lower bound in real normed spaces.
-* `TauCeti.rademacherSecondMoment_eq_norm_toLp_two`: in an inner product space `R₂(y)` is the
-  `ℓ²` norm of `y`.
-* `TauCeti.sum_norm_sq_le_sq_of_forall_norm_sum_units_smul_le`: a uniform bound `M` on signed
-  sums over a finite set in an inner product space bounds the sum of squared norms by `M ^ 2`.
-* `TauCeti.rademacherSecondMoment_const`: `card ι` copies of `y` have `R₂ = √(card ι) ‖y‖`.
+* {forward}`TauCeti.rademacherSecondMoment_smul_const`: $`R_2(a_i \cdot y) = R_2(a) \|y\|`.
+* {forward}`TauCeti.norm_le_rademacherSecondMoment` and
+  {forward}`TauCeti.rademacherSecondMoment_le_sum_norm`: $`\|y_i\| \le R_2(y) \le \sum_i \|y_i\|`,
+  the lower bound in real normed spaces.
+* {forward}`TauCeti.rademacherSecondMoment_eq_norm_toLp_two`: in an inner product space $`R_2(y)` is
+  the $`\mathcal{l}^2` norm of $`y`.
+* {forward}`TauCeti.sum_norm_sq_le_sq_of_forall_norm_sum_units_smul_le`: a uniform bound $`M` on
+  signed sums over a finite set in an inner product space bounds the sum of squared norms by $`M^2`.
+* {forward}`TauCeti.rademacherSecondMoment_const`: $`\operatorname{card} \iota` copies of $`y` have
+  $`R_2 = \sqrt{\operatorname{card} \iota} \|y\|`.
 
 ## References
 
-* G. Pisier, *Grothendieck's theorem, past and present*, Bull. Amer. Math. Soc. 49 (2012), §9.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §6.2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* G. Pisier, _Grothendieck's theorem, past and present_, Bull. Amer. Math. Soc. 49 (2012), §9.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §6.2.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8 (block randomization).
 -/
 
@@ -71,8 +81,10 @@ namespace TauCeti
 variable {ι κ 𝕜 E : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   [SeminormedAddCommGroup E]
 
-/-- The Rademacher second moment `R₂(y) = (𝔼_ε ‖∑ i, εᵢ yᵢ‖²)^(1/2)` of a finite family, the
-signs `ε : ι → ℤˣ` being averaged uniformly over the sign cube. -/
+/-- The Rademacher second moment
+$`R_2(y) = \left(\mathbb{E}_\varepsilon \left\|\sum_i \varepsilon_i y_i\right\|^2\right)^{1/2}` of a
+finite family, the signs $`\varepsilon : \iota \to \mathbb{Z}^x` being averaged uniformly over the
+sign cube. -/
 def rademacherSecondMoment (y : ι → E) : ℝ :=
   √(𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • y i‖ ^ 2)
 
@@ -81,7 +93,7 @@ theorem rademacherSecondMoment_def (y : ι → E) :
     rademacherSecondMoment y = √(𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • y i‖ ^ 2) :=
   (rfl)
 
-/-- At exponent `2`, `rademacherMoment` agrees with `rademacherSecondMoment`. -/
+/-- At exponent $`2`, {name}`rademacherMoment` agrees with {name}`rademacherSecondMoment`. -/
 theorem rademacherMoment_two (y : ι → E) :
     rademacherMoment 2 y = rademacherSecondMoment y := by
   rw [rademacherMoment_def, rademacherSecondMoment_def, Real.sqrt_eq_rpow]
@@ -103,21 +115,22 @@ theorem rademacherSecondMoment_le_of_sq_le {y : ι → E} {c : ℝ} (hc : 0 ≤ 
     (h : 𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • y i‖ ^ 2 ≤ c ^ 2) : rademacherSecondMoment y ≤ c :=
   Real.sqrt_le_iff.2 ⟨hc, h⟩
 
-/-- If every signed sum of `y` is at most `K` times the corresponding signed sum of `z`, then
-`R₂(y) ≤ K R₂(z)`. -/
+/-- If every signed sum of {lean}`y` is at most {lean}`K` times the corresponding signed sum of
+{lean}`z`, then $`R_2(y) \le K R_2(z)`. -/
 theorem rademacherSecondMoment_le_mul {F : Type*} [SeminormedAddCommGroup F] {y : ι → E}
     {z : ι → F} {K : ℝ} (h : ∀ ε : ι → ℤˣ, ‖∑ i, ε i • y i‖ ≤ K * ‖∑ i, ε i • z i‖) :
     rademacherSecondMoment y ≤ K * rademacherSecondMoment z := by
   simpa only [rademacherMoment_two] using rademacherMoment_le_mul two_pos h
 
-/-- An additive map with `‖f x‖ ≤ M ‖x‖` multiplies Rademacher second moments by at most
-`M`. -/
+/-- An additive map with $`\|f x\| \le M \|x\|` multiplies Rademacher second moments by at most
+{lean}`M`. -/
 theorem rademacherSecondMoment_map_le {F 𝓕 : Type*} [SeminormedAddCommGroup F] [FunLike 𝓕 E F]
     [AddMonoidHomClass 𝓕 E F] (f : 𝓕) {M : ℝ} (hM : ∀ x, ‖f x‖ ≤ M * ‖x‖) (y : ι → E) :
     rademacherSecondMoment (fun i ↦ f (y i)) ≤ M * rademacherSecondMoment y := by
   simpa only [rademacherMoment_two] using rademacherMoment_map_le two_pos f hM y
 
-/-- An additive map with `‖x‖ ≤ K ‖f x‖` divides Rademacher second moments by at most `K`. -/
+/-- An additive map with $`\|x\| \le K \|f x\|` divides Rademacher second moments by at most
+{lean}`K`. -/
 theorem rademacherSecondMoment_le_mul_map {F 𝓕 : Type*} [SeminormedAddCommGroup F]
     [FunLike 𝓕 E F] [AddMonoidHomClass 𝓕 E F] (f : 𝓕) {K : ℝ} (hK : ∀ x, ‖x‖ ≤ K * ‖f x‖)
     (y : ι → E) :
@@ -183,7 +196,7 @@ theorem rademacherSecondMoment_prod_sq (y : ι × κ → E) :
   simpa only [rademacherSecondMoment_sq] using
     expect_sum_units_smul_prod (fun x : E ↦ ‖x‖ ^ 2) y
 
-/-- The Rademacher second moment of `Pi.single i x` is `‖x‖`. -/
+/-- The Rademacher second moment of {name}`Pi.single` at $`i` with value $`x` is $`\|x\|`. -/
 @[simp]
 theorem rademacherSecondMoment_single (i : ι) (x : E) :
     rademacherSecondMoment (Pi.single i x) = ‖x‖ := by
@@ -207,8 +220,9 @@ theorem rademacherSecondMoment_le_sum_norm (y : ι → E) :
     rademacherSecondMoment y ≤ ∑ i, ‖y i‖ := by
   simpa only [rademacherMoment_two] using rademacherMoment_le_sum_norm two_pos y
 
-/-- Every member of a family has norm at most the Rademacher second moment of the family: the
-signed sums for `ε` and for the sign pattern agreeing with `-ε` off `i` add up to `2 εᵢ yᵢ`. -/
+/-- Every member of a family has norm at most the Rademacher second moment of the family: the signed
+sums for $`\varepsilon` and for the sign pattern agreeing with $`-\varepsilon` off {lean}`i` add up
+to $`2 \varepsilon_i y_i`. -/
 theorem norm_le_rademacherSecondMoment [NormedSpace ℝ E] (y : ι → E) (i : ι) :
     ‖y i‖ ≤ rademacherSecondMoment y := by
   simpa only [rademacherMoment_two] using norm_le_rademacherMoment one_le_two y i
@@ -236,8 +250,8 @@ theorem expect_norm_sum_units_smul_sq (y : ι → H) :
 
 variable (𝕜) in
 include 𝕜 in
-/-- If all signed sums of the vectors `w i` over `s` have norm at most `M`, then the sum of
-their squared norms is at most `M ^ 2`. The signs are the units of `ℤ`. -/
+/-- If all signed sums of the vectors $`w(i)` over {lean}`s` have norm at most {lean}`M`, then the
+sum of their squared norms is at most $`M^2`. The signs are the units of $`\mathbb{Z}`. -/
 theorem sum_norm_sq_le_sq_of_forall_norm_sum_units_smul_le {α : Type*} {s : Finset α}
     (w : α → H) {M : ℝ} (h : ∀ ε : α → ℤˣ, ‖∑ i ∈ s, ε i • w i‖ ≤ M) :
     ∑ i ∈ s, ‖w i‖ ^ 2 ≤ M ^ 2 := by
@@ -260,15 +274,16 @@ theorem sum_norm_sq_le_sq_of_forall_norm_sum_units_smul_le {α : Type*} {s : Fin
 
 variable (𝕜) in
 include 𝕜 in
-/-- In an inner product space the Rademacher second moment of a family is its `ℓ²` norm. -/
+/-- In an inner product space the Rademacher second moment of a family is its $`\mathcal{l}^2` norm.
+-/
 theorem rademacherSecondMoment_eq_norm_toLp_two (y : ι → H) :
     rademacherSecondMoment y = ‖WithLp.toLp 2 y‖ := by
   rw [rademacherSecondMoment, expect_norm_sum_units_smul_sq 𝕜, PiLp.norm_eq_of_L2]
 
 end InnerProductSpace
 
-/-- In a real normed space the Rademacher second moment of `card ι` copies of a vector `y` is
-`√(card ι) ‖y‖`. -/
+/-- In a real normed space the Rademacher second moment of $`\operatorname{card} \iota` copies of a
+vector {lean}`y` is $`\sqrt{\operatorname{card} \iota} \|y\|`. -/
 theorem rademacherSecondMoment_const [NormedSpace ℝ E] (y : E) :
     rademacherSecondMoment (fun _ : ι ↦ y) = √(Fintype.card ι) * ‖y‖ := by
   have h := rademacherSecondMoment_smul_const (fun _ : ι ↦ (1 : ℝ)) y

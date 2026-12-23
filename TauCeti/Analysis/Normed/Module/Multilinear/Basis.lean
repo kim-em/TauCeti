@@ -8,25 +8,29 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.LinearAlgebra.Multilinear.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a multilinear map from its values on bases
 
-On finite-dimensional spaces `E j` with bases `b j`, a continuous multilinear map `T` is
-determined by its values `T (b j (r j))_j` on tuples of basis vectors, and its operator norm is
+On finite-dimensional spaces $`E(j)` with bases $`b(j)`, a continuous multilinear map $`T` is
+determined by its values $`T (b j (r j))_j` on tuples of basis vectors, and its operator norm is
 controlled by them:
 
-`‖T‖ ≤ (∏ j, ‖(b j).equivFunL‖) ∑_r ‖T (b j (r j))_j‖`,
+$`\|T\| \le \left(\prod_j \|\operatorname{equivFunL}(b(j))\|\right) \sum_r \|T(b(j)(r(j)))_j\|`,
 
-where `(b j).equivFunL` is the coordinate isomorphism. This is the multilinear counterpart of
-`Module.Basis.opNorm_le`. For the iterated derivative `D^n u (x)` of a function, with the same
-basis in every slot, it bounds the full derivative by its partial derivatives along the basis
-directions. For orthonormal bases the coordinate isomorphisms have norm at most one, which gives
-`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`.
+where {name}`Module.Basis.equivFunL` of $`b(j)` is the coordinate isomorphism. This is the
+multilinear counterpart of {name}`Module.Basis.opNorm_le`. For the iterated derivative $`D^n u (x)`
+of a function, with the same basis in every slot, it bounds the full derivative by its partial
+derivatives along the basis directions. For orthonormal bases the coordinate isomorphisms have norm
+at most one, which gives
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear")}`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`.
 
 ## Main results
 
-* `ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis`: the bound above.
+* {forward}`ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis`: the bound above.
 -/
 
 public section
@@ -38,8 +42,8 @@ variable {𝕜 G κ : Type*} {E ι : κ → Type*} [NontriviallyNormedField 𝕜
   [NormedSpace 𝕜 G] [∀ j, Fintype (ι j)] [Fintype κ] [DecidableEq κ]
 
 /-- The operator norm of a continuous multilinear map is at most the product of the norms of the
-coordinate isomorphisms `(b j).equivFunL` of bases `b j`, one for each argument, times the sum of
-the norms of its values on all tuples of basis vectors. -/
+coordinate isomorphisms $`\operatorname{equivFunL}(b(j))` of bases $`b(j)`, one for each argument,
+times the sum of the norms of its values on all tuples of basis vectors. -/
 theorem opNorm_le_prod_mul_sum_norm_apply_basis (T : ContinuousMultilinearMap 𝕜 E G)
     (b : ∀ j, Module.Basis (ι j) 𝕜 (E j)) :
     ‖T‖ ≤ (∏ j, ‖((b j).equivFunL : E j →L[𝕜] ι j → 𝕜)‖) *

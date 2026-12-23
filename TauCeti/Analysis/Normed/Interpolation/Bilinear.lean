@@ -25,7 +25,7 @@ of norms $`M_0`, $`M_1`, $`M_1`. No bound is assumed on $`A_1 \times B_1`. The b
 interpolation theorem (Bergh–Löfström, Exercise 3.13.5(b)) says that for $`\theta_0, \theta_1 > 0`
 with $`\theta_0 + \theta_1 < 1` and $`1 / p + 1 / q \ge 1`,
 
-`‖T a b‖_{(C₀, C₁)_{θ₀ + θ₁, 1}} ≤ K ‖a‖_{(A₀, A₁)_{θ₀, p}} ‖b‖_{(B₀, B₁)_{θ₁, q}}`,
+$`\|T(a, b)\|_{(C_0, C_1)_{\theta_0 + \theta_1, 1}} \le K \|a\|_{(A_0, A_1)_{\theta_0, p}} \|b\|_{(B_0, B_1)_{\theta_1, q}}`,
 
 with $`K` depending only on $`\theta_0`, $`\theta_1`, $`q`, $`M_0` and $`M_1`. Keel and Tao use this
 theorem, with weighted sequence spaces as the target couple, to sum the dyadic pieces of the
@@ -43,29 +43,30 @@ bilinear form in their proof of the endpoint Strichartz estimate.
 
 ## The argument
 
-Every $`a \in A_0 \cap A_1` has a dyadic decomposition `a = ∑ⱼ uⱼ`, $`j \in \mathbb{Z}`, in the
-intersection with $`\|u_j\|_{A_0} \le 4 K(2^j, a)` and $`2^j \|u_j\|_{A_1} \le 6 K(2^j, a)`
+Every $`a \in A_0 \cap A_1` has a dyadic decomposition $`a = \sum_j u_j`, $`j \in \mathbb{Z}`, in
+the intersection with $`\|u_j\|_{A_0} \le 4 K(2^j, a)` and $`2^j \|u_j\|_{A_1} \le 6 K(2^j, a)`
 ({name}`TauCeti.CompatibleCouple.nonempty_dyadicDecomposition`): take near-optimal decompositions
 $`a = a^0_j + a^1_j` for $`K(2^j, a)`, which lie in the intersection
 ({name}`TauCeti.CompatibleCouple.exists_add_eq_and_norm_interFst_add_mul_norm_interSnd_lt`), and put
-$`u_j = a^0_j - a^0_{j-1}`. With `b = ∑ₖ vₖ` likewise, the endpoint bounds give
+$`u_j = a^0_j - a^0_{j-1}`. With $`b = \sum_k v_k` likewise, the endpoint bounds give
 
-`K(t, T uⱼ vₖ) ≤ C K(s, a) K(r, b) min M₀ (t M₁ min s⁻¹ r⁻¹)`
+$`K(t, T(u_j, v_k)) \le C K(s, a) K(r, b) \min(M_0, t M_1 \min(s^{-1}, r^{-1}))`
 
 for $`s \in [2^j, 2^{j + 1})` and $`r \in [2^k, 2^{k + 1})`. Integrating against
 $`t^{-\theta} dt / t` and summing over the dyadic squares bounds $`\|T a b\|_{\theta,1}` by a
 multiple of
 
-`∫∫ f(s) κ(s, r) g(r) ds / s dr / r`, $`f(s) = s^{-\theta_0} K(s, a)`,
+$`\iint f(s) \kappa(s, r) g(r) \, ds / s \, dr / r`, $`f(s) = s^{-\theta_0} K(s, a)`,
 $`g(r) = r^{-\theta_1} K(r, b)`,
 
 with the kernel
 $`\kappa(s, r) = s^{\theta}_0 r^{\theta}_1 \min s^{-1} {r^{-1}}^{\theta_0 + \theta_1}`. It depends
 only on $`s / r` and has integral $`\theta_0^{-1} + \theta_1^{-1}` in each variable
-({name}`TauCeti.lintegral_multHaar_rpow_mul_rpow_mul_min_inv_rpow_right` and `_left`), so Schur's
-test and Hölder's inequality ({name}`TauCeti.lintegral_lintegral_mul_mul_le`) bound the double
-integral by $`(\theta_0^{-1} + \theta_1^{-1}) \|f\|_{L^p(ds / s)} \|g\|_{L^q(dr / r)}`, which are
-the two $`K`-method norms.
+({name}`TauCeti.lintegral_multHaar_rpow_mul_rpow_mul_min_inv_rpow_right` and its left-variable
+counterpart), so Schur's test and Hölder's inequality
+({name}`TauCeti.lintegral_lintegral_mul_mul_le`) bound the double integral by
+$`(\theta_0^{-1} + \theta_1^{-1}) \|f\|_{L^p(ds / s)} \|g\|_{L^q(dr / r)}`, which are the two
+$`K`-method norms.
 
 ## References
 
@@ -126,7 +127,7 @@ variable {𝕜 X₀ X₁ V Y₀ Y₁ W Z₀ Z₁ U : Type*} [NormedField 𝕜]
 
 omit [ContinuousAdd V] [ContinuousAdd W] in
 /-- The three endpoint bounds of {lean}`T`, read through the $`K`-functional of {lean}`C`: for
-$`t \ge 0`, `K(t, T a b)` is at most $`M_0 \|a\|_{X_0} \|b\|_{Y_0}`,
+$`t \ge 0`, $`K(t, T(a, b))` is at most $`M_0 \|a\|_{X_0} \|b\|_{Y_0}`,
 $`t M_1 \|a\|_{X_0} \|b\|_{Y_1}` and $`t M_1 \|a\|_{X_1} \|b\|_{Y_0}`. -/
 private def EndpointBounds (M₀ M₁ : ℝ) : Prop :=
   ∀ t, 0 ≤ t → ∀ (a : A.inter) (b : B.inter),
@@ -222,8 +223,9 @@ private theorem kFunctional_le_sum_sum_add
   exact (kFunctional_sum_le ht _ _).trans (Finset.sum_le_sum fun i _ => kFunctional_sum_le ht _ _)
 
 /-- The pointwise step of the bilinear estimate: at each $`t > 0`, $`t^{-\theta} K(t, T a b)` is at
-most the double series of $`t^{-\theta} K(t, T u_j v_k)` over dyadic decompositions `a = ∑ⱼ uⱼ` and
-`b = ∑ₖ vₖ`, since the remainders of the partial sums are $`O(2^{-N})`. -/
+most the double series of $`t^{-\theta} K(t, T u_j v_k)` over dyadic decompositions
+$`a = \sum_j u_j` and $`b = \sum_k v_k`, since the remainders of the partial sums are $`O(2^{-N})`.
+-/
 private theorem ofReal_rpow_mul_kFunctional_le_tsum_tsum (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (hK : EndpointBounds T M₀ M₁)
     {θ t : ℝ} (ht : 0 < t) {a : A.inter} {b : B.inter} (da : A.DyadicDecomposition a)
@@ -276,8 +278,9 @@ private theorem ofReal_rpow_mul_kFunctional_le_tsum_tsum (hM₀ : 0 ≤ M₀) (h
 omit [ContinuousAdd V] [ContinuousAdd W] in
 /-- The contribution of one pair of dyadic pieces. If $`\|u\|_{X_0} \le 4 \alpha`,
 $`s \|u\|_{X_1} \le 12 \alpha`, $`\|v\|_{Y_0} \le 4 \beta` and $`r \|v\|_{Y_1} \le 12 \beta`, then
-`K(t, T u v) ≤ 48 α β min M₀ (t M₁ min s⁻¹ r⁻¹)`, and integrating against $`t^{-\theta} dt / t`
-gives $`48 \alpha \beta M_0^{1 - \theta} (M_1 \min s^{-1} r^{-1})^{\theta} c_{\theta,1}`. -/
+$`K(t, T(u, v)) \le 48 \alpha \beta \min(M_0, t M_1 \min(s^{-1}, r^{-1}))`, and integrating against
+$`t^{-\theta} dt / t` gives
+$`48 \alpha \beta M_0^{1 - \theta} (M_1 \min s^{-1} r^{-1})^{\theta} c_{\theta,1}`. -/
 private theorem lintegral_rpow_mul_kFunctional_le (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
     (hK : EndpointBounds T M₀ M₁)
     (θ : ℝ) {u : A.inter} {v : B.inter} {α β s r : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hs : 0 < s)
@@ -408,7 +411,7 @@ the sum space of a third couple $`(C_0, C_1)`, with the three endpoint bounds
 
 Then for $`\theta_0, \theta_1 > 0` and Hölder conjugate exponents {lean}`p` and {lean}`p'`,
 
-`‖T a b‖_{(C₀, C₁)_{θ₀ + θ₁, 1}} ≤ K ‖a‖_{(A₀, A₁)_{θ₀, p}} ‖b‖_{(B₀, B₁)_{θ₁, p'}}`
+$`\|T(a, b)\|_{(C_0, C_1)_{\theta_0 + \theta_1, 1}} \le K \|a\|_{(A_0, A_1)_{\theta_0, p}} \|b\|_{(B_0, B_1)_{\theta_1, p'}}`
 
 with
 $`K = 48 c_{\theta,1} M_0^{1 - \theta} M_1^{\theta} (\theta_0^{-1} + \theta_1^{-1}) / (\log 2)^2`,
@@ -508,10 +511,10 @@ theorem kMethodENorm_apply_apply_le [T1Space V] [T1Space W]
 /-- *Bilinear real interpolation* for secondary exponents with $`1 / p + 1 / q \ge 1`, that is
 $`q \le p'` for the exponent {lean}`p'` conjugate to {lean}`p`: under the hypotheses of
 {name}`kMethodENorm_apply_apply_le`,
-`‖T a b‖_{(C₀, C₁)_{θ₀ + θ₁, 1}} ≤ K' ‖a‖_{(A₀, A₁)_{θ₀, p}} ‖b‖_{(B₀, B₁)_{θ₁, q}}`
-with $`K' = K \max 1 c_{\theta_1,q}^{-1}`.
-This is the form stated by Bergh–Löfström and Keel–Tao; it follows from the conjugate case by the
-secondary-exponent embedding $`(B_0, B_1)_{\theta_1, q} \subseteq (B_0, B_1)_{\theta_1, p'}`. -/
+$`\|T(a, b)\|_{(C_0, C_1)_{\theta_0 + \theta_1, 1}} \le K' \|a\|_{(A_0, A_1)_{\theta_0, p}} \|b\|_{(B_0, B_1)_{\theta_1, q}}`
+with $`K' = K \max 1 c_{\theta_1,q}^{-1}`. This is the form stated by Bergh–Löfström and Keel–Tao;
+it follows from the conjugate case by the secondary-exponent embedding
+$`(B_0, B_1)_{\theta_1, q} \subseteq (B_0, B_1)_{\theta_1, p'}`. -/
 theorem kMethodENorm_apply_apply_le_of_le [T1Space V] [T1Space W]
     (T : A.inter →ₗ[𝕜] B.inter →ₗ[𝕜] C.SumSpace) (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
     (h₀₀ : ∀ a b, ∃ z : Z₀, T a b = C.fstToSum z ∧ ‖z‖ ≤ M₀ * ‖A.interFst a‖ * ‖B.interFst b‖)

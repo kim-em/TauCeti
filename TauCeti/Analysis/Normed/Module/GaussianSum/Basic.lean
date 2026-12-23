@@ -13,6 +13,9 @@ import Mathlib.Topology.Instances.RealVectorSpace
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Probability.Distributions.Gaussian.MixedMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of finite Gaussian sums
@@ -22,16 +25,17 @@ of the expected squared norm of its sum with independent standard Gaussian coeff
 The coefficient space is the native Euclidean space with its standard Gaussian measure.
 In particular the definition works for empty families and does not require completeness
 of the target space. With independent real standard Gaussian coefficients on the product space,
-the random `L²` norm `(gaussianReal 0 1).lawNorm 2` is the Gaussian second moment
-(`MeasureTheory.Measure.lawNorm_gaussianReal_two`).
+the random $`L^2` norm {name}`MeasureTheory.Measure.lawNorm` for the law
+{lean}`ProbabilityTheory.gaussianReal 0 1` is the Gaussian second moment
+({forward}`MeasureTheory.Measure.lawNorm_gaussianReal_two`).
 
 We also record the basic structural properties of Gaussian sums: absolute homogeneity,
-subadditivity (the `L²` triangle inequality), comparison along bounded additive maps, and the
+subadditivity (the $`L^2` triangle inequality), comparison along bounded additive maps, and the
 exact value on constant and single-element families.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, pp. 33–37.
 -/
 
@@ -46,18 +50,20 @@ namespace TauCeti
 
 variable {ι Y : Type*} [Fintype ι] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- The continuous linear map `EuclideanSpace ℝ ι →L[ℝ] Y` sending the standard orthonormal basis
-vector `eᵢ` to `y i`, i.e., `g ↦ ∑ i, g i • y i`. -/
+/-- The continuous linear map {lean}`EuclideanSpace ℝ ι →L[ℝ] Y` sending the standard orthonormal
+basis vector $`e_i` to $`y(i)`, i.e., {lean}`fun g : EuclideanSpace ℝ ι => ∑ i, g i • y i`. -/
 def gaussianSumCLM (y : ι → Y) : EuclideanSpace ℝ ι →L[ℝ] Y :=
   (EuclideanSpace.basisFun ι ℝ).toBasis.constrL y
 
-/-- Applying `gaussianSumCLM y` to a coordinate vector `g` gives `∑ i, g i • y i`. -/
+/-- Applying {lean}`gaussianSumCLM y` to a coordinate vector {lean}`g` gives {lean}`∑ i, g i • y i`.
+-/
 @[simp]
 theorem gaussianSumCLM_apply (y : ι → Y) (g : EuclideanSpace ℝ ι) :
     gaussianSumCLM y g = ∑ i, g i • y i :=
   EuclideanSpace.basisFun_toBasis_constrL_apply y g
 
-/-- `gaussianSumCLM y` maps the `i`-th standard orthonormal basis vector to `y i`. -/
+/-- {lean}`gaussianSumCLM y` maps the {lean}`i`-th standard orthonormal basis vector to {lean}`y i`.
+-/
 theorem gaussianSumCLM_basisFun (y : ι → Y) (i : ι) :
     gaussianSumCLM y (EuclideanSpace.basisFun ι ℝ i) = y i := by
   rw [gaussianSumCLM, ← (EuclideanSpace.basisFun ι ℝ).coe_toBasis]
@@ -88,7 +94,7 @@ theorem gaussianSecondMoment_def (x : ι → Y) :
         ∂stdGaussian (EuclideanSpace ℝ ι)) :=
   (rfl)
 
-/-- The random `L²` norm with independent real standard Gaussian coefficients is the Gaussian
+/-- The random $`L^2` norm with independent real standard Gaussian coefficients is the Gaussian
 second moment. -/
 theorem _root_.MeasureTheory.Measure.lawNorm_gaussianReal_two (x : ι → Y) :
     (gaussianReal 0 1).lawNorm 2 x = ENNReal.ofReal (gaussianSecondMoment x) := by
@@ -147,8 +153,8 @@ theorem gaussianSecondMoment_add_le (x y : ι → Y) :
   exact (memLp_gaussianSum x 2 (by simp)).sqrt_integral_norm_add_sq_le
     (memLp_gaussianSum y 2 (by simp))
 
-/-- A bounded additive map `f` with `‖f y‖ ≤ M * ‖y‖` multiplies Gaussian second moments by at most
-`M`. -/
+/-- A bounded additive map {lean}`f` with {lean}`∀ y, ‖f y‖ ≤ M * ‖y‖` multiplies Gaussian second
+moments by at most {lean}`M`. -/
 theorem gaussianSecondMoment_map_le {F 𝓕 : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FunLike 𝓕 Y F] [AddMonoidHomClass 𝓕 Y F] (f : 𝓕) {M : ℝ} (hM : ∀ y, ‖f y‖ ≤ M * ‖y‖)
     (x : ι → Y) :
@@ -173,7 +179,8 @@ theorem gaussianSecondMoment_map_le {F 𝓕 : Type*} [NormedAddCommGroup F] [Nor
   rw [hsum, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hM _) 2
 
-/-- The Gaussian second moment of `card ι` copies of a vector `y` is `√(card ι) * ‖y‖`. -/
+/-- The Gaussian second moment of $`\operatorname{card} \iota` copies of a vector {lean}`y` is
+$`\sqrt{\operatorname{card} \iota} \cdot \|y\|`. -/
 theorem gaussianSecondMoment_const (y : Y) :
     gaussianSecondMoment (fun _ : ι ↦ y) = √(Fintype.card ι) * ‖y‖ := by
   have hs (g : EuclideanSpace ℝ ι) :

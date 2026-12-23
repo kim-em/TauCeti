@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Bases
 
+set_option doc.verso true
+
 /-!
 # Subsequences of Schauder bases
 
@@ -21,7 +23,7 @@ identities require no completeness assumption.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1, basic sequences.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1, basic sequences.
 -/
 
 public section

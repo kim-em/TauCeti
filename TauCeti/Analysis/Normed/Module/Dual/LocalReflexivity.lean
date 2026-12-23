@@ -15,53 +15,59 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.LinearIsometry
 import TauCeti.LinearAlgebra.LinearMap.PseudoInverse
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principle of local reflexivity
 
-The bidual `E**` of a normed space is in general much larger than `E`, but its
-finite-dimensional pieces are not: every finite-dimensional subspace of `E**` maps back into `E`
-almost isometrically. Precisely, let `E` be a normed space over `𝕜 = ℝ` or `ℂ` (a normed field
-with `IsRCLikeNormedField 𝕜`), let `ι : V → E**` be a linear isometry of finite rank from a
-seminormed space, let `G` be a finite-dimensional subspace of the dual `E*`, and let `ε > 0`.
-Then some linear map `T : V → E` satisfies `(1 - ε) ‖v‖ ≤ ‖T v‖ ≤ (1 + ε) ‖v‖`, preserves the
-pairing with `G` (`g (T v) = ι v g` for `g ∈ G`), and inverts the canonical embedding
-`J : E → E**` on `V` (`T v = x` whenever `ι v = J x`). This is the **principle of local
-reflexivity** of Lindenstrauss and Rosenthal, a quantitative finite-dimensional form of
-Goldstine's theorem. In particular `E**` is finitely representable in `E`.
+The bidual $`E\cdot\cdot` of a normed space is in general much larger than $`E`, but its
+finite-dimensional pieces are not: every finite-dimensional subspace of $`E\cdot\cdot` maps back
+into $`E` almost isometrically. Precisely, let $`E` be a normed space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (a normed field with an {name}`IsRCLikeNormedField`
+instance), let $`\iota : V \to E\cdot\cdot` be a linear isometry of finite rank from a seminormed
+space, let $`G` be a finite-dimensional subspace of the dual $`E^*`, and let $`\varepsilon > 0`.
+Then some linear map $`T : V \to E` satisfies
+$`(1 - \varepsilon) \|v\| \le \|T v\| \le (1 + \varepsilon) \|v\|`,
+preserves the pairing with $`G` ($`g(T v) = (\iota v)(g)` for $`g \in G`), and inverts the canonical
+embedding $`J : E \to E\cdot\cdot` on $`V` ($`T v = x` whenever $`\iota v = J x`). This is the
+*principle of local reflexivity* of Lindenstrauss and Rosenthal, a quantitative finite-dimensional
+form of Goldstine's theorem. In particular $`E\cdot\cdot` is finitely representable in $`E`.
 
 ## Main results
 
-* `LinearIsometry.exists_continuousLinearMap_of_doubleDual`: the principle of local
-  reflexivity, with the two-sided bounds `(1 - ε) ‖v‖ ≤ ‖T v‖ ≤ (1 + ε) ‖v‖`.
-* `LinearIsometry.exists_continuousLinearMap_of_doubleDual_norm_le_mul`: the same with the
-  bounds `‖T v‖ ≤ (1 + ε) ‖v‖` and `‖v‖ ≤ (1 + ε) ‖T v‖`.
-* `TauCeti.finitelyRepresentable_doubleDual`: the bidual of a normed space is finitely
+* {forward}`LinearIsometry.exists_continuousLinearMap_of_doubleDual`: the principle of local
+  reflexivity, with the two-sided bounds
+  $`(1 - \varepsilon) \|v\| \le \|T v\| \le (1 + \varepsilon) \|v\|`.
+* {forward}`LinearIsometry.exists_continuousLinearMap_of_doubleDual_norm_le_mul`: the same with the
+  bounds $`\|T v\| \le (1 + \varepsilon) \|v\|` and $`\|v\| \le (1 + \varepsilon) \|T v\|`.
+* {forward}`TauCeti.finitelyRepresentable_doubleDual`: the bidual of a normed space is finitely
   representable in the space.
 
 ## Implementation notes
 
-A finite-dimensional subspace `F` of `E**` enters through its inclusion `ι : F → E**`, as in
-the proof of `TauCeti.finitelyRepresentable_doubleDual`; stating the theorem for an isometry
-of finite rank from an arbitrary seminormed space keeps it usable for maps that are not literally
-inclusions. The isometry makes the seminorm of `V` homogeneous and factors through the separation
-quotient of `V`, a normed space that is finite-dimensional because `ι` has finite rank. So the
-main argument runs for a finite-dimensional normed space, over `𝕜` with the `RCLike` structure
-`IsRCLikeNormedField.rclike 𝕜`.
+A finite-dimensional subspace $`F` of $`E\cdot\cdot` enters through its inclusion
+$`\iota : F \to E\cdot\cdot`, as in the proof of
+{forward}`TauCeti.finitelyRepresentable_doubleDual`; stating the theorem for an isometry of finite
+rank from an arbitrary seminormed space keeps it usable for maps that are not literally inclusions.
+The isometry makes the seminorm of $`V` homogeneous and factors through the separation quotient of
+$`V`, a normed space that is finite-dimensional because $`\iota` has finite rank. So the main
+argument runs for a finite-dimensional normed space, over $`\mathbb{k}` with the {name}`RCLike`
+structure {name}`IsRCLikeNormedField.rclike`.
 
-Linear maps `T : V → E` are measured by their values
-`(T uᵢ)ᵢ` at a finite net `uᵢ` of the unit sphere of `V`, in the sup-normed product `κ → E`.
-Hahn–Banach and Helly's lemma (`StrongDual.exists_norm_lt_and_forall_apply_eq`) bound the
-distance from a particular solution of the constraints to the subspace of corrections, which
-gives `‖T uᵢ‖` close to one; extra functionals almost norming the net points give the lower
-bound, and the net propagates both bounds to all of `V`
-(`ContinuousLinearMap.norm_apply_bounds_of_net`).
+Linear maps $`T : V \to E` are measured by their values $`(T u_i)_i` at a finite net $`u_i` of the
+unit sphere of $`V`, in the sup-normed product $`\kappa \to E`. Hahn–Banach and Helly's lemma
+({name}`StrongDual.exists_norm_lt_and_forall_apply_eq`) bound the distance from a particular
+solution of the constraints to the subspace of corrections, which gives $`\|T u_i\|` close to one;
+extra functionals almost norming the net points give the lower bound, and the net propagates both
+bounds to all of $`V` ({name}`ContinuousLinearMap.norm_apply_bounds_of_net`).
 
 ## References
 
-* J. Lindenstrauss and H. P. Rosenthal, *The `ℒ_p` spaces*, Israel J. Math. **7** (1969),
+* J. Lindenstrauss and H. P. Rosenthal, _The $`\mathcal{L}_p` spaces_, Israel J. Math. *7* (1969),
   325–349.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 12.2.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 12.2.4.
 -/
 
 public section
@@ -78,10 +84,11 @@ variable [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 variable {V : Type*} [AddCommGroup V] [Module 𝕜 V]
 
-/-- A functional `f` on `κ → E` that vanishes at the values `(S uᵢ)ᵢ` of every correction `S`
-(a linear map vanishing on `F₀` with values in the preannihilator of `G`) acts on corrections
-only through `G`: for each vector of a basis of a complement `F₁` of `F₀`, the matching
-combination of the coordinate functionals of `f` lies in `G`. -/
+/-- A functional {lean}`f` on $`\kappa \to E` that vanishes at the values $`(S u_i)_i` of every
+correction $`S` (a linear map vanishing on {lean}`F₀` with values in the preannihilator of
+{lean}`G`) acts on corrections only through {lean}`G`: for each vector of a basis of a complement
+{lean}`F₁` of {lean}`F₀`, the matching combination of the coordinate functionals of {lean}`f` lies
+in {lean}`G`. -/
 private theorem sum_repr_smul_comp_single_mem
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G] {F₀ F₁ : Submodule 𝕜 V}
     (hF : IsCompl F₀ F₁) {ι' : Type*} (b : Module.Basis ι' 𝕜 F₁)
@@ -101,9 +108,9 @@ private theorem sum_repr_smul_comp_single_mem
 
 variable [FiniteDimensional 𝕜 V]
 
-/-- A particular solution of the constraints of local reflexivity: a linear map `T₀ : V → E`
-that extends a lift `A` of `ι` on `F₀` and preserves the pairing with a finite-dimensional
-`G ≤ E*`. -/
+/-- A particular solution of the constraints of local reflexivity: a linear map $`T_0 : V \to E`
+that extends a lift {lean}`A` of {lean}`ι` on {lean}`F₀` and preserves the pairing with a
+finite-dimensional $`G \le E^*`. -/
 private theorem exists_linearMap_extend_apply_eq
     (ι : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G]
@@ -134,10 +141,12 @@ private theorem exists_linearMap_extend_apply_eq
   have hAy : inclusionInDoubleDual 𝕜 E (A ⟨y, hy⟩) = ι y := hA ⟨y, hy⟩
   simp only [map_add, add_apply, hy', hz', hgz, ← hAy, dual_def]
 
-/-- A functional `f` on `κ → E` that vanishes at the values `(S uᵢ)ᵢ` of every correction `S`
-(a linear map vanishing on `F₀` with values in the preannihilator of `G`) takes at the values
-`(T₀ uᵢ)ᵢ` of a particular solution `T₀` of the constraints the value of the bidual vector
-`(ι uᵢ)ᵢ` at `f`: `f (T₀ uᵢ)ᵢ = ∑ᵢ ι uᵢ (f ∘ singleᵢ)`. -/
+/-- A functional {lean}`f` on $`\kappa \to E` that vanishes at the values $`(S u_i)_i` of every
+correction $`S` (a linear map vanishing on {lean}`F₀` with values in the preannihilator of
+{lean}`G`) takes at the values $`(T_0 u_i)_i` of a particular solution {lean}`T₀` of the constraints
+the value of the bidual vector $`(\iota u_i)_i` at {lean}`f`:
+$`f((T_0 u_i)_i) = \sum_i (\iota u_i)(f \circ \operatorname{single}_i)`.
+-/
 private theorem apply_eq_sum_apply_of_forall_apply_eq_zero
     (ι : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G]
@@ -181,11 +190,12 @@ private theorem apply_eq_sum_apply_of_forall_apply_eq_zero
   rw [hfz]
   exact (sub_eq_zero.1 this).symm
 
-/-- The finite-system core of local reflexivity. Let `ι : V → E**` be linear on a
-finite-dimensional space, let `G ≤ E*` be finite-dimensional, let `A` lift `ι` into `E` on a
-subspace `F₀`, and let `uᵢ` be finitely many points of `V` with `‖ι uᵢ‖ ≤ 1`. Then for every
-`δ > 0` some linear map `T : V → E` extends `A`, satisfies `g (T v) = ι v g` for `g ∈ G`, and
-satisfies `‖T uᵢ‖ < 1 + δ`. -/
+/-- The finite-system core of local reflexivity. Let $`\iota : V \to E\cdot\cdot` be linear on a
+finite-dimensional space, let $`G \le E^*` be finite-dimensional, let {lean}`A` lift {lean}`ι` into
+{lean}`E` on a subspace {lean}`F₀`, and let $`u_i` be finitely many points of {lean}`V` with
+$`\|\iota u_i\| \le 1`. Then for every $`\delta > 0` some linear map $`T : V \to E` extends
+{lean}`A`, satisfies $`g(T v) = (\iota v)(g)` for $`g \in G`, and satisfies
+$`\|T u_i\| < 1 + \delta`. -/
 private theorem exists_linearMap_norm_apply_lt
     (ι : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G]
@@ -244,9 +254,10 @@ section RCLike
 
 variable [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The principle of local reflexivity (`LinearIsometry.exists_continuousLinearMap_of_doubleDual`)
-over `𝕜 = ℝ` or `ℂ` with its `RCLike` structure, for a finite-dimensional normed space `V`: such a
-`V` is proper and linear maps out of it are continuous. -/
+/-- The principle of local reflexivity
+({forward}`LinearIsometry.exists_continuousLinearMap_of_doubleDual`) over $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}` with its {name}`RCLike` structure, for a finite-dimensional normed space {lean}`V`:
+such a {lean}`V` is proper and linear maps out of it are continuous. -/
 private theorem exists_continuousLinearMap_of_doubleDual_of_normedSpace {V : Type*}
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
     (ι : V →ₗᵢ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
@@ -314,17 +325,19 @@ end RCLike
 variable [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {V : Type*} [SeminormedAddCommGroup V] [Module 𝕜 V]
 
-/-- **The principle of local reflexivity.** Let `E` be a normed space over `𝕜 = ℝ` or `ℂ`
-(a normed field with `IsRCLikeNormedField 𝕜`), let `ι : V → E**` be a linear isometry of finite
-rank (`V ⧸ ker ι` is finite-dimensional) from a seminormed space, let `G` be a finite-dimensional
-subspace of the dual of `E`, and let `ε > 0`. Then some continuous linear map `T : V → E`
-satisfies `(1 - ε) ‖v‖ ≤ ‖T v‖ ≤ (1 + ε) ‖v‖`, preserves the pairing with `G` in the sense that
-`g (T v) = ι v g` for `g ∈ G`, and inverts the canonical embedding on `V`: `T v = x` whenever
-`ι v` is the canonical image of `x : E`.
+/-- *The principle of local reflexivity.* Let {lean}`E` be a normed space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (a normed field with {lean}`IsRCLikeNormedField 𝕜`), let
+$`\iota : V \to E\cdot\cdot` be a linear isometry of finite rank ($`V / \ker \iota` is
+finite-dimensional) from a seminormed space, let {lean}`G` be a finite-dimensional subspace of the
+dual of {lean}`E`, and let $`\varepsilon > 0`. Then some continuous linear map $`T : V \to E`
+satisfies $`(1 - \varepsilon) \|v\| \le \|T v\| \le (1 + \varepsilon) \|v\|`, preserves the pairing
+with {lean}`G` in the sense that $`g(T v) = (\iota v)(g)` for $`g \in G`, and inverts the canonical
+embedding on {lean}`V`: $`T v = x` whenever $`\iota v` is the canonical image of $`x : E`.
 
-The rank hypothesis holds whenever `V` is finite-dimensional; `ker ι` consists of the vectors of
-seminorm zero, which may span an infinite-dimensional subspace. No `NormedSpace 𝕜 V` instance is
-assumed: the isometry `ι` makes the seminorm of `V` homogeneous. -/
+The rank hypothesis holds whenever {lean}`V` is finite-dimensional; $`\ker \iota` consists of the
+vectors of seminorm zero, which may span an infinite-dimensional subspace. No
+{lean}`NormedSpace 𝕜 V` instance is assumed: the isometry {lean}`ι` makes the seminorm of {lean}`V`
+homogeneous. -/
 theorem exists_continuousLinearMap_of_doubleDual (ι : V →ₗᵢ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     [FiniteDimensional 𝕜 (V ⧸ LinearMap.ker ι.toLinearMap)]
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G] {ε : ℝ} (hε : 0 < ε) :
@@ -365,10 +378,11 @@ theorem exists_continuousLinearMap_of_doubleDual (ι : V →ₗᵢ[𝕜] StrongD
   · rw [hTG (SeparationQuotient.mk v) g hg, SeparationQuotient.liftₗᵢ_mk]
   · exact hTJ (SeparationQuotient.mk v) x (by rw [SeparationQuotient.liftₗᵢ_mk, hv])
 
-/-- **The principle of local reflexivity**, with multiplicative bounds: under the
-hypotheses of `LinearIsometry.exists_continuousLinearMap_of_doubleDual`, some continuous linear
-map `T : V → E` satisfies `‖T v‖ ≤ (1 + ε) ‖v‖` and `‖v‖ ≤ (1 + ε) ‖T v‖`, preserves the pairing
-with `G` and inverts the canonical embedding on `V`. -/
+/-- *The principle of local reflexivity*, with multiplicative bounds: under the hypotheses of
+{name}`LinearIsometry.exists_continuousLinearMap_of_doubleDual`, some continuous linear map
+$`T : V \to E` satisfies $`\|T v\| \le (1 + \varepsilon) \|v\|` and
+$`\|v\| \le (1 + \varepsilon) \|T v\|`, preserves the pairing with {lean}`G` and inverts the
+canonical embedding on {lean}`V`. -/
 theorem exists_continuousLinearMap_of_doubleDual_norm_le_mul
     (ι : V →ₗᵢ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     [FiniteDimensional 𝕜 (V ⧸ LinearMap.ker ι.toLinearMap)]

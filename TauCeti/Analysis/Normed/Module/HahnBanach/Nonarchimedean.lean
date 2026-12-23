@@ -12,61 +12,66 @@ public import TauCeti.Analysis.LocallyConvex.HahnBanach.Nonarchimedean
 import Mathlib.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Module.Bases.Orthogonal
 import TauCeti.Analysis.Normed.Module.Seminorm.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonarchimedean Hahn–Banach theorem for normed spaces
 
 Over a nontrivially normed field, every continuous linear operator from a subspace of an
-ultrapseudometric seminormed space `V` into a spherically complete ultrapseudometric space `W`
-extends to all of `V` with the exact same operator norm. Unlike the archimedean Hahn–Banach
-theorem, the target space `W` may be arbitrary (in particular infinite-dimensional) as long as it
-is spherically complete, and the norm values of `V` need not lie in the value group of the scalar
-field `K`.
+ultrapseudometric seminormed space $`V` into a spherically complete ultrapseudometric space $`W`
+extends to all of $`V` with the exact same operator norm. Unlike the archimedean Hahn–Banach
+theorem, the target space $`W` may be arbitrary (in particular infinite-dimensional) as long as it
+is spherically complete, and the norm values of $`V` need not lie in the value group of the scalar
+field $`K`.
 
-When the scalar field `K` itself is ultrametric and spherically complete, this yields the standard
+When the scalar field $`K` itself is ultrametric and spherically complete, this yields the standard
 corollaries:
 * exact separation of a vector outside the closure of a subspace by a functional of norm
-  `(infDist v U)⁻¹`;
-* exact norm-preserving functionals (`ℓ x = 1`, `‖ℓ‖ = ‖x‖⁻¹`) for every vector of nonzero norm;
-* norm preservation of the canonical evaluation map `V →ₗᵢ[K] V''` into the strong bidual, without
-  assuming `‖V‖ ⊆ ‖K‖` (hence an isometric embedding when `V` is normed);
+  $`(\operatorname{infDist}(v, U))^{-1}`;
+* exact norm-preserving functionals ($`\mathcal{l} x = 1`, $`\|\mathcal{l}\| = \|x\|^{-1}`) for
+  every vector of nonzero norm;
+* norm preservation of the canonical evaluation map (a linear isometry from $`V` to the strong
+  bidual $`V''` over $`K`) into the strong bidual, without assuming $`\|V\| \subseteq \|K\|` (hence
+  an isometric embedding when $`V` is normed);
 * characterization of subspace closures by vanishing continuous functionals, and separation of
-  points by `StrongDual K V` when `V` is normed;
-* contractive (`‖P‖ ≤ 1`) continuous projections onto every spherically complete subspace and, in
-  particular, onto every finite-dimensional subspace, making all such subspaces topologically
+  points by {name}`StrongDual` of $`V` over $`K` when $`V` is normed;
+* contractive ($`\|P\| \le 1`) continuous projections onto every spherically complete subspace and,
+  in particular, onto every finite-dimensional subspace, making all such subspaces topologically
   complemented.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_extension_norm_eq_of_sphericallyComplete`: norm-preserving
+* {forward}`ContinuousLinearMap.exists_extension_norm_eq_of_sphericallyComplete`: norm-preserving
   extension of a continuous linear operator from a subspace into a spherically complete
   ultrapseudometric space.
-* `LinearIsometry.exists_extension_norm_eq_of_sphericallyComplete`: norm-preserving extension along
-  a linear isometric embedding.
-* `Submodule.exists_strongDual_eq_zero_apply_eq_one_norm_eq_inv_infDist`: separation from a
-  subspace with exact operator norm `(infDist v U)⁻¹`.
-* `TauCeti.exists_strongDual_apply_eq_one_norm_eq_inv`: existence of a continuous functional with
-  `ℓ x = 1` and `‖ℓ‖ = ‖x‖⁻¹`.
-* `NormedSpace.norm_inclusionInDoubleDual_of_sphericallyComplete` and
-  `NormedSpace.inclusionInDoubleDualLiOfSphericallyComplete`: the canonical map into the strong
-  bidual preserves norms (and is an isometric embedding when `V` is normed).
-* `Submodule.mem_closure_iff_forall_strongDual_eq_zero_of_sphericallyComplete` and
-  `TauCeti.separatingDual_of_sphericallyComplete`: closure characterization by vanishing continuous
-  functionals, and separating dual when `V` is normed.
-* `Submodule.exists_proj_norm_le_one_of_sphericallyComplete`,
-  `Submodule.closedComplemented_of_sphericallyComplete`,
-  `Submodule.exists_proj_norm_le_one_of_finiteDimensional_of_sphericallyComplete`, and
-  `Submodule.closedComplemented_of_finiteDimensional_of_sphericallyComplete`: contractive
+* {forward}`LinearIsometry.exists_extension_norm_eq_of_sphericallyComplete`: norm-preserving
+  extension along a linear isometric embedding.
+* {forward}`Submodule.exists_strongDual_eq_zero_apply_eq_one_norm_eq_inv_infDist`: separation from a
+  subspace with exact operator norm $`(\operatorname{infDist}(v, U))^{-1}`.
+* {forward}`TauCeti.exists_strongDual_apply_eq_one_norm_eq_inv`: existence of a continuous
+  functional with $`\mathcal{l} x = 1` and $`\|\mathcal{l}\| = \|x\|^{-1}`.
+* {forward}`NormedSpace.norm_inclusionInDoubleDual_of_sphericallyComplete` and
+  {forward}`NormedSpace.inclusionInDoubleDualLiOfSphericallyComplete`: the canonical map into the
+  strong bidual preserves norms (and is an isometric embedding when $`V` is normed).
+* {forward}`Submodule.mem_closure_iff_forall_strongDual_eq_zero_of_sphericallyComplete` and
+  {forward}`TauCeti.separatingDual_of_sphericallyComplete`: closure characterization by vanishing
+  continuous functionals, and separating dual when $`V` is normed.
+* {forward}`Submodule.exists_proj_norm_le_one_of_sphericallyComplete`,
+  {forward}`Submodule.closedComplemented_of_sphericallyComplete`,
+  {forward}`Submodule.exists_proj_norm_le_one_of_finiteDimensional_of_sphericallyComplete`, and
+  {forward}`Submodule.closedComplemented_of_finiteDimensional_of_sphericallyComplete`: contractive
   projections and topological complementation of spherically complete and finite-dimensional
   subspaces.
 
 ## References
 
-* A. W. Ingleton, *The Hahn–Banach theorem for non-Archimedean-valued fields*,
+* A. W. Ingleton, _The Hahn–Banach theorem for non-Archimedean-valued fields_,
   Proc. Cambridge Philos. Soc. 48 (1952), 41–45.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §9, Proposition 9.2 and
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §9, Proposition 9.2 and
   Corollaries 9.3–9.4.
-* C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued Fields*,
+* C. Perez-Garcia and W. H. Schikhof, _Locally Convex Spaces over Non-Archimedean Valued Fields_,
   Cambridge Studies in Advanced Mathematics 119, Cambridge University Press, 2010, Chapter 4.
 -/
 
@@ -82,7 +87,7 @@ variable {K V W : Type*} [NontriviallyNormedField K]
   [SeminormedAddCommGroup W] [NormedSpace K W] [IsUltrametricDist W]
   [TauCeti.SphericallyCompleteSpace W]
 
-/-- **Nonarchimedean Hahn–Banach theorem** (Ingleton's theorem): every continuous linear map from
+/-- *Nonarchimedean Hahn–Banach theorem* (Ingleton's theorem): every continuous linear map from
 a subspace of an ultrapseudometric seminormed space into a spherically complete ultrapseudometric
 space extends to the whole space with the same operator norm. -/
 theorem exists_extension_norm_eq_of_sphericallyComplete {U : Submodule K V} (f : U →L[K] W) :
@@ -136,11 +141,11 @@ variable {K V : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
   [TauCeti.SphericallyCompleteSpace K]
   [SeminormedAddCommGroup V] [NormedSpace K V] [IsUltrametricDist V]
 
-/-- Given a vector `v` outside the closure of a submodule `U` of an ultrapseudometric seminormed
-space over a spherically complete ultrametric field, there exists a continuous linear functional
-vanishing on `U`, taking the value `1` at `v`, and having operator norm exactly
-`(Metric.infDist v U)⁻¹`. The distance `Metric.infDist v U` need not lie in the value group of
-`K`. -/
+/-- Given a vector {lean}`v` outside the closure of a submodule {lean}`U` of an ultrapseudometric
+seminormed space over a spherically complete ultrametric field, there exists a continuous linear
+functional vanishing on {lean}`U`, taking the value $`1` at {lean}`v`, and having operator norm
+exactly {lean}`(Metric.infDist v U)⁻¹`. The distance {lean}`Metric.infDist v U` need not lie in the
+value group of {lean}`K`. -/
 theorem exists_strongDual_eq_zero_apply_eq_one_norm_eq_inv_infDist (U : Submodule K V) {v : V}
     (hv : v ∉ closure (U : Set V)) :
     ∃ ℓ : StrongDual K V,
@@ -182,9 +187,9 @@ variable (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
   [SphericallyCompleteSpace K]
   {V : Type*} [SeminormedAddCommGroup V] [NormedSpace K V] [IsUltrametricDist V]
 
-/-- For every vector `x` of nonzero norm in an ultrapseudometric seminormed space over a
-spherically complete ultrametric field, there exists a continuous linear functional `ℓ` with
-`ℓ x = 1` and `‖ℓ‖ = ‖x‖⁻¹`. -/
+/-- For every vector {lean}`x` of nonzero norm in an ultrapseudometric seminormed space over a
+spherically complete ultrametric field, there exists a continuous linear functional $`\mathcal{l}`
+with $`\mathcal{l} x = 1` and $`\|\mathcal{l}\| = \|x\|^{-1}`. -/
 theorem exists_strongDual_apply_eq_one_norm_eq_inv {x : V} (hx : ‖x‖ ≠ 0) :
     ∃ ℓ : StrongDual K V, ℓ x = 1 ∧ ‖ℓ‖ = ‖x‖⁻¹ := by
   have hinf : Metric.infDist x ((⊥ : Submodule K V) : Set V) = ‖x‖ := by
@@ -210,7 +215,7 @@ variable (K V : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
 
 /-- The canonical evaluation map from an ultrapseudometric seminormed space over a spherically
 complete ultrametric field into its strong bidual preserves norms exactly, even when the values of
-the norm on `V` do not lie in the value group of `K`. -/
+the norm on {lean}`V` do not lie in the value group of {lean}`K`. -/
 @[simp]
 theorem norm_inclusionInDoubleDual_of_sphericallyComplete (x : V) :
     ‖inclusionInDoubleDual K V x‖ = ‖x‖ := by
@@ -246,8 +251,9 @@ theorem toContinuousLinearMap_inclusionInDoubleDualLiOfSphericallyComplete :
 
 variable {V}
 
-/-- If `‖f x‖ ≤ M * ‖f‖` for every continuous linear functional `f` on an ultrapseudometric
-seminormed space over a spherically complete ultrametric field, then `‖x‖ ≤ M`. -/
+/-- If {lean}`∀ f : StrongDual K V, ‖f x‖ ≤ M * ‖f‖` for every continuous linear functional $`f` on
+an ultrapseudometric seminormed space over a spherically complete ultrametric field, then
+$`\|x\| \le M`. -/
 theorem norm_le_dual_bound_of_sphericallyComplete (x : V) {M : ℝ} (hMp : 0 ≤ M)
     (hM : ∀ f : StrongDual K V, ‖f x‖ ≤ M * ‖f‖) : ‖x‖ ≤ M := by
   rw [← norm_inclusionInDoubleDual_of_sphericallyComplete K V x]
@@ -265,9 +271,9 @@ variable {K V : Type*} [NormedField K] [IsUltrametricDist K]
   [TauCeti.SphericallyCompleteSpace K]
   [SeminormedAddCommGroup V] [NormedSpace K V] [IsUltrametricDist V]
 
-/-- In an ultrapseudometric seminormed space over a spherically complete ultrametric field, a
-vector lies in the closure of a submodule `U` iff every continuous linear functional vanishing on
-`U` vanishes at `v`. -/
+/-- In an ultrapseudometric seminormed space over a spherically complete ultrametric field, a vector
+lies in the closure of a submodule {lean}`U` iff every continuous linear functional vanishing on
+{lean}`U` vanishes at {lean}`v`. -/
 theorem mem_closure_iff_forall_strongDual_eq_zero_of_sphericallyComplete (U : Submodule K V)
     {v : V} : v ∈ closure (U : Set V) ↔ ∀ ℓ : StrongDual K V, (∀ u ∈ U, ℓ u = 0) → ℓ v = 0 :=
   (norm_withSeminorms K V).mem_closure_iff_forall_strongDual_eq_zero_of_isNonarchimedean
@@ -280,8 +286,8 @@ end Submodule
 namespace TauCeti
 
 /-- Every ultrametric normed space over a spherically complete ultrametric field has separating
-continuous dual. Not an instance to avoid adding a `SphericallyCompleteSpace` branch to every
-`SeparatingDual` typeclass search. -/
+continuous dual. Not an instance to avoid adding a {name}`SphericallyCompleteSpace` branch to every
+{name}`SeparatingDual` typeclass search. -/
 theorem separatingDual_of_sphericallyComplete (K V : Type*) [NormedField K] [IsUltrametricDist K]
     [SphericallyCompleteSpace K] [NormedAddCommGroup V] [NormedSpace K V]
     [IsUltrametricDist V] : SeparatingDual K V :=
@@ -330,7 +336,7 @@ variable {K V : Type*} [NontriviallyNormedField K]
   [SeminormedAddCommGroup V] [NormedSpace K V] [IsUltrametricDist V]
 
 /-- Every spherically complete submodule of an ultrapseudometric seminormed space over a
-nontrivially normed field admits a continuous projection of operator norm at most `1`. -/
+nontrivially normed field admits a continuous projection of operator norm at most $`1`. -/
 theorem exists_proj_norm_le_one_of_sphericallyComplete (U : Submodule K V)
     [TauCeti.SphericallyCompleteSpace U] :
     ∃ P : V →L[K] U, (∀ u : U, P u = u) ∧ ‖P‖ ≤ 1 := by
@@ -339,7 +345,7 @@ theorem exists_proj_norm_le_one_of_sphericallyComplete (U : Submodule K V)
 
 /-- Every finite-dimensional submodule of an ultrapseudometric seminormed space over a spherically
 complete ultrametric nontrivially normed field admits a continuous projection of operator norm at
-most `1`. -/
+most $`1`. -/
 theorem exists_proj_norm_le_one_of_finiteDimensional_of_sphericallyComplete [IsUltrametricDist K]
     [TauCeti.SphericallyCompleteSpace K] (U : Submodule K V) [FiniteDimensional K U] :
     ∃ P : V →L[K] U, (∀ u : U, P u = u) ∧ ‖P‖ ≤ 1 :=

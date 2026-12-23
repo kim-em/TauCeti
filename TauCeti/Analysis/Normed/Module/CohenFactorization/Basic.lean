@@ -10,47 +10,59 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Analysis.Normed.Module.Essential
 import TauCeti.Analysis.Normed.Module.Unitization.Basic
 import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Hewitt factorization for Banach left modules
 
-Let `A` be a possibly nonunital Banach algebra acting on a Banach space `E` on the left through a
-bounded bilinear map `L : A →L[𝕜] E →L[𝕜] E` with `L (a * b) x = L a (L b x)`. The action need not
-be contractive or unital. A left approximate identity of `A` is a proper filter `l` on `A` with
-`e * a → a` along `l` for every `a`; it is bounded by `C` when `‖e‖ ≤ C` eventually along `l`.
+Let $`A` be a possibly nonunital Banach algebra acting on a Banach space $`E` on the left through a
+bounded $`\Bbbk`-bilinear map $`L \colon A \to_{L[\Bbbk]} (E \to_{L[\Bbbk]} E)` (curried, as a
+{name}`ContinuousLinearMap` into continuous linear maps) with $`L(a \cdot b, x) = L(a, L(b, x))`.
+The action need not be contractive or unital. A left approximate identity of $`A` is a proper
+filter $`l` on $`A` with $`e \cdot a \to a` along $`l` for every $`a`; it is bounded by $`C` when
+$`\|e\| \le C` eventually along $`l`.
 
-The *essential part* of `E` is `L.essentialSubmodule`, the closed linear span of `A · E`; a
-bounded left approximate identity converges to the identity on it
-(`TauCeti.Analysis.Normed.Module.Essential`). This file proves:
+The _essential part_ of $`E` is
+{name (scope := "TauCeti.Topology.Algebra.Module.Essential")}`ContinuousLinearMap.essentialSubmodule`
+of $`L`, the closed linear span of $`A \cdot E`; a bounded left approximate identity converges to
+the identity on it ({module}`TauCeti.Analysis.Normed.Module.Essential`). This file proves:
 
-* the Cohen–Hewitt factorization theorem: every `x` in `L.essentialSubmodule` factors as `x = a · y`
-  with `‖a‖ ≤ C`, `y` in the closure of `A · x`, and `y` arbitrarily close to `x`;
-* consequently `A · E` is already a closed linear subspace: it equals `L.essentialSubmodule`;
-* in particular, every element of `A` is a product of two elements of `A`.
+* the Cohen–Hewitt factorization theorem: every $`x` in
+  {name (scope := "TauCeti.Topology.Algebra.Module.Essential")}`ContinuousLinearMap.essentialSubmodule`
+  of $`L` factors as $`x = a \cdot y` with $`\|a\| \le C`, $`y` in the closure of $`A \cdot x`, and
+  $`y` arbitrarily close to $`x`;
+* consequently $`A \cdot E` is already a closed linear subspace: it equals
+  {name (scope := "TauCeti.Topology.Algebra.Module.Essential")}`ContinuousLinearMap.essentialSubmodule`
+  of $`L`;
+* in particular, every element of $`A` is a product of two elements of $`A`.
 
 ## Implementation notes
 
-The proof is the classical one. Fix `0 < t` with `t * (1 + C) = 1 / 2`. In the `ℓ¹`
-unitization `A⁺ = WithLp 1 (Unitization 𝕜 A)` put
-`aₙ = (1 - t) ^ n + ∑_{k < n} t (1 - t) ^ k eₖ`, with `eₖ` chosen inductively from the approximate
-identity. The identity `aₙ₊₁ = ((1 - t) + t eₙ) aₙ + t (fₙ - eₙ fₙ)`, where `fₙ` is the `A`-part
-of `aₙ`, shows that each `aₙ` is invertible with `‖aₙ⁻¹‖ ≤ 4 ^ n`, once `eₙ` nearly fixes `fₙ`.
-Choosing `eₙ` to nearly fix `aₙ⁻¹ · x` as well makes `yₙ = aₙ⁻¹ · x` a Cauchy sequence. Its limit
-`y` satisfies `a · y = x`, where `a = ∑ₖ t (1 - t) ^ k eₖ` has norm at most `C`.
+The proof is the classical one. Fix $`0 < t` with $`t \cdot (1 + C) = 1 / 2`. In the
+$`\mathcal{l}^1` unitization $`A^+ = \operatorname{WithLp}(1, \operatorname{Unitization}(\Bbbk, A))`
+put $`a_n = (1 - t)^n + \sum_{k < n} t (1 - t)^k e_k`, with $`e_k` chosen inductively from the
+approximate identity. The identity $`a_{n+1} = ((1 - t) + t e_n) a_n + t (f_n - e_n f_n)`, where
+$`f_n` is the $`A`-part of $`a_n`, shows that each $`a_n` is invertible with
+$`\|a_n^{-1}\| \le 4^n`, once $`e_n` nearly fixes $`f_n`. Choosing $`e_n` to nearly fix
+$`a_n^{-1} \cdot x` as well makes $`y_n = a_n^{-1} \cdot x` a Cauchy sequence. Its limit $`y`
+satisfies $`a \cdot y = x`, where $`a = \sum_k t (1 - t)^k e_k` has norm at most $`C`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_apply_eq_of_mem_essentialSubmodule`: the Cohen–Hewitt
+* {forward}`ContinuousLinearMap.exists_apply_eq_of_mem_essentialSubmodule`: the Cohen–Hewitt
   factorization theorem.
-* `ContinuousLinearMap.coe_essentialSubmodule_eq_range`: the essential part is `A · E`.
-* `TauCeti.exists_mul_eq_of_tendsto_mul_right`: every element of `A` factors as `a * y` with
-  `‖a‖ ≤ C`.
+* {forward}`ContinuousLinearMap.coe_essentialSubmodule_eq_range`: the essential part is
+  $`A \cdot E`.
+* {forward}`TauCeti.exists_mul_eq_of_tendsto_mul_right`: every element of $`A` factors as
+  $`a \cdot y` with $`\|a\| \le C`.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, Theorem 2.9.24.
-* E. Hewitt, *The ranges of certain convolution operators*, Math. Scand. 15 (1964), 147–155.
-* P. J. Cohen, *Factorization in group algebras*, Duke Math. J. 26 (1959), 199–205.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, Theorem 2.9.24.
+* E. Hewitt, _The ranges of certain convolution operators_, Math. Scand. 15 (1964), 147–155.
+* P. J. Cohen, _Factorization in group algebras_, Duke Math. J. 26 (1959), 199–205.
 -/
 
 public section
@@ -64,8 +76,8 @@ namespace TauCeti.CohenHewitt
 variable {𝕜 A E : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The algebraic identity behind one Cohen–Hewitt step: in the `ℓ¹` unitization,
-`(1 - τ) s + (f + τ s e) = (1 - w) (s + f) + τ (f - e f)` with `w = τ - τ e`. -/
+/-- The algebraic identity behind one Cohen–Hewitt step: in the $`\mathcal{l}^1` unitization,
+$`(1 - \tau) s + (f + \tau s e) = (1 - w) (s + f) + \tau (f - e f)` with $`w = \tau - \tau e`. -/
 private lemma toLp_inl_add_eq_one_sub_mul_add (τ s : 𝕜) (f e : A) :
     toLp 1 (inl ((1 - τ) * s) + ((f + (τ * s) • e : A) : Unitization 𝕜 A)) =
       (1 - toLp 1 (inl τ + ((-(τ • e) : A) : Unitization 𝕜 A))) *
@@ -80,10 +92,10 @@ private lemma toLp_inl_add_eq_one_sub_mul_add (τ s : 𝕜) (f e : A) :
   · simp [smul_mul_assoc]
     module
 
-/-- The increment of one Cohen–Hewitt step. Let `a` and `a'` be units of the `ℓ¹` unitization
-with `a - a' = c (1 - e)`, `‖c‖ ≤ 1` and `‖a'⁻¹‖ ≤ M`, and put `y = a⁻¹ · x`. Then
-`a'⁻¹ · x - y = a'⁻¹ · c (y - e · y)`, so `a'⁻¹ · x` is within `δ` of `y` once `e` nearly
-fixes `y`. -/
+/-- The increment of one Cohen–Hewitt step. Let {lean}`a` and {lean}`a'` be units of the
+$`\mathcal{l}^1` unitization with $`a - a' = c(1 - e)`, $`\|c\| \le 1` and $`\|a'^{-1}\| \le M`, and
+put $`y = a^{-1} \cdot x`. Then $`a'^{-1} \cdot x - y = a'^{-1} \cdot c (y - e \cdot y)`, so
+$`a'^{-1} \cdot x` is within {lean}`δ` of $`y` once {lean}`e` nearly fixes $`y`. -/
 private lemma dist_unitizationAction_inverse_le (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {a a' : WithLp 1 (Unitization 𝕜 A)}
     (ha : IsUnit a) (ha' : IsUnit a') {c : 𝕜} (hc : ‖c‖ ≤ 1) {e : A}
@@ -117,8 +129,8 @@ private lemma dist_unitizationAction_inverse_le (L : A →L[𝕜] E →L[𝕜] E
         rw [one_mul, ← mul_div_assoc, div_le_iff₀ (by positivity)]
         nlinarith [mul_nonneg hK.le hM0]
 
-/-- If `s + f` is a unit of the `ℓ¹` unitization, then `y = (s + f)⁻¹ · x` solves
-`s • y + f · y = x`. -/
+/-- If $`s + f` is a unit of the $`\mathcal{l}^1` unitization, then $`y = (s + f)^{-1} \cdot x`
+solves $`s \cdot y + f \cdot y = x`. -/
 private lemma smul_add_apply_unitizationAction_inverse (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {s : 𝕜} {f : A}
     (hu : IsUnit (toLp 1 (inl s + (f : Unitization 𝕜 A)))) (x : E) :
@@ -131,9 +143,10 @@ private lemma smul_add_apply_unitizationAction_inverse (L : A →L[𝕜] E →L[
 
 variable [CompleteSpace A]
 
-/-- The unit part of one Cohen–Hewitt step. Suppose `a = s + f` is a unit of the `ℓ¹`
-unitization with `‖a⁻¹‖ ≤ M`, and `‖τ‖ * (1 + C) ≤ 1 / 2`. If `‖e‖ ≤ C` and `e` nearly fixes `f`,
-then `a' = (1 - τ) s + (f + τ s e)` is again a unit, with `‖a'⁻¹‖ ≤ 4 M`. -/
+/-- The unit part of one Cohen–Hewitt step. Suppose $`a = s + f` is a unit of the $`\mathcal{l}^1`
+unitization with $`\|a^{-1}\| \le M`, and $`\|\tau\| \cdot (1 + C) \le 1 / 2`. If $`\|e\| \le C` and
+{lean}`e` nearly fixes {lean}`f`, then $`a' = (1 - \tau) s + (f + \tau s e)` is again a unit, with
+$`\|a'^{-1}\| \le 4 M`. -/
 private lemma isUnit_and_norm_inverse_le_step {τ s : 𝕜} {C M : ℝ} (hτ : ‖τ‖ * (1 + C) ≤ 1 / 2)
     {f e : A} (heC : ‖e‖ ≤ C) (he : ‖f - e * f‖ < 1 / (4 * ‖τ‖ * M + 1))
     (hu : IsUnit (toLp 1 (inl s + (f : Unitization 𝕜 A))))
@@ -161,11 +174,12 @@ private lemma isUnit_and_norm_inverse_le_step {τ s : 𝕜} {C M : ℝ} (hτ : �
   rw [div_le_iff₀ (by linarith)]
   nlinarith
 
-/-- One step of the Cohen–Hewitt construction. Suppose `a = s + f` is a unit of the `ℓ¹`
-unitization with `‖a⁻¹‖ ≤ M`, and `‖τ‖ * (1 + C) ≤ 1 / 2`. Choosing `e` from the approximate
-identity so that it nearly fixes both `f` and `a⁻¹ · x`, the element
-`a' = (1 - τ) s + (f + τ s e) = ((1 - τ) + τ e) a + τ (f - e f)` is again a unit, with
-`‖a'⁻¹‖ ≤ 4 M`, and `a'⁻¹ · x` is within `δ` of `a⁻¹ · x`. -/
+/-- One step of the Cohen–Hewitt construction. Suppose $`a = s + f` is a unit of the
+$`\mathcal{l}^1` unitization with $`\|a^{-1}\| \le M`, and $`\|\tau\| \cdot (1 + C) \le 1 / 2`.
+Choosing $`e` from the approximate identity so that it nearly fixes both {lean}`f` and
+$`a^{-1} \cdot x`, the element
+$`a' = (1 - \tau) s + (f + \tau s e) = ((1 - \tau) + \tau e) a + \tau (f - e f)` is again a unit,
+with $`\|a'^{-1}\| \le 4 M`, and $`a'^{-1} \cdot x` is within {lean}`δ` of $`a^{-1} \cdot x`. -/
 private lemma exists_step (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z, L (a * b) z = L a (L b z))
     {l : Filter A} [l.NeBot] {C : ℝ} (hC : ∀ᶠ e in l, ‖e‖ ≤ C)
     (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) {x : E} (hlx : Tendsto (fun e ↦ L e x) l (𝓝 x))
@@ -199,10 +213,10 @@ private lemma exists_step (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z, L (
     ring
   · simp
 
-/-- `exists_step` at stage `n` of the recursion, with `s = (1 - τ) ^ n`, `M = 4 ^ n` and
-`δ = ε / 2 / 2 / 2 ^ n`. It is stated for every `f`, so that `choose` can build the sequence: the
-conclusion is only claimed when `(1 - τ) ^ n + f` is a unit with inverse of norm at most
-`4 ^ n`, which the recursion maintains. -/
+/-- {name}`exists_step` at stage {lean}`n` of the recursion, with $`s = (1 - \tau)^n`, $`M = 4^n`
+and $`\delta = \varepsilon / 2 / 2 / 2^n`. It is stated for every {lean}`f`, so that
+{tactic}`choose` can build the sequence: the conclusion is only claimed when $`(1 - \tau)^n + f` is
+a unit with inverse of norm at most $`4^n`, which the recursion maintains. -/
 private lemma exists_step_pow (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z, L (a * b) z = L a (L b z))
     {l : Filter A} [l.NeBot] {C : ℝ} (hC : ∀ᶠ e in l, ‖e‖ ≤ C)
     (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) {x : E} (hlx : Tendsto (fun e ↦ L e x) l (𝓝 x))
@@ -228,12 +242,14 @@ private lemma exists_step_pow (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z,
   · obtain ⟨e, he⟩ := hC.exists
     exact ⟨e, he, fun h₁ h₂ ↦ absurd ⟨h₁, h₂⟩ h⟩
 
-/-- The recursive part of the Cohen–Hewitt construction. Let `l` be a `C`-bounded left approximate
-identity of `A` with `L e x → x` along `l`, let `‖τ‖ * (1 + C) ≤ 1 / 2` and
-`‖τ * (1 - τ) ^ n‖ ≤ 1` for all `n`, and let `0 < ε`. Then there are a sequence `f` in `A` and a
-sequence `y` in `E` with `f 0 = 0` and `y 0 = x`, such that `f` has increments at most
-`‖τ (1 - τ) ^ n‖ * C`, `y` moves by at most `ε / 2 / 2 / 2 ^ n` at each step, every `y n` lies in
-`closure (A · x)`, and `(1 - τ) ^ n • y n + f n · y n = x`. -/
+/-- The recursive part of the Cohen–Hewitt construction. Let {lean}`l` be a {lean}`C`-bounded left
+approximate identity of {lean}`A` with $`L e x \to x` along {lean}`l`, let
+$`\|\tau\| \cdot (1 + C) \le 1 / 2` and $`\|\tau \cdot (1 - \tau)^n\| \le 1` for all $`n`, and let
+$`0 < \varepsilon`. Then there are a sequence $`f` in {lean}`A` and a sequence $`y` in {lean}`E`
+with $`f(0) = 0` and $`y(0) = x`, such that $`f` has increments at most
+$`\|\tau (1 - \tau)^n\| \cdot C`, $`y` moves by at most $`\varepsilon / 2 / 2 / 2^n` at each step,
+every $`y(n)` lies in $`\operatorname{closure}(A \cdot x)`, and
+$`(1 - \tau)^n \cdot y n + f n \cdot y n = x`. -/
 private lemma exists_seq (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z, L (a * b) z = L a (L b z))
     {l : Filter A} [l.NeBot] {C : ℝ} (hC : ∀ᶠ e in l, ‖e‖ ≤ C)
     (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) {x : E} (hlx : Tendsto (fun e ↦ L e x) l (𝓝 x))
@@ -271,11 +287,12 @@ private lemma exists_seq (L : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b z, L (a
     exact (hE' n (f n) (hinv n).1 (hinv n).2).2.2
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- The limit step of the Cohen–Hewitt construction. Let `f 0 = 0` and `y 0 = x`, let the increments
-of `f` be at most `t * C * (1 - t) ^ n` for some `0 < t` and those of `y` at most
-`ε / 2 / 2 / 2 ^ n`, and let `(1 - τ) ^ n • y n + f n · y n = x` for all `n` with `‖1 - τ‖ < 1`.
-Then there are `a` with `‖a‖ ≤ C` and `z` with `‖z - x‖ ≤ ε / 2` such that `y` tends to `z`
-and `a · z = x`. -/
+/-- The limit step of the Cohen–Hewitt construction. Let {lean}`f 0 = 0` and {lean}`y 0 = x`, let
+the increments of {lean}`f` be at most $`t \cdot C \cdot (1 - t)^n` for some $`0 < t` and those of
+{lean}`y` at most $`\varepsilon / 2 / 2 / 2^n`, and let
+$`(1 - \tau)^n \cdot y n + f n \cdot y n = x` for all $`n` with $`\|1 - \tau\| < 1`. Then there are
+$`a` with $`\|a\| \le C` and $`z` with $`\|z - x\| \le \varepsilon / 2` such that {lean}`y` tends to
+$`z` and $`a \cdot z = x`. -/
 private lemma exists_apply_eq_of_tendsto [CompleteSpace E] (L : A →L[𝕜] E →L[𝕜] E) {x : E}
     {τ : 𝕜} (hτ : ‖1 - τ‖ < 1) {t C ε : ℝ} (ht₀ : 0 < t) {f : ℕ → A} {y : ℕ → E}
     (hf₀ : f 0 = 0) (hy₀ : y 0 = x) (hf : ∀ n, dist (f n) (f (n + 1)) ≤ t * C * (1 - t) ^ n)
@@ -306,10 +323,11 @@ variable {𝕜 A E : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [NormedSpace �
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- **Cohen–Hewitt factorization.** Let `A` be a Banach algebra with a left approximate identity
-`l` bounded by `C`, acting boundedly on the left of a Banach space `E` through `L`. Every `x` in
-the essential part `L.essentialSubmodule` factors as `x = L a y` with `‖a‖ ≤ C`, where `y` lies
-in the closure of `A · x` and within any prescribed distance `ε` of `x`. -/
+/-- *Cohen–Hewitt factorization.* Let {lean}`A` be a Banach algebra with a left approximate identity
+{lean}`l` bounded by {lean}`C`, acting boundedly on the left of a Banach space {lean}`E` through
+{lean}`L`. Every {lean}`x` in the essential part {lean}`L.essentialSubmodule` factors as
+$`x = L(a, y)` with $`\|a\| \le C`, where $`y` lies in the closure of $`A \cdot x` and within any
+prescribed distance {lean}`ε` of {lean}`x`. -/
 theorem exists_apply_eq_of_mem_essentialSubmodule (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) {x : E}
@@ -339,9 +357,9 @@ theorem exists_apply_eq_of_mem_essentialSubmodule (L : A →L[𝕜] E →L[𝕜]
     (by rw [hτ']; linarith) ht0 hf0 hy0 (fun n ↦ (hf n).trans_eq (by rw [hc]; ring)) hy hfac
   exact ⟨a₀, y₀, ha₀, isClosed_closure.mem_of_tendsto hy₀ (.of_forall hyx), by linarith, hfac₀⟩
 
-/-- Over a Banach algebra with a bounded left approximate identity, the set `A · E` of products
-is already a closed linear subspace of a Banach left module `E`: it equals
-`L.essentialSubmodule`. -/
+/-- Over a Banach algebra with a bounded left approximate identity, the set $`A \cdot E` of products
+is already a closed linear subspace of a Banach left module {lean}`E`: it equals
+{lean}`L.essentialSubmodule`. -/
 theorem coe_essentialSubmodule_eq_range (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) :
@@ -357,8 +375,9 @@ namespace TauCeti
 
 variable {A : Type*} [NonUnitalNormedRing A] [CompleteSpace A]
 
-/-- **Cohen's factorization theorem** for Banach algebras: if `A` has a left approximate identity
-bounded by `C`, then every element of `A` is a product `a * y` with `‖a‖ ≤ C`. -/
+/-- *Cohen's factorization theorem* for Banach algebras: if {lean}`A` has a left approximate
+identity bounded by {lean}`C`, then every element of {lean}`A` is a product $`a \cdot y` with
+$`\|a\| \le C`. -/
 theorem exists_mul_eq_of_tendsto_mul_right (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] {l : Filter A} [l.NeBot] {C : ℝ}
     (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) (x : A) :

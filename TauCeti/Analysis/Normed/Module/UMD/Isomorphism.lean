@@ -8,22 +8,25 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # UMD bounds under isomorphisms
 
-A linear map with `‖x‖ ≤ A * ‖T x‖` and `‖T x‖ ≤ B * ‖x‖` pulls back a cube bound with constant
-`A * C * B`, by `TauCeti.UMD.CubeBound.of_norm_bounds` in the basic module. A continuous linear
-equivalence gives the special case: it transports an admissible finite Paley–Walsh bound at a
-cost of at most the product of its operator norm and the operator norm of its inverse. The same
-estimate holds for the optimal extended constant, including infinite constants and fibres with
-zero seminorm. In particular, finiteness of the constant is an isomorphic invariant.
+A linear map with $`\|x\| \le A \cdot \|T(x)\|` and $`\|T(x)\| \le B \cdot \|x\|` pulls back a cube
+bound with constant $`A \cdot C \cdot B`, by {name}`TauCeti.UMD.CubeBound.of_norm_bounds` in the
+basic module. A continuous linear equivalence gives the special case: it transports an admissible
+finite Paley–Walsh bound at a cost of at most the product of its operator norm and the operator norm
+of its inverse. The same estimate holds for the optimal extended constant, including infinite
+constants and fibres with zero seminorm. In particular, finiteness of the constant is an isomorphic
+invariant.
 
 These estimates allow comparison of UMD constants by changing the norm of the fibre, for
 example when comparing finite-dimensional sequence spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 291–294.
 -/
 

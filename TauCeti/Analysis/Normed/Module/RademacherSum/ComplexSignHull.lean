@@ -12,50 +12,58 @@ import TauCeti.Algebra.Ring.Int.Units
 import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.SignCos
 import TauCeti.MeasureTheory.Integral.Bochner.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex polydiscs and the absolutely convex hull of the real sign cube
 
-Every vector `a : ι → ℂ` with `‖a i‖ ≤ 1` for all `i` is a complex combination
-`a = ∑ ε, w ε • ε` of real sign vectors `ε : ι → ℤˣ` with total mass `∑ ε, ‖w ε‖ ≤ π / 2`
-(`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one`). In other words, the complex
-polydisc lies in `π / 2` times the complex absolutely convex hull of the real sign cube. The
-constant `π / 2` is optimal uniformly over the dimension
-(`TauCeti.forall_exists_sum_norm_le_and_sum_units_smul_eq_iff`).
+Every vector $`a : \iota \to \mathbb{C}` with $`\|a i\| \le 1` for all $`i` is a complex combination
+$`a = \sum_{\varepsilon} w(\varepsilon) \cdot \varepsilon` of real sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` with total mass
+$`\sum_{\varepsilon} \|w(\varepsilon)\| \le \pi / 2`
+({forward}`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one`). In other words, the
+complex polydisc lies in $`\pi / 2` times the complex absolutely convex hull of the real sign cube.
+The constant $`\pi / 2` is optimal uniformly over the dimension
+({forward}`TauCeti.forall_exists_sum_norm_le_and_sum_units_smul_eq_iff`).
 
 For a unit complex number the representation comes from averaging over a phase:
-`exp (α i) = (1 / 4) ∫₀^{2π} sgn (cos (φ - α)) exp (φ i) dφ`
-(`TauCeti.integral_sign_cos_sub_mul_exp`). Using the same phase `φ` for every coordinate makes
-`φ ↦ (sgn (cos (φ - αᵢ)))ᵢ` a finitely valued map into the sign cube, whose fibres carry the
-weights; this treats the torus (`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_exp`). A point
-`a = ‖a‖ exp (θ i)` of the closed unit disc is the midpoint of `exp ((θ ± δ) i)` for
-`δ = arccos ‖a‖`, which costs no extra mass.
+$`\exp(\alpha i) = \frac{1}{4} \int_0^{2\pi} \operatorname{sgn}(\cos(\varphi - \alpha)) \exp(\varphi i) \, d\varphi`
+({name}`TauCeti.integral_sign_cos_sub_mul_exp`). Using the same phase $`\varphi` for every
+coordinate makes $`\varphi \mapsto (\operatorname{sgn} (\cos (\varphi - \alpha_i)))_i` a finitely
+valued map into the sign cube, whose fibres carry the weights; this treats the torus
+({forward}`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_exp`). A point
+$`a = \|a\| \exp (\theta i)` of the closed unit disc is the midpoint of
+$`\exp ((\theta \pm \delta) i)` for $`\delta = \arccos \|a\|`, which costs no extra mass.
 
-Optimality is tested on the `n`-th roots of unity `aⱼ = exp (2πj i / n)`. Pairing a
-representation with `conj aⱼ` gives `n ≤ (∑ ε, ‖w ε‖) · max_ε ‖∑ⱼ εⱼ conj aⱼ‖`. The maximum is at
-most the unweighted sample sum `sup_φ ∑ⱼ |sin (φ + 2πj / n)|`; for positive `n`, multiplying it by
-the mesh `2π / n` gives a Riemann sum of `|sin|` over a period, which
-`TauCeti.mul_sum_abs_sin_add_le` bounds by `4 + (2π)² / n`. So the maximum is at most
-`2n / π + 2π` (`TauCeti.norm_sum_units_smul_exp_le`).
+Optimality is tested on the $`n`-th roots of unity $`a_j = \exp(2\pi j i / n)`. Pairing a
+representation with $`\operatorname{conj}(a_j)` gives
+$`n \le \left(\sum_{\varepsilon} \|w(\varepsilon)\|\right) \cdot \max_{\varepsilon} \left\|\sum_j \varepsilon_j \operatorname{conj}(a_j)\right\|`.
+The maximum is at most the unweighted sample sum
+$`\sup_{\varphi} \sum_j |\sin(\varphi + 2\pi j / n)|`; for positive $`n`, multiplying it by the mesh
+$`2\pi / n` gives a Riemann sum of $`|\sin|` over a period, which
+{name}`TauCeti.mul_sum_abs_sin_add_le` bounds by $`4 + (2\pi)^2 / n`. So the maximum is at most
+$`2n / \pi + 2\pi` ({forward}`TauCeti.norm_sum_units_smul_exp_le`).
 
 This is the deterministic step behind the complex contraction principle for real Rademacher sums
-with constant `π / 2`.
+with constant $`\pi / 2`.
 
 ## Main declarations
 
-* `TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_exp`: the torus lies in `π / 2` times the
-  absolutely convex hull of the real sign cube.
-* `TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one`: so does the polydisc.
-* `TauCeti.norm_sum_units_smul_exp_le`: real sign sums of the `n`-th roots of unity have norm at
-  most `2n / π + 2π`.
-* `TauCeti.pi_div_two_le_of_forall_exists_sum_norm_le_and_sum_units_smul_eq`: no smaller dilation
-  works in every dimension.
-* `TauCeti.forall_exists_sum_norm_le_and_sum_units_smul_eq_iff`: the dilation `C` works in every
-  dimension if and only if `π / 2 ≤ C`.
+* {forward}`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_exp`: the torus lies in $`\pi / 2`
+  times the absolutely convex hull of the real sign cube.
+* {forward}`TauCeti.exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one`: so does the polydisc.
+* {forward}`TauCeti.norm_sum_units_smul_exp_le`: real sign sums of the $`n`-th roots of unity have
+  norm at most $`2n / \pi + 2\pi`.
+* {forward}`TauCeti.pi_div_two_le_of_forall_exists_sum_norm_le_and_sum_units_smul_eq`: no smaller
+  dilation works in every dimension.
+* {forward}`TauCeti.forall_exists_sum_norm_le_and_sum_units_smul_eq_iff`: the dilation $`C` works in
+  every dimension if and only if $`\pi / 2 \le C`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, §3.2, pp. 181–186 (contraction principles with real and complex coefficients).
 -/
 
@@ -82,9 +90,10 @@ theorem sum_smul_eq_sum_smul_sum_units_smul {ι E : Type*} [Fintype ι] [Decidab
   refine Finset.sum_congr rfl fun ε _ ↦ ?_
   rw [smul_assoc, smul_comm]
 
-/-- **Points of the torus.** Every vector `i ↦ exp (β i * I)` of unit complex numbers is a
-combination `∑ ε, w ε • ε` of the real sign vectors `ε : ι → ℤˣ` with complex weights of total mass
-`∑ ε, ‖w ε‖ ≤ π / 2`. -/
+/-- *Points of the torus.* Every vector $`i \mapsto \exp(\beta(i) \cdot I)` of unit complex numbers
+is a combination $`\sum_{\varepsilon} w(\varepsilon) \cdot \varepsilon` of the real sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` with complex weights of total mass
+$`\sum_{\varepsilon} \|w(\varepsilon)\| \le \pi / 2`. -/
 theorem exists_sum_norm_le_and_sum_units_smul_eq_exp {ι : Type*} [Fintype ι] [DecidableEq ι]
     (β : ι → ℝ) :
     ∃ w : (ι → ℤˣ) → ℂ, ∑ ε, ‖w ε‖ ≤ π / 2 ∧
@@ -137,9 +146,11 @@ theorem exists_sum_norm_le_and_sum_units_smul_eq_exp {ι : Type*} [Fintype ι] [
     simp_rw [← smul_div_assoc, ← Finset.sum_div, hW]
     ring
 
-/-- **The complex polydisc lies in `π / 2` times the absolutely convex hull of the real sign
-cube.** Every `a : ι → ℂ` with `‖a i‖ ≤ 1` for all `i` is a combination `a = ∑ ε, w ε • ε` of the
-real sign vectors `ε : ι → ℤˣ` with complex weights of total mass `∑ ε, ‖w ε‖ ≤ π / 2`. -/
+/-- *The complex polydisc lies in $`\pi / 2` times the absolutely convex hull of the real sign
+cube.* Every $`a : \iota \to \mathbb{C}` with $`\|a i\| \le 1` for all $`i` is a combination
+$`a = \sum_{\varepsilon} w(\varepsilon) \cdot \varepsilon` of the real sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` with complex weights of total mass
+$`\sum_{\varepsilon} \|w(\varepsilon)\| \le \pi / 2`. -/
 theorem exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one {ι : Type*} [Fintype ι]
     [DecidableEq ι] (a : ι → ℂ) (ha : ∀ i, ‖a i‖ ≤ 1) :
     ∃ w : (ι → ℤˣ) → ℂ, ∑ ε, ‖w ε‖ ≤ π / 2 ∧ ∀ i, ∑ ε, ε i • w ε = a i := by
@@ -175,8 +186,8 @@ theorem exists_sum_norm_le_and_sum_units_smul_eq_of_norm_le_one {ι : Type*} [Fi
     conv_rhs => rw [← Complex.norm_mul_exp_arg_mul_I (a i)]
     ring
 
-/-- **Sign sums of roots of unity.** For every real sign vector `ε : Fin n → ℤˣ`,
-`‖∑ j, εⱼ exp (2πj i / n)‖ ≤ 2n / π + 2π`. -/
+/-- *Sign sums of roots of unity.* For every real sign vector {lean}`ε : Fin n → ℤˣ`,
+$`\left\|\sum_j \varepsilon_j \exp(2\pi j i / n)\right\| \le 2n / \pi + 2\pi`. -/
 theorem norm_sum_units_smul_exp_le {n : ℕ} (ε : Fin n → ℤˣ) :
     ‖∑ j, ε j • Complex.exp ((2 * π * j / n : ℝ) * Complex.I)‖ ≤ 2 * n / π + 2 * π := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -216,8 +227,9 @@ theorem norm_sum_units_smul_exp_le {n : ℕ} (ε : Fin n → ℤˣ) :
         field_simp
         ring
 
-/-- The `n`-th roots of unity are expensive to represent: every complex combination of real sign
-vectors equal to `j ↦ exp (2πj i / n)` has total mass at least `n / (2n / π + 2π)`. -/
+/-- The {lean}`n`-th roots of unity are expensive to represent: every complex combination of real
+sign vectors equal to $`j \mapsto \exp(2\pi j i / n)` has total mass at least
+$`n / (2n / \pi + 2\pi)`. -/
 private theorem le_mul_sum_norm_of_sum_units_smul_eq_exp {n : ℕ} (w : (Fin n → ℤˣ) → ℂ)
     (hw : ∀ j : Fin n, ∑ ε, ε j • w ε = Complex.exp ((2 * π * j / n : ℝ) * Complex.I)) :
     (n : ℝ) ≤ (∑ ε, ‖w ε‖) * (2 * n / π + 2 * π) := by
@@ -250,8 +262,8 @@ private theorem le_mul_sum_norm_of_sum_units_smul_eq_exp {n : ℕ} (w : (Fin n �
           mul_le_mul_of_nonneg_left (norm_sum_units_smul_exp_le ε) (norm_nonneg _)
     _ = (∑ ε, ‖w ε‖) * (2 * n / π + 2 * π) := (Finset.sum_mul _ _ _).symm
 
-/-- **Optimality of `π / 2`.** If every point of every complex polydisc is a complex combination
-of real sign vectors of total mass at most `C`, then `π / 2 ≤ C`. -/
+/-- *Optimality of $`\pi / 2`.* If every point of every complex polydisc is a complex combination
+of real sign vectors of total mass at most {lean}`C`, then $`\pi / 2 \le C`. -/
 theorem pi_div_two_le_of_forall_exists_sum_norm_le_and_sum_units_smul_eq (C : ℝ)
     (hC : ∀ (n : ℕ) (a : Fin n → ℂ), (∀ i, ‖a i‖ ≤ 1) →
       ∃ w : (Fin n → ℤˣ) → ℂ, ∑ ε, ‖w ε‖ ≤ C ∧ ∀ i, ∑ ε, ε i • w ε = a i) :
@@ -276,9 +288,10 @@ theorem pi_div_two_le_of_forall_exists_sum_norm_le_and_sum_units_smul_eq (C : �
     _ ≤ π * (C * (2 / π)) := by gcongr
     _ = C * 2 := by field_simp
 
-/-- **The sharp dilation of the sign-cube hull containing the polydisc.** A constant `C` bounds the
-total mass of some representation of every point of every complex polydisc `{a : Fin n → ℂ | ∀ i,
-‖a i‖ ≤ 1}` as a complex combination of real sign vectors if and only if `π / 2 ≤ C`. -/
+/-- *The sharp dilation of the sign-cube hull containing the polydisc.* A constant {lean}`C` bounds
+the total mass of some representation of every point of every complex polydisc
+{forward_lean}`{a : Fin n → ℂ | ∀ i, ‖a i‖ ≤ 1}` as a complex combination of real sign vectors if
+and only if $`\pi / 2 \le C`. -/
 theorem forall_exists_sum_norm_le_and_sum_units_smul_eq_iff (C : ℝ) :
     (∀ (n : ℕ) (a : Fin n → ℂ), (∀ i, ‖a i‖ ≤ 1) →
       ∃ w : (Fin n → ℤˣ) → ℂ, ∑ ε, ‖w ε‖ ≤ C ∧ ∀ i, ∑ ε, ε i • w ε = a i) ↔ π / 2 ≤ C := by

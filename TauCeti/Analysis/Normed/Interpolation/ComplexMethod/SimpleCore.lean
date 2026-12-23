@@ -11,28 +11,31 @@ import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Density
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple.SimpleFunc
 
+set_option doc.verso true
+
 /-!
 # A simple core for complex interpolation of Bochner spaces
 
 Finite-measure simple functions with values in the fibre intersection are dense in the complex
-interpolation space of a couple of Bochner spaces with a finite first exponent, for `0 ≤ θ < 1`.
-The second exponent may be infinite. The result also allows a complete subspace of that endpoint,
-provided it contains the classes of the `X₁`-valued second projections of finite-measure simple
-functions in the fibre intersection, so the support-restricted infinity endpoint is included.
+interpolation space of a couple of Bochner spaces with a finite first exponent, for
+$`0 \le \theta < 1`. The second exponent may be infinite. The result also allows a complete subspace
+of that endpoint, provided it contains the classes of the $`X_1`-valued second projections of
+finite-measure simple functions in the fibre intersection, so the support-restricted infinity
+endpoint is included.
 
-The theorem is independent of the ambient realization of the Bochner couple: its embeddings
-need only identify functions exactly when their fibre embeddings agree almost everywhere.
-It specialises `TauCeti.CompatibleCouple.dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow`, which
-rests on `TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub`, to the
-geometric-mean bound `TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le_rpow_mul_rpow`
-and density of the endpoint intersection,
-`TauCeti.CompatibleCouple.ComplexMethodSpace.denseRange_ofInter`. Thus
+The theorem is independent of the ambient realization of the Bochner couple: its embeddings need
+only identify functions exactly when their fibre embeddings agree almost everywhere. It specialises
+{name}`TauCeti.CompatibleCouple.dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow`, which rests on
+{name}`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub`, to the
+geometric-mean bound
+{name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le_rpow_mul_rpow` and density of the
+endpoint intersection, {name}`TauCeti.CompatibleCouple.ComplexMethodSpace.denseRange_ofInter`. Thus
 convergence in the first endpoint and boundedness in the second suffice, without asserting density
 of simple functions in the second endpoint.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, §2.2.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, §2.2.
 -/
 
 public noncomputable section
@@ -51,13 +54,13 @@ variable {S X₀ X₁ V W : Type*} [MeasurableSpace S]
   (C : CompatibleCouple ℂ X₀ X₁ V) (P : Submodule ℂ (Lp X₁ p₁ μ)) [CompleteSpace P]
   (D : CompatibleCouple ℂ (Lp X₀ p₀ μ) P W) {θ : ℝ}
 
-/-- For `0 ≤ θ < 1`, finite-measure simple functions in the fibre intersection form a dense core
-in the complex interpolation space `[Lp X₀ p₀ μ, P]_θ` of Bochner spaces with finite first
-exponent. The upper endpoint can be any complete subspace `P` of `Lp X₁ p₁ μ` containing the
-classes of the `X₁`-valued second projections of these simple functions, including the
-support-restricted `L∞` space. The hypothesis on the embeddings says that they identify a pair
-exactly when its fibre embeddings agree almost everywhere; it does not depend on the chosen
-common ambient space. -/
+/-- For $`0 \le \theta < 1`, finite-measure simple functions in the fibre intersection form a dense
+core in the complex interpolation space $`[L^{p_0}(\mu; X_0), P]_\theta` of Bochner spaces with
+finite first exponent. The upper endpoint can be any complete subspace {lean}`P` of
+{lean}`Lp X₁ p₁ μ` containing the classes of the {lean}`X₁`-valued second projections of these
+simple functions, including the support-restricted $`L^\infty` space. The hypothesis on the
+embeddings says that they identify a pair exactly when its fibre embeddings agree almost everywhere;
+it does not depend on the chosen common ambient space. -/
 theorem dense_simpleFunc_inter (hθ : θ ∈ Ico 0 1) (hp₀ : p₀ ≠ ∞)
     (hP : ∀ w : SimpleFunc S C.inter, μ (support w) < ∞ →
       ∃ g : P, (g.val : S → X₁) =ᵐ[μ] w.map C.interSnd)

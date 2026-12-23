@@ -12,45 +12,51 @@ public import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness of punctured balls, annuli and thickenings
 
 In an affine space over a real seminormed space of dimension greater than one, removing a countable
-set from an open ball of positive radius leaves a path-connected set; in particular so does
-removing the centre. This is the local form of Mathlib's
-`Set.Countable.isPathConnected_compl_of_one_lt_rank`, to which it reduces through the homeomorphism
-`OpenPartialHomeomorph.univBall` of the model vector space onto the ball. The punctured ball is
-the local input for showing that removing a discrete set from a connected manifold of dimension
-greater than one keeps it connected: through a partial homeomorphism to the affine space, every
-point of its source has arbitrarily small neighbourhoods whose punctured versions are connected.
-On an open subset of the affine space itself, applying `TauCeti.isPreconnected_compl_of_isDiscrete`
-to the open subtype shows that removing a set relatively closed and discrete in `U` from a
-preconnected open set `U` keeps it preconnected
-(`IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`), without manifold machinery.
+set from an open ball of positive radius leaves a path-connected set; in particular so does removing
+the centre. This is the local form of Mathlib's
+{name}`Set.Countable.isPathConnected_compl_of_one_lt_rank`, to which it reduces through the
+homeomorphism {name}`OpenPartialHomeomorph.univBall` of the model vector space onto the ball. The
+punctured ball is the local input for showing that removing a discrete set from a connected manifold
+of dimension greater than one keeps it connected: through a partial homeomorphism to the affine
+space, every point of its source has arbitrarily small neighbourhoods whose punctured versions are
+connected. On an open subset of the affine space itself, applying
+{name}`TauCeti.isPreconnected_compl_of_isDiscrete` to the open subtype shows that removing a set
+relatively closed and discrete in $`U` from a preconnected open set $`U` keeps it preconnected
+({forward}`IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`), without manifold
+machinery.
 
-In any real seminormed space, the `δ`-thickening of a preconnected set is again preconnected
-(`IsPreconnected.thickening`), because `thickening δ s = s + ball 0 δ` is the continuous sum image
-of the product of two preconnected sets.
+In any real seminormed space, the $`\delta`-thickening of a preconnected set is again preconnected
+({forward}`IsPreconnected.thickening`), because
+$`\operatorname{thickening}(\delta, s) = s + \operatorname{ball}(0, \delta)` is the continuous sum
+image of the product of two preconnected sets.
 
 ## Main declarations
 
-* `Set.Countable.isPathConnected_ball_sdiff`: an open ball with a countable set removed is path
-  connected.
-* `TauCeti.isPathConnected_ball_sdiff_singleton`, `TauCeti.isConnected_ball_sdiff_singleton`: a
-  punctured open ball is path connected, hence connected.
-* `TauCeti.isPreconnected_setOf_le_norm_sub_le`: closed annuli in real normed spaces of dimension
-  at least two are preconnected.
-* `TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source`: every point in the
-  source of a partial homeomorphism to the affine space has arbitrarily small neighbourhoods whose
-  punctured versions are connected.
-* `IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`: removing a set relatively closed
-  and discrete in `U` from a preconnected open subset `U` of a real affine space of dimension
-  greater than one keeps it preconnected.
-* `IsPreconnected.thickening`: the `δ`-thickening of a preconnected set in a real seminormed space
-  is preconnected.
-* `TauCeti.instConnectedSpaceNonZero`: the nonzero vectors of a nontrivial complex normed space are
-  connected, since as a real vector space it has dimension at least two.
+* {forward}`Set.Countable.isPathConnected_ball_sdiff`: an open ball with a countable set removed is
+  path connected.
+* {forward}`TauCeti.isPathConnected_ball_sdiff_singleton`,
+  {forward}`TauCeti.isConnected_ball_sdiff_singleton`: a punctured open ball is path connected,
+  hence connected.
+* {forward}`TauCeti.isPreconnected_setOf_le_norm_sub_le`: closed annuli in real normed spaces of
+  dimension at least two are preconnected.
+* {forward}`TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source`: every point
+  in the source of a partial homeomorphism to the affine space has arbitrarily small neighbourhoods
+  whose punctured versions are connected.
+* {forward}`IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`: removing a set relatively
+  closed and discrete in $`U` from a preconnected open subset $`U` of a real affine space of
+  dimension greater than one keeps it preconnected.
+* {forward}`IsPreconnected.thickening`: the $`\delta`-thickening of a preconnected set in a real
+  seminormed space is preconnected.
+* {forward}`TauCeti.instConnectedSpaceNonZero`: the nonzero vectors of a nontrivial complex normed
+  space are connected, since as a real vector space it has dimension at least two.
 -/
 
 public section
@@ -90,9 +96,9 @@ theorem isConnected_ball_sdiff_singleton (h : 1 < Module.rank ℝ E) (x : P) {r 
     (hr : 0 < r) : IsConnected (ball x r \ {x}) :=
   (isPathConnected_ball_sdiff_singleton h x hr).isConnected
 
-/-- If `P` is an affine space over a real seminormed space of dimension greater than one, every
-point `x` in the source of a partial homeomorphism `φ : X → P` has arbitrarily small neighbourhoods
-`V` with `V \ {x}` connected. -/
+/-- If {lean}`P` is an affine space over a real seminormed space of dimension greater than one,
+every point {lean}`x` in the source of a partial homeomorphism $`\varphi : X \to P` has arbitrarily
+small neighbourhoods $`V` with $`V \setminus \{x\}` connected. -/
 theorem exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source
     {X : Type*} [TopologicalSpace X]
     (h : 1 < Module.rank ℝ E) (φ : OpenPartialHomeomorph X P) {x : X} (hx : x ∈ φ.source)
@@ -110,8 +116,8 @@ theorem exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source
   exact (isConnected_ball_sdiff_singleton h (φ x) hr).image _
     (φ.continuousOn_symm.mono (sdiff_subset.trans hbt))
 
-/-- Removing a set relatively closed and discrete in `U` from a preconnected open subset `U` of a
-real affine space of dimension greater than one leaves it preconnected. -/
+/-- Removing a set relatively closed and discrete in {lean}`U` from a preconnected open subset
+{lean}`U` of a real affine space of dimension greater than one leaves it preconnected. -/
 theorem _root_.IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank
     (h : 1 < Module.rank ℝ E) {U s : Set P} (hUc : IsPreconnected U) (hU : IsOpen U)
     (hs : IsClosed (Subtype.val ⁻¹' s : Set U))
@@ -121,7 +127,7 @@ theorem _root_.IsPreconnected.sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank
       ((⟨U, hU⟩ : TopologicalSpace.Opens P).openPartialHomeomorphSubtypeCoe ⟨x⟩)
       (mem_univ x) hW
 
-/-- The `δ`-thickening of a preconnected set in a real seminormed space is preconnected. -/
+/-- The {lean}`δ`-thickening of a preconnected set in a real seminormed space is preconnected. -/
 theorem _root_.IsPreconnected.thickening {s : Set E} (hs : IsPreconnected s) (δ : ℝ) :
     IsPreconnected (thickening δ s) := by
   rw [← add_ball_zero, ← image2_add, ← image_uncurry_prod]

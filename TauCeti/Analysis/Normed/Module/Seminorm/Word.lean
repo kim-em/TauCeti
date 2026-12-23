@@ -6,53 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word seminorms along a family of operators
 
-Let `p` be a seminorm on a module `M` over a seminormed commutative ring `𝕜`, and let
-`D : ι → Module.End 𝕜 M` be a finite family of operators. For a word `w = [i₁, …, iₙ]` in `ι`
-write `D_w = D_{i₁} ∘ ⋯ ∘ D_{iₙ}`. The *word seminorm* of order `k` is
+Let $`p` be a seminorm on a module $`M` over a seminormed commutative ring $`\mathbb{k}`, and let
+$`D : \iota \to \operatorname{End}_{\mathbb{k}}(M)` be a finite family of operators. For a word
+$`w = [i_1, \ldots, i_n]` in $`\iota` write $`D_w = D_{i_1} \circ \cdots \circ D_{i_n}`. The _word
+seminorm_ of order $`k` is
 
-`P^D_k(x) = ∑_{|w| ≤ k} p(D_w x)`,
+$`P^D_k(x) = \sum_{|w| \le k} p(D_w x)`,
 
-summed over all words of length at most `k`. The word seminorms increase with `k`, satisfy the
-recursion `P^D_{k+1}(x) = p(x) + ∑ i, P^D_k(D_i x)`, and the operators lower the order by one: if
-`A = ∑ i, c i • D i`, then `P^D_k(A x) ≤ (∑ i, ‖c i‖) P^D_{k+1}(x)`, because appending a letter to
-the words of length at most `k` gives distinct words of length at most `k + 1`. Induction on `k`
-then compares the word seminorms along two families: if `D' j = ∑ i, c j i • D i` for every `j`,
-then `P^{D'}_k ≤ (1 + ∑ j, ∑ i, ‖c j i‖)^k P^D_k`.
+summed over all words of length at most $`k`. The word seminorms increase with $`k`, satisfy the
+recursion $`P^D_{k+1}(x) = p(x) + \sum_i P^D_k(D_i x)`, and the operators lower the order by one: if
+$`A = \sum_i c(i) \cdot D(i)`, then $`P^D_k(A x) \le \left(\sum_i \|c(i)\|\right) P^D_{k+1}(x)`,
+because appending a letter to the words of length at most $`k` gives distinct words of length at
+most $`k + 1`. Induction on $`k` then compares the word seminorms along two families: if
+$`D'(j) = \sum_i c(j, i) \cdot D(i)` for every $`j`, then
+$`P^{D'}_k \le \left(1 + \sum_j \sum_i \|c(j, i)\|\right)^k P^D_k`.
 
-For the norm on the smooth vectors of a Lie group representation and `D i = dπ(X_i)` these are the
-word seminorms `ContRepresentation.wordSeminorm` along a family `X` of Lie algebra elements.
+For the norm on the smooth vectors of a Lie group representation and $`D(i) = d\pi(X_i)` these are
+the word seminorms
+{name (scope := "TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm")}`ContRepresentation.wordSeminorm`
+along a family $`X` of Lie algebra elements.
 
 ## Main definitions
 
-* `TauCeti.BoundedWord ι k`: the words in `ι` of length at most `k`.
-* `TauCeti.BoundedWord.castSucc`, `TauCeti.BoundedWord.snoc`: a word of length at most `k` as a
-  word of length at most `k + 1`, unchanged or with a letter appended.
-* `TauCeti.BoundedWord.nil`: the empty word.
-* `TauCeti.BoundedWord.snocOptionEquiv`: the words of length at most `k + 1` as the empty word or a
-  word of length at most `k` followed by one letter.
-* `Seminorm.endWordSeminorm p D k`: the word seminorm `P^D_k` of a seminorm `p` along a family `D`
-  of operators.
+* {forward_lean}`TauCeti.BoundedWord ι k`: the words in $`\iota` of length at most $`k`.
+* {forward}`TauCeti.BoundedWord.castSucc`, {forward}`TauCeti.BoundedWord.snoc`: a word of length at
+  most $`k` as a word of length at most $`k + 1`, unchanged or with a letter appended.
+* {forward}`TauCeti.BoundedWord.nil`: the empty word.
+* {forward}`TauCeti.BoundedWord.snocOptionEquiv`: the words of length at most $`k + 1` as the empty
+  word or a word of length at most $`k` followed by one letter.
+* {forward}`Seminorm.endWordSeminorm` applied to $`p`, $`D` and $`k`: the word seminorm $`P^D_k` of
+  a seminorm $`p` along a family $`D` of operators.
 
 ## Main results
 
-* `TauCeti.BoundedWord.sum_succ`: a sum over the words of length at most `k + 1`, split into the
-  empty word and the words `w i` with `|w| ≤ k`.
-* `Seminorm.endWordSeminorm_succ`: `P^D_{k+1}(x) = p(x) + ∑ i, P^D_k(D_i x)`.
-* `Seminorm.endWordSeminorm_mono`: `P^D_k ≤ P^D_l` for `k ≤ l`.
-* `Seminorm.endWordSeminorm_apply_le_of_eq_sum`: if `A = ∑ i, c i • D i`, then
-  `P^D_k(A x) ≤ (∑ i, ‖c i‖) P^D_{k+1}(x)`.
-* `Seminorm.endWordSeminorm_le_of_eq_sum`: if `D' j = ∑ i, c j i • D i`, then
-  `P^{D'}_k ≤ (1 + ∑ j, ∑ i, ‖c j i‖)^k P^D_k`.
-* `Seminorm.endWordSeminorm_subfamily_le`: if `D' j = D (a j)`, then `P^{D'}_k ≤ N P^D_k`, where
-  `N` is the number of words of length at most `k` along `D'`.
+* {forward}`TauCeti.BoundedWord.sum_succ`: a sum over the words of length at most $`k + 1`, split
+  into the empty word and the words $`w\,i` with $`|w| \le k`.
+* {forward}`Seminorm.endWordSeminorm_succ`: $`P^D_{k+1}(x) = p(x) + \sum_i P^D_k(D_i x)`.
+* {forward}`Seminorm.endWordSeminorm_mono`: $`P^D_k \le P^D_l` for $`k \le l`.
+* {forward}`Seminorm.endWordSeminorm_apply_le_of_eq_sum`: if $`A = \sum_i c(i) \cdot D(i)`, then
+  $`P^D_k(A x) \le \left(\sum_i \|c(i)\|\right) P^D_{k+1}(x)`.
+* {forward}`Seminorm.endWordSeminorm_le_of_eq_sum`: if $`D'(j) = \sum_i c(j, i) \cdot D(i)`, then
+  $`P^{D'}_k \le \left(1 + \sum_j \sum_i \|c(j, i)\|\right)^k P^D_k`.
+* {forward}`Seminorm.endWordSeminorm_subfamily_le`: if $`D'(j) = D(a(j))`, then
+  $`P^{D'}_k \le N P^D_k`, where $`N` is the number of words of length at most $`k` along $`D'`.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -65,8 +72,8 @@ namespace TauCeti
 /-! ### Words of bounded length -/
 
 
-/-- The words in `ι` of length at most `k`: a word of length `n ≤ k` is `⟨n, w⟩` with
-`w : Fin n → ι`. -/
+/-- The words in {lean}`ι` of length at most {lean}`k`: a word of length $`n \le k` is
+$`\langle n, w\rangle` with $`w : \operatorname{Fin}(n) \to \iota`. -/
 abbrev BoundedWord (ι : Type*) (k : ℕ) : Type _ :=
   Σ n : Fin (k + 1), Fin n → ι
 
@@ -74,7 +81,7 @@ namespace BoundedWord
 
 variable {ι : Type*} {k : ℕ}
 
-/-- A word of length at most `k` is determined by its list of letters. -/
+/-- A word of length at most {lean}`k` is determined by its list of letters. -/
 theorem ofFn_injective : Function.Injective fun w : BoundedWord ι k ↦ List.ofFn w.2 := by
   rintro ⟨n, f⟩ ⟨n', f'⟩ h
   obtain ⟨hn, hf⟩ := Sigma.mk.inj_iff.mp (List.ofFn_inj'.mp h)
@@ -82,11 +89,11 @@ theorem ofFn_injective : Function.Injective fun w : BoundedWord ι k ↦ List.of
   simp only [heq_iff_eq] at hf
   rw [hf]
 
-/-- A word of length at most `k`, read as a word of length at most `k + 1`. -/
+/-- A word of length at most {lean}`k`, read as a word of length at most $`k + 1`. -/
 def castSucc (w : BoundedWord ι k) : BoundedWord ι (k + 1) :=
   ⟨w.1.castSucc, w.2⟩
 
-/-- `castSucc` does not change the letters of a word. -/
+/-- {name}`castSucc` does not change the letters of a word. -/
 @[simp]
 theorem ofFn_castSucc (w : BoundedWord ι k) : List.ofFn w.castSucc.2 = List.ofFn w.2 :=
   (rfl)
@@ -95,12 +102,12 @@ theorem ofFn_castSucc (w : BoundedWord ι k) : List.ofFn w.castSucc.2 = List.ofF
 theorem castSucc_injective : Function.Injective (castSucc (ι := ι) (k := k)) := fun w w' h ↦
   ofFn_injective (by simpa using congrArg (fun w : BoundedWord ι (k + 1) ↦ List.ofFn w.2) h)
 
-/-- The word `w i` of length at most `k + 1` obtained by appending the letter `i` to a word `w` of
-length at most `k`. -/
+/-- The word $`w\,i` of length at most $`k + 1` obtained by appending the letter {lean}`i` to a word
+{lean}`w` of length at most {lean}`k`. -/
 def snoc (w : BoundedWord ι k) (i : ι) : BoundedWord ι (k + 1) :=
   ⟨w.1.succ, Fin.snoc (α := fun _ ↦ ι) w.2 i⟩
 
-/-- The letters of `w.snoc i` are those of `w` followed by `i`. -/
+/-- The letters of {lean}`w.snoc i` are those of {lean}`w` followed by {lean}`i`. -/
 @[simp]
 theorem ofFn_snoc (w : BoundedWord ι k) (i : ι) :
     List.ofFn (w.snoc i).2 = List.ofFn w.2 ++ [i] := by
@@ -112,7 +119,7 @@ theorem snoc_left_injective (i : ι) : Function.Injective fun w : BoundedWord ι
   fun w w' h ↦ ofFn_injective (by
     simpa using congrArg (fun w : BoundedWord ι (k + 1) ↦ List.ofFn w.2) h)
 
-/-- The empty word, of length at most `k`. -/
+/-- The empty word, of length at most {lean}`k`. -/
 def nil : BoundedWord ι k :=
   ⟨0, Fin.elim0⟩
 
@@ -121,8 +128,8 @@ def nil : BoundedWord ι k :=
 theorem ofFn_nil : List.ofFn (nil : BoundedWord ι k).2 = [] :=
   (rfl)
 
-/-- Every word of length at most `k + 1` is uniquely the empty word (the image of `none`) or a
-word `w i` with `|w| ≤ k` (the image of `some (w, i)`). -/
+/-- Every word of length at most $`k + 1` is uniquely the empty word (the image of {name}`none`) or
+a word $`w\,i` with $`|w| \le k` (the image of {forward_lean}`some (w, i)`). -/
 noncomputable def snocOptionEquiv : Option (BoundedWord ι k × ι) ≃ BoundedWord ι (k + 1) :=
   Equiv.ofBijective (Option.elim · nil fun p ↦ p.1.snoc p.2) <| by
     refine ⟨fun p q h ↦ ?_, fun w ↦ ?_⟩
@@ -141,19 +148,19 @@ noncomputable def snocOptionEquiv : Option (BoundedWord ι k × ι) ≃ BoundedW
         exact ⟨some (⟨n, Fin.init f⟩, f (Fin.last n)),
           Sigma.ext rfl (heq_of_eq (Fin.snoc_init_self f))⟩
 
-/-- `snocOptionEquiv` sends `none` to the empty word. -/
+/-- {name}`snocOptionEquiv` sends {name}`none` to the empty word. -/
 @[simp]
 theorem snocOptionEquiv_none : snocOptionEquiv none = (nil : BoundedWord ι (k + 1)) :=
   (rfl)
 
-/-- `snocOptionEquiv` sends `some (w, i)` to `w.snoc i`. -/
+/-- {name}`snocOptionEquiv` sends {lean}`some (w, i)` to {lean}`w.snoc i`. -/
 @[simp]
 theorem snocOptionEquiv_some (w : BoundedWord ι k) (i : ι) :
     snocOptionEquiv (some (w, i)) = w.snoc i :=
   (rfl)
 
-/-- **A sum over the words of length at most `k + 1`** is the term of the empty word plus the
-terms of the words `w i` with `|w| ≤ k`. -/
+/-- *A sum over the words of length at most $`k + 1`* is the term of the empty word plus the
+terms of the words $`w\,i` with $`|w| \le k`. -/
 theorem sum_succ {M : Type*} [AddCommMonoid M] [Fintype ι] (f : BoundedWord ι (k + 1) → M) :
     ∑ w, f w = f nil + ∑ i, ∑ w : BoundedWord ι k, f (w.snoc i) := by
   rw [← snocOptionEquiv.sum_comp, Fintype.sum_option, Fintype.sum_prod_type_right]
@@ -171,10 +178,12 @@ open TauCeti
 
 variable {𝕜 M ι κ : Type*} [SeminormedCommRing 𝕜] [AddCommGroup M] [Module 𝕜 M] [Fintype ι]
 
-/-- The word seminorm `P^D_k(x) = ∑_{|w| ≤ k} p(D_w x)` of a seminorm `p` along a family `D` of
-operators, summed over all words `w = [i₁, …, iₙ]` in `ι` of length at most `k`, where
-`D_w = D_{i₁} ∘ ⋯ ∘ D_{iₙ}`. For the norm on the smooth vectors and `D i = dπ(X_i)` this is
-`ContRepresentation.wordSeminorm`. -/
+/-- The word seminorm $`P^D_k(x) = \sum_{|w| \le k} p(D_w x)` of a seminorm {lean}`p` along a family
+{lean}`D` of operators, summed over all words $`w = [i_1, \ldots, i_n]` in {lean}`ι` of length at
+most {lean}`k`, where $`D_w = D_{i_1} \circ \cdots \circ D_{i_n}`. For the norm on the smooth
+vectors and $`D(i) = d\pi(X_i)` this is
+{name (scope := "TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm")}`ContRepresentation.wordSeminorm`.
+-/
 def endWordSeminorm (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (k : ℕ) : Seminorm 𝕜 M :=
   ∑ w : BoundedWord ι k, p.comp ((List.ofFn w.2).map D).prod
 
@@ -184,16 +193,16 @@ theorem endWordSeminorm_apply (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 
   rw [← FunLike.coeAddMonoidHom_apply]
   simp [endWordSeminorm, map_sum, Finset.sum_apply]
 
-/-- The word seminorm of order zero is the seminorm `p`. -/
+/-- The word seminorm of order zero is the seminorm {lean}`p`. -/
 @[simp]
 theorem endWordSeminorm_zero (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (x : M) :
     p.endWordSeminorm D 0 x = p x := by
   rw [endWordSeminorm_apply, Fintype.sum_sigma, Fin.sum_univ_one]
   simp
 
-/-- **The recursion for the word seminorms.** `P^D_{k+1}(x) = p(x) + ∑ i, P^D_k(D_i x)`: a word
-of length at most `k + 1` is empty or a word of length at most `k` followed by a letter `i`, and
-`D_{w i} x = D_w D_i x`. -/
+/-- *The recursion for the word seminorms.* $`P^D_{k+1}(x) = p(x) + \sum_i P^D_k(D_i x)`: a word of
+length at most $`k + 1` is empty or a word of length at most {lean}`k` followed by a letter $`i`,
+and $`D_{w i} x = D_w D_i x`. -/
 theorem endWordSeminorm_succ (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (k : ℕ) (x : M) :
     p.endWordSeminorm D (k + 1) x = p x + ∑ i, p.endWordSeminorm D k (D i x) := by
   rw [endWordSeminorm_apply, BoundedWord.sum_succ (M := ℝ)]
@@ -201,7 +210,7 @@ theorem endWordSeminorm_succ (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M
     List.map_append, List.prod_append, List.map_cons, List.prod_cons, mul_one,
     one_apply_eq_self, mul_apply_eq_comp, endWordSeminorm_apply]
 
-/-- The word seminorms increase with the order: `P^D_k ≤ P^D_{k+1}`. -/
+/-- The word seminorms increase with the order: $`P^D_k \le P^D_{k+1}`. -/
 theorem endWordSeminorm_le_succ (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (k : ℕ) (x : M) :
     p.endWordSeminorm D k x ≤ p.endWordSeminorm D (k + 1) x := by
   classical
@@ -209,20 +218,20 @@ theorem endWordSeminorm_le_succ (p : Seminorm 𝕜 M) (D : ι → Module.End �
   exact Finset.sum_le_sum_of_injOn BoundedWord.castSucc BoundedWord.castSucc_injective.injOn
     (Finset.subset_univ _) (fun _ _ ↦ le_rfl) fun _ _ _ ↦ apply_nonneg _ _
 
-/-- The word seminorms increase with the order: `P^D_k ≤ P^D_l` for `k ≤ l`. -/
+/-- The word seminorms increase with the order: $`P^D_k \le P^D_l` for $`k \le l`. -/
 theorem endWordSeminorm_mono (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) {k l : ℕ} (hkl : k ≤ l)
     (x : M) : p.endWordSeminorm D k x ≤ p.endWordSeminorm D l x :=
   monotone_nat_of_le_succ (fun n ↦ p.endWordSeminorm_le_succ D n x) hkl
 
-/-- **The derivative estimate along a family element.** `P^D_k(D_i x) ≤ P^D_{k+1}(x)`. -/
+/-- *The derivative estimate along a family element.* $`P^D_k(D_i x) \le P^D_{k+1}(x)`. -/
 theorem endWordSeminorm_apply_le (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (k : ℕ) (i : ι)
     (x : M) : p.endWordSeminorm D k (D i x) ≤ p.endWordSeminorm D (k + 1) x := by
   rw [endWordSeminorm_succ]
   exact le_add_of_nonneg_of_le (apply_nonneg _ _) (Finset.single_le_sum
     (f := fun i ↦ p.endWordSeminorm D k (D i x)) (fun _ _ ↦ apply_nonneg _ _) (Finset.mem_univ i))
 
-/-- **The derivative estimate.** If `A = ∑ i, c i • D i`, then
-`P^D_k(A x) ≤ (∑ i, ‖c i‖) P^D_{k+1}(x)`. -/
+/-- *The derivative estimate.* If {lean}`A = ∑ i, c i • D i`, then
+$`P^D_k(A x) \le \left(\sum_i \|c(i)\|\right) P^D_{k+1}(x)`. -/
 theorem endWordSeminorm_apply_le_of_eq_sum (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (k : ℕ)
     {A : Module.End 𝕜 M} (c : ι → 𝕜) (hA : A = ∑ i, c i • D i) (x : M) :
     p.endWordSeminorm D k (A x) ≤ (∑ i, ‖c i‖) * p.endWordSeminorm D (k + 1) x := by
@@ -236,9 +245,9 @@ theorem endWordSeminorm_apply_le_of_eq_sum (p : Seminorm 𝕜 M) (D : ι → Mod
 
 variable [Fintype κ]
 
-/-- **Word seminorms along a subfamily.** If `D' j = D (a j)` for every `j`, then
-`P^{D'}_k ≤ N P^D_k`, where `N` is the number of words in `κ` of length at most `k`: each word
-`w` in `κ` gives the word `a ∘ w` in `ι` of the same length. -/
+/-- *Word seminorms along a subfamily.* If $`D'(j) = D(a(j))` for every $`j`, then
+$`P^{D'}_k \le N P^D_k`, where $`N` is the number of words in {lean}`κ` of length at most {lean}`k`:
+each word $`w` in {lean}`κ` gives the word $`a \circ w` in {lean}`ι` of the same length. -/
 theorem endWordSeminorm_subfamily_le (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M) (a : κ → ι)
     (k : ℕ) (x : M) :
     p.endWordSeminorm (fun j ↦ D (a j)) k x ≤
@@ -251,8 +260,9 @@ theorem endWordSeminorm_subfamily_le (p : Seminorm 𝕜 M) (D : ι → Module.En
     (Finset.mem_univ ⟨w.1, a ∘ w.2⟩)
   simpa only [List.ofFn_comp', List.map_map, Function.comp_def] using h
 
-/-- **Comparison of the word seminorms along two families of operators.** If
-`D' j = ∑ i, c j i • D i` for every `j`, then `P^{D'}_k ≤ (1 + ∑ j, ∑ i, ‖c j i‖)^k P^D_k`. -/
+/-- *Comparison of the word seminorms along two families of operators.* If
+$`D'(j) = \sum_i c(j, i) \cdot D(i)` for every $`j`, then
+$`P^{D'}_k \le \left(1 + \sum_j \sum_i \|c(j, i)\|\right)^k P^D_k`. -/
 theorem endWordSeminorm_le_of_eq_sum (p : Seminorm 𝕜 M) (D : ι → Module.End 𝕜 M)
     {D' : κ → Module.End 𝕜 M} (c : κ → ι → 𝕜) (hD : ∀ j, D' j = ∑ i, c j i • D i) (k : ℕ)
     (x : M) :

@@ -8,21 +8,23 @@ module
 public import TauCeti.Analysis.Normed.Module.Quotient
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # The dual of a quotient
 
-Precomposition with the quotient projection identifies the continuous dual of `E ⧸ S`
-isometrically with the annihilator of `S` in the continuous dual of `E`. The inverse descends
+Precomposition with the quotient projection identifies the continuous dual of $`E / S`
+isometrically with the annihilator of $`S` in the continuous dual of $`E`. The inverse descends
 an annihilating functional to the quotient. Evaluation formulas in both directions and
 naturality under commuting quotient squares make the identification usable without unfolding
 its construction.
 
-The annihilator is Mathlib's `Submodule.orthogonalBilin` for `topDualPairing`, rather than a
-separate submodule construction. No completeness or closedness assumption is needed: a
+The annihilator is Mathlib's {name}`Submodule.orthogonalBilin` for {name}`topDualPairing`, rather
+than a separate submodule construction. No completeness or closedness assumption is needed: a
 quotient by a nonclosed submodule is allowed to be seminormed.
 
 This is the standard quotient-duality theorem; see Megginson, *An Introduction to Banach Space
-Theory*, §2.6. The construction uses Mathlib's `Submodule.liftQL`.
+Theory*, §2.6. The construction uses Mathlib's {name}`Submodule.liftQL`.
 -/
 
 public section
@@ -87,7 +89,7 @@ theorem range_precomp_mkQL (S : Submodule 𝕜 E) :
     simp
 
 /-- Quotient duality is natural under a commuting square of continuous linear maps.
-The square condition says that `Tq` is the map on quotients induced by `T`. -/
+The square condition says that {lean}`Tq` is the map on quotients induced by {lean}`T`. -/
 theorem quotientDualEquivAnnihilator_naturality (S : Submodule 𝕜 E) (R : Submodule 𝕜 F)
     (T : E →L[𝕜] F) (Tq : E ⧸ S →L[𝕜] F ⧸ R)
     (h : Tq.comp S.mkQL = R.mkQL.comp T) (f : StrongDual 𝕜 (F ⧸ R)) :

@@ -11,20 +11,26 @@ import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Topology.MetricSpace.BallCutoff
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported extensions of Hölder maps on a closed ball
 
-A map `f` that is `α`-Hölder on a closed ball `closedBall x₀ r` with `r > 0` and `α ≤ 1` agrees
-there with a bounded, globally `α`-Hölder map supported in the doubled ball
-`closedBall x₀ (2 * r)` (`HolderOnWith.exists_holderWith_eqOn_closedBall`).
+A map $`f` that is $`\alpha`-Hölder on a closed ball $`\operatorname{closedBall}(x_0, r)` with
+$`r > 0` and $`\alpha \le 1` agrees there with a bounded, globally $`\alpha`-Hölder map supported in
+the doubled ball $`\operatorname{closedBall}(x_0, 2 \cdot r)`
+({forward}`HolderOnWith.exists_holderWith_eqOn_closedBall`).
 
-The extension is `x ↦ χ x • f (ρ x)`. Here `ρ = TauCeti.centeredRadialRetraction x₀ r` pulls each
-point back to the ball, which makes `f ∘ ρ` globally Hölder
-(`HolderOnWith.comp_centeredRadialRetraction`), and the cutoff
-`χ = TauCeti.ballCutoff x₀ r`, `χ x = projIcc 0 1 (2 - dist x x₀ / r)`, is Hölder
-(`TauCeti.holderWith_ballCutoff`), equal to `1` on the ball and `0` off the doubled ball. The
-product of the two bounded Hölder maps is Hölder (`HolderWith.smul_of_eq_zero`).
+The extension is $`x \mapsto \chi(x) \bullet f(\rho(x))`. Here $`\rho = `
+{name}`TauCeti.centeredRadialRetraction` applied to $`x_0` and $`r` pulls each point back to the
+ball, which makes $`f \circ \rho` globally Hölder
+({name}`HolderOnWith.comp_centeredRadialRetraction`), and the cutoff $`\chi = `
+{name}`TauCeti.ballCutoff` applied to $`x_0` and $`r`,
+$`\chi(x) = \operatorname{projIcc}(0, 1, 2 - \operatorname{dist}(x, x_0) / r)`, is Hölder
+({name}`TauCeti.holderWith_ballCutoff`), equal to $`1` on the ball and $`0` off the doubled ball.
+The product of the two bounded Hölder maps is Hölder ({name}`HolderWith.smul_of_eq_zero`).
 
 Integral operators such as the planar Cauchy transform act on compactly supported Hölder sources,
 so this extension lets them act on data given only on a closed disc.
@@ -38,9 +44,9 @@ open scoped NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SeminormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Hölder maps on a closed ball extend with compact support.** A map that is `α`-Hölder on the
-closed ball `closedBall x₀ r`, with `0 < r` and `α ≤ 1`, agrees on that ball with a bounded,
-globally `α`-Hölder map supported in `closedBall x₀ (2 * r)`. -/
+/-- *Hölder maps on a closed ball extend with compact support.* A map that is {lean}`α`-Hölder on
+the closed ball {lean}`closedBall x₀ r`, with $`0 < r` and $`\alpha \le 1`, agrees on that ball with
+a bounded, globally {lean}`α`-Hölder map supported in {lean}`closedBall x₀ (2 * r)`. -/
 theorem HolderOnWith.exists_holderWith_eqOn_closedBall {f : E → F} {C α : ℝ≥0} {x₀ : E} {r : ℝ}
     (hf : HolderOnWith C α f (closedBall x₀ r)) (hr : 0 < r) (hα : α ≤ 1) :
     ∃ (g : E → F) (H M : ℝ≥0), HolderWith H α g ∧ (∀ x, ‖g x‖ ≤ M) ∧

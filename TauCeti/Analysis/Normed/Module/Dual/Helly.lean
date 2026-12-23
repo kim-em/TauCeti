@@ -10,42 +10,48 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Module.Dual.Goldstine
 import TauCeti.Analysis.Normed.Module.Dual.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Helly's lemma
 
-**Helly's lemma** solves finitely many linear equations in a normed space with almost optimal
-norm. If `φ` is an element of the bidual of a normed space `E` and `f₁, …, fₙ` are continuous
-linear functionals on `E`, then for every `ε > 0` there is `x : E` with `‖x‖ < ‖φ‖ + ε` and
-`fᵢ x = φ fᵢ` for every `i`. Equivalently, every finite-dimensional subspace `W` of the dual
-admits such an `x` interpolating `φ` on all of `W`. The tolerance cannot be removed in general:
-for a single functional `f` and a norm-one `φ` with `φ f = ‖f‖`, a solution of norm at most one
-would be a point of the closed unit ball where `f` attains its norm.
+*Helly's lemma* solves finitely many linear equations in a normed space with almost optimal norm. If
+$`\varphi` is an element of the bidual of a normed space $`E` and $`f_1, \ldots, f_n` are continuous
+linear functionals on $`E`, then for every $`\varepsilon > 0` there is $`x : E` with
+$`\|x\| < \|\varphi\| + \varepsilon` and $`f_i x = \varphi f_i` for every $`i`. Equivalently, every
+finite-dimensional subspace $`W` of the dual admits such an $`x` interpolating $`\varphi` on all of
+$`W`. The tolerance cannot be removed in general: for a single functional $`f` and a norm-one
+$`\varphi` with $`\varphi f = \|f\|`, a solution of norm at most one would be a point of the closed
+unit ball where $`f` attains its norm.
 
-Classically the lemma is stated without the bidual: prescribed values `cᵢ` of the functionals
-`fᵢ` are attained by vectors of norm less than `M + ε` for every `ε > 0` if and only if
-`‖∑ aᵢ cᵢ‖ ≤ M ‖∑ aᵢ fᵢ‖` for all scalars `aᵢ`.
+Classically the lemma is stated without the bidual: prescribed values $`c_i` of the functionals
+$`f_i` are attained by vectors of norm less than $`M + \varepsilon` for every $`\varepsilon > 0` if
+and only if $`\left\|\sum a_i c_i\right\| \le M \left\|\sum a_i f_i\right\|` for all scalars $`a_i`.
 
-These finite interpolation statements are the basic finite-system tool behind the principle of
-local reflexivity, which upgrades them to linear maps from finite-dimensional subspaces of the
-bidual into `E`. This is unrelated to Helly's intersection theorem for convex sets
-(`Convex.helly_theorem` in `Mathlib.Analysis.Convex.Radon`).
+These finite interpolation statements are the basic finite-system tool behind the principle of local
+reflexivity, which upgrades them to linear maps from finite-dimensional subspaces of the bidual into
+$`E`. This is unrelated to Helly's intersection theorem for convex sets
+({name (scope := "Mathlib.Analysis.Convex.Radon")}`Convex.helly_theorem` in
+{module -checked}`Mathlib.Analysis.Convex.Radon`).
 
 ## Main results
 
-* `StrongDual.exists_norm_lt_and_forall_apply_eq`: Helly's lemma for a finite family of
+* {forward}`StrongDual.exists_norm_lt_and_forall_apply_eq`: Helly's lemma for a finite family of
   functionals and an element of the bidual.
-* `StrongDual.exists_norm_lt_and_forall_mem_apply_eq`: the same for a finite-dimensional
+* {forward}`StrongDual.exists_norm_lt_and_forall_mem_apply_eq`: the same for a finite-dimensional
   subspace of the dual.
-* `StrongDual.norm_sum_apply_comp_single_le`: a coordinatewise bound for functionals on a finite
-  product `κ → E`, paired with bidual vectors of norm at most one.
-* `TauCeti.exists_norm_lt_and_forall_apply_eq_iff`: Helly's criterion for prescribed values.
+* {forward}`StrongDual.norm_sum_apply_comp_single_le`: a coordinatewise bound for functionals on a
+  finite product $`\kappa \to E`, paired with bidual vectors of norm at most one.
+* {forward}`TauCeti.exists_norm_lt_and_forall_apply_eq_iff`: Helly's criterion for prescribed
+  values.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Lemma 3.3.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §12.2 (the principle of local
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §12.2 (the principle of local
   reflexivity).
 -/
 
@@ -57,9 +63,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 
 
 namespace StrongDual
 
-/-- **Helly's lemma.** For an element `φ` of the bidual of `E`, finitely many continuous linear
-functionals `f i` on `E` and `ε > 0`, some `x : E` with `‖x‖ < ‖φ‖ + ε` satisfies
-`f i x = φ (f i)` for every `i`. -/
+/-- *Helly's lemma.* For an element {lean}`φ` of the bidual of {lean}`E`, finitely many continuous
+linear functionals $`f(i)` on {lean}`E` and $`\varepsilon > 0`, some $`x : E` with
+$`\|x\| < \|\varphi\| + \varepsilon` satisfies $`f(i)(x) = \varphi(f(i))` for every $`i`. -/
 theorem exists_norm_lt_and_forall_apply_eq (φ : StrongDual 𝕜 (StrongDual 𝕜 E)) {ι : Type*}
     [Finite ι] (f : ι → StrongDual 𝕜 E) {ε : ℝ} (hε : 0 < ε) :
     ∃ x : E, ‖x‖ < ‖φ‖ + ε ∧ ∀ i, f i x = φ (f i) := by
@@ -114,9 +120,9 @@ theorem exists_norm_lt_and_forall_apply_eq (φ : StrongDual 𝕜 (StrongDual �
     simp only [T, ContinuousLinearMap.pi_apply, Pi.sub_apply] at this
     simp [map_add, this, c]
 
-/-- **Helly's lemma** for a finite-dimensional subspace `W` of the dual: for an element `φ` of
-the bidual of `E` and `ε > 0`, some `x : E` with `‖x‖ < ‖φ‖ + ε` satisfies `f x = φ f` for
-every `f ∈ W`. -/
+/-- *Helly's lemma* for a finite-dimensional subspace {lean}`W` of the dual: for an element
+{lean}`φ` of the bidual of {lean}`E` and $`\varepsilon > 0`, some $`x : E` with
+$`\|x\| < \|\varphi\| + \varepsilon` satisfies $`f x = \varphi f` for every $`f \in W`. -/
 theorem exists_norm_lt_and_forall_mem_apply_eq (φ : StrongDual 𝕜 (StrongDual 𝕜 E))
     (W : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 W] {ε : ℝ} (hε : 0 < ε) :
     ∃ x : E, ‖x‖ < ‖φ‖ + ε ∧ ∀ f ∈ W, f x = φ f := by
@@ -127,9 +133,9 @@ theorem exists_norm_lt_and_forall_mem_apply_eq (φ : StrongDual 𝕜 (StrongDual
   exact LinearMap.eqOn_span' (f := (ContinuousLinearMap.apply 𝕜 𝕜 x : StrongDual 𝕜 E →ₗ[𝕜] 𝕜))
     (g := (φ : StrongDual 𝕜 E →ₗ[𝕜] 𝕜)) (fun g hg ↦ hs ⟨g, hg⟩) hf
 
-/-- **Helly's lemma**, coordinatewise: a functional `f` of norm at most one on a finite product
-`κ → E` pairs bidual vectors `z i` of norm at most one with its coordinate functionals
-`f ∘ single i` to a value of norm at most one. -/
+/-- *Helly's lemma*, coordinatewise: a functional {lean}`f` of norm at most one on a finite product
+$`\kappa \to E` pairs bidual vectors $`z(i)` of norm at most one with its coordinate functionals
+$`f \circ \operatorname{single}(i)` to a value of norm at most one. -/
 theorem norm_sum_apply_comp_single_le {κ : Type*} [Fintype κ] [DecidableEq κ]
     (f : StrongDual 𝕜 (κ → E)) (hf : ‖f‖ ≤ 1) (z : κ → StrongDual 𝕜 (StrongDual 𝕜 E))
     (hz : ∀ i, ‖z i‖ ≤ 1) :
@@ -155,10 +161,10 @@ end StrongDual
 
 namespace TauCeti
 
-/-- **Helly's criterion.** Let `f i` be finitely many continuous linear functionals on `E`, let
-`c i` be scalars and let `0 ≤ M`. For every `ε > 0` some `x : E` with `‖x‖ < M + ε` satisfies
-`f i x = c i` for every `i` if and only if `‖∑ i, a i * c i‖ ≤ M * ‖∑ i, a i • f i‖` for all
-scalars `a i`. -/
+/-- *Helly's criterion.* Let $`f(i)` be finitely many continuous linear functionals on {lean}`E`,
+let $`c(i)` be scalars and let $`0 \le M`. For every $`\varepsilon > 0` some $`x : E` with
+$`\|x\| < M + \varepsilon` satisfies $`f(i)(x) = c(i)` for every $`i` if and only if
+{lean}`∀ a : ι → 𝕜, ‖∑ i, a i * c i‖ ≤ M * ‖∑ i, a i • f i‖` for all scalars $`a(i)`. -/
 theorem exists_norm_lt_and_forall_apply_eq_iff {ι : Type*} [Fintype ι]
     (f : ι → StrongDual 𝕜 E) (c : ι → 𝕜) {M : ℝ} (hM : 0 ≤ M) :
     (∀ ε > 0, ∃ x : E, ‖x‖ < M + ε ∧ ∀ i, f i x = c i) ↔

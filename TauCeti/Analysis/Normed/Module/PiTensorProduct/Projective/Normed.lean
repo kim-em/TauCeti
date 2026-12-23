@@ -8,26 +8,28 @@ module
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.UniversalProperty
 public import TauCeti.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Comparison with normed projective tensor products
 
-For seminormed factors, using the norm as the sole defining seminorm gives exactly the
-projective tensor topology of Mathlib's `PiTensorProduct`. The identity on algebraic tensors is
-therefore a continuous linear equivalence, and extends to an equivalence of separated
-completions. No completeness or separation of the factors is needed.
+For seminormed factors, using the norm as the sole defining seminorm gives exactly the projective
+tensor topology of Mathlib's {name}`PiTensorProduct`. The identity on algebraic tensors is therefore
+a continuous linear equivalence, and extends to an equivalence of separated completions. No
+completeness or separation of the factors is needed.
 
 The equivalences preserve pure tensors and the continuous universal properties. Thus the
 locally convex construction can be used for normed factors without changing either the
 completed tensor space or the map induced by a continuous multilinear map.
 
 The normed tensor product and its universal property are Mathlib's
-`PiTensorProduct.projectiveSeminorm` and `PiTensorProduct.liftEquiv`; the locally convex
-construction is `ProjectiveTensorProduct`.
+{name}`PiTensorProduct.projectiveSeminorm` and {name}`PiTensorProduct.liftEquiv`; the locally convex
+construction is {name}`TauCeti.ProjectiveTensorProduct`.
 
 ## References
 
-* H. Jarchow, *Locally Convex Spaces*, Chapter 15, for the projective tensor topology.
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, §2.1.
+* H. Jarchow, _Locally Convex Spaces_, Chapter 15, for the projective tensor topology.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, §2.1.
 -/
 
 public section

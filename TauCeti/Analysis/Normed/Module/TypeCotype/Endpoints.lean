@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.TypeCotype.Basic
 public import TauCeti.Probability.RandomSums.Norm.Endpoints
 
+set_option doc.verso true
+
 /-!
 # Optimal type-one and cotype-infinity constants
 
@@ -19,7 +21,7 @@ essential-supremum moment. The constants on the zero space are zero, as in the b
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 54–56.
 -/
 

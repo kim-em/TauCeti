@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries of the closed unit ball and of the exterior of a ball
@@ -20,15 +23,16 @@ about the origin into the exterior of the closed ball of the same radius.
 
 ## Main definitions
 
-* `LinearIsometry.unitClosedBallMap`: the restriction of a (semi)linear isometry to the closed
-  unit balls.
+* {forward}`LinearIsometry.unitClosedBallMap`: the restriction of a (semi)linear isometry to the
+  closed unit balls.
 
 ## Main results
 
-* `LinearIsometry.isometry_unitClosedBallMap`, `LinearIsometry.isEmbedding_unitClosedBallMap`:
-  the restriction is an isometry, hence (for a normed source) a topological embedding.
-* `LinearIsometry.mapsTo_compl_closedBall_zero`: a linear isometry maps the exterior of a closed
-  ball about the origin into the exterior of the closed ball of the same radius.
+* {forward}`LinearIsometry.isometry_unitClosedBallMap`,
+  {forward}`LinearIsometry.isEmbedding_unitClosedBallMap`: the restriction is an isometry, hence
+  (for a normed source) a topological embedding.
+* {forward}`LinearIsometry.mapsTo_compl_closedBall_zero`: a linear isometry maps the exterior of a
+  closed ball about the origin into the exterior of the closed ball of the same radius.
 -/
 
 public section

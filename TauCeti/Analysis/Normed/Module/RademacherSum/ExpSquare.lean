@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.Hypercontractive
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
+set_option doc.verso true
+
 /-!
 # Exponential square moments of Rademacher sums
 
-For a finite family in a real seminormed space, write `v` for the expected squared norm of
-its random sign sum. If `δ ≥ 0` and `2 * exp 1 * δ * v < 1`, the expectation of the
-exponential of `δ` times that squared norm is at most `(1 - 2 * exp 1 * δ * v)⁻¹`.
-The bound is independent of the number of summands and of the target space.
+For a finite family in a real seminormed space, write $`v` for the expected squared norm of its
+random sign sum. If $`\delta \ge 0` and $`2 \cdot \exp 1 \cdot \delta \cdot v < 1`, the expectation
+of the exponential of $`\delta` times that squared norm is at most
+$`(1 - 2 \cdot \exp 1 \cdot \delta \cdot v)^{-1}`. The bound is independent of the number of
+summands and of the target space.
 
 This estimate controls exponential square moments of tails of convergent sign series.
 The even-moment estimate is also recorded separately, so it can be transferred to
@@ -23,7 +26,7 @@ Gaussian sums by the central limit theorem.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.2.7, p. 24.
 -/
 
@@ -37,8 +40,9 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι]
   [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For a Rademacher sum `S`, the even-moment bound is
-`𝔼 ‖S‖^(2k) ≤ (2k - 1)^k (𝔼 ‖S‖²)^k`. At `k = 0` both sides are one. -/
+/-- For a Rademacher sum $`S`, the even-moment bound is
+$`\mathbb{E}\, \|S\|^{2k} \le (2k - 1)^k \left(\mathbb{E}\, \|S\|^2\right)^k`. At $`k = 0` both
+sides are one. -/
 theorem expect_norm_sum_units_smul_pow_le (x : ι → E) (k : ℕ) :
     (𝔼 ε : ι → ℤˣ, ‖∑ i, ε i • x i‖ ^ (2 * k)) ≤
       (2 * (k : ℝ) - 1) ^ k * (rademacherSecondMoment x ^ 2) ^ k := by
@@ -83,8 +87,8 @@ private theorem expect_exp_coefficient_le (x : ι → E) {δ : ℝ} (hδ : 0 ≤
       rw [show exp (k : ℝ) = exp 1 ^ k by simp]
       ring
 
-/-- **Exponential square moment bound for Rademacher sums.** For `δ ≥ 0` and
-`2 * exp 1 * δ * R₂(x)^2 < 1`, the expected exponential square is bounded by the
+/-- *Exponential square moment bound for Rademacher sums.* For $`\delta \ge 0` and
+$`2 \cdot \exp 1 \cdot \delta \cdot R_2(x)^2 < 1`, the expected exponential square is bounded by the
 corresponding geometric sum. This holds in incomplete real seminormed spaces as well. -/
 theorem expect_exp_mul_norm_sum_units_smul_sq_le (x : ι → E) {δ : ℝ} (hδ : 0 ≤ δ)
     (hsmall : 2 * exp 1 * δ * rademacherSecondMoment x ^ 2 < 1) :

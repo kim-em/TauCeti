@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.Normed.Lp.PiLp.QiuIterate.Basic
 public import TauCeti.Analysis.Normed.Lp.Reflexive
 
+set_option doc.verso true
+
 /-!
 # Reflexivity of sums of iterated mixed norms
 
-An ℓʳ sum of finite binary mixed-norm iterates of a finite-dimensional real or complex
-space is reflexive whenever `1 < r < ∞`. The two exponents inside each iterate can be
-any exponents at least one, including infinity. In particular, the ℓᵖ sum of the scalar
-spaces obtained by iterating `X ↦ ℓ^p_2(ℓ^q_2(X))` is reflexive. This conclusion requires no
-uniform comparison of the finite-dimensional summands with Euclidean spaces.
+An ℓʳ sum of finite binary mixed-norm iterates of a finite-dimensional real or complex space is
+reflexive whenever $`1 < r < \infty`. The two exponents inside each iterate can be any exponents at
+least one, including infinity. In particular, the ℓᵖ sum of the scalar spaces obtained by iterating
+$`X \mapsto \mathcal{l}^p_2(\mathcal{l}^q_2(X))` is reflexive. This conclusion requires no uniform
+comparison of the finite-dimensional summands with Euclidean spaces.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, Theorem 3.10.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 4.3.17, pp. 318–319.
 -/
 
@@ -33,7 +35,7 @@ open scoped ENNReal
 namespace TauCeti.QiuIterate
 
 /-- The ℓʳ sum of all finite binary mixed-norm iterates of a finite-dimensional fibre
-is reflexive for `1 < r < ∞`. This includes the scalar iterates over both ℝ and ℂ,
+is reflexive for $`1 < r < \infty`. This includes the scalar iterates over both ℝ and ℂ,
 with no restriction on the two inner exponents beyond being at least one. -/
 theorem surjective_inclusionInDoubleDual_lp {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]

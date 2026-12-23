@@ -10,22 +10,25 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Complex.RootsOfUnity.Norming
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex ℓ¹ embeddings by phase grids
 
-For `J ≥ 3`, the `J`-th roots of unity give an embedding of complex ℓ¹ in dimension
-`n + 1` into a supremum space with exactly `J ^ n` coordinates. The coordinate
-indexed by `k : Fin n → Fin J` is `x 0 + ∑ i, ω ^ (k i : ℕ) * x i.succ`, where
-`ω = (Circle.exp (2 * π / J) : ℂ)`: the first phase is `1`, and the others range
-over the `J`-th roots of unity.
-The map is contractive and bounded below by `cos (π / J)`, hence has distortion
-at most `sec (π / J)`. These embeddings transfer finite supremum blocks to
-finite ℓ¹ blocks with arbitrarily small additional distortion.
+For $`J \ge 3`, the $`J`-th roots of unity give an embedding of complex ℓ¹ in dimension $`n + 1`
+into a supremum space with exactly $`J^n` coordinates. The coordinate indexed by
+{forward_lean}`(k : Fin n → Fin J)` is
+{forward_lean}`fun (x : Fin (n + 1) → ℂ) (ω : ℂ) (k : Fin n → Fin J) ↦ x 0 + ∑ i, ω ^ (k i : ℕ) * x i.succ`,
+where {forward_lean}`ω = (Circle.exp (2 * π / J) : ℂ)`: the first phase is $`1`, and the others
+range over the $`J`-th roots of unity. The map is contractive and bounded below by
+$`\cos (\pi / J)`, hence has distortion at most $`\operatorname{sec}(\pi / J)`. These embeddings
+transfer finite supremum blocks to finite ℓ¹ blocks with arbitrarily small additional distortion.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   §7.1, pp. 60–61, and §7.3, pp. 96–98.
 -/
 
@@ -37,9 +40,10 @@ open Finset
 namespace TauCeti
 
 /-- The phase-grid embedding has coordinate
-`x 0 + ∑ i, ω ^ (k i : ℕ) * x i.succ` at `k : Fin n → Fin J`, where
-`ω = (Circle.exp (2 * π / J) : ℂ)`. The first coefficient has phase `1`, and
-the remaining coefficients are multiplied by the chosen `J`-th roots of unity. -/
+{forward_lean}`fun (x : Fin (n + 1) → ℂ) (ω : ℂ) (k : Fin n → Fin J) ↦ x 0 + ∑ i, ω ^ (k i : ℕ) * x i.succ`
+at {forward_lean}`(k : Fin n → Fin J)`, where {forward_lean}`ω = (Circle.exp (2 * π / J) : ℂ)`. The
+first coefficient has phase $`1`, and the remaining coefficients are multiplied by the chosen
+{lean}`J`-th roots of unity. -/
 def l1PhaseEmbedding (J n : ℕ) :
     PiLp 1 (fun _ : Fin (n + 1) ↦ ℂ) →L[ℂ] ((Fin n → Fin J) → ℂ) :=
   ContinuousLinearMap.pi fun k ↦ PiLp.proj 1 _ 0 +
@@ -67,8 +71,8 @@ theorem norm_l1PhaseEmbedding_apply_le (J n : ℕ)
     _ = ‖x 0‖ + ∑ i : Fin n, ‖x i.succ‖ := by
       simp only [Complex.norm_mul, Circle.norm_coe, one_mul]
 
-/-- A phase-grid coordinate recovers at least `cos (π / J)` times the ℓ¹ norm.
-Only `J > 0` is needed for this inequality; it is a positive lower bound for `J ≥ 3`. -/
+/-- A phase-grid coordinate recovers at least $`\cos (\pi / J)` times the ℓ¹ norm.
+Only $`J > 0` is needed for this inequality; it is a positive lower bound for $`J \ge 3`. -/
 theorem cos_mul_norm_le_norm_l1PhaseEmbedding_apply {J : ℕ} (hJ : 0 < J) (n : ℕ)
     (x : PiLp 1 (fun _ : Fin (n + 1) ↦ ℂ)) :
     Real.cos (π / J) * ‖x‖ ≤ ‖l1PhaseEmbedding J n x‖ := by
@@ -97,7 +101,7 @@ theorem cos_mul_norm_le_norm_l1PhaseEmbedding_apply {J : ℕ} (hJ : 0 < J) (n : 
       simp only [Complex.norm_mul, Circle.norm_coe, one_mul]
     _ ≤ ‖l1PhaseEmbedding J n x‖ := norm_le_pi_norm _ _
 
-/-- For `J ≥ 3`, phase synthesis has inverse Lipschitz constant `sec (π / J)`.
+/-- For $`J \ge 3`, phase synthesis has inverse Lipschitz constant $`\operatorname{sec}(\pi / J)`.
 In particular, it is injective and has closed range. -/
 theorem antilipschitzWith_l1PhaseEmbedding {J : ℕ} (hJ : 3 ≤ J) (n : ℕ) :
     AntilipschitzWith (Real.toNNReal ((Real.cos (π / J))⁻¹)) (l1PhaseEmbedding J n) := by
@@ -107,8 +111,8 @@ theorem antilipschitzWith_l1PhaseEmbedding {J : ℕ} (hJ : 3 ≤ J) (n : ℕ) :
   rw [Real.coe_toNNReal _ (inv_nonneg.mpr hc.le), le_inv_mul_iff₀ hc]
   exact cos_mul_norm_le_norm_l1PhaseEmbedding_apply (by omega) n x
 
-/-- Complex ℓ¹ in dimension `n + 1` embeds contractively into a supremum space
-with `J ^ n` coordinates, with distortion at most `sec (π / J)` for `J ≥ 3`. -/
+/-- Complex ℓ¹ in dimension $`n + 1` embeds contractively into a supremum space
+with $`J^n` coordinates, with distortion at most $`\operatorname{sec}(\pi / J)` for $`J \ge 3`. -/
 theorem exists_continuousLinearMap_l1_fin_pi {J : ℕ} (hJ : 3 ≤ J) (n : ℕ) :
     ∃ T : PiLp 1 (fun _ : Fin (n + 1) ↦ ℂ) →L[ℂ] (Fin (J ^ n) → ℂ),
       ‖T‖ ≤ 1 ∧ AntilipschitzWith (Real.toNNReal ((Real.cos (π / J))⁻¹)) T := by

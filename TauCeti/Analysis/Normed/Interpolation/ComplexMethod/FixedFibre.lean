@@ -9,35 +9,42 @@ public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Bochner
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.ToLp
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of Bochner spaces with a fixed fibre
 
-Let `X` be a complex Banach space, `μ` a σ-finite measure, `1 ≤ p₀, p₁ ≤ ∞`, `0 < θ < 1` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`. For the couple `(X, X)` (`TauCeti.CompatibleCouple.refl`) the
-Bochner couple `(L^{p₀}(μ; X), L^{p₁}(μ; X))` (`TauCeti.CompatibleCouple.bochnerCouple`) and the
-Lebesgue couple of `X`-valued functions (`TauCeti.CompatibleCouple.lebesgue`) are the same couple
-realized in two ambient spaces: `L¹ + L^∞` of the Banach sum `X + X`, and `L¹ + L^∞` of `X`.
-Their complex interpolation spaces are therefore isometric
-(`TauCeti.CompatibleCouple.reflBochnerLebesgueEquiv`). Composing with Calderón's identification
-`[L^{p₀}, L^{p₁}]_θ = Lᵖ` (`TauCeti.CompatibleCouple.lebesgueComplexMethodEquiv`) and with
-`[X, X]_θ = X` (`TauCeti.CompatibleCouple.ComplexMethodSpace.reflEquiv`) gives the isometry
+Let $`X` be a complex Banach space, $`\mu` a σ-finite measure, $`1 \le p_0, p_1 \le \infty`,
+$`0 < \theta < 1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. For the couple $`(X, X)`
+({name}`TauCeti.CompatibleCouple.refl`) the Bochner couple $`(L^{p_0}(\mu; X), L^{p_1}(\mu; X))`
+({name}`TauCeti.CompatibleCouple.bochnerCouple`) and the Lebesgue couple of $`X`-valued functions
+({name}`TauCeti.CompatibleCouple.lebesgue`) are the same couple realized in two ambient spaces:
+$`L^1 + L^{\infty}` of the Banach sum $`X + X`, and $`L^1 + L^{\infty}` of $`X`. Their complex
+interpolation spaces are therefore isometric
+({forward}`TauCeti.CompatibleCouple.reflBochnerLebesgueEquiv`). Composing with Calderón's
+identification $`[L^{p_0}, L^{p_1}]_{\theta} = L^p`
+({name}`TauCeti.CompatibleCouple.lebesgueComplexMethodEquiv`) and with $`[X, X]_{\theta} = X`
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.reflEquiv`) gives the isometry
 
-`[L^{p₀}(μ; X), L^{p₁}(μ; X)]_θ ≃ₗᵢ[ℂ] Lᵖ(μ; [X, X]_θ)`
+$`[L^{p_0}(\mu; X), L^{p_1}(\mu; X)]_{\theta} \simeq L^p(\mu; [X, X]_{\theta})` (a
+$`\mathbb{C}`-linear isometric equivalence)
 
-(`TauCeti.CompatibleCouple.reflBochnerComplexMethodEquiv`). This is the interpolation theorem
-`[L^{p₀}(μ; X₀), L^{p₁}(μ; X₁)]_θ = Lᵖ(μ; [X₀, X₁]_θ)` of Bergh and Löfström (Theorem 5.1.2) in the
-case of a single fibre `X₀ = X₁ = X`, for the Bochner couple used for general fibre couples. Its
-inverse lies over the embedding of `Lᵖ(μ; X + X)` into `L¹ + L^∞`, and for `p < ∞` it is the
-contractive inclusion `TauCeti.CompatibleCouple.lpToBochnerComplexMethod` available for every
-couple (`TauCeti.CompatibleCouple.reflBochnerComplexMethodEquiv_symm_apply`). In particular that
+({forward}`TauCeti.CompatibleCouple.reflBochnerComplexMethodEquiv`). This is the interpolation
+theorem $`[L^{p_0}(\mu; X_0), L^{p_1}(\mu; X_1)]_{\theta} = L^p(\mu; [X_0, X_1]_{\theta})` of Bergh
+and Löfström (Theorem 5.1.2) in the case of a single fibre $`X_0 = X_1 = X`, for the Bochner couple
+used for general fibre couples. Its inverse lies over the embedding of $`L^p(\mu; X + X)` into
+$`L^1 + L^{\infty}`, and for $`p < \infty` it is the contractive inclusion
+{name}`TauCeti.CompatibleCouple.lpToBochnerComplexMethod` available for every couple
+({forward}`TauCeti.CompatibleCouple.reflBochnerComplexMethodEquiv_symm_apply`). In particular that
 inclusion is an isometry onto the interpolation space when the fibre is fixed.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.1 (Theorems 5.1.1 and 5.1.2).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.2.
 -/
 
@@ -51,11 +58,11 @@ namespace TauCeti.CompatibleCouple
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {α : Type*} {mα : MeasurableSpace α}
   {μ : Measure α} [SigmaFinite μ] {p₀ p₁ : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] {θ : ℝ}
 
-/-! ### The Bochner couple of `(X, X)` and the Lebesgue couple -/
+/-! ### The Bochner couple of $`(X, X)` and the Lebesgue couple -/
 
 section Couple
 
-/-- On a σ-finite measure space the upper endpoint of the Bochner couple is all of `L^{p₁}`. -/
+/-- On a σ-finite measure space the upper endpoint of the Bochner couple is all of $`L^{p_1}`. -/
 private def upperEquiv : bochnerUpperEndpoint ℂ X p₁ μ ≃ₗᵢ[ℂ] Lp X p₁ μ :=
   LinearIsometryEquiv.ofTop _ _ bochnerUpperEndpoint_eq_top_of_sigmaFinite
 
@@ -69,7 +76,7 @@ private theorem coe_upperEquiv_symm_apply (f : Lp X p₁ μ) :
     ((upperEquiv.symm f : bochnerUpperEndpoint ℂ X p₁ μ) : Lp X p₁ μ) = f :=
   (rfl)
 
-/-- The identity maps of the endpoints agree on the intersection of the Bochner couple of `(X, X)`
+/-- The identity maps of the endpoints agree on the intersection of the Bochner couple of $`(X, X)`
 when read in the Lebesgue couple. -/
 private theorem reflBochner_compat (x : ((refl ℂ X).bochnerCouple p₀ p₁ μ).inter) :
     (lebesgue ℂ X μ p₀ p₁).fstToSum
@@ -83,7 +90,7 @@ private theorem reflBochner_compat (x : ((refl ℂ X).bochnerCouple p₀ p₁ μ
   simpa [Filter.EventuallyEq] using (refl ℂ X).mem_bochnerCouple_inter_iff.1 x.property
 
 /-- The identity maps of the endpoints agree on the intersection of the Lebesgue couple when read
-in the Bochner couple of `(X, X)`. -/
+in the Bochner couple of $`(X, X)`. -/
 private theorem reflBochner_compat_symm (y : (lebesgue ℂ X μ p₀ p₁).inter) :
     ((refl ℂ X).bochnerCouple p₀ p₁ μ).fstToSum
         ((ContinuousLinearEquiv.refl ℂ (Lp X p₀ μ)).symm ((lebesgue ℂ X μ p₀ p₁).interFst y)) =
@@ -95,11 +102,11 @@ private theorem reflBochner_compat_symm (y : (lebesgue ℂ X μ p₀ p₁).inter
   simpa [Filter.EventuallyEq] using mem_lebesgue_inter_iff.1 y.property
 
 variable (X μ p₀ p₁ θ) in
-/-- The complex interpolation spaces of the Bochner couple `(L^{p₀}(μ; X), L^{p₁}(μ; X))` of the
-couple `(X, X)` and of the Lebesgue couple of `X`-valued functions are isometric, on a σ-finite
-measure space. Both couples consist of the same function spaces; the isometry is induced by the
-identity maps of the endpoints, and it keeps the decompositions `f₀ + f₁` of an element of the sum
-space (`toSum_reflBochnerLebesgueEquiv`). -/
+/-- The complex interpolation spaces of the Bochner couple $`(L^{p_0}(\mu; X), L^{p_1}(\mu; X))` of
+the couple $`(X, X)` and of the Lebesgue couple of {lean}`X`-valued functions are isometric, on a
+σ-finite measure space. Both couples consist of the same function spaces; the isometry is induced by
+the identity maps of the endpoints, and it keeps the decompositions $`f_0 + f_1` of an element of
+the sum space ({forward}`toSum_reflBochnerLebesgueEquiv`). -/
 def reflBochnerLebesgueEquiv :
     ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ ≃ₗᵢ[ℂ]
       (lebesgue ℂ X μ p₀ p₁).ComplexMethodSpace θ where
@@ -109,8 +116,8 @@ def reflBochnerLebesgueEquiv :
   norm_map' := ComplexMethodSpace.norm_mapEquiv _ _ _ _ (fun _ => rfl)
     (upperEquiv (X := X) (p₁ := p₁) (μ := μ)).norm_map
 
-/-- `reflBochnerLebesgueEquiv` is the map of complex interpolation spaces induced by the endpoint
-isomorphisms; this unfolds its definition. -/
+/-- {name}`reflBochnerLebesgueEquiv` is the map of complex interpolation spaces induced by the
+endpoint isomorphisms; this unfolds its definition. -/
 private theorem reflBochnerLebesgueEquiv_apply
     (v : ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ) :
     reflBochnerLebesgueEquiv X μ p₀ p₁ θ v = ComplexMethodSpace.mapEquiv θ (.refl ℂ (Lp X p₀ μ))
@@ -118,8 +125,8 @@ private theorem reflBochnerLebesgueEquiv_apply
       reflBochner_compat_symm v :=
   (rfl)
 
-/-- The inverse of `reflBochnerLebesgueEquiv` is the inverse of the map induced by the endpoint
-isomorphisms; this unfolds its definition. -/
+/-- The inverse of {name}`reflBochnerLebesgueEquiv` is the inverse of the map induced by the
+endpoint isomorphisms; this unfolds its definition. -/
 private theorem reflBochnerLebesgueEquiv_symm_apply
     (w : (lebesgue ℂ X μ p₀ p₁).ComplexMethodSpace θ) :
     (reflBochnerLebesgueEquiv X μ p₀ p₁ θ).symm w = (ComplexMethodSpace.mapEquiv θ
@@ -127,9 +134,9 @@ private theorem reflBochnerLebesgueEquiv_symm_apply
       reflBochner_compat reflBochner_compat_symm).symm w :=
   (rfl)
 
-/-- `reflBochnerLebesgueEquiv` keeps decompositions: an element of the interpolation space of the
-Bochner couple represented by `f₀ + f₁` is sent to the element of `[L^{p₀}, L^{p₁}]_θ` represented
-by the same pair of functions. -/
+/-- {name}`reflBochnerLebesgueEquiv` keeps decompositions: an element of the interpolation space of
+the Bochner couple represented by $`f_0 + f_1` is sent to the element of
+$`[L^{p_0}, L^{p_1}]_{\theta}` represented by the same pair of functions. -/
 theorem toSum_reflBochnerLebesgueEquiv
     (v : ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ) (f₀ : Lp X p₀ μ)
     (f₁ : bochnerUpperEndpoint ℂ X p₁ μ)
@@ -140,9 +147,9 @@ theorem toSum_reflBochnerLebesgueEquiv
   rw [reflBochnerLebesgueEquiv_apply, ComplexMethodSpace.toSum_mapEquiv, hv, map_add]
   simp
 
-/-- The inverse of `reflBochnerLebesgueEquiv` keeps decompositions: an element of
-`[L^{p₀}, L^{p₁}]_θ` represented by `g₀ + g₁` is sent to the element of the interpolation space of
-the Bochner couple represented by the same pair of functions. -/
+/-- The inverse of {name}`reflBochnerLebesgueEquiv` keeps decompositions: an element of
+$`[L^{p_0}, L^{p_1}]_{\theta}` represented by $`g_0 + g_1` is sent to the element of the
+interpolation space of the Bochner couple represented by the same pair of functions. -/
 theorem toSum_reflBochnerLebesgueEquiv_symm
     (w : (lebesgue ℂ X μ p₀ p₁).ComplexMethodSpace θ) (g₀ : Lp X p₀ μ)
     (g₁ : bochnerUpperEndpoint ℂ X p₁ μ)
@@ -157,7 +164,7 @@ theorem toSum_reflBochnerLebesgueEquiv_symm
 
 end Couple
 
-/-! ### The isometry `[L^{p₀}(X), L^{p₁}(X)]_θ ≃ Lᵖ([X, X]_θ)` -/
+/-! ### The isometry $`[L^{p_0}(X), L^{p_1}(X)]_{\theta} \simeq L^p([X, X]_{\theta})` -/
 
 section Equiv
 
@@ -165,24 +172,26 @@ variable [CompleteSpace X] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hθ : θ ∈ Ioo (
   (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
 
 variable (X μ) in
-/-- **Complex interpolation of Bochner spaces with a fixed fibre** (Bergh–Löfström, Theorem 5.1.2
-for `X₀ = X₁`). On a σ-finite measure space, for a complex Banach space `X`, `1 ≤ p₀, p₁ ≤ ∞`,
-`0 < θ < 1` and `1 / p = (1 - θ) / p₀ + θ / p₁`, the complex interpolation space of the Bochner
-couple `(L^{p₀}(μ; X), L^{p₁}(μ; X))` of the couple `(X, X)` is `Lᵖ(μ; [X, X]_θ)`, with equal
-norms. It is Calderón's identification `lebesgueComplexMethodEquiv` of `[L^{p₀}, L^{p₁}]_θ` with
-`Lᵖ(μ; X)`, read through `reflBochnerLebesgueEquiv` and `[X, X]_θ = X`. Its inverse lies over the
-embedding of `Lᵖ(μ; X + X)` into `L¹ + L^∞`
-(`sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply`), and for `p < ∞` it is the
-inclusion `lpToBochnerComplexMethod` (`reflBochnerComplexMethodEquiv_symm_apply`). -/
+/-- *Complex interpolation of Bochner spaces with a fixed fibre* (Bergh–Löfström, Theorem 5.1.2 for
+$`X_0 = X_1`). On a σ-finite measure space, for a complex Banach space {lean}`X`,
+$`1 \le p_0, p_1 \le \infty`, $`0 < \theta < 1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+the complex interpolation space of the Bochner couple $`(L^{p_0}(\mu; X), L^{p_1}(\mu; X))` of the
+couple $`(X, X)` is $`L^p(\mu; [X, X]_{\theta})`, with equal norms. It is Calderón's identification
+{name}`lebesgueComplexMethodEquiv` of $`[L^{p_0}, L^{p_1}]_{\theta}` with $`L^p(\mu; X)`, read
+through {name}`reflBochnerLebesgueEquiv` and $`[X, X]_{\theta} = X`. Its inverse lies over the
+embedding of $`L^p(\mu; X + X)` into $`L^1 + L^{\infty}`
+({forward}`sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply`), and for $`p < \infty` it
+is the inclusion {name}`lpToBochnerComplexMethod`
+({forward}`reflBochnerComplexMethodEquiv_symm_apply`). -/
 def reflBochnerComplexMethodEquiv :
     ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ ≃ₗᵢ[ℂ]
       Lp ((refl ℂ X).ComplexMethodSpace θ) p μ :=
   (reflBochnerLebesgueEquiv X μ p₀ p₁ θ).trans ((lebesgueComplexMethodEquiv hθ hp).trans
     ((ComplexMethodSpace.reflEquiv (Ioo_subset_Icc_self hθ)).symm.compLpₗᵢ p μ))
 
-/-- `reflBochnerComplexMethodEquiv` is Calderón's identification `lebesgueComplexMethodEquiv`:
-composed with `[X, X]_θ = X` on the values, it is `lebesgueComplexMethodEquiv` applied after
-`reflBochnerLebesgueEquiv`. -/
+/-- {name}`reflBochnerComplexMethodEquiv` is Calderón's identification
+{name}`lebesgueComplexMethodEquiv`: composed with $`[X, X]_{\theta} = X` on the values, it is
+{name}`lebesgueComplexMethodEquiv` applied after {name}`reflBochnerLebesgueEquiv`. -/
 theorem reflEquiv_compLpₗᵢ_reflBochnerComplexMethodEquiv
     (v : ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ) :
     (ComplexMethodSpace.reflEquiv (Ioo_subset_Icc_self hθ)).compLpₗᵢ p μ
@@ -192,9 +201,9 @@ theorem reflEquiv_compLpₗᵢ_reflBochnerComplexMethodEquiv
     LinearIsometryEquiv.trans_apply, ← LinearIsometryEquiv.compLpₗᵢ_symm,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- The inverse of `reflBochnerComplexMethodEquiv` lies over the embedding of `Lᵖ(μ; X + X)` into
-`L¹ + L^∞`: the element of the interpolation space it produces from `f` is the function `f`, with
-values taken in the sum space `X + X`. -/
+/-- The inverse of {name}`reflBochnerComplexMethodEquiv` lies over the embedding of
+$`L^p(\mu; X + X)` into $`L^1 + L^{\infty}`: the element of the interpolation space it produces from
+{lean}`f` is the function {lean}`f`, with values taken in the sum space $`X + X`. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply
     (f : Lp ((refl ℂ X).ComplexMethodSpace θ) p μ) :
@@ -228,9 +237,9 @@ theorem sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply
   simpa only [map_add, sumSpaceEmbed_fstToSum, sumSpaceEmbed_sndToSum, lebesgue_embed₀,
     lebesgue_embed₁] using key
 
-/-- `reflBochnerComplexMethodEquiv` sends an element of the interpolation space of the Bochner
-couple to the function it represents: as a function with values in the sum space `X + X`, the image
-of `v` is the element of `L¹ + L^∞` that `v` represents. -/
+/-- {name}`reflBochnerComplexMethodEquiv` sends an element of the interpolation space of the Bochner
+couple to the function it represents: as a function with values in the sum space $`X + X`, the image
+of {lean}`v` is the element of $`L^1 + L^{\infty}` that {lean}`v` represents. -/
 @[simp]
 theorem ofLp_toSum_compLp_reflBochnerComplexMethodEquiv
     (v : ((refl ℂ X).bochnerCouple p₀ p₁ μ).ComplexMethodSpace θ) :
@@ -239,9 +248,9 @@ theorem ofLp_toSum_compLp_reflBochnerComplexMethodEquiv
   rw [← sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply hθ hp,
     LinearIsometryEquiv.symm_apply_apply]
 
-/-- For `p < ∞`, the inverse of `reflBochnerComplexMethodEquiv` is the inclusion
-`lpToBochnerComplexMethod` of `Lᵖ(μ; [X, X]_θ)` into the interpolation space of the Bochner
-couple. -/
+/-- For $`p < \infty`, the inverse of {name}`reflBochnerComplexMethodEquiv` is the inclusion
+{name}`lpToBochnerComplexMethod` of $`L^p(\mu; [X, X]_{\theta})` into the interpolation space of the
+Bochner couple. -/
 theorem reflBochnerComplexMethodEquiv_symm_apply (hp_top : p ≠ ∞)
     (f : Lp ((refl ℂ X).ComplexMethodSpace θ) p μ) :
     (reflBochnerComplexMethodEquiv X μ hθ hp).symm f =
@@ -250,9 +259,9 @@ theorem reflBochnerComplexMethodEquiv_symm_apply (hp_top : p ≠ ∞)
     (by rw [sumSpaceEmbed_toSum_reflBochnerComplexMethodEquiv_symm_apply,
       sumSpaceEmbed_toSum_lpToBochnerComplexMethod])
 
-/-- For a fixed fibre on a σ-finite measure space, `0 < θ < 1` and `p < ∞`, the contractive
-inclusion `lpToBochnerComplexMethod` of `Lᵖ(μ; [X, X]_θ)` into
-`[L^{p₀}(μ; X), L^{p₁}(μ; X)]_θ` preserves norms. -/
+/-- For a fixed fibre on a σ-finite measure space, $`0 < \theta < 1` and $`p < \infty`, the
+contractive inclusion {name}`lpToBochnerComplexMethod` of $`L^p(\mu; [X, X]_{\theta})` into
+$`[L^{p_0}(\mu; X), L^{p_1}(\mu; X)]_{\theta}` preserves norms. -/
 @[simp]
 theorem norm_lpToBochnerComplexMethod_refl (hp_top : p ≠ ∞)
     (f : Lp ((refl ℂ X).ComplexMethodSpace θ) p μ) :

@@ -10,73 +10,83 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Analysis.Normed.Module.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums with bounded coefficients
 
-Let `v` be a family of vectors in a real or complex normed space such that every subsum
-`∑ i ∈ u, v i` over a subset `u` of a finite set `s` has norm at most `S`. Then bounded
-coefficients change the norm of `∑ i ∈ s, a i • v i` by a bounded factor:
+Let $`v` be a family of vectors in a real or complex normed space such that every subsum
+$`\sum_{i \in u} v(i)` over a subset $`u` of a finite set $`s` has norm at most $`S`. Then bounded
+coefficients change the norm of $`\sum_{i \in s} a(i) \cdot v(i)` by a bounded factor:
 
-* `TauCeti.norm_sum_ofReal_smul_le_of_nonneg`: real coefficients in `[0, t]` give `t * S`;
-* `TauCeti.norm_sum_ofReal_smul_le_two_mul`: real coefficients of absolute value at most `t`
-  give `2 * t * S`;
-* `TauCeti.norm_sum_smul_le_four_mul`: scalar coefficients of norm at most `t` give `4 * t * S`.
+* {forward}`TauCeti.norm_sum_ofReal_smul_le_of_nonneg`: real coefficients in $`[0, t]` give
+  $`t \cdot S`;
+* {forward}`TauCeti.norm_sum_ofReal_smul_le_two_mul`: real coefficients of absolute value at most
+  $`t` give $`2 \cdot t \cdot S`;
+* {forward}`TauCeti.norm_sum_smul_le_four_mul`: scalar coefficients of norm at most $`t` give
+  $`4 \cdot t \cdot S`.
 
-Conversely, if every `±1`-signed combination `∑ i ∈ s, ε i • v i` has norm at most `S`, then any
-subsum over `u ⊆ s` has norm at most `(‖∑ i ∈ s, v i‖ + S) / 2`
-(`TauCeti.norm_sum_subset_le_of_forall_abs_eq_one`), real coefficients of absolute value at most
-`t` give `t * S` without losing a factor of `2`
-(`TauCeti.norm_sum_ofReal_smul_le_of_forall_abs_eq_one`), and scalar coefficients of norm at most
-`t` give `2 * t * S` (`TauCeti.norm_sum_smul_le_two_mul_of_forall_abs_eq_one`). For a sequence
-indexed by `ℕ`, a uniform bound `S` on `±1`-signed combinations along initial segments
-`Finset.range N` gives the same bounds `t * S` and `2 * t * S` over arbitrary finite sets
-(`TauCeti.norm_sum_ofReal_smul_le_of_forall_range_abs_eq_one` and
-`TauCeti.norm_sum_smul_le_two_mul_of_forall_range_abs_eq_one`). If partial sums along initial
-segments are dominated by later ones, `‖∑ i ∈ range m, a i • v i‖ ≤ B * ‖∑ i ∈ range n, a i • v i‖`
-for `m ≤ n` (as in a basic sequence with basis constant at most `B`), then each term is controlled
-by every later partial sum: `‖a m • v m‖ ≤ 2 * B * ‖∑ i ∈ range n, a i • v i‖` for `m < n`
-(`TauCeti.norm_smul_le_two_mul_mul_norm_sum_range`).
+Conversely, if every $`\pm1`-signed combination $`\sum_{i \in s} \varepsilon(i) \cdot v(i)` has norm
+at most $`S`, then any subsum over $`u \subseteq s` has norm at most
+$`\left(\left\|\sum_{i \in s} v(i)\right\| + S\right) / 2`
+({forward}`TauCeti.norm_sum_subset_le_of_forall_abs_eq_one`), real coefficients of absolute value at
+most $`t` give $`t \cdot S` without losing a factor of $`2`
+({forward}`TauCeti.norm_sum_ofReal_smul_le_of_forall_abs_eq_one`), and scalar coefficients of norm
+at most $`t` give $`2 \cdot t \cdot S`
+({forward}`TauCeti.norm_sum_smul_le_two_mul_of_forall_abs_eq_one`). For a sequence indexed by
+$`\mathbb{N}`, a uniform bound $`S` on $`\pm1`-signed combinations along initial segments
+{forward_lean}`Finset.range N` gives the same bounds $`t \cdot S` and $`2 \cdot t \cdot S` over
+arbitrary finite sets ({forward}`TauCeti.norm_sum_ofReal_smul_le_of_forall_range_abs_eq_one` and
+{forward}`TauCeti.norm_sum_smul_le_two_mul_of_forall_range_abs_eq_one`). If partial sums along
+initial segments are dominated by later ones,
+$`\left\|\sum_{i \in \operatorname{range}(m)} a(i) \cdot v(i)\right\| \le B \cdot \left\|\sum_{i \in \operatorname{range}(n)} a(i) \cdot v(i)\right\|`
+for $`m \le n` (as in a basic sequence with basis constant at most $`B`), then each term is
+controlled by every later partial sum:
+$`\|a(m) \cdot v(m)\| \le 2 \cdot B \cdot \left\|\sum_{i \in \operatorname{range}(n)} a(i) \cdot v(i)\right\|`
+for $`m < n` ({forward}`TauCeti.norm_smul_le_two_mul_mul_norm_sum_range`).
 
-For a family `x` all of whose finite subsums have norm at most `C`, these estimates hold over
+For a family $`x` all of whose finite subsums have norm at most $`C`, these estimates hold over
 every finite set, with the following consequences:
 
-* `TauCeti.sum_norm_apply_le_of_forall_norm_sum_le` and
-  `TauCeti.summable_norm_apply_of_forall_norm_sum_le`: every continuous linear functional `f` is
-  absolutely summable along `x`, with absolute sums at most `4 * C * ‖f‖`; over a single finite
-  set `s`, only the subsums over subsets of `s` need to be bounded. The phase rotation behind
-  this is `TauCeti.sum_norm_apply_le_of_forall_norm_sum_smul_le`, which bounds
-  `∑ i ∈ s, ‖f (x i)‖` by `‖f‖` times any bound on the combinations of `x` over `s` with
-  coefficients of norm at most one;
-* `TauCeti.cauchySeq_finset_smul_of_forall_norm_sum_le` and
-  `TauCeti.summable_smul_of_forall_norm_sum_le`: for coefficients `a` tending to zero along the
-  cofinite filter, the series `∑ i, a i • x i` is unconditionally Cauchy, and so converges
-  unconditionally in a complete space;
-* `TauCeti.norm_tsum_smul_le_of_forall_norm_sum_le`: for coefficients of norm at most `M`, the
-  sum `∑' i, a i • x i` has norm at most `4 * C * M`, also without completeness.
+* {forward}`TauCeti.sum_norm_apply_le_of_forall_norm_sum_le` and
+  {forward}`TauCeti.summable_norm_apply_of_forall_norm_sum_le`: every continuous linear functional
+  $`f` is absolutely summable along $`x`, with absolute sums at most $`4 \cdot C \cdot \|f\|`; over
+  a single finite set $`s`, only the subsums over subsets of $`s` need to be bounded. The phase
+  rotation behind this is {forward}`TauCeti.sum_norm_apply_le_of_forall_norm_sum_smul_le`, which
+  bounds $`\sum_{i \in s} \|f(x(i))\|` by $`\|f\|` times any bound on the combinations of $`x` over
+  $`s` with coefficients of norm at most one;
+* {forward}`TauCeti.cauchySeq_finset_smul_of_forall_norm_sum_le` and
+  {forward}`TauCeti.summable_smul_of_forall_norm_sum_le`: for coefficients $`a` tending to zero
+  along the cofinite filter, the series $`\sum_{i} a(i) \cdot x(i)` is unconditionally Cauchy, and
+  so converges unconditionally in a complete space;
+* {forward}`TauCeti.norm_tsum_smul_le_of_forall_norm_sum_le`: for coefficients of norm at most $`M`,
+  the sum $`\sum'_{i} a(i) \cdot x(i)` has norm at most $`4 \cdot C \cdot M`, also without
+  completeness.
 
 The first estimate peels off the smallest coefficient, which multiplies the full sum; the others
 split coefficients into positive and negative parts, into signs and magnitudes, and into real and
-imaginary parts (`TauCeti.norm_sum_smul_le_norm_sum_re_add_norm_sum_im`). These are the
+imaginary parts ({name}`TauCeti.norm_sum_smul_le_norm_sum_re_add_norm_sum_im`). These are the
 estimates by which the coordinate projections and signed multipliers of an unconditional basis
 control its bounded coordinate multipliers.
 
 Bounded termwise scalar multiplication preserves Cauchy finite partial sums without completeness
-(`CauchySeq.finset_sum_smul_of_norm_bounded`). In complete real or complex seminormed spaces,
-unconditionally summable families stay summable under bounded termwise scalar multiplication
-(`Summable.smul_of_norm_bounded`). A family is unconditionally summable exactly when its termwise
-products are summable for every family of scalars whose norms are at most one
-(`TauCeti.summable_iff_forall_summable_smul_of_norm_le_one`). These results allow arbitrary
+({forward}`CauchySeq.finset_sum_smul_of_norm_bounded`). In complete real or complex seminormed
+spaces, unconditionally summable families stay summable under bounded termwise scalar multiplication
+({forward}`Summable.smul_of_norm_bounded`). A family is unconditionally summable exactly when its
+termwise products are summable for every family of scalars whose norms are at most one
+({forward}`TauCeti.summable_iff_forall_summable_smul_of_norm_le_one`). These results allow arbitrary
 index sets.
 
-If the bound `S` holds for all scalar phases, coefficients of norm at most `t` give `t * S`
-over either field (`TauCeti.norm_sum_smul_le_of_forall_norm_eq_one`). Thus passing from scalar
-phases to the closed scalar unit ball preserves the constant.
+If the bound $`S` holds for all scalar phases, coefficients of norm at most $`t` give $`t \cdot S`
+over either field ({forward}`TauCeti.norm_sum_smul_le_of_forall_norm_eq_one`). Thus passing from
+scalar phases to the closed scalar unit ball preserves the constant.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Section 3.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Section 3.1.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 269–272.
 -/
 
@@ -87,8 +97,8 @@ namespace TauCeti
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   {v : ι → E} {s : Finset ι} {S t : ℝ}
 
-/-- If every subsum of `v` over a subset of `s` has norm at most `S`, then a combination of the
-`v i` with real coefficients in `[0, t]` has norm at most `t * S`. -/
+/-- If every subsum of {lean}`v` over a subset of {lean}`s` has norm at most {lean}`S`, then a
+combination of the $`v(i)` with real coefficients in $`[0, t]` has norm at most $`t \cdot S`. -/
 theorem norm_sum_ofReal_smul_le_of_nonneg (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → ℝ} (ha₀ : ∀ i ∈ s, 0 ≤ a i) (ha : ∀ i ∈ s, a i ≤ t) :
     ‖∑ i ∈ s, (a i : 𝕜) • v i‖ ≤ t * S := by
@@ -117,8 +127,9 @@ theorem norm_sum_ofReal_smul_le_of_nonneg (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i
       exact mul_le_mul_of_nonneg_left (hS s subset_rfl) (ha₀ j hj)
     _ = t * S := by ring
 
-/-- If every subsum of `v` over a subset of `s` has norm at most `S`, then a combination of the
-`v i` with real coefficients of absolute value at most `t` has norm at most `2 * t * S`. -/
+/-- If every subsum of {lean}`v` over a subset of {lean}`s` has norm at most {lean}`S`, then a
+combination of the $`v(i)` with real coefficients of absolute value at most {lean}`t` has norm at
+most $`2 \cdot t \cdot S`. -/
 theorem norm_sum_ofReal_smul_le_two_mul (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → ℝ} (ha : ∀ i ∈ s, |a i| ≤ t) :
     ‖∑ i ∈ s, (a i : 𝕜) • v i‖ ≤ 2 * t * S := by
@@ -142,8 +153,9 @@ theorem norm_sum_ofReal_smul_le_two_mul (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i�
         (norm_sum_ofReal_smul_le_of_nonneg hS ht (fun i _ ↦ negPart_nonneg _) hneg))
     _ = 2 * t * S := by ring
 
-/-- If every subsum of `v` over a subset of `s` has norm at most `S`, then a combination of the
-`v i` with scalar coefficients of norm at most `t` has norm at most `4 * t * S`. -/
+/-- If every subsum of {lean}`v` over a subset of {lean}`s` has norm at most {lean}`S`, then a
+combination of the $`v(i)` with scalar coefficients of norm at most {lean}`t` has norm at most
+$`4 \cdot t \cdot S`. -/
 theorem norm_sum_smul_le_four_mul (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → 𝕜} (ha : ∀ i ∈ s, ‖a i‖ ≤ t) :
     ‖∑ i ∈ s, a i • v i‖ ≤ 4 * t * S :=
@@ -156,9 +168,10 @@ theorem norm_sum_smul_le_four_mul (hS : ∀ u ⊆ s, ‖∑ i ∈ u, v i‖ ≤ 
           (RCLike.abs_im_le_norm _).trans (ha i hi)))
     _ = 4 * t * S := by ring
 
-/-- If every signed combination `∑ i ∈ s, ε i • v i` with `|ε i| = 1` has norm at most `S`, then
-every combination of the `v i` over `s` with real coefficients of absolute value at most `t` has
-norm at most `t * S`. -/
+/-- If every signed combination $`\sum_{i \in s} \varepsilon(i) \cdot v(i)` with
+$`|\varepsilon i| = 1` has norm at most {lean}`S`, then every combination of the $`v(i)` over
+{lean}`s` with real coefficients of absolute value at most {lean}`t` has norm at most $`t \cdot S`.
+-/
 theorem norm_sum_ofReal_smul_le_of_forall_abs_eq_one
     (hS : ∀ ε : ι → ℝ, (∀ i, |ε i| = 1) → ‖∑ i ∈ s, (ε i : 𝕜) • v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → ℝ} (ha : ∀ i ∈ s, |a i| ≤ t) :
@@ -196,9 +209,10 @@ theorem norm_sum_ofReal_smul_le_of_forall_abs_eq_one
   rw [heq]
   exact norm_sum_ofReal_smul_le_of_nonneg hw ht (fun i _ ↦ abs_nonneg _) ha
 
-/-- If every signed combination `∑ i ∈ s, ε i • v i` with `|ε i| = 1` has norm at most `S`, then
-every combination of the `v i` over `s` with scalar coefficients of norm at most `t` has norm at
-most `2 * t * S`. -/
+/-- If every signed combination $`\sum_{i \in s} \varepsilon(i) \cdot v(i)` with
+$`|\varepsilon i| = 1` has norm at most {lean}`S`, then every combination of the $`v(i)` over
+{lean}`s` with scalar coefficients of norm at most {lean}`t` has norm at most $`2 \cdot t \cdot S`.
+-/
 theorem norm_sum_smul_le_two_mul_of_forall_abs_eq_one
     (hS : ∀ ε : ι → ℝ, (∀ i, |ε i| = 1) → ‖∑ i ∈ s, (ε i : 𝕜) • v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → 𝕜} (ha : ∀ i ∈ s, ‖a i‖ ≤ t) :
@@ -213,7 +227,7 @@ theorem norm_sum_smul_le_two_mul_of_forall_abs_eq_one
     _ = 2 * t * S := by ring
 
 /-- A bound for all scalar phases bounds every combination with coefficients of norm at most
-`t` by `t` times the same constant, over both real and complex scalars. -/
+{lean}`t` by {lean}`t` times the same constant, over both real and complex scalars. -/
 theorem norm_sum_smul_le_of_forall_norm_eq_one
     (hS : ∀ ε : ι → 𝕜, (∀ i, ‖ε i‖ = 1) → ‖∑ i ∈ s, ε i • v i‖ ≤ S) (ht : 0 ≤ t)
     {a : ι → 𝕜} (ha : ∀ i ∈ s, ‖a i‖ ≤ t) :
@@ -227,8 +241,9 @@ theorem norm_sum_smul_le_of_forall_norm_eq_one
     (fun i hi ↦ by simpa only [abs_norm] using ha i hi)
   simpa only [← mul_smul, mul_comm _ (c _), hca] using h
 
-/-- If every `±1`-signed combination `∑ i ∈ s, ε i • v i` with `|ε i| = 1` has norm at most `S`,
-then any subsum over `u ⊆ s` has norm at most `(‖∑ i ∈ s, v i‖ + S) / 2`. -/
+/-- If every $`\pm1`-signed combination $`\sum_{i \in s} \varepsilon(i) \cdot v(i)` with
+$`|\varepsilon i| = 1` has norm at most {lean}`S`, then any subsum over $`u \subseteq s` has norm at
+most {lean}`(‖∑ i ∈ s, v i‖ + S) / 2`. -/
 theorem norm_sum_subset_le_of_forall_abs_eq_one {u : Finset ι} (hu : u ⊆ s)
     (hS : ∀ ε : ι → ℝ, (∀ i, |ε i| = 1) → ‖∑ i ∈ s, (ε i : 𝕜) • v i‖ ≤ S) :
     ‖∑ i ∈ u, v i‖ ≤ (‖∑ i ∈ s, v i‖ + S) / 2 := by
@@ -255,9 +270,10 @@ section InitialSegments
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   {v : ℕ → E} {S t : ℝ}
 
-/-- If every `±1`-signed combination of `v` along an initial segment `Finset.range N` has norm at
-most `S`, then every combination of `v` over an arbitrary finite set `A` with real coefficients of
-absolute value at most `t` has norm at most `t * S`. -/
+/-- If every $`\pm1`-signed combination of {lean}`v` along an initial segment
+{forward_lean}`Finset.range N` has norm at most {lean}`S`, then every combination of {lean}`v` over
+an arbitrary finite set {lean}`A` with real coefficients of absolute value at most {lean}`t` has
+norm at most $`t \cdot S`. -/
 theorem norm_sum_ofReal_smul_le_of_forall_range_abs_eq_one
     (hS : ∀ (N : ℕ) (ε : ℕ → ℝ), (∀ n, |ε n| = 1) →
       ‖∑ n ∈ Finset.range N, (ε n : 𝕜) • v n‖ ≤ S)
@@ -279,9 +295,10 @@ theorem norm_sum_ofReal_smul_le_of_forall_range_abs_eq_one
   · exact ha n hn
   · simpa using ht
 
-/-- If every `±1`-signed combination of `v` along an initial segment `Finset.range N` has norm at
-most `S`, then every combination of `v` over an arbitrary finite set `A` with scalar coefficients
-of norm at most `t` has norm at most `2 * t * S`. -/
+/-- If every $`\pm1`-signed combination of {lean}`v` along an initial segment
+{forward_lean}`Finset.range N` has norm at most {lean}`S`, then every combination of {lean}`v` over
+an arbitrary finite set {lean}`A` with scalar coefficients of norm at most {lean}`t` has norm at
+most $`2 \cdot t \cdot S`. -/
 theorem norm_sum_smul_le_two_mul_of_forall_range_abs_eq_one
     (hS : ∀ (N : ℕ) (ε : ℕ → ℝ), (∀ n, |ε n| = 1) →
       ‖∑ n ∈ Finset.range N, (ε n : 𝕜) • v n‖ ≤ S)
@@ -299,9 +316,10 @@ section PartialSums
 
 open Finset
 
-/-- In a basic sequence with basis constant at most `B`, each term of a combination is controlled
-by every later partial sum: if `‖∑ i ∈ range m, a i • v i‖ ≤ B * ‖∑ i ∈ range n, a i • v i‖`
-whenever `m ≤ n`, then `‖a m • v m‖ ≤ 2 * B * ‖∑ i ∈ range n, a i • v i‖` whenever `m < n`. -/
+/-- In a basic sequence with basis constant at most {lean}`B`, each term of a combination is
+controlled by every later partial sum: if
+{lean}`‖∑ i ∈ range m, a i • v i‖ ≤ B * ‖∑ i ∈ range n, a i • v i‖` whenever $`m \le n`, then
+{lean}`‖a m • v m‖ ≤ 2 * B * ‖∑ i ∈ range n, a i • v i‖` whenever $`m < n`. -/
 theorem norm_smul_le_two_mul_mul_norm_sum_range {R V : Type*} [Semiring R]
     [SeminormedAddCommGroup V] [Module R V] {v : ℕ → V} {a : ℕ → R} {B : ℝ}
     (hbasic : ∀ {m n : ℕ}, m ≤ n → ‖∑ i ∈ range m, a i • v i‖ ≤ B * ‖∑ i ∈ range n, a i • v i‖)
@@ -319,9 +337,9 @@ section FiniteSubsums
 
 open Filter Topology
 
-/-- If every combination `∑ i ∈ s, c i • x i` with coefficients of norm at most one has norm at most
-`C`, then the values of a continuous linear functional `f` along `x` satisfy
-`∑ i ∈ s, ‖f (x i)‖ ≤ ‖f‖ * C`. -/
+/-- If every combination $`\sum_{i \in s} c(i) \cdot x(i)` with coefficients of norm at most one has
+norm at most {lean}`C`, then the values of a continuous linear functional {lean}`f` along {lean}`x`
+satisfy {lean}`∑ i ∈ s, ‖f (x i)‖ ≤ ‖f‖ * C`. -/
 theorem sum_norm_apply_le_of_forall_norm_sum_smul_le {x : ι → E} {s : Finset ι} {C : ℝ}
     (hx : ∀ c : ι → 𝕜, (∀ i, ‖c i‖ ≤ 1) → ‖∑ i ∈ s, c i • x i‖ ≤ C) (f : StrongDual 𝕜 E) :
     ∑ i ∈ s, ‖f (x i)‖ ≤ ‖f‖ * C := by
@@ -333,8 +351,9 @@ theorem sum_norm_apply_le_of_forall_norm_sum_smul_le {x : ι → E} {s : Finset 
     _ ≤ ‖f‖ * ‖∑ i ∈ s, c i • x i‖ := f.le_opNorm _
     _ ≤ ‖f‖ * C := by gcongr; exact hx c fun i ↦ (hc i).le
 
-/-- If every subsum of `x` over a subset of `s` has norm at most `C`, then the values of a
-continuous linear functional `f` along `x` satisfy `∑ i ∈ s, ‖f (x i)‖ ≤ 4 * C * ‖f‖`. -/
+/-- If every subsum of {lean}`x` over a subset of {lean}`s` has norm at most {lean}`C`, then the
+values of a continuous linear functional {lean}`f` along {lean}`x` satisfy
+{lean}`∑ i ∈ s, ‖f (x i)‖ ≤ 4 * C * ‖f‖`. -/
 theorem sum_norm_apply_le_of_forall_norm_sum_le {x : ι → E} {s : Finset ι} {C : ℝ}
     (hx : ∀ u ⊆ s, ‖∑ i ∈ u, x i‖ ≤ C) (f : StrongDual 𝕜 E) :
     ∑ i ∈ s, ‖f (x i)‖ ≤ 4 * C * ‖f‖ :=
@@ -349,9 +368,9 @@ theorem summable_norm_apply_of_forall_norm_sum_le {x : ι → E} {C : ℝ}
   summable_of_sum_le (fun _ ↦ norm_nonneg _) fun _ ↦
     sum_norm_apply_le_of_forall_norm_sum_le (fun u _ ↦ hx u) f
 
-/-- If the finite subsums of `x` are bounded, then the series `∑ i, a i • x i` with coefficients
-tending to zero along the cofinite filter is unconditionally Cauchy: its finite partial sums form a
-Cauchy net. No completeness is needed. -/
+/-- If the finite subsums of {lean}`x` are bounded, then the series $`\sum_{i} a(i) \cdot x(i)` with
+coefficients tending to zero along the cofinite filter is unconditionally Cauchy: its finite partial
+sums form a Cauchy net. No completeness is needed. -/
 theorem cauchySeq_finset_smul_of_forall_norm_sum_le {x : ι → E} {C : ℝ}
     (hx : ∀ s : Finset ι, ‖∑ i ∈ s, x i‖ ≤ C) {a : ι → 𝕜} (ha : Tendsto a cofinite (𝓝 0)) :
     CauchySeq fun s : Finset ι ↦ ∑ i ∈ s, a i • x i := by
@@ -371,16 +390,17 @@ theorem cauchySeq_finset_smul_of_forall_norm_sum_le {x : ι → E} {C : ℝ}
     _ < δ * 1 := by gcongr; exact (div_lt_one (by positivity)).2 (lt_add_one _)
     _ = δ := mul_one δ
 
-/-- If the finite subsums of `x` are bounded, then the series `∑ i, a i • x i` with coefficients
-tending to zero along the cofinite filter converges unconditionally in a complete space. -/
+/-- If the finite subsums of {lean}`x` are bounded, then the series $`\sum_{i} a(i) \cdot x(i)` with
+coefficients tending to zero along the cofinite filter converges unconditionally in a complete
+space. -/
 theorem summable_smul_of_forall_norm_sum_le [CompleteSpace E] {x : ι → E} {C : ℝ}
     (hx : ∀ s : Finset ι, ‖∑ i ∈ s, x i‖ ≤ C) {a : ι → 𝕜} (ha : Tendsto a cofinite (𝓝 0)) :
     Summable fun i ↦ a i • x i :=
   summable_iff_cauchySeq_finset.2 (cauchySeq_finset_smul_of_forall_norm_sum_le hx ha)
 
-/-- If the finite subsums of `x` have norm at most `C` and the coefficients `a i` have norm at most
-`M`, then `‖∑' i, a i • x i‖ ≤ 4 * C * M`. No completeness is needed, since a series that does not
-converge has sum zero. -/
+/-- If the finite subsums of {lean}`x` have norm at most {lean}`C` and the coefficients $`a(i)` have
+norm at most {lean}`M`, then {lean}`‖∑' i, a i • x i‖ ≤ 4 * C * M`. No completeness is needed, since
+a series that does not converge has sum zero. -/
 theorem norm_tsum_smul_le_of_forall_norm_sum_le {x : ι → E} {C M : ℝ}
     (hx : ∀ s : Finset ι, ‖∑ i ∈ s, x i‖ ≤ C) {a : ι → 𝕜} (hM : 0 ≤ M) (ha : ∀ i, ‖a i‖ ≤ M) :
     ‖∑' i, a i • x i‖ ≤ 4 * C * M := by

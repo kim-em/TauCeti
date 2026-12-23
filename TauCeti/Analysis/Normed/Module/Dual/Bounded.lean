@@ -11,32 +11,40 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.Analysis.Normed.Operator.RingOpNorm
 import TauCeti.RingTheory.Artinian.Module
 
+set_option doc.verso true
+
 /-!
 # A bounded-functional separation criterion
 
-A map `f` is bounded by `N : V → ℝ` if `‖f y‖ ≤ C * N y` for all `y`, for some real constant
-`C` of either sign. For example, the identity on `ℝ` is bounded by `y ↦ -|y|` with `C = -1`.
+A map $`f` is bounded by $`N : V \to \mathbb{R}` if $`\|f(y)\| \le C \cdot N(y)` for all $`y`, for
+some real constant $`C` of either sign. For example, the identity on $`\mathbb{R}` is bounded by
+$`y \mapsto -|y|` with $`C = -1`.
 
 On a finite-dimensional vector space over a normed division ring, suppose the linear functionals
-bounded by `N` separate points. Then every linear map into a seminormed module with bounded scalar
-multiplication is bounded by `N`. This requires no topology on the domain or completeness of the
+bounded by $`N` separate points. Then every linear map into a seminormed module with bounded scalar
+multiplication is bounded by $`N`. This requires no topology on the domain or completeness of the
 scalars, so it applies to spectral norms over incomplete fields.
 
-The scalar case over a normed field is Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*,
-§2.3.1, Proposition 2. This generalizes William Coram's
-`Module.Dual.exists_bound_of_forall_exists_ne_zero` in
-`PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean` at commit
-`eefb3d91f34b27d0bc7822140fa85fecae029884` of <https://github.com/WilliamCoram/PhD>.
+The scalar case over a normed field is Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §2.3.1,
+Proposition 2. This generalizes William Coram's lemma on bounds of dual vectors
+in [PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean][WeaklyStable] at commit
+[eefb3d91f34b27d0bc7822140fa85fecae029884][PhD-eefb3d9] of
+{url}`https://github.com/WilliamCoram/PhD`.
+
+[WeaklyStable]: https://github.com/WilliamCoram/PhD/blob/eefb3d91f34b27d0bc7822140fa85fecae029884/PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean
+[PhD-eefb3d9]: https://github.com/WilliamCoram/PhD/tree/eefb3d91f34b27d0bc7822140fa85fecae029884
 -/
 
 public section
 
 namespace LinearMap
 
-/-- If the linear functionals bounded by `N` separate points of a finite-dimensional vector space
-over a normed division ring, then every linear map out of that space into a seminormed module with
-bounded scalar multiplication is bounded by `N`. This means that some real constant `C` of either
-sign satisfies `‖f y‖ ≤ C * N y` for every `y`. No norm axioms on `N` are required. -/
+/-- If the linear functionals bounded by {lean}`N` separate points of a finite-dimensional vector
+space over a normed division ring, then every linear map out of that space into a seminormed module
+with bounded scalar multiplication is bounded by {lean}`N`. This means that some real constant $`C`
+of either sign satisfies $`\|f(y)\| \le C \cdot N(y)` for every $`y`. No norm axioms on {lean}`N`
+are required.
+-/
 theorem exists_bound_of_forall_exists_ne_zero {K : Type*} [NormedDivisionRing K]
     {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     {E : Type*} [SeminormedAddCommGroup E] [Module K E] [IsBoundedSMul K E]

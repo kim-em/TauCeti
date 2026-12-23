@@ -22,61 +22,66 @@ public import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
 public import TauCeti.Algebra.Order.Antidiag.Prod
 public import TauCeti.Topology.MetricSpace.Ultra.Completion
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded bilinear maps and infinite sums in normed and ultrametric modules
 
-A map bounded by a product of norms takes two cofinite-null families to a cofinite-null family
-on the product index. In a complete ultrametric target this gives summability; when the map is
+A map bounded by a product of norms takes two cofinite-null families to a cofinite-null family on
+the product index. In a complete ultrametric target this gives summability; when the map is
 bilinear, passage to the completion gives double-sum and Cauchy-product identities without
 completeness, either in an ultrametric target or for norm-summable families in any seminormed target
-(`TauCeti.hasSum_bilinear_of_summable_norm`,
-`TauCeti.hasSum_sum_bilinear_antidiagonal_of_summable_norm`,
-`TauCeti.hasSum_sum_bilinear_range_of_summable_norm`). In the sum identities, the bilinear map is
-inferred from its norm bound. The scalar ring need not carry a norm, and neither source module needs
-to be complete or ultrametric. The double-sum argument follows `HasSum.mul_eq` in
-`Mathlib.Topology.Algebra.InfiniteSum.Ring`, with bounded bilinear maps in place of multiplication.
-Over an additive group index, such as the exponents of bilateral Laurent series, the fibres of
-addition are infinite; in a complete target they can still be summed, which gives the Cauchy
-product `∑' m, B (f m) (g (n - m))`.
+({forward}`TauCeti.hasSum_bilinear_of_summable_norm`,
+{forward}`TauCeti.hasSum_sum_bilinear_antidiagonal_of_summable_norm`,
+{forward}`TauCeti.hasSum_sum_bilinear_range_of_summable_norm`). In the sum identities, the bilinear
+map is inferred from its norm bound. The scalar ring need not carry a norm, and neither source
+module needs to be complete or ultrametric. The double-sum argument follows {name}`HasSum.mul_eq` in
+{module}`Mathlib.Topology.Algebra.InfiniteSum.Ring`, with bounded bilinear maps in place of
+multiplication. Over an additive group index, such as the exponents of bilateral Laurent series, the
+fibres of addition are infinite; in a complete target they can still be summed, which gives the
+Cauchy product $`\sum_m B(f(m), g(n - m))`.
 
-Under a bounded scalar action, the pointwise scalar multiples `f i • g j` of two cofinite-null
+Under a bounded scalar action, the pointwise scalar multiples $`f i \cdot g j` of two cofinite-null
 families form a cofinite-null family on the product index. Consequently, over a complete ultrametric
-module this family is summable whenever `f` and `g` are, and so is the Cauchy product induced by
+module this family is summable whenever $`f` and $`g` are, and so is the Cauchy product induced by
 the scalar action. If the action is moreover a module structure, then completeness is not needed:
-passing to the completion shows that the double sum of two families with sums `a` and `b` is
-`a • b`, and grouping it by the antidiagonals of an additive index type gives the corresponding
-Cauchy-product formula. The `tsum` forms of these identities assume the module is Hausdorff
-(stated as `T0Space`, which is equivalent for seminormed groups). Without any ultrametric
+passing to the completion shows that the double sum of two families with sums $`a` and $`b` is
+$`a \cdot b`, and grouping it by the antidiagonals of an additive index type gives the corresponding
+Cauchy-product formula. The {name}`tsum` forms of these identities assume the module is Hausdorff
+(stated as {name}`T0Space`, which is equivalent for seminormed groups). Without any ultrametric
 hypothesis, the product double sum also holds whenever both series are summable in norm
-(`HasSum.smul_of_summable_norm`). Over a canonically ordered index type with ordered subtraction
-and finite initial intervals `Finset.Iic`, grouping by addition fibers gives weighted norm
-summability (`TauCeti.summable_norm_sum_smul_Iic_mul`) and the `Finset.Iic` Cauchy-product
-`HasSum` identity (`HasSum.sum_smul_Iic_of_summable_norm`).
+({forward}`HasSum.smul_of_summable_norm`). Over a canonically ordered index type with ordered
+subtraction and finite initial intervals {name}`Finset.Iic`, grouping by addition fibers gives
+weighted norm summability ({forward}`TauCeti.summable_norm_sum_smul_Iic_mul`) and the
+{name}`Finset.Iic` Cauchy-product {name}`HasSum` identity
+({forward}`HasSum.sum_smul_Iic_of_summable_norm`).
 
 The joint-decay statement is stronger than continuity of scalar multiplication at zero: cofinite
 decay on a product index requires all but finitely many pairs to be small.
 
 The summation API parallels Mathlib's nonarchimedean ring results
-`HasSum.mul_of_nonarchimedean` (whose passage to the completion we follow) and
-`Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal`, reusing the generic module and
+{name}`HasSum.mul_of_nonarchimedean` (whose passage to the completion we follow) and
+{name}`Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal`, reusing the generic module and
 fiberwise-summation interfaces.
 
-For bilateral Laurent series `∑ₙ f(n) uⁿ` over a field, shifting the coefficients by `k` places
-multiplies the sum by `uᵏ`. The Cauchy product `∑' m, f(m) g(n - m)` of the coefficients
+For bilateral Laurent series $`\sum_n f(n) u^n` over a field, shifting the coefficients by $`k`
+places multiplies the sum by $`u^k`. The Cauchy product $`\sum_m f(m) g(n - m)` of the coefficients
 sums to the product of the two series over a complete normed field when both series converge
-absolutely, and over a complete ultrametric normed field whenever both series converge. In such
-a field the Cauchy product of two convergent bilateral series converges to the product of their
-sums, its moments `∑ n h(n)` and `∑ (n (n - 1) / 2) h(n)` obey the Leibniz rule, and multipliers
+absolutely, and over a complete ultrametric normed field whenever both series converge. In such a
+field the Cauchy product of two convergent bilateral series converges to the product of their sums,
+its moments $`\sum n h(n)` and $`\sum (n (n - 1) / 2) h(n)` obey the Leibniz rule, and multipliers
 of norm at most one preserve summability.
 
 Specializing the norm-summable bilinear Cauchy products to continuous-linear-map evaluation gives
-`HasSum.sum_clm_apply_antidiagonal_of_summable_norm` and
-`HasSum.sum_clm_apply_range_of_summable_norm` without any ultrametric or completeness hypothesis.
+{forward}`HasSum.sum_clm_apply_antidiagonal_of_summable_norm` and
+{forward}`HasSum.sum_clm_apply_range_of_summable_norm` without any ultrametric or completeness
+hypothesis.
 
-For a sequence `g` in a real Banach space, convergence of `∑_d ‖g(d)‖ / √d` gives convergence of
-`∑_d g(d) / d` (`TauCeti.summable_inv_smul_of_summable_norm_div_sqrt`), by comparison of the
-weights `1 / d ≤ 1 / √d`.
+For a sequence $`g` in a real Banach space, convergence of $`\sum_d \|g(d)\| / \sqrt{d}` gives
+convergence of $`\sum_d g(d) / d` ({forward}`TauCeti.summable_inv_smul_of_summable_norm_div_sqrt`),
+by comparison of the weights $`1 / d \le 1 / \sqrt{d}`.
 -/
 
 public section
@@ -305,9 +310,9 @@ section Iic
 variable {Γ : Type*} [AddCommSemigroup Γ] [PartialOrder Γ] [CanonicallyOrderedAdd Γ]
   [Sub Γ] [OrderedSub Γ] [AddLeftReflectLE Γ] [LocallyFiniteOrderBot Γ]
 
-/-- Under a bounded scalar action and a nonnegative submultiplicative weight `w`, weighted norm
-summability of two families implies weighted norm summability of their Cauchy convolution over
-`Finset.Iic`. -/
+/-- Under a bounded scalar action and a nonnegative submultiplicative weight {lean}`w`, weighted
+norm summability of two families implies weighted norm summability of their Cauchy convolution over
+{name}`Finset.Iic`. -/
 theorem summable_norm_sum_smul_Iic_mul [SeminormedAddGroup R] [SeminormedAddCommGroup M]
     [SMulZeroClass R M] [IsBoundedSMul R M] {f : Γ → R} {g : Γ → M} {w : Γ → ℝ}
     (hf : Summable fun k ↦ ‖f k‖ * w k) (hg : Summable fun l ↦ ‖g l‖ * w l)
@@ -338,7 +343,7 @@ theorem summable_norm_sum_smul_Iic_mul [SeminormedAddGroup R] [SeminormedAddComm
               mul_le_mul_of_nonneg_left hwk (mul_nonneg (norm_nonneg _) (norm_nonneg _))
           _ = (‖f k‖ * w k) * (‖g (n - k)‖ * w (n - k)) := by ring
 
-/-- Under a bounded scalar action, the `Finset.Iic` Cauchy convolution of two norm-summable
+/-- Under a bounded scalar action, the {name}`Finset.Iic` Cauchy convolution of two norm-summable
 families is norm-summable. -/
 theorem summable_norm_sum_smul_Iic_of_summable_norm [SeminormedAddGroup R]
     [SeminormedAddCommGroup M] [SMulZeroClass R M] [IsBoundedSMul R M]
@@ -395,8 +400,8 @@ private theorem norm_lsmul_le (r : R) (m : M) :
   simpa only [AlgHom.toLinearMap_apply, Algebra.lsmul_apply, one_mul] using norm_smul_le r m
 
 omit [IsUltrametricDist M] in
-/-- Scalar multiplication distributes over two absolutely summable `HasSum` series in a seminormed
-module with a bounded scalar action, without requiring completeness of `M`. -/
+/-- Scalar multiplication distributes over two absolutely summable {name}`HasSum` series in a
+seminormed module with a bounded scalar action, without requiring completeness of {lean}`M`. -/
 theorem _root_.HasSum.smul_of_summable_norm {α β : Type*} {f : α → R} {g : β → M} {a : R}
     {b : M} (hf : HasSum f a) (hg : HasSum g b)
     (hf_norm : Summable fun i ↦ ‖f i‖) (hg_norm : Summable fun j ↦ ‖g j‖) :
@@ -415,8 +420,8 @@ theorem _root_.HasSum.smul_of_summable_norm {α β : Type*} {f : α → R} {g : 
   exact (hf.comp tendsto_fst).smul (hg.comp tendsto_snd)
 
 omit [IsUltrametricDist M] in
-/-- Cauchy-product `HasSum` over `Finset.Iic` for two unconditionally and norm-summable families
-under a bounded module action, without assuming completeness of the module. -/
+/-- Cauchy-product {name}`HasSum` over {name}`Finset.Iic` for two unconditionally and norm-summable
+families under a bounded module action, without assuming completeness of the module. -/
 theorem _root_.HasSum.sum_smul_Iic_of_summable_norm {Γ : Type*} [AddCommSemigroup Γ]
     [PartialOrder Γ] [CanonicallyOrderedAdd Γ] [Sub Γ] [OrderedSub Γ] [AddLeftReflectLE Γ]
     [LocallyFiniteOrderBot Γ] {f : Γ → R} {g : Γ → M} {a : R} {b : M}
@@ -495,9 +500,9 @@ end Module
 
 section Laurent
 
-/-! ### Bilateral Laurent series -/
+/-! ## Bilateral Laurent series -/
 
-/-- A Laurent series shifted by `k` places is multiplied by `uᵏ`. -/
+/-- A Laurent series shifted by {lean}`k` places is multiplied by $`u^k`. -/
 theorem hasSum_laurent_shift {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalSemiring K]
     {f : ℤ → K} {u : K} (hu : u ≠ 0) {s : K} (k : ℤ) (hf : HasSum (fun n ↦ f n * u ^ n) s) :
     HasSum (fun n ↦ f (n - k) * u ^ n) (u ^ k * s) := by
@@ -529,7 +534,7 @@ theorem hasSum_laurent_mul_of_summable_norm {K : Type*} [NormedField K] [Complet
   rw [show u ^ n = u ^ m * u ^ (n - m) by rw [← zpow_add₀ hu, add_sub_cancel]]
   ring
 
-/-- Each coefficient `∑' m, f m * g (n - m)` of the Cauchy product of two absolutely summable
+/-- Each coefficient {lean}`∑' m, f m * g (n - m)` of the Cauchy product of two absolutely summable
 families over a complete normed ring is an unconditionally convergent sum. -/
 theorem _root_.Summable.mul_sub_of_summable_norm {R : Type*} [NormedRing R] [CompleteSpace R]
     {f g : ℤ → R} (hf : Summable fun n ↦ ‖f n‖) (hg : Summable fun n ↦ ‖g n‖) (n : ℤ) :
@@ -552,7 +557,7 @@ theorem hasSum_laurent_mul {f g : ℤ → K} {u : K} (hu : u ≠ 0) {a b : K}
   rw [show u ^ n = u ^ m * u ^ (n - m) by rw [← zpow_add₀ hu, add_sub_cancel]]
   ring
 
-/-- Each coefficient `∑' m, f m * g (n - m)` of the Cauchy product of two summable families is
+/-- Each coefficient {lean}`∑' m, f m * g (n - m)` of the Cauchy product of two summable families is
 an unconditionally convergent sum. -/
 theorem _root_.Summable.mul_sub {f g : ℤ → K} (hf : Summable f) (hg : Summable g) (n : ℤ) :
     Summable (fun m ↦ f m * g (n - m)) := by
@@ -561,14 +566,14 @@ theorem _root_.Summable.mul_sub {f g : ℤ → K} (hf : Summable f) (hg : Summab
     (hg.tendsto_cofinite_zero.comp (Equiv.subLeft n).injective.tendsto_cofinite)
 
 /-- The Cauchy product of two convergent bilateral series over a complete ultrametric normed
-field: `∑ₙ ∑ₘ f(m) g(n - m) = (∑ f) (∑ g)`. -/
+field: $`\sum_n \sum_m f(m) g(n - m) = (\sum f) (\sum g)`. -/
 theorem _root_.HasSum.tsum_mul_sub {f g : ℤ → K} {a b : K} (hf : HasSum f a) (hg : HasSum g b) :
     HasSum (fun n ↦ ∑' m, f m * g (n - m)) (a * b) := by
   simpa using hasSum_laurent_mul (u := (1 : K)) one_ne_zero (by simpa using hf)
     (by simpa using hg)
 
-/-- **The Leibniz rule for first moments.** The first moment `∑ n h(n)` of the Cauchy product
-`h = f * g` is `f₁ g₀ + f₀ g₁`, where `f₀ = ∑ f(n)` and `f₁ = ∑ n f(n)`. -/
+/-- *The Leibniz rule for first moments.* The first moment $`\sum n h(n)` of the Cauchy product
+$`h = f \cdot g` is $`f_1 g_0 + f_0 g_1`, where $`f_0 = \sum f(n)` and $`f_1 = \sum n f(n)`. -/
 theorem _root_.HasSum.intCast_mul_tsum_mul_sub {f g : ℤ → K} {a a₁ b b₁ : K} (hf : HasSum f a)
     (hf₁ : HasSum (fun n : ℤ ↦ (n : K) * f n) a₁) (hg : HasSum g b)
     (hg₁ : HasSum (fun n : ℤ ↦ (n : K) * g n) b₁) :
@@ -580,10 +585,10 @@ theorem _root_.HasSum.intCast_mul_tsum_mul_sub {f g : ℤ → K} {a a₁ b b₁ 
   push_cast
   ring
 
-/-- **The Leibniz rule for second moments.** With the weights `n (n - 1) / 2`, the second
-moment of the Cauchy product `h = f * g` is `f₂ g₀ + f₁ g₁ + f₀ g₂`, where `f₀ = ∑ f(n)`,
-`f₁ = ∑ n f(n)` and `f₂ = ∑ (n (n - 1) / 2) f(n)`. The halved weights are integers, so this
-holds in every characteristic. -/
+/-- *The Leibniz rule for second moments.* With the weights $`n(n - 1) / 2`, the second moment of
+the Cauchy product $`h = f \cdot g` is $`f_2 g_0 + f_1 g_1 + f_0 g_2`, where $`f_0 = \sum f(n)`,
+$`f_1 = \sum n f(n)` and $`f_2 = \sum (n (n - 1) / 2) f(n)`. The halved weights are integers, so
+this holds in every characteristic. -/
 theorem _root_.HasSum.intCast_mul_sub_one_ediv_two_mul_tsum_mul_sub {f g : ℤ → K}
     {a a₁ a₂ b b₁ b₂ : K} (hf : HasSum f a) (hf₁ : HasSum (fun n : ℤ ↦ (n : K) * f n) a₁)
     (hf₂ : HasSum (fun n : ℤ ↦ ((n * (n - 1) / 2 : ℤ) : K) * f n) a₂) (hg : HasSum g b)
@@ -624,10 +629,10 @@ theorem summable_mul_of_norm_le_one {R ι : Type*} [SeminormedRing R] [IsUltrame
   simpa only [smul_eq_mul] using
     summable_smul_of_tendsto_of_norm_le_one hf.tendsto_cofinite_zero hc
 
-/-- **Comparison with a square-root weight.** In a real Banach space, if `∑_d ‖g(d)‖ / √d`
-converges for a sequence `g`, then the series `∑_d g(d) / d` converges, because
-`‖g(d)‖ / d ≤ ‖g(d)‖ / √d` for `d ≥ 1`. This is the convergence of the mean value in Wintner's
-theorem. -/
+/-- *Comparison with a square-root weight.* In a real Banach space, if $`\sum_d \|g(d)\| / \sqrt{d}`
+converges for a sequence {lean}`g`, then the series $`\sum_d g(d) / d` converges, because
+$`\|g(d)\| / d \le \|g(d)\| / \sqrt{d}` for $`d \ge 1`. This is the convergence of the mean value in
+Wintner's theorem. -/
 theorem summable_inv_smul_of_summable_norm_div_sqrt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {g : ℕ → E}
     (hg : Summable fun d : ℕ ↦ ‖g d‖ / √d) : Summable fun d : ℕ ↦ (d : ℝ)⁻¹ • g d := by
@@ -666,9 +671,9 @@ theorem HasSum.sum_clm_apply_antidiagonal_of_summable_norm
     hf hg hfn hgn
   simpa only [ContinuousLinearMap.coeLM_apply, ContinuousLinearMap.coe_coe] using h
 
-/-- The `Finset.range (n + 1)` Cauchy product `∑_{k=0}^n f_k(g_{n-k})` of a norm-summable sequence
-of continuous linear maps and a norm-summable sequence of vectors sums to `T v`. Neither space
-needs to be complete. -/
+/-- The {forward_lean}`Finset.range (n + 1)` Cauchy product $`\sum_{k=0}^n f_k(g_{n-k})` of a
+norm-summable sequence of continuous linear maps and a norm-summable sequence of vectors sums to
+{lean}`T v`. Neither space needs to be complete. -/
 theorem HasSum.sum_clm_apply_range_of_summable_norm
     {f : ℕ → E →L[𝕜] F} {g : ℕ → E} {T : E →L[𝕜] F} {v : E}
     (hf : HasSum f T) (hg : HasSum g v)

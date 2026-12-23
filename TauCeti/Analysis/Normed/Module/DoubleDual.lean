@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak topology and the canonical bidual map
@@ -16,16 +19,16 @@ without assuming that the seminorm separates points.
 
 When the scalar field is proper, a norm-bounded set has weakly compact closure if the
 weak-star closure of its bidual image lies in the range of the canonical map. This extends Mathlib's
-`NormedSpace.isCompact_closure_of_isBounded` to seminormed spaces, using the inducing property
+{name}`NormedSpace.isCompact_closure_of_isBounded` to seminormed spaces, using the inducing property
 to transfer Banach–Alaoglu compactness back to the weak topology.
 In particular, in a reflexive seminormed space over a proper field, where the canonical map is
 surjective, every norm-bounded set has weakly compact closure
-(`TauCeti.isCompact_closure_toWeakSpace_of_isBounded`).
+({forward}`TauCeti.isCompact_closure_toWeakSpace_of_isBounded`).
 
 The canonical image of a Banach space is closed in its bidual
-(`NormedSpace.isClosed_range_inclusionInDoubleDual`). Finally, a continuous linear map into the
-bidual with all its values in the canonical image lifts to a continuous linear map into the space
-(`ContinuousLinearMap.liftDoubleDual`).
+({forward}`NormedSpace.isClosed_range_inclusionInDoubleDual`). Finally, a continuous linear map into
+the bidual with all its values in the canonical image lifts to a continuous linear map into the
+space ({forward}`ContinuousLinearMap.liftDoubleDual`).
 -/
 
 public section
@@ -44,7 +47,7 @@ theorem isInducing_inclusionInDoubleDualWeak :
   -- Both topologies are induced by evaluation against the continuous dual.
   eq_induced := Eq.symm induced_compose
 
-/-- An element of the bidual lies in the canonical image of `E` iff it does when viewed in the
+/-- An element of the bidual lies in the canonical image of {lean}`E` iff it does when viewed in the
 weak-star bidual. -/
 theorem toWeakDual_mem_range_inclusionInDoubleDualWeak_iff
     (Φ : StrongDual 𝕜 (StrongDual 𝕜 E)) :
@@ -121,10 +124,10 @@ variable {𝕜 E V : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   (L : V →L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
   (hL : ∀ v, L v ∈ Set.range (inclusionInDoubleDual 𝕜 E))
 
-/-- A continuous linear map `L : V → E**` with all its values in the canonical image of `E` lifts
-to the continuous linear map `L.liftDoubleDual hL : V →L[𝕜] E` with
-`inclusionInDoubleDual 𝕜 E (L.liftDoubleDual hL v) = L v`. It is continuous because the canonical
-embedding is isometric. -/
+/-- A continuous linear map $`L : V \to E\cdot\cdot` with all its values in the canonical image of
+{lean}`E` lifts to the continuous linear map {lean}`L.liftDoubleDual hL : V →L[𝕜] E` with
+{lean}`∀ v : V, inclusionInDoubleDual 𝕜 E (L.liftDoubleDual hL v) = L v`. It is continuous because
+the canonical embedding is isometric. -/
 noncomputable def liftDoubleDual : V →L[𝕜] E where
   toLinearMap := LinearMap.codRestrictOfInjective (L : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     (inclusionInDoubleDual 𝕜 E : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
@@ -135,22 +138,23 @@ noncomputable def liftDoubleDual : V →L[𝕜] E where
       (L : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
       (inclusionInDoubleDual 𝕜 E : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)) _ hL v).symm
 
-/-- The canonical image of the lift `L.liftDoubleDual hL v` is `L v`. -/
+/-- The canonical image of the lift {lean}`L.liftDoubleDual hL v` is {lean}`L v`. -/
 @[simp]
 theorem inclusionInDoubleDual_liftDoubleDual (v : V) :
     inclusionInDoubleDual 𝕜 E (L.liftDoubleDual hL v) = L v :=
   LinearMap.codRestrictOfInjective_comp_apply (L : V →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E))
     (inclusionInDoubleDual 𝕜 E : E →ₗ[𝕜] StrongDual 𝕜 (StrongDual 𝕜 E)) _ hL v
 
-/-- The lift `L.liftDoubleDual hL v` is the unique `x` with canonical image `L v`. -/
+/-- The lift {lean}`L.liftDoubleDual hL v` is the unique {lean}`x` with canonical image {lean}`L v`.
+-/
 theorem liftDoubleDual_apply_eq_iff (v : V) (x : E) :
     L.liftDoubleDual hL v = x ↔ inclusionInDoubleDual 𝕜 E x = L v := by
   rw [← inclusionInDoubleDual_liftDoubleDual L hL v]
   -- `inclusionInDoubleDualLi` is `inclusionInDoubleDual` bundled as a linear isometry
   exact ⟨fun h ↦ h ▸ rfl, fun h ↦ ((inclusionInDoubleDualLi 𝕜 (E := E)).injective h).symm⟩
 
-/-- The lift `L.liftDoubleDual hL v` has the norm of `L v`, since the canonical embedding into the
-bidual is isometric. -/
+/-- The lift {lean}`L.liftDoubleDual hL v` has the norm of {lean}`L v`, since the canonical
+embedding into the bidual is isometric. -/
 @[simp]
 theorem norm_liftDoubleDual_apply (v : V) : ‖L.liftDoubleDual hL v‖ = ‖L v‖ := by
   rw [← inclusionInDoubleDual_liftDoubleDual L hL v]

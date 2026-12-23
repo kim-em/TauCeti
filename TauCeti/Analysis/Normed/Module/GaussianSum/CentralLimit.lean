@@ -15,18 +15,21 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.Probability.Distributions.Rademacher.Realization
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian sums as limits of Rademacher block sums
 
-Replace each coefficient of a finite family `x : ι → E` in a real normed space by a block of `n`
-independent random signs divided by `√n`. The resulting Rademacher sum
-`∑ i, (n ^ (-1/2) ∑ l < n, ε_{i,l}) x i` is the Rademacher sum of the family
-`(i, l) ↦ n ^ (-1/2) • x i` indexed by `ι × Fin n`. By the multivariate central limit theorem the
-vector of normalized blocks converges in distribution to a standard Gaussian vector, and Kahane's
-inequality bounds a higher moment of the block sums uniformly in `n`. Hence every positive finite
-moment of the block sums converges to the corresponding moment of the Gaussian sum
-`∑ i, gᵢ x i`.
+Replace each coefficient of a finite family $`x : \iota \to E` in a real normed space by a block of
+$`n` independent random signs divided by $`\sqrt{n}`. The resulting Rademacher sum
+$`\sum_i \left(n^{-1/2} \sum_{l < n} \varepsilon_{i,l}\right) x(i)` is the Rademacher sum of the
+family $`(i, l) \mapsto n^{-1/2} \cdot x i` indexed by {forward_lean}`ι × Fin n`. By the
+multivariate central limit theorem the vector of normalized blocks converges in distribution to a
+standard Gaussian vector, and Kahane's inequality bounds a higher moment of the block sums uniformly
+in $`n`. Hence every positive finite moment of the block sums converges to the corresponding moment
+of the Gaussian sum $`\sum_i g_i\, x(i)`.
 
 Consequently every moment comparison that holds for all finite Rademacher sums in a fixed space
 holds with the same constant for all finite Gaussian sums in that space. With Kahane's inequality
@@ -37,37 +40,37 @@ so both conclusions hold for circular Gaussian sums with the same constants.
 
 ## Main results
 
-* `TauCeti.tendsto_ofReal_rademacherMoment_inv_sqrt_smul`: the `p`-th Rademacher moment of the
-  block family `(i, l) ↦ n ^ (-1/2) • x i` tends to the `p`-th Gaussian moment of `x`, for every
-  `0 < p < ∞`.
-* `TauCeti.eLpNorm_gaussianSumCLM_le_mul_of_rademacherMoment_le`: a comparison
-  `R_q(y) ≤ C R_p(y)` for all finite Rademacher sums in `E` gives `G_q(x) ≤ C G_p(x)` for all finite
-  Gaussian sums in `E`.
-* `TauCeti.eLpNorm_gaussianSumCLM_le_kahaneConst_mul`: the Gaussian Kahane–Khintchine inequality
-  `G_q(x) ≤ kahaneConst p q * G_p(x)` for `0 < p, q < ∞`.
-* `ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_gaussianReal_le_kahaneConst_mul`:
+* {forward}`TauCeti.tendsto_ofReal_rademacherMoment_inv_sqrt_smul`: the $`p`-th Rademacher moment of
+  the block family $`(i, l) \mapsto n^{-1/2} \cdot x i` tends to the $`p`-th Gaussian moment of
+  $`x`, for every $`0 < p < \infty`.
+* {forward}`TauCeti.eLpNorm_gaussianSumCLM_le_mul_of_rademacherMoment_le`: a comparison
+  $`R_q(y) \le C R_p(y)` for all finite Rademacher sums in $`E` gives $`G_q(x) \le C G_p(x)` for all
+  finite Gaussian sums in $`E`.
+* {forward}`TauCeti.eLpNorm_gaussianSumCLM_le_kahaneConst_mul`: the Gaussian Kahane–Khintchine
+  inequality $`G_q(x) \le \operatorname{kahaneConst}(p, q) \cdot G_p(x)` for $`0 < p, q < \infty`.
+* {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_gaussianReal_le_kahaneConst_mul`:
   the same comparison on any realization of independent standard real Gaussian coefficients.
-* `TauCeti.eLpNorm_complexGaussianSum_le_mul_of_rademacherMoment_le`,
-  `TauCeti.eLpNorm_complexGaussianSum_le_kahaneConst_mul`: the same two results for circular
-  Gaussian sums in a complex normed space.
+* {forward}`TauCeti.eLpNorm_complexGaussianSum_le_mul_of_rademacherMoment_le`,
+  {forward}`TauCeti.eLpNorm_complexGaussianSum_le_kahaneConst_mul`: the same two results for
+  circular Gaussian sums in a complex normed space.
 
 ## Implementation notes
 
 The signs are realized as the coordinates of a countable product of Rademacher laws. Mathlib's
 multivariate central limit theorem, in the form
-`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_stdGaussian`, gives weak convergence of
-the normalized row sums. The realization identity
-`ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_eq_ofReal_rademacherMoment` identifies their moments
-with `TauCeti.rademacherMoment`, and
-`MeasureTheory.TendstoInDistribution.tendsto_eLpNorm_comp_of_bound` turns the uniform
-moment bound from Kahane's inequality `TauCeti.rademacherMoment_le_kahaneConst_mul` into
-convergence of moments. The circular case reduces to the real one through the identity in law
-`TauCeti.identDistrib_complexGaussianSum_real` with the real Gaussian sum of
-`TauCeti.circularRealFamily`.
+{name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_stdGaussian`, gives weak
+convergence of the normalized row sums. The realization identity
+{name}`ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_eq_ofReal_rademacherMoment` identifies their
+moments with {name}`TauCeti.rademacherMoment`, and
+{name}`MeasureTheory.TendstoInDistribution.tendsto_eLpNorm_comp_of_bound` turns the uniform moment
+bound from Kahane's inequality {name}`TauCeti.rademacherMoment_le_kahaneConst_mul` into convergence
+of moments. The circular case reduces to the real one through the identity in law
+{name}`TauCeti.identDistrib_complexGaussianSum_real` with the real Gaussian sum of
+{name}`TauCeti.circularRealFamily`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_, Springer,
   2017, §6.2, pp. 23–26.
 -/
 
@@ -83,15 +86,16 @@ namespace TauCeti
 
 /-! ### An independent array of signs -/
 
-/-- The law of an array `ω l i`, `l : ℕ`, `i : ι`, of independent real Rademacher signs. -/
+/-- The law of an array $`\omega l i`, $`l : \mathbb{N}`, $`i : \iota`, of independent real
+Rademacher signs. -/
 private abbrev signArray (ι : Type*) : Measure (ℕ → ι → ℝ) :=
   Measure.infinitePi fun _ ↦ Measure.infinitePi fun _ ↦ rademacherMeasure
 
-/-- Row `l` of the sign array, as a vector of `EuclideanSpace ℝ ι`. -/
+/-- Row {lean}`l` of the sign array, as a vector of {lean}`EuclideanSpace ℝ ι`. -/
 private abbrev row {ι : Type*} (l : ℕ) (ω : ℕ → ι → ℝ) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 (ω l)
 
-/-- The `n`-th normalized row sum `n ^ (-1/2) ∑ l < n, ω l` of the sign array. -/
+/-- The {lean}`n`-th normalized row sum $`n^{-1/2} \sum_{l < n} \omega(l)` of the sign array. -/
 private abbrev rowSum {ι : Type*} (n : ℕ) (ω : ℕ → ι → ℝ) : EuclideanSpace ℝ ι :=
   (√(n : ℝ))⁻¹ • ∑ l ∈ range n, row l ω
 
@@ -148,8 +152,8 @@ variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Block sums -/
 
-/-- The Gaussian sum of `x` evaluated at a normalized row sum is the Rademacher sum of the block
-family with the signs of the array. -/
+/-- The Gaussian sum of {lean}`x` evaluated at a normalized row sum is the Rademacher sum of the
+block family with the signs of the array. -/
 private theorem gaussianSumCLM_rowSum (x : ι → E) (n : ℕ) (ω : ℕ → ι → ℝ) :
     gaussianSumCLM x (rowSum n ω) =
       ∑ j : ι × Fin n, ω j.2 j.1 • ((√(n : ℝ))⁻¹ • x j.1) := by
@@ -160,8 +164,8 @@ private theorem gaussianSumCLM_rowSum (x : ι → E) (n : ℕ) (ω : ℕ → ι 
   rw [← Fin.sum_univ_eq_sum_range (fun l ↦ (√(n : ℝ))⁻¹ • ω l i • x i) n]
   exact Finset.sum_congr rfl fun l _ ↦ smul_comm _ _ _
 
-/-- The moments of the Gaussian sum of `x` at the normalized row sums are the Rademacher moments
-of the block family. -/
+/-- The moments of the Gaussian sum of {lean}`x` at the normalized row sums are the Rademacher
+moments of the block family. -/
 private theorem eLpNorm_rowSum [DecidableEq ι] (x : ι → E) (n : ℕ) {q : ℝ} (hq : 0 < q) :
     eLpNorm (fun ω ↦ gaussianSumCLM x (rowSum n ω)) (.ofReal q) (signArray ι) =
       ENNReal.ofReal (rademacherMoment q fun j : ι × Fin n ↦ (√(n : ℝ))⁻¹ • x j.1) := by
@@ -194,10 +198,10 @@ private theorem rademacherMoment_block_le [DecidableEq ι] (x : ι → E) (n : �
 
 /-! ### Convergence of moments -/
 
-/-- **Gaussian sums as limits of Rademacher block sums.** Replacing each coefficient of a finite
-family `x` by `n` independent signs divided by `√n`, the `p`-th Rademacher moment of the block
-family `(i, l) ↦ n ^ (-1/2) • x i` tends to the `p`-th moment of the Gaussian sum of `x`, for every
-`0 < p < ∞`. -/
+/-- *Gaussian sums as limits of Rademacher block sums.* Replacing each coefficient of a finite
+family {lean}`x` by $`n` independent signs divided by $`\sqrt{n}`, the {lean}`p`-th Rademacher
+moment of the block family $`(i, l) \mapsto n^{-1/2} \cdot x i` tends to the {lean}`p`-th moment of
+the Gaussian sum of {lean}`x`, for every $`0 < p < \infty`. -/
 theorem tendsto_ofReal_rademacherMoment_inv_sqrt_smul [DecidableEq ι] (x : ι → E) {p : ℝ}
     (hp : 0 < p) :
     Tendsto (fun n : ℕ ↦
@@ -214,10 +218,10 @@ theorem tendsto_ofReal_rademacherMoment_inv_sqrt_smul [DecidableEq ι] (x : ι �
 
 /-! ### Transfer of moment comparisons -/
 
-/-- **Rademacher moment comparisons transfer to Gaussian sums.** Let `0 < p`. If
-`R_q(y) ≤ C R_p(y)` for every finite family `y` in `E`, then `G_q(x) ≤ C G_p(x)` for every finite
-family `x` in `E`, where `R_r` and `G_r` denote the `r`-th moments of the Rademacher and Gaussian
-sums. -/
+/-- *Rademacher moment comparisons transfer to Gaussian sums.* Let $`0 < p`. If
+$`R_q(y) \le C R_p(y)` for every finite family $`y` in {lean}`E`, then $`G_q(x) \le C G_p(x)` for
+every finite family {lean}`x` in {lean}`E`, where $`R_r` and $`G_r` denote the $`r`-th moments of
+the Rademacher and Gaussian sums. -/
 theorem eLpNorm_gaussianSumCLM_le_mul_of_rademacherMoment_le {p q : ℝ} (hp : 0 < p) {C : ℝ}
     (h : ∀ (n : ℕ) (y : Fin n → E), rademacherMoment q y ≤ C * rademacherMoment p y)
     (x : ι → E) :
@@ -243,10 +247,10 @@ theorem eLpNorm_gaussianSumCLM_le_mul_of_rademacherMoment_le {p q : ℝ} (hp : 0
       (mul_nonpos_of_nonpos_of_nonneg hC.le (rademacherMoment_nonneg p y)))]
     exact zero_le
 
-/-- **The Gaussian Kahane–Khintchine inequality.** For `0 < p` and `0 < q < ∞`, the `q`-th moment of
-a finite Gaussian sum in a real normed space is at most `kahaneConst p q` times its `p`-th moment,
-the constant of Kahane's inequality for Rademacher sums. For `q ≤ 0` the left side is the trivial
-zero-exponent seminorm. -/
+/-- *The Gaussian Kahane–Khintchine inequality.* For $`0 < p` and $`0 < q < \infty`, the
+{lean}`q`-th moment of a finite Gaussian sum in a real normed space is at most
+{lean}`kahaneConst p q` times its {lean}`p`-th moment, the constant of Kahane's inequality for
+Rademacher sums. For $`q \le 0` the left side is the trivial zero-exponent seminorm. -/
 theorem eLpNorm_gaussianSumCLM_le_kahaneConst_mul {p q : ℝ} (hp : 0 < p) (x : ι → E) :
     eLpNorm (gaussianSumCLM x) (.ofReal q) (stdGaussian (EuclideanSpace ℝ ι)) ≤
       kahaneConst p q *
@@ -265,9 +269,9 @@ section Circular
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Rademacher moment comparisons transfer to circular Gaussian sums.** Let `0 < p`. If
-`R_q(y) ≤ C R_p(y)` for every finite family `y` in a complex normed space `F`, then the same
-comparison holds with the same constant for the moments of every finite sum in `F` with
+/-- *Rademacher moment comparisons transfer to circular Gaussian sums.* Let $`0 < p`. If
+$`R_q(y) \le C R_p(y)` for every finite family $`y` in a complex normed space {lean}`F`, then the
+same comparison holds with the same constant for the moments of every finite sum in {lean}`F` with
 independent standard circular Gaussian coefficients. -/
 theorem eLpNorm_complexGaussianSum_le_mul_of_rademacherMoment_le {p q : ℝ} (hp : 0 < p)
     {C : ℝ} (h : ∀ (n : ℕ) (y : Fin n → F), rademacherMoment q y ≤ C * rademacherMoment p y)
@@ -282,11 +286,11 @@ theorem eLpNorm_complexGaussianSum_le_mul_of_rademacherMoment_le {p q : ℝ} (hp
     (identDistrib_complexGaussianSum_real x).eLpNorm_eq]
   exact eLpNorm_gaussianSumCLM_le_mul_of_rademacherMoment_le hp h _
 
-/-- **The circular Gaussian Kahane–Khintchine inequality.** For `0 < p` and `0 < q < ∞`, the
-`q`-th moment of a finite sum with independent standard circular Gaussian coefficients in a
-complex normed space is at most `kahaneConst p q` times its `p`-th moment. The constant depends
-neither on the space nor on the number of summands. For `q ≤ 0` the left side is the trivial
-zero-exponent seminorm. -/
+/-- *The circular Gaussian Kahane–Khintchine inequality.* For $`0 < p` and $`0 < q < \infty`, the
+{lean}`q`-th moment of a finite sum with independent standard circular Gaussian coefficients in a
+complex normed space is at most {lean}`kahaneConst p q` times its {lean}`p`-th moment. The constant
+depends neither on the space nor on the number of summands. For $`q \le 0` the left side is the
+trivial zero-exponent seminorm. -/
 theorem eLpNorm_complexGaussianSum_le_kahaneConst_mul {p q : ℝ} (hp : 0 < p) (x : ι → F) :
     eLpNorm (fun z : ι → ℂ ↦ ∑ i, z i • x i) (.ofReal q)
         (Measure.pi fun _ ↦ Probability.properComplexGaussianScalar) ≤
@@ -301,7 +305,7 @@ end Circular
 
 end TauCeti
 
-/-- **Gaussian Kahane–Khintchine on an arbitrary realization.** Independent standard real
+/-- *Gaussian Kahane–Khintchine on an arbitrary realization.* Independent standard real
 Gaussian coefficients satisfy the finite Gaussian moment comparison in any real normed
 space, without completeness or integrability assumptions. -/
 theorem ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_gaussianReal_le_kahaneConst_mul

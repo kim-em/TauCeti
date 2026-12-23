@@ -12,41 +12,47 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.Order.Filter.AtTopBot.IntSequence
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The second mean is bounded by the `K`-method norm
+# The second mean is bounded by the $`K`-method norm
 
-Let `(X₀, X₁)` be a compatible couple of Banach spaces, `0 < θ < 1`, and let `1 ≤ p₀, p₁ < ∞`
-with `1 / p = (1 - θ) / p₀ + θ / p₁`. Every element `x` of the real interpolation space
-`(X₀, X₁)_{θ,p}` has a mean representation `x = ∫₀^∞ u(t) dt / t` whose weighted norms
-`‖t ^ (-θ) u‖_{L^{p₀}(dt / t; X₀)}` and `‖t ^ (1 - θ) u‖_{L^{p₁}(dt / t; X₁)}` are controlled by
-its `K`-method norm, and
+Let $`(X_0, X_1)` be a compatible couple of Banach spaces, $`0 < \theta < 1`, and let
+$`1 \le p_0, p_1 < \infty` with $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. Every element $`x` of
+the real interpolation space $`(X_0, X_1)_{\theta,p}` has a mean representation
+$`x = \int_0^\infty u(t) \, dt / t` whose weighted norms
+$`\| t^{-\theta} u \|_{L^{p_0}(dt / t; X_0)}` and $`\| t^{1 - \theta} u \|_{L^{p_1}(dt / t; X_1)}`
+are controlled by its $`K`-method norm, and
 
-`secondMean θ p₀ p₁ x ≤ 12 ‖x‖_{θ,p}`
+$`\operatorname{secondMean}(\theta, p_0, p_1, x) \le 12 \|x\|_{\theta,p}`
 
-(`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm_of_ne_top`). The two exponents
-need not be equal, nor ordered. With the case of an infinite exponent this gives the bound for
-all exponents, `TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm`.
+({forward}`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm_of_ne_top`). The two
+exponents need not be equal, nor ordered. With the case of an infinite exponent this gives the bound
+for all exponents,
+{name (scope := "TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Comparison")}`TauCeti.CompatibleCouple.secondMean_le_twelve_mul_kMethodENorm`.
 
 ## Implementation notes
 
-Write `ψ(t) = t ^ (-θ) K(t, x)`, `α = p / p₀`, `β = p / p₁` and `c = (α - 1) / θ`, so that
-`α = 1 + c θ` and `β = 1 - c (1 - θ)`. The function `s ↦ s - c log ψ(e ^ s)` is continuous, and
-its difference quotients lie between `α` and `β` because `K(·, x)` is increasing and
-`K(t, x) / t` is decreasing. So it takes every integer value `n` at some point `sₙ`, and
-`sₙ₊₁ - sₙ ≥ 1 / p`. Take near-optimal decompositions `x = aₙ + bₙ` for `K(e ^ sₙ, x)` and place
-the intersection element `aₙ₊₁ - aₙ = bₙ - bₙ₊₁` on `[e ^ n, e ^ (n + 1))`, an interval of mass
-one for `dt / t`. The choice of `sₙ` makes the two weighted norms of this piece at most constant
-multiples of `ψ(e ^ sₙ₊₁) ^ α` and `ψ(e ^ sₙ) ^ β`, whose `p₀`-th and `p₁`-th powers are both
-`ψ(e ^ sₙ) ^ p` up to the shift. Since `sₙ₊₁ - sₙ ≥ 1 / p`, the sum of `ψ(e ^ sₙ) ^ p` is at most
-`p e ^ θ` times `∫ ψ(t) ^ p dt / t`. For `p₀ = p₁` the points are `sₙ = n`, the dyadic
-construction of the diagonal case.
+Write $`\psi(t) = t^{-\theta} K(t, x)`, $`\alpha = p / p_0`, $`\beta = p / p_1` and
+$`c = (\alpha - 1) / \theta`, so that $`\alpha = 1 + c \theta` and $`\beta = 1 - c (1 - \theta)`.
+The function $`s \mapsto s - c \log \psi(e^s)` is continuous, and its difference quotients lie
+between $`\alpha` and $`\beta` because $`K(\cdot, x)` is increasing and $`K(t, x) / t` is
+decreasing. So it takes every integer value $`n` at some point $`s_n`, and
+$`s_{n+1} - s_n \ge 1 / p`. Take near-optimal decompositions $`x = a_n + b_n` for $`K(e^s_n, x)` and
+place the intersection element $`a_{n+1} - a_n = b_n - b_{n+1}` on $`[e^n, e^{n + 1})`, an interval
+of mass one for $`dt / t`. The choice of $`s_n` makes the two weighted norms of this piece at most
+constant multiples of $`\psi(e^s_{n+1})^{\alpha}` and $`\psi(e^s_n)^{\beta}`, whose $`p_0`-th and
+$`p_1`-th powers are both $`\psi(e^s_n)^p` up to the shift. Since $`s_{n+1} - s_n \ge 1 / p`, the
+sum of $`\psi(e^s_n)^p` is at most $`p e^{\theta}` times $`\int \psi(t)^p \, dt / t`. For
+$`p_0 = p_1` the points are $`s_n = n`, the dyadic construction of the diagonal case.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3 (Theorem C.3.14).
 -/
 
@@ -57,8 +63,8 @@ open scoped ENNReal Topology
 
 namespace TauCeti.CompatibleCouple
 
-/-- An `L^q(dt / t)` bound for a function dominated on each interval `[e ^ n, e ^ (n + 1))` by
-`A exp (r ℓ (n + k))`, where `r q = P`. -/
+/-- An $`L^q(dt / t)` bound for a function dominated on each interval $`[e^n, e^{n + 1})` by
+$`A \exp (r \mathcal{l} (n + k))`, where $`r q = P`. -/
 private theorem eLpNorm_le_of_le_exp_floor_log {f : ℝ → ℝ} {q : ℝ≥0∞} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) (hf : AEStronglyMeasurable f multHaar) {A r P : ℝ} (hA : 0 ≤ A)
     (hr : r * q.toReal = P) {ℓ : ℤ → ℝ} (k : ℤ)
@@ -83,7 +89,8 @@ private theorem eLpNorm_le_of_le_exp_floor_log {f : ℝ → ℝ} {q : ℝ≥0∞
     rw [ENNReal.tsum_mul_left, hshift, ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hQ.le),
       ← ENNReal.rpow_mul, mul_inv_cancel₀ hQ.ne', ENNReal.rpow_one]
 
-/-- `(5 / 2) e ^ (2 θ (1 - θ)) (P e ^ θ) ^ (1 / P) ≤ 12` for `0 ≤ θ ≤ 1` and `P ≥ 1`. -/
+/-- $`(5 / 2) e^{2 \theta (1 - \theta)} (P e^{\theta})^{1 / P} \le 12` for $`0 \le \theta \le 1` and
+$`P \ge 1`. -/
 private theorem five_div_two_mul_exp_mul_rpow_le {θ P : ℝ} (hθ : θ ∈ Icc 0 1) (hP : 1 ≤ P) :
     5 / 2 * Real.exp (2 * θ * (1 - θ)) * (P * Real.exp θ) ^ P⁻¹ ≤ 12 := by
   have hP0 : 0 < P := zero_lt_one.trans_le hP
@@ -119,9 +126,10 @@ private theorem five_div_two_mul_exp_mul_rpow_le {θ P : ℝ} (hθ : θ ∈ Icc 
     _ ≤ 5 / 2 * Real.exp (3 / 2) := by gcongr
     _ ≤ 12 := by linarith
 
-/-- The final numerical estimate: if two weighted norms are at most `(5 / 2) e ^ θ S ^ (1 / P₀)` and
-`(5 / 2) e ^ (1 - θ) S ^ (1 / P₁)`, where `S ≤ P e ^ θ N ^ P` and
-`1 / P = (1 - θ) / P₀ + θ / P₁`, then their geometric mean is at most `12 N`. -/
+/-- The final numerical estimate: if two weighted norms are at most
+$`(5 / 2) e^{\theta} S^{1 / P_0}` and $`(5 / 2) e^{1 - \theta} S^{1 / P_1}`, where
+$`S \le P e^{\theta} N^P` and $`1 / P = (1 - \theta) / P_0 + \theta / P_1`, then their geometric
+mean is at most $`12 N`. -/
 private theorem rpow_mul_rpow_le_twelve_mul {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {A₀ A₁ S N : ℝ≥0∞}
     {P₀ P₁ P : ℝ} (hP₀ : 0 ≤ P₀) (hP₁ : 0 ≤ P₁) (hP : 1 ≤ P)
     (hPinv : P⁻¹ = (1 - θ) * P₀⁻¹ + θ * P₁⁻¹)
@@ -171,8 +179,9 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
   {C : CompatibleCouple 𝕜 X₀ X₁ V} {θ : ℝ} {p₀ p₁ p : ℝ≥0∞} {x : C.SumSpace}
 
-/-- The real exponents behind `1 / p = (1 - θ) / p₀ + θ / p₁` for `1 ≤ p₀, p₁ < ∞`: `P = p` is a
-real number at least `1`, and `α = P / p₀` and `c = (α - 1) / θ` satisfy `α - c = P / p₁`. -/
+/-- The real exponents behind $`1 / p = (1 - \theta) / p_0 + \theta / p_1` for
+$`1 \le p_0, p_1 < \infty`: $`P = p` is a real number at least $`1`, and $`\alpha = P / p_0` and
+$`c = (\alpha - 1) / \theta` satisfy $`\alpha - c = P / p_1`. -/
 private theorem exists_exponents (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp₁ : 1 ≤ p₁)
     (hp₀_top : p₀ ≠ ∞) (hp₁_top : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
@@ -201,9 +210,9 @@ private theorem exists_exponents (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀) (hp
   have hαc : 1 - θ * k - -k = 1 + (1 - θ) * k := by ring
   refine ⟨1 - θ * k, -k, by ring, hα, hαc ▸ hβ, ?_, ?_, ?_, ?_⟩ <;> nlinarith
 
-/-- The difference quotients of `s ↦ α s - c log K(e ^ s, x)` lie in `[μ, P]` when
-`μ ≤ α, α - c ≤ P`, since `s ↦ log K(e ^ s, x)` is increasing with difference quotients at most
-`1`. -/
+/-- The difference quotients of $`s \mapsto \alpha s - c \log K(e^s, x)` lie in $`[\mu, P]` when
+$`\mu \le \alpha, \alpha - c \le P`, since $`s \mapsto \log K(e^s, x)` is increasing with difference
+quotients at most $`1`. -/
 private theorem slope_mem_Icc [T1Space V] {α c P μ : ℝ} (hαP : α ≤ P) (hβP : α - c ≤ P)
     (hαμ : μ ≤ α) (hβμ : μ ≤ α - c) (x : C.SumSpace) {s s' : ℝ} (hss' : s ≤ s') :
     μ * (s' - s) ≤ (α * s' - c * Real.log (C.kFunctional (Real.exp s') x)) -
@@ -217,8 +226,9 @@ private theorem slope_mem_Icc [T1Space V] {α c P μ : ℝ} (hαP : α ≤ P) (h
   · constructor <;> nlinarith [mul_le_mul_of_nonneg_left hL' hc, mul_le_mul_of_nonneg_left hL hc]
   · constructor <;> nlinarith [mul_le_mul_of_nonpos_left hL' hc, mul_le_mul_of_nonpos_left hL hc]
 
-/-- The points `sₙ` of the construction: for `0 < α, α - c ≤ P`, there are points with
-`α sₙ - c log K(e ^ sₙ, x) = n` for every `n ∈ ℤ`, consecutive ones at least `1 / P` apart. -/
+/-- The points $`s_n` of the construction: for $`0 < \alpha, \alpha - c \le P`, there are points
+with $`\alpha s_n - c \log K(e^s_n, x) = n` for every $`n \in \mathbb{Z}`, consecutive ones at least
+$`1 / P` apart. -/
 private theorem exists_levels [T1Space V] {α c P : ℝ} (hα0 : 0 < α) (hβ0 : 0 < α - c)
     (hαP : α ≤ P) (hβP : α - c ≤ P) (x : C.SumSpace) :
     ∃ s : ℤ → ℝ, (∀ n : ℤ, α * s n - c * Real.log (C.kFunctional (Real.exp (s n)) x) = n) ∧
@@ -228,14 +238,14 @@ private theorem exists_levels [T1Space V] {α c P : ℝ} (hα0 : 0 < α) (hβ0 :
     fun _ _ ↦ slope_mem_Icc hαP hβP (min_le_left _ _) (min_le_right _ _) x
 
 variable (C θ x) in
-/-- `log (e ^ (-θ s) K(e ^ s, x))`, the logarithm of the weighted `K`-functional at `e ^ s`. -/
+/-- $`\log (e^{-\theta s} K(e^s, x))`, the logarithm of the weighted $`K`-functional at $`e^s`. -/
 private def logWeight (s : ℝ) : ℝ :=
   -θ * s + Real.log (C.kFunctional (Real.exp s) x)
 
 /-! ### Near-optimal decompositions along a sequence of parameters -/
 
-/-- On `[e ^ s, e ^ (s + 1 / P))`, `t ^ (-θ) K(t, x) ≥ e ^ (-θ / P) e ^ (-θ s) K(e ^ s, x)`; in
-`P`-th powers, with `e ^ (-θ) = (e ^ (-θ / P)) ^ P`. -/
+/-- On $`[e^s, e^{s + 1 / P})`, $`t^{-\theta} K(t, x) \ge e^{-\theta / P} e^{-\theta s} K(e^s, x)`;
+in {lean}`P`-th powers, with $`e^{-\theta} = (e^{-\theta / P})^P`. -/
 private theorem le_eNorm_rpow_neg_mul_kFunctional_rpow (hθ : 0 ≤ θ) {P : ℝ} (hP : 0 < P)
     {s t : ℝ} (ht : t ∈ Ico (Real.exp s) (Real.exp (s + P⁻¹))) :
     ENNReal.ofReal (Real.exp (-θ)) *
@@ -258,8 +268,9 @@ private theorem le_eNorm_rpow_neg_mul_kFunctional_rpow (hθ : 0 ≤ θ) {P : ℝ
     ← ENNReal.mul_rpow_of_nonneg _ _ hP.le, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
   exact ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal hψ) hP.le
 
-/-- The `ℓ^p` comparison: if consecutive points `sₙ` are at least `1 / P` apart, where `P = p`,
-then `P⁻¹ e ^ (-θ) ∑ₙ (e ^ (-θ sₙ) K(e ^ sₙ, x)) ^ P ≤ ‖x‖_{θ,p} ^ P`. -/
+/-- The $`\mathcal{l}^p` comparison: if consecutive points $`s_n` are at least $`1 / P` apart, where
+$`P = p`, then
+$`P^{-1} e^{-\theta} \sum_n \left(e^{-\theta s_n} K(e^{s_n}, x)\right)^P \le \|x\|_{\theta,p}^P`. -/
 private theorem ofReal_mul_tsum_le_kMethodENorm_rpow (hθ : 0 ≤ θ) (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {s : ℤ → ℝ} (hs : ∀ n : ℤ, s n + p.toReal⁻¹ ≤ s (n + 1)) :
     ENNReal.ofReal (p.toReal⁻¹ * Real.exp (-θ)) * ∑' n, ENNReal.ofReal
@@ -286,8 +297,9 @@ private theorem ofReal_mul_tsum_le_kMethodENorm_rpow (hθ : 0 ≤ θ) (hp0 : p �
           (pairwise_disjoint_Ico_comp_of_add_le_succ Real.exp_monotone (inv_pos.2 hP).le hs) _).symm
     _ ≤ ∫⁻ t, ‖t ^ (-θ) * C.kFunctional t x‖ₑ ^ P ∂multHaar := setLIntegral_le_lintegral _ _
 
-/-- The `ℓ^p` comparison in the form used below: if consecutive points `sₙ` are at least `1 / P`
-apart, where `P = p`, then `∑ₙ e ^ (P logWeight sₙ) ≤ P e ^ θ ‖x‖_{θ,p} ^ P`. -/
+/-- The $`\mathcal{l}^p` comparison in the form used below: if consecutive points $`s_n` are at
+least $`1 / P` apart, where $`P = p`, then
+$`\sum_n e^{P \operatorname{logWeight}(s_n)} \le P e^{\theta} \|x\|_{\theta,p}^P`. -/
 private theorem tsum_le_ofReal_mul_kMethodENorm_rpow [T1Space V] (hx : x ≠ 0) (hθ : 0 ≤ θ)
     (hp0 : p ≠ 0) (hp : p ≠ ∞) {s : ℤ → ℝ} (hs : ∀ n : ℤ, s n + p.toReal⁻¹ ≤ s (n + 1)) :
     ∑' n, ENNReal.ofReal (Real.exp (p.toReal * logWeight C θ x (s n))) ≤
@@ -309,7 +321,7 @@ private theorem tsum_le_ofReal_mul_kMethodENorm_rpow [T1Space V] (hx : x ≠ 0) 
         gcongr
         exact ofReal_mul_tsum_le_kMethodENorm_rpow hθ hp0 hp hs
 
-/-- The bound on the first coordinate of the piece on `[e ^ n, e ^ (n + 1))`. -/
+/-- The bound on the first coordinate of the piece on $`[e^n, e^{n + 1})`. -/
 private theorem norm_interFst_piece_le [T1Space V] (hx : x ≠ 0) {a : ℤ → X₀} {b : ℤ → X₁}
     (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x) {s : ℤ → ℝ} (hsmono : Monotone s)
     (hle : ∀ n, ‖a n‖ + Real.exp (s n) * ‖b n‖ ≤ 5 / 4 * C.kFunctional (Real.exp (s n)) x)
@@ -346,7 +358,7 @@ private theorem norm_interFst_piece_le [T1Space V] (hx : x ≠ 0) {a : ℤ → X
         mul_le_mul ht' ha (norm_nonneg _) (Real.exp_pos _).le
     _ = 5 / 2 * (Real.exp (n * -θ) * C.kFunctional (Real.exp (s (n + 1))) x) := by ring
 
-/-- `e ^ sₙ ‖bₙ - bₙ₊₁‖ ≤ (5 / 2) K(e ^ sₙ, x)`, since `K(t, x) / t` is decreasing. -/
+/-- $`e^s_n \|b_n - b_{n+1}\| \le (5 / 2) K(e^s_n, x)`, since $`K(t, x) / t` is decreasing. -/
 private theorem exp_mul_norm_sub_le {b : ℤ → X₁} {a : ℤ → X₀} {s : ℤ → ℝ} (hsmono : Monotone s)
     (hle : ∀ n, ‖a n‖ + Real.exp (s n) * ‖b n‖ ≤ 5 / 4 * C.kFunctional (Real.exp (s n)) x)
     (n : ℤ) :
@@ -357,7 +369,7 @@ private theorem exp_mul_norm_sub_le {b : ℤ → X₁} {a : ℤ → X₀} {s : �
       (hle (n + 1))
   nlinarith [norm_sub_le (b n) (b (n + 1)), hle n, norm_nonneg (a n)]
 
-/-- The bound on the second coordinate of the piece on `[e ^ n, e ^ (n + 1))`. -/
+/-- The bound on the second coordinate of the piece on $`[e^n, e^{n + 1})`. -/
 private theorem norm_interSnd_piece_le [T1Space V] (hx : x ≠ 0) {a : ℤ → X₀} {b : ℤ → X₁}
     (hab : ∀ n, C.fstToSum (a n) + C.sndToSum (b n) = x) {s : ℤ → ℝ} (hsmono : Monotone s)
     (hle : ∀ n, ‖a n‖ + Real.exp (s n) * ‖b n‖ ≤ 5 / 4 * C.kFunctional (Real.exp (s n)) x)
@@ -401,10 +413,10 @@ variable [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X₀] [IsScalarTower ℝ 𝕜
 
 variable [CompleteSpace C.SumSpace]
 
-/-- **The second mean is dominated by the `K`-method norm.** For `0 < θ < 1`, finite exponents
-`1 ≤ p₀, p₁ < ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`,
-`secondMean θ p₀ p₁ x ≤ 12 ‖x‖_{θ,p}` for every element `x` of the sum space; the right side is
-infinite unless `x ∈ (X₀, X₁)_{θ,p}`. -/
+/-- *The second mean is dominated by the $`K`-method norm.* For $`0 < \theta < 1`, finite exponents
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+$`\operatorname{secondMean}(\theta, p_0, p_1, x) \le 12 \|x\|_{\theta,p}` for every element
+{lean}`x` of the sum space; the right side is infinite unless $`x \in (X_0, X_1)_{\theta,p}`. -/
 theorem secondMean_le_twelve_mul_kMethodENorm_of_ne_top (hθ : θ ∈ Ioo 0 1) (hp₀ : 1 ≤ p₀)
     (hp₁ : 1 ≤ p₁) (hp₀_top : p₀ ≠ ∞) (hp₁_top : p₁ ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (x : C.SumSpace) :

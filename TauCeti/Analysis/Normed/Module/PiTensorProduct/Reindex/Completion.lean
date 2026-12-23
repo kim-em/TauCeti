@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Reindex.Basic
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Completion
 public import TauCeti.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Symmetry of completed projective tensor products
 
@@ -19,9 +21,10 @@ image of algebraic tensors, commutes with tensor products of seminorm-bounded li
 respects identity relabelings and composition.
 
 No topology, separation, or completeness assumption on the factors is needed: the projective
-topology is specified by the seminorm families, and the separated completion is taken after
-forming the tensor product. The construction extends `ProjectiveTensorProduct.reindex` and
-its inverse using `ContinuousLinearEquiv.completion`.
+topology is specified by the seminorm families, and the separated completion is taken after forming
+the tensor product. The construction extends
+{name (full := TauCeti.ProjectiveTensorProduct.reindex)}`ProjectiveTensorProduct.reindex` and its
+inverse using {name}`ContinuousLinearEquiv.completion`.
 -/
 
 public section

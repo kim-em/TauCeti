@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Cube
 public import TauCeti.Probability.Martingale.PaleyWalsh.InitialValue
 
+set_option doc.verso true
+
 /-!
 # Randomized cube bounds including the initial value
 
@@ -19,12 +21,12 @@ requires the other randomized bound or a deterministic UMD bound.
 This permits symmetrization of finite paths with nonzero mean, as used in estimates for
 the Rademacher projection and in geometric obstructions to randomized UMD bounds.
 All extended exponents, including zero and infinity, are covered. In a real seminormed
-space (`[NormedSpace ℝ F]`) with `1 ≤ p`, the upper bound also allows suppression of the
+space (`[NormedSpace ℝ F]`) with $`1 \le p`, the upper bound also allows suppression of the
 randomized initial term while retaining the original terminal value in the denominator.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2–4.3, pp. 281–286, 306–311.
 -/
 
@@ -78,7 +80,7 @@ theorem cubeRandomBound_iff_with_initial_value : CubeRandomBound E upper p C ↔
     simpa using paleyWalshCube_zero_smul_eq_sum (S := ℤˣ) n v (fun _ ↦ 1)
   simpa only [← Pi.zero_def, hsum, rademacherELpNorm_fin_cons_zero] using ht
 
-/-- In a real seminormed space (`[NormedSpace ℝ F]`) with `1 ≤ p`, the upper randomized
+/-- In a real seminormed space ({lean}`[NormedSpace ℝ F]`) with $`1 \le p`, the upper randomized
 bound controls randomization of the differences by the terminal norm of a path with arbitrary
 initial value. Suppressing the initial term costs no factor. -/
 theorem CubeRandomBound.rademacherELpNorm_le_with_initial_value

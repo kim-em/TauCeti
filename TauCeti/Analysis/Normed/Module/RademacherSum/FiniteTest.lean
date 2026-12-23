@@ -12,28 +12,30 @@ import TauCeti.Analysis.Normed.Lp.PiLp.ExponentComparison
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Nontrivial type and finite cotype from strict finite tests
 
 A real seminormed space has Rademacher type strictly above one if and only if its
 finite type-two constant is strictly smaller than the square root of the length
 at some positive length. Dually, it has finite Rademacher cotype if and only if the
-cotype-two inequality `‖x‖₂ ≤ A R₂(x)` holds for all families of some positive length `N`
-with a constant `A < √N`. No completeness or separation assumption is required.
+cotype-two inequality $`\|x\|_2 \le A \, R_2(x)` holds for all families of some positive length $`N`
+with a constant $`A < \sqrt{N}`. No completeness or separation assumption is required.
 The signs remain real when the underlying space also has a complex structure.
 
 Submultiplicativity propagates a strict finite estimate to powers of its length.
 Monotonicity in the length then supplies a power bound at every length. On the type side
 the resulting bound on sums of unit-ball vectors has exponent strictly below one, so the
 existing dyadic norm-band argument yields nontrivial type. On the cotype side the power
-bound `‖x‖₂ ≤ C n ^ (1 / 2 - δ) R₂(x)` yields finite cotype by
-`TauCeti.exists_hasCotype_of_power_growth`. Conversely, finite sequence-norm comparison
+bound $`\|x\|_2 \le C \, n^{1/2 - \delta} \, R_2(x)` yields finite cotype by
+{name}`TauCeti.exists_hasCotype_of_power_growth`. Conversely, finite sequence-norm comparison
 turns any type exponent above one, or any finite cotype exponent, into a strict gain at
 large lengths.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.3, Theorems 7.3.19–7.3.20.
 -/
 
@@ -46,9 +48,9 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Length reduction shared by the type and cotype finite tests: every positive length `n` is at
-most some power `N ^ (k + 1)`, and the bound `(N ^ a) ^ (k + 1)` propagated by submultiplicativity
-to that power is at most `N ^ a * n ^ a`. -/
+/-- Length reduction shared by the type and cotype finite tests: every positive length {lean}`n` is
+at most some power $`N^{k + 1}`, and the bound $`(N^a)^{k + 1}` propagated by submultiplicativity to
+that power is at most $`N^a \cdot n^a`. -/
 private theorem exists_le_pow_succ_rpow_pow_le {N : ℕ} (hN : 1 < N) {a : ℝ} (ha : 0 ≤ a)
     {n : ℕ} (hn : 0 < n) :
     ∃ k : ℕ, n ≤ N ^ (k + 1) ∧ ((N : ℝ) ^ a) ^ (k + 1) ≤ (N : ℝ) ^ a * (n : ℝ) ^ a := by
@@ -157,7 +159,7 @@ private theorem cotype_power_bound {N : ℕ} (hN : 1 < N) {a : ℝ} (ha : 0 ≤ 
   exact hbound.trans (mul_le_mul_of_nonneg_right hpow (rademacherSecondMoment_nonneg x))
 
 /-- A strict gain over the square-root bound in the cotype-two inequality at one length
-greater than one gives Rademacher cotype `q` for some finite `q ≥ 2`. Neither
+greater than one gives Rademacher cotype $`q` for some finite $`q \ge 2`. Neither
 completeness nor separation is required. -/
 theorem exists_hasCotype_of_norm_toLp_two_le_mul {N : ℕ} (hN : 1 < N) {A : ℝ}
     (hA : A < Real.sqrt N)
@@ -210,8 +212,8 @@ theorem HasCotype.exists_lt_sqrt_forall_norm_toLp_two_le {q : ℝ≥0∞} {K : �
     exact hcmp.trans (mul_le_mul_of_nonneg_left (h.norm_toLp_le x) (by positivity))
 
 /-- The real-sign finite-test criterion for cotype: a real seminormed space has finite
-Rademacher cotype if and only if, at one positive length `N`, the cotype-two inequality holds
-with a constant strictly below `√N`. This includes spaces with identically zero seminorm. -/
+Rademacher cotype if and only if, at one positive length $`N`, the cotype-two inequality holds
+with a constant strictly below $`\sqrt{N}`. This includes spaces with identically zero seminorm. -/
 theorem exists_hasCotype_iff_exists_lt_sqrt_forall_norm_toLp_two_le :
     (∃ q : ℝ, 2 ≤ q ∧ ∃ K : ℝ≥0, HasCotype E (.ofReal q) K) ↔
       ∃ N : ℕ, 0 < N ∧ ∃ A < Real.sqrt N,

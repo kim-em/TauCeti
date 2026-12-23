@@ -9,25 +9,31 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Normed.Module.AddMonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discontinuous additive maps along a triangular system
 
-A triangular system in a normed space `X` consists of continuous functionals `f n` and vectors
-`v m` with `f n (v n) = 1` and `f n (v m) = 0` for `n < m`. In every infinite-dimensional space
-with separating dual one exists (`TauCeti.exists_strongDual_apply_eq_ite_of_le`). If `X` is
-complete, a discontinuous additive map `σ` on the scalars takes arbitrarily large values on all
-the coordinates of a single vector: for any bounds `M n`, some `x` has `M n < ‖σ (f n x)‖` for
-every `n` (`AddMonoidHom.exists_forall_lt_norm_apply_of_not_continuous`).
+A triangular system in a normed space $`X` consists of continuous functionals $`f(n)` and vectors
+$`v(m)` with $`f(n)(v(n)) = 1` and $`f(n)(v(m)) = 0` for $`n < m`. In every infinite-dimensional
+space with separating dual one exists
+({name (scope := "TauCeti.Analysis.LocallyConvex.SeparatingDual")}`TauCeti.exists_strongDual_apply_eq_ite_of_le`).
+If $`X` is complete, a discontinuous additive map $`\sigma` on the scalars takes arbitrarily large
+values on all the coordinates of a single vector: for any bounds $`M(n)`, some $`x` has
+$`M n < \|\sigma (f n x)\|` for every $`n`
+({forward}`AddMonoidHom.exists_forall_lt_norm_apply_of_not_continuous`).
 -/
 
 public section
 
 open Filter Topology
 
-/-- Along a triangular system `f n (v m) = if n = m then 1 else 0` (`n ≤ m`) in a complete
-normed space, a discontinuous additive map `σ` on the scalars is simultaneously large on all
-coordinates of some vector `x`: the values `‖σ (f n x)‖` exceed any prescribed bounds `M n`. -/
+/-- Along a triangular system {lean}`∀ n m : ℕ, n ≤ m → f n (v m) = if n = m then 1 else 0`
+($`n \le m`) in a complete normed space, a discontinuous additive map {lean}`σ` on the scalars is
+simultaneously large on all coordinates of some vector $`x`: the values $`\|\sigma (f n x)\|` exceed
+any prescribed bounds $`M(n)`. -/
 theorem AddMonoidHom.exists_forall_lt_norm_apply_of_not_continuous {𝕜 H X : Type*}
     [NormedField 𝕜] [SeminormedAddCommGroup H] [NormedSpace ℝ H] [SeminormedAddCommGroup X]
     [NormedSpace 𝕜 X] [CompleteSpace X] (σ : 𝕜 →+ H) (hσ : ¬Continuous σ)

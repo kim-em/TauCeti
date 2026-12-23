@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.Normed.Lp.ProdLp.QiuProjection.Basic
 import TauCeti.Analysis.Normed.Lp.ProdLp.Dual
 
+set_option doc.verso true
+
 /-!
 # Conjugate duality for Qiu's projection
 
-Qiu's two-point coordinate projection has the same norm on `ℓ^p_2(ℓ^q_2)` and
-`ℓ^{p'}_2(ℓ^{q'}_2)`, over either the real or complex scalars, including all endpoints.
-The matrix of this projection is symmetric for the bilinear coordinate pairing.
-The isometric product dual pairing transfers each operator bound to the conjugate
-mixed norm; applying this twice gives equality.
+Qiu's two-point coordinate projection has the same norm on $`\mathcal{l}^p_2(\mathcal{l}^q_2)` and
+$`\mathcal{l}^{p'}_2(\mathcal{l}^{q'}_2)`, over either the real or complex scalars, including all
+endpoints. The matrix of this projection is symmetric for the bilinear coordinate pairing. The
+isometric product dual pairing transfers each operator bound to the conjugate mixed norm; applying
+this twice gives equality.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, §§2–3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 313–318.
 -/
 
@@ -65,7 +67,7 @@ private theorem norm_qiuProjection_conjugate_le :
   exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) hbound
 
 /-- Conjugating both mixed exponents preserves the norm of Qiu's coordinate projection.
-The real and complex scalar fields and the endpoints `1` and `∞` are included. -/
+The real and complex scalar fields and the endpoints $`1` and $`\infty` are included. -/
 theorem norm_qiuProjection_holderConjugate :
     ‖qiuProjection p' q' 𝕜‖ = ‖qiuProjection p q 𝕜‖ := by
   exact le_antisymm (norm_qiuProjection_conjugate_le 𝕜)

@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective tensor seminorms for arbitrary seminorms
 
-For a finite family of modules and a seminorm on each factor, `projectiveSeminormOf`
-is the largest seminorm whose value on a pure tensor is bounded by the product of the
-factor seminorms. Its characteristic formula uses finite sums of scalar multiples of
-pure tensors, so it also covers the empty family, whose tensor product is the scalar field.
+For a finite family of modules and a seminorm on each factor,
+{forward (full := PiTensorProduct.projectiveSeminormOf)}`projectiveSeminormOf` is the largest
+seminorm whose value on a pure tensor is bounded by the product of the factor seminorms. Its
+characteristic formula uses finite sums of scalar multiples of pure tensors, so it also covers the
+empty family, whose tensor product is the scalar field.
 
-The construction reuses Mathlib's `PiTensorProduct.projectiveSeminorm` from
-`Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm`, by temporarily giving
+The construction reuses Mathlib's {name}`PiTensorProduct.projectiveSeminorm` from
+{module}`Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm`, by temporarily giving
 each factor the seminormed structure induced by its chosen seminorm. No topology or
 separation assumption on the original modules is required. The universal seminorm bound,
 monotonicity and functorial estimate supply the estimates used to form locally convex
@@ -24,7 +28,7 @@ projective tensor topologies. Hausdorff completion and its continuous universal 
 are separate constructions.
 
 The universal estimate adapts the weighted-decomposition argument of Mathlib's
-`PiTensorProduct.norm_eval_le_projectiveSeminorm` to an arbitrary target seminorm and
+{name}`PiTensorProduct.norm_eval_le_projectiveSeminorm` to an arbitrary target seminorm and
 an explicit bound, without using an operator norm or a nontrivially normed field.
 -/
 

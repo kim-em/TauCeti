@@ -8,18 +8,25 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interchange between sequence `lp` and finite `PiLp`
+# Interchange between sequence {name}`lp` and finite {name}`PiLp`
 
-For an index type `α`, a finite index type `ι`, and normed groups `E : α → ι → Type*`, a sequence
-`f : ∀ a, PiLp q (E a)` belongs to `lp (fun a ↦ PiLp q (E a)) p` if and only if each coordinate
-sequence `a ↦ f a i` belongs to `lp (fun a ↦ E a i) p` (`TauCeti.memℓp_piLp_iff`). When `q = p` and
-`1 ≤ p ≤ ∞`, coordinatewise evaluation is a linear isometry equivalence `lp.piLpEquiv` between
-`lp (fun a ↦ PiLp p (E a)) p` and `PiLp p (fun i ↦ lp (fun a ↦ E a i) p)`, commuting with
-`lp.single` and `PiLp.single` (`lp.piLpEquiv_apply`, `lp.piLpEquiv_symm_apply`,
-`lp.piLpEquiv_single_single`). At `p = 2` over `ℝ` or `ℂ`, this identifies vector-valued `ℓ²`
-sequences with finite Hilbert direct sums of fibrewise `ℓ²` spaces.
+For an index type $`\alpha`, a finite index type $`\iota`, and normed groups
+$`E : \alpha \to \iota \to \mathrm{Type}`, a sequence $`f : \forall a, \operatorname{PiLp}(q, E(a))`
+belongs to $`\operatorname{lp}(a \mapsto \operatorname{PiLp}(q, E(a)), p)` if and only if each
+coordinate sequence $`a \mapsto f a i` belongs to $`\operatorname{lp}(a \mapsto E(a, i), p)`
+({forward}`TauCeti.memℓp_piLp_iff`). When $`q = p` and $`1 \le p \le \infty`, coordinatewise
+evaluation is a linear isometry equivalence {forward}`lp.piLpEquiv` between
+$`\operatorname{lp}(a \mapsto \operatorname{PiLp}(p, E(a)), p)` and
+$`\operatorname{PiLp}(p, i \mapsto \operatorname{lp}(a \mapsto E(a, i), p))`, commuting with
+{name}`lp.single` and {name}`PiLp.single` ({forward}`lp.piLpEquiv_apply`,
+{forward}`lp.piLpEquiv_symm_apply`, {forward}`lp.piLpEquiv_single_single`). At $`p = 2` over
+$`\mathbb{R}` or $`\mathbb{C}`, this identifies vector-valued $`\mathcal{l}^2` sequences with finite
+Hilbert direct sums of fibrewise $`\mathcal{l}^2` spaces.
 -/
 
 public noncomputable section
@@ -28,7 +35,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A sequence of finite `PiLp` vectors lies in `ℓᵖ` iff each coordinate sequence lies in `ℓᵖ`. -/
+/-- A sequence of finite {name}`PiLp` vectors lies in $`\mathcal{l}^p` iff each coordinate sequence
+lies in $`\mathcal{l}^p`. -/
 theorem memℓp_piLp_iff {α ι : Type*} [Fintype ι] {E : α → ι → Type*}
     [∀ a i, NormedAddCommGroup (E a i)] {p q : ℝ≥0∞} [Fact (1 ≤ q)] {f : ∀ a, PiLp q (E a)} :
     Memℓp f p ↔ ∀ i, Memℓp (fun a ↦ f a i) p := by
@@ -74,8 +82,9 @@ private theorem norm_toLp_eval_eq (f : lp (fun a ↦ PiLp p (E a)) p) :
     rw [PiLp.norm_eq_sum hr, hpow, ← Real.rpow_mul (norm_nonneg f), mul_one_div_cancel hr.ne',
       Real.rpow_one]
 
-/-- Coordinatewise evaluation identifies `lp (fun a ↦ PiLp p (E a)) p` linear-isometrically with
-`PiLp p (fun i ↦ lp (fun a ↦ E a i) p)` for `1 ≤ p ≤ ∞` on a finite index type `ι`. -/
+/-- Coordinatewise evaluation identifies {lean}`lp (fun a ↦ PiLp p (E a)) p` linear-isometrically
+with {lean}`PiLp p (fun i ↦ lp (fun a ↦ E a i) p)` for $`1 \le p \le \infty` on a finite index type
+{lean}`ι`. -/
 def piLpEquiv : lp (fun a ↦ PiLp p (E a)) p ≃ₗᵢ[𝕜] PiLp p (fun i ↦ lp (fun a ↦ E a i) p) where
   toFun f := WithLp.toLp p fun i ↦ ⟨fun a ↦ f a i, (lp.memℓp f).eval_piLp i⟩
   invFun g := ⟨fun a ↦ WithLp.toLp p fun i ↦ g i a, Memℓp.of_eval_piLp fun i ↦ lp.memℓp (g i)⟩
@@ -87,31 +96,33 @@ def piLpEquiv : lp (fun a ↦ PiLp p (E a)) p ≃ₗᵢ[𝕜] PiLp p (fun i ↦ 
 
 variable {p 𝕜 E}
 
-/-- Coordinatewise evaluation of `lp.piLpEquiv`. -/
+/-- Coordinatewise evaluation of {name}`lp.piLpEquiv`. -/
 @[simp] theorem piLpEquiv_apply (f : lp (fun a ↦ PiLp p (E a)) p) (i : ι) (a : α) :
     piLpEquiv p 𝕜 E f i a = f a i := (rfl)
 
-/-- Coordinatewise evaluation of `(lp.piLpEquiv).symm`. -/
+/-- Coordinatewise evaluation of {lean}`(lp.piLpEquiv p 𝕜 E).symm`. -/
 @[simp] theorem piLpEquiv_symm_apply (g : PiLp p (fun i ↦ lp (fun a ↦ E a i) p)) (a : α) (i : ι) :
     (piLpEquiv p 𝕜 E).symm g a i = g i a := (rfl)
 
-/-- On `lp.single p a v`, the `i`-th coordinate of `lp.piLpEquiv` is `lp.single p a (v i)`. -/
+/-- On {name}`lp.single` $`p`, $`a`, $`v`, the {lean}`i`-th coordinate of {name}`lp.piLpEquiv` is
+{name}`lp.single` $`p`, $`a`, $`v(i)`. -/
 @[simp] theorem piLpEquiv_single_apply [DecidableEq α] (a : α) (v : PiLp p (E a)) (i : ι) :
     piLpEquiv p 𝕜 E (lp.single p a v) i = lp.single p a (v i) := by
   ext b; rcases eq_or_ne b a with rfl | hba <;> simp [*]
 
-/-- `lp.piLpEquiv` interchanges `lp.single` and `PiLp.single`. -/
+/-- {name}`lp.piLpEquiv` interchanges {name}`lp.single` and {name}`PiLp.single`. -/
 @[simp] theorem piLpEquiv_single_single [DecidableEq α] [DecidableEq ι] (a : α) (j : ι)
     (x : E a j) : piLpEquiv p 𝕜 E (lp.single p a (PiLp.single p j x)) =
       PiLp.single p j (lp.single p a x) := by
   ext i : 1; rcases eq_or_ne i j with rfl | hij <;> simp [*]
 
-/-- On `PiLp.single p j g`, `(lp.piLpEquiv).symm` evaluates at `a` to `PiLp.single p j (g a)`. -/
+/-- On {name}`PiLp.single` $`p`, $`j`, $`g`, {lean}`(lp.piLpEquiv p 𝕜 E).symm` evaluates at
+{lean}`a` to {lean}`PiLp.single p j (g a)`. -/
 @[simp] theorem piLpEquiv_symm_single_apply [DecidableEq ι] (j : ι) (g : lp (fun a ↦ E a j) p)
     (a : α) : (piLpEquiv p 𝕜 E).symm (PiLp.single p j g) a = PiLp.single p j (g a) := by
   ext i; rcases eq_or_ne i j with rfl | hij <;> simp [*]
 
-/-- `(lp.piLpEquiv).symm` interchanges `PiLp.single` and `lp.single`. -/
+/-- {lean}`(lp.piLpEquiv p 𝕜 E).symm` interchanges {name}`PiLp.single` and {name}`lp.single`. -/
 @[simp] theorem piLpEquiv_symm_single_single [DecidableEq α] [DecidableEq ι] (j : ι) (a : α)
     (x : E a j) : (piLpEquiv p 𝕜 E).symm (PiLp.single p j (lp.single p a x)) =
       lp.single p a (PiLp.single p j x) :=

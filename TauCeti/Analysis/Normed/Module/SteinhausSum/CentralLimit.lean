@@ -15,55 +15,61 @@ import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Probability.Distributions.Steinhaus.Moment
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circular Gaussian sums as limits of phase block sums
 
-Replace each coefficient of a finite family `x : ι → E` in a complex normed space by a block of
-`n` independent uniform phases divided by `√n`. The resulting phase sum
-`∑ i, (n ^ (-1/2) ∑ l < n, r_{i,l}) x i` is the phase sum of the family
-`(i, l) ↦ n ^ (-1/2) • x i` indexed by `ι × Fin n`. Written in real coordinates, a uniform phase
-times `√2` has centred coordinates with identity covariance, so by the multivariate central
-limit theorem the normalized blocks converge in distribution to a standard circular Gaussian
-vector. Kahane's inequality for phases bounds a higher moment of the block sums uniformly in `n`.
-Hence every positive finite moment of the block sums converges to the corresponding moment of the
-circular Gaussian sum `∑ i, γᵢ x i`, where the `γᵢ` are independent standard circular Gaussians.
+Replace each coefficient of a finite family $`x : \iota \to E` in a complex normed space by a block
+of $`n` independent uniform phases divided by $`\sqrt{n}`. The resulting phase sum
+$`\sum_i \left(n^{-1/2} \sum_{l < n} r_{i,l}\right) x(i)` is the phase sum of the family
+$`(i, l) \mapsto n^{-1/2} \cdot x i` indexed by {forward_lean}`ι × Fin n`. Written in real
+coordinates, a uniform phase times $`\sqrt{2}` has centred coordinates with identity covariance, so
+by the multivariate central limit theorem the normalized blocks converge in distribution to a
+standard circular Gaussian vector. Kahane's inequality for phases bounds a higher moment of the
+block sums uniformly in $`n`. Hence every positive finite moment of the block sums converges to the
+corresponding moment of the circular Gaussian sum $`\sum_i \gamma_i x(i)`, where the $`\gamma_i` are
+independent standard circular Gaussians.
 
 Consequently every moment comparison that holds for all finite phase sums in a fixed complex
 normed space holds with the same constant for all finite circular Gaussian sums in that space.
 
 ## Main results
 
-* `TauCeti.IndependentPhases.tendsto_eLpNorm_sum_smul_inv_sqrt_smul`: for any realization of
-  independent phases `r (i, l)`, the `p`-th moment of the block sum
-  `∑ (i, l) : ι × Fin n, r (i, l) • n ^ (-1/2) • x i` tends to the `p`-th moment of the circular
-  Gaussian sum of `x`, for every `0 < p < ∞`.
-* `TauCeti.tendsto_ofReal_steinhausMoment_inv_sqrt_smul`: the same limit stated without a
-  realization, for the Steinhaus moments of the block families `(i, l) ↦ n ^ (-1/2) • x i`.
-* `TauCeti.eLpNorm_complexGaussianSum_le_mul_of_steinhausMoment_le`: a comparison
-  `U_q(y) ≤ C U_p(y)` of Steinhaus moments for all finite families in `E` gives the same
-  comparison for all finite circular Gaussian sums in `E`.
+* {forward}`TauCeti.IndependentPhases.tendsto_eLpNorm_sum_smul_inv_sqrt_smul`: for any realization
+  of independent phases $`r(i, l)`, the $`p`-th moment of the block sum
+  $`\sum_{(i, l) \in \iota \times \operatorname{Fin}(n)} r(i, l) \cdot n^{-1/2} \cdot x(i)` tends to
+  the $`p`-th moment of the circular Gaussian sum of $`x`, for every $`0 < p < \infty`.
+* {forward}`TauCeti.tendsto_ofReal_steinhausMoment_inv_sqrt_smul`: the same limit stated without a
+  realization, for the Steinhaus moments of the block families $`(i, l) \mapsto n^{-1/2} \cdot x i`.
+* {forward}`TauCeti.eLpNorm_complexGaussianSum_le_mul_of_steinhausMoment_le`: a comparison
+  $`U_q(y) \le C U_p(y)` of Steinhaus moments for all finite families in $`E` gives the same
+  comparison for all finite circular Gaussian sums in $`E`.
 
 ## Implementation notes
 
-The phases are realized as the images in `Circle` of the coordinates of a countable product of
-copies of the Haar probability measure of `AddCircle 1`. Rotation invariance of each phase gives
-its real second moments. Mathlib's multivariate central limit theorem
-`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_stdGaussian` is applied to the rows
-`(√2 Re r_{i,l}, √2 Im r_{i,l})ᵢ` in `EuclideanSpace ℝ (ι ⊕ ι)`, and the real Gaussian sum of
-`TauCeti.circularRealFamily x` evaluated at the normalized row sums is the phase block sum. The
-identity `TauCeti.identDistrib_complexGaussianSum_real` identifies the limit with the circular
+The phases are realized as the images in {name}`Circle` of the coordinates of a countable product of
+copies of the Haar probability measure of {lean}`AddCircle (1 : ℝ)`. Rotation invariance of each
+phase gives its real second moments. Mathlib's multivariate central limit theorem
+{name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_stdGaussian` is applied to the rows
+$`(\sqrt{2} \operatorname{Re} r_{i,l}, \sqrt{2} \operatorname{Im} r_{i,l})_i` in
+{forward_lean}`EuclideanSpace ℝ (ι ⊕ ι)`, and the real Gaussian sum of
+{name}`TauCeti.circularRealFamily` applied to $`x`, evaluated at the normalized row sums, is the
+phase block sum. The
+identity {name}`TauCeti.identDistrib_complexGaussianSum_real` identifies the limit with the circular
 Gaussian sum. Kahane's inequality for phases
-`TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul`, together with the exact
+{name}`TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul`, together with the exact
 second moment of phase sums in a Hilbert space, gives the uniform moment bound needed by
-`MeasureTheory.TendstoInDistribution.tendsto_eLpNorm_comp_of_bound`. The realization
-identity `TauCeti.IndependentPhases.eLpNorm_sum_smul_eq_ofReal_steinhausMoment` transfers the
-result to Steinhaus moments and to every other realization of the phases. The argument follows
-the real-sign version in `TauCeti.Analysis.Normed.Module.GaussianSum.CentralLimit`.
+{name}`MeasureTheory.TendstoInDistribution.tendsto_eLpNorm_comp_of_bound`. The realization identity
+{name}`TauCeti.IndependentPhases.eLpNorm_sum_smul_eq_ofReal_steinhausMoment` transfers the result to
+Steinhaus moments and to every other realization of the phases. The argument follows the real-sign
+version in {module -checked}`TauCeti.Analysis.Normed.Module.GaussianSum.CentralLimit`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_, Springer,
   2017, §6.2, pp. 23–26.
 -/
 
@@ -84,12 +90,12 @@ section RealCoordinates
 
 variable {ι : Type*}
 
-/-- The real coordinates `√2 Re z` and `√2 Im z` of a phase `z`, indexed by the two summands of
-`ι ⊕ ι`. -/
+/-- The real coordinates $`\sqrt{2} \operatorname{Re} z` and $`\sqrt{2} \operatorname{Im} z` of a
+phase $`z`, indexed by the two summands of $`\iota \oplus \iota`. -/
 private def realCoord : ι ⊕ ι → Circle → ℝ :=
   Sum.elim (fun _ z ↦ √2 * (z : ℂ).re) (fun _ z ↦ √2 * (z : ℂ).im)
 
-/-- The phase that a real coordinate in `ι ⊕ ι` reads. -/
+/-- The phase that a real coordinate in $`\iota \oplus \iota` reads. -/
 private def coordIndex : ι ⊕ ι → ι :=
   Sum.elim id id
 
@@ -109,8 +115,8 @@ private theorem continuous_realify : Continuous (realify (ι := ι)) :=
   (PiLp.continuous_toLp 2 _).comp (continuous_pi fun a ↦
     (continuous_realCoord a).comp (continuous_apply _))
 
-/-- The real Gaussian sum of `circularRealFamily x` at a family of phases in real coordinates is
-the phase sum of `x`. -/
+/-- The real Gaussian sum of {lean}`circularRealFamily x` at a family of phases in real coordinates
+is the phase sum of {lean}`x`. -/
 private theorem gaussianSumCLM_circularRealFamily_realify [Fintype ι] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] (x : ι → E) (u : ι → Circle) :
     gaussianSumCLM (circularRealFamily x) (realify u) = ∑ i, (u i : ℂ) • x i := by
@@ -121,7 +127,7 @@ private theorem gaussianSumCLM_circularRealFamily_realify [Fintype ι] {E : Type
     Sum.elim_inl, Sum.elim_inr, id, hs, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ Complex.re_smul_add_im_smul _ _
 
-/-- Real coordinates of independent phases are in every `Lᵖ`. -/
+/-- Real coordinates of independent phases are in every $`L^p`. -/
 private theorem IndependentPhases.memLp_realCoord {r : ι → Ω → Circle}
     (hr : IndependentPhases μ r) (a : ι ⊕ ι) (q : ℝ≥0∞) :
     MemLp (fun ω ↦ realCoord a (r (coordIndex a) ω)) q μ :=
@@ -171,8 +177,9 @@ section MomentBound
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Kahane's inequality for phases and the exact second moment of phase sums in a Hilbert space
-bound every moment of the phase block sums uniformly in the block length. The block sum is the
-image of a phase sum in `EuclideanSpace ℂ ι` under the synthesis map `v ↦ ∑ i, v i • x i`. -/
+bound every moment of the phase block sums uniformly in the block length. The block sum is the image
+of a phase sum in {lean}`EuclideanSpace ℂ ι` under the synthesis map
+{lean}`fun v : EuclideanSpace ℂ ι ↦ ∑ i, v i • x i`. -/
 private theorem IndependentPhases.eLpNorm_block_le {n : ℕ}
     {r : ι × Fin n → Ω → Circle} (hr : IndependentPhases μ r) (x : ι → E) {q : ℝ} :
     eLpNorm (fun ω ↦ ∑ j, (r j ω : ℂ) • ((√(n : ℝ))⁻¹ • x j.1)) (.ofReal q) μ ≤
@@ -217,12 +224,12 @@ section Array
 
 variable {ι : Type*}
 
-/-- The law of an array `ω l i`, `l : ℕ`, `i : ι`, of independent uniform points of
-`AddCircle 1`. -/
+/-- The law of an array $`\omega l i`, $`l : \mathbb{N}`, $`i : \iota`, of independent uniform
+points of {lean}`AddCircle (1 : ℝ)`. -/
 private abbrev phaseArray (ι : Type*) : Measure (ℕ → ι → AddCircle (1 : ℝ)) :=
   Measure.infinitePi fun _ ↦ Measure.infinitePi fun _ ↦ (volume : Measure (AddCircle (1 : ℝ)))
 
-/-- The entries of the array, as points of `Circle`, are independent phases. -/
+/-- The entries of the array, as points of {name}`Circle`, are independent phases. -/
 private theorem independentPhases_phaseArray :
     IndependentPhases (phaseArray ι) (fun (j : ι × ℕ) ω ↦ (ω j.2 j.1).toCircle) where
   measurable j := by fun_prop
@@ -247,11 +254,12 @@ private theorem independentPhases_phaseArray_block (n : ℕ) :
     IndependentPhases (phaseArray ι) (fun (j : ι × Fin n) ω ↦ (ω j.2 j.1).toCircle) :=
   independentPhases_phaseArray.block n
 
-/-- Row `l` of the array, in real coordinates. -/
+/-- Row {lean}`l` of the array, in real coordinates. -/
 private abbrev row (l : ℕ) (ω : ℕ → ι → AddCircle (1 : ℝ)) : EuclideanSpace ℝ (ι ⊕ ι) :=
   realify fun i ↦ (ω l i).toCircle
 
-/-- The `n`-th normalized row sum `n ^ (-1/2) ∑ l < n, row l` of the array. -/
+/-- The {lean}`n`-th normalized row sum $`n^{-1/2} \sum_{l < n} \operatorname{row}(l)` of the array.
+-/
 private abbrev rowSum (n : ℕ) (ω : ℕ → ι → AddCircle (1 : ℝ)) : EuclideanSpace ℝ (ι ⊕ ι) :=
   (√(n : ℝ))⁻¹ • ∑ l ∈ range n, row l ω
 
@@ -264,7 +272,7 @@ private theorem iIndepFun_row [Finite ι] : iIndepFun (row (ι := ι)) (phaseArr
     (X := fun _ (u : ι → AddCircle (1 : ℝ)) ↦ realify fun i ↦ (u i).toCircle) fun _ ↦
       measurable_realify_toCircle
 
-/-- Row `0` of the array is read off the independent phases `ω 0 i`. -/
+/-- Row $`0` of the array is read off the independent phases $`\omega 0 i`. -/
 private theorem independentPhases_row_zero :
     IndependentPhases (phaseArray ι) (fun i ω ↦ (ω 0 i).toCircle) :=
   independentPhases_phaseArray.precomp (g := fun i ↦ (i, 0)) fun _ _ h ↦ (Prod.mk.inj h).1
@@ -296,8 +304,8 @@ private theorem tendstoInDistribution_rowSum :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The real Gaussian sum of `circularRealFamily x` at a normalized row sum is the phase sum of the
-block family with the phases of the array. -/
+/-- The real Gaussian sum of {lean}`circularRealFamily x` at a normalized row sum is the phase sum
+of the block family with the phases of the array. -/
 private theorem gaussianSumCLM_rowSum (x : ι → E) (n : ℕ) (ω : ℕ → ι → AddCircle (1 : ℝ)) :
     gaussianSumCLM (circularRealFamily x) (rowSum n ω) =
       ∑ j : ι × Fin n, ((ω j.2 j.1).toCircle : ℂ) • ((√(n : ℝ))⁻¹ • x j.1) := by
@@ -320,8 +328,8 @@ private theorem eLpNorm_rowSum_le (x : ι → E) (n : ℕ) (q : ℝ) :
     (q := q)
   exact (congrArg (eLpNorm · _ _) (funext (gaussianSumCLM_rowSum x n))).trans_le hn
 
-/-- **Moment convergence on the array.** The moments of the real Gaussian sum of
-`circularRealFamily x` at the normalized row sums converge to its moments under the standard
+/-- *Moment convergence on the array.* The moments of the real Gaussian sum of
+{lean}`circularRealFamily x` at the normalized row sums converge to its moments under the standard
 Gaussian measure. -/
 private theorem tendsto_eLpNorm_rowSum (x : ι → E) {p : ℝ} (hp : 0 < p) :
     Tendsto (fun n ↦ eLpNorm (fun ω ↦ gaussianSumCLM (circularRealFamily x) (rowSum n ω))
@@ -339,10 +347,11 @@ end Array
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Circular Gaussian sums as limits of phase block sums.** Let `r (i, l)`, `i : ι`, `l : ℕ`, be
-independent phases. Replacing each coefficient of a finite family `x` by `n` of them divided by
-`√n`, the `p`-th moment of the block sum `∑ (i, l) : ι × Fin n, r (i, l) • n ^ (-1/2) • x i` tends
-to the `p`-th moment of the circular Gaussian sum of `x`, for every `0 < p < ∞`. -/
+/-- *Circular Gaussian sums as limits of phase block sums.* Let $`r(i, l)`, $`i : \iota`,
+$`l : \mathbb{N}`, be independent phases. Replacing each coefficient of a finite family {lean}`x` by
+$`n` of them divided by $`\sqrt{n}`, the {lean}`p`-th moment of the block sum
+$`\sum_{(i, l) \in \iota \times \operatorname{Fin}(n)} r(i, l) \cdot n^{-1/2} \cdot x(i)` tends to
+the {lean}`p`-th moment of the circular Gaussian sum of {lean}`x`, for every $`0 < p < \infty`. -/
 theorem IndependentPhases.tendsto_eLpNorm_sum_smul_inv_sqrt_smul {r : ι × ℕ → Ω → Circle}
     (hr : IndependentPhases μ r) (x : ι → E) {p : ℝ} (hp : 0 < p) :
     Tendsto (fun n : ℕ ↦ eLpNorm (fun ω ↦
@@ -358,10 +367,11 @@ theorem IndependentPhases.tendsto_eLpNorm_sum_smul_inv_sqrt_smul {r : ι × ℕ 
   rw [(independentPhases_phaseArray_block n).eLpNorm_sum_smul_eq_ofReal_steinhausMoment e,
     (hr.block n).eLpNorm_sum_smul_eq_ofReal_steinhausMoment e]
 
-/-- **Circular Gaussian sums as limits of Steinhaus block moments.** Replacing each coefficient of
-a finite family `x` by `n` independent phases divided by `√n`, the `p`-th Steinhaus moment of the
-block family `(i, l) ↦ n ^ (-1/2) • x i`, listed along `Fintype.equivFin`, tends to the `p`-th
-moment of the circular Gaussian sum of `x`, for every `0 < p < ∞`. -/
+/-- *Circular Gaussian sums as limits of Steinhaus block moments.* Replacing each coefficient of a
+finite family {lean}`x` by $`n` independent phases divided by $`\sqrt{n}`, the {lean}`p`-th
+Steinhaus moment of the block family $`(i, l) \mapsto n^{-1/2} \cdot x i`, listed along
+{name}`Fintype.equivFin`, tends to the {lean}`p`-th moment of the circular Gaussian sum of
+{lean}`x`, for every $`0 < p < \infty`. -/
 theorem tendsto_ofReal_steinhausMoment_inv_sqrt_smul (x : ι → E) {p : ℝ} (hp : 0 < p) :
     Tendsto (fun n : ℕ ↦ ENNReal.ofReal (steinhausMoment p
         ((fun j : ι × Fin n ↦ (√(n : ℝ))⁻¹ • x j.1) ∘ (Fintype.equivFin (ι × Fin n)).symm)))
@@ -370,10 +380,10 @@ theorem tendsto_ofReal_steinhausMoment_inv_sqrt_smul (x : ι → E) {p : ℝ} (h
   (independentPhases_phaseArray.tendsto_eLpNorm_sum_smul_inv_sqrt_smul x hp).congr fun n ↦
     (independentPhases_phaseArray_block n).eLpNorm_sum_smul_eq_ofReal_steinhausMoment _ _ _
 
-/-- **Phase moment comparisons transfer to circular Gaussian sums.** Let `0 < p`. If
-`U_q(y) ≤ C U_p(y)` for every finite family `y` in `E`, then the `q`-th moment of every finite
-circular Gaussian sum in `E` is at most `C` times its `p`-th moment. Here `U_r` is the `r`-th
-Steinhaus moment `TauCeti.steinhausMoment r`. -/
+/-- *Phase moment comparisons transfer to circular Gaussian sums.* Let $`0 < p`. If
+$`U_q(y) \le C U_p(y)` for every finite family $`y` in {lean}`E`, then the {lean}`q`-th moment of
+every finite circular Gaussian sum in {lean}`E` is at most {lean}`C` times its {lean}`p`-th moment.
+Here $`U_r` is the $`r`-th Steinhaus moment {name}`TauCeti.steinhausMoment` $`r`. -/
 theorem eLpNorm_complexGaussianSum_le_mul_of_steinhausMoment_le {p q : ℝ} (hp : 0 < p) {C : ℝ}
     (h : ∀ (n : ℕ) (y : Fin n → E), steinhausMoment q y ≤ C * steinhausMoment p y)
     (x : ι → E) :

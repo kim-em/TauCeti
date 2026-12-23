@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Module.PiTensorProduct.Projective.Topology
 
+set_option doc.verso true
+
 /-!
 # Symmetry of the projective tensor topology
 
@@ -17,8 +19,8 @@ extension to separated completions gives the completed tensor flip.
 
 No topology on the individual factors, separation, or completeness is required for these
 statements. The scalar field may be trivially normed. The construction uses Mathlib's algebraic
-`PiTensorProduct.reindex`; seminorm preservation follows from the maximal property of
-`PiTensorProduct.projectiveSeminormOf`, rather than a new tensor construction.
+{name}`PiTensorProduct.reindex`; seminorm preservation follows from the maximal property of
+{name}`PiTensorProduct.projectiveSeminormOf`, rather than a new tensor construction.
 -/
 
 public section

@@ -13,36 +13,40 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import TauCeti.Topology.Algebra.Module.Orthogonal
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous annihilators and norm closure
 
-For the continuous dual pairing `B = topDualPairing 𝕜 E`, Mathlib's
-`S.orthogonalBilin B.flip` is the continuous annihilator of a subspace `S ≤ E`, and
-`G.orthogonalBilin B` is the preannihilator of a subspace `G ≤ StrongDual 𝕜 E`.
-Their order reversal, Galois connection and sum formulas are supplied by the general
-`Submodule.orthogonalBilin` API.
+For the continuous dual pairing $`B = \operatorname{topDualPairing}(\mathbb{k}, E)`, Mathlib's
+{name}`Submodule.orthogonalBilin` of $`S` with respect to {name}`LinearMap.flip` of $`B` is the
+continuous annihilator of a subspace $`S \le E`, and {name}`Submodule.orthogonalBilin` of $`G` with
+respect to $`B` is the preannihilator of a subspace
+$`G \le \operatorname{StrongDual}(\mathbb{k}, E)`. Their order reversal, Galois connection and sum
+formulas are supplied by the general {name}`Submodule.orthogonalBilin` API.
 
-This file proves norm closedness for annihilators and preannihilators. The closure invariance
-of continuous annihilators comes from `TauCeti.Topology.Algebra.Module.Orthogonal`, and the
-polynormable double-annihilator identity comes from `TauCeti.Analysis.LocallyConvex.Bipolar`.
-Over real or complex scalars, continuous annihilators distinguish norm closures, and a subspace
-is dense exactly when its annihilator is zero. The dual distance formula
-`Submodule.exists_dual_eq_infDist` applies without assuming the subspace is closed. A closed
-subspace whose annihilator is finite-dimensional has finite codimension
-(`Submodule.finiteDimensional_quotient_of_finiteDimensional_orthogonalBilin`). Dually, a
-finite-dimensional subspace of the strong dual is the continuous annihilator of its
+This file proves norm closedness for annihilators and preannihilators. The closure invariance of
+continuous annihilators comes from {module}`TauCeti.Topology.Algebra.Module.Orthogonal`, and the
+polynormable double-annihilator identity comes from
+{module}`TauCeti.Analysis.LocallyConvex.Bipolar`. Over real or complex scalars, continuous
+annihilators distinguish norm closures, and a subspace is dense exactly when its annihilator is
+zero. The dual distance formula {forward}`Submodule.exists_dual_eq_infDist` applies without assuming
+the subspace is closed. A closed subspace whose annihilator is finite-dimensional has finite
+codimension ({forward}`Submodule.finiteDimensional_quotient_of_finiteDimensional_orthogonalBilin`).
+Dually, a finite-dimensional subspace of the strong dual is the continuous annihilator of its
 preannihilator. In finite dimension, a functional vanishing on an intersection splits into
-functionals vanishing on the two subspaces (`Submodule.exists_add_eq_of_forall_mem_inf`).
-As an application, `ContinuousLinearMap.surjective_smul_add_apply_iff`
-characterizes surjectivity of `(τ, ξ) ↦ τ • w + H ξ` onto the dual of a finite-dimensional
-space for symmetric `H`. Over the real or complex field, a weak sum of a subfamily lies in
-the closed linear span of the family
-(`TauCeti.mem_topologicalClosure_span_range_of_forall_hasSum_indicator`).
+functionals vanishing on the two subspaces ({forward}`Submodule.exists_add_eq_of_forall_mem_inf`).
+As an application, {forward}`ContinuousLinearMap.surjective_smul_add_apply_iff` characterizes
+surjectivity of $`(\tau, \xi) \mapsto \tau \cdot w + H \xi` onto the dual of a finite-dimensional
+space for symmetric $`H`. Over the real or complex field, a weak sum of a subfamily lies in the
+closed linear span of the family
+({forward}`TauCeti.mem_topologicalClosure_span_range_of_forall_hasSum_indicator`).
 
 ## References
 
-* Megginson, *An Introduction to Banach Space Theory*, §2.6.
+* Megginson, _An Introduction to Banach Space Theory_, §2.6.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem isClosed_orthogonalBilin_topDualPairing_flip (S : Submodule 𝕜 E) :
   S.isClosed_orthogonalBilin _ fun x _ ↦ (ContinuousLinearMap.apply 𝕜 𝕜 x).continuous
 
 /-- A finite-dimensional subspace of the strong dual is the continuous annihilator of its
-preannihilator: the continuous form of `Subspace.dualCoannihilator_dualAnnihilator_eq`. -/
+preannihilator: the continuous form of {name}`Subspace.dualCoannihilator_dualAnnihilator_eq`. -/
 @[simp]
 theorem orthogonalBilin_orthogonalBilin_topDualPairing_flip_eq_of_finiteDimensional
     (G : Submodule 𝕜 (StrongDual 𝕜 E)) [FiniteDimensional 𝕜 G] :
@@ -148,7 +152,7 @@ theorem dense_iff_orthogonalBilin_topDualPairing_flip_eq_bot (S : Submodule 𝕜
     rw [← orthogonalBilin_orthogonalBilin_topDualPairing_eq_topologicalClosure S, h,
       Submodule.orthogonalBilin_bot]
 
-/-- **Finite codimension from a finite-dimensional annihilator.** A closed subspace whose
+/-- *Finite codimension from a finite-dimensional annihilator.* A closed subspace whose
 continuous annihilator is finite-dimensional has finite codimension: by the double-annihilator
 theorem it is the common kernel of the evaluations on the annihilator, so the quotient embeds in
 the dual of the annihilator. -/
@@ -181,8 +185,8 @@ namespace TauCeti
 variable {𝕜 ι E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- A weak sum of a subfamily lies in the norm closure of the linear span of the family: if
-`∑_{i ∈ A} f (u i)` sums to `f y` for every continuous functional `f`, then `y` lies in the closed
-linear span of the `u i`. -/
+$`\sum_{i \in A} f(u(i))` sums to $`f(y)` for every continuous functional $`f`, then {lean}`y` lies
+in the closed linear span of the $`u(i)`. -/
 theorem mem_topologicalClosure_span_range_of_forall_hasSum_indicator {u : ι → E} {A : Set ι}
     {y : E} (hy : ∀ f : StrongDual 𝕜 E, HasSum (fun i ↦ f (A.indicator u i)) (f y)) :
     y ∈ (Submodule.span 𝕜 (Set.range u)).topologicalClosure := by
@@ -202,9 +206,9 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [T2Space E] [FiniteDimensional 𝕜 E]
 
-/-- In finite dimension, a continuous linear functional `β` vanishing on `V ⊓ W` is the sum
-`ν + μ` of a continuous linear functional `ν` vanishing on `V` and one `μ` vanishing on `W`: the
-annihilator of an intersection is the sum of the annihilators. -/
+/-- In finite dimension, a continuous linear functional {lean}`β` vanishing on $`V \sqcap W` is the
+sum $`\nu + \mu` of a continuous linear functional $`\nu` vanishing on {lean}`V` and one $`\mu`
+vanishing on {lean}`W`: the annihilator of an intersection is the sum of the annihilators. -/
 theorem exists_add_eq_of_forall_mem_inf (V : Submodule 𝕜 E) {W : Submodule 𝕜 E} {β : StrongDual 𝕜 E}
     (hβ : ∀ a ∈ V ⊓ W, β a = 0) :
     ∃ ν μ : StrongDual 𝕜 E, (∀ a ∈ V, ν a = 0) ∧ (∀ a ∈ W, μ a = 0) ∧ ν + μ = β := by
@@ -225,11 +229,12 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- For a symmetric map `H : E → E*` and a functional `w` on a finite-dimensional space, the map
-`(τ, ξ) ↦ τ • w + H ξ` from `𝕜 × E` to the dual of `E` is onto exactly when no nonzero vector lies
-in the kernels of both `H` and `w`. By symmetry the vectors annihilating the range of this map are
-those killed by both `H` and `w`, and a subspace of the dual with no nonzero annihilating vector is
-the whole dual. For `H` the Hessian of a function and `w` the parameter derivative of the
+/-- For a symmetric map $`H : E \to E^*` and a functional {lean}`w` on a finite-dimensional space,
+the map $`(\tau, \xi) \mapsto \tau \cdot w + H \xi` from $`\mathbb{k} \times E` to the dual of
+{lean}`E` is onto exactly when no nonzero vector lies in the kernels of both {lean}`H` and
+{lean}`w`. By symmetry the vectors annihilating the range of this map are those killed by both
+{lean}`H` and {lean}`w`, and a subspace of the dual with no nonzero annihilating vector is the whole
+dual. For {lean}`H` the Hessian of a function and {lean}`w` the parameter derivative of the
 differential, this is the transversality condition of a one-parameter family of functions. -/
 theorem surjective_smul_add_apply_iff {H : E →L[𝕜] StrongDual 𝕜 E} (hH : ∀ u v, H u v = H v u)
     (w : StrongDual 𝕜 E) :

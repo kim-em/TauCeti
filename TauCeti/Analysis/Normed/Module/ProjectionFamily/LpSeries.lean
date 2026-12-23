@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Unconditional
 
+set_option doc.verso true
+
 /-!
 # Randomized projection series in Bochner spaces
 
 An unconditional projection decomposition remains unconditionally convergent after its
-components are multiplied by scalar random variables dominated by a common `Lᵖ` function.
-Two-sided bounds on the finite randomized sums pass to the resulting Bochner `Lᵖ` sum
+components are multiplied by scalar random variables dominated by a common $`L^p` function.
+Two-sided bounds on the finite randomized sums pass to the resulting Bochner $`L^p` sum
 without changing either constant.
 
 On a probability space the majorant can be the constant one, covering independent real
@@ -22,7 +24,7 @@ the convergence argument; it enters when establishing the finite randomized boun
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, Theorem 4.1.14, pp. 277–279.
 -/
 
@@ -41,7 +43,7 @@ variable {ι Ω 𝕜 E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {p : ℝ�
 
 /-- Randomized finite projection bounds pass to an unconditionally convergent Bochner
 series with exactly the same upper and lower constants. The scalar multipliers may be
-arbitrarily dependent and need only admit a common `Lᵖ` majorant. Bounds need only
+arbitrarily dependent and need only admit a common $`L^p` majorant. Bounds need only
 hold along a family of finite sets tending to include every finite subset. -/
 theorem exists_hasSum_compLp_toSpanSingleton (hD : D.Unconditional)
     {κ : Type*} {l : Filter κ} [NeBot l] (s : κ → Finset ι) (hs : Tendsto s l atTop)

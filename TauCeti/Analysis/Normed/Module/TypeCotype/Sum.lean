@@ -11,18 +11,20 @@ public import TauCeti.Probability.Distributions.Steinhaus.Moment
 public import TauCeti.MeasureTheory.Function.Lp.PiLp
 import TauCeti.Analysis.Normed.Lp.PiLp.ExponentComparison
 
+set_option doc.verso true
+
 /-!
 # Sharp type constants of finite scalar ℓ¹ spaces
 
-For `1 ≤ p ≤ 2`, the optimal type multiplier of scalar `ℓ¹` in dimension `N ≥ 1`
-at moment `p` is `N ^ (1 - 1 / p)`. This holds for real signs over either scalar
+For $`1 \le p \le 2`, the optimal type multiplier of scalar $`\mathcal{l}^1` in dimension $`N \ge 1`
+at moment $`p` is $`N^{1 - 1 / p}`. This holds for real signs over either scalar
 field and for uniform complex phases. Coordinate vectors attain the bound.
 These sharp constants obstruct uniform containment of finite ℓ¹ spaces in a
 space with nontrivial type.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 59–62.
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti
 variable {ι κ 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [RCLike 𝕜]
 
 /-- The sharp upper type estimate for finite scalar ℓ¹, with real signs and matching
-moment `1 ≤ p ≤ 2`, over either real or complex scalars. -/
+moment $`1 \le p \le 2`, over either real or complex scalars. -/
 theorem rademacherMoment_piLp_one_le {p : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2)
     (x : ι → PiLp 1 (fun _ : κ ↦ 𝕜)) :
     rademacherMoment p x ≤ (Fintype.card κ : ℝ) ^ (1 - 1 / p) *
@@ -139,8 +141,9 @@ theorem steinhausMoment_piLp_one_single {p : ℝ} (hp : 0 < p) (N : ℕ) :
   rw [steinhausMoment_def, heq, eLpNorm_const' _ (by positivity) ENNReal.ofReal_ne_top]
   simp
 
-/-- The family of coordinate vectors of scalar `ℓ^q`, measured in `ℓᵖ` over the index,
-has norm `(card κ) ^ (1 / p)` for every positive real exponent `p`. -/
+/-- The family of coordinate vectors of scalar $`\mathcal{l}^q`, measured in $`\mathcal{l}^p` over
+the index, has norm $`(\operatorname{card} \kappa)^{1 / p}` for every positive real exponent
+{lean}`p`. -/
 theorem norm_toLp_piLp_single_one [DecidableEq κ] {p : ℝ} (hp : 0 < p) (q : ℝ≥0∞)
     [Fact (1 ≤ q)] :
     ‖WithLp.toLp (.ofReal p)
@@ -150,7 +153,7 @@ theorem norm_toLp_piLp_single_one [DecidableEq κ] {p : ℝ} (hp : 0 < p) (q : �
     (by simpa only [ENNReal.toReal_ofReal hp.le] using hp), ENNReal.toReal_ofReal hp.le]
 
 /-- The sharpness step shared by the sign and phase characterizations: if the
-coordinate vectors force `N ≤ C * N ^ (1 / p)`, then `N ^ (1 - 1 / p) ≤ C`. -/
+coordinate vectors force $`N \le C \cdot N^{1 / p}`, then $`N^{1 - 1 / p} \le C`. -/
 private theorem rpow_one_sub_one_div_le_of_le_mul_norm_single {p C : ℝ} (hp : 0 < p)
     {N : ℕ} (hN : 0 < N)
     (h : (N : ℝ) ≤ C * ‖WithLp.toLp (.ofReal p)
@@ -161,7 +164,7 @@ private theorem rpow_one_sub_one_div_le_of_le_mul_norm_single {p C : ℝ} (hp : 
   rwa [Real.rpow_sub hN₀, Real.rpow_one, div_le_iff₀ (Real.rpow_pos_of_pos hN₀ _)]
 
 /-- For nonzero dimension, a real-sign type multiplier at matching moment
-`1 ≤ p ≤ 2` works at every length exactly when it is at least `N ^ (1 - 1 / p)`. -/
+$`1 \le p \le 2` works at every length exactly when it is at least $`N^{1 - 1 / p}`. -/
 theorem forall_rademacherMoment_piLp_one_le_iff {p C : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2)
     {N : ℕ} (hN : 0 < N) :
     (∀ n (x : Fin n → PiLp 1 (fun _ : Fin N ↦ 𝕜)),
@@ -179,7 +182,7 @@ theorem forall_rademacherMoment_piLp_one_le_iff {p C : ℝ} (hp : 1 ≤ p) (hp�
       (by simpa only [Fintype.card_fin] using mul_le_mul_of_nonneg_right h (norm_nonneg _))
 
 /-- For nonzero dimension, a phase type multiplier at matching moment
-`1 ≤ p ≤ 2` works at every length exactly when it is at least `N ^ (1 - 1 / p)`. -/
+$`1 \le p \le 2` works at every length exactly when it is at least $`N^{1 - 1 / p}`. -/
 theorem forall_steinhausMoment_piLp_one_le_iff {p C : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2)
     {N : ℕ} (hN : 0 < N) :
     (∀ n (x : Fin n → PiLp 1 (fun _ : Fin N ↦ ℂ)),

@@ -13,22 +13,23 @@ import TauCeti.Analysis.Normed.Module.UMD.DirectSum
 import TauCeti.Analysis.Normed.Module.UMD.Hilbert
 import TauCeti.Analysis.Normed.Module.UMD.ChangeExponent.Basic
 
+set_option doc.verso true
+
 /-!
 # Upper UMD bounds for iterated mixed norms
 
-The iteration `X ↦ ℓ^p_2(ℓ^q_2(X))` embeds, after changing its norm, into a fixed ℓᵖ
-sequence space. At depth `n` its UMD constant at any outer exponent `r` is at most
-`2 ^ (n * |1 / p.toReal - 1 / q.toReal|)` times the UMD constant of that sequence
-space. For `1 < p < ∞` and `1 ≤ q ≤ ∞`, every finite iterate starting from the real
-or complex scalar field is UMD at every real outer exponent greater than one.
-On the diagonal the bound
-is uniform in the depth.
+The iteration $`X \mapsto \mathcal{l}^p_2(\mathcal{l}^q_2(X))` embeds, after changing its norm, into
+a fixed ℓᵖ sequence space. At depth $`n` its UMD constant at any outer exponent $`r` is at most
+$`2^{n \cdot \left|1/p - 1/q\right|}` times the UMD constant of that sequence space. For
+$`1 < p < \infty` and $`1 \le q \le \infty`, every finite iterate starting from the real or complex
+scalar field is UMD at every real outer exponent greater than one. On the diagonal the bound is
+uniform in the depth.
 
 ## References
 
-* Y. Qiu, *On the UMD constants for a class of iterated L^p(L^q) spaces*,
+* Y. Qiu, _On the UMD constants for a class of iterated L^p(L^q) spaces_,
   J. Funct. Anal. 263 (2012), 2409–2429, Proposition 3.11.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 318–319.
 -/
 
@@ -43,7 +44,7 @@ variable {𝕜 E : Type*} [NormedField 𝕜]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {r : ℝ≥0∞} {C : ℝ≥0}
 
 /-- A cube bound on a fixed ℓᵖ sequence space controls every finite binary mixed-norm
-iterate, with distortion `2 ^ (n * |1 / p.toReal - 1 / q.toReal|)`.
+iterate, with distortion $`2^{n \cdot \left|1/p - 1/q\right|}`.
 The outer test exponent and normed scalar field are arbitrary, and the fibre need
 not be complete. -/
 theorem CubeBound.qiuIterate (hC : CubeBound 𝕜 (lp (fun _ : ℕ ↦ E) p) r C) (n : ℕ) :
@@ -90,7 +91,7 @@ theorem beta_qiuIterate_le (n : ℕ) :
       (mul_nonneg (Nat.cast_nonneg n) (abs_nonneg _)),
     ENNReal.coe_ofNat, ENNReal.coe_toNNReal ht] using h
 
-/-- For `1 < p < ∞` and `1 ≤ q ≤ ∞`, every finite iterate starting from the real or
+/-- For $`1 < p < \infty` and $`1 \le q \le \infty`, every finite iterate starting from the real or
 complex scalar field has finite UMD constant at every real outer exponent greater than one. -/
 theorem beta_qiuIterate_ne_top {𝕜 : Type*} [RCLike 𝕜]
     (hp : 1 < p) (hptop : p ≠ ∞) {r : ℝ} (hr : 1 < r) (n : ℕ) :

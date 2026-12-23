@@ -15,6 +15,8 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Basic.ENNReal.Approximation
 import TauCeti.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # UMD cube bounds on general filtrations
 
@@ -30,9 +32,9 @@ Shifting time gives the same phase bound on every finite integer-time window.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2 and 4.5, pp. 281–285 and 329–336.
-* The Tau Ceti contributors, [Earlier general-filtration transfer]
+* The Tau Ceti contributors, \[Earlier general-filtration transfer\]
   (https://github.com/TauCetiProject/TauCeti/pull/59738), source of the envelope and
   simple-approximation proof strategy.
 -/

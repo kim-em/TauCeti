@@ -11,35 +11,39 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krein–Šmulian theorem
 
-The **Krein–Šmulian theorem** says that a convex subset `C` of the dual of a Banach space `E` is
+The *Krein–Šmulian theorem* says that a convex subset $`C` of the dual of a Banach space $`E` is
 weak-star closed as soon as its intersection with every closed ball centred at zero is weak-star
 closed. For a linear subspace it suffices that its intersection with the closed unit ball is
 weak-star closed.
 
-The heart of the theorem is a separation statement: if `C` is convex, has weak-star closed
-bounded slices, and avoids the closed ball of radius `r > 0`, then a single point `x` of `E`
-satisfies `1 ≤ re (f x)` for every `f ∈ C`, so that the weak-star continuous functional of
-evaluation at `x` separates `C` from zero.
+The heart of the theorem is a separation statement: if $`C` is convex, has weak-star closed bounded
+slices, and avoids the closed ball of radius $`r > 0`, then a single point $`x` of $`E` satisfies
+$`1 \le \operatorname{re}(f(x))` for every $`f \in C`, so that the weak-star continuous functional
+of evaluation at $`x` separates $`C` from zero.
 
 ## Main results
 
-* `IsCompact.exists_finset_forall_one_lt_re_apply`: finitely many points of norm at most `ρ⁻¹`
-  push a weak-star compact set of functionals of norm greater than `ρ` above the real level one.
-* `Convex.exists_forall_one_le_re_apply_of_tendsto`: if every functional in a convex set reaches
-  real level one somewhere along a null family of points of a Banach space, a single point does
-  it for all of them.
-* `Convex.exists_forall_one_le_re_apply`: the separation statement above.
-* `Convex.isClosed_iff_forall_isClosed_inter_closedBall`: the Krein–Šmulian theorem.
-* `Submodule.isClosed_iff_isClosed_inter_closedBall_zero_one`: its form for subspaces.
+* {forward}`IsCompact.exists_finset_forall_one_lt_re_apply`: finitely many points of norm at most
+  $`\rho^{-1}` push a weak-star compact set of functionals of norm greater than $`\rho` above the
+  real level one.
+* {forward}`Convex.exists_forall_one_le_re_apply_of_tendsto`: if every functional in a convex set
+  reaches real level one somewhere along a null family of points of a Banach space, a single point
+  does it for all of them.
+* {forward}`Convex.exists_forall_one_le_re_apply`: the separation statement above.
+* {forward}`Convex.isClosed_iff_forall_isClosed_inter_closedBall`: the Krein–Šmulian theorem.
+* {forward}`Submodule.isClosed_iff_isClosed_inter_closedBall_zero_one`: its form for subspaces.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Theorem 2.7.11.
-* J. B. Conway, *A Course in Functional Analysis*, Theorem V.12.1.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Theorem 2.7.11.
+* J. B. Conway, _A Course in Functional Analysis_, Theorem V.12.1.
 -/
 
 public section
@@ -51,8 +55,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 
 
 namespace IsCompact
 
-/-- A weak-star compact set of functionals of norm greater than `ρ > 0` is pushed above the real
-level one by finitely many points of norm at most `ρ⁻¹`. -/
+/-- A weak-star compact set of functionals of norm greater than $`\rho > 0` is pushed above the real
+level one by finitely many points of norm at most $`\rho^{-1}`. -/
 theorem exists_finset_forall_one_lt_re_apply {S : Set (WeakDual 𝕜 E)} (hS : IsCompact S)
     {ρ : ℝ} (hρ : 0 < ρ) (hSρ : ∀ f ∈ S, ρ < ‖toStrongDual f‖) :
     ∃ F : Finset E, (∀ x ∈ F, ‖x‖ ≤ ρ⁻¹) ∧ ∀ f ∈ S, ∃ x ∈ F, 1 < re (f x) := by
@@ -76,9 +80,9 @@ theorem exists_finset_forall_one_lt_re_apply {S : Set (WeakDual 𝕜 E)} (hS : I
 
 end IsCompact
 
-/-- For a set `C` of functionals with weak-star closed bounded slices, all of norm greater than
-`r > 0`, there are finite sets `D n` of points of norm at most `(r * (n + 1))⁻¹` such that every
-`f ∈ C` has real part greater than one at a point of some `D n`. -/
+/-- For a set {lean}`C` of functionals with weak-star closed bounded slices, all of norm greater
+than $`r > 0`, there are finite sets $`D(n)` of points of norm at most $`(r \cdot (n + 1))^{-1}`
+such that every $`f \in C` has real part greater than one at a point of some $`D(n)`. -/
 private theorem exists_seq_finset_forall_one_lt_re_apply {C : Set (WeakDual 𝕜 E)}
     (hCR : ∀ R, IsClosed (C ∩ toStrongDual ⁻¹' closedBall 0 R)) {r : ℝ} (hr : 0 < r)
     (hCr : ∀ f ∈ C, r < ‖toStrongDual f‖) :
@@ -136,7 +140,7 @@ private theorem exists_seq_finset_forall_one_lt_re_apply {C : Set (WeakDual 𝕜
     nlinarith
   exact (hA n x hx).imp fun m hm ↦ ⟨x, hm, hfx⟩
 
-/-- Translating a set of functionals with weak-star closed bounded slices by `f₀` gives a set
+/-- Translating a set of functionals with weak-star closed bounded slices by {lean}`f₀` gives a set
 which again has weak-star closed bounded slices. -/
 private theorem isClosed_inter_closedBall_preimage_add {C : Set (WeakDual 𝕜 E)}
     (hCR : ∀ R, IsClosed (C ∩ toStrongDual ⁻¹' closedBall 0 R)) (f₀ : WeakDual 𝕜 E) (R : ℝ) :
@@ -152,9 +156,9 @@ private theorem isClosed_inter_closedBall_preimage_add {C : Set (WeakDual 𝕜 E
   rw [this]
   exact ((hCR _).inter (isClosed_closedBall _ R)).preimage (continuous_const_add f₀)
 
-/-- If the intersection of a set `C` of functionals with the closed unit ball is weak-star closed
-and `C` does not contain zero, then the norms of the elements of `C` are bounded below by some
-`ε > 0`. -/
+/-- If the intersection of a set {lean}`C` of functionals with the closed unit ball is weak-star
+closed and {lean}`C` does not contain zero, then the norms of the elements of {lean}`C` are bounded
+below by some $`\varepsilon > 0`. -/
 private theorem exists_pos_forall_lt_norm_of_isClosed_inter_closedBall {C : Set (WeakDual 𝕜 E)}
     (hC : IsClosed (C ∩ toStrongDual ⁻¹' closedBall 0 1)) (h0 : (0 : WeakDual 𝕜 E) ∉ C) :
     ∃ ε > 0, ∀ g ∈ C, ε < ‖toStrongDual g‖ := by
@@ -171,9 +175,9 @@ private theorem exists_pos_forall_lt_norm_of_isClosed_inter_closedBall {C : Set 
 
 namespace Convex
 
-/-- If every functional in a convex set `C` has real part at least one somewhere along a null
-family `v` of points of a Banach space, then evaluation at a single point `x` satisfies
-`1 ≤ re (f x)` for all `f ∈ C`. -/
+/-- If every functional in a convex set {lean}`C` has real part at least one somewhere along a null
+family {lean}`v` of points of a Banach space, then evaluation at a single point $`x` satisfies
+$`1 \le \operatorname{re}(f(x))` for all $`f \in C`. -/
 theorem exists_forall_one_le_re_apply_of_tendsto [CompleteSpace E] {C : Set (WeakDual 𝕜 E)}
     (hC : Convex ℝ C) {ι : Type*} {v : ι → E} (hv : Tendsto v cofinite (𝓝 0))
     (hCv : ∀ f ∈ C, ∃ i, 1 ≤ re (f (v i))) :
@@ -214,10 +218,10 @@ theorem exists_forall_one_le_re_apply_of_tendsto [CompleteSpace E] {C : Set (Wea
     hx _ (T f) fun i ↦ by rw [hT, toStrongDual_apply], le_inv_mul_iff₀ hu, mul_one]
   exact hΛC _ ⟨f, hfC, rfl⟩
 
-/-- **Separation lemma of the Krein–Šmulian theorem.** Let `C` be a convex set of functionals on
+/-- *Separation lemma of the Krein–Šmulian theorem.* Let {lean}`C` be a convex set of functionals on
 a Banach space whose intersection with every closed ball centred at zero is weak-star closed. If
-every element of `C` has norm greater than some `r > 0`, then evaluation at a single point `x`
-separates `C` from zero: `1 ≤ re (f x)` for every `f ∈ C`. -/
+every element of {lean}`C` has norm greater than some $`r > 0`, then evaluation at a single point
+$`x` separates {lean}`C` from zero: $`1 \le \operatorname{re}(f(x))` for every $`f \in C`. -/
 theorem exists_forall_one_le_re_apply [CompleteSpace E] {C : Set (WeakDual 𝕜 E)}
     (hC : Convex ℝ C) (hCR : ∀ R, IsClosed (C ∩ toStrongDual ⁻¹' closedBall 0 R)) {r : ℝ}
     (hr : 0 < r) (hCr : ∀ f ∈ C, r < ‖toStrongDual f‖) :
@@ -246,7 +250,7 @@ theorem exists_forall_one_le_re_apply [CompleteSpace E] {C : Set (WeakDual 𝕜 
     refine ⟨⟨n, (D n).equivFin ⟨x, hx⟩⟩, ?_⟩
     simpa [v] using hfx.le
 
-/-- **Krein–Šmulian theorem.** A convex subset of the dual of a Banach space is weak-star closed if
+/-- *Krein–Šmulian theorem.* A convex subset of the dual of a Banach space is weak-star closed if
 and only if its intersection with every closed ball centred at zero is weak-star closed. -/
 theorem isClosed_iff_forall_isClosed_inter_closedBall [CompleteSpace E] {C : Set (WeakDual 𝕜 E)}
     (hC : Convex ℝ C) :
@@ -279,7 +283,7 @@ end Convex
 
 namespace Submodule
 
-/-- **Krein–Šmulian theorem for subspaces.** A subspace of the dual of a Banach space is weak-star
+/-- *Krein–Šmulian theorem for subspaces.* A subspace of the dual of a Banach space is weak-star
 closed if and only if its intersection with the closed unit ball is weak-star closed. -/
 theorem isClosed_iff_isClosed_inter_closedBall_zero_one [CompleteSpace E]
     (G : Submodule 𝕜 (WeakDual 𝕜 E)) :

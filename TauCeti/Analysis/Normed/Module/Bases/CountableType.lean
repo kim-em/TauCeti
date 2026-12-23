@@ -17,74 +17,84 @@ import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.Analysis.Normed.Module.FiniteDimension.Closedness
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.Span.NatIndexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `t`-orthogonal bases and subspaces of normed spaces of countable type
+# $`t`-orthogonal bases and subspaces of normed spaces of countable type
 
-Let `K` be a complete normed field and `E` an ultrametric seminormed `K`-space. The space `E` is
-*of countable type* if some sequence `v : ℕ → E` has dense span. Over a field whose value group is
-not discrete, such a space need not have an orthogonal basis, but for every `t < 1` it has a
-`t`-orthogonal one. This file constructs these bases by an approximate Gram–Schmidt process, and
-derives finite-dimensional relative approximation and countable-type inheritance for subspaces over
-any complete normed field (trivially normed or not). The operator-norm results (norming functionals,
-almost-contractive projections, bounded extensions, and `SeparatingDual`) assume a complete
-nontrivially normed field and a normed space.
+Let $`K` be a complete normed field and $`E` an ultrametric seminormed $`K`-space. The space $`E` is
+_of countable type_ if some sequence $`v : \mathbb{N} \to E` has dense span. Over a field whose
+value group is not discrete, such a space need not have an orthogonal basis, but for every $`t < 1`
+it has a $`t`-orthogonal one. This file constructs these bases by an approximate Gram–Schmidt
+process, and derives finite-dimensional relative approximation and countable-type inheritance for
+subspaces over any complete normed field (trivially normed or not). The operator-norm results
+(norming functionals, almost-contractive projections, bounded extensions, and
+{name}`SeparatingDual`) assume a complete nontrivially normed field and a normed space.
 
-* `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`: every sequence `w : ℕ → E` can be
-  replaced by a `t`-orthogonal sequence `e` with the same initial spans,
-  `span (e '' Iio n) = span (w '' Iio n)`. The vector `e n` is `w n` minus an almost best
-  approximation of `w n` in the span of the previous vectors (`TauCeti.riesz_lemma_translate`);
-  the losses at the successive steps are chosen with product at least `t`. This holds in any
-  ultrametric seminormed space over any complete normed field, trivially normed or not.
-* `TauCeti.exists_isTOrthogonalBasis_of_dense_span`: an ultrametric seminormed space of countable
-  type over any complete normed field has a `t`-orthogonal basis indexed by a set of natural
-  numbers.
-* `TauCeti.exists_basis_isTOrthogonalFamily`: a finite-dimensional ultrametric seminormed space
-  over any complete normed field has a `t`-orthogonal basis in the sense of `Module.Basis`, indexed
-  by `Fin (finrank K E)`.
-* `TauCeti.exists_strongDual_apply_eq_one_of_finiteDimensional`: for a nonzero vector `x` of a
-  finite-dimensional space and `c > 1`, some continuous linear functional sends `x` to `1` and has
-  norm at most `c * ‖x‖⁻¹`.
-* `Submodule.exists_projection_norm_le_of_finiteDimensional_quotient` and
-  `Submodule.exists_projection_norm_le`: a closed subspace of finite codimension (in particular,
-  any subspace of a finite-dimensional space) is the range of a continuous linear projection of
-  norm at most `c`, for any `c > 1`.
-* `Submodule.exists_linearMap_comp_subtype_eq_norm_le`: any continuous linear map `φ` from a closed
-  subspace `D` into a seminormed space extends to a linear map `ψ` on `E` satisfying
-  `‖ψ x‖ ≤ c * ‖φ‖ * ‖x‖` on `D ⊔ G` for any finite-dimensional subspace `G` and `c > 1`.
-* `TauCeti.exists_isTOrthogonalBasis_nat_of_dense_span`: an infinite-dimensional ultrametric
-  seminormed space of countable type over any complete normed field has a `t`-orthogonal basis
-  indexed by `ℕ`; in a seminormed space that is not `T0Space`, the family may repeat a nonzero
-  vector of norm zero and need not be injective or linearly independent.
-* `Submodule.exists_finiteDimensional_le_infDist_le`: for a closed subspace `D`, a
-  finite-dimensional subspace `G` and `c > 1`, some finite-dimensional `W ≤ D` satisfies
-  `infDist g W ≤ c * infDist g D` for every `g ∈ G`. The subspace `W` is cut out of `D` by lifts
-  of a `t`-orthogonal basis of the image of `G` in `E ⧸ D`.
-* `Submodule.exists_dense_span_of_dense_span`: every subspace of an ultrametric seminormed space
-  of countable type over any complete normed field, closed or not, is of countable type. The
-  approximation theorem is applied to the closed subspace `closure D`: the finite-dimensional
-  subspaces `W ≤ closure D` attached to the initial spans of a densely spanning sequence together
-  span a dense subspace of `closure D`, and each of their countably many spanning vectors is then
-  replaced by a sequence in `D` converging to it.
-* `TauCeti.separatingDual_of_dense_span` and `Submodule.separatingDual_span_of_countable`: the
-  coordinate functionals of a `t`-orthogonal basis separate points on any ultrametric normed space
-  of countable type, and in particular on the span of any countable set.
-* `TauCeti.exists_bounded_dual_ne_zero_of_dense_span` and
-  `Submodule.exists_bounded_dual_ne_zero_span_of_countable`: the uniform bounded-functional
-  separation statement valid over any complete normed field `K`, whether trivially or nontrivially
-  normed (using open-ball submodules `{y | ‖y‖ < ‖x‖}` when `K` has the trivial norm).
+* {forward}`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`: every sequence
+  $`w : \mathbb{N} \to E` can be replaced by a $`t`-orthogonal sequence $`e` with the same initial
+  spans,
+  $`\operatorname{span}(e(\operatorname{Iio}(n))) = \operatorname{span}(w(\operatorname{Iio}(n)))`.
+  The vector $`e(n)` is $`w(n)` minus an almost best approximation of $`w(n)` in the span of the
+  previous vectors ({name}`TauCeti.riesz_lemma_translate`); the losses at the successive steps are
+  chosen with product at least $`t`. This holds in any ultrametric seminormed space over any
+  complete normed field, trivially normed or not.
+* {forward}`TauCeti.exists_isTOrthogonalBasis_of_dense_span`: an ultrametric seminormed space of
+  countable type over any complete normed field has a $`t`-orthogonal basis indexed by a set of
+  natural numbers.
+* {forward}`TauCeti.exists_basis_isTOrthogonalFamily`: a finite-dimensional ultrametric seminormed
+  space over any complete normed field has a $`t`-orthogonal basis in the sense of
+  {name}`Module.Basis`, indexed by $`\operatorname{Fin}(\operatorname{finrank}(K, E))`.
+* {forward}`TauCeti.exists_strongDual_apply_eq_one_of_finiteDimensional`: for a nonzero vector $`x`
+  of a finite-dimensional space and $`c > 1`, some continuous linear functional sends $`x` to $`1`
+  and has norm at most $`c \cdot \|x\|^{-1}`.
+* {forward}`Submodule.exists_projection_norm_le_of_finiteDimensional_quotient` and
+  {forward}`Submodule.exists_projection_norm_le`: a closed subspace of finite codimension (in
+  particular, any subspace of a finite-dimensional space) is the range of a continuous linear
+  projection of norm at most $`c`, for any $`c > 1`.
+* {forward}`Submodule.exists_linearMap_comp_subtype_eq_norm_le`: any continuous linear map
+  $`\varphi` from a closed subspace $`D` into a seminormed space extends to a linear map $`\psi` on
+  $`E` satisfying $`\|\psi(x)\| \le c \cdot \|\varphi\| \cdot \|x\|` on $`D \sqcup G` for any
+  finite-dimensional subspace $`G` and $`c > 1`.
+* {forward}`TauCeti.exists_isTOrthogonalBasis_nat_of_dense_span`: an infinite-dimensional
+  ultrametric seminormed space of countable type over any complete normed field has a
+  $`t`-orthogonal basis indexed by $`\mathbb{N}`; in a seminormed space that is not {name}`T0Space`,
+  the family may repeat a nonzero vector of norm zero and need not be injective or linearly
+  independent.
+* {forward}`Submodule.exists_finiteDimensional_le_infDist_le`: for a closed subspace $`D`, a
+  finite-dimensional subspace $`G` and $`c > 1`, some finite-dimensional $`W \le D` satisfies
+  $`\operatorname{infDist}(g, W) \le c \cdot \operatorname{infDist}(g, D)` for every $`g \in G`. The
+  subspace $`W` is cut out of $`D` by lifts of a $`t`-orthogonal basis of the image of $`G` in
+  $`E / D`.
+* {forward}`Submodule.exists_dense_span_of_dense_span`: every subspace of an ultrametric seminormed
+  space of countable type over any complete normed field, closed or not, is of countable type. The
+  approximation theorem is applied to the closed subspace $`\operatorname{closure}(D)`: the
+  finite-dimensional subspaces $`W \le \operatorname{closure}(D)` attached to the initial spans of a
+  densely spanning sequence together span a dense subspace of $`\operatorname{closure}(D)`, and each
+  of their countably many spanning vectors is then replaced by a sequence in $`D` converging to it.
+* {forward}`TauCeti.separatingDual_of_dense_span` and
+  {forward}`Submodule.separatingDual_span_of_countable`: the coordinate functionals of a
+  $`t`-orthogonal basis separate points on any ultrametric normed space of countable type, and in
+  particular on the span of any countable set.
+* {forward}`TauCeti.exists_bounded_dual_ne_zero_of_dense_span` and
+  {forward}`Submodule.exists_bounded_dual_ne_zero_span_of_countable`: the uniform bounded-functional
+  separation statement valid over any complete normed field $`K`, whether trivially or nontrivially
+  normed (using open-ball submodules $`\{y \mid \|y\| < \|x\|\}` when $`K` has the trivial norm).
 
-Neither a discrete valuation nor completeness of `E` is needed: the Gram–Schmidt construction
-uses the normed space `SeparationQuotient E`, where the images of the finite-dimensional initial
-spans are closed over any complete normed field by `Submodule.isClosed_of_finiteDimensional'`
-(see `TauCeti.Analysis.Normed.Module.FiniteDimension.Closedness`), to choose approximants, lifts
-them back to the original initial spans, and applies the orthogonality criterion directly in `E`.
-The constant `c` in the approximation theorem does not depend on `G`; this uniformity is what
-lets the subspaces `W` attached to the increasing initial spans together span a dense subspace of
-the closure of `D`. Quotients of spaces of countable type are of countable type by
-`DenseRange.dense_span_range_comp`, applied to the quotient map.
-Together with `TauCeti.IsTOrthogonalBasis.toUnconditionalSchauderBasis`, these bases give the
-coordinates in which Banach spaces of countable type are compared with `C₀(ℕ, K)`.
+Neither a discrete valuation nor completeness of $`E` is needed: the Gram–Schmidt construction uses
+the normed space {name}`SeparationQuotient` $`E`, where the images of the finite-dimensional initial
+spans are closed over any complete normed field by {name}`Submodule.isClosed_of_finiteDimensional'`
+(see {module}`TauCeti.Analysis.Normed.Module.FiniteDimension.Closedness`), to choose approximants,
+lifts them back to the original initial spans, and applies the orthogonality criterion directly in
+$`E`. The constant $`c` in the approximation theorem does not depend on $`G`; this uniformity is
+what lets the subspaces $`W` attached to the increasing initial spans together span a dense subspace
+of the closure of $`D`. Quotients of spaces of countable type are of countable type by
+{name (scope := "TauCeti.Topology.Algebra.Module.Span")}`DenseRange.dense_span_range_comp`, applied
+to the quotient map. Together with {name}`TauCeti.IsTOrthogonalBasis.toUnconditionalSchauderBasis`,
+these bases give the coordinates in which Banach spaces of countable type are compared with
+$`C_0(\mathbb{N}, K)`.
 
 ## References
 
@@ -105,9 +115,11 @@ section Seminormed
 variable {K E : Type*} [NormedField K] [CompleteSpace K]
   [SeminormedAddCommGroup E] [NormedSpace K E] [IsUltrametricDist E]
 
-/-- **Approximate Gram–Schmidt process**: over a complete normed field, every sequence `w` in an
-ultrametric seminormed space can be replaced, for each `t < 1`, by a `t`-orthogonal sequence `e`
-with the same initial spans: `span K (e '' Iio n) = span K (w '' Iio n)` for every `n`. -/
+/-- *Approximate Gram–Schmidt process*: over a complete normed field, every sequence {lean}`w` in an
+ultrametric seminormed space can be replaced, for each $`t < 1`, by a {lean}`t`-orthogonal sequence
+$`e` with the same initial spans:
+$`\operatorname{span}_K(e(\operatorname{Iio}(n))) = \operatorname{span}_K(w(\operatorname{Iio}(n)))`
+for every $`n`. -/
 theorem exists_isTOrthogonalFamily_span_image_Iio_eq (w : ℕ → E) {t : ℝ≥0} (ht : t < 1) :
     ∃ e : ℕ → E, IsTOrthogonalFamily K t e ∧
       ∀ n, span K (e '' Iio n) = span K (w '' Iio n) := by
@@ -155,9 +167,10 @@ theorem exists_isTOrthogonalFamily_span_image_Iio_eq (w : ℕ → E) {t : ℝ≥
   exact (mul_le_mul_of_nonneg_right (hT' _).2.1 zero_le).trans
     (isTOrthogonalFamily_def.1 (key _) (s.subtype (· ∈ Iio (s.sup id + 1))) fun i ↦ a i)
 
-/-- **`t`-orthogonal bases of spaces of countable type**: over a complete normed field, if a
-sequence `v` has dense span in an ultrametric seminormed space `E`, then for every `t < 1` the
-space `E` has a `t`-orthogonal basis indexed by a set of natural numbers. -/
+/-- *{lean}`t`-orthogonal bases of spaces of countable type*: over a complete normed field, if a
+sequence {lean}`v` has dense span in an ultrametric seminormed space {lean}`E`, then for every
+$`t < 1` the space {lean}`E` has a {lean}`t`-orthogonal basis indexed by a set of natural numbers.
+-/
 theorem exists_isTOrthogonalBasis_of_dense_span {v : ℕ → E}
     (hv : Dense (span K (range v) : Set E)) {t : ℝ≥0} (ht : t < 1) :
     ∃ (S : Set ℕ) (e : S → E), IsTOrthogonalBasis K t e := by
@@ -182,9 +195,9 @@ theorem exists_isTOrthogonalBasis_of_dense_span {v : ℕ → E}
   rw [this]
   exact hv
 
-/-- **`t`-orthogonal bases of finite-dimensional spaces**: over a complete normed field, a
-finite-dimensional ultrametric seminormed space has, for every `t < 1`, a basis indexed by
-`Fin (finrank K E)` which is a `t`-orthogonal family. -/
+/-- *{lean}`t`-orthogonal bases of finite-dimensional spaces*: over a complete normed field, a
+finite-dimensional ultrametric seminormed space has, for every $`t < 1`, a basis indexed by
+$`\operatorname{Fin}(\operatorname{finrank}(K, E))` which is a {lean}`t`-orthogonal family. -/
 theorem exists_basis_isTOrthogonalFamily [FiniteDimensional K E] {t : ℝ≥0} (ht : t < 1) :
     ∃ b : Module.Basis (Fin (Module.finrank K E)) K E, IsTOrthogonalFamily K t b := by
   set d := Module.finrank K E
@@ -211,10 +224,10 @@ section NontriviallyNormed
 variable {K E : Type*} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E]
   [CompleteSpace K] [IsUltrametricDist E]
 
-/-- **Almost-norming functionals in finite dimensions**: over a complete nontrivially normed field,
-for every nonzero vector `x` of a finite-dimensional ultrametric normed space `E` and every `c > 1`,
-there is a continuous linear functional `φ : StrongDual K E` with `φ x = 1` and
-`‖φ‖ ≤ c * ‖x‖⁻¹`. -/
+/-- *Almost-norming functionals in finite dimensions*: over a complete nontrivially normed field,
+for every nonzero vector {lean}`x` of a finite-dimensional ultrametric normed space {lean}`E` and
+every $`c > 1`, there is a continuous linear functional $`\varphi` in {lean}`StrongDual K E` with
+$`\varphi x = 1` and $`\|\varphi\| \le c \cdot \|x\|^{-1}`. -/
 theorem exists_strongDual_apply_eq_one_of_finiteDimensional [FiniteDimensional K E] {x : E}
     (hx : x ≠ 0) {c : ℝ} (hc : 1 < c) :
     ∃ φ : StrongDual K E, φ x = 1 ∧ ‖φ‖ ≤ c * ‖x‖⁻¹ := by
@@ -259,10 +272,10 @@ theorem exists_strongDual_apply_eq_one_of_finiteDimensional [FiniteDimensional K
         rw [inv_le_comm₀ ht0 hc0]
         exact hct.le
 
-/-- **Almost-contractive projections onto closed subspaces of finite codimension**: over a complete
-nontrivially normed field, for every closed subspace `D` of an ultrametric normed space `E` with
-`E ⧸ D` finite-dimensional and every `c > 1`, there is a continuous linear projection
-`p : E →L[K] D` (`p x = x` for `x ∈ D`) with `‖p‖ ≤ c`. -/
+/-- *Almost-contractive projections onto closed subspaces of finite codimension*: over a complete
+nontrivially normed field, for every closed subspace {lean}`D` of an ultrametric normed space
+{lean}`E` with $`E / D` finite-dimensional and every $`c > 1`, there is a continuous linear
+projection $`p` in {lean}`E →L[K] D` ($`p(x) = x` for $`x \in D`) with $`\|p\| \le c`. -/
 theorem _root_.Submodule.exists_projection_norm_le_of_finiteDimensional_quotient
     (D : Submodule K E) (hD : IsClosed (D : Set E)) [FiniteDimensional K (E ⧸ D)] {c : ℝ}
     (hc : 1 < c) :
@@ -310,20 +323,22 @@ theorem _root_.Submodule.exists_projection_norm_le_of_finiteDimensional_quotient
             (mul_le_mul_of_nonneg_left (QuotientAddGroup.norm_mk_le_norm (S := D.toAddSubgroup))
               hc0.le)
 
-/-- **Almost-contractive projections in finite dimensions**: over a complete nontrivially normed
-field, for every subspace `D` of a finite-dimensional ultrametric normed space `E` and every
-`c > 1`, there is a continuous linear projection `p : E →L[K] D` (`p x = x` for `x ∈ D`) with
-`‖p‖ ≤ c`. -/
+/-- *Almost-contractive projections in finite dimensions*: over a complete nontrivially normed
+field, for every subspace {lean}`D` of a finite-dimensional ultrametric normed space {lean}`E` and
+every $`c > 1`, there is a continuous linear projection $`p` in {lean}`E →L[K] D` ($`p(x) = x` for
+$`x \in D`) with $`\|p\| \le c`. -/
 theorem _root_.Submodule.exists_projection_norm_le [FiniteDimensional K E] (D : Submodule K E)
     {c : ℝ} (hc : 1 < c) :
     ∃ p : E →L[K] D, (∀ x : D, p x = x) ∧ ‖p‖ ≤ c :=
   D.exists_projection_norm_le_of_finiteDimensional_quotient D.isClosed_of_finiteDimensional hc
 
-/-- **Bounded linear extensions on finite-dimensional enlargements**: over a complete nontrivially
-normed field, for every closed subspace `D` and finite-dimensional subspace `G` of an ultrametric
-normed space `E`, every continuous linear map `φ : D →L[K] F` into a seminormed `K`-space `F`,
-and every `c > 1`, there is a linear map `ψ : E →ₗ[K] F` extending `φ`
-(`ψ.comp D.subtype = φ.toLinearMap`) such that `‖ψ x‖ ≤ c * ‖φ‖ * ‖x‖` for all `x ∈ D ⊔ G`. -/
+/-- *Bounded linear extensions on finite-dimensional enlargements*: over a complete nontrivially
+normed field, for every closed subspace {lean}`D` and finite-dimensional subspace {lean}`G` of an
+ultrametric normed space {lean}`E`, every continuous linear map {lean}`φ : D →L[K] F` into a
+seminormed {lean}`K`-space {lean}`F`, and every $`c > 1`, there is a linear map $`\psi` in
+{lean}`E →ₗ[K] F` extending {lean}`φ` ($`\psi` composed with {name}`Submodule.subtype` of $`D`
+equals {name}`ContinuousLinearMap.toLinearMap` of $`\varphi`) such that
+$`\|\psi(x)\| \le c \cdot \|\varphi\| \cdot \|x\|` for all $`x \in D \sqcup G`. -/
 theorem _root_.Submodule.exists_linearMap_comp_subtype_eq_norm_le
     (D G : Submodule K E) (hD : IsClosed (D : Set E)) [FiniteDimensional K G]
     {F : Type*} [SeminormedAddCommGroup F] [NormedSpace K F]
@@ -367,13 +382,15 @@ section SeminormedApprox
 variable {K E : Type*} [NormedField K] [CompleteSpace K]
   [SeminormedAddCommGroup E] [NormedSpace K E] [IsUltrametricDist E]
 
-/-- **`t`-orthogonal bases of infinite-dimensional spaces of countable type**: over a complete
+/-- *{lean}`t`-orthogonal bases of infinite-dimensional spaces of countable type*: over a complete
 normed field, if a sequence has dense span in an infinite-dimensional ultrametric seminormed space
-`E`, then for every `t < 1` the space `E` has a `t`-orthogonal basis indexed by `ℕ`.
+{lean}`E`, then for every $`t < 1` the space {lean}`E` has a {lean}`t`-orthogonal basis indexed by
+$`\mathbb{N}`.
 
-In a seminormed space that is not `T0Space`, the family may repeat a nonzero vector of norm zero
-and need not be injective or linearly independent; in a normed space (`NormedAddCommGroup`), linear
-independence follows from `IsTOrthogonalFamily.linearIndependent` when `0 < t`. -/
+In a seminormed space that is not {name}`T0Space`, the family may repeat a nonzero vector of norm
+zero and need not be injective or linearly independent; in a normed space
+({name}`NormedAddCommGroup`), linear independence follows from
+{name}`IsTOrthogonalFamily.linearIndependent` when $`0 < t`. -/
 theorem exists_isTOrthogonalBasis_nat_of_dense_span (hE : ¬FiniteDimensional K E) {v : ℕ → E}
     (hv : Dense (span K (range v) : Set E)) {t : ℝ≥0} (ht : t < 1) :
     ∃ e : ℕ → E, IsTOrthogonalBasis K t e := by
@@ -405,10 +422,10 @@ theorem exists_isTOrthogonalBasis_nat_of_dense_span (hE : ¬FiniteDimensional K 
       he.dense_span.mono (span_mono <| by
         rintro _ ⟨i, rfl⟩; exact ⟨i.val, by simp [e', i.property]⟩)⟩
 
-/-- **Relative approximation by finite-dimensional subspaces**: let `D` be a closed subspace and
-`G` a finite-dimensional subspace of an ultrametric seminormed space over a complete normed field.
-For every `c > 1` there is a finite-dimensional subspace `W ≤ D` such that every `g ∈ G` is within
-`c * infDist g D` of `W`. -/
+/-- *Relative approximation by finite-dimensional subspaces*: let {lean}`D` be a closed subspace and
+{lean}`G` a finite-dimensional subspace of an ultrametric seminormed space over a complete normed
+field. For every $`c > 1` there is a finite-dimensional subspace $`W \le D` such that every
+$`g \in G` is within $`c \cdot \operatorname{infDist}(g, D)` of $`W`. -/
 theorem _root_.Submodule.exists_finiteDimensional_le_infDist_le (D G : Submodule K E)
     (hD : IsClosed (D : Set E)) [FiniteDimensional K G] {c : ℝ} (hc : 1 < c) :
     ∃ W : Submodule K E, W ≤ D ∧ FiniteDimensional K W ∧
@@ -498,9 +515,9 @@ private theorem exists_countable_subset_closure_span_of_isClosed {v : ℕ → E}
       _ < ε / 3 + 2 * (ε / 3) := add_lt_add hdg hgw
       _ = ε := by ring
 
-/-- **Subspaces of spaces of countable type**: over a complete normed field, if a sequence has
-dense span in an ultrametric seminormed space `E`, then every subspace `D` of `E`, closed or not,
-is of countable type: some sequence in `D` has dense span in `D`. -/
+/-- *Subspaces of spaces of countable type*: over a complete normed field, if a sequence has dense
+span in an ultrametric seminormed space {lean}`E`, then every subspace {lean}`D` of {lean}`E`,
+closed or not, is of countable type: some sequence in {lean}`D` has dense span in {lean}`D`. -/
 theorem _root_.Submodule.exists_dense_span_of_dense_span (D : Submodule K E) {v : ℕ → E}
     (hv : Dense (span K (range v) : Set E)) :
     ∃ w : ℕ → D, Dense (span K (range w) : Set D) := by
@@ -537,10 +554,10 @@ section SeparatingDual
 variable {K E : Type*} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E]
   [CompleteSpace K] [IsUltrametricDist E]
 
-/-- **Continuous linear functionals separate points on spaces of countable type**: over a complete
-nontrivially normed field, if a sequence has dense span in an ultrametric normed space `E`, then
-`StrongDual K E` separates points of `E`, without assuming completeness of `E` or spherical
-completeness of `K`. -/
+/-- *Continuous linear functionals separate points on spaces of countable type*: over a complete
+nontrivially normed field, if a sequence has dense span in an ultrametric normed space {lean}`E`,
+then {lean}`StrongDual K E` separates points of {lean}`E`, without assuming completeness of
+{lean}`E` or spherical completeness of {lean}`K`. -/
 theorem separatingDual_of_dense_span {v : ℕ → E}
     (hv : Dense (span K (range v) : Set E)) : SeparatingDual K E where
   exists_ne_zero' {x} hx := by
@@ -565,10 +582,10 @@ end TauCeti
 
 namespace TauCeti
 
-/-- **Bounded linear functionals separate points on spaces of countable type (arbitrary complete
-normed field)**: over any complete normed field `K` (whether trivially or nontrivially normed),
-bounded `K`-linear functionals separate nonzero points of any ultrametric normed `K`-space `E`
-admitting a countable densely spanning sequence. -/
+/-- *Bounded linear functionals separate points on spaces of countable type (arbitrary complete
+normed field)*: over any complete normed field {lean}`K` (whether trivially or nontrivially normed),
+bounded {lean}`K`-linear functionals separate nonzero points of any ultrametric normed
+{lean}`K`-space {lean}`E` admitting a countable densely spanning sequence. -/
 theorem exists_bounded_dual_ne_zero_of_dense_span {K E : Type*} [NormedField K] [CompleteSpace K]
     [NormedAddCommGroup E] [NormedSpace K E] [IsUltrametricDist E]
     {v : ℕ → E} (hv : Dense (span K (range v) : Set E)) {x : E} (hx : x ≠ 0) :
@@ -600,9 +617,9 @@ theorem exists_bounded_dual_ne_zero_of_dense_span {K E : Type*} [NormedField K] 
     obtain ⟨f, hf⟩ := SeparatingDual.exists_ne_zero (R := K) hx
     exact ⟨f.toLinearMap, ‖f‖, f.le_opNorm, hf⟩
 
-/-- Bounded `K`-linear functionals separate nonzero points of the `K`-span of any countable set in
-an ultrametric normed space over any complete normed field `K` (trivially or nontrivially
-normed). -/
+/-- Bounded {lean}`K`-linear functionals separate nonzero points of the {lean}`K`-span of any
+countable set in an ultrametric normed space over any complete normed field {lean}`K` (trivially or
+nontrivially normed). -/
 theorem _root_.Submodule.exists_bounded_dual_ne_zero_span_of_countable {K E : Type*}
     [NormedField K] [CompleteSpace K] [NormedAddCommGroup E] [NormedSpace K E]
     [IsUltrametricDist E] {S : Set E} (hS : S.Countable) {x : span K S} (hx : x ≠ 0) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.RingTheory.Semisimple.DoubleCentralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple Banach modules
@@ -20,13 +23,13 @@ module norm is unique up to equivalence.
 Over the complex numbers every module endomorphism is a scalar. This is the
 scalar-commutant form of Rickart's theorem, used to turn algebraic Jacobson
 density into density over the complex scalars. The finite interpolation theorem
-`LinearIndependent.exists_smul_eq_of_completeSpace` makes this specialization
-using the algebraic `LinearIndependent.exists_smul_eq`. Simplicity here is algebraic:
+{forward}`LinearIndependent.exists_smul_eq_of_completeSpace` makes this specialization
+using the algebraic {name}`LinearIndependent.exists_smul_eq`. Simplicity here is algebraic:
 having no proper closed invariant subspace alone is not the hypothesis.
 
 Every element acting with infinite-dimensional range has a left multiple that kills a
 vector it does not kill while keeping infinite-dimensional range,
-`IsSimpleModule.exists_mul_smul_eq_zero`. Iterating this gives sequences of products with
+{forward}`IsSimpleModule.exists_mul_smul_eq_zero`. Iterating this gives sequences of products with
 strictly increasing kernels, as used for separating ideals.
 
 The automatic-continuity argument uses Mathlib's open mapping theorem on the
@@ -35,8 +38,8 @@ nonemptiness of the spectrum of a bounded complex operator and Schur's lemma.
 
 ## References
 
-* C. E. Rickart, *General Theory of Banach Algebras*, Theorem 2.6.26.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, simple Banach modules.
+* C. E. Rickart, _General Theory of Banach Algebras_, Theorem 2.6.26.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, simple Banach modules.
 -/
 
 public section
@@ -94,7 +97,7 @@ variable {A E : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [Module A E] [IsScalarTower ℂ A E] [ContinuousSMul A E] [IsSimpleModule A E]
 
-/-- **Rickart's scalar-commutant theorem**: every algebraic endomorphism of a
+/-- *Rickart's scalar-commutant theorem*: every algebraic endomorphism of a
 simple complex Banach module is multiplication by a unique complex scalar. -/
 theorem existsUnique_eq_smul_of_isSimpleModule (f : E →ₗ[A] E) :
     ∃! c : ℂ, ∀ x : E, f x = c • x := by
@@ -129,7 +132,7 @@ variable {A E : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [Module A E] [IsScalarTower ℂ A E] [ContinuousSMul A E] [IsSimpleModule A E]
 
-/-- **Rickart's scalar-commutant theorem**: the scalar map from the complex numbers
+/-- *Rickart's scalar-commutant theorem*: the scalar map from the complex numbers
 to the algebraic endomorphism ring of a simple Banach module is bijective. -/
 theorem algebraMap_end_bijective_of_completeSpace :
     Function.Bijective (algebraMap ℂ (Module.End A E)) := by
@@ -147,7 +150,7 @@ variable {A E : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [Module A E] [IsScalarTower ℂ A E] [ContinuousSMul A E] [IsSimpleModule A E]
 
-/-- **Complex Jacobson density**: one algebra element prescribes arbitrary values
+/-- *Complex Jacobson density*: one algebra element prescribes arbitrary values
 on any finite complex-linearly independent family in a simple Banach module. -/
 theorem exists_smul_eq_of_completeSpace {ι : Type*} [Finite ι] {v : ι → E}
     (hv : LinearIndependent ℂ v) (w : ι → E) :
@@ -169,9 +172,9 @@ variable {A E : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [Module A E] [IsScalarTower ℂ A E] [ContinuousSMul A E] [IsSimpleModule A E]
 
-/-- If `p` acts on a simple complex Banach module with infinite-dimensional range, then some
-left multiple `b * p` kills a vector that `p` does not kill, and `b * p` still acts with
-infinite-dimensional range. The factor `b` is `1 - f` for a finite-rank action `f` when some
+/-- If {lean}`p` acts on a simple complex Banach module with infinite-dimensional range, then some
+left multiple $`b \cdot p` kills a vector that {lean}`p` does not kill, and $`b \cdot p` still acts
+with infinite-dimensional range. The factor $`b` is $`1 - f` for a finite-rank action $`f` when some
 element acts with nonzero finite rank, and otherwise comes from complex Jacobson density. -/
 theorem exists_mul_smul_eq_zero (p : A)
     (hp : ¬ FiniteDimensional ℂ (LinearMap.range (Algebra.lsmul ℂ ℂ E p))) :

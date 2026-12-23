@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The paired wedge as a continuous trilinear map
 
-The paired wedge depends continuously and linearly on each of its three inputs: the bilinear
-pairing and the two alternating maps. `pairedWedgeCLM` bundles this dependence, with the binomial
-operator-norm bound. This permits applying the usual calculus of continuous linear maps to
-families of forms, including pairings that vary with the base point. For real-valued forms,
-`wedgeApplyCLM v` bundles the evaluation `(ψ, φ) ↦ (φ ∧ ψ) v` of the wedge on a fixed family of
+The paired wedge depends continuously and linearly on each of its three inputs: the bilinear pairing
+and the two alternating maps.
+{forward (full := ContinuousAlternatingMap.pairedWedgeCLM)}`pairedWedgeCLM` bundles this dependence,
+with the binomial operator-norm bound. This permits applying the usual calculus of continuous linear
+maps to families of forms, including pairings that vary with the base point. For real-valued forms,
+{forward (full := ContinuousAlternatingMap.wedgeApplyCLM)}`wedgeApplyCLM` applied to $`v` bundles
+the evaluation $`(\psi, \varphi) \mapsto (\varphi \land \psi) v` of the wedge on a fixed family of
 vectors as a continuous bilinear map, the form used to integrate wedges against test forms.
 
-The construction uses `ContinuousAlternatingMap.pairedWedge` and its norm bound, together with
-Mathlib's `LinearMap.mkContinuous₂`. The normalization follows John M. Lee, *Introduction to Smooth
-Manifolds*, second edition, Chapter 14.
+The construction uses {name}`ContinuousAlternatingMap.pairedWedge` and its norm bound, together with
+Mathlib's {name}`LinearMap.mkContinuous₂`. The normalization follows John M. Lee, *Introduction to
+Smooth Manifolds*, second edition, Chapter 14.
 -/
 
 public section
@@ -84,7 +89,7 @@ def pairedWedgeCLM : (F₁ →L[ℝ] F₂ →L[ℝ] F₃) →L[ℝ]
           pairedWedge_smul_pairing c μ μ.continuous₂ φ ψ }
     ((k + l).choose k) hnorm
 
-/-- Evaluation of the bundled paired wedge recovers `ContinuousAlternatingMap.pairedWedge`. -/
+/-- Evaluation of the bundled paired wedge recovers {name}`ContinuousAlternatingMap.pairedWedge`. -/
 @[simp] theorem pairedWedgeCLM_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (φ : E [⋀^Fin k]→L[ℝ] F₁) (ψ : E [⋀^Fin l]→L[ℝ] F₂) :
     pairedWedgeCLM μ φ ψ = pairedWedge μ μ.continuous₂ φ ψ := by
@@ -129,14 +134,15 @@ theorem norm_pairedWedgeCLM_le :
   intro φ ψ
   simpa only [pairedWedgeCLM_apply] using norm_pairedWedge_le μ φ ψ
 
-/-- The real wedge evaluated on a family `v` of `k + l` vectors, as the continuous bilinear map
-`(ψ, φ) ↦ (φ ∧ ψ) v` of an `l`-form `ψ` and a `k`-form `φ`. -/
+/-- The real wedge evaluated on a family {lean}`v` of $`k + l` vectors, as the continuous bilinear
+map $`(\psi, \varphi) \mapsto (\varphi \land \psi) v` of an {lean}`l`-form $`\psi` and a
+{lean}`k`-form $`\varphi`. -/
 def wedgeApplyCLM (v : Fin (k + l) → E) :
     (E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   ContinuousLinearMap.compL ℝ _ _ ℝ (ContinuousAlternatingMap.apply ℝ E ℝ v) ∘L
     (pairedWedgeCLM (ContinuousLinearMap.mul ℝ ℝ)).flip
 
-/-- Evaluation of `wedgeApplyCLM v` is the wedge evaluated on `v`. -/
+/-- Evaluation of {lean}`wedgeApplyCLM v` is the wedge evaluated on {lean}`v`. -/
 @[simp] theorem wedgeApplyCLM_apply (v : Fin (k + l) → E) (ψ : E [⋀^Fin l]→L[ℝ] ℝ)
     (φ : E [⋀^Fin k]→L[ℝ] ℝ) : wedgeApplyCLM v ψ φ = wedge φ ψ v := by
   simp [wedgeApplyCLM, wedge_def]

@@ -8,31 +8,41 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Density
 import Mathlib.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Intersection-valued functions approximate the `[X₀, X₁]_θ` norm on `X₀ ∩ X₁` from above
+# Intersection-valued functions approximate the $`[X_0, X_1]_{\theta}` norm on $`X_0 \cap X_1` from
+above
 
-For a Banach couple `(X₀, X₁)` and `0 < θ < 1`, every `x ∈ X₀ ∩ X₁` with `‖x‖_θ < r` is the value
-at `θ` of a function `Φ` with values in `X₀ ∩ X₁`, holomorphic on the open strip and continuous and
-bounded on the closed strip, whose boundary values have norm less than `r`
-(`ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`). So every bound `r > ‖x‖_θ` on `X₀ ∩ X₁` is
-witnessed by an intersection-valued function. Only this upper approximation is proved here, and
-the admissibility of `Φ` is not part of the statement. Calderón's duality estimate
-(`ComplexMethod/Duality.lean`) pairs such functions with upper strip functions of the dual couple.
+For a Banach couple $`(X_0, X_1)` and $`0 < \theta < 1`, every $`x \in X_0 \cap X_1` with
+$`\|x\|_{\theta} < r` is the value at $`\theta` of a function $`\Phi` with values in
+$`X_0 \cap X_1`, holomorphic on the open strip and continuous and bounded on the closed strip, whose
+boundary values have norm less than $`r`
+({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.exists_inter_of_norm_ofInter_lt)}`ComplexMethodSpace.exists_inter_of_norm_ofInter_lt`).
+So every bound $`r > \|x\|_{\theta}` on $`X_0 \cap X_1` is witnessed by an intersection-valued
+function. Only this upper approximation is proved here, and the admissibility of $`\Phi` is not part
+of the statement. Calderón's duality estimate
+({module -checked}`TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Duality`) pairs such
+functions with upper strip functions of the dual couple.
 
 ## The argument
 
-Let `F` be admissible with `F θ = x`. Then `F - exp ((z - θ)²) x` vanishes at `θ`, so it is `B • H`
-for the bounded factor `B z = (z - θ) / (z + 1)`, of modulus at most one on the strip, and an
-admissible `H = (z + 1) • dslope (F - exp ((z - θ)²) x) θ`. By Calderón's density lemma
-(`dense_elementaryStripTraces`) `H` is approximated by elementary admissible functions, which take
-values in `X₀ ∩ X₁`; replacing `H` by such an approximation changes the boundary values of
-`exp ((z - θ)²) x + B • H` by little and keeps its value `x` at `θ`.
+Let $`F` be admissible with $`F \theta = x`. Then $`F - \exp ((z - \theta)^2) x` vanishes at
+$`\theta`, so it is $`B \cdot H` for the bounded factor $`B z = (z - \theta) / (z + 1)`, of modulus
+at most one on the strip, and an admissible
+$`H = (z + 1) \cdot \operatorname{dslope}(F - \exp((z - \theta)^2) x, \theta)`. By Calderón's
+density lemma
+({name (full := TauCeti.CompatibleCouple.dense_elementaryStripTraces)}`dense_elementaryStripTraces`)
+$`H` is approximated by elementary admissible functions, which take values in $`X_0 \cap X_1`;
+replacing $`H` by such an approximation changes the boundary values of
+$`\exp ((z - \theta)^2) x + B \cdot H` by little and keeps its value $`x` at $`\theta`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976, §4.5.
-* M. Cwikel, *Lecture notes on duality and interpolation spaces*, arXiv:0803.3558 (2008), §2.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976, §4.5.
+* M. Cwikel, _Lecture notes on duality and interpolation spaces_, arXiv:0803.3558 (2008), §2.
 -/
 
 public noncomputable section
@@ -53,7 +63,7 @@ variable {X₀ X₁ V : Type*}
 section InterValued
 
 /-- Every elementary admissible trace is the trace of an entire function with values in
-`X₀ ∩ X₁`, bounded on the closed strip. -/
+$`X_0 \cap X_1`, bounded on the closed strip. -/
 private theorem exists_inter_of_mem_elementaryStripTraces {g : C.stripTraces}
     (hg : g ∈ C.elementaryStripTraces) :
     ∃ Ψ : ℂ → C.inter, Differentiable ℂ Ψ ∧ IsBounded (Ψ '' verticalClosedStrip 0 1) ∧
@@ -94,12 +104,12 @@ private theorem exists_inter_of_mem_elementaryStripTraces {g : C.stripTraces}
 
 end InterValued
 
-/-! ### Dividing out a zero at `θ` -/
+/-! ### Dividing out a zero at $`\theta` -/
 
 section Factor
 
-/-- The bounded factor `B z = (z - θ) / (z + 1)`, which vanishes exactly at `θ` on the closed
-strip. -/
+/-- The bounded factor $`B z = (z - \theta) / (z + 1)`, which vanishes exactly at {lean}`θ` on the
+closed strip. -/
 private def stripFactor (θ : ℝ) (z : ℂ) : ℂ := (z - θ) / (z + 1)
 
 private theorem stripFactor_self (θ : ℝ) : stripFactor θ θ = 0 := by simp [stripFactor]
@@ -112,7 +122,7 @@ private theorem differentiableOn_stripFactor (θ : ℝ) :
   ((differentiableOn_id.sub_const _).div (differentiableOn_id.add_const _)) fun _ hz =>
     add_one_ne_zero_of_mem hz
 
-/-- `|B z| ≤ 1` on the closed strip, for `0 ≤ θ ≤ 1`. -/
+/-- $`|B z| \le 1` on the closed strip, for $`0 \le \theta \le 1`. -/
 private theorem norm_stripFactor_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : ‖stripFactor θ z‖ ≤ 1 := by
   rw [stripFactor, norm_div, div_le_one (norm_pos_iff.2 (add_one_ne_zero_of_mem hz))]
@@ -122,7 +132,7 @@ private theorem norm_stripFactor_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) {z : ℂ}
     add_zero]
   nlinarith [hz.1, hθ.1, hθ.2]
 
-/-- The reciprocal `(z + 1) / (z - θ)` of `B` is bounded away from `θ`. -/
+/-- The reciprocal $`(z + 1) / (z - \theta)` of $`B` is bounded away from {lean}`θ`. -/
 private theorem norm_div_sub_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) {z : ℂ} {m : ℝ} (hm : 0 < m)
     (hzm : m ≤ ‖z - θ‖) : ‖(z + 1) / (z - θ)‖ ≤ 1 + 2 / m := by
   have hpos : 0 < ‖z - θ‖ := hm.trans_le hzm
@@ -135,8 +145,8 @@ private theorem norm_div_sub_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) {z : ℂ} {m :
         have : 2 ≤ 2 / m * ‖z - θ‖ := by rw [div_mul_eq_mul_div, le_div_iff₀ hm]; linarith
         linarith
 
-/-- The coefficient `(z + 1) / (z - θ)` along the line `re z = a`, as a family of operators on
-`X`. -/
+/-- The coefficient $`(z + 1) / (z - \theta)` along the line {forward_lean}`re z = a`, as a family
+of operators on {lean}`X`. -/
 private def lineCoeff (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] (θ a : ℝ) (t : ℝ) :
     X →L[ℂ] X :=
   ((a + t * I + 1) / (a + t * I - θ)) • ContinuousLinearMap.id ℂ X
@@ -160,8 +170,8 @@ private theorem exists_norm_lineCoeff_apply_le (X : Type*) [NormedAddCommGroup X
     (norm_nonneg x)
   simpa using abs_re_le_norm (a + t * I - θ)
 
-/-- The coefficient `(z + 1) / (z - θ)` applied to a function vanishing at infinity on the line
-`re z = a ≠ θ`. -/
+/-- The coefficient $`(z + 1) / (z - \theta)` applied to a function vanishing at infinity on the
+line $`re z = a \ne \theta`. -/
 private def lineCoeffMap (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] {θ a : ℝ}
     (hθ : θ ∈ Icc 0 1) (ha : a ≠ θ) : C₀(ℝ, X) →L[ℂ] C₀(ℝ, X) :=
   ZeroAtInftyContinuousMap.compLeftFamily (lineCoeff X θ a) (continuous_lineCoeff_apply X ha)
@@ -172,22 +182,23 @@ private theorem lineCoeffMap_apply (X : Type*) [NormedAddCommGroup X] [NormedSpa
     lineCoeffMap X hθ ha f t = ((a + t * I + 1) / (a + t * I - θ)) • f t := by
   simp [lineCoeffMap, lineCoeff_apply]
 
-/-- `B z • ((z + 1) / (z - θ)) • x = x` for `z ≠ θ` on the closed strip. -/
+/-- $`B z \cdot ((z + 1) / (z - \theta)) \cdot x = x` for $`z \ne \theta` on the closed strip. -/
 private theorem stripFactor_smul_div_smul {θ : ℝ} {z : ℂ} (hz : z ∈ verticalClosedStrip 0 1)
     (hzθ : z ≠ θ) {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] (x : X) :
     stripFactor θ z • ((z + 1) / (z - θ)) • x = x := by
   rw [smul_smul, stripFactor, div_mul_div_comm, mul_comm (z - θ), div_self
     (mul_ne_zero (add_one_ne_zero_of_mem hz) (sub_ne_zero.2 hzθ)), one_smul]
 
-/-- Away from a zero `θ` of `F`, `(z + 1) • dslope F θ z = ((z + 1) / (z - θ)) • F z`. -/
+/-- Away from a zero {lean}`θ` of {name}`F`,
+{lean}`(z + 1) • dslope F θ z = ((z + 1) / (z - θ)) • F z`. -/
 private theorem add_one_smul_dslope_of_ne {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {θ : ℝ} {F : ℂ → E} (hFθ : F θ = 0) {z : ℂ} (hz : z ≠ θ) :
     (z + 1) • dslope F θ z = ((z + 1) / (z - θ)) • F z := by
   rw [dslope_of_ne _ hz, slope_def_module, hFθ, sub_zero, smul_smul, div_eq_mul_inv]
 
-/-- `(z + 1) • dslope F θ z` is bounded on the closed strip if it is continuous there and `F` is
-bounded and vanishes at `θ ∈ (0, 1)`: near `θ` by compactness, and away from `θ` because it equals
-`((z + 1) / (z - θ)) • F z`. -/
+/-- $`(z + 1) \cdot \operatorname{dslope}(F, \theta, z)` is bounded on the closed strip if it is
+continuous there and {name}`F` is bounded and vanishes at $`\theta \in (0, 1)`: near {lean}`θ` by
+compactness, and away from {lean}`θ` because it equals $`((z + 1) / (z - \theta)) \cdot F z`. -/
 private theorem isBounded_add_one_smul_dslope {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {F : ℂ → E} (hFθ : F θ = 0) {M : ℝ}
     (hM : ∀ z, ‖F z‖ ≤ M)
@@ -213,9 +224,9 @@ private theorem isBounded_add_one_smul_dslope {E : Type*} [NormedAddCommGroup E]
     exact mul_le_mul (norm_div_sub_le (Ioo_subset_Icc_self hθ) hm hzm.le) (hM z) (norm_nonneg _)
       (by positivity)
 
-/-- **Division by `B`.** For `0 < θ < 1`, an admissible function `f` vanishing at `θ` is `B • h`
-for an admissible `h`: on the boundary lines, `f₀ t = B (i t) • h₀ t` and
-`f₁ t = B (1 + i t) • h₁ t`. -/
+/-- *Division by $`B`.* For $`0 < \theta < 1`, an admissible function {lean}`f` vanishing at
+{lean}`θ` is $`B \cdot h` for an admissible $`h`: on the boundary lines,
+$`f_0(t) = B(i t) \cdot h_0(t)` and $`f_1(t) = B(1 + i t) \cdot h_1(t)`. -/
 private theorem exists_stripTraces_eq_stripFactor_smul [CompleteSpace X₀] [CompleteSpace X₁]
     {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
     {f : C.stripTraces} (hf : C.stripEval θ f = 0) : ∃ h : C.stripTraces, ∀ t : ℝ,
@@ -260,7 +271,8 @@ private theorem exists_stripTraces_eq_stripFactor_smul [CompleteSpace X₀] [Com
   · simpa [h₁, lineCoeffMap_apply] using
       (stripFactor_smul_div_smul (z := 1 + t * I) (by simp) (hne₁ t) _).symm
 
-/-- `‖a + B z • b‖ < r` on the closed strip when `‖a‖ ≤ s`, `‖b‖ ≤ d` and `s + d < r`. -/
+/-- $`\|a + B z \cdot b\| < r` on the closed strip when $`\|a\| \le s`, $`\|b\| \le d` and
+$`s + d < r`. -/
 private theorem norm_add_stripFactor_smul_lt {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
     {θ : ℝ} (hθ : θ ∈ Icc 0 1) {z : ℂ} (hz : z ∈ verticalClosedStrip 0 1) {a b : X}
     {s d r : ℝ} (ha : ‖a‖ ≤ s) (hb : ‖b‖ ≤ d) (hr : s + d < r) : ‖a + stripFactor θ z • b‖ < r := by
@@ -269,8 +281,8 @@ private theorem norm_add_stripFactor_smul_lt {X : Type*} [NormedAddCommGroup X] 
   nlinarith [norm_stripFactor_le hθ hz, norm_nonneg (stripFactor θ z), norm_nonneg b]
 
 omit [ContinuousAdd V] [T1Space V] in
-/-- `exp ((z - θ)²) x + B z • Ψ z` is holomorphic and bounded on the strip for a bounded entire
-`Ψ`. -/
+/-- $`\exp ((z - \theta)^2) x + B z \cdot \Psi z` is holomorphic and bounded on the strip for a
+bounded entire {lean}`Ψ`. -/
 private theorem diffContOnCl_stripGaussian_smul_add_stripFactor_smul {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     (x : C.inter) {Ψ : ℂ → C.inter} (hΨd : Differentiable ℂ Ψ)
     (hΨb : IsBounded (Ψ '' verticalClosedStrip 0 1)) :
@@ -290,8 +302,9 @@ private theorem diffContOnCl_stripGaussian_smul_add_stripFactor_smul {θ : ℝ} 
     · exact mul_le_mul (norm_stripFactor_le hθ hz) (hK _ (mem_image_of_mem _ hz))
         (norm_nonneg _) zero_le_one
 
-/-- On a boundary point `z`, where `g = f + exp ((z - θ)²) L x`, `f = B z • h` and `L ψ = h'`, the
-map `L` sends `exp ((z - θ)²) x + B z • ψ` to `g + B z • (h' - h)`. -/
+/-- On a boundary point {lean}`z`, where $`g = f + \exp ((z - \theta)^2) L x`, $`f = B z \cdot h`
+and {lean}`L ψ = h'`, the map {lean}`L` sends $`\exp ((z - \theta)^2) x + B z \cdot \psi` to
+$`g + B z \cdot (h' - h)`. -/
 private theorem map_stripGaussian_smul_add_stripFactor_smul {W X F : Type*} [AddCommGroup W]
     [Module ℂ W] [AddCommGroup X] [Module ℂ X] [FunLike F W X] [LinearMapClass F ℂ W X] (L : F)
     {θ : ℝ} {z : ℂ} {x ψ : W} {g f h h' : X} (hg : g = f + stripGaussian 1 θ z • L x)
@@ -306,11 +319,11 @@ namespace ComplexMethodSpace
 
 variable {C}
 
-/-- **Intersection-valued functions approximate `‖x‖_θ` from above.** For `0 < θ < 1`, an
-element `x ∈ X₀ ∩ X₁` with `‖x‖_θ < r` is the value at `θ` of a function `Φ` with values in
-`X₀ ∩ X₁`, holomorphic on the open strip and continuous and bounded on the closed strip, whose
-boundary values have norm less than `r`: in `X₀` on the line `re z = 0` and in `X₁` on the line
-`re z = 1`. -/
+/-- *Intersection-valued functions approximate $`\|x\|_{\theta}` from above.* For $`0 < \theta < 1`,
+an element $`x \in X_0 \cap X_1` with $`\|x\|_{\theta} < r` is the value at {lean}`θ` of a function
+$`\Phi` with values in $`X_0 \cap X_1`, holomorphic on the open strip and continuous and bounded on
+the closed strip, whose boundary values have norm less than {lean}`r`: in {lean}`X₀` on the line
+{forward_lean}`re z = 0` and in {lean}`X₁` on the line {forward_lean}`re z = 1`. -/
 theorem exists_inter_of_norm_ofInter_lt [CompleteSpace X₀] [CompleteSpace X₁] {θ : ℝ}
     (hθ : θ ∈ Ioo 0 1) {x : C.inter} {r : ℝ} (hr : ‖ofInter θ x‖ < r) :
     ∃ Φ : ℂ → C.inter, DiffContOnCl ℂ Φ (verticalStrip 0 1) ∧

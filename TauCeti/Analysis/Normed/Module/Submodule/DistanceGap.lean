@@ -9,46 +9,50 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Analysis.Normed.Module.Submodule.InfDist
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance gap between two subspaces
 
-For submodules `U` and `W` of a seminormed space, the *directed gap* from `U` to `W` is
-`δ(U, W) = sup {dist(u, W) : u ∈ U, ‖u‖ = 1}`, and the *gap* is the larger of `δ(U, W)` and
-`δ(W, U)`. Both lie in `[0, 1]`. They measure how far the unit vectors of one subspace are from
-the other subspace, and they are the quantities in which the convergence of the eigenspaces of
-Galerkin approximations is stated. The definitions need no inner product, so that they are
-available in a Banach space.
+For submodules $`U` and $`W` of a seminormed space, the _directed gap_ from $`U` to $`W` is
+$`\delta(U, W) = \sup \{\operatorname{dist}(u, W) : u \in U, \|u\| = 1\}`, and the _gap_ is the
+larger of $`\delta(U, W)` and $`\delta(W, U)`. Both lie in $`[0, 1]`. They measure how far the unit
+vectors of one subspace are from the other subspace, and they are the quantities in which the
+convergence of the eigenspaces of Galerkin approximations is stated. The definitions need no inner
+product, so that they are available in a Banach space.
 
-The directed gap from a subspace without unit vectors, in particular from `⊥`, is `0`: the
+The directed gap from a subspace without unit vectors, in particular from $`\bot`, is $`0`: the
 supremum is then taken over the empty type.
 
 ## Main definitions
 
-* `Submodule.directedGap U W`: the directed gap `sup {dist(u, W) : u ∈ U, ‖u‖ = 1}`.
-* `Submodule.gap U W`: the gap `max (δ(U, W)) (δ(W, U))`.
+* {forward}`Submodule.directedGap` of $`U` and $`W`: the directed gap
+  $`\sup \{\operatorname{dist}(u, W) : u \in U, \|u\| = 1\}`.
+* {forward}`Submodule.gap` of $`U` and $`W`: the gap $`\max (\delta(U, W)) (\delta(W, U))`.
 
 ## Main results
 
-* `Submodule.infDist_le_directedGap`, `Submodule.directedGap_le`: the directed gap is the least
-  `s ≥ 0` that bounds the distance to `W` of every unit vector of `U`.
-* `Submodule.directedGap_nonneg`, `Submodule.directedGap_le_one`, `Submodule.gap_nonneg`,
-  `Submodule.gap_le_one`: both gaps lie in `[0, 1]`.
-* `Submodule.directedGap_mono_left`, `Submodule.directedGap_anti_right`: the directed gap grows
-  with its first argument and decreases with its second.
-* `Submodule.directedGap_le_iff`: for submodules closed under real scaling, the directed gap is
-  the least `s ≥ 0` with `dist(u, W) ≤ s ‖u‖` for every `u ∈ U`.
-* `Submodule.directedGap_eq_zero_iff`, `Submodule.gap_eq_zero_iff`: the directed gap vanishes
-  exactly when `U` lies in the closure of `W`, and the gap exactly when `U` and `W` have the same
-  closure.
-* `Submodule.directedGap_bot_right`: the directed gap to `⊥` from a subspace containing a vector
-  of nonzero norm is `1`.
+* {forward}`Submodule.infDist_le_directedGap`, {forward}`Submodule.directedGap_le`: the directed gap
+  is the least $`s \ge 0` that bounds the distance to $`W` of every unit vector of $`U`.
+* {forward}`Submodule.directedGap_nonneg`, {forward}`Submodule.directedGap_le_one`,
+  {forward}`Submodule.gap_nonneg`, {forward}`Submodule.gap_le_one`: both gaps lie in $`[0, 1]`.
+* {forward}`Submodule.directedGap_mono_left`, {forward}`Submodule.directedGap_anti_right`: the
+  directed gap grows with its first argument and decreases with its second.
+* {forward}`Submodule.directedGap_le_iff`: for submodules closed under real scaling, the directed
+  gap is the least $`s \ge 0` with $`\operatorname{dist}(u, W) \le s \|u\|` for every $`u \in U`.
+* {forward}`Submodule.directedGap_eq_zero_iff`, {forward}`Submodule.gap_eq_zero_iff`: the directed
+  gap vanishes exactly when $`U` lies in the closure of $`W`, and the gap exactly when $`U` and $`W`
+  have the same closure.
+* {forward}`Submodule.directedGap_bot_right`: the directed gap to $`\bot` from a subspace containing
+  a vector of nonzero norm is $`1`.
 
 ## References
 
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, the definitions of the gap and of the directed gap, p. 49.
-* A. Ern, J.-L. Guermond, *Finite Elements II*, Texts in Applied Mathematics 73, Springer, 2021,
+* A. Ern, J.-L. Guermond, _Finite Elements II_, Texts in Applied Mathematics 73, Springer, 2021,
   §48.1.1, p. 334.
 -/
 
@@ -64,8 +68,8 @@ section Semiring
 
 variable [Semiring R] [Module R X] (U W : Submodule R X)
 
-/-- The directed gap `δ(U, W) = sup {dist(u, W) : u ∈ U, ‖u‖ = 1}` from `U` to `W`. It is `0`
-when `U` has no vector of norm one. -/
+/-- The directed gap $`\delta(U, W) = \sup \{\operatorname{dist}(u, W) : u \in U, \|u\| = 1\}` from
+{lean}`U` to {lean}`W`. It is $`0` when {lean}`U` has no vector of norm one. -/
 noncomputable def directedGap : ℝ :=
   ⨆ u : {u : X // u ∈ U ∧ ‖u‖ = 1}, infDist (u : X) W
 
@@ -80,7 +84,8 @@ theorem gap_def : gap U W = max (directedGap U W) (directedGap W U) := (rfl)
 
 variable {U W}
 
-/-- The distance to `W` of a unit vector of `U` is at most the directed gap from `U` to `W`. -/
+/-- The distance to {lean}`W` of a unit vector of {lean}`U` is at most the directed gap from
+{lean}`U` to {lean}`W`. -/
 theorem infDist_le_directedGap {u : X} (hu : u ∈ U) (hu₁ : ‖u‖ = 1) :
     infDist u W ≤ directedGap U W := by
   refine le_ciSup (f := fun u : {u : X // u ∈ U ∧ ‖u‖ = 1} ↦ infDist (u : X) W) ⟨1, ?_⟩
@@ -88,8 +93,8 @@ theorem infDist_le_directedGap {u : X} (hu : u ∈ U) (hu₁ : ‖u‖ = 1) :
   rintro _ ⟨v, rfl⟩
   exact (infDist_le_norm_of_zero_mem W.zero_mem _).trans_eq v.property.2
 
-/-- A number `s ≥ 0` that bounds the distance to `W` of every unit vector of `U` bounds the
-directed gap from `U` to `W`. -/
+/-- A number $`s \ge 0` that bounds the distance to {lean}`W` of every unit vector of {lean}`U`
+bounds the directed gap from {lean}`U` to {lean}`W`. -/
 theorem directedGap_le {s : ℝ} (hs : 0 ≤ s) (h : ∀ u ∈ U, ‖u‖ = 1 → infDist u W ≤ s) :
     directedGap U W ≤ s :=
   Real.iSup_le (fun u ↦ h u u.property.1 u.property.2) hs
@@ -105,7 +110,7 @@ variable (U W)
 theorem directedGap_nonneg : 0 ≤ directedGap U W :=
   Real.iSup_nonneg fun _ ↦ infDist_nonneg
 
-/-- The directed gap is at most `1`, since `W` contains `0`. -/
+/-- The directed gap is at most $`1`, since {lean}`W` contains $`0`. -/
 theorem directedGap_le_one : directedGap U W ≤ 1 :=
   directedGap_le zero_le_one fun u _ hu₁ ↦ (infDist_le_norm_of_zero_mem W.zero_mem u).trans_eq hu₁
 
@@ -122,13 +127,14 @@ theorem directedGap_anti_right {W' : Submodule R X} (h : W ≤ W') :
   directedGap_le (directedGap_nonneg U W) fun _ hu hu₁ ↦
     (infDist_le_infDist_of_subset h ⟨0, W.zero_mem⟩).trans (infDist_le_directedGap hu hu₁)
 
-/-- The directed gap from `U` to `W` vanishes when `U` lies in the closure of `W`. -/
+/-- The directed gap from {lean}`U` to {lean}`W` vanishes when {lean}`U` lies in the closure of
+{lean}`W`. -/
 theorem directedGap_eq_zero_of_subset_closure (h : (U : Set X) ⊆ closure W) :
     directedGap U W = 0 :=
   (directedGap_le le_rfl fun _ hu _ ↦ (infDist_zero_of_mem_closure (h hu)).le).antisymm
     (directedGap_nonneg U W)
 
-/-- The directed gap from a subspace to a larger one is `0`. -/
+/-- The directed gap from a subspace to a larger one is $`0`. -/
 theorem directedGap_eq_zero_of_le (h : U ≤ W) : directedGap U W = 0 :=
   directedGap_eq_zero_of_subset_closure fun _ hu ↦ subset_closure (h hu)
 
@@ -168,15 +174,15 @@ theorem gap_comm : gap U W = gap W U :=
 theorem gap_nonneg : 0 ≤ gap U W :=
   le_max_of_le_left (directedGap_nonneg U W)
 
-/-- The gap is at most `1`. -/
+/-- The gap is at most $`1`. -/
 theorem gap_le_one : gap U W ≤ 1 :=
   max_le (directedGap_le_one U W) (directedGap_le_one W U)
 
-/-- The directed gap from `U` to `W` is at most the gap. -/
+/-- The directed gap from {lean}`U` to {lean}`W` is at most the gap. -/
 theorem directedGap_le_gap : directedGap U W ≤ gap U W :=
   le_max_left _ _
 
-/-- The gap is at most `s` exactly when both directed gaps are. -/
+/-- The gap is at most {lean}`s` exactly when both directed gaps are. -/
 theorem gap_le_iff {s : ℝ} : gap U W ≤ s ↔ directedGap U W ≤ s ∧ directedGap W U ≤ s :=
   max_le_iff
 
@@ -207,8 +213,8 @@ section RealScaling
 variable [Semiring R] [SMul ℝ R] [Module R X] [NormedSpace ℝ X] [IsScalarTower ℝ R X]
   {U W : Submodule R X}
 
-/-- The distance to `W` of a vector `u` of `U` is at most the directed gap from `U` to `W` times
-the norm of `u`. -/
+/-- The distance to {lean}`W` of a vector {lean}`u` of {lean}`U` is at most the directed gap from
+{lean}`U` to {lean}`W` times the norm of {lean}`u`. -/
 theorem infDist_le_directedGap_mul_norm {u : X} (hu : u ∈ U) :
     infDist u W ≤ directedGap U W * ‖u‖ := by
   rcases eq_or_ne ‖u‖ 0 with h0 | h0
@@ -220,15 +226,16 @@ theorem infDist_le_directedGap_mul_norm {u : X} (hu : u ∈ U) :
     inv_mul_le_iff₀ (lt_of_le_of_ne (norm_nonneg u) (Ne.symm h0)), mul_comm] at h
   exact h
 
-/-- For `s ≥ 0`, the directed gap from `U` to `W` is at most `s` exactly when every vector of `U`
-is at distance at most `s` times its norm from `W`. -/
+/-- For $`s \ge 0`, the directed gap from {lean}`U` to {lean}`W` is at most {lean}`s` exactly when
+every vector of {lean}`U` is at distance at most {lean}`s` times its norm from {lean}`W`. -/
 theorem directedGap_le_iff {s : ℝ} (hs : 0 ≤ s) :
     directedGap U W ≤ s ↔ ∀ u ∈ U, infDist u W ≤ s * ‖u‖ :=
   ⟨fun h _ hu ↦ (infDist_le_directedGap_mul_norm hu).trans
       (mul_le_mul_of_nonneg_right h (norm_nonneg _)),
     fun h ↦ directedGap_le hs fun u hu hu₁ ↦ (h u hu).trans_eq (by rw [hu₁, mul_one])⟩
 
-/-- The directed gap from `U` to `W` vanishes exactly when `U` lies in the closure of `W`. -/
+/-- The directed gap from {lean}`U` to {lean}`W` vanishes exactly when {lean}`U` lies in the closure
+of {lean}`W`. -/
 @[simp]
 theorem directedGap_eq_zero_iff : directedGap U W = 0 ↔ (U : Set X) ⊆ closure W := by
   refine ⟨fun h u hu ↦ ?_, directedGap_eq_zero_of_subset_closure⟩
@@ -236,7 +243,8 @@ theorem directedGap_eq_zero_iff : directedGap U W = 0 ↔ (U : Set X) ⊆ closur
   rw [h, zero_mul] at hu'
   exact (mem_closure_iff_infDist_zero ⟨0, W.zero_mem⟩).2 (hu'.antisymm infDist_nonneg)
 
-/-- The gap between `U` and `W` vanishes exactly when `U` and `W` have the same closure. -/
+/-- The gap between {lean}`U` and {lean}`W` vanishes exactly when {lean}`U` and {lean}`W` have the
+same closure. -/
 @[simp]
 theorem gap_eq_zero_iff : gap U W = 0 ↔ closure (U : Set X) = closure W := by
   rw [← (gap_nonneg U W).ge_iff_eq', gap_le_iff, (directedGap_nonneg U W).ge_iff_eq',
@@ -245,7 +253,7 @@ theorem gap_eq_zero_iff : gap U W = 0 ↔ closure (U : Set X) = closure W := by
       (closure_minimal h.2 isClosed_closure),
     fun h ↦ ⟨h ▸ subset_closure, h ▸ subset_closure⟩⟩
 
-/-- The directed gap to `⊥` from a subspace containing a vector of nonzero norm is `1`. -/
+/-- The directed gap to $`\bot` from a subspace containing a vector of nonzero norm is $`1`. -/
 theorem directedGap_bot_right {u : X} (hu : u ∈ U) (hu₀ : ‖u‖ ≠ 0) : directedGap U ⊥ = 1 :=
   (directedGap_bot_right_eq_one_iff U).2
     ⟨‖u‖⁻¹ • u, U.smul_of_tower_mem _ hu, by

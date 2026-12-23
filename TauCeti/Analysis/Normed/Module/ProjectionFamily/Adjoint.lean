@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Multiplier
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Duality
 import Mathlib.Analysis.Normed.Module.DoubleDual
 
+set_option doc.verso true
+
 /-!
 # Adjoint randomized tests for projection decompositions
 
@@ -22,7 +24,7 @@ the criterion applies to ordered Schauder decompositions, without reflexivity as
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 277–280.
 -/
 

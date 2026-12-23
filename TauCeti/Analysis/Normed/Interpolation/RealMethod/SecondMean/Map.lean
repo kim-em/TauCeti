@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple.Map
 
+set_option doc.verso true
+
 /-!
 # Exact interpolation for the Lions–Peetre second mean
 
 Compatible bounded endpoint maps send mean representations to mean representations.
 The product formula for the second mean then gives the interpolation bound
-`M₀ ^ (1 - θ) * M₁ ^ θ`. The representation exponents may differ and may be infinite.
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`. The representation exponents may differ and may be infinite.
 
 Contractive endpoint maps decrease the second mean. Consequently a contractive retract of
 couples preserves the second mean exactly. This allows one to compute interpolation norms
@@ -21,9 +23,9 @@ in a complemented subcouple, for example on the range of a common averaging proj
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Appendix C.3.
 -/
 
@@ -113,8 +115,8 @@ theorem secondMean_sumLift_le_of_norm_le
       simpa using meanENormSnd_interMap_le C T₀ T₁ h (M₁ := 1) (by simpa using h₁)
         hu.aestronglyMeasurable)
 
-/-- **Exact interpolation for the second mean.** Positive endpoint bounds `M₀, M₁` give
-the bound `M₀ ^ (1 - θ) * M₁ ^ θ`, including infinite representation exponents and infinite
+/-- *Exact interpolation for the second mean.* Positive endpoint bounds $`M_0, M_1` give the bound
+$`M_0^{1 - \theta} \cdot M_1^{\theta}`, including infinite representation exponents and infinite
 second means. -/
 theorem secondMean_sumLift_le (hθ : θ ∈ Set.Ioo 0 1) (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     {M₀ M₁ : ℝ} (hM₀ : 0 < M₀) (hM₁ : 0 < M₁)
@@ -176,7 +178,7 @@ theorem secondMean_sumLift_le_of_lt_top (hθ : θ ∈ Set.Ioo 0 1)
     rw [hv.eq_zero_of_ae_eq_zero ((meanENormFst_eq_zero_iff hp₀).1 hzero), secondMean_zero]
     exact zero_le
 
-/-- **Contractive retracts preserve the second mean.** If the inclusion and projection are
+/-- *Contractive retracts preserve the second mean.* If the inclusion and projection are
 contractions at both endpoints and their composite is the identity, the inclusion is isometric
 for the second mean, also outside its finite domain. -/
 theorem secondMean_sumLift_eq_of_leftInverse

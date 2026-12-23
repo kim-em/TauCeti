@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Centred unit vectors of `ℓ¹`
+# Centred unit vectors of $`\mathcal{l}^1`
 
-The vector `lp.single p i x` of `ℓᵖ` has the extended norm of `x`; in particular a unit vector
-`e_k` of `ℓ¹` has extended norm one. The `ℓ¹` distance between `e_k` and the
-uniform distribution `N⁻¹ ∑_{i < N} eᵢ` on the first `N` coordinates is `2 - 2 / N` whenever
-`k < N`. Scaling by a real number `c` multiplies this distance by `‖c‖`.
+The vector {name}`lp.single` $`p` $`i` $`x` of $`\mathcal{l}^p` has the extended norm of $`x`; in
+particular a unit vector $`e_k` of $`\mathcal{l}^1` has extended norm one. The $`\mathcal{l}^1`
+distance between $`e_k` and the uniform distribution $`N^{-1} \sum_{i < N} e_i` on the first $`N`
+coordinates is $`2 - 2 / N` whenever $`k < N`. Scaling by a real number $`c` multiplies this
+distance by $`\|c\|`.
 
 ## Main declarations
 
-* `TauCeti.eNorm_lp_single`: the extended norm of `lp.single p i x`.
-* `TauCeti.norm_lp_single_sub_smul_sum_lp_single`: the norm of `e_k - N⁻¹ ∑_{i < N} eᵢ`.
-* `TauCeti.eNorm_smul_lp_single_sub_smul_sum_lp_single`: the extended norm of a real multiple
-  of it.
+* {forward}`TauCeti.eNorm_lp_single`: the extended norm of {name}`lp.single` $`p` $`i` $`x`.
+* {forward}`TauCeti.norm_lp_single_sub_smul_sum_lp_single`: the norm of
+  $`e_k - N^{-1} \sum_{i < N} e_i`.
+* {forward}`TauCeti.eNorm_smul_lp_single_sub_smul_sum_lp_single`: the extended norm of a real
+  multiple of it.
 -/
 
 public section
@@ -30,15 +35,16 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The vector of `ℓᵖ` with the single nonzero coordinate `x` has the extended norm of `x`. -/
+/-- The vector of $`\mathcal{l}^p` with the single nonzero coordinate {lean}`x` has the extended
+norm of {lean}`x`. -/
 @[simp]
 theorem eNorm_lp_single {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
     [DecidableEq ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] (i : ι) (x : E i) :
     ‖lp.single p i x‖ₑ = ‖x‖ₑ := by
   rw [← ofReal_norm, lp.norm_single (zero_lt_one.trans_le Fact.out), ofReal_norm]
 
-/-- Centring a unit vector of `ℓ¹` at the uniform distribution on the first `N` coordinates
-moves it by `2 - 2 / N`. -/
+/-- Centring a unit vector of $`\mathcal{l}^1` at the uniform distribution on the first {lean}`N`
+coordinates moves it by $`2 - 2 / N`. -/
 theorem norm_lp_single_sub_smul_sum_lp_single {N k : ℕ} (hk : k < N) :
     ‖lp.single 1 k (1 : ℝ) - (N : ℝ)⁻¹ • ∑ i ∈ range N, lp.single 1 i (1 : ℝ)‖ =
       2 - 2 / N := by
@@ -68,8 +74,8 @@ theorem norm_lp_single_sub_smul_sum_lp_single {N k : ℕ} (hk : k < N) :
   field_simp
   ring
 
-/-- A multiple `c • (e_k - N⁻¹ ∑_{i<N} eᵢ)` of a centred unit vector of `ℓ¹` has extended norm
-`(2 - 2 / N) ‖c‖ₑ`. -/
+/-- A multiple $`c \cdot (e_k - N^{-1} \sum_{i<N} e_i)` of a centred unit vector of $`\mathcal{l}^1`
+has extended norm $`(2 - 2 / N) \|c\|_e`. -/
 theorem eNorm_smul_lp_single_sub_smul_sum_lp_single {N k : ℕ} (hk : k < N) (c : ℝ) :
     ‖c • (lp.single 1 k (1 : ℝ) - (N : ℝ)⁻¹ • ∑ i ∈ range N, lp.single 1 i (1 : ℝ))‖ₑ =
       ENNReal.ofReal (2 - 2 / N) * ‖c‖ₑ := by

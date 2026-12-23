@@ -8,29 +8,31 @@ module
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Basic
 public import TauCeti.Analysis.Normed.Module.BoundedCoefficients
 public import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multipliers of unconditional decompositions
 
-On a real or complex Banach space, every bounded scalar family defines a bounded multiplier
-of an unconditional projection family:
-the vector `x` is sent to the unconditional sum of `a i • D.component i x`. The construction is
-continuous and bilinear in the coefficients and vector. Its components are the original
-components multiplied by their coefficients, and composition corresponds to multiplication
-of coefficient families.
+On a real or complex Banach space, every bounded scalar family defines a bounded multiplier of an
+unconditional projection family: the vector $`x` is sent to the unconditional sum of
+$`a(i) \cdot \operatorname{component}_D(i, x)`. The construction is continuous and bilinear in the
+coefficients and vector. Its components are the original components multiplied by their
+coefficients, and composition corresponds to multiplication of coefficient families.
 
 The operator norm inherits every uniform estimate on finite multiplied sums, without loss
 of the constant. A bound on the unweighted finite projections also supplies an estimate with
 factor four over real or complex scalars.
 
 The bilinear summation construction generalizes the rank-one coordinate multiplier from
-`TauCeti.Analysis.Normed.Module.Bases.Unconditional`, with arbitrary projection ranges in place
-of one-dimensional components. The finite scalar phase tests and the bounded multipliers have
-the same admissible bound.
+{module -checked}`TauCeti.Analysis.Normed.Module.Bases.Unconditional`, with arbitrary projection
+ranges in place of one-dimensional components. The finite scalar phase tests and the bounded
+multipliers have the same admissible bound.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 273–275.
 -/
 
@@ -166,8 +168,8 @@ theorem unconditional_iff_dense_and_sign_bound [CompleteSpace E] :
 
 /-- In a complete space, a uniform finite scalar-phase bound together with density of finite
 sums of component ranges characterizes unconditionality. For same-constant transfer,
-see `norm_sum_smul_le_of_forall_norm_eq_one` and
-`Unconditional.norm_multiplier_le_of_phase_bound`. -/
+see {name}`norm_sum_smul_le_of_forall_norm_eq_one` and
+{forward}`Unconditional.norm_multiplier_le_of_phase_bound`. -/
 theorem unconditional_iff_dense_and_phase_bound [CompleteSpace E] :
     D.Unconditional ↔ Dense D.finiteSumsOfRanges ∧ ∃ C : ℝ≥0,
       ∀ (s : Finset ι) (x : E) (ε : ι → 𝕜), (∀ i, ‖ε i‖ = 1) →

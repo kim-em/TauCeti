@@ -9,45 +9,52 @@ public import TauCeti.Analysis.Normed.Group.Completion
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
 public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series representations of completed projective tensors
 
-Every element `u` of the completed projective tensor product `E ⊗̂π F` is the sum of a
-norm-convergent series of pure tensors `∑ n, x n ⊗ₜ y n` whose cost `∑ n, ‖x n‖ * ‖y n‖` is less
-than any prescribed bound `c > ‖u‖`. Conversely, the norm of the sum of any such series is at most
-its cost. Hence the projective norm of a completed tensor is the infimum of the costs of its series
-representations, extending the description of the projective norm of an algebraic tensor as the
-infimum of the costs of its finite decompositions.
+Every element $`u` of the completed projective tensor product $`E \hat{\otimes}_\pi F` is the sum of
+a norm-convergent series of pure tensors $`\sum_n x(n) \otimes y(n)` whose cost
+$`\sum_n \|x(n)\| \cdot \|y(n)\|` is less than any prescribed bound $`c > \|u\|`. Conversely, the
+norm of the sum of any such series is at most its cost. Hence the projective norm of a completed
+tensor is the infimum of the costs of its series representations, extending the description of the
+projective norm of an algebraic tensor as the infimum of the costs of its finite decompositions.
 
 The series is assembled from the finite decompositions of the terms of an absolutely convergent
-series of algebraic tensors converging to `u`, given by
-`UniformSpace.Completion.exists_hasSum_coe_of_norm_lt`.
+series of algebraic tensors converging to $`u`, given by
+{name}`UniformSpace.Completion.exists_hasSum_coe_of_norm_lt`.
 
-This representation underlies the series description `T x = ∑ n, f n x • y n`, with
-`∑ n, ‖f n‖ * ‖y n‖ < ∞`, of nuclear operators: the operators `E →L[𝕜] F` induced by elements of
-`StrongDual 𝕜 E ⊗̂π F`.
+This representation underlies the series description $`T(x) = \sum_n f(n)(x) \cdot y(n)`, with
+$`\sum_n \|f(n)\| \cdot \|y(n)\| < \infty`, of nuclear operators: the operators (continuous
+$`\Bbbk`-linear maps from $`E` to $`F`) induced by elements of
+$`\operatorname{StrongDual}(\Bbbk, E) \hat{\otimes}_\pi F`.
 
 ## Main results
 
-* `TauCeti.CompletedProjectiveTensor.summable_coe_tmul`: a family of pure tensors `x i ⊗ₜ y i`
-  with summable `‖x i‖ * ‖y i‖` is summable in `E ⊗̂π F`.
-* `TauCeti.CompletedProjectiveTensor.exists_hasSum_tmul_of_norm_lt`: if `‖u‖ < c`, then
-  `u = ∑ n, x n ⊗ₜ y n` for some `x : ℕ → E` and `y : ℕ → F` with `∑ n, ‖x n‖ * ‖y n‖ < c`.
-* `TauCeti.CompletedProjectiveTensor.norm_le_tsum_of_hasSum_tmul`: the norm of the sum of a series
-  of pure tensors is at most its cost.
-* `TauCeti.CompletedProjectiveTensor.norm_lt_iff_exists_hasSum_tmul`: the combined
+* {forward}`TauCeti.CompletedProjectiveTensor.summable_coe_tmul`: a family of pure tensors
+  $`x(i) \otimes y(i)` with summable $`\|x(i)\| \cdot \|y(i)\|` is summable in
+  $`E \hat{\otimes}_\pi F`.
+* {forward}`TauCeti.CompletedProjectiveTensor.exists_hasSum_tmul_of_norm_lt`: if $`\|u\| < c`, then
+  $`u = \sum_n x(n) \otimes y(n)` for some $`x : \mathbb{N} \to E` and $`y : \mathbb{N} \to F` with
+  $`\sum_n \|x(n)\| \cdot \|y(n)\| < c`.
+* {forward}`TauCeti.CompletedProjectiveTensor.norm_le_tsum_of_hasSum_tmul`: the norm of the sum of a
+  series of pure tensors is at most its cost.
+* {forward}`TauCeti.CompletedProjectiveTensor.norm_lt_iff_exists_hasSum_tmul`: the combined
   characterization of the strict sublevel sets of the norm.
-* `TauCeti.CompletedProjectiveTensor.exists_hasSum_tmul_tendsto_zero`: over `ℝ` and `ℂ`, a series
-  representation `u = ∑ n, x n ⊗ₜ y n` with `∑ n, ‖x n‖` finite and `y n → 0`, obtained by
-  rescaling the factors of a series of finite cost.
-* `TauCeti.CompletedProjectiveTensor.hasSum_trace`: the tensor trace of `u = ∑ i, f i ⊗ₜ x i` is
-  `∑ i, f i (x i)`, and `TauCeti.CompletedProjectiveTensor.hasSum_trace_mapL` composes `u` with an
-  operator `T` first, giving `∑ i, f i (T (x i))`.
+* {forward}`TauCeti.CompletedProjectiveTensor.exists_hasSum_tmul_tendsto_zero`: over $`\mathbb{R}`
+  and $`\mathbb{C}`, a series representation $`u = \sum_n x(n) \otimes y(n)` with $`\sum_n \|x(n)\|`
+  finite and $`y n \to 0`, obtained by rescaling the factors of a series of finite cost.
+* {forward}`TauCeti.CompletedProjectiveTensor.hasSum_trace`: the tensor trace of
+  $`u = \sum_i f(i) \otimes x(i)` is $`\sum_i f(i)(x(i))`, and
+  {forward}`TauCeti.CompletedProjectiveTensor.hasSum_trace_mapL` composes $`u` with an operator $`T`
+  first, giving $`\sum_i f(i)(T(x(i)))`.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Proposition 2.8.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Proposition 2.8.
 -/
 
 public section
@@ -62,8 +69,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGro
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜) in
-/-- A family of pure tensors `x i ⊗ₜ y i` with summable `‖x i‖ * ‖y i‖` is summable in the
-completed projective tensor product `E ⊗̂π F`. -/
+/-- A family of pure tensors $`x(i) \otimes y(i)` with summable $`\|x(i)\| \cdot \|y(i)\|` is
+summable in the completed projective tensor product $`E \hat{\otimes}_\pi F`. -/
 theorem summable_coe_tmul {ι : Type*} {x : ι → E} {y : ι → F}
     (hxy : Summable fun i ↦ ‖x i‖ * ‖y i‖) :
     Summable fun i ↦ ((⟨x i ⊗ₜ y i⟩ : ProjectiveTensor 𝕜 E F) :
@@ -71,7 +78,7 @@ theorem summable_coe_tmul {ι : Type*} {x : ι → E} {y : ι → F}
   .of_norm_bounded hxy fun i ↦ norm_coe_tmul_le (x i) (y i)
 
 /-- The norm of the sum of a series of pure tensors in the completed projective tensor product is
-at most its cost `∑ i, ‖x i‖ * ‖y i‖`. -/
+at most its cost $`\sum_i \|x(i)\| \cdot \|y(i)\|`. -/
 theorem norm_le_tsum_of_hasSum_tmul {ι : Type*} {u : CompletedProjectiveTensor 𝕜 E F}
     {x : ι → E} {y : ι → F}
     (hu : HasSum (fun i ↦ ((⟨x i ⊗ₜ y i⟩ : ProjectiveTensor 𝕜 E F) :
@@ -81,8 +88,8 @@ theorem norm_le_tsum_of_hasSum_tmul {ι : Type*} {u : CompletedProjectiveTensor 
   hu.norm_le_of_bounded hxy.hasSum fun i ↦ norm_coe_tmul_le (x i) (y i)
 
 /-- A finite decomposition of an algebraic tensor, padded by zeros to a sequence: if
-`‖w‖ < c`, then `w` is the sum of the pure tensors `x i ⊗ₜ y i` for `i < n`, these
-pure tensors vanish for `i ≥ n`, and the cost of the decomposition is less than `c`. -/
+$`\|w\| < c`, then {lean}`w` is the sum of the pure tensors $`x(i) \otimes y(i)` for $`i < n`, these
+pure tensors vanish for $`i \ge n`, and the cost of the decomposition is less than {lean}`c`. -/
 private theorem exists_tmul_padded_of_norm_lt {w : ProjectiveTensor 𝕜 E F} {c : ℝ}
     (hw : ‖w‖ < c) :
     ∃ (n : ℕ) (x : ℕ → E) (y : ℕ → F),
@@ -101,9 +108,10 @@ private theorem exists_tmul_padded_of_norm_lt {w : ProjectiveTensor 𝕜 E F} {c
   · rw [Finset.sum_range]
     simpa using hcost
 
-/-- **Series representation of completed projective tensors.** Every element `u` of the
+/-- *Series representation of completed projective tensors.* Every element {lean}`u` of the
 completed projective tensor product is the sum of a norm-convergent series of pure tensors
-`∑ n, x n ⊗ₜ y n` whose cost `∑ n, ‖x n‖ * ‖y n‖` is less than any prescribed bound `c > ‖u‖`. -/
+$`\sum_n x(n) \otimes y(n)` whose cost $`\sum_n \|x(n)\| \cdot \|y(n)\|` is less than any prescribed
+bound $`c > \|u\|`. -/
 theorem exists_hasSum_tmul_of_norm_lt (u : CompletedProjectiveTensor 𝕜 E F) {c : ℝ}
     (hu : ‖u‖ < c) :
     ∃ (x : ℕ → E) (y : ℕ → F),
@@ -161,8 +169,8 @@ theorem exists_hasSum_tmul_of_norm_lt (u : CompletedProjectiveTensor 𝕜 E F) {
   rwa [← Nat.pairEquiv.symm.tsum_eq a] at ha_le
 
 /-- The projective norm of a completed tensor is the infimum of the costs of its series
-representations: `‖u‖ < c` if and only if `u = ∑ n, x n ⊗ₜ y n` for some series of pure tensors of
-cost `∑ n, ‖x n‖ * ‖y n‖ < c`. -/
+representations: $`\|u\| < c` if and only if $`u = \sum_n x(n) \otimes y(n)` for some series of pure
+tensors of cost $`\sum_n \|x(n)\| \cdot \|y(n)\| < c`. -/
 theorem norm_lt_iff_exists_hasSum_tmul {u : CompletedProjectiveTensor 𝕜 E F} {c : ℝ} :
     ‖u‖ < c ↔ ∃ (x : ℕ → E) (y : ℕ → F),
       HasSum (fun n ↦ ((⟨x n ⊗ₜ y n⟩ : ProjectiveTensor 𝕜 E F) :
@@ -176,9 +184,9 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Every element `u` of the completed projective tensor product is the sum of a series of pure
-tensors `∑ n, x n ⊗ₜ y n` in which `∑ n, ‖x n‖` is finite and `y n` tends to zero. The second
-factors therefore lie in a norm-compact set. -/
+/-- Every element {lean}`u` of the completed projective tensor product is the sum of a series of
+pure tensors $`\sum_n x(n) \otimes y(n)` in which $`\sum_n \|x(n)\|` is finite and $`y(n)` tends to
+zero. The second factors therefore lie in a norm-compact set. -/
 theorem exists_hasSum_tmul_tendsto_zero (u : CompletedProjectiveTensor 𝕜 E F) :
     ∃ (x : ℕ → E) (y : ℕ → F),
       HasSum (fun n ↦ ((⟨x n ⊗ₜ y n⟩ : ProjectiveTensor 𝕜 E F) :
@@ -211,7 +219,8 @@ section Trace
 
 variable {ι : Type*} [CompleteSpace 𝕜]
 
-/-- If `u = ∑ i, f i ⊗ₜ x i` in `E* ⊗̂π E`, then `trace 𝕜 E u = ∑ i, f i (x i)`. -/
+/-- If $`u = \sum_i f(i) \otimes x(i)` in $`E^* \hat{\otimes}_\pi E`, then
+{tactic}`trace 𝕜 E u = ∑ i, f i (x i)`. -/
 theorem hasSum_trace {f : ι → StrongDual 𝕜 E} {x : ι → E}
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E}
     (hu : HasSum (fun i ↦ ((⟨f i ⊗ₜ x i⟩ : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) E) :
@@ -219,8 +228,8 @@ theorem hasSum_trace {f : ι → StrongDual 𝕜 E} {x : ι → E}
     HasSum (fun i ↦ f i (x i)) (trace 𝕜 E u) := by
   simpa [Function.comp_def] using hu.map (trace 𝕜 E) (trace 𝕜 E).continuous
 
-/-- If `u = ∑ i, f i ⊗ₜ x i` in `E* ⊗̂π E`, then the trace of `u` composed with an operator `T`
-is `trace 𝕜 E ((1 ⊗ T) u) = ∑ i, f i (T (x i))`. -/
+/-- If $`u = \sum_i f(i) \otimes x(i)` in $`E^* \hat{\otimes}_\pi E`, then the trace of {lean}`u`
+composed with an operator {lean}`T` is {tactic}`trace 𝕜 E ((1 ⊗ T) u) = ∑ i, f i (T (x i))`. -/
 theorem hasSum_trace_mapL {f : ι → StrongDual 𝕜 E} {x : ι → E}
     {u : CompletedProjectiveTensor 𝕜 (StrongDual 𝕜 E) E}
     (hu : HasSum (fun i ↦ ((⟨f i ⊗ₜ x i⟩ : ProjectiveTensor 𝕜 (StrongDual 𝕜 E) E) :

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Convex.Lipschitz
 import Mathlib.Analysis.Normed.MulAction
 import Mathlib.Analysis.Normed.Module.Convex
 
+set_option doc.verso true
+
 /-!
 # Gluing a Lipschitz annulus to a disk
 
@@ -18,7 +20,7 @@ sphere is exactly the outer boundary data of the annulus.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

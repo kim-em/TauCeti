@@ -8,52 +8,58 @@ module
 public import Mathlib.Analysis.Normed.Module.Completion
 public import TauCeti.Analysis.Normed.Module.BanachMazur
 public import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite representability
 
-A normed space `E` is *finitely representable* in a normed space `F` if every
-finite-dimensional subspace of `E` embeds linearly into `F` with arbitrarily small distortion:
-for every finite-dimensional subspace `S` of `E` and every `ε > 0` there is a continuous linear
-map `T : S → F` with `(1 - ε) ‖x‖ ≤ ‖T x‖ ≤ (1 + ε) ‖x‖` for all `x ∈ S`. Thus the
-finite-dimensional structure of `E` can be found, up to arbitrarily small perturbation of the
-norm, inside `F`. This is the relation in which the local theory of Banach spaces states its
-results: the bidual `E**` is finitely representable in `E` (the principle of local
-reflexivity), and `ℓ²` is finitely representable in every infinite-dimensional Banach space
-(Dvoretzky's theorem).
+A normed space $`E` is _finitely representable_ in a normed space $`F` if every finite-dimensional
+subspace of $`E` embeds linearly into $`F` with arbitrarily small distortion: for every
+finite-dimensional subspace $`S` of $`E` and every $`\varepsilon > 0` there is a continuous linear
+map $`T : S \to F` with $`(1 - \varepsilon) \|x\| \le \|T x\| \le (1 + \varepsilon) \|x\|` for all
+$`x \in S`. Thus the finite-dimensional structure of $`E` can be found, up to arbitrarily small
+perturbation of the norm, inside $`F`. This is the relation in which the local theory of Banach
+spaces states its results: the bidual $`E\cdot\cdot` is finitely representable in $`E` (the
+principle of local reflexivity), and $`\mathcal{l}^2` is finitely representable in every
+infinite-dimensional Banach space (Dvoretzky's theorem).
 
 ## Main definitions
 
-* `TauCeti.FinitelyRepresentable 𝕜 E F`: `E` is finitely representable in `F`.
+* {forward}`TauCeti.FinitelyRepresentable` $`𝕜` $`E` $`F`: $`E` is finitely representable in $`F`.
 
 ## Main results
 
-* `LinearIsometry.finitelyRepresentable`: a space is finitely representable in every space into
-  which it embeds isometrically; in particular `TauCeti.FinitelyRepresentable.refl`.
-* `TauCeti.FinitelyRepresentable.trans`: finite representability is transitive.
-* `TauCeti.FinitelyRepresentable.submodule`: finite representability is inherited by subspaces.
-* `LinearIsometry.finitelyRepresentable_of_denseRange`: a space is finitely representable in
-  each of its isometrically embedded dense subspaces; so a space and its completion are each
-  finitely representable in the other (`TauCeti.finitelyRepresentable_completion` and
-  `UniformSpace.Completion.toComplₗᵢ.finitelyRepresentable`).
-* `TauCeti.finitelyRepresentable_iff_banachMazurDist_lt`: over a densely normed field such as
-  `ℝ`, `ℂ` or `ℚ`, `E` is finitely representable in `F` if and only if every
-  finite-dimensional subspace of `E` is at Banach–Mazur distance less than `1 + ε` from some
-  subspace of `F`, for every `ε > 0`.
+* {forward}`LinearIsometry.finitelyRepresentable`: a space is finitely representable in every space
+  into which it embeds isometrically; in particular {forward}`TauCeti.FinitelyRepresentable.refl`.
+* {forward}`TauCeti.FinitelyRepresentable.trans`: finite representability is transitive.
+* {forward}`TauCeti.FinitelyRepresentable.submodule`: finite representability is inherited by
+  subspaces.
+* {forward}`LinearIsometry.finitelyRepresentable_of_denseRange`: a space is finitely representable
+  in each of its isometrically embedded dense subspaces; so a space and its completion are each
+  finitely representable in the other ({forward}`TauCeti.finitelyRepresentable_completion` and
+  {forward}`LinearIsometry.finitelyRepresentable` applied to
+  {name}`UniformSpace.Completion.toComplₗᵢ`).
+* {forward}`TauCeti.finitelyRepresentable_iff_banachMazurDist_lt`: over a densely normed field such
+  as $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{Q}`, $`E` is finitely representable in $`F` if and
+  only if every finite-dimensional subspace of $`E` is at Banach–Mazur distance less than
+  $`1 + \varepsilon` from some subspace of $`F`, for every $`\varepsilon > 0`.
 
 ## Implementation notes
 
-The definition uses the two-sided bounds `(1 - ε) ‖x‖ ≤ ‖T x‖ ≤ (1 + ε) ‖x‖`, which make sense
-over every normed field. The classical formulation by the Banach–Mazur distance `‖T‖ ‖T⁻¹‖`
-allows a rescaling of `T`. The two agree over every field whose norms of scalars are dense in
-the positive reals (a `DenselyNormedField`), such as `ℝ`, `ℂ` or `ℚ`, since the rescaling only
-needs a scalar whose norm lies in a small interval; completeness of the field is not needed. Over
-a discretely valued field such as `ℚ_p` the norms of scalars form a discrete set, and the two
-formulations differ.
+The definition uses the two-sided bounds
+$`(1 - \varepsilon) \|x\| \le \|T x\| \le (1 + \varepsilon) \|x\|`, which make sense over every
+normed field. The classical formulation by the Banach–Mazur distance $`\|T\| \|T^{-1}\|` allows a
+rescaling of $`T`. The two agree over every field whose norms of scalars are dense in the positive
+reals (a {name}`DenselyNormedField`), such as $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{Q}`, since
+the rescaling only needs a scalar whose norm lies in a small interval; completeness of the field is
+not needed. Over a discretely valued field such as $`\mathbb{Q}_p` the norms of scalars form a
+discrete set, and the two formulations differ.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Definition 11.1.1 and §12.2.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Definition 11.1.1 and §12.2.
 -/
 
 public section
@@ -63,32 +69,34 @@ namespace TauCeti
 variable (𝕜 E F : Type*) [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A normed space `E` is **finitely representable** in a normed space `F` if every
-finite-dimensional subspace `S` of `E` embeds into `F` with arbitrarily small distortion: for each
-`ε > 0` there is a continuous linear map `T : S → F` with
-`(1 - ε) * ‖x‖ ≤ ‖T x‖ ≤ (1 + ε) * ‖x‖` for every `x ∈ S`. -/
+/-- A normed space {lean}`E` is *finitely representable* in a normed space {lean}`F` if every
+finite-dimensional subspace $`S` of {lean}`E` embeds into {lean}`F` with arbitrarily small
+distortion: for each $`\varepsilon > 0` there is a continuous linear map $`T : S \to F` with
+$`(1 - \varepsilon) \|x\| \le \|T(x)\| \le (1 + \varepsilon) \|x\|` for every $`x \in S`. -/
 def FinitelyRepresentable : Prop :=
   ∀ S : Submodule 𝕜 E, FiniteDimensional 𝕜 S → ∀ ε : ℝ, 0 < ε →
     ∃ T : S →L[𝕜] F, ∀ x : S, (1 - ε) * ‖x‖ ≤ ‖T x‖ ∧ ‖T x‖ ≤ (1 + ε) * ‖x‖
 
 variable {𝕜 E F}
 
-/-- The defining property of `FinitelyRepresentable`. -/
+/-- The defining property of {name}`FinitelyRepresentable`. -/
 theorem finitelyRepresentable_iff :
     FinitelyRepresentable 𝕜 E F ↔
       ∀ S : Submodule 𝕜 E, FiniteDimensional 𝕜 S → ∀ ε : ℝ, 0 < ε →
         ∃ T : S →L[𝕜] F, ∀ x : S, (1 - ε) * ‖x‖ ≤ ‖T x‖ ∧ ‖T x‖ ≤ (1 + ε) * ‖x‖ :=
   Iff.rfl
 
-/-- If `E` is finitely representable in `F`, then each finite-dimensional subspace of `E` embeds
-into `F` with distortion bounds `1 ± ε`, for every `ε > 0`. -/
+/-- If {lean}`E` is finitely representable in {lean}`F`, then each finite-dimensional subspace of
+{lean}`E` embeds into {lean}`F` with distortion bounds $`1 \pm \varepsilon`, for every
+$`\varepsilon > 0`. -/
 theorem FinitelyRepresentable.exists_continuousLinearMap (h : FinitelyRepresentable 𝕜 E F)
     (S : Submodule 𝕜 E) [FiniteDimensional 𝕜 S] {ε : ℝ} (hε : 0 < ε) :
     ∃ T : S →L[𝕜] F, ∀ x : S, (1 - ε) * ‖x‖ ≤ ‖T x‖ ∧ ‖T x‖ ≤ (1 + ε) * ‖x‖ :=
   h S ‹_› ε hε
 
 /-- To prove finite representability it suffices to embed each finite-dimensional subspace with
-distortion bounds `1 ± ε` for `0 < ε < 1`, since the bounds weaken as `ε` grows. -/
+distortion bounds $`1 \pm \varepsilon` for $`0 < \varepsilon < 1`, since the bounds weaken as
+{lean}`ε` grows. -/
 theorem finitelyRepresentable_of_forall_lt_one
     (h : ∀ S : Submodule 𝕜 E, FiniteDimensional 𝕜 S → ∀ ε : ℝ, 0 < ε → ε < 1 →
       ∃ T : S →L[𝕜] F, ∀ x : S, (1 - ε) * ‖x‖ ≤ ‖T x‖ ∧ ‖T x‖ ≤ (1 + ε) * ‖x‖) :
@@ -129,8 +137,8 @@ variable (𝕜 E) in
 theorem FinitelyRepresentable.refl : FinitelyRepresentable 𝕜 E E :=
   (LinearIsometry.id (R := 𝕜) (E := E)).finitelyRepresentable
 
-/-- Finite representability is **transitive**: compose an embedding of a finite-dimensional
-subspace of `E` into `F` with an embedding of its finite-dimensional image into `G`. -/
+/-- Finite representability is *transitive*: compose an embedding of a finite-dimensional subspace
+of {lean}`E` into {lean}`F` with an embedding of its finite-dimensional image into {lean}`G`. -/
 @[trans]
 theorem FinitelyRepresentable.trans (hEF : FinitelyRepresentable 𝕜 E F)
     (hFG : FinitelyRepresentable 𝕜 F G) : FinitelyRepresentable 𝕜 E G := by
@@ -153,8 +161,8 @@ theorem FinitelyRepresentable.trans (hEF : FinitelyRepresentable 𝕜 E F)
   have hx := norm_nonneg x
   constructor <;> nlinarith
 
-/-- Finite representability is inherited by subspaces: if `E` is finitely representable in `F`,
-then so is every subspace of `E`. -/
+/-- Finite representability is inherited by subspaces: if {lean}`E` is finitely representable in
+{lean}`F`, then so is every subspace of {lean}`E`. -/
 theorem FinitelyRepresentable.submodule (h : FinitelyRepresentable 𝕜 E F) (S : Submodule 𝕜 E) :
     FinitelyRepresentable 𝕜 S F :=
   S.subtypeₗᵢ.finitelyRepresentable.trans h
@@ -204,8 +212,8 @@ theorem finitelyRepresentable_completion :
   UniformSpace.Completion.toComplₗᵢ.finitelyRepresentable_of_denseRange <| by
     simpa [UniformSpace.Completion.coe_toComplₗᵢ] using UniformSpace.Completion.denseRange_coe
 
-/-- A normed space is finitely representable in the completion of `F` if and only if it is
-finitely representable in `F`. -/
+/-- A normed space is finitely representable in the completion of {lean}`F` if and only if it is
+finitely representable in {lean}`F`. -/
 theorem finitelyRepresentable_completion_iff :
     FinitelyRepresentable 𝕜 E (UniformSpace.Completion F) ↔ FinitelyRepresentable 𝕜 E F :=
   ⟨fun h ↦ h.trans (finitelyRepresentable_completion 𝕜 F),
@@ -218,8 +226,9 @@ section NontriviallyNormedField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If `E` is finitely representable in `F`, then for every `ε > 0` every finite-dimensional
-subspace of `E` is isomorphic to a subspace of `F` at Banach–Mazur distance less than `1 + ε`. -/
+/-- If {lean}`E` is finitely representable in {lean}`F`, then for every $`\varepsilon > 0` every
+finite-dimensional subspace of {lean}`E` is isomorphic to a subspace of {lean}`F` at Banach–Mazur
+distance less than $`1 + \varepsilon`. -/
 theorem FinitelyRepresentable.exists_banachMazurDist_lt (h : FinitelyRepresentable 𝕜 E F)
     (S : Submodule 𝕜 E) [FiniteDimensional 𝕜 S] {ε : ℝ} (hε : 0 < ε) :
     ∃ G : Submodule 𝕜 F, Nonempty (S ≃L[𝕜] G) ∧ banachMazurDist 𝕜 S G < 1 + ε := by
@@ -263,9 +272,9 @@ section DenselyNormedField
 variable {𝕜 E F : Type*} [DenselyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over a densely normed field, if for every `ε > 0` every finite-dimensional subspace of `E` is
-isomorphic to a subspace of `F` at Banach–Mazur distance less than `1 + ε`, then `E` is finitely
-representable in `F`. -/
+/-- Over a densely normed field, if for every $`\varepsilon > 0` every finite-dimensional subspace
+of {lean}`E` is isomorphic to a subspace of {lean}`F` at Banach–Mazur distance less than
+$`1 + \varepsilon`, then {lean}`E` is finitely representable in {lean}`F`. -/
 theorem finitelyRepresentable_of_forall_exists_banachMazurDist_lt
     (h : ∀ S : Submodule 𝕜 E, FiniteDimensional 𝕜 S → ∀ ε : ℝ, 0 < ε →
       ∃ G : Submodule 𝕜 F, Nonempty (S ≃L[𝕜] G) ∧ banachMazurDist 𝕜 S G < 1 + ε) :
@@ -290,9 +299,10 @@ theorem finitelyRepresentable_of_forall_exists_banachMazurDist_lt
   constructor <;> nlinarith [mul_le_mul_of_nonneg_right ha₁.le (norm_nonneg (e x)),
     mul_le_mul_of_nonneg_left hup (norm_nonneg a), (lt_div_iff₀ hk).1 ha₂, norm_nonneg x]
 
-/-- Over a densely normed field such as `ℝ`, `ℂ` or `ℚ`, `E` is finitely representable in `F` if
-and only if, for every `ε > 0`, every finite-dimensional subspace of `E` is isomorphic to a
-subspace of `F` at Banach–Mazur distance less than `1 + ε`. -/
+/-- Over a densely normed field such as $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{Q}`, {lean}`E` is
+finitely representable in {lean}`F` if and only if, for every $`\varepsilon > 0`, every
+finite-dimensional subspace of {lean}`E` is isomorphic to a subspace of {lean}`F` at Banach–Mazur
+distance less than $`1 + \varepsilon`. -/
 theorem finitelyRepresentable_iff_banachMazurDist_lt :
     FinitelyRepresentable 𝕜 E F ↔
       ∀ S : Submodule 𝕜 E, FiniteDimensional 𝕜 S → ∀ ε : ℝ, 0 < ε →

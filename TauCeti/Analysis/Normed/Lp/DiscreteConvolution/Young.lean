@@ -11,45 +11,51 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's convolution inequality for discrete convolution
 
-On a countable additive commutative group `G`, let `1 ≤ p`, `1 ≤ r` and `0 < q` be exponents with
-`1 + 1/q ≤ 1/p + 1/r`. **Young's convolution inequality** for the discrete convolution
-`(f ⋆ g) x = ∑' y, f (x - y) * g y` reads
+On a countable additive commutative group $`G`, let $`1 \le p`, $`1 \le r` and $`0 < q` be exponents
+with $`1 + 1/q \le 1/p + 1/r`. *Young's convolution inequality* for the discrete convolution
+$`(f \star g)(x) = \sum_{y} f(x - y) \, g(y)` reads
 
-`‖f ⋆ g‖_q ≤ ‖f‖_p ‖g‖_r`,
+$`\|f \star g\|_q \le \|f\|_p \, \|g\|_r`,
 
-where `‖f‖_p = (∑' x, |f x| ^ p) ^ (1 / p)`. The classical case is `1/p + 1/r = 1 + 1/q`; on a
-discrete group the inequality case follows, as the `ℓ^q` norms decrease when `q` grows.
-For `p = r = 4/3` and `q = 2` on `ℤ` this is the
-inequality `‖u ⋆ v‖_2 ≤ ‖u‖_(4/3) ‖v‖_(4/3)` used to bound the fourth cumulant of quadratic
-variations of a stationary Gaussian sequence (Nourdin–Peccati, (7.3.2), p. 135).
+where $`\|f\|_p = \left(\sum_{x} |f(x)|^p\right)^{1/p}`. The classical case is
+$`1/p + 1/r = 1 + 1/q`; on a discrete group the inequality case follows, as the $`\mathcal{l}^q`
+norms decrease when $`q` grows. For $`p = r = 4/3` and $`q = 2` on $`\mathbb{Z}` this is the
+inequality $`\|u \star v\|_2 \le \|u\|_{4/3} \, \|v\|_{4/3}` used to bound the fourth cumulant of
+quadratic variations of a stationary Gaussian sequence (Nourdin–Peccati, (7.3.2), p. 135).
 
 ## Main statements
 
-* `DiscreteConvolution.tsum_addRingConvolution_rpow_le`: Young's inequality for `ℝ≥0∞`-valued
-  families, with no summability hypotheses.
-* `DiscreteConvolution.tsum_eNorm_addConvolution_rpow_le`: the same bound, with the factor `‖L‖`,
-  for the convolution `a ⋆ b` along a continuous bilinear map `L`, in terms of extended norms.
-* `DiscreteConvolution.addConvolutionExists_of_summable_norm_rpow`: if `‖a ·‖ ^ p` and `‖b ·‖ ^ r`
-  are summable and the target is complete, the convolution `a ⋆ b` exists at every point.
-* `DiscreteConvolution.summable_norm_addConvolution_rpow` and
-  `DiscreteConvolution.tsum_norm_addConvolution_rpow_le`: under the same hypotheses
-  `‖(a ⋆ b) ·‖ ^ q` is summable and
-  `(∑' x, ‖(a ⋆ b) x‖ ^ q) ^ (1 / q) ≤ ‖L‖ (∑' x, ‖a x‖ ^ p) ^ (1 / p) (∑' x, ‖b x‖ ^ r) ^ (1 / r)`.
+* {forward}`DiscreteConvolution.tsum_addRingConvolution_rpow_le`: Young's inequality for
+  $`\mathbb{R}\ge0\infty`-valued families, with no summability hypotheses.
+* {forward}`DiscreteConvolution.tsum_eNorm_addConvolution_rpow_le`: the same bound, with the factor
+  $`\|L\|`, for the convolution $`a \star b` along a continuous bilinear map $`L`, in terms of
+  extended norms.
+* {forward}`DiscreteConvolution.addConvolutionExists_of_summable_norm_rpow`: if $`\|a \cdot\|^p` and
+  $`\|b \cdot\|^r` are summable and the target is complete, the convolution $`a \star b` exists at
+  every point.
+* {forward}`DiscreteConvolution.summable_norm_addConvolution_rpow` and
+  {forward}`DiscreteConvolution.tsum_norm_addConvolution_rpow_le`: under the same hypotheses
+  $`\|(a \star b) \cdot\|^q` is summable and
+  $`\left(\sum_{x} \|(a \star b)(x)\|^q\right)^{1/q} \le \|L\| \left(\sum_{x} \|a(x)\|^p\right)^{1/p} \left(\sum_{x} \|b(x)\|^r\right)^{1/r}`.
 
 ## Implementation notes
 
-In the case `1/p + 1/r = 1 + 1/q`, the inequality for `ℝ≥0∞`-valued families is Young's inequality
-for the lower Lebesgue convolution (`MeasureTheory.eLpNorm_lconvolution_le`) for the counting
-measure, which is invariant under
+In the case $`1/p + 1/r = 1 + 1/q`, the inequality for $`\mathbb{R}\ge0\infty`-valued families is
+Young's inequality for the lower Lebesgue convolution
+({name}`MeasureTheory.eLpNorm_lconvolution_le`) for the counting measure, which is invariant under
 translation and negation and is σ-finite on a countable group; for it, lower integrals are
-unconditional sums (`MeasureTheory.lintegral_count`) and `L^p` seminorms are `ℓ^p` sums
-(`MeasureTheory.eLpNorm_count_eq_tsum`). The convolution along `L` is bounded pointwise by `‖L‖`
-times the convolution of the norms (`DiscreteConvolution.enorm_addConvolution_le`). The bounds in
-`ℝ≥0∞` are transferred to real sums by `TauCeti.tsum_eNorm_rpow_eq_ofReal`.
+unconditional sums ({name}`MeasureTheory.lintegral_count`) and $`L^p` seminorms are $`\mathcal{l}^p`
+sums ({name}`MeasureTheory.eLpNorm_count_eq_tsum`). The convolution along $`L` is bounded pointwise
+by $`\|L\|` times the convolution of the norms
+({name}`DiscreteConvolution.enorm_addConvolution_le`). The bounds in $`\mathbb{R}\ge0\infty` are
+transferred to real sums by {name}`TauCeti.tsum_eNorm_rpow_eq_ofReal`.
 
 ## References
 
@@ -67,8 +73,8 @@ namespace DiscreteConvolution
 
 variable {G : Type*} [AddCommGroup G] [Countable G]
 
-/-- Young's inequality for families in `ℝ≥0∞` in the case `1/p + 1/r = 1 + 1/q`: it is Young's
-inequality for the lower Lebesgue convolution for the counting measure. -/
+/-- Young's inequality for families in $`\mathbb{R}\ge0\infty` in the case $`1/p + 1/r = 1 + 1/q`:
+it is Young's inequality for the lower Lebesgue convolution for the counting measure. -/
 private theorem tsum_addRingConvolution_rpow_le_of_eq (f g : G → ℝ≥0∞) {p q r : ℝ} (hp : 1 ≤ p)
     (hr : 1 ≤ r) (hq : 0 < q) (hpqr : p⁻¹ + r⁻¹ = 1 + q⁻¹) :
     (∑' x, (f ⋆ᵣ₊ g) x ^ q) ^ (1 / q) ≤
@@ -95,11 +101,11 @@ private theorem tsum_addRingConvolution_rpow_le_of_eq (f g : G → ℝ≥0∞) {
     (Measurable.of_discrete (f := g)).aemeasurable
   rwa [hconv, hnorm _ hq, hnorm _ hp0, hnorm _ hr0] at key
 
-/-- **Young's convolution inequality** for families in `ℝ≥0∞` on a countable additive
-commutative group: for `1 ≤ p`, `1 ≤ r`, `0 < q` and `1 + 1/q ≤ 1/p + 1/r`,
-`(∑' x, (f ⋆ g) x ^ q) ^ (1 / q) ≤ (∑' x, f x ^ p) ^ (1 / p) * (∑' x, g x ^ r) ^ (1 / r)`.
+/-- *Young's convolution inequality* for families in $`\mathbb{R}\ge0\infty` on a countable additive
+commutative group: for $`1 \le p`, $`1 \le r`, $`0 < q` and $`1 + 1/q \le 1/p + 1/r`,
+{lean}`(∑' x, (f ⋆ᵣ₊ g) x ^ q) ^ (1 / q) ≤ (∑' x, f x ^ p) ^ (1 / p) * (∑' x, g x ^ r) ^ (1 / r)`.
 No summability hypotheses are needed; both sides may be infinite. The exponent condition is the
-classical `1/p + 1/r = 1 + 1/q` relaxed to an inequality, as is possible on a discrete group. -/
+classical $`1/p + 1/r = 1 + 1/q` relaxed to an inequality, as is possible on a discrete group. -/
 theorem tsum_addRingConvolution_rpow_le (f g : G → ℝ≥0∞) {p q r : ℝ} (hp : 1 ≤ p) (hr : 1 ≤ r)
     (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹) :
     (∑' x, (f ⋆ᵣ₊ g) x ^ q) ^ (1 / q) ≤
@@ -117,11 +123,11 @@ variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {p q r : ℝ}
 
-/-- **Young's convolution inequality** for the convolution along a continuous bilinear map `L`,
-in terms of extended norms: for `1 ≤ p`, `1 ≤ r`, `0 < q` and `1 + 1/q ≤ 1/p + 1/r`,
-`(∑' x, ‖(a ⋆ b) x‖ₑ ^ q) ^ (1 / q)` is at most
-`‖L‖ₑ (∑' x, ‖a x‖ₑ ^ p) ^ (1 / p) (∑' x, ‖b x‖ₑ ^ r) ^ (1 / r)`.
-Where the series defining `(a ⋆ b) x` does not converge, its value is `0`, so no summability
+/-- *Young's convolution inequality* for the convolution along a continuous bilinear map {lean}`L`,
+in terms of extended norms: for $`1 \le p`, $`1 \le r`, $`0 < q` and $`1 + 1/q \le 1/p + 1/r`,
+{lean}`(∑' x, ‖(a ⋆₊[L.toLinearMap₁₂] b) x‖ₑ ^ q) ^ (1 / q)` is at most
+{lean}`‖L‖ₑ * (∑' x, ‖a x‖ₑ ^ p) ^ (1 / p) * (∑' x, ‖b x‖ₑ ^ r) ^ (1 / r)`.
+Where the series defining $`(a \star b)(x)` does not converge, its value is $`0`, so no summability
 hypothesis is needed. -/
 theorem tsum_eNorm_addConvolution_rpow_le (L : E →L[𝕜] E' →L[𝕜] F) (a : G → E) (b : G → E')
     (hp : 1 ≤ p) (hr : 1 ≤ r) (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹) :
@@ -140,10 +146,10 @@ theorem tsum_eNorm_addConvolution_rpow_le (L : E →L[𝕜] E' →L[𝕜] F) (a 
         gcongr
         exact tsum_addRingConvolution_rpow_le _ _ hp hr hq hpqr
 
-/-- Let `1 ≤ p`, `1 ≤ r`, `0 < q` with `1 + 1/q ≤ 1/p + 1/r`. If `‖a ·‖ ^ p` and `‖b ·‖ ^ r` are
-summable, the convolution of `a` and `b` along a continuous bilinear map into a complete space
-exists at every point: the convolution of the norms is finite everywhere, since its `ℓ^q` norm
-is. -/
+/-- Let $`1 \le p`, $`1 \le r`, $`0 < q` with $`1 + 1/q \le 1/p + 1/r`. If $`\|a \cdot\|^p` and
+$`\|b \cdot\|^r` are summable, the convolution of {lean}`a` and {lean}`b` along a continuous
+bilinear map into a complete space exists at every point: the convolution of the norms is finite
+everywhere, since its $`\mathcal{l}^q` norm is. -/
 theorem addConvolutionExists_of_summable_norm_rpow [CompleteSpace F] (L : E →L[𝕜] E' →L[𝕜] F)
     {a : G → E} {b : G → E'} (hp : 1 ≤ p) (hr : 1 ≤ r) (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹)
     (ha : Summable fun x ↦ ‖a x‖ ^ p) (hb : Summable fun x ↦ ‖b x‖ ^ r) :
@@ -175,8 +181,8 @@ theorem addConvolutionExists_of_summable_norm_rpow [CompleteSpace F] (L : E →L
         rw [ENNReal.tsum_mul_left]
         simp only [addRingConvolution_apply]
 
-/-- Young's inequality for families with summable powers of norms, as an inequality in `ℝ≥0∞`
-whose right side is the real bound. -/
+/-- Young's inequality for families with summable powers of norms, as an inequality in
+$`\mathbb{R}\ge0\infty` whose right side is the real bound. -/
 private theorem tsum_eNorm_addConvolution_rpow_le_ofReal (L : E →L[𝕜] E' →L[𝕜] F) {a : G → E}
     {b : G → E'} (hp : 1 ≤ p) (hr : 1 ≤ r) (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹)
     (ha : Summable fun x ↦ ‖a x‖ ^ p) (hb : Summable fun x ↦ ‖b x‖ ^ r) :
@@ -190,9 +196,9 @@ private theorem tsum_eNorm_addConvolution_rpow_le_ofReal (L : E →L[𝕜] E' �
     ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity), ← ofReal_norm,
     ← ENNReal.ofReal_mul (norm_nonneg _), ← ENNReal.ofReal_mul (by positivity)]
 
-/-- Let `1 ≤ p`, `1 ≤ r`, `0 < q` with `1 + 1/q ≤ 1/p + 1/r`. If `‖a ·‖ ^ p` and `‖b ·‖ ^ r` are
-summable, then `‖(a ⋆ b) ·‖ ^ q` is summable, for the convolution along any continuous bilinear
-map. -/
+/-- Let $`1 \le p`, $`1 \le r`, $`0 < q` with $`1 + 1/q \le 1/p + 1/r`. If $`\|a \cdot\|^p` and
+$`\|b \cdot\|^r` are summable, then $`\|(a \star b) \cdot\|^q` is summable, for the convolution
+along any continuous bilinear map. -/
 theorem summable_norm_addConvolution_rpow (L : E →L[𝕜] E' →L[𝕜] F) {a : G → E} {b : G → E'}
     (hp : 1 ≤ p) (hr : 1 ≤ r) (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹)
     (ha : Summable fun x ↦ ‖a x‖ ^ p) (hb : Summable fun x ↦ ‖b x‖ ^ r) :
@@ -204,10 +210,10 @@ theorem summable_norm_addConvolution_rpow (L : E →L[𝕜] E' →L[𝕜] F) {a 
   rw [← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hq.le,
     ENNReal.toReal_ofReal (by positivity)]
 
-/-- **Young's convolution inequality** for real sums. Let `1 ≤ p`, `1 ≤ r`, `0 < q` with
-`1 + 1/q ≤ 1/p + 1/r`. If `‖a ·‖ ^ p` and `‖b ·‖ ^ r` are summable, the convolution along a
-continuous bilinear map `L` satisfies
-`(∑' x, ‖(a ⋆ b) x‖ ^ q) ^ (1 / q) ≤ ‖L‖ (∑' x, ‖a x‖ ^ p) ^ (1 / p) (∑' x, ‖b x‖ ^ r) ^ (1 / r)`.
+/-- *Young's convolution inequality* for real sums. Let $`1 \le p`, $`1 \le r`, $`0 < q` with
+$`1 + 1/q \le 1/p + 1/r`. If $`\|a \cdot\|^p` and $`\|b \cdot\|^r` are summable, the convolution
+along a continuous bilinear map {lean}`L` satisfies
+$`\left(\sum_{x} \|(a \star b)(x)\|^q\right)^{1/q} \le \|L\| \left(\sum_{x} \|a(x)\|^p\right)^{1/p} \left(\sum_{x} \|b(x)\|^r\right)^{1/r}`.
 -/
 theorem tsum_norm_addConvolution_rpow_le (L : E →L[𝕜] E' →L[𝕜] F) {a : G → E} {b : G → E'}
     (hp : 1 ≤ p) (hr : 1 ≤ r) (hq : 0 < q) (hpqr : 1 + q⁻¹ ≤ p⁻¹ + r⁻¹)

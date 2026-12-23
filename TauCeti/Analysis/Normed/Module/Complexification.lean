@@ -10,64 +10,72 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import TauCeti.LinearAlgebra.Complex.Complexification
 import Mathlib.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complexification of a real seminormed space
 
-For a real normed space `X`, the complexification `X_ℂ = X ⊕ i X` is the complex vector space of
-formal sums `x + i y` with `x y : X`, where `(a + b i) • (x + i y) = (a x - b y) + i (b x + a y)`
-(its algebraic structure is in `TauCeti.LinearAlgebra.Complex.Complexification`).
-It is the standard device for applying complex-analytic spectral theory to operators on a real
-Banach space: a bounded real operator `T` extends to the complex-linear operator
-`T_ℂ (x + i y) = T x + i T y`.
+For a real normed space $`X`, the complexification $`X_{\mathbb{C}} = X \oplus i X` is the complex
+vector space of formal sums $`x + i y` with $`x, y \in X`, where
+$`(a + b i) \cdot (x + i y) = (a x - b y) + i (b x + a y)` (its algebraic structure is in
+{module}`TauCeti.LinearAlgebra.Complex.Complexification`). It is the standard device for applying
+complex-analytic spectral theory to operators on a real Banach space: a bounded real operator $`T`
+extends to the complex-linear operator $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)`.
 
-There are many equivalent complex norms on `X_ℂ`; this file uses the *Taylor norm*
+There are many equivalent complex norms on $`X_{\mathbb{C}}`; this file uses the _Taylor norm_
 
-`‖z‖ = ⨆ w ∈ 𝕋, ‖Re (w • z)‖`,
+$`\|z\| = \sup_{w \in \mathbb{T}} \|\operatorname{Re}(w \cdot z)\|`,
 
-that is, `‖x + i y‖ = sup_θ ‖cos θ • x - sin θ • y‖`.  With this norm the passage from `X` to
-`X_ℂ` loses no constants:
+that is, $`\|x + i y\| = \sup_{\theta} \|\cos \theta \cdot x - \sin \theta \cdot y\|`. With this
+norm the passage from $`X` to $`X_{\mathbb{C}}` loses no constants:
 
-* the embedding `x ↦ x + i 0` is an isometry (`TauCeti.Complexification.norm_ofReal`);
+* the embedding $`x \mapsto x + i 0` is an isometry
+  ({forward}`TauCeti.Complexification.norm_ofReal`);
 * the real and imaginary parts are bounded by the norm, and the norm by their sum
-  (`norm_re_le`, `norm_im_le`, `norm_le_norm_re_add_norm_im`), so `X_ℂ` carries the product
-  topology and is complete whenever `X` is;
+  ({forward (full := TauCeti.Complexification.norm_re_le)}`norm_re_le`,
+  {forward (full := TauCeti.Complexification.norm_im_le)}`norm_im_le`,
+  {forward (full := TauCeti.Complexification.norm_le_norm_re_add_norm_im)}`norm_le_norm_re_add_norm_im`),
+  so $`X_{\mathbb{C}}` carries the product topology and is complete whenever $`X` is;
 * the complexification of a bounded operator has the same operator norm
-  (`ContinuousLinearMap.norm_complexify`).
+  ({forward}`ContinuousLinearMap.norm_complexify`).
 
-Together with `ContinuousLinearMap.complexify_comp`, the last point means that an operator-norm
-estimate for real operators, such as a growth bound `‖S t‖ ≤ M e^{ω t}` for a family of operators
-or a bound `‖Rⁿ‖ ≤ C` on the powers of one operator, holds verbatim for their complexifications.
-(On a real Hilbert space the Taylor norm is in general not the Hilbert norm `√(‖x‖² + ‖y‖²)`; the
-two are equivalent.)
+Together with {forward}`ContinuousLinearMap.complexify_comp`, the last point means that an
+operator-norm estimate for real operators, such as a growth bound $`\|S t\| \le M e^{\omega t}` for
+a family of operators or a bound $`\|R^n\| \le C` on the powers of one operator, holds verbatim for
+their complexifications. (On a real Hilbert space the Taylor norm is in general not the Hilbert norm
+$`\sqrt{\|x\|^2 + \|y\|^2}`; the two are equivalent.)
 
 The construction, estimates, product equivalence, and extension of bounded operators also work
 for real seminormed spaces, giving a Taylor seminorm. Definiteness is needed only to obtain the
-`NormedAddCommGroup` instance from this seminormed structure.
+{name}`NormedAddCommGroup` instance from this seminormed structure.
 
 ## Main declarations
 
-* `TauCeti.Complexification.norm_le_iff`: the characterization of the Taylor seminorm by bounds
-  on the real parts of rotations.
-* `TauCeti.Complexification.instNormedSpace`, `TauCeti.Complexification.instCompleteSpace`: the
-  complex seminormed space structure, complete when `X` is, and continuous conjugation
-  `TauCeti.Complexification.conjCLE`, also as the real-linear map
-  `TauCeti.Complexification.conjCLM`.
-* `TauCeti.Complexification.equivProd`: `X_ℂ` is real-linearly homeomorphic to `X × X`.
-* `TauCeti.Complexification.equivPi`: the complexification of `ι → ℝ` is complex-linearly
-  homeomorphic to `ι → ℂ`.
-* `TauCeti.Complexification.continuousLinearMapEquiv`: complexification of real continuous Hom
-  agrees with complex Hom between complexifications (the bounded counterpart of
-  `TauCeti.Complexification.linearMapEquiv`, to which it reduces on underlying linear maps:
-  `TauCeti.Complexification.coe_continuousLinearMapEquiv_apply`).
-* `ContinuousLinearMap.complexify` and `ContinuousLinearEquiv.complexify`: the complex-linear
-  extension of bounded real operators and equivalences, with
-  `ContinuousLinearMap.norm_complexify` and the continuous algebra homomorphism
-  `ContinuousLinearMap.complexifyAlgHom` (`ContinuousLinearMap.continuous_complexifyAlgHom`).
-  The underlying linear map is `LinearMap.complexify` (`ContinuousLinearMap.coe_complexify`),
-  so `T.complexify` is the unique complex-linear extension of `T`
-  (`ContinuousLinearMap.eq_complexify_iff`) and has finite rank exactly when `T` does
-  (`LinearMap.hasFiniteRange_complexify_iff`).
+* {forward}`TauCeti.Complexification.norm_le_iff`: the characterization of the Taylor seminorm by
+  bounds on the real parts of rotations.
+* {forward}`TauCeti.Complexification.instNormedSpace`,
+  {forward}`TauCeti.Complexification.instCompleteSpace`: the complex seminormed space structure,
+  complete when $`X` is, and continuous conjugation {forward}`TauCeti.Complexification.conjCLE`,
+  also as the real-linear map {forward}`TauCeti.Complexification.conjCLM`.
+* {forward}`TauCeti.Complexification.equivProd`: $`X_{\mathbb{C}}` is real-linearly homeomorphic to
+  $`X \times X`.
+* {forward}`TauCeti.Complexification.equivPi`: the complexification of $`\iota \to \mathbb{R}` is
+  complex-linearly homeomorphic to $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.Complexification.continuousLinearMapEquiv`: complexification of real continuous
+  Hom agrees with complex Hom between complexifications (the bounded counterpart of
+  {name}`TauCeti.Complexification.linearMapEquiv`, to which it reduces on underlying linear maps:
+  {forward}`TauCeti.Complexification.coe_continuousLinearMapEquiv_apply`).
+* {forward}`ContinuousLinearMap.complexify` and {forward}`ContinuousLinearEquiv.complexify`: the
+  complex-linear extension of bounded real operators and equivalences, with
+  {forward}`ContinuousLinearMap.norm_complexify` and the continuous algebra homomorphism
+  {forward}`ContinuousLinearMap.complexifyAlgHom`
+  ({forward}`ContinuousLinearMap.continuous_complexifyAlgHom`). The underlying linear map is
+  {name}`LinearMap.complexify` ({forward}`ContinuousLinearMap.coe_complexify`), so
+  {forward}`ContinuousLinearMap.complexify` of $`T` is the unique complex-linear extension of $`T`
+  ({forward}`ContinuousLinearMap.eq_complexify_iff`) and has finite rank exactly when $`T` does
+  ({name}`LinearMap.hasFiniteRange_complexify_iff`).
 
 ## References
 
@@ -89,7 +97,8 @@ section Norm
 
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The Taylor seminorm `‖z‖ = ⨆ w ∈ 𝕋, ‖Re (w • z)‖` on the complexification. -/
+/-- The Taylor seminorm $`\|z\| = \sup_{w \in \mathbb{T}} \|\operatorname{Re}(w \cdot z)\|` on the
+complexification. -/
 instance : Norm (Complexification X) := ⟨fun z ↦ ⨆ w : Circle, ‖((w : ℂ) • z).re‖⟩
 
 theorem norm_def (z : Complexification X) : ‖z‖ = ⨆ w : Circle, ‖((w : ℂ) • z).re‖ := (rfl)
@@ -194,13 +203,13 @@ def ofRealLI : X →ₗᵢ[ℝ] Complexification X where
   __ := ofRealLm X
   norm_map' x := by rw [ofRealLm_apply, norm_ofReal]
 
-/-- The underlying linear map of `reCLM` is `reLm`. -/
+/-- The underlying linear map of {name}`reCLM` is {name}`reLm`. -/
 @[simp, norm_cast] theorem coe_reCLM : (reCLM X : Complexification X →ₗ[ℝ] X) = reLm X := (rfl)
 
-/-- The underlying linear map of `imCLM` is `imLm`. -/
+/-- The underlying linear map of {name}`imCLM` is {name}`imLm`. -/
 @[simp, norm_cast] theorem coe_imCLM : (imCLM X : Complexification X →ₗ[ℝ] X) = imLm X := (rfl)
 
-/-- The underlying linear map of `ofRealLI` is `ofRealLm`. -/
+/-- The underlying linear map of {name}`ofRealLI` is {name}`ofRealLm`. -/
 @[simp] theorem toLinearMap_ofRealLI : (ofRealLI X).toLinearMap = ofRealLm X := (rfl)
 
 variable {X}
@@ -221,14 +230,15 @@ theorem reCLM_comp_ofRealLI :
   ext x
   simp
 
-/-- The complexification is real-linearly homeomorphic to `X × X` via `z ↦ (re z, im z)`. -/
+/-- The complexification is real-linearly homeomorphic to $`X \times X` via
+$`z \mapsto (re z, im z)`. -/
 def equivProd : Complexification X ≃L[ℝ] X × X :=
   (equivProdLm X).toContinuousLinearEquivOfBounds 1 2
     (fun z ↦ by simpa using ⟨norm_re_le z, norm_im_le z⟩)
     (fun p ↦ (norm_le_norm_re_add_norm_im ((equivProdLm X).symm p)).trans <| by
       simpa [two_mul] using add_le_add (norm_fst_le p) (norm_snd_le p))
 
-/-- The underlying linear equivalence of `equivProd` is `equivProdLm`. -/
+/-- The underlying linear equivalence of {name}`equivProd` is {name}`equivProdLm`. -/
 @[simp] theorem toLinearEquiv_equivProd : (equivProd X).toLinearEquiv = equivProdLm X := (rfl)
 
 variable {X}
@@ -260,8 +270,9 @@ instance instNormedAddCommGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace 
 
 variable (ι : Type*) [Fintype ι]
 
-/-- The complexification of the real coordinate space `ι → ℝ` is complex-linearly homeomorphic to
-`ι → ℂ`, by combining the real and imaginary parts coordinatewise. -/
+/-- The complexification of the real coordinate space $`\iota \to \mathbb{R}` is complex-linearly
+homeomorphic to $`\iota \to \mathbb{C}`, by combining the real and imaginary parts coordinatewise.
+-/
 def equivPi : Complexification (ι → ℝ) ≃L[ℂ] (ι → ℂ) where
   toFun z i := ⟨z.re i, z.im i⟩
   invFun v := ⟨fun i ↦ (v i).re, fun i ↦ (v i).im⟩
@@ -312,8 +323,8 @@ open TauCeti TauCeti.Complexification
 variable {X Y Z : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X] [SeminormedAddCommGroup Y]
   [NormedSpace ℝ Y] [SeminormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- The complexification `T_ℂ (x + i y) = T x + i T y` of a bounded real operator, a bounded
-complex-linear operator. -/
+/-- The complexification $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)` of a bounded real operator, a
+bounded complex-linear operator. -/
 def complexify (T : X →L[ℝ] Y) : Complexification X →L[ℂ] Complexification Y :=
   (T : X →ₗ[ℝ] Y).complexify.mkContinuous ‖T‖ fun z ↦
     norm_le_iff.2 fun w ↦ by
@@ -324,7 +335,8 @@ def complexify (T : X →L[ℝ] Y) : Complexification X →L[ℂ] Complexificati
       exact (T.le_opNorm _).trans
         (mul_le_mul_of_nonneg_left (norm_circle_smul_re_le w z) (norm_nonneg T))
 
-/-- The underlying linear map of `T.complexify` is the complexification of `T` as a linear map. -/
+/-- The underlying linear map of {lean}`T.complexify` is the complexification of {lean}`T` as a
+linear map. -/
 @[simp, norm_cast]
 theorem coe_complexify (T : X →L[ℝ] Y) :
     (T.complexify : Complexification X →ₗ[ℂ] Complexification Y) =
@@ -340,7 +352,7 @@ theorem complexify_apply_im (T : X →L[ℝ] Y) (z : Complexification X) :
     (T.complexify z).im = T z.im := by
   simpa only [← coe_complexify, coe_coe] using (T : X →ₗ[ℝ] Y).complexify_apply_im z
 
-/-- `T_ℂ (x + i y) = T x + i T y`. -/
+/-- $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)`. -/
 theorem complexify_apply (T : X →L[ℝ] Y) (z : Complexification X) :
     T.complexify z = ⟨T z.re, T z.im⟩ := by
   simpa only [← coe_complexify, coe_coe] using (T : X →ₗ[ℝ] Y).complexify_apply z
@@ -350,7 +362,7 @@ theorem complexify_ofReal (T : X →L[ℝ] Y) (x : X) :
     T.complexify (ofReal x) = ofReal (T x) := by
   simpa only [← coe_complexify, coe_coe] using (T : X →ₗ[ℝ] Y).complexify_ofReal x
 
-/-- The complexification is the unique complex-linear extension of `T`. -/
+/-- The complexification is the unique complex-linear extension of {lean}`T`. -/
 theorem eq_complexify_iff (T : X →L[ℝ] Y) (S : Complexification X →L[ℂ] Complexification Y) :
     S = T.complexify ↔ ∀ x, S (ofReal x) = ofReal (T x) := by
   rw [← coe_inj, coe_complexify, LinearMap.eq_complexify_iff]
@@ -447,7 +459,7 @@ namespace TauCeti.Complexification
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
 
 variable (X) in
-/-- Complex conjugation on `TauCeti.Complexification X` as a continuous conjugate-linear
+/-- Complex conjugation on {lean}`TauCeti.Complexification X` as a continuous conjugate-linear
 equivalence. -/
 def conjCLE : Complexification X ≃L⋆[ℂ] Complexification X :=
   have hcont : Continuous (conj X) := ((equivProd X).symm.continuous.comp <|
@@ -460,7 +472,7 @@ def conjCLE : Complexification X ≃L⋆[ℂ] Complexification X :=
 @[simp] theorem conjCLE_symm : (conjCLE X).symm = conjCLE X := by ext <;> rfl
 
 variable (X) in
-/-- Complex conjugation on `TauCeti.Complexification X` as a continuous real-linear map. -/
+/-- Complex conjugation on {lean}`TauCeti.Complexification X` as a continuous real-linear map. -/
 def conjCLM : Complexification X →L[ℝ] Complexification X :=
   ⟨{ toFun := conj X
      map_add' := map_add (conj X)
@@ -478,8 +490,9 @@ open TauCeti
 variable {X Y Z : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
   [SeminormedAddCommGroup Y] [NormedSpace ℝ Y] [SeminormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- Complexification of a continuous `ℝ`-linear equivalence between real seminormed spaces, as a
-continuous `ℂ`-linear equivalence between their Taylor-seminormed complexifications. -/
+/-- Complexification of a continuous $`\mathbb{R}`-linear equivalence between real seminormed
+spaces, as a continuous $`\mathbb{C}`-linear equivalence between their Taylor-seminormed
+complexifications. -/
 def complexify (e : X ≃L[ℝ] Y) : Complexification X ≃L[ℂ] Complexification Y :=
   ofContinuousLinearMap e.toContinuousLinearMap.complexify
     e.symm.toContinuousLinearMap.complexify
@@ -583,15 +596,15 @@ private theorem continuousLinearMapEquiv_symm_apply_eq
     (T : Complexification X →L[ℂ] Complexification Y) :
     (continuousLinearMapEquiv X Y).symm T = homRestriction T := (rfl)
 
-/-- Forgetting continuity, `continuousLinearMapEquiv` is `linearMapEquiv` applied to the
+/-- Forgetting continuity, {name}`continuousLinearMapEquiv` is {name}`linearMapEquiv` applied to the
 underlying linear maps of the two components. -/
 @[simp] theorem coe_continuousLinearMapEquiv_apply (u : Complexification (X →L[ℝ] Y)) :
     (continuousLinearMapEquiv X Y u : Complexification X →ₗ[ℂ] Complexification Y) =
       linearMapEquiv X Y ((ContinuousLinearMap.coeLM ℝ).complexify u) := by
   rw [continuousLinearMapEquiv_apply_eq, coe_homExtension]
 
-/-- Forgetting continuity, the inverse of `continuousLinearMapEquiv` is the inverse of
-`linearMapEquiv`, componentwise. -/
+/-- Forgetting continuity, the inverse of {name}`continuousLinearMapEquiv` is the inverse of
+{name}`linearMapEquiv`, componentwise. -/
 @[simp] theorem complexify_coeLM_continuousLinearMapEquiv_symm_apply
     (T : Complexification X →L[ℂ] Complexification Y) :
     (ContinuousLinearMap.coeLM ℝ).complexify ((continuousLinearMapEquiv X Y).symm T) =

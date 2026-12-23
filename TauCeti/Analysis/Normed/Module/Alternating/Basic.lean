@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded scalar actions and derivatives of pullbacks of alternating maps
@@ -14,24 +17,26 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 A bounded scalar action on the coefficients induces a bounded scalar action on continuous
 alternating maps, by the corresponding operator-norm estimate for multilinear maps.
 
-For `f : F' [⋀^ι]→L[𝕜] G` and `A : F →L[𝕜] F'`, Mathlib's
-`ContinuousAlternatingMap.fderivCompContinuousLinearMap f A` is the derivative of
-`h ↦ f.compContinuousLinearMap h` at `A`. This derivative is natural under precomposition with
-`g : E →L[𝕜] F`: at `A ∘ g`, in the direction `B ∘ g`, it is the pullback along `g` of the
-derivative at `A` in the direction `B`,
+For $`f` a continuous $`\mathbb{k}`-multilinear alternating map from $`F'` to $`G` with arguments
+indexed by $`\iota` and $`A` a continuous $`\mathbb{k}`-linear map from $`F` to $`F'`, Mathlib's
+{name}`ContinuousAlternatingMap.fderivCompContinuousLinearMap` applied to $`f` and $`A` is the
+derivative of the map sending $`h` to {name}`ContinuousAlternatingMap.compContinuousLinearMap`
+applied to $`f` and $`h` at $`A`. This derivative is natural under precomposition with $`g`, a
+continuous $`\mathbb{k}`-linear map from $`E` to $`F`: at $`A \circ g`, in the direction
+$`B \circ g`, it is the pullback along $`g` of the derivative at $`A` in the direction $`B`,
 
-`f.fderivCompContinuousLinearMap (A ∘ g) (B ∘ g) = (f.fderivCompContinuousLinearMap A B) ∘ g`.
+$`\operatorname{fderivCompContinuousLinearMap}(f, A \circ g, B \circ g) = \operatorname{fderivCompContinuousLinearMap}(f, A, B) \circ g`.
 
-For `A` the identity of `F`, the right-hand side pulls back along `g` the action of the endomorphism
-`B` of `F` on `f` as a derivation. This is the form in which the derivation action of the
-derivative of a vector field, the second term of the Lie derivative of a differential form,
+For $`A` the identity of $`F`, the right-hand side pulls back along $`g` the action of the
+endomorphism $`B` of $`F` on $`f` as a derivation. This is the form in which the derivation action
+of the derivative of a vector field, the second term of the Lie derivative of a differential form,
 appears when a pullback along a flow is differentiated in time.
 
-The pullbacks of `f` along two continuous linear maps `L` and `L'` differ in norm by at most
-`‖f‖ n max (‖L‖, ‖L'‖)^(n - 1) ‖L - L'‖`, where `n` is the number of arguments
-(`ContinuousAlternatingMap.norm_compContinuousLinearMap_sub_compContinuousLinearMap_le`), and the
-pullback of a continuous family of continuous alternating maps along a continuous family of
-continuous linear maps is continuous (`Continuous.compContinuousLinearMap`).
+The pullbacks of $`f` along two continuous linear maps $`L` and $`L'` differ in norm by at most
+$`\|f\| n \max (\|L\|, \|L'\|)^{n - 1} \|L - L'\|`, where $`n` is the number of arguments
+({forward}`ContinuousAlternatingMap.norm_compContinuousLinearMap_sub_compContinuousLinearMap_le`),
+and the pullback of a continuous family of continuous alternating maps along a continuous family of
+continuous linear maps is continuous ({forward}`Continuous.compContinuousLinearMap`).
 -/
 
 public section
@@ -49,8 +54,9 @@ variable {𝕜 E F F' G ι : Type*} [NontriviallyNormedField 𝕜] [SeminormedAd
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup F']
   [NormedSpace 𝕜 F'] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [Fintype ι] [DecidableEq ι]
 
-/-- The derivative of the pullback is natural under precomposition: at `A ∘ g`, in the direction
-`B ∘ g`, it is the pullback along `g` of the derivative at `A` in the direction `B`. -/
+/-- The derivative of the pullback is natural under precomposition: at $`A \circ g`, in the
+direction $`B \circ g`, it is the pullback along {lean}`g` of the derivative at {lean}`A` in the
+direction {lean}`B`. -/
 theorem fderivCompContinuousLinearMap_comp_comp (f : F' [⋀^ι]→L[𝕜] G) (A B : F →L[𝕜] F')
     (g : E →L[𝕜] F) :
     f.fderivCompContinuousLinearMap (A ∘L g) (B ∘L g) =
@@ -62,9 +68,9 @@ theorem fderivCompContinuousLinearMap_comp_comp (f : F' [⋀^ι]→L[𝕜] G) (A
   · simp
   · simp [Function.update_of_ne hj]
 
-/-- The derivative of the pullback at `g` in the direction `B ∘ g` is the pullback along `g` of the
-derivative at the identity in the direction `B`: the case `A = id` of
-`fderivCompContinuousLinearMap_comp_comp`. -/
+/-- The derivative of the pullback at {lean}`g` in the direction $`B \circ g` is the pullback along
+{lean}`g` of the derivative at the identity in the direction {lean}`B`: the case
+$`A = \operatorname{id}` of {name}`fderivCompContinuousLinearMap_comp_comp`. -/
 theorem fderivCompContinuousLinearMap_comp (f : F [⋀^ι]→L[𝕜] G) (g : E →L[𝕜] F)
     (B : F →L[𝕜] F) :
     f.fderivCompContinuousLinearMap g (B ∘L g) =
@@ -72,8 +78,9 @@ theorem fderivCompContinuousLinearMap_comp (f : F [⋀^ι]→L[𝕜] G) (g : E �
   simpa using f.fderivCompContinuousLinearMap_comp_comp (.id 𝕜 F) B g
 
 omit [DecidableEq ι] in
-/-- The pullbacks of a continuous alternating map in `n` arguments along two continuous linear maps
-`L` and `L'` differ in norm by at most `‖a‖ n max (‖L‖, ‖L'‖)^(n - 1) ‖L - L'‖`. -/
+/-- The pullbacks of a continuous alternating map in $`n` arguments along two continuous linear maps
+{lean}`L` and {lean}`L'` differ in norm by at most
+$`\|a\| n \max (\|L\|, \|L'\|)^{n - 1} \|L - L'\|`. -/
 theorem norm_compContinuousLinearMap_sub_compContinuousLinearMap_le (a : F' [⋀^ι]→L[𝕜] G)
     (L L' : F →L[𝕜] F') :
     ‖a.compContinuousLinearMap L - a.compContinuousLinearMap L'‖ ≤
@@ -89,8 +96,8 @@ theorem norm_compContinuousLinearMap_sub_compContinuousLinearMap_le (a : F' [⋀
   · exact pi_norm_const_le (L - L')
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The pullback `x ↦ (f x).compContinuousLinearMap (g x)` of a continuous family of continuous
-alternating maps along a continuous family of continuous linear maps is continuous. -/
+/-- The pullback {lean}`fun x ↦ (f x).compContinuousLinearMap (g x)` of a continuous family of
+continuous alternating maps along a continuous family of continuous linear maps is continuous. -/
 @[fun_prop]
 theorem _root_.Continuous.compContinuousLinearMap [Finite ι] {X : Type*} [TopologicalSpace X]
     {f : X → F' [⋀^ι]→L[𝕜] G} {g : X → F →L[𝕜] F'} (hf : Continuous f) (hg : Continuous g) :

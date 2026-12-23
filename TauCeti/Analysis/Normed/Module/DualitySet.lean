@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.HahnBanach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The duality set of a vector in a normed space
 
-For a vector `x` of a normed space `E` over `𝕜 = ℝ` or `ℂ`, the **(normalized) duality set**
+For a vector $`x` of a normed space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the
+*(normalized) duality set*
 
-`J(x) = {x' ∈ E' | x' x = ‖x‖² ∧ ‖x'‖ = ‖x‖}`
+$`J(x) = \{x' \in E' \mid x'(x) = \|x\|^2 \wedge \|x'\| = \|x\|\}`
 
-collects the continuous linear functionals that realize the norm of `x` in the sharpest possible
-way. The set-valued map `x ↦ J(x)` is the *duality map* of `E`. On a Hilbert space `J(x)` is the
-singleton `{⟪x, ·⟫}`, and in general it is the tool through which inner-product arguments
-(`⟪A x, x⟫ ≤ 0`, say) are transported to Banach spaces; the main consumer is the duality-map
-characterization of dissipative operators in semigroup theory.
+collects the continuous linear functionals that realize the norm of $`x` in the sharpest possible
+way. The set-valued map $`x \mapsto J(x)` is the _duality map_ of $`E`. On a Hilbert space $`J(x)`
+is the singleton $`\{\langle x, \cdot \rangle\}`, and in general it is the tool through which
+inner-product arguments ($`\langle A x, x \rangle \le 0`, say) are transported to Banach spaces; the
+main consumer is the duality-map characterization of dissipative operators in semigroup theory.
 
-The Hahn--Banach theorem makes every `J(x)` nonempty (`dualitySet_nonempty`), and the norm
-condition can be weakened to an inequality (`mem_dualitySet_iff_norm_le`), which is how members
-are usually produced: rescale a norming functional of norm at most one (`smul_mem_dualitySet`).
-Rescaled members of `J(x)` attain the scaled Fenchel–Young inequality at `x`
-(`exists_le_two_mul_re_apply_sub`).
+The Hahn--Banach theorem makes every $`J(x)` nonempty
+({forward (full := TauCeti.dualitySet_nonempty)}`dualitySet_nonempty`), and the norm condition can
+be weakened to an inequality
+({forward (full := TauCeti.mem_dualitySet_iff_norm_le)}`mem_dualitySet_iff_norm_le`), which is how
+members are usually produced: rescale a norming functional of norm at most one
+({forward (full := TauCeti.smul_mem_dualitySet)}`smul_mem_dualitySet`). Rescaled members of $`J(x)`
+attain the scaled Fenchel–Young inequality at $`x`
+({forward (full := TauCeti.exists_le_two_mul_re_apply_sub)}`exists_le_two_mul_re_apply_sub`).
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Definition II.3.13 (the duality set).
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
-  Chapter 1, Section 4 (the duality set `F(x)`).
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
+  Chapter 1, Section 4 (the duality set $`F(x)`).
 -/
 
 public section
@@ -42,8 +49,8 @@ open scoped Pointwise
 
 variable (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The **(normalized) duality set** `J(x)` of a vector `x` in a normed space: the continuous
-linear functionals `x'` with `x' x = ‖x‖²` and `‖x'‖ = ‖x‖`. -/
+/-- The *(normalized) duality set* $`J(x)` of a vector {lean}`x` in a normed space: the continuous
+linear functionals $`x'` with $`x'(x) = \|x\|^2` and $`\|x'\| = \|x\|`. -/
 def dualitySet (x : E) : Set (StrongDual 𝕜 E) :=
   {f | f x = (‖x‖ : 𝕜) ^ 2 ∧ ‖f‖ = ‖x‖}
 
@@ -55,8 +62,8 @@ theorem mem_dualitySet_iff {x : E} {f : StrongDual 𝕜 E} :
     f ∈ dualitySet 𝕜 x ↔ f x = (‖x‖ : 𝕜) ^ 2 ∧ ‖f‖ = ‖x‖ :=
   Iff.rfl
 
-/-- In the definition of the duality set the norm condition may be weakened to `‖x'‖ ≤ ‖x‖`:
-the reverse inequality is forced by `x' x = ‖x‖²`. -/
+/-- In the definition of the duality set the norm condition may be weakened to $`\|x'\| \le \|x\|`:
+the reverse inequality is forced by $`x'(x) = \|x\|^2`. -/
 theorem mem_dualitySet_iff_norm_le {x : E} {f : StrongDual 𝕜 E} :
     f ∈ dualitySet 𝕜 x ↔ f x = (‖x‖ : 𝕜) ^ 2 ∧ ‖f‖ ≤ ‖x‖ := by
   refine ⟨fun h => ⟨h.1, h.2.le⟩, fun ⟨hfx, hle⟩ => ⟨hfx, le_antisymm hle ?_⟩⟩
@@ -64,16 +71,16 @@ theorem mem_dualitySet_iff_norm_le {x : E} {f : StrongDual 𝕜 E} :
   simp only [hfx, norm_pow, RCLike.norm_ofReal, abs_norm] at h
   nlinarith [norm_nonneg f]
 
-/-- Rescaling a norming functional: if `‖g‖ ≤ 1` and `g x = ‖x‖`, then `‖x‖ • g` lies in the
-duality set of `x`. -/
+/-- Rescaling a norming functional: if $`\|g\| \le 1` and {lean}`g x = ‖x‖`, then $`\|x\| \cdot g`
+lies in the duality set of {lean}`x`. -/
 theorem smul_mem_dualitySet {x : E} {g : StrongDual 𝕜 E} (hg : ‖g‖ ≤ 1)
     (hgx : g x = ‖x‖) : (‖x‖ : 𝕜) • g ∈ dualitySet 𝕜 x := by
   refine mem_dualitySet_iff_norm_le.mpr ⟨by simp [hgx, sq], ?_⟩
   rw [norm_smul, RCLike.norm_ofReal, abs_norm]
   exact mul_le_of_le_one_right (norm_nonneg x) hg
 
-/-- If `f` lies in the duality set of `x`, then `star c • f` lies in the duality set of `c • x`:
-scaling a vector scales its duality functionals by the conjugate scalar. -/
+/-- If {lean}`f` lies in the duality set of {lean}`x`, then {lean}`star c • f` lies in the duality
+set of $`c \cdot x`: scaling a vector scales its duality functionals by the conjugate scalar. -/
 theorem star_smul_mem_dualitySet {x : E} {f : StrongDual 𝕜 E}
     (hf : f ∈ dualitySet 𝕜 x) (c : 𝕜) :
     star c • f ∈ dualitySet 𝕜 (c • x) := by
@@ -83,13 +90,13 @@ theorem star_smul_mem_dualitySet {x : E} {f : StrongDual 𝕜 E}
     ← mul_assoc, RCLike.star_def, RCLike.mul_conj]
 
 variable (𝕜) in
-/-- **The duality set is nonempty**, by the Hahn--Banach theorem. -/
+/-- *The duality set is nonempty*, by the Hahn--Banach theorem. -/
 theorem dualitySet_nonempty (x : E) : (dualitySet 𝕜 x).Nonempty := by
   obtain ⟨g, hg, hgx⟩ := exists_dual_vector'' 𝕜 x
   exact ⟨_, smul_mem_dualitySet hg hgx⟩
 
-/-- The scaled Fenchel–Young inequality `2 re (f x) ≤ ‖f‖ ^ 2 / c + c ‖x‖ ^ 2` is attained at every
-vector: a functional in the duality set of `x`, rescaled by `0 < c`, realizes it. -/
+/-- The scaled Fenchel–Young inequality $`2 re (f x) \le \|f\|^2 / c + c \|x\|^2` is attained at
+every vector: a functional in the duality set of {lean}`x`, rescaled by $`0 < c`, realizes it. -/
 theorem exists_le_two_mul_re_apply_sub (x : E) {c : ℝ} (hc : 0 < c) :
     ∃ f : StrongDual 𝕜 E, c * ‖x‖ ^ 2 ≤ 2 * RCLike.re (f x) - ‖f‖ ^ 2 / c := by
   obtain ⟨J, hJx, hJ⟩ := dualitySet_nonempty 𝕜 x

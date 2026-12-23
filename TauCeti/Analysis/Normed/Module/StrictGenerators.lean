@@ -15,43 +15,49 @@ import Mathlib.Analysis.Normed.Group.Constructions
 import TauCeti.Analysis.Normed.Group.OpenMapping
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Topology.Algebra.IsUniformGroup.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite strict generating systems of normed submodules
 
-Let `N` be a submodule of a normed module `M` over a seminormed ring `A`. A finite set `F` of
-nonzero elements of `N` generates `N` *strictly* when every `y ∈ N` is a combination
-`∑ x ∈ F, a x • x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`, so that no cancellation between the terms is needed
-to represent `y`.
+Let $`N` be a submodule of a normed module $`M` over a seminormed ring $`A`. A finite set $`F` of
+nonzero elements of $`N` generates $`N` _strictly_ when every $`y \in N` is a combination
+$`\sum_{x \in F} a(x) \cdot x` with $`\|a(x)\| \cdot \|x\| \le \|y\|`, so that no cancellation
+between the terms is needed to represent $`y`.
 
-Because `F` is finite and consists of nonzero elements, the coefficients `a x` of such a
-representation are bounded by `(∑ x ∈ F, ‖x‖⁻¹) * ‖y‖`. The linear-combination map `(F → A) → N`
-therefore has uniformly norm-bounded lifts, making it an open quotient map onto `N` with its
-subspace topology (`TauCeti.isOpenMap_of_exists_norm_le`). Consequently:
+Because $`F` is finite and consists of nonzero elements, the coefficients $`a(x)` of such a
+representation are bounded by $`\left(\sum_{x \in F} \|x\|^{-1}\right) \cdot \|y\|`. The
+linear-combination map $`(F \to A) \to N` therefore has uniformly norm-bounded lifts, making it an
+open quotient map onto $`N` with its subspace topology
+({name}`TauCeti.isOpenMap_of_exists_norm_le`). Consequently:
 
-* the subspace topology on `N` is the module topology over `A`
-  (`Submodule.isModuleTopology_of_exists_finset_eq_sum_smul`);
-* any linear map into `M` (or into a quotient `M ⧸ N` with exact quotient-norm representatives)
+* the subspace topology on $`N` is the module topology over $`A`
+  ({forward}`Submodule.isModuleTopology_of_exists_finset_eq_sum_smul`);
+* any linear map into $`M` (or into a quotient $`M / N` with exact quotient-norm representatives)
   whose range (or range preimage) has a finite strict generating system admits uniformly
   norm-bounded preimages on its range
-  (`LinearMap.exists_preimage_norm_le_of_exists_finset_eq_sum_smul`,
-  `LinearMap.exists_preimage_norm_le_quotient_of_exists_finset_eq_sum_smul`);
-* when `A` is complete, `N` is complete (`Submodule.completeSpace_of_exists_finset_eq_sum_smul`)
-  and hence closed in `M` (`Submodule.isClosed_of_exists_finset_eq_sum_smul`).
+  ({forward}`LinearMap.exists_preimage_norm_le_of_exists_finset_eq_sum_smul`,
+  {forward}`LinearMap.exists_preimage_norm_le_quotient_of_exists_finset_eq_sum_smul`);
+* when $`A` is complete, $`N` is complete
+  ({forward}`Submodule.completeSpace_of_exists_finset_eq_sum_smul`) and hence closed in $`M`
+  ({forward}`Submodule.isClosed_of_exists_finset_eq_sum_smul`).
 
-When the norm of `A` is multiplicative and ultrametric, the action of `A` on `M` multiplies norms,
-and the norm of every nonzero element of `N` is the norm of a unit of `A`, each generator can be
-divided by such a unit. This gives a strict generating system of elements of norm one, with
-coefficients bounded by `‖y‖` (`Submodule.exists_finset_norm_eq_one_of_exists_finset_eq_sum_smul`).
-For ideals and submodules of finite free modules over a Tate algebra at unit polyradius the units
-used for this normalisation can be chosen to be nonzero constants, whose norms are all the values
-of the Gauss norm.
+When the norm of $`A` is multiplicative and ultrametric, the action of $`A` on $`M` multiplies
+norms, and the norm of every nonzero element of $`N` is the norm of a unit of $`A`, each generator
+can be divided by such a unit. This gives a strict generating system of elements of norm one, with
+coefficients bounded by $`\|y\|`
+({forward}`Submodule.exists_finset_norm_eq_one_of_exists_finset_eq_sum_smul`). For ideals and
+submodules of finite free modules over a Tate algebra at unit polyradius the units used for this
+normalisation can be chosen to be nonzero constants, whose norms are all the values of the Gauss
+norm.
 
-When `algebraMap P A` surjects onto the closed unit ball of `A` and an injective `P`-linear map
-`J : M₀ →ₗ[P] M` has the closed unit ball of `M` as its range, any finite generating system of `N`
-consisting of elements of norm at most one with coefficients bounded by `‖y‖` lifts along `J` to a
-finite generating set for `J ⁻¹' N` over `P`
-(`Submodule.exists_finset_subset_preimage_and_eq_sum_smul`).
+When {name}`algebraMap` from $`P` to $`A` surjects onto the closed unit ball of $`A` and an
+injective $`P`-linear map $`J` from $`M_0` to $`M` has the closed unit ball of $`M` as its range,
+any finite generating system of $`N` consisting of elements of norm at most one with coefficients
+bounded by $`\|y\|` lifts along $`J` to a finite generating set for {forward_lean}`J ⁻¹' N` over
+$`P` ({forward}`Submodule.exists_finset_subset_preimage_and_eq_sum_smul`).
 -/
 
 public section
@@ -64,8 +70,8 @@ section OpenQuotient
 
 variable {A M : Type*} [SeminormedRing A] [NormedAddCommGroup M] [Module A M] [IsBoundedSMul A M]
 
-/-- The linear-combination map from `F → A` onto a submodule strictly generated by `F` has
-uniformly bounded lifts, hence is an open quotient map onto `N` with its subspace topology. -/
+/-- The linear-combination map from $`F \to A` onto a submodule strictly generated by $`F` has
+uniformly bounded lifts, hence is an open quotient map onto {lean}`N` with its subspace topology. -/
 private theorem exists_isOpenQuotientMap_of_exists_finset_eq_sum_smul {N : Submodule A M}
     (hN : ∃ F : Finset M, (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
       ∀ y ∈ N, ∃ a : M → A, y = ∑ x ∈ F, a x • x ∧ ∀ x ∈ F, ‖a x‖ * ‖x‖ ≤ ‖y‖) :
@@ -93,9 +99,10 @@ private theorem exists_isOpenQuotientMap_of_exists_finset_eq_sum_smul {N : Submo
   refine ⟨F, Φ, hsurj, IsModuleTopology.continuous_of_linearMap Φ,
     TauCeti.isOpenMap_of_exists_norm_le Φ.toAddMonoidHom hlift⟩
 
-/-- **Subspace module topology from strict generators.** If a submodule `N` of a normed module `M`
-over a seminormed ring `A` has a finite strict generating system, its subspace topology is the
-module topology over `A`. Neither completeness nor commutativity of `A` is needed. -/
+/-- *Subspace module topology from strict generators.* If a submodule {lean}`N` of a normed module
+{lean}`M` over a seminormed ring {lean}`A` has a finite strict generating system, its subspace
+topology is the module topology over {lean}`A`. Neither completeness nor commutativity of {lean}`A`
+is needed. -/
 theorem isModuleTopology_of_exists_finset_eq_sum_smul {N : Submodule A M}
     (hN : ∃ F : Finset M, (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
       ∀ y ∈ N, ∃ a : M → A, y = ∑ x ∈ F, a x • x ∧ ∀ x ∈ F, ‖a x‖ * ‖x‖ ≤ ‖y‖) :
@@ -105,10 +112,11 @@ theorem isModuleTopology_of_exists_finset_eq_sum_smul {N : Submodule A M}
     (ModuleTopology.eq_coinduced_of_surjective hquot.surjective).symm⟩
 
 omit [IsBoundedSMul A M] in
-/-- **Uniformly bounded preimages from strict generators of the range.** If the range of a linear
-map `f : M₀ →ₗ[A] M` from a seminormed `A`-module into a normed `A`-module has a finite strict
-generating system, there is `C > 0` such that every `z ∈ LinearMap.range f` has a preimage `x : M₀`
-with `‖x‖ ≤ C * ‖z‖`. Neither continuity of `f` nor completeness of `A` or `M₀` is needed. -/
+/-- *Uniformly bounded preimages from strict generators of the range.* If the range of a linear map
+{lean}`f : M₀ →ₗ[A] M` from a seminormed {lean}`A`-module into a normed {lean}`A`-module has a
+finite strict generating system, there is $`C > 0` such that every $`z \in`
+{lean}`LinearMap.range f` has a preimage $`x : M_0` with $`\|x\| \le C \cdot \|z\|`. Neither
+continuity of {lean}`f` nor completeness of {lean}`A` or {lean}`M₀` is needed. -/
 theorem _root_.LinearMap.exists_preimage_norm_le_of_exists_finset_eq_sum_smul
     {M₀ : Type*} [SeminormedAddCommGroup M₀] [Module A M₀] [IsBoundedSMul A M₀] (f : M₀ →ₗ[A] M)
     (hr : ∃ F : Finset M, (∀ y ∈ F, y ∈ LinearMap.range f ∧ y ≠ 0) ∧
@@ -131,11 +139,12 @@ theorem _root_.LinearMap.exists_preimage_norm_le_of_exists_finset_eq_sum_smul
           mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg z)
 
 omit [IsBoundedSMul A M] in
-/-- **Uniformly bounded preimages into a quotient from strict generators and exact
-representatives.** Let `N` be a submodule of a normed `A`-module `M`, and `f : M₀ →ₗ[A] M ⧸ N` a
-linear map from a seminormed `A`-module `M₀`. If every class in `LinearMap.range f` has a
-representative in `M` attaining its quotient norm, and `(LinearMap.range f).comap N.mkQ ≤ M` admits
-a finite strict generating system, then `f` has uniformly norm-bounded preimages on its range. -/
+/-- *Uniformly bounded preimages into a quotient from strict generators and exact representatives.*
+Let {lean}`N` be a submodule of a normed {lean}`A`-module {lean}`M`, and {lean}`f : M₀ →ₗ[A] M ⧸ N`
+a linear map from a seminormed {lean}`A`-module {lean}`M₀`. If every class in
+{lean}`LinearMap.range f` has a representative in {lean}`M` attaining its quotient norm, and
+{lean}`(LinearMap.range f).comap N.mkQ` (a submodule of {lean}`M`) admits a finite strict generating
+system, then {lean}`f` has uniformly norm-bounded preimages on its range. -/
 theorem _root_.LinearMap.exists_preimage_norm_le_quotient_of_exists_finset_eq_sum_smul
     {M₀ : Type*} [SeminormedAddCommGroup M₀] [Module A M₀] [IsBoundedSMul A M₀]
     {N : Submodule A M} (f : M₀ →ₗ[A] (M ⧸ N))
@@ -165,7 +174,7 @@ theorem _root_.LinearMap.exists_preimage_norm_le_quotient_of_exists_finset_eq_su
       _ ≤ (1 + ∑ y ∈ F, ‖u y‖ / ‖y‖) * ‖w‖ :=
           mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg w)
 
-/-- **Completeness from strict generators.** Over a complete seminormed ring, every submodule of a
+/-- *Completeness from strict generators.* Over a complete seminormed ring, every submodule of a
 normed module admitting a finite strict generating system is complete in the induced norm. -/
 theorem completeSpace_of_exists_finset_eq_sum_smul [CompleteSpace A] {N : Submodule A M}
     (hN : ∃ F : Finset M, (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
@@ -174,7 +183,7 @@ theorem completeSpace_of_exists_finset_eq_sum_smul [CompleteSpace A] {N : Submod
   obtain ⟨F, Φ, hquot⟩ := exists_isOpenQuotientMap_of_exists_finset_eq_sum_smul hN
   exact hquot.completeSpace
 
-/-- **Closedness from strict generators.** Over a complete seminormed ring, every submodule of a
+/-- *Closedness from strict generators.* Over a complete seminormed ring, every submodule of a
 normed module admitting a finite strict generating system is closed. -/
 theorem isClosed_of_exists_finset_eq_sum_smul [CompleteSpace A] {N : Submodule A M}
     (hN : ∃ F : Finset M, (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
@@ -189,11 +198,12 @@ section Normalise
 variable {A M : Type*} [NormedRing A] [NormMulClass A] [IsUltrametricDist A]
   [SeminormedAddCommGroup M] [Module A M] [NormSMulClass A M]
 
-/-- **Normalising a strict generating system.** Let `N` be a submodule of a normed module over
-a ring with a multiplicative ultrametric norm, such that the norm of every nonzero element of `N`
-is the norm of a unit. If finitely many nonzero elements `x` of `N` generate it strictly, with each
-`y ∈ N` a combination `∑ x, a x • x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`, then finitely many elements of `N`
-of norm one generate it with coefficients `‖a x‖ ≤ ‖y‖`. -/
+/-- *Normalising a strict generating system.* Let {lean}`N` be a submodule of a normed module over a
+ring with a multiplicative ultrametric norm, such that the norm of every nonzero element of
+{lean}`N` is the norm of a unit. If finitely many nonzero elements $`x` of {lean}`N` generate it
+strictly, with each $`y \in N` a combination $`\sum_x a(x) \cdot x` with
+$`\|a(x)\| \cdot \|x\| \le \|y\|`, then finitely many elements of {lean}`N` of norm one generate it
+with coefficients $`\|a x\| \le \|y\|`. -/
 theorem exists_finset_norm_eq_one_of_exists_finset_eq_sum_smul {N : Submodule A M}
     (hunit : ∀ x ∈ N, x ≠ 0 → ∃ u : A, IsUnit u ∧ ‖u‖ = ‖x‖)
     (hN : ∃ F : Finset M, (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
@@ -236,13 +246,14 @@ end Normalise
 
 section IntegralLift
 
-/-- **Integral descent of norm-bounded strict generators.** Let `P` be a commutative semiring
-mapping into a seminormed ring `A` such that every element of `A` of norm at most one lies in
-`Set.range (algebraMap P A)`, and let `J : M₀ →ₗ[P] M` be an injective `P`-linear map into a
-seminormed `A`-module `M` whose range is `{w : M | ‖w‖ ≤ 1}`. If a submodule `N : Submodule A M` is
-generated by a finite set `F` of elements of norm at most one with coefficients bounded by `‖y‖`,
-then `F` lifts along `J` to a finite set `G : Finset M₀` with `(G : Set M₀) ⊆ J ⁻¹' N` such that
-every `v : M₀` with `J v ∈ N` is a `P`-linear combination of `G`. -/
+/-- *Integral descent of norm-bounded strict generators.* Let {lean}`P` be a commutative semiring
+mapping into a seminormed ring {lean}`A` such that every element of {lean}`A` of norm at most one
+lies in {lean}`Set.range (algebraMap P A)`, and let {lean}`J : M₀ →ₗ[P] M` be an injective
+{lean}`P`-linear map into a seminormed {lean}`A`-module {lean}`M` whose range is
+{lean}`{w : M | ‖w‖ ≤ 1}`. If a submodule {lean}`N : Submodule A M` is generated by a finite set
+$`F` of elements of norm at most one with coefficients bounded by $`\|y\|`, then $`F` lifts along
+{lean}`J` to a finite set $`G`, a {lean}`Finset M₀`, with {forward_lean}`(G : Set M₀) ⊆ J ⁻¹' N`
+such that every $`v : M_0` with $`J v \in N` is a {lean}`P`-linear combination of $`G`. -/
 theorem exists_finset_subset_preimage_and_eq_sum_smul
     {P A M₀ M : Type*} [CommSemiring P] [SeminormedRing A] [Algebra P A]
     [AddCommMonoid M₀] [Module P M₀] [SeminormedAddCommGroup M] [Module A M] [Module P M]

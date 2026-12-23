@@ -15,49 +15,57 @@ import TauCeti.MeasureTheory.Function.Lp.LiftSimpleFunc
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.MeasureTheory.Function.SimpleFunc.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex interpolation of Lebesgue spaces: `Lᵖ ⊆ [L^{p₀}, L^{p₁}]_θ`
+# Complex interpolation of Lebesgue spaces: $`L^p \subseteq [L^{p_0}, L^{p_1}]_{\theta}`
 
-For `1 ≤ p₀, p₁ ≤ ∞`, `0 ≤ θ ≤ 1` and the interpolated exponent
-`1 / p = (1 - θ) / p₀ + θ / p₁` with `p < ∞`, every `f ∈ Lᵖ(μ; E)` lies in the complex
-interpolation space `[L^{p₀}, L^{p₁}]_θ` of the Lebesgue couple, with
-`‖f‖_{[L^{p₀}, L^{p₁}]_θ} ≤ ‖f‖_{Lᵖ}`. This is one of the two inclusions of the identity
-`[L^{p₀}, L^{p₁}]_θ = Lᵖ` (Bergh–Löfström, Theorem 5.1.1), the base case of the complex
-interpolation of Bessel-potential spaces `[H^{s₀,p₀}, H^{s₁,p₁}]_θ = H^{s_θ,p_θ}`.
+For $`1 \le p_0, p_1 \le \infty`, $`0 \le \theta \le 1` and the interpolated exponent
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` with $`p < \infty`, every $`f \in L^p(\mu; E)` lies in
+the complex interpolation space $`[L^{p_0}, L^{p_1}]_{\theta}` of the Lebesgue couple, with
+$`\|f\|_{[L^{p_0}, L^{p_1}]_{\theta}} \le \|f\|_{L^p}`. This is one of the two inclusions of the
+identity $`[L^{p_0}, L^{p_1}]_{\theta} = L^p` (Bergh–Löfström, Theorem 5.1.1), the base case of the
+complex interpolation of Bessel-potential spaces
+$`[H^{s_0,p_0}, H^{s_1,p_1}]_{\theta} = H^{s_{\theta},p_{\theta}}`.
 
-The coefficients `E` are an arbitrary complex Banach space.
+The coefficients $`E` are an arbitrary complex Banach space.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.lpToLebesgueComplexMethod`: the inclusion
-  `Lᵖ → [L^{p₀}, L^{p₁}]_θ`, a continuous linear map of norm at most one
-  (`TauCeti.CompatibleCouple.norm_lpToLebesgueComplexMethod_le`). It lies over the embedding
-  `Lᵖ → L¹ + L^∞` (`TauCeti.CompatibleCouple.sumSpaceEmbed_toSum_lpToLebesgueComplexMethod`),
-  and over `TauCeti.CompatibleCouple.lpToLebesgueSum` when `p₀ ≤ p ≤ p₁`.
-* `TauCeti.CompatibleCouple.exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le`: the inclusion with
-  its norm bound as an existence statement, which also covers `p = p₀ = p₁ = ∞`, and its
-  `0 < θ < 1` form `..._of_mem_Ioo`, valid for every `p`.
+* {forward}`TauCeti.CompatibleCouple.lpToLebesgueComplexMethod`: the inclusion
+  $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}`, a continuous linear map of norm at most one
+  ({forward}`TauCeti.CompatibleCouple.norm_lpToLebesgueComplexMethod_le`). It lies over the
+  embedding $`L^p \to L^1 + L^{\infty}`
+  ({forward}`TauCeti.CompatibleCouple.sumSpaceEmbed_toSum_lpToLebesgueComplexMethod`), and over
+  {name}`TauCeti.CompatibleCouple.lpToLebesgueSum` when $`p_0 \le p \le p_1`.
+* {forward}`TauCeti.CompatibleCouple.exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le`: the inclusion
+  with its norm bound as an existence statement, which also covers $`p = p_0 = p_1 = \infty`, and
+  its $`0 < \theta < 1` form {name}`TauCeti.CompatibleCouple`, valid for every $`p`.
 
 ## The argument
 
-For a simple function `f` with finite-measure support, put `s = (1/p₁ - 1/p₀) p` and
-`f_z = ‖f‖ ^ ((z - θ) s) f`. Then `f_θ = f`, and pointwise `‖f_z‖ = ‖f‖ ^ (1 + (re z - θ) s)`,
-where the exponent is `p / p₀` on the line `re z = 0` and `p / p₁` on the line `re z = 1`. Hence
-`‖f_{i t}‖_{p₀} ≤ ‖f‖_p ^ (p / p₀)` and `‖f_{1 + i t}‖_{p₁} ≤ ‖f‖_p ^ (p / p₁)`, and the geometric
-mean of these bounds with weights `1 - θ`, `θ` is `‖f‖_p`. Since `f` takes finitely many values,
-`f_z` is a finite sum of entire functions of `z` times fixed elements of `L^{p₀} ∩ L^{p₁}`.
-We let `λ ↦ λ f_z` be a bounded analytic family of operators from the trivial couple `(ℂ, ℂ)` to
-the Lebesgue couple, and Stein's interpolation theorem
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_analyticFamilyMap_le`) applied to `1 ∈ [ℂ, ℂ]_θ`
-bounds `‖f‖_θ` by `‖f‖_p`. Simple functions are dense in `Lᵖ` for `p < ∞`, so the inclusion
-extends by continuity (`ContinuousLinearMap.liftOfSimpleFunc`).
+For a simple function $`f` with finite-measure support, put $`s = (1/p_1 - 1/p_0) p` and
+$`f_z = \|f\|^{(z - \theta) s} f`. Then $`f_{\theta} = f`, and pointwise
+$`\|f_z\| = \|f\|^{1 + (re z - \theta) s}`, where the exponent is $`p / p_0` on the line
+$`\operatorname{re} z = 0` and $`p / p_1` on the line $`\operatorname{re} z = 1`. Hence
+$`\|f_{i t}\|_{p_0} \le \|f\|_p^{p / p_0}` and $`\|f_{1 + i t}\|_{p_1} \le \|f\|_p^{p / p_1}`, and
+the geometric mean of these bounds with weights $`1 - \theta`, $`\theta` is $`\|f\|_p`. Since $`f`
+takes finitely many values, $`f_z` is a finite sum of entire functions of $`z` times fixed elements
+of $`L^{p_0} \cap L^{p_1}`. We let $`\lambda \mapsto \lambda f_z` be a bounded analytic family of
+operators from the trivial couple $`(\mathbb{C}, \mathbb{C})` to the Lebesgue couple, and Stein's
+interpolation theorem
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_analyticFamilyMap_le`) applied to
+$`1 \in [\mathbb{C}, \mathbb{C}]_{\theta}` bounds $`\|f\|_{\theta}` by $`\|f\|_p`. Simple functions
+are dense in $`L^p` for $`p < \infty`, so the inclusion extends by continuity
+({name}`ContinuousLinearMap.liftOfSimpleFunc`).
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §5.1 (Theorem 5.1.1).
 -/
 
@@ -70,14 +78,14 @@ namespace TauCeti.CompatibleCouple
 
 open Complex.HadamardThreeLines
 
-/-! ### The analytic family `‖v‖ ^ ((z - θ) s) v` -/
+/-! ### The analytic family $`\|v\|^{(z - \theta) s} v` -/
 
 section Family
 
 variable {E : Type*} [NormedAddCommGroup E] {θ s : ℝ}
 
-/-- The scalar `‖v‖ ^ ((z - θ) s)`, written as an exponential so that it is entire in `z` for
-every `v`. -/
+/-- The scalar $`\|v\|^{(z - \theta) s}`, written as an exponential so that it is entire in
+{lean}`z` for every {lean}`v`. -/
 private def coeff (θ s : ℝ) (v : E) (z : ℂ) : ℂ :=
   exp ((z - θ) * ((s * Real.log ‖v‖ : ℝ) : ℂ))
 
@@ -92,7 +100,7 @@ private theorem norm_coeff (v : E) (z : ℂ) :
     ‖coeff θ s v z‖ = Real.exp ((z.re - θ) * (s * Real.log ‖v‖)) := by
   simp [coeff, norm_exp]
 
-/-- On the closed strip, `‖v‖ ^ ((z - θ) s)` is bounded uniformly in `z`. -/
+/-- On the closed strip, $`\|v\|^{(z - \theta) s}` is bounded uniformly in {lean}`z`. -/
 private theorem norm_coeff_le (hθ : θ ∈ Icc (0 : ℝ) 1) (v : E) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : ‖coeff θ s v z‖ ≤ Real.exp |s * Real.log ‖v‖| := by
   rw [coeff]
@@ -100,7 +108,7 @@ private theorem norm_coeff_le (hθ : θ ∈ Icc (0 : ℝ) 1) (v : E) {z : ℂ}
 
 variable [NormedSpace ℂ E]
 
-/-- The member `‖v‖ ^ ((z - θ) s) v` of the analytic family through `v`. -/
+/-- The member $`\|v\|^{(z - \theta) s} v` of the analytic family through {lean}`v`. -/
 private def famSMul (θ s : ℝ) (z : ℂ) (v : E) : E :=
   coeff θ s v z • v
 
@@ -110,8 +118,8 @@ private theorem famSMul_self (v : E) : famSMul θ s θ v = v := by
 private theorem famSMul_zero (z : ℂ) : famSMul θ s z (0 : E) = 0 := by
   simp [famSMul]
 
-/-- The pointwise size of the analytic family: `‖‖v‖ ^ ((z - θ) s) v‖ ≤ ‖v‖ ^ (1 + (re z - θ) s)`,
-with equality for `v ≠ 0`. -/
+/-- The pointwise size of the analytic family:
+$`\|\|v\|^{(z - \theta) s} v\| \le \|v\|^{1 + (re z - \theta) s}`, with equality for $`v \ne 0`. -/
 private theorem norm_famSMul_le (z : ℂ) (v : E) :
     ‖famSMul θ s z v‖ ≤ ‖v‖ ^ (1 + (z.re - θ) * s) := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -133,7 +141,8 @@ variable {X₀ X₁ V : Type*} [NormedAddCommGroup X₀] [NormedSpace ℂ X₀] 
   [T1Space V] (C : CompatibleCouple ℂ X₀ X₁ V) {ι : Type*} (S : Finset ι) (φ : ι → ℂ → ℂ)
   (x : ι → C.inter)
 
-/-- The family `λ ↦ λ ∑ i, φ i z • x i` of operators from the trivial couple `(ℂ, ℂ)` to `C`. -/
+/-- The family $`\lambda \mapsto \lambda \sum_i \varphi_i(z) \cdot x_i` of operators from the
+trivial couple $`(\mathbb{C}, \mathbb{C})` to {lean}`C`. -/
 private def sumFamily (z : ℂ) : (refl ℂ ℂ).SumSpace →L[ℂ] C.SumSpace :=
   (refl ℂ ℂ).sumSpaceEmbed.smulRight (∑ i ∈ S, φ i z • C.fstToSum (C.interFst (x i)))
 
@@ -144,9 +153,10 @@ private theorem sumFamily_apply_fstToSum (z : ℂ) (c : ℂ) :
   simp [sumFamily, sumSpaceEmbed_fstToSum]
 
 omit [T1Space V] in
-/-- If the coefficients `φ i` are entire and bounded on the closed strip, `sumFamily` is a bounded
-analytic family, with boundary operators `λ ↦ λ ∑ i, φ i (i t) • x i` into `X₀` and
-`λ ↦ λ ∑ i, φ i (1 + i t) • x i` into `X₁`. -/
+/-- If the coefficients $`\varphi i` are entire and bounded on the closed strip, {name}`sumFamily`
+is a bounded analytic family, with boundary operators
+$`\lambda \mapsto \lambda \sum_i \varphi_i(i t) \cdot x_i` into {lean}`X₀` and
+$`\lambda \mapsto \lambda \sum_i \varphi_i(1 + i t) \cdot x_i` into {lean}`X₁`. -/
 private theorem isBoundedAnalyticFamily_sumFamily (hφ : ∀ i, Differentiable ℂ (φ i))
     (hb : ∀ i, ∃ K, ∀ z ∈ verticalClosedStrip 0 1, ‖φ i z‖ ≤ K) :
     IsBoundedAnalyticFamily (sumFamily C S φ x)
@@ -174,14 +184,14 @@ section SimpleFunc
 
 variable {E : Type*} [NormedAddCommGroup E] {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- The restriction `c 𝟙_{f = c}` of a simple function `f` to its fibre over `c`. -/
+/-- The restriction $`c 𝟙_{f = c}` of a simple function {lean}`f` to its fibre over {lean}`c`. -/
 private def fiber (f : SimpleFunc α E) (c : E) : SimpleFunc α E :=
   (SimpleFunc.const α c).restrict (f ⁻¹' {c})
 
 variable [NormedSpace ℂ E]
 
-/-- An element of `L^q` given as a combination of fibres of `f` agrees almost everywhere with the
-analytic family through `f`. -/
+/-- An element of $`L^q` given as a combination of fibres of {lean}`f` agrees almost everywhere with
+the analytic family through {lean}`f`. -/
 private theorem coeFn_sum_coeff_smul_toLp {θ s : ℝ} (f : SimpleFunc α E) {q : ℝ≥0∞}
     (h : ∀ c, MemLp (fiber f c) q μ) (z : ℂ) :
     ⇑(∑ c ∈ f.range, coeff θ s c z • (h c).toLp (fiber f c)) =ᵐ[μ]
@@ -191,15 +201,15 @@ private theorem coeFn_sum_coeff_smul_toLp {θ s : ℝ} (f : SimpleFunc α E) {q 
 
 end SimpleFunc
 
-/-! ### The inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` -/
+/-! ### The inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` -/
 
 section Inclusion
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {α : Type*} {mα : MeasurableSpace α}
   {μ : Measure α} {p₀ p₁ p : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ p)] {θ : ℝ}
 
-/-- The fibre of a simple function `f ∈ Lᵖ`, `p < ∞`, over `c` as an element of
-`L^{p₀} ∩ L^{p₁}`. -/
+/-- The fibre of a simple function $`f \in L^p`, $`p < \infty`, over {lean}`c` as an element of
+$`L^{p_0} \cap L^{p_1}`. -/
 private def fiberInter {f : SimpleFunc α E} (hf : MemLp f p μ) (hp_top : p ≠ ∞) (c : E) :
     (lebesgue ℂ E μ p₀ p₁).inter :=
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
@@ -224,9 +234,9 @@ private theorem interSnd_fiberInter {f : SimpleFunc α E} (hf : MemLp f p μ) (h
   rfl
 
 omit [Fact (1 ≤ p)] in
-/-- The boundary operators of the analytic family through a simple function `f`: on a line where
-`1 + (re z - θ) s = r` and `1 / q = r / p`, the operator `λ ↦ λ f_z` into `L^q` has norm at most
-`‖f‖_p ^ r`. -/
+/-- The boundary operators of the analytic family through a simple function {lean}`f`: on a line
+where $`1 + (re z - \theta) s = r` and $`1 / q = r / p`, the operator $`\lambda \mapsto \lambda f_z`
+into $`L^q` has norm at most $`\|f\|_p^r`. -/
 private theorem norm_toSpanSingleton_sum_coeff_smul_le {θ s : ℝ} (f : SimpleFunc α E)
     (hf : MemLp f p μ) {q : ℝ≥0∞} [Fact (1 ≤ q)] (h : ∀ c, MemLp (fiber f c) q μ) {z : ℂ}
     (hr : 0 ≤ 1 + (z.re - θ) * s) (hq : q⁻¹ = ENNReal.ofReal (1 + (z.re - θ) * s) * p⁻¹)
@@ -241,7 +251,8 @@ private theorem norm_toSpanSingleton_sum_coeff_smul_le {θ s : ℝ} (f : SimpleF
     (eLpNorm_le_eLpNorm_rpow hr (f.map (famSMul θ s z)).aestronglyMeasurable hq
       (ae_of_all _ fun x => norm_famSMul_le z (f x)))
 
-/-- At `z = θ` the analytic family `λ ↦ λ f_z` through a simple function `f` sends `1` to `f`. -/
+/-- At $`z = \theta` the analytic family $`\lambda \mapsto \lambda f_z` through a simple function
+{lean}`f` sends $`1` to {lean}`f`. -/
 private theorem sumSpaceEmbed_sumFamily_self {s : ℝ} (f : SimpleFunc α E) (hf : MemLp f p μ)
     (hp_top : p ≠ ∞) (g : Lp E p μ) (hfg : ⇑g =ᵐ[μ] f) :
     (lebesgue ℂ E μ p₀ p₁).sumSpaceEmbed (sumFamily (lebesgue ℂ E μ p₀ p₁) f.range (coeff θ s)
@@ -261,8 +272,8 @@ private theorem sumSpaceEmbed_sumFamily_self {s : ℝ} (f : SimpleFunc α E) (hf
   filter_upwards [hfg] with y hy
   rw [famSMul_self, hy]
 
-/-- **The bound for simple functions.** A simple function `f ∈ Lᵖ` lies in
-`[L^{p₀}, L^{p₁}]_θ` with norm at most `‖f‖_p`. -/
+/-- *The bound for simple functions.* A simple function $`f \in L^p` lies in
+$`[L^{p_0}, L^{p_1}]_{\theta}` with norm at most $`\|f\|_p`. -/
 private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (hp_top : p ≠ ∞)
     (f : SimpleFunc α E) (g : Lp E p μ) (hfg : ⇑g =ᵐ[μ] f) :
@@ -314,7 +325,7 @@ private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le (hθ : θ ∈ Icc (0 :
             Real.rpow_one]
       _ = ‖g‖ := by rw [Lp.norm_def, eLpNorm_congr_ae hfg]
 
-/-- `exists_sumSpaceEmbed_toSum_eq_and_norm_le` for the simple functions of `Lᵖ`. -/
+/-- {name}`exists_sumSpaceEmbed_toSum_eq_and_norm_le` for the simple functions of $`L^p`. -/
 private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_simpleFunc (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (hp_top : p ≠ ∞)
     (g : Lp.simpleFunc E p μ) :
@@ -326,11 +337,12 @@ private theorem exists_sumSpaceEmbed_toSum_eq_and_norm_le_simpleFunc (hθ : θ �
 
 variable [CompleteSpace E]
 
-/-- **Complex interpolation of Lebesgue spaces, `Lᵖ ⊆ [L^{p₀}, L^{p₁}]_θ`.** For `0 ≤ θ ≤ 1` and
-the interpolated exponent `1 / p = (1 - θ) / p₀ + θ / p₁` with `p < ∞`, the inclusion of `Lᵖ`
-into the complex interpolation space of the Lebesgue couple `(L^{p₀}, L^{p₁})`. It lies over the
-embedding of `Lᵖ` into `L¹ + L^∞` (`sumSpaceEmbed_toSum_lpToLebesgueComplexMethod`) and has norm
-at most one (`norm_lpToLebesgueComplexMethod_le`). -/
+/-- *Complex interpolation of Lebesgue spaces, $`L^p \subseteq [L^{p_0}, L^{p_1}]_{\theta}`.* For
+$`0 \le \theta \le 1` and the interpolated exponent $`1 / p = (1 - \theta) / p_0 + \theta / p_1`
+with $`p < \infty`, the inclusion of $`L^p` into the complex interpolation space of the Lebesgue
+couple $`(L^{p_0}, L^{p_1})`. It lies over the embedding of $`L^p` into $`L^1 + L^{\infty}`
+({forward}`sumSpaceEmbed_toSum_lpToLebesgueComplexMethod`) and has norm at most one
+({forward}`norm_lpToLebesgueComplexMethod_le`). -/
 def lpToLebesgueComplexMethod (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (hp_top : p ≠ ∞) :
     Lp E p μ →L[ℂ] (lebesgue ℂ E μ p₀ p₁).ComplexMethodSpace θ :=
@@ -346,8 +358,9 @@ def lpToLebesgueComplexMethod (hθ : θ ∈ Icc (0 : ℝ) 1)
 variable (hθ : θ ∈ Icc (0 : ℝ) 1)
   (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (hp_top : p ≠ ∞)
 
-/-- The inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` lies over the embedding of `Lᵖ` into `L¹ + L^∞`:
-the element of `[L^{p₀}, L^{p₁}]_θ` it produces is `f` itself. -/
+/-- The inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` lies over the embedding of $`L^p` into
+$`L^1 + L^{\infty}`: the element of $`[L^{p_0}, L^{p_1}]_{\theta}` it produces is {lean}`f` itself.
+-/
 @[simp]
 theorem sumSpaceEmbed_toSum_lpToLebesgueComplexMethod (f : Lp E p μ) :
     (lebesgue ℂ E μ p₀ p₁).sumSpaceEmbed
@@ -356,36 +369,38 @@ theorem sumSpaceEmbed_toSum_lpToLebesgueComplexMethod (f : Lp E p μ) :
   ContinuousLinearMap.apply_liftOfSimpleFunc
     (ι := (lebesgue ℂ E μ p₀ p₁).sumSpaceEmbed.comp ComplexMethodSpace.toSum) _ hp_top f
 
-/-- The inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` does not increase norms:
-`‖f‖_{[L^{p₀}, L^{p₁}]_θ} ≤ ‖f‖_{Lᵖ}`. -/
+/-- The inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` does not increase norms:
+$`\|f\|_{[L^{p_0}, L^{p_1}]_{\theta}} \le \|f\|_{L^p}`. -/
 theorem norm_lpToLebesgueComplexMethod_le (f : Lp E p μ) :
     ‖lpToLebesgueComplexMethod hθ hp hp_top f‖ ≤ ‖f‖ :=
   ContinuousLinearMap.norm_liftOfSimpleFunc_le _ hp_top f
 
-/-- The inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` has operator norm at most one. -/
+/-- The inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` has operator norm at most one. -/
 theorem opNorm_lpToLebesgueComplexMethod_le :
     ‖(lpToLebesgueComplexMethod hθ hp hp_top :
       Lp E p μ →L[ℂ] (lebesgue ℂ E μ p₀ p₁).ComplexMethodSpace θ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_liftOfSimpleFunc_le _ hp_top
 
-/-- The inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` is injective. -/
+/-- The inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` is injective. -/
 theorem lpToLebesgueComplexMethod_injective :
     Function.Injective (lpToLebesgueComplexMethod hθ hp hp_top :
       Lp E p μ → (lebesgue ℂ E μ p₀ p₁).ComplexMethodSpace θ) :=
   ContinuousLinearMap.liftOfSimpleFunc_injective _ hp_top L1AddLinfty.ofLp_injective
 
-/-- For `p₀ ≤ p ≤ p₁`, the inclusion `Lᵖ → [L^{p₀}, L^{p₁}]_θ` lies over the inclusion
-`Lᵖ → L^{p₀} + L^{p₁}`. -/
+/-- For $`p_0 \le p \le p_1`, the inclusion $`L^p \to [L^{p_0}, L^{p_1}]_{\theta}` lies over the
+inclusion $`L^p \to L^{p_0} + L^{p_1}`. -/
 theorem toSum_lpToLebesgueComplexMethod (h₀ : p₀ ≤ p) (h₁ : p ≤ p₁) (f : Lp E p μ) :
     ComplexMethodSpace.toSum (lpToLebesgueComplexMethod hθ hp hp_top f) =
       lpToLebesgueSum h₀ h₁ f :=
   sumSpace_ext _ (by simp)
 
-/-- **`Lᵖ` lies in the complex interpolation space of the Lebesgue couple.** Let `0 ≤ θ ≤ 1` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, with `p < ∞` unless `p₀ = p₁ = ∞`. Every `f ∈ Lᵖ(μ; E)` is an
-element of `[L^{p₀}, L^{p₁}]_θ`, of norm at most `‖f‖_p`: there is `u ∈ [L^{p₀}, L^{p₁}]_θ` whose
-image in `L¹ + L^∞` is `f` and with `‖u‖_θ ≤ ‖f‖_p`. For `p < ∞` this is
-`lpToLebesgueComplexMethod`; when `p₀ = p₁ = ∞`, `f` lies in the intersection. -/
+/-- *$`L^p` lies in the complex interpolation space of the Lebesgue couple.* Let
+$`0 \le \theta \le 1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, with $`p < \infty` unless
+$`p_0 = p_1 = \infty`. Every $`f \in L^p(\mu; E)` is an element of $`[L^{p_0}, L^{p_1}]_{\theta}`,
+of norm at most $`\|f\|_p`: there is $`u \in [L^{p_0}, L^{p_1}]_{\theta}` whose image in
+$`L^1 + L^{\infty}` is {lean}`f` and with $`\|u\|_{\theta} \le \|f\|_p`. For $`p < \infty` this is
+{name}`lpToLebesgueComplexMethod`; when $`p_0 = p_1 = \infty`, {lean}`f` lies in the intersection.
+-/
 theorem exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le (hθ : θ ∈ Icc 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
     (hp_top : p = ∞ → p₀ = ∞ ∧ p₁ = ∞) (f : Lp E p μ) :
@@ -402,9 +417,9 @@ theorem exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le (hθ : θ ∈ Icc 0 1)
     sumSpaceEmbed_toSum_lpToLebesgueComplexMethod hθ hp hp_top' f,
     norm_lpToLebesgueComplexMethod_le hθ hp hp_top' f⟩
 
-/-- **`Lᵖ` lies in the complex interpolation space of the Lebesgue couple**, for `0 < θ < 1`:
-`exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le`, since for `0 < θ < 1` the only infinite `p`
-is `p₀ = p₁ = ∞`. -/
+/-- *$`L^p` lies in the complex interpolation space of the Lebesgue couple*, for $`0 < \theta < 1`:
+{name}`exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le`, since for $`0 < \theta < 1` the only
+infinite {lean}`p` is $`p_0 = p_1 = \infty`. -/
 theorem exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le_of_mem_Ioo (hθ : θ ∈ Ioo 0 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) (f : Lp E p μ) :
     ∃ u : (lebesgue ℂ E μ p₀ p₁).ComplexMethodSpace θ,
@@ -413,9 +428,9 @@ theorem exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le_of_mem_Ioo (hθ : θ ∈ 
   exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le (Ioo_subset_Icc_self hθ) hp
     (eq_top_iff_of_inv_eq hθ hp).1 f
 
-/-- The complex interpolation norm of a common endpoint element is bounded by its
-intermediate Lebesgue norm, for `0 ≤ θ ≤ 1` and `1 / p = (1 - θ) / p₀ + θ / p₁`, with `p < ∞`
-unless `p₀ = p₁ = ∞`. -/
+/-- The complex interpolation norm of a common endpoint element is bounded by its intermediate
+Lebesgue norm, for $`0 \le \theta \le 1` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, with
+$`p < \infty` unless $`p_0 = p_1 = \infty`. -/
 theorem ComplexMethodSpace.norm_ofInter_le_toReal_eLpNorm (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
     (hp_top : p = ∞ → p₀ = ∞ ∧ p₁ = ∞) (x : (lebesgue ℂ E μ p₀ p₁).inter) :

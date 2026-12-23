@@ -13,24 +13,27 @@ public import Mathlib.LinearAlgebra.Dimension.LinearMap
 public import TauCeti.Analysis.Normed.Lp.Basic
 public import TauCeti.Analysis.Normed.Lp.MapCLM
 public import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded diagonal operators on sequence spaces
 
-A bounded scalar family defines coordinatewise multiplication on `lp` for every exponent
-`1 ≤ p ≤ ∞`. The operator norm is the supremum of the coefficient norms, and the operator is
-injective exactly when no coefficient vanishes. Finite coordinate truncations have rank at most
-the number of retained coordinates, the retained coefficients bound their operator norm, and
-the discarded coefficients bound their error in operator norm. These estimates provide
-finite-rank approximations of diagonal operators. Conversely, on the span of finitely many
-coordinate vectors whose coefficients have norm at least `c > 0`, a diagonal operator has a left
-inverse of norm at most `c⁻¹` (`lp.exists_comp_diagonalCLM_comp_subtypeL_eq_id`). Over a locally
-compact scalar field, coefficients tending to zero along the cofinite filter give a compact
-diagonal operator. Over `RCLike 𝕜`, every antitone `ℕ → ℝ≥0` sequence defines a nonnegative
-bounded sequence (`lp.ofAntitone`), whose diagonal operator is injective exactly when no term
-vanishes.
+A bounded scalar family defines coordinatewise multiplication on {name}`lp` for every exponent
+$`1 \le p \le \infty`. The operator norm is the supremum of the coefficient norms, and the operator
+is injective exactly when no coefficient vanishes. Finite coordinate truncations have rank at most
+the number of retained coordinates, the retained coefficients bound their operator norm, and the
+discarded coefficients bound their error in operator norm. These estimates provide finite-rank
+approximations of diagonal operators. Conversely, on the span of finitely many coordinate vectors
+whose coefficients have norm at least $`c > 0`, a diagonal operator has a left inverse of norm at
+most $`c^{-1}` ({forward}`lp.exists_comp_diagonalCLM_comp_subtypeL_eq_id`). Over a locally compact
+scalar field, coefficients tending to zero along the cofinite filter give a compact diagonal
+operator. Over {forward_lean}`RCLike 𝕜`, every antitone $`\mathbb{N} \to \mathbb{R}\ge0` sequence
+defines a nonnegative bounded sequence ({forward}`lp.ofAntitone`), whose diagonal operator is
+injective exactly when no term vanishes.
 
-The construction uses Mathlib's `lp.mapCLM` for uniformly bounded families of operators.
+The construction uses Mathlib's {name}`lp.mapCLM` for uniformly bounded families of operators.
 -/
 
 public section
@@ -44,7 +47,7 @@ section Multiplier
 
 variable {ι 𝕜 : Type*} [NontriviallyNormedField 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Coordinatewise multiplication by a bounded scalar family on `lp`. -/
+/-- Coordinatewise multiplication by a bounded scalar family on {name}`lp`. -/
 noncomputable def diagonalCLM (d : ℓ^∞(ι, 𝕜)) : ℓ^p(ι, 𝕜) →L[𝕜] ℓ^p(ι, 𝕜) :=
   mapCLM p (fun i ↦ d i • ContinuousLinearMap.id 𝕜 𝕜) (norm_nonneg d)
     (fun i ↦ by
@@ -57,8 +60,8 @@ theorem diagonalCLM_apply (d : ℓ^∞(ι, 𝕜)) (x : ℓ^p(ι, 𝕜)) (i : ι)
     diagonalCLM d x i = d i * x i := by
   simp [diagonalCLM]
 
-/-- Subtracting a diagonal operator from a scalar multiple of the identity multiplies the `i`-th
-coordinate by `c - d i`. -/
+/-- Subtracting a diagonal operator from a scalar multiple of the identity multiplies the
+{lean}`i`-th coordinate by {lean}`c - d i`. -/
 theorem algebraMap_sub_diagonalCLM_apply (d : ℓ^∞(ι, 𝕜)) (c : 𝕜) (x : ℓ^p(ι, 𝕜)) (i : ι) :
     ((algebraMap 𝕜 (ℓ^p(ι, 𝕜) →L[𝕜] ℓ^p(ι, 𝕜)) c - diagonalCLM (p := p) d) x) i =
       (c - d i) * x i := by
@@ -166,7 +169,7 @@ theorem diagonalTruncation_single (d : ℓ^∞(ι, 𝕜)) (s : Finset ι) (i : �
   · by_cases hi : i ∈ s <;> simp [hi, lp.single_apply, h]
 
 /-- A finite coordinate truncation of a diagonal operator is the diagonal operator of the finitely
-supported coefficient family `∑ i ∈ s, lp.single ∞ i (d i)`. -/
+supported coefficient family {lean}`∑ i ∈ s, lp.single ∞ i (d i)`. -/
 theorem diagonalTruncation_eq_diagonalCLM (d : ℓ^∞(ι, 𝕜)) (s : Finset ι) :
     diagonalTruncation (p := p) d s = diagonalCLM (p := p) (∑ i ∈ s, lp.single ∞ i (d i)) := by
   ext x j
@@ -191,13 +194,13 @@ theorem rank_diagonalTruncation_le (d : ℓ^∞(ι, 𝕜)) (s : Finset ι) :
       rw [← Finset.coe_image]
       exact (rank_span_finset_le _).trans (by exact_mod_cast Finset.card_image_le)
 
-/-- Retaining the first `n` coordinates gives an operator of rank at most `n`. -/
+/-- Retaining the first {lean}`n` coordinates gives an operator of rank at most {lean}`n`. -/
 theorem rank_diagonalTruncation_range_le (d : ℓ^∞(ℕ, 𝕜)) (n : ℕ) :
     (diagonalTruncation (p := p) d (Finset.range n)).rank ≤ n := by
   simpa using rank_diagonalTruncation_le (p := p) d (Finset.range n)
 
-/-- For finite exponent `1 ≤ p < ∞`, the finite coordinate truncations of any bounded diagonal
-operator converge to it pointwise along the filter of finite sets. -/
+/-- For finite exponent $`1 \le p < \infty`, the finite coordinate truncations of any bounded
+diagonal operator converge to it pointwise along the filter of finite sets. -/
 theorem tendsto_diagonalTruncation_apply (hp : p ≠ ∞) (d : ℓ^∞(ι, 𝕜)) (x : ℓ^p(ι, 𝕜)) :
     Tendsto (fun s ↦ diagonalTruncation (p := p) d s x) atTop (𝓝 (diagonalCLM (p := p) d x)) := by
   refine Tendsto.congr (fun s ↦ ?_) (lp.hasSum_single hp (diagonalCLM (p := p) d x))
@@ -236,10 +239,10 @@ theorem norm_diagonalTruncation_le (d : ℓ^∞(ι, 𝕜)) (s : Finset ι) {C : 
   by_cases hi : i ∈ s <;> simp [lp.single_apply, Pi.single_apply, hi, hd i, hC]
 
 omit [DecidableEq ι] in
-/-- **Left inverse on a coordinate subspace.** If the coefficients of a diagonal operator have
-norm at least `c > 0` on a finite set `s` of coordinates, then on the span `M` of the coordinate
-vectors indexed by `s`, a subspace of rank `#s`, the diagonal operator has a left inverse
-`B : ℓᵖ → M` with `c ‖B‖ ≤ 1`. -/
+/-- *Left inverse on a coordinate subspace.* If the coefficients of a diagonal operator have norm at
+least $`c > 0` on a finite set {lean}`s` of coordinates, then on the span $`M` of the coordinate
+vectors indexed by {lean}`s`, a subspace of rank {lean}`s.card`, the diagonal operator has a left
+inverse $`B : \mathcal{l}^p \to M` with $`c \|B\| \le 1`. -/
 theorem exists_comp_diagonalCLM_comp_subtypeL_eq_id (d : ℓ^∞(ι, 𝕜)) (s : Finset ι) {c : ℝ≥0}
     (hc : 0 < c) (hd : ∀ i ∈ s, c ≤ ‖d i‖₊) :
     ∃ (M : Submodule 𝕜 ℓ^p(ι, 𝕜)) (B : ℓ^p(ι, 𝕜) →L[𝕜] M), Module.rank 𝕜 M = s.card ∧
@@ -299,7 +302,7 @@ theorem tendsto_diagonalTruncation (d : ℓ^∞(ι, 𝕜))
   exact le_of_lt (by by_contra h; exact hi (hsub (hs.mem_toFinset.2 h)))
 
 /-- When the coefficient norms of a sequence-space diagonal multiplier tend to zero, its finite
-coordinate truncations along `Finset.range n` converge to it in operator norm. -/
+coordinate truncations along {forward_lean}`Finset.range n` converge to it in operator norm. -/
 theorem tendsto_diagonalTruncation_range (d : ℓ^∞(ℕ, 𝕜))
     (hd : Tendsto (fun n ↦ ‖d n‖) atTop (𝓝 0)) :
     Tendsto (fun n ↦ diagonalTruncation (p := p) d (Finset.range n)) atTop
@@ -319,29 +322,31 @@ theorem isCompactOperator_diagonalCLM [LocallyCompactSpace 𝕜]
 
 end Multiplier
 
-/-- An antitone `ℝ≥0`-valued sequence defines a bounded scalar sequence in `ℓ^∞(ℕ, 𝕜)`, bounded
-above by `c 0`. -/
+/-- An antitone $`\mathbb{R}\ge0`-valued sequence defines a bounded scalar sequence in
+$`\mathcal{l}^{\infty}(\mathbb{N}, \mathbb{k})`, bounded above by {lean}`c 0`. -/
 noncomputable def ofAntitone (𝕜 : Type*) [RCLike 𝕜] {c : ℕ → ℝ≥0} (hc : Antitone c) : ℓ^∞(ℕ, 𝕜) :=
   ⟨fun n ↦ ((c n : ℝ) : 𝕜), memℓp_infty ⟨c 0, by rintro _ ⟨n, rfl⟩; simpa using hc n.zero_le⟩⟩
 
-/-- Applying `lp.ofAntitone` casts the `n`-th nonnegative real entry into `𝕜`. -/
+/-- Applying {name}`lp.ofAntitone` casts the {lean}`n`-th nonnegative real entry into {lean}`𝕜`. -/
 @[simp]
 theorem ofAntitone_apply (𝕜 : Type*) [RCLike 𝕜] {c : ℕ → ℝ≥0} (hc : Antitone c) (n : ℕ) :
     ofAntitone 𝕜 hc n = ((c n : ℝ) : 𝕜) := (rfl)
 
-/-- The norm of the `n`-th entry of `lp.ofAntitone 𝕜 hc` is `c n`. -/
+/-- The norm of the {lean}`n`-th entry of {lean}`lp.ofAntitone 𝕜 hc` is {lean}`c n`. -/
 theorem norm_ofAntitone_apply (𝕜 : Type*) [RCLike 𝕜] {c : ℕ → ℝ≥0} (hc : Antitone c) (n : ℕ) :
     ‖ofAntitone 𝕜 hc n‖ = c n := by
   rw [ofAntitone_apply, RCLike.norm_ofReal, abs_of_nonneg (NNReal.coe_nonneg _)]
 
-/-- The diagonal operator of `lp.ofAntitone 𝕜 hc` is injective exactly when no `c n` vanishes. -/
+/-- The diagonal operator of {lean}`lp.ofAntitone 𝕜 hc` is injective exactly when no $`c(n)`
+vanishes.
+-/
 theorem injective_diagonalCLM_ofAntitone_iff (𝕜 : Type*) [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {c : ℕ → ℝ≥0} (hc : Antitone c) :
     Function.Injective (diagonalCLM (p := p) (ofAntitone 𝕜 hc)) ↔ ∀ n, c n ≠ 0 := by
   simp [injective_diagonalCLM_iff]
 
 open scoped ComplexOrder in
-/-- Every entry of `lp.ofAntitone 𝕜 hc` is nonnegative in the `RCLike` order. -/
+/-- Every entry of {lean}`lp.ofAntitone 𝕜 hc` is nonnegative in the {name}`RCLike` order. -/
 theorem ofAntitone_apply_nonneg (𝕜 : Type*) [RCLike 𝕜] {c : ℕ → ℝ≥0} (hc : Antitone c) (n : ℕ) :
     0 ≤ ofAntitone 𝕜 hc n := by simp
 
@@ -349,8 +354,8 @@ end lp
 
 namespace TauCeti
 
-/-- The coefficients `1 / (n + 1)` decrease, so they define the diagonal sequence
-`lp.ofAntitone 𝕜 TauCeti.antitone_one_div_add_one`. -/
+/-- The coefficients $`1 / (n + 1)` decrease, so they define the diagonal sequence
+{name}`lp.ofAntitone` over 𝕜 applied to {forward}`TauCeti.antitone_one_div_add_one`. -/
 theorem antitone_one_div_add_one : Antitone fun n : ℕ ↦ (1 / (n + 1) : ℝ≥0) := fun _ _ h ↦ by
   dsimp only
   gcongr

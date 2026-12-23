@@ -8,42 +8,47 @@ module
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External products of forms
 
-For a real `k`-form `φ` on `E` and a real `l`-form `ψ` on `F`, the external product
-`φ ⊠ ψ = pr₁*φ ∧ pr₂*ψ` is the `(k + l)`-form on the direct sum `E ⊕ F`, realized as the `L²`
-product `WithLp 2 (E × F)`. On a product frame, with the frame of the first factor first, it is
-the product of the two values:
+For a real $`k`-form $`\varphi` on $`E` and a real $`l`-form $`\psi` on $`F`, the external product
+$`\varphi \boxtimes \psi = pr_1\cdot\varphi \land pr_2\cdot\psi` is the $`(k + l)`-form on the
+direct sum $`E \oplus F`, realized as the $`L^2` product {forward_lean}`WithLp 2 (E × F)`. On a
+product frame, with the frame of the first factor first, it is the product of the two values:
 
-`(φ ⊠ ψ)((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l)) = φ(v) ψ(w)`.
+$`(\varphi \boxtimes \psi)((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l)) = \varphi(v) \psi(w)`.
 
-Its comass, the operator norm, satisfies `‖φ‖ ‖ψ‖ ≤ ‖φ ⊠ ψ‖ ≤ binomial(k + l, k) ‖φ‖ ‖ψ‖`.
-The lower bound comes from product frames, the upper bound from the shuffle expansion of the
-wedge. On a frame where the external product splits into a value of each factor, its value is
-bounded by `‖φ‖ ‖ψ‖` once the projected components have norm at most one. Exchanging the factors
-multiplies values by `(-1) ^ (k * l)` and preserves the comass.
-None of this needs an inner product; the comass equalities for a decomposable or top-degree
-factor, and products of calibrated frames, are in
-`TauCeti.Analysis.InnerProductSpace.Orthonormal.ExternalProduct`.
+Its comass, the operator norm, satisfies
+$`\|\varphi\| \|\psi\| \le \|\varphi \boxtimes \psi\| \le \binom{k + l}{k} \|\varphi\| \|\psi\|`.
+The lower bound comes from product frames, the upper bound from the shuffle expansion of the wedge.
+On a frame where the external product splits into a value of each factor, its value is bounded by
+$`\|\varphi\| \|\psi\|` once the projected components have norm at most one. Exchanging the factors
+multiplies values by $`(-1)^{k \cdot l}` and preserves the comass. None of this needs an inner
+product; the comass equalities for a decomposable or top-degree factor, and products of calibrated
+frames, are in {module -checked}`TauCeti.Analysis.InnerProductSpace.Orthonormal.ExternalProduct`.
 
 ## Main definitions
 
-* `ContinuousAlternatingMap.externalProduct φ ψ`: the external product `pr₁*φ ∧ pr₂*ψ`.
+* {forward}`ContinuousAlternatingMap.externalProduct` φ ψ: the external product
+  $`pr_1\cdot\varphi \land pr_2\cdot\psi`.
 
 ## Main results
 
-* `ContinuousAlternatingMap.externalProduct_apply_append`: the value on a product frame.
-* `ContinuousAlternatingMap.norm_externalProduct_apply_append_le`: the bound on a split frame.
-* `ContinuousAlternatingMap.norm_externalProduct_le`: the binomial upper bound.
-* `ContinuousAlternatingMap.norm_mul_norm_le_norm_externalProduct`: the lower bound.
-* `ContinuousAlternatingMap.externalProduct_apply_eq_neg_one_pow_mul` and
-  `ContinuousAlternatingMap.norm_externalProduct_comm`: exchanging the factors.
+* {forward}`ContinuousAlternatingMap.externalProduct_apply_append`: the value on a product frame.
+* {forward}`ContinuousAlternatingMap.norm_externalProduct_apply_append_le`: the bound on a split
+  frame.
+* {forward}`ContinuousAlternatingMap.norm_externalProduct_le`: the binomial upper bound.
+* {forward}`ContinuousAlternatingMap.norm_mul_norm_le_norm_externalProduct`: the lower bound.
+* {forward}`ContinuousAlternatingMap.externalProduct_apply_eq_neg_one_pow_mul` and
+  {forward}`ContinuousAlternatingMap.norm_externalProduct_comm`: exchanging the factors.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. 148 (1982), §II.7.
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. 148 (1982), §II.7.
 -/
 
 public section
@@ -53,8 +58,9 @@ namespace ContinuousAlternatingMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {k l : ℕ}
 
-/-- The **external product** `φ ⊠ ψ = pr₁*φ ∧ pr₂*ψ` of a `k`-form `φ` on `E` and an `l`-form `ψ`
-on `F`, a `(k + l)`-form on the `L²` product `E ⊕ F`. -/
+/-- The *external product* $`\varphi \boxtimes \psi = pr_1\cdot\varphi \land pr_2\cdot\psi` of a
+{lean}`k`-form {lean}`φ` on {lean}`E` and an {lean}`l`-form {lean}`ψ` on {lean}`F`, a
+$`(k + l)`-form on the $`L^2` product $`E \oplus F`. -/
 noncomputable def externalProduct (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^Fin l]→L[ℝ] ℝ) :
     WithLp 2 (E × F) [⋀^Fin (k + l)]→L[ℝ] ℝ :=
   wedge (φ.compContinuousLinearMap (WithLp.fstL 2 ℝ E F))
@@ -106,9 +112,10 @@ theorem externalProduct_zero_right (φ : E [⋀^Fin k]→L[ℝ] ℝ) :
     externalProduct φ (0 : F [⋀^Fin l]→L[ℝ] ℝ) = 0 := by
   rw [← zero_smul ℝ (0 : F [⋀^Fin l]→L[ℝ] ℝ), externalProduct_smul_right, zero_smul]
 
-/-- The external product on a concatenated frame `(a, b)` splits as a value of `φ` on the first
-components of `a` times a value of `ψ` on the second components of `b`, provided `ψ` vanishes on
-every frame having the second component of one of the `aᵢ` as an entry. -/
+/-- The external product on a concatenated frame $`(a, b)` splits as a value of {lean}`φ` on the
+first components of {lean}`a` times a value of {lean}`ψ` on the second components of {lean}`b`,
+provided {lean}`ψ` vanishes on every frame having the second component of one of the $`a_i` as an
+entry. -/
 theorem externalProduct_apply_append_of_forall (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^Fin l]→L[ℝ] ℝ)
     (a : Fin k → WithLp 2 (E × F)) (b : Fin l → WithLp 2 (E × F))
     (h : ∀ (y : Fin l → F) (i : Fin k) (j : Fin l), ψ (Function.update y j (a i).snd) = 0) :
@@ -118,9 +125,10 @@ theorem externalProduct_apply_append_of_forall (φ : E [⋀^Fin k]→L[ℝ] ℝ)
   · simp [Function.comp_def]
   simpa [Function.comp_update] using h (WithLp.sndL 2 ℝ E F ∘ y) i j
 
-/-- On a concatenated frame `(a, b)` on which the external product splits, as in
-`externalProduct_apply_append_of_forall`, and whose projected components `(a i).fst` and
-`(b j).snd` have norm at most one, the value of `φ ⊠ ψ` has norm at most `‖φ‖ ‖ψ‖`. -/
+/-- On a concatenated frame $`(a, b)` on which the external product splits, as in
+{name}`externalProduct_apply_append_of_forall`, and whose projected components
+{lean}`fun i => (a i).fst` and {lean}`fun j => (b j).snd` have norm at most one, the value of
+$`\varphi \boxtimes \psi` has norm at most $`\|\varphi\| \|\psi\|`. -/
 theorem norm_externalProduct_apply_append_le (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^Fin l]→L[ℝ] ℝ)
     {a : Fin k → WithLp 2 (E × F)} {b : Fin l → WithLp 2 (E × F)} (ha : ∀ i, ‖(a i).fst‖ ≤ 1)
     (hb : ∀ j, ‖(b j).snd‖ ≤ 1)
@@ -135,8 +143,9 @@ theorem norm_externalProduct_apply_append_le (φ : E [⋀^Fin k]→L[ℝ] ℝ) (
   rw [externalProduct_apply_append_of_forall φ ψ a b h, norm_mul]
   exact mul_le_mul hφ hψ (norm_nonneg _) (norm_nonneg _)
 
-/-- **The external product on a product frame** is the product of the values of the factors:
-`(φ ⊠ ψ)((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l)) = φ v * ψ w`. -/
+/-- *The external product on a product frame* is the product of the values of the factors:
+$`(\varphi \boxtimes \psi)((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l)) = \varphi(v) \cdot \psi(w)`.
+-/
 @[simp]
 theorem externalProduct_apply_append (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^Fin l]→L[ℝ] ℝ)
     (v : Fin k → E) (w : Fin l → F) :
@@ -146,8 +155,8 @@ theorem externalProduct_apply_append (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [
   rw [externalProduct_apply_append_of_forall _ _ _ _ fun y i j ↦ by simp]
   simp
 
-/-- **The binomial bound** for the comass of an external product:
-`‖φ ⊠ ψ‖ ≤ binomial(k + l, k) ‖φ‖ ‖ψ‖`. -/
+/-- *The binomial bound* for the comass of an external product:
+$`\|\varphi \boxtimes \psi\| \le \binom{k + l}{k} \|\varphi\| \|\psi\|`. -/
 theorem norm_externalProduct_le (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^Fin l]→L[ℝ] ℝ) :
     ‖externalProduct φ ψ‖ ≤ (k + l).choose k * ‖φ‖ * ‖ψ‖ := by
   have hfst : ‖WithLp.fstL 2 ℝ E F‖ ≤ 1 :=
@@ -165,8 +174,9 @@ theorem norm_externalProduct_le (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀^F
   refine (norm_wedge_le _ _).trans ?_
   gcongr
 
-/-- **Graded commutativity of the external product**: exchanging the two factors of the form and
-the two components of `E ⊕ F`, keeping the frame order, multiplies the value by `(-1) ^ (k * l)`. -/
+/-- *Graded commutativity of the external product*: exchanging the two factors of the form and the
+two components of $`E \oplus F`, keeping the frame order, multiplies the value by
+$`(-1)^{k \cdot l}`. -/
 theorem externalProduct_apply_eq_neg_one_pow_mul (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) (u : Fin (k + l) → WithLp 2 (E × F)) :
     externalProduct φ ψ u = (-1) ^ (k * l) * externalProduct ψ φ
@@ -183,7 +193,7 @@ theorem externalProduct_apply_eq_neg_one_pow_mul (φ : E [⋀^Fin k]→L[ℝ] �
     compContinuousLinearMap_apply, ← externalProduct_def]
   simp only [σ, LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry]
 
-/-- One inequality of `norm_externalProduct_comm`. -/
+/-- One inequality of {forward}`norm_externalProduct_comm`. -/
 private lemma norm_externalProduct_le_norm_externalProduct_swap (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) : ‖externalProduct φ ψ‖ ≤ ‖externalProduct ψ φ‖ := by
   refine opNorm_le_bound _ (norm_nonneg _) fun u ↦ ?_
@@ -199,8 +209,8 @@ theorem norm_externalProduct_comm (φ : E [⋀^Fin k]→L[ℝ] ℝ) (ψ : F [⋀
   le_antisymm (norm_externalProduct_le_norm_externalProduct_swap φ ψ)
     (norm_externalProduct_le_norm_externalProduct_swap ψ φ)
 
-/-- **The lower bound** for the comass of an external product: `‖φ‖ ‖ψ‖ ≤ ‖φ ⊠ ψ‖`. It is tested
-on product frames. -/
+/-- *The lower bound* for the comass of an external product:
+$`\|\varphi\| \|\psi\| \le \|\varphi \boxtimes \psi\|`. It is tested on product frames. -/
 theorem norm_mul_norm_le_norm_externalProduct (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) : ‖φ‖ * ‖ψ‖ ≤ ‖externalProduct φ ψ‖ := by
   set C := ‖externalProduct φ ψ‖

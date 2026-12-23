@@ -20,96 +20,117 @@ import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Analysis.Normed.Operator.Compact.Pi
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ^p` product: coordinate bounds, components of indicators, and block sums
+# The $`\mathcal{l}^p` product: coordinate bounds, components of indicators, and block sums
 
-Mathlib bounds each factor of `WithLp p (α × β)` by the whole (`WithLp.norm_fst_le` and
-`WithLp.norm_snd_le`) and computes the norm exactly for `p = 1` and `p = 2`.  This file records
-the opposite bound, valid for every exponent `1 ≤ p ≤ ∞`: the `ℓ^p` norm of a pair is at most the
-sum of the norms of its two components.  For `p = 1` the bound is an identity for every pair.
-It also records that the `ℓ^p` norm is monotone and positively homogeneous in the component norms.
-An open set containing `K × {0}`, for a compact set `K`, contains a whole tube
-`{(x', y) | dist x' x < δ, ‖y‖ < δ}` around it, and a neighbourhood of a point `(a, b)` contains a
-box `{(x, y) | dist x a < ε, dist y b < ε}`.
+Mathlib bounds each factor of {forward_lean}`WithLp p (α × β)` by the whole
+({name}`WithLp.norm_fst_le` and {name}`WithLp.norm_snd_le`) and computes the norm exactly for
+$`p = 1` and $`p = 2`. This file records the opposite bound, valid for every exponent
+$`1 \le p \le \infty`: the $`\mathcal{l}^p` norm of a pair is at most the sum of the norms of its
+two components. For $`p = 1` the bound is an identity for every pair. It also records that the
+$`\mathcal{l}^p` norm is monotone and positively homogeneous in the component norms. An open set
+containing $`K \times \{0\}`, for a compact set $`K`, contains a whole tube
+$`\{(x', y) \mid \operatorname{dist}(x', x) < \delta, \|y\| < \delta\}` around it, and a
+neighbourhood of a point $`(a, b)` contains a box
+$`\{(x, y) \mid \operatorname{dist}(x, a) < \varepsilon, \operatorname{dist}(y, b) < \varepsilon\}`.
 
-It also records that taking a component of `WithLp p (α × β)` commutes with `Set.indicator`, as
-Mathlib's `norm_indicator_eq_indicator_norm` does for the norm, that an indexed family of pairs in
-`WithLp p (α × β)` has bounded range if and only if each coordinate family does, and that a graph
-map `x ↦ (f x, u x)` into `WithLp p (E × V)` is the sum of `f` and `u` followed by the inclusions
-of the two factors. The dimension of `WithLp p (M × M')` is the sum of the dimensions of the
+It also records that taking a component of {forward_lean}`WithLp p (α × β)` commutes with
+{name}`Set.indicator`, as Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Group.Indicator")}`norm_indicator_eq_indicator_norm` does
+for the norm, that an indexed family of pairs in {forward_lean}`WithLp p (α × β)` has bounded range
+if and only if each coordinate family does, and that a graph map $`x \mapsto (f x, u x)` into
+{forward_lean}`WithLp p (E × V)` is the sum of $`f` and $`u` followed by the inclusions of the two
+factors. The dimension of {forward_lean}`WithLp p (M × M')` is the sum of the dimensions of the
 factors.
 
-Finally, it bundles the componentwise action of two continuous linear maps `f` and `g` on
-`WithLp p (α × β)` as a continuous linear map `f.withLpProdMap p g`, the continuous counterpart of
-Mathlib's `LinearIsometry.withLpProdMap`. For `p = 2` and inner product spaces this is the
-orthogonal block sum `f ⊕ g`. It is compatible with the algebraic operations on the pair
-`(f, g)` and continuous in it, its rank is the sum of the ranks of `f` and `g`, it is invertible
-exactly when `f` and `g` are, with the block sum of the inverses as its inverse, so the spectrum
-of a block sum of endomorphisms is the union of their spectra, it is compact when `f` and `g`
-are, and its operator norm is the larger of the two operator norms. The
-projections onto the factors and the inclusions of the factors are contractions, and fixing one
-coordinate embeds the other factor isometrically into `WithLp p (α × β)`, and as a closed subset
-when the fixed coordinate's factor is `T1`. The diagonal `{(x, x)}` of
-`WithLp p (M × M)` is a submodule, isomorphic to `M` through `x ↦ (x, x)`. A kernel on
-`WithLp p (X × Y)` consisting of the pairs whose components lie in the ranges of two injective
-linear maps is identified with the product of their sources.
+Finally, it bundles the componentwise action of two continuous linear maps $`f` and $`g` on
+{forward_lean}`WithLp p (α × β)` as a continuous linear map
+{forward}`ContinuousLinearMap.withLpProdMap` of $`f`, $`p` and $`g`, the continuous counterpart of
+Mathlib's {name}`LinearIsometry.withLpProdMap`. For $`p = 2` and inner product spaces this is the
+orthogonal block sum $`f \oplus g`. It is compatible with the algebraic operations on the pair
+$`(f, g)` and continuous in it, its rank is the sum of the ranks of $`f` and $`g`, it is invertible
+exactly when $`f` and $`g` are, with the block sum of the inverses as its inverse, so the spectrum
+of a block sum of endomorphisms is the union of their spectra, it is compact when $`f` and $`g` are,
+and its operator norm is the larger of the two operator norms. The projections onto the factors and
+the inclusions of the factors are contractions, and fixing one coordinate embeds the other factor
+isometrically into {forward_lean}`WithLp p (α × β)`, and as a closed subset when the fixed
+coordinate's factor is $`T_1`. The diagonal $`\{(x, x)\}` of {forward_lean}`WithLp p (M × M)` is a
+submodule, isomorphic to $`M` through $`x \mapsto (x, x)`. A kernel on
+{forward_lean}`WithLp p (X × Y)` consisting of the pairs whose components lie in the ranges of two
+injective linear maps is identified with the product of their sources.
 
 ## Main statements
 
-* `WithLp.prod_norm_le_norm_fst_add_norm_snd` — the bound `‖x‖ ≤ ‖x.fst‖ + ‖x.snd‖`.
-* `WithLp.prod_norm_eq_norm_fst_of_snd_eq_zero`, `WithLp.prod_norm_eq_norm_snd_of_fst_eq_zero` —
-  a pair with one vanishing component has the norm of the other.
-* `IsCompact.exists_pos_forall_toLp_mem` — an open set containing `K × {0}`, for a compact set
-  `K`, contains a tube `{(x', y) | dist x' x < δ, ‖y‖ < δ}` around it.
-* `WithLp.exists_pos_forall_toLp_mem_of_mem_nhds` — a neighbourhood of `(a, b)` contains a box
-  `{(x, y) | dist x a < ε, dist y b < ε}`.
-* `WithLp.prod_norm_nonneg` — the norm of a pair is nonnegative, in possibly noncommutative
+* {forward}`WithLp.prod_norm_le_norm_fst_add_norm_snd` — the bound
+  $`\|x\| \le \|\operatorname{fst}(x)\| + \|\operatorname{snd}(x)\|`.
+* {forward}`WithLp.prod_norm_eq_norm_fst_of_snd_eq_zero`,
+  {forward}`WithLp.prod_norm_eq_norm_snd_of_fst_eq_zero` — a pair with one vanishing component has
+  the norm of the other.
+* {forward}`IsCompact.exists_pos_forall_toLp_mem` — an open set containing $`K \times \{0\}`, for a
+  compact set $`K`, contains a tube
+  $`\{(x', y) \mid \operatorname{dist}(x', x) < \delta, \|y\| < \delta\}` around it.
+* {forward}`WithLp.exists_pos_forall_toLp_mem_of_mem_nhds` — a neighbourhood of $`(a, b)` contains a
+  box
+  $`\{(x, y) \mid \operatorname{dist}(x, a) < \varepsilon, \operatorname{dist}(y, b) < \varepsilon\}`.
+* {forward}`WithLp.prod_norm_nonneg` — the norm of a pair is nonnegative, in possibly noncommutative
   seminormed groups.
-* `WithLp.prod_mul_norm_le_mul_norm` — componentwise bounds `c * ‖x.i‖ ≤ d * ‖y.i‖` give
-  `c * ‖x‖ ≤ d * ‖y‖`.
-* `TauCeti.snd_lt_one` — a unit vector in `E × ℝ` other than `(0, 1)` has last coordinate
-  strictly less than `1`.
-* `WithLp.fst_indicator`, `WithLp.snd_indicator` — a component of an indicator is the indicator
-  of the component.
-* `TauCeti.isBounded_range_toLp` — `Set.range (fun i ↦ WithLp.toLp p (f i, g i))` is bounded if
-  and only if `Set.range f` and `Set.range g` are bounded.
-* `TauCeti.toLp_prodMk_eq_add` — `x ↦ (f x, u x)` is `x ↦ ι₁ (f x) + ι₂ (u x)`.
-* `ContinuousLinearMap.withLpProdMap` — the block sum `f ⊕ g` on `WithLp p (α × β)`.
-* `LinearMap.rank_withLpMap` — lifting a linear map to `WithLp` preserves its rank.
-* `WithLp.finrank_prod` — `WithLp p (M × M')` has dimension `finrank M + finrank M'`.
-* `ContinuousLinearMap.rank_withLpProdMap` — `rank (f ⊕ g) = rank f + rank g`.
-* `ContinuousLinearMap.halfOneAdd_withLpProdMap` — `(1 + f ⊕ g) / 2` is the block sum of the
-  `(1 + f) / 2` and `(1 + g) / 2`.
-* `ContinuousLinearMap.finrank_range_withLpProdMap`,
-  `ContinuousLinearMap.finiteDimensional_range_withLpProdMap_iff` — the same for finite ranks.
-* `ContinuousLinearMap.isInvertible_withLpProdMap_iff` — `f ⊕ g` is invertible exactly when `f`
-  and `g` are.
-* `ContinuousLinearMap.inverse_withLpProdMap` — `(f ⊕ g)⁻¹ = f⁻¹ ⊕ g⁻¹` for invertible `f`, `g`.
-* `IsCompactOperator.withLpProdMap` — a block sum of compact operators is compact.
-* `ContinuousLinearMap.spectrum_withLpProdMap` — the spectrum of `f ⊕ g` is the union of the
-  spectra of `f` and `g`.
-* `ContinuousLinearMap.norm_withLpProdMap` — `‖f ⊕ g‖ = max ‖f‖ ‖g‖`.
-* `ContinuousLinearMap.kerEquivProdOfInjective` — a kernel on `WithLp p (X × Y)` that is the
-  product of the ranges of two injective linear maps is equivalent to the product of their
-  sources.
-* `WithLp.norm_fstL_le_one`, `WithLp.norm_sndL_le_one`,
-  `WithLp.norm_prodContinuousLinearEquiv_symm_comp_inl_le_one`,
-  `WithLp.norm_prodContinuousLinearEquiv_symm_comp_inr_le_one` — the projections onto and the
-  inclusions of the factors are contractions.
-* `WithLp.inlL2`, `WithLp.inrL2` — the embeddings `x ↦ (x, 0)` and `y ↦ (0, y)` of the factors
-  into `WithLp 2 (E × F)`, right inverses of the projections `WithLp.fstL` and `WithLp.sndL`, which
-  are therefore surjective (`WithLp.fstL_surjective`, `WithLp.sndL_surjective`); continuous linear
-  maps on `WithLp 2 (E × F)` agreeing along both embeddings are equal
-  (`ContinuousLinearMap.ext_inlL2_inrL2`).
-* `WithLp.isometry_toLp_prodMk_left`, `WithLp.isometry_toLp_prodMk_right` — fixing one coordinate
-  embeds the other factor isometrically into `WithLp p (α × β)`.
-* `WithLp.isClosedEmbedding_toLp_prodMk_left`, `WithLp.isClosedEmbedding_toLp_prodMk_right` — the
-  slice inclusions `y ↦ (a, y)` and `t ↦ (t, y)` into `WithLp p (X × Y)` are closed embeddings.
-* `WithLp.diagonal`, `WithLp.diagonalEquiv` — the diagonal of `WithLp p (M × M)` and its
-  isomorphism `x ↦ (x, x)` with `M`.
-* `LinearIsometryEquiv.toLinearEquiv_withLpProdAssoc` — the underlying linear equivalence of
-  `LinearIsometryEquiv.withLpProdAssoc` is `LinearEquiv.withLpProdAssoc`.
+* {forward}`WithLp.prod_mul_norm_le_mul_norm` — componentwise bounds
+  $`c \cdot \|x_i\| \le d \cdot \|y_i\|` give $`c \cdot \|x\| \le d \cdot \|y\|`.
+* {forward}`TauCeti.snd_lt_one` — a unit vector in $`E \times \mathbb{R}` other than $`(0, 1)` has
+  last coordinate strictly less than $`1`.
+* {forward}`WithLp.fst_indicator`, {forward}`WithLp.snd_indicator` — a component of an indicator is
+  the indicator of the component.
+* {forward}`TauCeti.isBounded_range_toLp` —
+  $`\operatorname{range}(i \mapsto \operatorname{toLp}_p(f(i), g(i)))` is bounded if and only if
+  {forward_lean}`Set.range f` and {forward_lean}`Set.range g` are bounded.
+* {forward}`TauCeti.toLp_prodMk_eq_add` — $`x \mapsto (f x, u x)` is
+  $`x \mapsto \iota_1(f(x)) + \iota_2(u(x))`.
+* {forward}`ContinuousLinearMap.withLpProdMap` — the block sum $`f \oplus g` on
+  {forward_lean}`WithLp p (α × β)`.
+* {forward}`LinearMap.rank_withLpMap` — lifting a linear map to {name}`WithLp` preserves its rank.
+* {forward}`WithLp.finrank_prod` — {forward_lean}`WithLp p (M × M')` has dimension
+  $`\operatorname{finrank}(M) + \operatorname{finrank}(M')`.
+* {forward}`ContinuousLinearMap.rank_withLpProdMap` —
+  $`\operatorname{rank} (f \oplus g) = \operatorname{rank} f + \operatorname{rank} g`.
+* {forward}`ContinuousLinearMap.halfOneAdd_withLpProdMap` — $`(1 + f \oplus g) / 2` is the block sum
+  of the $`(1 + f) / 2` and $`(1 + g) / 2`.
+* {forward}`ContinuousLinearMap.finrank_range_withLpProdMap`,
+  {forward}`ContinuousLinearMap.finiteDimensional_range_withLpProdMap_iff` — the same for finite
+  ranks.
+* {forward}`ContinuousLinearMap.isInvertible_withLpProdMap_iff` — $`f \oplus g` is invertible
+  exactly when $`f` and $`g` are.
+* {forward}`ContinuousLinearMap.inverse_withLpProdMap` — $`(f \oplus g)^{-1} = f^{-1} \oplus g^{-1}`
+  for invertible $`f`, $`g`.
+* {forward}`IsCompactOperator.withLpProdMap` — a block sum of compact operators is compact.
+* {forward}`ContinuousLinearMap.spectrum_withLpProdMap` — the spectrum of $`f \oplus g` is the union
+  of the spectra of $`f` and $`g`.
+* {forward}`ContinuousLinearMap.norm_withLpProdMap` — $`\|f \oplus g\| = \max \|f\| \|g\|`.
+* {forward}`ContinuousLinearMap.kerEquivProdOfInjective` — a kernel on
+  {forward_lean}`WithLp p (X × Y)` that is the product of the ranges of two injective linear maps is
+  equivalent to the product of their sources.
+* {forward}`WithLp.norm_fstL_le_one`, {forward}`WithLp.norm_sndL_le_one`,
+  {forward}`WithLp.norm_prodContinuousLinearEquiv_symm_comp_inl_le_one`,
+  {forward}`WithLp.norm_prodContinuousLinearEquiv_symm_comp_inr_le_one` — the projections onto and
+  the inclusions of the factors are contractions.
+* {forward}`WithLp.inlL2`, {forward}`WithLp.inrL2` — the embeddings $`x \mapsto (x, 0)` and
+  $`y \mapsto (0, y)` of the factors into {forward_lean}`WithLp 2 (E × F)`, right inverses of the
+  projections {name}`WithLp.fstL` and {name}`WithLp.sndL`, which are therefore surjective
+  ({forward}`WithLp.fstL_surjective`, {forward}`WithLp.sndL_surjective`); continuous linear maps on
+  {forward_lean}`WithLp 2 (E × F)` agreeing along both embeddings are equal
+  ({forward}`ContinuousLinearMap.ext_inlL2_inrL2`).
+* {forward}`WithLp.isometry_toLp_prodMk_left`, {forward}`WithLp.isometry_toLp_prodMk_right` — fixing
+  one coordinate embeds the other factor isometrically into {forward_lean}`WithLp p (α × β)`.
+* {forward}`WithLp.isClosedEmbedding_toLp_prodMk_left`,
+  {forward}`WithLp.isClosedEmbedding_toLp_prodMk_right` — the slice inclusions $`y \mapsto (a, y)`
+  and $`t \mapsto (t, y)` into {forward_lean}`WithLp p (X × Y)` are closed embeddings.
+* {forward}`WithLp.diagonal`, {forward}`WithLp.diagonalEquiv` — the diagonal of
+  {forward_lean}`WithLp p (M × M)` and its isomorphism $`x \mapsto (x, x)` with $`M`.
+* {forward}`LinearIsometryEquiv.toLinearEquiv_withLpProdAssoc` — the underlying linear equivalence
+  of {name}`LinearIsometryEquiv.withLpProdAssoc` is {name}`LinearEquiv.withLpProdAssoc`.
 -/
 
 public section
@@ -138,7 +159,7 @@ theorem _root_.WithLp.prod_norm_eq_norm_snd_of_fst_eq_zero [SeminormedAddCommGro
   subst hx
   simp only [WithLp.toLp_snd, WithLp.norm_toLp_snd]
 
-/-- The `ℓ^p` norm of a pair is at most the sum of the norms of its two components. -/
+/-- The $`\mathcal{l}^p` norm of a pair is at most the sum of the norms of its two components. -/
 theorem _root_.WithLp.prod_norm_le_norm_fst_add_norm_snd [SeminormedAddCommGroup α]
     [SeminormedAddCommGroup β] (x : WithLp p (α × β)) :
     ‖x‖ ≤ ‖x.fst‖ + ‖x.snd‖ :=
@@ -150,8 +171,9 @@ theorem _root_.WithLp.prod_norm_le_norm_fst_add_norm_snd [SeminormedAddCommGroup
         rw [WithLp.idemFst_apply, WithLp.idemSnd_apply, WithLp.norm_toLp_fst,
           WithLp.norm_toLp_snd]
 
-/-- An open set of `WithLp p (α × β)` containing `K × {0}` for a compact set `K` contains a tube
-`{(x', y) | dist x' x < δ, ‖y‖ < δ}` around it. -/
+/-- An open set of {lean}`WithLp p (α × β)` containing $`K \times \{0\}` for a compact set {lean}`K`
+contains a tube $`\{(x', y) \mid \operatorname{dist}(x', x) < \delta, \|y\| < \delta\}` around it.
+-/
 theorem _root_.IsCompact.exists_pos_forall_toLp_mem [SeminormedAddCommGroup α]
     [SeminormedAddCommGroup β] {K : Set α} (hK : IsCompact K) {G : Set (WithLp p (α × β))}
     (hG : IsOpen G) (hKG : ∀ x ∈ K, WithLp.toLp p (x, (0 : β)) ∈ G) :
@@ -168,8 +190,8 @@ theorem _root_.IsCompact.exists_pos_forall_toLp_mem [SeminormedAddCommGroup α]
   rw [WithLp.toLp_fst, WithLp.toLp_snd, ← dist_eq_norm]
   linarith
 
-/-- The `ℓ^p` norm of a pair is nonnegative, in any seminormed additive groups, which need not be
-commutative. -/
+/-- The $`\mathcal{l}^p` norm of a pair is nonnegative, in any seminormed additive groups, which
+need not be commutative. -/
 theorem _root_.WithLp.prod_norm_nonneg [SeminormedAddGroup α] [SeminormedAddGroup β]
     (x : WithLp p (α × β)) : 0 ≤ ‖x‖ := by
   rcases p.dichotomy with rfl | hp
@@ -178,7 +200,7 @@ theorem _root_.WithLp.prod_norm_nonneg [SeminormedAddGroup α] [SeminormedAddGro
   · rw [WithLp.prod_norm_eq_add (zero_lt_one.trans_le hp)]
     positivity
 
-/-- The case `0 ≤ c, d` of `WithLp.prod_mul_norm_le_mul_norm`. -/
+/-- The case $`0 \le c, d` of {forward}`WithLp.prod_mul_norm_le_mul_norm`. -/
 private theorem prod_mul_norm_le_mul_norm_of_nonneg {γ δ : Type*} [SeminormedAddGroup α]
     [SeminormedAddGroup β] [SeminormedAddGroup γ] [SeminormedAddGroup δ] {c d : ℝ} (hc : 0 ≤ c)
     (hd : 0 ≤ d) {x : WithLp p (α × β)} {y : WithLp p (γ × δ)} (h₁ : c * ‖x.fst‖ ≤ d * ‖y.fst‖)
@@ -200,8 +222,10 @@ private theorem prod_mul_norm_le_mul_norm_of_nonneg {γ δ : Type*} [SeminormedA
     (norm_nonneg _), key hd (norm_nonneg _) (norm_nonneg _)]
   gcongr
 
-/-- The `ℓ^p` norm of a pair is monotone and positively homogeneous in the norms of its
-components: a componentwise bound `c * ‖x.i‖ ≤ d * ‖y.i‖` gives `c * ‖x‖ ≤ d * ‖y‖`. -/
+/-- The $`\mathcal{l}^p` norm of a pair is monotone and positively homogeneous in the norms of its
+components: a componentwise bound $`c \cdot \|x_i\| \le d \cdot \|y_i\|` gives
+$`c \cdot \|x\| \le d \cdot \|y\|`.
+-/
 theorem _root_.WithLp.prod_mul_norm_le_mul_norm {γ δ : Type*} [SeminormedAddGroup α]
     [SeminormedAddGroup β] [SeminormedAddGroup γ] [SeminormedAddGroup δ] {c d : ℝ}
     {x : WithLp p (α × β)} {y : WithLp p (γ × δ)} (h₁ : c * ‖x.fst‖ ≤ d * ‖y.fst‖)
@@ -233,7 +257,8 @@ section Real
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- A unit vector of `E × ℝ` other than the vertical one `(0, 1)` has height less than `1`. -/
+/-- A unit vector of $`E \times \mathbb{R}` other than the vertical one $`(0, 1)` has height less
+than $`1`. -/
 theorem snd_lt_one {u : WithLp 2 (E × ℝ)} (hnorm : ‖u‖ = 1)
     (hu : u ≠ WithLp.toLp 2 (0, 1)) : u.snd < 1 := by
   have hle : u.snd ≤ 1 := (le_abs_self _).trans ((WithLp.norm_snd_le (x := u)).trans hnorm.le)
@@ -264,7 +289,7 @@ section Bornology
 
 variable {p : ℝ≥0∞} {ι : Sort*} {α β : Type*} [Bornology α] [Bornology β]
 
-/-- A family of pairs in `WithLp p (α × β)` has bounded range if and only if each coordinate
+/-- A family of pairs in {lean}`WithLp p (α × β)` has bounded range if and only if each coordinate
 family has bounded range. -/
 @[simp]
 theorem isBounded_range_toLp {f : ι → α} {g : ι → β} :
@@ -285,8 +310,8 @@ section Nhds
 variable {p : ℝ≥0∞} {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
 
 open scoped Topology in
-/-- A neighbourhood of a point `(a, b)` of `WithLp p (α × β)` contains the pairs whose components
-are `ε`-close to `a` and to `b`, for some `ε > 0`. -/
+/-- A neighbourhood of a point $`(a, b)` of {lean}`WithLp p (α × β)` contains the pairs whose
+components are $`\varepsilon`-close to {lean}`a` and to {lean}`b`, for some $`\varepsilon > 0`. -/
 theorem _root_.WithLp.exists_pos_forall_toLp_mem_of_mem_nhds {a : α} {b : β}
     {V : Set (WithLp p (α × β))} (hV : V ∈ 𝓝 (WithLp.toLp p (a, b))) :
     ∃ ε > 0, ∀ (x : α) (y : β), dist x a < ε → dist y b < ε → WithLp.toLp p (x, y) ∈ V := by
@@ -300,8 +325,10 @@ section Graph
 
 variable {p : ℝ≥0∞} {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The map `x ↦ (f x, u x)` into the `Lᵖ` product is `x ↦ ι₁ (f x) + ι₂ (u x)`, read through the
-identification `WithLp p (E × V) ≃L E × V`; for `f = id` this is the graph of `u`. -/
+/-- The map $`x \mapsto (f x, u x)` into the $`L^p` product is
+$`x \mapsto \iota_1(f(x)) + \iota_2(u(x))`, read through the identification
+{lean}`WithLp p (E × V) ≃L[𝕜] E × V`; for $`f = \operatorname{id}` this is the graph of {lean}`u`.
+-/
 theorem toLp_prodMk_eq_add {α E V : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] (f : α → E) (u : α → V) :
     (fun x ↦ WithLp.toLp p (f x, u x)) = fun x ↦
@@ -318,7 +345,7 @@ end TauCeti
 
 namespace LinearMap
 
-/-- Lifting a linear map to `WithLp` does not change its rank. -/
+/-- Lifting a linear map to {name}`WithLp` does not change its rank. -/
 theorem rank_withLpMap {p : ℝ≥0∞} {K V V' : Type*} [Semiring K] [AddCommGroup V] [Module K V]
     [AddCommGroup V'] [Module K V'] (f : V →ₗ[K] V') : (f.withLpMap p).rank = f.rank := by
   -- Conjugating by the linear equivalences `WithLp.linearEquiv` does not change the range's rank.
@@ -328,7 +355,7 @@ theorem rank_withLpMap {p : ℝ≥0∞} {K V V' : Type*} [Semiring K] [AddCommGr
 
 end LinearMap
 
-/-- The `L^p` product of two finite free modules has the sum of their dimensions. -/
+/-- The $`L^p` product of two finite free modules has the sum of their dimensions. -/
 @[simp]
 theorem WithLp.finrank_prod {p : ℝ≥0∞} {R M M' : Type*} [Ring R] [StrongRankCondition R]
     [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
@@ -346,15 +373,15 @@ variable (p : ℝ≥0∞) {𝕜 α β α' β' : Type*} [Semiring 𝕜]
   [TopologicalSpace α'] [AddCommGroup α'] [Module 𝕜 α']
   [TopologicalSpace β'] [AddCommGroup β'] [Module 𝕜 β']
 
-/-- The `L^p` product of two continuous linear maps: the block sum `f ⊕ g`, acting componentwise
-on `WithLp p (α × β)`. -/
+/-- The $`L^p` product of two continuous linear maps: the block sum $`f \oplus g`, acting
+componentwise on {lean}`WithLp p (α × β)`. -/
 def withLpProdMap (f : α →L[𝕜] α') (g : β →L[𝕜] β') :
     WithLp p (α × β) →L[𝕜] WithLp p (α' × β') :=
   (WithLp.prodContinuousLinearEquiv p 𝕜 α' β').symm.toContinuousLinearMap ∘L f.prodMap g ∘L
     (WithLp.prodContinuousLinearEquiv p 𝕜 α β).toContinuousLinearMap
 
-/-- The block sum `f ⊕ g` is `f.prodMap g`, conjugated by the identification of
-`WithLp p (α × β)` with `α × β`. -/
+/-- The block sum $`f \oplus g` is {lean}`f.prodMap g`, conjugated by the identification of
+{lean}`WithLp p (α × β)` with $`\alpha \times \beta`. -/
 theorem withLpProdMap_def (f : α →L[𝕜] α') (g : β →L[𝕜] β') :
     f.withLpProdMap p g =
       (WithLp.prodContinuousLinearEquiv p 𝕜 α' β').symm.toContinuousLinearMap ∘L f.prodMap g ∘L
@@ -519,7 +546,7 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {𝕜 α β α' β' : Type*} [Nontriv
   [SeminormedAddCommGroup α] [NormedSpace 𝕜 α] [SeminormedAddCommGroup β] [NormedSpace 𝕜 β]
   [SeminormedAddCommGroup α'] [NormedSpace 𝕜 α'] [SeminormedAddCommGroup β'] [NormedSpace 𝕜 β']
 
-/-- The operator norm of an `L^p` block sum is the larger of the operator norms of the blocks. -/
+/-- The operator norm of an $`L^p` block sum is the larger of the operator norms of the blocks. -/
 @[simp]
 theorem norm_withLpProdMap (f : α →L[𝕜] α') (g : β →L[𝕜] β') :
     ‖f.withLpProdMap p g‖ = max ‖f‖ ‖g‖ := by
@@ -534,8 +561,8 @@ theorem norm_withLpProdMap (f : α →L[𝕜] α') (g : β →L[𝕜] β') :
   · refine opNorm_le_bound _ (norm_nonneg _) fun x ↦ ?_
     simpa using (f.withLpProdMap p g).le_opNorm (WithLp.toLp p (0, x))
 
-/-- The operator norm of an `L^p` block sum is the larger of the operator norms of the blocks,
-stated for `‖·‖₊`. -/
+/-- The operator norm of an $`L^p` block sum is the larger of the operator norms of the blocks,
+stated for $`\|\cdot\|_+`. -/
 @[simp]
 theorem nnnorm_withLpProdMap (f : α →L[𝕜] α') (g : β →L[𝕜] β') :
     ‖f.withLpProdMap p g‖₊ = max ‖f‖₊ ‖g‖₊ :=
@@ -546,8 +573,8 @@ theorem withLpProdMap_smul (c : 𝕜) (f : α →L[𝕜] α') (g : β →L[𝕜]
     (c • f).withLpProdMap p (c • g) = c • f.withLpProdMap p g :=
   (rfl)
 
-/-- The operator `(1 + f ⊕ g) / 2` is the block sum of `(1 + f) / 2` and `(1 + g) / 2`; for
-involutions these are the projections onto the `+1`-eigenspaces. -/
+/-- The operator $`(1 + f \oplus g) / 2` is the block sum of $`(1 + f) / 2` and $`(1 + g) / 2`; for
+involutions these are the projections onto the $`+1`-eigenspaces. -/
 theorem halfOneAdd_withLpProdMap [Invertible (2 : 𝕜)] (f : α →L[𝕜] α) (g : β →L[𝕜] β) :
     TauCeti.halfOneAdd 𝕜 (f.withLpProdMap p g) =
       (TauCeti.halfOneAdd 𝕜 f).withLpProdMap p (TauCeti.halfOneAdd 𝕜 g) := by
@@ -600,9 +627,9 @@ variable {p : ℝ≥0∞} {R X Y Z M₁ M₂ : Type*} [Semiring R] [AddCommGroup
   (h₁ : Function.Injective ι₁) (h₂ : Function.Injective ι₂)
   (hT : ∀ w, T w = 0 ↔ w.fst ∈ LinearMap.range ι₁ ∧ w.snd ∈ LinearMap.range ι₂)
 
-/-- The kernel of an operator on `WithLp p (X × Y)`, when it consists of the pairs whose components
-lie in the ranges of two injective linear maps, is linearly equivalent to the product of their
-sources. -/
+/-- The kernel of an operator on {lean}`WithLp p (X × Y)`, when it consists of the pairs whose
+components lie in the ranges of two injective linear maps, is linearly equivalent to the product of
+their sources. -/
 noncomputable def kerEquivProdOfInjective : T.ker ≃ₗ[R] M₁ × M₂ :=
   (LinearEquiv.ofInjective ((WithLp.linearEquiv p R _).symm.toLinearMap ∘ₗ ι₁.prodMap ι₂)
       ((WithLp.linearEquiv p R _).symm.injective.comp <| Prod.map_injective.mpr ⟨h₁, h₂⟩) ≪≫ₗ
@@ -616,23 +643,24 @@ noncomputable def kerEquivProdOfInjective : T.ker ≃ₗ[R] M₁ × M₂ :=
         exact ⟨(x, y),
           WithLp.ofLp_injective p <| Prod.ext (by simpa using hx) (by simpa using hy)⟩)).symm
 
-/-- `kerEquivProdOfInjective` sends a pair to the pair of its images under the two injections. -/
+/-- {name}`kerEquivProdOfInjective` sends a pair to the pair of its images under the two injections.
+-/
 @[simp]
 theorem coe_kerEquivProdOfInjective_symm_apply (q : M₁ × M₂) :
     ((kerEquivProdOfInjective T h₁ h₂ hT).symm q : WithLp p (X × Y)) =
       WithLp.toLp p (ι₁ q.1, ι₂ q.2) := by
   simp [kerEquivProdOfInjective]
 
-/-- The first component of `kerEquivProdOfInjective w` is the preimage of the first component of
-`w` under the first injection. -/
+/-- The first component of {lean}`kerEquivProdOfInjective T h₁ h₂ hT w` is the preimage of the first
+component of {lean}`w` under the first injection. -/
 @[simp]
 theorem apply_kerEquivProdOfInjective_apply_fst (w : T.ker) :
     ι₁ (kerEquivProdOfInjective T h₁ h₂ hT w).1 = (w : WithLp p (X × Y)).fst := by
   obtain ⟨q, rfl⟩ := (kerEquivProdOfInjective T h₁ h₂ hT).symm.surjective w
   simp
 
-/-- The second component of `kerEquivProdOfInjective w` is the preimage of the second component of
-`w` under the second injection. -/
+/-- The second component of {lean}`kerEquivProdOfInjective T h₁ h₂ hT w` is the preimage of the
+second component of {lean}`w` under the second injection. -/
 @[simp]
 theorem apply_kerEquivProdOfInjective_apply_snd (w : T.ker) :
     ι₂ (kerEquivProdOfInjective T h₁ h₂ hT w).2 = (w : WithLp p (X × Y)).snd := by
@@ -650,21 +678,21 @@ section Contraction
 variable (p : ℝ≥0∞) [Fact (1 ≤ p)] (𝕜 α β : Type*) [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup α] [NormedSpace 𝕜 α] [SeminormedAddCommGroup β] [NormedSpace 𝕜 β]
 
-/-- The projection of `WithLp p (α × β)` onto its first factor is a contraction. -/
+/-- The projection of {lean}`WithLp p (α × β)` onto its first factor is a contraction. -/
 theorem norm_fstL_le_one : ‖fstL p 𝕜 α β‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by simpa using norm_fst_le (x := x)
 
-/-- The projection of `WithLp p (α × β)` onto its second factor is a contraction. -/
+/-- The projection of {lean}`WithLp p (α × β)` onto its second factor is a contraction. -/
 theorem norm_sndL_le_one : ‖sndL p 𝕜 α β‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by simpa using norm_snd_le (x := x)
 
-/-- The inclusion of the first factor into `WithLp p (α × β)` is a contraction. -/
+/-- The inclusion of the first factor into {lean}`WithLp p (α × β)` is a contraction. -/
 theorem norm_prodContinuousLinearEquiv_symm_comp_inl_le_one :
     ‖(prodContinuousLinearEquiv p 𝕜 α β).symm.toContinuousLinearMap ∘L
       ContinuousLinearMap.inl 𝕜 α β‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by simp
 
-/-- The inclusion of the second factor into `WithLp p (α × β)` is a contraction. -/
+/-- The inclusion of the second factor into {lean}`WithLp p (α × β)` is a contraction. -/
 theorem norm_prodContinuousLinearEquiv_symm_comp_inr_le_one :
     ‖(prodContinuousLinearEquiv p 𝕜 α β).symm.toContinuousLinearMap ∘L
       ContinuousLinearMap.inr 𝕜 α β‖ ≤ 1 :=
@@ -677,14 +705,16 @@ section Inclusion
 variable (𝕜 E F : Type*) [NormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The isometric embedding `x ↦ (x, 0)` of `E` into the `L²` direct sum `WithLp 2 (E × F)`. -/
+/-- The isometric embedding $`x \mapsto (x, 0)` of {lean}`E` into the $`L^2` direct sum
+{lean}`WithLp 2 (E × F)`. -/
 def inlL2 : E →L[𝕜] WithLp 2 (E × F) :=
   (WithLp.prodContinuousLinearEquiv 2 𝕜 E F).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.inl 𝕜 E F)
 
 @[simp] theorem inlL2_apply (x : E) : inlL2 𝕜 E F x = WithLp.toLp 2 (x, 0) := by rfl
 
-/-- The isometric embedding `y ↦ (0, y)` of `F` into the `L²` direct sum `WithLp 2 (E × F)`. -/
+/-- The isometric embedding $`y \mapsto (0, y)` of {lean}`F` into the $`L^2` direct sum
+{lean}`WithLp 2 (E × F)`. -/
 def inrL2 : F →L[𝕜] WithLp 2 (E × F) :=
   (WithLp.prodContinuousLinearEquiv 2 𝕜 E F).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.inr 𝕜 E F)
@@ -695,11 +725,13 @@ def inrL2 : F →L[𝕜] WithLp 2 (E × F) :=
 
 @[simp] theorem sndL_comp_inrL2 : (WithLp.sndL 2 𝕜 E F).comp (inrL2 𝕜 E F) = 1 := by ext; simp
 
-/-- The projection `WithLp.fstL 2 𝕜 E F` is surjective, with right inverse `WithLp.inlL2 𝕜 E F`. -/
+/-- The projection {lean}`WithLp.fstL 2 𝕜 E F` is surjective, with right inverse
+{lean}`WithLp.inlL2 𝕜 E F`. -/
 theorem fstL_surjective : Function.Surjective (WithLp.fstL 2 𝕜 E F) :=
   fun x ↦ ⟨inlL2 𝕜 E F x, by simp⟩
 
-/-- The projection `WithLp.sndL 2 𝕜 E F` is surjective, with right inverse `WithLp.inrL2 𝕜 E F`. -/
+/-- The projection {lean}`WithLp.sndL 2 𝕜 E F` is surjective, with right inverse
+{lean}`WithLp.inrL2 𝕜 E F`. -/
 theorem sndL_surjective : Function.Surjective (WithLp.sndL 2 𝕜 E F) :=
   fun y ↦ ⟨inrL2 𝕜 E F y, by simp⟩
 
@@ -707,14 +739,14 @@ theorem sndL_surjective : Function.Surjective (WithLp.sndL 2 𝕜 E F) :=
 
 @[simp] theorem sndL_comp_inlL2 : (WithLp.sndL 2 𝕜 E F).comp (inlL2 𝕜 E F) = 0 := by ext; simp
 
-/-- A vector of `WithLp 2 (E × F)` is the sum of the embeddings of its two components. -/
+/-- A vector of {lean}`WithLp 2 (E × F)` is the sum of the embeddings of its two components. -/
 theorem inlL2_comp_fstL_add_inrL2_comp_sndL :
     inlL2 𝕜 E F ∘L WithLp.fstL 2 𝕜 E F + inrL2 𝕜 E F ∘L WithLp.sndL 2 𝕜 E F = 1 :=
   ContinuousLinearMap.ext fun x ↦ WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simp))
 
 variable {𝕜 E F} in
-/-- Two continuous linear maps on `WithLp 2 (E × F)` that agree on both factors, along
-`WithLp.inlL2 𝕜 E F` and `WithLp.inrL2 𝕜 E F`, are equal. -/
+/-- Two continuous linear maps on {lean}`WithLp 2 (E × F)` that agree on both factors, along
+{lean}`WithLp.inlL2 𝕜 E F` and {lean}`WithLp.inrL2 𝕜 E F`, are equal. -/
 theorem _root_.ContinuousLinearMap.ext_inlL2_inrL2 {γ : Type*} [TopologicalSpace γ]
     [AddCommMonoid γ] [Module 𝕜 γ] {f g : WithLp 2 (E × F) →L[𝕜] γ}
     (hl : f ∘L inlL2 𝕜 E F = g ∘L inlL2 𝕜 E F) (hr : f ∘L inrL2 𝕜 E F = g ∘L inrL2 𝕜 E F) :
@@ -727,8 +759,8 @@ theorem _root_.ContinuousLinearMap.ext_inlL2_inrL2 {γ : Type*} [TopologicalSpac
 
 end Inclusion
 
-/-- Fixing the first coordinate, `y ↦ WithLp.toLp p (x, y)` is an isometry into
-`WithLp p (α × β)`. -/
+/-- Fixing the first coordinate, {lean}`fun y : β ↦ WithLp.toLp p (x, y)` is an isometry into
+{lean}`WithLp p (α × β)`. -/
 theorem isometry_toLp_prodMk_left (p : ℝ≥0∞) [Fact (1 ≤ p)] {α β : Type*}
     [PseudoEMetricSpace α] [PseudoEMetricSpace β] (x : α) :
     Isometry fun y : β ↦ toLp p (x, y) := by
@@ -738,8 +770,8 @@ theorem isometry_toLp_prodMk_left (p : ℝ≥0∞) [Fact (1 ≤ p)] {α β : Typ
   · have hp₀ : 0 < p.toReal := zero_lt_one.trans_le hp
     simp [prod_edist_eq_add hp₀, ENNReal.zero_rpow_of_pos hp₀, ENNReal.rpow_rpow_inv hp₀.ne']
 
-/-- Fixing the second coordinate, `x ↦ WithLp.toLp p (x, y)` is an isometry into
-`WithLp p (α × β)`. -/
+/-- Fixing the second coordinate, {lean}`fun x : α ↦ WithLp.toLp p (x, y)` is an isometry into
+{lean}`WithLp p (α × β)`. -/
 theorem isometry_toLp_prodMk_right (p : ℝ≥0∞) [Fact (1 ≤ p)] {α β : Type*}
     [PseudoEMetricSpace α] [PseudoEMetricSpace β] (y : β) :
     Isometry fun x : α ↦ toLp p (x, y) := by
@@ -752,15 +784,15 @@ open Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The inclusion `y ↦ (a, y)` of the slice `{a} × Y` into `WithLp p (X × Y)` is a closed
-embedding. -/
+/-- The inclusion $`y \mapsto (a, y)` of the slice $`\{a\} \times Y` into {lean}`WithLp p (X × Y)`
+is a closed embedding. -/
 theorem isClosedEmbedding_toLp_prodMk_left [T1Space X] (p : ℝ≥0∞) (a : X) :
     IsClosedEmbedding fun y : Y ↦ toLp p (a, y) :=
   (homeomorphProd p X Y).symm.isClosedEmbedding.comp
     (.of_isEmbedding_isClosedMap (isEmbedding_prodMkRight a) (isClosedMap_prodMk_left a))
 
-/-- The inclusion `t ↦ (t, y)` of the slice `X × {y}` into `WithLp p (X × Y)` is a closed
-embedding. -/
+/-- The inclusion $`t \mapsto (t, y)` of the slice $`X \times \{y\}` into {lean}`WithLp p (X × Y)`
+is a closed embedding. -/
 theorem isClosedEmbedding_toLp_prodMk_right [T1Space Y] (p : ℝ≥0∞) (y : Y) :
     IsClosedEmbedding fun t : X ↦ toLp p (t, y) :=
   (homeomorphProd p X Y).symm.isClosedEmbedding.comp
@@ -774,7 +806,7 @@ section Diagonal
 
 variable (p : ℝ≥0∞) (R M : Type*) [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The diagonal `{(x, x)}` of `WithLp p (M × M)`, as a submodule. -/
+/-- The diagonal $`\{(x, x)\}` of {lean}`WithLp p (M × M)`, as a submodule. -/
 def diagonal : Submodule R (WithLp p (M × M)) where
   carrier := {x | x.fst = x.snd}
   add_mem' hx hy := by simp_all
@@ -788,8 +820,8 @@ theorem mem_diagonal_iff {x : WithLp p (M × M)} : x ∈ diagonal p R M ↔ x.fs
 
 variable [TopologicalSpace M]
 
-/-- The diagonal map `x ↦ (x, x)`, as an isomorphism of `M` onto the diagonal of
-`WithLp p (M × M)`. -/
+/-- The diagonal map $`x \mapsto (x, x)`, as an isomorphism of {lean}`M` onto the diagonal of
+{lean}`WithLp p (M × M)`. -/
 def diagonalEquiv : M ≃L[R] diagonal p R M where
   toFun x := ⟨toLp p (x, x), rfl⟩
   map_add' _ _ := rfl
@@ -818,8 +850,8 @@ end WithLp
 
 namespace LinearIsometryEquiv
 
-/-- The underlying linear equivalence of `LinearIsometryEquiv.withLpProdAssoc` is the algebraic
-associator `LinearEquiv.withLpProdAssoc`. -/
+/-- The underlying linear equivalence of {name}`LinearIsometryEquiv.withLpProdAssoc` is the
+algebraic associator {name}`LinearEquiv.withLpProdAssoc`. -/
 @[simp]
 theorem toLinearEquiv_withLpProdAssoc (p : ℝ≥0∞) [Fact (1 ≤ p)] (𝕜 α β γ : Type*) [Semiring 𝕜]
     [SeminormedAddCommGroup α] [Module 𝕜 α] [SeminormedAddCommGroup β] [Module 𝕜 β]

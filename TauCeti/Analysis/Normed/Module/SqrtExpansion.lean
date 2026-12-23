@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import TauCeti.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Uniform one-sided square-root expansions on real normed spaces
 
 A positive lower bound for the expansion scale and uniform linear, bilinear and cubic
 coefficient bounds give one cubic error constant for all real seminormed spaces. This pointwise
 estimate feeds the square-root touching upper-support construction in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.UpperSupport.Sqrt`.
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.UpperSupport.Sqrt`.
 
 ## References
 

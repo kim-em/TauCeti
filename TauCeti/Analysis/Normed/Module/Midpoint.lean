@@ -10,6 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Power bound for the norm of a midpoint
 

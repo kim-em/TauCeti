@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype
 public import TauCeti.MeasureTheory.Function.Lp.MixedNorm.FiniteSum
 public import TauCeti.Probability.Distributions.Rademacher.Realization
 import TauCeti.Data.ENNReal.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type and cotype estimates in Bochner spaces
@@ -17,17 +20,19 @@ Finite random-sum estimates pass from a normed space to its Bochner spaces by
 Minkowski's inequality. For type, the sequence exponent is at most the Bochner
 exponent, which is at most the random moment. For cotype both inequalities reverse.
 The constant is preserved. The general finite-sum transfers are in
-`TauCeti.MeasureTheory.Function.Lp.MixedNorm.FiniteSum`.
+{module}`TauCeti.MeasureTheory.Function.Lp.MixedNorm.FiniteSum`.
 
-For `1 ≤ r < ∞`, the Bochner estimates have sequence exponents `min p r` for
-type and `max q r` for cotype. The spatial measure is arbitrary and completeness
-is not assumed. `hasType_iff_eLpNorm` and `hasCotype_iff_eLpNorm` restate
-real-sign second-moment type and cotype with extended seminorms of real Rademacher
-sums, and `HasType.lp` and `HasCotype.lp` specialize the estimates to them.
+For $`1 \le r < \infty`, the Bochner estimates have sequence exponents $`\min(p, r)` for type and
+$`\max(q, r)` for cotype. The spatial measure is arbitrary and completeness is not assumed.
+{forward (full := TauCeti.hasType_iff_eLpNorm)}`hasType_iff_eLpNorm` and
+{forward (full := TauCeti.hasCotype_iff_eLpNorm)}`hasCotype_iff_eLpNorm` restate real-sign
+second-moment type and cotype with extended seminorms of real Rademacher sums, and
+{forward (full := TauCeti.HasType.lp)}`HasType.lp` and
+{forward (full := TauCeti.HasCotype.lp)}`HasCotype.lp` specialize the estimates to them.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Propositions 7.1.4–7.1.5, pp. 57–58.
 -/
 
@@ -64,8 +69,8 @@ theorem hasCotype_iff_eLpNorm [Fact (1 ≤ q)] :
 
 variable [Fact (1 ≤ r)]
 
-/-- Real-sign second-moment type passes to `Lʳ` with the same constant for
-`1 ≤ r ≤ 2`, with sequence exponent `min p r`. The measure is arbitrary and
+/-- Real-sign second-moment type passes to $`L^r` with the same constant for
+$`1 \le r \le 2`, with sequence exponent {lean}`min p r`. The measure is arbitrary and
 the fibre need not be complete. -/
 theorem HasType.lp [Fact (1 ≤ p)] (h : HasType E p K) (hr : r ≤ 2) :
     HasType (Lp E r μ) (min p r) K := by
@@ -75,8 +80,8 @@ theorem HasType.lp [Fact (1 ≤ p)] (h : HasType E p K) (hr : r ≤ 2) :
     (fun i ↦ (measurable_pi_apply i).aestronglyMeasurable) (h n) f
     (ne_top_of_le_ne_top (by norm_num) hr) hr
 
-/-- Real-sign second-moment cotype passes to `Lʳ` with the same constant for
-`2 ≤ r < ∞`, with sequence exponent `max q r`, including `q = ∞`. The measure
+/-- Real-sign second-moment cotype passes to $`L^r` with the same constant for
+$`2 \le r < \infty`, with sequence exponent {lean}`max q r`, including $`q = \infty`. The measure
 is arbitrary and the fibre need not be complete. -/
 theorem HasCotype.lp [Fact (1 ≤ q)] (h : HasCotype E q K) (hr : r ≠ ∞) (h2r : 2 ≤ r) :
     HasCotype (Lp E r μ) (max q r) K := by

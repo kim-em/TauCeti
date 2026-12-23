@@ -8,71 +8,84 @@ module
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.LinearCombination
 public import TauCeti.Topology.MetricSpace.Ultra.ContinuousMaps
 import TauCeti.Analysis.Normed.Group.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal bases of nonarchimedean normed modules
 
-Let `R` be a normed ring and `M` a normed `R`-module. A family `e : I → M` is *orthonormal*
-(`TauCeti.IsOrthonormalFamily R e`) if the norm of every finite linear combination is the maximum
-of the norms of its coefficients:
+Let $`R` be a normed ring and $`M` a normed $`R`-module. A family $`e : I \to M` is _orthonormal_
+({forward}`TauCeti.IsOrthonormalFamily` of $`R` and $`e`) if the norm of every finite linear
+combination is the maximum of the norms of its coefficients:
 
-`‖∑ i ∈ s, a i • e i‖ = max_{i ∈ s} ‖a i‖`,
+$`\|\sum_{i \in s} a(i) \cdot e(i)\| = \max_{i \in s} \|a(i)\|`,
 
 with the empty maximum zero. The condition is on the norms of the scalar coefficients, not on the
-norms of the terms `a i • e i`; over a ring the latter, weaker, condition would allow torsion. An
-*orthonormal basis* (`TauCeti.IsOrthonormalBasis R e`) is an orthonormal family whose span is
-dense. This is neither a Hamel basis nor an orthonormal basis of an inner product space: the
-vectors of `M` are the convergent infinite combinations of the `e i`.
+norms of the terms $`a i \cdot e i`; over a ring the latter, weaker, condition would allow torsion.
+An _orthonormal basis_ ({forward}`TauCeti.IsOrthonormalBasis` of $`R` and $`e`) is an orthonormal
+family whose span is dense. This is neither a Hamel basis nor an orthonormal basis of an inner
+product space: the vectors of $`M` are the convergent infinite combinations of the $`e(i)`.
 
-Perturbing each vector of an orthonormal family by norm less than one preserves
-orthonormality (`IsOrthonormalFamily.of_norm_sub_lt_one`). The bound can depend
-on the index; only finitely many errors occur in each linear combination.
+Perturbing each vector of an orthonormal family by norm less than one preserves orthonormality
+({forward (full := TauCeti.IsOrthonormalFamily.of_norm_sub_lt_one)}`IsOrthonormalFamily.of_norm_sub_lt_one`).
+The bound can depend on the index; only finitely many errors occur in each linear combination.
 
-Over a ring satisfying the strong rank condition, a dense-range continuous linear map
-from a module with an `I`-indexed dense spanning family to a module with a `J`-indexed
-orthonormal family implies `#J ≤ #I` (`IsOrthonormalFamily.lift_mk_le_of_denseRange`).
-Consequently orthonormal bases of continuously linearly equivalent ultrametric modules
-have equally many vectors (`IsOrthonormalBasis.lift_mk_eq_of_continuousLinearEquiv`),
+Over a ring satisfying the strong rank condition, a dense-range continuous linear map from a module
+with an $`I`-indexed dense spanning family to a module with a $`J`-indexed orthonormal family
+implies $`\#J \le \#I`
+({forward (full := TauCeti.IsOrthonormalFamily.lift_mk_le_of_denseRange)}`IsOrthonormalFamily.lift_mk_le_of_denseRange`).
+Consequently orthonormal bases of continuously linearly equivalent ultrametric modules have equally
+many vectors
+({forward (full := TauCeti.IsOrthonormalBasis.lift_mk_eq_of_continuousLinearEquiv)}`IsOrthonormalBasis.lift_mk_eq_of_continuousLinearEquiv`),
 without any completeness assumption.
 
-The model example is the family of unit coordinate vectors `single i 1` of `C₀(I, R)`
-(`TauCeti.isOrthonormalBasis_single_one`), and every orthonormal basis is of this form: over a
-complete ring `R` and for a complete ultrametric module `M` with contractive scalar action,
+The model example is the family of unit coordinate vectors $`\operatorname{single}(i, 1)` of
+$`C_0(I, R)` ({forward}`TauCeti.isOrthonormalBasis_single_one`), and every orthonormal basis is of
+this form: over a complete ring $`R` and for a complete ultrametric module $`M` with contractive
+scalar action,
 
-* an orthonormal family `e` defines the linear isometry
-  `IsOrthonormalFamily.linearIsometry : C₀(I, R) →ₗᵢ[R] M`, `a ↦ ∑' i, a i • e i`;
-* for an orthonormal basis it is surjective, and its inverse
-  `IsOrthonormalBasis.repr : M ≃ₗᵢ[R] C₀(I, R)` sends `x` to its coefficients: `x` is the
-  unconditional sum of the `repr x i • e i` (`IsOrthonormalBasis.hasSum_repr_smul`), these are its
-  only unconditional expansion in the `e i` (`IsOrthonormalBasis.repr_apply_of_hasSum`), and
-  `repr (e i) = single i 1`;
-* `IsOrthonormalBasis.projection` transports `ZeroAtInftyContinuousMap.indicatorCLM` through
-  `IsOrthonormalBasis.repr`, giving idempotent projections onto arbitrary sets of coordinates
-  and a decomposition into complementary projections;
-* conversely a linear isometry `c : M ≃ₗᵢ[R] C₀(I, R)` pulls the coordinate vectors back to the
-  orthonormal basis `i ↦ c.symm (single i 1)`, whose coefficient isometry is `c` again.
+* an orthonormal family $`e` defines the $`R`-linear isometry
+  {forward (full := TauCeti.IsOrthonormalFamily.linearIsometry)}`IsOrthonormalFamily.linearIsometry`
+  from $`C_0(I, R)` to $`M`, $`a \mapsto \sum_{i} a(i) \cdot e(i)`;
+* for an orthonormal basis it is surjective, and its inverse, the $`R`-linear isometric equivalence
+  {forward (full := TauCeti.IsOrthonormalBasis.repr)}`IsOrthonormalBasis.repr` from $`M` to
+  $`C_0(I, R)`, sends $`x` to its coefficients: $`x` is the
+  unconditional sum of the $`\operatorname{repr}(x)(i) \cdot e(i)`
+  ({forward (full := TauCeti.IsOrthonormalBasis.hasSum_repr_smul)}`IsOrthonormalBasis.hasSum_repr_smul`),
+  these are its only unconditional expansion in the $`e(i)`
+  ({forward (full := TauCeti.IsOrthonormalBasis.repr_apply_of_hasSum)}`IsOrthonormalBasis.repr_apply_of_hasSum`),
+  and $`\operatorname{repr}(e(i)) = \operatorname{single}(i, 1)`;
+* {forward (full := TauCeti.IsOrthonormalBasis.projection)}`IsOrthonormalBasis.projection`
+  transports {name}`ZeroAtInftyContinuousMap.indicatorCLM` through
+  {forward (full := TauCeti.IsOrthonormalBasis.repr)}`IsOrthonormalBasis.repr`, giving idempotent
+  projections onto arbitrary sets of coordinates and a decomposition into complementary projections;
+* conversely a linear isometry $`c` from $`M` onto $`C_0(I, R)` pulls the coordinate vectors back to
+  the orthonormal basis $`i \mapsto c^{-1}(\operatorname{single}(i, 1))`, whose coefficient isometry
+  is $`c` again.
 
 Thus a chosen basis and a chosen model isometry determine each other
-(`TauCeti.exists_isOrthonormalBasis_iff`), and a module is *orthonormalisable*
-(`TauCeti.IsONable R M`), that is linearly isometric to some `C₀(I, R)`, exactly when it has an
-orthonormal basis (`TauCeti.isONable_iff_exists_isOrthonormalBasis`); the model spaces themselves
-are orthonormalisable for index types in every universe (`TauCeti.isONable_zeroAtInfty`).
-Completeness is essential: the finitely supported families in `C₀(ℕ, ℚ_[p])` contain the
-coordinate vectors, which are orthonormal with dense span, but they do not form a complete space:
-the partial sums of `∑' n, p ^ n • single n 1` are finitely supported, but their limit is not.
-Some nondiscreteness of `R` is needed here: over a finite field with the trivial norm, every
-family tending to zero is finitely supported.
+({forward}`TauCeti.exists_isOrthonormalBasis_iff`), and a module is _orthonormalisable_
+({forward}`TauCeti.IsONable` of $`R` and $`M`), that is linearly isometric to some $`C_0(I, R)`,
+exactly when it has an orthonormal basis
+({forward}`TauCeti.isONable_iff_exists_isOrthonormalBasis`); the model spaces themselves are
+orthonormalisable for index types in every universe ({forward}`TauCeti.isONable_zeroAtInfty`).
+Completeness is essential: the finitely supported families in $`C_0(\mathbb{N}, \mathbb{Q}_p)`
+contain the coordinate vectors, which are orthonormal with dense span, but they do not form a
+complete space: the partial sums of $`\sum_{n} p^n \cdot \operatorname{single}(n, 1)` are finitely
+supported, but their limit is not. Some nondiscreteness of $`R` is needed here: over a finite field
+with the trivial norm, every family tending to zero is finitely supported.
 
-These characterisations need neither commutativity of `R` nor a norm-one or ultrametric
-hypothesis on `R`; the ultrametric inequality is assumed on `M`, where it makes the series
-`∑' i, a i • e i` converge.
+These characterisations need neither commutativity of $`R` nor a norm-one or ultrametric
+hypothesis on $`R`; the ultrametric inequality is assumed on $`M`, where it makes the series
+$`\sum_{i} a(i) \cdot e(i)` converge.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §1.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §10.
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §10.
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §2.
 -/
 
@@ -92,21 +105,21 @@ section Defs
 variable [SeminormedRing R] [SeminormedAddCommGroup M] [Module R M]
 
 variable (R) in
-/-- A family `e : I → M` is **orthonormal** if the norm of every finite linear combination
-`∑ i ∈ s, a i • e i` is the maximum `s.sup fun i ↦ ‖a i‖₊` of the norms of its coefficients,
-with the empty maximum zero. -/
+/-- A family $`e : I \to M` is *orthonormal* if the norm of every finite linear combination
+$`\sum_{i \in s} a(i) \cdot e(i)` is the maximum $`\sup_{i \in s} \|a(i)\|_+` of the norms of its
+coefficients, with the empty maximum zero. -/
 def IsOrthonormalFamily (e : I → M) : Prop :=
   ∀ (s : Finset I) (a : I → R), ‖∑ i ∈ s, a i • e i‖₊ = s.sup fun i ↦ ‖a i‖₊
 
 /-- An orthonormal family is characterized by the norm formula for every finite linear
-combination. This is the introduction and elimination interface for `IsOrthonormalFamily`. -/
+combination. This is the introduction and elimination interface for {name}`IsOrthonormalFamily`. -/
 theorem isOrthonormalFamily_def {e : I → M} :
     IsOrthonormalFamily R e ↔
       ∀ (s : Finset I) (a : I → R), ‖∑ i ∈ s, a i • e i‖₊ = s.sup fun i ↦ ‖a i‖₊ :=
   Iff.rfl
 
 variable (R) in
-/-- An **orthonormal basis** of a normed module is an orthonormal family whose span is dense. -/
+/-- An *orthonormal basis* of a normed module is an orthonormal family whose span is dense. -/
 structure IsOrthonormalBasis (e : I → M) : Prop where
   /-- An orthonormal basis is an orthonormal family. -/
   isOrthonormalFamily : IsOrthonormalFamily R e
@@ -114,14 +127,15 @@ structure IsOrthonormalBasis (e : I → M) : Prop where
   dense_span : Dense (Submodule.span R (Set.range e) : Set M)
 
 variable (R) in
-/-- A normed module is **orthonormalisable** if it is linearly isometric to a model space
-`C₀(I, R)` of families on a discrete index type tending to zero along the cofinite filter. -/
+/-- A normed module is *orthonormalisable* if it is linearly isometric to a model space
+$`C_0(I, R)` of families on a discrete index type tending to zero along the cofinite filter. -/
 def IsONable (M : Type u) [SeminormedAddCommGroup M] [Module R M] : Prop :=
   ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I), Nonempty (M ≃ₗᵢ[R] C₀(I, R))
 
 variable (R) in
-/-- A module is orthonormalisable exactly when it is linearly isometric to `C₀(I, R)` for
-some discrete index type `I`. This is the introduction and elimination interface for `IsONable`. -/
+/-- A module is orthonormalisable exactly when it is linearly isometric to $`C_0(I, R)` for some
+discrete index type $`I`. This is the introduction and elimination interface for {name}`IsONable`.
+-/
 theorem isONable_def (M : Type u) [SeminormedAddCommGroup M] [Module R M] :
     IsONable R M ↔
       ∃ (I : Type u) (_ : TopologicalSpace I) (_ : DiscreteTopology I),
@@ -129,7 +143,7 @@ theorem isONable_def (M : Type u) [SeminormedAddCommGroup M] [Module R M] :
   Iff.rfl
 
 variable (I) in
-/-- A model space `C₀(I, R)` is orthonormalisable, for an index type `I` in any universe. -/
+/-- A model space $`C_0(I, R)` is orthonormalisable, for an index type {lean}`I` in any universe. -/
 theorem isONable_zeroAtInfty [TopologicalSpace I] [DiscreteTopology I] : IsONable R C₀(I, R) :=
   (isONable_def R _).2
     ⟨ULift I, inferInstance, inferInstance, ⟨congrLeft R R Homeomorph.ulift.symm⟩⟩
@@ -158,7 +172,7 @@ theorem norm_le_norm_sum_smul (he : IsOrthonormalFamily R e) {s : Finset I} (a :
 theorem norm_smul (he : IsOrthonormalFamily R e) (i : I) (r : R) : ‖r • e i‖ = ‖r‖ := by
   simpa using he.norm_sum_smul {i} fun _ ↦ r
 
-/-- A vector of an orthonormal family has the norm of `1 : R`. -/
+/-- A vector of an orthonormal family has the norm of $`1 : R`. -/
 theorem norm_apply (he : IsOrthonormalFamily R e) (i : I) : ‖e i‖ = ‖(1 : R)‖ := by
   simpa using he.norm_smul i 1
 
@@ -261,8 +275,8 @@ variable [IsBoundedSMul R M] [IsUltrametricDist M] [CompleteSpace M] [Topologica
   [DiscreteTopology I]
 
 include he in
-/-- **Isometric coefficient expansion**: for an orthonormal family `e` and a family `a` tending to
-zero, the norm of `∑' i, a i • e i` is the sup norm of `a`. -/
+/-- *Isometric coefficient expansion*: for an orthonormal family {lean}`e` and a family {lean}`a`
+tending to zero, the norm of {lean}`∑' i, a i • e i` is the sup norm of {lean}`a`. -/
 theorem norm_tsum_smul (a : C₀(I, R)) : ‖∑' i, a i • e i‖ = ‖a‖ := by
   have hT : Tendsto (fun s : Finset I ↦ ((s.sup fun i ↦ ‖a i‖₊ : ℝ≥0) : ℝ)) atTop
       (𝓝 ‖∑' i, a i • e i‖) := by
@@ -277,9 +291,9 @@ theorem norm_tsum_smul (a : C₀(I, R)) : ‖∑' i, a i • e i‖ = ‖a‖ :=
     exact NNReal.coe_le_coe.2 <|
       Finset.le_sup (f := fun i ↦ ‖a i‖₊) (hs (Finset.mem_singleton_self j))
 
-/-- The **coefficient isometry** of an orthonormal family `e` in a complete ultrametric module:
-the linear isometry `C₀(I, R) →ₗᵢ[R] M` sending `a` to `∑' i, a i • e i`. Its underlying
-continuous linear map is `ZeroAtInftyContinuousMap.linearCombination`. -/
+/-- The *coefficient isometry* of an orthonormal family {lean}`e` in a complete ultrametric module:
+the linear isometry {lean}`C₀(I, R) →ₗᵢ[R] M` sending $`a` to $`\sum_{i} a(i) \cdot e(i)`. Its
+underlying continuous linear map is {name}`ZeroAtInftyContinuousMap.linearCombination`. -/
 noncomputable def linearIsometry : C₀(I, R) →ₗᵢ[R] M where
   toLinearMap := (linearCombination R ⟨e, he.memℓp_infty⟩).toLinearMap
   norm_map' a := by
@@ -291,16 +305,17 @@ theorem toContinuousLinearMap_linearIsometry :
     he.linearIsometry.toContinuousLinearMap = linearCombination R ⟨e, he.memℓp_infty⟩ :=
   (rfl)
 
-/-- The value of the coefficient isometry is the sum `∑' i, a i • e i`. -/
+/-- The value of the coefficient isometry is the sum {lean}`∑' i, a i • e i`. -/
 theorem linearIsometry_apply (a : C₀(I, R)) : he.linearIsometry a = ∑' i, a i • e i :=
   linearCombination_apply (R := R) ⟨e, he.memℓp_infty⟩ a
 
-/-- The coefficient isometry `he.linearIsometry a` is the unconditional sum of the `a i • e i`. -/
+/-- The coefficient isometry {lean}`he.linearIsometry a` is the unconditional sum of the
+$`a i \cdot e i`. -/
 theorem hasSum_linearIsometry (a : C₀(I, R)) :
     HasSum (fun i ↦ a i • e i) (he.linearIsometry a) :=
   hasSum_linearCombination (R := R) ⟨e, he.memℓp_infty⟩ a
 
-/-- The coefficient isometry sends the coordinate vector `single i r` to `r • e i`. -/
+/-- The coefficient isometry sends the coordinate vector {lean}`single i r` to {lean}`r • e i`. -/
 @[simp]
 theorem linearIsometry_single [DecidableEq I] (i : I) (r : R) :
     he.linearIsometry (single i r) = r • e i :=
@@ -367,32 +382,34 @@ theorem surjective_linearIsometry : Function.Surjective he.isOrthonormalFamily.l
     Submodule.span_le.2 <| Set.range_subset_iff.2 fun i ↦ ⟨single i 1, by simp [f]⟩
   exact fun x ↦ hclosed.closure_subset_iff.2 hspan (he.dense_span x)
 
-/-- The **coefficient isometry** of an orthonormal basis `e` of a complete ultrametric module
-over a complete ring: the linear isometry equivalence `M ≃ₗᵢ[R] C₀(I, R)` sending a vector to
-the family of its coefficients in the basis. It is inverse to `a ↦ ∑' i, a i • e i`. -/
+/-- The *coefficient isometry* of an orthonormal basis {lean}`e` of a complete ultrametric module
+over a complete ring: the linear isometry equivalence {lean}`M ≃ₗᵢ[R] C₀(I, R)` sending a vector to
+the family of its coefficients in the basis. It is inverse to $`a \mapsto \sum_{i} a(i) \cdot e(i)`.
+-/
 noncomputable def repr : M ≃ₗᵢ[R] C₀(I, R) :=
   (LinearIsometryEquiv.ofSurjective he.isOrthonormalFamily.linearIsometry
     he.surjective_linearIsometry).symm
 
-/-- The inverse of the coefficient isometry is the sum `a ↦ ∑' i, a i • e i`. -/
+/-- The inverse of the coefficient isometry is the sum $`a \mapsto \sum_{i} a(i) \cdot e(i)`. -/
 theorem repr_symm_apply (a : C₀(I, R)) :
     he.repr.symm a = he.isOrthonormalFamily.linearIsometry a :=
   (rfl)
 
-/-- **Unconditional expansion in an orthonormal basis**: every vector `x` is the unconditional
-sum of the `he.repr x i • e i`. -/
+/-- *Unconditional expansion in an orthonormal basis*: every vector {lean}`x` is the unconditional
+sum of the {lean}`fun i => he.repr x i • e i`. -/
 theorem hasSum_repr_smul (x : M) : HasSum (fun i ↦ he.repr x i • e i) x := by
   simpa only [← he.repr_symm_apply, LinearIsometryEquiv.symm_apply_apply] using
     he.isOrthonormalFamily.hasSum_linearIsometry (he.repr x)
 
-/-- The coefficients of the basis vector `e i` are those of the coordinate vector
-`single i 1`. -/
+/-- The coefficients of the basis vector {lean}`e i` are those of the coordinate vector
+{lean}`single i 1`. -/
 @[simp]
 theorem repr_self [DecidableEq I] (i : I) : he.repr (e i) = single i 1 :=
   he.repr.symm.injective <| by simp [repr_symm_apply]
 
-/-- **Uniqueness of the expansion in an orthonormal basis**: if `x` is the unconditional sum of
-the `a i • e i` for some family `a : I → R`, then `a` is the family of coefficients of `x`. -/
+/-- *Uniqueness of the expansion in an orthonormal basis*: if {lean}`x` is the unconditional sum of
+the {lean}`a i • e i` for some family $`a : I \to R`, then {lean}`a` is the family of coefficients
+of {lean}`x`. -/
 theorem repr_apply_of_hasSum {a : I → R} {x : M} (h : HasSum (fun i ↦ a i • e i) x) (i : I) :
     he.repr x i = a i := by
   have ha : Tendsto a cofinite (𝓝 0) := by
@@ -403,14 +420,14 @@ theorem repr_apply_of_hasSum {a : I → R} {x : M} (h : HasSum (fun i ↦ a i �
     (he.isOrthonormalFamily.hasSum_linearIsometry _).unique (by simpa only [coe_mkOfDiscrete])
   rw [← hx, ← he.repr_symm_apply, LinearIsometryEquiv.apply_symm_apply, coe_mkOfDiscrete]
 
-/-- The projection onto `s` transports `ZeroAtInftyContinuousMap.indicatorCLM` through
-the coefficient isometry `he.repr`. -/
+/-- The projection onto {lean}`s` transports {name}`ZeroAtInftyContinuousMap.indicatorCLM` through
+the coefficient isometry {lean}`he.repr`. -/
 noncomputable def projection (he : IsOrthonormalBasis R e) (s : Set I) : M →L[R] M :=
   he.repr.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
     ((indicatorCLM R s).comp he.repr.toContinuousLinearEquiv.toContinuousLinearMap)
 
-/-- In the coefficient isometry `he.repr`, `he.projection s` keeps the coordinates in `s`
-and replaces the others by zero. -/
+/-- In the coefficient isometry {lean}`he.repr`, {lean}`he.projection s` keeps the coordinates in
+{lean}`s` and replaces the others by zero. -/
 @[simp]
 theorem repr_projection_apply (he : IsOrthonormalBasis R e) (s : Set I) (x : M) (i : I) :
     he.repr (he.projection s x) i = s.indicator (he.repr x) i := by
@@ -419,7 +436,7 @@ theorem repr_projection_apply (he : IsOrthonormalBasis R e) (s : Set I) (x : M) 
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, LinearIsometryEquiv.apply_symm_apply,
     coe_indicatorCLM]
 
-/-- The projections onto `s` and its complement reconstruct each vector `x`. -/
+/-- The projections onto {lean}`s` and its complement reconstruct each vector {lean}`x`. -/
 theorem projection_add_projection_compl (he : IsOrthonormalBasis R e) (s : Set I) (x : M) :
     he.projection s x + he.projection sᶜ x = x := by
   apply he.repr.injective
@@ -427,7 +444,8 @@ theorem projection_add_projection_compl (he : IsOrthonormalBasis R e) (s : Set I
   simp only [map_add, _root_.add_apply, repr_projection_apply]
   exact Set.indicator_self_add_compl_apply s (he.repr x) i
 
-/-- The projection onto `s` fixes the basis vectors indexed by `s` and annihilates the others. -/
+/-- The projection onto {lean}`s` fixes the basis vectors indexed by {lean}`s` and annihilates the
+others. -/
 @[simp]
 theorem projection_apply_self (he : IsOrthonormalBasis R e) (s : Set I) (i : I) :
     he.projection s (e i) = s.indicator e i := by
@@ -485,14 +503,14 @@ section Model
 
 variable [SeminormedRing R] [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
 
-/-- The unit coordinate vectors `single i 1` form an orthonormal basis of the model space
-`C₀(I, R)`. -/
+/-- The unit coordinate vectors $`\operatorname{single}(i, 1)` form an orthonormal basis of the
+model space $`C_0(I, R)`. -/
 theorem isOrthonormalBasis_single_one : IsOrthonormalBasis R fun i : I ↦ single i (1 : R) where
   isOrthonormalFamily s a := by simpa only [smul_single_one] using nnnorm_sum_single s a
   dense_span := dense_span_single_one
 
-/-- The pullback `i ↦ c.symm (single i 1)` of the coordinate vectors along a linear isometry
-`c : M ≃ₗᵢ[R] C₀(I, R)` is an orthonormal basis of `M`. -/
+/-- The pullback $`i \mapsto c^{-1}(\operatorname{single}(i, 1))` of the coordinate vectors along a
+linear isometry {lean}`c : M ≃ₗᵢ[R] C₀(I, R)` is an orthonormal basis of {lean}`M`. -/
 theorem _root_.LinearIsometryEquiv.isOrthonormalBasis_symm_single [SeminormedAddCommGroup M]
     [Module R M] (c : M ≃ₗᵢ[R] C₀(I, R)) : IsOrthonormalBasis R fun i ↦ c.symm (single i 1) :=
   isOrthonormalBasis_single_one.map c.symm
@@ -505,7 +523,7 @@ variable [NormedRing R] [CompleteSpace R] [TopologicalSpace I] [DiscreteTopology
   [DecidableEq I]
 
 /-- Over a complete ultrametric ring, the coefficient isometry of the coordinate vectors of
-`C₀(I, R)` is the identity. -/
+$`C_0(I, R)` is the identity. -/
 @[simp]
 theorem repr_isOrthonormalBasis_single_one [IsUltrametricDist R] :
     (isOrthonormalBasis_single_one (R := R) (I := I)).repr = LinearIsometryEquiv.refl R _ := by
@@ -521,7 +539,7 @@ variable [NormedAddCommGroup M] [Module R M] [IsBoundedSMul R M] [IsUltrametricD
   [CompleteSpace M]
 
 /-- The coefficient isometry of the pullback of the coordinate vectors along a linear isometry
-`c : M ≃ₗᵢ[R] C₀(I, R)` is `c` itself. -/
+{lean}`c : M ≃ₗᵢ[R] C₀(I, R)` is {lean}`c` itself. -/
 @[simp]
 theorem _root_.LinearIsometryEquiv.repr_isOrthonormalBasis_symm_single (c : M ≃ₗᵢ[R] C₀(I, R)) :
     c.isOrthonormalBasis_symm_single.repr = c := by
@@ -534,9 +552,9 @@ theorem _root_.LinearIsometryEquiv.repr_isOrthonormalBasis_symm_single (c : M �
 
 end ModelRepr
 
-/-- **Orthonormal bases are model isometries**: over a complete ring, a complete ultrametric
-module with contractive scalar action has an orthonormal basis indexed by `I` exactly when it is
-linearly isometric to `C₀(I, R)`. -/
+/-- *Orthonormal bases are model isometries*: over a complete ring, a complete ultrametric module
+with contractive scalar action has an orthonormal basis indexed by {lean}`I` exactly when it is
+linearly isometric to $`C_0(I, R)`. -/
 theorem exists_isOrthonormalBasis_iff [NormedRing R] [CompleteSpace R] [NormedAddCommGroup M]
     [Module R M] [IsBoundedSMul R M] [IsUltrametricDist M] [CompleteSpace M] [TopologicalSpace I]
     [DiscreteTopology I] :
@@ -544,9 +562,9 @@ theorem exists_isOrthonormalBasis_iff [NormedRing R] [CompleteSpace R] [NormedAd
   classical
   exact ⟨fun ⟨_, he⟩ ↦ ⟨he.repr⟩, fun ⟨c⟩ ↦ ⟨_, c.isOrthonormalBasis_symm_single⟩⟩
 
-/-- **Orthonormalisable modules are those with an orthonormal basis**: over a complete ring, a
+/-- *Orthonormalisable modules are those with an orthonormal basis*: over a complete ring, a
 complete ultrametric module with contractive scalar action is linearly isometric to a model
-space `C₀(I, R)` exactly when it has an orthonormal basis. -/
+space $`C_0(I, R)` exactly when it has an orthonormal basis. -/
 theorem isONable_iff_exists_isOrthonormalBasis [NormedRing R] [CompleteSpace R]
     {M : Type u} [NormedAddCommGroup M] [Module R M] [IsBoundedSMul R M] [IsUltrametricDist M]
     [CompleteSpace M] :
